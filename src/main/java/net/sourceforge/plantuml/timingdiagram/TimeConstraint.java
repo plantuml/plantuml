@@ -68,11 +68,23 @@ public class TimeConstraint {
 	private final ArrowConfiguration config;
 	private final double marginx;
 
+	private static final double ARROW_LENGTH = 8;
+	private static final double ARROW_HALF_WIDTH = 4;
+	private static final double TAIL_LENGTH = 5;
+
 	public TimeConstraint(double marginx, TimeTick tick1, TimeTick tick2, String label, ISkinParam skinParam,
 			ArrowConfiguration config) {
+		Objects.requireNonNull(tick1);
+		Objects.requireNonNull(tick2);
 		this.marginx = marginx;
-		this.tick1 = Objects.requireNonNull(tick1);
-		this.tick2 = Objects.requireNonNull(tick2);
+		// Always keep tick1 as the earliest time, so that "@100 <-> @50" behaves like "@50 <-> @100"
+		if (tick1.compareTo(tick2) <= 0) {
+			this.tick1 = tick1;
+			this.tick2 = tick2;
+		} else {
+			this.tick1 = tick2;
+			this.tick2 = tick1;
+		}
 		this.label = Display.getWithNewlines(skinParam.getPragma(), label);
 		this.skinParam = skinParam;
 		this.styleBuilder = skinParam.getCurrentStyleBuilder();
@@ -106,22 +118,27 @@ public class TimeConstraint {
 	public void drawU(UGraphic ug, TimingRuler ruler) {
 		final HColor arrowColor = getArrowColor();
 		ug = ug.apply(arrowColor).apply(arrowColor.bg());
-		final double x1 = ruler.getPosInPixel(tick1) + marginx;
-		final double x2 = ruler.getPosInPixel(tick2) - marginx;
+		final double left = ruler.getPosInPixel(tick1);
+		final double right = ruler.getPosInPixel(tick2);
+		final double x1 = left + marginx;
+		final double x2 = right - marginx;
 
-		if (x2 - x1 > 20) {
+		if (x2 - x1 > 2 * ARROW_LENGTH + 4) {
+			// Enough room: arrowheads inside, pointing outward  <------>
 			drawLine(ug, x1 + 3, x2 - 3);
 			ug.apply(UStroke.simple()).draw(getPolygon(Direction.LEFT, new XPoint2D(x1, 0)));
 			ug.apply(UStroke.simple()).draw(getPolygon(Direction.RIGHT, new XPoint2D(x2, 0)));
 		} else {
-			drawLine(ug, x1 - 1, x2 + 1);
-			ug.apply(UStroke.simple()).draw(getPolygon(Direction.RIGHT, new XPoint2D(x1, 0)));
-			ug.apply(UStroke.simple()).draw(getPolygon(Direction.LEFT, new XPoint2D(x2, 0)));
+			// Not enough room: arrowheads outside, pointing inward  -->|  |<--
+			drawLine(ug, left - ARROW_LENGTH - TAIL_LENGTH, left);
+			drawLine(ug, right, right + ARROW_LENGTH + TAIL_LENGTH);
+			ug.apply(UStroke.simple()).draw(getPolygon(Direction.RIGHT, new XPoint2D(left, 0)));
+			ug.apply(UStroke.simple()).draw(getPolygon(Direction.LEFT, new XPoint2D(right, 0)));
 		}
 
 		final TextBlock text = getTextBlock(label);
 		final XDimension2D dimText = text.calculateDimension(ug.getStringBounder());
-		final double x = x1 + (x2 - x1 - dimText.getWidth()) / 2;
+		final double x = (left + right - dimText.getWidth()) / 2;
 		text.drawU(ug.apply(new UTranslate(x, -getConstraintHeight(ug.getStringBounder()))));
 	}
 
@@ -160,8 +177,8 @@ public class TimeConstraint {
 	}
 
 	private UPolygon getPolygon(Direction dir, XPoint2D end) {
-		final double dx = 8;
-		final double dy = 4;
+		final double dx = ARROW_LENGTH;
+		final double dy = ARROW_HALF_WIDTH;
 		final XPoint2D pt1;
 		final XPoint2D pt2;
 		if (dir == Direction.RIGHT) {
