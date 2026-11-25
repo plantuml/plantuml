@@ -46,12 +46,19 @@ public class PSystemOpenIconicFactory extends PSystemSingleLineFactory {
 
 	@Override
 	protected Diagram executeLine(UmlSource source, String line, PreprocessingArtifact preprocessing) {
-		final String lineLower = StringUtils.goLowerCase(line);
-		if (lineLower.startsWith("openiconic ")) {
-			final int idx = line.indexOf(' ');
-			return new PSystemOpenIconic(source, lineLower.substring(idx + 1), 1.0, preprocessing);
-		}
-		return null;
+		// Everything after the keyword, blanks removed: "openiconic  home" names "home" too,
+		// and so do an indented line and a tab or a non-breaking space after the keyword
+		final String argument = StringUtils.getKeywordArgument(line, "openiconic");
+		if (argument == null)
+			return null;
+
+		final String iconName = StringUtils.goLowerCase(argument);
+		final OpenIconic icon = OpenIconic.retrieve(iconName);
+		// An unknown icon is reported on its line instead of crashing on a null icon
+		if (icon == null)
+			return null;
+
+		return new PSystemOpenIconic(source, icon, 1.0, preprocessing);
 	}
 
 }
