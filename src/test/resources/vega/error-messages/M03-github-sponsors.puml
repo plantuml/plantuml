@@ -1,0 +1,10 @@
+---
+output: svg
+expected-status: 400
+# Minute 20: the GitHub Sponsors rule (every ten minutes), above only
+clock: "2026-12-02 10:20"
+---
+@startuml
+Alice -> Bob : hi
+foo bar baz qux
+@enduml

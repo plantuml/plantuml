@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="296px" preserveAspectRatio="none" style="width:535px;height:296px;background:#FFFFFF;" version="1.1" viewBox="0 0 535 296" width="535px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <rect fill="#F6C915" height="94" style="stroke:#F6C915;stroke-width:1;" width="534.6" x="0" y="0"/>
+    <text fill="#000" font-size="16" font-weight="700" textLength="203.8" x="11" y="27.444">PlantUML is also on Liberapay!</text>
+    <text fill="#000" font-size="16" textLength="420.6" x="11" y="43.444">A recurring donation, even a small one, really makes a difference.</text>
+    <text fill="#000" font-size="16" textLength="369.8" x="11" y="59.444">Liberapay is a non-profit, open source donation platform:</text>
+    <a href="https://plantuml.com/lp" target="" title="https://plantuml.com/lp" xlink:actuate="onRequest" xlink:href="https://plantuml.com/lp" xlink:show="new" xlink:title="https://plantuml.com/lp" xlink:type="simple">
+      <text fill="#000" font-size="16" textLength="159.8" x="11" y="75.444">https://plantuml.com/lp</text>
+    </a>
+    <image height="93" width="93" x="441.6" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAF0AAABdCAYAAADHcWrDAAADsElEQVR4Xu2QMZLcQAwD9xP+/3v8Iad24mC3C/AQ0ujmXIWgE6qJofD69fPH7/K1vDgoz9PSD9DSD9DSD9DSD9DSD9DSD9DSDzAq/fV6bcfl35k7nM+bdsC3FS19M3xb0dI3w7cVcen8ljDJ4U9chbmK1HekOS098B1pTksPfEeac6t0/qjC+W7u4E27d93c4Xy+oWjpwuG+wvl8Q9HShcN9hfP5huK/LJ3fFPwHhfOZpXA+31C0dOEzS+F8vqFo6cJnlsL5fEPx7Urn28pJYZbKdHOH8/mGoqULh/sK5/MNRUsXDvcVzucbilulp6Q5/NHVrnPSeUqa09LFPCXNaelinpLmxKXvwuWfmu/iPd/R0jfznu9o6Zt5z3eMSj+F+xk3d6T+07T0A7T0A4xKfz96AvdVTjp3pL7bTXOczyxFSxfQUzifWYqWLqCncD6zFKPSHTxEwR2F8ydz5zif3xLnjv+xy0ECf1rBHYXzJ3PnOJ/fEueO/7HLQQJ/WsEdhfMnc+c4n98S547/scuBgj+XMMmZOA7eqnB+Ot9FSw/mu2jpwXwXo9I/FgYHsRjlT+bOueM73C5zlZPS0kWOmzsnpaWLHDd3TsqodPcYD1GO8/lNOc7nN+U4uLMi3eV7ipa+IN3le4qWviDd5XuKUekfC+Khf8H9JCf1n4B3K2KfgxU8agX3k5zUfwLerYh9DlbwqBXcT3JS/wl4tyL2OVjBoxRf6btdfktwObxDORNausDl8A7lTGjpApfDO5QzYVS6e2Ayd47z+e2qswu+oYh9DhQudDJ3jvP57aqzC76hiH0OFC50MneO8/ntqrMLvqGIfQ6ehD+0OtQ53FfOxH8Cvq1o6Zvh24qWvhm+rfjS0h08XMGdFdxPcpyfzh0tXeD8dO5o6QLnp3PHqHQevgO+sXqLnsL5T8wdvEnR0i/OHbxJ0dIvzh28SRGXzm8Jd3ImuyxAwR3F4z4HijTUcSdnsvvuOLijeNznQJGGOu7kTHbfHQd3FI/7HChcKH9I4Xy+oZyJ73bd/A4uk3esaOkBLpN3rGjpAS6Td6z4FqVzR8GbFNxRu/yWOBN4k6KlB84E3qRo6YEzgTcpvl3pfDuBb6tMfls5bu6cCS194bi5cya09IXj5s6ZcKv0FJfDn7iKy3TziTOZp7T0hTOZp7T0hTOZp8Sl72JXPm+9CnOvwlxFS/8Lc6/CXEVL/wtzr8Jcxaj0speWfoCWfoCWfoCWfoCWfoCWfoCWfoCWfoA/Xq+U41Ucfb8AAAAASUVORK5CYII=" y="1"/>
+    <rect fill="#000" height="107" style="stroke:#000;stroke-width:1;" width="534.6" x="0" y="94"/>
+    <rect fill="#33FF02" height="19" style="stroke:#33FF02;stroke-width:1;" width="115.488" x="5" y="107"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="113.488" x="6" y="122">[From string (line 3) ]</text>
+    <text fill="#33FF02" font-size="14" font-weight="700" x="5" y="140"> </text>
+    <text fill="#33FF02" font-size="14" font-weight="700" textLength="63.962" x="5" y="154">@startuml</text>
+    <text fill="#33FF02" font-size="14" font-weight="700" textLength="83.038" x="5" y="168">Alice -&gt; Bob : hi</text>
+    <text fill="#33FF02" font-size="14" font-weight="700" text-decoration="wavy underline" textLength="84.788" x="5" y="182">foo bar baz qux</text>
+    <text fill="#F00" font-size="14" font-weight="700" textLength="290.85" x="5" y="196">Syntax Error? (Assumed diagram type: sequence)</text>
+    <rect fill="#F6C915" height="94" style="stroke:#F6C915;stroke-width:1;" width="534.6" x="0" y="201"/>
+    <text fill="#000" font-size="16" font-weight="700" textLength="203.8" x="11" y="228.444">PlantUML is also on Liberapay!</text>
+    <text fill="#000" font-size="16" textLength="420.6" x="11" y="244.444">A recurring donation, even a small one, really makes a difference.</text>
+    <text fill="#000" font-size="16" textLength="369.8" x="11" y="260.444">Liberapay is a non-profit, open source donation platform:</text>
+    <a href="https://plantuml.com/lp" target="" title="https://plantuml.com/lp" xlink:actuate="onRequest" xlink:href="https://plantuml.com/lp" xlink:show="new" xlink:title="https://plantuml.com/lp" xlink:type="simple">
+      <text fill="#000" font-size="16" textLength="159.8" x="11" y="276.444">https://plantuml.com/lp</text>
+    </a>
+    <image height="93" width="93" x="441.6" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAF0AAABdCAYAAADHcWrDAAADsElEQVR4Xu2QMZLcQAwD9xP+/3v8Iad24mC3C/AQ0ujmXIWgE6qJofD69fPH7/K1vDgoz9PSD9DSD9DSD9DSD9DSD9DSD9DSDzAq/fV6bcfl35k7nM+bdsC3FS19M3xb0dI3w7cVcen8ljDJ4U9chbmK1HekOS098B1pTksPfEeac6t0/qjC+W7u4E27d93c4Xy+oWjpwuG+wvl8Q9HShcN9hfP5huK/LJ3fFPwHhfOZpXA+31C0dOEzS+F8vqFo6cJnlsL5fEPx7Urn28pJYZbKdHOH8/mGoqULh/sK5/MNRUsXDvcVzucbilulp6Q5/NHVrnPSeUqa09LFPCXNaelinpLmxKXvwuWfmu/iPd/R0jfznu9o6Zt5z3eMSj+F+xk3d6T+07T0A7T0A4xKfz96AvdVTjp3pL7bTXOczyxFSxfQUzifWYqWLqCncD6zFKPSHTxEwR2F8ydz5zif3xLnjv+xy0ECf1rBHYXzJ3PnOJ/fEueO/7HLQQJ/WsEdhfMnc+c4n98S547/scuBgj+XMMmZOA7eqnB+Ot9FSw/mu2jpwXwXo9I/FgYHsRjlT+bOueM73C5zlZPS0kWOmzsnpaWLHDd3TsqodPcYD1GO8/lNOc7nN+U4uLMi3eV7ipa+IN3le4qWviDd5XuKUekfC+Khf8H9JCf1n4B3K2KfgxU8agX3k5zUfwLerYh9DlbwqBXcT3JS/wl4tyL2OVjBoxRf6btdfktwObxDORNausDl8A7lTGjpApfDO5QzYVS6e2Ayd47z+e2qswu+oYh9DhQudDJ3jvP57aqzC76hiH0OFC50MneO8/ntqrMLvqGIfQ6ehD+0OtQ53FfOxH8Cvq1o6Zvh24qWvhm+rfjS0h08XMGdFdxPcpyfzh0tXeD8dO5o6QLnp3PHqHQevgO+sXqLnsL5T8wdvEnR0i/OHbxJ0dIvzh28SRGXzm8Jd3ImuyxAwR3F4z4HijTUcSdnsvvuOLijeNznQJGGOu7kTHbfHQd3FI/7HChcKH9I4Xy+oZyJ73bd/A4uk3esaOkBLpN3rGjpAS6Td6z4FqVzR8GbFNxRu/yWOBN4k6KlB84E3qRo6YEzgTcpvl3pfDuBb6tMfls5bu6cCS194bi5cya09IXj5s6ZcKv0FJfDn7iKy3TziTOZp7T0hTOZp7T0hTOZp8Sl72JXPm+9CnOvwlxFS/8Lc6/CXEVL/wtzr8Jcxaj0speWfoCWfoCWfoCWfoCWfoCWfoCWfoCWfoA/Xq+U41Ucfb8AAAAASUVORK5CYII=" y="202"/>
+  </g>
+</svg>

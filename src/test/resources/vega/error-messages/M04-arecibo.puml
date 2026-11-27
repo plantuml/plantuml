@@ -1,0 +1,10 @@
+---
+output: svg
+expected-status: 400
+# Minute 2 has no time rule: "arecibo" in the source shows the Arecibo message, on the right
+clock: "2026-12-02 10:02"
+---
+@startuml
+Alice -> Bob : hi
+arecibo bar baz qux
+@enduml

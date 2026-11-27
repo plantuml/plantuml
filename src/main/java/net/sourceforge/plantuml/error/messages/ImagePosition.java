@@ -30,23 +30,29 @@
  *
  *
  * Original Author:  Arnaud Roques
- * 
  *
  */
-package net.sourceforge.plantuml.donors;
+package net.sourceforge.plantuml.error.messages;
 
-import net.sourceforge.plantuml.command.PSystemSingleLineFactory;
-import net.sourceforge.plantuml.core.Diagram;
-import net.sourceforge.plantuml.core.UmlSource;
-import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
+/**
+ * Where the image of a message is placed, relative to its text.
+ */
+public enum ImagePosition {
 
-public class PSystemDonorsFactory extends PSystemSingleLineFactory {
+	LEFT("left"), RIGHT("right"), TOP("top"), BOTTOM("bottom");
 
-	@Override
-	protected Diagram executeLine(UmlSource source, String line, PreprocessingArtifact preprocessing) {
-		if (line.matches("(?i)^(donors)\\s*$")) 
-			return PSystemDonors.create(source, preprocessing);
-		
+	private final String yamlName;
+
+	private ImagePosition(String yamlName) {
+		this.yamlName = yamlName;
+	}
+
+	/** The value written in messages.yaml, or null when unknown. */
+	static ImagePosition fromYaml(String value) {
+		for (ImagePosition p : values())
+			if (p.yamlName.equals(value))
+				return p;
+
 		return null;
 	}
 

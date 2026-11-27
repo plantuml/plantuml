@@ -1,0 +1,142 @@
+rules:
+  - id: github-sponsors
+    cron: "*/10 * * * *"
+    message: github-sponsors
+    position: top
+
+  - id: patreon
+    cron: "1,8,13,55 * * * *"
+    message: patreon
+    position: top-bottom
+
+  - id: liberapay
+    cron: "15 * * * *"
+    message: liberapay
+    position: top-bottom
+
+  - id: arecibo
+    source-contains: arecibo
+    message: arecibo
+    position: right
+
+messages:
+  patreon:
+    background: "#F2F2F2"
+    font-size: 16
+    text: |
+      <b>Syntax errors happen. Great free tools don't just happen.</b>
+      Help keep PlantUML going: become a patron on Patreon!
+      [[https://plantuml.com/patreon]]
+    # The current Patreon symbol, 40x40
+    image: |
+      iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAC0UlEQVR4AcyYS6gPURzH/7GQR6Ls
+      SHkkibLxKAvZkIVSFlZslEhYeJZHHikiIaGsCAlLlAULpEiJKBIRFvIoUaTbvffzne5v/jNzZ+Y/
+      M/8zj9v3M2fmPH7ne8//zJkzM6RV/G8aTTfASbgK9+AVfIM++AUf4QWo7DDpUhgJmZXX4HgiH4B3
+      8AZOwyZYCYtgBowDaTSHiTALVLaD9Db8gYewCjoqq0GN1g2ifYY9MBm60QIaX4RPsBESlcXgKVpr
+      tFaQutYEAir+HdJRMEhpBjVXNHdS/8NBEYtlLKbZAxgLIaUZvEVNzR2SSjSbXjSSJG0lGTxKlYVQ
+      tebQ4UHwFWdQw73Vr1H9yRa6tJWgFWfwLBXq1HA6XwueogbXk9vtEkKIrrXcIkQNrraCmlPNRW/Z
+      CRqchKn50BTJT2gOLmmKswEfI5QGR7COZUUektCmIzSCc5Nq1pD/lz7fg29wKBdNuHux4emud+Rg
+      P/EUzpuky2bGDI6xjAakP/GgrR1Jy/+Jh3lXzTjoYdFjVmwEm2JQO/RrZk6pGdQ7hK7r5Cadb4aQ
+      zKA/pKHSai60pGgHs4zueiEkM/g/lFvdxTm60iPtOGmszODv2NJyMvV+s5vQeh/RDfGV80SZQb3D
+      JlZyUPCWGHthJkyHQ/AFOsoMfu9YM7VCYuFTSuaBXlu1ldeLPZfZZQY1UV2P4j5saF/3hLSwzKAC
+      fNDBEfpqsN9FrKBBfc5wEXMnQS6BEwUN5p4fMQ6ek3cEnClo8JmDqLo7HYRphwgavN/OLnSmT23X
+      C7VMaRQ0+IN6j6GoEp8GRQOqXdCgrkM7CWVkRHu48xnr5qoWNXiB1kU2DlqEtZbS3K2iBvUzy2Se
+      Xl5T+QSUoqhBdbKLQ57Nwxrql6Y4g9pdrMvY4zbqPYLSFGdQnV3hsB3SpN3JsbQKLsqSDCq2fcTU
+      nNQi/o/Ml3AGpoJuDJJy1Q8AAP//ZSG1xQAAAAZJREFUAwC6smN/jB27JwAAAABJRU5ErkJggg==
+    image-position: left
+    qrcode: https://plantuml.com/patreon
+    qrcode-scale: 3
+
+  liberapay:
+    background: "#F6C915"
+    font-size: 16
+    text: |
+      <b>PlantUML is also on Liberapay!</b>
+      A recurring donation, even a small one, really makes a difference.
+      Liberapay is a non-profit, open source donation platform:
+      [[https://plantuml.com/lp]]
+    qrcode: https://plantuml.com/lp
+    qrcode-scale: 3
+
+  github-sponsors:
+    background: "#F6F8FA"
+    font-size: 16
+    text: |
+      <b>Enjoying PlantUML? Become a sponsor on GitHub!</b>
+      Every sponsorship helps keep PlantUML free, maintained and growing.
+      [[https://github.com/sponsors/plantuml]]
+    # The GitHub mark with the GitHub Sponsors heart, 56x56
+    image: |
+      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
+      AwD7/t4+hoVRKAAAAABJRU5ErkJggg==
+    image-position: left
+    qrcode: https://github.com/sponsors/plantuml
+    qrcode-scale: 3
+
+  arecibo:
+    image: |
+      iVBORw0KGgoAAAANSUhEUgAAAEUAAADbCAIAAAC0g8tNAAACmUlEQVR42u3dMVIDMQyF4XR0ATrO
+      ybk4ByXH4Ax0S5GBIgsey5bkJ8+v2WqJ1/4S29hi2VwuQ3H8xOQZlcCzzuPVjjiP7Tp4lDw9dSS8
+      poE3lcJTzrP2zOSP8Ih7CGLXeHt8vzvw4EloPR48ePBU9PS0Hg+euGHTOPDgIYi4ePq43h1jpXqK
+      e9WFZwOPbG+3tRBPEc+5mPuQcB8/f1wHTzVPz1ysWwpPjU+VIFS2Epu0EA89iCCYGPCEefRXexnr
+      azxZHoJQy+jFlfLPCuEp4pFd461Zy+AJ9ozlr8d6uWkgpebj8aR7yMfj4e8LBGm3dvT8g2KlpRAe
+      7cRtgic18GhPdJmejIkBj4cnbrXn5VHJx+Px8PD7B89az/X1uB3usDUtxKPt8YK5j5/ZNxqPtud8
+      IdMVvTzu4xmPuGdSaPKMvXd49vZ4jR/d1uNR8jAf4InzsN7Bk7lNqL3NxrN1GiRuv704X4XH1ROX
+      RsSDJzONsiafiEfbEzdf117m4CmyX8jca+HZwJNQR4HsFJ6s3mVqx7nU58PL7VD5NPCU9fTE2bMm
+      8Ozo+W19z4EHz5jn3MQeRgNm+iK6rhQSHm3P5FxsGjY9MFPgEff0dEqT3muaNg0bPFU87mGanU2e
+      wPkazzrP5P4nwWMbP3jwzM3XqfkDPJKent1O7fwBHoKoH1/H83/H2HXw4Jn09JzpEcadwbOTx71v
+      u7UeTzXPkrm0QFvxKHn42m08Iq0vIMSj5IlrxxohHknPkl4eWCkeyUobV4yDNeqarRSPpKenfMJ8
+      7VYpniKesV7uNVomW4hnb49IcTzlPGvH2OKNN56ynoQX48Eje2U8dT3naNzc2bid/SIbeLI8jUcA
+      NO4oHbt53fSE4sGnDOBR9HwDjuCknyd6M8MAAAAASUVORK5CYII=
+# signature: CKquII5EfMPU2VVsEKT7wmiUxTf+2aek+Z/XOUT7xH2iF39TmXemidHM01V57CbbnM3mFaIJ1hAOACplsCxYZYqDOT+zJiGBObyvL1jUHALzg1cxn4+KxSBCSvoHNQR43x9Xlsvl6yf08VZyCfZY1I334Ru3BJLw61IxmEjV5e+eHAlM786mMgaGfKf5fFEnw+HqAXKcWD0Itu4epIvT78bLOSssz8kyOjGkJKNOY50sf2jfDSnWysSXjj3+6XPt0lDn6293ckgfNwrF/CATAw4+UIdMq9tkctVRpzvmrF6LMwzkDmxcalRT99GCaCI0qO0wDVIt5jjoRdlAt05wNiAap6q8rH3QiNOrGWuxoNBn6esIKtJ8S53Sy9eOdQeLnNoPUp9I/nBJwZCeE9vnIkUbSEHXwGo4rHBDBzW6g2KOk2Uo5I00hrnfrUcxaxYoL6GQeDmNVFbHxco844BIyAEasodHS3pDVf96pwoEF/gAyQ7mzJxmDobwLCYc7KQldLUPF3PF4YgYyWsieurmnW3vhOfO2/y24t7Ll/zajby4OCLc6tz76IUVYNkQqY66v7gZBgeeq4cc11Mbj0jrk1fokPMSAulZp4KdbE0tRI+EbLD+HGu6VWDW5drby75iFKU4AZK9cOqUSQvZi8vKrfgtUNPgcg6HQF9FstcJ+Fqx

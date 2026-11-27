@@ -43,20 +43,19 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 
-// ::comment when JAVA8
-import net.sourceforge.plantuml.teavm.c.EmbeddedFiles;
-// ::done
-
 import net.sourceforge.plantuml.FileFormatOption;
 import net.sourceforge.plantuml.UgDiagram;
 import net.sourceforge.plantuml.core.DiagramDescription;
 import net.sourceforge.plantuml.core.UmlSource;
-import net.sourceforge.plantuml.donors.PSystemDonors;
 import net.sourceforge.plantuml.klimt.geom.VerticalAlignment;
+import net.sourceforge.plantuml.klimt.shape.GraphicStrings;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.TextBlockHorizontal;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 import net.sourceforge.plantuml.teavm.TeaVM;
+// ::comment when JAVA8
+import net.sourceforge.plantuml.teavm.c.EmbeddedFiles;
+// ::done
 
 public class PSystemListOpenIconic extends UgDiagram {
 
@@ -73,8 +72,18 @@ public class PSystemListOpenIconic extends UgDiagram {
 		for (String s : getNames())
 			lines.add("<&" + s + "> " + s);
 
-		final List<TextBlock> cols = PSystemDonors.getCols(lines, 7, 0);
+		final List<TextBlock> cols = getCols(lines, 7, 0);
 		return new TextBlockHorizontal(cols, VerticalAlignment.TOP);
+	}
+
+	public static List<TextBlock> getCols(List<String> lines, final int nbCol, final int reserved) throws IOException {
+		final List<TextBlock> result = new ArrayList<>();
+		final int maxLine = (lines.size() + (nbCol - 1) + reserved) / nbCol;
+		for (int i = 0; i < lines.size(); i += maxLine) {
+			final List<String> current = lines.subList(i, Math.min(lines.size(), i + maxLine));
+			result.add(GraphicStrings.createBlackOnWhite(current));
+		}
+		return result;
 	}
 
 	private List<String> getNames() throws IOException {

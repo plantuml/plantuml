@@ -1,0 +1,10 @@
+---
+output: svg
+expected-status: 400
+# Minute 15: the Liberapay rule, a text with a QR code, above and below
+clock: "2026-12-02 10:15"
+---
+@startuml
+Alice -> Bob : hi
+foo bar baz qux
+@enduml

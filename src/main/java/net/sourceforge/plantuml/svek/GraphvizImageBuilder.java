@@ -200,8 +200,7 @@ public final class GraphvizImageBuilder {
 
 	// Duplicate SvekResult / GeneralImageBuilder
 	private HColor getBackcolor() {
-		final Style style = dotData.getSkinParam().getCurrentStyleBuilder()
-				.getMergedStyle(StyleQueries.DOCUMENT);
+		final Style style = dotData.getSkinParam().getCurrentStyleBuilder().getMergedStyle(StyleQueries.DOCUMENT);
 		return style.value(PName.BackGroundColor).asColor(dotData.getSkinParam().getIHtmlColorSet());
 	}
 
@@ -287,11 +286,10 @@ public final class GraphvizImageBuilder {
 		try {
 			svg = dotStringFactory.getSvg(stringBounder, dotMode, basefile, dotStrings);
 		} catch (IOException e) {
-			return GraphvizCrash.build(source.getPlainString(BackSlash.lineSeparator()), false, e);
+			return GraphvizCrash.build(source.getPlainString(BackSlash.lineSeparator()), e);
 		}
 		if (svg.length() == 0)
-			return GraphvizCrash.build(source.getPlainString(BackSlash.lineSeparator()), false,
-					new EmptySvgException());
+			return GraphvizCrash.build(source.getPlainString(BackSlash.lineSeparator()), new EmptySvgException());
 
 		final String graphvizVersion = extractGraphvizVersion(svg);
 		try {

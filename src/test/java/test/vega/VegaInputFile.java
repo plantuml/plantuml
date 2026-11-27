@@ -35,6 +35,7 @@ import net.sourceforge.plantuml.core.Diagram;
 import net.sourceforge.plantuml.core.DiagramDescription;
 import net.sourceforge.plantuml.core.ImageData;
 import net.sourceforge.plantuml.error.PSystemError;
+import net.sourceforge.plantuml.error.messages.MessageSelector;
 import net.sourceforge.plantuml.preproc.Defines;
 import net.sourceforge.plantuml.json.JsonObject;
 import net.sourceforge.plantuml.security.SFile;
@@ -449,7 +450,24 @@ public class VegaInputFile {
 			assertFalse(lastStderr.contains(needle), "stderr should not contain '" + needle + "' for " + label);
 	}
 
+	/**
+	 * {@code clock: "2026-12-02 10:15"} in the YAML header shows the message of
+	 * messages.yaml for that moment in an error diagram, which Vega mode never shows
+	 * otherwise. Set here, in the thread that renders (see
+	 * {@link #doRunSingleFileWithTimeout}).
+	 */
 	private void doRunSingleFile() throws IOException {
+		final String clock = getYamlString("clock");
+		if (clock != null)
+			MessageSelector.setVegaClock(clock);
+		try {
+			doRunSingleFileWithClock();
+		} finally {
+			MessageSelector.clearVegaClock();
+		}
+	}
+
+	private void doRunSingleFileWithClock() throws IOException {
 		assertFalse(getPumlSource().isEmpty(), "PlantUML source in " + getDisplayPath());
 
 		final String source = getPumlSourceAsString();

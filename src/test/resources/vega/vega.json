@@ -532,6 +532,7 @@
         "java.base/java.util.Objects.checkIndex(Objects.java)",
         "java.base/java.util.ArrayList.get(ArrayList.java)",
         "java.base/java.util.Collections$UnmodifiableList.get(Collections.java)",
+        "test.vega.VegaInputFile.doRunSingleFileWithClock(VegaInputFile.java)",
         "test.vega.VegaInputFile.doRunSingleFile(VegaInputFile.java)",
         "test.vega.VegaInputFile.lambda$(VegaInputFile.java)"
       ]
@@ -1936,6 +1937,7 @@
         "net.sourceforge.plantuml.UgDiagram.exportDiagram(UgDiagram.java)",
         "net.sourceforge.plantuml.SourceStringReader.outputImage(SourceStringReader.java)",
         "test.vega.VegaInputFile.renderCapturingStderr(VegaInputFile.java)",
+        "test.vega.VegaInputFile.doRunSingleFileWithClock(VegaInputFile.java)",
         "test.vega.VegaInputFile.doRunSingleFile(VegaInputFile.java)",
         "test.vega.VegaInputFile.lambda$(VegaInputFile.java)"
       ]
@@ -1955,6 +1957,7 @@
         "net.sourceforge.plantuml.command.PSystemCommandFactory.createSystem(PSystemCommandFactory.java)",
         "net.sourceforge.plantuml.PSystemBuilder.createPSystem(PSystemBuilder.java)",
         "net.sourceforge.plantuml.BlockUml.getDiagram(BlockUml.java)",
+        "test.vega.VegaInputFile.doRunSingleFileWithClock(VegaInputFile.java)",
         "test.vega.VegaInputFile.doRunSingleFile(VegaInputFile.java)",
         "test.vega.VegaInputFile.lambda$(VegaInputFile.java)"
       ]
@@ -1978,6 +1981,7 @@
         "net.sourceforge.plantuml.command.PSystemCommandFactory.createSystem(PSystemCommandFactory.java)",
         "net.sourceforge.plantuml.PSystemBuilder.createPSystem(PSystemBuilder.java)",
         "net.sourceforge.plantuml.BlockUml.getDiagram(BlockUml.java)",
+        "test.vega.VegaInputFile.doRunSingleFileWithClock(VegaInputFile.java)",
         "test.vega.VegaInputFile.doRunSingleFile(VegaInputFile.java)",
         "test.vega.VegaInputFile.lambda$(VegaInputFile.java)"
       ]
@@ -2101,6 +2105,62 @@
       "description": "(EBNF)",
       "tag": "ebnf",
       "diagram_class": "PSystemEbnf"
+    },
+    {
+      "file": "error-messages/M01-patreon.puml",
+      "folder": "error-messages",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "error-messages/M02-liberapay.puml",
+      "folder": "error-messages",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "error-messages/M03-github-sponsors.puml",
+      "folder": "error-messages",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "error-messages/M04-arecibo.puml",
+      "folder": "error-messages",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "error-messages/M05-github-sponsors-before-arecibo.puml",
+      "folder": "error-messages",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "error-messages/M06-no-rule.puml",
+      "folder": "error-messages",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "error-messages/M07-no-clock.puml",
+      "folder": "error-messages",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "error-messages/M08-text-output.puml",
+      "folder": "error-messages",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
     },
     {
       "file": "error-text/E01-sequence-syntax-error.puml",
@@ -3883,13 +3943,10 @@
       "message": "DEBUG output should not contain 'hello' for src/test/resources/vega/mvp/hello-debug-skipped.puml [image 1] ==> expected: <false> but was: <true>",
       "stacktrace": [
         "org.opentest4j.AssertionFailedError: DEBUG output should not contain 'hello' for src/test/resources/vega/mvp/hello-debug-skipped.puml [image 1] ==> expected: <false> but was: <true>",
-        "org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java)",
-        "org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java)",
-        "org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java)",
-        "org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java)",
         "org.junit.jupiter.api.Assertions.assertFalse(Assertions.java)",
         "test.vega.VegaCheckerDebug.checkDebugContains(VegaCheckerDebug.java)",
         "test.vega.VegaCheckerDebug.checkOutput(VegaCheckerDebug.java)",
+        "test.vega.VegaInputFile.doRunSingleFileWithClock(VegaInputFile.java)",
         "test.vega.VegaInputFile.doRunSingleFile(VegaInputFile.java)",
         "test.vega.VegaInputFile.lambda$(VegaInputFile.java)"
       ]
@@ -4377,6 +4434,34 @@
       "status": "pass",
       "description": "(2 entities)",
       "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group1068/port_labels_do_not_overlap.puml",
+      "folder": "nonreg/group1068",
+      "status": "pass",
+      "description": "(12 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group1602/portout_to_nested_portin.puml",
+      "folder": "nonreg/group1602",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group1602/portouts_below_port_only_children.puml",
+      "folder": "nonreg/group1602",
+      "status": "pass",
+      "description": "(8 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group2032/left_to_right_portouts.puml",
+      "folder": "nonreg/group2032",
+      "status": "pass",
+      "description": "(6 entities)",
+      "diagram_class": "DescriptionDiagram"
     },
     {
       "file": "nonreg/group20505/min_width_center.puml",
@@ -7220,6 +7305,7 @@
         "net.sourceforge.plantuml.UgDiagram.exportDiagram(UgDiagram.java)",
         "net.sourceforge.plantuml.SourceStringReader.outputImage(SourceStringReader.java)",
         "test.vega.VegaInputFile.renderCapturingStderr(VegaInputFile.java)",
+        "test.vega.VegaInputFile.doRunSingleFileWithClock(VegaInputFile.java)",
         "test.vega.VegaInputFile.doRunSingleFile(VegaInputFile.java)",
         "test.vega.VegaInputFile.lambda$(VegaInputFile.java)"
       ]
@@ -7255,6 +7341,7 @@
         "net.sourceforge.plantuml.command.PSystemCommandFactory.createSystem(PSystemCommandFactory.java)",
         "net.sourceforge.plantuml.PSystemBuilder.createPSystem(PSystemBuilder.java)",
         "net.sourceforge.plantuml.BlockUml.getDiagram(BlockUml.java)",
+        "test.vega.VegaInputFile.doRunSingleFileWithClock(VegaInputFile.java)",
         "test.vega.VegaInputFile.doRunSingleFile(VegaInputFile.java)",
         "test.vega.VegaInputFile.lambda$(VegaInputFile.java)"
       ]
@@ -7362,6 +7449,7 @@
         "net.sourceforge.plantuml.command.PSystemCommandFactory.createSystem(PSystemCommandFactory.java)",
         "net.sourceforge.plantuml.PSystemBuilder.createPSystem(PSystemBuilder.java)",
         "net.sourceforge.plantuml.BlockUml.getDiagram(BlockUml.java)",
+        "test.vega.VegaInputFile.doRunSingleFileWithClock(VegaInputFile.java)",
         "test.vega.VegaInputFile.doRunSingleFile(VegaInputFile.java)",
         "test.vega.VegaInputFile.lambda$(VegaInputFile.java)"
       ]
@@ -7624,6 +7712,7 @@
         "net.sourceforge.plantuml.UgDiagram.exportDiagram(UgDiagram.java)",
         "net.sourceforge.plantuml.SourceStringReader.outputImage(SourceStringReader.java)",
         "test.vega.VegaInputFile.renderCapturingStderr(VegaInputFile.java)",
+        "test.vega.VegaInputFile.doRunSingleFileWithClock(VegaInputFile.java)",
         "test.vega.VegaInputFile.doRunSingleFile(VegaInputFile.java)",
         "test.vega.VegaInputFile.lambda$(VegaInputFile.java)"
       ]
@@ -11432,8 +11521,8 @@
     }
   ],
   "summary": {
-    "total": 1593,
-    "passed": 1588,
+    "total": 1605,
+    "passed": 1600,
     "failed": 0,
     "skipped": 5
   }

@@ -44,7 +44,6 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-import net.atmp.PixelImage;
 import net.sourceforge.plantuml.ErrorUml;
 import net.sourceforge.plantuml.FileFormat;
 import net.sourceforge.plantuml.FileFormatOption;
@@ -56,28 +55,18 @@ import net.sourceforge.plantuml.core.ImageData;
 import net.sourceforge.plantuml.core.UmlSource;
 import net.sourceforge.plantuml.crash.ReportLog;
 import net.sourceforge.plantuml.eggs.PSystemWelcome;
-import net.sourceforge.plantuml.flashcode.FlashCodeFactory;
-import net.sourceforge.plantuml.klimt.AffineTransformType;
-import net.sourceforge.plantuml.klimt.awt.PortableImage;
-import net.sourceforge.plantuml.klimt.awt.XColor;
-import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.HColorSet;
-import net.sourceforge.plantuml.klimt.color.HColorSimple;
+import net.sourceforge.plantuml.error.messages.MessageRenderer;
+import net.sourceforge.plantuml.error.messages.MessageRule;
+import net.sourceforge.plantuml.error.messages.MessageSelector;
 import net.sourceforge.plantuml.klimt.color.HColors;
-import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
-import net.sourceforge.plantuml.klimt.font.UFont;
-import net.sourceforge.plantuml.klimt.font.UFontFactory;
 import net.sourceforge.plantuml.klimt.geom.GraphicPosition;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
-import net.sourceforge.plantuml.klimt.geom.VerticalAlignment;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.shape.GraphicStrings;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.TextBlockRaw;
 import net.sourceforge.plantuml.klimt.shape.TextBlockUtils;
-import net.sourceforge.plantuml.klimt.shape.UImage;
-import net.sourceforge.plantuml.klimt.sprite.SpriteContainerEmpty;
 import net.sourceforge.plantuml.log.Logme;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 import net.sourceforge.plantuml.security.SecurityUtils;
@@ -85,17 +74,9 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.text.BackSlash;
 import net.sourceforge.plantuml.text.StringLocated;
 import net.sourceforge.plantuml.utils.LineLocation;
-import net.sourceforge.plantuml.version.LicenseInfo;
-import net.sourceforge.plantuml.version.PSystemVersion;
 import net.sourceforge.plantuml.version.Version;
 
 public abstract class PSystemError extends UgDiagram {
-
-	private static boolean disableTimeBasedErrorDecorations = false;
-
-	public static void disableTimeBasedErrorDecorations() {
-		PSystemError.disableTimeBasedErrorDecorations = true;
-	}
 
 	protected List<StringLocated> trace;
 	protected ErrorUml singleError;
@@ -163,7 +144,8 @@ public abstract class PSystemError extends UgDiagram {
 		return result.asList();
 	}
 
-	// Where the error was found, the source up to the faulty line, that line underlined, and
+	// Where the error was found, the source up to the faulty line, that line
+	// underlined, and
 	// the message
 	public List<String> getPureAsciiFormatted() {
 		final List<String> result = getTextFromStack();
@@ -191,9 +173,10 @@ public abstract class PSystemError extends UgDiagram {
 	}
 
 	/**
-	 * ATXT and UTXT: the error as plain text (see {@link #getPureAsciiFormatted}). The
-	 * graphical image drawn as text would be as wide as its pixels, and would put the message
-	 * at the very end, under the welcome text added to a short source.
+	 * ATXT and UTXT: the error as plain text (see {@link #getPureAsciiFormatted}).
+	 * The graphical image drawn as text would be as wide as its pixels, and would
+	 * put the message at the very end, under the welcome text added to a short
+	 * source.
 	 */
 	@Override
 	protected ImageData exportTxt(OutputStream os, int index, FileFormat fileFormat) throws IOException {
@@ -257,24 +240,28 @@ public abstract class PSystemError extends UgDiagram {
 	public TextBlock getTextBlock(int num, FileFormatOption fileFormatOption) throws IOException {
 		TextBlock result = getGraphicalFormatted();
 
-		if (!TeaVM.isTeaVM() && !Logme.MODE_VEGA) {
+		if (!TeaVM.isTeaVM() && !Logme.MODE_VEGA)
 			if (getSource().getTotalLineCountLessThan5())
 				result = addWelcome(result);
 
-			final int min = (int) (System.currentTimeMillis() / 60000L) % 60;
-			if (disableTimeBasedErrorDecorations) {
-				// do nothing
-			} else if (min == 1 || min == 8 || min == 13 || min == 55)
-				result = addMessagePatreon(result);
-			else if (min == 15)
-				result = addMessageLiberapay(result);
-			else if (min == 30 || min == 39 || min == 48)
-				result = addMessageDedication(result);
-			else if (getSource().containsIgnoreCase("arecibo"))
-				result = addMessageArecibo(result);
+		// MessageSelector decides, Vega mode included (see its Vega clock)
+		result = addMessage(result);
 
-		}
 		return result;
+	}
+
+	// The message of messages.yaml chosen right now, if any: drawing it never breaks the error diagram
+	private TextBlock addMessage(TextBlock result) {
+		try {
+			final MessageRule rule = MessageSelector.selectNow(getSource());
+			if (rule == null)
+				return result;
+
+			return MessageRenderer.decorate(result, rule);
+		} catch (RuntimeException e) {
+			Logme.error(e);
+			return result;
+		}
 	}
 
 	private void append(List<String> result, LineLocation lineLocation) {
@@ -303,114 +290,6 @@ public abstract class PSystemError extends UgDiagram {
 	private TextBlock addWelcome(final TextBlock result) {
 		final TextBlock welcome = getWelcome();
 		return TextBlockUtils.mergeTB(welcome, result, HorizontalAlignment.LEFT);
-	}
-
-	private TextBlock addMessageLiberapay(final TextBlock source) throws IOException {
-		if (LicenseInfo.retrieveNamedOrDistributorQuickIsValid())
-			return source;
-
-		final TextBlock message = getMessageLiberapay();
-		TextBlock result = TextBlockUtils.mergeTB(message, source, HorizontalAlignment.LEFT);
-		result = TextBlockUtils.mergeTB(result, message, HorizontalAlignment.LEFT);
-		return result;
-	}
-
-	private TextBlock addMessagePatreon(final TextBlock source) throws IOException {
-		if (LicenseInfo.retrieveNamedOrDistributorQuickIsValid())
-			return source;
-
-		final TextBlock message = getMessagePatreon();
-		TextBlock result = TextBlockUtils.mergeTB(message, source, HorizontalAlignment.LEFT);
-		result = TextBlockUtils.mergeTB(result, message, HorizontalAlignment.LEFT);
-		return result;
-	}
-
-	private TextBlock addMessageDedication(final TextBlock source) throws IOException {
-		if (LicenseInfo.retrieveNamedOrDistributorQuickIsValid())
-			return source;
-
-		final TextBlock message = getMessageDedication();
-		TextBlock result = TextBlockUtils.mergeTB(message, source, HorizontalAlignment.LEFT);
-		return result;
-	}
-
-	private TextBlock addMessageArecibo(final TextBlock source) throws IOException {
-		final UImage message = new UImage(
-				new PixelImage(PSystemVersion.getArecibo(), AffineTransformType.TYPE_BILINEAR));
-		return TextBlockUtils.mergeLR(source, message, VerticalAlignment.TOP);
-	}
-
-	private TextBlock getMessageDedication() {
-		final HColorSimple backColor = (HColorSimple) HColorSet.instance().getColorOrWhite("#eae2c9");
-
-		final PortableImage qrcode = smaller(FlashCodeFactory.getFlashCodeUtils()
-				.exportFlashcode("https://plantuml.com/dedication", XColor.BLACK, backColor.getAwtColor()));
-		final Display disp = Display.create("<b>Add your own dedication into PlantUML", " ", "For just $5 per month!",
-				"Details on <i>[[https://plantuml.com/dedication]]");
-
-		final UFont font = UFontFactory.sansSerif(14);
-		final FontConfiguration fc = FontConfiguration.create(font, HColors.BLACK, HColors.BLACK, null);
-		final TextBlock text = TextBlockUtils
-				.withMargin(disp.create(fc, HorizontalAlignment.LEFT, new SpriteContainerEmpty()), 10, 0);
-		final TextBlock result;
-		if (qrcode == null) {
-			result = text;
-		} else {
-			final UImage qr = new UImage(new PixelImage(qrcode, AffineTransformType.TYPE_NEAREST_NEIGHBOR)).scale(3);
-			result = TextBlockUtils.mergeLR(text, qr, VerticalAlignment.CENTER);
-		}
-		return TextBlockUtils.addBackcolor(result, backColor);
-
-	}
-
-	private TextBlock getMessageAdopt() {
-		final HColor backColor = HColorSet.instance().getColorOrWhite("#eff4d2");
-
-		final Display disp = Display.create("<b>Adopt-a-Word and put your message here!", " ",
-				"Details on <i>[[https://plantuml.com/adopt]]", " ");
-
-		final UFont font = UFontFactory.sansSerif(14);
-		final FontConfiguration fc = FontConfiguration.create(font, HColors.BLACK, HColors.BLACK, null);
-		final TextBlock text = TextBlockUtils
-				.withMargin(disp.create(fc, HorizontalAlignment.LEFT, new SpriteContainerEmpty()), 10, 0);
-		final TextBlock result;
-		result = text;
-		return TextBlockUtils.addBackcolor(result, backColor);
-
-	}
-
-	private TextBlock getMessagePatreon() {
-		return buildMessageWithQrcode(PSystemVersion.getTime01(), "https://plantuml.com/patreon");
-	}
-
-	private TextBlock getMessageLiberapay() {
-		return buildMessageWithQrcode(PSystemVersion.getTime15(), "https://plantuml.com/lp");
-	}
-
-	private TextBlock buildMessageWithQrcode(PortableImage banner, String url) {
-		final UImage message = new UImage(new PixelImage(banner, AffineTransformType.TYPE_BILINEAR));
-		final XColor back = XColor.from(message.getImage(1).getRGB(0, 0));
-		final HColor backColor = HColors.simple(back);
-
-		final PortableImage qrcode = smaller(
-				FlashCodeFactory.getFlashCodeUtils().exportFlashcode(url, XColor.BLACK, XColor.WHITE));
-
-		TextBlock result;
-		if (qrcode == null) {
-			result = message;
-		} else {
-			final UImage qr = new UImage(new PixelImage(qrcode, AffineTransformType.TYPE_NEAREST_NEIGHBOR)).scale(2);
-			result = TextBlockUtils.mergeLR(message, qr, VerticalAlignment.CENTER);
-		}
-		return TextBlockUtils.addBackcolor(TextBlockUtils.withMargin(result, 1, 1), backColor);
-	}
-
-	private PortableImage smaller(PortableImage im) {
-		if (im == null)
-			return null;
-
-		final int nb = 1;
-		return im.getSubimage(nb, nb, im.getWidth() - 2 * nb, im.getHeight() - 2 * nb);
 	}
 
 	public int score() {

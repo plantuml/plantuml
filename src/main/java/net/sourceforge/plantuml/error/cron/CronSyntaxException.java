@@ -30,48 +30,18 @@
  *
  *
  * Original Author:  Arnaud Roques
- * 
  *
  */
-package net.sourceforge.plantuml.dedication;
+package net.sourceforge.plantuml.error.cron;
 
-import java.io.ByteArrayInputStream;
+/**
+ * Raised when a cron expression does not follow the syntax described in
+ * {@code docs/MESSAGES_ERREUR.md}.
+ */
+public class CronSyntaxException extends Exception {
 
-import net.sourceforge.plantuml.klimt.awt.PortableImage;
-import net.sourceforge.plantuml.log.Logme;
-import net.sourceforge.plantuml.security.SFile;
-
-public class DedicationSimple implements Dedication {
-
-	private final byte encrypted[];
-	private final String sentence;
-
-	public DedicationSimple(byte encrypted[], String sentence) {
-		this.encrypted = encrypted;
-		this.sentence = sentence;
-	}
-
-	public synchronized PortableImage getImage(TinyHashableString sentence) {
-		if (same(this.sentence, sentence.getSentence()) == false)
-			return null;
-
-		try {
-			byte[] current = encrypted.clone();
-
-			final RBlocks init = RBlocks.readFrom(current, 513);
-			final RBlocks decoded = init.change(E, N);
-			current = decoded.toByteArray(512);
-			return SFile.getImageFromWebpButHeader(new ByteArrayInputStream(current));
-		} catch (Throwable t) {
-			Logme.error(t);
-			return null;
-		}
-	}
-
-	private boolean same(String s1, String s2) {
-		s1 = s1.replaceAll("[^\\p{L}0-9]+", "");
-		s2 = s2.replaceAll("[^\\p{L}0-9]+", "");
-		return s1.equalsIgnoreCase(s2);
+	public CronSyntaxException(String message) {
+		super(message);
 	}
 
 }

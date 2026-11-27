@@ -30,24 +30,28 @@
  *
  *
  * Original Author:  Arnaud Roques
- * 
  *
  */
-package net.sourceforge.plantuml.dedication;
+package net.sourceforge.plantuml.error.messages;
 
-import net.sourceforge.plantuml.command.PSystemSingleLineFactory;
-import net.sourceforge.plantuml.core.Diagram;
-import net.sourceforge.plantuml.core.UmlSource;
-import net.sourceforge.plantuml.klimt.awt.PortableImage;
-import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
+/**
+ * Where a message is placed around the error diagram.
+ */
+public enum MessagePosition {
 
-public class PSystemDedicationFactory extends PSystemSingleLineFactory {
+	TOP("top"), BOTTOM("bottom"), TOP_BOTTOM("top-bottom"), RIGHT("right");
 
-	@Override
-	protected Diagram executeLine(UmlSource source, String line, PreprocessingArtifact preprocessing) {
-		final PortableImage dedication = Dedications.get(line);
-		if (dedication != null)
-			return new PSystemDedication(source, dedication, preprocessing);
+	private final String yamlName;
+
+	private MessagePosition(String yamlName) {
+		this.yamlName = yamlName;
+	}
+
+	/** The value written in messages.yaml, or null when unknown. */
+	static MessagePosition fromYaml(String value) {
+		for (MessagePosition p : values())
+			if (p.yamlName.equals(value))
+				return p;
 
 		return null;
 	}
