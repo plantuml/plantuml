@@ -3883,6 +3883,10 @@
       "message": "DEBUG output should not contain 'hello' for src/test/resources/vega/mvp/hello-debug-skipped.puml [image 1] ==> expected: <false> but was: <true>",
       "stacktrace": [
         "org.opentest4j.AssertionFailedError: DEBUG output should not contain 'hello' for src/test/resources/vega/mvp/hello-debug-skipped.puml [image 1] ==> expected: <false> but was: <true>",
+        "org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java)",
+        "org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java)",
+        "org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java)",
+        "org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java)",
         "org.junit.jupiter.api.Assertions.assertFalse(Assertions.java)",
         "test.vega.VegaCheckerDebug.checkDebugContains(VegaCheckerDebug.java)",
         "test.vega.VegaCheckerDebug.checkOutput(VegaCheckerDebug.java)",
@@ -6745,6 +6749,34 @@
       "folder": "nonreg/simple",
       "status": "pass",
       "description": "(6 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/smetana-input-order/empty_package_after_leaves_in_cluster.puml",
+      "folder": "nonreg/smetana-input-order",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/smetana-input-order/empty_package_before_root_entities.puml",
+      "folder": "nonreg/smetana-input-order",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/smetana-input-order/hidden_left_chain_in_nested_components.puml",
+      "folder": "nonreg/smetana-input-order",
+      "status": "pass",
+      "description": "(7 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/smetana-input-order/packed_group_keeps_its_position.puml",
+      "folder": "nonreg/smetana-input-order",
+      "status": "pass",
+      "description": "(3 entities)",
       "diagram_class": "ClassDiagram"
     },
     {
@@ -11400,8 +11432,8 @@
     }
   ],
   "summary": {
-    "total": 1589,
-    "passed": 1584,
+    "total": 1593,
+    "passed": 1588,
     "failed": 0,
     "skipped": 5
   }
