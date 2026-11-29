@@ -98,30 +98,35 @@ import net.sourceforge.plantuml.openiconic.OpenIconic;
 <span class="fc" id="L98">		builtinExt(&quot;card_file_box&quot;, &quot;sql&quot;, &quot;db&quot;, &quot;sqlite&quot;);</span>
 <span class="fc" id="L99">		builtinExt(&quot;scroll&quot;, &quot;log&quot;);</span>
 <span class="fc" id="L100">		builtinExt(&quot;lock&quot;, &quot;lock&quot;);</span>
-<span class="fc" id="L101">		builtinExt(&quot;key&quot;, &quot;pem&quot;, &quot;crt&quot;, &quot;cer&quot;, &quot;key&quot;, &quot;p12&quot;, &quot;jks&quot;);</span>
-<span class="fc" id="L102">		builtinExt(&quot;musical_note&quot;, &quot;mp3&quot;, &quot;wav&quot;, &quot;ogg&quot;, &quot;flac&quot;, &quot;m4a&quot;);</span>
-<span class="fc" id="L103">		builtinExt(&quot;clapper&quot;, &quot;mp4&quot;, &quot;avi&quot;, &quot;mov&quot;, &quot;mkv&quot;, &quot;webm&quot;);</span>
+<span class="fc" id="L101">		builtinExt(&quot;key&quot;, &quot;pem&quot;, &quot;crt&quot;, &quot;cer&quot;, &quot;key&quot;, &quot;csr&quot;, &quot;crl&quot;, &quot;p7b&quot;, &quot;p7c&quot;, &quot;p8&quot;, &quot;p10&quot;, &quot;privkey&quot;, &quot;jwk&quot;);</span>
+<span class="fc" id="L102">		builtinExt(&quot;unlock&quot;, &quot;pubkey&quot;);</span>
+<span class="fc" id="L103">		builtinExt(&quot;closed_lock_with_key&quot;, &quot;p12&quot;, &quot;jks&quot;, &quot;ks&quot;, &quot;jceks&quot;, &quot;bks&quot;, &quot;uber&quot;, &quot;bcfks&quot;, &quot;pfx&quot;, &quot;pgp&quot;,</span>
+				 &quot;gpg&quot;, &quot;asc&quot;, &quot;p7m&quot;, &quot;jwe&quot;, &quot;jwks&quot;, &quot;jwt&quot;);
+<span class="fc" id="L105">		builtinExt(&quot;lock_with_ink_pen&quot;, &quot;p7r&quot;, &quot;p7s&quot;, &quot;sig&quot;, &quot;jws&quot;);</span>
+<span class="fc" id="L106">		builtinExt(&quot;musical_note&quot;, &quot;mp3&quot;, &quot;wav&quot;, &quot;ogg&quot;, &quot;flac&quot;, &quot;m4a&quot;);</span>
+<span class="fc" id="L107">		builtinExt(&quot;clapper&quot;, &quot;mp4&quot;, &quot;avi&quot;, &quot;mov&quot;, &quot;mkv&quot;, &quot;webm&quot;);</span>
 
-<span class="fc" id="L105">		builtinName(&quot;whale&quot;, &quot;dockerfile&quot;, &quot;docker-compose.yml&quot;, &quot;docker-compose.yaml&quot;, &quot;compose.yaml&quot;);</span>
-<span class="fc" id="L106">		builtinName(&quot;hammer&quot;, &quot;makefile&quot;, &quot;build.xml&quot;);</span>
-<span class="fc" id="L107">		builtinName(&quot;scroll&quot;, &quot;license&quot;, &quot;licence&quot;, &quot;copying&quot;);</span>
-<span class="fc" id="L108">		builtinName(&quot;memo&quot;, &quot;readme&quot;);</span>
-<span class="fc" id="L109">		builtinName(&quot;see_no_evil&quot;, &quot;.gitignore&quot;, &quot;.dockerignore&quot;);</span>
-<span class="fc" id="L110">	}</span>
-
-	private static void builtinExt(String emoji, String... extensions) {
-<span class="fc bfc" id="L113" title="All 2 branches covered.">		for (String ext : extensions)</span>
-<span class="fc" id="L114">			BUILTIN_EXT.put(ext, &quot;&lt;:&quot; + emoji + &quot;:&gt;&quot;);</span>
+<span class="fc" id="L109">		builtinName(&quot;whale&quot;, &quot;dockerfile&quot;, &quot;docker-compose.yml&quot;, &quot;docker-compose.yaml&quot;, &quot;compose.yaml&quot;);</span>
+<span class="fc" id="L110">		builtinName(&quot;hammer&quot;, &quot;makefile&quot;, &quot;build.xml&quot;);</span>
+<span class="fc" id="L111">		builtinName(&quot;scroll&quot;, &quot;license&quot;, &quot;licence&quot;, &quot;copying&quot;);</span>
+<span class="fc" id="L112">		builtinName(&quot;memo&quot;, &quot;readme&quot;);</span>
+<span class="fc" id="L113">		builtinName(&quot;see_no_evil&quot;, &quot;.gitignore&quot;, &quot;.dockerignore&quot;);</span>
+<span class="fc" id="L114">		builtinName(&quot;monkey_face&quot;, &quot;.gitattributes&quot;);</span>
 <span class="fc" id="L115">	}</span>
 
-	private static void builtinName(String emoji, String... names) {
-<span class="fc bfc" id="L118" title="All 2 branches covered.">		for (String name : names)</span>
-<span class="fc" id="L119">			BUILTIN_NAME.put(name, &quot;&lt;:&quot; + emoji + &quot;:&gt;&quot;);</span>
+	private static void builtinExt(String emoji, String... extensions) {
+<span class="fc bfc" id="L118" title="All 2 branches covered.">		for (String ext : extensions)</span>
+<span class="fc" id="L119">			BUILTIN_EXT.put(ext, &quot;&lt;:&quot; + emoji + &quot;:&gt;&quot;);</span>
 <span class="fc" id="L120">	}</span>
 
-<span class="fc" id="L122">	private final Map&lt;String, String&gt; userExt = new HashMap&lt;&gt;();</span>
-<span class="fc" id="L123">	private final Map&lt;String, String&gt; userFileName = new HashMap&lt;&gt;();</span>
-<span class="fc" id="L124">	private final Map&lt;String, String&gt; userFolderName = new HashMap&lt;&gt;();</span>
+	private static void builtinName(String emoji, String... names) {
+<span class="fc bfc" id="L123" title="All 2 branches covered.">		for (String name : names)</span>
+<span class="fc" id="L124">			BUILTIN_NAME.put(name, &quot;&lt;:&quot; + emoji + &quot;:&gt;&quot;);</span>
+<span class="fc" id="L125">	}</span>
+
+<span class="fc" id="L127">	private final Map&lt;String, String&gt; userExt = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L128">	private final Map&lt;String, String&gt; userFileName = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L129">	private final Map&lt;String, String&gt; userFolderName = new HashMap&lt;&gt;();</span>
 	private String userAnyFile;
 	private String userAnyFolder;
 
@@ -131,64 +136,64 @@ import net.sourceforge.plantuml.openiconic.OpenIconic;
 	 * @return false if the line is not a declaration
 	 */
 	public boolean declare(String line) {
-<span class="fc" id="L134">		final Matcher m = DECLARATION.matcher(line.trim());</span>
-<span class="fc bfc" id="L135" title="All 2 branches covered.">		if (m.find() == false)</span>
-<span class="fc" id="L136">			return false;</span>
-<span class="fc" id="L137">		final String pattern = m.group(1);</span>
-<span class="fc" id="L138">		final String icon = toCreole(m.group(2));</span>
-<span class="pc bpc" id="L139" title="1 of 2 branches missed.">		if (icon == null)</span>
-<span class="nc" id="L140">			return false;</span>
+<span class="fc" id="L139">		final Matcher m = DECLARATION.matcher(line.trim());</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">		if (m.find() == false)</span>
+<span class="fc" id="L141">			return false;</span>
+<span class="fc" id="L142">		final String pattern = m.group(1);</span>
+<span class="fc" id="L143">		final String icon = toCreole(m.group(2));</span>
+<span class="pc bpc" id="L144" title="1 of 2 branches missed.">		if (icon == null)</span>
+<span class="nc" id="L145">			return false;</span>
 
-<span class="pc bpc" id="L142" title="1 of 2 branches missed.">		if (pattern.equals(&quot;*&quot;))</span>
-<span class="nc" id="L143">			userAnyFile = icon;</span>
-<span class="fc bfc" id="L144" title="All 2 branches covered.">		else if (pattern.equals(&quot;*/&quot;))</span>
-<span class="fc" id="L145">			userAnyFolder = icon;</span>
-<span class="fc bfc" id="L146" title="All 2 branches covered.">		else if (pattern.startsWith(&quot;*.&quot;))</span>
-<span class="fc" id="L147">			userExt.put(lower(pattern.substring(2)), icon);</span>
-<span class="pc bpc" id="L148" title="5 of 6 branches missed.">		else if (pattern.startsWith(&quot;.&quot;) &amp;&amp; pattern.length() &gt; 1 &amp;&amp; pattern.endsWith(&quot;/&quot;) == false) {</span>
+<span class="pc bpc" id="L147" title="1 of 2 branches missed.">		if (pattern.equals(&quot;*&quot;))</span>
+<span class="nc" id="L148">			userAnyFile = icon;</span>
+<span class="fc bfc" id="L149" title="All 2 branches covered.">		else if (pattern.equals(&quot;*/&quot;))</span>
+<span class="fc" id="L150">			userAnyFolder = icon;</span>
+<span class="fc bfc" id="L151" title="All 2 branches covered.">		else if (pattern.startsWith(&quot;*.&quot;))</span>
+<span class="fc" id="L152">			userExt.put(lower(pattern.substring(2)), icon);</span>
+<span class="pc bpc" id="L153" title="5 of 6 branches missed.">		else if (pattern.startsWith(&quot;.&quot;) &amp;&amp; pattern.length() &gt; 1 &amp;&amp; pattern.endsWith(&quot;/&quot;) == false) {</span>
 			// &quot;.env&quot; is both an extension and the name of a dot file
-<span class="nc" id="L150">			userExt.put(lower(pattern.substring(1)), icon);</span>
-<span class="nc" id="L151">			userFileName.put(lower(pattern), icon);</span>
+<span class="nc" id="L155">			userExt.put(lower(pattern.substring(1)), icon);</span>
+<span class="nc" id="L156">			userFileName.put(lower(pattern), icon);</span>
 		}
-<span class="fc bfc" id="L153" title="All 2 branches covered.">		else if (pattern.endsWith(&quot;/&quot;))</span>
-<span class="fc" id="L154">			userFolderName.put(lower(pattern.substring(0, pattern.length() - 1)), icon);</span>
+<span class="fc bfc" id="L158" title="All 2 branches covered.">		else if (pattern.endsWith(&quot;/&quot;))</span>
+<span class="fc" id="L159">			userFolderName.put(lower(pattern.substring(0, pattern.length() - 1)), icon);</span>
 		else
-<span class="fc" id="L156">			userFileName.put(lower(pattern), icon);</span>
-<span class="fc" id="L157">		return true;</span>
+<span class="fc" id="L161">			userFileName.put(lower(pattern), icon);</span>
+<span class="fc" id="L162">		return true;</span>
 	}
 
 	/**
 	 * @return the creole text of the icon, empty for no icon at all
 	 */
 	public String getIcon(FEntry entry) {
-<span class="fc bfc" id="L164" title="All 2 branches covered.">		if (entry.getIcon() != null) {</span>
-<span class="fc" id="L165">			final String explicit = toCreole(entry.getIcon());</span>
-<span class="pc bpc" id="L166" title="1 of 2 branches missed.">			if (explicit != null)</span>
-<span class="fc" id="L167">				return explicit;</span>
+<span class="fc bfc" id="L169" title="All 2 branches covered.">		if (entry.getIcon() != null) {</span>
+<span class="fc" id="L170">			final String explicit = toCreole(entry.getIcon());</span>
+<span class="pc bpc" id="L171" title="1 of 2 branches missed.">			if (explicit != null)</span>
+<span class="fc" id="L172">				return explicit;</span>
 		}
-<span class="fc" id="L169">		final String name = lower(entry.getName());</span>
-<span class="fc bfc" id="L170" title="All 2 branches covered.">		if (entry.isFolder()) {</span>
-<span class="fc bfc" id="L171" title="All 2 branches covered.">			if (userFolderName.containsKey(name))</span>
-<span class="fc" id="L172">				return userFolderName.get(name);</span>
-<span class="fc bfc" id="L173" title="All 2 branches covered.">			if (userAnyFolder != null)</span>
-<span class="fc" id="L174">				return userAnyFolder;</span>
-<span class="fc" id="L175">			return DEFAULT_FOLDER;</span>
+<span class="fc" id="L174">		final String name = lower(entry.getName());</span>
+<span class="fc bfc" id="L175" title="All 2 branches covered.">		if (entry.isFolder()) {</span>
+<span class="fc bfc" id="L176" title="All 2 branches covered.">			if (userFolderName.containsKey(name))</span>
+<span class="fc" id="L177">				return userFolderName.get(name);</span>
+<span class="fc bfc" id="L178" title="All 2 branches covered.">			if (userAnyFolder != null)</span>
+<span class="fc" id="L179">				return userAnyFolder;</span>
+<span class="fc" id="L180">			return DEFAULT_FOLDER;</span>
 		}
 
-<span class="fc bfc" id="L178" title="All 2 branches covered.">		if (userFileName.containsKey(name))</span>
-<span class="fc" id="L179">			return userFileName.get(name);</span>
-<span class="fc" id="L180">		String found = byExtension(name, userExt);</span>
-<span class="fc bfc" id="L181" title="All 2 branches covered.">		if (found != null)</span>
-<span class="fc" id="L182">			return found;</span>
-<span class="pc bpc" id="L183" title="1 of 2 branches missed.">		if (userAnyFile != null)</span>
-<span class="nc" id="L184">			return userAnyFile;</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">		if (userFileName.containsKey(name))</span>
+<span class="fc" id="L184">			return userFileName.get(name);</span>
+<span class="fc" id="L185">		String found = byExtension(name, userExt);</span>
+<span class="fc bfc" id="L186" title="All 2 branches covered.">		if (found != null)</span>
+<span class="fc" id="L187">			return found;</span>
+<span class="pc bpc" id="L188" title="1 of 2 branches missed.">		if (userAnyFile != null)</span>
+<span class="nc" id="L189">			return userAnyFile;</span>
 
-<span class="fc bfc" id="L186" title="All 2 branches covered.">		if (BUILTIN_NAME.containsKey(name))</span>
-<span class="fc" id="L187">			return BUILTIN_NAME.get(name);</span>
-<span class="fc" id="L188">		found = byExtension(name, BUILTIN_EXT);</span>
-<span class="fc bfc" id="L189" title="All 2 branches covered.">		if (found != null)</span>
-<span class="fc" id="L190">			return found;</span>
-<span class="fc" id="L191">		return DEFAULT_FILE;</span>
+<span class="fc bfc" id="L191" title="All 2 branches covered.">		if (BUILTIN_NAME.containsKey(name))</span>
+<span class="fc" id="L192">			return BUILTIN_NAME.get(name);</span>
+<span class="fc" id="L193">		found = byExtension(name, BUILTIN_EXT);</span>
+<span class="fc bfc" id="L194" title="All 2 branches covered.">		if (found != null)</span>
+<span class="fc" id="L195">			return found;</span>
+<span class="fc" id="L196">		return DEFAULT_FILE;</span>
 	}
 
 	/**
@@ -196,18 +201,18 @@ import net.sourceforge.plantuml.openiconic.OpenIconic;
 	 * {@code gz}.
 	 */
 	private static String byExtension(String name, Map&lt;String, String&gt; map) {
-<span class="fc" id="L199">		int x = name.indexOf('.', 1);</span>
-<span class="fc bfc" id="L200" title="All 2 branches covered.">		while (x != -1) {</span>
-<span class="fc" id="L201">			final String result = map.get(name.substring(x + 1));</span>
-<span class="fc bfc" id="L202" title="All 2 branches covered.">			if (result != null)</span>
-<span class="fc" id="L203">				return result;</span>
-<span class="fc" id="L204">			x = name.indexOf('.', x + 1);</span>
-<span class="fc" id="L205">		}</span>
-<span class="fc" id="L206">		return null;</span>
+<span class="fc" id="L204">		int x = name.indexOf('.', 1);</span>
+<span class="fc bfc" id="L205" title="All 2 branches covered.">		while (x != -1) {</span>
+<span class="fc" id="L206">			final String result = map.get(name.substring(x + 1));</span>
+<span class="fc bfc" id="L207" title="All 2 branches covered.">			if (result != null)</span>
+<span class="fc" id="L208">				return result;</span>
+<span class="fc" id="L209">			x = name.indexOf('.', x + 1);</span>
+<span class="fc" id="L210">		}</span>
+<span class="fc" id="L211">		return null;</span>
 	}
 
 	private static String lower(String s) {
-<span class="fc" id="L210">		return s.toLowerCase(Locale.ROOT);</span>
+<span class="fc" id="L215">		return s.toLowerCase(Locale.ROOT);</span>
 	}
 
 	/**
@@ -217,26 +222,26 @@ import net.sourceforge.plantuml.openiconic.OpenIconic;
 	 *         an icon
 	 */
 	static String toCreole(String spec) {
-<span class="fc" id="L220">		spec = spec.trim();</span>
-<span class="pc bpc" id="L221" title="1 of 4 branches missed.">		if (spec.length() == 0 || spec.equalsIgnoreCase(&quot;none&quot;))</span>
-<span class="fc" id="L222">			return &quot;&quot;;</span>
-<span class="pc bpc" id="L223" title="1 of 4 branches missed.">		if (spec.startsWith(&quot;&lt;&quot;) &amp;&amp; spec.endsWith(&quot;&gt;&quot;))</span>
-<span class="fc" id="L224">			return spec;</span>
-<span class="pc bpc" id="L225" title="2 of 6 branches missed.">		if (spec.startsWith(&quot;:&quot;) &amp;&amp; spec.endsWith(&quot;:&quot;) &amp;&amp; spec.length() &gt; 2)</span>
-<span class="fc" id="L226">			return &quot;&lt;&quot; + spec + &quot;&gt;&quot;;</span>
-<span class="pc bpc" id="L227" title="3 of 4 branches missed.">		if (spec.startsWith(&quot;&amp;&quot;) || spec.startsWith(&quot;$&quot;))</span>
-<span class="fc" id="L228">			return &quot;&lt;&quot; + spec + &quot;&gt;&quot;;</span>
+<span class="fc" id="L225">		spec = spec.trim();</span>
+<span class="pc bpc" id="L226" title="1 of 4 branches missed.">		if (spec.length() == 0 || spec.equalsIgnoreCase(&quot;none&quot;))</span>
+<span class="fc" id="L227">			return &quot;&quot;;</span>
+<span class="pc bpc" id="L228" title="1 of 4 branches missed.">		if (spec.startsWith(&quot;&lt;&quot;) &amp;&amp; spec.endsWith(&quot;&gt;&quot;))</span>
+<span class="fc" id="L229">			return spec;</span>
+<span class="pc bpc" id="L230" title="2 of 6 branches missed.">		if (spec.startsWith(&quot;:&quot;) &amp;&amp; spec.endsWith(&quot;:&quot;) &amp;&amp; spec.length() &gt; 2)</span>
+<span class="fc" id="L231">			return &quot;&lt;&quot; + spec + &quot;&gt;&quot;;</span>
+<span class="pc bpc" id="L232" title="3 of 4 branches missed.">		if (spec.startsWith(&quot;&amp;&quot;) || spec.startsWith(&quot;$&quot;))</span>
+<span class="fc" id="L233">			return &quot;&lt;&quot; + spec + &quot;&gt;&quot;;</span>
 		// Mermaid style &quot;pack:name&quot;: only the name can mean something here
-<span class="nc" id="L230">		final int colon = spec.lastIndexOf(':');</span>
-<span class="nc bnc" id="L231" title="All 2 branches missed.">		if (colon != -1)</span>
-<span class="nc" id="L232">			spec = spec.substring(colon + 1);</span>
-<span class="nc bnc" id="L233" title="All 2 branches missed.">		if (spec.matches(&quot;[0-9a-zA-Z][-_0-9a-zA-Z]*&quot;) == false)</span>
-<span class="nc" id="L234">			return null;</span>
-<span class="nc bnc" id="L235" title="All 2 branches missed.">		if (Emoji.retrieve(spec) != null)</span>
-<span class="nc" id="L236">			return &quot;&lt;:&quot; + lower(spec) + &quot;:&gt;&quot;;</span>
-<span class="nc bnc" id="L237" title="All 2 branches missed.">		if (OpenIconic.retrieve(spec) != null)</span>
-<span class="nc" id="L238">			return &quot;&lt;&amp;&quot; + spec + &quot;&gt;&quot;;</span>
-<span class="nc" id="L239">		return null;</span>
+<span class="nc" id="L235">		final int colon = spec.lastIndexOf(':');</span>
+<span class="nc bnc" id="L236" title="All 2 branches missed.">		if (colon != -1)</span>
+<span class="nc" id="L237">			spec = spec.substring(colon + 1);</span>
+<span class="nc bnc" id="L238" title="All 2 branches missed.">		if (spec.matches(&quot;[0-9a-zA-Z][-_0-9a-zA-Z]*&quot;) == false)</span>
+<span class="nc" id="L239">			return null;</span>
+<span class="nc bnc" id="L240" title="All 2 branches missed.">		if (Emoji.retrieve(spec) != null)</span>
+<span class="nc" id="L241">			return &quot;&lt;:&quot; + lower(spec) + &quot;:&gt;&quot;;</span>
+<span class="nc bnc" id="L242" title="All 2 branches missed.">		if (OpenIconic.retrieve(spec) != null)</span>
+<span class="nc" id="L243">			return &quot;&lt;&amp;&quot; + spec + &quot;&gt;&quot;;</span>
+<span class="nc" id="L244">		return null;</span>
 	}
 
 }
