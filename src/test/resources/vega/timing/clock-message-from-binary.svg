@@ -9,16 +9,16 @@
     <text fill="#333" font-size="14" font-weight="700" textLength="82.6" x="25" y="30.889">Sample Clock</text>
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="108.6" y1="35" y2="35"/>
     <line style="stroke:#333;stroke-width:0.5;" x1="108.6" x2="118.6" y1="35" y2="20"/>
-    <line style="stroke:#006400;stroke-width:1.5;" x1="-20" x2="-20" y1="43" y2="57"/>
-    <line style="stroke:#006400;stroke-width:1.5;" x1="-20" x2="5" y1="43" y2="43"/>
-    <line style="stroke:#006400;stroke-width:1.5;" x1="5" x2="5" y1="43" y2="57"/>
-    <line style="stroke:#006400;stroke-width:1.5;" x1="5" x2="30" y1="57" y2="57"/>
-    <line style="stroke:#006400;stroke-width:1.5;" x1="30" x2="30" y1="43" y2="57"/>
-    <line style="stroke:#006400;stroke-width:1.5;" x1="30" x2="55" y1="43" y2="43"/>
-    <line style="stroke:#006400;stroke-width:1.5;" x1="55" x2="55" y1="43" y2="57"/>
-    <line style="stroke:#006400;stroke-width:1.5;" x1="55" x2="80" y1="57" y2="57"/>
-    <line style="stroke:#006400;stroke-width:1.5;" x1="80" x2="80" y1="43" y2="57"/>
-    <line style="stroke:#006400;stroke-width:1.5;" x1="80" x2="80" y1="43" y2="43"/>
+    <line style="stroke:#006400;stroke-width:2;" x1="-20" x2="-20" y1="43" y2="57"/>
+    <line style="stroke:#006400;stroke-width:2;" x1="-20" x2="5" y1="43" y2="43"/>
+    <line style="stroke:#006400;stroke-width:2;" x1="5" x2="5" y1="43" y2="57"/>
+    <line style="stroke:#006400;stroke-width:2;" x1="5" x2="30" y1="57" y2="57"/>
+    <line style="stroke:#006400;stroke-width:2;" x1="30" x2="30" y1="43" y2="57"/>
+    <line style="stroke:#006400;stroke-width:2;" x1="30" x2="55" y1="43" y2="43"/>
+    <line style="stroke:#006400;stroke-width:2;" x1="55" x2="55" y1="43" y2="57"/>
+    <line style="stroke:#006400;stroke-width:2;" x1="55" x2="80" y1="57" y2="57"/>
+    <line style="stroke:#006400;stroke-width:2;" x1="80" x2="80" y1="43" y2="57"/>
+    <line style="stroke:#006400;stroke-width:2;" x1="80" x2="80" y1="43" y2="43"/>
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="85" y1="65" y2="65"/>
     <text fill="#333" font-size="14" font-weight="700" textLength="118.388" x="25" y="75.889">Threshold Reached</text>
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="144.388" y1="80" y2="80"/>

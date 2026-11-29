@@ -35,11 +35,11 @@
     <text fill="#333" font-size="14" font-weight="700" textLength="58.363" x="25" y="113.889">Web User</text>
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="84.363" y1="118" y2="118"/>
     <line style="stroke:#333;stroke-width:0.5;" x1="84.363" x2="94.363" y1="118" y2="103"/>
-    <polygon fill="#E2E2F0" points="96.4,123,122.4,123,134.4,135,122.4,147,96.4,147,84.4,135" style="stroke:#006400;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <polygon fill="#E2E2F0" points="146.4,123,347.4,123,359.4,135,347.4,147,146.4,147,134.4,135" style="stroke:#006400;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <polygon fill="#E2E2F0" points="371.4,123,447.4,123,459.4,135,447.4,147,371.4,147,359.4,135" style="stroke:#006400;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <polygon fill="#E2E2F0" points="471.4,123,509.4,123,509.4,147,471.4,147,459.4,135" style="stroke:#E2E2F0;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <path d="M509.4,123 L471.4,123 L459.4,135 L471.4,147 L509.4,147" fill="#E2E2F0" style="stroke:#006400;stroke-width:1.5;"/>
+    <polygon fill="#E2E2F0" points="96.4,123,122.4,123,134.4,135,122.4,147,96.4,147,84.4,135" style="stroke:#006400;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <polygon fill="#E2E2F0" points="146.4,123,347.4,123,359.4,135,347.4,147,146.4,147,134.4,135" style="stroke:#006400;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <polygon fill="#E2E2F0" points="371.4,123,447.4,123,459.4,135,447.4,147,371.4,147,359.4,135" style="stroke:#006400;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <polygon fill="#E2E2F0" points="471.4,123,509.4,123,509.4,147,471.4,147,459.4,135" style="stroke:#E2E2F0;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M509.4,123 L471.4,123 L459.4,135 L471.4,147 L509.4,147" fill="#E2E2F0" style="stroke:#006400;stroke-width:2;"/>
     <text fill="#333" font-size="12" font-weight="700" textLength="19.35" x="99.725" y="138.333">Idle</text>
     <text fill="#333" font-size="12" font-weight="700" textLength="40.05" x="226.875" y="138.333">Waiting</text>
     <text fill="#333" font-size="12" font-weight="700" textLength="19.35" x="399.725" y="138.333">Idle</text>

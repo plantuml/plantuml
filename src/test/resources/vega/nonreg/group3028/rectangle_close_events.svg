@@ -80,11 +80,11 @@
     <text fill="#333" font-size="14" font-weight="700" textLength="45.15" x="25" y="30.889">Sender</text>
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="71.15" y1="35" y2="35"/>
     <line style="stroke:#333;stroke-width:0.5;" x1="71.15" x2="81.15" y1="35" y2="20"/>
-    <rect fill="#F1F1F1" height="24" style="stroke:#333;stroke-width:0.5;" width="1782.143" x="25" y="40"/>
-    <rect fill="#F1F1F1" height="24" style="stroke:#333;stroke-width:0.5;" width="7.143" x="1807.143" y="40"/>
-    <rect fill="#F1F1F1" height="24" style="stroke:#333;stroke-width:0.5;" width="1782.143" x="1814.286" y="40"/>
-    <rect fill="#F1F1F1" height="24" style="stroke:#F1F1F1;stroke-width:0.5;" width="50" x="3596.429" y="40"/>
-    <path d="M3646.429,40 L3596.429,40 L3596.429,64 L3646.429,64" fill="#F1F1F1" style="stroke:#333;stroke-width:0.5;"/>
+    <rect fill="#F1F1F1" height="24" style="stroke:#333;stroke-width:2;" width="1782.143" x="25" y="40"/>
+    <rect fill="#F1F1F1" height="24" style="stroke:#333;stroke-width:2;" width="7.143" x="1807.143" y="40"/>
+    <rect fill="#F1F1F1" height="24" style="stroke:#333;stroke-width:2;" width="1782.143" x="1814.286" y="40"/>
+    <rect fill="#F1F1F1" height="24" style="stroke:#F1F1F1;stroke-width:2;" width="50" x="3596.429" y="40"/>
+    <path d="M3646.429,40 L3596.429,40 L3596.429,64 L3646.429,64" fill="#F1F1F1" style="stroke:#333;stroke-width:2;"/>
     <text fill="#333" font-size="14" font-weight="700" textLength="22.575" x="904.784" y="55.889">Idle</text>
     <text fill="#333" font-size="14" font-weight="700" textLength="31.15" x="1795.139" y="55.889">Busy</text>
     <text fill="#333" font-size="14" font-weight="700" textLength="22.575" x="2694.07" y="55.889">Idle</text>
