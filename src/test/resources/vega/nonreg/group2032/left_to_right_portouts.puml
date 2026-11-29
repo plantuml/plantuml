@@ -1,0 +1,21 @@
+---
+output: svg
+---
+@startuml
+!pragma layout smetana
+' #2032: in left-to-right mode, OUT A0 and OUT A1 must both sit
+' on the right edge of A, beyond the nested port-only clusters
+left to right direction
+component A {
+  component B {
+    portout "OUT B0"
+  }
+  component C {
+    portin "IN C0"
+    portout "OUT C0"
+  }
+  portin "IN A0"
+  portout "OUT A0"
+  portout "OUT A1"
+}
+@enduml

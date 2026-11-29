@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DESCRIPTION" height="210px" preserveAspectRatio="none" style="width:143px;height:210px;background:#FFFFFF;" version="1.1" viewBox="0 0 143 210" width="143px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--cluster A-->
+    <g class="cluster" data-qualified-name="A" data-source-line="4" id="ent0001">
+      <rect fill="none" height="148" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1;" width="114" x="21" y="4"/>
+      <rect fill="none" height="10" style="stroke:#181818;stroke-width:1;" width="15" x="115" y="9"/>
+      <rect fill="none" height="2" style="stroke:#181818;stroke-width:1;" width="4" x="113" y="11"/>
+      <rect fill="none" height="2" style="stroke:#181818;stroke-width:1;" width="4" x="113" y="15"/>
+      <text fill="#000" font-size="14" font-weight="700" x="73.319" y="27.889">A</text>
+    </g>
+    <!--cluster C-->
+    <g class="cluster" data-qualified-name="A.C" data-source-line="5" id="ent0002">
+      <rect fill="none" height="47" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1;" width="70" x="41" y="45"/>
+      <rect fill="none" height="10" style="stroke:#181818;stroke-width:1;" width="15" x="91" y="50"/>
+      <rect fill="none" height="2" style="stroke:#181818;stroke-width:1;" width="4" x="89" y="52"/>
+      <rect fill="none" height="2" style="stroke:#181818;stroke-width:1;" width="4" x="89" y="56"/>
+      <text fill="#000" font-size="14" font-weight="700" x="70.925" y="68.889">C</text>
+    </g>
+    <g class="entity" data-qualified-name="A.P" data-source-line="9" id="ent0005">
+      <text fill="#000" font-size="14" x="88.319" y="168.889">P</text>
+      <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="87" y="146"/>
+    </g>
+    <g class="entity" data-qualified-name="A.C.q" data-source-line="6" id="ent0003">
+      <text fill="#000" font-size="14" x="89.106" y="108.889">q</text>
+      <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="87" y="86"/>
+    </g>
+    <g class="entity" data-qualified-name="A.C.r" data-source-line="7" id="ent0004">
+      <text fill="#000" font-size="14" x="56.681" y="108.889">r</text>
+      <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="53" y="86"/>
+    </g>
+    <g class="link" data-entity-1="ent0005" data-entity-2="ent0003" data-link-type="dependency" id="lnk6">
+      <polygon fill="#181818" points="100.458,110.183,98.004,119.721,101.286,115.114,105.893,118.396,100.458,110.183" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M100.452,145.851 C102.181,135.592 103.011,125.384 101.286,115.114" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+  </g>
+</svg>

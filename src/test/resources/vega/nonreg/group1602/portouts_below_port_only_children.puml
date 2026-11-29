@@ -1,0 +1,29 @@
+---
+output: svg
+---
+@startuml
+!pragma layout smetana
+' #1602: the children of maincomp hold nothing but ports, yet
+' port1Out..port3Out must sit on the bottom edge of maincomp
+component Complex_Block as maincomp {
+component "component" as sct {
+	portout "portOut" as sct__portOut
+	portin "portIn" as sct__2
+}
+component "another component" as another_component {
+	portin "inPort" as another_component__inPort
+	portout "outPort" as another_component__outPort
+}
+component "other component" as other_component {
+	portout "portOut" as other_component__outPort
+}
+portout "port1Out" as port1Out
+portout "port2Out" as port2Out
+portout "port3Out" as port3Out
+another_component__outPort .d.> port1Out
+other_component__outPort .d.> port2Out
+sct__portOut .d.> port3Out
+other_component__outPort --> sct__2
+sct__portOut --> another_component__inPort
+}
+@enduml
