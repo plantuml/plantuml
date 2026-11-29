@@ -4,6 +4,12 @@ pluginManagement {
     // Convention plugin "plantuml.license-variant" shared by license-variants/plantuml-*.
     // Only built when a license variant is part of the build (-Pci).
     includeBuild("license-variants/build-logic")
+    // TEST ONLY: TeaVM preview builds (0.17.0-dev-N) are not on Maven Central
+    repositories {
+        maven { url = uri("https://teavm.org/maven/repository") }
+        gradlePluginPortal()
+        mavenCentral()
+    }
 }
 
 rootProject.name = "plantuml"
