@@ -35,6 +35,7 @@ description = "PlantUML MCP server (TeaVM headless JS engine)"
 repositories {
 	mavenLocal()
 	mavenCentral()
+	maven { url = uri("https://teavm.org/maven/repository") } // TEST ONLY: TeaVM preview builds
 }
 
 dependencies {
