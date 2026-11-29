@@ -1,0 +1,59 @@
+---
+output: svg
+expected-description: (Timing Diagram)
+---
+@startuml
+robust "robust" as robustF
+robust "robustRev" as robustR
+concise "concise" as conciseF
+concise "conciseRev" as conciseR
+rectangle "rectangle" as rectangleF
+rectangle "rectangleRev" as rectangleR
+binary "binary" as binaryF
+binary "binaryRev" as binaryR
+digital "digital" as digitalF
+digital "digitalRev" as digitalR
+analog "analog" as analogF between 0 and 5
+analog "analogRev" as analogR between 0 and 5
+clock "clock" as CLK with period 100
+
+@0
+robustF is low
+robustR is low
+conciseF is low
+conciseR is low
+rectangleF is low
+rectangleR is low
+binaryF is low
+binaryR is low
+digitalF is 0
+digitalR is 0
+analogF is 0
+analogR is 0
+@200
+robustF is high
+robustR is high
+conciseF is high
+conciseR is high
+rectangleF is high
+rectangleR is high
+binaryF is high
+binaryR is high
+digitalF is 1
+digitalR is 1
+analogF is 1
+analogR is 1
+
+robustF@0 <-> @20 : same
+robustR@20 <-> @0 : same
+conciseF@0 <-> @20 : same
+conciseR@20 <-> @0 : same
+rectangleF@0 <-> @20 : same
+rectangleR@20 <-> @0 : same
+binaryF@0 <-> @20 : same
+binaryR@20 <-> @0 : same
+digitalF@0 <-> @20 : same
+digitalR@20 <-> @0 : same
+analogF@0 <-> @20 : same
+analogR@20 <-> @0 : same
+@enduml

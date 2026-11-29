@@ -1,0 +1,46 @@
+---
+output: svg
+expected-description: (Timing Diagram)
+---
+@startuml
+robust "A" as A
+robust "B" as B
+robust "tiny" as tiny
+robust "tinyRev" as tinyRev
+robust "medium" as medium
+robust "mediumRev" as mediumRev
+robust "long" as long
+robust "longRev" as longRev
+robust "atZero" as atZero
+
+@0
+A is low
+B is low
+tiny is low
+tinyRev is low
+medium is low
+mediumRev is low
+long is low
+longRev is low
+atZero is low
+@200
+A is high
+B is high
+tiny is high
+tinyRev is high
+medium is high
+mediumRev is high
+long is high
+longRev is high
+atZero is high
+
+A@0 <-> @20 : {OK}
+B@20 <-> @0 : {KO}
+tiny@0 <-> @20 : tiny
+tinyRev@20 <-> @0 : tinyRev
+medium@0 <-> @100 : medium
+mediumRev@100 <-> @0 : mediumRev
+long@0 <-> @200 : long
+longRev@200 <-> @0 : longRev
+atZero@0 <-> @20 : atZero
+@enduml
