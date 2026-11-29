@@ -363,18 +363,18 @@ import net.sourceforge.plantuml.version.Version;
 <span class="fc" id="L363">	}</span>
 
 	public void svgArcEllipse(double rx, double ry, double x1, double y1, double x2, double y2) {
-<span class="nc bnc" id="L366" title="All 2 branches missed.">		if (hidden == false) {</span>
-<span class="nc" id="L367">			final String path = &quot;M&quot; + format(x1) + &quot;,&quot; + format(y1) + &quot; A&quot; + format(rx) + &quot;,&quot; + format(ry) + &quot; 0 0 0 &quot;</span>
-<span class="nc" id="L368">					+ format(x2) + &quot; &quot; + format(y2);</span>
-<span class="nc" id="L369">			final XmlNode elt = document.createElement(&quot;path&quot;);</span>
-<span class="nc" id="L370">			elt.setAttribute(&quot;d&quot;, path);</span>
-<span class="nc" id="L371">			fillMe(elt);</span>
-<span class="nc" id="L372">			styleMe(elt, null);</span>
-<span class="nc" id="L373">			getG().appendChild(elt);</span>
+<span class="pc bpc" id="L366" title="1 of 2 branches missed.">		if (hidden == false) {</span>
+<span class="fc" id="L367">			final String path = &quot;M&quot; + format(x1) + &quot;,&quot; + format(y1) + &quot; A&quot; + format(rx) + &quot;,&quot; + format(ry) + &quot; 0 0 0 &quot;</span>
+<span class="fc" id="L368">					+ format(x2) + &quot; &quot; + format(y2);</span>
+<span class="fc" id="L369">			final XmlNode elt = document.createElement(&quot;path&quot;);</span>
+<span class="fc" id="L370">			elt.setAttribute(&quot;d&quot;, path);</span>
+<span class="fc" id="L371">			fillMe(elt);</span>
+<span class="fc" id="L372">			styleMe(elt, null);</span>
+<span class="fc" id="L373">			getG().appendChild(elt);</span>
 		}
-<span class="nc" id="L375">		ensureVisible(x1, y1);</span>
-<span class="nc" id="L376">		ensureVisible(x2, y2);</span>
-<span class="nc" id="L377">	}</span>
+<span class="fc" id="L375">		ensureVisible(x1, y1);</span>
+<span class="fc" id="L376">		ensureVisible(x2, y2);</span>
+<span class="fc" id="L377">	}</span>
 
 <span class="fc" id="L379">	private Map&lt;List&lt;Object&gt;, String&gt; gradients = new HashMap&lt;List&lt;Object&gt;, String&gt;();</span>
 

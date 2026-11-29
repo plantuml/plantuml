@@ -215,7 +215,7 @@ final public class Entity implements SpecificBackcolorable, Hideable, Removeable
 	public boolean muteToType(LeafType newType, USymbol newSymbol) {
 		// checkNotGroup();
 <span class="fc" id="L217">		Objects.requireNonNull(newType);</span>
-<span class="pc bpc" id="L218" title="1 of 2 branches missed.">		if (leafType != LeafType.STILL_UNKNOWN) {</span>
+<span class="fc bfc" id="L218" title="All 2 branches covered.">		if (leafType != LeafType.STILL_UNKNOWN) {</span>
 <span class="fc bfc" id="L219" title="All 2 branches covered.">			if (newType == this.leafType)</span>
 <span class="fc" id="L220">				return true;</span>
 
@@ -228,7 +228,7 @@ final public class Entity implements SpecificBackcolorable, Hideable, Removeable
 				// throw new IllegalArgumentException(&quot;newtype=&quot; + newType);
 			}
 		}
-<span class="pc bpc" id="L231" title="2 of 4 branches missed.">		if (leafType == LeafType.CLASS &amp;&amp; newType == LeafType.OBJECT)</span>
+<span class="pc bpc" id="L231" title="1 of 4 branches missed.">		if (leafType == LeafType.CLASS &amp;&amp; newType == LeafType.OBJECT)</span>
 <span class="nc" id="L232">			bodier.muteClassToObject();</span>
 
 <span class="fc" id="L234">		this.leafType = newType;</span>
@@ -682,9 +682,9 @@ final public class Entity implements SpecificBackcolorable, Hideable, Removeable
 	final public boolean isEmpty() {
 <span class="fc bfc" id="L683" title="All 2 branches covered.">		for (Quark&lt;Entity&gt; quarkChild : getQuark().getChildren()) {</span>
 <span class="fc" id="L684">			final Entity child = quarkChild.getData();</span>
-<span class="pc bpc" id="L685" title="1 of 2 branches missed.">			if (this.diagram.isRemoved(child) == false)</span>
+<span class="fc bfc" id="L685" title="All 2 branches covered.">			if (this.diagram.isRemoved(child) == false)</span>
 <span class="fc" id="L686">				return false;</span>
-<span class="nc" id="L687">		}</span>
+<span class="fc" id="L687">		}</span>
 <span class="fc" id="L688">		return true;</span>
 	}
 

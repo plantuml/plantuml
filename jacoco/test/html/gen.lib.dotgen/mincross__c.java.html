@@ -374,10 +374,10 @@ try {
 <span class="fc bfc" id="L374" title="All 2 branches covered.">    if (M == null)</span>
 <span class="fc" id="L375">	rv = false;</span>
     else {
-<span class="pc bpc" id="L377" title="1 of 2 branches missed.">	if (GD_flip(g)) {</span>
-<span class="nc" id="L378">	    ST_Agnode_s t = v;</span>
-<span class="nc" id="L379">	    v = w;</span>
-<span class="nc" id="L380">	    w = t;</span>
+<span class="fc bfc" id="L377" title="All 2 branches covered.">	if (GD_flip(g)) {</span>
+<span class="fc" id="L378">	    ST_Agnode_s t = v;</span>
+<span class="fc" id="L379">	    v = w;</span>
+<span class="fc" id="L380">	    w = t;</span>
 	}
 <span class="fc bfc" id="L382" title="All 2 branches covered.">	rv = M.data[ND_low(v)][ND_low(w)]!=0;</span>
     }
@@ -1657,8 +1657,8 @@ try {
 	    /* find the node that can be compared */
 <span class="fc" id="L1658">	    sawclust = muststay = false;</span>
 <span class="fc bfc" id="L1659" title="All 2 branches covered.">	    for (rp = lp + 1; rp &lt; ep; rp = rp + 1) {</span>
-<span class="pc bpc" id="L1660" title="3 of 4 branches missed.">		if (sawclust &amp;&amp; ND_clust(vlist.get_(rp))!=null)</span>
-<span class="nc" id="L1661">		    continue;	/* ### */</span>
+<span class="pc bpc" id="L1660" title="1 of 4 branches missed.">		if (sawclust &amp;&amp; ND_clust(vlist.get_(rp))!=null)</span>
+<span class="fc" id="L1661">		    continue;	/* ### */</span>
 <span class="fc bfc" id="L1662" title="All 2 branches covered.">		if (left2right(zz, g, vlist.get_(lp), vlist.get_(rp))) {</span>
 <span class="fc" id="L1663">		    muststay = true;</span>
 <span class="fc" id="L1664">		    break;</span>

@@ -274,11 +274,11 @@ try {
 <span class="fc" id="L274">    root = agroot(g);</span>
     /* probe for existing node */
 <span class="pc bpc" id="L276" title="1 of 2 branches missed.">    if (agmapnametoid(zz, g, AGNODE, name, id, false)!=0) {</span>
-<span class="pc bpc" id="L277" title="1 of 2 branches missed.">	if ((n = agfindnode_by_id(zz, g, id[0]))!=null)</span>
-<span class="nc" id="L278">	    return n;</span>
+<span class="fc bfc" id="L277" title="All 2 branches covered.">	if ((n = agfindnode_by_id(zz, g, id[0]))!=null)</span>
+<span class="fc" id="L278">	    return n;</span>
 	/* might already exist globally, but need to insert locally */
-<span class="pc bpc" id="L280" title="2 of 6 branches missed.">	if (cflag &amp;&amp; (g != root) &amp;&amp; ((n = agfindnode_by_id(zz, root, id[0])))!=null) {</span>
-<span class="nc" id="L281">	    return agsubnode(zz, g, n, (true));</span>
+<span class="pc bpc" id="L280" title="1 of 6 branches missed.">	if (cflag &amp;&amp; (g != root) &amp;&amp; ((n = agfindnode_by_id(zz, root, id[0])))!=null) {</span>
+<span class="fc" id="L281">	    return agsubnode(zz, g, n, (true));</span>
     }
     }
 <span class="pc bpc" id="L284" title="2 of 4 branches missed.">    if (cflag &amp;&amp; agmapnametoid(zz, g, AGNODE, name, id, (true))!=0) {	/* reserve id */</span>

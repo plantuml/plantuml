@@ -41,11 +41,11 @@ import net.sourceforge.plantuml.klimt.geom.XPoint2D;
 import net.sourceforge.plantuml.klimt.shape.UDrawable;
 import net.sourceforge.plantuml.svek.AbstractExtremityFactory;
 
-<span class="nc" id="L44">public class ExtremityFactoryParenthesis extends AbstractExtremityFactory implements ExtremityFactory {</span>
+<span class="fc" id="L44">public class ExtremityFactoryParenthesis extends AbstractExtremityFactory implements ExtremityFactory {</span>
 
 	@Override
 	public UDrawable createUDrawable(XPoint2D p0, double angle, Side side) {
-<span class="nc" id="L48">		return new ExtremityParenthesis(p0, angle - Math.PI / 2);</span>
+<span class="fc" id="L48">		return new ExtremityParenthesis(p0, angle - Math.PI / 2);</span>
 	}
 
 	@Override

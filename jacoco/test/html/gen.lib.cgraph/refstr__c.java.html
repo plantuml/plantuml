@@ -132,8 +132,8 @@ private static CString refstrbind(Globals zz, ST_dt_s strdict, CString s) {
 try {
     ST_refstr_t r;
 <span class="fc" id="L134">    r = refsymbind(zz, strdict, s);</span>
-<span class="pc bpc" id="L135" title="1 of 2 branches missed.">    if (r!=null)</span>
-<span class="nc" id="L136">	return r.s;</span>
+<span class="fc bfc" id="L135" title="All 2 branches covered.">    if (r!=null)</span>
+<span class="fc" id="L136">	return r.s;</span>
     else
 <span class="fc" id="L138">	return null;</span>
 } finally {

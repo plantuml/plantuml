@@ -83,8 +83,8 @@ public class DescriptionDiagram extends AbstractEntityDiagram {
 <span class="fc" id="L83">		final LeafType defaultType = LeafType.DESCRIPTION;</span>
 <span class="fc bfc" id="L84" title="All 2 branches covered.">		final USymbol defaultSymbol = isUsecase() ? getSkinParam().actorStyle().toUSymbol() : USymbols.INTERFACE;</span>
 <span class="fc bfc" id="L85" title="All 2 branches covered.">		for (Entity leaf : this.leafs())</span>
-<span class="pc bpc" id="L86" title="1 of 2 branches missed.">			if (leaf.getLeafType() == LeafType.STILL_UNKNOWN)</span>
-<span class="nc" id="L87">				leaf.muteToType(defaultType, defaultSymbol);</span>
+<span class="fc bfc" id="L86" title="All 2 branches covered.">			if (leaf.getLeafType() == LeafType.STILL_UNKNOWN)</span>
+<span class="fc" id="L87">				leaf.muteToType(defaultType, defaultSymbol);</span>
 <span class="fc" id="L88">	}</span>
 
 	@Override

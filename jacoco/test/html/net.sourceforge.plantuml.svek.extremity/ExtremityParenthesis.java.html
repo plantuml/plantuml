@@ -44,15 +44,15 @@ import net.sourceforge.plantuml.klimt.shape.UEllipse;
 class ExtremityParenthesis extends Extremity {
 
 	private final XPoint2D dest;
-<span class="nc" id="L47">	private final double radius2 = 9;</span>
+<span class="fc" id="L47">	private final double radius2 = 9;</span>
 	private final double ortho;
 
-<span class="nc" id="L50">	private final double ang = 70;</span>
+<span class="fc" id="L50">	private final double ang = 70;</span>
 
-<span class="nc" id="L52">	public ExtremityParenthesis(XPoint2D p1, double ortho) {</span>
-<span class="nc" id="L53">		this.dest = new XPoint2D(p1.getX(), p1.getY());</span>
-<span class="nc" id="L54">		this.ortho = ortho;</span>
-<span class="nc" id="L55">	}</span>
+<span class="fc" id="L52">	public ExtremityParenthesis(XPoint2D p1, double ortho) {</span>
+<span class="fc" id="L53">		this.dest = new XPoint2D(p1.getX(), p1.getY());</span>
+<span class="fc" id="L54">		this.ortho = ortho;</span>
+<span class="fc" id="L55">	}</span>
 
 	@Override
 	public XPoint2D somePoint() {
@@ -60,15 +60,15 @@ class ExtremityParenthesis extends Extremity {
 	}
 
 	public void drawU(UGraphic ug) {
-<span class="nc" id="L63">		final double deg = -ortho * 180 / Math.PI + 90 - ang;</span>
-<span class="nc" id="L64">		final UEllipse arc1 = new UEllipse(2 * radius2, 2 * radius2, deg, 2 * ang);</span>
-<span class="nc" id="L65">		ug.apply(UStroke.withThickness(1.5)).apply(new UTranslate(dest.getX() - radius2, dest.getY() - radius2))</span>
-<span class="nc" id="L66">				.draw(arc1);</span>
-<span class="nc" id="L67">	}</span>
+<span class="fc" id="L63">		final double deg = -ortho * 180 / Math.PI + 90 - ang;</span>
+<span class="fc" id="L64">		final UEllipse arc1 = new UEllipse(2 * radius2, 2 * radius2, deg, 2 * ang);</span>
+<span class="fc" id="L65">		ug.apply(UStroke.withThickness(1.5)).apply(new UTranslate(dest.getX() - radius2, dest.getY() - radius2))</span>
+<span class="fc" id="L66">				.draw(arc1);</span>
+<span class="fc" id="L67">	}</span>
 	
 	@Override
 	public double getDecorationLength() {
-<span class="nc" id="L71">		return 10;</span>
+<span class="fc" id="L71">		return 10;</span>
 	}
 
 }
