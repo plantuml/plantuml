@@ -82,6 +82,9 @@ public class ReversePolishInterpretor {
 				if (op == null)
 					throw new EaterException("bad op", location);
 
+				if (op == TokenOperator.DIVISION && v1.isNumber() && v2.isNumber() && v2.toInt() == 0)
+					throw new EaterException("Divide by zero", location);
+
 				final TValue tmp = op.operate(v1, v2);
 				stack.addFirst(tmp);
 			} else if (token.getTokenType() == TokenType.OPEN_PAREN_FUNC) {
