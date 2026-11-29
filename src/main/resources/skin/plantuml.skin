@@ -532,13 +532,13 @@ timingDiagram {
 	}
 	clock {
 	  LineColor darkgreen
-      LineThickness 1.5
+      LineThickness 2
 	}
 	concise {
 	  FontSize 12
 	  LineColor darkgreen
 	  BackgroundColor: var(--grey-blue);
-      LineThickness 1.5
+      LineThickness 2
 	}
 	robust {
 	  FontStyle plain
@@ -552,6 +552,15 @@ timingDiagram {
 	  FontSize 12
 	  LineColor darkgreen
       LineThickness 2
+	}
+	rectangle {
+	  LineThickness 2
+	}
+	analog {
+	  LineThickness 2
+	}
+	digital {
+	  LineThickness 2
 	}
 	highlight {
 	  BackgroundColor #e
