@@ -80,21 +80,21 @@ import net.sourceforge.plantuml.svek.ShapeType;
 	}
 
 	public void drawSymbol(UGraphic ug, Rankdir rankdir) {
-<span class="nc bnc" id="L83" title="All 2 branches missed.">		if (this == NORMAL) {</span>
+<span class="pc bpc" id="L83" title="1 of 2 branches missed.">		if (this == NORMAL) {</span>
 <span class="nc" id="L84">			throw new IllegalStateException();</span>
-<span class="nc bnc" id="L85" title="All 4 branches missed.">		} else if (this == ENTRY_POINT || this == EXIT_POINT) {</span>
-<span class="nc" id="L86">			final Shadowable circle = UEllipse.build(RADIUS * 2, RADIUS * 2);</span>
-<span class="nc" id="L87">			ug.draw(circle);</span>
-<span class="nc bnc" id="L88" title="All 2 branches missed.">			if (this == EntityPosition.EXIT_POINT) {</span>
-<span class="nc" id="L89">				final double xc = 0 + RADIUS + .5;</span>
-<span class="nc" id="L90">				final double yc = 0 + RADIUS + .5;</span>
-<span class="nc" id="L91">				final double radius = RADIUS - .5;</span>
-<span class="nc" id="L92">				drawLine(ug, getPointOnCircle(xc, yc, Math.PI / 4, radius),</span>
-<span class="nc" id="L93">						getPointOnCircle(xc, yc, Math.PI + Math.PI / 4, radius));</span>
-<span class="nc" id="L94">				drawLine(ug, getPointOnCircle(xc, yc, -Math.PI / 4, radius),</span>
-<span class="nc" id="L95">						getPointOnCircle(xc, yc, Math.PI - Math.PI / 4, radius));</span>
+<span class="pc bpc" id="L85" title="1 of 4 branches missed.">		} else if (this == ENTRY_POINT || this == EXIT_POINT) {</span>
+<span class="fc" id="L86">			final Shadowable circle = UEllipse.build(RADIUS * 2, RADIUS * 2);</span>
+<span class="fc" id="L87">			ug.draw(circle);</span>
+<span class="fc bfc" id="L88" title="All 2 branches covered.">			if (this == EntityPosition.EXIT_POINT) {</span>
+<span class="fc" id="L89">				final double xc = 0 + RADIUS + .5;</span>
+<span class="fc" id="L90">				final double yc = 0 + RADIUS + .5;</span>
+<span class="fc" id="L91">				final double radius = RADIUS - .5;</span>
+<span class="fc" id="L92">				drawLine(ug, getPointOnCircle(xc, yc, Math.PI / 4, radius),</span>
+<span class="fc" id="L93">						getPointOnCircle(xc, yc, Math.PI + Math.PI / 4, radius));</span>
+<span class="fc" id="L94">				drawLine(ug, getPointOnCircle(xc, yc, -Math.PI / 4, radius),</span>
+<span class="fc" id="L95">						getPointOnCircle(xc, yc, Math.PI - Math.PI / 4, radius));</span>
 			}
-<span class="nc bnc" id="L97" title="All 4 branches missed.">		} else if (this == INPUT_PIN || this == OUTPUT_PIN /* || this == PORT */) {</span>
+<span class="pc bnc" id="L97" title="All 4 branches missed.">		} else if (this == INPUT_PIN || this == OUTPUT_PIN /* || this == PORT */) {</span>
 <span class="nc" id="L98">			final Shadowable rectangle = URectangle.build(RADIUS * 2, RADIUS * 2);</span>
 <span class="nc" id="L99">			ug.draw(rectangle);</span>
 <span class="nc bnc" id="L100" title="All 4 branches missed.">		} else if (this == EXPANSION_INPUT || this == EXPANSION_OUTPUT) {</span>
@@ -115,37 +115,37 @@ import net.sourceforge.plantuml.svek.ShapeType;
 			}
 		}
 
-<span class="nc" id="L118">	}</span>
+<span class="fc" id="L118">	}</span>
 
 	public XDimension2D getDimension(Rankdir rankdir) {
-<span class="nc bnc" id="L121" title="All 4 branches missed.">		if (this == EXPANSION_INPUT || this == EXPANSION_OUTPUT) {</span>
+<span class="pc bpc" id="L121" title="2 of 4 branches missed.">		if (this == EXPANSION_INPUT || this == EXPANSION_OUTPUT) {</span>
 <span class="nc bnc" id="L122" title="All 2 branches missed.">			if (rankdir == Rankdir.TOP_TO_BOTTOM)</span>
 <span class="nc" id="L123">				return new XDimension2D(EntityPosition.RADIUS * 2 * 4, EntityPosition.RADIUS * 2);</span>
 
 <span class="nc" id="L125">			return new XDimension2D(EntityPosition.RADIUS * 2, EntityPosition.RADIUS * 2 * 4);</span>
 		}
-<span class="nc" id="L127">		return new XDimension2D(EntityPosition.RADIUS * 2, EntityPosition.RADIUS * 2);</span>
+<span class="fc" id="L127">		return new XDimension2D(EntityPosition.RADIUS * 2, EntityPosition.RADIUS * 2);</span>
 	}
 
 	private XPoint2D getPointOnCircle(double xc, double yc, double angle, double radius) {
-<span class="nc" id="L131">		final double x = xc + radius * Math.cos(angle);</span>
-<span class="nc" id="L132">		final double y = yc + radius * Math.sin(angle);</span>
-<span class="nc" id="L133">		return new XPoint2D(x, y);</span>
+<span class="fc" id="L131">		final double x = xc + radius * Math.cos(angle);</span>
+<span class="fc" id="L132">		final double y = yc + radius * Math.sin(angle);</span>
+<span class="fc" id="L133">		return new XPoint2D(x, y);</span>
 	}
 
 	static private void drawLine(UGraphic ug, XPoint2D p1, XPoint2D p2) {
-<span class="nc" id="L137">		final double dx = p2.getX() - p1.getX();</span>
-<span class="nc" id="L138">		final double dy = p2.getY() - p1.getY();</span>
-<span class="nc" id="L139">		ug.apply(new UTranslate(p1.getX(), p1.getY())).draw(new ULine(dx, dy));</span>
+<span class="fc" id="L137">		final double dx = p2.getX() - p1.getX();</span>
+<span class="fc" id="L138">		final double dy = p2.getY() - p1.getY();</span>
+<span class="fc" id="L139">		ug.apply(new UTranslate(p1.getX(), p1.getY())).draw(new ULine(dx, dy));</span>
 
-<span class="nc" id="L141">	}</span>
+<span class="fc" id="L141">	}</span>
 
 	public ShapeType getShapeType() {
-<span class="nc bnc" id="L144" title="All 2 branches missed.">		if (this == NORMAL)</span>
+<span class="pc bpc" id="L144" title="1 of 2 branches missed.">		if (this == NORMAL)</span>
 <span class="nc" id="L145">			throw new IllegalStateException();</span>
 
-<span class="nc bnc" id="L147" title="All 4 branches missed.">		if (this == ENTRY_POINT || this == EXIT_POINT)</span>
-<span class="nc" id="L148">			return ShapeType.RECTANGLE_PORT;</span>
+<span class="pc bpc" id="L147" title="1 of 4 branches missed.">		if (this == ENTRY_POINT || this == EXIT_POINT)</span>
+<span class="fc" id="L148">			return ShapeType.RECTANGLE_PORT;</span>
 
 <span class="nc" id="L150">		return ShapeType.RECTANGLE;</span>
 	}
@@ -154,11 +154,11 @@ import net.sourceforge.plantuml.svek.ShapeType;
 <span class="pc bpc" id="L154" title="1 of 2 branches missed.">		if (&quot;&lt;&lt;port&gt;&gt;&quot;.equalsIgnoreCase(label))</span>
 <span class="nc" id="L155">			throw new UnsupportedOperationException();</span>
 
-<span class="pc bpc" id="L157" title="1 of 2 branches missed.">		if (&quot;&lt;&lt;entrypoint&gt;&gt;&quot;.equalsIgnoreCase(label))</span>
-<span class="nc" id="L158">			return ENTRY_POINT;</span>
+<span class="fc bfc" id="L157" title="All 2 branches covered.">		if (&quot;&lt;&lt;entrypoint&gt;&gt;&quot;.equalsIgnoreCase(label))</span>
+<span class="fc" id="L158">			return ENTRY_POINT;</span>
 
-<span class="pc bpc" id="L160" title="1 of 2 branches missed.">		if (&quot;&lt;&lt;exitpoint&gt;&gt;&quot;.equalsIgnoreCase(label))</span>
-<span class="nc" id="L161">			return EXIT_POINT;</span>
+<span class="fc bfc" id="L160" title="All 2 branches covered.">		if (&quot;&lt;&lt;exitpoint&gt;&gt;&quot;.equalsIgnoreCase(label))</span>
+<span class="fc" id="L161">			return EXIT_POINT;</span>
 
 <span class="pc bpc" id="L163" title="1 of 2 branches missed.">		if (&quot;&lt;&lt;inputpin&gt;&gt;&quot;.equalsIgnoreCase(label))</span>
 <span class="nc" id="L164">			return INPUT_PIN;</span>
@@ -180,11 +180,11 @@ import net.sourceforge.plantuml.svek.ShapeType;
 //	}
 //
 	public boolean isPort() {
-<span class="nc bnc" id="L183" title="All 4 branches missed.">		return /* this == PORT || */ this == PORTIN || this == PORTOUT;</span>
+<span class="fc bfc" id="L183" title="All 4 branches covered.">		return /* this == PORT || */ this == PORTIN || this == PORTOUT;</span>
 	}
 
 	public boolean usePortP() {
-<span class="nc bnc" id="L187" title="All 6 branches missed.">		return isPort() || this == EXIT_POINT || this == ENTRY_POINT;</span>
+<span class="fc bfc" id="L187" title="All 6 branches covered.">		return isPort() || this == EXIT_POINT || this == ENTRY_POINT;</span>
 	}
 
 }

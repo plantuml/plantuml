@@ -146,32 +146,32 @@ import net.sourceforge.plantuml.style.SName;
 	public TextBlock asBig(final TextBlock title, HorizontalAlignment labelAlignment, final TextBlock stereotype,
 			final double width, final double height, final Fashion symbolContext,
 			final HorizontalAlignment stereoAlignment) {
-<span class="nc" id="L149">		return new TextBlock() {</span>
+<span class="fc" id="L149">		return new TextBlock() {</span>
 
 			public void drawU(UGraphic ug) {
-<span class="nc" id="L152">				final XDimension2D dim = calculateDimension(ug.getStringBounder());</span>
-<span class="nc" id="L153">				ug = symbolContext.apply(ug);</span>
-<span class="nc" id="L154">				drawDatabase(ug, dim.getWidth(), dim.getHeight(), symbolContext.getDeltaShadow());</span>
-<span class="nc" id="L155">				final XDimension2D dimStereo = stereotype.calculateDimension(ug.getStringBounder());</span>
-<span class="nc" id="L156">				final double posStereo = (width - dimStereo.getWidth()) / 2;</span>
-<span class="nc" id="L157">				stereotype.drawU(ug.apply(new UTranslate(posStereo, 2 + 20)));</span>
+<span class="fc" id="L152">				final XDimension2D dim = calculateDimension(ug.getStringBounder());</span>
+<span class="fc" id="L153">				ug = symbolContext.apply(ug);</span>
+<span class="fc" id="L154">				drawDatabase(ug, dim.getWidth(), dim.getHeight(), symbolContext.getDeltaShadow());</span>
+<span class="fc" id="L155">				final XDimension2D dimStereo = stereotype.calculateDimension(ug.getStringBounder());</span>
+<span class="fc" id="L156">				final double posStereo = (width - dimStereo.getWidth()) / 2;</span>
+<span class="fc" id="L157">				stereotype.drawU(ug.apply(new UTranslate(posStereo, 2 + 20)));</span>
 
-<span class="nc" id="L159">				final XDimension2D dimTitle = title.calculateDimension(ug.getStringBounder());</span>
-<span class="nc" id="L160">				final double posTitle = (width - dimTitle.getWidth()) / 2;</span>
-<span class="nc" id="L161">				title.drawU(ug.apply(new UTranslate(posTitle, 2 + 20 + dimStereo.getHeight())));</span>
-<span class="nc" id="L162">			}</span>
+<span class="fc" id="L159">				final XDimension2D dimTitle = title.calculateDimension(ug.getStringBounder());</span>
+<span class="fc" id="L160">				final double posTitle = (width - dimTitle.getWidth()) / 2;</span>
+<span class="fc" id="L161">				title.drawU(ug.apply(new UTranslate(posTitle, 2 + 20 + dimStereo.getHeight())));</span>
+<span class="fc" id="L162">			}</span>
 
 			@Fast
 			@Override
 			public XDimension2D calculateDimension(StringBounder stringBounder) {
-<span class="nc" id="L167">				return new XDimension2D(width, height);</span>
+<span class="fc" id="L167">				return new XDimension2D(width, height);</span>
 			}
 		};
 	}
 
 	@Override
 	public int suppHeightBecauseOfShape() {
-<span class="nc" id="L174">		return 15;</span>
+<span class="fc" id="L174">		return 15;</span>
 	}
 
 }

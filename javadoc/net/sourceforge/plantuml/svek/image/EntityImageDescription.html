@@ -161,9 +161,16 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../Margins.html" title="class in net.sourceforge.plantuml.svek">Margins</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getShield(net.sourceforge.plantuml.klimt.font.StringBounder)" class="member-name-link">getShield</a><wbr>(<a href="../../klimt/font/StringBounder.html" title="interface in net.sourceforge.plantuml.klimt.font">StringBounder</a>&nbsp;stringBounder)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../style/StyleQuery.html" title="class in net.sourceforge.plantuml.style">StyleQuery</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStyleQuery()" class="member-name-link">getStyleQuery</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStraightBorderInset()" class="member-name-link">getStraightBorderInset</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">How far from each corner the painted border starts to run straight along
+ the sides of the image's box, or a negative value if the image does not
+ paint its box.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../style/StyleQuery.html" title="class in net.sourceforge.plantuml.style">StyleQuery</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStyleQuery()" class="member-name-link">getStyleQuery</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -261,6 +268,17 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getShapeType()">
 <h3>getShapeType</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../ShapeType.html" title="enum class in net.sourceforge.plantuml.svek">ShapeType</a></span>&nbsp;<span class="element-name">getShapeType</span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getStraightBorderInset()">
+<h3>getStraightBorderInset</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getStraightBorderInset</span>()</div>
+<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="../IEntityImage.html#getStraightBorderInset()">IEntityImage</a></code></span></div>
+<div class="block">How far from each corner the painted border starts to run straight along
+ the sides of the image's box, or a negative value if the image does not
+ paint its box. Orthogonal routing in Smetana moves edge attachments only
+ along that straight part.</div>
 </section>
 </li>
 <li>

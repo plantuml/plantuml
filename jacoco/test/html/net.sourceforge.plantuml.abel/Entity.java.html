@@ -439,8 +439,8 @@ final public class Entity implements SpecificBackcolorable, Hideable, Removeable
 <span class="pc bpc" id="L439" title="1 of 2 branches missed.">		if (parentContainer == this)</span>
 <span class="nc" id="L440">			return false;</span>
 
-<span class="pc bpc" id="L442" title="2 of 4 branches missed.">		if (parentContainer != null &amp;&amp; parentContainer.isHidden())</span>
-<span class="nc" id="L443">			return true;</span>
+<span class="pc bpc" id="L442" title="1 of 4 branches missed.">		if (parentContainer != null &amp;&amp; parentContainer.isHidden())</span>
+<span class="fc" id="L443">			return true;</span>
 
 <span class="fc" id="L445">		return this.diagram.isHidden(this);</span>
 	}
@@ -713,8 +713,8 @@ final public class Entity implements SpecificBackcolorable, Hideable, Removeable
 <span class="fc" id="L713">				return false;</span>
 
 <span class="fc bfc" id="L715" title="All 2 branches covered.">		for (Entity leaf : leafs())</span>
-<span class="pc bpc" id="L716" title="1 of 2 branches missed.">			if (leaf.getEntityPosition() != EntityPosition.NORMAL)</span>
-<span class="nc" id="L717">				return false;</span>
+<span class="fc bfc" id="L716" title="All 2 branches covered.">			if (leaf.getEntityPosition() != EntityPosition.NORMAL)</span>
+<span class="fc" id="L717">				return false;</span>
 
 <span class="fc" id="L719">		return true;</span>
 	}

@@ -49,9 +49,9 @@ import smetana.core.CArray;
 import smetana.core.UnsupportedStarStruct;
 import smetana.core.__struct__;
 
-<span class="nc" id="L52">final public class ST_cinfo_t extends UnsupportedStarStruct {</span>
+<span class="fc" id="L52">final public class ST_cinfo_t extends UnsupportedStarStruct {</span>
 
-<span class="nc" id="L54">	public final ST_boxf bb = new ST_boxf();</span>
+<span class="fc" id="L54">	public final ST_boxf bb = new ST_boxf();</span>
 	public CArray&lt;ST_object_t&gt; objp;
 
 
@@ -59,18 +59,18 @@ import smetana.core.__struct__;
 	
 	@Override
 	public void ___(__struct__ value) {
-<span class="nc" id="L62">		final ST_cinfo_t other = (ST_cinfo_t) value;</span>
-<span class="nc" id="L63">		this.bb.___(other.bb);</span>
-<span class="nc" id="L64">		this.objp = other.objp;</span>
-<span class="nc" id="L65">	}</span>
+<span class="fc" id="L62">		final ST_cinfo_t other = (ST_cinfo_t) value;</span>
+<span class="fc" id="L63">		this.bb.___(other.bb);</span>
+<span class="fc" id="L64">		this.objp = other.objp;</span>
+<span class="fc" id="L65">	}</span>
 
 
 	@Override
 	public ST_cinfo_t copy() {
-<span class="nc" id="L70">		final ST_cinfo_t result = new ST_cinfo_t();</span>
-<span class="nc" id="L71">		result.bb.___((__struct__) this.bb);</span>
-<span class="nc" id="L72">		result.objp = this.objp;</span>
-<span class="nc" id="L73">		return result;</span>
+<span class="fc" id="L70">		final ST_cinfo_t result = new ST_cinfo_t();</span>
+<span class="fc" id="L71">		result.bb.___((__struct__) this.bb);</span>
+<span class="fc" id="L72">		result.objp = this.objp;</span>
+<span class="fc" id="L73">		return result;</span>
 	}
 
 

@@ -59,14 +59,14 @@ import net.sourceforge.plantuml.svek.IEntityImage;
 // diagrams keep their current (unchanged) behavior.
 <span class="fc" id="L60">public final class CucaDiagramSimplifierStateSmetana {</span>
 
-	public void simplify(CucaDiagram diagram, StringBounder stringBounder) {
+	void simplify(CucaDiagram diagram, StringBounder stringBounder, OrthogonalPath.SearchBudget budget) {
 		boolean changed;
 		do {
 <span class="fc" id="L65">			changed = false;</span>
 <span class="fc" id="L66">			final Collection&lt;Entity&gt; groups = getOrdered(diagram.getRootGroup());</span>
 <span class="fc bfc" id="L67" title="All 2 branches covered.">			for (Entity g : groups)</span>
 <span class="fc bfc" id="L68" title="All 2 branches covered.">				if (g.isAutarkic()) {</span>
-<span class="fc" id="L69">					final GroupMakerStateSmetana maker = new GroupMakerStateSmetana(diagram, g, stringBounder);</span>
+<span class="fc" id="L69">					final GroupMakerStateSmetana maker = new GroupMakerStateSmetana(diagram, g, stringBounder, budget);</span>
 <span class="fc" id="L70">					final IEntityImage img = maker.getImage();</span>
 <span class="fc bfc" id="L71" title="All 2 branches covered.">					g.overrideImage(img, g.getGroupType() == GroupType.CONCURRENT_STATE ? LeafType.STATE_CONCURRENT</span>
 <span class="fc" id="L72">							: LeafType.STATE);</span>

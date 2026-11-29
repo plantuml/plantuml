@@ -1,0 +1,853 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OrthogonalPath.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.sdot</a> &gt; <span class="el_source">OrthogonalPath.java</span></div><h1>OrthogonalPath.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2025, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ */
+package net.sourceforge.plantuml.sdot;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.PriorityQueue;
+import java.util.SortedSet;
+import java.util.TreeSet;
+
+import net.sourceforge.plantuml.klimt.geom.MinMax;
+import net.sourceforge.plantuml.klimt.geom.RectangleArea;
+import net.sourceforge.plantuml.klimt.geom.XCubicCurve2D;
+import net.sourceforge.plantuml.klimt.geom.XPoint2D;
+import net.sourceforge.plantuml.klimt.shape.DotPath;
+
+/**
+ * Routes an edge between the attachment sides supplied by the Smetana layout.
+ * The search grid uses the attachment coordinates and the edges of nearby
+ * obstacles. A* weighs path length, bends and runs alongside existing tracks.
+ * Straight terminal runs align the decorations with the painted node borders.
+ */
+final class OrthogonalPath {
+	private static final double NODE_GAP = 4;
+	static final double MIN_NODE_GAP = 0.5;
+	private static final double BEND_COST = 18;
+	static final double TRACK_GAP = 6;
+	private static final double ENDPOINT_TOLERANCE = 2;
+	private static final double STRAIGHT_TOLERANCE = 1.5;
+	private static final double LOCAL_SEARCH_MARGIN = 72;
+	private static final double OUTER_SEARCH_MARGIN = 24;
+	// A route with this many bends is a detour that another side may avoid.
+	private static final int DETOUR_BENDS = 3;
+	// Counted in scanned obstacles and tracks. A second handles about 200 million.
+	private static final long EDGE_BUDGET = 2_000_000;
+	// Dense diagrams of 150 to 200 edges need up to 300 million for all their routes.
+	private static final long DIAGRAM_BUDGET = 500_000_000;
+
+<span class="fc" id="L72">	private static final SearchAttempt[] SEARCH_ATTEMPTS = {</span>
+			new SearchAttempt(16, NODE_GAP),
+			new SearchAttempt(6, NODE_GAP),
+			new SearchAttempt(1, NODE_GAP),
+			new SearchAttempt(1, MIN_NODE_GAP)
+	};
+
+	private OrthogonalPath() {
+	}
+
+	/**
+	 * Finds an orthogonal route within the budget that all edges of a diagram
+	 * share, between the attachments that {@link OrthogonalPorts} chose. These
+	 * keep their sides even where they moved close to a corner. A moved
+	 * attachment can leave a stem less room than the layout gave it: if no
+	 * route is found, the ends of the spline get a try within the same budget.
+	 * A route that the chosen sides force into a detour tries the sides next
+	 * to them. A null result leaves the original Smetana spline available to
+	 * the caller.
+	 */
+	static DotPath route(DotPath spline, OrthogonalPorts.Attachment attachment, Endpoint tail, Endpoint head,
+			List&lt;RectangleArea&gt; nodes, List&lt;RectangleArea&gt; usedTracks, SearchBudget budget) {
+<span class="fc" id="L94">		budget.startEdge();</span>
+<span class="fc bfc" id="L95" title="All 2 branches covered.">		if (budget.exhausted())</span>
+<span class="fc" id="L96">			return null;</span>
+<span class="fc" id="L97">		DotPath path = between(spline, attachment, tail, head, nodes, usedTracks, budget);</span>
+<span class="pc bpc" id="L98" title="2 of 6 branches missed.">		if (path == null &amp;&amp; budget.exhausted() == false &amp;&amp; attachment.isAsLaidOut(spline) == false)</span>
+<span class="nc" id="L99">			path = route(spline, spline.getStartPoint(), null, spline.getEndPoint(), null, tail, head, nodes,</span>
+					usedTracks, budget);
+<span class="fc bfc" id="L101" title="All 4 branches covered.">		if (path == null || bends(path) &lt; DETOUR_BENDS)</span>
+<span class="fc" id="L102">			return path;</span>
+		// The other side has to save bends without making the route longer or
+		// crossing more of the earlier edges.
+<span class="fc" id="L105">		OrthogonalPorts.Attachment chosen = null;</span>
+<span class="fc" id="L106">		int crossings = crossings(corners(path), usedTracks);</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">		for (OrthogonalPorts.Attachment other : attachment.nextSides()) {</span>
+<span class="pc bpc" id="L108" title="1 of 2 branches missed.">			if (budget.exhausted())</span>
+<span class="nc" id="L109">				break;</span>
+<span class="fc" id="L110">			final DotPath shorter = between(spline, other, tail, head, nodes, usedTracks, budget);</span>
+<span class="pc bpc" id="L111" title="1 of 6 branches missed.">			if (shorter == null || bends(shorter) &gt;= bends(path) || length(shorter) &gt; length(path))</span>
+<span class="fc" id="L112">				continue;</span>
+<span class="fc" id="L113">			final int crossed = crossings(corners(shorter), usedTracks);</span>
+<span class="pc bpc" id="L114" title="1 of 2 branches missed.">			if (crossed &lt;= crossings) {</span>
+<span class="fc" id="L115">				path = shorter;</span>
+<span class="fc" id="L116">				chosen = other;</span>
+<span class="fc" id="L117">				crossings = crossed;</span>
+			}
+<span class="fc" id="L119">		}</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">		if (chosen != null)</span>
+<span class="fc" id="L121">			chosen.use();</span>
+<span class="fc" id="L122">		return path;</span>
+	}
+
+	private static DotPath between(DotPath spline, OrthogonalPorts.Attachment attachment, Endpoint tail,
+			Endpoint head, List&lt;RectangleArea&gt; nodes, List&lt;RectangleArea&gt; usedTracks, SearchBudget budget) {
+<span class="fc" id="L127">		return route(spline, attachment.getStart(), attachment.getStartSide(), attachment.getEnd(),</span>
+<span class="fc" id="L128">				attachment.getEndSide(), tail, head, nodes, usedTracks, budget);</span>
+	}
+
+	private static int bends(DotPath path) {
+<span class="fc" id="L132">		return path.getBeziers().size() - 1;</span>
+	}
+
+	private static double length(DotPath path) {
+<span class="fc" id="L136">		double length = 0;</span>
+<span class="fc bfc" id="L137" title="All 2 branches covered.">		for (XCubicCurve2D segment : path.getBeziers())</span>
+<span class="fc" id="L138">			length += segment.getP1().distance(segment.getP2());</span>
+<span class="fc" id="L139">		return length;</span>
+	}
+
+	private static List&lt;XPoint2D&gt; corners(DotPath path) {
+<span class="fc" id="L143">		final List&lt;XPoint2D&gt; corners = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L144">		corners.add(path.getStartPoint());</span>
+<span class="fc bfc" id="L145" title="All 2 branches covered.">		for (XCubicCurve2D segment : path.getBeziers())</span>
+<span class="fc" id="L146">			corners.add(segment.getP2());</span>
+<span class="fc" id="L147">		return corners;</span>
+	}
+
+	// A null side is the one the spline leaves or enters through.
+	private static DotPath route(DotPath spline, XPoint2D start, Direction startSide, XPoint2D end,
+			Direction endSide, Endpoint tail, Endpoint head, List&lt;RectangleArea&gt; nodes,
+			List&lt;RectangleArea&gt; usedTracks, SearchBudget budget) {
+<span class="fc" id="L154">		final List&lt;RectangleArea&gt; obstacles = new ArrayList&lt;&gt;(nodes);</span>
+<span class="fc" id="L155">		addEndpointObstacle(obstacles, tail.area, end);</span>
+<span class="fc" id="L156">		addEndpointObstacle(obstacles, head.area, start);</span>
+
+<span class="fc" id="L158">		final MinMax original = spline.getMinMax();</span>
+<span class="fc" id="L159">		final RectangleArea originalBounds = new RectangleArea(original.getMinX(), original.getMinY(),</span>
+<span class="fc" id="L160">				original.getMaxX(), original.getMaxY());</span>
+		// A port can attach on any side: the one with the fewest bends wins, the
+		// side of the layout on a tie. A pair of sides that cannot do better than
+		// the best route so far is not searched.
+<span class="fc" id="L164">		DotPath best = null;</span>
+<span class="fc" id="L165">		final List&lt;Port&gt; targets = head.ports(end, endSide, spline.getEndAngle() + Math.PI);</span>
+<span class="fc bfc" id="L166" title="All 2 branches covered.">		for (Port from : tail.ports(start, startSide, spline.getStartAngle()))</span>
+<span class="fc bfc" id="L167" title="All 2 branches covered.">			for (Port to : targets) {</span>
+<span class="fc bfc" id="L168" title="All 4 branches covered.">				if (best != null &amp;&amp; fewestBends(from, to) &gt;= bends(best))</span>
+<span class="fc" id="L169">					continue;</span>
+<span class="fc" id="L170">				final DotPath path = route(originalBounds, from, to, obstacles, usedTracks, budget);</span>
+<span class="fc bfc" id="L171" title="All 6 branches covered.">				if (path != null &amp;&amp; (best == null || bends(path) &lt; bends(best)))</span>
+<span class="fc" id="L172">					best = path;</span>
+<span class="fc bfc" id="L173" title="All 6 branches covered.">				if (budget.exhausted() || (best != null &amp;&amp; bends(best) == 0))</span>
+<span class="fc" id="L174">					return best;</span>
+<span class="fc" id="L175">			}</span>
+<span class="fc" id="L176">		return best;</span>
+	}
+
+	private static DotPath route(RectangleArea originalBounds, Port from, Port to, List&lt;RectangleArea&gt; obstacles,
+			List&lt;RectangleArea&gt; usedTracks, SearchBudget budget) {
+<span class="fc" id="L181">		budget.spend(obstacles.size() + usedTracks.size());</span>
+<span class="fc" id="L182">		final DotPath straight = tryStraight(from, to, obstacles, usedTracks);</span>
+<span class="pc bpc" id="L183" title="1 of 4 branches missed.">		if (straight != null || budget.exhausted())</span>
+<span class="fc" id="L184">			return straight;</span>
+
+		// Search near the original edge first, so a small local reroute does not consider
+		// every row and column in a large diagram.
+<span class="fc" id="L188">		final DotPath local = search(expand(originalBounds, LOCAL_SEARCH_MARGIN), from, to, obstacles, usedTracks,</span>
+				budget);
+<span class="pc bpc" id="L190" title="1 of 4 branches missed.">		if (local != null || budget.exhausted())</span>
+<span class="fc" id="L191">			return local;</span>
+<span class="fc" id="L192">		budget.spend(obstacles.size());</span>
+<span class="fc" id="L193">		return search(expand(enclosing(originalBounds, obstacles), OUTER_SEARCH_MARGIN), from, to, obstacles, usedTracks,</span>
+				budget);
+	}
+
+	private static DotPath tryStraight(Port from, Port to, List&lt;RectangleArea&gt; obstacles,
+			List&lt;RectangleArea&gt; usedTracks) {
+<span class="fc" id="L199">		final double distance = from.facingDistance(to);</span>
+<span class="fc bfc" id="L200" title="All 4 branches covered.">		if (distance &lt;= 0 || distance &lt; from.decoration + to.decoration)</span>
+<span class="fc" id="L201">			return null;</span>
+<span class="fc bfc" id="L202" title="All 2 branches covered.">		final boolean horizontal = from.outward.dx != 0;</span>
+<span class="fc bfc" id="L203" title="All 2 branches covered.">		final double offset = horizontal ? to.point.y - from.point.y : to.point.x - from.point.x;</span>
+<span class="fc bfc" id="L204" title="All 2 branches covered.">		if (Math.abs(offset) &gt; STRAIGHT_TOLERANCE)</span>
+<span class="fc" id="L205">			return null;</span>
+<span class="fc" id="L206">		XPoint2D start = from.point;</span>
+<span class="fc" id="L207">		XPoint2D end = to.point;</span>
+<span class="fc bfc" id="L208" title="All 2 branches covered.">		if (offset != 0) {</span>
+			// Split the adjustment between the two attachment sides. Require
+			// room to slide along each side, away from its corners.
+<span class="fc" id="L211">			final double shift = offset / 2;</span>
+<span class="fc bfc" id="L212" title="All 2 branches covered.">			start = horizontal ? start.move(0, shift) : start.move(shift, 0);</span>
+<span class="fc bfc" id="L213" title="All 2 branches covered.">			end = horizontal ? new XPoint2D(end.x, start.y) : new XPoint2D(start.x, end.y);</span>
+<span class="pc bpc" id="L214" title="2 of 4 branches missed.">			if (from.canSlideTo(start) == false || to.canSlideTo(end) == false)</span>
+<span class="nc" id="L215">				return null;</span>
+		}
+<span class="fc bfc" id="L217" title="All 2 branches covered.">		if (clear(start, end, obstacles, from.area, to.area, MIN_NODE_GAP)</span>
+<span class="fc bfc" id="L218" title="All 2 branches covered.">				&amp;&amp; overlapCost(RectangleArea.build(start, end), usedTracks) == 0)</span>
+<span class="fc" id="L219">			return toPath(corners(Arrays.asList(start, end)));</span>
+<span class="fc" id="L220">		return null;</span>
+	}
+
+	private static DotPath search(RectangleArea bounds, Port from, Port to, List&lt;RectangleArea&gt; obstacles,
+			List&lt;RectangleArea&gt; usedTracks, SearchBudget budget) {
+<span class="fc" id="L225">		final double facingDistance = from.facingDistance(to);</span>
+		// The first stem that works is usually the best. A stem that reaches
+		// past the turn the route needs costs extra bends, for example by
+		// making it run back towards its own node: shorter stems get a try then,
+		// and the fewest bends win, the longer stem on a tie.
+<span class="fc" id="L230">		final int fewest = fewestBends(from, to);</span>
+<span class="fc" id="L231">		DotPath best = null;</span>
+<span class="fc" id="L232">		int bestBends = Integer.MAX_VALUE;</span>
+<span class="fc" id="L233">		boolean bestTurnsBack = false;</span>
+		// Shorten the terminal runs before narrowing the clearance to half
+		// a pixel, the space needed on either side of a one-pixel stroke.
+<span class="fc bfc" id="L236" title="All 2 branches covered.">		for (SearchAttempt attempt : SEARCH_ATTEMPTS) {</span>
+			// Half a pixel beside a node is a last resort, not a way to save bends.
+<span class="fc bfc" id="L238" title="All 4 branches covered.">			if (best != null &amp;&amp; attempt.gap &lt; NODE_GAP)</span>
+<span class="fc" id="L239">				break;</span>
+			// Checking both stems and building the grid scans every obstacle and track.
+<span class="fc bfc" id="L241" title="All 2 branches covered.">			if (budget.spend(3 * obstacles.size() + usedTracks.size()) == false)</span>
+<span class="fc" id="L242">				break;</span>
+			// Share the available space between opposing ports so neither
+			// stem can force the middle of the path to double back.
+<span class="fc bfc" id="L245" title="All 2 branches covered.">			final double length = facingDistance &gt; 0 ? Math.min(attempt.stem, facingDistance / 2) : attempt.stem;</span>
+<span class="fc" id="L246">			final XPoint2D exit = from.exit(length, attempt.gap);</span>
+<span class="fc" id="L247">			final XPoint2D entry = to.exit(length, attempt.gap);</span>
+<span class="pc bpc" id="L248" title="1 of 2 branches missed.">			if (exit.equals(entry))</span>
+<span class="nc" id="L249">				continue;</span>
+<span class="fc bfc" id="L250" title="All 4 branches covered.">			if (facingDistance &gt; 0 &amp;&amp; from.outward.progress(exit, entry) &lt; 0)</span>
+<span class="fc" id="L251">				continue;</span>
+<span class="fc bfc" id="L252" title="All 2 branches covered.">			if (clear(from.point, exit, obstacles, from.area, null, MIN_NODE_GAP) == false</span>
+<span class="fc bfc" id="L253" title="All 2 branches covered.">					|| clear(entry, to.point, obstacles, to.area, null, MIN_NODE_GAP) == false)</span>
+<span class="fc" id="L254">				continue;</span>
+
+<span class="fc" id="L256">			final Grid grid = new Grid(bounds.merge(exit).merge(entry), exit, entry, obstacles, attempt.gap, usedTracks);</span>
+<span class="fc" id="L257">			final List&lt;XPoint2D&gt; points = grid.find(from.outward, to.outward, budget);</span>
+<span class="fc bfc" id="L258" title="All 2 branches covered.">			if (points == null)</span>
+<span class="fc" id="L259">				continue;</span>
+<span class="fc" id="L260">			points.add(0, from.point);</span>
+<span class="fc" id="L261">			points.add(to.point);</span>
+<span class="fc" id="L262">			final List&lt;XPoint2D&gt; corners = centerJog(corners(points), from, to, obstacles, usedTracks);</span>
+<span class="fc" id="L263">			final DotPath path = toPath(corners);</span>
+<span class="pc bpc" id="L264" title="1 of 2 branches missed.">			if (path == null)</span>
+<span class="nc" id="L265">				continue;</span>
+<span class="fc" id="L266">			final int bends = corners.size() - 2;</span>
+<span class="fc" id="L267">			final boolean turnsBack = turnsBack(corners);</span>
+<span class="pc bpc" id="L268" title="2 of 8 branches missed.">			if (bends &lt; bestBends || (bends == bestBends &amp;&amp; bestTurnsBack &amp;&amp; turnsBack == false)) {</span>
+<span class="fc" id="L269">				best = path;</span>
+<span class="fc" id="L270">				bestBends = bends;</span>
+<span class="fc" id="L271">				bestTurnsBack = turnsBack;</span>
+			}
+<span class="fc bfc" id="L273" title="All 4 branches covered.">			if (bestBends &lt;= fewest &amp;&amp; bestTurnsBack == false)</span>
+<span class="fc" id="L274">				break;</span>
+		}
+<span class="fc" id="L276">		return best;</span>
+	}
+
+	// The fewest bends between two ports with nothing in the way.
+	private static int fewestBends(Port from, Port to) {
+<span class="fc" id="L281">		final Direction leaving = from.outward;</span>
+<span class="fc" id="L282">		final Direction arriving = to.outward.opposite();</span>
+<span class="fc" id="L283">		final double ahead = leaving.progress(from.point, to.point);</span>
+<span class="fc bfc" id="L284" title="All 2 branches covered.">		final double across = leaving.dx != 0 ? Math.abs(to.point.y - from.point.y)</span>
+<span class="fc" id="L285">				: Math.abs(to.point.x - from.point.x);</span>
+<span class="fc bfc" id="L286" title="All 2 branches covered.">		if (leaving == arriving)</span>
+<span class="fc bfc" id="L287" title="All 4 branches covered.">			return ahead &gt; STRAIGHT_TOLERANCE ? (across &lt;= STRAIGHT_TOLERANCE ? 0 : 2) : 4;</span>
+<span class="fc bfc" id="L288" title="All 2 branches covered.">		if (leaving == arriving.opposite())</span>
+<span class="fc bfc" id="L289" title="All 2 branches covered.">			return across &gt; STRAIGHT_TOLERANCE ? 2 : 4;</span>
+<span class="fc bfc" id="L290" title="All 4 branches covered.">		return ahead &gt; STRAIGHT_TOLERANCE &amp;&amp; arriving.progress(from.point, to.point) &gt; STRAIGHT_TOLERANCE ? 1 : 3;</span>
+	}
+
+	// Whether the route runs back towards an end right after its stem. A
+	// U-shaped route between two ends that face the same way does that only
+	// on its way into the other end.
+	private static boolean turnsBack(List&lt;XPoint2D&gt; corners) {
+<span class="fc" id="L297">		final int last = corners.size() - 1;</span>
+<span class="fc bfc" id="L298" title="All 4 branches covered.">		return last &gt;= 4 &amp;&amp; (reverses(corners.get(0), corners.get(1), corners.get(2), corners.get(3))</span>
+<span class="fc bfc" id="L299" title="All 2 branches covered.">				|| reverses(corners.get(last), corners.get(last - 1), corners.get(last - 2), corners.get(last - 3)));</span>
+	}
+
+	// Whether the run c-d heads against the run a-b.
+	private static boolean reverses(XPoint2D a, XPoint2D b, XPoint2D c, XPoint2D d) {
+<span class="fc bfc" id="L304" title="All 2 branches covered.">		return (b.x - a.x) * (d.x - c.x) + (b.y - a.y) * (d.y - c.y) &lt; 0;</span>
+	}
+
+	private static void addEndpointObstacle(List&lt;RectangleArea&gt; obstacles, RectangleArea area, XPoint2D other) {
+		// A cluster can be an endpoint and also contain the other endpoint. Its interior
+		// has to remain traversable in that case.
+<span class="pc bpc" id="L310" title="1 of 6 branches missed.">		if (area != null &amp;&amp; obstacles.contains(area) == false &amp;&amp; area.contains(other) == false)</span>
+<span class="fc" id="L311">			obstacles.add(area);</span>
+<span class="fc" id="L312">	}</span>
+
+	private static RectangleArea enclosing(RectangleArea bounds, List&lt;RectangleArea&gt; obstacles) {
+<span class="fc bfc" id="L315" title="All 2 branches covered.">		for (RectangleArea area : obstacles)</span>
+<span class="fc" id="L316">			bounds = bounds.merge(area);</span>
+<span class="fc" id="L317">		return bounds;</span>
+	}
+
+	static List&lt;RectangleArea&gt; sides(RectangleArea area) {
+<span class="fc" id="L321">		final double left = area.getMinX();</span>
+<span class="fc" id="L322">		final double right = area.getMaxX();</span>
+<span class="fc" id="L323">		final double top = area.getMinY();</span>
+<span class="fc" id="L324">		final double bottom = area.getMaxY();</span>
+<span class="fc" id="L325">		return Arrays.asList(new RectangleArea(left, top, right, top), new RectangleArea(left, bottom, right, bottom),</span>
+				new RectangleArea(left, top, left, bottom), new RectangleArea(right, top, right, bottom));
+	}
+
+	static RectangleArea expand(RectangleArea area, double margin) {
+<span class="fc" id="L330">		return new RectangleArea(area.getMinX() - margin, area.getMinY() - margin, area.getMaxX() + margin,</span>
+<span class="fc" id="L331">				area.getMaxY() + margin);</span>
+	}
+
+	static boolean overlaps(RectangleArea a, RectangleArea b, double gap) {
+		// A horizontal or vertical segment has zero area. Strict comparisons let
+		// it run along the boundary of an expanded obstacle.
+<span class="fc bfc" id="L337" title="All 4 branches covered.">		return a.getMinX() &lt; b.getMaxX() + gap &amp;&amp; a.getMaxX() &gt; b.getMinX() - gap</span>
+<span class="fc bfc" id="L338" title="All 4 branches covered.">				&amp;&amp; a.getMinY() &lt; b.getMaxY() + gap &amp;&amp; a.getMaxY() &gt; b.getMinY() - gap;</span>
+	}
+
+	private static boolean clear(XPoint2D a, XPoint2D b, List&lt;RectangleArea&gt; obstacles, RectangleArea allowedA,
+			RectangleArea allowedB, double gap) {
+<span class="fc" id="L343">		final RectangleArea span = RectangleArea.build(a, b);</span>
+<span class="fc bfc" id="L344" title="All 2 branches covered.">		for (RectangleArea area : obstacles)</span>
+<span class="fc bfc" id="L345" title="All 6 branches covered.">			if (area != allowedA &amp;&amp; area != allowedB &amp;&amp; overlaps(span, area, gap))</span>
+<span class="fc" id="L346">				return false;</span>
+<span class="fc" id="L347">		return true;</span>
+	}
+
+	// Shared stems near a port are unavoidable. Penalize long runs on or beside
+	// an earlier edge without treating it as a wall or penalizing ordinary crossings.
+	private static double overlapCost(RectangleArea span, List&lt;RectangleArea&gt; tracks) {
+<span class="fc" id="L353">		double cost = 0;</span>
+<span class="fc bfc" id="L354" title="All 2 branches covered.">		for (RectangleArea track : tracks) {</span>
+<span class="fc bfc" id="L355" title="All 4 branches covered.">			if (span.getHeight() == 0 &amp;&amp; track.getHeight() == 0</span>
+<span class="fc bfc" id="L356" title="All 2 branches covered.">					&amp;&amp; Math.abs(span.getMinY() - track.getMinY()) &lt; TRACK_GAP)</span>
+<span class="fc" id="L357">				cost += Math.max(0, Math.min(span.getMaxX(), track.getMaxX()) - Math.max(span.getMinX(), track.getMinX()));</span>
+<span class="fc bfc" id="L358" title="All 4 branches covered.">			if (span.getWidth() == 0 &amp;&amp; track.getWidth() == 0</span>
+<span class="fc bfc" id="L359" title="All 2 branches covered.">					&amp;&amp; Math.abs(span.getMinX() - track.getMinX()) &lt; TRACK_GAP)</span>
+<span class="fc" id="L360">				cost += Math.max(0, Math.min(span.getMaxY(), track.getMaxY()) - Math.max(span.getMinY(), track.getMinY()));</span>
+<span class="fc" id="L361">		}</span>
+<span class="fc" id="L362">		return cost;</span>
+	}
+
+	// The ends and the bends of a route. Consecutive straight segments merge,
+	// so arrowhead shortening can use the full run up to the nearest bend.
+	private static List&lt;XPoint2D&gt; corners(List&lt;XPoint2D&gt; points) {
+<span class="fc" id="L368">		final List&lt;XPoint2D&gt; corners = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L369">		XPoint2D start = points.get(0);</span>
+<span class="fc" id="L370">		XPoint2D previous = start;</span>
+<span class="fc" id="L371">		corners.add(start);</span>
+<span class="fc bfc" id="L372" title="All 2 branches covered.">		for (int i = 1; i &lt; points.size(); i++) {</span>
+<span class="fc" id="L373">			final XPoint2D next = points.get(i);</span>
+<span class="pc bpc" id="L374" title="1 of 2 branches missed.">			if (previous.equals(next))</span>
+<span class="nc" id="L375">				continue;</span>
+<span class="fc bfc" id="L376" title="All 8 branches covered.">			if (start.equals(previous) == false &amp;&amp; (start.x == previous.x) != (previous.x == next.x)) {</span>
+<span class="fc" id="L377">				corners.add(previous);</span>
+<span class="fc" id="L378">				start = previous;</span>
+			}
+<span class="fc" id="L380">			previous = next;</span>
+		}
+<span class="pc bpc" id="L382" title="1 of 2 branches missed.">		if (start.equals(previous) == false)</span>
+<span class="fc" id="L383">			corners.add(previous);</span>
+<span class="fc" id="L384">		return corners;</span>
+	}
+
+	/**
+	 * A* follows a run as far as it can before it turns, which leaves the jog of
+	 * a Z-shaped route right next to one of its ends. Moves the jog halfway
+	 * between the ends, or as close to that as the obstacles allow, unless it
+	 * would cross or run alongside more of the earlier edges there.
+	 */
+	private static List&lt;XPoint2D&gt; centerJog(List&lt;XPoint2D&gt; corners, Port from, Port to, List&lt;RectangleArea&gt; obstacles,
+			List&lt;RectangleArea&gt; usedTracks) {
+<span class="fc bfc" id="L395" title="All 2 branches covered.">		if (corners.size() != 4)</span>
+<span class="fc" id="L396">			return corners;</span>
+<span class="fc" id="L397">		final XPoint2D a = corners.get(0);</span>
+<span class="fc" id="L398">		final XPoint2D b = corners.get(1);</span>
+<span class="fc" id="L399">		final XPoint2D c = corners.get(2);</span>
+<span class="fc" id="L400">		final XPoint2D d = corners.get(3);</span>
+		// The outer runs of a Z are parallel and head the same way.
+<span class="fc bfc" id="L402" title="All 2 branches covered.">		final boolean vertical = a.x == b.x;</span>
+<span class="pc bpc" id="L403" title="2 of 10 branches missed.">		if (vertical ? c.x != d.x || (b.y - a.y) * (d.y - c.y) &lt;= 0 : c.y != d.y || (b.x - a.x) * (d.x - c.x) &lt;= 0)</span>
+<span class="fc" id="L404">			return corners;</span>
+		// The jog stays clear of both stems and their decorations. A route that
+		// only fits with less clearance than that keeps its jog where it is.
+<span class="fc" id="L407">		final double first = along(from.exit(0, NODE_GAP), vertical);</span>
+<span class="fc" id="L408">		final double last = along(to.exit(0, NODE_GAP), vertical);</span>
+<span class="fc bfc" id="L409" title="All 2 branches covered.">		if ((last - first) * (along(d, vertical) - along(a, vertical)) &lt; 0)</span>
+<span class="fc" id="L410">			return corners;</span>
+<span class="fc" id="L411">		final double low = Math.min(first, last);</span>
+<span class="fc" id="L412">		final double high = Math.max(first, last);</span>
+<span class="fc" id="L413">		final double current = along(b, vertical);</span>
+<span class="fc" id="L414">		final double middle = Math.max(low, Math.min(high, (along(a, vertical) + along(d, vertical)) / 2));</span>
+<span class="fc" id="L415">		final double cost = routeCost(corners, usedTracks);</span>
+<span class="fc" id="L416">		final int crossings = crossings(corners, usedTracks);</span>
+<span class="fc bfc" id="L417" title="All 2 branches covered.">		for (double position : new double[] { middle, (middle + current) / 2 }) {</span>
+<span class="fc bfc" id="L418" title="All 2 branches covered.">			if (Math.abs(position - current) &lt; 1)</span>
+<span class="fc" id="L419">				break;</span>
+<span class="fc bfc" id="L420" title="All 2 branches covered.">			final XPoint2D b2 = vertical ? new XPoint2D(b.x, position) : new XPoint2D(position, b.y);</span>
+<span class="fc bfc" id="L421" title="All 2 branches covered.">			final XPoint2D c2 = vertical ? new XPoint2D(c.x, position) : new XPoint2D(position, c.y);</span>
+<span class="fc" id="L422">			final List&lt;XPoint2D&gt; moved = Arrays.asList(a, b2, c2, d);</span>
+<span class="fc bfc" id="L423" title="All 4 branches covered.">			if (clear(a, b2, obstacles, from.area, to.area, NODE_GAP) &amp;&amp; clear(b2, c2, obstacles, from.area, to.area, NODE_GAP)</span>
+<span class="pc bpc" id="L424" title="1 of 4 branches missed.">					&amp;&amp; clear(c2, d, obstacles, from.area, to.area, NODE_GAP) &amp;&amp; routeCost(moved, usedTracks) &lt;= cost</span>
+<span class="pc bpc" id="L425" title="1 of 2 branches missed.">					&amp;&amp; crossings(moved, usedTracks) &lt;= crossings)</span>
+<span class="fc" id="L426">				return moved;</span>
+		}
+<span class="fc" id="L428">		return corners;</span>
+	}
+
+	private static int crossings(List&lt;XPoint2D&gt; corners, List&lt;RectangleArea&gt; usedTracks) {
+<span class="fc" id="L432">		int count = 0;</span>
+<span class="fc bfc" id="L433" title="All 2 branches covered.">		for (int i = 1; i &lt; corners.size(); i++) {</span>
+<span class="fc" id="L434">			final RectangleArea span = RectangleArea.build(corners.get(i - 1), corners.get(i));</span>
+<span class="fc bfc" id="L435" title="All 2 branches covered.">			for (RectangleArea track : usedTracks)</span>
+<span class="fc bfc" id="L436" title="All 4 branches covered.">				if (crosses(span, track) || crosses(track, span))</span>
+<span class="fc" id="L437">					count++;</span>
+		}
+<span class="fc" id="L439">		return count;</span>
+	}
+
+	// Whether a horizontal segment crosses a vertical one away from their ends.
+	private static boolean crosses(RectangleArea horizontal, RectangleArea vertical) {
+<span class="fc bfc" id="L444" title="All 6 branches covered.">		return horizontal.getHeight() == 0 &amp;&amp; vertical.getWidth() == 0 &amp;&amp; horizontal.getMinX() &lt; vertical.getMinX()</span>
+<span class="fc bfc" id="L445" title="All 4 branches covered.">				&amp;&amp; vertical.getMinX() &lt; horizontal.getMaxX() &amp;&amp; vertical.getMinY() &lt; horizontal.getMinY()</span>
+<span class="fc bfc" id="L446" title="All 2 branches covered.">				&amp;&amp; horizontal.getMinY() &lt; vertical.getMaxY();</span>
+	}
+
+	private static double along(XPoint2D point, boolean vertical) {
+<span class="fc bfc" id="L450" title="All 2 branches covered.">		return vertical ? point.y : point.x;</span>
+	}
+
+	private static double routeCost(List&lt;XPoint2D&gt; corners, List&lt;RectangleArea&gt; usedTracks) {
+<span class="fc" id="L454">		double cost = 0;</span>
+<span class="fc bfc" id="L455" title="All 2 branches covered.">		for (int i = 1; i &lt; corners.size(); i++)</span>
+<span class="fc" id="L456">			cost += overlapCost(RectangleArea.build(corners.get(i - 1), corners.get(i)), usedTracks);</span>
+<span class="fc" id="L457">		return cost;</span>
+	}
+
+	private static DotPath toPath(List&lt;XPoint2D&gt; corners) {
+<span class="fc" id="L461">		final List&lt;XCubicCurve2D&gt; segments = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L462" title="All 2 branches covered.">		for (int i = 1; i &lt; corners.size(); i++)</span>
+<span class="fc" id="L463">			segments.add(line(corners.get(i - 1), corners.get(i)));</span>
+<span class="pc bpc" id="L464" title="1 of 2 branches missed.">		return segments.isEmpty() ? null : DotPath.fromBeziers(segments);</span>
+	}
+
+	private static XCubicCurve2D line(XPoint2D a, XPoint2D b) {
+<span class="fc" id="L468">		return new XCubicCurve2D(a.x, a.y, a.x, a.y, b.x, b.y, b.x, b.y);</span>
+	}
+
+	private static final class SearchAttempt {
+		private final double stem;
+		private final double gap;
+
+<span class="fc" id="L475">		SearchAttempt(double stem, double gap) {</span>
+<span class="fc" id="L476">			this.stem = stem;</span>
+<span class="fc" id="L477">			this.gap = gap;</span>
+<span class="fc" id="L478">		}</span>
+	}
+
+<span class="fc" id="L481">	enum Direction {</span>
+<span class="fc" id="L482">		RIGHT(1, 0), DOWN(0, 1), LEFT(-1, 0), UP(0, -1);</span>
+
+		final int dx;
+		final int dy;
+
+<span class="fc" id="L487">		Direction(int dx, int dy) {</span>
+<span class="fc" id="L488">			this.dx = dx;</span>
+<span class="fc" id="L489">			this.dy = dy;</span>
+<span class="fc" id="L490">		}</span>
+
+		Direction opposite() {
+<span class="fc" id="L493">			return DIRECTIONS[(ordinal() + 2) % DIRECTIONS.length];</span>
+		}
+
+		double progress(XPoint2D a, XPoint2D b) {
+<span class="fc bfc" id="L497" title="All 2 branches covered.">			return dx != 0 ? (b.x - a.x) * dx : (b.y - a.y) * dy;</span>
+		}
+
+		static Direction fromAngle(double angle) {
+<span class="fc" id="L501">			final double x = Math.cos(angle);</span>
+<span class="fc" id="L502">			final double y = Math.sin(angle);</span>
+<span class="fc bfc" id="L503" title="All 2 branches covered.">			if (Math.abs(x) &gt; Math.abs(y))</span>
+<span class="fc bfc" id="L504" title="All 2 branches covered.">				return x &gt; 0 ? RIGHT : LEFT;</span>
+<span class="fc bfc" id="L505" title="All 2 branches covered.">			return y &gt; 0 ? DOWN : UP;</span>
+		}
+	}
+
+<span class="fc" id="L509">	private static final Direction[] DIRECTIONS = Direction.values();</span>
+
+	/** The side of the area that an attachment at the point leaves through. */
+	static Direction side(XPoint2D point, double angle, RectangleArea area) {
+<span class="fc" id="L513">		return Port.outward(point, angle, area);</span>
+	}
+
+	static final class Endpoint {
+<span class="fc" id="L517">		enum Shape {</span>
+			// Attaches where the layout put it.
+<span class="fc" id="L519">			FIXED,</span>
+			// A rectangular node: the attachment may move along the side the layout chose.
+<span class="fc" id="L521">			SIDE,</span>
+			// A port (portin, portout) or an entry or exit point: the attachment
+			// may use any side of its box or circle.
+<span class="fc" id="L524">			BOX, CIRCLE</span>
+		}
+
+		private final RectangleArea area;
+		private final Shape shape;
+		private final double decoration;
+		private final double decorationHalfWidth;
+		private final double straightBorderInset;
+
+		Endpoint(RectangleArea area, Shape shape, double decoration) {
+<span class="fc" id="L534">			this(area, shape, decoration, 0, 0);</span>
+<span class="fc" id="L535">		}</span>
+
+		private Endpoint(RectangleArea area, Shape shape, double decoration, double decorationHalfWidth,
+<span class="fc" id="L538">				double straightBorderInset) {</span>
+<span class="fc" id="L539">			this.area = area;</span>
+<span class="fc" id="L540">			this.shape = shape;</span>
+<span class="fc" id="L541">			this.decoration = decoration;</span>
+<span class="fc" id="L542">			this.decorationHalfWidth = decorationHalfWidth;</span>
+<span class="fc" id="L543">			this.straightBorderInset = straightBorderInset;</span>
+<span class="fc" id="L544">		}</span>
+
+		/** A node whose border runs straight from this far off each corner. */
+		static Endpoint side(RectangleArea area, double decoration, double decorationHalfWidth,
+				double straightBorderInset) {
+<span class="fc" id="L549">			return new Endpoint(area, Shape.SIDE, decoration, decorationHalfWidth, straightBorderInset);</span>
+		}
+
+		RectangleArea area() {
+<span class="fc" id="L553">			return area;</span>
+		}
+
+		boolean slidesAlongSide() {
+<span class="pc bpc" id="L557" title="1 of 4 branches missed.">			return shape == Shape.SIDE &amp;&amp; area != null;</span>
+		}
+
+		double straightBorderInset() {
+<span class="fc" id="L561">			return straightBorderInset;</span>
+		}
+
+		// How far the decoration reaches to either side of the line, at least the stroke.
+		double decorationHalfWidth() {
+<span class="fc" id="L566">			return Math.max(1, decorationHalfWidth);</span>
+		}
+
+		private List&lt;Port&gt; ports(XPoint2D point, Direction side, double angle) {
+<span class="fc bfc" id="L570" title="All 2 branches covered.">			final Direction preferred = side == null ? Port.outward(point, angle, area) : side;</span>
+<span class="pc bpc" id="L571" title="1 of 6 branches missed.">			if (shape == Shape.FIXED || shape == Shape.SIDE || area == null)</span>
+<span class="fc" id="L572">				return Collections.singletonList(new Port(point, area, preferred, decoration));</span>
+
+			// The layout side is usually best. A boundary symbol can also
+			// attach on another side if the group title blocks its stem.
+<span class="fc" id="L576">			final List&lt;Port&gt; ports = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L577">			ports.add(new Port(attachmentOn(preferred, point), area, preferred, decoration));</span>
+<span class="fc bfc" id="L578" title="All 2 branches covered.">			for (Direction direction : DIRECTIONS)</span>
+<span class="fc bfc" id="L579" title="All 2 branches covered.">				if (direction != preferred)</span>
+<span class="fc" id="L580">					ports.add(new Port(attachmentOn(direction, point), area, direction, decoration));</span>
+<span class="fc" id="L581">			return ports;</span>
+		}
+
+		private XPoint2D attachmentOn(Direction side, XPoint2D hint) {
+<span class="fc" id="L585">			final XPoint2D center = area.getPointCenter();</span>
+<span class="fc bfc" id="L586" title="All 2 branches covered.">			final boolean horizontal = side.dx != 0;</span>
+<span class="fc" id="L587">			final double halfWidth = area.getWidth() / 2;</span>
+<span class="fc" id="L588">			final double halfHeight = area.getHeight() / 2;</span>
+<span class="fc bfc" id="L589" title="All 2 branches covered.">			final double across = horizontal ? halfHeight : halfWidth;</span>
+<span class="fc bfc" id="L590" title="All 2 branches covered.">			final double offset = horizontal ? hint.y - center.y : hint.x - center.x;</span>
+			// Stay away from the corners so the first segment leaves the
+			// symbol cleanly, even when the layout hint was on a different side.
+<span class="fc" id="L593">			final double fraction = Math.max(-1.0 / 3, Math.min(1.0 / 3, offset / across));</span>
+<span class="fc bfc" id="L594" title="All 2 branches covered.">			final double reach = shape == Shape.CIRCLE ? Math.sqrt(1 - fraction * fraction) : 1;</span>
+<span class="fc bfc" id="L595" title="All 2 branches covered.">			return horizontal ? center.move(side.dx * halfWidth * reach, fraction * halfHeight)</span>
+<span class="fc" id="L596">					: center.move(fraction * halfWidth, side.dy * halfHeight * reach);</span>
+		}
+	}
+
+	private static final class Port {
+		private final XPoint2D point;
+		private final RectangleArea area;
+		private final Direction outward;
+		private final double reach;
+		private final double decoration;
+
+<span class="fc" id="L607">		Port(XPoint2D point, RectangleArea area, Direction outward, double decoration) {</span>
+<span class="fc" id="L608">			this.point = point;</span>
+<span class="fc" id="L609">			this.area = area;</span>
+<span class="fc" id="L610">			this.outward = outward;</span>
+<span class="fc" id="L611">			this.decoration = decoration;</span>
+<span class="fc bfc" id="L612" title="All 2 branches covered.">			this.reach = area == null ? 0 : Math.max(0, distanceToSide(point, area, outward));</span>
+<span class="fc" id="L613">		}</span>
+
+		private static Direction outward(XPoint2D point, double angle, RectangleArea area) {
+<span class="fc" id="L616">			final Direction tangent = Direction.fromAngle(angle);</span>
+<span class="fc" id="L617">			Direction direction = tangent;</span>
+<span class="fc bfc" id="L618" title="All 2 branches covered.">			if (area != null) {</span>
+				// Near a corner the spline tangent tells which side the edge
+				// leaves through. Otherwise the nearest side does.
+<span class="fc bfc" id="L621" title="All 2 branches covered.">				double closest = Math.abs(distanceToSide(point, area, tangent)) &lt; ENDPOINT_TOLERANCE ? 0</span>
+<span class="fc" id="L622">						: ENDPOINT_TOLERANCE;</span>
+<span class="fc bfc" id="L623" title="All 2 branches covered.">				for (Direction side : DIRECTIONS) {</span>
+<span class="fc" id="L624">					final double offset = Math.abs(distanceToSide(point, area, side));</span>
+<span class="fc bfc" id="L625" title="All 2 branches covered.">					if (offset &lt; closest) {</span>
+<span class="fc" id="L626">						closest = offset;</span>
+<span class="fc" id="L627">						direction = side;</span>
+					}
+				}
+			}
+<span class="fc" id="L631">			return direction;</span>
+		}
+
+		double facingDistance(Port other) {
+<span class="fc bfc" id="L635" title="All 2 branches covered.">			return outward == other.outward.opposite() ? outward.progress(point, other.point) : 0;</span>
+		}
+
+		boolean canSlideTo(XPoint2D shifted) {
+<span class="pc bpc" id="L639" title="2 of 4 branches missed.">			if (area == null || Math.abs(distanceToSide(point, area, outward)) &gt; ENDPOINT_TOLERANCE)</span>
+<span class="nc" id="L640">				return false;</span>
+<span class="fc bfc" id="L641" title="All 2 branches covered.">			final boolean horizontal = outward.dx != 0;</span>
+<span class="fc bfc" id="L642" title="All 2 branches covered.">			final double min = horizontal ? area.getMinY() : area.getMinX();</span>
+<span class="fc bfc" id="L643" title="All 2 branches covered.">			final double max = horizontal ? area.getMaxY() : area.getMaxX();</span>
+<span class="fc bfc" id="L644" title="All 2 branches covered.">			final double original = horizontal ? point.y : point.x;</span>
+<span class="fc bfc" id="L645" title="All 2 branches covered.">			final double proposed = horizontal ? shifted.y : shifted.x;</span>
+<span class="pc bpc" id="L646" title="1 of 2 branches missed.">			return Math.min(original, proposed) &gt; min + ENDPOINT_TOLERANCE</span>
+<span class="pc bpc" id="L647" title="1 of 2 branches missed.">					&amp;&amp; Math.max(original, proposed) &lt; max - ENDPOINT_TOLERANCE;</span>
+		}
+
+		XPoint2D exit(double stem, double gap) {
+			// Keep the first bend outside both the expanded endpoint box and
+			// the decoration outline. Otherwise the bend can cross the arrowhead.
+<span class="fc" id="L653">			final double distance = Math.max(Math.max(stem, decoration), reach + gap + 1);</span>
+<span class="fc" id="L654">			return point.move(distance * outward.dx, distance * outward.dy);</span>
+		}
+
+		private static double distanceToSide(XPoint2D point, RectangleArea area, Direction side) {
+<span class="fc bfc" id="L658" title="All 4 branches covered.">			switch (side) {</span>
+			case RIGHT:
+<span class="fc" id="L660">				return area.getMaxX() - point.x;</span>
+			case DOWN:
+<span class="fc" id="L662">				return area.getMaxY() - point.y;</span>
+			case LEFT:
+<span class="fc" id="L664">				return point.x - area.getMinX();</span>
+			default:
+<span class="fc" id="L666">				return point.y - area.getMinY();</span>
+			}
+		}
+	}
+
+	// The grid builds rows and columns from geometric coordinates and checks
+	// neighboring intersections on demand. Direction is part of the A* state
+	// because the cost of continuing from an intersection depends on how it was reached.
+	private static final class Grid {
+		private final double[] xs;
+		private final double[] ys;
+		private final XPoint2D from;
+		private final XPoint2D to;
+<span class="fc" id="L679">		private final List&lt;RectangleArea&gt; blocked = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L680">		private final List&lt;RectangleArea&gt; tracks = new ArrayList&lt;&gt;();</span>
+
+		Grid(RectangleArea bounds, XPoint2D from, XPoint2D to, List&lt;RectangleArea&gt; obstacles, double gap,
+<span class="fc" id="L683">				List&lt;RectangleArea&gt; usedTracks) {</span>
+<span class="fc" id="L684">			this.from = from;</span>
+<span class="fc" id="L685">			this.to = to;</span>
+<span class="fc" id="L686">			final SortedSet&lt;Double&gt; columns = new TreeSet&lt;&gt;();</span>
+<span class="fc" id="L687">			final SortedSet&lt;Double&gt; rows = new TreeSet&lt;&gt;();</span>
+			// In open space the midpoint axes let the path turn between the ports.
+<span class="fc" id="L689">			columns.addAll(Arrays.asList(bounds.getMinX(), bounds.getMaxX(), from.x, to.x, (from.x + to.x) / 2));</span>
+<span class="fc" id="L690">			rows.addAll(Arrays.asList(bounds.getMinY(), bounds.getMaxY(), from.y, to.y, (from.y + to.y) / 2));</span>
+<span class="fc bfc" id="L691" title="All 2 branches covered.">			for (RectangleArea area : obstacles) {</span>
+<span class="fc" id="L692">				final RectangleArea obstacle = expand(area, gap);</span>
+<span class="fc bfc" id="L693" title="All 2 branches covered.">				if (overlaps(bounds, obstacle, 0) == false)</span>
+<span class="fc" id="L694">					continue;</span>
+<span class="fc" id="L695">				blocked.add(obstacle);</span>
+<span class="fc" id="L696">				columns.add(Math.max(bounds.getMinX(), obstacle.getMinX()));</span>
+<span class="fc" id="L697">				columns.add(Math.min(bounds.getMaxX(), obstacle.getMaxX()));</span>
+<span class="fc" id="L698">				rows.add(Math.max(bounds.getMinY(), obstacle.getMinY()));</span>
+<span class="fc" id="L699">				rows.add(Math.min(bounds.getMaxY(), obstacle.getMaxY()));</span>
+<span class="fc" id="L700">			}</span>
+<span class="fc bfc" id="L701" title="All 2 branches covered.">			for (RectangleArea track : usedTracks) {</span>
+<span class="fc bfc" id="L702" title="All 2 branches covered.">				if (overlaps(bounds, track, TRACK_GAP) == false)</span>
+<span class="fc" id="L703">					continue;</span>
+<span class="fc" id="L704">				tracks.add(track);</span>
+<span class="fc bfc" id="L705" title="All 2 branches covered.">				if (track.getWidth() == 0)</span>
+<span class="fc" id="L706">					addTracks(columns, track.getMinX(), bounds.getMinX(), bounds.getMaxX());</span>
+				else
+<span class="fc" id="L708">					addTracks(rows, track.getMinY(), bounds.getMinY(), bounds.getMaxY());</span>
+<span class="fc" id="L709">			}</span>
+<span class="fc" id="L710">			this.xs = columns.stream().mapToDouble(Double::doubleValue).toArray();</span>
+<span class="fc" id="L711">			this.ys = rows.stream().mapToDouble(Double::doubleValue).toArray();</span>
+<span class="fc" id="L712">		}</span>
+
+		private static void addTracks(SortedSet&lt;Double&gt; axes, double used, double min, double max) {
+<span class="pc bpc" id="L715" title="1 of 4 branches missed.">			if (used - TRACK_GAP &gt; min &amp;&amp; used - TRACK_GAP &lt; max)</span>
+<span class="fc" id="L716">				axes.add(used - TRACK_GAP);</span>
+<span class="pc bpc" id="L717" title="1 of 4 branches missed.">			if (used + TRACK_GAP &gt; min &amp;&amp; used + TRACK_GAP &lt; max)</span>
+<span class="fc" id="L718">				axes.add(used + TRACK_GAP);</span>
+<span class="fc" id="L719">		}</span>
+
+		List&lt;XPoint2D&gt; find(Direction outgoing, Direction incoming, SearchBudget budget) {
+<span class="fc" id="L722">			final int fromX = Arrays.binarySearch(xs, from.x);</span>
+<span class="fc" id="L723">			final int fromY = Arrays.binarySearch(ys, from.y);</span>
+<span class="fc" id="L724">			final int toX = Arrays.binarySearch(xs, to.x);</span>
+<span class="fc" id="L725">			final int toY = Arrays.binarySearch(ys, to.y);</span>
+<span class="fc" id="L726">			final Map&lt;Long, Visit&gt; best = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L727">			final PriorityQueue&lt;Visit&gt; queue = new PriorityQueue&lt;&gt;(Comparator.comparingDouble((Visit v) -&gt; v.estimate)</span>
+<span class="fc" id="L728">					.thenComparingDouble(v -&gt; -v.cost).thenComparingLong(v -&gt; key(v)));</span>
+<span class="fc" id="L729">			final Visit initial = new Visit(fromX, fromY, outgoing, 0, heuristic(from), null);</span>
+<span class="fc" id="L730">			best.put(key(initial), initial);</span>
+<span class="fc" id="L731">			queue.add(initial);</span>
+<span class="fc" id="L732">			final int visitCost = 1 + blocked.size() + tracks.size();</span>
+<span class="fc bfc" id="L733" title="All 2 branches covered.">			while (queue.isEmpty() == false) {</span>
+<span class="fc" id="L734">				final Visit here = queue.remove();</span>
+<span class="fc bfc" id="L735" title="All 2 branches covered.">				if (best.get(key(here)) != here)</span>
+<span class="fc" id="L736">					continue;</span>
+				// The target port faces outward. Arriving in that direction
+				// would require reversing into the final straight section.
+<span class="fc bfc" id="L739" title="All 6 branches covered.">				if (here.x == toX &amp;&amp; here.y == toY &amp;&amp; here.direction != incoming)</span>
+<span class="fc" id="L740">					return reconstruct(here);</span>
+<span class="fc bfc" id="L741" title="All 2 branches covered.">				if (budget.spend(visitCost) == false)</span>
+<span class="fc" id="L742">					return null;</span>
+
+<span class="fc" id="L744">				final XPoint2D a = new XPoint2D(xs[here.x], ys[here.y]);</span>
+<span class="fc bfc" id="L745" title="All 2 branches covered.">				for (Direction direction : DIRECTIONS) {</span>
+<span class="fc bfc" id="L746" title="All 2 branches covered.">					if (direction == here.direction.opposite())</span>
+<span class="fc" id="L747">						continue;</span>
+<span class="fc" id="L748">					final int x = here.x + direction.dx;</span>
+<span class="fc" id="L749">					final int y = here.y + direction.dy;</span>
+<span class="fc bfc" id="L750" title="All 8 branches covered.">					if (x &lt; 0 || x &gt;= xs.length || y &lt; 0 || y &gt;= ys.length)</span>
+<span class="fc" id="L751">						continue;</span>
+<span class="fc" id="L752">					final XPoint2D b = new XPoint2D(xs[x], ys[y]);</span>
+<span class="fc bfc" id="L753" title="All 2 branches covered.">					if (clear(a, b, blocked, null, null, 0) == false)</span>
+<span class="fc" id="L754">						continue;</span>
+<span class="fc bfc" id="L755" title="All 2 branches covered.">					final double cost = here.cost + a.distance(b) + (direction == here.direction ? 0 : BEND_COST)</span>
+<span class="fc" id="L756">							+ overlapCost(RectangleArea.build(a, b), tracks);</span>
+<span class="fc" id="L757">					final Visit next = new Visit(x, y, direction, cost, cost + heuristic(b), here);</span>
+<span class="fc" id="L758">					final long key = key(next);</span>
+<span class="fc" id="L759">					final Visit previous = best.get(key);</span>
+<span class="fc bfc" id="L760" title="All 4 branches covered.">					if (previous == null || cost &lt; previous.cost) {</span>
+<span class="fc" id="L761">						best.put(key, next);</span>
+<span class="fc" id="L762">						queue.add(next);</span>
+					}
+				}
+<span class="fc" id="L765">			}</span>
+<span class="fc" id="L766">			return null;</span>
+		}
+
+		private long key(Visit visit) {
+<span class="fc" id="L770">			return ((long) visit.x * ys.length + visit.y) * DIRECTIONS.length + visit.direction.ordinal();</span>
+		}
+
+		private double heuristic(XPoint2D point) {
+			// Manhattan distance is a lower bound because all moves are
+			// axis-aligned and bends and overlaps only add cost.
+<span class="fc" id="L776">			return Math.abs(point.x - to.x) + Math.abs(point.y - to.y);</span>
+		}
+
+		private List&lt;XPoint2D&gt; reconstruct(Visit visit) {
+<span class="fc" id="L780">			final List&lt;XPoint2D&gt; path = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L781" title="All 2 branches covered.">			for (Visit step = visit; step != null; step = step.previous)</span>
+<span class="fc" id="L782">				path.add(new XPoint2D(xs[step.x], ys[step.y]));</span>
+<span class="fc" id="L783">			Collections.reverse(path);</span>
+<span class="fc" id="L784">			return path;</span>
+		}
+	}
+
+	/**
+	 * Bounds the routing work of a whole diagram, counted in scanned obstacles
+	 * and tracks. A single edge only gets a share of it, so that one crowded
+	 * edge cannot use up what the edges after it need. An edge that finds its
+	 * share spent keeps its spline.
+	 */
+	static final class SearchBudget {
+		private long diagram;
+		private long edge;
+
+		SearchBudget() {
+<span class="fc" id="L799">			this(DIAGRAM_BUDGET);</span>
+<span class="fc" id="L800">		}</span>
+
+<span class="fc" id="L802">		SearchBudget(long diagram) {</span>
+<span class="fc" id="L803">			this.diagram = diagram;</span>
+<span class="fc" id="L804">		}</span>
+
+		private void startEdge() {
+<span class="fc" id="L807">			edge = Math.min(diagram, EDGE_BUDGET);</span>
+<span class="fc" id="L808">		}</span>
+
+		private boolean spend(long amount) {
+<span class="fc" id="L811">			diagram -= amount;</span>
+<span class="fc" id="L812">			edge -= amount;</span>
+<span class="fc bfc" id="L813" title="All 2 branches covered.">			return edge &gt;= 0;</span>
+		}
+
+		private boolean exhausted() {
+<span class="fc bfc" id="L817" title="All 2 branches covered.">			return edge &lt;= 0;</span>
+		}
+
+		// Work done for all edges together, before any of them is routed. It may
+		// only take a small share of what is left, so that the routes get the rest.
+		boolean spendBeforeRouting(long amount) {
+<span class="fc bfc" id="L823" title="All 2 branches covered.">			if (amount &gt; diagram / 10)</span>
+<span class="fc" id="L824">				return false;</span>
+<span class="fc" id="L825">			diagram -= amount;</span>
+<span class="fc" id="L826">			return true;</span>
+		}
+
+		// Nothing is left for any further edge of the diagram.
+		boolean isSpent() {
+<span class="pc bpc" id="L831" title="1 of 2 branches missed.">			return diagram &lt;= 0;</span>
+		}
+	}
+
+	private static final class Visit {
+		private final int x;
+		private final int y;
+		private final Direction direction;
+		private final double cost;
+		private final double estimate;
+		private final Visit previous;
+
+<span class="fc" id="L843">		Visit(int x, int y, Direction direction, double cost, double estimate, Visit previous) {</span>
+<span class="fc" id="L844">			this.x = x;</span>
+<span class="fc" id="L845">			this.y = y;</span>
+<span class="fc" id="L846">			this.direction = direction;</span>
+<span class="fc" id="L847">			this.cost = cost;</span>
+<span class="fc" id="L848">			this.estimate = estimate;</span>
+<span class="fc" id="L849">			this.previous = previous;</span>
+<span class="fc" id="L850">		}</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

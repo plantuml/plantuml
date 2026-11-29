@@ -117,11 +117,11 @@ public class FrontierCalculator {
 			}
 <span class="fc" id="L118">		}</span>
 <span class="fc bfc" id="L119" title="All 2 branches covered.">		for (XPoint2D p : points) {</span>
-<span class="pc bpc" id="L120" title="1 of 2 branches missed.">			if (rankdir == Rankdir.LEFT_TO_RIGHT) {</span>
-<span class="nc bnc" id="L121" title="All 6 branches missed.">				if (p.getX() == core.getMinX() &amp;&amp; (p.getY() == core.getMinY() || p.getY() == core.getMaxY()))</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">			if (rankdir == Rankdir.LEFT_TO_RIGHT) {</span>
+<span class="pc bpc" id="L121" title="5 of 6 branches missed.">				if (p.getX() == core.getMinX() &amp;&amp; (p.getY() == core.getMinY() || p.getY() == core.getMaxY()))</span>
 <span class="nc" id="L122">					pushMinX = false;</span>
 
-<span class="nc bnc" id="L124" title="All 6 branches missed.">				if (p.getX() == core.getMaxX() &amp;&amp; (p.getY() == core.getMinY() || p.getY() == core.getMaxY()))</span>
+<span class="pc bpc" id="L124" title="2 of 6 branches missed.">				if (p.getX() == core.getMaxX() &amp;&amp; (p.getY() == core.getMinY() || p.getY() == core.getMaxY()))</span>
 <span class="nc" id="L125">					pushMaxX = false;</span>
 			} else {
 

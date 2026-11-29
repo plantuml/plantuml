@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OrthogonalPorts.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.sdot</a> &gt; <span class="el_source">OrthogonalPorts.java</span></div><h1>OrthogonalPorts.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2025, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ */
+package net.sourceforge.plantuml.sdot;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.EnumMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import net.sourceforge.plantuml.klimt.geom.RectangleArea;
+import net.sourceforge.plantuml.klimt.geom.XPoint2D;
+import net.sourceforge.plantuml.klimt.shape.DotPath;
+import net.sourceforge.plantuml.sdot.OrthogonalPath.Direction;
+import net.sourceforge.plantuml.sdot.OrthogonalPath.Endpoint;
+
+/**
+ * Chooses where the edges attach along the sides of rectangular nodes, for all
+ * edges together and before any of them is routed.
+ * &lt;p&gt;
+ * The layout aims its splines at the node centers. Kept as they are, these
+ * attachments turn into short jogs in front of a node and put several
+ * arrowheads on one point. Here, each attachment moves along the side the
+ * layout chose, to where its route can run straight or turn only once. Edges
+ * that share a side keep the order of their other ends, so they leave it
+ * without crossing, and a minimum distance between them.
+ */
+final class OrthogonalPorts {
+	private static final double SPACING = 12;
+	// Where an attachment would rather not be: near a corner, where the first
+	// bend would hug the node. Where it must not be is closer than half its
+	// decoration. A straight line or a crowded side may use the room between.
+	// Both count from where a rounded or cut corner ends.
+	private static final double CORNER_MARGIN = 12;
+	// Two ends facing each other converge on a common line over a few rounds.
+	private static final int ROUNDS = 3;
+	// Ends of a straight line hardly move to make room for the others on their side.
+	private static final double STRAIGHT_WEIGHT = 1000;
+	// Steps just past the edge of a stretch that blocks a run.
+	private static final double EPSILON = 0.01;
+	// The distance a run would rather keep from nodes and titles. Where there
+	// is no room for that, it may come as close as the router allows.
+	private static final double CLEARANCE = 8;
+
+	private final List&lt;RectangleArea&gt; obstacles;
+	private final List&lt;RectangleArea&gt; clusters;
+<span class="fc" id="L77">	private final List&lt;End&gt; ends = new ArrayList&lt;&gt;();</span>
+	private int edges;
+	// RectangleArea compares by identity: one entry per node, in the order of the edges.
+<span class="fc" id="L80">	private final Map&lt;RectangleArea, Map&lt;Direction, List&lt;End&gt;&gt;&gt; sides = new LinkedHashMap&lt;&gt;();</span>
+	// Ends that the router moved to a side next to theirs, so that later moves keep clear of them.
+<span class="fc" id="L82">	private final Map&lt;RectangleArea, Map&lt;Direction, List&lt;XPoint2D&gt;&gt;&gt; movedAway = new LinkedHashMap&lt;&gt;();</span>
+
+	/**
+	 * The obstacles are the nodes and cluster titles, as for the router. A
+	 * cluster is in the way of the edges that neither start nor end inside it.
+	 */
+<span class="fc" id="L88">	OrthogonalPorts(List&lt;RectangleArea&gt; obstacles, List&lt;RectangleArea&gt; clusters) {</span>
+<span class="fc" id="L89">		this.obstacles = obstacles;</span>
+<span class="fc" id="L90">		this.clusters = clusters;</span>
+<span class="fc" id="L91">	}</span>
+
+	/** Registers an edge. Its attachments are final once {@link #assign} ran. */
+	Attachment add(DotPath spline, Endpoint tail, Endpoint head) {
+<span class="fc" id="L95">		final int edge = edges++;</span>
+<span class="fc" id="L96">		final End start = new End(edge, spline.getStartPoint(), spline.getStartAngle(), tail);</span>
+<span class="fc" id="L97">		final End end = new End(edge, spline.getEndPoint(), spline.getEndAngle() + Math.PI, head);</span>
+<span class="fc" id="L98">		start.other = end;</span>
+<span class="fc" id="L99">		end.other = start;</span>
+		// A self loop leaves and enters the same node, often on one side.
+<span class="fc bfc" id="L101" title="All 2 branches covered.">		if (tail.area() != head.area()) {</span>
+<span class="fc" id="L102">			register(start);</span>
+<span class="fc" id="L103">			register(end);</span>
+		}
+<span class="fc" id="L105">		return new Attachment(this, start, end);</span>
+	}
+
+	private void register(End end) {
+<span class="fc bfc" id="L109" title="All 2 branches covered.">		if (end.slides == false)</span>
+<span class="fc" id="L110">			return;</span>
+<span class="fc" id="L111">		ends.add(end);</span>
+<span class="fc" id="L112">		sides.computeIfAbsent(end.area, area -&gt; new EnumMap&lt;&gt;(Direction.class))</span>
+<span class="fc" id="L113">				.computeIfAbsent(end.side, side -&gt; new ArrayList&lt;&gt;()).add(end);</span>
+<span class="fc" id="L114">	}</span>
+
+	/**
+	 * Places the attachments. Each round checks the run of every end against
+	 * every obstacle, which the diagram pays from its routing budget. When a
+	 * round would take more than a small share of what is left, the
+	 * attachments stay where the previous round, or the layout, put them.
+	 */
+	void assign(OrthogonalPath.SearchBudget budget) {
+<span class="fc bfc" id="L123" title="All 2 branches covered.">		for (int round = 0; round &lt; ROUNDS; round++) {</span>
+<span class="fc bfc" id="L124" title="All 2 branches covered.">			if (budget.spendBeforeRouting(4L * ends.size() * (obstacles.size() + clusters.size())) == false)</span>
+<span class="fc" id="L125">				return;</span>
+<span class="fc bfc" id="L126" title="All 2 branches covered.">			for (End end : ends)</span>
+<span class="fc" id="L127">				aim(end);</span>
+<span class="fc bfc" id="L128" title="All 2 branches covered.">			for (Map&lt;Direction, List&lt;End&gt;&gt; bySide : sides.values())</span>
+<span class="fc bfc" id="L129" title="All 2 branches covered.">				for (List&lt;End&gt; side : bySide.values())</span>
+<span class="fc" id="L130">					spread(side);</span>
+		}
+<span class="fc" id="L132">	}</span>
+
+	// Where an end would attach if it had its side to itself: in line with the
+	// other end, or, if they face each other, on a line through the middle of
+	// what both sides share. The run from there towards the other end must be
+	// clear; if it is not, the layout position, which the spline led around
+	// the nodes, stays the better guess.
+	private void aim(End end) {
+<span class="fc" id="L140">		final End other = end.other;</span>
+<span class="fc" id="L141">		final double target = end.along(other.point);</span>
+		// Spreading moves the other ends during the round; ordering uses where they were.
+<span class="fc" id="L143">		end.target = target;</span>
+<span class="fc" id="L144">		end.outward = end.side.progress(end.point, other.point);</span>
+<span class="fc" id="L145">		end.straight = false;</span>
+<span class="pc bpc" id="L146" title="1 of 4 branches missed.">		if (other.side == end.side.opposite() &amp;&amp; end.side.progress(end.point, other.point) &gt; 0) {</span>
+<span class="fc bfc" id="L147" title="All 2 branches covered.">			final double from = Math.max(end.low(true), other.slides ? other.low(true) : target);</span>
+<span class="fc bfc" id="L148" title="All 2 branches covered.">			final double to = Math.min(end.high(true), other.slides ? other.high(true) : target);</span>
+<span class="fc bfc" id="L149" title="All 2 branches covered.">			if (from &lt;= to) {</span>
+				// The preferred margins keep the line off the corners, if there is room.
+<span class="fc bfc" id="L151" title="All 2 branches covered.">				final double preferredFrom = Math.max(end.low(false), other.slides ? other.low(false) : target);</span>
+<span class="fc bfc" id="L152" title="All 2 branches covered.">				final double preferredTo = Math.min(end.high(false), other.slides ? other.high(false) : target);</span>
+<span class="fc bfc" id="L153" title="All 2 branches covered.">				final double line = preferredFrom &lt;= preferredTo ? (preferredFrom + preferredTo) / 2 : (from + to) / 2;</span>
+				// A straight line is worth running close by.
+<span class="fc" id="L155">				end.straight = isClear(end, line, OrthogonalPath.MIN_NODE_GAP);</span>
+<span class="fc bfc" id="L156" title="All 2 branches covered.">				end.ideal = end.straight ? line : end.clamp(end.along(end.original));</span>
+<span class="fc" id="L157">				return;</span>
+			}
+		}
+<span class="fc" id="L160">		final double aligned = end.clamp(target);</span>
+<span class="fc" id="L161">		double ideal = nearestClear(end, aligned, CLEARANCE);</span>
+<span class="fc bfc" id="L162" title="All 2 branches covered.">		if (Double.isNaN(ideal))</span>
+<span class="fc" id="L163">			ideal = nearestClear(end, aligned, OrthogonalPath.MIN_NODE_GAP);</span>
+<span class="fc bfc" id="L164" title="All 2 branches covered.">		end.ideal = Double.isNaN(ideal) ? end.clamp(end.along(end.original)) : ideal;</span>
+<span class="fc" id="L165">	}</span>
+
+	// The position closest to the wanted one whose run keeps the clearance:
+	// the wanted one itself, or one just past what blocks the run there. NaN
+	// if neither is clear.
+	private double nearestClear(End end, double wanted, double clearance) {
+<span class="fc" id="L171">		final List&lt;double[]&gt; blockers = blockers(end, wanted, clearance);</span>
+<span class="fc bfc" id="L172" title="All 2 branches covered.">		if (blockers.isEmpty())</span>
+<span class="fc" id="L173">			return wanted;</span>
+<span class="fc" id="L174">		double best = Double.NaN;</span>
+<span class="fc bfc" id="L175" title="All 2 branches covered.">		for (double[] stretch : blockers)</span>
+<span class="fc bfc" id="L176" title="All 2 branches covered.">			for (double candidate : new double[] { stretch[0] - EPSILON, stretch[1] + EPSILON })</span>
+<span class="fc bfc" id="L177" title="All 6 branches covered.">				if (candidate &gt;= end.low(false) &amp;&amp; candidate &lt;= end.high(false) &amp;&amp; isClear(end, candidate, clearance)</span>
+<span class="pc bpc" id="L178" title="3 of 4 branches missed.">						&amp;&amp; (Double.isNaN(best) || Math.abs(candidate - wanted) &lt; Math.abs(best - wanted)))</span>
+<span class="fc" id="L179">					best = candidate;</span>
+<span class="fc" id="L180">		return best;</span>
+	}
+
+	// Whether the run that leaves the side at this position reaches the line
+	// of the other end, keeping the clearance from nodes and foreign clusters.
+	private boolean isClear(End end, double position, double clearance) {
+<span class="fc" id="L186">		return blockers(end, position, clearance).isEmpty();</span>
+	}
+
+	// What the run that leaves the side at this position runs into, as the
+	// stretches of the side it rules out. The run stops short of the line of
+	// the other end, where the neighbors of the other end begin.
+	private List&lt;double[]&gt; blockers(End end, double position, double clearance) {
+<span class="fc" id="L193">		final List&lt;double[]&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L194">		final XPoint2D from = end.at(position);</span>
+<span class="fc" id="L195">		final double distance = end.side.progress(from, end.other.point) - 2 * OrthogonalPath.MIN_NODE_GAP;</span>
+<span class="fc bfc" id="L196" title="All 2 branches covered.">		if (distance &lt;= 0)</span>
+<span class="fc" id="L197">			return result;</span>
+<span class="fc" id="L198">		final XPoint2D to = from.move(distance * end.side.dx, distance * end.side.dy);</span>
+<span class="fc" id="L199">		final RectangleArea run = RectangleArea.build(from, to);</span>
+<span class="fc bfc" id="L200" title="All 2 branches covered.">		for (RectangleArea obstacle : obstacles)</span>
+<span class="fc bfc" id="L201" title="All 6 branches covered.">			if (obstacle != end.area &amp;&amp; obstacle != end.other.area &amp;&amp; OrthogonalPath.overlaps(run, obstacle, clearance))</span>
+<span class="fc" id="L202">				result.add(end.stretch(obstacle, clearance));</span>
+<span class="fc bfc" id="L203" title="All 2 branches covered.">		for (RectangleArea cluster : clusters) {</span>
+<span class="fc bfc" id="L204" title="All 4 branches covered.">			if (cluster.contains(end.original) == false &amp;&amp; cluster.contains(end.other.original) == false</span>
+<span class="fc bfc" id="L205" title="All 2 branches covered.">					&amp;&amp; OrthogonalPath.overlaps(run, cluster, clearance))</span>
+<span class="fc" id="L206">				result.add(end.stretch(cluster, clearance));</span>
+			// A run beside a cluster border, for example towards a port on it,
+			// would disappear into that border.
+<span class="fc bfc" id="L209" title="All 2 branches covered.">			for (RectangleArea border : OrthogonalPath.sides(cluster))</span>
+<span class="fc bfc" id="L210" title="All 2 branches covered.">				if (runsAlong(run, border))</span>
+<span class="fc" id="L211">					result.add(end.stretch(border, OrthogonalPath.TRACK_GAP));</span>
+<span class="fc" id="L212">		}</span>
+<span class="fc" id="L213">		return result;</span>
+	}
+
+	private static boolean runsAlong(RectangleArea run, RectangleArea border) {
+<span class="fc bfc" id="L217" title="All 2 branches covered.">		final boolean vertical = run.getWidth() == 0;</span>
+<span class="fc bfc" id="L218" title="All 4 branches covered.">		if (vertical != (border.getWidth() == 0))</span>
+<span class="fc" id="L219">			return false;</span>
+<span class="fc bfc" id="L220" title="All 2 branches covered.">		final double offset = vertical ? run.getMinX() - border.getMinX() : run.getMinY() - border.getMinY();</span>
+<span class="fc bfc" id="L221" title="All 2 branches covered.">		final double from = Math.max(vertical ? run.getMinY() : run.getMinX(),</span>
+<span class="fc bfc" id="L222" title="All 2 branches covered.">				vertical ? border.getMinY() : border.getMinX());</span>
+<span class="fc bfc" id="L223" title="All 2 branches covered.">		final double to = Math.min(vertical ? run.getMaxY() : run.getMaxX(),</span>
+<span class="fc bfc" id="L224" title="All 2 branches covered.">				vertical ? border.getMaxY() : border.getMaxX());</span>
+<span class="pc bpc" id="L225" title="1 of 4 branches missed.">		return Math.abs(offset) &lt; OrthogonalPath.TRACK_GAP &amp;&amp; from &lt; to;</span>
+	}
+
+	// Puts the ends of one side in an order that does not cross and moves
+	// them as little as possible from their ideal positions to keep them apart,
+	// the ends of straight lines least of all.
+	private static void spread(List&lt;End&gt; side) {
+		// Past a corner, ends that turn equally deep keep the order of their other
+		// ends. Any other tie is broken the same way on both sides of an edge.
+<span class="fc" id="L234">		side.sort(Comparator.comparingInt(End::beyondCorner).thenComparingDouble(End::order)</span>
+<span class="fc bfc" id="L235" title="All 2 branches covered.">				.thenComparingDouble(end -&gt; end.beyondCorner() == 0 ? 0 : end.target)</span>
+<span class="fc" id="L236">				.thenComparingInt(end -&gt; end.edge));</span>
+<span class="fc" id="L237">		final int count = side.size();</span>
+		// The widest decoration of the side decides how close to the corners all may go.
+<span class="fc" id="L239">		double low = Double.NEGATIVE_INFINITY;</span>
+<span class="fc" id="L240">		double high = Double.POSITIVE_INFINITY;</span>
+<span class="fc bfc" id="L241" title="All 2 branches covered.">		for (End end : side) {</span>
+<span class="fc" id="L242">			low = Math.max(low, end.low(true));</span>
+<span class="fc" id="L243">			high = Math.min(high, end.high(true));</span>
+<span class="fc" id="L244">		}</span>
+<span class="fc bfc" id="L245" title="All 2 branches covered.">		final double gap = count == 1 ? 0 : Math.min(SPACING, (high - low) / (count - 1));</span>
+		// With the i-th position shifted by i gaps, the spacing constraint becomes
+		// a monotonic sequence: pool adjacent violators into blocks at their
+		// weighted mean.
+<span class="fc" id="L249">		final double[] mean = new double[count];</span>
+<span class="fc" id="L250">		final double[] weight = new double[count];</span>
+<span class="fc" id="L251">		final int[] size = new int[count];</span>
+<span class="fc" id="L252">		int blocks = 0;</span>
+<span class="fc bfc" id="L253" title="All 2 branches covered.">		for (int i = 0; i &lt; count; i++) {</span>
+<span class="fc" id="L254">			mean[blocks] = side.get(i).ideal - i * gap;</span>
+<span class="fc bfc" id="L255" title="All 2 branches covered.">			weight[blocks] = side.get(i).straight ? STRAIGHT_WEIGHT : 1;</span>
+<span class="fc" id="L256">			size[blocks] = 1;</span>
+<span class="fc" id="L257">			blocks++;</span>
+<span class="fc bfc" id="L258" title="All 4 branches covered.">			while (blocks &gt; 1 &amp;&amp; mean[blocks - 2] &gt; mean[blocks - 1]) {</span>
+<span class="fc" id="L259">				final double merged = weight[blocks - 2] + weight[blocks - 1];</span>
+<span class="fc" id="L260">				mean[blocks - 2] = (mean[blocks - 2] * weight[blocks - 2] + mean[blocks - 1] * weight[blocks - 1])</span>
+						/ merged;
+<span class="fc" id="L262">				weight[blocks - 2] = merged;</span>
+<span class="fc" id="L263">				size[blocks - 2] += size[blocks - 1];</span>
+<span class="fc" id="L264">				blocks--;</span>
+<span class="fc" id="L265">			}</span>
+		}
+<span class="fc" id="L267">		final double last = high - (count - 1) * gap;</span>
+<span class="fc" id="L268">		int i = 0;</span>
+<span class="fc bfc" id="L269" title="All 2 branches covered.">		for (int block = 0; block &lt; blocks; block++) {</span>
+<span class="fc" id="L270">			final double base = Math.max(low, Math.min(last, mean[block]));</span>
+<span class="fc bfc" id="L271" title="All 2 branches covered.">			for (int k = 0; k &lt; size[block]; k++, i++)</span>
+<span class="fc" id="L272">				side.get(i).moveTo(base + i * gap);</span>
+		}
+<span class="fc" id="L274">	}</span>
+
+	// The end on a side next to its own: towards the other end, and clear of
+	// the attachments already on that side. Null if that side has no room.
+	private End nextTo(End end, Direction side) {
+<span class="fc" id="L279">		final End moved = new End(end, side);</span>
+<span class="pc bpc" id="L280" title="1 of 2 branches missed.">		if (moved.slides == false)</span>
+<span class="nc" id="L281">			return null;</span>
+<span class="fc" id="L282">		final List&lt;Double&gt; taken = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L283">		final Map&lt;Direction, List&lt;End&gt;&gt; bySide = sides.get(end.area);</span>
+<span class="pc bpc" id="L284" title="1 of 4 branches missed.">		if (bySide != null &amp;&amp; bySide.containsKey(side))</span>
+<span class="fc bfc" id="L285" title="All 2 branches covered.">			for (End other : bySide.get(side))</span>
+<span class="fc" id="L286">				taken.add(moved.along(other.point));</span>
+<span class="fc" id="L287">		final Map&lt;Direction, List&lt;XPoint2D&gt;&gt; away = movedAway.get(end.area);</span>
+<span class="pc bpc" id="L288" title="3 of 4 branches missed.">		if (away != null &amp;&amp; away.containsKey(side))</span>
+<span class="nc bnc" id="L289" title="All 2 branches missed.">			for (XPoint2D point : away.get(side))</span>
+<span class="nc" id="L290">				taken.add(moved.along(point));</span>
+<span class="fc" id="L291">		final double wanted = moved.clamp(moved.along(end.other.point));</span>
+<span class="fc" id="L292">		final List&lt;Double&gt; candidates = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L293">		candidates.add(wanted);</span>
+<span class="fc bfc" id="L294" title="All 2 branches covered.">		for (double position : taken) {</span>
+<span class="fc" id="L295">			candidates.add(position - SPACING);</span>
+<span class="fc" id="L296">			candidates.add(position + SPACING);</span>
+<span class="fc" id="L297">		}</span>
+<span class="fc" id="L298">		double best = Double.NaN;</span>
+<span class="fc bfc" id="L299" title="All 2 branches covered.">		for (double candidate : candidates)</span>
+<span class="pc bpc" id="L300" title="1 of 6 branches missed.">			if (candidate &gt;= moved.low(true) &amp;&amp; candidate &lt;= moved.high(true) &amp;&amp; isFree(candidate, taken)</span>
+<span class="pc bpc" id="L301" title="1 of 4 branches missed.">					&amp;&amp; (Double.isNaN(best) || Math.abs(candidate - wanted) &lt; Math.abs(best - wanted)))</span>
+<span class="fc" id="L302">				best = candidate;</span>
+<span class="pc bpc" id="L303" title="1 of 2 branches missed.">		if (Double.isNaN(best))</span>
+<span class="nc" id="L304">			return null;</span>
+<span class="fc" id="L305">		moved.moveTo(best);</span>
+<span class="fc" id="L306">		return moved;</span>
+	}
+
+	private static boolean isFree(double position, List&lt;Double&gt; taken) {
+<span class="fc bfc" id="L310" title="All 2 branches covered.">		for (double other : taken)</span>
+<span class="fc bfc" id="L311" title="All 2 branches covered.">			if (Math.abs(position - other) &lt; SPACING)</span>
+<span class="fc" id="L312">				return false;</span>
+<span class="fc" id="L313">		return true;</span>
+	}
+
+	static final class Attachment {
+		private final OrthogonalPorts ports;
+		private final End start;
+		private final End end;
+
+<span class="fc" id="L321">		private Attachment(OrthogonalPorts ports, End start, End end) {</span>
+<span class="fc" id="L322">			this.ports = ports;</span>
+<span class="fc" id="L323">			this.start = start;</span>
+<span class="fc" id="L324">			this.end = end;</span>
+<span class="fc" id="L325">		}</span>
+
+		/**
+		 * The same edge with one end moved to a side next to the one it was
+		 * placed on, for a route that the chosen sides force into a detour.
+		 */
+		List&lt;Attachment&gt; nextSides() {
+<span class="fc" id="L332">			final List&lt;Attachment&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L333" title="All 2 branches covered.">			for (End moving : Arrays.asList(start, end)) {</span>
+<span class="fc bfc" id="L334" title="All 2 branches covered.">				if (moving.slides == false)</span>
+<span class="fc" id="L335">					continue;</span>
+<span class="fc bfc" id="L336" title="All 2 branches covered.">				for (Direction side : Direction.values()) {</span>
+<span class="fc bfc" id="L337" title="All 4 branches covered.">					if (side == moving.side || side == moving.side.opposite())</span>
+<span class="fc" id="L338">						continue;</span>
+<span class="fc" id="L339">					final End moved = ports.nextTo(moving, side);</span>
+<span class="pc bpc" id="L340" title="1 of 2 branches missed.">					if (moved != null)</span>
+<span class="fc bfc" id="L341" title="All 2 branches covered.">						result.add(moving == start ? new Attachment(ports, moved, end) : new Attachment(ports, start, moved));</span>
+				}
+<span class="fc" id="L343">			}</span>
+<span class="fc" id="L344">			return result;</span>
+		}
+
+		// Keeps the ends that this alternative moved off the sides of later ones.
+		void use() {
+<span class="fc bfc" id="L349" title="All 2 branches covered.">			for (End moved : Arrays.asList(start, end))</span>
+<span class="fc bfc" id="L350" title="All 2 branches covered.">				if (moved.replaces != null)</span>
+<span class="fc" id="L351">					ports.movedAway.computeIfAbsent(moved.area, area -&gt; new EnumMap&lt;&gt;(Direction.class))</span>
+<span class="fc" id="L352">							.computeIfAbsent(moved.side, side -&gt; new ArrayList&lt;&gt;()).add(moved.point);</span>
+<span class="fc" id="L353">		}</span>
+
+		XPoint2D getStart() {
+<span class="fc" id="L356">			return start.point;</span>
+		}
+
+		XPoint2D getEnd() {
+<span class="fc" id="L360">			return end.point;</span>
+		}
+
+		Direction getStartSide() {
+<span class="fc" id="L364">			return start.side;</span>
+		}
+
+		Direction getEndSide() {
+<span class="fc" id="L368">			return end.side;</span>
+		}
+
+		// Whether both attachments are still where the layout put them.
+		boolean isAsLaidOut(DotPath spline) {
+<span class="pc bpc" id="L373" title="2 of 4 branches missed.">			return start.point.equals(spline.getStartPoint()) &amp;&amp; end.point.equals(spline.getEndPoint());</span>
+		}
+	}
+
+	private static final class End {
+		// The edge this end belongs to, numbered as registered.
+		private final int edge;
+		private final RectangleArea area;
+		private final Direction side;
+		private final double inset;
+		private final double decorationHalfWidth;
+		private final boolean slides;
+		private final XPoint2D original;
+		private XPoint2D point;
+		private End other;
+		private double ideal;
+		// Whether the ideal position lines up with a facing other end.
+		private boolean straight;
+		// Where the other end was at the start of the round: along this side,
+		// and away from it.
+		private double target;
+		private double outward;
+		// For an end moved to the next side, the end it stands in for.
+		private final End replaces;
+
+<span class="fc" id="L398">		End(int edge, XPoint2D point, double angle, Endpoint endpoint) {</span>
+<span class="fc" id="L399">			this.edge = edge;</span>
+<span class="fc" id="L400">			this.original = point;</span>
+<span class="fc" id="L401">			this.point = point;</span>
+<span class="fc" id="L402">			this.area = endpoint.area();</span>
+<span class="fc bfc" id="L403" title="All 2 branches covered.">			this.side = area == null ? null : OrthogonalPath.side(point, angle, area);</span>
+<span class="fc" id="L404">			this.inset = endpoint.straightBorderInset();</span>
+<span class="fc" id="L405">			this.decorationHalfWidth = endpoint.decorationHalfWidth();</span>
+<span class="pc bpc" id="L406" title="1 of 4 branches missed.">			this.slides = endpoint.slidesAlongSide() &amp;&amp; sideLength() &gt; 2 * decorationHalfWidth;</span>
+<span class="fc" id="L407">			this.replaces = null;</span>
+<span class="fc" id="L408">		}</span>
+
+		// The same end on another side of its node.
+<span class="fc" id="L411">		End(End end, Direction side) {</span>
+<span class="fc" id="L412">			this.edge = end.edge;</span>
+<span class="fc" id="L413">			this.original = end.original;</span>
+<span class="fc" id="L414">			this.point = end.point;</span>
+<span class="fc" id="L415">			this.area = end.area;</span>
+<span class="fc" id="L416">			this.side = side;</span>
+<span class="fc" id="L417">			this.inset = end.inset;</span>
+<span class="fc" id="L418">			this.decorationHalfWidth = end.decorationHalfWidth;</span>
+<span class="pc bpc" id="L419" title="2 of 4 branches missed.">			this.slides = end.slides &amp;&amp; sideLength() &gt; 2 * decorationHalfWidth;</span>
+<span class="fc" id="L420">			this.other = end.other;</span>
+<span class="fc" id="L421">			this.replaces = end;</span>
+<span class="fc" id="L422">		}</span>
+
+		private double straightLength() {
+<span class="fc bfc" id="L425" title="All 2 branches covered.">			return (alongX() ? area.getWidth() : area.getHeight()) - 2 * inset;</span>
+		}
+
+		// Top and bottom sides run along x, left and right sides along y.
+		private boolean alongX() {
+<span class="fc bfc" id="L430" title="All 2 branches covered.">			return side.dx == 0;</span>
+		}
+
+		// The stretch of this side that an area covers, widened by the margin.
+		double[] stretch(RectangleArea covered, double margin) {
+<span class="fc bfc" id="L435" title="All 2 branches covered.">			return alongX() ? new double[] { covered.getMinX() - margin, covered.getMaxX() + margin }</span>
+<span class="fc" id="L436">					: new double[] { covered.getMinY() - margin, covered.getMaxY() + margin };</span>
+		}
+
+		double along(XPoint2D p) {
+<span class="fc bfc" id="L440" title="All 2 branches covered.">			return alongX() ? p.x : p.y;</span>
+		}
+
+		// Keeps the distance the layout left to the side, unless the spline ended
+		// clearly off it, for example on the next side near a corner. On a
+		// rounded corner, the attachment reaches in to the painted outline.
+		XPoint2D at(double position) {
+<span class="fc bfc" id="L447" title="All 2 branches covered.">			final double line = side == Direction.UP ? area.getMinY()</span>
+<span class="fc bfc" id="L448" title="All 4 branches covered.">					: side == Direction.DOWN ? area.getMaxY() : side == Direction.LEFT ? area.getMinX() : area.getMaxX();</span>
+<span class="fc bfc" id="L449" title="All 2 branches covered.">			final double across = alongX() ? original.y : original.x;</span>
+<span class="fc bfc" id="L450" title="All 2 branches covered.">			final double onSide = (Math.abs(across - line) &gt; 0.5 ? line : across) - depth(position) * (side.dx + side.dy);</span>
+<span class="fc bfc" id="L451" title="All 2 branches covered.">			return alongX() ? new XPoint2D(position, onSide) : new XPoint2D(onSide, position);</span>
+		}
+
+		// How far inside the box the outline runs at this position. Like SVG and
+		// Java2D, a corner radius larger than half the box narrows to fit it.
+		double depth(double position) {
+<span class="fc" id="L457">			final double length = sideLength();</span>
+<span class="fc bfc" id="L458" title="All 2 branches covered.">			final double across = alongX() ? area.getHeight() : area.getWidth();</span>
+<span class="fc" id="L459">			final double radiusAlong = Math.min(inset, length / 2);</span>
+<span class="fc" id="L460">			final double radiusAcross = Math.min(inset, across / 2);</span>
+<span class="fc bfc" id="L461" title="All 2 branches covered.">			final double start = alongX() ? area.getMinX() : area.getMinY();</span>
+<span class="fc" id="L462">			final double fromCorner = Math.max(0, Math.min(position - start, start + length - position));</span>
+<span class="fc bfc" id="L463" title="All 4 branches covered.">			if (radiusAlong &lt;= 0 || fromCorner &gt;= radiusAlong)</span>
+<span class="fc" id="L464">				return 0;</span>
+<span class="fc" id="L465">			final double t = (radiusAlong - fromCorner) / radiusAlong;</span>
+<span class="fc" id="L466">			return radiusAcross * (1 - Math.sqrt(1 - t * t));</span>
+		}
+
+		private double sideLength() {
+<span class="fc bfc" id="L470" title="All 2 branches covered.">			return alongX() ? area.getWidth() : area.getHeight();</span>
+		}
+
+		// The decoration stays on the straight part of the side, and would rather
+		// keep away from its ends. A side rounded all along has no straight part:
+		// there it may sit anywhere, reaching in to the outline, and would rather
+		// sit in the middle.
+		private double margin(boolean least) {
+<span class="fc" id="L478">			final double straight = straightLength();</span>
+<span class="fc bfc" id="L479" title="All 2 branches covered.">			if (straight &lt;= 2 * decorationHalfWidth)</span>
+<span class="fc bfc" id="L480" title="All 2 branches covered.">				return least ? decorationHalfWidth : sideLength() / 2;</span>
+<span class="fc bfc" id="L481" title="All 2 branches covered.">			if (least)</span>
+<span class="fc" id="L482">				return inset + decorationHalfWidth;</span>
+<span class="fc" id="L483">			return inset + Math.max(decorationHalfWidth, Math.min(CORNER_MARGIN, straight / 4));</span>
+		}
+
+		double low(boolean least) {
+<span class="fc bfc" id="L487" title="All 2 branches covered.">			return (alongX() ? area.getMinX() : area.getMinY()) + margin(least);</span>
+		}
+
+		double high(boolean least) {
+<span class="fc bfc" id="L491" title="All 2 branches covered.">			return (alongX() ? area.getMaxX() : area.getMaxY()) - margin(least);</span>
+		}
+
+		// Within the preferred margins.
+		double clamp(double value) {
+<span class="fc" id="L496">			return Math.max(low(false), Math.min(high(false), value));</span>
+		}
+
+		// Whether the other end lies past the first (-1) or the last (1) corner
+		// of this side, or along it (0). A straight line counts as along it.
+		int beyondCorner() {
+<span class="fc bfc" id="L502" title="All 2 branches covered.">			if (straight)</span>
+<span class="fc" id="L503">				return 0;</span>
+<span class="pc bpc" id="L504" title="1 of 4 branches missed.">			return target &lt; low(false) ? -1 : target &gt; high(false) ? 1 : 0;</span>
+		}
+
+		// The order in which the ends of a side leave it without crossing, within
+		// the groups of beyondCorner(). Along the side, the ideal positions keep
+		// the order of the other ends and know where a straight line runs. Past a
+		// corner, the ends turn towards it: the one whose other end is nearer
+		// turns first and has to sit closer to that corner.
+		double order() {
+<span class="fc" id="L513">			final int beyond = beyondCorner();</span>
+<span class="fc bfc" id="L514" title="All 2 branches covered.">			if (beyond == 0)</span>
+<span class="fc" id="L515">				return ideal;</span>
+<span class="fc bfc" id="L516" title="All 2 branches covered.">			return beyond &lt; 0 ? outward : -outward;</span>
+		}
+
+		void moveTo(double position) {
+<span class="fc" id="L520">			point = at(position);</span>
+<span class="fc" id="L521">		}</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

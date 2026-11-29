@@ -130,8 +130,8 @@ public final class CommandFactoryNote implements SingleMultiFactoryCommand&lt;Ab
 			@Override
 			protected CommandExecutionResult executeArg(final AbstractEntityDiagram diagram, LineLocation location,
 					RegexResult arg, ParserPass currentPass) throws NoSuchColorException {
-<span class="nc" id="L133">				final Display display = Display.getWithNewlines(diagram.getPragma(), arg.get(&quot;DISPLAY&quot;, 0));</span>
-<span class="nc" id="L134">				return executeInternal(location, diagram, arg, display);</span>
+<span class="fc" id="L133">				final Display display = Display.getWithNewlines(diagram.getPragma(), arg.get(&quot;DISPLAY&quot;, 0));</span>
+<span class="fc" id="L134">				return executeInternal(location, diagram, arg, display);</span>
 			}
 
 		};

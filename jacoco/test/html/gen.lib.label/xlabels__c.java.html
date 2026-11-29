@@ -264,8 +264,8 @@ try {
      double iminx, iminy, imaxx, imaxy;
 <span class="fc bfc" id="L265" title="All 4 branches covered.">     if (r.boundary[2] &lt; s.boundary[0] || r.boundary[0] &gt; s.boundary[2])</span>
 <span class="fc" id="L266"> 	return 0;</span>
-<span class="pc bpc" id="L267" title="2 of 4 branches missed.">     if (r.boundary[3] &lt; s.boundary[1] || r.boundary[1] &gt; s.boundary[3])</span>
-<span class="nc" id="L268">  	return 0;</span>
+<span class="fc bfc" id="L267" title="All 4 branches covered.">     if (r.boundary[3] &lt; s.boundary[1] || r.boundary[1] &gt; s.boundary[3])</span>
+<span class="fc" id="L268">  	return 0;</span>
      /* if we get here we have an intersection */
      /* rightmost left edge of the 2 rectangles */
      iminx =
@@ -301,7 +301,7 @@ try {
 <span class="fc bfc" id="L301" title="All 2 branches covered.">      return objp1.pos.x &gt; xlp.get__(0).pos.x &amp;&amp;</span>
 <span class="fc bfc" id="L302" title="All 2 branches covered.">    		  objp1.pos.x &lt; (xlp.get__(0).pos.x + xlp.get__(0).sz.y) &amp;&amp;</span>
 <span class="fc bfc" id="L303" title="All 2 branches covered.">    		  objp1.pos.y &gt; xlp.get__(0).pos.y &amp;&amp;</span>
-<span class="pc bpc" id="L304" title="1 of 2 branches missed.">    		  objp1.pos.y &lt; (xlp.get__(0).pos.y + xlp.get__(0).sz.y);</span>
+<span class="fc bfc" id="L304" title="All 2 branches covered.">    		  objp1.pos.y &lt; (xlp.get__(0).pos.y + xlp.get__(0).sz.y);</span>
 //   UNSUPPORTED(&quot;exdts7f2bpam5122kabq2b86c&quot;); //   return objp1-&gt;pos.x &gt; xlp-&gt;pos.x &amp;&amp;
 //   UNSUPPORTED(&quot;99uxf5dqw5nzdymlzfj764uol&quot;); // 	 objp1-&gt;pos.x &lt; (xlp-&gt;pos.x + xlp-&gt;sz.x) &amp;&amp;
 //   UNSUPPORTED(&quot;epx7s3oiw75fuioasz208w1k1&quot;); // 	 objp1-&gt;pos.y &gt; xlp-&gt;pos.y &amp;&amp;
@@ -447,11 +447,11 @@ try {
 <span class="fc bfc" id="L447" title="All 2 branches covered."> 	if (sa &gt; a)</span>
 <span class="fc" id="L448"> 	    maxa = sa;</span>
  	/*keep maximally overlapping label */
-<span class="pc bpc" id="L450" title="1 of 2 branches missed."> 	if (intrsx[i].lbl!=null) {</span>
-<span class="nc" id="L451"> 	    objplp2rect(intrsx[i], srect);</span>
-<span class="nc" id="L452"> 	    sa = aabbaabb(rp, srect);</span>
-<span class="nc bnc" id="L453" title="All 2 branches missed."> 	    if (sa &gt; a)</span>
-<span class="nc bnc" id="L454" title="All 2 branches missed."> 		maxa = sa &gt; maxa ? sa : maxa;</span>
+<span class="fc bfc" id="L450" title="All 2 branches covered."> 	if (intrsx[i].lbl!=null) {</span>
+<span class="fc" id="L451"> 	    objplp2rect(intrsx[i], srect);</span>
+<span class="fc" id="L452"> 	    sa = aabbaabb(rp, srect);</span>
+<span class="fc bfc" id="L453" title="All 2 branches covered."> 	    if (sa &gt; a)</span>
+<span class="pc bpc" id="L454" title="1 of 2 branches missed."> 		maxa = sa &gt; maxa ? sa : maxa;</span>
  	}
 <span class="fc bfc" id="L456" title="All 2 branches covered."> 	if (maxa &gt; 0.0)</span>
 <span class="fc" id="L457"> 	    return maxa;</span>
@@ -474,36 +474,36 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;recordlintrsx&quot;, key=&quot;2umrncgkunxoyeuc8i9hd5pwa&quot;, definition=&quot;static double recordlintrsx(XLabels_t * xlp, object_t * op, object_t * cp, Rect_t * rp, 	      double a, object_t * intrsx[9])&quot;)
 public static double recordlintrsx(ST_XLabels_t xlp, ST_object_t op, ST_object_t cp, ST_Rect_t rp, double a, ST_object_t intrsx[]) {
-<span class="nc" id="L477">ENTERING(&quot;2umrncgkunxoyeuc8i9hd5pwa&quot;,&quot;recordlintrsx&quot;);</span>
+<span class="fc" id="L477">ENTERING(&quot;2umrncgkunxoyeuc8i9hd5pwa&quot;,&quot;recordlintrsx&quot;);</span>
 try {
-<span class="nc" id="L479">     int i = getintrsxi(xlp, op, cp);</span>
-<span class="nc bnc" id="L480" title="All 2 branches missed.">     if (i &lt; 0)</span>
-<span class="nc" id="L481"> 	i = 5;</span>
-<span class="nc bnc" id="L482" title="All 2 branches missed.">     if (intrsx[i] != null) {</span>
-<span class="nc" id="L483"> 	double sa, maxa = 0.0;</span>
-<span class="nc" id="L484"> 	final ST_Rect_t srect = new ST_Rect_t();</span>
+<span class="fc" id="L479">     int i = getintrsxi(xlp, op, cp);</span>
+<span class="pc bpc" id="L480" title="1 of 2 branches missed.">     if (i &lt; 0)</span>
+<span class="fc" id="L481"> 	i = 5;</span>
+<span class="fc bfc" id="L482" title="All 2 branches covered.">     if (intrsx[i] != null) {</span>
+<span class="fc" id="L483"> 	double sa, maxa = 0.0;</span>
+<span class="fc" id="L484"> 	final ST_Rect_t srect = new ST_Rect_t();</span>
  	/* keep maximally overlapping object */
-<span class="nc" id="L486"> 	objp2rect(intrsx[i], srect);</span>
-<span class="nc" id="L487"> 	sa = aabbaabb(rp, srect);</span>
-<span class="nc bnc" id="L488" title="All 2 branches missed."> 	if (sa &gt; a)</span>
-<span class="nc" id="L489"> 	    maxa = sa;</span>
+<span class="fc" id="L486"> 	objp2rect(intrsx[i], srect);</span>
+<span class="fc" id="L487"> 	sa = aabbaabb(rp, srect);</span>
+<span class="fc bfc" id="L488" title="All 2 branches covered."> 	if (sa &gt; a)</span>
+<span class="fc" id="L489"> 	    maxa = sa;</span>
  	/*keep maximally overlapping label */
-<span class="nc bnc" id="L491" title="All 2 branches missed."> 	if (intrsx[i].lbl!=null) {</span>
-<span class="nc" id="L492"> 	    objplp2rect(intrsx[i], srect);</span>
-<span class="nc" id="L493"> 	    sa = aabbaabb(rp, srect);</span>
-<span class="nc bnc" id="L494" title="All 2 branches missed."> 	    if (sa &gt; a)</span>
-<span class="nc bnc" id="L495" title="All 2 branches missed."> 		maxa = sa &gt; maxa ? sa : maxa;</span>
+<span class="fc bfc" id="L491" title="All 2 branches covered."> 	if (intrsx[i].lbl!=null) {</span>
+<span class="fc" id="L492"> 	    objplp2rect(intrsx[i], srect);</span>
+<span class="fc" id="L493"> 	    sa = aabbaabb(rp, srect);</span>
+<span class="fc bfc" id="L494" title="All 2 branches covered."> 	    if (sa &gt; a)</span>
+<span class="pc bpc" id="L495" title="1 of 2 branches missed."> 		maxa = sa &gt; maxa ? sa : maxa;</span>
  	}
-<span class="nc bnc" id="L497" title="All 2 branches missed."> 	if (maxa &gt; 0.0)</span>
-<span class="nc" id="L498"> 	    return maxa;</span>
+<span class="fc bfc" id="L497" title="All 2 branches covered."> 	if (maxa &gt; 0.0)</span>
+<span class="fc" id="L498"> 	    return maxa;</span>
  	/*replace overlapping label/object pair */
-<span class="nc" id="L500"> 	intrsx[i] = cp;</span>
-<span class="nc" id="L501"> 	return a;</span>
+<span class="fc" id="L500"> 	intrsx[i] = cp;</span>
+<span class="fc" id="L501"> 	return a;</span>
      }
-<span class="nc" id="L503">  	intrsx[i] = cp;</span>
-<span class="nc" id="L504">  	return a;</span>
+<span class="fc" id="L503">  	intrsx[i] = cp;</span>
+<span class="fc" id="L504">  	return a;</span>
 } finally {
-<span class="nc" id="L506">LEAVING(&quot;2umrncgkunxoyeuc8i9hd5pwa&quot;,&quot;recordlintrsx&quot;);</span>
+<span class="fc" id="L506">LEAVING(&quot;2umrncgkunxoyeuc8i9hd5pwa&quot;,&quot;recordlintrsx&quot;);</span>
 }
 }
 
@@ -539,8 +539,8 @@ private static ST_BestPos_t xlintersections_(ST_XLabels_t xlp, ST_object_t objp,
 <span class="fc bfc" id="L539" title="All 2 branches covered.">     for(i=0; i&lt;xlp.n_objs; i++) {</span>
 <span class="fc bfc" id="L540" title="All 2 branches covered.">    	       if (objp == xlp.objs.get__(i)) continue;</span>
 <span class="pc bpc" id="L541" title="1 of 4 branches missed.">       if(xlp.objs.get__(i).sz.x &gt; 0 &amp;&amp; xlp.objs.get__(i).sz.y &gt; 0) continue;</span>
-<span class="pc bpc" id="L542" title="1 of 2 branches missed.">       if(lblenclosing(objp, xlp.objs.get__(i))) {</span>
-<span class="nc" id="L543">    	 	  bp.n = bp.n+1;</span>
+<span class="fc bfc" id="L542" title="All 2 branches covered.">       if(lblenclosing(objp, xlp.objs.get__(i))) {</span>
+<span class="fc" id="L543">    	 	  bp.n = bp.n+1;</span>
        }
      }
      
@@ -569,14 +569,14 @@ private static ST_BestPos_t xlintersections_(ST_XLabels_t xlp, ST_object_t objp,
 <span class="fc" id="L569">	  bp.area += ra;</span>
  	}
  	/*label-label intersect */
-<span class="pc bpc" id="L572" title="1 of 4 branches missed."> 	if ((cp.lbl) == null || cp.lbl.get__(0).set == 0)</span>
+<span class="fc bfc" id="L572" title="All 4 branches covered."> 	if ((cp.lbl) == null || cp.lbl.get__(0).set == 0)</span>
 <span class="fc" id="L573"> 	    continue;</span>
-<span class="nc" id="L574"> 	objplp2rect(cp, srect);</span>
-<span class="nc" id="L575"> 	a = aabbaabb(rect, srect);</span>
-<span class="nc bnc" id="L576" title="All 2 branches missed."> 	if (a &gt; 0.0) {</span>
-<span class="nc" id="L577"> 	  ra = recordlintrsx(xlp, objp, cp, rect, a, intrsx);</span>
-<span class="nc" id="L578">	  bp.n++;</span>
-<span class="nc" id="L579">	  bp.area += ra;</span>
+<span class="fc" id="L574"> 	objplp2rect(cp, srect);</span>
+<span class="fc" id="L575"> 	a = aabbaabb(rect, srect);</span>
+<span class="fc bfc" id="L576" title="All 2 branches covered."> 	if (a &gt; 0.0) {</span>
+<span class="fc" id="L577"> 	  ra = recordlintrsx(xlp, objp, cp, rect, a, intrsx);</span>
+<span class="fc" id="L578">	  bp.n++;</span>
+<span class="fc" id="L579">	  bp.area += ra;</span>
  	}
      }
 <span class="fc" id="L582">     RTreeLeafListFree(llp);</span>
@@ -626,22 +626,22 @@ private static ST_BestPos_t xladjust_(ST_XLabels_t xlp, ST_object_t objp) {
 <span class="fc" id="L626">     nbp.___(xlintersections(xlp, objp, intrsx));</span>
 <span class="fc bfc" id="L627" title="All 2 branches covered.">     if (nbp.n == 0)</span>
 <span class="fc" id="L628"> 	return nbp;</span>
-<span class="pc bpc" id="L629" title="1 of 2 branches missed.">     if (nbp.area &lt; bp.area)</span>
-<span class="nc" id="L630"> 	bp.___(nbp);</span>
+<span class="fc bfc" id="L629" title="All 2 branches covered.">     if (nbp.area &lt; bp.area)</span>
+<span class="fc" id="L630"> 	bp.___(nbp);</span>
      /*x mid */
 <span class="fc" id="L632">     lp.get__(0).pos.x = objp.pos.x;</span>
      /*top */
 <span class="fc" id="L634">     lp.get__(0).pos.y = objp.pos.y + objp.sz.y;</span>
 <span class="fc" id="L635">     nbp.___(xlintersections(xlp, objp, intrsx));</span>
-<span class="pc bpc" id="L636" title="1 of 2 branches missed.">     if (nbp.n == 0)</span>
-<span class="nc" id="L637">       return nbp;</span>
+<span class="fc bfc" id="L636" title="All 2 branches covered.">     if (nbp.n == 0)</span>
+<span class="fc" id="L637">       return nbp;</span>
 <span class="pc bpc" id="L638" title="1 of 2 branches missed.">     if (nbp.area &lt; bp.area)</span>
 <span class="nc" id="L639">       bp.___(nbp);</span>
      /*bottom */
 <span class="fc" id="L641">	lp.get__(0).pos.y = objp.pos.y - lp.get__(0).sz.y;</span>
 <span class="fc" id="L642">     nbp.___(xlintersections(xlp, objp, intrsx));</span>
-<span class="pc bpc" id="L643" title="1 of 2 branches missed.">     if (nbp.n == 0)</span>
-<span class="nc" id="L644">       return nbp;</span>
+<span class="fc bfc" id="L643" title="All 2 branches covered.">     if (nbp.n == 0)</span>
+<span class="fc" id="L644">       return nbp;</span>
 <span class="pc bpc" id="L645" title="1 of 2 branches missed.">     if (nbp.area &lt; bp.area)</span>
 <span class="nc" id="L646">       bp.___(nbp);</span>
      /*x right */

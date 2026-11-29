@@ -78,8 +78,8 @@ public static void reverse_edge(ST_Agedge_s e) {
 try {
     ST_Agedge_s f;
 <span class="fc" id="L80">    delete_fast_edge(e);</span>
-<span class="pc bpc" id="L81" title="1 of 2 branches missed.">    if ((f = find_fast_edge(aghead(e), agtail(e)))!=null)</span>
-<span class="nc" id="L82">	merge_oneway(e, f);</span>
+<span class="fc bfc" id="L81" title="All 2 branches covered.">    if ((f = find_fast_edge(aghead(e), agtail(e)))!=null)</span>
+<span class="fc" id="L82">	merge_oneway(e, f);</span>
     else
 <span class="fc" id="L84">	virtual_edge(aghead(e), agtail(e), e);</span>
 } finally {

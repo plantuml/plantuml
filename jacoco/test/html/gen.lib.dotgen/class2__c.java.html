@@ -316,11 +316,11 @@ try {
 <span class="fc" id="L316">	    ED_count(rep, ED_count(rep) + ED_count(e));</span>
 <span class="fc" id="L317">	ED_xpenalty(rep, ED_xpenalty(rep) + ED_xpenalty(e));</span>
 <span class="fc" id="L318">	ED_weight(rep, ED_weight(rep) + ED_weight(e));</span>
-<span class="pc bpc" id="L319" title="1 of 2 branches missed.">	if (ND_rank(aghead(rep)) == lastrank)</span>
+<span class="fc bfc" id="L319" title="All 2 branches covered.">	if (ND_rank(aghead(rep)) == lastrank)</span>
 <span class="fc" id="L320">	    break;</span>
-<span class="nc" id="L321">	incr_width(g, aghead(rep));</span>
-<span class="nc" id="L322">	rep = (ST_Agedge_s) ND_out(aghead(rep)).list.get_(0);</span>
-<span class="nc bnc" id="L323" title="All 2 branches missed.">    } while (rep!=null);</span>
+<span class="fc" id="L321">	incr_width(g, aghead(rep));</span>
+<span class="fc" id="L322">	rep = (ST_Agedge_s) ND_out(aghead(rep)).list.get_(0);</span>
+<span class="pc bpc" id="L323" title="1 of 2 branches missed.">    } while (rep!=null);</span>
 } finally {
 <span class="fc" id="L325">LEAVING(&quot;c45973dtaighb3u0auuekcs1y&quot;,&quot;merge_chain&quot;);</span>
 }

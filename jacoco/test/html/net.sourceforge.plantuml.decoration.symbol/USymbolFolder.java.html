@@ -249,11 +249,11 @@ public class USymbolFolder extends USymbol {
 <span class="fc" id="L249">						final double wtitle = getWTitle(dim.getWidth(), dimTitle);</span>
 <span class="fc" id="L250">						final double htitle = getHTitle(dimTitle);</span>
 
-<span class="pc bpc" id="L252" title="5 of 6 branches missed.">						if (position.getX() &gt;= wtitle &amp;&amp; position.getY() &gt;= 0 &amp;&amp; position.getY() &lt;= htitle)</span>
+<span class="pc bpc" id="L252" title="3 of 6 branches missed.">						if (position.getX() &gt;= wtitle &amp;&amp; position.getY() &gt;= 0 &amp;&amp; position.getY() &lt;= htitle)</span>
 <span class="nc" id="L253">							return new UTranslate(0, htitle);</span>
 
-<span class="pc bpc" id="L255" title="3 of 4 branches missed.">						if (position.getY() &lt;= 0 &amp;&amp; position.getX() &gt;= wtitle + marginTitleX3)</span>
-<span class="nc" id="L256">							return new UTranslate(0, htitle);</span>
+<span class="pc bpc" id="L255" title="1 of 4 branches missed.">						if (position.getY() &lt;= 0 &amp;&amp; position.getX() &gt;= wtitle + marginTitleX3)</span>
+<span class="fc" id="L256">							return new UTranslate(0, htitle);</span>
 
 <span class="pc bpc" id="L258" title="3 of 4 branches missed.">						if (position.getY() &lt;= 0 &amp;&amp; position.getX() &gt;= wtitle - marginTitleX3) {</span>
 <span class="nc" id="L259">							final double delta = position.getX() - (wtitle - marginTitleX3);</span>

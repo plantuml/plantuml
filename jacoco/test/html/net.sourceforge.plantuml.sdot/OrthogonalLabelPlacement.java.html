@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OrthogonalLabelPlacement.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.sdot</a> &gt; <span class="el_source">OrthogonalLabelPlacement.java</span></div><h1>OrthogonalLabelPlacement.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2025, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ */
+package net.sourceforge.plantuml.sdot;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
+
+import net.sourceforge.plantuml.klimt.UTranslate;
+import net.sourceforge.plantuml.klimt.geom.RectangleArea;
+import net.sourceforge.plantuml.klimt.geom.XCubicCurve2D;
+import net.sourceforge.plantuml.klimt.geom.XDimension2D;
+import net.sourceforge.plantuml.klimt.geom.XPoint2D;
+import net.sourceforge.plantuml.klimt.shape.DotPath;
+
+/**
+ * Places edge labels in diagram coordinates. The caller registers the painted
+ * connector widths and decorations before placing labels. Each placed label
+ * reserves its bounds for subsequent labels.
+ */
+final class OrthogonalLabelPlacement {
+	private static final double LABEL_GAP = 2;
+<span class="fc" id="L53">	private static final double[] LABEL_OFFSETS = { 4, 8, 12, 18, 26, 38 };</span>
+<span class="fc" id="L54">	private final List&lt;RectangleArea&gt; obstacles = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L55">	private final Map&lt;DotPath, PathStroke&gt; strokes = new IdentityHashMap&lt;&gt;();</span>
+
+<span class="fc" id="L57">	OrthogonalLabelPlacement(List&lt;RectangleArea&gt; nodes) {</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">		for (RectangleArea node : nodes)</span>
+<span class="fc" id="L59">			obstacles.add(OrthogonalPath.expand(node, LABEL_GAP));</span>
+<span class="fc" id="L60">	}</span>
+
+	void addPath(DotPath path, double strokeWidth) {
+<span class="fc" id="L63">		final PathStroke stroke = new PathStroke(strokeWidth / 2);</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">		for (XCubicCurve2D curve : path.getBeziers())</span>
+<span class="fc" id="L65">			addSegment(curve, 0, LABEL_GAP + stroke.radius, stroke.bounds);</span>
+<span class="fc" id="L66">		strokes.put(path, stroke);</span>
+<span class="fc" id="L67">		obstacles.addAll(stroke.bounds);</span>
+<span class="fc" id="L68">	}</span>
+
+	void addDecoration(RectangleArea bounds) {
+<span class="fc" id="L71">		reserve(bounds);</span>
+<span class="fc" id="L72">	}</span>
+
+	void addClusterBorder(RectangleArea area) {
+<span class="fc bfc" id="L75" title="All 2 branches covered.">		for (RectangleArea side : OrthogonalPath.sides(area))</span>
+<span class="fc" id="L76">			reserve(side);</span>
+<span class="fc" id="L77">	}</span>
+
+	private void addSegment(XCubicCurve2D curve, int depth, double clearance, List&lt;RectangleArea&gt; stroke) {
+		// Subdivision gives curved fallback edges tighter bounds and leaves
+		// more room for labels next to the stroke.
+<span class="fc bfc" id="L82" title="All 4 branches covered.">		if (depth &lt; 3 &amp;&amp; isAxisAligned(curve) == false) {</span>
+<span class="fc" id="L83">			final XCubicCurve2D left = XCubicCurve2D.none();</span>
+<span class="fc" id="L84">			final XCubicCurve2D right = XCubicCurve2D.none();</span>
+<span class="fc" id="L85">			curve.subdivide(left, right);</span>
+<span class="fc" id="L86">			addSegment(left, depth + 1, clearance, stroke);</span>
+<span class="fc" id="L87">			addSegment(right, depth + 1, clearance, stroke);</span>
+<span class="fc" id="L88">			return;</span>
+		}
+<span class="fc" id="L90">		stroke.add(strokeBounds(curve, clearance));</span>
+<span class="fc" id="L91">	}</span>
+
+	private static boolean isAxisAligned(XCubicCurve2D curve) {
+<span class="pc bpc" id="L94" title="4 of 12 branches missed.">		return (curve.x1 == curve.x2 &amp;&amp; curve.x1 == curve.ctrlx1 &amp;&amp; curve.x1 == curve.ctrlx2)</span>
+				|| (curve.y1 == curve.y2 &amp;&amp; curve.y1 == curve.ctrly1 &amp;&amp; curve.y1 == curve.ctrly2);
+	}
+
+	private static RectangleArea strokeBounds(XCubicCurve2D curve, double padding) {
+<span class="fc" id="L99">		final RectangleArea bounds = RectangleArea.build(curve.getP1(), curve.getP2())</span>
+<span class="fc" id="L100">				.merge(new XPoint2D(curve.ctrlx1, curve.ctrly1)).merge(new XPoint2D(curve.ctrlx2, curve.ctrly2));</span>
+<span class="fc" id="L101">		return OrthogonalPath.expand(bounds, padding);</span>
+	}
+
+	private UTranslate reserve(RectangleArea area) {
+<span class="fc" id="L105">		obstacles.add(OrthogonalPath.expand(area, LABEL_GAP));</span>
+<span class="fc" id="L106">		return area.getPosition();</span>
+	}
+
+	UTranslate placeMidpoint(DotPath path, XDimension2D dimension) {
+<span class="fc" id="L110">		final List&lt;XCubicCurve2D&gt; segments = path.getBeziers();</span>
+<span class="fc" id="L111">		final double extraClearance = Math.max(0, LABEL_GAP + strokes.get(path).radius - LABEL_OFFSETS[0]);</span>
+<span class="fc" id="L112">		double length = 0;</span>
+<span class="fc bfc" id="L113" title="All 2 branches covered.">		for (XCubicCurve2D segment : segments)</span>
+<span class="fc" id="L114">			length += segment.getP1().distance(segment.getP2());</span>
+<span class="fc" id="L115">		final double preferred = length / 2;</span>
+<span class="fc" id="L116">		XPoint2D midpoint = path.getStartPoint();</span>
+<span class="fc" id="L117">		RectangleArea best = null;</span>
+<span class="fc" id="L118">		double bestCost = Double.POSITIVE_INFINITY;</span>
+<span class="fc" id="L119">		double offset = 0;</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">		for (int i = 0; i &lt; segments.size(); i++) {</span>
+<span class="fc" id="L121">			final XCubicCurve2D segment = segments.get(i);</span>
+<span class="fc bfc" id="L122" title="All 2 branches covered.">			final boolean horizontal = segment.y1 == segment.y2;</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">			final double start = horizontal ? segment.x1 : segment.y1;</span>
+<span class="fc bfc" id="L124" title="All 2 branches covered.">			final double end = horizontal ? segment.x2 : segment.y2;</span>
+<span class="fc bfc" id="L125" title="All 2 branches covered.">			final double axis = horizontal ? segment.y1 : segment.x1;</span>
+<span class="fc bfc" id="L126" title="All 2 branches covered.">			final double along = (horizontal ? dimension.getWidth() : dimension.getHeight()) / 2;</span>
+<span class="fc bfc" id="L127" title="All 2 branches covered.">			final double across = (horizontal ? dimension.getHeight() : dimension.getWidth()) / 2;</span>
+<span class="fc" id="L128">			final double direction = Math.copySign(1, end - start);</span>
+<span class="fc" id="L129">			final double target = start + direction * (preferred - offset);</span>
+<span class="fc" id="L130">			final double runLength = Math.abs(end - start);</span>
+<span class="fc bfc" id="L131" title="All 4 branches covered.">			if (offset &lt;= preferred &amp;&amp; preferred &lt;= offset + runLength)</span>
+<span class="fc bfc" id="L132" title="All 2 branches covered.">				midpoint = horizontal ? new XPoint2D(target, axis) : new XPoint2D(axis, target);</span>
+
+			// Keep labels from extending past the attachment points into an endpoint.
+<span class="fc bfc" id="L135" title="All 2 branches covered.">			final double startInset = i == 0 ? along + LABEL_GAP : 0;</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">			final double endInset = i == segments.size() - 1 ? along + LABEL_GAP : 0;</span>
+<span class="fc" id="L137">			offset += runLength;</span>
+<span class="fc bfc" id="L138" title="All 2 branches covered.">			if (runLength &lt; startInset + endInset)</span>
+<span class="fc" id="L139">				continue;</span>
+<span class="fc" id="L140">			final double first = start + direction * startInset;</span>
+<span class="fc" id="L141">			final double last = end - direction * endInset;</span>
+			// Compare positions on both sides of the run. Distance from the
+			// stroke counts more than sliding along it, keeping labels close.
+<span class="fc bfc" id="L144" title="All 2 branches covered.">			for (double offsetFromStroke : LABEL_OFFSETS) {</span>
+<span class="fc" id="L145">				final double gap = offsetFromStroke + extraClearance;</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">				if (gap * 2 &gt;= bestCost)</span>
+<span class="fc" id="L147">					break;</span>
+<span class="fc bfc" id="L148" title="All 2 branches covered.">				for (int side = -1; side &lt;= 1; side += 2) {</span>
+<span class="fc" id="L149">					final double center = axis + side * (gap + across);</span>
+<span class="fc" id="L150">					final double position = findCenter(horizontal, center - across, center + across, along,</span>
+<span class="fc" id="L151">							Math.min(first, last), Math.max(first, last), target);</span>
+<span class="fc bfc" id="L152" title="All 2 branches covered.">					if (Double.isNaN(position))</span>
+<span class="fc" id="L153">						continue;</span>
+<span class="fc" id="L154">					final double cost = Math.abs(position - target) + 2 * gap;</span>
+<span class="fc bfc" id="L155" title="All 2 branches covered.">					if (cost &lt; bestCost) {</span>
+<span class="fc" id="L156">						bestCost = cost;</span>
+<span class="fc bfc" id="L157" title="All 2 branches covered.">						best = horizontal</span>
+<span class="fc" id="L158">								? new RectangleArea(position - along, center - across, position + along, center + across)</span>
+<span class="fc" id="L159">								: new RectangleArea(center - across, position - along, center + across, position + along);</span>
+					}
+				}
+			}
+		}
+<span class="fc bfc" id="L164" title="All 2 branches covered.">		return best == null ? placeNear(midpoint, dimension, null) : reserve(best);</span>
+	}
+
+	// Keeps the position assigned by the layout, and other labels off it.
+	UTranslate keepLabel(UTranslate original, XDimension2D dimension) {
+<span class="nc" id="L169">		return reserve(new RectangleArea(original.getDx(), original.getDy(), original.getDx() + dimension.getWidth(),</span>
+<span class="nc" id="L170">				original.getDy() + dimension.getHeight()));</span>
+	}
+
+	UTranslate placeSplineLabel(DotPath path, UTranslate original, XDimension2D dimension) {
+<span class="fc" id="L174">		final RectangleArea area = new RectangleArea(original.getDx(), original.getDy(),</span>
+<span class="fc" id="L175">				original.getDx() + dimension.getWidth(), original.getDy() + dimension.getHeight());</span>
+<span class="fc" id="L176">		final PathStroke stroke = strokes.get(path);</span>
+		// Refine the bounds of its own curve before moving a label away
+		// from the position assigned by the layout.
+<span class="fc bfc" id="L179" title="All 2 branches covered.">		if (isClear(area, stroke.bounds) &amp;&amp; path.getBeziers().stream()</span>
+<span class="fc bfc" id="L180" title="All 2 branches covered.">				.noneMatch(curve -&gt; intersectsStroke(area, curve, stroke.radius, 8)))</span>
+<span class="fc" id="L181">			return reserve(area);</span>
+<span class="fc" id="L182">		return placeNear(area.getPointCenter(), dimension, null);</span>
+	}
+
+	private boolean isClear(RectangleArea area, List&lt;RectangleArea&gt; ignored) {
+<span class="fc bfc" id="L186" title="All 2 branches covered.">		for (RectangleArea obstacle : obstacles)</span>
+<span class="fc bfc" id="L187" title="All 4 branches covered.">			if (intersects(area, obstacle) &amp;&amp; ignored.contains(obstacle) == false)</span>
+<span class="fc" id="L188">				return false;</span>
+<span class="fc" id="L189">		return true;</span>
+	}
+
+	private static boolean intersectsStroke(RectangleArea area, XCubicCurve2D curve, double radius, int subdivisions) {
+<span class="fc bfc" id="L193" title="All 2 branches covered.">		if (intersects(area, strokeBounds(curve, radius)) == false)</span>
+<span class="fc" id="L194">			return false;</span>
+<span class="pc bpc" id="L195" title="1 of 4 branches missed.">		if (subdivisions == 0 || isAxisAligned(curve))</span>
+<span class="fc" id="L196">			return true;</span>
+
+<span class="fc" id="L198">		final XCubicCurve2D left = XCubicCurve2D.none();</span>
+<span class="fc" id="L199">		final XCubicCurve2D right = XCubicCurve2D.none();</span>
+<span class="fc" id="L200">		curve.subdivide(left, right);</span>
+<span class="fc bfc" id="L201" title="All 2 branches covered.">		return intersectsStroke(area, left, radius, subdivisions - 1)</span>
+<span class="fc bfc" id="L202" title="All 2 branches covered.">				|| intersectsStroke(area, right, radius, subdivisions - 1);</span>
+	}
+
+	private static boolean intersects(RectangleArea a, RectangleArea b) {
+<span class="fc bfc" id="L206" title="All 4 branches covered.">		return a.getMinX() &lt; b.getMaxX() &amp;&amp; a.getMaxX() &gt; b.getMinX()</span>
+<span class="pc bpc" id="L207" title="1 of 4 branches missed.">				&amp;&amp; a.getMinY() &lt; b.getMaxY() &amp;&amp; a.getMaxY() &gt; b.getMinY();</span>
+	}
+
+	/**
+	 * Places an endpoint label with both row centers on the attachment's side
+	 * of the perpendicular bisector. The row offset measures how far the row
+	 * nearer to the opposite endpoint sits vertically from the block center.
+	 */
+	UTranslate placeEndpoint(XPoint2D endpoint, XPoint2D otherEndpoint, XDimension2D dimension, double rowOffset) {
+<span class="pc bpc" id="L216" title="1 of 2 branches missed.">		if (endpoint.equals(otherEndpoint))</span>
+<span class="nc" id="L217">			return placeNear(endpoint, dimension, null);</span>
+
+<span class="fc" id="L219">		final double dx = otherEndpoint.x - endpoint.x;</span>
+<span class="fc" id="L220">		final double dy = otherEndpoint.y - endpoint.y;</span>
+<span class="fc" id="L221">		final double halfSpan = (dx * dx + dy * dy) / 2;</span>
+<span class="fc" id="L222">		final double extent = Math.abs(dx) * (dimension.getWidth() / 2 + LABEL_GAP)</span>
+<span class="fc" id="L223">				+ Math.abs(dy) * (dimension.getHeight() / 2 + LABEL_GAP);</span>
+		// Leave room to place the block just past its own node. Keep
+		// the center of each stacked row on its side of the bisector.
+<span class="fc" id="L226">		final double centerLimit = halfSpan - Math.abs(dy) * rowOffset - LABEL_GAP * Math.hypot(dx, dy);</span>
+<span class="fc" id="L227">		final double limit = Math.min(Math.max(halfSpan - extent, extent), centerLimit);</span>
+<span class="fc" id="L228">		return placeNear(endpoint, dimension, new EndpointHalfPlane(dx, dy, limit));</span>
+	}
+
+	private UTranslate placeNear(XPoint2D anchor, XDimension2D dimension, EndpointHalfPlane halfPlane) {
+<span class="fc" id="L232">		final double halfWidth = dimension.getWidth() / 2;</span>
+<span class="fc" id="L233">		final double halfHeight = dimension.getHeight() / 2;</span>
+		// The axes through the anchor reach free space even when all nearby positions are blocked.
+<span class="fc" id="L235">		XPoint2D best = closestOnAxis(anchor, dimension, halfPlane, true, anchor.y, null);</span>
+<span class="fc" id="L236">		best = closestOnAxis(anchor, dimension, halfPlane, false, anchor.x, best);</span>
+		// A closer label can touch an obstacle's edge off both axes, for example
+		// just below a node and beside the connector leaving its bottom port.
+<span class="fc bfc" id="L239" title="All 2 branches covered.">		for (RectangleArea obstacle : obstacles) {</span>
+<span class="fc" id="L240">			best = closestOnAxis(anchor, dimension, halfPlane, true, obstacle.getMinY() - halfHeight, best);</span>
+<span class="fc" id="L241">			best = closestOnAxis(anchor, dimension, halfPlane, true, obstacle.getMaxY() + halfHeight, best);</span>
+<span class="fc" id="L242">			best = closestOnAxis(anchor, dimension, halfPlane, false, obstacle.getMinX() - halfWidth, best);</span>
+<span class="fc" id="L243">			best = closestOnAxis(anchor, dimension, halfPlane, false, obstacle.getMaxX() + halfWidth, best);</span>
+<span class="fc" id="L244">		}</span>
+<span class="fc" id="L245">		return reserve(new RectangleArea(best.x - halfWidth, best.y - halfHeight, best.x + halfWidth, best.y + halfHeight));</span>
+	}
+
+	private XPoint2D closestOnAxis(XPoint2D anchor, XDimension2D dimension, EndpointHalfPlane halfPlane,
+			boolean horizontal, double across, XPoint2D best) {
+<span class="fc bfc" id="L250" title="All 2 branches covered.">		final double along = horizontal ? anchor.x : anchor.y;</span>
+<span class="fc bfc" id="L251" title="All 2 branches covered.">		final double crossOffset = across - (horizontal ? anchor.y : anchor.x);</span>
+<span class="fc bfc" id="L252" title="All 2 branches covered.">		final double bestDistance = best == null ? Double.POSITIVE_INFINITY : anchor.distanceSq(best);</span>
+<span class="fc bfc" id="L253" title="All 2 branches covered.">		if (crossOffset * crossOffset &gt;= bestDistance)</span>
+<span class="fc" id="L254">			return best;</span>
+
+<span class="fc" id="L256">		final double halfWidth = dimension.getWidth() / 2;</span>
+<span class="fc" id="L257">		final double halfHeight = dimension.getHeight() / 2;</span>
+<span class="fc" id="L258">		double from = Double.NEGATIVE_INFINITY;</span>
+<span class="fc" id="L259">		double to = Double.POSITIVE_INFINITY;</span>
+<span class="fc bfc" id="L260" title="All 2 branches covered.">		if (halfPlane != null) {</span>
+<span class="fc bfc" id="L261" title="All 2 branches covered.">			final double available = halfPlane.limit - crossOffset * (horizontal ? halfPlane.dy : halfPlane.dx);</span>
+<span class="fc bfc" id="L262" title="All 2 branches covered.">			final double delta = horizontal ? halfPlane.dx : halfPlane.dy;</span>
+<span class="fc bfc" id="L263" title="All 2 branches covered.">			if (delta &gt; 0)</span>
+<span class="fc" id="L264">				to = along + available / delta;</span>
+<span class="fc bfc" id="L265" title="All 2 branches covered.">			else if (delta &lt; 0)</span>
+<span class="fc" id="L266">				from = along + available / delta;</span>
+<span class="fc bfc" id="L267" title="All 2 branches covered.">			else if (available &lt; 0)</span>
+<span class="fc" id="L268">				return best;</span>
+		}
+<span class="fc bfc" id="L270" title="All 2 branches covered.">		final double halfAcross = horizontal ? halfHeight : halfWidth;</span>
+<span class="fc bfc" id="L271" title="All 2 branches covered.">		final double halfAlong = horizontal ? halfWidth : halfHeight;</span>
+<span class="fc" id="L272">		final double position = findCenter(horizontal, across - halfAcross, across + halfAcross, halfAlong, from, to,</span>
+				along);
+<span class="fc" id="L274">		final double alongOffset = position - along;</span>
+<span class="fc bfc" id="L275" title="All 2 branches covered.">		if (alongOffset * alongOffset + crossOffset * crossOffset &lt; bestDistance)</span>
+<span class="fc bfc" id="L276" title="All 2 branches covered.">			return horizontal ? new XPoint2D(position, across) : new XPoint2D(across, position);</span>
+<span class="fc" id="L277">		return best;</span>
+	}
+
+	private double findCenter(boolean horizontal, double low, double high, double halfWidth, double from, double to,
+			double target) {
+<span class="fc" id="L282">		final double preferred = Math.max(from, Math.min(to, target));</span>
+<span class="fc" id="L283">		final List&lt;BlockedInterval&gt; blockers = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L284">		boolean preferredBlocked = false;</span>
+		// Each obstacle overlapping this strip rules out an interval of label centers.
+<span class="fc bfc" id="L286" title="All 2 branches covered.">		for (RectangleArea obstacle : obstacles) {</span>
+<span class="fc bfc" id="L287" title="All 2 branches covered.">			final double minAcross = horizontal ? obstacle.getMinY() : obstacle.getMinX();</span>
+<span class="fc bfc" id="L288" title="All 2 branches covered.">			final double maxAcross = horizontal ? obstacle.getMaxY() : obstacle.getMaxX();</span>
+<span class="fc bfc" id="L289" title="All 2 branches covered.">			final double start = (horizontal ? obstacle.getMinX() : obstacle.getMinY()) - halfWidth;</span>
+<span class="fc bfc" id="L290" title="All 2 branches covered.">			final double end = (horizontal ? obstacle.getMaxX() : obstacle.getMaxY()) + halfWidth;</span>
+<span class="fc bfc" id="L291" title="All 8 branches covered.">			if (minAcross &lt; high &amp;&amp; maxAcross &gt; low &amp;&amp; start &lt; to &amp;&amp; end &gt; from) {</span>
+<span class="fc" id="L292">				blockers.add(new BlockedInterval(start, end));</span>
+<span class="fc bfc" id="L293" title="All 4 branches covered.">				if (start &lt; preferred &amp;&amp; preferred &lt; end)</span>
+<span class="fc" id="L294">					preferredBlocked = true;</span>
+			}
+<span class="fc" id="L296">		}</span>
+<span class="fc bfc" id="L297" title="All 2 branches covered.">		if (preferredBlocked == false)</span>
+<span class="fc" id="L298">			return preferred;</span>
+
+		// The nearest free center is at a boundary of the merged interval
+		// containing the preferred center. Touching intervals leave a free point.
+<span class="fc" id="L302">		blockers.sort(Comparator.comparingDouble(interval -&gt; interval.start));</span>
+<span class="fc" id="L303">		double left = Double.NEGATIVE_INFINITY;</span>
+<span class="fc" id="L304">		double right = Double.NEGATIVE_INFINITY;</span>
+<span class="fc bfc" id="L305" title="All 2 branches covered.">		for (BlockedInterval interval : blockers) {</span>
+<span class="fc bfc" id="L306" title="All 2 branches covered.">			if (interval.start &gt;= right) {</span>
+<span class="fc bfc" id="L307" title="All 2 branches covered.">				if (preferred &lt; right)</span>
+<span class="fc" id="L308">					break;</span>
+<span class="fc" id="L309">				left = interval.start;</span>
+			}
+<span class="fc" id="L311">			right = Math.max(right, interval.end);</span>
+<span class="fc" id="L312">		}</span>
+
+<span class="fc bfc" id="L314" title="All 2 branches covered.">		if (left &lt; from)</span>
+<span class="fc bfc" id="L315" title="All 2 branches covered.">			return right &lt;= to ? right : Double.NaN;</span>
+<span class="fc bfc" id="L316" title="All 2 branches covered.">		if (right &gt; to)</span>
+<span class="fc" id="L317">			return left;</span>
+<span class="fc bfc" id="L318" title="All 2 branches covered.">		return preferred - left &lt;= right - preferred ? left : right;</span>
+	}
+
+	private static final class BlockedInterval {
+		private final double start;
+		private final double end;
+
+<span class="fc" id="L325">		BlockedInterval(double start, double end) {</span>
+<span class="fc" id="L326">			this.start = start;</span>
+<span class="fc" id="L327">			this.end = end;</span>
+<span class="fc" id="L328">		}</span>
+	}
+
+	private static final class PathStroke {
+		private final double radius;
+<span class="fc" id="L333">		private final List&lt;RectangleArea&gt; bounds = new ArrayList&lt;&gt;();</span>
+
+<span class="fc" id="L335">		PathStroke(double radius) {</span>
+<span class="fc" id="L336">			this.radius = radius;</span>
+<span class="fc" id="L337">		}</span>
+	}
+
+	// A point is admissible if its displacement from the attachment,
+	// projected onto the endpoint-to-endpoint vector, is within the limit.
+	private static final class EndpointHalfPlane {
+		private final double dx;
+		private final double dy;
+		private final double limit;
+
+<span class="fc" id="L347">		EndpointHalfPlane(double dx, double dy, double limit) {</span>
+<span class="fc" id="L348">			this.dx = dx;</span>
+<span class="fc" id="L349">			this.dy = dy;</span>
+<span class="fc" id="L350">			this.limit = limit;</span>
+<span class="fc" id="L351">		}</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

@@ -646,7 +646,7 @@ public abstract class CucaDiagram extends TitledDiagram implements GroupHierarch
 
 	private String fixWhat(String what) {
 <span class="fc" id="L648">		final String sep = getNamespaceSeparator();</span>
-<span class="pc bpc" id="L649" title="1 of 2 branches missed.">		if (sep != null) {</span>
+<span class="fc bfc" id="L649" title="All 2 branches covered.">		if (sep != null) {</span>
 <span class="fc" id="L650">			final Quark&lt;Entity&gt; currentQuark = getCurrentGroup().getQuark();</span>
 <span class="pc bpc" id="L651" title="1 of 2 branches missed.">			if (currentQuark.getQualifiedName().length() &gt; 0)</span>
 <span class="nc" id="L652">				what = currentQuark.getQualifiedName() + sep + what;</span>

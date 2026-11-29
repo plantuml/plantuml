@@ -130,18 +130,18 @@ public class AtomImg extends AbstractAtom implements Atom {
 			}
 		}
 
-<span class="pc bpc" id="L133" title="3 of 6 branches missed.">		if (src.startsWith(DATA_IMAGE_PNG_SPM) &amp;&amp; (TeaVM.isC() || !TeaVM.isTeaVM()))</span>
+<span class="pc bpc" id="L133" title="2 of 6 branches missed.">		if (src.startsWith(DATA_IMAGE_PNG_SPM) &amp;&amp; (TeaVM.isC() || !TeaVM.isTeaVM()))</span>
 <span class="fc" id="L134">			return buildFromStdlib(src, fc, scale, url);</span>
 
-<span class="nc bnc" id="L136" title="All 2 branches missed.">		if (TeaVM.isTeaVM())</span>
+<span class="pc bpc" id="L136" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM())</span>
 <span class="nc" id="L137">			return AtomTextUtils.createLegacy(&quot;[img TBD42102]&quot;, fc);</span>
 
-<span class="nc bnc" id="L139" title="All 2 branches missed.">		if (src.startsWith(DATA_IMAGE_SVG_BASE64)) {</span>
-<span class="nc" id="L140">			final String data = src.substring(DATA_IMAGE_SVG_BASE64.length(), src.length());</span>
+<span class="pc bpc" id="L139" title="1 of 2 branches missed.">		if (src.startsWith(DATA_IMAGE_SVG_BASE64)) {</span>
+<span class="fc" id="L140">			final String data = src.substring(DATA_IMAGE_SVG_BASE64.length(), src.length());</span>
 			try {
-<span class="nc" id="L142">				final byte bytes[] = Base64Coder.decode(data);</span>
-<span class="nc" id="L143">				final String tmp = new String(bytes);</span>
-<span class="nc" id="L144">				return new AtomImgSvg(new TileImageSvg(tmp, scale));</span>
+<span class="fc" id="L142">				final byte bytes[] = Base64Coder.decode(data);</span>
+<span class="fc" id="L143">				final String tmp = new String(bytes);</span>
+<span class="fc" id="L144">				return new AtomImgSvg(new TileImageSvg(tmp, scale));</span>
 <span class="nc" id="L145">			} catch (Exception e) {</span>
 <span class="nc" id="L146">				return AtomTextUtils.createLegacy(&quot;ERROR &quot; + e.toString(), fc);</span>
 			}

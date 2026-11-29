@@ -96,11 +96,11 @@ import net.sourceforge.plantuml.utils.MyCollections;
 	private String codeLine;
 
 	public DotPath copy() {
-<span class="nc" id="L99">		final DotPath result = new DotPath();</span>
-<span class="nc bnc" id="L100" title="All 2 branches missed.">		for (XCubicCurve2D c : this.beziers)</span>
-<span class="nc" id="L101">			result.beziers.add(new XCubicCurve2D(c.x1, c.y1, c.ctrlx1, c.ctrly1, c.ctrlx2, c.ctrly2, c.x2, c.y2));</span>
+<span class="fc" id="L99">		final DotPath result = new DotPath();</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">		for (XCubicCurve2D c : this.beziers)</span>
+<span class="fc" id="L101">			result.beziers.add(new XCubicCurve2D(c.x1, c.y1, c.ctrlx1, c.ctrly1, c.ctrlx2, c.ctrly2, c.x2, c.y2));</span>
 
-<span class="nc" id="L103">		return result;</span>
+<span class="fc" id="L103">		return result;</span>
 	}
 
 	public static DotPath fromBeziers(List&lt;XCubicCurve2D&gt; beziers) {
@@ -286,9 +286,9 @@ import net.sourceforge.plantuml.utils.MyCollections;
 <span class="fc" id="L286">		final XCubicCurve2D last = beziers.get(beziers.size() - 1);</span>
 <span class="fc" id="L287">		double dx = last.x2 - last.ctrlx2;</span>
 <span class="fc" id="L288">		double dy = last.y2 - last.ctrly2;</span>
-<span class="pc bpc" id="L289" title="1 of 4 branches missed.">		if (dx == 0 &amp;&amp; dy == 0) {</span>
-<span class="nc" id="L290">			dx = last.x2 - last.x1;</span>
-<span class="nc" id="L291">			dy = last.y2 - last.y1;</span>
+<span class="fc bfc" id="L289" title="All 4 branches covered.">		if (dx == 0 &amp;&amp; dy == 0) {</span>
+<span class="fc" id="L290">			dx = last.x2 - last.x1;</span>
+<span class="fc" id="L291">			dy = last.y2 - last.y1;</span>
 		}
 <span class="fc" id="L293">		return new XLine2D(last.x2, last.y2, last.x2 + dx, last.y2 + dy);</span>
 	}
@@ -309,9 +309,9 @@ import net.sourceforge.plantuml.utils.MyCollections;
 <span class="fc" id="L309">		final XCubicCurve2D first = beziers.get(0);</span>
 <span class="fc" id="L310">		double dx = first.ctrlx1 - first.x1;</span>
 <span class="fc" id="L311">		double dy = first.ctrly1 - first.y1;</span>
-<span class="pc bpc" id="L312" title="1 of 4 branches missed.">		if (dx == 0 &amp;&amp; dy == 0) {</span>
-<span class="nc" id="L313">			dx = first.x2 - first.x1;</span>
-<span class="nc" id="L314">			dy = first.y2 - first.y1;</span>
+<span class="fc bfc" id="L312" title="All 4 branches covered.">		if (dx == 0 &amp;&amp; dy == 0) {</span>
+<span class="fc" id="L313">			dx = first.x2 - first.x1;</span>
+<span class="fc" id="L314">			dy = first.y2 - first.y1;</span>
 		}
 <span class="fc" id="L316">		return new XLine2D(first.x1, first.y1, first.x1 + dx, first.y1 + dy);</span>
 	}
@@ -462,7 +462,7 @@ import net.sourceforge.plantuml.utils.MyCollections;
 		}
 <span class="fc bfc" id="L463" title="All 2 branches covered.">		if (head != null) {</span>
 <span class="fc" id="L464">			final DotPath result = new DotPath();</span>
-<span class="pc bpc" id="L465" title="1 of 2 branches missed.">			if (head.contains(getEndPoint())) {</span>
+<span class="fc bfc" id="L465" title="All 2 branches covered.">			if (head.contains(getEndPoint())) {</span>
 <span class="pc bpc" id="L466" title="1 of 2 branches missed.">				for (XCubicCurve2D current : me.beziers) {</span>
 <span class="pc bpc" id="L467" title="1 of 2 branches missed.">					if (head.contains(current.getP2()) == false) {</span>
 <span class="nc" id="L468">						result.beziers.add(current);</span>

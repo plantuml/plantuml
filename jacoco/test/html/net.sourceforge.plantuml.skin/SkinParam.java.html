@@ -678,11 +678,11 @@ public class SkinParam implements ISkinParam {
 	@Override
 	public DotSplines getDotSplines() {
 <span class="fc" id="L680">		final String value = getValue(&quot;linetype&quot;);</span>
-<span class="pc bpc" id="L681" title="1 of 2 branches missed.">		if (&quot;polyline&quot;.equalsIgnoreCase(value))</span>
-<span class="nc" id="L682">			return DotSplines.POLYLINE;</span>
+<span class="fc bfc" id="L681" title="All 2 branches covered.">		if (&quot;polyline&quot;.equalsIgnoreCase(value))</span>
+<span class="fc" id="L682">			return DotSplines.POLYLINE;</span>
 
-<span class="pc bpc" id="L684" title="1 of 2 branches missed.">		if (&quot;ortho&quot;.equalsIgnoreCase(value))</span>
-<span class="nc" id="L685">			return DotSplines.ORTHO;</span>
+<span class="fc bfc" id="L684" title="All 2 branches covered.">		if (&quot;ortho&quot;.equalsIgnoreCase(value))</span>
+<span class="fc" id="L685">			return DotSplines.ORTHO;</span>
 
 <span class="fc" id="L687">		return DotSplines.SPLINES;</span>
 	}

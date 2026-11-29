@@ -83,10 +83,10 @@ public class Rainbow {
 <span class="fc" id="L83">		final HColor color = style.value(PName.LineColor).asColor(set);</span>
 <span class="fc" id="L84">		final Value head = style.value(PName.HeadColor);</span>
 		HColor colorHead;
-<span class="pc bpc" id="L86" title="1 of 2 branches missed.">		if (head instanceof ValueNull)</span>
+<span class="fc bfc" id="L86" title="All 2 branches covered.">		if (head instanceof ValueNull)</span>
 <span class="fc" id="L87">			colorHead = color;</span>
 		else
-<span class="nc" id="L89">			colorHead = head.asColor(set);</span>
+<span class="fc" id="L89">			colorHead = head.asColor(set);</span>
 <span class="pc bpc" id="L90" title="1 of 2 branches missed.">		if (colorHead == null)</span>
 <span class="nc" id="L91">			colorHead = HColors.transparent();</span>
 <span class="fc" id="L92">		return fromColor(color, colorHead);</span>

@@ -54,18 +54,18 @@ public class HideOrShow {
 <span class="pc bpc" id="L54" title="1 of 2 branches missed.">		if (leaf.isRoot())</span>
 <span class="nc" id="L55">			throw new IllegalArgumentException();</span>
 
-<span class="pc bpc" id="L57" title="1 of 2 branches missed.">		if (what.startsWith(&quot;$&quot;))</span>
+<span class="fc bfc" id="L57" title="All 2 branches covered.">		if (what.startsWith(&quot;$&quot;))</span>
 <span class="fc" id="L58">			return isApplyableTag(leaf, what.substring(1));</span>
 
-<span class="nc bnc" id="L60" title="All 4 branches missed.">		if (what.startsWith(&quot;&lt;&lt;&quot;) &amp;&amp; what.endsWith(&quot;&gt;&gt;&quot;))</span>
+<span class="pc bpc" id="L60" title="3 of 4 branches missed.">		if (what.startsWith(&quot;&lt;&lt;&quot;) &amp;&amp; what.endsWith(&quot;&gt;&gt;&quot;))</span>
 <span class="nc" id="L61">			return isApplyableStereotype(leaf.getStereotype(), what.substring(2, what.length() - 2).trim());</span>
 
-<span class="nc bnc" id="L63" title="All 2 branches missed.">		if (isAboutUnlinked())</span>
+<span class="pc bpc" id="L63" title="1 of 2 branches missed.">		if (isAboutUnlinked())</span>
 <span class="nc" id="L64">			return isApplyableUnlinked(leaf);</span>
 
-<span class="nc" id="L66">		final String fullName = leaf.getQuark().getQualifiedName();</span>
+<span class="fc" id="L66">		final String fullName = leaf.getQuark().getQualifiedName();</span>
 		// System.err.println(&quot;isApplyable leaf=&quot; + leaf + &quot; fullName=&quot; + fullName);
-<span class="nc" id="L68">		return match(fullName, what);</span>
+<span class="fc" id="L68">		return match(fullName, what);</span>
 	}
 
 	private boolean isApplyable(Stereotype stereotype) {
@@ -75,7 +75,7 @@ public class HideOrShow {
 	}
 
 	public boolean isAboutUnlinked() {
-<span class="nc" id="L78">		return what.equalsIgnoreCase(&quot;@unlinked&quot;);</span>
+<span class="fc" id="L78">		return what.equalsIgnoreCase(&quot;@unlinked&quot;);</span>
 	}
 
 	private boolean isApplyableUnlinked(Entity leaf) {
@@ -107,8 +107,8 @@ public class HideOrShow {
 	private boolean match(String name, String pattern) {
 
 <span class="fc" id="L109">		final int idx = name.lastIndexOf(Plasma.MAGIC_SEPARATOR);</span>
-<span class="pc bpc" id="L110" title="1 of 2 branches missed.">		if (idx != -1)</span>
-<span class="nc" id="L111">			name = name.substring(idx + 1);</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">		if (idx != -1)</span>
+<span class="fc" id="L111">			name = name.substring(idx + 1);</span>
 
 <span class="pc bpc" id="L113" title="1 of 2 branches missed.">		if (pattern.contains(&quot;*&quot;)) {</span>
 			// System.err.println(&quot;f1=&quot; + pattern);

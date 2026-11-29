@@ -258,16 +258,25 @@ public class EntityImageClass extends AbstractEntityImage implements Stencil, Wi
 	}
 
 	@Override
+	public double getStraightBorderInset() {
+		// Edges to a port keep the row of that port.
+<span class="pc bpc" id="L263" title="1 of 2 branches missed.">		if (getShapeType() != ShapeType.RECTANGLE)</span>
+<span class="nc" id="L264">			return -1;</span>
+		// The rounded rectangle takes the diameter of its corners.
+<span class="fc" id="L266">		return roundCorner / 2;</span>
+	}
+
+	@Override
 	public Margins getShield(StringBounder stringBounder) {
-<span class="nc" id="L262">		return getEntity().getMargins();</span>
+<span class="nc" id="L271">		return getEntity().getMargins();</span>
 	}
 
 	public double getStartingX(StringBounder stringBounder, double y) {
-<span class="fc" id="L266">		return 0;</span>
+<span class="fc" id="L275">		return 0;</span>
 	}
 
 	public double getEndingX(StringBounder stringBounder, double y) {
-<span class="fc" id="L270">		return calculateDimension(stringBounder).getWidth();</span>
+<span class="fc" id="L279">		return calculateDimension(stringBounder).getWidth();</span>
 	}
 
 }

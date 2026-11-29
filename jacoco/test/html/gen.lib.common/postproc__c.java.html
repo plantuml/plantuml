@@ -495,26 +495,26 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/postproc.c&quot;, name=&quot;addClusterObj&quot;, key=&quot;6kx3lin2ig9o2otk2bqzdvd4t&quot;, definition=&quot;static cinfo_t addClusterObj (Agraph_t* g, cinfo_t info)&quot;)
 public static ST_cinfo_t addClusterObj(Globals zz, ST_Agraph_s g, ST_cinfo_t info) {
-<span class="nc" id="L498">ENTERING(&quot;6kx3lin2ig9o2otk2bqzdvd4t&quot;,&quot;addClusterObj&quot;);</span>
+<span class="fc" id="L498">ENTERING(&quot;6kx3lin2ig9o2otk2bqzdvd4t&quot;,&quot;addClusterObj&quot;);</span>
 try {
-<span class="nc" id="L500">	return addClusterObj_(zz, g, info.copy()).copy();</span>
+<span class="fc" id="L500">	return addClusterObj_(zz, g, info.copy()).copy();</span>
 } finally {
-<span class="nc" id="L502">LEAVING(&quot;6kx3lin2ig9o2otk2bqzdvd4t&quot;,&quot;addClusterObj&quot;);</span>
+<span class="fc" id="L502">LEAVING(&quot;6kx3lin2ig9o2otk2bqzdvd4t&quot;,&quot;addClusterObj&quot;);</span>
 }
 }
 private static ST_cinfo_t addClusterObj_(Globals zz, ST_Agraph_s g, ST_cinfo_t info) {
      int c;
-<span class="nc bnc" id="L507" title="All 2 branches missed.">     for (c = 1; c &lt;= GD_n_cluster(g); c++)</span>
-<span class="nc" id="L508"> 	info.___(addClusterObj (zz, GD_clust(g).get_(c), info));</span>
-<span class="nc bnc" id="L509" title="All 6 branches missed.">     if ((g != agroot(g)) &amp;&amp; (GD_label(g)!=null) &amp;&amp; GD_label(g).set!=0) {</span>
-<span class="nc" id="L510">    	 CArray&lt;ST_object_t&gt; objp = info.objp;</span>
-<span class="nc" id="L511">    	 info.bb.___(addLabelObj (zz, GD_label(g), objp, info.bb));</span>
-<span class="nc" id="L512">    	 info.objp = info.objp.plus_(1);</span>
+<span class="fc bfc" id="L507" title="All 2 branches covered.">     for (c = 1; c &lt;= GD_n_cluster(g); c++)</span>
+<span class="fc" id="L508"> 	info.___(addClusterObj (zz, GD_clust(g).get_(c), info));</span>
+<span class="pc bpc" id="L509" title="2 of 6 branches missed.">     if ((g != agroot(g)) &amp;&amp; (GD_label(g)!=null) &amp;&amp; GD_label(g).set!=0) {</span>
+<span class="fc" id="L510">    	 CArray&lt;ST_object_t&gt; objp = info.objp;</span>
+<span class="fc" id="L511">    	 info.bb.___(addLabelObj (zz, GD_label(g), objp, info.bb));</span>
+<span class="fc" id="L512">    	 info.objp = info.objp.plus_(1);</span>
 //UNSUPPORTED(&quot;dcgq2zlh4t0m1gno12t6h7ouy&quot;); // 	object_t* objp = info.objp;
 //UNSUPPORTED(&quot;ddz79zm5235krd6smukq1gza0&quot;); // 	info.bb = addLabelObj (GD_label(g), objp, info.bb);
 //UNSUPPORTED(&quot;be25qc3x3muxo4l87ji01t3kd&quot;); // 	info.objp++;
      }
-<span class="nc" id="L517">     return info;</span>
+<span class="fc" id="L517">     return info;</span>
 }
 
 
@@ -523,16 +523,16 @@ private static ST_cinfo_t addClusterObj_(Globals zz, ST_Agraph_s g, ST_cinfo_t i
 @Reviewed(when = &quot;16/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/postproc.c&quot;, name=&quot;countClusterLabels&quot;, key=&quot;2tdbzvdtkwxp75kj0iufsynm5&quot;, definition=&quot;static int countClusterLabels (Agraph_t* g)&quot;)
 public static int countClusterLabels(ST_Agraph_s g) {
-<span class="nc" id="L526">ENTERING(&quot;2tdbzvdtkwxp75kj0iufsynm5&quot;,&quot;countClusterLabels&quot;);</span>
+<span class="fc" id="L526">ENTERING(&quot;2tdbzvdtkwxp75kj0iufsynm5&quot;,&quot;countClusterLabels&quot;);</span>
 try {
-<span class="nc" id="L528">	int c, i = 0;</span>
-<span class="nc bnc" id="L529" title="All 6 branches missed.">	if ((g != agroot(g)) &amp;&amp; GD_label(g)!=null &amp;&amp; GD_label(g).set!=0)</span>
-<span class="nc" id="L530">	i++;</span>
-<span class="nc bnc" id="L531" title="All 2 branches missed.">	for (c = 1; c &lt;= GD_n_cluster(g); c++)</span>
-<span class="nc" id="L532">	i += countClusterLabels(GD_clust(g).get_(c));</span>
-<span class="nc" id="L533">	return i;</span>
+<span class="fc" id="L528">	int c, i = 0;</span>
+<span class="pc bpc" id="L529" title="2 of 6 branches missed.">	if ((g != agroot(g)) &amp;&amp; GD_label(g)!=null &amp;&amp; GD_label(g).set!=0)</span>
+<span class="fc" id="L530">	i++;</span>
+<span class="fc bfc" id="L531" title="All 2 branches covered.">	for (c = 1; c &lt;= GD_n_cluster(g); c++)</span>
+<span class="fc" id="L532">	i += countClusterLabels(GD_clust(g).get_(c));</span>
+<span class="fc" id="L533">	return i;</span>
 } finally {
-<span class="nc" id="L535">LEAVING(&quot;2tdbzvdtkwxp75kj0iufsynm5&quot;,&quot;countClusterLabels&quot;);</span>
+<span class="fc" id="L535">LEAVING(&quot;2tdbzvdtkwxp75kj0iufsynm5&quot;,&quot;countClusterLabels&quot;);</span>
 }
 
 }
@@ -609,8 +609,8 @@ try {
 		}
 		}
 	}
-<span class="pc bpc" id="L612" title="1 of 2 branches missed.">	if ((GD_has_labels(gp) &amp; GRAPH_LABEL)!=0)</span>
-<span class="nc" id="L613">		n_clbls = countClusterLabels (gp);</span>
+<span class="fc bfc" id="L612" title="All 2 branches covered.">	if ((GD_has_labels(gp) &amp; GRAPH_LABEL)!=0)</span>
+<span class="fc" id="L613">		n_clbls = countClusterLabels (gp);</span>
 	/* A label for each unpositioned external label */
 <span class="fc" id="L615">	n_lbls = n_nlbls + n_elbls;</span>
 <span class="pc bpc" id="L616" title="1 of 2 branches missed.">	if (n_lbls == 0) return;</span>
@@ -705,12 +705,12 @@ else {
     	}
     }
 }
-<span class="pc bpc" id="L708" title="1 of 2 branches missed.">if (n_clbls!=0) {</span>
-<span class="nc" id="L709">    final ST_cinfo_t info = new ST_cinfo_t();</span>
-<span class="nc" id="L710">    info.bb.___(bb);</span>
-<span class="nc" id="L711">    info.objp = objp;</span>
-<span class="nc" id="L712">    info.___(addClusterObj (zz, gp, info));</span>
-<span class="nc" id="L713">    bb.___(info.bb);</span>
+<span class="fc bfc" id="L708" title="All 2 branches covered.">if (n_clbls!=0) {</span>
+<span class="fc" id="L709">    final ST_cinfo_t info = new ST_cinfo_t();</span>
+<span class="fc" id="L710">    info.bb.___(bb);</span>
+<span class="fc" id="L711">    info.objp = objp;</span>
+<span class="fc" id="L712">    info.___(addClusterObj (zz, gp, info));</span>
+<span class="fc" id="L713">    bb.___(info.bb);</span>
 }
 <span class="fc" id="L715">force = (agattr(zz, gp,AGRAPH,new CString(&quot;forcelabels&quot;),null));</span>
 <span class="fc" id="L716">params.force = late_bool(gp, force, 1);</span>
