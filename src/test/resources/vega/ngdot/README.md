@@ -1,0 +1,66 @@
+# DOT / ngDOT — Vega test plan
+
+## Objective
+
+Provide requirement-based non-regression tests for PlantUML's native DOT renderer (`@startdot` / `@enddot`) using the ngDOT parser, layout engine, and SVG renderer.
+
+> [!TIP]
+> Each test is a single `.puml` file rendered by the Vega harness (`test.vega.VegaTest`) and compared with its committed reference output. E01 and E02 return plain-text error output (`.utxt`) with an expected HTTP status of 400.
+
+## Requirement groups
+
+| Group | Topic |
+|-------|-------|
+| E01-E02 | Parser and syntax errors |
+| P01-P15 | Basic graphs, layout options, attributes, preprocessing, and strict graphs |
+| R01-R10 | Ranks, groups, clusters, and compass ports |
+| S01-S09 | Colors, styles, shapes, arrows, labels, clusters, and state machines |
+
+File names follow `Enn-*`, `Pnn-*`, `Rnn-*`, or `Snn-*`; all fixtures and their reference files are flat in this directory.
+
+## Test matrix
+
+| Requirement | Test ID | File | Expected Result |
+|-------------|---------|------|-----------------|
+| E01 — Edge operator | E01.01 | `E01-wrong-edge-operator.puml` | A mixed directed/undirected graph returns status 400 |
+| E02 — Unclosed graph | E02.01 | `E02-unclosed-graph.puml` | A missing closing brace returns status 400 |
+| P01 — Basic graph | P01.01 | `P01-simple.puml` | Directed edges and an edge shortcut render |
+| P02 — Left-to-right rank | P02.01 | `P02-rankdir-lr.puml` | `rankdir=LR` lays out the graph from left to right |
+| P03 — Bottom-to-top rank | P03.01 | `P03-rankdir-bt.puml` | `rankdir=BT` lays out the graph from bottom to top |
+| P04 — Right-to-left rank | P04.01 | `P04-rankdir-rl.puml` | `rankdir=RL` lays out the graph from right to left |
+| P05 — Undirected graph | P05.01 | `P05-undirected.puml` | Undirected edges render as a graph |
+| P06 — Node shapes | P06.01 | `P06-shapes.puml` | Standard shapes, custom dimensions, and unknown shapes render |
+| P07 — Clusters | P07.01 | `P07-cluster.puml` | Subgraphs and cluster labels render |
+| P08 — Labels | P08.01 | `P08-label-justification.puml` | Multiline labels, escape sequences, and label justification render |
+| P09 — Rank separation | P09.01 | `P09-nodesep-ranksep.puml` | `nodesep` and `ranksep` affect spacing |
+| P10 — Edge attributes | P10.01 | `P10-edge-attributes.puml` | Weights, constraints, directions, and arrow attributes render |
+| P11 — Preprocessor | P11.01 | `P11-preprocessor.puml` | Variables and preprocessor loops expand inside DOT input |
+| P12 — Dark background | P12.01 | `P12-dark.puml` | The graph renders on a dark background |
+| P13 — Strict graph and ports | P13.01 | `P13-strict-and-ports.puml` | Strict duplicate edges merge and compass/quoted names are supported |
+| P14 — Empty graph | P14.01 | `P14-empty.puml` | An empty graph renders |
+| P15 — Font size | P15.01 | `P15-fontsize.puml` | Node, graph, and edge font sizes render |
+| R01 — Explicit ranks | R01.01 | `R01-rank-same.puml` | Nodes in the same rank stay aligned |
+| R02 — Minimum and maximum ranks | R02.01 | `R02-rank-min-max.puml` | `rank=min` and `rank=max` place nodes at the graph boundaries |
+| R03 — Source and sink ranks | R03.01 | `R03-rank-source-sink.puml` | `rank=source` and `rank=sink` constrain rank placement |
+| R04 — Ranks in clusters | R04.01 | `R04-rank-in-cluster.puml` | Rank constraints work across nodes in clusters |
+| R05 — Compass ports | R05.01 | `R05-compass-ports.puml` | Compass ports and ellipse ports render |
+| R06 — Cluster compass ports | R06.01 | `R06-compass-ports-cluster.puml` | Compass ports work for nodes and clusters |
+| R07 — Groups | R07.01 | `R07-group.puml` | Node groups constrain edge routing |
+| R08 — Ports on loops | R08.01 | `R08-ports-on-loop.puml` | Compass ports render on self-loop edges |
+| R09 — Left-to-right compass ports | R09.01 | `R09-compass-ports-lr.puml` | Compass ports render in a left-to-right layout |
+| R10 — Bottom-to-top compass ports | R10.01 | `R10-compass-ports-bt.puml` | Compass ports render in a bottom-to-top layout |
+| S01 — Colors | S01.01 | `S01-colors.puml` | Named, X11, hex, HSV, alpha, transparent, and unknown colors render |
+| S02 — Styles | S02.01 | `S02-styles.puml` | Node and edge styles, pen widths, and invisible elements render |
+| S03 — Additional shapes | S03.01 | `S03-shapes.puml` | Points, diamonds, circles, peripheries, and point sizes render |
+| S04 — Diamond clipping | S04.01 | `S04-diamond-clip.puml` | Diamond nodes clip edges and loops correctly |
+| S05 — Arrows | S05.01 | `S05-arrows.puml` | Arrow heads, tails, sizes, and bidirectional edges render |
+| S06 — Port labels | S06.01 | `S06-port-labels.puml` | Head, tail, font, angle, and distance labels render |
+| S07 — Graph labels | S07.01 | `S07-graph-label.puml` | Graph title, placement, justification, and background render |
+| S08 — Cluster styles | S08.01 | `S08-cluster-styles.puml` | Cluster colors, backgrounds, labels, borders, and hidden styles render |
+| S09 — State machine | S09.01 | `S09-state-machine.puml` | Directed state-machine nodes and transition labels render |
+
+## Execution notes
+
+- Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).
+- Generate or refresh references with `VEGA_FORCE_WRITE=true`, review the generated files, then re-run without the flag.
+- `vega.json`, `vega-summary.txt`, and `vega-summary.md` are rewritten on every run and must be reverted.
