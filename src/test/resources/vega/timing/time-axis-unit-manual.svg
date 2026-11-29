@@ -23,9 +23,9 @@
     <text fill="#333" font-size="14" font-weight="700" textLength="24.15" x="25" y="93.889">Bus</text>
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="50.15" y1="98" y2="98"/>
     <line style="stroke:#333;stroke-width:0.5;" x1="50.15" x2="60.15" y1="98" y2="83"/>
-    <polygon fill="#E2E2F0" points="63.7,103,139.7,103,151.7,115,139.7,127,63.7,127,51.7,115" style="stroke:#006400;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <polygon fill="#E2E2F0" points="163.7,103,251.7,103,251.7,127,163.7,127,151.7,115" style="stroke:#E2E2F0;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <path d="M251.7,103 L163.7,103 L151.7,115 L163.7,127 L251.7,127" fill="#E2E2F0" style="stroke:#006400;stroke-width:1.5;"/>
+    <polygon fill="#E2E2F0" points="63.7,103,139.7,103,151.7,115,139.7,127,63.7,127,51.7,115" style="stroke:#006400;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <polygon fill="#E2E2F0" points="163.7,103,251.7,103,251.7,127,163.7,127,151.7,115" style="stroke:#E2E2F0;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M251.7,103 L163.7,103 L151.7,115 L163.7,127 L251.7,127" fill="#E2E2F0" style="stroke:#006400;stroke-width:2;"/>
     <text fill="#333" font-size="12" font-weight="700" textLength="24.675" x="89.363" y="118.333">Free</text>
     <text fill="#333" font-size="12" font-weight="700" textLength="25.35" x="163.7" y="118.333">Data</text>
     <line style="stroke:#333;stroke-width:2;" x1="51.7" x2="251.7" y1="137" y2="137"/>

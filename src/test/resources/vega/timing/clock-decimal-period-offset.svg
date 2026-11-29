@@ -15,13 +15,13 @@
     <text fill="#333" font-size="14" font-weight="700" textLength="53.725" x="25" y="30.889">MyClock</text>
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="79.725" y1="35" y2="35"/>
     <line style="stroke:#333;stroke-width:0.5;" x1="79.725" x2="89.725" y1="35" y2="20"/>
-    <line style="stroke:#006400;stroke-width:1.5;" x1="30" x2="32.5" y1="57" y2="57"/>
-    <line style="stroke:#006400;stroke-width:1.5;" x1="32.5" x2="32.5" y1="43" y2="57"/>
-    <line style="stroke:#006400;stroke-width:1.5;" x1="32.5" x2="188.75" y1="43" y2="43"/>
-    <line style="stroke:#006400;stroke-width:1.5;" x1="188.75" x2="188.75" y1="43" y2="57"/>
-    <line style="stroke:#006400;stroke-width:1.5;" x1="188.75" x2="345" y1="57" y2="57"/>
-    <line style="stroke:#006400;stroke-width:1.5;" x1="345" x2="345" y1="43" y2="57"/>
-    <line style="stroke:#006400;stroke-width:1.5;" x1="345" x2="392.5" y1="43" y2="43"/>
+    <line style="stroke:#006400;stroke-width:2;" x1="30" x2="32.5" y1="57" y2="57"/>
+    <line style="stroke:#006400;stroke-width:2;" x1="32.5" x2="32.5" y1="43" y2="57"/>
+    <line style="stroke:#006400;stroke-width:2;" x1="32.5" x2="188.75" y1="43" y2="43"/>
+    <line style="stroke:#006400;stroke-width:2;" x1="188.75" x2="188.75" y1="43" y2="57"/>
+    <line style="stroke:#006400;stroke-width:2;" x1="188.75" x2="345" y1="57" y2="57"/>
+    <line style="stroke:#006400;stroke-width:2;" x1="345" x2="345" y1="43" y2="57"/>
+    <line style="stroke:#006400;stroke-width:2;" x1="345" x2="392.5" y1="43" y2="43"/>
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="397.5" y1="65" y2="65"/>
     <text fill="#333" font-size="14" font-weight="700" textLength="32.637" x="25" y="75.889">State</text>
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="58.637" y1="80" y2="80"/>

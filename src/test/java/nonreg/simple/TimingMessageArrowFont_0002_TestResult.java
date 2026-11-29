@@ -298,7 +298,7 @@ POLYGON:
    - [ 193.1399 ; 222.0000 ]
    - [ 167.1399 ; 222.0000 ]
    - [ 155.1399 ; 210.0000 ]
-  stroke: 0.0-0.0-1.5
+  stroke: 0.0-0.0-2.0
   shadow: 0
   color: ff006400
   backcolor: ffe2e2f0
@@ -310,7 +310,7 @@ POLYGON:
    - [ 555.1399 ; 222.0000 ]
    - [ 217.1399 ; 222.0000 ]
    - [ 205.1399 ; 210.0000 ]
-  stroke: 0.0-0.0-1.5
+  stroke: 0.0-0.0-2.0
   shadow: 0
   color: ffe2e2f0
   backcolor: ffe2e2f0
@@ -326,7 +326,7 @@ PATH:
      pt1: [ 12.0000 ; 24.0000 ]
    - type: SEG_LINETO
      pt1: [ 350.0000 ; 24.0000 ]
-  stroke: 0.0-0.0-1.5
+  stroke: 0.0-0.0-2.0
   shadow: 0
   color: ff006400
   backcolor: ffe2e2f0
