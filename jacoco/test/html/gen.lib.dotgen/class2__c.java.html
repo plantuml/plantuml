@@ -312,7 +312,7 @@ try {
 <span class="fc" id="L312">    rep = f;</span>
     do {
 	/* interclust multi-edges are not counted now */
-<span class="pc bpc" id="L315" title="1 of 2 branches missed.">	if (flag)</span>
+<span class="fc bfc" id="L315" title="All 2 branches covered.">	if (flag)</span>
 <span class="fc" id="L316">	    ED_count(rep, ED_count(rep) + ED_count(e));</span>
 <span class="fc" id="L317">	ED_xpenalty(rep, ED_xpenalty(rep) + ED_xpenalty(e));</span>
 <span class="fc" id="L318">	ED_weight(rep, ED_weight(rep) + ED_weight(e));</span>
@@ -392,9 +392,9 @@ try {
 <span class="fc bfc" id="L392" title="All 2 branches covered.">	    if (is_cluster_edge(e)) {</span>
 		/* following is new cluster multi-edge code */
 <span class="fc bfc" id="L394" title="All 2 branches covered.">		if (mergeable(prev, e)) {</span>
-<span class="pc bpc" id="L395" title="1 of 2 branches missed.">		    if (ED_to_virt(prev)!=null) {</span>
-<span class="nc" id="L396">			merge_chain(g, e, ED_to_virt(prev), false);</span>
-<span class="nc" id="L397">			other_edge(e);</span>
+<span class="fc bfc" id="L395" title="All 2 branches covered.">		    if (ED_to_virt(prev)!=null) {</span>
+<span class="fc" id="L396">			merge_chain(g, e, ED_to_virt(prev), false);</span>
+<span class="fc" id="L397">			other_edge(e);</span>
 <span class="pc bpc" id="L398" title="1 of 2 branches missed.">		    } else if (ND_rank(agtail(e)) == ND_rank(aghead(e))) {</span>
 <span class="nc" id="L399">			merge_oneway(e, prev);</span>
 <span class="nc" id="L400">			other_edge(e);</span>

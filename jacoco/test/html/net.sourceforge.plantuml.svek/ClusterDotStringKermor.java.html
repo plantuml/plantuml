@@ -151,40 +151,42 @@ public class ClusterDotStringKermor {
 <span class="nc" id="L151">		cluster.printCluster3_forKermor(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
 
 <span class="nc" id="L153">		SvekUtils.println(sb);</span>
-<span class="nc" id="L154">		printRanks(Cluster.RANK_SINK, cluster.getNodes(EntityPosition.getOutputs()), sb, stringBounder);</span>
-<span class="nc" id="L155">		SvekUtils.println(sb);</span>
+<span class="nc" id="L154">		final List&lt;SvekNode&gt; outputs = cluster.getNodes(EntityPosition.getOutputs());</span>
+<span class="nc bnc" id="L155" title="All 2 branches missed.">		if (PortoutRanking.print(cluster, outputs, sb, stringBounder) == false)</span>
+<span class="nc" id="L156">			printRanks(Cluster.RANK_SINK, outputs, sb, stringBounder);</span>
+<span class="nc" id="L157">		SvekUtils.println(sb);</span>
 
-<span class="nc" id="L157">		sb.append(&quot;}&quot;);</span>
-<span class="nc" id="L158">		sb.append(&quot;}&quot;);</span>
-<span class="nc bnc" id="L159" title="All 2 branches missed.">		if (useAlphaAndBeta) {</span>
-<span class="nc" id="L160">			sb.append(&quot;}&quot;);</span>
+<span class="nc" id="L159">		sb.append(&quot;}&quot;);</span>
+<span class="nc" id="L160">		sb.append(&quot;}&quot;);</span>
+<span class="nc bnc" id="L161" title="All 2 branches missed.">		if (useAlphaAndBeta) {</span>
+<span class="nc" id="L162">			sb.append(&quot;}&quot;);</span>
 		}
 
-<span class="nc" id="L163">		SvekUtils.println(sb);</span>
+<span class="nc" id="L165">		SvekUtils.println(sb);</span>
 
-<span class="nc" id="L165">	}</span>
+<span class="nc" id="L167">	}</span>
 
 	private boolean useAlphaAndBeta() {
-<span class="nc bnc" id="L168" title="All 2 branches missed.">		if (cluster.getGroup().getNotes(Position.TOP).size() &gt; 0)</span>
-<span class="nc" id="L169">			return true;</span>
-<span class="nc bnc" id="L170" title="All 2 branches missed.">		if (cluster.getGroup().getNotes(Position.BOTTOM).size() &gt; 0)</span>
+<span class="nc bnc" id="L170" title="All 2 branches missed.">		if (cluster.getGroup().getNotes(Position.TOP).size() &gt; 0)</span>
 <span class="nc" id="L171">			return true;</span>
+<span class="nc bnc" id="L172" title="All 2 branches missed.">		if (cluster.getGroup().getNotes(Position.BOTTOM).size() &gt; 0)</span>
+<span class="nc" id="L173">			return true;</span>
 
-<span class="nc" id="L173">		return false;</span>
+<span class="nc" id="L175">		return false;</span>
 	}
 
 	private String getSourceInPoint(DiagramType type) {
-<span class="nc bnc" id="L177" title="All 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
-<span class="nc" id="L178">			return &quot;sourceIn&quot; + cluster.getColor();</span>
+<span class="nc bnc" id="L179" title="All 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
+<span class="nc" id="L180">			return &quot;sourceIn&quot; + cluster.getColor();</span>
 
-<span class="nc" id="L180">		return null;</span>
+<span class="nc" id="L182">		return null;</span>
 	}
 
 	private String getSinkInPoint(DiagramType type) {
-<span class="nc bnc" id="L184" title="All 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
-<span class="nc" id="L185">			return &quot;sinkIn&quot; + cluster.getColor();</span>
+<span class="nc bnc" id="L186" title="All 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
+<span class="nc" id="L187">			return &quot;sinkIn&quot; + cluster.getColor();</span>
 
-<span class="nc" id="L187">		return null;</span>
+<span class="nc" id="L189">		return null;</span>
 	}
 
 	private String empty() {
@@ -192,34 +194,34 @@ public class ClusterDotStringKermor {
 		// We use the same node with one for thereALinkFromOrToGroup2 as an empty
 		// because we cannot put a new node in the nested inside of the cluster
 		// if thereALinkFromOrToGroup2 is enabled.
-<span class="nc" id="L195">		return Cluster.getSpecialPointId(cluster.getGroup());</span>
+<span class="nc" id="L197">		return Cluster.getSpecialPointId(cluster.getGroup());</span>
 	}
 
 	private boolean hasPort() {
-<span class="nc bnc" id="L199" title="All 2 branches missed.">		for (EntityPosition pos : entityPositionsExceptNormal())</span>
-<span class="nc bnc" id="L200" title="All 2 branches missed.">			if (pos.isPort())</span>
-<span class="nc" id="L201">				return true;</span>
+<span class="nc bnc" id="L201" title="All 2 branches missed.">		for (EntityPosition pos : entityPositionsExceptNormal())</span>
+<span class="nc bnc" id="L202" title="All 2 branches missed.">			if (pos.isPort())</span>
+<span class="nc" id="L203">				return true;</span>
 
-<span class="nc" id="L203">		return false;</span>
+<span class="nc" id="L205">		return false;</span>
 	}
 
 	private Set&lt;EntityPosition&gt; entityPositionsExceptNormal() {
-<span class="nc" id="L207">		final Set&lt;EntityPosition&gt; result = EnumSet.&lt;EntityPosition&gt;noneOf(EntityPosition.class);</span>
-<span class="nc bnc" id="L208" title="All 2 branches missed.">		for (SvekNode sh : cluster.getNodes())</span>
-<span class="nc bnc" id="L209" title="All 2 branches missed.">			if (sh.getEntityPosition() != EntityPosition.NORMAL)</span>
-<span class="nc" id="L210">				result.add(sh.getEntityPosition());</span>
+<span class="nc" id="L209">		final Set&lt;EntityPosition&gt; result = EnumSet.&lt;EntityPosition&gt;noneOf(EntityPosition.class);</span>
+<span class="nc bnc" id="L210" title="All 2 branches missed.">		for (SvekNode sh : cluster.getNodes())</span>
+<span class="nc bnc" id="L211" title="All 2 branches missed.">			if (sh.getEntityPosition() != EntityPosition.NORMAL)</span>
+<span class="nc" id="L212">				result.add(sh.getEntityPosition());</span>
 
-<span class="nc" id="L212">		return MyCollections.unmodifiableSet(result);</span>
+<span class="nc" id="L214">		return MyCollections.unmodifiableSet(result);</span>
 	}
 
 	private void subgraphClusterNoLabel(StringBuilder sb, String id) {
-<span class="nc" id="L216">		subgraphClusterWithLabel(sb, id, &quot;\&quot;\&quot;&quot;);</span>
-<span class="nc" id="L217">	}</span>
+<span class="nc" id="L218">		subgraphClusterWithLabel(sb, id, &quot;\&quot;\&quot;&quot;);</span>
+<span class="nc" id="L219">	}</span>
 
 	private void subgraphClusterWithLabel(StringBuilder sb, String id, String label) {
-<span class="nc" id="L220">		sb.append(&quot;subgraph &quot; + cluster.getClusterId() + id + &quot; {&quot;);</span>
-<span class="nc" id="L221">		sb.append(&quot;label=&quot; + label + &quot;;&quot;);</span>
-<span class="nc" id="L222">	}</span>
+<span class="nc" id="L222">		sb.append(&quot;subgraph &quot; + cluster.getClusterId() + id + &quot; {&quot;);</span>
+<span class="nc" id="L223">		sb.append(&quot;label=&quot; + label + &quot;;&quot;);</span>
+<span class="nc" id="L224">	}</span>
 
 //	private void printClusterEntryExit(StringBuilder sb, StringBounder stringBounder) {
 //		printRanks(Cluster.RANK_SOURCE, withPosition(EntityPosition.getInputs()), sb, stringBounder);
@@ -230,19 +232,19 @@ public class ClusterDotStringKermor {
 
 	private void printRanks(String rank, List&lt;? extends SvekNode&gt; entries, StringBuilder sb,
 			StringBounder stringBounder) {
-<span class="nc bnc" id="L233" title="All 2 branches missed.">		if (entries.size() &gt; 0) {</span>
-<span class="nc" id="L234">			sb.append(&quot;{rank=&quot; + rank + &quot;;&quot;);</span>
-<span class="nc bnc" id="L235" title="All 2 branches missed.">			for (SvekNode sh1 : entries)</span>
-<span class="nc" id="L236">				sb.append(sh1.getUid() + &quot;;&quot;);</span>
+<span class="nc bnc" id="L235" title="All 2 branches missed.">		if (entries.size() &gt; 0) {</span>
+<span class="nc" id="L236">			sb.append(&quot;{rank=&quot; + rank + &quot;;&quot;);</span>
+<span class="nc bnc" id="L237" title="All 2 branches missed.">			for (SvekNode sh1 : entries)</span>
+<span class="nc" id="L238">				sb.append(sh1.getUid() + &quot;;&quot;);</span>
 
-<span class="nc" id="L238">			sb.append(&quot;}&quot;);</span>
-<span class="nc" id="L239">			SvekUtils.println(sb);</span>
-<span class="nc bnc" id="L240" title="All 2 branches missed.">			for (SvekNode sh2 : entries)</span>
-<span class="nc" id="L241">				sh2.appendShape(sb, stringBounder);</span>
+<span class="nc" id="L240">			sb.append(&quot;}&quot;);</span>
+<span class="nc" id="L241">			SvekUtils.println(sb);</span>
+<span class="nc bnc" id="L242" title="All 2 branches missed.">			for (SvekNode sh2 : entries)</span>
+<span class="nc" id="L243">				sh2.appendShape(sb, stringBounder);</span>
 
-<span class="nc" id="L243">			SvekUtils.println(sb);</span>
+<span class="nc" id="L245">			SvekUtils.println(sb);</span>
 		}
-<span class="nc" id="L245">	}</span>
+<span class="nc" id="L247">	}</span>
 
 //	private List&lt;SvekNode&gt; withPosition(Set&lt;EntityPosition&gt; positions) {
 //		final List&lt;SvekNode&gt; result = new ArrayList&lt;&gt;();
@@ -256,28 +258,28 @@ public class ClusterDotStringKermor {
 //	}
 
 	private boolean protection0(DiagramType type) {
-<span class="nc bnc" id="L259" title="All 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
-<span class="nc" id="L260">			return false;</span>
+<span class="nc bnc" id="L261" title="All 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
+<span class="nc" id="L262">			return false;</span>
 
-<span class="nc" id="L262">		return true;</span>
+<span class="nc" id="L264">		return true;</span>
 	}
 
 	private boolean protection1(DiagramType type) {
-<span class="nc bnc" id="L266" title="All 2 branches missed.">		if (cluster.getGroup().getUSymbol() == USymbols.NODE)</span>
-<span class="nc" id="L267">			return true;</span>
+<span class="nc bnc" id="L268" title="All 2 branches missed.">		if (cluster.getGroup().getUSymbol() == USymbols.NODE)</span>
+<span class="nc" id="L269">			return true;</span>
 
-<span class="nc bnc" id="L269" title="All 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
-<span class="nc" id="L270">			return false;</span>
+<span class="nc bnc" id="L271" title="All 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
+<span class="nc" id="L272">			return false;</span>
 
-<span class="nc" id="L272">		return true;</span>
+<span class="nc" id="L274">		return true;</span>
 	}
 
 	private boolean isThereALinkFromOrToGroup(Collection&lt;SvekEdge&gt; lines) {
-<span class="nc bnc" id="L276" title="All 2 branches missed.">		for (SvekEdge line : lines)</span>
-<span class="nc bnc" id="L277" title="All 2 branches missed.">			if (line.isLinkFromOrTo(cluster.getGroup()))</span>
-<span class="nc" id="L278">				return true;</span>
+<span class="nc bnc" id="L278" title="All 2 branches missed.">		for (SvekEdge line : lines)</span>
+<span class="nc bnc" id="L279" title="All 2 branches missed.">			if (line.isLinkFromOrTo(cluster.getGroup()))</span>
+<span class="nc" id="L280">				return true;</span>
 
-<span class="nc" id="L280">		return false;</span>
+<span class="nc" id="L282">		return false;</span>
 	}
 
 }

@@ -233,8 +233,8 @@ try {
 <span class="pc bpc" id="L233" title="1 of 4 branches missed.">	    if ((e = find_fast_edge(from, to))!=null &amp;&amp; (ports_eq(orig, e))) {</span>
 <span class="fc" id="L234">		merge_oneway(orig, e);</span>
 <span class="fc bfc" id="L235" title="All 2 branches covered.">		if ((ND_node_type(from) == 0)</span>
-<span class="pc bpc" id="L236" title="1 of 2 branches missed.">		    &amp;&amp; (ND_node_type(to) == 0))</span>
-<span class="nc" id="L237">		    other_edge(orig);</span>
+<span class="fc bfc" id="L236" title="All 2 branches covered.">		    &amp;&amp; (ND_node_type(to) == 0))</span>
+<span class="fc" id="L237">		    other_edge(orig);</span>
 <span class="fc" id="L238">		return;</span>
 	    }
 	}
@@ -344,16 +344,16 @@ try {
 	    /* canonicalize edge */
 <span class="fc" id="L345">	    e = AGMKOUT(e);</span>
 	    /* short/flat multi edges */
-<span class="pc bpc" id="L347" title="1 of 2 branches missed.">	    if (mergeable(prev, e)) {</span>
-<span class="nc bnc" id="L348" title="All 2 branches missed.">    	if (ND_rank(agtail(e)) == ND_rank(aghead(e)))</span>
+<span class="fc bfc" id="L347" title="All 2 branches covered.">	    if (mergeable(prev, e)) {</span>
+<span class="pc bpc" id="L348" title="1 of 2 branches missed.">    	if (ND_rank(agtail(e)) == ND_rank(aghead(e)))</span>
 <span class="nc" id="L349">		    ED_to_virt(e, prev);</span>
     	else
-<span class="nc" id="L351">    		ED_to_virt(e, null);</span>
-<span class="nc bnc" id="L352" title="All 2 branches missed."> 		if (ED_to_virt(prev) == null)</span>
+<span class="fc" id="L351">    		ED_to_virt(e, null);</span>
+<span class="pc bpc" id="L352" title="1 of 2 branches missed."> 		if (ED_to_virt(prev) == null)</span>
 <span class="nc" id="L353"> 			continue;	/* internal edge */</span>
-<span class="nc" id="L354"> 		merge_chain(subg, e, ED_to_virt(prev), false);</span>
-<span class="nc" id="L355"> 		safe_other_edge(e);</span>
-<span class="nc" id="L356"> 		continue;</span>
+<span class="fc" id="L354"> 		merge_chain(subg, e, ED_to_virt(prev), false);</span>
+<span class="fc" id="L355"> 		safe_other_edge(e);</span>
+<span class="fc" id="L356"> 		continue;</span>
 	    }
 	    
 	    /* flat edges */

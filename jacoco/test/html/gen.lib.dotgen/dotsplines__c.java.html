@@ -1587,14 +1587,14 @@ try {
 <span class="fc" id="L1587">    tn = agtail(e);</span>
 <span class="fc" id="L1588">    hn = aghead(e);</span>
 <span class="fc" id="L1589">    r = ND_rank(tn);</span>
-<span class="pc bpc" id="L1590" title="1 of 2 branches missed.">    if (r &gt; 0) {</span>
+<span class="fc bfc" id="L1590" title="All 2 branches covered.">    if (r &gt; 0) {</span>
     	CArray&lt;ST_rank_t&gt; prevr;
-<span class="nc bnc" id="L1592" title="All 2 branches missed.">	if ((GD_has_labels(g) &amp; (1 &lt;&lt; 0))!=0)</span>
+<span class="pc bpc" id="L1592" title="1 of 2 branches missed.">	if ((GD_has_labels(g) &amp; (1 &lt;&lt; 0))!=0)</span>
 <span class="nc" id="L1593">	    prevr = GD_rank(g).plus_(r-2);</span>
 	else
-<span class="nc" id="L1595">	    prevr = GD_rank(g).plus_(r-1);</span>
-<span class="nc" id="L1596">	vspace = ND_coord(prevr.get__(0).v.get_(0)).y - prevr.get__(0).ht1 - ND_coord(tn).y - GD_rank(g).get__(r).ht2;</span>
-<span class="nc" id="L1597">    }</span>
+<span class="fc" id="L1595">	    prevr = GD_rank(g).plus_(r-1);</span>
+<span class="fc" id="L1596">	vspace = ND_coord(prevr.get__(0).v.get_(0)).y - prevr.get__(0).ht1 - ND_coord(tn).y - GD_rank(g).get__(r).ht2;</span>
+<span class="fc" id="L1597">    }</span>
     else {
 <span class="fc" id="L1599">	vspace = GD_ranksep(g);</span>
     }
@@ -2314,8 +2314,8 @@ try {
 <span class="fc" id="L2314">	    rv = cl;</span>
 	else {
 <span class="fc bfc" id="L2316" title="All 2 branches covered.">	    cl = ( ND_clust(aghead(orig)) == g ? null:ND_clust(aghead(orig)));</span>
-<span class="pc bpc" id="L2317" title="1 of 8 branches missed.">	    if (cl!=null &amp;&amp; (cl != tcl) &amp;&amp; (cl != hcl) &amp;&amp; cl_vninside(cl, adj))</span>
-<span class="nc" id="L2318">		rv = cl;</span>
+<span class="fc bfc" id="L2317" title="All 8 branches covered.">	    if (cl!=null &amp;&amp; (cl != tcl) &amp;&amp; (cl != hcl) &amp;&amp; cl_vninside(cl, adj))</span>
+<span class="fc" id="L2318">		rv = cl;</span>
 	}
     }
 <span class="fc" id="L2321">    return rv;</span>

@@ -540,7 +540,7 @@ try {
 		// GD_rank(g)[-1].v[0] == null and NPEs. Excluding self-loops here keeps both
 		// loops consistent about what counts as &quot;a labeled flat edge needing rank -1&quot;,
 		// matching the self-loop skip in the creation loop.
-<span class="pc bpc" id="L543" title="3 of 8 branches missed.">		if (agtail(e) != aghead(e) &amp;&amp; ND_rank(agtail(e)) == ND_rank(aghead(e)) &amp;&amp; (ED_label(e)!=null) &amp;&amp; ED_adjacent(e) == 0) {</span>
+<span class="pc bpc" id="L543" title="2 of 8 branches missed.">		if (agtail(e) != aghead(e) &amp;&amp; ND_rank(agtail(e)) == ND_rank(aghead(e)) &amp;&amp; (ED_label(e)!=null) &amp;&amp; ED_adjacent(e) == 0) {</span>
 <span class="nc" id="L544">		    abomination(g);</span>
 <span class="nc" id="L545">		    found = true;</span>
 <span class="nc" id="L546">		    break;</span>

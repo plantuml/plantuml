@@ -118,8 +118,8 @@ public class FrontierCalculator {
 <span class="fc" id="L118">		}</span>
 <span class="fc bfc" id="L119" title="All 2 branches covered.">		for (XPoint2D p : points) {</span>
 <span class="fc bfc" id="L120" title="All 2 branches covered.">			if (rankdir == Rankdir.LEFT_TO_RIGHT) {</span>
-<span class="pc bpc" id="L121" title="5 of 6 branches missed.">				if (p.getX() == core.getMinX() &amp;&amp; (p.getY() == core.getMinY() || p.getY() == core.getMaxY()))</span>
-<span class="nc" id="L122">					pushMinX = false;</span>
+<span class="pc bpc" id="L121" title="1 of 6 branches missed.">				if (p.getX() == core.getMinX() &amp;&amp; (p.getY() == core.getMinY() || p.getY() == core.getMaxY()))</span>
+<span class="fc" id="L122">					pushMinX = false;</span>
 
 <span class="pc bpc" id="L124" title="2 of 6 branches missed.">				if (p.getX() == core.getMaxX() &amp;&amp; (p.getY() == core.getMinY() || p.getY() == core.getMaxY()))</span>
 <span class="nc" id="L125">					pushMaxX = false;</span>
@@ -139,11 +139,11 @@ public class FrontierCalculator {
 <span class="fc bfc" id="L139" title="All 2 branches covered.">		if (pushMinX)</span>
 <span class="fc" id="L140">			core = core.addMinX(-DELTA);</span>
 
-<span class="pc bpc" id="L142" title="1 of 2 branches missed.">		if (pushMaxY)</span>
-<span class="nc" id="L143">			core = core.addMaxY(DELTA);</span>
+<span class="fc bfc" id="L142" title="All 2 branches covered.">		if (pushMaxY)</span>
+<span class="fc" id="L143">			core = core.addMaxY(DELTA);</span>
 
-<span class="pc bpc" id="L145" title="1 of 2 branches missed.">		if (pushMinY)</span>
-<span class="nc" id="L146">			core = core.addMinY(-DELTA);</span>
+<span class="fc bfc" id="L145" title="All 2 branches covered.">		if (pushMinY)</span>
+<span class="fc" id="L146">			core = core.addMinY(-DELTA);</span>
 
 <span class="fc" id="L148">	}</span>
 
@@ -153,16 +153,16 @@ public class FrontierCalculator {
 
 	public void ensureMinWidth(double minWidth) {
 <span class="fc" id="L155">		final double delta = core.getMaxX() - core.getMinX() - minWidth;</span>
-<span class="pc bpc" id="L156" title="1 of 2 branches missed.">		if (delta &lt; 0) {</span>
-<span class="nc" id="L157">			double newMinX = core.getMinX() + delta / 2;</span>
-<span class="nc" id="L158">			double newMaxX = core.getMaxX() - delta / 2;</span>
-<span class="nc" id="L159">			final double error = newMinX - initial.getMinX();</span>
-<span class="nc bnc" id="L160" title="All 2 branches missed.">			if (error &lt; 0) {</span>
+<span class="fc bfc" id="L156" title="All 2 branches covered.">		if (delta &lt; 0) {</span>
+<span class="fc" id="L157">			double newMinX = core.getMinX() + delta / 2;</span>
+<span class="fc" id="L158">			double newMaxX = core.getMaxX() - delta / 2;</span>
+<span class="fc" id="L159">			final double error = newMinX - initial.getMinX();</span>
+<span class="pc bpc" id="L160" title="1 of 2 branches missed.">			if (error &lt; 0) {</span>
 <span class="nc" id="L161">				newMinX -= error;</span>
 <span class="nc" id="L162">				newMaxX -= error;</span>
 			}
-<span class="nc" id="L164">			core = core.withMinX(newMinX);</span>
-<span class="nc" id="L165">			core = core.withMaxX(newMaxX);</span>
+<span class="fc" id="L164">			core = core.withMinX(newMinX);</span>
+<span class="fc" id="L165">			core = core.withMaxX(newMaxX);</span>
 		}
 <span class="fc" id="L167">	}</span>
 

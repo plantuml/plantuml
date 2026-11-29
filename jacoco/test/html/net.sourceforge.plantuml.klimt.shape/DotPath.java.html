@@ -462,7 +462,7 @@ import net.sourceforge.plantuml.utils.MyCollections;
 		}
 <span class="fc bfc" id="L463" title="All 2 branches covered.">		if (head != null) {</span>
 <span class="fc" id="L464">			final DotPath result = new DotPath();</span>
-<span class="fc bfc" id="L465" title="All 2 branches covered.">			if (head.contains(getEndPoint())) {</span>
+<span class="pc bpc" id="L465" title="1 of 2 branches missed.">			if (head.contains(getEndPoint())) {</span>
 <span class="pc bpc" id="L466" title="1 of 2 branches missed.">				for (XCubicCurve2D current : me.beziers) {</span>
 <span class="pc bpc" id="L467" title="1 of 2 branches missed.">					if (head.contains(current.getP2()) == false) {</span>
 <span class="nc" id="L468">						result.beziers.add(current);</span>

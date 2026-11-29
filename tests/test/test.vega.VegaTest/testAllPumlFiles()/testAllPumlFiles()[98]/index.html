@@ -24,7 +24,7 @@
 </ul>
 <div class="tab">
 <h2>Gradle Test Run :test</h2>
-<h1>python/puml</h1>
+<h1>python/macro</h1>
 <div class="tab-container">
 <ul class="tabLinks">
 <li>
@@ -43,7 +43,7 @@
 <tr>
 <td>
 <div class="infoBox">
-<div class="counter">50</div>
+<div class="counter">33</div>
 <p>tests</p>
 </div>
 </td>
@@ -61,7 +61,7 @@
 </td>
 <td>
 <div class="infoBox duration">
-<div class="counter">0.112s</div>
+<div class="counter">0.050s</div>
 <p>duration</p>
 </div>
 </td>
@@ -92,17 +92,8 @@
 </thead>
 <tbody>
 <tr>
-<td class="success">error_is_reported_on_its_line.puml</td>
+<td class="success">emits_then_returns.puml</td>
 <td class="path">testAllPumlFiles()[98][10]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">feature_same_as_legacy.puml</td>
-<td class="path">testAllPumlFiles()[98][11]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -110,7 +101,16 @@
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">file_exists_same_as_legacy.puml</td>
+<td class="success">error_inside_a_macro.puml</td>
+<td class="path">testAllPumlFiles()[98][11]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="1">0.001s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">explicit_dollar_name.puml</td>
 <td class="path">testAllPumlFiles()[98][12]</td>
 <td>1</td>
 <td>0</td>
@@ -119,16 +119,16 @@
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">getenv_same_as_legacy.puml</td>
+<td class="success">explicit_legacy_name.puml</td>
 <td class="path">testAllPumlFiles()[98][13]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
+<td data-sort-value="2">0.002s</td>
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">import_of_a_user_module.puml</td>
+<td class="success">function_still_callable.puml</td>
 <td class="path">testAllPumlFiles()[98][14]</td>
 <td>1</td>
 <td>0</td>
@@ -137,16 +137,16 @@
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">import_statement_in_a_block.puml</td>
+<td class="success">inline_value.puml</td>
 <td class="path">testAllPumlFiles()[98][15]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="2">0.002s</td>
+<td data-sort-value="1">0.001s</td>
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">import_statement_in_a_block2.puml</td>
+<td class="success">interpolation_first.puml</td>
 <td class="path">testAllPumlFiles()[98][16]</td>
 <td>1</td>
 <td>0</td>
@@ -155,17 +155,8 @@
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">json_dumps.puml</td>
+<td class="success">invalid_explicit_name.puml</td>
 <td class="path">testAllPumlFiles()[98][17]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="2">0.002s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">json_dumps2.puml</td>
-<td class="path">testAllPumlFiles()[98][18]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -173,7 +164,16 @@
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">json_loads.puml</td>
+<td class="success">keyword_arguments_and_defaults.puml</td>
+<td class="path">testAllPumlFiles()[98][18]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="3">0.003s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">legacy_define_after_macro.puml</td>
 <td class="path">testAllPumlFiles()[98][19]</td>
 <td>1</td>
 <td>0</td>
@@ -182,16 +182,16 @@
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">args_default_is_empty_dict.puml</td>
+<td class="success">arguments_are_strings.puml</td>
 <td class="path">testAllPumlFiles()[98][1]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="2">0.002s</td>
+<td data-sort-value="1">0.001s</td>
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">json_loads2.puml</td>
+<td class="success">macro_calls_macro_as_python.puml</td>
 <td class="path">testAllPumlFiles()[98][20]</td>
 <td>1</td>
 <td>0</td>
@@ -200,17 +200,8 @@
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">json_loads_error_is_a_value_error.puml</td>
+<td class="success">name_followed_directly_by_parenthesis.puml</td>
 <td class="path">testAllPumlFiles()[98][21]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">json_loads_error_is_a_value_error2.puml</td>
-<td class="path">testAllPumlFiles()[98][22]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -218,7 +209,16 @@
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">json_round_trip_and_ascii.puml</td>
+<td class="success">no_arguments.puml</td>
+<td class="path">testAllPumlFiles()[98][22]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="1">0.001s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">no_macro_no_change.puml</td>
 <td class="path">testAllPumlFiles()[98][23]</td>
 <td>1</td>
 <td>0</td>
@@ -227,8 +227,17 @@
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">json_round_trip_and_ascii2.puml</td>
+<td class="success">parentheses_inside_arguments.puml</td>
 <td class="path">testAllPumlFiles()[98][24]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="1">0.001s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">procedure_emits_lines.puml</td>
+<td class="path">testAllPumlFiles()[98][25]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -236,27 +245,16 @@
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">
-<a href="testAllPumlFiles()%5B98%5D%5B25%5D.html">log_returns_none.puml</a>
-</td>
-<td class="path">testAllPumlFiles()[98][25]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">math_is_a_global.puml</td>
+<td class="success">procedure_with_text_lines.puml</td>
 <td class="path">testAllPumlFiles()[98][26]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
+<td data-sort-value="2">0.002s</td>
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">math_is_a_global2.puml</td>
+<td class="success">puml_macro_alias.puml</td>
 <td class="path">testAllPumlFiles()[98][27]</td>
 <td>1</td>
 <td>0</td>
@@ -265,16 +263,16 @@
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">print_is_not_emit.puml</td>
+<td class="success">quoted_and_bare_arguments.puml</td>
 <td class="path">testAllPumlFiles()[98][28]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
+<td data-sort-value="3">0.003s</td>
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">puml_is_a_global.puml</td>
+<td class="success">replaced_inside_quotes.puml</td>
 <td class="path">testAllPumlFiles()[98][29]</td>
 <td>1</td>
 <td>0</td>
@@ -283,35 +281,8 @@
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">args_default_is_empty_dict2.puml</td>
+<td class="success">arguments_are_strings2.puml</td>
 <td class="path">testAllPumlFiles()[98][2]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">random_bad_range.puml</td>
-<td class="path">testAllPumlFiles()[98][30]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">random_range.puml</td>
-<td class="path">testAllPumlFiles()[98][31]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="4">0.004s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">random_same_as_legacy.puml</td>
-<td class="path">testAllPumlFiles()[98][32]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -319,7 +290,34 @@
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">read_json_file.puml</td>
+<td class="success">result_not_rescanned.puml</td>
+<td class="path">testAllPumlFiles()[98][30]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="2">0.002s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">returns_none_and_emits_nothing.puml</td>
+<td class="path">testAllPumlFiles()[98][31]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="1">0.001s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">several_calls_per_line.puml</td>
+<td class="path">testAllPumlFiles()[98][32]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="3">0.003s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">too_many_arguments.puml</td>
 <td class="path">testAllPumlFiles()[98][33]</td>
 <td>1</td>
 <td>0</td>
@@ -328,178 +326,25 @@
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">read_missing_file.puml</td>
-<td class="path">testAllPumlFiles()[98][34]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="7">0.007s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">read_newlines.puml</td>
-<td class="path">testAllPumlFiles()[98][35]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">read_text_file.puml</td>
-<td class="path">testAllPumlFiles()[98][36]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="2">0.002s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">source_same_as_legacy.puml</td>
-<td class="path">testAllPumlFiles()[98][37]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">special_chars_bad_argument.puml</td>
-<td class="path">testAllPumlFiles()[98][38]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">special_chars_same_as_legacy.puml</td>
-<td class="path">testAllPumlFiles()[98][39]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">edition_is_jar_js_or_c.puml</td>
+<td class="success">arguments_are_strings3.puml</td>
 <td class="path">testAllPumlFiles()[98][3]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="2">0.002s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">theme_read_when_called.puml</td>
-<td class="path">testAllPumlFiles()[98][40]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
 <td data-sort-value="1">0.001s</td>
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">theme_same_as_legacy.puml</td>
-<td class="path">testAllPumlFiles()[98][41]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="17">0.017s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">theme_without_theme.puml</td>
-<td class="path">testAllPumlFiles()[98][42]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">version_and_edition.puml</td>
-<td class="path">testAllPumlFiles()[98][43]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="2">0.002s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">version_and_edition2.puml</td>
-<td class="path">testAllPumlFiles()[98][44]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">version_is_the_legacy_version.puml</td>
-<td class="path">testAllPumlFiles()[98][45]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="2">0.002s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">warning_bad_arguments.puml</td>
-<td class="path">testAllPumlFiles()[98][46]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="2">0.002s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">warning_banner.puml</td>
-<td class="path">testAllPumlFiles()[98][47]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="17">0.017s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">warning_same_twice.puml</td>
-<td class="path">testAllPumlFiles()[98][48]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="3">0.003s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">xargs_after_startuml.puml</td>
-<td class="path">testAllPumlFiles()[98][49]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="4">0.004s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">edition_is_jar_js_or_c2.puml</td>
+<td class="success">called_from_a_legacy_procedure.puml</td>
 <td class="path">testAllPumlFiles()[98][4]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
+<td data-sort-value="2">0.002s</td>
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">xargs_same_as_legacy.puml</td>
-<td class="path">testAllPumlFiles()[98][50]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">emit_alias.puml</td>
+<td class="success">called_inside_a_python_block.puml</td>
 <td class="path">testAllPumlFiles()[98][5]</td>
 <td>1</td>
 <td>0</td>
@@ -508,34 +353,34 @@
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">emit_several_lines.puml</td>
+<td class="success">conflict_with_legacy_define.puml</td>
 <td class="path">testAllPumlFiles()[98][6]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="3">0.003s</td>
+<td data-sort-value="1">0.001s</td>
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">emit_wrong_type.puml</td>
+<td class="success">declared_before_use.puml</td>
 <td class="path">testAllPumlFiles()[98][7]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
+<td data-sort-value="2">0.002s</td>
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">error_can_be_caught.puml</td>
+<td class="success">declared_on_a_bang_line.puml</td>
 <td class="path">testAllPumlFiles()[98][8]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="3">0.003s</td>
+<td data-sort-value="2">0.002s</td>
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">error_can_be_caught2.puml</td>
+<td class="success">duplicate_declaration.puml</td>
 <td class="path">testAllPumlFiles()[98][9]</td>
 <td>1</td>
 <td>0</td>
@@ -557,7 +402,7 @@
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 9.9.2</a> at Nov 29, 2026, 9:59:21 PM</p>
+<a href="https://www.gradle.org">Gradle 9.9.2</a> at Nov 29, 2026, 10:13:40 PM</p>
 </div>
 </div>
 </body>

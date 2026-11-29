@@ -294,8 +294,8 @@ try {
 <span class="fc" id="L294">    elen2[0] =elen * elen;</span>
 <span class="fc" id="L295">    spl.eflag = eflag;</span>
 <span class="fc" id="L296">    spl.ep.___(ps.get__(endp + 3));</span>
-<span class="pc bpc" id="L297" title="1 of 4 branches missed.">    if (endp &gt; startp &amp;&amp; DIST2(ps.get__(endp), ps.get__(endp + 3)) &lt; elen2[0]) {</span>
-<span class="nc" id="L298">	endp -= 3;</span>
+<span class="fc bfc" id="L297" title="All 4 branches covered.">    if (endp &gt; startp &amp;&amp; DIST2(ps.get__(endp), ps.get__(endp + 3)) &lt; elen2[0]) {</span>
+<span class="fc" id="L298">	endp -= 3;</span>
     }
 <span class="fc" id="L300">    sp.get__(3).___(ps.get__(endp));</span>
 <span class="fc" id="L301">    sp.get__(2).___(ps.get__(endp+1));</span>
@@ -335,8 +335,8 @@ try {
 <span class="fc" id="L335">    slen2[0] = slen * slen;</span>
 <span class="fc" id="L336">    spl.sflag = sflag;</span>
 <span class="fc" id="L337">    spl.sp.___(ps.get__(startp));</span>
-<span class="fc bfc" id="L338" title="All 4 branches covered.">    if (endp &gt; startp &amp;&amp; DIST2(ps.get__(startp), ps.get__(startp + 3)) &lt; slen2[0]) {</span>
-<span class="fc" id="L339">    	startp += 3;</span>
+<span class="pc bpc" id="L338" title="1 of 4 branches missed.">    if (endp &gt; startp &amp;&amp; DIST2(ps.get__(startp), ps.get__(startp + 3)) &lt; slen2[0]) {</span>
+<span class="nc" id="L339">    	startp += 3;</span>
     }
 <span class="fc" id="L341">    sp.get__(0).___(ps.get__(startp+3));</span>
 <span class="fc" id="L342">    sp.get__(1).___(ps.get__(startp+2));</span>

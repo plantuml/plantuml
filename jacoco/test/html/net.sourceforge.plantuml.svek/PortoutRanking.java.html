@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PortoutRanking.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.svek</a> &gt; <span class="el_source">PortoutRanking.java</span></div><h1>PortoutRanking.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ *
+ */
+package net.sourceforge.plantuml.svek;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.sourceforge.plantuml.abel.EntityPosition;
+import net.sourceforge.plantuml.klimt.font.StringBounder;
+
+/**
+ * Ranking of the portouts of a cluster, shared by {@link ClusterDotString} and
+ * {@link ClusterDotStringKermor} (issues #2457, #1602, #2032).
+ * &lt;p&gt;
+ * {rank=sink} is a version-dependent post-pass in graphviz: it can silently
+ * violate outgoing minlen edges (the last portout-&amp;gt;za link), and older
+ * graphviz versions resolve that conflict differently, leaving portouts at an
+ * arbitrary height inside their container. For a cluster that really holds
+ * portouts over content, emit plain {rank=same} (the documented pattern: the
+ * chain only orders the ports left to right) plus invisible minlen edges from
+ * every content leaf of the subtree: those have the same, unambiguous meaning
+ * on every graphviz version. The za link is not emitted: it was violated under
+ * rank=sink anyway, and honouring it would drag the title node below the
+ * ports.
+ * &lt;p&gt;
+ * Content covers the plain leaves of the cluster and every leaf below it: a
+ * nested cluster of ports only still occupies the container and must push the
+ * outer portouts to its border. Clusters without content, or without any
+ * portout, are left to the caller, which keeps its historical {rank=sink}
+ * emission untouched (zero diff on simple port-only diagrams such as SVG0005).
+ */
+final class PortoutRanking {
+
+	private PortoutRanking() {
+	}
+
+	/**
+	 * Emits the portout ranking of {@code cluster} when it applies.
+	 *
+	 * @return {@code false} when nothing was written: the caller then emits its
+	 *         usual {rank=sink} group for {@code outputs}
+	 */
+	static boolean print(Cluster cluster, List&lt;SvekNode&gt; outputs, StringBuilder sb, StringBounder stringBounder) {
+<span class="nc bnc" id="L77" title="All 2 branches missed.">		if (containsPortout(outputs) == false)</span>
+<span class="nc" id="L78">			return false;</span>
+
+<span class="nc" id="L80">		final List&lt;SvekNode&gt; content = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L81">		collectContentNodes(cluster, content, true);</span>
+<span class="nc bnc" id="L82" title="All 2 branches missed.">		if (content.isEmpty())</span>
+<span class="nc" id="L83">			return false;</span>
+
+<span class="nc" id="L85">		sb.append(&quot;{rank=same;&quot;);</span>
+<span class="nc bnc" id="L86" title="All 2 branches missed.">		for (SvekNode sh : outputs)</span>
+<span class="nc" id="L87">			sb.append(sh.getUid() + &quot;;&quot;);</span>
+
+<span class="nc" id="L89">		sb.append(&quot;}&quot;);</span>
+<span class="nc" id="L90">		SvekUtils.println(sb);</span>
+<span class="nc bnc" id="L91" title="All 2 branches missed.">		for (SvekNode sh : outputs)</span>
+<span class="nc" id="L92">			sh.appendShape(sb, stringBounder);</span>
+
+<span class="nc" id="L94">		SvekUtils.println(sb);</span>
+<span class="nc" id="L95">		boolean arrow = false;</span>
+<span class="nc bnc" id="L96" title="All 2 branches missed.">		for (SvekNode sh : outputs) {</span>
+<span class="nc bnc" id="L97" title="All 2 branches missed.">			if (arrow)</span>
+<span class="nc" id="L98">				sb.append(&quot;-&gt;&quot;);</span>
+
+<span class="nc" id="L100">			arrow = true;</span>
+<span class="nc" id="L101">			sb.append(sh.getUid());</span>
+<span class="nc" id="L102">		}</span>
+<span class="nc" id="L103">		sb.append(&quot; [arrowhead=none];&quot;);</span>
+<span class="nc" id="L104">		SvekUtils.println(sb);</span>
+<span class="nc bnc" id="L105" title="All 2 branches missed.">		for (SvekNode inside : content)</span>
+<span class="nc bnc" id="L106" title="All 2 branches missed.">			for (SvekNode port : outputs)</span>
+<span class="nc bnc" id="L107" title="All 2 branches missed.">				if (port.getEntityPosition() == EntityPosition.PORTOUT) {</span>
+<span class="nc" id="L108">					sb.append(inside.getUid() + &quot;-&gt;&quot; + port.getUid() + &quot; [style=invis];&quot;);</span>
+<span class="nc" id="L109">					SvekUtils.println(sb);</span>
+				}
+
+<span class="nc" id="L112">		return true;</span>
+	}
+
+	private static boolean containsPortout(List&lt;SvekNode&gt; entries) {
+<span class="nc bnc" id="L116" title="All 2 branches missed.">		for (SvekNode sh : entries)</span>
+<span class="nc bnc" id="L117" title="All 2 branches missed.">			if (sh.getEntityPosition() == EntityPosition.PORTOUT)</span>
+<span class="nc" id="L118">				return true;</span>
+
+<span class="nc" id="L120">		return false;</span>
+	}
+
+	// The own-level ports are the objects being placed, not content, so only the
+	// plain leaves of this cluster count here; below it every leaf counts,
+	// whatever its position: a port-only child cluster still occupies layout
+	// space.
+	private static void collectContentNodes(Cluster cl, List&lt;SvekNode&gt; result, boolean ownLevel) {
+<span class="nc bnc" id="L128" title="All 2 branches missed.">		for (SvekNode sh : cl.getNodes())</span>
+<span class="nc bnc" id="L129" title="All 4 branches missed.">			if (ownLevel == false || sh.getEntityPosition() == EntityPosition.NORMAL)</span>
+<span class="nc" id="L130">				result.add(sh);</span>
+
+<span class="nc bnc" id="L132" title="All 2 branches missed.">		for (Cluster child : cl.getChildren())</span>
+<span class="nc" id="L133">			collectContentNodes(child, result, false);</span>
+<span class="nc" id="L134">	}</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

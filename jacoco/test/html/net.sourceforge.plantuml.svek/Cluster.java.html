@@ -449,8 +449,8 @@ public class Cluster implements Moveable {
 <span class="fc" id="L449">				points.add(sh.getRectangleArea().getPointCenter());</span>
 
 <span class="fc bfc" id="L451" title="All 2 branches covered.">		for (Cluster in : children)</span>
-<span class="pc bpc" id="L452" title="1 of 2 branches missed.">			if (in.getRectangleArea() == null)</span>
-<span class="nc" id="L453">				System.err.println(&quot;Frontier null for &quot; + in);</span>
+<span class="fc bfc" id="L452" title="All 2 branches covered.">			if (in.getRectangleArea() == null)</span>
+<span class="fc" id="L453">				System.err.println(&quot;Frontier null for &quot; + in);</span>
 			else
 <span class="fc" id="L455">				insides.add(in.getRectangleArea());</span>
 
