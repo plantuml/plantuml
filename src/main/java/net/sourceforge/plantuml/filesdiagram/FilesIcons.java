@@ -98,7 +98,11 @@ final class FilesIcons {
 		builtinExt("card_file_box", "sql", "db", "sqlite");
 		builtinExt("scroll", "log");
 		builtinExt("lock", "lock");
-		builtinExt("key", "pem", "crt", "cer", "key", "p12", "jks");
+		builtinExt("key", "pem", "crt", "cer", "key", "csr", "crl", "p7b", "p7c", "p8", "p10", "privkey", "jwk");
+		builtinExt("unlock", "pubkey");
+		builtinExt("closed_lock_with_key", "p12", "jks", "ks", "jceks", "bks", "uber", "bcfks", "pfx", "pgp",
+				 "gpg", "asc", "p7m", "jwe", "jwks", "jwt");
+		builtinExt("lock_with_ink_pen", "p7r", "p7s", "sig", "jws");
 		builtinExt("musical_note", "mp3", "wav", "ogg", "flac", "m4a");
 		builtinExt("clapper", "mp4", "avi", "mov", "mkv", "webm");
 
@@ -107,6 +111,7 @@ final class FilesIcons {
 		builtinName("scroll", "license", "licence", "copying");
 		builtinName("memo", "readme");
 		builtinName("see_no_evil", ".gitignore", ".dockerignore");
+		builtinName("monkey_face", ".gitattributes");
 	}
 
 	private static void builtinExt(String emoji, String... extensions) {
