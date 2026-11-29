@@ -102,8 +102,8 @@ import net.sourceforge.plantuml.timingdiagram.TimingRuler;
 <span class="pc bpc" id="L102" title="1 of 2 branches missed.">		for (int i = 0; i &lt; changes.size(); i++) {</span>
 <span class="fc" id="L103">			final int comparison = changes.get(i).getWhen().compareTo(tick);</span>
 <span class="fc bfc" id="L104" title="All 2 branches covered.">			if (comparison == 0) {</span>
-<span class="pc bpc" id="L105" title="3 of 4 branches missed.">				if (i == 0 &amp;&amp; initialState == null)</span>
-<span class="nc" id="L106">					return Arrays.asList(changes.get(i).getState());</span>
+<span class="pc bpc" id="L105" title="1 of 4 branches missed.">				if (i == 0 &amp;&amp; initialState == null)</span>
+<span class="fc" id="L106">					return Arrays.asList(changes.get(i).getState());</span>
 
 <span class="pc bpc" id="L108" title="3 of 4 branches missed.">				if (i == 0 &amp;&amp; initialState != null)</span>
 <span class="nc" id="L109">					return Arrays.asList(initialState, changes.get(i).getState());</span>
@@ -288,11 +288,11 @@ import net.sourceforge.plantuml.timingdiagram.TimingRuler;
 
 	@Override
 	protected double getConstraintDeltaY(TimeConstraint constraint) {
-<span class="nc" id="L291">		double y = yOfState(constraint.getTick1());</span>
-<span class="nc bnc" id="L292" title="All 2 branches missed.">		for (ChangeState change : changes)</span>
-<span class="nc bnc" id="L293" title="All 2 branches missed.">			if (constraint.containsStrict(change.getWhen()))</span>
+<span class="fc" id="L291">		double y = yOfState(constraint.getTick1());</span>
+<span class="fc bfc" id="L292" title="All 2 branches covered.">		for (ChangeState change : changes)</span>
+<span class="pc bpc" id="L293" title="1 of 2 branches missed.">			if (constraint.containsStrict(change.getWhen()))</span>
 <span class="nc" id="L294">				y = Math.min(y, yOfState(change.getWhen()));</span>
-<span class="nc" id="L295">		return y;</span>
+<span class="fc" id="L295">		return y;</span>
 	}
 
 	private XPoint2D getInitialPoint() {
@@ -321,11 +321,11 @@ import net.sourceforge.plantuml.timingdiagram.TimingRuler;
 	}
 
 	private double yOfState(TimeTick when) {
-<span class="nc" id="L324">		return yOfState(last(getStatesAt(when)));</span>
+<span class="fc" id="L324">		return yOfState(last(getStatesAt(when)));</span>
 	}
 
 	private static String last(List&lt;String&gt; list) {
-<span class="nc" id="L328">		return list.get(list.size() - 1);</span>
+<span class="fc" id="L328">		return list.get(list.size() - 1);</span>
 	}
 
 	private double stepHeight() {

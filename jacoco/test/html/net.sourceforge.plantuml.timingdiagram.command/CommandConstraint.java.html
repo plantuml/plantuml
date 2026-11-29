@@ -117,14 +117,14 @@ public class CommandConstraint extends SingleLineCommand2&lt;TimingDiagram&gt; {
 			ParserPass currentPass) throws NoSuchColorException {
 <span class="fc" id="L118">		final String part1 = arg.get(&quot;PART1&quot;, 0);</span>
 		final Player player1;
-<span class="pc bpc" id="L120" title="1 of 2 branches missed.">		if (part1 == null) {</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">		if (part1 == null) {</span>
 <span class="fc" id="L121">			player1 = diagram.getLastPlayer();</span>
 <span class="pc bpc" id="L122" title="1 of 2 branches missed.">			if (player1 == null)</span>
 <span class="nc" id="L123">				return CommandExecutionResult.error(&quot;You have to provide a participant&quot;);</span>
 
 		} else {
-<span class="nc" id="L126">			player1 = diagram.getPlayer(part1);</span>
-<span class="nc bnc" id="L127" title="All 2 branches missed.">			if (player1 == null)</span>
+<span class="fc" id="L126">			player1 = diagram.getPlayer(part1);</span>
+<span class="pc bpc" id="L127" title="1 of 2 branches missed.">			if (player1 == null)</span>
 <span class="nc" id="L128">				return CommandExecutionResult.error(&quot;No such participant &quot; + part1);</span>
 
 		}
