@@ -663,10 +663,12 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 	// Smetana has no {rank=source/sink} groups (unlike the dot pipeline), so a
 	// portout without an incoming link floats to the top rank instead of sitting
 	// on the bottom edge of its container (issue #2457). These invisible minlen
-	// edges force every portout strictly below the normal content of its own
-	// cluster. They are not registered in edges/smetanaPathes, so they only take
-	// part in ranking and are never drawn. Clusters holding only ports (no
-	// normal content) get no extra edge and keep their previous layout.
+	// edges force every portout strictly below the content of its own cluster:
+	// its plain leaves plus every leaf of nested clusters — a port-only child
+	// cluster still occupies the container (issues #1602, #2032). They are not
+	// registered in edges/smetanaPathes, so they only take part in ranking and
+	// are never drawn. Clusters holding only ports get no extra edge and keep
+	// their previous layout.
 	private void addPortRankingEdges(Globals zz, ST_Agraph_s graph) {
 		for (Map.Entry<Entity, ST_Agraph_s> ent : clusters.entrySet()) {
 			final List<Entity> ports = new ArrayList<>();
@@ -681,7 +683,7 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 			if (ports.isEmpty())
 				continue;
 
-			addNormalLeafs(ent.getKey(), content);
+			addDescendantLeafs(ent.getKey(), content);
 			if (content.isEmpty())
 				continue;
 			for (Entity port : ports) {
@@ -701,16 +703,17 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 		}
 	}
 
-	private void addNormalLeafs(Entity group, List<Entity> content) {
+	// Every leaf below the group counts as content, whatever its position: the
+	// own-level ports are the objects being placed (selected above), but a
+	// port-only child cluster still occupies layout space in the container.
+	private void addDescendantLeafs(Entity group, List<Entity> content) {
 		for (Entity child : getChildrenGroups(group)) {
 			if (child.isRemoved())
 				continue;
 
-			for (Entity leaf : child.leafs())
-				if (leaf.getEntityPosition() == EntityPosition.NORMAL)
-					content.add(leaf);
+			content.addAll(child.leafs());
 
-			addNormalLeafs(child, content);
+			addDescendantLeafs(child, content);
 		}
 	}
 

@@ -133,9 +133,9 @@ public class ClusterDotString {
 		if (entityPositionsExceptNormal.size() > 0) {
 			printRanks(Cluster.RANK_SOURCE, withPosition(EntityPosition.getInputs()), sb, stringBounder);
 			final List<SvekNode> outputs = withPosition(EntityPosition.getOutputs());
-			final List<SvekNode> normalContent = normalNodesOfSubtree();
-			if (normalContent.isEmpty() == false && containsPortout(outputs))
-				printRanksPortOut(outputs, normalContent, sb, stringBounder);
+			final List<SvekNode> content = contentNodesOfSubtree();
+			if (content.isEmpty() == false && containsPortout(outputs))
+				printRanksPortOut(outputs, content, sb, stringBounder);
 			else
 				printRanks(Cluster.RANK_SINK, outputs, sb, stringBounder);
 			if (hasPort())
@@ -258,15 +258,17 @@ public class ClusterDotString {
 	// violate outgoing minlen edges (the last portout->za link), and older
 	// graphviz versions resolve that conflict differently, leaving portouts at
 	// an arbitrary height inside their container (issue #2457). For a cluster
-	// that really holds portouts over normal content, emit plain {rank=same}
-	// (the documented pattern: the chain only orders the ports left to right)
-	// plus invisible minlen edges from every normal node of the subtree: those
-	// have the same, unambiguous meaning on every graphviz version. The za link
-	// is dropped here: it was violated under rank=sink anyway, and honouring it
-	// would drag the title node below the ports. Clusters without normal
-	// content keep the historical emission untouched (zero diff on simple
-	// port-only diagrams such as SVG0005).
-	private void printRanksPortOut(List<? extends SvekNode> entries, List<SvekNode> normalContent, StringBuilder sb,
+	// that really holds portouts over content, emit plain {rank=same} (the
+	// documented pattern: the chain only orders the ports left to right) plus
+	// invisible minlen edges from every content leaf of the subtree: those have
+	// the same, unambiguous meaning on every graphviz version. The za link is
+	// dropped here: it was violated under rank=sink anyway, and honouring it
+	// would drag the title node below the ports. Clusters without content keep
+	// the historical emission untouched (zero diff on simple port-only diagrams
+	// such as SVG0005). Content covers every leaf below this cluster — a nested
+	// cluster of ports only (issues #1602, #2032) still occupies the container
+	// and must push the outer portouts to its border.
+	private void printRanksPortOut(List<? extends SvekNode> entries, List<SvekNode> content, StringBuilder sb,
 			StringBounder stringBounder) {
 		if (entries.size() == 0)
 			return;
@@ -296,10 +298,10 @@ public class ClusterDotString {
 
 		sb.append(';');
 		SvekUtils.println(sb);
-		for (SvekNode content : normalContent)
+		for (SvekNode inside : content)
 			for (SvekNode port : entries)
 				if (port.getEntityPosition() == EntityPosition.PORTOUT) {
-					sb.append(content.getUid() + "->" + port.getUid() + " [style=invis];");
+					sb.append(inside.getUid() + "->" + port.getUid() + " [style=invis];");
 					SvekUtils.println(sb);
 				}
 
@@ -313,19 +315,22 @@ public class ClusterDotString {
 		return false;
 	}
 
-	private List<SvekNode> normalNodesOfSubtree() {
+	private List<SvekNode> contentNodesOfSubtree() {
 		final List<SvekNode> result = new ArrayList<>();
-		collectNormalNodes(cluster, result);
+		collectContentNodes(cluster, result, true);
 		return result;
 	}
 
-	private void collectNormalNodes(Cluster cl, List<SvekNode> result) {
+	// The own-level ports are the objects being placed, not content, so only the
+	// plain leaves of this cluster count here; below it every leaf counts, whatever
+	// its position — a port-only child cluster still occupies layout space.
+	private void collectContentNodes(Cluster cl, List<SvekNode> result, boolean ownLevel) {
 		for (SvekNode sh : cl.getNodes())
-			if (sh.getEntityPosition() == EntityPosition.NORMAL)
+			if (ownLevel == false || sh.getEntityPosition() == EntityPosition.NORMAL)
 				result.add(sh);
 
 		for (Cluster child : cl.getChildren())
-			collectNormalNodes(child, result);
+			collectContentNodes(child, result, false);
 	}
 
 	private void printRanks(String rank, List<? extends SvekNode> entries, StringBuilder sb,
