@@ -178,12 +178,8 @@ public class SvekNode implements XNode {
 	}
 
 	private void appendLabelHtmlSpecialForPort(StringBuilder sb, StringBounder stringBounder) {
-		final int width1 = (int) getWidth();
 		final int width2 = (int) getMaxWidthFromLabelForEntryExit(stringBounder);
-		if (width2 > 40)
-			appendLabelHtmlSpecialForPortHtml(sb, stringBounder, width2 - 40);
-		else
-			appendLabelHtmlSpecialForPortBasic(sb, stringBounder);
+		appendLabelHtmlSpecialForPortHtml(sb, stringBounder, width2 - 40);
 	}
 
 	private void appendLabelHtmlSpecialForPortHtml(StringBuilder sb, StringBounder stringBounder, int fullWidth) {
@@ -202,21 +198,6 @@ public class SvekNode implements XNode {
 		sb.append("<TR><TD WIDTH=\"" + fullWidth + "\" HEIGHT=\"1\" COLSPAN=\"3\"></TD></TR>");
 		sb.append("</TABLE>");
 		sb.append(">];");
-	}
-
-	private void appendLabelHtmlSpecialForPortBasic(StringBuilder sb, StringBounder stringBounder) {
-		sb.append(uid);
-		sb.append(" [");
-		sb.append("shape=rect");
-		sb.append(",");
-		sb.append("label=\"\"");
-		sb.append(",");
-		sb.append("width=" + SvekUtils.pixelToInches(getWidth()));
-		sb.append(",");
-		sb.append("height=" + SvekUtils.pixelToInches(getHeight()));
-		sb.append(",");
-		sb.append("color=\"" + XColor.toHexRGBColor(color) + "\"");
-		sb.append("];");
 	}
 
 	private Margins shield() {
