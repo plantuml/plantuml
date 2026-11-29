@@ -36,6 +36,7 @@
  */
 package net.sourceforge.plantuml.svek;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.EnumSet;
 import java.util.List;
@@ -151,7 +152,12 @@ public class ClusterDotStringKermor {
 		cluster.printCluster3_forKermor(sb, lines, stringBounder, dotMode, graphvizVersion, type);
 
 		SvekUtils.println(sb);
-		printRanks(Cluster.RANK_SINK, cluster.getNodes(EntityPosition.getOutputs()), sb, stringBounder);
+		final List<SvekNode> outputs = cluster.getNodes(EntityPosition.getOutputs());
+		final List<SvekNode> content = contentNodesOfSubtree();
+		if (content.isEmpty() == false && containsPortout(outputs))
+			printRanksPortOut(outputs, content, sb, stringBounder);
+		else
+			printRanks(Cluster.RANK_SINK, outputs, sb, stringBounder);
 		SvekUtils.println(sb);
 
 		sb.append("}");
@@ -242,6 +248,78 @@ public class ClusterDotStringKermor {
 
 			SvekUtils.println(sb);
 		}
+	}
+
+	// Same idea as ClusterDotString.printRanksPortOut: {rank=sink} is
+	// version-dependent, so a cluster that holds portouts over real content is
+	// emitted as {rank=same} (chain only orders the ports) plus invisible minlen
+	// edges from every content leaf of the subtree. The kermor printer has no
+	// chain/za links of its own; clusters without content keep the historical
+	// {rank=sink} line untouched (issue #2457 family, incl. #2032 under
+	// !pragma kermor).
+	private void printRanksPortOut(List<? extends SvekNode> entries, List<SvekNode> content, StringBuilder sb,
+			StringBounder stringBounder) {
+		if (entries.size() == 0)
+			return;
+
+		sb.append("{rank=same;");
+		for (SvekNode sh1 : entries)
+			sb.append(sh1.getUid() + ";");
+
+		sb.append("}");
+		SvekUtils.println(sb);
+		for (SvekNode sh2 : entries)
+			sh2.appendShape(sb, stringBounder);
+
+		SvekUtils.println(sb);
+		boolean arrow = false;
+		String node = null;
+		for (SvekNode sh : entries) {
+			if (arrow)
+				sb.append("->");
+
+			arrow = true;
+			node = sh.getUid();
+			sb.append(node);
+		}
+		if (arrow)
+			sb.append(" [arrowhead=none]");
+
+		sb.append(';');
+		SvekUtils.println(sb);
+		for (SvekNode inside : content)
+			for (SvekNode port : entries)
+				if (port.getEntityPosition() == EntityPosition.PORTOUT) {
+					sb.append(inside.getUid() + "->" + port.getUid() + " [style=invis];");
+					SvekUtils.println(sb);
+				}
+
+	}
+
+	private static boolean containsPortout(List<SvekNode> entries) {
+		for (SvekNode sh : entries)
+			if (sh.getEntityPosition() == EntityPosition.PORTOUT)
+				return true;
+
+		return false;
+	}
+
+	private List<SvekNode> contentNodesOfSubtree() {
+		final List<SvekNode> result = new ArrayList<>();
+		collectContentNodes(cluster, result, true);
+		return result;
+	}
+
+	// The own-level ports are the objects being placed, not content, so only the
+	// plain leaves of this cluster count here; below it every leaf counts, whatever
+	// its position — a port-only child cluster still occupies layout space.
+	private void collectContentNodes(Cluster cl, List<SvekNode> result, boolean ownLevel) {
+		for (SvekNode sh : cl.getNodes())
+			if (ownLevel == false || sh.getEntityPosition() == EntityPosition.NORMAL)
+				result.add(sh);
+
+		for (Cluster child : cl.getChildren())
+			collectContentNodes(child, result, false);
 	}
 
 //	private List<SvekNode> withPosition(Set<EntityPosition> positions) {
