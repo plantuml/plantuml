@@ -127,6 +127,10 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 
 	private final Rankdir rankdir;
 
+	// Issue #1068: exportEntity needs the label width of a port, which only a
+	// StringBounder can measure. Set once per layout in getTextBlockInternal.
+	private StringBounder stringBounderForPorts;
+
 	private final Entity root;
 
 	public CucaDiagramFileMakerSmetana(CucaDiagram diagram) {
@@ -488,7 +492,21 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 		// between the circle and its outgoing edges.
 		if (leaf.getLeafType() == LeafType.POINT_FOR_ASSOCIATION || leaf.getLeafType() == LeafType.JUNCTION)
 			agsafeset(zz, agnode, new CString("label"), new CString(""), new CString(""));
-		final XDimension2D dim = getDim(node);
+		XDimension2D dim = getDim(node);
+		// Issue #1068: the port label is drawn next to the marker, but Smetana only
+		// reserves the marker itself, so adjacent ports of one container end up 34px
+		// apart while their labels are 53px wide and overlap each other (six
+		// overlapping pairs on the issue repro). The dot pipeline reserves the label
+		// with a label table in SvekNode; mirror that here by widening the node up to
+		// the label width, which pushes the neighbours far enough apart.
+		// getDim works in inches (it divides the pixel size by 72), the measured label
+		// comes back in pixels — convert before comparing, or the node becomes tens of
+		// thousands of inches wide.
+		if (leaf.getEntityPosition().isPort() && stringBounderForPorts != null)
+			dim = new XDimension2D(
+					Math.max(dim.getWidth(), node.getMaxWidthFromLabelForEntryExit(stringBounderForPorts) / 72),
+					dim.getHeight());
+
 		final String width = "" + dim.getWidth();
 		final String height = "" + dim.getHeight();
 		agsafeset(zz, agnode, new CString("width"), new CString(width), new CString(""));
@@ -604,6 +622,7 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 	}
 
 	private TextBlock getTextBlockInternal(StringBounder stringBounder, Globals zz) {
+		this.stringBounderForPorts = stringBounder;
 
 		final ST_Agraph_s g = agopen(zz, new CString("g"), zz.Agdirected, null);
 

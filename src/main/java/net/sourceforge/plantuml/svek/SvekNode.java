@@ -165,7 +165,7 @@ public class SvekNode implements XNode {
 		SvekUtils.println(sb);
 	}
 
-	private double getMaxWidthFromLabelForEntryExit(StringBounder stringBounder) {
+	public double getMaxWidthFromLabelForEntryExit(StringBounder stringBounder) {
 		if (image instanceof EntityImagePort) {
 			final EntityImagePort im = (EntityImagePort) image;
 			return im.getMaxWidthFromLabelForEntryExit(stringBounder);
