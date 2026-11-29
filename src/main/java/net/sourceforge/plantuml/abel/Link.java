@@ -61,6 +61,7 @@ import net.sourceforge.plantuml.style.StyleBuilder;
 import net.sourceforge.plantuml.svek.Bibliotekon;
 import net.sourceforge.plantuml.url.Url;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.Direction;
 
 public class Link extends WithLinkType implements Hideable, Removeable {
 
@@ -85,6 +86,11 @@ public class Link extends WithLinkType implements Hideable, Removeable {
 
 	private boolean constraint = true;
 	private boolean inverted = false;
+
+	// Issue #1825: -left-> / -right-> were only used to invert the arrow, and the
+	// placement they ask for was left to graphviz, which picks it differently once
+	// a container is added. Keep the parsed hint so the layout can honor it.
+	private Direction directionHint;
 	private LinkArrow linkArrow = LinkArrow.NONE_OR_SEVERAL;
 
 	private boolean opale;
@@ -140,6 +146,14 @@ public class Link extends WithLinkType implements Hideable, Removeable {
 			if (cl1.getEntityPosition().isNormal() == false ^ cl2.getEntityPosition().isNormal() == false)
 				setConstraint(false);
 
+	}
+
+	public Direction getDirectionHint() {
+		return directionHint;
+	}
+
+	public void setDirectionHint(Direction directionHint) {
+		this.directionHint = directionHint;
 	}
 
 	public Link getInv() {

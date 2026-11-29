@@ -353,6 +353,7 @@ public class CommandLinkElement extends SingleLineCommand2<DescriptionDiagram> {
 						.withDistanceAngle(diagram.getLabeldistance(), diagram.getLabelangle()));
 		if (dir == Direction.LEFT || dir == Direction.UP)
 			link = link.getInv();
+		link.setDirectionHint(dir);
 
 		link.setLinkArrow(labels.getLinkArrow());
 		link.setColors(color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet()));

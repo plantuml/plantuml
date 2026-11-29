@@ -67,6 +67,8 @@ import net.sourceforge.plantuml.klimt.color.ColorType;
 import net.sourceforge.plantuml.klimt.color.Colors;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
+import net.sourceforge.plantuml.klimt.geom.Rankdir;
+import net.sourceforge.plantuml.utils.Direction;
 import net.sourceforge.plantuml.klimt.color.HColors;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
@@ -584,6 +586,11 @@ public class Cluster implements Moveable {
 			if (child.group.getTogether() == null)
 				child.printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);
 
+		// After the children: graphviz drops the nested clusters when the rank group
+		// names a node it has not seen yet (measured: three of six clusters vanished
+		// and the renderer then failed on their color).
+		appendRankSameForHorizontalHint(sb, lines);
+
 		return added;
 	}
 
@@ -614,6 +621,76 @@ public class Cluster implements Moveable {
 	private void printInternal(StringBuilder sb, Collection<SvekEdge> lines, StringBounder stringBounder,
 			DotMode dotMode, GraphvizVersion graphvizVersion, DiagramType type) {
 		new ClusterDotString(this, skinParam).printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);
+	}
+
+	// Issue #1825: `-left->` and `-right->` used to do nothing but invert the
+	// arrow, so where the two ends landed was left to graphviz — and adding a
+	// container around them flips that answer (the actor ends up on the right of
+	// the usecase instead of on its left). Both ends have to share a rank for the
+	// flat edge to order them left to right, which is what SvekEdge.rankSame()
+	// writes.
+	//
+	// Three constraints come from graphviz itself, all measured on minimal graphs:
+	// - never at the root: a rank group outside every cluster makes graphviz drop
+	//   all of them (0 clusters in the SVG);
+	// - only from the lowest cluster holding both ends, so the statement is not
+	//   repeated at every level;
+	// - after the children are printed, otherwise the cluster the group refers to
+	//   has not been declared yet and graphviz drops it.
+	// Left-to-right mode is left alone: there "right" runs along the rank axis and
+	// the edge direction already answers it.
+	private void appendRankSameForHorizontalHint(StringBuilder sb, Collection<SvekEdge> lines) {
+		if (parentCluster == null)
+			return;
+
+		if (skinParam.getRankdir() == Rankdir.LEFT_TO_RIGHT)
+			return;
+
+		final Set<String> rankSame = new LinkedHashSet<>();
+		for (SvekEdge l : lines) {
+			if (l.hasEntryPoint())
+				continue;
+
+			final Direction hint = l.getDirectionHint();
+			if (hint != Direction.LEFT && hint != Direction.RIGHT)
+				continue;
+
+			final String start = l.getStartUidPrefix();
+			final String end = l.getEndUidPrefix();
+			if (isInClusterOrChild(start) == false || isInClusterOrChild(end) == false)
+				continue;
+
+			// a deeper child already covers both ends and emits it there
+			if (isBothInSameChild(start, end))
+				continue;
+
+			final String same = l.rankSame();
+			if (same != null)
+				rankSame.add(same);
+		}
+		for (final String same : rankSame) {
+			sb.append(same);
+			SvekUtils.println(sb);
+		}
+	}
+
+	private boolean isBothInSameChild(String start, String end) {
+		for (Cluster child : children)
+			if (child.isInClusterOrChild(start) && child.isInClusterOrChild(end))
+				return true;
+
+		return false;
+	}
+
+	private boolean isInClusterOrChild(String uid) {
+		if (isInCluster(uid))
+			return true;
+
+		for (Cluster child : children)
+			if (child.isInClusterOrChild(uid))
+				return true;
+
+		return false;
 	}
 
 	private void appendRankSame(StringBuilder sb, Collection<SvekEdge> lines) {

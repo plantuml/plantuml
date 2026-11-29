@@ -1289,6 +1289,11 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 		return link.isHidden();
 	}
 
+	public Direction getDirectionHint() {
+		return link.getDirectionHint();
+	}
+
+
 	public boolean sameConnections(SvekEdge other) {
 		return link.sameConnections(other.link);
 	}
