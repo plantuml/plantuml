@@ -67,19 +67,19 @@ package net.sourceforge.plantuml.ebnf;
 <span class="fc" id="L67">	REGEX_GROUP;</span>
 
 	public int getPriority() {
-<span class="nc bnc" id="L70" title="All 4 branches missed.">		switch (this) {</span>
+<span class="pc bpc" id="L70" title="1 of 4 branches missed.">		switch (this) {</span>
 		case REPETITION_SYMBOL:
-<span class="nc" id="L72">			return 3;</span>
+<span class="fc" id="L72">			return 3;</span>
 		case CONCATENATION:
-<span class="nc" id="L74">			return 2;</span>
+<span class="fc" id="L74">			return 2;</span>
 		case ALTERNATION:
-<span class="nc" id="L76">			return 1;</span>
+<span class="fc" id="L76">			return 1;</span>
 		}
 <span class="nc" id="L78">		throw new UnsupportedOperationException();</span>
 	}
 
 	boolean isOperator() {
-<span class="nc bnc" id="L82" title="All 6 branches missed.">		return this == CONCATENATION || this == ALTERNATION || this == REPETITION_SYMBOL;</span>
+<span class="fc bfc" id="L82" title="All 6 branches covered.">		return this == CONCATENATION || this == ALTERNATION || this == REPETITION_SYMBOL;</span>
 	}
 
 	boolean isFunction() {

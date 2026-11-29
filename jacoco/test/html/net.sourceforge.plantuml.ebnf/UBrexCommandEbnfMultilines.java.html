@@ -55,7 +55,7 @@ import net.sourceforge.plantuml.utils.BlocLines;
 
 public class UBrexCommandEbnfMultilines extends UBrexCommandMultilines2&lt;PSystemEbnf&gt; {
 
-<span class="pc" id="L58">	private final static Lazy&lt;UnicodeBracketedExpression&gt; END = new Lazy&lt;&gt;(() -&gt; new UBrexLeaf(&quot;〇+〘 〄&gt;; 〙&quot;));</span>
+<span class="fc" id="L58">	private final static Lazy&lt;UnicodeBracketedExpression&gt; END = new Lazy&lt;&gt;(() -&gt; new UBrexLeaf(&quot;〇+〘 〄&gt;; 〙&quot;));</span>
 
 	public UBrexCommandEbnfMultilines() {
 <span class="fc" id="L61">		super(getRegexConcat(), MultilinesStrategy.KEEP_STARTING_QUOTE, Trim.BOTH, END);</span>
@@ -89,7 +89,7 @@ public class UBrexCommandEbnfMultilines extends UBrexCommandMultilines2&lt;PSyst
 	@Override
 	protected CommandExecutionResult executeNow(PSystemEbnf diagram, BlocLines lines, ParserPass currentPass)
 			throws NoSuchColorException {
-<span class="nc" id="L92">		return diagram.addBlocLines(lines, null, null);</span>
+<span class="fc" id="L92">		return diagram.addBlocLines(lines, null, null);</span>
 	}
 	
 	@Override

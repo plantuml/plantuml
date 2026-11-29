@@ -83,19 +83,19 @@ public class PSystemEbnf extends TitledDiagram {
 	}
 
 	public CommandExecutionResult addNote(final Display note, Colors colors) {
-<span class="nc" id="L86">		expressions.add(new TextBlockable() {</span>
+<span class="fc" id="L86">		expressions.add(new TextBlockable() {</span>
 			@Override
 			public TextBlock getUDrawable(ISkinParam skinParam, PreprocessingArtifact preprocessing) {
-<span class="nc" id="L89">				final FloatingNote f = FloatingNote.create(note, skinParam, SName.ebnf);</span>
-<span class="nc" id="L90">				return TextBlockUtils.withMargin(f, 0, 0, 5, 15);</span>
+<span class="fc" id="L89">				final FloatingNote f = FloatingNote.create(note, skinParam, SName.ebnf);</span>
+<span class="fc" id="L90">				return TextBlockUtils.withMargin(f, 0, 0, 5, 15);</span>
 			}
 		});
-<span class="nc" id="L93">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L93">		return CommandExecutionResult.ok();</span>
 	}
 
 	@Override
 	public TextBlock getTextBlock(int num, FileFormatOption fileFormatOption) {
-<span class="nc bnc" id="L98" title="All 2 branches missed.">		if (expressions.size() == 0) {</span>
+<span class="pc bpc" id="L98" title="1 of 2 branches missed.">		if (expressions.size() == 0) {</span>
 <span class="nc" id="L99">			final Style style = getSkinParam().getCurrentStyleBuilder().getMergedStyle(ETile.getStyleQuery());</span>
 <span class="nc" id="L100">			final FontConfiguration fc = style.getFontConfiguration(getSkinParam().getIHtmlColorSet());</span>
 
@@ -103,12 +103,12 @@ public class PSystemEbnf extends TitledDiagram {
 <span class="nc" id="L103">			return TextBlockUtils.addBackcolor(tmp, null);</span>
 		}
 
-<span class="nc" id="L106">		TextBlock result = expressions.get(0).getUDrawable(getSkinParam(), getPreprocessingArtifact());</span>
-<span class="nc bnc" id="L107" title="All 2 branches missed.">		for (int i = 1; i &lt; expressions.size(); i++)</span>
-<span class="nc" id="L108">			result = TextBlockUtils.mergeTB(result,</span>
-<span class="nc" id="L109">					expressions.get(i).getUDrawable(getSkinParam(), getPreprocessingArtifact()),</span>
+<span class="fc" id="L106">		TextBlock result = expressions.get(0).getUDrawable(getSkinParam(), getPreprocessingArtifact());</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">		for (int i = 1; i &lt; expressions.size(); i++)</span>
+<span class="fc" id="L108">			result = TextBlockUtils.mergeTB(result,</span>
+<span class="fc" id="L109">					expressions.get(i).getUDrawable(getSkinParam(), getPreprocessingArtifact()),</span>
 					HorizontalAlignment.LEFT);
-<span class="nc" id="L111">		return TextBlockUtils.addBackcolor(result, null);</span>
+<span class="fc" id="L111">		return TextBlockUtils.addBackcolor(result, null);</span>
 	}
 
 }

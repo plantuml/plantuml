@@ -56,42 +56,42 @@ public class ETileNot extends ETile {
 	private final ISkinParam skinParam;
 	private final UText utext;
 
-<span class="nc" id="L59">	public ETileNot(ETile orig, FontConfiguration fc, Style style, HColorSet colorSet, ISkinParam skinParam) {</span>
-<span class="nc" id="L60">		this.skinParam = skinParam;</span>
-<span class="nc" id="L61">		this.orig = orig;</span>
-<span class="nc" id="L62">		this.style = style;</span>
-<span class="nc" id="L63">		this.colorSet = colorSet;</span>
-<span class="nc" id="L64">		this.fc = fc;</span>
-<span class="nc" id="L65">		this.utext = UText.build(&quot;NOT&quot;, fc);</span>
-<span class="nc" id="L66">	}</span>
+<span class="fc" id="L59">	public ETileNot(ETile orig, FontConfiguration fc, Style style, HColorSet colorSet, ISkinParam skinParam) {</span>
+<span class="fc" id="L60">		this.skinParam = skinParam;</span>
+<span class="fc" id="L61">		this.orig = orig;</span>
+<span class="fc" id="L62">		this.style = style;</span>
+<span class="fc" id="L63">		this.colorSet = colorSet;</span>
+<span class="fc" id="L64">		this.fc = fc;</span>
+<span class="fc" id="L65">		this.utext = UText.build(&quot;NOT&quot;, fc);</span>
+<span class="fc" id="L66">	}</span>
 
 	@Override
 	public double getH1(StringBounder stringBounder) {
-<span class="nc" id="L70">		return orig.getH1(stringBounder);</span>
+<span class="fc" id="L70">		return orig.getH1(stringBounder);</span>
 	}
 
 	@Override
 	public double getH2(StringBounder stringBounder) {
-<span class="nc" id="L75">		return orig.getH2(stringBounder);</span>
+<span class="fc" id="L75">		return orig.getH2(stringBounder);</span>
 	}
 
 	@Override
 	public double getWidth(StringBounder stringBounder) {
-<span class="nc" id="L80">		final XDimension2D dimText = utext.calculateDimension(stringBounder);</span>
-<span class="nc" id="L81">		return orig.getWidth(stringBounder) + dimText.getWidth() + MARGIN_X2;</span>
+<span class="fc" id="L80">		final XDimension2D dimText = utext.calculateDimension(stringBounder);</span>
+<span class="fc" id="L81">		return orig.getWidth(stringBounder) + dimText.getWidth() + MARGIN_X2;</span>
 	}
 
 	@Override
 	public void drawU(UGraphic ug) {
-<span class="nc" id="L86">		final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L86">		final StringBounder stringBounder = ug.getStringBounder();</span>
 		// final XDimension2D dim = calculateDimension(stringBounder);
-<span class="nc" id="L88">		final XDimension2D dimText = utext.calculateDimension(stringBounder);</span>
+<span class="fc" id="L88">		final XDimension2D dimText = utext.calculateDimension(stringBounder);</span>
 
-<span class="nc" id="L90">		ug.apply(new UTranslate(MARGIN_X1, getH1(stringBounder) + utext.getDescent(stringBounder) + 1)).draw(utext);</span>
+<span class="fc" id="L90">		ug.apply(new UTranslate(MARGIN_X1, getH1(stringBounder) + utext.getDescent(stringBounder) + 1)).draw(utext);</span>
 
-<span class="nc" id="L92">		orig.drawU(ug.apply(UTranslate.dx(dimText.getWidth() + MARGIN_X2)));</span>
+<span class="fc" id="L92">		orig.drawU(ug.apply(UTranslate.dx(dimText.getWidth() + MARGIN_X2)));</span>
 
-<span class="nc" id="L94">	}</span>
+<span class="fc" id="L94">	}</span>
 
 	@Override
 	public void push(ETile tile) {

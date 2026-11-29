@@ -24,7 +24,7 @@
 </ul>
 <div class="tab">
 <h2>Gradle Test Run :test</h2>
-<h1>error-text</h1>
+<h1>ebnf</h1>
 <div class="tab-container">
 <ul class="tabLinks">
 <li>
@@ -43,7 +43,7 @@
 <tr>
 <td>
 <div class="infoBox">
-<div class="counter">9</div>
+<div class="counter">15</div>
 <p>tests</p>
 </div>
 </td>
@@ -61,7 +61,7 @@
 </td>
 <td>
 <div class="infoBox duration">
-<div class="counter">0.062s</div>
+<div class="counter">0.080s</div>
 <p>duration</p>
 </div>
 </td>
@@ -92,8 +92,35 @@
 </thead>
 <tbody>
 <tr>
-<td class="success">E01-sequence-syntax-error.puml</td>
-<td class="path">testAllPumlFiles()[5][1]</td>
+<td class="success">E08.01-rerouted-arrows.puml</td>
+<td class="path">testAllPumlFiles()[5][10]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="5">0.005s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">E09.01-concatenation-order.puml</td>
+<td class="path">testAllPumlFiles()[5][11]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="3">0.003s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">E10.01-unicode-identifiers.puml</td>
+<td class="path">testAllPumlFiles()[5][12]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="3">0.003s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">E11.01-except-symbol.puml</td>
+<td class="path">testAllPumlFiles()[5][13]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -101,52 +128,79 @@
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">E02-indented-faulty-line.puml</td>
+<td class="success">E12.01-empty-rule.puml</td>
+<td class="path">testAllPumlFiles()[5][14]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="3">0.003s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">E12.02-empty-special-sequence.puml</td>
+<td class="path">testAllPumlFiles()[5][15]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="3">0.003s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">E01.01-minimal-binary.puml</td>
+<td class="path">testAllPumlFiles()[5][1]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="8">0.008s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">E02.01-all-elements.puml</td>
 <td class="path">testAllPumlFiles()[5][2]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="3">0.003s</td>
+<td data-sort-value="10">0.010s</td>
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">E03-class-diagram-error.puml</td>
+<td class="success">E03.01-special-sequences.puml</td>
 <td class="path">testAllPumlFiles()[5][3]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="3">0.003s</td>
+<td data-sort-value="5">0.005s</td>
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">E04-chart-mismatched-brackets.puml</td>
+<td class="success">E04.01-full-repetition.puml</td>
 <td class="path">testAllPumlFiles()[5][4]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="2">0.002s</td>
+<td data-sort-value="7">0.007s</td>
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">E05-chart-execution-error.puml</td>
+<td class="success">E05.01-expanded-mode.puml</td>
 <td class="path">testAllPumlFiles()[5][5]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="2">0.002s</td>
+<td data-sort-value="6">0.006s</td>
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">E06-preprocessor-unknown-function.puml</td>
+<td class="success">E05.02-compact-mode.puml</td>
 <td class="path">testAllPumlFiles()[5][6]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
+<td data-sort-value="6">0.006s</td>
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">E07-error-in-procedure.puml</td>
+<td class="success">E06.01-comments.puml</td>
 <td class="path">testAllPumlFiles()[5][7]</td>
 <td>1</td>
 <td>0</td>
@@ -155,21 +209,21 @@
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">E08-long-source-skipped-lines.puml</td>
+<td class="success">E06.02-comment-positions.puml</td>
 <td class="path">testAllPumlFiles()[5][8]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="39">0.039s</td>
+<td data-sort-value="7">0.007s</td>
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
-<td class="success">E09-unicode-faulty-line.puml</td>
+<td class="success">E07.01-style.puml</td>
 <td class="path">testAllPumlFiles()[5][9]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="4">0.004s</td>
+<td data-sort-value="5">0.005s</td>
 <td class="success" data-sort-value="100">100%</td>
 </tr>
 </tbody>
@@ -186,7 +240,7 @@
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 9.9.2</a> at Nov 28, 2026, 2:48:56 PM</p>
+<a href="https://www.gradle.org">Gradle 9.9.2</a> at Nov 29, 2026, 10:19:57 AM</p>
 </div>
 </div>
 </body>

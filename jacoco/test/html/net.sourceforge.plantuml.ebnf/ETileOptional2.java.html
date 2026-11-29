@@ -51,74 +51,74 @@ import net.sourceforge.plantuml.style.SName;
 
 public class ETileOptional2 extends ETile {
 
-<span class="nc" id="L54">	private final double deltax = 24;</span>
-<span class="nc" id="L55">	private final double deltay = 20;</span>
+<span class="fc" id="L54">	private final double deltax = 24;</span>
+<span class="fc" id="L55">	private final double deltay = 20;</span>
 	private final ETile orig;
 	private final ISkinParam skinParam;
 	private String commentAbove;
 	private String commentBelow;
 
-<span class="nc" id="L61">	public ETileOptional2(ETile orig, ISkinParam skinParam) {</span>
-<span class="nc" id="L62">		this.skinParam = skinParam;</span>
-<span class="nc" id="L63">		this.orig = orig;</span>
-<span class="nc" id="L64">	}</span>
+<span class="fc" id="L61">	public ETileOptional2(ETile orig, ISkinParam skinParam) {</span>
+<span class="fc" id="L62">		this.skinParam = skinParam;</span>
+<span class="fc" id="L63">		this.orig = orig;</span>
+<span class="fc" id="L64">	}</span>
 
 	@Override
 	public double getH1(StringBounder stringBounder) {
-<span class="nc" id="L68">		final TextBlock note = getNoteAbove(stringBounder);</span>
-<span class="nc" id="L69">		return 10 + note.calculateDimension(stringBounder).getHeight();</span>
+<span class="fc" id="L68">		final TextBlock note = getNoteAbove(stringBounder);</span>
+<span class="fc" id="L69">		return 10 + note.calculateDimension(stringBounder).getHeight();</span>
 	}
 
 	private double getDeltaY(StringBounder stringBounder) {
-<span class="nc" id="L73">		final TextBlock note = getNoteAbove(stringBounder);</span>
-<span class="nc" id="L74">		return deltay + note.calculateDimension(stringBounder).getHeight();</span>
+<span class="fc" id="L73">		final TextBlock note = getNoteAbove(stringBounder);</span>
+<span class="fc" id="L74">		return deltay + note.calculateDimension(stringBounder).getHeight();</span>
 	}
 
 	@Override
 	public double getH2(StringBounder stringBounder) {
-<span class="nc" id="L79">		final TextBlock note = getNoteBelow(stringBounder);</span>
-<span class="nc" id="L80">		return 10 + orig.getH1(stringBounder) + orig.getH2(stringBounder)</span>
-<span class="nc" id="L81">				+ note.calculateDimension(stringBounder).getHeight();</span>
+<span class="fc" id="L79">		final TextBlock note = getNoteBelow(stringBounder);</span>
+<span class="fc" id="L80">		return 10 + orig.getH1(stringBounder) + orig.getH2(stringBounder)</span>
+<span class="fc" id="L81">				+ note.calculateDimension(stringBounder).getHeight();</span>
 	}
 
 	@Override
 	public double getWidth(StringBounder stringBounder) {
-<span class="nc" id="L86">		return orig.getWidth(stringBounder) + 2 * deltax;</span>
+<span class="fc" id="L86">		return orig.getWidth(stringBounder) + 2 * deltax;</span>
 	}
 
 	@Override
 	public void drawU(UGraphic ug) {
-<span class="nc" id="L91">		final StringBounder stringBounder = ug.getStringBounder();</span>
-<span class="nc" id="L92">		final XDimension2D dim = calculateDimension(stringBounder);</span>
+<span class="fc" id="L91">		final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L92">		final XDimension2D dim = calculateDimension(stringBounder);</span>
 		if (TRACE)
 			ug.apply(HColors.GREEN).draw(URectangle.build(dim));
 
-<span class="nc" id="L96">		final double linePos = getH1(stringBounder);</span>
+<span class="fc" id="L96">		final double linePos = getH1(stringBounder);</span>
 
-<span class="nc" id="L98">		drawHlineDirected(ug, linePos, 0, dim.getWidth(), 0.4, 25);</span>
-<span class="nc" id="L99">		final double corner = 12; // deltax/2</span>
+<span class="fc" id="L98">		drawHlineDirected(ug, linePos, 0, dim.getWidth(), 0.4, 25);</span>
+<span class="fc" id="L99">		final double corner = 12; // deltax/2</span>
 
-<span class="nc" id="L101">		final Zigzag zigzag = new Zigzag(9, 2 * corner, getDeltaY(stringBounder) + orig.getH1(stringBounder) - linePos);</span>
+<span class="fc" id="L101">		final Zigzag zigzag = new Zigzag(9, 2 * corner, getDeltaY(stringBounder) + orig.getH1(stringBounder) - linePos);</span>
 
-<span class="nc" id="L103">		ug.apply(new UTranslate(0, linePos)).draw(zigzag.pathDown());</span>
-<span class="nc" id="L104">		ug.apply(new UTranslate(dim.getWidth() - 2 * corner, linePos)).draw(zigzag.pathUp());</span>
+<span class="fc" id="L103">		ug.apply(new UTranslate(0, linePos)).draw(zigzag.pathDown());</span>
+<span class="fc" id="L104">		ug.apply(new UTranslate(dim.getWidth() - 2 * corner, linePos)).draw(zigzag.pathUp());</span>
 
-<span class="nc" id="L106">		orig.drawU(ug.apply(new UTranslate(deltax, getDeltaY(stringBounder))));</span>
+<span class="fc" id="L106">		orig.drawU(ug.apply(new UTranslate(deltax, getDeltaY(stringBounder))));</span>
 
-<span class="nc" id="L108">		final TextBlock noteAbove = getNoteAbove(stringBounder);</span>
-<span class="nc bnc" id="L109" title="All 2 branches missed.">		if (noteAbove != TextBlockUtils.EMPTY_TEXT_BLOCK) {</span>
-<span class="nc" id="L110">			final double pos2 = (dim.getWidth() - noteAbove.calculateDimension(stringBounder).getWidth()) / 2;</span>
-<span class="nc" id="L111">			noteAbove.drawU(ug.apply(UTranslate.dx(pos2)));</span>
+<span class="fc" id="L108">		final TextBlock noteAbove = getNoteAbove(stringBounder);</span>
+<span class="fc bfc" id="L109" title="All 2 branches covered.">		if (noteAbove != TextBlockUtils.EMPTY_TEXT_BLOCK) {</span>
+<span class="fc" id="L110">			final double pos2 = (dim.getWidth() - noteAbove.calculateDimension(stringBounder).getWidth()) / 2;</span>
+<span class="fc" id="L111">			noteAbove.drawU(ug.apply(UTranslate.dx(pos2)));</span>
 		}
 
-<span class="nc" id="L114">		final TextBlock noteBelow = getNoteBelow(stringBounder);</span>
-<span class="nc bnc" id="L115" title="All 2 branches missed.">		if (noteBelow != TextBlockUtils.EMPTY_TEXT_BLOCK) {</span>
-<span class="nc" id="L116">			final XDimension2D dimBelow = noteBelow.calculateDimension(stringBounder);</span>
-<span class="nc" id="L117">			final double pos2 = (dim.getWidth() - dimBelow.getWidth()) / 2;</span>
-<span class="nc" id="L118">			noteBelow.drawU(ug.apply(new UTranslate(pos2, dim.getHeight() - dimBelow.getHeight())));</span>
+<span class="fc" id="L114">		final TextBlock noteBelow = getNoteBelow(stringBounder);</span>
+<span class="fc bfc" id="L115" title="All 2 branches covered.">		if (noteBelow != TextBlockUtils.EMPTY_TEXT_BLOCK) {</span>
+<span class="fc" id="L116">			final XDimension2D dimBelow = noteBelow.calculateDimension(stringBounder);</span>
+<span class="fc" id="L117">			final double pos2 = (dim.getWidth() - dimBelow.getWidth()) / 2;</span>
+<span class="fc" id="L118">			noteBelow.drawU(ug.apply(new UTranslate(pos2, dim.getHeight() - dimBelow.getHeight())));</span>
 		}
 
-<span class="nc" id="L121">	}</span>
+<span class="fc" id="L121">	}</span>
 
 	@Override
 	public void push(ETile tile) {
@@ -127,29 +127,29 @@ public class ETileOptional2 extends ETile {
 
 	@Override
 	protected void addCommentAbove(String comment) {
-<span class="nc" id="L130">		this.commentAbove = comment;</span>
-<span class="nc" id="L131">	}</span>
+<span class="fc" id="L130">		this.commentAbove = comment;</span>
+<span class="fc" id="L131">	}</span>
 
 	@Override
 	protected void addCommentBelow(String comment) {
-<span class="nc" id="L135">		this.commentBelow = comment;</span>
-<span class="nc" id="L136">	}</span>
+<span class="fc" id="L135">		this.commentBelow = comment;</span>
+<span class="fc" id="L136">	}</span>
 
 	@DuplicateCode(reference = &quot;EtileOptional&quot;)
 	private TextBlock getNoteAbove(StringBounder stringBounder) {
-<span class="nc bnc" id="L140" title="All 2 branches missed.">		if (commentAbove == null)</span>
-<span class="nc" id="L141">			return TextBlockUtils.EMPTY_TEXT_BLOCK;</span>
-<span class="nc" id="L142">		final FloatingNote note = FloatingNote.create(Display.getWithNewlines(skinParam.getPragma(), commentAbove),</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">		if (commentAbove == null)</span>
+<span class="fc" id="L141">			return TextBlockUtils.EMPTY_TEXT_BLOCK;</span>
+<span class="fc" id="L142">		final FloatingNote note = FloatingNote.create(Display.getWithNewlines(skinParam.getPragma(), commentAbove),</span>
 				skinParam, SName.ebnf);
-<span class="nc" id="L144">		return TextBlockUtils.withMargin(note, 0, 0, 0, 10);</span>
+<span class="fc" id="L144">		return TextBlockUtils.withMargin(note, 0, 0, 0, 10);</span>
 	}
 
 	private TextBlock getNoteBelow(StringBounder stringBounder) {
-<span class="nc bnc" id="L148" title="All 2 branches missed.">		if (commentBelow == null)</span>
-<span class="nc" id="L149">			return TextBlockUtils.EMPTY_TEXT_BLOCK;</span>
-<span class="nc" id="L150">		final FloatingNote note = FloatingNote.create(Display.getWithNewlines(skinParam.getPragma(), commentBelow),</span>
+<span class="fc bfc" id="L148" title="All 2 branches covered.">		if (commentBelow == null)</span>
+<span class="fc" id="L149">			return TextBlockUtils.EMPTY_TEXT_BLOCK;</span>
+<span class="fc" id="L150">		final FloatingNote note = FloatingNote.create(Display.getWithNewlines(skinParam.getPragma(), commentBelow),</span>
 				skinParam, SName.ebnf);
-<span class="nc" id="L152">		return TextBlockUtils.withMargin(note, 0, 0, 10, 0);</span>
+<span class="fc" id="L152">		return TextBlockUtils.withMargin(note, 0, 0, 10, 0);</span>
 	}
 
 }

@@ -42,18 +42,18 @@ import net.sourceforge.plantuml.klimt.UTranslate;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
 
-<span class="nc" id="L45">public class ETileConcatenation extends ETile {</span>
-<span class="nc" id="L46">	private final double marginx = 20;</span>
-<span class="nc" id="L47">	private final List&lt;ETile&gt; tiles = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L45">public class ETileConcatenation extends ETile {</span>
+<span class="fc" id="L46">	private final double marginx = 20;</span>
+<span class="fc" id="L47">	private final List&lt;ETile&gt; tiles = new ArrayList&lt;&gt;();</span>
 
 	@Override
 	public void push(ETile tile) {
-<span class="nc" id="L51">		tiles.add(0, tile);</span>
-<span class="nc" id="L52">	}</span>
+<span class="fc" id="L51">		tiles.add(0, tile);</span>
+<span class="fc" id="L52">	}</span>
 
 	public void pushLast(ETile tile) {
-<span class="nc" id="L55">		tiles.add(tile);</span>
-<span class="nc" id="L56">	}</span>
+<span class="fc" id="L55">		tiles.add(tile);</span>
+<span class="fc" id="L56">	}</span>
 
 	public void overideFirst(ETile tile) {
 <span class="nc" id="L59">		tiles.set(0, tile);</span>
@@ -61,54 +61,54 @@ import net.sourceforge.plantuml.klimt.font.StringBounder;
 
 	@Override
 	public void drawU(UGraphic ug) {
-<span class="nc" id="L64">		final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L64">		final StringBounder stringBounder = ug.getStringBounder();</span>
 
-<span class="nc" id="L66">		final double fullLinePos = getH1(stringBounder);</span>
-<span class="nc" id="L67">		double x = 0;</span>
-<span class="nc" id="L68">		drawHline(ug, fullLinePos, 0, x);</span>
-<span class="nc bnc" id="L69" title="All 2 branches missed.">		for (int i = 0; i &lt; tiles.size(); i++) {</span>
-<span class="nc" id="L70">			final ETile tile = tiles.get(i);</span>
-<span class="nc" id="L71">			final double linePos = tile.getH1(stringBounder);</span>
-<span class="nc" id="L72">			tile.drawU(ug.apply(new UTranslate(x, fullLinePos - linePos)));</span>
-<span class="nc" id="L73">			x += tile.calculateDimension(stringBounder).getWidth();</span>
-<span class="nc bnc" id="L74" title="All 2 branches missed.">			if (i != tiles.size() - 1) {</span>
-<span class="nc" id="L75">				drawHlineDirected(ug, fullLinePos, x, x + marginx, 0.5, 25);</span>
-<span class="nc" id="L76">				x += marginx;</span>
+<span class="fc" id="L66">		final double fullLinePos = getH1(stringBounder);</span>
+<span class="fc" id="L67">		double x = 0;</span>
+<span class="fc" id="L68">		drawHline(ug, fullLinePos, 0, x);</span>
+<span class="fc bfc" id="L69" title="All 2 branches covered.">		for (int i = 0; i &lt; tiles.size(); i++) {</span>
+<span class="fc" id="L70">			final ETile tile = tiles.get(i);</span>
+<span class="fc" id="L71">			final double linePos = tile.getH1(stringBounder);</span>
+<span class="fc" id="L72">			tile.drawU(ug.apply(new UTranslate(x, fullLinePos - linePos)));</span>
+<span class="fc" id="L73">			x += tile.calculateDimension(stringBounder).getWidth();</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">			if (i != tiles.size() - 1) {</span>
+<span class="fc" id="L75">				drawHlineDirected(ug, fullLinePos, x, x + marginx, 0.5, 25);</span>
+<span class="fc" id="L76">				x += marginx;</span>
 			}
 		}
 
-<span class="nc" id="L80">	}</span>
+<span class="fc" id="L80">	}</span>
 
 	@Override
 	public double getH1(StringBounder stringBounder) {
-<span class="nc" id="L84">		double result = 0;</span>
+<span class="fc" id="L84">		double result = 0;</span>
 
-<span class="nc bnc" id="L86" title="All 2 branches missed.">		for (ETile tile : tiles)</span>
-<span class="nc" id="L87">			result = Math.max(result, tile.getH1(stringBounder));</span>
+<span class="fc bfc" id="L86" title="All 2 branches covered.">		for (ETile tile : tiles)</span>
+<span class="fc" id="L87">			result = Math.max(result, tile.getH1(stringBounder));</span>
 
-<span class="nc" id="L89">		return result;</span>
+<span class="fc" id="L89">		return result;</span>
 	}
 
 	@Override
 	public double getH2(StringBounder stringBounder) {
-<span class="nc" id="L94">		double result = 0;</span>
+<span class="fc" id="L94">		double result = 0;</span>
 
-<span class="nc bnc" id="L96" title="All 2 branches missed.">		for (ETile tile : tiles)</span>
-<span class="nc" id="L97">			result = Math.max(result, tile.getH2(stringBounder));</span>
+<span class="fc bfc" id="L96" title="All 2 branches covered.">		for (ETile tile : tiles)</span>
+<span class="fc" id="L97">			result = Math.max(result, tile.getH2(stringBounder));</span>
 
-<span class="nc" id="L99">		return result;</span>
+<span class="fc" id="L99">		return result;</span>
 	}
 
 	@Override
 	public double getWidth(StringBounder stringBounder) {
-<span class="nc" id="L104">		double width = 0;</span>
-<span class="nc bnc" id="L105" title="All 2 branches missed.">		for (int i = 0; i &lt; tiles.size(); i++) {</span>
-<span class="nc" id="L106">			final ETile tile = tiles.get(i);</span>
-<span class="nc" id="L107">			width += tile.getWidth(stringBounder);</span>
-<span class="nc bnc" id="L108" title="All 2 branches missed.">			if (i != tiles.size() - 1)</span>
-<span class="nc" id="L109">				width += marginx;</span>
+<span class="fc" id="L104">		double width = 0;</span>
+<span class="fc bfc" id="L105" title="All 2 branches covered.">		for (int i = 0; i &lt; tiles.size(); i++) {</span>
+<span class="fc" id="L106">			final ETile tile = tiles.get(i);</span>
+<span class="fc" id="L107">			width += tile.getWidth(stringBounder);</span>
+<span class="fc bfc" id="L108" title="All 2 branches covered.">			if (i != tiles.size() - 1)</span>
+<span class="fc" id="L109">				width += marginx;</span>
 		}
-<span class="nc" id="L111">		return width;</span>
+<span class="fc" id="L111">		return width;</span>
 	}
 
 	public ETile getFirst() {

@@ -44,116 +44,116 @@ import net.sourceforge.plantuml.utils.MyCollections;
 
 public class ShuntingYard {
 
-<span class="nc" id="L47">	final private List&lt;Token&gt; ouputQueue = new ArrayList&lt;&gt;();</span>
-<span class="nc" id="L48">	final private Deque&lt;Token&gt; operatorStack = new ArrayDeque&lt;&gt;();</span>
+<span class="fc" id="L47">	final private List&lt;Token&gt; ouputQueue = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L48">	final private Deque&lt;Token&gt; operatorStack = new ArrayDeque&lt;&gt;();</span>
 
-<span class="nc" id="L50">	public ShuntingYard(Iterator&lt;Token&gt; it) {</span>
-<span class="nc bnc" id="L51" title="All 2 branches missed.">		while (it.hasNext()) {</span>
-<span class="nc" id="L52">			final Token token = it.next();</span>
+<span class="fc" id="L50">	public ShuntingYard(Iterator&lt;Token&gt; it) {</span>
+<span class="fc bfc" id="L51" title="All 2 branches covered.">		while (it.hasNext()) {</span>
+<span class="fc" id="L52">			final Token token = it.next();</span>
 //			System.err.println(&quot;token=&quot; + token);
 //			System.err.println(&quot;ouputQueue=&quot; + ouputQueue);
 //			System.err.println(&quot;operatorStack=&quot; + operatorStack);
-<span class="nc bnc" id="L56" title="All 4 branches missed.">			if (token.getSymbol() == Symbol.LITERAL || token.getSymbol() == Symbol.TERMINAL_STRING1</span>
-<span class="nc bnc" id="L57" title="All 4 branches missed.">					|| token.getSymbol() == Symbol.TERMINAL_STRING2 || token.getSymbol() == Symbol.SPECIAL_SEQUENCE) {</span>
-<span class="nc" id="L58">				ouputQueue.add(token);</span>
-<span class="nc bnc" id="L59" title="All 2 branches missed.">				while (thereIsAnCommentOnTopOfTheOperatorStack())</span>
-<span class="nc" id="L60">					ouputQueue.add(operatorStack_removeFirstAbove());</span>
+<span class="fc bfc" id="L56" title="All 4 branches covered.">			if (token.getSymbol() == Symbol.LITERAL || token.getSymbol() == Symbol.TERMINAL_STRING1</span>
+<span class="fc bfc" id="L57" title="All 4 branches covered.">					|| token.getSymbol() == Symbol.TERMINAL_STRING2 || token.getSymbol() == Symbol.SPECIAL_SEQUENCE) {</span>
+<span class="fc" id="L58">				ouputQueue.add(token);</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">				while (thereIsAnCommentOnTopOfTheOperatorStack())</span>
+<span class="fc" id="L60">					ouputQueue.add(operatorStack_removeFirstAbove());</span>
 
-<span class="nc bnc" id="L62" title="All 2 branches missed.">			} else if (token.getSymbol() == Symbol.COMMENT_TOKEN) {</span>
-<span class="nc" id="L63">				operatorStack.addFirst(token);</span>
+<span class="fc bfc" id="L62" title="All 2 branches covered.">			} else if (token.getSymbol() == Symbol.COMMENT_TOKEN) {</span>
+<span class="fc" id="L63">				operatorStack.addFirst(token);</span>
 
-<span class="nc bnc" id="L65" title="All 2 branches missed.">			} else if (token.getSymbol() == Symbol.NOT) {</span>
-<span class="nc" id="L66">				operatorStack.addFirst(new Token(Symbol.CONCATENATION, null));</span>
-<span class="nc" id="L67">				operatorStack.addFirst(token);</span>
-<span class="nc bnc" id="L68" title="All 2 branches missed.">			} else if (token.getSymbol().isOperator()) {</span>
-<span class="nc bnc" id="L69" title="All 2 branches missed.">				while (thereIsAnOperatorAtTheTopOfTheOperatorStackWithGreaterPrecedence(token)</span>
-<span class="nc bnc" id="L70" title="All 2 branches missed.">						|| thereIsAnCommentOnTopOfTheOperatorStack())</span>
-<span class="nc" id="L71">					ouputQueue.add(operatorStack_removeFirstBelow());</span>
-<span class="nc" id="L72">				operatorStack.addFirst(token);</span>
+<span class="fc bfc" id="L65" title="All 2 branches covered.">			} else if (token.getSymbol() == Symbol.NOT) {</span>
+<span class="fc" id="L66">				operatorStack.addFirst(new Token(Symbol.CONCATENATION, null));</span>
+<span class="fc" id="L67">				operatorStack.addFirst(token);</span>
+<span class="fc bfc" id="L68" title="All 2 branches covered.">			} else if (token.getSymbol().isOperator()) {</span>
+<span class="fc bfc" id="L69" title="All 2 branches covered.">				while (thereIsAnOperatorAtTheTopOfTheOperatorStackWithGreaterPrecedence(token)</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">						|| thereIsAnCommentOnTopOfTheOperatorStack())</span>
+<span class="fc" id="L71">					ouputQueue.add(operatorStack_removeFirstBelow());</span>
+<span class="fc" id="L72">				operatorStack.addFirst(token);</span>
 
-<span class="nc bnc" id="L74" title="All 2 branches missed.">			} else if (token.getSymbol() == Symbol.GROUPING_OPEN) {</span>
-<span class="nc" id="L75">				operatorStack.addFirst(token);</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">			} else if (token.getSymbol() == Symbol.GROUPING_OPEN) {</span>
+<span class="fc" id="L75">				operatorStack.addFirst(token);</span>
 
-<span class="nc bnc" id="L77" title="All 2 branches missed.">			} else if (token.getSymbol() == Symbol.GROUPING_CLOSE) {</span>
-<span class="nc bnc" id="L78" title="All 2 branches missed.">				while (operatorStack.peekFirst().getSymbol() != Symbol.GROUPING_OPEN)</span>
-<span class="nc" id="L79">					ouputQueue.add(operatorStack_removeFirstBelow());</span>
-<span class="nc bnc" id="L80" title="All 2 branches missed.">				if (operatorStack.peekFirst().getSymbol() == Symbol.GROUPING_OPEN)</span>
-<span class="nc" id="L81">					operatorStack.removeFirst();</span>
+<span class="fc bfc" id="L77" title="All 2 branches covered.">			} else if (token.getSymbol() == Symbol.GROUPING_CLOSE) {</span>
+<span class="fc bfc" id="L78" title="All 2 branches covered.">				while (operatorStack.peekFirst().getSymbol() != Symbol.GROUPING_OPEN)</span>
+<span class="fc" id="L79">					ouputQueue.add(operatorStack_removeFirstBelow());</span>
+<span class="pc bpc" id="L80" title="1 of 2 branches missed.">				if (operatorStack.peekFirst().getSymbol() == Symbol.GROUPING_OPEN)</span>
+<span class="fc" id="L81">					operatorStack.removeFirst();</span>
 
-<span class="nc bnc" id="L83" title="All 2 branches missed.">			} else if (token.getSymbol() == Symbol.OPTIONAL_OPEN) {</span>
-<span class="nc" id="L84">				operatorStack.addFirst(new Token(Symbol.OPTIONAL, null));</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">			} else if (token.getSymbol() == Symbol.OPTIONAL_OPEN) {</span>
+<span class="fc" id="L84">				operatorStack.addFirst(new Token(Symbol.OPTIONAL, null));</span>
 
-<span class="nc bnc" id="L86" title="All 2 branches missed.">			} else if (token.getSymbol() == Symbol.OPTIONAL_CLOSE) {</span>
-<span class="nc bnc" id="L87" title="All 4 branches missed.">				while (thereIsAnOperatorAtTheTopOfTheOperatorStack() || thereIsAnCommentOnTopOfTheOperatorStack())</span>
-<span class="nc" id="L88">					ouputQueue.add(operatorStack_removeFirstBelow());</span>
-<span class="nc" id="L89">				final Token first = operatorStack.removeFirst();</span>
-<span class="nc bnc" id="L90" title="All 2 branches missed.">				if (first.getSymbol() != Symbol.OPTIONAL)</span>
+<span class="fc bfc" id="L86" title="All 2 branches covered.">			} else if (token.getSymbol() == Symbol.OPTIONAL_CLOSE) {</span>
+<span class="fc bfc" id="L87" title="All 4 branches covered.">				while (thereIsAnOperatorAtTheTopOfTheOperatorStack() || thereIsAnCommentOnTopOfTheOperatorStack())</span>
+<span class="fc" id="L88">					ouputQueue.add(operatorStack_removeFirstBelow());</span>
+<span class="fc" id="L89">				final Token first = operatorStack.removeFirst();</span>
+<span class="pc bpc" id="L90" title="1 of 2 branches missed.">				if (first.getSymbol() != Symbol.OPTIONAL)</span>
 <span class="nc" id="L91">					throw new IllegalStateException();</span>
-<span class="nc" id="L92">				ouputQueue.add(first);</span>
-<span class="nc bnc" id="L93" title="All 2 branches missed.">				while (thereIsAnCommentOnTopOfTheOperatorStack())</span>
-<span class="nc" id="L94">					ouputQueue.add(operatorStack_removeFirstAbove());</span>
+<span class="fc" id="L92">				ouputQueue.add(first);</span>
+<span class="fc bfc" id="L93" title="All 2 branches covered.">				while (thereIsAnCommentOnTopOfTheOperatorStack())</span>
+<span class="fc" id="L94">					ouputQueue.add(operatorStack_removeFirstAbove());</span>
 
-<span class="nc bnc" id="L96" title="All 2 branches missed.">			} else if (token.getSymbol() == Symbol.REPETITION_OPEN) {</span>
-<span class="nc" id="L97">				operatorStack.addFirst(new Token(Symbol.REPETITION_ZERO_OR_MORE, null));</span>
+<span class="fc bfc" id="L96" title="All 2 branches covered.">			} else if (token.getSymbol() == Symbol.REPETITION_OPEN) {</span>
+<span class="fc" id="L97">				operatorStack.addFirst(new Token(Symbol.REPETITION_ZERO_OR_MORE, null));</span>
 
-<span class="nc bnc" id="L99" title="All 2 branches missed.">			} else if (token.getSymbol() == Symbol.REPETITION_CLOSE) {</span>
-<span class="nc bnc" id="L100" title="All 4 branches missed.">				while (thereIsAnOperatorAtTheTopOfTheOperatorStack() || thereIsAnCommentOnTopOfTheOperatorStack())</span>
-<span class="nc" id="L101">					ouputQueue.add(operatorStack_removeFirstBelow());</span>
-<span class="nc" id="L102">				final Token first = operatorStack.removeFirst();</span>
-<span class="nc bnc" id="L103" title="All 2 branches missed.">				if (first.getSymbol() != Symbol.REPETITION_ZERO_OR_MORE)</span>
+<span class="fc bfc" id="L99" title="All 2 branches covered.">			} else if (token.getSymbol() == Symbol.REPETITION_CLOSE) {</span>
+<span class="fc bfc" id="L100" title="All 4 branches covered.">				while (thereIsAnOperatorAtTheTopOfTheOperatorStack() || thereIsAnCommentOnTopOfTheOperatorStack())</span>
+<span class="fc" id="L101">					ouputQueue.add(operatorStack_removeFirstBelow());</span>
+<span class="fc" id="L102">				final Token first = operatorStack.removeFirst();</span>
+<span class="pc bpc" id="L103" title="1 of 2 branches missed.">				if (first.getSymbol() != Symbol.REPETITION_ZERO_OR_MORE)</span>
 <span class="nc" id="L104">					throw new IllegalStateException();</span>
-<span class="nc" id="L105">				ouputQueue.add(first);</span>
-<span class="nc bnc" id="L106" title="All 2 branches missed.">				while (thereIsAnCommentOnTopOfTheOperatorStack())</span>
+<span class="fc" id="L105">				ouputQueue.add(first);</span>
+<span class="pc bpc" id="L106" title="1 of 2 branches missed.">				while (thereIsAnCommentOnTopOfTheOperatorStack())</span>
 <span class="nc" id="L107">					ouputQueue.add(operatorStack_removeFirstAbove());</span>
 
-<span class="nc bnc" id="L109" title="All 2 branches missed.">			} else if (token.getSymbol() == Symbol.REPETITION_MINUS_CLOSE) {</span>
-<span class="nc bnc" id="L110" title="All 4 branches missed.">				while (thereIsAnOperatorAtTheTopOfTheOperatorStack() || thereIsAnCommentOnTopOfTheOperatorStack())</span>
-<span class="nc" id="L111">					ouputQueue.add(operatorStack_removeFirstBelow());</span>
-<span class="nc" id="L112">				final Token first = operatorStack.removeFirst();</span>
-<span class="nc bnc" id="L113" title="All 2 branches missed.">				if (first.getSymbol() != Symbol.REPETITION_ZERO_OR_MORE)</span>
+<span class="pc bpc" id="L109" title="1 of 2 branches missed.">			} else if (token.getSymbol() == Symbol.REPETITION_MINUS_CLOSE) {</span>
+<span class="pc bpc" id="L110" title="1 of 4 branches missed.">				while (thereIsAnOperatorAtTheTopOfTheOperatorStack() || thereIsAnCommentOnTopOfTheOperatorStack())</span>
+<span class="fc" id="L111">					ouputQueue.add(operatorStack_removeFirstBelow());</span>
+<span class="fc" id="L112">				final Token first = operatorStack.removeFirst();</span>
+<span class="pc bpc" id="L113" title="1 of 2 branches missed.">				if (first.getSymbol() != Symbol.REPETITION_ZERO_OR_MORE)</span>
 <span class="nc" id="L114">					throw new IllegalStateException();</span>
-<span class="nc" id="L115">				ouputQueue.add(new Token(Symbol.REPETITION_ONE_OR_MORE, null));</span>
-<span class="nc bnc" id="L116" title="All 2 branches missed.">				while (thereIsAnCommentOnTopOfTheOperatorStack())</span>
+<span class="fc" id="L115">				ouputQueue.add(new Token(Symbol.REPETITION_ONE_OR_MORE, null));</span>
+<span class="pc bpc" id="L116" title="1 of 2 branches missed.">				while (thereIsAnCommentOnTopOfTheOperatorStack())</span>
 <span class="nc" id="L117">					ouputQueue.add(operatorStack_removeFirstAbove());</span>
 
-<span class="nc" id="L119">			} else {</span>
+<span class="fc" id="L119">			} else {</span>
 <span class="nc" id="L120">				throw new UnsupportedOperationException(token.toString());</span>
 			}
 
-<span class="nc" id="L123">		}</span>
-<span class="nc bnc" id="L124" title="All 2 branches missed.">		while (operatorStack.isEmpty() == false) {</span>
-<span class="nc" id="L125">			final Token token = operatorStack.removeFirst();</span>
-<span class="nc bnc" id="L126" title="All 4 branches missed.">			if (token.getSymbol() == Symbol.OPTIONAL || token.getSymbol() == Symbol.REPETITION_ONE_OR_MORE</span>
-<span class="nc bnc" id="L127" title="All 2 branches missed.">					|| token.getSymbol() == Symbol.REPETITION_ZERO_OR_MORE) {</span>
+<span class="fc" id="L123">		}</span>
+<span class="fc bfc" id="L124" title="All 2 branches covered.">		while (operatorStack.isEmpty() == false) {</span>
+<span class="fc" id="L125">			final Token token = operatorStack.removeFirst();</span>
+<span class="pc bpc" id="L126" title="2 of 4 branches missed.">			if (token.getSymbol() == Symbol.OPTIONAL || token.getSymbol() == Symbol.REPETITION_ONE_OR_MORE</span>
+<span class="pc bpc" id="L127" title="1 of 2 branches missed.">					|| token.getSymbol() == Symbol.REPETITION_ZERO_OR_MORE) {</span>
 <span class="nc" id="L128">				ouputQueue.clear();</span>
 <span class="nc" id="L129">				return;</span>
 			}
-<span class="nc bnc" id="L131" title="All 2 branches missed.">			if (token.getSymbol() == Symbol.COMMENT_TOKEN)</span>
-<span class="nc" id="L132">				ouputQueue.add(new Token(Symbol.COMMENT_BELOW, token.getData()));</span>
+<span class="fc bfc" id="L131" title="All 2 branches covered.">			if (token.getSymbol() == Symbol.COMMENT_TOKEN)</span>
+<span class="fc" id="L132">				ouputQueue.add(new Token(Symbol.COMMENT_BELOW, token.getData()));</span>
 			else
-<span class="nc" id="L134">				ouputQueue.add(token);</span>
-<span class="nc" id="L135">		}</span>
+<span class="fc" id="L134">				ouputQueue.add(token);</span>
+<span class="fc" id="L135">		}</span>
 
 		// System.err.println(&quot;ouputQueue=&quot; + ouputQueue);
-<span class="nc" id="L138">	}</span>
+<span class="fc" id="L138">	}</span>
 
 	private Token operatorStack_removeFirstAbove() {
-<span class="nc" id="L141">		final Token result = operatorStack.removeFirst();</span>
-<span class="nc bnc" id="L142" title="All 2 branches missed.">		if (result.getSymbol() == Symbol.COMMENT_TOKEN)</span>
-<span class="nc" id="L143">			return new Token(Symbol.COMMENT_ABOVE, result.getData());</span>
+<span class="fc" id="L141">		final Token result = operatorStack.removeFirst();</span>
+<span class="pc bpc" id="L142" title="1 of 2 branches missed.">		if (result.getSymbol() == Symbol.COMMENT_TOKEN)</span>
+<span class="fc" id="L143">			return new Token(Symbol.COMMENT_ABOVE, result.getData());</span>
 <span class="nc" id="L144">		return result;</span>
 	}
 
 	private Token operatorStack_removeFirstBelow() {
-<span class="nc" id="L148">		final Token result = operatorStack.removeFirst();</span>
-<span class="nc bnc" id="L149" title="All 2 branches missed.">		if (result.getSymbol() == Symbol.COMMENT_TOKEN)</span>
-<span class="nc" id="L150">			return new Token(Symbol.COMMENT_BELOW, result.getData());</span>
-<span class="nc" id="L151">		return result;</span>
+<span class="fc" id="L148">		final Token result = operatorStack.removeFirst();</span>
+<span class="fc bfc" id="L149" title="All 2 branches covered.">		if (result.getSymbol() == Symbol.COMMENT_TOKEN)</span>
+<span class="fc" id="L150">			return new Token(Symbol.COMMENT_BELOW, result.getData());</span>
+<span class="fc" id="L151">		return result;</span>
 	}
 
 	private boolean thereIsAnCommentOnTopOfTheOperatorStack() {
-<span class="nc" id="L155">		final Token top = operatorStack.peekFirst();</span>
-<span class="nc bnc" id="L156" title="All 4 branches missed.">		return top != null &amp;&amp; top.getSymbol() == Symbol.COMMENT_TOKEN;</span>
+<span class="fc" id="L155">		final Token top = operatorStack.peekFirst();</span>
+<span class="fc bfc" id="L156" title="All 4 branches covered.">		return top != null &amp;&amp; top.getSymbol() == Symbol.COMMENT_TOKEN;</span>
 	}
 
 	private boolean thereIsAFunctionAtTheTopOfTheOperatorStack() {
@@ -162,20 +162,20 @@ public class ShuntingYard {
 	}
 
 	private boolean thereIsAnOperatorAtTheTopOfTheOperatorStack() {
-<span class="nc" id="L165">		final Token top = operatorStack.peekFirst();</span>
-<span class="nc bnc" id="L166" title="All 4 branches missed.">		return top != null &amp;&amp; top.getSymbol().isOperator();</span>
+<span class="fc" id="L165">		final Token top = operatorStack.peekFirst();</span>
+<span class="pc bpc" id="L166" title="1 of 4 branches missed.">		return top != null &amp;&amp; top.getSymbol().isOperator();</span>
 	}
 
 	private boolean thereIsAnOperatorAtTheTopOfTheOperatorStackWithGreaterPrecedence(Token token) {
-<span class="nc" id="L170">		final Token top = operatorStack.peekFirst();</span>
-<span class="nc bnc" id="L171" title="All 4 branches missed.">		if (top != null &amp;&amp; top.getSymbol().isOperator()</span>
-<span class="nc bnc" id="L172" title="All 2 branches missed.">				&amp;&amp; top.getSymbol().getPriority() &gt; token.getSymbol().getPriority())</span>
-<span class="nc" id="L173">			return true;</span>
-<span class="nc" id="L174">		return false;</span>
+<span class="fc" id="L170">		final Token top = operatorStack.peekFirst();</span>
+<span class="fc bfc" id="L171" title="All 4 branches covered.">		if (top != null &amp;&amp; top.getSymbol().isOperator()</span>
+<span class="fc bfc" id="L172" title="All 2 branches covered.">				&amp;&amp; top.getSymbol().getPriority() &gt; token.getSymbol().getPriority())</span>
+<span class="fc" id="L173">			return true;</span>
+<span class="fc" id="L174">		return false;</span>
 	}
 
 	public final List&lt;Token&gt; getOuputQueue() {
-<span class="nc" id="L178">		return MyCollections.unmodifiableList(ouputQueue);</span>
+<span class="fc" id="L178">		return MyCollections.unmodifiableList(ouputQueue);</span>
 	}
 
 }

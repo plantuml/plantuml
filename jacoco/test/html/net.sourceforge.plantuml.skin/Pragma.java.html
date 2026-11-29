@@ -60,7 +60,7 @@ public class Pragma implements WarningHandler {
 	public void define(String keyName, String value) {
 <span class="fc" id="L61">		final PragmaKey key = PragmaKey.lazyFrom(keyName);</span>
 <span class="fc bfc" id="L62" title="All 2 branches covered.">		if (key != null) {</span>
-<span class="pc bpc" id="L63" title="3 of 4 branches missed.">			if (value == null &amp;&amp; key.getDefaultValue() != null)</span>
+<span class="pc bpc" id="L63" title="1 of 4 branches missed.">			if (value == null &amp;&amp; key.getDefaultValue() != null)</span>
 <span class="nc" id="L64">				value = key.getDefaultValue();</span>
 <span class="fc" id="L65">			values.put(key, value);</span>
 		}

@@ -47,79 +47,79 @@ import net.sourceforge.plantuml.style.ISkinParam;
 
 public class ETileOneOrMore extends ETile {
 
-<span class="nc" id="L50">	private final double deltax = 15;</span>
-<span class="nc" id="L51">	private final double deltay = 12;</span>
+<span class="fc" id="L50">	private final double deltax = 15;</span>
+<span class="fc" id="L51">	private final double deltay = 12;</span>
 	private final ETile orig;
 	private final UText loop;
 	private final FontConfiguration fc;
 
-<span class="nc" id="L56">	public ETileOneOrMore(ETile orig, String loop, FontConfiguration fc, ISkinParam skinParam) {</span>
-<span class="nc" id="L57">		this.orig = orig;</span>
-<span class="nc" id="L58">		this.fc = fc;</span>
-<span class="nc bnc" id="L59" title="All 2 branches missed.">		this.loop = loop == null ? null : UText.build(loop, fc);</span>
-<span class="nc" id="L60">	}</span>
+<span class="fc" id="L56">	public ETileOneOrMore(ETile orig, String loop, FontConfiguration fc, ISkinParam skinParam) {</span>
+<span class="fc" id="L57">		this.orig = orig;</span>
+<span class="fc" id="L58">		this.fc = fc;</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">		this.loop = loop == null ? null : UText.build(loop, fc);</span>
+<span class="fc" id="L60">	}</span>
 
 	public ETileOneOrMore(ETile orig) {
-<span class="nc" id="L63">		this(orig, null, null, null);</span>
-<span class="nc" id="L64">	}</span>
+<span class="fc" id="L63">		this(orig, null, null, null);</span>
+<span class="fc" id="L64">	}</span>
 
 	@Override
 	public double getH1(StringBounder stringBounder) {
-<span class="nc" id="L68">		double h1 = deltay + orig.getH1(stringBounder);</span>
-<span class="nc bnc" id="L69" title="All 2 branches missed.">		if (loop != null)</span>
-<span class="nc" id="L70">			h1 += getBraceHeight();</span>
-<span class="nc" id="L71">		return h1;</span>
+<span class="fc" id="L68">		double h1 = deltay + orig.getH1(stringBounder);</span>
+<span class="fc bfc" id="L69" title="All 2 branches covered.">		if (loop != null)</span>
+<span class="fc" id="L70">			h1 += getBraceHeight();</span>
+<span class="fc" id="L71">		return h1;</span>
 	}
 
 	private double getBraceHeight() {
-<span class="nc bnc" id="L75" title="All 2 branches missed.">		if (loop == null)</span>
-<span class="nc" id="L76">			return 0;</span>
-<span class="nc" id="L77">		return 15;</span>
+<span class="fc bfc" id="L75" title="All 2 branches covered.">		if (loop == null)</span>
+<span class="fc" id="L76">			return 0;</span>
+<span class="fc" id="L77">		return 15;</span>
 	}
 
 	@Override
 	public double getH2(StringBounder stringBounder) {
-<span class="nc" id="L82">		return orig.getH2(stringBounder);</span>
+<span class="fc" id="L82">		return orig.getH2(stringBounder);</span>
 	}
 
 	@Override
 	public double getWidth(StringBounder stringBounder) {
-<span class="nc" id="L87">		return orig.getWidth(stringBounder) + 2 * deltax;</span>
+<span class="fc" id="L87">		return orig.getWidth(stringBounder) + 2 * deltax;</span>
 	}
 
 	@Override
 	public void drawU(UGraphic ug) {
-<span class="nc" id="L92">		final StringBounder stringBounder = ug.getStringBounder();</span>
-<span class="nc" id="L93">		final XDimension2D fullDim = calculateDimension(stringBounder);</span>
+<span class="fc" id="L92">		final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L93">		final XDimension2D fullDim = calculateDimension(stringBounder);</span>
 		if (TRACE)
 			ug.apply(HColors.RED).draw(URectangle.build(fullDim));
 
-<span class="nc" id="L97">		final double h1 = getH1(stringBounder);</span>
+<span class="fc" id="L97">		final double h1 = getH1(stringBounder);</span>
 
-<span class="nc" id="L99">		CornerCurved.createSW(8).drawU(ug.apply(new UTranslate(8, h1)));</span>
-<span class="nc" id="L100">		drawVline(ug, 8, 8 + 5 + getBraceHeight(), h1 - 8);</span>
-<span class="nc" id="L101">		CornerCurved.createNW(8).drawU(ug.apply(new UTranslate(8, 5 + getBraceHeight())));</span>
+<span class="fc" id="L99">		CornerCurved.createSW(8).drawU(ug.apply(new UTranslate(8, h1)));</span>
+<span class="fc" id="L100">		drawVline(ug, 8, 8 + 5 + getBraceHeight(), h1 - 8);</span>
+<span class="fc" id="L101">		CornerCurved.createNW(8).drawU(ug.apply(new UTranslate(8, 5 + getBraceHeight())));</span>
 
-<span class="nc" id="L103">		drawHlineAntiDirected(ug, 5 + getBraceHeight(), deltax, fullDim.getWidth() - deltax, 0.6);</span>
+<span class="fc" id="L103">		drawHlineAntiDirected(ug, 5 + getBraceHeight(), deltax, fullDim.getWidth() - deltax, 0.6);</span>
 
-<span class="nc" id="L105">		CornerCurved.createSE(8).drawU(ug.apply(new UTranslate(fullDim.getWidth() - 8, h1)));</span>
-<span class="nc" id="L106">		drawVline(ug, fullDim.getWidth() - 8, 8 + 5 + getBraceHeight(), h1 - 8);</span>
-<span class="nc" id="L107">		CornerCurved.createNE(8).drawU(ug.apply(new UTranslate(fullDim.getWidth() - 8, 5 + getBraceHeight())));</span>
+<span class="fc" id="L105">		CornerCurved.createSE(8).drawU(ug.apply(new UTranslate(fullDim.getWidth() - 8, h1)));</span>
+<span class="fc" id="L106">		drawVline(ug, fullDim.getWidth() - 8, 8 + 5 + getBraceHeight(), h1 - 8);</span>
+<span class="fc" id="L107">		CornerCurved.createNE(8).drawU(ug.apply(new UTranslate(fullDim.getWidth() - 8, 5 + getBraceHeight())));</span>
 
-<span class="nc" id="L109">		drawHline(ug, h1, 0, deltax);</span>
-<span class="nc" id="L110">		drawHline(ug, h1, fullDim.getWidth() - deltax, fullDim.getWidth());</span>
+<span class="fc" id="L109">		drawHline(ug, h1, 0, deltax);</span>
+<span class="fc" id="L110">		drawHline(ug, h1, fullDim.getWidth() - deltax, fullDim.getWidth());</span>
 
-<span class="nc" id="L112">		orig.drawU(ug.apply(new UTranslate(deltax, deltay + getBraceHeight())));</span>
+<span class="fc" id="L112">		orig.drawU(ug.apply(new UTranslate(deltax, deltay + getBraceHeight())));</span>
 
-<span class="nc bnc" id="L114" title="All 2 branches missed.">		if (loop != null) {</span>
-<span class="nc" id="L115">			new Brace(fullDim.getWidth(), 10).drawU(ug.apply(new UTranslate(0, 10)));</span>
-<span class="nc" id="L116">			final XDimension2D dimText = stringBounder.calculateDimension(fc.getFont(), loop.getText());</span>
-<span class="nc" id="L117">			final double descent = stringBounder.getDescent(fc.getFont(), loop.getText());</span>
-<span class="nc" id="L118">			ug.apply(new UTranslate((fullDim.getWidth() - dimText.getWidth()) / 2, descent)).draw(loop);</span>
+<span class="fc bfc" id="L114" title="All 2 branches covered.">		if (loop != null) {</span>
+<span class="fc" id="L115">			new Brace(fullDim.getWidth(), 10).drawU(ug.apply(new UTranslate(0, 10)));</span>
+<span class="fc" id="L116">			final XDimension2D dimText = stringBounder.calculateDimension(fc.getFont(), loop.getText());</span>
+<span class="fc" id="L117">			final double descent = stringBounder.getDescent(fc.getFont(), loop.getText());</span>
+<span class="fc" id="L118">			ug.apply(new UTranslate((fullDim.getWidth() - dimText.getWidth()) / 2, descent)).draw(loop);</span>
 //			final TextBlock icon = OpenIcon.retrieve(&quot;loop-circular&quot;).asTextBlock(fc.getColor(), 1.5);
 //			icon.drawU(ug);
 		}
-<span class="nc" id="L122">	}</span>
+<span class="fc" id="L122">	}</span>
 
 	@Override
 	public void push(ETile tile) {
