@@ -151,6 +151,7 @@ tasks.register("npmPackage") {
 			"viz-global.js",
 			"emoji.js",
 			"openiconic.js",
+			"sprites.js",
 			"themes.js",
 			"main.js",
 			"plantuml-codec.js",
@@ -309,6 +310,7 @@ tasks.register("npmPackageNowasm") {
 		val include = listOf(
 			"emoji.js",
 			"openiconic.js",
+			"sprites.js",
 			"themes.js",
 			"main.js",
 			"plantuml-codec.js",

@@ -56,6 +56,7 @@ import net.sourceforge.plantuml.svg.parser.ISvgSpriteParser;
 import net.sourceforge.plantuml.svg.parser.SvgSpriteParserFactory;
 // ::comment when JAVA8
 import net.sourceforge.plantuml.teavm.c.EmbeddedFiles;
+import net.sourceforge.plantuml.teavm.js.SpritesJs;
 // ::done
 import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.utils.Log;
@@ -105,6 +106,9 @@ public class SpriteImage implements Sprite {
 		// The C build embeds the SVG sprites (src/main/resources/sprites)
 		if (TeaVM.isC())
 			return fromEmbedded(name);
+		// The browser build reads the SVG sprites from sprites.js
+		if (TeaVM.isTeaVM())
+			return fromJs(name);
 		// ::done
 		if (TeaVM.isTeaVM())
 			return null;
@@ -129,6 +133,17 @@ public class SpriteImage implements Sprite {
 	}
 
 	// ::comment when JAVA8
+	private static Sprite fromJs(String name) {
+		if (name.endsWith(".png") || name.endsWith(".svg"))
+			throw new IllegalArgumentException();
+
+		final String svg = SpritesJs.getSvg(name);
+		if (svg == null)
+			return null;
+
+		return SvgSpriteParserFactory.create(svg);
+	}
+
 	private static Sprite fromEmbedded(String name) {
 		if (name.endsWith(".png") || name.endsWith(".svg"))
 			throw new IllegalArgumentException();

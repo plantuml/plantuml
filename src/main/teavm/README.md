@@ -33,7 +33,7 @@ build/generated/teavm/js/
 ```
 
 This flat layout is a public contract: `ScriptLoaderJs` fetches
-`<lib>.min.js`, `themes.js`, `emoji.js` and `openiconic.js` relative to the page
+`<lib>.min.js`, `themes.js`, `emoji.js`, `openiconic.js` and `sprites.js` relative to the page
 (or to `PLANTUML_STDLIB_BASE`), `PLANTUML_STDLIB_LOADER` hooks receive those bare
 names, and the integration docs tell hosts to deploy the files side by side.
 **Do not change it** when reorganizing this folder: only the Gradle copy rules
@@ -54,6 +54,7 @@ from copying ~100 MB on every build.
 | `emoji.js` | `Emoji.main()` (generator code is commented out in `net.sourceforge.plantuml.emoji.Emoji`) |
 | `jlatexmath.js` | `java net.sourceforge.plantuml.math.JlatexmathJsGenerator` (guarded by `JlatexmathJsTest`; GPL, not in the MIT package) |
 | `openiconic.js` | `OpenIconic.main()` (generator code is commented out in `net.sourceforge.plantuml.openiconic.OpenIconic`) |
+| `sprites.js` | `java net.sourceforge.plantuml.klimt.sprite.SpritesJsGenerator` (the SVG sprites of `src/main/resources/sprites`, such as the ArchiMate icons; guarded by `SpritesJsTest`) |
 
 **`stdlib/`** — in a plantuml-stdlib checkout, `gradlew run` (which chains
 `runJs` and `minifyJavaScript`) writes the bundles to `output-js-min/`; copy the

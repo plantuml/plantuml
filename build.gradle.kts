@@ -941,7 +941,7 @@ tasks.register("teavm") {
 		// PLANTUML_STDLIB_LOADER hooks and the integration docs rely on.
 		copy {
 			from(teavmSrcDir.dir("web"))        // hand-written pages/scripts (keeps preview/)
-			from(teavmSrcDir.dir("generated"))  // themes.js, emoji.js, openiconic.js, jlatexmath.js (GPL: not in the other license variants)
+			from(teavmSrcDir.dir("generated"))  // themes.js, emoji.js, openiconic.js, sprites.js, jlatexmath.js (GPL: not in the other license variants)
 			from(teavmSrcDir.dir("stdlib"))     // <lib>.min.js from plantuml-stdlib
 			from(teavmSrcDir.dir("vendor")) {   // third-party code
 				// viz-global.js is historically loaded from the root
@@ -1129,6 +1129,7 @@ tasks.register("npmPackage") {
 			"emoji.js",
 			"jlatexmath.js",
 			"openiconic.js",
+			"sprites.js",
 			"themes.js",
 			"main.js",
 			"plantuml-codec.js",
@@ -1169,6 +1170,7 @@ tasks.register("npmPackage") {
 			    "./emoji.js": "./emoji.js",
 			    "./jlatexmath.js": "./jlatexmath.js",
 			    "./openiconic.js": "./openiconic.js",
+			    "./sprites.js": "./sprites.js",
 			    "./themes.js": "./themes.js",
 			    "./package.json": "./package.json"
 			  },
@@ -1178,6 +1180,7 @@ tasks.register("npmPackage") {
 			    "emoji.js",
 			    "jlatexmath.js",
 			    "openiconic.js",
+			    "sprites.js",
 			    "themes.js",
 			    "main.js",
 			    "plantuml-codec.js",
@@ -1215,7 +1218,7 @@ tasks.register("npmPackage") {
 			  },
 			  "author": "Arnaud Roques",
 			  "license": "GPL-3.0-or-later",
-			  "sideEffects": ["./viz-global.js", "./emoji.js", "./jlatexmath.js", "./openiconic.js", "./themes.js"]
+			  "sideEffects": ["./viz-global.js", "./emoji.js", "./jlatexmath.js", "./openiconic.js", "./sprites.js", "./themes.js"]
 			}
 		""".trimIndent()
 		file("$pkgDir/package.json").writeText(packageJson + "\n")
@@ -1276,6 +1279,10 @@ tasks.register("npmPackage") {
 			  `globalThis.PLANTUML_THEMES` yourself, e.g. inside a Web Worker. Without it,
 			  `!theme` renders the diagram unthemed and warns on the console; an unknown
 			  theme name in a loaded themes.js still reports "Cannot load theme"
+			- `sprites.js` -- the built-in SVG sprites, such as the ArchiMate icons of
+			  `!include <archimate/Archimate>`, fetched on demand like `themes.js` (or
+			  register `globalThis.PLANTUML_SPRITES`). Without it, ArchiMate elements
+			  show their stereotype text instead of their icon
 			- demo pages: `index.html` (playground, with its `main.js`,
 			  `plantuml-codec.js`, `zoom.js` and `vendor/fflate`), `index-basic.html`,
 			  `index-basic-dark.html`, `index-collection.html`, and two GitHub

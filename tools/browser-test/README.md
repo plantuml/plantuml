@@ -57,6 +57,18 @@ There are no golden files. The expected rendering for a theme is derived from th
 text, read out of the `themes.js` being tested, so adding or editing a theme needs no fixture
 update.
 
+## check-sprites.js
+
+Checks that the built-in sprites (the ArchiMate icons of `!include <archimate/Archimate>`) work in
+the browser engine. The browser build has no classpath, so it reads the SVG sprites from
+`src/main/teavm/generated/sprites.js` (written by `SpritesJsGenerator`, deployed next to the
+engine and fetched on demand). The script checks that:
+
+- the ArchiMate elements show their icon and hide their stereotype text, as the Java build does,
+- `<$archimate/business-actor>` draws the icon,
+- without `sprites.js`, the diagram still renders, with the stereotype text, and the missing file
+  is reported on the console.
+
 ## check-background.js
 
 Checks that the document background is painted the way the Java build paints it: a
