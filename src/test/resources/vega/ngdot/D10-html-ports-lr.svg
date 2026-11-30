@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DOT" height="178px" preserveAspectRatio="none" style="width:385px;height:178px;background:#FFFFFF;" version="1.1" viewBox="0 0 385 178" width="385px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <rect fill="#ADD8E6" height="20" style="stroke:none;" width="79.063" x="22.469" y="51.5"/>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="79.063" x="22.469" y="51.5"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="29.575" x="47.213" y="65.389">User</text>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="79.063" x="22.469" y="71.5"/>
+    <text fill="#000" font-size="14" textLength="29.575" x="25.469" y="85.389">id: int</text>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="79.063" x="22.469" y="91.5"/>
+    <text fill="#000" font-size="14" textLength="73.063" x="25.469" y="105.389">name: string</text>
+    <rect fill="#ADD8E6" height="20" style="stroke:none;" width="72.725" x="154.138" y="18.5"/>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="72.725" x="154.138" y="18.5"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="35.7" x="172.65" y="32.389">Order</text>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="51.938" x="154.138" y="38.5"/>
+    <text fill="#000" font-size="14" textLength="10.938" x="174.638" y="52.389">id</text>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="20.787" x="206.075" y="38.5"/>
+    <text fill="#000" font-size="14" textLength="14.787" x="209.075" y="52.389">int</text>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="51.938" x="154.138" y="58.5"/>
+    <text fill="#000" font-size="14" textLength="45.938" x="157.138" y="72.389">user_id</text>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="20.787" x="206.075" y="58.5"/>
+    <text fill="#000" font-size="14" textLength="14.787" x="209.075" y="72.389">int</text>
+    <rect fill="none" height="54" style="stroke:#181818;stroke-width:1;" width="37.85" x="282.213" y="74.5"/>
+    <text fill="#000" font-size="14" textLength="31.85" x="285.213" y="105.389">outer</text>
+    <rect fill="none" height="54" style="stroke:#181818;stroke-width:1;" width="36.725" x="322.063" y="74.5"/>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="24.725" x="328.063" y="80.5"/>
+    <text fill="#000" font-size="14" textLength="18.725" x="331.063" y="94.389">in1</text>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="24.725" x="328.063" y="102.5"/>
+    <text fill="#000" font-size="14" textLength="18.725" x="331.063" y="116.389">in2</text>
+    <rect fill="none" height="48" style="stroke:#181818;stroke-width:1;" width="30.725" x="325.063" y="77.5"/>
+    <rect fill="none" height="60" style="stroke:#181818;stroke-width:1;" width="82.575" x="279.213" y="71.5"/>
+    <path d="M110,81.5 C122.767,81.5 127.27,75.094 136.122,72.059" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="136.668,75.516,146,70.5,135.577,68.602" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M110,103.5 C158.92,103.5 319.083,177.066 342.605,146.072" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="345.955,147.085,345.5,136.5,339.255,145.059" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M235,70.5 C280.2,70.5 335.733,25.543 344.353,56.566" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="340.876,56.967,345.5,66.5,347.83,56.165" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+  </g>
+</svg>

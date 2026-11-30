@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DOT" height="308px" preserveAspectRatio="none" style="width:221px;height:308px;background:#FFFFFF;" version="1.1" viewBox="0 0 221 308" width="221px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <rect fill="#ADD8E6" height="20" style="stroke:none;" width="79.063" x="66.932" y="18.5"/>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="79.063" x="66.932" y="18.5"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="29.575" x="91.676" y="32.389">User</text>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="79.063" x="66.932" y="38.5"/>
+    <text fill="#000" font-size="14" textLength="29.575" x="69.932" y="52.389">id: int</text>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="79.063" x="66.932" y="58.5"/>
+    <text fill="#000" font-size="14" textLength="73.063" x="69.932" y="72.389">name: string</text>
+    <rect fill="#ADD8E6" height="20" style="stroke:none;" width="72.725" x="65.101" y="123.5"/>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="72.725" x="65.101" y="123.5"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="35.7" x="83.614" y="137.389">Order</text>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="51.938" x="65.101" y="143.5"/>
+    <text fill="#000" font-size="14" textLength="10.938" x="85.601" y="157.389">id</text>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="20.787" x="117.039" y="143.5"/>
+    <text fill="#000" font-size="14" textLength="14.787" x="120.039" y="157.389">int</text>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="51.938" x="65.101" y="163.5"/>
+    <text fill="#000" font-size="14" textLength="45.938" x="68.101" y="177.389">user_id</text>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="20.787" x="117.039" y="163.5"/>
+    <text fill="#000" font-size="14" textLength="14.787" x="120.039" y="177.389">int</text>
+    <rect fill="none" height="54" style="stroke:#181818;stroke-width:1;" width="37.85" x="89.176" y="231.5"/>
+    <text fill="#000" font-size="14" textLength="31.85" x="92.176" y="262.389">outer</text>
+    <rect fill="none" height="54" style="stroke:#181818;stroke-width:1;" width="36.725" x="129.026" y="231.5"/>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="24.725" x="135.026" y="237.5"/>
+    <text fill="#000" font-size="14" textLength="18.725" x="138.026" y="251.389">in1</text>
+    <rect fill="none" height="20" style="stroke:#181818;stroke-width:1;" width="24.725" x="135.026" y="259.5"/>
+    <text fill="#000" font-size="14" textLength="18.725" x="138.026" y="273.389">in2</text>
+    <rect fill="none" height="48" style="stroke:#181818;stroke-width:1;" width="30.725" x="132.026" y="234.5"/>
+    <rect fill="none" height="60" style="stroke:#181818;stroke-width:1;" width="82.575" x="86.176" y="228.5"/>
+    <path d="M57.464,48.5 C4.539,48.5 -0.525,160.126 45.566,174.075" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="45.067,177.539,55.464,175.5,46.065,170.61" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M155.464,70.5 C197.776,70.5 220.629,245.154 187.847,272.043" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="186.637,268.759,178.464,275.5,189.057,275.327" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M131.464,188 C131.464,202.513 144.355,205.013 149.937,214.324" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="146.551,215.209,152.464,224,153.324,213.44" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+  </g>
+</svg>

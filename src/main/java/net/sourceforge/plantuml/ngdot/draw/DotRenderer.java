@@ -60,6 +60,10 @@ import net.sourceforge.plantuml.ngdot.attr.DotColors;
 import net.sourceforge.plantuml.ngdot.attr.DotNumbers;
 import net.sourceforge.plantuml.ngdot.attr.DotStyle;
 import net.sourceforge.plantuml.ngdot.attr.RecordLabel;
+import net.sourceforge.plantuml.ngdot.html.HtmlBlock;
+import net.sourceforge.plantuml.ngdot.html.HtmlLabel;
+import net.sourceforge.plantuml.ngdot.html.HtmlPorts;
+import net.sourceforge.plantuml.ngdot.html.HtmlSyntaxException;
 import net.sourceforge.plantuml.ngdot.layout.LayoutInput;
 import net.sourceforge.plantuml.ngdot.layout.LayoutResult.ClusterBox;
 import net.sourceforge.plantuml.ngdot.layout.LayoutResult.EdgeRoute;
@@ -74,6 +78,7 @@ import net.sourceforge.plantuml.ngdot.model.DotEdge;
 import net.sourceforge.plantuml.ngdot.model.DotGraph;
 import net.sourceforge.plantuml.ngdot.model.DotNode;
 import net.sourceforge.plantuml.ngdot.model.DotSubgraph;
+import net.sourceforge.plantuml.ngdot.model.DotValue;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.SName;
@@ -110,7 +115,7 @@ public final class DotRenderer implements TextBlock {
 	private final Map<DotNode, NodeLook> nodeLooks = new HashMap<DotNode, NodeLook>();
 	private final Map<DotEdge, EdgeLook> edgeLooks = new HashMap<DotEdge, EdgeLook>();
 	private final Map<DotSubgraph, ClusterLook> clusterLooks = new HashMap<DotSubgraph, ClusterLook>();
-	private DotLabel graphLabel;
+	private TextBlock graphLabel;
 
 	private LayoutResult layout;
 	private Frame frame;
@@ -165,6 +170,29 @@ public final class DotRenderer implements TextBlock {
 		return result.isEmpty() ? null : result;
 	}
 
+	/**
+	 * The label of an attribute: an HTML-like label when it is one, otherwise
+	 * the text with its escapes resolved. As in Graphviz, an HTML-like label
+	 * that cannot be parsed is drawn as plain text, and the escapes ({@code \N}...)
+	 * are not resolved in an HTML-like label.
+	 *
+	 * @param style the style giving the color of the borders of a table
+	 */
+	private TextBlock label(DotAttributes attributes, String name, String defaultText, FontConfiguration font,
+			Style style, String nodeName, String tail, String head, String edgeName) {
+		final DotValue value = attributes.get(name);
+		if (value != null && value.isHtml()) {
+			try {
+				final HtmlLabel html = HtmlLabel.parse(value.getText());
+				return new HtmlBlock(html, font, colorSet(), style.value(PName.LineColor).asColor(colorSet()));
+			} catch (HtmlSyntaxException e) {
+				return label(value.getText(), font);
+			}
+		}
+		final String text = value == null ? defaultText : value.getText();
+		return label(DotLabel.substitute(text, nodeName, graphName(), tail, head, edgeName), font);
+	}
+
 	private String graphName() {
 		return graph.getId() == null ? "" : graph.getId();
 	}
@@ -174,7 +202,7 @@ public final class DotRenderer implements TextBlock {
 
 	static final class NodeLook {
 		NodeShape shape;
-		DotLabel label;
+		TextBlock label;
 		int peripheries;
 		HColor line;
 		HColor fill;
@@ -194,9 +222,9 @@ public final class DotRenderer implements TextBlock {
 		double arrowsize;
 		ArrowShape headArrow;
 		ArrowShape tailArrow;
-		DotLabel label;
-		DotLabel headLabel;
-		DotLabel tailLabel;
+		TextBlock label;
+		TextBlock headLabel;
+		TextBlock tailLabel;
 	}
 
 	static final class ClusterLook {
@@ -204,7 +232,7 @@ public final class DotRenderer implements TextBlock {
 		HColor fill;
 		UStroke stroke;
 		DotStyle style;
-		DotLabel label;
+		TextBlock label;
 		char labeljust;
 	}
 
@@ -228,8 +256,8 @@ public final class DotRenderer implements TextBlock {
 				prepareCluster(input, subgraph, stringBounder);
 
 		final DotAttributes attributes = graph.getAttributes();
-		graphLabel = label(DotLabel.substitute(attributes.getString("label"), null, graphName(), null, null, null),
-				font(clusterStyle, attributes, "fontsize", "fontcolor"));
+		graphLabel = label(attributes, "label", null, font(clusterStyle, attributes, "fontsize", "fontcolor"),
+				clusterStyle, null, null, null, null);
 		return input;
 	}
 
@@ -241,14 +269,17 @@ public final class DotRenderer implements TextBlock {
 		if (look.shape == null)
 			look.shape = NodeShape.ELLIPSE;
 		look.style = DotStyle.of(attributes);
+		// A record with an HTML-like label is drawn as a box with that label
+		final DotValue labelValue = attributes.get("label");
+		if (look.shape.isRecord() && labelValue != null && labelValue.isHtml())
+			look.shape = NodeShape.BOX;
 
 		XDimension2D labelDim = new XDimension2D(0, 0);
 		if (look.shape.isRecord()) {
 			prepareRecord(look, node);
 		} else if (look.shape.hasLabel()) {
-			final String text = DotLabel.substitute(attributes.getString("label", "\\N"), node.getId(), graphName(),
-					null, null, null);
-			look.label = label(text, font(nodeStyle, attributes, "fontsize", "fontcolor"));
+			look.label = label(attributes, "label", "\\N", font(nodeStyle, attributes, "fontsize", "fontcolor"),
+					nodeStyle, node.getId(), null, null, null);
 			if (look.label != null)
 				labelDim = look.label.calculateDimension(stringBounder);
 		}
@@ -293,6 +324,13 @@ public final class DotRenderer implements TextBlock {
 		final XDimension2D inner = look.shape.computeSize(labelDim, attributes, square);
 		final XDimension2D outer = NodeShape.withPeripheries(inner, look.peripheries);
 		input.setNode(node, outer, look.shape.getOutline());
+		if (look.label instanceof HtmlBlock && look.shape.getOutline() == LayoutInput.Outline.BOX) {
+			// The ports of the cells are given to Smetana as the fields of a record
+			final List<XDimension2D> fieldSizes = new ArrayList<XDimension2D>();
+			final RecordLabel carrier = HtmlPorts.carrier((HtmlBlock) look.label, outer, leftToRight(), fieldSizes);
+			if (carrier != null)
+				input.setRecord(node, carrier, fieldSizes);
+		}
 		if (look.shape.hasOwnContour()) {
 			final NodeShape shape = look.shape;
 			input.setContour(node, new NodeContour() {
@@ -310,8 +348,7 @@ public final class DotRenderer implements TextBlock {
 	 */
 	private void prepareRecord(NodeLook look, DotNode node) {
 		final DotAttributes attributes = node.getAttributes();
-		final boolean leftToRight = Rankdir.fromString(graph.getAttributes().getString("rankdir"))
-				.isHorizontal() == false;
+		final boolean leftToRight = leftToRight();
 		final String text = DotLabel.substitute(attributes.getString("label", "\\N"), node.getId(), graphName(),
 				null, null, null);
 		RecordLabel record = RecordLabel.parse(text, leftToRight);
@@ -323,6 +360,14 @@ public final class DotRenderer implements TextBlock {
 		for (RecordLabel leaf : record.getLeaves())
 			look.recordLabels.add(DotLabel.create(leaf.getText(), font, skinParam));
 		look.recordMarginX = NodeShape.marginX(attributes);
+	}
+
+	/**
+	 * How Graphviz lays the top-level fields of a record out: side by side with
+	 * TB or BT, stacked with LR or RL.
+	 */
+	private boolean leftToRight() {
+		return Rankdir.fromString(graph.getAttributes().getString("rankdir")).isHorizontal() == false;
 	}
 
 	private void prepareEdge(LayoutInput input, DotEdge edge, StringBounder stringBounder) {
@@ -345,13 +390,10 @@ public final class DotRenderer implements TextBlock {
 		final String tail = edge.getTail().getId();
 		final String head = edge.getHead().getId();
 		final FontConfiguration labelFont = font(edgeStyle, attributes, "fontsize", "fontcolor");
-		look.label = label(DotLabel.substitute(attributes.getString("label"), null, graphName(), tail, head,
-				edgeName(edge)), labelFont);
+		look.label = label(attributes, "label", null, labelFont, edgeStyle, null, tail, head, edgeName(edge));
 		final FontConfiguration portFont = font(edgeStyle, attributes, "labelfontsize", "labelfontcolor");
-		look.headLabel = label(DotLabel.substitute(attributes.getString("headlabel"), null, graphName(), tail, head,
-				edgeName(edge)), portFont);
-		look.tailLabel = label(DotLabel.substitute(attributes.getString("taillabel"), null, graphName(), tail, head,
-				edgeName(edge)), portFont);
+		look.headLabel = label(attributes, "headlabel", null, portFont, edgeStyle, null, tail, head, edgeName(edge));
+		look.tailLabel = label(attributes, "taillabel", null, portFont, edgeStyle, null, tail, head, edgeName(edge));
 		edgeLooks.put(edge, look);
 
 		if (look.label != null)
@@ -381,8 +423,8 @@ public final class DotRenderer implements TextBlock {
 			look.fill = firstNotNull(bgcolor, clusterStyle.value(PName.BackGroundColor).asColor(colorSet()));
 		look.stroke = look.style.getStroke(clusterStyle.getStroke());
 		look.labeljust = firstChar(attributes.getString("labeljust"), 'c');
-		look.label = label(DotLabel.substitute(attributes.getString("label"), null, graphName(), null, null, null),
-				font(clusterStyle, attributes, "fontsize", "fontcolor"));
+		look.label = label(attributes, "label", null, font(clusterStyle, attributes, "fontsize", "fontcolor"),
+				clusterStyle, null, null, null, null);
 		clusterLooks.put(cluster, look);
 		if (look.label != null)
 			input.setClusterLabel(cluster, look.label.calculateDimension(stringBounder));
@@ -433,7 +475,7 @@ public final class DotRenderer implements TextBlock {
 			final DotAttributes attributes = ent.getKey().getAttributes();
 			for (int side = 0; side < 2; side++) {
 				final boolean head = side == 0;
-				final DotLabel label = head ? look.headLabel : look.tailLabel;
+				final TextBlock label = head ? look.headLabel : look.tailLabel;
 				if (label == null)
 					continue;
 				final XPoint2D center = portLabelCenter(ent.getValue(), head, attributes);

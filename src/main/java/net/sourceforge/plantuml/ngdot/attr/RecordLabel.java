@@ -91,6 +91,16 @@ public final class RecordLabel {
 		return parser.parse(leftToRight, true);
 	}
 
+	/** A text field, for a record built by program. */
+	public static RecordLabel field(String text, String port) {
+		return new RecordLabel(text, port);
+	}
+
+	/** A list of fields, for a record built by program. */
+	public static RecordLabel list(boolean leftToRight, List<RecordLabel> fields) {
+		return new RecordLabel(leftToRight, new ArrayList<RecordLabel>(fields));
+	}
+
 	/**
 	 * A record made of one text field, what Graphviz uses for a bad label.
 	 */

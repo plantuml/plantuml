@@ -1,0 +1,25 @@
+---
+output: svg
+expected-description: (Dot)
+---
+@startdot
+digraph G {
+  node [shape=plaintext];
+  t [label=<
+<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+  <TR><TD ROWSPAN="3" BGCOLOR="yellow">left</TD><TD COLSPAN="3" BGCOLOR="lightgrey">top</TD></TR>
+  <TR><TD>a</TD><TD>b</TD><TD ROWSPAN="2">c</TD></TR>
+  <TR><TD COLSPAN="2">d</TD></TR>
+</TABLE>>];
+  r [label=<<TABLE STYLE="rounded" BGCOLOR="#eeeeff" COLOR="blue" CELLSPACING="4">
+  <TR><TD BORDER="0"><FONT POINT-SIZE="20" COLOR="red">Big</FONT> <I>it</I> <U>u</U> <S>s</S> <O>o</O> x<SUB>2</SUB> y<SUP>3</SUP></TD></TR>
+  <HR/>
+  <TR><TD BORDER="0" ALIGN="LEFT" BALIGN="LEFT">line 1<BR/>a longer line 2<BR ALIGN="RIGHT"/>3</TD><VR/><TD BORDER="0" SIDES="B">sides</TD></TR>
+</TABLE>>];
+  box [shape=box, label=<<B>bold</B> &amp; <FONT COLOR="darkgreen">green</FONT><BR/>second &lt;line&gt;>];
+  bad [shape=box, label=<<B>unclosed>];
+  t -> r [label=<<I>html</I> edge>];
+  r -> box;
+  box -> bad;
+}
+@enddot

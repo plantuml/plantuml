@@ -16,6 +16,7 @@ Provide requirement-based non-regression tests for PlantUML's native DOT rendere
 | R01-R10 | Ranks, groups, clusters, and compass ports |
 | S01-S09 | Colors, styles, shapes, arrows, labels, clusters, and state machines |
 | D01-D06 | Record shapes: fields, nested lists, ports, rank directions |
+| D07-D11 | HTML-like labels: tables, rich text, cell ports; plain labels drawn verbatim |
 
 File names follow `Enn-*`, `Pnn-*`, `Rnn-*`, `Snn-*`, or `Dnn-*`; all fixtures and their reference files are flat in this directory.
 
@@ -65,6 +66,11 @@ File names follow `Enn-*`, `Pnn-*`, `Rnn-*`, `Snn-*`, or `Dnn-*`; all fixtures a
 | D04 — Records bottom to top | D04.01 | `D04-record-rankdir-bt.puml` | With `rankdir=BT` the layout is mirrored but the fields keep their reading order |
 | D05 — Record styles | D05.01 | `D05-record-styles.puml` | `Mrecord`, fill, `\l`/`\r` justification, bad label, empty fields, default label, `width`, `port:compass` |
 | D06 — Hash table | D06.01 | `D06-record-hashtable.puml` | The Graphviz `hashtable` example renders |
+| D07 — HTML table | D07.01 | `D07-html-table.puml` | A table with cell borders, background and left-aligned cells, and a table with the default borders |
+| D08 — HTML spans and styles | D08.01 | `D08-html-spans-and-styles.puml` | Row and column spans, rounded table, rules, `SIDES`, `BALIGN`, rich text (`FONT B I U O S SUB SUP BR`), entities, HTML edge label, invalid HTML drawn as text |
+| D09 — HTML ports | D09.01 | `D09-html-ports.puml` | Edges end on the side of the cells with a `PORT`, nested tables and compass points included |
+| D10 — HTML ports left to right | D10.01 | `D10-html-ports-lr.puml` | The same with `rankdir=LR` |
+| D11 — Plain label markup | D11.01 | `D11-plain-label-markup.puml` | `<b>`, `<color>`... in a label that is not HTML-like are drawn as text |
 
 ## Execution notes
 

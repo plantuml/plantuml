@@ -1,0 +1,24 @@
+---
+output: svg
+expected-description: (Dot)
+---
+@startdot
+digraph ER {
+  rankdir=LR;
+  node [shape=plaintext];
+  user [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0">
+    <TR><TD BGCOLOR="lightblue"><B>User</B></TD></TR>
+    <TR><TD PORT="id" ALIGN="LEFT">id: int</TD></TR>
+    <TR><TD PORT="name" ALIGN="LEFT">name: string</TD></TR>
+  </TABLE>>];
+  order [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0">
+    <TR><TD BGCOLOR="lightblue" COLSPAN="2"><B>Order</B></TD></TR>
+    <TR><TD PORT="oid">id</TD><TD>int</TD></TR>
+    <TR><TD PORT="uid">user_id</TD><TD PORT="uidtype">int</TD></TR>
+  </TABLE>>];
+  nested [label=<<TABLE><TR><TD>outer</TD><TD><TABLE><TR><TD PORT="in1">in1</TD></TR><TR><TD PORT="in2">in2</TD></TR></TABLE></TD></TR></TABLE>>];
+  user:id -> order:uid;
+  user:name:e -> nested:in2;
+  order:uidtype -> nested:in1:n;
+}
+@enddot

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DOT" height="396px" preserveAspectRatio="none" style="width:188px;height:396px;background:#FFFFFF;" version="1.1" viewBox="0 0 188 396" width="188px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <rect fill="#FF0" height="72" style="stroke:none;" width="28.637" x="52.894" y="18"/>
+    <rect fill="none" height="72" style="stroke:#181818;stroke-width:1;" width="28.637" x="52.894" y="18"/>
+    <text fill="#000" font-size="14" textLength="18.637" x="57.894" y="57.889">left</text>
+    <rect fill="#D3D3D3" height="24" style="stroke:none;" width="52.575" x="81.531" y="18"/>
+    <rect fill="none" height="24" style="stroke:#181818;stroke-width:1;" width="52.575" x="81.531" y="18"/>
+    <text fill="#000" font-size="14" textLength="19.425" x="98.106" y="33.889">top</text>
+    <rect fill="none" height="24" style="stroke:#181818;stroke-width:1;" width="17.788" x="81.531" y="42"/>
+    <text fill="#000" font-size="14" x="86.531" y="57.889">a</text>
+    <rect fill="none" height="24" style="stroke:#181818;stroke-width:1;" width="17.788" x="99.319" y="42"/>
+    <text fill="#000" font-size="14" x="104.319" y="57.889">b</text>
+    <rect fill="none" height="48" style="stroke:#181818;stroke-width:1;" width="17" x="117.106" y="42"/>
+    <text fill="#000" font-size="14" x="122.106" y="69.889">c</text>
+    <rect fill="none" height="24" style="stroke:#181818;stroke-width:1;" width="35.575" x="81.531" y="66"/>
+    <text fill="#000" font-size="14" x="95.425" y="81.889">d</text>
+    <rect fill="#EEF" height="84" rx="6" ry="6" style="stroke:none;" width="142.875" x="22.063" y="147"/>
+    <text fill="#F00" font-size="20" textLength="29" x="29.063" y="169.556">Big</text>
+    <text fill="#000" font-size="14" x="58.063" y="169.556"> </text>
+    <text fill="#000" font-size="14" font-style="italic" textLength="7" x="58.063" y="169.556">it</text>
+    <text fill="#000" font-size="14" x="65.063" y="169.556"> </text>
+    <text fill="#000" font-size="14" text-decoration="underline" x="65.063" y="169.556">u</text>
+    <text fill="#000" font-size="14" x="72.85" y="169.556"> </text>
+    <text fill="#000" font-size="14" text-decoration="line-through" x="72.85" y="169.556">s</text>
+    <text fill="#000" font-size="14" x="79.85" y="169.556"> </text>
+    <text fill="#000" font-size="14" x="79.85" y="169.556">o</text>
+    <line style="stroke:#000;stroke-width:1;" x1="79.85" x2="87.637" y1="159.667" y2="159.667"/>
+    <text fill="#000" font-size="14" x="87.638" y="169.556">x</text>
+    <text fill="#000" font-size="14" x="94.638" y="173.756">2</text>
+    <text fill="#000" font-size="14" x="102.425" y="169.556">y</text>
+    <text fill="#000" font-size="14" x="109.425" y="163.956">3</text>
+    <text fill="#000" font-size="14" textLength="29.662" x="29.063" y="192.889">line 1</text>
+    <text fill="#000" font-size="14" textLength="76.388" x="29.063" y="206.889">a longer line 2</text>
+    <text fill="#000" font-size="14" x="29.063" y="220.889">3</text>
+    <text fill="#000" font-size="14" textLength="32.725" x="125.212" y="206.889">sides</text>
+    <line style="stroke:#00F;stroke-width:1;" x1="23.063" x2="163.938" y1="178" y2="178"/>
+    <line style="stroke:#00F;stroke-width:1;" x1="121.212" x2="121.212" y1="178" y2="228"/>
+    <rect fill="none" height="84" rx="6" ry="6" style="stroke:#00F;stroke-width:1;" width="142.875" x="22.063" y="147"/>
+    <rect fill="#F1F1F1" height="36" style="stroke:#181818;stroke-width:0.5;" width="99" x="44" y="272"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="26.513" x="57.669" y="286.889">bold</text>
+    <text fill="#000" font-size="14" x="84.181" y="286.889">&amp;</text>
+    <text fill="#006400" font-size="14" textLength="35.788" x="93.544" y="286.889">green</text>
+    <text fill="#000" font-size="14" textLength="83.475" x="51.762" y="300.889">second &lt;line&gt;</text>
+    <rect fill="#F1F1F1" height="36" style="stroke:#181818;stroke-width:0.5;" width="98" x="44.5" y="345"/>
+    <text fill="#000" font-size="14" textLength="81.9" x="52.55" y="366.889">&lt;B&gt;unclosed</text>
+    <path d="M93.5,94.185 C93.5,106.201 93.5,119.656 93.5,132.543" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="90,132.543,93.5,142.543,97,132.543" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M93.5,235.154 C93.5,244.278 93.5,253.601 93.5,261.869" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="90,261.869,93.5,271.869,97,261.869" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M93.5,308.187 C93.5,316.223 93.5,325.982 93.5,334.971" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="90,334.971,93.5,344.971,97,334.971" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <text fill="#000" font-size="13" font-style="italic" textLength="24.538" x="93.769" y="122.111">html</text>
+    <text fill="#000" font-size="13" textLength="28.925" x="118.306" y="122.111">edge</text>
+  </g>
+</svg>
