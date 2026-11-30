@@ -77,6 +77,10 @@ public class SvekNode implements XNode {
 		return entityPosition;
 	}
 
+	public Entity getEntity() {
+		return leaf;
+	}
+
 	private Cluster cluster;
 
 	public final Cluster getCluster() {

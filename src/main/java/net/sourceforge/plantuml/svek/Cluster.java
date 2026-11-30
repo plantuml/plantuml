@@ -56,6 +56,7 @@ import net.sourceforge.plantuml.abel.CucaNote;
 import net.sourceforge.plantuml.abel.Entity;
 import net.sourceforge.plantuml.abel.EntityPosition;
 import net.sourceforge.plantuml.abel.GroupType;
+import net.sourceforge.plantuml.abel.Link;
 import net.sourceforge.plantuml.abel.Together;
 import net.sourceforge.plantuml.core.DiagramType;
 import net.sourceforge.plantuml.decoration.symbol.USymbol;
@@ -81,6 +82,7 @@ import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
 import net.sourceforge.plantuml.klimt.geom.MagneticBorder;
 import net.sourceforge.plantuml.klimt.geom.MagneticBorderNone;
 import net.sourceforge.plantuml.klimt.geom.Moveable;
+import net.sourceforge.plantuml.klimt.geom.Rankdir;
 import net.sourceforge.plantuml.klimt.geom.RectangleArea;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.geom.XPoint2D;
@@ -460,11 +462,54 @@ public class Cluster implements Moveable {
 			frontierCalculator.ensureMinWidth(getTitleAndAttributeWidth() + 10);
 
 		this.rectangleArea = frontierCalculator.getSuggestedPosition();
+		snapOutputPinsToBorder();
 
 		final double widthTitle = clusterHeader.getTitle().calculateDimension(stringBounder).getWidth();
 		final double minX = rectangleArea.getMinX();
 		final double minY = rectangleArea.getMinY();
 		this.xyTitle = new XPoint2D(minX + ((rectangleArea.getWidth() - widthTitle) / 2), minY + IEntityImage.MARGIN);
+	}
+
+	// State pins (<<outputPin>>, <<exitpoint>>) can sit above the bottom edge:
+	// that edge is padding below the deepest node, and ranking has no node to
+	// pull from there (issue QA-18662), so the component-style content edges do
+	// not transfer. Move each snappable pin onto the border — the place
+	// FrontierCalculator would keep if the pin were the lowest point. A pin with
+	// a visible incident link is skipped: its drawn path was routed to the old
+	// position and cannot be re-routed here. A pin already on the border gets a
+	// zero delta, so the extra call from SvekEdge.solveLine is a no-op. PORTOUT
+	// is excluded: its ranking fix already pins it to the border (#2457 family).
+	public void snapOutputPinToBorder(SvekNode sh) {
+		final RectangleArea area = this.rectangleArea;
+		if (area == null)
+			return;
+
+		final EntityPosition pos = sh.getEntityPosition();
+		if (pos == EntityPosition.PORTOUT || EntityPosition.getOutputs().contains(pos) == false)
+			return;
+
+		if (hasVisibleIncidentLink(sh))
+			return;
+
+		final XPoint2D center = sh.getRectangleArea().getPointCenter();
+		if (skinParam.getRankdir() == Rankdir.LEFT_TO_RIGHT)
+			sh.moveDelta(area.getMaxX() - center.getX(), 0);
+		else
+			sh.moveDelta(0, area.getMaxY() - center.getY());
+	}
+
+	private void snapOutputPinsToBorder() {
+		for (SvekNode sh : nodes)
+			snapOutputPinToBorder(sh);
+	}
+
+	private boolean hasVisibleIncidentLink(SvekNode sh) {
+		final Entity ent = sh.getEntity();
+		for (Link link : diagram.getLinks())
+			if (link.contains(ent) && link.isInvis() == false && link.isHidden() == false)
+				return true;
+
+		return false;
 	}
 
 	private void drawSwinLinesState(UGraphic ug, HColor borderColor, TextBlock title) {
