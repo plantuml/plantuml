@@ -3,13 +3,17 @@
 // (TeaVM) engine.
 //
 // usage: node check-sprites.js target=<dir-or-js>
-//   target   a directory containing plantuml.js (viz-global.js, sprites.js and archimate.min.js
-//            are served from there too), or a path to the engine .js file itself
+//   target   a directory containing plantuml.js (viz-global.js and sprites.js are served from
+//            there too), or a path to the engine .js file itself
 //
 // The browser build has no classpath: SpriteImage.fromInternal reads the SVG sprites from
 // sprites.js (written by SpritesJsGenerator), fetched on demand. Without it, an ArchiMate element
 // shows its stereotype text («business-actor») instead of its icon, as it did before sprites.js
 // existed. Every check runs; the exit code is non-zero if any failed.
+//
+// The diagrams use the native `archimate` command, which the stdlib macros (Business_Actor...)
+// expand to, so that no stdlib bundle is needed: the npm package, which this check also runs on,
+// does not ship them.
 const fs = require('fs');
 const path = require('path');
 const { createCheckReporter, isErrorImage } = require('../lib/browser-check');
@@ -21,11 +25,11 @@ const scriptName = path.basename(__filename, '.js');
 const { dir, file } = parseTargetArg(process.argv, `node ${scriptName}.js target=<dir-or-js>`);
 const pw = loadPlaywright();
 
-for (const needed of ['sprites.js', 'archimate.min.js'])
-  if (!fs.existsSync(path.join(dir, needed))) {
-    console.error(needed + ' not found next to the engine in ' + dir);
-    process.exit(2);
-  }
+if (!fs.existsSync(path.join(dir, 'sprites.js'))) {
+  console.error('sprites.js not found next to the engine in ' + dir);
+  console.error('It is produced by SpritesJsGenerator and copied by the teavm and npmPackage tasks.');
+  process.exit(2);
+}
 
 const pageHtml = createModulePageHtml({
   modulePath: `/${file}`,
@@ -42,9 +46,12 @@ const server = createMountedServer({
 
 const { check, finish } = createCheckReporter();
 
-const archimate = ['@startuml', '!include <archimate/Archimate>',
-  'Business_Actor(a, "Customer")', 'Business_Service(s, "Service")',
-  'Rel_Serving(s, a, "serves")', '@enduml'];
+// What Business_Actor(a, "Customer") and Business_Service(s, "Service") of
+// <archimate/Archimate> expand to
+const archimate = ['@startuml',
+  'archimate #Business "Customer" <<business-actor>> as a',
+  'archimate #Business "Service" <<business-service>> as s',
+  's -down-> a : serves', '@enduml'];
 const sprite = ['@startuml', 'rectangle "<$archimate/business-actor>" as r', '@enduml'];
 
 // The stereotype text, as drawn when the icon is missing (guillemets or chevrons).
