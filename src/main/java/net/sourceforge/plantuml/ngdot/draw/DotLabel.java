@@ -165,8 +165,16 @@ public final class DotLabel implements TextBlock {
 
 	@Override
 	public void drawU(UGraphic ug) {
+		drawU(ug, calculateDimension(ug.getStringBounder()).getWidth());
+	}
+
+	/**
+	 * Draws the lines in a space of the given width, which may be larger than
+	 * the label: the lines ending with {@code \l} go to its left side, those
+	 * ending with {@code \r} to its right side, the others to its middle.
+	 */
+	public void drawU(UGraphic ug, double width) {
 		final StringBounder stringBounder = ug.getStringBounder();
-		final double width = calculateDimension(stringBounder).getWidth();
 		double y = 0;
 		for (int i = 0; i < lines.size(); i++) {
 			final TextBlock line = lines.get(i);

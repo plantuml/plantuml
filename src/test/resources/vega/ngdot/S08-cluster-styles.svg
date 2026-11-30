@@ -12,28 +12,6 @@
     <rect fill="none" height="146" style="stroke:#181818;stroke-width:2;" width="101" x="297" y="44"/>
     <text fill="#000" font-size="14" textLength="84" x="305.5" y="182.889">label at bottom</text>
     <rect fill="#D3D3D3" height="124" style="stroke:#181818;stroke-width:1;" width="70" x="312" y="364"/>
-    <path d="M84,88.303 C84,96.02 84,105.293 84,113.896" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <polygon fill="#181818" points="80.5,113.896,84,123.896,87.5,113.896" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <path d="M84,264.303 C84,272.02 84,281.293 84,289.896" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <polygon fill="#181818" points="80.5,289.896,84,299.896,87.5,289.896" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <path d="M213,88.303 C213,96.02 213,105.293 213,113.896" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <polygon fill="#181818" points="209.5,113.896,213,123.896,216.5,113.896" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <path d="M213,264.303 C213,272.02 213,281.293 213,289.896" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <polygon fill="#181818" points="209.5,289.896,213,299.896,216.5,289.896" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <path d="M347,88.303 C347,96.02 347,105.293 347,113.896" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <polygon fill="#181818" points="343.5,113.896,347,123.896,350.5,113.896" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <path d="M347,264.303 C347,272.02 347,281.293 347,289.896" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <polygon fill="#181818" points="343.5,289.896,347,299.896,350.5,289.896" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <path d="M347,408.303 C347,416.02 347,425.293 347,433.896" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <polygon fill="#181818" points="343.5,433.896,347,443.896,350.5,433.896" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <path d="M84,160.303 C84,176.091 84,199.677 84,217.953" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <polygon fill="#181818" points="80.5,217.953,84,227.953,87.5,217.953" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <path d="M213,160.303 C213,176.091 213,199.677 213,217.953" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <polygon fill="#181818" points="209.5,217.953,213,227.953,216.5,217.953" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <path d="M347,160.303 C347,176.091 347,199.677 347,217.953" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <polygon fill="#181818" points="343.5,217.953,347,227.953,350.5,217.953" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <path d="M347,336.303 C347,344.02 347,353.293 347,361.896" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <polygon fill="#181818" points="343.5,361.896,347,371.896,350.5,361.896" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
     <ellipse cx="84" cy="70" fill="#FFF" rx="27" ry="18" style="stroke:#FFF;stroke-width:0.5;"/>
     <text fill="#000" font-size="14" textLength="15.575" x="76.213" y="73.889">a1</text>
     <ellipse cx="84" cy="142" fill="#FFF" rx="27" ry="18" style="stroke:#FFF;stroke-width:0.5;"/>
@@ -62,5 +40,27 @@
     <text fill="#000" font-size="14" textLength="15.575" x="339.213" y="393.889">g1</text>
     <ellipse cx="347" cy="462" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
     <text fill="#000" font-size="14" textLength="15.575" x="339.213" y="465.889">g2</text>
+    <path d="M84,88.303 C84,96.02 84,105.293 84,113.896" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="80.5,113.896,84,123.896,87.5,113.896" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M84,264.303 C84,272.02 84,281.293 84,289.896" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="80.5,289.896,84,299.896,87.5,289.896" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M213,88.303 C213,96.02 213,105.293 213,113.896" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="209.5,113.896,213,123.896,216.5,113.896" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M213,264.303 C213,272.02 213,281.293 213,289.896" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="209.5,289.896,213,299.896,216.5,289.896" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M347,88.303 C347,96.02 347,105.293 347,113.896" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="343.5,113.896,347,123.896,350.5,113.896" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M347,264.303 C347,272.02 347,281.293 347,289.896" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="343.5,289.896,347,299.896,350.5,289.896" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M347,408.303 C347,416.02 347,425.293 347,433.896" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="343.5,433.896,347,443.896,350.5,433.896" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M84,160.303 C84,176.091 84,199.677 84,217.953" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="80.5,217.953,84,227.953,87.5,217.953" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M213,160.303 C213,176.091 213,199.677 213,217.953" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="209.5,217.953,213,227.953,216.5,217.953" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M347,160.303 C347,176.091 347,199.677 347,217.953" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="343.5,217.953,347,227.953,350.5,217.953" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M347,336.303 C347,344.02 347,353.293 347,361.896" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="343.5,361.896,347,371.896,350.5,361.896" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
   </g>
 </svg>

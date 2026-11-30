@@ -1,6 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DOT" height="284px" preserveAspectRatio="none" style="width:299px;height:284px;background:#FFFFFF;" version="1.1" viewBox="0 0 299 284" width="299px" zoomAndPan="magnify">
   <defs/>
   <g font-family="sans-serif" lengthAdjust="spacing">
+    <polygon fill="#FFD700" points="160,87,187,105,160,123,133,105" style="stroke:#181818;stroke-width:0.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <text fill="#000" font-size="14" x="156.106" y="108.889">d</text>
+    <ellipse cx="88" cy="32" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="14" x="84.106" y="35.889">a</text>
+    <ellipse cx="160" cy="32" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="14" x="156.106" y="35.889">b</text>
+    <ellipse cx="232" cy="32" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="14" x="228.5" y="35.889">c</text>
+    <ellipse cx="41" cy="178" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="14" x="37.106" y="181.889">e</text>
+    <ellipse cx="113" cy="178" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="14" x="111.075" y="181.889">f</text>
+    <ellipse cx="185" cy="178" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="14" x="181.106" y="181.889">g</text>
+    <ellipse cx="257" cy="178" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="14" x="253.106" y="181.889">h</text>
+    <polygon fill="#F1F1F1" points="113,233,141,251,113,269,85,251" style="stroke:#181818;stroke-width:0.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <text fill="#000" font-size="14" textLength="15.575" x="105.213" y="254.889">e2</text>
     <path d="M102.57,47.368 C114.137,58.774 130.345,74.757 142.594,86.836" fill="none" style="stroke:#181818;stroke-width:1;"/>
     <polygon fill="#181818" points="140.136,89.328,149.714,93.857,145.051,84.344" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
     <path d="M160,50.187 C160,58.231 160,68.003 160,77" fill="none" style="stroke:#181818;stroke-width:1;"/>
@@ -20,24 +38,6 @@
     <ellipse cx="175.383" cy="117.259" fill="#181818" rx="4" ry="4" style="stroke:#181818;stroke-width:1;"/>
     <path d="M113,206.187 C113,215.203 113,224.976 113,233" fill="none" style="stroke:#181818;stroke-width:1;"/>
     <polygon fill="#181818" points="116.5,206.187,113,196.187,109.5,206.187" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <polygon fill="#FFD700" points="160,87,187,105,160,123,133,105" style="stroke:#181818;stroke-width:0.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <text fill="#000" font-size="14" x="156.106" y="108.889">d</text>
-    <ellipse cx="88" cy="32" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="14" x="84.106" y="35.889">a</text>
-    <ellipse cx="160" cy="32" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="14" x="156.106" y="35.889">b</text>
-    <ellipse cx="232" cy="32" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="14" x="228.5" y="35.889">c</text>
-    <ellipse cx="41" cy="178" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="14" x="37.106" y="181.889">e</text>
-    <ellipse cx="113" cy="178" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="14" x="111.075" y="181.889">f</text>
-    <ellipse cx="185" cy="178" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="14" x="181.106" y="181.889">g</text>
-    <ellipse cx="257" cy="178" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="14" x="253.106" y="181.889">h</text>
-    <polygon fill="#F1F1F1" points="113,233,141,251,113,269,85,251" style="stroke:#181818;stroke-width:0.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <text fill="#000" font-size="14" textLength="15.575" x="105.213" y="254.889">e2</text>
     <text fill="#000" font-size="13" textLength="24.619" x="205.191" y="108.611">loop</text>
   </g>
 </svg>

@@ -47,6 +47,9 @@ import static gen.lib.gvc.gvlayout__c.gvLayoutJobs;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -59,14 +62,17 @@ import h.ST_Agraph_s;
 import h.ST_Agraphinfo_t;
 import h.ST_GVC_s;
 import h.ST_bezier;
+import h.ST_field_t;
 import h.ST_pointf;
 import h.ST_textlabel_t;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.ngdot.attr.DotNumbers;
+import net.sourceforge.plantuml.ngdot.attr.RecordLabel;
 import net.sourceforge.plantuml.klimt.geom.XPoint2D;
 import net.sourceforge.plantuml.ngdot.layout.LayoutResult.ClusterBox;
 import net.sourceforge.plantuml.ngdot.layout.LayoutResult.EdgeRoute;
 import net.sourceforge.plantuml.ngdot.layout.LayoutResult.NodeBox;
+import net.sourceforge.plantuml.ngdot.layout.LayoutResult.RecordBox;
 import net.sourceforge.plantuml.ngdot.model.DotAttributes;
 import net.sourceforge.plantuml.ngdot.model.DotEdge;
 import net.sourceforge.plantuml.ngdot.model.DotGraph;
@@ -107,6 +113,9 @@ public final class SmetanaLayout {
 	private final Map<DotEdge, ST_Agedge_s> edges = new LinkedHashMap<DotEdge, ST_Agedge_s>();
 	private final Map<DotSubgraph, ST_Agraph_s> clusters = new LinkedHashMap<DotSubgraph, ST_Agraph_s>();
 	private final Map<DotSubgraph, ST_Agraph_s> ranksets = new LinkedHashMap<DotSubgraph, ST_Agraph_s>();
+	/** For each record node: its port names, and the names given to Smetana. */
+	private final Map<DotNode, Map<String, String>> recordPorts = new HashMap<DotNode, Map<String, String>>();
+	private int recordPortCount;
 
 	private SmetanaLayout(DotGraph graph, LayoutInput input) {
 		this.graph = graph;
@@ -267,16 +276,88 @@ public final class SmetanaLayout {
 			final ST_Agnode_s n = agnode(zz, ownerCluster(node), new CString("n" + nodes.size()), true);
 			nodes.put(node, n);
 			final XDimension2D size = input.getNodeSize(node);
-			set(n, "shape", input.getNodeOutline(node) == LayoutInput.Outline.BOX ? "box" : "ellipse");
-			// Without an explicit empty label, Smetana sizes the node for its name
-			set(n, "label", "");
-			set(n, "fixedsize", "true");
+			final RecordLabel record = input.getRecord(node);
+			if (record != null) {
+				// Smetana lays the fields out (record_init) and finds the ports
+				// (record_port): it is given the size of each text, and the size of the
+				// node as a minimum
+				final Map<String, String> ports = new HashMap<String, String>();
+				recordPorts.put(node, ports);
+				set(n, "shape", "record");
+				set(n, "label", recordLabel(record, input.getRecordFieldSizes(node), ports));
+			} else {
+				set(n, "shape", input.getNodeOutline(node) == LayoutInput.Outline.BOX ? "box" : "ellipse");
+				// Without an explicit empty label, Smetana sizes the node for its name
+				set(n, "label", "");
+				set(n, "fixedsize", "true");
+			}
 			set(n, "width", SvekUtils.pixelToInches(size.getWidth()));
 			set(n, "height", SvekUtils.pixelToInches(size.getHeight()));
 			final String group = node.getAttributes().getString("group");
 			if (group != null && group.length() > 0)
 				set(n, "group", group);
 		}
+	}
+
+	/**
+	 * The label given to Smetana for a record: the same fields, each text being
+	 * replaced by its dimension and each port by a generated name, so that no
+	 * escape is left (they are not ported in parse_reclbl).
+	 * <p>
+	 * BT and RL are computed as TB and LR then mirrored: the lists that the
+	 * mirror turns around are written backwards, so that the record is read in
+	 * the right order once mirrored, as Graphviz draws it.
+	 */
+	private String recordLabel(RecordLabel record, List<XDimension2D> fieldSizes, Map<String, String> ports) {
+		final Map<RecordLabel, XDimension2D> sizes = new IdentityHashMap<RecordLabel, XDimension2D>();
+		final List<RecordLabel> leaves = record.getLeaves();
+		for (int i = 0; i < leaves.size(); i++)
+			sizes.put(leaves.get(i), fieldSizes.get(i));
+		final StringBuilder sb = new StringBuilder();
+		appendRecordField(sb, record, sizes, ports, true);
+		return sb.toString();
+	}
+
+	private void appendRecordField(StringBuilder sb, RecordLabel field, Map<RecordLabel, XDimension2D> sizes,
+			Map<String, String> ports, boolean top) {
+		if (field.isLeaf()) {
+			final String port = field.getPort();
+			if (port != null) {
+				final String name = "p" + recordPortCount++;
+				sb.append('<').append(name).append('>');
+				// As map_rec_port, the first field with that name wins
+				if (ports.containsKey(port) == false)
+					ports.put(port, name);
+			}
+			sb.append(labelDim(sizes.get(field)));
+			return;
+		}
+		if (top == false)
+			sb.append('{');
+		final List<RecordLabel> fields = smetanaOrder(field);
+		for (int i = 0; i < fields.size(); i++) {
+			if (i > 0)
+				sb.append('|');
+			appendRecordField(sb, fields.get(i), sizes, ports, false);
+		}
+		if (top == false)
+			sb.append('}');
+	}
+
+	private boolean isMirrored(RecordLabel list) {
+		if (rankdir == Rankdir.RL)
+			return list.isLeftToRight();
+		if (rankdir == Rankdir.BT)
+			return list.isLeftToRight() == false;
+		return false;
+	}
+
+	/** The fields of a list in the order they are given to Smetana. */
+	private List<RecordLabel> smetanaOrder(RecordLabel list) {
+		final List<RecordLabel> result = new ArrayList<RecordLabel>(list.getFields());
+		if (isMirrored(list))
+			Collections.reverse(result);
+		return result;
 	}
 
 	private void createEdges() {
@@ -308,10 +389,10 @@ public final class SmetanaLayout {
 			// The ports of a loop would need selfTop/selfLeft/selfBottom, which are not
 			// ported yet: a loop is always drawn on the right of its node
 			if (edge.getTail() != edge.getHead()) {
-				final String tailport = compass(edge.getTailPort());
+				final String tailport = port(edge.getTail(), edge.getTailPort());
 				if (tailport != null)
 					set(e, "tailport", tailport);
-				final String headport = compass(edge.getHeadPort());
+				final String headport = port(edge.getHead(), edge.getHeadPort());
 				if (headport != null)
 					set(e, "headport", headport);
 			}
@@ -322,6 +403,30 @@ public final class SmetanaLayout {
 			if (input.getContour(edge.getHead()) != null)
 				set(e, "headclip", "false");
 		}
+	}
+
+	/**
+	 * The port given to Smetana for an end of an edge, or {@code null}. On a
+	 * record, as in record_port, the name of a field is looked up first
+	 * ({@code "f1"}, {@code "f1:ne"}); otherwise the port is a compass point.
+	 */
+	private String port(DotNode node, String port) {
+		if (port == null)
+			return null;
+		final Map<String, String> ports = recordPorts.get(node);
+		if (ports != null) {
+			final String s = port.trim();
+			final int colon = s.indexOf(':');
+			final String name = colon == -1 ? s : s.substring(0, colon);
+			final String field = ports.get(name);
+			if (field != null) {
+				if (colon == -1)
+					return field;
+				final String compass = compass(s.substring(colon + 1));
+				return compass == null ? field : field + ":" + compass;
+			}
+		}
+		return compass(port);
 	}
 
 	/**
@@ -381,7 +486,11 @@ public final class SmetanaLayout {
 		for (Map.Entry<DotNode, ST_Agnode_s> ent : nodes.entrySet()) {
 			final ST_Agnodeinfo_t data = (ST_Agnodeinfo_t) ent.getValue().data;
 			final XPoint2D center = transform(data.coord.x, data.coord.y);
-			result.put(ent.getKey(), new NodeBox(center, new XDimension2D(data.width * 72, data.height * 72)));
+			RecordBox record = null;
+			final RecordLabel label = input.getRecord(ent.getKey());
+			if (label != null && data.shape_info instanceof ST_field_t)
+				record = recordBox(label, (ST_field_t) data.shape_info, data.coord);
+			result.put(ent.getKey(), new NodeBox(center, new XDimension2D(data.width * 72, data.height * 72), record));
 		}
 
 		for (Map.Entry<DotEdge, ST_Agedge_s> ent : edges.entrySet()) {
@@ -401,6 +510,30 @@ public final class SmetanaLayout {
 			if (label != null)
 				labelCenter = transform(label.pos);
 			result.put(ent.getKey(), new ClusterBox(topLeft, size, labelCenter));
+		}
+		return result;
+	}
+
+	/**
+	 * Reads back the boxes of the fields of a record, which Smetana gives
+	 * relative to the center of the node. Returns {@code null} if the fields do
+	 * not match the label.
+	 */
+	private RecordBox recordBox(RecordLabel field, ST_field_t f, ST_pointf center) {
+		final XPoint2D a = transform(center.x + f.b.LL.x, center.y + f.b.LL.y);
+		final XPoint2D b = transform(center.x + f.b.UR.x, center.y + f.b.UR.y);
+		final RecordBox result = new RecordBox(new XPoint2D(Math.min(a.getX(), b.getX()), Math.min(a.getY(), b.getY())),
+				new XDimension2D(Math.abs(a.getX() - b.getX()), Math.abs(a.getY() - b.getY())));
+		final List<RecordLabel> fields = field.getFields();
+		if (fields.size() != f.n_flds)
+			return null;
+		final boolean mirrored = field.isLeaf() == false && isMirrored(field);
+		for (int i = 0; i < fields.size(); i++) {
+			final int index = mirrored ? fields.size() - 1 - i : i;
+			final RecordBox child = recordBox(fields.get(i), f.fld.get_(index), center);
+			if (child == null)
+				return null;
+			result.add(child);
 		}
 		return result;
 	}

@@ -35,7 +35,9 @@
  */
 package net.sourceforge.plantuml.ngdot.draw;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -52,16 +54,20 @@ import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.geom.XPoint2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
+import net.sourceforge.plantuml.klimt.shape.ULine;
 import net.sourceforge.plantuml.klimt.shape.URectangle;
 import net.sourceforge.plantuml.ngdot.attr.DotColors;
 import net.sourceforge.plantuml.ngdot.attr.DotNumbers;
 import net.sourceforge.plantuml.ngdot.attr.DotStyle;
+import net.sourceforge.plantuml.ngdot.attr.RecordLabel;
 import net.sourceforge.plantuml.ngdot.layout.LayoutInput;
 import net.sourceforge.plantuml.ngdot.layout.LayoutResult.ClusterBox;
 import net.sourceforge.plantuml.ngdot.layout.LayoutResult.EdgeRoute;
 import net.sourceforge.plantuml.ngdot.layout.LayoutResult.NodeBox;
+import net.sourceforge.plantuml.ngdot.layout.LayoutResult.RecordBox;
 import net.sourceforge.plantuml.ngdot.layout.LayoutResult;
 import net.sourceforge.plantuml.ngdot.layout.NodeContour;
+import net.sourceforge.plantuml.ngdot.layout.Rankdir;
 import net.sourceforge.plantuml.ngdot.layout.SmetanaLayout;
 import net.sourceforge.plantuml.ngdot.model.DotAttributes;
 import net.sourceforge.plantuml.ngdot.model.DotEdge;
@@ -174,6 +180,10 @@ public final class DotRenderer implements TextBlock {
 		HColor fill;
 		UStroke stroke;
 		DotStyle style;
+		/** For a record: its fields, the label of each text field and their margin. */
+		RecordLabel record;
+		List<DotLabel> recordLabels;
+		double recordMarginX;
 	}
 
 	static final class EdgeLook {
@@ -233,7 +243,9 @@ public final class DotRenderer implements TextBlock {
 		look.style = DotStyle.of(attributes);
 
 		XDimension2D labelDim = new XDimension2D(0, 0);
-		if (look.shape.hasLabel()) {
+		if (look.shape.isRecord()) {
+			prepareRecord(look, node);
+		} else if (look.shape.hasLabel()) {
 			final String text = DotLabel.substitute(attributes.getString("label", "\\N"), node.getId(), graphName(),
 					null, null, null);
 			look.label = label(text, font(nodeStyle, attributes, "fontsize", "fontcolor"));
@@ -261,6 +273,22 @@ public final class DotRenderer implements TextBlock {
 		look.stroke = look.style.getStroke(nodeStyle.getStroke());
 		nodeLooks.put(node, look);
 
+		if (look.record != null) {
+			// As record_gencode: one outline at most
+			look.peripheries = Math.min(1, look.peripheries);
+			final List<XDimension2D> fieldSizes = new ArrayList<XDimension2D>();
+			final double marginY = NodeShape.marginY(attributes);
+			for (DotLabel label : look.recordLabels) {
+				final XDimension2D dim = label.calculateDimension(stringBounder);
+				fieldSizes.add(new XDimension2D(dim.getWidth() + look.recordMarginX, dim.getHeight() + marginY));
+			}
+			// The size of the node is a minimum: Smetana makes it fit the fields
+			input.setNode(node, NodeShape.BOX.computeSize(new XDimension2D(0, 0), attributes, false),
+					LayoutInput.Outline.BOX);
+			input.setRecord(node, look.record, fieldSizes);
+			return;
+		}
+
 		final boolean square = "square".equalsIgnoreCase(shapeName);
 		final XDimension2D inner = look.shape.computeSize(labelDim, attributes, square);
 		final XDimension2D outer = NodeShape.withPeripheries(inner, look.peripheries);
@@ -273,6 +301,28 @@ public final class DotRenderer implements TextBlock {
 				}
 			});
 		}
+	}
+
+	/**
+	 * Parses the label of a record node. As in Graphviz, a bad label gives a
+	 * record with the node name only, and the fields are laid out across the
+	 * ranks: side by side with TB or BT, stacked with LR or RL.
+	 */
+	private void prepareRecord(NodeLook look, DotNode node) {
+		final DotAttributes attributes = node.getAttributes();
+		final boolean leftToRight = Rankdir.fromString(graph.getAttributes().getString("rankdir"))
+				.isHorizontal() == false;
+		final String text = DotLabel.substitute(attributes.getString("label", "\\N"), node.getId(), graphName(),
+				null, null, null);
+		RecordLabel record = RecordLabel.parse(text, leftToRight);
+		if (record == null)
+			record = RecordLabel.single(node.getId(), leftToRight);
+		final FontConfiguration font = font(nodeStyle, attributes, "fontsize", "fontcolor");
+		look.record = record;
+		look.recordLabels = new ArrayList<DotLabel>();
+		for (RecordLabel leaf : record.getLeaves())
+			look.recordLabels.add(DotLabel.create(leaf.getText(), font, skinParam));
+		look.recordMarginX = NodeShape.marginX(attributes);
 	}
 
 	private void prepareEdge(LayoutInput input, DotEdge edge, StringBounder stringBounder) {
@@ -503,11 +553,13 @@ public final class DotRenderer implements TextBlock {
 		for (Map.Entry<DotSubgraph, ClusterBox> ent : result.getClusters().entrySet())
 			drawCluster(ug, clusterLooks.get(ent.getKey()), ent.getValue());
 
-		for (Map.Entry<DotEdge, EdgeRoute> ent : result.getEdges().entrySet())
-			drawEdge(ug, edgeLooks.get(ent.getKey()), ent.getValue());
-
+		// As in Graphviz, an edge is drawn after its nodes: an edge going to a
+		// field inside a record goes over the other fields
 		for (Map.Entry<DotNode, NodeBox> ent : result.getNodes().entrySet())
 			drawNode(ug, nodeLooks.get(ent.getKey()), ent.getValue());
+
+		for (Map.Entry<DotEdge, EdgeRoute> ent : result.getEdges().entrySet())
+			drawEdge(ug, edgeLooks.get(ent.getKey()), ent.getValue());
 
 		for (Map.Entry<DotEdge, EdgeRoute> ent : result.getEdges().entrySet())
 			drawEdgeLabels(ug, f, ent.getKey(), ent.getValue());
@@ -541,11 +593,52 @@ public final class DotRenderer implements TextBlock {
 	private void drawNode(UGraphic ug, NodeLook look, NodeBox box) {
 		if (look.style.isInvisible())
 			return;
-		final XPoint2D topLeft = box.getTopLeft();
+		final RecordBox record = box.getRecord();
+		final XPoint2D topLeft = record == null ? box.getTopLeft() : record.getTopLeft();
+		final XDimension2D size = record == null ? box.getSize() : record.getSize();
 		look.shape.draw(ug.apply(look.line).apply(look.stroke).apply(new UTranslate(topLeft.getX(), topLeft.getY())),
-				look.fill, box.getSize(), look.peripheries, look.style.isRounded(), look.style.isDiagonals());
+				look.fill, size, look.peripheries, look.style.isRounded(), look.style.isDiagonals());
+		if (look.record != null && record != null)
+			drawRecordFields(ug.apply(look.line).apply(look.stroke), look, look.record, record,
+					look.recordLabels.iterator());
 		if (look.label != null)
 			drawCentered(ug, look.label, box.getCenter());
+	}
+
+	/**
+	 * Draws the texts of the fields and the lines between them, as
+	 * {@code gen_fields} in Graphviz.
+	 */
+	private void drawRecordFields(UGraphic ug, NodeLook look, RecordLabel field, RecordBox box,
+			Iterator<DotLabel> labels) {
+		if (field.isLeaf()) {
+			final DotLabel label = labels.next();
+			final XDimension2D dim = label.calculateDimension(ug.getStringBounder());
+			final double width = Math.max(dim.getWidth(), box.getSize().getWidth() - look.recordMarginX);
+			final XPoint2D center = box.getCenter();
+			label.drawU(ug.apply(new UTranslate(center.getX() - width / 2, center.getY() - dim.getHeight() / 2)),
+					width);
+			return;
+		}
+		final List<RecordBox> children = box.getChildren();
+		for (int i = 0; i < children.size(); i++) {
+			final RecordBox child = children.get(i);
+			if (i > 0) {
+				// The line on the side of the child facing the previous one
+				final RecordBox previous = children.get(i - 1);
+				final XPoint2D tl = child.getTopLeft();
+				if (field.isLeftToRight()) {
+					final boolean after = child.getCenter().getX() > previous.getCenter().getX();
+					final double x = after ? tl.getX() : tl.getX() + child.getSize().getWidth();
+					ug.apply(new UTranslate(x, tl.getY())).draw(new ULine(0, child.getSize().getHeight()));
+				} else {
+					final boolean after = child.getCenter().getY() > previous.getCenter().getY();
+					final double y = after ? tl.getY() : tl.getY() + child.getSize().getHeight();
+					ug.apply(new UTranslate(tl.getX(), y)).draw(new ULine(child.getSize().getWidth(), 0));
+				}
+			}
+			drawRecordFields(ug, look, field.getFields().get(i), child, labels);
+		}
 	}
 
 	private void drawEdge(UGraphic ug, EdgeLook look, EdgeRoute route) {

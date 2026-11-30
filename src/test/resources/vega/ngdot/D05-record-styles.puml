@@ -1,0 +1,18 @@
+---
+output: svg
+expected-description: (Dot)
+---
+@startdot
+digraph G {
+  node [shape=Mrecord, style=filled, fillcolor=lightyellow];
+  m [label="{Class|+ field : int\l+ other : String\l|+ method()\r}"];
+  bad [shape=record, style="", label="{broken|"];
+  empty [shape=record, style="", label="|<mid>|"];
+  dflt [shape=record, style=""];
+  big [shape=record, style="", width=3, label="a|b|c"];
+  m -> bad;
+  m -> empty:mid:n;
+  empty:mid -> dflt:w;
+  dflt -> big;
+}
+@enddot

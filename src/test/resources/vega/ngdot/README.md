@@ -15,8 +15,9 @@ Provide requirement-based non-regression tests for PlantUML's native DOT rendere
 | P01-P15 | Basic graphs, layout options, attributes, preprocessing, and strict graphs |
 | R01-R10 | Ranks, groups, clusters, and compass ports |
 | S01-S09 | Colors, styles, shapes, arrows, labels, clusters, and state machines |
+| D01-D06 | Record shapes: fields, nested lists, ports, rank directions |
 
-File names follow `Enn-*`, `Pnn-*`, `Rnn-*`, or `Snn-*`; all fixtures and their reference files are flat in this directory.
+File names follow `Enn-*`, `Pnn-*`, `Rnn-*`, `Snn-*`, or `Dnn-*`; all fixtures and their reference files are flat in this directory.
 
 ## Test matrix
 
@@ -58,6 +59,12 @@ File names follow `Enn-*`, `Pnn-*`, `Rnn-*`, or `Snn-*`; all fixtures and their 
 | S07 — Graph labels | S07.01 | `S07-graph-label.puml` | Graph title, placement, justification, and background render |
 | S08 — Cluster styles | S08.01 | `S08-cluster-styles.puml` | Cluster colors, backgrounds, labels, borders, and hidden styles render |
 | S09 — State machine | S09.01 | `S09-state-machine.puml` | Directed state-machine nodes and transition labels render |
+| D01 — Record fields and ports | D01.01 | `D01-record-structs.puml` | Fields, nested lists, hard spaces and edges to field ports render as in the Graphviz `structs` example |
+| D02 — Records left to right | D02.01 | `D02-record-rankdir-lr.puml` | With `rankdir=LR` the fields are stacked and field ports (with and without compass) work |
+| D03 — Records right to left | D03.01 | `D03-record-rankdir-rl.puml` | With `rankdir=RL` the layout is mirrored but the fields keep their reading order |
+| D04 — Records bottom to top | D04.01 | `D04-record-rankdir-bt.puml` | With `rankdir=BT` the layout is mirrored but the fields keep their reading order |
+| D05 — Record styles | D05.01 | `D05-record-styles.puml` | `Mrecord`, fill, `\l`/`\r` justification, bad label, empty fields, default label, `width`, `port:compass` |
+| D06 — Hash table | D06.01 | `D06-record-hashtable.puml` | The Graphviz `hashtable` example renders |
 
 ## Execution notes
 
