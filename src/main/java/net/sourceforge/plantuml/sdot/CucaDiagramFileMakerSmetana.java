@@ -624,10 +624,6 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 	private TextBlock getTextBlockInternal(StringBounder stringBounder, Globals zz) {
 		final ST_Agraph_s g = agopen(zz, new CString("g"), zz.Agdirected, null);
 
-		// Needed by the export* calls below; kept off the signature line so that
-		// master rewriting the signature does not conflict with this branch.
-		this.stringBounderForPorts = stringBounder;
-
 		// Horizontal breathing room between the top-level clusters (e.g. a / a1 / c).
 		// Their gap is NOT governed by each cluster's own margin but by the 'margin'
 		// attribute of their container - here the root graph - since separate_subclust/
@@ -636,6 +632,11 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 		// affects horizontal separation: the vertical gap between stacked top-level
 		// clusters is driven by ranksep, because clust_ht forces CL_OFFSET at the root.
 		agsafeset(zz, g, new CString("margin"), new CString("16"), new CString(""));
+
+		// Needed by the export* calls below. Placed away from the signature and from
+		// the export* block: master rewrites both, and being within three lines of
+		// either is what turned this branch into a permanent conflict.
+		this.stringBounderForPorts = stringBounder;
 
 		// Honor an explicit "skinparam nodesep/ranksep" (issue #2903). Only explicit
 		// values are forwarded: when they are not set, Smetana keeps its own
