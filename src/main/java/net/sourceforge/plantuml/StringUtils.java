@@ -543,9 +543,10 @@ public class StringUtils {
 					final int rounded = (int) floor + 1;
 					return buildFixedDecimal(rounded, decimal, negative);
 				}
-				// Near-tie. The String.format of the C build does not round like the JVM one
-				// (46.9625 gives 46.962 instead of 46.963), so the JVM rule is applied by hand.
-				if (TeaVM.isC()) {
+				// Near-tie. The String.format of the TeaVM builds (C and browser) does not round
+				// like the JVM one (46.9625 gives 46.962 instead of 46.963), so the JVM rule is
+				// applied by hand.
+				if (TeaVM.isTeaVM()) {
 					final String viaDigits = roundHalfUpOnShortestDigits(abs, decimal, negative);
 					if (viaDigits != null)
 						return viaDigits;
