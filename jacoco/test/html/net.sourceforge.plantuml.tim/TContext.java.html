@@ -1074,108 +1074,66 @@ public class TContext {
 <span class="fc" id="L1074">		PathSystem saveImportedFiles = null;</span>
 		try {
 <span class="pc bpc" id="L1076" title="1 of 4 branches missed.">			if (what.startsWith(&quot;&lt;&quot;) &amp;&amp; what.endsWith(&quot;&gt;&quot;)) {</span>
-<span class="fc" id="L1077">				final String stdlibPath = what.substring(1, what.length() - 1);</span>
-<span class="fc" id="L1078">				saveImportedFiles = this.pathSystem;</span>
-<span class="pc bpc" id="L1079" title="1 of 2 branches missed.">				if (TeaVM.isTeaVM()) {</span>
-<span class="nc" id="L1080">					final InputStream is = this.pathSystem.getTeaVMStdlibInputStream(what);</span>
-<span class="nc bnc" id="L1081" title="All 2 branches missed.">					if (is != null) {</span>
-						// The library's file is the engine's own: a relative include written
-						// in it must not reach the browser host (restored with the rest).
-<span class="nc" id="L1084">						this.pathSystem = this.pathSystem.withoutHostFiles();</span>
-						// The C build extracts the diagram of the file, as the JVM does
-<span class="nc bnc" id="L1086" title="All 2 branches missed.">						reader = TeaVM.isC() ? PreprocessorUtils.getReaderStdlibInclude(s, stdlibPath)</span>
-<span class="nc" id="L1087">								: ReadLineReader.create(new InputStreamReader(is), what);</span>
-					}
-<span class="nc" id="L1089">				} else {</span>
-<span class="fc" id="L1090">					InputFile tmp = this.pathSystem.getInputFile(what);</span>
-<span class="fc" id="L1091">					this.pathSystem = this.pathSystem.changeCurrentDirectory(tmp.getParentFolder());</span>
-<span class="fc" id="L1092">					reader = PreprocessorUtils.getReaderStdlibInclude(s, stdlibPath);</span>
-				}
-<span class="pc bpc" id="L1094" title="4 of 6 branches missed.">			} else if ((what.startsWith(&quot;http://&quot;) || what.startsWith(&quot;https://&quot;)) &amp;&amp; TeaVM.isC() == false) {</span>
-<span class="nc bnc" id="L1095" title="All 2 branches missed.">				if (!TeaVM.isTeaVM()) {</span>
-<span class="nc" id="L1096">					final SURL url = SURL.create(what);</span>
-<span class="nc bnc" id="L1097" title="All 2 branches missed.">					if (url == null)</span>
-<span class="nc" id="L1098">						throw new EaterException(&quot;Cannot open URL&quot;, s);</span>
-
-<span class="nc" id="L1100">					reader = PreprocessorUtils.getReaderIncludeUrl(url, s, suf, charset);</span>
-<span class="nc" id="L1101">				}</span>
-<span class="pc bpc" id="L1102" title="3 of 4 branches missed.">			} else if (what.startsWith(&quot;[&quot;) &amp;&amp; what.endsWith(&quot;]&quot;)) {</span>
-<span class="nc" id="L1103">				throw new IOException(&quot;To be finished&quot;);</span>
+<span class="fc" id="L1077">				saveImportedFiles = this.pathSystem;</span>
+<span class="fc" id="L1078">				reader = openStdlibInclude(what, s);</span>
+<span class="pc bpc" id="L1079" title="4 of 6 branches missed.">			} else if ((what.startsWith(&quot;http://&quot;) || what.startsWith(&quot;https://&quot;)) &amp;&amp; TeaVM.isC() == false) {</span>
+<span class="nc" id="L1080">				reader = openUrlInclude(what, suf, s);</span>
+<span class="pc bpc" id="L1081" title="3 of 4 branches missed.">			} else if (what.startsWith(&quot;[&quot;) &amp;&amp; what.endsWith(&quot;]&quot;)) {</span>
+<span class="nc" id="L1082">				throw new IOException(&quot;To be finished&quot;);</span>
 				// reader = PreprocessorUtils.getReaderNonstandardInclude(s, what.substring(1,
 				// what.length() - 1));
 			} else {
-<span class="fc" id="L1107">				final InputFile f2 = this.pathSystem.getInputFile(what);</span>
+<span class="fc" id="L1086">				final InputFile f2 = this.pathSystem.getInputFile(what);</span>
 				// The C build reads a URL here: refused by the security profile, or unreachable
-<span class="pc bpc" id="L1109" title="5 of 8 branches missed.">				if (f2 == null &amp;&amp; TeaVM.isC() &amp;&amp; (what.startsWith(&quot;http://&quot;) || what.startsWith(&quot;https://&quot;)))</span>
-<span class="nc" id="L1110">					throw new EaterException(&quot;Cannot open URL&quot;, s);</span>
-<span class="fc bfc" id="L1111" title="All 2 branches covered.">				if (f2 != null) {</span>
-<span class="fc bfc" id="L1112" title="All 2 branches covered.">					final File used = f2 instanceof SFile ? ((SFile) f2).getCanonicalFile().conv() : null;</span>
-<span class="fc bfc" id="L1113" title="All 2 branches covered.">					final String identity = used != null ? used.getPath() : this.pathSystem.getTeaVMFileId(f2);</span>
-<span class="fc bfc" id="L1114" title="All 2 branches covered.">					final List&lt;String&gt; included = identity == null ? null : Arrays.asList(identity, suf);</span>
-<span class="fc bfc" id="L1115" title="All 4 branches covered.">					final boolean seen = included != null &amp;&amp; includedCurrent.contains(included);</span>
-<span class="fc bfc" id="L1116" title="All 4 branches covered.">					if (strategy == PreprocessorIncludeStrategy.DEFAULT &amp;&amp; seen)</span>
-<span class="fc" id="L1117">						return;</span>
+<span class="pc bpc" id="L1088" title="5 of 8 branches missed.">				if (f2 == null &amp;&amp; TeaVM.isC() &amp;&amp; (what.startsWith(&quot;http://&quot;) || what.startsWith(&quot;https://&quot;)))</span>
+<span class="nc" id="L1089">					throw new EaterException(&quot;Cannot open URL&quot;, s);</span>
+<span class="fc bfc" id="L1090" title="All 2 branches covered.">				if (f2 != null) {</span>
+<span class="fc bfc" id="L1091" title="All 2 branches covered.">					final File used = f2 instanceof SFile ? ((SFile) f2).getCanonicalFile().conv() : null;</span>
+<span class="fc bfc" id="L1092" title="All 2 branches covered.">					final String identity = used != null ? used.getPath() : this.pathSystem.getTeaVMFileId(f2);</span>
+<span class="fc bfc" id="L1093" title="All 2 branches covered.">					final List&lt;String&gt; included = identity == null ? null : Arrays.asList(identity, suf);</span>
+<span class="fc bfc" id="L1094" title="All 4 branches covered.">					final boolean seen = included != null &amp;&amp; includedCurrent.contains(included);</span>
+<span class="fc bfc" id="L1095" title="All 4 branches covered.">					if (strategy == PreprocessorIncludeStrategy.DEFAULT &amp;&amp; seen)</span>
+<span class="fc" id="L1096">						return;</span>
 
-<span class="pc bpc" id="L1119" title="1 of 4 branches missed.">					if (strategy == PreprocessorIncludeStrategy.ONCE &amp;&amp; seen)</span>
-<span class="nc" id="L1120">						throw new EaterException(&quot;This file has already been included&quot;, s);</span>
+<span class="fc bfc" id="L1098" title="All 4 branches covered.">					if (strategy == PreprocessorIncludeStrategy.ONCE &amp;&amp; seen)</span>
+<span class="fc" id="L1099">						throw new EaterException(&quot;This file has already been included&quot;, s);</span>
 
-<span class="fc bfc" id="L1122" title="All 2 branches covered.">					if (used != null)</span>
-<span class="fc" id="L1123">						filesUsedCurrent.add(used);</span>
+<span class="fc bfc" id="L1101" title="All 2 branches covered.">					if (used != null)</span>
+<span class="fc" id="L1102">						filesUsedCurrent.add(used);</span>
 
-					try {
-<span class="fc" id="L1126">						reader = DiagramDetector.extractFromFile(f2, &quot;desc2&quot;, suf);</span>
-<span class="fc" id="L1127">					} catch (NumberFormatException | PatternSyntaxException e) {</span>
-<span class="fc" id="L1128">						throw new EaterException(&quot;cannot include &quot; + what + &quot;!&quot; + suf, s);</span>
-<span class="fc" id="L1129">					}</span>
-<span class="fc bfc" id="L1130" title="All 4 branches covered.">					if (reader instanceof DiagramExtractor &amp;&amp; ((DiagramExtractor) reader).isFound() == false)</span>
-<span class="fc" id="L1131">						throw new EaterException(&quot;cannot include &quot; + what + &quot;!&quot; + suf, s);</span>
-
-<span class="fc bfc" id="L1133" title="All 2 branches covered.">					if (reader == null) {</span>
-<span class="fc" id="L1134">						final Reader tmp = f2.getReader(charset);</span>
-<span class="pc bpc" id="L1135" title="1 of 2 branches missed.">						if (tmp == null)</span>
-<span class="nc" id="L1136">							throw new EaterException(&quot;Cannot include file&quot;, s);</span>
-
-<span class="fc" id="L1138">						reader = ReadLineReader.create(tmp, what, s.getLocation());</span>
-					}
-<span class="fc" id="L1140">					saveImportedFiles = this.pathSystem;</span>
-<span class="fc" id="L1141">					this.pathSystem = this.pathSystem.withCurrentDir(f2.getParentFolder());</span>
-<span class="pc bpc" id="L1142" title="1 of 2 branches missed.">					if (TeaVM.a())</span>
-<span class="pc bpc" id="L1143" title="1 of 2 branches missed.">						assert reader != null;</span>
-<span class="fc bfc" id="L1144" title="All 2 branches covered.">					if (included != null)</span>
-<span class="fc" id="L1145">						includedCurrent.add(included);</span>
+<span class="fc" id="L1104">					reader = openFileInclude(f2, what, suf, s);</span>
+<span class="fc" id="L1105">					saveImportedFiles = this.pathSystem;</span>
+<span class="fc" id="L1106">					this.pathSystem = this.pathSystem.withCurrentDir(f2.getParentFolder());</span>
+<span class="pc bpc" id="L1107" title="1 of 2 branches missed.">					if (TeaVM.a())</span>
+<span class="pc bpc" id="L1108" title="1 of 2 branches missed.">						assert reader != null;</span>
+<span class="fc bfc" id="L1109" title="All 2 branches covered.">					if (included != null)</span>
+<span class="fc" id="L1110">						includedCurrent.add(included);</span>
 				}
 			}
-<span class="fc bfc" id="L1148" title="All 2 branches covered.">			if (reader != null)</span>
+<span class="fc bfc" id="L1113" title="All 2 branches covered.">			if (reader != null)</span>
 				try {
-<span class="fc" id="L1150">					final List&lt;StringLocated&gt; body = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L1151">					reader = new ReadLineWithYamlHeader(reader);</span>
-					do {
-<span class="fc" id="L1153">						final StringLocated sl = reader.readLine();</span>
-<span class="fc bfc" id="L1154" title="All 2 branches covered.">						if (sl == null) {</span>
-<span class="fc" id="L1155">							executeLines(memory, body, null, false);</span>
-<span class="fc" id="L1156">							return;</span>
-						}
-<span class="fc" id="L1158">						body.add(sl);</span>
-<span class="fc" id="L1159">					} while (true);</span>
+<span class="fc" id="L1115">					reader = new ReadLineWithYamlHeader(reader);</span>
+<span class="fc" id="L1116">					executeIncludedLines(memory, reader);</span>
+<span class="fc" id="L1117">					return;</span>
 				} finally {
-<span class="pc bpc" id="L1161" title="1 of 2 branches missed.">					if (saveImportedFiles != null)</span>
-<span class="fc" id="L1162">						this.pathSystem = saveImportedFiles;</span>
+<span class="pc bpc" id="L1119" title="1 of 2 branches missed.">					if (saveImportedFiles != null)</span>
+<span class="fc" id="L1120">						this.pathSystem = saveImportedFiles;</span>
 				}
 
-<span class="nc" id="L1165">		} catch (IOException e) {</span>
-<span class="nc" id="L1166">			Logme.error(e);</span>
-<span class="nc" id="L1167">			throw new EaterException(&quot;cannot include &quot; + e, s);</span>
+<span class="nc" id="L1123">		} catch (IOException e) {</span>
+<span class="nc" id="L1124">			Logme.error(e);</span>
+<span class="nc" id="L1125">			throw new EaterException(&quot;cannot include &quot; + e, s);</span>
 		} finally {
-<span class="fc bfc" id="L1169" title="All 2 branches covered.">			if (reader != null)</span>
+<span class="fc bfc" id="L1127" title="All 2 branches covered.">			if (reader != null)</span>
 				try {
-<span class="fc" id="L1171">					reader.close();</span>
-<span class="nc" id="L1172">				} catch (IOException e) {</span>
-<span class="nc" id="L1173">					Logme.error(e);</span>
-<span class="fc" id="L1174">				}</span>
+<span class="fc" id="L1129">					reader.close();</span>
+<span class="nc" id="L1130">				} catch (IOException e) {</span>
+<span class="nc" id="L1131">					Logme.error(e);</span>
+<span class="fc" id="L1132">				}</span>
 		}
-<span class="pc bpc" id="L1176" title="1 of 2 branches missed.">		if (skipsFailedInclude())</span>
-<span class="nc" id="L1177">			return;</span>
-<span class="fc" id="L1178">		throw new EaterException(&quot;cannot include &quot; + what, s);</span>
+<span class="pc bpc" id="L1134" title="1 of 2 branches missed.">		if (skipsFailedInclude())</span>
+<span class="nc" id="L1135">			return;</span>
+<span class="fc" id="L1136">		throw new EaterException(&quot;cannot include &quot; + what, s);</span>
 	}
 
 	/**
@@ -1192,74 +1150,135 @@ public class TContext {
 	 * missed nothing and therefore skips nothing.
 	 */
 	private static boolean skipsFailedInclude() {
-<span class="fc" id="L1195">		return PathSystem.isDiscardedTeaVMAttempt();</span>
+<span class="fc" id="L1153">		return PathSystem.isDiscardedTeaVMAttempt();</span>
 	}
 
-	public boolean isLegacyDefine(String functionName) {
-<span class="fc bfc" id="L1199" title="All 2 branches covered.">		for (TFunction func : functionsSet.getFunctionsByName(functionName))</span>
-<span class="fc bfc" id="L1200" title="All 2 branches covered.">			if (func.getFunctionType().isLegacy())</span>
-<span class="fc" id="L1201">				return true;</span>
+	// Opens a &quot;&lt;library/file&gt;&quot; include. The caller has saved the path system, which
+	// this method may change (restored by the caller once the lines are executed).
+	private ReadLine openStdlibInclude(String what, StringLocated s) throws IOException {
+<span class="fc" id="L1159">		final String stdlibPath = what.substring(1, what.length() - 1);</span>
+<span class="pc bpc" id="L1160" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
+<span class="nc" id="L1161">			final InputStream is = this.pathSystem.getTeaVMStdlibInputStream(what);</span>
+<span class="nc bnc" id="L1162" title="All 2 branches missed.">			if (is == null)</span>
+<span class="nc" id="L1163">				return null;</span>
 
-<span class="fc" id="L1203">		return false;</span>
+			// The library's file is the engine's own: a relative include written
+			// in it must not reach the browser host (restored with the rest).
+<span class="nc" id="L1167">			this.pathSystem = this.pathSystem.withoutHostFiles();</span>
+			// The C build extracts the diagram of the file, as the JVM does
+<span class="nc bnc" id="L1169" title="All 2 branches missed.">			return TeaVM.isC() ? PreprocessorUtils.getReaderStdlibInclude(s, stdlibPath)</span>
+<span class="nc" id="L1170">					: ReadLineReader.create(new InputStreamReader(is), what);</span>
+		}
+<span class="fc" id="L1172">		final InputFile tmp = this.pathSystem.getInputFile(what);</span>
+<span class="fc" id="L1173">		this.pathSystem = this.pathSystem.changeCurrentDirectory(tmp.getParentFolder());</span>
+<span class="fc" id="L1174">		return PreprocessorUtils.getReaderStdlibInclude(s, stdlibPath);</span>
+	}
+
+	private ReadLine openUrlInclude(String what, String suf, StringLocated s) throws IOException, EaterException {
+<span class="nc bnc" id="L1178" title="All 2 branches missed.">		if (TeaVM.isTeaVM())</span>
+<span class="nc" id="L1179">			return null;</span>
+
+<span class="nc" id="L1181">		final SURL url = SURL.create(what);</span>
+<span class="nc bnc" id="L1182" title="All 2 branches missed.">		if (url == null)</span>
+<span class="nc" id="L1183">			throw new EaterException(&quot;Cannot open URL&quot;, s);</span>
+
+<span class="nc" id="L1185">		return PreprocessorUtils.getReaderIncludeUrl(url, s, suf, charset);</span>
+	}
+
+	private ReadLine openFileInclude(InputFile f2, String what, String suf, StringLocated s)
+			throws IOException, EaterException {
+		ReadLine reader;
+		try {
+<span class="fc" id="L1192">			reader = DiagramDetector.extractFromFile(f2, &quot;desc2&quot;, suf);</span>
+<span class="fc" id="L1193">		} catch (NumberFormatException | PatternSyntaxException e) {</span>
+<span class="fc" id="L1194">			throw new EaterException(&quot;cannot include &quot; + what + &quot;!&quot; + suf, s);</span>
+<span class="fc" id="L1195">		}</span>
+<span class="fc bfc" id="L1196" title="All 4 branches covered.">		if (reader instanceof DiagramExtractor &amp;&amp; ((DiagramExtractor) reader).isFound() == false)</span>
+<span class="fc" id="L1197">			throw new EaterException(&quot;cannot include &quot; + what + &quot;!&quot; + suf, s);</span>
+
+<span class="fc bfc" id="L1199" title="All 2 branches covered.">		if (reader == null) {</span>
+<span class="fc" id="L1200">			final Reader tmp = f2.getReader(charset);</span>
+<span class="pc bpc" id="L1201" title="1 of 2 branches missed.">			if (tmp == null)</span>
+<span class="nc" id="L1202">				throw new EaterException(&quot;Cannot include file&quot;, s);</span>
+
+<span class="fc" id="L1204">			reader = ReadLineReader.create(tmp, what, s.getLocation());</span>
+		}
+<span class="fc" id="L1206">		return reader;</span>
+	}
+
+	private void executeIncludedLines(TMemory memory, ReadLine reader) throws IOException, EaterException {
+<span class="fc" id="L1210">		final List&lt;StringLocated&gt; body = new ArrayList&lt;&gt;();</span>
+		StringLocated sl;
+<span class="fc bfc" id="L1212" title="All 2 branches covered.">		while ((sl = reader.readLine()) != null)</span>
+<span class="fc" id="L1213">			body.add(sl);</span>
+<span class="fc" id="L1214">		executeLines(memory, body, null, false);</span>
+<span class="fc" id="L1215">	}</span>
+
+	public boolean isLegacyDefine(String functionName) {
+<span class="fc bfc" id="L1218" title="All 2 branches covered.">		for (TFunction func : functionsSet.getFunctionsByName(functionName))</span>
+<span class="fc bfc" id="L1219" title="All 2 branches covered.">			if (func.getFunctionType().isLegacy())</span>
+<span class="fc" id="L1220">				return true;</span>
+
+<span class="fc" id="L1222">		return false;</span>
 	}
 
 	public boolean isUnquoted(String functionName) {
-<span class="fc bfc" id="L1207" title="All 2 branches covered.">		for (TFunction func : functionsSet.getFunctionsByName(functionName))</span>
-<span class="fc bfc" id="L1208" title="All 2 branches covered.">			if (func.isUnquoted())</span>
-<span class="fc" id="L1209">				return true;</span>
+<span class="fc bfc" id="L1226" title="All 2 branches covered.">		for (TFunction func : functionsSet.getFunctionsByName(functionName))</span>
+<span class="fc bfc" id="L1227" title="All 2 branches covered.">			if (func.isUnquoted())</span>
+<span class="fc" id="L1228">				return true;</span>
 
-<span class="fc" id="L1211">		return false;</span>
+<span class="fc" id="L1230">		return false;</span>
 	}
 
 	public boolean doesFunctionExist(String functionName) {
-<span class="fc" id="L1215">		return functionsSet.doesFunctionExist(functionName);</span>
+<span class="fc" id="L1234">		return functionsSet.doesFunctionExist(functionName);</span>
 	}
 
 	@JawsStrange
 	private String getFunctionNameAt(String s, int pos) {
-<span class="fc bfc" id="L1220" title="All 4 branches covered.">		final boolean justAfterALetter = pos &gt; 0 &amp;&amp; TLineType.isLetterOrEmojiOrUnderscoreOrDigit(s.charAt(pos - 1))</span>
-<span class="fc bfc" id="L1221" title="All 2 branches covered.">				&amp;&amp; VariableManager.justAfterBackslashN(s, pos) == false;</span>
-<span class="fc bfc" id="L1222" title="All 6 branches covered.">		if (justAfterALetter &amp;&amp; s.charAt(pos) != '%' &amp;&amp; s.charAt(pos) != '$')</span>
-<span class="fc" id="L1223">			return null;</span>
+<span class="fc bfc" id="L1239" title="All 4 branches covered.">		final boolean justAfterALetter = pos &gt; 0 &amp;&amp; TLineType.isLetterOrEmojiOrUnderscoreOrDigit(s.charAt(pos - 1))</span>
+<span class="fc bfc" id="L1240" title="All 2 branches covered.">				&amp;&amp; VariableManager.justAfterBackslashN(s, pos) == false;</span>
+<span class="fc bfc" id="L1241" title="All 6 branches covered.">		if (justAfterALetter &amp;&amp; s.charAt(pos) != '%' &amp;&amp; s.charAt(pos) != '$')</span>
+<span class="fc" id="L1242">			return null;</span>
 
-<span class="fc" id="L1225">		final String fname = functionsSet.getLonguestMatchStartingIn(s, pos);</span>
-<span class="fc bfc" id="L1226" title="All 2 branches covered.">		if (fname.length() == 0)</span>
-<span class="fc" id="L1227">			return null;</span>
+<span class="fc" id="L1244">		final String fname = functionsSet.getLonguestMatchStartingIn(s, pos);</span>
+<span class="fc bfc" id="L1245" title="All 2 branches covered.">		if (fname.length() == 0)</span>
+<span class="fc" id="L1246">			return null;</span>
 
-<span class="fc" id="L1229">		return fname.substring(0, fname.length() - 1);</span>
+<span class="fc" id="L1248">		return fname.substring(0, fname.length() - 1);</span>
 	}
 
 	public List&lt;StringLocated&gt; getResultList() {
-<span class="fc" id="L1233">		return resultList;</span>
+<span class="fc" id="L1252">		return resultList;</span>
 	}
 
 	public List&lt;StringLocated&gt; getDebug() {
-<span class="fc" id="L1237">		return debug;</span>
+<span class="fc" id="L1256">		return debug;</span>
 	}
 
 	public String extractFromResultList(int n1) {
-<span class="nc" id="L1241">		final StringBuilder sb = new StringBuilder();</span>
-<span class="nc bnc" id="L1242" title="All 2 branches missed.">		while (resultList.size() &gt; n1) {</span>
-<span class="nc" id="L1243">			sb.append(resultList.get(n1).getString());</span>
-<span class="nc" id="L1244">			resultList.remove(n1);</span>
-<span class="nc bnc" id="L1245" title="All 2 branches missed.">			if (resultList.size() &gt; n1)</span>
-<span class="nc" id="L1246">				sb.append(Jaws.BLOCK_E1_NEWLINE);</span>
+<span class="nc" id="L1260">		final StringBuilder sb = new StringBuilder();</span>
+<span class="nc bnc" id="L1261" title="All 2 branches missed.">		while (resultList.size() &gt; n1) {</span>
+<span class="nc" id="L1262">			sb.append(resultList.get(n1).getString());</span>
+<span class="nc" id="L1263">			resultList.remove(n1);</span>
+<span class="nc bnc" id="L1264" title="All 2 branches missed.">			if (resultList.size() &gt; n1)</span>
+<span class="nc" id="L1265">				sb.append(Jaws.BLOCK_E1_NEWLINE);</span>
 
 		}
-<span class="nc" id="L1249">		return sb.toString();</span>
+<span class="nc" id="L1268">		return sb.toString();</span>
 	}
 
 	public void appendEndOfLine(String endOfLine) {
-<span class="nc bnc" id="L1253" title="All 2 branches missed.">		if (endOfLine.length() &gt; 0) {</span>
-<span class="nc" id="L1254">			final int idx = resultList.size() - 1;</span>
-<span class="nc" id="L1255">			StringLocated last = resultList.get(idx);</span>
-<span class="nc" id="L1256">			last = last.append(endOfLine);</span>
-<span class="nc" id="L1257">			resultList.set(idx, last);</span>
+<span class="nc bnc" id="L1272" title="All 2 branches missed.">		if (endOfLine.length() &gt; 0) {</span>
+<span class="nc" id="L1273">			final int idx = resultList.size() - 1;</span>
+<span class="nc" id="L1274">			StringLocated last = resultList.get(idx);</span>
+<span class="nc" id="L1275">			last = last.append(endOfLine);</span>
+<span class="nc" id="L1276">			resultList.set(idx, last);</span>
 		}
-<span class="nc" id="L1259">	}</span>
+<span class="nc" id="L1278">	}</span>
 
 	public TFunction getFunctionSmart(TFunctionSignature signature) {
-<span class="fc" id="L1262">		return functionsSet.getFunctionSmart(signature);</span>
+<span class="fc" id="L1281">		return functionsSet.getFunctionSmart(signature);</span>
 	}
 
 	/**
@@ -1273,19 +1292,19 @@ public class TContext {
 	 * word.
 	 */
 	public Optional&lt;String&gt; getXargs() {
-<span class="pc bpc" id="L1276" title="1 of 2 branches missed.">		if (resultList.size() == 0)</span>
-<span class="nc" id="L1277">			return Optional.empty();</span>
+<span class="pc bpc" id="L1295" title="1 of 2 branches missed.">		if (resultList.size() == 0)</span>
+<span class="nc" id="L1296">			return Optional.empty();</span>
 
-<span class="fc" id="L1279">		final String first = resultList.get(0).toString();</span>
-<span class="fc" id="L1280">		final int idx = first.indexOf(' ');</span>
-<span class="pc bpc" id="L1281" title="1 of 2 branches missed.">		if (idx == -1)</span>
-<span class="nc" id="L1282">			return Optional.empty();</span>
+<span class="fc" id="L1298">		final String first = resultList.get(0).toString();</span>
+<span class="fc" id="L1299">		final int idx = first.indexOf(' ');</span>
+<span class="pc bpc" id="L1300" title="1 of 2 branches missed.">		if (idx == -1)</span>
+<span class="nc" id="L1301">			return Optional.empty();</span>
 
-<span class="fc" id="L1284">		return Optional.of(first.substring(idx + 1).trim());</span>
+<span class="fc" id="L1303">		return Optional.of(first.substring(idx + 1).trim());</span>
 	}
 
 	public PreprocessingArtifact getPreprocessingArtifact() {
-<span class="fc" id="L1288">		return preprocessingArtifact;</span>
+<span class="fc" id="L1307">		return preprocessingArtifact;</span>
 	}
 
 }
