@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CronField.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.error.cron</a> &gt; <span class="el_source">CronField.java</span></div><h1>CronField.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ * 
+ * If you like this project or if you find it useful, you can support us at:
+ * 
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ * 
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.error.cron;
+
+/**
+ * One field of a cron expression, for instance {@code 1,8,13,55} or
+ * {@code 1-5}, stored as the set of the values it matches.
+ *
+ * Accepted syntax, items being separated by commas:
+ * &lt;ul&gt;
+ * &lt;li&gt;{@code *}: every value&lt;/li&gt;
+ * &lt;li&gt;{@code 15}: one value&lt;/li&gt;
+ * &lt;li&gt;{@code 9-18}: an inclusive range&lt;/li&gt;
+ * &lt;li&gt;&lt;code&gt;*&amp;#47;10&lt;/code&gt; or {@code 0-30/5}: a step over every value or over
+ * a range&lt;/li&gt;
+ * &lt;/ul&gt;
+ *
+ * This class does not use regular expressions nor {@code java.time}, to stay
+ * easy to run under TeaVM.
+ */
+public final class CronField {
+
+	// Every bound is lower than 64: one bit per value is enough
+	private final long values;
+	private final CronFieldType type;
+
+<span class="fc" id="L59">	private CronField(CronFieldType type, long values) {</span>
+<span class="fc" id="L60">		this.type = type;</span>
+<span class="fc" id="L61">		this.values = values;</span>
+<span class="fc" id="L62">	}</span>
+
+	public static CronField parse(CronFieldType type, String field) throws CronSyntaxException {
+<span class="pc bpc" id="L65" title="2 of 4 branches missed.">		if (field == null || field.length() == 0)</span>
+<span class="nc" id="L66">			throw new CronSyntaxException(&quot;Empty &quot; + type.getLabel() + &quot; field&quot;);</span>
+
+<span class="fc" id="L68">		long values = 0;</span>
+<span class="fc" id="L69">		int start = 0;</span>
+		while (true) {
+<span class="fc" id="L71">			final int comma = field.indexOf(',', start);</span>
+<span class="fc bfc" id="L72" title="All 2 branches covered.">			final String item = comma == -1 ? field.substring(start) : field.substring(start, comma);</span>
+<span class="fc" id="L73">			values |= parseItem(type, item, field);</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">			if (comma == -1)</span>
+<span class="fc" id="L75">				break;</span>
+<span class="fc" id="L76">			start = comma + 1;</span>
+<span class="fc" id="L77">		}</span>
+<span class="fc" id="L78">		return new CronField(type, values);</span>
+	}
+
+	private static long parseItem(CronFieldType type, String item, String field) throws CronSyntaxException {
+<span class="fc bfc" id="L82" title="All 2 branches covered.">		if (item.length() == 0)</span>
+<span class="fc" id="L83">			throw new CronSyntaxException(&quot;Empty item in &quot; + type.getLabel() + &quot; field \&quot;&quot; + field + &quot;\&quot;&quot;);</span>
+
+		final String range;
+		final int step;
+<span class="fc" id="L87">		final int slash = item.indexOf('/');</span>
+<span class="fc bfc" id="L88" title="All 2 branches covered.">		if (slash == -1) {</span>
+<span class="fc" id="L89">			range = item;</span>
+<span class="fc" id="L90">			step = 1;</span>
+		} else {
+<span class="fc" id="L92">			range = item.substring(0, slash);</span>
+<span class="fc" id="L93">			step = parseStep(type, item.substring(slash + 1), field);</span>
+<span class="fc bfc" id="L94" title="All 4 branches covered.">			if (range.equals(&quot;*&quot;) == false &amp;&amp; range.indexOf('-') == -1)</span>
+<span class="fc" id="L95">				throw new CronSyntaxException(</span>
+<span class="fc" id="L96">						&quot;A step needs * or a range before it in &quot; + type.getLabel() + &quot; field \&quot;&quot; + field + &quot;\&quot;&quot;);</span>
+		}
+
+		final int low;
+		final int high;
+<span class="fc bfc" id="L101" title="All 2 branches covered.">		if (range.equals(&quot;*&quot;)) {</span>
+<span class="fc" id="L102">			low = type.getMin();</span>
+<span class="fc" id="L103">			high = type.getStarMax();</span>
+		} else {
+<span class="fc" id="L105">			final int dash = range.indexOf('-');</span>
+<span class="fc bfc" id="L106" title="All 2 branches covered.">			if (dash == -1) {</span>
+<span class="fc" id="L107">				low = parseValue(type, range, field);</span>
+<span class="fc" id="L108">				high = low;</span>
+			} else {
+<span class="fc" id="L110">				low = parseValue(type, range.substring(0, dash), field);</span>
+<span class="fc" id="L111">				high = parseValue(type, range.substring(dash + 1), field);</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">				if (low &gt; high)</span>
+<span class="fc" id="L113">					throw new CronSyntaxException(</span>
+<span class="fc" id="L114">							&quot;Decreasing range \&quot;&quot; + range + &quot;\&quot; in &quot; + type.getLabel() + &quot; field \&quot;&quot; + field + &quot;\&quot;&quot;);</span>
+			}
+		}
+
+<span class="fc" id="L118">		long result = 0;</span>
+<span class="fc bfc" id="L119" title="All 2 branches covered.">		for (int v = low; v &lt;= high; v += step)</span>
+<span class="fc" id="L120">			result |= 1L &lt;&lt; type.normalize(v);</span>
+
+<span class="fc" id="L122">		return result;</span>
+	}
+
+	private static int parseStep(CronFieldType type, String s, String field) throws CronSyntaxException {
+<span class="fc" id="L126">		final int step = parseNumber(s);</span>
+<span class="fc bfc" id="L127" title="All 4 branches covered.">		if (step &lt; 1 || step &gt; type.getMax())</span>
+<span class="fc" id="L128">			throw new CronSyntaxException(</span>
+<span class="fc" id="L129">					&quot;Invalid step \&quot;&quot; + s + &quot;\&quot; in &quot; + type.getLabel() + &quot; field \&quot;&quot; + field + &quot;\&quot;&quot;);</span>
+
+<span class="fc" id="L131">		return step;</span>
+	}
+
+	private static int parseValue(CronFieldType type, String s, String field) throws CronSyntaxException {
+<span class="fc" id="L135">		final int value = parseNumber(s);</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">		if (value == -1)</span>
+<span class="fc" id="L137">			throw new CronSyntaxException(</span>
+<span class="fc" id="L138">					&quot;Invalid value \&quot;&quot; + s + &quot;\&quot; in &quot; + type.getLabel() + &quot; field \&quot;&quot; + field + &quot;\&quot;&quot;);</span>
+
+<span class="fc bfc" id="L140" title="All 4 branches covered.">		if (value &lt; type.getMin() || value &gt; type.getMax())</span>
+<span class="fc" id="L141">			throw new CronSyntaxException(&quot;Value &quot; + value + &quot; out of range &quot; + type.getMin() + &quot;-&quot; + type.getMax()</span>
+<span class="fc" id="L142">					+ &quot; in &quot; + type.getLabel() + &quot; field \&quot;&quot; + field + &quot;\&quot;&quot;);</span>
+
+<span class="fc" id="L144">		return value;</span>
+	}
+
+	/**
+	 * A small unsigned decimal number, or -1. Longer strings are refused so that
+	 * the result cannot overflow.
+	 */
+	private static int parseNumber(String s) {
+<span class="fc bfc" id="L152" title="All 4 branches covered.">		if (s.length() == 0 || s.length() &gt; 4)</span>
+<span class="fc" id="L153">			return -1;</span>
+
+<span class="fc" id="L155">		int result = 0;</span>
+<span class="fc bfc" id="L156" title="All 2 branches covered.">		for (int i = 0; i &lt; s.length(); i++) {</span>
+<span class="fc" id="L157">			final char c = s.charAt(i);</span>
+<span class="fc bfc" id="L158" title="All 4 branches covered.">			if (c &lt; '0' || c &gt; '9')</span>
+<span class="fc" id="L159">				return -1;</span>
+
+<span class="fc" id="L161">			result = result * 10 + (c - '0');</span>
+		}
+<span class="fc" id="L163">		return result;</span>
+	}
+
+	public CronFieldType getType() {
+<span class="nc" id="L167">		return type;</span>
+	}
+
+	/**
+	 * Whether this field matches the given value. For the day of week, both 0 and 7
+	 * mean Sunday.
+	 */
+	public boolean matches(int value) {
+<span class="fc bfc" id="L175" title="All 4 branches covered.">		if (value &lt; type.getMin() || value &gt; type.getMax())</span>
+<span class="fc" id="L176">			return false;</span>
+
+<span class="fc bfc" id="L178" title="All 2 branches covered.">		return (values &amp; (1L &lt;&lt; type.normalize(value))) != 0;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

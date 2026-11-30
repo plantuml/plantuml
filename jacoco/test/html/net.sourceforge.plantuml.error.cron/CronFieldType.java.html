@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CronFieldType.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.error.cron</a> &gt; <span class="el_source">CronFieldType.java</span></div><h1>CronFieldType.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ * 
+ * If you like this project or if you find it useful, you can support us at:
+ * 
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ * 
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.error.cron;
+
+/**
+ * The five fields of a cron expression, in order, with their bounds. Only numbers
+ * are accepted: there are no names such as {@code JAN} or {@code SUN}.
+ */
+<span class="fc" id="L41">public enum CronFieldType {</span>
+
+<span class="fc" id="L43">	MINUTE(&quot;minute&quot;, 0, 59, 59), //</span>
+<span class="fc" id="L44">	HOUR(&quot;hour&quot;, 0, 23, 23), //</span>
+<span class="fc" id="L45">	DAY_OF_MONTH(&quot;day of month&quot;, 1, 31, 31), //</span>
+<span class="fc" id="L46">	MONTH(&quot;month&quot;, 1, 12, 12), //</span>
+<span class="fc" id="L47">	DAY_OF_WEEK(&quot;day of week&quot;, 0, 7, 6);</span>
+
+	private final String label;
+	private final int min;
+	private final int max;
+	private final int starMax;
+
+<span class="fc" id="L54">	private CronFieldType(String label, int min, int max, int starMax) {</span>
+<span class="fc" id="L55">		this.label = label;</span>
+<span class="fc" id="L56">		this.min = min;</span>
+<span class="fc" id="L57">		this.max = max;</span>
+<span class="fc" id="L58">		this.starMax = starMax;</span>
+<span class="fc" id="L59">	}</span>
+
+	public String getLabel() {
+<span class="fc" id="L62">		return label;</span>
+	}
+
+	public int getMin() {
+<span class="fc" id="L66">		return min;</span>
+	}
+
+	/**
+	 * Highest value accepted in the expression. For the day of week it is 7, an
+	 * alias of 0 (Sunday).
+	 */
+	public int getMax() {
+<span class="fc" id="L74">		return max;</span>
+	}
+
+	/**
+	 * Highest value covered by {@code *}: 6 for the day of week, so that 7 (an
+	 * alias of Sunday) does not count twice in a step such as &lt;code&gt;*&amp;#47;2&lt;/code&gt;.
+	 */
+	int getStarMax() {
+<span class="fc" id="L82">		return starMax;</span>
+	}
+
+	/**
+	 * Maps a value of the expression to the value stored and matched: only the day
+	 * of week changes, 7 becoming 0.
+	 */
+	int normalize(int value) {
+<span class="fc bfc" id="L90" title="All 4 branches covered.">		if (this == DAY_OF_WEEK &amp;&amp; value == 7)</span>
+<span class="fc" id="L91">			return 0;</span>
+
+<span class="fc" id="L93">		return value;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

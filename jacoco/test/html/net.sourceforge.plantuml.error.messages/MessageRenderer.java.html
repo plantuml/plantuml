@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MessageRenderer.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.error.messages</a> &gt; <span class="el_source">MessageRenderer.java</span></div><h1>MessageRenderer.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ * 
+ * If you like this project or if you find it useful, you can support us at:
+ * 
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ * 
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.error.messages;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+import net.atmp.PixelImage;
+import net.sourceforge.plantuml.flashcode.FlashCodeFactory;
+import net.sourceforge.plantuml.klimt.AffineTransformType;
+import net.sourceforge.plantuml.klimt.awt.PortableImage;
+import net.sourceforge.plantuml.klimt.awt.XColor;
+import net.sourceforge.plantuml.klimt.color.HColor;
+import net.sourceforge.plantuml.klimt.color.HColorSet;
+import net.sourceforge.plantuml.klimt.color.HColorSimple;
+import net.sourceforge.plantuml.klimt.color.HColors;
+import net.sourceforge.plantuml.klimt.creole.Display;
+import net.sourceforge.plantuml.klimt.font.FontConfiguration;
+import net.sourceforge.plantuml.klimt.font.UFont;
+import net.sourceforge.plantuml.klimt.font.UFontFactory;
+import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
+import net.sourceforge.plantuml.klimt.geom.VerticalAlignment;
+import net.sourceforge.plantuml.klimt.shape.TextBlock;
+import net.sourceforge.plantuml.klimt.shape.TextBlockUtils;
+import net.sourceforge.plantuml.klimt.shape.UImage;
+import net.sourceforge.plantuml.klimt.sprite.SpriteContainerEmpty;
+import net.sourceforge.plantuml.security.SImageIO;
+import net.sourceforge.plantuml.utils.Log;
+
+/**
+ * Draws a message of messages.yaml and places it around the error diagram.
+ *
+ * Layout: the image is placed next to the text as {@code image-position} says,
+ * the QR code is always on the right of both, vertically centered. Without
+ * {@code background}, a message with an image takes the color of its top left
+ * pixel, as the banners used to.
+ */
+public final class MessageRenderer {
+
+	private MessageRenderer() {
+	}
+
+	/**
+	 * The error diagram with the message of this rule around it, or the diagram
+	 * unchanged when nothing can be drawn.
+	 */
+	public static TextBlock decorate(TextBlock diagram, MessageRule rule) {
+<span class="fc" id="L81">		final TextBlock message = render(rule.getMessage());</span>
+<span class="fc bfc" id="L82" title="All 2 branches covered.">		if (message == null)</span>
+<span class="fc" id="L83">			return diagram;</span>
+
+<span class="pc bpc" id="L85" title="1 of 5 branches missed.">		switch (rule.getPosition()) {</span>
+		case TOP:
+<span class="fc" id="L87">			return TextBlockUtils.mergeTB(message, diagram, HorizontalAlignment.LEFT);</span>
+		case BOTTOM:
+<span class="fc" id="L89">			return TextBlockUtils.mergeTB(diagram, message, HorizontalAlignment.LEFT);</span>
+		case TOP_BOTTOM:
+<span class="fc" id="L91">			return TextBlockUtils.mergeTB(TextBlockUtils.mergeTB(message, diagram, HorizontalAlignment.LEFT), message,</span>
+					HorizontalAlignment.LEFT);
+		case RIGHT:
+<span class="fc" id="L94">			return TextBlockUtils.mergeLR(diagram, message, VerticalAlignment.TOP);</span>
+		}
+<span class="nc" id="L96">		throw new IllegalStateException();</span>
+	}
+
+	/** The message alone, or null when none of its parts can be drawn. */
+	static TextBlock render(MessageDefinition message) {
+<span class="fc" id="L101">		final PortableImage image = readImage(message);</span>
+<span class="fc" id="L102">		final HColor background = getBackground(message, image);</span>
+
+<span class="fc bfc" id="L104" title="All 2 branches covered.">		final TextBlock text = message.getText() == null ? null : createText(message);</span>
+<span class="fc bfc" id="L105" title="All 2 branches covered.">		final TextBlock picture = image == null ? null</span>
+<span class="fc" id="L106">				: new UImage(new PixelImage(image, AffineTransformType.TYPE_BILINEAR));</span>
+
+<span class="fc" id="L108">		TextBlock result = arrange(text, picture, message.getImagePosition());</span>
+
+<span class="fc" id="L110">		final TextBlock qrcode = createQrcode(message, background);</span>
+<span class="fc bfc" id="L111" title="All 2 branches covered.">		if (qrcode != null)</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">			result = result == null ? qrcode : TextBlockUtils.mergeLR(result, qrcode, VerticalAlignment.CENTER);</span>
+
+<span class="fc bfc" id="L114" title="All 2 branches covered.">		if (result == null)</span>
+<span class="fc" id="L115">			return null;</span>
+
+<span class="fc" id="L117">		result = TextBlockUtils.withMargin(result, 1, 1);</span>
+<span class="fc bfc" id="L118" title="All 2 branches covered.">		if (background != null)</span>
+<span class="fc" id="L119">			result = TextBlockUtils.addBackcolor(result, background);</span>
+
+<span class="fc" id="L121">		return result;</span>
+	}
+
+	private static TextBlock arrange(TextBlock text, TextBlock picture, ImagePosition imagePosition) {
+<span class="fc bfc" id="L125" title="All 2 branches covered.">		if (text == null)</span>
+<span class="fc" id="L126">			return picture;</span>
+
+<span class="fc bfc" id="L128" title="All 2 branches covered.">		if (picture == null)</span>
+<span class="fc" id="L129">			return text;</span>
+
+<span class="pc bpc" id="L131" title="2 of 5 branches missed.">		switch (imagePosition) {</span>
+		case LEFT:
+<span class="fc" id="L133">			return TextBlockUtils.mergeLR(picture, text, VerticalAlignment.CENTER);</span>
+		case RIGHT:
+<span class="fc" id="L135">			return TextBlockUtils.mergeLR(text, picture, VerticalAlignment.CENTER);</span>
+		case TOP:
+<span class="nc" id="L137">			return TextBlockUtils.mergeTB(picture, text, HorizontalAlignment.LEFT);</span>
+		case BOTTOM:
+<span class="fc" id="L139">			return TextBlockUtils.mergeTB(text, picture, HorizontalAlignment.LEFT);</span>
+		}
+<span class="nc" id="L141">		throw new IllegalStateException();</span>
+	}
+
+	private static TextBlock createText(MessageDefinition message) {
+<span class="fc" id="L145">		final List&lt;String&gt; lines = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">		for (String line : message.getText().split(&quot;\n&quot;, -1))</span>
+			// An empty line would be dropped: a space keeps the blank line
+<span class="fc bfc" id="L148" title="All 2 branches covered.">			lines.add(line.length() == 0 ? &quot; &quot; : line);</span>
+
+<span class="fc" id="L150">		final UFont font = UFontFactory.sansSerif(message.getFontSize());</span>
+<span class="fc" id="L151">		final FontConfiguration fc = FontConfiguration.create(font, HColors.BLACK, HColors.BLACK, null);</span>
+<span class="fc" id="L152">		final TextBlock text = Display.create(lines).create(fc, HorizontalAlignment.LEFT, new SpriteContainerEmpty());</span>
+<span class="fc" id="L153">		return TextBlockUtils.withMargin(text, 10, 0);</span>
+	}
+
+	private static PortableImage readImage(MessageDefinition message) {
+<span class="fc" id="L157">		final byte[] data = message.getImage();</span>
+<span class="fc bfc" id="L158" title="All 2 branches covered.">		if (data == null)</span>
+<span class="fc" id="L159">			return null;</span>
+
+		try {
+<span class="fc" id="L162">			return SImageIO.read(data);</span>
+<span class="fc" id="L163">		} catch (IOException | RuntimeException e) {</span>
+<span class="pc" id="L164">			Log.info(() -&gt; &quot;messages.yaml: cannot read the image of message '&quot; + message.getId() + &quot;': &quot; + e);</span>
+<span class="fc" id="L165">			return null;</span>
+		}
+	}
+
+	private static HColor getBackground(MessageDefinition message, PortableImage image) {
+<span class="fc bfc" id="L170" title="All 2 branches covered.">		if (message.getBackground() != null)</span>
+<span class="fc" id="L171">			return HColorSet.instance().getColorOrNull(message.getBackground());</span>
+
+<span class="pc bpc" id="L173" title="2 of 6 branches missed.">		if (image != null &amp;&amp; image.getWidth() &gt; 0 &amp;&amp; image.getHeight() &gt; 0)</span>
+<span class="fc" id="L174">			return HColors.simple(XColor.from(image.getRGB(0, 0)));</span>
+
+<span class="fc" id="L176">		return null;</span>
+	}
+
+	private static TextBlock createQrcode(MessageDefinition message, HColor background) {
+<span class="fc bfc" id="L180" title="All 2 branches covered.">		if (message.getQrcode() == null)</span>
+<span class="fc" id="L181">			return null;</span>
+
+<span class="fc" id="L183">		XColor back = XColor.WHITE;</span>
+<span class="pc bpc" id="L184" title="1 of 4 branches missed.">		if (background instanceof HColorSimple &amp;&amp; message.getBackground() != null)</span>
+<span class="fc" id="L185">			back = ((HColorSimple) background).getAwtColor();</span>
+
+<span class="fc" id="L187">		final PortableImage qrcode = withoutBorder(</span>
+<span class="fc" id="L188">				FlashCodeFactory.getFlashCodeUtils().exportFlashcode(message.getQrcode(), XColor.BLACK, back));</span>
+<span class="pc bpc" id="L189" title="1 of 2 branches missed.">		if (qrcode == null)</span>
+<span class="nc" id="L190">			return null;</span>
+
+<span class="fc" id="L192">		return new UImage(new PixelImage(qrcode, AffineTransformType.TYPE_NEAREST_NEIGHBOR))</span>
+<span class="fc" id="L193">				.scale(message.getQrcodeScale());</span>
+	}
+
+	// The QR code comes with a one pixel border that the background already gives
+	private static PortableImage withoutBorder(PortableImage image) {
+<span class="pc bpc" id="L198" title="3 of 6 branches missed.">		if (image == null || image.getWidth() &lt;= 2 || image.getHeight() &lt;= 2)</span>
+<span class="nc" id="L199">			return image;</span>
+
+<span class="fc" id="L201">		return image.getSubimage(1, 1, image.getWidth() - 2, image.getHeight() - 2);</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

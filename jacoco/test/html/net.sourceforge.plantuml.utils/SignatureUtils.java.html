@@ -148,9 +148,9 @@ import org.teavm.jso.JSBody;
 
 	public static synchronized byte[] getSHA512raw(byte data[])
 			throws NoSuchAlgorithmException, UnsupportedEncodingException {
-<span class="nc" id="L151">		final MessageDigest msgDigest = MessageDigest.getInstance(&quot;SHA-512&quot;);</span>
-<span class="nc" id="L152">		msgDigest.update(data);</span>
-<span class="nc" id="L153">		return msgDigest.digest();</span>
+<span class="fc" id="L151">		final MessageDigest msgDigest = MessageDigest.getInstance(&quot;SHA-512&quot;);</span>
+<span class="fc" id="L152">		msgDigest.update(data);</span>
+<span class="fc" id="L153">		return msgDigest.digest();</span>
 	}
 
 	public static String getSignatureSha512(SFile f) throws IOException {

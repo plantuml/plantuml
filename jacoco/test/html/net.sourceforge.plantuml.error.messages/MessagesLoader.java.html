@@ -1,0 +1,575 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MessagesLoader.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.error.messages</a> &gt; <span class="el_source">MessagesLoader.java</span></div><h1>MessagesLoader.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ * 
+ * If you like this project or if you find it useful, you can support us at:
+ * 
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ * 
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.error.messages;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.math.BigInteger;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Base64;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import net.sourceforge.plantuml.StringUtils;
+import net.sourceforge.plantuml.dedication.Dedication;
+import net.sourceforge.plantuml.error.cron.CronExpression;
+import net.sourceforge.plantuml.error.cron.CronSyntaxException;
+import net.sourceforge.plantuml.klimt.color.HColorSet;
+import net.sourceforge.plantuml.utils.Log;
+import net.sourceforge.plantuml.yaml.parser.Monomorph;
+import net.sourceforge.plantuml.yaml.parser.MonomorphType;
+import net.sourceforge.plantuml.yaml.parser.YamlParser;
+import net.sourceforge.plantuml.yaml.parser.YamlSyntaxException;
+
+/**
+ * Reads messages.yaml, the file that tells which message to show in an error
+ * diagram and when. See {@code docs/MESSAGES_ERREUR.md}.
+ *
+ * Loading never fails: an invalid rule or message is ignored, and described in
+ * {@link MessagesConfig#getProblems()}.
+ */
+public final class MessagesLoader {
+
+	static final String RESOURCE_DIRECTORY = &quot;/net/sourceforge/plantuml/error/&quot;;
+	static final String RESOURCE = RESOURCE_DIRECTORY + &quot;messages.yaml&quot;;
+
+	static final int MAX_IMAGE_SIZE = 64 * 1024;
+	static final int MAX_ID_LENGTH = 64;
+	static final int MAX_QRCODE_LENGTH = 256;
+	static final int MIN_FONT_SIZE = 6;
+	static final int MAX_FONT_SIZE = 72;
+	static final int MAX_QRCODE_SCALE = 10;
+
+	private static final String RESOURCE_PREFIX = &quot;resource:&quot;;
+<span class="fc" id="L82">	private static final byte[] PNG_SIGNATURE = { (byte) 0x89, 'P', 'N', 'G', '\r', '\n', 0x1A, '\n' };</span>
+
+<span class="fc" id="L84">	private static final Set&lt;String&gt; ROOT_KEYS = keys(&quot;rules&quot;, &quot;messages&quot;);</span>
+<span class="fc" id="L85">	private static final Set&lt;String&gt; RULE_KEYS = keys(&quot;id&quot;, &quot;cron&quot;, &quot;from&quot;, &quot;until&quot;, &quot;source-contains&quot;,</span>
+			&quot;probability&quot;, &quot;message&quot;, &quot;position&quot;);
+<span class="fc" id="L87">	private static final Set&lt;String&gt; MESSAGE_KEYS = keys(&quot;background&quot;, &quot;font-size&quot;, &quot;text&quot;, &quot;qrcode&quot;, &quot;qrcode-scale&quot;,</span>
+			&quot;image&quot;, &quot;image-position&quot;);
+
+	private static Set&lt;String&gt; keys(String... keys) {
+<span class="fc" id="L91">		return Collections.unmodifiableSet(new HashSet&lt;&gt;(Arrays.asList(keys)));</span>
+	}
+
+	/** Why one rule or one message is ignored. */
+	private static class InvalidEntryException extends Exception {
+		InvalidEntryException(String message) {
+<span class="fc" id="L97">			super(message);</span>
+<span class="fc" id="L98">		}</span>
+	}
+
+<span class="fc" id="L101">	private final List&lt;String&gt; problems = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L102">	private final Map&lt;String, MessageDefinition&gt; messages = new LinkedHashMap&lt;&gt;();</span>
+	// The messages of the file that are invalid, to say so when a rule uses one
+<span class="fc" id="L104">	private final Set&lt;String&gt; invalidMessages = new HashSet&lt;&gt;();</span>
+<span class="fc" id="L105">	private final List&lt;MessageRule&gt; rules = new ArrayList&lt;&gt;();</span>
+
+<span class="fc" id="L107">	private MessagesLoader() {</span>
+<span class="fc" id="L108">	}</span>
+
+	/**
+	 * Loads the messages.yaml embedded in PlantUML. Never fails; every problem is
+	 * logged.
+	 */
+	public static MessagesConfig loadDefault() {
+		MessagesConfig result;
+<span class="fc" id="L116">		try (InputStream is = MessagesLoader.class.getResourceAsStream(RESOURCE)) {</span>
+<span class="pc bpc" id="L117" title="1 of 2 branches missed.">			if (is == null)</span>
+<span class="nc" id="L118">				result = failure(&quot;resource &quot; + RESOURCE + &quot; not found&quot;);</span>
+			else
+<span class="fc" id="L120">				result = fromBytes(readAll(is, Integer.MAX_VALUE));</span>
+<span class="nc" id="L121">		} catch (IOException | RuntimeException e) {</span>
+<span class="nc" id="L122">			result = failure(&quot;cannot read &quot; + RESOURCE + &quot;: &quot; + e);</span>
+<span class="fc" id="L123">		}</span>
+<span class="pc bpc" id="L124" title="1 of 2 branches missed.">		for (String problem : result.getProblems())</span>
+<span class="nc" id="L125">			Log.info(() -&gt; &quot;messages.yaml: &quot; + problem);</span>
+
+<span class="fc" id="L127">		return result;</span>
+	}
+
+	/**
+	 * Loads the content of a messages.yaml file, signed with the key of
+	 * {@link Dedication}. This is the single entry point for the raw bytes: without
+	 * a valid signature, nothing is loaded, so no message is shown.
+	 */
+	public static MessagesConfig fromBytes(byte[] data) {
+<span class="fc" id="L136">		return fromBytes(data, Dedication.E, Dedication.N);</span>
+	}
+
+	/** Same as {@link #fromBytes(byte[])}, with another public key (for the tests). */
+	static MessagesConfig fromBytes(byte[] data, BigInteger e, BigInteger n) {
+<span class="fc" id="L141">		final String content = MessagesSignature.verify(data, e, n);</span>
+<span class="fc bfc" id="L142" title="All 2 branches covered.">		if (content == null)</span>
+<span class="fc" id="L143">			return failure(&quot;missing or invalid signature: nothing loaded&quot;);</span>
+
+<span class="fc" id="L145">		return load(Arrays.asList(content.split(&quot;\n&quot;, -1)));</span>
+	}
+
+	static MessagesConfig load(List&lt;String&gt; lines) {
+<span class="fc" id="L149">		final MessagesLoader loader = new MessagesLoader();</span>
+<span class="fc" id="L150">		loader.loadAll(lines);</span>
+<span class="fc" id="L151">		return new MessagesConfig(loader.rules, loader.messages, loader.problems);</span>
+	}
+
+	private static MessagesConfig failure(String problem) {
+<span class="fc" id="L155">		return new MessagesConfig(Collections.&lt;MessageRule&gt;emptyList(),</span>
+<span class="fc" id="L156">				Collections.&lt;String, MessageDefinition&gt;emptyMap(), Collections.singletonList(problem));</span>
+	}
+
+	private void loadAll(List&lt;String&gt; lines) {
+		final Monomorph root;
+		try {
+<span class="fc" id="L162">			root = new YamlParser().parse(lines);</span>
+<span class="fc" id="L163">		} catch (YamlSyntaxException e) {</span>
+<span class="fc" id="L164">			problems.add(&quot;invalid YAML: &quot; + e.getMessage());</span>
+<span class="fc" id="L165">			return;</span>
+<span class="fc" id="L166">		}</span>
+<span class="fc bfc" id="L167" title="All 2 branches covered.">		if (root.getType() != MonomorphType.MAP) {</span>
+<span class="fc" id="L168">			problems.add(&quot;the file must be a map with the keys rules and messages&quot;);</span>
+<span class="fc" id="L169">			return;</span>
+		}
+<span class="fc bfc" id="L171" title="All 2 branches covered.">		for (String key : root.keys())</span>
+<span class="fc bfc" id="L172" title="All 2 branches covered.">			if (ROOT_KEYS.contains(key) == false)</span>
+<span class="fc" id="L173">				problems.add(&quot;unknown key '&quot; + key + &quot;' at the root, ignored&quot;);</span>
+
+		// The messages first: the rules refer to them, whatever the order of the file
+<span class="fc" id="L176">		final Monomorph messagesNode = root.getMapValue(&quot;messages&quot;);</span>
+<span class="fc bfc" id="L177" title="All 2 branches covered.">		if (isEmpty(messagesNode) == false) {</span>
+<span class="fc bfc" id="L178" title="All 2 branches covered.">			if (messagesNode.getType() == MonomorphType.MAP)</span>
+<span class="fc bfc" id="L179" title="All 2 branches covered.">				for (String id : messagesNode.keys())</span>
+<span class="fc" id="L180">					loadMessage(id, messagesNode.getMapValue(id));</span>
+			else
+<span class="fc" id="L182">				problems.add(&quot;'messages' must be a map: no message loaded&quot;);</span>
+		}
+
+<span class="fc" id="L185">		final Monomorph rulesNode = root.getMapValue(&quot;rules&quot;);</span>
+<span class="fc bfc" id="L186" title="All 2 branches covered.">		if (isEmpty(rulesNode) == false) {</span>
+<span class="fc bfc" id="L187" title="All 2 branches covered.">			if (rulesNode.getType() == MonomorphType.LIST)</span>
+<span class="fc bfc" id="L188" title="All 2 branches covered.">				for (int i = 0; i &lt; rulesNode.size(); i++)</span>
+<span class="fc" id="L189">					loadRule(i + 1, rulesNode.getElementAt(i));</span>
+			else
+<span class="fc" id="L191">				problems.add(&quot;'rules' must be a list: no rule loaded&quot;);</span>
+		}
+<span class="fc" id="L193">	}</span>
+
+	// &quot;key:&quot; alone is an empty scalar
+	private static boolean isEmpty(Monomorph node) {
+<span class="pc bpc" id="L197" title="1 of 6 branches missed.">		return node == null || (node.getType() == MonomorphType.SCALAR &amp;&amp; node.getValue().length() == 0);</span>
+	}
+
+	// ----- Messages
+
+	private void loadMessage(String id, Monomorph node) {
+		try {
+<span class="fc" id="L204">			checkId(id);</span>
+<span class="fc" id="L205">			messages.put(id, parseMessage(id, node));</span>
+<span class="fc" id="L206">		} catch (InvalidEntryException e) {</span>
+<span class="fc" id="L207">			invalidMessages.add(id);</span>
+<span class="fc" id="L208">			problems.add(&quot;message '&quot; + id + &quot;' ignored: &quot; + e.getMessage());</span>
+<span class="fc" id="L209">		}</span>
+<span class="fc" id="L210">	}</span>
+
+	private MessageDefinition parseMessage(String id, Monomorph node) throws InvalidEntryException {
+<span class="fc bfc" id="L213" title="All 2 branches covered.">		if (node.getType() != MonomorphType.MAP)</span>
+<span class="fc" id="L214">			throw new InvalidEntryException(&quot;a message must be a map&quot;);</span>
+
+<span class="fc" id="L216">		checkKeys(node, MESSAGE_KEYS);</span>
+
+<span class="fc" id="L218">		final String background = optionalScalar(node, &quot;background&quot;);</span>
+<span class="fc bfc" id="L219" title="All 4 branches covered.">		if (background != null &amp;&amp; HColorSet.instance().getColorOrNull(background) == null)</span>
+<span class="fc" id="L220">			throw new InvalidEntryException(</span>
+					&quot;invalid background '&quot; + background + &quot;' (a color starting with # must be quoted)&quot;);
+
+<span class="fc" id="L223">		final int fontSize = optionalInt(node, &quot;font-size&quot;, MIN_FONT_SIZE, MAX_FONT_SIZE,</span>
+				MessageDefinition.DEFAULT_FONT_SIZE);
+
+<span class="fc" id="L226">		String text = optionalScalar(node, &quot;text&quot;);</span>
+<span class="fc bfc" id="L227" title="All 2 branches covered.">		if (text != null) {</span>
+<span class="fc bfc" id="L228" title="All 2 branches covered.">			while (text.endsWith(&quot;\n&quot;))</span>
+<span class="fc" id="L229">				text = text.substring(0, text.length() - 1);</span>
+<span class="fc bfc" id="L230" title="All 2 branches covered.">			if (text.trim().length() == 0)</span>
+<span class="fc" id="L231">				throw new InvalidEntryException(&quot;empty text&quot;);</span>
+		}
+
+<span class="fc" id="L234">		final String qrcode = optionalScalar(node, &quot;qrcode&quot;);</span>
+<span class="fc bfc" id="L235" title="All 4 branches covered.">		if (qrcode != null &amp;&amp; qrcode.length() &gt; MAX_QRCODE_LENGTH)</span>
+<span class="fc" id="L236">			throw new InvalidEntryException(&quot;qrcode longer than &quot; + MAX_QRCODE_LENGTH + &quot; characters&quot;);</span>
+
+<span class="fc" id="L238">		final int qrcodeScale = optionalInt(node, &quot;qrcode-scale&quot;, 1, MAX_QRCODE_SCALE,</span>
+				MessageDefinition.DEFAULT_QRCODE_SCALE);
+
+<span class="fc" id="L241">		final String imageValue = optionalScalar(node, &quot;image&quot;);</span>
+<span class="fc bfc" id="L242" title="All 2 branches covered.">		final byte[] image = imageValue == null ? null : parseImage(imageValue);</span>
+
+<span class="fc" id="L244">		ImagePosition imagePosition = ImagePosition.RIGHT;</span>
+<span class="fc" id="L245">		final String imagePositionValue = optionalScalar(node, &quot;image-position&quot;);</span>
+<span class="fc bfc" id="L246" title="All 2 branches covered.">		if (imagePositionValue != null) {</span>
+<span class="fc" id="L247">			imagePosition = ImagePosition.fromYaml(imagePositionValue);</span>
+<span class="fc bfc" id="L248" title="All 2 branches covered.">			if (imagePosition == null)</span>
+<span class="fc" id="L249">				throw new InvalidEntryException(&quot;unknown image-position '&quot; + imagePositionValue + &quot;'&quot;);</span>
+		}
+
+<span class="fc bfc" id="L252" title="All 6 branches covered.">		if (text == null &amp;&amp; qrcode == null &amp;&amp; image == null)</span>
+<span class="fc" id="L253">			throw new InvalidEntryException(&quot;a message needs text, image or qrcode&quot;);</span>
+
+<span class="fc" id="L255">		return new MessageDefinition(id, background, fontSize, text, qrcode, qrcodeScale, image, imagePosition);</span>
+	}
+
+	private byte[] parseImage(String value) throws InvalidEntryException {
+		final byte[] result;
+<span class="fc bfc" id="L260" title="All 2 branches covered.">		if (value.startsWith(RESOURCE_PREFIX))</span>
+<span class="fc" id="L261">			result = readImageResource(value.substring(RESOURCE_PREFIX.length()).trim());</span>
+		else
+<span class="fc" id="L263">			result = decodeBase64(value);</span>
+
+<span class="pc bpc" id="L265" title="1 of 2 branches missed.">		if (result.length &gt; MAX_IMAGE_SIZE)</span>
+<span class="nc" id="L266">			throw new InvalidEntryException(&quot;image larger than &quot; + MAX_IMAGE_SIZE + &quot; bytes&quot;);</span>
+
+<span class="fc bfc" id="L268" title="All 2 branches covered.">		if (startsWithPngSignature(result) == false)</span>
+<span class="fc" id="L269">			throw new InvalidEntryException(&quot;the image is not a PNG&quot;);</span>
+
+<span class="fc" id="L271">		return result;</span>
+	}
+
+	private static byte[] readImageResource(String name) throws InvalidEntryException {
+<span class="fc bfc" id="L275" title="All 2 branches covered.">		if (isValidResourceName(name) == false)</span>
+<span class="fc" id="L276">			throw new InvalidEntryException(&quot;invalid resource name '&quot; + name + &quot;'&quot;);</span>
+
+<span class="fc" id="L278">		try (InputStream is = MessagesLoader.class.getResourceAsStream(RESOURCE_DIRECTORY + name)) {</span>
+<span class="fc bfc" id="L279" title="All 2 branches covered.">			if (is == null)</span>
+<span class="fc" id="L280">				throw new InvalidEntryException(&quot;resource '&quot; + name + &quot;' not found&quot;);</span>
+
+<span class="fc" id="L282">			return readAll(is, MAX_IMAGE_SIZE + 1);</span>
+<span class="nc" id="L283">		} catch (IOException e) {</span>
+<span class="nc" id="L284">			throw new InvalidEntryException(&quot;cannot read resource '&quot; + name + &quot;': &quot; + e);</span>
+		}
+	}
+
+	// Only a plain file name next to messages.yaml: no directory, no &quot;..&quot;
+	private static boolean isValidResourceName(String name) {
+<span class="fc bfc" id="L290" title="All 6 branches covered.">		if (name.endsWith(&quot;.png&quot;) == false || name.length() == &quot;.png&quot;.length() || name.startsWith(&quot;.&quot;))</span>
+<span class="fc" id="L291">			return false;</span>
+
+<span class="fc bfc" id="L293" title="All 2 branches covered.">		for (int i = 0; i &lt; name.length(); i++) {</span>
+<span class="fc" id="L294">			final char c = name.charAt(i);</span>
+<span class="pc bpc" id="L295" title="8 of 18 branches missed.">			final boolean ok = (c &gt;= 'a' &amp;&amp; c &lt;= 'z') || (c &gt;= 'A' &amp;&amp; c &lt;= 'Z') || (c &gt;= '0' &amp;&amp; c &lt;= '9') || c == '_'</span>
+					|| c == '-' || c == '.';
+<span class="fc bfc" id="L297" title="All 2 branches covered.">			if (ok == false)</span>
+<span class="fc" id="L298">				return false;</span>
+		}
+<span class="fc" id="L300">		return true;</span>
+	}
+
+	private static byte[] decodeBase64(String value) throws InvalidEntryException {
+<span class="fc" id="L304">		final StringBuilder sb = new StringBuilder(value.length());</span>
+<span class="fc bfc" id="L305" title="All 2 branches covered.">		for (int i = 0; i &lt; value.length(); i++) {</span>
+<span class="fc" id="L306">			final char c = value.charAt(i);</span>
+<span class="pc bpc" id="L307" title="3 of 8 branches missed.">			if (c != ' ' &amp;&amp; c != '\t' &amp;&amp; c != '\n' &amp;&amp; c != '\r')</span>
+<span class="fc" id="L308">				sb.append(c);</span>
+		}
+		// Refused before decoding, so that a huge text is never decoded
+<span class="fc bfc" id="L311" title="All 2 branches covered.">		if (sb.length() &gt; (MAX_IMAGE_SIZE + 2) / 3 * 4)</span>
+<span class="fc" id="L312">			throw new InvalidEntryException(&quot;image larger than &quot; + MAX_IMAGE_SIZE + &quot; bytes&quot;);</span>
+
+		try {
+<span class="fc" id="L315">			return Base64.getDecoder().decode(sb.toString());</span>
+<span class="fc" id="L316">		} catch (IllegalArgumentException e) {</span>
+<span class="fc" id="L317">			throw new InvalidEntryException(&quot;invalid base64 image&quot;);</span>
+		}
+	}
+
+	private static boolean startsWithPngSignature(byte[] data) {
+<span class="fc bfc" id="L322" title="All 2 branches covered.">		if (data.length &lt; PNG_SIGNATURE.length)</span>
+<span class="fc" id="L323">			return false;</span>
+
+<span class="fc bfc" id="L325" title="All 2 branches covered.">		for (int i = 0; i &lt; PNG_SIGNATURE.length; i++)</span>
+<span class="pc bpc" id="L326" title="1 of 2 branches missed.">			if (data[i] != PNG_SIGNATURE[i])</span>
+<span class="nc" id="L327">				return false;</span>
+
+<span class="fc" id="L329">		return true;</span>
+	}
+
+	// ----- Rules
+
+	private void loadRule(int number, Monomorph node) {
+<span class="fc" id="L335">		String id = null;</span>
+		try {
+<span class="pc bpc" id="L337" title="1 of 2 branches missed.">			if (node.getType() != MonomorphType.MAP)</span>
+<span class="nc" id="L338">				throw new InvalidEntryException(&quot;a rule must be a map&quot;);</span>
+
+<span class="fc" id="L340">			id = optionalScalar(node, &quot;id&quot;);</span>
+<span class="fc bfc" id="L341" title="All 2 branches covered.">			if (id == null)</span>
+<span class="fc" id="L342">				throw new InvalidEntryException(&quot;missing id&quot;);</span>
+
+<span class="fc" id="L344">			checkId(id);</span>
+<span class="fc bfc" id="L345" title="All 2 branches covered.">			if (findRule(id) != null)</span>
+<span class="fc" id="L346">				throw new InvalidEntryException(&quot;duplicate id&quot;);</span>
+
+<span class="fc" id="L348">			rules.add(parseRule(id, node));</span>
+<span class="fc" id="L349">		} catch (InvalidEntryException e) {</span>
+<span class="fc bfc" id="L350" title="All 2 branches covered.">			problems.add(&quot;rule #&quot; + number + (id == null ? &quot;&quot; : &quot; '&quot; + id + &quot;'&quot;) + &quot; ignored: &quot; + e.getMessage());</span>
+<span class="fc" id="L351">		}</span>
+<span class="fc" id="L352">	}</span>
+
+	private MessageRule findRule(String id) {
+<span class="fc bfc" id="L355" title="All 2 branches covered.">		for (MessageRule rule : rules)</span>
+<span class="fc bfc" id="L356" title="All 2 branches covered.">			if (rule.getId().equals(id))</span>
+<span class="fc" id="L357">				return rule;</span>
+
+<span class="fc" id="L359">		return null;</span>
+	}
+
+	private MessageRule parseRule(String id, Monomorph node) throws InvalidEntryException {
+<span class="fc" id="L363">		checkKeys(node, RULE_KEYS);</span>
+
+<span class="fc" id="L365">		final List&lt;CronExpression&gt; crons = parseCrons(node.getMapValue(&quot;cron&quot;));</span>
+
+<span class="fc" id="L367">		final String fromValue = optionalScalar(node, &quot;from&quot;);</span>
+<span class="fc bfc" id="L368" title="All 2 branches covered.">		final int from = fromValue == null ? 0 : parseDate(&quot;from&quot;, fromValue);</span>
+<span class="fc" id="L369">		final String untilValue = optionalScalar(node, &quot;until&quot;);</span>
+<span class="fc bfc" id="L370" title="All 2 branches covered.">		final int until = untilValue == null ? 0 : parseDate(&quot;until&quot;, untilValue);</span>
+<span class="fc bfc" id="L371" title="All 6 branches covered.">		if (from != 0 &amp;&amp; until != 0 &amp;&amp; from &gt; until)</span>
+<span class="fc" id="L372">			throw new InvalidEntryException(&quot;'from' is after 'until'&quot;);</span>
+
+<span class="fc" id="L374">		String sourceContains = optionalScalar(node, &quot;source-contains&quot;);</span>
+<span class="fc bfc" id="L375" title="All 2 branches covered.">		if (sourceContains != null) {</span>
+<span class="fc bfc" id="L376" title="All 2 branches covered.">			if (sourceContains.length() == 0)</span>
+<span class="fc" id="L377">				throw new InvalidEntryException(&quot;empty source-contains&quot;);</span>
+<span class="fc" id="L378">			sourceContains = StringUtils.goLowerCase(sourceContains);</span>
+		}
+
+<span class="fc" id="L381">		final String probabilityValue = optionalScalar(node, &quot;probability&quot;);</span>
+<span class="fc bfc" id="L382" title="All 2 branches covered.">		final double probability = probabilityValue == null ? 1.0 : parseProbability(probabilityValue);</span>
+
+<span class="fc" id="L384">		final MessageDefinition message = parseRuleMessage(id, node.getMapValue(&quot;message&quot;));</span>
+
+<span class="fc" id="L386">		MessagePosition position = MessagePosition.TOP;</span>
+<span class="fc" id="L387">		final String positionValue = optionalScalar(node, &quot;position&quot;);</span>
+<span class="fc bfc" id="L388" title="All 2 branches covered.">		if (positionValue != null) {</span>
+<span class="fc" id="L389">			position = MessagePosition.fromYaml(positionValue);</span>
+<span class="fc bfc" id="L390" title="All 2 branches covered.">			if (position == null)</span>
+<span class="fc" id="L391">				throw new InvalidEntryException(&quot;unknown position '&quot; + positionValue + &quot;'&quot;);</span>
+		}
+
+<span class="fc" id="L394">		return new MessageRule(id, crons, from, until, sourceContains, probability, message, position);</span>
+	}
+
+	private static List&lt;CronExpression&gt; parseCrons(Monomorph node) throws InvalidEntryException {
+<span class="fc" id="L398">		final List&lt;CronExpression&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L399" title="All 2 branches covered.">		if (node == null)</span>
+<span class="fc" id="L400">			return result;</span>
+
+		try {
+<span class="fc bfc" id="L403" title="All 2 branches covered.">			if (node.getType() == MonomorphType.SCALAR) {</span>
+<span class="fc" id="L404">				result.add(parseCron(node.getValue()));</span>
+<span class="fc bfc" id="L405" title="All 2 branches covered.">			} else if (node.getType() == MonomorphType.LIST) {</span>
+<span class="pc bpc" id="L406" title="1 of 2 branches missed.">				if (node.size() == 0)</span>
+<span class="nc" id="L407">					throw new InvalidEntryException(&quot;empty cron&quot;);</span>
+<span class="fc bfc" id="L408" title="All 2 branches covered.">				for (int i = 0; i &lt; node.size(); i++) {</span>
+<span class="fc" id="L409">					final Monomorph element = node.getElementAt(i);</span>
+<span class="pc bpc" id="L410" title="1 of 2 branches missed.">					if (element.getType() != MonomorphType.SCALAR)</span>
+<span class="nc" id="L411">						throw new InvalidEntryException(&quot;a cron list must only hold strings&quot;);</span>
+<span class="fc" id="L412">					result.add(parseCron(element.getValue()));</span>
+				}
+			} else {
+<span class="fc" id="L415">				throw new InvalidEntryException(&quot;cron must be a string or a list of strings&quot;);</span>
+			}
+<span class="fc" id="L417">		} catch (CronSyntaxException e) {</span>
+<span class="fc" id="L418">			throw new InvalidEntryException(e.getMessage());</span>
+<span class="fc" id="L419">		}</span>
+<span class="fc" id="L420">		return result;</span>
+	}
+
+	// &quot;cron:&quot; alone is an empty value, and &quot;cron: []&quot; a list holding one empty value
+	private static CronExpression parseCron(String value) throws InvalidEntryException, CronSyntaxException {
+<span class="fc bfc" id="L425" title="All 2 branches covered.">		if (value.trim().length() == 0)</span>
+<span class="fc" id="L426">			throw new InvalidEntryException(&quot;empty cron&quot;);</span>
+
+<span class="fc" id="L428">		return CronExpression.parse(value);</span>
+	}
+
+	private MessageDefinition parseRuleMessage(String ruleId, Monomorph node) throws InvalidEntryException {
+<span class="fc bfc" id="L432" title="All 2 branches covered.">		if (node == null)</span>
+<span class="fc" id="L433">			throw new InvalidEntryException(&quot;missing message&quot;);</span>
+
+<span class="fc bfc" id="L435" title="All 2 branches covered.">		if (node.getType() == MonomorphType.MAP)</span>
+<span class="fc" id="L436">			return parseMessage(ruleId, node);</span>
+
+<span class="pc bpc" id="L438" title="2 of 4 branches missed.">		if (node.getType() != MonomorphType.SCALAR || node.getValue().length() == 0)</span>
+<span class="nc" id="L439">			throw new InvalidEntryException(&quot;missing message&quot;);</span>
+
+<span class="fc" id="L441">		final String reference = node.getValue();</span>
+<span class="fc" id="L442">		final MessageDefinition result = messages.get(reference);</span>
+<span class="fc bfc" id="L443" title="All 2 branches covered.">		if (result != null)</span>
+<span class="fc" id="L444">			return result;</span>
+
+<span class="fc bfc" id="L446" title="All 2 branches covered.">		if (invalidMessages.contains(reference))</span>
+<span class="fc" id="L447">			throw new InvalidEntryException(&quot;message '&quot; + reference + &quot;' is invalid&quot;);</span>
+
+<span class="fc" id="L449">		throw new InvalidEntryException(&quot;unknown message '&quot; + reference + &quot;'&quot;);</span>
+	}
+
+	/** &quot;2027-01-15&quot; as 20270115. */
+	static int parseDate(String key, String value) throws InvalidEntryException {
+<span class="fc" id="L454">		final String error = &quot;invalid &quot; + key + &quot; '&quot; + value + &quot;', expected YYYY-MM-DD&quot;;</span>
+<span class="pc bpc" id="L455" title="1 of 6 branches missed.">		if (value.length() != 10 || value.charAt(4) != '-' || value.charAt(7) != '-')</span>
+<span class="fc" id="L456">			throw new InvalidEntryException(error);</span>
+
+<span class="fc" id="L458">		final int year = parseDigits(value.substring(0, 4));</span>
+<span class="fc" id="L459">		final int month = parseDigits(value.substring(5, 7));</span>
+<span class="fc" id="L460">		final int day = parseDigits(value.substring(8, 10));</span>
+<span class="pc bpc" id="L461" title="3 of 10 branches missed.">		if (year == -1 || month &lt; 1 || month &gt; 12 || day &lt; 1 || day &gt; daysInMonth(year, month))</span>
+<span class="fc" id="L462">			throw new InvalidEntryException(error);</span>
+
+<span class="fc" id="L464">		return year * 10000 + month * 100 + day;</span>
+	}
+
+	private static int daysInMonth(int year, int month) {
+<span class="fc bfc" id="L468" title="All 3 branches covered.">		switch (month) {</span>
+		case 2:
+<span class="fc bfc" id="L470" title="All 6 branches covered.">			final boolean leap = (year % 4 == 0 &amp;&amp; year % 100 != 0) || year % 400 == 0;</span>
+<span class="fc bfc" id="L471" title="All 2 branches covered.">			return leap ? 29 : 28;</span>
+		case 4:
+		case 6:
+		case 9:
+		case 11:
+<span class="fc" id="L476">			return 30;</span>
+		default:
+<span class="fc" id="L478">			return 31;</span>
+		}
+	}
+
+	/** &quot;0.3&quot;, &quot;1&quot; or &quot;1.0&quot;, between 0 and 1. */
+	private static double parseProbability(String value) throws InvalidEntryException {
+<span class="fc" id="L484">		final String error = &quot;invalid probability '&quot; + value + &quot;', expected a number between 0.0 and 1.0&quot;;</span>
+<span class="fc" id="L485">		final int dot = value.indexOf('.');</span>
+<span class="fc bfc" id="L486" title="All 2 branches covered.">		final String integerPart = dot == -1 ? value : value.substring(0, dot);</span>
+<span class="fc bfc" id="L487" title="All 2 branches covered.">		final String decimalPart = dot == -1 ? &quot;0&quot; : value.substring(dot + 1);</span>
+<span class="fc bfc" id="L488" title="All 6 branches covered.">		if (integerPart.length() &gt; 1 || parseDigits(integerPart) == -1 || decimalPart.length() &gt; 6</span>
+<span class="pc bpc" id="L489" title="1 of 2 branches missed.">				|| parseDigits(decimalPart) == -1)</span>
+<span class="fc" id="L490">			throw new InvalidEntryException(error);</span>
+
+<span class="fc" id="L492">		final double result = Double.parseDouble(value);</span>
+<span class="pc bpc" id="L493" title="1 of 4 branches missed.">		if (result &lt; 0.0 || result &gt; 1.0)</span>
+<span class="fc" id="L494">			throw new InvalidEntryException(error);</span>
+
+<span class="fc" id="L496">		return result;</span>
+	}
+
+	// ----- Helpers
+
+	// Letters, digits, '-' and '_': the id appears in logs and tests
+	private static void checkId(String id) throws InvalidEntryException {
+<span class="pc bpc" id="L503" title="2 of 4 branches missed.">		if (id.length() == 0 || id.length() &gt; MAX_ID_LENGTH)</span>
+<span class="nc" id="L504">			throw new InvalidEntryException(&quot;invalid id '&quot; + id + &quot;'&quot;);</span>
+
+<span class="fc bfc" id="L506" title="All 2 branches covered.">		for (int i = 0; i &lt; id.length(); i++) {</span>
+<span class="fc" id="L507">			final char c = id.charAt(i);</span>
+<span class="pc bpc" id="L508" title="6 of 16 branches missed.">			final boolean ok = (c &gt;= 'a' &amp;&amp; c &lt;= 'z') || (c &gt;= 'A' &amp;&amp; c &lt;= 'Z') || (c &gt;= '0' &amp;&amp; c &lt;= '9') || c == '_'</span>
+					|| c == '-';
+<span class="fc bfc" id="L510" title="All 2 branches covered.">			if (ok == false)</span>
+<span class="fc" id="L511">				throw new InvalidEntryException(&quot;invalid id '&quot; + id + &quot;'&quot;);</span>
+		}
+<span class="fc" id="L513">	}</span>
+
+	private static void checkKeys(Monomorph node, Set&lt;String&gt; allowed) throws InvalidEntryException {
+<span class="fc bfc" id="L516" title="All 2 branches covered.">		for (String key : node.keys())</span>
+<span class="fc bfc" id="L517" title="All 2 branches covered.">			if (allowed.contains(key) == false)</span>
+<span class="fc" id="L518">				throw new InvalidEntryException(&quot;unknown key '&quot; + key + &quot;'&quot;);</span>
+<span class="fc" id="L519">	}</span>
+
+	/** The value of a scalar key, or null when the key is missing. */
+	private static String optionalScalar(Monomorph node, String key) throws InvalidEntryException {
+<span class="fc" id="L523">		final Monomorph value = node.getMapValue(key);</span>
+<span class="fc bfc" id="L524" title="All 2 branches covered.">		if (value == null)</span>
+<span class="fc" id="L525">			return null;</span>
+
+<span class="pc bpc" id="L527" title="1 of 2 branches missed.">		if (value.getType() != MonomorphType.SCALAR)</span>
+<span class="nc" id="L528">			throw new InvalidEntryException(&quot;'&quot; + key + &quot;' must be a single value&quot;);</span>
+
+<span class="fc" id="L530">		return value.getValue();</span>
+	}
+
+	private static int optionalInt(Monomorph node, String key, int min, int max, int defaultValue)
+			throws InvalidEntryException {
+<span class="fc" id="L535">		final String value = optionalScalar(node, key);</span>
+<span class="fc bfc" id="L536" title="All 2 branches covered.">		if (value == null)</span>
+<span class="fc" id="L537">			return defaultValue;</span>
+
+<span class="fc" id="L539">		final int result = parseDigits(value);</span>
+<span class="fc bfc" id="L540" title="All 4 branches covered.">		if (result &lt; min || result &gt; max)</span>
+<span class="fc" id="L541">			throw new InvalidEntryException(&quot;invalid &quot; + key + &quot; '&quot; + value + &quot;', expected &quot; + min + &quot;-&quot; + max);</span>
+
+<span class="fc" id="L543">		return result;</span>
+	}
+
+	/** A small unsigned decimal number, or -1. */
+	private static int parseDigits(String s) {
+<span class="pc bpc" id="L548" title="1 of 4 branches missed.">		if (s.length() == 0 || s.length() &gt; 6)</span>
+<span class="fc" id="L549">			return -1;</span>
+
+<span class="fc" id="L551">		int result = 0;</span>
+<span class="fc bfc" id="L552" title="All 2 branches covered.">		for (int i = 0; i &lt; s.length(); i++) {</span>
+<span class="fc" id="L553">			final char c = s.charAt(i);</span>
+<span class="pc bpc" id="L554" title="1 of 4 branches missed.">			if (c &lt; '0' || c &gt; '9')</span>
+<span class="fc" id="L555">				return -1;</span>
+
+<span class="fc" id="L557">			result = result * 10 + (c - '0');</span>
+		}
+<span class="fc" id="L559">		return result;</span>
+	}
+
+	private static byte[] readAll(InputStream is, int limit) throws IOException {
+<span class="fc" id="L563">		final ByteArrayOutputStream baos = new ByteArrayOutputStream();</span>
+<span class="fc" id="L564">		final byte[] buffer = new byte[4096];</span>
+		int read;
+<span class="fc bfc" id="L566" title="All 2 branches covered.">		while ((read = is.read(buffer)) != -1) {</span>
+<span class="fc" id="L567">			baos.write(buffer, 0, read);</span>
+<span class="pc bpc" id="L568" title="1 of 2 branches missed.">			if (baos.size() &gt;= limit)</span>
+<span class="nc" id="L569">				break;</span>
+		}
+<span class="fc" id="L571">		return baos.toByteArray();</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

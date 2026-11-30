@@ -143,6 +143,8 @@ loadScripts(document, 'script');</script>
 <li><a href="net/sourceforge/plantuml/emoji/package-tree.html">net.sourceforge.plantuml.emoji</a>, </li>
 <li><a href="net/sourceforge/plantuml/emoji/data/package-tree.html">net.sourceforge.plantuml.emoji.data</a>, </li>
 <li><a href="net/sourceforge/plantuml/error/package-tree.html">net.sourceforge.plantuml.error</a>, </li>
+<li><a href="net/sourceforge/plantuml/error/cron/package-tree.html">net.sourceforge.plantuml.error.cron</a>, </li>
+<li><a href="net/sourceforge/plantuml/error/messages/package-tree.html">net.sourceforge.plantuml.error.messages</a>, </li>
 <li><a href="net/sourceforge/plantuml/explain/package-tree.html">net.sourceforge.plantuml.explain</a>, </li>
 <li><a href="net/sourceforge/plantuml/file/package-tree.html">net.sourceforge.plantuml.file</a>, </li>
 <li><a href="net/sourceforge/plantuml/filesdiagram/package-tree.html">net.sourceforge.plantuml.filesdiagram</a>, </li>
@@ -461,7 +463,6 @@ loadScripts(document, 'script');</script>
 </ul>
 </li>
 <li class="circle">net.sourceforge.plantuml.klimt.creole.legacy.<a href="net/sourceforge/plantuml/klimt/creole/legacy/PSystemCreole.html" class="type-name-link" title="class in net.sourceforge.plantuml.klimt.creole.legacy">PSystemCreole</a></li>
-<li class="circle">net.sourceforge.plantuml.donors.<a href="net/sourceforge/plantuml/donors/PSystemDonors.html" class="type-name-link" title="class in net.sourceforge.plantuml.donors">PSystemDonors</a></li>
 <li class="circle">net.sourceforge.plantuml.error.<a href="net/sourceforge/plantuml/error/PSystemError.html" class="type-name-link" title="class in net.sourceforge.plantuml.error">PSystemError</a>
 <ul>
 <li class="circle">net.sourceforge.plantuml.error.<a href="net/sourceforge/plantuml/error/PSystemErrorEmpty.html" class="type-name-link" title="class in net.sourceforge.plantuml.error">PSystemErrorEmpty</a></li>
@@ -522,7 +523,6 @@ loadScripts(document, 'script');</script>
 <li class="circle">net.sourceforge.plantuml.<a href="net/sourceforge/plantuml/UgSimpleDiagram.html" class="type-name-link" title="class in net.sourceforge.plantuml">UgSimpleDiagram</a> (implements net.sourceforge.plantuml.klimt.shape.<a href="net/sourceforge/plantuml/klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>)
 <ul>
 <li class="circle">net.sourceforge.plantuml.eggs.<a href="net/sourceforge/plantuml/eggs/PSystemColors.html" class="type-name-link" title="class in net.sourceforge.plantuml.eggs">PSystemColors</a></li>
-<li class="circle">net.sourceforge.plantuml.dedication.<a href="net/sourceforge/plantuml/dedication/PSystemDedication.html" class="type-name-link" title="class in net.sourceforge.plantuml.dedication">PSystemDedication</a></li>
 <li class="circle">net.sourceforge.plantuml.definition.<a href="net/sourceforge/plantuml/definition/PSystemDefinition.html" class="type-name-link" title="class in net.sourceforge.plantuml.definition">PSystemDefinition</a></li>
 <li class="circle">net.sourceforge.plantuml.explain.<a href="net/sourceforge/plantuml/explain/PSystemExplain.html" class="type-name-link" title="class in net.sourceforge.plantuml.explain">PSystemExplain</a></li>
 <li class="circle">net.sourceforge.plantuml.version.<a href="net/sourceforge/plantuml/version/PSystemKeycheck.html" class="type-name-link" title="class in net.sourceforge.plantuml.version">PSystemKeycheck</a></li>
@@ -1292,6 +1292,8 @@ loadScripts(document, 'script');</script>
 <li class="circle">net.sourceforge.plantuml.stats.<a href="net/sourceforge/plantuml/stats/CreoleConverter.html" class="type-name-link" title="class in net.sourceforge.plantuml.stats">CreoleConverter</a></li>
 <li class="circle">net.sourceforge.plantuml.klimt.creole.legacy.<a href="net/sourceforge/plantuml/klimt/creole/legacy/CreoleParser.html" class="type-name-link" title="class in net.sourceforge.plantuml.klimt.creole.legacy">CreoleParser</a> (implements net.sourceforge.plantuml.klimt.creole.<a href="net/sourceforge/plantuml/klimt/creole/SheetBuilder.html" title="interface in net.sourceforge.plantuml.klimt.creole">SheetBuilder</a>)</li>
 <li class="circle">net.sourceforge.plantuml.klimt.creole.legacy.<a href="net/sourceforge/plantuml/klimt/creole/legacy/CreoleStripeSimpleParser.html" class="type-name-link" title="class in net.sourceforge.plantuml.klimt.creole.legacy">CreoleStripeSimpleParser</a></li>
+<li class="circle">net.sourceforge.plantuml.error.cron.<a href="net/sourceforge/plantuml/error/cron/CronExpression.html" class="type-name-link" title="class in net.sourceforge.plantuml.error.cron">CronExpression</a></li>
+<li class="circle">net.sourceforge.plantuml.error.cron.<a href="net/sourceforge/plantuml/error/cron/CronField.html" class="type-name-link" title="class in net.sourceforge.plantuml.error.cron">CronField</a></li>
 <li class="circle">net.sourceforge.plantuml.png.quant.<a href="net/sourceforge/plantuml/png/quant/Cube555.html" class="type-name-link" title="class in net.sourceforge.plantuml.png.quant">Cube555</a></li>
 <li class="circle">net.sourceforge.plantuml.svek.<a href="net/sourceforge/plantuml/svek/CucaDiagramFileMaker.html" class="type-name-link" title="class in net.sourceforge.plantuml.svek">CucaDiagramFileMaker</a>
 <ul>
@@ -1335,9 +1337,6 @@ loadScripts(document, 'script');</script>
 <li class="circle">net.sourceforge.plantuml.code.deflate.<a href="net/sourceforge/plantuml/code/deflate/Decompressor.html" class="type-name-link" title="class in net.sourceforge.plantuml.code.deflate">Decompressor</a></li>
 <li class="circle">net.sourceforge.plantuml.svek.<a href="net/sourceforge/plantuml/svek/DecorateEntityImage.html" class="type-name-link" title="class in net.sourceforge.plantuml.svek">DecorateEntityImage</a> (implements net.sourceforge.plantuml.klimt.shape.<a href="net/sourceforge/plantuml/klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>)</li>
 <li class="circle">net.sourceforge.plantuml.svek.<a href="net/sourceforge/plantuml/svek/DecorateEntityImage3.html" class="type-name-link" title="class in net.sourceforge.plantuml.svek">DecorateEntityImage3</a> (implements net.sourceforge.plantuml.klimt.shape.<a href="net/sourceforge/plantuml/klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>)</li>
-<li class="circle">net.sourceforge.plantuml.dedication.<a href="net/sourceforge/plantuml/dedication/DedicationEncrypted.html" class="type-name-link" title="class in net.sourceforge.plantuml.dedication">DedicationEncrypted</a> (implements net.sourceforge.plantuml.dedication.<a href="net/sourceforge/plantuml/dedication/Dedication.html" title="interface in net.sourceforge.plantuml.dedication">Dedication</a>)</li>
-<li class="circle">net.sourceforge.plantuml.dedication.<a href="net/sourceforge/plantuml/dedication/Dedications.html" class="type-name-link" title="class in net.sourceforge.plantuml.dedication">Dedications</a></li>
-<li class="circle">net.sourceforge.plantuml.dedication.<a href="net/sourceforge/plantuml/dedication/DedicationSimple.html" class="type-name-link" title="class in net.sourceforge.plantuml.dedication">DedicationSimple</a> (implements net.sourceforge.plantuml.dedication.<a href="net/sourceforge/plantuml/dedication/Dedication.html" title="interface in net.sourceforge.plantuml.dedication">Dedication</a>)</li>
 <li class="circle">org.scilab.forge.jlatexmath.<a href="org/scilab/forge/jlatexmath/DefaultTeXFont.html" class="type-name-link" title="class in org.scilab.forge.jlatexmath">DefaultTeXFont</a> (implements org.scilab.forge.jlatexmath.<a href="org/scilab/forge/jlatexmath/TeXFont.html" title="interface in org.scilab.forge.jlatexmath">TeXFont</a>)</li>
 <li class="circle">org.scilab.forge.jlatexmath.<a href="org/scilab/forge/jlatexmath/DefaultTeXFontParser.html" class="type-name-link" title="class in org.scilab.forge.jlatexmath">DefaultTeXFontParser</a></li>
 <li class="circle">net.sourceforge.plantuml.preproc.<a href="net/sourceforge/plantuml/preproc/Defines.html" class="type-name-link" title="class in net.sourceforge.plantuml.preproc">Defines</a> (implements net.sourceforge.plantuml.preproc.<a href="net/sourceforge/plantuml/preproc/Truth.html" title="interface in net.sourceforge.plantuml.preproc">Truth</a>)</li>
@@ -1978,9 +1977,16 @@ loadScripts(document, 'script');</script>
 <li class="circle">smetana.core.<a href="smetana/core/Memory.html" class="type-name-link" title="class in smetana.core">Memory</a></li>
 <li class="circle">gen.lib.common.<a href="gen/lib/common/memory__c.html" class="type-name-link" title="class in gen.lib.common">memory__c</a></li>
 <li class="circle">net.sourceforge.plantuml.style.parser.<a href="net/sourceforge/plantuml/style/parser/MergedStyleNode.html" class="type-name-link" title="class in net.sourceforge.plantuml.style.parser">MergedStyleNode</a></li>
+<li class="circle">net.sourceforge.plantuml.error.messages.<a href="net/sourceforge/plantuml/error/messages/MessageDefinition.html" class="type-name-link" title="class in net.sourceforge.plantuml.error.messages">MessageDefinition</a></li>
 <li class="circle">net.sourceforge.plantuml.sequencediagram.graphic.<a href="net/sourceforge/plantuml/sequencediagram/graphic/MessageExoArrow.html" class="type-name-link" title="class in net.sourceforge.plantuml.sequencediagram.graphic">MessageExoArrow</a></li>
 <li class="circle">org.openpdf.text.error_messages.<a href="org/openpdf/text/error_messages/MessageLocalization.html" class="type-name-link" title="class in org.openpdf.text.error_messages">MessageLocalization</a></li>
+<li class="circle">net.sourceforge.plantuml.error.messages.<a href="net/sourceforge/plantuml/error/messages/MessageMoment.html" class="type-name-link" title="class in net.sourceforge.plantuml.error.messages">MessageMoment</a></li>
 <li class="circle">net.sourceforge.plantuml.sequencediagram.<a href="net/sourceforge/plantuml/sequencediagram/MessageNumber.html" class="type-name-link" title="class in net.sourceforge.plantuml.sequencediagram">MessageNumber</a> (implements java.lang.<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>)</li>
+<li class="circle">net.sourceforge.plantuml.error.messages.<a href="net/sourceforge/plantuml/error/messages/MessageRenderer.html" class="type-name-link" title="class in net.sourceforge.plantuml.error.messages">MessageRenderer</a></li>
+<li class="circle">net.sourceforge.plantuml.error.messages.<a href="net/sourceforge/plantuml/error/messages/MessageRule.html" class="type-name-link" title="class in net.sourceforge.plantuml.error.messages">MessageRule</a></li>
+<li class="circle">net.sourceforge.plantuml.error.messages.<a href="net/sourceforge/plantuml/error/messages/MessagesConfig.html" class="type-name-link" title="class in net.sourceforge.plantuml.error.messages">MessagesConfig</a></li>
+<li class="circle">net.sourceforge.plantuml.error.messages.<a href="net/sourceforge/plantuml/error/messages/MessageSelector.html" class="type-name-link" title="class in net.sourceforge.plantuml.error.messages">MessageSelector</a></li>
+<li class="circle">net.sourceforge.plantuml.error.messages.<a href="net/sourceforge/plantuml/error/messages/MessagesLoader.html" class="type-name-link" title="class in net.sourceforge.plantuml.error.messages">MessagesLoader</a></li>
 <li class="circle">org.openpdf.text.<a href="org/openpdf/text/Meta.html" class="type-name-link" title="class in org.openpdf.text">Meta</a> (implements org.openpdf.text.<a href="org/openpdf/text/Element.html" title="interface in org.openpdf.text">Element</a>)</li>
 <li class="circle">net.sourceforge.plantuml.png.<a href="net/sourceforge/plantuml/png/Metadata.html" class="type-name-link" title="class in net.sourceforge.plantuml.png">Metadata</a></li>
 <li class="circle">net.sourceforge.plantuml.png.<a href="net/sourceforge/plantuml/png/MetadataTag.html" class="type-name-link" title="class in net.sourceforge.plantuml.png">MetadataTag</a></li>
@@ -2426,8 +2432,6 @@ loadScripts(document, 'script');</script>
 <li class="circle">net.sourceforge.plantuml.command.<a href="net/sourceforge/plantuml/command/PSystemSingleLineFactory.html" class="type-name-link" title="class in net.sourceforge.plantuml.command">PSystemSingleLineFactory</a>
 <ul>
 <li class="circle">net.sourceforge.plantuml.eggs.<a href="net/sourceforge/plantuml/eggs/PSystemColorsFactory.html" class="type-name-link" title="class in net.sourceforge.plantuml.eggs">PSystemColorsFactory</a></li>
-<li class="circle">net.sourceforge.plantuml.dedication.<a href="net/sourceforge/plantuml/dedication/PSystemDedicationFactory.html" class="type-name-link" title="class in net.sourceforge.plantuml.dedication">PSystemDedicationFactory</a></li>
-<li class="circle">net.sourceforge.plantuml.donors.<a href="net/sourceforge/plantuml/donors/PSystemDonorsFactory.html" class="type-name-link" title="class in net.sourceforge.plantuml.donors">PSystemDonorsFactory</a></li>
 <li class="circle">net.sourceforge.plantuml.version.<a href="net/sourceforge/plantuml/version/PSystemLicenseFactory.html" class="type-name-link" title="class in net.sourceforge.plantuml.version">PSystemLicenseFactory</a></li>
 <li class="circle">net.sourceforge.plantuml.klimt.sprite.<a href="net/sourceforge/plantuml/klimt/sprite/PSystemListArchimateSpritesFactory.html" class="type-name-link" title="class in net.sourceforge.plantuml.klimt.sprite">PSystemListArchimateSpritesFactory</a></li>
 <li class="circle">net.sourceforge.plantuml.emoji.<a href="net/sourceforge/plantuml/emoji/PSystemListEmojiFactory.html" class="type-name-link" title="class in net.sourceforge.plantuml.emoji">PSystemListEmojiFactory</a></li>
@@ -3372,6 +3376,7 @@ loadScripts(document, 'script');</script>
 <ul>
 <li class="circle">org.scilab.forge.jlatexmath.<a href="org/scilab/forge/jlatexmath/AlphabetRegistrationException.html" class="type-name-link" title="class in org.scilab.forge.jlatexmath">AlphabetRegistrationException</a></li>
 <li class="circle">net.sourceforge.plantuml.cli.<a href="net/sourceforge/plantuml/cli/CliParsingException.html" class="type-name-link" title="class in net.sourceforge.plantuml.cli">CliParsingException</a></li>
+<li class="circle">net.sourceforge.plantuml.error.cron.<a href="net/sourceforge/plantuml/error/cron/CronSyntaxException.html" class="type-name-link" title="class in net.sourceforge.plantuml.error.cron">CronSyntaxException</a></li>
 <li class="circle">net.sourceforge.plantuml.ngdot.parser.<a href="net/sourceforge/plantuml/ngdot/parser/DotSyntaxException.html" class="type-name-link" title="class in net.sourceforge.plantuml.ngdot.parser">DotSyntaxException</a></li>
 <li class="circle">net.sourceforge.plantuml.tim.<a href="net/sourceforge/plantuml/tim/EaterException.html" class="type-name-link" title="class in net.sourceforge.plantuml.tim">EaterException</a></li>
 <li class="circle">java.io.<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" class="type-name-link external-link" title="class or interface in java.io">IOException</a>
@@ -4361,6 +4366,7 @@ loadScripts(document, 'script');</script>
 <li class="circle">net.sourceforge.plantuml.skin.<a href="net/sourceforge/plantuml/skin/CornerParam.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.skin">CornerParam</a></li>
 <li class="circle">net.sourceforge.plantuml.crash.<a href="net/sourceforge/plantuml/crash/CrashType.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.crash">CrashType</a></li>
 <li class="circle">net.sourceforge.plantuml.klimt.creole.<a href="net/sourceforge/plantuml/klimt/creole/CreoleMode.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.klimt.creole">CreoleMode</a></li>
+<li class="circle">net.sourceforge.plantuml.error.cron.<a href="net/sourceforge/plantuml/error/cron/CronFieldType.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.error.cron">CronFieldType</a></li>
 <li class="circle">net.sourceforge.plantuml.gantt.<a href="net/sourceforge/plantuml/gantt/DayStatus.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.gantt">DayStatus</a></li>
 <li class="circle">net.sourceforge.plantuml.core.<a href="net/sourceforge/plantuml/core/DiagramType.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.core">DiagramType</a></li>
 <li class="circle">net.sourceforge.plantuml.utils.<a href="net/sourceforge/plantuml/utils/Direction.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.utils">Direction</a></li>
@@ -4402,6 +4408,7 @@ loadScripts(document, 'script');</script>
 <li class="circle">net.sourceforge.plantuml.sequencediagram.teoz.<a href="net/sourceforge/plantuml/sequencediagram/teoz/HookType.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.sequencediagram.teoz">HookType</a></li>
 <li class="circle">net.sourceforge.plantuml.klimt.geom.<a href="net/sourceforge/plantuml/klimt/geom/HorizontalAlignment.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.klimt.geom">HorizontalAlignment</a></li>
 <li class="circle">net.sourceforge.plantuml.mindmap.<a href="net/sourceforge/plantuml/mindmap/IdeaShape.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.mindmap">IdeaShape</a></li>
+<li class="circle">net.sourceforge.plantuml.error.messages.<a href="net/sourceforge/plantuml/error/messages/ImagePosition.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.error.messages">ImagePosition</a></li>
 <li class="circle">net.sourceforge.plantuml.klimt.geom.<a href="net/sourceforge/plantuml/klimt/geom/ImgValign.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.klimt.geom">ImgValign</a></li>
 <li class="circle">net.sourceforge.plantuml.core.<a href="net/sourceforge/plantuml/core/InstallationRequirement.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.core">InstallationRequirement</a></li>
 <li class="circle">net.sourceforge.plantuml.warning.<a href="net/sourceforge/plantuml/warning/JawsWarning.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.warning">JawsWarning</a></li>
@@ -4422,6 +4429,7 @@ loadScripts(document, 'script');</script>
 <li class="circle">net.sourceforge.plantuml.activitydiagram3.ftile.<a href="net/sourceforge/plantuml/activitydiagram3/ftile/MergeStrategy.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.activitydiagram3.ftile">MergeStrategy</a></li>
 <li class="circle">net.sourceforge.plantuml.style.<a href="net/sourceforge/plantuml/style/MergeStrategy.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.style">MergeStrategy</a></li>
 <li class="circle">net.sourceforge.plantuml.sequencediagram.<a href="net/sourceforge/plantuml/sequencediagram/MessageExoType.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.sequencediagram">MessageExoType</a></li>
+<li class="circle">net.sourceforge.plantuml.error.messages.<a href="net/sourceforge/plantuml/error/messages/MessagePosition.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.error.messages">MessagePosition</a></li>
 <li class="circle">net.sourceforge.plantuml.svek.extremity.<a href="net/sourceforge/plantuml/svek/extremity/MiddleCircleCircledMode.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.svek.extremity">MiddleCircleCircledMode</a></li>
 <li class="circle">net.sourceforge.plantuml.yaml.parser.<a href="net/sourceforge/plantuml/yaml/parser/MonomorphType.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.yaml.parser">MonomorphType</a></li>
 <li class="circle">net.sourceforge.plantuml.command.<a href="net/sourceforge/plantuml/command/MultilinesStrategy.html" class="type-name-link" title="enum class in net.sourceforge.plantuml.command">MultilinesStrategy</a></li>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MessagesSignature.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.error.messages</a> &gt; <span class="el_source">MessagesSignature.java</span></div><h1>MessagesSignature.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ * 
+ * If you like this project or if you find it useful, you can support us at:
+ * 
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ * 
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.error.messages;
+
+import java.math.BigInteger;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.Base64;
+
+import net.sourceforge.plantuml.utils.SignatureUtils;
+
+/**
+ * Checks the signature of messages.yaml: its last line is
+ * {@code # signature: &lt;base64&gt;}, an RSA signature (PKCS#1 v1.5, SHA-512, the
+ * {@code SHA512withRSA} of Java) of everything before that line, with every line
+ * break written {@code \n}. tools/messages-signature/SignMessages.java writes it.
+ *
+ * Only {@link BigInteger#modPow} and SHA-512 are needed here, not
+ * {@code java.security.Signature}, to stay easy to run under TeaVM.
+ */
+final class MessagesSignature {
+
+	static final String PREFIX = &quot;# signature: &quot;;
+
+	// DER of the DigestInfo of SHA-512 (RFC 8017, 9.2), followed by the 64 bytes of the hash
+<span class="fc" id="L58">	private static final byte[] SHA512_DIGEST_INFO = { 0x30, 0x51, 0x30, 0x0d, 0x06, 0x09, 0x60, (byte) 0x86, 0x48,</span>
+			0x01, 0x65, 0x03, 0x04, 0x02, 0x03, 0x05, 0x00, 0x04, 0x40 };
+
+	private MessagesSignature() {
+	}
+
+	/**
+	 * The signed content (everything before the signature line, line breaks
+	 * written {@code \n}) when the signature is valid for this public key, or null
+	 * when it is missing or invalid.
+	 */
+	static String verify(byte[] data, BigInteger e, BigInteger n) {
+<span class="fc" id="L70">		final String text = new String(data, StandardCharsets.UTF_8).replace(&quot;\r\n&quot;, &quot;\n&quot;);</span>
+
+		// The signature line is the last one; line breaks after it are allowed
+<span class="fc" id="L73">		int end = text.length();</span>
+<span class="fc bfc" id="L74" title="All 4 branches covered.">		while (end &gt; 0 &amp;&amp; text.charAt(end - 1) == '\n')</span>
+<span class="fc" id="L75">			end--;</span>
+
+<span class="fc" id="L77">		final int lineStart = text.lastIndexOf('\n', end - 1) + 1;</span>
+<span class="fc" id="L78">		final String lastLine = text.substring(lineStart, end);</span>
+<span class="fc bfc" id="L79" title="All 2 branches covered.">		if (lastLine.startsWith(PREFIX) == false)</span>
+<span class="fc" id="L80">			return null;</span>
+
+<span class="fc" id="L82">		final String content = text.substring(0, lineStart);</span>
+		final byte[] signature;
+		try {
+<span class="fc" id="L85">			signature = Base64.getDecoder().decode(lastLine.substring(PREFIX.length()).trim());</span>
+<span class="fc" id="L86">		} catch (IllegalArgumentException ex) {</span>
+<span class="fc" id="L87">			return null;</span>
+<span class="fc" id="L88">		}</span>
+
+<span class="fc" id="L90">		final byte[] expected = expectedBlock(content, n);</span>
+<span class="pc bpc" id="L91" title="1 of 4 branches missed.">		if (expected == null || signature.length != expected.length)</span>
+<span class="fc" id="L92">			return null;</span>
+
+<span class="fc" id="L94">		final BigInteger s = new BigInteger(1, signature);</span>
+<span class="fc bfc" id="L95" title="All 2 branches covered.">		if (s.compareTo(n) &gt;= 0)</span>
+<span class="fc" id="L96">			return null;</span>
+
+<span class="fc" id="L98">		final byte[] actual = toFixedLength(s.modPow(e, n), expected.length);</span>
+<span class="pc bpc" id="L99" title="1 of 4 branches missed.">		if (actual == null || MessageDigest.isEqual(expected, actual) == false)</span>
+<span class="fc" id="L100">			return null;</span>
+
+<span class="fc" id="L102">		return content;</span>
+	}
+
+	/**
+	 * The block that the signature of this content gives back with the public key:
+	 * {@code 00 01 FF ... FF 00 DigestInfo SHA-512(content)}, as long as the modulus.
+	 */
+	static byte[] expectedBlock(String content, BigInteger n) {
+		final byte[] hash;
+		try {
+<span class="fc" id="L112">			hash = SignatureUtils.getSHA512raw(content.getBytes(StandardCharsets.UTF_8));</span>
+<span class="nc" id="L113">		} catch (Exception ex) {</span>
+<span class="nc" id="L114">			return null;</span>
+<span class="fc" id="L115">		}</span>
+<span class="fc" id="L116">		final int length = (n.bitLength() + 7) / 8;</span>
+<span class="fc" id="L117">		final int padding = length - 3 - SHA512_DIGEST_INFO.length - hash.length;</span>
+<span class="pc bpc" id="L118" title="1 of 2 branches missed.">		if (padding &lt; 8)</span>
+<span class="nc" id="L119">			return null;</span>
+
+<span class="fc" id="L121">		final byte[] result = new byte[length];</span>
+<span class="fc" id="L122">		result[0] = 0x00;</span>
+<span class="fc" id="L123">		result[1] = 0x01;</span>
+<span class="fc bfc" id="L124" title="All 2 branches covered.">		for (int i = 0; i &lt; padding; i++)</span>
+<span class="fc" id="L125">			result[2 + i] = (byte) 0xFF;</span>
+
+<span class="fc" id="L127">		result[2 + padding] = 0x00;</span>
+<span class="fc" id="L128">		System.arraycopy(SHA512_DIGEST_INFO, 0, result, 3 + padding, SHA512_DIGEST_INFO.length);</span>
+<span class="fc" id="L129">		System.arraycopy(hash, 0, result, 3 + padding + SHA512_DIGEST_INFO.length, hash.length);</span>
+<span class="fc" id="L130">		return result;</span>
+	}
+
+	// The unsigned big-endian bytes of the number, padded with zeros to the length
+	private static byte[] toFixedLength(BigInteger number, int length) {
+<span class="fc" id="L135">		final byte[] raw = number.toByteArray();</span>
+<span class="fc" id="L136">		int start = 0;</span>
+<span class="pc bpc" id="L137" title="2 of 4 branches missed.">		while (start &lt; raw.length - 1 &amp;&amp; raw[start] == 0)</span>
+<span class="nc" id="L138">			start++;</span>
+
+<span class="fc" id="L140">		final int size = raw.length - start;</span>
+<span class="pc bpc" id="L141" title="1 of 2 branches missed.">		if (size &gt; length)</span>
+<span class="nc" id="L142">			return null;</span>
+
+<span class="fc" id="L144">		final byte[] result = new byte[length];</span>
+<span class="fc" id="L145">		System.arraycopy(raw, start, result, length - size, size);</span>
+<span class="fc" id="L146">		return result;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MessageRule.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.error.messages</a> &gt; <span class="el_source">MessageRule.java</span></div><h1>MessageRule.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ * 
+ * If you like this project or if you find it useful, you can support us at:
+ * 
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ * 
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.error.messages;
+
+import java.util.Collections;
+import java.util.List;
+
+import net.sourceforge.plantuml.core.UmlSource;
+import net.sourceforge.plantuml.error.cron.CronExpression;
+
+/**
+ * One entry of the {@code rules} section of messages.yaml, already validated.
+ *
+ * Every condition present must be true; a missing condition is always true.
+ */
+public final class MessageRule {
+
+	private final String id;
+	private final List&lt;CronExpression&gt; crons;
+	private final int from;
+	private final int until;
+	private final String sourceContains;
+	private final double probability;
+	private final MessageDefinition message;
+	private final MessagePosition position;
+
+	/**
+	 * @param crons          OR between them, empty for every minute
+	 * @param from           first day as 20270115, 0 for none
+	 * @param until          last day as 20270215, 0 for none
+	 * @param sourceContains lower case text to find in the source, or null
+	 */
+	MessageRule(String id, List&lt;CronExpression&gt; crons, int from, int until, String sourceContains, double probability,
+<span class="fc" id="L66">			MessageDefinition message, MessagePosition position) {</span>
+<span class="fc" id="L67">		this.id = id;</span>
+<span class="fc" id="L68">		this.crons = Collections.unmodifiableList(crons);</span>
+<span class="fc" id="L69">		this.from = from;</span>
+<span class="fc" id="L70">		this.until = until;</span>
+<span class="fc" id="L71">		this.sourceContains = sourceContains;</span>
+<span class="fc" id="L72">		this.probability = probability;</span>
+<span class="fc" id="L73">		this.message = message;</span>
+<span class="fc" id="L74">		this.position = position;</span>
+<span class="fc" id="L75">	}</span>
+
+	/**
+	 * Whether every condition of this rule is true, except the probability, which
+	 * the caller draws.
+	 *
+	 * @param source the source of the diagram, or null when there is none (then a
+	 *               rule with {@code source-contains} never matches)
+	 */
+	public boolean matches(MessageMoment now, UmlSource source) {
+<span class="fc bfc" id="L85" title="All 4 branches covered.">		if (from != 0 &amp;&amp; now.getDate() &lt; from)</span>
+<span class="fc" id="L86">			return false;</span>
+
+<span class="fc bfc" id="L88" title="All 4 branches covered.">		if (until != 0 &amp;&amp; now.getDate() &gt; until)</span>
+<span class="fc" id="L89">			return false;</span>
+
+<span class="fc bfc" id="L91" title="All 4 branches covered.">		if (crons.isEmpty() == false &amp;&amp; matchesOneCron(now) == false)</span>
+<span class="fc" id="L92">			return false;</span>
+
+<span class="fc bfc" id="L94" title="All 6 branches covered.">		if (sourceContains != null &amp;&amp; (source == null || source.containsIgnoreCase(sourceContains) == false))</span>
+<span class="fc" id="L95">			return false;</span>
+
+<span class="fc" id="L97">		return true;</span>
+	}
+
+	private boolean matchesOneCron(MessageMoment now) {
+<span class="fc bfc" id="L101" title="All 2 branches covered.">		for (CronExpression cron : crons)</span>
+<span class="fc bfc" id="L102" title="All 2 branches covered.">			if (cron.matches(now.getMinute(), now.getHour(), now.getDayOfMonth(), now.getMonth(), now.getDayOfWeek()))</span>
+<span class="fc" id="L103">				return true;</span>
+
+<span class="fc" id="L105">		return false;</span>
+	}
+
+	public String getId() {
+<span class="fc" id="L109">		return id;</span>
+	}
+
+	public List&lt;CronExpression&gt; getCrons() {
+<span class="fc" id="L113">		return crons;</span>
+	}
+
+	public double getProbability() {
+<span class="fc" id="L117">		return probability;</span>
+	}
+
+	public MessageDefinition getMessage() {
+<span class="fc" id="L121">		return message;</span>
+	}
+
+	public MessagePosition getPosition() {
+<span class="fc" id="L125">		return position;</span>
+	}
+
+	@Override
+	public String toString() {
+<span class="nc" id="L130">		return id;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

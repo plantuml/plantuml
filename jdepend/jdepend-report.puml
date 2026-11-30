@@ -331,7 +331,7 @@ Total Classes: 7
 "jcckit.util" --> "java.lang"
 "jcckit.util" --> "java.util"
 
-class "net.atmp" %lighten("red", 37) {
+class "net.atmp" %lighten("red", 40) {
 Total Classes: 3
 }
 "net.atmp" --> "java.lang"
@@ -939,7 +939,7 @@ Total Classes: 14
 "net.sourceforge.plantuml.cli" --> "net.sourceforge.plantuml.teavm"
 "net.sourceforge.plantuml.cli" --> "net.sourceforge.plantuml.teavm.c"
 
-class "net.sourceforge.plantuml.code" %lighten("red", 93) {
+class "net.sourceforge.plantuml.code" %lighten("red", 99) {
 Total Classes: 25
 }
 "net.sourceforge.plantuml.code" --> "java.io"
@@ -1145,8 +1145,8 @@ Total Classes: 77
 "net.sourceforge.plantuml.decoration.symbol" --> "net.sourceforge.plantuml.svek"
 "net.sourceforge.plantuml.decoration.symbol" --> "net.sourceforge.plantuml.svek.image"
 
-class "net.sourceforge.plantuml.dedication" %lighten("red", 90) {
-Total Classes: 10
+class "net.sourceforge.plantuml.dedication" %lighten("red", 86) {
+Total Classes: 7
 }
 "net.sourceforge.plantuml.dedication" --> "java.io"
 "net.sourceforge.plantuml.dedication" --> "java.lang"
@@ -1154,21 +1154,8 @@ Total Classes: 10
 "net.sourceforge.plantuml.dedication" --> "java.nio.charset"
 "net.sourceforge.plantuml.dedication" --> "java.nio.file"
 "net.sourceforge.plantuml.dedication" --> "java.util"
-"net.sourceforge.plantuml.dedication" --> "net.atmp"
-"net.sourceforge.plantuml.dedication" --> "net.sourceforge.plantuml"
 "net.sourceforge.plantuml.dedication" --> "net.sourceforge.plantuml.argon2"
 "net.sourceforge.plantuml.dedication" --> "net.sourceforge.plantuml.argon2.model"
-"net.sourceforge.plantuml.dedication" --> "net.sourceforge.plantuml.command"
-"net.sourceforge.plantuml.dedication" --> "net.sourceforge.plantuml.core"
-"net.sourceforge.plantuml.dedication" --> "net.sourceforge.plantuml.klimt"
-"net.sourceforge.plantuml.dedication" --> "net.sourceforge.plantuml.klimt.awt"
-"net.sourceforge.plantuml.dedication" --> "net.sourceforge.plantuml.klimt.drawing"
-"net.sourceforge.plantuml.dedication" --> "net.sourceforge.plantuml.klimt.font"
-"net.sourceforge.plantuml.dedication" --> "net.sourceforge.plantuml.klimt.geom"
-"net.sourceforge.plantuml.dedication" --> "net.sourceforge.plantuml.klimt.shape"
-"net.sourceforge.plantuml.dedication" --> "net.sourceforge.plantuml.log"
-"net.sourceforge.plantuml.dedication" --> "net.sourceforge.plantuml.preproc"
-"net.sourceforge.plantuml.dedication" --> "net.sourceforge.plantuml.security"
 "net.sourceforge.plantuml.dedication" --> "net.sourceforge.plantuml.utils"
 
 class "net.sourceforge.plantuml.definition" %lighten("red", 100) {
@@ -1290,14 +1277,12 @@ Total Classes: 2
 "net.sourceforge.plantuml.ditaa" --> "org.stathissideris.ascii2image.text"
 
 class "net.sourceforge.plantuml.donors" %lighten("red", 100) {
-Total Classes: 6
+Total Classes: 3
 }
 "net.sourceforge.plantuml.donors" --> "java.io"
 "net.sourceforge.plantuml.donors" --> "java.lang"
 "net.sourceforge.plantuml.donors" --> "java.util"
-"net.sourceforge.plantuml.donors" --> "net.atmp"
 "net.sourceforge.plantuml.donors" --> "net.sourceforge.plantuml"
-"net.sourceforge.plantuml.donors" --> "net.sourceforge.plantuml.code"
 "net.sourceforge.plantuml.donors" --> "net.sourceforge.plantuml.command"
 "net.sourceforge.plantuml.donors" --> "net.sourceforge.plantuml.core"
 "net.sourceforge.plantuml.donors" --> "net.sourceforge.plantuml.klimt"
@@ -1305,11 +1290,8 @@ Total Classes: 6
 "net.sourceforge.plantuml.donors" --> "net.sourceforge.plantuml.klimt.font"
 "net.sourceforge.plantuml.donors" --> "net.sourceforge.plantuml.klimt.geom"
 "net.sourceforge.plantuml.donors" --> "net.sourceforge.plantuml.klimt.shape"
-"net.sourceforge.plantuml.donors" --> "net.sourceforge.plantuml.log"
 "net.sourceforge.plantuml.donors" --> "net.sourceforge.plantuml.preproc"
 "net.sourceforge.plantuml.donors" --> "net.sourceforge.plantuml.skin"
-"net.sourceforge.plantuml.donors" --> "net.sourceforge.plantuml.text"
-"net.sourceforge.plantuml.donors" --> "net.sourceforge.plantuml.version"
 
 class "net.sourceforge.plantuml.dot" %lighten("red", 98) {
 Total Classes: 18
@@ -1505,6 +1487,23 @@ Total Classes: 3
 "net.sourceforge.plantuml.error" --> "net.sourceforge.plantuml.preproc"
 "net.sourceforge.plantuml.error" --> "net.sourceforge.plantuml.teavm"
 "net.sourceforge.plantuml.error" --> "net.sourceforge.plantuml.text"
+
+class "net.sourceforge.plantuml.error.cron" %lighten("red", 50) {
+Total Classes: 2
+}
+"net.sourceforge.plantuml.error.cron" --> "java.lang"
+
+class "net.sourceforge.plantuml.error.messages" %lighten("red", 100) {
+Total Classes: 8
+}
+"net.sourceforge.plantuml.error.messages" --> "java.lang"
+"net.sourceforge.plantuml.error.messages" --> "java.math"
+"net.sourceforge.plantuml.error.messages" --> "java.nio.charset"
+"net.sourceforge.plantuml.error.messages" --> "java.security"
+"net.sourceforge.plantuml.error.messages" --> "java.util"
+"net.sourceforge.plantuml.error.messages" --> "net.sourceforge.plantuml.core"
+"net.sourceforge.plantuml.error.messages" --> "net.sourceforge.plantuml.error.cron"
+"net.sourceforge.plantuml.error.messages" --> "net.sourceforge.plantuml.utils"
 
 class "net.sourceforge.plantuml.explain" %lighten("red", 92) {
 Total Classes: 4
@@ -2399,7 +2398,7 @@ Total Classes: 7
 "net.sourceforge.plantuml.licensing" --> "java.security"
 "net.sourceforge.plantuml.licensing" --> "java.util"
 
-class "net.sourceforge.plantuml.log" %lighten("red", 13) {
+class "net.sourceforge.plantuml.log" %lighten("red", 14) {
 Total Classes: 2
 }
 "net.sourceforge.plantuml.log" --> "java.io"
@@ -2895,7 +2894,7 @@ Total Classes: 19
 "net.sourceforge.plantuml.sdot" --> "net.sourceforge.plantuml.svek"
 "net.sourceforge.plantuml.sdot" --> "net.sourceforge.plantuml.svek.image"
 
-class "net.sourceforge.plantuml.security" %lighten("red", 53) {
+class "net.sourceforge.plantuml.security" %lighten("red", 54) {
 Total Classes: 8
 }
 "net.sourceforge.plantuml.security" --> "java.awt.image"
@@ -3643,7 +3642,7 @@ Total Classes: 21
 "net.sourceforge.plantuml.utils" --> "net.sourceforge.plantuml.teavm"
 "net.sourceforge.plantuml.utils" --> "net.sourceforge.plantuml.text"
 
-class "net.sourceforge.plantuml.version" %lighten("red", 86) {
+class "net.sourceforge.plantuml.version" %lighten("red", 89) {
 Total Classes: 7
 }
 "net.sourceforge.plantuml.version" --> "java.io"

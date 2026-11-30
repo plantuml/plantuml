@@ -43,66 +43,75 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 
-// ::comment when JAVA8
-import net.sourceforge.plantuml.teavm.c.EmbeddedFiles;
-// ::done
-
 import net.sourceforge.plantuml.FileFormatOption;
 import net.sourceforge.plantuml.UgDiagram;
 import net.sourceforge.plantuml.core.DiagramDescription;
 import net.sourceforge.plantuml.core.UmlSource;
-import net.sourceforge.plantuml.donors.PSystemDonors;
 import net.sourceforge.plantuml.klimt.geom.VerticalAlignment;
+import net.sourceforge.plantuml.klimt.shape.GraphicStrings;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.TextBlockHorizontal;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 import net.sourceforge.plantuml.teavm.TeaVM;
+// ::comment when JAVA8
+import net.sourceforge.plantuml.teavm.c.EmbeddedFiles;
+// ::done
 
 public class PSystemListOpenIconic extends UgDiagram {
 
 	public PSystemListOpenIconic(UmlSource source, PreprocessingArtifact preprocessing) {
-<span class="fc" id="L64">		super(source, preprocessing);</span>
-<span class="fc" id="L65">	}</span>
+<span class="fc" id="L63">		super(source, preprocessing);</span>
+<span class="fc" id="L64">	}</span>
 
 	public TextBlock getTextBlock(int num, FileFormatOption fileFormatOption) throws Exception {
-<span class="nc" id="L68">		final List&lt;String&gt; lines = new ArrayList&lt;&gt;();</span>
-<span class="nc" id="L69">		lines.add(&quot;&lt;b&gt;List Open Iconic&quot;);</span>
-<span class="nc" id="L70">		lines.add(&quot;&lt;i&gt;Credit to&quot;);</span>
-<span class="nc" id="L71">		lines.add(&quot;https://useiconic.com/open&quot;);</span>
-<span class="nc" id="L72">		lines.add(&quot; &quot;);</span>
-<span class="nc bnc" id="L73" title="All 2 branches missed.">		for (String s : getNames())</span>
-<span class="nc" id="L74">			lines.add(&quot;&lt;&amp;&quot; + s + &quot;&gt; &quot; + s);</span>
+<span class="nc" id="L67">		final List&lt;String&gt; lines = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L68">		lines.add(&quot;&lt;b&gt;List Open Iconic&quot;);</span>
+<span class="nc" id="L69">		lines.add(&quot;&lt;i&gt;Credit to&quot;);</span>
+<span class="nc" id="L70">		lines.add(&quot;https://useiconic.com/open&quot;);</span>
+<span class="nc" id="L71">		lines.add(&quot; &quot;);</span>
+<span class="nc bnc" id="L72" title="All 2 branches missed.">		for (String s : getNames())</span>
+<span class="nc" id="L73">			lines.add(&quot;&lt;&amp;&quot; + s + &quot;&gt; &quot; + s);</span>
 
-<span class="nc" id="L76">		final List&lt;TextBlock&gt; cols = PSystemDonors.getCols(lines, 7, 0);</span>
-<span class="nc" id="L77">		return new TextBlockHorizontal(cols, VerticalAlignment.TOP);</span>
+<span class="nc" id="L75">		final List&lt;TextBlock&gt; cols = getCols(lines, 7, 0);</span>
+<span class="nc" id="L76">		return new TextBlockHorizontal(cols, VerticalAlignment.TOP);</span>
+	}
+
+	public static List&lt;TextBlock&gt; getCols(List&lt;String&gt; lines, final int nbCol, final int reserved) throws IOException {
+<span class="nc" id="L80">		final List&lt;TextBlock&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L81">		final int maxLine = (lines.size() + (nbCol - 1) + reserved) / nbCol;</span>
+<span class="nc bnc" id="L82" title="All 2 branches missed.">		for (int i = 0; i &lt; lines.size(); i += maxLine) {</span>
+<span class="nc" id="L83">			final List&lt;String&gt; current = lines.subList(i, Math.min(lines.size(), i + maxLine));</span>
+<span class="nc" id="L84">			result.add(GraphicStrings.createBlackOnWhite(current));</span>
+		}
+<span class="nc" id="L86">		return result;</span>
 	}
 
 	private List&lt;String&gt; getNames() throws IOException {
 		// ::comment when JAVA8
 		// The JS build has no class loader either: the names come from openiconic.js
-<span class="nc bnc" id="L83" title="All 4 branches missed.">		if (TeaVM.isTeaVM() &amp;&amp; TeaVM.isC() == false)</span>
-<span class="nc" id="L84">			return OpenIconic.namesFromJs();</span>
+<span class="nc bnc" id="L92" title="All 4 branches missed.">		if (TeaVM.isTeaVM() &amp;&amp; TeaVM.isC() == false)</span>
+<span class="nc" id="L93">			return OpenIconic.namesFromJs();</span>
 		// ::done
-<span class="nc" id="L86">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="nc" id="L87">		try (BufferedReader br = new BufferedReader(new InputStreamReader(getResourceAllTxt()))) {</span>
-<span class="nc" id="L88">			String s = null;</span>
-<span class="nc bnc" id="L89" title="All 2 branches missed.">			while ((s = br.readLine()) != null)</span>
-<span class="nc" id="L90">				result.add(s);</span>
+<span class="nc" id="L95">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L96">		try (BufferedReader br = new BufferedReader(new InputStreamReader(getResourceAllTxt()))) {</span>
+<span class="nc" id="L97">			String s = null;</span>
+<span class="nc bnc" id="L98" title="All 2 branches missed.">			while ((s = br.readLine()) != null)</span>
+<span class="nc" id="L99">				result.add(s);</span>
 		}
-<span class="nc" id="L92">		return result;</span>
+<span class="nc" id="L101">		return result;</span>
 	}
 
 	private InputStream getResourceAllTxt() {
 		// ::comment when JAVA8
 		// The C build embeds the list in the executable, there is no class loader
-<span class="nc bnc" id="L98" title="All 2 branches missed.">		if (TeaVM.isC())</span>
-<span class="nc" id="L99">			return new ByteArrayInputStream(EmbeddedFiles.read(&quot;openiconic/all.txt&quot;));</span>
+<span class="nc bnc" id="L107" title="All 2 branches missed.">		if (TeaVM.isC())</span>
+<span class="nc" id="L108">			return new ByteArrayInputStream(EmbeddedFiles.read(&quot;openiconic/all.txt&quot;));</span>
 		// ::done
-<span class="nc" id="L101">		return getClass().getResourceAsStream(&quot;/openiconic/all.txt&quot;);</span>
+<span class="nc" id="L110">		return getClass().getResourceAsStream(&quot;/openiconic/all.txt&quot;);</span>
 	}
 
 	public DiagramDescription getDescription() {
-<span class="fc" id="L105">		return new DiagramDescription(&quot;(Open iconic)&quot;);</span>
+<span class="fc" id="L114">		return new DiagramDescription(&quot;(Open iconic)&quot;);</span>
 	}
 
 }

@@ -200,262 +200,260 @@ public final class GraphvizImageBuilder {
 
 	// Duplicate SvekResult / GeneralImageBuilder
 	private HColor getBackcolor() {
-<span class="nc" id="L203">		final Style style = dotData.getSkinParam().getCurrentStyleBuilder()</span>
-<span class="nc" id="L204">				.getMergedStyle(StyleQueries.DOCUMENT);</span>
-<span class="nc" id="L205">		return style.value(PName.BackGroundColor).asColor(dotData.getSkinParam().getIHtmlColorSet());</span>
+<span class="nc" id="L203">		final Style style = dotData.getSkinParam().getCurrentStyleBuilder().getMergedStyle(StyleQueries.DOCUMENT);</span>
+<span class="nc" id="L204">		return style.value(PName.BackGroundColor).asColor(dotData.getSkinParam().getIHtmlColorSet());</span>
 	}
 
 	public IEntityImage buildImage(StringBounder stringBounder, BaseFile basefile, String dotStrings[],
 			boolean fileFormatOptionIsDebugSvek) {
-<span class="nc bnc" id="L210" title="All 2 branches missed.">		if (dotData.isDegeneratedWithFewEntities(0))</span>
-<span class="nc" id="L211">			return new EntityImageSimpleEmpty(dotData.getSkinParam().getBackgroundColor());</span>
+<span class="nc bnc" id="L209" title="All 2 branches missed.">		if (dotData.isDegeneratedWithFewEntities(0))</span>
+<span class="nc" id="L210">			return new EntityImageSimpleEmpty(dotData.getSkinParam().getBackgroundColor());</span>
 
-<span class="nc bnc" id="L213" title="All 4 branches missed.">		if (dotData.isDegeneratedWithFewEntities(1) &amp;&amp; dotData.geDiagramType() != DiagramType.STATE) {</span>
-<span class="nc" id="L214">			final Entity single = dotData.getLeafs().iterator().next();</span>
-<span class="nc" id="L215">			final Entity group = single.getParentContainer();</span>
-<span class="nc bnc" id="L216" title="All 4 branches missed.">			if (group.isRoot() &amp;&amp; single.getUSymbol() instanceof USymbolHexagon == false) {</span>
-<span class="nc" id="L217">				final IEntityImage tmp = GeneralImageBuilder.createEntityImageBlock(single,</span>
-<span class="nc" id="L218">						dotData.isHideEmptyDescriptionForState(), dotData.getPortionShower(), null, null,</span>
-<span class="nc" id="L219">						dotData.getLinks());</span>
-<span class="nc" id="L220">				return new EntityImageDegenerated(tmp, getBackcolor());</span>
+<span class="nc bnc" id="L212" title="All 4 branches missed.">		if (dotData.isDegeneratedWithFewEntities(1) &amp;&amp; dotData.geDiagramType() != DiagramType.STATE) {</span>
+<span class="nc" id="L213">			final Entity single = dotData.getLeafs().iterator().next();</span>
+<span class="nc" id="L214">			final Entity group = single.getParentContainer();</span>
+<span class="nc bnc" id="L215" title="All 4 branches missed.">			if (group.isRoot() &amp;&amp; single.getUSymbol() instanceof USymbolHexagon == false) {</span>
+<span class="nc" id="L216">				final IEntityImage tmp = GeneralImageBuilder.createEntityImageBlock(single,</span>
+<span class="nc" id="L217">						dotData.isHideEmptyDescriptionForState(), dotData.getPortionShower(), null, null,</span>
+<span class="nc" id="L218">						dotData.getLinks());</span>
+<span class="nc" id="L219">				return new EntityImageDegenerated(tmp, getBackcolor());</span>
 			}
 		}
-<span class="nc" id="L223">		dotData.removeIrrelevantSametail();</span>
+<span class="nc" id="L222">		dotData.removeIrrelevantSametail();</span>
 
-<span class="nc" id="L225">		printGroups(stringBounder, dotData.getRootGroup());</span>
-<span class="nc" id="L226">		printEntities(stringBounder, getUnpackagedEntities());</span>
+<span class="nc" id="L224">		printGroups(stringBounder, dotData.getRootGroup());</span>
+<span class="nc" id="L225">		printEntities(stringBounder, getUnpackagedEntities());</span>
 
-<span class="nc bnc" id="L228" title="All 2 branches missed.">		for (Link link : dotData.getLinks()) {</span>
-<span class="nc bnc" id="L229" title="All 2 branches missed.">			if (link.isRemoved())</span>
-<span class="nc" id="L230">				continue;</span>
+<span class="nc bnc" id="L227" title="All 2 branches missed.">		for (Link link : dotData.getLinks()) {</span>
+<span class="nc bnc" id="L228" title="All 2 branches missed.">			if (link.isRemoved())</span>
+<span class="nc" id="L229">				continue;</span>
 
-<span class="nc bnc" id="L232" title="All 4 branches missed.">			if (link.getRole1() != null || link.getRole2() != null)</span>
-<span class="nc" id="L233">				SvekEdge.reserveRoomForRoles(link, dotData.getSkinParam(), stringBounder,</span>
-<span class="nc" id="L234">						link.getStyleBuilder().getMergedStyle(getStyleArrowCardinality(link.getStereotype()))</span>
-<span class="nc" id="L235">								.getFontConfiguration(dotData.getSkinParam().getIHtmlColorSet()));</span>
-<span class="nc" id="L236">		}</span>
+<span class="nc bnc" id="L231" title="All 4 branches missed.">			if (link.getRole1() != null || link.getRole2() != null)</span>
+<span class="nc" id="L232">				SvekEdge.reserveRoomForRoles(link, dotData.getSkinParam(), stringBounder,</span>
+<span class="nc" id="L233">						link.getStyleBuilder().getMergedStyle(getStyleArrowCardinality(link.getStereotype()))</span>
+<span class="nc" id="L234">								.getFontConfiguration(dotData.getSkinParam().getIHtmlColorSet()));</span>
+<span class="nc" id="L235">		}</span>
 
-<span class="nc bnc" id="L238" title="All 2 branches missed.">		for (Link link : dotData.getLinks()) {</span>
-<span class="nc bnc" id="L239" title="All 2 branches missed.">			if (link.isRemoved())</span>
-<span class="nc" id="L240">				continue;</span>
+<span class="nc bnc" id="L237" title="All 2 branches missed.">		for (Link link : dotData.getLinks()) {</span>
+<span class="nc bnc" id="L238" title="All 2 branches missed.">			if (link.isRemoved())</span>
+<span class="nc" id="L239">				continue;</span>
 
 			try {
-<span class="nc" id="L243">				final ISkinParam skinParam = dotData.getSkinParam();</span>
-<span class="nc" id="L244">				final FontConfiguration labelFont = link.getStyleBuilder()</span>
-<span class="nc" id="L245">						.getMergedStyle(getDefaultStyleDefinitionArrow(link.getStereotype()))</span>
-<span class="nc" id="L246">						.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
-<span class="nc" id="L247">				final FontConfiguration cardinalityFont = link.getStyleBuilder()</span>
-<span class="nc" id="L248">						.getMergedStyle(getStyleArrowCardinality(link.getStereotype()))</span>
-<span class="nc" id="L249">						.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
+<span class="nc" id="L242">				final ISkinParam skinParam = dotData.getSkinParam();</span>
+<span class="nc" id="L243">				final FontConfiguration labelFont = link.getStyleBuilder()</span>
+<span class="nc" id="L244">						.getMergedStyle(getDefaultStyleDefinitionArrow(link.getStereotype()))</span>
+<span class="nc" id="L245">						.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
+<span class="nc" id="L246">				final FontConfiguration cardinalityFont = link.getStyleBuilder()</span>
+<span class="nc" id="L247">						.getMergedStyle(getStyleArrowCardinality(link.getStereotype()))</span>
+<span class="nc" id="L248">						.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
 
-<span class="nc" id="L251">				final SvekEdge line = new SvekEdge(link, skinParam, stringBounder, labelFont, cardinalityFont,</span>
-<span class="nc" id="L252">						dotStringFactory.getBibliotekon(), pragma, dotStringFactory.getGraphvizVersion());</span>
+<span class="nc" id="L250">				final SvekEdge line = new SvekEdge(link, skinParam, stringBounder, labelFont, cardinalityFont,</span>
+<span class="nc" id="L251">						dotStringFactory.getBibliotekon(), pragma, dotStringFactory.getGraphvizVersion());</span>
 
-<span class="nc" id="L254">				dotStringFactory.getBibliotekon().addLine(line);</span>
+<span class="nc" id="L253">				dotStringFactory.getBibliotekon().addLine(line);</span>
 
-<span class="nc bnc" id="L256" title="All 2 branches missed.">				if (isOpalisable(link.getEntity1())) {</span>
-<span class="nc" id="L257">					final SvekNode node = dotStringFactory.getBibliotekon().getNode(link.getEntity1());</span>
-<span class="nc" id="L258">					final SvekNode other = dotStringFactory.getBibliotekon().getNode(link.getEntity2());</span>
-<span class="nc bnc" id="L259" title="All 2 branches missed.">					if (other != null) {</span>
-<span class="nc" id="L260">						((EntityImageNote) node.getImage()).setOpaleLine(line, node, other);</span>
-<span class="nc" id="L261">						line.setOpale(true);</span>
+<span class="nc bnc" id="L255" title="All 2 branches missed.">				if (isOpalisable(link.getEntity1())) {</span>
+<span class="nc" id="L256">					final SvekNode node = dotStringFactory.getBibliotekon().getNode(link.getEntity1());</span>
+<span class="nc" id="L257">					final SvekNode other = dotStringFactory.getBibliotekon().getNode(link.getEntity2());</span>
+<span class="nc bnc" id="L258" title="All 2 branches missed.">					if (other != null) {</span>
+<span class="nc" id="L259">						((EntityImageNote) node.getImage()).setOpaleLine(line, node, other);</span>
+<span class="nc" id="L260">						line.setOpale(true);</span>
 					}
-<span class="nc bnc" id="L263" title="All 2 branches missed.">				} else if (isOpalisable(link.getEntity2())) {</span>
-<span class="nc" id="L264">					final SvekNode node = dotStringFactory.getBibliotekon().getNode(link.getEntity2());</span>
-<span class="nc" id="L265">					final SvekNode other = dotStringFactory.getBibliotekon().getNode(link.getEntity1());</span>
-<span class="nc bnc" id="L266" title="All 2 branches missed.">					if (other != null) {</span>
-<span class="nc" id="L267">						((EntityImageNote) node.getImage()).setOpaleLine(line, node, other);</span>
-<span class="nc" id="L268">						line.setOpale(true);</span>
+<span class="nc bnc" id="L262" title="All 2 branches missed.">				} else if (isOpalisable(link.getEntity2())) {</span>
+<span class="nc" id="L263">					final SvekNode node = dotStringFactory.getBibliotekon().getNode(link.getEntity2());</span>
+<span class="nc" id="L264">					final SvekNode other = dotStringFactory.getBibliotekon().getNode(link.getEntity1());</span>
+<span class="nc bnc" id="L265" title="All 2 branches missed.">					if (other != null) {</span>
+<span class="nc" id="L266">						((EntityImageNote) node.getImage()).setOpaleLine(line, node, other);</span>
+<span class="nc" id="L267">						line.setOpale(true);</span>
 					}
 				}
-<span class="nc" id="L271">			} catch (IllegalStateException e) {</span>
-<span class="nc" id="L272">				Logme.error(e);</span>
-<span class="nc" id="L273">			}</span>
-<span class="nc" id="L274">		}</span>
+<span class="nc" id="L270">			} catch (IllegalStateException e) {</span>
+<span class="nc" id="L271">				Logme.error(e);</span>
+<span class="nc" id="L272">			}</span>
+<span class="nc" id="L273">		}</span>
 
-<span class="nc bnc" id="L276" title="All 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
-<span class="nc bnc" id="L277" title="All 2 branches missed.">			if (dotStringFactory.illegalDotExe())</span>
-<span class="nc" id="L278">				return error(dotStringFactory.getDotExe());</span>
+<span class="nc bnc" id="L275" title="All 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
+<span class="nc bnc" id="L276" title="All 2 branches missed.">			if (dotStringFactory.illegalDotExe())</span>
+<span class="nc" id="L277">				return error(dotStringFactory.getDotExe());</span>
 		}
-<span class="nc bnc" id="L280" title="All 6 branches missed.">		if (basefile == null &amp;&amp; (fileFormatOptionIsDebugSvek || isSvekTrace())</span>
-<span class="nc bnc" id="L281" title="All 2 branches missed.">				&amp;&amp; (SecurityUtils.getSecurityProfile() == SecurityProfile.INSECURE</span>
-<span class="nc bnc" id="L282" title="All 2 branches missed.">						|| SecurityUtils.getSecurityProfile() == SecurityProfile.LEGACY</span>
-<span class="nc bnc" id="L283" title="All 2 branches missed.">						|| SecurityUtils.getSecurityProfile() == SecurityProfile.SANDBOX))</span>
-<span class="nc" id="L284">			basefile = new BaseFile(null);</span>
+<span class="nc bnc" id="L279" title="All 6 branches missed.">		if (basefile == null &amp;&amp; (fileFormatOptionIsDebugSvek || isSvekTrace())</span>
+<span class="nc bnc" id="L280" title="All 2 branches missed.">				&amp;&amp; (SecurityUtils.getSecurityProfile() == SecurityProfile.INSECURE</span>
+<span class="nc bnc" id="L281" title="All 2 branches missed.">						|| SecurityUtils.getSecurityProfile() == SecurityProfile.LEGACY</span>
+<span class="nc bnc" id="L282" title="All 2 branches missed.">						|| SecurityUtils.getSecurityProfile() == SecurityProfile.SANDBOX))</span>
+<span class="nc" id="L283">			basefile = new BaseFile(null);</span>
 
 		final String svg;
 		try {
-<span class="nc" id="L288">			svg = dotStringFactory.getSvg(stringBounder, dotMode, basefile, dotStrings);</span>
-<span class="nc" id="L289">		} catch (IOException e) {</span>
-<span class="nc" id="L290">			return GraphvizCrash.build(source.getPlainString(BackSlash.lineSeparator()), false, e);</span>
-<span class="nc" id="L291">		}</span>
-<span class="nc bnc" id="L292" title="All 2 branches missed.">		if (svg.length() == 0)</span>
-<span class="nc" id="L293">			return GraphvizCrash.build(source.getPlainString(BackSlash.lineSeparator()), false,</span>
-					new EmptySvgException());
+<span class="nc" id="L287">			svg = dotStringFactory.getSvg(stringBounder, dotMode, basefile, dotStrings);</span>
+<span class="nc" id="L288">		} catch (IOException e) {</span>
+<span class="nc" id="L289">			return GraphvizCrash.build(source.getPlainString(BackSlash.lineSeparator()), e);</span>
+<span class="nc" id="L290">		}</span>
+<span class="nc bnc" id="L291" title="All 2 branches missed.">		if (svg.length() == 0)</span>
+<span class="nc" id="L292">			return GraphvizCrash.build(source.getPlainString(BackSlash.lineSeparator()), new EmptySvgException());</span>
 
-<span class="nc" id="L296">		final String graphvizVersion = extractGraphvizVersion(svg);</span>
+<span class="nc" id="L294">		final String graphvizVersion = extractGraphvizVersion(svg);</span>
 		try {
-<span class="nc" id="L298">			dotStringFactory.solve(svg);</span>
-<span class="nc" id="L299">			final SvekResult result = new SvekResult(dotData, dotStringFactory);</span>
-<span class="nc" id="L300">			this.maxX = dotStringFactory.getBibliotekon().getMaxX();</span>
-<span class="nc" id="L301">			return result;</span>
-<span class="nc" id="L302">		} catch (Exception e) {</span>
-<span class="nc" id="L303">			Log.error(&quot;Exception &quot; + e);</span>
-<span class="nc" id="L304">			throw new UnparsableGraphvizException(e, graphvizVersion, svg,</span>
-<span class="nc" id="L305">					source.getPlainString(BackSlash.lineSeparator()));</span>
+<span class="nc" id="L296">			dotStringFactory.solve(svg);</span>
+<span class="nc" id="L297">			final SvekResult result = new SvekResult(dotData, dotStringFactory);</span>
+<span class="nc" id="L298">			this.maxX = dotStringFactory.getBibliotekon().getMaxX();</span>
+<span class="nc" id="L299">			return result;</span>
+<span class="nc" id="L300">		} catch (Exception e) {</span>
+<span class="nc" id="L301">			Log.error(&quot;Exception &quot; + e);</span>
+<span class="nc" id="L302">			throw new UnparsableGraphvizException(e, graphvizVersion, svg,</span>
+<span class="nc" id="L303">					source.getPlainString(BackSlash.lineSeparator()));</span>
 		}
 
 	}
 
 	private boolean isSvekTrace() {
-<span class="nc" id="L311">		final String value = pragma.getValue(PragmaKey.SVEK_TRACE);</span>
-<span class="nc bnc" id="L312" title="All 4 branches missed.">		return &quot;true&quot;.equalsIgnoreCase(value) || &quot;on&quot;.equalsIgnoreCase(value);</span>
+<span class="nc" id="L309">		final String value = pragma.getValue(PragmaKey.SVEK_TRACE);</span>
+<span class="nc bnc" id="L310" title="All 4 branches missed.">		return &quot;true&quot;.equalsIgnoreCase(value) || &quot;on&quot;.equalsIgnoreCase(value);</span>
 	}
 
 	private String extractGraphvizVersion(String svg) {
-<span class="nc" id="L316">		final Pattern pGraph = Pattern.compile(&quot;(?mi)!-- generated by graphviz(.*)&quot;);</span>
-<span class="nc" id="L317">		final Matcher mGraph = pGraph.matcher(svg);</span>
-<span class="nc bnc" id="L318" title="All 2 branches missed.">		if (mGraph.find())</span>
-<span class="nc" id="L319">			return StringUtils.trin(mGraph.group(1));</span>
+<span class="nc" id="L314">		final Pattern pGraph = Pattern.compile(&quot;(?mi)!-- generated by graphviz(.*)&quot;);</span>
+<span class="nc" id="L315">		final Matcher mGraph = pGraph.matcher(svg);</span>
+<span class="nc bnc" id="L316" title="All 2 branches missed.">		if (mGraph.find())</span>
+<span class="nc" id="L317">			return StringUtils.trin(mGraph.group(1));</span>
 
-<span class="nc" id="L321">		return null;</span>
+<span class="nc" id="L319">		return null;</span>
 	}
 
 	private Link onlyOneLink(Entity ent) {
-<span class="nc" id="L325">		Link single = null;</span>
-<span class="nc bnc" id="L326" title="All 2 branches missed.">		for (Link link : dotData.getLinks()) {</span>
-<span class="nc bnc" id="L327" title="All 2 branches missed.">			if (link.isInvis())</span>
+<span class="nc" id="L323">		Link single = null;</span>
+<span class="nc bnc" id="L324" title="All 2 branches missed.">		for (Link link : dotData.getLinks()) {</span>
+<span class="nc bnc" id="L325" title="All 2 branches missed.">			if (link.isInvis())</span>
+<span class="nc" id="L326">				continue;</span>
+<span class="nc bnc" id="L327" title="All 2 branches missed.">			if (link.contains(ent) == false)</span>
 <span class="nc" id="L328">				continue;</span>
-<span class="nc bnc" id="L329" title="All 2 branches missed.">			if (link.contains(ent) == false)</span>
-<span class="nc" id="L330">				continue;</span>
 
-<span class="nc bnc" id="L332" title="All 2 branches missed.">			if (single != null)</span>
-<span class="nc" id="L333">				return null;</span>
-<span class="nc" id="L334">			single = link;</span>
-<span class="nc" id="L335">		}</span>
-<span class="nc" id="L336">		return single;</span>
+<span class="nc bnc" id="L330" title="All 2 branches missed.">			if (single != null)</span>
+<span class="nc" id="L331">				return null;</span>
+<span class="nc" id="L332">			single = link;</span>
+<span class="nc" id="L333">		}</span>
+<span class="nc" id="L334">		return single;</span>
 	}
 
 	private IEntityImage error(File dotExe) {
-<span class="nc" id="L340">		final List&lt;String&gt; msg = new ArrayList&lt;&gt;();</span>
-<span class="nc" id="L341">		msg.add(&quot;Dot Executable: &quot; + dotExe);</span>
-<span class="nc" id="L342">		final ExeState exeState = ExeState.checkFile(dotExe);</span>
-<span class="nc" id="L343">		msg.add(exeState.getTextMessage());</span>
-<span class="nc" id="L344">		msg.add(&quot;Cannot find Graphviz. You should try&quot;);</span>
-<span class="nc" id="L345">		msg.add(&quot; &quot;);</span>
-<span class="nc" id="L346">		msg.add(&quot;@startuml&quot;);</span>
-<span class="nc" id="L347">		msg.add(&quot;testdot&quot;);</span>
-<span class="nc" id="L348">		msg.add(&quot;@enduml&quot;);</span>
+<span class="nc" id="L338">		final List&lt;String&gt; msg = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L339">		msg.add(&quot;Dot Executable: &quot; + dotExe);</span>
+<span class="nc" id="L340">		final ExeState exeState = ExeState.checkFile(dotExe);</span>
+<span class="nc" id="L341">		msg.add(exeState.getTextMessage());</span>
+<span class="nc" id="L342">		msg.add(&quot;Cannot find Graphviz. You should try&quot;);</span>
+<span class="nc" id="L343">		msg.add(&quot; &quot;);</span>
+<span class="nc" id="L344">		msg.add(&quot;@startuml&quot;);</span>
+<span class="nc" id="L345">		msg.add(&quot;testdot&quot;);</span>
+<span class="nc" id="L346">		msg.add(&quot;@enduml&quot;);</span>
+<span class="nc" id="L347">		msg.add(&quot; &quot;);</span>
+<span class="nc" id="L348">		msg.add(&quot; or &quot;);</span>
 <span class="nc" id="L349">		msg.add(&quot; &quot;);</span>
-<span class="nc" id="L350">		msg.add(&quot; or &quot;);</span>
+<span class="nc" id="L350">		msg.add(&quot;java -jar plantuml.jar -testdot&quot;);</span>
 <span class="nc" id="L351">		msg.add(&quot; &quot;);</span>
-<span class="nc" id="L352">		msg.add(&quot;java -jar plantuml.jar -testdot&quot;);</span>
-<span class="nc" id="L353">		msg.add(&quot; &quot;);</span>
-<span class="nc" id="L354">		return GraphicStrings.createForError(msg, false);</span>
+<span class="nc" id="L352">		return GraphicStrings.createForError(msg, false);</span>
 	}
 
 	private void printEntities(StringBounder stringBounder, Collection&lt;Entity&gt; entities2) {
-<span class="nc bnc" id="L358" title="All 2 branches missed.">		for (Entity ent : entities2) {</span>
-<span class="nc bnc" id="L359" title="All 2 branches missed.">			if (ent.isRemoved())</span>
-<span class="nc" id="L360">				continue;</span>
+<span class="nc bnc" id="L356" title="All 2 branches missed.">		for (Entity ent : entities2) {</span>
+<span class="nc bnc" id="L357" title="All 2 branches missed.">			if (ent.isRemoved())</span>
+<span class="nc" id="L358">				continue;</span>
 
-<span class="nc" id="L362">			printEntity(stringBounder, ent);</span>
-<span class="nc" id="L363">		}</span>
-<span class="nc" id="L364">	}</span>
+<span class="nc" id="L360">			printEntity(stringBounder, ent);</span>
+<span class="nc" id="L361">		}</span>
+<span class="nc" id="L362">	}</span>
 
 	private void printEntity(StringBounder stringBounder, Entity ent) {
-<span class="nc bnc" id="L367" title="All 2 branches missed.">		if (ent.isRemoved())</span>
-<span class="nc" id="L368">			throw new IllegalStateException(ent.toString());</span>
+<span class="nc bnc" id="L365" title="All 2 branches missed.">		if (ent.isRemoved())</span>
+<span class="nc" id="L366">			throw new IllegalStateException(ent.toString());</span>
 
-<span class="nc" id="L370">		final IEntityImage image = printEntityInternal(stringBounder, ent);</span>
-<span class="nc" id="L371">		final SvekNode node = dotStringFactory.getBibliotekon().createNode(ent, image, stringBounder);</span>
-<span class="nc" id="L372">		clusterManager.addNode(node);</span>
-<span class="nc" id="L373">	}</span>
+<span class="nc" id="L368">		final IEntityImage image = printEntityInternal(stringBounder, ent);</span>
+<span class="nc" id="L369">		final SvekNode node = dotStringFactory.getBibliotekon().createNode(ent, image, stringBounder);</span>
+<span class="nc" id="L370">		clusterManager.addNode(node);</span>
+<span class="nc" id="L371">	}</span>
 
 	private IEntityImage printEntityInternal(StringBounder stringBounder, Entity ent) {
-<span class="nc bnc" id="L376" title="All 2 branches missed.">		if (ent.isRemoved())</span>
-<span class="nc" id="L377">			throw new IllegalStateException();</span>
+<span class="nc bnc" id="L374" title="All 2 branches missed.">		if (ent.isRemoved())</span>
+<span class="nc" id="L375">			throw new IllegalStateException();</span>
 
-<span class="nc bnc" id="L379" title="All 2 branches missed.">		if (ent.getSvekImage() == null) {</span>
-<span class="nc" id="L380">			ISkinParam skinParam = dotData.getSkinParam();</span>
-<span class="nc bnc" id="L381" title="All 2 branches missed.">			if (skinParam.sameClassWidth()) {</span>
-<span class="nc" id="L382">				final double width = getMaxWidth(stringBounder);</span>
-<span class="nc" id="L383">				((SkinParam) skinParam).setParamSameClassWidth(width);</span>
+<span class="nc bnc" id="L377" title="All 2 branches missed.">		if (ent.getSvekImage() == null) {</span>
+<span class="nc" id="L378">			ISkinParam skinParam = dotData.getSkinParam();</span>
+<span class="nc bnc" id="L379" title="All 2 branches missed.">			if (skinParam.sameClassWidth()) {</span>
+<span class="nc" id="L380">				final double width = getMaxWidth(stringBounder);</span>
+<span class="nc" id="L381">				((SkinParam) skinParam).setParamSameClassWidth(width);</span>
 			}
 
-<span class="nc" id="L386">			return GeneralImageBuilder.createEntityImageBlock(ent, dotData.isHideEmptyDescriptionForState(),</span>
-<span class="nc" id="L387">					dotData.getPortionShower(), dotStringFactory.getBibliotekon(),</span>
-<span class="nc" id="L388">					dotStringFactory.getGraphvizVersion(), dotData.getLinks());</span>
+<span class="nc" id="L384">			return GeneralImageBuilder.createEntityImageBlock(ent, dotData.isHideEmptyDescriptionForState(),</span>
+<span class="nc" id="L385">					dotData.getPortionShower(), dotStringFactory.getBibliotekon(),</span>
+<span class="nc" id="L386">					dotStringFactory.getGraphvizVersion(), dotData.getLinks());</span>
 		}
-<span class="nc" id="L390">		return ent.getSvekImage();</span>
+<span class="nc" id="L388">		return ent.getSvekImage();</span>
 	}
 
 	private double getMaxWidth(StringBounder stringBounder) {
-<span class="nc" id="L394">		double result = 0;</span>
-<span class="nc bnc" id="L395" title="All 2 branches missed.">		for (Entity ent : dotData.getLeafs()) {</span>
-<span class="nc bnc" id="L396" title="All 2 branches missed.">			if (ent.getLeafType().isLikeClass() == false)</span>
-<span class="nc" id="L397">				continue;</span>
+<span class="nc" id="L392">		double result = 0;</span>
+<span class="nc bnc" id="L393" title="All 2 branches missed.">		for (Entity ent : dotData.getLeafs()) {</span>
+<span class="nc bnc" id="L394" title="All 2 branches missed.">			if (ent.getLeafType().isLikeClass() == false)</span>
+<span class="nc" id="L395">				continue;</span>
 
-<span class="nc" id="L399">			final IEntityImage im = new EntityImageClass(ent, dotData.getPortionShower());</span>
-<span class="nc" id="L400">			final double w = im.calculateDimension(stringBounder).getWidth();</span>
-<span class="nc bnc" id="L401" title="All 2 branches missed.">			if (w &gt; result)</span>
-<span class="nc" id="L402">				result = w;</span>
+<span class="nc" id="L397">			final IEntityImage im = new EntityImageClass(ent, dotData.getPortionShower());</span>
+<span class="nc" id="L398">			final double w = im.calculateDimension(stringBounder).getWidth();</span>
+<span class="nc bnc" id="L399" title="All 2 branches missed.">			if (w &gt; result)</span>
+<span class="nc" id="L400">				result = w;</span>
 
-<span class="nc" id="L404">		}</span>
-<span class="nc" id="L405">		return result;</span>
+<span class="nc" id="L402">		}</span>
+<span class="nc" id="L403">		return result;</span>
 	}
 
 	private Collection&lt;Entity&gt; getUnpackagedEntities() {
-<span class="nc" id="L409">		final List&lt;Entity&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L410" title="All 2 branches missed.">		for (Entity ent : dotData.getLeafs())</span>
-<span class="nc bnc" id="L411" title="All 2 branches missed.">			if (dotData.getTopParent() == ent.getParentContainer())</span>
-<span class="nc" id="L412">				result.add(ent);</span>
+<span class="nc" id="L407">		final List&lt;Entity&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L408" title="All 2 branches missed.">		for (Entity ent : dotData.getLeafs())</span>
+<span class="nc bnc" id="L409" title="All 2 branches missed.">			if (dotData.getTopParent() == ent.getParentContainer())</span>
+<span class="nc" id="L410">				result.add(ent);</span>
 
-<span class="nc" id="L414">		return result;</span>
+<span class="nc" id="L412">		return result;</span>
 	}
 
 	private void printGroups(StringBounder stringBounder, Entity parent) {
 		// System.err.println(&quot;PARENT=&quot; + parent);
-<span class="nc" id="L419">		final Collection&lt;Entity&gt; groups = dotData.getGroupHierarchy().getChildrenGroups(parent);</span>
+<span class="nc" id="L417">		final Collection&lt;Entity&gt; groups = dotData.getGroupHierarchy().getChildrenGroups(parent);</span>
 		// System.err.println(&quot;groups=&quot; + groups);
-<span class="nc bnc" id="L421" title="All 2 branches missed.">		for (Entity g : groups) {</span>
-<span class="nc bnc" id="L422" title="All 2 branches missed.">			if (g.isRemoved())</span>
-<span class="nc" id="L423">				continue;</span>
+<span class="nc bnc" id="L419" title="All 2 branches missed.">		for (Entity g : groups) {</span>
+<span class="nc bnc" id="L420" title="All 2 branches missed.">			if (g.isRemoved())</span>
+<span class="nc" id="L421">				continue;</span>
 
-<span class="nc bnc" id="L425" title="All 4 branches missed.">			if (dotData.isEmpty(g) &amp;&amp; g.getGroupType() == GroupType.PACKAGE) {</span>
-<span class="nc" id="L426">				g.muteToType(LeafType.EMPTY_PACKAGE);</span>
-<span class="nc" id="L427">				printEntity(stringBounder, g);</span>
+<span class="nc bnc" id="L423" title="All 4 branches missed.">			if (dotData.isEmpty(g) &amp;&amp; g.getGroupType() == GroupType.PACKAGE) {</span>
+<span class="nc" id="L424">				g.muteToType(LeafType.EMPTY_PACKAGE);</span>
+<span class="nc" id="L425">				printEntity(stringBounder, g);</span>
 			} else {
-<span class="nc" id="L429">				printGroup(stringBounder, g);</span>
+<span class="nc" id="L427">				printGroup(stringBounder, g);</span>
 			}
-<span class="nc" id="L431">		}</span>
-<span class="nc" id="L432">	}</span>
+<span class="nc" id="L429">		}</span>
+<span class="nc" id="L430">	}</span>
 
 	private void printGroup(StringBounder stringBounder, Entity g) {
-<span class="nc bnc" id="L435" title="All 2 branches missed.">		if (g.getGroupType() == GroupType.CONCURRENT_STATE)</span>
-<span class="nc" id="L436">			return;</span>
+<span class="nc bnc" id="L433" title="All 2 branches missed.">		if (g.getGroupType() == GroupType.CONCURRENT_STATE)</span>
+<span class="nc" id="L434">			return;</span>
 
-<span class="nc" id="L438">		final ClusterHeader clusterHeader = new ClusterHeader(g, dotData.getPortionShower(), stringBounder);</span>
-<span class="nc" id="L439">		clusterManager.openCluster(g, clusterHeader);</span>
-<span class="nc" id="L440">		this.printEntities(stringBounder, g.leafs());</span>
+<span class="nc" id="L436">		final ClusterHeader clusterHeader = new ClusterHeader(g, dotData.getPortionShower(), stringBounder);</span>
+<span class="nc" id="L437">		clusterManager.openCluster(g, clusterHeader);</span>
+<span class="nc" id="L438">		this.printEntities(stringBounder, g.leafs());</span>
 
-<span class="nc" id="L442">		printGroups(stringBounder, g);</span>
+<span class="nc" id="L440">		printGroups(stringBounder, g);</span>
 
-<span class="nc" id="L444">		clusterManager.closeCluster();</span>
-<span class="nc" id="L445">	}</span>
+<span class="nc" id="L442">		clusterManager.closeCluster();</span>
+<span class="nc" id="L443">	}</span>
 
 	public String getWarningOrError(int warningOrError) {
-<span class="nc bnc" id="L448" title="All 2 branches missed.">		if (maxX == null)</span>
-<span class="nc" id="L449">			return &quot;&quot;;</span>
+<span class="nc bnc" id="L446" title="All 2 branches missed.">		if (maxX == null)</span>
+<span class="nc" id="L447">			return &quot;&quot;;</span>
 
-<span class="nc" id="L451">		final StringBuilder sb = new StringBuilder();</span>
-<span class="nc bnc" id="L452" title="All 2 branches missed.">		for (Map.Entry&lt;String, Double&gt; ent : maxX.entrySet())</span>
-<span class="nc bnc" id="L453" title="All 2 branches missed.">			if (ent.getValue() &gt; warningOrError) {</span>
-<span class="nc" id="L454">				sb.append(ent.getKey() + &quot; is overpassing the width limit.&quot;);</span>
-<span class="nc" id="L455">				sb.append(&quot;\n&quot;);</span>
+<span class="nc" id="L449">		final StringBuilder sb = new StringBuilder();</span>
+<span class="nc bnc" id="L450" title="All 2 branches missed.">		for (Map.Entry&lt;String, Double&gt; ent : maxX.entrySet())</span>
+<span class="nc bnc" id="L451" title="All 2 branches missed.">			if (ent.getValue() &gt; warningOrError) {</span>
+<span class="nc" id="L452">				sb.append(ent.getKey() + &quot; is overpassing the width limit.&quot;);</span>
+<span class="nc" id="L453">				sb.append(&quot;\n&quot;);</span>
 			}
 
-<span class="nc bnc" id="L458" title="All 2 branches missed.">		return sb.length() == 0 ? &quot;&quot; : sb.toString();</span>
+<span class="nc bnc" id="L456" title="All 2 branches missed.">		return sb.length() == 0 ? &quot;&quot; : sb.toString();</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

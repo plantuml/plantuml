@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CronExpression.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.error.cron</a> &gt; <span class="el_source">CronExpression.java</span></div><h1>CronExpression.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ * 
+ * If you like this project or if you find it useful, you can support us at:
+ * 
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ * 
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.error.cron;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * A cron expression of five fields:
+ * {@code minute hour day-of-month month day-of-week}.
+ *
+ * Unlike Unix cron, the five fields are &lt;b&gt;always&lt;/b&gt; combined with AND,
+ * including day of month and day of week: {@code * * 13 * 5} only matches on
+ * Friday the 13th. An OR is written with several expressions.
+ *
+ * The matching only works on integers given by the caller: this class never
+ * reads the clock, and uses neither regular expressions nor {@code java.time},
+ * to stay easy to run under TeaVM.
+ *
+ * See {@code docs/MESSAGES_ERREUR.md}.
+ */
+public final class CronExpression {
+
+	private final String source;
+	private final CronField minute;
+	private final CronField hour;
+	private final CronField dayOfMonth;
+	private final CronField month;
+	private final CronField dayOfWeek;
+
+	private CronExpression(String source, CronField minute, CronField hour, CronField dayOfMonth, CronField month,
+<span class="fc" id="L64">			CronField dayOfWeek) {</span>
+<span class="fc" id="L65">		this.source = source;</span>
+<span class="fc" id="L66">		this.minute = minute;</span>
+<span class="fc" id="L67">		this.hour = hour;</span>
+<span class="fc" id="L68">		this.dayOfMonth = dayOfMonth;</span>
+<span class="fc" id="L69">		this.month = month;</span>
+<span class="fc" id="L70">		this.dayOfWeek = dayOfWeek;</span>
+<span class="fc" id="L71">	}</span>
+
+	public static CronExpression parse(String expression) throws CronSyntaxException {
+<span class="fc bfc" id="L74" title="All 2 branches covered.">		if (expression == null)</span>
+<span class="fc" id="L75">			throw new CronSyntaxException(&quot;Missing cron expression&quot;);</span>
+
+<span class="fc" id="L77">		final String[] fields = splitFields(expression);</span>
+<span class="fc bfc" id="L78" title="All 2 branches covered.">		if (fields.length != 5)</span>
+<span class="fc" id="L79">			throw new CronSyntaxException(</span>
+					&quot;Expected 5 fields but found &quot; + fields.length + &quot; in cron expression \&quot;&quot; + expression + &quot;\&quot;&quot;);
+
+<span class="fc" id="L82">		return new CronExpression(expression.trim(), //</span>
+<span class="fc" id="L83">				CronField.parse(CronFieldType.MINUTE, fields[0]), //</span>
+<span class="fc" id="L84">				CronField.parse(CronFieldType.HOUR, fields[1]), //</span>
+<span class="fc" id="L85">				CronField.parse(CronFieldType.DAY_OF_MONTH, fields[2]), //</span>
+<span class="fc" id="L86">				CronField.parse(CronFieldType.MONTH, fields[3]), //</span>
+<span class="fc" id="L87">				CronField.parse(CronFieldType.DAY_OF_WEEK, fields[4]));</span>
+	}
+
+	// Fields are separated by any run of spaces or tabs
+	private static String[] splitFields(String expression) {
+<span class="fc" id="L92">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L93">		int i = 0;</span>
+<span class="fc" id="L94">		final int len = expression.length();</span>
+<span class="fc bfc" id="L95" title="All 2 branches covered.">		while (i &lt; len) {</span>
+<span class="fc bfc" id="L96" title="All 4 branches covered.">			while (i &lt; len &amp;&amp; isBlank(expression.charAt(i)))</span>
+<span class="fc" id="L97">				i++;</span>
+
+<span class="fc bfc" id="L99" title="All 2 branches covered.">			if (i == len)</span>
+<span class="fc" id="L100">				break;</span>
+
+<span class="fc" id="L102">			final int start = i;</span>
+<span class="fc bfc" id="L103" title="All 4 branches covered.">			while (i &lt; len &amp;&amp; isBlank(expression.charAt(i)) == false)</span>
+<span class="fc" id="L104">				i++;</span>
+
+<span class="fc" id="L106">			result.add(expression.substring(start, i));</span>
+<span class="fc" id="L107">		}</span>
+<span class="fc" id="L108">		return result.toArray(new String[result.size()]);</span>
+	}
+
+	private static boolean isBlank(char c) {
+<span class="fc bfc" id="L112" title="All 4 branches covered.">		return c == ' ' || c == '\t';</span>
+	}
+
+	/**
+	 * Whether this expression matches the given moment.
+	 *
+	 * @param minute     0-59
+	 * @param hour       0-23
+	 * @param dayOfMonth 1-31
+	 * @param month      1-12 (January is 1)
+	 * @param dayOfWeek  0-6 (Sunday is 0; 7 is also accepted for Sunday)
+	 */
+	public boolean matches(int minute, int hour, int dayOfMonth, int month, int dayOfWeek) {
+<span class="fc bfc" id="L125" title="All 6 branches covered.">		return this.minute.matches(minute) &amp;&amp; this.hour.matches(hour) &amp;&amp; this.dayOfMonth.matches(dayOfMonth)</span>
+<span class="fc bfc" id="L126" title="All 4 branches covered.">				&amp;&amp; this.month.matches(month) &amp;&amp; this.dayOfWeek.matches(dayOfWeek);</span>
+	}
+
+	@Override
+	public String toString() {
+<span class="fc" id="L131">		return source;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

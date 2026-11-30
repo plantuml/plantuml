@@ -274,8 +274,8 @@ public class XmlWriter {
 
 	// Attribute value (always double-quoted): escape '&amp;', '&lt;' and '&quot;'.
 	private void escapeAttribute(String input) {
-<span class="pc bpc" id="L277" title="1 of 2 branches missed.">		if (input == null)</span>
-<span class="nc" id="L278">			return;</span>
+<span class="fc bfc" id="L277" title="All 2 branches covered.">		if (input == null)</span>
+<span class="fc" id="L278">			return;</span>
 <span class="fc" id="L279">		final int len = input.length();</span>
 <span class="fc" id="L280">		int i = 0;</span>
 <span class="fc bfc" id="L281" title="All 2 branches covered.">		for (; i &lt; len; i++) {</span>

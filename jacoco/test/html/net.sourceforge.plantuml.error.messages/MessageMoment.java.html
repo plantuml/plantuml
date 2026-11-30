@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MessageMoment.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.error.messages</a> &gt; <span class="el_source">MessageMoment.java</span></div><h1>MessageMoment.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ * 
+ * If you like this project or if you find it useful, you can support us at:
+ * 
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ * 
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.error.messages;
+
+import java.util.Calendar;
+import java.util.GregorianCalendar;
+
+/**
+ * The current local date and time, read once and split into integers, which is
+ * all the rules need. {@code java.time} is not used, to stay easy to run under
+ * TeaVM.
+ *
+ * {@link #now()} reads the local clock; {@link #parse(String)} only serves the
+ * Vega clock, see {@link MessageSelector#setVegaClock(String)}.
+ */
+public final class MessageMoment {
+
+	private final int year;
+	private final int month;
+	private final int dayOfMonth;
+	private final int hour;
+	private final int minute;
+	private final int dayOfWeek;
+
+	/**
+	 * @param month     1-12 (January is 1)
+	 * @param dayOfWeek 0-6 (Sunday is 0)
+	 */
+<span class="fc" id="L61">	MessageMoment(int year, int month, int dayOfMonth, int hour, int minute, int dayOfWeek) {</span>
+<span class="fc" id="L62">		this.year = year;</span>
+<span class="fc" id="L63">		this.month = month;</span>
+<span class="fc" id="L64">		this.dayOfMonth = dayOfMonth;</span>
+<span class="fc" id="L65">		this.hour = hour;</span>
+<span class="fc" id="L66">		this.minute = minute;</span>
+<span class="fc" id="L67">		this.dayOfWeek = dayOfWeek;</span>
+<span class="fc" id="L68">	}</span>
+
+	public static MessageMoment now() {
+<span class="fc" id="L71">		final Calendar cal = new GregorianCalendar();</span>
+<span class="fc" id="L72">		return new MessageMoment(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH),</span>
+<span class="fc" id="L73">				cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE), cal.get(Calendar.DAY_OF_WEEK) - Calendar.SUNDAY);</span>
+	}
+
+	/**
+	 * Reads a moment written as {@code &quot;2026-12-02 10:15&quot;}; the day of the week is
+	 * computed.
+	 *
+	 * @throws IllegalArgumentException when the moment is not written that way, or
+	 *                                  does not exist
+	 */
+	static MessageMoment parse(String moment) {
+<span class="fc" id="L84">		final String error = &quot;invalid moment '&quot; + moment + &quot;', expected YYYY-MM-DD HH:MM&quot;;</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">		if (moment == null)</span>
+<span class="fc" id="L86">			throw new IllegalArgumentException(error);</span>
+
+<span class="fc" id="L88">		final String s = moment.trim();</span>
+<span class="pc bpc" id="L89" title="2 of 8 branches missed.">		if (s.length() != 16 || s.charAt(4) != '-' || s.charAt(7) != '-' || s.charAt(10) != ' '</span>
+<span class="pc bpc" id="L90" title="1 of 2 branches missed.">				|| s.charAt(13) != ':')</span>
+<span class="fc" id="L91">			throw new IllegalArgumentException(error);</span>
+
+<span class="fc" id="L93">		final int year = parseDigits(s.substring(0, 4));</span>
+<span class="fc" id="L94">		final int month = parseDigits(s.substring(5, 7));</span>
+<span class="fc" id="L95">		final int day = parseDigits(s.substring(8, 10));</span>
+<span class="fc" id="L96">		final int hour = parseDigits(s.substring(11, 13));</span>
+<span class="fc" id="L97">		final int minute = parseDigits(s.substring(14, 16));</span>
+<span class="pc bpc" id="L98" title="5 of 16 branches missed.">		if (year &lt; 1 || month &lt; 1 || month &gt; 12 || day &lt; 1 || hour &lt; 0 || hour &gt; 23 || minute &lt; 0 || minute &gt; 59)</span>
+<span class="fc" id="L99">			throw new IllegalArgumentException(error);</span>
+
+<span class="fc" id="L101">		final Calendar cal = new GregorianCalendar(year, month - 1, day);</span>
+<span class="fc" id="L102">		cal.setLenient(false);</span>
+		try {
+<span class="fc" id="L104">			final int dayOfWeek = cal.get(Calendar.DAY_OF_WEEK) - Calendar.SUNDAY;</span>
+<span class="fc" id="L105">			return new MessageMoment(year, month, day, hour, minute, dayOfWeek);</span>
+<span class="fc" id="L106">		} catch (IllegalArgumentException e) {</span>
+			// A day that does not exist, such as 2027-02-30
+<span class="fc" id="L108">			throw new IllegalArgumentException(error);</span>
+		}
+	}
+
+	private static int parseDigits(String s) {
+<span class="fc" id="L113">		int result = 0;</span>
+<span class="fc bfc" id="L114" title="All 2 branches covered.">		for (int i = 0; i &lt; s.length(); i++) {</span>
+<span class="fc" id="L115">			final char c = s.charAt(i);</span>
+<span class="pc bpc" id="L116" title="2 of 4 branches missed.">			if (c &lt; '0' || c &gt; '9')</span>
+<span class="nc" id="L117">				return -1;</span>
+
+<span class="fc" id="L119">			result = result * 10 + (c - '0');</span>
+		}
+<span class="fc" id="L121">		return result;</span>
+	}
+
+	/** The date as one integer, for instance 20271225, easy to compare. */
+	int getDate() {
+<span class="fc" id="L126">		return year * 10000 + month * 100 + dayOfMonth;</span>
+	}
+
+	int getMonth() {
+<span class="fc" id="L130">		return month;</span>
+	}
+
+	int getDayOfMonth() {
+<span class="fc" id="L134">		return dayOfMonth;</span>
+	}
+
+	int getHour() {
+<span class="fc" id="L138">		return hour;</span>
+	}
+
+	int getMinute() {
+<span class="fc" id="L142">		return minute;</span>
+	}
+
+	int getDayOfWeek() {
+<span class="fc" id="L146">		return dayOfWeek;</span>
+	}
+
+	@Override
+	public String toString() {
+<span class="nc" id="L151">		return getDate() + &quot; &quot; + hour + &quot;:&quot; + minute + &quot; dow=&quot; + dayOfWeek;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
