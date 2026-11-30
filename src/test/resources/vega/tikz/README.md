@@ -20,13 +20,12 @@ Provide requirement-based non-regression tests for the tikZ/LaTeX output, math l
 | Requirement | Test ID | File | Coverage | Expected outputs | Support files |
 |-------------|---------|------|----------|------------------|---------------|
 | T01 — TIKZ | `tikz-1926-svg` | `tikz-1926-svg.puml` | activity3 | SVG | — |
-| T01 — TIKZ | `tikz-1926` | `tikz-1926.puml` | activity3 | SVG, TeX | — |
-| T01 — TIKZ | `tikz-math-inline` | `tikz-math-inline.puml` | (2 entities) | TeX | — |
-| T01 — TIKZ | `tikz-scale-down` | `tikz-scale-down.puml` | (2 participants) | SVG, TeX | — |
-| T01 — TIKZ | `tikz-scale-nested-scale` | `tikz-scale-nested-scale.puml` | (2 participants) | SVG, TeX | — |
-| T01 — TIKZ | `tikz-scale-up` | `tikz-scale-up.puml` | (2 participants) | SVG, TeX | — |
-| T01 — TIKZ | `tikz01` | `tikz01.puml` | (2 participants) | TeX | — |
-
+| | `tikz-1926` | `tikz-1926.puml` | activity3 | SVG, TeX | — |
+| | `tikz-math-inline` | `tikz-math-inline.puml` | (2 entities) | TeX | — |
+| | `tikz-scale-down` | `tikz-scale-down.puml` | (2 participants) | SVG, TeX | — |
+| | `tikz-scale-nested-scale` | `tikz-scale-nested-scale.puml` | (2 participants) | SVG, TeX | — |
+| | `tikz-scale-up` | `tikz-scale-up.puml` | (2 participants) | SVG, TeX | — |
+| | `tikz01` | `tikz01.puml` | (2 participants) | TeX | — |
 ## Execution notes
 
 - Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).

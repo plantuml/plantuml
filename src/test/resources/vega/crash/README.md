@@ -20,10 +20,9 @@ Provide requirement-based non-regression tests for the inputs that exercise pars
 | Requirement | Test ID | File | Coverage | Expected outputs | Support files |
 |-------------|---------|------|----------|------------------|---------------|
 | T01 — Crash | `crash-not-crashing` | `crash-not-crashing.puml` | Crash Diagram (expected status 0) | SVG | — |
-| T01 — Crash | `crash-when-drawing` | `crash-when-drawing.puml` | Crash Diagram (expected status 503); expects IllegalStateException - This is a normal crash when DRAWING | — | — |
-| T01 — Crash | `crash-when-finalizing` | `crash-when-finalizing.puml` | (Error) (expected status 400); expects IllegalStateException - This is a normal crash when FINALIZING | — | — |
-| T01 — Crash | `crash-when-parsing` | `crash-when-parsing.puml` | (Error) (expected status 400); expects IllegalStateException - This is a normal crash when PARSING | — | — |
-
+| | `crash-when-drawing` | `crash-when-drawing.puml` | Crash Diagram (expected status 503); expects IllegalStateException - This is a normal crash when DRAWING | — | — |
+| | `crash-when-finalizing` | `crash-when-finalizing.puml` | (Error) (expected status 400); expects IllegalStateException - This is a normal crash when FINALIZING | — | — |
+| | `crash-when-parsing` | `crash-when-parsing.puml` | (Error) (expected status 400); expects IllegalStateException - This is a normal crash when PARSING | — | — |
 ## Execution notes
 
 - Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).

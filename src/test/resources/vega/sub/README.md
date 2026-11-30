@@ -22,13 +22,12 @@ Provide requirement-based non-regression tests for the include-sub expansion and
 | Requirement | Test ID | File | Coverage | Expected outputs | Support files |
 |-------------|---------|------|----------|------------------|---------------|
 | T01 — Includesub | `includesub-basic-with-include` | `includesub-basic-with-include.puml` | Regression case for Includesub Basic With Include. | preprocessor output | — |
-| T01 — Includesub | `includesub-basic` | `includesub-basic.puml` | Regression case for Includesub Basic. | preprocessor output | — |
-| T01 — Includesub | `includesub-minimal` | `includesub-minimal.puml` | Regression case for Includesub Minimal. | preprocessor output | — |
-| T01 — Includesub | `includesub-same-file` | `includesub-same-file.puml` | Regression case for Includesub Same File. | preprocessor output | — |
+| | `includesub-basic` | `includesub-basic.puml` | Regression case for Includesub Basic. | preprocessor output | — |
+| | `includesub-minimal` | `includesub-minimal.puml` | Regression case for Includesub Minimal. | preprocessor output | — |
+| | `includesub-same-file` | `includesub-same-file.puml` | Regression case for Includesub Same File. | preprocessor output | — |
 | T02 — Repro | `repro1` | `repro1.puml` | Regression case for Repro1. | preprocessor output | — |
-| T02 — Repro | `repro2` | `repro2.puml` | Regression case for Repro2. | preprocessor output | — |
+| | `repro2` | `repro2.puml` | Regression case for Repro2. | preprocessor output | — |
 | T03 — Subfile | `subfile` | `subfile.puml` | Regression case for Subfile. | preprocessor output | — |
-
 ## Execution notes
 
 - Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).

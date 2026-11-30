@@ -26,12 +26,11 @@ Provide requirement-based non-regression tests for the preprocessor expansion an
 | T01 — Eval | `eval` | `eval.puml` | Regression case for Eval. | preprocessor output | — |
 | T02 — If | `if_around_include` | `if_around_include.puml` | Regression case for If Around Include. | SVG, preprocessor output | include file |
 | T03 — Unclosed preprocessor blocks | `unclosed_foreach` | `unclosed_foreach.puml` | (Error) (expected status 400) | — | — |
-| T03 — Unclosed preprocessor blocks | `unclosed_if` | `unclosed_if.puml` | (Error) (expected status 400) | — | — |
-| T03 — Unclosed preprocessor blocks | `unclosed_ifdef_in_procedure` | `unclosed_ifdef_in_procedure.puml` | (Error) (expected status 400) | — | — |
-| T03 — Unclosed preprocessor blocks | `unclosed_while` | `unclosed_while.puml` | (Error) (expected status 400) | — | — |
+| | `unclosed_if` | `unclosed_if.puml` | (Error) (expected status 400) | — | — |
+| | `unclosed_ifdef_in_procedure` | `unclosed_ifdef_in_procedure.puml` | (Error) (expected status 400) | — | — |
+| | `unclosed_while` | `unclosed_while.puml` | (Error) (expected status 400) | — | — |
 | T04 — Upper | `upper` | `upper.puml` | Regression case for Upper. | preprocessor output | — |
 | T05 — Variable | `variable_dollar_alias` | `variable_dollar_alias.puml` | Regression case for Variable Dollar Alias. | preprocessor output | — |
-
 ## Execution notes
 
 - Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).

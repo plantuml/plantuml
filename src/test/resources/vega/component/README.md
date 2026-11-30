@@ -20,9 +20,8 @@ Provide requirement-based non-regression tests for the component-diagram node st
 | Requirement | Test ID | File | Coverage | Expected outputs | Support files |
 |-------------|---------|------|----------|------------------|---------------|
 | T01 — Node-style edge-label rendering | `node-style-edge-label-decorations` | `node-style-edge-label-decorations.puml` | Regression case for Node Style Edge Label Decorations. | SVG | — |
-| T01 — Node-style edge-label rendering | `node-style-edge-label-per-link` | `node-style-edge-label-per-link.puml` | Regression case for Node Style Edge Label Per Link. | SVG | — |
-| T01 — Node-style edge-label rendering | `node-style-edge-label-skinparam` | `node-style-edge-label-skinparam.puml` | Regression case for Node Style Edge Label Skinparam. | SVG | — |
-
+| | `node-style-edge-label-per-link` | `node-style-edge-label-per-link.puml` | Regression case for Node Style Edge Label Per Link. | SVG | — |
+| | `node-style-edge-label-skinparam` | `node-style-edge-label-skinparam.puml` | Regression case for Node Style Edge Label Skinparam. | SVG | — |
 ## Execution notes
 
 - Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).

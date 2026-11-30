@@ -28,10 +28,9 @@ Provide requirement-based non-regression tests for the chen-style entity-relatio
 | T03 — Extended Chen ER diagrams | `ChenMovieExtended_Test` | `ChenMovieExtended_Test.puml` | (30 entities) | SVG | — |
 | T04 — Chen ER layout direction | `ChenRankDir_Test` | `ChenRankDir_Test.puml` | (3 entities) | SVG | — |
 | T05 — Hide and show compatibility | `HideShow001_Test` | `HideShow001_Test.puml` | (1 entities) | SVG | — |
-| T05 — Hide and show compatibility | `HideShow002_Test` | `HideShow002_Test.puml` | (6 entities) | SVG | — |
-| T05 — Hide and show compatibility | `HideShow003_Test` | `HideShow003_Test.puml` | (3 entities) | SVG | — |
-| T05 — Hide and show compatibility | `HideShow004_Test` | `HideShow004_Test.puml` | (4 entities) | SVG | — |
-
+| | `HideShow002_Test` | `HideShow002_Test.puml` | (6 entities) | SVG | — |
+| | `HideShow003_Test` | `HideShow003_Test.puml` | (3 entities) | SVG | — |
+| | `HideShow004_Test` | `HideShow004_Test.puml` | (4 entities) | SVG | — |
 ## Execution notes
 
 - Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).

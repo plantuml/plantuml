@@ -24,22 +24,21 @@ Provide requirement-based non-regression tests for the analog and digital signal
 |-------------|---------|------|----------|------------------|---------------|
 | T01 — Axis | `axis-break` | `axis-break.puml` | (Timing Diagram) | SVG, text | — |
 | T02 — Clock and binary message conversion | `clock-decimal-period-offset` | `clock-decimal-period-offset.puml` | (Timing Diagram) | SVG, text | — |
-| T02 — Clock and binary message conversion | `clock-message-from-binary` | `clock-message-from-binary.puml` | (Timing Diagram) | SVG, text | — |
-| T02 — Clock and binary message conversion | `clock-message-to-binary` | `clock-message-to-binary.puml` | (Timing Diagram) | SVG, text | — |
+| | `clock-message-from-binary` | `clock-message-from-binary.puml` | (Timing Diagram) | SVG, text | — |
+| | `clock-message-to-binary` | `clock-message-to-binary.puml` | (Timing Diagram) | SVG, text | — |
 | T03 — Basic analog and digital signals | `simple-analog-alias-at-end` | `simple-analog-alias-at-end.puml` | (Timing Diagram) | SVG | — |
-| T03 — Basic analog and digital signals | `simple-analog-alias-near-name` | `simple-analog-alias-near-name.puml` | (Timing Diagram) | SVG | — |
-| T03 — Basic analog and digital signals | `simple-analog-alias-ticks-every` | `simple-analog-alias-ticks-every.puml` | (Timing Diagram) | SVG | — |
-| T03 — Basic analog and digital signals | `simple-analog-alias` | `simple-analog-alias.puml` | (Timing Diagram) | SVG | — |
-| T03 — Basic analog and digital signals | `simple-analog` | `simple-analog.puml` | (Timing Diagram) | SVG | — |
-| T03 — Basic analog and digital signals | `simple-digital-alias-ticks-every` | `simple-digital-alias-ticks-every.puml` | (Timing Diagram) | SVG | — |
-| T03 — Basic analog and digital signals | `simple-digital-alias` | `simple-digital-alias.puml` | (Timing Diagram) | SVG | — |
-| T03 — Basic analog and digital signals | `simple-digital` | `simple-digital.puml` | (Timing Diagram) | SVG | — |
+| | `simple-analog-alias-near-name` | `simple-analog-alias-near-name.puml` | (Timing Diagram) | SVG | — |
+| | `simple-analog-alias-ticks-every` | `simple-analog-alias-ticks-every.puml` | (Timing Diagram) | SVG | — |
+| | `simple-analog-alias` | `simple-analog-alias.puml` | (Timing Diagram) | SVG | — |
+| | `simple-analog` | `simple-analog.puml` | (Timing Diagram) | SVG | — |
+| | `simple-digital-alias-ticks-every` | `simple-digital-alias-ticks-every.puml` | (Timing Diagram) | SVG | — |
+| | `simple-digital-alias` | `simple-digital-alias.puml` | (Timing Diagram) | SVG | — |
+| | `simple-digital` | `simple-digital.puml` | (Timing Diagram) | SVG | — |
 | T04 — Time-axis units and breaks | `time-axis-unit-break` | `time-axis-unit-break.puml` | (Timing Diagram) | SVG, text | — |
-| T04 — Time-axis units and breaks | `time-axis-unit-long` | `time-axis-unit-long.puml` | (Timing Diagram) | SVG, text | — |
-| T04 — Time-axis units and breaks | `time-axis-unit-manual` | `time-axis-unit-manual.puml` | (Timing Diagram) | SVG, text | — |
-| T04 — Time-axis units and breaks | `time-axis-unit-scale` | `time-axis-unit-scale.puml` | (Timing Diagram) | SVG, text | — |
-| T04 — Time-axis units and breaks | `time-axis-unit` | `time-axis-unit.puml` | (Timing Diagram) | SVG, text | — |
-
+| | `time-axis-unit-long` | `time-axis-unit-long.puml` | (Timing Diagram) | SVG, text | — |
+| | `time-axis-unit-manual` | `time-axis-unit-manual.puml` | (Timing Diagram) | SVG, text | — |
+| | `time-axis-unit-scale` | `time-axis-unit-scale.puml` | (Timing Diagram) | SVG, text | — |
+| | `time-axis-unit` | `time-axis-unit.puml` | (Timing Diagram) | SVG, text | — |
 ## Execution notes
 
 - Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).

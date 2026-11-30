@@ -22,11 +22,10 @@ Provide requirement-based non-regression tests for the state-diagram inputs pair
 |-------------|---------|------|----------|------------------|---------------|
 | T01 — Junction | `junction-pseudostate` | `junction-pseudostate.puml` | (4 entities) | SCXML | — |
 | T02 — State diagram SCXML export | `state1` | `state1.puml` | (3 entities) | SCXML | — |
-| T02 — State diagram SCXML export | `state2` | `state2.puml` | (7 entities) | SCXML | — |
-| T02 — State diagram SCXML export | `state3` | `state3.puml` | (18 entities) | SCXML | — |
-| T02 — State diagram SCXML export | `state4` | `state4.puml` | (5 entities) | SCXML | — |
-| T02 — State diagram SCXML export | `state5` | `state5.puml` | (1 entities) | SCXML | — |
-
+| | `state2` | `state2.puml` | (7 entities) | SCXML | — |
+| | `state3` | `state3.puml` | (18 entities) | SCXML | — |
+| | `state4` | `state4.puml` | (5 entities) | SCXML | — |
+| | `state5` | `state5.puml` | (1 entities) | SCXML | — |
 ## Execution notes
 
 - Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).
