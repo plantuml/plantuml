@@ -165,200 +165,213 @@ public class SvekNode implements XNode {
 <span class="nc" id="L165">		SvekUtils.println(sb);</span>
 <span class="nc" id="L166">	}</span>
 
+	// Issue #1068: the label of a port is drawn next to its 12x12 marker. The dot
+	// pipeline reserves room for it with a label table (appendLabelHtmlSpecialForPort),
+	// but Smetana sized the node from the marker alone, so neighbouring ports of one
+	// container were laid out 34px apart while their labels are 53px wide, and the
+	// labels overlapped. This is the width Smetana has to reserve for the node: the
+	// marker, widened to its label for a port.
+	public double getLayoutWidth() {
+<span class="fc bfc" id="L175" title="All 2 branches covered.">		if (image instanceof EntityImagePort)</span>
+<span class="fc" id="L176">			return Math.max(getWidth(), getMaxWidthFromLabelForEntryExit(stringBounder));</span>
+
+<span class="fc" id="L178">		return getWidth();</span>
+	}
+
 	private double getMaxWidthFromLabelForEntryExit(StringBounder stringBounder) {
-<span class="nc bnc" id="L169" title="All 2 branches missed.">		if (image instanceof EntityImagePort) {</span>
-<span class="nc" id="L170">			final EntityImagePort im = (EntityImagePort) image;</span>
-<span class="nc" id="L171">			return im.getMaxWidthFromLabelForEntryExit(stringBounder);</span>
+<span class="pc bpc" id="L182" title="1 of 2 branches missed.">		if (image instanceof EntityImagePort) {</span>
+<span class="fc" id="L183">			final EntityImagePort im = (EntityImagePort) image;</span>
+<span class="fc" id="L184">			return im.getMaxWidthFromLabelForEntryExit(stringBounder);</span>
 		}
-<span class="nc bnc" id="L173" title="All 2 branches missed.">		if (image instanceof EntityImageStateBorder) {</span>
-<span class="nc" id="L174">			final EntityImageStateBorder im = (EntityImageStateBorder) image;</span>
-<span class="nc" id="L175">			return im.getMaxWidthFromLabelForEntryExit(stringBounder);</span>
+<span class="nc bnc" id="L186" title="All 2 branches missed.">		if (image instanceof EntityImageStateBorder) {</span>
+<span class="nc" id="L187">			final EntityImageStateBorder im = (EntityImageStateBorder) image;</span>
+<span class="nc" id="L188">			return im.getMaxWidthFromLabelForEntryExit(stringBounder);</span>
 		}
-<span class="nc" id="L177">		throw new UnsupportedOperationException();</span>
+<span class="nc" id="L190">		throw new UnsupportedOperationException();</span>
 	}
 
 	private void appendLabelHtmlSpecialForPort(StringBuilder sb, StringBounder stringBounder) {
-<span class="nc" id="L181">		final int width2 = (int) getMaxWidthFromLabelForEntryExit(stringBounder);</span>
-<span class="nc" id="L182">		appendLabelHtmlSpecialForPortHtml(sb, stringBounder, width2 - 40);</span>
-<span class="nc" id="L183">	}</span>
+<span class="nc" id="L194">		final int width2 = (int) getMaxWidthFromLabelForEntryExit(stringBounder);</span>
+<span class="nc" id="L195">		appendLabelHtmlSpecialForPortHtml(sb, stringBounder, width2 - 40);</span>
+<span class="nc" id="L196">	}</span>
 
 	private void appendLabelHtmlSpecialForPortHtml(StringBuilder sb, StringBounder stringBounder, int fullWidth) {
-<span class="nc bnc" id="L186" title="All 2 branches missed.">		if (fullWidth &lt; 10)</span>
-<span class="nc" id="L187">			fullWidth = 10;</span>
-<span class="nc" id="L188">		sb.append(uid);</span>
-<span class="nc" id="L189">		sb.append(&quot; [&quot;);</span>
-<span class="nc" id="L190">		sb.append(&quot;shape=plaintext&quot;);</span>
-<span class="nc" id="L191">		sb.append(&quot;,&quot;);</span>
-<span class="nc" id="L192">		sb.append(&quot;label=&lt;&quot;);</span>
-<span class="nc" id="L193">		sb.append(&quot;&lt;TABLE BORDER=\&quot;0\&quot; CELLBORDER=\&quot;0\&quot; CELLSPACING=\&quot;0\&quot; CELLPADDING=\&quot;0\&quot;&gt;&quot;);</span>
-<span class="nc" id="L194">		sb.append(&quot;&lt;TR&gt;&lt;TD WIDTH=\&quot;&quot; + fullWidth + &quot;\&quot; HEIGHT=\&quot;1\&quot; COLSPAN=\&quot;3\&quot;&gt;&lt;/TD&gt;&lt;/TR&gt;&quot;);</span>
-<span class="nc" id="L195">		sb.append(&quot;&lt;TR&gt;&lt;TD&gt;&lt;/TD&gt;&lt;TD FIXEDSIZE=\&quot;TRUE\&quot; PORT=\&quot;P\&quot;  BORDER=\&quot;1\&quot; COLOR=\&quot;&quot;</span>
-<span class="nc" id="L196">				+ XColor.toHexRGBColor(color) + &quot;\&quot; WIDTH=\&quot;&quot; + (int) getWidth() + &quot;\&quot; HEIGHT=\&quot;&quot; + (int) getHeight()</span>
+<span class="nc bnc" id="L199" title="All 2 branches missed.">		if (fullWidth &lt; 10)</span>
+<span class="nc" id="L200">			fullWidth = 10;</span>
+<span class="nc" id="L201">		sb.append(uid);</span>
+<span class="nc" id="L202">		sb.append(&quot; [&quot;);</span>
+<span class="nc" id="L203">		sb.append(&quot;shape=plaintext&quot;);</span>
+<span class="nc" id="L204">		sb.append(&quot;,&quot;);</span>
+<span class="nc" id="L205">		sb.append(&quot;label=&lt;&quot;);</span>
+<span class="nc" id="L206">		sb.append(&quot;&lt;TABLE BORDER=\&quot;0\&quot; CELLBORDER=\&quot;0\&quot; CELLSPACING=\&quot;0\&quot; CELLPADDING=\&quot;0\&quot;&gt;&quot;);</span>
+<span class="nc" id="L207">		sb.append(&quot;&lt;TR&gt;&lt;TD WIDTH=\&quot;&quot; + fullWidth + &quot;\&quot; HEIGHT=\&quot;1\&quot; COLSPAN=\&quot;3\&quot;&gt;&lt;/TD&gt;&lt;/TR&gt;&quot;);</span>
+<span class="nc" id="L208">		sb.append(&quot;&lt;TR&gt;&lt;TD&gt;&lt;/TD&gt;&lt;TD FIXEDSIZE=\&quot;TRUE\&quot; PORT=\&quot;P\&quot;  BORDER=\&quot;1\&quot; COLOR=\&quot;&quot;</span>
+<span class="nc" id="L209">				+ XColor.toHexRGBColor(color) + &quot;\&quot; WIDTH=\&quot;&quot; + (int) getWidth() + &quot;\&quot; HEIGHT=\&quot;&quot; + (int) getHeight()</span>
 				+ &quot;\&quot;&gt;&lt;/TD&gt;&lt;TD&gt;&lt;/TD&gt;&lt;/TR&gt;&quot;);
-<span class="nc" id="L198">		sb.append(&quot;&lt;TR&gt;&lt;TD WIDTH=\&quot;&quot; + fullWidth + &quot;\&quot; HEIGHT=\&quot;1\&quot; COLSPAN=\&quot;3\&quot;&gt;&lt;/TD&gt;&lt;/TR&gt;&quot;);</span>
-<span class="nc" id="L199">		sb.append(&quot;&lt;/TABLE&gt;&quot;);</span>
-<span class="nc" id="L200">		sb.append(&quot;&gt;];&quot;);</span>
-<span class="nc" id="L201">	}</span>
+<span class="nc" id="L211">		sb.append(&quot;&lt;TR&gt;&lt;TD WIDTH=\&quot;&quot; + fullWidth + &quot;\&quot; HEIGHT=\&quot;1\&quot; COLSPAN=\&quot;3\&quot;&gt;&lt;/TD&gt;&lt;/TR&gt;&quot;);</span>
+<span class="nc" id="L212">		sb.append(&quot;&lt;/TABLE&gt;&quot;);</span>
+<span class="nc" id="L213">		sb.append(&quot;&gt;];&quot;);</span>
+<span class="nc" id="L214">	}</span>
 
 	private Margins shield() {
-<span class="nc bnc" id="L204" title="All 2 branches missed.">		if (shield == null) {</span>
-<span class="nc" id="L205">			this.shield = image.getShield(stringBounder);</span>
-<span class="nc bnc" id="L206" title="All 8 branches missed.">			if (!shield.isZero() &amp;&amp; type != ShapeType.RECTANGLE &amp;&amp; type != ShapeType.RECTANGLE_HTML_FOR_PORTS</span>
+<span class="nc bnc" id="L217" title="All 2 branches missed.">		if (shield == null) {</span>
+<span class="nc" id="L218">			this.shield = image.getShield(stringBounder);</span>
+<span class="nc bnc" id="L219" title="All 8 branches missed.">			if (!shield.isZero() &amp;&amp; type != ShapeType.RECTANGLE &amp;&amp; type != ShapeType.RECTANGLE_HTML_FOR_PORTS</span>
 					&amp;&amp; type != ShapeType.RECTANGLE_WITH_CIRCLE_INSIDE)
-<span class="nc" id="L208">				throw new IllegalStateException();</span>
+<span class="nc" id="L221">				throw new IllegalStateException();</span>
 		}
 
-<span class="nc" id="L211">		return shield;</span>
+<span class="nc" id="L224">		return shield;</span>
 	}
 
 	private void appendHtml(StringBuilder sb) {
-<span class="nc" id="L215">		sb.append(uid);</span>
-<span class="nc" id="L216">		sb.append(&quot; [&quot;);</span>
-<span class="nc" id="L217">		sb.append(&quot;shape=plaintext,&quot;);</span>
-<span class="nc" id="L218">		sb.append(&quot;label=&lt;&quot;);</span>
-<span class="nc" id="L219">		appendLabelHtml(sb);</span>
-<span class="nc" id="L220">		sb.append(&quot;&gt;&quot;);</span>
-<span class="nc" id="L221">		sb.append(&quot;];&quot;);</span>
-<span class="nc" id="L222">		SvekUtils.println(sb);</span>
+<span class="nc" id="L228">		sb.append(uid);</span>
+<span class="nc" id="L229">		sb.append(&quot; [&quot;);</span>
+<span class="nc" id="L230">		sb.append(&quot;shape=plaintext,&quot;);</span>
+<span class="nc" id="L231">		sb.append(&quot;label=&lt;&quot;);</span>
+<span class="nc" id="L232">		appendLabelHtml(sb);</span>
+<span class="nc" id="L233">		sb.append(&quot;&gt;&quot;);</span>
+<span class="nc" id="L234">		sb.append(&quot;];&quot;);</span>
+<span class="nc" id="L235">		SvekUtils.println(sb);</span>
 
-<span class="nc" id="L224">	}</span>
+<span class="nc" id="L237">	}</span>
 
 	private void appendLabelHtml(StringBuilder sb) {
 		// Log.println(&quot;shield=&quot; + shield);
-<span class="nc" id="L228">		sb.append(&quot;&lt;TABLE BORDER=\&quot;0\&quot; CELLBORDER=\&quot;0\&quot; CELLSPACING=\&quot;0\&quot; CELLPADDING=\&quot;0\&quot;&gt;&quot;);</span>
-<span class="nc" id="L229">		sb.append(&quot;&lt;TR&gt;&quot;);</span>
-<span class="nc" id="L230">		appendTd(sb);</span>
-<span class="nc" id="L231">		appendTd(sb, 1, shield().getY1());</span>
-<span class="nc" id="L232">		appendTd(sb);</span>
-<span class="nc" id="L233">		sb.append(&quot;&lt;/TR&gt;&quot;);</span>
-<span class="nc" id="L234">		sb.append(&quot;&lt;TR&gt;&quot;);</span>
-<span class="nc" id="L235">		appendTd(sb, shield().getX1(), 1);</span>
-<span class="nc" id="L236">		sb.append(&quot;&lt;TD BGCOLOR=\&quot;&quot; + XColor.toHexRGBColor(color) + &quot;\&quot;&quot;);</span>
-<span class="nc" id="L237">		sb.append(&quot; FIXEDSIZE=\&quot;TRUE\&quot; WIDTH=\&quot;&quot; + getWidth() + &quot;\&quot; HEIGHT=\&quot;&quot; + getHeight() + &quot;\&quot;&quot;);</span>
-<span class="nc" id="L238">		sb.append(&quot; PORT=\&quot;h\&quot;&gt;&quot;);</span>
-<span class="nc" id="L239">		sb.append(&quot;&lt;/TD&gt;&quot;);</span>
-<span class="nc" id="L240">		appendTd(sb, shield().getX2(), 1);</span>
-<span class="nc" id="L241">		sb.append(&quot;&lt;/TR&gt;&quot;);</span>
+<span class="nc" id="L241">		sb.append(&quot;&lt;TABLE BORDER=\&quot;0\&quot; CELLBORDER=\&quot;0\&quot; CELLSPACING=\&quot;0\&quot; CELLPADDING=\&quot;0\&quot;&gt;&quot;);</span>
 <span class="nc" id="L242">		sb.append(&quot;&lt;TR&gt;&quot;);</span>
 <span class="nc" id="L243">		appendTd(sb);</span>
-<span class="nc" id="L244">		appendTd(sb, 1, shield().getY2());</span>
+<span class="nc" id="L244">		appendTd(sb, 1, shield().getY1());</span>
 <span class="nc" id="L245">		appendTd(sb);</span>
 <span class="nc" id="L246">		sb.append(&quot;&lt;/TR&gt;&quot;);</span>
-<span class="nc" id="L247">		sb.append(&quot;&lt;/TABLE&gt;&quot;);</span>
-<span class="nc" id="L248">	}</span>
+<span class="nc" id="L247">		sb.append(&quot;&lt;TR&gt;&quot;);</span>
+<span class="nc" id="L248">		appendTd(sb, shield().getX1(), 1);</span>
+<span class="nc" id="L249">		sb.append(&quot;&lt;TD BGCOLOR=\&quot;&quot; + XColor.toHexRGBColor(color) + &quot;\&quot;&quot;);</span>
+<span class="nc" id="L250">		sb.append(&quot; FIXEDSIZE=\&quot;TRUE\&quot; WIDTH=\&quot;&quot; + getWidth() + &quot;\&quot; HEIGHT=\&quot;&quot; + getHeight() + &quot;\&quot;&quot;);</span>
+<span class="nc" id="L251">		sb.append(&quot; PORT=\&quot;h\&quot;&gt;&quot;);</span>
+<span class="nc" id="L252">		sb.append(&quot;&lt;/TD&gt;&quot;);</span>
+<span class="nc" id="L253">		appendTd(sb, shield().getX2(), 1);</span>
+<span class="nc" id="L254">		sb.append(&quot;&lt;/TR&gt;&quot;);</span>
+<span class="nc" id="L255">		sb.append(&quot;&lt;TR&gt;&quot;);</span>
+<span class="nc" id="L256">		appendTd(sb);</span>
+<span class="nc" id="L257">		appendTd(sb, 1, shield().getY2());</span>
+<span class="nc" id="L258">		appendTd(sb);</span>
+<span class="nc" id="L259">		sb.append(&quot;&lt;/TR&gt;&quot;);</span>
+<span class="nc" id="L260">		sb.append(&quot;&lt;/TABLE&gt;&quot;);</span>
+<span class="nc" id="L261">	}</span>
 
 	private void appendLabelHtmlSpecialForLink(StringBuilder sb, StringBounder stringBounder) {
-<span class="nc" id="L251">		final Ports ports = ((WithPorts) this.image).getPorts(stringBounder);</span>
+<span class="nc" id="L264">		final Ports ports = ((WithPorts) this.image).getPorts(stringBounder);</span>
 
-<span class="nc" id="L253">		sb.append(uid);</span>
-<span class="nc" id="L254">		sb.append(&quot; [&quot;);</span>
-<span class="nc" id="L255">		sb.append(&quot;shape=plaintext,&quot;);</span>
+<span class="nc" id="L266">		sb.append(uid);</span>
+<span class="nc" id="L267">		sb.append(&quot; [&quot;);</span>
+<span class="nc" id="L268">		sb.append(&quot;shape=plaintext,&quot;);</span>
 		// sb.append(&quot;color=\&quot;&quot; + StringUtils.getAsHtml(color) + &quot;\&quot;,&quot;);
-<span class="nc" id="L257">		sb.append(&quot;label=&lt;&quot;);</span>
-<span class="nc" id="L258">		sb.append(&quot;&lt;TABLE BGCOLOR=\&quot;&quot; + XColor.toHexRGBColor(color)</span>
+<span class="nc" id="L270">		sb.append(&quot;label=&lt;&quot;);</span>
+<span class="nc" id="L271">		sb.append(&quot;&lt;TABLE BGCOLOR=\&quot;&quot; + XColor.toHexRGBColor(color)</span>
 				+ &quot;\&quot; BORDER=\&quot;0\&quot; CELLBORDER=\&quot;0\&quot; CELLSPACING=\&quot;0\&quot; CELLPADDING=\&quot;0\&quot;&gt;&quot;);
-<span class="nc" id="L260">		int sum = 0;</span>
-<span class="nc bnc" id="L261" title="All 2 branches missed.">		for (PortGeometry geom : ports.getAllPortGeometry()) {</span>
-<span class="nc" id="L262">			final String portId = geom.getId();</span>
-<span class="nc" id="L263">			final int missing = (int) (geom.getPosition() - sum);</span>
+<span class="nc" id="L273">		int sum = 0;</span>
+<span class="nc bnc" id="L274" title="All 2 branches missed.">		for (PortGeometry geom : ports.getAllPortGeometry()) {</span>
+<span class="nc" id="L275">			final String portId = geom.getId();</span>
+<span class="nc" id="L276">			final int missing = (int) (geom.getPosition() - sum);</span>
 
-<span class="nc" id="L265">			sum += missing;</span>
-<span class="nc" id="L266">			appendTr(sb, null, missing);</span>
-<span class="nc" id="L267">			int intHeight = (int) geom.getHeight();</span>
+<span class="nc" id="L278">			sum += missing;</span>
+<span class="nc" id="L279">			appendTr(sb, null, missing);</span>
+<span class="nc" id="L280">			int intHeight = (int) geom.getHeight();</span>
 
-<span class="nc" id="L269">			appendTr(sb, portId, intHeight);</span>
-<span class="nc" id="L270">			sum += intHeight;</span>
-<span class="nc" id="L271">		}</span>
-<span class="nc" id="L272">		final double diff = getHeight() - sum;</span>
-<span class="nc" id="L273">		appendTr(sb, null, (int) diff);</span>
+<span class="nc" id="L282">			appendTr(sb, portId, intHeight);</span>
+<span class="nc" id="L283">			sum += intHeight;</span>
+<span class="nc" id="L284">		}</span>
+<span class="nc" id="L285">		final double diff = getHeight() - sum;</span>
+<span class="nc" id="L286">		appendTr(sb, null, (int) diff);</span>
 
-<span class="nc" id="L275">		sb.append(&quot;&lt;/TABLE&gt;&quot;);</span>
-<span class="nc" id="L276">		sb.append(&quot;&gt;&quot;);</span>
-<span class="nc" id="L277">		sb.append(&quot;];&quot;);</span>
-<span class="nc" id="L278">		SvekUtils.println(sb);</span>
-<span class="nc" id="L279">	}</span>
+<span class="nc" id="L288">		sb.append(&quot;&lt;/TABLE&gt;&quot;);</span>
+<span class="nc" id="L289">		sb.append(&quot;&gt;&quot;);</span>
+<span class="nc" id="L290">		sb.append(&quot;];&quot;);</span>
+<span class="nc" id="L291">		SvekUtils.println(sb);</span>
+<span class="nc" id="L292">	}</span>
 
 	private void appendTr(StringBuilder sb, String portId, int height) {
-<span class="nc bnc" id="L282" title="All 2 branches missed.">		if (height &lt;= 0)</span>
-<span class="nc" id="L283">			return;</span>
+<span class="nc bnc" id="L295" title="All 2 branches missed.">		if (height &lt;= 0)</span>
+<span class="nc" id="L296">			return;</span>
 
-<span class="nc" id="L285">		sb.append(&quot;&lt;TR&gt;&quot;);</span>
-<span class="nc" id="L286">		sb.append(&quot;&lt;TD &quot;);</span>
-<span class="nc" id="L287">		sb.append(&quot; FIXEDSIZE=\&quot;TRUE\&quot; WIDTH=\&quot;&quot; + getWidth() + &quot;\&quot; HEIGHT=\&quot;&quot; + height + &quot;\&quot;&quot;);</span>
-<span class="nc bnc" id="L288" title="All 2 branches missed.">		if (portId != null)</span>
-<span class="nc" id="L289">			sb.append(&quot; PORT=\&quot;&quot; + portId + &quot;\&quot;&quot;);</span>
+<span class="nc" id="L298">		sb.append(&quot;&lt;TR&gt;&quot;);</span>
+<span class="nc" id="L299">		sb.append(&quot;&lt;TD &quot;);</span>
+<span class="nc" id="L300">		sb.append(&quot; FIXEDSIZE=\&quot;TRUE\&quot; WIDTH=\&quot;&quot; + getWidth() + &quot;\&quot; HEIGHT=\&quot;&quot; + height + &quot;\&quot;&quot;);</span>
+<span class="nc bnc" id="L301" title="All 2 branches missed.">		if (portId != null)</span>
+<span class="nc" id="L302">			sb.append(&quot; PORT=\&quot;&quot; + portId + &quot;\&quot;&quot;);</span>
 
-<span class="nc" id="L291">		sb.append(&quot;&gt;&quot;);</span>
-<span class="nc" id="L292">		sb.append(&quot;&lt;/TD&gt;&quot;);</span>
-<span class="nc" id="L293">		sb.append(&quot;&lt;/TR&gt;&quot;);</span>
-<span class="nc" id="L294">	}</span>
+<span class="nc" id="L304">		sb.append(&quot;&gt;&quot;);</span>
+<span class="nc" id="L305">		sb.append(&quot;&lt;/TD&gt;&quot;);</span>
+<span class="nc" id="L306">		sb.append(&quot;&lt;/TR&gt;&quot;);</span>
+<span class="nc" id="L307">	}</span>
 
 	private void appendTd(StringBuilder sb, double w, double h) {
-<span class="nc" id="L297">		sb.append(&quot;&lt;TD&quot;);</span>
-<span class="nc" id="L298">		sb.append(&quot; FIXEDSIZE=\&quot;TRUE\&quot; WIDTH=\&quot;&quot; + w + &quot;\&quot; HEIGHT=\&quot;&quot; + h + &quot;\&quot;&quot;);</span>
-<span class="nc" id="L299">		sb.append(&quot;&gt;&quot;);</span>
-<span class="nc" id="L300">		sb.append(&quot;&lt;/TD&gt;&quot;);</span>
-<span class="nc" id="L301">	}</span>
+<span class="nc" id="L310">		sb.append(&quot;&lt;TD&quot;);</span>
+<span class="nc" id="L311">		sb.append(&quot; FIXEDSIZE=\&quot;TRUE\&quot; WIDTH=\&quot;&quot; + w + &quot;\&quot; HEIGHT=\&quot;&quot; + h + &quot;\&quot;&quot;);</span>
+<span class="nc" id="L312">		sb.append(&quot;&gt;&quot;);</span>
+<span class="nc" id="L313">		sb.append(&quot;&lt;/TD&gt;&quot;);</span>
+<span class="nc" id="L314">	}</span>
 
 	private void appendTd(StringBuilder sb) {
-<span class="nc" id="L304">		sb.append(&quot;&lt;TD&gt;&quot;);</span>
-<span class="nc" id="L305">		sb.append(&quot;&lt;/TD&gt;&quot;);</span>
-<span class="nc" id="L306">	}</span>
+<span class="nc" id="L317">		sb.append(&quot;&lt;TD&gt;&quot;);</span>
+<span class="nc" id="L318">		sb.append(&quot;&lt;/TD&gt;&quot;);</span>
+<span class="nc" id="L319">	}</span>
 
 	private void appendShapeInternal(StringBuilder sb) {
-<span class="nc bnc" id="L309" title="All 4 branches missed.">		if (type == ShapeType.RECTANGLE &amp;&amp; isShielded())</span>
-<span class="nc" id="L310">			throw new UnsupportedOperationException();</span>
-<span class="nc bnc" id="L311" title="All 6 branches missed.">		else if (type == ShapeType.RECTANGLE || type == ShapeType.RECTANGLE_WITH_CIRCLE_INSIDE</span>
+<span class="nc bnc" id="L322" title="All 4 branches missed.">		if (type == ShapeType.RECTANGLE &amp;&amp; isShielded())</span>
+<span class="nc" id="L323">			throw new UnsupportedOperationException();</span>
+<span class="nc bnc" id="L324" title="All 6 branches missed.">		else if (type == ShapeType.RECTANGLE || type == ShapeType.RECTANGLE_WITH_CIRCLE_INSIDE</span>
 				|| type == ShapeType.FOLDER)
-<span class="nc" id="L313">			sb.append(&quot;shape=rect&quot;);</span>
-<span class="nc bnc" id="L314" title="All 2 branches missed.">		else if (type == ShapeType.RECTANGLE_HTML_FOR_PORTS)</span>
-<span class="nc" id="L315">			throw new UnsupportedOperationException();</span>
-<span class="nc bnc" id="L316" title="All 2 branches missed.">		else if (type == ShapeType.OCTAGON)</span>
-<span class="nc" id="L317">			sb.append(&quot;shape=octagon&quot;);</span>
-<span class="nc bnc" id="L318" title="All 2 branches missed.">		else if (type == ShapeType.HEXAGON)</span>
-<span class="nc" id="L319">			sb.append(&quot;shape=hexagon&quot;);</span>
-<span class="nc bnc" id="L320" title="All 2 branches missed.">		else if (type == ShapeType.DIAMOND)</span>
-<span class="nc" id="L321">			sb.append(&quot;shape=diamond&quot;);</span>
-<span class="nc bnc" id="L322" title="All 2 branches missed.">		else if (type == ShapeType.CIRCLE)</span>
-<span class="nc" id="L323">			sb.append(&quot;shape=circle&quot;);</span>
-<span class="nc bnc" id="L324" title="All 2 branches missed.">		else if (type == ShapeType.OVAL)</span>
-<span class="nc" id="L325">			sb.append(&quot;shape=ellipse&quot;);</span>
-<span class="nc bnc" id="L326" title="All 2 branches missed.">		else if (type == ShapeType.ROUND_RECTANGLE)</span>
-<span class="nc" id="L327">			sb.append(&quot;shape=rect,style=rounded&quot;);</span>
+<span class="nc" id="L326">			sb.append(&quot;shape=rect&quot;);</span>
+<span class="nc bnc" id="L327" title="All 2 branches missed.">		else if (type == ShapeType.RECTANGLE_HTML_FOR_PORTS)</span>
+<span class="nc" id="L328">			throw new UnsupportedOperationException();</span>
+<span class="nc bnc" id="L329" title="All 2 branches missed.">		else if (type == ShapeType.OCTAGON)</span>
+<span class="nc" id="L330">			sb.append(&quot;shape=octagon&quot;);</span>
+<span class="nc bnc" id="L331" title="All 2 branches missed.">		else if (type == ShapeType.HEXAGON)</span>
+<span class="nc" id="L332">			sb.append(&quot;shape=hexagon&quot;);</span>
+<span class="nc bnc" id="L333" title="All 2 branches missed.">		else if (type == ShapeType.DIAMOND)</span>
+<span class="nc" id="L334">			sb.append(&quot;shape=diamond&quot;);</span>
+<span class="nc bnc" id="L335" title="All 2 branches missed.">		else if (type == ShapeType.CIRCLE)</span>
+<span class="nc" id="L336">			sb.append(&quot;shape=circle&quot;);</span>
+<span class="nc bnc" id="L337" title="All 2 branches missed.">		else if (type == ShapeType.OVAL)</span>
+<span class="nc" id="L338">			sb.append(&quot;shape=ellipse&quot;);</span>
+<span class="nc bnc" id="L339" title="All 2 branches missed.">		else if (type == ShapeType.ROUND_RECTANGLE)</span>
+<span class="nc" id="L340">			sb.append(&quot;shape=rect,style=rounded&quot;);</span>
 		else
-<span class="nc" id="L329">			throw new IllegalStateException(type.toString());</span>
+<span class="nc" id="L342">			throw new IllegalStateException(type.toString());</span>
 
-<span class="nc" id="L331">	}</span>
+<span class="nc" id="L344">	}</span>
 
 	public final String getUid() {
-<span class="pc bpc" id="L334" title="1 of 2 branches missed.">		if (uid == null)</span>
-<span class="nc" id="L335">			throw new IllegalStateException();</span>
+<span class="pc bpc" id="L347" title="1 of 2 branches missed.">		if (uid == null)</span>
+<span class="nc" id="L348">			throw new IllegalStateException();</span>
 
-<span class="fc" id="L337">		return uid;</span>
+<span class="fc" id="L350">		return uid;</span>
 	}
 
 	public final double getMinX() {
-<span class="fc" id="L341">		return minX;</span>
+<span class="fc" id="L354">		return minX;</span>
 	}
 
 	public final double getMinY() {
-<span class="fc" id="L345">		return minY;</span>
+<span class="fc" id="L358">		return minY;</span>
 	}
 
 	public IEntityImage getImage() {
-<span class="fc" id="L349">		return image;</span>
+<span class="fc" id="L362">		return image;</span>
 	}
 
 	public XPoint2D getPosition() {
-<span class="fc" id="L353">		return new XPoint2D(minX, minY);</span>
+<span class="fc" id="L366">		return new XPoint2D(minX, minY);</span>
 	}
 
 	public XDimension2D getSize() {
-<span class="nc" id="L357">		return getDimImage();</span>
+<span class="nc" id="L370">		return getDimImage();</span>
 	}
 
 	public RectangleArea getRectangleArea() {
-<span class="fc" id="L361">		return new RectangleArea(minX, minY, minX + getWidth(), minY + getHeight());</span>
+<span class="fc" id="L374">		return new RectangleArea(minX, minY, minX + getWidth(), minY + getHeight());</span>
 	}
 
 	public boolean isShielded() {
@@ -368,86 +381,86 @@ public class SvekNode implements XNode {
 		// This node will have a shield if it is target of a qualified association (will
 		// have a qualifier label
 		// placed besides this type's bounding box.)
-<span class="nc bnc" id="L371" title="All 2 branches missed.">		for (Link link : this.leaf.getDiagram().getLinks())</span>
-<span class="nc bnc" id="L372" title="All 4 branches missed.">			if ((this.leaf == link.getEntity1() &amp;&amp; link.hasKal1())</span>
-<span class="nc bnc" id="L373" title="All 4 branches missed.">					|| (this.leaf == link.getEntity2() &amp;&amp; link.hasKal2()))</span>
-<span class="nc" id="L374">				return true;</span>
+<span class="nc bnc" id="L384" title="All 2 branches missed.">		for (Link link : this.leaf.getDiagram().getLinks())</span>
+<span class="nc bnc" id="L385" title="All 4 branches missed.">			if ((this.leaf == link.getEntity1() &amp;&amp; link.hasKal1())</span>
+<span class="nc bnc" id="L386" title="All 4 branches missed.">					|| (this.leaf == link.getEntity2() &amp;&amp; link.hasKal2()))</span>
+<span class="nc" id="L387">				return true;</span>
 
-<span class="nc bnc" id="L376" title="All 2 branches missed.">		return shield().isZero() == false;</span>
+<span class="nc bnc" id="L389" title="All 2 branches missed.">		return shield().isZero() == false;</span>
 	}
 
 	public void resetMove() {
-<span class="fc" id="L380">		this.minX = 0;</span>
-<span class="fc" id="L381">		this.minY = 0;</span>
-<span class="fc" id="L382">	}</span>
+<span class="fc" id="L393">		this.minX = 0;</span>
+<span class="fc" id="L394">		this.minY = 0;</span>
+<span class="fc" id="L395">	}</span>
 
 	public void moveDelta(double deltaX, double deltaY) {
-<span class="fc" id="L385">		this.minX += deltaX;</span>
-<span class="fc" id="L386">		this.minY += deltaY;</span>
-<span class="fc" id="L387">	}</span>
+<span class="fc" id="L398">		this.minX += deltaX;</span>
+<span class="fc" id="L399">		this.minY += deltaY;</span>
+<span class="fc" id="L400">	}</span>
 
 	public boolean isHidden() {
-<span class="fc" id="L390">		return image.isHidden();</span>
+<span class="fc" id="L403">		return image.isHidden();</span>
 	}
 
 	private Shadowable polygon;
 
 	public void setPolygon(double minX, double minY, List&lt;XPoint2D&gt; points) {
-<span class="nc" id="L396">		this.polygon = new UPolygon(points).translate(-minX, -minY);</span>
-<span class="nc" id="L397">	}</span>
+<span class="nc" id="L409">		this.polygon = new UPolygon(points).translate(-minX, -minY);</span>
+<span class="nc" id="L410">	}</span>
 
 	public Shadowable getPolygon() {
-<span class="nc" id="L400">		return polygon;</span>
+<span class="nc" id="L413">		return polygon;</span>
 	}
 
 	public XPoint2D getPoint2D(double x, double y) {
-<span class="nc" id="L404">		return new XPoint2D(minX + x, minY + y);</span>
+<span class="nc" id="L417">		return new XPoint2D(minX + x, minY + y);</span>
 	}
 
 	public double getOverscanX(StringBounder stringBounder) {
-<span class="nc" id="L408">		return image.getOverscanX(stringBounder);</span>
+<span class="nc" id="L421">		return image.getOverscanX(stringBounder);</span>
 	}
 
 	public void addImpact(double angle) {
-<span class="nc" id="L412">		((EntityImageLollipopInterface) image).addImpact(angle);</span>
-<span class="nc" id="L413">	}</span>
+<span class="nc" id="L425">		((EntityImageLollipopInterface) image).addImpact(angle);</span>
+<span class="nc" id="L426">	}</span>
 
 	public void drawKals(UGraphic ug) {
-<span class="nc bnc" id="L416" title="All 2 branches missed.">		if (leaf instanceof Entity == false)</span>
-<span class="nc" id="L417">			return;</span>
+<span class="nc bnc" id="L429" title="All 2 branches missed.">		if (leaf instanceof Entity == false)</span>
+<span class="nc" id="L430">			return;</span>
 
-<span class="nc" id="L419">		drawList(ug, leaf.getKals(Direction.DOWN));</span>
-<span class="nc" id="L420">		drawList(ug, leaf.getKals(Direction.UP));</span>
-<span class="nc" id="L421">		drawList(ug, leaf.getKals(Direction.LEFT));</span>
-<span class="nc" id="L422">		drawList(ug, leaf.getKals(Direction.RIGHT));</span>
+<span class="nc" id="L432">		drawList(ug, leaf.getKals(Direction.DOWN));</span>
+<span class="nc" id="L433">		drawList(ug, leaf.getKals(Direction.UP));</span>
+<span class="nc" id="L434">		drawList(ug, leaf.getKals(Direction.LEFT));</span>
+<span class="nc" id="L435">		drawList(ug, leaf.getKals(Direction.RIGHT));</span>
 
-<span class="nc" id="L424">	}</span>
+<span class="nc" id="L437">	}</span>
 
 	public void fixOverlap() {
-<span class="nc bnc" id="L427" title="All 2 branches missed.">		if (leaf instanceof Entity == false)</span>
-<span class="nc" id="L428">			return;</span>
+<span class="nc bnc" id="L440" title="All 2 branches missed.">		if (leaf instanceof Entity == false)</span>
+<span class="nc" id="L441">			return;</span>
 
-<span class="nc" id="L430">		fixHoverlap(leaf.getKals(Direction.DOWN));</span>
-<span class="nc" id="L431">		fixHoverlap(leaf.getKals(Direction.UP));</span>
-<span class="nc" id="L432">	}</span>
-
-	private void fixHoverlap(final List&lt;Kal&gt; list) {
-<span class="nc" id="L435">		final LineOfSegments los = new LineOfSegments();</span>
-<span class="nc bnc" id="L436" title="All 2 branches missed.">		for (Kal kal : list)</span>
-<span class="nc" id="L437">			los.addSegment(kal.getX1(), kal.getX2());</span>
-
-<span class="nc" id="L439">		final double[] res = los.solveOverlaps();</span>
-<span class="nc bnc" id="L440" title="All 2 branches missed.">		for (int i = 0; i &lt; list.size(); i++) {</span>
-<span class="nc" id="L441">			final Kal kal = list.get(i);</span>
-<span class="nc" id="L442">			final double diff = res[i] - kal.getX1();</span>
-<span class="nc" id="L443">			kal.moveX(diff);</span>
-		}
+<span class="nc" id="L443">		fixHoverlap(leaf.getKals(Direction.DOWN));</span>
+<span class="nc" id="L444">		fixHoverlap(leaf.getKals(Direction.UP));</span>
 <span class="nc" id="L445">	}</span>
 
+	private void fixHoverlap(final List&lt;Kal&gt; list) {
+<span class="nc" id="L448">		final LineOfSegments los = new LineOfSegments();</span>
+<span class="nc bnc" id="L449" title="All 2 branches missed.">		for (Kal kal : list)</span>
+<span class="nc" id="L450">			los.addSegment(kal.getX1(), kal.getX2());</span>
+
+<span class="nc" id="L452">		final double[] res = los.solveOverlaps();</span>
+<span class="nc bnc" id="L453" title="All 2 branches missed.">		for (int i = 0; i &lt; list.size(); i++) {</span>
+<span class="nc" id="L454">			final Kal kal = list.get(i);</span>
+<span class="nc" id="L455">			final double diff = res[i] - kal.getX1();</span>
+<span class="nc" id="L456">			kal.moveX(diff);</span>
+		}
+<span class="nc" id="L458">	}</span>
+
 	private void drawList(UGraphic ug, final List&lt;Kal&gt; list) {
-<span class="nc bnc" id="L448" title="All 2 branches missed.">		for (Kal kal : list)</span>
-<span class="nc" id="L449">			kal.drawU(ug);</span>
-<span class="nc" id="L450">	}</span>
+<span class="nc bnc" id="L461" title="All 2 branches missed.">		for (Kal kal : list)</span>
+<span class="nc" id="L462">			kal.drawU(ug);</span>
+<span class="nc" id="L463">	}</span>
 
 //	public XPoint2D projection(XPoint2D pt, StringBounder stringBounder) {
 //	if (getType() != ShapeType.FOLDER)
@@ -465,10 +478,10 @@ public class SvekNode implements XNode {
 //}
 
 	public MagneticBorder getMagneticBorder() {
-<span class="fc" id="L468">		return new MagneticBorder() {</span>
+<span class="fc" id="L481">		return new MagneticBorder() {</span>
 			public UTranslate getForceAt(StringBounder stringBounder, XPoint2D position) {
-<span class="fc" id="L470">				final MagneticBorder orig = image.getMagneticBorder();</span>
-<span class="fc" id="L471">				return orig.getForceAt(stringBounder, position.move(-minX, -minY));</span>
+<span class="fc" id="L483">				final MagneticBorder orig = image.getMagneticBorder();</span>
+<span class="fc" id="L484">				return orig.getForceAt(stringBounder, position.move(-minX, -minY));</span>
 			}
 		};
 //		return image.getMagneticBorder();
@@ -492,7 +505,7 @@ public class SvekNode implements XNode {
 	
 	
 	public final CharSequence getBestMatch(CharSequence candidate) {
-<span class="fc" id="L495">		return leaf.getBestMatch(candidate);</span>
+<span class="fc" id="L508">		return leaf.getBestMatch(candidate);</span>
 
 	}
 
