@@ -1983,6 +1983,126 @@
       ]
     },
     {
+      "file": "ebnf/E01.01-minimal-binary.puml",
+      "folder": "ebnf",
+      "status": "pass",
+      "description": "(EBNF)",
+      "tag": "ebnf",
+      "diagram_class": "PSystemEbnf"
+    },
+    {
+      "file": "ebnf/E02.01-all-elements.puml",
+      "folder": "ebnf",
+      "status": "pass",
+      "description": "(EBNF)",
+      "tag": "ebnf",
+      "diagram_class": "PSystemEbnf"
+    },
+    {
+      "file": "ebnf/E03.01-special-sequences.puml",
+      "folder": "ebnf",
+      "status": "pass",
+      "description": "(EBNF)",
+      "tag": "ebnf",
+      "diagram_class": "PSystemEbnf"
+    },
+    {
+      "file": "ebnf/E04.01-full-repetition.puml",
+      "folder": "ebnf",
+      "status": "pass",
+      "description": "(EBNF)",
+      "tag": "ebnf",
+      "diagram_class": "PSystemEbnf"
+    },
+    {
+      "file": "ebnf/E05.01-expanded-mode.puml",
+      "folder": "ebnf",
+      "status": "pass",
+      "description": "(EBNF)",
+      "tag": "ebnf",
+      "diagram_class": "PSystemEbnf"
+    },
+    {
+      "file": "ebnf/E05.02-compact-mode.puml",
+      "folder": "ebnf",
+      "status": "pass",
+      "description": "(EBNF)",
+      "tag": "ebnf",
+      "diagram_class": "PSystemEbnf"
+    },
+    {
+      "file": "ebnf/E06.01-comments.puml",
+      "folder": "ebnf",
+      "status": "pass",
+      "description": "(EBNF)",
+      "tag": "ebnf",
+      "diagram_class": "PSystemEbnf"
+    },
+    {
+      "file": "ebnf/E06.02-comment-positions.puml",
+      "folder": "ebnf",
+      "status": "pass",
+      "description": "(EBNF)",
+      "tag": "ebnf",
+      "diagram_class": "PSystemEbnf"
+    },
+    {
+      "file": "ebnf/E07.01-style.puml",
+      "folder": "ebnf",
+      "status": "pass",
+      "description": "(EBNF)",
+      "tag": "ebnf",
+      "diagram_class": "PSystemEbnf"
+    },
+    {
+      "file": "ebnf/E08.01-rerouted-arrows.puml",
+      "folder": "ebnf",
+      "status": "pass",
+      "description": "(EBNF)",
+      "tag": "ebnf",
+      "diagram_class": "PSystemEbnf"
+    },
+    {
+      "file": "ebnf/E09.01-concatenation-order.puml",
+      "folder": "ebnf",
+      "status": "pass",
+      "description": "(EBNF)",
+      "tag": "ebnf",
+      "diagram_class": "PSystemEbnf"
+    },
+    {
+      "file": "ebnf/E10.01-unicode-identifiers.puml",
+      "folder": "ebnf",
+      "status": "pass",
+      "description": "(EBNF)",
+      "tag": "ebnf",
+      "diagram_class": "PSystemEbnf"
+    },
+    {
+      "file": "ebnf/E11.01-except-symbol.puml",
+      "folder": "ebnf",
+      "status": "pass",
+      "description": "(EBNF)",
+      "tag": "ebnf",
+      "diagram_class": "PSystemEbnf"
+    },
+    {
+      "file": "ebnf/E12.01-empty-rule.puml",
+      "folder": "ebnf",
+      "status": "pass",
+      "description": "(EBNF)",
+      "tag": "ebnf",
+      "diagram_class": "PSystemEbnf"
+    },
+    {
+      "file": "ebnf/E12.02-empty-special-sequence.puml",
+      "folder": "ebnf",
+      "status": "pass",
+      "description": "(EBNF)",
+      "tag": "ebnf",
+      "diagram_class": "PSystemEbnf"
+    },
+    {
       "file": "error-text/E01-sequence-syntax-error.puml",
       "folder": "error-text",
       "status": "pass",
@@ -3763,6 +3883,10 @@
       "message": "DEBUG output should not contain 'hello' for src/test/resources/vega/mvp/hello-debug-skipped.puml [image 1] ==> expected: <false> but was: <true>",
       "stacktrace": [
         "org.opentest4j.AssertionFailedError: DEBUG output should not contain 'hello' for src/test/resources/vega/mvp/hello-debug-skipped.puml [image 1] ==> expected: <false> but was: <true>",
+        "org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java)",
+        "org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java)",
+        "org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java)",
+        "org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java)",
         "org.junit.jupiter.api.Assertions.assertFalse(Assertions.java)",
         "test.vega.VegaCheckerDebug.checkDebugContains(VegaCheckerDebug.java)",
         "test.vega.VegaCheckerDebug.checkOutput(VegaCheckerDebug.java)",
@@ -4288,6 +4412,97 @@
       "status": "pass",
       "description": "(4 participants)",
       "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/group20541/happens_at_date_unchanged_table.puml",
+      "folder": "nonreg/group20541",
+      "status": "pass",
+      "description": "(Gantt)",
+      "diagram_class": "GanttDiagram"
+    },
+    {
+      "file": "nonreg/group20541/happens_at_end_unchanged_table.puml",
+      "folder": "nonreg/group20541",
+      "status": "pass",
+      "description": "(Gantt)",
+      "diagram_class": "GanttDiagram"
+    },
+    {
+      "file": "nonreg/group20541/milestone_alone_error.puml",
+      "folder": "nonreg/group20541",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "nonreg/group20541/then_milestone.puml",
+      "folder": "nonreg/group20541",
+      "status": "pass",
+      "description": "(Gantt)",
+      "diagram_class": "GanttDiagram"
+    },
+    {
+      "file": "nonreg/group20541/then_milestone_table.puml",
+      "folder": "nonreg/group20541",
+      "status": "pass",
+      "description": "(Gantt)",
+      "diagram_class": "GanttDiagram"
+    },
+    {
+      "file": "nonreg/group20541/then_milestone_then_task.puml",
+      "folder": "nonreg/group20541",
+      "status": "pass",
+      "description": "(Gantt)",
+      "diagram_class": "GanttDiagram"
+    },
+    {
+      "file": "nonreg/group20541/then_milestone_then_task_table.puml",
+      "folder": "nonreg/group20541",
+      "status": "pass",
+      "description": "(Gantt)",
+      "diagram_class": "GanttDiagram"
+    },
+    {
+      "file": "nonreg/group20542/daily_month_footer.puml",
+      "folder": "nonreg/group20542",
+      "status": "pass",
+      "description": "(Gantt)",
+      "diagram_class": "GanttDiagram"
+    },
+    {
+      "file": "nonreg/group20542/daily_no_footbox.puml",
+      "folder": "nonreg/group20542",
+      "status": "pass",
+      "description": "(Gantt)",
+      "diagram_class": "GanttDiagram"
+    },
+    {
+      "file": "nonreg/group20542/monthly_footer.puml",
+      "folder": "nonreg/group20542",
+      "status": "pass",
+      "description": "(Gantt)",
+      "diagram_class": "GanttDiagram"
+    },
+    {
+      "file": "nonreg/group20542/quarterly_footer.puml",
+      "folder": "nonreg/group20542",
+      "status": "pass",
+      "description": "(Gantt)",
+      "diagram_class": "GanttDiagram"
+    },
+    {
+      "file": "nonreg/group20542/weekly_footer.puml",
+      "folder": "nonreg/group20542",
+      "status": "pass",
+      "description": "(Gantt)",
+      "diagram_class": "GanttDiagram"
+    },
+    {
+      "file": "nonreg/group20542/yearly_footer.puml",
+      "folder": "nonreg/group20542",
+      "status": "pass",
+      "description": "(Gantt)",
+      "diagram_class": "GanttDiagram"
     },
     {
       "file": "nonreg/group2457/mixing_portin_portout.puml",
@@ -5753,6 +5968,20 @@
       "diagram_class": "ChartDiagram"
     },
     {
+      "file": "nonreg/group2987/constraint_arrowhead_order.puml",
+      "folder": "nonreg/group2987",
+      "status": "pass",
+      "description": "(Timing Diagram)",
+      "diagram_class": "TimingDiagram"
+    },
+    {
+      "file": "nonreg/group2987/constraint_arrowhead_signal_types.puml",
+      "folder": "nonreg/group2987",
+      "status": "pass",
+      "description": "(Timing Diagram)",
+      "diagram_class": "TimingDiagram"
+    },
+    {
       "file": "nonreg/group2995/empty_package_maximum_width.puml",
       "folder": "nonreg/group2995",
       "status": "pass",
@@ -6422,6 +6651,132 @@
       "folder": "nonreg/simple",
       "status": "pass",
       "description": "(4 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/simple/SmetanaArrowHeadColor001.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/simple/SmetanaArrowHeadColor002.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/simple/SmetanaOrtho001.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/simple/SmetanaOrtho002.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "StateDiagram"
+    },
+    {
+      "file": "nonreg/simple/SmetanaOrtho003.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/simple/SmetanaOrtho004.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/simple/SmetanaOrtho005.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(8 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/simple/SmetanaOrtho006.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(6 entities)",
+      "diagram_class": "StateDiagram"
+    },
+    {
+      "file": "nonreg/simple/SmetanaOrtho007.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "StateDiagram"
+    },
+    {
+      "file": "nonreg/simple/SmetanaOrtho008.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/simple/SmetanaOrtho009.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(6 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/simple/SmetanaOrtho010.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(5 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/simple/SmetanaOrtho011.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(9 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/simple/SmetanaOrtho012.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(6 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/smetana-input-order/empty_package_after_leaves_in_cluster.puml",
+      "folder": "nonreg/smetana-input-order",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/smetana-input-order/empty_package_before_root_entities.puml",
+      "folder": "nonreg/smetana-input-order",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/smetana-input-order/hidden_left_chain_in_nested_components.puml",
+      "folder": "nonreg/smetana-input-order",
+      "status": "pass",
+      "description": "(7 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/smetana-input-order/packed_group_keeps_its_position.puml",
+      "folder": "nonreg/smetana-input-order",
+      "status": "pass",
+      "description": "(3 entities)",
       "diagram_class": "ClassDiagram"
     },
     {
@@ -11077,8 +11432,8 @@
     }
   ],
   "summary": {
-    "total": 1545,
-    "passed": 1540,
+    "total": 1593,
+    "passed": 1588,
     "failed": 0,
     "skipped": 5
   }
