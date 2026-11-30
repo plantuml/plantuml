@@ -329,8 +329,8 @@ public class TimingDiagram extends TitledDiagram implements Clocks {
 
 	public PlayerClock createPlayerClock(String code, String full, BigDecimal period, BigDecimal pulse,
 			BigDecimal offset, boolean compact, Stereotype stereotype) {
-		final PlayerClock player = new PlayerClock(full, getSkinParam(), ruler, period, pulse, offset, compactByDefault,
-				stereotype);
+		final PlayerClock player = new PlayerClock(full, getSkinParam(), ruler, period, pulse, offset,
+				compactByDefault || compact, stereotype);
 		players.put(code, player);
 		clocks.put(code, player);
 		final TimeTick tick = new TimeTick(period, TimingFormat.DECIMAL);
@@ -339,19 +339,19 @@ public class TimingDiagram extends TitledDiagram implements Clocks {
 	}
 
 	public PlayerAnalog createPlayerAnalog(String code, String full, boolean compact, Stereotype stereotype) {
-		final PlayerAnalog player = new PlayerAnalog(full, getSkinParam(), ruler, compactByDefault, stereotype);
+		final PlayerAnalog player = new PlayerAnalog(full, getSkinParam(), ruler, compactByDefault || compact, stereotype);
 		players.put(code, player);
 		return player;
 	}
 
 	public Player createPlayerBinary(String code, String full, boolean compact, Stereotype stereotype) {
-		final Player player = new PlayerBinary(full, getSkinParam(), ruler, compactByDefault, stereotype);
+		final Player player = new PlayerBinary(full, getSkinParam(), ruler, compactByDefault || compact, stereotype);
 		players.put(code, player);
 		return player;
 	}
 
 	public PlayerDigital createPlayerDigital(String code, String full, boolean compact, Stereotype stereotype) {
-		final PlayerDigital player = new PlayerDigital(full, getSkinParam(), ruler, compactByDefault, stereotype);
+		final PlayerDigital player = new PlayerDigital(full, getSkinParam(), ruler, compactByDefault || compact, stereotype);
 		players.put(code, player);
 		return player;
 	}
