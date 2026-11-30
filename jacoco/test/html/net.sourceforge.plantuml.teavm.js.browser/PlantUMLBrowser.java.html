@@ -226,37 +226,42 @@ import net.sourceforge.plantuml.text.StringLocated;
 		private final boolean darkMode;
 		private final int maxSvgSize;
 		private final FileFormat textFormat;
+		private final VegaOptions vega;
 		private String svg;
 		private Throwable failure;
 
 		private CallbackJob(String[] lines, StringCallback onSuccess, StringCallback onError, boolean darkMode,
-<span class="nc" id="L233">				int maxSvgSize, FileFormat textFormat) {</span>
-<span class="nc" id="L234">			this.lines = lines;</span>
-<span class="nc" id="L235">			this.onSuccess = onSuccess;</span>
-<span class="nc" id="L236">			this.onError = onError;</span>
-<span class="nc" id="L237">			this.darkMode = darkMode;</span>
-<span class="nc" id="L238">			this.maxSvgSize = maxSvgSize;</span>
-<span class="nc" id="L239">			this.textFormat = textFormat;</span>
-<span class="nc" id="L240">		}</span>
+<span class="nc" id="L234">				int maxSvgSize, FileFormat textFormat, VegaOptions vega) {</span>
+<span class="nc" id="L235">			this.lines = lines;</span>
+<span class="nc" id="L236">			this.onSuccess = onSuccess;</span>
+<span class="nc" id="L237">			this.onError = onError;</span>
+<span class="nc" id="L238">			this.darkMode = darkMode;</span>
+<span class="nc" id="L239">			this.maxSvgSize = maxSvgSize;</span>
+<span class="nc" id="L240">			this.textFormat = textFormat;</span>
+<span class="nc" id="L241">			this.vega = vega;</span>
+<span class="nc" id="L242">		}</span>
 
 		@Override
 		protected void attempt() {
-<span class="nc" id="L244">			svg = null;</span>
-<span class="nc" id="L245">			failure = null;</span>
+<span class="nc" id="L246">			svg = null;</span>
+<span class="nc" id="L247">			failure = null;</span>
 			try {
-<span class="nc bnc" id="L247" title="All 2 branches missed.">				if (textFormat != null) {</span>
+<span class="nc bnc" id="L249" title="All 2 branches missed.">				if (textFormat == FileFormat.SVG_DETERMINISTIC) {</span>
 					// null: discarded attempt, which is never delivered
-<span class="nc" id="L249">					svg = buildText(lines, textFormat);</span>
+<span class="nc" id="L251">					svg = buildVegaSvg(lines, darkMode, vega);</span>
+<span class="nc bnc" id="L252" title="All 2 branches missed.">				} else if (textFormat != null) {</span>
+					// null: discarded attempt, which is never delivered
+<span class="nc" id="L254">					svg = buildText(lines, textFormat);</span>
 				} else {
-<span class="nc" id="L251">					final SvgGraphicsJs graphics = buildSvg(lines, darkMode, maxSvgSize);</span>
+<span class="nc" id="L256">					final SvgGraphicsJs graphics = buildSvg(lines, darkMode, maxSvgSize);</span>
 					// null: discarded attempt, which is never delivered
-<span class="nc bnc" id="L253" title="All 2 branches missed.">					if (graphics != null)</span>
-<span class="nc" id="L254">						svg = serializeSvg(graphics.getSvgRoot());</span>
+<span class="nc bnc" id="L258" title="All 2 branches missed.">					if (graphics != null)</span>
+<span class="nc" id="L259">						svg = serializeSvg(graphics.getSvgRoot());</span>
 				}
-<span class="nc" id="L256">			} catch (Throwable t) {</span>
-<span class="nc" id="L257">				failure = t;</span>
-<span class="nc" id="L258">			}</span>
-<span class="nc" id="L259">		}</span>
+<span class="nc" id="L261">			} catch (Throwable t) {</span>
+<span class="nc" id="L262">				failure = t;</span>
+<span class="nc" id="L263">			}</span>
+<span class="nc" id="L264">		}</span>
 
 		/**
 		 * Exactly one of the two callbacks is called, once. If the success callback
@@ -264,16 +269,16 @@ import net.sourceforge.plantuml.text.StringLocated;
 		 */
 		@Override
 		protected void deliver() {
-<span class="nc bnc" id="L267" title="All 2 branches missed.">			if (svg != null)</span>
-<span class="nc" id="L268">				PlantUMLBrowser.deliver(onSuccess, svg);</span>
+<span class="nc bnc" id="L272" title="All 2 branches missed.">			if (svg != null)</span>
+<span class="nc" id="L273">				PlantUMLBrowser.deliver(onSuccess, svg);</span>
 			else
-<span class="nc" id="L270">				PlantUMLBrowser.deliver(onError, describe(failure));</span>
-<span class="nc" id="L271">		}</span>
+<span class="nc" id="L275">				PlantUMLBrowser.deliver(onError, describe(failure));</span>
+<span class="nc" id="L276">		}</span>
 
 		@Override
 		protected void giveUp(String message) {
-<span class="nc" id="L275">			PlantUMLBrowser.deliver(onError, message);</span>
-<span class="nc" id="L276">		}</span>
+<span class="nc" id="L280">			PlantUMLBrowser.deliver(onError, message);</span>
+<span class="nc" id="L281">		}</span>
 	}
 
 	// =========================================================================
@@ -317,9 +322,11 @@ import net.sourceforge.plantuml.text.StringLocated;
 	 */
 	@JSExport
 	public static void render(String[] lines, String elementId, JSObject options) {
-<span class="nc" id="L320">		RenderQueue.submit(</span>
-<span class="nc" id="L321">				new ElementJob(lines, elementId, isDark(options), resolveMaxSvgSize(options), resolveFormat(options)));</span>
-<span class="nc" id="L322">	}</span>
+<span class="nc bnc" id="L325" title="All 2 branches missed.">		if (resolveFormat(options) == FileFormat.SVG_DETERMINISTIC)</span>
+<span class="nc" id="L326">			throw new IllegalArgumentException(&quot;The svg-vega format is only available with renderToString&quot;);</span>
+<span class="nc" id="L327">		RenderQueue.submit(</span>
+<span class="nc" id="L328">				new ElementJob(lines, elementId, isDark(options), resolveMaxSvgSize(options), resolveFormat(options)));</span>
+<span class="nc" id="L329">	}</span>
 
 	/**
 	 * Renders a PlantUML diagram and delivers the resulting SVG as a string via the
@@ -348,9 +355,11 @@ import net.sourceforge.plantuml.text.StringLocated;
 	@JSExport
 	public static void renderToString(String[] lines, StringCallback onSuccess, StringCallback onError,
 			JSObject options) {
-<span class="nc" id="L351">		RenderQueue.submit(new CallbackJob(lines, onSuccess, onError, isDark(options), resolveMaxSvgSize(options),</span>
-<span class="nc" id="L352">				resolveFormat(options)));</span>
-<span class="nc" id="L353">	}</span>
+<span class="nc" id="L358">		final FileFormat format = resolveFormat(options);</span>
+<span class="nc bnc" id="L359" title="All 2 branches missed.">		final VegaOptions vega = format == FileFormat.SVG_DETERMINISTIC ? new VegaOptions(options) : null;</span>
+<span class="nc" id="L360">		RenderQueue.submit(new CallbackJob(lines, onSuccess, onError, isDark(options), resolveMaxSvgSize(options),</span>
+				format, vega));
+<span class="nc" id="L362">	}</span>
 
 	// =========================================================================
 	// Options extraction (called from JavaScript)
@@ -385,16 +394,18 @@ import net.sourceforge.plantuml.text.StringLocated;
 	 * {@link FileFormat#PREPROC}.
 	 */
 	private static FileFormat resolveFormat(JSObject opts) {
-<span class="nc" id="L388">		final String format = extractFormat(opts);</span>
-<span class="nc bnc" id="L389" title="All 4 branches missed.">		if (format == null || format.equals(&quot;svg&quot;))</span>
-<span class="nc" id="L390">			return null;</span>
-<span class="nc bnc" id="L391" title="All 4 branches missed.">		if (format.equals(&quot;atxt&quot;) || format.equals(&quot;txt&quot;))</span>
-<span class="nc" id="L392">			return FileFormat.ATXT;</span>
-<span class="nc bnc" id="L393" title="All 2 branches missed.">		if (format.equals(&quot;utxt&quot;))</span>
-<span class="nc" id="L394">			return FileFormat.UTXT;</span>
-<span class="nc bnc" id="L395" title="All 2 branches missed.">		if (format.equals(&quot;preproc&quot;))</span>
-<span class="nc" id="L396">			return FileFormat.PREPROC;</span>
-<span class="nc" id="L397">		throw new IllegalArgumentException(&quot;Unknown format: &quot; + format + &quot; (expected svg, atxt, utxt or preproc)&quot;);</span>
+<span class="nc" id="L397">		final String format = extractFormat(opts);</span>
+<span class="nc bnc" id="L398" title="All 4 branches missed.">		if (format == null || format.equals(&quot;svg&quot;))</span>
+<span class="nc" id="L399">			return null;</span>
+<span class="nc bnc" id="L400" title="All 4 branches missed.">		if (format.equals(&quot;atxt&quot;) || format.equals(&quot;txt&quot;))</span>
+<span class="nc" id="L401">			return FileFormat.ATXT;</span>
+<span class="nc bnc" id="L402" title="All 2 branches missed.">		if (format.equals(&quot;utxt&quot;))</span>
+<span class="nc" id="L403">			return FileFormat.UTXT;</span>
+<span class="nc bnc" id="L404" title="All 2 branches missed.">		if (format.equals(&quot;preproc&quot;))</span>
+<span class="nc" id="L405">			return FileFormat.PREPROC;</span>
+<span class="nc bnc" id="L406" title="All 2 branches missed.">		if (format.equals(&quot;svg-vega&quot;))</span>
+<span class="nc" id="L407">			return FileFormat.SVG_DETERMINISTIC;</span>
+<span class="nc" id="L408">		throw new IllegalArgumentException(&quot;Unknown format: &quot; + format + &quot; (expected svg, atxt, utxt or preproc)&quot;);</span>
 	}
 
 	/**
@@ -404,8 +415,8 @@ import net.sourceforge.plantuml.text.StringLocated;
 	 * &quot;no limit&quot;.
 	 */
 	private static int resolveMaxSvgSize(JSObject opts) {
-<span class="nc" id="L407">		final int value = extractMaxSvgSize(opts);</span>
-<span class="nc bnc" id="L408" title="All 2 branches missed.">		return value &lt; 0 ? DEFAULT_MAX_SVG_SIZE : value;</span>
+<span class="nc" id="L418">		final int value = extractMaxSvgSize(opts);</span>
+<span class="nc bnc" id="L419" title="All 2 branches missed.">		return value &lt; 0 ? DEFAULT_MAX_SVG_SIZE : value;</span>
 	}
 
 	// =========================================================================
@@ -419,64 +430,137 @@ import net.sourceforge.plantuml.text.StringLocated;
 	 * layout and the drawing.
 	 */
 	private static SvgGraphicsJs buildSvg(String[] lines, boolean darkMode, int maxSvgSize) throws Exception {
-<span class="nc bnc" id="L422" title="All 2 branches missed.">		final ColorMapper colorMapper = darkMode ? ColorMapper.TEAVM_DARK : ColorMapper.TEAVM_LIGHT;</span>
+<span class="nc bnc" id="L433" title="All 2 branches missed.">		final ColorMapper colorMapper = darkMode ? ColorMapper.TEAVM_DARK : ColorMapper.TEAVM_LIGHT;</span>
 
-<span class="nc" id="L424">		final Diagram diagram = PSystemBuilderJs.getInstance().createDiagram(lines);</span>
-<span class="nc bnc" id="L425" title="All 2 branches missed.">		if (PendingResources.hasMissing())</span>
-<span class="nc" id="L426">			return null;</span>
-<span class="nc" id="L427">		final FileFormatOption fileFormat = new FileFormatOption(FileFormat.SVG);</span>
+<span class="nc" id="L435">		final Diagram diagram = PSystemBuilderJs.getInstance().createDiagram(lines);</span>
+<span class="nc bnc" id="L436" title="All 2 branches missed.">		if (PendingResources.hasMissing())</span>
+<span class="nc" id="L437">			return null;</span>
+<span class="nc" id="L438">		final FileFormatOption fileFormat = new FileFormatOption(FileFormat.SVG);</span>
 
-<span class="nc bnc" id="L429" title="All 2 branches missed.">		if (diagram instanceof FormulaDiagram)</span>
-<span class="nc" id="L430">			return buildFormulaSvg((FormulaDiagram) diagram, darkMode, colorMapper, lines);</span>
+<span class="nc bnc" id="L440" title="All 2 branches missed.">		if (diagram instanceof FormulaDiagram)</span>
+<span class="nc" id="L441">			return buildFormulaSvg((FormulaDiagram) diagram, darkMode, colorMapper, lines);</span>
 
-<span class="nc bnc" id="L432" title="All 2 branches missed.">		if (diagram instanceof UgDiagram == false)</span>
-<span class="nc" id="L433">			throw new RuntimeException(&quot;Unsupported diagram type&quot;);</span>
+<span class="nc bnc" id="L443" title="All 2 branches missed.">		if (diagram instanceof UgDiagram == false)</span>
+<span class="nc" id="L444">			throw new RuntimeException(&quot;Unsupported diagram type&quot;);</span>
 
-<span class="nc" id="L435">		final Scale scale = ((AbstractDiagram) diagram).getScale();</span>
-<span class="nc" id="L436">		final UgDiagram ugDiagram = (UgDiagram) diagram;</span>
-<span class="nc" id="L437">		TextBlock tb = ugDiagram.getTextBlock(0, fileFormat);</span>
+<span class="nc" id="L446">		final Scale scale = ((AbstractDiagram) diagram).getScale();</span>
+<span class="nc" id="L447">		final UgDiagram ugDiagram = (UgDiagram) diagram;</span>
+<span class="nc" id="L448">		TextBlock tb = ugDiagram.getTextBlock(0, fileFormat);</span>
 
-<span class="nc" id="L439">		HColor tbBackcolor = tb.getBackcolor();</span>
-<span class="nc bnc" id="L440" title="All 4 branches missed.">		if (tbBackcolor == null &amp;&amp; diagram instanceof TitledDiagram)</span>
-<span class="nc" id="L441">			tbBackcolor = getPaintableDocumentBackground((TitledDiagram) diagram);</span>
+<span class="nc" id="L450">		HColor tbBackcolor = tb.getBackcolor();</span>
+<span class="nc bnc" id="L451" title="All 4 branches missed.">		if (tbBackcolor == null &amp;&amp; diagram instanceof TitledDiagram)</span>
+<span class="nc" id="L452">			tbBackcolor = getPaintableDocumentBackground((TitledDiagram) diagram);</span>
 
 		final SvgGraphicsJs svg;
 
-<span class="nc bnc" id="L445" title="All 2 branches missed.">		if (tbBackcolor == null) {</span>
-<span class="nc" id="L446">			svg = new SvgGraphicsJs();</span>
-<span class="nc bnc" id="L447" title="All 2 branches missed.">			tbBackcolor = darkMode ? HColors.BLACK : HColors.WHITE;</span>
+<span class="nc bnc" id="L456" title="All 2 branches missed.">		if (tbBackcolor == null) {</span>
+<span class="nc" id="L457">			svg = new SvgGraphicsJs();</span>
+<span class="nc bnc" id="L458" title="All 2 branches missed.">			tbBackcolor = darkMode ? HColors.BLACK : HColors.WHITE;</span>
 		} else {
-<span class="nc" id="L449">			svg = new SvgGraphicsJs(tbBackcolor.toSvg(colorMapper));</span>
+<span class="nc" id="L460">			svg = new SvgGraphicsJs(tbBackcolor.toSvg(colorMapper));</span>
 		}
 
-<span class="nc" id="L452">		UGraphic ug = UGraphicJs.build(tbBackcolor, colorMapper, STRING_BOUNDER, svg);</span>
+<span class="nc" id="L463">		UGraphic ug = UGraphicJs.build(tbBackcolor, colorMapper, STRING_BOUNDER, svg);</span>
 
-<span class="nc bnc" id="L454" title="All 2 branches missed.">		if (diagram instanceof TitledDiagram)</span>
-<span class="nc" id="L455">			tb = DiagramChromeFactory.create(tb, (TitledDiagram) ugDiagram,</span>
-<span class="nc" id="L456">					((TitledDiagram) ugDiagram).getSkinParam(), ugDiagram.getWarnings(), ((TitledDiagram) diagram).getTitle());</span>
+<span class="nc bnc" id="L465" title="All 2 branches missed.">		if (diagram instanceof TitledDiagram)</span>
+<span class="nc" id="L466">			tb = DiagramChromeFactory.create(tb, (TitledDiagram) ugDiagram,</span>
+<span class="nc" id="L467">					((TitledDiagram) ugDiagram).getSkinParam(), ugDiagram.getWarnings(), ((TitledDiagram) diagram).getTitle());</span>
 
-<span class="nc bnc" id="L458" title="All 2 branches missed.">		if (ugDiagram.isHandwritten())</span>
-<span class="nc" id="L459">			ug = new UGraphicHandwritten(ug);</span>
+<span class="nc bnc" id="L469" title="All 2 branches missed.">		if (ugDiagram.isHandwritten())</span>
+<span class="nc" id="L470">			ug = new UGraphicHandwritten(ug);</span>
 
-<span class="nc" id="L461">		tb.drawU(ug);</span>
+<span class="nc" id="L472">		tb.drawU(ug);</span>
 
-<span class="nc" id="L463">		final XDimension2D dim = tb.calculateDimension(STRING_BOUNDER);</span>
+<span class="nc" id="L474">		final XDimension2D dim = tb.calculateDimension(STRING_BOUNDER);</span>
 
-<span class="nc bnc" id="L465" title="All 6 branches missed.">		if (maxSvgSize &gt; 0 &amp;&amp; (dim.getWidth() &gt; maxSvgSize || dim.getHeight() &gt; maxSvgSize))</span>
-<span class="nc" id="L466">			throw new RuntimeException(&quot;Diagram too large for browser rendering: &quot; + (int) dim.getWidth() + &quot;x&quot;</span>
-<span class="nc" id="L467">					+ (int) dim.getHeight() + &quot; (max &quot; + maxSvgSize + &quot;; override via the maxSvgSize option, or set it to 0 to disable this check)&quot;);</span>
+<span class="nc bnc" id="L476" title="All 6 branches missed.">		if (maxSvgSize &gt; 0 &amp;&amp; (dim.getWidth() &gt; maxSvgSize || dim.getHeight() &gt; maxSvgSize))</span>
+<span class="nc" id="L477">			throw new RuntimeException(&quot;Diagram too large for browser rendering: &quot; + (int) dim.getWidth() + &quot;x&quot;</span>
+<span class="nc" id="L478">					+ (int) dim.getHeight() + &quot; (max &quot; + maxSvgSize + &quot;; override via the maxSvgSize option, or set it to 0 to disable this check)&quot;);</span>
 
-<span class="nc bnc" id="L469" title="All 2 branches missed.">		final double scaleFactor = scale == null ? 1.0 : scale.getScale(dim.getWidth(), dim.getHeight());</span>
-<span class="nc" id="L470">		svg.updateSvgSize(dim.getWidth(), dim.getHeight(), scaleFactor);</span>
+<span class="nc bnc" id="L480" title="All 2 branches missed.">		final double scaleFactor = scale == null ? 1.0 : scale.getScale(dim.getWidth(), dim.getHeight());</span>
+<span class="nc" id="L481">		svg.updateSvgSize(dim.getWidth(), dim.getHeight(), scaleFactor);</span>
 
 		// Embed the PlantUML source as a plantuml-src processing instruction, so the
 		// generated SVG can be re-imported/edited later, just like the SVGs produced
 		// by the classic Java backend and editor.plantuml.com.
 		// https://github.com/plantuml/plantuml/issues/2761
-<span class="nc" id="L476">		svg.addCommentMetadata(String.join(&quot;\n&quot;, lines));</span>
+<span class="nc" id="L487">		svg.addCommentMetadata(String.join(&quot;\n&quot;, lines));</span>
 
-<span class="nc" id="L478">		return svg;</span>
+<span class="nc" id="L489">		return svg;</span>
 	}
+
+	/**
+	 * The options of the {@code &quot;svg-vega&quot;} format, read when the request is made.
+	 */
+	private static final class VegaOptions {
+		private final int decimal;
+		private final boolean smetana;
+
+<span class="nc" id="L499">		private VegaOptions(JSObject options) {</span>
+<span class="nc" id="L500">			this.decimal = extractInt(options, &quot;decimal&quot;);</span>
+<span class="nc" id="L501">			this.smetana = extractBoolean(options, &quot;smetana&quot;);</span>
+<span class="nc" id="L502">		}</span>
+	}
+
+	@JSBody(params = { &quot;opts&quot;, &quot;name&quot; }, script = &quot;return (opts &amp;&amp; typeof opts[name] === 'number') ? opts[name] : -1;&quot;)
+	private static native int extractInt(JSObject opts, String name);
+
+	@JSBody(params = { &quot;opts&quot;, &quot;name&quot; }, script = &quot;return !!(opts &amp;&amp; opts[name] === true);&quot;)
+	private static native boolean extractBoolean(JSObject opts, String name);
+
+	/**
+	 * Renders every image of the diagram as the Vega tests do on the JVM
+	 * ({@code VegaInputFile}) and the C build does with {@code --svg-vega}: a
+	 * deterministic SVG (text measured with {@code StringBounderFromWidthTable},
+	 * not with the fonts of the browser), through the same exporter
+	 * ({@code TextBlockExporter.exportSvgTo}), so that the output can be compared
+	 * with the reference files of the Vega tests. It is meant for the
+	 * non-regression tests ({@code tools/vega-js}), not for display.
+	 * &lt;p&gt;
+	 * Options: {@code dark} (as {@code dark: true} in a Vega header),
+	 * {@code decimal} (as {@code decimal: N}) and {@code smetana} (the layout of
+	 * the Vega tests, which set {@code TitledDiagram.FORCE_SMETANA}).
+	 * &lt;p&gt;
+	 * The result is a JSON object: {@code {&quot;images&quot;: [&quot;&lt;svg...&quot;, ...]}}, or
+	 * &lt;code&gt;null&lt;/code&gt; when the attempt missed a resource and is going to be
+	 * discarded (see {@link RenderQueue}).
+	 */
+	private static String buildVegaSvg(String[] lines, boolean darkMode, VegaOptions vega) throws Exception {
+<span class="nc" id="L529">		final boolean previous = TitledDiagram.FORCE_SMETANA;</span>
+<span class="nc" id="L530">		TitledDiagram.FORCE_SMETANA = vega.smetana;</span>
+		try {
+<span class="nc" id="L532">			final Diagram diagram = PSystemBuilderJs.getInstance().createDiagram(lines);</span>
+<span class="nc bnc" id="L533" title="All 2 branches missed.">			if (PendingResources.hasMissing())</span>
+<span class="nc" id="L534">				return null;</span>
+
+<span class="nc bnc" id="L536" title="All 2 branches missed.">			if (diagram instanceof UgDiagram == false)</span>
+<span class="nc" id="L537">				throw new RuntimeException(&quot;Unsupported diagram type for svg-vega: &quot; + diagram.getClass().getSimpleName());</span>
+
+<span class="nc" id="L539">			FileFormatOption option = new FileFormatOption(FileFormat.SVG_DETERMINISTIC);</span>
+<span class="nc bnc" id="L540" title="All 2 branches missed.">			if (vega.decimal &gt;= 0)</span>
+<span class="nc" id="L541">				option = option.withDecimal(vega.decimal);</span>
+<span class="nc bnc" id="L542" title="All 2 branches missed.">			if (darkMode)</span>
+<span class="nc" id="L543">				option = option.withColorMapper(ColorMapper.DARK_MODE);</span>
+
+<span class="nc" id="L545">			final StringBuilder json = new StringBuilder(&quot;{\&quot;images\&quot;:[&quot;);</span>
+<span class="nc" id="L546">			final int nb = diagram.getNbImages();</span>
+<span class="nc bnc" id="L547" title="All 2 branches missed.">			for (int i = 0; i &lt; nb; i++) {</span>
+<span class="nc" id="L548">				final ByteArrayOutputStream os = new ByteArrayOutputStream();</span>
+<span class="nc" id="L549">				((UgDiagram) diagram).exportSvg(os, i, option);</span>
+<span class="nc bnc" id="L550" title="All 2 branches missed.">				if (PendingResources.hasMissing())</span>
+<span class="nc" id="L551">					return null;</span>
+<span class="nc bnc" id="L552" title="All 2 branches missed.">				if (i &gt; 0)</span>
+<span class="nc" id="L553">					json.append(',');</span>
+<span class="nc" id="L554">				json.append(jsonString(new String(os.toByteArray(), StandardCharsets.UTF_8)));</span>
+			}
+<span class="nc" id="L556">			return json.append(&quot;]}&quot;).toString();</span>
+		} finally {
+<span class="nc" id="L558">			TitledDiagram.FORCE_SMETANA = previous;</span>
+		}
+	}
+
+	@JSBody(params = &quot;s&quot;, script = &quot;return JSON.stringify(s);&quot;)
+	private static native String jsonString(String s);
 
 	/**
 	 * Parses and renders PlantUML source lines as text (ATXT or UTXT), or gives
@@ -485,22 +569,22 @@ import net.sourceforge.plantuml.text.StringLocated;
 	 * {@link RenderQueue}).
 	 */
 	private static String buildText(String[] lines, FileFormat textFormat) throws Exception {
-<span class="nc bnc" id="L488" title="All 2 branches missed.">		if (textFormat == FileFormat.PREPROC)</span>
-<span class="nc" id="L489">			return buildPreprocessed(lines);</span>
+<span class="nc bnc" id="L572" title="All 2 branches missed.">		if (textFormat == FileFormat.PREPROC)</span>
+<span class="nc" id="L573">			return buildPreprocessed(lines);</span>
 
-<span class="nc" id="L491">		final Diagram diagram = PSystemBuilderJs.getInstance().createDiagram(lines);</span>
-<span class="nc bnc" id="L492" title="All 2 branches missed.">		if (PendingResources.hasMissing())</span>
-<span class="nc" id="L493">			return null;</span>
+<span class="nc" id="L575">		final Diagram diagram = PSystemBuilderJs.getInstance().createDiagram(lines);</span>
+<span class="nc bnc" id="L576" title="All 2 branches missed.">		if (PendingResources.hasMissing())</span>
+<span class="nc" id="L577">			return null;</span>
 
-<span class="nc bnc" id="L495" title="All 2 branches missed.">		if (diagram instanceof UgDiagram == false)</span>
-<span class="nc" id="L496">			throw new RuntimeException(&quot;Text output is not available for this diagram type&quot;);</span>
+<span class="nc bnc" id="L579" title="All 2 branches missed.">		if (diagram instanceof UgDiagram == false)</span>
+<span class="nc" id="L580">			throw new RuntimeException(&quot;Text output is not available for this diagram type&quot;);</span>
 
-<span class="nc" id="L498">		final ByteArrayOutputStream os = new ByteArrayOutputStream();</span>
-<span class="nc" id="L499">		((UgDiagram) diagram).exportText(os, 0, textFormat);</span>
-<span class="nc bnc" id="L500" title="All 2 branches missed.">		if (PendingResources.hasMissing())</span>
-<span class="nc" id="L501">			return null;</span>
+<span class="nc" id="L582">		final ByteArrayOutputStream os = new ByteArrayOutputStream();</span>
+<span class="nc" id="L583">		((UgDiagram) diagram).exportText(os, 0, textFormat);</span>
+<span class="nc bnc" id="L584" title="All 2 branches missed.">		if (PendingResources.hasMissing())</span>
+<span class="nc" id="L585">			return null;</span>
 
-<span class="nc" id="L503">		return new String(os.toByteArray(), StandardCharsets.UTF_8);</span>
+<span class="nc" id="L587">		return new String(os.toByteArray(), StandardCharsets.UTF_8);</span>
 	}
 
 	/**
@@ -510,14 +594,14 @@ import net.sourceforge.plantuml.text.StringLocated;
 	 * attempt is then discarded and done again, as for a diagram.
 	 */
 	private static String buildPreprocessed(String[] lines) {
-<span class="nc" id="L513">		final List&lt;StringLocated&gt; preprocessed = PSystemBuilderJs.getInstance().preprocess(lines);</span>
-<span class="nc bnc" id="L514" title="All 2 branches missed.">		if (PendingResources.hasMissing())</span>
-<span class="nc" id="L515">			return null;</span>
+<span class="nc" id="L597">		final List&lt;StringLocated&gt; preprocessed = PSystemBuilderJs.getInstance().preprocess(lines);</span>
+<span class="nc bnc" id="L598" title="All 2 branches missed.">		if (PendingResources.hasMissing())</span>
+<span class="nc" id="L599">			return null;</span>
 
-<span class="nc" id="L517">		final StringBuilder sb = new StringBuilder();</span>
-<span class="nc bnc" id="L518" title="All 2 branches missed.">		for (StringLocated line : preprocessed)</span>
-<span class="nc" id="L519">			sb.append(line.getString()).append('\n');</span>
-<span class="nc" id="L520">		return sb.toString();</span>
+<span class="nc" id="L601">		final StringBuilder sb = new StringBuilder();</span>
+<span class="nc bnc" id="L602" title="All 2 branches missed.">		for (StringLocated line : preprocessed)</span>
+<span class="nc" id="L603">			sb.append(line.getString()).append('\n');</span>
+<span class="nc" id="L604">		return sb.toString();</span>
 	}
 
 	/**
@@ -527,17 +611,17 @@ import net.sourceforge.plantuml.text.StringLocated;
 	 */
 	private static SvgGraphicsJs buildFormulaSvg(FormulaDiagram diagram, boolean darkMode, ColorMapper colorMapper,
 			String[] lines) {
-<span class="nc" id="L530">		final TextBlock tb = diagram.getFormulaBlock();</span>
-<span class="nc" id="L531">		final HColor back = diagram.getFormulaBackground();</span>
-<span class="nc bnc" id="L532" title="All 2 branches missed.">		final SvgGraphicsJs svg = back == null ? new SvgGraphicsJs() : new SvgGraphicsJs(back.toSvg(colorMapper));</span>
-<span class="nc bnc" id="L533" title="All 4 branches missed.">		final UGraphic ug = UGraphicJs.build(back == null ? (darkMode ? HColors.BLACK : HColors.WHITE) : back,</span>
+<span class="nc" id="L614">		final TextBlock tb = diagram.getFormulaBlock();</span>
+<span class="nc" id="L615">		final HColor back = diagram.getFormulaBackground();</span>
+<span class="nc bnc" id="L616" title="All 2 branches missed.">		final SvgGraphicsJs svg = back == null ? new SvgGraphicsJs() : new SvgGraphicsJs(back.toSvg(colorMapper));</span>
+<span class="nc bnc" id="L617" title="All 4 branches missed.">		final UGraphic ug = UGraphicJs.build(back == null ? (darkMode ? HColors.BLACK : HColors.WHITE) : back,</span>
 				colorMapper, STRING_BOUNDER, svg);
 
-<span class="nc" id="L536">		tb.drawU(ug);</span>
-<span class="nc" id="L537">		final XDimension2D dim = tb.calculateDimension(STRING_BOUNDER);</span>
-<span class="nc" id="L538">		svg.updateSvgSize(dim.getWidth(), dim.getHeight(), diagram.getFormulaScale());</span>
-<span class="nc" id="L539">		svg.addCommentMetadata(String.join(&quot;\n&quot;, lines));</span>
-<span class="nc" id="L540">		return svg;</span>
+<span class="nc" id="L620">		tb.drawU(ug);</span>
+<span class="nc" id="L621">		final XDimension2D dim = tb.calculateDimension(STRING_BOUNDER);</span>
+<span class="nc" id="L622">		svg.updateSvgSize(dim.getWidth(), dim.getHeight(), diagram.getFormulaScale());</span>
+<span class="nc" id="L623">		svg.addCommentMetadata(String.join(&quot;\n&quot;, lines));</span>
+<span class="nc" id="L624">		return svg;</span>
 	}
 
 	/**
@@ -557,15 +641,15 @@ import net.sourceforge.plantuml.text.StringLocated;
 	 * {@code buildSvg} as the contrast reference for automatic colors.
 	 */
 	private static HColor getPaintableDocumentBackground(TitledDiagram diagram) {
-<span class="nc" id="L560">		final HColor documentBackground = diagram.calculateBackColor();</span>
-<span class="nc bnc" id="L561" title="All 2 branches missed.">		if (documentBackground == null)</span>
-<span class="nc" id="L562">			return null;</span>
+<span class="nc" id="L644">		final HColor documentBackground = diagram.calculateBackColor();</span>
+<span class="nc bnc" id="L645" title="All 2 branches missed.">		if (documentBackground == null)</span>
+<span class="nc" id="L646">			return null;</span>
 
-<span class="nc" id="L564">		final String plainColor = documentBackground.toSvg(ColorMapper.TEAVM_LIGHT);</span>
-<span class="nc bnc" id="L565" title="All 4 branches missed.">		if (&quot;#00000000&quot;.equals(plainColor) || &quot;#FFFFFF&quot;.equals(plainColor))</span>
-<span class="nc" id="L566">			return null;</span>
+<span class="nc" id="L648">		final String plainColor = documentBackground.toSvg(ColorMapper.TEAVM_LIGHT);</span>
+<span class="nc bnc" id="L649" title="All 4 branches missed.">		if (&quot;#00000000&quot;.equals(plainColor) || &quot;#FFFFFF&quot;.equals(plainColor))</span>
+<span class="nc" id="L650">			return null;</span>
 
-<span class="nc" id="L568">		return documentBackground;</span>
+<span class="nc" id="L652">		return documentBackground;</span>
 	}
 
 	/**
@@ -576,14 +660,14 @@ import net.sourceforge.plantuml.text.StringLocated;
 	 * would show.
 	 */
 	private static void deliver(StringCallback callback, String value) {
-<span class="nc bnc" id="L579" title="All 2 branches missed.">		if (callback == null)</span>
-<span class="nc" id="L580">			return;</span>
+<span class="nc bnc" id="L663" title="All 2 branches missed.">		if (callback == null)</span>
+<span class="nc" id="L664">			return;</span>
 		try {
-<span class="nc" id="L582">			callback.call(value);</span>
-<span class="nc" id="L583">		} catch (Throwable t) {</span>
-<span class="nc" id="L584">			RenderQueue.consoleError(&quot;PlantUML: callback threw: &quot; + t);</span>
-<span class="nc" id="L585">		}</span>
-<span class="nc" id="L586">	}</span>
+<span class="nc" id="L666">			callback.call(value);</span>
+<span class="nc" id="L667">		} catch (Throwable t) {</span>
+<span class="nc" id="L668">			RenderQueue.consoleError(&quot;PlantUML: callback threw: &quot; + t);</span>
+<span class="nc" id="L669">		}</span>
+<span class="nc" id="L670">	}</span>
 
 	/**
 	 * Human-readable description of a rendering failure, never {@code null}.
@@ -597,19 +681,19 @@ import net.sourceforge.plantuml.text.StringLocated;
 	private static String describe(Throwable e) {
 		// Not possible in Java, but seen on the Wasm GC build: TeaVM 0.16.0
 		// miscompiled some try/finally blocks into a &quot;throw null&quot;.
-<span class="nc bnc" id="L600" title="All 2 branches missed.">		if (e == null)</span>
-<span class="nc" id="L601">			return &quot;Rendering error: null exception&quot;;</span>
+<span class="nc bnc" id="L684" title="All 2 branches missed.">		if (e == null)</span>
+<span class="nc" id="L685">			return &quot;Rendering error: null exception&quot;;</span>
 
-<span class="nc bnc" id="L603" title="All 2 branches missed.">		if (BrowserLog.isDebug())</span>
-<span class="nc" id="L604">			e.printStackTrace();</span>
+<span class="nc bnc" id="L687" title="All 2 branches missed.">		if (BrowserLog.isDebug())</span>
+<span class="nc" id="L688">			e.printStackTrace();</span>
 
 		// With an obfuscated build, toString() may return null when the class name is
 		// not kept and the exception has no message.
-<span class="nc" id="L608">		final String s = e.toString();</span>
-<span class="nc bnc" id="L609" title="All 2 branches missed.">		if (s != null)</span>
-<span class="nc" id="L610">			return s;</span>
-<span class="nc" id="L611">		final String message = e.getMessage();</span>
-<span class="nc bnc" id="L612" title="All 2 branches missed.">		return &quot;Rendering error (&quot; + (message == null ? &quot;no message&quot; : message) + &quot;)&quot;;</span>
+<span class="nc" id="L692">		final String s = e.toString();</span>
+<span class="nc bnc" id="L693" title="All 2 branches missed.">		if (s != null)</span>
+<span class="nc" id="L694">			return s;</span>
+<span class="nc" id="L695">		final String message = e.getMessage();</span>
+<span class="nc bnc" id="L696" title="All 2 branches missed.">		return &quot;Rendering error (&quot; + (message == null ? &quot;no message&quot; : message) + &quot;)&quot;;</span>
 	}
 
 	// =========================================================================
