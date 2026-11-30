@@ -32366,6 +32366,10 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/klimt/shape/UImageSvg.html#getSvg(boolean)" class="member-name-link">getSvg(boolean)</a> - Method in class net.sourceforge.plantuml.klimt.shape.<a href="net/sourceforge/plantuml/klimt/shape/UImageSvg.html" title="class in net.sourceforge.plantuml.klimt.shape">UImageSvg</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/teavm/js/SpritesJs.html#getSvg(java.lang.String)" class="member-name-link">getSvg(String)</a> - Static method in class net.sourceforge.plantuml.teavm.js.<a href="net/sourceforge/plantuml/teavm/js/SpritesJs.html" title="class in net.sourceforge.plantuml.teavm.js">SpritesJs</a></dt>
+<dd>
+<div class="block">The content of the SVG file of this sprite, or null if there is none.</div>
+</dd>
 <dt><a href="net/sourceforge/plantuml/svek/DotStringFactory.html#getSvg(net.sourceforge.plantuml.klimt.font.StringBounder,net.sourceforge.plantuml.svek.DotMode,net.sourceforge.plantuml.svek.BaseFile,java.lang.String%5B%5D)" class="member-name-link">getSvg(StringBounder, DotMode, BaseFile, String[])</a> - Method in class net.sourceforge.plantuml.svek.<a href="net/sourceforge/plantuml/svek/DotStringFactory.html" title="class in net.sourceforge.plantuml.svek">DotStringFactory</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/atmp/SvgOption.html#getSvgDimensionStyle()" class="member-name-link">getSvgDimensionStyle()</a> - Method in class net.atmp.<a href="net/atmp/SvgOption.html" title="class in net.atmp">SvgOption</a></dt>
@@ -41054,6 +41058,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="net/sourceforge/plantuml/ftp/FtpServer.html#main(java.lang.String%5B%5D)" class="member-name-link">main(String[])</a> - Static method in class net.sourceforge.plantuml.ftp.<a href="net/sourceforge/plantuml/ftp/FtpServer.html" title="class in net.sourceforge.plantuml.ftp">FtpServer</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/klimt/drawing/font/UnicodeFontWidthSansSerif.html#main(java.lang.String%5B%5D)" class="member-name-link">main(String[])</a> - Static method in class net.sourceforge.plantuml.klimt.drawing.font.<a href="net/sourceforge/plantuml/klimt/drawing/font/UnicodeFontWidthSansSerif.html" title="class in net.sourceforge.plantuml.klimt.drawing.font">UnicodeFontWidthSansSerif</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/klimt/sprite/SpritesJsGenerator.html#main(java.lang.String%5B%5D)" class="member-name-link">main(String[])</a> - Static method in class net.sourceforge.plantuml.klimt.sprite.<a href="net/sourceforge/plantuml/klimt/sprite/SpritesJsGenerator.html" title="class in net.sourceforge.plantuml.klimt.sprite">SpritesJsGenerator</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/math/JlatexmathJsGenerator.html#main(java.lang.String%5B%5D)" class="member-name-link">main(String[])</a> - Static method in class net.sourceforge.plantuml.math.<a href="net/sourceforge/plantuml/math/JlatexmathJsGenerator.html" title="class in net.sourceforge.plantuml.math">JlatexmathJsGenerator</a></dt>
 <dd>&nbsp;</dd>
@@ -55530,6 +55536,22 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/core/DiagramType.html#SPRITES" class="member-name-link">SPRITES</a> - Enum constant in enum class net.sourceforge.plantuml.core.<a href="net/sourceforge/plantuml/core/DiagramType.html" title="enum class in net.sourceforge.plantuml.core">DiagramType</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/teavm/js/SpritesJs.html#SPRITES_JS" class="member-name-link">SPRITES_JS</a> - Static variable in class net.sourceforge.plantuml.teavm.js.<a href="net/sourceforge/plantuml/teavm/js/SpritesJs.html" title="class in net.sourceforge.plantuml.teavm.js">SpritesJs</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/teavm/js/SpritesJs.html" class="type-name-link" title="class in net.sourceforge.plantuml.teavm.js">SpritesJs</a> - Class in <a href="net/sourceforge/plantuml/teavm/js/package-summary.html">net.sourceforge.plantuml.teavm.js</a></dt>
+<dd>
+<div class="block">Where the internal sprites (src/main/resources/sprites, used as
+ <code>&lt;$archimate/business-actor&gt;</code> or by the ArchiMate elements) are found in
+ the browser build, which has no class loader: in the global
+ <code>PLANTUML_SPRITES</code>, a map from the name of the sprite (for instance
+ <code>"archimate/business-actor"</code>) to the content of its SVG file.</div>
+</dd>
+<dt><a href="net/sourceforge/plantuml/klimt/sprite/SpritesJsGenerator.html" class="type-name-link" title="class in net.sourceforge.plantuml.klimt.sprite">SpritesJsGenerator</a> - Class in <a href="net/sourceforge/plantuml/klimt/sprite/package-summary.html">net.sourceforge.plantuml.klimt.sprite</a></dt>
+<dd>
+<div class="block">Generates <code>src/main/teavm/generated/sprites.js</code>, the companion
+ script that makes the internal SVG sprites (src/main/resources/sprites, for
+ instance the ArchiMate icons) available to the TeaVM (browser) build.</div>
+</dd>
 <dt><a href="net/sourceforge/plantuml/klimt/sprite/SpriteSvg.html" class="type-name-link" title="class in net.sourceforge.plantuml.klimt.sprite">SpriteSvg</a> - Class in <a href="net/sourceforge/plantuml/klimt/sprite/package-summary.html">net.sourceforge.plantuml.klimt.sprite</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/klimt/sprite/SpriteSvg.html#%3Cinit%3E(java.lang.String)" class="member-name-link">SpriteSvg(String)</a> - Constructor for class net.sourceforge.plantuml.klimt.sprite.<a href="net/sourceforge/plantuml/klimt/sprite/SpriteSvg.html" title="class in net.sourceforge.plantuml.klimt.sprite">SpriteSvg</a></dt>
