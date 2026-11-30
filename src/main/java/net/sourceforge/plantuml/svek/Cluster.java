@@ -48,6 +48,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.UnaryOperator;
 
 import net.atmp.CucaDiagram;
 import net.sourceforge.plantuml.abel.CucaNote;
@@ -59,16 +61,21 @@ import net.sourceforge.plantuml.core.DiagramType;
 import net.sourceforge.plantuml.decoration.symbol.USymbol;
 import net.sourceforge.plantuml.decoration.symbol.USymbols;
 import net.sourceforge.plantuml.dot.GraphvizVersion;
+import net.sourceforge.plantuml.klimt.UChange;
 import net.sourceforge.plantuml.klimt.UGroup;
 import net.sourceforge.plantuml.klimt.UGroupType;
+import net.sourceforge.plantuml.klimt.UShape;
 import net.sourceforge.plantuml.klimt.UStroke;
 import net.sourceforge.plantuml.klimt.UTranslate;
+import net.sourceforge.plantuml.klimt.color.ColorMapper;
 import net.sourceforge.plantuml.klimt.color.ColorType;
 import net.sourceforge.plantuml.klimt.color.Colors;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
 import net.sourceforge.plantuml.klimt.color.HColors;
+import net.sourceforge.plantuml.klimt.drawing.LimitFinder;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
+import net.sourceforge.plantuml.klimt.drawing.UGraphicNo;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
 import net.sourceforge.plantuml.klimt.geom.MagneticBorder;
@@ -79,7 +86,11 @@ import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.geom.XPoint2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.UComment;
+import net.sourceforge.plantuml.klimt.shape.UEmpty;
+import net.sourceforge.plantuml.klimt.shape.UImage;
+import net.sourceforge.plantuml.klimt.shape.UImageSvg;
 import net.sourceforge.plantuml.klimt.shape.ULine;
+import net.sourceforge.plantuml.klimt.shape.UText;
 import net.sourceforge.plantuml.skin.AlignmentParam;
 import net.sourceforge.plantuml.skin.PragmaKey;
 import net.sourceforge.plantuml.stereo.Stereotype;
@@ -312,21 +323,6 @@ public class Cluster implements Moveable {
 		if (fullName.startsWith("##") == false)
 			ug.draw(new UComment("cluster " + fullName));
 
-		final DiagramType diagramType = diagram.getDiagramType();
-		final Style style = getStyle();
-		final double shadowing = style.getShadowing();
-		HColor borderColor;
-		if (group.getColors().getColor(ColorType.LINE) != null)
-			borderColor = group.getColors().getColor(ColorType.LINE);
-		else
-			borderColor = style.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());
-		double rounded = style.value(PName.RoundCorner).asDouble();
-
-		if (skinParam.strictUmlStyle())
-			rounded = 0;
-
-		final double diagonalCorner = style.value(PName.DiagonalCorner).asDouble();
-
 		// ug.startGroup(Collections.singletonMap(UGroupType.ID, "cluster_" +
 		// fullName));
 
@@ -343,38 +339,8 @@ public class Cluster implements Moveable {
 			ug.startUrl(url);
 
 		try {
-			if (entityPositionsExceptNormal().size() > 0)
-				manageEntryExitPoint(ug.getStringBounder());
-
-			if (skinParam.useSwimlanes(diagramType)) {
-				drawSwinLinesState(ug, borderColor);
-				return;
-			}
-			final boolean isState = diagramType == DiagramType.STATE;
-
-			if (isState && group.getUSymbol() == null) {
-				drawUState(ug, diagramType, rounded, shadowing);
-				return;
-			}
-			PackageStyle packageStyle = group.getPackageStyle();
-			if (packageStyle == null)
-				packageStyle = skinParam.packageStyle();
-
-			final UStroke stroke = getStrokeInternal(group, style);
-
-			HColor backColor = getBackColor(style);
-			backColor = getBackColor(backColor, group.getStereotype(), diagramType.getStyleName(), group.getUSymbol(),
-					skinParam.getCurrentStyleBuilder(), skinParam.getIHtmlColorSet(), group.getGroupType());
-
-			final ClusterDecoration decoration = new ClusterDecoration(packageStyle, group.getUSymbol(),
-					clusterHeader.getTitle(), clusterHeader.getStereo(), rectangleArea, stroke);
-//			final HorizontalAlignment horizontalAlignment = skinParam
-//			.getHorizontalAlignment(AlignmentParam.packageTitleAlignment, null, false, null);
-			final HorizontalAlignment horizontalAlignment = clusterHeader.getTitleHorizontalAlignment();
-
-			decoration.drawU(ug, backColor, borderColor, shadowing, rounded, horizontalAlignment,
-					skinParam.getStereotypeAlignment(), diagonalCorner);
-
+			fitToEntryExitPoints(ug.getStringBounder());
+			drawFrameAndHeader(ug, UnaryOperator.identity());
 		} catch (Exception e) {
 			e.printStackTrace();
 		} finally {
@@ -382,6 +348,60 @@ public class Cluster implements Moveable {
 				ug.closeUrl();
 			ug.closeGroup();
 		}
+	}
+
+	/**
+	 * Draws the frame and the header of the cluster. This is the only place that
+	 * decides how a cluster looks, so drawU() and getHeaderAreas() cannot drift
+	 * apart: each header block (title, stereotype, state description) goes
+	 * through <code>header</code> before it is drawn, which lets
+	 * getHeaderAreas() measure exactly what drawU() paints.
+	 */
+	private void drawFrameAndHeader(UGraphic ug, UnaryOperator<TextBlock> header) {
+		final DiagramType diagramType = diagram.getDiagramType();
+		final Style style = getStyle();
+		final double shadowing = style.getShadowing();
+		HColor borderColor;
+		if (group.getColors().getColor(ColorType.LINE) != null)
+			borderColor = group.getColors().getColor(ColorType.LINE);
+		else
+			borderColor = style.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());
+		double rounded = style.value(PName.RoundCorner).asDouble();
+
+		if (skinParam.strictUmlStyle())
+			rounded = 0;
+
+		final double diagonalCorner = style.value(PName.DiagonalCorner).asDouble();
+
+		final TextBlock title = header.apply(clusterHeader.getTitle());
+		if (skinParam.useSwimlanes(diagramType)) {
+			drawSwinLinesState(ug, borderColor, title);
+			return;
+		}
+		final boolean isState = diagramType == DiagramType.STATE;
+
+		if (isState && group.getUSymbol() == null) {
+			drawUState(ug, rounded, shadowing, title, header.apply(group.getStateDescription(skinParam)));
+			return;
+		}
+		PackageStyle packageStyle = group.getPackageStyle();
+		if (packageStyle == null)
+			packageStyle = skinParam.packageStyle();
+
+		final UStroke stroke = getStrokeInternal(group, style);
+
+		HColor backColor = getBackColor(style);
+		backColor = getBackColor(backColor, group.getStereotype(), diagramType.getStyleName(), group.getUSymbol(),
+				skinParam.getCurrentStyleBuilder(), skinParam.getIHtmlColorSet(), group.getGroupType());
+
+		final ClusterDecoration decoration = new ClusterDecoration(packageStyle, group.getUSymbol(), title,
+				header.apply(clusterHeader.getStereo()), rectangleArea, stroke);
+//		final HorizontalAlignment horizontalAlignment = skinParam
+//		.getHorizontalAlignment(AlignmentParam.packageTitleAlignment, null, false, null);
+		final HorizontalAlignment horizontalAlignment = clusterHeader.getTitleHorizontalAlignment();
+
+		decoration.drawU(ug, backColor, borderColor, shadowing, rounded, horizontalAlignment,
+				skinParam.getStereotypeAlignment(), diagonalCorner);
 	}
 
 	private Style getStyle() {
@@ -407,6 +427,16 @@ public class Cluster implements Moveable {
 			return colors.getSpecificLineStroke();
 
 		return style.getStroke();
+	}
+
+	/**
+	 * Moves the frame onto the entry and exit points that sit on its border.
+	 * Drawing does this as well. A caller that needs the final frame before
+	 * anything is drawn can ask for it here.
+	 */
+	public void fitToEntryExitPoints(StringBounder stringBounder) {
+		if (entityPositionsExceptNormal().size() > 0)
+			manageEntryExitPoint(stringBounder);
 	}
 
 	void manageEntryExitPoint(StringBounder stringBounder) {
@@ -437,8 +467,9 @@ public class Cluster implements Moveable {
 		this.xyTitle = new XPoint2D(minX + ((rectangleArea.getWidth() - widthTitle) / 2), minY + IEntityImage.MARGIN);
 	}
 
-	private void drawSwinLinesState(UGraphic ug, HColor borderColor) {
-		clusterHeader.getTitle().drawU(ug.apply(UTranslate.dx(xyTitle.x)));
+	private void drawSwinLinesState(UGraphic ug, HColor borderColor, TextBlock title) {
+		if (xyTitle != null)
+			title.drawU(ug.apply(UTranslate.dx(xyTitle.x)));
 
 		final ULine line = ULine.vline(rectangleArea.getHeight());
 		ug = ug.apply(borderColor);
@@ -449,7 +480,7 @@ public class Cluster implements Moveable {
 
 	// GroupPngMakerState
 
-	private void drawUState(UGraphic ug, DiagramType diagramType, double rounded, double shadowing) {
+	private void drawUState(UGraphic ug, double rounded, double shadowing, TextBlock title, TextBlock attribute) {
 
 		HColor borderColor = group.getColors().getColor(ColorType.LINE);
 		final StyleBuilder styleBuilder = skinParam.getCurrentStyleBuilder();
@@ -475,7 +506,6 @@ public class Cluster implements Moveable {
 					.value(PName.BackGroundColor).asColor(colorSet);
 		}
 
-		final TextBlock attribute = ((Entity) group).getStateDescription(skinParam);
 		final double attributeHeight = attribute.calculateDimension(ug.getStringBounder()).getHeight();
 		if (rectangleArea.getDimension().getWidth() == 0) {
 			System.err.println("Cluster::drawUState issue");
@@ -490,17 +520,17 @@ public class Cluster implements Moveable {
 
 		final double descriptionHeight = attributeHeight + (attributeHeight > 0 ? IEntityImage.MARGIN : 0);
 
-		final double nameHeight = clusterHeader.getTitle().calculateDimension(ug.getStringBounder()).getHeight()
-				+ IEntityImage.MARGIN;
+		final double nameHeight = title.calculateDimension(ug.getStringBounder()).getHeight() + IEntityImage.MARGIN;
 
 		final RoundedContainer r = new RoundedContainer(borderColor, rectangleArea.getDimension(), nameHeight,
 				descriptionHeight, northBackcolor, centerBackColor, southBackcolor, stroke, rounded, shadowing);
 
 		r.drawU(ug.apply(rectangleArea.getPosition()));
 
-		clusterHeader.getTitleHorizontalAlignment().draw(
-				ug.apply(new UTranslate(rectangleArea.getMinX(), xyTitle.getY())), clusterHeader.getTitle(),
-				IEntityImage.MARGIN, 0, rectangleArea.getWidth());
+		if (xyTitle != null)
+			clusterHeader.getTitleHorizontalAlignment().draw(
+					ug.apply(new UTranslate(rectangleArea.getMinX(), xyTitle.getY())), title,
+					IEntityImage.MARGIN, 0, rectangleArea.getWidth());
 
 		if (attributeHeight > 0)
 			attribute.drawU(ug.apply(new UTranslate(rectangleArea.getMinX() + IEntityImage.MARGIN,
@@ -724,6 +754,111 @@ public class Cluster implements Moveable {
 
 	public XDimension2D getTitleDimension(StringBounder stringBounder) {
 		return clusterHeader.getTitle().calculateDimension(stringBounder);
+	}
+
+	/**
+	 * The areas of the title, the stereotype and the state description, for
+	 * those that paint something. The frame itself is not part of them.
+	 */
+	public List<RectangleArea> getHeaderAreas(StringBounder stringBounder) {
+		final List<RectangleArea> result = new ArrayList<>();
+		if (rectangleArea == null)
+			return result;
+
+		final HeaderFinder finder = new HeaderFinder(stringBounder, UTranslate.none(), result,
+				new AtomicReference<LimitFinder>());
+		// The frame is already fitted to its entry and exit points: only replay the drawing.
+		try {
+			drawFrameAndHeader(finder, finder::probe);
+		} catch (UnsupportedOperationException e) {
+			// A package style without a symbol draws no frame and no header either.
+		}
+		return result;
+	}
+
+	// Follows the UTranslate of a drawing to learn where the blocks it has
+	// been given paint something, without painting anything itself.
+	private static final class HeaderFinder extends UGraphicNo {
+		private final List<RectangleArea> areas;
+		// The painted bounds of the block being probed. Empty outside of one,
+		// so that the frame of the cluster is not recorded.
+		private final AtomicReference<LimitFinder> probing;
+
+		HeaderFinder(StringBounder stringBounder, UTranslate translate, List<RectangleArea> areas,
+				AtomicReference<LimitFinder> probing) {
+			super(stringBounder, translate);
+			this.areas = areas;
+			this.probing = probing;
+		}
+
+		@Override
+		public UGraphic apply(UChange change) {
+			if (change instanceof UTranslate)
+				return new HeaderFinder(getStringBounder(), getTranslate().compose((UTranslate) change), areas, probing);
+			return this;
+		}
+
+		// A raster sprite asks for it before it draws its image.
+		@Override
+		public ColorMapper getColorMapper() {
+			return ColorMapper.IDENTITY;
+		}
+
+		// An embedded diagram asks whether it is drawn as SVG.
+		@Override
+		public boolean matchesProperty(String propertyName) {
+			return getStringBounder().matchesProperty(propertyName);
+		}
+
+		// Blank lines and hidden blocks have a size, but they paint nothing.
+		@Override
+		public void draw(UShape shape) {
+			final LimitFinder limits = probing.get();
+			if (limits == null || shape instanceof UEmpty || shape instanceof UComment
+					|| (shape instanceof UText && ((UText) shape).getText().trim().isEmpty()))
+				return;
+
+			final UGraphic at = limits.apply(getTranslate());
+			if (shape instanceof UImage) {
+				// The dimensions of a UImage are its last pixel coordinates.
+				final UImage image = (UImage) shape;
+				at.draw(new UEmpty(image.getWidth() + 1, image.getHeight() + 1));
+			} else if (shape instanceof UImageSvg) {
+				final UImageSvg image = (UImageSvg) shape;
+				if (image.getWidth() > 0 && image.getHeight() > 0)
+					at.draw(new UEmpty(image.getWidth(), image.getHeight()));
+			} else {
+				try {
+					at.draw(shape);
+				} catch (UnsupportedOperationException e) {
+					// A shape without known bounds cannot be routed around.
+				}
+			}
+		}
+
+		TextBlock probe(final TextBlock block) {
+			return new TextBlock() {
+				@Override
+				public XDimension2D calculateDimension(StringBounder stringBounder) {
+					return block.calculateDimension(stringBounder);
+				}
+
+				@Override
+				public void drawU(UGraphic ug) {
+					final LimitFinder limits = LimitFinder.create(ug.getStringBounder(), false);
+					probing.set(limits);
+					try {
+						block.drawU(ug);
+					} finally {
+						probing.set(null);
+					}
+					// The raw limits tell a block that painted nothing from a point at the origin.
+					if (limits.getMinX() <= limits.getMaxX() && limits.getMinY() <= limits.getMaxY())
+						areas.add(new RectangleArea(limits.getMinX(), limits.getMinY(), limits.getMaxX(),
+								limits.getMaxY()));
+				}
+			};
+		}
 	}
 
 	public MagneticBorder getMagneticBorder() {

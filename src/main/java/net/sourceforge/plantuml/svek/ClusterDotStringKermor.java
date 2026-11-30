@@ -151,7 +151,9 @@ public class ClusterDotStringKermor {
 		cluster.printCluster3_forKermor(sb, lines, stringBounder, dotMode, graphvizVersion, type);
 
 		SvekUtils.println(sb);
-		printRanks(Cluster.RANK_SINK, cluster.getNodes(EntityPosition.getOutputs()), sb, stringBounder);
+		final List<SvekNode> outputs = cluster.getNodes(EntityPosition.getOutputs());
+		if (PortoutRanking.print(cluster, outputs, sb, stringBounder) == false)
+			printRanks(Cluster.RANK_SINK, outputs, sb, stringBounder);
 		SvekUtils.println(sb);
 
 		sb.append("}");

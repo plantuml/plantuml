@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="EBNF" height="488px" preserveAspectRatio="none" style="width:550px;height:488px;background:#FFFFFF;" version="1.1" viewBox="0 0 550 488" width="550px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="title" data-source-line="1">
+      <text fill="#000" font-size="14" font-weight="700" textLength="107.275" x="220.766" y="30.889">Test on comments</text>
+    </g>
+    <text fill="#000" font-size="14" font-weight="700" textLength="45.063" x="10" y="55.889">test_alt</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="40" x2="40" y1="137" y2="137"/>
+    <rect fill="#F1F1F1" height="24" rx="5" ry="5" style="stroke:#181818;stroke-width:1.5;" width="17" x="87.134" y="125"/>
+    <text fill="#000" font-size="14" x="92.134" y="140.889">z</text>
+    <path d="M40,169 L40,205 A0,0 0 0 0 40,205 L151.269,205 A0,0 0 0 0 151.269,205 L151.269,179 L141.269,169 L99.634,169 L95.634,149 L91.634,169 L40,169 A0,0 0 0 0 40,169" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+    <path d="M141.269,169 L141.269,179 L151.269,179 L141.269,169" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="13" textLength="90.269" x="46" y="184.111">this is a comment</text>
+    <text fill="#000" font-size="13" textLength="40.544" x="46" y="197.111">below z</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="40" x2="87.134" y1="137" y2="137"/>
+    <path d="M61.567,137 L61.567,134 L67.567,137 L61.567,140 L61.567,137" fill="#181818"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="104.134" x2="151.269" y1="137" y2="137"/>
+    <path d="M125.702,137 L125.702,134 L131.702,137 L125.702,140 L125.702,137" fill="#181818"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="151.269" x2="171.269" y1="137" y2="137"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="171.269" x2="378.538" y1="137" y2="137"/>
+    <path d="M252.176,137 L252.176,134 L258.176,137 L252.176,140 L252.176,137" fill="#181818"/>
+    <path d="M171.269,137 C180.269,137 183.269,167 183.269,176 C183.269,185 186.269,215 195.269,215" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <path d="M354.538,215 C363.538,215 366.538,185 366.538,176 C366.538,167 369.538,137 378.538,137" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <rect fill="#F1F1F1" height="24" rx="5" ry="5" style="stroke:#181818;stroke-width:1.5;" width="17.788" x="266.009" y="203"/>
+    <text fill="#000" font-size="14" x="271.009" y="218.889">a</text>
+    <path d="M219.269,147 L219.269,183 A0,0 0 0 0 219.269,183 L270.903,183 L274.903,203 L278.903,183 L330.538,183 A0,0 0 0 0 330.538,183 L330.538,157 L320.538,147 L219.269,147 A0,0 0 0 0 219.269,147" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+    <path d="M320.538,147 L320.538,157 L330.538,157 L320.538,147" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="13" textLength="90.269" x="225.269" y="162.111">this is a comment</text>
+    <text fill="#000" font-size="13" textLength="42.656" x="225.269" y="175.111">above a</text>
+    <path d="M219.269,247 L219.269,283 A0,0 0 0 0 219.269,283 L330.538,283 A0,0 0 0 0 330.538,283 L330.538,257 L320.538,247 L278.903,247 L274.903,227 L270.903,247 L219.269,247 A0,0 0 0 0 219.269,247" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+    <path d="M320.538,247 L320.538,257 L330.538,257 L320.538,247" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="13" textLength="90.269" x="225.269" y="262.111">this is a comment</text>
+    <text fill="#000" font-size="13" textLength="41.275" x="225.269" y="275.111">below a</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="219.269" x2="266.009" y1="215" y2="215"/>
+    <path d="M240.639,215 L240.639,212 L246.639,215 L240.639,218 L240.639,215" fill="#181818"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="283.797" x2="330.538" y1="215" y2="215"/>
+    <path d="M305.167,215 L305.167,212 L311.167,215 L305.167,218 L305.167,215" fill="#181818"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="195.269" x2="219.269" y1="215" y2="215"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="330.538" x2="354.538" y1="215" y2="215"/>
+    <rect fill="#F1F1F1" height="24" rx="5" ry="5" style="stroke:#181818;stroke-width:1.5;" width="17.788" x="266.009" y="349"/>
+    <text fill="#000" font-size="14" x="271.009" y="364.889">b</text>
+    <path d="M219.269,293 L219.269,329 A0,0 0 0 0 219.269,329 L270.903,329 L274.903,349 L278.903,329 L330.538,329 A0,0 0 0 0 330.538,329 L330.538,303 L320.538,293 L219.269,293 A0,0 0 0 0 219.269,293" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+    <path d="M320.538,293 L320.538,303 L330.538,303 L320.538,293" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="13" textLength="90.269" x="225.269" y="308.111">this is a comment</text>
+    <text fill="#000" font-size="13" textLength="42.656" x="225.269" y="321.111">above b</text>
+    <path d="M219.269,393 L219.269,429 A0,0 0 0 0 219.269,429 L330.538,429 A0,0 0 0 0 330.538,429 L330.538,403 L320.538,393 L278.903,393 L274.903,373 L270.903,393 L219.269,393 A0,0 0 0 0 219.269,393" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+    <path d="M320.538,393 L320.538,403 L330.538,403 L320.538,393" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="13" textLength="90.269" x="225.269" y="408.111">this is a comment</text>
+    <text fill="#000" font-size="13" textLength="41.275" x="225.269" y="421.111">below b</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="219.269" x2="266.009" y1="361" y2="361"/>
+    <path d="M240.639,361 L240.639,358 L246.639,361 L240.639,364 L240.639,361" fill="#181818"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="283.797" x2="330.538" y1="361" y2="361"/>
+    <path d="M305.167,361 L305.167,358 L311.167,361 L305.167,364 L305.167,361" fill="#181818"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="330.538" x2="330.538" y1="361" y2="361"/>
+    <path d="M207.269,349 C207.269,358 210.269,361 219.269,361" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="207.269" x2="207.269" y1="227" y2="349"/>
+    <path d="M195.269,215 C204.269,215 207.269,218 207.269,227" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <path d="M342.538,349 C342.538,358 339.538,361 330.538,361" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="342.538" x2="342.538" y1="227" y2="349"/>
+    <path d="M342.538,227 C342.538,218 345.538,215 354.538,215" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <path d="M203.384,81 L203.384,117 L346.422,117 L346.422,91 L336.422,81 L203.384,81" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+    <path d="M336.422,81 L336.422,91 L346.422,91 L336.422,81" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="13" textLength="122.038" x="209.384" y="96.111">this is a prefix comment</text>
+    <text fill="#000" font-size="13" textLength="49.156" x="209.384" y="109.111">above alt</text>
+    <path d="M169.422,439 L169.422,462 L380.384,462 L380.384,449 L370.384,439 L169.422,439" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+    <path d="M370.384,439 L370.384,449 L380.384,449 L370.384,439" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="13" textLength="189.963" x="175.422" y="454.111">this is a suffix comment below the alt.</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="378.538" x2="398.538" y1="137" y2="137"/>
+    <rect fill="#F1F1F1" height="24" rx="5" ry="5" style="stroke:#181818;stroke-width:1.5;" width="17" x="445.672" y="125"/>
+    <text fill="#000" font-size="14" x="450.672" y="140.889">z</text>
+    <path d="M398.538,69 L398.538,105 A0,0 0 0 0 398.538,105 L450.172,105 L454.172,125 L458.172,105 L509.806,105 A0,0 0 0 0 509.806,105 L509.806,79 L499.806,69 L398.538,69 A0,0 0 0 0 398.538,69" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+    <path d="M499.806,69 L499.806,79 L509.806,79 L499.806,69" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="13" textLength="90.269" x="404.538" y="84.111">this is a comment</text>
+    <text fill="#000" font-size="13" textLength="41.925" x="404.538" y="97.111">above z</text>
+    <path d="M398.538,169 L398.538,205 A0,0 0 0 0 398.538,205 L509.806,205 A0,0 0 0 0 509.806,205 L509.806,179 L499.806,169 L458.172,169 L454.172,149 L450.172,169 L398.538,169 A0,0 0 0 0 398.538,169" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+    <path d="M499.806,169 L499.806,179 L509.806,179 L499.806,169" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="13" textLength="90.269" x="404.538" y="184.111">this is a comment</text>
+    <text fill="#000" font-size="13" textLength="40.544" x="404.538" y="197.111">below z</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="398.538" x2="445.672" y1="137" y2="137"/>
+    <path d="M420.105,137 L420.105,134 L426.105,137 L420.105,140 L420.105,137" fill="#181818"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="462.672" x2="509.806" y1="137" y2="137"/>
+    <path d="M484.239,137 L484.239,134 L490.239,137 L484.239,140 L484.239,137" fill="#181818"/>
+    <ellipse cx="14" cy="137" fill="none" rx="4" ry="4" style="stroke:#181818;stroke-width:2;"/>
+    <ellipse cx="539.806" cy="137" fill="#181818" rx="4" ry="4" style="stroke:#181818;stroke-width:1;"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="18" x2="40" y1="137" y2="137"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="509.806" x2="535.806" y1="137" y2="137"/>
+    <path d="M520.806,137 L520.806,134 L526.806,137 L520.806,140 L520.806,137" fill="#181818"/>
+  </g>
+</svg>

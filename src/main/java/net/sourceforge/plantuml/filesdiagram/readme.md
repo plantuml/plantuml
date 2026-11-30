@@ -1,10 +1,10 @@
 # Directory Documentation for `filesdiagram`
 
 ## Description
-This package provides classes used to manage [[Tree] Files diagram](http://alphadoc.plantuml.com/doc/markdown/en/files-diagram).
+This package provides classes used to manage [[Tree] Files diagram](https://plantuml.com/files-diagram).
 
 ## Link
-- [[Tree] Files diagram _(on alpha-doc)_](http://alphadoc.plantuml.com/doc/markdown/en/files-diagram)
+- [[Tree] Files diagram](https://plantuml.com/files-diagram)
 
 ## Reference
 - [GH-1448](https://github.com/plantuml/plantuml/issues/1448)
@@ -15,20 +15,24 @@ This package provides classes used to manage [[Tree] Files diagram](http://alpha
 
 Several syntaxes are accepted, and can be mixed (`FilesParser`):
 
-```
+```plantuml
 @startfiles
-/src/main/App.java              ' absolute path (historical syntax)
+'               Absolute path (historical syntax)
+/src/main/App.java
 
-project/                        ' indentation (spaces or tabs)
+'               Indentation (spaces or tabs)
+project/
     src/
         App.java
 
-├── src/                        ' GNU "tree" output, light or heavy box drawing
+'               GNU "tree" output, light or heavy box drawing
+├── src/
 │   └── App.java
 ┣━━ src/
 ┃   ┗━━ App.java
 
-|   readme.md                   ' Windows "tree /f" output (/a or not, | or ¦)
+'               Windows "tree /f" output (/a or not, | or ¦)
+|   readme.md
 +---bin
 |       a.exe
 \---etc
@@ -57,23 +61,28 @@ A name containing `/` creates the intermediate folders.
 
 ### Icons (`FilesIcons`)
 
-Files get an icon from their name or extension (`.java`, `.py`, `.md`, `Dockerfile`...).
+Files get an icon from their name or extension (`.java`, `.py`, `.md`, `Dockerfile`, ...).
 Rules can be declared, and take precedence over the built-in ones:
 
-```
+```plantuml
 [icon *.java <:coffee:>]
 [icon Makefile <:hammer:>]
 [icon build/ <&wrench>]
-[icon * <:1f4c4:>]    ' any other file (restores the historical look)
-[icon */ none]        ' any other folder
+
+' any other file (restores the historical look)
+[icon * <:1f4c4:>]
+
+' any other folder
+[icon */ none]
 ```
 
 ### Style
 
-```
+```plantuml
 <style>
 filesDiagram {
-  LineColor #A0A0A0      ' connector lines (LineThickness 0 removes them)
+  ' connector lines (LineThickness 0 removes them)
+  LineColor #A0A0A0
   folder { FontStyle bold }
   file { }
   description { FontColor #6A9955 }
