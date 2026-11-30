@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HtmlCell.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.ngdot.html</a> &gt; <span class="el_source">HtmlCell.java</span></div><h1>HtmlCell.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ * 
+ * If you like this project or if you find it useful, you can support us at:
+ * 
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ * 
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ * 
+ *
+ */
+package net.sourceforge.plantuml.ngdot.html;
+
+/**
+ * A {@code &lt;TD&gt;}: a text, a nested table, or nothing.
+ */
+public final class HtmlCell {
+
+	private final HtmlAttributes attributes;
+	private HtmlText text;
+	private HtmlTable table;
+	private boolean ruledBefore;
+
+<span class="fc" id="L48">	HtmlCell(HtmlAttributes attributes) {</span>
+<span class="fc" id="L49">		this.attributes = attributes;</span>
+<span class="fc" id="L50">	}</span>
+
+	void setText(HtmlText text) {
+<span class="fc" id="L53">		this.text = text;</span>
+<span class="fc" id="L54">	}</span>
+
+	void setTable(HtmlTable table) {
+<span class="fc" id="L57">		this.table = table;</span>
+<span class="fc" id="L58">	}</span>
+
+	void setRuledBefore() {
+<span class="fc" id="L61">		this.ruledBefore = true;</span>
+<span class="fc" id="L62">	}</span>
+
+	public HtmlAttributes getAttributes() {
+<span class="fc" id="L65">		return attributes;</span>
+	}
+
+	/** The text of the cell, or {@code null}. */
+	public HtmlText getText() {
+<span class="fc" id="L70">		return text;</span>
+	}
+
+	/** The nested table of the cell, or {@code null}. */
+	public HtmlTable getTable() {
+<span class="fc" id="L75">		return table;</span>
+	}
+
+	/** {@code true} when the cell follows a {@code &lt;VR/&gt;}. */
+	public boolean isRuledBefore() {
+<span class="fc" id="L80">		return ruledBefore;</span>
+	}
+
+	public int getColspan() {
+<span class="fc" id="L84">		return span(&quot;COLSPAN&quot;);</span>
+	}
+
+	public int getRowspan() {
+<span class="fc" id="L88">		return span(&quot;ROWSPAN&quot;);</span>
+	}
+
+	private int span(String name) {
+<span class="fc" id="L92">		final Double value = attributes.getNumber(name);</span>
+<span class="pc bpc" id="L93" title="1 of 4 branches missed.">		if (value == null || value &lt; 1)</span>
+<span class="fc" id="L94">			return 1;</span>
+<span class="fc" id="L95">		return (int) Math.min(65535, Math.round(value));</span>
+	}
+
+	@Override
+	public String toString() {
+<span class="fc bfc" id="L100" title="All 4 branches covered.">		final String content = table != null ? table.toString() : text != null ? &quot;'&quot; + text + &quot;'&quot; : &quot;&quot;;</span>
+<span class="fc bfc" id="L101" title="All 2 branches covered.">		return (ruledBefore ? &quot;| &quot; : &quot;&quot;) + &quot;TD(&quot; + content + &quot;)&quot;;</span>
+	}
+
+	// ------------------------------------------------------------------
+	// Layout, set by HtmlBlock
+
+	int row;
+	int column;
+	double border;
+	double padding;
+	double width;
+	double height;
+	/** Position, relative to the top left corner of the label. */
+	double x;
+	double y;
+	double boxWidth;
+	double boxHeight;
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

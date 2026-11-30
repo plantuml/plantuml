@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HtmlAttributes.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.ngdot.html</a> &gt; <span class="el_source">HtmlAttributes.java</span></div><h1>HtmlAttributes.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ * 
+ * If you like this project or if you find it useful, you can support us at:
+ * 
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ * 
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ * 
+ *
+ */
+package net.sourceforge.plantuml.ngdot.html;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+import net.sourceforge.plantuml.ngdot.attr.DotNumbers;
+
+/**
+ * The attributes of an element, by upper-case name.
+ */
+<span class="fc" id="L46">public final class HtmlAttributes {</span>
+
+<span class="fc" id="L48">	private final Map&lt;String, String&gt; map = new LinkedHashMap&lt;String, String&gt;();</span>
+
+	void put(String name, String value) {
+<span class="fc" id="L51">		map.put(name.toUpperCase(), value);</span>
+<span class="fc" id="L52">	}</span>
+
+	public String get(String name) {
+<span class="fc" id="L55">		return map.get(name);</span>
+	}
+
+	public boolean contains(String name) {
+<span class="nc" id="L59">		return map.containsKey(name);</span>
+	}
+
+	/** A number, or {@code null} if the attribute is missing or not a number. */
+	public Double getNumber(String name) {
+<span class="fc" id="L64">		return DotNumbers.parseFirst(map.get(name));</span>
+	}
+
+	/** An upper-case keyword, or {@code null}. */
+	public String getKeyword(String name) {
+<span class="fc" id="L69">		final String value = map.get(name);</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">		return value == null ? null : value.trim().toUpperCase();</span>
+	}
+
+	public boolean isTrue(String name) {
+<span class="nc" id="L74">		return DotNumbers.parseBoolean(map.get(name), false);</span>
+	}
+
+	@Override
+	public String toString() {
+<span class="nc" id="L79">		return map.toString();</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

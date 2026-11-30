@@ -9674,7 +9674,7 @@
                 <TotalClasses>21</TotalClasses>
                 <ConcreteClasses>11</ConcreteClasses>
                 <AbstractClasses>10</AbstractClasses>
-                <Ca>85</Ca>
+                <Ca>86</Ca>
                 <Ce>19</Ce>
                 <A>0.48</A>
                 <I>0.18</I>
@@ -9833,6 +9833,7 @@
                 <Package>net.sourceforge.plantuml.mindmap</Package>
                 <Package>net.sourceforge.plantuml.ngdot.attr</Package>
                 <Package>net.sourceforge.plantuml.ngdot.draw</Package>
+                <Package>net.sourceforge.plantuml.ngdot.html</Package>
                 <Package>net.sourceforge.plantuml.nwdiag</Package>
                 <Package>net.sourceforge.plantuml.nwdiag.core</Package>
                 <Package>net.sourceforge.plantuml.nwdiag.next</Package>
@@ -9938,7 +9939,7 @@
                 <TotalClasses>30</TotalClasses>
                 <ConcreteClasses>29</ConcreteClasses>
                 <AbstractClasses>1</AbstractClasses>
-                <Ca>96</Ca>
+                <Ca>97</Ca>
                 <Ce>11</Ce>
                 <A>0.03</A>
                 <I>0.1</I>
@@ -10121,6 +10122,7 @@
                 <Package>net.sourceforge.plantuml.mindmap</Package>
                 <Package>net.sourceforge.plantuml.ngdot.attr</Package>
                 <Package>net.sourceforge.plantuml.ngdot.draw</Package>
+                <Package>net.sourceforge.plantuml.ngdot.html</Package>
                 <Package>net.sourceforge.plantuml.nwdiag</Package>
                 <Package>net.sourceforge.plantuml.nwdiag.core</Package>
                 <Package>net.sourceforge.plantuml.nwdiag.next</Package>
@@ -10232,7 +10234,7 @@
                 <TotalClasses>19</TotalClasses>
                 <ConcreteClasses>15</ConcreteClasses>
                 <AbstractClasses>4</AbstractClasses>
-                <Ca>68</Ca>
+                <Ca>67</Ca>
                 <Ce>14</Ce>
                 <A>0.21</A>
                 <I>0.17</I>
@@ -10365,7 +10367,6 @@
                 <Package>net.sourceforge.plantuml.klimt.shape</Package>
                 <Package>net.sourceforge.plantuml.klimt.sprite</Package>
                 <Package>net.sourceforge.plantuml.mindmap</Package>
-                <Package>net.sourceforge.plantuml.ngdot.draw</Package>
                 <Package>net.sourceforge.plantuml.nwdiag.core</Package>
                 <Package>net.sourceforge.plantuml.objectdiagram</Package>
                 <Package>net.sourceforge.plantuml.salt</Package>
@@ -10686,7 +10687,7 @@
                 <TotalClasses>14</TotalClasses>
                 <ConcreteClasses>9</ConcreteClasses>
                 <AbstractClasses>5</AbstractClasses>
-                <Ca>81</Ca>
+                <Ca>82</Ca>
                 <Ce>14</Ce>
                 <A>0.36</A>
                 <I>0.15</I>
@@ -10817,6 +10818,7 @@
                 <Package>net.sourceforge.plantuml.math</Package>
                 <Package>net.sourceforge.plantuml.mindmap</Package>
                 <Package>net.sourceforge.plantuml.ngdot.draw</Package>
+                <Package>net.sourceforge.plantuml.ngdot.html</Package>
                 <Package>net.sourceforge.plantuml.nwdiag</Package>
                 <Package>net.sourceforge.plantuml.nwdiag.next</Package>
                 <Package>net.sourceforge.plantuml.openiconic</Package>
@@ -11593,7 +11595,7 @@
                 <TotalClasses>11</TotalClasses>
                 <ConcreteClasses>9</ConcreteClasses>
                 <AbstractClasses>2</AbstractClasses>
-                <Ca>91</Ca>
+                <Ca>92</Ca>
                 <Ce>6</Ce>
                 <A>0.18</A>
                 <I>0.06</I>
@@ -11712,6 +11714,7 @@
                 <Package>net.sourceforge.plantuml.math</Package>
                 <Package>net.sourceforge.plantuml.mindmap</Package>
                 <Package>net.sourceforge.plantuml.ngdot.draw</Package>
+                <Package>net.sourceforge.plantuml.ngdot.html</Package>
                 <Package>net.sourceforge.plantuml.nwdiag</Package>
                 <Package>net.sourceforge.plantuml.nwdiag.core</Package>
                 <Package>net.sourceforge.plantuml.nwdiag.next</Package>
@@ -11749,7 +11752,7 @@
                 <TotalClasses>35</TotalClasses>
                 <ConcreteClasses>29</ConcreteClasses>
                 <AbstractClasses>6</AbstractClasses>
-                <Ca>95</Ca>
+                <Ca>96</Ca>
                 <Ce>9</Ce>
                 <A>0.17</A>
                 <I>0.09</I>
@@ -11943,6 +11946,7 @@
                 <Package>net.sourceforge.plantuml.math</Package>
                 <Package>net.sourceforge.plantuml.mindmap</Package>
                 <Package>net.sourceforge.plantuml.ngdot.draw</Package>
+                <Package>net.sourceforge.plantuml.ngdot.html</Package>
                 <Package>net.sourceforge.plantuml.ngdot.layout</Package>
                 <Package>net.sourceforge.plantuml.nwdiag</Package>
                 <Package>net.sourceforge.plantuml.nwdiag.core</Package>
@@ -11984,7 +11988,7 @@
                 <TotalClasses>41</TotalClasses>
                 <ConcreteClasses>38</ConcreteClasses>
                 <AbstractClasses>3</AbstractClasses>
-                <Ca>88</Ca>
+                <Ca>89</Ca>
                 <Ce>16</Ce>
                 <A>0.07</A>
                 <I>0.15</I>
@@ -12201,6 +12205,7 @@
                 <Package>net.sourceforge.plantuml.mindmap</Package>
                 <Package>net.sourceforge.plantuml.ngdot</Package>
                 <Package>net.sourceforge.plantuml.ngdot.draw</Package>
+                <Package>net.sourceforge.plantuml.ngdot.html</Package>
                 <Package>net.sourceforge.plantuml.nwdiag</Package>
                 <Package>net.sourceforge.plantuml.nwdiag.core</Package>
                 <Package>net.sourceforge.plantuml.nwdiag.next</Package>
@@ -12777,14 +12782,14 @@
 
         <Package name="net.sourceforge.plantuml.ngdot.attr">
             <Stats>
-                <TotalClasses>3</TotalClasses>
-                <ConcreteClasses>3</ConcreteClasses>
+                <TotalClasses>4</TotalClasses>
+                <ConcreteClasses>4</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
-                <Ca>1</Ca>
+                <Ca>3</Ca>
                 <Ce>6</Ce>
                 <A>0</A>
-                <I>0.86</I>
-                <D>0.14</D>
+                <I>0.67</I>
+                <D>0.33</D>
                 <V>1</V>
             </Stats>
 
@@ -12801,6 +12806,9 @@
                 <Class sourceFile="DotStyle.java">
                     net.sourceforge.plantuml.ngdot.attr.DotStyle
                 </Class>
+                <Class sourceFile="RecordLabel.java">
+                    net.sourceforge.plantuml.ngdot.attr.RecordLabel$Parser
+                </Class>
             </ConcreteClasses>
 
             <DependsUpon>
@@ -12814,19 +12822,21 @@
 
             <UsedBy>
                 <Package>net.sourceforge.plantuml.ngdot.draw</Package>
+                <Package>net.sourceforge.plantuml.ngdot.html</Package>
+                <Package>net.sourceforge.plantuml.ngdot.layout</Package>
             </UsedBy>
         </Package>
 
         <Package name="net.sourceforge.plantuml.ngdot.draw">
             <Stats>
-                <TotalClasses>9</TotalClasses>
-                <ConcreteClasses>9</ConcreteClasses>
+                <TotalClasses>10</TotalClasses>
+                <ConcreteClasses>10</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
                 <Ca>1</Ca>
-                <Ce>13</Ce>
+                <Ce>12</Ce>
                 <A>0</A>
-                <I>0.93</I>
-                <D>0.07</D>
+                <I>0.92</I>
+                <D>0.08</D>
                 <V>1</V>
             </Stats>
 
@@ -12842,6 +12852,9 @@
                 </Class>
                 <Class sourceFile="DotLabel.java">
                     net.sourceforge.plantuml.ngdot.draw.DotLabel$Justification
+                </Class>
+                <Class sourceFile="DotLabel.java">
+                    net.sourceforge.plantuml.ngdot.draw.DotLabel$Line
                 </Class>
                 <Class sourceFile="DotRenderer.java">
                     net.sourceforge.plantuml.ngdot.draw.DotRenderer$1
@@ -12868,7 +12881,6 @@
                 <Package>java.util</Package>
                 <Package>net.sourceforge.plantuml.klimt</Package>
                 <Package>net.sourceforge.plantuml.klimt.color</Package>
-                <Package>net.sourceforge.plantuml.klimt.creole</Package>
                 <Package>net.sourceforge.plantuml.klimt.drawing</Package>
                 <Package>net.sourceforge.plantuml.klimt.font</Package>
                 <Package>net.sourceforge.plantuml.klimt.geom</Package>
@@ -12884,16 +12896,84 @@
             </UsedBy>
         </Package>
 
+        <Package name="net.sourceforge.plantuml.ngdot.html">
+            <Stats>
+                <TotalClasses>11</TotalClasses>
+                <ConcreteClasses>11</ConcreteClasses>
+                <AbstractClasses>0</AbstractClasses>
+                <Ca>0</Ca>
+                <Ce>9</Ce>
+                <A>0</A>
+                <I>1</I>
+                <D>0</D>
+                <V>1</V>
+            </Stats>
+
+            <AbstractClasses>
+            </AbstractClasses>
+
+            <ConcreteClasses>
+                <Class sourceFile="HtmlAttributes.java">
+                    net.sourceforge.plantuml.ngdot.html.HtmlAttributes
+                </Class>
+                <Class sourceFile="HtmlBlock.java">
+                    net.sourceforge.plantuml.ngdot.html.HtmlBlock
+                </Class>
+                <Class sourceFile="HtmlFont.java">
+                    net.sourceforge.plantuml.ngdot.html.HtmlFont
+                </Class>
+                <Class sourceFile="HtmlParser.java">
+                    net.sourceforge.plantuml.ngdot.html.HtmlParser$Kind
+                </Class>
+                <Class sourceFile="HtmlPorts.java">
+                    net.sourceforge.plantuml.ngdot.html.HtmlPorts
+                </Class>
+                <Class sourceFile="HtmlPorts.java">
+                    net.sourceforge.plantuml.ngdot.html.HtmlPorts$1
+                </Class>
+                <Class sourceFile="HtmlPorts.java">
+                    net.sourceforge.plantuml.ngdot.html.HtmlPorts$Box
+                </Class>
+                <Class sourceFile="HtmlSyntaxException.java">
+                    net.sourceforge.plantuml.ngdot.html.HtmlSyntaxException
+                </Class>
+                <Class sourceFile="HtmlTable.java">
+                    net.sourceforge.plantuml.ngdot.html.HtmlTable
+                </Class>
+                <Class sourceFile="HtmlText.java">
+                    net.sourceforge.plantuml.ngdot.html.HtmlText$Line
+                </Class>
+                <Class sourceFile="HtmlText.java">
+                    net.sourceforge.plantuml.ngdot.html.HtmlText$Span
+                </Class>
+            </ConcreteClasses>
+
+            <DependsUpon>
+                <Package>java.lang</Package>
+                <Package>java.util</Package>
+                <Package>net.sourceforge.plantuml.klimt</Package>
+                <Package>net.sourceforge.plantuml.klimt.color</Package>
+                <Package>net.sourceforge.plantuml.klimt.drawing</Package>
+                <Package>net.sourceforge.plantuml.klimt.font</Package>
+                <Package>net.sourceforge.plantuml.klimt.geom</Package>
+                <Package>net.sourceforge.plantuml.klimt.shape</Package>
+                <Package>net.sourceforge.plantuml.ngdot.attr</Package>
+            </DependsUpon>
+
+            <UsedBy>
+            </UsedBy>
+        </Package>
+
         <Package name="net.sourceforge.plantuml.ngdot.layout">
             <Stats>
-                <TotalClasses>9</TotalClasses>
-                <ConcreteClasses>8</ConcreteClasses>
+                <TotalClasses>10</TotalClasses>
+                <ConcreteClasses>9</ConcreteClasses>
                 <AbstractClasses>1</AbstractClasses>
                 <Ca>1</Ca>
-                <Ce>4</Ce>
-                <A>0.11</A>
-                <I>0.8</I>
-                <D>0.09</D>
+                <Ce>5</Ce>
+                <A>0.1</A>
+                <I>0.83</I>
+                <D>0.07</D>
                 <V>1</V>
             </Stats>
 
@@ -12925,6 +13005,9 @@
                 <Class sourceFile="LayoutResult.java">
                     net.sourceforge.plantuml.ngdot.layout.LayoutResult$NodeBox
                 </Class>
+                <Class sourceFile="LayoutResult.java">
+                    net.sourceforge.plantuml.ngdot.layout.LayoutResult$RecordBox
+                </Class>
                 <Class sourceFile="Rankdir.java">
                     net.sourceforge.plantuml.ngdot.layout.Rankdir
                 </Class>
@@ -12934,6 +13017,7 @@
                 <Package>java.lang</Package>
                 <Package>java.util</Package>
                 <Package>net.sourceforge.plantuml.klimt.geom</Package>
+                <Package>net.sourceforge.plantuml.ngdot.attr</Package>
                 <Package>net.sourceforge.plantuml.ngdot.model</Package>
             </DependsUpon>
 
@@ -23258,6 +23342,14 @@
             <Package>net.sourceforge.plantuml.core</Package>
             <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt</Package>
+            <Package>net.sourceforge.plantuml.klimt.color</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.preproc</Package>
+            <Package>net.sourceforge.plantuml.klimt.color</Package>
+        </Package>
+
+        <Package Name="net.sourceforge.plantuml.ngdot.html">
+            <Package>net.sourceforge.plantuml.ngdot.attr</Package>
             <Package>net.sourceforge.plantuml.klimt.color</Package>
             <Package>net.sourceforge.plantuml</Package>
             <Package>net.sourceforge.plantuml.preproc</Package>

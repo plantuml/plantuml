@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RecordLabel.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.ngdot.attr</a> &gt; <span class="el_source">RecordLabel.java</span></div><h1>RecordLabel.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ * 
+ * If you like this project or if you find it useful, you can support us at:
+ * 
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ * 
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ * 
+ *
+ */
+package net.sourceforge.plantuml.ngdot.attr;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * The label of a {@code record} node: a list of fields, each one being a text
+ * (with an optional port name) or a nested list turned the other way.
+ * &lt;p&gt;
+ * The parsing follows {@code parse_reclbl} of Graphviz 2.38
+ * ({@code lib/common/shapes.c}): {@code |} separates the fields, braces open a
+ * nested list, {@code &lt;name&gt;} gives a port to a text field, {@code \{ \} \| \&lt; \&gt;}
+ * are literal characters and {@code \ } is a space that is never collapsed.
+ * The other escapes ({@code \n}, {@code \l}, {@code \r}...) are kept for the
+ * drawing of the text. The spaces are collapsed and trimmed as in Graphviz.
+ */
+public final class RecordLabel {
+
+	// The mode bits of parse_reclbl
+	private static final int HASTEXT = 1;
+	private static final int HASPORT = 2;
+	private static final int HASTABLE = 4;
+	private static final int INTEXT = 8;
+	private static final int INPORT = 16;
+
+	private final boolean leftToRight;
+	private final List&lt;RecordLabel&gt; fields;
+	private final String text;
+	private final String port;
+
+<span class="fc" id="L67">	private RecordLabel(boolean leftToRight, List&lt;RecordLabel&gt; fields) {</span>
+<span class="fc" id="L68">		this.leftToRight = leftToRight;</span>
+<span class="fc" id="L69">		this.fields = Collections.unmodifiableList(fields);</span>
+<span class="fc" id="L70">		this.text = null;</span>
+<span class="fc" id="L71">		this.port = null;</span>
+<span class="fc" id="L72">	}</span>
+
+<span class="fc" id="L74">	private RecordLabel(String text, String port) {</span>
+<span class="fc" id="L75">		this.leftToRight = true;</span>
+<span class="fc" id="L76">		this.fields = Collections.emptyList();</span>
+<span class="fc" id="L77">		this.text = text;</span>
+<span class="fc" id="L78">		this.port = port;</span>
+<span class="fc" id="L79">	}</span>
+
+	/**
+	 * Parses a record label, or returns {@code null} when Graphviz would report
+	 * a bad label format.
+	 *
+	 * @param leftToRight how the top-level fields are laid out: left to right
+	 *                    with {@code rankdir=TB} or {@code BT}, top to bottom
+	 *                    with {@code LR} or {@code RL}
+	 */
+	public static RecordLabel parse(String label, boolean leftToRight) {
+<span class="pc bpc" id="L90" title="1 of 2 branches missed.">		final Parser parser = new Parser(label == null ? &quot;&quot; : label);</span>
+<span class="fc" id="L91">		return parser.parse(leftToRight, true);</span>
+	}
+
+	/** A text field, for a record built by program. */
+	public static RecordLabel field(String text, String port) {
+<span class="fc" id="L96">		return new RecordLabel(text, port);</span>
+	}
+
+	/** A list of fields, for a record built by program. */
+	public static RecordLabel list(boolean leftToRight, List&lt;RecordLabel&gt; fields) {
+<span class="fc" id="L101">		return new RecordLabel(leftToRight, new ArrayList&lt;RecordLabel&gt;(fields));</span>
+	}
+
+	/**
+	 * A record made of one text field, what Graphviz uses for a bad label.
+	 */
+	public static RecordLabel single(String text, boolean leftToRight) {
+<span class="fc" id="L108">		final List&lt;RecordLabel&gt; fields = new ArrayList&lt;RecordLabel&gt;();</span>
+<span class="fc" id="L109">		fields.add(new RecordLabel(text, null));</span>
+<span class="fc" id="L110">		return new RecordLabel(leftToRight, fields);</span>
+	}
+
+	public boolean isLeaf() {
+<span class="fc bfc" id="L114" title="All 2 branches covered.">		return text != null;</span>
+	}
+
+	/** For a list: {@code true} when its fields are side by side. */
+	public boolean isLeftToRight() {
+<span class="fc" id="L119">		return leftToRight;</span>
+	}
+
+	public List&lt;RecordLabel&gt; getFields() {
+<span class="fc" id="L123">		return fields;</span>
+	}
+
+	/** For a text field: its text, with the escapes of a label. */
+	public String getText() {
+<span class="fc" id="L128">		return text;</span>
+	}
+
+	/** For a text field: its port name, or {@code null}. */
+	public String getPort() {
+<span class="fc" id="L133">		return port;</span>
+	}
+
+	/** The text fields, depth first. */
+	public List&lt;RecordLabel&gt; getLeaves() {
+<span class="fc" id="L138">		final List&lt;RecordLabel&gt; result = new ArrayList&lt;RecordLabel&gt;();</span>
+<span class="fc" id="L139">		addLeaves(result);</span>
+<span class="fc" id="L140">		return result;</span>
+	}
+
+	private void addLeaves(List&lt;RecordLabel&gt; result) {
+<span class="fc bfc" id="L144" title="All 2 branches covered.">		if (isLeaf())</span>
+<span class="fc" id="L145">			result.add(this);</span>
+		else
+<span class="fc bfc" id="L147" title="All 2 branches covered.">			for (RecordLabel field : fields)</span>
+<span class="fc" id="L148">				field.addLeaves(result);</span>
+<span class="fc" id="L149">	}</span>
+
+	@Override
+	public String toString() {
+<span class="fc bfc" id="L153" title="All 2 branches covered.">		if (isLeaf())</span>
+<span class="fc bfc" id="L154" title="All 2 branches covered.">			return (port == null ? &quot;&quot; : &quot;&lt;&quot; + port + &quot;&gt;&quot;) + &quot;'&quot; + text + &quot;'&quot;;</span>
+<span class="fc bfc" id="L155" title="All 2 branches covered.">		final StringBuilder sb = new StringBuilder(leftToRight ? &quot;LR[&quot; : &quot;TB[&quot;);</span>
+<span class="fc bfc" id="L156" title="All 2 branches covered.">		for (int i = 0; i &lt; fields.size(); i++) {</span>
+<span class="fc bfc" id="L157" title="All 2 branches covered.">			if (i &gt; 0)</span>
+<span class="fc" id="L158">				sb.append(&quot;, &quot;);</span>
+<span class="fc" id="L159">			sb.append(fields.get(i));</span>
+		}
+<span class="fc" id="L161">		return sb.append(&quot;]&quot;).toString();</span>
+	}
+
+	private static final class Parser {
+
+		private final String s;
+		private int pos;
+
+<span class="fc" id="L169">		Parser(String s) {</span>
+<span class="fc" id="L170">			this.s = s;</span>
+<span class="fc" id="L171">		}</span>
+
+		private char current() {
+<span class="fc bfc" id="L174" title="All 2 branches covered.">			return pos &lt; s.length() ? s.charAt(pos) : '\0';</span>
+		}
+
+		private static boolean endsWithSpace(StringBuilder sb) {
+<span class="pc bpc" id="L178" title="1 of 4 branches missed.">			return sb.length() &gt; 0 &amp;&amp; sb.charAt(sb.length() - 1) == ' ';</span>
+		}
+
+		/**
+		 * Removes one trailing space, unless it is a hard space or the only
+		 * character, as parse_reclbl does when a field or a port ends.
+		 */
+		private static String trim(StringBuilder sb, int hardSpace) {
+<span class="fc bfc" id="L186" title="All 6 branches covered.">			if (sb.length() &gt; 1 &amp;&amp; sb.length() - 1 != hardSpace &amp;&amp; endsWithSpace(sb))</span>
+<span class="fc" id="L187">				sb.setLength(sb.length() - 1);</span>
+<span class="fc" id="L188">			return sb.toString();</span>
+		}
+
+		RecordLabel parse(boolean leftToRight, boolean top) {
+<span class="fc" id="L192">			final List&lt;RecordLabel&gt; fields = new ArrayList&lt;RecordLabel&gt;();</span>
+<span class="fc" id="L193">			final StringBuilder text = new StringBuilder();</span>
+<span class="fc" id="L194">			final StringBuilder port = new StringBuilder();</span>
+<span class="fc" id="L195">			int hardText = -1;</span>
+<span class="fc" id="L196">			int hardPort = -1;</span>
+<span class="fc" id="L197">			String pendingPort = null;</span>
+<span class="fc" id="L198">			int mode = 0;</span>
+			while (true) {
+<span class="fc" id="L200">				char c = current();</span>
+<span class="pc bpc" id="L201" title="1 of 4 branches missed.">				if (c != '\0' &amp;&amp; c &lt; ' ') {</span>
+					// Ignore non-0 control characters
+<span class="nc" id="L203">					pos++;</span>
+<span class="nc" id="L204">					continue;</span>
+				}
+<span class="fc" id="L206">				boolean hardSpace = false;</span>
+<span class="fc bfc" id="L207" title="All 6 branches covered.">				switch (c) {</span>
+				case '&lt;':
+<span class="pc bpc" id="L209" title="1 of 2 branches missed.">					if ((mode &amp; (HASTABLE | HASPORT)) != 0)</span>
+<span class="nc" id="L210">						return null;</span>
+<span class="fc" id="L211">					mode |= HASPORT | INPORT;</span>
+<span class="fc" id="L212">					pos++;</span>
+<span class="fc" id="L213">					port.setLength(0);</span>
+<span class="fc" id="L214">					hardPort = -1;</span>
+<span class="fc" id="L215">					continue;</span>
+				case '&gt;':
+<span class="fc bfc" id="L217" title="All 2 branches covered.">					if ((mode &amp; INPORT) == 0)</span>
+<span class="fc" id="L218">						return null;</span>
+<span class="fc" id="L219">					pendingPort = trim(port, hardPort);</span>
+<span class="fc" id="L220">					mode &amp;= ~INPORT;</span>
+<span class="fc" id="L221">					pos++;</span>
+<span class="fc" id="L222">					continue;</span>
+				case '{':
+<span class="fc" id="L224">					pos++;</span>
+<span class="pc bpc" id="L225" title="1 of 4 branches missed.">					if (mode != 0 || current() == '\0')</span>
+<span class="fc" id="L226">						return null;</span>
+<span class="fc" id="L227">					mode = HASTABLE;</span>
+<span class="fc bfc" id="L228" title="All 2 branches covered.">					final RecordLabel sub = parse(leftToRight == false, false);</span>
+<span class="fc bfc" id="L229" title="All 2 branches covered.">					if (sub == null)</span>
+<span class="fc" id="L230">						return null;</span>
+<span class="fc" id="L231">					fields.add(sub);</span>
+<span class="fc" id="L232">					continue;</span>
+				case '}':
+				case '|':
+				case '\0':
+<span class="fc bfc" id="L236" title="All 6 branches covered.">					if ((c == '\0' &amp;&amp; top == false) || (mode &amp; INPORT) != 0)</span>
+<span class="fc" id="L237">						return null;</span>
+<span class="fc bfc" id="L238" title="All 2 branches covered.">					if ((mode &amp; HASTABLE) == 0) {</span>
+<span class="fc bfc" id="L239" title="All 2 branches covered.">						if ((mode &amp; (HASTEXT | HASTABLE)) == 0) {</span>
+							// An empty field is a space
+<span class="fc" id="L241">							text.setLength(0);</span>
+<span class="fc" id="L242">							text.append(' ');</span>
+						}
+<span class="fc" id="L244">						fields.add(new RecordLabel(trim(text, hardText), pendingPort));</span>
+<span class="fc" id="L245">						pendingPort = null;</span>
+					}
+<span class="fc" id="L247">					text.setLength(0);</span>
+<span class="fc" id="L248">					hardText = -1;</span>
+<span class="fc bfc" id="L249" title="All 4 branches covered.">					if (c == '\0' || c == '}') {</span>
+<span class="fc" id="L250">						pos++;</span>
+<span class="fc" id="L251">						return new RecordLabel(leftToRight, fields);</span>
+					}
+<span class="fc" id="L253">					mode = 0;</span>
+<span class="fc" id="L254">					pos++;</span>
+<span class="fc" id="L255">					continue;</span>
+				case '\\':
+<span class="pc bpc" id="L257" title="1 of 2 branches missed.">					if (pos + 1 &lt; s.length()) {</span>
+<span class="fc" id="L258">						final char next = s.charAt(pos + 1);</span>
+<span class="fc bfc" id="L259" title="All 10 branches covered.">						if (next == '{' || next == '}' || next == '|' || next == '&lt;' || next == '&gt;') {</span>
+<span class="fc" id="L260">							pos++;</span>
+<span class="fc bfc" id="L261" title="All 2 branches covered.">						} else if (next == ' ') {</span>
+<span class="fc" id="L262">							hardSpace = true;</span>
+<span class="fc" id="L263">							pos++;</span>
+						} else {
+							// Kept for the drawing of the text (\n, \l, \r, \\...)
+<span class="fc" id="L266">							text.append('\\');</span>
+<span class="fc" id="L267">							mode |= INTEXT | HASTEXT;</span>
+<span class="fc" id="L268">							pos++;</span>
+						}
+					}
+<span class="fc" id="L271">					c = current();</span>
+<span class="fc" id="L272">					break;</span>
+				default:
+					break;
+				}
+
+				// dotext
+<span class="fc bfc" id="L278" title="All 4 branches covered.">				if ((mode &amp; HASTABLE) != 0 &amp;&amp; c != ' ')</span>
+<span class="fc" id="L279">					return null;</span>
+<span class="fc bfc" id="L280" title="All 4 branches covered.">				if ((mode &amp; (INTEXT | INPORT)) == 0 &amp;&amp; c != ' ')</span>
+<span class="fc" id="L281">					mode |= INTEXT | HASTEXT;</span>
+<span class="fc bfc" id="L282" title="All 2 branches covered.">				if ((mode &amp; INTEXT) != 0) {</span>
+<span class="fc bfc" id="L283" title="All 8 branches covered.">					if ((c == ' ' &amp;&amp; hardSpace == false &amp;&amp; endsWithSpace(text)) == false)</span>
+<span class="fc" id="L284">						text.append(c);</span>
+<span class="fc bfc" id="L285" title="All 2 branches covered.">					if (hardSpace)</span>
+<span class="fc" id="L286">						hardText = text.length() - 1;</span>
+<span class="fc bfc" id="L287" title="All 2 branches covered.">				} else if ((mode &amp; INPORT) != 0) {</span>
+<span class="pc bpc" id="L288" title="1 of 10 branches missed.">					if ((c == ' ' &amp;&amp; hardSpace == false &amp;&amp; (port.length() == 0 || endsWithSpace(port))) == false)</span>
+<span class="fc" id="L289">						port.append(c);</span>
+<span class="pc bpc" id="L290" title="1 of 2 branches missed.">					if (hardSpace)</span>
+<span class="nc" id="L291">						hardPort = port.length() - 1;</span>
+				}
+<span class="fc" id="L293">				pos++;</span>
+<span class="fc" id="L294">			}</span>
+		}
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

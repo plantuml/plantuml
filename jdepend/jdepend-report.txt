@@ -6541,7 +6541,7 @@ Stats:
     Concrete Classes: 11
     Abstract Classes: 10
 
-    Ca: 85
+    Ca: 86
     Ce: 19
 
     A: 0.48
@@ -6654,6 +6654,7 @@ Used By:
     net.sourceforge.plantuml.mindmap
     net.sourceforge.plantuml.ngdot.attr
     net.sourceforge.plantuml.ngdot.draw
+    net.sourceforge.plantuml.ngdot.html
     net.sourceforge.plantuml.nwdiag
     net.sourceforge.plantuml.nwdiag.core
     net.sourceforge.plantuml.nwdiag.next
@@ -6751,7 +6752,7 @@ Stats:
     Concrete Classes: 29
     Abstract Classes: 1
 
-    Ca: 96
+    Ca: 97
     Ce: 11
 
     A: 0.03
@@ -6870,6 +6871,7 @@ Used By:
     net.sourceforge.plantuml.mindmap
     net.sourceforge.plantuml.ngdot.attr
     net.sourceforge.plantuml.ngdot.draw
+    net.sourceforge.plantuml.ngdot.html
     net.sourceforge.plantuml.nwdiag
     net.sourceforge.plantuml.nwdiag.core
     net.sourceforge.plantuml.nwdiag.next
@@ -6959,7 +6961,7 @@ Stats:
     Concrete Classes: 15
     Abstract Classes: 4
 
-    Ca: 68
+    Ca: 67
     Ce: 14
 
     A: 0.21
@@ -7050,7 +7052,6 @@ Used By:
     net.sourceforge.plantuml.klimt.shape
     net.sourceforge.plantuml.klimt.sprite
     net.sourceforge.plantuml.mindmap
-    net.sourceforge.plantuml.ngdot.draw
     net.sourceforge.plantuml.nwdiag.core
     net.sourceforge.plantuml.objectdiagram
     net.sourceforge.plantuml.salt
@@ -7271,7 +7272,7 @@ Stats:
     Concrete Classes: 9
     Abstract Classes: 5
 
-    Ca: 81
+    Ca: 82
     Ce: 14
 
     A: 0.36
@@ -7370,6 +7371,7 @@ Used By:
     net.sourceforge.plantuml.math
     net.sourceforge.plantuml.mindmap
     net.sourceforge.plantuml.ngdot.draw
+    net.sourceforge.plantuml.ngdot.html
     net.sourceforge.plantuml.nwdiag
     net.sourceforge.plantuml.nwdiag.next
     net.sourceforge.plantuml.openiconic
@@ -7917,7 +7919,7 @@ Stats:
     Concrete Classes: 9
     Abstract Classes: 2
 
-    Ca: 91
+    Ca: 92
     Ce: 6
 
     A: 0.18
@@ -8010,6 +8012,7 @@ Used By:
     net.sourceforge.plantuml.math
     net.sourceforge.plantuml.mindmap
     net.sourceforge.plantuml.ngdot.draw
+    net.sourceforge.plantuml.ngdot.html
     net.sourceforge.plantuml.nwdiag
     net.sourceforge.plantuml.nwdiag.core
     net.sourceforge.plantuml.nwdiag.next
@@ -8049,7 +8052,7 @@ Stats:
     Concrete Classes: 29
     Abstract Classes: 6
 
-    Ca: 95
+    Ca: 96
     Ce: 9
 
     A: 0.17
@@ -8169,6 +8172,7 @@ Used By:
     net.sourceforge.plantuml.math
     net.sourceforge.plantuml.mindmap
     net.sourceforge.plantuml.ngdot.draw
+    net.sourceforge.plantuml.ngdot.html
     net.sourceforge.plantuml.ngdot.layout
     net.sourceforge.plantuml.nwdiag
     net.sourceforge.plantuml.nwdiag.core
@@ -8212,7 +8216,7 @@ Stats:
     Concrete Classes: 38
     Abstract Classes: 3
 
-    Ca: 88
+    Ca: 89
     Ce: 16
 
     A: 0.07
@@ -8343,6 +8347,7 @@ Used By:
     net.sourceforge.plantuml.mindmap
     net.sourceforge.plantuml.ngdot
     net.sourceforge.plantuml.ngdot.draw
+    net.sourceforge.plantuml.ngdot.html
     net.sourceforge.plantuml.nwdiag
     net.sourceforge.plantuml.nwdiag.core
     net.sourceforge.plantuml.nwdiag.next
@@ -8778,16 +8783,16 @@ Used By:
 --------------------------------------------------
 
 Stats:
-    Total Classes: 3
-    Concrete Classes: 3
+    Total Classes: 4
+    Concrete Classes: 4
     Abstract Classes: 0
 
-    Ca: 1
+    Ca: 3
     Ce: 6
 
     A: 0
-    I: 0.86
-    D: 0.14
+    I: 0.67
+    D: 0.33
 
 Abstract Classes:
 
@@ -8795,6 +8800,7 @@ Concrete Classes:
     net.sourceforge.plantuml.ngdot.attr.DotColors
     net.sourceforge.plantuml.ngdot.attr.DotNumbers
     net.sourceforge.plantuml.ngdot.attr.DotStyle
+    net.sourceforge.plantuml.ngdot.attr.RecordLabel$Parser
 
 Depends Upon:
     java.lang
@@ -8806,22 +8812,24 @@ Depends Upon:
 
 Used By:
     net.sourceforge.plantuml.ngdot.draw
+    net.sourceforge.plantuml.ngdot.html
+    net.sourceforge.plantuml.ngdot.layout
 
 --------------------------------------------------
 - Package: net.sourceforge.plantuml.ngdot.draw
 --------------------------------------------------
 
 Stats:
-    Total Classes: 9
-    Concrete Classes: 9
+    Total Classes: 10
+    Concrete Classes: 10
     Abstract Classes: 0
 
     Ca: 1
-    Ce: 13
+    Ce: 12
 
     A: 0
-    I: 0.93
-    D: 0.07
+    I: 0.92
+    D: 0.08
 
 Abstract Classes:
 
@@ -8829,6 +8837,7 @@ Concrete Classes:
     net.sourceforge.plantuml.ngdot.draw.ArrowShape$Type
     net.sourceforge.plantuml.ngdot.draw.DotLabel
     net.sourceforge.plantuml.ngdot.draw.DotLabel$Justification
+    net.sourceforge.plantuml.ngdot.draw.DotLabel$Line
     net.sourceforge.plantuml.ngdot.draw.DotRenderer$1
     net.sourceforge.plantuml.ngdot.draw.DotRenderer$ClusterLook
     net.sourceforge.plantuml.ngdot.draw.DotRenderer$EdgeLook
@@ -8841,7 +8850,6 @@ Depends Upon:
     java.util
     net.sourceforge.plantuml.klimt
     net.sourceforge.plantuml.klimt.color
-    net.sourceforge.plantuml.klimt.creole
     net.sourceforge.plantuml.klimt.drawing
     net.sourceforge.plantuml.klimt.font
     net.sourceforge.plantuml.klimt.geom
@@ -8855,20 +8863,65 @@ Used By:
     net.sourceforge.plantuml.ngdot
 
 --------------------------------------------------
+- Package: net.sourceforge.plantuml.ngdot.html
+--------------------------------------------------
+
+Stats:
+    Total Classes: 11
+    Concrete Classes: 11
+    Abstract Classes: 0
+
+    Ca: 0
+    Ce: 9
+
+    A: 0
+    I: 1
+    D: 0
+
+Abstract Classes:
+
+Concrete Classes:
+    net.sourceforge.plantuml.ngdot.html.HtmlAttributes
+    net.sourceforge.plantuml.ngdot.html.HtmlBlock
+    net.sourceforge.plantuml.ngdot.html.HtmlFont
+    net.sourceforge.plantuml.ngdot.html.HtmlParser$Kind
+    net.sourceforge.plantuml.ngdot.html.HtmlPorts
+    net.sourceforge.plantuml.ngdot.html.HtmlPorts$1
+    net.sourceforge.plantuml.ngdot.html.HtmlPorts$Box
+    net.sourceforge.plantuml.ngdot.html.HtmlSyntaxException
+    net.sourceforge.plantuml.ngdot.html.HtmlTable
+    net.sourceforge.plantuml.ngdot.html.HtmlText$Line
+    net.sourceforge.plantuml.ngdot.html.HtmlText$Span
+
+Depends Upon:
+    java.lang
+    java.util
+    net.sourceforge.plantuml.klimt
+    net.sourceforge.plantuml.klimt.color
+    net.sourceforge.plantuml.klimt.drawing
+    net.sourceforge.plantuml.klimt.font
+    net.sourceforge.plantuml.klimt.geom
+    net.sourceforge.plantuml.klimt.shape
+    net.sourceforge.plantuml.ngdot.attr
+
+Used By:
+    Not used by any packages.
+
+--------------------------------------------------
 - Package: net.sourceforge.plantuml.ngdot.layout
 --------------------------------------------------
 
 Stats:
-    Total Classes: 9
-    Concrete Classes: 8
+    Total Classes: 10
+    Concrete Classes: 9
     Abstract Classes: 1
 
     Ca: 1
-    Ce: 4
+    Ce: 5
 
-    A: 0.11
-    I: 0.8
-    D: 0.09
+    A: 0.1
+    I: 0.83
+    D: 0.07
 
 Abstract Classes:
     net.sourceforge.plantuml.ngdot.layout.NodeContour
@@ -8881,12 +8934,14 @@ Concrete Classes:
     net.sourceforge.plantuml.ngdot.layout.LayoutResult$ClusterBox
     net.sourceforge.plantuml.ngdot.layout.LayoutResult$EdgeRoute
     net.sourceforge.plantuml.ngdot.layout.LayoutResult$NodeBox
+    net.sourceforge.plantuml.ngdot.layout.LayoutResult$RecordBox
     net.sourceforge.plantuml.ngdot.layout.Rankdir
 
 Depends Upon:
     java.lang
     java.util
     net.sourceforge.plantuml.klimt.geom
+    net.sourceforge.plantuml.ngdot.attr
     net.sourceforge.plantuml.ngdot.model
 
 Used By:
@@ -16008,6 +16063,14 @@ net.sourceforge.plantuml.ngdot.draw
     |   net.sourceforge.plantuml.preproc
     |-> net.sourceforge.plantuml.klimt.color
 
+net.sourceforge.plantuml.ngdot.html
+    |
+    |   net.sourceforge.plantuml.ngdot.attr
+    |-> net.sourceforge.plantuml.klimt.color
+    |   net.sourceforge.plantuml
+    |   net.sourceforge.plantuml.preproc
+    |-> net.sourceforge.plantuml.klimt.color
+
 net.sourceforge.plantuml.ngdot.layout
     |
     |   net.sourceforge.plantuml.klimt.geom
@@ -16728,7 +16791,7 @@ java.awt.font,0,0,3,0,0,0,1,1
 java.awt.geom,0,0,6,0,0,0,1,1
 java.awt.image,0,0,13,0,0,0,1,1
 java.io,0,0,86,0,0,0,1,1
-java.lang,0,0,255,0,0,0,1,1
+java.lang,0,0,256,0,0,0,1,1
 java.lang.annotation,0,0,5,0,0,0,1,1
 java.lang.reflect,0,0,3,0,0,0,1,1
 java.math,0,0,6,0,0,0,1,1
@@ -16741,7 +16804,7 @@ java.security.spec,0,0,2,0,0,0,1,1
 java.text,0,0,5,0,0,0,1,1
 java.time,0,0,12,0,0,0,1,1
 java.time.temporal,0,0,2,0,0,0,1,1
-java.util,0,0,198,0,0,0,1,1
+java.util,0,0,199,0,0,0,1,1
 java.util.concurrent,0,0,8,0,0,0,1,1
 java.util.concurrent.atomic,0,0,5,0,0,0,1,1
 java.util.function,0,0,3,0,0,0,1,1
@@ -16867,15 +16930,15 @@ net.sourceforge.plantuml.jaws,4,1,8,5,0.25,0.38,0.37,1
 net.sourceforge.plantuml.jcckit,1,0,0,12,0,1,0,1
 net.sourceforge.plantuml.json,18,2,11,4,0.11,0.27,0.62,1
 net.sourceforge.plantuml.jsondiagram,6,0,5,23,0,0.82,0.18,1
-net.sourceforge.plantuml.klimt,21,10,85,19,0.48,0.18,0.34,1
+net.sourceforge.plantuml.klimt,21,10,86,19,0.48,0.18,0.34,1
 net.sourceforge.plantuml.klimt.awt,4,1,29,4,0.25,0.12,0.63,1
-net.sourceforge.plantuml.klimt.color,30,1,96,11,0.03,0.1,0.86,1
+net.sourceforge.plantuml.klimt.color,30,1,97,11,0.03,0.1,0.86,1
 net.sourceforge.plantuml.klimt.compress,11,2,3,9,0.18,0.75,0.07,1
-net.sourceforge.plantuml.klimt.creole,19,4,68,14,0.21,0.17,0.62,1
+net.sourceforge.plantuml.klimt.creole,19,4,67,14,0.21,0.17,0.62,1
 net.sourceforge.plantuml.klimt.creole.atom,14,2,3,16,0.14,0.84,0.02,1
 net.sourceforge.plantuml.klimt.creole.command,19,2,1,14,0.11,0.93,0.04,1
 net.sourceforge.plantuml.klimt.creole.legacy,15,2,9,24,0.13,0.73,0.14,1
-net.sourceforge.plantuml.klimt.drawing,14,5,81,14,0.36,0.15,0.5,1
+net.sourceforge.plantuml.klimt.drawing,14,5,82,14,0.36,0.15,0.5,1
 net.sourceforge.plantuml.klimt.drawing.debug,1,0,1,5,0,0.83,0.17,1
 net.sourceforge.plantuml.klimt.drawing.eps,15,1,0,14,0.07,1,0.07,1
 net.sourceforge.plantuml.klimt.drawing.font,7,0,1,7,0,0.88,0.12,1
@@ -16887,9 +16950,9 @@ net.sourceforge.plantuml.klimt.drawing.svg,21,3,2,16,0.14,0.89,0.03,1
 net.sourceforge.plantuml.klimt.drawing.tikz,11,0,0,13,0,1,0,1
 net.sourceforge.plantuml.klimt.drawing.txt,1,0,2,13,0,0.87,0.13,1
 net.sourceforge.plantuml.klimt.drawing.visio,8,1,0,10,0.12,1,0.12,1
-net.sourceforge.plantuml.klimt.font,11,2,91,6,0.18,0.06,0.76,1
-net.sourceforge.plantuml.klimt.geom,35,6,95,9,0.17,0.09,0.74,1
-net.sourceforge.plantuml.klimt.shape,41,3,88,16,0.07,0.15,0.77,1
+net.sourceforge.plantuml.klimt.font,11,2,92,6,0.18,0.06,0.76,1
+net.sourceforge.plantuml.klimt.geom,35,6,96,9,0.17,0.09,0.74,1
+net.sourceforge.plantuml.klimt.shape,41,3,89,16,0.07,0.15,0.77,1
 net.sourceforge.plantuml.klimt.sprite,18,2,13,25,0.11,0.66,0.23,1
 net.sourceforge.plantuml.licensing,7,0,0,5,0,1,0,1
 net.sourceforge.plantuml.log,2,0,24,4,0,0.14,0.86,1
@@ -16898,9 +16961,10 @@ net.sourceforge.plantuml.mcp,3,0,0,9,0,1,0,1
 net.sourceforge.plantuml.mda,2,0,1,5,0,0.83,0.17,1
 net.sourceforge.plantuml.mindmap,11,1,2,22,0.09,0.92,0.01,1
 net.sourceforge.plantuml.ngdot,1,0,3,6,0,0.67,0.33,1
-net.sourceforge.plantuml.ngdot.attr,3,0,1,6,0,0.86,0.14,1
-net.sourceforge.plantuml.ngdot.draw,9,0,1,13,0,0.93,0.07,1
-net.sourceforge.plantuml.ngdot.layout,9,1,1,4,0.11,0.8,0.09,1
+net.sourceforge.plantuml.ngdot.attr,4,0,3,6,0,0.67,0.33,1
+net.sourceforge.plantuml.ngdot.draw,10,0,1,12,0,0.92,0.08,1
+net.sourceforge.plantuml.ngdot.html,11,0,0,9,0,1,0,1
+net.sourceforge.plantuml.ngdot.layout,10,1,1,5,0.1,0.83,0.07,1
 net.sourceforge.plantuml.ngdot.model,3,0,5,2,0,0.29,0.71,1
 net.sourceforge.plantuml.ngdot.parser,5,0,0,3,0,1,0,1
 net.sourceforge.plantuml.nio,6,2,41,5,0.33,0.11,0.56,1

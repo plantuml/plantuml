@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HtmlPorts.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.ngdot.html</a> &gt; <span class="el_source">HtmlPorts.java</span></div><h1>HtmlPorts.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ * 
+ * If you like this project or if you find it useful, you can support us at:
+ * 
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ * 
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ * 
+ *
+ */
+package net.sourceforge.plantuml.ngdot.html;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
+import net.sourceforge.plantuml.klimt.geom.XDimension2D;
+import net.sourceforge.plantuml.ngdot.attr.RecordLabel;
+
+/**
+ * The ports of an HTML-like table ({@code &lt;TD PORT=&quot;p&quot;&gt;}), given to Smetana as
+ * a record of the same geometry.
+ * &lt;p&gt;
+ * Smetana has no HTML-like labels ({@code html_port} is not ported), but it
+ * knows how to end an edge on a field of a record. The node is cut in bands
+ * along the gaps between the cells, recursively (rows, then columns, then rows
+ * again, nested tables included), until each band holds one cell: each cell
+ * with a port becomes the field of that port, and an edge going to it ends on
+ * the side of the cell, as {@code html_port} and {@code compassPort} do in
+ * Graphviz. A table that cannot be cut that way keeps the ports found so far.
+ */
+public final class HtmlPorts {
+
+	private HtmlPorts() {
+	}
+
+	/** A cell placed in the node: its box, in the coordinates of the node. */
+	private static final class Box {
+		final double x0;
+		final double y0;
+		final double x1;
+		final double y1;
+		final HtmlCell cell;
+
+<span class="fc" id="L71">		Box(double x0, double y0, double x1, double y1, HtmlCell cell) {</span>
+<span class="fc" id="L72">			this.x0 = x0;</span>
+<span class="fc" id="L73">			this.y0 = y0;</span>
+<span class="fc" id="L74">			this.x1 = x1;</span>
+<span class="fc" id="L75">			this.y1 = y1;</span>
+<span class="fc" id="L76">			this.cell = cell;</span>
+<span class="fc" id="L77">		}</span>
+	}
+
+	/**
+	 * Builds the record standing for a table, or returns {@code null} when the
+	 * label has no port.
+	 *
+	 * @param block       the label, already sized
+	 * @param nodeSize    the size of the node, the label being at its center
+	 * @param leftToRight the orientation Smetana gives to the top-level fields
+	 *                    of a record
+	 * @param fieldSizes  receives the size of each field, in the order of
+	 *                    {@link RecordLabel#getLeaves()}
+	 */
+	public static RecordLabel carrier(HtmlBlock block, XDimension2D nodeSize, boolean leftToRight,
+			List&lt;XDimension2D&gt; fieldSizes) {
+<span class="fc" id="L93">		final HtmlTable table = block.getLabel().getTable();</span>
+<span class="fc bfc" id="L94" title="All 4 branches covered.">		if (table == null || hasPort(table) == false)</span>
+<span class="fc" id="L95">			return null;</span>
+<span class="fc" id="L96">		final double dx = (nodeSize.getWidth() - table.boxWidth) / 2;</span>
+<span class="fc" id="L97">		final double dy = (nodeSize.getHeight() - table.boxHeight) / 2;</span>
+<span class="fc" id="L98">		final List&lt;Box&gt; boxes = boxes(table, dx, dy);</span>
+<span class="fc" id="L99">		final RecordLabel root = cut(new Box(0, 0, nodeSize.getWidth(), nodeSize.getHeight(), null), boxes, dx, dy,</span>
+				fieldSizes);
+<span class="pc bpc" id="L101" title="1 of 4 branches missed.">		if (root.isLeaf() || root.isLeftToRight() != leftToRight)</span>
+<span class="fc" id="L102">			return RecordLabel.list(leftToRight, Collections.singletonList(root));</span>
+<span class="fc" id="L103">		return root;</span>
+	}
+
+	private static boolean hasPort(HtmlTable table) {
+<span class="fc bfc" id="L107" title="All 2 branches covered.">		for (HtmlCell cell : table.getCells()) {</span>
+<span class="fc bfc" id="L108" title="All 2 branches covered.">			if (port(cell) != null)</span>
+<span class="fc" id="L109">				return true;</span>
+<span class="pc bpc" id="L110" title="1 of 4 branches missed.">			if (cell.getTable() != null &amp;&amp; hasPort(cell.getTable()))</span>
+<span class="fc" id="L111">				return true;</span>
+<span class="fc" id="L112">		}</span>
+<span class="fc" id="L113">		return false;</span>
+	}
+
+	private static String port(HtmlCell cell) {
+<span class="fc" id="L117">		final String port = cell.getAttributes().get(&quot;PORT&quot;);</span>
+<span class="pc bpc" id="L118" title="1 of 4 branches missed.">		return port == null || port.length() == 0 ? null : port;</span>
+	}
+
+	private static List&lt;Box&gt; boxes(HtmlTable table, double dx, double dy) {
+<span class="fc" id="L122">		final List&lt;Box&gt; result = new ArrayList&lt;Box&gt;();</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">		for (HtmlCell cell : table.getCells())</span>
+<span class="fc" id="L124">			result.add(new Box(cell.x + dx, cell.y + dy, cell.x + cell.boxWidth + dx, cell.y + cell.boxHeight + dy,</span>
+					cell));
+<span class="fc" id="L126">		return result;</span>
+	}
+
+	/**
+	 * The fields of a region of the node holding some cells: a list of bands
+	 * when the cells can be separated by horizontal (or else vertical) lines,
+	 * a field otherwise.
+	 */
+	private static RecordLabel cut(Box region, List&lt;Box&gt; cells, double dx, double dy, List&lt;XDimension2D&gt; sizes) {
+<span class="fc bfc" id="L135" title="All 2 branches covered.">		if (cells.size() == 1) {</span>
+<span class="fc" id="L136">			final HtmlCell cell = cells.get(0).cell;</span>
+<span class="pc bpc" id="L137" title="1 of 4 branches missed.">			if (cell.getTable() != null &amp;&amp; hasPort(cell.getTable()))</span>
+<span class="fc" id="L138">				return cut(region, boxes(cell.getTable(), dx, dy), dx, dy, sizes);</span>
+<span class="fc" id="L139">			return leaf(region, port(cell), sizes);</span>
+		}
+<span class="pc bpc" id="L141" title="1 of 2 branches missed.">		if (cells.isEmpty())</span>
+<span class="nc" id="L142">			return leaf(region, null, sizes);</span>
+<span class="pc bpc" id="L143" title="1 of 2 branches missed.">		for (int pass = 0; pass &lt; 2; pass++) {</span>
+<span class="fc bfc" id="L144" title="All 2 branches covered.">			final boolean horizontalLines = pass == 0;</span>
+<span class="fc" id="L145">			final List&lt;List&lt;Box&gt;&gt; groups = groups(cells, horizontalLines);</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">			if (groups.size() &lt; 2)</span>
+<span class="fc" id="L147">				continue;</span>
+			// Bands one above the other make a top to bottom list
+<span class="fc bfc" id="L149" title="All 2 branches covered.">			final boolean leftToRight = horizontalLines == false;</span>
+<span class="fc" id="L150">			final List&lt;RecordLabel&gt; fields = new ArrayList&lt;RecordLabel&gt;();</span>
+<span class="fc bfc" id="L151" title="All 2 branches covered.">			double start = horizontalLines ? region.y0 : region.x0;</span>
+<span class="fc bfc" id="L152" title="All 2 branches covered.">			for (int i = 0; i &lt; groups.size(); i++) {</span>
+<span class="fc bfc" id="L153" title="All 2 branches covered.">				double end = horizontalLines ? region.y1 : region.x1;</span>
+<span class="fc bfc" id="L154" title="All 2 branches covered.">				if (i + 1 &lt; groups.size())</span>
+<span class="fc" id="L155">					end = (max(groups.get(i), horizontalLines) + min(groups.get(i + 1), horizontalLines)) / 2;</span>
+<span class="fc bfc" id="L156" title="All 2 branches covered.">				final Box band = horizontalLines ? new Box(region.x0, start, region.x1, end, null)</span>
+<span class="fc" id="L157">						: new Box(start, region.y0, end, region.y1, null);</span>
+<span class="fc" id="L158">				RecordLabel field = cut(band, groups.get(i), dx, dy, sizes);</span>
+				// A nested list must be turned the other way
+<span class="pc bpc" id="L160" title="1 of 4 branches missed.">				if (field.isLeaf() == false &amp;&amp; field.isLeftToRight() == leftToRight)</span>
+<span class="nc bnc" id="L161" title="All 2 branches missed.">					field = RecordLabel.list(leftToRight == false, Collections.singletonList(field));</span>
+<span class="fc" id="L162">				fields.add(field);</span>
+<span class="fc" id="L163">				start = end;</span>
+			}
+<span class="fc" id="L165">			return RecordLabel.list(leftToRight, fields);</span>
+		}
+<span class="nc" id="L167">		return leaf(region, null, sizes);</span>
+	}
+
+	private static RecordLabel leaf(Box region, String port, List&lt;XDimension2D&gt; sizes) {
+<span class="fc" id="L171">		sizes.add(new XDimension2D(region.x1 - region.x0, region.y1 - region.y0));</span>
+<span class="fc" id="L172">		return RecordLabel.field(&quot;&quot;, port);</span>
+	}
+
+	/**
+	 * Sorts the cells and groups those that cannot be separated by a line
+	 * (horizontal or vertical).
+	 */
+	private static List&lt;List&lt;Box&gt;&gt; groups(List&lt;Box&gt; cells, final boolean horizontalLines) {
+<span class="fc" id="L180">		final List&lt;Box&gt; sorted = new ArrayList&lt;Box&gt;(cells);</span>
+<span class="fc" id="L181">		Collections.sort(sorted, new Comparator&lt;Box&gt;() {</span>
+			public int compare(Box a, Box b) {
+<span class="fc bfc" id="L183" title="All 4 branches covered.">				return Double.compare(horizontalLines ? a.y0 : a.x0, horizontalLines ? b.y0 : b.x0);</span>
+			}
+		});
+<span class="fc" id="L186">		final List&lt;List&lt;Box&gt;&gt; result = new ArrayList&lt;List&lt;Box&gt;&gt;();</span>
+<span class="fc" id="L187">		double end = Double.NEGATIVE_INFINITY;</span>
+<span class="fc bfc" id="L188" title="All 2 branches covered.">		for (Box box : sorted) {</span>
+<span class="fc bfc" id="L189" title="All 2 branches covered.">			final double start = horizontalLines ? box.y0 : box.x0;</span>
+<span class="fc bfc" id="L190" title="All 4 branches covered.">			if (result.isEmpty() || start &gt;= end)</span>
+<span class="fc" id="L191">				result.add(new ArrayList&lt;Box&gt;());</span>
+<span class="fc" id="L192">			result.get(result.size() - 1).add(box);</span>
+<span class="fc bfc" id="L193" title="All 2 branches covered.">			end = Math.max(end, horizontalLines ? box.y1 : box.x1);</span>
+<span class="fc" id="L194">		}</span>
+<span class="fc" id="L195">		return result;</span>
+	}
+
+	private static double max(List&lt;Box&gt; boxes, boolean horizontalLines) {
+<span class="fc" id="L199">		double result = Double.NEGATIVE_INFINITY;</span>
+<span class="fc bfc" id="L200" title="All 2 branches covered.">		for (Box box : boxes)</span>
+<span class="fc bfc" id="L201" title="All 2 branches covered.">			result = Math.max(result, horizontalLines ? box.y1 : box.x1);</span>
+<span class="fc" id="L202">		return result;</span>
+	}
+
+	private static double min(List&lt;Box&gt; boxes, boolean horizontalLines) {
+<span class="fc" id="L206">		double result = Double.POSITIVE_INFINITY;</span>
+<span class="fc bfc" id="L207" title="All 2 branches covered.">		for (Box box : boxes)</span>
+<span class="fc bfc" id="L208" title="All 2 branches covered.">			result = Math.min(result, horizontalLines ? box.y0 : box.x0);</span>
+<span class="fc" id="L209">		return result;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

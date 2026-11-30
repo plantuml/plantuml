@@ -135,9 +135,13 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code><a href="#ELLIPSE" class="member-name-link">ELLIPSE</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#PLAINTEXT" class="member-name-link">PLAINTEXT</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#MRECORD" class="member-name-link">MRECORD</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#POINT" class="member-name-link">POINT</a></code></div>
+<div class="col-first even-row-color"><code><a href="#PLAINTEXT" class="member-name-link">PLAINTEXT</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code><a href="#POINT" class="member-name-link">POINT</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="#RECORD" class="member-name-link">RECORD</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
@@ -223,21 +227,26 @@ loadScripts(document, 'script');</script>
 <div class="block"><code>true</code> when Smetana does not know the real outline, so that the
  edges must be clipped by PlantUML with <a href="#contains(double,double,net.sourceforge.plantuml.klimt.geom.XDimension2D)"><code>contains(double, double, net.sourceforge.plantuml.klimt.geom.XDimension2D)</code></a>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="NodeShape.html" title="enum class in net.sourceforge.plantuml.ngdot.draw">NodeShape</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isRecord()" class="member-name-link">isRecord</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block"><code>true</code> for <code>record</code> and <code>Mrecord</code>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="NodeShape.html" title="enum class in net.sourceforge.plantuml.ngdot.draw">NodeShape</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="NodeShape.html" title="enum class in net.sourceforge.plantuml.ngdot.draw">NodeShape</a>[]</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#values()" class="member-name-link">values</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="NodeShape.html" title="enum class in net.sourceforge.plantuml.ngdot.draw">NodeShape</a>[]</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#values()" class="member-name-link">values</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../klimt/geom/XDimension2D.html" title="class in net.sourceforge.plantuml.klimt.geom">XDimension2D</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#withPeripheries(net.sourceforge.plantuml.klimt.geom.XDimension2D,int)" class="member-name-link">withPeripheries</a><wbr>(<a href="../../klimt/geom/XDimension2D.html" title="class in net.sourceforge.plantuml.klimt.geom">XDimension2D</a>&nbsp;inner,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../klimt/geom/XDimension2D.html" title="class in net.sourceforge.plantuml.klimt.geom">XDimension2D</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#withPeripheries(net.sourceforge.plantuml.klimt.geom.XDimension2D,int)" class="member-name-link">withPeripheries</a><wbr>(<a href="../../klimt/geom/XDimension2D.html" title="class in net.sourceforge.plantuml.klimt.geom">XDimension2D</a>&nbsp;inner,
  int&nbsp;peripheries)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The size of the node once its extra peripheries are added.</div>
 </div>
 </div>
@@ -300,6 +309,18 @@ the order they are declared.</div>
 <section class="detail" id="PLAINTEXT">
 <h3>PLAINTEXT</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="NodeShape.html" title="enum class in net.sourceforge.plantuml.ngdot.draw">NodeShape</a></span>&nbsp;<span class="element-name">PLAINTEXT</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="RECORD">
+<h3>RECORD</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="NodeShape.html" title="enum class in net.sourceforge.plantuml.ngdot.draw">NodeShape</a></span>&nbsp;<span class="element-name">RECORD</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="MRECORD">
+<h3>MRECORD</h3>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="NodeShape.html" title="enum class in net.sourceforge.plantuml.ngdot.draw">NodeShape</a></span>&nbsp;<span class="element-name">MRECORD</span></div>
 </section>
 </li>
 </ul>
@@ -394,6 +415,13 @@ not permitted.)</div>
  <a href="../../klimt/geom/XDimension2D.html" title="class in net.sourceforge.plantuml.klimt.geom">XDimension2D</a>&nbsp;size)</span></div>
 <div class="block">Tells whether a point, relative to the center of the node, is inside the
  outline of a node of the given (outer) size.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isRecord()">
+<h3>isRecord</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isRecord</span>()</div>
+<div class="block"><code>true</code> for <code>record</code> and <code>Mrecord</code>.</div>
 </section>
 </li>
 <li>

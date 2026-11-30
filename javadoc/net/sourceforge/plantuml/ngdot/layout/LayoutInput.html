@@ -158,6 +158,12 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../klimt/geom/XDimension2D.html" title="class in net.sourceforge.plantuml.klimt.geom">XDimension2D</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNodeSize(net.sourceforge.plantuml.ngdot.model.DotNode)" class="member-name-link">getNodeSize</a><wbr>(<a href="../model/DotNode.html" title="class in net.sourceforge.plantuml.ngdot.model">DotNode</a>&nbsp;node)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../attr/RecordLabel.html" title="class in net.sourceforge.plantuml.ngdot.attr">RecordLabel</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRecord(net.sourceforge.plantuml.ngdot.model.DotNode)" class="member-name-link">getRecord</a><wbr>(<a href="../model/DotNode.html" title="class in net.sourceforge.plantuml.ngdot.model">DotNode</a>&nbsp;node)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../../klimt/geom/XDimension2D.html" title="class in net.sourceforge.plantuml.klimt.geom">XDimension2D</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRecordFieldSizes(net.sourceforge.plantuml.ngdot.model.DotNode)" class="member-name-link">getRecordFieldSizes</a><wbr>(<a href="../model/DotNode.html" title="class in net.sourceforge.plantuml.ngdot.model">DotNode</a>&nbsp;node)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Double.html" title="class or interface in java.lang" class="external-link">Double</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTailArrow(net.sourceforge.plantuml.ngdot.model.DotEdge)" class="member-name-link">getTailArrow</a><wbr>(<a href="../model/DotEdge.html" title="class in net.sourceforge.plantuml.ngdot.model">DotEdge</a>&nbsp;edge)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -188,9 +194,16 @@ loadScripts(document, 'script');</script>
  <a href="LayoutInput.Outline.html" title="enum class in net.sourceforge.plantuml.ngdot.layout">LayoutInput.Outline</a>&nbsp;outline)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setTailArrow(net.sourceforge.plantuml.ngdot.model.DotEdge,double)" class="member-name-link">setTailArrow</a><wbr>(<a href="../model/DotEdge.html" title="class in net.sourceforge.plantuml.ngdot.model">DotEdge</a>&nbsp;edge,
- double&nbsp;length)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRecord(net.sourceforge.plantuml.ngdot.model.DotNode,net.sourceforge.plantuml.ngdot.attr.RecordLabel,java.util.List)" class="member-name-link">setRecord</a><wbr>(<a href="../model/DotNode.html" title="class in net.sourceforge.plantuml.ngdot.model">DotNode</a>&nbsp;node,
+ <a href="../attr/RecordLabel.html" title="class in net.sourceforge.plantuml.ngdot.attr">RecordLabel</a>&nbsp;label,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../klimt/geom/XDimension2D.html" title="class in net.sourceforge.plantuml.klimt.geom">XDimension2D</a>&gt;&nbsp;fieldSizes)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Declares a <code>record</code> node.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setTailArrow(net.sourceforge.plantuml.ngdot.model.DotEdge,double)" class="member-name-link">setTailArrow</a><wbr>(<a href="../model/DotEdge.html" title="class in net.sourceforge.plantuml.ngdot.model">DotEdge</a>&nbsp;edge,
+ double&nbsp;length)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Declares an arrow at the tail end of an edge.</div>
 </div>
 </div>
@@ -257,6 +270,33 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getContour(net.sourceforge.plantuml.ngdot.model.DotNode)">
 <h3>getContour</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="NodeContour.html" title="interface in net.sourceforge.plantuml.ngdot.layout">NodeContour</a></span>&nbsp;<span class="element-name">getContour</span><wbr><span class="parameters">(<a href="../model/DotNode.html" title="class in net.sourceforge.plantuml.ngdot.model">DotNode</a>&nbsp;node)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="setRecord(net.sourceforge.plantuml.ngdot.model.DotNode,net.sourceforge.plantuml.ngdot.attr.RecordLabel,java.util.List)">
+<h3>setRecord</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setRecord</span><wbr><span class="parameters">(<a href="../model/DotNode.html" title="class in net.sourceforge.plantuml.ngdot.model">DotNode</a>&nbsp;node,
+ <a href="../attr/RecordLabel.html" title="class in net.sourceforge.plantuml.ngdot.attr">RecordLabel</a>&nbsp;label,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../klimt/geom/XDimension2D.html" title="class in net.sourceforge.plantuml.klimt.geom">XDimension2D</a>&gt;&nbsp;fieldSizes)</span></div>
+<div class="block">Declares a <code>record</code> node. Its size, given by <a href="#setNode(net.sourceforge.plantuml.ngdot.model.DotNode,net.sourceforge.plantuml.klimt.geom.XDimension2D,net.sourceforge.plantuml.ngdot.layout.LayoutInput.Outline)"><code>setNode(net.sourceforge.plantuml.ngdot.model.DotNode, net.sourceforge.plantuml.klimt.geom.XDimension2D, net.sourceforge.plantuml.ngdot.layout.LayoutInput.Outline)</code></a>, is
+ then only a minimum: Smetana makes it large enough for its fields.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>fieldSizes</code> - the size of each text field, margins included, in the
+                   order of <a href="../attr/RecordLabel.html#getLeaves()"><code>RecordLabel.getLeaves()</code></a></dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getRecord(net.sourceforge.plantuml.ngdot.model.DotNode)">
+<h3>getRecord</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../attr/RecordLabel.html" title="class in net.sourceforge.plantuml.ngdot.attr">RecordLabel</a></span>&nbsp;<span class="element-name">getRecord</span><wbr><span class="parameters">(<a href="../model/DotNode.html" title="class in net.sourceforge.plantuml.ngdot.model">DotNode</a>&nbsp;node)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="getRecordFieldSizes(net.sourceforge.plantuml.ngdot.model.DotNode)">
+<h3>getRecordFieldSizes</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../klimt/geom/XDimension2D.html" title="class in net.sourceforge.plantuml.klimt.geom">XDimension2D</a>&gt;</span>&nbsp;<span class="element-name">getRecordFieldSizes</span><wbr><span class="parameters">(<a href="../model/DotNode.html" title="class in net.sourceforge.plantuml.ngdot.model">DotNode</a>&nbsp;node)</span></div>
 </section>
 </li>
 <li>

@@ -154,6 +154,7 @@ net.sourceforge.plantuml.mindmap
 net.sourceforge.plantuml.ngdot
 net.sourceforge.plantuml.ngdot.attr
 net.sourceforge.plantuml.ngdot.draw
+net.sourceforge.plantuml.ngdot.html
 net.sourceforge.plantuml.ngdot.layout
 net.sourceforge.plantuml.ngdot.model
 net.sourceforge.plantuml.ngdot.parser

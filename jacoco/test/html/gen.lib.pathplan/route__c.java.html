@@ -369,8 +369,8 @@ try {
 <span class="fc" id="L369">	lps.get__(1).___(edges.get__(ei).b);</span>
 	/* if ((rootn = splineintersectsline (sps, lps, roots)) == 4)
 	   return 1; */
-<span class="pc bpc" id="L372" title="1 of 2 branches missed.">	if ((rootn = splineintersectsline(sps, lps, roots)) == 4)</span>
-<span class="nc" id="L373">	    continue;</span>
+<span class="fc bfc" id="L372" title="All 2 branches covered.">	if ((rootn = splineintersectsline(sps, lps, roots)) == 4)</span>
+<span class="fc" id="L373">	    continue;</span>
 <span class="fc bfc" id="L374" title="All 2 branches covered.">	for (rooti = 0; rooti &lt; rootn; rooti++) {</span>
 <span class="fc bfc" id="L375" title="All 4 branches covered.">	    if (roots[rooti] &lt; 1E-6 || roots[rooti] &gt; 1 - 1E-6)</span>
 <span class="fc" id="L376">		continue;</span>
@@ -446,8 +446,8 @@ try {
 <span class="fc" id="L446"> 	    points2coeff(sps.get__(0).x, sps.get__(1).x, sps.get__(2).x, sps.get__(3).x, scoeff);</span>
 <span class="fc" id="L447"> 	    scoeff[0] -= xcoeff[0];</span>
 <span class="fc" id="L448">	    xrootn = solve3(scoeff, xroots);</span>
-<span class="pc bpc" id="L449" title="1 of 2 branches missed.">	    if (xrootn == 4)</span>
-<span class="nc" id="L450">		return 4;</span>
+<span class="fc bfc" id="L449" title="All 2 branches covered.">	    if (xrootn == 4)</span>
+<span class="fc" id="L450">		return 4;</span>
 <span class="fc bfc" id="L451" title="All 2 branches covered.">	    for (i = 0; i &lt; xrootn; i++) {</span>
 <span class="fc" id="L452">		tv = xroots[i];</span>
 <span class="fc bfc" id="L453" title="All 4 branches covered.">		if (tv &gt;= 0 &amp;&amp; tv &lt;= 1) {</span>

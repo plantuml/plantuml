@@ -2488,8 +2488,8 @@ Total Classes: 1
 "net.sourceforge.plantuml.ngdot" --> "net.sourceforge.plantuml.ngdot.model"
 "net.sourceforge.plantuml.ngdot" --> "net.sourceforge.plantuml.preproc"
 
-class "net.sourceforge.plantuml.ngdot.attr" %lighten("red", 86) {
-Total Classes: 3
+class "net.sourceforge.plantuml.ngdot.attr" %lighten("red", 67) {
+Total Classes: 4
 }
 "net.sourceforge.plantuml.ngdot.attr" --> "java.lang"
 "net.sourceforge.plantuml.ngdot.attr" --> "java.util"
@@ -2498,14 +2498,13 @@ Total Classes: 3
 "net.sourceforge.plantuml.ngdot.attr" --> "net.sourceforge.plantuml.klimt.color"
 "net.sourceforge.plantuml.ngdot.attr" --> "net.sourceforge.plantuml.ngdot.model"
 
-class "net.sourceforge.plantuml.ngdot.draw" %lighten("red", 93) {
-Total Classes: 9
+class "net.sourceforge.plantuml.ngdot.draw" %lighten("red", 92) {
+Total Classes: 10
 }
 "net.sourceforge.plantuml.ngdot.draw" --> "java.lang"
 "net.sourceforge.plantuml.ngdot.draw" --> "java.util"
 "net.sourceforge.plantuml.ngdot.draw" --> "net.sourceforge.plantuml.klimt"
 "net.sourceforge.plantuml.ngdot.draw" --> "net.sourceforge.plantuml.klimt.color"
-"net.sourceforge.plantuml.ngdot.draw" --> "net.sourceforge.plantuml.klimt.creole"
 "net.sourceforge.plantuml.ngdot.draw" --> "net.sourceforge.plantuml.klimt.drawing"
 "net.sourceforge.plantuml.ngdot.draw" --> "net.sourceforge.plantuml.klimt.font"
 "net.sourceforge.plantuml.ngdot.draw" --> "net.sourceforge.plantuml.klimt.geom"
@@ -2515,12 +2514,26 @@ Total Classes: 9
 "net.sourceforge.plantuml.ngdot.draw" --> "net.sourceforge.plantuml.ngdot.model"
 "net.sourceforge.plantuml.ngdot.draw" --> "net.sourceforge.plantuml.style"
 
-class "net.sourceforge.plantuml.ngdot.layout" %lighten("red", 91) {
-Total Classes: 9
+class "net.sourceforge.plantuml.ngdot.html" %lighten("red", 100) {
+Total Classes: 11
+}
+"net.sourceforge.plantuml.ngdot.html" --> "java.lang"
+"net.sourceforge.plantuml.ngdot.html" --> "java.util"
+"net.sourceforge.plantuml.ngdot.html" --> "net.sourceforge.plantuml.klimt"
+"net.sourceforge.plantuml.ngdot.html" --> "net.sourceforge.plantuml.klimt.color"
+"net.sourceforge.plantuml.ngdot.html" --> "net.sourceforge.plantuml.klimt.drawing"
+"net.sourceforge.plantuml.ngdot.html" --> "net.sourceforge.plantuml.klimt.font"
+"net.sourceforge.plantuml.ngdot.html" --> "net.sourceforge.plantuml.klimt.geom"
+"net.sourceforge.plantuml.ngdot.html" --> "net.sourceforge.plantuml.klimt.shape"
+"net.sourceforge.plantuml.ngdot.html" --> "net.sourceforge.plantuml.ngdot.attr"
+
+class "net.sourceforge.plantuml.ngdot.layout" %lighten("red", 93) {
+Total Classes: 10
 }
 "net.sourceforge.plantuml.ngdot.layout" --> "java.lang"
 "net.sourceforge.plantuml.ngdot.layout" --> "java.util"
 "net.sourceforge.plantuml.ngdot.layout" --> "net.sourceforge.plantuml.klimt.geom"
+"net.sourceforge.plantuml.ngdot.layout" --> "net.sourceforge.plantuml.ngdot.attr"
 "net.sourceforge.plantuml.ngdot.layout" --> "net.sourceforge.plantuml.ngdot.model"
 
 class "net.sourceforge.plantuml.ngdot.model" %lighten("red", 29) {

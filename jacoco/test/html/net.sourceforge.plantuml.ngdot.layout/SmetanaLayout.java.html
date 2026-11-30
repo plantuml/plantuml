@@ -47,6 +47,9 @@ import static gen.lib.gvc.gvlayout__c.gvLayoutJobs;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -59,14 +62,17 @@ import h.ST_Agraph_s;
 import h.ST_Agraphinfo_t;
 import h.ST_GVC_s;
 import h.ST_bezier;
+import h.ST_field_t;
 import h.ST_pointf;
 import h.ST_textlabel_t;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.ngdot.attr.DotNumbers;
+import net.sourceforge.plantuml.ngdot.attr.RecordLabel;
 import net.sourceforge.plantuml.klimt.geom.XPoint2D;
 import net.sourceforge.plantuml.ngdot.layout.LayoutResult.ClusterBox;
 import net.sourceforge.plantuml.ngdot.layout.LayoutResult.EdgeRoute;
 import net.sourceforge.plantuml.ngdot.layout.LayoutResult.NodeBox;
+import net.sourceforge.plantuml.ngdot.layout.LayoutResult.RecordBox;
 import net.sourceforge.plantuml.ngdot.model.DotAttributes;
 import net.sourceforge.plantuml.ngdot.model.DotEdge;
 import net.sourceforge.plantuml.ngdot.model.DotGraph;
@@ -92,9 +98,9 @@ public final class SmetanaLayout {
 
 	// Same reason as in CucaDiagramFileMakerSmetana: layout runs are serialized,
 	// and no monitor in the TeaVM C build.
-<span class="fc" id="L95">	private static final Object LOCK = new Object();</span>
+<span class="fc" id="L101">	private static final Object LOCK = new Object();</span>
 
-<span class="fc" id="L97">	private static final List&lt;String&gt; COMPASS_POINTS = Arrays.asList(&quot;n&quot;, &quot;ne&quot;, &quot;e&quot;, &quot;se&quot;, &quot;s&quot;, &quot;sw&quot;, &quot;w&quot;, &quot;nw&quot;, &quot;c&quot;,</span>
+<span class="fc" id="L103">	private static final List&lt;String&gt; COMPASS_POINTS = Arrays.asList(&quot;n&quot;, &quot;ne&quot;, &quot;e&quot;, &quot;se&quot;, &quot;s&quot;, &quot;sw&quot;, &quot;w&quot;, &quot;nw&quot;, &quot;c&quot;,</span>
 			&quot;_&quot;);
 
 	private final DotGraph graph;
@@ -103,76 +109,79 @@ public final class SmetanaLayout {
 
 	private Globals zz;
 	private ST_Agraph_s root;
-<span class="fc" id="L106">	private final Map&lt;DotNode, ST_Agnode_s&gt; nodes = new LinkedHashMap&lt;DotNode, ST_Agnode_s&gt;();</span>
-<span class="fc" id="L107">	private final Map&lt;DotEdge, ST_Agedge_s&gt; edges = new LinkedHashMap&lt;DotEdge, ST_Agedge_s&gt;();</span>
-<span class="fc" id="L108">	private final Map&lt;DotSubgraph, ST_Agraph_s&gt; clusters = new LinkedHashMap&lt;DotSubgraph, ST_Agraph_s&gt;();</span>
-<span class="fc" id="L109">	private final Map&lt;DotSubgraph, ST_Agraph_s&gt; ranksets = new LinkedHashMap&lt;DotSubgraph, ST_Agraph_s&gt;();</span>
+<span class="fc" id="L112">	private final Map&lt;DotNode, ST_Agnode_s&gt; nodes = new LinkedHashMap&lt;DotNode, ST_Agnode_s&gt;();</span>
+<span class="fc" id="L113">	private final Map&lt;DotEdge, ST_Agedge_s&gt; edges = new LinkedHashMap&lt;DotEdge, ST_Agedge_s&gt;();</span>
+<span class="fc" id="L114">	private final Map&lt;DotSubgraph, ST_Agraph_s&gt; clusters = new LinkedHashMap&lt;DotSubgraph, ST_Agraph_s&gt;();</span>
+<span class="fc" id="L115">	private final Map&lt;DotSubgraph, ST_Agraph_s&gt; ranksets = new LinkedHashMap&lt;DotSubgraph, ST_Agraph_s&gt;();</span>
+	/** For each record node: its port names, and the names given to Smetana. */
+<span class="fc" id="L117">	private final Map&lt;DotNode, Map&lt;String, String&gt;&gt; recordPorts = new HashMap&lt;DotNode, Map&lt;String, String&gt;&gt;();</span>
+	private int recordPortCount;
 
-<span class="fc" id="L111">	private SmetanaLayout(DotGraph graph, LayoutInput input) {</span>
-<span class="fc" id="L112">		this.graph = graph;</span>
-<span class="fc" id="L113">		this.input = input;</span>
-<span class="fc" id="L114">		this.rankdir = Rankdir.fromString(graph.getAttributes().getString(&quot;rankdir&quot;));</span>
-<span class="fc" id="L115">	}</span>
+<span class="fc" id="L120">	private SmetanaLayout(DotGraph graph, LayoutInput input) {</span>
+<span class="fc" id="L121">		this.graph = graph;</span>
+<span class="fc" id="L122">		this.input = input;</span>
+<span class="fc" id="L123">		this.rankdir = Rankdir.fromString(graph.getAttributes().getString(&quot;rankdir&quot;));</span>
+<span class="fc" id="L124">	}</span>
 
 	public static LayoutResult layout(DotGraph graph, LayoutInput input) {
-<span class="fc" id="L118">		final SmetanaLayout layout = new SmetanaLayout(graph, input);</span>
-<span class="pc bpc" id="L119" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
-<span class="nc" id="L120">			return layout.run();</span>
-<span class="fc" id="L121">		synchronized (LOCK) {</span>
-<span class="fc" id="L122">			return layout.run();</span>
+<span class="fc" id="L127">		final SmetanaLayout layout = new SmetanaLayout(graph, input);</span>
+<span class="pc bpc" id="L128" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
+<span class="nc" id="L129">			return layout.run();</span>
+<span class="fc" id="L130">		synchronized (LOCK) {</span>
+<span class="fc" id="L131">			return layout.run();</span>
 		}
 	}
 
 	private LayoutResult run() {
-<span class="fc bfc" id="L127" title="All 2 branches covered.">		if (graph.getNodes().size() == 0)</span>
-<span class="fc" id="L128">			return new LayoutResult(new XDimension2D(0, 0));</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">		if (graph.getNodes().size() == 0)</span>
+<span class="fc" id="L137">			return new LayoutResult(new XDimension2D(0, 0));</span>
 
-<span class="fc" id="L130">		zz = Globals.open();</span>
+<span class="fc" id="L139">		zz = Globals.open();</span>
 		try {
-<span class="fc" id="L132">			root = agopen(zz, new CString(&quot;g&quot;), zz.Agdirected, null);</span>
-<span class="fc" id="L133">			setGraphAttributes();</span>
-<span class="fc" id="L134">			createClusters(graph.getRoot(), root);</span>
-<span class="fc" id="L135">			createNodes();</span>
-<span class="fc" id="L136">			fillRanksets();</span>
-<span class="fc" id="L137">			createEdges();</span>
-<span class="fc" id="L138">			final ST_GVC_s gvc = gvContext(zz);</span>
-<span class="fc" id="L139">			gvLayoutJobs(zz, gvc, root);</span>
-<span class="fc" id="L140">			return extract();</span>
+<span class="fc" id="L141">			root = agopen(zz, new CString(&quot;g&quot;), zz.Agdirected, null);</span>
+<span class="fc" id="L142">			setGraphAttributes();</span>
+<span class="fc" id="L143">			createClusters(graph.getRoot(), root);</span>
+<span class="fc" id="L144">			createNodes();</span>
+<span class="fc" id="L145">			fillRanksets();</span>
+<span class="fc" id="L146">			createEdges();</span>
+<span class="fc" id="L147">			final ST_GVC_s gvc = gvContext(zz);</span>
+<span class="fc" id="L148">			gvLayoutJobs(zz, gvc, root);</span>
+<span class="fc" id="L149">			return extract();</span>
 		} finally {
-<span class="fc" id="L142">			Globals.close();</span>
+<span class="fc" id="L151">			Globals.close();</span>
 		}
 	}
 
 	private void set(ST_Agraph_s g, String name, String value) {
-<span class="fc" id="L147">		agsafeset(zz, g, new CString(name), new CString(value), new CString(&quot;&quot;));</span>
-<span class="fc" id="L148">	}</span>
+<span class="fc" id="L156">		agsafeset(zz, g, new CString(name), new CString(value), new CString(&quot;&quot;));</span>
+<span class="fc" id="L157">	}</span>
 
 	private void set(ST_Agnode_s n, String name, String value) {
-<span class="fc" id="L151">		agsafeset(zz, n, new CString(name), new CString(value), new CString(&quot;&quot;));</span>
-<span class="fc" id="L152">	}</span>
+<span class="fc" id="L160">		agsafeset(zz, n, new CString(name), new CString(value), new CString(&quot;&quot;));</span>
+<span class="fc" id="L161">	}</span>
 
 	private void set(ST_Agedge_s e, String name, String value) {
-<span class="fc" id="L155">		agsafeset(zz, e, new CString(name), new CString(value), new CString(&quot;&quot;));</span>
-<span class="fc" id="L156">	}</span>
+<span class="fc" id="L164">		agsafeset(zz, e, new CString(name), new CString(value), new CString(&quot;&quot;));</span>
+<span class="fc" id="L165">	}</span>
 
 	private static String labelDim(XDimension2D dim) {
-<span class="fc" id="L159">		return Macro.createHackInitDimensionFromLabel((int) Math.ceil(dim.getWidth()), (int) Math.ceil(dim.getHeight()))</span>
-<span class="fc" id="L160">				.getContent();</span>
+<span class="fc" id="L168">		return Macro.createHackInitDimensionFromLabel((int) Math.ceil(dim.getWidth()), (int) Math.ceil(dim.getHeight()))</span>
+<span class="fc" id="L169">				.getContent();</span>
 	}
 
 	private void setGraphAttributes() {
-<span class="fc" id="L164">		final DotAttributes attributes = graph.getAttributes();</span>
-<span class="fc bfc" id="L165" title="All 2 branches covered.">		if (rankdir.isHorizontal())</span>
-<span class="fc" id="L166">			set(root, &quot;rankdir&quot;, &quot;LR&quot;);</span>
+<span class="fc" id="L173">		final DotAttributes attributes = graph.getAttributes();</span>
+<span class="fc bfc" id="L174" title="All 2 branches covered.">		if (rankdir.isHorizontal())</span>
+<span class="fc" id="L175">			set(root, &quot;rankdir&quot;, &quot;LR&quot;);</span>
 
-<span class="fc" id="L168">		final Double nodesep = DotNumbers.parseFirst(attributes.getString(&quot;nodesep&quot;));</span>
-<span class="fc bfc" id="L169" title="All 2 branches covered.">		if (nodesep != null)</span>
-<span class="fc" id="L170">			set(root, &quot;nodesep&quot;, SvekUtils.pixelToInches(Math.max(0.02, nodesep) * 72));</span>
+<span class="fc" id="L177">		final Double nodesep = DotNumbers.parseFirst(attributes.getString(&quot;nodesep&quot;));</span>
+<span class="fc bfc" id="L178" title="All 2 branches covered.">		if (nodesep != null)</span>
+<span class="fc" id="L179">			set(root, &quot;nodesep&quot;, SvekUtils.pixelToInches(Math.max(0.02, nodesep) * 72));</span>
 
-<span class="fc" id="L172">		final Double ranksep = DotNumbers.parseFirst(attributes.getString(&quot;ranksep&quot;));</span>
-<span class="fc bfc" id="L173" title="All 2 branches covered.">		if (ranksep != null)</span>
-<span class="fc" id="L174">			set(root, &quot;ranksep&quot;, SvekUtils.pixelToInches(Math.max(0.02, ranksep) * 72));</span>
-<span class="fc" id="L175">	}</span>
+<span class="fc" id="L181">		final Double ranksep = DotNumbers.parseFirst(attributes.getString(&quot;ranksep&quot;));</span>
+<span class="fc bfc" id="L182" title="All 2 branches covered.">		if (ranksep != null)</span>
+<span class="fc" id="L183">			set(root, &quot;ranksep&quot;, SvekUtils.pixelToInches(Math.max(0.02, ranksep) * 72));</span>
+<span class="fc" id="L184">	}</span>
 
 	/**
 	 * Only clusters are given to Smetana: the other subgraphs are a way to group
@@ -181,45 +190,45 @@ public final class SmetanaLayout {
 	 * cluster.
 	 */
 	private void createClusters(DotSubgraph parent, ST_Agraph_s smetanaParent) {
-<span class="fc bfc" id="L184" title="All 2 branches covered.">		for (DotSubgraph child : parent.getChildren()) {</span>
-<span class="pc bpc" id="L185" title="1 of 4 branches missed.">			if (child.isCluster() &amp;&amp; child.getNodes().size() &gt; 0) {</span>
-<span class="fc" id="L186">				final ST_Agraph_s cluster = agsubg(zz, smetanaParent, new CString(&quot;cluster_&quot; + clusters.size()), true);</span>
-<span class="fc" id="L187">				clusters.put(child, cluster);</span>
-<span class="fc" id="L188">				final XDimension2D label = input.getClusterLabel(child);</span>
-<span class="fc bfc" id="L189" title="All 2 branches covered.">				if (label != null) {</span>
-<span class="fc" id="L190">					set(cluster, &quot;label&quot;, labelDim(label));</span>
+<span class="fc bfc" id="L193" title="All 2 branches covered.">		for (DotSubgraph child : parent.getChildren()) {</span>
+<span class="pc bpc" id="L194" title="1 of 4 branches missed.">			if (child.isCluster() &amp;&amp; child.getNodes().size() &gt; 0) {</span>
+<span class="fc" id="L195">				final ST_Agraph_s cluster = agsubg(zz, smetanaParent, new CString(&quot;cluster_&quot; + clusters.size()), true);</span>
+<span class="fc" id="L196">				clusters.put(child, cluster);</span>
+<span class="fc" id="L197">				final XDimension2D label = input.getClusterLabel(child);</span>
+<span class="fc bfc" id="L198" title="All 2 branches covered.">				if (label != null) {</span>
+<span class="fc" id="L199">					set(cluster, &quot;label&quot;, labelDim(label));</span>
 					// Smetana reserves the space of the label at the top or at the bottom;
 					// labeljust is not ported and is handled by the drawing
-<span class="fc" id="L193">					final String labelloc = child.getAttributes().getString(&quot;labelloc&quot;);</span>
-<span class="pc bpc" id="L194" title="1 of 4 branches missed.">					if (labelloc != null &amp;&amp; labelloc.trim().toLowerCase().startsWith(&quot;b&quot;))</span>
-<span class="fc" id="L195">						set(cluster, &quot;labelloc&quot;, &quot;b&quot;);</span>
+<span class="fc" id="L202">					final String labelloc = child.getAttributes().getString(&quot;labelloc&quot;);</span>
+<span class="pc bpc" id="L203" title="1 of 4 branches missed.">					if (labelloc != null &amp;&amp; labelloc.trim().toLowerCase().startsWith(&quot;b&quot;))</span>
+<span class="fc" id="L204">						set(cluster, &quot;labelloc&quot;, &quot;b&quot;);</span>
 				}
-<span class="fc" id="L197">				createClusters(child, cluster);</span>
-<span class="fc" id="L198">			} else {</span>
-<span class="fc" id="L199">				final String rank = rankKind(child);</span>
-<span class="pc bpc" id="L200" title="1 of 2 branches missed.">				if (rank != null) {</span>
-<span class="fc" id="L201">					final ST_Agraph_s rankset = agsubg(zz, smetanaParent, new CString(&quot;rank_&quot; + ranksets.size()),</span>
+<span class="fc" id="L206">				createClusters(child, cluster);</span>
+<span class="fc" id="L207">			} else {</span>
+<span class="fc" id="L208">				final String rank = rankKind(child);</span>
+<span class="pc bpc" id="L209" title="1 of 2 branches missed.">				if (rank != null) {</span>
+<span class="fc" id="L210">					final ST_Agraph_s rankset = agsubg(zz, smetanaParent, new CString(&quot;rank_&quot; + ranksets.size()),</span>
 							true);
-<span class="fc" id="L203">					set(rankset, &quot;rank&quot;, rank);</span>
-<span class="fc" id="L204">					ranksets.put(child, rankset);</span>
+<span class="fc" id="L212">					set(rankset, &quot;rank&quot;, rank);</span>
+<span class="fc" id="L213">					ranksets.put(child, rankset);</span>
 				}
-<span class="fc" id="L206">				createClusters(child, smetanaParent);</span>
+<span class="fc" id="L215">				createClusters(child, smetanaParent);</span>
 			}
-<span class="fc" id="L208">		}</span>
-<span class="fc" id="L209">	}</span>
+<span class="fc" id="L217">		}</span>
+<span class="fc" id="L218">	}</span>
 
 	/**
 	 * The {@code rank} of a plain subgraph, when it is one that Graphviz knows
 	 * ({@code same}, {@code min}, {@code max}, {@code source}, {@code sink}).
 	 */
 	private static String rankKind(DotSubgraph subgraph) {
-<span class="fc" id="L216">		final String rank = subgraph.getAttributes().getString(&quot;rank&quot;);</span>
-<span class="pc bpc" id="L217" title="1 of 2 branches missed.">		if (rank == null)</span>
-<span class="nc" id="L218">			return null;</span>
-<span class="fc" id="L219">		final String s = rank.trim().toLowerCase();</span>
-<span class="pc bpc" id="L220" title="1 of 10 branches missed.">		if (s.equals(&quot;same&quot;) || s.equals(&quot;min&quot;) || s.equals(&quot;max&quot;) || s.equals(&quot;source&quot;) || s.equals(&quot;sink&quot;))</span>
-<span class="fc" id="L221">			return s;</span>
-<span class="nc" id="L222">		return null;</span>
+<span class="fc" id="L225">		final String rank = subgraph.getAttributes().getString(&quot;rank&quot;);</span>
+<span class="pc bpc" id="L226" title="1 of 2 branches missed.">		if (rank == null)</span>
+<span class="nc" id="L227">			return null;</span>
+<span class="fc" id="L228">		final String s = rank.trim().toLowerCase();</span>
+<span class="pc bpc" id="L229" title="1 of 10 branches missed.">		if (s.equals(&quot;same&quot;) || s.equals(&quot;min&quot;) || s.equals(&quot;max&quot;) || s.equals(&quot;source&quot;) || s.equals(&quot;sink&quot;))</span>
+<span class="fc" id="L230">			return s;</span>
+<span class="nc" id="L231">		return null;</span>
 	}
 
 	/**
@@ -228,101 +237,197 @@ public final class SmetanaLayout {
 	 * another cluster than the one holding the subgraph is left out.
 	 */
 	private void fillRanksets() {
-<span class="fc bfc" id="L231" title="All 2 branches covered.">		for (Map.Entry&lt;DotSubgraph, ST_Agraph_s&gt; ent : ranksets.entrySet()) {</span>
-<span class="fc" id="L232">			final ST_Agraph_s parent = agparent(ent.getValue());</span>
-<span class="fc bfc" id="L233" title="All 2 branches covered.">			for (DotNode node : ent.getKey().getNodes())</span>
-<span class="pc bpc" id="L234" title="1 of 2 branches missed.">				if (ownerCluster(node) == parent)</span>
-<span class="fc" id="L235">					agsubnode(zz, ent.getValue(), nodes.get(node), true);</span>
-<span class="fc" id="L236">		}</span>
-<span class="fc" id="L237">	}</span>
+<span class="fc bfc" id="L240" title="All 2 branches covered.">		for (Map.Entry&lt;DotSubgraph, ST_Agraph_s&gt; ent : ranksets.entrySet()) {</span>
+<span class="fc" id="L241">			final ST_Agraph_s parent = agparent(ent.getValue());</span>
+<span class="fc bfc" id="L242" title="All 2 branches covered.">			for (DotNode node : ent.getKey().getNodes())</span>
+<span class="pc bpc" id="L243" title="1 of 2 branches missed.">				if (ownerCluster(node) == parent)</span>
+<span class="fc" id="L244">					agsubnode(zz, ent.getValue(), nodes.get(node), true);</span>
+<span class="fc" id="L245">		}</span>
+<span class="fc" id="L246">	}</span>
 
 	/**
 	 * A node belongs to at most one cluster chain: as in Graphviz, a node listed
 	 * in two sibling clusters stays in the first one.
 	 */
 	private ST_Agraph_s ownerCluster(DotNode node) {
-<span class="fc" id="L244">		ST_Agraph_s result = root;</span>
-<span class="fc" id="L245">		DotSubgraph current = null;</span>
-<span class="fc bfc" id="L246" title="All 2 branches covered.">		for (Map.Entry&lt;DotSubgraph, ST_Agraph_s&gt; ent : clusters.entrySet()) {</span>
-<span class="fc" id="L247">			final DotSubgraph cluster = ent.getKey();</span>
-<span class="fc bfc" id="L248" title="All 2 branches covered.">			if (cluster.contains(node) == false)</span>
-<span class="fc" id="L249">				continue;</span>
-<span class="pc bpc" id="L250" title="3 of 4 branches missed.">			if (current == null || isAncestor(current, cluster)) {</span>
-<span class="fc" id="L251">				current = cluster;</span>
-<span class="fc" id="L252">				result = ent.getValue();</span>
+<span class="fc" id="L253">		ST_Agraph_s result = root;</span>
+<span class="fc" id="L254">		DotSubgraph current = null;</span>
+<span class="fc bfc" id="L255" title="All 2 branches covered.">		for (Map.Entry&lt;DotSubgraph, ST_Agraph_s&gt; ent : clusters.entrySet()) {</span>
+<span class="fc" id="L256">			final DotSubgraph cluster = ent.getKey();</span>
+<span class="fc bfc" id="L257" title="All 2 branches covered.">			if (cluster.contains(node) == false)</span>
+<span class="fc" id="L258">				continue;</span>
+<span class="pc bpc" id="L259" title="3 of 4 branches missed.">			if (current == null || isAncestor(current, cluster)) {</span>
+<span class="fc" id="L260">				current = cluster;</span>
+<span class="fc" id="L261">				result = ent.getValue();</span>
 			}
-<span class="fc" id="L254">		}</span>
-<span class="fc" id="L255">		return result;</span>
+<span class="fc" id="L263">		}</span>
+<span class="fc" id="L264">		return result;</span>
 	}
 
 	private static boolean isAncestor(DotSubgraph ancestor, DotSubgraph child) {
-<span class="nc bnc" id="L259" title="All 2 branches missed.">		for (DotSubgraph s = child.getParent(); s != null; s = s.getParent())</span>
-<span class="nc bnc" id="L260" title="All 2 branches missed.">			if (s == ancestor)</span>
-<span class="nc" id="L261">				return true;</span>
-<span class="nc" id="L262">		return false;</span>
+<span class="nc bnc" id="L268" title="All 2 branches missed.">		for (DotSubgraph s = child.getParent(); s != null; s = s.getParent())</span>
+<span class="nc bnc" id="L269" title="All 2 branches missed.">			if (s == ancestor)</span>
+<span class="nc" id="L270">				return true;</span>
+<span class="nc" id="L271">		return false;</span>
 	}
 
 	private void createNodes() {
-<span class="fc bfc" id="L266" title="All 2 branches covered.">		for (DotNode node : graph.getNodes()) {</span>
-<span class="fc" id="L267">			final ST_Agnode_s n = agnode(zz, ownerCluster(node), new CString(&quot;n&quot; + nodes.size()), true);</span>
-<span class="fc" id="L268">			nodes.put(node, n);</span>
-<span class="fc" id="L269">			final XDimension2D size = input.getNodeSize(node);</span>
-<span class="fc bfc" id="L270" title="All 2 branches covered.">			set(n, &quot;shape&quot;, input.getNodeOutline(node) == LayoutInput.Outline.BOX ? &quot;box&quot; : &quot;ellipse&quot;);</span>
-			// Without an explicit empty label, Smetana sizes the node for its name
-<span class="fc" id="L272">			set(n, &quot;label&quot;, &quot;&quot;);</span>
-<span class="fc" id="L273">			set(n, &quot;fixedsize&quot;, &quot;true&quot;);</span>
-<span class="fc" id="L274">			set(n, &quot;width&quot;, SvekUtils.pixelToInches(size.getWidth()));</span>
-<span class="fc" id="L275">			set(n, &quot;height&quot;, SvekUtils.pixelToInches(size.getHeight()));</span>
-<span class="fc" id="L276">			final String group = node.getAttributes().getString(&quot;group&quot;);</span>
-<span class="pc bpc" id="L277" title="1 of 4 branches missed.">			if (group != null &amp;&amp; group.length() &gt; 0)</span>
-<span class="fc" id="L278">				set(n, &quot;group&quot;, group);</span>
-<span class="fc" id="L279">		}</span>
-<span class="fc" id="L280">	}</span>
+<span class="fc bfc" id="L275" title="All 2 branches covered.">		for (DotNode node : graph.getNodes()) {</span>
+<span class="fc" id="L276">			final ST_Agnode_s n = agnode(zz, ownerCluster(node), new CString(&quot;n&quot; + nodes.size()), true);</span>
+<span class="fc" id="L277">			nodes.put(node, n);</span>
+<span class="fc" id="L278">			final XDimension2D size = input.getNodeSize(node);</span>
+<span class="fc" id="L279">			final RecordLabel record = input.getRecord(node);</span>
+<span class="fc bfc" id="L280" title="All 2 branches covered.">			if (record != null) {</span>
+				// Smetana lays the fields out (record_init) and finds the ports
+				// (record_port): it is given the size of each text, and the size of the
+				// node as a minimum
+<span class="fc" id="L284">				final Map&lt;String, String&gt; ports = new HashMap&lt;String, String&gt;();</span>
+<span class="fc" id="L285">				recordPorts.put(node, ports);</span>
+<span class="fc" id="L286">				set(n, &quot;shape&quot;, &quot;record&quot;);</span>
+<span class="fc" id="L287">				set(n, &quot;label&quot;, recordLabel(record, input.getRecordFieldSizes(node), ports));</span>
+<span class="fc" id="L288">			} else {</span>
+<span class="fc bfc" id="L289" title="All 2 branches covered.">				set(n, &quot;shape&quot;, input.getNodeOutline(node) == LayoutInput.Outline.BOX ? &quot;box&quot; : &quot;ellipse&quot;);</span>
+				// Without an explicit empty label, Smetana sizes the node for its name
+<span class="fc" id="L291">				set(n, &quot;label&quot;, &quot;&quot;);</span>
+<span class="fc" id="L292">				set(n, &quot;fixedsize&quot;, &quot;true&quot;);</span>
+			}
+<span class="fc" id="L294">			set(n, &quot;width&quot;, SvekUtils.pixelToInches(size.getWidth()));</span>
+<span class="fc" id="L295">			set(n, &quot;height&quot;, SvekUtils.pixelToInches(size.getHeight()));</span>
+<span class="fc" id="L296">			final String group = node.getAttributes().getString(&quot;group&quot;);</span>
+<span class="pc bpc" id="L297" title="1 of 4 branches missed.">			if (group != null &amp;&amp; group.length() &gt; 0)</span>
+<span class="fc" id="L298">				set(n, &quot;group&quot;, group);</span>
+<span class="fc" id="L299">		}</span>
+<span class="fc" id="L300">	}</span>
+
+	/**
+	 * The label given to Smetana for a record: the same fields, each text being
+	 * replaced by its dimension and each port by a generated name, so that no
+	 * escape is left (they are not ported in parse_reclbl).
+	 * &lt;p&gt;
+	 * BT and RL are computed as TB and LR then mirrored: the lists that the
+	 * mirror turns around are written backwards, so that the record is read in
+	 * the right order once mirrored, as Graphviz draws it.
+	 */
+	private String recordLabel(RecordLabel record, List&lt;XDimension2D&gt; fieldSizes, Map&lt;String, String&gt; ports) {
+<span class="fc" id="L312">		final Map&lt;RecordLabel, XDimension2D&gt; sizes = new IdentityHashMap&lt;RecordLabel, XDimension2D&gt;();</span>
+<span class="fc" id="L313">		final List&lt;RecordLabel&gt; leaves = record.getLeaves();</span>
+<span class="fc bfc" id="L314" title="All 2 branches covered.">		for (int i = 0; i &lt; leaves.size(); i++)</span>
+<span class="fc" id="L315">			sizes.put(leaves.get(i), fieldSizes.get(i));</span>
+<span class="fc" id="L316">		final StringBuilder sb = new StringBuilder();</span>
+<span class="fc" id="L317">		appendRecordField(sb, record, sizes, ports, true);</span>
+<span class="fc" id="L318">		return sb.toString();</span>
+	}
+
+	private void appendRecordField(StringBuilder sb, RecordLabel field, Map&lt;RecordLabel, XDimension2D&gt; sizes,
+			Map&lt;String, String&gt; ports, boolean top) {
+<span class="fc bfc" id="L323" title="All 2 branches covered.">		if (field.isLeaf()) {</span>
+<span class="fc" id="L324">			final String port = field.getPort();</span>
+<span class="fc bfc" id="L325" title="All 2 branches covered.">			if (port != null) {</span>
+<span class="fc" id="L326">				final String name = &quot;p&quot; + recordPortCount++;</span>
+<span class="fc" id="L327">				sb.append('&lt;').append(name).append('&gt;');</span>
+				// As map_rec_port, the first field with that name wins
+<span class="pc bpc" id="L329" title="1 of 2 branches missed.">				if (ports.containsKey(port) == false)</span>
+<span class="fc" id="L330">					ports.put(port, name);</span>
+			}
+<span class="fc" id="L332">			sb.append(labelDim(sizes.get(field)));</span>
+<span class="fc" id="L333">			return;</span>
+		}
+<span class="fc bfc" id="L335" title="All 2 branches covered.">		if (top == false)</span>
+<span class="fc" id="L336">			sb.append('{');</span>
+<span class="fc" id="L337">		final List&lt;RecordLabel&gt; fields = smetanaOrder(field);</span>
+<span class="fc bfc" id="L338" title="All 2 branches covered.">		for (int i = 0; i &lt; fields.size(); i++) {</span>
+<span class="fc bfc" id="L339" title="All 2 branches covered.">			if (i &gt; 0)</span>
+<span class="fc" id="L340">				sb.append('|');</span>
+<span class="fc" id="L341">			appendRecordField(sb, fields.get(i), sizes, ports, false);</span>
+		}
+<span class="fc bfc" id="L343" title="All 2 branches covered.">		if (top == false)</span>
+<span class="fc" id="L344">			sb.append('}');</span>
+<span class="fc" id="L345">	}</span>
+
+	private boolean isMirrored(RecordLabel list) {
+<span class="fc bfc" id="L348" title="All 2 branches covered.">		if (rankdir == Rankdir.RL)</span>
+<span class="fc" id="L349">			return list.isLeftToRight();</span>
+<span class="fc bfc" id="L350" title="All 2 branches covered.">		if (rankdir == Rankdir.BT)</span>
+<span class="fc bfc" id="L351" title="All 2 branches covered.">			return list.isLeftToRight() == false;</span>
+<span class="fc" id="L352">		return false;</span>
+	}
+
+	/** The fields of a list in the order they are given to Smetana. */
+	private List&lt;RecordLabel&gt; smetanaOrder(RecordLabel list) {
+<span class="fc" id="L357">		final List&lt;RecordLabel&gt; result = new ArrayList&lt;RecordLabel&gt;(list.getFields());</span>
+<span class="fc bfc" id="L358" title="All 2 branches covered.">		if (isMirrored(list))</span>
+<span class="fc" id="L359">			Collections.reverse(result);</span>
+<span class="fc" id="L360">		return result;</span>
+	}
 
 	private void createEdges() {
-<span class="fc bfc" id="L283" title="All 2 branches covered.">		for (DotEdge edge : graph.getEdges()) {</span>
-<span class="fc" id="L284">			final ST_Agedge_s e = agedge(zz, root, nodes.get(edge.getTail()), nodes.get(edge.getHead()), null, true);</span>
-<span class="fc" id="L285">			edges.put(edge, e);</span>
+<span class="fc bfc" id="L364" title="All 2 branches covered.">		for (DotEdge edge : graph.getEdges()) {</span>
+<span class="fc" id="L365">			final ST_Agedge_s e = agedge(zz, root, nodes.get(edge.getTail()), nodes.get(edge.getHead()), null, true);</span>
+<span class="fc" id="L366">			edges.put(edge, e);</span>
 			// The arrows are clipped by BezierClip and drawn by PlantUML. Both ends must
 			// be set: Smetana's arrow_flags puts a normal arrow at both ends by default.
-<span class="fc" id="L288">			set(e, &quot;arrowhead&quot;, &quot;none&quot;);</span>
-<span class="fc" id="L289">			set(e, &quot;arrowtail&quot;, &quot;none&quot;);</span>
+<span class="fc" id="L369">			set(e, &quot;arrowhead&quot;, &quot;none&quot;);</span>
+<span class="fc" id="L370">			set(e, &quot;arrowtail&quot;, &quot;none&quot;);</span>
 
-<span class="fc" id="L291">			final DotAttributes attributes = edge.getAttributes();</span>
-<span class="fc" id="L292">			final Double weight = DotNumbers.parseFirst(attributes.getString(&quot;weight&quot;));</span>
-<span class="fc bfc" id="L293" title="All 2 branches covered.">			if (weight != null)</span>
-<span class="fc" id="L294">				set(e, &quot;weight&quot;, &quot;&quot; + Math.max(0, Math.round(weight)));</span>
+<span class="fc" id="L372">			final DotAttributes attributes = edge.getAttributes();</span>
+<span class="fc" id="L373">			final Double weight = DotNumbers.parseFirst(attributes.getString(&quot;weight&quot;));</span>
+<span class="fc bfc" id="L374" title="All 2 branches covered.">			if (weight != null)</span>
+<span class="fc" id="L375">				set(e, &quot;weight&quot;, &quot;&quot; + Math.max(0, Math.round(weight)));</span>
 
-<span class="fc" id="L296">			final Double minlen = DotNumbers.parseFirst(attributes.getString(&quot;minlen&quot;));</span>
-<span class="fc bfc" id="L297" title="All 2 branches covered.">			if (minlen != null)</span>
-<span class="fc" id="L298">				set(e, &quot;minlen&quot;, &quot;&quot; + Math.max(0, Math.round(minlen)));</span>
+<span class="fc" id="L377">			final Double minlen = DotNumbers.parseFirst(attributes.getString(&quot;minlen&quot;));</span>
+<span class="fc bfc" id="L378" title="All 2 branches covered.">			if (minlen != null)</span>
+<span class="fc" id="L379">				set(e, &quot;minlen&quot;, &quot;&quot; + Math.max(0, Math.round(minlen)));</span>
 
-<span class="fc" id="L300">			final String constraint = attributes.getString(&quot;constraint&quot;);</span>
-<span class="pc bpc" id="L301" title="1 of 4 branches missed.">			if (constraint != null &amp;&amp; DotNumbers.isFalse(constraint))</span>
-<span class="fc" id="L302">				set(e, &quot;constraint&quot;, &quot;false&quot;);</span>
+<span class="fc" id="L381">			final String constraint = attributes.getString(&quot;constraint&quot;);</span>
+<span class="pc bpc" id="L382" title="1 of 4 branches missed.">			if (constraint != null &amp;&amp; DotNumbers.isFalse(constraint))</span>
+<span class="fc" id="L383">				set(e, &quot;constraint&quot;, &quot;false&quot;);</span>
 
-<span class="fc" id="L304">			final XDimension2D label = input.getEdgeLabel(edge);</span>
-<span class="fc bfc" id="L305" title="All 2 branches covered.">			if (label != null)</span>
-<span class="fc" id="L306">				set(e, &quot;label&quot;, labelDim(label));</span>
+<span class="fc" id="L385">			final XDimension2D label = input.getEdgeLabel(edge);</span>
+<span class="fc bfc" id="L386" title="All 2 branches covered.">			if (label != null)</span>
+<span class="fc" id="L387">				set(e, &quot;label&quot;, labelDim(label));</span>
 
 			// The ports of a loop would need selfTop/selfLeft/selfBottom, which are not
 			// ported yet: a loop is always drawn on the right of its node
-<span class="fc bfc" id="L310" title="All 2 branches covered.">			if (edge.getTail() != edge.getHead()) {</span>
-<span class="fc" id="L311">				final String tailport = compass(edge.getTailPort());</span>
-<span class="fc bfc" id="L312" title="All 2 branches covered.">				if (tailport != null)</span>
-<span class="fc" id="L313">					set(e, &quot;tailport&quot;, tailport);</span>
-<span class="fc" id="L314">				final String headport = compass(edge.getHeadPort());</span>
-<span class="fc bfc" id="L315" title="All 2 branches covered.">				if (headport != null)</span>
-<span class="fc" id="L316">					set(e, &quot;headport&quot;, headport);</span>
+<span class="fc bfc" id="L391" title="All 2 branches covered.">			if (edge.getTail() != edge.getHead()) {</span>
+<span class="fc" id="L392">				final String tailport = port(edge.getTail(), edge.getTailPort());</span>
+<span class="fc bfc" id="L393" title="All 2 branches covered.">				if (tailport != null)</span>
+<span class="fc" id="L394">					set(e, &quot;tailport&quot;, tailport);</span>
+<span class="fc" id="L395">				final String headport = port(edge.getHead(), edge.getHeadPort());</span>
+<span class="fc bfc" id="L396" title="All 2 branches covered.">				if (headport != null)</span>
+<span class="fc" id="L397">					set(e, &quot;headport&quot;, headport);</span>
 			}
 
 			// Shapes unknown to Smetana: route up to the center, PlantUML clips
-<span class="fc bfc" id="L320" title="All 2 branches covered.">			if (input.getContour(edge.getTail()) != null)</span>
-<span class="fc" id="L321">				set(e, &quot;tailclip&quot;, &quot;false&quot;);</span>
-<span class="fc bfc" id="L322" title="All 2 branches covered.">			if (input.getContour(edge.getHead()) != null)</span>
-<span class="fc" id="L323">				set(e, &quot;headclip&quot;, &quot;false&quot;);</span>
-<span class="fc" id="L324">		}</span>
-<span class="fc" id="L325">	}</span>
+<span class="fc bfc" id="L401" title="All 2 branches covered.">			if (input.getContour(edge.getTail()) != null)</span>
+<span class="fc" id="L402">				set(e, &quot;tailclip&quot;, &quot;false&quot;);</span>
+<span class="fc bfc" id="L403" title="All 2 branches covered.">			if (input.getContour(edge.getHead()) != null)</span>
+<span class="fc" id="L404">				set(e, &quot;headclip&quot;, &quot;false&quot;);</span>
+<span class="fc" id="L405">		}</span>
+<span class="fc" id="L406">	}</span>
+
+	/**
+	 * The port given to Smetana for an end of an edge, or {@code null}. On a
+	 * record, as in record_port, the name of a field is looked up first
+	 * ({@code &quot;f1&quot;}, {@code &quot;f1:ne&quot;}); otherwise the port is a compass point.
+	 */
+	private String port(DotNode node, String port) {
+<span class="fc bfc" id="L414" title="All 2 branches covered.">		if (port == null)</span>
+<span class="fc" id="L415">			return null;</span>
+<span class="fc" id="L416">		final Map&lt;String, String&gt; ports = recordPorts.get(node);</span>
+<span class="fc bfc" id="L417" title="All 2 branches covered.">		if (ports != null) {</span>
+<span class="fc" id="L418">			final String s = port.trim();</span>
+<span class="fc" id="L419">			final int colon = s.indexOf(':');</span>
+<span class="fc bfc" id="L420" title="All 2 branches covered.">			final String name = colon == -1 ? s : s.substring(0, colon);</span>
+<span class="fc" id="L421">			final String field = ports.get(name);</span>
+<span class="fc bfc" id="L422" title="All 2 branches covered.">			if (field != null) {</span>
+<span class="fc bfc" id="L423" title="All 2 branches covered.">				if (colon == -1)</span>
+<span class="fc" id="L424">					return field;</span>
+<span class="fc" id="L425">				final String compass = compass(s.substring(colon + 1));</span>
+<span class="pc bpc" id="L426" title="1 of 2 branches missed.">				return compass == null ? field : field + &quot;:&quot; + compass;</span>
+			}
+		}
+<span class="fc" id="L429">		return compass(port);</span>
+	}
 
 	/**
 	 * The compass point of a port ({@code &quot;ne&quot;}, {@code &quot;p1:ne&quot;}...), or
@@ -331,19 +436,19 @@ public final class SmetanaLayout {
 	 * are mirrored first.
 	 */
 	private String compass(String port) {
-<span class="fc bfc" id="L334" title="All 2 branches covered.">		if (port == null)</span>
-<span class="fc" id="L335">			return null;</span>
-<span class="fc" id="L336">		String s = port.trim().toLowerCase();</span>
-<span class="fc" id="L337">		final int colon = s.lastIndexOf(':');</span>
-<span class="fc bfc" id="L338" title="All 2 branches covered.">		if (colon != -1)</span>
-<span class="fc" id="L339">			s = s.substring(colon + 1);</span>
-<span class="pc bpc" id="L340" title="1 of 2 branches missed.">		if (COMPASS_POINTS.contains(s) == false)</span>
-<span class="nc" id="L341">			return null;</span>
-<span class="fc bfc" id="L342" title="All 2 branches covered.">		if (rankdir == Rankdir.BT)</span>
-<span class="fc" id="L343">			s = s.replace('n', 'x').replace('s', 'n').replace('x', 's');</span>
-<span class="pc bpc" id="L344" title="1 of 2 branches missed.">		else if (rankdir == Rankdir.RL)</span>
-<span class="nc" id="L345">			s = s.replace('e', 'x').replace('w', 'e').replace('x', 'w');</span>
-<span class="fc" id="L346">		return s;</span>
+<span class="pc bpc" id="L439" title="1 of 2 branches missed.">		if (port == null)</span>
+<span class="nc" id="L440">			return null;</span>
+<span class="fc" id="L441">		String s = port.trim().toLowerCase();</span>
+<span class="fc" id="L442">		final int colon = s.lastIndexOf(':');</span>
+<span class="fc bfc" id="L443" title="All 2 branches covered.">		if (colon != -1)</span>
+<span class="fc" id="L444">			s = s.substring(colon + 1);</span>
+<span class="pc bpc" id="L445" title="1 of 2 branches missed.">		if (COMPASS_POINTS.contains(s) == false)</span>
+<span class="nc" id="L446">			return null;</span>
+<span class="fc bfc" id="L447" title="All 2 branches covered.">		if (rankdir == Rankdir.BT)</span>
+<span class="fc" id="L448">			s = s.replace('n', 'x').replace('s', 'n').replace('x', 's');</span>
+<span class="fc bfc" id="L449" title="All 2 branches covered.">		else if (rankdir == Rankdir.RL)</span>
+<span class="fc" id="L450">			s = s.replace('e', 'x').replace('w', 'e').replace('x', 'w');</span>
+<span class="fc" id="L451">		return s;</span>
 	}
 
 	// ------------------------------------------------------------------
@@ -356,94 +461,122 @@ public final class SmetanaLayout {
 
 	private XPoint2D transform(double x, double y) {
 		// Smetana has Y going up. TB is drawn mirrored, BT as is; RL is LR mirrored.
-<span class="fc" id="L359">		double tx = x - minX;</span>
-<span class="fc" id="L360">		double ty = maxY - y;</span>
-<span class="fc bfc" id="L361" title="All 2 branches covered.">		if (rankdir == Rankdir.BT)</span>
-<span class="fc" id="L362">			ty = y - minY;</span>
-<span class="fc bfc" id="L363" title="All 2 branches covered.">		if (rankdir == Rankdir.RL)</span>
-<span class="fc" id="L364">			tx = maxX - x;</span>
-<span class="fc" id="L365">		return new XPoint2D(tx, ty);</span>
+<span class="fc" id="L464">		double tx = x - minX;</span>
+<span class="fc" id="L465">		double ty = maxY - y;</span>
+<span class="fc bfc" id="L466" title="All 2 branches covered.">		if (rankdir == Rankdir.BT)</span>
+<span class="fc" id="L467">			ty = y - minY;</span>
+<span class="fc bfc" id="L468" title="All 2 branches covered.">		if (rankdir == Rankdir.RL)</span>
+<span class="fc" id="L469">			tx = maxX - x;</span>
+<span class="fc" id="L470">		return new XPoint2D(tx, ty);</span>
 	}
 
 	private XPoint2D transform(ST_pointf pt) {
-<span class="fc" id="L369">		return transform(pt.x, pt.y);</span>
+<span class="fc" id="L474">		return transform(pt.x, pt.y);</span>
 	}
 
 	private LayoutResult extract() {
-<span class="fc" id="L373">		final ST_Agraphinfo_t info = (ST_Agraphinfo_t) root.data;</span>
-<span class="fc" id="L374">		minX = info.bb.LL.x;</span>
-<span class="fc" id="L375">		minY = info.bb.LL.y;</span>
-<span class="fc" id="L376">		maxX = info.bb.UR.x;</span>
-<span class="fc" id="L377">		maxY = info.bb.UR.y;</span>
+<span class="fc" id="L478">		final ST_Agraphinfo_t info = (ST_Agraphinfo_t) root.data;</span>
+<span class="fc" id="L479">		minX = info.bb.LL.x;</span>
+<span class="fc" id="L480">		minY = info.bb.LL.y;</span>
+<span class="fc" id="L481">		maxX = info.bb.UR.x;</span>
+<span class="fc" id="L482">		maxY = info.bb.UR.y;</span>
 
-<span class="fc" id="L379">		final LayoutResult result = new LayoutResult(new XDimension2D(maxX - minX, maxY - minY));</span>
+<span class="fc" id="L484">		final LayoutResult result = new LayoutResult(new XDimension2D(maxX - minX, maxY - minY));</span>
 
-<span class="fc bfc" id="L381" title="All 2 branches covered.">		for (Map.Entry&lt;DotNode, ST_Agnode_s&gt; ent : nodes.entrySet()) {</span>
-<span class="fc" id="L382">			final ST_Agnodeinfo_t data = (ST_Agnodeinfo_t) ent.getValue().data;</span>
-<span class="fc" id="L383">			final XPoint2D center = transform(data.coord.x, data.coord.y);</span>
-<span class="fc" id="L384">			result.put(ent.getKey(), new NodeBox(center, new XDimension2D(data.width * 72, data.height * 72)));</span>
-<span class="fc" id="L385">		}</span>
+<span class="fc bfc" id="L486" title="All 2 branches covered.">		for (Map.Entry&lt;DotNode, ST_Agnode_s&gt; ent : nodes.entrySet()) {</span>
+<span class="fc" id="L487">			final ST_Agnodeinfo_t data = (ST_Agnodeinfo_t) ent.getValue().data;</span>
+<span class="fc" id="L488">			final XPoint2D center = transform(data.coord.x, data.coord.y);</span>
+<span class="fc" id="L489">			RecordBox record = null;</span>
+<span class="fc" id="L490">			final RecordLabel label = input.getRecord(ent.getKey());</span>
+<span class="pc bpc" id="L491" title="1 of 4 branches missed.">			if (label != null &amp;&amp; data.shape_info instanceof ST_field_t)</span>
+<span class="fc" id="L492">				record = recordBox(label, (ST_field_t) data.shape_info, data.coord);</span>
+<span class="fc" id="L493">			result.put(ent.getKey(), new NodeBox(center, new XDimension2D(data.width * 72, data.height * 72), record));</span>
+<span class="fc" id="L494">		}</span>
 
-<span class="fc bfc" id="L387" title="All 2 branches covered.">		for (Map.Entry&lt;DotEdge, ST_Agedge_s&gt; ent : edges.entrySet()) {</span>
-<span class="fc" id="L388">			final EdgeRoute route = extractEdge(ent.getKey(), (ST_Agedgeinfo_t) ent.getValue().data, result);</span>
-<span class="pc bpc" id="L389" title="1 of 2 branches missed.">			if (route != null)</span>
-<span class="fc" id="L390">				result.put(ent.getKey(), route);</span>
-<span class="fc" id="L391">		}</span>
+<span class="fc bfc" id="L496" title="All 2 branches covered.">		for (Map.Entry&lt;DotEdge, ST_Agedge_s&gt; ent : edges.entrySet()) {</span>
+<span class="fc" id="L497">			final EdgeRoute route = extractEdge(ent.getKey(), (ST_Agedgeinfo_t) ent.getValue().data, result);</span>
+<span class="pc bpc" id="L498" title="1 of 2 branches missed.">			if (route != null)</span>
+<span class="fc" id="L499">				result.put(ent.getKey(), route);</span>
+<span class="fc" id="L500">		}</span>
 
-<span class="fc bfc" id="L393" title="All 2 branches covered.">		for (Map.Entry&lt;DotSubgraph, ST_Agraph_s&gt; ent : clusters.entrySet()) {</span>
-<span class="fc" id="L394">			final ST_Agraphinfo_t data = (ST_Agraphinfo_t) ent.getValue().data;</span>
-<span class="fc" id="L395">			final XPoint2D a = transform(data.bb.LL.x, data.bb.LL.y);</span>
-<span class="fc" id="L396">			final XPoint2D b = transform(data.bb.UR.x, data.bb.UR.y);</span>
-<span class="fc" id="L397">			final XPoint2D topLeft = new XPoint2D(Math.min(a.getX(), b.getX()), Math.min(a.getY(), b.getY()));</span>
-<span class="fc" id="L398">			final XDimension2D size = new XDimension2D(Math.abs(a.getX() - b.getX()), Math.abs(a.getY() - b.getY()));</span>
-<span class="fc" id="L399">			XPoint2D labelCenter = null;</span>
-<span class="fc" id="L400">			final ST_textlabel_t label = data.label;</span>
-<span class="fc bfc" id="L401" title="All 2 branches covered.">			if (label != null)</span>
-<span class="fc" id="L402">				labelCenter = transform(label.pos);</span>
-<span class="fc" id="L403">			result.put(ent.getKey(), new ClusterBox(topLeft, size, labelCenter));</span>
-<span class="fc" id="L404">		}</span>
-<span class="fc" id="L405">		return result;</span>
+<span class="fc bfc" id="L502" title="All 2 branches covered.">		for (Map.Entry&lt;DotSubgraph, ST_Agraph_s&gt; ent : clusters.entrySet()) {</span>
+<span class="fc" id="L503">			final ST_Agraphinfo_t data = (ST_Agraphinfo_t) ent.getValue().data;</span>
+<span class="fc" id="L504">			final XPoint2D a = transform(data.bb.LL.x, data.bb.LL.y);</span>
+<span class="fc" id="L505">			final XPoint2D b = transform(data.bb.UR.x, data.bb.UR.y);</span>
+<span class="fc" id="L506">			final XPoint2D topLeft = new XPoint2D(Math.min(a.getX(), b.getX()), Math.min(a.getY(), b.getY()));</span>
+<span class="fc" id="L507">			final XDimension2D size = new XDimension2D(Math.abs(a.getX() - b.getX()), Math.abs(a.getY() - b.getY()));</span>
+<span class="fc" id="L508">			XPoint2D labelCenter = null;</span>
+<span class="fc" id="L509">			final ST_textlabel_t label = data.label;</span>
+<span class="fc bfc" id="L510" title="All 2 branches covered.">			if (label != null)</span>
+<span class="fc" id="L511">				labelCenter = transform(label.pos);</span>
+<span class="fc" id="L512">			result.put(ent.getKey(), new ClusterBox(topLeft, size, labelCenter));</span>
+<span class="fc" id="L513">		}</span>
+<span class="fc" id="L514">		return result;</span>
+	}
+
+	/**
+	 * Reads back the boxes of the fields of a record, which Smetana gives
+	 * relative to the center of the node. Returns {@code null} if the fields do
+	 * not match the label.
+	 */
+	private RecordBox recordBox(RecordLabel field, ST_field_t f, ST_pointf center) {
+<span class="fc" id="L523">		final XPoint2D a = transform(center.x + f.b.LL.x, center.y + f.b.LL.y);</span>
+<span class="fc" id="L524">		final XPoint2D b = transform(center.x + f.b.UR.x, center.y + f.b.UR.y);</span>
+<span class="fc" id="L525">		final RecordBox result = new RecordBox(new XPoint2D(Math.min(a.getX(), b.getX()), Math.min(a.getY(), b.getY())),</span>
+<span class="fc" id="L526">				new XDimension2D(Math.abs(a.getX() - b.getX()), Math.abs(a.getY() - b.getY())));</span>
+<span class="fc" id="L527">		final List&lt;RecordLabel&gt; fields = field.getFields();</span>
+<span class="pc bpc" id="L528" title="1 of 2 branches missed.">		if (fields.size() != f.n_flds)</span>
+<span class="nc" id="L529">			return null;</span>
+<span class="fc bfc" id="L530" title="All 4 branches covered.">		final boolean mirrored = field.isLeaf() == false &amp;&amp; isMirrored(field);</span>
+<span class="fc bfc" id="L531" title="All 2 branches covered.">		for (int i = 0; i &lt; fields.size(); i++) {</span>
+<span class="fc bfc" id="L532" title="All 2 branches covered.">			final int index = mirrored ? fields.size() - 1 - i : i;</span>
+<span class="fc" id="L533">			final RecordBox child = recordBox(fields.get(i), f.fld.get_(index), center);</span>
+<span class="pc bpc" id="L534" title="1 of 2 branches missed.">			if (child == null)</span>
+<span class="nc" id="L535">				return null;</span>
+<span class="fc" id="L536">			result.add(child);</span>
+		}
+<span class="fc" id="L538">		return result;</span>
 	}
 
 	private EdgeRoute extractEdge(DotEdge edge, ST_Agedgeinfo_t data, LayoutResult result) {
-<span class="pc bpc" id="L409" title="2 of 4 branches missed.">		if (data.spl == null || data.spl.size == 0)</span>
-<span class="nc" id="L410">			return null;</span>
+<span class="pc bpc" id="L542" title="2 of 4 branches missed.">		if (data.spl == null || data.spl.size == 0)</span>
+<span class="nc" id="L543">			return null;</span>
 
-<span class="fc" id="L412">		final ST_bezier bezier = data.spl.list.get__(0);</span>
-<span class="pc bpc" id="L413" title="1 of 2 branches missed.">		if (bezier.size &lt; 4)</span>
-<span class="nc" id="L414">			return null;</span>
+<span class="fc" id="L545">		final ST_bezier bezier = data.spl.list.get__(0);</span>
+<span class="pc bpc" id="L546" title="1 of 2 branches missed.">		if (bezier.size &lt; 4)</span>
+<span class="nc" id="L547">			return null;</span>
 
-<span class="fc" id="L416">		List&lt;XPoint2D&gt; points = new ArrayList&lt;XPoint2D&gt;();</span>
-<span class="fc bfc" id="L417" title="All 2 branches covered.">		for (int i = 0; i &lt; bezier.size; i++)</span>
-<span class="fc" id="L418">			points.add(transform(bezier.list.get__(i)));</span>
+<span class="fc" id="L549">		List&lt;XPoint2D&gt; points = new ArrayList&lt;XPoint2D&gt;();</span>
+<span class="fc bfc" id="L550" title="All 2 branches covered.">		for (int i = 0; i &lt; bezier.size; i++)</span>
+<span class="fc" id="L551">			points.add(transform(bezier.list.get__(i)));</span>
 
-<span class="fc" id="L420">		final NodeContour tailContour = input.getContour(edge.getTail());</span>
-<span class="fc bfc" id="L421" title="All 2 branches covered.">		if (tailContour != null)</span>
-<span class="fc" id="L422">			points = BezierClip.clipStartToContour(points, tailContour,</span>
-<span class="fc" id="L423">					result.getNodes().get(edge.getTail()).getCenter());</span>
-<span class="fc" id="L424">		final NodeContour headContour = input.getContour(edge.getHead());</span>
-<span class="fc bfc" id="L425" title="All 2 branches covered.">		if (headContour != null)</span>
-<span class="fc" id="L426">			points = BezierClip.clipEndToContour(points, headContour,</span>
-<span class="fc" id="L427">					result.getNodes().get(edge.getHead()).getCenter());</span>
+<span class="fc" id="L553">		final NodeContour tailContour = input.getContour(edge.getTail());</span>
+<span class="fc bfc" id="L554" title="All 2 branches covered.">		if (tailContour != null)</span>
+<span class="fc" id="L555">			points = BezierClip.clipStartToContour(points, tailContour,</span>
+<span class="fc" id="L556">					result.getNodes().get(edge.getTail()).getCenter());</span>
+<span class="fc" id="L557">		final NodeContour headContour = input.getContour(edge.getHead());</span>
+<span class="fc bfc" id="L558" title="All 2 branches covered.">		if (headContour != null)</span>
+<span class="fc" id="L559">			points = BezierClip.clipEndToContour(points, headContour,</span>
+<span class="fc" id="L560">					result.getNodes().get(edge.getHead()).getCenter());</span>
 
-<span class="fc" id="L429">		XPoint2D tailTip = null;</span>
-<span class="fc" id="L430">		XPoint2D headTip = null;</span>
-<span class="fc" id="L431">		final Double tailArrow = input.getTailArrow(edge);</span>
-<span class="fc bfc" id="L432" title="All 2 branches covered.">		if (tailArrow != null) {</span>
-<span class="fc" id="L433">			tailTip = points.get(0);</span>
-<span class="fc" id="L434">			points = BezierClip.clipStart(points, tailArrow);</span>
+<span class="fc" id="L562">		XPoint2D tailTip = null;</span>
+<span class="fc" id="L563">		XPoint2D headTip = null;</span>
+<span class="fc" id="L564">		final Double tailArrow = input.getTailArrow(edge);</span>
+<span class="fc bfc" id="L565" title="All 2 branches covered.">		if (tailArrow != null) {</span>
+<span class="fc" id="L566">			tailTip = points.get(0);</span>
+<span class="fc" id="L567">			points = BezierClip.clipStart(points, tailArrow);</span>
 		}
-<span class="fc" id="L436">		final Double headArrow = input.getHeadArrow(edge);</span>
-<span class="fc bfc" id="L437" title="All 2 branches covered.">		if (headArrow != null) {</span>
-<span class="fc" id="L438">			headTip = points.get(points.size() - 1);</span>
-<span class="fc" id="L439">			points = BezierClip.clipEnd(points, headArrow);</span>
+<span class="fc" id="L569">		final Double headArrow = input.getHeadArrow(edge);</span>
+<span class="fc bfc" id="L570" title="All 2 branches covered.">		if (headArrow != null) {</span>
+<span class="fc" id="L571">			headTip = points.get(points.size() - 1);</span>
+<span class="fc" id="L572">			points = BezierClip.clipEnd(points, headArrow);</span>
 		}
 
-<span class="fc" id="L442">		XPoint2D labelCenter = null;</span>
-<span class="pc bpc" id="L443" title="1 of 4 branches missed.">		if (data.label != null &amp;&amp; input.getEdgeLabel(edge) != null)</span>
-<span class="fc" id="L444">			labelCenter = transform(data.label.pos);</span>
+<span class="fc" id="L575">		XPoint2D labelCenter = null;</span>
+<span class="pc bpc" id="L576" title="1 of 4 branches missed.">		if (data.label != null &amp;&amp; input.getEdgeLabel(edge) != null)</span>
+<span class="fc" id="L577">			labelCenter = transform(data.label.pos);</span>
 
-<span class="fc" id="L446">		return new EdgeRoute(points, tailTip, headTip, labelCenter);</span>
+<span class="fc" id="L579">		return new EdgeRoute(points, tailTip, headTip, labelCenter);</span>
 	}
 
 }

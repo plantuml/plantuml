@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HtmlParser.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.ngdot.html</a> &gt; <span class="el_source">HtmlParser.java</span></div><h1>HtmlParser.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ * 
+ * If you like this project or if you find it useful, you can support us at:
+ * 
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ * 
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ * 
+ *
+ */
+package net.sourceforge.plantuml.ngdot.html;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Reads an HTML-like label with the grammar of Graphviz {@code htmlparse.y}:
+ * &lt;pre&gt;
+ * label     : fonttext | fonttable
+ * fonttable : table | font fonttable /font     (font: FONT B I U O S SUB SUP)
+ * table     : TABLE rows /TABLE
+ * rows      : row ( [HR] row )*
+ * row       : TR cell ( [VR] cell )* /TR
+ * cell      : TD ( fonttable | fonttext | IMG )? /TD
+ * fonttext  : ( string | BR | font fonttext /font )*
+ * &lt;/pre&gt;
+ * As in {@code htmllex.c}, the text outside the cells of a table is ignored,
+ * the control characters of a text are dropped and its
+ * spaces are kept. Names are case-insensitive.
+ */
+final class HtmlParser {
+
+<span class="fc" id="L61">	private static final List&lt;String&gt; FONT_TAGS = Arrays.asList(&quot;FONT&quot;, &quot;B&quot;, &quot;I&quot;, &quot;U&quot;, &quot;O&quot;, &quot;S&quot;, &quot;SUB&quot;,</span>
+			&quot;SUP&quot;);
+
+<span class="fc" id="L64">	private static final Map&lt;String, Integer&gt; ENTITIES = new HashMap&lt;String, Integer&gt;();</span>
+
+	static {
+<span class="fc" id="L67">		final Object[] entities = { &quot;amp&quot;, 38, &quot;lt&quot;, 60, &quot;gt&quot;, 62, &quot;quot&quot;, 34, &quot;apos&quot;, 39, &quot;nbsp&quot;, 160, &quot;iexcl&quot;, 161,</span>
+<span class="fc" id="L68">				&quot;cent&quot;, 162, &quot;pound&quot;, 163, &quot;yen&quot;, 165, &quot;sect&quot;, 167, &quot;copy&quot;, 169, &quot;laquo&quot;, 171, &quot;reg&quot;, 174, &quot;deg&quot;, 176,</span>
+<span class="fc" id="L69">				&quot;plusmn&quot;, 177, &quot;sup2&quot;, 178, &quot;sup3&quot;, 179, &quot;micro&quot;, 181, &quot;para&quot;, 182, &quot;middot&quot;, 183, &quot;raquo&quot;, 187,</span>
+<span class="fc" id="L70">				&quot;frac14&quot;, 188, &quot;frac12&quot;, 189, &quot;frac34&quot;, 190, &quot;times&quot;, 215, &quot;divide&quot;, 247, &quot;euro&quot;, 8364, &quot;bull&quot;, 8226,</span>
+<span class="fc" id="L71">				&quot;hellip&quot;, 8230, &quot;ndash&quot;, 8211, &quot;mdash&quot;, 8212, &quot;lsquo&quot;, 8216, &quot;rsquo&quot;, 8217, &quot;ldquo&quot;, 8220, &quot;rdquo&quot;,</span>
+<span class="fc" id="L72">				8221, &quot;larr&quot;, 8592, &quot;uarr&quot;, 8593, &quot;rarr&quot;, 8594, &quot;darr&quot;, 8595, &quot;harr&quot;, 8596, &quot;lArr&quot;, 8656, &quot;rArr&quot;, 8658,</span>
+<span class="fc" id="L73">				&quot;hArr&quot;, 8660, &quot;forall&quot;, 8704, &quot;exist&quot;, 8707, &quot;empty&quot;, 8709, &quot;isin&quot;, 8712, &quot;notin&quot;, 8713, &quot;sum&quot;, 8721,</span>
+<span class="fc" id="L74">				&quot;minus&quot;, 8722, &quot;infin&quot;, 8734, &quot;and&quot;, 8743, &quot;or&quot;, 8744, &quot;cap&quot;, 8745, &quot;cup&quot;, 8746, &quot;ne&quot;, 8800, &quot;equiv&quot;,</span>
+<span class="fc" id="L75">				8801, &quot;le&quot;, 8804, &quot;ge&quot;, 8805, &quot;sub&quot;, 8834, &quot;sup&quot;, 8835, &quot;alpha&quot;, 945, &quot;beta&quot;, 946, &quot;gamma&quot;, 947,</span>
+<span class="fc" id="L76">				&quot;delta&quot;, 948, &quot;epsilon&quot;, 949, &quot;lambda&quot;, 955, &quot;mu&quot;, 956, &quot;pi&quot;, 960, &quot;sigma&quot;, 963, &quot;tau&quot;, 964, &quot;phi&quot;,</span>
+<span class="fc" id="L77">				966, &quot;omega&quot;, 969, &quot;Delta&quot;, 916, &quot;Sigma&quot;, 931, &quot;Omega&quot;, 937, &quot;trade&quot;, 8482, &quot;dagger&quot;, 8224, &quot;check&quot;,</span>
+<span class="fc" id="L78">				10003 };</span>
+<span class="fc bfc" id="L79" title="All 2 branches covered.">		for (int i = 0; i &lt; entities.length; i += 2)</span>
+<span class="fc" id="L80">			ENTITIES.put((String) entities[i], (Integer) entities[i + 1]);</span>
+<span class="fc" id="L81">	}</span>
+
+<span class="fc" id="L83">	private enum Kind {</span>
+<span class="fc" id="L84">		TEXT, START, END, EOF</span>
+	}
+
+	private static final class Token {
+		final Kind kind;
+		final String name;
+		final String text;
+		final HtmlAttributes attributes;
+
+<span class="fc" id="L93">		Token(Kind kind, String name, String text, HtmlAttributes attributes) {</span>
+<span class="fc" id="L94">			this.kind = kind;</span>
+<span class="fc" id="L95">			this.name = name;</span>
+<span class="fc" id="L96">			this.text = text;</span>
+<span class="fc" id="L97">			this.attributes = attributes;</span>
+<span class="fc" id="L98">		}</span>
+
+		boolean isStart(String tag) {
+<span class="fc bfc" id="L101" title="All 4 branches covered.">			return kind == Kind.START &amp;&amp; name.equals(tag);</span>
+		}
+
+		boolean isEnd(String tag) {
+<span class="fc bfc" id="L105" title="All 4 branches covered.">			return kind == Kind.END &amp;&amp; name.equals(tag);</span>
+		}
+
+
+		@Override
+		public String toString() {
+<span class="pc bpc" id="L111" title="1 of 2 branches missed.">			if (kind == Kind.TEXT)</span>
+<span class="nc" id="L112">				return &quot;'&quot; + text + &quot;'&quot;;</span>
+<span class="fc bfc" id="L113" title="All 2 branches covered.">			if (kind == Kind.EOF)</span>
+<span class="fc" id="L114">				return &quot;end of label&quot;;</span>
+<span class="fc bfc" id="L115" title="All 2 branches covered.">			return (kind == Kind.END ? &quot;&lt;/&quot; : &quot;&lt;&quot;) + name + &quot;&gt;&quot;;</span>
+		}
+	}
+
+	private final List&lt;Token&gt; tokens;
+	private int pos;
+
+<span class="fc" id="L122">	HtmlParser(String content) throws HtmlSyntaxException {</span>
+<span class="fc" id="L123">		this.tokens = tokenize(content);</span>
+<span class="fc" id="L124">	}</span>
+
+	// ------------------------------------------------------------------
+	// Tokens
+
+	private static List&lt;Token&gt; tokenize(String s) throws HtmlSyntaxException {
+<span class="fc" id="L130">		final List&lt;Token&gt; result = new ArrayList&lt;Token&gt;();</span>
+<span class="fc" id="L131">		int i = 0;</span>
+<span class="fc" id="L132">		final StringBuilder text = new StringBuilder();</span>
+<span class="fc bfc" id="L133" title="All 2 branches covered.">		while (i &lt; s.length()) {</span>
+<span class="fc" id="L134">			final char c = s.charAt(i);</span>
+<span class="fc bfc" id="L135" title="All 2 branches covered.">			if (c != '&lt;') {</span>
+<span class="fc" id="L136">				text.append(c);</span>
+<span class="fc" id="L137">				i++;</span>
+<span class="fc" id="L138">				continue;</span>
+			}
+<span class="fc bfc" id="L140" title="All 2 branches covered.">			if (s.startsWith(&quot;&lt;!--&quot;, i)) {</span>
+<span class="fc" id="L141">				final int end = s.indexOf(&quot;--&gt;&quot;, i + 4);</span>
+<span class="pc bpc" id="L142" title="1 of 2 branches missed.">				if (end == -1)</span>
+<span class="nc" id="L143">					throw new HtmlSyntaxException(&quot;Unclosed comment&quot;);</span>
+<span class="fc" id="L144">				i = end + 3;</span>
+<span class="fc" id="L145">				continue;</span>
+			}
+<span class="fc bfc" id="L147" title="All 2 branches covered.">			if (text.length() &gt; 0) {</span>
+<span class="fc" id="L148">				result.add(new Token(Kind.TEXT, null, decode(text.toString()), null));</span>
+<span class="fc" id="L149">				text.setLength(0);</span>
+			}
+<span class="fc" id="L151">			final int end = tagEnd(s, i);</span>
+<span class="fc" id="L152">			result.addAll(tag(s.substring(i + 1, end)));</span>
+<span class="fc" id="L153">			i = end + 1;</span>
+<span class="fc" id="L154">		}</span>
+<span class="fc bfc" id="L155" title="All 2 branches covered.">		if (text.length() &gt; 0)</span>
+<span class="fc" id="L156">			result.add(new Token(Kind.TEXT, null, decode(text.toString()), null));</span>
+<span class="fc" id="L157">		result.add(new Token(Kind.EOF, null, null, null));</span>
+<span class="fc" id="L158">		return result;</span>
+	}
+
+	/** The position of the {@code &gt;} closing the tag at {@code start}, quotes skipped. */
+	private static int tagEnd(String s, int start) throws HtmlSyntaxException {
+<span class="fc" id="L163">		char quote = 0;</span>
+<span class="fc bfc" id="L164" title="All 2 branches covered.">		for (int i = start + 1; i &lt; s.length(); i++) {</span>
+<span class="fc" id="L165">			final char c = s.charAt(i);</span>
+<span class="fc bfc" id="L166" title="All 2 branches covered.">			if (quote != 0) {</span>
+<span class="fc bfc" id="L167" title="All 2 branches covered.">				if (c == quote)</span>
+<span class="fc" id="L168">					quote = 0;</span>
+<span class="fc bfc" id="L169" title="All 4 branches covered.">			} else if (c == '&quot;' || c == '\'') {</span>
+<span class="fc" id="L170">				quote = c;</span>
+<span class="fc bfc" id="L171" title="All 2 branches covered.">			} else if (c == '&gt;') {</span>
+<span class="fc" id="L172">				return i;</span>
+			}
+		}
+<span class="fc" id="L175">		throw new HtmlSyntaxException(&quot;Unclosed tag&quot;);</span>
+	}
+
+	/** One tag, or two for {@code &lt;BR/&gt;} written as a start and an end. */
+	private static List&lt;Token&gt; tag(String inside) throws HtmlSyntaxException {
+<span class="fc" id="L180">		final List&lt;Token&gt; result = new ArrayList&lt;Token&gt;();</span>
+<span class="fc" id="L181">		String s = inside.trim();</span>
+<span class="fc bfc" id="L182" title="All 2 branches covered.">		if (s.startsWith(&quot;/&quot;)) {</span>
+<span class="fc" id="L183">			final String name = s.substring(1).trim().toUpperCase();</span>
+<span class="pc bpc" id="L184" title="1 of 2 branches missed.">			if (name.length() == 0)</span>
+<span class="nc" id="L185">				throw new HtmlSyntaxException(&quot;Empty end tag&quot;);</span>
+<span class="fc" id="L186">			result.add(new Token(Kind.END, name, null, null));</span>
+<span class="fc" id="L187">			return result;</span>
+		}
+<span class="fc" id="L189">		boolean selfClosing = false;</span>
+<span class="fc bfc" id="L190" title="All 2 branches covered.">		if (s.endsWith(&quot;/&quot;)) {</span>
+<span class="fc" id="L191">			selfClosing = true;</span>
+<span class="fc" id="L192">			s = s.substring(0, s.length() - 1).trim();</span>
+		}
+<span class="fc" id="L194">		int i = 0;</span>
+<span class="fc bfc" id="L195" title="All 4 branches covered.">		while (i &lt; s.length() &amp;&amp; isNameChar(s.charAt(i)))</span>
+<span class="fc" id="L196">			i++;</span>
+<span class="fc" id="L197">		final String name = s.substring(0, i).toUpperCase();</span>
+<span class="pc bpc" id="L198" title="1 of 2 branches missed.">		if (name.length() == 0)</span>
+<span class="nc" id="L199">			throw new HtmlSyntaxException(&quot;Bad tag &lt;&quot; + inside + &quot;&gt;&quot;);</span>
+<span class="fc" id="L200">		final HtmlAttributes attributes = new HtmlAttributes();</span>
+		while (true) {
+<span class="fc bfc" id="L202" title="All 4 branches covered.">			while (i &lt; s.length() &amp;&amp; Character.isWhitespace(s.charAt(i)))</span>
+<span class="fc" id="L203">				i++;</span>
+<span class="fc bfc" id="L204" title="All 2 branches covered.">			if (i &gt;= s.length())</span>
+<span class="fc" id="L205">				break;</span>
+<span class="fc" id="L206">			final int startName = i;</span>
+<span class="pc bpc" id="L207" title="1 of 4 branches missed.">			while (i &lt; s.length() &amp;&amp; isNameChar(s.charAt(i)))</span>
+<span class="fc" id="L208">				i++;</span>
+<span class="pc bpc" id="L209" title="1 of 2 branches missed.">			if (startName == i)</span>
+<span class="nc" id="L210">				throw new HtmlSyntaxException(&quot;Bad attribute in &lt;&quot; + inside + &quot;&gt;&quot;);</span>
+<span class="fc" id="L211">			final String attName = s.substring(startName, i);</span>
+<span class="pc bpc" id="L212" title="2 of 4 branches missed.">			while (i &lt; s.length() &amp;&amp; Character.isWhitespace(s.charAt(i)))</span>
+<span class="nc" id="L213">				i++;</span>
+<span class="fc" id="L214">			String value = &quot;&quot;;</span>
+<span class="pc bpc" id="L215" title="2 of 4 branches missed.">			if (i &lt; s.length() &amp;&amp; s.charAt(i) == '=') {</span>
+<span class="fc" id="L216">				i++;</span>
+<span class="pc bpc" id="L217" title="2 of 4 branches missed.">				while (i &lt; s.length() &amp;&amp; Character.isWhitespace(s.charAt(i)))</span>
+<span class="nc" id="L218">					i++;</span>
+<span class="pc bpc" id="L219" title="2 of 6 branches missed.">				if (i &lt; s.length() &amp;&amp; (s.charAt(i) == '&quot;' || s.charAt(i) == '\'')) {</span>
+<span class="fc" id="L220">					final char quote = s.charAt(i);</span>
+<span class="fc" id="L221">					final int end = s.indexOf(quote, i + 1);</span>
+<span class="fc" id="L222">					value = s.substring(i + 1, end);</span>
+<span class="fc" id="L223">					i = end + 1;</span>
+<span class="fc" id="L224">				} else {</span>
+<span class="nc" id="L225">					final int startValue = i;</span>
+<span class="nc bnc" id="L226" title="All 4 branches missed.">					while (i &lt; s.length() &amp;&amp; Character.isWhitespace(s.charAt(i)) == false)</span>
+<span class="nc" id="L227">						i++;</span>
+<span class="nc" id="L228">					value = s.substring(startValue, i);</span>
+				}
+			}
+<span class="fc" id="L231">			attributes.put(attName, decode(value));</span>
+<span class="fc" id="L232">		}</span>
+<span class="fc" id="L233">		result.add(new Token(Kind.START, name, null, attributes));</span>
+<span class="fc bfc" id="L234" title="All 2 branches covered.">		if (selfClosing)</span>
+<span class="fc" id="L235">			result.add(new Token(Kind.END, name, null, null));</span>
+<span class="fc" id="L236">		return result;</span>
+	}
+
+	private static boolean isNameChar(char c) {
+<span class="pc bpc" id="L240" title="3 of 10 branches missed.">		return Character.isLetterOrDigit(c) || c == '-' || c == '_' || c == ':' || c == '.';</span>
+	}
+
+	/** Replaces the entities ({@code &amp;amp;}, {@code &amp;#169;}, {@code &amp;#xA9;}...). */
+	static String decode(String s) {
+<span class="fc bfc" id="L245" title="All 2 branches covered.">		if (s.indexOf('&amp;') == -1)</span>
+<span class="fc" id="L246">			return s;</span>
+<span class="fc" id="L247">		final StringBuilder sb = new StringBuilder();</span>
+<span class="fc" id="L248">		int i = 0;</span>
+<span class="fc bfc" id="L249" title="All 2 branches covered.">		while (i &lt; s.length()) {</span>
+<span class="fc" id="L250">			final char c = s.charAt(i);</span>
+<span class="fc bfc" id="L251" title="All 2 branches covered.">			final int semicolon = c == '&amp;' ? s.indexOf(';', i) : -1;</span>
+<span class="pc bpc" id="L252" title="1 of 4 branches missed.">			if (semicolon != -1 &amp;&amp; semicolon - i &lt;= 10) {</span>
+<span class="fc" id="L253">				final String name = s.substring(i + 1, semicolon);</span>
+<span class="fc" id="L254">				final int code = entity(name);</span>
+<span class="fc bfc" id="L255" title="All 2 branches covered.">				if (code != -1) {</span>
+<span class="fc" id="L256">					sb.appendCodePoint(code);</span>
+<span class="fc" id="L257">					i = semicolon + 1;</span>
+<span class="fc" id="L258">					continue;</span>
+				}
+			}
+<span class="fc" id="L261">			sb.append(c);</span>
+<span class="fc" id="L262">			i++;</span>
+<span class="fc" id="L263">		}</span>
+<span class="fc" id="L264">		return sb.toString();</span>
+	}
+
+	private static int entity(String name) {
+		try {
+<span class="pc bpc" id="L269" title="1 of 4 branches missed.">			if (name.startsWith(&quot;#x&quot;) || name.startsWith(&quot;#X&quot;))</span>
+<span class="fc" id="L270">				return Integer.parseInt(name.substring(2), 16);</span>
+<span class="fc bfc" id="L271" title="All 2 branches covered.">			if (name.startsWith(&quot;#&quot;))</span>
+<span class="fc" id="L272">				return Integer.parseInt(name.substring(1));</span>
+<span class="nc" id="L273">		} catch (NumberFormatException e) {</span>
+<span class="nc" id="L274">			return -1;</span>
+<span class="fc" id="L275">		}</span>
+<span class="fc" id="L276">		final Integer result = ENTITIES.get(name);</span>
+<span class="fc bfc" id="L277" title="All 2 branches covered.">		return result == null ? -1 : result;</span>
+	}
+
+	// ------------------------------------------------------------------
+	// Grammar
+
+	private Token peek() {
+<span class="fc" id="L284">		return tokens.get(pos);</span>
+	}
+
+	private Token next() {
+<span class="fc" id="L288">		return tokens.get(pos++);</span>
+	}
+
+	/**
+	 * Skips the text around the tags of a table: as in Graphviz, it is ignored
+	 * ({@code opt_space} of htmlparse.y, and no text outside the cells).
+	 */
+	private void skipText() {
+<span class="fc bfc" id="L296" title="All 2 branches covered.">		while (peek().kind == Kind.TEXT)</span>
+<span class="fc" id="L297">			pos++;</span>
+<span class="fc" id="L298">	}</span>
+
+	private void expectEnd(String tag) throws HtmlSyntaxException {
+<span class="fc" id="L301">		skipText();</span>
+<span class="fc" id="L302">		final Token token = next();</span>
+<span class="pc bpc" id="L303" title="1 of 2 branches missed.">		if (token.isEnd(tag) == false)</span>
+<span class="nc" id="L304">			throw new HtmlSyntaxException(&quot;Expected &lt;/&quot; + tag + &quot;&gt; but found &quot; + token);</span>
+<span class="fc" id="L305">	}</span>
+
+	private static HtmlSyntaxException unexpected(Token token) {
+<span class="fc" id="L308">		return new HtmlSyntaxException(&quot;Unexpected &quot; + token);</span>
+	}
+
+	HtmlLabel parseLabel() throws HtmlSyntaxException {
+		final HtmlLabel result;
+<span class="fc bfc" id="L313" title="All 2 branches covered.">		if (startsTable()) {</span>
+<span class="fc" id="L314">			result = new HtmlLabel(parseFontTable(HtmlFont.NONE), null);</span>
+<span class="fc" id="L315">			skipText();</span>
+		} else {
+<span class="fc" id="L317">			final HtmlText text = new HtmlText();</span>
+<span class="fc" id="L318">			parseText(text, HtmlFont.NONE, null);</span>
+<span class="fc" id="L319">			result = new HtmlLabel(null, text);</span>
+		}
+<span class="fc bfc" id="L321" title="All 2 branches covered.">		if (peek().kind != Kind.EOF)</span>
+<span class="fc" id="L322">			throw unexpected(peek());</span>
+<span class="fc" id="L323">		return result;</span>
+	}
+
+	/** Tells whether a table comes next, maybe inside font elements. */
+	private boolean startsTable() {
+<span class="pc bpc" id="L328" title="1 of 2 branches missed.">		for (int i = pos; i &lt; tokens.size(); i++) {</span>
+<span class="fc" id="L329">			final Token token = tokens.get(i);</span>
+<span class="fc bfc" id="L330" title="All 2 branches covered.">			if (token.kind == Kind.TEXT)</span>
+<span class="fc" id="L331">				continue;</span>
+<span class="fc bfc" id="L332" title="All 4 branches covered.">			if (token.kind == Kind.START &amp;&amp; FONT_TAGS.contains(token.name))</span>
+<span class="fc" id="L333">				continue;</span>
+<span class="fc" id="L334">			return token.isStart(&quot;TABLE&quot;);</span>
+		}
+<span class="nc" id="L336">		return false;</span>
+	}
+
+	private HtmlTable parseFontTable(HtmlFont font) throws HtmlSyntaxException {
+<span class="fc" id="L340">		skipText();</span>
+<span class="fc" id="L341">		final Token token = next();</span>
+<span class="fc bfc" id="L342" title="All 2 branches covered.">		if (token.isStart(&quot;TABLE&quot;))</span>
+<span class="fc" id="L343">			return parseTable(token.attributes, font);</span>
+<span class="pc bpc" id="L344" title="2 of 4 branches missed.">		if (token.kind == Kind.START &amp;&amp; FONT_TAGS.contains(token.name)) {</span>
+<span class="fc" id="L345">			final HtmlTable result = parseFontTable(font.with(token.name, token.attributes));</span>
+<span class="fc" id="L346">			expectEnd(token.name);</span>
+<span class="fc" id="L347">			return result;</span>
+		}
+<span class="nc" id="L349">		throw unexpected(token);</span>
+	}
+
+	private HtmlTable parseTable(HtmlAttributes attributes, HtmlFont font) throws HtmlSyntaxException {
+<span class="fc" id="L353">		final HtmlTable table = new HtmlTable(attributes, font);</span>
+<span class="fc" id="L354">		boolean rule = false;</span>
+		while (true) {
+<span class="fc" id="L356">			skipText();</span>
+<span class="fc" id="L357">			final Token token = next();</span>
+<span class="fc bfc" id="L358" title="All 2 branches covered.">			if (token.isEnd(&quot;TABLE&quot;))</span>
+<span class="fc" id="L359">				break;</span>
+<span class="pc bpc" id="L360" title="2 of 6 branches missed.">			if (token.isStart(&quot;HR&quot;) &amp;&amp; table.getRows().size() &gt; 0 &amp;&amp; rule == false) {</span>
+<span class="fc" id="L361">				expectEnd(&quot;HR&quot;);</span>
+<span class="fc" id="L362">				rule = true;</span>
+<span class="fc" id="L363">				continue;</span>
+			}
+<span class="fc bfc" id="L365" title="All 2 branches covered.">			if (token.isStart(&quot;TR&quot;) == false)</span>
+<span class="fc" id="L366">				throw unexpected(token);</span>
+<span class="fc" id="L367">			table.addRow(rule);</span>
+<span class="fc" id="L368">			rule = false;</span>
+<span class="fc" id="L369">			parseRow(table, font);</span>
+<span class="fc" id="L370">		}</span>
+<span class="pc bpc" id="L371" title="1 of 4 branches missed.">		if (table.getRows().size() == 0 || rule)</span>
+<span class="fc" id="L372">			throw new HtmlSyntaxException(&quot;A table needs rows&quot;);</span>
+<span class="fc" id="L373">		return table;</span>
+	}
+
+	private void parseRow(HtmlTable table, HtmlFont font) throws HtmlSyntaxException {
+<span class="fc" id="L377">		boolean rule = false;</span>
+<span class="fc" id="L378">		int count = 0;</span>
+		while (true) {
+<span class="fc" id="L380">			skipText();</span>
+<span class="fc" id="L381">			final Token token = next();</span>
+<span class="fc bfc" id="L382" title="All 2 branches covered.">			if (token.isEnd(&quot;TR&quot;))</span>
+<span class="fc" id="L383">				break;</span>
+<span class="pc bpc" id="L384" title="2 of 6 branches missed.">			if (token.isStart(&quot;VR&quot;) &amp;&amp; count &gt; 0 &amp;&amp; rule == false) {</span>
+<span class="fc" id="L385">				expectEnd(&quot;VR&quot;);</span>
+<span class="fc" id="L386">				rule = true;</span>
+<span class="fc" id="L387">				continue;</span>
+			}
+<span class="pc bpc" id="L389" title="1 of 2 branches missed.">			if (token.isStart(&quot;TD&quot;) == false)</span>
+<span class="nc" id="L390">				throw unexpected(token);</span>
+<span class="fc" id="L391">			final HtmlCell cell = new HtmlCell(token.attributes);</span>
+<span class="fc bfc" id="L392" title="All 2 branches covered.">			if (rule)</span>
+<span class="fc" id="L393">				cell.setRuledBefore();</span>
+<span class="fc" id="L394">			rule = false;</span>
+<span class="fc" id="L395">			parseCell(cell, font);</span>
+<span class="fc" id="L396">			table.addCell(cell);</span>
+<span class="fc" id="L397">			count++;</span>
+<span class="fc" id="L398">		}</span>
+<span class="pc bpc" id="L399" title="1 of 4 branches missed.">		if (count == 0 || rule)</span>
+<span class="fc" id="L400">			throw new HtmlSyntaxException(&quot;A row needs cells&quot;);</span>
+<span class="fc" id="L401">	}</span>
+
+	private void parseCell(HtmlCell cell, HtmlFont font) throws HtmlSyntaxException {
+<span class="fc bfc" id="L404" title="All 2 branches covered.">		if (startsTable()) {</span>
+<span class="fc" id="L405">			cell.setTable(parseFontTable(font));</span>
+<span class="fc" id="L406">			expectEnd(&quot;TD&quot;);</span>
+<span class="fc" id="L407">			return;</span>
+		}
+<span class="fc" id="L409">		final int start = pos;</span>
+<span class="fc" id="L410">		skipText();</span>
+<span class="fc bfc" id="L411" title="All 2 branches covered.">		if (peek().isStart(&quot;IMG&quot;)) {</span>
+			// Images are not supported: the cell stays empty
+<span class="fc" id="L413">			next();</span>
+<span class="fc" id="L414">			expectEnd(&quot;IMG&quot;);</span>
+<span class="fc" id="L415">			expectEnd(&quot;TD&quot;);</span>
+<span class="fc" id="L416">			return;</span>
+		}
+<span class="fc" id="L418">		pos = start;</span>
+<span class="fc" id="L419">		final HtmlText text = new HtmlText();</span>
+<span class="fc" id="L420">		parseText(text, font, &quot;TD&quot;);</span>
+<span class="fc bfc" id="L421" title="All 2 branches covered.">		if (text.isEmpty() == false)</span>
+<span class="fc" id="L422">			cell.setText(text);</span>
+<span class="fc" id="L423">	}</span>
+
+	/**
+	 * Reads a text up to the end tag {@code end} (consumed), or to the end of
+	 * the label when {@code end} is {@code null}.
+	 */
+	private void parseText(HtmlText text, HtmlFont font, String end) throws HtmlSyntaxException {
+		while (true) {
+<span class="fc" id="L431">			final Token token = next();</span>
+<span class="fc bfc" id="L432" title="All 4 branches covered.">			if (end == null &amp;&amp; token.kind == Kind.EOF) {</span>
+<span class="fc" id="L433">				pos--;</span>
+<span class="fc" id="L434">				return;</span>
+			}
+<span class="fc bfc" id="L436" title="All 4 branches covered.">			if (end != null &amp;&amp; token.isEnd(end))</span>
+<span class="fc" id="L437">				return;</span>
+<span class="fc bfc" id="L438" title="All 2 branches covered.">			if (token.kind == Kind.TEXT) {</span>
+<span class="fc" id="L439">				text.add(dropControlCharacters(token.text), font);</span>
+<span class="fc bfc" id="L440" title="All 2 branches covered.">			} else if (token.isStart(&quot;BR&quot;)) {</span>
+<span class="fc" id="L441">				expectEnd(&quot;BR&quot;);</span>
+<span class="fc" id="L442">				text.endLine(justification(token.attributes.getKeyword(&quot;ALIGN&quot;)));</span>
+<span class="fc bfc" id="L443" title="All 4 branches covered.">			} else if (token.kind == Kind.START &amp;&amp; FONT_TAGS.contains(token.name)) {</span>
+<span class="fc" id="L444">				parseText(text, font.with(token.name, token.attributes), token.name);</span>
+			} else {
+<span class="fc" id="L446">				throw unexpected(token);</span>
+			}
+<span class="fc" id="L448">		}</span>
+	}
+
+	static char justification(String align) {
+<span class="fc bfc" id="L452" title="All 2 branches covered.">		if (&quot;LEFT&quot;.equals(align))</span>
+<span class="fc" id="L453">			return 'l';</span>
+<span class="fc bfc" id="L454" title="All 2 branches covered.">		if (&quot;RIGHT&quot;.equals(align))</span>
+<span class="fc" id="L455">			return 'r';</span>
+<span class="pc bpc" id="L456" title="1 of 2 branches missed.">		if (&quot;CENTER&quot;.equals(align))</span>
+<span class="nc" id="L457">			return 'c';</span>
+<span class="fc" id="L458">		return 0;</span>
+	}
+
+	private static String dropControlCharacters(String s) {
+<span class="fc" id="L462">		final StringBuilder sb = new StringBuilder();</span>
+<span class="fc bfc" id="L463" title="All 2 branches covered.">		for (int i = 0; i &lt; s.length(); i++)</span>
+<span class="fc bfc" id="L464" title="All 2 branches covered.">			if (s.charAt(i) &gt;= ' ')</span>
+<span class="fc" id="L465">				sb.append(s.charAt(i));</span>
+<span class="fc" id="L466">		return sb.toString();</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

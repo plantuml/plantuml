@@ -221,8 +221,8 @@ final public class CString extends UnsupportedC implements __ptr__ {
 
 	public CString strchr(char c) {
 <span class="fc bfc" id="L223" title="All 2 branches covered.">		for (int i = currentStart; i &lt; data.length(); i++)</span>
-<span class="pc bpc" id="L224" title="1 of 2 branches missed.">			if (data.charAt(i) == c)</span>
-<span class="nc" id="L225">				return new CString(data, i);</span>
+<span class="fc bfc" id="L224" title="All 2 branches covered.">			if (data.charAt(i) == c)</span>
+<span class="fc" id="L225">				return new CString(data, i);</span>
 
 <span class="fc" id="L227">		return null;</span>
 	}

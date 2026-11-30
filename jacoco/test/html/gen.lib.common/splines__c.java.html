@@ -690,8 +690,8 @@ try {
 <span class="fc bfc" id="L690" title="All 2 branches covered.">    if (et == REGULAREDGE) side = BOTTOM;</span>
 <span class="fc" id="L691">    else side = endp.sidemask;  /* for flat edges */</span>
 <span class="fc bfc" id="L692" title="All 2 branches covered.">    if (pboxfn!=null</span>
-<span class="pc bpc" id="L693" title="1 of 2 branches missed.">	&amp;&amp; (mask = (Integer) pboxfn.exe(zz, n, ED_tail_port(e), side, endp.boxes[0], endp.boxn))!=0)</span>
-<span class="nc" id="L694">	endp.sidemask = mask;</span>
+<span class="fc bfc" id="L693" title="All 2 branches covered.">	&amp;&amp; (mask = (Integer) pboxfn.exe(zz, n, ED_tail_port(e), side, endp.boxes[0], endp.boxn))!=0)</span>
+<span class="fc" id="L694">	endp.sidemask = mask;</span>
     else {
 <span class="fc" id="L696">    endp.boxes[0].___(endp.nb);</span>
 <span class="fc" id="L697">	endp.boxn[0] = 1;</span>
@@ -746,8 +746,8 @@ try {
     
 <span class="fc" id="L747">    n = aghead(e);</span>
     
-<span class="pc bpc" id="L749" title="1 of 2 branches missed.">    if (ED_head_port(e).dyna) </span>
-<span class="nc" id="L750">	ED_head_port(e, resolvePort(aghead(e), agtail(e), ED_head_port(e)));</span>
+<span class="fc bfc" id="L749" title="All 2 branches covered.">    if (ED_head_port(e).dyna) </span>
+<span class="fc" id="L750">	ED_head_port(e, resolvePort(aghead(e), agtail(e), ED_head_port(e)));</span>
 <span class="fc bfc" id="L751" title="All 2 branches covered.">    if (ND_shape(n)!=null)</span>
 <span class="fc" id="L752">	pboxfn = (CFunction) ND_shape(n).fns.pboxfn;</span>
     else
@@ -903,8 +903,8 @@ try {
 <span class="fc bfc" id="L903" title="All 2 branches covered.">    if (et == REGULAREDGE) side = TOP;</span>
 <span class="fc" id="L904">    else side = endp.sidemask;  /* for flat edges */</span>
 <span class="fc bfc" id="L905" title="All 2 branches covered.">    if (pboxfn!=null</span>
-<span class="pc bpc" id="L906" title="1 of 2 branches missed.">	&amp;&amp; (mask = (Integer) pboxfn.exe(zz, n, ED_head_port(e), side, endp.boxes[0], endp.boxn))!=0)</span>
-<span class="nc" id="L907">	endp.sidemask = mask;</span>
+<span class="fc bfc" id="L906" title="All 2 branches covered.">	&amp;&amp; (mask = (Integer) pboxfn.exe(zz, n, ED_head_port(e), side, endp.boxes[0], endp.boxn))!=0)</span>
+<span class="fc" id="L907">	endp.sidemask = mask;</span>
     else {
 <span class="fc" id="L909">    	endp.boxes[0].___(endp.nb);</span>
 <span class="fc" id="L910">	endp.boxn[0] = 1;</span>

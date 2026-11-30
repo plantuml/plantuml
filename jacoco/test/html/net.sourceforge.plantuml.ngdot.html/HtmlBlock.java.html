@@ -1,0 +1,584 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HtmlBlock.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.ngdot.html</a> &gt; <span class="el_source">HtmlBlock.java</span></div><h1>HtmlBlock.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ * 
+ * If you like this project or if you find it useful, you can support us at:
+ * 
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ * 
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ * 
+ *
+ */
+package net.sourceforge.plantuml.ngdot.html;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import net.sourceforge.plantuml.klimt.UStroke;
+import net.sourceforge.plantuml.klimt.UTranslate;
+import net.sourceforge.plantuml.klimt.color.HColor;
+import net.sourceforge.plantuml.klimt.color.HColorSet;
+import net.sourceforge.plantuml.klimt.color.HColors;
+import net.sourceforge.plantuml.klimt.drawing.UGraphic;
+import net.sourceforge.plantuml.klimt.font.FontConfiguration;
+import net.sourceforge.plantuml.klimt.font.FontStyle;
+import net.sourceforge.plantuml.klimt.font.StringBounder;
+import net.sourceforge.plantuml.klimt.geom.XDimension2D;
+import net.sourceforge.plantuml.klimt.shape.TextBlock;
+import net.sourceforge.plantuml.klimt.shape.ULine;
+import net.sourceforge.plantuml.klimt.shape.URectangle;
+import net.sourceforge.plantuml.klimt.shape.UText;
+import net.sourceforge.plantuml.ngdot.attr.DotColors;
+
+/**
+ * Sizes and draws an HTML-like label, as {@code htmltable.c} of Graphviz 2.38:
+ * {@code size_html_txt}, {@code size_html_cell}, {@code size_html_tbl} (with
+ * {@code processTbl} and {@code sizeLinearArray}), {@code pos_html_tbl},
+ * {@code pos_html_cell}, then {@code emit_html_tbl} and {@code doBorder}.
+ * &lt;p&gt;
+ * The coordinates are relative to the top left corner of the label, with Y
+ * going down.
+ */
+public final class HtmlBlock implements TextBlock {
+
+	/** Graphviz DEFAULT_BORDER, DEFAULT_CELLPADDING and DEFAULT_CELLSPACING. */
+	private static final double DEFAULT_BORDER = 1;
+	private static final double DEFAULT_CELLPADDING = 2;
+	private static final double DEFAULT_CELLSPACING = 2;
+
+	/** The radius of the rounded corners of a table or a cell. */
+	private static final double ROUND = 12;
+
+	private final HtmlLabel label;
+	private final FontConfiguration font;
+	private final HColorSet colorSet;
+	private final HColor pencolor;
+
+	private XDimension2D dimension;
+
+	/**
+	 * @param font     the font of the label ({@code fontname}, {@code fontsize},
+	 *                 {@code fontcolor} of the element)
+	 * @param pencolor the color of the borders without a {@code COLOR}
+	 */
+<span class="fc" id="L89">	public HtmlBlock(HtmlLabel label, FontConfiguration font, HColorSet colorSet, HColor pencolor) {</span>
+<span class="fc" id="L90">		this.label = label;</span>
+<span class="fc" id="L91">		this.font = font;</span>
+<span class="fc" id="L92">		this.colorSet = colorSet;</span>
+<span class="fc" id="L93">		this.pencolor = pencolor;</span>
+<span class="fc" id="L94">	}</span>
+
+	public HtmlLabel getLabel() {
+<span class="fc" id="L97">		return label;</span>
+	}
+
+	// ------------------------------------------------------------------
+	// Fonts and text
+
+	private FontConfiguration font(HtmlFont f) {
+<span class="fc" id="L104">		FontConfiguration result = font;</span>
+<span class="fc bfc" id="L105" title="All 2 branches covered.">		if (f.getSize() != null)</span>
+<span class="fc" id="L106">			result = result.changeSize(f.getSize().floatValue());</span>
+<span class="pc bpc" id="L107" title="1 of 2 branches missed.">		if (f.getFace() != null)</span>
+<span class="nc" id="L108">			result = result.changeFamily(f.getFace());</span>
+<span class="fc bfc" id="L109" title="All 2 branches covered.">		if (f.getColor() != null) {</span>
+<span class="fc" id="L110">			final HColor color = DotColors.parse(f.getColor(), colorSet);</span>
+<span class="pc bpc" id="L111" title="1 of 2 branches missed.">			if (color != null)</span>
+<span class="fc" id="L112">				result = result.changeColor(color);</span>
+		}
+<span class="fc bfc" id="L114" title="All 2 branches covered.">		if (f.isBold())</span>
+<span class="fc" id="L115">			result = result.bold();</span>
+<span class="fc bfc" id="L116" title="All 2 branches covered.">		if (f.isItalic())</span>
+<span class="fc" id="L117">			result = result.italic();</span>
+<span class="fc bfc" id="L118" title="All 2 branches covered.">		if (f.isUnderline())</span>
+<span class="fc" id="L119">			result = result.underline();</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">		if (f.isStrike())</span>
+<span class="fc" id="L121">			result = result.add(FontStyle.STRIKE);</span>
+<span class="fc" id="L122">		return result;</span>
+	}
+
+	/** The width, ascent and descent of a line. */
+	private double[] metrics(HtmlText.Line line, HtmlFont lastFont, StringBounder stringBounder) {
+<span class="fc" id="L127">		double width = 0;</span>
+<span class="fc" id="L128">		double ascent = 0;</span>
+<span class="fc" id="L129">		double descent = 0;</span>
+<span class="fc" id="L130">		final List&lt;HtmlText.Span&gt; spans = line.getSpans();</span>
+<span class="pc bpc" id="L131" title="1 of 2 branches missed.">		if (spans.isEmpty()) {</span>
+			// An empty line has the height of the current font
+<span class="nc" id="L133">			final FontConfiguration fc = font(lastFont);</span>
+<span class="nc" id="L134">			final XDimension2D dim = stringBounder.calculateDimension(fc.getFont(), &quot; &quot;);</span>
+<span class="nc" id="L135">			descent = stringBounder.getDescent(fc.getFont(), &quot; &quot;);</span>
+<span class="nc" id="L136">			return new double[] { 0, dim.getHeight() - descent, descent };</span>
+		}
+<span class="fc bfc" id="L138" title="All 2 branches covered.">		for (HtmlText.Span span : spans) {</span>
+<span class="fc" id="L139">			final FontConfiguration fc = font(span.getFont());</span>
+<span class="fc" id="L140">			final XDimension2D dim = stringBounder.calculateDimension(fc.getFont(), span.getText());</span>
+<span class="fc" id="L141">			final double d = stringBounder.getDescent(fc.getFont(), span.getText());</span>
+<span class="fc" id="L142">			width += dim.getWidth();</span>
+<span class="fc" id="L143">			ascent = Math.max(ascent, dim.getHeight() - d);</span>
+<span class="fc" id="L144">			descent = Math.max(descent, d);</span>
+<span class="fc" id="L145">		}</span>
+<span class="fc" id="L146">		return new double[] { width, ascent, descent };</span>
+	}
+
+	private void sizeText(HtmlText text, HtmlFont font, StringBounder stringBounder) {
+<span class="fc" id="L150">		double width = 0;</span>
+<span class="fc" id="L151">		double height = 0;</span>
+<span class="fc" id="L152">		HtmlFont last = font;</span>
+<span class="fc bfc" id="L153" title="All 2 branches covered.">		for (HtmlText.Line line : text.getLines()) {</span>
+<span class="fc" id="L154">			final double[] m = metrics(line, last, stringBounder);</span>
+<span class="fc" id="L155">			width = Math.max(width, m[0]);</span>
+<span class="fc" id="L156">			height += m[1] + m[2];</span>
+<span class="pc bpc" id="L157" title="1 of 2 branches missed.">			if (line.getSpans().isEmpty() == false)</span>
+<span class="fc" id="L158">				last = line.getSpans().get(line.getSpans().size() - 1).getFont();</span>
+<span class="fc" id="L159">		}</span>
+<span class="fc" id="L160">		text.width = width;</span>
+<span class="fc" id="L161">		text.height = height;</span>
+<span class="fc" id="L162">	}</span>
+
+	// ------------------------------------------------------------------
+	// Sizes
+
+	private static double number(HtmlAttributes attributes, String name, double defaultValue) {
+<span class="fc" id="L168">		final Double value = attributes.getNumber(name);</span>
+<span class="pc bpc" id="L169" title="1 of 4 branches missed.">		if (value == null || value &lt; 0)</span>
+<span class="fc" id="L170">			return defaultValue;</span>
+<span class="fc" id="L171">		return value;</span>
+	}
+
+	private void sizeTable(HtmlTable table, StringBounder stringBounder) {
+<span class="fc" id="L175">		final HtmlAttributes attributes = table.getAttributes();</span>
+<span class="fc" id="L176">		table.border = number(attributes, &quot;BORDER&quot;, DEFAULT_BORDER);</span>
+<span class="fc" id="L177">		table.cellSpacing = number(attributes, &quot;CELLSPACING&quot;, DEFAULT_CELLSPACING);</span>
+<span class="fc" id="L178">		table.cellPadding = number(attributes, &quot;CELLPADDING&quot;, DEFAULT_CELLPADDING);</span>
+<span class="fc" id="L179">		table.cellBorder = number(attributes, &quot;CELLBORDER&quot;, table.border);</span>
+
+		// processTbl: the row and the column of each cell, spans included
+<span class="fc" id="L182">		final Set&lt;Long&gt; used = new HashSet&lt;Long&gt;();</span>
+<span class="fc" id="L183">		int rowCount = 0;</span>
+<span class="fc" id="L184">		int columnCount = 0;</span>
+<span class="fc" id="L185">		final List&lt;List&lt;HtmlCell&gt;&gt; rows = table.getRows();</span>
+<span class="fc bfc" id="L186" title="All 2 branches covered.">		for (int r = 0; r &lt; rows.size(); r++) {</span>
+<span class="fc" id="L187">			int c = 0;</span>
+<span class="fc bfc" id="L188" title="All 2 branches covered.">			for (HtmlCell cell : rows.get(r)) {</span>
+<span class="fc bfc" id="L189" title="All 2 branches covered.">				while (used.contains(key(r, c)))</span>
+<span class="fc" id="L190">					c++;</span>
+<span class="fc" id="L191">				cell.row = r;</span>
+<span class="fc" id="L192">				cell.column = c;</span>
+<span class="fc bfc" id="L193" title="All 2 branches covered.">				for (int i = r; i &lt; r + cell.getRowspan(); i++)</span>
+<span class="fc bfc" id="L194" title="All 2 branches covered.">					for (int j = c; j &lt; c + cell.getColspan(); j++)</span>
+<span class="fc" id="L195">						used.add(key(i, j));</span>
+<span class="fc" id="L196">				c += cell.getColspan();</span>
+<span class="fc" id="L197">				columnCount = Math.max(columnCount, c);</span>
+<span class="fc" id="L198">				rowCount = Math.max(rowCount, r + cell.getRowspan());</span>
+<span class="fc" id="L199">			}</span>
+		}
+<span class="fc" id="L201">		table.rowCount = rowCount;</span>
+<span class="fc" id="L202">		table.columnCount = columnCount;</span>
+
+<span class="fc bfc" id="L204" title="All 2 branches covered.">		for (HtmlCell cell : table.getCells())</span>
+<span class="fc" id="L205">			sizeCell(cell, table, stringBounder);</span>
+
+<span class="fc" id="L207">		table.widths = new double[columnCount];</span>
+<span class="fc" id="L208">		table.heights = new double[rowCount];</span>
+<span class="fc bfc" id="L209" title="All 4 branches covered.">		if (rowCount == 1 || columnCount == 1)</span>
+<span class="fc" id="L210">			sizeLinearArray(table);</span>
+		else
+<span class="fc" id="L212">			sizeArray(table);</span>
+
+<span class="fc" id="L214">		double width = (columnCount + 1) * table.cellSpacing + 2 * table.border;</span>
+<span class="fc" id="L215">		double height = (rowCount + 1) * table.cellSpacing + 2 * table.border;</span>
+<span class="fc bfc" id="L216" title="All 2 branches covered.">		for (double w : table.widths)</span>
+<span class="fc" id="L217">			width += w;</span>
+<span class="fc bfc" id="L218" title="All 2 branches covered.">		for (double h : table.heights)</span>
+<span class="fc" id="L219">			height += h;</span>
+<span class="fc" id="L220">		table.width = fixedOrMin(attributes, &quot;WIDTH&quot;, width);</span>
+<span class="fc" id="L221">		table.height = fixedOrMin(attributes, &quot;HEIGHT&quot;, height);</span>
+<span class="fc" id="L222">	}</span>
+
+	private static long key(int row, int column) {
+<span class="fc" id="L225">		return ((long) row &lt;&lt; 32) | column;</span>
+	}
+
+	/**
+	 * With {@code FIXEDSIZE=&quot;TRUE&quot;}, the given {@code WIDTH} or {@code HEIGHT};
+	 * otherwise at least that size.
+	 */
+	private static double fixedOrMin(HtmlAttributes attributes, String name, double size) {
+<span class="fc" id="L233">		final Double given = attributes.getNumber(name);</span>
+<span class="pc bpc" id="L234" title="3 of 4 branches missed.">		if (given == null || given &lt; 0)</span>
+<span class="fc" id="L235">			return size;</span>
+<span class="nc bnc" id="L236" title="All 2 branches missed.">		if (attributes.isTrue(&quot;FIXEDSIZE&quot;))</span>
+<span class="nc" id="L237">			return given;</span>
+<span class="nc" id="L238">		return Math.max(size, given);</span>
+	}
+
+	private void sizeCell(HtmlCell cell, HtmlTable parent, StringBounder stringBounder) {
+<span class="fc" id="L242">		final HtmlAttributes attributes = cell.getAttributes();</span>
+<span class="fc" id="L243">		cell.padding = number(attributes, &quot;CELLPADDING&quot;, parent.cellPadding);</span>
+<span class="fc" id="L244">		cell.border = number(attributes, &quot;BORDER&quot;, parent.cellBorder);</span>
+<span class="fc" id="L245">		double width = 0;</span>
+<span class="fc" id="L246">		double height = 0;</span>
+<span class="fc bfc" id="L247" title="All 2 branches covered.">		if (cell.getTable() != null) {</span>
+<span class="fc" id="L248">			sizeTable(cell.getTable(), stringBounder);</span>
+<span class="fc" id="L249">			width = cell.getTable().width;</span>
+<span class="fc" id="L250">			height = cell.getTable().height;</span>
+<span class="pc bpc" id="L251" title="1 of 2 branches missed.">		} else if (cell.getText() != null) {</span>
+<span class="fc" id="L252">			sizeText(cell.getText(), parent.getFont(), stringBounder);</span>
+<span class="fc" id="L253">			width = cell.getText().width;</span>
+<span class="fc" id="L254">			height = cell.getText().height;</span>
+		}
+<span class="fc" id="L256">		final double margin = 2 * (cell.padding + cell.border);</span>
+<span class="fc" id="L257">		cell.width = fixedOrMin(attributes, &quot;WIDTH&quot;, width + margin);</span>
+<span class="fc" id="L258">		cell.height = fixedOrMin(attributes, &quot;HEIGHT&quot;, height + margin);</span>
+<span class="fc" id="L259">	}</span>
+
+	/** Graphviz SPLIT: the share of each of n rows or columns of a spanning cell. */
+	private static double split(double size, int n, double space) {
+<span class="nc" id="L263">		return Math.max(1, (size - (space - 1) * (n - 1)) / n);</span>
+	}
+
+	/** sizeLinearArray: a table of one row or one column. */
+	private static void sizeLinearArray(HtmlTable table) {
+<span class="fc bfc" id="L268" title="All 2 branches covered.">		for (HtmlCell cell : table.getCells()) {</span>
+<span class="pc bpc" id="L269" title="1 of 2 branches missed.">			final double ht = cell.getRowspan() == 1 ? cell.height</span>
+<span class="pc" id="L270">					: split(cell.height, cell.getRowspan(), table.cellSpacing);</span>
+<span class="pc bpc" id="L271" title="1 of 2 branches missed.">			final double wd = cell.getColspan() == 1 ? cell.width</span>
+<span class="pc" id="L272">					: split(cell.width, cell.getColspan(), table.cellSpacing);</span>
+<span class="fc bfc" id="L273" title="All 2 branches covered.">			for (int i = cell.row; i &lt; cell.row + cell.getRowspan(); i++)</span>
+<span class="fc" id="L274">				table.heights[i] = Math.max(table.heights[i], ht);</span>
+<span class="fc bfc" id="L275" title="All 2 branches covered.">			for (int i = cell.column; i &lt; cell.column + cell.getColspan(); i++)</span>
+<span class="fc" id="L276">				table.widths[i] = Math.max(table.widths[i], wd);</span>
+<span class="fc" id="L277">		}</span>
+<span class="fc" id="L278">	}</span>
+
+	/**
+	 * The general case. Graphviz finds the smallest rows and columns with a
+	 * network simplex; here the cells without span set the minimum sizes, then
+	 * each spanning cell spreads what it lacks evenly over its rows or columns.
+	 */
+	private static void sizeArray(HtmlTable table) {
+<span class="fc" id="L286">		final List&lt;HtmlCell&gt; cells = table.getCells();</span>
+<span class="fc bfc" id="L287" title="All 2 branches covered.">		for (HtmlCell cell : cells) {</span>
+<span class="fc bfc" id="L288" title="All 2 branches covered.">			if (cell.getRowspan() == 1)</span>
+<span class="fc" id="L289">				table.heights[cell.row] = Math.max(table.heights[cell.row], cell.height);</span>
+<span class="fc bfc" id="L290" title="All 2 branches covered.">			if (cell.getColspan() == 1)</span>
+<span class="fc" id="L291">				table.widths[cell.column] = Math.max(table.widths[cell.column], cell.width);</span>
+<span class="fc" id="L292">		}</span>
+<span class="fc bfc" id="L293" title="All 2 branches covered.">		for (HtmlCell cell : cells) {</span>
+<span class="fc" id="L294">			spread(table.heights, cell.row, cell.getRowspan(), cell.height, table.cellSpacing);</span>
+<span class="fc" id="L295">			spread(table.widths, cell.column, cell.getColspan(), cell.width, table.cellSpacing);</span>
+<span class="fc" id="L296">		}</span>
+<span class="fc" id="L297">	}</span>
+
+	private static void spread(double[] sizes, int start, int span, double needed, double space) {
+<span class="fc bfc" id="L300" title="All 2 branches covered.">		if (span == 1)</span>
+<span class="fc" id="L301">			return;</span>
+<span class="fc" id="L302">		double current = (span - 1) * space;</span>
+<span class="fc bfc" id="L303" title="All 2 branches covered.">		for (int i = start; i &lt; start + span; i++)</span>
+<span class="fc" id="L304">			current += sizes[i];</span>
+<span class="pc bpc" id="L305" title="1 of 2 branches missed.">		if (current &gt;= needed)</span>
+<span class="fc" id="L306">			return;</span>
+<span class="nc" id="L307">		final double more = (needed - current) / span;</span>
+<span class="nc bnc" id="L308" title="All 2 branches missed.">		for (int i = start; i &lt; start + span; i++)</span>
+<span class="nc" id="L309">			sizes[i] += more;</span>
+<span class="nc" id="L310">	}</span>
+
+	// ------------------------------------------------------------------
+	// Positions
+
+	/** pos_html_tbl: the table fills the given box, the extra space is shared by the rows and columns. */
+	private static void posTable(HtmlTable table, double x, double y, double width, double height) {
+<span class="fc" id="L317">		table.x = x;</span>
+<span class="fc" id="L318">		table.y = y;</span>
+<span class="fc" id="L319">		table.boxWidth = width;</span>
+<span class="fc" id="L320">		table.boxHeight = height;</span>
+<span class="pc bpc" id="L321" title="1 of 2 branches missed.">		final double extraX = table.columnCount == 0 ? 0 : (width - table.width) / table.columnCount;</span>
+<span class="pc bpc" id="L322" title="1 of 2 branches missed.">		final double extraY = table.rowCount == 0 ? 0 : (height - table.height) / table.rowCount;</span>
+<span class="fc" id="L323">		final double[] xs = new double[table.columnCount + 1];</span>
+<span class="fc" id="L324">		double pos = x + table.border + table.cellSpacing;</span>
+<span class="fc bfc" id="L325" title="All 2 branches covered.">		for (int i = 0; i &lt; table.columnCount; i++) {</span>
+<span class="fc" id="L326">			xs[i] = pos;</span>
+<span class="fc" id="L327">			pos += table.widths[i] + extraX + table.cellSpacing;</span>
+		}
+<span class="fc" id="L329">		xs[table.columnCount] = pos;</span>
+<span class="fc" id="L330">		final double[] ys = new double[table.rowCount + 1];</span>
+<span class="fc" id="L331">		pos = y + table.border + table.cellSpacing;</span>
+<span class="fc bfc" id="L332" title="All 2 branches covered.">		for (int i = 0; i &lt; table.rowCount; i++) {</span>
+<span class="fc" id="L333">			ys[i] = pos;</span>
+<span class="fc" id="L334">			pos += table.heights[i] + extraY + table.cellSpacing;</span>
+		}
+<span class="fc" id="L336">		ys[table.rowCount] = pos;</span>
+<span class="fc" id="L337">		table.rowTops = ys;</span>
+<span class="fc bfc" id="L338" title="All 2 branches covered.">		for (HtmlCell cell : table.getCells()) {</span>
+<span class="fc" id="L339">			final double cx = xs[cell.column];</span>
+<span class="fc" id="L340">			final double cy = ys[cell.row];</span>
+<span class="fc" id="L341">			posCell(cell, cx, cy, xs[cell.column + cell.getColspan()] - table.cellSpacing - cx,</span>
+<span class="fc" id="L342">					ys[cell.row + cell.getRowspan()] - table.cellSpacing - cy);</span>
+<span class="fc" id="L343">		}</span>
+<span class="fc" id="L344">	}</span>
+
+	/** pos_html_cell: a nested table fills the cell, a text is aligned in it. */
+	private static void posCell(HtmlCell cell, double x, double y, double width, double height) {
+<span class="fc" id="L348">		cell.x = x;</span>
+<span class="fc" id="L349">		cell.y = y;</span>
+<span class="fc" id="L350">		cell.boxWidth = width;</span>
+<span class="fc" id="L351">		cell.boxHeight = height;</span>
+<span class="fc" id="L352">		final double inset = cell.border + cell.padding;</span>
+<span class="fc" id="L353">		double bx = x + inset;</span>
+<span class="fc" id="L354">		double by = y + inset;</span>
+<span class="fc" id="L355">		double bw = Math.max(0, width - 2 * inset);</span>
+<span class="fc" id="L356">		double bh = Math.max(0, height - 2 * inset);</span>
+<span class="fc" id="L357">		final HtmlAttributes attributes = cell.getAttributes();</span>
+<span class="fc bfc" id="L358" title="All 2 branches covered.">		if (cell.getTable() != null) {</span>
+<span class="fc" id="L359">			posTable(cell.getTable(), bx, by, Math.max(bw, cell.getTable().width), Math.max(bh, cell.getTable().height));</span>
+<span class="fc" id="L360">			return;</span>
+		}
+<span class="fc" id="L362">		final HtmlText text = cell.getText();</span>
+<span class="pc bpc" id="L363" title="1 of 2 branches missed.">		if (text == null)</span>
+<span class="nc" id="L364">			return;</span>
+<span class="fc" id="L365">		final double delx = bw - text.width;</span>
+<span class="fc" id="L366">		final String align = attributes.getKeyword(&quot;ALIGN&quot;);</span>
+<span class="pc bpc" id="L367" title="1 of 4 branches missed.">		if (delx &gt; 0 &amp;&amp; &quot;TEXT&quot;.equals(align) == false) {</span>
+<span class="fc bfc" id="L368" title="All 2 branches covered.">			if (&quot;LEFT&quot;.equals(align))</span>
+<span class="fc" id="L369">				bw -= delx;</span>
+<span class="pc bpc" id="L370" title="1 of 2 branches missed.">			else if (&quot;RIGHT&quot;.equals(align))</span>
+<span class="nc" id="L371">				bx += delx;</span>
+			else {
+<span class="fc" id="L373">				bx += delx / 2;</span>
+<span class="fc" id="L374">				bw -= delx;</span>
+			}
+		}
+<span class="fc" id="L377">		final double dely = bh - text.height;</span>
+<span class="fc bfc" id="L378" title="All 2 branches covered.">		if (dely &gt; 0) {</span>
+<span class="fc" id="L379">			final String valign = attributes.getKeyword(&quot;VALIGN&quot;);</span>
+<span class="pc bpc" id="L380" title="1 of 2 branches missed.">			if (&quot;BOTTOM&quot;.equals(valign))</span>
+<span class="nc" id="L381">				by += dely;</span>
+<span class="pc bpc" id="L382" title="1 of 2 branches missed.">			else if (&quot;TOP&quot;.equals(valign) == false)</span>
+<span class="fc" id="L383">				by += dely / 2;</span>
+<span class="fc" id="L384">			bh = text.height;</span>
+		}
+<span class="fc" id="L386">		text.x = bx;</span>
+<span class="fc" id="L387">		text.y = by;</span>
+<span class="fc" id="L388">		text.boxWidth = bw;</span>
+<span class="fc" id="L389">		text.boxHeight = bh;</span>
+<span class="fc" id="L390">		final char balign = HtmlParser.justification(attributes.getKeyword(&quot;BALIGN&quot;));</span>
+<span class="fc bfc" id="L391" title="All 2 branches covered.">		text.defaultJustification = balign == 0 ? 'c' : balign;</span>
+<span class="fc" id="L392">	}</span>
+
+	private void layout(StringBounder stringBounder) {
+<span class="fc bfc" id="L395" title="All 2 branches covered.">		if (dimension != null)</span>
+<span class="fc" id="L396">			return;</span>
+<span class="fc" id="L397">		final HtmlTable table = label.getTable();</span>
+<span class="fc bfc" id="L398" title="All 2 branches covered.">		if (table != null) {</span>
+<span class="fc" id="L399">			sizeTable(table, stringBounder);</span>
+<span class="fc" id="L400">			posTable(table, 0, 0, table.width, table.height);</span>
+<span class="fc" id="L401">			dimension = new XDimension2D(table.width, table.height);</span>
+		} else {
+<span class="fc" id="L403">			final HtmlText text = label.getText();</span>
+<span class="fc" id="L404">			sizeText(text, HtmlFont.NONE, stringBounder);</span>
+<span class="fc" id="L405">			text.x = 0;</span>
+<span class="fc" id="L406">			text.y = 0;</span>
+<span class="fc" id="L407">			text.boxWidth = text.width;</span>
+<span class="fc" id="L408">			text.boxHeight = text.height;</span>
+<span class="fc" id="L409">			dimension = new XDimension2D(text.width, text.height);</span>
+		}
+<span class="fc" id="L411">	}</span>
+
+	// ------------------------------------------------------------------
+	// TextBlock
+
+	@Override
+	public XDimension2D calculateDimension(StringBounder stringBounder) {
+<span class="fc" id="L418">		layout(stringBounder);</span>
+<span class="fc" id="L419">		return dimension;</span>
+	}
+
+	@Override
+	public void drawU(UGraphic ug) {
+<span class="fc" id="L424">		layout(ug.getStringBounder());</span>
+<span class="fc bfc" id="L425" title="All 2 branches covered.">		if (label.getTable() != null)</span>
+<span class="fc" id="L426">			drawTable(ug, label.getTable(), pencolor);</span>
+		else
+<span class="fc" id="L428">			drawText(ug, label.getText(), HtmlFont.NONE);</span>
+<span class="fc" id="L429">	}</span>
+
+	private HColor color(HtmlAttributes attributes, String name) {
+<span class="fc" id="L432">		final String value = attributes.get(name);</span>
+<span class="fc bfc" id="L433" title="All 2 branches covered.">		return value == null ? null : DotColors.parse(value, colorSet);</span>
+	}
+
+	private static Set&lt;String&gt; styles(HtmlAttributes attributes) {
+<span class="fc" id="L437">		final Set&lt;String&gt; result = new HashSet&lt;String&gt;();</span>
+<span class="fc" id="L438">		final String style = attributes.get(&quot;STYLE&quot;);</span>
+<span class="fc bfc" id="L439" title="All 2 branches covered.">		if (style != null)</span>
+<span class="fc bfc" id="L440" title="All 2 branches covered.">			for (String s : style.split(&quot;[ ,]+&quot;))</span>
+<span class="pc bpc" id="L441" title="1 of 2 branches missed.">				if (s.length() &gt; 0)</span>
+<span class="fc" id="L442">					result.add(s.toLowerCase());</span>
+<span class="fc" id="L443">		return result;</span>
+	}
+
+	private void drawTable(UGraphic ug, HtmlTable table, HColor inheritedPen) {
+<span class="fc" id="L447">		final HtmlAttributes attributes = table.getAttributes();</span>
+<span class="fc" id="L448">		final Set&lt;String&gt; styles = styles(attributes);</span>
+<span class="pc bpc" id="L449" title="2 of 4 branches missed.">		if (styles.contains(&quot;invis&quot;) || styles.contains(&quot;invisible&quot;))</span>
+<span class="nc" id="L450">			return;</span>
+<span class="fc" id="L451">		final HColor pen = firstNotNull(color(attributes, &quot;COLOR&quot;), inheritedPen);</span>
+<span class="fc" id="L452">		final boolean rounded = styles.contains(&quot;rounded&quot;);</span>
+<span class="fc" id="L453">		final HColor bgcolor = color(attributes, &quot;BGCOLOR&quot;);</span>
+<span class="fc bfc" id="L454" title="All 2 branches covered.">		if (bgcolor != null)</span>
+<span class="fc" id="L455">			fill(ug, bgcolor, table.x, table.y, table.boxWidth, table.boxHeight, rounded);</span>
+
+<span class="fc bfc" id="L457" title="All 2 branches covered.">		for (HtmlCell cell : table.getCells())</span>
+<span class="fc" id="L458">			drawCell(ug, cell, pen, table.getFont());</span>
+
+		// Rules: drawn after the cells, with a pen of width 1
+<span class="fc" id="L461">		final UGraphic ugRule = ug.apply(pen).apply(UStroke.withThickness(1));</span>
+<span class="fc" id="L462">		final double half = table.cellSpacing / 2;</span>
+<span class="fc" id="L463">		final double left = table.x + table.border;</span>
+<span class="fc" id="L464">		final double right = table.x + table.boxWidth - table.border;</span>
+<span class="fc bfc" id="L465" title="All 2 branches covered.">		for (int r = 1; r &lt; table.rowCount; r++)</span>
+<span class="fc bfc" id="L466" title="All 2 branches covered.">			if (table.isRuledBefore(r)) {</span>
+<span class="fc" id="L467">				final double y = table.rowTops[r] - half;</span>
+<span class="fc" id="L468">				ugRule.apply(new UTranslate(left, y)).draw(new ULine(right - left, 0));</span>
+			}
+<span class="fc bfc" id="L470" title="All 2 branches covered.">		for (HtmlCell cell : table.getCells())</span>
+<span class="fc bfc" id="L471" title="All 2 branches covered.">			if (cell.isRuledBefore()) {</span>
+<span class="fc" id="L472">				final double x = cell.x - half;</span>
+<span class="fc" id="L473">				final double top = cell.y - half;</span>
+<span class="fc" id="L474">				ugRule.apply(new UTranslate(x, top)).draw(new ULine(0, cell.boxHeight + table.cellSpacing));</span>
+			}
+
+<span class="fc bfc" id="L477" title="All 2 branches covered.">		if (table.border &gt; 0)</span>
+<span class="fc" id="L478">			drawBorder(ug, pen, styles, table.border, null, table.x, table.y, table.boxWidth, table.boxHeight);</span>
+<span class="fc" id="L479">	}</span>
+
+	private void drawCell(UGraphic ug, HtmlCell cell, HColor tablePen, HtmlFont tableFont) {
+<span class="fc" id="L482">		final HtmlAttributes attributes = cell.getAttributes();</span>
+<span class="fc" id="L483">		final Set&lt;String&gt; styles = styles(attributes);</span>
+<span class="pc bpc" id="L484" title="2 of 4 branches missed.">		if (styles.contains(&quot;invis&quot;) || styles.contains(&quot;invisible&quot;))</span>
+<span class="nc" id="L485">			return;</span>
+<span class="fc" id="L486">		final HColor pen = firstNotNull(color(attributes, &quot;COLOR&quot;), tablePen);</span>
+<span class="fc" id="L487">		final HColor bgcolor = color(attributes, &quot;BGCOLOR&quot;);</span>
+<span class="fc bfc" id="L488" title="All 2 branches covered.">		if (bgcolor != null)</span>
+<span class="fc" id="L489">			fill(ug, bgcolor, cell.x, cell.y, cell.boxWidth, cell.boxHeight, styles.contains(&quot;rounded&quot;));</span>
+<span class="fc bfc" id="L490" title="All 2 branches covered.">		if (cell.border &gt; 0)</span>
+<span class="fc" id="L491">			drawBorder(ug, pen, styles, cell.border, attributes.getKeyword(&quot;SIDES&quot;), cell.x, cell.y, cell.boxWidth,</span>
+					cell.boxHeight);
+<span class="fc bfc" id="L493" title="All 2 branches covered.">		if (cell.getTable() != null)</span>
+<span class="fc" id="L494">			drawTable(ug, cell.getTable(), pen);</span>
+<span class="pc bpc" id="L495" title="1 of 2 branches missed.">		else if (cell.getText() != null)</span>
+<span class="fc" id="L496">			drawText(ug, cell.getText(), tableFont);</span>
+<span class="fc" id="L497">	}</span>
+
+	private static void fill(UGraphic ug, HColor color, double x, double y, double width, double height,
+			boolean rounded) {
+<span class="fc" id="L501">		final URectangle rect = URectangle.build(width, height);</span>
+<span class="fc" id="L502">		ug.apply(HColors.none()).apply(color.bg()).apply(new UTranslate(x, y))</span>
+<span class="fc bfc" id="L503" title="All 2 branches covered.">				.draw(rounded ? rect.rounded(Math.min(ROUND, Math.min(width, height))) : rect);</span>
+<span class="fc" id="L504">	}</span>
+
+	/**
+	 * doBorder: a border of width {@code border} drawn inside the box, on all
+	 * the sides or on those of {@code SIDES} ({@code L T R B}).
+	 */
+	private static void drawBorder(UGraphic ug, HColor pen, Set&lt;String&gt; styles, double border, String sides,
+			double x, double y, double width, double height) {
+<span class="fc" id="L512">		UStroke stroke = UStroke.withThickness(border);</span>
+<span class="pc bpc" id="L513" title="1 of 2 branches missed.">		if (styles.contains(&quot;dashed&quot;))</span>
+<span class="nc" id="L514">			stroke = new UStroke(5 * Math.max(1, border), 2 * Math.max(1, border), border);</span>
+<span class="pc bpc" id="L515" title="1 of 2 branches missed.">		else if (styles.contains(&quot;dotted&quot;))</span>
+<span class="nc" id="L516">			stroke = new UStroke(Math.max(1, border), 5 * Math.max(1, border), border);</span>
+<span class="fc" id="L517">		final UGraphic ugLine = ug.apply(pen).apply(HColors.none().bg()).apply(stroke);</span>
+<span class="pc bpc" id="L518" title="1 of 2 branches missed.">		if (border &gt; 1) {</span>
+<span class="nc" id="L519">			final double delta = border / 2;</span>
+<span class="nc" id="L520">			x += delta;</span>
+<span class="nc" id="L521">			y += delta;</span>
+<span class="nc" id="L522">			width -= border;</span>
+<span class="nc" id="L523">			height -= border;</span>
+		}
+<span class="fc bfc" id="L525" title="All 2 branches covered.">		if (styles.contains(&quot;rounded&quot;)) {</span>
+<span class="fc" id="L526">			ugLine.apply(new UTranslate(x, y))</span>
+<span class="fc" id="L527">					.draw(URectangle.build(width, height).rounded(Math.min(ROUND, Math.min(width, height))));</span>
+<span class="fc" id="L528">			return;</span>
+		}
+<span class="pc bpc" id="L530" title="3 of 4 branches missed.">		if (sides == null || sides.length() == 0) {</span>
+<span class="fc" id="L531">			ugLine.apply(new UTranslate(x, y)).draw(URectangle.build(width, height));</span>
+<span class="fc" id="L532">			return;</span>
+		}
+<span class="nc bnc" id="L534" title="All 2 branches missed.">		if (sides.indexOf('T') != -1)</span>
+<span class="nc" id="L535">			ugLine.apply(new UTranslate(x, y)).draw(new ULine(width, 0));</span>
+<span class="nc bnc" id="L536" title="All 2 branches missed.">		if (sides.indexOf('B') != -1)</span>
+<span class="nc" id="L537">			ugLine.apply(new UTranslate(x, y + height)).draw(new ULine(width, 0));</span>
+<span class="nc bnc" id="L538" title="All 2 branches missed.">		if (sides.indexOf('L') != -1)</span>
+<span class="nc" id="L539">			ugLine.apply(new UTranslate(x, y)).draw(new ULine(0, height));</span>
+<span class="nc bnc" id="L540" title="All 2 branches missed.">		if (sides.indexOf('R') != -1)</span>
+<span class="nc" id="L541">			ugLine.apply(new UTranslate(x + width, y)).draw(new ULine(0, height));</span>
+<span class="nc" id="L542">	}</span>
+
+	private void drawText(UGraphic ug, HtmlText text, HtmlFont font) {
+<span class="fc" id="L545">		final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L546">		double y = text.y;</span>
+<span class="fc" id="L547">		HtmlFont last = font;</span>
+<span class="fc bfc" id="L548" title="All 2 branches covered.">		for (HtmlText.Line line : text.getLines()) {</span>
+<span class="fc" id="L549">			final double[] m = metrics(line, last, stringBounder);</span>
+<span class="fc bfc" id="L550" title="All 2 branches covered.">			final char just = line.getJustification() != 0 ? line.getJustification() : text.defaultJustification;</span>
+<span class="fc" id="L551">			double x = text.x;</span>
+<span class="fc bfc" id="L552" title="All 2 branches covered.">			if (just == 'r')</span>
+<span class="fc" id="L553">				x += text.boxWidth - m[0];</span>
+<span class="fc bfc" id="L554" title="All 2 branches covered.">			else if (just != 'l')</span>
+<span class="fc" id="L555">				x += (text.boxWidth - m[0]) / 2;</span>
+<span class="fc" id="L556">			final double baseline = y + m[1];</span>
+<span class="fc bfc" id="L557" title="All 2 branches covered.">			for (HtmlText.Span span : line.getSpans()) {</span>
+<span class="fc" id="L558">				final FontConfiguration fc = font(span.getFont());</span>
+<span class="fc" id="L559">				final XDimension2D dim = stringBounder.calculateDimension(fc.getFont(), span.getText());</span>
+<span class="fc" id="L560">				double shift = 0;</span>
+<span class="fc bfc" id="L561" title="All 2 branches covered.">				if (span.getFont().isSub())</span>
+<span class="fc" id="L562">					shift = fc.getSize2D() * 0.3;</span>
+<span class="fc bfc" id="L563" title="All 2 branches covered.">				else if (span.getFont().isSup())</span>
+<span class="fc" id="L564">					shift = -fc.getSize2D() * 0.4;</span>
+<span class="fc" id="L565">				ug.apply(new UTranslate(x, baseline + shift)).draw(UText.build(span.getText(), fc));</span>
+<span class="fc bfc" id="L566" title="All 2 branches covered.">				if (span.getFont().isOverline()) {</span>
+<span class="fc" id="L567">					final double top = baseline + shift - (dim.getHeight() - stringBounder.getDescent(fc.getFont(),</span>
+<span class="fc" id="L568">							span.getText())) + 1;</span>
+<span class="fc" id="L569">					ug.apply(fc.getColor()).apply(UStroke.withThickness(1)).apply(new UTranslate(x, top))</span>
+<span class="fc" id="L570">							.draw(new ULine(dim.getWidth(), 0));</span>
+				}
+<span class="fc" id="L572">				x += dim.getWidth();</span>
+<span class="fc" id="L573">				last = span.getFont();</span>
+<span class="fc" id="L574">			}</span>
+<span class="fc" id="L575">			y += m[1] + m[2];</span>
+<span class="fc" id="L576">		}</span>
+<span class="fc" id="L577">	}</span>
+
+	private static HColor firstNotNull(HColor a, HColor b) {
+<span class="fc bfc" id="L580" title="All 2 branches covered.">		return a != null ? a : b;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

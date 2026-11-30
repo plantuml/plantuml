@@ -731,11 +731,11 @@ try {
 <span class="fc" id="L731">	CString cp=null;</span>
 <span class="pc bpc" id="L732" title="1 of 2 branches missed.">	if(s!=null)</span>
 <span class="fc" id="L733">		cp= strchr(s,':');</span>
-<span class="pc bpc" id="L734" title="1 of 2 branches missed.">    if (cp!=null) {</span>
-<span class="nc" id="L735">	UNSUPPORTED(&quot;cbuf05ko7kaxq2n9zw35l5v2h&quot;); // 	*cp = '\0';</span>
-<span class="nc" id="L736">	UNSUPPORTED(&quot;7ofc3q8txvlvus6qwefbnbaxu&quot;); // 	pt = pf(n, s, cp+1);</span>
-<span class="nc" id="L737">	UNSUPPORTED(&quot;971i954brvgqb35cftazlqhon&quot;); // 	*cp = ':';</span>
-<span class="nc" id="L738">	UNSUPPORTED(&quot;2o9oidtrr5gspl1dh6vnz7mlz&quot;); // 	pt.name = cp+1;</span>
+<span class="fc bfc" id="L734" title="All 2 branches covered.">    if (cp!=null) {</span>
+<span class="fc" id="L735">	cp.setCharAt(0, '\0'); // 	*cp = '\0';</span>
+<span class="fc" id="L736">	pt.___((ST_port) pf.exe(zz, n, s, cp.plus_(1))); // 	pt = pf(n, s, cp+1);</span>
+<span class="fc" id="L737">	cp.setCharAt(0, ':'); // 	*cp = ':';</span>
+<span class="fc" id="L738">	pt.name = cp.plus_(1); // 	pt.name = cp+1;</span>
     }
     else
 <span class="fc" id="L741">	pt.___((ST_port) pf.exe(zz, n, s, null));</span>

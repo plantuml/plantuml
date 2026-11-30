@@ -64,9 +64,11 @@ import net.sourceforge.plantuml.ngdot.model.DotAttributes;
 <span class="fc" id="L64">	DOUBLECIRCLE(Outline.ELLIPSE, true, 0), //</span>
 <span class="fc" id="L65">	POINT(Outline.ELLIPSE, true, 0), //</span>
 <span class="fc" id="L66">	DIAMOND(Outline.ELLIPSE, false, 4), //</span>
-<span class="fc" id="L67">	PLAINTEXT(Outline.BOX, false, 0);</span>
+<span class="fc" id="L67">	PLAINTEXT(Outline.BOX, false, 0), //</span>
+<span class="fc" id="L68">	RECORD(Outline.BOX, false, 0), //</span>
+<span class="fc" id="L69">	MRECORD(Outline.BOX, false, 0);</span>
 
-<span class="fc" id="L69">	private static final double SQRT2 = Math.sqrt(2);</span>
+<span class="fc" id="L71">	private static final double SQRT2 = Math.sqrt(2);</span>
 
 	/** Graphviz GAP: the space between two peripheries. */
 	public static final double GAP = 4;
@@ -78,39 +80,43 @@ import net.sourceforge.plantuml.ngdot.model.DotAttributes;
 	private final boolean regular;
 	private final int sides;
 
-<span class="fc" id="L81">	private NodeShape(Outline outline, boolean regular, int sides) {</span>
-<span class="fc" id="L82">		this.outline = outline;</span>
-<span class="fc" id="L83">		this.regular = regular;</span>
-<span class="fc" id="L84">		this.sides = sides;</span>
-<span class="fc" id="L85">	}</span>
+<span class="fc" id="L83">	private NodeShape(Outline outline, boolean regular, int sides) {</span>
+<span class="fc" id="L84">		this.outline = outline;</span>
+<span class="fc" id="L85">		this.regular = regular;</span>
+<span class="fc" id="L86">		this.sides = sides;</span>
+<span class="fc" id="L87">	}</span>
 
 	/**
 	 * The shape of a node. An unknown name gives {@code null}: the caller falls
 	 * back to {@link #ELLIPSE}, the Graphviz default.
 	 */
 	public static NodeShape fromName(String name) {
-<span class="fc bfc" id="L92" title="All 2 branches covered.">		if (name == null)</span>
-<span class="fc" id="L93">			return ELLIPSE;</span>
-<span class="fc" id="L94">		final String s = name.trim().toLowerCase();</span>
-<span class="pc bpc" id="L95" title="1 of 8 branches missed.">		if (s.equals(&quot;box&quot;) || s.equals(&quot;rect&quot;) || s.equals(&quot;rectangle&quot;) || s.equals(&quot;square&quot;))</span>
-<span class="fc" id="L96">			return BOX;</span>
-<span class="pc bpc" id="L97" title="1 of 4 branches missed.">		if (s.equals(&quot;ellipse&quot;) || s.equals(&quot;oval&quot;))</span>
-<span class="fc" id="L98">			return ELLIPSE;</span>
-<span class="fc bfc" id="L99" title="All 2 branches covered.">		if (s.equals(&quot;circle&quot;))</span>
-<span class="fc" id="L100">			return CIRCLE;</span>
-<span class="fc bfc" id="L101" title="All 2 branches covered.">		if (s.equals(&quot;doublecircle&quot;))</span>
-<span class="fc" id="L102">			return DOUBLECIRCLE;</span>
-<span class="fc bfc" id="L103" title="All 2 branches covered.">		if (s.equals(&quot;point&quot;))</span>
-<span class="fc" id="L104">			return POINT;</span>
-<span class="fc bfc" id="L105" title="All 2 branches covered.">		if (s.equals(&quot;diamond&quot;))</span>
-<span class="fc" id="L106">			return DIAMOND;</span>
-<span class="pc bpc" id="L107" title="2 of 6 branches missed.">		if (s.equals(&quot;plaintext&quot;) || s.equals(&quot;plain&quot;) || s.equals(&quot;none&quot;))</span>
-<span class="fc" id="L108">			return PLAINTEXT;</span>
-<span class="fc" id="L109">		return null;</span>
+<span class="fc bfc" id="L94" title="All 2 branches covered.">		if (name == null)</span>
+<span class="fc" id="L95">			return ELLIPSE;</span>
+<span class="fc" id="L96">		final String s = name.trim().toLowerCase();</span>
+<span class="pc bpc" id="L97" title="1 of 8 branches missed.">		if (s.equals(&quot;box&quot;) || s.equals(&quot;rect&quot;) || s.equals(&quot;rectangle&quot;) || s.equals(&quot;square&quot;))</span>
+<span class="fc" id="L98">			return BOX;</span>
+<span class="pc bpc" id="L99" title="1 of 4 branches missed.">		if (s.equals(&quot;ellipse&quot;) || s.equals(&quot;oval&quot;))</span>
+<span class="fc" id="L100">			return ELLIPSE;</span>
+<span class="fc bfc" id="L101" title="All 2 branches covered.">		if (s.equals(&quot;circle&quot;))</span>
+<span class="fc" id="L102">			return CIRCLE;</span>
+<span class="fc bfc" id="L103" title="All 2 branches covered.">		if (s.equals(&quot;doublecircle&quot;))</span>
+<span class="fc" id="L104">			return DOUBLECIRCLE;</span>
+<span class="fc bfc" id="L105" title="All 2 branches covered.">		if (s.equals(&quot;point&quot;))</span>
+<span class="fc" id="L106">			return POINT;</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">		if (s.equals(&quot;diamond&quot;))</span>
+<span class="fc" id="L108">			return DIAMOND;</span>
+<span class="pc bpc" id="L109" title="2 of 6 branches missed.">		if (s.equals(&quot;plaintext&quot;) || s.equals(&quot;plain&quot;) || s.equals(&quot;none&quot;))</span>
+<span class="fc" id="L110">			return PLAINTEXT;</span>
+<span class="fc bfc" id="L111" title="All 2 branches covered.">		if (s.equals(&quot;record&quot;))</span>
+<span class="fc" id="L112">			return RECORD;</span>
+<span class="fc bfc" id="L113" title="All 2 branches covered.">		if (s.equals(&quot;mrecord&quot;))</span>
+<span class="fc" id="L114">			return MRECORD;</span>
+<span class="fc" id="L115">		return null;</span>
 	}
 
 	public Outline getOutline() {
-<span class="fc" id="L113">		return outline;</span>
+<span class="fc" id="L119">		return outline;</span>
 	}
 
 	/**
@@ -118,7 +124,7 @@ import net.sourceforge.plantuml.ngdot.model.DotAttributes;
 	 * edges must be clipped by PlantUML with {@link #contains}.
 	 */
 	public boolean hasOwnContour() {
-<span class="fc bfc" id="L121" title="All 2 branches covered.">		return this == DIAMOND;</span>
+<span class="fc bfc" id="L127" title="All 2 branches covered.">		return this == DIAMOND;</span>
 	}
 
 	/**
@@ -126,19 +132,24 @@ import net.sourceforge.plantuml.ngdot.model.DotAttributes;
 	 * outline of a node of the given (outer) size.
 	 */
 	public boolean contains(double dx, double dy, XDimension2D size) {
-<span class="fc" id="L129">		final double a = size.getWidth() / 2;</span>
-<span class="fc" id="L130">		final double b = size.getHeight() / 2;</span>
-<span class="pc bpc" id="L131" title="2 of 4 branches missed.">		if (a &lt;= 0 || b &lt;= 0)</span>
-<span class="nc" id="L132">			return false;</span>
-<span class="pc bpc" id="L133" title="1 of 2 branches missed.">		if (this == DIAMOND)</span>
-<span class="fc bfc" id="L134" title="All 2 branches covered.">			return Math.abs(dx) / a + Math.abs(dy) / b &lt;= 1;</span>
-<span class="nc bnc" id="L135" title="All 2 branches missed.">		if (outline == Outline.BOX)</span>
-<span class="nc bnc" id="L136" title="All 4 branches missed.">			return Math.abs(dx) &lt;= a &amp;&amp; Math.abs(dy) &lt;= b;</span>
-<span class="nc bnc" id="L137" title="All 2 branches missed.">		return (dx * dx) / (a * a) + (dy * dy) / (b * b) &lt;= 1;</span>
+<span class="fc" id="L135">		final double a = size.getWidth() / 2;</span>
+<span class="fc" id="L136">		final double b = size.getHeight() / 2;</span>
+<span class="pc bpc" id="L137" title="2 of 4 branches missed.">		if (a &lt;= 0 || b &lt;= 0)</span>
+<span class="nc" id="L138">			return false;</span>
+<span class="pc bpc" id="L139" title="1 of 2 branches missed.">		if (this == DIAMOND)</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">			return Math.abs(dx) / a + Math.abs(dy) / b &lt;= 1;</span>
+<span class="nc bnc" id="L141" title="All 2 branches missed.">		if (outline == Outline.BOX)</span>
+<span class="nc bnc" id="L142" title="All 4 branches missed.">			return Math.abs(dx) &lt;= a &amp;&amp; Math.abs(dy) &lt;= b;</span>
+<span class="nc bnc" id="L143" title="All 2 branches missed.">		return (dx * dx) / (a * a) + (dy * dy) / (b * b) &lt;= 1;</span>
+	}
+
+	/** {@code true} for {@code record} and {@code Mrecord}. */
+	public boolean isRecord() {
+<span class="fc bfc" id="L148" title="All 4 branches covered.">		return this == RECORD || this == MRECORD;</span>
 	}
 
 	public boolean hasLabel() {
-<span class="fc bfc" id="L141" title="All 2 branches covered.">		return this != POINT;</span>
+<span class="fc bfc" id="L152" title="All 2 branches covered.">		return this != POINT;</span>
 	}
 
 	/**
@@ -146,11 +157,11 @@ import net.sourceforge.plantuml.ngdot.model.DotAttributes;
 	 * plain text.
 	 */
 	public int defaultPeripheries() {
-<span class="fc bfc" id="L149" title="All 2 branches covered.">		if (this == DOUBLECIRCLE)</span>
-<span class="fc" id="L150">			return 2;</span>
-<span class="fc bfc" id="L151" title="All 2 branches covered.">		if (this == PLAINTEXT)</span>
-<span class="fc" id="L152">			return 0;</span>
-<span class="fc" id="L153">		return 1;</span>
+<span class="fc bfc" id="L160" title="All 2 branches covered.">		if (this == DOUBLECIRCLE)</span>
+<span class="fc" id="L161">			return 2;</span>
+<span class="fc bfc" id="L162" title="All 2 branches covered.">		if (this == PLAINTEXT)</span>
+<span class="fc" id="L163">			return 0;</span>
+<span class="fc" id="L164">		return 1;</span>
 	}
 
 	/**
@@ -161,96 +172,96 @@ import net.sourceforge.plantuml.ngdot.model.DotAttributes;
 	 * with {@code fixedsize=true}. The extra peripheries are not included.
 	 */
 	public XDimension2D computeSize(XDimension2D label, DotAttributes attributes, boolean squareByName) {
-<span class="fc bfc" id="L164" title="All 2 branches covered.">		if (this == POINT)</span>
-<span class="fc" id="L165">			return pointSize(attributes);</span>
+<span class="fc bfc" id="L175" title="All 2 branches covered.">		if (this == POINT)</span>
+<span class="fc" id="L176">			return pointSize(attributes);</span>
 
-<span class="fc" id="L167">		final double minWidth = DotNumbers.parse(attributes.getString(&quot;width&quot;), 0.75) * 72;</span>
-<span class="fc" id="L168">		final double minHeight = DotNumbers.parse(attributes.getString(&quot;height&quot;), 0.5) * 72;</span>
-<span class="fc" id="L169">		final String fixedsize = attributes.getString(&quot;fixedsize&quot;);</span>
-<span class="fc bfc" id="L170" title="All 4 branches covered.">		final boolean square = regular || squareByName</span>
-<span class="pc bpc" id="L171" title="1 of 2 branches missed.">				|| DotNumbers.parseBoolean(attributes.getString(&quot;regular&quot;), false);</span>
+<span class="fc" id="L178">		final double minWidth = DotNumbers.parse(attributes.getString(&quot;width&quot;), 0.75) * 72;</span>
+<span class="fc" id="L179">		final double minHeight = DotNumbers.parse(attributes.getString(&quot;height&quot;), 0.5) * 72;</span>
+<span class="fc" id="L180">		final String fixedsize = attributes.getString(&quot;fixedsize&quot;);</span>
+<span class="fc bfc" id="L181" title="All 4 branches covered.">		final boolean square = regular || squareByName</span>
+<span class="pc bpc" id="L182" title="1 of 2 branches missed.">				|| DotNumbers.parseBoolean(attributes.getString(&quot;regular&quot;), false);</span>
 
-<span class="pc bpc" id="L173" title="1 of 4 branches missed.">		if (fixedsize != null &amp;&amp; DotNumbers.parseBoolean(fixedsize, false)) {</span>
-<span class="pc bpc" id="L174" title="1 of 2 branches missed.">			if (square) {</span>
-<span class="nc bnc" id="L175" title="All 2 branches missed.">				final double side = attributes.contains(&quot;width&quot;) ? minWidth</span>
-<span class="nc bnc" id="L176" title="All 2 branches missed.">						: attributes.contains(&quot;height&quot;) ? minHeight : Math.min(minWidth, minHeight);</span>
-<span class="nc" id="L177">				return new XDimension2D(side, side);</span>
+<span class="pc bpc" id="L184" title="1 of 4 branches missed.">		if (fixedsize != null &amp;&amp; DotNumbers.parseBoolean(fixedsize, false)) {</span>
+<span class="pc bpc" id="L185" title="1 of 2 branches missed.">			if (square) {</span>
+<span class="nc bnc" id="L186" title="All 2 branches missed.">				final double side = attributes.contains(&quot;width&quot;) ? minWidth</span>
+<span class="nc bnc" id="L187" title="All 2 branches missed.">						: attributes.contains(&quot;height&quot;) ? minHeight : Math.min(minWidth, minHeight);</span>
+<span class="nc" id="L188">				return new XDimension2D(side, side);</span>
 			}
-<span class="fc" id="L179">			return new XDimension2D(minWidth, minHeight);</span>
+<span class="fc" id="L190">			return new XDimension2D(minWidth, minHeight);</span>
 		}
 
-<span class="fc" id="L182">		double width = label.getWidth() + marginX(attributes);</span>
-<span class="fc" id="L183">		double height = label.getHeight() + marginY(attributes);</span>
+<span class="fc" id="L193">		double width = label.getWidth() + marginX(attributes);</span>
+<span class="fc" id="L194">		double height = label.getHeight() + marginY(attributes);</span>
 
-<span class="fc bfc" id="L185" title="All 2 branches covered.">		if (outline == Outline.ELLIPSE) {</span>
-<span class="fc" id="L186">			final double temp = height * SQRT2;</span>
-<span class="fc bfc" id="L187" title="All 4 branches covered.">			if (minHeight &gt; temp &amp;&amp; regular == false) {</span>
+<span class="fc bfc" id="L196" title="All 2 branches covered.">		if (outline == Outline.ELLIPSE) {</span>
+<span class="fc" id="L197">			final double temp = height * SQRT2;</span>
+<span class="fc bfc" id="L198" title="All 4 branches covered.">			if (minHeight &gt; temp &amp;&amp; regular == false) {</span>
 				// There is height to spare: only stretch the width
-<span class="fc" id="L189">				width *= Math.sqrt(1. / (1. - (height / minHeight) * (height / minHeight)));</span>
+<span class="fc" id="L200">				width *= Math.sqrt(1. / (1. - (height / minHeight) * (height / minHeight)));</span>
 			} else {
-<span class="fc" id="L191">				width *= SQRT2;</span>
-<span class="fc" id="L192">				height = temp;</span>
+<span class="fc" id="L202">				width *= SQRT2;</span>
+<span class="fc" id="L203">				height = temp;</span>
 			}
-<span class="fc bfc" id="L194" title="All 2 branches covered.">			if (sides &gt; 2) {</span>
-<span class="fc" id="L195">				final double cos = Math.cos(Math.PI / sides);</span>
-<span class="fc" id="L196">				width /= cos;</span>
-<span class="fc" id="L197">				height /= cos;</span>
+<span class="fc bfc" id="L205" title="All 2 branches covered.">			if (sides &gt; 2) {</span>
+<span class="fc" id="L206">				final double cos = Math.cos(Math.PI / sides);</span>
+<span class="fc" id="L207">				width /= cos;</span>
+<span class="fc" id="L208">				height /= cos;</span>
 			}
 		}
 
-<span class="fc bfc" id="L201" title="All 2 branches covered.">		if (square) {</span>
-<span class="fc" id="L202">			double min = Math.min(minWidth, minHeight);</span>
-<span class="pc bpc" id="L203" title="3 of 4 branches missed.">			if (attributes.contains(&quot;width&quot;) &amp;&amp; attributes.contains(&quot;height&quot;) == false)</span>
-<span class="nc" id="L204">				min = minWidth;</span>
-<span class="pc bpc" id="L205" title="3 of 4 branches missed.">			else if (attributes.contains(&quot;height&quot;) &amp;&amp; attributes.contains(&quot;width&quot;) == false)</span>
-<span class="nc" id="L206">				min = minHeight;</span>
-<span class="fc" id="L207">			final double side = Math.max(min, Math.max(width, height));</span>
-<span class="fc" id="L208">			return new XDimension2D(side, side);</span>
+<span class="fc bfc" id="L212" title="All 2 branches covered.">		if (square) {</span>
+<span class="fc" id="L213">			double min = Math.min(minWidth, minHeight);</span>
+<span class="pc bpc" id="L214" title="3 of 4 branches missed.">			if (attributes.contains(&quot;width&quot;) &amp;&amp; attributes.contains(&quot;height&quot;) == false)</span>
+<span class="nc" id="L215">				min = minWidth;</span>
+<span class="pc bpc" id="L216" title="3 of 4 branches missed.">			else if (attributes.contains(&quot;height&quot;) &amp;&amp; attributes.contains(&quot;width&quot;) == false)</span>
+<span class="nc" id="L217">				min = minHeight;</span>
+<span class="fc" id="L218">			final double side = Math.max(min, Math.max(width, height));</span>
+<span class="fc" id="L219">			return new XDimension2D(side, side);</span>
 		}
-<span class="fc" id="L210">		return new XDimension2D(Math.max(minWidth, width), Math.max(minHeight, height));</span>
+<span class="fc" id="L221">		return new XDimension2D(Math.max(minWidth, width), Math.max(minHeight, height));</span>
 	}
 
 	private static XDimension2D pointSize(DotAttributes attributes) {
-<span class="fc" id="L214">		final Double width = DotNumbers.parseFirst(attributes.getString(&quot;width&quot;));</span>
-<span class="fc" id="L215">		final Double height = DotNumbers.parseFirst(attributes.getString(&quot;height&quot;));</span>
-<span class="fc" id="L216">		double size = DEF_POINT;</span>
-<span class="pc bpc" id="L217" title="1 of 4 branches missed.">		if (width != null &amp;&amp; height != null)</span>
-<span class="nc" id="L218">			size = Math.min(width, height);</span>
-<span class="fc bfc" id="L219" title="All 2 branches covered.">		else if (width != null)</span>
-<span class="fc" id="L220">			size = width;</span>
-<span class="pc bpc" id="L221" title="1 of 2 branches missed.">		else if (height != null)</span>
-<span class="nc" id="L222">			size = height;</span>
-<span class="fc" id="L223">		size = Math.max(size, 0.0003) * 72;</span>
-<span class="fc" id="L224">		return new XDimension2D(size, size);</span>
+<span class="fc" id="L225">		final Double width = DotNumbers.parseFirst(attributes.getString(&quot;width&quot;));</span>
+<span class="fc" id="L226">		final Double height = DotNumbers.parseFirst(attributes.getString(&quot;height&quot;));</span>
+<span class="fc" id="L227">		double size = DEF_POINT;</span>
+<span class="pc bpc" id="L228" title="1 of 4 branches missed.">		if (width != null &amp;&amp; height != null)</span>
+<span class="nc" id="L229">			size = Math.min(width, height);</span>
+<span class="fc bfc" id="L230" title="All 2 branches covered.">		else if (width != null)</span>
+<span class="fc" id="L231">			size = width;</span>
+<span class="pc bpc" id="L232" title="1 of 2 branches missed.">		else if (height != null)</span>
+<span class="nc" id="L233">			size = height;</span>
+<span class="fc" id="L234">		size = Math.max(size, 0.0003) * 72;</span>
+<span class="fc" id="L235">		return new XDimension2D(size, size);</span>
 	}
 
 	// Graphviz default margin: 0.11 x 0.055 inch on each side, i.e. 16 x 8 points
 	// in total. A &quot;margin&quot; attribute gives the margin of each side, in inches.
-	private static double marginX(DotAttributes attributes) {
-<span class="fc" id="L230">		final String margin = attributes.getString(&quot;margin&quot;);</span>
-<span class="pc bpc" id="L231" title="1 of 2 branches missed.">		if (margin == null)</span>
-<span class="fc" id="L232">			return 16;</span>
-<span class="nc" id="L233">		return 2 * 72 * DotNumbers.parse(margin, 0.11);</span>
+	static double marginX(DotAttributes attributes) {
+<span class="fc" id="L241">		final String margin = attributes.getString(&quot;margin&quot;);</span>
+<span class="pc bpc" id="L242" title="1 of 2 branches missed.">		if (margin == null)</span>
+<span class="fc" id="L243">			return 16;</span>
+<span class="nc" id="L244">		return 2 * 72 * DotNumbers.parse(margin, 0.11);</span>
 	}
 
-	private static double marginY(DotAttributes attributes) {
-<span class="fc" id="L237">		final String margin = attributes.getString(&quot;margin&quot;);</span>
-<span class="pc bpc" id="L238" title="1 of 2 branches missed.">		if (margin == null)</span>
-<span class="fc" id="L239">			return 8;</span>
-<span class="nc" id="L240">		final int comma = margin.indexOf(',');</span>
-<span class="nc bnc" id="L241" title="All 2 branches missed.">		if (comma == -1)</span>
-<span class="nc" id="L242">			return 2 * 72 * DotNumbers.parse(margin, 0.055);</span>
-<span class="nc" id="L243">		return 2 * 72 * DotNumbers.parse(margin.substring(comma + 1), 0.055);</span>
+	static double marginY(DotAttributes attributes) {
+<span class="fc" id="L248">		final String margin = attributes.getString(&quot;margin&quot;);</span>
+<span class="pc bpc" id="L249" title="1 of 2 branches missed.">		if (margin == null)</span>
+<span class="fc" id="L250">			return 8;</span>
+<span class="nc" id="L251">		final int comma = margin.indexOf(',');</span>
+<span class="nc bnc" id="L252" title="All 2 branches missed.">		if (comma == -1)</span>
+<span class="nc" id="L253">			return 2 * 72 * DotNumbers.parse(margin, 0.055);</span>
+<span class="nc" id="L254">		return 2 * 72 * DotNumbers.parse(margin.substring(comma + 1), 0.055);</span>
 	}
 
 	/**
 	 * The size of the node once its extra peripheries are added.
 	 */
 	public static XDimension2D withPeripheries(XDimension2D inner, int peripheries) {
-<span class="fc bfc" id="L250" title="All 2 branches covered.">		if (peripheries &lt;= 1)</span>
-<span class="fc" id="L251">			return inner;</span>
-<span class="fc" id="L252">		final double more = 2 * GAP * (peripheries - 1);</span>
-<span class="fc" id="L253">		return new XDimension2D(inner.getWidth() + more, inner.getHeight() + more);</span>
+<span class="fc bfc" id="L261" title="All 2 branches covered.">		if (peripheries &lt;= 1)</span>
+<span class="fc" id="L262">			return inner;</span>
+<span class="fc" id="L263">		final double more = 2 * GAP * (peripheries - 1);</span>
+<span class="fc" id="L264">		return new XDimension2D(inner.getWidth() + more, inner.getHeight() + more);</span>
 	}
 
 	/**
@@ -263,56 +274,60 @@ import net.sourceforge.plantuml.ngdot.model.DotAttributes;
 	 */
 	public void draw(UGraphic ug, HColor fill, XDimension2D outer, int peripheries, boolean rounded,
 			boolean diagonals) {
-<span class="fc bfc" id="L266" title="All 2 branches covered.">		final HColor background = fill == null ? HColors.none() : fill;</span>
-<span class="fc bfc" id="L267" title="All 2 branches covered.">		if (peripheries &lt;= 0) {</span>
-<span class="fc bfc" id="L268" title="All 2 branches covered.">			if (fill != null)</span>
-<span class="fc" id="L269">				drawOne(ug.apply(HColors.none()).apply(background.bg()), outer, 0, rounded, false);</span>
-<span class="fc" id="L270">			return;</span>
+<span class="fc bfc" id="L277" title="All 2 branches covered.">		final HColor background = fill == null ? HColors.none() : fill;</span>
+<span class="fc bfc" id="L278" title="All 2 branches covered.">		if (peripheries &lt;= 0) {</span>
+<span class="fc bfc" id="L279" title="All 2 branches covered.">			if (fill != null)</span>
+<span class="fc" id="L280">				drawOne(ug.apply(HColors.none()).apply(background.bg()), outer, 0, rounded, false);</span>
+<span class="fc" id="L281">			return;</span>
 		}
-<span class="fc bfc" id="L272" title="All 2 branches covered.">		for (int i = peripheries - 1; i &gt;= 0; i--) {</span>
-<span class="fc" id="L273">			final double offset = GAP * (peripheries - 1 - i);</span>
-<span class="fc" id="L274">			final XDimension2D size = new XDimension2D(outer.getWidth() - 2 * offset,</span>
-<span class="fc" id="L275">					outer.getHeight() - 2 * offset);</span>
-<span class="fc bfc" id="L276" title="All 2 branches covered.">			final HColor bg = i == 0 ? background : HColors.none();</span>
-<span class="fc" id="L277">			drawOne(ug.apply(bg.bg()).apply(new UTranslate(offset, offset)), size, i, rounded, diagonals);</span>
+<span class="fc bfc" id="L283" title="All 2 branches covered.">		for (int i = peripheries - 1; i &gt;= 0; i--) {</span>
+<span class="fc" id="L284">			final double offset = GAP * (peripheries - 1 - i);</span>
+<span class="fc" id="L285">			final XDimension2D size = new XDimension2D(outer.getWidth() - 2 * offset,</span>
+<span class="fc" id="L286">					outer.getHeight() - 2 * offset);</span>
+<span class="fc bfc" id="L287" title="All 2 branches covered.">			final HColor bg = i == 0 ? background : HColors.none();</span>
+<span class="fc" id="L288">			drawOne(ug.apply(bg.bg()).apply(new UTranslate(offset, offset)), size, i, rounded, diagonals);</span>
 		}
-<span class="fc" id="L279">	}</span>
+<span class="fc" id="L290">	}</span>
 
 	private void drawOne(UGraphic ug, XDimension2D size, int index, boolean rounded, boolean diagonals) {
-<span class="fc" id="L282">		final double w = size.getWidth();</span>
-<span class="fc" id="L283">		final double h = size.getHeight();</span>
-<span class="fc bfc" id="L284" title="All 3 branches covered.">		switch (this) {</span>
+<span class="fc" id="L293">		final double w = size.getWidth();</span>
+<span class="fc" id="L294">		final double h = size.getHeight();</span>
+<span class="fc bfc" id="L295" title="All 4 branches covered.">		switch (this) {</span>
 		case BOX:
 		case PLAINTEXT:
-<span class="fc bfc" id="L287" title="All 2 branches covered.">			if (rounded)</span>
-<span class="fc" id="L288">				ug.draw(URectangle.build(size).rounded(Math.min(24, Math.min(w, h))));</span>
+		case RECORD:
+<span class="fc bfc" id="L299" title="All 2 branches covered.">			if (rounded)</span>
+<span class="fc" id="L300">				ug.draw(URectangle.build(size).rounded(Math.min(24, Math.min(w, h))));</span>
 			else
-<span class="fc" id="L290">				ug.draw(URectangle.build(size));</span>
-<span class="pc bpc" id="L291" title="1 of 4 branches missed.">			if (diagonals &amp;&amp; index == 0)</span>
-<span class="fc" id="L292">				drawDiagonals(ug, w, h);</span>
+<span class="fc" id="L302">				ug.draw(URectangle.build(size));</span>
+<span class="pc bpc" id="L303" title="1 of 4 branches missed.">			if (diagonals &amp;&amp; index == 0)</span>
+<span class="fc" id="L304">				drawDiagonals(ug, w, h);</span>
 			break;
+		case MRECORD:
+<span class="fc" id="L307">			ug.draw(URectangle.build(size).rounded(Math.min(24, Math.min(w, h))));</span>
+<span class="fc" id="L308">			break;</span>
 		case DIAMOND:
-<span class="fc" id="L295">			final UPolygon polygon = new UPolygon();</span>
-<span class="fc" id="L296">			polygon.addPoint(w / 2, 0);</span>
-<span class="fc" id="L297">			polygon.addPoint(w, h / 2);</span>
-<span class="fc" id="L298">			polygon.addPoint(w / 2, h);</span>
-<span class="fc" id="L299">			polygon.addPoint(0, h / 2);</span>
-<span class="fc" id="L300">			ug.draw(polygon);</span>
-<span class="fc" id="L301">			break;</span>
+<span class="fc" id="L310">			final UPolygon polygon = new UPolygon();</span>
+<span class="fc" id="L311">			polygon.addPoint(w / 2, 0);</span>
+<span class="fc" id="L312">			polygon.addPoint(w, h / 2);</span>
+<span class="fc" id="L313">			polygon.addPoint(w / 2, h);</span>
+<span class="fc" id="L314">			polygon.addPoint(0, h / 2);</span>
+<span class="fc" id="L315">			ug.draw(polygon);</span>
+<span class="fc" id="L316">			break;</span>
 		default:
-<span class="fc" id="L303">			ug.draw(UEllipse.build(w, h));</span>
+<span class="fc" id="L318">			ug.draw(UEllipse.build(w, h));</span>
 			break;
 		}
-<span class="fc" id="L306">	}</span>
+<span class="fc" id="L321">	}</span>
 
 	/** Small lines cutting the corners, as Graphviz {@code diagonals}. */
 	private static void drawDiagonals(UGraphic ug, double w, double h) {
-<span class="fc" id="L310">		final double d = Math.min(12, Math.min(w, h) / 4);</span>
-<span class="fc" id="L311">		ug.apply(new UTranslate(0, d)).draw(new ULine(d, -d));</span>
-<span class="fc" id="L312">		ug.apply(new UTranslate(w - d, 0)).draw(new ULine(d, d));</span>
-<span class="fc" id="L313">		ug.apply(new UTranslate(w, h - d)).draw(new ULine(-d, d));</span>
-<span class="fc" id="L314">		ug.apply(new UTranslate(d, h)).draw(new ULine(-d, -d));</span>
-<span class="fc" id="L315">	}</span>
+<span class="fc" id="L325">		final double d = Math.min(12, Math.min(w, h) / 4);</span>
+<span class="fc" id="L326">		ug.apply(new UTranslate(0, d)).draw(new ULine(d, -d));</span>
+<span class="fc" id="L327">		ug.apply(new UTranslate(w - d, 0)).draw(new ULine(d, d));</span>
+<span class="fc" id="L328">		ug.apply(new UTranslate(w, h - d)).draw(new ULine(-d, d));</span>
+<span class="fc" id="L329">		ug.apply(new UTranslate(d, h)).draw(new ULine(-d, -d));</span>
+<span class="fc" id="L330">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

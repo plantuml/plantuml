@@ -816,7 +816,7 @@ public static int invflip_side(int side, int rankdir) {
 	} // 	}
 	break; // 	break;
     case 1:
-<span class="pc bpc" id="L819" title="1 of 5 branches missed.">	switch (side) { // 	switch (side) {</span>
+<span class="fc bfc" id="L819" title="All 5 branches covered.">	switch (side) { // 	switch (side) {</span>
 	case TOP: // 	case TOP:
 <span class="fc" id="L821">	    side = RIGHT; // 	    side = RIGHT;</span>
 <span class="fc" id="L822">	    break; // 	    break;</span>
@@ -966,7 +966,7 @@ public static boolean compassPort(Globals zz, ST_Agnode_s n, ST_boxf bp, ST_port
 <span class="fc" id="L966">    maxv = Math.max(b.UR.x,b.UR.y);</span>
 <span class="fc" id="L967">    maxv *= 4.0;</span>
 <span class="fc" id="L968">    ctr.___(p);</span>
-<span class="pc bpc" id="L969" title="2 of 4 branches missed.">    if (compass!=null &amp;&amp; compass.charAt(0)!=0) {</span>
+<span class="pc bpc" id="L969" title="1 of 4 branches missed.">    if (compass!=null &amp;&amp; compass.charAt(0)!=0) {</span>
 <span class="fc" id="L970">	final char TMP =compass.charAt(0);</span>
 <span class="fc" id="L971">	compass = compass.plus_(1);</span>
 <span class="pc bpc" id="L972" title="2 of 7 branches missed.">    switch (TMP) {</span>
@@ -1099,8 +1099,8 @@ public static boolean compassPort(Globals zz, ST_Agnode_s n, ST_boxf bp, ST_port
 <span class="fc" id="L1099">    pp.bp = bp;</span>
 <span class="fc" id="L1100">    PF2P(p, pp.p);</span>
 <span class="fc" id="L1101">    pp.theta = invflip_angle(theta, GD_rankdir(agraphof(n)));</span>
-<span class="pc bpc" id="L1102" title="1 of 4 branches missed.">    if ((p.x == 0) &amp;&amp; (p.y == 0))</span>
-<span class="nc" id="L1103">	pp.order = 256 / 2;</span>
+<span class="fc bfc" id="L1102" title="All 4 branches covered.">    if ((p.x == 0) &amp;&amp; (p.y == 0))</span>
+<span class="fc" id="L1103">	pp.order = 256 / 2;</span>
     else {
 	/* compute angle with 0 at north pole, increasing CCW */
 <span class="fc" id="L1106">	double angle = Math.atan2(p.y, p.x) + 1.5 * M_PI;</span>
@@ -1736,7 +1736,7 @@ private static void pos_reclbl_(ST_field_t f, final ST_pointf ul, int sides) {
 <span class="fc" id="L1736">    f.b.UR.___(pointfof(ul.x + f.size.x, ul.y));</span>
 <span class="fc" id="L1737">    last = f.n_flds - 1;</span>
 <span class="fc bfc" id="L1738" title="All 2 branches covered.">    for (i = 0; i &lt;= last; i++) {</span>
-<span class="pc bpc" id="L1739" title="1 of 2 branches missed.">	if (sides!=0) {</span>
+<span class="fc bfc" id="L1739" title="All 2 branches covered.">	if (sides!=0) {</span>
 <span class="fc bfc" id="L1740" title="All 2 branches covered.">	    if (f.LR) {</span>
 <span class="fc bfc" id="L1741" title="All 2 branches covered.">		if (i == 0) {</span>
 <span class="fc bfc" id="L1742" title="All 2 branches covered.">		    if (i == last)</span>
@@ -1749,17 +1749,17 @@ private static void pos_reclbl_(ST_field_t f, final ST_pointf ul, int sides) {
 <span class="fc" id="L1749">		    mask = TOP | BOTTOM;</span>
 	    } else {
 <span class="fc bfc" id="L1751" title="All 2 branches covered.">		if (i == 0) {</span>
-<span class="pc bpc" id="L1752" title="1 of 2 branches missed.">		    if (i == last)</span>
-<span class="nc" id="L1753">UNSUPPORTED(&quot;rvq6ubzk0rezd88243ailv84&quot;); // 			mask = TOP | BOTTOM | RIGHT | LEFT;</span>
+<span class="fc bfc" id="L1752" title="All 2 branches covered.">		    if (i == last)</span>
+<span class="fc" id="L1753">			mask = TOP | BOTTOM | RIGHT | LEFT; // 			mask = TOP | BOTTOM | RIGHT | LEFT;</span>
 		    else
 <span class="fc" id="L1755">			mask = TOP | RIGHT | LEFT;</span>
-<span class="pc bpc" id="L1756" title="1 of 2 branches missed.">		} else if (i == last)</span>
+<span class="fc bfc" id="L1756" title="All 2 branches covered.">		} else if (i == last)</span>
 <span class="fc" id="L1757">		    mask = LEFT | BOTTOM | RIGHT;</span>
 		else
-<span class="nc" id="L1759">		    mask = LEFT | RIGHT;</span>
+<span class="fc" id="L1759">		    mask = LEFT | RIGHT;</span>
 	    }
 	} else
-<span class="nc" id="L1762">	    mask = 0;</span>
+<span class="fc" id="L1762">	    mask = 0;</span>
 <span class="fc" id="L1763">	pos_reclbl(f.fld.get_(i), ul, sides &amp; mask);</span>
 <span class="fc bfc" id="L1764" title="All 2 branches covered.">	if (f.LR)</span>
 <span class="fc" id="L1765">	    ul.x = ul.x + f.fld.get_(i).size.x;</span>
@@ -1792,7 +1792,7 @@ try {
     
 <span class="fc" id="L1793">	int sides = BOTTOM | RIGHT | TOP | LEFT;</span>
 	/* Always use rankdir to determine how records are laid out */
-<span class="pc bpc" id="L1795" title="1 of 2 branches missed.">	flip = GD_realflip(agraphof(n)) == 0;</span>
+<span class="fc bfc" id="L1795" title="All 2 branches covered.">	flip = GD_realflip(agraphof(n)) == 0;</span>
 <span class="fc" id="L1796">	zz.reclblp = ND_label(n).text;</span>
 <span class="fc" id="L1797">    len = zz.reclblp.length();</span>
     /* For some forgotten reason, an empty label is parsed into a space, so
@@ -1891,16 +1891,16 @@ public static ST_port record_port(Globals zz, ST_Agnode_s n, CString portname, C
 <span class="fc bfc" id="L1891" title="All 2 branches covered.">    if (portname.charAt(0) == '\0')</span>
 <span class="fc" id="L1892">	return zz.Center;</span>
 <span class="fc" id="L1893">    sides = BOTTOM | RIGHT | TOP | LEFT;</span>
-<span class="pc bpc" id="L1894" title="1 of 2 branches missed.">    if (compass == null)</span>
+<span class="fc bfc" id="L1894" title="All 2 branches covered.">    if (compass == null)</span>
 <span class="fc" id="L1895">	compass = new CString(&quot;_&quot;);</span>
 <span class="fc" id="L1896">    f = (ST_field_t) ND_shape_info(n);</span>
-<span class="pc bpc" id="L1897" title="1 of 2 branches missed.">    if ((subf = map_rec_port(f, portname))!=null) {</span>
+<span class="fc bfc" id="L1897" title="All 2 branches covered.">    if ((subf = map_rec_port(f, portname))!=null) {</span>
 <span class="pc bpc" id="L1898" title="1 of 2 branches missed.">	if (compassPort(zz, n, subf.b, rv, compass, subf.sides, null)) {</span>
 <span class="nc" id="L1899">UNSUPPORTED(&quot;cw5grwj6gbj94jcztvnp2ooyj&quot;); // 	    agerr(AGWARN,</span>
 <span class="nc" id="L1900">UNSUPPORTED(&quot;en2xpqtprfng8gmc77dzq7klv&quot;); // 		  &quot;node %s, port %s, unrecognized compass point '%s' - ignored\n&quot;,</span>
 <span class="nc" id="L1901">UNSUPPORTED(&quot;cmo03yl2q1wgn0c1r45y1ay5e&quot;); // 		  agnameof(n), portname, compass);</span>
 	}
-<span class="nc bnc" id="L1903" title="All 2 branches missed.">    } else if (compassPort(zz, n, f.b, rv, portname, sides, null)) {</span>
+<span class="pc bpc" id="L1903" title="1 of 2 branches missed.">    } else if (compassPort(zz, n, f.b, rv, portname, sides, null)) {</span>
 <span class="nc" id="L1904">    	unrecognized(n, portname);</span>
     }
 <span class="fc" id="L1906">    return rv;</span>
@@ -1929,11 +1929,11 @@ try {
 <span class="fc" id="L1929">    final ST_boxf bbox = new ST_boxf();</span>
     /* convert point to node coordinate system */
 <span class="fc" id="L1931">    p.___(ccwrotatepf(p, 90 * GD_rankdir(agraphof(n))));</span>
-<span class="pc bpc" id="L1932" title="1 of 2 branches missed.">    if (bp == null) {</span>
+<span class="fc bfc" id="L1932" title="All 2 branches covered.">    if (bp == null) {</span>
 <span class="fc" id="L1933">	fld0 = (ST_field_t) ND_shape_info(n);</span>
 <span class="fc" id="L1934">	bbox.___(fld0.b);</span>
     } else
-<span class="nc" id="L1936">	bbox.___(bp);</span>
+<span class="fc" id="L1936">	bbox.___(bp);</span>
 <span class="fc" id="L1937">    return INSIDE(p, bbox);</span>
 } finally {
 <span class="fc" id="L1939">LEAVING(&quot;1f7b6eq3csywqv96raw75jqxr&quot;,&quot;record_inside_&quot;);</span>
@@ -1943,125 +1943,142 @@ try {
 
 
 
-<span class="fc" id="L1946">public static CFunction record_path = new CFunctionAbstract(&quot;record_path&quot;) {</span>
+// static boxf flip_rec_boxf(boxf b, pointf p)
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/shapes.c&quot;, name=&quot;flip_rec_boxf&quot;, key=&quot;&quot;, definition=&quot;static boxf flip_rec_boxf(boxf b, pointf p)&quot;)
+private static ST_boxf flip_rec_boxf(ST_boxf b, ST_pointf p) {
+<span class="fc" id="L1949">    final ST_boxf r = new ST_boxf(); //     boxf r;</span>
+    /* flip box */
+<span class="fc" id="L1951">    r.UR.x = b.UR.y; //     r.UR.x = b.UR.y;</span>
+<span class="fc" id="L1952">    r.UR.y = b.UR.x; //     r.UR.y = b.UR.x;</span>
+<span class="fc" id="L1953">    r.LL.x = b.LL.y; //     r.LL.x = b.LL.y;</span>
+<span class="fc" id="L1954">    r.LL.y = b.LL.x; //     r.LL.y = b.LL.x;</span>
+    /* move box */
+<span class="fc" id="L1956">    r.LL.x += p.x; //     r.LL.x += p.x;</span>
+<span class="fc" id="L1957">    r.LL.y += p.y; //     r.LL.y += p.y;</span>
+<span class="fc" id="L1958">    r.UR.x += p.x; //     r.UR.x += p.x;</span>
+<span class="fc" id="L1959">    r.UR.y += p.y; //     r.UR.y += p.y;</span>
+<span class="fc" id="L1960">    return r; //     return r;</span>
+}
+
+<span class="fc" id="L1963">public static CFunction record_path = new CFunctionAbstract(&quot;record_path&quot;) {</span>
 	
 	public Object exe(Globals zz, Object... args) {
-<span class="fc" id="L1949">		return record_path((ST_Agnode_s)args[0], (ST_port)args[1], (Integer)args[2], (ST_boxf)args[3], (int[])args[4]);</span>
+<span class="fc" id="L1966">		return record_path((ST_Agnode_s)args[0], (ST_port)args[1], (Integer)args[2], (ST_boxf)args[3], (int[])args[4]);</span>
 	}};
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/shapes.c&quot;, name=&quot;record_path&quot;, key=&quot;3p54k8x2kyueort8kj41qvkty&quot;, definition=&quot;static int record_path(node_t * n, port * prt, int side, boxf rv[], 		       int *kptr)&quot;)
 public static int record_path(ST_Agnode_s n, ST_port prt, int side, ST_boxf rv, int[] kptr) {
-<span class="fc" id="L1954">    int i, ls=0, rs=0;</span>
-<span class="fc" id="L1955">    final ST_pointf p = new ST_pointf();</span>
+<span class="fc" id="L1971">    int i, ls=0, rs=0;</span>
+<span class="fc" id="L1972">    final ST_pointf p = new ST_pointf();</span>
     ST_field_t info;
-<span class="pc bpc" id="L1957" title="1 of 2 branches missed.">    if (!prt.defined)</span>
-<span class="fc" id="L1958">	return 0;</span>
-<span class="nc" id="L1959">    p.___(prt.p);</span>
-<span class="nc" id="L1960">    info = (ST_field_t) ND_shape_info(n);</span>
-<span class="nc bnc" id="L1961" title="All 2 branches missed.">    for (i = 0; i &lt; info.n_flds; i++) {</span>
-<span class="nc bnc" id="L1962" title="All 2 branches missed.">	if (!GD_flip(agraphof(n))) {</span>
-<span class="nc" id="L1963">	    ls = (int) info.fld.get_(i).b.LL.x;</span>
-<span class="nc" id="L1964">	    rs = (int) info.fld.get_(i).b.UR.x;</span>
+<span class="fc bfc" id="L1974" title="All 2 branches covered.">    if (!prt.defined)</span>
+<span class="fc" id="L1975">	return 0;</span>
+<span class="fc" id="L1976">    p.___(prt.p);</span>
+<span class="fc" id="L1977">    info = (ST_field_t) ND_shape_info(n);</span>
+<span class="pc bpc" id="L1978" title="1 of 2 branches missed.">    for (i = 0; i &lt; info.n_flds; i++) {</span>
+<span class="fc bfc" id="L1979" title="All 2 branches covered.">	if (!GD_flip(agraphof(n))) {</span>
+<span class="fc" id="L1980">	    ls = (int) info.fld.get_(i).b.LL.x;</span>
+<span class="fc" id="L1981">	    rs = (int) info.fld.get_(i).b.UR.x;</span>
 	} else {
-<span class="nc" id="L1966">UNSUPPORTED(&quot;dm9w81fxfdqc5bhtaimpbisvl&quot;); // 	    ls = info-&gt;fld[i]-&gt;b.LL.y;</span>
-<span class="nc" id="L1967">UNSUPPORTED(&quot;3sqtp996aa7m19wv9gwkrvav1&quot;); // 	    rs = info-&gt;fld[i]-&gt;b.UR.y;</span>
+<span class="fc" id="L1983">	    ls = (int) info.fld.get_(i).b.LL.y; // 	    ls = info-&gt;fld[i]-&gt;b.LL.y;</span>
+<span class="fc" id="L1984">	    rs = (int) info.fld.get_(i).b.UR.y; // 	    rs = info-&gt;fld[i]-&gt;b.UR.y;</span>
 	}
-<span class="nc bnc" id="L1969" title="All 2 branches missed.">	if (BETWEEN(ls, p.x, rs)) {</span>
+<span class="fc bfc" id="L1986" title="All 2 branches covered.">	if (BETWEEN(ls, p.x, rs)) {</span>
 	    /* FIXME: I don't understand this code */
-<span class="nc bnc" id="L1971" title="All 2 branches missed.">	    if (GD_flip(agraphof(n))) {</span>
-<span class="nc" id="L1972">UNSUPPORTED(&quot;8p9z8b0nypgkzi1b3k7sx0fyz&quot;); // 		rv[0] = flip_rec_boxf(info-&gt;fld[i]-&gt;b, ND_coord(n));</span>
+<span class="fc bfc" id="L1988" title="All 2 branches covered.">	    if (GD_flip(agraphof(n))) {</span>
+<span class="fc" id="L1989">		rv.___(flip_rec_boxf(info.fld.get_(i).b, ND_coord(n))); // 		rv[0] = flip_rec_boxf(info-&gt;fld[i]-&gt;b, ND_coord(n));</span>
 	    } else {
-<span class="nc" id="L1974">		rv.LL.x = ND_coord(n).x + ls;</span>
-<span class="nc" id="L1975">		rv.LL.y = ND_coord(n).y - (ND_ht(n) / 2);</span>
-<span class="nc" id="L1976">		rv.UR.x = ND_coord(n).x + rs;</span>
+<span class="fc" id="L1991">		rv.LL.x = ND_coord(n).x + ls;</span>
+<span class="fc" id="L1992">		rv.LL.y = ND_coord(n).y - (ND_ht(n) / 2);</span>
+<span class="fc" id="L1993">		rv.UR.x = ND_coord(n).x + rs;</span>
 	    }
-<span class="nc" id="L1978">	    rv.UR.y = ND_coord(n).y + (ND_ht(n) / 2);</span>
-<span class="nc" id="L1979">	    kptr[0] = 1;</span>
-<span class="nc" id="L1980">	    break;</span>
+<span class="fc" id="L1995">	    rv.UR.y = ND_coord(n).y + (ND_ht(n) / 2);</span>
+<span class="fc" id="L1996">	    kptr[0] = 1;</span>
+<span class="fc" id="L1997">	    break;</span>
 	}
     }
-<span class="nc" id="L1983">    return side;</span>
+<span class="fc" id="L2000">    return side;</span>
 }
 
 
 
 
-<span class="fc" id="L1989">public static CFunction record_gencode = new CFunctionAbstract(&quot;record_gencode&quot;) {</span>
+<span class="fc" id="L2006">public static CFunction record_gencode = new CFunctionAbstract(&quot;record_gencode&quot;) {</span>
 	
 	public Object exe(Globals zz, Object... args) {
-<span class="nc" id="L1992">		return record_gencode(args);</span>
+<span class="nc" id="L2009">		return record_gencode(args);</span>
 	}};
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/shapes.c&quot;, name=&quot;record_gencode&quot;, key=&quot;3bum3y2gmowozskwp7e492wm7&quot;, definition=&quot;static void record_gencode(GVJ_t * job, node_t * n)&quot;)
 public static Object record_gencode(Object... arg) {
-<span class="nc" id="L1997">UNSUPPORTED(&quot;cpq4ylwlb0lwi7ibim51gndor&quot;); // static void record_gencode(GVJ_t * job, node_t * n)</span>
-<span class="nc" id="L1998">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
-<span class="nc" id="L1999">UNSUPPORTED(&quot;84llcpxtvxaggx841n2t03850&quot;); //     obj_state_t *obj = job-&gt;obj;</span>
-<span class="nc" id="L2000">UNSUPPORTED(&quot;bzz7vodjegzgwxp8jzgkq3uti&quot;); //     boxf BF;</span>
-<span class="nc" id="L2001">UNSUPPORTED(&quot;en6q26cyrg17g6yd6el73b3ns&quot;); //     pointf AF[4];</span>
-<span class="nc" id="L2002">UNSUPPORTED(&quot;b89hspuulkkzgmrj59tfy2fus&quot;); //     int style;</span>
-<span class="nc" id="L2003">UNSUPPORTED(&quot;30fmp9xlabtd67je318axlfiy&quot;); //     field_t *f;</span>
-<span class="nc" id="L2004">UNSUPPORTED(&quot;6ciz320nm1jdjxir808cycx3t&quot;); //     int doMap = obj-&gt;url || obj-&gt;explicit_tooltip;</span>
-<span class="nc" id="L2005">UNSUPPORTED(&quot;3ml0gugucwlbwt5mbcdlymm8b&quot;); //     int filled;</span>
-<span class="nc" id="L2006">UNSUPPORTED(&quot;bhtcyodd9jiazat6sqhp9pm4x&quot;); //     char* clrs[2];</span>
-<span class="nc" id="L2007">UNSUPPORTED(&quot;9xovezi85vdgw8han4h0wr87s&quot;); //     f = (field_t *) ND_shape_info(n);</span>
-<span class="nc" id="L2008">UNSUPPORTED(&quot;arohpr2hcj50a0nm6wiegz75n&quot;); //     BF = f-&gt;b;</span>
-<span class="nc" id="L2009">UNSUPPORTED(&quot;9dwww64wl2oaucxyyhoa2u5op&quot;); //     BF.LL.x += ND_coord(n).x;</span>
-<span class="nc" id="L2010">UNSUPPORTED(&quot;eqak8167f3whj617r6180val&quot;); //     BF.LL.y += ND_coord(n).y;</span>
-<span class="nc" id="L2011">UNSUPPORTED(&quot;3u5f15d4i1cs3igvot9majw8n&quot;); //     BF.UR.x += ND_coord(n).x;</span>
-<span class="nc" id="L2012">UNSUPPORTED(&quot;18gannqx4rafy1juoif3uog1p&quot;); //     BF.UR.y += ND_coord(n).y;</span>
-<span class="nc" id="L2013">UNSUPPORTED(&quot;7pfkga2nn8ltabo2ycvjgma6o&quot;); //     if (doMap &amp;&amp; !(job-&gt;flags &amp; (1&lt;&lt;2)))</span>
-<span class="nc" id="L2014">UNSUPPORTED(&quot;6e7g66eeo7n8h8mq556pt3xxy&quot;); // 	gvrender_begin_anchor(job,</span>
-<span class="nc" id="L2015">UNSUPPORTED(&quot;8g7o4dsbwgp9ggtiktgt2m41t&quot;); // 			      obj-&gt;url, obj-&gt;tooltip, obj-&gt;target,</span>
-<span class="nc" id="L2016">UNSUPPORTED(&quot;c8tk2e711ojwsnar0y39a73cf&quot;); // 			      obj-&gt;id);</span>
-<span class="nc" id="L2017">UNSUPPORTED(&quot;6yjfupcwvts03fbmr493ea2ja&quot;); //     style = stylenode(job, n);</span>
-<span class="nc" id="L2018">UNSUPPORTED(&quot;5qxdje5wxqq1c9786htlyohkx&quot;); //     penColor(job, n);</span>
-<span class="nc" id="L2019">UNSUPPORTED(&quot;92hvfvrwzs8dy1vdgk97mu8rm&quot;); //     clrs[0] = NULL;</span>
-<span class="nc" id="L2020">UNSUPPORTED(&quot;a0xb2wsthoxt62j0aks4aht13&quot;); //     if (style &amp; (1 &lt;&lt; 0)) {</span>
-<span class="nc" id="L2021">UNSUPPORTED(&quot;64vz86w7mg90duu37ik1bcm8m&quot;); // 	char* fillcolor = findFill (n);</span>
-<span class="nc" id="L2022">UNSUPPORTED(&quot;4xv0cmpfa4sol0pqmfumr0rnm&quot;); // 	float frac;</span>
-<span class="nc" id="L2023">UNSUPPORTED(&quot;dily1m3rwbo5mniq7aneh3qhu&quot;); // 	if (findStopColor (fillcolor, clrs, &amp;frac)) {</span>
-<span class="nc" id="L2024">UNSUPPORTED(&quot;5m1l4f0yk2x1r9n00p7xoarhk&quot;); //             gvrender_set_fillcolor(job, clrs[0]);</span>
-<span class="nc" id="L2025">UNSUPPORTED(&quot;850qgpdnne96gxnh244hf2rh2&quot;); // 	    if (clrs[1]) </span>
-<span class="nc" id="L2026">UNSUPPORTED(&quot;m1ck996y4kjzra9yxa5gif68&quot;); // 		gvrender_set_gradient_vals(job,clrs[1],late_int(n,N_gradientangle,0,0), frac);</span>
-<span class="nc" id="L2027">UNSUPPORTED(&quot;f3qa0cv737ikcre1vpqlkukio&quot;); // 	    else </span>
-<span class="nc" id="L2028">UNSUPPORTED(&quot;72n9vguy2n416qggkz5tpz279&quot;); // 		gvrender_set_gradient_vals(job,&quot;black&quot;,late_int(n,N_gradientangle,0,0), frac);</span>
-<span class="nc" id="L2029">UNSUPPORTED(&quot;5dn7m0lqq174sxj9ezr6p8anp&quot;); // 	    if (style &amp; (1 &lt;&lt; 1))</span>
-<span class="nc" id="L2030">UNSUPPORTED(&quot;s4xfcz4il9k9jw0w0dh9lzpj&quot;); // 		filled = 3;</span>
-<span class="nc" id="L2031">UNSUPPORTED(&quot;5c97f6vfxny0zz35l2bu4maox&quot;); // 	    else</span>
-<span class="nc" id="L2032">UNSUPPORTED(&quot;1ijl60mqfpjns1tss115yw4zp&quot;); // 		filled = 2;</span>
-<span class="nc" id="L2033">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
-<span class="nc" id="L2034">UNSUPPORTED(&quot;8k75h069sv2k9b6tgz77dscwd&quot;); // 	else {</span>
-<span class="nc" id="L2035">UNSUPPORTED(&quot;7ek7aftv8z293izx886r01oqm&quot;); // 	    filled = 1;</span>
-<span class="nc" id="L2036">UNSUPPORTED(&quot;pufcu1p86jfo891eaibok4yb&quot;); //             gvrender_set_fillcolor(job, fillcolor);</span>
-<span class="nc" id="L2037">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
-<span class="nc" id="L2038">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
-<span class="nc" id="L2039">UNSUPPORTED(&quot;53gluhbrz2oi6qw7sff0fb0hj&quot;); //     else filled = 0;</span>
-<span class="nc" id="L2040">UNSUPPORTED(&quot;a80jadmfy336hxiquc1baf16m&quot;); //     if ((*(ND_shape(n)-&gt;name)==*(&quot;Mrecord&quot;)&amp;&amp;!strcmp(ND_shape(n)-&gt;name,&quot;Mrecord&quot;)))</span>
-<span class="nc" id="L2041">UNSUPPORTED(&quot;6iazzglp38g7uxmnloiwk5ilq&quot;); // 	style |= (1 &lt;&lt; 2);</span>
-<span class="nc" id="L2042">UNSUPPORTED(&quot;gn97uo130dzjs4b5bnhnvlsq&quot;); //     if (((style) &amp; ((1 &lt;&lt; 2) | (1 &lt;&lt; 3) | (127 &lt;&lt; 24)))) {</span>
-<span class="nc" id="L2043">UNSUPPORTED(&quot;5rrbml0v0bc8c6x2ddgjh75p1&quot;); // 	AF[0] = BF.LL;</span>
-<span class="nc" id="L2044">UNSUPPORTED(&quot;8ctty3poiybj8vyrg3fy6s4ju&quot;); // 	AF[2] = BF.UR;</span>
-<span class="nc" id="L2045">UNSUPPORTED(&quot;bqdx8e632ko1pofmr5b91xpmh&quot;); // 	AF[1].x = AF[2].x;</span>
-<span class="nc" id="L2046">UNSUPPORTED(&quot;7gb7yo735gfv67doxjnyl8av7&quot;); // 	AF[1].y = AF[0].y;</span>
-<span class="nc" id="L2047">UNSUPPORTED(&quot;7w69hwqpw5l9f1rsaolr1ytmx&quot;); // 	AF[3].x = AF[0].x;</span>
-<span class="nc" id="L2048">UNSUPPORTED(&quot;cg5ir4ssc1l9d4x56swq1rw0k&quot;); // 	AF[3].y = AF[2].y;</span>
-<span class="nc" id="L2049">UNSUPPORTED(&quot;7gm0bhmoegfvu3uf7hnwfae67&quot;); // 	round_corners(job, AF, 4, style, filled);</span>
-<span class="nc" id="L2050">UNSUPPORTED(&quot;c07up7zvrnu2vhzy6d7zcu94g&quot;); //     } else {</span>
-<span class="nc" id="L2051">UNSUPPORTED(&quot;5sf771cxqfrvdu2vzl3t1687e&quot;); // 	gvrender_box(job, BF, filled);</span>
-<span class="nc" id="L2052">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
-<span class="nc" id="L2053">UNSUPPORTED(&quot;9rksrkk1y26l0lgodpusjgg6r&quot;); //     gen_fields(job, n, f);</span>
-<span class="nc" id="L2054">UNSUPPORTED(&quot;ovdkxg0m1si7d9k8lawdnq&quot;); //     if (clrs[0]) free (clrs[0]);</span>
-<span class="nc" id="L2055">UNSUPPORTED(&quot;amrlpbo0f5svfvv7e9lzhfzj9&quot;); //     if (doMap) {</span>
-<span class="nc" id="L2056">UNSUPPORTED(&quot;4drs7w0v5mk7ys9aylmo5lnq8&quot;); // 	if (job-&gt;flags &amp; (1&lt;&lt;2))</span>
-<span class="nc" id="L2057">UNSUPPORTED(&quot;12436nj34of615tb94t3cw2h0&quot;); // 	    gvrender_begin_anchor(job,</span>
-<span class="nc" id="L2058">UNSUPPORTED(&quot;2rwb38hipr5rxkwxfdzzwkdmy&quot;); // 				  obj-&gt;url, obj-&gt;tooltip, obj-&gt;target,</span>
-<span class="nc" id="L2059">UNSUPPORTED(&quot;4x188hxybttaubn1tt4tf710k&quot;); // 				  obj-&gt;id);</span>
-<span class="nc" id="L2060">UNSUPPORTED(&quot;e3o6yrnsv8lko5fql4f8a9gly&quot;); // 	gvrender_end_anchor(job);</span>
-<span class="nc" id="L2061">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
-<span class="nc" id="L2062">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
+<span class="nc" id="L2014">UNSUPPORTED(&quot;cpq4ylwlb0lwi7ibim51gndor&quot;); // static void record_gencode(GVJ_t * job, node_t * n)</span>
+<span class="nc" id="L2015">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
+<span class="nc" id="L2016">UNSUPPORTED(&quot;84llcpxtvxaggx841n2t03850&quot;); //     obj_state_t *obj = job-&gt;obj;</span>
+<span class="nc" id="L2017">UNSUPPORTED(&quot;bzz7vodjegzgwxp8jzgkq3uti&quot;); //     boxf BF;</span>
+<span class="nc" id="L2018">UNSUPPORTED(&quot;en6q26cyrg17g6yd6el73b3ns&quot;); //     pointf AF[4];</span>
+<span class="nc" id="L2019">UNSUPPORTED(&quot;b89hspuulkkzgmrj59tfy2fus&quot;); //     int style;</span>
+<span class="nc" id="L2020">UNSUPPORTED(&quot;30fmp9xlabtd67je318axlfiy&quot;); //     field_t *f;</span>
+<span class="nc" id="L2021">UNSUPPORTED(&quot;6ciz320nm1jdjxir808cycx3t&quot;); //     int doMap = obj-&gt;url || obj-&gt;explicit_tooltip;</span>
+<span class="nc" id="L2022">UNSUPPORTED(&quot;3ml0gugucwlbwt5mbcdlymm8b&quot;); //     int filled;</span>
+<span class="nc" id="L2023">UNSUPPORTED(&quot;bhtcyodd9jiazat6sqhp9pm4x&quot;); //     char* clrs[2];</span>
+<span class="nc" id="L2024">UNSUPPORTED(&quot;9xovezi85vdgw8han4h0wr87s&quot;); //     f = (field_t *) ND_shape_info(n);</span>
+<span class="nc" id="L2025">UNSUPPORTED(&quot;arohpr2hcj50a0nm6wiegz75n&quot;); //     BF = f-&gt;b;</span>
+<span class="nc" id="L2026">UNSUPPORTED(&quot;9dwww64wl2oaucxyyhoa2u5op&quot;); //     BF.LL.x += ND_coord(n).x;</span>
+<span class="nc" id="L2027">UNSUPPORTED(&quot;eqak8167f3whj617r6180val&quot;); //     BF.LL.y += ND_coord(n).y;</span>
+<span class="nc" id="L2028">UNSUPPORTED(&quot;3u5f15d4i1cs3igvot9majw8n&quot;); //     BF.UR.x += ND_coord(n).x;</span>
+<span class="nc" id="L2029">UNSUPPORTED(&quot;18gannqx4rafy1juoif3uog1p&quot;); //     BF.UR.y += ND_coord(n).y;</span>
+<span class="nc" id="L2030">UNSUPPORTED(&quot;7pfkga2nn8ltabo2ycvjgma6o&quot;); //     if (doMap &amp;&amp; !(job-&gt;flags &amp; (1&lt;&lt;2)))</span>
+<span class="nc" id="L2031">UNSUPPORTED(&quot;6e7g66eeo7n8h8mq556pt3xxy&quot;); // 	gvrender_begin_anchor(job,</span>
+<span class="nc" id="L2032">UNSUPPORTED(&quot;8g7o4dsbwgp9ggtiktgt2m41t&quot;); // 			      obj-&gt;url, obj-&gt;tooltip, obj-&gt;target,</span>
+<span class="nc" id="L2033">UNSUPPORTED(&quot;c8tk2e711ojwsnar0y39a73cf&quot;); // 			      obj-&gt;id);</span>
+<span class="nc" id="L2034">UNSUPPORTED(&quot;6yjfupcwvts03fbmr493ea2ja&quot;); //     style = stylenode(job, n);</span>
+<span class="nc" id="L2035">UNSUPPORTED(&quot;5qxdje5wxqq1c9786htlyohkx&quot;); //     penColor(job, n);</span>
+<span class="nc" id="L2036">UNSUPPORTED(&quot;92hvfvrwzs8dy1vdgk97mu8rm&quot;); //     clrs[0] = NULL;</span>
+<span class="nc" id="L2037">UNSUPPORTED(&quot;a0xb2wsthoxt62j0aks4aht13&quot;); //     if (style &amp; (1 &lt;&lt; 0)) {</span>
+<span class="nc" id="L2038">UNSUPPORTED(&quot;64vz86w7mg90duu37ik1bcm8m&quot;); // 	char* fillcolor = findFill (n);</span>
+<span class="nc" id="L2039">UNSUPPORTED(&quot;4xv0cmpfa4sol0pqmfumr0rnm&quot;); // 	float frac;</span>
+<span class="nc" id="L2040">UNSUPPORTED(&quot;dily1m3rwbo5mniq7aneh3qhu&quot;); // 	if (findStopColor (fillcolor, clrs, &amp;frac)) {</span>
+<span class="nc" id="L2041">UNSUPPORTED(&quot;5m1l4f0yk2x1r9n00p7xoarhk&quot;); //             gvrender_set_fillcolor(job, clrs[0]);</span>
+<span class="nc" id="L2042">UNSUPPORTED(&quot;850qgpdnne96gxnh244hf2rh2&quot;); // 	    if (clrs[1]) </span>
+<span class="nc" id="L2043">UNSUPPORTED(&quot;m1ck996y4kjzra9yxa5gif68&quot;); // 		gvrender_set_gradient_vals(job,clrs[1],late_int(n,N_gradientangle,0,0), frac);</span>
+<span class="nc" id="L2044">UNSUPPORTED(&quot;f3qa0cv737ikcre1vpqlkukio&quot;); // 	    else </span>
+<span class="nc" id="L2045">UNSUPPORTED(&quot;72n9vguy2n416qggkz5tpz279&quot;); // 		gvrender_set_gradient_vals(job,&quot;black&quot;,late_int(n,N_gradientangle,0,0), frac);</span>
+<span class="nc" id="L2046">UNSUPPORTED(&quot;5dn7m0lqq174sxj9ezr6p8anp&quot;); // 	    if (style &amp; (1 &lt;&lt; 1))</span>
+<span class="nc" id="L2047">UNSUPPORTED(&quot;s4xfcz4il9k9jw0w0dh9lzpj&quot;); // 		filled = 3;</span>
+<span class="nc" id="L2048">UNSUPPORTED(&quot;5c97f6vfxny0zz35l2bu4maox&quot;); // 	    else</span>
+<span class="nc" id="L2049">UNSUPPORTED(&quot;1ijl60mqfpjns1tss115yw4zp&quot;); // 		filled = 2;</span>
+<span class="nc" id="L2050">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
+<span class="nc" id="L2051">UNSUPPORTED(&quot;8k75h069sv2k9b6tgz77dscwd&quot;); // 	else {</span>
+<span class="nc" id="L2052">UNSUPPORTED(&quot;7ek7aftv8z293izx886r01oqm&quot;); // 	    filled = 1;</span>
+<span class="nc" id="L2053">UNSUPPORTED(&quot;pufcu1p86jfo891eaibok4yb&quot;); //             gvrender_set_fillcolor(job, fillcolor);</span>
+<span class="nc" id="L2054">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
+<span class="nc" id="L2055">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
+<span class="nc" id="L2056">UNSUPPORTED(&quot;53gluhbrz2oi6qw7sff0fb0hj&quot;); //     else filled = 0;</span>
+<span class="nc" id="L2057">UNSUPPORTED(&quot;a80jadmfy336hxiquc1baf16m&quot;); //     if ((*(ND_shape(n)-&gt;name)==*(&quot;Mrecord&quot;)&amp;&amp;!strcmp(ND_shape(n)-&gt;name,&quot;Mrecord&quot;)))</span>
+<span class="nc" id="L2058">UNSUPPORTED(&quot;6iazzglp38g7uxmnloiwk5ilq&quot;); // 	style |= (1 &lt;&lt; 2);</span>
+<span class="nc" id="L2059">UNSUPPORTED(&quot;gn97uo130dzjs4b5bnhnvlsq&quot;); //     if (((style) &amp; ((1 &lt;&lt; 2) | (1 &lt;&lt; 3) | (127 &lt;&lt; 24)))) {</span>
+<span class="nc" id="L2060">UNSUPPORTED(&quot;5rrbml0v0bc8c6x2ddgjh75p1&quot;); // 	AF[0] = BF.LL;</span>
+<span class="nc" id="L2061">UNSUPPORTED(&quot;8ctty3poiybj8vyrg3fy6s4ju&quot;); // 	AF[2] = BF.UR;</span>
+<span class="nc" id="L2062">UNSUPPORTED(&quot;bqdx8e632ko1pofmr5b91xpmh&quot;); // 	AF[1].x = AF[2].x;</span>
+<span class="nc" id="L2063">UNSUPPORTED(&quot;7gb7yo735gfv67doxjnyl8av7&quot;); // 	AF[1].y = AF[0].y;</span>
+<span class="nc" id="L2064">UNSUPPORTED(&quot;7w69hwqpw5l9f1rsaolr1ytmx&quot;); // 	AF[3].x = AF[0].x;</span>
+<span class="nc" id="L2065">UNSUPPORTED(&quot;cg5ir4ssc1l9d4x56swq1rw0k&quot;); // 	AF[3].y = AF[2].y;</span>
+<span class="nc" id="L2066">UNSUPPORTED(&quot;7gm0bhmoegfvu3uf7hnwfae67&quot;); // 	round_corners(job, AF, 4, style, filled);</span>
+<span class="nc" id="L2067">UNSUPPORTED(&quot;c07up7zvrnu2vhzy6d7zcu94g&quot;); //     } else {</span>
+<span class="nc" id="L2068">UNSUPPORTED(&quot;5sf771cxqfrvdu2vzl3t1687e&quot;); // 	gvrender_box(job, BF, filled);</span>
+<span class="nc" id="L2069">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
+<span class="nc" id="L2070">UNSUPPORTED(&quot;9rksrkk1y26l0lgodpusjgg6r&quot;); //     gen_fields(job, n, f);</span>
+<span class="nc" id="L2071">UNSUPPORTED(&quot;ovdkxg0m1si7d9k8lawdnq&quot;); //     if (clrs[0]) free (clrs[0]);</span>
+<span class="nc" id="L2072">UNSUPPORTED(&quot;amrlpbo0f5svfvv7e9lzhfzj9&quot;); //     if (doMap) {</span>
+<span class="nc" id="L2073">UNSUPPORTED(&quot;4drs7w0v5mk7ys9aylmo5lnq8&quot;); // 	if (job-&gt;flags &amp; (1&lt;&lt;2))</span>
+<span class="nc" id="L2074">UNSUPPORTED(&quot;12436nj34of615tb94t3cw2h0&quot;); // 	    gvrender_begin_anchor(job,</span>
+<span class="nc" id="L2075">UNSUPPORTED(&quot;2rwb38hipr5rxkwxfdzzwkdmy&quot;); // 				  obj-&gt;url, obj-&gt;tooltip, obj-&gt;target,</span>
+<span class="nc" id="L2076">UNSUPPORTED(&quot;4x188hxybttaubn1tt4tf710k&quot;); // 				  obj-&gt;id);</span>
+<span class="nc" id="L2077">UNSUPPORTED(&quot;e3o6yrnsv8lko5fql4f8a9gly&quot;); // 	gvrender_end_anchor(job);</span>
+<span class="nc" id="L2078">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
+<span class="nc" id="L2079">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
 
-<span class="nc" id="L2064">throw new UnsupportedOperationException();</span>
+<span class="nc" id="L2081">throw new UnsupportedOperationException();</span>
 }
 
 
@@ -2080,19 +2097,19 @@ public static Object record_gencode(Object... arg) {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/shapes.c&quot;, name=&quot;&quot;, key=&quot;35sn43hohjmtc7uvkjrx6u7jt&quot;, definition=&quot;shape_desc *find_user_shape(const char *name)&quot;)
 public static Object find_user_shape(Object... arg) {
-<span class="nc" id="L2083">UNSUPPORTED(&quot;dn82ttgu4gvl5nnzl8cu29o63&quot;); // shape_desc *find_user_shape(const char *name)</span>
-<span class="nc" id="L2084">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
-<span class="nc" id="L2085">UNSUPPORTED(&quot;b17di9c7wgtqm51bvsyxz6e2f&quot;); //     int i;</span>
-<span class="nc" id="L2086">UNSUPPORTED(&quot;757gomzjey403egq882hclnn0&quot;); //     if (UserShape) {</span>
-<span class="nc" id="L2087">UNSUPPORTED(&quot;30x6ygp0c6pjoq410g7sbl3lv&quot;); // 	for (i = 0; i &lt; N_UserShape; i++) {</span>
-<span class="nc" id="L2088">UNSUPPORTED(&quot;3ka0imewegdrxvt7cdk37mqgj&quot;); // 	    if ((*(UserShape[i]-&gt;name)==*(name)&amp;&amp;!strcmp(UserShape[i]-&gt;name,name)))</span>
-<span class="nc" id="L2089">UNSUPPORTED(&quot;5eh2ibmiqg7qx9z5fvoxfnfyo&quot;); // 		return UserShape[i];</span>
-<span class="nc" id="L2090">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
-<span class="nc" id="L2091">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
-<span class="nc" id="L2092">UNSUPPORTED(&quot;o68dp934ebg4cplebgc5hv4v&quot;); //     return NULL;</span>
-<span class="nc" id="L2093">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
+<span class="nc" id="L2100">UNSUPPORTED(&quot;dn82ttgu4gvl5nnzl8cu29o63&quot;); // shape_desc *find_user_shape(const char *name)</span>
+<span class="nc" id="L2101">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
+<span class="nc" id="L2102">UNSUPPORTED(&quot;b17di9c7wgtqm51bvsyxz6e2f&quot;); //     int i;</span>
+<span class="nc" id="L2103">UNSUPPORTED(&quot;757gomzjey403egq882hclnn0&quot;); //     if (UserShape) {</span>
+<span class="nc" id="L2104">UNSUPPORTED(&quot;30x6ygp0c6pjoq410g7sbl3lv&quot;); // 	for (i = 0; i &lt; N_UserShape; i++) {</span>
+<span class="nc" id="L2105">UNSUPPORTED(&quot;3ka0imewegdrxvt7cdk37mqgj&quot;); // 	    if ((*(UserShape[i]-&gt;name)==*(name)&amp;&amp;!strcmp(UserShape[i]-&gt;name,name)))</span>
+<span class="nc" id="L2106">UNSUPPORTED(&quot;5eh2ibmiqg7qx9z5fvoxfnfyo&quot;); // 		return UserShape[i];</span>
+<span class="nc" id="L2107">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
+<span class="nc" id="L2108">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
+<span class="nc" id="L2109">UNSUPPORTED(&quot;o68dp934ebg4cplebgc5hv4v&quot;); //     return NULL;</span>
+<span class="nc" id="L2110">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
 
-<span class="nc" id="L2095">throw new UnsupportedOperationException();</span>
+<span class="nc" id="L2112">throw new UnsupportedOperationException();</span>
 }
 
 
@@ -2101,28 +2118,28 @@ public static Object find_user_shape(Object... arg) {
 @Reviewed(when = &quot;12/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/shapes.c&quot;, name=&quot;&quot;, key=&quot;bmt148wdf0a7gslm7hmp043jy&quot;, definition=&quot;shape_desc *bind_shape(char *name, node_t * np)&quot;)
 public static ST_shape_desc bind_shape(Globals zz, CString name, ST_Agnode_s np) {
-<span class="fc" id="L2104">ENTERING(&quot;bmt148wdf0a7gslm7hmp043jy&quot;,&quot;bind_shape&quot;);</span>
+<span class="fc" id="L2121">ENTERING(&quot;bmt148wdf0a7gslm7hmp043jy&quot;,&quot;bind_shape&quot;);</span>
 try {
-<span class="fc" id="L2106">	ST_shape_desc rv = null;</span>
+<span class="fc" id="L2123">	ST_shape_desc rv = null;</span>
     CString str;
     
-<span class="fc" id="L2109">    str = safefile(agget(zz, np, new CString(&quot;shapefile&quot;)));</span>
+<span class="fc" id="L2126">    str = safefile(agget(zz, np, new CString(&quot;shapefile&quot;)));</span>
     /* If shapefile is defined and not epsf, set shape = custom */
-<span class="pc bpc" id="L2111" title="3 of 4 branches missed.">    if (str!=null &amp;&amp; UNSUPPORTED(&quot;!(*(name)==*(\&quot;epsf\&quot;)&amp;&amp;!strcmp(name,\&quot;epsf\&quot;))&quot;)!=null)</span>
-<span class="nc" id="L2112">	name = new CString(&quot;custom&quot;);</span>
-<span class="pc bpc" id="L2113" title="3 of 4 branches missed.">    if (!(name.charAt(0)=='c' &amp;&amp; strcmp(name,new CString(&quot;custom&quot;)) == 0)) {</span>
-<span class="pc bpc" id="L2114" title="1 of 2 branches missed.">	for (ST_shape_desc ptr : zz.Shapes) {</span>
-<span class="fc bfc" id="L2115" title="All 2 branches covered.">	    if ((strcmp(ptr.name,name) == 0)) {</span>
-<span class="fc" id="L2116">		rv = ptr;</span>
-<span class="fc" id="L2117">		break;</span>
+<span class="pc bpc" id="L2128" title="3 of 4 branches missed.">    if (str!=null &amp;&amp; UNSUPPORTED(&quot;!(*(name)==*(\&quot;epsf\&quot;)&amp;&amp;!strcmp(name,\&quot;epsf\&quot;))&quot;)!=null)</span>
+<span class="nc" id="L2129">	name = new CString(&quot;custom&quot;);</span>
+<span class="pc bpc" id="L2130" title="3 of 4 branches missed.">    if (!(name.charAt(0)=='c' &amp;&amp; strcmp(name,new CString(&quot;custom&quot;)) == 0)) {</span>
+<span class="pc bpc" id="L2131" title="1 of 2 branches missed.">	for (ST_shape_desc ptr : zz.Shapes) {</span>
+<span class="fc bfc" id="L2132" title="All 2 branches covered.">	    if ((strcmp(ptr.name,name) == 0)) {</span>
+<span class="fc" id="L2133">		rv = ptr;</span>
+<span class="fc" id="L2134">		break;</span>
 	    }
 	}
     }
-<span class="pc bpc" id="L2121" title="1 of 2 branches missed.">    if (rv == null)</span>
-<span class="nc" id="L2122">UNSUPPORTED(&quot;7funuix8h6nhe6fqrjsec3kvk&quot;); // 	rv = user_shape(name);</span>
-<span class="fc" id="L2123">    return rv;</span>
+<span class="pc bpc" id="L2138" title="1 of 2 branches missed.">    if (rv == null)</span>
+<span class="nc" id="L2139">UNSUPPORTED(&quot;7funuix8h6nhe6fqrjsec3kvk&quot;); // 	rv = user_shape(name);</span>
+<span class="fc" id="L2140">    return rv;</span>
 } finally {
-<span class="fc" id="L2125">LEAVING(&quot;bmt148wdf0a7gslm7hmp043jy&quot;,&quot;bind_shape&quot;);</span>
+<span class="fc" id="L2142">LEAVING(&quot;bmt148wdf0a7gslm7hmp043jy&quot;,&quot;bind_shape&quot;);</span>
 }
 }
 
@@ -2134,18 +2151,18 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/shapes.c&quot;, name=&quot;epsf_inside&quot;, key=&quot;9n2zfdpzi6zgvnhcb3kz7nw1u&quot;, definition=&quot;static boolean epsf_inside(inside_t * inside_context, pointf p)&quot;)
 public static Object epsf_inside(Object... arg) {
-<span class="nc" id="L2137">UNSUPPORTED(&quot;cq9kgtgzrb9sazy7y2fpt859x&quot;); // static boolean epsf_inside(inside_t * inside_context, pointf p)</span>
-<span class="nc" id="L2138">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
-<span class="nc" id="L2139">UNSUPPORTED(&quot;7lh87lvufqsd73q9difg0omei&quot;); //     pointf P;</span>
-<span class="nc" id="L2140">UNSUPPORTED(&quot;9ikeydfq03qx7m09iencqsk36&quot;); //     double x2;</span>
-<span class="nc" id="L2141">UNSUPPORTED(&quot;d8oppi8gt9b4eaonkdgb7a54l&quot;); //     node_t *n = inside_context-&gt;s.n;</span>
-<span class="nc" id="L2142">UNSUPPORTED(&quot;823iiqtx9pt0gijqrohrd3zx7&quot;); //     P = ccwrotatepf(p, 90 * GD_rankdir(agraphof(n)));</span>
-<span class="nc" id="L2143">UNSUPPORTED(&quot;6uktb6bwhvglg7v3nygillmqx&quot;); //     x2 = ND_ht(n) / 2;</span>
-<span class="nc" id="L2144">UNSUPPORTED(&quot;3gki5ta81e51de9h4b5nvmoij&quot;); //     return ((P.y &gt;= -x2) &amp;&amp; (P.y &lt;= x2) &amp;&amp; (P.x &gt;= -ND_lw(n))</span>
-<span class="nc" id="L2145">UNSUPPORTED(&quot;3bzok6rkdjzamkk155dcqc8n2&quot;); // 	    &amp;&amp; (P.x &lt;= ND_rw(n)));</span>
-<span class="nc" id="L2146">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
+<span class="nc" id="L2154">UNSUPPORTED(&quot;cq9kgtgzrb9sazy7y2fpt859x&quot;); // static boolean epsf_inside(inside_t * inside_context, pointf p)</span>
+<span class="nc" id="L2155">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
+<span class="nc" id="L2156">UNSUPPORTED(&quot;7lh87lvufqsd73q9difg0omei&quot;); //     pointf P;</span>
+<span class="nc" id="L2157">UNSUPPORTED(&quot;9ikeydfq03qx7m09iencqsk36&quot;); //     double x2;</span>
+<span class="nc" id="L2158">UNSUPPORTED(&quot;d8oppi8gt9b4eaonkdgb7a54l&quot;); //     node_t *n = inside_context-&gt;s.n;</span>
+<span class="nc" id="L2159">UNSUPPORTED(&quot;823iiqtx9pt0gijqrohrd3zx7&quot;); //     P = ccwrotatepf(p, 90 * GD_rankdir(agraphof(n)));</span>
+<span class="nc" id="L2160">UNSUPPORTED(&quot;6uktb6bwhvglg7v3nygillmqx&quot;); //     x2 = ND_ht(n) / 2;</span>
+<span class="nc" id="L2161">UNSUPPORTED(&quot;3gki5ta81e51de9h4b5nvmoij&quot;); //     return ((P.y &gt;= -x2) &amp;&amp; (P.y &lt;= x2) &amp;&amp; (P.x &gt;= -ND_lw(n))</span>
+<span class="nc" id="L2162">UNSUPPORTED(&quot;3bzok6rkdjzamkk155dcqc8n2&quot;); // 	    &amp;&amp; (P.x &lt;= ND_rw(n)));</span>
+<span class="nc" id="L2163">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
 
-<span class="nc" id="L2148">throw new UnsupportedOperationException();</span>
+<span class="nc" id="L2165">throw new UnsupportedOperationException();</span>
 }
 
 
@@ -2156,35 +2173,35 @@ public static Object epsf_inside(Object... arg) {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/shapes.c&quot;, name=&quot;epsf_gencode&quot;, key=&quot;6xv85fky6n2v03mt0dbvpz05e&quot;, definition=&quot;static void epsf_gencode(GVJ_t * job, node_t * n)&quot;)
 public static Object epsf_gencode(Object... arg) {
-<span class="nc" id="L2159">UNSUPPORTED(&quot;4mtkoc5bwv0wkraw1xv9ptjlo&quot;); // static void epsf_gencode(GVJ_t * job, node_t * n)</span>
-<span class="nc" id="L2160">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
-<span class="nc" id="L2161">UNSUPPORTED(&quot;84llcpxtvxaggx841n2t03850&quot;); //     obj_state_t *obj = job-&gt;obj;</span>
-<span class="nc" id="L2162">UNSUPPORTED(&quot;31b47kcwg6z2ds4cugdfq5hft&quot;); //     epsf_t *desc;</span>
-<span class="nc" id="L2163">UNSUPPORTED(&quot;6ciz320nm1jdjxir808cycx3t&quot;); //     int doMap = obj-&gt;url || obj-&gt;explicit_tooltip;</span>
-<span class="nc" id="L2164">UNSUPPORTED(&quot;7wygkmvhwjn2l2fmpw5bj1o6g&quot;); //     desc = (epsf_t *) (ND_shape_info(n));</span>
-<span class="nc" id="L2165">UNSUPPORTED(&quot;c98tv4jn3ode5so0mefrwcut7&quot;); //     if (!desc)</span>
-<span class="nc" id="L2166">UNSUPPORTED(&quot;a7fgam0j0jm7bar0mblsv3no4&quot;); // 	return;</span>
-<span class="nc" id="L2167">UNSUPPORTED(&quot;7pfkga2nn8ltabo2ycvjgma6o&quot;); //     if (doMap &amp;&amp; !(job-&gt;flags &amp; (1&lt;&lt;2)))</span>
-<span class="nc" id="L2168">UNSUPPORTED(&quot;6e7g66eeo7n8h8mq556pt3xxy&quot;); // 	gvrender_begin_anchor(job,</span>
-<span class="nc" id="L2169">UNSUPPORTED(&quot;8g7o4dsbwgp9ggtiktgt2m41t&quot;); // 			      obj-&gt;url, obj-&gt;tooltip, obj-&gt;target,</span>
-<span class="nc" id="L2170">UNSUPPORTED(&quot;c8tk2e711ojwsnar0y39a73cf&quot;); // 			      obj-&gt;id);</span>
-<span class="nc" id="L2171">UNSUPPORTED(&quot;4i1fd7rw5klkjsnyehf6v44a3&quot;); //     if (desc)</span>
-<span class="nc" id="L2172">UNSUPPORTED(&quot;8yueq6sa0qe98f00ykgedfrzl&quot;); // 	fprintf(job-&gt;output_file,</span>
-<span class="nc" id="L2173">UNSUPPORTED(&quot;aqf73hied952lsirjjyf0hfr4&quot;); // 		&quot;%.5g %.5g translate newpath user_shape_%d\n&quot;,</span>
-<span class="nc" id="L2174">UNSUPPORTED(&quot;afxenk7cqa80e074cox3d04n5&quot;); // 		ND_coord(n).x + desc-&gt;offset.x,</span>
-<span class="nc" id="L2175">UNSUPPORTED(&quot;57mec07ttst0x3aspieywssni&quot;); // 		ND_coord(n).y + desc-&gt;offset.y, desc-&gt;macro_id);</span>
-<span class="nc" id="L2176">UNSUPPORTED(&quot;1bslo0pyyucx0zmdzt12sei6d&quot;); //     ND_label(n)-&gt;pos = ND_coord(n);</span>
-<span class="nc" id="L2177">UNSUPPORTED(&quot;8r8t0lgzzpigm1odig9a9yg1c&quot;); //     emit_label(job, EMIT_NLABEL, ND_label(n));</span>
-<span class="nc" id="L2178">UNSUPPORTED(&quot;amrlpbo0f5svfvv7e9lzhfzj9&quot;); //     if (doMap) {</span>
-<span class="nc" id="L2179">UNSUPPORTED(&quot;4drs7w0v5mk7ys9aylmo5lnq8&quot;); // 	if (job-&gt;flags &amp; (1&lt;&lt;2))</span>
-<span class="nc" id="L2180">UNSUPPORTED(&quot;12436nj34of615tb94t3cw2h0&quot;); // 	    gvrender_begin_anchor(job,</span>
-<span class="nc" id="L2181">UNSUPPORTED(&quot;2rwb38hipr5rxkwxfdzzwkdmy&quot;); // 				  obj-&gt;url, obj-&gt;tooltip, obj-&gt;target,</span>
-<span class="nc" id="L2182">UNSUPPORTED(&quot;4x188hxybttaubn1tt4tf710k&quot;); // 				  obj-&gt;id);</span>
-<span class="nc" id="L2183">UNSUPPORTED(&quot;e3o6yrnsv8lko5fql4f8a9gly&quot;); // 	gvrender_end_anchor(job);</span>
-<span class="nc" id="L2184">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
-<span class="nc" id="L2185">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
+<span class="nc" id="L2176">UNSUPPORTED(&quot;4mtkoc5bwv0wkraw1xv9ptjlo&quot;); // static void epsf_gencode(GVJ_t * job, node_t * n)</span>
+<span class="nc" id="L2177">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
+<span class="nc" id="L2178">UNSUPPORTED(&quot;84llcpxtvxaggx841n2t03850&quot;); //     obj_state_t *obj = job-&gt;obj;</span>
+<span class="nc" id="L2179">UNSUPPORTED(&quot;31b47kcwg6z2ds4cugdfq5hft&quot;); //     epsf_t *desc;</span>
+<span class="nc" id="L2180">UNSUPPORTED(&quot;6ciz320nm1jdjxir808cycx3t&quot;); //     int doMap = obj-&gt;url || obj-&gt;explicit_tooltip;</span>
+<span class="nc" id="L2181">UNSUPPORTED(&quot;7wygkmvhwjn2l2fmpw5bj1o6g&quot;); //     desc = (epsf_t *) (ND_shape_info(n));</span>
+<span class="nc" id="L2182">UNSUPPORTED(&quot;c98tv4jn3ode5so0mefrwcut7&quot;); //     if (!desc)</span>
+<span class="nc" id="L2183">UNSUPPORTED(&quot;a7fgam0j0jm7bar0mblsv3no4&quot;); // 	return;</span>
+<span class="nc" id="L2184">UNSUPPORTED(&quot;7pfkga2nn8ltabo2ycvjgma6o&quot;); //     if (doMap &amp;&amp; !(job-&gt;flags &amp; (1&lt;&lt;2)))</span>
+<span class="nc" id="L2185">UNSUPPORTED(&quot;6e7g66eeo7n8h8mq556pt3xxy&quot;); // 	gvrender_begin_anchor(job,</span>
+<span class="nc" id="L2186">UNSUPPORTED(&quot;8g7o4dsbwgp9ggtiktgt2m41t&quot;); // 			      obj-&gt;url, obj-&gt;tooltip, obj-&gt;target,</span>
+<span class="nc" id="L2187">UNSUPPORTED(&quot;c8tk2e711ojwsnar0y39a73cf&quot;); // 			      obj-&gt;id);</span>
+<span class="nc" id="L2188">UNSUPPORTED(&quot;4i1fd7rw5klkjsnyehf6v44a3&quot;); //     if (desc)</span>
+<span class="nc" id="L2189">UNSUPPORTED(&quot;8yueq6sa0qe98f00ykgedfrzl&quot;); // 	fprintf(job-&gt;output_file,</span>
+<span class="nc" id="L2190">UNSUPPORTED(&quot;aqf73hied952lsirjjyf0hfr4&quot;); // 		&quot;%.5g %.5g translate newpath user_shape_%d\n&quot;,</span>
+<span class="nc" id="L2191">UNSUPPORTED(&quot;afxenk7cqa80e074cox3d04n5&quot;); // 		ND_coord(n).x + desc-&gt;offset.x,</span>
+<span class="nc" id="L2192">UNSUPPORTED(&quot;57mec07ttst0x3aspieywssni&quot;); // 		ND_coord(n).y + desc-&gt;offset.y, desc-&gt;macro_id);</span>
+<span class="nc" id="L2193">UNSUPPORTED(&quot;1bslo0pyyucx0zmdzt12sei6d&quot;); //     ND_label(n)-&gt;pos = ND_coord(n);</span>
+<span class="nc" id="L2194">UNSUPPORTED(&quot;8r8t0lgzzpigm1odig9a9yg1c&quot;); //     emit_label(job, EMIT_NLABEL, ND_label(n));</span>
+<span class="nc" id="L2195">UNSUPPORTED(&quot;amrlpbo0f5svfvv7e9lzhfzj9&quot;); //     if (doMap) {</span>
+<span class="nc" id="L2196">UNSUPPORTED(&quot;4drs7w0v5mk7ys9aylmo5lnq8&quot;); // 	if (job-&gt;flags &amp; (1&lt;&lt;2))</span>
+<span class="nc" id="L2197">UNSUPPORTED(&quot;12436nj34of615tb94t3cw2h0&quot;); // 	    gvrender_begin_anchor(job,</span>
+<span class="nc" id="L2198">UNSUPPORTED(&quot;2rwb38hipr5rxkwxfdzzwkdmy&quot;); // 				  obj-&gt;url, obj-&gt;tooltip, obj-&gt;target,</span>
+<span class="nc" id="L2199">UNSUPPORTED(&quot;4x188hxybttaubn1tt4tf710k&quot;); // 				  obj-&gt;id);</span>
+<span class="nc" id="L2200">UNSUPPORTED(&quot;e3o6yrnsv8lko5fql4f8a9gly&quot;); // 	gvrender_end_anchor(job);</span>
+<span class="nc" id="L2201">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
+<span class="nc" id="L2202">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
 
-<span class="nc" id="L2187">throw new UnsupportedOperationException();</span>
+<span class="nc" id="L2204">throw new UnsupportedOperationException();</span>
 }
 
 
@@ -2195,20 +2212,20 @@ public static Object epsf_gencode(Object... arg) {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/shapes.c&quot;, name=&quot;star_size&quot;, key=&quot;d0jsei60yky7c36q8bja8q58d&quot;, definition=&quot;static pointf star_size (pointf sz0)&quot;)
 public static Object star_size(Object... arg) {
-<span class="nc" id="L2198">UNSUPPORTED(&quot;6bl2ntfn97yev6qvlwplor61o&quot;); // static pointf star_size (pointf sz0)</span>
-<span class="nc" id="L2199">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
-<span class="nc" id="L2200">UNSUPPORTED(&quot;3zlnn621zia9mss7z1ay24myc&quot;); //     pointf sz;</span>
-<span class="nc" id="L2201">UNSUPPORTED(&quot;5u7lf36burm76yokjuxgcd4tn&quot;); //     double r0, r, rx, ry;</span>
-<span class="nc" id="L2202">UNSUPPORTED(&quot;9ya7hg30u0pmebfvhy4ba5kfp&quot;); //     rx = sz0.x/(2*cos((M_PI/10.0)));</span>
-<span class="nc" id="L2203">UNSUPPORTED(&quot;y09869s34d94qtdcsuuz4mjy&quot;); //     ry = sz0.y/(sin((M_PI/10.0)) + sin((3*(M_PI/10.0))));</span>
-<span class="nc" id="L2204">UNSUPPORTED(&quot;1qn336ppz1ubj5d9vmolmwhfa&quot;); //     r0 = MAX(rx,ry);</span>
-<span class="nc" id="L2205">UNSUPPORTED(&quot;99spig8n4dowh045zi2u054cf&quot;); //     r = (r0*sin((2*(2*(M_PI/10.0))))*cos((2*(M_PI/10.0))))/(cos((M_PI/10.0))*cos((2*(2*(M_PI/10.0)))));</span>
-<span class="nc" id="L2206">UNSUPPORTED(&quot;3h9e5okkzg8gzypvpzok96ikc&quot;); //     sz.x = 2*r*cos((M_PI/10.0));</span>
-<span class="nc" id="L2207">UNSUPPORTED(&quot;19ba70prhdthsxh7ukqn07tw9&quot;); //     sz.y = r*(1 + sin((3*(M_PI/10.0))));</span>
-<span class="nc" id="L2208">UNSUPPORTED(&quot;ban3s2canux7qwxava1n2e4v2&quot;); //     return sz;</span>
-<span class="nc" id="L2209">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
+<span class="nc" id="L2215">UNSUPPORTED(&quot;6bl2ntfn97yev6qvlwplor61o&quot;); // static pointf star_size (pointf sz0)</span>
+<span class="nc" id="L2216">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
+<span class="nc" id="L2217">UNSUPPORTED(&quot;3zlnn621zia9mss7z1ay24myc&quot;); //     pointf sz;</span>
+<span class="nc" id="L2218">UNSUPPORTED(&quot;5u7lf36burm76yokjuxgcd4tn&quot;); //     double r0, r, rx, ry;</span>
+<span class="nc" id="L2219">UNSUPPORTED(&quot;9ya7hg30u0pmebfvhy4ba5kfp&quot;); //     rx = sz0.x/(2*cos((M_PI/10.0)));</span>
+<span class="nc" id="L2220">UNSUPPORTED(&quot;y09869s34d94qtdcsuuz4mjy&quot;); //     ry = sz0.y/(sin((M_PI/10.0)) + sin((3*(M_PI/10.0))));</span>
+<span class="nc" id="L2221">UNSUPPORTED(&quot;1qn336ppz1ubj5d9vmolmwhfa&quot;); //     r0 = MAX(rx,ry);</span>
+<span class="nc" id="L2222">UNSUPPORTED(&quot;99spig8n4dowh045zi2u054cf&quot;); //     r = (r0*sin((2*(2*(M_PI/10.0))))*cos((2*(M_PI/10.0))))/(cos((M_PI/10.0))*cos((2*(2*(M_PI/10.0)))));</span>
+<span class="nc" id="L2223">UNSUPPORTED(&quot;3h9e5okkzg8gzypvpzok96ikc&quot;); //     sz.x = 2*r*cos((M_PI/10.0));</span>
+<span class="nc" id="L2224">UNSUPPORTED(&quot;19ba70prhdthsxh7ukqn07tw9&quot;); //     sz.y = r*(1 + sin((3*(M_PI/10.0))));</span>
+<span class="nc" id="L2225">UNSUPPORTED(&quot;ban3s2canux7qwxava1n2e4v2&quot;); //     return sz;</span>
+<span class="nc" id="L2226">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
 
-<span class="nc" id="L2211">throw new UnsupportedOperationException();</span>
+<span class="nc" id="L2228">throw new UnsupportedOperationException();</span>
 }
 
 
@@ -2219,37 +2236,37 @@ public static Object star_size(Object... arg) {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/shapes.c&quot;, name=&quot;star_vertices&quot;, key=&quot;a7r80ro5nb15ttgfpqwayycmf&quot;, definition=&quot;static void star_vertices (pointf* vertices, pointf* bb)&quot;)
 public static Object star_vertices(Object... arg) {
-<span class="nc" id="L2222">UNSUPPORTED(&quot;8p40gvc5ocryzfeoybiuc0tzd&quot;); // static void star_vertices (pointf* vertices, pointf* bb)</span>
-<span class="nc" id="L2223">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
-<span class="nc" id="L2224">UNSUPPORTED(&quot;b17di9c7wgtqm51bvsyxz6e2f&quot;); //     int i;</span>
-<span class="nc" id="L2225">UNSUPPORTED(&quot;6ebg0h9irk3pcisrj710o7d79&quot;); //     pointf sz = *bb;</span>
-<span class="nc" id="L2226">UNSUPPORTED(&quot;daheewjo1ertfvnwnfdg2fcxr&quot;); //     double offset, a, aspect = (1 + sin((3*(M_PI/10.0))))/(2*cos((M_PI/10.0)));</span>
-<span class="nc" id="L2227">UNSUPPORTED(&quot;6ir3jujwrh6dpiqug6p2v3ttj&quot;); //     double r, r0, theta = M_PI/10.0;</span>
-<span class="nc" id="L2228">UNSUPPORTED(&quot;3dcxsdbybxzvk7jsod9d2ubvm&quot;); //     /* Scale up width or height to required aspect ratio */</span>
-<span class="nc" id="L2229">UNSUPPORTED(&quot;o422759cptua4yuo9guk3367&quot;); //     a = sz.y/sz.x;</span>
-<span class="nc" id="L2230">UNSUPPORTED(&quot;4czf228z5owjh6ew3vh3ugvdv&quot;); //     if (a &gt; aspect) {</span>
-<span class="nc" id="L2231">UNSUPPORTED(&quot;97gq966jokpf07dc3wv6hgk45&quot;); // 	sz.x = sz.y/aspect;</span>
-<span class="nc" id="L2232">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
-<span class="nc" id="L2233">UNSUPPORTED(&quot;7dnql7ghevwkt7vxe0s4wndha&quot;); //     else if (a &lt; aspect) {</span>
-<span class="nc" id="L2234">UNSUPPORTED(&quot;aeoxa8vdht2x8kc1xojdwlz3j&quot;); // 	sz.y = sz.x*aspect;</span>
-<span class="nc" id="L2235">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
-<span class="nc" id="L2236">UNSUPPORTED(&quot;a8zuo1xnr4jnza3araqzl5q43&quot;); //     /* for given sz, get radius */</span>
-<span class="nc" id="L2237">UNSUPPORTED(&quot;5j3gmpqii05zcp2ncicxs2si&quot;); //     r = sz.x/(2*cos((M_PI/10.0)));</span>
-<span class="nc" id="L2238">UNSUPPORTED(&quot;214oro38cddbf9fk06d0m6duf&quot;); //     r0 = (r*cos((M_PI/10.0))*cos((2*(2*(M_PI/10.0)))))/(sin((2*(2*(M_PI/10.0))))*cos((2*(M_PI/10.0))));</span>
-<span class="nc" id="L2239">UNSUPPORTED(&quot;4rot7vm0whb5r2oo8ne4pn1j4&quot;); //     /* offset is the y shift of circle center from bb center */</span>
-<span class="nc" id="L2240">UNSUPPORTED(&quot;aa1u9d9ckbucmn1eyvyyijwkf&quot;); //     offset = (r*(1 - sin((3*(M_PI/10.0)))))/2;</span>
-<span class="nc" id="L2241">UNSUPPORTED(&quot;5zsqst1ddsdoai9yogpi1mnfl&quot;); //     for (i = 0; i &lt; 10; i += 2) {</span>
-<span class="nc" id="L2242">UNSUPPORTED(&quot;dy5yk8kfoxfn3h4wby7vyciqz&quot;); // 	vertices[i].x = r*cos(theta);</span>
-<span class="nc" id="L2243">UNSUPPORTED(&quot;a3uapptgvfngiztwa4vm4pbuu&quot;); // 	vertices[i].y = r*sin(theta) - offset;</span>
-<span class="nc" id="L2244">UNSUPPORTED(&quot;7z0zntmu5ddcj6evxm9imjmv8&quot;); // 	theta += (2*(M_PI/10.0));</span>
-<span class="nc" id="L2245">UNSUPPORTED(&quot;da5vtvcsngi7wqtllzq8l190t&quot;); // 	vertices[i+1].x = r0*cos(theta);</span>
-<span class="nc" id="L2246">UNSUPPORTED(&quot;9zr96c70zwnim4wjqf6zn7p68&quot;); // 	vertices[i+1].y = r0*sin(theta) - offset;</span>
-<span class="nc" id="L2247">UNSUPPORTED(&quot;7z0zntmu5ddcj6evxm9imjmv8&quot;); // 	theta += (2*(M_PI/10.0));</span>
-<span class="nc" id="L2248">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
-<span class="nc" id="L2249">UNSUPPORTED(&quot;58zowxx0q5742vxn8iad1i1xe&quot;); //     *bb = sz;</span>
-<span class="nc" id="L2250">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
+<span class="nc" id="L2239">UNSUPPORTED(&quot;8p40gvc5ocryzfeoybiuc0tzd&quot;); // static void star_vertices (pointf* vertices, pointf* bb)</span>
+<span class="nc" id="L2240">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
+<span class="nc" id="L2241">UNSUPPORTED(&quot;b17di9c7wgtqm51bvsyxz6e2f&quot;); //     int i;</span>
+<span class="nc" id="L2242">UNSUPPORTED(&quot;6ebg0h9irk3pcisrj710o7d79&quot;); //     pointf sz = *bb;</span>
+<span class="nc" id="L2243">UNSUPPORTED(&quot;daheewjo1ertfvnwnfdg2fcxr&quot;); //     double offset, a, aspect = (1 + sin((3*(M_PI/10.0))))/(2*cos((M_PI/10.0)));</span>
+<span class="nc" id="L2244">UNSUPPORTED(&quot;6ir3jujwrh6dpiqug6p2v3ttj&quot;); //     double r, r0, theta = M_PI/10.0;</span>
+<span class="nc" id="L2245">UNSUPPORTED(&quot;3dcxsdbybxzvk7jsod9d2ubvm&quot;); //     /* Scale up width or height to required aspect ratio */</span>
+<span class="nc" id="L2246">UNSUPPORTED(&quot;o422759cptua4yuo9guk3367&quot;); //     a = sz.y/sz.x;</span>
+<span class="nc" id="L2247">UNSUPPORTED(&quot;4czf228z5owjh6ew3vh3ugvdv&quot;); //     if (a &gt; aspect) {</span>
+<span class="nc" id="L2248">UNSUPPORTED(&quot;97gq966jokpf07dc3wv6hgk45&quot;); // 	sz.x = sz.y/aspect;</span>
+<span class="nc" id="L2249">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
+<span class="nc" id="L2250">UNSUPPORTED(&quot;7dnql7ghevwkt7vxe0s4wndha&quot;); //     else if (a &lt; aspect) {</span>
+<span class="nc" id="L2251">UNSUPPORTED(&quot;aeoxa8vdht2x8kc1xojdwlz3j&quot;); // 	sz.y = sz.x*aspect;</span>
+<span class="nc" id="L2252">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
+<span class="nc" id="L2253">UNSUPPORTED(&quot;a8zuo1xnr4jnza3araqzl5q43&quot;); //     /* for given sz, get radius */</span>
+<span class="nc" id="L2254">UNSUPPORTED(&quot;5j3gmpqii05zcp2ncicxs2si&quot;); //     r = sz.x/(2*cos((M_PI/10.0)));</span>
+<span class="nc" id="L2255">UNSUPPORTED(&quot;214oro38cddbf9fk06d0m6duf&quot;); //     r0 = (r*cos((M_PI/10.0))*cos((2*(2*(M_PI/10.0)))))/(sin((2*(2*(M_PI/10.0))))*cos((2*(M_PI/10.0))));</span>
+<span class="nc" id="L2256">UNSUPPORTED(&quot;4rot7vm0whb5r2oo8ne4pn1j4&quot;); //     /* offset is the y shift of circle center from bb center */</span>
+<span class="nc" id="L2257">UNSUPPORTED(&quot;aa1u9d9ckbucmn1eyvyyijwkf&quot;); //     offset = (r*(1 - sin((3*(M_PI/10.0)))))/2;</span>
+<span class="nc" id="L2258">UNSUPPORTED(&quot;5zsqst1ddsdoai9yogpi1mnfl&quot;); //     for (i = 0; i &lt; 10; i += 2) {</span>
+<span class="nc" id="L2259">UNSUPPORTED(&quot;dy5yk8kfoxfn3h4wby7vyciqz&quot;); // 	vertices[i].x = r*cos(theta);</span>
+<span class="nc" id="L2260">UNSUPPORTED(&quot;a3uapptgvfngiztwa4vm4pbuu&quot;); // 	vertices[i].y = r*sin(theta) - offset;</span>
+<span class="nc" id="L2261">UNSUPPORTED(&quot;7z0zntmu5ddcj6evxm9imjmv8&quot;); // 	theta += (2*(M_PI/10.0));</span>
+<span class="nc" id="L2262">UNSUPPORTED(&quot;da5vtvcsngi7wqtllzq8l190t&quot;); // 	vertices[i+1].x = r0*cos(theta);</span>
+<span class="nc" id="L2263">UNSUPPORTED(&quot;9zr96c70zwnim4wjqf6zn7p68&quot;); // 	vertices[i+1].y = r0*sin(theta) - offset;</span>
+<span class="nc" id="L2264">UNSUPPORTED(&quot;7z0zntmu5ddcj6evxm9imjmv8&quot;); // 	theta += (2*(M_PI/10.0));</span>
+<span class="nc" id="L2265">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
+<span class="nc" id="L2266">UNSUPPORTED(&quot;58zowxx0q5742vxn8iad1i1xe&quot;); //     *bb = sz;</span>
+<span class="nc" id="L2267">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
 
-<span class="nc" id="L2252">throw new UnsupportedOperationException();</span>
+<span class="nc" id="L2269">throw new UnsupportedOperationException();</span>
 }
 
 
@@ -2260,53 +2277,53 @@ public static Object star_vertices(Object... arg) {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/shapes.c&quot;, name=&quot;star_inside&quot;, key=&quot;5sbhhjvptmhgl2v2zc12aemgv&quot;, definition=&quot;static boolean star_inside(inside_t * inside_context, pointf p)&quot;)
 public static Object star_inside(Object... arg) {
-<span class="nc" id="L2263">UNSUPPORTED(&quot;2s46vczrfqrysl35qtk55j8dq&quot;); // static boolean star_inside(inside_t * inside_context, pointf p)</span>
-<span class="nc" id="L2264">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
-<span class="nc" id="L2265">UNSUPPORTED(&quot;4ogz1m3q9xn7z7hiecjp98bmt&quot;); //     static node_t *lastn;	/* last node argument */</span>
-<span class="nc" id="L2266">UNSUPPORTED(&quot;ehzu6nig1i3kg2wnd7f7k9j5n&quot;); //     static polygon_t *poly;</span>
-<span class="nc" id="L2267">UNSUPPORTED(&quot;cy02ifkuodmjjlsu0kxnyjpoh&quot;); //     static int outp, sides;</span>
-<span class="nc" id="L2268">UNSUPPORTED(&quot;53wr032f7cpvhrjze3ml553bu&quot;); //     static pointf *vertex;</span>
-<span class="nc" id="L2269">UNSUPPORTED(&quot;c173x9hgi0epjtbq9crz665t6&quot;); //     static pointf O;		/* point (0,0) */</span>
-<span class="nc" id="L2270">UNSUPPORTED(&quot;4rtja2mn137n7wcxryrmo12ko&quot;); //     boxf *bp = inside_context-&gt;s.bp;</span>
-<span class="nc" id="L2271">UNSUPPORTED(&quot;d8oppi8gt9b4eaonkdgb7a54l&quot;); //     node_t *n = inside_context-&gt;s.n;</span>
-<span class="nc" id="L2272">UNSUPPORTED(&quot;eu67sekaddiid7bjwclyd9lpq&quot;); //     pointf P, Q, R;</span>
-<span class="nc" id="L2273">UNSUPPORTED(&quot;dk1ablxthh1rqusv958glmv1k&quot;); //     int i, outcnt;</span>
-<span class="nc" id="L2274">UNSUPPORTED(&quot;823iiqtx9pt0gijqrohrd3zx7&quot;); //     P = ccwrotatepf(p, 90 * GD_rankdir(agraphof(n)));</span>
-<span class="nc" id="L2275">UNSUPPORTED(&quot;9nc5qvx5xechvyre5wvhjqpjk&quot;); //     /* Quick test if port rectangle is target */</span>
-<span class="nc" id="L2276">UNSUPPORTED(&quot;8ix20ei8mhm5e1r57koylhxmw&quot;); //     if (bp) {</span>
-<span class="nc" id="L2277">UNSUPPORTED(&quot;48wucupbjgeu51wy1djengl4f&quot;); // 	boxf bbox = *bp;</span>
-<span class="nc" id="L2278">UNSUPPORTED(&quot;b87pzpk1bdd2rzscbmza3pxyu&quot;); // 	return INSIDE(P, bbox);</span>
-<span class="nc" id="L2279">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
-<span class="nc" id="L2280">UNSUPPORTED(&quot;8rl2cn4oxr94675yld5eohkie&quot;); //     if (n != lastn) {</span>
-<span class="nc" id="L2281">UNSUPPORTED(&quot;a7zf42vgzubszo05gyqjhr4bb&quot;); // 	poly = (polygon_t *) ND_shape_info(n);</span>
-<span class="nc" id="L2282">UNSUPPORTED(&quot;2y1ov1roe3ma4wlkdj2w8r3sg&quot;); // 	vertex = poly-&gt;vertices;</span>
-<span class="nc" id="L2283">UNSUPPORTED(&quot;98ormfm5j66dmbja3sdsx38az&quot;); // 	sides = poly-&gt;sides;</span>
-<span class="nc" id="L2284">UNSUPPORTED(&quot;d41xba93s17axh19qsbhg0x8a&quot;); // 	/* index to outer-periphery */</span>
-<span class="nc" id="L2285">UNSUPPORTED(&quot;bmmroksk9aecg8ik0z1sxpzie&quot;); // 	outp = (poly-&gt;peripheries - 1) * sides;</span>
-<span class="nc" id="L2286">UNSUPPORTED(&quot;47l17pa0edzmfnlr8ysqs0qh4&quot;); // 	if (outp &lt; 0)</span>
-<span class="nc" id="L2287">UNSUPPORTED(&quot;jyf75douzxhfzxfyrq3kes6e&quot;); // 	    outp = 0;</span>
-<span class="nc" id="L2288">UNSUPPORTED(&quot;dz5401vppes7iz7b0c6pzkge6&quot;); // 	lastn = n;</span>
-<span class="nc" id="L2289">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
-<span class="nc" id="L2290">UNSUPPORTED(&quot;4zcxdh0y0cit31t1myzksbyc&quot;); //     outcnt = 0;</span>
-<span class="nc" id="L2291">UNSUPPORTED(&quot;bs8ipj0v83bijiw6u6kpz14s1&quot;); //     for (i = 0; i &lt; sides; i += 2) {</span>
-<span class="nc" id="L2292">UNSUPPORTED(&quot;cmwbnui44mpmy3kjz18pxp1cd&quot;); // 	Q = vertex[i + outp];</span>
-<span class="nc" id="L2293">UNSUPPORTED(&quot;4oudcajkxkcstsh2bvjaheadi&quot;); // 	R = vertex[((i+4) % sides) + outp];</span>
-<span class="nc" id="L2294">UNSUPPORTED(&quot;b4anc6i6r4xczgkhjcjudktb&quot;); // 	if (!(same_side(P, O, Q, R))) {</span>
-<span class="nc" id="L2295">UNSUPPORTED(&quot;b291xvw4hm8vcmlaoxcl8dj94&quot;); // 	    outcnt++;</span>
-<span class="nc" id="L2296">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
-<span class="nc" id="L2297">UNSUPPORTED(&quot;3mpbcjrh8r4u6u2twxvyqx9v9&quot;); // 	if (outcnt == 2) {</span>
-<span class="nc" id="L2298">UNSUPPORTED(&quot;6f1138i13x0xz1bf1thxgjgka&quot;); // 	    return 0;</span>
-<span class="nc" id="L2299">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
-<span class="nc" id="L2300">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
-<span class="nc" id="L2301">UNSUPPORTED(&quot;8fwlqtemsmckleh6946lyd8mw&quot;); //     return NOT(0);</span>
-<span class="nc" id="L2302">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
+<span class="nc" id="L2280">UNSUPPORTED(&quot;2s46vczrfqrysl35qtk55j8dq&quot;); // static boolean star_inside(inside_t * inside_context, pointf p)</span>
+<span class="nc" id="L2281">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
+<span class="nc" id="L2282">UNSUPPORTED(&quot;4ogz1m3q9xn7z7hiecjp98bmt&quot;); //     static node_t *lastn;	/* last node argument */</span>
+<span class="nc" id="L2283">UNSUPPORTED(&quot;ehzu6nig1i3kg2wnd7f7k9j5n&quot;); //     static polygon_t *poly;</span>
+<span class="nc" id="L2284">UNSUPPORTED(&quot;cy02ifkuodmjjlsu0kxnyjpoh&quot;); //     static int outp, sides;</span>
+<span class="nc" id="L2285">UNSUPPORTED(&quot;53wr032f7cpvhrjze3ml553bu&quot;); //     static pointf *vertex;</span>
+<span class="nc" id="L2286">UNSUPPORTED(&quot;c173x9hgi0epjtbq9crz665t6&quot;); //     static pointf O;		/* point (0,0) */</span>
+<span class="nc" id="L2287">UNSUPPORTED(&quot;4rtja2mn137n7wcxryrmo12ko&quot;); //     boxf *bp = inside_context-&gt;s.bp;</span>
+<span class="nc" id="L2288">UNSUPPORTED(&quot;d8oppi8gt9b4eaonkdgb7a54l&quot;); //     node_t *n = inside_context-&gt;s.n;</span>
+<span class="nc" id="L2289">UNSUPPORTED(&quot;eu67sekaddiid7bjwclyd9lpq&quot;); //     pointf P, Q, R;</span>
+<span class="nc" id="L2290">UNSUPPORTED(&quot;dk1ablxthh1rqusv958glmv1k&quot;); //     int i, outcnt;</span>
+<span class="nc" id="L2291">UNSUPPORTED(&quot;823iiqtx9pt0gijqrohrd3zx7&quot;); //     P = ccwrotatepf(p, 90 * GD_rankdir(agraphof(n)));</span>
+<span class="nc" id="L2292">UNSUPPORTED(&quot;9nc5qvx5xechvyre5wvhjqpjk&quot;); //     /* Quick test if port rectangle is target */</span>
+<span class="nc" id="L2293">UNSUPPORTED(&quot;8ix20ei8mhm5e1r57koylhxmw&quot;); //     if (bp) {</span>
+<span class="nc" id="L2294">UNSUPPORTED(&quot;48wucupbjgeu51wy1djengl4f&quot;); // 	boxf bbox = *bp;</span>
+<span class="nc" id="L2295">UNSUPPORTED(&quot;b87pzpk1bdd2rzscbmza3pxyu&quot;); // 	return INSIDE(P, bbox);</span>
+<span class="nc" id="L2296">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
+<span class="nc" id="L2297">UNSUPPORTED(&quot;8rl2cn4oxr94675yld5eohkie&quot;); //     if (n != lastn) {</span>
+<span class="nc" id="L2298">UNSUPPORTED(&quot;a7zf42vgzubszo05gyqjhr4bb&quot;); // 	poly = (polygon_t *) ND_shape_info(n);</span>
+<span class="nc" id="L2299">UNSUPPORTED(&quot;2y1ov1roe3ma4wlkdj2w8r3sg&quot;); // 	vertex = poly-&gt;vertices;</span>
+<span class="nc" id="L2300">UNSUPPORTED(&quot;98ormfm5j66dmbja3sdsx38az&quot;); // 	sides = poly-&gt;sides;</span>
+<span class="nc" id="L2301">UNSUPPORTED(&quot;d41xba93s17axh19qsbhg0x8a&quot;); // 	/* index to outer-periphery */</span>
+<span class="nc" id="L2302">UNSUPPORTED(&quot;bmmroksk9aecg8ik0z1sxpzie&quot;); // 	outp = (poly-&gt;peripheries - 1) * sides;</span>
+<span class="nc" id="L2303">UNSUPPORTED(&quot;47l17pa0edzmfnlr8ysqs0qh4&quot;); // 	if (outp &lt; 0)</span>
+<span class="nc" id="L2304">UNSUPPORTED(&quot;jyf75douzxhfzxfyrq3kes6e&quot;); // 	    outp = 0;</span>
+<span class="nc" id="L2305">UNSUPPORTED(&quot;dz5401vppes7iz7b0c6pzkge6&quot;); // 	lastn = n;</span>
+<span class="nc" id="L2306">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
+<span class="nc" id="L2307">UNSUPPORTED(&quot;4zcxdh0y0cit31t1myzksbyc&quot;); //     outcnt = 0;</span>
+<span class="nc" id="L2308">UNSUPPORTED(&quot;bs8ipj0v83bijiw6u6kpz14s1&quot;); //     for (i = 0; i &lt; sides; i += 2) {</span>
+<span class="nc" id="L2309">UNSUPPORTED(&quot;cmwbnui44mpmy3kjz18pxp1cd&quot;); // 	Q = vertex[i + outp];</span>
+<span class="nc" id="L2310">UNSUPPORTED(&quot;4oudcajkxkcstsh2bvjaheadi&quot;); // 	R = vertex[((i+4) % sides) + outp];</span>
+<span class="nc" id="L2311">UNSUPPORTED(&quot;b4anc6i6r4xczgkhjcjudktb&quot;); // 	if (!(same_side(P, O, Q, R))) {</span>
+<span class="nc" id="L2312">UNSUPPORTED(&quot;b291xvw4hm8vcmlaoxcl8dj94&quot;); // 	    outcnt++;</span>
+<span class="nc" id="L2313">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
+<span class="nc" id="L2314">UNSUPPORTED(&quot;3mpbcjrh8r4u6u2twxvyqx9v9&quot;); // 	if (outcnt == 2) {</span>
+<span class="nc" id="L2315">UNSUPPORTED(&quot;6f1138i13x0xz1bf1thxgjgka&quot;); // 	    return 0;</span>
+<span class="nc" id="L2316">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
+<span class="nc" id="L2317">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
+<span class="nc" id="L2318">UNSUPPORTED(&quot;8fwlqtemsmckleh6946lyd8mw&quot;); //     return NOT(0);</span>
+<span class="nc" id="L2319">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
 
-<span class="nc" id="L2304">throw new UnsupportedOperationException();</span>
+<span class="nc" id="L2321">throw new UnsupportedOperationException();</span>
 }
 
 
 //1 7nso0aprwwsa0je3az7h9nlue
-<span class="fc" id="L2309">static private CString side_port[] = { new CString(&quot;s&quot;), new CString(&quot;e&quot;), new CString(&quot;n&quot;), new CString(&quot;w&quot;) };</span>
+<span class="fc" id="L2326">static private CString side_port[] = { new CString(&quot;s&quot;), new CString(&quot;e&quot;), new CString(&quot;n&quot;), new CString(&quot;w&quot;) };</span>
 
 
 
@@ -2316,30 +2333,30 @@ public static Object star_inside(Object... arg) {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/shapes.c&quot;, name=&quot;cvtPt&quot;, key=&quot;8hx6dn19tost35djnvvnzh92y&quot;, definition=&quot;static point cvtPt(pointf p, int rankdir)&quot;)
 public static ST_point cvtPt(final ST_pointf p, int rankdir) {
-<span class="fc" id="L2319">	return (ST_point) cvtPt_(p.copy(), rankdir).copy();</span>
+<span class="fc" id="L2336">	return (ST_point) cvtPt_(p.copy(), rankdir).copy();</span>
 }
 private static ST_point cvtPt_(final ST_pointf p, int rankdir) {
-<span class="fc" id="L2322">    final ST_pointf q = new ST_pointf(); // { 0, 0 };</span>
-<span class="fc" id="L2323">    final ST_point Q = new ST_point();</span>
-<span class="pc bpc" id="L2324" title="4 of 5 branches missed.">    switch (rankdir) {</span>
+<span class="fc" id="L2339">    final ST_pointf q = new ST_pointf(); // { 0, 0 };</span>
+<span class="fc" id="L2340">    final ST_point Q = new ST_point();</span>
+<span class="pc bpc" id="L2341" title="3 of 5 branches missed.">    switch (rankdir) {</span>
     case 0:
-<span class="fc" id="L2326">	q.___(p);</span>
-<span class="fc" id="L2327">	break;</span>
+<span class="fc" id="L2343">	q.___(p);</span>
+<span class="fc" id="L2344">	break;</span>
     case 2:
-<span class="nc" id="L2329">UNSUPPORTED(&quot;drh1t5heo8w8z199n0vydnon7&quot;); // 	q.x = p.x;</span>
-<span class="nc" id="L2330">UNSUPPORTED(&quot;1sp6xbp6wduyl3r6q3ki03lj&quot;); // 	q.y = -p.y;</span>
-<span class="nc" id="L2331">UNSUPPORTED(&quot;6aw91xzjmqvmtdvt1di23af8y&quot;); // 	break;</span>
+<span class="nc" id="L2346">	q.x = p.x; // 	q.x = p.x;</span>
+<span class="nc" id="L2347">	q.y = -p.y; // 	q.y = -p.y;</span>
+<span class="nc" id="L2348">	break; // 	break;</span>
     case 1:
-<span class="nc" id="L2333">UNSUPPORTED(&quot;aqxuqmimmi2id7ukk2b64x1in&quot;); // 	q.y = p.x;</span>
-<span class="nc" id="L2334">UNSUPPORTED(&quot;djyedvti0u3rb22lyp3mp7i8n&quot;); // 	q.x = -p.y;</span>
-<span class="nc" id="L2335">UNSUPPORTED(&quot;6aw91xzjmqvmtdvt1di23af8y&quot;); // 	break;</span>
+<span class="fc" id="L2350">	q.y = p.x; // 	q.y = p.x;</span>
+<span class="fc" id="L2351">	q.x = -p.y; // 	q.x = -p.y;</span>
+<span class="fc" id="L2352">	break; // 	break;</span>
     case 3:
-<span class="nc" id="L2337">UNSUPPORTED(&quot;aqxuqmimmi2id7ukk2b64x1in&quot;); // 	q.y = p.x;</span>
-<span class="nc" id="L2338">UNSUPPORTED(&quot;7d33c84ojx2qc6awisfs88pf5&quot;); // 	q.x = p.y;</span>
-<span class="nc" id="L2339">UNSUPPORTED(&quot;6aw91xzjmqvmtdvt1di23af8y&quot;); // 	break;</span>
+<span class="nc" id="L2354">	q.y = p.x; // 	q.y = p.x;</span>
+<span class="nc" id="L2355">	q.x = p.y; // 	q.x = p.y;</span>
+	break; // 	break;
     }
-<span class="fc" id="L2341">    PF2P(q, Q);</span>
-<span class="fc" id="L2342">    return Q;</span>
+<span class="fc" id="L2358">    PF2P(q, Q);</span>
+<span class="fc" id="L2359">    return Q;</span>
 }
 
 
@@ -2350,61 +2367,61 @@ private static ST_point cvtPt_(final ST_pointf p, int rankdir) {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/shapes.c&quot;, name=&quot;&quot;, key=&quot;cmt4wr13jgcd9ihg14t972aam&quot;, definition=&quot;static char *closestSide(node_t * n, node_t * other, port * oldport)&quot;)
 public static CString closestSide(ST_Agnode_s n, ST_Agnode_s other, ST_port oldport) {
-<span class="fc" id="L2353">    final ST_boxf b = new ST_boxf();</span>
-<span class="fc" id="L2354">    int rkd = GD_rankdir(agraphof(n).root);</span>
-<span class="fc" id="L2355">    final ST_point p = new ST_point(); // { 0, 0 };</span>
-<span class="fc" id="L2356">    final ST_point pt = cvtPt(ND_coord(n), rkd);</span>
-<span class="fc" id="L2357">    final ST_point opt = cvtPt(ND_coord(other), rkd);</span>
-<span class="fc" id="L2358">    int sides = oldport.side;</span>
-<span class="fc" id="L2359">    CString rv = null;</span>
-<span class="fc" id="L2360">    int i, d, mind = 0;</span>
-<span class="pc bpc" id="L2361" title="2 of 4 branches missed.">    if ((sides == 0) || (sides == (TOP | BOTTOM | LEFT | RIGHT)))</span>
-<span class="nc" id="L2362">	return rv;		/* use center */</span>
-<span class="pc bpc" id="L2363" title="1 of 2 branches missed.">    if (oldport.bp != null) {</span>
-<span class="fc" id="L2364">	b.___(oldport.bp);</span>
+<span class="fc" id="L2370">    final ST_boxf b = new ST_boxf();</span>
+<span class="fc" id="L2371">    int rkd = GD_rankdir(agraphof(n).root);</span>
+<span class="fc" id="L2372">    final ST_point p = new ST_point(); // { 0, 0 };</span>
+<span class="fc" id="L2373">    final ST_point pt = cvtPt(ND_coord(n), rkd);</span>
+<span class="fc" id="L2374">    final ST_point opt = cvtPt(ND_coord(other), rkd);</span>
+<span class="fc" id="L2375">    int sides = oldport.side;</span>
+<span class="fc" id="L2376">    CString rv = null;</span>
+<span class="fc" id="L2377">    int i, d, mind = 0;</span>
+<span class="pc bpc" id="L2378" title="1 of 4 branches missed.">    if ((sides == 0) || (sides == (TOP | BOTTOM | LEFT | RIGHT)))</span>
+<span class="fc" id="L2379">	return rv;		/* use center */</span>
+<span class="pc bpc" id="L2380" title="1 of 2 branches missed.">    if (oldport.bp != null) {</span>
+<span class="fc" id="L2381">	b.___(oldport.bp);</span>
     } else {
-<span class="nc" id="L2366">UNSUPPORTED(&quot;ek9a7u2yx8w4r9x5k7somxuup&quot;); // 	if (GD_flip(agraphof(n))) {</span>
-<span class="nc" id="L2367">UNSUPPORTED(&quot;5m0qxjiybs5ei0xyt8rztghk5&quot;); // 	    b.UR.x = ND_ht(n) / 2;</span>
-<span class="nc" id="L2368">UNSUPPORTED(&quot;1i4y4dgrig36gh0dq2jn8kde&quot;); // 	    b.LL.x = -b.UR.x;</span>
-<span class="nc" id="L2369">UNSUPPORTED(&quot;7luuqd8n7bpffoa8v27jp7tn3&quot;); // 	    b.UR.y = ND_lw(n);</span>
-<span class="nc" id="L2370">UNSUPPORTED(&quot;922vazdrkwhoxxy4yw5axu6i7&quot;); // 	    b.LL.y = -b.UR.y;</span>
-<span class="nc" id="L2371">UNSUPPORTED(&quot;7yhr8hn3r6wohafwxrt85b2j2&quot;); // 	} else {</span>
-<span class="nc" id="L2372">UNSUPPORTED(&quot;2kqd0a7y22hequs0ypjfw2ltw&quot;); // 	    b.UR.y = ND_ht(n) / 2;</span>
-<span class="nc" id="L2373">UNSUPPORTED(&quot;922vazdrkwhoxxy4yw5axu6i7&quot;); // 	    b.LL.y = -b.UR.y;</span>
-<span class="nc" id="L2374">UNSUPPORTED(&quot;59beisnsabbp6eavnuxrqch2d&quot;); // 	    b.UR.x = ND_lw(n);</span>
-<span class="nc" id="L2375">UNSUPPORTED(&quot;1i4y4dgrig36gh0dq2jn8kde&quot;); // 	    b.LL.x = -b.UR.x;</span>
-<span class="nc" id="L2376">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
+<span class="nc" id="L2383">UNSUPPORTED(&quot;ek9a7u2yx8w4r9x5k7somxuup&quot;); // 	if (GD_flip(agraphof(n))) {</span>
+<span class="nc" id="L2384">UNSUPPORTED(&quot;5m0qxjiybs5ei0xyt8rztghk5&quot;); // 	    b.UR.x = ND_ht(n) / 2;</span>
+<span class="nc" id="L2385">UNSUPPORTED(&quot;1i4y4dgrig36gh0dq2jn8kde&quot;); // 	    b.LL.x = -b.UR.x;</span>
+<span class="nc" id="L2386">UNSUPPORTED(&quot;7luuqd8n7bpffoa8v27jp7tn3&quot;); // 	    b.UR.y = ND_lw(n);</span>
+<span class="nc" id="L2387">UNSUPPORTED(&quot;922vazdrkwhoxxy4yw5axu6i7&quot;); // 	    b.LL.y = -b.UR.y;</span>
+<span class="nc" id="L2388">UNSUPPORTED(&quot;7yhr8hn3r6wohafwxrt85b2j2&quot;); // 	} else {</span>
+<span class="nc" id="L2389">UNSUPPORTED(&quot;2kqd0a7y22hequs0ypjfw2ltw&quot;); // 	    b.UR.y = ND_ht(n) / 2;</span>
+<span class="nc" id="L2390">UNSUPPORTED(&quot;922vazdrkwhoxxy4yw5axu6i7&quot;); // 	    b.LL.y = -b.UR.y;</span>
+<span class="nc" id="L2391">UNSUPPORTED(&quot;59beisnsabbp6eavnuxrqch2d&quot;); // 	    b.UR.x = ND_lw(n);</span>
+<span class="nc" id="L2392">UNSUPPORTED(&quot;1i4y4dgrig36gh0dq2jn8kde&quot;); // 	    b.LL.x = -b.UR.x;</span>
+<span class="nc" id="L2393">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
     }
-<span class="fc bfc" id="L2378" title="All 2 branches covered.">    for (i = 0; i &lt; 4; i++) {</span>
-<span class="fc bfc" id="L2379" title="All 2 branches covered.">	if ((sides &amp; (1 &lt;&lt; i)) == 0)</span>
-<span class="fc" id="L2380">	    continue;</span>
-<span class="pc bpc" id="L2381" title="1 of 5 branches missed.">	switch (i) {</span>
+<span class="fc bfc" id="L2395" title="All 2 branches covered.">    for (i = 0; i &lt; 4; i++) {</span>
+<span class="fc bfc" id="L2396" title="All 2 branches covered.">	if ((sides &amp; (1 &lt;&lt; i)) == 0)</span>
+<span class="fc" id="L2397">	    continue;</span>
+<span class="pc bpc" id="L2398" title="1 of 5 branches missed.">	switch (i) {</span>
 	case 0:
-<span class="fc" id="L2383">	    p.y = (int) b.LL.y;</span>
-<span class="fc" id="L2384">	    p.x = (int) (b.LL.x + b.UR.x) / 2;</span>
-<span class="fc" id="L2385">	    break;</span>
+<span class="fc" id="L2400">	    p.y = (int) b.LL.y;</span>
+<span class="fc" id="L2401">	    p.x = (int) (b.LL.x + b.UR.x) / 2;</span>
+<span class="fc" id="L2402">	    break;</span>
 	case 1:
-<span class="fc" id="L2387">	    p.x = (int) b.UR.x;</span>
-<span class="fc" id="L2388">	    p.y = (int) (b.LL.y + b.UR.y) / 2;</span>
-<span class="fc" id="L2389">	    break;</span>
+<span class="fc" id="L2404">	    p.x = (int) b.UR.x;</span>
+<span class="fc" id="L2405">	    p.y = (int) (b.LL.y + b.UR.y) / 2;</span>
+<span class="fc" id="L2406">	    break;</span>
 	case 2:
-<span class="fc" id="L2391">	    p.y = (int) b.UR.y;</span>
-<span class="fc" id="L2392">	    p.x = (int) (b.LL.x + b.UR.x) / 2;</span>
-<span class="fc" id="L2393">	    break;</span>
+<span class="fc" id="L2408">	    p.y = (int) b.UR.y;</span>
+<span class="fc" id="L2409">	    p.x = (int) (b.LL.x + b.UR.x) / 2;</span>
+<span class="fc" id="L2410">	    break;</span>
 	case 3:
-<span class="fc" id="L2395">	    p.x = (int) b.LL.x;</span>
-<span class="fc" id="L2396">	    p.y = (int) (b.LL.y + b.UR.y) / 2;</span>
+<span class="fc" id="L2412">	    p.x = (int) b.LL.x;</span>
+<span class="fc" id="L2413">	    p.y = (int) (b.LL.y + b.UR.y) / 2;</span>
 	    break;
 	}
-<span class="fc" id="L2399">	p.x += pt.x;</span>
-<span class="fc" id="L2400">	p.y += pt.y;</span>
-<span class="fc" id="L2401">	d = (int) DIST2(p, opt);</span>
-<span class="pc bpc" id="L2402" title="1 of 4 branches missed.">	if ((rv) == null || (d &lt; mind)) {</span>
-<span class="fc" id="L2403">	    mind = d;</span>
-<span class="fc" id="L2404">	    rv = side_port[i];</span>
+<span class="fc" id="L2416">	p.x += pt.x;</span>
+<span class="fc" id="L2417">	p.y += pt.y;</span>
+<span class="fc" id="L2418">	d = (int) DIST2(p, opt);</span>
+<span class="fc bfc" id="L2419" title="All 4 branches covered.">	if ((rv) == null || (d &lt; mind)) {</span>
+<span class="fc" id="L2420">	    mind = d;</span>
+<span class="fc" id="L2421">	    rv = side_port[i];</span>
 	}
     }
-<span class="fc" id="L2407">    return rv;</span>
+<span class="fc" id="L2424">    return rv;</span>
 }
 
 
@@ -2417,20 +2434,20 @@ public static CString closestSide(ST_Agnode_s n, ST_Agnode_s other, ST_port oldp
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/shapes.c&quot;, name=&quot;resolvePort&quot;, key=&quot;ckbg1dyu9jzx7g0c9dbriez7r&quot;, definition=&quot;port resolvePort(node_t * n, node_t * other, port * oldport)&quot;)
 public static ST_port resolvePort(ST_Agnode_s n, ST_Agnode_s other, ST_port oldport) {
 // WARNING!! STRUCT
-<span class="fc" id="L2420">return resolvePort_w_(n, other, oldport).copy();</span>
+<span class="fc" id="L2437">return resolvePort_w_(n, other, oldport).copy();</span>
 }
 private static ST_port resolvePort_w_(ST_Agnode_s n, ST_Agnode_s other, ST_port oldport) {
-<span class="fc" id="L2423">ENTERING(&quot;ckbg1dyu9jzx7g0c9dbriez7r&quot;,&quot;resolvePort&quot;);</span>
+<span class="fc" id="L2440">ENTERING(&quot;ckbg1dyu9jzx7g0c9dbriez7r&quot;,&quot;resolvePort&quot;);</span>
 try {
-<span class="fc" id="L2425">    final ST_port rv = new ST_port();</span>
-<span class="fc" id="L2426">    CString compass = closestSide(n, other, oldport);</span>
+<span class="fc" id="L2442">    final ST_port rv = new ST_port();</span>
+<span class="fc" id="L2443">    CString compass = closestSide(n, other, oldport);</span>
     /* transfer name pointer; all other necessary fields will be regenerated */
-<span class="fc" id="L2428">    rv.name = oldport.name;</span>
+<span class="fc" id="L2445">    rv.name = oldport.name;</span>
     // No inside context: compassPort does not reach compassPoint, Globals is not needed
-<span class="fc" id="L2430">    compassPort(null, n, oldport.bp, rv, compass, oldport.side, null);</span>
-<span class="fc" id="L2431">    return rv;</span>
+<span class="fc" id="L2447">    compassPort(null, n, oldport.bp, rv, compass, oldport.side, null);</span>
+<span class="fc" id="L2448">    return rv;</span>
 } finally {
-<span class="fc" id="L2433">LEAVING(&quot;ckbg1dyu9jzx7g0c9dbriez7r&quot;,&quot;resolvePort&quot;);</span>
+<span class="fc" id="L2450">LEAVING(&quot;ckbg1dyu9jzx7g0c9dbriez7r&quot;,&quot;resolvePort&quot;);</span>
 }
 }
 
@@ -2442,17 +2459,17 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/shapes.c&quot;, name=&quot;resolvePorts&quot;, key=&quot;9ttd9vkih0mogy1ps3khfjum6&quot;, definition=&quot;void resolvePorts(edge_t * e)&quot;)
 public static Object resolvePorts(Object... arg) {
-<span class="nc" id="L2445">UNSUPPORTED(&quot;ceen1bdr2y10gl9g3stj9dq13&quot;); // void resolvePorts(edge_t * e)</span>
-<span class="nc" id="L2446">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
-<span class="nc" id="L2447">UNSUPPORTED(&quot;1avf6c49h37pc64khn45b3zla&quot;); //     if (ED_tail_port(e).dyna)</span>
-<span class="nc" id="L2448">UNSUPPORTED(&quot;bjgkohc8n22pf9yf5anfmfjdl&quot;); // 	ED_tail_port(e) =</span>
-<span class="nc" id="L2449">UNSUPPORTED(&quot;c5phu7zavynmooq4ykt058d6t&quot;); // 	    resolvePort(agtail(e), aghead(e), &amp;ED_tail_port(e));</span>
-<span class="nc" id="L2450">UNSUPPORTED(&quot;56ff4qr7o1xsl73k68f4kjmd1&quot;); //     if (ED_head_port(e).dyna)</span>
-<span class="nc" id="L2451">UNSUPPORTED(&quot;d4aylrk5xwagx7so633xn35ug&quot;); // 	ED_head_port(e) =</span>
-<span class="nc" id="L2452">UNSUPPORTED(&quot;ctvcevp7oejtitu1hunh3yj02&quot;); // 	    resolvePort(aghead(e), agtail(e), &amp;ED_head_port(e));</span>
-<span class="nc" id="L2453">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
+<span class="nc" id="L2462">UNSUPPORTED(&quot;ceen1bdr2y10gl9g3stj9dq13&quot;); // void resolvePorts(edge_t * e)</span>
+<span class="nc" id="L2463">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
+<span class="nc" id="L2464">UNSUPPORTED(&quot;1avf6c49h37pc64khn45b3zla&quot;); //     if (ED_tail_port(e).dyna)</span>
+<span class="nc" id="L2465">UNSUPPORTED(&quot;bjgkohc8n22pf9yf5anfmfjdl&quot;); // 	ED_tail_port(e) =</span>
+<span class="nc" id="L2466">UNSUPPORTED(&quot;c5phu7zavynmooq4ykt058d6t&quot;); // 	    resolvePort(agtail(e), aghead(e), &amp;ED_tail_port(e));</span>
+<span class="nc" id="L2467">UNSUPPORTED(&quot;56ff4qr7o1xsl73k68f4kjmd1&quot;); //     if (ED_head_port(e).dyna)</span>
+<span class="nc" id="L2468">UNSUPPORTED(&quot;d4aylrk5xwagx7so633xn35ug&quot;); // 	ED_head_port(e) =</span>
+<span class="nc" id="L2469">UNSUPPORTED(&quot;ctvcevp7oejtitu1hunh3yj02&quot;); // 	    resolvePort(aghead(e), agtail(e), &amp;ED_head_port(e));</span>
+<span class="nc" id="L2470">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
 
-<span class="nc" id="L2455">throw new UnsupportedOperationException();</span>
+<span class="nc" id="L2472">throw new UnsupportedOperationException();</span>
 }
 
 
