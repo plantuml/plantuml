@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DOT" height="150px" preserveAspectRatio="none" style="width:254px;height:150px;background:#FFFFFF;" version="1.1" viewBox="0 0 254 150" width="254px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <rect fill="#F1F1F1" height="36" style="stroke:#181818;stroke-width:0.5;" width="225" x="14" y="14"/>
+    <text fill="#000" font-size="14" textLength="208.775" x="22.112" y="35.889">&lt;b&gt;not bold&lt;/b&gt; &lt;color:red&gt;not red</text>
+    <ellipse cx="126.5" cy="117" fill="#F1F1F1" rx="50" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="14" textLength="63.175" x="94.913" y="120.889">x &lt; y &amp;&amp; y &gt; z</text>
+    <path d="M126.5,50.198 C126.5,61.346 126.5,76.108 126.5,88.824" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="123,88.824,126.5,98.824,130,88.824" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <text fill="#000" font-size="13" textLength="68.9" x="126.55" y="78.111">&lt;i&gt;edge&lt;/i&gt;</text>
+  </g>
+</svg>
