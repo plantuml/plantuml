@@ -165,6 +165,19 @@ public class SvekNode implements XNode {
 		SvekUtils.println(sb);
 	}
 
+	// Issue #1068: the label of a port is drawn next to its 12x12 marker. The dot
+	// pipeline reserves room for it with a label table (appendLabelHtmlSpecialForPort),
+	// but Smetana sized the node from the marker alone, so neighbouring ports of one
+	// container were laid out 34px apart while their labels are 53px wide, and the
+	// labels overlapped. This is the width Smetana has to reserve for the node: the
+	// marker, widened to its label for a port.
+	public double getLayoutWidth() {
+		if (image instanceof EntityImagePort)
+			return Math.max(getWidth(), getMaxWidthFromLabelForEntryExit(stringBounder));
+
+		return getWidth();
+	}
+
 	private double getMaxWidthFromLabelForEntryExit(StringBounder stringBounder) {
 		if (image instanceof EntityImagePort) {
 			final EntityImagePort im = (EntityImagePort) image;

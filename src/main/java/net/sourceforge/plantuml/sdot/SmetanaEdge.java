@@ -229,7 +229,25 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 					dotPath.getEndPoint());
 			dotPath.moveEndPoint(force);
 		}
+
+		// A port box can be wider than its marker, to leave room for its label, and
+		// graphviz clips the edge at that box: bring the end back onto the marker.
+		dotPath.moveStartPoint(towardPortMarker(link.getEntity1(), dotPath.getStartPoint()));
+		dotPath.moveEndPoint(towardPortMarker(link.getEntity2(), dotPath.getEndPoint()));
 		return dotPath;
+	}
+
+	private UTranslate towardPortMarker(Entity entity, XPoint2D point) {
+		if (entity.isGroup())
+			return UTranslate.none();
+
+		final SvekNode node = bibliotekon.getNode(entity);
+		if (node == null || node.getLayoutWidth() <= node.getWidth())
+			return UTranslate.none();
+
+		final RectangleArea marker = node.getRectangleArea();
+		final double x = Math.max(marker.getMinX(), Math.min(marker.getMaxX(), point.getX()));
+		return UTranslate.dx(x - point.getX());
 	}
 
 	/**

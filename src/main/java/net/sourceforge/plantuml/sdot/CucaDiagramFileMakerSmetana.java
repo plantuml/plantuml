@@ -310,8 +310,11 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 		}
 
 		private XPoint2D moveToLayoutPosition(Entity leaf, ST_Agnode_s agnode) {
-			final XPoint2D corner = getCorner(agnode);
 			final SvekNode node = getBibliotekon().getNode(leaf);
+			// A port box may be wider than its marker (see getDim): keep the marker
+			// centred in it, where the edges attach, instead of at its left side.
+			final double padding = (node.getLayoutWidth() - node.getWidth()) / 2;
+			final XPoint2D corner = getCorner(agnode).move(padding, 0);
 			node.resetMove();
 			node.moveDelta(corner.getX(), corner.getY());
 			return corner;
@@ -543,7 +546,7 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 	}
 
 	private XDimension2D getDim(SvekNode node) {
-		final double width = node.getWidth() / 72;
+		final double width = node.getLayoutWidth() / 72;
 		final double height = node.getHeight() / 72;
 		return new XDimension2D(width, height);
 	}
