@@ -65,393 +65,395 @@ import net.sourceforge.plantuml.url.Url;
 
 public class ActivityDiagram3 extends TitledDiagram {
 
-<span class="fc" id="L68">	enum SwimlaneStrategy {</span>
-<span class="fc" id="L69">		SWIMLANE_FORBIDDEN, SWIMLANE_ALLOWED;</span>
+	private static final String ERROR_CANNOT_FIND_IF = &quot;Cannot find if&quot;;
+
+<span class="fc" id="L70">	enum SwimlaneStrategy {</span>
+<span class="fc" id="L71">		SWIMLANE_FORBIDDEN, SWIMLANE_ALLOWED;</span>
 	}
 
 	private SwimlaneStrategy swimlaneStrategy;
 
-<span class="fc" id="L74">	private final Swimlanes swimlanes = new Swimlanes(getSkinParam(), getPragma());</span>
+<span class="fc" id="L76">	private final Swimlanes swimlanes = new Swimlanes(getSkinParam(), getPragma());</span>
 
 	public ActivityDiagram3(UmlSource source, Previous previous, PreprocessingArtifact preprocessing) {
-<span class="fc" id="L77">		super(source, DiagramType.ACTIVITY, previous, preprocessing);</span>
-<span class="fc" id="L78">	}</span>
+<span class="fc" id="L79">		super(source, DiagramType.ACTIVITY, previous, preprocessing);</span>
+<span class="fc" id="L80">	}</span>
 
 	private void manageSwimlaneStrategy() {
-<span class="fc bfc" id="L81" title="All 2 branches covered.">		if (swimlaneStrategy == null)</span>
-<span class="fc" id="L82">			swimlaneStrategy = SwimlaneStrategy.SWIMLANE_FORBIDDEN;</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">		if (swimlaneStrategy == null)</span>
+<span class="fc" id="L84">			swimlaneStrategy = SwimlaneStrategy.SWIMLANE_FORBIDDEN;</span>
 
-<span class="fc" id="L84">	}</span>
+<span class="fc" id="L86">	}</span>
 
 	public CommandExecutionResult swimlane(String name, HColor color, Display label) {
-<span class="fc bfc" id="L87" title="All 2 branches covered.">		if (swimlaneStrategy == null)</span>
-<span class="fc" id="L88">			swimlaneStrategy = SwimlaneStrategy.SWIMLANE_ALLOWED;</span>
+<span class="fc bfc" id="L89" title="All 2 branches covered.">		if (swimlaneStrategy == null)</span>
+<span class="fc" id="L90">			swimlaneStrategy = SwimlaneStrategy.SWIMLANE_ALLOWED;</span>
 
-<span class="pc bpc" id="L90" title="1 of 2 branches missed.">		if (swimlaneStrategy == SwimlaneStrategy.SWIMLANE_FORBIDDEN)</span>
-<span class="nc" id="L91">			return CommandExecutionResult.error(&quot;This swimlane must be defined at the start of the diagram.&quot;);</span>
+<span class="pc bpc" id="L92" title="1 of 2 branches missed.">		if (swimlaneStrategy == SwimlaneStrategy.SWIMLANE_FORBIDDEN)</span>
+<span class="nc" id="L93">			return CommandExecutionResult.error(&quot;This swimlane must be defined at the start of the diagram.&quot;);</span>
 
-<span class="fc" id="L93">		swimlanes.swimlane(name, color, label);</span>
-<span class="fc" id="L94">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L95">		swimlanes.swimlane(name, color, label);</span>
+<span class="fc" id="L96">		return CommandExecutionResult.ok();</span>
 	}
 
 	private void setCurrent(Instruction ins) {
-<span class="fc" id="L98">		swimlanes.setCurrent(ins);</span>
-<span class="fc" id="L99">	}</span>
+<span class="fc" id="L100">		swimlanes.setCurrent(ins);</span>
+<span class="fc" id="L101">	}</span>
 
 	private Instruction current() {
-<span class="fc" id="L102">		return swimlanes.getCurrent();</span>
+<span class="fc" id="L104">		return swimlanes.getCurrent();</span>
 	}
 
 	private LinkRendering nextLinkRenderer() {
-<span class="fc" id="L106">		return swimlanes.nextLinkRenderer();</span>
+<span class="fc" id="L108">		return swimlanes.nextLinkRenderer();</span>
 	}
 
 	public CommandExecutionResult addActivity(Display activity, BoxStyle boxStyle, Url url, Stereogroup stereogroup)
 			throws NoSuchColorException {
 
-<span class="fc" id="L112">		final Colors colors = stereogroup.getInnerColors(getSkinParam().getIHtmlColorSet());</span>
+<span class="fc" id="L114">		final Colors colors = stereogroup.getInnerColors(getSkinParam().getIHtmlColorSet());</span>
 
-<span class="fc" id="L114">		manageSwimlaneStrategy();</span>
-<span class="fc" id="L115">		final InstructionSimple ins = new InstructionSimple(activity, nextLinkRenderer(),</span>
-<span class="fc" id="L116">				swimlanes.getCurrentSwimlane(), boxStyle, url, colors, stereogroup.buildStereotype(),</span>
-<span class="fc" id="L117">				getCurrentStyleBuilder());</span>
-<span class="fc" id="L118">		final CommandExecutionResult added = current().add(ins);</span>
-<span class="pc bpc" id="L119" title="1 of 2 branches missed.">		if (added.isOk() == false)</span>
-<span class="nc" id="L120">			return added;</span>
+<span class="fc" id="L116">		manageSwimlaneStrategy();</span>
+<span class="fc" id="L117">		final InstructionSimple ins = new InstructionSimple(activity, nextLinkRenderer(),</span>
+<span class="fc" id="L118">				swimlanes.getCurrentSwimlane(), boxStyle, url, colors, stereogroup.buildStereotype(),</span>
+<span class="fc" id="L119">				getCurrentStyleBuilder());</span>
+<span class="fc" id="L120">		final CommandExecutionResult added = current().add(ins);</span>
+<span class="pc bpc" id="L121" title="1 of 2 branches missed.">		if (added.isOk() == false)</span>
+<span class="nc" id="L122">			return added;</span>
 
-<span class="fc" id="L122">		setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="fc" id="L123">		manageHasUrl(activity);</span>
-<span class="pc bpc" id="L124" title="1 of 2 branches missed.">		if (url != null)</span>
-<span class="nc" id="L125">			hasUrl = true;</span>
+<span class="fc" id="L124">		setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="fc" id="L125">		manageHasUrl(activity);</span>
+<span class="pc bpc" id="L126" title="1 of 2 branches missed.">		if (url != null)</span>
+<span class="nc" id="L127">			hasUrl = true;</span>
 
-<span class="fc" id="L127">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L129">		return CommandExecutionResult.ok();</span>
 
 	}
 
 	public void addSpot(String spot, HColor color) {
-<span class="nc" id="L132">		final InstructionSpot ins = new InstructionSpot(spot, color, nextLinkRenderer(),</span>
-<span class="nc" id="L133">				swimlanes.getCurrentSwimlane());</span>
-<span class="nc" id="L134">		current().add(ins);</span>
-<span class="nc" id="L135">		setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="nc" id="L136">		manageSwimlaneStrategy();</span>
-<span class="nc" id="L137">	}</span>
+<span class="nc" id="L134">		final InstructionSpot ins = new InstructionSpot(spot, color, nextLinkRenderer(),</span>
+<span class="nc" id="L135">				swimlanes.getCurrentSwimlane());</span>
+<span class="nc" id="L136">		current().add(ins);</span>
+<span class="nc" id="L137">		setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="nc" id="L138">		manageSwimlaneStrategy();</span>
+<span class="nc" id="L139">	}</span>
 
 	public CommandExecutionResult addGoto(String name) {
-<span class="nc" id="L140">		final InstructionGoto ins = new InstructionGoto(swimlanes.getCurrentSwimlane(), name);</span>
-<span class="nc" id="L141">		current().add(ins);</span>
-<span class="nc" id="L142">		setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="nc" id="L143">		return CommandExecutionResult.ok();</span>
+<span class="nc" id="L142">		final InstructionGoto ins = new InstructionGoto(swimlanes.getCurrentSwimlane(), name);</span>
+<span class="nc" id="L143">		current().add(ins);</span>
+<span class="nc" id="L144">		setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="nc" id="L145">		return CommandExecutionResult.ok();</span>
 	}
 
 	public CommandExecutionResult addLabel(String name) {
-<span class="nc" id="L147">		final InstructionLabel ins = new InstructionLabel(swimlanes.getCurrentSwimlane(), name);</span>
-<span class="nc" id="L148">		current().add(ins);</span>
-<span class="nc" id="L149">		setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="nc" id="L150">		return CommandExecutionResult.ok();</span>
+<span class="nc" id="L149">		final InstructionLabel ins = new InstructionLabel(swimlanes.getCurrentSwimlane(), name);</span>
+<span class="nc" id="L150">		current().add(ins);</span>
+<span class="nc" id="L151">		setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="nc" id="L152">		return CommandExecutionResult.ok();</span>
 	}
 
 	public void start(Colors colors) {
-<span class="fc" id="L154">		manageSwimlaneStrategy();</span>
-<span class="fc" id="L155">		current().add(new InstructionStart(colors, swimlanes.getCurrentSwimlane(), nextLinkRenderer()));</span>
-<span class="fc" id="L156">		setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="fc" id="L157">	}</span>
+<span class="fc" id="L156">		manageSwimlaneStrategy();</span>
+<span class="fc" id="L157">		current().add(new InstructionStart(colors, swimlanes.getCurrentSwimlane(), nextLinkRenderer()));</span>
+<span class="fc" id="L158">		setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="fc" id="L159">	}</span>
 
 	public void stop(Colors colors) {
-<span class="fc" id="L160">		manageSwimlaneStrategy();</span>
-<span class="fc" id="L161">		final InstructionStop ins = new InstructionStop(colors, swimlanes.getCurrentSwimlane(), nextLinkRenderer());</span>
-<span class="pc bpc" id="L162" title="1 of 2 branches missed.">		if (manageSpecialStopEndAfterEndWhile(ins))</span>
-<span class="nc" id="L163">			return;</span>
+<span class="fc" id="L162">		manageSwimlaneStrategy();</span>
+<span class="fc" id="L163">		final InstructionStop ins = new InstructionStop(colors, swimlanes.getCurrentSwimlane(), nextLinkRenderer());</span>
+<span class="pc bpc" id="L164" title="1 of 2 branches missed.">		if (manageSpecialStopEndAfterEndWhile(ins))</span>
+<span class="nc" id="L165">			return;</span>
 
-<span class="fc" id="L165">		current().add(ins);</span>
-<span class="fc" id="L166">	}</span>
+<span class="fc" id="L167">		current().add(ins);</span>
+<span class="fc" id="L168">	}</span>
 
 	public void end(Colors colors) {
-<span class="nc" id="L169">		manageSwimlaneStrategy();</span>
-<span class="nc" id="L170">		final InstructionEnd ins = new InstructionEnd(colors, swimlanes.getCurrentSwimlane(), nextLinkRenderer());</span>
-<span class="nc bnc" id="L171" title="All 2 branches missed.">		if (manageSpecialStopEndAfterEndWhile(ins))</span>
-<span class="nc" id="L172">			return;</span>
+<span class="nc" id="L171">		manageSwimlaneStrategy();</span>
+<span class="nc" id="L172">		final InstructionEnd ins = new InstructionEnd(colors, swimlanes.getCurrentSwimlane(), nextLinkRenderer());</span>
+<span class="nc bnc" id="L173" title="All 2 branches missed.">		if (manageSpecialStopEndAfterEndWhile(ins))</span>
+<span class="nc" id="L174">			return;</span>
 
-<span class="nc" id="L174">		current().add(ins);</span>
-<span class="nc" id="L175">	}</span>
+<span class="nc" id="L176">		current().add(ins);</span>
+<span class="nc" id="L177">	}</span>
 
 	private boolean manageSpecialStopEndAfterEndWhile(Instruction special) {
-<span class="pc bpc" id="L178" title="1 of 2 branches missed.">		if (current() instanceof InstructionList == false)</span>
-<span class="nc" id="L179">			return false;</span>
+<span class="pc bpc" id="L180" title="1 of 2 branches missed.">		if (current() instanceof InstructionList == false)</span>
+<span class="nc" id="L181">			return false;</span>
 
-<span class="fc" id="L181">		final InstructionList current = (InstructionList) current();</span>
-<span class="fc" id="L182">		final Instruction last = current.getLast();</span>
-<span class="pc bpc" id="L183" title="1 of 2 branches missed.">		if (last instanceof InstructionWhile == false)</span>
-<span class="fc" id="L184">			return false;</span>
+<span class="fc" id="L183">		final InstructionList current = (InstructionList) current();</span>
+<span class="fc" id="L184">		final Instruction last = current.getLast();</span>
+<span class="pc bpc" id="L185" title="1 of 2 branches missed.">		if (last instanceof InstructionWhile == false)</span>
+<span class="fc" id="L186">			return false;</span>
 
-<span class="nc" id="L186">		final InstructionWhile instructionWhile = (InstructionWhile) last;</span>
-<span class="nc bnc" id="L187" title="All 2 branches missed.">		if (instructionWhile.containsBreak())</span>
-<span class="nc" id="L188">			return false;</span>
+<span class="nc" id="L188">		final InstructionWhile instructionWhile = (InstructionWhile) last;</span>
+<span class="nc bnc" id="L189" title="All 2 branches missed.">		if (instructionWhile.containsBreak())</span>
+<span class="nc" id="L190">			return false;</span>
 
-<span class="nc" id="L190">		instructionWhile.setSpecial(special);</span>
-<span class="nc" id="L191">		return true;</span>
+<span class="nc" id="L192">		instructionWhile.setSpecial(special);</span>
+<span class="nc" id="L193">		return true;</span>
 	}
 
 	public void breakInstruction() {
-<span class="nc" id="L195">		manageSwimlaneStrategy();</span>
-<span class="nc" id="L196">		current().add(new InstructionBreak(swimlanes.getCurrentSwimlane(), nextLinkRenderer()));</span>
-<span class="nc" id="L197">	}</span>
+<span class="nc" id="L197">		manageSwimlaneStrategy();</span>
+<span class="nc" id="L198">		current().add(new InstructionBreak(swimlanes.getCurrentSwimlane(), nextLinkRenderer()));</span>
+<span class="nc" id="L199">	}</span>
 
 	public DiagramDescription getDescription() {
-<span class="fc" id="L200">		return new DiagramDescription(&quot;activity3&quot;);</span>
+<span class="fc" id="L202">		return new DiagramDescription(&quot;activity3&quot;);</span>
 	}
 
 	@Override
 	public TextBlock getTextBlock(int num, FileFormatOption fileFormatOption) {
-<span class="fc" id="L205">		TextBlock result = swimlanes;</span>
+<span class="fc" id="L207">		TextBlock result = swimlanes;</span>
 
 		// BUG42
 		// COMMENT TO DISABLE COMPRESS
-<span class="fc" id="L209">		result = CompressionXorYBuilder.build(CompressionMode.ON_X, result);</span>
-<span class="fc" id="L210">		result = CompressionXorYBuilder.build(CompressionMode.ON_Y, result);</span>
+<span class="fc" id="L211">		result = CompressionXorYBuilder.build(CompressionMode.ON_X, result);</span>
+<span class="fc" id="L212">		result = CompressionXorYBuilder.build(CompressionMode.ON_Y, result);</span>
 
-<span class="fc" id="L212">		result = new Recentred(result);</span>
-<span class="fc" id="L213">		return result;</span>
+<span class="fc" id="L214">		result = new Recentred(result);</span>
+<span class="fc" id="L215">		return result;</span>
 	}
 
 	public void fork(Colors colors) {
-<span class="fc" id="L217">		manageSwimlaneStrategy();</span>
-<span class="fc" id="L218">		final InstructionFork instructionFork = new InstructionFork(current(), nextLinkRenderer(),</span>
-<span class="fc" id="L219">				swimlanes.getCurrentSwimlane(), colors);</span>
-<span class="fc" id="L220">		current().add(instructionFork);</span>
-<span class="fc" id="L221">		setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="fc" id="L222">		setCurrent(instructionFork);</span>
-<span class="fc" id="L223">	}</span>
+<span class="fc" id="L219">		manageSwimlaneStrategy();</span>
+<span class="fc" id="L220">		final InstructionFork instructionFork = new InstructionFork(current(), nextLinkRenderer(),</span>
+<span class="fc" id="L221">				swimlanes.getCurrentSwimlane(), colors);</span>
+<span class="fc" id="L222">		current().add(instructionFork);</span>
+<span class="fc" id="L223">		setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="fc" id="L224">		setCurrent(instructionFork);</span>
+<span class="fc" id="L225">	}</span>
 
 	public CommandExecutionResult forkAgain() {
-<span class="pc bpc" id="L226" title="1 of 2 branches missed.">		if (current() instanceof InstructionFork) {</span>
-<span class="fc" id="L227">			final InstructionFork currentFork = (InstructionFork) current();</span>
-<span class="fc" id="L228">			currentFork.manageOutRendering(nextLinkRenderer(), false);</span>
-<span class="fc" id="L229">			setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="fc" id="L230">			currentFork.forkAgain(swimlanes.getCurrentSwimlane());</span>
-<span class="fc" id="L231">			return CommandExecutionResult.ok();</span>
+<span class="pc bpc" id="L228" title="1 of 2 branches missed.">		if (current() instanceof InstructionFork) {</span>
+<span class="fc" id="L229">			final InstructionFork currentFork = (InstructionFork) current();</span>
+<span class="fc" id="L230">			currentFork.manageOutRendering(nextLinkRenderer(), false);</span>
+<span class="fc" id="L231">			setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="fc" id="L232">			currentFork.forkAgain(swimlanes.getCurrentSwimlane());</span>
+<span class="fc" id="L233">			return CommandExecutionResult.ok();</span>
 		}
-<span class="nc" id="L233">		return CommandExecutionResult.error(&quot;Cannot find fork&quot;);</span>
+<span class="nc" id="L235">		return CommandExecutionResult.error(&quot;Cannot find fork&quot;);</span>
 	}
 
 	public CommandExecutionResult endFork(ForkStyle forkStyle, String label) {
-<span class="pc bpc" id="L237" title="1 of 2 branches missed.">		if (current() instanceof InstructionFork) {</span>
-<span class="fc" id="L238">			final InstructionFork currentFork = (InstructionFork) current();</span>
-<span class="fc" id="L239">			currentFork.setStyle(forkStyle, label, swimlanes.getCurrentSwimlane());</span>
-<span class="fc" id="L240">			currentFork.manageOutRendering(nextLinkRenderer(), true);</span>
-<span class="fc" id="L241">			setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="fc" id="L242">			setCurrent(currentFork.getParent());</span>
-<span class="fc" id="L243">			return CommandExecutionResult.ok();</span>
+<span class="pc bpc" id="L239" title="1 of 2 branches missed.">		if (current() instanceof InstructionFork) {</span>
+<span class="fc" id="L240">			final InstructionFork currentFork = (InstructionFork) current();</span>
+<span class="fc" id="L241">			currentFork.setStyle(forkStyle, label, swimlanes.getCurrentSwimlane());</span>
+<span class="fc" id="L242">			currentFork.manageOutRendering(nextLinkRenderer(), true);</span>
+<span class="fc" id="L243">			setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="fc" id="L244">			setCurrent(currentFork.getParent());</span>
+<span class="fc" id="L245">			return CommandExecutionResult.ok();</span>
 		}
-<span class="nc" id="L245">		return CommandExecutionResult.error(&quot;Cannot find fork&quot;);</span>
+<span class="nc" id="L247">		return CommandExecutionResult.error(&quot;Cannot find fork&quot;);</span>
 	}
 
 	public void split() {
-<span class="nc" id="L249">		final InstructionSplit instructionSplit = new InstructionSplit(current(), nextLinkRenderer(),</span>
-<span class="nc" id="L250">				swimlanes.getCurrentSwimlane(), null);</span>
-<span class="nc" id="L251">		setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="nc" id="L252">		current().add(instructionSplit);</span>
-<span class="nc" id="L253">		setCurrent(instructionSplit);</span>
-<span class="nc" id="L254">	}</span>
+<span class="nc" id="L251">		final InstructionSplit instructionSplit = new InstructionSplit(current(), nextLinkRenderer(),</span>
+<span class="nc" id="L252">				swimlanes.getCurrentSwimlane(), null);</span>
+<span class="nc" id="L253">		setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="nc" id="L254">		current().add(instructionSplit);</span>
+<span class="nc" id="L255">		setCurrent(instructionSplit);</span>
+<span class="nc" id="L256">	}</span>
 
 	public CommandExecutionResult splitAgain() {
-<span class="nc bnc" id="L257" title="All 2 branches missed.">		if (current() instanceof InstructionSplit) {</span>
-<span class="nc" id="L258">			((InstructionSplit) current()).splitAgain(nextLinkRenderer());</span>
-<span class="nc" id="L259">			setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="nc" id="L260">			return CommandExecutionResult.ok();</span>
+<span class="nc bnc" id="L259" title="All 2 branches missed.">		if (current() instanceof InstructionSplit) {</span>
+<span class="nc" id="L260">			((InstructionSplit) current()).splitAgain(nextLinkRenderer());</span>
+<span class="nc" id="L261">			setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="nc" id="L262">			return CommandExecutionResult.ok();</span>
 		}
-<span class="nc" id="L262">		return CommandExecutionResult.error(&quot;Cannot find split&quot;);</span>
+<span class="nc" id="L264">		return CommandExecutionResult.error(&quot;Cannot find split&quot;);</span>
 	}
 
 	public CommandExecutionResult endSplit() {
-<span class="nc bnc" id="L266" title="All 2 branches missed.">		if (current() instanceof InstructionSplit) {</span>
-<span class="nc" id="L267">			((InstructionSplit) current()).endSplit(nextLinkRenderer(), swimlanes.getCurrentSwimlane());</span>
-<span class="nc" id="L268">			setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="nc" id="L269">			setCurrent(((InstructionSplit) current()).getParent());</span>
-<span class="nc" id="L270">			return CommandExecutionResult.ok();</span>
+<span class="nc bnc" id="L268" title="All 2 branches missed.">		if (current() instanceof InstructionSplit) {</span>
+<span class="nc" id="L269">			((InstructionSplit) current()).endSplit(nextLinkRenderer(), swimlanes.getCurrentSwimlane());</span>
+<span class="nc" id="L270">			setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="nc" id="L271">			setCurrent(((InstructionSplit) current()).getParent());</span>
+<span class="nc" id="L272">			return CommandExecutionResult.ok();</span>
 		}
-<span class="nc" id="L272">		return CommandExecutionResult.error(&quot;Cannot find split&quot;);</span>
+<span class="nc" id="L274">		return CommandExecutionResult.error(&quot;Cannot find split&quot;);</span>
 	}
 
 	public void startSwitch(Display test, Colors colors) {
-<span class="fc" id="L276">		manageSwimlaneStrategy();</span>
-<span class="fc" id="L277">		final InstructionSwitch instructionSwitch = new InstructionSwitch(swimlanes.getCurrentSwimlane(), current(),</span>
-<span class="fc" id="L278">				test, nextLinkRenderer(), colors);</span>
-<span class="fc" id="L279">		current().add(instructionSwitch);</span>
-<span class="fc" id="L280">		setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="fc" id="L281">		setCurrent(instructionSwitch);</span>
-<span class="fc" id="L282">	}</span>
+<span class="fc" id="L278">		manageSwimlaneStrategy();</span>
+<span class="fc" id="L279">		final InstructionSwitch instructionSwitch = new InstructionSwitch(swimlanes.getCurrentSwimlane(), current(),</span>
+<span class="fc" id="L280">				test, nextLinkRenderer(), colors);</span>
+<span class="fc" id="L281">		current().add(instructionSwitch);</span>
+<span class="fc" id="L282">		setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="fc" id="L283">		setCurrent(instructionSwitch);</span>
+<span class="fc" id="L284">	}</span>
 
 	public CommandExecutionResult switchCase(Display labelCase) {
-<span class="pc bpc" id="L285" title="1 of 2 branches missed.">		if (current() instanceof InstructionSwitch) {</span>
-<span class="fc" id="L286">			final boolean ok = ((InstructionSwitch) current()).switchCase(labelCase, nextLinkRenderer());</span>
-<span class="pc bpc" id="L287" title="1 of 2 branches missed.">			if (ok == false)</span>
-<span class="nc" id="L288">				return CommandExecutionResult.error(&quot;You cannot put an elseIf here&quot;);</span>
+<span class="pc bpc" id="L287" title="1 of 2 branches missed.">		if (current() instanceof InstructionSwitch) {</span>
+<span class="fc" id="L288">			final boolean ok = ((InstructionSwitch) current()).switchCase(labelCase, nextLinkRenderer());</span>
+<span class="pc bpc" id="L289" title="1 of 2 branches missed.">			if (ok == false)</span>
+<span class="nc" id="L290">				return CommandExecutionResult.error(&quot;You cannot put an elseIf here&quot;);</span>
 
-<span class="fc" id="L290">			setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="fc" id="L291">			return CommandExecutionResult.ok();</span>
+<span class="fc" id="L292">			setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="fc" id="L293">			return CommandExecutionResult.ok();</span>
 
 		}
-<span class="nc" id="L294">		return CommandExecutionResult.error(&quot;Cannot find switch&quot;);</span>
+<span class="nc" id="L296">		return CommandExecutionResult.error(&quot;Cannot find switch&quot;);</span>
 	}
 
 	public CommandExecutionResult endSwitch(Colors colors) {
-<span class="pc bpc" id="L298" title="1 of 2 branches missed.">		if (current() instanceof InstructionSwitch) {</span>
-<span class="fc" id="L299">			((InstructionSwitch) current()).endSwitch(nextLinkRenderer(), colors);</span>
-<span class="fc" id="L300">			setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="fc" id="L301">			setCurrent(((InstructionSwitch) current()).getParent());</span>
-<span class="fc" id="L302">			return CommandExecutionResult.ok();</span>
+<span class="pc bpc" id="L300" title="1 of 2 branches missed.">		if (current() instanceof InstructionSwitch) {</span>
+<span class="fc" id="L301">			((InstructionSwitch) current()).endSwitch(nextLinkRenderer(), colors);</span>
+<span class="fc" id="L302">			setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="fc" id="L303">			setCurrent(((InstructionSwitch) current()).getParent());</span>
+<span class="fc" id="L304">			return CommandExecutionResult.ok();</span>
 		}
-<span class="nc" id="L304">		return CommandExecutionResult.error(&quot;Cannot find switch&quot;);</span>
+<span class="nc" id="L306">		return CommandExecutionResult.error(&quot;Cannot find switch&quot;);</span>
 	}
 
 	public void startIf(Display test, Display whenThen, HColor color, Url url, Stereotype stereotype) {
-<span class="fc" id="L308">		manageSwimlaneStrategy();</span>
-<span class="fc" id="L309">		final InstructionIf instructionIf = new InstructionIf(swimlanes.getCurrentSwimlane(), current(), test,</span>
-<span class="fc" id="L310">				LinkRendering.none().withDisplay(whenThen), nextLinkRenderer(), color, getSkinParam(), url, stereotype);</span>
-<span class="fc" id="L311">		current().add(instructionIf);</span>
-<span class="fc" id="L312">		setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="fc" id="L313">		setCurrent(instructionIf);</span>
-<span class="fc" id="L314">	}</span>
+<span class="fc" id="L310">		manageSwimlaneStrategy();</span>
+<span class="fc" id="L311">		final InstructionIf instructionIf = new InstructionIf(swimlanes.getCurrentSwimlane(), current(), test,</span>
+<span class="fc" id="L312">				LinkRendering.none().withDisplay(whenThen), nextLinkRenderer(), color, getSkinParam(), url, stereotype);</span>
+<span class="fc" id="L313">		current().add(instructionIf);</span>
+<span class="fc" id="L314">		setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="fc" id="L315">		setCurrent(instructionIf);</span>
+<span class="fc" id="L316">	}</span>
 
 	public CommandExecutionResult elseIf(LinkRendering inlabel, Display test, LinkRendering whenThen, HColor color) {
-<span class="pc bpc" id="L317" title="1 of 2 branches missed.">		if (current() instanceof InstructionIf) {</span>
-<span class="fc" id="L318">			final boolean ok = ((InstructionIf) current()).elseIf(inlabel, test, whenThen, nextLinkRenderer(), color);</span>
-<span class="pc bpc" id="L319" title="1 of 2 branches missed.">			if (ok == false)</span>
-<span class="nc" id="L320">				return CommandExecutionResult.error(&quot;You cannot put an elseIf here&quot;);</span>
+<span class="pc bpc" id="L319" title="1 of 2 branches missed.">		if (current() instanceof InstructionIf) {</span>
+<span class="fc" id="L320">			final boolean ok = ((InstructionIf) current()).elseIf(inlabel, test, whenThen, nextLinkRenderer(), color);</span>
+<span class="pc bpc" id="L321" title="1 of 2 branches missed.">			if (ok == false)</span>
+<span class="nc" id="L322">				return CommandExecutionResult.error(&quot;You cannot put an elseIf here&quot;);</span>
 
-<span class="fc" id="L322">			setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="fc" id="L323">			return CommandExecutionResult.ok();</span>
+<span class="fc" id="L324">			setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="fc" id="L325">			return CommandExecutionResult.ok();</span>
 		}
-<span class="nc" id="L325">		return CommandExecutionResult.error(&quot;Cannot find if&quot;);</span>
+<span class="nc" id="L327">		return CommandExecutionResult.error(ERROR_CANNOT_FIND_IF);</span>
 	}
 
 	public CommandExecutionResult else2(LinkRendering whenElse) {
-<span class="pc bpc" id="L329" title="1 of 2 branches missed.">		if (current() instanceof InstructionIf) {</span>
-<span class="fc" id="L330">			final boolean result = ((InstructionIf) current()).switchToElse2(whenElse, nextLinkRenderer());</span>
-<span class="pc bpc" id="L331" title="1 of 2 branches missed.">			if (result == false)</span>
-<span class="nc" id="L332">				return CommandExecutionResult.error(&quot;Cannot find if&quot;);</span>
+<span class="pc bpc" id="L331" title="1 of 2 branches missed.">		if (current() instanceof InstructionIf) {</span>
+<span class="fc" id="L332">			final boolean result = ((InstructionIf) current()).switchToElse2(whenElse, nextLinkRenderer());</span>
+<span class="pc bpc" id="L333" title="1 of 2 branches missed.">			if (result == false)</span>
+<span class="nc" id="L334">				return CommandExecutionResult.error(ERROR_CANNOT_FIND_IF);</span>
 
-<span class="fc" id="L334">			setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="fc" id="L335">			return CommandExecutionResult.ok();</span>
+<span class="fc" id="L336">			setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="fc" id="L337">			return CommandExecutionResult.ok();</span>
 		}
-<span class="nc" id="L337">		return CommandExecutionResult.error(&quot;Cannot find if&quot;);</span>
+<span class="nc" id="L339">		return CommandExecutionResult.error(ERROR_CANNOT_FIND_IF);</span>
 	}
 
 	public CommandExecutionResult endif(Colors colors) {
 		// System.err.println(&quot;Activity3::endif&quot;);
-<span class="pc bpc" id="L342" title="1 of 2 branches missed.">		if (current() instanceof InstructionIf) {</span>
-<span class="fc" id="L343">			((InstructionIf) current()).endif(nextLinkRenderer(), colors);</span>
-<span class="fc" id="L344">			setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="fc" id="L345">			setCurrent(((InstructionIf) current()).getParent());</span>
-<span class="fc" id="L346">			return CommandExecutionResult.ok();</span>
+<span class="pc bpc" id="L344" title="1 of 2 branches missed.">		if (current() instanceof InstructionIf) {</span>
+<span class="fc" id="L345">			((InstructionIf) current()).endif(nextLinkRenderer(), colors);</span>
+<span class="fc" id="L346">			setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="fc" id="L347">			setCurrent(((InstructionIf) current()).getParent());</span>
+<span class="fc" id="L348">			return CommandExecutionResult.ok();</span>
 		}
-<span class="nc" id="L348">		return CommandExecutionResult.error(&quot;Cannot find if&quot;);</span>
+<span class="nc" id="L350">		return CommandExecutionResult.error(ERROR_CANNOT_FIND_IF);</span>
 	}
 
 	public void startRepeat(Display label, BoxStyle boxStyleIn, Colors colors, Stereogroup stereogroup) {
-<span class="fc" id="L352">		manageSwimlaneStrategy();</span>
-<span class="fc" id="L353">		final InstructionRepeat instructionRepeat = new InstructionRepeat(swimlanes, current(), nextLinkRenderer(),</span>
+<span class="fc" id="L354">		manageSwimlaneStrategy();</span>
+<span class="fc" id="L355">		final InstructionRepeat instructionRepeat = new InstructionRepeat(swimlanes, current(), nextLinkRenderer(),</span>
 				label, boxStyleIn, colors, stereogroup);
-<span class="fc" id="L355">		current().add(instructionRepeat);</span>
-<span class="fc" id="L356">		setCurrent(instructionRepeat);</span>
-<span class="fc" id="L357">		setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="fc" id="L357">		current().add(instructionRepeat);</span>
+<span class="fc" id="L358">		setCurrent(instructionRepeat);</span>
+<span class="fc" id="L359">		setNextLinkRendererInternal(LinkRendering.none());</span>
 
-<span class="fc" id="L359">	}</span>
+<span class="fc" id="L361">	}</span>
 
 	public CommandExecutionResult repeatWhile(Display label, Display yes, Display out, Display linkLabel,
 			Rainbow linkColor, Stereogroup stereotype) {
-<span class="fc" id="L363">		manageSwimlaneStrategy();</span>
-<span class="pc bpc" id="L364" title="1 of 2 branches missed.">		if (current() instanceof InstructionRepeat) {</span>
-<span class="fc" id="L365">			final InstructionRepeat instructionRepeat = (InstructionRepeat) current();</span>
-<span class="fc" id="L366">			final LinkRendering back = LinkRendering.create(linkColor).withDisplay(linkLabel);</span>
-<span class="fc" id="L367">			instructionRepeat.setTest(label, yes, out, nextLinkRenderer(), back, swimlanes.getCurrentSwimlane(),</span>
+<span class="fc" id="L365">		manageSwimlaneStrategy();</span>
+<span class="pc bpc" id="L366" title="1 of 2 branches missed.">		if (current() instanceof InstructionRepeat) {</span>
+<span class="fc" id="L367">			final InstructionRepeat instructionRepeat = (InstructionRepeat) current();</span>
+<span class="fc" id="L368">			final LinkRendering back = LinkRendering.create(linkColor).withDisplay(linkLabel);</span>
+<span class="fc" id="L369">			instructionRepeat.setTest(label, yes, out, nextLinkRenderer(), back, swimlanes.getCurrentSwimlane(),</span>
 					stereotype);
-<span class="fc" id="L369">			setCurrent(instructionRepeat.getParent());</span>
-<span class="fc" id="L370">			this.setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="fc" id="L371">			return CommandExecutionResult.ok();</span>
+<span class="fc" id="L371">			setCurrent(instructionRepeat.getParent());</span>
+<span class="fc" id="L372">			this.setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="fc" id="L373">			return CommandExecutionResult.ok();</span>
 		}
-<span class="nc" id="L373">		return CommandExecutionResult.error(&quot;Cannot find repeat&quot;);</span>
+<span class="nc" id="L375">		return CommandExecutionResult.error(&quot;Cannot find repeat&quot;);</span>
 
 	}
 
 	public CommandExecutionResult backward(Display label, BoxStyle boxStyle, LinkRendering incoming1,
 			LinkRendering incoming2, Stereotype stereotype) {
-<span class="nc" id="L379">		manageSwimlaneStrategy();</span>
-<span class="nc bnc" id="L380" title="All 2 branches missed.">		if (current() instanceof InstructionRepeat) {</span>
-<span class="nc" id="L381">			final InstructionRepeat instructionRepeat = (InstructionRepeat) current();</span>
-<span class="nc" id="L382">			instructionRepeat.setBackward(label, swimlanes.getCurrentSwimlane(), boxStyle, incoming1, incoming2,</span>
+<span class="nc" id="L381">		manageSwimlaneStrategy();</span>
+<span class="nc bnc" id="L382" title="All 2 branches missed.">		if (current() instanceof InstructionRepeat) {</span>
+<span class="nc" id="L383">			final InstructionRepeat instructionRepeat = (InstructionRepeat) current();</span>
+<span class="nc" id="L384">			instructionRepeat.setBackward(label, swimlanes.getCurrentSwimlane(), boxStyle, incoming1, incoming2,</span>
 					stereotype);
-<span class="nc" id="L384">			return CommandExecutionResult.ok();</span>
+<span class="nc" id="L386">			return CommandExecutionResult.ok();</span>
 		}
-<span class="nc bnc" id="L386" title="All 2 branches missed.">		if (current() instanceof InstructionWhile) {</span>
-<span class="nc" id="L387">			final InstructionWhile instructionWhile = (InstructionWhile) current();</span>
-<span class="nc" id="L388">			instructionWhile.setBackward(label, boxStyle, incoming1, incoming2, stereotype);</span>
-<span class="nc" id="L389">			return CommandExecutionResult.ok();</span>
+<span class="nc bnc" id="L388" title="All 2 branches missed.">		if (current() instanceof InstructionWhile) {</span>
+<span class="nc" id="L389">			final InstructionWhile instructionWhile = (InstructionWhile) current();</span>
+<span class="nc" id="L390">			instructionWhile.setBackward(label, boxStyle, incoming1, incoming2, stereotype);</span>
+<span class="nc" id="L391">			return CommandExecutionResult.ok();</span>
 		}
-<span class="nc" id="L391">		return CommandExecutionResult.error(&quot;Cannot find repeat&quot;);</span>
+<span class="nc" id="L393">		return CommandExecutionResult.error(&quot;Cannot find repeat&quot;);</span>
 
 	}
 
 	public void doWhile(Display test, Display yes, HColor color) {
-<span class="fc" id="L396">		manageSwimlaneStrategy();</span>
-<span class="fc" id="L397">		final InstructionWhile instructionWhile = new InstructionWhile(swimlanes.getCurrentSwimlane(), current(), test,</span>
-<span class="fc" id="L398">				nextLinkRenderer(), yes, color, getSkinParam().getCurrentStyleBuilder());</span>
-<span class="fc" id="L399">		current().add(instructionWhile);</span>
-<span class="fc" id="L400">		setCurrent(instructionWhile);</span>
-<span class="fc" id="L401">	}</span>
+<span class="fc" id="L398">		manageSwimlaneStrategy();</span>
+<span class="fc" id="L399">		final InstructionWhile instructionWhile = new InstructionWhile(swimlanes.getCurrentSwimlane(), current(), test,</span>
+<span class="fc" id="L400">				nextLinkRenderer(), yes, color, getSkinParam().getCurrentStyleBuilder());</span>
+<span class="fc" id="L401">		current().add(instructionWhile);</span>
+<span class="fc" id="L402">		setCurrent(instructionWhile);</span>
+<span class="fc" id="L403">	}</span>
 
 	public CommandExecutionResult endwhile(Display out) {
-<span class="pc bpc" id="L404" title="1 of 2 branches missed.">		if (current() instanceof InstructionWhile) {</span>
-<span class="fc" id="L405">			((InstructionWhile) current()).incoming(nextLinkRenderer());</span>
-<span class="fc" id="L406">			((InstructionWhile) current()).outDisplay(out);</span>
-<span class="fc" id="L407">			setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="fc" id="L408">			setCurrent(((InstructionWhile) current()).getParent());</span>
-<span class="fc" id="L409">			return CommandExecutionResult.ok();</span>
+<span class="pc bpc" id="L406" title="1 of 2 branches missed.">		if (current() instanceof InstructionWhile) {</span>
+<span class="fc" id="L407">			((InstructionWhile) current()).incoming(nextLinkRenderer());</span>
+<span class="fc" id="L408">			((InstructionWhile) current()).outDisplay(out);</span>
+<span class="fc" id="L409">			setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="fc" id="L410">			setCurrent(((InstructionWhile) current()).getParent());</span>
+<span class="fc" id="L411">			return CommandExecutionResult.ok();</span>
 		}
-<span class="nc" id="L411">		return CommandExecutionResult.error(&quot;Cannot find while&quot;);</span>
+<span class="nc" id="L413">		return CommandExecutionResult.error(&quot;Cannot find while&quot;);</span>
 	}
 
 	final public CommandExecutionResult kill() {
-<span class="nc bnc" id="L415" title="All 2 branches missed.">		if (current().kill() == false)</span>
-<span class="nc" id="L416">			return CommandExecutionResult.error(&quot;kill cannot be used here&quot;);</span>
+<span class="nc bnc" id="L417" title="All 2 branches missed.">		if (current().kill() == false)</span>
+<span class="nc" id="L418">			return CommandExecutionResult.error(&quot;kill cannot be used here&quot;);</span>
 
-<span class="nc" id="L418">		return CommandExecutionResult.ok();</span>
+<span class="nc" id="L420">		return CommandExecutionResult.ok();</span>
 	}
 
 	public void startGroup(Display name, HColor backColor, USymbol type, Style style) {
-<span class="fc" id="L422">		manageSwimlaneStrategy();</span>
-<span class="fc" id="L423">		final InstructionGroup instructionGroup = new InstructionGroup(current(), name, backColor,</span>
-<span class="fc" id="L424">				swimlanes.getCurrentSwimlane(), nextLinkRenderer(), type, style);</span>
-<span class="fc" id="L425">		current().add(instructionGroup);</span>
-<span class="fc" id="L426">		setCurrent(instructionGroup);</span>
-<span class="fc" id="L427">	}</span>
+<span class="fc" id="L424">		manageSwimlaneStrategy();</span>
+<span class="fc" id="L425">		final InstructionGroup instructionGroup = new InstructionGroup(current(), name, backColor,</span>
+<span class="fc" id="L426">				swimlanes.getCurrentSwimlane(), nextLinkRenderer(), type, style);</span>
+<span class="fc" id="L427">		current().add(instructionGroup);</span>
+<span class="fc" id="L428">		setCurrent(instructionGroup);</span>
+<span class="fc" id="L429">	}</span>
 
 	public CommandExecutionResult closeGroup() {
-<span class="pc bpc" id="L430" title="1 of 2 branches missed.">		if (current() instanceof InstructionGroup) {</span>
-<span class="fc" id="L431">			setCurrent(((InstructionGroup) current()).getParent());</span>
-<span class="fc" id="L432">			return CommandExecutionResult.ok();</span>
+<span class="pc bpc" id="L432" title="1 of 2 branches missed.">		if (current() instanceof InstructionGroup) {</span>
+<span class="fc" id="L433">			setCurrent(((InstructionGroup) current()).getParent());</span>
+<span class="fc" id="L434">			return CommandExecutionResult.ok();</span>
 		}
-<span class="nc" id="L434">		return CommandExecutionResult.error(&quot;Cannot find group&quot;);</span>
+<span class="nc" id="L436">		return CommandExecutionResult.error(&quot;Cannot find group&quot;);</span>
 	}
 
 	private void setNextLinkRendererInternal(LinkRendering link) {
 		// System.err.println(&quot;setNextLinkRendererInternal=&quot; + link);
-<span class="fc" id="L439">		swimlanes.setNextLinkRenderer(Objects.requireNonNull(link));</span>
-<span class="fc" id="L440">	}</span>
+<span class="fc" id="L441">		swimlanes.setNextLinkRenderer(Objects.requireNonNull(link));</span>
+<span class="fc" id="L442">	}</span>
 
 	private void setNextLink(LinkRendering linkRenderer) {
-<span class="nc" id="L443">		Objects.requireNonNull(linkRenderer);</span>
+<span class="nc" id="L445">		Objects.requireNonNull(linkRenderer);</span>
 		// System.err.println(&quot;setNextLink=&quot; + linkRenderer);
-<span class="nc bnc" id="L445" title="All 2 branches missed.">		if (current() instanceof InstructionCollection) {</span>
-<span class="nc" id="L446">			final Instruction last = ((InstructionCollection) current()).getLast();</span>
-<span class="nc bnc" id="L447" title="All 2 branches missed.">			if (last instanceof InstructionWhile)</span>
-<span class="nc" id="L448">				((InstructionWhile) last).outColor(linkRenderer.getRainbow());</span>
-<span class="nc bnc" id="L449" title="All 2 branches missed.">			else if (last instanceof InstructionIf)</span>
-<span class="nc" id="L450">				((InstructionIf) last).outColor(linkRenderer);</span>
+<span class="nc bnc" id="L447" title="All 2 branches missed.">		if (current() instanceof InstructionCollection) {</span>
+<span class="nc" id="L448">			final Instruction last = ((InstructionCollection) current()).getLast();</span>
+<span class="nc bnc" id="L449" title="All 2 branches missed.">			if (last instanceof InstructionWhile)</span>
+<span class="nc" id="L450">				((InstructionWhile) last).outColor(linkRenderer.getRainbow());</span>
+<span class="nc bnc" id="L451" title="All 2 branches missed.">			else if (last instanceof InstructionIf)</span>
+<span class="nc" id="L452">				((InstructionIf) last).outColor(linkRenderer);</span>
 
 		}
-<span class="nc" id="L453">		this.setNextLinkRendererInternal(linkRenderer);</span>
-<span class="nc" id="L454">	}</span>
+<span class="nc" id="L455">		this.setNextLinkRendererInternal(linkRenderer);</span>
+<span class="nc" id="L456">	}</span>
 
 	public void setLabelNextArrow(Display label) {
 //		if (current() instanceof InstructionRepeat &amp;&amp; ((InstructionRepeat) current()).hasBackward()) {
@@ -459,43 +461,43 @@ public class ActivityDiagram3 extends TitledDiagram {
 //			instructionRepeat.setBackwardArrowLabel(label);
 //			return;
 //		}
-<span class="pc bpc" id="L462" title="3 of 4 branches missed.">		if (current() instanceof InstructionWhile &amp;&amp; ((InstructionWhile) current()).getLast() == null) {</span>
-<span class="nc" id="L463">			((InstructionWhile) current()).overwriteYes(label);</span>
-<span class="nc" id="L464">			return;</span>
+<span class="pc bpc" id="L464" title="3 of 4 branches missed.">		if (current() instanceof InstructionWhile &amp;&amp; ((InstructionWhile) current()).getLast() == null) {</span>
+<span class="nc" id="L465">			((InstructionWhile) current()).overwriteYes(label);</span>
+<span class="nc" id="L466">			return;</span>
 		}
 
-<span class="fc" id="L467">		setNextLinkRendererInternal(nextLinkRenderer().withDisplay(label));</span>
-<span class="fc" id="L468">	}</span>
+<span class="fc" id="L469">		setNextLinkRendererInternal(nextLinkRenderer().withDisplay(label));</span>
+<span class="fc" id="L470">	}</span>
 
 	public void setColorNextArrow(Rainbow color) {
-<span class="nc bnc" id="L471" title="All 2 branches missed.">		if (color == null)</span>
-<span class="nc" id="L472">			return;</span>
+<span class="nc bnc" id="L473" title="All 2 branches missed.">		if (color == null)</span>
+<span class="nc" id="L474">			return;</span>
 
-<span class="nc" id="L474">		final LinkRendering link = LinkRendering.create(color);</span>
-<span class="nc" id="L475">		setNextLink(link);</span>
-<span class="nc" id="L476">	}</span>
+<span class="nc" id="L476">		final LinkRendering link = LinkRendering.create(color);</span>
+<span class="nc" id="L477">		setNextLink(link);</span>
+<span class="nc" id="L478">	}</span>
 
 	public CommandExecutionResult addNote(Display note, NotePosition position, NoteType type, Colors colors,
 			Stereotype stereotype) {
-<span class="fc" id="L480">		final boolean ok = current().addNote(note, position, type, colors, swimlanes.getCurrentSwimlane(), stereotype);</span>
-<span class="pc bpc" id="L481" title="1 of 2 branches missed.">		if (ok == false)</span>
-<span class="nc" id="L482">			return CommandExecutionResult.error(&quot;Cannot add note here&quot;);</span>
+<span class="fc" id="L482">		final boolean ok = current().addNote(note, position, type, colors, swimlanes.getCurrentSwimlane(), stereotype);</span>
+<span class="pc bpc" id="L483" title="1 of 2 branches missed.">		if (ok == false)</span>
+<span class="nc" id="L484">			return CommandExecutionResult.error(&quot;Cannot add note here&quot;);</span>
 
-<span class="fc" id="L484">		manageHasUrl(note);</span>
-<span class="fc" id="L485">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L486">		manageHasUrl(note);</span>
+<span class="fc" id="L487">		return CommandExecutionResult.ok();</span>
 	}
 
-<span class="fc" id="L488">	private boolean hasUrl = false;</span>
+<span class="fc" id="L490">	private boolean hasUrl = false;</span>
 
 	private void manageHasUrl(Display display) {
-<span class="pc bpc" id="L491" title="1 of 2 branches missed.">		if (display.hasUrl())</span>
-<span class="nc" id="L492">			hasUrl = true;</span>
+<span class="pc bpc" id="L493" title="1 of 2 branches missed.">		if (display.hasUrl())</span>
+<span class="nc" id="L494">			hasUrl = true;</span>
 
-<span class="fc" id="L494">	}</span>
+<span class="fc" id="L496">	}</span>
 
 	@Override
 	public boolean hasUrl() {
-<span class="nc" id="L498">		return hasUrl;</span>
+<span class="nc" id="L500">		return hasUrl;</span>
 	}
 
 }
