@@ -1,5 +1,29 @@
-# GraphML fixtures
+# GraphML import — Vega test plan
 
-This directory contains small GraphML documents (`.graphml`) and corresponding PlantUML test inputs (`.puml`). Together they cover GraphML import and rendering behavior.
+## Objective
 
-Keep each input document beside its test so changes to the imported graph can be understood alongside the associated Vega fixture.
+Provide requirement-based non-regression tests for the graphML input documents and the PlantUML fixtures that exercise their import.
+
+> [!TIP]
+> Each `.puml` input is run by `test.vega.VegaTest` and compared with its committed reference output. The matrix lists every PlantUML input currently in this directory; adjacent files show the expected output format.
+
+> A dash under “Expected outputs” means the fixture checks status, exception, or other harness expectations without an adjacent output file. “Support files” lists companion input resources such as GraphML or XMI.
+
+## Requirement groups
+
+| Group | Topic | Tests |
+|-------|-------|------:|
+| T01 | GML | 2 |
+
+## Test matrix
+
+| Requirement | Test ID | File | Coverage | Expected outputs | Support files |
+|-------------|---------|------|----------|------------------|---------------|
+| T01 — GML | `GML0000` | `GML0000.puml` | (1 entities) | — | GraphML input |
+| T01 — GML | `GML0001` | `GML0001.puml` | (2 entities) | — | GraphML input |
+
+## Execution notes
+
+- Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).
+- Generate or refresh references with `VEGA_FORCE_WRITE=true`, review the generated files, then re-run without the flag.
+- `vega.json`, `vega-summary.txt`, and `vega-summary.md` are regenerated on every run; revert unintended changes.
