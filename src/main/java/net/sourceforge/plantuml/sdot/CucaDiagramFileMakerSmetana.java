@@ -622,9 +622,11 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 	}
 
 	private TextBlock getTextBlockInternal(StringBounder stringBounder, Globals zz) {
-		this.stringBounderForPorts = stringBounder;
-
 		final ST_Agraph_s g = agopen(zz, new CString("g"), zz.Agdirected, null);
+
+		// Needed by the export* calls below; kept off the signature line so that
+		// master rewriting the signature does not conflict with this branch.
+		this.stringBounderForPorts = stringBounder;
 
 		// Horizontal breathing room between the top-level clusters (e.g. a / a1 / c).
 		// Their gap is NOT governed by each cluster's own margin but by the 'margin'
