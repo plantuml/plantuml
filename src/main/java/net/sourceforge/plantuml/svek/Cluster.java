@@ -551,8 +551,11 @@ public class Cluster implements Moveable {
 		final List<SvekNode> tmp = getNodesOrderedTop(lines);
 		if (tmp.size() == 0)
 			return false;
+		// A node wrapped for a horizontal link is declared by printCluster2.
+		final HorizontalLinkOrder horizontalLinkOrder = HorizontalLinkOrder.of(this, lines, skinParam.getRankdir());
 		for (SvekNode node : tmp)
-			node.appendShape(sb, stringBounder);
+			if (horizontalLinkOrder.isWrapped(node) == false)
+				node.appendShape(sb, stringBounder);
 
 		return true;
 
@@ -588,12 +591,13 @@ public class Cluster implements Moveable {
 		SvekNode added = null;
 		final Collection<Together> togethers = new LinkedHashSet<>();
 		final List<SvekNode> nodesOrderedWithoutTop = getNodesOrderedWithoutTop(lines);
+		final HorizontalLinkOrder horizontalLinkOrder = HorizontalLinkOrder.of(this, lines, skinParam.getRankdir());
 		for (SvekNode node : nodesOrderedWithoutTop) {
 			final Together together = node.getTogether();
-			if (together == null)
-				node.appendShape(sb, stringBounder);
-			else
+			if (together != null)
 				addTogetherWithParents(togethers, together);
+			else if (horizontalLinkOrder.isWrapped(node) == false)
+				node.appendShape(sb, stringBounder);
 
 			added = node;
 		}
@@ -610,11 +614,32 @@ public class Cluster implements Moveable {
 				&& graphvizVersion.ignoreHorizontalLinks() == false)
 			appendRankSame(sb, lines);
 
-		for (Cluster child : children)
-			if (child.group.getTogether() == null)
-				child.printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);
+		if (horizontalLinkOrder.isEmpty()) {
+			for (Cluster child : children)
+				if (child.group.getTogether() == null)
+					child.printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);
+		} else {
+			printInHorizontalLinkOrder(sb, horizontalLinkOrder, lines, stringBounder, dotMode, graphvizVersion,
+					type);
+		}
 
 		return added;
+	}
+
+	private int horizontalCounter = 0;
+
+	private void printInHorizontalLinkOrder(StringBuilder sb, HorizontalLinkOrder horizontalLinkOrder,
+			Collection<SvekEdge> lines, StringBounder stringBounder, DotMode dotMode, GraphvizVersion graphvizVersion,
+			DiagramType type) {
+		for (Object item : horizontalLinkOrder.getSequence())
+			if (item instanceof Cluster) {
+				((Cluster) item).printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);
+			} else {
+				sb.append("subgraph " + getClusterId() + "h" + horizontalCounter + " {label=\"\";\n");
+				((SvekNode) item).appendShape(sb, stringBounder);
+				sb.append("}\n");
+				horizontalCounter++;
+			}
 	}
 
 	private static void addTogetherWithParents(Collection<Together> collection, Together together) {
