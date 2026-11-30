@@ -622,6 +622,7 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 	}
 
 	private TextBlock getTextBlockInternal(StringBounder stringBounder, Globals zz) {
+
 		final ST_Agraph_s g = agopen(zz, new CString("g"), zz.Agdirected, null);
 
 		// Horizontal breathing room between the top-level clusters (e.g. a / a1 / c).
