@@ -71,20 +71,26 @@ import net.sourceforge.plantuml.teavm.js.browser.ScriptLoaderJs;
 public class PathSystem {
 
 	/**
-	 * Request kinds reported to the browser host's file loader. These values are
-	 * part of the <code>PLANTUML_FILE_LOADER</code> contract (<code>request.kind</code>).
+	 * Request kinds reported to the host's file loader. These values are part of
+	 * the <code>PLANTUML_FILE_LOADER</code> contract of the browser engine
+	 * (<code>request.kind</code>) and of {@link FileLoader} on the JVM.
 	 */
 	public static final String KIND_INCLUDE = "include";
 	public static final String KIND_INCLUDESUB = "includesub";
 	public static final String KIND_THEME = "theme";
+	/**
+	 * The request kind of a <code>&lt;style file=...&gt;</code>, reported to a
+	 * {@link FileLoader} on the JVM only: the browser engine reads no style file.
+	 */
+	public static final String KIND_STYLE = "style";
 
 	public static PathSystem fetch() {
 		// ::comment when JAVA8
 		if (TeaVM.isTeaVM())
 			return new PathSystem(TeaVM.isC() ? new NFolderIo(new File(".")) : null, new ArrayList<NFolderZip>(),
-					true);
+					true, null);
 		// ::done
-		return new PathSystem(new NFolderRegular(Paths.get("")), new ArrayList<NFolderZip>(), true);
+		return new PathSystem(new NFolderRegular(Paths.get("")), new ArrayList<NFolderZip>(), true, null);
 	}
 
 	// Same resolution as for !include (see loadTeaVMStdlib): a library such as
@@ -216,7 +222,7 @@ public class PathSystem {
 	 * again when the caller restores the previous path system.
 	 */
 	public PathSystem withoutHostFiles() {
-		return new PathSystem(currentFolder, importedFolders, false);
+		return new PathSystem(currentFolder, importedFolders, false, fileLoader);
 	}
 
 	// ::comment when JAVA8
@@ -293,28 +299,64 @@ public class PathSystem {
 	 */
 	private final boolean hostFiles;
 
-	private PathSystem(NFolder currentFolder, List<NFolderZip> importedFolders, boolean hostFiles) {
+	/**
+	 * The host's loader for local files on the JVM (see {@link FileLoader}), or
+	 * <code>null</code> to read them from the file system.
+	 */
+	private final FileLoader fileLoader;
+
+	private PathSystem(NFolder currentFolder, List<NFolderZip> importedFolders, boolean hostFiles,
+			FileLoader fileLoader) {
 		this.currentFolder = currentFolder;
 		this.importedFolders = importedFolders;
 		this.hostFiles = hostFiles;
+		this.fileLoader = fileLoader;
+	}
+
+	/**
+	 * This path system with the local files read by the given loader instead of
+	 * the file system; <code>null</code> reads them from the file system again.
+	 */
+	public PathSystem withFileLoader(FileLoader loader) {
+		return new PathSystem(currentFolder, importedFolders, hostFiles, loader);
+	}
+
+	public boolean hasFileLoader() {
+		return fileLoader != null;
+	}
+
+	/** The loader given to {@link #withFileLoader(FileLoader)}, or <code>null</code>. */
+	public FileLoader getFileLoader() {
+		return fileLoader;
+	}
+
+	/**
+	 * The identifier of a file the host delivered, which is what an include
+	 * strategy compares for such a file: the one a {@link FileLoader} gave it, or
+	 * the one the browser host gave it; <code>null</code> for any other file.
+	 */
+	public String getFileId(InputFile file) {
+		if (file instanceof InputFileFromLoader)
+			return ((InputFileFromLoader) file).getId();
+		return getTeaVMFileId(file);
 	}
 
 	public PathSystem changeCurrentDirectory(NFolder newCurrentDir) {
 		// ::comment when JAVA8
 		if (TeaVM.isC())
-			return new PathSystem(newCurrentDir, importedFolders, hostFiles);
+			return new PathSystem(newCurrentDir, importedFolders, hostFiles, fileLoader);
 		if (TeaVM.isTeaVM())
 			return this;
 		// ::done
 
-		return new PathSystem(newCurrentDir, importedFolders, hostFiles);
+		return new PathSystem(newCurrentDir, importedFolders, hostFiles, fileLoader);
 	}
 
 	public PathSystem changeCurrentDirectory(SFile newCurrentDir) throws IOException {
 		// ::comment when JAVA8
 		if (TeaVM.isC())
 			return newCurrentDir == null ? this
-					: new PathSystem(new NFolderIo(newCurrentDir.conv()), importedFolders, hostFiles);
+					: new PathSystem(new NFolderIo(newCurrentDir.conv()), importedFolders, hostFiles, fileLoader);
 		if (TeaVM.isTeaVM())
 			return this;
 		// ::done
@@ -327,11 +369,11 @@ public class PathSystem {
 			return this;
 
 		final NFolder folder = currentFolder.getSubfolder(path);
-		return new PathSystem(folder, importedFolders, hostFiles);
+		return new PathSystem(folder, importedFolders, hostFiles, fileLoader);
 	}
 
 	public PathSystem withCurrentDir(NFolder parentFile) {
-		return new PathSystem(parentFile, importedFolders, hostFiles);
+		return new PathSystem(parentFile, importedFolders, hostFiles, fileLoader);
 	}
 
 	public NFolder getCurrentDir() {
@@ -348,14 +390,16 @@ public class PathSystem {
 	}
 
 	/**
-	 * Reads a file, telling the browser host whether it is requested by an
-	 * include, an includesub or a theme. The kind is informational: the host
-	 * returns the whole file and the engine applies the directive to it.
+	 * Reads a file, telling the host whether it is requested by an include, an
+	 * includesub, a theme or a style. The kind is informational: the host returns
+	 * the whole file and the engine applies the directive to it.
 	 * <p>
-	 * Outside the browser build there is no host to tell, so the kind is ignored.
+	 * On the JVM, the host is the {@link FileLoader} given to
+	 * {@link #withFileLoader(FileLoader)}. Without one, there is no host to tell,
+	 * so the kind is ignored.
 	 *
-	 * @param kind {@link #KIND_INCLUDE}, {@link #KIND_INCLUDESUB} or
-	 *             {@link #KIND_THEME}
+	 * @param kind {@link #KIND_INCLUDE}, {@link #KIND_INCLUDESUB},
+	 *             {@link #KIND_THEME} or {@link #KIND_STYLE}
 	 */
 	public InputFile getInputFile(String path, String kind) throws IOException {
 		// ::comment when JAVA8
@@ -386,6 +430,9 @@ public class PathSystem {
 			final String filepath = full.substring(libname.length() + 1);
 			return new InputFileStdlib(Stdlib.retrieve(libname), Paths.get(filepath));
 		}
+
+		if (fileLoader != null && isLocalFolder(currentFolder))
+			return getInputFileFromLoader(path, kind);
 
 		if (path.startsWith("::")) {
 			// non-standard syntax: resolve from process launch directory
@@ -425,6 +472,30 @@ public class PathSystem {
 		// null for a regular folder; for an archive, an InputFile that reports the
 		// missing entry when read
 		return result;
+	}
+
+	/**
+	 * Whether the names written where the engine reads now are local files of
+	 * the host: in the diagram, or in a file the loader delivered. The files of
+	 * the standard library and of an archive keep resolving among their own.
+	 */
+	private static boolean isLocalFolder(NFolder folder) {
+		return folder instanceof NFolderRegular || folder instanceof InputFileFromLoader.Folder;
+	}
+
+	private InputFile getInputFileFromLoader(String path, String kind) throws IOException {
+		final String from = currentFolder instanceof InputFileFromLoader.Folder
+				? ((InputFileFromLoader.Folder) currentFolder).getFrom()
+				: null;
+		final LoadedFile loaded = fileLoader.load(path, from, kind);
+		if (loaded != null)
+			return new InputFileFromLoader(loaded);
+
+		for (NFolderZip imported : importedFolders)
+			if (imported.contains(Paths.get(path)))
+				return imported.getInputFile(Paths.get(path));
+
+		return null;
 	}
 
 	// ::comment when JAVA8

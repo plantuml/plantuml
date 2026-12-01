@@ -1089,7 +1089,7 @@ public class TContext {
 					throw new EaterException("Cannot open URL", s);
 				if (f2 != null) {
 					final File used = f2 instanceof SFile ? ((SFile) f2).getCanonicalFile().conv() : null;
-					final String identity = used != null ? used.getPath() : this.pathSystem.getTeaVMFileId(f2);
+					final String identity = used != null ? used.getPath() : this.pathSystem.getFileId(f2);
 					final List<String> included = identity == null ? null : Arrays.asList(identity, suf);
 					final boolean seen = included != null && includedCurrent.contains(included);
 					if (strategy == PreprocessorIncludeStrategy.DEFAULT && seen)

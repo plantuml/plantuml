@@ -92,8 +92,10 @@ public class EmbeddedDiagram extends TextBlockMemoized implements Line, Atom {
 		// never seen line by line by the outer preprocessor, so a directive such
 		// as !theme would reach the diagram parser as plain text. Preprocess the
 		// body here, as a top-level diagram is: a non-null DefinitionsContainer
-		// makes BlockUml run TimLoader.
-		final PathSystem pathSystem = PathSystem.fetch();
+		// makes BlockUml run TimLoader. The host's loader, if any, reads its local
+		// files as it reads those of the enclosing diagram.
+		final PathSystem pathSystem = PathSystem.fetch()
+				.withFileLoader(skinParam == null ? null : skinParam.getPathSystem().getFileLoader());
 		final BlockUml blockUml = new BlockUml(noDefinitions(pathSystem), pathSystem, strings, Defines.createEmpty(),
 				previous, StandardCharsets.UTF_8);
 

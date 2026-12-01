@@ -44,6 +44,8 @@ import java.util.Collection;
 import net.sourceforge.plantuml.FileSystem;
 import net.sourceforge.plantuml.TitledDiagram;
 import net.sourceforge.plantuml.annotation.Explain;
+import net.sourceforge.plantuml.nio.InputFile;
+import net.sourceforge.plantuml.nio.PathSystem;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
@@ -110,8 +112,12 @@ public class CommandStyleImport extends SingleLineCommand2<TitledDiagram> {
 						lines = BlocLines.load(remoteInputStream, location);
 				}
 			} else {
-				final SFile styleFile = FileSystem.getInstance().getFile(path);
-				if (styleFile.exists()) {
+				final PathSystem pathSystem = diagram.getSkinParam().getPathSystem();
+				final InputStream hostIs = pathSystem.hasFileLoader() ? openFromHost(pathSystem, path) : null;
+				final SFile styleFile = pathSystem.hasFileLoader() ? null : FileSystem.getInstance().getFile(path);
+				if (hostIs != null) {
+					lines = BlocLines.load(hostIs, location);
+				} else if (styleFile != null && styleFile.exists()) {
 					lines = BlocLines.load(styleFile, location);
 				} else {
 					final InputStream internalIs = StyleLoader.class.getResourceAsStream("/skin/" + path);
@@ -134,6 +140,13 @@ public class CommandStyleImport extends SingleLineCommand2<TitledDiagram> {
 			return CommandExecutionResult.error("Cannot read: " + path);
 		}
 		return CommandExecutionResult.ok();
+	}
+
+	// A host that delivers the local files of the diagram is asked first, as for
+	// an include; the internal '/skin/' resources stay the fallback.
+	private static InputStream openFromHost(PathSystem pathSystem, String path) throws IOException {
+		final InputFile file = pathSystem.getInputFile(path, PathSystem.KIND_STYLE);
+		return file == null ? null : file.newInputStream();
 	}
 
 	@Override
