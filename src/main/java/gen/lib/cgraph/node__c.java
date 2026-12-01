@@ -44,6 +44,13 @@
  *
  */
 package gen.lib.cgraph;
+import h.ST_Agedge_s;
+import static smetana.core.Macro.dtdelete;
+import static gen.lib.cgraph.edge__c.agnxtedge;
+import static gen.lib.cgraph.edge__c.agfstedge;
+import static gen.lib.cgraph.edge__c.agdeledgeimage;
+import static gen.lib.cgraph.edge__c.agdeledge;
+import static gen.lib.cgraph.apply__c.agapply;
 import static gen.lib.cdt.dtsize__c.dtsize_;
 import static gen.lib.cgraph.attr__c.AgDataRecName;
 import static gen.lib.cgraph.attr__c.agnodeattr_init;
@@ -403,5 +410,54 @@ throw new UnsupportedOperationException();
 }
 
 
+
+
+
+// Ported from lib/cgraph/node.c for dot2_rank (newrank=true): removeFill deletes
+// the fill nodes that mincross added.
+public static CFunction agdelnodeimage = new CFunctionAbstract("agdelnodeimage") {
+	public Object exe(Globals zz, Object... args) {
+		agdelnodeimage(zz, (ST_Agraph_s) args[0], (ST_Agnode_s) args[1], args[2]);
+		return null;
+	}};
+
+@Original(version="2.38.0", path="lib/cgraph/node.c", name="agdelnodeimage", key="", definition="void agdelnodeimage(Agraph_t * g, Agnode_t * n, void *ignored)")
+public static void agdelnodeimage(Globals zz, ST_Agraph_s g, ST_Agnode_s n, Object ignored) {
+    ST_Agedge_s e, f; //     Agedge_t *e, *f;
+    final ST_Agsubnode_s template = new ST_Agsubnode_s(); //     static Agsubnode_t template;
+    template.node = n; //     template.node = n;
+    for (e = agfstedge(zz, g, n); e!=null; e = f) { //     for (e = agfstedge(g, n); e; e = f) {
+	f = agnxtedge(zz, g, e, n); // 	f = agnxtedge(g, e, n);
+	agdeledgeimage(zz, g, e, null); // 	agdeledgeimage(g, e, 0);
+    } //     }
+    dtdelete(zz, g.n_id, template); //     dtdelete(g->n_id, &template);
+    dtdelete(zz, g.n_seq, template); //     dtdelete(g->n_seq, &template);
+}
+
+
+@Original(version="2.38.0", path="lib/cgraph/node.c", name="agdelnode", key="", definition="int agdelnode(Agraph_t * g, Agnode_t * n)")
+public static boolean agdelnode(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
+    ST_Agedge_s e, f; //     Agedge_t *e, *f;
+    if (agfindnode_by_id(zz, g, n.tag.id) == null) //     if (!agfindnode_by_id(g, AGID(n)))
+	return false; // 	return FAILURE;		/* bad arg */
+    if (g == agroot(g)) { //     if (g == agroot(g)) {
+	for (e = agfstedge(zz, g, n); e!=null; e = f) { // 	for (e = agfstedge(g, n); e; e = f) {
+	    f = agnxtedge(zz, g, e, n); // 	    f = agnxtedge(g, e, n);
+	    agdeledge(zz, g, e); // 	    agdeledge(g, e);
+	} // 	}
+	// Only memory is released here, left to the garbage collector.
+	// 	if (g->desc.has_attrs)
+	// 	    agnodeattr_delete(n);
+	// 	agmethod_delete(g, n);
+	// 	agrecclose((Agobj_t *) n);
+	// 	agfreeid(g, AGNODE, AGID(n));
+    } //     }
+    if (agapply(zz, g, n, agdelnodeimage, null, false) == 0) { //     if (agapply (g, (Agobj_t *) n, (agobjfn_t) agdelnodeimage, NILnode, FALSE) == SUCCESS) {
+	// 	if (g == agroot(g))
+	// 	    agfree(g, n);
+	return true; // 	return SUCCESS;
+    } else //     } else
+	return false; // 	return FAILURE;
+}
 
 }

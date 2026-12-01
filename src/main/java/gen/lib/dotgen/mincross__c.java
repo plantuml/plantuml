@@ -44,6 +44,16 @@
  *
  */
 package gen.lib.dotgen;
+import static gen.lib.cgraph.subg__c.agsubg;
+import static gen.lib.cgraph.node__c.agnode;
+import static gen.lib.cgraph.node__c.agsubnode;
+import static gen.lib.cgraph.rec__c.agbindrec;
+import static smetana.core.Macro.ND_lw;
+import static smetana.core.Macro.ND_rw;
+import static smetana.core.Macro.ND_ht;
+import static smetana.core.Macro.ND_UF_size;
+import static smetana.core.Macro.alloc_elist;
+import smetana.core.size_t;
 import static gen.lib.cgraph.attr__c.agget;
 import static gen.lib.cgraph.edge__c.agfstout;
 import static gen.lib.cgraph.edge__c.aghead;
@@ -1070,51 +1080,46 @@ LEAVING("f3b4wat4uxn5oil720i5mwq4v","rec_reset_vlists");
 
 
 
-//3 pv0rbbdopo4hmkbl5916qys1
-// static Agraph_t* realFillRanks (Agraph_t* g, int rnks[], int rnks_sz, Agraph_t* sg) 
-@Unused
+// static Agraph_t* realFillRanks (Agraph_t* g, int rnks[], int rnks_sz, Agraph_t* sg)
+// Ported for dot2_rank (newrank=true): fills the ranks of a cluster that hold no
+// node with an invisible node, removed again by removeFill.
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="realFillRanks", key="pv0rbbdopo4hmkbl5916qys1", definition="static Agraph_t* realFillRanks (Agraph_t* g, int rnks[], int rnks_sz, Agraph_t* sg)")
-public static ST_Agraph_s realFillRanks(ST_Agraph_s g, int[] rnks, int rnks_sz, ST_Agraph_s sg) {
+public static ST_Agraph_s realFillRanks(Globals zz, ST_Agraph_s g, int[] rnks, int rnks_sz, ST_Agraph_s sg) {
 ENTERING("pv0rbbdopo4hmkbl5916qys1","realFillRanks");
 try {
- UNSUPPORTED("2o2sf6xi2aumo5k0vglp4ik2y"); // static Agraph_t*
-UNSUPPORTED("3pmsfb0uhqmy5u141c932dtn1"); // realFillRanks (Agraph_t* g, int rnks[], int rnks_sz, Agraph_t* sg)
-UNSUPPORTED("erg9i1970wdri39osu8hx2a6e"); // {
-UNSUPPORTED("apiu3v3f9zs9yrq8e25nd2rti"); //     int i, c;
-UNSUPPORTED("6yramhpyls8c6kexupyqip8oq"); //     Agedge_t* e;
-UNSUPPORTED("ci2zh69w6nhi0q816i1ixuy9k"); //     Agnode_t* n;
-UNSUPPORTED("7z5fb6iyowsosn1hiz7opeoc6"); //     for (c = 1; c <= GD_n_cluster(g); c++)
-UNSUPPORTED("wqxqmv4he79njsw6r7sludv"); // 	sg = realFillRanks (GD_clust(g)[c], rnks, rnks_sz, sg);
-UNSUPPORTED("8htor72y55gsejjdeh0e8gdrs"); //     if (dot_root(g) == g)
-UNSUPPORTED("bjae04ek2s3o50399zti5a1jh"); // 	return sg;
-UNSUPPORTED("bqfhaopbxlwv8h4zfae1lhx6s"); //     memset (rnks, 0, sizeof(int)*rnks_sz);
-UNSUPPORTED("7wq24g054kmx3aw25vk5ksj4"); //     for (n = agfstnode(g); n; n = agnxtnode(g,n)) {
-UNSUPPORTED("do7v5atqor4gnpwgo18ibgjha"); // 	rnks[ND_rank(n)] = 1;
-UNSUPPORTED("9fo44dng5uojukw2kj0z8vvdu"); // 	for (e = agfstout(g,n); e; e = agnxtout(g,e)) {
-UNSUPPORTED("emlgvc6yzuboae72y6vxpn8z7"); // 	    for (i = ND_rank(n)+1; i <= ND_rank(aghead(e)); i++) 
-UNSUPPORTED("d3fd9x50ix980jjw3old2jrcr"); // 		rnks[i] = 1;
-UNSUPPORTED("flupwh3kosf3fkhkxllllt1"); // 	}
-UNSUPPORTED("dvgyxsnyeqqnyzq696k3vskib"); //     }
-UNSUPPORTED("7gfo0rr0un3w2026kt6ipknty"); //     for (i = GD_minrank(g); i <= GD_maxrank(g); i++) {
-UNSUPPORTED("6mjvdb94lywg8d7ui6873f18p"); // 	if (rnks[i] == 0) {
-UNSUPPORTED("8g0zxrf8w2zly4wln02j3lbnb"); // 	    if (!sg) {
-UNSUPPORTED("eqx93butvb7swnxbz9j29winp"); // 		sg = agsubg (dot_root(g), "_new_rank", 1);
-UNSUPPORTED("6t98dcecgbvbvtpycwiq2ynnj"); // 	    }
-UNSUPPORTED("9h7suegjozc071a939rh9apw1"); // 	    n = agnode (sg, NULL, 1);
-UNSUPPORTED("8kclviftszfxkowsmlqq31u8"); // 	    agbindrec(n, "Agnodeinfo_t", sizeof(Agnodeinfo_t), NOT(0));
-UNSUPPORTED("8wiry1vcdwy6bzdp98nmxss7c"); // 	    ND_rank(n) = i;
-UNSUPPORTED("dy16sxtk3jj6127wavfcdx4yw"); // 	    ND_lw(n) = ND_rw(n) = 0.5;
-UNSUPPORTED("6jr3li9af4sp0uxnpnoe8dqh8"); // 	    ND_ht(n) = 1;
-UNSUPPORTED("c47fetnb62mx46qzuk9ag3qmu"); // 	    ND_UF_size(n) = 1;
-UNSUPPORTED("899cyghezv8oxs0iomu58zncj"); // 	    alloc_elist(4, ND_in(n));
-UNSUPPORTED("btfqtg58rqwdh7o4cc0gbaaai"); // 	    alloc_elist(4, ND_out(n));
-UNSUPPORTED("9zap4z819hsiogrgmekh15f00"); // 	    agsubnode (g, n, 1);
-UNSUPPORTED("flupwh3kosf3fkhkxllllt1"); // 	}
-UNSUPPORTED("dvgyxsnyeqqnyzq696k3vskib"); //     }
-UNSUPPORTED("1jw141gg4omv8r72xcbl5ln0o"); //     return sg;
-UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
-
-throw new UnsupportedOperationException();
+    int i, c; //     int i, c;
+    ST_Agedge_s e; //     Agedge_t* e;
+    ST_Agnode_s n; //     Agnode_t* n;
+    for (c = 1; c <= GD_n_cluster(g); c++) //     for (c = 1; c <= GD_n_cluster(g); c++)
+	sg = realFillRanks (zz, GD_clust(g).get_(c), rnks, rnks_sz, sg); // 	sg = realFillRanks (GD_clust(g)[c], rnks, rnks_sz, sg);
+    if (dot_root(g) == g) //     if (dot_root(g) == g)
+	return sg; // 	return sg;
+    for (i = 0; i < rnks_sz; i++) //     memset (rnks, 0, sizeof(int)*rnks_sz);
+	rnks[i] = 0;
+    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g,n)) { //     for (n = agfstnode(g); n; n = agnxtnode(g,n)) {
+	rnks[ND_rank(n)] = 1; // 	rnks[ND_rank(n)] = 1;
+	for (e = agfstout(zz, g,n); e!=null; e = agnxtout(zz, g,e)) { // 	for (e = agfstout(g,n); e; e = agnxtout(g,e)) {
+	    for (i = ND_rank(n)+1; i <= ND_rank(aghead(e)); i++) // 	    for (i = ND_rank(n)+1; i <= ND_rank(aghead(e)); i++)
+		rnks[i] = 1; // 		rnks[i] = 1;
+	} // 	}
+    } //     }
+    for (i = GD_minrank(g); i <= GD_maxrank(g); i++) { //     for (i = GD_minrank(g); i <= GD_maxrank(g); i++) {
+	if (rnks[i] == 0) { // 	if (rnks[i] == 0) {
+	    if (sg == null) { // 	    if (!sg) {
+		sg = agsubg (zz, dot_root(g), new CString("_new_rank"), true); // 		sg = agsubg (dot_root(g), "_new_rank", 1);
+	    } // 	    }
+	    n = agnode (zz, sg, null, true); // 	    n = agnode (sg, NULL, 1);
+	    agbindrec(zz, n, new CString("Agnodeinfo_t"), new size_t(ZType.ST_Agnodeinfo_t), true); // 	    agbindrec(n, "Agnodeinfo_t", sizeof(Agnodeinfo_t), TRUE);
+	    ND_rank(n, i); // 	    ND_rank(n) = i;
+	    ND_lw(n, 0.5); ND_rw(n, 0.5); // 	    ND_lw(n) = ND_rw(n) = 0.5;
+	    ND_ht(n, 1); // 	    ND_ht(n) = 1;
+	    ND_UF_size(n, 1); // 	    ND_UF_size(n) = 1;
+	    alloc_elist(4, ND_in(n)); // 	    alloc_elist(4, ND_in(n));
+	    alloc_elist(4, ND_out(n)); // 	    alloc_elist(4, ND_out(n));
+	    agsubnode (zz, g, n, true); // 	    agsubnode (g, n, 1);
+	} // 	}
+    } //     }
+    return sg; //     return sg;
 } finally {
 LEAVING("pv0rbbdopo4hmkbl5916qys1","realFillRanks");
 }
@@ -1127,13 +1132,13 @@ LEAVING("pv0rbbdopo4hmkbl5916qys1","realFillRanks");
 // static void fillRanks (Agraph_t* g) 
 @Unused
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="fillRanks", key="1qy9bupreg1pax62owznr98k", definition="static void fillRanks (Agraph_t* g)")
-public static void fillRanks(ST_Agraph_s g) {
+public static void fillRanks(Globals zz, ST_Agraph_s g) {
 ENTERING("1qy9bupreg1pax62owznr98k","fillRanks");
 try {
     ST_Agraph_s sg;
     int rnks_sz = GD_maxrank(g) + 2;
     int[] rnks = new int[rnks_sz];
-    sg = realFillRanks (g, rnks, rnks_sz, null);
+    sg = realFillRanks (zz, g, rnks, rnks_sz, null);
     Memory.free (rnks);
 } finally {
 LEAVING("1qy9bupreg1pax62owznr98k","fillRanks");
@@ -1163,7 +1168,7 @@ try {
     zz.TI_list = new int[size];
     mincross_options(zz, g);
     if ((GD_flags(g) & NEW_RANK)!=0)
-	fillRanks (g);
+	fillRanks (zz, g);
     class2(zz, g);
     decompose(zz, g, 1);
     allocate_ranks(zz, g);

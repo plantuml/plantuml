@@ -44,6 +44,8 @@
  *
  */
 package gen.lib.cgraph;
+import static smetana.core.Macro.dtnext;
+import static smetana.core.Macro.dtfirst;
 import static gen.lib.cdt.dtsize__c.dtsize_;
 import static gen.lib.cdt.dtview__c.dtview;
 import static gen.lib.cgraph.apply__c.agapply;
@@ -186,12 +188,18 @@ LEAVING("dbhw2q2jfsz9qwawchy0hxj4i","agnewsym");
 
 //3 5s4tpjeh3jwf722izjq6cm6rq
 // static void agcopydict(Dict_t * src, Dict_t * dest, Agraph_t * g, int kind) 
-@Unused
+// Ported for dot2_rank (newrank=true), which opens a second root graph.
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="agcopydict", key="5s4tpjeh3jwf722izjq6cm6rq", definition="static void agcopydict(Dict_t * src, Dict_t * dest, Agraph_t * g, int kind)")
-public static Object agcopydict(Object... arg_) {
-UNSUPPORTED("5x2q9spbx7y0k6l59z6oy8cuc"); // static void agcopydict(Dict_t * src, Dict_t * dest, Agraph_t * g, int kind)
-
-throw new UnsupportedOperationException();
+public static void agcopydict(Globals zz, ST_dt_s src, ST_dt_s dest, ST_Agraph_s g, int kind) {
+    ST_Agsym_s sym, newsym; //     Agsym_t *sym, *newsym;
+    //     assert(dtsize(dest) == 0);
+    for (sym = (ST_Agsym_s) dtfirst(zz, src); sym!=null; //     for (sym = (Agsym_t *) dtfirst(src); sym;
+	 sym = (ST_Agsym_s) dtnext(zz, src, sym)) { // 	 sym = (Agsym_t *) dtnext(src, sym)) {
+	newsym = agnewsym(zz, g, sym.name, sym.defval, sym.id, kind); // 	newsym = agnewsym(g, sym->name, sym->defval, sym->id, kind);
+	newsym.print = sym.print; // 	newsym->print = sym->print;
+	newsym.fixed = sym.fixed; // 	newsym->fixed = sym->fixed;
+	dtinsert(zz, dest, newsym); // 	dtinsert(dest, newsym);
+    } //     }
 }
 
 
@@ -218,9 +226,9 @@ try {
 	    /* it's not ok to dtview here for several reasons. the proto
 	       graph could change, and the sym indices don't match */
 	    parent_dd = agdatadict(zz.ProtoGraph, false);
-	    agcopydict(parent_dd.dict_n, dd.dict_n, g, AGNODE);
-	    agcopydict(parent_dd.dict_e, dd.dict_e, g, AGEDGE);
-	    agcopydict(parent_dd.dict_g, dd.dict_g, g, AGRAPH);
+	    agcopydict(zz, parent_dd.dict_n, dd.dict_n, g, AGNODE);
+	    agcopydict(zz, parent_dd.dict_e, dd.dict_e, g, AGEDGE);
+	    agcopydict(zz, parent_dd.dict_g, dd.dict_g, g, AGRAPH);
 	}
     }
     return dd;

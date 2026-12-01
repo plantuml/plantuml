@@ -348,6 +348,43 @@ final public class Macro {
 		((ST_Agraphinfo_t) g.data).label = v;
 	}
 
+	// #define GD_level(g) (((Agraphinfo_t*)AGDATA(g))->level)
+	public static int GD_level(ST_Agraph_s g) {
+		return ((ST_Agraphinfo_t) g.data).level;
+	}
+
+	public static void GD_level(ST_Agraph_s g, int v) {
+		((ST_Agraphinfo_t) g.data).level = v;
+	}
+
+	// #define GD_minrep(g) (((Agraphinfo_t*)AGDATA(g))->minrep)
+	public static ST_Agnode_s GD_minrep(ST_Agraph_s g) {
+		return ((ST_Agraphinfo_t) g.data).minrep;
+	}
+
+	public static void GD_minrep(ST_Agraph_s g, ST_Agnode_s v) {
+		((ST_Agraphinfo_t) g.data).minrep = v;
+	}
+
+	// #define GD_maxrep(g) (((Agraphinfo_t*)AGDATA(g))->maxrep)
+	public static ST_Agnode_s GD_maxrep(ST_Agraph_s g) {
+		return ((ST_Agraphinfo_t) g.data).maxrep;
+	}
+
+	public static void GD_maxrep(ST_Agraph_s g, ST_Agnode_s v) {
+		((ST_Agraphinfo_t) g.data).maxrep = v;
+	}
+
+	// #define GD_has_sourcerank(g)	(((Agraphinfo_t*)AGDATA(g))->has_sourcerank)
+	public static void GD_has_sourcerank(ST_Agraph_s g, boolean v) {
+		((ST_Agraphinfo_t) g.data).has_sourcerank = v;
+	}
+
+	// #define GD_has_sinkrank(g)	(((Agraphinfo_t*)AGDATA(g))->has_sinkrank)
+	public static void GD_has_sinkrank(ST_Agraph_s g, boolean v) {
+		((ST_Agraphinfo_t) g.data).has_sinkrank = v;
+	}
+
 	// #define GD_leader(g) (((Agraphinfo_t*)AGDATA(g))->leader)
 	public static ST_Agnode_s GD_leader(ST_Agraph_s g) {
 		return ((ST_Agraphinfo_t) g.data).leader;
@@ -811,6 +848,33 @@ final public class Macro {
 
 	public static void ND_priority(ST_Agnode_s n, int v) {
 		((ST_Agnodeinfo_t) n.data).priority = v;
+	}
+
+	// #define ND_rep(n) (((Agnodeinfo_t*)AGDATA(n))->rep)
+	public static ST_Agnode_s ND_rep(ST_Agnode_s n) {
+		return ((ST_Agnodeinfo_t) n.data).rep;
+	}
+
+	public static void ND_rep(ST_Agnode_s n, ST_Agnode_s v) {
+		((ST_Agnodeinfo_t) n.data).rep = v;
+	}
+
+	// #define ND_set(n) (((Agnodeinfo_t*)AGDATA(n))->set)
+	public static ST_Agnode_s ND_set(ST_Agnode_s n) {
+		return ((ST_Agnodeinfo_t) n.data).set;
+	}
+
+	public static void ND_set(ST_Agnode_s n, ST_Agnode_s v) {
+		((ST_Agnodeinfo_t) n.data).set = v;
+	}
+
+	// #define ND_hops(n) (((Agnodeinfo_t*)AGDATA(n))->hops)
+	public static int ND_hops(ST_Agnode_s n) {
+		return ((ST_Agnodeinfo_t) n.data).hops;
+	}
+
+	public static void ND_hops(ST_Agnode_s n, int v) {
+		((ST_Agnodeinfo_t) n.data).hops = v;
 	}
 
 	// #define ND_rank(n) (((Agnodeinfo_t*)AGDATA(n))->rank)
