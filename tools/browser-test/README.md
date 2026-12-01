@@ -246,3 +246,30 @@ each other. Callbacks cannot stop the engine: a failure with no `onError` (`unde
 reported with `console.error` without calling `onError` for the same request. Only sequence
 diagrams are used, so the page does not load `viz-global.js`.
 `node check-render-queue.js target=...`.
+
+## check-github-integration-worker-poc.js
+
+Checks the message handling of the web-worker GitHub integration demo
+(`src/main/teavm/web/github-integration-web-worker-poc.html`), which renders each diagram in a
+hidden srcdoc iframe and receives the SVG back through `postMessage`. The page is always the one
+in the source tree; only the engine comes from `target`, which must also hold `viz-global.js`.
+Requests to other origins (the page links web fonts) are aborted, so no network is needed.
+
+The page is opened by another window that keeps posting forged replies to it, carrying the exact
+`requestId` a real reply would (`Date.now()` is frozen in the top frame only), and forged render
+requests into its worker iframes through `frames[i]`. The iframes import a stand-in
+`plantuml.js` that re-exports the engine and counts the forged requests they receive. Two probes
+prove that forgeries reached every render while the page waited for its real reply, and every
+iframe while it was listening. Both diagrams must still be drawn by the engine, no forged reply
+or forged diagram may be displayed, and no worker iframe may answer a forged request. The
+highlighted code sample, the part people copy, must show both source checks, and no `'*'` target
+origin may appear in the page's scripts or in its sample. The scripts are read from the page's DOM
+(the injected recorder excluded), and both of the page's `postMessage` calls must be among them,
+so the scan cannot pass with nothing scanned.
+
+A failed forgery or source check usually means a guard was removed from the page's code or from
+its sample. If the `postMessage` calls are not among the scripts scanned, the page's code moved
+out of reach of the scan (for instance into a file loaded by `src`), not a guard. A failed probe
+means the attack did not overlap the renders, so nothing was proven either way. Exit code 2 is a
+harness error (a missing engine file, a crash), not a failed check.
+`node check-github-integration-worker-poc.js target=...`.
