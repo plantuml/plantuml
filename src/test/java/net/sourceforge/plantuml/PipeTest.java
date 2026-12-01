@@ -27,7 +27,6 @@ import net.sourceforge.plantuml.cli.CliOptions;
 import net.sourceforge.plantuml.cli.CliParser;
 import net.sourceforge.plantuml.cli.CliParsingException;
 import net.sourceforge.plantuml.cli.ExitStatus;
-import net.sourceforge.plantuml.error.PSystemError;
 
 @Isolated
 @Execution(ExecutionMode.SAME_THREAD)
@@ -41,8 +40,6 @@ class PipeTest {
 
 	@BeforeEach
 	void setup() {
-		PSystemError.disableTimeBasedErrorDecorations();
-
 		errorStatus = ExitStatus.init();
 
 		baos = new ByteArrayOutputStream();

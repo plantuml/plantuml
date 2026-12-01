@@ -1,0 +1,15 @@
+---
+output: svg
+expected-description: (Dot)
+---
+@startdot
+digraph G {
+  rankdir=BT;
+  node [shape=record];
+  a [label="<x> x|{<l> left|<r> right}|<y> y"];
+  b [label="<p> p|{q|{<s> s|t}}"];
+  a:l -> b:s;
+  a:y -> b:p;
+  a:r:s -> b;
+}
+@enddot

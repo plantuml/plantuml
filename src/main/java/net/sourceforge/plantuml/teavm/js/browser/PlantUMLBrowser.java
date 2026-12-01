@@ -226,17 +226,19 @@ public class PlantUMLBrowser {
 		private final boolean darkMode;
 		private final int maxSvgSize;
 		private final FileFormat textFormat;
+		private final VegaOptions vega;
 		private String svg;
 		private Throwable failure;
 
 		private CallbackJob(String[] lines, StringCallback onSuccess, StringCallback onError, boolean darkMode,
-				int maxSvgSize, FileFormat textFormat) {
+				int maxSvgSize, FileFormat textFormat, VegaOptions vega) {
 			this.lines = lines;
 			this.onSuccess = onSuccess;
 			this.onError = onError;
 			this.darkMode = darkMode;
 			this.maxSvgSize = maxSvgSize;
 			this.textFormat = textFormat;
+			this.vega = vega;
 		}
 
 		@Override
@@ -244,7 +246,10 @@ public class PlantUMLBrowser {
 			svg = null;
 			failure = null;
 			try {
-				if (textFormat != null) {
+				if (textFormat == FileFormat.SVG_DETERMINISTIC) {
+					// null: discarded attempt, which is never delivered
+					svg = buildVegaSvg(lines, darkMode, vega);
+				} else if (textFormat != null) {
 					// null: discarded attempt, which is never delivered
 					svg = buildText(lines, textFormat);
 				} else {
@@ -317,6 +322,8 @@ public class PlantUMLBrowser {
 	 */
 	@JSExport
 	public static void render(String[] lines, String elementId, JSObject options) {
+		if (resolveFormat(options) == FileFormat.SVG_DETERMINISTIC)
+			throw new IllegalArgumentException("The svg-vega format is only available with renderToString");
 		RenderQueue.submit(
 				new ElementJob(lines, elementId, isDark(options), resolveMaxSvgSize(options), resolveFormat(options)));
 	}
@@ -348,8 +355,10 @@ public class PlantUMLBrowser {
 	@JSExport
 	public static void renderToString(String[] lines, StringCallback onSuccess, StringCallback onError,
 			JSObject options) {
+		final FileFormat format = resolveFormat(options);
+		final VegaOptions vega = format == FileFormat.SVG_DETERMINISTIC ? new VegaOptions(options) : null;
 		RenderQueue.submit(new CallbackJob(lines, onSuccess, onError, isDark(options), resolveMaxSvgSize(options),
-				resolveFormat(options)));
+				format, vega));
 	}
 
 	// =========================================================================
@@ -394,6 +403,8 @@ public class PlantUMLBrowser {
 			return FileFormat.UTXT;
 		if (format.equals("preproc"))
 			return FileFormat.PREPROC;
+		if (format.equals("svg-vega"))
+			return FileFormat.SVG_DETERMINISTIC;
 		throw new IllegalArgumentException("Unknown format: " + format + " (expected svg, atxt, utxt or preproc)");
 	}
 
@@ -477,6 +488,79 @@ public class PlantUMLBrowser {
 
 		return svg;
 	}
+
+	/**
+	 * The options of the {@code "svg-vega"} format, read when the request is made.
+	 */
+	private static final class VegaOptions {
+		private final int decimal;
+		private final boolean smetana;
+
+		private VegaOptions(JSObject options) {
+			this.decimal = extractInt(options, "decimal");
+			this.smetana = extractBoolean(options, "smetana");
+		}
+	}
+
+	@JSBody(params = { "opts", "name" }, script = "return (opts && typeof opts[name] === 'number') ? opts[name] : -1;")
+	private static native int extractInt(JSObject opts, String name);
+
+	@JSBody(params = { "opts", "name" }, script = "return !!(opts && opts[name] === true);")
+	private static native boolean extractBoolean(JSObject opts, String name);
+
+	/**
+	 * Renders every image of the diagram as the Vega tests do on the JVM
+	 * ({@code VegaInputFile}) and the C build does with {@code --svg-vega}: a
+	 * deterministic SVG (text measured with {@code StringBounderFromWidthTable},
+	 * not with the fonts of the browser), through the same exporter
+	 * ({@code TextBlockExporter.exportSvgTo}), so that the output can be compared
+	 * with the reference files of the Vega tests. It is meant for the
+	 * non-regression tests ({@code tools/vega-js}), not for display.
+	 * <p>
+	 * Options: {@code dark} (as {@code dark: true} in a Vega header),
+	 * {@code decimal} (as {@code decimal: N}) and {@code smetana} (the layout of
+	 * the Vega tests, which set {@code TitledDiagram.FORCE_SMETANA}).
+	 * <p>
+	 * The result is a JSON object: {@code {"images": ["<svg...", ...]}}, or
+	 * <code>null</code> when the attempt missed a resource and is going to be
+	 * discarded (see {@link RenderQueue}).
+	 */
+	private static String buildVegaSvg(String[] lines, boolean darkMode, VegaOptions vega) throws Exception {
+		final boolean previous = TitledDiagram.FORCE_SMETANA;
+		TitledDiagram.FORCE_SMETANA = vega.smetana;
+		try {
+			final Diagram diagram = PSystemBuilderJs.getInstance().createDiagram(lines);
+			if (PendingResources.hasMissing())
+				return null;
+
+			if (diagram instanceof UgDiagram == false)
+				throw new RuntimeException("Unsupported diagram type for svg-vega: " + diagram.getClass().getSimpleName());
+
+			FileFormatOption option = new FileFormatOption(FileFormat.SVG_DETERMINISTIC);
+			if (vega.decimal >= 0)
+				option = option.withDecimal(vega.decimal);
+			if (darkMode)
+				option = option.withColorMapper(ColorMapper.DARK_MODE);
+
+			final StringBuilder json = new StringBuilder("{\"images\":[");
+			final int nb = diagram.getNbImages();
+			for (int i = 0; i < nb; i++) {
+				final ByteArrayOutputStream os = new ByteArrayOutputStream();
+				((UgDiagram) diagram).exportSvg(os, i, option);
+				if (PendingResources.hasMissing())
+					return null;
+				if (i > 0)
+					json.append(',');
+				json.append(jsonString(new String(os.toByteArray(), StandardCharsets.UTF_8)));
+			}
+			return json.append("]}").toString();
+		} finally {
+			TitledDiagram.FORCE_SMETANA = previous;
+		}
+	}
+
+	@JSBody(params = "s", script = "return JSON.stringify(s);")
+	private static native String jsonString(String s);
 
 	/**
 	 * Parses and renders PlantUML source lines as text (ATXT or UTXT), or gives

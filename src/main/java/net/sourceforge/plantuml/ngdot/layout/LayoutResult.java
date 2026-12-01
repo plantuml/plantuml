@@ -35,6 +35,7 @@
  */
 package net.sourceforge.plantuml.ngdot.layout;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -99,10 +100,19 @@ public final class LayoutResult {
 
 		private final XPoint2D center;
 		private final XDimension2D size;
+		private final RecordBox record;
 
-		NodeBox(XPoint2D center, XDimension2D size) {
+		NodeBox(XPoint2D center, XDimension2D size, RecordBox record) {
 			this.center = center;
 			this.size = size;
+			this.record = record;
+		}
+
+		/**
+		 * For a {@code record} node, where its fields are, or {@code null}.
+		 */
+		public RecordBox getRecord() {
+			return record;
 		}
 
 		public XPoint2D getCenter() {
@@ -195,6 +205,43 @@ public final class LayoutResult {
 		 */
 		public XPoint2D getLabelCenter() {
 			return labelCenter;
+		}
+
+	}
+
+	/**
+	 * A field of a {@code record} node, as placed by Smetana: its box and, for
+	 * a list of fields, its children in the order of the label.
+	 */
+	public static final class RecordBox {
+
+		private final XPoint2D topLeft;
+		private final XDimension2D size;
+		private final List<RecordBox> children = new ArrayList<RecordBox>();
+
+		RecordBox(XPoint2D topLeft, XDimension2D size) {
+			this.topLeft = topLeft;
+			this.size = size;
+		}
+
+		void add(RecordBox child) {
+			children.add(child);
+		}
+
+		public XPoint2D getTopLeft() {
+			return topLeft;
+		}
+
+		public XDimension2D getSize() {
+			return size;
+		}
+
+		public XPoint2D getCenter() {
+			return new XPoint2D(topLeft.getX() + size.getWidth() / 2, topLeft.getY() + size.getHeight() / 2);
+		}
+
+		public List<RecordBox> getChildren() {
+			return Collections.unmodifiableList(children);
 		}
 
 	}

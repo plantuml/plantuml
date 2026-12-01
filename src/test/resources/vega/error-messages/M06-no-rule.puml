@@ -1,0 +1,10 @@
+---
+output: svg
+expected-status: 400
+# Minute 2, no "arecibo" in the source: no rule matches, no message
+clock: "2026-12-02 10:02"
+---
+@startuml
+Alice -> Bob : hi
+foo bar baz qux
+@enduml

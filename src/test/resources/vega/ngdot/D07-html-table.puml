@@ -1,0 +1,16 @@
+---
+output: svg
+expected-description: (Dot)
+---
+@startdot
+digraph H {
+  node [shape=plaintext];
+  a [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0">
+    <TR><TD BGCOLOR="lightblue"><B>User</B></TD></TR>
+    <TR><TD ALIGN="LEFT">id: int</TD></TR>
+    <TR><TD ALIGN="LEFT">name: string</TD></TR>
+  </TABLE>>];
+  b [label=<<TABLE><TR><TD>Order</TD></TR></TABLE>>];
+  a -> b [label="places"];
+}
+@enddot

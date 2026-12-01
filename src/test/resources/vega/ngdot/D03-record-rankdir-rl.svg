@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DOT" height="107px" preserveAspectRatio="none" style="width:198px;height:107px;background:#FFFFFF;" version="1.1" viewBox="0 0 198 107" width="198px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <rect fill="#F1F1F1" height="66" style="stroke:#181818;stroke-width:0.5;" width="79" x="104" y="14.5"/>
+    <text fill="#000" font-size="14" x="140" y="29.389">x</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="104" x2="183" y1="36.5" y2="36.5"/>
+    <text fill="#000" font-size="14" textLength="18.637" x="112.181" y="51.389">left</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="139" x2="139" y1="36.5" y2="58.5"/>
+    <text fill="#000" font-size="14" textLength="27.213" x="147.394" y="51.389">right</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="104" x2="183" y1="58.5" y2="58.5"/>
+    <text fill="#000" font-size="14" x="140" y="73.389">y</text>
+    <rect fill="#F1F1F1" height="66" style="stroke:#181818;stroke-width:0.5;" width="54" x="14" y="25.5"/>
+    <text fill="#000" font-size="14" x="37.106" y="40.389">p</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="14" x2="68" y1="47.5" y2="47.5"/>
+    <text fill="#000" font-size="14" x="24.106" y="73.389">q</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="42" x2="42" y1="47.5" y2="91.5"/>
+    <text fill="#000" font-size="14" x="51.5" y="62.389">s</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="42" x2="68" y1="69.5" y2="69.5"/>
+    <text fill="#000" font-size="14" x="53.075" y="84.389">t</text>
+    <path d="M104,47.5 C91.233,47.5 86.73,53.906 77.878,56.941" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="77.332,53.484,68,58.5,78.423,60.398" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M104,69.5 C86.366,69.5 87.95,47.718 77.524,39.547" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="78.591,36.214,68,36.5,76.458,42.881" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M161.5,58.5 C161.5,58.5 113.393,58.5 78.225,58.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <polygon fill="#181818" points="78.225,55,68.225,58.5,78.225,62" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+  </g>
+</svg>

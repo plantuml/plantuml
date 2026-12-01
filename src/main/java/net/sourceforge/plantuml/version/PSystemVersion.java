@@ -92,28 +92,8 @@ public class PSystemVersion extends PlainStringsDiagram {
 		return getImage("logo.png");
 	}
 
-	public static PortableImage getTime01() {
-		return getImage("time01.png");
-	}
-
-	public static PortableImage getTime15() {
-		return getImage("time15.png");
-	}
-
 	public static PortableImage getPlantumlSmallIcon() {
 		return getImage("favicon.png");
-	}
-
-	public static PortableImage getArecibo() {
-		return getImage("arecibo.png");
-	}
-
-	public static PortableImage getDotc() {
-		return getImage("dotc.png");
-	}
-
-	public static PortableImage getDotd() {
-		return getImage("dotd.png");
 	}
 
 	private static PortableImage getImage(final String name) {

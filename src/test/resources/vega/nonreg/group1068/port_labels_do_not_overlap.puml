@@ -1,0 +1,27 @@
+---
+output: svg
+---
+@startuml
+' Issue #1068: neighbouring port labels must not overlap, and each marker must
+' stay centred under the link that reaches it.
+[thing1Comp]
+[thing2Comp]
+[thing3Comp]
+node core {
+  portin thing1Port
+  portin thing2Port
+  portin thing3Port
+  portout thing41
+  portout thing52
+  portout thing63
+}
+[thing4Comp]
+[thing5Comp]
+[thing6Comp]
+[thing1Comp] --> thing1Port
+[thing2Comp] --> thing2Port
+[thing3Comp] --> thing3Port
+thing41 --> [thing4Comp]
+thing52 --> [thing5Comp]
+thing63 --> [thing6Comp]
+@enduml

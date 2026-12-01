@@ -64,7 +64,9 @@ public enum NodeShape {
 	DOUBLECIRCLE(Outline.ELLIPSE, true, 0), //
 	POINT(Outline.ELLIPSE, true, 0), //
 	DIAMOND(Outline.ELLIPSE, false, 4), //
-	PLAINTEXT(Outline.BOX, false, 0);
+	PLAINTEXT(Outline.BOX, false, 0), //
+	RECORD(Outline.BOX, false, 0), //
+	MRECORD(Outline.BOX, false, 0);
 
 	private static final double SQRT2 = Math.sqrt(2);
 
@@ -106,6 +108,10 @@ public enum NodeShape {
 			return DIAMOND;
 		if (s.equals("plaintext") || s.equals("plain") || s.equals("none"))
 			return PLAINTEXT;
+		if (s.equals("record"))
+			return RECORD;
+		if (s.equals("mrecord"))
+			return MRECORD;
 		return null;
 	}
 
@@ -135,6 +141,11 @@ public enum NodeShape {
 		if (outline == Outline.BOX)
 			return Math.abs(dx) <= a && Math.abs(dy) <= b;
 		return (dx * dx) / (a * a) + (dy * dy) / (b * b) <= 1;
+	}
+
+	/** {@code true} for {@code record} and {@code Mrecord}. */
+	public boolean isRecord() {
+		return this == RECORD || this == MRECORD;
 	}
 
 	public boolean hasLabel() {
@@ -226,14 +237,14 @@ public enum NodeShape {
 
 	// Graphviz default margin: 0.11 x 0.055 inch on each side, i.e. 16 x 8 points
 	// in total. A "margin" attribute gives the margin of each side, in inches.
-	private static double marginX(DotAttributes attributes) {
+	static double marginX(DotAttributes attributes) {
 		final String margin = attributes.getString("margin");
 		if (margin == null)
 			return 16;
 		return 2 * 72 * DotNumbers.parse(margin, 0.11);
 	}
 
-	private static double marginY(DotAttributes attributes) {
+	static double marginY(DotAttributes attributes) {
 		final String margin = attributes.getString("margin");
 		if (margin == null)
 			return 8;
@@ -284,12 +295,16 @@ public enum NodeShape {
 		switch (this) {
 		case BOX:
 		case PLAINTEXT:
+		case RECORD:
 			if (rounded)
 				ug.draw(URectangle.build(size).rounded(Math.min(24, Math.min(w, h))));
 			else
 				ug.draw(URectangle.build(size));
 			if (diagonals && index == 0)
 				drawDiagonals(ug, w, h);
+			break;
+		case MRECORD:
+			ug.draw(URectangle.build(size).rounded(Math.min(24, Math.min(w, h))));
 			break;
 		case DIAMOND:
 			final UPolygon polygon = new UPolygon();

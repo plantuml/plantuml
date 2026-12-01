@@ -1,0 +1,10 @@
+---
+output: utxt
+expected-status: 400
+# The text outputs show the error only, even at a minute with a rule
+clock: "2026-12-02 10:01"
+---
+@startuml
+Alice -> Bob : hi
+foo bar baz qux
+@enduml

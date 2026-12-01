@@ -42,10 +42,10 @@ import net.sourceforge.plantuml.FileFormatOption;
 import net.sourceforge.plantuml.UgDiagram;
 import net.sourceforge.plantuml.core.DiagramDescription;
 import net.sourceforge.plantuml.core.UmlSource;
-import net.sourceforge.plantuml.donors.PSystemDonors;
 import net.sourceforge.plantuml.klimt.geom.VerticalAlignment;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.TextBlockHorizontal;
+import net.sourceforge.plantuml.openiconic.PSystemListOpenIconic;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 
 public class PSystemListArchimateSprites extends UgDiagram {
@@ -72,7 +72,7 @@ public class PSystemListArchimateSprites extends UgDiagram {
 				}
 
 		}
-		final List<TextBlock> cols = PSystemDonors.getCols(lines, 4, 0);
+		final List<TextBlock> cols = PSystemListOpenIconic.getCols(lines, 4, 0);
 		return new TextBlockHorizontal(cols, VerticalAlignment.TOP);
 	}
 

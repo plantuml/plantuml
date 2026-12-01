@@ -1,0 +1,10 @@
+---
+output: svg
+expected-status: 400
+# Minute 30: GitHub Sponsors comes before Arecibo in messages.yaml, so it wins
+clock: "2026-12-02 10:30"
+---
+@startuml
+Alice -> Bob : hi
+arecibo bar baz qux
+@enduml

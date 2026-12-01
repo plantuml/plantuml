@@ -732,10 +732,10 @@ try {
 	if(s!=null)
 		cp= strchr(s,':');
     if (cp!=null) {
-	UNSUPPORTED("cbuf05ko7kaxq2n9zw35l5v2h"); // 	*cp = '\0';
-	UNSUPPORTED("7ofc3q8txvlvus6qwefbnbaxu"); // 	pt = pf(n, s, cp+1);
-	UNSUPPORTED("971i954brvgqb35cftazlqhon"); // 	*cp = ':';
-	UNSUPPORTED("2o9oidtrr5gspl1dh6vnz7mlz"); // 	pt.name = cp+1;
+	cp.setCharAt(0, '\0'); // 	*cp = '\0';
+	pt.___((ST_port) pf.exe(zz, n, s, cp.plus_(1))); // 	pt = pf(n, s, cp+1);
+	cp.setCharAt(0, ':'); // 	*cp = ':';
+	pt.name = cp.plus_(1); // 	pt.name = cp+1;
     }
     else
 	pt.___((ST_port) pf.exe(zz, n, s, null));

@@ -5,6 +5,26 @@
     <text fill="#000" font-size="14" textLength="64.575" x="34.712" y="72.889">process #1</text>
     <rect fill="none" height="290" style="stroke:#181818;stroke-width:1;" width="81" x="141" y="58"/>
     <text fill="#000" font-size="14" textLength="64.575" x="149.212" y="72.889">process #2</text>
+    <ellipse cx="77" cy="106" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="14" textLength="15.575" x="69.213" y="109.889">a0</text>
+    <ellipse cx="77" cy="178" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="14" textLength="15.575" x="69.213" y="181.889">a1</text>
+    <ellipse cx="77" cy="250" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="14" textLength="15.575" x="69.213" y="253.889">a2</text>
+    <ellipse cx="77" cy="322" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="14" textLength="15.575" x="69.213" y="325.889">a3</text>
+    <ellipse cx="181" cy="106" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="14" textLength="15.575" x="173.213" y="109.889">b0</text>
+    <ellipse cx="184" cy="178" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="14" textLength="15.575" x="176.213" y="181.889">b1</text>
+    <ellipse cx="187" cy="250" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="14" textLength="15.575" x="179.213" y="253.889">b2</text>
+    <ellipse cx="176" cy="322" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="14" textLength="15.575" x="168.213" y="325.889">b3</text>
+    <ellipse cx="129" cy="32" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="14" textLength="27.125" x="115.438" y="35.889">start</text>
+    <ellipse cx="126" cy="394" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="14" textLength="23.363" x="114.319" y="397.889">end</text>
     <path d="M77,124.303 C77,132.02 77,141.293 77,149.896" fill="none" style="stroke:#181818;stroke-width:1;"/>
     <polygon fill="#181818" points="73.5,149.896,77,159.896,80.5,149.896" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
     <path d="M77,196.303 C77,204.02 77,213.293 77,221.896" fill="none" style="stroke:#181818;stroke-width:1;"/>
@@ -31,25 +51,5 @@
     <polygon fill="#181818" points="106.554,371.323,115.156,377.508,112.288,367.309" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
     <path d="M164.903,338.535 C158.434,347.593 150.143,359.2 142.878,369.371" fill="none" style="stroke:#181818;stroke-width:1;"/>
     <polygon fill="#181818" points="140.03,367.336,137.066,377.508,145.726,371.405" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <ellipse cx="77" cy="106" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="14" textLength="15.575" x="69.213" y="109.889">a0</text>
-    <ellipse cx="77" cy="178" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="14" textLength="15.575" x="69.213" y="181.889">a1</text>
-    <ellipse cx="77" cy="250" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="14" textLength="15.575" x="69.213" y="253.889">a2</text>
-    <ellipse cx="77" cy="322" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="14" textLength="15.575" x="69.213" y="325.889">a3</text>
-    <ellipse cx="181" cy="106" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="14" textLength="15.575" x="173.213" y="109.889">b0</text>
-    <ellipse cx="184" cy="178" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="14" textLength="15.575" x="176.213" y="181.889">b1</text>
-    <ellipse cx="187" cy="250" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="14" textLength="15.575" x="179.213" y="253.889">b2</text>
-    <ellipse cx="176" cy="322" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="14" textLength="15.575" x="168.213" y="325.889">b3</text>
-    <ellipse cx="129" cy="32" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="14" textLength="27.125" x="115.438" y="35.889">start</text>
-    <ellipse cx="126" cy="394" fill="#F1F1F1" rx="27" ry="18" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="14" textLength="23.363" x="114.319" y="397.889">end</text>
   </g>
 </svg>

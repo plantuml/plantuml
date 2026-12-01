@@ -1,0 +1,10 @@
+---
+output: svg
+expected-status: 400
+# Minute 1: the Patreon rule, above and below the error
+clock: "2026-12-02 10:01"
+---
+@startuml
+Alice -> Bob : hi
+foo bar baz qux
+@enduml

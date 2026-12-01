@@ -39,14 +39,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.sourceforge.plantuml.klimt.UTranslate;
-import net.sourceforge.plantuml.klimt.creole.CreoleMode;
-import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
-import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
+import net.sourceforge.plantuml.klimt.shape.UText;
 import net.sourceforge.plantuml.style.ISkinSimple;
 
 /**
@@ -104,7 +102,7 @@ public final class DotLabel implements TextBlock {
 			ISkinSimple skinParam) {
 		// An empty line still takes the height of a line
 		final String s = text.length() == 0 ? " " : text.toString();
-		lines.add(Display.create(s).create7(font, HorizontalAlignment.LEFT, skinParam, CreoleMode.NO_CREOLE));
+		lines.add(new Line(s, font));
 		justifications.add(justification);
 		text.setLength(0);
 	}
@@ -165,8 +163,16 @@ public final class DotLabel implements TextBlock {
 
 	@Override
 	public void drawU(UGraphic ug) {
+		drawU(ug, calculateDimension(ug.getStringBounder()).getWidth());
+	}
+
+	/**
+	 * Draws the lines in a space of the given width, which may be larger than
+	 * the label: the lines ending with {@code \l} go to its left side, those
+	 * ending with {@code \r} to its right side, the others to its middle.
+	 */
+	public void drawU(UGraphic ug, double width) {
 		final StringBounder stringBounder = ug.getStringBounder();
-		final double width = calculateDimension(stringBounder).getWidth();
 		double y = 0;
 		for (int i = 0; i < lines.size(); i++) {
 			final TextBlock line = lines.get(i);
@@ -179,6 +185,35 @@ public final class DotLabel implements TextBlock {
 			line.drawU(ug.apply(new UTranslate(x, y)));
 			y += dim.getHeight();
 		}
+	}
+
+	/**
+	 * One line of text, drawn as it is: unlike a PlantUML display, no markup
+	 * ({@code <b>}, {@code <color>}...) is interpreted, as in Graphviz.
+	 */
+	private static final class Line implements TextBlock {
+
+		private final String text;
+		private final FontConfiguration font;
+
+		Line(String text, FontConfiguration font) {
+			this.text = text;
+			this.font = font;
+		}
+
+		@Override
+		public XDimension2D calculateDimension(StringBounder stringBounder) {
+			return stringBounder.calculateDimension(font.getFont(), text);
+		}
+
+		@Override
+		public void drawU(UGraphic ug) {
+			final StringBounder stringBounder = ug.getStringBounder();
+			final double height = calculateDimension(stringBounder).getHeight();
+			final double descent = stringBounder.getDescent(font.getFont(), text);
+			ug.apply(UTranslate.dy(height - descent)).draw(UText.build(text, font));
+		}
+
 	}
 
 }

@@ -1750,7 +1750,7 @@ private static void pos_reclbl_(ST_field_t f, final ST_pointf ul, int sides) {
 	    } else {
 		if (i == 0) {
 		    if (i == last)
-UNSUPPORTED("rvq6ubzk0rezd88243ailv84"); // 			mask = TOP | BOTTOM | RIGHT | LEFT;
+			mask = TOP | BOTTOM | RIGHT | LEFT; // 			mask = TOP | BOTTOM | RIGHT | LEFT;
 		    else
 			mask = TOP | RIGHT | LEFT;
 		} else if (i == last)
@@ -1943,6 +1943,23 @@ LEAVING("1f7b6eq3csywqv96raw75jqxr","record_inside_");
 
 
 
+// static boxf flip_rec_boxf(boxf b, pointf p)
+@Original(version="2.38.0", path="lib/common/shapes.c", name="flip_rec_boxf", key="", definition="static boxf flip_rec_boxf(boxf b, pointf p)")
+private static ST_boxf flip_rec_boxf(ST_boxf b, ST_pointf p) {
+    final ST_boxf r = new ST_boxf(); //     boxf r;
+    /* flip box */
+    r.UR.x = b.UR.y; //     r.UR.x = b.UR.y;
+    r.UR.y = b.UR.x; //     r.UR.y = b.UR.x;
+    r.LL.x = b.LL.y; //     r.LL.x = b.LL.y;
+    r.LL.y = b.LL.x; //     r.LL.y = b.LL.x;
+    /* move box */
+    r.LL.x += p.x; //     r.LL.x += p.x;
+    r.LL.y += p.y; //     r.LL.y += p.y;
+    r.UR.x += p.x; //     r.UR.x += p.x;
+    r.UR.y += p.y; //     r.UR.y += p.y;
+    return r; //     return r;
+}
+
 public static CFunction record_path = new CFunctionAbstract("record_path") {
 	
 	public Object exe(Globals zz, Object... args) {
@@ -1963,13 +1980,13 @@ public static int record_path(ST_Agnode_s n, ST_port prt, int side, ST_boxf rv, 
 	    ls = (int) info.fld.get_(i).b.LL.x;
 	    rs = (int) info.fld.get_(i).b.UR.x;
 	} else {
-UNSUPPORTED("dm9w81fxfdqc5bhtaimpbisvl"); // 	    ls = info->fld[i]->b.LL.y;
-UNSUPPORTED("3sqtp996aa7m19wv9gwkrvav1"); // 	    rs = info->fld[i]->b.UR.y;
+	    ls = (int) info.fld.get_(i).b.LL.y; // 	    ls = info->fld[i]->b.LL.y;
+	    rs = (int) info.fld.get_(i).b.UR.y; // 	    rs = info->fld[i]->b.UR.y;
 	}
 	if (BETWEEN(ls, p.x, rs)) {
 	    /* FIXME: I don't understand this code */
 	    if (GD_flip(agraphof(n))) {
-UNSUPPORTED("8p9z8b0nypgkzi1b3k7sx0fyz"); // 		rv[0] = flip_rec_boxf(info->fld[i]->b, ND_coord(n));
+		rv.___(flip_rec_boxf(info.fld.get_(i).b, ND_coord(n))); // 		rv[0] = flip_rec_boxf(info->fld[i]->b, ND_coord(n));
 	    } else {
 		rv.LL.x = ND_coord(n).x + ls;
 		rv.LL.y = ND_coord(n).y - (ND_ht(n) / 2);
@@ -2326,17 +2343,17 @@ private static ST_point cvtPt_(final ST_pointf p, int rankdir) {
 	q.___(p);
 	break;
     case 2:
-UNSUPPORTED("drh1t5heo8w8z199n0vydnon7"); // 	q.x = p.x;
-UNSUPPORTED("1sp6xbp6wduyl3r6q3ki03lj"); // 	q.y = -p.y;
-UNSUPPORTED("6aw91xzjmqvmtdvt1di23af8y"); // 	break;
+	q.x = p.x; // 	q.x = p.x;
+	q.y = -p.y; // 	q.y = -p.y;
+	break; // 	break;
     case 1:
-UNSUPPORTED("aqxuqmimmi2id7ukk2b64x1in"); // 	q.y = p.x;
-UNSUPPORTED("djyedvti0u3rb22lyp3mp7i8n"); // 	q.x = -p.y;
-UNSUPPORTED("6aw91xzjmqvmtdvt1di23af8y"); // 	break;
+	q.y = p.x; // 	q.y = p.x;
+	q.x = -p.y; // 	q.x = -p.y;
+	break; // 	break;
     case 3:
-UNSUPPORTED("aqxuqmimmi2id7ukk2b64x1in"); // 	q.y = p.x;
-UNSUPPORTED("7d33c84ojx2qc6awisfs88pf5"); // 	q.x = p.y;
-UNSUPPORTED("6aw91xzjmqvmtdvt1di23af8y"); // 	break;
+	q.y = p.x; // 	q.y = p.x;
+	q.x = p.y; // 	q.x = p.y;
+	break; // 	break;
     }
     PF2P(q, Q);
     return Q;

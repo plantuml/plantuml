@@ -206,6 +206,15 @@ public abstract class UgDiagram extends AbstractDiagram {
 	}
 
 	/**
+	 * Exports one image as SVG (plain or deterministic), with the given options,
+	 * without referencing the drivers of the other formats: for the Vega tests
+	 * run on the browser engine, see {@link TextBlockExporter#exportSvgTo}.
+	 */
+	public ImageData exportSvg(OutputStream os, int index, FileFormatOption fileFormatOption) throws Exception {
+		return getExporter(index, fileFormatOption).exportSvgTo(os);
+	}
+
+	/**
 	 * Exports the first image as PNG without AWT, on a {@link RasterCanvas} the
 	 * factory creates: for the TeaVM C build, see
 	 * {@link TextBlockExporter#exportPngTo}.

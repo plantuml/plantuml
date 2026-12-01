@@ -1074,31 +1074,10 @@ public class TContext {
 		PathSystem saveImportedFiles = null;
 		try {
 			if (what.startsWith("<") && what.endsWith(">")) {
-				final String stdlibPath = what.substring(1, what.length() - 1);
 				saveImportedFiles = this.pathSystem;
-				if (TeaVM.isTeaVM()) {
-					final InputStream is = this.pathSystem.getTeaVMStdlibInputStream(what);
-					if (is != null) {
-						// The library's file is the engine's own: a relative include written
-						// in it must not reach the browser host (restored with the rest).
-						this.pathSystem = this.pathSystem.withoutHostFiles();
-						// The C build extracts the diagram of the file, as the JVM does
-						reader = TeaVM.isC() ? PreprocessorUtils.getReaderStdlibInclude(s, stdlibPath)
-								: ReadLineReader.create(new InputStreamReader(is), what);
-					}
-				} else {
-					InputFile tmp = this.pathSystem.getInputFile(what);
-					this.pathSystem = this.pathSystem.changeCurrentDirectory(tmp.getParentFolder());
-					reader = PreprocessorUtils.getReaderStdlibInclude(s, stdlibPath);
-				}
+				reader = openStdlibInclude(what, s);
 			} else if ((what.startsWith("http://") || what.startsWith("https://")) && TeaVM.isC() == false) {
-				if (!TeaVM.isTeaVM()) {
-					final SURL url = SURL.create(what);
-					if (url == null)
-						throw new EaterException("Cannot open URL", s);
-
-					reader = PreprocessorUtils.getReaderIncludeUrl(url, s, suf, charset);
-				}
+				reader = openUrlInclude(what, suf, s);
 			} else if (what.startsWith("[") && what.endsWith("]")) {
 				throw new IOException("To be finished");
 				// reader = PreprocessorUtils.getReaderNonstandardInclude(s, what.substring(1,
@@ -1122,21 +1101,7 @@ public class TContext {
 					if (used != null)
 						filesUsedCurrent.add(used);
 
-					try {
-						reader = DiagramDetector.extractFromFile(f2, "desc2", suf);
-					} catch (NumberFormatException | PatternSyntaxException e) {
-						throw new EaterException("cannot include " + what + "!" + suf, s);
-					}
-					if (reader instanceof DiagramExtractor && ((DiagramExtractor) reader).isFound() == false)
-						throw new EaterException("cannot include " + what + "!" + suf, s);
-
-					if (reader == null) {
-						final Reader tmp = f2.getReader(charset);
-						if (tmp == null)
-							throw new EaterException("Cannot include file", s);
-
-						reader = ReadLineReader.create(tmp, what, s.getLocation());
-					}
+					reader = openFileInclude(f2, what, suf, s);
 					saveImportedFiles = this.pathSystem;
 					this.pathSystem = this.pathSystem.withCurrentDir(f2.getParentFolder());
 					if (TeaVM.a())
@@ -1147,16 +1112,9 @@ public class TContext {
 			}
 			if (reader != null)
 				try {
-					final List<StringLocated> body = new ArrayList<>();
 					reader = new ReadLineWithYamlHeader(reader);
-					do {
-						final StringLocated sl = reader.readLine();
-						if (sl == null) {
-							executeLines(memory, body, null, false);
-							return;
-						}
-						body.add(sl);
-					} while (true);
+					executeIncludedLines(memory, reader);
+					return;
 				} finally {
 					if (saveImportedFiles != null)
 						this.pathSystem = saveImportedFiles;
@@ -1193,6 +1151,67 @@ public class TContext {
 	 */
 	private static boolean skipsFailedInclude() {
 		return PathSystem.isDiscardedTeaVMAttempt();
+	}
+
+	// Opens a "<library/file>" include. The caller has saved the path system, which
+	// this method may change (restored by the caller once the lines are executed).
+	private ReadLine openStdlibInclude(String what, StringLocated s) throws IOException {
+		final String stdlibPath = what.substring(1, what.length() - 1);
+		if (TeaVM.isTeaVM()) {
+			final InputStream is = this.pathSystem.getTeaVMStdlibInputStream(what);
+			if (is == null)
+				return null;
+
+			// The library's file is the engine's own: a relative include written
+			// in it must not reach the browser host (restored with the rest).
+			this.pathSystem = this.pathSystem.withoutHostFiles();
+			// The C build extracts the diagram of the file, as the JVM does
+			return TeaVM.isC() ? PreprocessorUtils.getReaderStdlibInclude(s, stdlibPath)
+					: ReadLineReader.create(new InputStreamReader(is), what);
+		}
+		final InputFile tmp = this.pathSystem.getInputFile(what);
+		this.pathSystem = this.pathSystem.changeCurrentDirectory(tmp.getParentFolder());
+		return PreprocessorUtils.getReaderStdlibInclude(s, stdlibPath);
+	}
+
+	private ReadLine openUrlInclude(String what, String suf, StringLocated s) throws IOException, EaterException {
+		if (TeaVM.isTeaVM())
+			return null;
+
+		final SURL url = SURL.create(what);
+		if (url == null)
+			throw new EaterException("Cannot open URL", s);
+
+		return PreprocessorUtils.getReaderIncludeUrl(url, s, suf, charset);
+	}
+
+	private ReadLine openFileInclude(InputFile f2, String what, String suf, StringLocated s)
+			throws IOException, EaterException {
+		ReadLine reader;
+		try {
+			reader = DiagramDetector.extractFromFile(f2, "desc2", suf);
+		} catch (NumberFormatException | PatternSyntaxException e) {
+			throw new EaterException("cannot include " + what + "!" + suf, s);
+		}
+		if (reader instanceof DiagramExtractor && ((DiagramExtractor) reader).isFound() == false)
+			throw new EaterException("cannot include " + what + "!" + suf, s);
+
+		if (reader == null) {
+			final Reader tmp = f2.getReader(charset);
+			if (tmp == null)
+				throw new EaterException("Cannot include file", s);
+
+			reader = ReadLineReader.create(tmp, what, s.getLocation());
+		}
+		return reader;
+	}
+
+	private void executeIncludedLines(TMemory memory, ReadLine reader) throws IOException, EaterException {
+		final List<StringLocated> body = new ArrayList<>();
+		StringLocated sl;
+		while ((sl = reader.readLine()) != null)
+			body.add(sl);
+		executeLines(memory, body, null, false);
 	}
 
 	public boolean isLegacyDefine(String functionName) {

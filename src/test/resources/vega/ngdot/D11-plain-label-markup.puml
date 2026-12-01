@@ -1,0 +1,12 @@
+---
+output: svg
+expected-description: (Dot)
+---
+@startdot
+digraph G {
+  // A label that is not HTML-like is drawn as it is
+  a [shape=box, label="<b>not bold</b> <color:red>not red"];
+  b [label="x < y && y > z"];
+  a -> b [label="<i>edge</i>"];
+}
+@enddot

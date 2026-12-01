@@ -36,9 +36,11 @@
 package net.sourceforge.plantuml.ngdot.layout;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
+import net.sourceforge.plantuml.ngdot.attr.RecordLabel;
 import net.sourceforge.plantuml.ngdot.model.DotEdge;
 import net.sourceforge.plantuml.ngdot.model.DotNode;
 import net.sourceforge.plantuml.ngdot.model.DotSubgraph;
@@ -62,6 +64,8 @@ public final class LayoutInput {
 	private final Map<DotEdge, Double> headArrows = new HashMap<DotEdge, Double>();
 	private final Map<DotSubgraph, XDimension2D> clusterLabels = new HashMap<DotSubgraph, XDimension2D>();
 	private final Map<DotNode, NodeContour> contours = new HashMap<DotNode, NodeContour>();
+	private final Map<DotNode, RecordLabel> records = new HashMap<DotNode, RecordLabel>();
+	private final Map<DotNode, List<XDimension2D>> recordFieldSizes = new HashMap<DotNode, List<XDimension2D>>();
 
 	public void setNode(DotNode node, XDimension2D size, Outline outline) {
 		nodeSizes.put(node, size);
@@ -87,6 +91,26 @@ public final class LayoutInput {
 
 	public NodeContour getContour(DotNode node) {
 		return contours.get(node);
+	}
+
+	/**
+	 * Declares a {@code record} node. Its size, given by {@link #setNode}, is
+	 * then only a minimum: Smetana makes it large enough for its fields.
+	 *
+	 * @param fieldSizes the size of each text field, margins included, in the
+	 *                   order of {@link RecordLabel#getLeaves()}
+	 */
+	public void setRecord(DotNode node, RecordLabel label, List<XDimension2D> fieldSizes) {
+		records.put(node, label);
+		recordFieldSizes.put(node, fieldSizes);
+	}
+
+	public RecordLabel getRecord(DotNode node) {
+		return records.get(node);
+	}
+
+	public List<XDimension2D> getRecordFieldSizes(DotNode node) {
+		return recordFieldSizes.get(node);
 	}
 
 	public void setEdgeLabel(DotEdge edge, XDimension2D size) {

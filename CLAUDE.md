@@ -83,6 +83,10 @@ Notes:
   run; revert them unless the change is meaningful.
 - The `.puml` file name has no meaning for the framework: the directory groups
   the tests, so put a class-diagram non-regression in `vega/nonreg/simple/`.
+- `engines: js, wasm` in the header marks a test that must also pass on the
+  browser engine: `python3 tools/vega-js/run_vega_js.py [--engine wasm]` checks
+  them after `gradle teavm` (see `tools/vega-js/README.md`; `--all` reports on
+  every test).
 
 ## Digging into history
 

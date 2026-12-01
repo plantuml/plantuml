@@ -1,0 +1,9 @@
+---
+output: svg
+expected-status: 400
+# No clock in the header: Vega never shows a message, even with "arecibo"
+---
+@startuml
+Alice -> Bob : hi
+arecibo bar baz qux
+@enduml

@@ -35,9 +35,6 @@
  */
 package net.sourceforge.plantuml.crash;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import net.atmp.PixelImage;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.dot.GraphvizRuntimeEnvironment;
@@ -62,7 +59,6 @@ import net.sourceforge.plantuml.svek.IEntityImage;
 import net.sourceforge.plantuml.svek.Margins;
 import net.sourceforge.plantuml.svek.ShapeType;
 import net.sourceforge.plantuml.teavm.TeaVM;
-import net.sourceforge.plantuml.version.PSystemVersion;
 
 public class GraphvizCrash extends TextBlockMemoized implements IEntityImage {
 
@@ -70,25 +66,22 @@ public class GraphvizCrash extends TextBlockMemoized implements IEntityImage {
 	private final String flash;
 
 	private final PortableImage flashCode;
-	private final boolean graphviz244onWindows;
 
-	private GraphvizCrash(String flash, boolean graphviz244onWindows, Throwable rootCause) {
+	private GraphvizCrash(String flash, Throwable rootCause) {
 		this.flash = flash;
-		if (!TeaVM.isTeaVM()) {
-			this.graphviz244onWindows = graphviz244onWindows;
+		if (!TeaVM.isTeaVM())
 			this.flashCode = FlashCodeFactory.getFlashCodeUtils().exportFlashcode(flash, XColor.BLACK, XColor.WHITE);
-		} else {
-			this.graphviz244onWindows = false;
+		else
 			this.flashCode = null;
-		}
+
 		final ReportLog strings = new ReportLog();
 		init(strings, rootCause);
 		this.text1 = GraphicStrings.createBlackOnWhite(strings.asList(), IconLoader.getRandom(),
 				GraphicPosition.BACKGROUND_CORNER_TOP_RIGHT);
 	}
 
-	public static IEntityImage build(String text, boolean graphviz244onWindows, Throwable rootCause) {
-		return new GraphvizCrash(text, graphviz244onWindows, rootCause);
+	public static IEntityImage build(String text, Throwable rootCause) {
+		return new GraphvizCrash(text, rootCause);
 	}
 
 	private void init(ReportLog strings, Throwable rootCause) {
@@ -115,22 +108,6 @@ public class GraphvizCrash extends TextBlockMemoized implements IEntityImage {
 		if (flashCode != null)
 			strings.addDecodeHint();
 
-	}
-
-	private List<String> getText2() {
-		final List<String> strings = new ArrayList<>();
-		strings.add(" ");
-		strings.add("<b>It looks like you are running GraphViz 2.44 under Windows.");
-		strings.add("If you have just installed GraphViz, you <i>may</i> have to execute");
-		strings.add("the post-install command <b>dot -c</b> like in the following example:");
-		return strings;
-	}
-
-	private List<String> getText3() {
-		final List<String> strings = new ArrayList<>();
-		strings.add(" ");
-		strings.add("You may have to have <i>Administrator rights</i> to avoid the following error message:");
-		return strings;
 	}
 
 	public boolean isHidden() {
@@ -160,22 +137,6 @@ public class GraphvizCrash extends TextBlockMemoized implements IEntityImage {
 				final UImage flash = new UImage(new PixelImage(flashCode, AffineTransformType.TYPE_NEAREST_NEIGHBOR))
 						.scale(3);
 				result = TextBlockUtils.mergeTB(result, flash, HorizontalAlignment.LEFT);
-			}
-
-			if (graphviz244onWindows) {
-				final TextBlock text2 = GraphicStrings.createBlackOnWhite(getText2());
-				result = TextBlockUtils.mergeTB(result, text2, HorizontalAlignment.LEFT);
-
-				final UImage dotc = new UImage(
-						new PixelImage(PSystemVersion.getDotc(), AffineTransformType.TYPE_BILINEAR));
-				result = TextBlockUtils.mergeTB(result, dotc, HorizontalAlignment.LEFT);
-
-				final TextBlock text3 = GraphicStrings.createBlackOnWhite(getText3());
-				result = TextBlockUtils.mergeTB(result, text3, HorizontalAlignment.LEFT);
-
-				final UImage dotd = new UImage(
-						new PixelImage(PSystemVersion.getDotd(), AffineTransformType.TYPE_BILINEAR));
-				result = TextBlockUtils.mergeTB(result, dotd, HorizontalAlignment.LEFT);
 			}
 
 			return result;
