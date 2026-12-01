@@ -431,6 +431,8 @@ function renderInWorker(lines, targetId, dark) {
   document.body.appendChild(iframe);
 
   function onMessage(e) {
+    // Only trust the SVG sent by the iframe created for this render.
+    if (e.source !== iframe.contentWindow) return;
     if (!e.data || e.data.requestId !== requestId) return;
     window.removeEventListener('message', onMessage);
 
