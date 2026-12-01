@@ -144,6 +144,11 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 		ug.startGroup(group);
 
 		final DotPath dotPath = orthogonalPath == null ? getDisplayedPath(ug.getStringBounder()) : orthogonalPath.copy();
+		if (dotPath == null) {
+			// The layout dropped this edge: its labels have no meaningful position.
+			ug.closeGroup();
+			return;
+		}
 		if (dotPath != null) {
 			final Style styleLine = getStyle();
 
@@ -626,6 +631,10 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 
 		final ST_Agedgeinfo_t data = (ST_Agedgeinfo_t) edge.data;
 		final ST_splines splines = data.spl;
+		// Like Graphviz, the layout can leave an edge without any spline (after
+		// "trouble in init_rank" on graphs with nested clusters): it is not drawn.
+		if (splines == null || splines.size == 0)
+			return null;
 
 		DotPath dotPath = new DotPath();
 		final ST_bezier beziers = (ST_bezier) splines.list.get__(0);
