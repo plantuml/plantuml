@@ -207,10 +207,10 @@ import net.sourceforge.plantuml.utils.MyCollections;
 <span class="fc" id="L207">	}</span>
 
 	public void moveStartPoint(double dx, double dy) {
-<span class="pc bpc" id="L210" title="1 of 4 branches missed.">		if (beziers.size() &gt; 1 &amp;&amp; Math.sqrt(dx * dx + dy * dy) &gt;= beziers.get(0).getLength()) {</span>
-<span class="nc" id="L211">			dx -= beziers.get(1).x1 - beziers.get(0).x1;</span>
-<span class="nc" id="L212">			dy -= beziers.get(1).y1 - beziers.get(0).y1;</span>
-<span class="nc" id="L213">			beziers.remove(0);</span>
+<span class="fc bfc" id="L210" title="All 4 branches covered.">		if (beziers.size() &gt; 1 &amp;&amp; Math.sqrt(dx * dx + dy * dy) &gt;= beziers.get(0).getLength()) {</span>
+<span class="fc" id="L211">			dx -= beziers.get(1).x1 - beziers.get(0).x1;</span>
+<span class="fc" id="L212">			dy -= beziers.get(1).y1 - beziers.get(0).y1;</span>
+<span class="fc" id="L213">			beziers.remove(0);</span>
 		}
 <span class="fc" id="L215">		beziers.get(0).x1 += dx;</span>
 <span class="fc" id="L216">		beziers.get(0).y1 += dy;</span>

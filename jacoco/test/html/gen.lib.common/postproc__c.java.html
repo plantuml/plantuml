@@ -163,11 +163,11 @@ try {
     int j, k;
 <span class="fc" id="L164">    final ST_bezier bz = new ST_bezier();</span>
     
-<span class="pc bpc" id="L166" title="1 of 2 branches missed.">    if (ED_spl(e) == null) {</span>
-<span class="nc bnc" id="L167" title="All 4 branches missed.">	if ((zz.Concentrate == false) &amp;&amp; (ED_edge_type(e) != IGNORED))</span>
-<span class="nc" id="L168">	    System.err.println(&quot;lost %s %s edge\n&quot;+ agnameof(zz, agtail(e))+</span>
-<span class="nc" id="L169">		  agnameof(zz, aghead(e)));</span>
-<span class="nc" id="L170">	return;</span>
+<span class="fc bfc" id="L166" title="All 2 branches covered.">    if (ED_spl(e) == null) {</span>
+<span class="pc bpc" id="L167" title="2 of 4 branches missed.">	if ((zz.Concentrate == false) &amp;&amp; (ED_edge_type(e) != IGNORED))</span>
+<span class="fc" id="L168">	    System.err.println(&quot;lost %s %s edge\n&quot;+ agnameof(zz, agtail(e))+</span>
+<span class="fc" id="L169">		  agnameof(zz, aghead(e)));</span>
+<span class="fc" id="L170">	return;</span>
     }
 <span class="fc bfc" id="L172" title="All 2 branches covered.">    for (j = 0; j &lt; ED_spl(e).size; j++) {</span>
 <span class="fc" id="L173">	bz.___(ED_spl(e).list.get__(j));</span>

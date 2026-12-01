@@ -685,7 +685,7 @@ try {
     // re-entrant (GD_ln/GD_rn keep pointing at cluster boundary nodes that
     // remove_aux_edges() already unlinked from GD_nlist, so the rebuilt graph
     // references ghost nodes the simplex never ranks). See SMETANA.md.
-<span class="pc bpc" id="L688" title="1 of 2 branches missed.">    if (hasNegativeSlackEdges(zz)) {</span>
+<span class="fc bfc" id="L688" title="All 2 branches covered.">    if (hasNegativeSlackEdges(zz)) {</span>
     	if (false) SMETANA_TRACE(&quot;position__c&quot;, &quot;dot_position: WARNING negative-slack edges remain after rank() -- X-position aux graph is infeasible, layout may show overlapping nodes. See SMETANA.md.&quot;);
     }
 <span class="fc" id="L691">    set_xcoords(g);</span>
@@ -948,7 +948,7 @@ try {
 <span class="fc" id="L948">	e = (ST_Agedge_s) ND_alg(lu);</span>
 <span class="fc" id="L949">	e0 = (ST_Agedge_s) ND_save_out(lu).list.get_(0);</span>
 <span class="fc" id="L950">	e1 = (ST_Agedge_s) ND_save_out(lu).list.get_(1);</span>
-<span class="pc bpc" id="L951" title="1 of 2 branches missed.">	if (ND_order(aghead(e0)) &gt; ND_order(aghead(e1))) {</span>
+<span class="fc bfc" id="L951" title="All 2 branches covered.">	if (ND_order(aghead(e0)) &gt; ND_order(aghead(e1))) {</span>
 <span class="fc" id="L952">	    ff = e0;</span>
 <span class="fc" id="L953">	    e0 = e1;</span>
 <span class="fc" id="L954">	    e1 = ff;</span>
@@ -971,11 +971,11 @@ try {
 		    + &quot; -&gt; &quot; + safeName(zz, agtail(e0)) + &quot; (would close a cycle in the X aux graph)&quot;);
 	}
 <span class="fc" id="L973">	m1 = m0 + ((int)(ND_rw(agtail(e1)) + ND_lw(aghead(e1))));</span>
-<span class="pc bpc" id="L974" title="1 of 2 branches missed.">	if (canReachInAuxGraph(zz, aghead(e1), agtail(e1), smetana.core.debug.SmetanaDebug.TRACE_ON ? &quot;guard2 label=&quot; + safeName(zz, lu) : null) == false)</span>
+<span class="fc bfc" id="L974" title="All 2 branches covered.">	if (canReachInAuxGraph(zz, aghead(e1), agtail(e1), smetana.core.debug.SmetanaDebug.TRACE_ON ? &quot;guard2 label=&quot; + safeName(zz, lu) : null) == false)</span>
 <span class="fc" id="L975">	    make_aux_edge(agtail(e1), aghead(e1), m1,</span>
 <span class="fc" id="L976">		ED_weight(e));</span>
 	else {
-<span class="nc" id="L978">		zz.skippedConstraintLabelVnodes.put(lu, Boolean.TRUE);</span>
+<span class="fc" id="L978">		zz.skippedConstraintLabelVnodes.put(lu, Boolean.TRUE);</span>
 		if (false) SMETANA_TRACE(&quot;position__c&quot;, &quot;make_LR_constraints: SKIPPED label-position aux edge &quot; + safeName(zz, agtail(e1))
 		    + &quot; -&gt; &quot; + safeName(zz, aghead(e1)) + &quot; (would close a cycle in the X aux graph)&quot;);
 	}
@@ -1020,12 +1020,12 @@ private static boolean canReachInAuxGraph(Globals zz, ST_Agnode_s from, ST_Agnod
 <span class="fc bfc" id="L1020" title="All 2 branches covered.">	for (int i = 0; ND_out(cur).list.get_(i) != null; i++) {</span>
 <span class="fc" id="L1021">	    final ST_Agedge_s outEdge = (ST_Agedge_s) ND_out(cur).list.get_(i);</span>
 <span class="fc" id="L1022">	    final ST_Agnode_s head = aghead(outEdge);</span>
-<span class="pc bpc" id="L1023" title="1 of 2 branches missed.">	    if (head == to) {</span>
-<span class="nc" id="L1024">		parent.put(head, cur);</span>
+<span class="fc bfc" id="L1023" title="All 2 branches covered.">	    if (head == to) {</span>
+<span class="fc" id="L1024">		parent.put(head, cur);</span>
 		// logReachPath(zz, from, to, parent, traceLabel);
-<span class="nc" id="L1026">		return true;</span>
+<span class="fc" id="L1026">		return true;</span>
 	    }
-<span class="pc bpc" id="L1028" title="1 of 2 branches missed.">	    if (visited.containsKey(head) == false) {</span>
+<span class="fc bfc" id="L1028" title="All 2 branches covered.">	    if (visited.containsKey(head) == false) {</span>
 <span class="fc" id="L1029">		visited.put(head, Boolean.TRUE);</span>
 <span class="fc" id="L1030">		parent.put(head, cur);</span>
 <span class="fc" id="L1031">		stack.push(head);</span>
@@ -1465,25 +1465,25 @@ try {
  * that had no constraint skipped at all) is left untouched.
  */
 private static void clampSkippedLabelVnodes(Globals zz, ST_Agraph_s g) {
-<span class="pc bpc" id="L1468" title="1 of 2 branches missed.">    for (ST_Agnode_s lu : zz.skippedConstraintLabelVnodes.keySet()) {</span>
-<span class="nc" id="L1469">	final ST_Agedge_s e0 = (ST_Agedge_s) ND_save_out(lu).list.get_(0);</span>
-<span class="nc" id="L1470">	final ST_Agedge_s e1 = (ST_Agedge_s) ND_save_out(lu).list.get_(1);</span>
-<span class="nc bnc" id="L1471" title="All 4 branches missed.">	if (e0 == null || e1 == null)</span>
+<span class="fc bfc" id="L1468" title="All 2 branches covered.">    for (ST_Agnode_s lu : zz.skippedConstraintLabelVnodes.keySet()) {</span>
+<span class="fc" id="L1469">	final ST_Agedge_s e0 = (ST_Agedge_s) ND_save_out(lu).list.get_(0);</span>
+<span class="fc" id="L1470">	final ST_Agedge_s e1 = (ST_Agedge_s) ND_save_out(lu).list.get_(1);</span>
+<span class="pc bpc" id="L1471" title="2 of 4 branches missed.">	if (e0 == null || e1 == null)</span>
 <span class="nc" id="L1472">	    continue;</span>
-<span class="nc" id="L1473">	final ST_Agnode_s a = aghead(e0);</span>
-<span class="nc" id="L1474">	final ST_Agnode_s b = aghead(e1);</span>
-<span class="nc" id="L1475">	final double lo = Math.min(ND_coord(a).x, ND_coord(b).x);</span>
-<span class="nc" id="L1476">	final double hi = Math.max(ND_coord(a).x, ND_coord(b).x);</span>
-<span class="nc" id="L1477">	final double x = ND_coord(lu).x;</span>
-<span class="nc bnc" id="L1478" title="All 4 branches missed.">	if (x &lt; lo || x &gt; hi) {</span>
-<span class="nc" id="L1479">	    final double clamped = Math.max(lo, Math.min(hi, x));</span>
+<span class="fc" id="L1473">	final ST_Agnode_s a = aghead(e0);</span>
+<span class="fc" id="L1474">	final ST_Agnode_s b = aghead(e1);</span>
+<span class="fc" id="L1475">	final double lo = Math.min(ND_coord(a).x, ND_coord(b).x);</span>
+<span class="fc" id="L1476">	final double hi = Math.max(ND_coord(a).x, ND_coord(b).x);</span>
+<span class="fc" id="L1477">	final double x = ND_coord(lu).x;</span>
+<span class="pc bpc" id="L1478" title="1 of 4 branches missed.">	if (x &lt; lo || x &gt; hi) {</span>
+<span class="fc" id="L1479">	    final double clamped = Math.max(lo, Math.min(hi, x));</span>
 	    if (false) SMETANA_TRACE(&quot;position__c&quot;, &quot;clampSkippedLabelVnodes: &quot; + safeName(zz, lu)
 		    + &quot; x=&quot; + x + &quot; outside endpoint span [&quot; + lo + &quot;,&quot; + hi + &quot;] (endpoints &quot;
 		    + safeName(zz, a) + &quot;=&quot; + ND_coord(a).x + &quot;, &quot; + safeName(zz, b) + &quot;=&quot; + ND_coord(b).x
 		    + &quot;) -&gt; clamped to &quot; + clamped);
-<span class="nc" id="L1484">	    ND_coord(lu).x = clamped;</span>
+<span class="fc" id="L1484">	    ND_coord(lu).x = clamped;</span>
 	}
-<span class="nc" id="L1486">    }</span>
+<span class="fc" id="L1486">    }</span>
 <span class="fc" id="L1487">}</span>
 
 

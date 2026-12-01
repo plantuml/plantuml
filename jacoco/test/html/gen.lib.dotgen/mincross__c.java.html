@@ -1680,7 +1680,7 @@ try {
 	    }
 <span class="fc" id="L1681">	    lp = rp;</span>
 	}
-<span class="pc bpc" id="L1683" title="1 of 4 branches missed.">	if ((hasfixed == false) &amp;&amp; (reverse == false))</span>
+<span class="fc bfc" id="L1683" title="All 4 branches covered.">	if ((hasfixed == false) &amp;&amp; (reverse == false))</span>
 <span class="fc" id="L1684">	    ep = ep - 1;</span>
     }
 <span class="fc bfc" id="L1686" title="All 2 branches covered.">    if (changed) {</span>
@@ -1904,28 +1904,28 @@ try {
     ST_Agedge_s e;
     CArrayOfStar&lt;ST_Agedge_s&gt; fl;
     ST_Agnode_s nn;
-<span class="pc bpc" id="L1907" title="1 of 2 branches missed.">    if (ND_flat_in(n).size &gt; 0) {</span>
-<span class="nc" id="L1908">	fl = ND_flat_in(n).list;</span>
-<span class="nc" id="L1909">	nn = agtail(fl.get_(0));</span>
-<span class="nc bnc" id="L1910" title="All 2 branches missed.">	for (i = 1; (e = fl.get_(i))!=null; i++)</span>
-<span class="nc bnc" id="L1911" title="All 2 branches missed.">	    if (ND_order(agtail(e)) &gt; ND_order(nn))</span>
-<span class="nc" id="L1912">		nn = agtail(e);</span>
-<span class="nc bnc" id="L1913" title="All 2 branches missed.">	if (ND_mval(nn) &gt;= 0) {</span>
-<span class="nc" id="L1914">	    ND_mval(n, ND_mval(nn) + 1);</span>
-<span class="nc" id="L1915">	    return false;</span>
+<span class="fc bfc" id="L1907" title="All 2 branches covered.">    if (ND_flat_in(n).size &gt; 0) {</span>
+<span class="fc" id="L1908">	fl = ND_flat_in(n).list;</span>
+<span class="fc" id="L1909">	nn = agtail(fl.get_(0));</span>
+<span class="fc bfc" id="L1910" title="All 2 branches covered.">	for (i = 1; (e = fl.get_(i))!=null; i++)</span>
+<span class="fc bfc" id="L1911" title="All 2 branches covered.">	    if (ND_order(agtail(e)) &gt; ND_order(nn))</span>
+<span class="fc" id="L1912">		nn = agtail(e);</span>
+<span class="fc bfc" id="L1913" title="All 2 branches covered.">	if (ND_mval(nn) &gt;= 0) {</span>
+<span class="fc" id="L1914">	    ND_mval(n, ND_mval(nn) + 1);</span>
+<span class="fc" id="L1915">	    return false;</span>
 	}
-<span class="pc bpc" id="L1917" title="1 of 2 branches missed.">    } else if (ND_flat_out(n).size &gt; 0) {</span>
+<span class="fc bfc" id="L1917" title="All 2 branches covered.">    } else if (ND_flat_out(n).size &gt; 0) {</span>
 <span class="fc" id="L1918">	fl = ND_flat_out(n).list;</span>
 <span class="fc" id="L1919">	nn = aghead(fl.get_(0));</span>
 <span class="pc bpc" id="L1920" title="1 of 2 branches missed.">	for (i = 1; (e = fl.get_(i))!=null; i++)</span>
 <span class="nc bnc" id="L1921" title="All 2 branches missed.">	    if (ND_order(aghead(e)) &lt; ND_order(nn))</span>
 <span class="nc" id="L1922">		nn = aghead(e);</span>
-<span class="pc bpc" id="L1923" title="1 of 2 branches missed.">	if (ND_mval(nn) &gt; 0) {</span>
+<span class="fc bfc" id="L1923" title="All 2 branches covered.">	if (ND_mval(nn) &gt; 0) {</span>
 <span class="fc" id="L1924">	    ND_mval(n, ND_mval(nn) - 1);</span>
 <span class="fc" id="L1925">	    return false;</span>
 	}
     }
-<span class="nc" id="L1928">    return true;</span>
+<span class="fc" id="L1928">    return true;</span>
 } finally {
 <span class="fc" id="L1930">LEAVING(&quot;7397kynkpqf2m1jkpmi8pgf0n&quot;,&quot;flat_mval&quot;);</span>
 }

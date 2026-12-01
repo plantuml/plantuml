@@ -86,8 +86,8 @@ import smetana.core.jmp_buf;
  */
 private static final class PathplanAbort extends RuntimeException {
     PathplanAbort(String message) {
-<span class="nc" id="L89">        super(message);</span>
-<span class="nc" id="L90">    }</span>
+<span class="fc" id="L89">        super(message);</span>
+<span class="fc" id="L90">    }</span>
 }
 
 
@@ -289,8 +289,8 @@ try {
 <span class="fc" id="L289">    output.ps = zz.ops_shortest;</span>
     
 <span class="fc" id="L291">    return 0;</span>
-<span class="nc" id="L292">    } catch (PathplanAbort abort) {</span>
-<span class="nc" id="L293">	return -2;</span>
+<span class="fc" id="L292">    } catch (PathplanAbort abort) {</span>
+<span class="fc" id="L293">	return -2;</span>
     }
 } finally {
 <span class="fc" id="L296">LEAVING(&quot;2gub5b19vo2qexn56nw23wage&quot;,&quot;Pshortestpath&quot;);</span>
@@ -311,7 +311,7 @@ try {
 <span class="fc" id="L311">    LOG2(&quot;triangulate &quot;+pnln);</span>
 <span class="fc bfc" id="L312" title="All 2 branches covered.">	if (pnln &gt; 3) </span>
 	{
-<span class="pc bpc" id="L314" title="1 of 2 branches missed.">		for (pnli = 0; pnli &lt; pnln; pnli++) </span>
+<span class="fc bfc" id="L314" title="All 2 branches covered.">		for (pnli = 0; pnli &lt; pnln; pnli++) </span>
 		{
 <span class="fc" id="L316">			pnlip1 = (pnli + 1) % pnln;</span>
 <span class="fc" id="L317">			pnlip2 = (pnli + 2) % pnln;</span>
@@ -324,8 +324,8 @@ try {
 <span class="fc" id="L324">				return;</span>
 			}
 		}
-<span class="nc" id="L327">		System.err.println(&quot;libpath/%s:%d: %s&quot; + &quot;graphviz-2.38.0\\lib\\pathplan\\shortest.c&quot; + 26 + (&quot;triangulation failed&quot;));</span>
-<span class="nc" id="L328">			throw new PathplanAbort(&quot;triangulation failed&quot;);</span>
+<span class="fc" id="L327">		System.err.println(&quot;libpath/%s:%d: %s&quot; + &quot;graphviz-2.38.0\\lib\\pathplan\\shortest.c&quot; + 26 + (&quot;triangulation failed&quot;));</span>
+<span class="fc" id="L328">			throw new PathplanAbort(&quot;triangulation failed&quot;);</span>
     } 
 	else
 <span class="fc" id="L331">		loadtriangle(zz, pnlps[0], pnlps[1], pnlps[2]);</span>
@@ -580,7 +580,7 @@ try {
 <span class="fc bfc" id="L580" title="All 4 branches covered.">    if (ccw(pap, pbp, pcp) == 3 || ccw(pap, pbp, pdp) == 3 ||</span>
 <span class="fc bfc" id="L581" title="All 4 branches covered.">	ccw(pcp, pdp, pap) == 3 || ccw(pcp, pdp, pbp) == 3) {</span>
 <span class="fc bfc" id="L582" title="All 4 branches covered.">	if (between(pap, pbp, pcp) || between(pap, pbp, pdp) ||</span>
-<span class="pc bpc" id="L583" title="2 of 4 branches missed.">	    between(pcp, pdp, pap) || between(pcp, pdp, pbp))</span>
+<span class="fc bfc" id="L583" title="All 4 branches covered.">	    between(pcp, pdp, pap) || between(pcp, pdp, pbp))</span>
 <span class="fc" id="L584">	    return ((!(false)));</span>
     } else {
 <span class="fc bfc" id="L586" title="All 2 branches covered.">	ccw1 = (ccw(pap, pbp, pcp) == 1) ? 1 : 0;</span>

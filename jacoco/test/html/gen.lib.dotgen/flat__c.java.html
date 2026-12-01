@@ -153,7 +153,7 @@ try {
     int l, r;
 <span class="fc" id="L154">    l = ND_order(u);</span>
 <span class="fc" id="L155">    r = ND_order(v);</span>
-<span class="pc bpc" id="L156" title="1 of 2 branches missed.">    if (l &gt; r) {</span>
+<span class="fc bfc" id="L156" title="All 2 branches covered.">    if (l &gt; r) {</span>
 <span class="fc" id="L157">	int t = l;</span>
 <span class="fc" id="L158">	l = r;</span>
 <span class="fc" id="L159">	r = t;</span>
@@ -180,17 +180,17 @@ try {
     ST_Agedge_s f;
 <span class="pc bpc" id="L181" title="1 of 2 branches missed.">    if (ND_node_type(v) == 1) {</span>
 <span class="fc" id="L182">	ord = ND_order(v);</span>
-<span class="pc bpc" id="L183" title="1 of 2 branches missed.">	if (ND_in(v).size == 0) {	/* flat */</span>
-<span class="nc bnc" id="L184" title="All 2 branches missed.">	    assert(ND_out(v).size == 2);</span>
-<span class="nc" id="L185">	    findlr((ST_Agnode_s) aghead(ND_out(v).list.get_(0)), (ST_Agnode_s) aghead(ND_out(v).list.get_(1)), l,</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">	if (ND_in(v).size == 0) {	/* flat */</span>
+<span class="pc bpc" id="L184" title="1 of 2 branches missed.">	    assert(ND_out(v).size == 2);</span>
+<span class="fc" id="L185">	    findlr((ST_Agnode_s) aghead(ND_out(v).list.get_(0)), (ST_Agnode_s) aghead(ND_out(v).list.get_(1)), l,</span>
 		   r);
 	    /* the other flat edge could be to the left or right */
-<span class="nc bnc" id="L188" title="All 2 branches missed.">	    if (r[0] &lt;= lpos[0])</span>
-<span class="nc" id="L189">		bounds[2] = bounds[0] = ord;</span>
-<span class="nc bnc" id="L190" title="All 2 branches missed.">	    else if (l[0] &gt;= rpos[0])</span>
-<span class="nc" id="L191">		bounds[3] = bounds[1] = ord;</span>
+<span class="fc bfc" id="L188" title="All 2 branches covered.">	    if (r[0] &lt;= lpos[0])</span>
+<span class="fc" id="L189">		bounds[2] = bounds[0] = ord;</span>
+<span class="fc bfc" id="L190" title="All 2 branches covered.">	    else if (l[0] &gt;= rpos[0])</span>
+<span class="fc" id="L191">		bounds[3] = bounds[1] = ord;</span>
 	    /* could be spanning this one */
-<span class="nc bnc" id="L193" title="All 4 branches missed.">	    else if ((l[0] &lt; lpos[0]) &amp;&amp; (r[0] &gt; rpos[0]));	/* ignore */</span>
+<span class="fc bfc" id="L193" title="All 4 branches covered.">	    else if ((l[0] &lt; lpos[0]) &amp;&amp; (r[0] &gt; rpos[0]));	/* ignore */</span>
 	    /* must have intersecting ranges */
 	    else {
 		// [DEBUG-cluster-layout] This is the &quot;genuine crossing&quot; branch: the
@@ -205,10 +205,10 @@ try {
 	    	if (false) SMETANA_TRACE(&quot;flat__c&quot;, &quot;setbounds: CROSSING existingLabelNodeIdentityHash=&quot; + System.identityHashCode(v)
 				+ &quot; existingLabelOrder=&quot; + ord + &quot; existingRange=[&quot; + l[0] + &quot;,&quot; + r[0] + &quot;]&quot;
 				+ &quot; newEdgeRange=[&quot; + lpos[0] + &quot;,&quot; + rpos[0] + &quot;] -&gt; soft bound(s) only&quot;);
-<span class="nc bnc" id="L208" title="All 6 branches missed.">		if ((l[0] &lt; lpos[0]) || ((l[0] == lpos[0]) &amp;&amp; (r[0] &lt; rpos[0])))</span>
-<span class="nc" id="L209">		    bounds[2] = ord;</span>
-<span class="nc bnc" id="L210" title="All 6 branches missed.">		if ((r[0] &gt; rpos[0]) || ((r[0] == rpos[0]) &amp;&amp; (l[0] &gt; lpos[0])))</span>
-<span class="nc" id="L211">		    bounds[3] = ord;</span>
+<span class="fc bfc" id="L208" title="All 6 branches covered.">		if ((l[0] &lt; lpos[0]) || ((l[0] == lpos[0]) &amp;&amp; (r[0] &lt; rpos[0])))</span>
+<span class="fc" id="L209">		    bounds[2] = ord;</span>
+<span class="fc bfc" id="L210" title="All 6 branches covered.">		if ((r[0] &gt; rpos[0]) || ((r[0] == rpos[0]) &amp;&amp; (l[0] &gt; lpos[0])))</span>
+<span class="fc" id="L211">		    bounds[3] = ord;</span>
 	    }
 	} else {		/* forward */
 	    boolean onleft, onright;
@@ -218,7 +218,7 @@ try {
 <span class="fc" id="L218">		    onleft = true;</span>
 <span class="fc" id="L219">		    continue;</span>
 		}
-<span class="pc bpc" id="L221" title="1 of 2 branches missed.">		if (ND_order(aghead(f)) &gt;= rpos[0]) {</span>
+<span class="fc bfc" id="L221" title="All 2 branches covered.">		if (ND_order(aghead(f)) &gt;= rpos[0]) {</span>
 <span class="fc" id="L222">		    onright = true;</span>
 		    continue;
 		}
@@ -261,19 +261,19 @@ try {
 <span class="fc" id="L261">    bounds[HLB] = bounds[SLB] = lnode - 1;</span>
 <span class="fc" id="L262">    bounds[HRB] = bounds[SRB] = rnode + 1;</span>
 <span class="fc" id="L263">    findlr(agtail(e), aghead(e), lpos, rpos);</span>
-<span class="pc bpc" id="L264" title="1 of 2 branches missed.">    while (lnode &lt;= rnode) {</span>
+<span class="fc bfc" id="L264" title="All 2 branches covered.">    while (lnode &lt;= rnode) {</span>
 <span class="fc" id="L265">	setbounds(rank.get_(lnode), bounds, lpos, rpos);</span>
-<span class="pc bpc" id="L266" title="1 of 2 branches missed.">	if (lnode != rnode)</span>
+<span class="fc bfc" id="L266" title="All 2 branches covered.">	if (lnode != rnode)</span>
 <span class="fc" id="L267">	    setbounds(rank.get_(rnode), bounds, lpos, rpos);</span>
 <span class="fc" id="L268">	lnode++;</span>
 <span class="fc" id="L269">	rnode--;</span>
-<span class="pc bpc" id="L270" title="1 of 2 branches missed.">	if (bounds[HRB] - bounds[HLB] &lt;= 1)</span>
+<span class="fc bfc" id="L270" title="All 2 branches covered.">	if (bounds[HRB] - bounds[HLB] &lt;= 1)</span>
 <span class="fc" id="L271">	    break;</span>
     }
-<span class="pc bpc" id="L273" title="1 of 2 branches missed.">    if (bounds[HLB] &lt;= bounds[HRB])</span>
+<span class="fc bfc" id="L273" title="All 2 branches covered.">    if (bounds[HLB] &lt;= bounds[HRB])</span>
 <span class="fc" id="L274">	pos = (bounds[HLB] + bounds[HRB] + 1) / 2;</span>
     else
-<span class="nc" id="L276">	pos = (bounds[SLB] + bounds[SRB] + 1) / 2;</span>
+<span class="fc" id="L276">	pos = (bounds[SLB] + bounds[SRB] + 1) / 2;</span>
     // [DEBUG-cluster-layout] Records, for this labeled flat edge, the computed
     // insertion position in the label rank (rank r-1), together with lpos/rpos
     // (this edge's own real-endpoint range) and the final hard/soft bounds.
@@ -329,7 +329,7 @@ try {
     }
 <span class="fc" id="L330">    vn = make_vn_slot(g, r - 1, place);</span>
 <span class="fc" id="L331">    dimen.___(ED_label(e).dimen);</span>
-<span class="pc bpc" id="L332" title="1 of 2 branches missed.">    if (GD_flip(g)) {</span>
+<span class="fc bfc" id="L332" title="All 2 branches covered.">    if (GD_flip(g)) {</span>
 <span class="fc" id="L333">	double f = dimen.x;</span>
 <span class="fc" id="L334">	dimen.x = dimen.y;</span>
 <span class="fc" id="L335">	dimen.y = f;</span>
@@ -443,7 +443,7 @@ try {
 <span class="fc" id="L443">    rank = GD_rank(dot_root(tn)).plus_(ND_rank(tn));</span>
 <span class="fc bfc" id="L444" title="All 2 branches covered.">    for (i = lo + 1; i &lt; hi; i++) {</span>
 <span class="fc" id="L445">	n = rank.get__(0).v.get_(i);</span>
-<span class="pc bpc" id="L446" title="1 of 4 branches missed.">	if ((ND_node_type(n) == VIRTUAL &amp;&amp; ND_label(n)!=null) || </span>
+<span class="fc bfc" id="L446" title="All 4 branches covered.">	if ((ND_node_type(n) == VIRTUAL &amp;&amp; ND_label(n)!=null) || </span>
 <span class="fc bfc" id="L447" title="All 2 branches covered.">             ND_node_type(n) == NORMAL)</span>
 <span class="fc" id="L448">	    break;</span>
     }

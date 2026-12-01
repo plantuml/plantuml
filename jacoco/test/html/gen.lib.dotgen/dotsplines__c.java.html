@@ -366,7 +366,7 @@ try {
     ST_Agnode_s n;
 <span class="fc bfc" id="L367" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) {</span>
 <span class="fc bfc" id="L368" title="All 2 branches covered.">	for (e = agfstout(zz, g, n); e!=null; e = agnxtout(zz, g, e)) {</span>
-<span class="pc bpc" id="L369" title="1 of 4 branches missed.">	    if ((Boolean)zz.sinfo.swapEnds.exe(zz, e) &amp;&amp; ED_spl(e)!=null)</span>
+<span class="fc bfc" id="L369" title="All 4 branches covered.">	    if ((Boolean)zz.sinfo.swapEnds.exe(zz, e) &amp;&amp; ED_spl(e)!=null)</span>
 <span class="fc" id="L370">		swap_spline(ED_spl(e));</span>
 	}
     }
@@ -1324,8 +1324,8 @@ private static ST_Agnode_s findLabelVnodeByAlg(ST_Agraph_s g, ST_Agedge_s e) {
 <span class="fc" id="L1324">    final int n = GD_rank(g).get__(r).n;</span>
 <span class="fc bfc" id="L1325" title="All 2 branches covered.">    for (int i = 0; i &lt; n; i++) {</span>
 <span class="fc" id="L1326">	final ST_Agnode_s cand = v.get_(i);</span>
-<span class="pc bpc" id="L1327" title="2 of 4 branches missed.">	if (cand != null &amp;&amp; ND_alg(cand) == e)</span>
-<span class="nc" id="L1328">	    return cand;</span>
+<span class="pc bpc" id="L1327" title="1 of 4 branches missed.">	if (cand != null &amp;&amp; ND_alg(cand) == e)</span>
+<span class="fc" id="L1328">	    return cand;</span>
     }
 <span class="fc" id="L1330">    return null;</span>
 }
@@ -1363,7 +1363,7 @@ try {
     // the invariant search finds nothing, so this is purely additive and
     // cannot change behavior for any edge not affected by that bug.
 <span class="fc" id="L1365">    ln = findLabelVnodeByAlg(g, e);</span>
-<span class="pc bpc" id="L1366" title="1 of 2 branches missed.">    if (ln == null) {</span>
+<span class="fc bfc" id="L1366" title="All 2 branches covered.">    if (ln == null) {</span>
 <span class="pc bpc" id="L1367" title="1 of 2 branches missed.">	for (f = ED_to_virt(e); ED_to_virt(f)!=null; f = ED_to_virt(f));</span>
 <span class="fc" id="L1368">	ln = agtail(f);</span>
     }
@@ -1426,7 +1426,7 @@ try {
 		+ &quot; tn=(&quot; + ND_coord(tn).x + &quot;,&quot; + ND_coord(tn).y + &quot;) hn=(&quot; + ND_coord(hn).x + &quot;,&quot; + ND_coord(hn).y + &quot;)&quot;
 		+ &quot; ln=(&quot; + ND_coord(ln).x + &quot;,&quot; + ND_coord(ln).y + &quot;)&quot;
 		+ &quot; pn[0]=&quot; + pn[0] + (pn[0] == 0 ? &quot; -&gt; ABOUT TO RETURN WITHOUT clip_and_install (ED_spl stays null)&quot; : &quot; -&gt; ok&quot;));
-<span class="pc bpc" id="L1429" title="1 of 2 branches missed.">	if (pn[0] == 0) return;</span>
+<span class="fc bfc" id="L1429" title="All 2 branches covered.">	if (pn[0] == 0) return;</span>
     }
 <span class="fc" id="L1431">    clip_and_install(zz, e, aghead(e), ps, pn[0], zz.sinfo);</span>
 } finally {
@@ -2386,7 +2386,7 @@ try {
     
 <span class="fc bfc" id="L2387" title="All 4 branches covered.">    if ((ND_node_type(vn) == VIRTUAL) &amp;&amp; (ND_label(vn)!=null)) {</span>
 <span class="fc" id="L2388">	rv.UR.x = rv.UR.x - ND_rw(vn);</span>
-<span class="pc bpc" id="L2389" title="1 of 2 branches missed.">	if (rv.UR.x &lt; rv.LL.x) rv.UR.x = ND_coord(vn).x;</span>
+<span class="fc bfc" id="L2389" title="All 2 branches covered.">	if (rv.UR.x &lt; rv.LL.x) rv.UR.x = ND_coord(vn).x;</span>
     }
     
 <span class="fc" id="L2392">    rv.LL.y = ND_coord(vn).y - GD_rank(g).get__(ND_rank(vn)).ht1;</span>
@@ -2470,8 +2470,8 @@ try {
 <span class="fc bfc" id="L2470" title="All 2 branches covered.">	for (cnt = 0; cnt &lt; 2; cnt++) {</span>
 <span class="fc bfc" id="L2471" title="All 2 branches covered.">	    if ((na = agtail(e0))== (nb = agtail(e1)))</span>
 <span class="fc" id="L2472">		break;</span>
-<span class="pc bpc" id="L2473" title="1 of 4 branches missed.">	    if (order != (ND_order(na) &gt; ND_order(nb)))</span>
-<span class="nc" id="L2474">		return true;</span>
+<span class="fc bfc" id="L2473" title="All 4 branches covered.">	    if (order != (ND_order(na) &gt; ND_order(nb)))</span>
+<span class="fc" id="L2474">		return true;</span>
 <span class="fc bfc" id="L2475" title="All 4 branches covered.">	    if ((ND_in(na).size != 1) || (ND_node_type(na) == 0))</span>
 <span class="fc" id="L2476">		break;</span>
 <span class="fc" id="L2477">	    e0 = (ST_Agedge_s) ND_in(na).list.get_(0);</span>

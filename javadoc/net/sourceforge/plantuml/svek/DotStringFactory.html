@@ -146,10 +146,20 @@ implements <a href="../klimt/geom/Moveable.html" title="interface in net.sourcef
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#illegalDotExe()" class="member-name-link">illegalDotExe</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#moveDelta(double,double)" class="member-name-link">moveDelta</a><wbr>(double&nbsp;deltaX,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isLayoutComplete(java.lang.String)" class="member-name-link">isLayoutComplete</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;svg)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Tells whether Graphviz laid out every node and every visible edge.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#moveDelta(double,double)" class="member-name-link">moveDelta</a><wbr>(double&nbsp;deltaX,
  double&nbsp;deltaY)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setNewrank(boolean)" class="member-name-link">setNewrank</a><wbr>(boolean&nbsp;newrank)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Asks Graphviz to use its global ranking algorithm (<code>newrank=true</code>).</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#solve(java.lang.String)" class="member-name-link">solve</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;svg)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -191,6 +201,24 @@ implements <a href="../klimt/geom/Moveable.html" title="interface in net.sourcef
 <section class="detail" id="getBibliotekon()">
 <h3>getBibliotekon</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Bibliotekon.html" title="class in net.sourceforge.plantuml.svek">Bibliotekon</a></span>&nbsp;<span class="element-name">getBibliotekon</span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setNewrank(boolean)">
+<h3>setNewrank</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setNewrank</span><wbr><span class="parameters">(boolean&nbsp;newrank)</span></div>
+<div class="block">Asks Graphviz to use its global ranking algorithm (<code>newrank=true</code>).
+ <p>
+ It is only used as a fallback: on some graphs with nested clusters the
+ default ranking reports "trouble in init_rank" and Graphviz silently drops
+ edges, and since Graphviz 11 even nodes, from its output.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isLayoutComplete(java.lang.String)">
+<h3>isLayoutComplete</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isLayoutComplete</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;svg)</span></div>
+<div class="block">Tells whether Graphviz laid out every node and every visible edge.</div>
 </section>
 </li>
 <li>

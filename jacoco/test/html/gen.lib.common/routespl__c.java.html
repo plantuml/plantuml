@@ -387,9 +387,9 @@ try {
 <span class="fc" id="L387">    eps.get__(0).y = pp.start.p.y;</span>
 <span class="fc" id="L388">    eps.get__(1).x = pp.end.p.x;</span>
 <span class="fc" id="L389">    eps.get__(1).y = pp.end.p.y;</span>
-<span class="pc bpc" id="L390" title="1 of 2 branches missed.">    if (Pshortestpath(zz, poly, eps, pl) &lt; 0) {</span>
-<span class="nc" id="L391">		System.err.println(&quot;in routesplines, Pshortestpath failed\n&quot;);</span>
-<span class="nc" id="L392">		return null;</span>
+<span class="fc bfc" id="L390" title="All 2 branches covered.">    if (Pshortestpath(zz, poly, eps, pl) &lt; 0) {</span>
+<span class="fc" id="L391">		System.err.println(&quot;in routesplines, Pshortestpath failed\n&quot;);</span>
+<span class="fc" id="L392">		return null;</span>
     }
     
     
@@ -657,39 +657,42 @@ try {
 	/* check for overlapping boxes */
 <span class="fc" id="L658">	xoverlap = overlap(ba.LL.x, ba.UR.x, bb.LL.x, bb.UR.x);</span>
 <span class="fc" id="L659">	yoverlap = overlap(ba.LL.y, ba.UR.y, bb.LL.y, bb.UR.y);</span>
-<span class="pc bpc" id="L660" title="2 of 4 branches missed.">	if (xoverlap!=0 &amp;&amp; yoverlap!=0) {</span>
-<span class="nc bnc" id="L661" title="All 2 branches missed."> 	    if (xoverlap &lt; yoverlap) {</span>
+<span class="pc bpc" id="L660" title="1 of 4 branches missed.">	if (xoverlap!=0 &amp;&amp; yoverlap!=0) {</span>
+<span class="pc bpc" id="L661" title="1 of 2 branches missed."> 	    if (xoverlap &lt; yoverlap) {</span>
 <span class="nc bnc" id="L662" title="All 2 branches missed."> 	    	if (ba.UR.x - ba.LL.x &gt; bb.UR.x - bb.LL.x) {</span>
  	    		/* take space from ba */
-<span class="nc" id="L664">UNSUPPORTED(&quot;5dqxf3gq05pjtobtnru1g2tuj&quot;); // 		    if (ba.UR.x &lt; bb.UR.x)</span>
-<span class="nc" id="L665">UNSUPPORTED(&quot;8gz6k803qp9zyw9s459cpp039&quot;); // 			ba.UR.x = bb.LL.x;</span>
-<span class="nc" id="L666">UNSUPPORTED(&quot;9acag2yacl63g8rg6r1alu62x&quot;); // 		    else</span>
-<span class="nc" id="L667">UNSUPPORTED(&quot;5r6ck8hfb1cxywn9go61se9kx&quot;); // 			ba.LL.x = bb.UR.x;</span>
+	    		// Ported from lib/common/routespl.c (was UNSUPPORTED 5dqxf3gq05pjtobtnru1g2tuj):
+	    		// first reached by a large class diagram with nested packages (see
+	    		// nonreg/svg/NestedPackagesSmetanaTest).
+<span class="nc bnc" id="L667" title="All 2 branches missed.">	    		if (ba.UR.x &lt; bb.UR.x) // 		    if (ba.UR.x &lt; bb.UR.x)</span>
+<span class="nc" id="L668">	    			ba.UR.x = bb.LL.x; // 			ba.UR.x = bb.LL.x;</span>
+	    		else // 		    else
+<span class="nc" id="L670">	    			ba.LL.x = bb.UR.x; // 			ba.LL.x = bb.UR.x;</span>
  	    	} else {
  	    		/* take space from bb */
-<span class="nc bnc" id="L670" title="All 2 branches missed."> 	    		if (ba.UR.x &lt; bb.UR.x)</span>
-<span class="nc" id="L671"> 	    			bb.LL.x = ba.UR.x;</span>
+<span class="nc bnc" id="L673" title="All 2 branches missed."> 	    		if (ba.UR.x &lt; bb.UR.x)</span>
+<span class="nc" id="L674"> 	    			bb.LL.x = ba.UR.x;</span>
  	    		else
-<span class="nc" id="L673"> 	    			bb.UR.x = ba.LL.x;</span>
+<span class="nc" id="L676"> 	    			bb.UR.x = ba.LL.x;</span>
  	    	}
  	    } else {		/* symmetric for y coords */
-<span class="nc bnc" id="L676" title="All 2 branches missed."> 	    	if (ba.UR.y - ba.LL.y &gt; bb.UR.y - bb.LL.y) {</span>
+<span class="fc bfc" id="L679" title="All 2 branches covered."> 	    	if (ba.UR.y - ba.LL.y &gt; bb.UR.y - bb.LL.y) {</span>
  	    		/* take space from ba */
-<span class="nc bnc" id="L678" title="All 2 branches missed."> 	    		if (ba.UR.y &lt; bb.UR.y)</span>
-<span class="nc" id="L679"> 	    			ba.UR.y = bb.LL.y;</span>
+<span class="pc bpc" id="L681" title="1 of 2 branches missed."> 	    		if (ba.UR.y &lt; bb.UR.y)</span>
+<span class="fc" id="L682"> 	    			ba.UR.y = bb.LL.y;</span>
  	    		else
-<span class="nc" id="L681"> 	    			ba.LL.y = bb.UR.y;</span>
+<span class="nc" id="L684"> 	    			ba.LL.y = bb.UR.y;</span>
  	    	} else {
  	    		/* take space from bb */
-<span class="nc bnc" id="L684" title="All 2 branches missed."> 	    		if (ba.UR.y &lt; bb.UR.y)</span>
-<span class="nc" id="L685"> 	    			bb.LL.y = ba.UR.y;</span>
+<span class="pc bpc" id="L687" title="1 of 2 branches missed."> 	    		if (ba.UR.y &lt; bb.UR.y)</span>
+<span class="nc" id="L688"> 	    			bb.LL.y = ba.UR.y;</span>
  	    		else
-<span class="nc" id="L687"> 	    			bb.UR.y = ba.LL.y;</span>
+<span class="fc" id="L690"> 	    			bb.UR.y = ba.LL.y;</span>
  	    	}
 	    }
 	}
     }
-<span class="pc bpc" id="L692" title="3 of 8 branches missed.">    if (thepath.start.p.x &lt; ((ST_boxf)boxes[0]).LL.x</span>
+<span class="pc bpc" id="L695" title="3 of 8 branches missed.">    if (thepath.start.p.x &lt; ((ST_boxf)boxes[0]).LL.x</span>
 	|| thepath.start.p.x &gt; ((ST_boxf)boxes[0]).UR.x
 	|| thepath.start.p.y &lt; ((ST_boxf)boxes[0]).LL.y
 	|| thepath.start.p.y &gt; ((ST_boxf)boxes[0]).UR.y) {
@@ -697,16 +700,16 @@ try {
 	    fprintf(stderr, &quot;in checkpath, start port not in first box\n&quot;);
 	    printpath(thepath);
 	}*/
-<span class="pc bpc" id="L700" title="1 of 2 branches missed.">	if (thepath.start.p.x &lt; ((ST_boxf)boxes[0]).LL.x)</span>
-<span class="nc" id="L701">	    thepath.start.p.x = (((ST_boxf)boxes[0]).LL.x);</span>
-<span class="pc bpc" id="L702" title="1 of 2 branches missed.">	if (thepath.start.p.x &gt; ((ST_boxf)boxes[0]).UR.x)</span>
-<span class="nc" id="L703">	    thepath.start.p.x = (((ST_boxf)boxes[0]).UR.x);</span>
-<span class="pc bpc" id="L704" title="1 of 2 branches missed.">	if (thepath.start.p.y &lt; ((ST_boxf)boxes[0]).LL.y)</span>
-<span class="fc" id="L705">	    thepath.start.p.y = (((ST_boxf)boxes[0]).LL.y);</span>
-<span class="pc bpc" id="L706" title="1 of 2 branches missed.">	if (thepath.start.p.y &gt; ((ST_boxf)boxes[0]).UR.y)</span>
-<span class="nc" id="L707">	    thepath.start.p.y = (((ST_boxf)boxes[0]).UR.y);</span>
+<span class="pc bpc" id="L703" title="1 of 2 branches missed.">	if (thepath.start.p.x &lt; ((ST_boxf)boxes[0]).LL.x)</span>
+<span class="nc" id="L704">	    thepath.start.p.x = (((ST_boxf)boxes[0]).LL.x);</span>
+<span class="pc bpc" id="L705" title="1 of 2 branches missed.">	if (thepath.start.p.x &gt; ((ST_boxf)boxes[0]).UR.x)</span>
+<span class="nc" id="L706">	    thepath.start.p.x = (((ST_boxf)boxes[0]).UR.x);</span>
+<span class="pc bpc" id="L707" title="1 of 2 branches missed.">	if (thepath.start.p.y &lt; ((ST_boxf)boxes[0]).LL.y)</span>
+<span class="fc" id="L708">	    thepath.start.p.y = (((ST_boxf)boxes[0]).LL.y);</span>
+<span class="pc bpc" id="L709" title="1 of 2 branches missed.">	if (thepath.start.p.y &gt; ((ST_boxf)boxes[0]).UR.y)</span>
+<span class="nc" id="L710">	    thepath.start.p.y = (((ST_boxf)boxes[0]).UR.y);</span>
     }
-<span class="pc bpc" id="L709" title="3 of 8 branches missed.">    if (thepath.end.p.x &lt; ((ST_boxf)boxes[boxn - 1]).LL.x</span>
+<span class="pc bpc" id="L712" title="3 of 8 branches missed.">    if (thepath.end.p.x &lt; ((ST_boxf)boxes[boxn - 1]).LL.x</span>
 	|| thepath.end.p.x &gt; ((ST_boxf)boxes[boxn - 1]).UR.x
 	|| thepath.end.p.y &lt; ((ST_boxf)boxes[boxn - 1]).LL.y
 	|| thepath.end.p.y &gt; ((ST_boxf)boxes[boxn - 1]).UR.y) {
@@ -714,18 +717,18 @@ try {
 	    fprintf(stderr, &quot;in checkpath, end port not in last box\n&quot;);
 	    printpath(thepath);
 	}*/
-<span class="pc bpc" id="L717" title="1 of 2 branches missed.">	if (thepath.end.p.x &lt; ((ST_boxf)boxes[boxn - 1]).LL.x)</span>
-<span class="nc" id="L718">	    thepath.end.p.x = (((ST_boxf)boxes[boxn - 1]).LL.x);</span>
-<span class="pc bpc" id="L719" title="1 of 2 branches missed.">	if (thepath.end.p.x &gt; ((ST_boxf)boxes[boxn - 1]).UR.x)</span>
-<span class="nc" id="L720">	    thepath.end.p.x = (((ST_boxf)boxes[boxn - 1]).UR.x);</span>
-<span class="pc bpc" id="L721" title="1 of 2 branches missed.">	if (thepath.end.p.y &lt; ((ST_boxf)boxes[boxn - 1]).LL.y)</span>
-<span class="nc" id="L722">	    thepath.end.p.y = (((ST_boxf)boxes[boxn - 1]).LL.y);</span>
-<span class="pc bpc" id="L723" title="1 of 2 branches missed.">	if (thepath.end.p.y &gt; ((ST_boxf)boxes[boxn - 1]).UR.y)</span>
-<span class="fc" id="L724">	    thepath.end.p.y = (((ST_boxf)boxes[boxn - 1]).UR.y);</span>
+<span class="pc bpc" id="L720" title="1 of 2 branches missed.">	if (thepath.end.p.x &lt; ((ST_boxf)boxes[boxn - 1]).LL.x)</span>
+<span class="nc" id="L721">	    thepath.end.p.x = (((ST_boxf)boxes[boxn - 1]).LL.x);</span>
+<span class="pc bpc" id="L722" title="1 of 2 branches missed.">	if (thepath.end.p.x &gt; ((ST_boxf)boxes[boxn - 1]).UR.x)</span>
+<span class="nc" id="L723">	    thepath.end.p.x = (((ST_boxf)boxes[boxn - 1]).UR.x);</span>
+<span class="pc bpc" id="L724" title="1 of 2 branches missed.">	if (thepath.end.p.y &lt; ((ST_boxf)boxes[boxn - 1]).LL.y)</span>
+<span class="nc" id="L725">	    thepath.end.p.y = (((ST_boxf)boxes[boxn - 1]).LL.y);</span>
+<span class="pc bpc" id="L726" title="1 of 2 branches missed.">	if (thepath.end.p.y &gt; ((ST_boxf)boxes[boxn - 1]).UR.y)</span>
+<span class="fc" id="L727">	    thepath.end.p.y = (((ST_boxf)boxes[boxn - 1]).UR.y);</span>
     }
-<span class="fc" id="L726">    return 0;</span>
+<span class="fc" id="L729">    return 0;</span>
 } finally {
-<span class="fc" id="L728">LEAVING(&quot;dxqjhiid5f58b9gjxp0v3j97b&quot;,&quot;checkpath&quot;);</span>
+<span class="fc" id="L731">LEAVING(&quot;dxqjhiid5f58b9gjxp0v3j97b&quot;,&quot;checkpath&quot;);</span>
 }
 }
 
@@ -737,20 +740,20 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/routespl.c&quot;, name=&quot;mkspacep&quot;, key=&quot;de6jvvw786rx88318tuuqywgq&quot;, definition=&quot;static int mkspacep(int size)&quot;)
 public static boolean mkspacep(Globals zz, int size) {
-<span class="fc" id="L740">ENTERING(&quot;de6jvvw786rx88318tuuqywgq&quot;,&quot;mkspacep&quot;);</span>
+<span class="fc" id="L743">ENTERING(&quot;de6jvvw786rx88318tuuqywgq&quot;,&quot;mkspacep&quot;);</span>
 try {
-<span class="pc bpc" id="L742" title="1 of 2 branches missed.">    if (size &gt; zz.maxpn) {</span>
-<span class="nc" id="L743">	int newmax = zz.maxpn + (size / 300 + 1) * 300;</span>
-<span class="nc" id="L744">	zz.ps = CArray.&lt;ST_pointf&gt;REALLOC__(newmax, zz.ps, ZType.ST_pointf);</span>
-<span class="nc bnc" id="L745" title="All 2 branches missed.">	if ((zz.ps) == null) {</span>
-<span class="nc" id="L746">UNSUPPORTED(&quot;ds2v91aohji00tc7zmjuc3v6q&quot;); // 	    agerr(AGERR, &quot;cannot re-allocate ps\n&quot;);</span>
-<span class="nc" id="L747">UNSUPPORTED(&quot;btmwubugs9vkexo4yb7a5nqel&quot;); // 	    return 1;</span>
+<span class="pc bpc" id="L745" title="1 of 2 branches missed.">    if (size &gt; zz.maxpn) {</span>
+<span class="nc" id="L746">	int newmax = zz.maxpn + (size / 300 + 1) * 300;</span>
+<span class="nc" id="L747">	zz.ps = CArray.&lt;ST_pointf&gt;REALLOC__(newmax, zz.ps, ZType.ST_pointf);</span>
+<span class="nc bnc" id="L748" title="All 2 branches missed.">	if ((zz.ps) == null) {</span>
+<span class="nc" id="L749">UNSUPPORTED(&quot;ds2v91aohji00tc7zmjuc3v6q&quot;); // 	    agerr(AGERR, &quot;cannot re-allocate ps\n&quot;);</span>
+<span class="nc" id="L750">UNSUPPORTED(&quot;btmwubugs9vkexo4yb7a5nqel&quot;); // 	    return 1;</span>
 	}
-<span class="nc" id="L749">	zz.maxpn = newmax;</span>
+<span class="nc" id="L752">	zz.maxpn = newmax;</span>
     }
-<span class="fc" id="L751">    return false;</span>
+<span class="fc" id="L754">    return false;</span>
 } finally {
-<span class="fc" id="L753">LEAVING(&quot;de6jvvw786rx88318tuuqywgq&quot;,&quot;mkspacep&quot;);</span>
+<span class="fc" id="L756">LEAVING(&quot;de6jvvw786rx88318tuuqywgq&quot;,&quot;mkspacep&quot;);</span>
 }
 }
 
@@ -761,30 +764,30 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/routespl.c&quot;, name=&quot;makeStraightEdge&quot;, key=&quot;2erpr561ggowmq2m9465p5kqd&quot;, definition=&quot;void  makeStraightEdge(graph_t * g, edge_t * e, int et, splineInfo* sinfo)&quot;)
 public static Object makeStraightEdge(Object... arg_) {
-<span class="nc" id="L764">UNSUPPORTED(&quot;347dderd02mvlozoheqo4ejwo&quot;); // void </span>
-<span class="nc" id="L765">UNSUPPORTED(&quot;89t1p0jilkexnvk5i1vv1arc0&quot;); // makeStraightEdge(graph_t * g, edge_t * e, int et, splineInfo* sinfo)</span>
-<span class="nc" id="L766">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
-<span class="nc" id="L767">UNSUPPORTED(&quot;7pmvaj5a5w3pee9zkh22s4jt5&quot;); //     edge_t *e0;</span>
-<span class="nc" id="L768">UNSUPPORTED(&quot;821nfzu5iwd6ayryeggj37hj2&quot;); //     edge_t** edges;</span>
-<span class="nc" id="L769">UNSUPPORTED(&quot;19s88cb2xh6yjpqg0ip3ovi08&quot;); //     edge_t* elist[20];</span>
-<span class="nc" id="L770">UNSUPPORTED(&quot;5dd4r3fk1fwybt8tvqt4z4ta3&quot;); //     int i, e_cnt;</span>
-<span class="nc" id="L771">UNSUPPORTED(&quot;310og4kvqsrlm4vs26zqw8c8p&quot;); //     e_cnt = 1;</span>
-<span class="nc" id="L772">UNSUPPORTED(&quot;63kfcznl8sc62h1pj6k83cjn3&quot;); //     e0 = e;</span>
-<span class="nc" id="L773">UNSUPPORTED(&quot;1451mr2njzp5m6mj64k6m36tf&quot;); //     while ((e0 = ED_to_virt(e0))) e_cnt++;</span>
-<span class="nc" id="L774">UNSUPPORTED(&quot;1qovtxs3b3fa6ztj4wx1ahkf2&quot;); //     if (e_cnt &lt;= 20)</span>
-<span class="nc" id="L775">UNSUPPORTED(&quot;bp3rco5i77vkqs7wua0k7dbfo&quot;); // 	edges = elist;</span>
-<span class="nc" id="L776">UNSUPPORTED(&quot;div10atae09n36x269sl208r1&quot;); //     else</span>
-<span class="nc" id="L777">UNSUPPORTED(&quot;8zwb4z35iwpyfy9d9n4b51yvh&quot;); // 	edges = (edge_t**)zmalloc((e_cnt)*sizeof(edge_t*));</span>
-<span class="nc" id="L778">UNSUPPORTED(&quot;63kfcznl8sc62h1pj6k83cjn3&quot;); //     e0 = e;</span>
-<span class="nc" id="L779">UNSUPPORTED(&quot;tf4qi3e2hsjxi603z57w6hx6&quot;); //     for (i = 0; i &lt; e_cnt; i++) {</span>
-<span class="nc" id="L780">UNSUPPORTED(&quot;106t1hs57atf24mgepcp9wwjw&quot;); // 	edges[i] = e0;</span>
-<span class="nc" id="L781">UNSUPPORTED(&quot;dfdtts0ddwzo6ffy5m1pso8t6&quot;); // 	e0 = ED_to_virt(e0);</span>
-<span class="nc" id="L782">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
-<span class="nc" id="L783">UNSUPPORTED(&quot;db2lohkib2plgiw7i90nxgkjk&quot;); //     makeStraightEdges (g, edges, e_cnt, et, sinfo);</span>
-<span class="nc" id="L784">UNSUPPORTED(&quot;b1xlizpp11lvumjyajfk6mxky&quot;); //     if (e_cnt &gt; 20) free (edges);</span>
-<span class="nc" id="L785">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
+<span class="nc" id="L767">UNSUPPORTED(&quot;347dderd02mvlozoheqo4ejwo&quot;); // void </span>
+<span class="nc" id="L768">UNSUPPORTED(&quot;89t1p0jilkexnvk5i1vv1arc0&quot;); // makeStraightEdge(graph_t * g, edge_t * e, int et, splineInfo* sinfo)</span>
+<span class="nc" id="L769">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
+<span class="nc" id="L770">UNSUPPORTED(&quot;7pmvaj5a5w3pee9zkh22s4jt5&quot;); //     edge_t *e0;</span>
+<span class="nc" id="L771">UNSUPPORTED(&quot;821nfzu5iwd6ayryeggj37hj2&quot;); //     edge_t** edges;</span>
+<span class="nc" id="L772">UNSUPPORTED(&quot;19s88cb2xh6yjpqg0ip3ovi08&quot;); //     edge_t* elist[20];</span>
+<span class="nc" id="L773">UNSUPPORTED(&quot;5dd4r3fk1fwybt8tvqt4z4ta3&quot;); //     int i, e_cnt;</span>
+<span class="nc" id="L774">UNSUPPORTED(&quot;310og4kvqsrlm4vs26zqw8c8p&quot;); //     e_cnt = 1;</span>
+<span class="nc" id="L775">UNSUPPORTED(&quot;63kfcznl8sc62h1pj6k83cjn3&quot;); //     e0 = e;</span>
+<span class="nc" id="L776">UNSUPPORTED(&quot;1451mr2njzp5m6mj64k6m36tf&quot;); //     while ((e0 = ED_to_virt(e0))) e_cnt++;</span>
+<span class="nc" id="L777">UNSUPPORTED(&quot;1qovtxs3b3fa6ztj4wx1ahkf2&quot;); //     if (e_cnt &lt;= 20)</span>
+<span class="nc" id="L778">UNSUPPORTED(&quot;bp3rco5i77vkqs7wua0k7dbfo&quot;); // 	edges = elist;</span>
+<span class="nc" id="L779">UNSUPPORTED(&quot;div10atae09n36x269sl208r1&quot;); //     else</span>
+<span class="nc" id="L780">UNSUPPORTED(&quot;8zwb4z35iwpyfy9d9n4b51yvh&quot;); // 	edges = (edge_t**)zmalloc((e_cnt)*sizeof(edge_t*));</span>
+<span class="nc" id="L781">UNSUPPORTED(&quot;63kfcznl8sc62h1pj6k83cjn3&quot;); //     e0 = e;</span>
+<span class="nc" id="L782">UNSUPPORTED(&quot;tf4qi3e2hsjxi603z57w6hx6&quot;); //     for (i = 0; i &lt; e_cnt; i++) {</span>
+<span class="nc" id="L783">UNSUPPORTED(&quot;106t1hs57atf24mgepcp9wwjw&quot;); // 	edges[i] = e0;</span>
+<span class="nc" id="L784">UNSUPPORTED(&quot;dfdtts0ddwzo6ffy5m1pso8t6&quot;); // 	e0 = ED_to_virt(e0);</span>
+<span class="nc" id="L785">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
+<span class="nc" id="L786">UNSUPPORTED(&quot;db2lohkib2plgiw7i90nxgkjk&quot;); //     makeStraightEdges (g, edges, e_cnt, et, sinfo);</span>
+<span class="nc" id="L787">UNSUPPORTED(&quot;b1xlizpp11lvumjyajfk6mxky&quot;); //     if (e_cnt &gt; 20) free (edges);</span>
+<span class="nc" id="L788">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
 
-<span class="nc" id="L787">throw new UnsupportedOperationException();</span>
+<span class="nc" id="L790">throw new UnsupportedOperationException();</span>
 }
 
 

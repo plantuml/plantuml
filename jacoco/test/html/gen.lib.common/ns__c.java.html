@@ -236,14 +236,14 @@ try {
 	}
     }
     if (false) SMETANA_TRACE(&quot;ns__c&quot;, &quot;ns.init_rank: done, ctr=&quot; + ctr + &quot; N_nodes=&quot; + zz.N_nodes + (ctr != zz.N_nodes ? &quot;  &lt;&lt;&lt;&lt; MISMATCH: some nodes never ranked, keep stale ND_rank!&quot; : &quot; (all nodes ranked OK)&quot;));
-<span class="pc bpc" id="L239" title="1 of 2 branches missed.">    if (ctr != zz.N_nodes) {</span>
+<span class="fc bfc" id="L239" title="All 2 branches covered.">    if (ctr != zz.N_nodes) {</span>
 	// NOTE: in the original C, this branch is only a diagnostic print (agerr),
 	// NOT followed by longjmp(jbuf,1) -- unlike other agerr+longjmp pairs in this file.
 	// So it must NOT abort here; the C code just logs a warning and lets the
 	// algorithm continue with whatever ranks were computed so far.
-<span class="nc" id="L244">	LOG(&quot;trouble in init_rank&quot;);</span>
-<span class="nc bnc" id="L245" title="All 2 branches missed.">	for (v = GD_nlist(zz.G_ns); v!=null; v = ND_next(v))</span>
-<span class="nc bnc" id="L246" title="All 2 branches missed.">	    if (ND_priority(v)!=0) </span>
+<span class="fc" id="L244">	LOG(&quot;trouble in init_rank&quot;);</span>
+<span class="fc bfc" id="L245" title="All 2 branches covered.">	for (v = GD_nlist(zz.G_ns); v!=null; v = ND_next(v))</span>
+<span class="fc bfc" id="L246" title="All 2 branches covered.">	    if (ND_priority(v)!=0) </span>
 		if (false) SMETANA_TRACE(&quot;ns__c&quot;, &quot;ns.init_rank: unranked node &quot; + safeName(zz, v) + &quot; priority=&quot; + ND_priority(v) + &quot; stale rank=&quot; + ND_rank(v));
     }
 <span class="fc" id="L249">    free_queue(Q);</span>
@@ -625,8 +625,8 @@ try {
 <span class="fc bfc" id="L625" title="All 2 branches covered.">    if (delta &gt; 0) {</span>
 	int s;
 <span class="fc" id="L627">	s = ND_tree_in(agtail(e)).size + ND_tree_out(agtail(e)).size;</span>
-<span class="pc bpc" id="L628" title="1 of 2 branches missed.">	if (s == 1)</span>
-<span class="nc" id="L629">	    rerank(agtail(e), delta);</span>
+<span class="fc bfc" id="L628" title="All 2 branches covered.">	if (s == 1)</span>
+<span class="fc" id="L629">	    rerank(agtail(e), delta);</span>
 	else {
 <span class="fc" id="L631">	    s = ND_tree_in(aghead(e)).size + ND_tree_out(aghead(e)).size;</span>
 <span class="fc bfc" id="L632" title="All 2 branches covered.">	    if (s == 1)</span>
@@ -1169,8 +1169,8 @@ public static boolean hasNegativeSlackEdges(Globals zz) {
 <span class="fc bfc" id="L1169" title="All 2 branches covered.">    for (ST_Agnode_s n = GD_nlist(zz.G_ns); n != null; n = ND_next(n)) {</span>
 <span class="fc bfc" id="L1170" title="All 2 branches covered.">	for (int i = 0; ND_out(n).list.get_(i) != null; i++) {</span>
 <span class="fc" id="L1171">	    final ST_Agedge_s e = (ST_Agedge_s) ND_out(n).list.get_(i);</span>
-<span class="pc bpc" id="L1172" title="1 of 2 branches missed.">	    if (SLACK(e) &lt; 0)</span>
-<span class="nc" id="L1173">		return true;</span>
+<span class="fc bfc" id="L1172" title="All 2 branches covered.">	    if (SLACK(e) &lt; 0)</span>
+<span class="fc" id="L1173">		return true;</span>
 	}
     }
 <span class="fc" id="L1176">    return false;</span>
