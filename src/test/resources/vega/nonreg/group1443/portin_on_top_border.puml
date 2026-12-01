@@ -1,0 +1,14 @@
+---
+output: svg
+---
+@startuml
+!pragma layout smetana
+' #1443: the outer ports of the container must sit on its top border,
+' not float 60px below it the way Smetana used to place them
+component X {
+   port a
+   port b
+   component Y {
+   }
+}
+@enduml

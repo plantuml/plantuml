@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DESCRIPTION" height="189px" preserveAspectRatio="none" style="width:104px;height:189px;background:#FFFFFF;" version="1.1" viewBox="0 0 104 189" width="104px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--cluster X-->
+    <g class="cluster" data-qualified-name="X" data-source-line="4" id="ent0001">
+      <rect fill="none" height="114" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1;" width="82" x="14" y="51"/>
+      <rect fill="none" height="10" style="stroke:#181818;stroke-width:1;" width="15" x="76" y="56"/>
+      <rect fill="none" height="2" style="stroke:#181818;stroke-width:1;" width="4" x="74" y="58"/>
+      <rect fill="none" height="2" style="stroke:#181818;stroke-width:1;" width="4" x="74" y="62"/>
+      <text fill="#000" font-size="14" font-weight="700" x="50.319" y="74.889">X</text>
+    </g>
+    <g class="entity" data-qualified-name="X.a" data-source-line="5" id="ent0002">
+      <text fill="#000" font-size="14" x="66.106" y="29.889">a</text>
+      <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="64" y="45"/>
+    </g>
+    <g class="entity" data-qualified-name="X.b" data-source-line="6" id="ent0003">
+      <text fill="#000" font-size="14" x="32.106" y="29.889">b</text>
+      <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="30" y="45"/>
+    </g>
+    <!--entity Y-->
+    <g class="entity" data-qualified-name="X.Y" data-source-line="7" id="ent0004">
+      <rect fill="#F1F1F1" height="44" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="49.363" x="30.5" y="105"/>
+      <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="59.863" y="110"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="57.863" y="112"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="57.863" y="116"/>
+      <text fill="#000" font-size="14" x="45.5" y="135.889">Y</text>
+    </g>
+  </g>
+</svg>
