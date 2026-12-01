@@ -186,7 +186,7 @@ public class ClusterDotStringKermor {
 		if (skinParam.getRankdir() != Rankdir.LEFT_TO_RIGHT)
 			return;
 
-		if (containsPortout(outputs) == false)
+		if (PortoutRanking.containsPortout(outputs) == false)
 			return;
 
 		final List<Cluster> kids = cluster.getChildren();
@@ -219,14 +219,6 @@ public class ClusterDotStringKermor {
 					SvekUtils.println(sb);
 				}
 		}
-	}
-
-	private static boolean containsPortout(List<SvekNode> entries) {
-		for (SvekNode sh : entries)
-			if (sh.getEntityPosition() == EntityPosition.PORTOUT)
-				return true;
-
-		return false;
 	}
 
 	private void collectUids(Cluster cl, Set<String> out) {
