@@ -314,21 +314,11 @@ public class ClusterDotString {
 	// the chain would stack the children). Smetana mirrors this in
 	// CucaDiagramFileMakerSmetana.addSiblingRankingEdges; the kermor printer is
 	// untouched here and follows up separately.
-	// Master moved its copy into PortoutRanking, which keeps it private; the chain
-	// below needs the same test and stays self-contained.
-	private static boolean containsPortout(List<SvekNode> entries) {
-		for (SvekNode sh : entries)
-			if (sh.getEntityPosition() == EntityPosition.PORTOUT)
-				return true;
-
-		return false;
-	}
-
 	private void printSiblingClusterChain(StringBuilder sb, List<SvekNode> outputs, Collection<SvekEdge> lines) {
 		if (skinParam.getRankdir() != Rankdir.LEFT_TO_RIGHT)
 			return;
 
-		if (containsPortout(outputs) == false)
+		if (PortoutRanking.containsPortout(outputs) == false)
 			return;
 
 		final List<Cluster> kids = cluster.getChildren();
