@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="475px" preserveAspectRatio="none" style="width:616px;height:475px;background:#FFFFFF;" version="1.1" viewBox="0 0 616 475" width="616px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="title" data-source-line="1">
+      <text fill="#000" font-size="14" font-weight="700" textLength="84.7" x="262.15" y="20.889">Order schema</text>
+    </g>
+    <!--class S1-->
+    <g class="entity" data-qualified-name="S1" data-source-line="2" id="ent0001">
+      <rect fill="#F1F1F1" height="144" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="181.313" x="156" y="47"/>
+      <text fill="#000" font-size="14" textLength="35.7" x="228.806" y="62.889">Order</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="157" x2="336.313" y1="71" y2="71"/>
+      <text fill="#000" font-size="14" font-weight="700" textLength="10.938" x="162" y="85.889">id</text>
+      <text fill="#000" font-size="14" textLength="73.85" x="172.938" y="85.889">: string(uuid)</text>
+      <text fill="#000" font-size="14" textLength="152.25" x="162" y="99.889">created : string(date-time)</text>
+      <text fill="#000" font-size="14" textLength="80.763" x="162" y="113.889">status : Status</text>
+      <text fill="#000" font-size="14" font-weight="700" textLength="57.488" x="162" y="127.889">customer</text>
+      <text fill="#000" font-size="14" textLength="64.488" x="219.488" y="127.889">: Customer</text>
+      <text fill="#000" font-size="14" font-weight="700" textLength="33.425" x="162" y="141.889">items</text>
+      <text fill="#000" font-size="14" textLength="65.188" x="195.425" y="141.889">: LineItem[]</text>
+      <text fill="#000" font-size="14" textLength="147.875" x="162" y="155.889">shipping : Order.shipping</text>
+      <text fill="#000" font-size="14" textLength="72.188" x="162" y="169.889">tags : string[]</text>
+      <text fill="#000" font-size="14" textLength="169.313" x="162" y="183.889">metadata : Map[string, string]</text>
+    </g>
+    <!--class S2-->
+    <g class="entity" data-qualified-name="S2" data-source-line="2" id="ent0002">
+      <rect fill="#F1F1F1" height="88" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="71.238" x="6" y="244"/>
+      <text fill="#000" font-size="14" textLength="39.637" x="21.8" y="259.889">Status</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="76.238" y1="268" y2="268"/>
+      <text fill="#000" font-size="14" textLength="49.875" x="12" y="282.889">pending</text>
+      <text fill="#000" font-size="14" textLength="26.513" x="12" y="296.889">paid</text>
+      <text fill="#000" font-size="14" textLength="49.087" x="12" y="310.889">shipped</text>
+      <text fill="#000" font-size="14" textLength="59.238" x="12" y="324.889">cancelled</text>
+    </g>
+    <!--class S3-->
+    <g class="entity" data-qualified-name="S3" data-source-line="2" id="ent0003">
+      <rect fill="#F1F1F1" height="74" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="126.363" x="95.5" y="251"/>
+      <text fill="#000" font-size="14" textLength="60.637" x="128.363" y="266.889">Customer</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="96.5" x2="220.863" y1="275" y2="275"/>
+      <text fill="#000" font-size="14" font-weight="700" textLength="33.513" x="101.5" y="289.889">email</text>
+      <text fill="#000" font-size="14" textLength="80.85" x="135.013" y="289.889">: string(email)</text>
+      <text fill="#000" font-size="14" textLength="98.613" x="101.5" y="303.889">name : string | null</text>
+      <text fill="#000" font-size="14" textLength="91.175" x="101.5" y="317.889">billing : Address</text>
+    </g>
+    <!--class S4-->
+    <g class="entity" data-qualified-name="S4" data-source-line="2" id="ent0004">
+      <rect fill="#F1F1F1" height="74" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="84.975" x="242" y="385"/>
+      <text fill="#000" font-size="14" textLength="51.363" x="258.806" y="400.889">Address</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="243" x2="325.975" y1="409" y2="409"/>
+      <text fill="#000" font-size="14" textLength="72.975" x="248" y="423.889">street : string</text>
+      <text fill="#000" font-size="14" textLength="59.063" x="248" y="437.889">city : string</text>
+      <text fill="#000" font-size="14" textLength="56" x="248" y="451.889">zip : string</text>
+    </g>
+    <!--class S5-->
+    <g class="entity" data-qualified-name="S5" data-source-line="2" id="ent0005">
+      <rect fill="#F1F1F1" height="74" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="139.313" x="448" y="251"/>
+      <text fill="#000" font-size="14" textLength="53.637" x="490.838" y="266.889">LineItem</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="449" x2="586.313" y1="275" y2="275"/>
+      <text fill="#000" font-size="14" font-weight="700" textLength="21.787" x="454" y="289.889">sku</text>
+      <text fill="#000" font-size="14" textLength="38.063" x="475.788" y="289.889">: string</text>
+      <text fill="#000" font-size="14" font-weight="700" textLength="49" x="454" y="303.889">quantity</text>
+      <text fill="#000" font-size="14" textLength="46.637" x="503" y="303.889">: integer</text>
+      <text fill="#000" font-size="14" textLength="127.313" x="454" y="317.889">price : number | Money</text>
+    </g>
+    <!--class S6-->
+    <g class="entity" data-qualified-name="S6" data-source-line="2" id="ent0006">
+      <rect fill="#F1F1F1" height="60" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="109.913" x="364.5" y="392"/>
+      <text fill="#000" font-size="14" textLength="42" x="398.456" y="407.889">Money</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="365.5" x2="473.413" y1="416" y2="416"/>
+      <text fill="#000" font-size="14" textLength="97.913" x="370.5" y="430.889">amount : number</text>
+      <text fill="#000" font-size="14" textLength="91.7" x="370.5" y="444.889">currency : string</text>
+    </g>
+    <!--class S7-->
+    <g class="entity" data-qualified-name="S7" data-source-line="2" id="ent0007">
+      <rect fill="#F1F1F1" height="46" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="106.85" x="493" y="399"/>
+      <text fill="#000" font-size="14" textLength="48.825" x="522.013" y="414.889">GiftItem</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="494" x2="598.85" y1="423" y2="423"/>
+      <text fill="#000" font-size="14" textLength="94.85" x="499" y="437.889">message : string</text>
+    </g>
+    <!--class S8-->
+    <g class="entity" data-qualified-name="S8" data-source-line="2" id="ent0008">
+      <rect fill="#F1F1F1" height="60" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="189.538" x="239.5" y="258"/>
+      <text fill="#000" font-size="14" textLength="91.788" x="288.375" y="273.889">Order.shipping</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="240.5" x2="428.038" y1="282" y2="282"/>
+      <text fill="#000" font-size="14" textLength="177.538" x="245.5" y="296.889">method : "standard" | "express"</text>
+      <text fill="#000" font-size="14" textLength="105" x="245.5" y="310.889">address : Address</text>
+    </g>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" id="lnk9">
+      <polygon fill="#181818" points="77.051,252.391,86.397,249.283,80.746,249.022,81.007,243.371,77.051,252.391" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M155.912,187.594 C132.895,205.476 108.469,225.079 86.5,244 C83.389,246.68 83.904,246.143 80.746,249.022" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="34.613" x="127.5" y="221.111">status</text>
+      <text fill="#000" font-size="13" textLength="21.613" x="78.051" y="248.502">0..1</text>
+    </g>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0003" data-link-type="dependency" id="lnk10">
+      <polygon fill="#181818" points="177.524,250.898,185.258,244.801,179.854,246.475,178.18,241.072,177.524,250.898" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M208.925,191.307 C198.087,211.875 189.048,229.027 179.854,246.475" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="53.381" x="199.5" y="221.111">customer</text>
+      <text fill="#000" font-size="13" x="169.524" y="247.01">1</text>
+    </g>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0005" data-link-type="dependency" id="lnk11">
+      <polygon fill="#181818" points="458.905,250.892,453.341,242.765,454.648,248.269,449.144,249.575,458.905,250.892" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M337.116,175.841 C377.276,200.589 419.11,226.368 454.648,248.269" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="31.038" x="416.5" y="221.111">items</text>
+      <text fill="#000" font-size="13" x="452.905" y="247.003">*</text>
+    </g>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0008" data-link-type="composition" id="lnk12">
+      <polygon fill="#181818" points="284.075,191.307,283.334,198.48,289.669,201.924,290.411,194.751,284.075,191.307" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M289.669,201.924 C302.002,225.328 309.429,239.422 319.15,257.869" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="48.506" x="303.5" y="221.111">shipping</text>
+      <text fill="#000" font-size="13" textLength="21.613" x="297.15" y="253.98">0..1</text>
+    </g>
+    <g class="link" data-entity-1="ent0003" data-entity-2="ent0004" data-link-type="dependency" id="lnk13">
+      <polygon fill="#181818" points="250.112,384.974,246.791,375.702,246.659,381.357,241.004,381.226,250.112,384.974" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M192.93,325.07 C210.709,343.695 228.886,362.738 246.659,381.357" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="33.394" x="235.5" y="362.111">billing</text>
+      <text fill="#000" font-size="13" textLength="21.613" x="228.112" y="381.085">0..1</text>
+    </g>
+    <g class="link" data-entity-1="ent0005" data-entity-2="ent0006" data-link-type="dependency" id="lnk14">
+      <polygon fill="#181818" points="441.295,391.643,449.872,386.802,444.276,387.629,443.448,382.033,441.295,391.643" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M490.721,325.07 C475.193,345.985 458.868,367.974 444.276,387.629" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="28.194" x="472.5" y="362.111">price</text>
+      <text fill="#000" font-size="13" textLength="21.613" x="419.295" y="387.755">0..1</text>
+    </g>
+    <g class="link" data-entity-1="ent0005" data-entity-2="ent0007" data-link-type="extension" id="lnk15">
+      <polygon fill="none" points="525.424,325.07,523.427,343.938,535.147,341.363,525.424,325.07" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M529.287,342.65 C534.452,366.161 537.167,378.52 541.589,398.645" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+    <g class="link" data-entity-1="ent0008" data-entity-2="ent0004" data-link-type="dependency" id="lnk16">
+      <polygon fill="#181818" points="298.243,384.718,305.172,377.718,300.014,380.042,297.691,374.884,298.243,384.718" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M323.403,318.295 C315.981,337.891 307.931,359.141 300.014,380.042" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="46.231" x="313.5" y="362.111">address</text>
+      <text fill="#000" font-size="13" textLength="21.613" x="276.243" y="380.829">0..1</text>
+    </g>
+  </g>
+</svg>

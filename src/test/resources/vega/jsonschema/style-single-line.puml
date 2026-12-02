@@ -1,0 +1,12 @@
+---
+output: svg
+---
+@startjsonschema
+<style>class { BackgroundColor #FFE0E0 }</style>
+left to right direction
+{
+  "title": "Point",
+  "required": ["x"],
+  "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
+}
+@endjsonschema

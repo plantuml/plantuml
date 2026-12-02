@@ -43,8 +43,8 @@ class JsonSchemaToClassDiagramTest {
 	void string_enum_definition_becomes_enum() {
 		final List<String> out = convert("{\"$defs\":{\"Color\":{\"enum\":[\"red\",\"green\"]}}}");
 		assertEquals("enum \"Color\" as S1 {", out.get(0));
-		assertEquals("  red", out.get(1));
-		assertEquals("  green", out.get(2));
+		assertEquals("  {field} red", out.get(1));
+		assertEquals("  {field} green", out.get(2));
 	}
 
 	@Test
@@ -85,6 +85,96 @@ class JsonSchemaToClassDiagramTest {
 				+ "\"owner\":{\"$ref\":\"https://example.com/person.json\"}}}");
 		assertTrue(out.contains("S1 --> \"*\" S1 : children"));
 		assertTrue(out.contains("class \"person.json\" as S2 <<external>>"));
+	}
+
+	@Test
+	void keywords_of_the_wrong_type_are_ignored() {
+		final List<String> out = convert("{\"title\":5,\"properties\":{\"x\":{\"type\":\"string\",\"format\":1},"
+				+ "\"y\":{\"$ref\":5}},\"$defs\":{\"E\":{\"enum\":\"x\"}}}");
+		assertEquals("class \"Root\" as S1 {", out.get(0));
+		assertTrue(out.contains("  {field} x : string"));
+		assertTrue(out.contains("  {field} y : any"));
+		assertFalse(out.contains("S1 --> \"0..1\" S1 : y"));
+	}
+
+	@Test
+	void inline_oneOf_variants_of_a_property_get_their_own_class() {
+		final List<String> out = convert("{\"properties\":{\"v\":{\"oneOf\":[{\"properties\":{\"a\":{\"type\":\"string\"}}},"
+				+ "{\"properties\":{\"b\":{\"type\":\"integer\"}}}]}}}");
+		assertTrue(out.contains("  {field} v : Root.v | Root.v (2)"));
+		assertTrue(out.contains("  {field} a : string"));
+		assertTrue(out.contains("  {field} b : integer"));
+		assertTrue(out.contains("S1 *-- \"0..1\" S2 : v"));
+		assertTrue(out.contains("S1 *-- \"0..1\" S3 : v"));
+	}
+
+	@Test
+	void inline_oneOf_variants_of_a_definition_are_drawn() {
+		final List<String> out = convert("{\"$defs\":{\"Shape\":{\"oneOf\":[{\"properties\":{\"r\":{\"type\":\"number\"}}},"
+				+ "{\"$ref\":\"#/$defs/Sq\"}]},\"Sq\":{\"properties\":{\"side\":{\"type\":\"number\"}}}}}");
+		assertTrue(out.contains("class \"Shape.oneOf\" as S3 {"));
+		assertTrue(out.contains("  {field} r : number"));
+		assertTrue(out.contains("S1 *-- \"1\" S3 : oneOf"));
+		assertTrue(out.contains("S1 --> \"1\" S2 : oneOf"));
+	}
+
+	@Test
+	void property_repeated_in_allOf_is_listed_once() {
+		final List<String> out = convert("{\"$defs\":{\"C\":{\"required\":[\"p\"],"
+				+ "\"properties\":{\"p\":{\"properties\":{\"x\":{\"type\":\"string\"}}}},"
+				+ "\"allOf\":[{\"properties\":{\"p\":{\"properties\":{\"y\":{\"type\":\"string\"}}}}}]}}}");
+		assertTrue(out.contains("  {field} **p** : C.p & C.p (2)"));
+		assertTrue(out.contains("  {field} x : string"));
+		assertTrue(out.contains("  {field} y : string"));
+	}
+
+	@Test
+	void percent_encoded_ref_reuses_the_definition() {
+		final List<String> out = convert("{\"$defs\":{\"Foo Bar\":{\"type\":\"object\"}},"
+				+ "\"properties\":{\"f\":{\"$ref\":\"#/$defs/Foo%20Bar\"}}}");
+		assertTrue(out.contains("class \"Foo Bar\" as S2"));
+		assertTrue(out.contains("S1 --> \"0..1\" S2 : f"));
+		assertFalse(out.contains("class \"Foo Bar\" as S3"));
+	}
+
+	@Test
+	void ref_to_an_inline_schema_reuses_its_class() {
+		final List<String> out = convert("{\"properties\":{\"ship\":{\"properties\":{\"c\":{\"type\":\"string\"}}},"
+				+ "\"bill\":{\"$ref\":\"#/properties/ship\"}}}");
+		assertTrue(out.contains("S1 *-- \"0..1\" S2 : ship"));
+		assertTrue(out.contains("S1 --> \"0..1\" S2 : bill"));
+		assertFalse(out.contains("class \"ship\" as S3"));
+	}
+
+	@Test
+	void anchor_refs_are_resolved() {
+		final List<String> out = convert("{\"$defs\":{\"A\":{\"$anchor\":\"a\",\"type\":\"object\"},"
+				+ "\"B\":{\"$id\":\"#b\",\"type\":\"object\"}},"
+				+ "\"properties\":{\"f\":{\"$ref\":\"#a\"},\"g\":{\"$ref\":\"#b\"}}}");
+		assertTrue(out.contains("S1 --> \"0..1\" S2 : f"));
+		assertTrue(out.contains("S1 --> \"0..1\" S3 : g"));
+		for (String line : out)
+			assertFalse(line.contains("external"), line);
+	}
+
+	@Test
+	void pointers_are_percent_decoded() {
+		assertEquals("#/$defs/Foo Bar", JsonSchemaToClassDiagram.canonicalPointer("#/$defs/Foo%20Bar"));
+		assertEquals("#/$defs/a~1b", JsonSchemaToClassDiagram.canonicalPointer("#/$defs/a~1b"));
+		assertEquals("#/$defs/caf\u00e9", JsonSchemaToClassDiagram.canonicalPointer("#/$defs/caf%C3%A9"));
+		assertEquals("100%", JsonSchemaToClassDiagram.percentDecode("100%"));
+	}
+
+	@Test
+	void class_body_markup_is_neutralized() {
+		for (String s : new String[] { "..", "==", "--", "a---b", "__" }) {
+			final String out = JsonSchemaToClassDiagram.sanitize(s);
+			for (String markup : new String[] { "..", "==", "--", "__" })
+				assertFalse(out.contains(markup), s);
+		}
+		assertFalse(JsonSchemaToClassDiagram.sanitize("{static}").startsWith("{s"));
+		for (String s : new String[] { "-x", "+x", "#x", "~x", "= x", "* x", "|x" })
+			assertFalse(JsonSchemaToClassDiagram.sanitize(s).startsWith(s.substring(0, 1)), s);
 	}
 
 	@Test
