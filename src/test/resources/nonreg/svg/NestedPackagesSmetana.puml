@@ -1,0 +1,508 @@
+@startuml
+!pragma layout smetana
+package "Domain0" {
+  package "Sub0_0" {
+    class C0_0_0 {
+      +id: Long
+      +name0: String
+      +do0(): void
+    }
+    class C0_0_1 {
+      +id: Long
+      +name1: String
+      +do1(): void
+    }
+    class C0_0_2 {
+      +id: Long
+      +name2: String
+      +do2(): void
+    }
+    class C0_0_3 {
+      +id: Long
+      +name3: String
+      +do3(): void
+    }
+    class C0_0_4 {
+      +id: Long
+      +name4: String
+      +do4(): void
+    }
+    class C0_0_5 {
+      +id: Long
+      +name5: String
+      +do5(): void
+    }
+  }
+  package "Sub0_1" {
+    class C0_1_0 {
+      +id: Long
+      +name0: String
+      +do0(): void
+    }
+    class C0_1_1 {
+      +id: Long
+      +name1: String
+      +do1(): void
+    }
+    class C0_1_2 {
+      +id: Long
+      +name2: String
+      +do2(): void
+    }
+    class C0_1_3 {
+      +id: Long
+      +name3: String
+      +do3(): void
+    }
+    class C0_1_4 {
+      +id: Long
+      +name4: String
+      +do4(): void
+    }
+    class C0_1_5 {
+      +id: Long
+      +name5: String
+      +do5(): void
+    }
+  }
+}
+package "Domain1" {
+  package "Sub1_0" {
+    class C1_0_0 {
+      +id: Long
+      +name0: String
+      +do0(): void
+    }
+    class C1_0_1 {
+      +id: Long
+      +name1: String
+      +do1(): void
+    }
+    class C1_0_2 {
+      +id: Long
+      +name2: String
+      +do2(): void
+    }
+    class C1_0_3 {
+      +id: Long
+      +name3: String
+      +do3(): void
+    }
+    class C1_0_4 {
+      +id: Long
+      +name4: String
+      +do4(): void
+    }
+    class C1_0_5 {
+      +id: Long
+      +name5: String
+      +do5(): void
+    }
+  }
+  package "Sub1_1" {
+    class C1_1_0 {
+      +id: Long
+      +name0: String
+      +do0(): void
+    }
+    class C1_1_1 {
+      +id: Long
+      +name1: String
+      +do1(): void
+    }
+    class C1_1_2 {
+      +id: Long
+      +name2: String
+      +do2(): void
+    }
+    class C1_1_3 {
+      +id: Long
+      +name3: String
+      +do3(): void
+    }
+    class C1_1_4 {
+      +id: Long
+      +name4: String
+      +do4(): void
+    }
+    class C1_1_5 {
+      +id: Long
+      +name5: String
+      +do5(): void
+    }
+  }
+}
+package "Domain2" {
+  package "Sub2_0" {
+    class C2_0_0 {
+      +id: Long
+      +name0: String
+      +do0(): void
+    }
+    class C2_0_1 {
+      +id: Long
+      +name1: String
+      +do1(): void
+    }
+    class C2_0_2 {
+      +id: Long
+      +name2: String
+      +do2(): void
+    }
+    class C2_0_3 {
+      +id: Long
+      +name3: String
+      +do3(): void
+    }
+    class C2_0_4 {
+      +id: Long
+      +name4: String
+      +do4(): void
+    }
+    class C2_0_5 {
+      +id: Long
+      +name5: String
+      +do5(): void
+    }
+  }
+  package "Sub2_1" {
+    class C2_1_0 {
+      +id: Long
+      +name0: String
+      +do0(): void
+    }
+    class C2_1_1 {
+      +id: Long
+      +name1: String
+      +do1(): void
+    }
+    class C2_1_2 {
+      +id: Long
+      +name2: String
+      +do2(): void
+    }
+    class C2_1_3 {
+      +id: Long
+      +name3: String
+      +do3(): void
+    }
+    class C2_1_4 {
+      +id: Long
+      +name4: String
+      +do4(): void
+    }
+    class C2_1_5 {
+      +id: Long
+      +name5: String
+      +do5(): void
+    }
+  }
+}
+package "Domain3" {
+  package "Sub3_0" {
+    class C3_0_0 {
+      +id: Long
+      +name0: String
+      +do0(): void
+    }
+    class C3_0_1 {
+      +id: Long
+      +name1: String
+      +do1(): void
+    }
+    class C3_0_2 {
+      +id: Long
+      +name2: String
+      +do2(): void
+    }
+    class C3_0_3 {
+      +id: Long
+      +name3: String
+      +do3(): void
+    }
+    class C3_0_4 {
+      +id: Long
+      +name4: String
+      +do4(): void
+    }
+    class C3_0_5 {
+      +id: Long
+      +name5: String
+      +do5(): void
+    }
+  }
+  package "Sub3_1" {
+    class C3_1_0 {
+      +id: Long
+      +name0: String
+      +do0(): void
+    }
+    class C3_1_1 {
+      +id: Long
+      +name1: String
+      +do1(): void
+    }
+    class C3_1_2 {
+      +id: Long
+      +name2: String
+      +do2(): void
+    }
+    class C3_1_3 {
+      +id: Long
+      +name3: String
+      +do3(): void
+    }
+    class C3_1_4 {
+      +id: Long
+      +name4: String
+      +do4(): void
+    }
+    class C3_1_5 {
+      +id: Long
+      +name5: String
+      +do5(): void
+    }
+  }
+}
+package "Domain4" {
+  package "Sub4_0" {
+    class C4_0_0 {
+      +id: Long
+      +name0: String
+      +do0(): void
+    }
+    class C4_0_1 {
+      +id: Long
+      +name1: String
+      +do1(): void
+    }
+    class C4_0_2 {
+      +id: Long
+      +name2: String
+      +do2(): void
+    }
+    class C4_0_3 {
+      +id: Long
+      +name3: String
+      +do3(): void
+    }
+    class C4_0_4 {
+      +id: Long
+      +name4: String
+      +do4(): void
+    }
+    class C4_0_5 {
+      +id: Long
+      +name5: String
+      +do5(): void
+    }
+  }
+  package "Sub4_1" {
+    class C4_1_0 {
+      +id: Long
+      +name0: String
+      +do0(): void
+    }
+    class C4_1_1 {
+      +id: Long
+      +name1: String
+      +do1(): void
+    }
+    class C4_1_2 {
+      +id: Long
+      +name2: String
+      +do2(): void
+    }
+    class C4_1_3 {
+      +id: Long
+      +name3: String
+      +do3(): void
+    }
+    class C4_1_4 {
+      +id: Long
+      +name4: String
+      +do4(): void
+    }
+    class C4_1_5 {
+      +id: Long
+      +name5: String
+      +do5(): void
+    }
+  }
+}
+package "Domain5" {
+  package "Sub5_0" {
+    class C5_0_0 {
+      +id: Long
+      +name0: String
+      +do0(): void
+    }
+    class C5_0_1 {
+      +id: Long
+      +name1: String
+      +do1(): void
+    }
+    class C5_0_2 {
+      +id: Long
+      +name2: String
+      +do2(): void
+    }
+    class C5_0_3 {
+      +id: Long
+      +name3: String
+      +do3(): void
+    }
+    class C5_0_4 {
+      +id: Long
+      +name4: String
+      +do4(): void
+    }
+    class C5_0_5 {
+      +id: Long
+      +name5: String
+      +do5(): void
+    }
+  }
+  package "Sub5_1" {
+    class C5_1_0 {
+      +id: Long
+      +name0: String
+      +do0(): void
+    }
+    class C5_1_1 {
+      +id: Long
+      +name1: String
+      +do1(): void
+    }
+    class C5_1_2 {
+      +id: Long
+      +name2: String
+      +do2(): void
+    }
+    class C5_1_3 {
+      +id: Long
+      +name3: String
+      +do3(): void
+    }
+    class C5_1_4 {
+      +id: Long
+      +name4: String
+      +do4(): void
+    }
+    class C5_1_5 {
+      +id: Long
+      +name5: String
+      +do5(): void
+    }
+  }
+}
+C0_0_0 --> C5_1_0 : r0
+C1_1_2 ..> C1_0_3 : r1
+C4_0_4 --|> C3_0_2 : r2
+C1_1_5 *-- C4_1_0 : r3
+C4_1_0 o-- C3_0_3 : r4
+C4_0_1 --> C3_1_3 : r5
+C4_1_4 ..> C1_0_5 : r6
+C2_0_2 --|> C4_0_2 : r7
+C4_0_2 *-- C0_0_3 : r8
+C4_0_1 o-- C2_1_3 : r9
+C5_1_0 --> C4_1_4 : r10
+C0_1_2 ..> C3_0_0 : r11
+C5_1_0 --|> C4_0_1 : r12
+C3_1_4 *-- C3_0_5 : r13
+C2_0_2 --> C2_0_0 : r15
+C5_0_0 ..> C1_1_5 : r16
+C0_1_4 --|> C1_1_3 : r17
+C2_1_0 *-- C1_1_3 : r18
+C5_1_1 o-- C3_0_4 : r19
+C4_0_4 --> C5_0_3 : r20
+C0_0_4 ..> C1_1_1 : r21
+C3_0_4 --|> C3_0_0 : r22
+C2_1_0 *-- C1_0_1 : r23
+C5_0_5 o-- C0_0_3 : r24
+C2_0_2 --> C2_0_0 : r25
+C3_1_5 ..> C5_1_0 : r26
+C3_0_1 --|> C0_1_5 : r27
+C2_0_5 *-- C1_1_2 : r28
+C2_0_2 o-- C2_1_0 : r29
+C1_1_5 --> C3_0_2 : r30
+C3_1_2 ..> C1_0_4 : r31
+C5_0_5 --|> C2_1_2 : r32
+C5_0_2 *-- C3_1_3 : r33
+C3_1_3 o-- C3_0_1 : r34
+C3_0_0 --> C4_0_1 : r35
+C5_1_1 ..> C2_0_4 : r36
+C4_0_2 --|> C1_1_0 : r37
+C3_1_0 *-- C2_0_1 : r38
+C1_1_5 o-- C2_0_4 : r39
+C4_1_3 --> C5_0_3 : r40
+C0_1_1 ..> C4_1_4 : r41
+C0_0_5 --|> C2_0_5 : r42
+C0_1_5 *-- C0_0_5 : r43
+C5_1_5 o-- C1_0_3 : r44
+C3_1_3 --> C0_1_4 : r45
+C2_1_2 ..> C3_1_0 : r46
+C0_1_3 --|> C5_1_0 : r47
+C5_0_3 *-- C5_0_4 : r48
+C5_0_3 o-- C5_0_5 : r49
+C4_1_0 --> C1_1_1 : r50
+C0_0_0 ..> C1_0_5 : r51
+C0_0_5 --|> C0_0_0 : r52
+C3_1_2 *-- C1_0_4 : r53
+C4_0_5 o-- C2_1_5 : r54
+C4_0_1 --> C1_0_5 : r55
+C5_0_3 ..> C1_0_4 : r56
+C2_0_2 --|> C5_0_4 : r57
+C0_1_2 *-- C2_1_5 : r58
+C0_0_0 o-- C5_0_5 : r59
+C3_1_3 --> C5_1_0 : r60
+C0_0_1 ..> C5_0_4 : r61
+C1_0_1 --|> C5_1_3 : r62
+C3_0_4 *-- C4_0_0 : r63
+C1_1_1 o-- C1_0_4 : r64
+C1_0_3 --> C3_0_4 : r65
+C0_0_3 ..> C4_1_1 : r66
+C4_0_2 --|> C4_0_3 : r67
+C2_1_5 *-- C0_0_2 : r68
+C0_1_1 o-- C5_1_0 : r69
+C0_1_3 --> C4_0_1 : r70
+C5_0_4 ..> C0_0_2 : r71
+C5_0_3 --|> C5_0_2 : r72
+C5_1_5 *-- C5_1_2 : r73
+C4_1_1 o-- C2_1_0 : r74
+C1_0_5 --> C4_0_4 : r75
+C5_0_3 ..> C2_0_4 : r76
+C1_0_4 --|> C2_0_5 : r77
+C5_0_3 *-- C3_0_4 : r78
+C2_0_1 o-- C3_1_2 : r79
+C4_0_4 --> C2_0_0 : r80
+C4_0_4 ..> C2_1_0 : r81
+C1_0_2 --|> C1_1_4 : r82
+C5_1_4 *-- C5_1_5 : r83
+C3_1_3 o-- C5_0_2 : r84
+C5_1_0 --> C1_0_2 : r85
+C3_1_4 ..> C0_1_3 : r86
+C2_1_5 --|> C3_0_4 : r87
+C4_1_1 *-- C5_1_2 : r88
+C2_1_4 o-- C1_0_1 : r89
+C2_1_2 --> C0_1_5 : r90
+C3_1_5 ..> C3_0_1 : r91
+C3_0_4 --|> C3_0_0 : r92
+C4_1_0 *-- C2_0_2 : r93
+C4_1_0 o-- C0_0_1 : r94
+C1_1_3 --> C3_0_3 : r95
+C1_0_2 ..> C4_0_4 : r96
+C1_1_2 --|> C1_0_4 : r97
+C3_1_5 *-- C2_1_0 : r98
+C0_0_5 o-- C4_1_1 : r99
+C4_1_5 --> C5_0_5 : r100
+C5_0_5 ..> C4_0_1 : r101
+C5_1_3 --|> C0_0_1 : r102
+C4_1_0 *-- C3_1_1 : r103
+C4_0_4 o-- C5_0_4 : r104
+C0_0_2 --> C0_1_3 : r105
+C0_0_5 ..> C0_1_1 : r106
+C0_1_0 --|> C0_0_0 : r107
+C3_1_1 *-- C5_1_2 : r108
+C1_0_1 o-- C0_1_3 : r109
+@enduml

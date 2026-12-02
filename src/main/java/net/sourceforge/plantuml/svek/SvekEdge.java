@@ -641,18 +641,44 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 
 	}
 
+	/**
+	 * Returns the index of the path data ({@code d="}) of this edge, or -1 when
+	 * Graphviz did not draw it.
+	 * <p>
+	 * When Graphviz drops an edge it may still output its label, whose polygons
+	 * use the same color: the path must then be searched in the same SVG group
+	 * only, or the path of the next edge would be taken.
+	 */
+	private int getPathIndex(SvgResult fullSvg) {
+		final int idx = fullSvg.getIndexFromColor(this.lineColor);
+		if (idx == -1)
+			return -1;
+
+		final int path = fullSvg.indexOf("d=\"", idx);
+		if (path == -1)
+			return -1;
+
+		final int endOfGroup = fullSvg.indexOf("</g>", idx);
+		if (endOfGroup != -1 && endOfGroup < path)
+			return -1;
+
+		return path;
+	}
+
+	public boolean isMissingFrom(SvgResult fullSvg) {
+		if (this.link.isInvis())
+			return false;
+
+		return getPathIndex(fullSvg) == -1;
+	}
+
 	public void solveLine(SvgResult fullSvg) {
 		if (this.link.isInvis())
 			return;
 
-		int idx = fullSvg.getIndexFromColor(this.lineColor);
-		if (idx == -1) {
-			return;
-			// throw new IllegalStateException();
-		}
-		idx = fullSvg.indexOf("d=\"", idx);
+		final int idx = getPathIndex(fullSvg);
 		if (idx == -1)
-			throw new IllegalStateException();
+			return;
 
 		final int end = fullSvg.indexOf("\"", idx + 3);
 		final SvgResult path = fullSvg.substring(idx + 3, end);

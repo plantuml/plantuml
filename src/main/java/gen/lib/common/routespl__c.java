@@ -661,10 +661,13 @@ UNSUPPORTED("btmwubugs9vkexo4yb7a5nqel"); // 	    return 1;
  	    if (xoverlap < yoverlap) {
  	    	if (ba.UR.x - ba.LL.x > bb.UR.x - bb.LL.x) {
  	    		/* take space from ba */
-UNSUPPORTED("5dqxf3gq05pjtobtnru1g2tuj"); // 		    if (ba.UR.x < bb.UR.x)
-UNSUPPORTED("8gz6k803qp9zyw9s459cpp039"); // 			ba.UR.x = bb.LL.x;
-UNSUPPORTED("9acag2yacl63g8rg6r1alu62x"); // 		    else
-UNSUPPORTED("5r6ck8hfb1cxywn9go61se9kx"); // 			ba.LL.x = bb.UR.x;
+	    		// Ported from lib/common/routespl.c (was UNSUPPORTED 5dqxf3gq05pjtobtnru1g2tuj):
+	    		// first reached by a large class diagram with nested packages (see
+	    		// nonreg/svg/NestedPackagesSmetanaTest).
+	    		if (ba.UR.x < bb.UR.x) // 		    if (ba.UR.x < bb.UR.x)
+	    			ba.UR.x = bb.LL.x; // 			ba.UR.x = bb.LL.x;
+	    		else // 		    else
+	    			ba.LL.x = bb.UR.x; // 			ba.LL.x = bb.UR.x;
  	    	} else {
  	    		/* take space from bb */
  	    		if (ba.UR.x < bb.UR.x)
