@@ -164,8 +164,13 @@ public class Pipe {
 
 	private void createPipeMapForDiagram(SourceStringReader sourceStringReader, ExitStatus exitStatus)
 			throws IOException {
-		final String result = sourceStringReader.getCMapData(option.getImageIndex(),
-				new FileFormatOption(FileFormat.PNG));
+		// An error diagram has no map: the links it may carry belong to the message
+		// that messages.yaml adds at some moments of the hour, not to the diagram.
+		final DiagramDescription description = sourceStringReader
+				.generateDiagramDescription(option.getImageIndex());
+		final boolean isError = description != null && "(error)".equalsIgnoreCase(description.getDescription());
+		final String result = isError ? null
+				: sourceStringReader.getCMapData(option.getImageIndex(), new FileFormatOption(FileFormat.PNG));
 		// https://forum.plantuml.net/10049/2019-pipemap-diagrams-containing-links-give-zero-exit-code
 		// We don't check errors
 		if (result == null) {
