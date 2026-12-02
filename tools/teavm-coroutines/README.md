@@ -34,26 +34,43 @@ the diagram is rendered again from its source. Do not add a thread, a
 (`PlantUMLBrowser`, `PlantUMLHeadless`, and `Run` for the C build) can reach; guard such code with
 `TeaVM.isTeaVM()` (or `isJavaScript()` / `isC()`) so that TeaVM drops it.
 
+## What TeaVM guarantees since 0.17
+
+TeaVM 0.17 disables async support by default (the `asyncEnabled` option of the
+Gradle plugin, `false` unless set). The build then fails on any reachable
+`@Async` method:
+
+```
+Method java.lang.Thread.sleep$_asyncCall_$(J)Ljava/lang/Object; is async, but async support is disabled. [...]
+    at java.lang.Thread.sleep
+    at net.sourceforge.plantuml.teavm.js.headless.PlantUMLHeadless.version(PlantUMLHeadless.java:66)
+```
+
+That is now the first guarantee, for the JavaScript and the C targets alike.
+**Do not set `asyncEnabled`.** This script remains as a second check on the
+output, in case it is ever turned on.
+
 ## What is counted
 
 - JavaScript: the state machines of coroutines (`switch ($ptr)`, `switch($p)`
   when obfuscated) and the points where a thread suspends
-  (`thread.suspend(`). TeaVM always emits its own `Object.monitorEnter()` as a
-  coroutine, with the `monitorEnterWait()` it suspends in, even when nothing
-  calls it: exactly one of each is expected. When the output is not
+  (`thread.suspend(`). There must be none. When the output is not
   obfuscated, the names of the coroutines are listed.
 - C: the functions that check whether their fiber is resuming
   (`meth_otr_Fiber_isResuming`), outside TeaVM's own runtime. There must be
-  none, apart from `Object.monitorEnter()`, for the same reason, which must be
-  found. The others are listed with their file.
+  none. They are listed with their file.
 
-That runtime coroutine is expected, not merely allowed, because it proves that
-the patterns still match what TeaVM writes. If a TeaVM upgrade renamed `$ptr`,
-`thread.suspend` or `Fiber_isResuming`, the script would otherwise find
-nothing and pass, whatever the code contains. It fails instead, saying that its
-patterns no longer match: look at how the new version writes its coroutines
-(the readable output of a build with a `Thread.sleep` on the path of an entry
-point shows one) and update the patterns.
+Up to TeaVM 0.16, TeaVM always emitted its own `Object.monitorEnter()` as a
+coroutine (with the `monitorEnterWait()` it suspends in), even when nothing
+called it. The script required exactly that one, which also proved that its
+patterns still matched what TeaVM writes. With async support disabled, 0.17 no
+longer emits it, so that proof is gone: if a TeaVM upgrade renamed `$ptr`,
+`thread.suspend` or `Fiber_isResuming`, the script would find nothing and pass.
+The compiler check above is what makes that acceptable. To check the patterns
+after an upgrade, build once with `asyncEnabled.set(true)` and a `Thread.sleep`
+on the path of an entry point: with TeaVM 0.17.0-dev-9, the headless engine
+then gives `3 coroutine(s), 2 suspension point(s)` (`jl_Object_monitorEnter`,
+`PlantUMLHeadless.version`, `jl_Thread_sleep0`).
 
 Before the coroutines were removed, the script reported 1,939 coroutines and
 4 suspension points for the browser engine (`Object.wait`,
