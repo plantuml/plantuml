@@ -1,0 +1,9 @@
+[From string (line 5) ]
+
+@startjsonschema
+title Broken
+{
+  "title": "A",
+  "properties": }
+  ^^^^^^^^^^^^^^^
+ Invalid JSON: Expected value at 3:17 (Assumed diagram type: jsonschema)

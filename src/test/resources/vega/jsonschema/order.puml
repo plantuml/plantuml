@@ -1,0 +1,55 @@
+---
+output: svg
+---
+@startjsonschema
+title Order schema
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Order",
+  "type": "object",
+  "required": ["id", "customer", "items"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "created": { "type": "string", "format": "date-time" },
+    "status": { "$ref": "#/$defs/Status" },
+    "customer": { "$ref": "#/$defs/Customer" },
+    "items": { "type": "array", "items": { "$ref": "#/$defs/LineItem" }, "minItems": 1 },
+    "shipping": {
+      "type": "object",
+      "properties": {
+        "method": { "enum": ["standard", "express"] },
+        "address": { "$ref": "#/$defs/Address" }
+      }
+    },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "metadata": { "type": "object", "additionalProperties": { "type": "string" } }
+  },
+  "$defs": {
+    "Status": { "type": "string", "enum": ["pending", "paid", "shipped", "cancelled"] },
+    "Customer": {
+      "type": "object",
+      "required": ["email"],
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "name": { "type": ["string", "null"] },
+        "billing": { "$ref": "#/$defs/Address" }
+      }
+    },
+    "Address": {
+      "type": "object",
+      "properties": { "street": {"type":"string"}, "city": {"type":"string"}, "zip": {"type":"string","pattern":"^[0-9]{5}$"} }
+    },
+    "LineItem": {
+      "type": "object",
+      "required": ["sku", "quantity"],
+      "properties": {
+        "sku": { "type": "string" },
+        "quantity": { "type": "integer", "minimum": 1 },
+        "price": { "oneOf": [ { "type": "number" }, { "$ref": "#/$defs/Money" } ] }
+      }
+    },
+    "Money": { "type": "object", "properties": { "amount": {"type":"number"}, "currency": {"type":"string"} } },
+    "GiftItem": { "allOf": [ { "$ref": "#/$defs/LineItem" }, { "properties": { "message": {"type":"string"} } } ] }
+  }
+}
+@endjsonschema

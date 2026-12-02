@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="243px" preserveAspectRatio="none" style="width:719px;height:243px;background:#FFFFFF;" version="1.1" viewBox="0 0 719 243" width="719px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--class S1-->
+    <g class="entity" data-qualified-name="S1" data-source-line="1" id="ent0001">
+      <rect fill="#F1F1F1" height="102" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="203.975" x="71.5" y="19"/>
+      <text fill="#000" font-size="14" textLength="29.575" x="158.7" y="34.889">Root</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="72.5" x2="274.475" y1="43" y2="43"/>
+      <text fill="#000" font-size="14" textLength="191.975" x="77.5" y="57.889">value : Root.value | Root.value (2)</text>
+      <text fill="#000" font-size="14" textLength="95.725" x="77.5" y="71.889">anchored : Node</text>
+      <text fill="#000" font-size="14" textLength="94.938" x="77.5" y="85.889">spaced : Foo Bar</text>
+      <text fill="#000" font-size="14" textLength="69.212" x="77.5" y="99.889">broken : any</text>
+      <text fill="#000" font-size="14" textLength="76.213" x="77.5" y="113.889">​#hash : string</text>
+    </g>
+    <!--class S2-->
+    <g class="entity" data-qualified-name="S2" data-source-line="1" id="ent0002">
+      <rect fill="#F1F1F1" height="46" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="61" x="302" y="181"/>
+      <text fill="#000" font-size="14" textLength="33.512" x="315.744" y="196.889">Node</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="303" x2="362" y1="205" y2="205"/>
+      <text fill="#000" font-size="14" textLength="49" x="308" y="219.889">id : string</text>
+    </g>
+    <!--class S3-->
+    <g class="entity" data-qualified-name="S3" data-source-line="1" id="ent0003">
+      <rect fill="#F1F1F1" height="46" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="57.85" x="208.5" y="181"/>
+      <text fill="#000" font-size="14" textLength="45.937" x="214.456" y="196.889">Foo Bar</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="209.5" x2="265.35" y1="205" y2="205"/>
+      <text fill="#000" font-size="14" textLength="45.85" x="214.5" y="219.889">a : string</text>
+    </g>
+    <!--class S4-->
+    <g class="entity" data-qualified-name="S4" data-source-line="1" id="ent0004">
+      <rect fill="#F1F1F1" height="36" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="47.975" x="359.5" y="52"/>
+      <text fill="#000" font-size="12" font-style="italic" textLength="45.975" x="360.5" y="66.333">«oneOf»</text>
+      <text fill="#000" font-size="14" textLength="40.512" x="363.231" y="79.889">Shape</text>
+    </g>
+    <!--class S5-->
+    <g class="entity" data-qualified-name="S5" data-source-line="1" id="ent0005">
+      <rect fill="#F1F1F1" height="116" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="58.637" x="433" y="12"/>
+      <text fill="#000" font-size="14" textLength="26.425" x="449.106" y="27.889">Odd</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="434" x2="490.638" y1="36" y2="36"/>
+      <text fill="#000" font-size="14" textLength="7.7" x="439" y="50.889">.​.</text>
+      <text fill="#000" font-size="14" textLength="16.45" x="439" y="64.889">​=​=</text>
+      <text fill="#000" font-size="14" textLength="29.488" x="439" y="78.889">a-​-​-b</text>
+      <text fill="#000" font-size="14" textLength="41.913" x="439" y="92.889">{​static}</text>
+      <text fill="#000" font-size="14" textLength="17.063" x="439" y="106.889">‹b›</text>
+      <text fill="#000" font-size="14" textLength="46.637" x="439" y="120.889">​-private</text>
+    </g>
+    <!--class S6-->
+    <g class="entity" data-qualified-name="S6" data-source-line="1" id="ent0006">
+      <rect fill="#F1F1F1" height="46" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="168.188" x="535.5" y="47"/>
+      <text fill="#000" font-size="14" textLength="47.425" x="595.881" y="62.889">Merged</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="536.5" x2="702.688" y1="71" y2="71"/>
+      <text fill="#000" font-size="14" font-weight="700" x="541.5" y="85.889">p</text>
+      <text fill="#000" font-size="14" textLength="148.4" x="549.288" y="85.889">: Merged.p &amp; Merged.p (2)</text>
+    </g>
+    <!--class S7-->
+    <g class="entity" data-qualified-name="S7" data-source-line="1" id="ent0007">
+      <rect fill="#F1F1F1" height="46" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="72.938" x="6" y="181"/>
+      <text fill="#000" font-size="14" textLength="66.938" x="9" y="196.889">Root.value</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="77.938" y1="205" y2="205"/>
+      <text fill="#000" font-size="14" textLength="60.55" x="12" y="219.889">text : string</text>
+    </g>
+    <!--class S8-->
+    <g class="entity" data-qualified-name="S8" data-source-line="1" id="ent0008">
+      <rect fill="#F1F1F1" height="46" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="92.85" x="97" y="181"/>
+      <text fill="#000" font-size="14" textLength="84" x="101.425" y="196.889">Root.value (2)</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="98" x2="188.85" y1="205" y2="205"/>
+      <text fill="#000" font-size="14" textLength="80.85" x="103" y="219.889">count : integer</text>
+    </g>
+    <!--class S9-->
+    <g class="entity" data-qualified-name="S9" data-source-line="1" id="ent0009">
+      <rect fill="#F1F1F1" height="46" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="101.425" x="389" y="181"/>
+      <text fill="#000" font-size="14" textLength="82.425" x="398.5" y="196.889">Shape.oneOf</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="390" x2="489.425" y1="205" y2="205"/>
+      <text fill="#000" font-size="14" textLength="89.425" x="395" y="219.889">radius : number</text>
+    </g>
+    <!--class S10-->
+    <g class="entity" data-qualified-name="S10" data-source-line="1" id="ent0010">
+      <rect fill="#F1F1F1" height="46" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="65.063" x="508" y="181"/>
+      <text fill="#000" font-size="14" textLength="59.063" x="511" y="196.889">Merged.p</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="509" x2="572.063" y1="205" y2="205"/>
+      <text fill="#000" font-size="14" textLength="45.062" x="514" y="219.889">x : string</text>
+    </g>
+    <!--class S11-->
+    <g class="entity" data-qualified-name="S11" data-source-line="1" id="ent0011">
+      <rect fill="#F1F1F1" height="46" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="82.125" x="591.5" y="181"/>
+      <text fill="#000" font-size="14" textLength="76.125" x="594.5" y="196.889">Merged.p (2)</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="592.5" x2="672.625" y1="205" y2="205"/>
+      <text fill="#000" font-size="14" textLength="45.062" x="597.5" y="219.889">y : string</text>
+    </g>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0007" data-link-type="composition" id="lnk12">
+      <polygon fill="#181818" points="123.601,121.28,116.535,122.721,115.148,129.798,122.213,128.356,123.601,121.28" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M115.148,129.798 C94.758,150.343 80.679,164.53 64.55,180.782" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="31.119" x="98.5" y="158.111">value</text>
+      <text fill="#000" font-size="13" textLength="21.613" x="42.55" y="176.893">0..1</text>
+    </g>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0008" data-link-type="composition" id="lnk13">
+      <polygon fill="#181818" points="162.073,121.28,156.842,126.244,159.413,132.982,164.644,128.017,162.073,121.28" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M159.413,132.982 C154.744,153.528 152.243,164.53 148.55,180.782" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="31.119" x="158.5" y="158.111">value</text>
+      <text fill="#000" font-size="13" textLength="21.613" x="126.55" y="176.893">0..1</text>
+    </g>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" id="lnk14">
+      <polygon fill="#181818" points="307.284,180.874,303.121,171.949,303.513,177.592,297.869,177.984,307.284,180.874" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M236.267,121.142 C246.421,129.39 256.786,137.892 266.5,146 C280.099,157.351 291.282,166.95 303.513,177.592" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="54.194" x="287.5" y="158.111">anchored</text>
+      <text fill="#000" font-size="13" textLength="21.613" x="285.284" y="176.985">0..1</text>
+    </g>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0003" data-link-type="dependency" id="lnk15">
+      <polygon fill="#181818" points="226.727,180.782,226.4,170.938,224.546,176.283,219.202,174.428,226.727,180.782" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M197.878,121.28 C207.84,141.826 216.666,160.031 224.546,176.283" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="41.925" x="219.5" y="158.111">spaced</text>
+      <text fill="#000" font-size="13" textLength="21.613" x="204.727" y="176.893">0..1</text>
+    </g>
+    <g class="link" data-entity-1="ent0004" data-entity-2="ent0009" data-link-type="composition" id="lnk16">
+      <polygon fill="#181818" points="390.821,88.257,389.482,95.342,395.508,99.304,396.847,92.218,390.821,88.257" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M395.508,99.304 C405.588,123.064 419.06,154.82 430.123,180.897" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="35.344" x="423.5" y="158.111">oneOf</text>
+      <text fill="#000" font-size="13" x="422.123" y="177.008">1</text>
+    </g>
+    <g class="link" data-entity-1="ent0004" data-entity-2="ent0002" data-link-type="dependency" id="lnk17">
+      <polygon fill="#181818" points="346.555,180.616,354.481,174.77,349.026,176.27,347.526,170.815,346.555,180.616" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M379.551,88.027 C374.914,106.809 366.446,137.72 355.5,163 C352.954,168.881 352.224,170.646 349.026,176.27" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="35.344" x="363.5" y="158.111">oneOf</text>
+      <text fill="#000" font-size="13" x="338.555" y="176.727">1</text>
+    </g>
+    <g class="link" data-entity-1="ent0006" data-entity-2="ent0010" data-link-type="composition" id="lnk18">
+      <polygon fill="#181818" points="606.277,93.094,599.764,96.188,600.115,103.391,606.628,100.296,606.277,93.094" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M600.115,103.391 C585.532,127.757 568.366,156.439 553.766,180.834" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" x="575.5" y="158.111">p</text>
+      <text fill="#000" font-size="13" x="545.766" y="176.945">1</text>
+    </g>
+    <g class="link" data-entity-1="ent0006" data-entity-2="ent0011" data-link-type="composition" id="lnk19">
+      <polygon fill="#181818" points="621.676,93.094,618.283,99.457,622.852,105.036,626.245,98.673,621.676,93.094" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M622.852,105.036 C625.252,129.403 627.914,156.439 630.317,180.834" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" x="630.5" y="158.111">p</text>
+      <text fill="#000" font-size="13" x="622.317" y="176.945">1</text>
+    </g>
+  </g>
+</svg>
