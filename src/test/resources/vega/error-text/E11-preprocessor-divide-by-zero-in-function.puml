@@ -1,0 +1,11 @@
+---
+output: utxt, atxt
+expected-status: 400
+---
+@startuml
+!function $ratio($a, $b)
+  !$r = $a / $b
+  !return $r
+!endfunction
+Alice -> Bob : $ratio(10, 0)
+@enduml

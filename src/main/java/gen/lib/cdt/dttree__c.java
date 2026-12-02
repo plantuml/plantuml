@@ -365,7 +365,9 @@ try {
 			//if(disc.link.getSign() < 0);
 			//dt.memoryf.exe(dt, root, null, disc);
 			if((dt.data.size -= 1) < 0)
-			UNSUPPORTED("//				dt->data->size = -1;");
+				// Ported (was UNSUPPORTED): first reached when dot2_rank deletes an
+				// edge, whose sets were restored with an unknown size.
+				dt.data.size = -1; // 				dt->data->size = -1;
 			{ outcome = 2; break hasNoRoot; }
 		}
 		else if((type&(DT_INSERT|DT_ATTACH))!=0)

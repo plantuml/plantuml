@@ -282,11 +282,24 @@ public final class GraphvizImageBuilder {
 						|| SecurityUtils.getSecurityProfile() == SecurityProfile.SANDBOX))
 			basefile = new BaseFile(null);
 
-		final String svg;
+		// On some graphs with nested clusters, the default ranking of Graphviz
+		// reports "trouble in init_rank": it then silently drops edges, and since
+		// Graphviz 11 even nodes, or aborts. The layout is retried once with
+		// newrank=true, which handles those graphs.
+		String svg;
 		try {
 			svg = dotStringFactory.getSvg(stringBounder, dotMode, basefile, dotStrings);
 		} catch (IOException e) {
-			return GraphvizCrash.build(source.getPlainString(BackSlash.lineSeparator()), e);
+			svg = null;
+		}
+		if (svg == null || svg.length() == 0 || dotStringFactory.isLayoutComplete(svg) == false) {
+			Log.info(() -> "Incomplete Graphviz layout, retrying with newrank=true");
+			dotStringFactory.setNewrank(true);
+			try {
+				svg = dotStringFactory.getSvg(stringBounder, dotMode, basefile, dotStrings);
+			} catch (IOException e) {
+				return GraphvizCrash.build(source.getPlainString(BackSlash.lineSeparator()), e);
+			}
 		}
 		if (svg.length() == 0)
 			return GraphvizCrash.build(source.getPlainString(BackSlash.lineSeparator()), new EmptySvgException());

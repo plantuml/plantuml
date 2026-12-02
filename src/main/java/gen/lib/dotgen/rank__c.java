@@ -44,6 +44,38 @@
  *
  */
 package gen.lib.dotgen;
+import static smetana.core.Macro.ND_set;
+import static smetana.core.Macro.ND_rep;
+import static smetana.core.Macro.ND_hops;
+import static smetana.core.Macro.GD_level;
+import static smetana.core.Macro.GD_minrep;
+import static smetana.core.Macro.GD_maxrep;
+import static smetana.core.Macro.GD_has_sourcerank;
+import static smetana.core.Macro.GD_has_sinkrank;
+import static gen.lib.cgraph.edge__c.agedge;
+import static gen.lib.cgraph.edge__c.agdeledge;
+import static gen.lib.cgraph.edge__c.agfstin;
+import static gen.lib.cgraph.edge__c.agnxtin;
+import static gen.lib.cgraph.edge__c.agtail;
+import static gen.lib.cgraph.attr__c.agxget;
+import static gen.lib.cgraph.graph__c.agopen;
+import static gen.lib.cgraph.graph__c.agnnodes;
+import static gen.lib.cgraph.node__c.agnode;
+import static gen.lib.cgraph.rec__c.agbindrec;
+import static gen.lib.common.ns__c.rank2;
+import static gen.lib.common.utils__c.mapBool;
+import static gen.lib.common.utils__c.mapbool;
+import static smetana.core.JUtils.atof;
+import static smetana.core.JUtils.atoi;
+import static smetana.core.JUtils.strcmp;
+import static smetana.core.Macro.ND_alg;
+import static smetana.core.Macro.ND_onstack;
+import static smetana.core.Macro.ND_prev;
+import static smetana.core.Macro.agfindedge;
+import static smetana.core.Macro.alloc_elist;
+import static smetana.core.Macro.elist_append;
+import static smetana.core.Macro.free_list;
+import smetana.core.size_t;
 import static gen.lib.cgraph.attr__c.agget;
 import static gen.lib.cgraph.edge__c.agfstout;
 import static gen.lib.cgraph.edge__c.aghead;
@@ -710,7 +742,7 @@ ENTERING("asyfujgwqa407ffvqn5psbtsc","dot_rank");
 try {
     if (agget (zz, g, new CString("newrank"))!=null) {
 	GD_flags(g, GD_flags(g) | NEW_RANK);
-	dot2_rank (g, asp);
+	dot2_rank (zz, g, asp);
     }
     else
 	dot1_rank (zz, g, asp);
@@ -739,49 +771,576 @@ LEAVING("cdncou6d2ng5i48rd1mk2cpnw","is_cluster");
 
 
 
-//3 590k5zi3mrpwbc3lib0w3rmr2
-// void dot2_rank(graph_t * g, aspect_t* asp) 
-@Unused
+/* new ranking code:
+ * Allows more constraints
+ * Copy of level.c in dotgen2
+ * Many of the utility functions are simpler or gone with
+ * cgraph library.
+ *
+ * Ported from lib/dotgen/rank.c (Graphviz 2.38). The C original is kept as a
+ * trailing comment on each line.
+ */
+private static final int BACKWARD_PENALTY = 1000; // #define	BACKWARD_PENALTY	1000
+private static final int STRONG_CLUSTER_WEIGHT = 1000; // #define STRONG_CLUSTER_WEIGHT   1000
+private static final int NORANK = 6; // #define	NORANK		6
+private static final CString ROOT = new CString("\177root"); // #define ROOT    "\177root"
+private static final CString TOPNODE = new CString("\177top"); // #define TOPNODE     "\177top"
+private static final CString BOTNODE = new CString("\177bot"); // #define BOTNODE     "\177bot"
+
+/* hops is not used in dot, so we overload it to
+ * contain the index of the connected component
+ */
+private static int ND_comp(ST_Agnode_s n) { // #define ND_comp(n)  ND_hops(n)
+	return ND_hops(n);
+}
+
+private static void ND_comp(ST_Agnode_s n, int v) {
+	ND_hops(n, v);
+}
+
+@Original(version="2.38.0", path="lib/common/utils.c", name="is_a_cluster", key="", definition="int is_a_cluster (Agraph_t* g)")
+private static boolean is_a_cluster(Globals zz, ST_Agraph_s g) {
+    //     return ((g == g->root) || (!strncasecmp(agnameof(g), "cluster", 7)));
+    if (g == g.root)
+	return true;
+    final CString name = agnameof(zz, g);
+    return name != null && name.length() >= 7 && name.getContent().substring(0, 7).equalsIgnoreCase("cluster");
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="set_parent", key="", definition="static void set_parent(graph_t* g, graph_t* p)")
+private static void set_parent(Globals zz, ST_Agraph_s g, ST_Agraph_s p) {
+    GD_parent(g, p); //     GD_parent(g) = p;
+    make_new_cluster(zz, p, g); //     make_new_cluster(p, g);
+    node_induce(zz, p, g); //     node_induce(p, g);
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="is_empty", key="", definition="static int is_empty(graph_t * g)")
+private static boolean is_empty(Globals zz, ST_Agraph_s g) {
+    return agfstnode(zz, g) == null; //     return (!agfstnode(g));
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="is_a_strong_cluster", key="", definition="static int is_a_strong_cluster(graph_t * g)")
+private static boolean is_a_strong_cluster(Globals zz, ST_Agraph_s g) {
+    boolean rv; //     int rv;
+    CString str = agget(zz, g, new CString("compact")); //     char *str = agget(g, "compact");
+    /* rv = mapBool((str), TRUE); */
+    rv = mapBool((str), false); //     rv = mapBool((str), FALSE);
+    return rv; //     return rv;
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="rankset_kind", key="", definition="static int rankset_kind(graph_t * g)")
+private static int rankset_kind(Globals zz, ST_Agraph_s g) {
+    CString str = agget(zz, g, new CString("rank")); //     char *str = agget(g, "rank");
+    if (str!=null && str.charAt(0)!='\0') { //     if (str && str[0]) {
+	if (strcmp(str, new CString("min")) == 0) // 	if (!strcmp(str, "min"))
+	    return MINRANK; // 	    return MINRANK;
+	if (strcmp(str, new CString("source")) == 0) // 	if (!strcmp(str, "source"))
+	    return SOURCERANK; // 	    return SOURCERANK;
+	if (strcmp(str, new CString("max")) == 0) // 	if (!strcmp(str, "max"))
+	    return MAXRANK; // 	    return MAXRANK;
+	if (strcmp(str, new CString("sink")) == 0) // 	if (!strcmp(str, "sink"))
+	    return SINKRANK; // 	    return SINKRANK;
+	if (strcmp(str, new CString("same")) == 0) // 	if (!strcmp(str, "same"))
+	    return SAMERANK; // 	    return SAMERANK;
+    } //     }
+    return NORANK; //     return NORANK;
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="is_nonconstraint", key="", definition="static int is_nonconstraint(edge_t * e)")
+private static boolean is_nonconstraint(Globals zz, ST_Agedge_s e) {
+    CString constr; //     char *constr;
+    if (zz.E_constr!=null && (constr = agxget(e, zz.E_constr))!=null) { //     if (E_constr && (constr = agxget(e, E_constr))) {
+	if (constr.charAt(0)!='\0' && mapbool(constr) == false) // 	if (constr[0] && mapbool(constr) == FALSE)
+	    return true; // 	    return TRUE;
+    } //     }
+    return false; //     return FALSE;
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="find", key="", definition="static node_t *find(node_t * n)")
+private static ST_Agnode_s find(ST_Agnode_s n) {
+    ST_Agnode_s set; //     node_t *set;
+    if ((set = ND_set(n))!=null) { //     if ((set = ND_set(n))) {
+	if (set != n) { // 	if (set != n)
+	    set = find(set); // 	    set = ND_set(n) = find(set);
+	    ND_set(n, set);
+	}
+    } else { //     } else
+	set = n; // 	set = ND_set(n) = n;
+	ND_set(n, set);
+    }
+    return set; //     return set;
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="union_one", key="", definition="static node_t *union_one(node_t * leader, node_t * n)")
+private static ST_Agnode_s union_one(ST_Agnode_s leader, ST_Agnode_s n) {
+    if (n!=null) { //     if (n)
+	final ST_Agnode_s set = find(leader); // 	return (ND_set(find(n)) = find(leader));
+	ND_set(find(n), set);
+	return set;
+    }
+    else //     else
+	return leader; // 	return leader;
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="union_all", key="", definition="static node_t *union_all(graph_t * g)")
+private static ST_Agnode_s union_all(Globals zz, ST_Agraph_s g) {
+    ST_Agnode_s n, leader; //     node_t *n, *leader;
+    n = agfstnode(zz, g); //     n = agfstnode(g);
+    if (n == null) //     if (!n)
+	return n; // 	return n;
+    leader = find(n); //     leader = find(n);
+    while ((n = agnxtnode(zz, g, n))!=null) //     while ((n = agnxtnode(g, n)))
+	union_one(leader, n); // 	union_one(leader, n);
+    return leader; //     return leader;
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="compile_samerank", key="", definition="static void compile_samerank(graph_t * ug, graph_t * parent_clust)")
+private static void compile_samerank(Globals zz, ST_Agraph_s ug, ST_Agraph_s parent_clust) {
+    ST_Agraph_s s;			/* subgraph being scanned */ //     graph_t *s;
+    ST_Agraph_s clust;		/* cluster that contains the rankset */ //     graph_t *clust;
+    ST_Agnode_s n, leader; //     node_t *n, *leader;
+    if (is_empty(zz, ug)) //     if (is_empty(ug))
+	return; // 	return;
+    if (is_a_cluster(zz, ug)) { //     if (is_a_cluster(ug)) {
+	clust = ug; // 	clust = ug;
+	if (parent_clust!=null) { // 	if (parent_clust) {
+	    GD_level(ug, GD_level(parent_clust) + 1); // 	    GD_level(ug) = GD_level(parent_clust) + 1;
+	    set_parent(zz, ug, parent_clust); // 	    set_parent(ug, parent_clust);
+	} // 	}
+	else // 	else
+	    GD_level(ug, 0); // 	    GD_level(ug) = 0;
+    } else //     } else
+	clust = parent_clust; // 	clust = parent_clust;
+    /* process subgraphs of this subgraph */
+    for (s = agfstsubg(zz, ug); s!=null; s = agnxtsubg(zz, s)) //     for (s = agfstsubg(ug); s; s = agnxtsubg(s))
+	compile_samerank(zz, s, clust); // 	compile_samerank(s, clust);
+    /* process this subgraph as a cluster */
+    if (is_a_cluster(zz, ug)) { //     if (is_a_cluster(ug)) {
+	for (n = agfstnode(zz, ug); n!=null; n = agnxtnode(zz, ug, n)) { // 	for (n = agfstnode(ug); n; n = agnxtnode(ug, n)) {
+	    if (ND_clust(n) == null) // 	    if (ND_clust(n) == 0)
+		ND_clust(n, ug); // 		ND_clust(n) = ug;
+	} // 	}
+    } //     }
+    /* process this subgraph as a rankset */
+    switch (rankset_kind(zz, ug)) { //     switch (rankset_kind(ug)) {
+    case SOURCERANK: //     case SOURCERANK:
+	GD_has_sourcerank(clust, true);	/* fall through */ // 	GD_has_sourcerank(clust) = TRUE;
+    case MINRANK: //     case MINRANK:
+	leader = union_all(zz, ug); // 	leader = union_all(ug);
+	GD_minrep(clust, union_one(leader, GD_minrep(clust))); // 	GD_minrep(clust) = union_one(leader, GD_minrep(clust));
+	break; // 	break;
+    case SINKRANK: //     case SINKRANK:
+	GD_has_sinkrank(clust, true);	/* fall through */ // 	GD_has_sinkrank(clust) = TRUE;
+    case MAXRANK: //     case MAXRANK:
+	leader = union_all(zz, ug); // 	leader = union_all(ug);
+	GD_maxrep(clust, union_one(leader, GD_maxrep(clust))); // 	GD_maxrep(clust) = union_one(leader, GD_maxrep(clust));
+	break; // 	break;
+    case SAMERANK: //     case SAMERANK:
+	leader = union_all(zz, ug); // 	leader = union_all(ug);
+	/* do we need to record these ranksets? */
+	break; // 	break;
+    case NORANK: //     case NORANK:
+	break; // 	break;
+    default:			/* unrecognized - warn and do nothing */ //     default:
+	// 	agerr(AGWARN, "%s has unrecognized rank=%s", agnameof(ug), agget(ug, "rank"));
+	break;
+    } //     }
+    /* a cluster may become degenerate */
+    if (is_a_cluster(zz, ug) && GD_minrep(ug)!=null) { //     if (is_a_cluster(ug) && GD_minrep(ug)) {
+	if (GD_minrep(ug) == GD_maxrep(ug)) { // 	if (GD_minrep(ug) == GD_maxrep(ug)) {
+	    ST_Agnode_s up = union_all(zz, ug); // 	    node_t *up = union_all(ug);
+	    GD_minrep(ug, up); // 	    GD_minrep(ug) = up;
+	    GD_maxrep(ug, up); // 	    GD_maxrep(ug) = up;
+	} // 	}
+    } //     }
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="dot_lca", key="", definition="static graph_t *dot_lca(graph_t * c0, graph_t * c1)")
+private static ST_Agraph_s dot_lca(ST_Agraph_s c0, ST_Agraph_s c1) {
+    while (c0 != c1) { //     while (c0 != c1) {
+	if (GD_level(c0) >= GD_level(c1)) // 	if (GD_level(c0) >= GD_level(c1))
+	    c0 = (ST_Agraph_s) GD_parent(c0); // 	    c0 = GD_parent(c0);
+	else // 	else
+	    c1 = (ST_Agraph_s) GD_parent(c1); // 	    c1 = GD_parent(c1);
+    } //     }
+    return c0; //     return c0;
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="is_internal_to_cluster", key="", definition="static int is_internal_to_cluster(edge_t * e)")
+private static boolean is_internal_to_cluster(ST_Agedge_s e) {
+    ST_Agraph_s par, ct, ch; //     graph_t *par, *ct, *ch;
+    ct = ND_clust(agtail(e)); //     ct = ND_clust(agtail(e));
+    ch = ND_clust(aghead(e)); //     ch = ND_clust(aghead(e));
+    if (ct == ch) //     if (ct == ch)
+	return true; // 	return TRUE;
+    par = dot_lca(ct, ch); //     par = dot_lca(ct, ch);
+    /* if (par == agroot(par)) */
+	/* return FALSE; */
+    if ((par == ct) || (par == ch)) //     if ((par == ct) || (par == ch))
+	return true; // 	return TRUE;
+    return false; //     return FALSE;
+}
+
+// The records of the constraint graph Xg were bound by a discipline in C
+// (agpushdisc(Xg,&mydisc,infosizes), see my_init_node and my_init_edge): they
+// are bound here when a node or an edge is created.
+private static ST_Agedge_s agedge_Xg(Globals zz, ST_Agraph_s g, ST_Agnode_s t, ST_Agnode_s h) {
+    final ST_Agedge_s e = agedge(zz, g, t, h, null, true); // agedge(g, t, h, 0, 1)
+    if (e != null)
+	agbindrec(zz, e, new CString("level edge rec"), new size_t(ZType.ST_Agedgeinfo_t), true); // my_init_edge
+    return e;
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="makeXnode", key="", definition="static node_t* makeXnode (graph_t* G, char* name)")
+private static ST_Agnode_s makeXnode(Globals zz, ST_Agraph_s G, CString name) {
+    ST_Agnode_s n = agnode(zz, G, name, true); //     node_t *n = agnode(G, name, 1);
+    agbindrec(zz, n, new CString("level node rec"), new size_t(ZType.ST_Agnodeinfo_t), true); // my_init_node
+    alloc_elist(4, ND_in(n)); //     alloc_elist(4, ND_in(n));
+    alloc_elist(4, ND_out(n)); //     alloc_elist(4, ND_out(n));
+    if (zz.Last_node!=null) { //     if (Last_node) {
+	ND_prev(n, zz.Last_node); // 	ND_prev(n) = Last_node;
+	ND_next(zz.Last_node, n); // 	ND_next(Last_node) = n;
+    } else { //     } else {
+	ND_prev(n, null); // 	ND_prev(n) = NULL;
+	GD_nlist(G, n); // 	GD_nlist(G) = n;
+    } //     }
+    zz.Last_node = n; //     Last_node = n;
+    ND_next(n, null); //     ND_next(n) = NULL;
+    return n; //     return n;
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="compile_nodes", key="", definition="static void compile_nodes(graph_t * g, graph_t * Xg)")
+private static void compile_nodes(Globals zz, ST_Agraph_s g, ST_Agraph_s Xg) {
+    /* build variables */
+    ST_Agnode_s n; //     node_t *n;
+    zz.Last_node = null; //     Last_node = NULL;
+    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { //     for (n = agfstnode(g); n; n = agnxtnode(g, n)) {
+	if (find(n) == n) // 	if (find(n) == n)
+	    ND_rep(n, makeXnode (zz, Xg, agnameof(zz, n))); // 	    ND_rep(n) = makeXnode (Xg, agnameof(n));
+    } //     }
+    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { //     for (n = agfstnode(g); n; n = agnxtnode(g, n)) {
+	if (ND_rep(n) == null) // 	if (ND_rep(n) == 0)
+	    ND_rep(n, ND_rep(find(n))); // 	    ND_rep(n) = ND_rep(find(n));
+    } //     }
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="merge", key="", definition="static void merge(edge_t * e, int minlen, int weight)")
+private static void merge(ST_Agedge_s e, int minlen, int weight) {
+    ED_minlen(e, Math.max(ED_minlen(e), minlen)); //     ED_minlen(e) = MAX(ED_minlen(e), minlen);
+    ED_weight(e, ED_weight(e) + weight); //     ED_weight(e) += weight;
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="strong", key="", definition="static void strong(graph_t * g, node_t * t, node_t * h, edge_t * orig)")
+private static void strong(Globals zz, ST_Agraph_s g, ST_Agnode_s t, ST_Agnode_s h, ST_Agedge_s orig) {
+    ST_Agedge_s e; //     edge_t *e;
+    if ((e = agfindedge(zz, g, t, h))!=null || //     if ((e = agfindedge(g, t, h)) ||
+	(e = agfindedge(zz, g, h, t))!=null || (e = agedge_Xg(zz, g, t, h))!=null) // 	(e = agfindedge(g, h, t)) || (e = agedge(g, t, h, 0, 1)))
+	merge(e, ED_minlen(orig), ED_weight(orig)); // 	merge(e, ED_minlen(orig), ED_weight(orig));
+    else //     else
+	throw new IllegalStateException("ranking: failure to create strong constraint edge between nodes " // 	agerr(AGERR, "ranking: failure to create strong constraint edge between nodes %s and %s\n",
+		+ agnameof(zz, t) + " and " + agnameof(zz, h)); // 	    agnameof(t), agnameof(h));
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="weak", key="", definition="static void weak(graph_t * g, node_t * t, node_t * h, edge_t * orig)")
+private static void weak(Globals zz, ST_Agraph_s g, ST_Agnode_s t, ST_Agnode_s h, ST_Agedge_s orig) {
+    ST_Agnode_s v; //     node_t *v;
+    ST_Agedge_s e, f = null; //     edge_t *e, *f;
+    for (e = agfstin(zz, g, t); e!=null; e = agnxtin(zz, g, e)) { //     for (e = agfstin(g, t); e; e = agnxtin(g, e)) {
+	/* merge with existing weak edge (e,f) */
+	v = agtail(e); // 	v = agtail(e);
+	if ((f = agfstout(zz, g, v))!=null && (aghead(f) == h)) { // 	if ((f = agfstout(g, v)) && (aghead(f) == h)) {
+	    return; // 	    return;
+	} // 	}
+    } //     }
+    if (e == null) { //     if (!e) {
+	final CString buf = new CString("_weak_" + (zz.weak_id++)); // 	sprintf (buf, "_weak_%d", id++);
+	v = makeXnode(zz, g, buf); // 	v = makeXnode(g, buf);
+	e = agedge_Xg(zz, g, v, t); // 	e = agedge(g, v, t, 0, 1);
+	f = agedge_Xg(zz, g, v, h); // 	f = agedge(g, v, h, 0, 1);
+    } //     }
+    ED_minlen(e, Math.max(ED_minlen(e), 0));	/* effectively a nop */ //     ED_minlen(e) = MAX(ED_minlen(e), 0);
+    ED_weight(e, ED_weight(e) + ED_weight(orig) * BACKWARD_PENALTY); //     ED_weight(e) += ED_weight(orig) * BACKWARD_PENALTY;
+    ED_minlen(f, Math.max(ED_minlen(f), ED_minlen(orig))); //     ED_minlen(f) = MAX(ED_minlen(f), ED_minlen(orig));
+    ED_weight(f, ED_weight(f) + ED_weight(orig)); //     ED_weight(f) += ED_weight(orig);
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="compile_edges", key="", definition="static void compile_edges(graph_t * ug, graph_t * Xg)")
+private static void compile_edges(Globals zz, ST_Agraph_s ug, ST_Agraph_s Xg) {
+    ST_Agnode_s n; //     node_t *n;
+    ST_Agedge_s e; //     edge_t *e;
+    ST_Agnode_s Xt, Xh; //     node_t *Xt, *Xh;
+    ST_Agraph_s tc, hc; //     graph_t *tc, *hc;
+    /* build edge constraints */
+    for (n = agfstnode(zz, ug); n!=null; n = agnxtnode(zz, ug, n)) { //     for (n = agfstnode(ug); n; n = agnxtnode(ug, n)) {
+	Xt = ND_rep(n); // 	Xt = ND_rep(n);
+	for (e = agfstout(zz, ug, n); e!=null; e = agnxtout(zz, ug, e)) { // 	for (e = agfstout(ug, n); e; e = agnxtout(ug, e)) {
+	    if (is_nonconstraint(zz, e)) // 	    if (is_nonconstraint(e))
+		continue; // 		continue;
+	    Xh = ND_rep(find(aghead(e))); // 	    Xh = ND_rep(find(aghead(e)));
+	    if (Xt == Xh) // 	    if (Xt == Xh)
+		continue; // 		continue;
+	    tc = ND_clust(agtail(e)); // 	    tc = ND_clust(agtail(e));
+	    hc = ND_clust(aghead(e)); // 	    hc = ND_clust(aghead(e));
+	    if (is_internal_to_cluster(e)) { // 	    if (is_internal_to_cluster(e)) {
+		/* determine if graph requires reversed edge */
+		if ((find(agtail(e)) == GD_maxrep(ND_clust(agtail(e)))) // 		if ((find(agtail(e)) == GD_maxrep(ND_clust(agtail(e))))
+		    || (find(aghead(e)) == GD_minrep(ND_clust(aghead(e))))) { // 		    || (find(aghead(e)) == GD_minrep(ND_clust(aghead(e))))) {
+		    ST_Agnode_s temp = Xt; // 		    node_t *temp = Xt;
+		    Xt = Xh; // 		    Xt = Xh;
+		    Xh = temp; // 		    Xh = temp;
+		} // 		}
+		strong(zz, Xg, Xt, Xh, e); // 		strong(Xg, Xt, Xh, e);
+	    } else { // 	    } else {
+		if (is_a_strong_cluster(zz, tc) || is_a_strong_cluster(zz, hc)) // 		if (is_a_strong_cluster(tc) || is_a_strong_cluster(hc))
+		    weak(zz, Xg, Xt, Xh, e); // 		    weak(Xg, Xt, Xh, e);
+		else // 		else
+		    strong(zz, Xg, Xt, Xh, e); // 		    strong(Xg, Xt, Xh, e);
+	    } // 	    }
+	} // 	}
+    } //     }
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="compile_clusters", key="", definition="static void compile_clusters(graph_t* g, graph_t* Xg, node_t* top, node_t* bot)")
+private static void compile_clusters(Globals zz, ST_Agraph_s g, ST_Agraph_s Xg, ST_Agnode_s top, ST_Agnode_s bot) {
+    ST_Agnode_s n; //     node_t *n;
+    ST_Agnode_s rep; //     node_t *rep;
+    ST_Agedge_s e; //     edge_t *e;
+    ST_Agraph_s sub; //     graph_t *sub;
+    if (is_a_cluster(zz, g) && is_a_strong_cluster(zz, g)) { //     if (is_a_cluster(g) && is_a_strong_cluster(g)) {
+	for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { // 	for (n = agfstnode(g); n; n = agnxtnode(g, n)) {
+	    if (agfstin(zz, g, n) == null) { // 	    if (agfstin(g, n) == 0) {
+		rep = ND_rep(find(n)); // 		rep = ND_rep(find(n));
+		if (top == null) top = makeXnode(zz, Xg, TOPNODE); // 		if (!top) top = makeXnode(Xg,TOPNODE);
+		agedge_Xg(zz, Xg, top, rep); // 		agedge(Xg, top, rep, 0, 1);
+	    } // 	    }
+	    if (agfstout(zz, g, n) == null) { // 	    if (agfstout(g, n) == 0) {
+		rep = ND_rep(find(n)); // 		rep = ND_rep(find(n));
+		if (bot == null)  bot = makeXnode(zz, Xg, BOTNODE); // 		if (!bot)  bot = makeXnode(Xg,BOTNODE);
+		agedge_Xg(zz, Xg, rep, bot); // 		agedge(Xg, rep, bot, 0, 1);
+	    } // 	    }
+	} // 	}
+	if (top!=null && bot!=null) { // 	if (top && bot) {
+	    e = agedge_Xg(zz, Xg, top, bot); // 	    e = agedge(Xg, top, bot, 0, 1);
+	    merge(e, 0, STRONG_CLUSTER_WEIGHT); // 	    merge(e, 0, STRONG_CLUSTER_WEIGHT);
+	} // 	}
+    } //     }
+    for (sub = agfstsubg(zz, g); sub!=null; sub = agnxtsubg(zz, sub)) //     for (sub = agfstsubg(g); sub; sub = agnxtsubg(sub))
+	compile_clusters(zz, sub, Xg, top, bot); // 	compile_clusters(sub, Xg, top, bot);
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="reverse_edge2", key="", definition="static void reverse_edge2(graph_t * g, edge_t * e)")
+private static void reverse_edge2(Globals zz, ST_Agraph_s g, ST_Agedge_s e) {
+    ST_Agedge_s rev; //     edge_t *rev;
+    rev = agfindedge(zz, g, aghead(e), agtail(e)); //     rev = agfindedge(g, aghead(e), agtail(e));
+    if (rev == null) //     if (!rev)
+	rev = agedge_Xg(zz, g, aghead(e), agtail(e)); // 	rev = agedge(g, aghead(e), agtail(e), 0, 1);
+    merge(rev, ED_minlen(e), ED_weight(e)); //     merge(rev, ED_minlen(e), ED_weight(e));
+    agdeledge(zz, g, e); //     agdelete(g, e);
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="dfs", key="", definition="static void dfs(graph_t * g, node_t * v)")
+private static void dfs(Globals zz, ST_Agraph_s g, ST_Agnode_s v) {
+    ST_Agedge_s e, f; //     edge_t *e, *f;
+    ST_Agnode_s w; //     node_t *w;
+    if (ND_mark(v)!=0) //     if (ND_mark(v))
+	return; // 	return;
+    ND_mark(v, true); //     ND_mark(v) = TRUE;
+    ND_onstack(v, true); //     ND_onstack(v) = TRUE;
+    for (e = agfstout(zz, g, v); e!=null; e = f) { //     for (e = agfstout(g, v); e; e = f) {
+	f = agnxtout(zz, g, e); // 	f = agnxtout(g, e);
+	w = aghead(e); // 	w = aghead(e);
+	if (ND_onstack(w)) // 	if (ND_onstack(w))
+	    reverse_edge2(zz, g, e); // 	    reverse_edge2(g, e);
+	else { // 	else {
+	    if (ND_mark(w) == 0) // 	    if (ND_mark(w) == FALSE)
+		dfs(zz, g, w); // 		dfs(g, w);
+	} // 	}
+    } //     }
+    ND_onstack(v, false); //     ND_onstack(v) = FALSE;
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="break_cycles", key="", definition="static void break_cycles(graph_t * g)")
+private static void break_cycles(Globals zz, ST_Agraph_s g) {
+    ST_Agnode_s n; //     node_t *n;
+    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { //     for (n = agfstnode(g); n; n = agnxtnode(g, n))
+	ND_mark(n, false); // 	ND_mark(n) = ND_onstack(n) = FALSE;
+	ND_onstack(n, false);
+    }
+    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) //     for (n = agfstnode(g); n; n = agnxtnode(g, n))
+	dfs(zz, g, n); // 	dfs(g, n);
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="setMinMax", key="", definition="static void setMinMax (graph_t* g, int doRoot)")
+private static void setMinMax(Globals zz, ST_Agraph_s g, boolean doRoot) {
+    int c, v; //     int c, v;
+    ST_Agnode_s n; //     node_t *n;
+    ST_Agnode_s leader = null; //     node_t* leader;
+      /* Do child clusters */
+    for (c = 1; c <= GD_n_cluster(g); c++) //     for (c = 1; c <= GD_n_cluster(g); c++)
+	    setMinMax(zz, GD_clust(g).get_(c), false); // 	    setMinMax(GD_clust(g)[c], 0);
+    if (GD_parent(g) == null && !doRoot) // root graph //     if (!GD_parent(g) && !doRoot) // root graph
+	return; // 	return;
+    GD_minrank(g, MAXSHORT); //     GD_minrank(g) = MAXSHORT;
+    GD_maxrank(g, -1); //     GD_maxrank(g) = -1;
+    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { //     for (n = agfstnode(g); n; n = agnxtnode(g, n)) {
+	v = ND_rank(n); // 	v = ND_rank(n);
+	if (GD_maxrank(g) < v) // 	if (GD_maxrank(g) < v)
+	    GD_maxrank(g, v); // 	    GD_maxrank(g) = v;
+	if (GD_minrank(g) > v) { // 	if (GD_minrank(g) > v) {
+	    GD_minrank(g, v); // 	    GD_minrank(g) = v;
+	    leader = n; // 	    leader = n;
+	} // 	}
+    } //     }
+    GD_leader(g, leader); //     GD_leader(g) = leader;
+}
+
+/* readout_levels:
+ * Store node rank information in original graph.
+ * Set rank bounds in graph and clusters
+ * Free added data structures.
+ *
+ * rank2 is called with balance=1, which ensures that minrank=0
+ */
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="readout_levels", key="", definition="static void readout_levels(graph_t * g, graph_t * Xg, int ncc)")
+private static void readout_levels(Globals zz, ST_Agraph_s g, ST_Agraph_s Xg, int ncc) {
+    ST_Agnode_s n; //     node_t *n;
+    ST_Agnode_s xn; //     node_t *xn;
+    int[] minrk = null; //     int* minrk = NULL;
+    boolean doRoot = false; //     int doRoot = 0;
+    GD_minrank(g, MAXSHORT); //     GD_minrank(g) = MAXSHORT;
+    GD_maxrank(g, -1); //     GD_maxrank(g) = -1;
+    if (ncc > 1) { //     if (ncc > 1) {
+	int i; // 	int i;
+	minrk = new int[ncc+1]; // 	minrk = N_NEW(ncc+1,int);
+	for (i = 1; i <= ncc; i++) // 	for (i = 1; i <= ncc; i++)
+	    minrk[i] = MAXSHORT; // 	    minrk[i] = MAXSHORT;
+    } //     }
+    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { //     for (n = agfstnode(g); n; n = agnxtnode(g, n)) {
+	xn = ND_rep(find(n)); // 	xn = ND_rep(find(n));
+	ND_rank(n, ND_rank(xn)); // 	ND_rank(n) = ND_rank(xn);
+	if (GD_maxrank(g) < ND_rank(n)) // 	if (GD_maxrank(g) < ND_rank(n))
+	    GD_maxrank(g, ND_rank(n)); // 	    GD_maxrank(g) = ND_rank(n);
+	if (GD_minrank(g) > ND_rank(n)) // 	if (GD_minrank(g) > ND_rank(n))
+	    GD_minrank(g, ND_rank(n)); // 	    GD_minrank(g) = ND_rank(n);
+	if (minrk!=null) { // 	if (minrk) {
+	    ND_comp(n, ND_comp(xn)); // 	    ND_comp(n) = ND_comp(xn);
+	    minrk[ND_comp(n)] = Math.min(minrk[ND_comp(n)],ND_rank(n)); // 	    minrk[ND_comp(n)] = MIN(minrk[ND_comp(n)],ND_rank(n));
+	} // 	}
+    } //     }
+    if (minrk!=null) { //     if (minrk) {
+	for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) // 	for (n = agfstnode(g); n; n = agnxtnode(g, n))
+	    ND_rank(n, ND_rank(n) - minrk[ND_comp(n)]); // 	    ND_rank(n) -= minrk[ND_comp(n)];
+	/* Non-uniform shifting, so recompute maxrank/minrank of root graph */
+	doRoot = true; // 	doRoot = 1;
+    } //     }
+    else if (GD_minrank(g) > 0) {  /* should never happen */ //     else if (GD_minrank(g) > 0) {
+	int delta = GD_minrank(g); // 	int delta = GD_minrank(g);
+	for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) // 	for (n = agfstnode(g); n; n = agnxtnode(g, n))
+	    ND_rank(n, ND_rank(n) - delta); // 	    ND_rank(n) -= delta;
+	GD_minrank(g, GD_minrank(g) - delta); // 	GD_minrank(g) -= delta;
+	GD_maxrank(g, GD_maxrank(g) - delta); // 	GD_maxrank(g) -= delta;
+    } //     }
+    setMinMax(zz, g, doRoot); //     setMinMax(g, doRoot);
+    /* release fastgraph memory from Xg */
+    for (n = agfstnode(zz, Xg); n!=null; n = agnxtnode(zz, Xg, n)) { //     for (n = agfstnode(Xg); n; n = agnxtnode(Xg, n)) {
+	free_list(ND_in(n)); // 	free_list(ND_in(n));
+	free_list(ND_out(n)); // 	free_list(ND_out(n));
+    } //     }
+    //     free(ND_alg(agfstnode(g)));
+    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { //     for (n = agfstnode(g); n; n = agnxtnode(g, n)) {
+	ND_alg(n, null); // 	ND_alg(n) = NULL;
+    } //     }
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="dfscc", key="", definition="static void dfscc(graph_t * g, node_t * n, int cc)")
+private static void dfscc(Globals zz, ST_Agraph_s g, ST_Agnode_s n, int cc) {
+    ST_Agedge_s e; //     edge_t *e;
+    if (ND_comp(n) == 0) { //     if (ND_comp(n) == 0) {
+	ND_comp(n, cc); // 	ND_comp(n) = cc;
+	for (e = agfstout(zz, g, n); e!=null; e = agnxtout(zz, g, e)) // 	for (e = agfstout(g, n); e; e = agnxtout(g, e))
+	    dfscc(zz, g, aghead(e), cc); // 	    dfscc(g, aghead(e), cc);
+	for (e = agfstin(zz, g, n); e!=null; e = agnxtin(zz, g, e)) // 	for (e = agfstin(g, n); e; e = agnxtin(g, e))
+	    dfscc(zz, g, agtail(e), cc); // 	    dfscc(g, agtail(e), cc);
+    } //     }
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="connect_components", key="", definition="static int connect_components(graph_t * g)")
+private static int connect_components(Globals zz, ST_Agraph_s g) {
+    int cc = 0; //     int cc = 0;
+    ST_Agnode_s n; //     node_t *n;
+    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) //     for (n = agfstnode(g); n; n = agnxtnode(g, n))
+	ND_comp(n, 0); // 	ND_comp(n) = 0;
+    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) //     for (n = agfstnode(g); n; n = agnxtnode(g, n))
+	if (ND_comp(n) == 0) // 	if (ND_comp(n) == 0)
+	    dfscc(zz, g, n, ++cc); // 	    dfscc(g, n, ++cc);
+    if (cc > 1) { //     if (cc > 1) {
+	ST_Agnode_s root = makeXnode(zz, g, ROOT); // 	node_t *root = makeXnode(g, ROOT);
+	int ncc = 1; // 	int ncc = 1;
+	for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { // 	for (n = agfstnode(g); n; n = agnxtnode(g, n)) {
+	    if (ND_comp(n) == ncc) { // 	    if (ND_comp(n) == ncc) {
+		agedge_Xg(zz, g, root, n); // 		(void) agedge(g, root, n, 0, 1);
+		ncc++; // 		ncc++;
+	    } // 	    }
+	} // 	}
+    } //     }
+    return (cc); //     return (cc);
+}
+
+@Original(version="2.38.0", path="lib/dotgen/rank.c", name="add_fast_edges", key="", definition="static void add_fast_edges (graph_t * g)")
+private static void add_fast_edges(Globals zz, ST_Agraph_s g) {
+    ST_Agnode_s n; //     node_t *n;
+    ST_Agedge_s e; //     edge_t *e;
+    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { //     for (n = agfstnode(g); n; n = agnxtnode(g, n)) {
+	for (e = agfstout(zz, g, n); e!=null; e = agnxtout(zz, g, e)) { // 	for (e = agfstout(g, n); e; e = agnxtout(g, e)) {
+	    elist_append(e, ND_out(n)); // 	    elist_append(e, ND_out(n));
+	    elist_append(e, ND_in(aghead(e))); // 	    elist_append(e, ND_in(aghead(e)));
+	} // 	}
+    } //     }
+}
+
 @Original(version="2.38.0", path="lib/dotgen/rank.c", name="dot2_rank", key="590k5zi3mrpwbc3lib0w3rmr2", definition="void dot2_rank(graph_t * g, aspect_t* asp)")
-public static Object dot2_rank(Object... arg_) {
-UNSUPPORTED("d8gu9ua6rerpv9vz9ctco1ca2"); // void dot2_rank(graph_t * g, aspect_t* asp)
-UNSUPPORTED("erg9i1970wdri39osu8hx2a6e"); // {
-UNSUPPORTED("23k65agnd27tv4ix9teds9e2t"); //     int ssize;
-UNSUPPORTED("dx1unsp79t4ji8dh8idt48jrc"); //     int ncc, maxiter = INT_MAX;
-UNSUPPORTED("8yytudftst76763qgnjebkzhm"); //     char *s;
-UNSUPPORTED("dxlxz9md3d6r12wog4x5sc7td"); //     graph_t *Xg;
-UNSUPPORTED("hibhvgkp511r6u6ips8yb0un"); //     Last_node = NULL;
-UNSUPPORTED("ey4p0fjtw4ac18jh9svmzjs23"); //     Xg = agopen("level assignment constraints", Agstrictdirected, 0);
-UNSUPPORTED("e4j7z7nfe33svydzyn4w6abcy"); //     agbindrec(Xg,"level graph rec",sizeof(Agraphinfo_t),NOT(0));
-UNSUPPORTED("4j4bkw2k5v7xlf7ycqcrz8qip"); //     agpushdisc(Xg,&mydisc,infosizes);
-UNSUPPORTED("d4pjn5ef0ywzmhe2fshhm8bvn"); //     edgelabel_ranks(g);
-UNSUPPORTED("e0rdg08m66a12fiixgkjnyrbj"); //     if ((s = agget(g, "nslimit1")))
-UNSUPPORTED("9tp2zk1tsr4ce9rwsr0is9u3o"); // 	maxiter = atof(s) * agnnodes(g);
-UNSUPPORTED("div10atae09n36x269sl208r1"); //     else
-UNSUPPORTED("dapt7hf1vwq593la2oydyrv27"); // 	maxiter = INT_MAX;
-UNSUPPORTED("62k95fm4s1z2wzcyg28ir0x7u"); //     compile_samerank(g, 0);
-UNSUPPORTED("bh9imh5owlj1c9ad7mime392x"); //     compile_nodes(g, Xg);
-UNSUPPORTED("3kxtahvovojtzi6qqnrricpoo"); //     compile_edges(g, Xg);
-UNSUPPORTED("9twf7u3r2hzeic9w0gmvh10bc"); //     compile_clusters(g, Xg, 0, 0);
-UNSUPPORTED("cwrov5g30logh4g9omvkblonh"); //     break_cycles(Xg);
-UNSUPPORTED("3ficrpbhiwichejg6n1hshz7k"); //     ncc = connect_components(Xg);
-UNSUPPORTED("9x72se4xuqwfv27jlqpmivrwb"); //     add_fast_edges (Xg);
-UNSUPPORTED("2yazmwrpb1ni51wuck3ruvi2j"); //     if (asp) {
+public static void dot2_rank(Globals zz, ST_Agraph_s g, ST_aspect_t asp) {
+ENTERING("590k5zi3mrpwbc3lib0w3rmr2","dot2_rank");
+try {
+    int ssize; //     int ssize;
+    int ncc, maxiter = Integer.MAX_VALUE; //     int ncc, maxiter = INT_MAX;
+    CString s; //     char *s;
+    ST_Agraph_s Xg; //     graph_t *Xg;
+    zz.Last_node = null; //     Last_node = NULL;
+    Xg = agopen(zz, new CString("level assignment constraints"), zz.Agstrictdirected, null); //     Xg = agopen("level assignment constraints", Agstrictdirected, 0);
+    agbindrec(zz, Xg, new CString("level graph rec"), new size_t(ZType.ST_Agraphinfo_t), true); //     agbindrec(Xg,"level graph rec",sizeof(Agraphinfo_t),TRUE);
+    //     agpushdisc(Xg,&mydisc,infosizes);
+    // (the node and edge records are bound by makeXnode and agedge_Xg)
+    edgelabel_ranks(zz, g); //     edgelabel_ranks(g);
+    if ((s = agget(zz, g, new CString("nslimit1")))!=null) //     if ((s = agget(g, "nslimit1")))
+	maxiter = (int) (atof(s) * agnnodes(g)); // 	maxiter = atof(s) * agnnodes(g);
+    else //     else
+	maxiter = Integer.MAX_VALUE; // 	maxiter = INT_MAX;
+    compile_samerank(zz, g, null); //     compile_samerank(g, 0);
+    compile_nodes(zz, g, Xg); //     compile_nodes(g, Xg);
+    compile_edges(zz, g, Xg); //     compile_edges(g, Xg);
+    compile_clusters(zz, g, Xg, null, null); //     compile_clusters(g, Xg, 0, 0);
+    break_cycles(zz, Xg); //     break_cycles(Xg);
+    ncc = connect_components(zz, Xg); //     ncc = connect_components(Xg);
+    add_fast_edges (zz, Xg); //     add_fast_edges (Xg);
+    if (asp!=null) { //     if (asp) {
 UNSUPPORTED("8ow3lzc6gh107g9bcn4szm7hj"); // 	init_UF_size(Xg);
 UNSUPPORTED("9503vlimf1i2zv76ua88ooepc"); // 	initEdgeTypes(Xg);
-UNSUPPORTED("dvgyxsnyeqqnyzq696k3vskib"); //     }
-UNSUPPORTED("b65fc1791mzxccp9zzxi8vk12"); //     if ((s = agget(g, "searchsize")))
-UNSUPPORTED("aqd144wenl3zq15bwc41u9aha"); // 	ssize = atoi(s);
-UNSUPPORTED("div10atae09n36x269sl208r1"); //     else
-UNSUPPORTED("2n4z8w1w3il45lik0kraspkud"); // 	ssize = -1;
-UNSUPPORTED("aotd35u0hficqt6hlkw8xof03"); //     rank2(Xg, 1, maxiter, ssize);
-UNSUPPORTED("4x9mvgxbdou6xj4n98rwzucgi"); // /* fastgr(Xg); */
-UNSUPPORTED("8un6x92pzddrzsnq8y95af4m6"); //     readout_levels(g, Xg, ncc);
-UNSUPPORTED("6rs6sp7mefzzbf02kfmvycnaq"); //     agclose(Xg);
-UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
-
-throw new UnsupportedOperationException();
+    } //     }
+    if ((s = agget(zz, g, new CString("searchsize")))!=null) //     if ((s = agget(g, "searchsize")))
+	ssize = atoi(s); // 	ssize = atoi(s);
+    else //     else
+	ssize = -1; // 	ssize = -1;
+    rank2(zz, Xg, 1, maxiter, ssize); //     rank2(Xg, 1, maxiter, ssize);
+/* fastgr(Xg); */
+    readout_levels(zz, g, Xg, ncc); //     readout_levels(g, Xg, ncc);
+    //     agclose(Xg);
+    // (Xg is left to the garbage collector)
+} finally {
+LEAVING("590k5zi3mrpwbc3lib0w3rmr2","dot2_rank");
 }
+}
+
 
 
 }

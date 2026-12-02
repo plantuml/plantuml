@@ -1,0 +1,11 @@
+[From string (line 3) ]
+
+@startuml
+!function $ratio($a, $b)
+  !$r = $a / $b
+  !return $r
+!endfunction
+Alice -> Bob : $ratio(10, 0)
+  !$r = $a / $b
+  ^^^^^^^^^^^^^
+ Divide by zero

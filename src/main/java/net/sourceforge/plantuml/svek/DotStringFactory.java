@@ -85,6 +85,35 @@ public final class DotStringFactory implements Moveable {
 		return bibliotekon;
 	}
 
+	private boolean newrank;
+
+	/**
+	 * Asks Graphviz to use its global ranking algorithm ({@code newrank=true}).
+	 * <p>
+	 * It is only used as a fallback: on some graphs with nested clusters the
+	 * default ranking reports "trouble in init_rank" and Graphviz silently drops
+	 * edges, and since Graphviz 11 even nodes, from its output.
+	 */
+	public void setNewrank(boolean newrank) {
+		this.newrank = newrank;
+	}
+
+	/**
+	 * Tells whether Graphviz laid out every node and every visible edge.
+	 */
+	public boolean isLayoutComplete(String svg) {
+		for (SvekNode node : getBibliotekon().allNodes())
+			if (svg.contains("<title>" + node.getUid() + "</title>") == false)
+				return false;
+
+		final SvgResult svgResult = new SvgResult(svg, null);
+		for (SvekEdge line : getBibliotekon().allLines())
+			if (line.isMissingFrom(svgResult))
+				return false;
+
+		return true;
+	}
+
 	private double getHorizontalDzeta(StringBounder stringBounder) {
 		double max = 0;
 		for (SvekEdge l : getBibliotekon().allLines()) {
@@ -143,8 +172,10 @@ public final class DotStringFactory implements Moveable {
 
 			SvekUtils.println(sb);
 		}
-		// sb.append("newrank=true;");
-		// SvekUtils.println(sb);
+		if (newrank) {
+			sb.append("newrank=true;");
+			SvekUtils.println(sb);
+		}
 		sb.append("remincross=true;");
 		SvekUtils.println(sb);
 		sb.append("searchsize=500;");
@@ -373,6 +404,8 @@ public final class DotStringFactory implements Moveable {
 		final SvgResult svgResult = new SvgResult(svg, move);
 		for (SvekNode node : getBibliotekon().allNodes()) {
 			int idx = svg.indexOf("<title>" + node.getUid() + "</title>");
+			if (idx == -1)
+				throw new IllegalStateException("Graphviz did not lay out node " + node.getUid());
 			if (node.getType() == ShapeType.RECTANGLE || node.getType() == ShapeType.RECTANGLE_HTML_FOR_PORTS
 					|| node.getType() == ShapeType.RECTANGLE_WITH_CIRCLE_INSIDE || node.getType() == ShapeType.FOLDER
 					|| node.getType() == ShapeType.DIAMOND || node.getType() == ShapeType.RECTANGLE_PORT) {
