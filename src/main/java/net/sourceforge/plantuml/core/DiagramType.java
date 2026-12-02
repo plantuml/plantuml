@@ -44,7 +44,7 @@ import net.sourceforge.plantuml.style.SName;
 public enum DiagramType {
 
 	SEQUENCE, STATE, CLASS, OBJECT, ACTIVITY, DESCRIPTION, COMPOSITE, TIMING, HELP, BPM, DITAA, DOT, JCCKIT, SALT, FLOW,
-	CREOLE, MATH, LATEX, DEFINITION, GANTT, CHRONOLOGY, NWDIAG, MINDMAP, WBS, WIRE, JSON, GIT, BOARD, YAML, HCL, EBNF,
+	CREOLE, MATH, LATEX, DEFINITION, GANTT, CHRONOLOGY, NWDIAG, MINDMAP, WBS, WIRE, JSON, JSONSCHEMA, GIT, BOARD, YAML, HCL, EBNF,
 	REGEX, FILES, CHEN_EER, CHART, PACKET, SPRITES, CRASH, UNKNOWN;
 
 	private static final EnumSet<DiagramType> EMPTY = EnumSet.noneOf(DiagramType.class);
@@ -155,6 +155,8 @@ public enum DiagramType {
 			if (check("jcckit", text, p))
 				return EnumSet.of(JCCKIT);
 			// ::done
+			if (check("jsonschema", text, p))
+				return EnumSet.of(JSONSCHEMA);
 			if (check("json", text, p))
 				return EnumSet.of(JSON);
 			return EnumSet.of(UNKNOWN);

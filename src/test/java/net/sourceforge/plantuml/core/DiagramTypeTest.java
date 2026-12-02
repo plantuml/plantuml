@@ -35,6 +35,12 @@ class DiagramTypeTest {
 	}
 
 	@Test
+	void test_startjsonschema() {
+		final Collection<DiagramType> result = DiagramType.findStartTypes("@startjsonschema");
+		assertEquals(EnumSet.of(DiagramType.JSONSCHEMA), result);
+	}
+
+	@Test
 	void test_startyaml() {
 		final Collection<DiagramType> result = DiagramType.findStartTypes("@startyaml");
 		assertEquals(EnumSet.of(DiagramType.YAML), result);

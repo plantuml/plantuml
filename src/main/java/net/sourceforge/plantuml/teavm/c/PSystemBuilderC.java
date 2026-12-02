@@ -66,6 +66,7 @@ import net.sourceforge.plantuml.filesdiagram.FilesDiagramFactory;
 import net.sourceforge.plantuml.gantt.GanttDiagramFactory;
 import net.sourceforge.plantuml.jaws.Jaws;
 import net.sourceforge.plantuml.jsondiagram.JsonDiagramFactory;
+import net.sourceforge.plantuml.jsonschema.JsonSchemaDiagramFactory;
 import net.sourceforge.plantuml.klimt.creole.legacy.PSystemCreoleFactory;
 import net.sourceforge.plantuml.klimt.sprite.ListSpriteDiagramFactory;
 import net.sourceforge.plantuml.math.PSystemLatexFactory;
@@ -129,6 +130,7 @@ public class PSystemBuilderC {
 		factories.add(new ChartDiagramFactory());
 		factories.add(new PacketDiagramFactory());
 		factories.add(new JsonDiagramFactory());
+		factories.add(new JsonSchemaDiagramFactory());
 		factories.add(new FilesDiagramFactory());
 		factories.add(new YamlDiagramFactory());
 		factories.add(new PSystemEbnfFactory());
