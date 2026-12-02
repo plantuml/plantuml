@@ -78,6 +78,7 @@ import net.sourceforge.plantuml.gitlog.GitDiagramFactory;
 import net.sourceforge.plantuml.hcl.HclDiagramFactory;
 import net.sourceforge.plantuml.help.HelpFactory;
 import net.sourceforge.plantuml.jsondiagram.JsonDiagramFactory;
+import net.sourceforge.plantuml.jsonschema.JsonSchemaDiagramFactory;
 import net.sourceforge.plantuml.klimt.creole.legacy.PSystemCreoleFactory;
 import net.sourceforge.plantuml.klimt.sprite.ListSpriteDiagramFactory;
 import net.sourceforge.plantuml.klimt.sprite.PSystemListArchimateSpritesFactory;
@@ -174,6 +175,7 @@ public class PSystemBuilder {
 		factories.add(new HelpFactory());
 		factories.add(new WireDiagramFactory());
 		factories.add(new JsonDiagramFactory());
+		factories.add(new JsonSchemaDiagramFactory());
 		factories.add(new GitDiagramFactory());
 		factories.add(new FilesDiagramFactory());
 		factories.add(new BoardDiagramFactory());
