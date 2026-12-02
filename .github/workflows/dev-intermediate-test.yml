@@ -26,10 +26,10 @@ jobs:
       uses: gradle/actions/setup-gradle@v6.4.0
 
     - name: Compile with Gradle
-      run: gradle compileJava
+      run: ./gradlew compileJava
 
     - name: Test IntermediateTest_0000
-      run: gradle test --tests IntermediateTest_0000
+      run: ./gradlew test --tests IntermediateTest_0000
 
     - name: Upload test reports
       uses: actions/upload-artifact@v7.0.2

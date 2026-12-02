@@ -93,12 +93,12 @@ jobs:
           restore-keys: ${{ runner.os }}-sonar
 
       - name: Build
-        run: gradle build --info -PjavacRelease=21
+        run: ./gradlew build --info -PjavacRelease=21
 
       - name: Analyze by Sonar
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: gradle sonar --info -PjavacRelease=21
+        run: ./gradlew sonar --info -PjavacRelease=21
 
       - name: Add Sonar and Gradle title to Summary
         run: |
