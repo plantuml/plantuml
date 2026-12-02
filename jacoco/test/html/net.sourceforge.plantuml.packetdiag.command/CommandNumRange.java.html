@@ -87,8 +87,8 @@ public class CommandNumRange extends SingleLineCommand2&lt;PacketDiagram&gt; {
 										new RegexLeaf(2, &quot;RANGE&quot;, &quot;(\\d{1,7})(?:-(\\d{1,7}))(?::)?&quot;), //
 										new RegexLeaf(&quot;\\*&quot;) //
 						), //
-						new RegexLeaf(1, &quot;DESC&quot;, &quot;\\s+(.*?)&quot;), //
-						new RegexLeaf(1, &quot;ATTRIBUTE&quot;, &quot;(?:\\s*\\[(.*?)\\])?&quot;), //
+						new RegexLeaf(1, &quot;DESC&quot;, &quot;[%s]+(.*?)&quot;), //
+						new RegexLeaf(1, &quot;ATTRIBUTE&quot;, &quot;(?:[%s]*\\[(.*?)\\])?&quot;), //
 <span class="fc" id="L92">						RegexLeaf.spaceZeroOrMore(), RegexLeaf.end());</span>
 	}
 
@@ -156,4 +156,4 @@ public class CommandNumRange extends SingleLineCommand2&lt;PacketDiagram&gt; {
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

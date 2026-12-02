@@ -45,14 +45,19 @@ import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 
 	@Override
 	protected Diagram executeLine(UmlSource source, String line, PreprocessingArtifact preprocessing) {
-<span class="fc" id="L48">		final String lineLower = StringUtils.goLowerCase(line);</span>
-<span class="pc bpc" id="L49" title="3 of 6 branches missed.">		if (lineLower.equals(&quot;listfont&quot;) || lineLower.equals(&quot;listfonts&quot;) || lineLower.startsWith(&quot;listfont &quot;)</span>
-<span class="pc bpc" id="L50" title="1 of 2 branches missed.">				|| lineLower.startsWith(&quot;listfonts &quot;)) {</span>
-<span class="nc" id="L51">			final int idx = line.indexOf(' ');</span>
-<span class="nc bnc" id="L52" title="All 2 branches missed.">			return new PSystemListFonts(source, idx == -1 ? &quot;This is a test&quot; : StringUtils.trin(line.substring(idx)), preprocessing);</span>
-		}
-<span class="fc" id="L54">		return null;</span>
+		// The line comes trimmed from PSystemSingleLineFactory: the text may be separated
+		// by any blank %s accepts
+<span class="pc bpc" id="L50" title="2 of 4 branches missed.">		if (line.equalsIgnoreCase(&quot;listfont&quot;) || line.equalsIgnoreCase(&quot;listfonts&quot;))</span>
+<span class="nc" id="L51">			return new PSystemListFonts(source, &quot;This is a test&quot;, preprocessing);</span>
+
+<span class="fc" id="L53">		String text = StringUtils.getKeywordArgument(line, &quot;listfont&quot;);</span>
+<span class="pc bpc" id="L54" title="1 of 2 branches missed.">		if (text == null)</span>
+<span class="fc" id="L55">			text = StringUtils.getKeywordArgument(line, &quot;listfonts&quot;);</span>
+<span class="pc bpc" id="L56" title="1 of 2 branches missed.">		if (text == null)</span>
+<span class="fc" id="L57">			return null;</span>
+
+<span class="nc" id="L59">		return new PSystemListFonts(source, text, preprocessing);</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -58,75 +58,75 @@ import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 
 public class BoardDiagram extends TitledDiagram {
 
-<span class="nc" id="L61">	private final List&lt;Activity&gt; activities = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L61">	private final List&lt;Activity&gt; activities = new ArrayList&lt;&gt;();</span>
 
 	public DiagramDescription getDescription() {
-<span class="nc" id="L64">		return new DiagramDescription(&quot;Board&quot;);</span>
+<span class="fc" id="L64">		return new DiagramDescription(&quot;Board&quot;);</span>
 	}
 
 	public BoardDiagram(UmlSource source, PreprocessingArtifact preprocessing) {
-<span class="nc" id="L68">		super(source, DiagramType.BOARD, null, preprocessing);</span>
-<span class="nc" id="L69">	}</span>
+<span class="fc" id="L68">		super(source, DiagramType.BOARD, null, preprocessing);</span>
+<span class="fc" id="L69">	}</span>
 
 	@Override
 	public TextBlock getTextBlock(int num, FileFormatOption fileFormatOption) {
-<span class="nc" id="L73">		return new TextBlock() {</span>
+<span class="fc" id="L73">		return new TextBlock() {</span>
 
 			public void drawU(UGraphic ug) {
-<span class="nc" id="L76">				drawMe(ug);</span>
-<span class="nc" id="L77">			}</span>
+<span class="fc" id="L76">				drawMe(ug);</span>
+<span class="fc" id="L77">			}</span>
 
 			public XDimension2D calculateDimension(StringBounder stringBounder) {
-<span class="nc" id="L80">				final MinMax minMax = TextBlockUtils.getMinMax(this, stringBounder, true);</span>
-<span class="nc" id="L81">				return minMax.getDimension().delta(10, 10);</span>
+<span class="fc" id="L80">				final MinMax minMax = TextBlockUtils.getMinMax(this, stringBounder, true);</span>
+<span class="fc" id="L81">				return minMax.getDimension().delta(10, 10);</span>
 			}
 		};
 	}
 
 	private void drawMe(final UGraphic ug) {
-<span class="nc" id="L87">		UGraphic mug = ug;</span>
-<span class="nc bnc" id="L88" title="All 2 branches missed.">		for (Activity activity : activities) {</span>
-<span class="nc" id="L89">			activity.drawMe(mug);</span>
-<span class="nc" id="L90">			mug = mug.apply(UTranslate.dx(activity.getFullWidth()));</span>
-<span class="nc" id="L91">		}</span>
+<span class="fc" id="L87">		UGraphic mug = ug;</span>
+<span class="fc bfc" id="L88" title="All 2 branches covered.">		for (Activity activity : activities) {</span>
+<span class="fc" id="L89">			activity.drawMe(mug);</span>
+<span class="fc" id="L90">			mug = mug.apply(UTranslate.dx(activity.getFullWidth()));</span>
+<span class="fc" id="L91">		}</span>
 
-<span class="nc" id="L93">		final ULine line = ULine.hline(getFullWidth());</span>
+<span class="fc" id="L93">		final ULine line = ULine.hline(getFullWidth());</span>
 
-<span class="nc bnc" id="L95" title="All 2 branches missed.">		for (int i = 0; i &lt; getMaxStage(); i++) {</span>
-<span class="nc" id="L96">			final double dy = (i + 1) * PostIt.getHeight() - 10;</span>
-<span class="nc" id="L97">			ug.apply(HColors.BLACK).apply(new UStroke(5, 5, 0.5)).apply(UTranslate.dy(dy)).draw(line);</span>
+<span class="fc bfc" id="L95" title="All 2 branches covered.">		for (int i = 0; i &lt; getMaxStage(); i++) {</span>
+<span class="fc" id="L96">			final double dy = (i + 1) * PostIt.getHeight() - 10;</span>
+<span class="fc" id="L97">			ug.apply(HColors.BLACK).apply(new UStroke(5, 5, 0.5)).apply(UTranslate.dy(dy)).draw(line);</span>
 		}
-<span class="nc" id="L99">	}</span>
+<span class="fc" id="L99">	}</span>
 
 	private double getFullWidth() {
-<span class="nc" id="L102">		double width = 0;</span>
-<span class="nc bnc" id="L103" title="All 2 branches missed.">		for (Activity activity : activities) {</span>
-<span class="nc" id="L104">			width += activity.getFullWidth();</span>
-<span class="nc" id="L105">		}</span>
-<span class="nc" id="L106">		return width;</span>
+<span class="fc" id="L102">		double width = 0;</span>
+<span class="fc bfc" id="L103" title="All 2 branches covered.">		for (Activity activity : activities) {</span>
+<span class="fc" id="L104">			width += activity.getFullWidth();</span>
+<span class="fc" id="L105">		}</span>
+<span class="fc" id="L106">		return width;</span>
 	}
 
 	private int getMaxStage() {
-<span class="nc" id="L110">		int max = 0;</span>
-<span class="nc bnc" id="L111" title="All 2 branches missed.">		for (Activity activity : activities) {</span>
-<span class="nc" id="L112">			max = Math.max(max, activity.getMaxStage());</span>
-<span class="nc" id="L113">		}</span>
-<span class="nc" id="L114">		return max;</span>
+<span class="fc" id="L110">		int max = 0;</span>
+<span class="fc bfc" id="L111" title="All 2 branches covered.">		for (Activity activity : activities) {</span>
+<span class="fc" id="L112">			max = Math.max(max, activity.getMaxStage());</span>
+<span class="fc" id="L113">		}</span>
+<span class="fc" id="L114">		return max;</span>
 	}
 
 	private Activity getLastActivity() {
-<span class="nc" id="L118">		return this.activities.get(this.activities.size() - 1);</span>
+<span class="fc" id="L118">		return this.activities.get(this.activities.size() - 1);</span>
 	}
 
 	public CommandExecutionResult addLine(String plus, String label) {
-<span class="nc bnc" id="L122" title="All 2 branches missed.">		if (plus.length() == 0) {</span>
-<span class="nc" id="L123">			final Activity activity = new Activity(this, label, getSkinParam());</span>
-<span class="nc" id="L124">			this.activities.add(activity);</span>
-<span class="nc" id="L125">			return CommandExecutionResult.ok();</span>
+<span class="fc bfc" id="L122" title="All 2 branches covered.">		if (plus.length() == 0) {</span>
+<span class="fc" id="L123">			final Activity activity = new Activity(this, label, getSkinParam());</span>
+<span class="fc" id="L124">			this.activities.add(activity);</span>
+<span class="fc" id="L125">			return CommandExecutionResult.ok();</span>
 		}
-<span class="nc" id="L127">		getLastActivity().addRelease(plus.length(), label);</span>
-<span class="nc" id="L128">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L127">		getLastActivity().addRelease(plus.length(), label);</span>
+<span class="fc" id="L128">		return CommandExecutionResult.ok();</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

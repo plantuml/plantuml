@@ -46,32 +46,32 @@ public class SudokuDLX implements ISudoku {
 	private final long seed;
 	private final long rate;
 
-<span class="nc" id="L49">	public SudokuDLX(Long seed) {</span>
-<span class="nc bnc" id="L50" title="All 2 branches missed.">		if (seed == null) {</span>
+<span class="fc" id="L49">	public SudokuDLX(Long seed) {</span>
+<span class="pc bpc" id="L50" title="1 of 2 branches missed.">		if (seed == null) {</span>
 <span class="nc" id="L51">			this.seed = Math.abs(new Random().nextLong());</span>
 		} else {
-<span class="nc" id="L53">			this.seed = Math.abs(seed.longValue());</span>
+<span class="fc" id="L53">			this.seed = Math.abs(seed.longValue());</span>
 		}
-<span class="nc" id="L55">		final DLXEngine engine = new DLXEngine(new Random(this.seed));</span>
-<span class="nc" id="L56">		final String s = engine.generate(10000, 100000);</span>
-<span class="nc" id="L57">		rate = engine.rate(s.replace(&quot;\n&quot;, &quot;&quot;).trim());</span>
-<span class="nc" id="L58">		tab = s.split(&quot;\\s&quot;);</span>
-<span class="nc" id="L59">	}</span>
+<span class="fc" id="L55">		final DLXEngine engine = new DLXEngine(new Random(this.seed));</span>
+<span class="fc" id="L56">		final String s = engine.generate(10000, 100000);</span>
+<span class="fc" id="L57">		rate = engine.rate(s.replace(&quot;\n&quot;, &quot;&quot;).trim());</span>
+<span class="fc" id="L58">		tab = s.split(&quot;\\s&quot;);</span>
+<span class="fc" id="L59">	}</span>
 
 	public long getRatting() {
-<span class="nc" id="L62">		return rate;</span>
+<span class="fc" id="L62">		return rate;</span>
 	}
 
 	public long getSeed() {
-<span class="nc" id="L66">		return seed;</span>
+<span class="fc" id="L66">		return seed;</span>
 	}
 
 	public int getGiven(int x, int y) {
-<span class="nc" id="L70">		final char c = tab[x].charAt(y);</span>
-<span class="nc bnc" id="L71" title="All 2 branches missed.">		if (c == '.') {</span>
-<span class="nc" id="L72">			return 0;</span>
+<span class="fc" id="L70">		final char c = tab[x].charAt(y);</span>
+<span class="fc bfc" id="L71" title="All 2 branches covered.">		if (c == '.') {</span>
+<span class="fc" id="L72">			return 0;</span>
 		}
-<span class="nc" id="L74">		return c - '0';</span>
+<span class="fc" id="L74">		return c - '0';</span>
 	}
 
 	public void print() {
@@ -90,4 +90,4 @@ public class SudokuDLX implements ISudoku {
 <span class="nc" id="L90">	}</span>
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

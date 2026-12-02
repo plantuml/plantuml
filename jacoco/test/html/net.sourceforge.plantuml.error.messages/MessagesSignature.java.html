@@ -134,8 +134,8 @@ final class MessagesSignature {
 	private static byte[] toFixedLength(BigInteger number, int length) {
 <span class="fc" id="L135">		final byte[] raw = number.toByteArray();</span>
 <span class="fc" id="L136">		int start = 0;</span>
-<span class="pc bpc" id="L137" title="2 of 4 branches missed.">		while (start &lt; raw.length - 1 &amp;&amp; raw[start] == 0)</span>
-<span class="nc" id="L138">			start++;</span>
+<span class="pc bpc" id="L137" title="1 of 4 branches missed.">		while (start &lt; raw.length - 1 &amp;&amp; raw[start] == 0)</span>
+<span class="fc" id="L138">			start++;</span>
 
 <span class="fc" id="L140">		final int size = raw.length - start;</span>
 <span class="pc bpc" id="L141" title="1 of 2 branches missed.">		if (size &gt; length)</span>
@@ -147,4 +147,4 @@ final class MessagesSignature {
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

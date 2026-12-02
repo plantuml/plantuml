@@ -70,7 +70,7 @@ public class CommandWBSItemOld extends SingleLineCommand2&lt;WBSDiagram&gt; {
 	static IRegex getRegexConcat(int mode) {
 <span class="fc bfc" id="L71" title="All 2 branches covered.">		if (mode == 0)</span>
 <span class="fc" id="L72">			return RegexConcat.build(CommandWBSItemOld.class.getName() + mode, RegexLeaf.start(), //</span>
-					new RegexLeaf(1, Constant.WBS_TYPE, &quot;([ \t]*[*+-]+)&quot;), //
+					new RegexLeaf(1, Constant.WBS_TYPE, &quot;([%s]*[*+-]+)&quot;), //
 					new RegexOr( //
 						new RegexConcat( //
 							new RegexOptional(new RegexLeaf(1, &quot;BACKCOLOR_1&quot;, &quot;\\[(#\\w+)\\]&quot;)), //
@@ -91,7 +91,7 @@ public class CommandWBSItemOld extends SingleLineCommand2&lt;WBSDiagram&gt; {
 <span class="fc" id="L91">					RegexLeaf.end());</span>
 
 <span class="fc" id="L93">		return RegexConcat.build(CommandWBSItemOld.class.getName() + mode, RegexLeaf.start(), //</span>
-				new RegexLeaf(1, Constant.WBS_TYPE, &quot;([ \t]*[*+-]+)&quot;), //
+				new RegexLeaf(1, Constant.WBS_TYPE, &quot;([%s]*[*+-]+)&quot;), //
 				new RegexOptional(new RegexLeaf(1, &quot;BACKCOLOR&quot;, &quot;\\[(#\\w+)\\]&quot;)), //
 				new RegexOr( //
 					new RegexConcat( //
@@ -165,4 +165,4 @@ public class CommandWBSItemOld extends SingleLineCommand2&lt;WBSDiagram&gt; {
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

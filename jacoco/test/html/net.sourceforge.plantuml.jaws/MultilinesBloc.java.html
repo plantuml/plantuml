@@ -38,40 +38,44 @@ package net.sourceforge.plantuml.jaws;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.sourceforge.plantuml.utils.BlocLines;
+
 public class MultilinesBloc {
 
 	private final int initialHeaderLength;
-<span class="nc" id="L44">	private final List&lt;String&gt; lines = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L46">	private final List&lt;String&gt; lines = new ArrayList&lt;&gt;();</span>
 
-<span class="nc" id="L46">	public MultilinesBloc(int headerLength, String first) {</span>
-<span class="nc" id="L47">		this.initialHeaderLength = headerLength;</span>
-<span class="nc" id="L48">		this.lines.add(first);</span>
-<span class="nc" id="L49">	}</span>
+<span class="fc" id="L48">	public MultilinesBloc(int headerLength, String first) {</span>
+<span class="fc" id="L49">		this.initialHeaderLength = headerLength;</span>
+<span class="fc" id="L50">		this.lines.add(first);</span>
+<span class="fc" id="L51">	}</span>
 
 	public void add(String part) {
-<span class="nc" id="L52">		lines.add(part);</span>
-<span class="nc" id="L53">	}</span>
+<span class="fc" id="L54">		lines.add(part);</span>
+<span class="fc" id="L55">	}</span>
 
 	public String getMerged() {
-<span class="nc" id="L56">		int minHeader = countSpaceAtStart(lines.get(1));</span>
-<span class="nc bnc" id="L57" title="All 2 branches missed.">		for (int i = 2; i &lt; lines.size(); i++)</span>
-<span class="nc" id="L58">			minHeader = Math.min(minHeader, countSpaceAtStart(lines.get(i)));</span>
+<span class="fc" id="L58">		int minHeader = countSpaceAtStart(lines.get(1));</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">		for (int i = 2; i &lt; lines.size(); i++)</span>
+<span class="fc" id="L60">			minHeader = Math.min(minHeader, countSpaceAtStart(lines.get(i)));</span>
 
-<span class="nc" id="L60">		final StringBuilder sb = new StringBuilder(lines.get(0));</span>
-<span class="nc bnc" id="L61" title="All 2 branches missed.">		for (int i = 1; i &lt; lines.size(); i++) {</span>
-<span class="nc" id="L62">			sb.append(Jaws.BLOCK_E1_NEWLINE);</span>
-<span class="nc" id="L63">			sb.append(lines.get(i).substring(minHeader));</span>
+<span class="fc" id="L62">		final StringBuilder sb = new StringBuilder(lines.get(0));</span>
+<span class="fc bfc" id="L63" title="All 2 branches covered.">		for (int i = 1; i &lt; lines.size(); i++) {</span>
+<span class="fc" id="L64">			sb.append(Jaws.BLOCK_E1_NEWLINE);</span>
+<span class="fc" id="L65">			sb.append(lines.get(i).substring(minHeader));</span>
 		}
 
-<span class="nc" id="L66">		return sb.toString();</span>
+<span class="fc" id="L68">		return sb.toString();</span>
 	}
 
+	// Tabs indent the lines as spaces do, one character each, as BlocLines.trimSmart
+	// counts them: with spaces only, a block indented with tabs kept its indentation
 	private int countSpaceAtStart(String part) {
-<span class="nc" id="L70">		int result = 0;</span>
-<span class="nc bnc" id="L71" title="All 4 branches missed.">		while (result &lt; part.length() &amp;&amp; part.charAt(result) == ' ')</span>
-<span class="nc" id="L72">			result++;</span>
-<span class="nc" id="L73">		return result;</span>
+<span class="fc" id="L74">		int result = 0;</span>
+<span class="pc bpc" id="L75" title="1 of 4 branches missed.">		while (result &lt; part.length() &amp;&amp; BlocLines.isSpaceOrTab(part.charAt(result)))</span>
+<span class="fc" id="L76">			result++;</span>
+<span class="fc" id="L77">		return result;</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

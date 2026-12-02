@@ -91,14 +91,14 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 
 	public boolean ready() {
 <span class="fc" id="L93">		final String text = getDataSource().peek(0).getElement();</span>
-<span class="pc bpc" id="L94" title="9 of 10 branches missed.">		if (text.equals(&quot;{&quot;) || text.equals(&quot;{+&quot;) || text.equals(&quot;{#&quot;) || text.equals(&quot;{!&quot;) || text.equals(&quot;{-&quot;)) {</span>
+<span class="pc bpc" id="L94" title="4 of 10 branches missed.">		if (text.equals(&quot;{&quot;) || text.equals(&quot;{+&quot;) || text.equals(&quot;{#&quot;) || text.equals(&quot;{!&quot;) || text.equals(&quot;{-&quot;)) {</span>
 <span class="fc" id="L95">			final String text1 = getDataSource().peek(1).getElement();</span>
 <span class="pc bpc" id="L96" title="1 of 2 branches missed.">			if (text1.matches(&quot;[NSEW]=&quot;)) {</span>
 <span class="nc" id="L97">				return true;</span>
 			}
 <span class="fc" id="L99">			return false;</span>
 		}
-<span class="nc" id="L101">		return false;</span>
+<span class="fc" id="L101">		return false;</span>
 	}
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

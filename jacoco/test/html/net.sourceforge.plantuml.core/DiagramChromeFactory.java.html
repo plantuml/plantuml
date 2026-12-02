@@ -235,7 +235,7 @@ public final class DiagramChromeFactory {
 <span class="fc" id="L235">			UGraphic ugText = ug.apply(HColors.BLACK).apply(new UTranslate(10, 2));</span>
 <span class="fc bfc" id="L236" title="All 2 branches covered.">			for (Warning w : warnings) {</span>
 <span class="fc bfc" id="L237" title="All 2 branches covered.">				for (String s : w.getMessage()) {</span>
-<span class="fc" id="L238">					final UText text = UText.build(s, WARNING_FC);</span>
+<span class="fc" id="L238">					final UText text = warningLine(s);</span>
 <span class="fc" id="L239">					final double height = text.calculateDimension(stringBounder).getHeight();</span>
 <span class="fc" id="L240">					ugText = ugText.apply(UTranslate.dy(height));</span>
 <span class="fc" id="L241">					ugText.draw(text);</span>
@@ -244,28 +244,34 @@ public final class DiagramChromeFactory {
 <span class="fc" id="L244">			}</span>
 <span class="fc" id="L245">		}</span>
 
+		// A warning may quote the source (&quot;'end&lt;TAB&gt;group' is deprecated&quot;, a label...), but a
+		// UText holds no tab: it is drawn as a space, the same way in both methods
+		private UText warningLine(String s) {
+<span class="fc" id="L250">			return UText.build(s.replace('\t', ' '), WARNING_FC);</span>
+		}
+
 		@Override
 		public XDimension2D calculateDimension(StringBounder stringBounder) {
-<span class="fc" id="L249">			double width = 0;</span>
-<span class="fc" id="L250">			double height = 0;</span>
-<span class="fc bfc" id="L251" title="All 2 branches covered.">			for (Warning w : warnings) {</span>
-<span class="fc bfc" id="L252" title="All 2 branches covered.">				for (String s : w.getMessage()) {</span>
-<span class="fc" id="L253">					final XDimension2D lineDim = UText.build(s, WARNING_FC).calculateDimension(stringBounder);</span>
-<span class="fc" id="L254">					width = Math.max(width, lineDim.getWidth());</span>
-<span class="fc" id="L255">					height += lineDim.getHeight();</span>
-<span class="fc" id="L256">				}</span>
-<span class="fc" id="L257">				height += LINE_SPACING;</span>
-<span class="fc" id="L258">			}</span>
+<span class="fc" id="L255">			double width = 0;</span>
+<span class="fc" id="L256">			double height = 0;</span>
+<span class="fc bfc" id="L257" title="All 2 branches covered.">			for (Warning w : warnings) {</span>
+<span class="fc bfc" id="L258" title="All 2 branches covered.">				for (String s : w.getMessage()) {</span>
+<span class="fc" id="L259">					final XDimension2D lineDim = warningLine(s).calculateDimension(stringBounder);</span>
+<span class="fc" id="L260">					width = Math.max(width, lineDim.getWidth());</span>
+<span class="fc" id="L261">					height += lineDim.getHeight();</span>
+<span class="fc" id="L262">				}</span>
+<span class="fc" id="L263">				height += LINE_SPACING;</span>
+<span class="fc" id="L264">			}</span>
 			// Remove trailing spacing from last warning
-<span class="pc bpc" id="L260" title="1 of 2 branches missed.">			if (!warnings.isEmpty())</span>
-<span class="fc" id="L261">				height -= LINE_SPACING;</span>
+<span class="pc bpc" id="L266" title="1 of 2 branches missed.">			if (!warnings.isEmpty())</span>
+<span class="fc" id="L267">				height -= LINE_SPACING;</span>
 
-<span class="fc" id="L263">			return new XDimension2D(width + 20, height + 10);</span>
+<span class="fc" id="L269">			return new XDimension2D(width + 20, height + 10);</span>
 		}
 
 		@Override
 		public HColor getBackcolor() {
-<span class="nc" id="L268">			return null;</span>
+<span class="nc" id="L274">			return null;</span>
 		}
 	}
 
@@ -275,63 +281,63 @@ public final class DiagramChromeFactory {
 
 	private static TextBlock decorateWithFrame(TextBlock original, Annotated annotated, ISkinParam skinParam) {
 
-<span class="fc" id="L278">		final Display mainFrame = annotated.getMainFrame().getDisplay();</span>
-<span class="fc bfc" id="L279" title="All 2 branches covered.">		if (Display.isNull(mainFrame))</span>
-<span class="fc" id="L280">			return original;</span>
+<span class="fc" id="L284">		final Display mainFrame = annotated.getMainFrame().getDisplay();</span>
+<span class="fc bfc" id="L285" title="All 2 branches covered.">		if (Display.isNull(mainFrame))</span>
+<span class="fc" id="L286">			return original;</span>
 
-<span class="fc" id="L282">		final Style style = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L283">				.getMergedStyle(StyleQueries.DOCUMENT_MAINFRAME);</span>
-<span class="fc" id="L284">		final FontConfiguration fontConfiguration = FontConfiguration.create(skinParam, style);</span>
-<span class="fc" id="L285">		final TextBlock title = mainFrame.create(fontConfiguration, HorizontalAlignment.CENTER, skinParam);</span>
+<span class="fc" id="L288">		final Style style = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L289">				.getMergedStyle(StyleQueries.DOCUMENT_MAINFRAME);</span>
+<span class="fc" id="L290">		final FontConfiguration fontConfiguration = FontConfiguration.create(skinParam, style);</span>
+<span class="fc" id="L291">		final TextBlock title = mainFrame.create(fontConfiguration, HorizontalAlignment.CENTER, skinParam);</span>
 
-<span class="fc" id="L287">		final Fashion symbolContext = style.getSymbolContext(skinParam.getIHtmlColorSet());</span>
-<span class="fc" id="L288">		final ClockwiseTopRightBottomLeft margin = style.getMargin();</span>
+<span class="fc" id="L293">		final Fashion symbolContext = style.getSymbolContext(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L294">		final ClockwiseTopRightBottomLeft margin = style.getMargin();</span>
 
-<span class="fc" id="L290">		final TextBlock frame = new BigFrame(title, original, style.getPadding(), symbolContext);</span>
+<span class="fc" id="L296">		final TextBlock frame = new BigFrame(title, original, style.getPadding(), symbolContext);</span>
 
-<span class="fc" id="L292">		return new TextBlock() {</span>
+<span class="fc" id="L298">		return new TextBlock() {</span>
 
 			public void drawU(UGraphic ug) {
-<span class="fc" id="L295">				final StringBounder stringBounder = ug.getStringBounder();</span>
-<span class="fc" id="L296">				final ClockwiseTopRightBottomLeft padding = computePadding(stringBounder);</span>
-<span class="fc" id="L297">				final UTranslate delta = computeDelta(stringBounder);</span>
-<span class="fc" id="L298">				frame.drawU(ug.apply(margin.getTranslate()));</span>
-<span class="fc" id="L299">				original.drawU(ug.apply(margin.getTranslate().compose(padding.getTranslate().compose(delta))));</span>
-<span class="fc" id="L300">			}</span>
+<span class="fc" id="L301">				final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L302">				final ClockwiseTopRightBottomLeft padding = computePadding(stringBounder);</span>
+<span class="fc" id="L303">				final UTranslate delta = computeDelta(stringBounder);</span>
+<span class="fc" id="L304">				frame.drawU(ug.apply(margin.getTranslate()));</span>
+<span class="fc" id="L305">				original.drawU(ug.apply(margin.getTranslate().compose(padding.getTranslate().compose(delta))));</span>
+<span class="fc" id="L306">			}</span>
 
 			@Override
 			public XRectangle2D getInnerPosition(CharSequence member, StringBounder sb) {
-<span class="nc" id="L304">				final ClockwiseTopRightBottomLeft padding = computePadding(sb);</span>
-<span class="nc" id="L305">				final XDimension2D dimTitle = title.calculateDimension(sb);</span>
-<span class="nc" id="L306">				final MinMax originalMinMax = TextBlockUtils.getMinMax(original, sb, false);</span>
-<span class="nc bnc" id="L307" title="All 2 branches missed.">				final double dx = originalMinMax.getMinX() &lt; 0 ? -originalMinMax.getMinX() : 0;</span>
-<span class="nc bnc" id="L308" title="All 2 branches missed.">				final double dy = originalMinMax.getMinY() &lt; 0 ? -originalMinMax.getMinY() : 0;</span>
-<span class="nc" id="L309">				final XRectangle2D rect = original.getInnerPosition(member, sb);</span>
-<span class="nc" id="L310">				return new XRectangle2D(dx + rect.getX() + margin.getLeft() + padding.getLeft(),</span>
-<span class="nc" id="L311">						dy + rect.getY() + margin.getTop() + padding.getTop() + dimTitle.getHeight(), rect.getWidth(),</span>
-<span class="nc" id="L312">						rect.getHeight());</span>
+<span class="nc" id="L310">				final ClockwiseTopRightBottomLeft padding = computePadding(sb);</span>
+<span class="nc" id="L311">				final XDimension2D dimTitle = title.calculateDimension(sb);</span>
+<span class="nc" id="L312">				final MinMax originalMinMax = TextBlockUtils.getMinMax(original, sb, false);</span>
+<span class="nc bnc" id="L313" title="All 2 branches missed.">				final double dx = originalMinMax.getMinX() &lt; 0 ? -originalMinMax.getMinX() : 0;</span>
+<span class="nc bnc" id="L314" title="All 2 branches missed.">				final double dy = originalMinMax.getMinY() &lt; 0 ? -originalMinMax.getMinY() : 0;</span>
+<span class="nc" id="L315">				final XRectangle2D rect = original.getInnerPosition(member, sb);</span>
+<span class="nc" id="L316">				return new XRectangle2D(dx + rect.getX() + margin.getLeft() + padding.getLeft(),</span>
+<span class="nc" id="L317">						dy + rect.getY() + margin.getTop() + padding.getTop() + dimTitle.getHeight(), rect.getWidth(),</span>
+<span class="nc" id="L318">						rect.getHeight());</span>
 			}
 
 			public XDimension2D calculateDimension(StringBounder sb) {
-<span class="fc" id="L316">				final XDimension2D frameDim = frame.calculateDimension(sb);</span>
-<span class="fc" id="L317">				return new XDimension2D(margin.getLeft() + frameDim.getWidth() + margin.getRight(),</span>
-<span class="fc" id="L318">						margin.getTop() + frameDim.getHeight() + margin.getBottom());</span>
+<span class="fc" id="L322">				final XDimension2D frameDim = frame.calculateDimension(sb);</span>
+<span class="fc" id="L323">				return new XDimension2D(margin.getLeft() + frameDim.getWidth() + margin.getRight(),</span>
+<span class="fc" id="L324">						margin.getTop() + frameDim.getHeight() + margin.getBottom());</span>
 			}
 
 			public HColor getBackcolor() {
-<span class="nc" id="L322">				return symbolContext.getBackColor();</span>
+<span class="nc" id="L328">				return symbolContext.getBackColor();</span>
 			}
 
 			private ClockwiseTopRightBottomLeft computePadding(StringBounder sb) {
-<span class="fc" id="L326">				final XDimension2D dimTitle = title.calculateDimension(sb);</span>
-<span class="fc" id="L327">				return style.getPadding().incTop(dimTitle.getHeight() + 10);</span>
+<span class="fc" id="L332">				final XDimension2D dimTitle = title.calculateDimension(sb);</span>
+<span class="fc" id="L333">				return style.getPadding().incTop(dimTitle.getHeight() + 10);</span>
 			}
 
 			private UTranslate computeDelta(StringBounder sb) {
-<span class="fc" id="L331">				final MinMax originalMinMax = TextBlockUtils.getMinMax(original, sb, false);</span>
-<span class="pc bpc" id="L332" title="1 of 2 branches missed.">				final double dx = originalMinMax.getMinX() &lt; 0 ? -originalMinMax.getMinX() : 0;</span>
-<span class="pc bpc" id="L333" title="1 of 2 branches missed.">				final double dy = originalMinMax.getMinY() &lt; 0 ? -originalMinMax.getMinY() : 0;</span>
-<span class="fc" id="L334">				return new UTranslate(dx, dy);</span>
+<span class="fc" id="L337">				final MinMax originalMinMax = TextBlockUtils.getMinMax(original, sb, false);</span>
+<span class="pc bpc" id="L338" title="1 of 2 branches missed.">				final double dx = originalMinMax.getMinX() &lt; 0 ? -originalMinMax.getMinX() : 0;</span>
+<span class="pc bpc" id="L339" title="1 of 2 branches missed.">				final double dy = originalMinMax.getMinY() &lt; 0 ? -originalMinMax.getMinY() : 0;</span>
+<span class="fc" id="L340">				return new UTranslate(dx, dy);</span>
 			}
 		};
 	}
@@ -342,16 +348,16 @@ public final class DiagramChromeFactory {
 
 	private static TextBlock addLegend(TextBlock original, Annotated annotated, ISkinParam skinParam) {
 
-<span class="fc" id="L345">		final DisplayPositioned legend = annotated.getLegend();</span>
-<span class="fc bfc" id="L346" title="All 2 branches covered.">		if (legend.isNull())</span>
-<span class="fc" id="L347">			return original;</span>
+<span class="fc" id="L351">		final DisplayPositioned legend = annotated.getLegend();</span>
+<span class="fc bfc" id="L352" title="All 2 branches covered.">		if (legend.isNull())</span>
+<span class="fc" id="L353">			return original;</span>
 
-<span class="fc" id="L349">		final UGroup group = new UGroup(legend.getLineLocation());</span>
-<span class="fc" id="L350">		group.put(UGroupType.CLASS, &quot;legend&quot;);</span>
+<span class="fc" id="L355">		final UGroup group = new UGroup(legend.getLineLocation());</span>
+<span class="fc" id="L356">		group.put(UGroupType.CLASS, &quot;legend&quot;);</span>
 
-<span class="fc" id="L352">		final TextBlock legendBlock = EntityImageLegend.create(legend.getDisplay(), skinParam);</span>
-<span class="fc" id="L353">		return DecorateEntityImage.add(group, original, legendBlock, legend.getHorizontalAlignment(),</span>
-<span class="fc" id="L354">				legend.getVerticalAlignment());</span>
+<span class="fc" id="L358">		final TextBlock legendBlock = EntityImageLegend.create(legend.getDisplay(), skinParam);</span>
+<span class="fc" id="L359">		return DecorateEntityImage.add(group, original, legendBlock, legend.getHorizontalAlignment(),</span>
+<span class="fc" id="L360">				legend.getVerticalAlignment());</span>
 	}
 
 	// -----------------------------------------------------------------------
@@ -360,17 +366,17 @@ public final class DiagramChromeFactory {
 
 	private static TextBlock addTitle(TextBlock original, DisplayPositioned title, ISkinParam skinParam) {
 
-<span class="fc bfc" id="L363" title="All 2 branches covered.">		if (title.isNull())</span>
-<span class="fc" id="L364">			return original;</span>
+<span class="fc bfc" id="L369" title="All 2 branches covered.">		if (title.isNull())</span>
+<span class="fc" id="L370">			return original;</span>
 
-<span class="fc" id="L366">		final Style style = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L367">				.getMergedStyle(StyleQueries.DOCUMENT_TITLE);</span>
-<span class="fc" id="L368">		final TextBlock titleBlock = style.createTextBlockBordered(title.getDisplay(), skinParam.getIHtmlColorSet(),</span>
+<span class="fc" id="L372">		final Style style = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L373">				.getMergedStyle(StyleQueries.DOCUMENT_TITLE);</span>
+<span class="fc" id="L374">		final TextBlock titleBlock = style.createTextBlockBordered(title.getDisplay(), skinParam.getIHtmlColorSet(),</span>
 				skinParam, Style.ID_TITLE, LineBreakStrategy.NONE);
 
-<span class="fc" id="L371">		final UGroup group = new UGroup(title.getLineLocation());</span>
-<span class="fc" id="L372">		group.put(UGroupType.CLASS, &quot;title&quot;);</span>
-<span class="fc" id="L373">		return DecorateEntityImage.addTop(group, original, titleBlock, HorizontalAlignment.CENTER);</span>
+<span class="fc" id="L377">		final UGroup group = new UGroup(title.getLineLocation());</span>
+<span class="fc" id="L378">		group.put(UGroupType.CLASS, &quot;title&quot;);</span>
+<span class="fc" id="L379">		return DecorateEntityImage.addTop(group, original, titleBlock, HorizontalAlignment.CENTER);</span>
 	}
 
 	// -----------------------------------------------------------------------
@@ -379,18 +385,18 @@ public final class DiagramChromeFactory {
 
 	private static TextBlock addCaption(TextBlock original, Annotated annotated, ISkinParam skinParam) {
 
-<span class="fc" id="L382">		final DisplayPositioned caption = annotated.getCaption();</span>
-<span class="fc bfc" id="L383" title="All 2 branches covered.">		if (caption.isNull())</span>
-<span class="fc" id="L384">			return original;</span>
+<span class="fc" id="L388">		final DisplayPositioned caption = annotated.getCaption();</span>
+<span class="fc bfc" id="L389" title="All 2 branches covered.">		if (caption.isNull())</span>
+<span class="fc" id="L390">			return original;</span>
 
-<span class="fc" id="L386">		final Style style = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L387">				.getMergedStyle(StyleQueries.DOCUMENT_CAPTION);</span>
-<span class="fc" id="L388">		final TextBlock captionBlock = style.createTextBlockBordered(caption.getDisplay(), skinParam.getIHtmlColorSet(),</span>
+<span class="fc" id="L392">		final Style style = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L393">				.getMergedStyle(StyleQueries.DOCUMENT_CAPTION);</span>
+<span class="fc" id="L394">		final TextBlock captionBlock = style.createTextBlockBordered(caption.getDisplay(), skinParam.getIHtmlColorSet(),</span>
 				skinParam, Style.ID_CAPTION, LineBreakStrategy.NONE);
 
-<span class="fc" id="L391">		final UGroup group = new UGroup(caption.getLineLocation());</span>
-<span class="fc" id="L392">		group.put(UGroupType.CLASS, &quot;caption&quot;);</span>
-<span class="fc" id="L393">		return DecorateEntityImage.addBottom(group, original, captionBlock, HorizontalAlignment.CENTER);</span>
+<span class="fc" id="L397">		final UGroup group = new UGroup(caption.getLineLocation());</span>
+<span class="fc" id="L398">		group.put(UGroupType.CLASS, &quot;caption&quot;);</span>
+<span class="fc" id="L399">		return DecorateEntityImage.addBottom(group, original, captionBlock, HorizontalAlignment.CENTER);</span>
 	}
 
 	// -----------------------------------------------------------------------
@@ -399,36 +405,36 @@ public final class DiagramChromeFactory {
 
 	private static TextBlock addHeaderAndFooter(TextBlock original, Annotated annotated, ISkinParam skinParam) {
 
-<span class="fc" id="L402">		final DisplayPositioned header = annotated.getHeader();</span>
-<span class="fc" id="L403">		final DisplayPositioned footer = annotated.getFooter();</span>
-<span class="fc bfc" id="L404" title="All 4 branches covered.">		if (footer.isNull() &amp;&amp; header.isNull())</span>
-<span class="fc" id="L405">			return original;</span>
+<span class="fc" id="L408">		final DisplayPositioned header = annotated.getHeader();</span>
+<span class="fc" id="L409">		final DisplayPositioned footer = annotated.getFooter();</span>
+<span class="fc bfc" id="L410" title="All 4 branches covered.">		if (footer.isNull() &amp;&amp; header.isNull())</span>
+<span class="fc" id="L411">			return original;</span>
 
-<span class="fc" id="L407">		final UGroup group1 = new UGroup(header.getLineLocation());</span>
-<span class="fc" id="L408">		group1.put(UGroupType.CLASS, &quot;header&quot;);</span>
+<span class="fc" id="L413">		final UGroup group1 = new UGroup(header.getLineLocation());</span>
+<span class="fc" id="L414">		group1.put(UGroupType.CLASS, &quot;header&quot;);</span>
 
-<span class="fc" id="L410">		TextBlock textHeader = null;</span>
-<span class="fc bfc" id="L411" title="All 2 branches covered.">		if (!header.isNull()) {</span>
-<span class="fc" id="L412">			final Style style = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L413">					.getMergedStyle(StyleQueries.DOCUMENT_HEADER);</span>
-<span class="fc" id="L414">			textHeader = header.createRibbon(FontConfiguration.create(skinParam, FontParam.HEADER, null), skinParam,</span>
+<span class="fc" id="L416">		TextBlock textHeader = null;</span>
+<span class="fc bfc" id="L417" title="All 2 branches covered.">		if (!header.isNull()) {</span>
+<span class="fc" id="L418">			final Style style = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L419">					.getMergedStyle(StyleQueries.DOCUMENT_HEADER);</span>
+<span class="fc" id="L420">			textHeader = header.createRibbon(FontConfiguration.create(skinParam, FontParam.HEADER, null), skinParam,</span>
 					style);
 		}
 
-<span class="fc" id="L418">		final UGroup group2 = new UGroup(footer.getLineLocation());</span>
-<span class="fc" id="L419">		group2.put(UGroupType.CLASS, &quot;footer&quot;);</span>
+<span class="fc" id="L424">		final UGroup group2 = new UGroup(footer.getLineLocation());</span>
+<span class="fc" id="L425">		group2.put(UGroupType.CLASS, &quot;footer&quot;);</span>
 
-<span class="fc" id="L421">		TextBlock textFooter = null;</span>
-<span class="fc bfc" id="L422" title="All 2 branches covered.">		if (!footer.isNull()) {</span>
-<span class="fc" id="L423">			final Style style = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L424">					.getMergedStyle(StyleQueries.DOCUMENT_FOOTER);</span>
-<span class="fc" id="L425">			textFooter = footer.createRibbon(FontConfiguration.create(skinParam, FontParam.FOOTER, null), skinParam,</span>
+<span class="fc" id="L427">		TextBlock textFooter = null;</span>
+<span class="fc bfc" id="L428" title="All 2 branches covered.">		if (!footer.isNull()) {</span>
+<span class="fc" id="L429">			final Style style = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L430">					.getMergedStyle(StyleQueries.DOCUMENT_FOOTER);</span>
+<span class="fc" id="L431">			textFooter = footer.createRibbon(FontConfiguration.create(skinParam, FontParam.FOOTER, null), skinParam,</span>
 					style);
 		}
 
-<span class="fc" id="L429">		return DecorateEntityImage.addTopAndBottom(original, group1, textHeader, header.getHorizontalAlignment(),</span>
-<span class="fc" id="L430">				group2, textFooter, footer.getHorizontalAlignment());</span>
+<span class="fc" id="L435">		return DecorateEntityImage.addTopAndBottom(original, group1, textHeader, header.getHorizontalAlignment(),</span>
+<span class="fc" id="L436">				group2, textFooter, footer.getHorizontalAlignment());</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

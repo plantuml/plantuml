@@ -71,7 +71,7 @@ public class CommandChartRAxis extends SingleLineCommand2&lt;ChartDiagram&gt; {
 <span class="fc" id="L71">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexLeaf(&quot;r-axis&quot;), //
 <span class="fc" id="L73">				RegexLeaf.spaceZeroOrMore(), //</span>
-				new RegexOptional(new RegexLeaf(2, &quot;RANGE&quot;, &quot;(-?[0-9.]+)\\s*-?-&gt;\\s*(-?[0-9.]+)&quot;)), //
+				new RegexOptional(new RegexLeaf(2, &quot;RANGE&quot;, &quot;(-?[0-9.]+)[%s]*-?-&gt;[%s]*(-?[0-9.]+)&quot;)), //
 <span class="fc" id="L75">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexOptional(new RegexConcat( //
 						new RegexLeaf(&quot;ticks&quot;), //
@@ -144,4 +144,4 @@ public class CommandChartRAxis extends SingleLineCommand2&lt;ChartDiagram&gt; {
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

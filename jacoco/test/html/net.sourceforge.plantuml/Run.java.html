@@ -49,6 +49,7 @@ import java.io.PrintWriter;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -100,216 +101,216 @@ public class Run {
 
 	public static void main(String[] argsArray)
 			throws NoPlantumlCompressionException, IOException, InterruptedException {
-<span class="pc bpc" id="L103" title="1 of 2 branches missed.">		if (!TeaVM.isC())</span>
-<span class="fc" id="L104">			System.setProperty(&quot;log4j.debug&quot;, &quot;false&quot;);</span>
+<span class="pc bpc" id="L104" title="1 of 2 branches missed.">		if (!TeaVM.isC())</span>
+<span class="fc" id="L105">			System.setProperty(&quot;log4j.debug&quot;, &quot;false&quot;);</span>
 
-<span class="fc" id="L106">		final long start = System.currentTimeMillis();</span>
+<span class="fc" id="L107">		final long start = System.currentTimeMillis();</span>
 
 		// No AWT in the C build, hence no display to detect
-<span class="pc bpc" id="L109" title="1 of 2 branches missed.">		if (!TeaVM.isC())</span>
-<span class="fc" id="L110">			detectDisplay(argsArray);</span>
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">		if (!TeaVM.isC())</span>
+<span class="fc" id="L111">			detectDisplay(argsArray);</span>
 
-<span class="fc" id="L112">		final ExitStatus exit = ExitStatus.init();</span>
-<span class="fc" id="L113">		CliOptions option = null;</span>
+<span class="fc" id="L113">		final ExitStatus exit = ExitStatus.init();</span>
+<span class="fc" id="L114">		CliOptions option = null;</span>
 
 		try {
-<span class="fc" id="L116">			option = CliParser.parse(argsArray);</span>
+<span class="fc" id="L117">			option = CliParser.parse(argsArray);</span>
 
-<span class="fc" id="L118">			final String timeout = option.getString(CliFlag.TIMEOUT);</span>
-<span class="pc bpc" id="L119" title="1 of 4 branches missed.">			if (timeout != null &amp;&amp; timeout.matches(&quot;\\d+&quot;))</span>
-<span class="fc" id="L120">				GlobalConfig.getInstance().put(GlobalConfigKey.TIMEOUT_MS, Integer.parseInt(timeout) * 1000L);</span>
+<span class="fc" id="L119">			final String timeout = option.getString(CliFlag.TIMEOUT);</span>
+<span class="pc bpc" id="L120" title="1 of 4 branches missed.">			if (timeout != null &amp;&amp; timeout.matches(&quot;\\d+&quot;))</span>
+<span class="fc" id="L121">				GlobalConfig.getInstance().put(GlobalConfigKey.TIMEOUT_MS, Integer.parseInt(timeout) * 1000L);</span>
 
-<span class="fc" id="L122">			final String charset = option.getString(CliFlag.CHARSET);</span>
-<span class="fc" id="L123">			Log.info(() -&gt; &quot;Using charset &quot; + charset);</span>
+<span class="fc" id="L123">			final String charset = option.getString(CliFlag.CHARSET);</span>
+<span class="fc" id="L124">			Log.info(() -&gt; &quot;Using charset &quot; + charset);</span>
 
-<span class="fc" id="L125">			option.flags.triggerNonImmediateCliAction();</span>
+<span class="fc" id="L126">			option.flags.triggerNonImmediateCliAction();</span>
 
-<span class="fc" id="L127">			final CliAction action = option.flags.getImmediateAction();</span>
-<span class="fc bfc" id="L128" title="All 2 branches covered.">			if (action != null) {</span>
-<span class="fc" id="L129">				action.runAction();</span>
-<span class="fc" id="L130">				return;</span>
+<span class="fc" id="L128">			final CliAction action = option.flags.getImmediateAction();</span>
+<span class="fc bfc" id="L129" title="All 2 branches covered.">			if (action != null) {</span>
+<span class="fc" id="L130">				action.runAction();</span>
+<span class="fc" id="L131">				return;</span>
 			}
 
-<span class="fc bfc" id="L133" title="All 2 branches covered.">			if (option.isTrue(CliFlag.GRAPHVIZ_DOT)) {</span>
-<span class="fc" id="L134">				final String v = option.flags.getString(CliFlag.GRAPHVIZ_DOT);</span>
-<span class="fc" id="L135">				GraphvizRuntimeEnvironment.getInstance()</span>
-<span class="nc" id="L136">						.setDotExecutable(StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(v));</span>
+<span class="fc bfc" id="L134" title="All 2 branches covered.">			if (option.isTrue(CliFlag.GRAPHVIZ_DOT)) {</span>
+<span class="fc" id="L135">				final String v = option.flags.getString(CliFlag.GRAPHVIZ_DOT);</span>
+<span class="fc" id="L136">				GraphvizRuntimeEnvironment.getInstance()</span>
+<span class="nc" id="L137">						.setDotExecutable(StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(v));</span>
 			}
 
-<span class="pc bpc" id="L139" title="1 of 2 branches missed.">			if (option.flags.isTrue(CliFlag.FTP)) {</span>
-<span class="nc bnc" id="L140" title="All 2 branches missed.">				if (TeaVM.isC())</span>
-<span class="nc" id="L141">					notAvailableInC(&quot;The FTP server (--ftp-server)&quot;);</span>
+<span class="pc bpc" id="L140" title="1 of 2 branches missed.">			if (option.flags.isTrue(CliFlag.FTP)) {</span>
+<span class="nc bnc" id="L141" title="All 2 branches missed.">				if (TeaVM.isC())</span>
+<span class="nc" id="L142">					notAvailableInC(&quot;The FTP server (--ftp-server)&quot;);</span>
 				else
-<span class="nc" id="L143">					goFtp(option);</span>
-<span class="nc" id="L144">				return;</span>
+<span class="nc" id="L144">					goFtp(option);</span>
+<span class="nc" id="L145">				return;</span>
 			}
 
-<span class="fc" id="L147">			final List&lt;String&gt; remainingArgs = option.flags.getRemainingArgs();</span>
+<span class="fc" id="L148">			final List&lt;String&gt; remainingArgs = option.flags.getRemainingArgs();</span>
 
-<span class="pc bpc" id="L149" title="1 of 2 branches missed.">			if (!TeaVM.isC())</span>
-<span class="fc" id="L150">				ProgressBar.setEnable(option.isTrue(CliFlag.PROGRESS));</span>
+<span class="pc bpc" id="L150" title="1 of 2 branches missed.">			if (!TeaVM.isC())</span>
+<span class="fc" id="L151">				ProgressBar.setEnable(option.isTrue(CliFlag.PROGRESS));</span>
 
-<span class="fc" id="L152">			Log.info(() -&gt; &quot;SecurityProfile &quot; + SecurityUtils.getSecurityProfile());</span>
-<span class="fc bfc" id="L153" title="All 2 branches covered.">			if (GlobalConfig.getInstance().boolValue(GlobalConfigKey.VERBOSE)) {</span>
-<span class="fc" id="L154">				Log.info(() -&gt; &quot;PlantUML Version &quot; + Version.versionString());</span>
-<span class="pc bpc" id="L155" title="1 of 2 branches missed.">				if (!TeaVM.isC())</span>
-<span class="fc" id="L156">					Log.info(() -&gt; &quot;GraphicsEnvironment.isHeadless() &quot; + GraphicsEnvironment.isHeadless());</span>
+<span class="fc" id="L153">			Log.info(() -&gt; &quot;SecurityProfile &quot; + SecurityUtils.getSecurityProfile());</span>
+<span class="fc bfc" id="L154" title="All 2 branches covered.">			if (GlobalConfig.getInstance().boolValue(GlobalConfigKey.VERBOSE)) {</span>
+<span class="fc" id="L155">				Log.info(() -&gt; &quot;PlantUML Version &quot; + Version.versionString());</span>
+<span class="pc bpc" id="L156" title="1 of 2 branches missed.">				if (!TeaVM.isC())</span>
+<span class="fc" id="L157">					Log.info(() -&gt; &quot;GraphicsEnvironment.isHeadless() &quot; + GraphicsEnvironment.isHeadless());</span>
 			}
 
-<span class="fc bfc" id="L159" title="All 2 branches covered.">			if (option.isTrue(CliFlag.ENCODE_SPRITE)) {</span>
-<span class="pc bpc" id="L160" title="1 of 2 branches missed.">				if (TeaVM.isC())</span>
-<span class="nc" id="L161">					notAvailableInC(&quot;Sprite encoding (--encode-sprite)&quot;);</span>
+<span class="fc bfc" id="L160" title="All 2 branches covered.">			if (option.isTrue(CliFlag.ENCODE_SPRITE)) {</span>
+<span class="pc bpc" id="L161" title="1 of 2 branches missed.">				if (TeaVM.isC())</span>
+<span class="nc" id="L162">					notAvailableInC(&quot;Sprite encoding (--encode-sprite)&quot;);</span>
 				else
-<span class="fc" id="L163">					encodeSprite(remainingArgs);</span>
-<span class="fc" id="L164">				return;</span>
+<span class="fc" id="L164">					encodeSprite(remainingArgs);</span>
+<span class="fc" id="L165">				return;</span>
 			}
 
-<span class="pc bpc" id="L167" title="3 of 4 branches missed.">			if (option.isTrue(CliFlag.PICOWEB) &amp;&amp; option.getPicowebPort() != -1) {</span>
-<span class="nc bnc" id="L168" title="All 2 branches missed.">				if (TeaVM.isC())</span>
-<span class="nc" id="L169">					notAvailableInC(&quot;The HTTP server (--http-server)&quot;);</span>
+<span class="pc bpc" id="L168" title="3 of 4 branches missed.">			if (option.isTrue(CliFlag.PICOWEB) &amp;&amp; option.getPicowebPort() != -1) {</span>
+<span class="nc bnc" id="L169" title="All 2 branches missed.">				if (TeaVM.isC())</span>
+<span class="nc" id="L170">					notAvailableInC(&quot;The HTTP server (--http-server)&quot;);</span>
 				else
-<span class="nc" id="L171">					goPicoweb(option);</span>
-<span class="nc" id="L172">				return;</span>
+<span class="nc" id="L172">					goPicoweb(option);</span>
+<span class="nc" id="L173">				return;</span>
 			}
 
-<span class="pc bpc" id="L175" title="1 of 2 branches missed.">			if (!TeaVM.isC())</span>
-<span class="fc" id="L176">				forceOpenJdkResourceLoad();</span>
+<span class="pc bpc" id="L176" title="1 of 2 branches missed.">			if (!TeaVM.isC())</span>
+<span class="fc" id="L177">				forceOpenJdkResourceLoad();</span>
 
-<span class="pc bpc" id="L178" title="1 of 2 branches missed.">			if (GlobalConfig.getInstance().boolValue(GlobalConfigKey.GUI)) {</span>
-<span class="nc bnc" id="L179" title="All 2 branches missed.">				if (TeaVM.isC()) {</span>
+<span class="pc bpc" id="L179" title="1 of 2 branches missed.">			if (GlobalConfig.getInstance().boolValue(GlobalConfigKey.GUI)) {</span>
+<span class="nc bnc" id="L180" title="All 2 branches missed.">				if (TeaVM.isC()) {</span>
 					// Without arguments the JVM build opens the GUI: the help is the useful answer here
-<span class="nc bnc" id="L181" title="All 2 branches missed.">					if (option.isTrue(CliFlag.GUI))</span>
-<span class="nc" id="L182">						notAvailableInC(&quot;The graphical user interface (--gui)&quot;);</span>
+<span class="nc bnc" id="L182" title="All 2 branches missed.">					if (option.isTrue(CliFlag.GUI))</span>
+<span class="nc" id="L183">						notAvailableInC(&quot;The graphical user interface (--gui)&quot;);</span>
 					else
-<span class="nc" id="L184">						HelpPrint.printHelp();</span>
+<span class="nc" id="L185">						HelpPrint.printHelp();</span>
 				} else
-<span class="nc" id="L186">					runGui(option);</span>
-<span class="nc" id="L187">				return;</span>
+<span class="nc" id="L187">					runGui(option);</span>
+<span class="nc" id="L188">				return;</span>
 			}
 
-<span class="fc bfc" id="L190" title="All 6 branches covered.">			if (option.isTrue(CliFlag.PIPE) || option.isTrue(CliFlag.PIPEMAP) || option.isTrue(CliFlag.SYNTAX)) {</span>
-<span class="pc bpc" id="L191" title="1 of 4 branches missed.">				if (option.isTrue(CliFlag.PIPE) &amp;&amp; refuseFormatInC(option, exit)) {</span>
-<span class="nc" id="L192">					exit.eventuallyExit();</span>
-<span class="nc" id="L193">					return;</span>
+<span class="fc bfc" id="L191" title="All 6 branches covered.">			if (option.isTrue(CliFlag.PIPE) || option.isTrue(CliFlag.PIPEMAP) || option.isTrue(CliFlag.SYNTAX)) {</span>
+<span class="pc bpc" id="L192" title="1 of 4 branches missed.">				if (option.isTrue(CliFlag.PIPE) &amp;&amp; refuseFormatInC(option, exit)) {</span>
+<span class="nc" id="L193">					exit.eventuallyExit();</span>
+<span class="nc" id="L194">					return;</span>
 				}
-<span class="fc" id="L195">				new Pipe(option, standardOutput(), standardError(), standardInput(), charset).managePipe(exit);</span>
-<span class="fc" id="L196">				exit.eventuallyExit();</span>
-<span class="fc" id="L197">				return;</span>
+<span class="fc" id="L196">				new Pipe(option, standardOutput(), standardError(), standardInput(), charset).managePipe(exit);</span>
+<span class="fc" id="L197">				exit.eventuallyExit();</span>
+<span class="fc" id="L198">				return;</span>
 			}
 
-<span class="fc bfc" id="L200" title="All 2 branches covered.">			if (option.isTrue(CliFlag.DECODE_URL)) {</span>
-<span class="fc bfc" id="L201" title="All 2 branches covered.">				for (String s : option.getRemainingArgs()) {</span>
-<span class="fc" id="L202">					final Transcoder transcoder = TranscoderUtil.getDefaultTranscoder();</span>
-<span class="fc" id="L203">					System.out.println(&quot;@startuml&quot;);</span>
-<span class="fc" id="L204">					System.out.println(transcoder.decode(s));</span>
-<span class="fc" id="L205">					System.out.println(&quot;@enduml&quot;);</span>
-<span class="fc" id="L206">				}</span>
-<span class="fc" id="L207">				return;</span>
+<span class="fc bfc" id="L201" title="All 2 branches covered.">			if (option.isTrue(CliFlag.DECODE_URL)) {</span>
+<span class="fc bfc" id="L202" title="All 2 branches covered.">				for (String s : option.getRemainingArgs()) {</span>
+<span class="fc" id="L203">					final Transcoder transcoder = TranscoderUtil.getDefaultTranscoder();</span>
+<span class="fc" id="L204">					System.out.println(&quot;@startuml&quot;);</span>
+<span class="fc" id="L205">					System.out.println(transcoder.decode(s));</span>
+<span class="fc" id="L206">					System.out.println(&quot;@enduml&quot;);</span>
+<span class="fc" id="L207">				}</span>
+<span class="fc" id="L208">				return;</span>
 			}
 
-<span class="fc bfc" id="L210" title="All 2 branches covered.">			if (option.isTrue(CliFlag.RETRIEVE_METADATA)) {</span>
-<span class="fc" id="L211">				final List&lt;File&gt; files = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L212" title="All 2 branches covered.">				for (String s : option.getRemainingArgs()) {</span>
-<span class="fc" id="L213">					final FileGroup group = new FileGroup(s, option.getExcludes());</span>
-<span class="fc" id="L214">					incTotal(group.getFiles().size());</span>
-<span class="fc" id="L215">					files.addAll(group.getFiles());</span>
-<span class="fc" id="L216">				}</span>
-<span class="fc bfc" id="L217" title="All 2 branches covered.">				for (File f : files)</span>
-<span class="fc" id="L218">					extractMetadata(f);</span>
+<span class="fc bfc" id="L211" title="All 2 branches covered.">			if (option.isTrue(CliFlag.RETRIEVE_METADATA)) {</span>
+<span class="fc" id="L212">				final List&lt;File&gt; files = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L213" title="All 2 branches covered.">				for (String s : option.getRemainingArgs()) {</span>
+<span class="fc" id="L214">					final FileGroup group = new FileGroup(s, option.getExcludes());</span>
+<span class="fc" id="L215">					incTotal(group.getFiles().size());</span>
+<span class="fc" id="L216">					files.addAll(group.getFiles());</span>
+<span class="fc" id="L217">				}</span>
+<span class="fc bfc" id="L218" title="All 2 branches covered.">				for (File f : files)</span>
+<span class="fc" id="L219">					extractMetadata(f);</span>
 
-<span class="fc" id="L220">				return;</span>
+<span class="fc" id="L221">				return;</span>
 			}
-<span class="pc bpc" id="L222" title="2 of 4 branches missed.">			if (!TeaVM.isC() &amp;&amp; option.isTrue(CliFlag.SPLASH))</span>
-<span class="nc" id="L223">				Splash.createSplash();</span>
+<span class="pc bpc" id="L223" title="2 of 4 branches missed.">			if (!TeaVM.isC() &amp;&amp; option.isTrue(CliFlag.SPLASH))</span>
+<span class="nc" id="L224">				Splash.createSplash();</span>
 
-<span class="fc" id="L225">			final Run runner = new Run(option, exit, charset);</span>
+<span class="fc" id="L226">			final Run runner = new Run(option, exit, charset);</span>
 
-<span class="fc bfc" id="L227" title="All 2 branches covered.">			if (runner.size() == 0) {</span>
-<span class="fc" id="L228">				Log.error(&quot;No file found&quot;);</span>
-<span class="nc" id="L229">				Exit.exit(ExitStatus.ERROR_50_NO_FILE_FOUND);</span>
+<span class="fc bfc" id="L228" title="All 2 branches covered.">			if (runner.size() == 0) {</span>
+<span class="fc" id="L229">				Log.error(&quot;No file found&quot;);</span>
+<span class="nc" id="L230">				Exit.exit(ExitStatus.ERROR_50_NO_FILE_FOUND);</span>
 			}
 
-<span class="fc" id="L232">			incTotal(runner.size());</span>
+<span class="fc" id="L233">			incTotal(runner.size());</span>
 
-<span class="fc bfc" id="L234" title="All 2 branches covered.">			for (int i = 0; i &lt; option.getLoop(); i++)</span>
-<span class="fc bfc" id="L235" title="All 2 branches covered.">				if (option.isTrue(CliFlag.COMPUTE_URL)) {</span>
-<span class="fc" id="L236">					runner.computeUrl();</span>
-<span class="fc" id="L237">					return;</span>
-<span class="pc bpc" id="L238" title="1 of 4 branches missed.">				} else if (option.isTrue(CliFlag.FAIL_FAST2) &amp;&amp; runner.checkError()) {</span>
+<span class="fc bfc" id="L235" title="All 2 branches covered.">			for (int i = 0; i &lt; option.getLoop(); i++)</span>
+<span class="fc bfc" id="L236" title="All 2 branches covered.">				if (option.isTrue(CliFlag.COMPUTE_URL)) {</span>
+<span class="fc" id="L237">					runner.computeUrl();</span>
+<span class="fc" id="L238">					return;</span>
+<span class="pc bpc" id="L239" title="1 of 4 branches missed.">				} else if (option.isTrue(CliFlag.FAIL_FAST2) &amp;&amp; runner.checkError()) {</span>
 					// There are some errors, we won't do processInputsInParallel()
 				} else
-<span class="fc" id="L241">					runner.processInputsInParallel();</span>
+<span class="fc" id="L242">					runner.processInputsInParallel();</span>
 
-<span class="fc" id="L243">		} catch (CliParsingException e) {</span>
-<span class="fc" id="L244">			System.err.println(e.getMessage());</span>
-<span class="nc" id="L245">			Exit.exit(42);</span>
+<span class="fc" id="L244">		} catch (CliParsingException e) {</span>
+<span class="fc" id="L245">			System.err.println(e.getMessage());</span>
+<span class="nc" id="L246">			Exit.exit(42);</span>
 		} finally {
-<span class="pc bpc" id="L247" title="1 of 4 branches missed.">			if (option != null &amp;&amp; option.isTrue(CliFlag.DURATION)) {</span>
-<span class="nc" id="L248">				final double duration = (System.currentTimeMillis() - start) / 1000.0;</span>
-<span class="nc" id="L249">				Log.error(&quot;Duration = &quot; + duration + &quot; seconds&quot;);</span>
+<span class="pc bpc" id="L248" title="1 of 4 branches missed.">			if (option != null &amp;&amp; option.isTrue(CliFlag.DURATION)) {</span>
+<span class="nc" id="L249">				final double duration = (System.currentTimeMillis() - start) / 1000.0;</span>
+<span class="nc" id="L250">				Log.error(&quot;Duration = &quot; + duration + &quot; seconds&quot;);</span>
 			}
 		}
 
-<span class="pc bpc" id="L253" title="1 of 2 branches missed.">		if (option != null)</span>
-<span class="fc" id="L254">			option.getStdrpt().finalMessage(exit);</span>
+<span class="pc bpc" id="L254" title="1 of 2 branches missed.">		if (option != null)</span>
+<span class="fc" id="L255">			option.getStdrpt().finalMessage(exit);</span>
 
-<span class="fc" id="L256">		exit.eventuallyExit();</span>
+<span class="fc" id="L257">		exit.eventuallyExit();</span>
 
-<span class="fc" id="L258">	}</span>
+<span class="fc" id="L259">	}</span>
 
 	private static InputStream standardInput() {
 		// ::comment when JAVA8
 		// The System.in of the TeaVM C backend cannot read: it always throws
-<span class="pc bpc" id="L263" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
-<span class="nc" id="L264">			return new StdinStream();</span>
+<span class="pc bpc" id="L264" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
+<span class="nc" id="L265">			return new StdinStream();</span>
 		// ::done
-<span class="fc" id="L266">		return System.in;</span>
+<span class="fc" id="L267">		return System.in;</span>
 	}
 
 	private static PrintStream standardOutput() {
 		// ::comment when JAVA8
 		// The System.out of the TeaVM C backend is a text stream: it alters a PNG
-<span class="pc bpc" id="L272" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
-<span class="nc" id="L273">			return new PrintStream(new StdoutStream(), false);</span>
+<span class="pc bpc" id="L273" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
+<span class="nc" id="L274">			return new PrintStream(new StdoutStream(), false);</span>
 		// ::done
-<span class="fc" id="L275">		return System.out;</span>
+<span class="fc" id="L276">		return System.out;</span>
 	}
 
 	private static PrintStream standardError() {
 		// ::comment when JAVA8
 		// Kroki reads the line number and the message of a syntax error here: the
 		// System.err of the TeaVM C backend stayed empty
-<span class="pc bpc" id="L282" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
-<span class="nc" id="L283">			return new PrintStream(new StderrStream(), true);</span>
+<span class="pc bpc" id="L283" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
+<span class="nc" id="L284">			return new PrintStream(new StderrStream(), true);</span>
 		// ::done
-<span class="fc" id="L285">		return System.err;</span>
+<span class="fc" id="L286">		return System.err;</span>
 	}
 
 	private static void detectDisplay(String[] argsArray) {
-<span class="pc bpc" id="L289" title="2 of 4 branches missed.">		if (argsArray.length &gt; 0 &amp;&amp; argsArray[0].equalsIgnoreCase(&quot;-headless&quot;))</span>
-<span class="nc" id="L290">			System.setProperty(&quot;java.awt.headless&quot;, &quot;true&quot;);</span>
+<span class="pc bpc" id="L290" title="2 of 4 branches missed.">		if (argsArray.length &gt; 0 &amp;&amp; argsArray[0].equalsIgnoreCase(&quot;-headless&quot;))</span>
+<span class="nc" id="L291">			System.setProperty(&quot;java.awt.headless&quot;, &quot;true&quot;);</span>
 
-<span class="fc" id="L292">		final String display = System.getenv(&quot;DISPLAY&quot;);</span>
-<span class="fc" id="L293">		final String waylandDisplay = System.getenv(&quot;WAYLAND_DISPLAY&quot;);</span>
+<span class="fc" id="L293">		final String display = System.getenv(&quot;DISPLAY&quot;);</span>
+<span class="fc" id="L294">		final String waylandDisplay = System.getenv(&quot;WAYLAND_DISPLAY&quot;);</span>
 
-<span class="pc bpc" id="L295" title="2 of 4 branches missed.">		if (display == null &amp;&amp; waylandDisplay != null)</span>
-<span class="nc" id="L296">			Log.info(() -&gt; &quot;Wayland detected; X11 compatibility may be required via XWayland.&quot;);</span>
-<span class="pc bpc" id="L297" title="1 of 2 branches missed.">		else if (display != null)</span>
-<span class="nc" id="L298">			Log.info(() -&gt; &quot;X11 display available: &quot; + display);</span>
+<span class="pc bpc" id="L296" title="2 of 4 branches missed.">		if (display == null &amp;&amp; waylandDisplay != null)</span>
+<span class="nc" id="L297">			Log.info(() -&gt; &quot;Wayland detected; X11 compatibility may be required via XWayland.&quot;);</span>
+<span class="pc bpc" id="L298" title="1 of 2 branches missed.">		else if (display != null)</span>
+<span class="nc" id="L299">			Log.info(() -&gt; &quot;X11 display available: &quot; + display);</span>
 		else
-<span class="fc" id="L300">			Log.info(() -&gt; &quot;No display detected; you may need the -headless flag.&quot;);</span>
+<span class="fc" id="L301">			Log.info(() -&gt; &quot;No display detected; you may need the -headless flag.&quot;);</span>
 
-<span class="pc bpc" id="L302" title="1 of 2 branches missed.">		if (GraphicsEnvironment.isHeadless()) {</span>
-<span class="fc" id="L303">			Log.info(() -&gt; &quot;Forcing -Djava.awt.headless=true&quot;);</span>
-<span class="fc" id="L304">			System.setProperty(&quot;java.awt.headless&quot;, &quot;true&quot;);</span>
+<span class="pc bpc" id="L303" title="1 of 2 branches missed.">		if (GraphicsEnvironment.isHeadless()) {</span>
+<span class="fc" id="L304">			Log.info(() -&gt; &quot;Forcing -Djava.awt.headless=true&quot;);</span>
+<span class="fc" id="L305">			System.setProperty(&quot;java.awt.headless&quot;, &quot;true&quot;);</span>
 		}
 
-<span class="fc" id="L307">		final String javaAwtHeadless = System.getProperty(&quot;java.awt.headless&quot;);</span>
-<span class="pc bpc" id="L308" title="1 of 2 branches missed.">		if (javaAwtHeadless == null)</span>
-<span class="nc" id="L309">			Log.info(() -&gt; &quot;java.awt.headless not set&quot;);</span>
+<span class="fc" id="L308">		final String javaAwtHeadless = System.getProperty(&quot;java.awt.headless&quot;);</span>
+<span class="pc bpc" id="L309" title="1 of 2 branches missed.">		if (javaAwtHeadless == null)</span>
+<span class="nc" id="L310">			Log.info(() -&gt; &quot;java.awt.headless not set&quot;);</span>
 		else
-<span class="fc" id="L311">			Log.info(() -&gt; &quot;java.awt.headless set as '&quot; + javaAwtHeadless + &quot;'&quot;);</span>
-<span class="fc" id="L312">	}</span>
+<span class="fc" id="L312">			Log.info(() -&gt; &quot;java.awt.headless set as '&quot; + javaAwtHeadless + &quot;'&quot;);</span>
+<span class="fc" id="L313">	}</span>
 
 	/**
 	 * The C build is a subset of the Java one (see {@code src/teavm-c/README.md}):
@@ -318,30 +319,30 @@ public class Run {
 	 * {@link TeaVM#isC()}, so that TeaVM does not compile what they would call.
 	 */
 	public static void notAvailableInC(String feature) {
-<span class="nc" id="L321">		System.err.println(feature + &quot; is not available in the C build&quot;);</span>
-<span class="nc" id="L322">	}</span>
+<span class="nc" id="L322">		System.err.println(feature + &quot; is not available in the C build&quot;);</span>
+<span class="nc" id="L323">	}</span>
 
 	private final CliOptions option;
 	private final ExitStatus exitStatus;
 	private final String charset;
-<span class="fc" id="L327">	private final List&lt;File&gt; files = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L328">	private final List&lt;File&gt; files = new ArrayList&lt;&gt;();</span>
 
-<span class="fc" id="L329">	public Run(CliOptions option, ExitStatus exitStatus, String charset) {</span>
-<span class="fc" id="L330">		this.option = option;</span>
-<span class="fc" id="L331">		this.exitStatus = exitStatus;</span>
-<span class="fc" id="L332">		this.charset = charset;</span>
+<span class="fc" id="L330">	public Run(CliOptions option, ExitStatus exitStatus, String charset) {</span>
+<span class="fc" id="L331">		this.option = option;</span>
+<span class="fc" id="L332">		this.exitStatus = exitStatus;</span>
+<span class="fc" id="L333">		this.charset = charset;</span>
 
-<span class="fc bfc" id="L334" title="All 2 branches covered.">		for (String s : option.getRemainingArgs()) {</span>
-<span class="fc" id="L335">			final FileGroup group = new FileGroup(s, option.getExcludes());</span>
-<span class="fc bfc" id="L336" title="All 2 branches covered.">			for (final File f : group.getFiles())</span>
-<span class="fc" id="L337">				files.add(f);</span>
-<span class="fc" id="L338">		}</span>
+<span class="fc bfc" id="L335" title="All 2 branches covered.">		for (String s : option.getRemainingArgs()) {</span>
+<span class="fc" id="L336">			final FileGroup group = new FileGroup(s, option.getExcludes());</span>
+<span class="fc bfc" id="L337" title="All 2 branches covered.">			for (final File f : group.getFiles())</span>
+<span class="fc" id="L338">				files.add(f);</span>
+<span class="fc" id="L339">		}</span>
 
-<span class="fc" id="L340">		Log.info(() -&gt; &quot;Found &quot; + size() + &quot; files&quot;);</span>
-<span class="fc" id="L341">	}</span>
+<span class="fc" id="L341">		Log.info(() -&gt; &quot;Found &quot; + size() + &quot; files&quot;);</span>
+<span class="fc" id="L342">	}</span>
 
 	public int size() {
-<span class="fc" id="L344">		return files.size();</span>
+<span class="fc" id="L345">		return files.size();</span>
 	}
 
 	@FunctionalInterface
@@ -351,114 +352,114 @@ public class Run {
 	}
 
 	private boolean checkError() throws InterruptedException {
-<span class="fc" id="L354">		final AtomicBoolean hasError = new AtomicBoolean();</span>
-<span class="fc" id="L355">		processInParallel(file -&gt; {</span>
-<span class="fc bfc" id="L356" title="All 2 branches covered.">			if (hasError.get())</span>
-<span class="fc" id="L357">				return;</span>
-<span class="fc" id="L358">			final ISourceFileReader sourceFileReader = getSourceFileReader(file, option, charset);</span>
-<span class="fc" id="L359">			exitStatus.goesHasFiles();</span>
-<span class="pc bpc" id="L360" title="1 of 2 branches missed.">			if (sourceFileReader.getBlocks().size() &gt; 0)</span>
-<span class="fc" id="L361">				exitStatus.goesHasBlocks();</span>
-<span class="fc bfc" id="L362" title="All 2 branches covered.">			if (sourceFileReader.hasError()) {</span>
-<span class="fc" id="L363">				hasError.set(true);</span>
-<span class="fc" id="L364">				exitStatus.goesHasErrors();</span>
-<span class="pc bpc" id="L365" title="1 of 2 branches missed.">				for (BlockUml block : sourceFileReader.getBlocks())</span>
-<span class="pc bpc" id="L366" title="1 of 2 branches missed.">					if (block.getDiagram() instanceof PSystemError) {</span>
-<span class="fc" id="L367">						final PSystemError error = (PSystemError) block.getDiagram();</span>
-<span class="fc" id="L368">						option.getStdrpt().errorLine(error.getLineLocation().getPosition(), file);</span>
-<span class="fc" id="L369">						break;</span>
+<span class="fc" id="L355">		final AtomicBoolean hasError = new AtomicBoolean();</span>
+<span class="fc" id="L356">		processInParallel(file -&gt; {</span>
+<span class="fc bfc" id="L357" title="All 2 branches covered.">			if (hasError.get())</span>
+<span class="fc" id="L358">				return;</span>
+<span class="fc" id="L359">			final ISourceFileReader sourceFileReader = getSourceFileReader(file, option, charset);</span>
+<span class="fc" id="L360">			exitStatus.goesHasFiles();</span>
+<span class="pc bpc" id="L361" title="1 of 2 branches missed.">			if (sourceFileReader.getBlocks().size() &gt; 0)</span>
+<span class="fc" id="L362">				exitStatus.goesHasBlocks();</span>
+<span class="fc bfc" id="L363" title="All 2 branches covered.">			if (sourceFileReader.hasError()) {</span>
+<span class="fc" id="L364">				hasError.set(true);</span>
+<span class="fc" id="L365">				exitStatus.goesHasErrors();</span>
+<span class="pc bpc" id="L366" title="1 of 2 branches missed.">				for (BlockUml block : sourceFileReader.getBlocks())</span>
+<span class="pc bpc" id="L367" title="1 of 2 branches missed.">					if (block.getDiagram() instanceof PSystemError) {</span>
+<span class="fc" id="L368">						final PSystemError error = (PSystemError) block.getDiagram();</span>
+<span class="fc" id="L369">						option.getStdrpt().errorLine(error.getLineLocation().getPosition(), file);</span>
+<span class="fc" id="L370">						break;</span>
 					}
 			}
-<span class="fc" id="L372">		});</span>
+<span class="fc" id="L373">		});</span>
 
-<span class="fc" id="L374">		return hasError.get();</span>
+<span class="fc" id="L375">		return hasError.get();</span>
 
 	}
 
 	private void computeUrl() throws IOException {
-<span class="fc bfc" id="L379" title="All 2 branches covered.">		for (File f : files) {</span>
-<span class="fc" id="L380">			final ISourceFileReader sourceFileReader = getSourceFileReader(f, option, charset);</span>
-<span class="fc bfc" id="L381" title="All 2 branches covered.">			for (BlockUml s : sourceFileReader.getBlocks())</span>
-<span class="fc" id="L382">				System.out.println(s.getEncodedUrl());</span>
-<span class="fc" id="L383">		}</span>
-<span class="fc" id="L384">	}</span>
+<span class="fc bfc" id="L380" title="All 2 branches covered.">		for (File f : files) {</span>
+<span class="fc" id="L381">			final ISourceFileReader sourceFileReader = getSourceFileReader(f, option, charset);</span>
+<span class="fc bfc" id="L382" title="All 2 branches covered.">			for (BlockUml s : sourceFileReader.getBlocks())</span>
+<span class="fc" id="L383">				System.out.println(s.getEncodedUrl());</span>
+<span class="fc" id="L384">		}</span>
+<span class="fc" id="L385">	}</span>
 
 	private void processInputsInParallel() throws InterruptedException {
-<span class="fc" id="L387">		SFile lockFile = null;</span>
+<span class="fc" id="L388">		SFile lockFile = null;</span>
 		try {
-<span class="pc bpc" id="L389" title="1 of 2 branches missed.">			if (GlobalConfig.getInstance().boolValue(GlobalConfigKey.WORD)) {</span>
-<span class="nc" id="L390">				final SFile dir = new SFile(option.getRemainingArgs().get(0));</span>
-<span class="nc" id="L391">				final SFile javaIsRunningFile = dir.file(&quot;javaisrunning.tmp&quot;);</span>
-<span class="nc" id="L392">				javaIsRunningFile.delete();</span>
-<span class="nc" id="L393">				lockFile = dir.file(&quot;javaumllock.tmp&quot;);</span>
+<span class="pc bpc" id="L390" title="1 of 2 branches missed.">			if (GlobalConfig.getInstance().boolValue(GlobalConfigKey.WORD)) {</span>
+<span class="nc" id="L391">				final SFile dir = new SFile(option.getRemainingArgs().get(0));</span>
+<span class="nc" id="L392">				final SFile javaIsRunningFile = dir.file(&quot;javaisrunning.tmp&quot;);</span>
+<span class="nc" id="L393">				javaIsRunningFile.delete();</span>
+<span class="nc" id="L394">				lockFile = dir.file(&quot;javaumllock.tmp&quot;);</span>
 			}
-<span class="fc" id="L395">			processInParallel(file -&gt; {</span>
-<span class="fc" id="L396">				exitStatus.goesHasFiles();</span>
-<span class="pc bpc" id="L397" title="1 of 4 branches missed.">				if (exitStatus.hasErrors() &amp;&amp; option.isFailfastOrFailfast2())</span>
-<span class="fc" id="L398">					return;</span>
+<span class="fc" id="L396">			processInParallel(file -&gt; {</span>
+<span class="fc" id="L397">				exitStatus.goesHasFiles();</span>
+<span class="fc bfc" id="L398" title="All 4 branches covered.">				if (exitStatus.hasErrors() &amp;&amp; option.isFailfastOrFailfast2())</span>
+<span class="fc" id="L399">					return;</span>
 
-<span class="fc" id="L400">				manageFileInternal(file);</span>
-<span class="fc" id="L401">				incDone(exitStatus.hasErrors());</span>
-<span class="fc" id="L402">			});</span>
+<span class="fc" id="L401">				manageFileInternal(file);</span>
+<span class="fc" id="L402">				incDone(exitStatus.hasErrors());</span>
+<span class="fc" id="L403">			});</span>
 		} finally {
-<span class="pc bpc" id="L404" title="1 of 2 branches missed.">			if (lockFile != null)</span>
-<span class="nc" id="L405">				lockFile.delete();</span>
+<span class="pc bpc" id="L405" title="1 of 2 branches missed.">			if (lockFile != null)</span>
+<span class="nc" id="L406">				lockFile.delete();</span>
 		}
-<span class="fc" id="L407">	}</span>
+<span class="fc" id="L408">	}</span>
 
 	private void processInParallel(FileTask task) throws InterruptedException {
-<span class="pc bpc" id="L410" title="1 of 2 branches missed.">		if (TeaVM.isC()) {</span>
+<span class="pc bpc" id="L411" title="1 of 2 branches missed.">		if (TeaVM.isC()) {</span>
 			// No thread pool in the C build: one file after the other
-<span class="nc bnc" id="L412" title="All 2 branches missed.">			for (File f : files)</span>
+<span class="nc bnc" id="L413" title="All 2 branches missed.">			for (File f : files)</span>
 				try {
-<span class="nc" id="L414">					task.processFile(f);</span>
-<span class="nc" id="L415">				} catch (IOException | InterruptedException e) {</span>
-<span class="nc" id="L416">					Logme.error(e);</span>
-<span class="nc" id="L417">				}</span>
-<span class="nc" id="L418">			return;</span>
+<span class="nc" id="L415">					task.processFile(f);</span>
+<span class="nc" id="L416">				} catch (IOException | InterruptedException e) {</span>
+<span class="nc" id="L417">					Logme.error(e);</span>
+<span class="nc" id="L418">				}</span>
+<span class="nc" id="L419">			return;</span>
 		}
 
-<span class="fc" id="L421">		Log.info(() -&gt; &quot;Using several threads: &quot; + option.getNbThreads());</span>
-<span class="fc" id="L422">		final ExecutorService executor = Executors.newFixedThreadPool(option.getNbThreads());</span>
+<span class="fc" id="L422">		Log.info(() -&gt; &quot;Using several threads: &quot; + option.getNbThreads());</span>
+<span class="fc" id="L423">		final ExecutorService executor = Executors.newFixedThreadPool(option.getNbThreads());</span>
 
-<span class="fc bfc" id="L424" title="All 2 branches covered.">		for (File f : files)</span>
-<span class="fc" id="L425">			executor.submit(() -&gt; {</span>
+<span class="fc bfc" id="L425" title="All 2 branches covered.">		for (File f : files)</span>
+<span class="fc" id="L426">			executor.submit(() -&gt; {</span>
 				try {
-<span class="fc" id="L427">					task.processFile(f);</span>
-<span class="nc" id="L428">				} catch (IOException | InterruptedException e) {</span>
-<span class="nc" id="L429">					Logme.error(e);</span>
-<span class="fc" id="L430">				}</span>
-<span class="fc" id="L431">			});</span>
+<span class="fc" id="L428">					task.processFile(f);</span>
+<span class="nc" id="L429">				} catch (IOException | InterruptedException e) {</span>
+<span class="nc" id="L430">					Logme.error(e);</span>
+<span class="fc" id="L431">				}</span>
+<span class="fc" id="L432">			});</span>
 
-<span class="fc" id="L433">		executor.shutdown();</span>
-<span class="fc" id="L434">		executor.awaitTermination(Long.MAX_VALUE, TimeUnit.SECONDS);</span>
-<span class="fc" id="L435">	}</span>
+<span class="fc" id="L434">		executor.shutdown();</span>
+<span class="fc" id="L435">		executor.awaitTermination(Long.MAX_VALUE, TimeUnit.SECONDS);</span>
+<span class="fc" id="L436">	}</span>
 
 	private void manageFileInternal(File f) throws IOException, InterruptedException {
-<span class="fc" id="L438">		Log.info(() -&gt; &quot;Working on &quot; + f.getPath());</span>
-<span class="fc" id="L439">		final ISourceFileReader sourceFileReader = getSourceFileReader(f, option, charset);</span>
-<span class="fc" id="L440">		sourceFileReader.updateStatus(exitStatus);</span>
+<span class="fc" id="L439">		Log.info(() -&gt; &quot;Working on &quot; + f.getPath());</span>
+<span class="fc" id="L440">		final ISourceFileReader sourceFileReader = getSourceFileReader(f, option, charset);</span>
+<span class="fc" id="L441">		sourceFileReader.updateStatus(exitStatus);</span>
 
-<span class="fc bfc" id="L442" title="All 2 branches covered.">		if (option.isTrue(CliFlag.CHECK_ONLY))</span>
-<span class="fc" id="L443">			return;</span>
+<span class="fc bfc" id="L443" title="All 2 branches covered.">		if (option.isTrue(CliFlag.CHECK_ONLY))</span>
+<span class="fc" id="L444">			return;</span>
 
-<span class="pc bpc" id="L445" title="1 of 2 branches missed.">		if (refuseFormatInC(option, exitStatus))</span>
-<span class="nc" id="L446">			return;</span>
+<span class="pc bpc" id="L446" title="1 of 2 branches missed.">		if (refuseFormatInC(option, exitStatus))</span>
+<span class="nc" id="L447">			return;</span>
 
-<span class="fc bfc" id="L448" title="All 2 branches covered.">		if (option.getFileFormatOption().getFileFormat() == FileFormat.PREPROC</span>
-<span class="fc bfc" id="L449" title="All 2 branches covered.">				|| option.getFileFormatOption().getFileFormat() == FileFormat.OBFUSCATE) {</span>
-<span class="fc" id="L450">			extractPreprocessingSource(sourceFileReader);</span>
-<span class="fc" id="L451">			return;</span>
+<span class="fc bfc" id="L449" title="All 2 branches covered.">		if (option.getFileFormatOption().getFileFormat() == FileFormat.PREPROC</span>
+<span class="fc bfc" id="L450" title="All 2 branches covered.">				|| option.getFileFormatOption().getFileFormat() == FileFormat.OBFUSCATE) {</span>
+<span class="fc" id="L451">			extractPreprocessingSource(sourceFileReader);</span>
+<span class="fc" id="L452">			return;</span>
 		}
-<span class="fc" id="L453">		final List&lt;GeneratedImage&gt; result = sourceFileReader.getGeneratedImages();</span>
-<span class="fc" id="L454">		final Stdrpt rpt = option.getStdrpt();</span>
-<span class="fc bfc" id="L455" title="All 2 branches covered.">		if (result.size() == 0) {</span>
-<span class="fc" id="L456">			Log.error(&quot;Warning: no image in &quot; + f.getPath());</span>
-<span class="fc" id="L457">			rpt.printInfo(System.err, null);</span>
-<span class="fc" id="L458">			return;</span>
+<span class="fc" id="L454">		final List&lt;GeneratedImage&gt; result = sourceFileReader.getGeneratedImages();</span>
+<span class="fc" id="L455">		final Stdrpt rpt = option.getStdrpt();</span>
+<span class="fc bfc" id="L456" title="All 2 branches covered.">		if (result.size() == 0) {</span>
+<span class="fc" id="L457">			Log.error(&quot;Warning: no image in &quot; + f.getPath());</span>
+<span class="fc" id="L458">			rpt.printInfo(System.err, null);</span>
+<span class="fc" id="L459">			return;</span>
 		}
-<span class="fc bfc" id="L460" title="All 2 branches covered.">		for (BlockUml s : sourceFileReader.getBlocks())</span>
-<span class="fc" id="L461">			rpt.printInfo(System.err, s.getDiagram());</span>
+<span class="fc bfc" id="L461" title="All 2 branches covered.">		for (BlockUml s : sourceFileReader.getBlocks())</span>
+<span class="fc" id="L462">			rpt.printInfo(System.err, s.getDiagram());</span>
 
 		// A diagram can parse fine (no PSystemError/PSystemUnsupported, so
 		// updateStatus() above saw nothing wrong) and still fail to render: GraphViz/dot
@@ -467,186 +468,186 @@ public class Run {
 		// it with a non-OK status (see FileImageData/ImageDataSimple.error) - but until
 		// now nothing looked at that status here, so the process exited 0 even though a
 		// crash image had just been written to disk instead of the real diagram.
-<span class="fc bfc" id="L470" title="All 2 branches covered.">		for (GeneratedImage image : result)</span>
-<span class="fc bfc" id="L471" title="All 2 branches covered.">			if (ExitStatus.isErrorStatus(image.getStatus()))</span>
-<span class="fc" id="L472">				exitStatus.goesHasErrors();</span>
+<span class="fc bfc" id="L471" title="All 2 branches covered.">		for (GeneratedImage image : result)</span>
+<span class="fc bfc" id="L472" title="All 2 branches covered.">			if (ExitStatus.isErrorStatus(image.getStatus()))</span>
+<span class="fc" id="L473">				exitStatus.goesHasErrors();</span>
 
-<span class="pc bpc" id="L474" title="1 of 2 branches missed.">		if (result.size() != 0)</span>
-<span class="fc bfc" id="L475" title="All 2 branches covered.">			for (GeneratedImage image : result) {</span>
-<span class="fc" id="L476">				final int lineError = image.lineErrorRaw();</span>
-<span class="fc bfc" id="L477" title="All 2 branches covered.">				if (lineError != -1) {</span>
-<span class="fc" id="L478">					rpt.errorLine(lineError, f);</span>
-<span class="fc" id="L479">					return;</span>
+<span class="pc bpc" id="L475" title="1 of 2 branches missed.">		if (result.size() != 0)</span>
+<span class="fc bfc" id="L476" title="All 2 branches covered.">			for (GeneratedImage image : result) {</span>
+<span class="fc" id="L477">				final int lineError = image.lineErrorRaw();</span>
+<span class="fc bfc" id="L478" title="All 2 branches covered.">				if (lineError != -1) {</span>
+<span class="fc" id="L479">					rpt.errorLine(lineError, f);</span>
+<span class="fc" id="L480">					return;</span>
 				}
-<span class="fc" id="L481">			}</span>
-<span class="fc" id="L482">	}</span>
+<span class="fc" id="L482">			}</span>
+<span class="fc" id="L483">	}</span>
 
 	private static void runGui(final CliOptions option) {
 		try {
-<span class="nc" id="L486">			UIManager.setLookAndFeel(&quot;com.sun.java.swing.plaf.windows.WindowsLookAndFeel&quot;);</span>
-<span class="nc" id="L487">		} catch (Exception e) {</span>
-<span class="nc" id="L488">		}</span>
-<span class="nc" id="L489">		final List&lt;String&gt; list = option.getRemainingArgs();</span>
-<span class="nc" id="L490">		File dir = null;</span>
-<span class="nc bnc" id="L491" title="All 2 branches missed.">		if (list.size() == 1) {</span>
-<span class="nc" id="L492">			final File f = new File(list.get(0));</span>
-<span class="nc bnc" id="L493" title="All 4 branches missed.">			if (f.exists() &amp;&amp; f.isDirectory())</span>
-<span class="nc" id="L494">				dir = f;</span>
+<span class="nc" id="L487">			UIManager.setLookAndFeel(&quot;com.sun.java.swing.plaf.windows.WindowsLookAndFeel&quot;);</span>
+<span class="nc" id="L488">		} catch (Exception e) {</span>
+<span class="nc" id="L489">		}</span>
+<span class="nc" id="L490">		final List&lt;String&gt; list = option.getRemainingArgs();</span>
+<span class="nc" id="L491">		File dir = null;</span>
+<span class="nc bnc" id="L492" title="All 2 branches missed.">		if (list.size() == 1) {</span>
+<span class="nc" id="L493">			final File f = new File(list.get(0));</span>
+<span class="nc bnc" id="L494" title="All 4 branches missed.">			if (f.exists() &amp;&amp; f.isDirectory())</span>
+<span class="nc" id="L495">				dir = f;</span>
 
 		}
 		try {
-<span class="nc" id="L498">			new MainWindow(option, dir);</span>
-<span class="nc" id="L499">		} catch (java.awt.HeadlessException e) {</span>
-<span class="nc" id="L500">			System.err.println(&quot;There is an issue with your server. You will find some tips here:&quot;);</span>
-<span class="nc" id="L501">			System.err.println(&quot;https://forum.plantuml.net/3399/problem-with-x11-and-headless-exception&quot;);</span>
-<span class="nc" id="L502">			System.err.println(&quot;https://plantuml.com/en/faq#239d64f675c3e515&quot;);</span>
-<span class="nc" id="L503">			throw e;</span>
-<span class="nc" id="L504">		}</span>
-<span class="nc" id="L505">	}</span>
+<span class="nc" id="L499">			new MainWindow(option, dir);</span>
+<span class="nc" id="L500">		} catch (java.awt.HeadlessException e) {</span>
+<span class="nc" id="L501">			System.err.println(&quot;There is an issue with your server. You will find some tips here:&quot;);</span>
+<span class="nc" id="L502">			System.err.println(&quot;https://forum.plantuml.net/3399/problem-with-x11-and-headless-exception&quot;);</span>
+<span class="nc" id="L503">			System.err.println(&quot;https://plantuml.com/en/faq#239d64f675c3e515&quot;);</span>
+<span class="nc" id="L504">			throw e;</span>
+<span class="nc" id="L505">		}</span>
+<span class="nc" id="L506">	}</span>
 
 	public static void forceOpenJdkResourceLoad() {
-<span class="pc bpc" id="L508" title="1 of 2 branches missed.">		if (isOpenJdkRunning()) {</span>
+<span class="pc bpc" id="L509" title="1 of 2 branches missed.">		if (isOpenJdkRunning()) {</span>
 			// see https://github.com/plantuml/plantuml/issues/123
-<span class="fc" id="L510">			Log.info(() -&gt; &quot;Forcing resource load on OpenJdk&quot;);</span>
-<span class="fc" id="L511">			final BufferedImage imDummy = new BufferedImage(10, 10, BufferedImage.TYPE_INT_RGB);</span>
-<span class="fc" id="L512">			final Graphics2D gg = imDummy.createGraphics();</span>
-<span class="fc" id="L513">			final String text = &quot;Alice&quot;;</span>
-<span class="fc" id="L514">			final Font font = new Font(&quot;SansSerif&quot;, Font.PLAIN, 12);</span>
-<span class="fc" id="L515">			final FontMetrics fm = gg.getFontMetrics(font);</span>
-<span class="fc" id="L516">			final Rectangle2D rect = fm.getStringBounds(text, gg);</span>
+<span class="fc" id="L511">			Log.info(() -&gt; &quot;Forcing resource load on OpenJdk&quot;);</span>
+<span class="fc" id="L512">			final BufferedImage imDummy = new BufferedImage(10, 10, BufferedImage.TYPE_INT_RGB);</span>
+<span class="fc" id="L513">			final Graphics2D gg = imDummy.createGraphics();</span>
+<span class="fc" id="L514">			final String text = &quot;Alice&quot;;</span>
+<span class="fc" id="L515">			final Font font = new Font(&quot;SansSerif&quot;, Font.PLAIN, 12);</span>
+<span class="fc" id="L516">			final FontMetrics fm = gg.getFontMetrics(font);</span>
+<span class="fc" id="L517">			final Rectangle2D rect = fm.getStringBounds(text, gg);</span>
 		}
-<span class="fc" id="L518">	}</span>
+<span class="fc" id="L519">	}</span>
 
 	public static boolean isOpenJdkRunning() {
-<span class="fc" id="L521">		final String jvmName = System.getProperty(&quot;java.vm.name&quot;);</span>
-<span class="pc bpc" id="L522" title="2 of 4 branches missed.">		if (jvmName != null &amp;&amp; jvmName.toLowerCase().contains(&quot;openjdk&quot;))</span>
-<span class="fc" id="L523">			return true;</span>
+<span class="fc" id="L522">		final String jvmName = System.getProperty(&quot;java.vm.name&quot;);</span>
+<span class="pc bpc" id="L523" title="2 of 4 branches missed.">		if (jvmName != null &amp;&amp; jvmName.toLowerCase(Locale.ENGLISH).contains(&quot;openjdk&quot;))</span>
+<span class="fc" id="L524">			return true;</span>
 
-<span class="nc" id="L525">		return false;</span>
+<span class="nc" id="L526">		return false;</span>
 	}
 
 	static private final String httpProtocol = &quot;http://&quot;;
 	static private final String httpsProtocol = &quot;https://&quot;;
 
 	private static void encodeSprite(List&lt;String&gt; remainingArgs) throws IOException {
-<span class="fc" id="L532">		SpriteGrayLevel level = SpriteGrayLevel.GRAY_16;</span>
-<span class="fc" id="L533">		boolean compressed = false;</span>
+<span class="fc" id="L533">		SpriteGrayLevel level = SpriteGrayLevel.GRAY_16;</span>
+<span class="fc" id="L534">		boolean compressed = false;</span>
 		final String path;
-<span class="pc bpc" id="L535" title="2 of 4 branches missed.">		if (remainingArgs.size() &gt; 1 &amp;&amp; remainingArgs.get(0).matches(&quot;(4|8|16)z?&quot;)) {</span>
-<span class="pc bpc" id="L536" title="1 of 2 branches missed.">			if (remainingArgs.get(0).startsWith(&quot;8&quot;))</span>
-<span class="nc" id="L537">				level = SpriteGrayLevel.GRAY_8;</span>
+<span class="pc bpc" id="L536" title="2 of 4 branches missed.">		if (remainingArgs.size() &gt; 1 &amp;&amp; remainingArgs.get(0).matches(&quot;(4|8|16)z?&quot;)) {</span>
+<span class="pc bpc" id="L537" title="1 of 2 branches missed.">			if (remainingArgs.get(0).startsWith(&quot;8&quot;))</span>
+<span class="nc" id="L538">				level = SpriteGrayLevel.GRAY_8;</span>
 
-<span class="pc bpc" id="L539" title="1 of 2 branches missed.">			if (remainingArgs.get(0).startsWith(&quot;4&quot;))</span>
-<span class="nc" id="L540">				level = SpriteGrayLevel.GRAY_4;</span>
+<span class="pc bpc" id="L540" title="1 of 2 branches missed.">			if (remainingArgs.get(0).startsWith(&quot;4&quot;))</span>
+<span class="nc" id="L541">				level = SpriteGrayLevel.GRAY_4;</span>
 
-<span class="fc" id="L542">			compressed = StringUtils.goLowerCase(remainingArgs.get(0)).endsWith(&quot;z&quot;);</span>
-<span class="fc" id="L543">			path = remainingArgs.get(1);</span>
+<span class="fc" id="L543">			compressed = StringUtils.goLowerCase(remainingArgs.get(0)).endsWith(&quot;z&quot;);</span>
+<span class="fc" id="L544">			path = remainingArgs.get(1);</span>
 		} else {
-<span class="nc" id="L545">			path = remainingArgs.get(0);</span>
+<span class="nc" id="L546">			path = remainingArgs.get(0);</span>
 		}
 
 		final String fileName;
 		final URL source;
-<span class="fc" id="L550">		final String lowerPath = StringUtils.goLowerCase(path);</span>
-<span class="pc bpc" id="L551" title="2 of 4 branches missed.">		if (lowerPath.startsWith(httpProtocol) || lowerPath.startsWith(httpsProtocol)) {</span>
-<span class="nc" id="L552">			source = new java.net.URL(path);</span>
-<span class="nc" id="L553">			final String p = source.getPath();</span>
-<span class="nc" id="L554">			fileName = p.substring(p.lastIndexOf('/') + 1, p.length());</span>
-<span class="nc" id="L555">		} else {</span>
-<span class="fc" id="L556">			final SFile f = new SFile(path);</span>
-<span class="fc" id="L557">			source = f.toURI().toURL();</span>
-<span class="fc" id="L558">			fileName = f.getName();</span>
+<span class="fc" id="L551">		final String lowerPath = StringUtils.goLowerCase(path);</span>
+<span class="pc bpc" id="L552" title="2 of 4 branches missed.">		if (lowerPath.startsWith(httpProtocol) || lowerPath.startsWith(httpsProtocol)) {</span>
+<span class="nc" id="L553">			source = new java.net.URL(path);</span>
+<span class="nc" id="L554">			final String p = source.getPath();</span>
+<span class="nc" id="L555">			fileName = p.substring(p.lastIndexOf('/') + 1, p.length());</span>
+<span class="nc" id="L556">		} else {</span>
+<span class="fc" id="L557">			final SFile f = new SFile(path);</span>
+<span class="fc" id="L558">			source = f.toURI().toURL();</span>
+<span class="fc" id="L559">			fileName = f.getName();</span>
 		}
 
-<span class="pc bpc" id="L561" title="1 of 2 branches missed.">		if (source == null)</span>
-<span class="nc" id="L562">			return;</span>
+<span class="pc bpc" id="L562" title="1 of 2 branches missed.">		if (source == null)</span>
+<span class="nc" id="L563">			return;</span>
 
 		final PortableImage im;
-<span class="fc" id="L565">		try (InputStream stream = source.openStream()) {</span>
-<span class="fc" id="L566">			im = SImageIO.read(stream);</span>
+<span class="fc" id="L566">		try (InputStream stream = source.openStream()) {</span>
+<span class="fc" id="L567">			im = SImageIO.read(stream);</span>
 		}
-<span class="fc" id="L568">		final String name = getSpriteName(fileName);</span>
-<span class="pc bpc" id="L569" title="1 of 2 branches missed.">		final String s = compressed ? SpriteUtils.encodeCompressed(im, name, level)</span>
-<span class="fc" id="L570">				: SpriteUtils.encode(im, name, level);</span>
-<span class="fc" id="L571">		System.out.println(s);</span>
-<span class="fc" id="L572">	}</span>
+<span class="fc" id="L569">		final String name = getSpriteName(fileName);</span>
+<span class="pc bpc" id="L570" title="1 of 2 branches missed.">		final String s = compressed ? SpriteUtils.encodeCompressed(im, name, level)</span>
+<span class="fc" id="L571">				: SpriteUtils.encode(im, name, level);</span>
+<span class="fc" id="L572">		System.out.println(s);</span>
+<span class="fc" id="L573">	}</span>
 
 	private static String getSpriteName(String fileName) {
-<span class="fc" id="L575">		final String s = getSpriteNameInternal(fileName);</span>
-<span class="pc bpc" id="L576" title="1 of 2 branches missed.">		if (s.length() == 0)</span>
-<span class="nc" id="L577">			return &quot;test&quot;;</span>
+<span class="fc" id="L576">		final String s = getSpriteNameInternal(fileName);</span>
+<span class="pc bpc" id="L577" title="1 of 2 branches missed.">		if (s.length() == 0)</span>
+<span class="nc" id="L578">			return &quot;test&quot;;</span>
 
-<span class="fc" id="L579">		return s;</span>
+<span class="fc" id="L580">		return s;</span>
 	}
 
 	private static String getSpriteNameInternal(String fileName) {
-<span class="fc" id="L583">		final StringBuilder sb = new StringBuilder();</span>
-<span class="pc bpc" id="L584" title="1 of 2 branches missed.">		for (char c : fileName.toCharArray())</span>
-<span class="fc bfc" id="L585" title="All 2 branches covered.">			if ((&quot;&quot; + c).matches(&quot;[\\p{L}0-9_]&quot;))</span>
-<span class="fc" id="L586">				sb.append(c);</span>
+<span class="fc" id="L584">		final StringBuilder sb = new StringBuilder();</span>
+<span class="pc bpc" id="L585" title="1 of 2 branches missed.">		for (char c : fileName.toCharArray())</span>
+<span class="fc bfc" id="L586" title="All 2 branches covered.">			if ((&quot;&quot; + c).matches(&quot;[\\p{L}0-9_]&quot;))</span>
+<span class="fc" id="L587">				sb.append(c);</span>
 			else
-<span class="fc" id="L588">				return sb.toString();</span>
+<span class="fc" id="L589">				return sb.toString();</span>
 
-<span class="nc" id="L590">		return sb.toString();</span>
+<span class="nc" id="L591">		return sb.toString();</span>
 	}
 
 	private static void goFtp(CliOptions option) throws IOException {
-<span class="nc" id="L594">		final int ftpPort = option.getFtpPort();</span>
-<span class="nc" id="L595">		System.err.println(&quot;ftpPort=&quot; + ftpPort);</span>
-<span class="nc" id="L596">		final FtpServer ftpServer = new FtpServer(ftpPort, option.getFileFormatOption().getFileFormat());</span>
-<span class="nc" id="L597">		ftpServer.go();</span>
-<span class="nc" id="L598">	}</span>
+<span class="nc" id="L595">		final int ftpPort = option.getFtpPort();</span>
+<span class="nc" id="L596">		System.err.println(&quot;ftpPort=&quot; + ftpPort);</span>
+<span class="nc" id="L597">		final FtpServer ftpServer = new FtpServer(ftpPort, option.getFileFormatOption().getFileFormat());</span>
+<span class="nc" id="L598">		ftpServer.go();</span>
+<span class="nc" id="L599">	}</span>
 
 	private static void goPicoweb(CliOptions option) throws IOException {
-<span class="nc" id="L601">		PicoWebServer.startServer(option.getPicowebPort(), option.getPicowebBindAddress(),</span>
-<span class="nc" id="L602">				option.getPicowebEnableStop());</span>
-<span class="nc" id="L603">	}</span>
+<span class="nc" id="L602">		PicoWebServer.startServer(option.getPicowebPort(), option.getPicowebBindAddress(),</span>
+<span class="nc" id="L603">				option.getPicowebEnableStop());</span>
+<span class="nc" id="L604">	}</span>
 
 	public static void printFonts() {
-<span class="nc" id="L606">		final Font fonts[] = GraphicsEnvironment.getLocalGraphicsEnvironment().getAllFonts();</span>
-<span class="nc bnc" id="L607" title="All 2 branches missed.">		for (Font f : fonts)</span>
-<span class="nc" id="L608">			System.out.println(</span>
-<span class="nc" id="L609">					&quot;f=&quot; + f + &quot;/&quot; + f.getPSName() + &quot;/&quot; + f.getName() + &quot;/&quot; + f.getFontName() + &quot;/&quot; + f.getFamily());</span>
+<span class="nc" id="L607">		final Font fonts[] = GraphicsEnvironment.getLocalGraphicsEnvironment().getAllFonts();</span>
+<span class="nc bnc" id="L608" title="All 2 branches missed.">		for (Font f : fonts)</span>
+<span class="nc" id="L609">			System.out.println(</span>
+<span class="nc" id="L610">					&quot;f=&quot; + f + &quot;/&quot; + f.getPSName() + &quot;/&quot; + f.getName() + &quot;/&quot; + f.getFontName() + &quot;/&quot; + f.getFamily());</span>
 
-<span class="nc" id="L611">		final String name[] = GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames();</span>
-<span class="nc bnc" id="L612" title="All 2 branches missed.">		for (String n : name)</span>
-<span class="nc" id="L613">			System.out.println(&quot;n=&quot; + n);</span>
+<span class="nc" id="L612">		final String name[] = GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames();</span>
+<span class="nc bnc" id="L613" title="All 2 branches missed.">		for (String n : name)</span>
+<span class="nc" id="L614">			System.out.println(&quot;n=&quot; + n);</span>
 
-<span class="nc" id="L615">	}</span>
+<span class="nc" id="L616">	}</span>
 
 	private static void incDone(boolean error) {
 		// No splash screen nor progress bar in the C build
-<span class="pc bpc" id="L619" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
-<span class="nc" id="L620">			return;</span>
-<span class="fc" id="L621">		Splash.incDone(error);</span>
-<span class="fc" id="L622">		ProgressBar.incDone(error);</span>
-<span class="fc" id="L623">	}</span>
+<span class="pc bpc" id="L620" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
+<span class="nc" id="L621">			return;</span>
+<span class="fc" id="L622">		Splash.incDone(error);</span>
+<span class="fc" id="L623">		ProgressBar.incDone(error);</span>
+<span class="fc" id="L624">	}</span>
 
 	private static void incTotal(int nb) {
-<span class="pc bpc" id="L626" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
-<span class="nc" id="L627">			return;</span>
-<span class="fc" id="L628">		Splash.incTotal(nb);</span>
-<span class="fc" id="L629">		ProgressBar.incTotal(nb);</span>
-<span class="fc" id="L630">	}</span>
+<span class="pc bpc" id="L627" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
+<span class="nc" id="L628">			return;</span>
+<span class="fc" id="L629">		Splash.incTotal(nb);</span>
+<span class="fc" id="L630">		ProgressBar.incTotal(nb);</span>
+<span class="fc" id="L631">	}</span>
 
 	private static ISourceFileReader getSourceFileReader(File f, CliOptions option, String charset) throws IOException {
 		final ISourceFileReader sourceFileReader;
-<span class="fc" id="L634">		final FileFormatOption fileFormatOption = option.getFileFormatOption();</span>
+<span class="fc" id="L635">		final FileFormatOption fileFormatOption = option.getFileFormatOption();</span>
 
-<span class="fc" id="L636">		File outputDir = option.getOutputDir();</span>
-<span class="pc bpc" id="L637" title="1 of 4 branches missed.">		if (outputDir != null &amp;&amp; outputDir.getPath().endsWith(&quot;$&quot;)) {</span>
-<span class="nc" id="L638">			final String path = outputDir.getPath();</span>
-<span class="nc" id="L639">			outputDir = new File(path.substring(0, path.length() - 1)).getAbsoluteFile();</span>
-<span class="nc" id="L640">			sourceFileReader = new SourceFileReaderCopyCat(option.isTrue(CliFlag.IGNORE_STARTUML_FILENAME),</span>
-<span class="nc" id="L641">					option.getDefaultDefines(f), f, outputDir, option.getConfig(), charset, fileFormatOption);</span>
-<span class="nc" id="L642">		} else {</span>
-<span class="fc" id="L643">			sourceFileReader = new SourceFileReader(option.isTrue(CliFlag.IGNORE_STARTUML_FILENAME),</span>
-<span class="fc" id="L644">					option.getDefaultDefines(f), f, outputDir, option.getConfig(), charset, fileFormatOption);</span>
+<span class="fc" id="L637">		File outputDir = option.getOutputDir();</span>
+<span class="pc bpc" id="L638" title="1 of 4 branches missed.">		if (outputDir != null &amp;&amp; outputDir.getPath().endsWith(&quot;$&quot;)) {</span>
+<span class="nc" id="L639">			final String path = outputDir.getPath();</span>
+<span class="nc" id="L640">			outputDir = new File(path.substring(0, path.length() - 1)).getAbsoluteFile();</span>
+<span class="nc" id="L641">			sourceFileReader = new SourceFileReaderCopyCat(option.isTrue(CliFlag.IGNORE_STARTUML_FILENAME),</span>
+<span class="nc" id="L642">					option.getDefaultDefines(f), f, outputDir, option.getConfig(), charset, fileFormatOption);</span>
+<span class="nc" id="L643">		} else {</span>
+<span class="fc" id="L644">			sourceFileReader = new SourceFileReader(option.isTrue(CliFlag.IGNORE_STARTUML_FILENAME),</span>
+<span class="fc" id="L645">					option.getDefaultDefines(f), f, outputDir, option.getConfig(), charset, fileFormatOption);</span>
 		}
 
-<span class="fc" id="L647">		sourceFileReader.setCheckMetadata(option.isTrue(CliFlag.CHECK_METADATA));</span>
-<span class="fc" id="L648">		((SourceFileReaderAbstract) sourceFileReader).setNoErrorImage(option.isTrue(CliFlag.NO_ERROR_IMAGE));</span>
-<span class="fc" id="L649">		return sourceFileReader;</span>
+<span class="fc" id="L648">		sourceFileReader.setCheckMetadata(option.isTrue(CliFlag.CHECK_METADATA));</span>
+<span class="fc" id="L649">		((SourceFileReaderAbstract) sourceFileReader).setNoErrorImage(option.isTrue(CliFlag.NO_ERROR_IMAGE));</span>
+<span class="fc" id="L650">		return sourceFileReader;</span>
 	}
 
 	/**
@@ -654,7 +655,7 @@ public class Run {
 	 * {@code UgDiagram#exportDiagram}), and the preprocessed source.
 	 */
 	private static boolean isAvailableInC(FileFormat format) {
-<span class="nc bnc" id="L657" title="All 16 branches missed.">		return format == FileFormat.SVG || format == FileFormat.SVG_DETERMINISTIC || format == FileFormat.PNG</span>
+<span class="nc bnc" id="L658" title="All 16 branches missed.">		return format == FileFormat.SVG || format == FileFormat.SVG_DETERMINISTIC || format == FileFormat.PNG</span>
 				|| format == FileFormat.ATXT || format == FileFormat.UTXT || format == FileFormat.PREPROC
 				|| format == FileFormat.PDF || format == FileFormat.PDF_DETERMINISTIC;
 	}
@@ -664,93 +665,93 @@ public class Run {
 	 * the error) so that the caller stops before exporting the diagram.
 	 */
 	private static boolean refuseFormatInC(CliOptions option, ExitStatus exitStatus) {
-<span class="fc" id="L667">		final FileFormat format = option.getFileFormatOption().getFileFormat();</span>
-<span class="pc bpc" id="L668" title="3 of 4 branches missed.">		if (!TeaVM.isC() || isAvailableInC(format))</span>
-<span class="fc" id="L669">			return false;</span>
+<span class="fc" id="L668">		final FileFormat format = option.getFileFormatOption().getFileFormat();</span>
+<span class="pc bpc" id="L669" title="3 of 4 branches missed.">		if (!TeaVM.isC() || isAvailableInC(format))</span>
+<span class="fc" id="L670">			return false;</span>
 
-<span class="nc" id="L671">		notAvailableInC(&quot;The output format &quot; + format);</span>
-<span class="nc" id="L672">		exitStatus.goesHasErrors();</span>
-<span class="nc" id="L673">		return true;</span>
+<span class="nc" id="L672">		notAvailableInC(&quot;The output format &quot; + format);</span>
+<span class="nc" id="L673">		exitStatus.goesHasErrors();</span>
+<span class="nc" id="L674">		return true;</span>
 	}
 
 	private void extractPreprocessingSource(final ISourceFileReader sourceFileReader) throws IOException {
 
-<span class="fc" id="L678">		final FileFormat format = option.getFileFormatOption().getFileFormat();</span>
-<span class="pc bpc" id="L679" title="1 of 4 branches missed.">		final Obfuscate obfuscate = format == FileFormat.OBFUSCATE &amp;&amp; !TeaVM.isC()</span>
-<span class="fc" id="L680">				? new LanguageDescriptor().getObfuscate()</span>
-<span class="fc" id="L681">				: null;</span>
+<span class="fc" id="L679">		final FileFormat format = option.getFileFormatOption().getFileFormat();</span>
+<span class="pc bpc" id="L680" title="1 of 4 branches missed.">		final Obfuscate obfuscate = format == FileFormat.OBFUSCATE &amp;&amp; !TeaVM.isC()</span>
+<span class="fc" id="L681">				? new LanguageDescriptor().getObfuscate()</span>
+<span class="fc" id="L682">				: null;</span>
 
-<span class="fc bfc" id="L683" title="All 2 branches covered.">		for (BlockUml blockUml : sourceFileReader.getBlocks()) {</span>
-<span class="fc" id="L684">			final SuggestedFile suggested = ((SourceFileReaderAbstract) sourceFileReader).getSuggestedFile(blockUml)</span>
-<span class="fc" id="L685">					.withPreprocFormat(option.getFileFormatOption().getFileFormat());</span>
-<span class="fc" id="L686">			final SFile file = suggested.getFile(0);</span>
-<span class="pc" id="L687">			Log.info(() -&gt; &quot;Export preprocessing source to &quot; + file.getPrintablePath());</span>
-<span class="pc bpc" id="L688" title="1 of 2 branches missed.">			try (final PrintWriter pw = charset == null ? file.createPrintWriter() : file.createPrintWriter(charset)) {</span>
-<span class="fc" id="L689">				int level = 0;</span>
-<span class="fc bfc" id="L690" title="All 2 branches covered.">				for (CharSequence cs : blockUml.getDefinition(true)) {</span>
-<span class="fc" id="L691">					String s = cs.toString();</span>
-<span class="fc bfc" id="L692" title="All 2 branches covered.">					if (obfuscate != null) {</span>
-<span class="pc bpc" id="L693" title="3 of 4 branches missed.">						if (s.contains(&quot;skinparam&quot;) &amp;&amp; s.contains(&quot;{&quot;))</span>
-<span class="nc" id="L694">							level++;</span>
+<span class="fc bfc" id="L684" title="All 2 branches covered.">		for (BlockUml blockUml : sourceFileReader.getBlocks()) {</span>
+<span class="fc" id="L685">			final SuggestedFile suggested = ((SourceFileReaderAbstract) sourceFileReader).getSuggestedFile(blockUml)</span>
+<span class="fc" id="L686">					.withPreprocFormat(option.getFileFormatOption().getFileFormat());</span>
+<span class="fc" id="L687">			final SFile file = suggested.getFile(0);</span>
+<span class="pc" id="L688">			Log.info(() -&gt; &quot;Export preprocessing source to &quot; + file.getPrintablePath());</span>
+<span class="pc bpc" id="L689" title="1 of 2 branches missed.">			try (final PrintWriter pw = charset == null ? file.createPrintWriter() : file.createPrintWriter(charset)) {</span>
+<span class="fc" id="L690">				int level = 0;</span>
+<span class="fc bfc" id="L691" title="All 2 branches covered.">				for (CharSequence cs : blockUml.getDefinition(true)) {</span>
+<span class="fc" id="L692">					String s = cs.toString();</span>
+<span class="fc bfc" id="L693" title="All 2 branches covered.">					if (obfuscate != null) {</span>
+<span class="pc bpc" id="L694" title="3 of 4 branches missed.">						if (s.contains(&quot;skinparam&quot;) &amp;&amp; s.contains(&quot;{&quot;))</span>
+<span class="nc" id="L695">							level++;</span>
 
-<span class="pc bpc" id="L696" title="2 of 4 branches missed.">						if (level == 0 &amp;&amp; s.contains(&quot;skinparam&quot;) == false)</span>
-<span class="fc" id="L697">							s = obfuscate.obfuscate(s);</span>
+<span class="pc bpc" id="L697" title="2 of 4 branches missed.">						if (level == 0 &amp;&amp; s.contains(&quot;skinparam&quot;) == false)</span>
+<span class="fc" id="L698">							s = obfuscate.obfuscate(s);</span>
 
-<span class="pc bpc" id="L699" title="3 of 4 branches missed.">						if (level &gt; 0 &amp;&amp; s.contains(&quot;}&quot;))</span>
-<span class="nc" id="L700">							level--;</span>
+<span class="pc bpc" id="L700" title="3 of 4 branches missed.">						if (level &gt; 0 &amp;&amp; s.contains(&quot;}&quot;))</span>
+<span class="nc" id="L701">							level--;</span>
 
 					}
-<span class="fc" id="L703">					pw.println(s);</span>
-<span class="fc" id="L704">				}</span>
+<span class="fc" id="L704">					pw.println(s);</span>
+<span class="fc" id="L705">				}</span>
 			}
-<span class="fc" id="L706">		}</span>
-<span class="fc" id="L707">	}</span>
+<span class="fc" id="L707">		}</span>
+<span class="fc" id="L708">	}</span>
 
 	private static final String META_HEADER_NEW = &quot;&lt;?plantuml-src &quot;;
 
 	private static void extractMetadata(File f) throws IOException {
-<span class="fc" id="L712">		System.out.println(&quot;------------------------&quot;);</span>
-<span class="fc" id="L713">		System.out.println(f);</span>
-<span class="fc" id="L714">		System.out.println();</span>
-<span class="fc bfc" id="L715" title="All 2 branches covered.">		if (f.getName().endsWith(&quot;.svg&quot;)) {</span>
-<span class="fc" id="L716">			final SFile file = SFile.fromFile(f);</span>
-<span class="fc" id="L717">			final String svg = FileUtils.readFile(file);</span>
-<span class="fc" id="L718">			final String decoded = extractMetadataFromSvg(svg);</span>
-<span class="fc bfc" id="L719" title="All 2 branches covered.">			if (decoded != null)</span>
-<span class="fc" id="L720">				System.out.println(decoded);</span>
-<span class="pc bpc" id="L721" title="1 of 2 branches missed.">		} else if (TeaVM.isC()) {</span>
-<span class="nc" id="L722">			notAvailableInC(&quot;The extraction of the source from a PNG file (--extract-source)&quot;);</span>
+<span class="fc" id="L713">		System.out.println(&quot;------------------------&quot;);</span>
+<span class="fc" id="L714">		System.out.println(f);</span>
+<span class="fc" id="L715">		System.out.println();</span>
+<span class="fc bfc" id="L716" title="All 2 branches covered.">		if (f.getName().endsWith(&quot;.svg&quot;)) {</span>
+<span class="fc" id="L717">			final SFile file = SFile.fromFile(f);</span>
+<span class="fc" id="L718">			final String svg = FileUtils.readFile(file);</span>
+<span class="fc" id="L719">			final String decoded = extractMetadataFromSvg(svg);</span>
+<span class="fc bfc" id="L720" title="All 2 branches covered.">			if (decoded != null)</span>
+<span class="fc" id="L721">				System.out.println(decoded);</span>
+<span class="pc bpc" id="L722" title="1 of 2 branches missed.">		} else if (TeaVM.isC()) {</span>
+<span class="nc" id="L723">			notAvailableInC(&quot;The extraction of the source from a PNG file (--extract-source)&quot;);</span>
 		} else {
-<span class="fc" id="L724">			final String data = new MetadataTag(f, &quot;plantuml&quot;).getData();</span>
-<span class="fc" id="L725">			System.out.println(data);</span>
+<span class="fc" id="L725">			final String data = new MetadataTag(f, &quot;plantuml&quot;).getData();</span>
+<span class="fc" id="L726">			System.out.println(data);</span>
 		}
-<span class="fc" id="L727">		System.out.println(&quot;------------------------&quot;);</span>
-<span class="fc" id="L728">	}</span>
+<span class="fc" id="L728">		System.out.println(&quot;------------------------&quot;);</span>
+<span class="fc" id="L729">	}</span>
 
 	private static String extractMetadataFromSvg(String svg) throws NoPlantumlCompressionException {
 		// New format: &lt;?plantuml-src ...?&gt;
-<span class="fc" id="L732">		final int idxNew = svg.lastIndexOf(META_HEADER_NEW);</span>
-<span class="fc bfc" id="L733" title="All 2 branches covered.">		if (idxNew &gt; 0) {</span>
-<span class="fc" id="L734">			String part = svg.substring(idxNew + META_HEADER_NEW.length());</span>
-<span class="fc" id="L735">			final int idxEnd = part.indexOf(&quot;?&gt;&quot;);</span>
-<span class="pc bpc" id="L736" title="1 of 2 branches missed.">			if (idxEnd &gt; 0) {</span>
-<span class="fc" id="L737">				part = part.substring(0, idxEnd);</span>
-<span class="fc" id="L738">				return TranscoderUtil.getDefaultTranscoderProtected().decode(part);</span>
+<span class="fc" id="L733">		final int idxNew = svg.lastIndexOf(META_HEADER_NEW);</span>
+<span class="fc bfc" id="L734" title="All 2 branches covered.">		if (idxNew &gt; 0) {</span>
+<span class="fc" id="L735">			String part = svg.substring(idxNew + META_HEADER_NEW.length());</span>
+<span class="fc" id="L736">			final int idxEnd = part.indexOf(&quot;?&gt;&quot;);</span>
+<span class="pc bpc" id="L737" title="1 of 2 branches missed.">			if (idxEnd &gt; 0) {</span>
+<span class="fc" id="L738">				part = part.substring(0, idxEnd);</span>
+<span class="fc" id="L739">				return TranscoderUtil.getDefaultTranscoderProtected().decode(part);</span>
 			}
 		}
 		// Old format: &lt;!--SRC=[...]--&gt;
-<span class="fc" id="L742">		final int idxOld = svg.lastIndexOf(SvgGraphics.META_HEADER);</span>
-<span class="pc bpc" id="L743" title="1 of 2 branches missed.">		if (idxOld &gt; 0) {</span>
-<span class="nc" id="L744">			String part = svg.substring(idxOld + SvgGraphics.META_HEADER.length());</span>
-<span class="nc" id="L745">			final int idxEnd = part.indexOf(&quot;]&quot;);</span>
-<span class="nc bnc" id="L746" title="All 2 branches missed.">			if (idxEnd &gt; 0) {</span>
-<span class="nc" id="L747">				part = part.substring(0, idxEnd);</span>
-<span class="nc" id="L748">				part = part.replace(&quot;- -&quot;, &quot;--&quot;);</span>
-<span class="nc" id="L749">				return TranscoderUtil.getDefaultTranscoderProtected().decode(part);</span>
+<span class="fc" id="L743">		final int idxOld = svg.lastIndexOf(SvgGraphics.META_HEADER);</span>
+<span class="pc bpc" id="L744" title="1 of 2 branches missed.">		if (idxOld &gt; 0) {</span>
+<span class="nc" id="L745">			String part = svg.substring(idxOld + SvgGraphics.META_HEADER.length());</span>
+<span class="nc" id="L746">			final int idxEnd = part.indexOf(&quot;]&quot;);</span>
+<span class="nc bnc" id="L747" title="All 2 branches missed.">			if (idxEnd &gt; 0) {</span>
+<span class="nc" id="L748">				part = part.substring(0, idxEnd);</span>
+<span class="nc" id="L749">				part = part.replace(&quot;- -&quot;, &quot;--&quot;);</span>
+<span class="nc" id="L750">				return TranscoderUtil.getDefaultTranscoderProtected().decode(part);</span>
 			}
 		}
-<span class="fc" id="L752">		return null;</span>
+<span class="fc" id="L753">		return null;</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

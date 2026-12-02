@@ -91,12 +91,12 @@ import net.sourceforge.plantuml.regex.RegexOr;
 <span class="fc" id="L91">	private static final IRegex PATTERN_IF = simpleKeyword(&quot;!if&quot;);</span>
 
 <span class="fc" id="L93">	private static final IRegex PATTERN_DECLARE_RETURN_FUNCTION = new RegexConcat(RegexLeaf.start(),</span>
-<span class="fc" id="L94">			RegexLeaf.spaceZeroOrMore(), new RegexLeaf(&quot;!&quot;), new RegexLeaf(1, &quot;(unquoted\\s|final\\s)*&quot;),</span>
+<span class="fc" id="L94">			RegexLeaf.spaceZeroOrMore(), new RegexLeaf(&quot;!&quot;), new RegexLeaf(1, &quot;(unquoted[%s]|final[%s])*&quot;),</span>
 <span class="fc" id="L95">			new RegexLeaf(&quot;function&quot;), RegexLeaf.spaceOneOrMore(), new RegexLeaf(&quot;\\$?&quot;),</span>
 			IDENTIFIER_WITH_UNICODE_SURROGATES_SUPPORT);
 
 <span class="fc" id="L98">	private static final IRegex PATTERN_DECLARE_PROCEDURE = new RegexConcat(RegexLeaf.start(),</span>
-<span class="fc" id="L99">			RegexLeaf.spaceZeroOrMore(), new RegexLeaf(&quot;!&quot;), new RegexLeaf(1, &quot;(unquoted\\s|final\\s)*&quot;),</span>
+<span class="fc" id="L99">			RegexLeaf.spaceZeroOrMore(), new RegexLeaf(&quot;!&quot;), new RegexLeaf(1, &quot;(unquoted[%s]|final[%s])*&quot;),</span>
 <span class="fc" id="L100">			new RegexLeaf(&quot;procedure&quot;), RegexLeaf.spaceOneOrMore(), new RegexLeaf(&quot;\\$?&quot;),</span>
 			IDENTIFIER_WITH_UNICODE_SURROGATES_SUPPORT);
 
@@ -302,4 +302,4 @@ import net.sourceforge.plantuml.regex.RegexOr;
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

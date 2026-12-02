@@ -2016,8 +2016,8 @@ Total Classes: 4
 "net.sourceforge.plantuml.klimt.awt" --> "java.lang"
 "net.sourceforge.plantuml.klimt.awt" --> "net.sourceforge.plantuml.teavm"
 
-class "net.sourceforge.plantuml.klimt.color" %lighten("red", 14) {
-Total Classes: 30
+class "net.sourceforge.plantuml.klimt.color" %lighten("red", 13) {
+Total Classes: 31
 }
 "net.sourceforge.plantuml.klimt.color" --> "com.plantuml.ubrex.builder"
 "net.sourceforge.plantuml.klimt.color" --> "java.awt"
@@ -2452,8 +2452,8 @@ Total Classes: 2
 "net.sourceforge.plantuml.mda" --> "net.sourceforge.plantuml.api.mda.option2"
 "net.sourceforge.plantuml.mda" --> "net.sourceforge.plantuml.utils"
 
-class "net.sourceforge.plantuml.mindmap" %lighten("red", 99) {
-Total Classes: 11
+class "net.sourceforge.plantuml.mindmap" %lighten("red", 100) {
+Total Classes: 12
 }
 "net.sourceforge.plantuml.mindmap" --> "java.lang"
 "net.sourceforge.plantuml.mindmap" --> "java.util"

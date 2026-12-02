@@ -131,7 +131,7 @@ public class CommandArrow extends SingleLineCommand2&lt;SequenceDiagram&gt; {
 						new RegexLeaf(1, &quot;PART2LONG&quot;, &quot;[%g]([^%g]+)[%g]&quot;), //
 						new RegexLeaf(2, &quot;PART2LONGCODE&quot;, &quot;[%g]([^%g]+)[%g][%s]*as[%s]+([%pLN_.@]+)&quot;), //
 						new RegexLeaf(2, &quot;PART2CODELONG&quot;, &quot;([%pLN_.@]+)[%s]+as[%s]*[%g]([^%g]+)[%g]&quot;)), //
-				new RegexLeaf(1, &quot;MULTICAST&quot;, &quot;((?:\\s&amp;\\s[%pLN_.@]+)*)&quot;), //
+				new RegexLeaf(1, &quot;MULTICAST&quot;, &quot;((?:[%s]&amp;[%s][%pLN_.@]+)*)&quot;), //
 				new RegexLeaf(2, &quot;PART2ANCHOR&quot;, ANCHOR), //
 <span class="fc" id="L136">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexLeaf(1, &quot;ACTIVATION&quot;, &quot;(?:(\\+\\+|\\*\\*|!!|--|--\\+\\+|\\+\\+--)?)&quot;), //
@@ -149,13 +149,13 @@ public class CommandArrow extends SingleLineCommand2&lt;SequenceDiagram&gt; {
 <span class="pc bpc" id="L149" title="1 of 2 branches missed.">		if (multicast != null) {</span>
 <span class="fc" id="L150">			final List&lt;Participant&gt; result = new ArrayList&lt;&gt;();</span>
 <span class="fc bfc" id="L151" title="All 2 branches covered.">			for (String s : AMPERSAND.split(multicast)) {</span>
-<span class="fc" id="L152">				s = s.trim();</span>
-<span class="pc bpc" id="L153" title="1 of 2 branches missed.">				if (s.length() == 0)</span>
+<span class="fc" id="L152">				s = StringUtils.trin(s);</span>
+<span class="fc bfc" id="L153" title="All 2 branches covered.">				if (s.length() == 0)</span>
 <span class="fc" id="L154">					continue;</span>
 
-<span class="nc" id="L156">				final Participant participant = system.getOrCreateParticipant(location, s);</span>
-<span class="nc bnc" id="L157" title="All 2 branches missed.">				if (participant != null)</span>
-<span class="nc" id="L158">					result.add(participant);</span>
+<span class="fc" id="L156">				final Participant participant = system.getOrCreateParticipant(location, s);</span>
+<span class="pc bpc" id="L157" title="1 of 2 branches missed.">				if (participant != null)</span>
+<span class="fc" id="L158">					result.add(participant);</span>
 
 			}
 <span class="fc" id="L161">			return MyCollections.unmodifiableList(result);</span>
@@ -513,4 +513,4 @@ public class CommandArrow extends SingleLineCommand2&lt;SequenceDiagram&gt; {
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

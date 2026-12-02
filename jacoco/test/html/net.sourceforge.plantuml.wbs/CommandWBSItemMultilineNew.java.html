@@ -74,7 +74,7 @@ public class CommandWBSItemMultilineNew extends CommandMultilines2&lt;WBSDiagram
 
 	static IRegex getRegexConcat() {
 <span class="fc" id="L76">		return RegexConcat.build(CommandWBSItemMultilineNew.class.getName(), RegexLeaf.start(), //</span>
-				new RegexLeaf(1, Constant.WBS_TYPE, &quot;([ \t]*[*+-]+)&quot;), //
+				new RegexLeaf(1, Constant.WBS_TYPE, &quot;([%s]*[*+-]+)&quot;), //
 				new RegexOr( //
 						new RegexConcat( //
 								new RegexLeaf(1, &quot;SHAPE_1&quot;, &quot;(_)?&quot;), //
@@ -132,4 +132,4 @@ public class CommandWBSItemMultilineNew extends CommandMultilines2&lt;WBSDiagram
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

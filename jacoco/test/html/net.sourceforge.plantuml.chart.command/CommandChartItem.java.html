@@ -82,7 +82,7 @@ public class CommandChartItem extends SingleLineCommand2&lt;ChartDiagram&gt; {
 								new RegexLeaf(&quot;[*-]&quot;), //
 <span class="fc" id="L83">								RegexLeaf.spaceOneOrMore(), //</span>
 								new RegexLeaf(1, &quot;BULLETED&quot;, &quot;(.*?)&quot;)), //
-						new RegexLeaf(1, &quot;KEYED&quot;, &quot;([^*\\-\\s].*:.*?)&quot;)), //
+						new RegexLeaf(1, &quot;KEYED&quot;, &quot;([^*\\-%s].*:.*?)&quot;)), //
 <span class="fc" id="L86">				RegexLeaf.spaceZeroOrMore(), //</span>
 <span class="fc" id="L87">				RegexLeaf.end());</span>
 	}
@@ -120,4 +120,4 @@ public class CommandChartItem extends SingleLineCommand2&lt;ChartDiagram&gt; {
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

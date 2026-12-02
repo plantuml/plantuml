@@ -35,45 +35,47 @@
  */
 package net.sourceforge.plantuml.klimt.color;
 
+import java.util.Locale;
+
 import net.sourceforge.plantuml.klimt.awt.XColor;
 
-<span class="fc" id="L40">public enum ColorOrder {</span>
-<span class="fc" id="L41">	RGB, RBG, GRB, GBR, BRG, BGR;</span>
+<span class="fc" id="L42">public enum ColorOrder {</span>
+<span class="fc" id="L43">	RGB, RBG, GRB, GBR, BRG, BGR;</span>
 
 	public XColor getColor(XColor color) {
-<span class="pc bpc" id="L44" title="1 of 2 branches missed.">		if (this == RGB)</span>
-<span class="fc" id="L45">			return new XColor(color.getRed(), color.getGreen(), color.getBlue());</span>
+<span class="pc bpc" id="L46" title="1 of 2 branches missed.">		if (this == RGB)</span>
+<span class="fc" id="L47">			return new XColor(color.getRed(), color.getGreen(), color.getBlue());</span>
 
-<span class="nc bnc" id="L47" title="All 2 branches missed.">		if (this == RBG)</span>
-<span class="nc" id="L48">			return new XColor(color.getRed(), color.getBlue(), color.getGreen());</span>
+<span class="nc bnc" id="L49" title="All 2 branches missed.">		if (this == RBG)</span>
+<span class="nc" id="L50">			return new XColor(color.getRed(), color.getBlue(), color.getGreen());</span>
 
-<span class="nc bnc" id="L50" title="All 2 branches missed.">		if (this == GRB)</span>
-<span class="nc" id="L51">			return new XColor(color.getGreen(), color.getRed(), color.getBlue());</span>
+<span class="nc bnc" id="L52" title="All 2 branches missed.">		if (this == GRB)</span>
+<span class="nc" id="L53">			return new XColor(color.getGreen(), color.getRed(), color.getBlue());</span>
 
-<span class="nc bnc" id="L53" title="All 2 branches missed.">		if (this == GBR)</span>
-<span class="nc" id="L54">			return new XColor(color.getGreen(), color.getBlue(), color.getRed());</span>
+<span class="nc bnc" id="L55" title="All 2 branches missed.">		if (this == GBR)</span>
+<span class="nc" id="L56">			return new XColor(color.getGreen(), color.getBlue(), color.getRed());</span>
 
-<span class="nc bnc" id="L56" title="All 2 branches missed.">		if (this == BRG)</span>
-<span class="nc" id="L57">			return new XColor(color.getBlue(), color.getRed(), color.getGreen());</span>
+<span class="nc bnc" id="L58" title="All 2 branches missed.">		if (this == BRG)</span>
+<span class="nc" id="L59">			return new XColor(color.getBlue(), color.getRed(), color.getGreen());</span>
 
-<span class="nc bnc" id="L59" title="All 2 branches missed.">		if (this == BGR)</span>
-<span class="nc" id="L60">			return new XColor(color.getBlue(), color.getGreen(), color.getRed());</span>
+<span class="nc bnc" id="L61" title="All 2 branches missed.">		if (this == BGR)</span>
+<span class="nc" id="L62">			return new XColor(color.getBlue(), color.getGreen(), color.getRed());</span>
 
-<span class="nc" id="L62">		throw new IllegalStateException();</span>
+<span class="nc" id="L64">		throw new IllegalStateException();</span>
 	}
 
 	public XColor getReverse(XColor color) {
-<span class="fc" id="L66">		color = this.getColor(color);</span>
-<span class="fc" id="L67">		return new XColor(255 - color.getRed(), 255 - color.getGreen(), 255 - color.getBlue());</span>
+<span class="fc" id="L68">		color = this.getColor(color);</span>
+<span class="fc" id="L69">		return new XColor(255 - color.getRed(), 255 - color.getGreen(), 255 - color.getBlue());</span>
 	}
 
 	public static ColorOrder fromString(String order) {
 		try {
-<span class="nc" id="L72">			return ColorOrder.valueOf(order.toUpperCase());</span>
-<span class="nc" id="L73">		} catch (Exception e) {</span>
-<span class="nc" id="L74">			return null;</span>
+<span class="nc" id="L74">			return ColorOrder.valueOf(order.toUpperCase(Locale.ENGLISH));</span>
+<span class="nc" id="L75">		} catch (Exception e) {</span>
+<span class="nc" id="L76">			return null;</span>
 		}
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

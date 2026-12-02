@@ -46,13 +46,20 @@ import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 
 	@Override
 	protected Diagram executeLine(UmlSource source, String line, PreprocessingArtifact preprocessing) {
-<span class="fc" id="L49">		final String lineLower = StringUtils.goLowerCase(line);</span>
-<span class="pc bpc" id="L50" title="1 of 2 branches missed.">		if (lineLower.startsWith(&quot;openiconic &quot;)) {</span>
-<span class="nc" id="L51">			final int idx = line.indexOf(' ');</span>
-<span class="nc" id="L52">			return new PSystemOpenIconic(source, lineLower.substring(idx + 1), 1.0, preprocessing);</span>
-		}
-<span class="fc" id="L54">		return null;</span>
+		// Everything after the keyword, blanks removed: &quot;openiconic  home&quot; names &quot;home&quot; too,
+		// and so do an indented line and a tab or a non-breaking space after the keyword
+<span class="fc" id="L51">		final String argument = StringUtils.getKeywordArgument(line, &quot;openiconic&quot;);</span>
+<span class="fc bfc" id="L52" title="All 2 branches covered.">		if (argument == null)</span>
+<span class="fc" id="L53">			return null;</span>
+
+<span class="fc" id="L55">		final String iconName = StringUtils.goLowerCase(argument);</span>
+<span class="fc" id="L56">		final OpenIconic icon = OpenIconic.retrieve(iconName);</span>
+		// An unknown icon is reported on its line instead of crashing on a null icon
+<span class="fc bfc" id="L58" title="All 2 branches covered.">		if (icon == null)</span>
+<span class="fc" id="L59">			return null;</span>
+
+<span class="fc" id="L61">		return new PSystemOpenIconic(source, icon, 1.0, preprocessing);</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

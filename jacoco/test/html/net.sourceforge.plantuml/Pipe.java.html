@@ -47,6 +47,7 @@ import java.io.PrintStream;
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.Charset;
 import java.util.List;
+import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -73,65 +74,65 @@ public class Pipe {
 	private int diagramOffset;
 
 	public Pipe(CliOptions option, PrintStream ps, InputStream is, String charset) {
-<span class="fc" id="L76">		this(option, ps, System.err, is, charset);</span>
-<span class="fc" id="L77">	}</span>
+<span class="fc" id="L77">		this(option, ps, System.err, is, charset);</span>
+<span class="fc" id="L78">	}</span>
 
 	/**
 	 * @param err where the diagnostics of an erroneous diagram go (the C build
 	 *            gives its own stream: its {@code System.err} stays empty)
 	 */
-<span class="fc" id="L83">	public Pipe(CliOptions option, PrintStream ps, PrintStream err, InputStream is, String charset) {</span>
-<span class="fc" id="L84">		this.option = option;</span>
-<span class="fc" id="L85">		this.err = err;</span>
+<span class="fc" id="L84">	public Pipe(CliOptions option, PrintStream ps, PrintStream err, InputStream is, String charset) {</span>
+<span class="fc" id="L85">		this.option = option;</span>
+<span class="fc" id="L86">		this.err = err;</span>
 		try {
-<span class="fc" id="L87">			this.br = new BufferedReader(</span>
-<span class="fc bfc" id="L88" title="All 2 branches covered.">					new InputStreamReader(is, (charset != null) ? charset : Charset.defaultCharset().name()));</span>
-<span class="nc" id="L89">		} catch (UnsupportedEncodingException e) {</span>
-<span class="nc" id="L90">			throw new RuntimeException(&quot;Invalid charset provided&quot;, e);</span>
-<span class="fc" id="L91">		}</span>
-<span class="fc" id="L92">		this.ps = ps;</span>
-<span class="fc" id="L93">		this.stdrpt = option.getStdrpt();</span>
-<span class="fc" id="L94">	}</span>
+<span class="fc" id="L88">			this.br = new BufferedReader(</span>
+<span class="fc bfc" id="L89" title="All 2 branches covered.">					new InputStreamReader(is, (charset != null) ? charset : Charset.defaultCharset().name()));</span>
+<span class="nc" id="L90">		} catch (UnsupportedEncodingException e) {</span>
+<span class="nc" id="L91">			throw new RuntimeException(&quot;Invalid charset provided&quot;, e);</span>
+<span class="fc" id="L92">		}</span>
+<span class="fc" id="L93">		this.ps = ps;</span>
+<span class="fc" id="L94">		this.stdrpt = option.getStdrpt();</span>
+<span class="fc" id="L95">	}</span>
 
 	public void managePipe(ExitStatus exitStatus) throws IOException {
-<span class="fc" id="L97">		final boolean noStdErr = option.isTrue(CliFlag.PIPENOSTDERR);</span>
+<span class="fc" id="L98">		final boolean noStdErr = option.isTrue(CliFlag.PIPENOSTDERR);</span>
 		// https://github.com/plantuml/plantuml/issues/2820
 		// --no-error-image (alias -noerror) was only ever wired to the file-based
 		// rendering path (see Run.java / SourceFileReaderAbstract): it never suppressed
 		// the error image in -pipe mode, making it a silent no-op there. -pipeNoStderr
 		// already implies suppressing the error image, so fold both into one flag.
-<span class="fc bfc" id="L103" title="All 4 branches covered.">		final boolean noErrorImage = noStdErr || option.isTrue(CliFlag.NO_ERROR_IMAGE);</span>
+<span class="fc bfc" id="L104" title="All 4 branches covered.">		final boolean noErrorImage = noStdErr || option.isTrue(CliFlag.NO_ERROR_IMAGE);</span>
 
-<span class="fc bfc" id="L105" title="All 2 branches covered.">		for (String source = readFirstDiagram(); source != null; source = readSubsequentDiagram()) {</span>
-<span class="fc" id="L106">			final Defines defines = option.getDefaultDefines();</span>
-<span class="fc bfc" id="L107" title="All 2 branches covered.">			final SFile newCurrentDir = option.getFileDir() == null ? null : new SFile(option.getFileDir());</span>
-<span class="fc" id="L108">			final SourceStringReader sourceStringReader = new SourceStringReader(defines, source, UTF_8,</span>
-<span class="fc" id="L109">					option.getConfig(), newCurrentDir);</span>
+<span class="fc bfc" id="L106" title="All 2 branches covered.">		for (String source = readFirstDiagram(); source != null; source = readSubsequentDiagram()) {</span>
+<span class="fc" id="L107">			final Defines defines = option.getDefaultDefines();</span>
+<span class="fc bfc" id="L108" title="All 2 branches covered.">			final SFile newCurrentDir = option.getFileDir() == null ? null : new SFile(option.getFileDir());</span>
+<span class="fc" id="L109">			final SourceStringReader sourceStringReader = new SourceStringReader(defines, source, UTF_8,</span>
+<span class="fc" id="L110">					option.getConfig(), newCurrentDir);</span>
 
-<span class="fc" id="L111">			sourceStringReader.updateStatus(exitStatus);</span>
-<span class="fc" id="L112">			exitStatus.goesHasFiles();</span>
+<span class="fc" id="L112">			sourceStringReader.updateStatus(exitStatus);</span>
+<span class="fc" id="L113">			exitStatus.goesHasFiles();</span>
 
-<span class="fc bfc" id="L114" title="All 2 branches covered.">			if (option.isTrue(CliFlag.COMPUTE_URL))</span>
-<span class="fc" id="L115">				computeUrlForDiagram(sourceStringReader);</span>
-<span class="fc bfc" id="L116" title="All 2 branches covered.">			else if (option.isTrue(CliFlag.SYNTAX))</span>
-<span class="fc" id="L117">				syntaxCheckDiagram(sourceStringReader, exitStatus);</span>
-<span class="fc bfc" id="L118" title="All 2 branches covered.">			else if (option.isTrue(CliFlag.PIPEMAP))</span>
-<span class="fc" id="L119">				createPipeMapForDiagram(sourceStringReader, exitStatus);</span>
+<span class="fc bfc" id="L115" title="All 2 branches covered.">			if (option.isTrue(CliFlag.COMPUTE_URL))</span>
+<span class="fc" id="L116">				computeUrlForDiagram(sourceStringReader);</span>
+<span class="fc bfc" id="L117" title="All 2 branches covered.">			else if (option.isTrue(CliFlag.SYNTAX))</span>
+<span class="fc" id="L118">				syntaxCheckDiagram(sourceStringReader, exitStatus);</span>
+<span class="fc bfc" id="L119" title="All 2 branches covered.">			else if (option.isTrue(CliFlag.PIPEMAP))</span>
+<span class="fc" id="L120">				createPipeMapForDiagram(sourceStringReader, exitStatus);</span>
 			else
-<span class="fc" id="L121">				generateDiagram(sourceStringReader, exitStatus, noStdErr, noErrorImage);</span>
+<span class="fc" id="L122">				generateDiagram(sourceStringReader, exitStatus, noStdErr, noErrorImage);</span>
 
-<span class="fc" id="L123">			ps.flush();</span>
+<span class="fc" id="L124">			ps.flush();</span>
 		}
-<span class="fc" id="L125">	}</span>
+<span class="fc" id="L126">	}</span>
 
 	private void generateDiagram(SourceStringReader sourceStringReader, ExitStatus exitStatus, boolean noStdErr,
 			boolean noErrorImage) throws IOException {
 		// Either flag requires buffering the image first, so that it can be dropped
 		// instead of streamed straight to stdout once we know the diagram is an error.
-<span class="fc bfc" id="L131" title="All 4 branches covered.">		final boolean buffer = noStdErr || noErrorImage;</span>
-<span class="fc bfc" id="L132" title="All 2 branches covered.">		final OutputStream os = buffer ? new ByteArrayOutputStream() : ps;</span>
-<span class="fc" id="L133">		final DiagramDescription result = sourceStringReader.outputImage(os, option.getImageIndex(),</span>
-<span class="fc" id="L134">				option.getFileFormatOption());</span>
+<span class="fc bfc" id="L132" title="All 4 branches covered.">		final boolean buffer = noStdErr || noErrorImage;</span>
+<span class="fc bfc" id="L133" title="All 2 branches covered.">		final OutputStream os = buffer ? new ByteArrayOutputStream() : ps;</span>
+<span class="fc" id="L134">		final DiagramDescription result = sourceStringReader.outputImage(os, option.getImageIndex(),</span>
+<span class="fc" id="L135">				option.getFileFormatOption());</span>
 
 		// A diagram can parse fine and still fail to render (GraphViz/dot crashing,
 		// timing out, or returning something PlantUML cannot use): that failure is
@@ -139,62 +140,62 @@ public class Pipe {
 		// the real diagram and tags it with a non-OK status. -pipe is the exact use case
 		// from the original report (PlantUML driven from another process), so it must
 		// not exit 0 just because *something* got written to stdout.
-<span class="pc bpc" id="L142" title="1 of 4 branches missed.">		if (result != null &amp;&amp; result.getImageData() != null</span>
-<span class="fc bfc" id="L143" title="All 2 branches covered.">				&amp;&amp; ExitStatus.isErrorStatus(result.getImageData().getStatus()))</span>
-<span class="fc" id="L144">			exitStatus.goesHasErrors();</span>
+<span class="pc bpc" id="L143" title="1 of 4 branches missed.">		if (result != null &amp;&amp; result.getImageData() != null</span>
+<span class="fc bfc" id="L144" title="All 2 branches covered.">				&amp;&amp; ExitStatus.isErrorStatus(result.getImageData().getStatus()))</span>
+<span class="fc" id="L145">			exitStatus.goesHasErrors();</span>
 
 		// Only -pipeNoStderr reroutes the per-diagram info line away from stderr: that
 		// is specifically what its name promises, and --no-error-image alone makes no
 		// claim about stderr, so it must not change where this goes.
-<span class="fc bfc" id="L149" title="All 2 branches covered.">		printInfo(noStdErr ? ps : err, sourceStringReader);</span>
-<span class="fc bfc" id="L150" title="All 2 branches covered.">		if (noStdErr == false)</span>
-<span class="fc" id="L151">			errorLine(sourceStringReader);</span>
-<span class="pc bpc" id="L152" title="1 of 4 branches missed.">		if (result == null || &quot;(error)&quot;.equalsIgnoreCase(result.getDescription()) == false) {</span>
-<span class="fc bfc" id="L153" title="All 2 branches covered.">			if (buffer) {</span>
-<span class="fc" id="L154">				final ByteArrayOutputStream baos = (ByteArrayOutputStream) os;</span>
-<span class="fc" id="L155">				baos.close();</span>
-<span class="fc" id="L156">				ps.write(baos.toByteArray());</span>
+<span class="fc bfc" id="L150" title="All 2 branches covered.">		printInfo(noStdErr ? ps : err, sourceStringReader);</span>
+<span class="fc bfc" id="L151" title="All 2 branches covered.">		if (noStdErr == false)</span>
+<span class="fc" id="L152">			errorLine(sourceStringReader);</span>
+<span class="pc bpc" id="L153" title="1 of 4 branches missed.">		if (result == null || &quot;(error)&quot;.equalsIgnoreCase(result.getDescription()) == false) {</span>
+<span class="fc bfc" id="L154" title="All 2 branches covered.">			if (buffer) {</span>
+<span class="fc" id="L155">				final ByteArrayOutputStream baos = (ByteArrayOutputStream) os;</span>
+<span class="fc" id="L156">				baos.close();</span>
+<span class="fc" id="L157">				ps.write(baos.toByteArray());</span>
 			}
 		}
-<span class="fc bfc" id="L159" title="All 2 branches covered.">		if (option.getString(CliFlag.PIPEDELIMITOR) != null)</span>
-<span class="fc" id="L160">			ps.println(option.getString(CliFlag.PIPEDELIMITOR));</span>
+<span class="fc bfc" id="L160" title="All 2 branches covered.">		if (option.getString(CliFlag.PIPEDELIMITOR) != null)</span>
+<span class="fc" id="L161">			ps.println(option.getString(CliFlag.PIPEDELIMITOR));</span>
 
-<span class="fc" id="L162">	}</span>
+<span class="fc" id="L163">	}</span>
 
 	private void createPipeMapForDiagram(SourceStringReader sourceStringReader, ExitStatus exitStatus)
 			throws IOException {
-<span class="fc" id="L166">		final String result = sourceStringReader.getCMapData(option.getImageIndex(),</span>
+<span class="fc" id="L167">		final String result = sourceStringReader.getCMapData(option.getImageIndex(),</span>
 				new FileFormatOption(FileFormat.PNG));
 		// https://forum.plantuml.net/10049/2019-pipemap-diagrams-containing-links-give-zero-exit-code
 		// We don't check errors
-<span class="fc bfc" id="L170" title="All 2 branches covered.">		if (result == null) {</span>
+<span class="fc bfc" id="L171" title="All 2 branches covered.">		if (result == null) {</span>
 //			final CMapData empty = new CMapData();
 //			ps.println(empty.asString(&quot;plantuml&quot;));
-<span class="fc" id="L173">			ps.println();</span>
+<span class="fc" id="L174">			ps.println();</span>
 		} else
-<span class="fc" id="L175">			ps.println(result);</span>
+<span class="fc" id="L176">			ps.println(result);</span>
 
-<span class="fc" id="L177">	}</span>
+<span class="fc" id="L178">	}</span>
 
 	private void computeUrlForDiagram(SourceStringReader sourceStringReader) throws IOException {
-<span class="fc bfc" id="L180" title="All 2 branches covered.">		for (BlockUml s : sourceStringReader.getBlocks())</span>
-<span class="fc" id="L181">			ps.println(s.getEncodedUrl());</span>
+<span class="fc bfc" id="L181" title="All 2 branches covered.">		for (BlockUml s : sourceStringReader.getBlocks())</span>
+<span class="fc" id="L182">			ps.println(s.getEncodedUrl());</span>
 
-<span class="fc" id="L183">	}</span>
+<span class="fc" id="L184">	}</span>
 
 	private void syntaxCheckDiagram(SourceStringReader sourceStringReader, ExitStatus exitStatus) {
-<span class="fc" id="L186">		final Diagram system = sourceStringReader.getBlocks().get(0).getDiagram();</span>
-<span class="fc bfc" id="L187" title="All 2 branches covered.">		if (system instanceof TitledDiagram) {</span>
-<span class="fc" id="L188">			ps.println(((TitledDiagram) system).getDiagramType().name());</span>
-<span class="fc" id="L189">			ps.println(system.getDescription());</span>
-<span class="pc bpc" id="L190" title="3 of 4 branches missed.">		} else if (system instanceof PSystemError || system instanceof PSystemUnsupported) {</span>
-<span class="fc" id="L191">			exitStatus.goesHasErrors();</span>
-<span class="fc" id="L192">			stdrpt.printInfo(ps, system);</span>
+<span class="fc" id="L187">		final Diagram system = sourceStringReader.getBlocks().get(0).getDiagram();</span>
+<span class="fc bfc" id="L188" title="All 2 branches covered.">		if (system instanceof TitledDiagram) {</span>
+<span class="fc" id="L189">			ps.println(((TitledDiagram) system).getDiagramType().name());</span>
+<span class="fc" id="L190">			ps.println(system.getDescription());</span>
+<span class="pc bpc" id="L191" title="3 of 4 branches missed.">		} else if (system instanceof PSystemError || system instanceof PSystemUnsupported) {</span>
+<span class="fc" id="L192">			exitStatus.goesHasErrors();</span>
+<span class="fc" id="L193">			stdrpt.printInfo(ps, system);</span>
 		} else {
-<span class="nc" id="L194">			ps.println(&quot;OTHER&quot;);</span>
-<span class="nc" id="L195">			ps.println(system.getDescription());</span>
+<span class="nc" id="L195">			ps.println(&quot;OTHER&quot;);</span>
+<span class="nc" id="L196">			ps.println(system.getDescription());</span>
 		}
-<span class="fc" id="L197">	}</span>
+<span class="fc" id="L198">	}</span>
 
 	/**
 	 * Human readable &quot;Error line N&quot; after the machine oriented block of printInfo(),
@@ -203,102 +204,102 @@ public class Pipe {
 	 * the input, as in file mode.
 	 */
 	private void errorLine(final SourceStringReader sourceStringReader) {
-<span class="fc" id="L206">		final List&lt;BlockUml&gt; blocks = sourceStringReader.getBlocks();</span>
-<span class="pc bpc" id="L207" title="1 of 2 branches missed.">		if (blocks.size() == 0)</span>
-<span class="nc" id="L208">			return;</span>
+<span class="fc" id="L207">		final List&lt;BlockUml&gt; blocks = sourceStringReader.getBlocks();</span>
+<span class="pc bpc" id="L208" title="1 of 2 branches missed.">		if (blocks.size() == 0)</span>
+<span class="nc" id="L209">			return;</span>
 
-<span class="fc" id="L210">		final Diagram diagram = blocks.get(0).getDiagram();</span>
-<span class="fc bfc" id="L211" title="All 2 branches covered.">		if (diagram instanceof PSystemError)</span>
-<span class="fc" id="L212">			stdrpt.errorLine(diagramOffset + ((PSystemError) diagram).getLineLocation().getPosition(), null);</span>
-<span class="fc" id="L213">	}</span>
+<span class="fc" id="L211">		final Diagram diagram = blocks.get(0).getDiagram();</span>
+<span class="fc bfc" id="L212" title="All 2 branches covered.">		if (diagram instanceof PSystemError)</span>
+<span class="fc" id="L213">			stdrpt.errorLine(diagramOffset + ((PSystemError) diagram).getLineLocation().getPosition(), null);</span>
+<span class="fc" id="L214">	}</span>
 
 	private void printInfo(final PrintStream output, final SourceStringReader sourceStringReader) {
-<span class="fc" id="L216">		final List&lt;BlockUml&gt; blocks = sourceStringReader.getBlocks();</span>
-<span class="pc bpc" id="L217" title="1 of 2 branches missed.">		if (blocks.size() == 0)</span>
-<span class="nc" id="L218">			stdrpt.printInfo(output, null);</span>
+<span class="fc" id="L217">		final List&lt;BlockUml&gt; blocks = sourceStringReader.getBlocks();</span>
+<span class="pc bpc" id="L218" title="1 of 2 branches missed.">		if (blocks.size() == 0)</span>
+<span class="nc" id="L219">			stdrpt.printInfo(output, null);</span>
 		else
-<span class="fc" id="L220">			stdrpt.printInfo(output, blocks.get(0).getDiagram());</span>
+<span class="fc" id="L221">			stdrpt.printInfo(output, blocks.get(0).getDiagram());</span>
 
-<span class="fc" id="L222">	}</span>
+<span class="fc" id="L223">	}</span>
 
 	String readFirstDiagram() throws IOException {
-<span class="fc" id="L225">		return readSingleDiagram(true);</span>
+<span class="fc" id="L226">		return readSingleDiagram(true);</span>
 	}
 
 	String readSubsequentDiagram() throws IOException {
-<span class="fc" id="L229">		return readSingleDiagram(false);</span>
+<span class="fc" id="L230">		return readSingleDiagram(false);</span>
 	}
 
 	String readSingleDiagram(boolean unmarkedAllowed) throws IOException {
-<span class="fc" id="L233">		State state = State.NO_CONTENT;</span>
-<span class="fc" id="L234">		String expectedEnd = null;</span>
-<span class="fc" id="L235">		final StringBuilder sb = new StringBuilder();</span>
+<span class="fc" id="L234">		State state = State.NO_CONTENT;</span>
+<span class="fc" id="L235">		String expectedEnd = null;</span>
+<span class="fc" id="L236">		final StringBuilder sb = new StringBuilder();</span>
 
-<span class="fc" id="L237">		int firstLine = -1;</span>
+<span class="fc" id="L238">		int firstLine = -1;</span>
 		String line;
-<span class="fc bfc" id="L239" title="All 4 branches covered.">		while (state != State.COMPLETE &amp;&amp; (line = br.readLine()) != null) {</span>
-<span class="fc" id="L240">			linesRead++;</span>
+<span class="fc bfc" id="L240" title="All 4 branches covered.">		while (state != State.COMPLETE &amp;&amp; (line = br.readLine()) != null) {</span>
+<span class="fc" id="L241">			linesRead++;</span>
 
-<span class="fc bfc" id="L242" title="All 2 branches covered.">			if (line.startsWith(&quot;@@@format &quot;)) {</span>
-<span class="fc" id="L243">				manageFormat(line);</span>
+<span class="fc bfc" id="L243" title="All 2 branches covered.">			if (line.startsWith(&quot;@@@format &quot;)) {</span>
+<span class="fc" id="L244">				manageFormat(line);</span>
 			} else {
-<span class="fc bfc" id="L245" title="All 4 branches covered.">				if (state == State.NO_CONTENT &amp;&amp; line.trim().length() &gt; 0) {</span>
-<span class="fc" id="L246">					state = State.START_MARK_NOT_FOUND;</span>
-<span class="fc" id="L247">					firstLine = linesRead - 1;</span>
+<span class="fc bfc" id="L246" title="All 4 branches covered.">				if (state == State.NO_CONTENT &amp;&amp; line.trim().length() &gt; 0) {</span>
+<span class="fc" id="L247">					state = State.START_MARK_NOT_FOUND;</span>
+<span class="fc" id="L248">					firstLine = linesRead - 1;</span>
 				}
 
-<span class="fc bfc" id="L250" title="All 4 branches covered.">				if (state == State.START_MARK_NOT_FOUND &amp;&amp; line.startsWith(&quot;@start&quot;)) {</span>
-<span class="fc" id="L251">					sb.setLength(0); // discard any previous input</span>
-<span class="fc" id="L252">					firstLine = linesRead - 1;</span>
-<span class="fc" id="L253">					state = State.START_MARK_FOUND;</span>
-<span class="fc" id="L254">					final Matcher m = Pattern.compile(&quot;@start([A-Za-z]*)&quot;).matcher(line);</span>
-<span class="fc bfc" id="L255" title="All 2 branches covered.">					if (m.matches())</span>
-<span class="fc" id="L256">						expectedEnd = &quot;@end&quot; + m.group(1);</span>
+<span class="fc bfc" id="L251" title="All 4 branches covered.">				if (state == State.START_MARK_NOT_FOUND &amp;&amp; line.startsWith(&quot;@start&quot;)) {</span>
+<span class="fc" id="L252">					sb.setLength(0); // discard any previous input</span>
+<span class="fc" id="L253">					firstLine = linesRead - 1;</span>
+<span class="fc" id="L254">					state = State.START_MARK_FOUND;</span>
+<span class="fc" id="L255">					final Matcher m = Pattern.compile(&quot;@start([A-Za-z]*)&quot;).matcher(line);</span>
+<span class="fc bfc" id="L256" title="All 2 branches covered.">					if (m.matches())</span>
+<span class="fc" id="L257">						expectedEnd = &quot;@end&quot; + m.group(1);</span>
 					else
-<span class="fc" id="L258">						expectedEnd = &quot;@end&quot;;</span>
+<span class="fc" id="L259">						expectedEnd = &quot;@end&quot;;</span>
 
-<span class="fc bfc" id="L260" title="All 4 branches covered.">				} else if (state == State.START_MARK_FOUND &amp;&amp; line.startsWith(expectedEnd)) {</span>
-<span class="fc" id="L261">					state = State.COMPLETE;</span>
+<span class="fc bfc" id="L261" title="All 4 branches covered.">				} else if (state == State.START_MARK_FOUND &amp;&amp; line.startsWith(expectedEnd)) {</span>
+<span class="fc" id="L262">					state = State.COMPLETE;</span>
 				}
 
-<span class="fc bfc" id="L264" title="All 2 branches covered.">				if (state != State.NO_CONTENT)</span>
-<span class="fc" id="L265">					sb.append(line).append(&quot;\n&quot;);</span>
+<span class="fc bfc" id="L265" title="All 2 branches covered.">				if (state != State.NO_CONTENT)</span>
+<span class="fc" id="L266">					sb.append(line).append(&quot;\n&quot;);</span>
 
 			}
 		}
 
-<span class="pc bpc" id="L270" title="1 of 5 branches missed.">		switch (state) {</span>
+<span class="pc bpc" id="L271" title="1 of 5 branches missed.">		switch (state) {</span>
 		case NO_CONTENT:
-<span class="fc" id="L272">			return null;</span>
+<span class="fc" id="L273">			return null;</span>
 		case START_MARK_NOT_FOUND:
 			// The &quot;@startuml&quot; added here is line 0 of the diagram
-<span class="fc" id="L275">			diagramOffset = firstLine - 1;</span>
-<span class="fc bfc" id="L276" title="All 2 branches covered.">			return (unmarkedAllowed) ? &quot;@startuml\n&quot; + sb.toString() + &quot;@enduml\n&quot; : null;</span>
+<span class="fc" id="L276">			diagramOffset = firstLine - 1;</span>
+<span class="fc bfc" id="L277" title="All 2 branches covered.">			return (unmarkedAllowed) ? &quot;@startuml\n&quot; + sb.toString() + &quot;@enduml\n&quot; : null;</span>
 		case START_MARK_FOUND:
-<span class="fc" id="L278">			diagramOffset = firstLine;</span>
-<span class="fc" id="L279">			return sb.toString() + expectedEnd;</span>
+<span class="fc" id="L279">			diagramOffset = firstLine;</span>
+<span class="fc" id="L280">			return sb.toString() + expectedEnd;</span>
 		case COMPLETE:
-<span class="fc" id="L281">			diagramOffset = firstLine;</span>
-<span class="fc" id="L282">			return sb.toString();</span>
+<span class="fc" id="L282">			diagramOffset = firstLine;</span>
+<span class="fc" id="L283">			return sb.toString();</span>
 		default:
-<span class="nc" id="L284">			throw new IllegalStateException(&quot;Unexpected value: &quot; + state);</span>
+<span class="nc" id="L285">			throw new IllegalStateException(&quot;Unexpected value: &quot; + state);</span>
 		}
 	}
 
 	void manageFormat(String s) {
-<span class="fc" id="L289">		s = s.toLowerCase();</span>
-<span class="fc bfc" id="L290" title="All 2 branches covered.">		if (s.contains(&quot;png&quot;))</span>
-<span class="fc" id="L291">			option.setFileFormatOption(new FileFormatOption(FileFormat.PNG));</span>
-<span class="fc bfc" id="L292" title="All 2 branches covered.">		else if (s.contains(&quot;svg&quot;))</span>
-<span class="fc" id="L293">			option.setFileFormatOption(new FileFormatOption(FileFormat.SVG));</span>
-<span class="fc bfc" id="L294" title="All 2 branches covered.">		else if (s.contains(&quot;atxt&quot;))</span>
-<span class="fc" id="L295">			option.setFileFormatOption(new FileFormatOption(FileFormat.ATXT));</span>
-<span class="fc bfc" id="L296" title="All 2 branches covered.">		else if (s.contains(&quot;utxt&quot;))</span>
-<span class="fc" id="L297">			option.setFileFormatOption(new FileFormatOption(FileFormat.UTXT));</span>
-<span class="fc" id="L298">	}</span>
+<span class="fc" id="L290">		s = s.toLowerCase(Locale.ENGLISH);</span>
+<span class="fc bfc" id="L291" title="All 2 branches covered.">		if (s.contains(&quot;png&quot;))</span>
+<span class="fc" id="L292">			option.setFileFormatOption(new FileFormatOption(FileFormat.PNG));</span>
+<span class="fc bfc" id="L293" title="All 2 branches covered.">		else if (s.contains(&quot;svg&quot;))</span>
+<span class="fc" id="L294">			option.setFileFormatOption(new FileFormatOption(FileFormat.SVG));</span>
+<span class="fc bfc" id="L295" title="All 2 branches covered.">		else if (s.contains(&quot;atxt&quot;))</span>
+<span class="fc" id="L296">			option.setFileFormatOption(new FileFormatOption(FileFormat.ATXT));</span>
+<span class="fc bfc" id="L297" title="All 2 branches covered.">		else if (s.contains(&quot;utxt&quot;))</span>
+<span class="fc" id="L298">			option.setFileFormatOption(new FileFormatOption(FileFormat.UTXT));</span>
+<span class="fc" id="L299">	}</span>
 
-<span class="fc" id="L300">	enum State {</span>
-<span class="fc" id="L301">		NO_CONTENT, START_MARK_NOT_FOUND, START_MARK_FOUND, COMPLETE</span>
+<span class="fc" id="L301">	enum State {</span>
+<span class="fc" id="L302">		NO_CONTENT, START_MARK_NOT_FOUND, START_MARK_FOUND, COMPLETE</span>
 	}
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

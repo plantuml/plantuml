@@ -47,63 +47,63 @@ import net.sourceforge.plantuml.klimt.geom.XPoint2D;
 
 public class GitCurve {
 
-<span class="nc" id="L50">	private final List&lt;XPoint2D&gt; points = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L50">	private final List&lt;XPoint2D&gt; points = new ArrayList&lt;&gt;();</span>
 
 	private final Mirror xMirror;
 
 	private final XPoint2D sp;
 	private final XPoint2D ep;
 
-<span class="nc" id="L57">	public GitCurve(ST_Agedgeinfo_t data, Mirror xMirror) {</span>
-<span class="nc" id="L58">		this.xMirror = xMirror;</span>
-<span class="nc" id="L59">		final ST_splines splines = data.spl;</span>
-<span class="nc bnc" id="L60" title="All 2 branches missed.">		if (splines.size != 1)</span>
+<span class="fc" id="L57">	public GitCurve(ST_Agedgeinfo_t data, Mirror xMirror) {</span>
+<span class="fc" id="L58">		this.xMirror = xMirror;</span>
+<span class="fc" id="L59">		final ST_splines splines = data.spl;</span>
+<span class="pc bpc" id="L60" title="1 of 2 branches missed.">		if (splines.size != 1)</span>
 <span class="nc" id="L61">			throw new IllegalStateException();</span>
 
-<span class="nc" id="L63">		final ST_bezier beziers = splines.list.get__(0);</span>
-<span class="nc bnc" id="L64" title="All 2 branches missed.">		for (int i = 0; i &lt; beziers.size; i++) {</span>
-<span class="nc" id="L65">			final XPoint2D pt = getPoint(splines, i);</span>
-<span class="nc" id="L66">			points.add(pt);</span>
+<span class="fc" id="L63">		final ST_bezier beziers = splines.list.get__(0);</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">		for (int i = 0; i &lt; beziers.size; i++) {</span>
+<span class="fc" id="L65">			final XPoint2D pt = getPoint(splines, i);</span>
+<span class="fc" id="L66">			points.add(pt);</span>
 		}
 
-<span class="nc bnc" id="L69" title="All 4 branches missed.">		if (beziers.sp.x == 0 &amp;&amp; beziers.sp.y == 0)</span>
-<span class="nc" id="L70">			sp = null;</span>
+<span class="pc bpc" id="L69" title="2 of 4 branches missed.">		if (beziers.sp.x == 0 &amp;&amp; beziers.sp.y == 0)</span>
+<span class="fc" id="L70">			sp = null;</span>
 		else
 <span class="nc" id="L72">			sp = new XPoint2D(beziers.sp.x, beziers.sp.y);</span>
 
-<span class="nc bnc" id="L74" title="All 4 branches missed.">		if (beziers.ep.x == 0 &amp;&amp; beziers.ep.y == 0)</span>
+<span class="pc bpc" id="L74" title="3 of 4 branches missed.">		if (beziers.ep.x == 0 &amp;&amp; beziers.ep.y == 0)</span>
 <span class="nc" id="L75">			ep = null;</span>
 		else
-<span class="nc" id="L77">			ep = new XPoint2D(beziers.ep.x, beziers.ep.y);</span>
+<span class="fc" id="L77">			ep = new XPoint2D(beziers.ep.x, beziers.ep.y);</span>
 
-<span class="nc" id="L79">	}</span>
+<span class="fc" id="L79">	}</span>
 
 	private XPoint2D getPoint(ST_splines splines, int i) {
-<span class="nc" id="L82">		final ST_bezier beziers = splines.list.get__(0);</span>
-<span class="nc" id="L83">		final ST_pointf pt = beziers.list.get__(i);</span>
-<span class="nc" id="L84">		return new XPoint2D(pt.x, pt.y);</span>
+<span class="fc" id="L82">		final ST_bezier beziers = splines.list.get__(0);</span>
+<span class="fc" id="L83">		final ST_pointf pt = beziers.list.get__(i);</span>
+<span class="fc" id="L84">		return new XPoint2D(pt.x, pt.y);</span>
 	}
 
 	public void drawCurve(HColor color, UGraphic ug) {
-<span class="nc" id="L88">		ug = ug.apply(new UStroke(2, 2, 1));</span>
-<span class="nc" id="L89">		final UPath path = UPath.none();</span>
+<span class="fc" id="L88">		ug = ug.apply(new UStroke(2, 2, 1));</span>
+<span class="fc" id="L89">		final UPath path = UPath.none();</span>
 
-<span class="nc" id="L91">		path.moveTo(xMirror.invGit(points.get(0)));</span>
+<span class="fc" id="L91">		path.moveTo(xMirror.invGit(points.get(0)));</span>
 
-<span class="nc bnc" id="L93" title="All 2 branches missed.">		for (int i = 1; i &lt; points.size(); i += 3) {</span>
-<span class="nc" id="L94">			final XPoint2D pt2 = xMirror.invGit(points.get(i));</span>
-<span class="nc" id="L95">			final XPoint2D pt3 = xMirror.invGit(points.get(i + 1));</span>
-<span class="nc" id="L96">			final XPoint2D pt4 = xMirror.invGit(points.get(i + 2));</span>
-<span class="nc" id="L97">			path.cubicTo(pt2, pt3, pt4);</span>
+<span class="fc bfc" id="L93" title="All 2 branches covered.">		for (int i = 1; i &lt; points.size(); i += 3) {</span>
+<span class="fc" id="L94">			final XPoint2D pt2 = xMirror.invGit(points.get(i));</span>
+<span class="fc" id="L95">			final XPoint2D pt3 = xMirror.invGit(points.get(i + 1));</span>
+<span class="fc" id="L96">			final XPoint2D pt4 = xMirror.invGit(points.get(i + 2));</span>
+<span class="fc" id="L97">			path.cubicTo(pt2, pt3, pt4);</span>
 		}
-<span class="nc" id="L99">		ug.draw(path);</span>
+<span class="fc" id="L99">		ug.draw(path);</span>
 
-<span class="nc bnc" id="L101" title="All 2 branches missed.">		if (ep != null) {</span>
-<span class="nc" id="L102">			final XPoint2D last = xMirror.invGit(points.get(points.size() - 1));</span>
-<span class="nc" id="L103">			final XPoint2D trueEp = xMirror.invGit(ep);</span>
-<span class="nc" id="L104">			new Arrow(last, trueEp).drawArrow(ug.apply(color.bg()));</span>
+<span class="pc bpc" id="L101" title="1 of 2 branches missed.">		if (ep != null) {</span>
+<span class="fc" id="L102">			final XPoint2D last = xMirror.invGit(points.get(points.size() - 1));</span>
+<span class="fc" id="L103">			final XPoint2D trueEp = xMirror.invGit(ep);</span>
+<span class="fc" id="L104">			new Arrow(last, trueEp).drawArrow(ug.apply(color.bg()));</span>
 		}
-<span class="nc" id="L106">	}</span>
+<span class="fc" id="L106">	}</span>
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -42,6 +42,7 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -66,57 +67,57 @@ import net.sourceforge.plantuml.utils.MyCollections;
 
 public class Emoji {
 
-<span class="fc" id="L69">	private final static Map&lt;String, Emoji&gt; ALL = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L70">	private final static Map&lt;String, Emoji&gt; ALL = new HashMap&lt;&gt;();</span>
 
 	static {
 		// ::comment when JAVA8
-<span class="pc bpc" id="L73" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
-<span class="nc" id="L74">			loadEmbeddedList();</span>
+<span class="pc bpc" id="L74" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
+<span class="nc" id="L75">			loadEmbeddedList();</span>
 		else
 		// ::done
-<span class="pc bpc" id="L77" title="1 of 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
-<span class="fc" id="L78">			final InputStream is = Dummy.class.getResourceAsStream(&quot;emoji.txt&quot;);</span>
-<span class="pc bpc" id="L79" title="1 of 2 branches missed.">			if (is != null)</span>
-<span class="fc" id="L80">				try (BufferedReader br = new BufferedReader(new InputStreamReader(is))) {</span>
-<span class="fc" id="L81">					String s = null;</span>
-<span class="fc bfc" id="L82" title="All 2 branches covered.">					while ((s = br.readLine()) != null)</span>
-<span class="fc" id="L83">						new Emoji(s);</span>
+<span class="pc bpc" id="L78" title="1 of 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
+<span class="fc" id="L79">			final InputStream is = Dummy.class.getResourceAsStream(&quot;emoji.txt&quot;);</span>
+<span class="pc bpc" id="L80" title="1 of 2 branches missed.">			if (is != null)</span>
+<span class="fc" id="L81">				try (BufferedReader br = new BufferedReader(new InputStreamReader(is))) {</span>
+<span class="fc" id="L82">					String s = null;</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">					while ((s = br.readLine()) != null)</span>
+<span class="fc" id="L84">						new Emoji(s);</span>
 
-<span class="nc" id="L85">				} catch (IOException e) {</span>
-<span class="nc" id="L86">					Logme.error(e);</span>
-<span class="fc" id="L87">				}</span>
+<span class="nc" id="L86">				} catch (IOException e) {</span>
+<span class="nc" id="L87">					Logme.error(e);</span>
+<span class="fc" id="L88">				}</span>
 		}
 	}
 
 	// ::comment when JAVA8
 	// The C build embeds the list (emoji.txt) and the SVG files in the executable
 	private static void loadEmbeddedList() {
-<span class="nc" id="L94">		final String all = embeddedText(&quot;emoji/emoji.txt&quot;, false);</span>
-<span class="nc bnc" id="L95" title="All 2 branches missed.">		if (all == null)</span>
-<span class="nc" id="L96">			return;</span>
-<span class="nc bnc" id="L97" title="All 2 branches missed.">		for (String line : all.split(&quot;\n&quot;)) {</span>
-<span class="nc" id="L98">			line = line.trim();</span>
-<span class="nc bnc" id="L99" title="All 2 branches missed.">			if (line.length() &gt; 0)</span>
-<span class="nc" id="L100">				new Emoji(line);</span>
+<span class="nc" id="L95">		final String all = embeddedText(&quot;emoji/emoji.txt&quot;, false);</span>
+<span class="nc bnc" id="L96" title="All 2 branches missed.">		if (all == null)</span>
+<span class="nc" id="L97">			return;</span>
+<span class="nc bnc" id="L98" title="All 2 branches missed.">		for (String line : all.split(&quot;\n&quot;)) {</span>
+<span class="nc" id="L99">			line = line.trim();</span>
+<span class="nc bnc" id="L100" title="All 2 branches missed.">			if (line.length() &gt; 0)</span>
+<span class="nc" id="L101">				new Emoji(line);</span>
 		}
-<span class="nc" id="L102">	}</span>
+<span class="nc" id="L103">	}</span>
 
 	private static String embeddedText(String name, boolean firstLineOnly) {
-<span class="nc" id="L105">		final byte[] data = EmbeddedFiles.read(name);</span>
-<span class="nc bnc" id="L106" title="All 2 branches missed.">		if (data == null)</span>
-<span class="nc" id="L107">			return null;</span>
-<span class="nc" id="L108">		final StringBuilder sb = new StringBuilder();</span>
-<span class="nc bnc" id="L109" title="All 2 branches missed.">		for (byte b : data) {</span>
-<span class="nc bnc" id="L110" title="All 4 branches missed.">			if (firstLineOnly &amp;&amp; b == '\n')</span>
-<span class="nc" id="L111">				break;</span>
-<span class="nc" id="L112">			sb.append((char) (b &amp; 0xFF));</span>
+<span class="nc" id="L106">		final byte[] data = EmbeddedFiles.read(name);</span>
+<span class="nc bnc" id="L107" title="All 2 branches missed.">		if (data == null)</span>
+<span class="nc" id="L108">			return null;</span>
+<span class="nc" id="L109">		final StringBuilder sb = new StringBuilder();</span>
+<span class="nc bnc" id="L110" title="All 2 branches missed.">		for (byte b : data) {</span>
+<span class="nc bnc" id="L111" title="All 4 branches missed.">			if (firstLineOnly &amp;&amp; b == '\n')</span>
+<span class="nc" id="L112">				break;</span>
+<span class="nc" id="L113">			sb.append((char) (b &amp; 0xFF));</span>
 		}
-<span class="nc" id="L114">		return sb.toString();</span>
+<span class="nc" id="L115">		return sb.toString();</span>
 	}
 	// ::done
 
 	public static Map&lt;String, Emoji&gt; getAll() {
-<span class="nc" id="L119">		return MyCollections.unmodifiableMap(new TreeMap&lt;&gt;(ALL));</span>
+<span class="fc" id="L120">		return MyCollections.unmodifiableMap(new TreeMap&lt;&gt;(ALL));</span>
 	}
 
 	private ISvgSpriteParser parser;
@@ -124,61 +125,61 @@ public class Emoji {
 	private final String unicode;
 	private final String shortcut;
 
-<span class="fc" id="L127">	private Emoji(String unicode) {</span>
-<span class="fc" id="L128">		final int x = unicode.indexOf(';');</span>
-<span class="fc bfc" id="L129" title="All 2 branches covered.">		if (x == -1) {</span>
-<span class="fc" id="L130">			this.shortcut = null;</span>
+<span class="fc" id="L128">	private Emoji(String unicode) {</span>
+<span class="fc" id="L129">		final int x = unicode.indexOf(';');</span>
+<span class="fc bfc" id="L130" title="All 2 branches covered.">		if (x == -1) {</span>
+<span class="fc" id="L131">			this.shortcut = null;</span>
 		} else {
-<span class="fc" id="L132">			this.shortcut = unicode.substring(x + 1);</span>
-<span class="pc bpc" id="L133" title="3 of 4 branches missed.">			if (!TeaVM.isTeaVM() || TeaVM.isC()) {</span>
-<span class="fc" id="L134">				ALL.put(this.shortcut, this);</span>
+<span class="fc" id="L133">			this.shortcut = unicode.substring(x + 1);</span>
+<span class="pc bpc" id="L134" title="3 of 4 branches missed.">			if (!TeaVM.isTeaVM() || TeaVM.isC()) {</span>
+<span class="fc" id="L135">				ALL.put(this.shortcut, this);</span>
 			}
-<span class="fc" id="L136">			unicode = unicode.substring(0, x);</span>
+<span class="fc" id="L137">			unicode = unicode.substring(0, x);</span>
 		}
-<span class="fc" id="L138">		this.unicode = unicode;</span>
-<span class="pc bpc" id="L139" title="3 of 4 branches missed.">		if (!TeaVM.isTeaVM() || TeaVM.isC()) {</span>
-<span class="fc" id="L140">			ALL.put(unicode, this);</span>
+<span class="fc" id="L139">		this.unicode = unicode;</span>
+<span class="pc bpc" id="L140" title="3 of 4 branches missed.">		if (!TeaVM.isTeaVM() || TeaVM.isC()) {</span>
+<span class="fc" id="L141">			ALL.put(unicode, this);</span>
 		}
-<span class="fc" id="L142">	}</span>
+<span class="fc" id="L143">	}</span>
 
 	public static Emoji retrieve(String name) {
 		// ::comment when JAVA8
-<span class="pc bpc" id="L146" title="3 of 4 branches missed.">		if (TeaVM.isTeaVM() &amp;&amp; TeaVM.isC() == false)</span>
-<span class="nc" id="L147">			return retrieveFromJs(name.toLowerCase());</span>
+<span class="pc bpc" id="L147" title="3 of 4 branches missed.">		if (TeaVM.isTeaVM() &amp;&amp; TeaVM.isC() == false)</span>
+<span class="nc" id="L148">			return retrieveFromJs(name.toLowerCase(Locale.ENGLISH));</span>
 		else
 			// ::done
-<span class="fc" id="L150">			return ALL.get(name.toLowerCase());</span>
+<span class="fc" id="L151">			return ALL.get(name.toLowerCase(Locale.ENGLISH));</span>
 	}
 
 	// ::comment when JAVA8
 	private static Emoji retrieveFromJs(String name) {
-<span class="nc" id="L155">		loadEmojiJsIfNeeded();</span>
-<span class="nc" id="L156">		String unicode = jsGetShortcut(name);</span>
-<span class="nc bnc" id="L157" title="All 2 branches missed.">		if (unicode == null)</span>
-<span class="nc" id="L158">			unicode = name;</span>
-<span class="nc" id="L159">		final String svgData = jsGetEmojiSvg(unicode);</span>
-<span class="nc bnc" id="L160" title="All 2 branches missed.">		if (svgData == null)</span>
-<span class="nc" id="L161">			return null;</span>
-<span class="nc" id="L162">		return new Emoji(unicode);</span>
+<span class="nc" id="L156">		loadEmojiJsIfNeeded();</span>
+<span class="nc" id="L157">		String unicode = jsGetShortcut(name);</span>
+<span class="nc bnc" id="L158" title="All 2 branches missed.">		if (unicode == null)</span>
+<span class="nc" id="L159">			unicode = name;</span>
+<span class="nc" id="L160">		final String svgData = jsGetEmojiSvg(unicode);</span>
+<span class="nc bnc" id="L161" title="All 2 branches missed.">		if (svgData == null)</span>
+<span class="nc" id="L162">			return null;</span>
+<span class="nc" id="L163">		return new Emoji(unicode);</span>
 	}
 	// ::done
 
-<span class="fc" id="L166">	private static volatile boolean emojiJsLoaded = false;</span>
+<span class="fc" id="L167">	private static volatile boolean emojiJsLoaded = false;</span>
 
 	private static void loadEmojiJsIfNeeded() {
 		// ::comment when JAVA8
-<span class="nc bnc" id="L170" title="All 2 branches missed.">		if (emojiJsLoaded)</span>
-<span class="nc" id="L171">			return;</span>
+<span class="nc bnc" id="L171" title="All 2 branches missed.">		if (emojiJsLoaded)</span>
+<span class="nc" id="L172">			return;</span>
 		// Same as themes (ThemeUtils.loadJsTheme): data that is already registered, by a
 		// bundler that inlined emoji.js or by the host (inside a Web Worker, say), is
 		// used as is, and emoji.js is only fetched when nothing is there.
 		// Never waits: when emoji.js is not loaded yet, this rendering attempt goes on
 		// without emoji and is rendered again once it is (PendingResources).
-<span class="nc bnc" id="L177" title="All 4 branches missed.">		if (jsHasEmoji() == false &amp;&amp; ScriptLoaderJs.require(&quot;emoji.js&quot;) == false)</span>
-<span class="nc" id="L178">			return;</span>
-<span class="nc" id="L179">		emojiJsLoaded = true;</span>
+<span class="nc bnc" id="L178" title="All 4 branches missed.">		if (jsHasEmoji() == false &amp;&amp; ScriptLoaderJs.require(&quot;emoji.js&quot;) == false)</span>
+<span class="nc" id="L179">			return;</span>
+<span class="nc" id="L180">		emojiJsLoaded = true;</span>
 		// ::done
-<span class="nc" id="L181">	}</span>
+<span class="nc" id="L182">	}</span>
 
 	// ::comment when JAVA8
 	// The data is read from the global object rather than from window, so that it
@@ -200,43 +201,43 @@ public class Emoji {
 	// ::done
 
 	private synchronized void loadIfNeed() throws IOException {
-<span class="fc bfc" id="L203" title="All 2 branches covered.">		if (parser != null)</span>
-<span class="fc" id="L204">			return;</span>
+<span class="fc bfc" id="L204" title="All 2 branches covered.">		if (parser != null)</span>
+<span class="fc" id="L205">			return;</span>
 
-<span class="fc" id="L206">		final List&lt;String&gt; data = new ArrayList&lt;String&gt;();</span>
-<span class="pc bpc" id="L207" title="1 of 2 branches missed.">		if (TeaVM.isC()) {</span>
+<span class="fc" id="L207">		final List&lt;String&gt; data = new ArrayList&lt;String&gt;();</span>
+<span class="pc bpc" id="L208" title="1 of 2 branches missed.">		if (TeaVM.isC()) {</span>
 			// ::comment when JAVA8
-<span class="nc" id="L209">			final String svgData = embeddedText(&quot;emoji/&quot; + unicode + &quot;.svg&quot;, true);</span>
-<span class="nc bnc" id="L210" title="All 2 branches missed.">			if (svgData != null)</span>
-<span class="nc" id="L211">				data.add(svgData);</span>
+<span class="nc" id="L210">			final String svgData = embeddedText(&quot;emoji/&quot; + unicode + &quot;.svg&quot;, true);</span>
+<span class="nc bnc" id="L211" title="All 2 branches missed.">			if (svgData != null)</span>
+<span class="nc" id="L212">				data.add(svgData);</span>
 			// ::done
-<span class="pc bpc" id="L213" title="1 of 2 branches missed.">		} else if (TeaVM.isTeaVM()) {</span>
+<span class="pc bpc" id="L214" title="1 of 2 branches missed.">		} else if (TeaVM.isTeaVM()) {</span>
 			// ::comment when JAVA8
-<span class="nc" id="L215">			final String svgData = jsGetEmojiSvg(unicode);</span>
-<span class="nc bnc" id="L216" title="All 2 branches missed.">			if (svgData != null)</span>
-<span class="nc" id="L217">				data.add(svgData);</span>
+<span class="nc" id="L216">			final String svgData = jsGetEmojiSvg(unicode);</span>
+<span class="nc bnc" id="L217" title="All 2 branches missed.">			if (svgData != null)</span>
+<span class="nc" id="L218">				data.add(svgData);</span>
 			// ::done
-<span class="nc" id="L219">		} else {</span>
-<span class="fc" id="L220">			try (BufferedReader br = new BufferedReader(</span>
-<span class="fc" id="L221">					new InputStreamReader(Dummy.class.getResourceAsStream(unicode + &quot;.svg&quot;)))) {</span>
-<span class="fc" id="L222">				final String singleLine = br.readLine();</span>
-<span class="fc" id="L223">				data.add(singleLine);</span>
+<span class="nc" id="L220">		} else {</span>
+<span class="fc" id="L221">			try (BufferedReader br = new BufferedReader(</span>
+<span class="fc" id="L222">					new InputStreamReader(Dummy.class.getResourceAsStream(unicode + &quot;.svg&quot;)))) {</span>
+<span class="fc" id="L223">				final String singleLine = br.readLine();</span>
+<span class="fc" id="L224">				data.add(singleLine);</span>
 			}
 		}
-<span class="fc" id="L226">		this.parser = SvgSpriteParserFactory.create(data, null, null);</span>
-<span class="fc" id="L227">	}</span>
+<span class="fc" id="L227">		this.parser = SvgSpriteParserFactory.create(data, null, null);</span>
+<span class="fc" id="L228">	}</span>
 
 	public void drawU(UGraphic ug, double scale, HColor colorForMonochrome) {
 		try {
-<span class="fc" id="L231">			loadIfNeed();</span>
-<span class="nc" id="L232">		} catch (IOException e) {</span>
-<span class="nc" id="L233">			Logme.error(e);</span>
-<span class="fc" id="L234">		}</span>
-<span class="fc" id="L235">		parser.drawU(ug, scale, colorForMonochrome, colorForMonochrome);</span>
-<span class="fc" id="L236">	}</span>
+<span class="fc" id="L232">			loadIfNeed();</span>
+<span class="nc" id="L233">		} catch (IOException e) {</span>
+<span class="nc" id="L234">			Logme.error(e);</span>
+<span class="fc" id="L235">		}</span>
+<span class="fc" id="L236">		parser.drawU(ug, scale, colorForMonochrome, colorForMonochrome);</span>
+<span class="fc" id="L237">	}</span>
 
 	public String getShortcut() {
-<span class="nc" id="L239">		return shortcut;</span>
+<span class="fc" id="L240">		return shortcut;</span>
 	}
 
 //	public static void main(String[] args) throws IOException {
@@ -315,4 +316,4 @@ public class Emoji {
 //	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

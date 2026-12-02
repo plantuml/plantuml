@@ -45,17 +45,17 @@ public class Commit {
 	private final String comment;
 	private final CursorPosition position;
 
-<span class="nc" id="L48">	public Commit(String name, CursorPosition position) {</span>
-<span class="nc" id="L49">		this.name = name;</span>
-<span class="nc" id="L50">		this.position = position;</span>
-<span class="nc" id="L51">		this.comment = position.getCommentInLine();</span>
-<span class="nc bnc" id="L52" title="All 4 branches missed.">		if (position.matches(&quot;* &quot;) == false &amp;&amp; position.matches(&quot;*-&quot;) == false)</span>
+<span class="fc" id="L48">	public Commit(String name, CursorPosition position) {</span>
+<span class="fc" id="L49">		this.name = name;</span>
+<span class="fc" id="L50">		this.position = position;</span>
+<span class="fc" id="L51">		this.comment = position.getCommentInLine();</span>
+<span class="pc bpc" id="L52" title="3 of 4 branches missed.">		if (position.matches(&quot;* &quot;) == false &amp;&amp; position.matches(&quot;*-&quot;) == false)</span>
 <span class="nc" id="L53">			throw new IllegalArgumentException();</span>
 
-<span class="nc" id="L55">	}</span>
+<span class="fc" id="L55">	}</span>
 
 	public String getComment() {
-<span class="nc" id="L58">		return comment;</span>
+<span class="fc" id="L58">		return comment;</span>
 	}
 
 	@Override
@@ -75,50 +75,50 @@ public class Commit {
 	}
 
 	public List&lt;CursorPosition&gt; getCandidatesForDown() {
-<span class="nc" id="L78">		final List&lt;CursorPosition&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L79" title="All 2 branches missed.">		if (position.move(0, 1).matches(&quot;*&quot;)) {</span>
+<span class="fc" id="L78">		final List&lt;CursorPosition&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="pc bpc" id="L79" title="1 of 2 branches missed.">		if (position.move(0, 1).matches(&quot;*&quot;)) {</span>
 <span class="nc" id="L80">			result.add(position.move(0, 1));</span>
 		}
-<span class="nc" id="L82">		CursorPosition current = position;</span>
-<span class="nc" id="L83">		addAbove(result, current);</span>
+<span class="fc" id="L82">		CursorPosition current = position;</span>
+<span class="fc" id="L83">		addAbove(result, current);</span>
 		while (true) {
-<span class="nc" id="L85">			current = current.move(1, 0);</span>
-<span class="nc bnc" id="L86" title="All 2 branches missed.">			if (current.matches(&quot;.&quot;)) {</span>
+<span class="fc" id="L85">			current = current.move(1, 0);</span>
+<span class="pc bpc" id="L86" title="1 of 2 branches missed.">			if (current.matches(&quot;.&quot;)) {</span>
 <span class="nc" id="L87">				addAbove(result, current);</span>
-<span class="nc bnc" id="L88" title="All 2 branches missed.">			} else if (current.matches(&quot;-&quot;)) {</span>
+<span class="pc bpc" id="L88" title="1 of 2 branches missed.">			} else if (current.matches(&quot;-&quot;)) {</span>
 			} else {
-<span class="nc" id="L90">				return MyCollections.unmodifiableList(result);</span>
+<span class="fc" id="L90">				return MyCollections.unmodifiableList(result);</span>
 			}
 
 		}
 	}
 
 	private static void addAbove(List&lt;CursorPosition&gt; result, CursorPosition here) {
-<span class="nc bnc" id="L97" title="All 2 branches missed.">		if (here.move(0, 1).matches(&quot;|&quot;))</span>
-<span class="nc" id="L98">			result.add(here.move(0, 1));</span>
+<span class="fc bfc" id="L97" title="All 2 branches covered.">		if (here.move(0, 1).matches(&quot;|&quot;))</span>
+<span class="fc" id="L98">			result.add(here.move(0, 1));</span>
 
-<span class="nc bnc" id="L100" title="All 2 branches missed.">		if (here.move(1, 1).matches(&quot;\\&quot;))</span>
+<span class="pc bpc" id="L100" title="1 of 2 branches missed.">		if (here.move(1, 1).matches(&quot;\\&quot;))</span>
 <span class="nc" id="L101">			result.add(here.move(1, 1));</span>
 
-<span class="nc bnc" id="L103" title="All 2 branches missed.">		if (here.move(-1, 1).matches(&quot;/&quot;))</span>
-<span class="nc" id="L104">			result.add(here.move(-1, 1));</span>
+<span class="fc bfc" id="L103" title="All 2 branches covered.">		if (here.move(-1, 1).matches(&quot;/&quot;))</span>
+<span class="fc" id="L104">			result.add(here.move(-1, 1));</span>
 
-<span class="nc" id="L106">	}</span>
+<span class="fc" id="L106">	}</span>
 
 	public List&lt;Commit&gt; getAncestors() {
-<span class="nc" id="L109">		final List&lt;Commit&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L109">		final List&lt;Commit&gt; result = new ArrayList&lt;&gt;();</span>
 
-<span class="nc bnc" id="L111" title="All 2 branches missed.">		for (CursorPosition pos : getCandidatesForDown()) {</span>
-<span class="nc" id="L112">			final CursorPosition down = pos.getDownFromHere();</span>
-<span class="nc" id="L113">			result.add(down.getCommit());</span>
-<span class="nc" id="L114">		}</span>
+<span class="fc bfc" id="L111" title="All 2 branches covered.">		for (CursorPosition pos : getCandidatesForDown()) {</span>
+<span class="fc" id="L112">			final CursorPosition down = pos.getDownFromHere();</span>
+<span class="fc" id="L113">			result.add(down.getCommit());</span>
+<span class="fc" id="L114">		}</span>
 
-<span class="nc" id="L116">		return MyCollections.unmodifiableList(result);</span>
+<span class="fc" id="L116">		return MyCollections.unmodifiableList(result);</span>
 
 	}
 
 	public String getName() {
-<span class="nc" id="L121">		return name;</span>
+<span class="fc" id="L121">		return name;</span>
 	}
 
 	public final CursorPosition getPosition() {
@@ -126,4 +126,4 @@ public class Commit {
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

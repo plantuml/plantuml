@@ -64,17 +64,17 @@ public class WBlock {
 	private final double forcedHeight;
 	private final HColor color;
 
-<span class="nc" id="L67">	private final List&lt;WBlock&gt; children = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L67">	private final List&lt;WBlock&gt; children = new ArrayList&lt;&gt;();</span>
 	private final UTranslate position;
 	private WBlock parent;
 
-<span class="nc" id="L71">	private UTranslate cursor = new UTranslate(10, STARTING_Y);</span>
-<span class="nc" id="L72">	private WBlock addedToCursor = null;</span>
+<span class="fc" id="L71">	private UTranslate cursor = new UTranslate(10, STARTING_Y);</span>
+<span class="fc" id="L72">	private WBlock addedToCursor = null;</span>
 
 	private UTranslate futureOutHorizontal;
 	private UTranslate futureOutVertical;
 
-<span class="nc" id="L77">	private final List&lt;WPrint&gt; prints = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L77">	private final List&lt;WPrint&gt; prints = new ArrayList&lt;&gt;();</span>
 
 	public UTranslate getAbsolutePosition(String supx, String supy) {
 <span class="nc bnc" id="L80" title="All 2 branches missed.">		if (parent == null)</span>
@@ -123,20 +123,20 @@ public class WBlock {
 <span class="nc" id="L123">		return name + &quot; &quot; + position;</span>
 	}
 
-<span class="nc" id="L126">	public WBlock(String name, UTranslate position, double width, double height, HColor color) {</span>
-<span class="nc" id="L127">		this.name = name;</span>
-<span class="nc" id="L128">		this.forcedWidth = width;</span>
-<span class="nc" id="L129">		this.forcedHeight = height;</span>
-<span class="nc" id="L130">		this.color = color;</span>
-<span class="nc" id="L131">		this.position = position;</span>
-<span class="nc" id="L132">	}</span>
+<span class="fc" id="L126">	public WBlock(String name, UTranslate position, double width, double height, HColor color) {</span>
+<span class="fc" id="L127">		this.name = name;</span>
+<span class="fc" id="L128">		this.forcedWidth = width;</span>
+<span class="fc" id="L129">		this.forcedHeight = height;</span>
+<span class="fc" id="L130">		this.color = color;</span>
+<span class="fc" id="L131">		this.position = position;</span>
+<span class="fc" id="L132">	}</span>
 
 	private WBlock getChildByName(String name) {
-<span class="nc bnc" id="L135" title="All 2 branches missed.">		for (WBlock child : children)</span>
-<span class="nc bnc" id="L136" title="All 2 branches missed.">			if (name.equals(child.getName()))</span>
+<span class="fc bfc" id="L135" title="All 2 branches covered.">		for (WBlock child : children)</span>
+<span class="pc bpc" id="L136" title="1 of 2 branches missed.">			if (name.equals(child.getName()))</span>
 <span class="nc" id="L137">				return child;</span>
 
-<span class="nc" id="L139">		return null;</span>
+<span class="fc" id="L139">		return null;</span>
 	}
 
 	public WBlock getBlock(String name) {
@@ -152,7 +152,7 @@ public class WBlock {
 	}
 
 	private String getName() {
-<span class="nc" id="L155">		return name;</span>
+<span class="fc" id="L155">		return name;</span>
 	}
 
 	public CommandExecutionResult newColumn(int level) {
@@ -162,155 +162,180 @@ public class WBlock {
 <span class="nc" id="L162">			this.addedToCursor = null;</span>
 <span class="nc" id="L163">			return CommandExecutionResult.ok();</span>
 		}
-<span class="nc" id="L165">		return getLastChild().newColumn(level - 1);</span>
+<span class="nc" id="L165">		final WBlock last = getLastChild();</span>
+<span class="nc bnc" id="L166" title="All 2 branches missed.">		if (last == null)</span>
+<span class="nc" id="L167">			return tooDeep();</span>
+
+<span class="nc" id="L169">		return last.newColumn(level - 1);</span>
 	}
 
 	public CommandExecutionResult wgoto(int level, double x, double y) {
-<span class="nc bnc" id="L169" title="All 2 branches missed.">		if (level == 0) {</span>
-<span class="nc" id="L170">			this.cursor = new UTranslate(x, y);</span>
-<span class="nc" id="L171">			this.addedToCursor = null;</span>
-<span class="nc" id="L172">			return CommandExecutionResult.ok();</span>
+<span class="nc bnc" id="L173" title="All 2 branches missed.">		if (level == 0) {</span>
+<span class="nc" id="L174">			this.cursor = new UTranslate(x, y);</span>
+<span class="nc" id="L175">			this.addedToCursor = null;</span>
+<span class="nc" id="L176">			return CommandExecutionResult.ok();</span>
 		}
-<span class="nc" id="L174">		return getLastChild().wgoto(level - 1, x, y);</span>
+<span class="nc" id="L178">		final WBlock last = getLastChild();</span>
+<span class="nc bnc" id="L179" title="All 2 branches missed.">		if (last == null)</span>
+<span class="nc" id="L180">			return tooDeep();</span>
+
+<span class="nc" id="L182">		return last.wgoto(level - 1, x, y);</span>
 	}
 
 	public CommandExecutionResult wmove(int level, double x, double y) {
-<span class="nc bnc" id="L178" title="All 2 branches missed.">		if (level == 0) {</span>
-<span class="nc" id="L179">			this.cursor = this.cursor.compose(new UTranslate(x, y));</span>
-<span class="nc" id="L180">			return CommandExecutionResult.ok();</span>
+<span class="nc bnc" id="L186" title="All 2 branches missed.">		if (level == 0) {</span>
+<span class="nc" id="L187">			this.cursor = this.cursor.compose(new UTranslate(x, y));</span>
+<span class="nc" id="L188">			return CommandExecutionResult.ok();</span>
 		}
-<span class="nc" id="L182">		return getLastChild().wmove(level - 1, x, y);</span>
+<span class="nc" id="L190">		final WBlock last = getLastChild();</span>
+<span class="nc bnc" id="L191" title="All 2 branches missed.">		if (last == null)</span>
+<span class="nc" id="L192">			return tooDeep();</span>
+
+<span class="nc" id="L194">		return last.wmove(level - 1, x, y);</span>
 	}
 
 	public CommandExecutionResult print(StringBounder stringBounder, ISkinParam skinParam, int level, String text) {
-<span class="nc bnc" id="L186" title="All 2 branches missed.">		if (level == 0) {</span>
-<span class="nc" id="L187">			final WPrint print = new WPrint(skinParam, getNextPosition(), null, Display.getWithNewlines(skinParam.getPragma(), text));</span>
-<span class="nc" id="L188">			this.prints.add(print);</span>
-<span class="nc" id="L189">			this.cursor = this.cursor.compose(UTranslate.dy(print.getHeight(stringBounder)));</span>
+<span class="nc bnc" id="L198" title="All 2 branches missed.">		if (level == 0) {</span>
+<span class="nc" id="L199">			final WPrint print = new WPrint(skinParam, getNextPosition(), null, Display.getWithNewlines(skinParam.getPragma(), text));</span>
+<span class="nc" id="L200">			this.prints.add(print);</span>
+<span class="nc" id="L201">			this.cursor = this.cursor.compose(UTranslate.dy(print.getHeight(stringBounder)));</span>
 
-<span class="nc" id="L191">			return CommandExecutionResult.ok();</span>
+<span class="nc" id="L203">			return CommandExecutionResult.ok();</span>
 		}
-<span class="nc" id="L193">		return getLastChild().print(stringBounder, skinParam, level - 1, text);</span>
+<span class="nc" id="L205">		final WBlock last = getLastChild();</span>
+<span class="nc bnc" id="L206" title="All 2 branches missed.">		if (last == null)</span>
+<span class="nc" id="L207">			return tooDeep();</span>
+
+<span class="nc" id="L209">		return last.print(stringBounder, skinParam, level - 1, text);</span>
 	}
 
 	public CommandExecutionResult addBlock(int level, String name, double width, double height, HColor color) {
-<span class="nc bnc" id="L197" title="All 2 branches missed.">		if (name.contains(&quot;.&quot;)) {</span>
-<span class="nc" id="L198">			throw new IllegalArgumentException();</span>
+<span class="pc bpc" id="L213" title="1 of 2 branches missed.">		if (name.contains(&quot;.&quot;)) {</span>
+<span class="nc" id="L214">			throw new IllegalArgumentException();</span>
 		}
-<span class="nc bnc" id="L200" title="All 2 branches missed.">		if (getChildByName(name) != null) {</span>
-<span class="nc" id="L201">			return CommandExecutionResult.error(&quot;Component exists already&quot;);</span>
+<span class="pc bpc" id="L216" title="1 of 2 branches missed.">		if (getChildByName(name) != null) {</span>
+<span class="nc" id="L217">			return CommandExecutionResult.error(&quot;Component exists already&quot;);</span>
 		}
-<span class="nc bnc" id="L203" title="All 2 branches missed.">		if (level == 0) {</span>
-<span class="nc" id="L204">			this.cursor = this.cursor.compose(UTranslate.dy(10));</span>
-<span class="nc" id="L205">			final WBlock newBlock = new WBlock(name, getNextPosition(), width, height, color);</span>
-<span class="nc" id="L206">			this.cursor = this.cursor.compose(UTranslate.dy(10));</span>
-<span class="nc" id="L207">			this.addedToCursor = newBlock;</span>
+<span class="fc bfc" id="L219" title="All 2 branches covered.">		if (level == 0) {</span>
+<span class="fc" id="L220">			this.cursor = this.cursor.compose(UTranslate.dy(10));</span>
+<span class="fc" id="L221">			final WBlock newBlock = new WBlock(name, getNextPosition(), width, height, color);</span>
+<span class="fc" id="L222">			this.cursor = this.cursor.compose(UTranslate.dy(10));</span>
+<span class="fc" id="L223">			this.addedToCursor = newBlock;</span>
 
-<span class="nc" id="L209">			children.add(newBlock);</span>
-<span class="nc" id="L210">			newBlock.parent = this;</span>
-<span class="nc" id="L211">			return CommandExecutionResult.ok();</span>
+<span class="fc" id="L225">			children.add(newBlock);</span>
+<span class="fc" id="L226">			newBlock.parent = this;</span>
+<span class="fc" id="L227">			return CommandExecutionResult.ok();</span>
 		}
 
-<span class="nc" id="L214">		final WBlock last = getLastChild();</span>
-<span class="nc" id="L215">		return last.addBlock(level - 1, name, width, height, color);</span>
+<span class="fc" id="L230">		final WBlock last = getLastChild();</span>
+<span class="fc bfc" id="L231" title="All 2 branches covered.">		if (last == null)</span>
+<span class="fc" id="L232">			return tooDeep();</span>
+
+<span class="fc" id="L234">		return last.addBlock(level - 1, name, width, height, color);</span>
+	}
+
+	// Each leading blank, or each run of four spaces, is one level: a line indented
+	// deeper than the components declared so far has no component to go into
+	private static CommandExecutionResult tooDeep() {
+<span class="fc" id="L240">		return CommandExecutionResult.error(&quot;Indentation too deep: no enclosing component at this level&quot;);</span>
 	}
 
 	private UTranslate getNextPosition() {
-<span class="nc bnc" id="L219" title="All 2 branches missed.">		if (this.addedToCursor != null) {</span>
-<span class="nc" id="L220">			final XDimension2D dim = this.addedToCursor.getMaxDimension();</span>
-<span class="nc" id="L221">			this.cursor = this.cursor.compose(UTranslate.dy(dim.getHeight()));</span>
+<span class="fc bfc" id="L244" title="All 2 branches covered.">		if (this.addedToCursor != null) {</span>
+<span class="fc" id="L245">			final XDimension2D dim = this.addedToCursor.getMaxDimension();</span>
+<span class="fc" id="L246">			this.cursor = this.cursor.compose(UTranslate.dy(dim.getHeight()));</span>
 		}
-<span class="nc" id="L223">		this.addedToCursor = null;</span>
-<span class="nc" id="L224">		return this.cursor;</span>
+<span class="fc" id="L248">		this.addedToCursor = null;</span>
+<span class="fc" id="L249">		return this.cursor;</span>
 	}
 
 	private WBlock getLastChild() {
-<span class="nc bnc" id="L228" title="All 2 branches missed.">		if (children.size() == 0)</span>
-<span class="nc" id="L229">			return null;</span>
+<span class="fc bfc" id="L253" title="All 2 branches covered.">		if (children.size() == 0)</span>
+<span class="fc" id="L254">			return null;</span>
 
-<span class="nc" id="L231">		return children.get(children.size() - 1);</span>
+<span class="fc" id="L256">		return children.get(children.size() - 1);</span>
 	}
 
 	public void drawMe(UGraphic ug) {
-<span class="nc" id="L235">		drawBox(ug);</span>
-<span class="nc" id="L236">		final UFont font = UFontFactory.sansSerif(12);</span>
-<span class="nc" id="L237">		final FontConfiguration fc = FontConfiguration.create(font, getBlack(), getBlack(), null);</span>
-<span class="nc" id="L238">		final Display display = Display.create(name.replace('_', ' '));</span>
-<span class="nc" id="L239">		final TextBlock text = display.create(fc, HorizontalAlignment.LEFT, new SpriteContainerEmpty());</span>
-<span class="nc" id="L240">		text.drawU(ug.apply(UTranslate.dx(5)));</span>
+<span class="fc" id="L260">		drawBox(ug);</span>
+<span class="fc" id="L261">		final UFont font = UFontFactory.sansSerif(12);</span>
+<span class="fc" id="L262">		final FontConfiguration fc = FontConfiguration.create(font, getBlack(), getBlack(), null);</span>
+<span class="fc" id="L263">		final Display display = Display.create(name.replace('_', ' '));</span>
+<span class="fc" id="L264">		final TextBlock text = display.create(fc, HorizontalAlignment.LEFT, new SpriteContainerEmpty());</span>
+<span class="fc" id="L265">		text.drawU(ug.apply(UTranslate.dx(5)));</span>
 
-<span class="nc" id="L242">	}</span>
+<span class="fc" id="L267">	}</span>
 
 	private HColor getBlack() {
-<span class="nc" id="L245">		return HColors.BLACK.withDark(HColors.WHITE);</span>
+<span class="fc" id="L270">		return HColors.BLACK.withDark(HColors.WHITE);</span>
 	}
 
 	private void drawBox(UGraphic ug) {
-<span class="nc" id="L249">		ug = ug.apply(getBlack());</span>
-<span class="nc bnc" id="L250" title="All 2 branches missed.">		if (name.length() &gt; 0) {</span>
-<span class="nc" id="L251">			final URectangle rect = URectangle.build(getMaxDimension());</span>
-<span class="nc" id="L252">			UGraphic ugRect = ug;</span>
-<span class="nc bnc" id="L253" title="All 2 branches missed.">			if (color != null) {</span>
-<span class="nc" id="L254">				ugRect = ugRect.apply(color.bg());</span>
+<span class="fc" id="L274">		ug = ug.apply(getBlack());</span>
+<span class="fc bfc" id="L275" title="All 2 branches covered.">		if (name.length() &gt; 0) {</span>
+<span class="fc" id="L276">			final URectangle rect = URectangle.build(getMaxDimension());</span>
+<span class="fc" id="L277">			UGraphic ugRect = ug;</span>
+<span class="pc bpc" id="L278" title="1 of 2 branches missed.">			if (color != null) {</span>
+<span class="nc" id="L279">				ugRect = ugRect.apply(color.bg());</span>
 			}
-<span class="nc" id="L256">			ugRect.draw(rect);</span>
+<span class="fc" id="L281">			ugRect.draw(rect);</span>
 		}
-<span class="nc bnc" id="L258" title="All 2 branches missed.">		for (WBlock child : children) {</span>
-<span class="nc" id="L259">			child.drawMe(ug.apply(child.position));</span>
-<span class="nc" id="L260">		}</span>
-<span class="nc bnc" id="L261" title="All 2 branches missed.">		for (WPrint print : prints) {</span>
-<span class="nc" id="L262">			print.drawMe(ug.apply(print.getPosition()));</span>
-<span class="nc" id="L263">		}</span>
-<span class="nc" id="L264">	}</span>
+<span class="fc bfc" id="L283" title="All 2 branches covered.">		for (WBlock child : children) {</span>
+<span class="fc" id="L284">			child.drawMe(ug.apply(child.position));</span>
+<span class="fc" id="L285">		}</span>
+<span class="pc bpc" id="L286" title="1 of 2 branches missed.">		for (WPrint print : prints) {</span>
+<span class="nc" id="L287">			print.drawMe(ug.apply(print.getPosition()));</span>
+<span class="nc" id="L288">		}</span>
+<span class="fc" id="L289">	}</span>
 
 	public XDimension2D getMaxDimension() {
-<span class="nc bnc" id="L267" title="All 2 branches missed.">		if (children.size() &gt; 0) {</span>
-<span class="nc bnc" id="L268" title="All 2 branches missed.">			if (forcedWidth != 0) {</span>
-<span class="nc" id="L269">				return new XDimension2D(forcedWidth, forcedHeight);</span>
+<span class="fc bfc" id="L292" title="All 2 branches covered.">		if (children.size() &gt; 0) {</span>
+<span class="fc bfc" id="L293" title="All 2 branches covered.">			if (forcedWidth != 0) {</span>
+<span class="fc" id="L294">				return new XDimension2D(forcedWidth, forcedHeight);</span>
 			}
-<span class="nc" id="L271">			return getNaturalDimension();</span>
+<span class="fc" id="L296">			return getNaturalDimension();</span>
 		}
-<span class="nc bnc" id="L273" title="All 2 branches missed.">		final double x = forcedWidth == 0 ? 100 : forcedWidth;</span>
-<span class="nc bnc" id="L274" title="All 2 branches missed.">		final double y = forcedHeight == 0 ? 100 : forcedHeight;</span>
-<span class="nc" id="L275">		return new XDimension2D(x, y);</span>
+<span class="pc bpc" id="L298" title="1 of 2 branches missed.">		final double x = forcedWidth == 0 ? 100 : forcedWidth;</span>
+<span class="pc bpc" id="L299" title="1 of 2 branches missed.">		final double y = forcedHeight == 0 ? 100 : forcedHeight;</span>
+<span class="fc" id="L300">		return new XDimension2D(x, y);</span>
 	}
 
 	private XDimension2D getNaturalDimension() {
-<span class="nc" id="L279">		double x = 0;</span>
-<span class="nc" id="L280">		double y = 0;</span>
-<span class="nc bnc" id="L281" title="All 2 branches missed.">		for (WBlock child : children) {</span>
-<span class="nc" id="L282">			final XDimension2D dim = child.getMaxDimension();</span>
-<span class="nc" id="L283">			x = Math.max(x, child.position.getDx() + dim.getWidth() + 10);</span>
-<span class="nc" id="L284">			y = Math.max(y, child.position.getDy() + dim.getHeight() + 10);</span>
-<span class="nc" id="L285">		}</span>
-<span class="nc" id="L286">		return new XDimension2D(x, y);</span>
+<span class="fc" id="L304">		double x = 0;</span>
+<span class="fc" id="L305">		double y = 0;</span>
+<span class="fc bfc" id="L306" title="All 2 branches covered.">		for (WBlock child : children) {</span>
+<span class="fc" id="L307">			final XDimension2D dim = child.getMaxDimension();</span>
+<span class="fc" id="L308">			x = Math.max(x, child.position.getDx() + dim.getWidth() + 10);</span>
+<span class="fc" id="L309">			y = Math.max(y, child.position.getDy() + dim.getHeight() + 10);</span>
+<span class="fc" id="L310">		}</span>
+<span class="fc" id="L311">		return new XDimension2D(x, y);</span>
 	}
 
 	public UTranslate getNextOutHorizontal(String x, String y, WLinkType type) {
 		final UTranslate result;
-<span class="nc bnc" id="L291" title="All 4 branches missed.">		if (x != null &amp;&amp; y != null) {</span>
-<span class="nc" id="L292">			result = getAbsolutePosition(x, y);</span>
-<span class="nc bnc" id="L293" title="All 2 branches missed.">		} else if (futureOutHorizontal == null) {</span>
-<span class="nc" id="L294">			result = getAbsolutePosition(&quot;100%&quot;, &quot;5&quot;);</span>
+<span class="nc bnc" id="L316" title="All 4 branches missed.">		if (x != null &amp;&amp; y != null) {</span>
+<span class="nc" id="L317">			result = getAbsolutePosition(x, y);</span>
+<span class="nc bnc" id="L318" title="All 2 branches missed.">		} else if (futureOutHorizontal == null) {</span>
+<span class="nc" id="L319">			result = getAbsolutePosition(&quot;100%&quot;, &quot;5&quot;);</span>
 		} else {
-<span class="nc" id="L296">			result = futureOutHorizontal;</span>
+<span class="nc" id="L321">			result = futureOutHorizontal;</span>
 		}
-<span class="nc" id="L298">		futureOutHorizontal = result.compose(UTranslate.dy(type.spaceForNext()));</span>
-<span class="nc" id="L299">		return result;</span>
+<span class="nc" id="L323">		futureOutHorizontal = result.compose(UTranslate.dy(type.spaceForNext()));</span>
+<span class="nc" id="L324">		return result;</span>
 	}
 
 	public UTranslate getNextOutVertical(String x, String y, WLinkType type) {
 		final UTranslate result;
-<span class="nc bnc" id="L304" title="All 4 branches missed.">		if (x != null &amp;&amp; y != null) {</span>
-<span class="nc" id="L305">			result = getAbsolutePosition(x, y);</span>
-<span class="nc bnc" id="L306" title="All 2 branches missed.">		} else if (futureOutVertical == null) {</span>
-<span class="nc" id="L307">			result = getAbsolutePosition(&quot;5&quot;, &quot;100%&quot;);</span>
+<span class="nc bnc" id="L329" title="All 4 branches missed.">		if (x != null &amp;&amp; y != null) {</span>
+<span class="nc" id="L330">			result = getAbsolutePosition(x, y);</span>
+<span class="nc bnc" id="L331" title="All 2 branches missed.">		} else if (futureOutVertical == null) {</span>
+<span class="nc" id="L332">			result = getAbsolutePosition(&quot;5&quot;, &quot;100%&quot;);</span>
 		} else {
-<span class="nc" id="L309">			result = futureOutVertical;</span>
+<span class="nc" id="L334">			result = futureOutVertical;</span>
 		}
-<span class="nc" id="L311">		futureOutVertical = result.compose(UTranslate.dx(type.spaceForNext()));</span>
-<span class="nc" id="L312">		return result;</span>
+<span class="nc" id="L336">		futureOutVertical = result.compose(UTranslate.dx(type.spaceForNext()));</span>
+<span class="nc" id="L337">		return result;</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

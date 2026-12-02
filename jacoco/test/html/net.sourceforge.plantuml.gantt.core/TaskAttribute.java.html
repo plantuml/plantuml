@@ -35,12 +35,14 @@
  */
 package net.sourceforge.plantuml.gantt.core;
 
-<span class="fc" id="L38">public enum TaskAttribute {</span>
-<span class="fc" id="L39">	START, END, LOAD;</span>
+import java.util.Locale;
+
+<span class="fc" id="L40">public enum TaskAttribute {</span>
+<span class="fc" id="L41">	START, END, LOAD;</span>
 
 	public static TaskAttribute fromString(String value) {
-<span class="fc" id="L42">		return valueOf(value.toUpperCase());</span>
+<span class="fc" id="L44">		return valueOf(value.toUpperCase(Locale.ENGLISH));</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

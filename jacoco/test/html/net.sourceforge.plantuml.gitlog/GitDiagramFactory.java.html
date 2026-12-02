@@ -55,19 +55,19 @@ public class GitDiagramFactory extends PSystemAbstractFactory {
 	@Override
 	public Diagram createSystem(PathSystem pathSystem, UmlSource source, Previous previous,
 			PreprocessingArtifact preprocessing) {
-<span class="nc" id="L58">		final GitTextArea textArea = new GitTextArea();</span>
+<span class="fc" id="L58">		final GitTextArea textArea = new GitTextArea();</span>
 
-<span class="nc" id="L60">		final Iterator&lt;StringLocated&gt; it = source.iterator2();</span>
-<span class="nc" id="L61">		it.next();</span>
+<span class="fc" id="L60">		final Iterator&lt;StringLocated&gt; it = source.iterator2();</span>
+<span class="fc" id="L61">		it.next();</span>
 		while (true) {
-<span class="nc" id="L63">			final String line = it.next().getString();</span>
-<span class="nc bnc" id="L64" title="All 2 branches missed.">			if (it.hasNext() == false)</span>
-<span class="nc" id="L65">				break;</span>
+<span class="fc" id="L63">			final String line = it.next().getString();</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">			if (it.hasNext() == false)</span>
+<span class="fc" id="L65">				break;</span>
 
-<span class="nc" id="L67">			textArea.add(line);</span>
-<span class="nc" id="L68">		}</span>
-<span class="nc" id="L69">		return new GitDiagram(source, textArea, preprocessing);</span>
+<span class="fc" id="L67">			textArea.add(line);</span>
+<span class="fc" id="L68">		}</span>
+<span class="fc" id="L69">		return new GitDiagram(source, textArea, preprocessing);</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

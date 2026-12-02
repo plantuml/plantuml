@@ -44,6 +44,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import net.sourceforge.plantuml.json.Json;
@@ -79,11 +80,11 @@ public class PathSystem {
 
 	public static PathSystem fetch() {
 		// ::comment when JAVA8
-<span class="pc bpc" id="L82" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM())</span>
-<span class="nc bnc" id="L83" title="All 2 branches missed.">			return new PathSystem(TeaVM.isC() ? new NFolderIo(new File(&quot;.&quot;)) : null, new ArrayList&lt;NFolderZip&gt;(),</span>
+<span class="pc bpc" id="L83" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM())</span>
+<span class="nc bnc" id="L84" title="All 2 branches missed.">			return new PathSystem(TeaVM.isC() ? new NFolderIo(new File(&quot;.&quot;)) : null, new ArrayList&lt;NFolderZip&gt;(),</span>
 					true);
 		// ::done
-<span class="fc" id="L86">		return new PathSystem(new NFolderRegular(Paths.get(&quot;&quot;)), new ArrayList&lt;NFolderZip&gt;(), true);</span>
+<span class="fc" id="L87">		return new PathSystem(new NFolderRegular(Paths.get(&quot;&quot;)), new ArrayList&lt;NFolderZip&gt;(), true);</span>
 	}
 
 	// Same resolution as for !include (see loadTeaVMStdlib): a library such as
@@ -91,49 +92,49 @@ public class PathSystem {
 	public JsonValue getTeaVMStdlibJson(String path) {
 		// ::revert when JAVA8
 		// return null;
-<span class="nc bnc" id="L94" title="All 2 branches missed.">		if (TeaVM.isC())</span>
-<span class="nc" id="L95">			return null;</span>
-<span class="nc" id="L96">		path = path.replaceAll(&quot;\\.json$&quot;, &quot;&quot;);</span>
-<span class="nc" id="L97">		final String full = path.toLowerCase();</span>
-<span class="nc" id="L98">		final int slash = full.indexOf('/');</span>
-<span class="nc bnc" id="L99" title="All 2 branches missed.">		if (slash == -1)</span>
-<span class="nc" id="L100">			return null;</span>
+<span class="nc bnc" id="L95" title="All 2 branches missed.">		if (TeaVM.isC())</span>
+<span class="nc" id="L96">			return null;</span>
+<span class="nc" id="L97">		path = path.replaceAll(&quot;\\.json$&quot;, &quot;&quot;);</span>
+<span class="nc" id="L98">		final String full = path.toLowerCase(Locale.ENGLISH);</span>
+<span class="nc" id="L99">		final int slash = full.indexOf('/');</span>
+<span class="nc bnc" id="L100" title="All 2 branches missed.">		if (slash == -1)</span>
+<span class="nc" id="L101">			return null;</span>
 
-<span class="nc" id="L102">		final String filepath = full.substring(slash + 1);</span>
-<span class="nc" id="L103">		final String libname = loadTeaVMStdlib(full.substring(0, slash));</span>
-<span class="nc bnc" id="L104" title="All 2 branches missed.">		if (libname == null)</span>
-<span class="nc" id="L105">			return null;</span>
+<span class="nc" id="L103">		final String filepath = full.substring(slash + 1);</span>
+<span class="nc" id="L104">		final String libname = loadTeaVMStdlib(full.substring(0, slash));</span>
+<span class="nc bnc" id="L105" title="All 2 branches missed.">		if (libname == null)</span>
+<span class="nc" id="L106">			return null;</span>
 
-<span class="nc" id="L107">		final JSObject data = ScriptLoaderJs.getRaw_PLANTUML_STDLIB_JSON(libname, filepath);</span>
-<span class="nc bnc" id="L108" title="All 2 branches missed.">		if (data == null)</span>
-<span class="nc" id="L109">			return null;</span>
-<span class="nc" id="L110">		final String json = ScriptLoaderJs.stringify(data);</span>
-<span class="nc" id="L111">		return Json.parse(json);</span>
+<span class="nc" id="L108">		final JSObject data = ScriptLoaderJs.getRaw_PLANTUML_STDLIB_JSON(libname, filepath);</span>
+<span class="nc bnc" id="L109" title="All 2 branches missed.">		if (data == null)</span>
+<span class="nc" id="L110">			return null;</span>
+<span class="nc" id="L111">		final String json = ScriptLoaderJs.stringify(data);</span>
+<span class="nc" id="L112">		return Json.parse(json);</span>
 		// ::done
 	}
 
 	public InputStream getTeaVMStdlibInputStream(String path) {
 		// ::revert when JAVA8
 		// return null;
-<span class="nc bnc" id="L118" title="All 2 branches missed.">		if (TeaVM.isC()) {</span>
-<span class="nc" id="L119">			final byte[] content = Stdlib.getPumlResource(path.substring(1, path.length() - 1));</span>
-<span class="nc bnc" id="L120" title="All 2 branches missed.">			return content == null ? null : new ByteArrayInputStream(content);</span>
+<span class="nc bnc" id="L119" title="All 2 branches missed.">		if (TeaVM.isC()) {</span>
+<span class="nc" id="L120">			final byte[] content = Stdlib.getPumlResource(path.substring(1, path.length() - 1));</span>
+<span class="nc bnc" id="L121" title="All 2 branches missed.">			return content == null ? null : new ByteArrayInputStream(content);</span>
 		}
-<span class="nc" id="L122">		final String full = path.substring(1, path.length() - 1).toLowerCase();</span>
-<span class="nc" id="L123">		final int slash = full.indexOf('/');</span>
-<span class="nc bnc" id="L124" title="All 2 branches missed.">		if (slash == -1)</span>
-<span class="nc" id="L125">			return null;</span>
+<span class="nc" id="L123">		final String full = path.substring(1, path.length() - 1).toLowerCase(Locale.ENGLISH);</span>
+<span class="nc" id="L124">		final int slash = full.indexOf('/');</span>
+<span class="nc bnc" id="L125" title="All 2 branches missed.">		if (slash == -1)</span>
+<span class="nc" id="L126">			return null;</span>
 
-<span class="nc" id="L127">		final String filepath = full.substring(slash + 1);</span>
-<span class="nc" id="L128">		final String libname = loadTeaVMStdlib(full.substring(0, slash));</span>
-<span class="nc bnc" id="L129" title="All 2 branches missed.">		if (libname == null)</span>
-<span class="nc" id="L130">			return null;</span>
+<span class="nc" id="L128">		final String filepath = full.substring(slash + 1);</span>
+<span class="nc" id="L129">		final String libname = loadTeaVMStdlib(full.substring(0, slash));</span>
+<span class="nc bnc" id="L130" title="All 2 branches missed.">		if (libname == null)</span>
+<span class="nc" id="L131">			return null;</span>
 
-<span class="nc" id="L132">		final JSObject data = ScriptLoaderJs.getRaw_PLANTUML_STDLIB(libname, filepath);</span>
-<span class="nc bnc" id="L133" title="All 2 branches missed.">		if (data == null)</span>
-<span class="nc" id="L134">			return null;</span>
-<span class="nc" id="L135">		final String content = ScriptLoaderJs.joinLines(data);</span>
-<span class="nc" id="L136">		return new ByteArrayInputStream(content.getBytes(java.nio.charset.StandardCharsets.UTF_8));</span>
+<span class="nc" id="L133">		final JSObject data = ScriptLoaderJs.getRaw_PLANTUML_STDLIB(libname, filepath);</span>
+<span class="nc bnc" id="L134" title="All 2 branches missed.">		if (data == null)</span>
+<span class="nc" id="L135">			return null;</span>
+<span class="nc" id="L136">		final String content = ScriptLoaderJs.joinLines(data);</span>
+<span class="nc" id="L137">		return new ByteArrayInputStream(content.getBytes(java.nio.charset.StandardCharsets.UTF_8));</span>
 		// ::done
 	}
 
@@ -146,11 +147,11 @@ public class PathSystem {
 	public String getTeaVMFileId(InputFile file) {
 		// ::revert when JAVA8
 		// return null;
-<span class="pc bpc" id="L149" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
-<span class="nc bnc" id="L150" title="All 2 branches missed.">			return file instanceof InputFileIo ? ((InputFileIo) file).getId()</span>
-<span class="nc bnc" id="L151" title="All 2 branches missed.">					: file instanceof InputFileBytes ? ((InputFileBytes) file).getId() : null;</span>
+<span class="pc bpc" id="L150" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
+<span class="nc bnc" id="L151" title="All 2 branches missed.">			return file instanceof InputFileIo ? ((InputFileIo) file).getId()</span>
+<span class="nc bnc" id="L152" title="All 2 branches missed.">					: file instanceof InputFileBytes ? ((InputFileBytes) file).getId() : null;</span>
 
-<span class="fc" id="L153">		return FileLoaderJs.getId(file);</span>
+<span class="fc" id="L154">		return FileLoaderJs.getId(file);</span>
 		// ::done
 	}
 
@@ -167,10 +168,10 @@ public class PathSystem {
 	public static boolean isDiscardedTeaVMAttempt() {
 		// ::revert when JAVA8
 		// return false;
-<span class="pc bpc" id="L170" title="3 of 4 branches missed.">		if (TeaVM.isTeaVM() == false || TeaVM.isC())</span>
-<span class="fc" id="L171">			return false;</span>
+<span class="pc bpc" id="L171" title="3 of 4 branches missed.">		if (TeaVM.isTeaVM() == false || TeaVM.isC())</span>
+<span class="fc" id="L172">			return false;</span>
 
-<span class="nc" id="L173">		return PendingResources.hasMissing();</span>
+<span class="nc" id="L174">		return PendingResources.hasMissing();</span>
 		// ::done
 	}
 
@@ -182,7 +183,7 @@ public class PathSystem {
 	 * again when the caller restores the previous path system.
 	 */
 	public PathSystem withoutHostFiles() {
-<span class="fc" id="L185">		return new PathSystem(currentFolder, importedFolders, false);</span>
+<span class="fc" id="L186">		return new PathSystem(currentFolder, importedFolders, false);</span>
 	}
 
 	// ::comment when JAVA8
@@ -199,46 +200,46 @@ public class PathSystem {
 	 *         letting the loader's exception abort the whole rendering.
 	 */
 	private String loadTeaVMStdlib(String libname) {
-<span class="nc bnc" id="L202" title="All 2 branches missed.">		if (loadTeaVMStdlibBundle(libname) == false)</span>
-<span class="nc" id="L203">			return null;</span>
+<span class="nc bnc" id="L203" title="All 2 branches missed.">		if (loadTeaVMStdlibBundle(libname) == false)</span>
+<span class="nc" id="L204">			return null;</span>
 
-<span class="nc" id="L205">		final String link = getInfo(libname).get(&quot;link&quot;);</span>
-<span class="nc bnc" id="L206" title="All 2 branches missed.">		if (link == null)</span>
-<span class="nc" id="L207">			return libname;</span>
+<span class="nc" id="L206">		final String link = getInfo(libname).get(&quot;link&quot;);</span>
+<span class="nc bnc" id="L207" title="All 2 branches missed.">		if (link == null)</span>
+<span class="nc" id="L208">			return libname;</span>
 
-<span class="nc" id="L209">		BrowserLog.consoleLog(getClass(), &quot;Following link to &quot; + link);</span>
-<span class="nc bnc" id="L210" title="All 2 branches missed.">		if (loadTeaVMStdlibBundle(link) == false)</span>
-<span class="nc" id="L211">			return null;</span>
+<span class="nc" id="L210">		BrowserLog.consoleLog(getClass(), &quot;Following link to &quot; + link);</span>
+<span class="nc bnc" id="L211" title="All 2 branches missed.">		if (loadTeaVMStdlibBundle(link) == false)</span>
+<span class="nc" id="L212">			return null;</span>
 
-<span class="nc" id="L213">		return link;</span>
+<span class="nc" id="L214">		return link;</span>
 	}
 
 	private boolean loadTeaVMStdlibBundle(String libname) {
 		try {
 			// Never waits: when the bundle is not loaded yet, this rendering attempt
 			// fails the include and is rendered again once it is (PendingResources).
-<span class="nc" id="L220">			return ScriptLoaderJs.require(libname + &quot;.min.js&quot;);</span>
-<span class="nc" id="L221">		} catch (RuntimeException e) {</span>
-<span class="nc" id="L222">			ScriptLoaderJs</span>
-<span class="nc" id="L223">					.consoleWarn(&quot;PlantUML: cannot load stdlib bundle &quot; + libname + &quot;.min.js: &quot; + e.getMessage());</span>
-<span class="nc" id="L224">			return false;</span>
+<span class="nc" id="L221">			return ScriptLoaderJs.require(libname + &quot;.min.js&quot;);</span>
+<span class="nc" id="L222">		} catch (RuntimeException e) {</span>
+<span class="nc" id="L223">			ScriptLoaderJs</span>
+<span class="nc" id="L224">					.consoleWarn(&quot;PlantUML: cannot load stdlib bundle &quot; + libname + &quot;.min.js: &quot; + e.getMessage());</span>
+<span class="nc" id="L225">			return false;</span>
 		}
 	}
 
 	private Map&lt;String, String&gt; getInfo(final String libname) {
-<span class="nc" id="L229">		final JSObject info = ScriptLoaderJs.getRaw_PLANTUML_STDLIB_INFO(libname);</span>
-<span class="nc" id="L230">		final Map&lt;String, String&gt; map = new HashMap&lt;&gt;();</span>
-<span class="nc bnc" id="L231" title="All 2 branches missed.">		if (info != null) {</span>
-<span class="nc" id="L232">			final String keys = ScriptLoaderJs.getObjectKeys(info);</span>
-<span class="nc bnc" id="L233" title="All 2 branches missed.">			for (String key : keys.split(&quot;,&quot;)) {</span>
-<span class="nc" id="L234">				final String value = ScriptLoaderJs.getStringProperty(info, key);</span>
-<span class="nc" id="L235">				BrowserLog.consoleLog(getClass(), &quot;info[&quot; + libname + &quot;] &quot; + key + &quot; = &quot; + value);</span>
-<span class="nc" id="L236">				map.put(key, value);</span>
+<span class="nc" id="L230">		final JSObject info = ScriptLoaderJs.getRaw_PLANTUML_STDLIB_INFO(libname);</span>
+<span class="nc" id="L231">		final Map&lt;String, String&gt; map = new HashMap&lt;&gt;();</span>
+<span class="nc bnc" id="L232" title="All 2 branches missed.">		if (info != null) {</span>
+<span class="nc" id="L233">			final String keys = ScriptLoaderJs.getObjectKeys(info);</span>
+<span class="nc bnc" id="L234" title="All 2 branches missed.">			for (String key : keys.split(&quot;,&quot;)) {</span>
+<span class="nc" id="L235">				final String value = ScriptLoaderJs.getStringProperty(info, key);</span>
+<span class="nc" id="L236">				BrowserLog.consoleLog(getClass(), &quot;info[&quot; + libname + &quot;] &quot; + key + &quot; = &quot; + value);</span>
+<span class="nc" id="L237">				map.put(key, value);</span>
 			}
-<span class="nc" id="L238">		} else {</span>
-<span class="nc" id="L239">			BrowserLog.consoleLog(getClass(), &quot;No info found for &quot; + libname);</span>
+<span class="nc" id="L239">		} else {</span>
+<span class="nc" id="L240">			BrowserLog.consoleLog(getClass(), &quot;No info found for &quot; + libname);</span>
 		}
-<span class="nc" id="L241">		return map;</span>
+<span class="nc" id="L242">		return map;</span>
 	}
 	// ::done
 
@@ -259,58 +260,58 @@ public class PathSystem {
 	 */
 	private final boolean hostFiles;
 
-<span class="fc" id="L262">	private PathSystem(NFolder currentFolder, List&lt;NFolderZip&gt; importedFolders, boolean hostFiles) {</span>
-<span class="fc" id="L263">		this.currentFolder = currentFolder;</span>
-<span class="fc" id="L264">		this.importedFolders = importedFolders;</span>
-<span class="fc" id="L265">		this.hostFiles = hostFiles;</span>
-<span class="fc" id="L266">	}</span>
+<span class="fc" id="L263">	private PathSystem(NFolder currentFolder, List&lt;NFolderZip&gt; importedFolders, boolean hostFiles) {</span>
+<span class="fc" id="L264">		this.currentFolder = currentFolder;</span>
+<span class="fc" id="L265">		this.importedFolders = importedFolders;</span>
+<span class="fc" id="L266">		this.hostFiles = hostFiles;</span>
+<span class="fc" id="L267">	}</span>
 
 	public PathSystem changeCurrentDirectory(NFolder newCurrentDir) {
 		// ::comment when JAVA8
-<span class="pc bpc" id="L270" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
-<span class="nc" id="L271">			return new PathSystem(newCurrentDir, importedFolders, hostFiles);</span>
-<span class="pc bpc" id="L272" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM())</span>
-<span class="nc" id="L273">			return this;</span>
+<span class="pc bpc" id="L271" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
+<span class="nc" id="L272">			return new PathSystem(newCurrentDir, importedFolders, hostFiles);</span>
+<span class="pc bpc" id="L273" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM())</span>
+<span class="nc" id="L274">			return this;</span>
 		// ::done
 
-<span class="fc" id="L276">		return new PathSystem(newCurrentDir, importedFolders, hostFiles);</span>
+<span class="fc" id="L277">		return new PathSystem(newCurrentDir, importedFolders, hostFiles);</span>
 	}
 
 	public PathSystem changeCurrentDirectory(SFile newCurrentDir) throws IOException {
 		// ::comment when JAVA8
-<span class="pc bpc" id="L281" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
-<span class="nc bnc" id="L282" title="All 2 branches missed.">			return newCurrentDir == null ? this</span>
-<span class="nc" id="L283">					: new PathSystem(new NFolderIo(newCurrentDir.conv()), importedFolders, hostFiles);</span>
-<span class="pc bpc" id="L284" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM())</span>
-<span class="nc" id="L285">			return this;</span>
+<span class="pc bpc" id="L282" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
+<span class="nc bnc" id="L283" title="All 2 branches missed.">			return newCurrentDir == null ? this</span>
+<span class="nc" id="L284">					: new PathSystem(new NFolderIo(newCurrentDir.conv()), importedFolders, hostFiles);</span>
+<span class="pc bpc" id="L285" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM())</span>
+<span class="nc" id="L286">			return this;</span>
 		// ::done
 
-<span class="fc bfc" id="L288" title="All 2 branches covered.">		if (newCurrentDir == null)</span>
-<span class="fc" id="L289">			return this;</span>
+<span class="fc bfc" id="L289" title="All 2 branches covered.">		if (newCurrentDir == null)</span>
+<span class="fc" id="L290">			return this;</span>
 
-<span class="fc" id="L291">		final Path path = newCurrentDir.toPath();</span>
-<span class="pc bpc" id="L292" title="1 of 2 branches missed.">		if (path == null)</span>
-<span class="nc" id="L293">			return this;</span>
+<span class="fc" id="L292">		final Path path = newCurrentDir.toPath();</span>
+<span class="pc bpc" id="L293" title="1 of 2 branches missed.">		if (path == null)</span>
+<span class="nc" id="L294">			return this;</span>
 
-<span class="fc" id="L295">		final NFolder folder = currentFolder.getSubfolder(path);</span>
-<span class="fc" id="L296">		return new PathSystem(folder, importedFolders, hostFiles);</span>
+<span class="fc" id="L296">		final NFolder folder = currentFolder.getSubfolder(path);</span>
+<span class="fc" id="L297">		return new PathSystem(folder, importedFolders, hostFiles);</span>
 	}
 
 	public PathSystem withCurrentDir(NFolder parentFile) {
-<span class="fc" id="L300">		return new PathSystem(parentFile, importedFolders, hostFiles);</span>
+<span class="fc" id="L301">		return new PathSystem(parentFile, importedFolders, hostFiles);</span>
 	}
 
 	public NFolder getCurrentDir() {
-<span class="nc" id="L304">		return currentFolder;</span>
+<span class="nc" id="L305">		return currentFolder;</span>
 	}
 
 	@Override
 	public String toString() {
-<span class="nc" id="L309">		return currentFolder.toString();</span>
+<span class="nc" id="L310">		return currentFolder.toString();</span>
 	}
 
 	public InputFile getInputFile(String path) throws IOException {
-<span class="fc" id="L313">		return getInputFile(path, KIND_INCLUDE);</span>
+<span class="fc" id="L314">		return getInputFile(path, KIND_INCLUDE);</span>
 	}
 
 	/**
@@ -329,68 +330,68 @@ public class PathSystem {
 		// file loader delivers, or null when there is none. A URL and a
 		// standard-library path keep their own routes (TContext handles both
 		// before coming here), and the engine's own files have no host to ask.
-<span class="pc bpc" id="L332" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
-<span class="nc bnc" id="L333" title="All 2 branches missed.">			if (TeaVM.isC())</span>
-<span class="nc" id="L334">				return getInputFileInC(path);</span>
-<span class="nc bnc" id="L335" title="All 6 branches missed.">			if (hostFiles == false || path.startsWith(&quot;http://&quot;) || path.startsWith(&quot;https://&quot;)</span>
-<span class="nc bnc" id="L336" title="All 4 branches missed.">					|| (path.startsWith(&quot;&lt;&quot;) &amp;&amp; path.endsWith(&quot;&gt;&quot;)))</span>
-<span class="nc" id="L337">				return null;</span>
-<span class="nc" id="L338">			return FileLoaderJs.getInputFile(path, currentFolder, kind);</span>
+<span class="pc bpc" id="L333" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
+<span class="nc bnc" id="L334" title="All 2 branches missed.">			if (TeaVM.isC())</span>
+<span class="nc" id="L335">				return getInputFileInC(path);</span>
+<span class="nc bnc" id="L336" title="All 6 branches missed.">			if (hostFiles == false || path.startsWith(&quot;http://&quot;) || path.startsWith(&quot;https://&quot;)</span>
+<span class="nc bnc" id="L337" title="All 4 branches missed.">					|| (path.startsWith(&quot;&lt;&quot;) &amp;&amp; path.endsWith(&quot;&gt;&quot;)))</span>
+<span class="nc" id="L338">				return null;</span>
+<span class="nc" id="L339">			return FileLoaderJs.getInputFile(path, currentFolder, kind);</span>
 		}
 		// ::done
 
-<span class="pc bpc" id="L342" title="1 of 4 branches missed.">		if (path.startsWith(&quot;http://&quot;) || path.startsWith(&quot;https://&quot;)) {</span>
-<span class="fc" id="L343">			final SURL url = SURL.create(path);</span>
-<span class="pc bpc" id="L344" title="1 of 2 branches missed.">			if (url == null)</span>
-<span class="nc" id="L345">				throw new IOException(&quot;Cannot open URL &quot; + path);</span>
-<span class="fc" id="L346">			return new InputFileUrl(url);</span>
+<span class="pc bpc" id="L343" title="1 of 4 branches missed.">		if (path.startsWith(&quot;http://&quot;) || path.startsWith(&quot;https://&quot;)) {</span>
+<span class="fc" id="L344">			final SURL url = SURL.create(path);</span>
+<span class="pc bpc" id="L345" title="1 of 2 branches missed.">			if (url == null)</span>
+<span class="nc" id="L346">				throw new IOException(&quot;Cannot open URL &quot; + path);</span>
+<span class="fc" id="L347">			return new InputFileUrl(url);</span>
 		}
 
-<span class="pc bpc" id="L349" title="1 of 4 branches missed.">		if (path.startsWith(&quot;&lt;&quot;) &amp;&amp; path.endsWith(&quot;&gt;&quot;)) {</span>
-<span class="fc" id="L350">			final String full = path.substring(1, path.length() - 1).toLowerCase();</span>
-<span class="fc" id="L351">			final String libname = full.substring(0, full.indexOf('/'));</span>
-<span class="fc" id="L352">			final String filepath = full.substring(libname.length() + 1);</span>
-<span class="fc" id="L353">			return new InputFileStdlib(Stdlib.retrieve(libname), Paths.get(filepath));</span>
+<span class="pc bpc" id="L350" title="1 of 4 branches missed.">		if (path.startsWith(&quot;&lt;&quot;) &amp;&amp; path.endsWith(&quot;&gt;&quot;)) {</span>
+<span class="fc" id="L351">			final String full = path.substring(1, path.length() - 1).toLowerCase(Locale.ENGLISH);</span>
+<span class="fc" id="L352">			final String libname = full.substring(0, full.indexOf('/'));</span>
+<span class="fc" id="L353">			final String filepath = full.substring(libname.length() + 1);</span>
+<span class="fc" id="L354">			return new InputFileStdlib(Stdlib.retrieve(libname), Paths.get(filepath));</span>
 		}
 
-<span class="fc bfc" id="L356" title="All 2 branches covered.">		if (path.startsWith(&quot;::&quot;)) {</span>
+<span class="fc bfc" id="L357" title="All 2 branches covered.">		if (path.startsWith(&quot;::&quot;)) {</span>
 			// non-standard syntax: resolve from process launch directory
-<span class="fc" id="L358">			String rel = path.substring(2); // remove leading &quot;::&quot;</span>
+<span class="fc" id="L359">			String rel = path.substring(2); // remove leading &quot;::&quot;</span>
 			// allow both ::/foo.puml and ::./foo.puml
-<span class="pc bpc" id="L360" title="1 of 2 branches missed.">			if (rel.startsWith(&quot;/&quot;))</span>
-<span class="nc" id="L361">				rel = rel.substring(1);</span>
-<span class="fc" id="L362">			final Path target = Paths.get(&quot;&quot;).toAbsolutePath().resolve(rel).normalize();</span>
-<span class="fc" id="L363">			final SFile result = SFile.fromFile(target.toFile());</span>
-<span class="pc bpc" id="L364" title="1 of 2 branches missed.">			if (result.isFileOk())</span>
-<span class="fc" id="L365">				return result;</span>
-<span class="nc" id="L366">			return null;</span>
+<span class="pc bpc" id="L361" title="1 of 2 branches missed.">			if (rel.startsWith(&quot;/&quot;))</span>
+<span class="nc" id="L362">				rel = rel.substring(1);</span>
+<span class="fc" id="L363">			final Path target = Paths.get(&quot;&quot;).toAbsolutePath().resolve(rel).normalize();</span>
+<span class="fc" id="L364">			final SFile result = SFile.fromFile(target.toFile());</span>
+<span class="pc bpc" id="L365" title="1 of 2 branches missed.">			if (result.isFileOk())</span>
+<span class="fc" id="L366">				return result;</span>
+<span class="nc" id="L367">			return null;</span>
 		}
-<span class="fc bfc" id="L368" title="All 2 branches covered.">		if (path.startsWith(&quot;~/&quot;)) {</span>
+<span class="fc bfc" id="L369" title="All 2 branches covered.">		if (path.startsWith(&quot;~/&quot;)) {</span>
 			// Expand to the user's home directory
-<span class="fc" id="L370">			final String home = System.getProperty(&quot;user.home&quot;);</span>
-<span class="fc" id="L371">			final Path homePath = Paths.get(home).resolve(path.substring(2)).normalize();</span>
-<span class="fc" id="L372">			final SFile result = SFile.fromFile(homePath.toFile());</span>
-<span class="pc bpc" id="L373" title="1 of 2 branches missed.">			if (result.isFileOk())</span>
-<span class="fc" id="L374">				return result;</span>
-<span class="nc" id="L375">			return null;</span>
+<span class="fc" id="L371">			final String home = System.getProperty(&quot;user.home&quot;);</span>
+<span class="fc" id="L372">			final Path homePath = Paths.get(home).resolve(path.substring(2)).normalize();</span>
+<span class="fc" id="L373">			final SFile result = SFile.fromFile(homePath.toFile());</span>
+<span class="pc bpc" id="L374" title="1 of 2 branches missed.">			if (result.isFileOk())</span>
+<span class="fc" id="L375">				return result;</span>
+<span class="nc" id="L376">			return null;</span>
 		}
 
-<span class="fc" id="L378">		final InputFile result = currentFolder.getInputFile(Paths.get(path));</span>
+<span class="fc" id="L379">		final InputFile result = currentFolder.getInputFile(Paths.get(path));</span>
 		// NFolderZip never returns null, so check that the entry really exists
-<span class="fc bfc" id="L380" title="All 2 branches covered.">		final boolean missingInCurrentArchive = currentFolder instanceof NFolderZip</span>
-<span class="fc bfc" id="L381" title="All 2 branches covered.">				&amp;&amp; ((NFolderZip) currentFolder).contains(Paths.get(path)) == false;</span>
-<span class="fc bfc" id="L382" title="All 4 branches covered.">		if (result != null &amp;&amp; missingInCurrentArchive == false)</span>
-<span class="fc" id="L383">			return result;</span>
+<span class="fc bfc" id="L381" title="All 2 branches covered.">		final boolean missingInCurrentArchive = currentFolder instanceof NFolderZip</span>
+<span class="fc bfc" id="L382" title="All 2 branches covered.">				&amp;&amp; ((NFolderZip) currentFolder).contains(Paths.get(path)) == false;</span>
+<span class="fc bfc" id="L383" title="All 4 branches covered.">		if (result != null &amp;&amp; missingInCurrentArchive == false)</span>
+<span class="fc" id="L384">			return result;</span>
 
 		// Not found from the current directory: look inside the archives given to
 		// !import, using the path as is (relative to the root of each archive).
-<span class="fc bfc" id="L387" title="All 2 branches covered.">		for (NFolderZip imported : importedFolders)</span>
-<span class="fc bfc" id="L388" title="All 2 branches covered.">			if (imported.contains(Paths.get(path)))</span>
-<span class="fc" id="L389">				return imported.getInputFile(Paths.get(path));</span>
+<span class="fc bfc" id="L388" title="All 2 branches covered.">		for (NFolderZip imported : importedFolders)</span>
+<span class="fc bfc" id="L389" title="All 2 branches covered.">			if (imported.contains(Paths.get(path)))</span>
+<span class="fc" id="L390">				return imported.getInputFile(Paths.get(path));</span>
 
 		// null for a regular folder; for an archive, an InputFile that reports the
 		// missing entry when read
-<span class="fc" id="L393">		return result;</span>
+<span class="fc" id="L394">		return result;</span>
 	}
 
 	// ::comment when JAVA8
@@ -400,56 +401,56 @@ public class PathSystem {
 	 * standard-library path is not available there.
 	 */
 	private InputFile getInputFileInC(String path) {
-<span class="nc bnc" id="L403" title="All 4 branches missed.">		if (path.startsWith(&quot;http://&quot;) || path.startsWith(&quot;https://&quot;)) {</span>
+<span class="nc bnc" id="L404" title="All 4 branches missed.">		if (path.startsWith(&quot;http://&quot;) || path.startsWith(&quot;https://&quot;)) {</span>
 			// The security profile and the allowlist are checked by HttpC
-<span class="nc" id="L405">			final byte[] data = HttpC.get(path);</span>
-<span class="nc bnc" id="L406" title="All 2 branches missed.">			return data == null ? null : new InputFileBytes(data, currentFolder, path);</span>
+<span class="nc" id="L406">			final byte[] data = HttpC.get(path);</span>
+<span class="nc bnc" id="L407" title="All 2 branches missed.">			return data == null ? null : new InputFileBytes(data, currentFolder, path);</span>
 		}
 
-<span class="nc bnc" id="L409" title="All 4 branches missed.">		if (path.startsWith(&quot;&lt;&quot;) &amp;&amp; path.endsWith(&quot;&gt;&quot;))</span>
-<span class="nc" id="L410">			return null;</span>
+<span class="nc bnc" id="L410" title="All 4 branches missed.">		if (path.startsWith(&quot;&lt;&quot;) &amp;&amp; path.endsWith(&quot;&gt;&quot;))</span>
+<span class="nc" id="L411">			return null;</span>
 
-<span class="nc bnc" id="L412" title="All 2 branches missed.">		if (currentFolder instanceof NFolderIo) {</span>
-<span class="nc" id="L413">			final InputFile result = ((NFolderIo) currentFolder).getInputFile(path);</span>
-<span class="nc bnc" id="L414" title="All 2 branches missed.">			if (result != null)</span>
-<span class="nc" id="L415">				return result;</span>
-<span class="nc bnc" id="L416" title="All 2 branches missed.">		} else if (currentFolder instanceof NFolderZip) {</span>
+<span class="nc bnc" id="L413" title="All 2 branches missed.">		if (currentFolder instanceof NFolderIo) {</span>
+<span class="nc" id="L414">			final InputFile result = ((NFolderIo) currentFolder).getInputFile(path);</span>
+<span class="nc bnc" id="L415" title="All 2 branches missed.">			if (result != null)</span>
+<span class="nc" id="L416">				return result;</span>
+<span class="nc bnc" id="L417" title="All 2 branches missed.">		} else if (currentFolder instanceof NFolderZip) {</span>
 			// Inside an archive (a file included from an !import): relative to it
 			try {
-<span class="nc bnc" id="L419" title="All 2 branches missed.">				if (((NFolderZip) currentFolder).contains(path))</span>
-<span class="nc" id="L420">					return ((NFolderZip) currentFolder).getInputFile(path);</span>
-<span class="nc" id="L421">			} catch (IOException e) {</span>
-<span class="nc" id="L422">				return null;</span>
-<span class="nc" id="L423">			}</span>
+<span class="nc bnc" id="L420" title="All 2 branches missed.">				if (((NFolderZip) currentFolder).contains(path))</span>
+<span class="nc" id="L421">					return ((NFolderZip) currentFolder).getInputFile(path);</span>
+<span class="nc" id="L422">			} catch (IOException e) {</span>
+<span class="nc" id="L423">				return null;</span>
+<span class="nc" id="L424">			}</span>
 		}
 
 		// Then the archives given to !import, with the path relative to their root
 		try {
-<span class="nc bnc" id="L428" title="All 2 branches missed.">			for (NFolderZip imported : importedFolders)</span>
-<span class="nc bnc" id="L429" title="All 2 branches missed.">				if (imported.contains(path))</span>
-<span class="nc" id="L430">					return imported.getInputFile(path);</span>
-<span class="nc" id="L431">		} catch (IOException e) {</span>
-<span class="nc" id="L432">			return null;</span>
-<span class="nc" id="L433">		}</span>
-<span class="nc" id="L434">		return null;</span>
+<span class="nc bnc" id="L429" title="All 2 branches missed.">			for (NFolderZip imported : importedFolders)</span>
+<span class="nc bnc" id="L430" title="All 2 branches missed.">				if (imported.contains(path))</span>
+<span class="nc" id="L431">					return imported.getInputFile(path);</span>
+<span class="nc" id="L432">		} catch (IOException e) {</span>
+<span class="nc" id="L433">			return null;</span>
+<span class="nc" id="L434">		}</span>
+<span class="nc" id="L435">		return null;</span>
 	}
 	// ::done
 
 	public static void main(String[] args) {
-<span class="nc" id="L439">		System.out.println(PathSystem.fetch());</span>
-<span class="nc" id="L440">	}</span>
+<span class="nc" id="L440">		System.out.println(PathSystem.fetch());</span>
+<span class="nc" id="L441">	}</span>
 
 	public void addImportFile(SFile file) {
-<span class="fc" id="L443">		addImportFile(file.conv());</span>
-<span class="fc" id="L444">	}</span>
+<span class="fc" id="L444">		addImportFile(file.conv());</span>
+<span class="fc" id="L445">	}</span>
 
 	public void addImportFile(File file) {
-<span class="fc" id="L447">		final NFolderZip zip = new NFolderZip(file);</span>
-<span class="pc bpc" id="L448" title="1 of 2 branches missed.">		for (NFolderZip already : importedFolders)</span>
-<span class="nc bnc" id="L449" title="All 2 branches missed.">			if (already.toString().equals(zip.toString()))</span>
-<span class="nc" id="L450">				return;</span>
-<span class="fc" id="L451">		importedFolders.add(zip);</span>
-<span class="fc" id="L452">	}</span>
+<span class="fc" id="L448">		final NFolderZip zip = new NFolderZip(file);</span>
+<span class="pc bpc" id="L449" title="1 of 2 branches missed.">		for (NFolderZip already : importedFolders)</span>
+<span class="nc bnc" id="L450" title="All 2 branches missed.">			if (already.toString().equals(zip.toString()))</span>
+<span class="nc" id="L451">				return;</span>
+<span class="fc" id="L452">		importedFolders.add(zip);</span>
+<span class="fc" id="L453">	}</span>
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

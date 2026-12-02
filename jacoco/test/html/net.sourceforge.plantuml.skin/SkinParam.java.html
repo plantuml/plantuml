@@ -1262,14 +1262,14 @@ public class SkinParam implements ISkinParam {
 
 	@Override
 	public void setSvgSize(String origin, String sizeToUse) {
-<span class="nc" id="L1265">		svgCharSizes.put(StringUtils.manageUnicodeNotationUplus(origin),</span>
-<span class="nc" id="L1266">				StringUtils.manageUnicodeNotationUplus(sizeToUse));</span>
-<span class="nc" id="L1267">	}</span>
+<span class="fc" id="L1265">		svgCharSizes.put(StringUtils.manageUnicodeNotationUplus(origin),</span>
+<span class="fc" id="L1266">				StringUtils.manageUnicodeNotationUplus(sizeToUse));</span>
+<span class="fc" id="L1267">	}</span>
 
 	@Override
 	public String transformStringForSizeHack(String s) {
-<span class="pc bpc" id="L1271" title="1 of 2 branches missed.">		for (Entry&lt;String, String&gt; ent : svgCharSizes.entrySet())</span>
-<span class="nc" id="L1272">			s = s.replace(ent.getKey(), ent.getValue());</span>
+<span class="fc bfc" id="L1271" title="All 2 branches covered.">		for (Entry&lt;String, String&gt; ent : svgCharSizes.entrySet())</span>
+<span class="fc" id="L1272">			s = s.replace(ent.getKey(), ent.getValue());</span>
 
 <span class="fc" id="L1274">		return s;</span>
 	}
@@ -1350,4 +1350,4 @@ public class SkinParam implements ISkinParam {
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

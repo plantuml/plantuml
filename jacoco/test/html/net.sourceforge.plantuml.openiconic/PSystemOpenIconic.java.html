@@ -51,31 +51,30 @@ public class PSystemOpenIconic extends UgSimpleDiagram {
 
 	private final TextBlock textBlock;
 
-	public PSystemOpenIconic(UmlSource source, String iconName, double factor, PreprocessingArtifact preprocessing) {
-<span class="nc" id="L55">		super(source, preprocessing);</span>
-<span class="nc" id="L56">		final OpenIconic icon = OpenIconic.retrieve(iconName);</span>
-<span class="nc" id="L57">		this.textBlock = icon.asTextBlock(HColors.BLACK, factor);</span>
-<span class="nc" id="L58">	}</span>
+	public PSystemOpenIconic(UmlSource source, OpenIconic icon, double factor, PreprocessingArtifact preprocessing) {
+<span class="fc" id="L55">		super(source, preprocessing);</span>
+<span class="fc" id="L56">		this.textBlock = icon.asTextBlock(HColors.BLACK, factor);</span>
+<span class="fc" id="L57">	}</span>
 
 	public DiagramDescription getDescription() {
-<span class="nc" id="L61">		return new DiagramDescription(&quot;(Open iconic)&quot;);</span>
+<span class="fc" id="L60">		return new DiagramDescription(&quot;(Open iconic)&quot;);</span>
 	}
 
 	@Override
 	public ClockwiseTopRightBottomLeft getDefaultMargins() {
-<span class="nc" id="L66">		return ClockwiseTopRightBottomLeft.same(5);</span>
+<span class="fc" id="L65">		return ClockwiseTopRightBottomLeft.same(5);</span>
 	}
 
 	@Override
 	@Fast
 	public XDimension2D calculateDimension(StringBounder stringBounder) {
-<span class="nc" id="L72">		return textBlock.calculateDimension(stringBounder);</span>
+<span class="fc" id="L71">		return textBlock.calculateDimension(stringBounder);</span>
 	}
 
 	@Override
 	public void drawU(UGraphic ug) {
-<span class="nc" id="L77">		textBlock.drawU(ug);</span>
-<span class="nc" id="L78">	}</span>
+<span class="fc" id="L76">		textBlock.drawU(ug);</span>
+<span class="fc" id="L77">	}</span>
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

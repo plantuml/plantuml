@@ -42,6 +42,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Map.Entry;
 
@@ -65,17 +66,17 @@ import net.sourceforge.plantuml.utils.MyCollections;
 
 public class CliOptions {
 
-<span class="fc" id="L68">	private final List&lt;String&gt; config = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L69">	private final List&lt;String&gt; config = new ArrayList&lt;&gt;();</span>
 
-<span class="fc" id="L70">	private File outputDir = null;</span>
+<span class="fc" id="L71">	private File outputDir = null;</span>
 
 	public final CliParsed flags;
 
-<span class="fc" id="L74">	public CliOptions() {</span>
-<span class="fc" id="L75">		this.flags = new CliParsed();</span>
-<span class="fc" id="L76">	}</span>
+<span class="fc" id="L75">	public CliOptions() {</span>
+<span class="fc" id="L76">		this.flags = new CliParsed();</span>
+<span class="fc" id="L77">	}</span>
 
-<span class="fc" id="L78">	private FileFormatOption fileFormatOption = null;</span>
+<span class="fc" id="L79">	private FileFormatOption fileFormatOption = null;</span>
 
 	/**
 	 * @deprecated Use {@link #setFileFormatOption(FileFormatOption)} instead
@@ -83,297 +84,297 @@ public class CliOptions {
 	@Deprecated
 	@ApiWarning(willBeRemoved = &quot;in next major release&quot;)
 	final public void setFileFormat(FileFormat fileFormat) {
-<span class="nc" id="L86">		setFileFormatOption(new FileFormatOption(fileFormat));</span>
-<span class="nc" id="L87">	}</span>
+<span class="nc" id="L87">		setFileFormatOption(new FileFormatOption(fileFormat));</span>
+<span class="nc" id="L88">	}</span>
 
 	final public void setFileFormatOption(FileFormatOption newFormat) {
-<span class="fc" id="L90">		this.fileFormatOption = newFormat;</span>
-<span class="fc" id="L91">	}</span>
+<span class="fc" id="L91">		this.fileFormatOption = newFormat;</span>
+<span class="fc" id="L92">	}</span>
 
-<span class="fc" id="L93">	CliOptions(String... arg) throws InterruptedException, IOException, CliParsingException {</span>
-<span class="pc bpc" id="L94" title="1 of 2 branches missed.">		if (arg.length == 0)</span>
-<span class="nc" id="L95">			GlobalConfig.getInstance().put(GlobalConfigKey.GUI, true);</span>
+<span class="fc" id="L94">	CliOptions(String... arg) throws InterruptedException, IOException, CliParsingException {</span>
+<span class="pc bpc" id="L95" title="1 of 2 branches missed.">		if (arg.length == 0)</span>
+<span class="nc" id="L96">			GlobalConfig.getInstance().put(GlobalConfigKey.GUI, true);</span>
 
-<span class="fc" id="L97">		initInclude(GraphvizUtils.getenvDefaultConfigFilename());</span>
+<span class="fc" id="L98">		initInclude(GraphvizUtils.getenvDefaultConfigFilename());</span>
 
-<span class="fc" id="L99">		flags = CliParsed.parse(arg);</span>
+<span class="fc" id="L100">		flags = CliParsed.parse(arg);</span>
 
-<span class="fc" id="L101">		final String limitSize = defines().get(&quot;PLANTUML_LIMIT_SIZE&quot;);</span>
-<span class="pc bpc" id="L102" title="1 of 4 branches missed.">		if (limitSize != null &amp;&amp; !TeaVM.isC())</span>
-<span class="fc" id="L103">			System.setProperty(&quot;PLANTUML_LIMIT_SIZE&quot;, limitSize);</span>
+<span class="fc" id="L102">		final String limitSize = defines().get(&quot;PLANTUML_LIMIT_SIZE&quot;);</span>
+<span class="pc bpc" id="L103" title="1 of 4 branches missed.">		if (limitSize != null &amp;&amp; !TeaVM.isC())</span>
+<span class="fc" id="L104">			System.setProperty(&quot;PLANTUML_LIMIT_SIZE&quot;, limitSize);</span>
 
 		// No System.setProperty in the C classlib: -DPLANTUML_SECURITY_PROFILE=...,
 		// -Dplantuml.include.path=..., -Dplantuml.allowlist.path=... are given to
 		// SecurityUtils, as the GraalVM build reads them as system properties.
-<span class="pc bpc" id="L108" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
-<span class="nc bnc" id="L109" title="All 2 branches missed.">			for (Entry&lt;String, String&gt; ent : defines().entrySet())</span>
-<span class="nc bnc" id="L110" title="All 2 branches missed.">				if (ent.getKey().toLowerCase().startsWith(&quot;plantuml&quot;))</span>
-<span class="nc" id="L111">					SecurityUtils.setCommandLineProperty(ent.getKey(), ent.getValue());</span>
+<span class="pc bpc" id="L109" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
+<span class="nc bnc" id="L110" title="All 2 branches missed.">			for (Entry&lt;String, String&gt; ent : defines().entrySet())</span>
+<span class="nc bnc" id="L111" title="All 2 branches missed.">				if (ent.getKey().toLowerCase(Locale.ENGLISH).startsWith(&quot;plantuml&quot;))</span>
+<span class="nc" id="L112">					SecurityUtils.setCommandLineProperty(ent.getKey(), ent.getValue());</span>
 
-<span class="fc bfc" id="L113" title="All 2 branches covered.">		for (String key : flags.getMap(CliFlag.INCLUDE, CliFlag.INCLUDE_LONG).keySet())</span>
-<span class="fc" id="L114">			initInclude(key);</span>
+<span class="fc bfc" id="L114" title="All 2 branches covered.">		for (String key : flags.getMap(CliFlag.INCLUDE, CliFlag.INCLUDE_LONG).keySet())</span>
+<span class="fc" id="L115">			initInclude(key);</span>
 
-<span class="fc bfc" id="L116" title="All 2 branches covered.">		for (Object theme : flags.getList(CliFlag.THEME))</span>
-<span class="fc" id="L117">			config.add(&quot;!theme &quot; + theme);</span>
+<span class="fc bfc" id="L117" title="All 2 branches covered.">		for (Object theme : flags.getList(CliFlag.THEME))</span>
+<span class="fc" id="L118">			config.add(&quot;!theme &quot; + theme);</span>
 
-<span class="fc bfc" id="L119" title="All 2 branches covered.">		for (Object fileName : flags.getList(CliFlag.CONFIG))</span>
-<span class="fc" id="L120">			addInConfig(fileName.toString());</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">		for (Object fileName : flags.getList(CliFlag.CONFIG))</span>
+<span class="fc" id="L121">			addInConfig(fileName.toString());</span>
 
-<span class="fc bfc" id="L122" title="All 2 branches covered.">		for (Entry&lt;String, String&gt; ent : flags.getMap(CliFlag.PRAGMA, CliFlag.PRAGMA_LONG).entrySet())</span>
-<span class="fc" id="L123">			config.add(&quot;!pragma &quot; + ent.getKey() + &quot; &quot; + ent.getValue());</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">		for (Entry&lt;String, String&gt; ent : flags.getMap(CliFlag.PRAGMA, CliFlag.PRAGMA_LONG).entrySet())</span>
+<span class="fc" id="L124">			config.add(&quot;!pragma &quot; + ent.getKey() + &quot; &quot; + ent.getValue());</span>
 
-<span class="fc bfc" id="L125" title="All 2 branches covered.">		for (Entry&lt;String, String&gt; ent : flags.getMap(CliFlag.SKINPARAM, CliFlag.SKINPARAM_LONG).entrySet())</span>
-<span class="fc" id="L126">			config.add(&quot;skinparamlocked &quot; + ent.getKey() + &quot; &quot; + ent.getValue());</span>
+<span class="fc bfc" id="L126" title="All 2 branches covered.">		for (Entry&lt;String, String&gt; ent : flags.getMap(CliFlag.SKINPARAM, CliFlag.SKINPARAM_LONG).entrySet())</span>
+<span class="fc" id="L127">			config.add(&quot;skinparamlocked &quot; + ent.getKey() + &quot; &quot; + ent.getValue());</span>
 
-<span class="fc" id="L128">	}</span>
+<span class="fc" id="L129">	}</span>
 
 	public Stdrpt getStdrpt() {
 
-<span class="fc" id="L132">		final String stdrpt = flags.getString(CliFlag.STDRPT);</span>
-<span class="fc bfc" id="L133" title="All 2 branches covered.">		if (&quot;1&quot;.equals(stdrpt))</span>
-<span class="fc" id="L134">			return new StdrptV1();</span>
+<span class="fc" id="L133">		final String stdrpt = flags.getString(CliFlag.STDRPT);</span>
+<span class="fc bfc" id="L134" title="All 2 branches covered.">		if (&quot;1&quot;.equals(stdrpt))</span>
+<span class="fc" id="L135">			return new StdrptV1();</span>
 
-<span class="fc bfc" id="L136" title="All 2 branches covered.">		if (&quot;2&quot;.equals(stdrpt))</span>
-<span class="fc" id="L137">			return new StdrptV2();</span>
+<span class="fc bfc" id="L137" title="All 2 branches covered.">		if (&quot;2&quot;.equals(stdrpt))</span>
+<span class="fc" id="L138">			return new StdrptV2();</span>
 
 		// Legacy case
-<span class="fc bfc" id="L140" title="All 6 branches covered.">		if (isTrue(CliFlag.PIPE) || isTrue(CliFlag.PIPEMAP) || isTrue(CliFlag.SYNTAX))</span>
-<span class="fc" id="L141">			return new StdrptPipe0();</span>
+<span class="fc bfc" id="L141" title="All 6 branches covered.">		if (isTrue(CliFlag.PIPE) || isTrue(CliFlag.PIPEMAP) || isTrue(CliFlag.SYNTAX))</span>
+<span class="fc" id="L142">			return new StdrptPipe0();</span>
 
-<span class="fc" id="L143">		return new StdrptNull();</span>
+<span class="fc" id="L144">		return new StdrptNull();</span>
 	}
 
 	public int getFtpPort() {
-<span class="nc" id="L147">		final String ftp = flags.getString(CliFlag.FTP);</span>
-<span class="nc bnc" id="L148" title="All 2 branches missed.">		if (ftp == null)</span>
-<span class="nc" id="L149">			return 4242;</span>
-<span class="nc" id="L150">		return Integer.parseInt(ftp);</span>
+<span class="nc" id="L148">		final String ftp = flags.getString(CliFlag.FTP);</span>
+<span class="nc bnc" id="L149" title="All 2 branches missed.">		if (ftp == null)</span>
+<span class="nc" id="L150">			return 4242;</span>
+<span class="nc" id="L151">		return Integer.parseInt(ftp);</span>
 	}
 
 	public String getPicowebBindAddress() {
-<span class="fc" id="L154">		final List&lt;Object&gt; list = flags.getList(CliFlag.PICOWEB);</span>
+<span class="fc" id="L155">		final List&lt;Object&gt; list = flags.getList(CliFlag.PICOWEB);</span>
 		// Format: --http-server:port:address
-<span class="fc bfc" id="L156" title="All 2 branches covered.">		return list.size() &gt; 1 ? (String) list.get(1) : null;</span>
+<span class="fc bfc" id="L157" title="All 2 branches covered.">		return list.size() &gt; 1 ? (String) list.get(1) : null;</span>
 	}
 
 	public int getPicowebPort() {
-<span class="fc" id="L160">		final List&lt;Object&gt; list = flags.getList(CliFlag.PICOWEB);</span>
-<span class="fc bfc" id="L161" title="All 2 branches covered.">		if (list.isEmpty())</span>
-<span class="fc" id="L162">			return 8080;</span>
+<span class="fc" id="L161">		final List&lt;Object&gt; list = flags.getList(CliFlag.PICOWEB);</span>
+<span class="fc bfc" id="L162" title="All 2 branches covered.">		if (list.isEmpty())</span>
+<span class="fc" id="L163">			return 8080;</span>
 
-<span class="fc" id="L164">		return Integer.parseInt((String) list.get(0));</span>
+<span class="fc" id="L165">		return Integer.parseInt((String) list.get(0));</span>
 	}
 
 	public boolean getPicowebEnableStop() {
-<span class="fc" id="L168">		final List&lt;Object&gt; list = flags.getList(CliFlag.PICOWEB);</span>
-<span class="fc bfc" id="L169" title="All 2 branches covered.">		for (Object part : list)</span>
-<span class="fc bfc" id="L170" title="All 2 branches covered.">			if (((String) part).equalsIgnoreCase(&quot;stop&quot;))</span>
-<span class="fc" id="L171">				return true;</span>
+<span class="fc" id="L169">		final List&lt;Object&gt; list = flags.getList(CliFlag.PICOWEB);</span>
+<span class="fc bfc" id="L170" title="All 2 branches covered.">		for (Object part : list)</span>
+<span class="fc bfc" id="L171" title="All 2 branches covered.">			if (((String) part).equalsIgnoreCase(&quot;stop&quot;))</span>
+<span class="fc" id="L172">				return true;</span>
 
-<span class="fc" id="L173">		return false;</span>
+<span class="fc" id="L174">		return false;</span>
 	}
 
 	private void addFileInConfig(File file) throws IOException, CliParsingException {
-<span class="pc bpc" id="L177" title="2 of 4 branches missed.">		if (file.exists() &amp;&amp; file.canRead()) {</span>
-<span class="fc bfc" id="L178" title="All 2 branches covered.">			if (file.isDirectory()) {</span>
-<span class="fc" id="L179">				throw new CliParsingException(&quot;Cannot have a directory here &quot; + file.getAbsolutePath());</span>
+<span class="pc bpc" id="L178" title="2 of 4 branches missed.">		if (file.exists() &amp;&amp; file.canRead()) {</span>
+<span class="fc bfc" id="L179" title="All 2 branches covered.">			if (file.isDirectory()) {</span>
+<span class="fc" id="L180">				throw new CliParsingException(&quot;Cannot have a directory here &quot; + file.getAbsolutePath());</span>
 			}
-<span class="fc" id="L181">			try (BufferedReader br = new BufferedReader(new FileReader(file))) {</span>
-<span class="fc" id="L182">				String s = null;</span>
-<span class="fc bfc" id="L183" title="All 2 branches covered.">				while ((s = br.readLine()) != null)</span>
-<span class="fc" id="L184">					config.add(s);</span>
+<span class="fc" id="L182">			try (BufferedReader br = new BufferedReader(new FileReader(file))) {</span>
+<span class="fc" id="L183">				String s = null;</span>
+<span class="fc bfc" id="L184" title="All 2 branches covered.">				while ((s = br.readLine()) != null)</span>
+<span class="fc" id="L185">					config.add(s);</span>
 			}
 		} else {
-<span class="nc" id="L187">			throw new CliParsingException(&quot;Cannot read &quot; + file.getAbsolutePath());</span>
+<span class="nc" id="L188">			throw new CliParsingException(&quot;Cannot read &quot; + file.getAbsolutePath());</span>
 		}
-<span class="fc" id="L189">	}</span>
+<span class="fc" id="L190">	}</span>
 
 	public void addInConfig(String filename) throws IOException, CliParsingException {
-<span class="fc" id="L192">		addFileInConfig(new File(filename));</span>
-<span class="fc" id="L193">	}</span>
+<span class="fc" id="L193">		addFileInConfig(new File(filename));</span>
+<span class="fc" id="L194">	}</span>
 
 	private void initInclude(String filename) throws IOException, CliParsingException {
-<span class="fc bfc" id="L196" title="All 2 branches covered.">		if (filename == null)</span>
-<span class="fc" id="L197">			return;</span>
+<span class="fc bfc" id="L197" title="All 2 branches covered.">		if (filename == null)</span>
+<span class="fc" id="L198">			return;</span>
 
-<span class="fc bfc" id="L199" title="All 2 branches covered.">		if (filename.contains(&quot;*&quot;))</span>
-<span class="pc bpc" id="L200" title="1 of 2 branches missed.">			for (File f : new FileGroup(filename, Collections.&lt;String&gt;emptyList()).getFiles())</span>
-<span class="nc" id="L201">				addFileInConfig(f);</span>
+<span class="fc bfc" id="L200" title="All 2 branches covered.">		if (filename.contains(&quot;*&quot;))</span>
+<span class="pc bpc" id="L201" title="1 of 2 branches missed.">			for (File f : new FileGroup(filename, Collections.&lt;String&gt;emptyList()).getFiles())</span>
+<span class="nc" id="L202">				addFileInConfig(f);</span>
 		else
-<span class="fc" id="L203">			addFileInConfig(new File(filename));</span>
+<span class="fc" id="L204">			addFileInConfig(new File(filename));</span>
 
-<span class="fc" id="L205">	}</span>
+<span class="fc" id="L206">	}</span>
 
 	public final File getOutputDir() {
-<span class="pc bpc" id="L208" title="1 of 2 branches missed.">		if (outputDir != null)</span>
-<span class="nc" id="L209">			return outputDir;</span>
+<span class="pc bpc" id="L209" title="1 of 2 branches missed.">		if (outputDir != null)</span>
+<span class="nc" id="L210">			return outputDir;</span>
 
-<span class="fc" id="L211">		final String tmp = flags.getString(CliFlag.OUTPUT_DIR);</span>
-<span class="fc bfc" id="L212" title="All 2 branches covered.">		if (tmp != null)</span>
-<span class="fc" id="L213">			return new File(StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(tmp));</span>
+<span class="fc" id="L212">		final String tmp = flags.getString(CliFlag.OUTPUT_DIR);</span>
+<span class="fc bfc" id="L213" title="All 2 branches covered.">		if (tmp != null)</span>
+<span class="fc" id="L214">			return new File(StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(tmp));</span>
 
-<span class="fc" id="L215">		return null;</span>
+<span class="fc" id="L216">		return null;</span>
 	}
 
 	public final static String getPattern() {
-<span class="fc" id="L219">		return &quot;(?i)^.*\\.(txt|tex|java|htm|html|c|h|cpp|apt|pu|puml|hpp|hh)$&quot;;</span>
+<span class="fc" id="L220">		return &quot;(?i)^.*\\.(txt|tex|java|htm|html|c|h|cpp|apt|pu|puml|hpp|hh)$&quot;;</span>
 	}
 
 	public void setOutputDir(File f) {
-<span class="nc" id="L223">		outputDir = f;</span>
-<span class="nc" id="L224">	}</span>
+<span class="nc" id="L224">		outputDir = f;</span>
+<span class="nc" id="L225">	}</span>
 
 	public final List&lt;String&gt; getExcludes() {
-<span class="fc bfc" id="L227" title="All 2 branches covered.">		if (isTrue(CliFlag.EXCLUDE)) {</span>
-<span class="fc" id="L228">			final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L229" title="All 2 branches covered.">			for (Object s : flags.getList(CliFlag.EXCLUDE))</span>
-<span class="fc" id="L230">				result.add(s.toString());</span>
-<span class="fc" id="L231">			return MyCollections.unmodifiableList(result);</span>
+<span class="fc bfc" id="L228" title="All 2 branches covered.">		if (isTrue(CliFlag.EXCLUDE)) {</span>
+<span class="fc" id="L229">			final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L230" title="All 2 branches covered.">			for (Object s : flags.getList(CliFlag.EXCLUDE))</span>
+<span class="fc" id="L231">				result.add(s.toString());</span>
+<span class="fc" id="L232">			return MyCollections.unmodifiableList(result);</span>
 		}
 
-<span class="fc" id="L234">		return Collections.emptyList();</span>
+<span class="fc" id="L235">		return Collections.emptyList();</span>
 	}
 
 	public Defines getDefaultDefines(SFile f) {
-<span class="nc" id="L238">		final Defines result = Defines.createWithFileName(f);</span>
-<span class="nc bnc" id="L239" title="All 4 branches missed.">		if (isTrue(CliFlag.T_SVG_VEGA) || isTrue(CliFlag.T_PDF_VEGA))</span>
-<span class="nc" id="L240">			result.overrideFilename(Defines.VEGA_FILENAME);</span>
-<span class="nc bnc" id="L241" title="All 2 branches missed.">		for (Map.Entry&lt;String, String&gt; ent : defines().entrySet())</span>
-<span class="nc" id="L242">			result.define(ent.getKey(), ent.getValue());</span>
+<span class="nc" id="L239">		final Defines result = Defines.createWithFileName(f);</span>
+<span class="nc bnc" id="L240" title="All 4 branches missed.">		if (isTrue(CliFlag.T_SVG_VEGA) || isTrue(CliFlag.T_PDF_VEGA))</span>
+<span class="nc" id="L241">			result.overrideFilename(Defines.VEGA_FILENAME);</span>
+<span class="nc bnc" id="L242" title="All 2 branches missed.">		for (Map.Entry&lt;String, String&gt; ent : defines().entrySet())</span>
+<span class="nc" id="L243">			result.define(ent.getKey(), ent.getValue());</span>
 
-<span class="nc" id="L244">		return result;</span>
+<span class="nc" id="L245">		return result;</span>
 	}
 
 	public Defines getDefaultDefines(java.io.File f) {
-<span class="fc" id="L248">		final Defines result = Defines.createWithFileName(f);</span>
-<span class="pc bpc" id="L249" title="2 of 4 branches missed.">		if (isTrue(CliFlag.T_SVG_VEGA) || isTrue(CliFlag.T_PDF_VEGA))</span>
-<span class="nc" id="L250">			result.overrideFilename(Defines.VEGA_FILENAME);</span>
-<span class="fc bfc" id="L251" title="All 2 branches covered.">		for (Map.Entry&lt;String, String&gt; ent : defines().entrySet())</span>
-<span class="fc" id="L252">			result.define(ent.getKey(), ent.getValue());</span>
+<span class="fc" id="L249">		final Defines result = Defines.createWithFileName(f);</span>
+<span class="pc bpc" id="L250" title="2 of 4 branches missed.">		if (isTrue(CliFlag.T_SVG_VEGA) || isTrue(CliFlag.T_PDF_VEGA))</span>
+<span class="nc" id="L251">			result.overrideFilename(Defines.VEGA_FILENAME);</span>
+<span class="fc bfc" id="L252" title="All 2 branches covered.">		for (Map.Entry&lt;String, String&gt; ent : defines().entrySet())</span>
+<span class="fc" id="L253">			result.define(ent.getKey(), ent.getValue());</span>
 
-<span class="fc" id="L254">		return result;</span>
+<span class="fc" id="L255">		return result;</span>
 	}
 
 	public Defines getDefaultDefines() {
-<span class="fc" id="L258">		final Defines result = Defines.createEmpty();</span>
-<span class="fc" id="L259">		result.overrideFilename(flags.getString(CliFlag.FILENAME));</span>
-<span class="fc" id="L260">		result.overrideDirPath(flags.getString(CliFlag.FILE_DIR));</span>
-<span class="fc bfc" id="L261" title="All 2 branches covered.">		for (Map.Entry&lt;String, String&gt; ent : defines().entrySet())</span>
-<span class="fc" id="L262">			result.define(ent.getKey(), ent.getValue());</span>
+<span class="fc" id="L259">		final Defines result = Defines.createEmpty();</span>
+<span class="fc" id="L260">		result.overrideFilename(flags.getString(CliFlag.FILENAME));</span>
+<span class="fc" id="L261">		result.overrideDirPath(flags.getString(CliFlag.FILE_DIR));</span>
+<span class="fc bfc" id="L262" title="All 2 branches covered.">		for (Map.Entry&lt;String, String&gt; ent : defines().entrySet())</span>
+<span class="fc" id="L263">			result.define(ent.getKey(), ent.getValue());</span>
 
-<span class="fc" id="L264">		return result;</span>
+<span class="fc" id="L265">		return result;</span>
 	}
 
 	private Map&lt;String, String&gt; defines() {
-<span class="fc" id="L268">		final Map&lt;String, String&gt; result = flags.getMap(CliFlag.DEFINE, CliFlag.DEFINE_LONG);</span>
-<span class="fc" id="L269">		return MyCollections.unmodifiableMap(result);</span>
+<span class="fc" id="L269">		final Map&lt;String, String&gt; result = flags.getMap(CliFlag.DEFINE, CliFlag.DEFINE_LONG);</span>
+<span class="fc" id="L270">		return MyCollections.unmodifiableMap(result);</span>
 	}
 
 	public List&lt;String&gt; getConfig() {
-<span class="fc" id="L273">		return MyCollections.unmodifiableList(config);</span>
+<span class="fc" id="L274">		return MyCollections.unmodifiableList(config);</span>
 	}
 
 	public final List&lt;String&gt; getRemainingArgs() {
-<span class="fc" id="L277">		return flags.getRemainingArgs();</span>
+<span class="fc" id="L278">		return flags.getRemainingArgs();</span>
 	}
 
 	public FileFormatOption getFileFormatOption() {
-<span class="fc bfc" id="L281" title="All 2 branches covered.">		if (this.fileFormatOption != null)</span>
-<span class="fc" id="L282">			return fileFormatOption;</span>
+<span class="fc bfc" id="L282" title="All 2 branches covered.">		if (this.fileFormatOption != null)</span>
+<span class="fc" id="L283">			return fileFormatOption;</span>
 
-<span class="fc" id="L284">		FileFormat format = null;</span>
-<span class="fc" id="L285">		final String formatFlag = flags.getString(CliFlag.FORMAT);</span>
-<span class="fc bfc" id="L286" title="All 2 branches covered.">		if (formatFlag != null)</span>
-<span class="fc" id="L287">			format = FileFormat.fromCli(formatFlag);</span>
+<span class="fc" id="L285">		FileFormat format = null;</span>
+<span class="fc" id="L286">		final String formatFlag = flags.getString(CliFlag.FORMAT);</span>
+<span class="fc bfc" id="L287" title="All 2 branches covered.">		if (formatFlag != null)</span>
+<span class="fc" id="L288">			format = FileFormat.fromCli(formatFlag);</span>
 
-<span class="fc bfc" id="L289" title="All 2 branches covered.">		if (format == null)</span>
-<span class="fc" id="L290">			format = (FileFormat) flags.getFromType(FileFormat.class);</span>
+<span class="fc bfc" id="L290" title="All 2 branches covered.">		if (format == null)</span>
+<span class="fc" id="L291">			format = (FileFormat) flags.getFromType(FileFormat.class);</span>
 
-<span class="fc bfc" id="L292" title="All 2 branches covered.">		if (format == null)</span>
-<span class="fc" id="L293">			format = FileFormat.PNG;</span>
+<span class="fc bfc" id="L293" title="All 2 branches covered.">		if (format == null)</span>
+<span class="fc" id="L294">			format = FileFormat.PNG;</span>
 
-<span class="fc" id="L295">		this.fileFormatOption = new FileFormatOption(format);</span>
+<span class="fc" id="L296">		this.fileFormatOption = new FileFormatOption(format);</span>
 
-<span class="fc bfc" id="L297" title="All 2 branches covered.">		if (flags.isTrue(CliFlag.DEBUG_SVEK))</span>
-<span class="fc" id="L298">			fileFormatOption.setDebugSvek(true);</span>
+<span class="fc bfc" id="L298" title="All 2 branches covered.">		if (flags.isTrue(CliFlag.DEBUG_SVEK))</span>
+<span class="fc" id="L299">			fileFormatOption.setDebugSvek(true);</span>
 
-<span class="fc bfc" id="L300" title="All 2 branches covered.">		if (flags.isTrue(CliFlag.NO_METADATA))</span>
-<span class="fc" id="L301">			fileFormatOption.hideMetadata();</span>
+<span class="fc bfc" id="L301" title="All 2 branches covered.">		if (flags.isTrue(CliFlag.NO_METADATA))</span>
+<span class="fc" id="L302">			fileFormatOption.hideMetadata();</span>
 
-<span class="fc bfc" id="L303" title="All 2 branches covered.">		if (flags.isTrue(CliFlag.DARK_MODE))</span>
-<span class="fc" id="L304">			this.fileFormatOption = this.fileFormatOption.withColorMapper(ColorMapper.DARK_MODE);</span>
+<span class="fc bfc" id="L304" title="All 2 branches covered.">		if (flags.isTrue(CliFlag.DARK_MODE))</span>
+<span class="fc" id="L305">			this.fileFormatOption = this.fileFormatOption.withColorMapper(ColorMapper.DARK_MODE);</span>
 
-<span class="fc" id="L306">		final int decimal = getDecimal();</span>
-<span class="fc bfc" id="L307" title="All 2 branches covered.">		if (decimal &gt;= 0)</span>
-<span class="fc" id="L308">			this.fileFormatOption = this.fileFormatOption.withDecimal(decimal);</span>
+<span class="fc" id="L307">		final int decimal = getDecimal();</span>
+<span class="fc bfc" id="L308" title="All 2 branches covered.">		if (decimal &gt;= 0)</span>
+<span class="fc" id="L309">			this.fileFormatOption = this.fileFormatOption.withDecimal(decimal);</span>
 
-<span class="fc" id="L310">		return fileFormatOption;</span>
+<span class="fc" id="L311">		return fileFormatOption;</span>
 	}
 
 	/** The number of decimals asked by --decimal, or -1 (not asked, or not a number: the default). */
 	private int getDecimal() {
-<span class="fc" id="L315">		final String value = flags.getString(CliFlag.DECIMAL);</span>
-<span class="fc bfc" id="L316" title="All 2 branches covered.">		if (value == null)</span>
-<span class="fc" id="L317">			return -1;</span>
+<span class="fc" id="L316">		final String value = flags.getString(CliFlag.DECIMAL);</span>
+<span class="fc bfc" id="L317" title="All 2 branches covered.">		if (value == null)</span>
+<span class="fc" id="L318">			return -1;</span>
 		try {
-<span class="fc" id="L319">			final int result = Integer.parseInt(value.trim());</span>
-<span class="fc bfc" id="L320" title="All 2 branches covered.">			return result &gt;= 0 ? result : -1;</span>
-<span class="fc" id="L321">		} catch (NumberFormatException e) {</span>
-<span class="fc" id="L322">			return -1;</span>
+<span class="fc" id="L320">			final int result = Integer.parseInt(value.trim());</span>
+<span class="fc bfc" id="L321" title="All 2 branches covered.">			return result &gt;= 0 ? result : -1;</span>
+<span class="fc" id="L322">		} catch (NumberFormatException e) {</span>
+<span class="fc" id="L323">			return -1;</span>
 		}
 	}
 
 	public final int getNbThreads() {
-<span class="fc" id="L327">		final String value = flags.getString(CliFlag.NB_THREAD);</span>
-<span class="pc bpc" id="L328" title="1 of 4 branches missed.">		if (value != null &amp;&amp; &quot;auto&quot;.equalsIgnoreCase(value) == false)</span>
+<span class="fc" id="L328">		final String value = flags.getString(CliFlag.NB_THREAD);</span>
+<span class="pc bpc" id="L329" title="1 of 4 branches missed.">		if (value != null &amp;&amp; &quot;auto&quot;.equalsIgnoreCase(value) == false)</span>
 			try {
-<span class="fc" id="L330">				return Integer.parseInt(value);</span>
-<span class="nc" id="L331">			} catch (Throwable t) {</span>
+<span class="fc" id="L331">				return Integer.parseInt(value);</span>
+<span class="nc" id="L332">			} catch (Throwable t) {</span>
 			}
-<span class="fc" id="L333">		return defaultNbThreads();</span>
+<span class="fc" id="L334">		return defaultNbThreads();</span>
 	}
 
 	public final int getLoop() {
-<span class="fc" id="L337">		final String value = flags.getString(CliFlag.LOOP);</span>
+<span class="fc" id="L338">		final String value = flags.getString(CliFlag.LOOP);</span>
 		try {
-<span class="fc" id="L339">			return Integer.parseInt(value);</span>
-<span class="nc" id="L340">		} catch (Throwable t) {</span>
+<span class="fc" id="L340">			return Integer.parseInt(value);</span>
+<span class="nc" id="L341">		} catch (Throwable t) {</span>
 		}
-<span class="nc" id="L342">		return 1;</span>
+<span class="nc" id="L343">		return 1;</span>
 	}
 
 	public static int defaultNbThreads() {
-<span class="fc" id="L346">		return Runtime.getRuntime().availableProcessors();</span>
+<span class="fc" id="L347">		return Runtime.getRuntime().availableProcessors();</span>
 	}
 
 	public final boolean isFailfastOrFailfast2() {
-<span class="pc bpc" id="L350" title="3 of 4 branches missed.">		return isTrue(CliFlag.FAIL_FAST) || isTrue(CliFlag.FAIL_FAST2);</span>
+<span class="pc bpc" id="L351" title="1 of 4 branches missed.">		return isTrue(CliFlag.FAIL_FAST) || isTrue(CliFlag.FAIL_FAST2);</span>
 	}
 
 	public final int getImageIndex() {
 		try {
-<span class="fc" id="L355">			return Integer.parseInt(flags.getString(CliFlag.PIPE_IMAGE_INDEX));</span>
-<span class="nc" id="L356">		} catch (Exception e) {</span>
-<span class="nc" id="L357">			return 0;</span>
+<span class="fc" id="L356">			return Integer.parseInt(flags.getString(CliFlag.PIPE_IMAGE_INDEX));</span>
+<span class="nc" id="L357">		} catch (Exception e) {</span>
+<span class="nc" id="L358">			return 0;</span>
 		}
 	}
 
 	public String getFileDir() {
-<span class="fc" id="L362">		return flags.getString(CliFlag.FILE_DIR);</span>
+<span class="fc" id="L363">		return flags.getString(CliFlag.FILE_DIR);</span>
 	}
 
 	public boolean isTrue(CliFlag flag) {
-<span class="fc" id="L366">		return flags.isTrue(flag);</span>
+<span class="fc" id="L367">		return flags.isTrue(flag);</span>
 	}
 
 	public String getString(CliFlag flag) {
-<span class="fc" id="L370">		return flags.getString(flag);</span>
+<span class="fc" id="L371">		return flags.getString(flag);</span>
 	}
 
 	public void setValue(CliFlag flag, Object value) {
-<span class="nc" id="L374">		flags.putValue(flag, value);</span>
+<span class="nc" id="L375">		flags.putValue(flag, value);</span>
 
-<span class="nc" id="L376">	}</span>
+<span class="nc" id="L377">	}</span>
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

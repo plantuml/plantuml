@@ -40,6 +40,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import net.sourceforge.plantuml.StringUtils;
 import net.sourceforge.plantuml.annotation.DuplicateCode;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.NoStyleAvailableException;
@@ -52,20 +53,24 @@ import net.sourceforge.plantuml.utils.BlocLines;
 
 public class StyleExtractor {
 
-<span class="fc" id="L55">	private final List&lt;String&gt; list = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L56">	private final List&lt;StringLocated&gt; style = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L57">	private String title = null;</span>
-<span class="fc" id="L58">	private boolean handwritten = false;</span>
-<span class="fc" id="L59">	private String scale = null;</span>
+<span class="fc" id="L56">	private final List&lt;String&gt; list = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L57">	private final List&lt;StringLocated&gt; style = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L58">	private String title = null;</span>
+<span class="fc" id="L59">	private boolean handwritten = false;</span>
+<span class="fc" id="L60">	private String scale = null;</span>
 	private String newSkin;
 
-<span class="fc" id="L62">	public StyleExtractor(Iterator&lt;StringLocated&gt; data) {</span>
-<span class="fc bfc" id="L63" title="All 2 branches covered.">		while (data.hasNext()) {</span>
-<span class="fc" id="L64">			StringLocated line = data.next();</span>
-<span class="fc" id="L65">			final String s = line.getString().trim();</span>
-<span class="fc bfc" id="L66" title="All 2 branches covered.">			if (s.length() == 0)</span>
-<span class="fc" id="L67">				continue;</span>
-<span class="fc bfc" id="L68" title="All 2 branches covered.">			if (startStyle(s)) {</span>
+<span class="fc" id="L63">	public StyleExtractor(Iterator&lt;StringLocated&gt; data) {</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">		while (data.hasNext()) {</span>
+<span class="fc" id="L65">			StringLocated line = data.next();</span>
+			// The keywords below may be followed by a tab or a non-breaking space, as %s accepts them
+<span class="fc" id="L67">			final String s = StringUtils.trin(line.getString());</span>
+<span class="fc bfc" id="L68" title="All 2 branches covered.">			if (s.length() == 0)</span>
+<span class="fc" id="L69">				continue;</span>
+
+<span class="fc" id="L71">			final String titleArgument = StringUtils.getKeywordArgument(s, &quot;title&quot;);</span>
+<span class="fc" id="L72">			final String skinArgument = StringUtils.getKeywordArgument(s, &quot;skin&quot;);</span>
+<span class="fc bfc" id="L73" title="All 2 branches covered.">			if (startStyle(s)) {</span>
 				// Neither the opening &quot;&lt;style&gt;&quot; (already consumed as &quot;line&quot; above, never
 				// added) nor the closing &quot;&lt;/style&gt;&quot; join the collected content: a diagram can
 				// carry more than one such block back to back -- &quot;!theme xxx&quot; is itself
@@ -75,95 +80,95 @@ public class StyleExtractor {
 				// would leave it sitting mid-stream once every block's tags are concatenated
 				// together below, which RawStyleParser (unlike the legacy tokenizer) does not
 				// tolerate wherever it appears -- see applyStyles.
-<span class="pc bpc" id="L78" title="1 of 2 branches missed.">				while (data.hasNext()) {</span>
-<span class="fc" id="L79">					line = data.next();</span>
-<span class="fc bfc" id="L80" title="All 2 branches covered.">					if (endStyle(line))</span>
-<span class="fc" id="L81">						break;</span>
-<span class="fc" id="L82">					style.add(line);</span>
+<span class="pc bpc" id="L83" title="1 of 2 branches missed.">				while (data.hasNext()) {</span>
+<span class="fc" id="L84">					line = data.next();</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">					if (endStyle(line))</span>
+<span class="fc" id="L86">						break;</span>
+<span class="fc" id="L87">					style.add(line);</span>
 				}
-<span class="pc bpc" id="L84" title="1 of 4 branches missed.">			} else if (list.size() &lt;= 1 &amp;&amp; s.startsWith(&quot;!assume &quot;)) {</span>
+<span class="pc bpc" id="L89" title="1 of 4 branches missed.">			} else if (list.size() &lt;= 1 &amp;&amp; StringUtils.getKeywordArgument(s, &quot;!assume&quot;) != null) {</span>
 				// Ignore
-<span class="fc bfc" id="L86" title="All 4 branches covered.">			} else if (list.size() &lt;= 1 &amp;&amp; s.startsWith(&quot;!pragma &quot;)) {</span>
+<span class="fc bfc" id="L91" title="All 4 branches covered.">			} else if (list.size() &lt;= 1 &amp;&amp; StringUtils.getKeywordArgument(s, &quot;!pragma&quot;) != null) {</span>
 				// Ignore
-<span class="pc bpc" id="L88" title="1 of 4 branches missed.">			} else if (list.size() &lt;= 1 &amp;&amp; s.startsWith(&quot;hide &quot;)) {</span>
+<span class="fc bfc" id="L93" title="All 4 branches covered.">			} else if (list.size() &lt;= 1 &amp;&amp; StringUtils.getKeywordArgument(s, &quot;hide&quot;) != null) {</span>
 				// Ignore
-<span class="pc bpc" id="L90" title="1 of 4 branches missed.">			} else if (list.size() &lt;= 1 &amp;&amp; s.startsWith(&quot;scale &quot;)) {</span>
-<span class="nc" id="L91">				this.scale = s;</span>
-<span class="fc bfc" id="L92" title="All 4 branches covered.">			} else if (list.size() &lt;= 1 &amp;&amp; s.startsWith(&quot;title &quot;)) {</span>
-<span class="fc" id="L93">				this.title = s.substring(&quot;title &quot;.length()).trim();</span>
-<span class="pc bpc" id="L94" title="1 of 4 branches missed.">			} else if (list.size() &lt;= 1 &amp;&amp; s.startsWith(&quot;skin &quot;)) {</span>
-<span class="nc" id="L95">				this.newSkin = s.substring(&quot;skin &quot;.length()).trim();</span>
-<span class="fc bfc" id="L96" title="All 4 branches covered.">			} else if (list.size() &lt;= 1 &amp;&amp; s.startsWith(&quot;skinparam &quot;)) {</span>
-<span class="pc bpc" id="L97" title="3 of 4 branches missed.">				if (s.contains(&quot;handwritten&quot;) &amp;&amp; s.contains(&quot;true&quot;))</span>
-<span class="nc" id="L98">					handwritten = true;</span>
-<span class="fc bfc" id="L99" title="All 2 branches covered.">				if (s.contains(&quot;{&quot;)) {</span>
-<span class="pc bpc" id="L100" title="1 of 2 branches missed.">					while (data.hasNext()) {</span>
-<span class="fc bfc" id="L101" title="All 2 branches covered.">						if (line.getString().trim().equals(&quot;}&quot;))</span>
-<span class="fc" id="L102">							break;</span>
-<span class="fc" id="L103">						line = data.next();</span>
+<span class="fc bfc" id="L95" title="All 4 branches covered.">			} else if (list.size() &lt;= 1 &amp;&amp; StringUtils.getKeywordArgument(s, &quot;scale&quot;) != null) {</span>
+<span class="fc" id="L96">				this.scale = s;</span>
+<span class="fc bfc" id="L97" title="All 4 branches covered.">			} else if (list.size() &lt;= 1 &amp;&amp; titleArgument != null) {</span>
+<span class="fc" id="L98">				this.title = titleArgument;</span>
+<span class="pc bpc" id="L99" title="1 of 4 branches missed.">			} else if (list.size() &lt;= 1 &amp;&amp; skinArgument != null) {</span>
+<span class="nc" id="L100">				this.newSkin = skinArgument;</span>
+<span class="fc bfc" id="L101" title="All 4 branches covered.">			} else if (list.size() &lt;= 1 &amp;&amp; StringUtils.getKeywordArgument(s, &quot;skinparam&quot;) != null) {</span>
+<span class="pc bpc" id="L102" title="3 of 4 branches missed.">				if (s.contains(&quot;handwritten&quot;) &amp;&amp; s.contains(&quot;true&quot;))</span>
+<span class="nc" id="L103">					handwritten = true;</span>
+<span class="fc bfc" id="L104" title="All 2 branches covered.">				if (s.contains(&quot;{&quot;)) {</span>
+<span class="pc bpc" id="L105" title="1 of 2 branches missed.">					while (data.hasNext()) {</span>
+<span class="fc bfc" id="L106" title="All 2 branches covered.">						if (line.getString().trim().equals(&quot;}&quot;))</span>
+<span class="fc" id="L107">							break;</span>
+<span class="fc" id="L108">						line = data.next();</span>
 					}
 				}
 			} else {
-<span class="fc" id="L107">				list.add(line.getString());</span>
+<span class="fc" id="L112">				list.add(line.getString());</span>
 			}
-<span class="fc" id="L109">		}</span>
+<span class="fc" id="L114">		}</span>
 
-<span class="fc" id="L111">	}</span>
+<span class="fc" id="L116">	}</span>
 
 	private boolean startStyle(String line) {
-<span class="fc" id="L114">		return line.equals(&quot;&lt;style&gt;&quot;);</span>
+<span class="fc" id="L119">		return line.equals(&quot;&lt;style&gt;&quot;);</span>
 	}
 
 	private boolean endStyle(StringLocated line) {
-<span class="fc" id="L118">		return line.getString().trim().equals(&quot;&lt;/style&gt;&quot;);</span>
+<span class="fc" id="L123">		return line.getString().trim().equals(&quot;&lt;/style&gt;&quot;);</span>
 	}
 
 	@DuplicateCode(reference = &quot;TitledDiagram&quot;)
 	public void applyStyles(ISkinParam skinParam) throws StyleParsingException {
-<span class="pc bpc" id="L123" title="1 of 2 branches missed.">		if (newSkin != null) {</span>
-<span class="nc" id="L124">			final String filename = newSkin + &quot;.skin&quot;;</span>
+<span class="pc bpc" id="L128" title="1 of 2 branches missed.">		if (newSkin != null) {</span>
+<span class="nc" id="L129">			final String filename = newSkin + &quot;.skin&quot;;</span>
 			// Check the file right now, so that an invalid style is reported here
 			// instead of crashing later. StyleLoader caches, so this costs nothing.
 			final StyleBuilder loaded;
 			try {
-<span class="nc" id="L129">				loaded = StyleLoader.loadSkin(filename);</span>
-<span class="nc" id="L130">			} catch (IOException | NoStyleAvailableException e) {</span>
-<span class="nc" id="L131">				throw new StyleParsingException(&quot;Cannot find style &quot; + newSkin);</span>
-<span class="nc" id="L132">			}</span>
+<span class="nc" id="L134">				loaded = StyleLoader.loadSkin(filename);</span>
+<span class="nc" id="L135">			} catch (IOException | NoStyleAvailableException e) {</span>
+<span class="nc" id="L136">				throw new StyleParsingException(&quot;Cannot find style &quot; + newSkin);</span>
+<span class="nc" id="L137">			}</span>
 			// As in TitledDiagram: a fragment cannot replace the whole style sheet.
-<span class="nc" id="L134">			final List&lt;PName&gt; missing = StyleLoader.getMissingRootProperties(loaded);</span>
-<span class="nc bnc" id="L135" title="All 2 branches missed.">			if (missing.size() &gt; 0)</span>
-<span class="nc" id="L136">				throw new StyleParsingException(&quot;Incomplete style &quot; + newSkin + &quot;: root does not define &quot; + missing);</span>
+<span class="nc" id="L139">			final List&lt;PName&gt; missing = StyleLoader.getMissingRootProperties(loaded);</span>
+<span class="nc bnc" id="L140" title="All 2 branches missed.">			if (missing.size() &gt; 0)</span>
+<span class="nc" id="L141">				throw new StyleParsingException(&quot;Incomplete style &quot; + newSkin + &quot;: root does not define &quot; + missing);</span>
 
-<span class="nc" id="L138">			skinParam.setDefaultSkin(filename);</span>
+<span class="nc" id="L143">			skinParam.setDefaultSkin(filename);</span>
 		}
 
-<span class="fc bfc" id="L141" title="All 2 branches covered.">		if (style.size() &gt; 0) {</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">		if (style.size() &gt; 0) {</span>
 			// &quot;style&quot; never carries a &quot;&lt;style&gt;&quot;/&quot;&lt;/style&gt;&quot; boundary line -- see the comment
 			// where it is collected above -- so there is nothing left to strip here, unlike
 			// every other muteStyle caller (CommandStyleMultilinesCSS and friends), which strips
 			// its own opening/closing marker line with subExtract(1, 1) instead.
-<span class="fc" id="L146">			final StyleBuilder styleBuilder = skinParam.getCurrentStyleBuilder();</span>
-<span class="fc" id="L147">			final BlocLines blocLines = BlocLines.from(style);</span>
-<span class="fc" id="L148">			skinParam.muteStyle(StyleLoader.parseStyleText(blocLines, styleBuilder));</span>
+<span class="fc" id="L151">			final StyleBuilder styleBuilder = skinParam.getCurrentStyleBuilder();</span>
+<span class="fc" id="L152">			final BlocLines blocLines = BlocLines.from(style);</span>
+<span class="fc" id="L153">			skinParam.muteStyle(StyleLoader.parseStyleText(blocLines, styleBuilder));</span>
 		}
-<span class="fc" id="L150">	}</span>
+<span class="fc" id="L155">	}</span>
 
 	public Iterator&lt;String&gt; getIterator() {
-<span class="fc" id="L153">		return list.iterator();</span>
+<span class="fc" id="L158">		return list.iterator();</span>
 	}
 
 	public String getTitle() {
-<span class="fc" id="L157">		return title;</span>
+<span class="fc" id="L162">		return title;</span>
 	}
 
 	public final boolean isHandwritten() {
-<span class="fc" id="L161">		return handwritten;</span>
+<span class="fc" id="L166">		return handwritten;</span>
 	}
 
 	public String getScale() {
-<span class="fc" id="L165">		return scale;</span>
+<span class="fc" id="L170">		return scale;</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

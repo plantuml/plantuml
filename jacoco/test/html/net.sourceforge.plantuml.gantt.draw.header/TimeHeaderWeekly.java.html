@@ -162,8 +162,8 @@ class TimeHeaderWeekly extends TimeHeaderCalendar {
 <span class="fc" id="L162">			final TimePoint wink = TimePoint.ofStartOfDay(day);</span>
 <span class="fc bfc" id="L163" title="All 2 branches covered.">			if (wink.toDayOfWeek() == weekConfigData.getWeekNumberStrategy().getFirstDayOfWeek()) {</span>
 				final String num;
-<span class="pc bpc" id="L165" title="1 of 2 branches missed.">				if (weekConfigData.getWeeklyHeaderStrategy() == WeeklyHeaderStrategy.FROM_N)</span>
-<span class="nc" id="L166">					num = &quot;&quot; + (counter++);</span>
+<span class="fc bfc" id="L165" title="All 2 branches covered.">				if (weekConfigData.getWeeklyHeaderStrategy() == WeeklyHeaderStrategy.FROM_N)</span>
+<span class="fc" id="L166">					num = &quot;&quot; + (counter++);</span>
 <span class="pc bpc" id="L167" title="1 of 2 branches missed.">				else if (weekConfigData.getWeeklyHeaderStrategy() == WeeklyHeaderStrategy.DAY_OF_MONTH)</span>
 <span class="nc" id="L168">					num = &quot;&quot; + wink.getDayOfMonth();</span>
 				else
@@ -185,4 +185,4 @@ class TimeHeaderWeekly extends TimeHeaderCalendar {
 <span class="fc" id="L185">	}</span>
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

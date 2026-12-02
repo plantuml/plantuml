@@ -58,7 +58,7 @@ public class CommandPrint extends SingleLineCommand2&lt;WireDiagram&gt; {
 
 	static IRegex getRegexConcat() {
 <span class="fc" id="L60">		return RegexConcat.build(CommandPrint.class.getName(), RegexLeaf.start(), //</span>
-				new RegexLeaf(1, &quot;INDENT&quot;, &quot;([\\s\\t]*)&quot;), //
+				new RegexLeaf(1, &quot;INDENT&quot;, &quot;([%s]*)&quot;), //
 				new RegexLeaf(&quot;print&quot;), //
 <span class="fc" id="L63">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexLeaf(&quot;\\(&quot;), //
@@ -90,8 +90,8 @@ public class CommandPrint extends SingleLineCommand2&lt;WireDiagram&gt; {
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="nc" id="L93">		return FIRST_TOKENS;</span>
+<span class="fc" id="L93">		return FIRST_TOKENS;</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

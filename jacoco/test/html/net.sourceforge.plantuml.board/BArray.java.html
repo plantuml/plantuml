@@ -40,21 +40,21 @@ import java.util.Iterator;
 import java.util.Map;
 import net.sourceforge.plantuml.utils.MyCollections;
 
-<span class="nc" id="L43">public class BArray implements Iterable&lt;BNode&gt; {</span>
+<span class="fc" id="L43">public class BArray implements Iterable&lt;BNode&gt; {</span>
 
-<span class="nc" id="L45">	private final Map&lt;String, BNode&gt; data = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L45">	private final Map&lt;String, BNode&gt; data = new HashMap&lt;&gt;();</span>
 	private int maxX;
 	private int maxY;
 
 	public void put(BNode node) {
-<span class="nc" id="L50">		final String key = getKey(node.getX(), node.getStage());</span>
-<span class="nc bnc" id="L51" title="All 2 branches missed.">		if (data.containsKey(key)) {</span>
+<span class="fc" id="L50">		final String key = getKey(node.getX(), node.getStage());</span>
+<span class="pc bpc" id="L51" title="1 of 2 branches missed.">		if (data.containsKey(key)) {</span>
 <span class="nc" id="L52">			throw new IllegalArgumentException();</span>
 		}
-<span class="nc" id="L54">		data.put(key, node);</span>
-<span class="nc" id="L55">		this.maxX = Math.max(this.maxX, node.getX());</span>
-<span class="nc" id="L56">		this.maxY = Math.max(this.maxY, node.getStage());</span>
-<span class="nc" id="L57">	}</span>
+<span class="fc" id="L54">		data.put(key, node);</span>
+<span class="fc" id="L55">		this.maxX = Math.max(this.maxX, node.getX());</span>
+<span class="fc" id="L56">		this.maxY = Math.max(this.maxY, node.getStage());</span>
+<span class="fc" id="L57">	}</span>
 
 	public BNode getCell(int x, int y) {
 <span class="nc" id="L60">		final String key = getKey(x, y);</span>
@@ -62,20 +62,20 @@ import net.sourceforge.plantuml.utils.MyCollections;
 	}
 
 	private String getKey(int x, int y) {
-<span class="nc" id="L65">		return &quot;&quot; + x + &quot;;&quot; + y;</span>
+<span class="fc" id="L65">		return &quot;&quot; + x + &quot;;&quot; + y;</span>
 	}
 
 	public Iterator&lt;BNode&gt; iterator() {
-<span class="nc" id="L69">		return MyCollections.unmodifiableCollection(data.values()).iterator();</span>
+<span class="fc" id="L69">		return MyCollections.unmodifiableCollection(data.values()).iterator();</span>
 	}
 
 	public final int getMaxX() {
-<span class="nc" id="L73">		return maxX;</span>
+<span class="fc" id="L73">		return maxX;</span>
 	}
 
 	public final int getMaxY() {
-<span class="nc" id="L77">		return maxY;</span>
+<span class="fc" id="L77">		return maxY;</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

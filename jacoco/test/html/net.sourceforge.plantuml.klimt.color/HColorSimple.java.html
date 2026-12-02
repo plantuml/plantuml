@@ -147,7 +147,7 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 	}
 
 	public HColor asMonochrome() {
-<span class="nc" id="L150">		return HColorSimple.create(ColorUtils.getGrayScaleColor(color));</span>
+<span class="fc" id="L150">		return HColorSimple.create(ColorUtils.getGrayScaleColor(color));</span>
 	}
 
 	public HColor asMonochrome(HColorSimple colorForMonochrome, double minGray, double maxGray) {
@@ -210,7 +210,7 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 	}
 
 	public boolean isGray() {
-<span class="pc bpc" id="L213" title="3 of 4 branches missed.">		return color.getRed() == color.getGreen() &amp;&amp; color.getGreen() == color.getBlue();</span>
+<span class="pc bpc" id="L213" title="1 of 4 branches missed.">		return color.getRed() == color.getGreen() &amp;&amp; color.getGreen() == color.getBlue();</span>
 	}
 
 	@Override
@@ -231,4 +231,4 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

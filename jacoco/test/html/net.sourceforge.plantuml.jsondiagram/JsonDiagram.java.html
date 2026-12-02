@@ -89,13 +89,13 @@ public class JsonDiagram extends TitledDiagram implements TextBlock {
 		}
 <span class="fc" id="L90">		this.highlighted = highlighted;</span>
 <span class="fc" id="L91">		final String scale = styleExtractor.getScale();</span>
-<span class="pc bpc" id="L92" title="1 of 2 branches missed.">		if (scale != null) {</span>
-<span class="nc" id="L93">			final List&lt;Command&gt; cmds = new ArrayList&lt;&gt;();</span>
-<span class="nc" id="L94">			CommonCommands.addCommonScaleCommands(cmds);</span>
-<span class="nc" id="L95">			final BlocLines lines = BlocLines.singleString(scale);</span>
-<span class="nc bnc" id="L96" title="All 2 branches missed.">			for (Command cmd : cmds)</span>
-<span class="nc bnc" id="L97" title="All 2 branches missed.">				if (cmd.isValid(lines) == CommandControl.OK)</span>
-<span class="nc" id="L98">					((SingleLineCommand2&lt;Diagram&gt;) cmd).execute(this, lines, ParserPass.ONE);</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">		if (scale != null) {</span>
+<span class="fc" id="L93">			final List&lt;Command&gt; cmds = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L94">			CommonCommands.addCommonScaleCommands(cmds);</span>
+<span class="fc" id="L95">			final BlocLines lines = BlocLines.singleString(scale);</span>
+<span class="fc bfc" id="L96" title="All 2 branches covered.">			for (Command cmd : cmds)</span>
+<span class="fc bfc" id="L97" title="All 2 branches covered.">				if (cmd.isValid(lines) == CommandControl.OK)</span>
+<span class="fc" id="L98">					((SingleLineCommand2&lt;Diagram&gt;) cmd).execute(this, lines, ParserPass.ONE);</span>
 		}
 <span class="fc" id="L100">	}</span>
 
@@ -129,7 +129,7 @@ public class JsonDiagram extends TitledDiagram implements TextBlock {
 	@PerformanceIssue
 	public XDimension2D calculateDimension(StringBounder stringBounder) {
 <span class="fc" id="L131">		final Class&lt;? extends StringBounder&gt; currentCaller = stringBounder.getClass();</span>
-<span class="pc bpc" id="L132" title="3 of 4 branches missed.">		if (cachedDimension == null || lastCaller != currentCaller) {</span>
+<span class="pc bpc" id="L132" title="1 of 4 branches missed.">		if (cachedDimension == null || lastCaller != currentCaller) {</span>
 <span class="fc" id="L133">			cachedDimension = TextBlockUtils.getMinMax(this, stringBounder, true).getDimension();</span>
 <span class="fc" id="L134">			lastCaller = currentCaller;</span>
 		}
@@ -142,4 +142,4 @@ public class JsonDiagram extends TitledDiagram implements TextBlock {
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

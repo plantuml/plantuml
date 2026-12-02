@@ -35,23 +35,22 @@
  */
 package net.sourceforge.plantuml.openiconic;
 
-import net.sourceforge.plantuml.StringUtils;
 import net.sourceforge.plantuml.command.PSystemSingleLineFactory;
 import net.sourceforge.plantuml.core.Diagram;
 import net.sourceforge.plantuml.core.UmlSource;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 
-<span class="fc" id="L44">public class PSystemListOpenIconicFactory extends PSystemSingleLineFactory {</span>
+<span class="fc" id="L43">public class PSystemListOpenIconicFactory extends PSystemSingleLineFactory {</span>
 	
 
 	@Override
 	protected Diagram executeLine(UmlSource source, String line, PreprocessingArtifact preprocessing) {
-<span class="fc" id="L49">		final String lineLower = StringUtils.goLowerCase(line);</span>
-<span class="fc bfc" id="L50" title="All 2 branches covered.">		if (lineLower.startsWith(&quot;listopeniconic&quot;))</span>
-<span class="fc" id="L51">			return new PSystemListOpenIconic(source, preprocessing);</span>
+		// The keyword alone: a prefix test also took &quot;listopeniconicfoo&quot;
+<span class="fc bfc" id="L49" title="All 2 branches covered.">		if (line.equalsIgnoreCase(&quot;listopeniconic&quot;))</span>
+<span class="fc" id="L50">			return new PSystemListOpenIconic(source, preprocessing);</span>
 
-<span class="fc" id="L53">		return null;</span>
+<span class="fc" id="L52">		return null;</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

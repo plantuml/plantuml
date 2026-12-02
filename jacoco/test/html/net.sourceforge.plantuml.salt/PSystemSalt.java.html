@@ -39,6 +39,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
+import java.util.regex.Pattern;
 
 import net.sourceforge.plantuml.FileFormatOption;
 import net.sourceforge.plantuml.ScaleSimple;
@@ -94,28 +95,43 @@ public class PSystemSalt extends TitledDiagram {
 
 	@Deprecated
 	public PSystemSalt(UmlSource source, List&lt;String&gt; data, PreprocessingArtifact preprocessing) {
-<span class="fc" id="L97">		super(source, DiagramType.SALT, null, preprocessing);</span>
-<span class="fc" id="L98">		this.dictionary = new SaltDictionary(source.getPathSystem(), preprocessing.getOption());</span>
-<span class="fc" id="L99">		this.data = data;</span>
-<span class="fc" id="L100">	}</span>
+<span class="fc" id="L98">		super(source, DiagramType.SALT, null, preprocessing);</span>
+<span class="fc" id="L99">		this.dictionary = new SaltDictionary(source.getPathSystem(), preprocessing.getOption());</span>
+<span class="fc" id="L100">		this.data = data;</span>
+<span class="fc" id="L101">	}</span>
 
 	public PSystemSalt(UmlSource source, PreprocessingArtifact preprocessing) {
-<span class="fc" id="L103">		this(source, new ArrayList&lt;String&gt;(), preprocessing);</span>
-<span class="fc" id="L104">	}</span>
+<span class="fc" id="L104">		this(source, new ArrayList&lt;String&gt;(), preprocessing);</span>
+<span class="fc" id="L105">	}</span>
 
 	public void add(String s) {
-<span class="fc" id="L107">		data.addAll(StringLocated.expandsNewline(s));</span>
-<span class="fc" id="L108">	}</span>
+<span class="fc" id="L108">		data.addAll(StringLocated.expandsNewline(s));</span>
+<span class="fc" id="L109">	}</span>
 
 	public int size() {
-<span class="fc" id="L111">		return data.size();</span>
+<span class="fc" id="L112">		return data.size();</span>
+	}
+
+	// A line the salt parser cannot read (a stray word before &quot;{&quot;, an unclosed bracket)
+	// was only found when drawing, as an exception that crashed PlantUML:
+	// the elements are now built once at the end of the parsing too, to report it as an
+	// error of the diagram. They are built again for the drawing, as before
+	@Override
+	public String checkFinalError() {
+		try {
+<span class="fc" id="L122">			createElement(manageSprite());</span>
+<span class="fc" id="L123">		} catch (IllegalArgumentException | IndexOutOfBoundsException e) {</span>
+			// IndexOutOfBoundsException: an unclosed bracket makes the parser read past the last line
+<span class="fc" id="L125">			return &quot;Cannot read this salt diagram: check the lines before its first bracket and that its brackets are balanced&quot;;</span>
+<span class="fc" id="L126">		}</span>
+<span class="fc" id="L127">		return super.checkFinalError();</span>
 	}
 
 	@Override
 	public TextBlock getTextBlock(int num, FileFormatOption fileFormatOption) {
-<span class="fc" id="L116">		final Element salt = createElement(manageSprite());</span>
-<span class="fc" id="L117">		final StringBounder stringBounder = fileFormatOption.getDefaultStringBounder(getSkinParam(), getPragma());</span>
-<span class="fc" id="L118">		final XDimension2D preferred = salt.getPreferredDimension(stringBounder, 0, 0);</span>
+<span class="fc" id="L132">		final Element salt = createElement(manageSprite());</span>
+<span class="fc" id="L133">		final StringBounder stringBounder = fileFormatOption.getDefaultStringBounder(getSkinParam(), getPragma());</span>
+<span class="fc" id="L134">		final XDimension2D preferred = salt.getPreferredDimension(stringBounder, 0, 0);</span>
 		// Only pay for the extra dry-run pass - and only let it influence the
 		// final size - when something in the tree can actually draw beyond
 		// its own preferred dimension. It measures via LimitFinder, a
@@ -124,22 +140,22 @@ public class PSystemSalt extends TitledDiagram {
 		// pixel identical even when nothing truly overflows; gating it here
 		// keeps every ordinary salt diagram byte-identical to before this
 		// existed instead of picking up a stray pixel or two of margin.
-<span class="fc bfc" id="L127" title="All 2 branches covered.">		final XDimension2D size = salt.mayDrawBeyondPreferredDimension() ? withActualExtent(salt, preferred, stringBounder)</span>
-<span class="fc" id="L128">				: preferred;</span>
-<span class="fc" id="L129">		return new TextBlock() {</span>
+<span class="fc bfc" id="L143" title="All 2 branches covered.">		final XDimension2D size = salt.mayDrawBeyondPreferredDimension() ? withActualExtent(salt, preferred, stringBounder)</span>
+<span class="fc" id="L144">				: preferred;</span>
+<span class="fc" id="L145">		return new TextBlock() {</span>
 
 			public void drawU(UGraphic ug) {
-<span class="fc" id="L132">				ug = ug.apply(getBlack());</span>
-<span class="fc" id="L133">				salt.drawU(ug, 0, new XDimension2D(size.getWidth(), size.getHeight()));</span>
-<span class="fc" id="L134">				salt.drawU(ug, 1, new XDimension2D(size.getWidth(), size.getHeight()));</span>
-<span class="fc" id="L135">			}</span>
+<span class="fc" id="L148">				ug = ug.apply(getBlack());</span>
+<span class="fc" id="L149">				salt.drawU(ug, 0, new XDimension2D(size.getWidth(), size.getHeight()));</span>
+<span class="fc" id="L150">				salt.drawU(ug, 1, new XDimension2D(size.getWidth(), size.getHeight()));</span>
+<span class="fc" id="L151">			}</span>
 
 			public XDimension2D calculateDimension(StringBounder stringBounder) {
-<span class="fc" id="L138">				return size;</span>
+<span class="fc" id="L154">				return size;</span>
 			}
 
 			public HColor getBackcolor() {
-<span class="nc" id="L142">				return getSkinParam().getBackgroundColor();</span>
+<span class="nc" id="L158">				return getSkinParam().getBackgroundColor();</span>
 			}
 		};
 	}
@@ -164,60 +180,66 @@ public class PSystemSalt extends TitledDiagram {
 	// changing how any element itself gets laid out.
 	private static XDimension2D withActualExtent(final Element salt, final XDimension2D preferred,
 			StringBounder stringBounder) {
-<span class="fc" id="L167">		final MinMax minmax = TextBlockUtils.getMinMax(new UDrawable() {</span>
+<span class="fc" id="L183">		final MinMax minmax = TextBlockUtils.getMinMax(new UDrawable() {</span>
 			public void drawU(UGraphic ug) {
-<span class="fc" id="L169">				salt.drawU(ug, 0, preferred);</span>
-<span class="fc" id="L170">				salt.drawU(ug, 1, preferred);</span>
-<span class="fc" id="L171">			}</span>
+<span class="fc" id="L185">				salt.drawU(ug, 0, preferred);</span>
+<span class="fc" id="L186">				salt.drawU(ug, 1, preferred);</span>
+<span class="fc" id="L187">			}</span>
 		}, stringBounder, true);
-<span class="fc" id="L173">		return preferred.atLeast(minmax.getMaxX(), minmax.getMaxY());</span>
+<span class="fc" id="L189">		return preferred.atLeast(minmax.getMaxX(), minmax.getMaxY());</span>
 	}
 
 	public DiagramDescription getDescription() {
-<span class="fc" id="L177">		return new DiagramDescription(&quot;(Salt)&quot;);</span>
+<span class="fc" id="L193">		return new DiagramDescription(&quot;(Salt)&quot;);</span>
 	}
 
 	public void addSprite(String name, Sprite sprite) {
-<span class="nc" id="L181">		dictionary.addSprite(name, sprite);</span>
-<span class="nc" id="L182">	}</span>
+<span class="nc" id="L197">		dictionary.addSprite(name, sprite);</span>
+<span class="nc" id="L198">	}</span>
+
+	// As the &quot;hide stereotype&quot; command of the other diagrams: any blank between the words
+	// (tab, non-breaking space, several spaces), indented or not, in any case. A line left
+	// here reaches the salt parser, which cannot read it and fails the whole drawing
+<span class="fc" id="L203">	private static final Pattern HIDE_STEREOTYPE = Pattern</span>
+<span class="fc" id="L204">			.compile(&quot;[\\s\u00A0]*hide[\\s\u00A0]+stereotype[\\s\u00A0]*&quot;, Pattern.CASE_INSENSITIVE);</span>
 
 	private List&lt;String&gt; manageSprite() {
 
-<span class="fc" id="L186">		final Command&lt;TitledDiagram&gt; cmd = CommandFactorySprite.ME.createMultiLine(false);</span>
+<span class="fc" id="L208">		final Command&lt;TitledDiagram&gt; cmd = CommandFactorySprite.ME.createMultiLine(false);</span>
 
-<span class="fc" id="L188">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L189" title="All 2 branches covered.">		for (Iterator&lt;String&gt; it = data.iterator(); it.hasNext();) {</span>
-<span class="fc" id="L190">			String s = it.next();</span>
-<span class="pc bpc" id="L191" title="1 of 2 branches missed.">			if (s.equals(&quot;hide stereotype&quot;)) {</span>
+<span class="fc" id="L210">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L211" title="All 2 branches covered.">		for (Iterator&lt;String&gt; it = data.iterator(); it.hasNext();) {</span>
+<span class="fc" id="L212">			String s = it.next();</span>
+<span class="fc bfc" id="L213" title="All 2 branches covered.">			if (HIDE_STEREOTYPE.matcher(s).matches()) {</span>
 				// System.err.println(&quot;skipping &quot; + s);
-<span class="pc bpc" id="L193" title="1 of 2 branches missed.">			} else if (s.startsWith(&quot;skinparam &quot;)) {</span>
+<span class="pc bpc" id="L215" title="1 of 2 branches missed.">			} else if (s.startsWith(&quot;skinparam &quot;)) {</span>
 				// System.err.println(&quot;skipping &quot; + s);
-<span class="pc bpc" id="L195" title="1 of 2 branches missed.">			} else if (s.startsWith(&quot;scale &quot;)) {</span>
-<span class="nc" id="L196">				final double scale = Double.parseDouble(s.substring(&quot;scale &quot;.length()));</span>
-<span class="nc" id="L197">				this.setScale(new ScaleSimple(scale));</span>
+<span class="pc bpc" id="L217" title="1 of 2 branches missed.">			} else if (s.startsWith(&quot;scale &quot;)) {</span>
+<span class="nc" id="L218">				final double scale = Double.parseDouble(s.substring(&quot;scale &quot;.length()));</span>
+<span class="nc" id="L219">				this.setScale(new ScaleSimple(scale));</span>
 				// System.err.println(&quot;skipping &quot; + s);
-<span class="pc bpc" id="L199" title="1 of 2 branches missed.">			} else if (s.startsWith(&quot;sprite $&quot;)) {</span>
-<span class="nc" id="L200">				BlocLines block = BlocLines.singleString(s);</span>
+<span class="pc bpc" id="L221" title="1 of 2 branches missed.">			} else if (s.startsWith(&quot;sprite $&quot;)) {</span>
+<span class="nc" id="L222">				BlocLines block = BlocLines.singleString(s);</span>
 				do {
-<span class="nc" id="L202">					s = it.next();</span>
-<span class="nc" id="L203">					block = block.addString(s);</span>
-<span class="nc bnc" id="L204" title="All 2 branches missed.">				} while (s.equals(&quot;}&quot;) == false);</span>
+<span class="nc" id="L224">					s = it.next();</span>
+<span class="nc" id="L225">					block = block.addString(s);</span>
+<span class="nc bnc" id="L226" title="All 2 branches missed.">				} while (s.equals(&quot;}&quot;) == false);</span>
 				try {
-<span class="nc" id="L206">					final CommandExecutionResult cmdResult = cmd.execute(this, block, ParserPass.ONE);</span>
-<span class="nc" id="L207">				} catch (NoSuchColorException e) {</span>
-<span class="nc" id="L208">				}</span>
-<span class="nc" id="L209">			} else {</span>
-<span class="fc" id="L210">				result.add(s);</span>
+<span class="nc" id="L228">					final CommandExecutionResult cmdResult = cmd.execute(this, block, ParserPass.ONE);</span>
+<span class="nc" id="L229">				} catch (NoSuchColorException e) {</span>
+<span class="nc" id="L230">				}</span>
+<span class="nc" id="L231">			} else {</span>
+<span class="fc" id="L232">				result.add(s);</span>
 			}
-<span class="fc" id="L212">		}</span>
-<span class="fc" id="L213">		return result;</span>
+<span class="fc" id="L234">		}</span>
+<span class="fc" id="L235">		return result;</span>
 	}
 
 	private Element createElement(List&lt;String&gt; data) {
 
-<span class="fc" id="L218">		final DataSourceImpl source = new DataSourceImpl(data);</span>
+<span class="fc" id="L240">		final DataSourceImpl source = new DataSourceImpl(data);</span>
 
-<span class="fc" id="L220">		final Collection&lt;AbstractElementFactoryComplex&gt; cpx = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L242">		final Collection&lt;AbstractElementFactoryComplex&gt; cpx = new ArrayList&lt;&gt;();</span>
 
 		// A single, shared ElementFactoryTree instance, reused everywhere a tree
 		// table can appear (top-level, and as a child of Pyramid/Scroll/Border/
@@ -227,63 +249,63 @@ public class PSystemSalt extends TitledDiagram {
 		// given &quot;{T#...}&quot; block needs its own factories wired up exactly like
 		// Pyramid/Scroll/Border do; sharing one instance guarantees that instead
 		// of leaving every other copy with an empty, unusable factory list.
-<span class="fc" id="L230">		final ElementFactoryTree treeFactory = new ElementFactoryTree(source, dictionary);</span>
+<span class="fc" id="L252">		final ElementFactoryTree treeFactory = new ElementFactoryTree(source, dictionary);</span>
 
 		// cpx.add(new ElementFactorySimpleFrame(source, dictionnary));
-<span class="fc" id="L233">		cpx.add(new ElementFactoryPyramid(source, dictionary));</span>
-<span class="fc" id="L234">		cpx.add(new ElementFactoryScroll(source, dictionary));</span>
-<span class="fc" id="L235">		cpx.add(new ElementFactoryBorder(source, dictionary));</span>
+<span class="fc" id="L255">		cpx.add(new ElementFactoryPyramid(source, dictionary));</span>
+<span class="fc" id="L256">		cpx.add(new ElementFactoryScroll(source, dictionary));</span>
+<span class="fc" id="L257">		cpx.add(new ElementFactoryBorder(source, dictionary));</span>
 		// A tree table (&quot;{T#...}&quot;) must be a top-level candidate too, not only
 		// something reachable once already inside a Pyramid/Scroll/Border body -
 		// otherwise a bare tree table needs a useless extra wrapping &quot;{ ... }&quot;
 		// to render at all (see issue #2730).
-<span class="fc" id="L240">		cpx.add(treeFactory);</span>
+<span class="fc" id="L262">		cpx.add(treeFactory);</span>
 
-<span class="fc bfc" id="L242" title="All 2 branches covered.">		for (AbstractElementFactoryComplex f : cpx)</span>
-<span class="fc" id="L243">			addSimpleFactory(f, source, dictionary, treeFactory);</span>
+<span class="fc bfc" id="L264" title="All 2 branches covered.">		for (AbstractElementFactoryComplex f : cpx)</span>
+<span class="fc" id="L265">			addSimpleFactory(f, source, dictionary, treeFactory);</span>
 
-<span class="fc bfc" id="L245" title="All 2 branches covered.">		for (AbstractElementFactoryComplex f1 : cpx)</span>
-<span class="fc bfc" id="L246" title="All 2 branches covered.">			for (AbstractElementFactoryComplex f2 : cpx)</span>
-<span class="fc" id="L247">				f1.addFactory(f2);</span>
+<span class="fc bfc" id="L267" title="All 2 branches covered.">		for (AbstractElementFactoryComplex f1 : cpx)</span>
+<span class="fc bfc" id="L268" title="All 2 branches covered.">			for (AbstractElementFactoryComplex f2 : cpx)</span>
+<span class="fc" id="L269">				f1.addFactory(f2);</span>
 
-<span class="pc bpc" id="L249" title="1 of 2 branches missed.">		for (ElementFactory f : cpx) {</span>
-<span class="fc bfc" id="L250" title="All 2 branches covered.">			if (f.ready()) {</span>
-<span class="pc" id="L251">				Log.info(() -&gt; &quot;Using &quot; + f);</span>
-<span class="fc" id="L252">				return f.create().getElement();</span>
+<span class="fc bfc" id="L271" title="All 2 branches covered.">		for (ElementFactory f : cpx) {</span>
+<span class="fc bfc" id="L272" title="All 2 branches covered.">			if (f.ready()) {</span>
+<span class="pc" id="L273">				Log.info(() -&gt; &quot;Using &quot; + f);</span>
+<span class="fc" id="L274">				return f.create().getElement();</span>
 			}
-<span class="fc" id="L254">		}</span>
+<span class="fc" id="L276">		}</span>
 
-<span class="nc" id="L256">		Log.println(&quot;data=&quot; + data);</span>
-<span class="nc" id="L257">		throw new IllegalArgumentException();</span>
+<span class="fc" id="L278">		Log.println(&quot;data=&quot; + data);</span>
+<span class="fc" id="L279">		throw new IllegalArgumentException();</span>
 
 	}
 
 	private static void addSimpleFactory(final AbstractElementFactoryComplex cpxFactory, final DataSource source,
 			SaltDictionary dictionary, ElementFactoryTree treeFactory) {
-<span class="fc" id="L263">		cpxFactory.addFactory(new ElementFactoryMenu(source, dictionary));</span>
-<span class="fc" id="L264">		cpxFactory.addFactory(treeFactory);</span>
-<span class="fc" id="L265">		cpxFactory.addFactory(new ElementFactoryTab(source, dictionary));</span>
-<span class="fc" id="L266">		cpxFactory.addFactory(new ElementFactoryLine(source));</span>
-<span class="fc" id="L267">		cpxFactory.addFactory(new ElementFactoryTextField(source, dictionary));</span>
-<span class="fc" id="L268">		cpxFactory.addFactory(new ElementFactoryCheckboxOn(source, dictionary));</span>
-<span class="fc" id="L269">		cpxFactory.addFactory(new ElementFactoryCheckboxOff(source, dictionary));</span>
-<span class="fc" id="L270">		cpxFactory.addFactory(new ElementFactoryButton(source, dictionary));</span>
-<span class="fc" id="L271">		cpxFactory.addFactory(new ElementFactoryDroplist(source, dictionary));</span>
-<span class="fc" id="L272">		cpxFactory.addFactory(new ElementFactoryRadioOn(source, dictionary));</span>
-<span class="fc" id="L273">		cpxFactory.addFactory(new ElementFactoryRadioOff(source, dictionary));</span>
-<span class="fc" id="L274">		cpxFactory.addFactory(new ElementFactoryImage(source, dictionary));</span>
-<span class="fc" id="L275">		cpxFactory.addFactory(new ElementFactoryRetrieveFromDictonnary(source, dictionary));</span>
-<span class="fc" id="L276">		cpxFactory.addFactory(new ElementFactoryText(source, dictionary));</span>
-<span class="fc" id="L277">	}</span>
+<span class="fc" id="L285">		cpxFactory.addFactory(new ElementFactoryMenu(source, dictionary));</span>
+<span class="fc" id="L286">		cpxFactory.addFactory(treeFactory);</span>
+<span class="fc" id="L287">		cpxFactory.addFactory(new ElementFactoryTab(source, dictionary));</span>
+<span class="fc" id="L288">		cpxFactory.addFactory(new ElementFactoryLine(source));</span>
+<span class="fc" id="L289">		cpxFactory.addFactory(new ElementFactoryTextField(source, dictionary));</span>
+<span class="fc" id="L290">		cpxFactory.addFactory(new ElementFactoryCheckboxOn(source, dictionary));</span>
+<span class="fc" id="L291">		cpxFactory.addFactory(new ElementFactoryCheckboxOff(source, dictionary));</span>
+<span class="fc" id="L292">		cpxFactory.addFactory(new ElementFactoryButton(source, dictionary));</span>
+<span class="fc" id="L293">		cpxFactory.addFactory(new ElementFactoryDroplist(source, dictionary));</span>
+<span class="fc" id="L294">		cpxFactory.addFactory(new ElementFactoryRadioOn(source, dictionary));</span>
+<span class="fc" id="L295">		cpxFactory.addFactory(new ElementFactoryRadioOff(source, dictionary));</span>
+<span class="fc" id="L296">		cpxFactory.addFactory(new ElementFactoryImage(source, dictionary));</span>
+<span class="fc" id="L297">		cpxFactory.addFactory(new ElementFactoryRetrieveFromDictonnary(source, dictionary));</span>
+<span class="fc" id="L298">		cpxFactory.addFactory(new ElementFactoryText(source, dictionary));</span>
+<span class="fc" id="L299">	}</span>
 
 	@Override
 	public ClockwiseTopRightBottomLeft getDefaultMargins() {
-<span class="fc" id="L281">		return ClockwiseTopRightBottomLeft.same(5);</span>
+<span class="fc" id="L303">		return ClockwiseTopRightBottomLeft.same(5);</span>
 	}
 
 	private HColor getBlack() {
-<span class="fc" id="L285">		return HColors.BLACK;</span>
+<span class="fc" id="L307">		return HColors.BLACK;</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

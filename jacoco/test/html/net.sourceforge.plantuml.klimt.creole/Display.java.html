@@ -450,7 +450,7 @@ public class Display implements Iterable&lt;CharSequence&gt;, AsciiBlock {
 <span class="nc" id="L450">		return this;</span>
 	}
 
-<span class="fc" id="L453">	public final static Pattern2 patternStereotype = Pattern2.cmpile(&quot;^(.*?)(\\&lt;\\&lt;\\s*(.*)\\s*\\&gt;\\&gt;)\\s*$&quot;);</span>
+<span class="fc" id="L453">	public final static Pattern2 patternStereotype = Pattern2.cmpile(&quot;^(.*?)(\\&lt;\\&lt;[%s]*(.*)[%s]*\\&gt;\\&gt;)[%s]*$&quot;);</span>
 
 	public Stereotype getEndingStereotype() {
 <span class="fc" id="L456">		final Matcher2 m = patternStereotype.matcher(displayData.get(displayData.size() - 1), 0);</span>
@@ -795,4 +795,4 @@ public class Display implements Iterable&lt;CharSequence&gt;, AsciiBlock {
 <span class="fc" id="L795">	}</span>
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

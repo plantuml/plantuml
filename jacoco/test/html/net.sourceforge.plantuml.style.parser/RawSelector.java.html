@@ -35,6 +35,8 @@
  */
 package net.sourceforge.plantuml.style.parser;
 
+import java.util.Locale;
+
 import net.sourceforge.plantuml.style.SName;
 
 /**
@@ -49,15 +51,15 @@ import net.sourceforge.plantuml.style.SName;
  */
 public final class RawSelector {
 
-<span class="fc" id="L52">	public enum Kind {</span>
+<span class="fc" id="L54">	public enum Kind {</span>
 		/** A name known to {@link SName}, e.g. {@code sequenceDiagram}, {@code participant}. */
-<span class="fc" id="L54">		NAME,</span>
+<span class="fc" id="L56">		NAME,</span>
 		/** A name starting with a dot, e.g. {@code .myStereotype}. */
-<span class="fc" id="L56">		STEREOTYPE,</span>
+<span class="fc" id="L58">		STEREOTYPE,</span>
 		/** A {@code depth(n)} pseudo-selector. */
-<span class="fc" id="L58">		DEPTH,</span>
+<span class="fc" id="L60">		DEPTH,</span>
 		/** Anything else: a name {@link SName} does not know about. */
-<span class="fc" id="L60">		UNKNOWN</span>
+<span class="fc" id="L62">		UNKNOWN</span>
 	}
 
 	private final Kind kind;
@@ -65,50 +67,50 @@ public final class RawSelector {
 	private final SName sname;
 	private final int depth;
 
-<span class="fc" id="L68">	private RawSelector(Kind kind, String raw, SName sname, int depth) {</span>
-<span class="fc" id="L69">		this.kind = kind;</span>
-<span class="fc" id="L70">		this.raw = raw;</span>
-<span class="fc" id="L71">		this.sname = sname;</span>
-<span class="fc" id="L72">		this.depth = depth;</span>
-<span class="fc" id="L73">	}</span>
+<span class="fc" id="L70">	private RawSelector(Kind kind, String raw, SName sname, int depth) {</span>
+<span class="fc" id="L71">		this.kind = kind;</span>
+<span class="fc" id="L72">		this.raw = raw;</span>
+<span class="fc" id="L73">		this.sname = sname;</span>
+<span class="fc" id="L74">		this.depth = depth;</span>
+<span class="fc" id="L75">	}</span>
 
 	/** Classifies one already-trimmed selector token, exactly as it was spelled in the file. */
 	public static RawSelector classify(String raw) {
-<span class="fc bfc" id="L77" title="All 2 branches covered.">		if (raw.startsWith(&quot;.&quot;))</span>
-<span class="fc" id="L78">			return new RawSelector(Kind.STEREOTYPE, raw, null, -1);</span>
+<span class="fc bfc" id="L79" title="All 2 branches covered.">		if (raw.startsWith(&quot;.&quot;))</span>
+<span class="fc" id="L80">			return new RawSelector(Kind.STEREOTYPE, raw, null, -1);</span>
 
-<span class="pc bpc" id="L80" title="1 of 4 branches missed.">		if (raw.startsWith(&quot;depth(&quot;) &amp;&amp; raw.endsWith(&quot;)&quot;)) {</span>
-<span class="fc" id="L81">			final String inside = raw.substring(&quot;depth(&quot;.length(), raw.length() - 1).trim();</span>
+<span class="pc bpc" id="L82" title="1 of 4 branches missed.">		if (raw.startsWith(&quot;depth(&quot;) &amp;&amp; raw.endsWith(&quot;)&quot;)) {</span>
+<span class="fc" id="L83">			final String inside = raw.substring(&quot;depth(&quot;.length(), raw.length() - 1).trim();</span>
 			try {
-<span class="fc" id="L83">				return new RawSelector(Kind.DEPTH, raw, null, Integer.parseInt(inside));</span>
-<span class="nc" id="L84">			} catch (NumberFormatException e) {</span>
+<span class="fc" id="L85">				return new RawSelector(Kind.DEPTH, raw, null, Integer.parseInt(inside));</span>
+<span class="nc" id="L86">			} catch (NumberFormatException e) {</span>
 				// Not really a depth(...) selector after all: fall through and classify as usual.
 			}
 		}
 
-<span class="fc" id="L89">		final SName sname = SName.retrieve(raw);</span>
-<span class="fc bfc" id="L90" title="All 2 branches covered.">		if (sname == null)</span>
-<span class="fc" id="L91">			return new RawSelector(Kind.UNKNOWN, raw, null, -1);</span>
+<span class="fc" id="L91">		final SName sname = SName.retrieve(raw);</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">		if (sname == null)</span>
+<span class="fc" id="L93">			return new RawSelector(Kind.UNKNOWN, raw, null, -1);</span>
 
-<span class="fc" id="L93">		return new RawSelector(Kind.NAME, raw, sname, -1);</span>
+<span class="fc" id="L95">		return new RawSelector(Kind.NAME, raw, sname, -1);</span>
 	}
 
 	public Kind getKind() {
-<span class="fc" id="L97">		return kind;</span>
+<span class="fc" id="L99">		return kind;</span>
 	}
 
 	public String getRaw() {
-<span class="nc" id="L101">		return raw;</span>
+<span class="nc" id="L103">		return raw;</span>
 	}
 
 	/** Non-null only when {@link #getKind()} is {@link Kind#NAME}. */
 	public SName getSName() {
-<span class="fc" id="L106">		return sname;</span>
+<span class="fc" id="L108">		return sname;</span>
 	}
 
 	/** Meaningful only when {@link #getKind()} is {@link Kind#DEPTH}. */
 	public int getDepth() {
-<span class="nc" id="L111">		return depth;</span>
+<span class="nc" id="L113">		return depth;</span>
 	}
 
 	/**
@@ -118,22 +120,22 @@ public final class RawSelector {
 	 * which merges through the {@link SName} enum itself instead.
 	 */
 	public String canonicalOtherKey() {
-<span class="pc bpc" id="L121" title="1 of 4 branches missed.">		switch (kind) {</span>
+<span class="pc bpc" id="L123" title="1 of 4 branches missed.">		switch (kind) {</span>
 		case STEREOTYPE:
-<span class="fc" id="L123">			return raw.substring(1).toLowerCase();</span>
+<span class="fc" id="L125">			return raw.substring(1).toLowerCase(Locale.ENGLISH);</span>
 		case DEPTH:
-<span class="fc" id="L125">			return &quot;depth(&quot; + depth + &quot;)&quot;;</span>
+<span class="fc" id="L127">			return &quot;depth(&quot; + depth + &quot;)&quot;;</span>
 		case UNKNOWN:
-<span class="fc" id="L127">			return raw.toLowerCase();</span>
+<span class="fc" id="L129">			return raw.toLowerCase(Locale.ENGLISH);</span>
 		default:
-<span class="nc" id="L129">			throw new IllegalStateException(&quot;Not applicable to &quot; + kind);</span>
+<span class="nc" id="L131">			throw new IllegalStateException(&quot;Not applicable to &quot; + kind);</span>
 		}
 	}
 
 	@Override
 	public String toString() {
-<span class="nc" id="L135">		return raw;</span>
+<span class="nc" id="L137">		return raw;</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

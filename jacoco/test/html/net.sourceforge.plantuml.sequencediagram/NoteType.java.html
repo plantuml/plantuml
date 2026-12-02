@@ -44,8 +44,9 @@ import net.sourceforge.plantuml.StringUtils;
 <span class="pc bpc" id="L44" title="1 of 2 branches missed.">		if (s == null) {</span>
 <span class="nc" id="L45">			return NoteType.NOTE;</span>
 		}
-<span class="fc" id="L47">		return NoteType.valueOf(StringUtils.goUpperCase(s).replace(' ', '_'));</span>
+		// The words may be separated by any blank %s accepts, as in &quot;floating&lt;TAB&gt;note&quot;
+<span class="fc" id="L48">		return NoteType.valueOf(StringUtils.goUpperCase(s).replaceAll(&quot;[\\s\u00A0]+&quot;, &quot;_&quot;));</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

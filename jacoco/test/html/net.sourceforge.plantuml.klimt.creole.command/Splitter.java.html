@@ -48,16 +48,16 @@ public class Splitter {
 
 	static final String endFontPattern = &quot;\\&lt;/font\\&gt;|\\&lt;/color\\&gt;|\\&lt;/size\\&gt;|\\&lt;/text\\&gt;&quot;;
 	static final String endSupSub = &quot;\\&lt;/sup\\&gt;|\\&lt;/sub\\&gt;&quot;;
-	public static final String fontPattern = &quot;\\&lt;font(\\s+size[%s]*=[%s]*[%g]?\\d+[%g]?|[%s]+color[%s]*=\\s*[%g]?(#[0-9a-fA-F]{1,6}|\\w+)[%g]?)+[%s]*\\&gt;&quot;;
-	public static final String fontColorPattern = &quot;\\&lt;color[\\s:]+(#[0-9a-fA-F]{1,6}|#?\\w+)[%s]*\\&gt;&quot;;
-	public static final String fontSizePattern = &quot;\\&lt;size[\\s:]+(\\d+)[%s]*\\&gt;&quot;;
+	public static final String fontPattern = &quot;\\&lt;font([%s]+size[%s]*=[%s]*[%g]?\\d+[%g]?|[%s]+color[%s]*=[%s]*[%g]?(#[0-9a-fA-F]{1,6}|\\w+)[%g]?)+[%s]*\\&gt;&quot;;
+	public static final String fontColorPattern = &quot;\\&lt;color[%s:]+(#[0-9a-fA-F]{1,6}|#?\\w+)[%s]*\\&gt;&quot;;
+	public static final String fontSizePattern = &quot;\\&lt;size[%s:]+(\\d+)[%s]*\\&gt;&quot;;
 	static final String fontSup = &quot;\\&lt;sup\\&gt;&quot;;
 	static final String fontSub = &quot;\\&lt;sub\\&gt;&quot;;
-	public static final String qrcodePattern = &quot;\\&lt;qrcode[\\s:]+([^&gt;{}]+)&quot; + &quot;(\\{scale=(?:[0-9.]+)\\})?&quot; + &quot;\\&gt;&quot;;
-	static final String imgPattern = &quot;\\&lt;img\\s+(src[%s]*=[%s]*[%q%g]?[^\\s%g&gt;]+[%q%g]?[%s]*|vspace\\s*=\\s*[%q%g]?\\d+[%q%g]?\\s*|valign[%s]*=[%s]*[%q%g]?(top|middle|bottom)[%q%g]?[%s]*)+\\&gt;&quot;;
-	public static final String imgPatternNoSrcColon = &quot;\\&lt;img[\\s:]+([^&gt;{}]+)&quot; + &quot;(\\{scale=(?:[0-9.]+)\\})?&quot; + &quot;\\&gt;&quot;;
-	public static final String fontFamilyPattern = &quot;\\&lt;font[\\s:]+([^&gt;]+)/?\\&gt;&quot;;
-	public static final String svgAttributePattern = &quot;\\&lt;text[\\s:]+([^&gt;]+)/?\\&gt;&quot;;
+	public static final String qrcodePattern = &quot;\\&lt;qrcode[%s:]+([^&gt;{}]+)&quot; + &quot;(\\{scale=(?:[0-9.]+)\\})?&quot; + &quot;\\&gt;&quot;;
+	static final String imgPattern = &quot;\\&lt;img[%s]+(src[%s]*=[%s]*[%q%g]?[^%s%g&gt;]+[%q%g]?[%s]*|vspace[%s]*=[%s]*[%q%g]?\\d+[%q%g]?[%s]*|valign[%s]*=[%s]*[%q%g]?(top|middle|bottom)[%q%g]?[%s]*)+\\&gt;&quot;;
+	public static final String imgPatternNoSrcColon = &quot;\\&lt;img[%s:]+([^&gt;{}]+)&quot; + &quot;(\\{scale=(?:[0-9.]+)\\})?&quot; + &quot;\\&gt;&quot;;
+	public static final String fontFamilyPattern = &quot;\\&lt;font[%s:]+([^&gt;]+)/?\\&gt;&quot;;
+	public static final String svgAttributePattern = &quot;\\&lt;text[%s:]+([^&gt;]+)/?\\&gt;&quot;;
 
 	private static final String scaleOrColor = &quot;(&quot; + //
 			&quot;[\\{,]?&quot; + //
@@ -159,4 +159,4 @@ public class Splitter {
 //		}
 //	}
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -94,15 +94,15 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 
 	public boolean ready() {
 <span class="fc" id="L96">		final String text = getDataSource().peek(0).getElement();</span>
-<span class="pc bpc" id="L97" title="5 of 10 branches missed.">		if (text.equals(&quot;{&quot;) || text.equals(&quot;{+&quot;) || text.equals(&quot;{^&quot;) || text.equals(&quot;{#&quot;) || text.equals(&quot;{!&quot;)</span>
-<span class="nc bnc" id="L98" title="All 2 branches missed.">				|| text.equals(&quot;{-&quot;)) {</span>
+<span class="pc bpc" id="L97" title="3 of 10 branches missed.">		if (text.equals(&quot;{&quot;) || text.equals(&quot;{+&quot;) || text.equals(&quot;{^&quot;) || text.equals(&quot;{#&quot;) || text.equals(&quot;{!&quot;)</span>
+<span class="pc bpc" id="L98" title="1 of 2 branches missed.">				|| text.equals(&quot;{-&quot;)) {</span>
 <span class="fc" id="L99">			final String text1 = getDataSource().peek(1).getElement();</span>
 <span class="pc bpc" id="L100" title="1 of 4 branches missed.">			if (text1.matches(&quot;[NSEW]=&quot;) || ElementFactoryTree.isTreeMarker(text1)) {</span>
 <span class="fc" id="L101">				return false;</span>
 			}
 <span class="fc" id="L103">			return true;</span>
 		}
-<span class="nc" id="L105">		return false;</span>
+<span class="fc" id="L105">		return false;</span>
 	}
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

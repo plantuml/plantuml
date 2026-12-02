@@ -56,29 +56,31 @@ public class CommandBoardPlus extends SingleLineCommand2&lt;BoardDiagram&gt; {
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="nc" id="L59">		return FirstTokens.ANYTHING;</span>
+<span class="fc" id="L59">		return FirstTokens.ANYTHING;</span>
 	}
 
 	static IRegex getRegexConcat() {
 <span class="fc" id="L63">		return RegexConcat.build(CommandBoardPlus.class.getName(), RegexLeaf.start(), //</span>
-				new RegexLeaf(1, &quot;PLUS&quot;, &quot;([+]*)&quot;), //
+				// An indented line keeps its &quot;+&quot;: the blanks in front are not part of the label
 <span class="fc" id="L65">				RegexLeaf.spaceZeroOrMore(), //</span>
-<span class="fc" id="L66">				new RegexLeaf(1, &quot;LABEL&quot;, &quot;([^%s].*)&quot;), RegexLeaf.end());</span>
+				new RegexLeaf(1, &quot;PLUS&quot;, &quot;([+]*)&quot;), //
+<span class="fc" id="L67">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L68">				new RegexLeaf(1, &quot;LABEL&quot;, &quot;([^%s].*)&quot;), RegexLeaf.end());</span>
 	}
 
 	@Override
 	@Explain
 	protected String explainArg(LineLocation location, RegexResult arg) {
-<span class="nc" id="L72">		return null;</span>
+<span class="nc" id="L74">		return null;</span>
 	}
 
 	@Override
 	protected CommandExecutionResult executeArg(BoardDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
-<span class="nc" id="L78">		final String plus = arg.get(&quot;PLUS&quot;, 0);</span>
-<span class="nc" id="L79">		final String label = arg.get(&quot;LABEL&quot;, 0);</span>
-<span class="nc" id="L80">		return diagram.addLine(plus, label);</span>
+<span class="fc" id="L80">		final String plus = arg.get(&quot;PLUS&quot;, 0);</span>
+<span class="fc" id="L81">		final String label = arg.get(&quot;LABEL&quot;, 0);</span>
+<span class="fc" id="L82">		return diagram.addLine(plus, label);</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -57,106 +57,108 @@ import net.sourceforge.plantuml.klimt.geom.ImgValign;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.sprite.Sprite;
 import net.sourceforge.plantuml.openiconic.OpenIconic;
+import net.sourceforge.plantuml.regex.Pattern2;
 import net.sourceforge.plantuml.style.ISkinSimple;
 import net.sourceforge.plantuml.url.Url;
 
-<span class="nc" id="L63">public class AtomTextUtils {</span>
+<span class="nc" id="L64">public class AtomTextUtils {</span>
 
-<span class="fc" id="L65">	protected static DelayedDouble ZERO = new DelayedDouble() {</span>
+<span class="fc" id="L66">	protected static DelayedDouble ZERO = new DelayedDouble() {</span>
 		public double getDouble(StringBounder stringBounder) {
-<span class="fc" id="L67">			return 0;</span>
+<span class="fc" id="L68">			return 0;</span>
 		}
 	};
 
 	public static Atom createLegacy(String text, FontConfiguration fontConfiguration) {
-<span class="fc" id="L72">		return new AtomText(text, fontConfiguration, null, ZERO, ZERO, true);</span>
+<span class="fc" id="L73">		return new AtomText(text, fontConfiguration, null, ZERO, ZERO, true);</span>
 	}
 
 	public static Atom create(String text, FontConfiguration fontConfiguration) {
-<span class="nc" id="L76">		return new AtomText(text, fontConfiguration, null, ZERO, ZERO, false);</span>
+<span class="nc" id="L77">		return new AtomText(text, fontConfiguration, null, ZERO, ZERO, false);</span>
 	}
 
 	public static Atom createUrl(Url url, FontConfiguration fontConfiguration, ISkinSimple skinSimple) {
-<span class="fc" id="L80">		fontConfiguration = fontConfiguration.hyperlink();</span>
-<span class="fc" id="L81">		final Display display = Display.getWithNewlines(skinSimple.getPragma(), url.getLabel());</span>
-<span class="fc bfc" id="L82" title="All 2 branches covered.">		if (display.size() &gt; 1) {</span>
-<span class="fc" id="L83">			final List&lt;Atom&gt; all = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L84" title="All 2 branches covered.">			for (CharSequence s : display.asList())</span>
-<span class="fc" id="L85">				all.add(createAtomTextForUrl(s.toString(), url, fontConfiguration, skinSimple));</span>
+<span class="fc" id="L81">		fontConfiguration = fontConfiguration.hyperlink();</span>
+<span class="fc" id="L82">		final Display display = Display.getWithNewlines(skinSimple.getPragma(), url.getLabel());</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">		if (display.size() &gt; 1) {</span>
+<span class="fc" id="L84">			final List&lt;Atom&gt; all = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">			for (CharSequence s : display.asList())</span>
+<span class="fc" id="L86">				all.add(createAtomTextForUrl(s.toString(), url, fontConfiguration, skinSimple));</span>
 
-<span class="fc" id="L87">			return new AtomVerticalTexts(all);</span>
+<span class="fc" id="L88">			return new AtomVerticalTexts(all);</span>
 
 		}
-<span class="fc" id="L90">		return createAtomTextForUrl(url.getLabel(), url, fontConfiguration, skinSimple);</span>
+<span class="fc" id="L91">		return createAtomTextForUrl(url.getLabel(), url, fontConfiguration, skinSimple);</span>
 	}
 
-<span class="fc" id="L93">	private static final Pattern p = Pattern.compile(Splitter.openiconPattern + &quot;|&quot; + Splitter.spritePattern + &quot;|&quot;</span>
-			+ Splitter.imgPatternNoSrcColon + &quot;|&quot; + Splitter.emojiPattern);
+	// Pattern2.transform: the Splitter patterns write the blanks as %s, which only Pattern2 expands
+<span class="fc" id="L95">	private static final Pattern p = Pattern.compile(Pattern2.transform(Splitter.openiconPattern + &quot;|&quot;</span>
+			+ Splitter.spritePattern + &quot;|&quot; + Splitter.imgPatternNoSrcColon + &quot;|&quot; + Splitter.emojiPattern));
 
 	private static Atom createAtomTextForUrl(final String text, Url url, FontConfiguration fontConfiguration,
 			ISkinSimple skinSimple) {
-<span class="fc" id="L98">		final Matcher m = p.matcher(text);</span>
-<span class="fc" id="L99">		final List&lt;Atom&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="pc bpc" id="L100" title="1 of 2 branches missed.">		while (m.find()) {</span>
-<span class="nc" id="L101">			final StringBuffer sb = new StringBuffer();</span>
-<span class="nc" id="L102">			m.appendReplacement(sb, &quot;&quot;);</span>
-<span class="nc bnc" id="L103" title="All 2 branches missed.">			if (sb.length() &gt; 0)</span>
-<span class="nc" id="L104">				result.add(new AtomText(sb.toString(), fontConfiguration, url, ZERO, ZERO, true));</span>
+<span class="fc" id="L100">		final Matcher m = p.matcher(text);</span>
+<span class="fc" id="L101">		final List&lt;Atom&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="pc bpc" id="L102" title="1 of 2 branches missed.">		while (m.find()) {</span>
+<span class="nc" id="L103">			final StringBuffer sb = new StringBuffer();</span>
+<span class="nc" id="L104">			m.appendReplacement(sb, &quot;&quot;);</span>
+<span class="nc bnc" id="L105" title="All 2 branches missed.">			if (sb.length() &gt; 0)</span>
+<span class="nc" id="L106">				result.add(new AtomText(sb.toString(), fontConfiguration, url, ZERO, ZERO, true));</span>
 
-<span class="nc" id="L106">			final String valOpenicon = m.group(2);</span>
-<span class="nc" id="L107">			final String valSprite = m.group(5);</span>
-<span class="nc" id="L108">			final String valImg = m.group(7);</span>
-<span class="nc" id="L109">			final String valEmoji = m.group(9);</span>
-<span class="nc bnc" id="L110" title="All 2 branches missed.">			if (valEmoji != null)</span>
-<span class="nc" id="L111">				throw new UnsupportedOperationException();</span>
+<span class="nc" id="L108">			final String valOpenicon = m.group(2);</span>
+<span class="nc" id="L109">			final String valSprite = m.group(5);</span>
+<span class="nc" id="L110">			final String valImg = m.group(7);</span>
+<span class="nc" id="L111">			final String valEmoji = m.group(9);</span>
+<span class="nc bnc" id="L112" title="All 2 branches missed.">			if (valEmoji != null)</span>
+<span class="nc" id="L113">				throw new UnsupportedOperationException();</span>
 
-<span class="nc bnc" id="L113" title="All 2 branches missed.">			if (valOpenicon != null) {</span>
-<span class="nc" id="L114">				final OpenIconic openIcon = OpenIconic.retrieve(valOpenicon);</span>
-<span class="nc bnc" id="L115" title="All 2 branches missed.">				if (openIcon != null) {</span>
-<span class="nc" id="L116">					final double scale = Parser.getScale(m.group(3), 1);</span>
-<span class="nc" id="L117">					result.add(new AtomOpenIconic(null, scale, openIcon, fontConfiguration, url));</span>
+<span class="nc bnc" id="L115" title="All 2 branches missed.">			if (valOpenicon != null) {</span>
+<span class="nc" id="L116">				final OpenIconic openIcon = OpenIconic.retrieve(valOpenicon);</span>
+<span class="nc bnc" id="L117" title="All 2 branches missed.">				if (openIcon != null) {</span>
+<span class="nc" id="L118">					final double scale = Parser.getScale(m.group(3), 1);</span>
+<span class="nc" id="L119">					result.add(new AtomOpenIconic(null, scale, openIcon, fontConfiguration, url));</span>
 				}
-<span class="nc bnc" id="L119" title="All 2 branches missed.">			} else if (valSprite != null) {</span>
+<span class="nc bnc" id="L121" title="All 2 branches missed.">			} else if (valSprite != null) {</span>
 				// Note: sprites are probably not working in URL
-<span class="nc" id="L121">				final Sprite sprite = skinSimple.getSprite(valSprite);</span>
-<span class="nc bnc" id="L122" title="All 2 branches missed.">				if (sprite != null) {</span>
-<span class="nc" id="L123">					final double scale = Parser.getScale(m.group(6), 1);</span>
-<span class="nc" id="L124">					final HColor fontColor = fontConfiguration.getColor();</span>
-<span class="nc" id="L125">					final HColor forcedColor = null;</span>
-<span class="nc" id="L126">					result.add(new AtomSprite(fontColor, forcedColor, scale, sprite, url, null));</span>
+<span class="nc" id="L123">				final Sprite sprite = skinSimple.getSprite(valSprite);</span>
+<span class="nc bnc" id="L124" title="All 2 branches missed.">				if (sprite != null) {</span>
+<span class="nc" id="L125">					final double scale = Parser.getScale(m.group(6), 1);</span>
+<span class="nc" id="L126">					final HColor fontColor = fontConfiguration.getColor();</span>
+<span class="nc" id="L127">					final HColor forcedColor = null;</span>
+<span class="nc" id="L128">					result.add(new AtomSprite(fontColor, forcedColor, scale, sprite, url, null));</span>
 				}
-<span class="nc bnc" id="L128" title="All 2 branches missed.">			} else if (valImg != null) {</span>
-<span class="nc" id="L129">				final double scale = Parser.getScale(m.group(8), 1);</span>
-<span class="nc" id="L130">				result.add(AtomImg.create(skinSimple, valImg, ImgValign.TOP, 0, scale, url));</span>
+<span class="nc bnc" id="L130" title="All 2 branches missed.">			} else if (valImg != null) {</span>
+<span class="nc" id="L131">				final double scale = Parser.getScale(m.group(8), 1);</span>
+<span class="nc" id="L132">				result.add(AtomImg.create(skinSimple, valImg, ImgValign.TOP, 0, scale, url));</span>
 
 			}
-<span class="nc" id="L133">		}</span>
-<span class="fc" id="L134">		final StringBuffer sb = new StringBuffer();</span>
-<span class="fc" id="L135">		m.appendTail(sb);</span>
-<span class="pc bpc" id="L136" title="1 of 2 branches missed.">		if (sb.length() &gt; 0)</span>
-<span class="fc" id="L137">			result.add(new AtomText(sb.toString(), fontConfiguration, url, ZERO, ZERO, true));</span>
+<span class="nc" id="L135">		}</span>
+<span class="fc" id="L136">		final StringBuffer sb = new StringBuffer();</span>
+<span class="fc" id="L137">		m.appendTail(sb);</span>
+<span class="pc bpc" id="L138" title="1 of 2 branches missed.">		if (sb.length() &gt; 0)</span>
+<span class="fc" id="L139">			result.add(new AtomText(sb.toString(), fontConfiguration, url, ZERO, ZERO, true));</span>
 
-<span class="pc bpc" id="L139" title="1 of 2 branches missed.">		if (result.size() == 1)</span>
-<span class="fc" id="L140">			return result.get(0);</span>
+<span class="pc bpc" id="L141" title="1 of 2 branches missed.">		if (result.size() == 1)</span>
+<span class="fc" id="L142">			return result.get(0);</span>
 
-<span class="nc" id="L142">		return new AtomHorizontalTexts(result);</span>
+<span class="nc" id="L144">		return new AtomHorizontalTexts(result);</span>
 	}
 
 	public static Atom createListNumber(final FontConfiguration fontConfiguration, final int order, int localNumber) {
-<span class="fc" id="L146">		final DelayedDouble left = new DelayedDouble() {</span>
+<span class="fc" id="L148">		final DelayedDouble left = new DelayedDouble() {</span>
 			public double getDouble(StringBounder stringBounder) {
-<span class="fc" id="L148">				final XDimension2D dim = stringBounder.calculateDimension(fontConfiguration.getFont(), &quot;9. &quot;);</span>
-<span class="fc" id="L149">				return dim.getWidth() * order;</span>
+<span class="fc" id="L150">				final XDimension2D dim = stringBounder.calculateDimension(fontConfiguration.getFont(), &quot;9. &quot;);</span>
+<span class="fc" id="L151">				return dim.getWidth() * order;</span>
 			}
 		};
-<span class="fc" id="L152">		final DelayedDouble right = new DelayedDouble() {</span>
+<span class="fc" id="L154">		final DelayedDouble right = new DelayedDouble() {</span>
 			public double getDouble(StringBounder stringBounder) {
-<span class="fc" id="L154">				final XDimension2D dim = stringBounder.calculateDimension(fontConfiguration.getFont(), &quot;.&quot;);</span>
-<span class="fc" id="L155">				return dim.getWidth();</span>
+<span class="fc" id="L156">				final XDimension2D dim = stringBounder.calculateDimension(fontConfiguration.getFont(), &quot;.&quot;);</span>
+<span class="fc" id="L157">				return dim.getWidth();</span>
 			}
 		};
-<span class="fc" id="L158">		return new AtomText(&quot;&quot; + (localNumber + 1) + &quot;.&quot;, fontConfiguration, null, left, right, true);</span>
+<span class="fc" id="L160">		return new AtomText(&quot;&quot; + (localNumber + 1) + &quot;.&quot;, fontConfiguration, null, left, right, true);</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

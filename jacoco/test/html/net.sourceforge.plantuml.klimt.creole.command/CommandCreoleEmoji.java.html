@@ -80,7 +80,7 @@ public class CommandCreoleEmoji implements Command {
 <span class="fc" id="L80">			final String emoji = m.group(3);</span>
 <span class="fc" id="L81">			final double scale = Parser.getScale(m.group(4), 1);</span>
 <span class="fc" id="L82">			final String colorName2 = Parser.getColor(m.group(4));</span>
-<span class="pc bpc" id="L83" title="1 of 2 branches missed.">			final String colorName = colorName1 == null ? colorName2 : colorName1;</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">			final String colorName = colorName1 == null ? colorName2 : colorName1;</span>
 <span class="fc" id="L84">			stripe.addEmoji(emoji, scale, colorName);</span>
 		}
 
@@ -88,4 +88,4 @@ public class CommandCreoleEmoji implements Command {
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

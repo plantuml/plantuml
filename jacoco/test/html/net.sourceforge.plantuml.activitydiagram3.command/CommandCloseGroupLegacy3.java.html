@@ -61,7 +61,7 @@ public class CommandCloseGroupLegacy3 extends SingleLineCommand2&lt;ActivityDiag
 
 	static IRegex getRegexConcat() {
 <span class="fc" id="L63">		return RegexConcat.build(CommandCloseGroupLegacy3.class.getName(), RegexLeaf.start(), //</span>
-				new RegexLeaf(1, &quot;CMD&quot;, &quot;(end ?group|group ?end)&quot;), //
+				new RegexLeaf(1, &quot;CMD&quot;, &quot;(end[%s]?group|group[%s]?end)&quot;), //
 				new RegexLeaf(&quot;;?&quot;), //
 <span class="fc" id="L66">				RegexLeaf.end());</span>
 	}
@@ -89,4 +89,4 @@ public class CommandCloseGroupLegacy3 extends SingleLineCommand2&lt;ActivityDiag
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

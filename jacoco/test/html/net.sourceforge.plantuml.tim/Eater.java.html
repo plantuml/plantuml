@@ -224,164 +224,167 @@ public abstract class Eater {
 	}
 
 	final public void skipSpaces() {
-<span class="fc bfc" id="L227" title="All 4 branches covered.">		while (i &lt; stringLocated.length() &amp;&amp; Character.isWhitespace(stringLocated.charAt(i)))</span>
-<span class="fc" id="L228">			i++;</span>
+		// The non-breaking space too, as %s accepts it in the commands and EvalBoolean between
+		// the words of an expression: &quot;!unquoted&lt;NBSP&gt;procedure&quot; was a syntax error
+<span class="fc bfc" id="L229" title="All 2 branches covered.">		while (i &lt; stringLocated.length()</span>
+<span class="fc bfc" id="L230" title="All 4 branches covered.">				&amp;&amp; (Character.isWhitespace(stringLocated.charAt(i)) || stringLocated.charAt(i) == '\u00A0'))</span>
+<span class="fc" id="L231">			i++;</span>
 
-<span class="fc" id="L230">	}</span>
+<span class="fc" id="L233">	}</span>
 
 	final protected void skipUntilChar(char ch) {
-<span class="pc bpc" id="L233" title="1 of 4 branches missed.">		while (i &lt; stringLocated.length() &amp;&amp; stringLocated.charAt(i) != ch)</span>
-<span class="fc" id="L234">			i++;</span>
+<span class="pc bpc" id="L236" title="1 of 4 branches missed.">		while (i &lt; stringLocated.length() &amp;&amp; stringLocated.charAt(i) != ch)</span>
+<span class="fc" id="L237">			i++;</span>
 
-<span class="fc" id="L236">	}</span>
+<span class="fc" id="L239">	}</span>
 
 	final public char peekChar() {
-<span class="fc bfc" id="L239" title="All 2 branches covered.">		if (i &gt;= stringLocated.length())</span>
-<span class="fc" id="L240">			return 0;</span>
+<span class="fc bfc" id="L242" title="All 2 branches covered.">		if (i &gt;= stringLocated.length())</span>
+<span class="fc" id="L243">			return 0;</span>
 
-<span class="fc" id="L242">		return stringLocated.charAt(i);</span>
+<span class="fc" id="L245">		return stringLocated.charAt(i);</span>
 	}
 
-<span class="fc" id="L245">	private static final Pattern AFFECTATION_PATTERN = Pattern.compile(&quot;\\$?[_\\p{L}][_\\p{L}0-9]*\\s*=.*&quot;);</span>
+<span class="fc" id="L248">	private static final Pattern AFFECTATION_PATTERN = Pattern.compile(&quot;\\$?[_\\p{L}][_\\p{L}0-9]*\\s*=.*&quot;);</span>
 
 	final public boolean matchAffectation() {
-<span class="fc" id="L248">		final String s = stringLocated.getString();</span>
-<span class="fc" id="L249">		return AFFECTATION_PATTERN.matcher(s).region(i, s.length()).lookingAt();</span>
+<span class="fc" id="L251">		final String s = stringLocated.getString();</span>
+<span class="fc" id="L252">		return AFFECTATION_PATTERN.matcher(s).region(i, s.length()).lookingAt();</span>
 	}
 
 	final public char peekCharN2() {
-<span class="fc bfc" id="L253" title="All 2 branches covered.">		if (i + 1 &gt;= stringLocated.length())</span>
-<span class="fc" id="L254">			return 0;</span>
+<span class="fc bfc" id="L256" title="All 2 branches covered.">		if (i + 1 &gt;= stringLocated.length())</span>
+<span class="fc" id="L257">			return 0;</span>
 
-<span class="fc" id="L256">		return stringLocated.charAt(i + 1);</span>
+<span class="fc" id="L259">		return stringLocated.charAt(i + 1);</span>
 	}
 
 	final protected boolean hasNextChar() {
-<span class="nc bnc" id="L260" title="All 2 branches missed.">		return i &lt; stringLocated.length();</span>
+<span class="nc bnc" id="L263" title="All 2 branches missed.">		return i &lt; stringLocated.length();</span>
 	}
 
 	final public char eatOneChar() {
-<span class="fc" id="L264">		final char ch = stringLocated.charAt(i);</span>
-<span class="fc" id="L265">		i++;</span>
-<span class="fc" id="L266">		return ch;</span>
+<span class="fc" id="L267">		final char ch = stringLocated.charAt(i);</span>
+<span class="fc" id="L268">		i++;</span>
+<span class="fc" id="L269">		return ch;</span>
 	}
 
 	final protected void checkAndEatChar(char ch) throws EaterException {
-<span class="pc bpc" id="L270" title="2 of 4 branches missed.">		if (i &gt;= stringLocated.length() || stringLocated.charAt(i) != ch)</span>
-<span class="nc" id="L271">			throw new EaterException(&quot;a001&quot;, stringLocated);</span>
+<span class="pc bpc" id="L273" title="2 of 4 branches missed.">		if (i &gt;= stringLocated.length() || stringLocated.charAt(i) != ch)</span>
+<span class="nc" id="L274">			throw new EaterException(&quot;a001&quot;, stringLocated);</span>
 
-<span class="fc" id="L273">		i++;</span>
-<span class="fc" id="L274">	}</span>
+<span class="fc" id="L276">		i++;</span>
+<span class="fc" id="L277">	}</span>
 
 	final protected boolean safeCheckAndEatChar(char ch) throws EaterException {
-<span class="pc bpc" id="L277" title="1 of 4 branches missed.">		if (i &gt;= stringLocated.length() || stringLocated.charAt(i) != ch)</span>
-<span class="fc" id="L278">			return false;</span>
+<span class="pc bpc" id="L280" title="1 of 4 branches missed.">		if (i &gt;= stringLocated.length() || stringLocated.charAt(i) != ch)</span>
+<span class="fc" id="L281">			return false;</span>
 
-<span class="fc" id="L280">		i++;</span>
-<span class="fc" id="L281">		return true;</span>
+<span class="fc" id="L283">		i++;</span>
+<span class="fc" id="L284">		return true;</span>
 	}
 
 	final protected void optionallyEatChar(char ch) throws EaterException {
-<span class="nc bnc" id="L285" title="All 4 branches missed.">		if (i &gt;= stringLocated.length() || stringLocated.charAt(i) != ch)</span>
-<span class="nc" id="L286">			return;</span>
+<span class="nc bnc" id="L288" title="All 4 branches missed.">		if (i &gt;= stringLocated.length() || stringLocated.charAt(i) != ch)</span>
+<span class="nc" id="L289">			return;</span>
 
-<span class="nc bnc" id="L288" title="All 4 branches missed.">		if (TeaVM.a()) assert stringLocated.charAt(i) == ch;</span>
-<span class="nc" id="L289">		i++;</span>
-<span class="nc" id="L290">	}</span>
+<span class="nc bnc" id="L291" title="All 4 branches missed.">		if (TeaVM.a()) assert stringLocated.charAt(i) == ch;</span>
+<span class="nc" id="L292">		i++;</span>
+<span class="nc" id="L293">	}</span>
 
 	final protected void checkAndEatChar(String s) throws EaterException {
-<span class="fc bfc" id="L293" title="All 2 branches covered.">		for (int j = 0; j &lt; s.length(); j++)</span>
-<span class="fc" id="L294">			checkAndEatChar(s.charAt(j));</span>
+<span class="fc bfc" id="L296" title="All 2 branches covered.">		for (int j = 0; j &lt; s.length(); j++)</span>
+<span class="fc" id="L297">			checkAndEatChar(s.charAt(j));</span>
 
-<span class="fc" id="L296">	}</span>
+<span class="fc" id="L299">	}</span>
 
 	final protected void addUpToLastLetterOrEmojiOrUnderscoreOrDigit(StringBuilder sb) {
-<span class="fc bfc" id="L299" title="All 2 branches covered.">		while (i &lt; stringLocated.length()) {</span>
-<span class="fc" id="L300">			final char ch = stringLocated.charAt(i);</span>
-<span class="fc bfc" id="L301" title="All 2 branches covered.">			if (TLineType.isLetterOrEmojiOrUnderscoreOrDigit(ch) == false)</span>
-<span class="fc" id="L302">				return;</span>
+<span class="fc bfc" id="L302" title="All 2 branches covered.">		while (i &lt; stringLocated.length()) {</span>
+<span class="fc" id="L303">			final char ch = stringLocated.charAt(i);</span>
+<span class="fc bfc" id="L304" title="All 2 branches covered.">			if (TLineType.isLetterOrEmojiOrUnderscoreOrDigit(ch) == false)</span>
+<span class="fc" id="L305">				return;</span>
 
-<span class="fc" id="L304">			i++;</span>
-<span class="fc" id="L305">			sb.append(ch);</span>
-<span class="fc" id="L306">		}</span>
-<span class="fc" id="L307">	}</span>
+<span class="fc" id="L307">			i++;</span>
+<span class="fc" id="L308">			sb.append(ch);</span>
+<span class="fc" id="L309">		}</span>
+<span class="fc" id="L310">	}</span>
 
 	final protected void addUpTo(char separator, StringBuilder sb) {
-<span class="pc bpc" id="L310" title="1 of 2 branches missed.">		while (i &lt; stringLocated.length()) {</span>
-<span class="fc" id="L311">			final char ch = peekChar();</span>
-<span class="fc bfc" id="L312" title="All 2 branches covered.">			if (ch == separator)</span>
-<span class="fc" id="L313">				return;</span>
+<span class="pc bpc" id="L313" title="1 of 2 branches missed.">		while (i &lt; stringLocated.length()) {</span>
+<span class="fc" id="L314">			final char ch = peekChar();</span>
+<span class="fc bfc" id="L315" title="All 2 branches covered.">			if (ch == separator)</span>
+<span class="fc" id="L316">				return;</span>
 
-<span class="fc" id="L315">			i++;</span>
-<span class="fc" id="L316">			sb.append(ch);</span>
-<span class="fc" id="L317">		}</span>
-<span class="nc" id="L318">	}</span>
+<span class="fc" id="L318">			i++;</span>
+<span class="fc" id="L319">			sb.append(ch);</span>
+<span class="fc" id="L320">		}</span>
+<span class="nc" id="L321">	}</span>
 
 	final protected TFunctionImpl eatDeclareFunction(TContext context, TMemory memory, boolean unquoted,
 			StringLocated location, boolean allowNoParenthesis, TFunctionType type) throws EaterException {
-<span class="fc" id="L322">		final List&lt;TFunctionArgument&gt; args = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L323">		final String functionName = eatAndGetFunctionName();</span>
-<span class="fc" id="L324">		skipSpaces();</span>
-<span class="fc bfc" id="L325" title="All 2 branches covered.">		if (safeCheckAndEatChar('(') == false) {</span>
-<span class="pc bpc" id="L326" title="1 of 2 branches missed.">			if (allowNoParenthesis)</span>
-<span class="fc" id="L327">				return new TFunctionImpl(functionName, args, unquoted, type);</span>
+<span class="fc" id="L325">		final List&lt;TFunctionArgument&gt; args = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L326">		final String functionName = eatAndGetFunctionName();</span>
+<span class="fc" id="L327">		skipSpaces();</span>
+<span class="fc bfc" id="L328" title="All 2 branches covered.">		if (safeCheckAndEatChar('(') == false) {</span>
+<span class="pc bpc" id="L329" title="1 of 2 branches missed.">			if (allowNoParenthesis)</span>
+<span class="fc" id="L330">				return new TFunctionImpl(functionName, args, unquoted, type);</span>
 
-<span class="nc" id="L329">			throw new EaterException(&quot;Missing opening parenthesis&quot;, stringLocated);</span>
+<span class="nc" id="L332">			throw new EaterException(&quot;Missing opening parenthesis&quot;, stringLocated);</span>
 		}
 		while (true) {
-<span class="fc" id="L332">			skipSpaces();</span>
-<span class="fc" id="L333">			char ch = peekChar();</span>
-<span class="fc bfc" id="L334" title="All 2 branches covered.">			if (TLineType.isLetterOrEmojiOrUnderscoreOrDollar(ch)) {</span>
-<span class="fc" id="L335">				final String varname = eatAndGetVarname();</span>
-<span class="fc" id="L336">				skipSpaces();</span>
+<span class="fc" id="L335">			skipSpaces();</span>
+<span class="fc" id="L336">			char ch = peekChar();</span>
+<span class="fc bfc" id="L337" title="All 2 branches covered.">			if (TLineType.isLetterOrEmojiOrUnderscoreOrDollar(ch)) {</span>
+<span class="fc" id="L338">				final String varname = eatAndGetVarname();</span>
+<span class="fc" id="L339">				skipSpaces();</span>
 				final TValue defValue;
-<span class="fc bfc" id="L338" title="All 2 branches covered.">				if (peekChar() == '=') {</span>
-<span class="fc" id="L339">					eatOneChar();</span>
-<span class="fc" id="L340">					final TokenStack def = TokenStack.eatUntilCloseParenthesisOrComma(this);</span>
-<span class="fc" id="L341">					def.guessFunctions(location);</span>
-<span class="fc" id="L342">					defValue = def.getResult(getStringLocated(), context, memory);</span>
+<span class="fc bfc" id="L341" title="All 2 branches covered.">				if (peekChar() == '=') {</span>
+<span class="fc" id="L342">					eatOneChar();</span>
+<span class="fc" id="L343">					final TokenStack def = TokenStack.eatUntilCloseParenthesisOrComma(this);</span>
+<span class="fc" id="L344">					def.guessFunctions(location);</span>
+<span class="fc" id="L345">					defValue = def.getResult(getStringLocated(), context, memory);</span>
 					// System.err.println(&quot;result=&quot; + defValue);
-<span class="fc" id="L344">				} else {</span>
-<span class="fc" id="L345">					defValue = null;</span>
+<span class="fc" id="L347">				} else {</span>
+<span class="fc" id="L348">					defValue = null;</span>
 				}
-<span class="fc" id="L347">				args.add(new TFunctionArgument(varname, defValue));</span>
-<span class="fc bfc" id="L348" title="All 2 branches covered.">			} else if (ch == ',') {</span>
-<span class="fc" id="L349">				checkAndEatChar(',');</span>
-<span class="pc bpc" id="L350" title="1 of 2 branches missed.">			} else if (ch == ')') {</span>
-<span class="fc" id="L351">				checkAndEatChar(&quot;)&quot;);</span>
-<span class="fc" id="L352">				break;</span>
+<span class="fc" id="L350">				args.add(new TFunctionArgument(varname, defValue));</span>
+<span class="fc bfc" id="L351" title="All 2 branches covered.">			} else if (ch == ',') {</span>
+<span class="fc" id="L352">				checkAndEatChar(',');</span>
+<span class="pc bpc" id="L353" title="1 of 2 branches missed.">			} else if (ch == ')') {</span>
+<span class="fc" id="L354">				checkAndEatChar(&quot;)&quot;);</span>
+<span class="fc" id="L355">				break;</span>
 			} else {
-<span class="nc" id="L354">				throw new EaterException(&quot;Error in function definition&quot;, stringLocated);</span>
+<span class="nc" id="L357">				throw new EaterException(&quot;Error in function definition&quot;, stringLocated);</span>
 			}
-<span class="fc" id="L356">		}</span>
-<span class="fc" id="L357">		skipSpaces();</span>
-<span class="fc" id="L358">		return new TFunctionImpl(functionName, args, unquoted, type);</span>
+<span class="fc" id="L359">		}</span>
+<span class="fc" id="L360">		skipSpaces();</span>
+<span class="fc" id="L361">		return new TFunctionImpl(functionName, args, unquoted, type);</span>
 	}
 
 	final protected TFunctionImpl eatDeclareReturnFunctionWithOptionalReturn(TContext context, TMemory memory,
 			boolean unquoted, StringLocated location) throws EaterException {
-<span class="fc" id="L363">		final TFunctionImpl result = eatDeclareFunction(context, memory, unquoted, location, false,</span>
+<span class="fc" id="L366">		final TFunctionImpl result = eatDeclareFunction(context, memory, unquoted, location, false,</span>
 				TFunctionType.RETURN_FUNCTION);
-<span class="pc bpc" id="L365" title="1 of 2 branches missed.">		if (peekChar() == 'r') {</span>
-<span class="nc" id="L366">			checkAndEatChar(&quot;return&quot;);</span>
-<span class="nc" id="L367">			skipSpaces();</span>
-<span class="nc" id="L368">			final String line = &quot;!return &quot; + eatAllToEnd();</span>
-<span class="nc" id="L369">			result.addBody(new StringLocated(line, location.getLocation()));</span>
-<span class="pc bpc" id="L370" title="1 of 2 branches missed.">		} else if (peekChar() == '!') {</span>
-<span class="nc" id="L371">			checkAndEatChar(&quot;!return&quot;);</span>
-<span class="nc" id="L372">			skipSpaces();</span>
-<span class="nc" id="L373">			final String line = &quot;!return &quot; + eatAllToEnd();</span>
-<span class="nc" id="L374">			result.addBody(new StringLocated(line, location.getLocation()));</span>
+<span class="pc bpc" id="L368" title="1 of 2 branches missed.">		if (peekChar() == 'r') {</span>
+<span class="nc" id="L369">			checkAndEatChar(&quot;return&quot;);</span>
+<span class="nc" id="L370">			skipSpaces();</span>
+<span class="nc" id="L371">			final String line = &quot;!return &quot; + eatAllToEnd();</span>
+<span class="nc" id="L372">			result.addBody(new StringLocated(line, location.getLocation()));</span>
+<span class="pc bpc" id="L373" title="1 of 2 branches missed.">		} else if (peekChar() == '!') {</span>
+<span class="nc" id="L374">			checkAndEatChar(&quot;!return&quot;);</span>
+<span class="nc" id="L375">			skipSpaces();</span>
+<span class="nc" id="L376">			final String line = &quot;!return &quot; + eatAllToEnd();</span>
+<span class="nc" id="L377">			result.addBody(new StringLocated(line, location.getLocation()));</span>
 		}
-<span class="fc" id="L376">		return result;</span>
+<span class="fc" id="L379">		return result;</span>
 	}
 
 	final protected TFunctionImpl eatDeclareProcedure(TContext context, TMemory memory, boolean unquoted,
 			StringLocated location) throws EaterException {
-<span class="fc" id="L381">		final TFunctionImpl result = eatDeclareFunction(context, memory, unquoted, location, false,</span>
+<span class="fc" id="L384">		final TFunctionImpl result = eatDeclareFunction(context, memory, unquoted, location, false,</span>
 				TFunctionType.PROCEDURE);
-<span class="fc" id="L383">		return result;</span>
+<span class="fc" id="L386">		return result;</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

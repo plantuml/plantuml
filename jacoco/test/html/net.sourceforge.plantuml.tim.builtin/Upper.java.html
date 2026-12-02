@@ -35,6 +35,7 @@
 package net.sourceforge.plantuml.tim.builtin;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -44,23 +45,23 @@ import net.sourceforge.plantuml.tim.TFunctionSignature;
 import net.sourceforge.plantuml.tim.TMemory;
 import net.sourceforge.plantuml.tim.expression.TValue;
 
-<span class="fc" id="L47">public class Upper extends SimpleReturnFunction {</span>
+<span class="fc" id="L48">public class Upper extends SimpleReturnFunction {</span>
 
-<span class="fc" id="L49">	private static final TFunctionSignature SIGNATURE = new TFunctionSignature(&quot;%upper&quot;, 1);</span>
+<span class="fc" id="L50">	private static final TFunctionSignature SIGNATURE = new TFunctionSignature(&quot;%upper&quot;, 1);</span>
 
 	public TFunctionSignature getSignature() {
-<span class="fc" id="L52">		return SIGNATURE;</span>
+<span class="fc" id="L53">		return SIGNATURE;</span>
 	}
 
 	@Override
 	public boolean canCover(int nbArg, Set&lt;String&gt; namedArgument) {
-<span class="pc bpc" id="L57" title="1 of 2 branches missed.">		return nbArg == 1;</span>
+<span class="pc bpc" id="L58" title="1 of 2 branches missed.">		return nbArg == 1;</span>
 	}
 
 	@Override
 	public TValue executeReturnFunction(TContext context, TMemory memory, StringLocated location, List&lt;TValue&gt; values,
 			Map&lt;String, TValue&gt; named) {
-<span class="fc" id="L63">		return TValue.fromString(values.get(0).toString().toUpperCase());</span>
+<span class="fc" id="L64">		return TValue.fromString(values.get(0).toString().toUpperCase(Locale.ENGLISH));</span>
 	}
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

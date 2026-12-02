@@ -124,7 +124,7 @@ public class ScatterRenderer {
 		try {
 <span class="fc" id="L125">			final String styleMarkerShape = scatterStyle.value(PName.MarkerShape).asString();</span>
 <span class="pc bpc" id="L126" title="2 of 4 branches missed.">			if (styleMarkerShape != null &amp;&amp; !styleMarkerShape.isEmpty()) {</span>
-<span class="nc bnc" id="L127" title="All 4 branches missed.">				switch (styleMarkerShape.toLowerCase()) {</span>
+<span class="nc bnc" id="L127" title="All 4 branches missed.">				switch (styleMarkerShape.toLowerCase(Locale.ENGLISH)) {</span>
 					case &quot;circle&quot;:
 <span class="nc" id="L129">						markerShape = ChartSeries.MarkerShape.CIRCLE;</span>
 <span class="nc" id="L130">						break;</span>
@@ -245,4 +245,4 @@ public class ScatterRenderer {
 <span class="nc" id="L245">		return String.format(Locale.ROOT, &quot;%.2f&quot;, value);</span>
 	}
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

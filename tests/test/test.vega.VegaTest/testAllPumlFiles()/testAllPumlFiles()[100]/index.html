@@ -24,7 +24,7 @@
 </ul>
 <div class="tab">
 <h2>Gradle Test Run :test</h2>
-<h1>python/macro</h1>
+<h1>python/errors</h1>
 <div class="tab-container">
 <ul class="tabLinks">
 <li>
@@ -43,7 +43,7 @@
 <tr>
 <td>
 <div class="infoBox">
-<div class="counter">33</div>
+<div class="counter">20</div>
 <p>tests</p>
 </div>
 </td>
@@ -61,7 +61,7 @@
 </td>
 <td>
 <div class="infoBox duration">
-<div class="counter">0.076s</div>
+<div class="counter">2.405s</div>
 <p>duration</p>
 </div>
 </td>
@@ -78,317 +78,198 @@
 </tr>
 </table>
 </div>
-<table class="test-results sortable">
+<table class="test-results">
 <thead>
 <tr>
 <th>Child</th>
 <th>Name</th>
-<th data-sort-default="desc">Tests</th>
-<th data-sort-default="desc">Failures</th>
-<th data-sort-default="desc">Skipped</th>
-<th data-sort-default="desc">Duration</th>
+<th>Tests</th>
+<th>Failures</th>
+<th>Skipped</th>
+<th>Duration</th>
 <th>Success rate</th>
 </tr>
 </thead>
-<tbody>
 <tr>
-<td class="success">emits_then_returns.puml</td>
+<td class="success">missing_colon_for_second_line.puml</td>
 <td class="path">testAllPumlFiles()[100][10]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="2">0.002s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">error_inside_a_macro.puml</td>
+<td class="success">missing_colon_if_unknown_function.puml</td>
 <td class="path">testAllPumlFiles()[100][11]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.002s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">explicit_dollar_name.puml</td>
+<td class="success">missing_colon_while_operator.puml</td>
 <td class="path">testAllPumlFiles()[100][12]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="2">0.002s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.002s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">explicit_legacy_name.puml</td>
+<td class="success">no_hint_in_a_legacy_diagram.puml</td>
 <td class="path">testAllPumlFiles()[100][13]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="2">0.002s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">function_still_callable.puml</td>
+<td class="success">no_hint_when_not_python.puml</td>
 <td class="path">testAllPumlFiles()[100][14]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.002s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">inline_value.puml</td>
+<td class="success">python_error_in_included_file.puml</td>
 <td class="path">testAllPumlFiles()[100][15]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">interpolation_first.puml</td>
+<td class="success">recursion_is_catchable.puml</td>
 <td class="path">testAllPumlFiles()[100][16]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="2">0.002s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.005s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">invalid_explicit_name.puml</td>
+<td class="success">recursion_is_catchable2.puml</td>
 <td class="path">testAllPumlFiles()[100][17]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="2">0.002s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.005s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">keyword_arguments_and_defaults.puml</td>
+<td class="success">runtime_error_line.puml</td>
 <td class="path">testAllPumlFiles()[100][18]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="4">0.004s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">legacy_define_after_macro.puml</td>
+<td class="success">second_line_of_a_block.puml</td>
 <td class="path">testAllPumlFiles()[100][19]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">arguments_are_strings.puml</td>
+<td class="success">endless_loop_is_stopped.puml</td>
 <td class="path">testAllPumlFiles()[100][1]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>1.383s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">macro_calls_macro_as_python.puml</td>
+<td class="success">syntax_error_line.puml</td>
 <td class="path">testAllPumlFiles()[100][20]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="2">0.002s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">name_followed_directly_by_parenthesis.puml</td>
-<td class="path">testAllPumlFiles()[100][21]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">no_arguments.puml</td>
-<td class="path">testAllPumlFiles()[100][22]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="2">0.002s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">no_macro_no_change.puml</td>
-<td class="path">testAllPumlFiles()[100][23]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">parentheses_inside_arguments.puml</td>
-<td class="path">testAllPumlFiles()[100][24]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">procedure_emits_lines.puml</td>
-<td class="path">testAllPumlFiles()[100][25]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">procedure_with_text_lines.puml</td>
-<td class="path">testAllPumlFiles()[100][26]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">puml_macro_alias.puml</td>
-<td class="path">testAllPumlFiles()[100][27]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="2">0.002s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">quoted_and_bare_arguments.puml</td>
-<td class="path">testAllPumlFiles()[100][28]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="3">0.003s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">replaced_inside_quotes.puml</td>
-<td class="path">testAllPumlFiles()[100][29]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">arguments_are_strings2.puml</td>
+<td class="success">endless_loop_not_catchable.puml</td>
 <td class="path">testAllPumlFiles()[100][2]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="2">0.002s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.492s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">result_not_rescanned.puml</td>
-<td class="path">testAllPumlFiles()[100][30]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">returns_none_and_emits_nothing.puml</td>
-<td class="path">testAllPumlFiles()[100][31]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="2">0.002s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">several_calls_per_line.puml</td>
-<td class="path">testAllPumlFiles()[100][32]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">too_many_arguments.puml</td>
-<td class="path">testAllPumlFiles()[100][33]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
-</tr>
-<tr>
-<td class="success">arguments_are_strings3.puml</td>
+<td class="success">endless_loop_not_catchable2.puml</td>
 <td class="path">testAllPumlFiles()[100][3]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.493s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">called_from_a_legacy_procedure.puml</td>
+<td class="success">error_after_some_output.puml</td>
 <td class="path">testAllPumlFiles()[100][4]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.002s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">called_inside_a_python_block.puml</td>
+<td class="success">error_after_some_output2.puml</td>
 <td class="path">testAllPumlFiles()[100][5]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="2">0.002s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">conflict_with_legacy_define.puml</td>
+<td class="success">error_in_function_of_earlier_chunk.puml</td>
 <td class="path">testAllPumlFiles()[100][6]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="18">0.018s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">declared_before_use.puml</td>
+<td class="success">if_without_colon_is_legacy.puml</td>
 <td class="path">testAllPumlFiles()[100][7]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="3">0.003s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.004s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">declared_on_a_bang_line.puml</td>
+<td class="success">missing_colon_else.puml</td>
 <td class="path">testAllPumlFiles()[100][8]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="2">0.002s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.003s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">duplicate_declaration.puml</td>
+<td class="success">missing_colon_for.puml</td>
 <td class="path">testAllPumlFiles()[100][9]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
-</tbody>
 </table>
 </div>
 </div>
@@ -402,7 +283,7 @@
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 9.9.2</a> at Dec 2, 2026, 6:37:54 PM</p>
+<a href="https://www.gradle.org">Gradle 9.3.1</a> at Dec 2, 2026, 7:20:26 PM</p>
 </div>
 </div>
 </body>

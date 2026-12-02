@@ -60,7 +60,7 @@
 </td>
 <td>
 <div class="infoBox duration">
-<div class="counter">0.011s</div>
+<div class="counter">0.009s</div>
 <p>duration</p>
 </div>
 </td>
@@ -77,27 +77,26 @@
 </tr>
 </table>
 </div>
-<table class="test-results sortable">
+<table class="test-results">
 <thead>
 <tr>
 <th>Child</th>
 <th>Name</th>
-<th data-sort-default="desc">Tests</th>
-<th data-sort-default="desc">Failures</th>
-<th data-sort-default="desc">Skipped</th>
-<th data-sort-default="desc">Duration</th>
+<th>Tests</th>
+<th>Failures</th>
+<th>Skipped</th>
+<th>Duration</th>
 <th>Success rate</th>
 </tr>
 </thead>
-<tbody>
 <tr>
 <td class="success">[10] json_set(&quot;[0,1]&quot;, &quot;1&quot;, &quot;123&quot;) = &quot;[0,\&quot;123\&quot;]&quot;</td>
 <td class="path">Test_with_Array_Json_add_Str(JsonValue, Integer, String, String)[10]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">[11] json_set(&quot;[0,1]&quot;, &quot;1&quot;, &quot;a&quot;) = &quot;[0,\&quot;a\&quot;]&quot;</td>
@@ -105,8 +104,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">[12] json_set(&quot;[0,1]&quot;, &quot;1&quot;, &quot;\&quot;a\&quot;&quot;) = &quot;[0,\&quot;\\\&quot;a\\\&quot;\&quot;]&quot;</td>
@@ -114,8 +113,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">[13] json_set(&quot;[0,1]&quot;, &quot;1&quot;, &quot;a b c&quot;) = &quot;[0,\&quot;a b c\&quot;]&quot;</td>
@@ -123,8 +122,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">[14] json_set(&quot;[0,1]&quot;, &quot;1&quot;, &quot;\&quot;a b c\&quot;&quot;) = &quot;[0,\&quot;\\\&quot;a b c\\\&quot;\&quot;]&quot;</td>
@@ -132,8 +131,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">[15] json_set(&quot;[{\&quot;a\&quot;:[1, 2]}]&quot;, &quot;0&quot;, &quot;1&quot;) = &quot;[\&quot;1\&quot;]&quot;</td>
@@ -141,8 +140,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">[16] json_set(&quot;[{\&quot;a\&quot;:[1, 2]}]&quot;, &quot;0&quot;, &quot;a&quot;) = &quot;[\&quot;a\&quot;]&quot;</td>
@@ -150,8 +149,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">[17] json_set(&quot;[{\&quot;a\&quot;:[1, 2]}, 1]&quot;, &quot;1&quot;, &quot;1&quot;) = &quot;[{\&quot;a\&quot;:[1,2]},\&quot;1\&quot;]&quot;</td>
@@ -159,8 +158,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">[18] json_set(&quot;[{\&quot;a\&quot;:[1, 2]}, 1]&quot;, &quot;1&quot;, &quot;a&quot;) = &quot;[{\&quot;a\&quot;:[1,2]},\&quot;a\&quot;]&quot;</td>
@@ -168,8 +167,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">[1] json_set(&quot;[0]&quot;, &quot;0&quot;, &quot;-1&quot;) = &quot;[\&quot;-1\&quot;]&quot;</td>
@@ -177,8 +176,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">[2] json_set(&quot;[0]&quot;, &quot;0&quot;, &quot;1&quot;) = &quot;[\&quot;1\&quot;]&quot;</td>
@@ -186,8 +185,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">[3] json_set(&quot;[0]&quot;, &quot;0&quot;, &quot;123&quot;) = &quot;[\&quot;123\&quot;]&quot;</td>
@@ -195,8 +194,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">[4] json_set(&quot;[0]&quot;, &quot;0&quot;, &quot;a&quot;) = &quot;[\&quot;a\&quot;]&quot;</td>
@@ -204,8 +203,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">[5] json_set(&quot;[0]&quot;, &quot;0&quot;, &quot;\&quot;a\&quot;&quot;) = &quot;[\&quot;\\\&quot;a\\\&quot;\&quot;]&quot;</td>
@@ -213,8 +212,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">[6] json_set(&quot;[0]&quot;, &quot;0&quot;, &quot;a b c&quot;) = &quot;[\&quot;a b c\&quot;]&quot;</td>
@@ -222,8 +221,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">[7] json_set(&quot;[0]&quot;, &quot;0&quot;, &quot;\&quot;a b c\&quot;&quot;) = &quot;[\&quot;\\\&quot;a b c\\\&quot;\&quot;]&quot;</td>
@@ -231,8 +230,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">[8] json_set(&quot;[0,1]&quot;, &quot;1&quot;, &quot;-1&quot;) = &quot;[0,\&quot;-1\&quot;]&quot;</td>
@@ -240,8 +239,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">[9] json_set(&quot;[0,1]&quot;, &quot;1&quot;, &quot;1&quot;) = &quot;[0,\&quot;1\&quot;]&quot;</td>
@@ -249,10 +248,9 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
-</tbody>
 </table>
 </div>
 </div>
@@ -266,7 +264,7 @@
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 9.9.2</a> at Dec 2, 2026, 6:37:54 PM</p>
+<a href="https://www.gradle.org">Gradle 9.3.1</a> at Dec 2, 2026, 7:20:26 PM</p>
 </div>
 </div>
 </body>

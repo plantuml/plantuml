@@ -224,12 +224,12 @@ import net.sourceforge.plantuml.utils.MyCollections;
 	}
 
 	public static String manageArrowForSequence(String s) {
-<span class="nc" id="L227">		s = s.replace('=', '-').toLowerCase();</span>
+<span class="nc" id="L227">		s = s.replace('=', '-').toLowerCase(Locale.ENGLISH);</span>
 <span class="nc" id="L228">		return s;</span>
 	}
 
 	public static String capitalize(String s) {
-<span class="fc" id="L232">		return s.substring(0, 1).toUpperCase() + s.substring(1).toLowerCase();</span>
+<span class="fc" id="L232">		return s.substring(0, 1).toUpperCase(Locale.ENGLISH) + s.substring(1).toLowerCase(Locale.ENGLISH);</span>
 	}
 
 	public static char goUpperCase(char c) {
@@ -283,7 +283,7 @@ import net.sourceforge.plantuml.utils.MyCollections;
 <span class="pc bpc" id="L283" title="2 of 4 branches missed.">		if (s.indexOf('&lt;') != -1 || s.indexOf('&gt;') != -1)</span>
 <span class="nc" id="L284">			throw new IllegalArgumentException(s);</span>
 
-<span class="fc" id="L286">		s = s.toLowerCase();</span>
+<span class="fc" id="L286">		s = s.toLowerCase(Locale.ENGLISH);</span>
 <span class="fc bfc" id="L287" title="All 2 branches covered.">		if (s.contains(&quot;left&quot;))</span>
 <span class="fc" id="L288">			return Direction.LEFT;</span>
 
@@ -414,7 +414,7 @@ import net.sourceforge.plantuml.utils.MyCollections;
 	}
 
 	public static int getPragmaRevision(String uml) {
-<span class="nc" id="L417">		uml = uml.toLowerCase();</span>
+<span class="nc" id="L417">		uml = uml.toLowerCase(Locale.ENGLISH);</span>
 <span class="nc" id="L418">		final String header = &quot;@startuml\n!pragma revision &quot;;</span>
 <span class="nc bnc" id="L419" title="All 2 branches missed.">		if (uml.startsWith(header) == false)</span>
 <span class="nc" id="L420">			return -1;</span>
@@ -475,8 +475,8 @@ import net.sourceforge.plantuml.utils.MyCollections;
 <span class="fc" id="L475">	private static final Pattern UNICODE = Pattern.compile(&quot;\\&lt;U\\+([0-9a-fA-F]{4,5})\\&gt;&quot;);</span>
 
 	public static String manageUnicodeNotationUplus(String s) {
-<span class="nc bnc" id="L478" title="All 2 branches missed.">		if (s.indexOf(&quot;&lt;U+&quot;) &lt; 0)</span>
-<span class="nc" id="L479">			return s;</span>
+<span class="pc bpc" id="L478" title="1 of 2 branches missed.">		if (s.indexOf(&quot;&lt;U+&quot;) &lt; 0)</span>
+<span class="fc" id="L479">			return s;</span>
 
 <span class="nc" id="L481">		final Matcher matcher = UNICODE.matcher(s);</span>
 <span class="nc" id="L482">		final StringBuffer result = new StringBuffer(); // Can't be switched to StringBuilder in order to support Java 8</span>
@@ -656,89 +656,112 @@ import net.sourceforge.plantuml.utils.MyCollections;
 <span class="fc bfc" id="L656" title="All 4 branches covered.">		return c &lt;= ' ' || c == '\u00A0';</span>
 	}
 
+	/**
+	 * Reads a line made of a keyword and its argument, as the hand-written parsers do
+	 * outside the command patterns: the keyword (in any case), at least one blank, then
+	 * the argument. The blanks are the ones {@link #trin(String)} removes, so a tab or a
+	 * non-breaking space separates the words as {@code %s} does in the commands, and the
+	 * line may be indented.
+	 *
+	 * @return the argument with its blanks removed, or {@code null} when the line does
+	 *         not start with the keyword followed by a blank, or has nothing after it
+	 */
+	public static String getKeywordArgument(String line, String keyword) {
+<span class="fc" id="L670">		final String trimmed = trin(line);</span>
+<span class="fc" id="L671">		final int len = keyword.length();</span>
+<span class="fc bfc" id="L672" title="All 4 branches covered.">		if (trimmed.length() &lt;= len || trimmed.regionMatches(true, 0, keyword, 0, len) == false)</span>
+<span class="fc" id="L673">			return null;</span>
+
+<span class="fc bfc" id="L675" title="All 2 branches covered.">		if (isTrimmable(trimmed.charAt(len)) == false)</span>
+<span class="fc" id="L676">			return null;</span>
+
+		// trimmed has no trailing blank: something non blank follows the keyword
+<span class="fc" id="L679">		return trin(trimmed.substring(len));</span>
+	}
+
 	public static String trin(String arg) {
-<span class="fc" id="L660">		final int len = arg.length();</span>
-<span class="fc bfc" id="L661" title="All 2 branches covered.">		if (len == 0)</span>
-<span class="fc" id="L662">			return &quot;&quot;;</span>
+<span class="fc" id="L683">		final int len = arg.length();</span>
+<span class="fc bfc" id="L684" title="All 2 branches covered.">		if (len == 0)</span>
+<span class="fc" id="L685">			return &quot;&quot;;</span>
 
-<span class="fc" id="L664">		int start = 0;</span>
-<span class="fc" id="L665">		int end = len - 1;</span>
+<span class="fc" id="L687">		int start = 0;</span>
+<span class="fc" id="L688">		int end = len - 1;</span>
 
-<span class="fc bfc" id="L667" title="All 2 branches covered.">		while (start &lt;= end) {</span>
-<span class="fc" id="L668">			final char cStart = arg.charAt(start);</span>
-<span class="fc bfc" id="L669" title="All 2 branches covered.">			if (isTrimmable(cStart)) {</span>
-<span class="fc" id="L670">				start++;</span>
-<span class="fc" id="L671">				continue;</span>
+<span class="fc bfc" id="L690" title="All 2 branches covered.">		while (start &lt;= end) {</span>
+<span class="fc" id="L691">			final char cStart = arg.charAt(start);</span>
+<span class="fc bfc" id="L692" title="All 2 branches covered.">			if (isTrimmable(cStart)) {</span>
+<span class="fc" id="L693">				start++;</span>
+<span class="fc" id="L694">				continue;</span>
 			}
 
-<span class="fc" id="L674">			final char cEnd = arg.charAt(end);</span>
-<span class="fc bfc" id="L675" title="All 2 branches covered.">			if (isTrimmable(cEnd)) {</span>
-<span class="fc" id="L676">				end--;</span>
-<span class="fc" id="L677">				continue;</span>
+<span class="fc" id="L697">			final char cEnd = arg.charAt(end);</span>
+<span class="fc bfc" id="L698" title="All 2 branches covered.">			if (isTrimmable(cEnd)) {</span>
+<span class="fc" id="L699">				end--;</span>
+<span class="fc" id="L700">				continue;</span>
 			}
 			break;
 		}
 
-<span class="fc bfc" id="L682" title="All 4 branches covered.">		if (start == 0 &amp;&amp; end == len - 1)</span>
-<span class="fc" id="L683">			return arg;</span>
+<span class="fc bfc" id="L705" title="All 4 branches covered.">		if (start == 0 &amp;&amp; end == len - 1)</span>
+<span class="fc" id="L706">			return arg;</span>
 
-<span class="fc bfc" id="L685" title="All 2 branches covered.">		if (start &gt; end)</span>
-<span class="fc" id="L686">			return &quot;&quot;;</span>
+<span class="fc bfc" id="L708" title="All 2 branches covered.">		if (start &gt; end)</span>
+<span class="fc" id="L709">			return &quot;&quot;;</span>
 
-<span class="fc" id="L688">		return arg.substring(start, end + 1);</span>
+<span class="fc" id="L711">		return arg.substring(start, end + 1);</span>
 	}
 
 	public static CharSequence trim2(CharSequence s) {
-<span class="fc" id="L692">	    final int len = s.length();</span>
-<span class="fc bfc" id="L693" title="All 2 branches covered.">	    if (len == 0)</span>
-<span class="fc" id="L694">	        return &quot;&quot;;</span>
+<span class="fc" id="L715">	    final int len = s.length();</span>
+<span class="fc bfc" id="L716" title="All 2 branches covered.">	    if (len == 0)</span>
+<span class="fc" id="L717">	        return &quot;&quot;;</span>
 
-<span class="fc" id="L696">	    int start = 0;</span>
-<span class="fc" id="L697">	    int end = len - 1;</span>
+<span class="fc" id="L719">	    int start = 0;</span>
+<span class="fc" id="L720">	    int end = len - 1;</span>
 
-<span class="pc bpc" id="L699" title="1 of 2 branches missed.">	    while (start &lt;= end) {</span>
-<span class="fc" id="L700">	        final char cStart = s.charAt(start);</span>
-<span class="fc bfc" id="L701" title="All 2 branches covered.">	        if (isTrimmable(cStart)) {</span>
-<span class="fc" id="L702">	            start++;</span>
-<span class="fc" id="L703">	            continue;</span>
+<span class="pc bpc" id="L722" title="1 of 2 branches missed.">	    while (start &lt;= end) {</span>
+<span class="fc" id="L723">	        final char cStart = s.charAt(start);</span>
+<span class="fc bfc" id="L724" title="All 2 branches covered.">	        if (isTrimmable(cStart)) {</span>
+<span class="fc" id="L725">	            start++;</span>
+<span class="fc" id="L726">	            continue;</span>
 	        }
 
-<span class="fc" id="L706">	        final char cEnd = s.charAt(end);</span>
-<span class="fc bfc" id="L707" title="All 2 branches covered.">	        if (isTrimmable(cEnd)) {</span>
-<span class="fc" id="L708">	            end--;</span>
-<span class="fc" id="L709">	            continue;</span>
+<span class="fc" id="L729">	        final char cEnd = s.charAt(end);</span>
+<span class="fc bfc" id="L730" title="All 2 branches covered.">	        if (isTrimmable(cEnd)) {</span>
+<span class="fc" id="L731">	            end--;</span>
+<span class="fc" id="L732">	            continue;</span>
 	        }
 	        break;
 	    }
 
-<span class="pc bpc" id="L714" title="1 of 2 branches missed.">	    if (start &gt; end)</span>
-<span class="nc" id="L715">	        return &quot;&quot;;</span>
+<span class="pc bpc" id="L737" title="1 of 2 branches missed.">	    if (start &gt; end)</span>
+<span class="nc" id="L738">	        return &quot;&quot;;</span>
 
-<span class="fc bfc" id="L717" title="All 4 branches covered.">	    if (start == 0 &amp;&amp; end == len - 1)</span>
-<span class="fc" id="L718">	        return s;</span>
+<span class="fc bfc" id="L740" title="All 4 branches covered.">	    if (start == 0 &amp;&amp; end == len - 1)</span>
+<span class="fc" id="L741">	        return s;</span>
 	    
 
-<span class="fc" id="L721">	    return s.subSequence(start, end + 1);</span>
+<span class="fc" id="L744">	    return s.subSequence(start, end + 1);</span>
 	}
 
 	private static boolean isSpaceOrTabOrNull(char c) {
-<span class="fc bfc" id="L725" title="All 10 branches covered.">		return c == ' ' || c == '\t' || c == '\r' || c == '\n' || c == '\0';</span>
+<span class="fc bfc" id="L748" title="All 10 branches covered.">		return c == ' ' || c == '\t' || c == '\r' || c == '\n' || c == '\0';</span>
 	}
 
 	public static int getWcWidth(Display stringsToDisplay) {
-<span class="fc" id="L729">		int result = 1;</span>
-<span class="fc bfc" id="L730" title="All 2 branches covered.">		for (CharSequence s : stringsToDisplay) {</span>
-<span class="pc bpc" id="L731" title="1 of 2 branches missed.">			if (s == null)</span>
-<span class="nc" id="L732">				continue;</span>
+<span class="fc" id="L752">		int result = 1;</span>
+<span class="fc bfc" id="L753" title="All 2 branches covered.">		for (CharSequence s : stringsToDisplay) {</span>
+<span class="pc bpc" id="L754" title="1 of 2 branches missed.">			if (s == null)</span>
+<span class="nc" id="L755">				continue;</span>
 
-<span class="fc" id="L734">			final int length = Wcwidth.length(s);</span>
-<span class="fc bfc" id="L735" title="All 2 branches covered.">			if (result &lt; length)</span>
-<span class="fc" id="L736">				result = length;</span>
+<span class="fc" id="L757">			final int length = Wcwidth.length(s);</span>
+<span class="fc bfc" id="L758" title="All 2 branches covered.">			if (result &lt; length)</span>
+<span class="fc" id="L759">				result = length;</span>
 
-<span class="fc" id="L738">		}</span>
-<span class="fc" id="L739">		return result;</span>
+<span class="fc" id="L761">		}</span>
+<span class="fc" id="L762">		return result;</span>
 	}
 
 	// http://docs.oracle.com/javase/tutorial/i18n/format/dateFormat.html
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

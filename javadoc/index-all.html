@@ -6804,6 +6804,8 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/packetdiag/PacketDiagram.html#checkFinalError()" class="member-name-link">checkFinalError()</a> - Method in class net.sourceforge.plantuml.packetdiag.<a href="net/sourceforge/plantuml/packetdiag/PacketDiagram.html" title="class in net.sourceforge.plantuml.packetdiag">PacketDiagram</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/salt/PSystemSalt.html#checkFinalError()" class="member-name-link">checkFinalError()</a> - Method in class net.sourceforge.plantuml.salt.<a href="net/sourceforge/plantuml/salt/PSystemSalt.html" title="class in net.sourceforge.plantuml.salt">PSystemSalt</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/sequencediagram/SequenceDiagram.html#checkFinalError()" class="member-name-link">checkFinalError()</a> - Method in class net.sourceforge.plantuml.sequencediagram.<a href="net/sourceforge/plantuml/sequencediagram/SequenceDiagram.html" title="class in net.sourceforge.plantuml.sequencediagram">SequenceDiagram</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/statediagram/StateDiagram.html#checkFinalError()" class="member-name-link">checkFinalError()</a> - Method in class net.sourceforge.plantuml.statediagram.<a href="net/sourceforge/plantuml/statediagram/StateDiagram.html" title="class in net.sourceforge.plantuml.statediagram">StateDiagram</a></dt>
@@ -18080,8 +18082,6 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/preproc/EvalBoolean.html#eval()" class="member-name-link">eval()</a> - Method in class net.sourceforge.plantuml.preproc.<a href="net/sourceforge/plantuml/preproc/EvalBoolean.html" title="class in net.sourceforge.plantuml.preproc">EvalBoolean</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/sourceforge/plantuml/preproc/EvalMath.html#eval()" class="member-name-link">eval()</a> - Method in class net.sourceforge.plantuml.preproc.<a href="net/sourceforge/plantuml/preproc/EvalMath.html" title="class in net.sourceforge.plantuml.preproc">EvalMath</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/tim/builtin/Eval.html" class="type-name-link" title="class in net.sourceforge.plantuml.tim.builtin">Eval</a> - Class in <a href="net/sourceforge/plantuml/tim/builtin/package-summary.html">net.sourceforge.plantuml.tim.builtin</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/tim/builtin/Eval.html#%3Cinit%3E()" class="member-name-link">Eval()</a> - Constructor for class net.sourceforge.plantuml.tim.builtin.<a href="net/sourceforge/plantuml/tim/builtin/Eval.html" title="class in net.sourceforge.plantuml.tim.builtin">Eval</a></dt>
@@ -18089,10 +18089,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="net/sourceforge/plantuml/preproc/EvalBoolean.html" class="type-name-link" title="class in net.sourceforge.plantuml.preproc">EvalBoolean</a> - Class in <a href="net/sourceforge/plantuml/preproc/package-summary.html">net.sourceforge.plantuml.preproc</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/preproc/EvalBoolean.html#%3Cinit%3E(java.lang.String,net.sourceforge.plantuml.preproc.Truth)" class="member-name-link">EvalBoolean(String, Truth)</a> - Constructor for class net.sourceforge.plantuml.preproc.<a href="net/sourceforge/plantuml/preproc/EvalBoolean.html" title="class in net.sourceforge.plantuml.preproc">EvalBoolean</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/sourceforge/plantuml/preproc/EvalMath.html" class="type-name-link" title="class in net.sourceforge.plantuml.preproc">EvalMath</a> - Class in <a href="net/sourceforge/plantuml/preproc/package-summary.html">net.sourceforge.plantuml.preproc</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/sourceforge/plantuml/preproc/EvalMath.html#%3Cinit%3E(java.lang.String)" class="member-name-link">EvalMath(String)</a> - Constructor for class net.sourceforge.plantuml.preproc.<a href="net/sourceforge/plantuml/preproc/EvalMath.html" title="class in net.sourceforge.plantuml.preproc">EvalMath</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/sequencediagram/Event.html" class="type-name-link" title="interface in net.sourceforge.plantuml.sequencediagram">Event</a> - Interface in <a href="net/sourceforge/plantuml/sequencediagram/package-summary.html">net.sourceforge.plantuml.sequencediagram</a></dt>
 <dd>&nbsp;</dd>
@@ -27155,6 +27151,12 @@ loadScripts(document, 'script');</script>
 <dt><a href="net/sourceforge/plantuml/ngdot/html/HtmlAttributes.html#getKeyword(java.lang.String)" class="member-name-link">getKeyword(String)</a> - Method in class net.sourceforge.plantuml.ngdot.html.<a href="net/sourceforge/plantuml/ngdot/html/HtmlAttributes.html" title="class in net.sourceforge.plantuml.ngdot.html">HtmlAttributes</a></dt>
 <dd>
 <div class="block">An upper-case keyword, or <code>null</code>.</div>
+</dd>
+<dt><a href="net/sourceforge/plantuml/StringUtils.html#getKeywordArgument(java.lang.String,java.lang.String)" class="member-name-link">getKeywordArgument(String, String)</a> - Static method in class net.sourceforge.plantuml.<a href="net/sourceforge/plantuml/StringUtils.html" title="class in net.sourceforge.plantuml">StringUtils</a></dt>
+<dd>
+<div class="block">Reads a line made of a keyword and its argument, as the hand-written parsers do
+ outside the command patterns: the keyword (in any case), at least one blank, then
+ the argument.</div>
 </dd>
 <dt><a href="net/sourceforge/plantuml/chart/ChartDiagram.html#getKind()" class="member-name-link">getKind()</a> - Method in class net.sourceforge.plantuml.chart.<a href="net/sourceforge/plantuml/chart/ChartDiagram.html" title="class in net.sourceforge.plantuml.chart">ChartDiagram</a></dt>
 <dd>&nbsp;</dd>
@@ -49392,7 +49394,7 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/openiconic/PSystemOpenIconic.html" class="type-name-link" title="class in net.sourceforge.plantuml.openiconic">PSystemOpenIconic</a> - Class in <a href="net/sourceforge/plantuml/openiconic/package-summary.html">net.sourceforge.plantuml.openiconic</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/sourceforge/plantuml/openiconic/PSystemOpenIconic.html#%3Cinit%3E(net.sourceforge.plantuml.core.UmlSource,java.lang.String,double,net.sourceforge.plantuml.preproc.PreprocessingArtifact)" class="member-name-link">PSystemOpenIconic(UmlSource, String, double, PreprocessingArtifact)</a> - Constructor for class net.sourceforge.plantuml.openiconic.<a href="net/sourceforge/plantuml/openiconic/PSystemOpenIconic.html" title="class in net.sourceforge.plantuml.openiconic">PSystemOpenIconic</a></dt>
+<dt><a href="net/sourceforge/plantuml/openiconic/PSystemOpenIconic.html#%3Cinit%3E(net.sourceforge.plantuml.core.UmlSource,net.sourceforge.plantuml.openiconic.OpenIconic,double,net.sourceforge.plantuml.preproc.PreprocessingArtifact)" class="member-name-link">PSystemOpenIconic(UmlSource, OpenIconic, double, PreprocessingArtifact)</a> - Constructor for class net.sourceforge.plantuml.openiconic.<a href="net/sourceforge/plantuml/openiconic/PSystemOpenIconic.html" title="class in net.sourceforge.plantuml.openiconic">PSystemOpenIconic</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/openiconic/PSystemOpenIconicFactory.html" class="type-name-link" title="class in net.sourceforge.plantuml.openiconic">PSystemOpenIconicFactory</a> - Class in <a href="net/sourceforge/plantuml/openiconic/package-summary.html">net.sourceforge.plantuml.openiconic</a></dt>
 <dd>&nbsp;</dd>
@@ -54792,8 +54794,6 @@ loadScripts(document, 'script');</script>
 <dt><a href="net/sourceforge/plantuml/regexdiagram/ReTokenType.html#SIMPLE_CHAR" class="member-name-link">SIMPLE_CHAR</a> - Enum constant in enum class net.sourceforge.plantuml.regexdiagram.<a href="net/sourceforge/plantuml/regexdiagram/ReTokenType.html" title="enum class in net.sourceforge.plantuml.regexdiagram">ReTokenType</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/klimt/creole/CreoleMode.html#SIMPLE_LINE" class="member-name-link">SIMPLE_LINE</a> - Enum constant in enum class net.sourceforge.plantuml.klimt.creole.<a href="net/sourceforge/plantuml/klimt/creole/CreoleMode.html" title="enum class in net.sourceforge.plantuml.klimt.creole">CreoleMode</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/sourceforge/plantuml/klimt/color/ColorParser.html#simpleColor(java.lang.String,net.sourceforge.plantuml.klimt.color.ColorType)" class="member-name-link">simpleColor(String, ColorType)</a> - Static method in class net.sourceforge.plantuml.klimt.color.<a href="net/sourceforge/plantuml/klimt/color/ColorParser.html" title="class in net.sourceforge.plantuml.klimt.color">ColorParser</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/klimt/color/ColorParser.html#simpleColor(net.sourceforge.plantuml.klimt.color.ColorType)" class="member-name-link">simpleColor(ColorType)</a> - Static method in class net.sourceforge.plantuml.klimt.color.<a href="net/sourceforge/plantuml/klimt/color/ColorParser.html" title="class in net.sourceforge.plantuml.klimt.color">ColorParser</a></dt>
 <dd>&nbsp;</dd>

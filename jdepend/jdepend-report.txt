@@ -6751,8 +6751,8 @@ Used By:
 --------------------------------------------------
 
 Stats:
-    Total Classes: 30
-    Concrete Classes: 29
+    Total Classes: 31
+    Concrete Classes: 30
     Abstract Classes: 1
 
     Ca: 97
@@ -6760,7 +6760,7 @@ Stats:
 
     A: 0.03
     I: 0.1
-    D: 0.86
+    D: 0.87
 
 Abstract Classes:
     net.sourceforge.plantuml.klimt.color.ColorMapper
@@ -6777,6 +6777,7 @@ Concrete Classes:
     net.sourceforge.plantuml.klimt.color.ColorMapper$7
     net.sourceforge.plantuml.klimt.color.ColorMapper$8
     net.sourceforge.plantuml.klimt.color.ColorOrder
+    net.sourceforge.plantuml.klimt.color.ColorParser
     net.sourceforge.plantuml.klimt.color.ColorTrieNode
     net.sourceforge.plantuml.klimt.color.ColorType
     net.sourceforge.plantuml.klimt.color.ColorUtils
@@ -8693,16 +8694,16 @@ Used By:
 --------------------------------------------------
 
 Stats:
-    Total Classes: 11
-    Concrete Classes: 10
+    Total Classes: 12
+    Concrete Classes: 11
     Abstract Classes: 1
 
     Ca: 2
     Ce: 22
 
-    A: 0.09
+    A: 0.08
     I: 0.92
-    D: 0.01
+    D: 0
 
 Abstract Classes:
     net.sourceforge.plantuml.mindmap.Finger
@@ -8716,6 +8717,7 @@ Concrete Classes:
     net.sourceforge.plantuml.mindmap.Idea
     net.sourceforge.plantuml.mindmap.IdeaShape
     net.sourceforge.plantuml.mindmap.MindMap
+    net.sourceforge.plantuml.mindmap.MindMapDiagram
     net.sourceforge.plantuml.mindmap.MindMapDiagram$1
     net.sourceforge.plantuml.mindmap.MindMapDiagramFactory
 
@@ -16457,7 +16459,7 @@ net.sourceforge.plantuml.json,18,2,11,4,0.11,0.27,0.62,1
 net.sourceforge.plantuml.jsondiagram,6,0,5,23,0,0.82,0.18,1
 net.sourceforge.plantuml.klimt,21,10,86,19,0.48,0.18,0.34,1
 net.sourceforge.plantuml.klimt.awt,4,1,29,4,0.25,0.12,0.63,1
-net.sourceforge.plantuml.klimt.color,30,1,97,11,0.03,0.1,0.86,1
+net.sourceforge.plantuml.klimt.color,31,1,97,11,0.03,0.1,0.87,1
 net.sourceforge.plantuml.klimt.compress,11,2,3,9,0.18,0.75,0.07,1
 net.sourceforge.plantuml.klimt.creole,19,4,67,14,0.21,0.17,0.62,1
 net.sourceforge.plantuml.klimt.creole.atom,14,2,3,16,0.14,0.84,0.02,1
@@ -16484,7 +16486,7 @@ net.sourceforge.plantuml.log,2,0,24,4,0,0.14,0.86,1
 net.sourceforge.plantuml.math,20,3,4,20,0.15,0.83,0.02,1
 net.sourceforge.plantuml.mcp,3,0,0,9,0,1,0,1
 net.sourceforge.plantuml.mda,2,0,1,5,0,0.83,0.17,1
-net.sourceforge.plantuml.mindmap,11,1,2,22,0.09,0.92,0.01,1
+net.sourceforge.plantuml.mindmap,12,1,2,22,0.08,0.92,0,1
 net.sourceforge.plantuml.ngdot,1,0,3,6,0,0.67,0.33,1
 net.sourceforge.plantuml.ngdot.attr,4,0,3,6,0,0.67,0.33,1
 net.sourceforge.plantuml.ngdot.draw,10,0,1,12,0,0.92,0.08,1

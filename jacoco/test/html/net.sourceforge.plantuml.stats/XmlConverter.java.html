@@ -40,6 +40,7 @@ import java.text.DateFormat;
 import java.util.Collection;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.ParserConfigurationException;
@@ -61,163 +62,163 @@ import net.sourceforge.plantuml.xml.XmlFactories;
 
 public class XmlConverter {
 
-<span class="fc" id="L64">	private final DateFormat formatter = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.MEDIUM);</span>
+<span class="fc" id="L65">	private final DateFormat formatter = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.MEDIUM);</span>
 
 	private final Stats stats;
 
-<span class="fc" id="L68">	public XmlConverter(Stats stats) {</span>
-<span class="fc" id="L69">		this.stats = stats;</span>
-<span class="fc" id="L70">	}</span>
+<span class="fc" id="L69">	public XmlConverter(Stats stats) {</span>
+<span class="fc" id="L70">		this.stats = stats;</span>
+<span class="fc" id="L71">	}</span>
 
 	private Document getDocument() throws ParserConfigurationException {
-<span class="fc" id="L73">		final DocumentBuilder builder = XmlFactories.newDocumentBuilder();</span>
-<span class="fc" id="L74">		final Document document = builder.newDocument();</span>
-<span class="fc" id="L75">		document.setXmlStandalone(true);</span>
+<span class="fc" id="L74">		final DocumentBuilder builder = XmlFactories.newDocumentBuilder();</span>
+<span class="fc" id="L75">		final Document document = builder.newDocument();</span>
+<span class="fc" id="L76">		document.setXmlStandalone(true);</span>
 
-<span class="fc" id="L77">		final Element root = (Element) document.createElement(&quot;plantuml&quot;.toUpperCase());</span>
-<span class="fc" id="L78">		document.appendChild(root);</span>
+<span class="fc" id="L78">		final Element root = (Element) document.createElement(&quot;plantuml&quot;.toUpperCase(Locale.ENGLISH));</span>
+<span class="fc" id="L79">		document.appendChild(root);</span>
 
 		// final Element elt1 = (Element)
 		// document.createElement(&quot;totalLaunch&quot;.toUpperCase());
 		// elt1.setTextContent(&quot;&quot; + stats.totalLaunch());
 		// root.appendChild(elt1);
 
-<span class="fc" id="L85">		addNode(root, document, stats.getLastSessions());</span>
-<span class="fc" id="L86">		addNode(root, document, stats.getCurrentSessionByDiagramType());</span>
-<span class="fc" id="L87">		addNode(root, document, stats.getCurrentSessionByFormat());</span>
-<span class="fc" id="L88">		addNode(root, document, stats.getAllByDiagramType());</span>
-<span class="fc" id="L89">		addNode(root, document, stats.getAllByFormat());</span>
+<span class="fc" id="L86">		addNode(root, document, stats.getLastSessions());</span>
+<span class="fc" id="L87">		addNode(root, document, stats.getCurrentSessionByDiagramType());</span>
+<span class="fc" id="L88">		addNode(root, document, stats.getCurrentSessionByFormat());</span>
+<span class="fc" id="L89">		addNode(root, document, stats.getAllByDiagramType());</span>
+<span class="fc" id="L90">		addNode(root, document, stats.getAllByFormat());</span>
 
-<span class="fc" id="L91">		return document;</span>
+<span class="fc" id="L92">		return document;</span>
 	}
 
 	private void addNode(Element root, Document document, StatsTable table) {
-<span class="fc" id="L95">		final Element elt = (Element) document.createElement(toXmlName(table.getName()).toUpperCase());</span>
+<span class="fc" id="L96">		final Element elt = (Element) document.createElement(toXmlName(table.getName()).toUpperCase(Locale.ENGLISH));</span>
 
-<span class="fc bfc" id="L97" title="All 2 branches covered.">		for (StatsLine statsLine : table.getLines()) {</span>
-<span class="fc" id="L98">			final Element line = (Element) document.createElement(&quot;line&quot;.toUpperCase());</span>
-<span class="fc bfc" id="L99" title="All 2 branches covered.">			for (StatsColumn col : table.getColumnHeaders()) {</span>
-<span class="fc" id="L100">				final Element value = (Element) document.createElement(col.name());</span>
+<span class="fc bfc" id="L98" title="All 2 branches covered.">		for (StatsLine statsLine : table.getLines()) {</span>
+<span class="fc" id="L99">			final Element line = (Element) document.createElement(&quot;line&quot;.toUpperCase(Locale.ENGLISH));</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">			for (StatsColumn col : table.getColumnHeaders()) {</span>
+<span class="fc" id="L101">				final Element value = (Element) document.createElement(col.name());</span>
 				// value.setAttribute(&quot;value&quot;, toText(statsLine.getValue(col)));
-<span class="fc" id="L102">				value.setTextContent(toText(statsLine.getValue(col)));</span>
-<span class="fc" id="L103">				line.appendChild(value);</span>
-<span class="fc" id="L104">			}</span>
-<span class="fc" id="L105">			elt.appendChild(line);</span>
-<span class="fc" id="L106">		}</span>
+<span class="fc" id="L103">				value.setTextContent(toText(statsLine.getValue(col)));</span>
+<span class="fc" id="L104">				line.appendChild(value);</span>
+<span class="fc" id="L105">			}</span>
+<span class="fc" id="L106">			elt.appendChild(line);</span>
+<span class="fc" id="L107">		}</span>
 
-<span class="fc" id="L108">		root.appendChild(elt);</span>
-<span class="fc" id="L109">	}</span>
+<span class="fc" id="L109">		root.appendChild(elt);</span>
+<span class="fc" id="L110">	}</span>
 
 	private String toXmlName(String name) {
-<span class="fc" id="L112">		return name.replaceAll(&quot;\\W+&quot;, &quot;_&quot;);</span>
+<span class="fc" id="L113">		return name.replaceAll(&quot;\\W+&quot;, &quot;_&quot;);</span>
 	}
 
 	private String toText(Object tmp) {
-<span class="fc bfc" id="L116" title="All 2 branches covered.">		if (tmp instanceof Date) {</span>
-<span class="fc" id="L117">			return &quot;&quot; + ((Date) tmp).getTime();</span>
+<span class="fc bfc" id="L117" title="All 2 branches covered.">		if (tmp instanceof Date) {</span>
+<span class="fc" id="L118">			return &quot;&quot; + ((Date) tmp).getTime();</span>
 		}
-<span class="fc bfc" id="L119" title="All 2 branches covered.">		if (tmp == null) {</span>
-<span class="fc" id="L120">			return &quot;&quot;;</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">		if (tmp == null) {</span>
+<span class="fc" id="L121">			return &quot;&quot;;</span>
 		}
-<span class="fc" id="L122">		return tmp.toString();</span>
+<span class="fc" id="L123">		return tmp.toString();</span>
 	}
 
 	private Transformer getTransformer() throws TransformerException {
-<span class="fc" id="L126">		final Transformer transformer = XmlFactories.newTransformer();</span>
-<span class="fc" id="L127">		transformer.setOutputProperty(OutputKeys.STANDALONE, &quot;yes&quot;);</span>
-<span class="fc" id="L128">		return transformer;</span>
+<span class="fc" id="L127">		final Transformer transformer = XmlFactories.newTransformer();</span>
+<span class="fc" id="L128">		transformer.setOutputProperty(OutputKeys.STANDALONE, &quot;yes&quot;);</span>
+<span class="fc" id="L129">		return transformer;</span>
 	}
 
 	public void createXml(OutputStream os) throws TransformerException, ParserConfigurationException {
-<span class="fc" id="L132">		final DOMSource source = new DOMSource(getDocument());</span>
-<span class="fc" id="L133">		final StreamResult scrResult = new StreamResult(os);</span>
-<span class="fc" id="L134">		getTransformer().transform(source, scrResult);</span>
+<span class="fc" id="L133">		final DOMSource source = new DOMSource(getDocument());</span>
+<span class="fc" id="L134">		final StreamResult scrResult = new StreamResult(os);</span>
+<span class="fc" id="L135">		getTransformer().transform(source, scrResult);</span>
 
-<span class="fc" id="L136">	}</span>
+<span class="fc" id="L137">	}</span>
 
 	public String toHtml() {
-<span class="nc" id="L139">		final StringBuilder result = new StringBuilder();</span>
-<span class="nc" id="L140">		result.append(&quot;&lt;html&gt;&quot;);</span>
-<span class="nc" id="L141">		result.append(&quot;&lt;style type=\&quot;text/css\&quot;&gt;&quot;);</span>
-<span class="nc" id="L142">		result.append(</span>
+<span class="nc" id="L140">		final StringBuilder result = new StringBuilder();</span>
+<span class="nc" id="L141">		result.append(&quot;&lt;html&gt;&quot;);</span>
+<span class="nc" id="L142">		result.append(&quot;&lt;style type=\&quot;text/css\&quot;&gt;&quot;);</span>
+<span class="nc" id="L143">		result.append(</span>
 				&quot;body { font-family: arial, helvetica, sans-serif; font-size: 12px; font-weight: normal; color: black; background: white;}&quot;);
-<span class="nc" id="L144">		result.append(&quot;th,td { font-size: 12px;}&quot;);</span>
-<span class="nc" id="L145">		result.append(&quot;table { border-collapse: collapse; border-style: none;}&quot;);</span>
-<span class="nc" id="L146">		result.append(&quot;&lt;/style&gt;&quot;);</span>
-<span class="nc" id="L147">		result.append(&quot;&lt;h2&gt;Statistics&lt;/h2&gt;&quot;);</span>
-<span class="nc" id="L148">		printTableHtml(result, stats.getLastSessions());</span>
-<span class="nc" id="L149">		result.append(&quot;&lt;h2&gt;Current session statistics&lt;/h2&gt;&quot;);</span>
-<span class="nc" id="L150">		printTableHtml(result, stats.getCurrentSessionByDiagramType());</span>
-<span class="nc" id="L151">		result.append(&quot;&lt;p&gt;&quot;);</span>
-<span class="nc" id="L152">		printTableHtml(result, stats.getCurrentSessionByFormat());</span>
-<span class="nc" id="L153">		result.append(&quot;&lt;h2&gt;General statistics since ever&lt;/h2&gt;&quot;);</span>
-<span class="nc" id="L154">		printTableHtml(result, stats.getAllByDiagramType());</span>
-<span class="nc" id="L155">		result.append(&quot;&lt;p&gt;&quot;);</span>
-<span class="nc" id="L156">		printTableHtml(result, stats.getAllByFormat());</span>
-<span class="nc" id="L157">		result.append(&quot;&lt;/html&gt;&quot;);</span>
-<span class="nc" id="L158">		return result.toString();</span>
+<span class="nc" id="L145">		result.append(&quot;th,td { font-size: 12px;}&quot;);</span>
+<span class="nc" id="L146">		result.append(&quot;table { border-collapse: collapse; border-style: none;}&quot;);</span>
+<span class="nc" id="L147">		result.append(&quot;&lt;/style&gt;&quot;);</span>
+<span class="nc" id="L148">		result.append(&quot;&lt;h2&gt;Statistics&lt;/h2&gt;&quot;);</span>
+<span class="nc" id="L149">		printTableHtml(result, stats.getLastSessions());</span>
+<span class="nc" id="L150">		result.append(&quot;&lt;h2&gt;Current session statistics&lt;/h2&gt;&quot;);</span>
+<span class="nc" id="L151">		printTableHtml(result, stats.getCurrentSessionByDiagramType());</span>
+<span class="nc" id="L152">		result.append(&quot;&lt;p&gt;&quot;);</span>
+<span class="nc" id="L153">		printTableHtml(result, stats.getCurrentSessionByFormat());</span>
+<span class="nc" id="L154">		result.append(&quot;&lt;h2&gt;General statistics since ever&lt;/h2&gt;&quot;);</span>
+<span class="nc" id="L155">		printTableHtml(result, stats.getAllByDiagramType());</span>
+<span class="nc" id="L156">		result.append(&quot;&lt;p&gt;&quot;);</span>
+<span class="nc" id="L157">		printTableHtml(result, stats.getAllByFormat());</span>
+<span class="nc" id="L158">		result.append(&quot;&lt;/html&gt;&quot;);</span>
+<span class="nc" id="L159">		return result.toString();</span>
 	}
 
 	private void printTableHtml(StringBuilder result, StatsTable table) {
-<span class="nc" id="L162">		final Collection&lt;StatsColumn&gt; headers = table.getColumnHeaders();</span>
-<span class="nc" id="L163">		result.append(&quot;&lt;table border=1 cellspacing=0 cellpadding=2&gt;&quot;);</span>
-<span class="nc" id="L164">		result.append(getHtmlHeader(headers));</span>
-<span class="nc" id="L165">		final List&lt;StatsLine&gt; lines = table.getLines();</span>
-<span class="nc bnc" id="L166" title="All 2 branches missed.">		for (int i = 0; i &lt; lines.size(); i++) {</span>
-<span class="nc" id="L167">			final StatsLine line = lines.get(i);</span>
-<span class="nc bnc" id="L168" title="All 2 branches missed.">			final boolean bold = i == lines.size() - 1;</span>
-<span class="nc" id="L169">			result.append(getCreoleLine(headers, line, bold));</span>
+<span class="nc" id="L163">		final Collection&lt;StatsColumn&gt; headers = table.getColumnHeaders();</span>
+<span class="nc" id="L164">		result.append(&quot;&lt;table border=1 cellspacing=0 cellpadding=2&gt;&quot;);</span>
+<span class="nc" id="L165">		result.append(getHtmlHeader(headers));</span>
+<span class="nc" id="L166">		final List&lt;StatsLine&gt; lines = table.getLines();</span>
+<span class="nc bnc" id="L167" title="All 2 branches missed.">		for (int i = 0; i &lt; lines.size(); i++) {</span>
+<span class="nc" id="L168">			final StatsLine line = lines.get(i);</span>
+<span class="nc bnc" id="L169" title="All 2 branches missed.">			final boolean bold = i == lines.size() - 1;</span>
+<span class="nc" id="L170">			result.append(getCreoleLine(headers, line, bold));</span>
 
 		}
-<span class="nc" id="L172">		result.append(&quot;&lt;/table&gt;&quot;);</span>
-<span class="nc" id="L173">	}</span>
+<span class="nc" id="L173">		result.append(&quot;&lt;/table&gt;&quot;);</span>
+<span class="nc" id="L174">	}</span>
 
 	private String getCreoleLine(Collection&lt;StatsColumn&gt; headers, StatsLine line, boolean bold) {
-<span class="nc" id="L176">		final StringBuilder result = new StringBuilder();</span>
-<span class="nc bnc" id="L177" title="All 2 branches missed.">		if (bold) {</span>
-<span class="nc" id="L178">			result.append(&quot;&lt;tr bgcolor=#f0f0f0&gt;&quot;);</span>
+<span class="nc" id="L177">		final StringBuilder result = new StringBuilder();</span>
+<span class="nc bnc" id="L178" title="All 2 branches missed.">		if (bold) {</span>
+<span class="nc" id="L179">			result.append(&quot;&lt;tr bgcolor=#f0f0f0&gt;&quot;);</span>
 		} else {
-<span class="nc" id="L180">			result.append(&quot;&lt;tr bgcolor=#fcfcfc&gt;&quot;);</span>
+<span class="nc" id="L181">			result.append(&quot;&lt;tr bgcolor=#fcfcfc&gt;&quot;);</span>
 		}
-<span class="nc bnc" id="L182" title="All 2 branches missed.">		for (StatsColumn col : headers) {</span>
-<span class="nc" id="L183">			final Object v = line.getValue(col);</span>
-<span class="nc bnc" id="L184" title="All 4 branches missed.">			if (v instanceof Long || v instanceof HumanDuration) {</span>
-<span class="nc" id="L185">				result.append(&quot;&lt;td align=right&gt;&quot;);</span>
+<span class="nc bnc" id="L183" title="All 2 branches missed.">		for (StatsColumn col : headers) {</span>
+<span class="nc" id="L184">			final Object v = line.getValue(col);</span>
+<span class="nc bnc" id="L185" title="All 4 branches missed.">			if (v instanceof Long || v instanceof HumanDuration) {</span>
+<span class="nc" id="L186">				result.append(&quot;&lt;td align=right&gt;&quot;);</span>
 			} else {
-<span class="nc" id="L187">				result.append(&quot;&lt;td&gt;&quot;);</span>
+<span class="nc" id="L188">				result.append(&quot;&lt;td&gt;&quot;);</span>
 			}
-<span class="nc bnc" id="L189" title="All 2 branches missed.">			if (bold) {</span>
-<span class="nc" id="L190">				result.append(&quot;&lt;b&gt;&quot;);</span>
+<span class="nc bnc" id="L190" title="All 2 branches missed.">			if (bold) {</span>
+<span class="nc" id="L191">				result.append(&quot;&lt;b&gt;&quot;);</span>
 			}
-<span class="nc bnc" id="L192" title="All 2 branches missed.">			if (v instanceof Long) {</span>
-<span class="nc" id="L193">				result.append(String.format(&quot;%,d&quot;, v));</span>
-<span class="nc bnc" id="L194" title="All 2 branches missed.">			} else if (v instanceof Date) {</span>
-<span class="nc" id="L195">				result.append(formatter.format(v));</span>
-<span class="nc bnc" id="L196" title="All 4 branches missed.">			} else if (v == null || v.toString().length() == 0) {</span>
-<span class="nc" id="L197">				result.append(&quot; &quot;);</span>
+<span class="nc bnc" id="L193" title="All 2 branches missed.">			if (v instanceof Long) {</span>
+<span class="nc" id="L194">				result.append(String.format(&quot;%,d&quot;, v));</span>
+<span class="nc bnc" id="L195" title="All 2 branches missed.">			} else if (v instanceof Date) {</span>
+<span class="nc" id="L196">				result.append(formatter.format(v));</span>
+<span class="nc bnc" id="L197" title="All 4 branches missed.">			} else if (v == null || v.toString().length() == 0) {</span>
+<span class="nc" id="L198">				result.append(&quot; &quot;);</span>
 			} else {
-<span class="nc" id="L199">				result.append(v.toString());</span>
+<span class="nc" id="L200">				result.append(v.toString());</span>
 			}
-<span class="nc bnc" id="L201" title="All 2 branches missed.">			if (bold) {</span>
-<span class="nc" id="L202">				result.append(&quot;&lt;/b&gt;&quot;);</span>
+<span class="nc bnc" id="L202" title="All 2 branches missed.">			if (bold) {</span>
+<span class="nc" id="L203">				result.append(&quot;&lt;/b&gt;&quot;);</span>
 			}
-<span class="nc" id="L204">			result.append(&quot;&lt;/td&gt;&quot;);</span>
-<span class="nc" id="L205">		}</span>
-<span class="nc" id="L206">		result.append(&quot;&lt;/tr&gt;&quot;);</span>
-<span class="nc" id="L207">		return result.toString();</span>
+<span class="nc" id="L205">			result.append(&quot;&lt;/td&gt;&quot;);</span>
+<span class="nc" id="L206">		}</span>
+<span class="nc" id="L207">		result.append(&quot;&lt;/tr&gt;&quot;);</span>
+<span class="nc" id="L208">		return result.toString();</span>
 	}
 
 	private String getHtmlHeader(Collection&lt;StatsColumn&gt; headers) {
-<span class="nc" id="L211">		final StringBuilder sb = new StringBuilder();</span>
-<span class="nc" id="L212">		sb.append(&quot;&lt;tr bgcolor=#e0e0e0&gt;&quot;);</span>
-<span class="nc bnc" id="L213" title="All 2 branches missed.">		for (StatsColumn col : headers) {</span>
-<span class="nc" id="L214">			sb.append(&quot;&lt;td&gt;&lt;b&gt;&quot;);</span>
-<span class="nc" id="L215">			sb.append(col.getTitle().replace(BackSlash.BS_BS_N, &quot;&lt;br&gt;&quot;));</span>
-<span class="nc" id="L216">			sb.append(&quot;&lt;/b&gt;&lt;/td&gt;&quot;);</span>
-<span class="nc" id="L217">		}</span>
-<span class="nc" id="L218">		sb.append(&quot;&lt;/tr&gt;&quot;);</span>
-<span class="nc" id="L219">		return sb.toString();</span>
+<span class="nc" id="L212">		final StringBuilder sb = new StringBuilder();</span>
+<span class="nc" id="L213">		sb.append(&quot;&lt;tr bgcolor=#e0e0e0&gt;&quot;);</span>
+<span class="nc bnc" id="L214" title="All 2 branches missed.">		for (StatsColumn col : headers) {</span>
+<span class="nc" id="L215">			sb.append(&quot;&lt;td&gt;&lt;b&gt;&quot;);</span>
+<span class="nc" id="L216">			sb.append(col.getTitle().replace(BackSlash.BS_BS_N, &quot;&lt;br&gt;&quot;));</span>
+<span class="nc" id="L217">			sb.append(&quot;&lt;/b&gt;&lt;/td&gt;&quot;);</span>
+<span class="nc" id="L218">		}</span>
+<span class="nc" id="L219">		sb.append(&quot;&lt;/tr&gt;&quot;);</span>
+<span class="nc" id="L220">		return sb.toString();</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

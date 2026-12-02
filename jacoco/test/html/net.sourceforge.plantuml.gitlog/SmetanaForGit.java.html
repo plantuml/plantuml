@@ -74,141 +74,141 @@ public class SmetanaForGit {
 	private int num;
 	private ST_Agraph_s g;
 
-<span class="nc" id="L77">	private final Map&lt;GNode, ST_Agnode_s&gt; nodes = new LinkedHashMap&lt;GNode, ST_Agnode_s&gt;();</span>
-<span class="nc" id="L78">	private final List&lt;ST_Agedge_s&gt; edges = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L77">	private final Map&lt;GNode, ST_Agnode_s&gt; nodes = new LinkedHashMap&lt;GNode, ST_Agnode_s&gt;();</span>
+<span class="fc" id="L78">	private final List&lt;ST_Agedge_s&gt; edges = new ArrayList&lt;&gt;();</span>
 	private Mirror yMirror;
 
-<span class="nc" id="L81">	public SmetanaForGit(StringBounder stringBounder, ISkinParam skinParam) {</span>
-<span class="nc" id="L82">		this.stringBounder = stringBounder;</span>
-<span class="nc" id="L83">		this.skinParam = skinParam;</span>
-<span class="nc" id="L84">	}</span>
+<span class="fc" id="L81">	public SmetanaForGit(StringBounder stringBounder, ISkinParam skinParam) {</span>
+<span class="fc" id="L82">		this.stringBounder = stringBounder;</span>
+<span class="fc" id="L83">		this.skinParam = skinParam;</span>
+<span class="fc" id="L84">	}</span>
 
 	private Style getStyle() {
-<span class="nc" id="L87">		return skinParam.getCurrentStyleBuilder()</span>
-<span class="nc" id="L88">				.getMergedStyle(StyleQueries.GITDIAG);</span>
+<span class="fc" id="L87">		return skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L88">				.getMergedStyle(StyleQueries.GITDIAG);</span>
 	}
 
 	private HColor arrowColor() {
-<span class="nc" id="L92">		return getStyle().value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L92">		return getStyle().value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());</span>
 	}
 
 	public void drawMe(UGraphic ug, Collection&lt;GNode&gt; gnodes) {
-<span class="nc" id="L96">		initGraph(gnodes);</span>
+<span class="fc" id="L96">		initGraph(gnodes);</span>
 
-<span class="nc" id="L98">		final UGraphic styled = getStyle().applyStrokeAndLineColor(ug, skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L98">		final UGraphic styled = getStyle().applyStrokeAndLineColor(ug, skinParam.getIHtmlColorSet());</span>
 
-<span class="nc bnc" id="L100" title="All 2 branches missed.">		for (Entry&lt;GNode, ST_Agnode_s&gt; ent : nodes.entrySet()) {</span>
-<span class="nc" id="L101">			final ST_Agnode_s node = ent.getValue();</span>
-<span class="nc" id="L102">			final UTranslate pos = getPosition(node);</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">		for (Entry&lt;GNode, ST_Agnode_s&gt; ent : nodes.entrySet()) {</span>
+<span class="fc" id="L101">			final ST_Agnode_s node = ent.getValue();</span>
+<span class="fc" id="L102">			final UTranslate pos = getPosition(node);</span>
 
-<span class="nc" id="L104">			final MagicBox magicBox = new MagicBox(skinParam, ent.getKey());</span>
-<span class="nc" id="L105">			magicBox.drawBorder(styled.apply(pos), getSize(node));</span>
-<span class="nc" id="L106">		}</span>
+<span class="fc" id="L104">			final MagicBox magicBox = new MagicBox(skinParam, ent.getKey());</span>
+<span class="fc" id="L105">			magicBox.drawBorder(styled.apply(pos), getSize(node));</span>
+<span class="fc" id="L106">		}</span>
 
-<span class="nc bnc" id="L108" title="All 2 branches missed.">		for (ST_Agedge_s edge : edges) {</span>
-<span class="nc" id="L109">			final ST_Agedgeinfo_t data = (ST_Agedgeinfo_t) edge.data;</span>
-<span class="nc" id="L110">			new GitCurve(data, yMirror).drawCurve(arrowColor(), styled);</span>
-<span class="nc" id="L111">		}</span>
-<span class="nc" id="L112">	}</span>
+<span class="fc bfc" id="L108" title="All 2 branches covered.">		for (ST_Agedge_s edge : edges) {</span>
+<span class="fc" id="L109">			final ST_Agedgeinfo_t data = (ST_Agedgeinfo_t) edge.data;</span>
+<span class="fc" id="L110">			new GitCurve(data, yMirror).drawCurve(arrowColor(), styled);</span>
+<span class="fc" id="L111">		}</span>
+<span class="fc" id="L112">	}</span>
 
 	public XDimension2D calculateDimension(Collection&lt;GNode&gt; gnodes) {
-<span class="nc" id="L115">		initGraph(gnodes);</span>
+<span class="fc" id="L115">		initGraph(gnodes);</span>
 
-<span class="nc" id="L117">		double maxX = 0;</span>
-<span class="nc" id="L118">		double maxY = 0;</span>
-<span class="nc bnc" id="L119" title="All 2 branches missed.">		for (ST_Agnode_s node : nodes.values()) {</span>
-<span class="nc" id="L120">			final UTranslate pos = getPosition(node);</span>
-<span class="nc" id="L121">			final XDimension2D size = getSize(node);</span>
-<span class="nc" id="L122">			maxX = Math.max(maxX, pos.getDx() + size.getWidth());</span>
-<span class="nc" id="L123">			maxY = Math.max(maxY, pos.getDy() + size.getHeight());</span>
-<span class="nc" id="L124">		}</span>
-<span class="nc" id="L125">		return new XDimension2D(maxX, maxY);</span>
+<span class="fc" id="L117">		double maxX = 0;</span>
+<span class="fc" id="L118">		double maxY = 0;</span>
+<span class="fc bfc" id="L119" title="All 2 branches covered.">		for (ST_Agnode_s node : nodes.values()) {</span>
+<span class="fc" id="L120">			final UTranslate pos = getPosition(node);</span>
+<span class="fc" id="L121">			final XDimension2D size = getSize(node);</span>
+<span class="fc" id="L122">			maxX = Math.max(maxX, pos.getDx() + size.getWidth());</span>
+<span class="fc" id="L123">			maxY = Math.max(maxY, pos.getDy() + size.getHeight());</span>
+<span class="fc" id="L124">		}</span>
+<span class="fc" id="L125">		return new XDimension2D(maxX, maxY);</span>
 	}
 
 	private XDimension2D getSize(ST_Agnode_s node) {
-<span class="nc" id="L129">		final ST_Agnodeinfo_t data = (ST_Agnodeinfo_t) node.data;</span>
-<span class="nc" id="L130">		final double width = data.width * 72;</span>
-<span class="nc" id="L131">		final double height = data.height * 72;</span>
-<span class="nc" id="L132">		return new XDimension2D(width, height);</span>
+<span class="fc" id="L129">		final ST_Agnodeinfo_t data = (ST_Agnodeinfo_t) node.data;</span>
+<span class="fc" id="L130">		final double width = data.width * 72;</span>
+<span class="fc" id="L131">		final double height = data.height * 72;</span>
+<span class="fc" id="L132">		return new XDimension2D(width, height);</span>
 	}
 
 	private UTranslate getPosition(ST_Agnode_s node) {
-<span class="nc" id="L136">		final ST_Agnodeinfo_t data = (ST_Agnodeinfo_t) node.data;</span>
-<span class="nc" id="L137">		final double width = data.width * 72;</span>
-<span class="nc" id="L138">		final double height = data.height * 72;</span>
-<span class="nc" id="L139">		final double x = data.coord.x;</span>
-<span class="nc" id="L140">		final double y = data.coord.y;</span>
-<span class="nc" id="L141">		return new UTranslate(x - width / 2, yMirror.inv(y + height / 2));</span>
+<span class="fc" id="L136">		final ST_Agnodeinfo_t data = (ST_Agnodeinfo_t) node.data;</span>
+<span class="fc" id="L137">		final double width = data.width * 72;</span>
+<span class="fc" id="L138">		final double height = data.height * 72;</span>
+<span class="fc" id="L139">		final double x = data.coord.x;</span>
+<span class="fc" id="L140">		final double y = data.coord.y;</span>
+<span class="fc" id="L141">		return new UTranslate(x - width / 2, yMirror.inv(y + height / 2));</span>
 	}
 
 	private void initGraph(Collection&lt;GNode&gt; gnodes) {
-<span class="nc bnc" id="L145" title="All 2 branches missed.">		if (g != null)</span>
-<span class="nc" id="L146">			return;</span>
+<span class="fc bfc" id="L145" title="All 2 branches covered.">		if (g != null)</span>
+<span class="fc" id="L146">			return;</span>
 
-<span class="nc" id="L148">		Globals zz = Globals.open();</span>
+<span class="fc" id="L148">		Globals zz = Globals.open();</span>
 		try {
-<span class="nc" id="L150">			g = agopen(zz, new CString(&quot;g&quot;), zz.Agdirected, null);</span>
-<span class="nc" id="L151">			agsafeset(zz, g, new CString(&quot;ranksep&quot;), new CString(&quot;0.35&quot;), new CString(&quot;&quot;));</span>
-<span class="nc bnc" id="L152" title="All 2 branches missed.">			for (GNode gnode : gnodes) {</span>
-<span class="nc" id="L153">				final XDimension2D dim = new MagicBox(skinParam, gnode).getBigDim(stringBounder);</span>
-<span class="nc" id="L154">				nodes.put(gnode, createNode(zz, dim));</span>
-<span class="nc" id="L155">			}</span>
+<span class="fc" id="L150">			g = agopen(zz, new CString(&quot;g&quot;), zz.Agdirected, null);</span>
+<span class="fc" id="L151">			agsafeset(zz, g, new CString(&quot;ranksep&quot;), new CString(&quot;0.35&quot;), new CString(&quot;&quot;));</span>
+<span class="fc bfc" id="L152" title="All 2 branches covered.">			for (GNode gnode : gnodes) {</span>
+<span class="fc" id="L153">				final XDimension2D dim = new MagicBox(skinParam, gnode).getBigDim(stringBounder);</span>
+<span class="fc" id="L154">				nodes.put(gnode, createNode(zz, dim));</span>
+<span class="fc" id="L155">			}</span>
 
-<span class="nc bnc" id="L157" title="All 2 branches missed.">			for (GNode gnode : nodes.keySet()) {</span>
-<span class="nc bnc" id="L158" title="All 2 branches missed.">				for (GNode parent : gnode.getDowns()) {</span>
-<span class="nc" id="L159">					final ST_Agedge_s edge = createEdge(zz, gnode, parent);</span>
-<span class="nc bnc" id="L160" title="All 2 branches missed.">					if (edge != null)</span>
-<span class="nc" id="L161">						edges.add(edge);</span>
+<span class="fc bfc" id="L157" title="All 2 branches covered.">			for (GNode gnode : nodes.keySet()) {</span>
+<span class="fc bfc" id="L158" title="All 2 branches covered.">				for (GNode parent : gnode.getDowns()) {</span>
+<span class="fc" id="L159">					final ST_Agedge_s edge = createEdge(zz, gnode, parent);</span>
+<span class="pc bpc" id="L160" title="1 of 2 branches missed.">					if (edge != null)</span>
+<span class="fc" id="L161">						edges.add(edge);</span>
 
-<span class="nc" id="L163">				}</span>
-<span class="nc" id="L164">			}</span>
+<span class="fc" id="L163">				}</span>
+<span class="fc" id="L164">			}</span>
 
-<span class="nc" id="L166">			final ST_GVC_s gvc = gvContext(zz);</span>
-<span class="nc" id="L167">			gvLayoutJobs(zz, gvc, g);</span>
+<span class="fc" id="L166">			final ST_GVC_s gvc = gvContext(zz);</span>
+<span class="fc" id="L167">			gvLayoutJobs(zz, gvc, g);</span>
 
-<span class="nc" id="L169">			double max = 0;</span>
-<span class="nc bnc" id="L170" title="All 2 branches missed.">			for (ST_Agnode_s node : nodes.values()) {</span>
-<span class="nc" id="L171">				final ST_Agnodeinfo_t data = (ST_Agnodeinfo_t) node.data;</span>
-<span class="nc" id="L172">				final double height = data.height * 72;</span>
-<span class="nc" id="L173">				final double y = data.coord.y;</span>
-<span class="nc" id="L174">				max = Math.max(max, y + height);</span>
-<span class="nc" id="L175">			}</span>
-<span class="nc" id="L176">			yMirror = new Mirror(max);</span>
+<span class="fc" id="L169">			double max = 0;</span>
+<span class="fc bfc" id="L170" title="All 2 branches covered.">			for (ST_Agnode_s node : nodes.values()) {</span>
+<span class="fc" id="L171">				final ST_Agnodeinfo_t data = (ST_Agnodeinfo_t) node.data;</span>
+<span class="fc" id="L172">				final double height = data.height * 72;</span>
+<span class="fc" id="L173">				final double y = data.coord.y;</span>
+<span class="fc" id="L174">				max = Math.max(max, y + height);</span>
+<span class="fc" id="L175">			}</span>
+<span class="fc" id="L176">			yMirror = new Mirror(max);</span>
 
 		} finally {
-<span class="nc" id="L179">			Globals.close();</span>
+<span class="fc" id="L179">			Globals.close();</span>
 		}
 
-<span class="nc" id="L182">	}</span>
+<span class="fc" id="L182">	}</span>
 
 	private ST_Agedge_s createEdge(Globals zz, GNode node0, GNode node1) {
-<span class="nc" id="L185">		final ST_Agnode_s a0 = nodes.get(node0);</span>
-<span class="nc" id="L186">		final ST_Agnode_s a1 = nodes.get(node1);</span>
-<span class="nc bnc" id="L187" title="All 4 branches missed.">		if (a0 == null || a1 == null) {</span>
+<span class="fc" id="L185">		final ST_Agnode_s a0 = nodes.get(node0);</span>
+<span class="fc" id="L186">		final ST_Agnode_s a1 = nodes.get(node1);</span>
+<span class="pc bpc" id="L187" title="2 of 4 branches missed.">		if (a0 == null || a1 == null) {</span>
 <span class="nc" id="L188">			return null;</span>
 		}
 
-<span class="nc" id="L191">		final ST_Agedge_s edge = agedge(zz, g, a0, a1, null, true);</span>
-<span class="nc" id="L192">		agsafeset(zz, edge, new CString(&quot;arrowsize&quot;), new CString(&quot;.7&quot;), new CString(&quot;&quot;));</span>
-<span class="nc" id="L193">		agsafeset(zz, edge, new CString(&quot;arrowtail&quot;), new CString(&quot;none&quot;), new CString(&quot;&quot;));</span>
-<span class="nc" id="L194">		agsafeset(zz, edge, new CString(&quot;arrowhead&quot;), new CString(&quot;normal&quot;), new CString(&quot;&quot;));</span>
-<span class="nc" id="L195">		return edge;</span>
+<span class="fc" id="L191">		final ST_Agedge_s edge = agedge(zz, g, a0, a1, null, true);</span>
+<span class="fc" id="L192">		agsafeset(zz, edge, new CString(&quot;arrowsize&quot;), new CString(&quot;.7&quot;), new CString(&quot;&quot;));</span>
+<span class="fc" id="L193">		agsafeset(zz, edge, new CString(&quot;arrowtail&quot;), new CString(&quot;none&quot;), new CString(&quot;&quot;));</span>
+<span class="fc" id="L194">		agsafeset(zz, edge, new CString(&quot;arrowhead&quot;), new CString(&quot;normal&quot;), new CString(&quot;&quot;));</span>
+<span class="fc" id="L195">		return edge;</span>
 	}
 
 	private ST_Agnode_s createNode(Globals zz, XDimension2D dim) {
-<span class="nc" id="L199">		final String width = &quot;&quot; + (dim.getWidth() / 72);</span>
-<span class="nc" id="L200">		final String height = &quot;&quot; + (dim.getHeight() / 72);</span>
+<span class="fc" id="L199">		final String width = &quot;&quot; + (dim.getWidth() / 72);</span>
+<span class="fc" id="L200">		final String height = &quot;&quot; + (dim.getHeight() / 72);</span>
 
-<span class="nc" id="L202">		final ST_Agnode_s node = agnode(zz, g, new CString(&quot;N&quot; + num), true);</span>
-<span class="nc" id="L203">		node.NAME = &quot;N &quot; + num;</span>
-<span class="nc" id="L204">		num++;</span>
+<span class="fc" id="L202">		final ST_Agnode_s node = agnode(zz, g, new CString(&quot;N&quot; + num), true);</span>
+<span class="fc" id="L203">		node.NAME = &quot;N &quot; + num;</span>
+<span class="fc" id="L204">		num++;</span>
 
-<span class="nc" id="L206">		agsafeset(zz, node, new CString(&quot;shape&quot;), new CString(&quot;box&quot;), new CString(&quot;&quot;));</span>
-<span class="nc" id="L207">		agsafeset(zz, node, new CString(&quot;height&quot;), new CString(&quot;&quot; + height), new CString(&quot;&quot;));</span>
-<span class="nc" id="L208">		agsafeset(zz, node, new CString(&quot;width&quot;), new CString(&quot;&quot; + width), new CString(&quot;&quot;));</span>
+<span class="fc" id="L206">		agsafeset(zz, node, new CString(&quot;shape&quot;), new CString(&quot;box&quot;), new CString(&quot;&quot;));</span>
+<span class="fc" id="L207">		agsafeset(zz, node, new CString(&quot;height&quot;), new CString(&quot;&quot; + height), new CString(&quot;&quot;));</span>
+<span class="fc" id="L208">		agsafeset(zz, node, new CString(&quot;width&quot;), new CString(&quot;&quot; + width), new CString(&quot;&quot;));</span>
 
-<span class="nc" id="L210">		return node;</span>
+<span class="fc" id="L210">		return node;</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

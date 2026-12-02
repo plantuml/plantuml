@@ -169,12 +169,17 @@ public final class PythonChunks {
 <span class="fc" id="L169">		return result;</span>
 	}
 
-	/** Removes up to &lt;code&gt;indent&lt;/code&gt; leading spaces: the indentation of the &quot;!python&quot; line. */
+	/**
+	 * Removes up to &lt;code&gt;indent&lt;/code&gt; leading spaces or tabs: the indentation of the
+	 * &quot;!python&quot; line, counted by {@link #leadingSpaces(String)} with its tabs too. Only
+	 * that PlantUML-side indentation goes: a tab left in the Python code itself is still
+	 * reported by the Python lexer.
+	 */
 	private static String removeIndent(String line, int indent) {
-<span class="fc" id="L174">		int n = 0;</span>
-<span class="pc bpc" id="L175" title="2 of 6 branches missed.">		while (n &lt; indent &amp;&amp; n &lt; line.length() &amp;&amp; line.charAt(n) == ' ')</span>
-<span class="fc" id="L176">			n++;</span>
-<span class="fc" id="L177">		return line.substring(n);</span>
+<span class="fc" id="L179">		int n = 0;</span>
+<span class="pc bpc" id="L180" title="2 of 8 branches missed.">		while (n &lt; indent &amp;&amp; n &lt; line.length() &amp;&amp; (line.charAt(n) == ' ' || line.charAt(n) == '\t'))</span>
+<span class="fc" id="L181">			n++;</span>
+<span class="fc" id="L182">		return line.substring(n);</span>
 	}
 
 	/**
@@ -184,9 +189,9 @@ public final class PythonChunks {
 	 */
 	private static StringLocated error(StringLocated at, String message,
 			Map&lt;StringLocated, List&lt;StringLocated&gt;&gt; sources) {
-<span class="fc" id="L187">		final List&lt;StringLocated&gt; lines = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L188">		lines.add(at);</span>
-<span class="fc" id="L189">		return chunk(at, new StringBuilder(&quot;puml.error(\&quot;&quot; + message + &quot;\&quot;)\n&quot;), lines, sources);</span>
+<span class="fc" id="L192">		final List&lt;StringLocated&gt; lines = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L193">		lines.add(at);</span>
+<span class="fc" id="L194">		return chunk(at, new StringBuilder(&quot;puml.error(\&quot;&quot; + message + &quot;\&quot;)\n&quot;), lines, sources);</span>
 	}
 
 	/** A line that opened a block: its indentation, and whether it is a class statement. */
@@ -194,28 +199,28 @@ public final class PythonChunks {
 		final int indent;
 		final boolean isClass;
 
-<span class="fc" id="L197">		Header(int indent, boolean isClass) {</span>
-<span class="fc" id="L198">			this.indent = indent;</span>
-<span class="fc" id="L199">			this.isClass = isClass;</span>
-<span class="fc" id="L200">		}</span>
+<span class="fc" id="L202">		Header(int indent, boolean isClass) {</span>
+<span class="fc" id="L203">			this.indent = indent;</span>
+<span class="fc" id="L204">			this.isClass = isClass;</span>
+<span class="fc" id="L205">		}</span>
 	}
 
 	/** Remembers the blocks opened so far: a line that ends with a colon opens one. */
 	private static void trackHeaders(List&lt;Header&gt; headers, String python) {
-<span class="pc bpc" id="L205" title="1 of 2 branches missed.">		if (python.trim().length() == 0)</span>
-<span class="nc" id="L206">			return;</span>
-<span class="fc" id="L207">		final int indent = leadingSpaces(python);</span>
-<span class="fc bfc" id="L208" title="All 4 branches covered.">		while (headers.isEmpty() == false &amp;&amp; headers.get(headers.size() - 1).indent &gt;= indent)</span>
-<span class="fc" id="L209">			headers.remove(headers.size() - 1);</span>
-<span class="fc bfc" id="L210" title="All 2 branches covered.">		if (python.trim().endsWith(&quot;:&quot;))</span>
-<span class="fc" id="L211">			headers.add(new Header(indent, python.trim().startsWith(&quot;class &quot;)));</span>
-<span class="fc" id="L212">	}</span>
+<span class="pc bpc" id="L210" title="1 of 2 branches missed.">		if (python.trim().length() == 0)</span>
+<span class="nc" id="L211">			return;</span>
+<span class="fc" id="L212">		final int indent = leadingSpaces(python);</span>
+<span class="fc bfc" id="L213" title="All 4 branches covered.">		while (headers.isEmpty() == false &amp;&amp; headers.get(headers.size() - 1).indent &gt;= indent)</span>
+<span class="fc" id="L214">			headers.remove(headers.size() - 1);</span>
+<span class="fc bfc" id="L215" title="All 2 branches covered.">		if (python.trim().endsWith(&quot;:&quot;))</span>
+<span class="fc" id="L216">			headers.add(new Header(indent, python.trim().startsWith(&quot;class &quot;)));</span>
+<span class="fc" id="L217">	}</span>
 
 	private static int leadingSpaces(String s) {
-<span class="fc" id="L215">		int n = 0;</span>
-<span class="pc bpc" id="L216" title="1 of 6 branches missed.">		while (n &lt; s.length() &amp;&amp; (s.charAt(n) == ' ' || s.charAt(n) == '\t'))</span>
-<span class="fc" id="L217">			n++;</span>
-<span class="fc" id="L218">		return n;</span>
+<span class="fc" id="L220">		int n = 0;</span>
+<span class="pc bpc" id="L221" title="1 of 6 branches missed.">		while (n &lt; s.length() &amp;&amp; (s.charAt(n) == ' ' || s.charAt(n) == '\t'))</span>
+<span class="fc" id="L222">			n++;</span>
+<span class="fc" id="L223">		return n;</span>
 	}
 
 	/** Opens an interpolation in a text line: &lt;code&gt;!{expr}&lt;/code&gt;. */
@@ -233,43 +238,43 @@ public final class PythonChunks {
 	 */
 	static String textToPython(String text) {
 		// &quot;!!text&quot; is the text &quot;!text&quot;, as outside a block
-<span class="fc" id="L236">		text = PythonLine.unescapeBang(text);</span>
-<span class="fc" id="L237">		final StringBuilder sb = new StringBuilder(&quot;puml._text(\&quot;\&quot;&quot;);</span>
-<span class="fc" id="L238">		final StringBuilder literal = new StringBuilder();</span>
-<span class="fc" id="L239">		int i = 0;</span>
-<span class="fc bfc" id="L240" title="All 2 branches covered.">		while (i &lt; text.length()) {</span>
-<span class="fc bfc" id="L241" title="All 2 branches covered.">			if (text.startsWith(ESCAPE, i)) {</span>
-<span class="fc" id="L242">				literal.append(OPEN);</span>
-<span class="fc" id="L243">				i += ESCAPE.length();</span>
-<span class="fc" id="L244">				continue;</span>
+<span class="fc" id="L241">		text = PythonLine.unescapeBang(text);</span>
+<span class="fc" id="L242">		final StringBuilder sb = new StringBuilder(&quot;puml._text(\&quot;\&quot;&quot;);</span>
+<span class="fc" id="L243">		final StringBuilder literal = new StringBuilder();</span>
+<span class="fc" id="L244">		int i = 0;</span>
+<span class="fc bfc" id="L245" title="All 2 branches covered.">		while (i &lt; text.length()) {</span>
+<span class="fc bfc" id="L246" title="All 2 branches covered.">			if (text.startsWith(ESCAPE, i)) {</span>
+<span class="fc" id="L247">				literal.append(OPEN);</span>
+<span class="fc" id="L248">				i += ESCAPE.length();</span>
+<span class="fc" id="L249">				continue;</span>
 			}
-<span class="fc bfc" id="L246" title="All 2 branches covered.">			final int close = text.startsWith(OPEN, i) ? closingBrace(text, i + 2) : -1;</span>
-<span class="fc bfc" id="L247" title="All 2 branches covered.">			if (close == -1) {</span>
-<span class="fc" id="L248">				literal.append(text.charAt(i));</span>
-<span class="fc" id="L249">				i++;</span>
-<span class="fc" id="L250">				continue;</span>
+<span class="fc bfc" id="L251" title="All 2 branches covered.">			final int close = text.startsWith(OPEN, i) ? closingBrace(text, i + 2) : -1;</span>
+<span class="fc bfc" id="L252" title="All 2 branches covered.">			if (close == -1) {</span>
+<span class="fc" id="L253">				literal.append(text.charAt(i));</span>
+<span class="fc" id="L254">				i++;</span>
+<span class="fc" id="L255">				continue;</span>
 			}
-<span class="fc" id="L252">			appendLiteral(sb, literal);</span>
-<span class="fc" id="L253">			sb.append(&quot; + &quot;).append(interpolationCode(text.substring(i + 2, close)));</span>
-<span class="fc" id="L254">			i = close + 1;</span>
-<span class="fc" id="L255">		}</span>
-<span class="fc" id="L256">		appendLiteral(sb, literal);</span>
-<span class="fc" id="L257">		return sb.append(')').toString();</span>
+<span class="fc" id="L257">			appendLiteral(sb, literal);</span>
+<span class="fc" id="L258">			sb.append(&quot; + &quot;).append(interpolationCode(text.substring(i + 2, close)));</span>
+<span class="fc" id="L259">			i = close + 1;</span>
+<span class="fc" id="L260">		}</span>
+<span class="fc" id="L261">		appendLiteral(sb, literal);</span>
+<span class="fc" id="L262">		return sb.append(')').toString();</span>
 	}
 
 	private static void appendLiteral(StringBuilder sb, StringBuilder literal) {
-<span class="fc bfc" id="L261" title="All 2 branches covered.">		if (literal.length() == 0)</span>
-<span class="fc" id="L262">			return;</span>
-<span class="fc" id="L263">		sb.append(&quot; + \&quot;&quot;);</span>
-<span class="fc bfc" id="L264" title="All 2 branches covered.">		for (int i = 0; i &lt; literal.length(); i++) {</span>
-<span class="fc" id="L265">			final char ch = literal.charAt(i);</span>
-<span class="pc bpc" id="L266" title="1 of 4 branches missed.">			if (ch == '\\' || ch == '&quot;')</span>
-<span class="fc" id="L267">				sb.append('\\');</span>
-<span class="fc" id="L268">			sb.append(ch);</span>
+<span class="fc bfc" id="L266" title="All 2 branches covered.">		if (literal.length() == 0)</span>
+<span class="fc" id="L267">			return;</span>
+<span class="fc" id="L268">		sb.append(&quot; + \&quot;&quot;);</span>
+<span class="fc bfc" id="L269" title="All 2 branches covered.">		for (int i = 0; i &lt; literal.length(); i++) {</span>
+<span class="fc" id="L270">			final char ch = literal.charAt(i);</span>
+<span class="pc bpc" id="L271" title="1 of 4 branches missed.">			if (ch == '\\' || ch == '&quot;')</span>
+<span class="fc" id="L272">				sb.append('\\');</span>
+<span class="fc" id="L273">			sb.append(ch);</span>
 		}
-<span class="fc" id="L270">		sb.append('&quot;');</span>
-<span class="fc" id="L271">		literal.setLength(0);</span>
-<span class="fc" id="L272">	}</span>
+<span class="fc" id="L275">		sb.append('&quot;');</span>
+<span class="fc" id="L276">		literal.setLength(0);</span>
+<span class="fc" id="L277">	}</span>
 
 	/**
 	 * The Python expression that gives the text of an interpolation, read as a
@@ -283,116 +288,116 @@ public final class PythonChunks {
 	 * &lt;code&gt;puml.error&lt;/code&gt;, reported on the line when it runs.
 	 */
 	static String interpolationCode(String inside) {
-<span class="fc" id="L286">		int depth = 0;</span>
-<span class="fc" id="L287">		char quote = 0;</span>
-<span class="fc" id="L288">		int end = inside.length();</span>
-<span class="fc bfc" id="L289" title="All 2 branches covered.">		for (int i = 0; i &lt; inside.length(); i++) {</span>
-<span class="fc" id="L290">			final char ch = inside.charAt(i);</span>
-<span class="fc bfc" id="L291" title="All 2 branches covered.">			if (quote != 0) {</span>
-<span class="fc bfc" id="L292" title="All 2 branches covered.">				if (ch == '\\')</span>
-<span class="fc" id="L293">					i++;</span>
-<span class="fc bfc" id="L294" title="All 2 branches covered.">				else if (ch == quote)</span>
-<span class="fc" id="L295">					quote = 0;</span>
-<span class="fc bfc" id="L296" title="All 4 branches covered.">			} else if (ch == '&quot;' || ch == '\'') {</span>
-<span class="fc" id="L297">				quote = ch;</span>
-<span class="fc bfc" id="L298" title="All 6 branches covered.">			} else if (ch == '(' || ch == '[' || ch == '{') {</span>
-<span class="fc" id="L299">				depth++;</span>
-<span class="fc bfc" id="L300" title="All 6 branches covered.">			} else if (ch == ')' || ch == ']' || ch == '}') {</span>
-<span class="fc" id="L301">				depth--;</span>
-<span class="fc bfc" id="L302" title="All 8 branches covered.">			} else if (depth == 0 &amp;&amp; (ch == ':' || (ch == '!' &amp;&amp; isNotEqualOperator(inside, i) == false))) {</span>
-<span class="fc" id="L303">				end = i;</span>
-<span class="fc" id="L304">				break;</span>
+<span class="fc" id="L291">		int depth = 0;</span>
+<span class="fc" id="L292">		char quote = 0;</span>
+<span class="fc" id="L293">		int end = inside.length();</span>
+<span class="fc bfc" id="L294" title="All 2 branches covered.">		for (int i = 0; i &lt; inside.length(); i++) {</span>
+<span class="fc" id="L295">			final char ch = inside.charAt(i);</span>
+<span class="fc bfc" id="L296" title="All 2 branches covered.">			if (quote != 0) {</span>
+<span class="fc bfc" id="L297" title="All 2 branches covered.">				if (ch == '\\')</span>
+<span class="fc" id="L298">					i++;</span>
+<span class="fc bfc" id="L299" title="All 2 branches covered.">				else if (ch == quote)</span>
+<span class="fc" id="L300">					quote = 0;</span>
+<span class="fc bfc" id="L301" title="All 4 branches covered.">			} else if (ch == '&quot;' || ch == '\'') {</span>
+<span class="fc" id="L302">				quote = ch;</span>
+<span class="fc bfc" id="L303" title="All 6 branches covered.">			} else if (ch == '(' || ch == '[' || ch == '{') {</span>
+<span class="fc" id="L304">				depth++;</span>
+<span class="fc bfc" id="L305" title="All 6 branches covered.">			} else if (ch == ')' || ch == ']' || ch == '}') {</span>
+<span class="fc" id="L306">				depth--;</span>
+<span class="fc bfc" id="L307" title="All 8 branches covered.">			} else if (depth == 0 &amp;&amp; (ch == ':' || (ch == '!' &amp;&amp; isNotEqualOperator(inside, i) == false))) {</span>
+<span class="fc" id="L308">				end = i;</span>
+<span class="fc" id="L309">				break;</span>
 			}
 		}
-<span class="fc" id="L307">		final String expression = inside.substring(0, end);</span>
-<span class="fc bfc" id="L308" title="All 2 branches covered.">		if (expression.trim().isEmpty())</span>
-<span class="fc" id="L309">			return interpolationError(&quot;empty expression in !{}&quot;);</span>
-<span class="fc" id="L310">		char conversion = 0;</span>
-<span class="fc" id="L311">		String spec = null;</span>
-<span class="fc" id="L312">		String rest = inside.substring(end);</span>
-<span class="fc bfc" id="L313" title="All 2 branches covered.">		if (rest.startsWith(&quot;!&quot;)) {</span>
-<span class="pc bpc" id="L314" title="1 of 6 branches missed.">			if (rest.length() &lt; 2 || (rest.charAt(1) != 'r' &amp;&amp; rest.charAt(1) != 's'))</span>
-<span class="fc" id="L315">				return interpolationError(&quot;invalid conversion in !{&quot; + inside + &quot;}: use !r or !s&quot;);</span>
-<span class="fc" id="L316">			conversion = rest.charAt(1);</span>
-<span class="fc" id="L317">			rest = rest.substring(2);</span>
-<span class="pc bpc" id="L318" title="1 of 4 branches missed.">			if (rest.isEmpty() == false &amp;&amp; rest.startsWith(&quot;:&quot;) == false)</span>
-<span class="nc" id="L319">				return interpolationError(&quot;invalid conversion in !{&quot; + inside + &quot;}: use !r or !s&quot;);</span>
+<span class="fc" id="L312">		final String expression = inside.substring(0, end);</span>
+<span class="fc bfc" id="L313" title="All 2 branches covered.">		if (expression.trim().isEmpty())</span>
+<span class="fc" id="L314">			return interpolationError(&quot;empty expression in !{}&quot;);</span>
+<span class="fc" id="L315">		char conversion = 0;</span>
+<span class="fc" id="L316">		String spec = null;</span>
+<span class="fc" id="L317">		String rest = inside.substring(end);</span>
+<span class="fc bfc" id="L318" title="All 2 branches covered.">		if (rest.startsWith(&quot;!&quot;)) {</span>
+<span class="pc bpc" id="L319" title="1 of 6 branches missed.">			if (rest.length() &lt; 2 || (rest.charAt(1) != 'r' &amp;&amp; rest.charAt(1) != 's'))</span>
+<span class="fc" id="L320">				return interpolationError(&quot;invalid conversion in !{&quot; + inside + &quot;}: use !r or !s&quot;);</span>
+<span class="fc" id="L321">			conversion = rest.charAt(1);</span>
+<span class="fc" id="L322">			rest = rest.substring(2);</span>
+<span class="pc bpc" id="L323" title="1 of 4 branches missed.">			if (rest.isEmpty() == false &amp;&amp; rest.startsWith(&quot;:&quot;) == false)</span>
+<span class="nc" id="L324">				return interpolationError(&quot;invalid conversion in !{&quot; + inside + &quot;}: use !r or !s&quot;);</span>
 		}
-<span class="fc bfc" id="L321" title="All 2 branches covered.">		if (rest.startsWith(&quot;:&quot;)) {</span>
-<span class="fc" id="L322">			spec = rest.substring(1);</span>
-<span class="pc bpc" id="L323" title="1 of 4 branches missed.">			if (spec.indexOf('{') != -1 || spec.indexOf('}') != -1)</span>
-<span class="fc" id="L324">				return interpolationError(&quot;nested format specs are not supported in !{&quot; + inside + &quot;}&quot;);</span>
+<span class="fc bfc" id="L326" title="All 2 branches covered.">		if (rest.startsWith(&quot;:&quot;)) {</span>
+<span class="fc" id="L327">			spec = rest.substring(1);</span>
+<span class="pc bpc" id="L328" title="1 of 4 branches missed.">			if (spec.indexOf('{') != -1 || spec.indexOf('}') != -1)</span>
+<span class="fc" id="L329">				return interpolationError(&quot;nested format specs are not supported in !{&quot; + inside + &quot;}&quot;);</span>
 		}
-<span class="fc" id="L326">		String value = &quot;(&quot; + expression + &quot;)&quot;;</span>
-<span class="fc bfc" id="L327" title="All 2 branches covered.">		if (conversion == 'r')</span>
-<span class="fc" id="L328">			value = &quot;repr(&quot; + value + &quot;)&quot;;</span>
-<span class="fc bfc" id="L329" title="All 2 branches covered.">		else if (conversion == 's')</span>
-<span class="fc" id="L330">			value = &quot;str(&quot; + value + &quot;)&quot;;</span>
-<span class="fc bfc" id="L331" title="All 2 branches covered.">		if (spec != null)</span>
-<span class="fc" id="L332">			return &quot;format(&quot; + value + &quot;, &quot; + pythonString(spec) + &quot;)&quot;;</span>
-<span class="fc bfc" id="L333" title="All 2 branches covered.">		return conversion == 0 ? &quot;str(&quot; + value + &quot;)&quot; : value;</span>
+<span class="fc" id="L331">		String value = &quot;(&quot; + expression + &quot;)&quot;;</span>
+<span class="fc bfc" id="L332" title="All 2 branches covered.">		if (conversion == 'r')</span>
+<span class="fc" id="L333">			value = &quot;repr(&quot; + value + &quot;)&quot;;</span>
+<span class="fc bfc" id="L334" title="All 2 branches covered.">		else if (conversion == 's')</span>
+<span class="fc" id="L335">			value = &quot;str(&quot; + value + &quot;)&quot;;</span>
+<span class="fc bfc" id="L336" title="All 2 branches covered.">		if (spec != null)</span>
+<span class="fc" id="L337">			return &quot;format(&quot; + value + &quot;, &quot; + pythonString(spec) + &quot;)&quot;;</span>
+<span class="fc bfc" id="L338" title="All 2 branches covered.">		return conversion == 0 ? &quot;str(&quot; + value + &quot;)&quot; : value;</span>
 	}
 
 	private static boolean isNotEqualOperator(String s, int bang) {
-<span class="pc bpc" id="L337" title="1 of 4 branches missed.">		return bang + 1 &lt; s.length() &amp;&amp; s.charAt(bang + 1) == '=';</span>
+<span class="pc bpc" id="L342" title="1 of 4 branches missed.">		return bang + 1 &lt; s.length() &amp;&amp; s.charAt(bang + 1) == '=';</span>
 	}
 
 	private static String interpolationError(String message) {
-<span class="fc" id="L341">		return &quot;puml.error(&quot; + pythonString(message) + &quot;)&quot;;</span>
+<span class="fc" id="L346">		return &quot;puml.error(&quot; + pythonString(message) + &quot;)&quot;;</span>
 	}
 
 	/** A Python string literal for a text. */
 	private static String pythonString(String text) {
-<span class="fc" id="L346">		final StringBuilder sb = new StringBuilder(&quot;\&quot;&quot;);</span>
-<span class="fc bfc" id="L347" title="All 2 branches covered.">		for (int i = 0; i &lt; text.length(); i++) {</span>
-<span class="fc" id="L348">			final char ch = text.charAt(i);</span>
-<span class="pc bpc" id="L349" title="2 of 4 branches missed.">			if (ch == '\\' || ch == '&quot;')</span>
-<span class="nc" id="L350">				sb.append('\\');</span>
-<span class="fc" id="L351">			sb.append(ch);</span>
+<span class="fc" id="L351">		final StringBuilder sb = new StringBuilder(&quot;\&quot;&quot;);</span>
+<span class="fc bfc" id="L352" title="All 2 branches covered.">		for (int i = 0; i &lt; text.length(); i++) {</span>
+<span class="fc" id="L353">			final char ch = text.charAt(i);</span>
+<span class="pc bpc" id="L354" title="2 of 4 branches missed.">			if (ch == '\\' || ch == '&quot;')</span>
+<span class="nc" id="L355">				sb.append('\\');</span>
+<span class="fc" id="L356">			sb.append(ch);</span>
 		}
-<span class="fc" id="L353">		return sb.append('&quot;').toString();</span>
+<span class="fc" id="L358">		return sb.append('&quot;').toString();</span>
 	}
 
 	/** Index of the &quot;}&quot; that closes a &quot;!{&quot;, ignoring braces inside Python strings, or -1. */
 	static int closingBrace(String s, int start) {
-<span class="fc" id="L358">		int depth = 0;</span>
-<span class="fc" id="L359">		char quote = 0;</span>
-<span class="pc bpc" id="L360" title="1 of 2 branches missed.">		for (int i = start; i &lt; s.length(); i++) {</span>
-<span class="fc" id="L361">			final char ch = s.charAt(i);</span>
-<span class="fc bfc" id="L362" title="All 2 branches covered.">			if (quote != 0) {</span>
-<span class="fc bfc" id="L363" title="All 2 branches covered.">				if (ch == '\\')</span>
-<span class="fc" id="L364">					i++;</span>
-<span class="fc bfc" id="L365" title="All 2 branches covered.">				else if (ch == quote)</span>
-<span class="fc" id="L366">					quote = 0;</span>
-<span class="fc bfc" id="L367" title="All 4 branches covered.">			} else if (ch == '&quot;' || ch == '\'') {</span>
-<span class="fc" id="L368">				quote = ch;</span>
-<span class="fc bfc" id="L369" title="All 2 branches covered.">			} else if (ch == '{') {</span>
-<span class="fc" id="L370">				depth++;</span>
-<span class="fc bfc" id="L371" title="All 2 branches covered.">			} else if (ch == '}') {</span>
-<span class="fc bfc" id="L372" title="All 2 branches covered.">				if (depth == 0)</span>
-<span class="fc" id="L373">					return i;</span>
-<span class="fc" id="L374">				depth--;</span>
+<span class="fc" id="L363">		int depth = 0;</span>
+<span class="fc" id="L364">		char quote = 0;</span>
+<span class="pc bpc" id="L365" title="1 of 2 branches missed.">		for (int i = start; i &lt; s.length(); i++) {</span>
+<span class="fc" id="L366">			final char ch = s.charAt(i);</span>
+<span class="fc bfc" id="L367" title="All 2 branches covered.">			if (quote != 0) {</span>
+<span class="fc bfc" id="L368" title="All 2 branches covered.">				if (ch == '\\')</span>
+<span class="fc" id="L369">					i++;</span>
+<span class="fc bfc" id="L370" title="All 2 branches covered.">				else if (ch == quote)</span>
+<span class="fc" id="L371">					quote = 0;</span>
+<span class="fc bfc" id="L372" title="All 4 branches covered.">			} else if (ch == '&quot;' || ch == '\'') {</span>
+<span class="fc" id="L373">				quote = ch;</span>
+<span class="fc bfc" id="L374" title="All 2 branches covered.">			} else if (ch == '{') {</span>
+<span class="fc" id="L375">				depth++;</span>
+<span class="fc bfc" id="L376" title="All 2 branches covered.">			} else if (ch == '}') {</span>
+<span class="fc bfc" id="L377" title="All 2 branches covered.">				if (depth == 0)</span>
+<span class="fc" id="L378">					return i;</span>
+<span class="fc" id="L379">				depth--;</span>
 			}
 		}
-<span class="nc" id="L377">		return -1;</span>
+<span class="nc" id="L382">		return -1;</span>
 	}
 
 	/** A chunk built by {@link #collapse}: its text starts with {@link TLineType#PYTHON_MARKER}. */
 	private static boolean isChunk(StringLocated sl) {
-<span class="fc" id="L382">		return sl.getString().startsWith(TLineType.PYTHON_MARKER);</span>
+<span class="fc" id="L387">		return sl.getString().startsWith(TLineType.PYTHON_MARKER);</span>
 	}
 
 	/** A raw &quot;!&quot; line of type Python (a chunk is not one). */
 	private static boolean isGutterLine(StringLocated sl) {
-<span class="fc bfc" id="L387" title="All 4 branches covered.">		return isChunk(sl) == false &amp;&amp; sl.getType() == TLineType.PYTHON;</span>
+<span class="fc bfc" id="L392" title="All 4 branches covered.">		return isChunk(sl) == false &amp;&amp; sl.getType() == TLineType.PYTHON;</span>
 	}
 
 	/** &quot;!    return x&quot;: inside a run, an indented line after the gutter continues the block. */
 	private static boolean isIndentedGutterLine(StringLocated sl) {
-<span class="fc" id="L392">		final String s = sl.getString();</span>
-<span class="pc bpc" id="L393" title="1 of 8 branches missed.">		if (isChunk(sl) || s.length() &lt; 2 || s.charAt(0) != '!' || s.charAt(1) != ' ')</span>
-<span class="fc" id="L394">			return false;</span>
-<span class="pc bpc" id="L395" title="1 of 2 branches missed.">		return sl.getType() == TLineType.PLAIN;</span>
+<span class="fc" id="L397">		final String s = sl.getString();</span>
+<span class="pc bpc" id="L398" title="1 of 8 branches missed.">		if (isChunk(sl) || s.length() &lt; 2 || s.charAt(0) != '!' || s.charAt(1) != ' ')</span>
+<span class="fc" id="L399">			return false;</span>
+<span class="pc bpc" id="L400" title="1 of 2 branches missed.">		return sl.getType() == TLineType.PLAIN;</span>
 	}
 
 	/**
@@ -402,29 +407,29 @@ public final class PythonChunks {
 	 * a text line.
 	 */
 	private static boolean isBangLine(String text) {
-<span class="fc bfc" id="L405" title="All 4 branches covered.">		return text.trim().startsWith(&quot;!&quot;) &amp;&amp; PythonLine.startsWithInterpolation(text) == false</span>
-<span class="pc bpc" id="L406" title="1 of 2 branches missed.">				&amp;&amp; PythonLine.startsWithEscapedBang(text) == false;</span>
+<span class="fc bfc" id="L410" title="All 4 branches covered.">		return text.trim().startsWith(&quot;!&quot;) &amp;&amp; PythonLine.startsWithInterpolation(text) == false</span>
+<span class="pc bpc" id="L411" title="1 of 2 branches missed.">				&amp;&amp; PythonLine.startsWithEscapedBang(text) == false;</span>
 	}
 
 	/** Removes the one-column gutter: the text after the first &lt;code&gt;!&lt;/code&gt;. */
 	private static String gutter(String s) {
-<span class="fc" id="L411">		return s.substring(s.indexOf('!') + 1);</span>
+<span class="fc" id="L416">		return s.substring(s.indexOf('!') + 1);</span>
 	}
 
 	private static StringLocated chunk(StringLocated first, StringBuilder code, List&lt;StringLocated&gt; lines,
 			Map&lt;StringLocated, List&lt;StringLocated&gt;&gt; sources) {
-<span class="fc" id="L416">		final StringLocated chunk = new StringLocated(TLineType.PYTHON_MARKER + code, first.getLocation(),</span>
-<span class="fc" id="L417">				first.getPreprocessorError());</span>
-<span class="fc" id="L418">		sources.put(chunk, lines);</span>
-<span class="fc" id="L419">		return chunk;</span>
+<span class="fc" id="L421">		final StringLocated chunk = new StringLocated(TLineType.PYTHON_MARKER + code, first.getLocation(),</span>
+<span class="fc" id="L422">				first.getPreprocessorError());</span>
+<span class="fc" id="L423">		sources.put(chunk, lines);</span>
+<span class="fc" id="L424">		return chunk;</span>
 	}
 
 	/** The Python code of a chunk. */
 	public static String code(StringLocated chunk) {
-<span class="fc" id="L424">		final String s = chunk.getString();</span>
-<span class="pc bpc" id="L425" title="1 of 2 branches missed.">		if (s.startsWith(TLineType.PYTHON_MARKER))</span>
-<span class="fc" id="L426">			return s.substring(TLineType.PYTHON_MARKER.length());</span>
-<span class="nc" id="L427">		return gutter(s) + &quot;\n&quot;;</span>
+<span class="fc" id="L429">		final String s = chunk.getString();</span>
+<span class="pc bpc" id="L430" title="1 of 2 branches missed.">		if (s.startsWith(TLineType.PYTHON_MARKER))</span>
+<span class="fc" id="L431">			return s.substring(TLineType.PYTHON_MARKER.length());</span>
+<span class="nc" id="L432">		return gutter(s) + &quot;\n&quot;;</span>
 	}
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

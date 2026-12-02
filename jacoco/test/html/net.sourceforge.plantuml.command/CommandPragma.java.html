@@ -81,7 +81,7 @@ public class CommandPragma extends SingleLineCommand2&lt;TitledDiagram&gt; {
 
 		// Mirror the special cases of executeArg.
 <span class="nc bnc" id="L83" title="All 2 branches missed.">		if (name.equals(&quot;svgsize&quot;)) {</span>
-<span class="nc bnc" id="L84" title="All 4 branches missed.">			if (value != null &amp;&amp; value.contains(&quot; &quot;))</span>
+<span class="nc bnc" id="L84" title="All 4 branches missed.">			if (value != null &amp;&amp; svgSizeWords(value).countTokens() &gt;= 2)</span>
 <span class="nc" id="L85">				return &quot;Setting the SVG size to '&quot; + value + &quot;'&quot;;</span>
 
 <span class="nc" id="L87">			return &quot;Setting the SVG size (ignored: two space-separated values are expected)&quot;;</span>
@@ -102,48 +102,54 @@ public class CommandPragma extends SingleLineCommand2&lt;TitledDiagram&gt; {
 <span class="nc" id="L102">		return sb.toString();</span>
 	}
 
+	// The two values of svgsize, separated by any blank %s accepts: a tab or a
+	// non-breaking space was not seen as a separator, and the pragma was ignored
+	private static StringTokenizer svgSizeWords(String value) {
+<span class="fc" id="L108">		return new StringTokenizer(value, &quot; \t\r\n\f\u00A0&quot;);</span>
+	}
+
 	@Override
 	protected CommandExecutionResult executeArg(TitledDiagram system, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
-<span class="fc" id="L108">		final String name = StringUtils.goLowerCase(arg.get(&quot;NAME&quot;, 0));</span>
-<span class="fc" id="L109">		final String value = arg.get(&quot;VALUE&quot;, 0);</span>
-<span class="pc bpc" id="L110" title="1 of 2 branches missed.">		if (name.equalsIgnoreCase(&quot;svgsize&quot;)) {</span>
-<span class="nc bnc" id="L111" title="All 2 branches missed.">			if (value.contains(&quot; &quot;)) {</span>
-<span class="nc" id="L112">				final StringTokenizer st = new StringTokenizer(value);</span>
-<span class="nc" id="L113">				system.getSkinParam().setSvgSize(st.nextToken(), st.nextToken());</span>
-<span class="nc" id="L114">			}</span>
-		} else {
-<span class="fc" id="L116">			system.getPragma().define(name, value);</span>
+<span class="fc" id="L114">		final String name = StringUtils.goLowerCase(arg.get(&quot;NAME&quot;, 0));</span>
+<span class="fc" id="L115">		final String value = arg.get(&quot;VALUE&quot;, 0);</span>
+		// The value is optional (&quot;!pragma layout&quot; alone): it may be null below
+<span class="fc bfc" id="L117" title="All 2 branches covered.">		if (name.equalsIgnoreCase(&quot;svgsize&quot;)) {</span>
+<span class="fc bfc" id="L118" title="All 2 branches covered.">			final StringTokenizer st = value == null ? null : svgSizeWords(value);</span>
+<span class="pc bpc" id="L119" title="1 of 4 branches missed.">			if (st != null &amp;&amp; st.countTokens() &gt;= 2)</span>
+<span class="fc" id="L120">				system.getSkinParam().setSvgSize(st.nextToken(), st.nextToken());</span>
+<span class="fc" id="L121">		} else {</span>
+<span class="fc" id="L122">			system.getPragma().define(name, value);</span>
 
 			// Honored in every build: the browser (TeaVM) build uses it to lay out
 			// class/component/deployment/state/usecase diagrams without viz-global.js.
-<span class="fc bfc" id="L120" title="All 4 branches covered.">			if (name.equalsIgnoreCase(&quot;layout&quot;) &amp;&amp; value.equalsIgnoreCase(&quot;smetana&quot;))</span>
-<span class="fc" id="L121">				system.setUseSmetana(true);</span>
+<span class="fc bfc" id="L126" title="All 4 branches covered.">			if (name.equalsIgnoreCase(&quot;layout&quot;) &amp;&amp; &quot;smetana&quot;.equalsIgnoreCase(value))</span>
+<span class="fc" id="L127">				system.setUseSmetana(true);</span>
 
-<span class="pc bpc" id="L123" title="1 of 2 branches missed.">			if (!TeaVM.isTeaVM()) {</span>
-<span class="pc bpc" id="L124" title="3 of 4 branches missed.">				if (name.equalsIgnoreCase(&quot;graphviz_dot&quot;) &amp;&amp; value.equalsIgnoreCase(&quot;jdot&quot;))</span>
-<span class="nc" id="L125">					return CommandExecutionResult.error(</span>
+<span class="pc bpc" id="L129" title="1 of 2 branches missed.">			if (!TeaVM.isTeaVM()) {</span>
+<span class="pc bpc" id="L130" title="3 of 4 branches missed.">				if (name.equalsIgnoreCase(&quot;graphviz_dot&quot;) &amp;&amp; &quot;jdot&quot;.equalsIgnoreCase(value))</span>
+<span class="nc" id="L131">					return CommandExecutionResult.error(</span>
 							&quot;This directive has been renamed to '!pragma layout smetana'. Please update your diagram.&quot;);
 
-<span class="pc bpc" id="L128" title="1 of 2 branches missed.">				if (name.equalsIgnoreCase(&quot;graphviz_dot&quot;))</span>
-<span class="nc" id="L129">					return CommandExecutionResult.error(&quot;This directive has been renamed to '!pragma layout &quot; + value</span>
+<span class="pc bpc" id="L134" title="1 of 2 branches missed.">				if (name.equalsIgnoreCase(&quot;graphviz_dot&quot;))</span>
+<span class="nc" id="L135">					return CommandExecutionResult.error(&quot;This directive has been renamed to '!pragma layout &quot; + value</span>
 							+ &quot;'. Please update your diagram.&quot;);
 
-<span class="fc bfc" id="L132" title="All 4 branches covered.">				if (name.equalsIgnoreCase(&quot;layout&quot;) &amp;&amp; value.equalsIgnoreCase(&quot;elk&quot;))</span>
-<span class="fc" id="L133">					system.setUseElk(true);</span>
+<span class="fc bfc" id="L138" title="All 4 branches covered.">				if (name.equalsIgnoreCase(&quot;layout&quot;) &amp;&amp; &quot;elk&quot;.equalsIgnoreCase(value))</span>
+<span class="fc" id="L139">					system.setUseElk(true);</span>
 
-<span class="pc bpc" id="L135" title="1 of 4 branches missed.">				if (name.equalsIgnoreCase(&quot;layout&quot;) &amp;&amp; value.equalsIgnoreCase(GraphvizRuntimeEnvironment.VIZJS))</span>
-<span class="nc" id="L136">					system.getSkinParam().setUseVizJs(true);</span>
+<span class="pc bpc" id="L141" title="1 of 4 branches missed.">				if (name.equalsIgnoreCase(&quot;layout&quot;) &amp;&amp; GraphvizRuntimeEnvironment.VIZJS.equalsIgnoreCase(value))</span>
+<span class="nc" id="L142">					system.getSkinParam().setUseVizJs(true);</span>
 			}
 
 		}
-<span class="fc" id="L140">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L146">		return CommandExecutionResult.ok();</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L145">		return FIRST_TOKENS;</span>
+<span class="fc" id="L151">		return FIRST_TOKENS;</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

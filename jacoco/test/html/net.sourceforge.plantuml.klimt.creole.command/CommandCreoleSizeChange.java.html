@@ -71,8 +71,8 @@ public class CommandCreoleSizeChange implements Command {
 	@Override
 	public int matchingSize(String line, int pos) {
 <span class="fc" id="L73">		final Matcher2 m = mypattern.matcher(line, pos);</span>
-<span class="pc bpc" id="L74" title="1 of 2 branches missed.">		if (m.find() == false)</span>
-<span class="nc" id="L75">			return 0;</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">		if (m.find() == false)</span>
+<span class="fc" id="L75">			return 0;</span>
 
 <span class="fc" id="L77">		return m.group(2).length();</span>
 	}
@@ -94,4 +94,4 @@ public class CommandCreoleSizeChange implements Command {
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

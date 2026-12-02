@@ -38,6 +38,7 @@ package net.sourceforge.plantuml.klimt.font;
 import java.awt.Font;
 import java.awt.font.TextAttribute;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 
@@ -52,59 +53,59 @@ import java.util.Objects;
  */
 public class UFontFace {
 
-<span class="fc" id="L55">	private static final UFontFace NORMAL = new UFontFace(UFontStyle.NORMAL, UFontWeight.fromCssValue(400));</span>
-<span class="fc" id="L56">	private static final UFontFace BOLD = new UFontFace(UFontStyle.NORMAL, UFontWeight.fromCssValue(700));</span>
-<span class="fc" id="L57">	private static final UFontFace ITALIC = new UFontFace(UFontStyle.ITALIC, UFontWeight.fromCssValue(400));</span>
-<span class="fc" id="L58">	private static final UFontFace BOLD_ITALIC = new UFontFace(UFontStyle.ITALIC, UFontWeight.fromCssValue(700));</span>
+<span class="fc" id="L56">	private static final UFontFace NORMAL = new UFontFace(UFontStyle.NORMAL, UFontWeight.fromCssValue(400));</span>
+<span class="fc" id="L57">	private static final UFontFace BOLD = new UFontFace(UFontStyle.NORMAL, UFontWeight.fromCssValue(700));</span>
+<span class="fc" id="L58">	private static final UFontFace ITALIC = new UFontFace(UFontStyle.ITALIC, UFontWeight.fromCssValue(400));</span>
+<span class="fc" id="L59">	private static final UFontFace BOLD_ITALIC = new UFontFace(UFontStyle.ITALIC, UFontWeight.fromCssValue(700));</span>
 
 	private final UFontStyle style;
 	private final UFontWeight weight;
 
-<span class="fc" id="L63">	private UFontFace(UFontStyle style, UFontWeight weight) {</span>
-<span class="fc" id="L64">		this.style = Objects.requireNonNull(style);</span>
-<span class="fc" id="L65">		this.weight = Objects.requireNonNull(weight);</span>
-<span class="fc" id="L66">	}</span>
+<span class="fc" id="L64">	private UFontFace(UFontStyle style, UFontWeight weight) {</span>
+<span class="fc" id="L65">		this.style = Objects.requireNonNull(style);</span>
+<span class="fc" id="L66">		this.weight = Objects.requireNonNull(weight);</span>
+<span class="fc" id="L67">	}</span>
 
 	/**
 	 * Returns the standard normal face (weight 400, non-italic).
 	 */
 	public static UFontFace normal() {
-<span class="fc" id="L72">		return NORMAL;</span>
+<span class="fc" id="L73">		return NORMAL;</span>
 	}
 
 	/**
 	 * Returns the standard bold face (weight 700, non-italic).
 	 */
 	public static UFontFace bold() {
-<span class="fc" id="L79">		return BOLD;</span>
+<span class="fc" id="L80">		return BOLD;</span>
 	}
 
 	/**
 	 * Returns the standard italic face (weight 400, italic).
 	 */
 	public static UFontFace italic() {
-<span class="fc" id="L86">		return ITALIC;</span>
+<span class="fc" id="L87">		return ITALIC;</span>
 	}
 
 	/**
 	 * Returns the standard bold-italic face (weight 700, italic).
 	 */
 	public static UFontFace boldItalic() {
-<span class="fc" id="L93">		return BOLD_ITALIC;</span>
+<span class="fc" id="L94">		return BOLD_ITALIC;</span>
 	}
 
 	/**
 	 * Creates a face from an explicit style and weight.
 	 */
 	public static UFontFace of(UFontStyle style, UFontWeight weight) {
-<span class="nc" id="L100">		return new UFontFace(style, weight);</span>
+<span class="nc" id="L101">		return new UFontFace(style, weight);</span>
 	}
 
 	/**
 	 * Creates a face from a CSS numeric weight (100-900) and a style.
 	 */
 	public static UFontFace of(UFontStyle style, int cssWeight) {
-<span class="fc" id="L107">		return new UFontFace(style, UFontWeight.fromCssValue(cssWeight));</span>
+<span class="fc" id="L108">		return new UFontFace(style, UFontWeight.fromCssValue(cssWeight));</span>
 	}
 
 	/**
@@ -116,73 +117,73 @@ public class UFontFace {
 	 *         the input cannot be parsed
 	 */
 	public static UFontFace fromCssWeight(String cssValue) {
-<span class="fc bfc" id="L119" title="All 2 branches covered.">		if (cssValue == null)</span>
-<span class="fc" id="L120">			return null;</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">		if (cssValue == null)</span>
+<span class="fc" id="L121">			return null;</span>
 
-<span class="fc" id="L122">		final String trimmed = cssValue.trim().toLowerCase();</span>
-<span class="fc bfc" id="L123" title="All 5 branches covered.">		switch (trimmed) {</span>
+<span class="fc" id="L123">		final String trimmed = cssValue.trim().toLowerCase(Locale.ENGLISH);</span>
+<span class="fc bfc" id="L124" title="All 5 branches covered.">		switch (trimmed) {</span>
 		case &quot;normal&quot;:
-<span class="fc" id="L125">			return NORMAL;</span>
+<span class="fc" id="L126">			return NORMAL;</span>
 		case &quot;bold&quot;:
-<span class="fc" id="L127">			return BOLD;</span>
+<span class="fc" id="L128">			return BOLD;</span>
 		case &quot;lighter&quot;:
-<span class="fc" id="L129">			return of(UFontStyle.NORMAL, 300);</span>
+<span class="fc" id="L130">			return of(UFontStyle.NORMAL, 300);</span>
 		case &quot;bolder&quot;:
-<span class="fc" id="L131">			return of(UFontStyle.NORMAL, 800);</span>
+<span class="fc" id="L132">			return of(UFontStyle.NORMAL, 800);</span>
 		default:
 			try {
-<span class="fc" id="L134">				final int w = Integer.parseInt(trimmed);</span>
-<span class="fc" id="L135">				return of(UFontStyle.NORMAL, w);</span>
-<span class="fc" id="L136">			} catch (NumberFormatException e) {</span>
-<span class="fc" id="L137">				return null;</span>
+<span class="fc" id="L135">				final int w = Integer.parseInt(trimmed);</span>
+<span class="fc" id="L136">				return of(UFontStyle.NORMAL, w);</span>
+<span class="fc" id="L137">			} catch (NumberFormatException e) {</span>
+<span class="fc" id="L138">				return null;</span>
 			}
 		}
 	}
 
 	public UFontStyle getStyle() {
-<span class="nc" id="L143">		return style;</span>
+<span class="nc" id="L144">		return style;</span>
 	}
 
 	public UFontWeight getWeight() {
-<span class="nc" id="L147">		return weight;</span>
+<span class="nc" id="L148">		return weight;</span>
 	}
 
 	public int getCssWeight() {
-<span class="fc" id="L151">		return weight.getWeight();</span>
+<span class="fc" id="L152">		return weight.getWeight();</span>
 	}
 
 	public boolean isItalic() {
-<span class="fc bfc" id="L155" title="All 2 branches covered.">		return style == UFontStyle.ITALIC;</span>
+<span class="fc bfc" id="L156" title="All 2 branches covered.">		return style == UFontStyle.ITALIC;</span>
 	}
 
 	public boolean isBold() {
-<span class="fc bfc" id="L159" title="All 2 branches covered.">		return weight.getWeight() &gt;= 700;</span>
+<span class="fc bfc" id="L160" title="All 2 branches covered.">		return weight.getWeight() &gt;= 700;</span>
 	}
 
 	/**
 	 * Returns a new face with the given style, keeping the current weight.
 	 */
 	public UFontFace withStyle(UFontStyle newStyle) {
-<span class="fc bfc" id="L166" title="All 2 branches covered.">		if (this.style == newStyle)</span>
-<span class="fc" id="L167">			return this;</span>
-<span class="fc" id="L168">		return new UFontFace(newStyle, this.weight);</span>
+<span class="fc bfc" id="L167" title="All 2 branches covered.">		if (this.style == newStyle)</span>
+<span class="fc" id="L168">			return this;</span>
+<span class="fc" id="L169">		return new UFontFace(newStyle, this.weight);</span>
 	}
 
 	/**
 	 * Returns a new face with the given CSS weight, keeping the current style.
 	 */
 	public UFontFace withWeight(int cssWeight) {
-<span class="fc" id="L175">		final UFontWeight newWeight = UFontWeight.fromCssValue(cssWeight);</span>
-<span class="fc bfc" id="L176" title="All 2 branches covered.">		if (this.weight.equals(newWeight))</span>
-<span class="fc" id="L177">			return this;</span>
-<span class="fc" id="L178">		return new UFontFace(this.style, newWeight);</span>
+<span class="fc" id="L176">		final UFontWeight newWeight = UFontWeight.fromCssValue(cssWeight);</span>
+<span class="fc bfc" id="L177" title="All 2 branches covered.">		if (this.weight.equals(newWeight))</span>
+<span class="fc" id="L178">			return this;</span>
+<span class="fc" id="L179">		return new UFontFace(this.style, newWeight);</span>
 	}
 
 	/**
 	 * Returns a new face with the given weight, keeping the current style.
 	 */
 	public UFontFace withWeight(UFontWeight newWeight) {
-<span class="nc" id="L185">		return new UFontFace(this.style, newWeight);</span>
+<span class="nc" id="L186">		return new UFontFace(this.style, newWeight);</span>
 	}
 
 	/**
@@ -190,22 +191,22 @@ public class UFontFace {
 	 * {@link TextAttribute#WEIGHT} float constant.
 	 */
 	public float toTextAttributeWeight() {
-<span class="fc" id="L193">		final int w = weight.getWeight();</span>
-<span class="pc bpc" id="L194" title="1 of 2 branches missed.">		if (w &lt;= 200)</span>
-<span class="nc" id="L195">			return TextAttribute.WEIGHT_EXTRA_LIGHT;</span>
-<span class="fc bfc" id="L196" title="All 2 branches covered.">		if (w &lt;= 300)</span>
-<span class="fc" id="L197">			return TextAttribute.WEIGHT_LIGHT;</span>
-<span class="fc bfc" id="L198" title="All 2 branches covered.">		if (w &lt;= 400)</span>
-<span class="fc" id="L199">			return TextAttribute.WEIGHT_REGULAR;</span>
-<span class="fc bfc" id="L200" title="All 2 branches covered.">		if (w &lt;= 500)</span>
-<span class="fc" id="L201">			return TextAttribute.WEIGHT_MEDIUM;</span>
-<span class="fc bfc" id="L202" title="All 2 branches covered.">		if (w &lt;= 600)</span>
-<span class="fc" id="L203">			return TextAttribute.WEIGHT_SEMIBOLD;</span>
-<span class="pc bpc" id="L204" title="1 of 2 branches missed.">		if (w &lt;= 700)</span>
-<span class="fc" id="L205">			return TextAttribute.WEIGHT_BOLD;</span>
-<span class="nc bnc" id="L206" title="All 2 branches missed.">		if (w &lt;= 800)</span>
-<span class="nc" id="L207">			return TextAttribute.WEIGHT_HEAVY;</span>
-<span class="nc" id="L208">		return TextAttribute.WEIGHT_ULTRABOLD;</span>
+<span class="fc" id="L194">		final int w = weight.getWeight();</span>
+<span class="pc bpc" id="L195" title="1 of 2 branches missed.">		if (w &lt;= 200)</span>
+<span class="nc" id="L196">			return TextAttribute.WEIGHT_EXTRA_LIGHT;</span>
+<span class="fc bfc" id="L197" title="All 2 branches covered.">		if (w &lt;= 300)</span>
+<span class="fc" id="L198">			return TextAttribute.WEIGHT_LIGHT;</span>
+<span class="fc bfc" id="L199" title="All 2 branches covered.">		if (w &lt;= 400)</span>
+<span class="fc" id="L200">			return TextAttribute.WEIGHT_REGULAR;</span>
+<span class="fc bfc" id="L201" title="All 2 branches covered.">		if (w &lt;= 500)</span>
+<span class="fc" id="L202">			return TextAttribute.WEIGHT_MEDIUM;</span>
+<span class="fc bfc" id="L203" title="All 2 branches covered.">		if (w &lt;= 600)</span>
+<span class="fc" id="L204">			return TextAttribute.WEIGHT_SEMIBOLD;</span>
+<span class="pc bpc" id="L205" title="1 of 2 branches missed.">		if (w &lt;= 700)</span>
+<span class="fc" id="L206">			return TextAttribute.WEIGHT_BOLD;</span>
+<span class="nc bnc" id="L207" title="All 2 branches missed.">		if (w &lt;= 800)</span>
+<span class="nc" id="L208">			return TextAttribute.WEIGHT_HEAVY;</span>
+<span class="nc" id="L209">		return TextAttribute.WEIGHT_ULTRABOLD;</span>
 	}
 
 	/**
@@ -215,46 +216,46 @@ public class UFontFace {
 	 * This is the primary integration point for Java2D rendering (PNG).
 	 */
 	public Font deriveFont(Font baseFont) {
-<span class="fc" id="L218">		final Map&lt;TextAttribute, Object&gt; attrs = new HashMap&lt;&gt;();</span>
-<span class="fc" id="L219">		attrs.put(TextAttribute.WEIGHT, toTextAttributeWeight());</span>
-<span class="fc bfc" id="L220" title="All 2 branches covered.">		if (isItalic())</span>
-<span class="fc" id="L221">			attrs.put(TextAttribute.POSTURE, TextAttribute.POSTURE_OBLIQUE);</span>
-<span class="fc" id="L222">		return baseFont.deriveFont(attrs);</span>
+<span class="fc" id="L219">		final Map&lt;TextAttribute, Object&gt; attrs = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L220">		attrs.put(TextAttribute.WEIGHT, toTextAttributeWeight());</span>
+<span class="fc bfc" id="L221" title="All 2 branches covered.">		if (isItalic())</span>
+<span class="fc" id="L222">			attrs.put(TextAttribute.POSTURE, TextAttribute.POSTURE_OBLIQUE);</span>
+<span class="fc" id="L223">		return baseFont.deriveFont(attrs);</span>
 	}
 
 	/**
 	 * Returns a CSS-compatible {@code font-weight} string for SVG output.
 	 */
 	public String toCssWeightString() {
-<span class="fc" id="L229">		return String.valueOf(weight.getWeight());</span>
+<span class="fc" id="L230">		return String.valueOf(weight.getWeight());</span>
 	}
 
 	/**
 	 * Returns a CSS-compatible {@code font-style} string for SVG output.
 	 */
 	public String toCssStyleString() {
-<span class="fc bfc" id="L236" title="All 2 branches covered.">		return isItalic() ? &quot;italic&quot; : &quot;normal&quot;;</span>
+<span class="fc bfc" id="L237" title="All 2 branches covered.">		return isItalic() ? &quot;italic&quot; : &quot;normal&quot;;</span>
 	}
 
 	@Override
 	public int hashCode() {
-<span class="fc" id="L241">		return Objects.hash(style, weight.getWeight());</span>
+<span class="fc" id="L242">		return Objects.hash(style, weight.getWeight());</span>
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-<span class="fc bfc" id="L246" title="All 2 branches covered.">		if (this == obj)</span>
-<span class="fc" id="L247">			return true;</span>
-<span class="pc bpc" id="L248" title="1 of 2 branches missed.">		if (!(obj instanceof UFontFace))</span>
-<span class="nc" id="L249">			return false;</span>
-<span class="fc" id="L250">		final UFontFace other = (UFontFace) obj;</span>
-<span class="fc bfc" id="L251" title="All 4 branches covered.">		return this.style == other.style &amp;&amp; this.weight.getWeight() == other.weight.getWeight();</span>
+<span class="fc bfc" id="L247" title="All 2 branches covered.">		if (this == obj)</span>
+<span class="fc" id="L248">			return true;</span>
+<span class="pc bpc" id="L249" title="1 of 2 branches missed.">		if (!(obj instanceof UFontFace))</span>
+<span class="nc" id="L250">			return false;</span>
+<span class="fc" id="L251">		final UFontFace other = (UFontFace) obj;</span>
+<span class="fc bfc" id="L252" title="All 4 branches covered.">		return this.style == other.style &amp;&amp; this.weight.getWeight() == other.weight.getWeight();</span>
 	}
 
 	@Override
 	public String toString() {
-<span class="nc" id="L256">		return &quot;UFontFace[&quot; + style + &quot;, weight=&quot; + weight.getWeight() + &quot;]&quot;;</span>
+<span class="nc" id="L257">		return &quot;UFontFace[&quot; + style + &quot;, weight=&quot; + weight.getWeight() + &quot;]&quot;;</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -9945,14 +9945,14 @@
 
         <Package name="net.sourceforge.plantuml.klimt.color">
             <Stats>
-                <TotalClasses>30</TotalClasses>
-                <ConcreteClasses>29</ConcreteClasses>
+                <TotalClasses>31</TotalClasses>
+                <ConcreteClasses>30</ConcreteClasses>
                 <AbstractClasses>1</AbstractClasses>
                 <Ca>97</Ca>
                 <Ce>11</Ce>
                 <A>0.03</A>
                 <I>0.1</I>
-                <D>0.86</D>
+                <D>0.87</D>
                 <V>1</V>
             </Stats>
 
@@ -9995,6 +9995,9 @@
                 </Class>
                 <Class sourceFile="ColorOrder.java">
                     net.sourceforge.plantuml.klimt.color.ColorOrder
+                </Class>
+                <Class sourceFile="ColorParser.java">
+                    net.sourceforge.plantuml.klimt.color.ColorParser
                 </Class>
                 <Class sourceFile="ColorTrieNode.java">
                     net.sourceforge.plantuml.klimt.color.ColorTrieNode
@@ -12670,14 +12673,14 @@
 
         <Package name="net.sourceforge.plantuml.mindmap">
             <Stats>
-                <TotalClasses>11</TotalClasses>
-                <ConcreteClasses>10</ConcreteClasses>
+                <TotalClasses>12</TotalClasses>
+                <ConcreteClasses>11</ConcreteClasses>
                 <AbstractClasses>1</AbstractClasses>
                 <Ca>2</Ca>
                 <Ce>22</Ce>
-                <A>0.09</A>
+                <A>0.08</A>
                 <I>0.92</I>
-                <D>0.01</D>
+                <D>0</D>
                 <V>1</V>
             </Stats>
 
@@ -12711,6 +12714,9 @@
                 </Class>
                 <Class sourceFile="MindMap.java">
                     net.sourceforge.plantuml.mindmap.MindMap
+                </Class>
+                <Class sourceFile="MindMapDiagram.java">
+                    net.sourceforge.plantuml.mindmap.MindMapDiagram
                 </Class>
                 <Class sourceFile="MindMapDiagram.java">
                     net.sourceforge.plantuml.mindmap.MindMapDiagram$1

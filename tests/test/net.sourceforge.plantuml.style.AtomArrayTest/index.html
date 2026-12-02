@@ -59,7 +59,7 @@
 </td>
 <td>
 <div class="infoBox duration">
-<div class="counter">0.006s</div>
+<div class="counter">0.008s</div>
 <p>duration</p>
 </div>
 </td>
@@ -76,27 +76,26 @@
 </tr>
 </table>
 </div>
-<table class="test-results sortable">
+<table class="test-results">
 <thead>
 <tr>
 <th>Child</th>
 <th>Name</th>
-<th data-sort-default="desc">Tests</th>
-<th data-sort-default="desc">Failures</th>
-<th data-sort-default="desc">Skipped</th>
-<th data-sort-default="desc">Duration</th>
+<th>Tests</th>
+<th>Failures</th>
+<th>Skipped</th>
+<th>Duration</th>
 <th>Success rate</th>
 </tr>
 </thead>
-<tbody>
 <tr>
 <td class="success">contains() is false for an atom that was never added</td>
 <td class="path">containsIsFalseForAbsentAtom()</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">empty() has size 0 and no elements</td>
@@ -104,8 +103,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">equals() is false for different sets, including a strict subset</td>
@@ -113,8 +112,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">equals()/hashCode() agree for the same set built via different paths</td>
@@ -122,8 +121,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">get() returns atoms in the same order the iterator does</td>
@@ -131,8 +130,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">hasStereotype() is false for an empty or SName-only array</td>
@@ -140,8 +139,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">hasStereotype() is true as soon as one stereotype atom is present</td>
@@ -149,8 +148,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">iterator() on an empty collection has no elements</td>
@@ -158,8 +157,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">iterator() throws once exhausted</td>
@@ -167,8 +166,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">of() dedups repeated atoms, same as TreeSet.add</td>
@@ -176,8 +175,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">of() with no arguments is the empty instance</td>
@@ -185,8 +184,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">of() throws on a null atom</td>
@@ -194,8 +193,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">of() sorts its arguments into ascending natural order</td>
@@ -203,8 +202,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">plus() with a new atom grows the collection by one</td>
@@ -212,8 +211,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">plusAll() dedups atoms shared by both collections</td>
@@ -221,8 +220,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">plusAll() mixing SName and stereotype atoms merges both families correctly</td>
@@ -230,8 +229,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">plusAll() called on an empty collection returns the other collection</td>
@@ -239,8 +238,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">plusAll() unions two disjoint collections</td>
@@ -248,8 +247,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="1">0.001s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">plusAll() with an empty argument returns this unchanged</td>
@@ -257,8 +256,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">plus() with an atom already present is a no-op, returning the same instance</td>
@@ -266,8 +265,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">plus() keeps ascending order regardless of insertion position</td>
@@ -275,8 +274,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">building the same set one atom at a time or in one of() call agree</td>
@@ -284,8 +283,8 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0s</td>
+<td class="success">100%</td>
 </tr>
 <tr>
 <td class="success">SName atoms sort before stereotype atoms, per StyleAtom's total order</td>
@@ -293,10 +292,9 @@
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td data-sort-value="0">0s</td>
-<td class="success" data-sort-value="100">100%</td>
+<td>0.001s</td>
+<td class="success">100%</td>
 </tr>
-</tbody>
 </table>
 </div>
 </div>
@@ -310,7 +308,7 @@
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 9.9.2</a> at Dec 2, 2026, 6:37:54 PM</p>
+<a href="https://www.gradle.org">Gradle 9.3.1</a> at Dec 2, 2026, 7:20:26 PM</p>
 </div>
 </div>
 </body>

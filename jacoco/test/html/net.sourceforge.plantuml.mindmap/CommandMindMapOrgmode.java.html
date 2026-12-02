@@ -62,7 +62,7 @@ public class CommandMindMapOrgmode extends SingleLineCommand2&lt;MindMapDiagram&
 
 	static IRegex getRegexConcat() {
 <span class="fc" id="L64">		return RegexConcat.build(CommandMindMapOrgmode.class.getName(), RegexLeaf.start(), //</span>
-				new RegexLeaf(1, &quot;TYPE&quot;, &quot;([ \t]*[*#]+)&quot;), //
+				new RegexLeaf(1, &quot;TYPE&quot;, &quot;([%s]*[*#]+)&quot;), //
 				new RegexOptional(new RegexLeaf(1, &quot;BACKCOLOR&quot;, &quot;\\[(#\\w+)\\]&quot;)), //
 				new RegexLeaf(1, &quot;SHAPE&quot;, &quot;(_)?&quot;), //
 <span class="fc" id="L68">				RegexLeaf.spaceZeroOrMore(), //</span>
@@ -121,4 +121,4 @@ public class CommandMindMapOrgmode extends SingleLineCommand2&lt;MindMapDiagram&
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

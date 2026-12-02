@@ -56,50 +56,50 @@ import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 
 public class WireDiagram extends TitledDiagram {
 
-<span class="nc" id="L59">	private final WBlock root = new WBlock(&quot;&quot;, UTranslate.none(), 0, 0, null);</span>
-<span class="nc" id="L60">	private final List&lt;Spot&gt; spots = new ArrayList&lt;&gt;();</span>
-<span class="nc" id="L61">	private final List&lt;WLinkHorizontal&gt; hlinks = new ArrayList&lt;&gt;();</span>
-<span class="nc" id="L62">	private final List&lt;WLinkVertical&gt; vlinks = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L59">	private final WBlock root = new WBlock(&quot;&quot;, UTranslate.none(), 0, 0, null);</span>
+<span class="fc" id="L60">	private final List&lt;Spot&gt; spots = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L61">	private final List&lt;WLinkHorizontal&gt; hlinks = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L62">	private final List&lt;WLinkVertical&gt; vlinks = new ArrayList&lt;&gt;();</span>
 
 	public DiagramDescription getDescription() {
-<span class="nc" id="L65">		return new DiagramDescription(&quot;Wire Diagram&quot;);</span>
+<span class="fc" id="L65">		return new DiagramDescription(&quot;Wire Diagram&quot;);</span>
 	}
 
 	public WireDiagram(UmlSource source, PreprocessingArtifact preprocessing) {
-<span class="nc" id="L69">		super(source, DiagramType.WIRE, null, preprocessing);</span>
-<span class="nc" id="L70">	}</span>
+<span class="fc" id="L69">		super(source, DiagramType.WIRE, null, preprocessing);</span>
+<span class="fc" id="L70">	}</span>
 
 	@Override
 	public TextBlock getTextBlock(int num, FileFormatOption fileFormatOption) {
-<span class="nc" id="L74">		return new TextBlock() {</span>
+<span class="fc" id="L74">		return new TextBlock() {</span>
 
 			public void drawU(UGraphic ug) {
-<span class="nc" id="L77">				drawMe(ug);</span>
-<span class="nc" id="L78">			}</span>
+<span class="fc" id="L77">				drawMe(ug);</span>
+<span class="fc" id="L78">			}</span>
 
 			public XDimension2D calculateDimension(StringBounder stringBounder) {
-<span class="nc" id="L81">				return root.getMaxDimension();</span>
+<span class="fc" id="L81">				return root.getMaxDimension();</span>
 			}
 
 		};
 	}
 
 	private void drawMe(UGraphic ug) {
-<span class="nc" id="L88">		root.drawMe(ug);</span>
-<span class="nc bnc" id="L89" title="All 2 branches missed.">		for (Spot spot : spots)</span>
+<span class="fc" id="L88">		root.drawMe(ug);</span>
+<span class="pc bpc" id="L89" title="1 of 2 branches missed.">		for (Spot spot : spots)</span>
 <span class="nc" id="L90">			spot.drawMe(ug);</span>
 
-<span class="nc bnc" id="L92" title="All 2 branches missed.">		for (WLinkHorizontal link : hlinks)</span>
+<span class="pc bpc" id="L92" title="1 of 2 branches missed.">		for (WLinkHorizontal link : hlinks)</span>
 <span class="nc" id="L93">			link.drawMe(ug);</span>
 
-<span class="nc bnc" id="L95" title="All 2 branches missed.">		for (WLinkVertical link : vlinks)</span>
+<span class="pc bpc" id="L95" title="1 of 2 branches missed.">		for (WLinkVertical link : vlinks)</span>
 <span class="nc" id="L96">			link.drawMe(ug);</span>
 
-<span class="nc" id="L98">	}</span>
+<span class="fc" id="L98">	}</span>
 
 	public CommandExecutionResult addComponent(String indent, String name, int width, int height, HColor color) {
-<span class="nc" id="L101">		final int level = computeIndentationLevel(indent);</span>
-<span class="nc" id="L102">		return this.root.addBlock(level, name, width, height, color);</span>
+<span class="fc" id="L101">		final int level = computeIndentationLevel(indent);</span>
+<span class="fc" id="L102">		return this.root.addBlock(level, name, width, height, color);</span>
 	}
 
 	public CommandExecutionResult newColumn(String indent) {
@@ -135,8 +135,8 @@ public class WireDiagram extends TitledDiagram {
 	}
 
 	private int computeIndentationLevel(String indent) {
-<span class="nc" id="L138">		final int level = indent.replace(&quot;    &quot;, &quot;\t&quot;).length();</span>
-<span class="nc" id="L139">		return level;</span>
+<span class="fc" id="L138">		final int level = indent.replace(&quot;    &quot;, &quot;\t&quot;).length();</span>
+<span class="fc" id="L139">		return level;</span>
 	}
 
 	public CommandExecutionResult vlink(String name1, String x1, String y1, String name2, WLinkType type,
@@ -176,4 +176,4 @@ public class WireDiagram extends TitledDiagram {
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

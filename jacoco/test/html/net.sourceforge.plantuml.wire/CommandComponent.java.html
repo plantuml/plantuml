@@ -62,7 +62,7 @@ public class CommandComponent extends SingleLineCommand2&lt;WireDiagram&gt; {
 
 	static IRegex getRegexConcat() {
 <span class="fc" id="L64">		return RegexConcat.build(CommandComponent.class.getName(), RegexLeaf.start(), //</span>
-				new RegexLeaf(1, &quot;INDENT&quot;, &quot;([\\s\\t]*)&quot;), //
+				new RegexLeaf(1, &quot;INDENT&quot;, &quot;([%s]*)&quot;), //
 				new RegexLeaf(&quot;\\*&quot;), //
 <span class="fc" id="L67">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexLeaf(1, &quot;NAME&quot;, &quot;([\\w]+)&quot;), //
@@ -91,30 +91,30 @@ public class CommandComponent extends SingleLineCommand2&lt;WireDiagram&gt; {
 	@Override
 	protected CommandExecutionResult executeArg(WireDiagram diagram, LineLocation location, RegexResult arg, ParserPass currentPass)
 			throws NoSuchColorException {
-<span class="nc" id="L94">		final String indent = arg.get(&quot;INDENT&quot;, 0);</span>
-<span class="nc" id="L95">		final String name = arg.get(&quot;NAME&quot;, 0);</span>
+<span class="fc" id="L94">		final String indent = arg.get(&quot;INDENT&quot;, 0);</span>
+<span class="fc" id="L95">		final String name = arg.get(&quot;NAME&quot;, 0);</span>
 
-<span class="nc" id="L97">		int width = 0;</span>
-<span class="nc" id="L98">		int height = 0;</span>
-<span class="nc" id="L99">		final String widthString = arg.get(&quot;WIDTH&quot;, 0);</span>
-<span class="nc" id="L100">		final String heightString = arg.get(&quot;HEIGHT&quot;, 0);</span>
-<span class="nc bnc" id="L101" title="All 2 branches missed.">		if (widthString != null) {</span>
-<span class="nc" id="L102">			width = Integer.parseInt(widthString);</span>
-<span class="nc" id="L103">			height = Integer.parseInt(heightString);</span>
+<span class="fc" id="L97">		int width = 0;</span>
+<span class="fc" id="L98">		int height = 0;</span>
+<span class="fc" id="L99">		final String widthString = arg.get(&quot;WIDTH&quot;, 0);</span>
+<span class="fc" id="L100">		final String heightString = arg.get(&quot;HEIGHT&quot;, 0);</span>
+<span class="pc bpc" id="L101" title="1 of 2 branches missed.">		if (widthString != null) {</span>
+<span class="fc" id="L102">			width = Integer.parseInt(widthString);</span>
+<span class="fc" id="L103">			height = Integer.parseInt(heightString);</span>
 		}
 
-<span class="nc" id="L106">		final String stringColor = arg.get(&quot;COLOR&quot;, 0);</span>
-<span class="nc" id="L107">		HColor color = null;</span>
-<span class="nc bnc" id="L108" title="All 2 branches missed.">		if (stringColor != null)</span>
+<span class="fc" id="L106">		final String stringColor = arg.get(&quot;COLOR&quot;, 0);</span>
+<span class="fc" id="L107">		HColor color = null;</span>
+<span class="pc bpc" id="L108" title="1 of 2 branches missed.">		if (stringColor != null)</span>
 <span class="nc" id="L109">			color = HColorSet.instance().getColor(stringColor);</span>
 
-<span class="nc" id="L111">		return diagram.addComponent(indent, name, width, height, color);</span>
+<span class="fc" id="L111">		return diagram.addComponent(indent, name, width, height, color);</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="nc" id="L116">		return FIRST_TOKENS;</span>
+<span class="fc" id="L116">		return FIRST_TOKENS;</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

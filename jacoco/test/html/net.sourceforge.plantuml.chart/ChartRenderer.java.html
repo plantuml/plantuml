@@ -35,6 +35,7 @@
 package net.sourceforge.plantuml.chart;
 
 import java.util.List;
+import java.util.Locale;
 
 import net.sourceforge.plantuml.klimt.UStroke;
 import net.sourceforge.plantuml.klimt.UTranslate;
@@ -87,187 +88,187 @@ public class ChartRenderer {
 	private static final double LEGEND_TEXT_SPACING = 5;
 	private static final double LEGEND_ITEM_SPACING = 15;
 
-<span class="fc" id="L90">	public ChartRenderer(ISkinParam skinParam, CartesianChart chart) {</span>
-<span class="fc" id="L91">		this.skinParam = skinParam;</span>
-<span class="fc" id="L92">		this.orientation = chart.getOrientation();</span>
-<span class="fc" id="L93">		this.xAxisLabels = chart.getCategories();</span>
-<span class="fc" id="L94">		this.xAxisTitle = chart.getCategoryTitle();</span>
-<span class="fc" id="L95">		this.xAxisTickSpacing = chart.getCategoryTickSpacing();</span>
-<span class="fc" id="L96">		this.xAxisLabelPosition = chart.getCategoryLabelPosition();</span>
-<span class="fc" id="L97">		this.xAxis = chart.getNumericAxis();</span>
-<span class="fc" id="L98">		this.yAxis = chart.getValueAxis();</span>
-<span class="fc" id="L99">		this.y2Axis = chart.getValueAxis2();</span>
-<span class="fc" id="L100">		this.xGridMode = chart.getCategoryGridMode();</span>
-<span class="fc" id="L101">		this.yGridMode = chart.getValueGridMode();</span>
-<span class="fc" id="L102">		this.series = chart.getSeries();</span>
-<span class="fc" id="L103">		this.legendPosition = chart.getLegendPosition();</span>
-<span class="fc" id="L104">		this.stackMode = chart.getStackMode();</span>
-<span class="fc" id="L105">		this.annotations = chart.getAnnotations();</span>
-<span class="fc" id="L106">	}</span>
+<span class="fc" id="L91">	public ChartRenderer(ISkinParam skinParam, CartesianChart chart) {</span>
+<span class="fc" id="L92">		this.skinParam = skinParam;</span>
+<span class="fc" id="L93">		this.orientation = chart.getOrientation();</span>
+<span class="fc" id="L94">		this.xAxisLabels = chart.getCategories();</span>
+<span class="fc" id="L95">		this.xAxisTitle = chart.getCategoryTitle();</span>
+<span class="fc" id="L96">		this.xAxisTickSpacing = chart.getCategoryTickSpacing();</span>
+<span class="fc" id="L97">		this.xAxisLabelPosition = chart.getCategoryLabelPosition();</span>
+<span class="fc" id="L98">		this.xAxis = chart.getNumericAxis();</span>
+<span class="fc" id="L99">		this.yAxis = chart.getValueAxis();</span>
+<span class="fc" id="L100">		this.y2Axis = chart.getValueAxis2();</span>
+<span class="fc" id="L101">		this.xGridMode = chart.getCategoryGridMode();</span>
+<span class="fc" id="L102">		this.yGridMode = chart.getValueGridMode();</span>
+<span class="fc" id="L103">		this.series = chart.getSeries();</span>
+<span class="fc" id="L104">		this.legendPosition = chart.getLegendPosition();</span>
+<span class="fc" id="L105">		this.stackMode = chart.getStackMode();</span>
+<span class="fc" id="L106">		this.annotations = chart.getAnnotations();</span>
+<span class="fc" id="L107">	}</span>
 
 	public XDimension2D calculateDimension(StringBounder stringBounder) {
-<span class="fc" id="L109">		final XDimension2D legendDim = calculateLegendDimension(stringBounder);</span>
-<span class="fc" id="L110">		double width = MARGIN + getYAxisSpace(stringBounder, yAxis) + getPlotWidth()</span>
-<span class="fc bfc" id="L111" title="All 2 branches covered.">				+ (y2Axis != null ? getYAxisSpace(stringBounder, y2Axis) : 0) + MARGIN;</span>
-<span class="fc" id="L112">		double height = MARGIN + TITLE_SPACE + getPlotHeight() + AXIS_LABEL_SPACE + MARGIN;</span>
+<span class="fc" id="L110">		final XDimension2D legendDim = calculateLegendDimension(stringBounder);</span>
+<span class="fc" id="L111">		double width = MARGIN + getYAxisSpace(stringBounder, yAxis) + getPlotWidth()</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">				+ (y2Axis != null ? getYAxisSpace(stringBounder, y2Axis) : 0) + MARGIN;</span>
+<span class="fc" id="L113">		double height = MARGIN + TITLE_SPACE + getPlotHeight() + AXIS_LABEL_SPACE + MARGIN;</span>
 
 		// Add space for X-axis title if present
-<span class="fc bfc" id="L115" title="All 4 branches covered.">		if (xAxisTitle != null &amp;&amp; !xAxisTitle.isEmpty()) {</span>
-<span class="fc" id="L116">			height += 20; // Extra space for X-axis title</span>
+<span class="fc bfc" id="L116" title="All 4 branches covered.">		if (xAxisTitle != null &amp;&amp; !xAxisTitle.isEmpty()) {</span>
+<span class="fc" id="L117">			height += 20; // Extra space for X-axis title</span>
 		}
 
 		// Add space for legend
-<span class="pc bpc" id="L120" title="1 of 4 branches missed.">		if (legendPosition == ChartDiagram.LegendPosition.LEFT || legendPosition == ChartDiagram.LegendPosition.RIGHT) {</span>
-<span class="fc" id="L121">			width += legendDim.getWidth() + LEGEND_MARGIN;</span>
-<span class="pc bpc" id="L122" title="1 of 4 branches missed.">		} else if (legendPosition == ChartDiagram.LegendPosition.TOP || legendPosition == ChartDiagram.LegendPosition.BOTTOM) {</span>
-<span class="fc" id="L123">			height += legendDim.getHeight() + LEGEND_MARGIN;</span>
+<span class="pc bpc" id="L121" title="1 of 4 branches missed.">		if (legendPosition == ChartDiagram.LegendPosition.LEFT || legendPosition == ChartDiagram.LegendPosition.RIGHT) {</span>
+<span class="fc" id="L122">			width += legendDim.getWidth() + LEGEND_MARGIN;</span>
+<span class="pc bpc" id="L123" title="1 of 4 branches missed.">		} else if (legendPosition == ChartDiagram.LegendPosition.TOP || legendPosition == ChartDiagram.LegendPosition.BOTTOM) {</span>
+<span class="fc" id="L124">			height += legendDim.getHeight() + LEGEND_MARGIN;</span>
 		}
 
-<span class="fc" id="L126">		return new XDimension2D(width, height);</span>
+<span class="fc" id="L127">		return new XDimension2D(width, height);</span>
 	}
 
 	public void drawU(UGraphic ug) {
-<span class="fc" id="L130">		final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L131">		final StringBounder stringBounder = ug.getStringBounder();</span>
 
 		// Get style and colors
-<span class="fc" id="L133">		final Style style = skinParam.getCurrentStyleBuilder().getMergedStyle(getStyleSignature());</span>
-<span class="fc" id="L134">		final HColor lineColor = style.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());</span>
-<span class="fc" id="L135">		final HColor fontColor = style.value(PName.FontColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L134">		final Style style = skinParam.getCurrentStyleBuilder().getMergedStyle(getStyleSignature());</span>
+<span class="fc" id="L135">		final HColor lineColor = style.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L136">		final HColor fontColor = style.value(PName.FontColor).asColor(skinParam.getIHtmlColorSet());</span>
 
 		// Apply stroke and color
-<span class="fc" id="L138">		ug = ug.apply(lineColor).apply(UStroke.withThickness(1.0));</span>
+<span class="fc" id="L139">		ug = ug.apply(lineColor).apply(UStroke.withThickness(1.0));</span>
 
 		// Calculate legend dimensions and adjust layout
-<span class="fc" id="L141">		final XDimension2D legendDim = calculateLegendDimension(stringBounder);</span>
-<span class="fc" id="L142">		final double leftSpace = getYAxisSpace(stringBounder, yAxis);</span>
-<span class="fc" id="L143">		double leftMargin = MARGIN + leftSpace;</span>
-<span class="fc" id="L144">		double topMargin = MARGIN + TITLE_SPACE;</span>
-<span class="fc" id="L145">		final double plotWidth = getPlotWidth();</span>
-<span class="fc" id="L146">		final double plotHeight = getPlotHeight();</span>
+<span class="fc" id="L142">		final XDimension2D legendDim = calculateLegendDimension(stringBounder);</span>
+<span class="fc" id="L143">		final double leftSpace = getYAxisSpace(stringBounder, yAxis);</span>
+<span class="fc" id="L144">		double leftMargin = MARGIN + leftSpace;</span>
+<span class="fc" id="L145">		double topMargin = MARGIN + TITLE_SPACE;</span>
+<span class="fc" id="L146">		final double plotWidth = getPlotWidth();</span>
+<span class="fc" id="L147">		final double plotHeight = getPlotHeight();</span>
 
 		// Adjust margins for legend position
-<span class="pc bpc" id="L149" title="1 of 2 branches missed.">		if (legendPosition == ChartDiagram.LegendPosition.LEFT) {</span>
-<span class="nc" id="L150">			leftMargin += legendDim.getWidth() + LEGEND_MARGIN;</span>
-<span class="pc bpc" id="L151" title="1 of 2 branches missed.">		} else if (legendPosition == ChartDiagram.LegendPosition.TOP) {</span>
-<span class="nc" id="L152">			topMargin += legendDim.getHeight() + LEGEND_MARGIN;</span>
+<span class="pc bpc" id="L150" title="1 of 2 branches missed.">		if (legendPosition == ChartDiagram.LegendPosition.LEFT) {</span>
+<span class="nc" id="L151">			leftMargin += legendDim.getWidth() + LEGEND_MARGIN;</span>
+<span class="pc bpc" id="L152" title="1 of 2 branches missed.">		} else if (legendPosition == ChartDiagram.LegendPosition.TOP) {</span>
+<span class="nc" id="L153">			topMargin += legendDim.getHeight() + LEGEND_MARGIN;</span>
 		}
 
 		// Calculate X-axis position (align with zero if y-axis includes zero)
-<span class="fc" id="L156">		double xAxisY = topMargin + plotHeight;</span>
-<span class="pc bpc" id="L157" title="1 of 4 branches missed.">		if (orientation != ChartDiagram.Orientation.HORIZONTAL &amp;&amp; yAxis != null) {</span>
+<span class="fc" id="L157">		double xAxisY = topMargin + plotHeight;</span>
+<span class="pc bpc" id="L158" title="1 of 4 branches missed.">		if (orientation != ChartDiagram.Orientation.HORIZONTAL &amp;&amp; yAxis != null) {</span>
 			// Check if Y-axis range includes zero
-<span class="pc bpc" id="L159" title="1 of 4 branches missed.">			if (yAxis.getMin() &lt;= 0 &amp;&amp; yAxis.getMax() &gt;= 0) {</span>
+<span class="pc bpc" id="L160" title="1 of 4 branches missed.">			if (yAxis.getMin() &lt;= 0 &amp;&amp; yAxis.getMax() &gt;= 0) {</span>
 				// Calculate Y position of zero
-<span class="fc" id="L161">				final double zeroRatio = (0 - yAxis.getMin()) / (yAxis.getMax() - yAxis.getMin());</span>
-<span class="fc" id="L162">				xAxisY = topMargin + plotHeight * (1.0 - zeroRatio);</span>
+<span class="fc" id="L162">				final double zeroRatio = (0 - yAxis.getMin()) / (yAxis.getMax() - yAxis.getMin());</span>
+<span class="fc" id="L163">				xAxisY = topMargin + plotHeight * (1.0 - zeroRatio);</span>
 			}
 		}
 
 		// Calculate Y-axis position (align with zero if x-axis includes zero)
-<span class="fc" id="L167">		double yAxisX = leftMargin;</span>
-<span class="pc bpc" id="L168" title="1 of 4 branches missed.">		if (orientation != ChartDiagram.Orientation.HORIZONTAL &amp;&amp; xAxis != null) {</span>
+<span class="fc" id="L168">		double yAxisX = leftMargin;</span>
+<span class="pc bpc" id="L169" title="1 of 4 branches missed.">		if (orientation != ChartDiagram.Orientation.HORIZONTAL &amp;&amp; xAxis != null) {</span>
 			// Check if X-axis range includes zero
-<span class="fc bfc" id="L170" title="All 4 branches covered.">			if (xAxis.getMin() &lt;= 0 &amp;&amp; xAxis.getMax() &gt;= 0) {</span>
+<span class="fc bfc" id="L171" title="All 4 branches covered.">			if (xAxis.getMin() &lt;= 0 &amp;&amp; xAxis.getMax() &gt;= 0) {</span>
 				// Calculate X position of zero
-<span class="fc" id="L172">				final double zeroX = xAxis.valueToPixel(0, 0, plotWidth);</span>
-<span class="fc" id="L173">				yAxisX = leftMargin + zeroX;</span>
+<span class="fc" id="L173">				final double zeroX = xAxis.valueToPixel(0, 0, plotWidth);</span>
+<span class="fc" id="L174">				yAxisX = leftMargin + zeroX;</span>
 			}
 		}
 
 		// Draw axes based on orientation
-<span class="fc bfc" id="L178" title="All 2 branches covered.">		if (orientation == ChartDiagram.Orientation.HORIZONTAL) {</span>
+<span class="fc bfc" id="L179" title="All 2 branches covered.">		if (orientation == ChartDiagram.Orientation.HORIZONTAL) {</span>
 			// For horizontal bars: categories on left (vertical), numeric on bottom (horizontal)
 			// xAxisLabels = categories (draw vertically on left)
 			// yAxis = numeric (draw horizontally at bottom)
-<span class="fc" id="L182">			drawXAxis(ug.apply(UTranslate.dx(leftMargin).compose(UTranslate.dy(topMargin))), plotHeight,</span>
+<span class="fc" id="L183">			drawXAxis(ug.apply(UTranslate.dx(leftMargin).compose(UTranslate.dy(topMargin))), plotHeight,</span>
 					plotHeight, lineColor, fontColor);
-<span class="fc" id="L184">			drawYAxisHorizontally(ug.apply(UTranslate.dx(leftMargin).compose(UTranslate.dy(topMargin + plotHeight))), plotWidth,</span>
+<span class="fc" id="L185">			drawYAxisHorizontally(ug.apply(UTranslate.dx(leftMargin).compose(UTranslate.dy(topMargin + plotHeight))), plotWidth,</span>
 					plotHeight, yAxis, lineColor, fontColor);
 		} else {
 			// For vertical bars: categories on bottom (horizontal), numeric on left (vertical)
 			// xAxisLabels = categories (draw horizontally at bottom)
 			// yAxis = numeric (draw vertically on left)
-<span class="fc" id="L190">			drawYAxis(ug.apply(UTranslate.dx(yAxisX).compose(UTranslate.dy(topMargin))), plotHeight, plotWidth, yAxis, true,</span>
+<span class="fc" id="L191">			drawYAxis(ug.apply(UTranslate.dx(yAxisX).compose(UTranslate.dy(topMargin))), plotHeight, plotWidth, yAxis, true,</span>
 					leftSpace, lineColor, fontColor);
 
-<span class="fc bfc" id="L193" title="All 2 branches covered.">			if (y2Axis != null) {</span>
-<span class="fc" id="L194">				drawYAxis(ug.apply(UTranslate.dx(leftMargin + plotWidth).compose(UTranslate.dy(topMargin))), plotHeight, plotWidth,</span>
-<span class="fc" id="L195">						y2Axis, false, getYAxisSpace(stringBounder, y2Axis), lineColor, fontColor);</span>
+<span class="fc bfc" id="L194" title="All 2 branches covered.">			if (y2Axis != null) {</span>
+<span class="fc" id="L195">				drawYAxis(ug.apply(UTranslate.dx(leftMargin + plotWidth).compose(UTranslate.dy(topMargin))), plotHeight, plotWidth,</span>
+<span class="fc" id="L196">						y2Axis, false, getYAxisSpace(stringBounder, y2Axis), lineColor, fontColor);</span>
 			}
 
-<span class="fc" id="L198">			drawXAxis(ug.apply(UTranslate.dx(leftMargin).compose(UTranslate.dy(xAxisY))), plotWidth,</span>
+<span class="fc" id="L199">			drawXAxis(ug.apply(UTranslate.dx(leftMargin).compose(UTranslate.dy(xAxisY))), plotWidth,</span>
 					plotHeight, lineColor, fontColor);
 		}
 
 		// Draw grid lines (before series data so series draws on top)
-<span class="fc" id="L203">		final UGraphic ugPlot = ug.apply(UTranslate.dx(leftMargin).compose(UTranslate.dy(topMargin)));</span>
-<span class="fc" id="L204">		drawGridLines(ugPlot, plotWidth, plotHeight, lineColor, fontColor);</span>
+<span class="fc" id="L204">		final UGraphic ugPlot = ug.apply(UTranslate.dx(leftMargin).compose(UTranslate.dy(topMargin)));</span>
+<span class="fc" id="L205">		drawGridLines(ugPlot, plotWidth, plotHeight, lineColor, fontColor);</span>
 
 		// Draw series data
-<span class="fc" id="L207">		drawSeries(ugPlot, plotWidth, plotHeight);</span>
+<span class="fc" id="L208">		drawSeries(ugPlot, plotWidth, plotHeight);</span>
 
 		// Draw annotations
-<span class="fc" id="L210">		drawAnnotations(ugPlot, plotWidth, plotHeight, lineColor, fontColor);</span>
+<span class="fc" id="L211">		drawAnnotations(ugPlot, plotWidth, plotHeight, lineColor, fontColor);</span>
 
 		// Draw legend
-<span class="fc" id="L213">		drawLegend(ug, leftMargin, topMargin, plotWidth, plotHeight, lineColor, fontColor);</span>
-<span class="fc" id="L214">	}</span>
+<span class="fc" id="L214">		drawLegend(ug, leftMargin, topMargin, plotWidth, plotHeight, lineColor, fontColor);</span>
+<span class="fc" id="L215">	}</span>
 
 	private void drawYAxis(UGraphic ug, double height, double width, ChartAxis axis, boolean leftSide, double space,
 			HColor lineColor, HColor fontColor) {
 		// Get axis-specific style
-<span class="fc" id="L219">		final Style axisStyle = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L220">			.getMergedStyle(getAxisStyleSignature(false));</span>
+<span class="fc" id="L220">		final Style axisStyle = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L221">			.getMergedStyle(getAxisStyleSignature(false));</span>
 
 		// Extract styled properties
-<span class="fc" id="L223">		final HColor styledLineColor = axisStyle.value(PName.LineColor)</span>
-<span class="fc" id="L224">			.asColor(skinParam.getIHtmlColorSet());</span>
-<span class="fc" id="L225">		final double lineThickness = axisStyle.value(PName.LineThickness)</span>
-<span class="fc" id="L226">			.asDouble();</span>
-<span class="fc" id="L227">		final FontConfiguration fontConfig = axisStyle.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L224">		final HColor styledLineColor = axisStyle.value(PName.LineColor)</span>
+<span class="fc" id="L225">			.asColor(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L226">		final double lineThickness = axisStyle.value(PName.LineThickness)</span>
+<span class="fc" id="L227">			.asDouble();</span>
+<span class="fc" id="L228">		final FontConfiguration fontConfig = axisStyle.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
 
 		// Use styled properties for axis line
-<span class="pc bpc" id="L230" title="1 of 2 branches missed.">		final HColor actualLineColor = styledLineColor != null ? styledLineColor : lineColor;</span>
-<span class="fc" id="L231">		ug = ug.apply(actualLineColor).apply(UStroke.withThickness(lineThickness));</span>
+<span class="pc bpc" id="L231" title="1 of 2 branches missed.">		final HColor actualLineColor = styledLineColor != null ? styledLineColor : lineColor;</span>
+<span class="fc" id="L232">		ug = ug.apply(actualLineColor).apply(UStroke.withThickness(lineThickness));</span>
 
 		// Draw axis line
-<span class="fc" id="L234">		ug.draw(ULine.vline(height));</span>
+<span class="fc" id="L235">		ug.draw(ULine.vline(height));</span>
 
 		// Grid lines are drawn by drawGridLines, at the same ticks
-<span class="fc" id="L237">		final StringBounder stringBounder = ug.getStringBounder();</span>
-<span class="fc bfc" id="L238" title="All 2 branches covered.">		for (ChartTicks.Tick tick : ChartTicks.valueTicks(axis)) {</span>
-<span class="fc" id="L239">			final double y = height * (1.0 - tick.getRatio());</span>
+<span class="fc" id="L238">		final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc bfc" id="L239" title="All 2 branches covered.">		for (ChartTicks.Tick tick : ChartTicks.valueTicks(axis)) {</span>
+<span class="fc" id="L240">			final double y = height * (1.0 - tick.getRatio());</span>
 
 			// Draw tick
-<span class="fc bfc" id="L242" title="All 2 branches covered.">			if (leftSide)</span>
-<span class="fc" id="L243">				ug.apply(UTranslate.dy(y)).draw(ULine.hline(-TICK_SIZE));</span>
+<span class="fc bfc" id="L243" title="All 2 branches covered.">			if (leftSide)</span>
+<span class="fc" id="L244">				ug.apply(UTranslate.dy(y)).draw(ULine.hline(-TICK_SIZE));</span>
 			else
-<span class="fc" id="L245">				ug.apply(UTranslate.dy(y)).draw(ULine.hline(TICK_SIZE));</span>
+<span class="fc" id="L246">				ug.apply(UTranslate.dy(y)).draw(ULine.hline(TICK_SIZE));</span>
 
 			// Draw label
-<span class="fc" id="L248">			final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), tick.getLabel())</span>
-<span class="fc" id="L249">					.create(fontConfig, HorizontalAlignment.RIGHT, skinParam);</span>
-<span class="fc" id="L250">			final double textHeight = textBlock.calculateDimension(stringBounder).getHeight();</span>
+<span class="fc" id="L249">			final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), tick.getLabel())</span>
+<span class="fc" id="L250">					.create(fontConfig, HorizontalAlignment.RIGHT, skinParam);</span>
+<span class="fc" id="L251">			final double textHeight = textBlock.calculateDimension(stringBounder).getHeight();</span>
 
-<span class="fc bfc" id="L252" title="All 2 branches covered.">			if (leftSide) {</span>
-<span class="fc" id="L253">				final double textWidth = textBlock.calculateDimension(stringBounder).getWidth();</span>
-<span class="fc" id="L254">				textBlock.drawU(ug.apply(UTranslate.dx(-TICK_SIZE - textWidth - 5).compose(UTranslate.dy(y - textHeight / 2))));</span>
-<span class="fc" id="L255">			} else {</span>
-<span class="fc" id="L256">				textBlock.drawU(ug.apply(UTranslate.dx(TICK_SIZE + 5).compose(UTranslate.dy(y - textHeight / 2))));</span>
+<span class="fc bfc" id="L253" title="All 2 branches covered.">			if (leftSide) {</span>
+<span class="fc" id="L254">				final double textWidth = textBlock.calculateDimension(stringBounder).getWidth();</span>
+<span class="fc" id="L255">				textBlock.drawU(ug.apply(UTranslate.dx(-TICK_SIZE - textWidth - 5).compose(UTranslate.dy(y - textHeight / 2))));</span>
+<span class="fc" id="L256">			} else {</span>
+<span class="fc" id="L257">				textBlock.drawU(ug.apply(UTranslate.dx(TICK_SIZE + 5).compose(UTranslate.dy(y - textHeight / 2))));</span>
 			}
-<span class="fc" id="L258">		}</span>
+<span class="fc" id="L259">		}</span>
 
 		// Draw axis title
-<span class="pc bpc" id="L261" title="1 of 4 branches missed.">		if (axis.getTitle() != null &amp;&amp; !axis.getTitle().isEmpty()) {</span>
-<span class="fc bfc" id="L262" title="All 2 branches covered.">			if (axis.getLabelPosition() == ChartAxis.LabelPosition.TOP) {</span>
+<span class="pc bpc" id="L262" title="1 of 4 branches missed.">		if (axis.getTitle() != null &amp;&amp; !axis.getTitle().isEmpty()) {</span>
+<span class="fc bfc" id="L263" title="All 2 branches covered.">			if (axis.getLabelPosition() == ChartAxis.LabelPosition.TOP) {</span>
 				// Draw horizontally at top
-<span class="fc" id="L264">				drawHorizontalAxisTitle(ug, axis.getTitle(), height, leftSide, space, true, fontConfig);</span>
+<span class="fc" id="L265">				drawHorizontalAxisTitle(ug, axis.getTitle(), height, leftSide, space, true, fontConfig);</span>
 			} else {
 				// Draw vertically (default)
-<span class="fc" id="L267">				drawVerticalText(ug, axis.getTitle(), height, leftSide, space, fontConfig);</span>
+<span class="fc" id="L268">				drawVerticalText(ug, axis.getTitle(), height, leftSide, space, fontConfig);</span>
 			}
 		}
-<span class="fc" id="L270">	}</span>
+<span class="fc" id="L271">	}</span>
 
 	// Space between a vertical value axis and the edge of the plot area, on its side.
 	// It holds the tick (TICK_SIZE), a 5 px gap, the widest tick label and 6 px before the
@@ -276,17 +277,17 @@ public class ChartRenderer {
 	// &quot;-20&quot;) keep their former layout; wider labels, such as &quot;70000&quot;, used to run under
 	// the title (#2618)
 	private double getYAxisSpace(StringBounder stringBounder, ChartAxis axis) {
-<span class="pc bpc" id="L279" title="1 of 4 branches missed.">		if (axis == null || orientation == ChartDiagram.Orientation.HORIZONTAL)</span>
-<span class="fc" id="L280">			return AXIS_LABEL_SPACE;</span>
-<span class="fc" id="L281">		final FontConfiguration fontConfig = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L282">				.getMergedStyle(getAxisStyleSignature(false)).getFontConfiguration(skinParam.getIHtmlColorSet());</span>
-<span class="fc" id="L283">		double labelWidth = 0;</span>
-<span class="fc bfc" id="L284" title="All 2 branches covered.">		for (ChartTicks.Tick tick : ChartTicks.valueTicks(axis)) {</span>
-<span class="fc" id="L285">			final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), tick.getLabel())</span>
-<span class="fc" id="L286">					.create(fontConfig, HorizontalAlignment.RIGHT, skinParam);</span>
-<span class="fc" id="L287">			labelWidth = Math.max(labelWidth, textBlock.calculateDimension(stringBounder).getWidth());</span>
-<span class="fc" id="L288">		}</span>
-<span class="fc" id="L289">		return Math.max(AXIS_LABEL_SPACE, TICK_SIZE + 5 + labelWidth + 6);</span>
+<span class="pc bpc" id="L280" title="1 of 4 branches missed.">		if (axis == null || orientation == ChartDiagram.Orientation.HORIZONTAL)</span>
+<span class="fc" id="L281">			return AXIS_LABEL_SPACE;</span>
+<span class="fc" id="L282">		final FontConfiguration fontConfig = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L283">				.getMergedStyle(getAxisStyleSignature(false)).getFontConfiguration(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L284">		double labelWidth = 0;</span>
+<span class="fc bfc" id="L285" title="All 2 branches covered.">		for (ChartTicks.Tick tick : ChartTicks.valueTicks(axis)) {</span>
+<span class="fc" id="L286">			final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), tick.getLabel())</span>
+<span class="fc" id="L287">					.create(fontConfig, HorizontalAlignment.RIGHT, skinParam);</span>
+<span class="fc" id="L288">			labelWidth = Math.max(labelWidth, textBlock.calculateDimension(stringBounder).getWidth());</span>
+<span class="fc" id="L289">		}</span>
+<span class="fc" id="L290">		return Math.max(AXIS_LABEL_SPACE, TICK_SIZE + 5 + labelWidth + 6);</span>
 	}
 
 	private void drawVerticalText(UGraphic ug, String text, double height, boolean leftSide, double space,
@@ -294,217 +295,217 @@ public class ChartRenderer {
 		// Use the provided font configuration (same as tick labels)
 		// Left axis (Y): 90 degrees (reads from bottom to top)
 		// Right axis (Y2): 270 degrees (reads from top to bottom)
-<span class="fc bfc" id="L297" title="All 2 branches covered.">		final int orientation = leftSide ? 90 : 270;</span>
-<span class="fc" id="L298">		final UText utext = UText.build(text, axisFontConfig).withOrientation(orientation);</span>
+<span class="fc bfc" id="L298" title="All 2 branches covered.">		final int orientation = leftSide ? 90 : 270;</span>
+<span class="fc" id="L299">		final UText utext = UText.build(text, axisFontConfig).withOrientation(orientation);</span>
 
 		// Calculate dimensions of the text using the axis font
-<span class="fc" id="L301">		final UFont font = axisFontConfig.getFont();</span>
-<span class="fc" id="L302">		final double textWidth = ug.getStringBounder().calculateDimension(font, text).getWidth();</span>
-<span class="fc" id="L303">		final double textHeight = ug.getStringBounder().calculateDimension(font, text).getHeight();</span>
+<span class="fc" id="L302">		final UFont font = axisFontConfig.getFont();</span>
+<span class="fc" id="L303">		final double textWidth = ug.getStringBounder().calculateDimension(font, text).getWidth();</span>
+<span class="fc" id="L304">		final double textHeight = ug.getStringBounder().calculateDimension(font, text).getHeight();</span>
 
 		// Position the rotated text centered vertically along the axis
 		// When rotated 90°, the baseline is the rotation point
 		// The text width becomes the vertical span after rotation
 		// To center: baseline should be at (height/2 + textWidth/2) for 90° or (height/2 - textWidth/2) for 270°
 		// Add extra spacing (10 pixels) to move labels further from the axis
-<span class="fc" id="L310">		final double extraSpacing = 10;</span>
-<span class="fc bfc" id="L311" title="All 2 branches covered.">		final double xPos = leftSide ? -space + textHeight / 2 - extraSpacing : space - textHeight / 2 + extraSpacing;</span>
+<span class="fc" id="L311">		final double extraSpacing = 10;</span>
+<span class="fc bfc" id="L312" title="All 2 branches covered.">		final double xPos = leftSide ? -space + textHeight / 2 - extraSpacing : space - textHeight / 2 + extraSpacing;</span>
 		// For 90° (left): baseline at top of text, so position at center + half width to center the text
 		// For 270° (right): baseline at bottom of text, so position at center - half width to center the text
-<span class="fc bfc" id="L314" title="All 2 branches covered.">		final double yPos = leftSide ? (height / 2 + textWidth / 2) : (height / 2 - textWidth / 2);</span>
+<span class="fc bfc" id="L315" title="All 2 branches covered.">		final double yPos = leftSide ? (height / 2 + textWidth / 2) : (height / 2 - textWidth / 2);</span>
 
-<span class="fc" id="L316">		ug.apply(UTranslate.dx(xPos).compose(UTranslate.dy(yPos))).draw(utext);</span>
-<span class="fc" id="L317">	}</span>
+<span class="fc" id="L317">		ug.apply(UTranslate.dx(xPos).compose(UTranslate.dy(yPos))).draw(utext);</span>
+<span class="fc" id="L318">	}</span>
 
 	private void drawHorizontalAxisTitle(UGraphic ug, String text, double height, boolean leftSide, double space,
 			boolean isVerticalAxis, FontConfiguration axisFontConfig) {
 		// Use the provided font configuration (same as tick labels)
-<span class="fc" id="L322">		final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), text)</span>
-<span class="fc" id="L323">				.create(axisFontConfig, HorizontalAlignment.CENTER, skinParam);</span>
-<span class="fc" id="L324">		final double textWidth = textBlock.calculateDimension(ug.getStringBounder()).getWidth();</span>
-<span class="fc" id="L325">		final double textHeight = textBlock.calculateDimension(ug.getStringBounder()).getHeight();</span>
+<span class="fc" id="L323">		final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), text)</span>
+<span class="fc" id="L324">				.create(axisFontConfig, HorizontalAlignment.CENTER, skinParam);</span>
+<span class="fc" id="L325">		final double textWidth = textBlock.calculateDimension(ug.getStringBounder()).getWidth();</span>
+<span class="fc" id="L326">		final double textHeight = textBlock.calculateDimension(ug.getStringBounder()).getHeight();</span>
 
-<span class="pc bpc" id="L327" title="1 of 2 branches missed.">		if (isVerticalAxis) {</span>
+<span class="pc bpc" id="L328" title="1 of 2 branches missed.">		if (isVerticalAxis) {</span>
 			// For vertical axis with label at top
-<span class="pc bpc" id="L329" title="1 of 2 branches missed.">			final double xPos = leftSide ? -space / 2 - textWidth / 2 : space / 2 - textWidth / 2;</span>
-<span class="fc" id="L330">			final double yPos = -textHeight - 15; // Position higher above the axis</span>
-<span class="fc" id="L331">			textBlock.drawU(ug.apply(UTranslate.dx(xPos).compose(UTranslate.dy(yPos))));</span>
-<span class="fc" id="L332">		} else {</span>
+<span class="pc bpc" id="L330" title="1 of 2 branches missed.">			final double xPos = leftSide ? -space / 2 - textWidth / 2 : space / 2 - textWidth / 2;</span>
+<span class="fc" id="L331">			final double yPos = -textHeight - 15; // Position higher above the axis</span>
+<span class="fc" id="L332">			textBlock.drawU(ug.apply(UTranslate.dx(xPos).compose(UTranslate.dy(yPos))));</span>
+<span class="fc" id="L333">		} else {</span>
 			// For horizontal axis with label at right
-<span class="nc" id="L334">			final double xPos = height + 10; // Position to the right</span>
-<span class="nc" id="L335">			final double yPos = -textHeight / 2;</span>
-<span class="nc" id="L336">			textBlock.drawU(ug.apply(UTranslate.dx(xPos).compose(UTranslate.dy(yPos))));</span>
+<span class="nc" id="L335">			final double xPos = height + 10; // Position to the right</span>
+<span class="nc" id="L336">			final double yPos = -textHeight / 2;</span>
+<span class="nc" id="L337">			textBlock.drawU(ug.apply(UTranslate.dx(xPos).compose(UTranslate.dy(yPos))));</span>
 		}
-<span class="fc" id="L338">	}</span>
+<span class="fc" id="L339">	}</span>
 
 	private void drawXAxis(UGraphic ug, double width, double height, HColor lineColor, HColor fontColor) {
 		// For horizontal orientation, draw category labels vertically on the left
-<span class="fc bfc" id="L342" title="All 2 branches covered.">		if (orientation == ChartDiagram.Orientation.HORIZONTAL) {</span>
-<span class="fc" id="L343">			drawCategoriesVerticallyOnLeft(ug, height, lineColor, fontColor);</span>
-<span class="fc" id="L344">			return;</span>
+<span class="fc bfc" id="L343" title="All 2 branches covered.">		if (orientation == ChartDiagram.Orientation.HORIZONTAL) {</span>
+<span class="fc" id="L344">			drawCategoriesVerticallyOnLeft(ug, height, lineColor, fontColor);</span>
+<span class="fc" id="L345">			return;</span>
 		}
 
 		// Get axis-specific style
-<span class="fc" id="L348">		final Style axisStyle = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L349">			.getMergedStyle(getAxisStyleSignature(true));</span>
+<span class="fc" id="L349">		final Style axisStyle = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L350">			.getMergedStyle(getAxisStyleSignature(true));</span>
 
 		// Extract styled properties
-<span class="fc" id="L352">		final HColor styledLineColor = axisStyle.value(PName.LineColor)</span>
-<span class="fc" id="L353">			.asColor(skinParam.getIHtmlColorSet());</span>
-<span class="fc" id="L354">		final double lineThickness = axisStyle.value(PName.LineThickness)</span>
-<span class="fc" id="L355">			.asDouble();</span>
-<span class="fc" id="L356">		final FontConfiguration fontConfig = axisStyle.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L353">		final HColor styledLineColor = axisStyle.value(PName.LineColor)</span>
+<span class="fc" id="L354">			.asColor(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L355">		final double lineThickness = axisStyle.value(PName.LineThickness)</span>
+<span class="fc" id="L356">			.asDouble();</span>
+<span class="fc" id="L357">		final FontConfiguration fontConfig = axisStyle.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
 
 		// Use styled properties for axis line
-<span class="pc bpc" id="L359" title="1 of 2 branches missed.">		final HColor actualLineColor = styledLineColor != null ? styledLineColor : lineColor;</span>
-<span class="fc" id="L360">		ug = ug.apply(actualLineColor).apply(UStroke.withThickness(lineThickness));</span>
+<span class="pc bpc" id="L360" title="1 of 2 branches missed.">		final HColor actualLineColor = styledLineColor != null ? styledLineColor : lineColor;</span>
+<span class="fc" id="L361">		ug = ug.apply(actualLineColor).apply(UStroke.withThickness(lineThickness));</span>
 
 		// Draw axis line
-<span class="fc" id="L363">		ug.draw(ULine.hline(width));</span>
+<span class="fc" id="L364">		ug.draw(ULine.hline(width));</span>
 
 		// Draw labels (only if we have categorical x-axis labels)
-<span class="fc" id="L366">		final StringBounder stringBounder = ug.getStringBounder();</span>
-<span class="fc bfc" id="L367" title="All 2 branches covered.">		if (!xAxisLabels.isEmpty()) {</span>
-<span class="fc" id="L368">			final double categoryWidth = width / xAxisLabels.size();</span>
+<span class="fc" id="L367">		final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc bfc" id="L368" title="All 2 branches covered.">		if (!xAxisLabels.isEmpty()) {</span>
+<span class="fc" id="L369">			final double categoryWidth = width / xAxisLabels.size();</span>
 
 		// Determine which labels to show based on spacing
-<span class="pc bpc" id="L371" title="1 of 4 branches missed.">		final int spacing = (xAxisTickSpacing != null &amp;&amp; xAxisTickSpacing &gt; 0) ? xAxisTickSpacing : 1;</span>
+<span class="pc bpc" id="L372" title="1 of 4 branches missed.">		final int spacing = (xAxisTickSpacing != null &amp;&amp; xAxisTickSpacing &gt; 0) ? xAxisTickSpacing : 1;</span>
 
 		// Draw ticks and labels at category centers
-<span class="fc bfc" id="L374" title="All 2 branches covered.">		for (int i = 0; i &lt; xAxisLabels.size(); i++) {</span>
-<span class="fc" id="L375">			final double labelX = (i + 0.5) * categoryWidth; // Center position for labels</span>
+<span class="fc bfc" id="L375" title="All 2 branches covered.">		for (int i = 0; i &lt; xAxisLabels.size(); i++) {</span>
+<span class="fc" id="L376">			final double labelX = (i + 0.5) * categoryWidth; // Center position for labels</span>
 
 			// Only draw tick and label every N positions based on spacing
-<span class="fc bfc" id="L378" title="All 2 branches covered.">			if (i % spacing == 0) {</span>
+<span class="fc bfc" id="L379" title="All 2 branches covered.">			if (i % spacing == 0) {</span>
 				// Draw tick at label position
-<span class="fc" id="L380">				ug.apply(UTranslate.dx(labelX)).draw(ULine.vline(TICK_SIZE));</span>
+<span class="fc" id="L381">				ug.apply(UTranslate.dx(labelX)).draw(ULine.vline(TICK_SIZE));</span>
 
 				// Draw label
-<span class="fc" id="L383">				final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), xAxisLabels.get(i))</span>
-<span class="fc" id="L384">						.create(fontConfig, HorizontalAlignment.CENTER, skinParam);</span>
-<span class="fc" id="L385">				final double textWidth = textBlock.calculateDimension(stringBounder).getWidth();</span>
-<span class="fc" id="L386">				textBlock.drawU(ug.apply(UTranslate.dx(labelX - textWidth / 2).compose(UTranslate.dy(TICK_SIZE + 5))));</span>
+<span class="fc" id="L384">				final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), xAxisLabels.get(i))</span>
+<span class="fc" id="L385">						.create(fontConfig, HorizontalAlignment.CENTER, skinParam);</span>
+<span class="fc" id="L386">				final double textWidth = textBlock.calculateDimension(stringBounder).getWidth();</span>
+<span class="fc" id="L387">				textBlock.drawU(ug.apply(UTranslate.dx(labelX - textWidth / 2).compose(UTranslate.dy(TICK_SIZE + 5))));</span>
 			}
 		}
 
 		// Draw X-axis title if present
-<span class="pc bpc" id="L391" title="1 of 4 branches missed.">		if (xAxisTitle != null &amp;&amp; !xAxisTitle.isEmpty()) {</span>
-<span class="fc bfc" id="L392" title="All 2 branches covered.">			if (xAxisLabelPosition == ChartAxis.LabelPosition.RIGHT) {</span>
+<span class="pc bpc" id="L392" title="1 of 4 branches missed.">		if (xAxisTitle != null &amp;&amp; !xAxisTitle.isEmpty()) {</span>
+<span class="fc bfc" id="L393" title="All 2 branches covered.">			if (xAxisLabelPosition == ChartAxis.LabelPosition.RIGHT) {</span>
 				// Draw at the right end of the axis
-<span class="fc" id="L394">				final TextBlock titleBlock = Display.getWithNewlines(skinParam.getPragma(), xAxisTitle)</span>
-<span class="fc" id="L395">						.create(fontConfig, HorizontalAlignment.LEFT, skinParam);</span>
-<span class="fc" id="L396">				final double textHeight = titleBlock.calculateDimension(stringBounder).getHeight();</span>
-<span class="fc" id="L397">				titleBlock.drawU(ug.apply(UTranslate.dx(width + 10).compose(UTranslate.dy(-textHeight / 2))));</span>
-<span class="fc" id="L398">			} else {</span>
+<span class="fc" id="L395">				final TextBlock titleBlock = Display.getWithNewlines(skinParam.getPragma(), xAxisTitle)</span>
+<span class="fc" id="L396">						.create(fontConfig, HorizontalAlignment.LEFT, skinParam);</span>
+<span class="fc" id="L397">				final double textHeight = titleBlock.calculateDimension(stringBounder).getHeight();</span>
+<span class="fc" id="L398">				titleBlock.drawU(ug.apply(UTranslate.dx(width + 10).compose(UTranslate.dy(-textHeight / 2))));</span>
+<span class="fc" id="L399">			} else {</span>
 				// Draw centered below the axis (default)
-<span class="fc" id="L400">				final TextBlock titleBlock = Display.getWithNewlines(skinParam.getPragma(), xAxisTitle)</span>
-<span class="fc" id="L401">						.create(fontConfig, HorizontalAlignment.CENTER, skinParam);</span>
-<span class="fc" id="L402">				final double titleWidth = titleBlock.calculateDimension(stringBounder).getWidth();</span>
-<span class="fc" id="L403">				final double titleY = TICK_SIZE + 25; // Position below the labels</span>
-<span class="fc" id="L404">				titleBlock.drawU(ug.apply(UTranslate.dx(width / 2 - titleWidth / 2).compose(UTranslate.dy(titleY))));</span>
+<span class="fc" id="L401">				final TextBlock titleBlock = Display.getWithNewlines(skinParam.getPragma(), xAxisTitle)</span>
+<span class="fc" id="L402">						.create(fontConfig, HorizontalAlignment.CENTER, skinParam);</span>
+<span class="fc" id="L403">				final double titleWidth = titleBlock.calculateDimension(stringBounder).getWidth();</span>
+<span class="fc" id="L404">				final double titleY = TICK_SIZE + 25; // Position below the labels</span>
+<span class="fc" id="L405">				titleBlock.drawU(ug.apply(UTranslate.dx(width / 2 - titleWidth / 2).compose(UTranslate.dy(titleY))));</span>
 			}
 		}
-<span class="pc bpc" id="L407" title="1 of 2 branches missed.">		} else if (xAxis != null) {</span>
+<span class="pc bpc" id="L408" title="1 of 2 branches missed.">		} else if (xAxis != null) {</span>
 			// Draw numeric x-axis ticks for coordinate-pair mode
-<span class="fc bfc" id="L409" title="All 2 branches covered.">			for (ChartTicks.Tick tick : ChartTicks.numericTicks(xAxis, xAxisTickSpacing)) {</span>
-<span class="fc" id="L410">				final double x = xAxis.valueToPixel(tick.getValue(), 0, width);</span>
+<span class="fc bfc" id="L410" title="All 2 branches covered.">			for (ChartTicks.Tick tick : ChartTicks.numericTicks(xAxis, xAxisTickSpacing)) {</span>
+<span class="fc" id="L411">				final double x = xAxis.valueToPixel(tick.getValue(), 0, width);</span>
 
 				// Draw tick mark
-<span class="fc" id="L413">				ug.apply(UTranslate.dx(x)).draw(ULine.vline(TICK_SIZE));</span>
+<span class="fc" id="L414">				ug.apply(UTranslate.dx(x)).draw(ULine.vline(TICK_SIZE));</span>
 
 				// Draw label
-<span class="fc" id="L416">				final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), tick.getLabel())</span>
-<span class="fc" id="L417">						.create(fontConfig, HorizontalAlignment.CENTER, skinParam);</span>
-<span class="fc" id="L418">				final double textWidth = textBlock.calculateDimension(stringBounder).getWidth();</span>
-<span class="fc" id="L419">				textBlock.drawU(ug.apply(UTranslate.dx(x - textWidth / 2).compose(UTranslate.dy(TICK_SIZE + 5))));</span>
-<span class="fc" id="L420">			}</span>
+<span class="fc" id="L417">				final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), tick.getLabel())</span>
+<span class="fc" id="L418">						.create(fontConfig, HorizontalAlignment.CENTER, skinParam);</span>
+<span class="fc" id="L419">				final double textWidth = textBlock.calculateDimension(stringBounder).getWidth();</span>
+<span class="fc" id="L420">				textBlock.drawU(ug.apply(UTranslate.dx(x - textWidth / 2).compose(UTranslate.dy(TICK_SIZE + 5))));</span>
+<span class="fc" id="L421">			}</span>
 
 			// Draw X-axis title if present
-<span class="pc bpc" id="L423" title="1 of 4 branches missed.">			if (xAxisTitle != null &amp;&amp; !xAxisTitle.isEmpty()) {</span>
-<span class="pc bpc" id="L424" title="1 of 2 branches missed.">				if (xAxisLabelPosition == ChartAxis.LabelPosition.RIGHT) {</span>
+<span class="pc bpc" id="L424" title="1 of 4 branches missed.">			if (xAxisTitle != null &amp;&amp; !xAxisTitle.isEmpty()) {</span>
+<span class="pc bpc" id="L425" title="1 of 2 branches missed.">				if (xAxisLabelPosition == ChartAxis.LabelPosition.RIGHT) {</span>
 					// Draw at the right end of the axis
-<span class="nc" id="L426">					final TextBlock titleBlock = Display.getWithNewlines(skinParam.getPragma(), xAxisTitle)</span>
-<span class="nc" id="L427">							.create(fontConfig, HorizontalAlignment.LEFT, skinParam);</span>
-<span class="nc" id="L428">					final double textHeight = titleBlock.calculateDimension(stringBounder).getHeight();</span>
-<span class="nc" id="L429">					titleBlock.drawU(ug.apply(UTranslate.dx(width + 10).compose(UTranslate.dy(-textHeight / 2))));</span>
-<span class="nc" id="L430">				} else {</span>
+<span class="nc" id="L427">					final TextBlock titleBlock = Display.getWithNewlines(skinParam.getPragma(), xAxisTitle)</span>
+<span class="nc" id="L428">							.create(fontConfig, HorizontalAlignment.LEFT, skinParam);</span>
+<span class="nc" id="L429">					final double textHeight = titleBlock.calculateDimension(stringBounder).getHeight();</span>
+<span class="nc" id="L430">					titleBlock.drawU(ug.apply(UTranslate.dx(width + 10).compose(UTranslate.dy(-textHeight / 2))));</span>
+<span class="nc" id="L431">				} else {</span>
 					// Draw centered below the axis (default)
-<span class="fc" id="L432">					final TextBlock titleBlock = Display.getWithNewlines(skinParam.getPragma(), xAxisTitle)</span>
-<span class="fc" id="L433">							.create(fontConfig, HorizontalAlignment.CENTER, skinParam);</span>
-<span class="fc" id="L434">					final double titleWidth = titleBlock.calculateDimension(stringBounder).getWidth();</span>
-<span class="fc" id="L435">					final double titleY = TICK_SIZE + 25; // Position below the labels</span>
-<span class="fc" id="L436">					titleBlock.drawU(ug.apply(UTranslate.dx(width / 2 - titleWidth / 2).compose(UTranslate.dy(titleY))));</span>
+<span class="fc" id="L433">					final TextBlock titleBlock = Display.getWithNewlines(skinParam.getPragma(), xAxisTitle)</span>
+<span class="fc" id="L434">							.create(fontConfig, HorizontalAlignment.CENTER, skinParam);</span>
+<span class="fc" id="L435">					final double titleWidth = titleBlock.calculateDimension(stringBounder).getWidth();</span>
+<span class="fc" id="L436">					final double titleY = TICK_SIZE + 25; // Position below the labels</span>
+<span class="fc" id="L437">					titleBlock.drawU(ug.apply(UTranslate.dx(width / 2 - titleWidth / 2).compose(UTranslate.dy(titleY))));</span>
 				}
 			}
 		} // Close the if (!xAxisLabels.isEmpty()) / else if
-<span class="fc" id="L440">	}</span>
+<span class="fc" id="L441">	}</span>
 
 	private void drawCategoriesVerticallyOnLeft(UGraphic ug, double height, HColor lineColor, HColor fontColor) {
 		// Draw vertical axis line on the left
-<span class="fc" id="L444">		ug.draw(ULine.vline(height));</span>
+<span class="fc" id="L445">		ug.draw(ULine.vline(height));</span>
 
-<span class="pc bpc" id="L446" title="1 of 2 branches missed.">		if (xAxisLabels.isEmpty())</span>
-<span class="nc" id="L447">			return;</span>
+<span class="pc bpc" id="L447" title="1 of 2 branches missed.">		if (xAxisLabels.isEmpty())</span>
+<span class="nc" id="L448">			return;</span>
 
-<span class="fc" id="L449">		final UFont font = UFontFactory.sansSerif(10);</span>
-<span class="fc" id="L450">		final FontConfiguration fontConfig = FontConfiguration.create(font, fontColor, fontColor, null);</span>
-<span class="fc" id="L451">		final double categoryHeight = height / xAxisLabels.size();</span>
+<span class="fc" id="L450">		final UFont font = UFontFactory.sansSerif(10);</span>
+<span class="fc" id="L451">		final FontConfiguration fontConfig = FontConfiguration.create(font, fontColor, fontColor, null);</span>
+<span class="fc" id="L452">		final double categoryHeight = height / xAxisLabels.size();</span>
 
-<span class="fc bfc" id="L453" title="All 2 branches covered.">		for (int i = 0; i &lt; xAxisLabels.size(); i++) {</span>
-<span class="fc" id="L454">			final double y = (i + 0.5) * categoryHeight;</span>
+<span class="fc bfc" id="L454" title="All 2 branches covered.">		for (int i = 0; i &lt; xAxisLabels.size(); i++) {</span>
+<span class="fc" id="L455">			final double y = (i + 0.5) * categoryHeight;</span>
 
 			// Draw tick mark pointing left
-<span class="fc" id="L457">			ug.apply(UTranslate.dx(-TICK_SIZE).compose(UTranslate.dy(y))).draw(ULine.hline(TICK_SIZE));</span>
+<span class="fc" id="L458">			ug.apply(UTranslate.dx(-TICK_SIZE).compose(UTranslate.dy(y))).draw(ULine.hline(TICK_SIZE));</span>
 
 			// Draw label to the left of the tick
-<span class="fc" id="L460">			final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), xAxisLabels.get(i))</span>
-<span class="fc" id="L461">					.create(fontConfig, HorizontalAlignment.RIGHT, skinParam);</span>
-<span class="fc" id="L462">			final double textHeight = textBlock.calculateDimension(ug.getStringBounder()).getHeight();</span>
-<span class="fc" id="L463">			final double textWidth = textBlock.calculateDimension(ug.getStringBounder()).getWidth();</span>
-<span class="fc" id="L464">			textBlock.drawU(ug.apply(UTranslate.dx(-TICK_SIZE - textWidth - 5).compose(UTranslate.dy(y - textHeight / 2))));</span>
+<span class="fc" id="L461">			final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), xAxisLabels.get(i))</span>
+<span class="fc" id="L462">					.create(fontConfig, HorizontalAlignment.RIGHT, skinParam);</span>
+<span class="fc" id="L463">			final double textHeight = textBlock.calculateDimension(ug.getStringBounder()).getHeight();</span>
+<span class="fc" id="L464">			final double textWidth = textBlock.calculateDimension(ug.getStringBounder()).getWidth();</span>
+<span class="fc" id="L465">			textBlock.drawU(ug.apply(UTranslate.dx(-TICK_SIZE - textWidth - 5).compose(UTranslate.dy(y - textHeight / 2))));</span>
 		}
-<span class="fc" id="L466">	}</span>
+<span class="fc" id="L467">	}</span>
 
 	private void drawYAxisHorizontally(UGraphic ug, double width, double height, ChartAxis axis, HColor lineColor,
 			HColor fontColor) {
 		// Draw horizontal axis line
-<span class="fc" id="L471">		ug.draw(ULine.hline(width));</span>
+<span class="fc" id="L472">		ug.draw(ULine.hline(width));</span>
 
 		// Draw ticks and labels
-<span class="fc" id="L474">		final UFont font = UFontFactory.sansSerif(10);</span>
-<span class="fc" id="L475">		final FontConfiguration fontConfig = FontConfiguration.create(font, fontColor, fontColor, null);</span>
+<span class="fc" id="L475">		final UFont font = UFontFactory.sansSerif(10);</span>
+<span class="fc" id="L476">		final FontConfiguration fontConfig = FontConfiguration.create(font, fontColor, fontColor, null);</span>
 
 		// Calculate grid line color (lighter than axis color)
-<span class="fc" id="L478">		HColor gridColor = lineColor;</span>
+<span class="fc" id="L479">		HColor gridColor = lineColor;</span>
 		try {
-<span class="fc" id="L480">			gridColor = skinParam.getIHtmlColorSet().getColor(&quot;#D0D0D0&quot;);</span>
-<span class="nc" id="L481">		} catch (Exception e) {</span>
+<span class="fc" id="L481">			gridColor = skinParam.getIHtmlColorSet().getColor(&quot;#D0D0D0&quot;);</span>
+<span class="nc" id="L482">		} catch (Exception e) {</span>
 			// Use default line color
-<span class="fc" id="L483">		}</span>
+<span class="fc" id="L484">		}</span>
 
 		// Use automatic ticks (similar to vertical Y-axis logic)
-<span class="fc bfc" id="L486" title="All 2 branches covered.">		for (ChartTicks.Tick tick : ChartTicks.horizontalValueTicks(axis)) {</span>
-<span class="fc" id="L487">			final double x = width * tick.getRatio();</span>
+<span class="fc bfc" id="L487" title="All 2 branches covered.">		for (ChartTicks.Tick tick : ChartTicks.horizontalValueTicks(axis)) {</span>
+<span class="fc" id="L488">			final double x = width * tick.getRatio();</span>
 
 			// Draw tick mark pointing down
-<span class="fc" id="L490">			ug.apply(UTranslate.dx(x)).draw(ULine.vline(TICK_SIZE));</span>
+<span class="fc" id="L491">			ug.apply(UTranslate.dx(x)).draw(ULine.vline(TICK_SIZE));</span>
 
 			// Draw label below the tick
-<span class="fc" id="L493">			final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), tick.getLabel())</span>
-<span class="fc" id="L494">					.create(fontConfig, HorizontalAlignment.CENTER, skinParam);</span>
-<span class="fc" id="L495">			final double textWidth = textBlock.calculateDimension(ug.getStringBounder()).getWidth();</span>
-<span class="fc" id="L496">			textBlock.drawU(ug.apply(UTranslate.dx(x - textWidth / 2).compose(UTranslate.dy(TICK_SIZE + 5))));</span>
-<span class="fc" id="L497">		}</span>
+<span class="fc" id="L494">			final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), tick.getLabel())</span>
+<span class="fc" id="L495">					.create(fontConfig, HorizontalAlignment.CENTER, skinParam);</span>
+<span class="fc" id="L496">			final double textWidth = textBlock.calculateDimension(ug.getStringBounder()).getWidth();</span>
+<span class="fc" id="L497">			textBlock.drawU(ug.apply(UTranslate.dx(x - textWidth / 2).compose(UTranslate.dy(TICK_SIZE + 5))));</span>
+<span class="fc" id="L498">		}</span>
 
 		// Draw axis title if present
-<span class="pc bpc" id="L500" title="2 of 4 branches missed.">		if (axis.getTitle() != null &amp;&amp; !axis.getTitle().isEmpty()) {</span>
-<span class="nc" id="L501">			final TextBlock titleBlock = Display.getWithNewlines(skinParam.getPragma(), axis.getTitle())</span>
-<span class="nc" id="L502">					.create(fontConfig, HorizontalAlignment.CENTER, skinParam);</span>
-<span class="nc" id="L503">			final double titleWidth = titleBlock.calculateDimension(ug.getStringBounder()).getWidth();</span>
-<span class="nc" id="L504">			final double titleY = TICK_SIZE + 25;</span>
-<span class="nc" id="L505">			titleBlock.drawU(ug.apply(UTranslate.dx(width / 2 - titleWidth / 2).compose(UTranslate.dy(titleY))));</span>
+<span class="pc bpc" id="L501" title="2 of 4 branches missed.">		if (axis.getTitle() != null &amp;&amp; !axis.getTitle().isEmpty()) {</span>
+<span class="nc" id="L502">			final TextBlock titleBlock = Display.getWithNewlines(skinParam.getPragma(), axis.getTitle())</span>
+<span class="nc" id="L503">					.create(fontConfig, HorizontalAlignment.CENTER, skinParam);</span>
+<span class="nc" id="L504">			final double titleWidth = titleBlock.calculateDimension(ug.getStringBounder()).getWidth();</span>
+<span class="nc" id="L505">			final double titleY = TICK_SIZE + 25;</span>
+<span class="nc" id="L506">			titleBlock.drawU(ug.apply(UTranslate.dx(width / 2 - titleWidth / 2).compose(UTranslate.dy(titleY))));</span>
 		}
-<span class="fc" id="L507">	}</span>
+<span class="fc" id="L508">	}</span>
 
 	private void drawGridLines(UGraphic ug, double plotWidth, double plotHeight, HColor lineColor, HColor fontColor) {
 		// Every grid line falls on a tick of its own axis (#2636). Here, as everywhere in
@@ -517,721 +518,721 @@ public class ChartRenderer {
 		//   five automatic intervals; a horizontal chart only draws the automatic ones)
 		// UGraphic ug is at plot origin (leftMargin, topMargin)
 
-<span class="pc bpc" id="L520" title="1 of 2 branches missed.">		if (yAxis == null)</span>
-<span class="nc" id="L521">			return;</span>
+<span class="pc bpc" id="L521" title="1 of 2 branches missed.">		if (yAxis == null)</span>
+<span class="nc" id="L522">			return;</span>
 
 		// Get grid style
-<span class="fc" id="L524">		final Style gridStyle = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L525">			.getMergedStyle(getGridStyleSignature());</span>
+<span class="fc" id="L525">		final Style gridStyle = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L526">			.getMergedStyle(getGridStyleSignature());</span>
 
 		// Extract grid properties
-<span class="fc" id="L528">		HColor gridColor = gridStyle.value(PName.LineColor)</span>
-<span class="fc" id="L529">			.asColor(skinParam.getIHtmlColorSet());</span>
-<span class="pc bpc" id="L530" title="1 of 2 branches missed.">		if (gridColor == null) {</span>
+<span class="fc" id="L529">		HColor gridColor = gridStyle.value(PName.LineColor)</span>
+<span class="fc" id="L530">			.asColor(skinParam.getIHtmlColorSet());</span>
+<span class="pc bpc" id="L531" title="1 of 2 branches missed.">		if (gridColor == null) {</span>
 			try {
-<span class="nc" id="L532">				gridColor = skinParam.getIHtmlColorSet().getColor(&quot;#D0D0D0&quot;);</span>
-<span class="nc" id="L533">			} catch (Exception e) {</span>
-<span class="nc" id="L534">				gridColor = lineColor;</span>
-<span class="nc" id="L535">			}</span>
+<span class="nc" id="L533">				gridColor = skinParam.getIHtmlColorSet().getColor(&quot;#D0D0D0&quot;);</span>
+<span class="nc" id="L534">			} catch (Exception e) {</span>
+<span class="nc" id="L535">				gridColor = lineColor;</span>
+<span class="nc" id="L536">			}</span>
 		}
-<span class="fc" id="L537">		final double gridThickness = gridStyle.value(PName.LineThickness).asDouble();</span>
-<span class="fc" id="L538">		final UStroke gridStroke = UStroke.withThickness(gridThickness);</span>
+<span class="fc" id="L538">		final double gridThickness = gridStyle.value(PName.LineThickness).asDouble();</span>
+<span class="fc" id="L539">		final UStroke gridStroke = UStroke.withThickness(gridThickness);</span>
 
-<span class="fc" id="L540">		final UGraphic ugGrid = ug.apply(gridColor).apply(gridStroke);</span>
-<span class="fc bfc" id="L541" title="All 2 branches covered.">		final boolean horizontal = orientation == ChartDiagram.Orientation.HORIZONTAL;</span>
+<span class="fc" id="L541">		final UGraphic ugGrid = ug.apply(gridColor).apply(gridStroke);</span>
+<span class="fc bfc" id="L542" title="All 2 branches covered.">		final boolean horizontal = orientation == ChartDiagram.Orientation.HORIZONTAL;</span>
 
-<span class="fc bfc" id="L543" title="All 2 branches covered.">		if (xGridMode != ChartDiagram.GridMode.OFF) {</span>
-<span class="pc bpc" id="L544" title="1 of 2 branches missed.">			if (xAxisLabels.isEmpty() == false) {</span>
-<span class="pc bpc" id="L545" title="1 of 6 branches missed.">				final int spacing = horizontal || xAxisTickSpacing == null || xAxisTickSpacing &lt;= 0 ? 1</span>
-<span class="fc" id="L546">						: xAxisTickSpacing;</span>
-<span class="fc" id="L547">				final int count = xAxisLabels.size();</span>
-<span class="fc bfc" id="L548" title="All 2 branches covered.">				for (int i = 0; i &lt; count; i += spacing)</span>
-<span class="fc bfc" id="L549" title="All 2 branches covered.">					if (horizontal)</span>
-<span class="fc" id="L550">						ugGrid.apply(UTranslate.dy((i + 0.5) * plotHeight / count)).draw(ULine.hline(plotWidth));</span>
+<span class="fc bfc" id="L544" title="All 2 branches covered.">		if (xGridMode != ChartDiagram.GridMode.OFF) {</span>
+<span class="pc bpc" id="L545" title="1 of 2 branches missed.">			if (xAxisLabels.isEmpty() == false) {</span>
+<span class="pc bpc" id="L546" title="1 of 6 branches missed.">				final int spacing = horizontal || xAxisTickSpacing == null || xAxisTickSpacing &lt;= 0 ? 1</span>
+<span class="fc" id="L547">						: xAxisTickSpacing;</span>
+<span class="fc" id="L548">				final int count = xAxisLabels.size();</span>
+<span class="fc bfc" id="L549" title="All 2 branches covered.">				for (int i = 0; i &lt; count; i += spacing)</span>
+<span class="fc bfc" id="L550" title="All 2 branches covered.">					if (horizontal)</span>
+<span class="fc" id="L551">						ugGrid.apply(UTranslate.dy((i + 0.5) * plotHeight / count)).draw(ULine.hline(plotWidth));</span>
 					else
-<span class="fc" id="L552">						ugGrid.apply(UTranslate.dx((i + 0.5) * plotWidth / count)).draw(ULine.vline(plotHeight));</span>
-<span class="pc bnc" id="L553" title="All 4 branches missed.">			} else if (xAxis != null &amp;&amp; horizontal == false) {</span>
+<span class="fc" id="L553">						ugGrid.apply(UTranslate.dx((i + 0.5) * plotWidth / count)).draw(ULine.vline(plotHeight));</span>
+<span class="pc bnc" id="L554" title="All 4 branches missed.">			} else if (xAxis != null &amp;&amp; horizontal == false) {</span>
 				// Same ticks as drawXAxis
-<span class="nc bnc" id="L555" title="All 2 branches missed.">				for (ChartTicks.Tick tick : ChartTicks.numericTicks(xAxis, xAxisTickSpacing)) {</span>
-<span class="nc" id="L556">					final double x = xAxis.valueToPixel(tick.getValue(), 0, plotWidth);</span>
-<span class="nc" id="L557">					ugGrid.apply(UTranslate.dx(x)).draw(ULine.vline(plotHeight));</span>
-<span class="nc" id="L558">				}</span>
+<span class="nc bnc" id="L556" title="All 2 branches missed.">				for (ChartTicks.Tick tick : ChartTicks.numericTicks(xAxis, xAxisTickSpacing)) {</span>
+<span class="nc" id="L557">					final double x = xAxis.valueToPixel(tick.getValue(), 0, plotWidth);</span>
+<span class="nc" id="L558">					ugGrid.apply(UTranslate.dx(x)).draw(ULine.vline(plotHeight));</span>
+<span class="nc" id="L559">				}</span>
 			}
 		}
 
-<span class="fc bfc" id="L562" title="All 2 branches covered.">		if (yGridMode != ChartDiagram.GridMode.OFF) {</span>
-<span class="fc bfc" id="L563" title="All 2 branches covered.">			if (horizontal) {</span>
+<span class="fc bfc" id="L563" title="All 2 branches covered.">		if (yGridMode != ChartDiagram.GridMode.OFF) {</span>
+<span class="fc bfc" id="L564" title="All 2 branches covered.">			if (horizontal) {</span>
 				// Same positions as the ticks of drawYAxisHorizontally
-<span class="fc bfc" id="L565" title="All 2 branches covered.">				for (ChartTicks.Tick tick : ChartTicks.horizontalValueTicks(yAxis))</span>
-<span class="fc" id="L566">					ugGrid.apply(UTranslate.dx(plotWidth * tick.getRatio())).draw(ULine.vline(plotHeight));</span>
+<span class="fc bfc" id="L566" title="All 2 branches covered.">				for (ChartTicks.Tick tick : ChartTicks.horizontalValueTicks(yAxis))</span>
+<span class="fc" id="L567">					ugGrid.apply(UTranslate.dx(plotWidth * tick.getRatio())).draw(ULine.vline(plotHeight));</span>
 			} else {
-<span class="fc bfc" id="L568" title="All 2 branches covered.">				for (ChartTicks.Tick tick : ChartTicks.valueTicks(yAxis))</span>
-<span class="fc" id="L569">					ugGrid.apply(UTranslate.dy(plotHeight * (1.0 - tick.getRatio()))).draw(ULine.hline(plotWidth));</span>
+<span class="fc bfc" id="L569" title="All 2 branches covered.">				for (ChartTicks.Tick tick : ChartTicks.valueTicks(yAxis))</span>
+<span class="fc" id="L570">					ugGrid.apply(UTranslate.dy(plotHeight * (1.0 - tick.getRatio()))).draw(ULine.hline(plotWidth));</span>
 			}
 		}
-<span class="fc" id="L572">	}</span>
+<span class="fc" id="L573">	}</span>
 
 	private void drawSeries(UGraphic ug, double plotWidth, double plotHeight) {
 		// Check if we have series to render
-<span class="pc bpc" id="L576" title="1 of 4 branches missed.">		boolean hasCoordinatePairs = !series.isEmpty() &amp;&amp; series.get(0).hasExplicitXValues();</span>
-<span class="pc bpc" id="L577" title="2 of 6 branches missed.">		if ((xAxisLabels.isEmpty() &amp;&amp; !hasCoordinatePairs) || series.isEmpty())</span>
-<span class="nc" id="L578">			return;</span>
+<span class="pc bpc" id="L577" title="1 of 4 branches missed.">		boolean hasCoordinatePairs = !series.isEmpty() &amp;&amp; series.get(0).hasExplicitXValues();</span>
+<span class="pc bpc" id="L578" title="2 of 6 branches missed.">		if ((xAxisLabels.isEmpty() &amp;&amp; !hasCoordinatePairs) || series.isEmpty())</span>
+<span class="nc" id="L579">			return;</span>
 
 		// Separate bar series from other series for grouped/stacked rendering
-<span class="fc" id="L581">		final java.util.List&lt;ChartSeries&gt; barSeries = new java.util.ArrayList&lt;&gt;();</span>
-<span class="fc" id="L582">		final java.util.List&lt;HColor&gt; barColors = new java.util.ArrayList&lt;&gt;();</span>
+<span class="fc" id="L582">		final java.util.List&lt;ChartSeries&gt; barSeries = new java.util.ArrayList&lt;&gt;();</span>
+<span class="fc" id="L583">		final java.util.List&lt;HColor&gt; barColors = new java.util.ArrayList&lt;&gt;();</span>
 
-<span class="fc bfc" id="L584" title="All 2 branches covered.">		for (ChartSeries s : series) {</span>
-<span class="fc bfc" id="L585" title="All 2 branches covered.">			if (s.getType() == ChartSeries.SeriesType.BAR) {</span>
-<span class="fc" id="L586">				barSeries.add(s);</span>
+<span class="fc bfc" id="L585" title="All 2 branches covered.">		for (ChartSeries s : series) {</span>
+<span class="fc bfc" id="L586" title="All 2 branches covered.">			if (s.getType() == ChartSeries.SeriesType.BAR) {</span>
+<span class="fc" id="L587">				barSeries.add(s);</span>
 
 				// Get bar style with stereotype support
-<span class="fc" id="L589">				final Style barStyle = getBarStyle(s);</span>
+<span class="fc" id="L590">				final Style barStyle = getBarStyle(s);</span>
 
 				// Extract bar color - priority: explicit color &gt; stereotype style &gt; element style &gt; default color
-<span class="fc" id="L592">				HColor color = s.getColor();</span>
-<span class="fc bfc" id="L593" title="All 2 branches covered.">				if (color == null) {</span>
+<span class="fc" id="L593">				HColor color = s.getColor();</span>
+<span class="fc bfc" id="L594" title="All 2 branches covered.">				if (color == null) {</span>
 					// Try to get color from style (with stereotype if present)
-<span class="fc" id="L595">					color = barStyle.value(PName.BackGroundColor).asColor(skinParam.getIHtmlColorSet());</span>
-<span class="pc bpc" id="L596" title="1 of 2 branches missed.">					if (color == null) {</span>
+<span class="fc" id="L596">					color = barStyle.value(PName.BackGroundColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="pc bpc" id="L597" title="1 of 2 branches missed.">					if (color == null) {</span>
 						// Use default color
-<span class="nc" id="L598">						color = getDefaultColor(series.indexOf(s));</span>
+<span class="nc" id="L599">						color = getDefaultColor(series.indexOf(s));</span>
 					}
 				}
-<span class="fc" id="L601">				barColors.add(color);</span>
+<span class="fc" id="L602">				barColors.add(color);</span>
 			}
-<span class="fc" id="L603">		}</span>
+<span class="fc" id="L604">		}</span>
 
 		// Area colors, for stacked rendering
-<span class="fc" id="L606">		final java.util.List&lt;ChartSeries&gt; areaSeries = new java.util.ArrayList&lt;&gt;();</span>
-<span class="fc" id="L607">		final java.util.List&lt;HColor&gt; areaColors = new java.util.ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L608" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
-<span class="fc bfc" id="L609" title="All 2 branches covered.">			if (s.getType() == ChartSeries.SeriesType.AREA) {</span>
-<span class="fc" id="L610">				areaSeries.add(s);</span>
-<span class="fc" id="L611">				areaColors.add(getAreaColor(s));</span>
+<span class="fc" id="L607">		final java.util.List&lt;ChartSeries&gt; areaSeries = new java.util.ArrayList&lt;&gt;();</span>
+<span class="fc" id="L608">		final java.util.List&lt;HColor&gt; areaColors = new java.util.ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L609" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
+<span class="fc bfc" id="L610" title="All 2 branches covered.">			if (s.getType() == ChartSeries.SeriesType.AREA) {</span>
+<span class="fc" id="L611">				areaSeries.add(s);</span>
+<span class="fc" id="L612">				areaColors.add(getAreaColor(s));</span>
 			}
 
 		// Series are drawn in the order they are written, so that a later one is on top
 		// (#2973). Bars side by side or stacked, and areas stacked, are laid out together,
 		// but this is only a layout: a run of consecutive bars (or areas) is drawn at its
 		// own place in the source, whatever is written before and after it.
-<span class="fc" id="L618">		int barDone = 0;</span>
-<span class="fc" id="L619">		int areaDone = 0;</span>
-<span class="fc" id="L620">		int index = 0;</span>
-<span class="fc bfc" id="L621" title="All 2 branches covered.">		while (index &lt; series.size()) {</span>
-<span class="fc" id="L622">			final ChartSeries.SeriesType type = series.get(index).getType();</span>
-<span class="fc bfc" id="L623" title="All 4 branches covered.">			if (type != ChartSeries.SeriesType.BAR &amp;&amp; type != ChartSeries.SeriesType.AREA) {</span>
-<span class="fc" id="L624">				drawLineOrScatter(ug, plotWidth, plotHeight, series.get(index));</span>
-<span class="fc" id="L625">				index++;</span>
-<span class="fc" id="L626">				continue;</span>
+<span class="fc" id="L619">		int barDone = 0;</span>
+<span class="fc" id="L620">		int areaDone = 0;</span>
+<span class="fc" id="L621">		int index = 0;</span>
+<span class="fc bfc" id="L622" title="All 2 branches covered.">		while (index &lt; series.size()) {</span>
+<span class="fc" id="L623">			final ChartSeries.SeriesType type = series.get(index).getType();</span>
+<span class="fc bfc" id="L624" title="All 4 branches covered.">			if (type != ChartSeries.SeriesType.BAR &amp;&amp; type != ChartSeries.SeriesType.AREA) {</span>
+<span class="fc" id="L625">				drawLineOrScatter(ug, plotWidth, plotHeight, series.get(index));</span>
+<span class="fc" id="L626">				index++;</span>
+<span class="fc" id="L627">				continue;</span>
 			}
-<span class="fc" id="L628">			int end = index;</span>
-<span class="fc bfc" id="L629" title="All 4 branches covered.">			while (end &lt; series.size() &amp;&amp; series.get(end).getType() == type)</span>
-<span class="fc" id="L630">				end++;</span>
-<span class="fc" id="L631">			final int count = end - index;</span>
-<span class="fc bfc" id="L632" title="All 2 branches covered.">			if (type == ChartSeries.SeriesType.BAR) {</span>
-<span class="fc" id="L633">				drawBars(ug, plotWidth, plotHeight, barSeries, barColors, barDone, barDone + count);</span>
-<span class="fc" id="L634">				barDone += count;</span>
+<span class="fc" id="L629">			int end = index;</span>
+<span class="fc bfc" id="L630" title="All 4 branches covered.">			while (end &lt; series.size() &amp;&amp; series.get(end).getType() == type)</span>
+<span class="fc" id="L631">				end++;</span>
+<span class="fc" id="L632">			final int count = end - index;</span>
+<span class="fc bfc" id="L633" title="All 2 branches covered.">			if (type == ChartSeries.SeriesType.BAR) {</span>
+<span class="fc" id="L634">				drawBars(ug, plotWidth, plotHeight, barSeries, barColors, barDone, barDone + count);</span>
+<span class="fc" id="L635">				barDone += count;</span>
 			} else {
-<span class="fc" id="L636">				drawAreas(ug, plotWidth, plotHeight, areaSeries, areaColors, areaDone, areaDone + count);</span>
-<span class="fc" id="L637">				areaDone += count;</span>
+<span class="fc" id="L637">				drawAreas(ug, plotWidth, plotHeight, areaSeries, areaColors, areaDone, areaDone + count);</span>
+<span class="fc" id="L638">				areaDone += count;</span>
 			}
-<span class="fc" id="L639">			index = end;</span>
-<span class="fc" id="L640">		}</span>
-<span class="fc" id="L641">	}</span>
+<span class="fc" id="L640">			index = end;</span>
+<span class="fc" id="L641">		}</span>
+<span class="fc" id="L642">	}</span>
 
 	// Draws the bar series from &quot;from&quot; (included) to &quot;to&quot; (excluded) among all the bar series
 	private void drawBars(UGraphic ug, double plotWidth, double plotHeight, java.util.List&lt;ChartSeries&gt; barSeries,
 			java.util.List&lt;HColor&gt; barColors, int from, int to) {
 		// Render bar series (grouped or stacked based on stackMode)
-<span class="pc bpc" id="L647" title="1 of 2 branches missed.">		if (!barSeries.isEmpty()) {</span>
+<span class="pc bpc" id="L648" title="1 of 2 branches missed.">		if (!barSeries.isEmpty()) {</span>
 			// For now, assume all bar series use the same axis (primary Y axis)
 			// Future enhancement could support mixed axes in grouped/stacked mode
-<span class="pc bpc" id="L650" title="3 of 4 branches missed.">			final ChartAxis axis = barSeries.get(0).isUseSecondaryAxis() &amp;&amp; y2Axis != null ? y2Axis : yAxis;</span>
-<span class="fc bfc" id="L651" title="All 2 branches covered.">			final boolean isHorizontal = (orientation == ChartDiagram.Orientation.HORIZONTAL);</span>
-<span class="fc" id="L652">			final BarRenderer barRenderer = new BarRenderer(skinParam, plotWidth, plotHeight, xAxisLabels.size(), axis, isHorizontal);</span>
+<span class="pc bpc" id="L651" title="3 of 4 branches missed.">			final ChartAxis axis = barSeries.get(0).isUseSecondaryAxis() &amp;&amp; y2Axis != null ? y2Axis : yAxis;</span>
+<span class="fc bfc" id="L652" title="All 2 branches covered.">			final boolean isHorizontal = (orientation == ChartDiagram.Orientation.HORIZONTAL);</span>
+<span class="fc" id="L653">			final BarRenderer barRenderer = new BarRenderer(skinParam, plotWidth, plotHeight, xAxisLabels.size(), axis, isHorizontal);</span>
 
-<span class="fc bfc" id="L654" title="All 2 branches covered.">			if (barSeries.size() == 1) {</span>
+<span class="fc bfc" id="L655" title="All 2 branches covered.">			if (barSeries.size() == 1) {</span>
 				// Single bar series - use simple rendering
-<span class="fc" id="L656">				barRenderer.draw(ug, barSeries.get(0), barColors.get(0));</span>
+<span class="fc" id="L657">				barRenderer.draw(ug, barSeries.get(0), barColors.get(0));</span>
 			} else {
 				// Multiple bar series - use grouped or stacked rendering
-<span class="fc bfc" id="L659" title="All 2 branches covered.">				if (stackMode == ChartDiagram.StackMode.STACKED) {</span>
-<span class="fc" id="L660">					barRenderer.drawStacked(ug, barSeries, barColors, from, to);</span>
+<span class="fc bfc" id="L660" title="All 2 branches covered.">				if (stackMode == ChartDiagram.StackMode.STACKED) {</span>
+<span class="fc" id="L661">					barRenderer.drawStacked(ug, barSeries, barColors, from, to);</span>
 				} else {
-<span class="fc" id="L662">					barRenderer.drawGrouped(ug, barSeries, barColors, from, to);</span>
+<span class="fc" id="L663">					barRenderer.drawGrouped(ug, barSeries, barColors, from, to);</span>
 				}
 			}
 		}
 
-<span class="fc" id="L667">	}</span>
+<span class="fc" id="L668">	}</span>
 
 	private HColor getAreaColor(ChartSeries s) {
 		// Get area style with stereotype support
-<span class="fc" id="L671">		final Style areaStyle = getAreaStyle(s);</span>
+<span class="fc" id="L672">		final Style areaStyle = getAreaStyle(s);</span>
 
 		// Extract series color - priority: explicit color &gt; style color &gt; default color
-<span class="fc" id="L674">		HColor color = s.getColor();</span>
-<span class="fc bfc" id="L675" title="All 2 branches covered.">		if (color == null) {</span>
+<span class="fc" id="L675">		HColor color = s.getColor();</span>
+<span class="fc bfc" id="L676" title="All 2 branches covered.">		if (color == null) {</span>
 			// Try to get color from style
-<span class="fc" id="L677">			color = areaStyle.value(PName.BackGroundColor).asColor(skinParam.getIHtmlColorSet());</span>
-<span class="pc bpc" id="L678" title="1 of 2 branches missed.">			if (color == null) {</span>
-<span class="nc" id="L679">				color = areaStyle.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L678">			color = areaStyle.value(PName.BackGroundColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="pc bpc" id="L679" title="1 of 2 branches missed.">			if (color == null) {</span>
+<span class="nc" id="L680">				color = areaStyle.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());</span>
 			}
-<span class="pc bpc" id="L681" title="1 of 2 branches missed.">			if (color == null) {</span>
+<span class="pc bpc" id="L682" title="1 of 2 branches missed.">			if (color == null) {</span>
 				// Use default color
-<span class="nc" id="L683">				color = getDefaultColor(series.indexOf(s));</span>
+<span class="nc" id="L684">				color = getDefaultColor(series.indexOf(s));</span>
 			}
 		}
-<span class="fc" id="L686">		return color;</span>
+<span class="fc" id="L687">		return color;</span>
 	}
 
 	private void drawLineOrScatter(UGraphic ug, double plotWidth, double plotHeight, ChartSeries s) {
-<span class="fc bfc" id="L690" title="All 4 branches covered.">		final ChartAxis axis = s.isUseSecondaryAxis() &amp;&amp; y2Axis != null ? y2Axis : yAxis;</span>
+<span class="fc bfc" id="L691" title="All 4 branches covered.">		final ChartAxis axis = s.isUseSecondaryAxis() &amp;&amp; y2Axis != null ? y2Axis : yAxis;</span>
 
 		// Get series-specific style based on type (with stereotype support)
 		Style seriesStyle;
-<span class="pc bpc" id="L694" title="1 of 3 branches missed.">		switch (s.getType()) {</span>
+<span class="pc bpc" id="L695" title="1 of 3 branches missed.">		switch (s.getType()) {</span>
 			case LINE:
-<span class="fc" id="L696">				seriesStyle = getLineStyle(s);</span>
-<span class="fc" id="L697">				break;</span>
+<span class="fc" id="L697">				seriesStyle = getLineStyle(s);</span>
+<span class="fc" id="L698">				break;</span>
 			case SCATTER:
-<span class="fc" id="L699">				seriesStyle = getScatterStyle(s);</span>
-<span class="fc" id="L700">				break;</span>
+<span class="fc" id="L700">				seriesStyle = getScatterStyle(s);</span>
+<span class="fc" id="L701">				break;</span>
 			default:
-<span class="nc" id="L702">				seriesStyle = skinParam.getCurrentStyleBuilder().getMergedStyle(getStyleSignature());</span>
+<span class="nc" id="L703">				seriesStyle = skinParam.getCurrentStyleBuilder().getMergedStyle(getStyleSignature());</span>
 		}
 
 		// Extract series color - priority: explicit color &gt; style color &gt; default color
-<span class="fc" id="L706">		HColor color = s.getColor();</span>
-<span class="fc bfc" id="L707" title="All 2 branches covered.">		if (color == null) {</span>
+<span class="fc" id="L707">		HColor color = s.getColor();</span>
+<span class="fc bfc" id="L708" title="All 2 branches covered.">		if (color == null) {</span>
 			// Try to get color from style
-<span class="fc" id="L709">			color = seriesStyle.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());</span>
-<span class="pc bpc" id="L710" title="1 of 2 branches missed.">			if (color == null) {</span>
+<span class="fc" id="L710">			color = seriesStyle.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="pc bpc" id="L711" title="1 of 2 branches missed.">			if (color == null) {</span>
 				// Use default color
-<span class="nc" id="L712">				color = getDefaultColor(series.indexOf(s));</span>
+<span class="nc" id="L713">				color = getDefaultColor(series.indexOf(s));</span>
 			}
 		}
 
-<span class="fc bfc" id="L716" title="All 2 branches covered.">		if (s.getType() == ChartSeries.SeriesType.LINE) {</span>
-<span class="fc" id="L717">			final LineRenderer lineRenderer = new LineRenderer(skinParam, plotWidth, plotHeight,</span>
-<span class="fc" id="L718">					xAxisLabels.size(), axis, xAxis);</span>
-<span class="fc" id="L719">			lineRenderer.draw(ug, s, color, seriesStyle.value(PName.LineThickness).asDouble());</span>
-<span class="pc bpc" id="L720" title="1 of 2 branches missed.">		} else if (s.getType() == ChartSeries.SeriesType.SCATTER) {</span>
-<span class="fc" id="L721">			final ScatterRenderer scatterRenderer = new ScatterRenderer(skinParam, plotWidth, plotHeight,</span>
-<span class="fc" id="L722">					xAxisLabels.size(), axis, xAxis);</span>
-<span class="fc" id="L723">			scatterRenderer.draw(ug, s, color);</span>
+<span class="fc bfc" id="L717" title="All 2 branches covered.">		if (s.getType() == ChartSeries.SeriesType.LINE) {</span>
+<span class="fc" id="L718">			final LineRenderer lineRenderer = new LineRenderer(skinParam, plotWidth, plotHeight,</span>
+<span class="fc" id="L719">					xAxisLabels.size(), axis, xAxis);</span>
+<span class="fc" id="L720">			lineRenderer.draw(ug, s, color, seriesStyle.value(PName.LineThickness).asDouble());</span>
+<span class="pc bpc" id="L721" title="1 of 2 branches missed.">		} else if (s.getType() == ChartSeries.SeriesType.SCATTER) {</span>
+<span class="fc" id="L722">			final ScatterRenderer scatterRenderer = new ScatterRenderer(skinParam, plotWidth, plotHeight,</span>
+<span class="fc" id="L723">					xAxisLabels.size(), axis, xAxis);</span>
+<span class="fc" id="L724">			scatterRenderer.draw(ug, s, color);</span>
 		}
-<span class="fc" id="L725">	}</span>
+<span class="fc" id="L726">	}</span>
 
 	// Draws the area series from &quot;from&quot; (included) to &quot;to&quot; (excluded) among all the area series;
 	// the ones before &quot;from&quot; are not drawn but still are the baseline of the next ones
 	private void drawAreas(UGraphic ug, double plotWidth, double plotHeight, java.util.List&lt;ChartSeries&gt; areaSeries,
 			java.util.List&lt;HColor&gt; areaColors, int from, int to) {
 		// Render area series with stacking
-<span class="pc bpc" id="L732" title="1 of 2 branches missed.">		if (!areaSeries.isEmpty()) {</span>
+<span class="pc bpc" id="L733" title="1 of 2 branches missed.">		if (!areaSeries.isEmpty()) {</span>
 			// For now, assume all area series use the same axis (primary Y axis)
-<span class="pc bpc" id="L734" title="1 of 4 branches missed.">			final ChartAxis axis = areaSeries.get(0).isUseSecondaryAxis() &amp;&amp; y2Axis != null ? y2Axis : yAxis;</span>
-<span class="fc" id="L735">			final AreaRenderer areaRenderer = new AreaRenderer(skinParam, plotWidth, plotHeight, xAxisLabels.size(), axis);</span>
+<span class="pc bpc" id="L735" title="1 of 4 branches missed.">			final ChartAxis axis = areaSeries.get(0).isUseSecondaryAxis() &amp;&amp; y2Axis != null ? y2Axis : yAxis;</span>
+<span class="fc" id="L736">			final AreaRenderer areaRenderer = new AreaRenderer(skinParam, plotWidth, plotHeight, xAxisLabels.size(), axis);</span>
 
 			// Each area lies on the previous ones
-<span class="fc" id="L738">			final StackLayout stack = StackLayout.areas(areaSeries);</span>
-<span class="fc bfc" id="L739" title="All 2 branches covered.">			for (int i = from; i &lt; to; i++)</span>
-<span class="fc" id="L740">				areaRenderer.draw(ug, areaSeries.get(i), areaColors.get(i), stack.getAreaBaseline(i));</span>
+<span class="fc" id="L739">			final StackLayout stack = StackLayout.areas(areaSeries);</span>
+<span class="fc bfc" id="L740" title="All 2 branches covered.">			for (int i = from; i &lt; to; i++)</span>
+<span class="fc" id="L741">				areaRenderer.draw(ug, areaSeries.get(i), areaColors.get(i), stack.getAreaBaseline(i));</span>
 		}
-<span class="fc" id="L742">	}</span>
+<span class="fc" id="L743">	}</span>
 
 	private double getPlotWidth() {
-<span class="fc" id="L745">		return Math.max(400, xAxisLabels.size() * 60);</span>
+<span class="fc" id="L746">		return Math.max(400, xAxisLabels.size() * 60);</span>
 	}
 
 	private double getPlotHeight() {
-<span class="fc" id="L749">		return 300;</span>
+<span class="fc" id="L750">		return 300;</span>
 	}
 
 	private HColor getDefaultColor(int index) {
-<span class="fc" id="L753">		return getDefaultColor(skinParam, index);</span>
+<span class="fc" id="L754">		return getDefaultColor(skinParam, index);</span>
 	}
 
 	// The color of the index-th series (or slice of a pie) when none is given
 	static HColor getDefaultColor(ISkinParam skinParam, int index) {
-<span class="fc" id="L758">		final String[] defaultColors = { &quot;#1f77b4&quot;, &quot;#ff7f0e&quot;, &quot;#2ca02c&quot;, &quot;#d62728&quot;, &quot;#9467bd&quot;, &quot;#8c564b&quot;,</span>
+<span class="fc" id="L759">		final String[] defaultColors = { &quot;#1f77b4&quot;, &quot;#ff7f0e&quot;, &quot;#2ca02c&quot;, &quot;#d62728&quot;, &quot;#9467bd&quot;, &quot;#8c564b&quot;,</span>
 				&quot;#e377c2&quot;, &quot;#7f7f7f&quot;, &quot;#bcbd22&quot;, &quot;#17becf&quot; };
 		try {
-<span class="fc" id="L761">			return skinParam.getIHtmlColorSet().getColor(defaultColors[index % defaultColors.length]);</span>
-<span class="nc" id="L762">		} catch (Exception e) {</span>
-<span class="nc" id="L763">			return null;</span>
+<span class="fc" id="L762">			return skinParam.getIHtmlColorSet().getColor(defaultColors[index % defaultColors.length]);</span>
+<span class="nc" id="L763">		} catch (Exception e) {</span>
+<span class="nc" id="L764">			return null;</span>
 		}
 	}
 
 	// The style of a series: its element style, overridden by the style of its stereotype
 	static Style getSeriesStyle(ISkinParam skinParam, StyleQuery query, ChartSeries series) {
-<span class="fc bfc" id="L769" title="All 2 branches covered.">		if (series.getStereotype() == null)</span>
-<span class="fc" id="L770">			return skinParam.getCurrentStyleBuilder().getMergedStyle(query);</span>
-<span class="fc" id="L771">		final Style style = skinParam.getCurrentStyleBuilder().getMergedStyle(query.withStereotype(series.getStereotype()));</span>
-<span class="fc" id="L772">		final Style stereoStyle = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L773">				.getMergedStyle(query.forStereotypeItself(series.getStereotype()));</span>
-<span class="pc bpc" id="L774" title="1 of 2 branches missed.">		if (style == null)</span>
-<span class="nc" id="L775">			return stereoStyle;</span>
-<span class="fc" id="L776">		return style.mergeWith(stereoStyle, MergeStrategy.OVERWRITE_EXISTING_VALUE);</span>
+<span class="fc bfc" id="L770" title="All 2 branches covered.">		if (series.getStereotype() == null)</span>
+<span class="fc" id="L771">			return skinParam.getCurrentStyleBuilder().getMergedStyle(query);</span>
+<span class="fc" id="L772">		final Style style = skinParam.getCurrentStyleBuilder().getMergedStyle(query.withStereotype(series.getStereotype()));</span>
+<span class="fc" id="L773">		final Style stereoStyle = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L774">				.getMergedStyle(query.forStereotypeItself(series.getStereotype()));</span>
+<span class="pc bpc" id="L775" title="1 of 2 branches missed.">		if (style == null)</span>
+<span class="nc" id="L776">			return stereoStyle;</span>
+<span class="fc" id="L777">		return style.mergeWith(stereoStyle, MergeStrategy.OVERWRITE_EXISTING_VALUE);</span>
 	}
 
 	private StyleQuery getStyleSignature() {
-<span class="fc" id="L780">		return StyleQueries.CHARTDIAG;</span>
+<span class="fc" id="L781">		return StyleQueries.CHARTDIAG;</span>
 	}
 
 	private StyleQuery getBarStyleQuery() {
-<span class="fc" id="L784">		return StyleQueries.CHARTDIAG_BAR;</span>
+<span class="fc" id="L785">		return StyleQueries.CHARTDIAG_BAR;</span>
 	}
 
 	private Style getBarStyle(ChartSeries series) {
-<span class="fc" id="L788">		StyleQuery query = getBarStyleQuery();</span>
-<span class="fc bfc" id="L789" title="All 2 branches covered.">		if (series.getStereotype() != null) {</span>
+<span class="fc" id="L789">		StyleQuery query = getBarStyleQuery();</span>
+<span class="fc bfc" id="L790" title="All 2 branches covered.">		if (series.getStereotype() != null) {</span>
 			// Use withTOBECHANGED for element-level stereotype styling
-<span class="fc" id="L791">			Style style = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L792">					.getMergedStyle(query.withStereotype(series.getStereotype()));</span>
+<span class="fc" id="L792">			Style style = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L793">					.getMergedStyle(query.withStereotype(series.getStereotype()));</span>
 
 			// Use forStereotypeItself for CSS class selector styling (e.g., .primary)
 			// This matches the pattern used by sequence diagrams
-<span class="fc" id="L796">			Style stereoStyle = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L797">					.getMergedStyle(query.forStereotypeItself(series.getStereotype()));</span>
+<span class="fc" id="L797">			Style stereoStyle = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L798">					.getMergedStyle(query.forStereotypeItself(series.getStereotype()));</span>
 
 			// Merge with stereo style overwriting existing values
-<span class="pc bpc" id="L800" title="1 of 2 branches missed.">			if (style != null)</span>
-<span class="fc" id="L801">				stereoStyle = style.mergeWith(stereoStyle, MergeStrategy.OVERWRITE_EXISTING_VALUE);</span>
+<span class="pc bpc" id="L801" title="1 of 2 branches missed.">			if (style != null)</span>
+<span class="fc" id="L802">				stereoStyle = style.mergeWith(stereoStyle, MergeStrategy.OVERWRITE_EXISTING_VALUE);</span>
 
-<span class="fc" id="L803">			return stereoStyle;</span>
+<span class="fc" id="L804">			return stereoStyle;</span>
 		}
-<span class="fc" id="L805">		return skinParam.getCurrentStyleBuilder().getMergedStyle(query);</span>
+<span class="fc" id="L806">		return skinParam.getCurrentStyleBuilder().getMergedStyle(query);</span>
 	}
 
 	private StyleQuery getLineStyleQuery() {
-<span class="fc" id="L809">		return StyleQueries.CHARTDIAG_LINE;</span>
+<span class="fc" id="L810">		return StyleQueries.CHARTDIAG_LINE;</span>
 	}
 
 	private Style getLineStyle(ChartSeries series) {
-<span class="fc" id="L813">		StyleQuery query = getLineStyleQuery();</span>
-<span class="fc bfc" id="L814" title="All 2 branches covered.">		if (series.getStereotype() != null) {</span>
+<span class="fc" id="L814">		StyleQuery query = getLineStyleQuery();</span>
+<span class="fc bfc" id="L815" title="All 2 branches covered.">		if (series.getStereotype() != null) {</span>
 			// Use withTOBECHANGED for element-level stereotype styling
-<span class="fc" id="L816">			Style style = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L817">					.getMergedStyle(query.withStereotype(series.getStereotype()));</span>
+<span class="fc" id="L817">			Style style = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L818">					.getMergedStyle(query.withStereotype(series.getStereotype()));</span>
 
 			// Use forStereotypeItself for CSS class selector styling (e.g., line.target)
-<span class="fc" id="L820">			Style stereoStyle = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L821">					.getMergedStyle(query.forStereotypeItself(series.getStereotype()));</span>
+<span class="fc" id="L821">			Style stereoStyle = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L822">					.getMergedStyle(query.forStereotypeItself(series.getStereotype()));</span>
 
 			// Merge with stereo style overwriting existing values
-<span class="pc bpc" id="L824" title="1 of 2 branches missed.">			if (style != null)</span>
-<span class="fc" id="L825">				stereoStyle = style.mergeWith(stereoStyle, MergeStrategy.OVERWRITE_EXISTING_VALUE);</span>
+<span class="pc bpc" id="L825" title="1 of 2 branches missed.">			if (style != null)</span>
+<span class="fc" id="L826">				stereoStyle = style.mergeWith(stereoStyle, MergeStrategy.OVERWRITE_EXISTING_VALUE);</span>
 
-<span class="fc" id="L827">			return stereoStyle;</span>
+<span class="fc" id="L828">			return stereoStyle;</span>
 		}
-<span class="fc" id="L829">		return skinParam.getCurrentStyleBuilder().getMergedStyle(query);</span>
+<span class="fc" id="L830">		return skinParam.getCurrentStyleBuilder().getMergedStyle(query);</span>
 	}
 
 	private StyleQuery getAreaStyleQuery() {
-<span class="fc" id="L833">		return StyleQueries.CHARTDIAG_AREA;</span>
+<span class="fc" id="L834">		return StyleQueries.CHARTDIAG_AREA;</span>
 	}
 
 	private Style getAreaStyle(ChartSeries series) {
-<span class="fc" id="L837">		StyleQuery query = getAreaStyleQuery();</span>
-<span class="pc bpc" id="L838" title="1 of 2 branches missed.">		if (series.getStereotype() != null) {</span>
+<span class="fc" id="L838">		StyleQuery query = getAreaStyleQuery();</span>
+<span class="pc bpc" id="L839" title="1 of 2 branches missed.">		if (series.getStereotype() != null) {</span>
 			// Use withTOBECHANGED for element-level stereotype styling
-<span class="nc" id="L840">			Style style = skinParam.getCurrentStyleBuilder()</span>
-<span class="nc" id="L841">					.getMergedStyle(query.withStereotype(series.getStereotype()));</span>
+<span class="nc" id="L841">			Style style = skinParam.getCurrentStyleBuilder()</span>
+<span class="nc" id="L842">					.getMergedStyle(query.withStereotype(series.getStereotype()));</span>
 
 			// Use forStereotypeItself for CSS class selector styling (e.g., area.highlight)
-<span class="nc" id="L844">			Style stereoStyle = skinParam.getCurrentStyleBuilder()</span>
-<span class="nc" id="L845">					.getMergedStyle(query.forStereotypeItself(series.getStereotype()));</span>
+<span class="nc" id="L845">			Style stereoStyle = skinParam.getCurrentStyleBuilder()</span>
+<span class="nc" id="L846">					.getMergedStyle(query.forStereotypeItself(series.getStereotype()));</span>
 
 			// Merge with stereo style overwriting existing values
-<span class="nc bnc" id="L848" title="All 2 branches missed.">			if (style != null)</span>
-<span class="nc" id="L849">				stereoStyle = style.mergeWith(stereoStyle, MergeStrategy.OVERWRITE_EXISTING_VALUE);</span>
+<span class="nc bnc" id="L849" title="All 2 branches missed.">			if (style != null)</span>
+<span class="nc" id="L850">				stereoStyle = style.mergeWith(stereoStyle, MergeStrategy.OVERWRITE_EXISTING_VALUE);</span>
 
-<span class="nc" id="L851">			return stereoStyle;</span>
+<span class="nc" id="L852">			return stereoStyle;</span>
 		}
-<span class="fc" id="L853">		return skinParam.getCurrentStyleBuilder().getMergedStyle(query);</span>
+<span class="fc" id="L854">		return skinParam.getCurrentStyleBuilder().getMergedStyle(query);</span>
 	}
 
 	private StyleQuery getScatterStyleQuery() {
-<span class="fc" id="L857">		return StyleQueries.CHARTDIAG_SCATTER;</span>
+<span class="fc" id="L858">		return StyleQueries.CHARTDIAG_SCATTER;</span>
 	}
 
 	private Style getScatterStyle(ChartSeries series) {
-<span class="fc" id="L861">		StyleQuery query = getScatterStyleQuery();</span>
-<span class="fc bfc" id="L862" title="All 2 branches covered.">		if (series.getStereotype() != null) {</span>
+<span class="fc" id="L862">		StyleQuery query = getScatterStyleQuery();</span>
+<span class="fc bfc" id="L863" title="All 2 branches covered.">		if (series.getStereotype() != null) {</span>
 			// Use withTOBECHANGED for element-level stereotype styling
-<span class="fc" id="L864">			Style style = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L865">					.getMergedStyle(query.withStereotype(series.getStereotype()));</span>
+<span class="fc" id="L865">			Style style = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L866">					.getMergedStyle(query.withStereotype(series.getStereotype()));</span>
 
 			// Use forStereotypeItself for CSS class selector styling (e.g., scatter.highlight)
-<span class="fc" id="L868">			Style stereoStyle = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L869">					.getMergedStyle(query.forStereotypeItself(series.getStereotype()));</span>
+<span class="fc" id="L869">			Style stereoStyle = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L870">					.getMergedStyle(query.forStereotypeItself(series.getStereotype()));</span>
 
 			// Merge with stereo style overwriting existing values
-<span class="pc bpc" id="L872" title="1 of 2 branches missed.">			if (style != null)</span>
-<span class="fc" id="L873">				stereoStyle = style.mergeWith(stereoStyle, MergeStrategy.OVERWRITE_EXISTING_VALUE);</span>
+<span class="pc bpc" id="L873" title="1 of 2 branches missed.">			if (style != null)</span>
+<span class="fc" id="L874">				stereoStyle = style.mergeWith(stereoStyle, MergeStrategy.OVERWRITE_EXISTING_VALUE);</span>
 
-<span class="fc" id="L875">			return stereoStyle;</span>
+<span class="fc" id="L876">			return stereoStyle;</span>
 		}
-<span class="fc" id="L877">		return skinParam.getCurrentStyleBuilder().getMergedStyle(query);</span>
+<span class="fc" id="L878">		return skinParam.getCurrentStyleBuilder().getMergedStyle(query);</span>
 	}
 
 	private StyleQuery getAxisStyleSignature(boolean horizontal) {
-<span class="fc bfc" id="L881" title="All 2 branches covered.">		SName axisType = horizontal ? SName.hAxis : SName.vAxis;</span>
-<span class="fc" id="L882">		return StyleQueries.CHARTDIAG_AXIS.add(axisType);</span>
+<span class="fc bfc" id="L882" title="All 2 branches covered.">		SName axisType = horizontal ? SName.hAxis : SName.vAxis;</span>
+<span class="fc" id="L883">		return StyleQueries.CHARTDIAG_AXIS.add(axisType);</span>
 	}
 
 	private StyleQuery getGridStyleSignature() {
-<span class="fc" id="L886">		return StyleQueries.CHARTDIAG_GRID;</span>
+<span class="fc" id="L887">		return StyleQueries.CHARTDIAG_GRID;</span>
 	}
 
 	private StyleQuery getLegendStyleSignature() {
-<span class="fc" id="L890">		return StyleQueries.CHARTDIAG_LEGEND;</span>
+<span class="fc" id="L891">		return StyleQueries.CHARTDIAG_LEGEND;</span>
 	}
 
 	private StyleQuery getAnnotationStyleSignature() {
-<span class="fc" id="L894">		return StyleQueries.CHARTDIAG_ANNOTATION;</span>
+<span class="fc" id="L895">		return StyleQueries.CHARTDIAG_ANNOTATION;</span>
 	}
 
 	private XDimension2D calculateLegendDimension(StringBounder stringBounder) {
-<span class="pc bpc" id="L898" title="1 of 4 branches missed.">		if (legendPosition == ChartDiagram.LegendPosition.NONE || series.isEmpty())</span>
-<span class="fc" id="L899">			return new XDimension2D(0, 0);</span>
+<span class="pc bpc" id="L899" title="1 of 4 branches missed.">		if (legendPosition == ChartDiagram.LegendPosition.NONE || series.isEmpty())</span>
+<span class="fc" id="L900">			return new XDimension2D(0, 0);</span>
 
 		// Get legend style
-<span class="fc" id="L902">		final Style legendStyle = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L903">			.getMergedStyle(getLegendStyleSignature());</span>
+<span class="fc" id="L903">		final Style legendStyle = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L904">			.getMergedStyle(getLegendStyleSignature());</span>
 
 		// Extract legend font configuration
-<span class="fc" id="L906">		final FontConfiguration fontConfig = legendStyle.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L907">		final FontConfiguration fontConfig = legendStyle.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
 
-<span class="fc" id="L908">		double maxWidth = 0;</span>
-<span class="fc" id="L909">		double totalHeight = 0;</span>
+<span class="fc" id="L909">		double maxWidth = 0;</span>
+<span class="fc" id="L910">		double totalHeight = 0;</span>
 
-<span class="fc bfc" id="L911" title="All 2 branches covered.">		for (ChartSeries s : series) {</span>
-<span class="fc" id="L912">			final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), s.getName())</span>
-<span class="fc" id="L913">					.create(fontConfig, HorizontalAlignment.LEFT, skinParam);</span>
-<span class="fc" id="L914">			final XDimension2D dim = textBlock.calculateDimension(stringBounder);</span>
+<span class="fc bfc" id="L912" title="All 2 branches covered.">		for (ChartSeries s : series) {</span>
+<span class="fc" id="L913">			final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), s.getName())</span>
+<span class="fc" id="L914">					.create(fontConfig, HorizontalAlignment.LEFT, skinParam);</span>
+<span class="fc" id="L915">			final XDimension2D dim = textBlock.calculateDimension(stringBounder);</span>
 
-<span class="pc bpc" id="L916" title="1 of 4 branches missed.">			if (legendPosition == ChartDiagram.LegendPosition.LEFT || legendPosition == ChartDiagram.LegendPosition.RIGHT) {</span>
-<span class="fc" id="L917">				maxWidth = Math.max(maxWidth, dim.getWidth());</span>
-<span class="fc" id="L918">				totalHeight += dim.getHeight() + LEGEND_ITEM_SPACING;</span>
+<span class="pc bpc" id="L917" title="1 of 4 branches missed.">			if (legendPosition == ChartDiagram.LegendPosition.LEFT || legendPosition == ChartDiagram.LegendPosition.RIGHT) {</span>
+<span class="fc" id="L918">				maxWidth = Math.max(maxWidth, dim.getWidth());</span>
+<span class="fc" id="L919">				totalHeight += dim.getHeight() + LEGEND_ITEM_SPACING;</span>
 			} else {
-<span class="fc" id="L920">				maxWidth += dim.getWidth() + LEGEND_SYMBOL_SIZE + LEGEND_TEXT_SPACING + LEGEND_ITEM_SPACING;</span>
-<span class="fc" id="L921">				totalHeight = Math.max(totalHeight, dim.getHeight());</span>
+<span class="fc" id="L921">				maxWidth += dim.getWidth() + LEGEND_SYMBOL_SIZE + LEGEND_TEXT_SPACING + LEGEND_ITEM_SPACING;</span>
+<span class="fc" id="L922">				totalHeight = Math.max(totalHeight, dim.getHeight());</span>
 			}
-<span class="fc" id="L923">		}</span>
+<span class="fc" id="L924">		}</span>
 
-<span class="pc bpc" id="L925" title="1 of 4 branches missed.">		if (legendPosition == ChartDiagram.LegendPosition.LEFT || legendPosition == ChartDiagram.LegendPosition.RIGHT) {</span>
-<span class="fc" id="L926">			return new XDimension2D(maxWidth + LEGEND_SYMBOL_SIZE + LEGEND_TEXT_SPACING + LEGEND_MARGIN * 2,</span>
+<span class="pc bpc" id="L926" title="1 of 4 branches missed.">		if (legendPosition == ChartDiagram.LegendPosition.LEFT || legendPosition == ChartDiagram.LegendPosition.RIGHT) {</span>
+<span class="fc" id="L927">			return new XDimension2D(maxWidth + LEGEND_SYMBOL_SIZE + LEGEND_TEXT_SPACING + LEGEND_MARGIN * 2,</span>
 					totalHeight);
 		} else {
-<span class="fc" id="L929">			return new XDimension2D(maxWidth, totalHeight + LEGEND_MARGIN * 2);</span>
+<span class="fc" id="L930">			return new XDimension2D(maxWidth, totalHeight + LEGEND_MARGIN * 2);</span>
 		}
 	}
 
 	private void drawLegend(UGraphic ug, double leftMargin, double topMargin, double plotWidth, double plotHeight,
 			HColor lineColor, HColor fontColor) {
-<span class="pc bpc" id="L935" title="1 of 4 branches missed.">		if (legendPosition == ChartDiagram.LegendPosition.NONE || series.isEmpty())</span>
-<span class="fc" id="L936">			return;</span>
+<span class="pc bpc" id="L936" title="1 of 4 branches missed.">		if (legendPosition == ChartDiagram.LegendPosition.NONE || series.isEmpty())</span>
+<span class="fc" id="L937">			return;</span>
 
 		// Get legend style
-<span class="fc" id="L939">		final Style legendStyle = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L940">			.getMergedStyle(getLegendStyleSignature());</span>
+<span class="fc" id="L940">		final Style legendStyle = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L941">			.getMergedStyle(getLegendStyleSignature());</span>
 
 		// Extract legend properties
-<span class="fc" id="L943">		final FontConfiguration fontConfig = legendStyle.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L944">		final FontConfiguration fontConfig = legendStyle.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
 
-<span class="fc" id="L945">		double x = 0;</span>
-<span class="fc" id="L946">		double y = 0;</span>
+<span class="fc" id="L946">		double x = 0;</span>
+<span class="fc" id="L947">		double y = 0;</span>
 
 		// Calculate starting position based on legend position
-<span class="pc bpc" id="L949" title="3 of 5 branches missed.">		switch (legendPosition) {</span>
+<span class="pc bpc" id="L950" title="3 of 5 branches missed.">		switch (legendPosition) {</span>
 		case LEFT:
-<span class="nc" id="L951">			x = MARGIN;</span>
-<span class="nc" id="L952">			y = topMargin;</span>
-<span class="nc" id="L953">			break;</span>
+<span class="nc" id="L952">			x = MARGIN;</span>
+<span class="nc" id="L953">			y = topMargin;</span>
+<span class="nc" id="L954">			break;</span>
 		case RIGHT:
-<span class="fc bfc" id="L955" title="All 2 branches covered.">			x = leftMargin + plotWidth + (y2Axis != null ? getYAxisSpace(ug.getStringBounder(), y2Axis) : 0) + LEGEND_MARGIN;</span>
-<span class="fc" id="L956">			y = topMargin;</span>
-<span class="fc" id="L957">			break;</span>
+<span class="fc bfc" id="L956" title="All 2 branches covered.">			x = leftMargin + plotWidth + (y2Axis != null ? getYAxisSpace(ug.getStringBounder(), y2Axis) : 0) + LEGEND_MARGIN;</span>
+<span class="fc" id="L957">			y = topMargin;</span>
+<span class="fc" id="L958">			break;</span>
 		case TOP:
-<span class="nc" id="L959">			x = leftMargin;</span>
-<span class="nc" id="L960">			y = MARGIN;</span>
-<span class="nc" id="L961">			break;</span>
+<span class="nc" id="L960">			x = leftMargin;</span>
+<span class="nc" id="L961">			y = MARGIN;</span>
+<span class="nc" id="L962">			break;</span>
 		case BOTTOM:
-<span class="fc" id="L963">			x = leftMargin;</span>
-<span class="fc" id="L964">			y = topMargin + plotHeight + AXIS_LABEL_SPACE + LEGEND_MARGIN;</span>
-<span class="fc" id="L965">			break;</span>
+<span class="fc" id="L964">			x = leftMargin;</span>
+<span class="fc" id="L965">			y = topMargin + plotHeight + AXIS_LABEL_SPACE + LEGEND_MARGIN;</span>
+<span class="fc" id="L966">			break;</span>
 		default:
-<span class="nc" id="L967">			return;</span>
+<span class="nc" id="L968">			return;</span>
 		}
 
-<span class="fc" id="L970">		double currentX = x;</span>
-<span class="fc" id="L971">		double currentY = y;</span>
+<span class="fc" id="L971">		double currentX = x;</span>
+<span class="fc" id="L972">		double currentY = y;</span>
 
-<span class="fc bfc" id="L973" title="All 2 branches covered.">		for (int i = 0; i &lt; series.size(); i++) {</span>
-<span class="fc" id="L974">			final ChartSeries s = series.get(i);</span>
-<span class="fc bfc" id="L975" title="All 2 branches covered.">			HColor color = s.getColor() != null ? s.getColor() : getDefaultColor(i);</span>
+<span class="fc bfc" id="L974" title="All 2 branches covered.">		for (int i = 0; i &lt; series.size(); i++) {</span>
+<span class="fc" id="L975">			final ChartSeries s = series.get(i);</span>
+<span class="fc bfc" id="L976" title="All 2 branches covered.">			HColor color = s.getColor() != null ? s.getColor() : getDefaultColor(i);</span>
 
 			// Draw legend symbol
-<span class="fc bfc" id="L978" title="All 2 branches covered.">			if (s.getType() == ChartSeries.SeriesType.BAR) {</span>
+<span class="fc bfc" id="L979" title="All 2 branches covered.">			if (s.getType() == ChartSeries.SeriesType.BAR) {</span>
 				// Get bar color from style if not explicitly set
-<span class="fc bfc" id="L980" title="All 2 branches covered.">				if (s.getColor() == null) {</span>
-<span class="fc" id="L981">					final Style barStyle = getBarStyle(s);</span>
-<span class="fc" id="L982">					HColor styleColor = barStyle.value(PName.BackGroundColor).asColor(skinParam.getIHtmlColorSet());</span>
-<span class="pc bpc" id="L983" title="1 of 2 branches missed.">					if (styleColor != null) {</span>
-<span class="fc" id="L984">						color = styleColor;</span>
+<span class="fc bfc" id="L981" title="All 2 branches covered.">				if (s.getColor() == null) {</span>
+<span class="fc" id="L982">					final Style barStyle = getBarStyle(s);</span>
+<span class="fc" id="L983">					HColor styleColor = barStyle.value(PName.BackGroundColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="pc bpc" id="L984" title="1 of 2 branches missed.">					if (styleColor != null) {</span>
+<span class="fc" id="L985">						color = styleColor;</span>
 					}
 				}
 				// Draw small rectangle for bar
-<span class="fc" id="L988">				final net.sourceforge.plantuml.klimt.shape.URectangle rect = net.sourceforge.plantuml.klimt.shape.URectangle</span>
-<span class="fc" id="L989">						.build(LEGEND_SYMBOL_SIZE, LEGEND_SYMBOL_SIZE);</span>
-<span class="fc" id="L990">				ug.apply(color).apply(color.bg()).apply(UTranslate.dx(currentX).compose(UTranslate.dy(currentY)))</span>
-<span class="fc" id="L991">						.draw(rect);</span>
-<span class="fc bfc" id="L992" title="All 2 branches covered.">			} else if (s.getType() == ChartSeries.SeriesType.LINE) {</span>
+<span class="fc" id="L989">				final net.sourceforge.plantuml.klimt.shape.URectangle rect = net.sourceforge.plantuml.klimt.shape.URectangle</span>
+<span class="fc" id="L990">						.build(LEGEND_SYMBOL_SIZE, LEGEND_SYMBOL_SIZE);</span>
+<span class="fc" id="L991">				ug.apply(color).apply(color.bg()).apply(UTranslate.dx(currentX).compose(UTranslate.dy(currentY)))</span>
+<span class="fc" id="L992">						.draw(rect);</span>
+<span class="fc bfc" id="L993" title="All 2 branches covered.">			} else if (s.getType() == ChartSeries.SeriesType.LINE) {</span>
 				// Get line color from style if not explicitly set
-<span class="fc bfc" id="L994" title="All 2 branches covered.">				if (s.getColor() == null) {</span>
-<span class="fc" id="L995">					final Style lineStyle = getLineStyle(s);</span>
-<span class="fc" id="L996">					HColor styleColor = lineStyle.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());</span>
-<span class="pc bpc" id="L997" title="1 of 2 branches missed.">					if (styleColor != null) {</span>
-<span class="fc" id="L998">						color = styleColor;</span>
+<span class="fc bfc" id="L995" title="All 2 branches covered.">				if (s.getColor() == null) {</span>
+<span class="fc" id="L996">					final Style lineStyle = getLineStyle(s);</span>
+<span class="fc" id="L997">					HColor styleColor = lineStyle.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="pc bpc" id="L998" title="1 of 2 branches missed.">					if (styleColor != null) {</span>
+<span class="fc" id="L999">						color = styleColor;</span>
 					}
 				}
 				// Draw small line for line chart
-<span class="fc" id="L1002">				final ULine line = ULine.hline(LEGEND_SYMBOL_SIZE);</span>
-<span class="fc" id="L1003">				ug.apply(color).apply(UStroke.withThickness(2.0))</span>
-<span class="fc" id="L1004">						.apply(UTranslate.dx(currentX).compose(UTranslate.dy(currentY + LEGEND_SYMBOL_SIZE / 2)))</span>
-<span class="fc" id="L1005">						.draw(line);</span>
-<span class="fc bfc" id="L1006" title="All 2 branches covered.">			} else if (s.getType() == ChartSeries.SeriesType.AREA) {</span>
+<span class="fc" id="L1003">				final ULine line = ULine.hline(LEGEND_SYMBOL_SIZE);</span>
+<span class="fc" id="L1004">				ug.apply(color).apply(UStroke.withThickness(2.0))</span>
+<span class="fc" id="L1005">						.apply(UTranslate.dx(currentX).compose(UTranslate.dy(currentY + LEGEND_SYMBOL_SIZE / 2)))</span>
+<span class="fc" id="L1006">						.draw(line);</span>
+<span class="fc bfc" id="L1007" title="All 2 branches covered.">			} else if (s.getType() == ChartSeries.SeriesType.AREA) {</span>
 				// Get area color from style if not explicitly set
-<span class="fc bfc" id="L1008" title="All 2 branches covered.">				if (s.getColor() == null) {</span>
-<span class="fc" id="L1009">					final Style areaStyle = getAreaStyle(s);</span>
-<span class="fc" id="L1010">					HColor styleColor = areaStyle.value(PName.BackGroundColor).asColor(skinParam.getIHtmlColorSet());</span>
-<span class="pc bpc" id="L1011" title="1 of 2 branches missed.">					if (styleColor != null) {</span>
-<span class="fc" id="L1012">						color = styleColor;</span>
+<span class="fc bfc" id="L1009" title="All 2 branches covered.">				if (s.getColor() == null) {</span>
+<span class="fc" id="L1010">					final Style areaStyle = getAreaStyle(s);</span>
+<span class="fc" id="L1011">					HColor styleColor = areaStyle.value(PName.BackGroundColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="pc bpc" id="L1012" title="1 of 2 branches missed.">					if (styleColor != null) {</span>
+<span class="fc" id="L1013">						color = styleColor;</span>
 					}
 				}
 				// Draw small filled rectangle for area chart
-<span class="fc" id="L1016">				final net.sourceforge.plantuml.klimt.shape.URectangle rect = net.sourceforge.plantuml.klimt.shape.URectangle</span>
-<span class="fc" id="L1017">						.build(LEGEND_SYMBOL_SIZE, LEGEND_SYMBOL_SIZE);</span>
-<span class="fc" id="L1018">				ug.apply(color).apply(color.bg()).apply(UTranslate.dx(currentX).compose(UTranslate.dy(currentY)))</span>
-<span class="fc" id="L1019">						.draw(rect);</span>
-<span class="pc bpc" id="L1020" title="1 of 2 branches missed.">			} else if (s.getType() == ChartSeries.SeriesType.SCATTER) {</span>
+<span class="fc" id="L1017">				final net.sourceforge.plantuml.klimt.shape.URectangle rect = net.sourceforge.plantuml.klimt.shape.URectangle</span>
+<span class="fc" id="L1018">						.build(LEGEND_SYMBOL_SIZE, LEGEND_SYMBOL_SIZE);</span>
+<span class="fc" id="L1019">				ug.apply(color).apply(color.bg()).apply(UTranslate.dx(currentX).compose(UTranslate.dy(currentY)))</span>
+<span class="fc" id="L1020">						.draw(rect);</span>
+<span class="pc bpc" id="L1021" title="1 of 2 branches missed.">			} else if (s.getType() == ChartSeries.SeriesType.SCATTER) {</span>
 				// Get scatter style
-<span class="fc" id="L1022">				final Style scatterStyle = getScatterStyle(s);</span>
+<span class="fc" id="L1023">				final Style scatterStyle = getScatterStyle(s);</span>
 
 				// Get marker color - priority: explicit color &gt; MarkerColor &gt; LineColor (same logic as ScatterRenderer)
-<span class="fc" id="L1025">				HColor markerColor = color;</span>
-<span class="fc bfc" id="L1026" title="All 2 branches covered.">				if (s.getColor() == null) {</span>
-<span class="fc bfc" id="L1027" title="All 2 branches covered.">					final PName colorName = scatterStyle.hasValue(PName.MarkerColor) ? PName.MarkerColor : PName.LineColor;</span>
-<span class="fc" id="L1028">					markerColor = scatterStyle.value(colorName).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L1026">				HColor markerColor = color;</span>
+<span class="fc bfc" id="L1027" title="All 2 branches covered.">				if (s.getColor() == null) {</span>
+<span class="fc bfc" id="L1028" title="All 2 branches covered.">					final PName colorName = scatterStyle.hasValue(PName.MarkerColor) ? PName.MarkerColor : PName.LineColor;</span>
+<span class="fc" id="L1029">					markerColor = scatterStyle.value(colorName).asColor(skinParam.getIHtmlColorSet());</span>
 				}
 
 				// Get marker shape from style (same logic as ScatterRenderer)
-<span class="fc" id="L1032">				ChartSeries.MarkerShape markerShape = s.getMarkerShape();</span>
+<span class="fc" id="L1033">				ChartSeries.MarkerShape markerShape = s.getMarkerShape();</span>
 				try {
-<span class="fc" id="L1034">					final String styleMarkerShape = scatterStyle.value(PName.MarkerShape).asString();</span>
-<span class="pc bpc" id="L1035" title="2 of 4 branches missed.">					if (styleMarkerShape != null &amp;&amp; !styleMarkerShape.isEmpty()) {</span>
-<span class="nc bnc" id="L1036" title="All 4 branches missed.">						switch (styleMarkerShape.toLowerCase()) {</span>
+<span class="fc" id="L1035">					final String styleMarkerShape = scatterStyle.value(PName.MarkerShape).asString();</span>
+<span class="pc bpc" id="L1036" title="2 of 4 branches missed.">					if (styleMarkerShape != null &amp;&amp; !styleMarkerShape.isEmpty()) {</span>
+<span class="nc bnc" id="L1037" title="All 4 branches missed.">						switch (styleMarkerShape.toLowerCase(Locale.ENGLISH)) {</span>
 							case &quot;circle&quot;:
-<span class="nc" id="L1038">								markerShape = ChartSeries.MarkerShape.CIRCLE;</span>
-<span class="nc" id="L1039">								break;</span>
+<span class="nc" id="L1039">								markerShape = ChartSeries.MarkerShape.CIRCLE;</span>
+<span class="nc" id="L1040">								break;</span>
 							case &quot;square&quot;:
-<span class="nc" id="L1041">								markerShape = ChartSeries.MarkerShape.SQUARE;</span>
-<span class="nc" id="L1042">								break;</span>
+<span class="nc" id="L1042">								markerShape = ChartSeries.MarkerShape.SQUARE;</span>
+<span class="nc" id="L1043">								break;</span>
 							case &quot;triangle&quot;:
-<span class="nc" id="L1044">								markerShape = ChartSeries.MarkerShape.TRIANGLE;</span>
+<span class="nc" id="L1045">								markerShape = ChartSeries.MarkerShape.TRIANGLE;</span>
 								break;
 						}
 					}
-<span class="nc" id="L1048">				} catch (Exception e) {</span>
+<span class="nc" id="L1049">				} catch (Exception e) {</span>
 					// Use default
-<span class="fc" id="L1050">				}</span>
+<span class="fc" id="L1051">				}</span>
 				// Draw marker shape for scatter plot
-<span class="fc" id="L1052">				drawLegendScatterMarker(ug, markerColor, currentX + LEGEND_SYMBOL_SIZE / 2, currentY + LEGEND_SYMBOL_SIZE / 2, LEGEND_SYMBOL_SIZE * 0.7, markerShape);</span>
+<span class="fc" id="L1053">				drawLegendScatterMarker(ug, markerColor, currentX + LEGEND_SYMBOL_SIZE / 2, currentY + LEGEND_SYMBOL_SIZE / 2, LEGEND_SYMBOL_SIZE * 0.7, markerShape);</span>
 			}
 
 			// Draw series name
-<span class="fc" id="L1056">			final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), s.getName())</span>
-<span class="fc" id="L1057">					.create(fontConfig, HorizontalAlignment.LEFT, skinParam);</span>
-<span class="fc" id="L1058">			final XDimension2D textDim = textBlock.calculateDimension(ug.getStringBounder());</span>
-<span class="fc" id="L1059">			textBlock.drawU(ug.apply(UTranslate.dx(currentX + LEGEND_SYMBOL_SIZE + LEGEND_TEXT_SPACING)</span>
-<span class="fc" id="L1060">					.compose(UTranslate.dy(currentY))));</span>
+<span class="fc" id="L1057">			final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), s.getName())</span>
+<span class="fc" id="L1058">					.create(fontConfig, HorizontalAlignment.LEFT, skinParam);</span>
+<span class="fc" id="L1059">			final XDimension2D textDim = textBlock.calculateDimension(ug.getStringBounder());</span>
+<span class="fc" id="L1060">			textBlock.drawU(ug.apply(UTranslate.dx(currentX + LEGEND_SYMBOL_SIZE + LEGEND_TEXT_SPACING)</span>
+<span class="fc" id="L1061">					.compose(UTranslate.dy(currentY))));</span>
 
 			// Move to next item position
-<span class="pc bpc" id="L1063" title="1 of 4 branches missed.">			if (legendPosition == ChartDiagram.LegendPosition.LEFT || legendPosition == ChartDiagram.LegendPosition.RIGHT) {</span>
-<span class="fc" id="L1064">				currentY += textDim.getHeight() + LEGEND_ITEM_SPACING;</span>
+<span class="pc bpc" id="L1064" title="1 of 4 branches missed.">			if (legendPosition == ChartDiagram.LegendPosition.LEFT || legendPosition == ChartDiagram.LegendPosition.RIGHT) {</span>
+<span class="fc" id="L1065">				currentY += textDim.getHeight() + LEGEND_ITEM_SPACING;</span>
 			} else {
-<span class="fc" id="L1066">				currentX += LEGEND_SYMBOL_SIZE + LEGEND_TEXT_SPACING + textDim.getWidth() + LEGEND_ITEM_SPACING;</span>
+<span class="fc" id="L1067">				currentX += LEGEND_SYMBOL_SIZE + LEGEND_TEXT_SPACING + textDim.getWidth() + LEGEND_ITEM_SPACING;</span>
 			}
 		}
-<span class="fc" id="L1069">	}</span>
+<span class="fc" id="L1070">	}</span>
 
 	private void drawLegendScatterMarker(UGraphic ug, HColor color, double x, double y, double size, ChartSeries.MarkerShape shape) {
-<span class="pc bpc" id="L1072" title="3 of 4 branches missed.">		switch (shape) {</span>
+<span class="pc bpc" id="L1073" title="3 of 4 branches missed.">		switch (shape) {</span>
 		case CIRCLE:
-<span class="fc" id="L1074">			final net.sourceforge.plantuml.klimt.shape.UEllipse circle = net.sourceforge.plantuml.klimt.shape.UEllipse.build(size, size);</span>
-<span class="fc" id="L1075">			ug.apply(color).apply(color.bg()).apply(UTranslate.dx(x - size / 2).compose(UTranslate.dy(y - size / 2))).draw(circle);</span>
-<span class="fc" id="L1076">			break;</span>
+<span class="fc" id="L1075">			final net.sourceforge.plantuml.klimt.shape.UEllipse circle = net.sourceforge.plantuml.klimt.shape.UEllipse.build(size, size);</span>
+<span class="fc" id="L1076">			ug.apply(color).apply(color.bg()).apply(UTranslate.dx(x - size / 2).compose(UTranslate.dy(y - size / 2))).draw(circle);</span>
+<span class="fc" id="L1077">			break;</span>
 		case SQUARE:
-<span class="nc" id="L1078">			final net.sourceforge.plantuml.klimt.shape.URectangle square = net.sourceforge.plantuml.klimt.shape.URectangle.build(size, size);</span>
-<span class="nc" id="L1079">			ug.apply(color).apply(color.bg()).apply(UTranslate.dx(x - size / 2).compose(UTranslate.dy(y - size / 2))).draw(square);</span>
-<span class="nc" id="L1080">			break;</span>
+<span class="nc" id="L1079">			final net.sourceforge.plantuml.klimt.shape.URectangle square = net.sourceforge.plantuml.klimt.shape.URectangle.build(size, size);</span>
+<span class="nc" id="L1080">			ug.apply(color).apply(color.bg()).apply(UTranslate.dx(x - size / 2).compose(UTranslate.dy(y - size / 2))).draw(square);</span>
+<span class="nc" id="L1081">			break;</span>
 		case TRIANGLE:
-<span class="nc" id="L1082">			final net.sourceforge.plantuml.klimt.shape.UPolygon triangle = new net.sourceforge.plantuml.klimt.shape.UPolygon();</span>
-<span class="nc" id="L1083">			triangle.addPoint(0, -size / 2);</span>
-<span class="nc" id="L1084">			triangle.addPoint(-size / 2, size / 2);</span>
-<span class="nc" id="L1085">			triangle.addPoint(size / 2, size / 2);</span>
-<span class="nc" id="L1086">			ug.apply(color).apply(color.bg()).apply(UTranslate.dx(x).compose(UTranslate.dy(y))).draw(triangle);</span>
+<span class="nc" id="L1083">			final net.sourceforge.plantuml.klimt.shape.UPolygon triangle = new net.sourceforge.plantuml.klimt.shape.UPolygon();</span>
+<span class="nc" id="L1084">			triangle.addPoint(0, -size / 2);</span>
+<span class="nc" id="L1085">			triangle.addPoint(-size / 2, size / 2);</span>
+<span class="nc" id="L1086">			triangle.addPoint(size / 2, size / 2);</span>
+<span class="nc" id="L1087">			ug.apply(color).apply(color.bg()).apply(UTranslate.dx(x).compose(UTranslate.dy(y))).draw(triangle);</span>
 			break;
 		}
-<span class="fc" id="L1089">	}</span>
+<span class="fc" id="L1090">	}</span>
 
 	private void drawAnnotations(UGraphic ug, double plotWidth, double plotHeight, HColor lineColor, HColor fontColor) {
-<span class="pc bpc" id="L1092" title="1 of 4 branches missed.">		if (annotations == null || annotations.isEmpty())</span>
-<span class="fc" id="L1093">			return;</span>
+<span class="pc bpc" id="L1093" title="1 of 4 branches missed.">		if (annotations == null || annotations.isEmpty())</span>
+<span class="fc" id="L1094">			return;</span>
 
 		// Get annotation style
-<span class="fc" id="L1096">		final Style annotationStyle = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L1097">			.getMergedStyle(getAnnotationStyleSignature());</span>
+<span class="fc" id="L1097">		final Style annotationStyle = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L1098">			.getMergedStyle(getAnnotationStyleSignature());</span>
 
 		// Extract annotation properties
-<span class="fc" id="L1100">		final FontConfiguration fontConfig = annotationStyle.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L1101">		final FontConfiguration fontConfig = annotationStyle.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
 
 		// Extract arrow line color
-<span class="fc" id="L1103">		HColor arrowColor = annotationStyle.value(PName.LineColor)</span>
-<span class="fc" id="L1104">			.asColor(skinParam.getIHtmlColorSet());</span>
-<span class="pc bpc" id="L1105" title="1 of 2 branches missed.">		if (arrowColor == null) {</span>
+<span class="fc" id="L1104">		HColor arrowColor = annotationStyle.value(PName.LineColor)</span>
+<span class="fc" id="L1105">			.asColor(skinParam.getIHtmlColorSet());</span>
+<span class="pc bpc" id="L1106" title="1 of 2 branches missed.">		if (arrowColor == null) {</span>
 			// Fallback to black
-<span class="nc" id="L1107">			arrowColor = HColors.BLACK;</span>
+<span class="nc" id="L1108">			arrowColor = HColors.BLACK;</span>
 			try {
-<span class="nc" id="L1109">				arrowColor = skinParam.getIHtmlColorSet().getColor(&quot;#000000&quot;);</span>
-<span class="nc" id="L1110">			} catch (Exception e) {</span>
-<span class="nc" id="L1111">				arrowColor = lineColor;</span>
-<span class="nc" id="L1112">			}</span>
+<span class="nc" id="L1110">				arrowColor = skinParam.getIHtmlColorSet().getColor(&quot;#000000&quot;);</span>
+<span class="nc" id="L1111">			} catch (Exception e) {</span>
+<span class="nc" id="L1112">				arrowColor = lineColor;</span>
+<span class="nc" id="L1113">			}</span>
 		}
 
 		// Extract arrow line thickness
-<span class="fc" id="L1116">		final double arrowThickness = annotationStyle.value(PName.LineThickness).asDouble();</span>
+<span class="fc" id="L1117">		final double arrowThickness = annotationStyle.value(PName.LineThickness).asDouble();</span>
 
-<span class="fc bfc" id="L1118" title="All 2 branches covered.">		for (ChartAnnotation annotation : annotations) {</span>
+<span class="fc bfc" id="L1119" title="All 2 branches covered.">		for (ChartAnnotation annotation : annotations) {</span>
 			// Calculate the pixel position of the annotation
-<span class="fc" id="L1120">			double x = 0;</span>
-<span class="fc" id="L1121">			double y = 0;</span>
+<span class="fc" id="L1121">			double x = 0;</span>
+<span class="fc" id="L1122">			double y = 0;</span>
 
 			// Handle X position (categorical or numeric)
-<span class="pc bpc" id="L1124" title="1 of 2 branches missed.">			if (annotation.getXPosition() instanceof Double) {</span>
+<span class="pc bpc" id="L1125" title="1 of 2 branches missed.">			if (annotation.getXPosition() instanceof Double) {</span>
 				// Numeric X position - convert to pixel coordinate
-<span class="nc" id="L1126">				double xValue = (Double) annotation.getXPosition();</span>
-<span class="nc bnc" id="L1127" title="All 2 branches missed.">				if (orientation == ChartDiagram.Orientation.HORIZONTAL) {</span>
+<span class="nc" id="L1127">				double xValue = (Double) annotation.getXPosition();</span>
+<span class="nc bnc" id="L1128" title="All 2 branches missed.">				if (orientation == ChartDiagram.Orientation.HORIZONTAL) {</span>
 					// For horizontal, numeric axis is Y
-<span class="nc" id="L1129">					y = plotHeight * (1.0 - (xValue - yAxis.getMin()) / (yAxis.getMax() - yAxis.getMin()));</span>
+<span class="nc" id="L1130">					y = plotHeight * (1.0 - (xValue - yAxis.getMin()) / (yAxis.getMax() - yAxis.getMin()));</span>
 				} else {
 					// For vertical, numeric X would map across the plot width
 					// This is unusual but support it for flexibility
-<span class="nc" id="L1133">					x = plotWidth * ((xValue - yAxis.getMin()) / (yAxis.getMax() - yAxis.getMin()));</span>
+<span class="nc" id="L1134">					x = plotWidth * ((xValue - yAxis.getMin()) / (yAxis.getMax() - yAxis.getMin()));</span>
 				}
-<span class="pc bpc" id="L1135" title="1 of 2 branches missed.">			} else if (annotation.getXPosition() instanceof String) {</span>
+<span class="pc bpc" id="L1136" title="1 of 2 branches missed.">			} else if (annotation.getXPosition() instanceof String) {</span>
 				// Categorical X position - find index in labels
-<span class="fc" id="L1137">				String xLabel = (String) annotation.getXPosition();</span>
-<span class="fc" id="L1138">				int index = xAxisLabels.indexOf(xLabel);</span>
-<span class="pc bpc" id="L1139" title="1 of 2 branches missed.">				if (index &lt; 0)</span>
-<span class="nc" id="L1140">					continue; // Label not found, skip this annotation</span>
+<span class="fc" id="L1138">				String xLabel = (String) annotation.getXPosition();</span>
+<span class="fc" id="L1139">				int index = xAxisLabels.indexOf(xLabel);</span>
+<span class="pc bpc" id="L1140" title="1 of 2 branches missed.">				if (index &lt; 0)</span>
+<span class="nc" id="L1141">					continue; // Label not found, skip this annotation</span>
 
-<span class="pc bpc" id="L1142" title="1 of 2 branches missed.">				if (orientation == ChartDiagram.Orientation.HORIZONTAL) {</span>
+<span class="pc bpc" id="L1143" title="1 of 2 branches missed.">				if (orientation == ChartDiagram.Orientation.HORIZONTAL) {</span>
 					// For horizontal, categories are on Y axis
-<span class="nc" id="L1144">					y = plotHeight * (index + 0.5) / xAxisLabels.size();</span>
+<span class="nc" id="L1145">					y = plotHeight * (index + 0.5) / xAxisLabels.size();</span>
 				} else {
 					// For vertical, categories are on X axis
-<span class="fc" id="L1147">					x = plotWidth * (index + 0.5) / xAxisLabels.size();</span>
+<span class="fc" id="L1148">					x = plotWidth * (index + 0.5) / xAxisLabels.size();</span>
 				}
 			}
 
 			// Handle Y position (always numeric)
-<span class="pc bpc" id="L1152" title="1 of 2 branches missed.">			if (orientation == ChartDiagram.Orientation.HORIZONTAL) {</span>
+<span class="pc bpc" id="L1153" title="1 of 2 branches missed.">			if (orientation == ChartDiagram.Orientation.HORIZONTAL) {</span>
 				// For horizontal, numeric axis is X (yAxis holds the numeric range)
-<span class="nc" id="L1154">				x = plotWidth * ((annotation.getYPosition() - yAxis.getMin()) / (yAxis.getMax() - yAxis.getMin()));</span>
+<span class="nc" id="L1155">				x = plotWidth * ((annotation.getYPosition() - yAxis.getMin()) / (yAxis.getMax() - yAxis.getMin()));</span>
 			} else {
 				// For vertical, numeric axis is Y
-<span class="fc" id="L1157">				y = plotHeight * (1.0 - (annotation.getYPosition() - yAxis.getMin()) / (yAxis.getMax() - yAxis.getMin()));</span>
+<span class="fc" id="L1158">				y = plotHeight * (1.0 - (annotation.getYPosition() - yAxis.getMin()) / (yAxis.getMax() - yAxis.getMin()));</span>
 			}
 
 			// Create text block for annotation
-<span class="fc" id="L1161">			final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), annotation.getText())</span>
-<span class="fc" id="L1162">					.create(fontConfig, HorizontalAlignment.LEFT, skinParam);</span>
-<span class="fc" id="L1163">			final XDimension2D textDim = textBlock.calculateDimension(ug.getStringBounder());</span>
+<span class="fc" id="L1162">			final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), annotation.getText())</span>
+<span class="fc" id="L1163">					.create(fontConfig, HorizontalAlignment.LEFT, skinParam);</span>
+<span class="fc" id="L1164">			final XDimension2D textDim = textBlock.calculateDimension(ug.getStringBounder());</span>
 
 			// Draw arrow if requested
-<span class="fc bfc" id="L1166" title="All 2 branches covered.">			if (annotation.isShowArrow()) {</span>
+<span class="fc bfc" id="L1167" title="All 2 branches covered.">			if (annotation.isShowArrow()) {</span>
 				// Check if there's enough space above the point for text + arrow
-<span class="fc" id="L1168">				final double minSpaceAbove = textDim.getHeight() + 40;</span>
-<span class="pc bpc" id="L1169" title="1 of 2 branches missed.">				final boolean placeAbove = y &gt; minSpaceAbove;</span>
+<span class="fc" id="L1169">				final double minSpaceAbove = textDim.getHeight() + 40;</span>
+<span class="pc bpc" id="L1170" title="1 of 2 branches missed.">				final boolean placeAbove = y &gt; minSpaceAbove;</span>
 
-<span class="pc bpc" id="L1171" title="1 of 2 branches missed.">				if (placeAbove) {</span>
+<span class="pc bpc" id="L1172" title="1 of 2 branches missed.">				if (placeAbove) {</span>
 					// Position text above the data point with arrow pointing down
-<span class="fc" id="L1173">					final double textX = x - textDim.getWidth() / 2;</span>
-<span class="fc" id="L1174">					final double textY = y - textDim.getHeight() - 40;</span>
+<span class="fc" id="L1174">					final double textX = x - textDim.getWidth() / 2;</span>
+<span class="fc" id="L1175">					final double textY = y - textDim.getHeight() - 40;</span>
 
 					// Draw text first
-<span class="fc" id="L1177">					textBlock.drawU(ug.apply(UTranslate.dx(textX).compose(UTranslate.dy(textY))));</span>
+<span class="fc" id="L1178">					textBlock.drawU(ug.apply(UTranslate.dx(textX).compose(UTranslate.dy(textY))));</span>
 
 					// Draw arrow from bottom of text to data point
-<span class="fc" id="L1180">					final double arrowStartY = textY + textDim.getHeight() + 5;</span>
-<span class="fc" id="L1181">					final double arrowEndY = y - 5;</span>
-<span class="fc" id="L1182">					final double arrowLength = arrowEndY - arrowStartY;</span>
+<span class="fc" id="L1181">					final double arrowStartY = textY + textDim.getHeight() + 5;</span>
+<span class="fc" id="L1182">					final double arrowEndY = y - 5;</span>
+<span class="fc" id="L1183">					final double arrowLength = arrowEndY - arrowStartY;</span>
 
-<span class="pc bpc" id="L1184" title="1 of 2 branches missed.">					if (arrowLength &gt; 0) {</span>
-<span class="fc" id="L1185">						final ULine arrowLine = new ULine(0, arrowLength);</span>
-<span class="fc" id="L1186">						ug.apply(arrowColor).apply(UStroke.withThickness(arrowThickness))</span>
-<span class="fc" id="L1187">								.apply(UTranslate.dx(x).compose(UTranslate.dy(arrowStartY)))</span>
-<span class="fc" id="L1188">								.draw(arrowLine);</span>
+<span class="pc bpc" id="L1185" title="1 of 2 branches missed.">					if (arrowLength &gt; 0) {</span>
+<span class="fc" id="L1186">						final ULine arrowLine = new ULine(0, arrowLength);</span>
+<span class="fc" id="L1187">						ug.apply(arrowColor).apply(UStroke.withThickness(arrowThickness))</span>
+<span class="fc" id="L1188">								.apply(UTranslate.dx(x).compose(UTranslate.dy(arrowStartY)))</span>
+<span class="fc" id="L1189">								.draw(arrowLine);</span>
 
 						// Draw arrowhead pointing down
-<span class="fc" id="L1191">						final net.sourceforge.plantuml.klimt.shape.UPolygon arrowhead = new net.sourceforge.plantuml.klimt.shape.UPolygon();</span>
-<span class="fc" id="L1192">						arrowhead.addPoint(0, 0);</span>
-<span class="fc" id="L1193">						arrowhead.addPoint(-5, -8);</span>
-<span class="fc" id="L1194">						arrowhead.addPoint(5, -8);</span>
-<span class="fc" id="L1195">						ug.apply(arrowColor).apply(arrowColor.bg())</span>
-<span class="fc" id="L1196">								.apply(UTranslate.dx(x).compose(UTranslate.dy(arrowEndY)))</span>
-<span class="fc" id="L1197">								.draw(arrowhead);</span>
+<span class="fc" id="L1192">						final net.sourceforge.plantuml.klimt.shape.UPolygon arrowhead = new net.sourceforge.plantuml.klimt.shape.UPolygon();</span>
+<span class="fc" id="L1193">						arrowhead.addPoint(0, 0);</span>
+<span class="fc" id="L1194">						arrowhead.addPoint(-5, -8);</span>
+<span class="fc" id="L1195">						arrowhead.addPoint(5, -8);</span>
+<span class="fc" id="L1196">						ug.apply(arrowColor).apply(arrowColor.bg())</span>
+<span class="fc" id="L1197">								.apply(UTranslate.dx(x).compose(UTranslate.dy(arrowEndY)))</span>
+<span class="fc" id="L1198">								.draw(arrowhead);</span>
 					}
-<span class="fc" id="L1199">				} else {</span>
+<span class="fc" id="L1200">				} else {</span>
 					// Position text below the data point with arrow pointing up
-<span class="nc" id="L1201">					final double textX = x - textDim.getWidth() / 2;</span>
-<span class="nc" id="L1202">					final double textY = y + 40;</span>
+<span class="nc" id="L1202">					final double textX = x - textDim.getWidth() / 2;</span>
+<span class="nc" id="L1203">					final double textY = y + 40;</span>
 
 					// Draw text below
-<span class="nc" id="L1205">					textBlock.drawU(ug.apply(UTranslate.dx(textX).compose(UTranslate.dy(textY))));</span>
+<span class="nc" id="L1206">					textBlock.drawU(ug.apply(UTranslate.dx(textX).compose(UTranslate.dy(textY))));</span>
 
 					// Draw arrow from top of text to data point
-<span class="nc" id="L1208">					final double arrowStartY = textY - 5;</span>
-<span class="nc" id="L1209">					final double arrowEndY = y + 5;</span>
-<span class="nc" id="L1210">					final double arrowLength = arrowStartY - arrowEndY;</span>
+<span class="nc" id="L1209">					final double arrowStartY = textY - 5;</span>
+<span class="nc" id="L1210">					final double arrowEndY = y + 5;</span>
+<span class="nc" id="L1211">					final double arrowLength = arrowStartY - arrowEndY;</span>
 
-<span class="nc bnc" id="L1212" title="All 2 branches missed.">					if (arrowLength &gt; 0) {</span>
-<span class="nc" id="L1213">						final ULine arrowLine = new ULine(0, -arrowLength);</span>
-<span class="nc" id="L1214">						ug.apply(arrowColor).apply(UStroke.withThickness(arrowThickness))</span>
-<span class="nc" id="L1215">								.apply(UTranslate.dx(x).compose(UTranslate.dy(arrowStartY)))</span>
-<span class="nc" id="L1216">								.draw(arrowLine);</span>
+<span class="nc bnc" id="L1213" title="All 2 branches missed.">					if (arrowLength &gt; 0) {</span>
+<span class="nc" id="L1214">						final ULine arrowLine = new ULine(0, -arrowLength);</span>
+<span class="nc" id="L1215">						ug.apply(arrowColor).apply(UStroke.withThickness(arrowThickness))</span>
+<span class="nc" id="L1216">								.apply(UTranslate.dx(x).compose(UTranslate.dy(arrowStartY)))</span>
+<span class="nc" id="L1217">								.draw(arrowLine);</span>
 
 						// Draw arrowhead pointing up
-<span class="nc" id="L1219">						final net.sourceforge.plantuml.klimt.shape.UPolygon arrowhead = new net.sourceforge.plantuml.klimt.shape.UPolygon();</span>
-<span class="nc" id="L1220">						arrowhead.addPoint(0, 0);</span>
-<span class="nc" id="L1221">						arrowhead.addPoint(-5, 8);</span>
-<span class="nc" id="L1222">						arrowhead.addPoint(5, 8);</span>
-<span class="nc" id="L1223">						ug.apply(arrowColor).apply(arrowColor.bg())</span>
-<span class="nc" id="L1224">								.apply(UTranslate.dx(x).compose(UTranslate.dy(arrowEndY)))</span>
-<span class="nc" id="L1225">								.draw(arrowhead);</span>
+<span class="nc" id="L1220">						final net.sourceforge.plantuml.klimt.shape.UPolygon arrowhead = new net.sourceforge.plantuml.klimt.shape.UPolygon();</span>
+<span class="nc" id="L1221">						arrowhead.addPoint(0, 0);</span>
+<span class="nc" id="L1222">						arrowhead.addPoint(-5, 8);</span>
+<span class="nc" id="L1223">						arrowhead.addPoint(5, 8);</span>
+<span class="nc" id="L1224">						ug.apply(arrowColor).apply(arrowColor.bg())</span>
+<span class="nc" id="L1225">								.apply(UTranslate.dx(x).compose(UTranslate.dy(arrowEndY)))</span>
+<span class="nc" id="L1226">								.draw(arrowhead);</span>
 					}
 				}
-<span class="fc" id="L1228">			} else {</span>
+<span class="fc" id="L1229">			} else {</span>
 				// Draw text near the point without arrow
-<span class="fc" id="L1230">				textBlock.drawU(ug.apply(UTranslate.dx(x - textDim.getWidth() / 2)</span>
-<span class="fc" id="L1231">						.compose(UTranslate.dy(y - textDim.getHeight() - 5))));</span>
+<span class="fc" id="L1231">				textBlock.drawU(ug.apply(UTranslate.dx(x - textDim.getWidth() / 2)</span>
+<span class="fc" id="L1232">						.compose(UTranslate.dy(y - textDim.getHeight() - 5))));</span>
 			}
-<span class="fc" id="L1233">		}</span>
-<span class="fc" id="L1234">	}</span>
+<span class="fc" id="L1234">		}</span>
+<span class="fc" id="L1235">	}</span>
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -60,53 +60,57 @@ public class MagicBox {
 	private final GNode node;
 	private final HColor fontColor;
 
-<span class="nc" id="L63">	public MagicBox(ISkinParam skinParam, GNode node) {</span>
-<span class="nc" id="L64">		this.skinParam = skinParam;</span>
-<span class="nc" id="L65">		this.node = node;</span>
-<span class="nc" id="L66">		final Style style = skinParam.getCurrentStyleBuilder()</span>
-<span class="nc" id="L67">				.getMergedStyle(StyleQueries.GITDIAG);</span>
-<span class="nc" id="L68">		this.fontColor = style.value(PName.FontColor).asColor(skinParam.getIHtmlColorSet());</span>
-<span class="nc" id="L69">	}</span>
+<span class="fc" id="L63">	public MagicBox(ISkinParam skinParam, GNode node) {</span>
+<span class="fc" id="L64">		this.skinParam = skinParam;</span>
+<span class="fc" id="L65">		this.node = node;</span>
+<span class="fc" id="L66">		final Style style = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L67">				.getMergedStyle(StyleQueries.GITDIAG);</span>
+<span class="fc" id="L68">		this.fontColor = style.value(PName.FontColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L69">	}</span>
 
 	private TextBlock getSmallBlock() {
-<span class="nc" id="L72">		final FontConfiguration fc = FontConfiguration.create(UFontFactory.monospace(15).withFontFace(UFontFace.bold()), fontColor, fontColor, null);</span>
-<span class="nc" id="L73">		return node.getDisplay().create(fc, HorizontalAlignment.CENTER, skinParam);</span>
+<span class="fc" id="L72">		final FontConfiguration fc = FontConfiguration.create(UFontFactory.monospace(15).withFontFace(UFontFace.bold()), fontColor, fontColor, null);</span>
+<span class="fc" id="L73">		return node.getDisplay().create(fc, HorizontalAlignment.CENTER, skinParam);</span>
 	}
 
 	private TextBlock getCommentBlock() {
-<span class="nc bnc" id="L77" title="All 4 branches missed.">		if (node.getComment() != null &amp;&amp; node.isTop()) {</span>
-<span class="nc" id="L78">			final FontConfiguration tag = FontConfiguration.create(UFontFactory.sansSerif(13), fontColor, fontColor, null);</span>
-<span class="nc" id="L79">			return Display.create(node.getComment()).create(tag, HorizontalAlignment.CENTER, skinParam);</span>
+<span class="pc bpc" id="L77" title="1 of 4 branches missed.">		if (node.getComment() != null &amp;&amp; node.isTop()) {</span>
+<span class="fc" id="L78">			final FontConfiguration tag = FontConfiguration.create(UFontFactory.sansSerif(13), fontColor, fontColor, null);</span>
+<span class="fc" id="L79">			return Display.create(node.getComment()).create(tag, HorizontalAlignment.CENTER, skinParam);</span>
 		}
-<span class="nc" id="L81">		return TextBlockUtils.empty(0, 0);</span>
+<span class="fc" id="L81">		return TextBlockUtils.empty(0, 0);</span>
 
 	}
 
 	public XDimension2D getBigDim(StringBounder stringBounder) {
-<span class="nc" id="L86">		final XDimension2D dimComment = getCommentBlock().calculateDimension(stringBounder);</span>
-<span class="nc" id="L87">		final XDimension2D dimSmall = getSmallBlock().calculateDimension(stringBounder);</span>
-<span class="nc" id="L88">		final XDimension2D mergeTB = dimComment.mergeTB(dimSmall);</span>
-<span class="nc" id="L89">		return mergeTB.delta(8, 2);</span>
+<span class="fc" id="L86">		final XDimension2D dimComment = getCommentBlock().calculateDimension(stringBounder);</span>
+<span class="fc" id="L87">		final XDimension2D dimSmall = getSmallBlock().calculateDimension(stringBounder);</span>
+<span class="fc" id="L88">		final XDimension2D mergeTB = dimComment.mergeTB(dimSmall);</span>
+<span class="fc" id="L89">		return mergeTB.delta(8, 2);</span>
 	}
 
 	public void drawBorder(UGraphic ug, XDimension2D sizeInDot) {
 
-<span class="nc" id="L94">		final TextBlock comment = getCommentBlock();</span>
-<span class="nc" id="L95">		final TextBlock small = getSmallBlock();</span>
+<span class="fc" id="L94">		final TextBlock comment = getCommentBlock();</span>
+<span class="fc" id="L95">		final TextBlock small = getSmallBlock();</span>
 
-<span class="nc" id="L97">		final double moveY = comment.calculateDimension(ug.getStringBounder()).getHeight();</span>
+<span class="fc" id="L97">		final double moveY = comment.calculateDimension(ug.getStringBounder()).getHeight();</span>
 
-<span class="nc" id="L99">		final URectangle rect = URectangle.build(sizeInDot.getWidth(), sizeInDot.getHeight() - moveY).rounded(8);</span>
-<span class="nc" id="L100">		ug.apply(UStroke.withThickness(1.5)).apply(UTranslate.dy(moveY)).draw(rect);</span>
+<span class="fc" id="L99">		final URectangle rect = URectangle.build(sizeInDot.getWidth(), sizeInDot.getHeight() - moveY).rounded(8);</span>
+<span class="fc" id="L100">		ug.apply(UStroke.withThickness(1.5)).apply(UTranslate.dy(moveY)).draw(rect);</span>
 
-<span class="nc" id="L102">		comment.drawU(ug);</span>
+<span class="fc" id="L102">		comment.drawU(ug);</span>
 
-<span class="nc" id="L104">		final double deltaWidth = rect.getWidth() - small.calculateDimension(ug.getStringBounder()).getWidth();</span>
-<span class="nc" id="L105">		final double deltaHeight = rect.getHeight() - small.calculateDimension(ug.getStringBounder()).getHeight();</span>
+		// A text wider than its box (in text output, where characters are measured otherwise
+		// than by the layout) starts at the left of the box instead of being centered left
+		// of it, out of the drawing
+<span class="fc" id="L107">		final double deltaWidth = Math.max(0,</span>
+<span class="fc" id="L108">				rect.getWidth() - small.calculateDimension(ug.getStringBounder()).getWidth());</span>
+<span class="fc" id="L109">		final double deltaHeight = rect.getHeight() - small.calculateDimension(ug.getStringBounder()).getHeight();</span>
 
-<span class="nc" id="L107">		small.drawU(ug.apply(new UTranslate(deltaWidth / 2, moveY + deltaHeight / 2)));</span>
+<span class="fc" id="L111">		small.drawU(ug.apply(new UTranslate(deltaWidth / 2, moveY + deltaHeight / 2)));</span>
 
-<span class="nc" id="L109">	}</span>
+<span class="fc" id="L113">	}</span>
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

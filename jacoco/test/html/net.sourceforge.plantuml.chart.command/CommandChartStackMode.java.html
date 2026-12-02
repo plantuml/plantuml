@@ -36,6 +36,7 @@ package net.sourceforge.plantuml.chart.command;
 
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Locale;
 
 import net.sourceforge.plantuml.annotation.Explain;
 import net.sourceforge.plantuml.chart.ChartDiagram;
@@ -50,57 +51,57 @@ import net.sourceforge.plantuml.utils.LineLocation;
 
 public class CommandChartStackMode extends SingleLineCommand2&lt;ChartDiagram&gt; {
 
-<span class="fc" id="L53">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;stackmode&quot;);</span>
+<span class="fc" id="L54">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;stackmode&quot;);</span>
 
 	public CommandChartStackMode() {
-<span class="fc" id="L56">		super(false, getRegexConcat());</span>
-<span class="fc" id="L57">	}</span>
+<span class="fc" id="L57">		super(false, getRegexConcat());</span>
+<span class="fc" id="L58">	}</span>
 
 	static IRegex getRegexConcat() {
-<span class="fc" id="L60">		return RegexConcat.build(CommandChartStackMode.class.getName(), RegexLeaf.start(), //</span>
-<span class="fc" id="L61">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L61">		return RegexConcat.build(CommandChartStackMode.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L62">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexLeaf(&quot;stackMode&quot;), //
-<span class="fc" id="L63">				RegexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L64">				RegexLeaf.spaceOneOrMore(), //</span>
 				new RegexLeaf(1, &quot;MODE&quot;, &quot;(grouped|stacked)&quot;), //
-<span class="fc" id="L65">				RegexLeaf.spaceZeroOrMore(), //</span>
-<span class="fc" id="L66">				RegexLeaf.end());</span>
+<span class="fc" id="L66">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L67">				RegexLeaf.end());</span>
 	}
 
 	@Override
 	@Explain
 	protected String explainArg(LineLocation location, RegexResult arg) {
-<span class="nc" id="L72">		return null;</span>
+<span class="nc" id="L73">		return null;</span>
 	}
 
 
 	@Override
 	protected CommandExecutionResult executeArg(ChartDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
-<span class="fc" id="L79">		final CommandExecutionResult kindError = diagram.checkKind(&quot;stackMode&quot;, ChartDiagram.Kind.CARTESIAN);</span>
-<span class="pc bpc" id="L80" title="1 of 2 branches missed.">		if (kindError != null)</span>
-<span class="nc" id="L81">			return kindError;</span>
+<span class="fc" id="L80">		final CommandExecutionResult kindError = diagram.checkKind(&quot;stackMode&quot;, ChartDiagram.Kind.CARTESIAN);</span>
+<span class="pc bpc" id="L81" title="1 of 2 branches missed.">		if (kindError != null)</span>
+<span class="nc" id="L82">			return kindError;</span>
 
-<span class="fc" id="L83">		final String mode = arg.get(&quot;MODE&quot;, 0);</span>
+<span class="fc" id="L84">		final String mode = arg.get(&quot;MODE&quot;, 0);</span>
 
 		ChartDiagram.StackMode stackMode;
-<span class="pc bpc" id="L86" title="1 of 3 branches missed.">		switch (mode.toLowerCase()) {</span>
+<span class="pc bpc" id="L87" title="1 of 3 branches missed.">		switch (mode.toLowerCase(Locale.ENGLISH)) {</span>
 		case &quot;grouped&quot;:
-<span class="fc" id="L88">			stackMode = ChartDiagram.StackMode.GROUPED;</span>
-<span class="fc" id="L89">			break;</span>
+<span class="fc" id="L89">			stackMode = ChartDiagram.StackMode.GROUPED;</span>
+<span class="fc" id="L90">			break;</span>
 		case &quot;stacked&quot;:
-<span class="fc" id="L91">			stackMode = ChartDiagram.StackMode.STACKED;</span>
-<span class="fc" id="L92">			break;</span>
+<span class="fc" id="L92">			stackMode = ChartDiagram.StackMode.STACKED;</span>
+<span class="fc" id="L93">			break;</span>
 		default:
-<span class="nc" id="L94">			return CommandExecutionResult.error(&quot;Invalid stack mode: &quot; + mode);</span>
+<span class="nc" id="L95">			return CommandExecutionResult.error(&quot;Invalid stack mode: &quot; + mode);</span>
 		}
 
-<span class="fc" id="L97">		return diagram.setStackMode(stackMode);</span>
+<span class="fc" id="L98">		return diagram.setStackMode(stackMode);</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L102">		return FIRST_TOKENS;</span>
+<span class="fc" id="L103">		return FIRST_TOKENS;</span>
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

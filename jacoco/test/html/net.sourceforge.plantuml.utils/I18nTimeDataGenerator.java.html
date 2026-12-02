@@ -237,7 +237,7 @@ import java.util.Locale;
 	private static String capitalize(String s) {
 <span class="nc bnc" id="L238" title="All 4 branches missed.">		if (s == null || s.isEmpty())</span>
 <span class="nc" id="L239">			return s;</span>
-<span class="nc" id="L240">		return Character.toUpperCase(s.charAt(0)) + s.toLowerCase().substring(1);</span>
+<span class="nc" id="L240">		return Character.toUpperCase(s.charAt(0)) + s.toLowerCase(Locale.ENGLISH).substring(1);</span>
 	}
 
 	private static String dayShortName(DayOfWeek d, Locale locale) {
@@ -297,4 +297,4 @@ import java.util.Locale;
 	}
 
 }
-</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
