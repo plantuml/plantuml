@@ -106,7 +106,13 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static <a href="../../../smetana/core/CFunction.html" title="interface in smetana.core">CFunction</a></code></div>
-<div class="col-second even-row-color"><code><a href="#subgraph_search" class="member-name-link">subgraph_search</a></code></div>
+<div class="col-second even-row-color"><code><a href="#subedge_search" class="member-name-link">subedge_search</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static <a href="../../../smetana/core/CFunction.html" title="interface in smetana.core">CFunction</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#subgraph_search" class="member-name-link">subgraph_search</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>static <a href="../../../smetana/core/CFunction.html" title="interface in smetana.core">CFunction</a></code></div>
+<div class="col-second even-row-color"><code><a href="#subnode_search" class="member-name-link">subnode_search</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
@@ -153,8 +159,18 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;preorder)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../h/ST_Agobj_s.html" title="class in h">ST_Agobj_s</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#subgraph_search(h.ST_Agraph_s,h.ST_Agobj_s)" class="member-name-link">subgraph_search</a><wbr>(<a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;sub,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#subedge_search(smetana.core.Globals,h.ST_Agraph_s,h.ST_Agobj_s)" class="member-name-link">subedge_search</a><wbr>(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+ <a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;sub,
+ <a href="../../../h/ST_Agobj_s.html" title="class in h">ST_Agobj_s</a>&nbsp;e)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../h/ST_Agobj_s.html" title="class in h">ST_Agobj_s</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#subgraph_search(h.ST_Agraph_s,h.ST_Agobj_s)" class="member-name-link">subgraph_search</a><wbr>(<a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;sub,
  <a href="../../../h/ST_Agobj_s.html" title="class in h">ST_Agobj_s</a>&nbsp;g)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../h/ST_Agobj_s.html" title="class in h">ST_Agobj_s</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#subnode_search(smetana.core.Globals,h.ST_Agraph_s,h.ST_Agobj_s)" class="member-name-link">subnode_search</a><wbr>(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+ <a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;sub,
+ <a href="../../../h/ST_Agobj_s.html" title="class in h">ST_Agobj_s</a>&nbsp;n)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
@@ -173,6 +189,18 @@ loadScripts(document, 'script');</script>
 <section class="field-details" id="field-detail">
 <h2>Field Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="subnode_search">
+<h3>subnode_search</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../smetana/core/CFunction.html" title="interface in smetana.core">CFunction</a></span>&nbsp;<span class="element-name">subnode_search</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="subedge_search">
+<h3>subedge_search</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../smetana/core/CFunction.html" title="interface in smetana.core">CFunction</a></span>&nbsp;<span class="element-name">subedge_search</span></div>
+</section>
+</li>
 <li>
 <section class="detail" id="subgraph_search">
 <h3>subgraph_search</h3>
@@ -201,6 +229,22 @@ loadScripts(document, 'script');</script>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="subnode_search(smetana.core.Globals,h.ST_Agraph_s,h.ST_Agobj_s)">
+<h3>subnode_search</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../h/ST_Agobj_s.html" title="class in h">ST_Agobj_s</a></span>&nbsp;<span class="element-name">subnode_search</span><wbr><span class="parameters">(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+ <a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;sub,
+ <a href="../../../h/ST_Agobj_s.html" title="class in h">ST_Agobj_s</a>&nbsp;n)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="subedge_search(smetana.core.Globals,h.ST_Agraph_s,h.ST_Agobj_s)">
+<h3>subedge_search</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../h/ST_Agobj_s.html" title="class in h">ST_Agobj_s</a></span>&nbsp;<span class="element-name">subedge_search</span><wbr><span class="parameters">(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+ <a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;sub,
+ <a href="../../../h/ST_Agobj_s.html" title="class in h">ST_Agobj_s</a>&nbsp;e)</span></div>
+</section>
+</li>
 <li>
 <section class="detail" id="subgraph_search(h.ST_Agraph_s,h.ST_Agobj_s)">
 <h3>subgraph_search</h3>

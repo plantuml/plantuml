@@ -195,8 +195,8 @@ Used By:
 --------------------------------------------------
 
 Stats:
-    Total Classes: 37
-    Concrete Classes: 37
+    Total Classes: 41
+    Concrete Classes: 41
     Abstract Classes: 0
 
     Ca: 5
@@ -213,11 +213,14 @@ Concrete Classes:
     gen.lib.cgraph.agerror__c$1
     gen.lib.cgraph.apply__c
     gen.lib.cgraph.apply__c$1
+    gen.lib.cgraph.apply__c$2
+    gen.lib.cgraph.apply__c$3
     gen.lib.cgraph.attr__c$1
     gen.lib.cgraph.attr__c$2
     gen.lib.cgraph.edge__c
     gen.lib.cgraph.edge__c$1
     gen.lib.cgraph.edge__c$2
+    gen.lib.cgraph.edge__c$3
     gen.lib.cgraph.graph__c
     gen.lib.cgraph.graph__c$1
     gen.lib.cgraph.id__c$1
@@ -237,6 +240,7 @@ Concrete Classes:
     gen.lib.cgraph.node__c$1
     gen.lib.cgraph.node__c$2
     gen.lib.cgraph.node__c$3
+    gen.lib.cgraph.node__c$4
     gen.lib.cgraph.obj__c
     gen.lib.cgraph.pend__c
     gen.lib.cgraph.rec__c
@@ -333,8 +337,8 @@ Used By:
 --------------------------------------------------
 
 Stats:
-    Total Classes: 20
-    Concrete Classes: 20
+    Total Classes: 19
+    Concrete Classes: 19
     Abstract Classes: 0
 
     Ca: 2
@@ -365,7 +369,6 @@ Concrete Classes:
     gen.lib.dotgen.fastgr__c
     gen.lib.dotgen.mincross__c$1
     gen.lib.dotgen.mincross__c$2
-    gen.lib.dotgen.rank__c
     gen.lib.dotgen.sameport__c
 
 Depends Upon:
@@ -16297,9 +16300,9 @@ com.plantuml.ubrex,29,4,9,5,0.14,0.36,0.5,1
 com.plantuml.ubrex.builder,9,1,9,3,0.11,0.25,0.64,1
 gen.annotation,9,9,0,2,1,1,1,1
 gen.lib.cdt,12,0,3,4,0,0.57,0.43,1
-gen.lib.cgraph,37,0,5,6,0,0.55,0.45,1
+gen.lib.cgraph,41,0,5,6,0,0.55,0.45,1
 gen.lib.common,32,0,3,7,0,0.7,0.3,1
-gen.lib.dotgen,20,0,2,8,0,0.8,0.2,1
+gen.lib.dotgen,19,0,2,8,0,0.8,0.2,1
 gen.lib.gvc,5,0,0,7,0,1,0,1
 gen.lib.label,6,0,1,5,0,0.83,0.17,1
 gen.lib.pack,1,0,1,5,0,0.83,0.17,1

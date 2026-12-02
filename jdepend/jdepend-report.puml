@@ -39,7 +39,7 @@ Total Classes: 12
 "gen.lib.cdt" --> "smetana.core.debug"
 
 class "gen.lib.cgraph" %lighten("red", 55) {
-Total Classes: 37
+Total Classes: 41
 }
 "gen.lib.cgraph" --> "gen.lib.cdt"
 "gen.lib.cgraph" --> "h"
@@ -60,7 +60,7 @@ Total Classes: 32
 "gen.lib.common" --> "smetana.core.debug"
 
 class "gen.lib.dotgen" %lighten("red", 80) {
-Total Classes: 20
+Total Classes: 19
 }
 "gen.lib.dotgen" --> "gen.lib.cgraph"
 "gen.lib.dotgen" --> "gen.lib.common"

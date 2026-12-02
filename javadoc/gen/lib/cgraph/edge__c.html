@@ -106,11 +106,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static <a href="../../../smetana/core/CFunction.html" title="interface in smetana.core">CFunction</a></code></div>
-<div class="col-second even-row-color"><code><a href="#agedgeidcmpf" class="member-name-link">agedgeidcmpf</a></code></div>
+<div class="col-second even-row-color"><code><a href="#agdeledgeimage" class="member-name-link">agdeledgeimage</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code>static <a href="../../../smetana/core/CFunction.html" title="interface in smetana.core">CFunction</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#agedgeseqcmpf" class="member-name-link">agedgeseqcmpf</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#agedgeidcmpf" class="member-name-link">agedgeidcmpf</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>static <a href="../../../smetana/core/CFunction.html" title="interface in smetana.core">CFunction</a></code></div>
+<div class="col-second even-row-color"><code><a href="#agedgeseqcmpf" class="member-name-link">agedgeseqcmpf</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -138,6 +141,17 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#agdeledge(smetana.core.Globals,h.ST_Agraph_s,h.ST_Agedge_s)" class="member-name-link">agdeledge</a><wbr>(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+ <a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;g,
+ <a href="../../../h/ST_Agedge_s.html" title="class in h">ST_Agedge_s</a>&nbsp;e)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#agdeledgeimage(smetana.core.Globals,h.ST_Agraph_s,h.ST_Agedge_s,java.lang.Object)" class="member-name-link">agdeledgeimage</a><wbr>(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+ <a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;g,
+ <a href="../../../h/ST_Agedge_s.html" title="class in h">ST_Agedge_s</a>&nbsp;e,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;ignored)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../h/ST_Agedge_s.html" title="class in h">ST_Agedge_s</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#agedge(smetana.core.Globals,h.ST_Agraph_s,h.ST_Agnode_s,h.ST_Agnode_s,smetana.core.CString,boolean)" class="member-name-link">agedge</a><wbr>(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
  <a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;g,
@@ -217,32 +231,38 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#agtail(h.ST_Agedge_s)" class="member-name-link">agtail</a><wbr>(<a href="../../../h/ST_Agedge_s.html" title="class in h">ST_Agedge_s</a>&nbsp;e)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#ins(smetana.core.Globals,h.ST_dt_s,smetana.core.CStarStar,h.ST_Agedge_s)" class="member-name-link">ins</a><wbr>(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#del(smetana.core.Globals,h.ST_dt_s,smetana.core.CStarStar,h.ST_Agedge_s)" class="member-name-link">del</a><wbr>(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
  <a href="../../../h/ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;d,
  <a href="../../../smetana/core/CStarStar.html" title="class in smetana.core">CStarStar</a>&lt;<a href="../../../h/ST_dtlink_s.html" title="class in h">ST_dtlink_s</a>&gt;&nbsp;set,
  <a href="../../../h/ST_Agedge_s.html" title="class in h">ST_Agedge_s</a>&nbsp;e)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#installedge(smetana.core.Globals,h.ST_Agraph_s,h.ST_Agedge_s)" class="member-name-link">installedge</a><wbr>(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
- <a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;g,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#ins(smetana.core.Globals,h.ST_dt_s,smetana.core.CStarStar,h.ST_Agedge_s)" class="member-name-link">ins</a><wbr>(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+ <a href="../../../h/ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;d,
+ <a href="../../../smetana/core/CStarStar.html" title="class in smetana.core">CStarStar</a>&lt;<a href="../../../h/ST_dtlink_s.html" title="class in h">ST_dtlink_s</a>&gt;&nbsp;set,
  <a href="../../../h/ST_Agedge_s.html" title="class in h">ST_Agedge_s</a>&nbsp;e)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../h/ST_Agedge_s.html" title="class in h">ST_Agedge_s</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#newedge(smetana.core.Globals,h.ST_Agraph_s,h.ST_Agnode_s,h.ST_Agnode_s,int)" class="member-name-link">newedge</a><wbr>(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#installedge(smetana.core.Globals,h.ST_Agraph_s,h.ST_Agedge_s)" class="member-name-link">installedge</a><wbr>(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+ <a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;g,
+ <a href="../../../h/ST_Agedge_s.html" title="class in h">ST_Agedge_s</a>&nbsp;e)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../h/ST_Agedge_s.html" title="class in h">ST_Agedge_s</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#newedge(smetana.core.Globals,h.ST_Agraph_s,h.ST_Agnode_s,h.ST_Agnode_s,int)" class="member-name-link">newedge</a><wbr>(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
  <a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;g,
  <a href="../../../h/ST_Agnode_s.html" title="class in h">ST_Agnode_s</a>&nbsp;t,
  <a href="../../../h/ST_Agnode_s.html" title="class in h">ST_Agnode_s</a>&nbsp;h,
  int&nbsp;id)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#ok_to_make_edge(smetana.core.Globals,h.ST_Agraph_s,h.ST_Agnode_s,h.ST_Agnode_s)" class="member-name-link">ok_to_make_edge</a><wbr>(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#ok_to_make_edge(smetana.core.Globals,h.ST_Agraph_s,h.ST_Agnode_s,h.ST_Agnode_s)" class="member-name-link">ok_to_make_edge</a><wbr>(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
  <a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;g,
  <a href="../../../h/ST_Agnode_s.html" title="class in h">ST_Agnode_s</a>&nbsp;t,
  <a href="../../../h/ST_Agnode_s.html" title="class in h">ST_Agnode_s</a>&nbsp;h)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#subedge(java.lang.Object...)" class="member-name-link">subedge</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;arg_)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#subedge(java.lang.Object...)" class="member-name-link">subedge</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;arg_)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -270,6 +290,12 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="agedgeseqcmpf">
 <h3>agedgeseqcmpf</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../smetana/core/CFunction.html" title="interface in smetana.core">CFunction</a></span>&nbsp;<span class="element-name">agedgeseqcmpf</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="agdeledgeimage">
+<h3>agdeledgeimage</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../smetana/core/CFunction.html" title="interface in smetana.core">CFunction</a></span>&nbsp;<span class="element-name">agdeledgeimage</span></div>
 </section>
 </li>
 </ul>
@@ -457,6 +483,32 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="agopp(smetana.core.__ptr__)">
 <h3>agopp</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../h/ST_Agedge_s.html" title="class in h">ST_Agedge_s</a></span>&nbsp;<span class="element-name">agopp</span><wbr><span class="parameters">(<a href="../../../smetana/core/__ptr__.html" title="interface in smetana.core">__ptr__</a>&nbsp;e)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="del(smetana.core.Globals,h.ST_dt_s,smetana.core.CStarStar,h.ST_Agedge_s)">
+<h3>del</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">del</span><wbr><span class="parameters">(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+ <a href="../../../h/ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;d,
+ <a href="../../../smetana/core/CStarStar.html" title="class in smetana.core">CStarStar</a>&lt;<a href="../../../h/ST_dtlink_s.html" title="class in h">ST_dtlink_s</a>&gt;&nbsp;set,
+ <a href="../../../h/ST_Agedge_s.html" title="class in h">ST_Agedge_s</a>&nbsp;e)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="agdeledgeimage(smetana.core.Globals,h.ST_Agraph_s,h.ST_Agedge_s,java.lang.Object)">
+<h3>agdeledgeimage</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">agdeledgeimage</span><wbr><span class="parameters">(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+ <a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;g,
+ <a href="../../../h/ST_Agedge_s.html" title="class in h">ST_Agedge_s</a>&nbsp;e,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;ignored)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="agdeledge(smetana.core.Globals,h.ST_Agraph_s,h.ST_Agedge_s)">
+<h3>agdeledge</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">agdeledge</span><wbr><span class="parameters">(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+ <a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;g,
+ <a href="../../../h/ST_Agedge_s.html" title="class in h">ST_Agedge_s</a>&nbsp;e)</span></div>
 </section>
 </li>
 </ul>

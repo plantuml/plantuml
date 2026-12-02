@@ -175,67 +175,80 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">utils__c.</span><code><a href="../../gen/lib/cgraph/utils__c.html#agdictobjmem(h.ST_dt_s,java.lang.Object,smetana.core.size_t,h.ST_dtdisc_s)" class="member-name-link">agdictobjmem</a><wbr>(<a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;dict,
+<div class="col-first even-row-color"><code>static void</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">attr__c.</span><code><a href="../../gen/lib/cgraph/attr__c.html#agcopydict(smetana.core.Globals,h.ST_dt_s,h.ST_dt_s,h.ST_Agraph_s,int)" class="member-name-link">agcopydict</a><wbr>(<a href="../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+ <a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;src,
+ <a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;dest,
+ <a href="../ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;g,
+ int&nbsp;kind)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">utils__c.</span><code><a href="../../gen/lib/cgraph/utils__c.html#agdictobjmem(h.ST_dt_s,java.lang.Object,smetana.core.size_t,h.ST_dtdisc_s)" class="member-name-link">agdictobjmem</a><wbr>(<a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;dict,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;p,
  <a href="../../smetana/core/size_t.html" title="class in smetana.core">size_t</a>&nbsp;size,
  <a href="../ST_dtdisc_s.html" title="class in h">ST_dtdisc_s</a>&nbsp;disc)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static <a href="../ST_Agsym_s.html" title="class in h">ST_Agsym_s</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">attr__c.</span><code><a href="../../gen/lib/cgraph/attr__c.html#agdictsym(smetana.core.Globals,h.ST_dt_s,smetana.core.CString)" class="member-name-link">agdictsym</a><wbr>(<a href="../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>static <a href="../ST_Agsym_s.html" title="class in h">ST_Agsym_s</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">attr__c.</span><code><a href="../../gen/lib/cgraph/attr__c.html#agdictsym(smetana.core.Globals,h.ST_dt_s,smetana.core.CString)" class="member-name-link">agdictsym</a><wbr>(<a href="../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
  <a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;dict,
  <a href="../../smetana/core/CString.html" title="class in smetana.core">CString</a>&nbsp;name)</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>static <a href="../../smetana/core/__ptr__.html" title="interface in smetana.core">__ptr__</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">utils__c.</span><code><a href="../../gen/lib/cgraph/utils__c.html#agdtdelete(smetana.core.Globals,h.ST_Agraph_s,h.ST_dt_s,smetana.core.__ptr__)" class="member-name-link">agdtdelete</a><wbr>(<a href="../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static <a href="../../smetana/core/__ptr__.html" title="interface in smetana.core">__ptr__</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">utils__c.</span><code><a href="../../gen/lib/cgraph/utils__c.html#agdtdelete(smetana.core.Globals,h.ST_Agraph_s,h.ST_dt_s,smetana.core.__ptr__)" class="member-name-link">agdtdelete</a><wbr>(<a href="../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
  <a href="../ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;g,
  <a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;dict,
  <a href="../../smetana/core/__ptr__.html" title="interface in smetana.core">__ptr__</a>&nbsp;obj)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static void</code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">utils__c.</span><code><a href="../../gen/lib/cgraph/utils__c.html#agdtdisc(smetana.core.Globals,h.ST_Agraph_s,h.ST_dt_s,h.ST_dtdisc_s)" class="member-name-link">agdtdisc</a><wbr>(<a href="../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>static void</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">utils__c.</span><code><a href="../../gen/lib/cgraph/utils__c.html#agdtdisc(smetana.core.Globals,h.ST_Agraph_s,h.ST_dt_s,h.ST_dtdisc_s)" class="member-name-link">agdtdisc</a><wbr>(<a href="../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
  <a href="../ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;g,
  <a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;dict,
  <a href="../ST_dtdisc_s.html" title="class in h">ST_dtdisc_s</a>&nbsp;disc)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static int</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">edge__c.</span><code><a href="../../gen/lib/cgraph/edge__c.html#agedgeidcmpf(h.ST_dt_s,h.ST_Agedge_s,h.ST_Agedge_s,h.ST_dtdisc_s)" class="member-name-link">agedgeidcmpf</a><wbr>(<a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;d,
+ <a href="../ST_Agedge_s.html" title="class in h">ST_Agedge_s</a>&nbsp;arg_e0,
+ <a href="../ST_Agedge_s.html" title="class in h">ST_Agedge_s</a>&nbsp;arg_e1,
+ <a href="../ST_dtdisc_s.html" title="class in h">ST_dtdisc_s</a>&nbsp;disc)</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code>static int</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">edge__c.</span><code><a href="../../gen/lib/cgraph/edge__c.html#agedgeidcmpf(h.ST_dt_s,h.ST_Agedge_s,h.ST_Agedge_s,h.ST_dtdisc_s)" class="member-name-link">agedgeidcmpf</a><wbr>(<a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;d,
+<div class="col-second even-row-color"><span class="type-name-label">edge__c.</span><code><a href="../../gen/lib/cgraph/edge__c.html#agedgeseqcmpf(h.ST_dt_s,h.ST_Agedge_s,h.ST_Agedge_s,h.ST_dtdisc_s)" class="member-name-link">agedgeseqcmpf</a><wbr>(<a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;d,
  <a href="../ST_Agedge_s.html" title="class in h">ST_Agedge_s</a>&nbsp;arg_e0,
  <a href="../ST_Agedge_s.html" title="class in h">ST_Agedge_s</a>&nbsp;arg_e1,
  <a href="../ST_dtdisc_s.html" title="class in h">ST_dtdisc_s</a>&nbsp;disc)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static int</code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">edge__c.</span><code><a href="../../gen/lib/cgraph/edge__c.html#agedgeseqcmpf(h.ST_dt_s,h.ST_Agedge_s,h.ST_Agedge_s,h.ST_dtdisc_s)" class="member-name-link">agedgeseqcmpf</a><wbr>(<a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;d,
- <a href="../ST_Agedge_s.html" title="class in h">ST_Agedge_s</a>&nbsp;arg_e0,
- <a href="../ST_Agedge_s.html" title="class in h">ST_Agedge_s</a>&nbsp;arg_e1,
- <a href="../ST_dtdisc_s.html" title="class in h">ST_dtdisc_s</a>&nbsp;disc)</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>static <a href="../ST_Agsym_s.html" title="class in h">ST_Agsym_s</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">attr__c.</span><code><a href="../../gen/lib/cgraph/attr__c.html#aglocaldictsym(smetana.core.Globals,h.ST_dt_s,smetana.core.CString)" class="member-name-link">aglocaldictsym</a><wbr>(<a href="../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+<div class="col-first odd-row-color"><code>static <a href="../ST_Agsym_s.html" title="class in h">ST_Agsym_s</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">attr__c.</span><code><a href="../../gen/lib/cgraph/attr__c.html#aglocaldictsym(smetana.core.Globals,h.ST_dt_s,smetana.core.CString)" class="member-name-link">aglocaldictsym</a><wbr>(<a href="../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
  <a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;dict,
  <a href="../../smetana/core/CString.html" title="class in smetana.core">CString</a>&nbsp;name)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static int</code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">graph__c.</span><code><a href="../../gen/lib/cgraph/graph__c.html#agraphidcmpf(h.ST_dt_s,h.ST_Agraph_s,h.ST_Agraph_s,h.ST_dtdisc_s)" class="member-name-link">agraphidcmpf</a><wbr>(<a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;d,
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>static int</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">graph__c.</span><code><a href="../../gen/lib/cgraph/graph__c.html#agraphidcmpf(h.ST_dt_s,h.ST_Agraph_s,h.ST_Agraph_s,h.ST_dtdisc_s)" class="member-name-link">agraphidcmpf</a><wbr>(<a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;d,
  <a href="../ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;arg0,
  <a href="../ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;arg1,
  <a href="../ST_dtdisc_s.html" title="class in h">ST_dtdisc_s</a>&nbsp;disc)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static int</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">node__c.</span><code><a href="../../gen/lib/cgraph/node__c.html#agsubnodeidcmpf(h.ST_dt_s,smetana.core.__ptr__,smetana.core.__ptr__,h.ST_dtdisc_s)" class="member-name-link">agsubnodeidcmpf</a><wbr>(<a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;d,
+ <a href="../../smetana/core/__ptr__.html" title="interface in smetana.core">__ptr__</a>&nbsp;arg0,
+ <a href="../../smetana/core/__ptr__.html" title="interface in smetana.core">__ptr__</a>&nbsp;arg1,
+ <a href="../ST_dtdisc_s.html" title="class in h">ST_dtdisc_s</a>&nbsp;disc)</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code>static int</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">node__c.</span><code><a href="../../gen/lib/cgraph/node__c.html#agsubnodeidcmpf(h.ST_dt_s,smetana.core.__ptr__,smetana.core.__ptr__,h.ST_dtdisc_s)" class="member-name-link">agsubnodeidcmpf</a><wbr>(<a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;d,
+<div class="col-second even-row-color"><span class="type-name-label">node__c.</span><code><a href="../../gen/lib/cgraph/node__c.html#agsubnodeseqcmpf(h.ST_dt_s,smetana.core.__ptr__,smetana.core.__ptr__,h.ST_dtdisc_s)" class="member-name-link">agsubnodeseqcmpf</a><wbr>(<a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;d,
  <a href="../../smetana/core/__ptr__.html" title="interface in smetana.core">__ptr__</a>&nbsp;arg0,
  <a href="../../smetana/core/__ptr__.html" title="interface in smetana.core">__ptr__</a>&nbsp;arg1,
  <a href="../ST_dtdisc_s.html" title="class in h">ST_dtdisc_s</a>&nbsp;disc)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code>static int</code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">node__c.</span><code><a href="../../gen/lib/cgraph/node__c.html#agsubnodeseqcmpf(h.ST_dt_s,smetana.core.__ptr__,smetana.core.__ptr__,h.ST_dtdisc_s)" class="member-name-link">agsubnodeseqcmpf</a><wbr>(<a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;d,
- <a href="../../smetana/core/__ptr__.html" title="interface in smetana.core">__ptr__</a>&nbsp;arg0,
- <a href="../../smetana/core/__ptr__.html" title="interface in smetana.core">__ptr__</a>&nbsp;arg1,
- <a href="../ST_dtdisc_s.html" title="class in h">ST_dtdisc_s</a>&nbsp;disc)</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>static int</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">graph__c.</span><code><a href="../../gen/lib/cgraph/graph__c.html#cnt(h.ST_dt_s,smetana.core.CStarStar)" class="member-name-link">cnt</a><wbr>(<a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;d,
+<div class="col-second odd-row-color"><span class="type-name-label">graph__c.</span><code><a href="../../gen/lib/cgraph/graph__c.html#cnt(h.ST_dt_s,smetana.core.CStarStar)" class="member-name-link">cnt</a><wbr>(<a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;d,
  <a href="../../smetana/core/CStarStar.html" title="class in smetana.core">CStarStar</a>&lt;<a href="../ST_dtlink_s.html" title="class in h">ST_dtlink_s</a>&gt;&nbsp;set)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>static void</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">edge__c.</span><code><a href="../../gen/lib/cgraph/edge__c.html#del(smetana.core.Globals,h.ST_dt_s,smetana.core.CStarStar,h.ST_Agedge_s)" class="member-name-link">del</a><wbr>(<a href="../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+ <a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;d,
+ <a href="../../smetana/core/CStarStar.html" title="class in smetana.core">CStarStar</a>&lt;<a href="../ST_dtlink_s.html" title="class in h">ST_dtlink_s</a>&gt;&nbsp;set,
+ <a href="../ST_Agedge_s.html" title="class in h">ST_Agedge_s</a>&nbsp;e)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code>static void</code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">attr__c.</span><code><a href="../../gen/lib/cgraph/attr__c.html#freesym(h.ST_dt_s,java.lang.Object,h.ST_dtdisc_s)" class="member-name-link">freesym</a><wbr>(<a href="../ST_dt_s.html" title="class in h">ST_dt_s</a>&nbsp;d,

@@ -158,6 +158,12 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>int</code></div>
 <div class="col-second even-row-color"><code><a href="#has_labels" class="member-name-link">has_labels</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>boolean</code></div>
+<div class="col-second odd-row-color"><code><a href="#has_sinkrank" class="member-name-link">has_sinkrank</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>boolean</code></div>
+<div class="col-second even-row-color"><code><a href="#has_sourcerank" class="member-name-link">has_sourcerank</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code>double</code></div>
 <div class="col-second odd-row-color"><code><a href="#ht1" class="member-name-link">ht1</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
@@ -176,11 +182,17 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code><a href="ST_Agnode_s.html" title="class in h">ST_Agnode_s</a></code></div>
 <div class="col-second even-row-color"><code><a href="#leader" class="member-name-link">leader</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="ST_Agnode_s.html" title="class in h">ST_Agnode_s</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#ln" class="member-name-link">ln</a></code></div>
+<div class="col-first odd-row-color"><code>int</code></div>
+<div class="col-second odd-row-color"><code><a href="#level" class="member-name-link">level</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>int</code></div>
-<div class="col-second even-row-color"><code><a href="#maxrank" class="member-name-link">maxrank</a></code></div>
+<div class="col-first even-row-color"><code><a href="ST_Agnode_s.html" title="class in h">ST_Agnode_s</a></code></div>
+<div class="col-second even-row-color"><code><a href="#ln" class="member-name-link">ln</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>int</code></div>
+<div class="col-second odd-row-color"><code><a href="#maxrank" class="member-name-link">maxrank</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="ST_Agnode_s.html" title="class in h">ST_Agnode_s</a></code></div>
+<div class="col-second even-row-color"><code><a href="#maxrep" class="member-name-link">maxrep</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code><a href="ST_Agnode_s.html" title="class in h">ST_Agnode_s</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#maxset" class="member-name-link">maxset</a></code></div>
@@ -189,44 +201,47 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color"><code><a href="#minrank" class="member-name-link">minrank</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code><a href="ST_Agnode_s.html" title="class in h">ST_Agnode_s</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#minset" class="member-name-link">minset</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>int</code></div>
-<div class="col-second even-row-color"><code><a href="#n_cluster" class="member-name-link">n_cluster</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>int</code></div>
-<div class="col-second odd-row-color"><code><a href="#n_nodes" class="member-name-link">n_nodes</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#minrep" class="member-name-link">minrep</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code><a href="ST_Agnode_s.html" title="class in h">ST_Agnode_s</a></code></div>
-<div class="col-second even-row-color"><code><a href="#nlist" class="member-name-link">nlist</a></code></div>
+<div class="col-second even-row-color"><code><a href="#minset" class="member-name-link">minset</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code>int</code></div>
-<div class="col-second odd-row-color"><code><a href="#nodesep" class="member-name-link">nodesep</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="ST_Agraph_s.html" title="class in h">ST_Agraph_s</a></code></div>
-<div class="col-second even-row-color"><code><a href="#parent" class="member-name-link">parent</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="../smetana/core/CArray.html" title="class in smetana.core">CArray</a><wbr>&lt;<a href="ST_rank_t.html" title="class in h">ST_rank_t</a>&gt;</code></div>
-<div class="col-second odd-row-color"><code><a href="#rank" class="member-name-link">rank</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#n_cluster" class="member-name-link">n_cluster</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code>int</code></div>
-<div class="col-second even-row-color"><code><a href="#rankdir" class="member-name-link">rankdir</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="../smetana/core/CArrayOfStar.html" title="class in smetana.core">CArrayOfStar</a><wbr>&lt;<a href="ST_Agnode_s.html" title="class in h">ST_Agnode_s</a>&gt;</code></div>
-<div class="col-second odd-row-color"><code><a href="#rankleader" class="member-name-link">rankleader</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>int</code></div>
-<div class="col-second even-row-color"><code><a href="#ranksep" class="member-name-link">ranksep</a></code></div>
+<div class="col-second even-row-color"><code><a href="#n_nodes" class="member-name-link">n_nodes</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code><a href="ST_Agnode_s.html" title="class in h">ST_Agnode_s</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#rn" class="member-name-link">rn</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#nlist" class="member-name-link">nlist</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code>int</code></div>
-<div class="col-second even-row-color"><code><a href="#set_type" class="member-name-link">set_type</a></code></div>
+<div class="col-second even-row-color"><code><a href="#nodesep" class="member-name-link">nodesep</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code><a href="ST_Agraph_s.html" title="class in h">ST_Agraph_s</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#parent" class="member-name-link">parent</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="../smetana/core/CArray.html" title="class in smetana.core">CArray</a><wbr>&lt;<a href="ST_rank_t.html" title="class in h">ST_rank_t</a>&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#rank" class="member-name-link">rank</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code>int</code></div>
-<div class="col-second odd-row-color"><code><a href="#showboxes" class="member-name-link">showboxes</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#rankdir" class="member-name-link">rankdir</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="../smetana/core/CArrayOfStar.html" title="class in smetana.core">CArrayOfStar</a><wbr>&lt;<a href="ST_Agnode_s.html" title="class in h">ST_Agnode_s</a>&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#rankleader" class="member-name-link">rankleader</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>int</code></div>
+<div class="col-second odd-row-color"><code><a href="#ranksep" class="member-name-link">ranksep</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="ST_Agnode_s.html" title="class in h">ST_Agnode_s</a></code></div>
+<div class="col-second even-row-color"><code><a href="#rn" class="member-name-link">rn</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>int</code></div>
+<div class="col-second odd-row-color"><code><a href="#set_type" class="member-name-link">set_type</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>int</code></div>
+<div class="col-second even-row-color"><code><a href="#showboxes" class="member-name-link">showboxes</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
 </div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-h.ST_Agrec_s">Fields inherited from class&nbsp;h.<a href="ST_Agrec_s.html" title="class in h">ST_Agrec_s</a></h3>
@@ -382,6 +397,24 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="level">
+<h3>level</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">level</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="minrep">
+<h3>minrep</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ST_Agnode_s.html" title="class in h">ST_Agnode_s</a></span>&nbsp;<span class="element-name">minrep</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="maxrep">
+<h3>maxrep</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ST_Agnode_s.html" title="class in h">ST_Agnode_s</a></span>&nbsp;<span class="element-name">maxrep</span></div>
+</section>
+</li>
+<li>
 <section class="detail" id="comp">
 <h3>comp</h3>
 <div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="ST_nlist_t.html" title="class in h">ST_nlist_t</a></span>&nbsp;<span class="element-name">comp</span></div>
@@ -421,6 +454,18 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="has_flat_edges">
 <h3>has_flat_edges</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">has_flat_edges</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="has_sourcerank">
+<h3>has_sourcerank</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">has_sourcerank</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="has_sinkrank">
+<h3>has_sinkrank</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">has_sinkrank</span></div>
 </section>
 </li>
 <li>

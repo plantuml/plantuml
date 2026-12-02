@@ -44,6 +44,13 @@
  *
  */
 package gen.lib.cgraph;
+import h.ST_Agedge_s;
+import static smetana.core.Macro.dtdelete;
+import static gen.lib.cgraph.edge__c.agnxtedge;
+import static gen.lib.cgraph.edge__c.agfstedge;
+import static gen.lib.cgraph.edge__c.agdeledgeimage;
+import static gen.lib.cgraph.edge__c.agdeledge;
+import static gen.lib.cgraph.apply__c.agapply;
 import static gen.lib.cdt.dtsize__c.dtsize_;
 import static gen.lib.cgraph.attr__c.AgDataRecName;
 import static gen.lib.cgraph.attr__c.agnodeattr_init;
@@ -84,24 +91,24 @@ import smetana.core.ZType;
 import smetana.core.__ptr__;
 import smetana.core.size_t;
 
-<span class="nc" id="L87">public class node__c {</span>
+<span class="nc" id="L94">public class node__c {</span>
 
 
 
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/node.c&quot;, name=&quot;&quot;, key=&quot;4w89du6uel405pm3vxsr3ayxt&quot;, definition=&quot;Agnode_t *agfindnode_by_id(Agraph_t * g, unsigned long id)&quot;)
 public static ST_Agnode_s agfindnode_by_id(Globals zz, ST_Agraph_s g, int id) {
-<span class="fc" id="L94">ENTERING(&quot;4w89du6uel405pm3vxsr3ayxt&quot;,&quot;agfindnode_by_id&quot;);</span>
+<span class="fc" id="L101">ENTERING(&quot;4w89du6uel405pm3vxsr3ayxt&quot;,&quot;agfindnode_by_id&quot;);</span>
 try {
     ST_Agsubnode_s sn;
     
     
-<span class="fc" id="L99">    zz.dummy.base.tag.id = id;</span>
-<span class="fc" id="L100">    zz.template.node = zz.dummy;</span>
-<span class="fc" id="L101">    sn = (ST_Agsubnode_s) dtsearch(zz, g.n_id, zz.template);</span>
-<span class="fc bfc" id="L102" title="All 2 branches covered.">    return sn!=null ? sn.node : null;</span>
+<span class="fc" id="L106">    zz.dummy.base.tag.id = id;</span>
+<span class="fc" id="L107">    zz.template.node = zz.dummy;</span>
+<span class="fc" id="L108">    sn = (ST_Agsubnode_s) dtsearch(zz, g.n_id, zz.template);</span>
+<span class="fc bfc" id="L109" title="All 2 branches covered.">    return sn!=null ? sn.node : null;</span>
 } finally {
-<span class="fc" id="L104">LEAVING(&quot;4w89du6uel405pm3vxsr3ayxt&quot;,&quot;agfindnode_by_id&quot;);</span>
+<span class="fc" id="L111">LEAVING(&quot;4w89du6uel405pm3vxsr3ayxt&quot;,&quot;agfindnode_by_id&quot;);</span>
 }
 }
 
@@ -110,13 +117,13 @@ try {
 @Reviewed(when = &quot;12/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/node.c&quot;, name=&quot;agfstnode&quot;, key=&quot;55wopi2gd93zpmycxoywlxm0y&quot;, definition=&quot;Agnode_t *agfstnode(Agraph_t * g)&quot;)
 public static ST_Agnode_s agfstnode(Globals zz, ST_Agraph_s g) {
-<span class="fc" id="L113">ENTERING(&quot;55wopi2gd93zpmycxoywlxm0y&quot;,&quot;agfstnode&quot;);</span>
+<span class="fc" id="L120">ENTERING(&quot;55wopi2gd93zpmycxoywlxm0y&quot;,&quot;agfstnode&quot;);</span>
 try {
 	ST_Agsubnode_s sn;
-<span class="fc" id="L116">    sn = (ST_Agsubnode_s) dtfirst(zz, g.n_seq);</span>
-<span class="fc bfc" id="L117" title="All 2 branches covered.">    return sn!=null ? sn.node : null;</span>
+<span class="fc" id="L123">    sn = (ST_Agsubnode_s) dtfirst(zz, g.n_seq);</span>
+<span class="fc bfc" id="L124" title="All 2 branches covered.">    return sn!=null ? sn.node : null;</span>
 } finally {
-<span class="fc" id="L119">LEAVING(&quot;55wopi2gd93zpmycxoywlxm0y&quot;,&quot;agfstnode&quot;);</span>
+<span class="fc" id="L126">LEAVING(&quot;55wopi2gd93zpmycxoywlxm0y&quot;,&quot;agfstnode&quot;);</span>
 }
 }
 
@@ -128,14 +135,14 @@ try {
 @Reviewed(when = &quot;12/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/node.c&quot;, name=&quot;agnxtnode&quot;, key=&quot;bek79ccvjys1j9q404i3y6oh8&quot;, definition=&quot;Agnode_t *agnxtnode(Agraph_t * g, Agnode_t * n)&quot;)
 public static ST_Agnode_s agnxtnode(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
-<span class="fc" id="L131">ENTERING(&quot;bek79ccvjys1j9q404i3y6oh8&quot;,&quot;agnxtnode&quot;);</span>
+<span class="fc" id="L138">ENTERING(&quot;bek79ccvjys1j9q404i3y6oh8&quot;,&quot;agnxtnode&quot;);</span>
 try {
     ST_Agsubnode_s sn;
-<span class="fc" id="L134">    sn = agsubrep(zz, g, n);</span>
-<span class="pc bpc" id="L135" title="1 of 2 branches missed.">    if (sn!=null) sn = (ST_Agsubnode_s) dtnext(zz, g.n_seq, sn);</span>
-<span class="fc bfc" id="L136" title="All 2 branches covered.">    return sn!=null ? sn.node : null;</span>
+<span class="fc" id="L141">    sn = agsubrep(zz, g, n);</span>
+<span class="pc bpc" id="L142" title="1 of 2 branches missed.">    if (sn!=null) sn = (ST_Agsubnode_s) dtnext(zz, g.n_seq, sn);</span>
+<span class="fc bfc" id="L143" title="All 2 branches covered.">    return sn!=null ? sn.node : null;</span>
 } finally {
-<span class="fc" id="L138">LEAVING(&quot;bek79ccvjys1j9q404i3y6oh8&quot;,&quot;agnxtnode&quot;);</span>
+<span class="fc" id="L145">LEAVING(&quot;bek79ccvjys1j9q404i3y6oh8&quot;,&quot;agnxtnode&quot;);</span>
 }
 }
 
@@ -146,22 +153,22 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/node.c&quot;, name=&quot;&quot;, key=&quot;dzb7m0p5xsngvtyr8zs912og4&quot;, definition=&quot;static Agnode_t *newnode(Agraph_t * g, unsigned long id, unsigned long seq)&quot;)
 public static ST_Agnode_s newnode(Globals zz, ST_Agraph_s g, int id, int seq) {
-<span class="fc" id="L149">ENTERING(&quot;dzb7m0p5xsngvtyr8zs912og4&quot;,&quot;newnode&quot;);</span>
+<span class="fc" id="L156">ENTERING(&quot;dzb7m0p5xsngvtyr8zs912og4&quot;,&quot;newnode&quot;);</span>
 try {
     ST_Agnode_s n;
-<span class="fc" id="L152">    n = (ST_Agnode_s) ((__ptr__)agalloc(g, new size_t(ZType.ST_Agnode_s)));</span>
-<span class="fc" id="L153">    AGTYPE(n, AGNODE);</span>
-<span class="fc" id="L154">    AGID(n, id);</span>
-<span class="fc" id="L155">    AGSEQ(n, seq);</span>
-<span class="fc" id="L156">    n.root = agroot(g);</span>
-<span class="pc bpc" id="L157" title="1 of 2 branches missed.">    if (((ST_Agdesc_s)agroot(g).desc).has_attrs!=0)</span>
-<span class="fc" id="L158">	  agbindrec(zz, n, AgDataRecName, new size_t(ZType.ST_Agattr_s), false);</span>
+<span class="fc" id="L159">    n = (ST_Agnode_s) ((__ptr__)agalloc(g, new size_t(ZType.ST_Agnode_s)));</span>
+<span class="fc" id="L160">    AGTYPE(n, AGNODE);</span>
+<span class="fc" id="L161">    AGID(n, id);</span>
+<span class="fc" id="L162">    AGSEQ(n, seq);</span>
+<span class="fc" id="L163">    n.root = agroot(g);</span>
+<span class="pc bpc" id="L164" title="1 of 2 branches missed.">    if (((ST_Agdesc_s)agroot(g).desc).has_attrs!=0)</span>
+<span class="fc" id="L165">	  agbindrec(zz, n, AgDataRecName, new size_t(ZType.ST_Agattr_s), false);</span>
     /* nodeattr_init and method_init will be called later, from the
      * subgraph where the node was actually created, but first it has
      * to be installed in all the (sub)graphs up to root. */
-<span class="fc" id="L162">    return n;</span>
+<span class="fc" id="L169">    return n;</span>
 } finally {
-<span class="fc" id="L164">LEAVING(&quot;dzb7m0p5xsngvtyr8zs912og4&quot;,&quot;newnode&quot;);</span>
+<span class="fc" id="L171">LEAVING(&quot;dzb7m0p5xsngvtyr8zs912og4&quot;,&quot;newnode&quot;);</span>
 }
 }
 
@@ -173,20 +180,20 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/node.c&quot;, name=&quot;installnode&quot;, key=&quot;4m26dpgaiw44hcleugjy71eus&quot;, definition=&quot;static void installnode(Agraph_t * g, Agnode_t * n)&quot;)
 public static void installnode(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
-<span class="fc" id="L176">ENTERING(&quot;4m26dpgaiw44hcleugjy71eus&quot;,&quot;installnode&quot;);</span>
+<span class="fc" id="L183">ENTERING(&quot;4m26dpgaiw44hcleugjy71eus&quot;,&quot;installnode&quot;);</span>
 try {
 	ST_Agsubnode_s sn;
     int osize;
-<span class="fc" id="L180">    osize = dtsize_((ST_dt_s)g.n_id);</span>
-<span class="fc bfc" id="L181" title="All 2 branches covered.">    if (g == agroot(g)) sn = (ST_Agsubnode_s) n.mainsub;</span>
-<span class="fc" id="L182">    else sn = (ST_Agsubnode_s) ((__ptr__)agalloc(g, new size_t(ZType.ST_Agsubnode_s))).castTo(ST_Agsubnode_s.class);</span>
-<span class="fc" id="L183">    sn.node = n;</span>
-<span class="fc" id="L184">    g.n_id.searchf.exeSearch(zz, g.n_id,sn,0000001);</span>
-<span class="fc" id="L185">    g.n_seq.searchf.exeSearch(zz, g.n_seq,sn,0000001);</span>
+<span class="fc" id="L187">    osize = dtsize_((ST_dt_s)g.n_id);</span>
+<span class="fc bfc" id="L188" title="All 2 branches covered.">    if (g == agroot(g)) sn = (ST_Agsubnode_s) n.mainsub;</span>
+<span class="fc" id="L189">    else sn = (ST_Agsubnode_s) ((__ptr__)agalloc(g, new size_t(ZType.ST_Agsubnode_s))).castTo(ST_Agsubnode_s.class);</span>
+<span class="fc" id="L190">    sn.node = n;</span>
+<span class="fc" id="L191">    g.n_id.searchf.exeSearch(zz, g.n_id,sn,0000001);</span>
+<span class="fc" id="L192">    g.n_seq.searchf.exeSearch(zz, g.n_seq,sn,0000001);</span>
 } finally {
-<span class="fc" id="L187">LEAVING(&quot;4m26dpgaiw44hcleugjy71eus&quot;,&quot;installnode&quot;);</span>
+<span class="fc" id="L194">LEAVING(&quot;4m26dpgaiw44hcleugjy71eus&quot;,&quot;installnode&quot;);</span>
 }
-<span class="fc" id="L189">}</span>
+<span class="fc" id="L196">}</span>
 
 
 
@@ -196,16 +203,16 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/node.c&quot;, name=&quot;installnodetoroot&quot;, key=&quot;3mfxjcaeepn8nitirs3yoqaed&quot;, definition=&quot;static void installnodetoroot(Agraph_t * g, Agnode_t * n)&quot;)
 public static void installnodetoroot(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
-<span class="fc" id="L199">ENTERING(&quot;3mfxjcaeepn8nitirs3yoqaed&quot;,&quot;installnodetoroot&quot;);</span>
+<span class="fc" id="L206">ENTERING(&quot;3mfxjcaeepn8nitirs3yoqaed&quot;,&quot;installnodetoroot&quot;);</span>
 try {
     ST_Agraph_s par;
-<span class="fc" id="L202">    installnode(zz, g, n);</span>
-<span class="fc bfc" id="L203" title="All 2 branches covered.">    if ((par = agparent(g))!=null)</span>
-<span class="fc" id="L204">	installnodetoroot(zz, par, n);</span>
+<span class="fc" id="L209">    installnode(zz, g, n);</span>
+<span class="fc bfc" id="L210" title="All 2 branches covered.">    if ((par = agparent(g))!=null)</span>
+<span class="fc" id="L211">	installnodetoroot(zz, par, n);</span>
 } finally {
-<span class="fc" id="L206">LEAVING(&quot;3mfxjcaeepn8nitirs3yoqaed&quot;,&quot;installnodetoroot&quot;);</span>
+<span class="fc" id="L213">LEAVING(&quot;3mfxjcaeepn8nitirs3yoqaed&quot;,&quot;installnodetoroot&quot;);</span>
 }
-<span class="fc" id="L208">}</span>
+<span class="fc" id="L215">}</span>
 
 
 
@@ -215,15 +222,15 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/node.c&quot;, name=&quot;initnode&quot;, key=&quot;85bb9mezhsgtzar3kqz95mq1&quot;, definition=&quot;static void initnode(Agraph_t * g, Agnode_t * n)&quot;)
 public static void initnode(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
-<span class="fc" id="L218">ENTERING(&quot;85bb9mezhsgtzar3kqz95mq1&quot;,&quot;initnode&quot;);</span>
+<span class="fc" id="L225">ENTERING(&quot;85bb9mezhsgtzar3kqz95mq1&quot;,&quot;initnode&quot;);</span>
 try {
-<span class="pc bpc" id="L220" title="1 of 2 branches missed.">    if (((ST_Agdesc_s)agroot(g).desc).has_attrs!=0)</span>
-<span class="fc" id="L221">	agnodeattr_init(zz, g,n);</span>
-<span class="fc" id="L222">    agmethod_init(g, n);</span>
+<span class="pc bpc" id="L227" title="1 of 2 branches missed.">    if (((ST_Agdesc_s)agroot(g).desc).has_attrs!=0)</span>
+<span class="fc" id="L228">	agnodeattr_init(zz, g,n);</span>
+<span class="fc" id="L229">    agmethod_init(g, n);</span>
 } finally {
-<span class="fc" id="L224">LEAVING(&quot;85bb9mezhsgtzar3kqz95mq1&quot;,&quot;initnode&quot;);</span>
+<span class="fc" id="L231">LEAVING(&quot;85bb9mezhsgtzar3kqz95mq1&quot;,&quot;initnode&quot;);</span>
 }
-<span class="fc" id="L226">}</span>
+<span class="fc" id="L233">}</span>
 
 
 
@@ -232,29 +239,29 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/node.c&quot;, name=&quot;&quot;, key=&quot;1m6sl9df2yaolmufyq5i577a3&quot;, definition=&quot;Agnode_t *agidnode(Agraph_t * g, unsigned long id, int cflag)&quot;)
 public static ST_Agnode_s agidnode(Globals zz, ST_Agraph_s g, int id, int cflag) {
-<span class="fc" id="L235">ENTERING(&quot;1m6sl9df2yaolmufyq5i577a3&quot;,&quot;agidnode&quot;);</span>
+<span class="fc" id="L242">ENTERING(&quot;1m6sl9df2yaolmufyq5i577a3&quot;,&quot;agidnode&quot;);</span>
 try {
     ST_Agraph_s root;
     ST_Agnode_s n;
     
-<span class="fc" id="L240">    n = agfindnode_by_id(zz, g, id);</span>
-<span class="pc bpc" id="L241" title="1 of 4 branches missed.">    if ((n == null) &amp;&amp; cflag!=0) {</span>
-<span class="nc" id="L242">UNSUPPORTED(&quot;7zol2448bccu90sqoxkvnbuif&quot;); // 	root = agroot(g);</span>
-<span class="nc" id="L243">UNSUPPORTED(&quot;1zcb29h7sxm7axw8qeuz9f38w&quot;); // 	if ((g != root) &amp;&amp; ((n = agfindnode_by_id(root, id))))	/*old */</span>
-<span class="nc" id="L244">UNSUPPORTED(&quot;9fusma9293koujpr79eyfhxn6&quot;); // 	    agsubnode(g, n, (!(0)));	/* insert locally */</span>
-<span class="nc" id="L245">UNSUPPORTED(&quot;8k75h069sv2k9b6tgz77dscwd&quot;); // 	else {</span>
-<span class="nc" id="L246">UNSUPPORTED(&quot;5pefvv55zys4ya7lgh0v8595s&quot;); // 	    if (agallocid(g, AGNODE, id)) {	/* new */</span>
-<span class="nc" id="L247">UNSUPPORTED(&quot;dfn6cx0kwd44mv0ntbzf3p463&quot;); // 		n = newnode(g, id, agnextseq(g, AGNODE));</span>
-<span class="nc" id="L248">UNSUPPORTED(&quot;6qcjp92a88ggl3ea7mxel9cn&quot;); // 		installnodetoroot(g, n);</span>
-<span class="nc" id="L249">UNSUPPORTED(&quot;45uf6o7ubd9hy5s65g0f0bbgj&quot;); // 		initnode(g, n);</span>
-<span class="nc" id="L250">UNSUPPORTED(&quot;afk9bpom7x393euamnvwwkx6b&quot;); // 	    } else</span>
-<span class="nc" id="L251">UNSUPPORTED(&quot;5l8briolxhuic5avv0112aj90&quot;); // 		n = ((Agnode_t*)0);	/* allocid for new node failed */</span>
-<span class="nc" id="L252">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
+<span class="fc" id="L247">    n = agfindnode_by_id(zz, g, id);</span>
+<span class="pc bpc" id="L248" title="1 of 4 branches missed.">    if ((n == null) &amp;&amp; cflag!=0) {</span>
+<span class="nc" id="L249">UNSUPPORTED(&quot;7zol2448bccu90sqoxkvnbuif&quot;); // 	root = agroot(g);</span>
+<span class="nc" id="L250">UNSUPPORTED(&quot;1zcb29h7sxm7axw8qeuz9f38w&quot;); // 	if ((g != root) &amp;&amp; ((n = agfindnode_by_id(root, id))))	/*old */</span>
+<span class="nc" id="L251">UNSUPPORTED(&quot;9fusma9293koujpr79eyfhxn6&quot;); // 	    agsubnode(g, n, (!(0)));	/* insert locally */</span>
+<span class="nc" id="L252">UNSUPPORTED(&quot;8k75h069sv2k9b6tgz77dscwd&quot;); // 	else {</span>
+<span class="nc" id="L253">UNSUPPORTED(&quot;5pefvv55zys4ya7lgh0v8595s&quot;); // 	    if (agallocid(g, AGNODE, id)) {	/* new */</span>
+<span class="nc" id="L254">UNSUPPORTED(&quot;dfn6cx0kwd44mv0ntbzf3p463&quot;); // 		n = newnode(g, id, agnextseq(g, AGNODE));</span>
+<span class="nc" id="L255">UNSUPPORTED(&quot;6qcjp92a88ggl3ea7mxel9cn&quot;); // 		installnodetoroot(g, n);</span>
+<span class="nc" id="L256">UNSUPPORTED(&quot;45uf6o7ubd9hy5s65g0f0bbgj&quot;); // 		initnode(g, n);</span>
+<span class="nc" id="L257">UNSUPPORTED(&quot;afk9bpom7x393euamnvwwkx6b&quot;); // 	    } else</span>
+<span class="nc" id="L258">UNSUPPORTED(&quot;5l8briolxhuic5avv0112aj90&quot;); // 		n = ((Agnode_t*)0);	/* allocid for new node failed */</span>
+<span class="nc" id="L259">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
     }
     /* else return probe result */
-<span class="fc" id="L255">    return n;</span>
+<span class="fc" id="L262">    return n;</span>
 } finally {
-<span class="fc" id="L257">LEAVING(&quot;1m6sl9df2yaolmufyq5i577a3&quot;,&quot;agidnode&quot;);</span>
+<span class="fc" id="L264">LEAVING(&quot;1m6sl9df2yaolmufyq5i577a3&quot;,&quot;agidnode&quot;);</span>
 }
 }
 
@@ -266,32 +273,32 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/node.c&quot;, name=&quot;&quot;, key=&quot;4yh1h1cwoitzb1t8869b79e3g&quot;, definition=&quot;Agnode_t *agnode(Agraph_t * g, char *name, int cflag)&quot;)
 public static ST_Agnode_s agnode(Globals zz, ST_Agraph_s g, CString name, boolean cflag) {
-<span class="fc" id="L269">ENTERING(&quot;4yh1h1cwoitzb1t8869b79e3g&quot;,&quot;agnode&quot;);</span>
+<span class="fc" id="L276">ENTERING(&quot;4yh1h1cwoitzb1t8869b79e3g&quot;,&quot;agnode&quot;);</span>
 try {
     ST_Agraph_s root;
     ST_Agnode_s n;
-<span class="fc" id="L273">    int id[] = new int[1];</span>
-<span class="fc" id="L274">    root = agroot(g);</span>
+<span class="fc" id="L280">    int id[] = new int[1];</span>
+<span class="fc" id="L281">    root = agroot(g);</span>
     /* probe for existing node */
-<span class="pc bpc" id="L276" title="1 of 2 branches missed.">    if (agmapnametoid(zz, g, AGNODE, name, id, false)!=0) {</span>
-<span class="fc bfc" id="L277" title="All 2 branches covered.">	if ((n = agfindnode_by_id(zz, g, id[0]))!=null)</span>
-<span class="fc" id="L278">	    return n;</span>
+<span class="fc bfc" id="L283" title="All 2 branches covered.">    if (agmapnametoid(zz, g, AGNODE, name, id, false)!=0) {</span>
+<span class="fc bfc" id="L284" title="All 2 branches covered.">	if ((n = agfindnode_by_id(zz, g, id[0]))!=null)</span>
+<span class="fc" id="L285">	    return n;</span>
 	/* might already exist globally, but need to insert locally */
-<span class="pc bpc" id="L280" title="1 of 6 branches missed.">	if (cflag &amp;&amp; (g != root) &amp;&amp; ((n = agfindnode_by_id(zz, root, id[0])))!=null) {</span>
-<span class="fc" id="L281">	    return agsubnode(zz, g, n, (true));</span>
+<span class="pc bpc" id="L287" title="1 of 6 branches missed.">	if (cflag &amp;&amp; (g != root) &amp;&amp; ((n = agfindnode_by_id(zz, root, id[0])))!=null) {</span>
+<span class="fc" id="L288">	    return agsubnode(zz, g, n, (true));</span>
     }
     }
-<span class="pc bpc" id="L284" title="2 of 4 branches missed.">    if (cflag &amp;&amp; agmapnametoid(zz, g, AGNODE, name, id, (true))!=0) {	/* reserve id */</span>
-<span class="fc" id="L285">	n = newnode(zz, g, id[0], agnextseq(g, AGNODE));</span>
-<span class="fc" id="L286">	installnodetoroot(zz, g, n);</span>
-<span class="fc" id="L287">	initnode(zz, g, n);</span>
+<span class="pc bpc" id="L291" title="2 of 4 branches missed.">    if (cflag &amp;&amp; agmapnametoid(zz, g, AGNODE, name, id, (true))!=0) {	/* reserve id */</span>
+<span class="fc" id="L292">	n = newnode(zz, g, id[0], agnextseq(g, AGNODE));</span>
+<span class="fc" id="L293">	installnodetoroot(zz, g, n);</span>
+<span class="fc" id="L294">	initnode(zz, g, n);</span>
 
-<span class="fc" id="L289">	agregister(zz, g, AGNODE, n); /* register in external namespace */</span>
-<span class="fc" id="L290">	return n;</span>
+<span class="fc" id="L296">	agregister(zz, g, AGNODE, n); /* register in external namespace */</span>
+<span class="fc" id="L297">	return n;</span>
     }
-<span class="nc" id="L292">    return null;</span>
+<span class="nc" id="L299">    return null;</span>
 } finally {
-<span class="fc" id="L294">LEAVING(&quot;4yh1h1cwoitzb1t8869b79e3g&quot;,&quot;agnode&quot;);</span>
+<span class="fc" id="L301">LEAVING(&quot;4yh1h1cwoitzb1t8869b79e3g&quot;,&quot;agnode&quot;);</span>
 }
 }
 
@@ -301,108 +308,157 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/node.c&quot;, name=&quot;&quot;, key=&quot;d5farp22buvesyi4pydjam4g2&quot;, definition=&quot;Agnode_t *agsubnode(Agraph_t * g, Agnode_t * n0, int cflag)&quot;)
 public static ST_Agnode_s agsubnode(Globals zz, ST_Agraph_s g, ST_Agnode_s n0, boolean cflag) {
-<span class="fc" id="L304">ENTERING(&quot;d5farp22buvesyi4pydjam4g2&quot;,&quot;agsubnode&quot;);</span>
+<span class="fc" id="L311">ENTERING(&quot;d5farp22buvesyi4pydjam4g2&quot;,&quot;agsubnode&quot;);</span>
 try {
     ST_Agraph_s par;
     ST_Agnode_s n;
     
-<span class="pc bpc" id="L309" title="1 of 2 branches missed.">    if ((agroot(g) != n0.root))</span>
-<span class="nc" id="L310">	return null;</span>
-<span class="fc" id="L311">    n = agfindnode_by_id(zz, g, n0.tag.id);</span>
-<span class="fc bfc" id="L312" title="All 4 branches covered.">    if ((n == null) &amp;&amp; cflag) {</span>
-<span class="pc bpc" id="L313" title="1 of 2 branches missed.">	if ((par = agparent(g))!=null) {</span>
-<span class="fc" id="L314">	    n = agsubnode(zz, par, n0, cflag);</span>
-<span class="fc" id="L315">	    installnode(zz, g, n);</span>
+<span class="pc bpc" id="L316" title="1 of 2 branches missed.">    if ((agroot(g) != n0.root))</span>
+<span class="nc" id="L317">	return null;</span>
+<span class="fc" id="L318">    n = agfindnode_by_id(zz, g, n0.tag.id);</span>
+<span class="fc bfc" id="L319" title="All 4 branches covered.">    if ((n == null) &amp;&amp; cflag) {</span>
+<span class="pc bpc" id="L320" title="1 of 2 branches missed.">	if ((par = agparent(g))!=null) {</span>
+<span class="fc" id="L321">	    n = agsubnode(zz, par, n0, cflag);</span>
+<span class="fc" id="L322">	    installnode(zz, g, n);</span>
 	    /* no callback for existing node insertion in subgraph (?) */
 	}
 	/* else impossible that &lt;n&gt; doesn't belong to &lt;g&gt; */
     }
     /* else lookup succeeded */
-<span class="fc" id="L321">    return n;</span>
+<span class="fc" id="L328">    return n;</span>
 } finally {
-<span class="fc" id="L323">LEAVING(&quot;d5farp22buvesyi4pydjam4g2&quot;,&quot;agsubnode&quot;);</span>
+<span class="fc" id="L330">LEAVING(&quot;d5farp22buvesyi4pydjam4g2&quot;,&quot;agsubnode&quot;);</span>
 }
 }
 
 
-<span class="fc" id="L328">public static CFunction agsubnodeidcmpf = new CFunctionAbstract(&quot;agsubnodeidcmpf&quot;) {</span>
+<span class="fc" id="L335">public static CFunction agsubnodeidcmpf = new CFunctionAbstract(&quot;agsubnodeidcmpf&quot;) {</span>
 	
 	public Object exe(Globals zz, Object... args) {
-<span class="nc" id="L331">		return agsubnodeidcmpf((ST_dt_s)args[0], (__ptr__)args[1], (__ptr__)args[2], (ST_dtdisc_s)args[3]);</span>
+<span class="nc" id="L338">		return agsubnodeidcmpf((ST_dt_s)args[0], (__ptr__)args[1], (__ptr__)args[2], (ST_dtdisc_s)args[3]);</span>
 	}
 
 	@Override
 	public int exeCmpInt(Globals zz, Object a0, Object a1, Object a2, Object a3) {
-<span class="fc" id="L336">		return agsubnodeidcmpf((ST_dt_s)a0, (__ptr__)a1, (__ptr__)a2, (ST_dtdisc_s)a3);</span>
+<span class="fc" id="L343">		return agsubnodeidcmpf((ST_dt_s)a0, (__ptr__)a1, (__ptr__)a2, (ST_dtdisc_s)a3);</span>
 	}};
 
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/node.c&quot;, name=&quot;agsubnodeidcmpf&quot;, key=&quot;awwiazixy9c76hvyxlkvvb3vo&quot;, definition=&quot;int agsubnodeidcmpf(Dict_t * d, void *arg0, void *arg1, Dtdisc_t * disc)&quot;)
 public static int agsubnodeidcmpf(ST_dt_s d, __ptr__ arg0, __ptr__ arg1, ST_dtdisc_s disc) {
-<span class="fc" id="L342">ENTERING(&quot;awwiazixy9c76hvyxlkvvb3vo&quot;,&quot;agsubnodeidcmpf&quot;);</span>
+<span class="fc" id="L349">ENTERING(&quot;awwiazixy9c76hvyxlkvvb3vo&quot;,&quot;agsubnodeidcmpf&quot;);</span>
 try {
     int	v;
     ST_Agsubnode_s sn0, sn1;
-<span class="fc" id="L346">    sn0 = (ST_Agsubnode_s) arg0.castTo(ST_Agsubnode_s.class);</span>
-<span class="fc" id="L347">    sn1 = (ST_Agsubnode_s) arg1.castTo(ST_Agsubnode_s.class);</span>
-<span class="fc" id="L348">    v = (sn0.node.tag.id - sn1.node.tag.id);</span>
-<span class="fc bfc" id="L349" title="All 4 branches covered.">    return ((v==0)?0:(v&lt;0?-1:1));</span>
+<span class="fc" id="L353">    sn0 = (ST_Agsubnode_s) arg0.castTo(ST_Agsubnode_s.class);</span>
+<span class="fc" id="L354">    sn1 = (ST_Agsubnode_s) arg1.castTo(ST_Agsubnode_s.class);</span>
+<span class="fc" id="L355">    v = (sn0.node.tag.id - sn1.node.tag.id);</span>
+<span class="fc bfc" id="L356" title="All 4 branches covered.">    return ((v==0)?0:(v&lt;0?-1:1));</span>
 } finally {
-<span class="fc" id="L351">LEAVING(&quot;awwiazixy9c76hvyxlkvvb3vo&quot;,&quot;agsubnodeidcmpf&quot;);</span>
+<span class="fc" id="L358">LEAVING(&quot;awwiazixy9c76hvyxlkvvb3vo&quot;,&quot;agsubnodeidcmpf&quot;);</span>
 }
 }
 
 
 
-<span class="fc" id="L357">public static CFunction agsubnodeseqcmpf = new CFunctionAbstract(&quot;agsubnodeseqcmpf&quot;) {</span>
+<span class="fc" id="L364">public static CFunction agsubnodeseqcmpf = new CFunctionAbstract(&quot;agsubnodeseqcmpf&quot;) {</span>
 	
 	public Object exe(Globals zz, Object... args) {
-<span class="nc" id="L360">		return agsubnodeseqcmpf((ST_dt_s)args[0], (__ptr__)args[1], (__ptr__)args[2], (ST_dtdisc_s)args[3]);</span>
+<span class="nc" id="L367">		return agsubnodeseqcmpf((ST_dt_s)args[0], (__ptr__)args[1], (__ptr__)args[2], (ST_dtdisc_s)args[3]);</span>
 	}
 
 	@Override
 	public int exeCmpInt(Globals zz, Object a0, Object a1, Object a2, Object a3) {
-<span class="fc" id="L365">		return agsubnodeseqcmpf((ST_dt_s)a0, (__ptr__)a1, (__ptr__)a2, (ST_dtdisc_s)a3);</span>
+<span class="fc" id="L372">		return agsubnodeseqcmpf((ST_dt_s)a0, (__ptr__)a1, (__ptr__)a2, (ST_dtdisc_s)a3);</span>
 	}};
 	
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/node.c&quot;, name=&quot;agsubnodeseqcmpf&quot;, key=&quot;41fjseux0nxzpr0aq7igym9ux&quot;, definition=&quot;int agsubnodeseqcmpf(Dict_t * d, void *arg0, void *arg1, Dtdisc_t * disc)&quot;)
 public static int agsubnodeseqcmpf(ST_dt_s d, __ptr__ arg0, __ptr__ arg1, ST_dtdisc_s disc) {
-<span class="fc" id="L371">ENTERING(&quot;41fjseux0nxzpr0aq7igym9ux&quot;,&quot;agsubnodeseqcmpf&quot;);</span>
+<span class="fc" id="L378">ENTERING(&quot;41fjseux0nxzpr0aq7igym9ux&quot;,&quot;agsubnodeseqcmpf&quot;);</span>
 try {
 	ST_Agsubnode_s sn0, sn1;
     int	v;
-<span class="fc" id="L375">    sn0 = (ST_Agsubnode_s) arg0.castTo(ST_Agsubnode_s.class);</span>
-<span class="fc" id="L376">    sn1 = (ST_Agsubnode_s) arg1.castTo(ST_Agsubnode_s.class);</span>
-<span class="fc" id="L377">    v = (sn0.node.tag.seq - sn1.node.tag.seq);</span>
-<span class="fc bfc" id="L378" title="All 4 branches covered.">    return ((v==0)?0:(v&lt;0?-1:1));</span>
+<span class="fc" id="L382">    sn0 = (ST_Agsubnode_s) arg0.castTo(ST_Agsubnode_s.class);</span>
+<span class="fc" id="L383">    sn1 = (ST_Agsubnode_s) arg1.castTo(ST_Agsubnode_s.class);</span>
+<span class="fc" id="L384">    v = (sn0.node.tag.seq - sn1.node.tag.seq);</span>
+<span class="fc bfc" id="L385" title="All 4 branches covered.">    return ((v==0)?0:(v&lt;0?-1:1));</span>
 } finally {
-<span class="fc" id="L380">LEAVING(&quot;41fjseux0nxzpr0aq7igym9ux&quot;,&quot;agsubnodeseqcmpf&quot;);</span>
+<span class="fc" id="L387">LEAVING(&quot;41fjseux0nxzpr0aq7igym9ux&quot;,&quot;agsubnodeseqcmpf&quot;);</span>
 }
 }
 
 
 
 
-<span class="fc" id="L387">public static CFunction free_subnode = new CFunctionAbstract(&quot;free_subnode&quot;) {</span>
+<span class="fc" id="L394">public static CFunction free_subnode = new CFunctionAbstract(&quot;free_subnode&quot;) {</span>
 	
 	public Object exe(Globals zz, Object... args) {
-<span class="nc" id="L390">		return free_subnode(args);</span>
+<span class="nc" id="L397">		return free_subnode(args);</span>
 	}};
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/node.c&quot;, name=&quot;free_subnode&quot;, key=&quot;a7tb3b1kvq6ykrxzhbaduvg9r&quot;, definition=&quot;static void free_subnode (Dt_t* d, Agsubnode_t* sn, Dtdisc_t * disc)&quot;)
 public static Object free_subnode(Object... arg_) {
-<span class="nc" id="L395">UNSUPPORTED(&quot;e2z2o5ybnr5tgpkt8ty7hwan1&quot;); // static void</span>
-<span class="nc" id="L396">UNSUPPORTED(&quot;9e4h6d4hxsvsnaiuubzlmccsm&quot;); // free_subnode (Dt_t* d, Agsubnode_t* sn, Dtdisc_t * disc)</span>
-<span class="nc" id="L397">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
-<span class="nc" id="L398">UNSUPPORTED(&quot;eiac02o593gy0a55vv1w8mkmi&quot;); //    if (!AGSNMAIN(sn)) </span>
-<span class="nc" id="L399">UNSUPPORTED(&quot;263bmzd9ilyyeb9w34squ7iw8&quot;); // 	agfree (sn-&gt;node-&gt;root, sn);</span>
-<span class="nc" id="L400">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
+<span class="nc" id="L402">UNSUPPORTED(&quot;e2z2o5ybnr5tgpkt8ty7hwan1&quot;); // static void</span>
+<span class="nc" id="L403">UNSUPPORTED(&quot;9e4h6d4hxsvsnaiuubzlmccsm&quot;); // free_subnode (Dt_t* d, Agsubnode_t* sn, Dtdisc_t * disc)</span>
+<span class="nc" id="L404">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
+<span class="nc" id="L405">UNSUPPORTED(&quot;eiac02o593gy0a55vv1w8mkmi&quot;); //    if (!AGSNMAIN(sn)) </span>
+<span class="nc" id="L406">UNSUPPORTED(&quot;263bmzd9ilyyeb9w34squ7iw8&quot;); // 	agfree (sn-&gt;node-&gt;root, sn);</span>
+<span class="nc" id="L407">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
 
-<span class="nc" id="L402">throw new UnsupportedOperationException();</span>
+<span class="nc" id="L409">throw new UnsupportedOperationException();</span>
 }
 
 
+
+
+
+// Ported from lib/cgraph/node.c for dot2_rank (newrank=true): removeFill deletes
+// the fill nodes that mincross added.
+<span class="fc" id="L418">public static CFunction agdelnodeimage = new CFunctionAbstract(&quot;agdelnodeimage&quot;) {</span>
+	public Object exe(Globals zz, Object... args) {
+<span class="fc" id="L420">		agdelnodeimage(zz, (ST_Agraph_s) args[0], (ST_Agnode_s) args[1], args[2]);</span>
+<span class="fc" id="L421">		return null;</span>
+	}};
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/node.c&quot;, name=&quot;agdelnodeimage&quot;, key=&quot;&quot;, definition=&quot;void agdelnodeimage(Agraph_t * g, Agnode_t * n, void *ignored)&quot;)
+public static void agdelnodeimage(Globals zz, ST_Agraph_s g, ST_Agnode_s n, Object ignored) {
+    ST_Agedge_s e, f; //     Agedge_t *e, *f;
+<span class="fc" id="L427">    final ST_Agsubnode_s template = new ST_Agsubnode_s(); //     static Agsubnode_t template;</span>
+<span class="fc" id="L428">    template.node = n; //     template.node = n;</span>
+<span class="pc bpc" id="L429" title="1 of 2 branches missed.">    for (e = agfstedge(zz, g, n); e!=null; e = f) { //     for (e = agfstedge(g, n); e; e = f) {</span>
+<span class="nc" id="L430">	f = agnxtedge(zz, g, e, n); // 	f = agnxtedge(g, e, n);</span>
+<span class="nc" id="L431">	agdeledgeimage(zz, g, e, null); // 	agdeledgeimage(g, e, 0);</span>
+    } //     }
+<span class="fc" id="L433">    dtdelete(zz, g.n_id, template); //     dtdelete(g-&gt;n_id, &amp;template);</span>
+<span class="fc" id="L434">    dtdelete(zz, g.n_seq, template); //     dtdelete(g-&gt;n_seq, &amp;template);</span>
+<span class="fc" id="L435">}</span>
+
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/node.c&quot;, name=&quot;agdelnode&quot;, key=&quot;&quot;, definition=&quot;int agdelnode(Agraph_t * g, Agnode_t * n)&quot;)
+public static boolean agdelnode(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
+    ST_Agedge_s e, f; //     Agedge_t *e, *f;
+<span class="pc bpc" id="L441" title="1 of 2 branches missed.">    if (agfindnode_by_id(zz, g, n.tag.id) == null) //     if (!agfindnode_by_id(g, AGID(n)))</span>
+<span class="nc" id="L442">	return false; // 	return FAILURE;		/* bad arg */</span>
+<span class="pc bpc" id="L443" title="1 of 2 branches missed.">    if (g == agroot(g)) { //     if (g == agroot(g)) {</span>
+<span class="pc bpc" id="L444" title="1 of 2 branches missed.">	for (e = agfstedge(zz, g, n); e!=null; e = f) { // 	for (e = agfstedge(g, n); e; e = f) {</span>
+<span class="nc" id="L445">	    f = agnxtedge(zz, g, e, n); // 	    f = agnxtedge(g, e, n);</span>
+<span class="nc" id="L446">	    agdeledge(zz, g, e); // 	    agdeledge(g, e);</span>
+	} // 	}
+	// Only memory is released here, left to the garbage collector.
+	// 	if (g-&gt;desc.has_attrs)
+	// 	    agnodeattr_delete(n);
+	// 	agmethod_delete(g, n);
+	// 	agrecclose((Agobj_t *) n);
+	// 	agfreeid(g, AGNODE, AGID(n));
+    } //     }
+<span class="pc bpc" id="L455" title="1 of 2 branches missed.">    if (agapply(zz, g, n, agdelnodeimage, null, false) == 0) { //     if (agapply (g, (Agobj_t *) n, (agobjfn_t) agdelnodeimage, NILnode, FALSE) == SUCCESS) {</span>
+	// 	if (g == agroot(g))
+	// 	    agfree(g, n);
+<span class="fc" id="L458">	return true; // 	return SUCCESS;</span>
+    } else //     } else
+<span class="nc" id="L460">	return false; // 	return FAILURE;</span>
+}
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

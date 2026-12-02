@@ -286,16 +286,27 @@ final public class Globals {
 
 <span class="fc" id="L287">	public final ST_Agdesc_s Agdirected = new ST_Agdesc_s();</span>
 
-<span class="fc" id="L289">	public final ST_splineInfo sinfo = new ST_splineInfo();</span>
+	// Agdesc_t Agstrictdirected = { 1, 1, 0, 1 };
+<span class="fc" id="L290">	public final ST_Agdesc_s Agstrictdirected = new ST_Agdesc_s();</span>
+
+	// PlantUML: how many times init_rank (lib/common/ns.c) reported &quot;trouble in
+	// init_rank&quot;, in the ranking or in the placement of the nodes.
+	public int initRankTroubles;
+	// static node_t* Last_node;
+	public ST_Agnode_s Last_node;
+	// static int id; (in weak)
+	public int weak_id;
+
+<span class="fc" id="L300">	public final ST_splineInfo sinfo = new ST_splineInfo();</span>
 
 	public ST_Agnode_s lastn; /* last node argument */
 	public ST_polygon_t poly;
 	public int last, outp, sides;
-<span class="fc" id="L294">	public final ST_pointf O = new ST_pointf(); /* point (0,0) */</span>
+<span class="fc" id="L305">	public final ST_pointf O = new ST_pointf(); /* point (0,0) */</span>
 	public CArray&lt;ST_pointf&gt; vertex;
 	public double xsize, ysize, scalex, scaley, box_URx, box_URy;
 
-<span class="fc" id="L298">	public final ST_textfont_t tf = new ST_textfont_t();</span>
+<span class="fc" id="L309">	public final ST_textfont_t tf = new ST_textfont_t();</span>
 
 	public CArray&lt;ST_pointf&gt; pointfs;
 	public CArray&lt;ST_pointf&gt; pointfs2;
@@ -305,10 +316,10 @@ final public class Globals {
 	public int[] Count;
 	public int C;
 
-<span class="fc" id="L308">	public int ctr = 1;</span>
+<span class="fc" id="L319">	public int ctr = 1;</span>
 
-<span class="fc" id="L310">	public final ST_Agsubnode_s template = new ST_Agsubnode_s();</span>
-<span class="fc" id="L311">	public final ST_Agnode_s dummy = new ST_Agnode_s();</span>
+<span class="fc" id="L321">	public final ST_Agsubnode_s template = new ST_Agsubnode_s();</span>
+<span class="fc" id="L322">	public final ST_Agnode_s dummy = new ST_Agnode_s();</span>
 
 	public ST_Agraph_s G_ns;
 	public ST_Agraph_s G_decomp;
@@ -335,215 +346,220 @@ final public class Globals {
 	// own edge's endpoint span -- an unclamped label can otherwise end up
 	// entirely outside that span, which makes make_flat_labeled_edge()'s box
 	// path degenerate and leaves the edge unrouted (ED_spl stays null).
-<span class="fc" id="L338">	public final java.util.Map&lt;ST_Agnode_s, Boolean&gt; skippedConstraintLabelVnodes = new java.util.IdentityHashMap&lt;ST_Agnode_s, Boolean&gt;();</span>
+<span class="fc" id="L349">	public final java.util.Map&lt;ST_Agnode_s, Boolean&gt; skippedConstraintLabelVnodes = new java.util.IdentityHashMap&lt;ST_Agnode_s, Boolean&gt;();</span>
 
 	private ST_shape_desc __Shapes__(String s, ST_shape_functions shape_functions, ST_polygon_t polygon) {
-<span class="fc" id="L341">		ST_shape_desc result = new ST_shape_desc();</span>
-<span class="fc bfc" id="L342" title="All 2 branches covered.">		result.name = s == null ? null : new CString(s);</span>
-<span class="fc" id="L343">		result.fns = shape_functions;</span>
-<span class="fc" id="L344">		result.polygon = polygon;</span>
-<span class="fc" id="L345">		return result;</span>
+<span class="fc" id="L352">		ST_shape_desc result = new ST_shape_desc();</span>
+<span class="fc bfc" id="L353" title="All 2 branches covered.">		result.name = s == null ? null : new CString(s);</span>
+<span class="fc" id="L354">		result.fns = shape_functions;</span>
+<span class="fc" id="L355">		result.polygon = polygon;</span>
+<span class="fc" id="L356">		return result;</span>
 	}
 
 	private final static ST_arrowtype_t createArrowtypes(int type, double lenfact, CFunction function) {
-<span class="fc" id="L349">		final ST_arrowtype_t result = new ST_arrowtype_t();</span>
-<span class="fc" id="L350">		result.type = type;</span>
-<span class="fc" id="L351">		result.lenfact = lenfact;</span>
-<span class="fc" id="L352">		result.gen = function;</span>
-<span class="fc" id="L353">		return result;</span>
+<span class="fc" id="L360">		final ST_arrowtype_t result = new ST_arrowtype_t();</span>
+<span class="fc" id="L361">		result.type = type;</span>
+<span class="fc" id="L362">		result.lenfact = lenfact;</span>
+<span class="fc" id="L363">		result.gen = function;</span>
+<span class="fc" id="L364">		return result;</span>
 	}
 
 	private final static ST_arrowname_t create_arrowname_t(String name, int type) {
-<span class="fc" id="L357">		final ST_arrowname_t result = new ST_arrowname_t();</span>
-<span class="fc bfc" id="L358" title="All 2 branches covered.">		result.name = name == null ? null : new CString(name);</span>
-<span class="fc" id="L359">		result.type = type;</span>
-<span class="fc" id="L360">		return result;</span>
+<span class="fc" id="L368">		final ST_arrowname_t result = new ST_arrowname_t();</span>
+<span class="fc bfc" id="L369" title="All 2 branches covered.">		result.name = name == null ? null : new CString(name);</span>
+<span class="fc" id="L370">		result.type = type;</span>
+<span class="fc" id="L371">		return result;</span>
 	}
 
-<span class="fc" id="L363">	private Globals() {</span>
+<span class="fc" id="L374">	private Globals() {</span>
 
-<span class="fc" id="L365">		_Dttree.searchf = dttree__c.dttree;</span>
-<span class="fc" id="L366">		_Dttree.type = Macro.DT_OSET;</span>
+<span class="fc" id="L376">		_Dttree.searchf = dttree__c.dttree;</span>
+<span class="fc" id="L377">		_Dttree.type = Macro.DT_OSET;</span>
 
-<span class="fc" id="L368">		_Dtobag.searchf = dttree__c.dttree;</span>
-<span class="fc" id="L369">		_Dtobag.type = Macro.DT_OBAG;</span>
+<span class="fc" id="L379">		_Dtobag.searchf = dttree__c.dttree;</span>
+<span class="fc" id="L380">		_Dtobag.type = Macro.DT_OBAG;</span>
 
-<span class="fc" id="L371">		AgDataDictDisc.key = FieldOffset.name;</span>
-<span class="fc" id="L372">		AgDataDictDisc.size = -1;</span>
-<span class="fc" id="L373">		AgDataDictDisc.link = FieldOffset.link;</span>
-<span class="fc" id="L374">		AgDataDictDisc.makef = null;</span>
-<span class="fc" id="L375">		AgDataDictDisc.freef = attr__c.freesym;</span>
-<span class="fc" id="L376">		AgDataDictDisc.comparf = null;</span>
-<span class="fc" id="L377">		AgDataDictDisc.hashf = null;</span>
+<span class="fc" id="L382">		AgDataDictDisc.key = FieldOffset.name;</span>
+<span class="fc" id="L383">		AgDataDictDisc.size = -1;</span>
+<span class="fc" id="L384">		AgDataDictDisc.link = FieldOffset.link;</span>
+<span class="fc" id="L385">		AgDataDictDisc.makef = null;</span>
+<span class="fc" id="L386">		AgDataDictDisc.freef = attr__c.freesym;</span>
+<span class="fc" id="L387">		AgDataDictDisc.comparf = null;</span>
+<span class="fc" id="L388">		AgDataDictDisc.hashf = null;</span>
 
-<span class="fc" id="L379">		ProtoDesc.directed = 1;</span>
-<span class="fc" id="L380">		ProtoDesc.strict = 0;</span>
-<span class="fc" id="L381">		ProtoDesc.no_loop = 1;</span>
-<span class="fc" id="L382">		ProtoDesc.maingraph = 0;</span>
-<span class="fc" id="L383">		ProtoDesc.flatlock = 1;</span>
-<span class="fc" id="L384">		ProtoDesc.no_write = 1;</span>
+<span class="fc" id="L390">		ProtoDesc.directed = 1;</span>
+<span class="fc" id="L391">		ProtoDesc.strict = 0;</span>
+<span class="fc" id="L392">		ProtoDesc.no_loop = 1;</span>
+<span class="fc" id="L393">		ProtoDesc.maingraph = 0;</span>
+<span class="fc" id="L394">		ProtoDesc.flatlock = 1;</span>
+<span class="fc" id="L395">		ProtoDesc.no_write = 1;</span>
 
-<span class="fc" id="L386">		Ag_mainedge_seq_disc.key = FieldOffset.zero;</span>
-<span class="fc" id="L387">		Ag_mainedge_seq_disc.size = 0;</span>
-<span class="fc" id="L388">		Ag_mainedge_seq_disc.link = FieldOffset.seq_link; // seq_link is the third</span>
+<span class="fc" id="L397">		Ag_mainedge_seq_disc.key = FieldOffset.zero;</span>
+<span class="fc" id="L398">		Ag_mainedge_seq_disc.size = 0;</span>
+<span class="fc" id="L399">		Ag_mainedge_seq_disc.link = FieldOffset.seq_link; // seq_link is the third</span>
 															// field in Agedge_t
-<span class="fc" id="L390">		Ag_mainedge_seq_disc.makef = null;</span>
-<span class="fc" id="L391">		Ag_mainedge_seq_disc.freef = null;</span>
-<span class="fc" id="L392">		Ag_mainedge_seq_disc.comparf = edge__c.agedgeseqcmpf;</span>
-<span class="fc" id="L393">		Ag_mainedge_seq_disc.hashf = null;</span>
-<span class="fc" id="L394">		Ag_mainedge_seq_disc.memoryf = utils__c.agdictobjmem;</span>
-<span class="fc" id="L395">		Ag_mainedge_seq_disc.eventf = null;</span>
+<span class="fc" id="L401">		Ag_mainedge_seq_disc.makef = null;</span>
+<span class="fc" id="L402">		Ag_mainedge_seq_disc.freef = null;</span>
+<span class="fc" id="L403">		Ag_mainedge_seq_disc.comparf = edge__c.agedgeseqcmpf;</span>
+<span class="fc" id="L404">		Ag_mainedge_seq_disc.hashf = null;</span>
+<span class="fc" id="L405">		Ag_mainedge_seq_disc.memoryf = utils__c.agdictobjmem;</span>
+<span class="fc" id="L406">		Ag_mainedge_seq_disc.eventf = null;</span>
 
-<span class="fc" id="L397">		Ag_subedge_seq_disc.key = FieldOffset.zero;</span>
-<span class="fc" id="L398">		Ag_subedge_seq_disc.size = 0;</span>
-<span class="fc" id="L399">		Ag_subedge_seq_disc.link = FieldOffset.externalHolder;</span>
-<span class="fc" id="L400">		Ag_subedge_seq_disc.makef = null;</span>
-<span class="fc" id="L401">		Ag_subedge_seq_disc.freef = null;</span>
-<span class="fc" id="L402">		Ag_subedge_seq_disc.comparf = edge__c.agedgeseqcmpf;</span>
-<span class="fc" id="L403">		Ag_subedge_seq_disc.hashf = null;</span>
-<span class="fc" id="L404">		Ag_subedge_seq_disc.memoryf = utils__c.agdictobjmem;</span>
-<span class="fc" id="L405">		Ag_subedge_seq_disc.eventf = null;</span>
+<span class="fc" id="L408">		Ag_subedge_seq_disc.key = FieldOffset.zero;</span>
+<span class="fc" id="L409">		Ag_subedge_seq_disc.size = 0;</span>
+<span class="fc" id="L410">		Ag_subedge_seq_disc.link = FieldOffset.externalHolder;</span>
+<span class="fc" id="L411">		Ag_subedge_seq_disc.makef = null;</span>
+<span class="fc" id="L412">		Ag_subedge_seq_disc.freef = null;</span>
+<span class="fc" id="L413">		Ag_subedge_seq_disc.comparf = edge__c.agedgeseqcmpf;</span>
+<span class="fc" id="L414">		Ag_subedge_seq_disc.hashf = null;</span>
+<span class="fc" id="L415">		Ag_subedge_seq_disc.memoryf = utils__c.agdictobjmem;</span>
+<span class="fc" id="L416">		Ag_subedge_seq_disc.eventf = null;</span>
 
-<span class="fc" id="L407">		Ag_subedge_id_disc.key = FieldOffset.zero;</span>
-<span class="fc" id="L408">		Ag_subedge_id_disc.size = 0;</span>
-<span class="fc" id="L409">		Ag_subedge_id_disc.link = FieldOffset.externalHolder;</span>
-<span class="fc" id="L410">		Ag_subedge_id_disc.makef = null;</span>
-<span class="fc" id="L411">		Ag_subedge_id_disc.freef = null;</span>
-<span class="fc" id="L412">		Ag_subedge_id_disc.comparf = edge__c.agedgeidcmpf;</span>
-<span class="fc" id="L413">		Ag_subedge_id_disc.hashf = null;</span>
-<span class="fc" id="L414">		Ag_subedge_id_disc.memoryf = utils__c.agdictobjmem;</span>
-<span class="fc" id="L415">		Ag_subedge_id_disc.eventf = null;</span>
+<span class="fc" id="L418">		Ag_subedge_id_disc.key = FieldOffset.zero;</span>
+<span class="fc" id="L419">		Ag_subedge_id_disc.size = 0;</span>
+<span class="fc" id="L420">		Ag_subedge_id_disc.link = FieldOffset.externalHolder;</span>
+<span class="fc" id="L421">		Ag_subedge_id_disc.makef = null;</span>
+<span class="fc" id="L422">		Ag_subedge_id_disc.freef = null;</span>
+<span class="fc" id="L423">		Ag_subedge_id_disc.comparf = edge__c.agedgeidcmpf;</span>
+<span class="fc" id="L424">		Ag_subedge_id_disc.hashf = null;</span>
+<span class="fc" id="L425">		Ag_subedge_id_disc.memoryf = utils__c.agdictobjmem;</span>
+<span class="fc" id="L426">		Ag_subedge_id_disc.eventf = null;</span>
 
-<span class="fc" id="L417">		Ag_subgraph_id_disc.key = FieldOffset.zero;</span>
-<span class="fc" id="L418">		Ag_subgraph_id_disc.size = 0;</span>
-<span class="fc" id="L419">		Ag_subgraph_id_disc.link = FieldOffset.link; // link is the third field in</span>
+<span class="fc" id="L428">		Ag_subgraph_id_disc.key = FieldOffset.zero;</span>
+<span class="fc" id="L429">		Ag_subgraph_id_disc.size = 0;</span>
+<span class="fc" id="L430">		Ag_subgraph_id_disc.link = FieldOffset.link; // link is the third field in</span>
 														// Agraph_t
-<span class="fc" id="L421">		Ag_subgraph_id_disc.makef = null;</span>
-<span class="fc" id="L422">		Ag_subgraph_id_disc.freef = null;</span>
-<span class="fc" id="L423">		Ag_subgraph_id_disc.comparf = graph__c.agraphidcmpf;</span>
-<span class="fc" id="L424">		Ag_subgraph_id_disc.hashf = null;</span>
-<span class="fc" id="L425">		Ag_subgraph_id_disc.memoryf = utils__c.agdictobjmem;</span>
-<span class="fc" id="L426">		Ag_subgraph_id_disc.eventf = null;</span>
+<span class="fc" id="L432">		Ag_subgraph_id_disc.makef = null;</span>
+<span class="fc" id="L433">		Ag_subgraph_id_disc.freef = null;</span>
+<span class="fc" id="L434">		Ag_subgraph_id_disc.comparf = graph__c.agraphidcmpf;</span>
+<span class="fc" id="L435">		Ag_subgraph_id_disc.hashf = null;</span>
+<span class="fc" id="L436">		Ag_subgraph_id_disc.memoryf = utils__c.agdictobjmem;</span>
+<span class="fc" id="L437">		Ag_subgraph_id_disc.eventf = null;</span>
 
-<span class="fc" id="L428">		AgIdDisc.open = id__c.idopen;</span>
-<span class="fc" id="L429">		AgIdDisc.map = id__c.idmap;</span>
-<span class="fc" id="L430">		AgIdDisc.alloc = id__c.idalloc;</span>
-<span class="fc" id="L431">		AgIdDisc.free = id__c.idfree;</span>
-<span class="fc" id="L432">		AgIdDisc.print = id__c.idprint;</span>
-<span class="fc" id="L433">		AgIdDisc.close = id__c.idclose;</span>
-<span class="fc" id="L434">		AgIdDisc.idregister = id__c.idregister;</span>
+<span class="fc" id="L439">		AgIdDisc.open = id__c.idopen;</span>
+<span class="fc" id="L440">		AgIdDisc.map = id__c.idmap;</span>
+<span class="fc" id="L441">		AgIdDisc.alloc = id__c.idalloc;</span>
+<span class="fc" id="L442">		AgIdDisc.free = id__c.idfree;</span>
+<span class="fc" id="L443">		AgIdDisc.print = id__c.idprint;</span>
+<span class="fc" id="L444">		AgIdDisc.close = id__c.idclose;</span>
+<span class="fc" id="L445">		AgIdDisc.idregister = id__c.idregister;</span>
 
-<span class="fc" id="L436">		AgMemDisc.open = mem__c.memopen;</span>
-<span class="fc" id="L437">		AgMemDisc.alloc = mem__c.memalloc;</span>
-<span class="fc" id="L438">		AgMemDisc.resize = mem__c.memresize;</span>
-<span class="fc" id="L439">		AgMemDisc.free = mem__c.memfree;</span>
-<span class="fc" id="L440">		AgMemDisc.close = null;</span>
+<span class="fc" id="L447">		AgMemDisc.open = mem__c.memopen;</span>
+<span class="fc" id="L448">		AgMemDisc.alloc = mem__c.memalloc;</span>
+<span class="fc" id="L449">		AgMemDisc.resize = mem__c.memresize;</span>
+<span class="fc" id="L450">		AgMemDisc.free = mem__c.memfree;</span>
+<span class="fc" id="L451">		AgMemDisc.close = null;</span>
 
-<span class="fc" id="L442">		Ag_subnode_id_disc.key = FieldOffset.zero;</span>
-<span class="fc" id="L443">		Ag_subnode_id_disc.size = 0;</span>
-<span class="fc" id="L444">		Ag_subnode_id_disc.link = FieldOffset.id_link; // id_link is the second</span>
+<span class="fc" id="L453">		Ag_subnode_id_disc.key = FieldOffset.zero;</span>
+<span class="fc" id="L454">		Ag_subnode_id_disc.size = 0;</span>
+<span class="fc" id="L455">		Ag_subnode_id_disc.link = FieldOffset.id_link; // id_link is the second</span>
 															// field in Agsubnode_t
-<span class="fc" id="L446">		Ag_subnode_id_disc.makef = null;</span>
-<span class="fc" id="L447">		Ag_subnode_id_disc.freef = null;</span>
-<span class="fc" id="L448">		Ag_subnode_id_disc.comparf = node__c.agsubnodeidcmpf;</span>
-<span class="fc" id="L449">		Ag_subnode_id_disc.hashf = null;</span>
-<span class="fc" id="L450">		Ag_subnode_id_disc.memoryf = utils__c.agdictobjmem;</span>
-<span class="fc" id="L451">		Ag_subnode_id_disc.eventf = null;</span>
+<span class="fc" id="L457">		Ag_subnode_id_disc.makef = null;</span>
+<span class="fc" id="L458">		Ag_subnode_id_disc.freef = null;</span>
+<span class="fc" id="L459">		Ag_subnode_id_disc.comparf = node__c.agsubnodeidcmpf;</span>
+<span class="fc" id="L460">		Ag_subnode_id_disc.hashf = null;</span>
+<span class="fc" id="L461">		Ag_subnode_id_disc.memoryf = utils__c.agdictobjmem;</span>
+<span class="fc" id="L462">		Ag_subnode_id_disc.eventf = null;</span>
 
-<span class="fc" id="L453">		Ag_subnode_seq_disc.key = FieldOffset.zero;</span>
-<span class="fc" id="L454">		Ag_subnode_seq_disc.size = 0;</span>
-<span class="fc" id="L455">		Ag_subnode_seq_disc.link = FieldOffset.seq_link; // link is the first</span>
+<span class="fc" id="L464">		Ag_subnode_seq_disc.key = FieldOffset.zero;</span>
+<span class="fc" id="L465">		Ag_subnode_seq_disc.size = 0;</span>
+<span class="fc" id="L466">		Ag_subnode_seq_disc.link = FieldOffset.seq_link; // link is the first</span>
 															// field in
 															// Agsubnode_t
-<span class="fc" id="L458">		Ag_subnode_seq_disc.makef = null;</span>
-<span class="fc" id="L459">		Ag_subnode_seq_disc.freef = node__c.free_subnode;</span>
-<span class="fc" id="L460">		Ag_subnode_seq_disc.comparf = node__c.agsubnodeseqcmpf;</span>
-<span class="fc" id="L461">		Ag_subnode_seq_disc.hashf = null;</span>
-<span class="fc" id="L462">		Ag_subnode_seq_disc.memoryf = utils__c.agdictobjmem;</span>
-<span class="fc" id="L463">		Ag_subnode_seq_disc.eventf = null;</span>
+<span class="fc" id="L469">		Ag_subnode_seq_disc.makef = null;</span>
+<span class="fc" id="L470">		Ag_subnode_seq_disc.freef = node__c.free_subnode;</span>
+<span class="fc" id="L471">		Ag_subnode_seq_disc.comparf = node__c.agsubnodeseqcmpf;</span>
+<span class="fc" id="L472">		Ag_subnode_seq_disc.hashf = null;</span>
+<span class="fc" id="L473">		Ag_subnode_seq_disc.memoryf = utils__c.agdictobjmem;</span>
+<span class="fc" id="L474">		Ag_subnode_seq_disc.eventf = null;</span>
 
-<span class="fc" id="L465">		Refstrdisc.key = FieldOffset.s; // *s is the third field in refstr_t</span>
-<span class="fc" id="L466">		Refstrdisc.size = -1;</span>
-<span class="fc" id="L467">		Refstrdisc.link = FieldOffset.zero;</span>
-<span class="fc" id="L468">		Refstrdisc.makef = null;</span>
-<span class="fc" id="L469">		Refstrdisc.freef = utils__c.agdictobjfree;</span>
-<span class="fc" id="L470">		Refstrdisc.comparf = null;</span>
-<span class="fc" id="L471">		Refstrdisc.hashf = null;</span>
-<span class="fc" id="L472">		Refstrdisc.memoryf = utils__c.agdictobjmem;</span>
-<span class="fc" id="L473">		Refstrdisc.eventf = null;</span>
+<span class="fc" id="L476">		Refstrdisc.key = FieldOffset.s; // *s is the third field in refstr_t</span>
+<span class="fc" id="L477">		Refstrdisc.size = -1;</span>
+<span class="fc" id="L478">		Refstrdisc.link = FieldOffset.zero;</span>
+<span class="fc" id="L479">		Refstrdisc.makef = null;</span>
+<span class="fc" id="L480">		Refstrdisc.freef = utils__c.agdictobjfree;</span>
+<span class="fc" id="L481">		Refstrdisc.comparf = null;</span>
+<span class="fc" id="L482">		Refstrdisc.hashf = null;</span>
+<span class="fc" id="L483">		Refstrdisc.memoryf = utils__c.agdictobjmem;</span>
+<span class="fc" id="L484">		Refstrdisc.eventf = null;</span>
 
-<span class="fc" id="L475">		Hdisc.key = FieldOffset.key;</span>
-<span class="fc" id="L476">		Hdisc.size = 4;</span>
-<span class="fc" id="L477">		Hdisc.link = FieldOffset.externalHolder;</span>
-<span class="fc" id="L478">		Hdisc.makef = null;</span>
-<span class="fc" id="L479">		Hdisc.freef = null;</span>
-<span class="fc" id="L480">		Hdisc.comparf = xlabels__c.icompare;</span>
-<span class="fc" id="L481">		Hdisc.hashf = null;</span>
-<span class="fc" id="L482">		Hdisc.memoryf = null;</span>
-<span class="fc" id="L483">		Hdisc.eventf = null;</span>
+<span class="fc" id="L486">		Hdisc.key = FieldOffset.key;</span>
+<span class="fc" id="L487">		Hdisc.size = 4;</span>
+<span class="fc" id="L488">		Hdisc.link = FieldOffset.externalHolder;</span>
+<span class="fc" id="L489">		Hdisc.makef = null;</span>
+<span class="fc" id="L490">		Hdisc.freef = null;</span>
+<span class="fc" id="L491">		Hdisc.comparf = xlabels__c.icompare;</span>
+<span class="fc" id="L492">		Hdisc.hashf = null;</span>
+<span class="fc" id="L493">		Hdisc.memoryf = null;</span>
+<span class="fc" id="L494">		Hdisc.eventf = null;</span>
 
-<span class="fc" id="L485">		Center.p.x = 0;</span>
-<span class="fc" id="L486">		Center.p.y = 0;</span>
-<span class="fc" id="L487">		Center.theta = -1;</span>
-<span class="fc" id="L488">		Center.bp = null;</span>
-<span class="fc" id="L489">		Center.defined = false;</span>
-<span class="fc" id="L490">		Center.constrained = false;</span>
-<span class="fc" id="L491">		Center.clip = true;</span>
-<span class="fc" id="L492">		Center.dyna = false;</span>
-<span class="fc" id="L493">		Center.order = 0;</span>
-<span class="fc" id="L494">		Center.side = 0;</span>
+<span class="fc" id="L496">		Center.p.x = 0;</span>
+<span class="fc" id="L497">		Center.p.y = 0;</span>
+<span class="fc" id="L498">		Center.theta = -1;</span>
+<span class="fc" id="L499">		Center.bp = null;</span>
+<span class="fc" id="L500">		Center.defined = false;</span>
+<span class="fc" id="L501">		Center.constrained = false;</span>
+<span class="fc" id="L502">		Center.clip = true;</span>
+<span class="fc" id="L503">		Center.dyna = false;</span>
+<span class="fc" id="L504">		Center.order = 0;</span>
+<span class="fc" id="L505">		Center.side = 0;</span>
 
-<span class="fc" id="L496">		p_ellipse.regular = false;</span>
-<span class="fc" id="L497">		p_ellipse.peripheries = 1;</span>
-<span class="fc" id="L498">		p_ellipse.sides = 1;</span>
-<span class="fc" id="L499">		p_ellipse.orientation = 0.;</span>
-<span class="fc" id="L500">		p_ellipse.distortion = 0.;</span>
-<span class="fc" id="L501">		p_ellipse.skew = 0.;</span>
+<span class="fc" id="L507">		p_ellipse.regular = false;</span>
+<span class="fc" id="L508">		p_ellipse.peripheries = 1;</span>
+<span class="fc" id="L509">		p_ellipse.sides = 1;</span>
+<span class="fc" id="L510">		p_ellipse.orientation = 0.;</span>
+<span class="fc" id="L511">		p_ellipse.distortion = 0.;</span>
+<span class="fc" id="L512">		p_ellipse.skew = 0.;</span>
 
-<span class="fc" id="L503">		p_box.regular = false;</span>
-<span class="fc" id="L504">		p_box.peripheries = 1;</span>
-<span class="fc" id="L505">		p_box.sides = 4;</span>
-<span class="fc" id="L506">		p_box.orientation = 0.;</span>
-<span class="fc" id="L507">		p_box.distortion = 0.;</span>
-<span class="fc" id="L508">		p_box.skew = 0.;</span>
+<span class="fc" id="L514">		p_box.regular = false;</span>
+<span class="fc" id="L515">		p_box.peripheries = 1;</span>
+<span class="fc" id="L516">		p_box.sides = 4;</span>
+<span class="fc" id="L517">		p_box.orientation = 0.;</span>
+<span class="fc" id="L518">		p_box.distortion = 0.;</span>
+<span class="fc" id="L519">		p_box.skew = 0.;</span>
 
-<span class="fc" id="L510">		poly_fns.initfn = shapes__c.poly_init;</span>
-<span class="fc" id="L511">		poly_fns.freefn = shapes__c.poly_free;</span>
-<span class="fc" id="L512">		poly_fns.portfn = shapes__c.poly_port;</span>
-<span class="fc" id="L513">		poly_fns.insidefn = shapes__c.poly_inside;</span>
-<span class="fc" id="L514">		poly_fns.pboxfn = shapes__c.poly_path;</span>
-<span class="fc" id="L515">		poly_fns.codefn = shapes__c.poly_gencode;</span>
+<span class="fc" id="L521">		poly_fns.initfn = shapes__c.poly_init;</span>
+<span class="fc" id="L522">		poly_fns.freefn = shapes__c.poly_free;</span>
+<span class="fc" id="L523">		poly_fns.portfn = shapes__c.poly_port;</span>
+<span class="fc" id="L524">		poly_fns.insidefn = shapes__c.poly_inside;</span>
+<span class="fc" id="L525">		poly_fns.pboxfn = shapes__c.poly_path;</span>
+<span class="fc" id="L526">		poly_fns.codefn = shapes__c.poly_gencode;</span>
 
-<span class="fc" id="L517">		record_fns.initfn = shapes__c.record_init;</span>
-<span class="fc" id="L518">		record_fns.freefn = shapes__c.record_free;</span>
-<span class="fc" id="L519">		record_fns.portfn = shapes__c.record_port;</span>
-<span class="fc" id="L520">		record_fns.insidefn = shapes__c.record_inside;</span>
-<span class="fc" id="L521">		record_fns.pboxfn = shapes__c.record_path;</span>
-<span class="fc" id="L522">		record_fns.codefn = shapes__c.record_gencode;</span>
+<span class="fc" id="L528">		record_fns.initfn = shapes__c.record_init;</span>
+<span class="fc" id="L529">		record_fns.freefn = shapes__c.record_free;</span>
+<span class="fc" id="L530">		record_fns.portfn = shapes__c.record_port;</span>
+<span class="fc" id="L531">		record_fns.insidefn = shapes__c.record_inside;</span>
+<span class="fc" id="L532">		record_fns.pboxfn = shapes__c.record_path;</span>
+<span class="fc" id="L533">		record_fns.codefn = shapes__c.record_gencode;</span>
 
-<span class="fc" id="L524">		Ag_mainedge_id_disc.key = FieldOffset.zero;</span>
-<span class="fc" id="L525">		Ag_mainedge_id_disc.size = 0;</span>
-<span class="fc" id="L526">		Ag_mainedge_id_disc.link = FieldOffset.id_link; // id_link is the second</span>
+<span class="fc" id="L535">		Ag_mainedge_id_disc.key = FieldOffset.zero;</span>
+<span class="fc" id="L536">		Ag_mainedge_id_disc.size = 0;</span>
+<span class="fc" id="L537">		Ag_mainedge_id_disc.link = FieldOffset.id_link; // id_link is the second</span>
 															// field in Agedge_t
-<span class="fc" id="L528">		Ag_mainedge_id_disc.makef = null;</span>
-<span class="fc" id="L529">		Ag_mainedge_id_disc.freef = null;</span>
-<span class="fc" id="L530">		Ag_mainedge_id_disc.comparf = edge__c.agedgeidcmpf;</span>
-<span class="fc" id="L531">		Ag_mainedge_id_disc.hashf = null;</span>
-<span class="fc" id="L532">		Ag_mainedge_id_disc.memoryf = utils__c.agdictobjmem;</span>
-<span class="fc" id="L533">		Ag_mainedge_id_disc.eventf = null;</span>
+<span class="fc" id="L539">		Ag_mainedge_id_disc.makef = null;</span>
+<span class="fc" id="L540">		Ag_mainedge_id_disc.freef = null;</span>
+<span class="fc" id="L541">		Ag_mainedge_id_disc.comparf = edge__c.agedgeidcmpf;</span>
+<span class="fc" id="L542">		Ag_mainedge_id_disc.hashf = null;</span>
+<span class="fc" id="L543">		Ag_mainedge_id_disc.memoryf = utils__c.agdictobjmem;</span>
+<span class="fc" id="L544">		Ag_mainedge_id_disc.eventf = null;</span>
 
-<span class="fc" id="L535">		Agdirected.directed = 1;</span>
-<span class="fc" id="L536">		Agdirected.strict = 0;</span>
-<span class="fc" id="L537">		Agdirected.no_loop = 0;</span>
-<span class="fc" id="L538">		Agdirected.maingraph = 1;</span>
+<span class="fc" id="L546">		Agdirected.directed = 1;</span>
+<span class="fc" id="L547">		Agdirected.strict = 0;</span>
+<span class="fc" id="L548">		Agdirected.no_loop = 0;</span>
+<span class="fc" id="L549">		Agdirected.maingraph = 1;</span>
 
-<span class="fc" id="L540">		sinfo.swapEnds = dotsplines__c.swap_ends_p;</span>
-<span class="fc" id="L541">		sinfo.splineMerge = dotsplines__c.spline_merge;</span>
+<span class="fc" id="L551">		Agstrictdirected.directed = 1;</span>
+<span class="fc" id="L552">		Agstrictdirected.strict = 1;</span>
+<span class="fc" id="L553">		Agstrictdirected.no_loop = 0;</span>
+<span class="fc" id="L554">		Agstrictdirected.maingraph = 1;</span>
 
-<span class="fc" id="L543">		ispline = null;</span>
-<span class="fc" id="L544">		isz = 0;</span>
+<span class="fc" id="L556">		sinfo.swapEnds = dotsplines__c.swap_ends_p;</span>
+<span class="fc" id="L557">		sinfo.splineMerge = dotsplines__c.spline_merge;</span>
 
-<span class="fc" id="L546">	}</span>
+<span class="fc" id="L559">		ispline = null;</span>
+<span class="fc" id="L560">		isz = 0;</span>
+
+<span class="fc" id="L562">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

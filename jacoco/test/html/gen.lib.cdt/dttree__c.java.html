@@ -364,46 +364,48 @@ try {
 			//UNSUPPORTED(&quot;(*disc-&gt;freef)(dt,obj,disc);&quot;);
 			//if(disc.link.getSign() &lt; 0);
 			//dt.memoryf.exe(dt, root, null, disc);
-<span class="pc bpc" id="L367" title="1 of 2 branches missed.">			if((dt.data.size -= 1) &lt; 0)</span>
-<span class="nc" id="L368">			UNSUPPORTED(&quot;//				dt-&gt;data-&gt;size = -1;&quot;);</span>
-<span class="fc" id="L369">			{ outcome = 2; break hasNoRoot; }</span>
+<span class="fc bfc" id="L367" title="All 2 branches covered.">			if((dt.data.size -= 1) &lt; 0)</span>
+				// Ported (was UNSUPPORTED): first reached when dot2_rank deletes an
+				// edge, whose sets were restored with an unknown size.
+<span class="fc" id="L370">				dt.data.size = -1; // 				dt-&gt;data-&gt;size = -1;</span>
+<span class="fc" id="L371">			{ outcome = 2; break hasNoRoot; }</span>
 		}
-<span class="nc bnc" id="L371" title="All 2 branches missed.">		else if((type&amp;(DT_INSERT|DT_ATTACH))!=0)</span>
-<span class="nc bnc" id="L372" title="All 2 branches missed.">		{	if((dt.meth.type&amp;DT_OSET)!=0)</span>
-<span class="nc" id="L373">				{ outcome = 1; break hasNoRoot; }</span>
+<span class="nc bnc" id="L373" title="All 2 branches missed.">		else if((type&amp;(DT_INSERT|DT_ATTACH))!=0)</span>
+<span class="nc bnc" id="L374" title="All 2 branches missed.">		{	if((dt.meth.type&amp;DT_OSET)!=0)</span>
+<span class="nc" id="L375">				{ outcome = 1; break hasNoRoot; }</span>
 			else
-<span class="nc" id="L375">			{   root._left = null;</span>
-<span class="nc" id="L376">				root.right = link._left;</span>
-<span class="nc" id="L377">				link._left = root;</span>
+<span class="nc" id="L377">			{   root._left = null;</span>
+<span class="nc" id="L378">				root.right = link._left;</span>
+<span class="nc" id="L379">				link._left = root;</span>
 				 /*dt_insert: DUPLICATION*/
-<span class="nc bnc" id="L379" title="All 4 branches missed.">				if(disc.makef!=null &amp;&amp; (type&amp;DT_INSERT)!=0)</span>
-<span class="nc" id="L380">					obj = (__ptr__) disc.makef.exe(zz, dt,obj,disc);</span>
-<span class="nc bnc" id="L381" title="All 2 branches missed.">				if(obj!=null)</span>
+<span class="nc bnc" id="L381" title="All 4 branches missed.">				if(disc.makef!=null &amp;&amp; (type&amp;DT_INSERT)!=0)</span>
+<span class="nc" id="L382">					obj = (__ptr__) disc.makef.exe(zz, dt,obj,disc);</span>
+<span class="nc bnc" id="L383" title="All 2 branches missed.">				if(obj!=null)</span>
 				{
-<span class="nc bnc" id="L383" title="All 2 branches missed.">					if(lk.getSign() &gt;= 0)</span>
-<span class="nc" id="L384">						root = _DTLNK(obj, lk);</span>
+<span class="nc bnc" id="L385" title="All 2 branches missed.">					if(lk.getSign() &gt;= 0)</span>
+<span class="nc" id="L386">						root = _DTLNK(obj, lk);</span>
 					else
 					{
-<span class="nc" id="L387">						root = (ST_dtlink_s)(((ST_dthold_s)dt.memoryf.exe(zz, </span>
-<span class="nc" id="L388">								dt,null,new size_t(ZType.ST_dthold_s),disc)).castTo(ST_dtlink_s.class));</span>
-<span class="nc bnc" id="L389" title="All 2 branches missed.">						if(root!=null)</span>
-<span class="nc" id="L390">							((ST_dthold_s)root).obj = obj;</span>
-<span class="nc bnc" id="L391" title="All 6 branches missed.">						else if(disc.makef!=null &amp;&amp; disc.freef!=null &amp;&amp;</span>
+<span class="nc" id="L389">						root = (ST_dtlink_s)(((ST_dthold_s)dt.memoryf.exe(zz, </span>
+<span class="nc" id="L390">								dt,null,new size_t(ZType.ST_dthold_s),disc)).castTo(ST_dtlink_s.class));</span>
+<span class="nc bnc" id="L391" title="All 2 branches missed.">						if(root!=null)</span>
+<span class="nc" id="L392">							((ST_dthold_s)root).obj = obj;</span>
+<span class="nc bnc" id="L393" title="All 6 branches missed.">						else if(disc.makef!=null &amp;&amp; disc.freef!=null &amp;&amp;</span>
 							((type&amp;DT_INSERT))!=0)
-<span class="nc" id="L393">							UNSUPPORTED(&quot;(*disc-&gt;freef)(dt,obj,disc);&quot;);</span>
+<span class="nc" id="L395">							UNSUPPORTED(&quot;(*disc-&gt;freef)(dt,obj,disc);&quot;);</span>
 					}
 				}
-<span class="nc bnc" id="L396" title="All 2 branches missed.">				if(root!=null)</span>
-<span class="nc bnc" id="L397" title="All 2 branches missed.">				{	if(dt.data.size &gt;= 0)</span>
-<span class="nc" id="L398">						dt.data.size += 1;</span>
-<span class="nc" id="L399">				{ outcome = 1; break hasNoRoot; }</span>
+<span class="nc bnc" id="L398" title="All 2 branches missed.">				if(root!=null)</span>
+<span class="nc bnc" id="L399" title="All 2 branches missed.">				{	if(dt.data.size &gt;= 0)</span>
+<span class="nc" id="L400">						dt.data.size += 1;</span>
+<span class="nc" id="L401">				{ outcome = 1; break hasNoRoot; }</span>
 				}
-<span class="nc" id="L401">				else	throw new UnsupportedOperationException(&quot;goto no_root&quot;);</span>
+<span class="nc" id="L403">				else	throw new UnsupportedOperationException(&quot;goto no_root&quot;);</span>
 			}
 		}
-<span class="nc bnc" id="L404" title="All 2 branches missed.">		else if((type&amp;DT_RENEW)!=0) /* a duplicate */</span>
+<span class="nc bnc" id="L406" title="All 2 branches missed.">		else if((type&amp;DT_RENEW)!=0) /* a duplicate */</span>
 		{
-<span class="nc" id="L406">		throw new UnsupportedOperationException();</span>
+<span class="nc" id="L408">		throw new UnsupportedOperationException();</span>
 //		{	if(dt-&gt;meth-&gt;type&amp;0000004)
 //			{	if(disc-&gt;freef)
 //					(*disc-&gt;freef)(dt,obj,disc);
@@ -421,74 +423,74 @@ try {
 	}
 	else
 	{	/* not found, finish up LEFT and RIGHT trees */
-<span class="fc" id="L424">		r._left = null;</span>
-<span class="fc" id="L425">		l.right = null;</span>
+<span class="fc" id="L426">		r._left = null;</span>
+<span class="fc" id="L427">		l.right = null;</span>
 		
-<span class="fc bfc" id="L427" title="All 2 branches covered.">		if((type&amp;DT_NEXT)!=0)</span>
+<span class="fc bfc" id="L429" title="All 2 branches covered.">		if((type&amp;DT_NEXT)!=0)</span>
 		{
 		    //goto dt_next:
-<span class="pc bpc" id="L430" title="1 of 2 branches missed.">			if((root = link._left)!=null )	</span>
-<span class="nc bnc" id="L431" title="All 2 branches missed.">			{	while((t = root._left)!=null ) {</span>
-<span class="nc" id="L432">					rrotate(root, t);</span>
-<span class="nc" id="L433">					root = t;</span>
+<span class="pc bpc" id="L432" title="1 of 2 branches missed.">			if((root = link._left)!=null )	</span>
+<span class="nc bnc" id="L433" title="All 2 branches missed.">			{	while((t = root._left)!=null ) {</span>
+<span class="nc" id="L434">					rrotate(root, t);</span>
+<span class="nc" id="L435">					root = t;</span>
 				}
-<span class="nc" id="L435">				link._left = root.right;</span>
-<span class="nc" id="L436">				{ outcome = 1; break hasNoRoot; }</span>
+<span class="nc" id="L437">				link._left = root.right;</span>
+<span class="nc" id="L438">				{ outcome = 1; break hasNoRoot; }</span>
 			}
-<span class="fc" id="L438">			else	{ outcome = 2; break hasNoRoot; }</span>
+<span class="fc" id="L440">			else	{ outcome = 2; break hasNoRoot; }</span>
 		
 		}
-<span class="pc bpc" id="L441" title="1 of 2 branches missed.">		else if((type&amp;DT_PREV)!=0)</span>
-<span class="nc" id="L442">			throw new UnsupportedOperationException(&quot;goto dt_prev&quot;);</span>
-<span class="fc bfc" id="L443" title="All 2 branches covered.">		else if((type&amp;(DT_SEARCH|DT_MATCH))!=0)</span>
+<span class="pc bpc" id="L443" title="1 of 2 branches missed.">		else if((type&amp;DT_PREV)!=0)</span>
+<span class="nc" id="L444">			throw new UnsupportedOperationException(&quot;goto dt_prev&quot;);</span>
+<span class="fc bfc" id="L445" title="All 2 branches covered.">		else if((type&amp;(DT_SEARCH|DT_MATCH))!=0)</span>
 		{
-<span class="fc" id="L445">			{ outcome = 2; break hasNoRoot; }</span>
+<span class="fc" id="L447">			{ outcome = 2; break hasNoRoot; }</span>
 		}
-<span class="pc bpc" id="L447" title="1 of 2 branches missed.">		else if((type&amp;(DT_INSERT|DT_ATTACH))!=0)</span>
+<span class="pc bpc" id="L449" title="1 of 2 branches missed.">		else if((type&amp;(DT_INSERT|DT_ATTACH))!=0)</span>
 		{ /*dt_insert: DUPLICATION*/
-<span class="pc bpc" id="L449" title="3 of 4 branches missed.">			if(disc.makef!=null &amp;&amp; (type&amp;DT_INSERT)!=0)</span>
-<span class="nc" id="L450">				obj = (__ptr__) disc.makef.exe(zz, dt,obj,disc);</span>
-<span class="pc bpc" id="L451" title="1 of 2 branches missed.">			if(obj!=null)</span>
+<span class="pc bpc" id="L451" title="3 of 4 branches missed.">			if(disc.makef!=null &amp;&amp; (type&amp;DT_INSERT)!=0)</span>
+<span class="nc" id="L452">				obj = (__ptr__) disc.makef.exe(zz, dt,obj,disc);</span>
+<span class="pc bpc" id="L453" title="1 of 2 branches missed.">			if(obj!=null)</span>
 			{
-<span class="fc bfc" id="L453" title="All 2 branches covered.">				if(lk.getSign() &gt;= 0)</span>
-<span class="fc" id="L454">					root = _DTLNK(obj, lk);</span>
+<span class="fc bfc" id="L455" title="All 2 branches covered.">				if(lk.getSign() &gt;= 0)</span>
+<span class="fc" id="L456">					root = _DTLNK(obj, lk);</span>
 				else
 				{
-<span class="fc" id="L457">					root = (ST_dtlink_s)(((ST_dthold_s)dt.memoryf.exe(zz, </span>
-<span class="fc" id="L458">						dt, null, new size_t(ZType.ST_dthold_s),disc)).castTo(ST_dtlink_s.class));</span>
-<span class="pc bpc" id="L459" title="1 of 2 branches missed.">					if(root!=null)</span>
-<span class="fc" id="L460">						((ST_dthold_s)root).obj = obj;</span>
-<span class="nc bnc" id="L461" title="All 6 branches missed.">					else if(disc.makef!=null &amp;&amp; disc.freef!=null &amp;&amp;</span>
+<span class="fc" id="L459">					root = (ST_dtlink_s)(((ST_dthold_s)dt.memoryf.exe(zz, </span>
+<span class="fc" id="L460">						dt, null, new size_t(ZType.ST_dthold_s),disc)).castTo(ST_dtlink_s.class));</span>
+<span class="pc bpc" id="L461" title="1 of 2 branches missed.">					if(root!=null)</span>
+<span class="fc" id="L462">						((ST_dthold_s)root).obj = obj;</span>
+<span class="nc bnc" id="L463" title="All 6 branches missed.">					else if(disc.makef!=null &amp;&amp; disc.freef!=null &amp;&amp;</span>
 						((type&amp;DT_INSERT))!=0)
-<span class="nc" id="L463">						UNSUPPORTED(&quot;(*disc-&gt;freef)(dt,obj,disc);&quot;);</span>
+<span class="nc" id="L465">						UNSUPPORTED(&quot;(*disc-&gt;freef)(dt,obj,disc);&quot;);</span>
 				}
 			}
-<span class="pc bpc" id="L466" title="1 of 2 branches missed.">			if(root!=null)</span>
-<span class="fc bfc" id="L467" title="All 2 branches covered.">			{	if(dt.data.size &gt;= 0)</span>
-<span class="fc" id="L468">					dt.data.size += 1;</span>
-<span class="fc" id="L469">			{ outcome = 1; break hasNoRoot; }</span>
+<span class="pc bpc" id="L468" title="1 of 2 branches missed.">			if(root!=null)</span>
+<span class="fc bfc" id="L469" title="All 2 branches covered.">			{	if(dt.data.size &gt;= 0)</span>
+<span class="fc" id="L470">					dt.data.size += 1;</span>
+<span class="fc" id="L471">			{ outcome = 1; break hasNoRoot; }</span>
 			}
-<span class="nc" id="L471">			else	throw new UnsupportedOperationException(&quot;goto no_root&quot;);</span>
+<span class="nc" id="L473">			else	throw new UnsupportedOperationException(&quot;goto no_root&quot;);</span>
 		}
-<span class="nc bnc" id="L473" title="All 2 branches missed.">		else if((type&amp;DT_RENEW)!=0)</span>
-<span class="nc" id="L474">		{	root = me;</span>
-<span class="nc" id="L475">			dt.data.size += 1;</span>
-<span class="nc" id="L476">			throw new UnsupportedOperationException(&quot;goto has_root&quot;);</span>
+<span class="nc bnc" id="L475" title="All 2 branches missed.">		else if((type&amp;DT_RENEW)!=0)</span>
+<span class="nc" id="L476">		{	root = me;</span>
+<span class="nc" id="L477">			dt.data.size += 1;</span>
+<span class="nc" id="L478">			throw new UnsupportedOperationException(&quot;goto has_root&quot;);</span>
 		}
 		else /*if(type&amp;DT_DELETE)*/
-<span class="nc" id="L479">		{	obj = null;</span>
-<span class="nc" id="L480">		throw new UnsupportedOperationException(&quot;goto no_root&quot;);</span>
+<span class="nc" id="L481">		{	obj = null;</span>
+<span class="nc" id="L482">		throw new UnsupportedOperationException(&quot;goto no_root&quot;);</span>
 		}
 		// throw new UnsupportedOperationException();
 	}
 //	return ((void*)0);
 	}
-<span class="fc bfc" id="L486" title="All 2 branches covered.">	if (outcome == 1) {</span>
-<span class="fc" id="L487">		root._left = link.right;</span>
-<span class="fc" id="L488">		root.right = link._left;</span>
-<span class="pc bpc" id="L489" title="1 of 4 branches missed.">		if((dt.meth.type&amp;DT_OBAG)!=0 &amp;&amp; (type&amp;(DT_SEARCH|DT_MATCH))!=0 )</span>
+<span class="fc bfc" id="L488" title="All 2 branches covered.">	if (outcome == 1) {</span>
+<span class="fc" id="L489">		root._left = link.right;</span>
+<span class="fc" id="L490">		root.right = link._left;</span>
+<span class="pc bpc" id="L491" title="1 of 4 branches missed.">		if((dt.meth.type&amp;DT_OBAG)!=0 &amp;&amp; (type&amp;(DT_SEARCH|DT_MATCH))!=0 )</span>
 		{	//key = (lk &lt; 0 ? ((Dthold_t*)(root))-&gt;obj : (void*)((char*)(root) - lk) ); key = (void*)(sz &lt; 0 ? *((char**)((char*)(key)+ky)) : ((char*)(key)+ky));
-<span class="nc" id="L491">			throw new UnsupportedOperationException();</span>
+<span class="nc" id="L493">			throw new UnsupportedOperationException();</span>
 //			while((t = root-&gt;hl._left) )
 //			{	/* find max of left subtree */
 //				while((r = t-&gt;right) )
@@ -501,18 +503,18 @@ try {
 //				(((root)-&gt;hl._left = (t)-&gt;right, (t)-&gt;right = (root)), (root) = (t));
 //			}
 		}
-<span class="fc" id="L504">		dt.data.here = root;</span>
-<span class="fc" id="L505">		return _DTOBJ(root, lk);</span>
-<span class="pc bpc" id="L506" title="1 of 2 branches missed.">	} else if (outcome == 2) {</span>
-<span class="fc bfc" id="L507" title="All 2 branches covered.">			while((t = r._left)!=null)</span>
-<span class="fc" id="L508">				r = t;</span>
-<span class="fc" id="L509">			r._left = link.right;</span>
-<span class="fc" id="L510">			dt.data.here = link._left;</span>
-<span class="fc bfc" id="L511" title="All 2 branches covered.">			return (type&amp;DT_DELETE)!=0 ? obj : null;</span>
+<span class="fc" id="L506">		dt.data.here = root;</span>
+<span class="fc" id="L507">		return _DTOBJ(root, lk);</span>
+<span class="pc bpc" id="L508" title="1 of 2 branches missed.">	} else if (outcome == 2) {</span>
+<span class="fc bfc" id="L509" title="All 2 branches covered.">			while((t = r._left)!=null)</span>
+<span class="fc" id="L510">				r = t;</span>
+<span class="fc" id="L511">			r._left = link.right;</span>
+<span class="fc" id="L512">			dt.data.here = link._left;</span>
+<span class="fc bfc" id="L513" title="All 2 branches covered.">			return (type&amp;DT_DELETE)!=0 ? obj : null;</span>
 	}
-<span class="nc" id="L513">throw new UnsupportedOperationException();</span>
+<span class="nc" id="L515">throw new UnsupportedOperationException();</span>
 } finally {
-<span class="fc" id="L515">LEAVING(&quot;abqfzg1d1vkzk51225tcdlik5&quot;,&quot;dttree&quot;);</span>
+<span class="fc" id="L517">LEAVING(&quot;abqfzg1d1vkzk51225tcdlik5&quot;,&quot;dttree&quot;);</span>
 }
 }
 
@@ -526,31 +528,31 @@ try {
 
 //#define _DTLNK(o,lk)	((Dtlink_t*)((char*)(o) + lk) )
 private static ST_dtlink_s _DTLNK(__ptr__ o, FieldOffset lk) {
-<span class="fc" id="L529">		final __ptr__ tmp1 = (__ptr__) o.getTheField(lk);</span>
-<span class="fc" id="L530">		final __ptr__ tmp2 = tmp1.castTo(ST_dtlink_s.class);</span>
-<span class="fc" id="L531">		return (ST_dtlink_s) tmp2;</span>
+<span class="fc" id="L531">		final __ptr__ tmp1 = (__ptr__) o.getTheField(lk);</span>
+<span class="fc" id="L532">		final __ptr__ tmp2 = tmp1.castTo(ST_dtlink_s.class);</span>
+<span class="fc" id="L533">		return (ST_dtlink_s) tmp2;</span>
 	}
 
 //#define _DTCMP(dt,k1,k2,dc,cmpf,sz) \
 //(cmpf ? (*cmpf)(dt,k1,k2,dc) : \
 // (sz &lt;= 0 ? strcmp(k1,k2) : memcmp(k1,k2,sz)) )
 private static int _DTCMP(Globals zz, ST_dt_s dt, Object k1, Object k2, ST_dtdisc_s dc, CFunction cmpf, int sz) {
-<span class="fc bfc" id="L538" title="All 2 branches covered.">		if (cmpf == null) {</span>
-<span class="pc bpc" id="L539" title="1 of 2 branches missed.">			if (sz &lt;= 0) {</span>
-<span class="fc" id="L540">				return strcmp((CString) k1, (CString) k2);</span>
+<span class="fc bfc" id="L540" title="All 2 branches covered.">		if (cmpf == null) {</span>
+<span class="pc bpc" id="L541" title="1 of 2 branches missed.">			if (sz &lt;= 0) {</span>
+<span class="fc" id="L542">				return strcmp((CString) k1, (CString) k2);</span>
 			}
-<span class="nc" id="L542">			throw new UnsupportedOperationException(&quot;memcmp(key,k,sz))&quot;);</span>
+<span class="nc" id="L544">			throw new UnsupportedOperationException(&quot;memcmp(key,k,sz))&quot;);</span>
 		}
-<span class="fc" id="L544">		return cmpf.exeCmpInt(zz, dt, k1, k2, dc);</span>
+<span class="fc" id="L546">		return cmpf.exeCmpInt(zz, dt, k1, k2, dc);</span>
 	}
 
 
 //#define _DTOBJ(e,lk)	(lk &lt; 0 ? ((Dthold_t*)(e))-&gt;obj : (Void_t*)((char*)(e) - lk) )
 private static Object _DTOBJ(ST_dtlink_s root, FieldOffset lk) {
-<span class="fc bfc" id="L550" title="All 2 branches covered.">	if (lk.getSign() &lt; 0) {</span>
-<span class="fc" id="L551">		return ((ST_dthold_s)root).obj;</span>
+<span class="fc bfc" id="L552" title="All 2 branches covered.">	if (lk.getSign() &lt; 0) {</span>
+<span class="fc" id="L553">		return ((ST_dthold_s)root).obj;</span>
 	}
-<span class="fc" id="L553">	return root.getTheField(lk.negative());</span>
+<span class="fc" id="L555">	return root.getTheField(lk.negative());</span>
 }
 
 
@@ -558,15 +560,15 @@ private static Object _DTKEY(__ptr__ obj, FieldOffset ky) {
 	// Zero offset means the object itself is the key (every struct's
 	// getTheField returns this for sign 0); skips a virtual dispatch on
 	// the hottest dictionary path.
-<span class="pc bpc" id="L561" title="1 of 4 branches missed.">	if (ky == null || ky.getSign() == 0)</span>
-<span class="fc" id="L562">		return obj;</span>
-<span class="fc" id="L563">	return obj.getTheField(ky);</span>
+<span class="pc bpc" id="L563" title="1 of 4 branches missed.">	if (ky == null || ky.getSign() == 0)</span>
+<span class="fc" id="L564">		return obj;</span>
+<span class="fc" id="L565">	return obj.getTheField(ky);</span>
 }
 
 
 private static void UNFLATTEN(ST_dt_s dt) {
-<span class="pc bpc" id="L568" title="1 of 2 branches missed.">	if ((dt.data.type &amp; DT_FLATTEN) !=0) { dtrestore(dt, null); }</span>
-<span class="fc" id="L569">}</span>
+<span class="pc bpc" id="L570" title="1 of 2 branches missed.">	if ((dt.data.type &amp; DT_FLATTEN) !=0) { dtrestore(dt, null); }</span>
+<span class="fc" id="L571">}</span>
 
 
 

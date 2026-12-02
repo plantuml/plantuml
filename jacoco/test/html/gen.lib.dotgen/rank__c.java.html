@@ -44,6 +44,38 @@
  *
  */
 package gen.lib.dotgen;
+import static smetana.core.Macro.ND_set;
+import static smetana.core.Macro.ND_rep;
+import static smetana.core.Macro.ND_hops;
+import static smetana.core.Macro.GD_level;
+import static smetana.core.Macro.GD_minrep;
+import static smetana.core.Macro.GD_maxrep;
+import static smetana.core.Macro.GD_has_sourcerank;
+import static smetana.core.Macro.GD_has_sinkrank;
+import static gen.lib.cgraph.edge__c.agedge;
+import static gen.lib.cgraph.edge__c.agdeledge;
+import static gen.lib.cgraph.edge__c.agfstin;
+import static gen.lib.cgraph.edge__c.agnxtin;
+import static gen.lib.cgraph.edge__c.agtail;
+import static gen.lib.cgraph.attr__c.agxget;
+import static gen.lib.cgraph.graph__c.agopen;
+import static gen.lib.cgraph.graph__c.agnnodes;
+import static gen.lib.cgraph.node__c.agnode;
+import static gen.lib.cgraph.rec__c.agbindrec;
+import static gen.lib.common.ns__c.rank2;
+import static gen.lib.common.utils__c.mapBool;
+import static gen.lib.common.utils__c.mapbool;
+import static smetana.core.JUtils.atof;
+import static smetana.core.JUtils.atoi;
+import static smetana.core.JUtils.strcmp;
+import static smetana.core.Macro.ND_alg;
+import static smetana.core.Macro.ND_onstack;
+import static smetana.core.Macro.ND_prev;
+import static smetana.core.Macro.agfindedge;
+import static smetana.core.Macro.alloc_elist;
+import static smetana.core.Macro.elist_append;
+import static smetana.core.Macro.free_list;
+import smetana.core.size_t;
 import static gen.lib.cgraph.attr__c.agget;
 import static gen.lib.cgraph.edge__c.agfstout;
 import static gen.lib.cgraph.edge__c.aghead;
@@ -130,7 +162,7 @@ import smetana.core.Globals;
 import smetana.core.Memory;
 import smetana.core.ZType;
 
-<span class="pc" id="L133">public class rank__c {</span>
+<span class="nc" id="L165">public class rank__c {</span>
 
 
 	
@@ -139,16 +171,16 @@ import smetana.core.ZType;
 @Reviewed(when = &quot;14/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;renewlist&quot;, key=&quot;3f1re3nfkhxwjjb90kppwuupr&quot;, definition=&quot;static void  renewlist(elist * L)&quot;)
 public static void renewlist(ST_elist L) {
-<span class="fc" id="L142">ENTERING(&quot;3f1re3nfkhxwjjb90kppwuupr&quot;,&quot;renewlist&quot;);</span>
+<span class="fc" id="L174">ENTERING(&quot;3f1re3nfkhxwjjb90kppwuupr&quot;,&quot;renewlist&quot;);</span>
 try {
     int i;
-<span class="fc bfc" id="L145" title="All 2 branches covered.">    for (i = L.size; i &gt;= 0; i--)</span>
-<span class="fc" id="L146">	L.list.set_(i, null);</span>
-<span class="fc" id="L147">    L.size = 0;</span>
+<span class="fc bfc" id="L177" title="All 2 branches covered.">    for (i = L.size; i &gt;= 0; i--)</span>
+<span class="fc" id="L178">	L.list.set_(i, null);</span>
+<span class="fc" id="L179">    L.size = 0;</span>
 } finally {
-<span class="fc" id="L149">LEAVING(&quot;3f1re3nfkhxwjjb90kppwuupr&quot;,&quot;renewlist&quot;);</span>
+<span class="fc" id="L181">LEAVING(&quot;3f1re3nfkhxwjjb90kppwuupr&quot;,&quot;renewlist&quot;);</span>
 }
-<span class="fc" id="L151">}</span>
+<span class="fc" id="L183">}</span>
 
 
 
@@ -158,53 +190,53 @@ try {
 @Todo(what = &quot;check why GD_comp(g).resetList comes from GD_comp(g).list = NULL&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;cleanup1&quot;, key=&quot;1xov2qhuxj1f9nbzu3xsa6679&quot;, definition=&quot;static void  cleanup1(graph_t * g)&quot;)
 public static void cleanup1(Globals zz, ST_Agraph_s g) {
-<span class="fc" id="L161">ENTERING(&quot;1xov2qhuxj1f9nbzu3xsa6679&quot;,&quot;cleanup1&quot;);</span>
+<span class="fc" id="L193">ENTERING(&quot;1xov2qhuxj1f9nbzu3xsa6679&quot;,&quot;cleanup1&quot;);</span>
 try {
     ST_Agnode_s n;
     ST_Agedge_s e, f;
     int c;
     
-<span class="fc bfc" id="L167" title="All 2 branches covered.">    for (c = 0; c &lt; GD_comp(g).size; c++) {</span>
-<span class="fc" id="L168">    GD_nlist(g, GD_comp(g).list.get_(c));</span>
-<span class="fc bfc" id="L169" title="All 2 branches covered.">	for (n = GD_nlist(g); n!=null; n = ND_next(n)) {</span>
-<span class="fc" id="L170">	    renewlist(ND_in(n));</span>
-<span class="fc" id="L171">	    renewlist(ND_out(n));</span>
-<span class="fc" id="L172">	    ND_mark(n, 0);</span>
+<span class="fc bfc" id="L199" title="All 2 branches covered.">    for (c = 0; c &lt; GD_comp(g).size; c++) {</span>
+<span class="fc" id="L200">    GD_nlist(g, GD_comp(g).list.get_(c));</span>
+<span class="fc bfc" id="L201" title="All 2 branches covered.">	for (n = GD_nlist(g); n!=null; n = ND_next(n)) {</span>
+<span class="fc" id="L202">	    renewlist(ND_in(n));</span>
+<span class="fc" id="L203">	    renewlist(ND_out(n));</span>
+<span class="fc" id="L204">	    ND_mark(n, 0);</span>
 	}
     }
-<span class="fc bfc" id="L175" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) {</span>
-<span class="fc bfc" id="L176" title="All 2 branches covered.">	for (e = agfstout(zz, g, n); e!=null; e = agnxtout(zz, g, e)) {</span>
-<span class="fc" id="L177">	    f = ED_to_virt(e);</span>
+<span class="fc bfc" id="L207" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) {</span>
+<span class="fc bfc" id="L208" title="All 2 branches covered.">	for (e = agfstout(zz, g, n); e!=null; e = agnxtout(zz, g, e)) {</span>
+<span class="fc" id="L209">	    f = ED_to_virt(e);</span>
 	    /* Null out any other references to f to make sure we don't 
 	     * handle it a second time. For example, parallel multiedges 
 	     * share a virtual edge.
 	     */
-<span class="pc bpc" id="L182" title="1 of 4 branches missed.">	    if (f!=null &amp;&amp; (e == ED_to_orig(f))) {</span>
+<span class="pc bpc" id="L214" title="1 of 4 branches missed.">	    if (f!=null &amp;&amp; (e == ED_to_orig(f))) {</span>
 		ST_Agedge_s e1, f1;
 		ST_Agnode_s n1;
-<span class="fc bfc" id="L185" title="All 2 branches covered.">		for (n1 = agfstnode(zz, g); n1!=null; n1 = agnxtnode(zz, g, n1)) {</span>
-<span class="fc bfc" id="L186" title="All 2 branches covered.">		    for (e1 = agfstout(zz, g, n1); e1!=null; e1 = agnxtout(zz, g, e1)) {</span>
-<span class="fc bfc" id="L187" title="All 2 branches covered.">			if ((e != e1)) {</span>
-<span class="fc" id="L188">			    f1 = ED_to_virt(e1);</span>
-<span class="fc bfc" id="L189" title="All 4 branches covered.">			    if (f1!=null &amp;&amp; f == f1) {</span>
-<span class="fc" id="L190">				ED_to_virt(e1, null);</span>
+<span class="fc bfc" id="L217" title="All 2 branches covered.">		for (n1 = agfstnode(zz, g); n1!=null; n1 = agnxtnode(zz, g, n1)) {</span>
+<span class="fc bfc" id="L218" title="All 2 branches covered.">		    for (e1 = agfstout(zz, g, n1); e1!=null; e1 = agnxtout(zz, g, e1)) {</span>
+<span class="fc bfc" id="L219" title="All 2 branches covered.">			if ((e != e1)) {</span>
+<span class="fc" id="L220">			    f1 = ED_to_virt(e1);</span>
+<span class="fc bfc" id="L221" title="All 4 branches covered.">			    if (f1!=null &amp;&amp; f == f1) {</span>
+<span class="fc" id="L222">				ED_to_virt(e1, null);</span>
 			    }
 			}
 		    }
 		}
-<span class="fc" id="L195">		Memory.free(f.base.data);</span>
-<span class="fc" id="L196">		Memory.free(f);</span>
+<span class="fc" id="L227">		Memory.free(f.base.data);</span>
+<span class="fc" id="L228">		Memory.free(f);</span>
 	    }
-<span class="fc" id="L198">	    ED_to_virt(e, null);</span>
+<span class="fc" id="L230">	    ED_to_virt(e, null);</span>
 	}
     }
-<span class="fc" id="L201">    Memory.free(GD_comp(g).list);</span>
-<span class="fc" id="L202">    GD_comp(g).list = null;</span>
-<span class="fc" id="L203">    GD_comp(g).size = 0;</span>
+<span class="fc" id="L233">    Memory.free(GD_comp(g).list);</span>
+<span class="fc" id="L234">    GD_comp(g).list = null;</span>
+<span class="fc" id="L235">    GD_comp(g).size = 0;</span>
 } finally {
-<span class="fc" id="L205">LEAVING(&quot;1xov2qhuxj1f9nbzu3xsa6679&quot;,&quot;cleanup1&quot;);</span>
+<span class="fc" id="L237">LEAVING(&quot;1xov2qhuxj1f9nbzu3xsa6679&quot;,&quot;cleanup1&quot;);</span>
 }
-<span class="fc" id="L207">}</span>
+<span class="fc" id="L239">}</span>
 
 
 
@@ -215,21 +247,21 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;edgelabel_ranks&quot;, key=&quot;bxjf5g7g953ii1hfodl1j0y4u&quot;, definition=&quot;static void  edgelabel_ranks(graph_t * g)&quot;)
 public static void edgelabel_ranks(Globals zz, ST_Agraph_s g) {
-<span class="fc" id="L218">ENTERING(&quot;bxjf5g7g953ii1hfodl1j0y4u&quot;,&quot;edgelabel_ranks&quot;);</span>
+<span class="fc" id="L250">ENTERING(&quot;bxjf5g7g953ii1hfodl1j0y4u&quot;,&quot;edgelabel_ranks&quot;);</span>
 try {
     ST_Agnode_s n;
     ST_Agedge_s e;
     
-<span class="fc bfc" id="L223" title="All 2 branches covered.">    if ((GD_has_labels(g) &amp; EDGE_LABEL)!=0) {</span>
-<span class="fc bfc" id="L224" title="All 2 branches covered.">	for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n))</span>
-<span class="fc bfc" id="L225" title="All 2 branches covered.">	    for (e = agfstout(zz, g, n); e!=null; e = agnxtout(zz, g, e))</span>
-<span class="fc" id="L226">		ED_minlen(e, ED_minlen(e) * 2);</span>
-<span class="fc" id="L227">	GD_ranksep(g, (GD_ranksep(g) + 1) / 2);</span>
+<span class="fc bfc" id="L255" title="All 2 branches covered.">    if ((GD_has_labels(g) &amp; EDGE_LABEL)!=0) {</span>
+<span class="fc bfc" id="L256" title="All 2 branches covered.">	for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n))</span>
+<span class="fc bfc" id="L257" title="All 2 branches covered.">	    for (e = agfstout(zz, g, n); e!=null; e = agnxtout(zz, g, e))</span>
+<span class="fc" id="L258">		ED_minlen(e, ED_minlen(e) * 2);</span>
+<span class="fc" id="L259">	GD_ranksep(g, (GD_ranksep(g) + 1) / 2);</span>
     }
 } finally {
-<span class="fc" id="L230">LEAVING(&quot;bxjf5g7g953ii1hfodl1j0y4u&quot;,&quot;edgelabel_ranks&quot;);</span>
+<span class="fc" id="L262">LEAVING(&quot;bxjf5g7g953ii1hfodl1j0y4u&quot;,&quot;edgelabel_ranks&quot;);</span>
 }
-<span class="fc" id="L232">}</span>
+<span class="fc" id="L264">}</span>
 
 
 
@@ -239,45 +271,45 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;collapse_rankset&quot;, key=&quot;9kjpoxcxoy3nhqd9rflwclo7c&quot;, definition=&quot;static void  collapse_rankset(graph_t * g, graph_t * subg, int kind)&quot;)
 public static void collapse_rankset(Globals zz, ST_Agraph_s g, ST_Agraph_s subg, int kind) {
-<span class="fc" id="L242">ENTERING(&quot;9kjpoxcxoy3nhqd9rflwclo7c&quot;,&quot;collapse_rankset&quot;);</span>
+<span class="fc" id="L274">ENTERING(&quot;9kjpoxcxoy3nhqd9rflwclo7c&quot;,&quot;collapse_rankset&quot;);</span>
 try {
     ST_Agnode_s u, v; //     node_t *u, *v;
-<span class="fc" id="L245">    u = v = agfstnode(zz, subg); //     u = v = agfstnode(subg);</span>
-<span class="pc bpc" id="L246" title="1 of 2 branches missed.">    if (u!=null) { //     if (u) {</span>
-<span class="fc" id="L247">	ND_ranktype(u, kind); // 	ND_ranktype(u) = kind;</span>
-<span class="fc bfc" id="L248" title="All 2 branches covered.">	while ((v = agnxtnode(zz, subg, v))!=null) { // 	while ((v = agnxtnode(subg, v))) {</span>
-<span class="fc" id="L249">	    UF_union(u, v); // 	    UF_union(u, v);</span>
-<span class="fc" id="L250">	    ND_ranktype(v, ND_ranktype(u)); // 	    ND_ranktype(v) = ND_ranktype(u);</span>
+<span class="fc" id="L277">    u = v = agfstnode(zz, subg); //     u = v = agfstnode(subg);</span>
+<span class="pc bpc" id="L278" title="1 of 2 branches missed.">    if (u!=null) { //     if (u) {</span>
+<span class="fc" id="L279">	ND_ranktype(u, kind); // 	ND_ranktype(u) = kind;</span>
+<span class="fc bfc" id="L280" title="All 2 branches covered.">	while ((v = agnxtnode(zz, subg, v))!=null) { // 	while ((v = agnxtnode(subg, v))) {</span>
+<span class="fc" id="L281">	    UF_union(u, v); // 	    UF_union(u, v);</span>
+<span class="fc" id="L282">	    ND_ranktype(v, ND_ranktype(u)); // 	    ND_ranktype(v) = ND_ranktype(u);</span>
 	} // 	}
-<span class="fc bfc" id="L252" title="All 3 branches covered.">	switch (kind) { // 	switch (kind) {</span>
+<span class="fc bfc" id="L284" title="All 3 branches covered.">	switch (kind) { // 	switch (kind) {</span>
 	case MINRANK: // 	case 2:
 	case SOURCERANK: // 	case 3:
-<span class="pc bpc" id="L255" title="1 of 2 branches missed.">	    if (GD_minset(g) == null) // 	    if (GD_minset(g) == NULL)</span>
-<span class="fc" id="L256">		GD_minset(g, u); // 		GD_minset(g) = u;</span>
+<span class="pc bpc" id="L287" title="1 of 2 branches missed.">	    if (GD_minset(g) == null) // 	    if (GD_minset(g) == NULL)</span>
+<span class="fc" id="L288">		GD_minset(g, u); // 		GD_minset(g) = u;</span>
 	    else // 	    else
-<span class="nc" id="L258">		GD_minset(g, UF_union((ST_Agnode_s) GD_minset(g), u)); // 		GD_minset(g) = UF_union(GD_minset(g), u);</span>
-<span class="nc" id="L259">	    break; // 	    break;</span>
+<span class="nc" id="L290">		GD_minset(g, UF_union((ST_Agnode_s) GD_minset(g), u)); // 		GD_minset(g) = UF_union(GD_minset(g), u);</span>
+<span class="nc" id="L291">	    break; // 	    break;</span>
 	case MAXRANK: // 	case 4:
 	case SINKRANK: // 	case 5:
-<span class="pc bpc" id="L262" title="1 of 2 branches missed.">	    if (GD_maxset(g) == null) // 	    if (GD_maxset(g) == NULL)</span>
-<span class="fc" id="L263">		GD_maxset(g, u); // 		GD_maxset(g) = u;</span>
+<span class="pc bpc" id="L294" title="1 of 2 branches missed.">	    if (GD_maxset(g) == null) // 	    if (GD_maxset(g) == NULL)</span>
+<span class="fc" id="L295">		GD_maxset(g, u); // 		GD_maxset(g) = u;</span>
 	    else // 	    else
-<span class="nc" id="L265">		GD_maxset(g, UF_union((ST_Agnode_s) GD_maxset(g), u)); // 		GD_maxset(g) = UF_union(GD_maxset(g), u);</span>
+<span class="nc" id="L297">		GD_maxset(g, UF_union((ST_Agnode_s) GD_maxset(g), u)); // 		GD_maxset(g) = UF_union(GD_maxset(g), u);</span>
 	    break; // 	    break;
 	} // 	}
-<span class="fc bfc" id="L268" title="All 3 branches covered.">	switch (kind) { // 	switch (kind) {</span>
+<span class="fc bfc" id="L300" title="All 3 branches covered.">	switch (kind) { // 	switch (kind) {</span>
 	case SOURCERANK: // 	case 3:
-<span class="fc" id="L270">	    ND_ranktype((ST_Agnode_s) GD_minset(g), kind); // 	    ND_ranktype(GD_minset(g)) = kind;</span>
-<span class="fc" id="L271">	    break; // 	    break;</span>
+<span class="fc" id="L302">	    ND_ranktype((ST_Agnode_s) GD_minset(g), kind); // 	    ND_ranktype(GD_minset(g)) = kind;</span>
+<span class="fc" id="L303">	    break; // 	    break;</span>
 	case SINKRANK: // 	case 5:
-<span class="fc" id="L273">	    ND_ranktype((ST_Agnode_s) GD_maxset(g), kind); // 	    ND_ranktype(GD_maxset(g)) = kind;</span>
+<span class="fc" id="L305">	    ND_ranktype((ST_Agnode_s) GD_maxset(g), kind); // 	    ND_ranktype(GD_maxset(g)) = kind;</span>
 	    break; // 	    break;
 	} // 	}
     } //     }
 } finally {
-<span class="fc" id="L278">LEAVING(&quot;9kjpoxcxoy3nhqd9rflwclo7c&quot;,&quot;collapse_rankset&quot;);</span>
+<span class="fc" id="L310">LEAVING(&quot;9kjpoxcxoy3nhqd9rflwclo7c&quot;,&quot;collapse_rankset&quot;);</span>
 }
-<span class="fc" id="L280">}</span>
+<span class="fc" id="L312">}</span>
 
 
 
@@ -285,20 +317,20 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;rank_set_class&quot;, key=&quot;65qi5f0bxp6d6vahhlcolpk88&quot;, definition=&quot;static int  rank_set_class(graph_t * g)&quot;)
 public static int rank_set_class(Globals zz, ST_Agraph_s g) {
-<span class="fc" id="L288">ENTERING(&quot;65qi5f0bxp6d6vahhlcolpk88&quot;,&quot;rank_set_class&quot;);</span>
+<span class="fc" id="L320">ENTERING(&quot;65qi5f0bxp6d6vahhlcolpk88&quot;,&quot;rank_set_class&quot;);</span>
 try {
-<span class="fc" id="L290">    CString name[] = new CString[] { new CString(&quot;same&quot;), new CString(&quot;min&quot;), new CString(&quot;source&quot;), new CString(&quot;max&quot;), new CString(&quot;sink&quot;), null };</span>
-<span class="fc" id="L291">    int class_[] = new int[] </span>
+<span class="fc" id="L322">    CString name[] = new CString[] { new CString(&quot;same&quot;), new CString(&quot;min&quot;), new CString(&quot;source&quot;), new CString(&quot;max&quot;), new CString(&quot;sink&quot;), null };</span>
+<span class="fc" id="L323">    int class_[] = new int[] </span>
     { SAMERANK, MINRANK, SOURCERANK, MAXRANK, SINKRANK, 0 };
     int val;
     
-<span class="fc bfc" id="L295" title="All 2 branches covered.">    if (is_cluster(zz, g))</span>
-<span class="fc" id="L296">	return CLUSTER;</span>
-<span class="fc" id="L297">    val = maptoken(agget(zz, g, new CString(&quot;rank&quot;)), name, class_);</span>
-<span class="fc" id="L298">    GD_set_type(g, val);</span>
-<span class="fc" id="L299">    return val;</span>
+<span class="fc bfc" id="L327" title="All 2 branches covered.">    if (is_cluster(zz, g))</span>
+<span class="fc" id="L328">	return CLUSTER;</span>
+<span class="fc" id="L329">    val = maptoken(agget(zz, g, new CString(&quot;rank&quot;)), name, class_);</span>
+<span class="fc" id="L330">    GD_set_type(g, val);</span>
+<span class="fc" id="L331">    return val;</span>
 } finally {
-<span class="fc" id="L301">LEAVING(&quot;65qi5f0bxp6d6vahhlcolpk88&quot;,&quot;rank_set_class&quot;);</span>
+<span class="fc" id="L333">LEAVING(&quot;65qi5f0bxp6d6vahhlcolpk88&quot;,&quot;rank_set_class&quot;);</span>
 }
 }
 
@@ -308,17 +340,17 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;make_new_cluster&quot;, key=&quot;5189iviqj57iztftckz86y6jj&quot;, definition=&quot;static int  make_new_cluster(graph_t * g, graph_t * subg)&quot;)
 public static int make_new_cluster(Globals zz, ST_Agraph_s g, ST_Agraph_s subg) {
-<span class="fc" id="L311">ENTERING(&quot;5189iviqj57iztftckz86y6jj&quot;,&quot;make_new_cluster&quot;);</span>
+<span class="fc" id="L343">ENTERING(&quot;5189iviqj57iztftckz86y6jj&quot;,&quot;make_new_cluster&quot;);</span>
 try {
     int cno;
-<span class="fc" id="L314">    GD_n_cluster(g, GD_n_cluster(g)+1);</span>
-<span class="fc" id="L315">    cno = GD_n_cluster(g);</span>
-<span class="fc" id="L316">    GD_clust(g, CArrayOfStar.&lt;ST_Agraph_s&gt;REALLOC(cno + 1, GD_clust(g), ZType.ST_Agraph_s));</span>
-<span class="fc" id="L317">    GD_clust(g).set_(cno, subg);</span>
-<span class="fc" id="L318">    do_graph_label(zz, subg);</span>
-<span class="fc" id="L319">    return cno;</span>
+<span class="fc" id="L346">    GD_n_cluster(g, GD_n_cluster(g)+1);</span>
+<span class="fc" id="L347">    cno = GD_n_cluster(g);</span>
+<span class="fc" id="L348">    GD_clust(g, CArrayOfStar.&lt;ST_Agraph_s&gt;REALLOC(cno + 1, GD_clust(g), ZType.ST_Agraph_s));</span>
+<span class="fc" id="L349">    GD_clust(g).set_(cno, subg);</span>
+<span class="fc" id="L350">    do_graph_label(zz, subg);</span>
+<span class="fc" id="L351">    return cno;</span>
 } finally {
-<span class="fc" id="L321">LEAVING(&quot;5189iviqj57iztftckz86y6jj&quot;,&quot;make_new_cluster&quot;);</span>
+<span class="fc" id="L353">LEAVING(&quot;5189iviqj57iztftckz86y6jj&quot;,&quot;make_new_cluster&quot;);</span>
 }
 }
 
@@ -327,37 +359,37 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;node_induce&quot;, key=&quot;9lvm2ufqjzl2bsbpo0zg9go58&quot;, definition=&quot;static void  node_induce(graph_t * par, graph_t * g)&quot;)
 public static void node_induce(Globals zz, ST_Agraph_s par, ST_Agraph_s g) {
-<span class="fc" id="L330">ENTERING(&quot;9lvm2ufqjzl2bsbpo0zg9go58&quot;,&quot;node_induce&quot;);</span>
+<span class="fc" id="L362">ENTERING(&quot;9lvm2ufqjzl2bsbpo0zg9go58&quot;,&quot;node_induce&quot;);</span>
 try {
     ST_Agnode_s n, nn;
     ST_Agedge_s e;
     int i;
 
     /* enforce that a node is in at most one cluster at this level */
-<span class="fc bfc" id="L337" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = nn) {</span>
-<span class="fc" id="L338">	nn = agnxtnode(zz, g, n);</span>
-<span class="pc bpc" id="L339" title="1 of 2 branches missed.">	if (ND_ranktype(n)!=0) {</span>
-<span class="nc" id="L340">	    agdelete(g, n);</span>
-<span class="nc" id="L341">	    continue;</span>
+<span class="fc bfc" id="L369" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = nn) {</span>
+<span class="fc" id="L370">	nn = agnxtnode(zz, g, n);</span>
+<span class="pc bpc" id="L371" title="1 of 2 branches missed.">	if (ND_ranktype(n)!=0) {</span>
+<span class="nc" id="L372">	    agdelete(g, n);</span>
+<span class="nc" id="L373">	    continue;</span>
 	}
-<span class="fc bfc" id="L343" title="All 2 branches covered.">	for (i = 1; i &lt; GD_n_cluster(par); i++)</span>
-<span class="pc bpc" id="L344" title="1 of 2 branches missed.">	    if (agcontains(zz, GD_clust(par).get_(i), n))</span>
-<span class="nc" id="L345">		break;</span>
-<span class="pc bpc" id="L346" title="1 of 2 branches missed.">	if (i &lt; GD_n_cluster(par))</span>
-<span class="nc" id="L347">	    agdelete(g, n);</span>
-<span class="fc" id="L348">	ND_clust(n, null);</span>
+<span class="fc bfc" id="L375" title="All 2 branches covered.">	for (i = 1; i &lt; GD_n_cluster(par); i++)</span>
+<span class="pc bpc" id="L376" title="1 of 2 branches missed.">	    if (agcontains(zz, GD_clust(par).get_(i), n))</span>
+<span class="nc" id="L377">		break;</span>
+<span class="pc bpc" id="L378" title="1 of 2 branches missed.">	if (i &lt; GD_n_cluster(par))</span>
+<span class="nc" id="L379">	    agdelete(g, n);</span>
+<span class="fc" id="L380">	ND_clust(n, null);</span>
     }
     
-<span class="fc bfc" id="L351" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) {</span>
-<span class="fc bfc" id="L352" title="All 2 branches covered.">	for (e = agfstout(zz, dot_root(g), n); e!=null; e = agnxtout(zz, dot_root(g), e)) {</span>
-<span class="fc bfc" id="L353" title="All 2 branches covered.">	    if (agcontains(zz, g, aghead(e)))</span>
-<span class="fc" id="L354">		agsubedge(zz, g,e,true);</span>
+<span class="fc bfc" id="L383" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) {</span>
+<span class="fc bfc" id="L384" title="All 2 branches covered.">	for (e = agfstout(zz, dot_root(g), n); e!=null; e = agnxtout(zz, dot_root(g), e)) {</span>
+<span class="fc bfc" id="L385" title="All 2 branches covered.">	    if (agcontains(zz, g, aghead(e)))</span>
+<span class="fc" id="L386">		agsubedge(zz, g,e,true);</span>
 	}
     }
 } finally {
-<span class="fc" id="L358">LEAVING(&quot;9lvm2ufqjzl2bsbpo0zg9go58&quot;,&quot;node_induce&quot;);</span>
+<span class="fc" id="L390">LEAVING(&quot;9lvm2ufqjzl2bsbpo0zg9go58&quot;,&quot;node_induce&quot;);</span>
 }
-<span class="fc" id="L360">}</span>
+<span class="fc" id="L392">}</span>
 
 
 
@@ -365,31 +397,31 @@ try {
 @Reviewed(when = &quot;14/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;cluster_leader&quot;, key=&quot;2rbs5deyvlh5s7lkhv6zouqbe&quot;, definition=&quot;static void cluster_leader(graph_t * clust)&quot;)
 public static void cluster_leader(Globals zz, ST_Agraph_s clust) {
-<span class="fc" id="L368">ENTERING(&quot;2rbs5deyvlh5s7lkhv6zouqbe&quot;,&quot;cluster_leader&quot;);</span>
+<span class="fc" id="L400">ENTERING(&quot;2rbs5deyvlh5s7lkhv6zouqbe&quot;,&quot;cluster_leader&quot;);</span>
 try {
     ST_Agnode_s leader, n;
-<span class="fc" id="L371">    int maxrank = 0;</span>
+<span class="fc" id="L403">    int maxrank = 0;</span>
     
     /* find number of ranks and select a leader */
-<span class="fc" id="L374">    leader = null;</span>
-<span class="fc bfc" id="L375" title="All 2 branches covered.">    for (n = GD_nlist(clust); n!=null; n = ND_next(n)) {</span>
-<span class="fc bfc" id="L376" title="All 4 branches covered.">	if ((ND_rank(n) == 0) &amp;&amp; (ND_node_type(n) == NORMAL))</span>
-<span class="fc" id="L377">	    leader = n;</span>
-<span class="fc bfc" id="L378" title="All 2 branches covered.">	if (maxrank &lt; ND_rank(n))</span>
-<span class="fc" id="L379">	    maxrank = ND_rank(n);</span>
+<span class="fc" id="L406">    leader = null;</span>
+<span class="fc bfc" id="L407" title="All 2 branches covered.">    for (n = GD_nlist(clust); n!=null; n = ND_next(n)) {</span>
+<span class="fc bfc" id="L408" title="All 4 branches covered.">	if ((ND_rank(n) == 0) &amp;&amp; (ND_node_type(n) == NORMAL))</span>
+<span class="fc" id="L409">	    leader = n;</span>
+<span class="fc bfc" id="L410" title="All 2 branches covered.">	if (maxrank &lt; ND_rank(n))</span>
+<span class="fc" id="L411">	    maxrank = ND_rank(n);</span>
     }
-<span class="pc bpc" id="L381" title="1 of 2 branches missed.">    assert(leader != null);</span>
-<span class="fc" id="L382">    GD_leader(clust, leader);</span>
+<span class="pc bpc" id="L413" title="1 of 2 branches missed.">    assert(leader != null);</span>
+<span class="fc" id="L414">    GD_leader(clust, leader);</span>
     
-<span class="fc bfc" id="L384" title="All 2 branches covered.">    for (n = agfstnode(zz, clust); n!=null; n = agnxtnode(zz, clust, n)) {</span>
+<span class="fc bfc" id="L416" title="All 2 branches covered.">    for (n = agfstnode(zz, clust); n!=null; n = agnxtnode(zz, clust, n)) {</span>
 	//assert((ND_UF_size(n) &lt;= 1) || (n == leader));
-<span class="fc" id="L386">	UF_union(n, leader);</span>
-<span class="fc" id="L387">	ND_ranktype(n, CLUSTER);</span>
+<span class="fc" id="L418">	UF_union(n, leader);</span>
+<span class="fc" id="L419">	ND_ranktype(n, CLUSTER);</span>
     }
 } finally {
-<span class="fc" id="L390">LEAVING(&quot;2rbs5deyvlh5s7lkhv6zouqbe&quot;,&quot;cluster_leader&quot;);</span>
+<span class="fc" id="L422">LEAVING(&quot;2rbs5deyvlh5s7lkhv6zouqbe&quot;,&quot;cluster_leader&quot;);</span>
 }
-<span class="fc" id="L392">}</span>
+<span class="fc" id="L424">}</span>
 
 
 
@@ -403,27 +435,27 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;collapse_cluster&quot;, key=&quot;f3sl627dqmre3kru883bpdxc3&quot;, definition=&quot;static void  collapse_cluster(graph_t * g, graph_t * subg)&quot;)
 public static void collapse_cluster(Globals zz, ST_Agraph_s g, ST_Agraph_s subg) {
-<span class="fc" id="L406">ENTERING(&quot;f3sl627dqmre3kru883bpdxc3&quot;,&quot;collapse_cluster&quot;);</span>
+<span class="fc" id="L438">ENTERING(&quot;f3sl627dqmre3kru883bpdxc3&quot;,&quot;collapse_cluster&quot;);</span>
 try {
-<span class="pc bpc" id="L408" title="1 of 2 branches missed.">    if (GD_parent(subg)!=null) {</span>
-<span class="nc" id="L409">	return;</span>
+<span class="pc bpc" id="L440" title="1 of 2 branches missed.">    if (GD_parent(subg)!=null) {</span>
+<span class="nc" id="L441">	return;</span>
     }
-<span class="fc" id="L411">    GD_parent(subg, g);</span>
-<span class="fc" id="L412">    node_induce(zz, g, subg);</span>
-<span class="pc bpc" id="L413" title="1 of 2 branches missed.">    if (agfstnode(zz, subg) == null)</span>
-<span class="nc" id="L414">	return;</span>
-<span class="fc" id="L415">    make_new_cluster(zz, g, subg);</span>
-<span class="pc bpc" id="L416" title="1 of 2 branches missed.">    if (zz.CL_type == LOCAL) {</span>
-<span class="fc" id="L417">	dot1_rank(zz, subg, null);</span>
-<span class="fc" id="L418">	cluster_leader(zz, subg);</span>
+<span class="fc" id="L443">    GD_parent(subg, g);</span>
+<span class="fc" id="L444">    node_induce(zz, g, subg);</span>
+<span class="pc bpc" id="L445" title="1 of 2 branches missed.">    if (agfstnode(zz, subg) == null)</span>
+<span class="nc" id="L446">	return;</span>
+<span class="fc" id="L447">    make_new_cluster(zz, g, subg);</span>
+<span class="pc bpc" id="L448" title="1 of 2 branches missed.">    if (zz.CL_type == LOCAL) {</span>
+<span class="fc" id="L449">	dot1_rank(zz, subg, null);</span>
+<span class="fc" id="L450">	cluster_leader(zz, subg);</span>
     } else
-<span class="nc" id="L420">    UNSUPPORTED(&quot;1os84mtyrb110i4sd8bdjrwk&quot;); // 	dot_scan_ranks(subg);</span>
+<span class="nc" id="L452">    UNSUPPORTED(&quot;1os84mtyrb110i4sd8bdjrwk&quot;); // 	dot_scan_ranks(subg);</span>
     
     
 } finally {
-<span class="fc" id="L424">LEAVING(&quot;f3sl627dqmre3kru883bpdxc3&quot;,&quot;collapse_cluster&quot;);</span>
+<span class="fc" id="L456">LEAVING(&quot;f3sl627dqmre3kru883bpdxc3&quot;,&quot;collapse_cluster&quot;);</span>
 }
-<span class="fc" id="L426">}</span>
+<span class="fc" id="L458">}</span>
 
 
 
@@ -431,28 +463,28 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;collapse_sets&quot;, key=&quot;din4qnipewrwnelaimzvlplft&quot;, definition=&quot;static void  collapse_sets(graph_t *rg, graph_t *g)&quot;)
 public static void collapse_sets(Globals zz, ST_Agraph_s rg, ST_Agraph_s g) {
-<span class="fc" id="L434">ENTERING(&quot;din4qnipewrwnelaimzvlplft&quot;,&quot;collapse_sets&quot;);</span>
+<span class="fc" id="L466">ENTERING(&quot;din4qnipewrwnelaimzvlplft&quot;,&quot;collapse_sets&quot;);</span>
 try {
     int c;
     ST_Agraph_s  subg;
     
-<span class="fc bfc" id="L439" title="All 2 branches covered.">    for (subg = agfstsubg(zz, g); subg!=null; subg = agnxtsubg(zz, subg)) {</span>
-<span class="fc" id="L440">	c = rank_set_class(zz, subg);</span>
-<span class="pc bpc" id="L441" title="1 of 2 branches missed.">	if (c!=0) {</span>
-<span class="pc bpc" id="L442" title="1 of 4 branches missed.">	    if ((c == CLUSTER) &amp;&amp; zz.CL_type == LOCAL)</span>
-<span class="fc" id="L443">		collapse_cluster(zz, rg, subg);</span>
+<span class="fc bfc" id="L471" title="All 2 branches covered.">    for (subg = agfstsubg(zz, g); subg!=null; subg = agnxtsubg(zz, subg)) {</span>
+<span class="fc" id="L472">	c = rank_set_class(zz, subg);</span>
+<span class="pc bpc" id="L473" title="1 of 2 branches missed.">	if (c!=0) {</span>
+<span class="pc bpc" id="L474" title="1 of 4 branches missed.">	    if ((c == CLUSTER) &amp;&amp; zz.CL_type == LOCAL)</span>
+<span class="fc" id="L475">		collapse_cluster(zz, rg, subg);</span>
 	    else
-<span class="fc" id="L445">		collapse_rankset(zz, rg, subg, c);</span>
+<span class="fc" id="L477">		collapse_rankset(zz, rg, subg, c);</span>
 	}
-<span class="nc" id="L447">	else collapse_sets(zz, rg, subg);</span>
+<span class="nc" id="L479">	else collapse_sets(zz, rg, subg);</span>
 	
 	
 	
     }
 } finally {
-<span class="fc" id="L453">LEAVING(&quot;din4qnipewrwnelaimzvlplft&quot;,&quot;collapse_sets&quot;);</span>
+<span class="fc" id="L485">LEAVING(&quot;din4qnipewrwnelaimzvlplft&quot;,&quot;collapse_sets&quot;);</span>
 }
-<span class="fc" id="L455">}</span>
+<span class="fc" id="L487">}</span>
 
 
 
@@ -462,17 +494,17 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;find_clusters&quot;, key=&quot;5n9mgh7vlru5mb1j9oienvbvs&quot;, definition=&quot;static void  find_clusters(graph_t * g)&quot;)
 public static Object find_clusters(Object... arg_) {
-<span class="nc" id="L465">UNSUPPORTED(&quot;59dl3yc4jbcy2pb7j1njhlybi&quot;); // static void </span>
-<span class="nc" id="L466">UNSUPPORTED(&quot;cdsgmo50taekqgk95mfn25930&quot;); // find_clusters(graph_t * g)</span>
-<span class="nc" id="L467">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
-<span class="nc" id="L468">UNSUPPORTED(&quot;8uujemixuhlf040icq3zsh7j8&quot;); //     graph_t *subg;</span>
-<span class="nc" id="L469">UNSUPPORTED(&quot;39msf2samfrjyh2h1a0nh0bnq&quot;); //     for (subg = agfstsubg(dot_root(g)); subg; subg = agnxtsubg(subg)) {</span>
-<span class="nc" id="L470">UNSUPPORTED(&quot;zmexivcsx1b4oppz6cjwhzd9&quot;); // 	if (GD_set_type(subg) == 7)</span>
-<span class="nc" id="L471">UNSUPPORTED(&quot;xqwyd1xyo86onxfw4s7p8at4&quot;); // 	    collapse_cluster(g, subg);</span>
-<span class="nc" id="L472">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
-<span class="nc" id="L473">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
+<span class="nc" id="L497">UNSUPPORTED(&quot;59dl3yc4jbcy2pb7j1njhlybi&quot;); // static void </span>
+<span class="nc" id="L498">UNSUPPORTED(&quot;cdsgmo50taekqgk95mfn25930&quot;); // find_clusters(graph_t * g)</span>
+<span class="nc" id="L499">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
+<span class="nc" id="L500">UNSUPPORTED(&quot;8uujemixuhlf040icq3zsh7j8&quot;); //     graph_t *subg;</span>
+<span class="nc" id="L501">UNSUPPORTED(&quot;39msf2samfrjyh2h1a0nh0bnq&quot;); //     for (subg = agfstsubg(dot_root(g)); subg; subg = agnxtsubg(subg)) {</span>
+<span class="nc" id="L502">UNSUPPORTED(&quot;zmexivcsx1b4oppz6cjwhzd9&quot;); // 	if (GD_set_type(subg) == 7)</span>
+<span class="nc" id="L503">UNSUPPORTED(&quot;xqwyd1xyo86onxfw4s7p8at4&quot;); // 	    collapse_cluster(g, subg);</span>
+<span class="nc" id="L504">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
+<span class="nc" id="L505">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
 
-<span class="nc" id="L475">throw new UnsupportedOperationException();</span>
+<span class="nc" id="L507">throw new UnsupportedOperationException();</span>
 }
 
 
@@ -481,18 +513,18 @@ public static Object find_clusters(Object... arg_) {
 @Reviewed(when = &quot;14/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;set_minmax&quot;, key=&quot;12fw0esv4unfin6waf9mknc1o&quot;, definition=&quot;static void  set_minmax(graph_t * g)&quot;)
 public static void set_minmax(ST_Agraph_s g) {
-<span class="fc" id="L484">ENTERING(&quot;12fw0esv4unfin6waf9mknc1o&quot;,&quot;set_minmax&quot;);</span>
+<span class="fc" id="L516">ENTERING(&quot;12fw0esv4unfin6waf9mknc1o&quot;,&quot;set_minmax&quot;);</span>
 try {
     int c;
     
-<span class="fc" id="L488">    GD_minrank(g, GD_minrank(g) + ND_rank(GD_leader(g)));</span>
-<span class="fc" id="L489">    GD_maxrank(g, GD_maxrank(g) + ND_rank(GD_leader(g)));</span>
-<span class="fc bfc" id="L490" title="All 2 branches covered.">    for (c = 1; c &lt;= GD_n_cluster(g); c++)</span>
-<span class="fc" id="L491">	set_minmax(GD_clust(g).get_(c));</span>
+<span class="fc" id="L520">    GD_minrank(g, GD_minrank(g) + ND_rank(GD_leader(g)));</span>
+<span class="fc" id="L521">    GD_maxrank(g, GD_maxrank(g) + ND_rank(GD_leader(g)));</span>
+<span class="fc bfc" id="L522" title="All 2 branches covered.">    for (c = 1; c &lt;= GD_n_cluster(g); c++)</span>
+<span class="fc" id="L523">	set_minmax(GD_clust(g).get_(c));</span>
 } finally {
-<span class="fc" id="L493">LEAVING(&quot;12fw0esv4unfin6waf9mknc1o&quot;,&quot;set_minmax&quot;);</span>
+<span class="fc" id="L525">LEAVING(&quot;12fw0esv4unfin6waf9mknc1o&quot;,&quot;set_minmax&quot;);</span>
 }
-<span class="fc" id="L495">}</span>
+<span class="fc" id="L527">}</span>
 
 
 
@@ -503,42 +535,42 @@ try {
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;minmax_edges&quot;, key=&quot;3bcr1748gqnu8ogb73jeja7ly&quot;, definition=&quot;static point  minmax_edges(graph_t * g)&quot;)
 public static ST_point minmax_edges(ST_Agraph_s g) {
 // WARNING!! STRUCT
-<span class="fc" id="L506">return (ST_point) minmax_edges_w_(g).copy();</span>
+<span class="fc" id="L538">return (ST_point) minmax_edges_w_(g).copy();</span>
 }
 private static ST_point minmax_edges_w_(ST_Agraph_s g) {
-<span class="fc" id="L509">ENTERING(&quot;3bcr1748gqnu8ogb73jeja7ly&quot;,&quot;minmax_edges&quot;);</span>
+<span class="fc" id="L541">ENTERING(&quot;3bcr1748gqnu8ogb73jeja7ly&quot;,&quot;minmax_edges&quot;);</span>
 try {
     ST_Agnode_s n;
     ST_Agedge_s e;
-<span class="fc" id="L513">    final ST_point slen = new ST_point();</span>
+<span class="fc" id="L545">    final ST_point slen = new ST_point();</span>
     
-<span class="fc" id="L515">    slen.x = slen.y = 0;</span>
-<span class="pc bpc" id="L516" title="1 of 4 branches missed.">    if ((GD_maxset(g) == null) &amp;&amp; (GD_minset(g) == null))</span>
-<span class="fc" id="L517">	return slen;</span>
-<span class="pc bpc" id="L518" title="1 of 2 branches missed.">    if (GD_minset(g) != null) //     if (GD_minset(g) != NULL)</span>
-<span class="fc" id="L519">	GD_minset(g, UF_find((ST_Agnode_s) GD_minset(g))); // 	GD_minset(g) = UF_find(GD_minset(g));</span>
-<span class="pc bpc" id="L520" title="1 of 2 branches missed.">    if (GD_maxset(g) != null) //     if (GD_maxset(g) != NULL)</span>
-<span class="fc" id="L521">	GD_maxset(g, UF_find((ST_Agnode_s) GD_maxset(g))); // 	GD_maxset(g) = UF_find(GD_maxset(g));</span>
-<span class="pc bpc" id="L522" title="1 of 2 branches missed.">    if ((n = (ST_Agnode_s) GD_maxset(g))!=null) { //     if ((n = GD_maxset(g))) {</span>
-<span class="fc bfc" id="L523" title="All 2 branches covered.">	slen.y = (ND_ranktype((ST_Agnode_s) GD_maxset(g)) == SINKRANK) ? 1 : 0; // 	slen.y = (ND_ranktype(GD_maxset(g)) == SINKRANK);</span>
+<span class="fc" id="L547">    slen.x = slen.y = 0;</span>
+<span class="pc bpc" id="L548" title="1 of 4 branches missed.">    if ((GD_maxset(g) == null) &amp;&amp; (GD_minset(g) == null))</span>
+<span class="fc" id="L549">	return slen;</span>
+<span class="pc bpc" id="L550" title="1 of 2 branches missed.">    if (GD_minset(g) != null) //     if (GD_minset(g) != NULL)</span>
+<span class="fc" id="L551">	GD_minset(g, UF_find((ST_Agnode_s) GD_minset(g))); // 	GD_minset(g) = UF_find(GD_minset(g));</span>
+<span class="pc bpc" id="L552" title="1 of 2 branches missed.">    if (GD_maxset(g) != null) //     if (GD_maxset(g) != NULL)</span>
+<span class="fc" id="L553">	GD_maxset(g, UF_find((ST_Agnode_s) GD_maxset(g))); // 	GD_maxset(g) = UF_find(GD_maxset(g));</span>
+<span class="pc bpc" id="L554" title="1 of 2 branches missed.">    if ((n = (ST_Agnode_s) GD_maxset(g))!=null) { //     if ((n = GD_maxset(g))) {</span>
+<span class="fc bfc" id="L555" title="All 2 branches covered.">	slen.y = (ND_ranktype((ST_Agnode_s) GD_maxset(g)) == SINKRANK) ? 1 : 0; // 	slen.y = (ND_ranktype(GD_maxset(g)) == SINKRANK);</span>
 	// The C list is NULL terminated: &quot;while ((e = ND_out(n).list[0]))&quot; loops until it is empty
-<span class="fc bfc" id="L525" title="All 2 branches covered.">	while (ND_out(n).size &gt; 0) { // 	while ((e = ND_out(n).list[0])) {</span>
-<span class="fc" id="L526">	    e = ND_out(n).list.get_(0);</span>
+<span class="fc bfc" id="L557" title="All 2 branches covered.">	while (ND_out(n).size &gt; 0) { // 	while ((e = ND_out(n).list[0])) {</span>
+<span class="fc" id="L558">	    e = ND_out(n).list.get_(0);</span>
 	    // 	    assert(agtail(e) == UF_find(agtail(e)));
-<span class="fc" id="L528">	    reverse_edge(e); // 	    reverse_edge(e);</span>
+<span class="fc" id="L560">	    reverse_edge(e); // 	    reverse_edge(e);</span>
 	} // 	}
     } //     }
-<span class="pc bpc" id="L531" title="1 of 2 branches missed.">    if ((n = (ST_Agnode_s) GD_minset(g))!=null) { //     if ((n = GD_minset(g))) {</span>
-<span class="fc bfc" id="L532" title="All 2 branches covered.">	slen.x = (ND_ranktype((ST_Agnode_s) GD_minset(g)) == SOURCERANK) ? 1 : 0; // 	slen.x = (ND_ranktype(GD_minset(g)) == SOURCERANK);</span>
-<span class="pc bpc" id="L533" title="1 of 2 branches missed.">	while (ND_in(n).size &gt; 0) { // 	while ((e = ND_in(n).list[0])) {</span>
-<span class="nc" id="L534">	    e = ND_in(n).list.get_(0);</span>
+<span class="pc bpc" id="L563" title="1 of 2 branches missed.">    if ((n = (ST_Agnode_s) GD_minset(g))!=null) { //     if ((n = GD_minset(g))) {</span>
+<span class="fc bfc" id="L564" title="All 2 branches covered.">	slen.x = (ND_ranktype((ST_Agnode_s) GD_minset(g)) == SOURCERANK) ? 1 : 0; // 	slen.x = (ND_ranktype(GD_minset(g)) == SOURCERANK);</span>
+<span class="pc bpc" id="L565" title="1 of 2 branches missed.">	while (ND_in(n).size &gt; 0) { // 	while ((e = ND_in(n).list[0])) {</span>
+<span class="nc" id="L566">	    e = ND_in(n).list.get_(0);</span>
 	    // 	    assert(aghead(e) == UF_find(aghead(e)));
-<span class="nc" id="L536">	    reverse_edge(e); // 	    reverse_edge(e);</span>
+<span class="nc" id="L568">	    reverse_edge(e); // 	    reverse_edge(e);</span>
 	} // 	}
     } //     }
-<span class="fc" id="L539">    return slen; //     return slen;</span>
+<span class="fc" id="L571">    return slen; //     return slen;</span>
 } finally {
-<span class="fc" id="L541">LEAVING(&quot;3bcr1748gqnu8ogb73jeja7ly&quot;,&quot;minmax_edges&quot;);</span>
+<span class="fc" id="L573">LEAVING(&quot;3bcr1748gqnu8ogb73jeja7ly&quot;,&quot;minmax_edges&quot;);</span>
 }
 }
 
@@ -549,32 +581,32 @@ try {
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;minmax_edges2&quot;, key=&quot;1rmlm1wo3t94wyet9rlwrmith&quot;, definition=&quot;static int  minmax_edges2(graph_t * g, point slen)&quot;)
 public static boolean minmax_edges2(Globals zz, ST_Agraph_s g, final ST_point slen) {
 // WARNING!! STRUCT
-<span class="fc" id="L552">return minmax_edges2_w_(zz, g, (ST_point) slen.copy());</span>
+<span class="fc" id="L584">return minmax_edges2_w_(zz, g, (ST_point) slen.copy());</span>
 }
 private static boolean minmax_edges2_w_(Globals zz, ST_Agraph_s g, final ST_point slen) {
-<span class="fc" id="L555">ENTERING(&quot;1rmlm1wo3t94wyet9rlwrmith&quot;,&quot;minmax_edges2&quot;);</span>
+<span class="fc" id="L587">ENTERING(&quot;1rmlm1wo3t94wyet9rlwrmith&quot;,&quot;minmax_edges2&quot;);</span>
 try {
     ST_Agnode_s n;
-<span class="fc" id="L558">    ST_Agedge_s e = null;</span>
-<span class="pc bpc" id="L559" title="1 of 4 branches missed.">    if ((GD_maxset(g)!=null) || (GD_minset(g)!=null)) {</span>
-<span class="fc bfc" id="L560" title="All 2 branches covered.">	for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { // 	for (n = agfstnode(g); n; n = agnxtnode(g, n)) {</span>
-<span class="pc bpc" id="L561" title="1 of 2 branches missed.">	    if (n != UF_find(n)) // 	    if (n != UF_find(n))</span>
-<span class="nc" id="L562">		continue; // 		continue;</span>
-<span class="pc bpc" id="L563" title="1 of 6 branches missed.">	    if ((ND_out(n).size == 0) &amp;&amp; (GD_maxset(g)!=null) &amp;&amp; (n != GD_maxset(g))) { // 	    if ((ND_out(n).size == 0) &amp;&amp; GD_maxset(g) &amp;&amp; (n != GD_maxset(g))) {</span>
-<span class="fc" id="L564">		e = virtual_edge(n, (ST_Agnode_s) GD_maxset(g), null); // 		e = virtual_edge(n, GD_maxset(g), NULL);</span>
-<span class="fc" id="L565">		ED_minlen(e, slen.y); // 		ED_minlen(e) = slen.y;</span>
-<span class="fc" id="L566">		ED_weight(e, 0); // 		ED_weight(e) = 0;</span>
+<span class="fc" id="L590">    ST_Agedge_s e = null;</span>
+<span class="pc bpc" id="L591" title="1 of 4 branches missed.">    if ((GD_maxset(g)!=null) || (GD_minset(g)!=null)) {</span>
+<span class="fc bfc" id="L592" title="All 2 branches covered.">	for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { // 	for (n = agfstnode(g); n; n = agnxtnode(g, n)) {</span>
+<span class="pc bpc" id="L593" title="1 of 2 branches missed.">	    if (n != UF_find(n)) // 	    if (n != UF_find(n))</span>
+<span class="nc" id="L594">		continue; // 		continue;</span>
+<span class="pc bpc" id="L595" title="1 of 6 branches missed.">	    if ((ND_out(n).size == 0) &amp;&amp; (GD_maxset(g)!=null) &amp;&amp; (n != GD_maxset(g))) { // 	    if ((ND_out(n).size == 0) &amp;&amp; GD_maxset(g) &amp;&amp; (n != GD_maxset(g))) {</span>
+<span class="fc" id="L596">		e = virtual_edge(n, (ST_Agnode_s) GD_maxset(g), null); // 		e = virtual_edge(n, GD_maxset(g), NULL);</span>
+<span class="fc" id="L597">		ED_minlen(e, slen.y); // 		ED_minlen(e) = slen.y;</span>
+<span class="fc" id="L598">		ED_weight(e, 0); // 		ED_weight(e) = 0;</span>
 	    } // 	    }
-<span class="pc bpc" id="L568" title="1 of 6 branches missed.">	    if ((ND_in(n).size == 0) &amp;&amp; (GD_minset(g)!=null) &amp;&amp; (n != GD_minset(g))) { // 	    if ((ND_in(n).size == 0) &amp;&amp; GD_minset(g) &amp;&amp; (n != GD_minset(g))) {</span>
-<span class="fc" id="L569">		e = virtual_edge((ST_Agnode_s) GD_minset(g), n, null); // 		e = virtual_edge(GD_minset(g), n, NULL);</span>
-<span class="fc" id="L570">		ED_minlen(e, slen.x); // 		ED_minlen(e) = slen.x;</span>
-<span class="fc" id="L571">		ED_weight(e, 0); // 		ED_weight(e) = 0;</span>
+<span class="pc bpc" id="L600" title="1 of 6 branches missed.">	    if ((ND_in(n).size == 0) &amp;&amp; (GD_minset(g)!=null) &amp;&amp; (n != GD_minset(g))) { // 	    if ((ND_in(n).size == 0) &amp;&amp; GD_minset(g) &amp;&amp; (n != GD_minset(g))) {</span>
+<span class="fc" id="L601">		e = virtual_edge((ST_Agnode_s) GD_minset(g), n, null); // 		e = virtual_edge(GD_minset(g), n, NULL);</span>
+<span class="fc" id="L602">		ED_minlen(e, slen.x); // 		ED_minlen(e) = slen.x;</span>
+<span class="fc" id="L603">		ED_weight(e, 0); // 		ED_weight(e) = 0;</span>
 	    } // 	    }
 	} // 	}
     }
-<span class="fc bfc" id="L575" title="All 2 branches covered.">    return (e != null);</span>
+<span class="fc bfc" id="L607" title="All 2 branches covered.">    return (e != null);</span>
 } finally {
-<span class="fc" id="L577">LEAVING(&quot;1rmlm1wo3t94wyet9rlwrmith&quot;,&quot;minmax_edges2&quot;);</span>
+<span class="fc" id="L609">LEAVING(&quot;1rmlm1wo3t94wyet9rlwrmith&quot;,&quot;minmax_edges2&quot;);</span>
 }
 }
 
@@ -584,22 +616,22 @@ try {
 @Reviewed(when = &quot;14/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;rank1&quot;, key=&quot;3vpthwso788idvycelpnqijys&quot;, definition=&quot;void rank1(graph_t * g)&quot;)
 public static void rank1(Globals zz, ST_Agraph_s g) {
-<span class="fc" id="L587">ENTERING(&quot;3vpthwso788idvycelpnqijys&quot;,&quot;rank1&quot;);</span>
+<span class="fc" id="L619">ENTERING(&quot;3vpthwso788idvycelpnqijys&quot;,&quot;rank1&quot;);</span>
 try {
-<span class="fc" id="L589">    int maxiter = Integer.MAX_VALUE;</span>
+<span class="fc" id="L621">    int maxiter = Integer.MAX_VALUE;</span>
     int c;
     CString s;
     
-<span class="pc bpc" id="L593" title="1 of 2 branches missed.">    if ((s = agget(zz, g, new CString(&quot;nslimit1&quot;)))!=null)</span>
-<span class="nc" id="L594">    UNSUPPORTED(&quot;9tp2zk1tsr4ce9rwsr0is9u3o&quot;); // 	maxiter = atof(s) * agnnodes(g);</span>
-<span class="fc bfc" id="L595" title="All 2 branches covered.">    for (c = 0; c &lt; GD_comp(g).size; c++) {</span>
-<span class="fc" id="L596">	GD_nlist(g, GD_comp(g).list.get_(c));</span>
-<span class="fc bfc" id="L597" title="All 2 branches covered.">	rank(zz, g, (GD_n_cluster(g) == 0 ? 1 : 0), maxiter);	/* TB balance */</span>
+<span class="pc bpc" id="L625" title="1 of 2 branches missed.">    if ((s = agget(zz, g, new CString(&quot;nslimit1&quot;)))!=null)</span>
+<span class="nc" id="L626">    UNSUPPORTED(&quot;9tp2zk1tsr4ce9rwsr0is9u3o&quot;); // 	maxiter = atof(s) * agnnodes(g);</span>
+<span class="fc bfc" id="L627" title="All 2 branches covered.">    for (c = 0; c &lt; GD_comp(g).size; c++) {</span>
+<span class="fc" id="L628">	GD_nlist(g, GD_comp(g).list.get_(c));</span>
+<span class="fc bfc" id="L629" title="All 2 branches covered.">	rank(zz, g, (GD_n_cluster(g) == 0 ? 1 : 0), maxiter);	/* TB balance */</span>
     }
 } finally {
-<span class="fc" id="L600">LEAVING(&quot;3vpthwso788idvycelpnqijys&quot;,&quot;rank1&quot;);</span>
+<span class="fc" id="L632">LEAVING(&quot;3vpthwso788idvycelpnqijys&quot;,&quot;rank1&quot;);</span>
 }
-<span class="fc" id="L602">}</span>
+<span class="fc" id="L634">}</span>
 
 
 
@@ -614,47 +646,47 @@ try {
 @HasND_Rank
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;expand_ranksets&quot;, key=&quot;cdh8wnb99v90dy6efpbzmrjix&quot;, definition=&quot;static void expand_ranksets(graph_t * g, aspect_t* asp)&quot;)
 public static void expand_ranksets(Globals zz, ST_Agraph_s g, ST_aspect_t asp) {
-<span class="fc" id="L617">ENTERING(&quot;cdh8wnb99v90dy6efpbzmrjix&quot;,&quot;expand_ranksets&quot;);</span>
+<span class="fc" id="L649">ENTERING(&quot;cdh8wnb99v90dy6efpbzmrjix&quot;,&quot;expand_ranksets&quot;);</span>
 try {
     int c;
     ST_Agnode_s n, leader;
     
-<span class="pc bpc" id="L622" title="1 of 2 branches missed.">    if ((n = agfstnode(zz, g))!=null) {</span>
-<span class="fc" id="L623">	GD_minrank(g, MAXSHORT);</span>
-<span class="fc" id="L624">	GD_maxrank(g, -1);</span>
-<span class="fc bfc" id="L625" title="All 2 branches covered.">	while (n!=null) {</span>
-<span class="fc" id="L626">	    leader = UF_find(n);</span>
+<span class="pc bpc" id="L654" title="1 of 2 branches missed.">    if ((n = agfstnode(zz, g))!=null) {</span>
+<span class="fc" id="L655">	GD_minrank(g, MAXSHORT);</span>
+<span class="fc" id="L656">	GD_maxrank(g, -1);</span>
+<span class="fc bfc" id="L657" title="All 2 branches covered.">	while (n!=null) {</span>
+<span class="fc" id="L658">	    leader = UF_find(n);</span>
 	    /* The following works because ND_rank(n) == 0 if n is not in a
 	     * cluster, and ND_rank(n) = the local rank offset if n is in
 	     * a cluster. */
-<span class="pc bpc" id="L630" title="3 of 6 branches missed.">	    if ((leader != n) &amp;&amp; ((asp) == null || (ND_rank(n) == 0)))</span>
-<span class="fc" id="L631">		ND_rank(n, ND_rank(n) + ND_rank(leader));</span>
+<span class="pc bpc" id="L662" title="3 of 6 branches missed.">	    if ((leader != n) &amp;&amp; ((asp) == null || (ND_rank(n) == 0)))</span>
+<span class="fc" id="L663">		ND_rank(n, ND_rank(n) + ND_rank(leader));</span>
 	    
-<span class="fc bfc" id="L633" title="All 2 branches covered.">	    if (GD_maxrank(g) &lt; ND_rank(n))</span>
-<span class="fc" id="L634">		GD_maxrank(g, ND_rank(n));</span>
-<span class="fc bfc" id="L635" title="All 2 branches covered.">	    if (GD_minrank(g) &gt; ND_rank(n))</span>
-<span class="fc" id="L636">		GD_minrank(g, ND_rank(n));</span>
+<span class="fc bfc" id="L665" title="All 2 branches covered.">	    if (GD_maxrank(g) &lt; ND_rank(n))</span>
+<span class="fc" id="L666">		GD_maxrank(g, ND_rank(n));</span>
+<span class="fc bfc" id="L667" title="All 2 branches covered.">	    if (GD_minrank(g) &gt; ND_rank(n))</span>
+<span class="fc" id="L668">		GD_minrank(g, ND_rank(n));</span>
 	    
-<span class="pc bpc" id="L638" title="1 of 4 branches missed.">	    if (ND_ranktype(n)!=0 &amp;&amp; (ND_ranktype(n) != LEAFSET))</span>
-<span class="fc" id="L639">		UF_singleton(n);</span>
-<span class="fc" id="L640">	    n = agnxtnode(zz, g, n);</span>
+<span class="pc bpc" id="L670" title="1 of 4 branches missed.">	    if (ND_ranktype(n)!=0 &amp;&amp; (ND_ranktype(n) != LEAFSET))</span>
+<span class="fc" id="L671">		UF_singleton(n);</span>
+<span class="fc" id="L672">	    n = agnxtnode(zz, g, n);</span>
 	}
-<span class="fc bfc" id="L642" title="All 2 branches covered.">	if (g == dot_root(g)) {</span>
-<span class="pc bpc" id="L643" title="1 of 2 branches missed.">	    if (zz.CL_type == LOCAL) {</span>
-<span class="fc bfc" id="L644" title="All 2 branches covered.">		for (c = 1; c &lt;= GD_n_cluster(g); c++)</span>
-<span class="fc" id="L645">		    set_minmax(GD_clust(g).get_(c));</span>
+<span class="fc bfc" id="L674" title="All 2 branches covered.">	if (g == dot_root(g)) {</span>
+<span class="pc bpc" id="L675" title="1 of 2 branches missed.">	    if (zz.CL_type == LOCAL) {</span>
+<span class="fc bfc" id="L676" title="All 2 branches covered.">		for (c = 1; c &lt;= GD_n_cluster(g); c++)</span>
+<span class="fc" id="L677">		    set_minmax(GD_clust(g).get_(c));</span>
 	    } else {
-<span class="nc" id="L647">		find_clusters(g);</span>
+<span class="nc" id="L679">		find_clusters(g);</span>
 	    }
 	}
     } else {
-<span class="nc" id="L651">	GD_maxrank(g, 0);</span>
-<span class="nc" id="L652">	GD_minrank(g, 0);</span>
+<span class="nc" id="L683">	GD_maxrank(g, 0);</span>
+<span class="nc" id="L684">	GD_minrank(g, 0);</span>
     }
 } finally {
-<span class="fc" id="L655">LEAVING(&quot;cdh8wnb99v90dy6efpbzmrjix&quot;,&quot;expand_ranksets&quot;);</span>
+<span class="fc" id="L687">LEAVING(&quot;cdh8wnb99v90dy6efpbzmrjix&quot;,&quot;expand_ranksets&quot;);</span>
 }
-<span class="fc" id="L657">}</span>
+<span class="fc" id="L689">}</span>
 
 
 
@@ -664,41 +696,41 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;dot1_rank&quot;, key=&quot;2o4rmb4o6f6zh46ak3se91rwr&quot;, definition=&quot;static void dot1_rank(graph_t * g, aspect_t* asp)&quot;)
 public static void dot1_rank(Globals zz, ST_Agraph_s g, ST_aspect_t asp) {
-<span class="fc" id="L667">ENTERING(&quot;2o4rmb4o6f6zh46ak3se91rwr&quot;,&quot;dot1_rank&quot;);</span>
+<span class="fc" id="L699">ENTERING(&quot;2o4rmb4o6f6zh46ak3se91rwr&quot;,&quot;dot1_rank&quot;);</span>
 try {
-<span class="fc" id="L669">    final ST_point p = new ST_point();</span>
+<span class="fc" id="L701">    final ST_point p = new ST_point();</span>
     
-<span class="fc" id="L671">    edgelabel_ranks(zz, g);</span>
+<span class="fc" id="L703">    edgelabel_ranks(zz, g);</span>
     
-<span class="pc bpc" id="L673" title="1 of 2 branches missed.">    if (asp!=null) {</span>
-<span class="nc" id="L674">	UNSUPPORTED(&quot;kh7e20nqwuserrnpf3zpvuyl&quot;); // 	init_UF_size(g);</span>
-<span class="nc" id="L675">	UNSUPPORTED(&quot;d88j5oswhz0d3yvd4wlvxohmu&quot;); // 	initEdgeTypes(g);</span>
+<span class="pc bpc" id="L705" title="1 of 2 branches missed.">    if (asp!=null) {</span>
+<span class="nc" id="L706">	UNSUPPORTED(&quot;kh7e20nqwuserrnpf3zpvuyl&quot;); // 	init_UF_size(g);</span>
+<span class="nc" id="L707">	UNSUPPORTED(&quot;d88j5oswhz0d3yvd4wlvxohmu&quot;); // 	initEdgeTypes(g);</span>
     }
     
     
-<span class="fc" id="L679">    collapse_sets(zz, g,g);</span>
+<span class="fc" id="L711">    collapse_sets(zz, g,g);</span>
     /*collapse_leaves(g); */
-<span class="fc" id="L681">    class1_(zz, g);</span>
-<span class="fc" id="L682">    p.___(minmax_edges(g));</span>
-<span class="fc" id="L683">    decompose(zz, g, 0);</span>
-<span class="pc bpc" id="L684" title="5 of 6 branches missed.">    if (asp!=null &amp;&amp; ((GD_comp(g).size &gt; 1)||(GD_n_cluster(g) &gt; 0))) {</span>
-<span class="nc" id="L685">	UNSUPPORTED(&quot;evcjt85irnaa02v8cam07i009&quot;); // 	asp-&gt;badGraph = 1;</span>
-<span class="nc" id="L686">	UNSUPPORTED(&quot;45nxv6kczal9hnytkfcyt2jk8&quot;); // 	asp = NULL;</span>
+<span class="fc" id="L713">    class1_(zz, g);</span>
+<span class="fc" id="L714">    p.___(minmax_edges(g));</span>
+<span class="fc" id="L715">    decompose(zz, g, 0);</span>
+<span class="pc bpc" id="L716" title="5 of 6 branches missed.">    if (asp!=null &amp;&amp; ((GD_comp(g).size &gt; 1)||(GD_n_cluster(g) &gt; 0))) {</span>
+<span class="nc" id="L717">	UNSUPPORTED(&quot;evcjt85irnaa02v8cam07i009&quot;); // 	asp-&gt;badGraph = 1;</span>
+<span class="nc" id="L718">	UNSUPPORTED(&quot;45nxv6kczal9hnytkfcyt2jk8&quot;); // 	asp = NULL;</span>
     }
-<span class="fc" id="L688">    acyclic_(g);</span>
-<span class="fc bfc" id="L689" title="All 2 branches covered.">    if (minmax_edges2(zz, g, p))</span>
-<span class="fc" id="L690">	decompose(zz, g, 0); // 	decompose(g, 0);</span>
-<span class="pc bpc" id="L691" title="1 of 2 branches missed.">    if (asp!=null)</span>
-<span class="nc" id="L692">	rank3(g, asp);</span>
+<span class="fc" id="L720">    acyclic_(g);</span>
+<span class="fc bfc" id="L721" title="All 2 branches covered.">    if (minmax_edges2(zz, g, p))</span>
+<span class="fc" id="L722">	decompose(zz, g, 0); // 	decompose(g, 0);</span>
+<span class="pc bpc" id="L723" title="1 of 2 branches missed.">    if (asp!=null)</span>
+<span class="nc" id="L724">	rank3(g, asp);</span>
     else
-<span class="fc" id="L694">	rank1(zz, g);</span>
+<span class="fc" id="L726">	rank1(zz, g);</span>
     
-<span class="fc" id="L696">    expand_ranksets(zz, g, asp);</span>
-<span class="fc" id="L697">    cleanup1(zz, g);</span>
+<span class="fc" id="L728">    expand_ranksets(zz, g, asp);</span>
+<span class="fc" id="L729">    cleanup1(zz, g);</span>
 } finally {
-<span class="fc" id="L699">LEAVING(&quot;2o4rmb4o6f6zh46ak3se91rwr&quot;,&quot;dot1_rank&quot;);</span>
+<span class="fc" id="L731">LEAVING(&quot;2o4rmb4o6f6zh46ak3se91rwr&quot;,&quot;dot1_rank&quot;);</span>
 }
-<span class="fc" id="L701">}</span>
+<span class="fc" id="L733">}</span>
 
 
 
@@ -706,20 +738,20 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;dot_rank&quot;, key=&quot;asyfujgwqa407ffvqn5psbtsc&quot;, definition=&quot;void dot_rank(graph_t * g, aspect_t* asp)&quot;)
 public static void dot_rank(Globals zz, ST_Agraph_s g, ST_aspect_t asp) {
-<span class="fc" id="L709">ENTERING(&quot;asyfujgwqa407ffvqn5psbtsc&quot;,&quot;dot_rank&quot;);</span>
+<span class="fc" id="L741">ENTERING(&quot;asyfujgwqa407ffvqn5psbtsc&quot;,&quot;dot_rank&quot;);</span>
 try {
-<span class="pc bpc" id="L711" title="1 of 2 branches missed.">    if (agget (zz, g, new CString(&quot;newrank&quot;))!=null) {</span>
-<span class="nc" id="L712">	GD_flags(g, GD_flags(g) | NEW_RANK);</span>
-<span class="nc" id="L713">	dot2_rank (g, asp);</span>
+<span class="fc bfc" id="L743" title="All 2 branches covered.">    if (agget (zz, g, new CString(&quot;newrank&quot;))!=null) {</span>
+<span class="fc" id="L744">	GD_flags(g, GD_flags(g) | NEW_RANK);</span>
+<span class="fc" id="L745">	dot2_rank (zz, g, asp);</span>
     }
     else
-<span class="fc" id="L716">	dot1_rank (zz, g, asp);</span>
+<span class="fc" id="L748">	dot1_rank (zz, g, asp);</span>
     //if (Verbose)
 	//fprintf (stderr, &quot;Maxrank = %d, minrank = %d\n&quot;, (((Agraphinfo_t*)(((Agobj_t*)(g))-&gt;data))-&gt;maxrank), (((Agraphinfo_t*)(((Agobj_t*)(g))-&gt;data))-&gt;minrank));
 } finally {
-<span class="fc" id="L720">LEAVING(&quot;asyfujgwqa407ffvqn5psbtsc&quot;,&quot;dot_rank&quot;);</span>
+<span class="fc" id="L752">LEAVING(&quot;asyfujgwqa407ffvqn5psbtsc&quot;,&quot;dot_rank&quot;);</span>
 }
-<span class="fc" id="L722">}</span>
+<span class="fc" id="L754">}</span>
 
 
 
@@ -727,11 +759,11 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;is_cluster&quot;, key=&quot;cdncou6d2ng5i48rd1mk2cpnw&quot;, definition=&quot;int is_cluster(graph_t * g)&quot;)
 public static boolean is_cluster(Globals zz, ST_Agraph_s g) {
-<span class="fc" id="L730">ENTERING(&quot;cdncou6d2ng5i48rd1mk2cpnw&quot;,&quot;is_cluster&quot;);</span>
+<span class="fc" id="L762">ENTERING(&quot;cdncou6d2ng5i48rd1mk2cpnw&quot;,&quot;is_cluster&quot;);</span>
 try {
-<span class="fc bfc" id="L732" title="All 2 branches covered.">    return (strncmp(agnameof(zz, g), new CString(&quot;cluster&quot;), 7) == 0);</span>
+<span class="fc bfc" id="L764" title="All 2 branches covered.">    return (strncmp(agnameof(zz, g), new CString(&quot;cluster&quot;), 7) == 0);</span>
 } finally {
-<span class="fc" id="L734">LEAVING(&quot;cdncou6d2ng5i48rd1mk2cpnw&quot;,&quot;is_cluster&quot;);</span>
+<span class="fc" id="L766">LEAVING(&quot;cdncou6d2ng5i48rd1mk2cpnw&quot;,&quot;is_cluster&quot;);</span>
 }
 }
 
@@ -739,49 +771,576 @@ try {
 
 
 
-//3 590k5zi3mrpwbc3lib0w3rmr2
-// void dot2_rank(graph_t * g, aspect_t* asp) 
-@Unused
+/* new ranking code:
+ * Allows more constraints
+ * Copy of level.c in dotgen2
+ * Many of the utility functions are simpler or gone with
+ * cgraph library.
+ *
+ * Ported from lib/dotgen/rank.c (Graphviz 2.38). The C original is kept as a
+ * trailing comment on each line.
+ */
+private static final int BACKWARD_PENALTY = 1000; // #define	BACKWARD_PENALTY	1000
+private static final int STRONG_CLUSTER_WEIGHT = 1000; // #define STRONG_CLUSTER_WEIGHT   1000
+private static final int NORANK = 6; // #define	NORANK		6
+<span class="fc" id="L786">private static final CString ROOT = new CString(&quot;\177root&quot;); // #define ROOT    &quot;\177root&quot;</span>
+<span class="fc" id="L787">private static final CString TOPNODE = new CString(&quot;\177top&quot;); // #define TOPNODE     &quot;\177top&quot;</span>
+<span class="fc" id="L788">private static final CString BOTNODE = new CString(&quot;\177bot&quot;); // #define BOTNODE     &quot;\177bot&quot;</span>
+
+/* hops is not used in dot, so we overload it to
+ * contain the index of the connected component
+ */
+private static int ND_comp(ST_Agnode_s n) { // #define ND_comp(n)  ND_hops(n)
+<span class="fc" id="L794">	return ND_hops(n);</span>
+}
+
+private static void ND_comp(ST_Agnode_s n, int v) {
+<span class="fc" id="L798">	ND_hops(n, v);</span>
+<span class="fc" id="L799">}</span>
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/utils.c&quot;, name=&quot;is_a_cluster&quot;, key=&quot;&quot;, definition=&quot;int is_a_cluster (Agraph_t* g)&quot;)
+private static boolean is_a_cluster(Globals zz, ST_Agraph_s g) {
+    //     return ((g == g-&gt;root) || (!strncasecmp(agnameof(g), &quot;cluster&quot;, 7)));
+<span class="fc bfc" id="L804" title="All 2 branches covered.">    if (g == g.root)</span>
+<span class="fc" id="L805">	return true;</span>
+<span class="fc" id="L806">    final CString name = agnameof(zz, g);</span>
+<span class="pc bpc" id="L807" title="3 of 6 branches missed.">    return name != null &amp;&amp; name.length() &gt;= 7 &amp;&amp; name.getContent().substring(0, 7).equalsIgnoreCase(&quot;cluster&quot;);</span>
+}
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;set_parent&quot;, key=&quot;&quot;, definition=&quot;static void set_parent(graph_t* g, graph_t* p)&quot;)
+private static void set_parent(Globals zz, ST_Agraph_s g, ST_Agraph_s p) {
+<span class="fc" id="L812">    GD_parent(g, p); //     GD_parent(g) = p;</span>
+<span class="fc" id="L813">    make_new_cluster(zz, p, g); //     make_new_cluster(p, g);</span>
+<span class="fc" id="L814">    node_induce(zz, p, g); //     node_induce(p, g);</span>
+<span class="fc" id="L815">}</span>
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;is_empty&quot;, key=&quot;&quot;, definition=&quot;static int is_empty(graph_t * g)&quot;)
+private static boolean is_empty(Globals zz, ST_Agraph_s g) {
+<span class="pc bpc" id="L819" title="1 of 2 branches missed.">    return agfstnode(zz, g) == null; //     return (!agfstnode(g));</span>
+}
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;is_a_strong_cluster&quot;, key=&quot;&quot;, definition=&quot;static int is_a_strong_cluster(graph_t * g)&quot;)
+private static boolean is_a_strong_cluster(Globals zz, ST_Agraph_s g) {
+    boolean rv; //     int rv;
+<span class="fc" id="L825">    CString str = agget(zz, g, new CString(&quot;compact&quot;)); //     char *str = agget(g, &quot;compact&quot;);</span>
+    /* rv = mapBool((str), TRUE); */
+<span class="fc" id="L827">    rv = mapBool((str), false); //     rv = mapBool((str), FALSE);</span>
+<span class="fc" id="L828">    return rv; //     return rv;</span>
+}
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;rankset_kind&quot;, key=&quot;&quot;, definition=&quot;static int rankset_kind(graph_t * g)&quot;)
+private static int rankset_kind(Globals zz, ST_Agraph_s g) {
+<span class="fc" id="L833">    CString str = agget(zz, g, new CString(&quot;rank&quot;)); //     char *str = agget(g, &quot;rank&quot;);</span>
+<span class="pc bpc" id="L834" title="3 of 4 branches missed.">    if (str!=null &amp;&amp; str.charAt(0)!='\0') { //     if (str &amp;&amp; str[0]) {</span>
+<span class="nc bnc" id="L835" title="All 2 branches missed.">	if (strcmp(str, new CString(&quot;min&quot;)) == 0) // 	if (!strcmp(str, &quot;min&quot;))</span>
+<span class="nc" id="L836">	    return MINRANK; // 	    return MINRANK;</span>
+<span class="nc bnc" id="L837" title="All 2 branches missed.">	if (strcmp(str, new CString(&quot;source&quot;)) == 0) // 	if (!strcmp(str, &quot;source&quot;))</span>
+<span class="nc" id="L838">	    return SOURCERANK; // 	    return SOURCERANK;</span>
+<span class="nc bnc" id="L839" title="All 2 branches missed.">	if (strcmp(str, new CString(&quot;max&quot;)) == 0) // 	if (!strcmp(str, &quot;max&quot;))</span>
+<span class="nc" id="L840">	    return MAXRANK; // 	    return MAXRANK;</span>
+<span class="nc bnc" id="L841" title="All 2 branches missed.">	if (strcmp(str, new CString(&quot;sink&quot;)) == 0) // 	if (!strcmp(str, &quot;sink&quot;))</span>
+<span class="nc" id="L842">	    return SINKRANK; // 	    return SINKRANK;</span>
+<span class="nc bnc" id="L843" title="All 2 branches missed.">	if (strcmp(str, new CString(&quot;same&quot;)) == 0) // 	if (!strcmp(str, &quot;same&quot;))</span>
+<span class="nc" id="L844">	    return SAMERANK; // 	    return SAMERANK;</span>
+    } //     }
+<span class="fc" id="L846">    return NORANK; //     return NORANK;</span>
+}
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;is_nonconstraint&quot;, key=&quot;&quot;, definition=&quot;static int is_nonconstraint(edge_t * e)&quot;)
+private static boolean is_nonconstraint(Globals zz, ST_Agedge_s e) {
+    CString constr; //     char *constr;
+<span class="pc bpc" id="L852" title="3 of 4 branches missed.">    if (zz.E_constr!=null &amp;&amp; (constr = agxget(e, zz.E_constr))!=null) { //     if (E_constr &amp;&amp; (constr = agxget(e, E_constr))) {</span>
+<span class="nc bnc" id="L853" title="All 4 branches missed.">	if (constr.charAt(0)!='\0' &amp;&amp; mapbool(constr) == false) // 	if (constr[0] &amp;&amp; mapbool(constr) == FALSE)</span>
+<span class="nc" id="L854">	    return true; // 	    return TRUE;</span>
+    } //     }
+<span class="fc" id="L856">    return false; //     return FALSE;</span>
+}
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;find&quot;, key=&quot;&quot;, definition=&quot;static node_t *find(node_t * n)&quot;)
+private static ST_Agnode_s find(ST_Agnode_s n) {
+    ST_Agnode_s set; //     node_t *set;
+<span class="fc bfc" id="L862" title="All 2 branches covered.">    if ((set = ND_set(n))!=null) { //     if ((set = ND_set(n))) {</span>
+<span class="pc bpc" id="L863" title="1 of 2 branches missed.">	if (set != n) { // 	if (set != n)</span>
+<span class="nc" id="L864">	    set = find(set); // 	    set = ND_set(n) = find(set);</span>
+<span class="nc" id="L865">	    ND_set(n, set);</span>
+	}
+    } else { //     } else
+<span class="fc" id="L868">	set = n; // 	set = ND_set(n) = n;</span>
+<span class="fc" id="L869">	ND_set(n, set);</span>
+    }
+<span class="fc" id="L871">    return set; //     return set;</span>
+}
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;union_one&quot;, key=&quot;&quot;, definition=&quot;static node_t *union_one(node_t * leader, node_t * n)&quot;)
+private static ST_Agnode_s union_one(ST_Agnode_s leader, ST_Agnode_s n) {
+<span class="nc bnc" id="L876" title="All 2 branches missed.">    if (n!=null) { //     if (n)</span>
+<span class="nc" id="L877">	final ST_Agnode_s set = find(leader); // 	return (ND_set(find(n)) = find(leader));</span>
+<span class="nc" id="L878">	ND_set(find(n), set);</span>
+<span class="nc" id="L879">	return set;</span>
+    }
+    else //     else
+<span class="nc" id="L882">	return leader; // 	return leader;</span>
+}
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;union_all&quot;, key=&quot;&quot;, definition=&quot;static node_t *union_all(graph_t * g)&quot;)
+private static ST_Agnode_s union_all(Globals zz, ST_Agraph_s g) {
+    ST_Agnode_s n, leader; //     node_t *n, *leader;
+<span class="nc" id="L888">    n = agfstnode(zz, g); //     n = agfstnode(g);</span>
+<span class="nc bnc" id="L889" title="All 2 branches missed.">    if (n == null) //     if (!n)</span>
+<span class="nc" id="L890">	return n; // 	return n;</span>
+<span class="nc" id="L891">    leader = find(n); //     leader = find(n);</span>
+<span class="nc bnc" id="L892" title="All 2 branches missed.">    while ((n = agnxtnode(zz, g, n))!=null) //     while ((n = agnxtnode(g, n)))</span>
+<span class="nc" id="L893">	union_one(leader, n); // 	union_one(leader, n);</span>
+<span class="nc" id="L894">    return leader; //     return leader;</span>
+}
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;compile_samerank&quot;, key=&quot;&quot;, definition=&quot;static void compile_samerank(graph_t * ug, graph_t * parent_clust)&quot;)
+private static void compile_samerank(Globals zz, ST_Agraph_s ug, ST_Agraph_s parent_clust) {
+    ST_Agraph_s s;			/* subgraph being scanned */ //     graph_t *s;
+    ST_Agraph_s clust;		/* cluster that contains the rankset */ //     graph_t *clust;
+    ST_Agnode_s n, leader; //     node_t *n, *leader;
+<span class="pc bpc" id="L902" title="1 of 2 branches missed.">    if (is_empty(zz, ug)) //     if (is_empty(ug))</span>
+<span class="nc" id="L903">	return; // 	return;</span>
+<span class="pc bpc" id="L904" title="1 of 2 branches missed.">    if (is_a_cluster(zz, ug)) { //     if (is_a_cluster(ug)) {</span>
+<span class="fc" id="L905">	clust = ug; // 	clust = ug;</span>
+<span class="fc bfc" id="L906" title="All 2 branches covered.">	if (parent_clust!=null) { // 	if (parent_clust) {</span>
+<span class="fc" id="L907">	    GD_level(ug, GD_level(parent_clust) + 1); // 	    GD_level(ug) = GD_level(parent_clust) + 1;</span>
+<span class="fc" id="L908">	    set_parent(zz, ug, parent_clust); // 	    set_parent(ug, parent_clust);</span>
+	} // 	}
+	else // 	else
+<span class="fc" id="L911">	    GD_level(ug, 0); // 	    GD_level(ug) = 0;</span>
+    } else //     } else
+<span class="nc" id="L913">	clust = parent_clust; // 	clust = parent_clust;</span>
+    /* process subgraphs of this subgraph */
+<span class="fc bfc" id="L915" title="All 2 branches covered.">    for (s = agfstsubg(zz, ug); s!=null; s = agnxtsubg(zz, s)) //     for (s = agfstsubg(ug); s; s = agnxtsubg(s))</span>
+<span class="fc" id="L916">	compile_samerank(zz, s, clust); // 	compile_samerank(s, clust);</span>
+    /* process this subgraph as a cluster */
+<span class="pc bpc" id="L918" title="1 of 2 branches missed.">    if (is_a_cluster(zz, ug)) { //     if (is_a_cluster(ug)) {</span>
+<span class="fc bfc" id="L919" title="All 2 branches covered.">	for (n = agfstnode(zz, ug); n!=null; n = agnxtnode(zz, ug, n)) { // 	for (n = agfstnode(ug); n; n = agnxtnode(ug, n)) {</span>
+<span class="fc bfc" id="L920" title="All 2 branches covered.">	    if (ND_clust(n) == null) // 	    if (ND_clust(n) == 0)</span>
+<span class="fc" id="L921">		ND_clust(n, ug); // 		ND_clust(n) = ug;</span>
+	} // 	}
+    } //     }
+    /* process this subgraph as a rankset */
+<span class="pc bpc" id="L925" title="6 of 7 branches missed.">    switch (rankset_kind(zz, ug)) { //     switch (rankset_kind(ug)) {</span>
+    case SOURCERANK: //     case SOURCERANK:
+<span class="nc" id="L927">	GD_has_sourcerank(clust, true);	/* fall through */ // 	GD_has_sourcerank(clust) = TRUE;</span>
+    case MINRANK: //     case MINRANK:
+<span class="nc" id="L929">	leader = union_all(zz, ug); // 	leader = union_all(ug);</span>
+<span class="nc" id="L930">	GD_minrep(clust, union_one(leader, GD_minrep(clust))); // 	GD_minrep(clust) = union_one(leader, GD_minrep(clust));</span>
+<span class="nc" id="L931">	break; // 	break;</span>
+    case SINKRANK: //     case SINKRANK:
+<span class="nc" id="L933">	GD_has_sinkrank(clust, true);	/* fall through */ // 	GD_has_sinkrank(clust) = TRUE;</span>
+    case MAXRANK: //     case MAXRANK:
+<span class="nc" id="L935">	leader = union_all(zz, ug); // 	leader = union_all(ug);</span>
+<span class="nc" id="L936">	GD_maxrep(clust, union_one(leader, GD_maxrep(clust))); // 	GD_maxrep(clust) = union_one(leader, GD_maxrep(clust));</span>
+<span class="nc" id="L937">	break; // 	break;</span>
+    case SAMERANK: //     case SAMERANK:
+<span class="nc" id="L939">	leader = union_all(zz, ug); // 	leader = union_all(ug);</span>
+	/* do we need to record these ranksets? */
+<span class="nc" id="L941">	break; // 	break;</span>
+    case NORANK: //     case NORANK:
+<span class="fc" id="L943">	break; // 	break;</span>
+    default:			/* unrecognized - warn and do nothing */ //     default:
+	// 	agerr(AGWARN, &quot;%s has unrecognized rank=%s&quot;, agnameof(ug), agget(ug, &quot;rank&quot;));
+	break;
+    } //     }
+    /* a cluster may become degenerate */
+<span class="pc bpc" id="L949" title="2 of 4 branches missed.">    if (is_a_cluster(zz, ug) &amp;&amp; GD_minrep(ug)!=null) { //     if (is_a_cluster(ug) &amp;&amp; GD_minrep(ug)) {</span>
+<span class="nc bnc" id="L950" title="All 2 branches missed.">	if (GD_minrep(ug) == GD_maxrep(ug)) { // 	if (GD_minrep(ug) == GD_maxrep(ug)) {</span>
+<span class="nc" id="L951">	    ST_Agnode_s up = union_all(zz, ug); // 	    node_t *up = union_all(ug);</span>
+<span class="nc" id="L952">	    GD_minrep(ug, up); // 	    GD_minrep(ug) = up;</span>
+<span class="nc" id="L953">	    GD_maxrep(ug, up); // 	    GD_maxrep(ug) = up;</span>
+	} // 	}
+    } //     }
+<span class="fc" id="L956">}</span>
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;dot_lca&quot;, key=&quot;&quot;, definition=&quot;static graph_t *dot_lca(graph_t * c0, graph_t * c1)&quot;)
+private static ST_Agraph_s dot_lca(ST_Agraph_s c0, ST_Agraph_s c1) {
+<span class="fc bfc" id="L960" title="All 2 branches covered.">    while (c0 != c1) { //     while (c0 != c1) {</span>
+<span class="fc bfc" id="L961" title="All 2 branches covered.">	if (GD_level(c0) &gt;= GD_level(c1)) // 	if (GD_level(c0) &gt;= GD_level(c1))</span>
+<span class="fc" id="L962">	    c0 = (ST_Agraph_s) GD_parent(c0); // 	    c0 = GD_parent(c0);</span>
+	else // 	else
+<span class="fc" id="L964">	    c1 = (ST_Agraph_s) GD_parent(c1); // 	    c1 = GD_parent(c1);</span>
+    } //     }
+<span class="fc" id="L966">    return c0; //     return c0;</span>
+}
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;is_internal_to_cluster&quot;, key=&quot;&quot;, definition=&quot;static int is_internal_to_cluster(edge_t * e)&quot;)
+private static boolean is_internal_to_cluster(ST_Agedge_s e) {
+    ST_Agraph_s par, ct, ch; //     graph_t *par, *ct, *ch;
+<span class="fc" id="L972">    ct = ND_clust(agtail(e)); //     ct = ND_clust(agtail(e));</span>
+<span class="fc" id="L973">    ch = ND_clust(aghead(e)); //     ch = ND_clust(aghead(e));</span>
+<span class="fc bfc" id="L974" title="All 2 branches covered.">    if (ct == ch) //     if (ct == ch)</span>
+<span class="fc" id="L975">	return true; // 	return TRUE;</span>
+<span class="fc" id="L976">    par = dot_lca(ct, ch); //     par = dot_lca(ct, ch);</span>
+    /* if (par == agroot(par)) */
+	/* return FALSE; */
+<span class="pc bpc" id="L979" title="2 of 4 branches missed.">    if ((par == ct) || (par == ch)) //     if ((par == ct) || (par == ch))</span>
+<span class="nc" id="L980">	return true; // 	return TRUE;</span>
+<span class="fc" id="L981">    return false; //     return FALSE;</span>
+}
+
+// The records of the constraint graph Xg were bound by a discipline in C
+// (agpushdisc(Xg,&amp;mydisc,infosizes), see my_init_node and my_init_edge): they
+// are bound here when a node or an edge is created.
+private static ST_Agedge_s agedge_Xg(Globals zz, ST_Agraph_s g, ST_Agnode_s t, ST_Agnode_s h) {
+<span class="fc" id="L988">    final ST_Agedge_s e = agedge(zz, g, t, h, null, true); // agedge(g, t, h, 0, 1)</span>
+<span class="pc bpc" id="L989" title="1 of 2 branches missed.">    if (e != null)</span>
+<span class="fc" id="L990">	agbindrec(zz, e, new CString(&quot;level edge rec&quot;), new size_t(ZType.ST_Agedgeinfo_t), true); // my_init_edge</span>
+<span class="fc" id="L991">    return e;</span>
+}
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;makeXnode&quot;, key=&quot;&quot;, definition=&quot;static node_t* makeXnode (graph_t* G, char* name)&quot;)
+private static ST_Agnode_s makeXnode(Globals zz, ST_Agraph_s G, CString name) {
+<span class="fc" id="L996">    ST_Agnode_s n = agnode(zz, G, name, true); //     node_t *n = agnode(G, name, 1);</span>
+<span class="fc" id="L997">    agbindrec(zz, n, new CString(&quot;level node rec&quot;), new size_t(ZType.ST_Agnodeinfo_t), true); // my_init_node</span>
+<span class="fc" id="L998">    alloc_elist(4, ND_in(n)); //     alloc_elist(4, ND_in(n));</span>
+<span class="fc" id="L999">    alloc_elist(4, ND_out(n)); //     alloc_elist(4, ND_out(n));</span>
+<span class="fc bfc" id="L1000" title="All 2 branches covered.">    if (zz.Last_node!=null) { //     if (Last_node) {</span>
+<span class="fc" id="L1001">	ND_prev(n, zz.Last_node); // 	ND_prev(n) = Last_node;</span>
+<span class="fc" id="L1002">	ND_next(zz.Last_node, n); // 	ND_next(Last_node) = n;</span>
+    } else { //     } else {
+<span class="fc" id="L1004">	ND_prev(n, null); // 	ND_prev(n) = NULL;</span>
+<span class="fc" id="L1005">	GD_nlist(G, n); // 	GD_nlist(G) = n;</span>
+    } //     }
+<span class="fc" id="L1007">    zz.Last_node = n; //     Last_node = n;</span>
+<span class="fc" id="L1008">    ND_next(n, null); //     ND_next(n) = NULL;</span>
+<span class="fc" id="L1009">    return n; //     return n;</span>
+}
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;compile_nodes&quot;, key=&quot;&quot;, definition=&quot;static void compile_nodes(graph_t * g, graph_t * Xg)&quot;)
+private static void compile_nodes(Globals zz, ST_Agraph_s g, ST_Agraph_s Xg) {
+    /* build variables */
+    ST_Agnode_s n; //     node_t *n;
+<span class="fc" id="L1016">    zz.Last_node = null; //     Last_node = NULL;</span>
+<span class="fc bfc" id="L1017" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { //     for (n = agfstnode(g); n; n = agnxtnode(g, n)) {</span>
+<span class="pc bpc" id="L1018" title="1 of 2 branches missed.">	if (find(n) == n) // 	if (find(n) == n)</span>
+<span class="fc" id="L1019">	    ND_rep(n, makeXnode (zz, Xg, agnameof(zz, n))); // 	    ND_rep(n) = makeXnode (Xg, agnameof(n));</span>
+    } //     }
+<span class="fc bfc" id="L1021" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { //     for (n = agfstnode(g); n; n = agnxtnode(g, n)) {</span>
+<span class="pc bpc" id="L1022" title="1 of 2 branches missed.">	if (ND_rep(n) == null) // 	if (ND_rep(n) == 0)</span>
+<span class="nc" id="L1023">	    ND_rep(n, ND_rep(find(n))); // 	    ND_rep(n) = ND_rep(find(n));</span>
+    } //     }
+<span class="fc" id="L1025">}</span>
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;merge&quot;, key=&quot;&quot;, definition=&quot;static void merge(edge_t * e, int minlen, int weight)&quot;)
+private static void merge(ST_Agedge_s e, int minlen, int weight) {
+<span class="fc" id="L1029">    ED_minlen(e, Math.max(ED_minlen(e), minlen)); //     ED_minlen(e) = MAX(ED_minlen(e), minlen);</span>
+<span class="fc" id="L1030">    ED_weight(e, ED_weight(e) + weight); //     ED_weight(e) += weight;</span>
+<span class="fc" id="L1031">}</span>
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;strong&quot;, key=&quot;&quot;, definition=&quot;static void strong(graph_t * g, node_t * t, node_t * h, edge_t * orig)&quot;)
+private static void strong(Globals zz, ST_Agraph_s g, ST_Agnode_s t, ST_Agnode_s h, ST_Agedge_s orig) {
+    ST_Agedge_s e; //     edge_t *e;
+<span class="fc bfc" id="L1036" title="All 2 branches covered.">    if ((e = agfindedge(zz, g, t, h))!=null || //     if ((e = agfindedge(g, t, h)) ||</span>
+<span class="pc bpc" id="L1037" title="1 of 4 branches missed.">	(e = agfindedge(zz, g, h, t))!=null || (e = agedge_Xg(zz, g, t, h))!=null) // 	(e = agfindedge(g, h, t)) || (e = agedge(g, t, h, 0, 1)))</span>
+<span class="fc" id="L1038">	merge(e, ED_minlen(orig), ED_weight(orig)); // 	merge(e, ED_minlen(orig), ED_weight(orig));</span>
+    else //     else
+<span class="nc" id="L1040">	throw new IllegalStateException(&quot;ranking: failure to create strong constraint edge between nodes &quot; // 	agerr(AGERR, &quot;ranking: failure to create strong constraint edge between nodes %s and %s\n&quot;,</span>
+<span class="nc" id="L1041">		+ agnameof(zz, t) + &quot; and &quot; + agnameof(zz, h)); // 	    agnameof(t), agnameof(h));</span>
+<span class="fc" id="L1042">}</span>
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;weak&quot;, key=&quot;&quot;, definition=&quot;static void weak(graph_t * g, node_t * t, node_t * h, edge_t * orig)&quot;)
+private static void weak(Globals zz, ST_Agraph_s g, ST_Agnode_s t, ST_Agnode_s h, ST_Agedge_s orig) {
+    ST_Agnode_s v; //     node_t *v;
+<span class="nc" id="L1047">    ST_Agedge_s e, f = null; //     edge_t *e, *f;</span>
+<span class="nc bnc" id="L1048" title="All 2 branches missed.">    for (e = agfstin(zz, g, t); e!=null; e = agnxtin(zz, g, e)) { //     for (e = agfstin(g, t); e; e = agnxtin(g, e)) {</span>
+	/* merge with existing weak edge (e,f) */
+<span class="nc" id="L1050">	v = agtail(e); // 	v = agtail(e);</span>
+<span class="nc bnc" id="L1051" title="All 4 branches missed.">	if ((f = agfstout(zz, g, v))!=null &amp;&amp; (aghead(f) == h)) { // 	if ((f = agfstout(g, v)) &amp;&amp; (aghead(f) == h)) {</span>
+<span class="nc" id="L1052">	    return; // 	    return;</span>
+	} // 	}
+    } //     }
+<span class="nc bnc" id="L1055" title="All 2 branches missed.">    if (e == null) { //     if (!e) {</span>
+<span class="nc" id="L1056">	final CString buf = new CString(&quot;_weak_&quot; + (zz.weak_id++)); // 	sprintf (buf, &quot;_weak_%d&quot;, id++);</span>
+<span class="nc" id="L1057">	v = makeXnode(zz, g, buf); // 	v = makeXnode(g, buf);</span>
+<span class="nc" id="L1058">	e = agedge_Xg(zz, g, v, t); // 	e = agedge(g, v, t, 0, 1);</span>
+<span class="nc" id="L1059">	f = agedge_Xg(zz, g, v, h); // 	f = agedge(g, v, h, 0, 1);</span>
+    } //     }
+<span class="nc" id="L1061">    ED_minlen(e, Math.max(ED_minlen(e), 0));	/* effectively a nop */ //     ED_minlen(e) = MAX(ED_minlen(e), 0);</span>
+<span class="nc" id="L1062">    ED_weight(e, ED_weight(e) + ED_weight(orig) * BACKWARD_PENALTY); //     ED_weight(e) += ED_weight(orig) * BACKWARD_PENALTY;</span>
+<span class="nc" id="L1063">    ED_minlen(f, Math.max(ED_minlen(f), ED_minlen(orig))); //     ED_minlen(f) = MAX(ED_minlen(f), ED_minlen(orig));</span>
+<span class="nc" id="L1064">    ED_weight(f, ED_weight(f) + ED_weight(orig)); //     ED_weight(f) += ED_weight(orig);</span>
+<span class="nc" id="L1065">}</span>
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;compile_edges&quot;, key=&quot;&quot;, definition=&quot;static void compile_edges(graph_t * ug, graph_t * Xg)&quot;)
+private static void compile_edges(Globals zz, ST_Agraph_s ug, ST_Agraph_s Xg) {
+    ST_Agnode_s n; //     node_t *n;
+    ST_Agedge_s e; //     edge_t *e;
+    ST_Agnode_s Xt, Xh; //     node_t *Xt, *Xh;
+    ST_Agraph_s tc, hc; //     graph_t *tc, *hc;
+    /* build edge constraints */
+<span class="fc bfc" id="L1074" title="All 2 branches covered.">    for (n = agfstnode(zz, ug); n!=null; n = agnxtnode(zz, ug, n)) { //     for (n = agfstnode(ug); n; n = agnxtnode(ug, n)) {</span>
+<span class="fc" id="L1075">	Xt = ND_rep(n); // 	Xt = ND_rep(n);</span>
+<span class="fc bfc" id="L1076" title="All 2 branches covered.">	for (e = agfstout(zz, ug, n); e!=null; e = agnxtout(zz, ug, e)) { // 	for (e = agfstout(ug, n); e; e = agnxtout(ug, e)) {</span>
+<span class="pc bpc" id="L1077" title="1 of 2 branches missed.">	    if (is_nonconstraint(zz, e)) // 	    if (is_nonconstraint(e))</span>
+<span class="nc" id="L1078">		continue; // 		continue;</span>
+<span class="fc" id="L1079">	    Xh = ND_rep(find(aghead(e))); // 	    Xh = ND_rep(find(aghead(e)));</span>
+<span class="pc bpc" id="L1080" title="1 of 2 branches missed.">	    if (Xt == Xh) // 	    if (Xt == Xh)</span>
+<span class="nc" id="L1081">		continue; // 		continue;</span>
+<span class="fc" id="L1082">	    tc = ND_clust(agtail(e)); // 	    tc = ND_clust(agtail(e));</span>
+<span class="fc" id="L1083">	    hc = ND_clust(aghead(e)); // 	    hc = ND_clust(aghead(e));</span>
+<span class="fc bfc" id="L1084" title="All 2 branches covered.">	    if (is_internal_to_cluster(e)) { // 	    if (is_internal_to_cluster(e)) {</span>
+		/* determine if graph requires reversed edge */
+<span class="pc bpc" id="L1086" title="1 of 2 branches missed.">		if ((find(agtail(e)) == GD_maxrep(ND_clust(agtail(e)))) // 		if ((find(agtail(e)) == GD_maxrep(ND_clust(agtail(e))))</span>
+<span class="pc bpc" id="L1087" title="1 of 2 branches missed.">		    || (find(aghead(e)) == GD_minrep(ND_clust(aghead(e))))) { // 		    || (find(aghead(e)) == GD_minrep(ND_clust(aghead(e))))) {</span>
+<span class="nc" id="L1088">		    ST_Agnode_s temp = Xt; // 		    node_t *temp = Xt;</span>
+<span class="nc" id="L1089">		    Xt = Xh; // 		    Xt = Xh;</span>
+<span class="nc" id="L1090">		    Xh = temp; // 		    Xh = temp;</span>
+		} // 		}
+<span class="fc" id="L1092">		strong(zz, Xg, Xt, Xh, e); // 		strong(Xg, Xt, Xh, e);</span>
+	    } else { // 	    } else {
+<span class="pc bpc" id="L1094" title="2 of 4 branches missed.">		if (is_a_strong_cluster(zz, tc) || is_a_strong_cluster(zz, hc)) // 		if (is_a_strong_cluster(tc) || is_a_strong_cluster(hc))</span>
+<span class="nc" id="L1095">		    weak(zz, Xg, Xt, Xh, e); // 		    weak(Xg, Xt, Xh, e);</span>
+		else // 		else
+<span class="fc" id="L1097">		    strong(zz, Xg, Xt, Xh, e); // 		    strong(Xg, Xt, Xh, e);</span>
+	    } // 	    }
+	} // 	}
+    } //     }
+<span class="fc" id="L1101">}</span>
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;compile_clusters&quot;, key=&quot;&quot;, definition=&quot;static void compile_clusters(graph_t* g, graph_t* Xg, node_t* top, node_t* bot)&quot;)
+private static void compile_clusters(Globals zz, ST_Agraph_s g, ST_Agraph_s Xg, ST_Agnode_s top, ST_Agnode_s bot) {
+    ST_Agnode_s n; //     node_t *n;
+    ST_Agnode_s rep; //     node_t *rep;
+    ST_Agedge_s e; //     edge_t *e;
+    ST_Agraph_s sub; //     graph_t *sub;
+<span class="pc bpc" id="L1109" title="2 of 4 branches missed.">    if (is_a_cluster(zz, g) &amp;&amp; is_a_strong_cluster(zz, g)) { //     if (is_a_cluster(g) &amp;&amp; is_a_strong_cluster(g)) {</span>
+<span class="nc bnc" id="L1110" title="All 2 branches missed.">	for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { // 	for (n = agfstnode(g); n; n = agnxtnode(g, n)) {</span>
+<span class="nc bnc" id="L1111" title="All 2 branches missed.">	    if (agfstin(zz, g, n) == null) { // 	    if (agfstin(g, n) == 0) {</span>
+<span class="nc" id="L1112">		rep = ND_rep(find(n)); // 		rep = ND_rep(find(n));</span>
+<span class="nc bnc" id="L1113" title="All 2 branches missed.">		if (top == null) top = makeXnode(zz, Xg, TOPNODE); // 		if (!top) top = makeXnode(Xg,TOPNODE);</span>
+<span class="nc" id="L1114">		agedge_Xg(zz, Xg, top, rep); // 		agedge(Xg, top, rep, 0, 1);</span>
+	    } // 	    }
+<span class="nc bnc" id="L1116" title="All 2 branches missed.">	    if (agfstout(zz, g, n) == null) { // 	    if (agfstout(g, n) == 0) {</span>
+<span class="nc" id="L1117">		rep = ND_rep(find(n)); // 		rep = ND_rep(find(n));</span>
+<span class="nc bnc" id="L1118" title="All 2 branches missed.">		if (bot == null)  bot = makeXnode(zz, Xg, BOTNODE); // 		if (!bot)  bot = makeXnode(Xg,BOTNODE);</span>
+<span class="nc" id="L1119">		agedge_Xg(zz, Xg, rep, bot); // 		agedge(Xg, rep, bot, 0, 1);</span>
+	    } // 	    }
+	} // 	}
+<span class="nc bnc" id="L1122" title="All 4 branches missed.">	if (top!=null &amp;&amp; bot!=null) { // 	if (top &amp;&amp; bot) {</span>
+<span class="nc" id="L1123">	    e = agedge_Xg(zz, Xg, top, bot); // 	    e = agedge(Xg, top, bot, 0, 1);</span>
+<span class="nc" id="L1124">	    merge(e, 0, STRONG_CLUSTER_WEIGHT); // 	    merge(e, 0, STRONG_CLUSTER_WEIGHT);</span>
+	} // 	}
+    } //     }
+<span class="fc bfc" id="L1127" title="All 2 branches covered.">    for (sub = agfstsubg(zz, g); sub!=null; sub = agnxtsubg(zz, sub)) //     for (sub = agfstsubg(g); sub; sub = agnxtsubg(sub))</span>
+<span class="fc" id="L1128">	compile_clusters(zz, sub, Xg, top, bot); // 	compile_clusters(sub, Xg, top, bot);</span>
+<span class="fc" id="L1129">}</span>
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;reverse_edge2&quot;, key=&quot;&quot;, definition=&quot;static void reverse_edge2(graph_t * g, edge_t * e)&quot;)
+private static void reverse_edge2(Globals zz, ST_Agraph_s g, ST_Agedge_s e) {
+    ST_Agedge_s rev; //     edge_t *rev;
+<span class="fc" id="L1134">    rev = agfindedge(zz, g, aghead(e), agtail(e)); //     rev = agfindedge(g, aghead(e), agtail(e));</span>
+<span class="pc bpc" id="L1135" title="1 of 2 branches missed.">    if (rev == null) //     if (!rev)</span>
+<span class="fc" id="L1136">	rev = agedge_Xg(zz, g, aghead(e), agtail(e)); // 	rev = agedge(g, aghead(e), agtail(e), 0, 1);</span>
+<span class="fc" id="L1137">    merge(rev, ED_minlen(e), ED_weight(e)); //     merge(rev, ED_minlen(e), ED_weight(e));</span>
+<span class="fc" id="L1138">    agdeledge(zz, g, e); //     agdelete(g, e);</span>
+<span class="fc" id="L1139">}</span>
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;dfs&quot;, key=&quot;&quot;, definition=&quot;static void dfs(graph_t * g, node_t * v)&quot;)
+private static void dfs(Globals zz, ST_Agraph_s g, ST_Agnode_s v) {
+    ST_Agedge_s e, f; //     edge_t *e, *f;
+    ST_Agnode_s w; //     node_t *w;
+<span class="fc bfc" id="L1145" title="All 2 branches covered.">    if (ND_mark(v)!=0) //     if (ND_mark(v))</span>
+<span class="fc" id="L1146">	return; // 	return;</span>
+<span class="fc" id="L1147">    ND_mark(v, true); //     ND_mark(v) = TRUE;</span>
+<span class="fc" id="L1148">    ND_onstack(v, true); //     ND_onstack(v) = TRUE;</span>
+<span class="fc bfc" id="L1149" title="All 2 branches covered.">    for (e = agfstout(zz, g, v); e!=null; e = f) { //     for (e = agfstout(g, v); e; e = f) {</span>
+<span class="fc" id="L1150">	f = agnxtout(zz, g, e); // 	f = agnxtout(g, e);</span>
+<span class="fc" id="L1151">	w = aghead(e); // 	w = aghead(e);</span>
+<span class="fc bfc" id="L1152" title="All 2 branches covered.">	if (ND_onstack(w)) // 	if (ND_onstack(w))</span>
+<span class="fc" id="L1153">	    reverse_edge2(zz, g, e); // 	    reverse_edge2(g, e);</span>
+	else { // 	else {
+<span class="fc bfc" id="L1155" title="All 2 branches covered.">	    if (ND_mark(w) == 0) // 	    if (ND_mark(w) == FALSE)</span>
+<span class="fc" id="L1156">		dfs(zz, g, w); // 		dfs(g, w);</span>
+	} // 	}
+    } //     }
+<span class="fc" id="L1159">    ND_onstack(v, false); //     ND_onstack(v) = FALSE;</span>
+<span class="fc" id="L1160">}</span>
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;break_cycles&quot;, key=&quot;&quot;, definition=&quot;static void break_cycles(graph_t * g)&quot;)
+private static void break_cycles(Globals zz, ST_Agraph_s g) {
+    ST_Agnode_s n; //     node_t *n;
+<span class="fc bfc" id="L1165" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { //     for (n = agfstnode(g); n; n = agnxtnode(g, n))</span>
+<span class="fc" id="L1166">	ND_mark(n, false); // 	ND_mark(n) = ND_onstack(n) = FALSE;</span>
+<span class="fc" id="L1167">	ND_onstack(n, false);</span>
+    }
+<span class="fc bfc" id="L1169" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) //     for (n = agfstnode(g); n; n = agnxtnode(g, n))</span>
+<span class="fc" id="L1170">	dfs(zz, g, n); // 	dfs(g, n);</span>
+<span class="fc" id="L1171">}</span>
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;setMinMax&quot;, key=&quot;&quot;, definition=&quot;static void setMinMax (graph_t* g, int doRoot)&quot;)
+private static void setMinMax(Globals zz, ST_Agraph_s g, boolean doRoot) {
+    int c, v; //     int c, v;
+    ST_Agnode_s n; //     node_t *n;
+<span class="fc" id="L1177">    ST_Agnode_s leader = null; //     node_t* leader;</span>
+      /* Do child clusters */
+<span class="fc bfc" id="L1179" title="All 2 branches covered.">    for (c = 1; c &lt;= GD_n_cluster(g); c++) //     for (c = 1; c &lt;= GD_n_cluster(g); c++)</span>
+<span class="fc" id="L1180">	    setMinMax(zz, GD_clust(g).get_(c), false); // 	    setMinMax(GD_clust(g)[c], 0);</span>
+<span class="pc bpc" id="L1181" title="1 of 4 branches missed.">    if (GD_parent(g) == null &amp;&amp; !doRoot) // root graph //     if (!GD_parent(g) &amp;&amp; !doRoot) // root graph</span>
+<span class="nc" id="L1182">	return; // 	return;</span>
+<span class="fc" id="L1183">    GD_minrank(g, MAXSHORT); //     GD_minrank(g) = MAXSHORT;</span>
+<span class="fc" id="L1184">    GD_maxrank(g, -1); //     GD_maxrank(g) = -1;</span>
+<span class="fc bfc" id="L1185" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { //     for (n = agfstnode(g); n; n = agnxtnode(g, n)) {</span>
+<span class="fc" id="L1186">	v = ND_rank(n); // 	v = ND_rank(n);</span>
+<span class="fc bfc" id="L1187" title="All 2 branches covered.">	if (GD_maxrank(g) &lt; v) // 	if (GD_maxrank(g) &lt; v)</span>
+<span class="fc" id="L1188">	    GD_maxrank(g, v); // 	    GD_maxrank(g) = v;</span>
+<span class="fc bfc" id="L1189" title="All 2 branches covered.">	if (GD_minrank(g) &gt; v) { // 	if (GD_minrank(g) &gt; v) {</span>
+<span class="fc" id="L1190">	    GD_minrank(g, v); // 	    GD_minrank(g) = v;</span>
+<span class="fc" id="L1191">	    leader = n; // 	    leader = n;</span>
+	} // 	}
+    } //     }
+<span class="fc" id="L1194">    GD_leader(g, leader); //     GD_leader(g) = leader;</span>
+<span class="fc" id="L1195">}</span>
+
+/* readout_levels:
+ * Store node rank information in original graph.
+ * Set rank bounds in graph and clusters
+ * Free added data structures.
+ *
+ * rank2 is called with balance=1, which ensures that minrank=0
+ */
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;readout_levels&quot;, key=&quot;&quot;, definition=&quot;static void readout_levels(graph_t * g, graph_t * Xg, int ncc)&quot;)
+private static void readout_levels(Globals zz, ST_Agraph_s g, ST_Agraph_s Xg, int ncc) {
+    ST_Agnode_s n; //     node_t *n;
+    ST_Agnode_s xn; //     node_t *xn;
+<span class="fc" id="L1208">    int[] minrk = null; //     int* minrk = NULL;</span>
+<span class="fc" id="L1209">    boolean doRoot = false; //     int doRoot = 0;</span>
+<span class="fc" id="L1210">    GD_minrank(g, MAXSHORT); //     GD_minrank(g) = MAXSHORT;</span>
+<span class="fc" id="L1211">    GD_maxrank(g, -1); //     GD_maxrank(g) = -1;</span>
+<span class="pc bpc" id="L1212" title="1 of 2 branches missed.">    if (ncc &gt; 1) { //     if (ncc &gt; 1) {</span>
+	int i; // 	int i;
+<span class="fc" id="L1214">	minrk = new int[ncc+1]; // 	minrk = N_NEW(ncc+1,int);</span>
+<span class="fc bfc" id="L1215" title="All 2 branches covered.">	for (i = 1; i &lt;= ncc; i++) // 	for (i = 1; i &lt;= ncc; i++)</span>
+<span class="fc" id="L1216">	    minrk[i] = MAXSHORT; // 	    minrk[i] = MAXSHORT;</span>
+    } //     }
+<span class="fc bfc" id="L1218" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { //     for (n = agfstnode(g); n; n = agnxtnode(g, n)) {</span>
+<span class="fc" id="L1219">	xn = ND_rep(find(n)); // 	xn = ND_rep(find(n));</span>
+<span class="fc" id="L1220">	ND_rank(n, ND_rank(xn)); // 	ND_rank(n) = ND_rank(xn);</span>
+<span class="fc bfc" id="L1221" title="All 2 branches covered.">	if (GD_maxrank(g) &lt; ND_rank(n)) // 	if (GD_maxrank(g) &lt; ND_rank(n))</span>
+<span class="fc" id="L1222">	    GD_maxrank(g, ND_rank(n)); // 	    GD_maxrank(g) = ND_rank(n);</span>
+<span class="fc bfc" id="L1223" title="All 2 branches covered.">	if (GD_minrank(g) &gt; ND_rank(n)) // 	if (GD_minrank(g) &gt; ND_rank(n))</span>
+<span class="fc" id="L1224">	    GD_minrank(g, ND_rank(n)); // 	    GD_minrank(g) = ND_rank(n);</span>
+<span class="pc bpc" id="L1225" title="1 of 2 branches missed.">	if (minrk!=null) { // 	if (minrk) {</span>
+<span class="fc" id="L1226">	    ND_comp(n, ND_comp(xn)); // 	    ND_comp(n) = ND_comp(xn);</span>
+<span class="fc" id="L1227">	    minrk[ND_comp(n)] = Math.min(minrk[ND_comp(n)],ND_rank(n)); // 	    minrk[ND_comp(n)] = MIN(minrk[ND_comp(n)],ND_rank(n));</span>
+	} // 	}
+    } //     }
+<span class="pc bpc" id="L1230" title="1 of 2 branches missed.">    if (minrk!=null) { //     if (minrk) {</span>
+<span class="fc bfc" id="L1231" title="All 2 branches covered.">	for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) // 	for (n = agfstnode(g); n; n = agnxtnode(g, n))</span>
+<span class="fc" id="L1232">	    ND_rank(n, ND_rank(n) - minrk[ND_comp(n)]); // 	    ND_rank(n) -= minrk[ND_comp(n)];</span>
+	/* Non-uniform shifting, so recompute maxrank/minrank of root graph */
+<span class="fc" id="L1234">	doRoot = true; // 	doRoot = 1;</span>
+    } //     }
+<span class="nc bnc" id="L1236" title="All 2 branches missed.">    else if (GD_minrank(g) &gt; 0) {  /* should never happen */ //     else if (GD_minrank(g) &gt; 0) {</span>
+<span class="nc" id="L1237">	int delta = GD_minrank(g); // 	int delta = GD_minrank(g);</span>
+<span class="nc bnc" id="L1238" title="All 2 branches missed.">	for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) // 	for (n = agfstnode(g); n; n = agnxtnode(g, n))</span>
+<span class="nc" id="L1239">	    ND_rank(n, ND_rank(n) - delta); // 	    ND_rank(n) -= delta;</span>
+<span class="nc" id="L1240">	GD_minrank(g, GD_minrank(g) - delta); // 	GD_minrank(g) -= delta;</span>
+<span class="nc" id="L1241">	GD_maxrank(g, GD_maxrank(g) - delta); // 	GD_maxrank(g) -= delta;</span>
+    } //     }
+<span class="fc" id="L1243">    setMinMax(zz, g, doRoot); //     setMinMax(g, doRoot);</span>
+    /* release fastgraph memory from Xg */
+<span class="fc bfc" id="L1245" title="All 2 branches covered.">    for (n = agfstnode(zz, Xg); n!=null; n = agnxtnode(zz, Xg, n)) { //     for (n = agfstnode(Xg); n; n = agnxtnode(Xg, n)) {</span>
+<span class="fc" id="L1246">	free_list(ND_in(n)); // 	free_list(ND_in(n));</span>
+<span class="fc" id="L1247">	free_list(ND_out(n)); // 	free_list(ND_out(n));</span>
+    } //     }
+    //     free(ND_alg(agfstnode(g)));
+<span class="fc bfc" id="L1250" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { //     for (n = agfstnode(g); n; n = agnxtnode(g, n)) {</span>
+<span class="fc" id="L1251">	ND_alg(n, null); // 	ND_alg(n) = NULL;</span>
+    } //     }
+<span class="fc" id="L1253">}</span>
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;dfscc&quot;, key=&quot;&quot;, definition=&quot;static void dfscc(graph_t * g, node_t * n, int cc)&quot;)
+private static void dfscc(Globals zz, ST_Agraph_s g, ST_Agnode_s n, int cc) {
+    ST_Agedge_s e; //     edge_t *e;
+<span class="fc bfc" id="L1258" title="All 2 branches covered.">    if (ND_comp(n) == 0) { //     if (ND_comp(n) == 0) {</span>
+<span class="fc" id="L1259">	ND_comp(n, cc); // 	ND_comp(n) = cc;</span>
+<span class="fc bfc" id="L1260" title="All 2 branches covered.">	for (e = agfstout(zz, g, n); e!=null; e = agnxtout(zz, g, e)) // 	for (e = agfstout(g, n); e; e = agnxtout(g, e))</span>
+<span class="fc" id="L1261">	    dfscc(zz, g, aghead(e), cc); // 	    dfscc(g, aghead(e), cc);</span>
+<span class="fc bfc" id="L1262" title="All 2 branches covered.">	for (e = agfstin(zz, g, n); e!=null; e = agnxtin(zz, g, e)) // 	for (e = agfstin(g, n); e; e = agnxtin(g, e))</span>
+<span class="fc" id="L1263">	    dfscc(zz, g, agtail(e), cc); // 	    dfscc(g, agtail(e), cc);</span>
+    } //     }
+<span class="fc" id="L1265">}</span>
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;connect_components&quot;, key=&quot;&quot;, definition=&quot;static int connect_components(graph_t * g)&quot;)
+private static int connect_components(Globals zz, ST_Agraph_s g) {
+<span class="fc" id="L1269">    int cc = 0; //     int cc = 0;</span>
+    ST_Agnode_s n; //     node_t *n;
+<span class="fc bfc" id="L1271" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) //     for (n = agfstnode(g); n; n = agnxtnode(g, n))</span>
+<span class="fc" id="L1272">	ND_comp(n, 0); // 	ND_comp(n) = 0;</span>
+<span class="fc bfc" id="L1273" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) //     for (n = agfstnode(g); n; n = agnxtnode(g, n))</span>
+<span class="fc bfc" id="L1274" title="All 2 branches covered.">	if (ND_comp(n) == 0) // 	if (ND_comp(n) == 0)</span>
+<span class="fc" id="L1275">	    dfscc(zz, g, n, ++cc); // 	    dfscc(g, n, ++cc);</span>
+<span class="pc bpc" id="L1276" title="1 of 2 branches missed.">    if (cc &gt; 1) { //     if (cc &gt; 1) {</span>
+<span class="fc" id="L1277">	ST_Agnode_s root = makeXnode(zz, g, ROOT); // 	node_t *root = makeXnode(g, ROOT);</span>
+<span class="fc" id="L1278">	int ncc = 1; // 	int ncc = 1;</span>
+<span class="fc bfc" id="L1279" title="All 2 branches covered.">	for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { // 	for (n = agfstnode(g); n; n = agnxtnode(g, n)) {</span>
+<span class="fc bfc" id="L1280" title="All 2 branches covered.">	    if (ND_comp(n) == ncc) { // 	    if (ND_comp(n) == ncc) {</span>
+<span class="fc" id="L1281">		agedge_Xg(zz, g, root, n); // 		(void) agedge(g, root, n, 0, 1);</span>
+<span class="fc" id="L1282">		ncc++; // 		ncc++;</span>
+	    } // 	    }
+	} // 	}
+    } //     }
+<span class="fc" id="L1286">    return (cc); //     return (cc);</span>
+}
+
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;add_fast_edges&quot;, key=&quot;&quot;, definition=&quot;static void add_fast_edges (graph_t * g)&quot;)
+private static void add_fast_edges(Globals zz, ST_Agraph_s g) {
+    ST_Agnode_s n; //     node_t *n;
+    ST_Agedge_s e; //     edge_t *e;
+<span class="fc bfc" id="L1293" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) { //     for (n = agfstnode(g); n; n = agnxtnode(g, n)) {</span>
+<span class="fc bfc" id="L1294" title="All 2 branches covered.">	for (e = agfstout(zz, g, n); e!=null; e = agnxtout(zz, g, e)) { // 	for (e = agfstout(g, n); e; e = agnxtout(g, e)) {</span>
+<span class="fc" id="L1295">	    elist_append(e, ND_out(n)); // 	    elist_append(e, ND_out(n));</span>
+<span class="fc" id="L1296">	    elist_append(e, ND_in(aghead(e))); // 	    elist_append(e, ND_in(aghead(e)));</span>
+	} // 	}
+    } //     }
+<span class="fc" id="L1299">}</span>
+
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/rank.c&quot;, name=&quot;dot2_rank&quot;, key=&quot;590k5zi3mrpwbc3lib0w3rmr2&quot;, definition=&quot;void dot2_rank(graph_t * g, aspect_t* asp)&quot;)
-public static Object dot2_rank(Object... arg_) {
-<span class="nc" id="L747">UNSUPPORTED(&quot;d8gu9ua6rerpv9vz9ctco1ca2&quot;); // void dot2_rank(graph_t * g, aspect_t* asp)</span>
-<span class="nc" id="L748">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
-<span class="nc" id="L749">UNSUPPORTED(&quot;23k65agnd27tv4ix9teds9e2t&quot;); //     int ssize;</span>
-<span class="nc" id="L750">UNSUPPORTED(&quot;dx1unsp79t4ji8dh8idt48jrc&quot;); //     int ncc, maxiter = INT_MAX;</span>
-<span class="nc" id="L751">UNSUPPORTED(&quot;8yytudftst76763qgnjebkzhm&quot;); //     char *s;</span>
-<span class="nc" id="L752">UNSUPPORTED(&quot;dxlxz9md3d6r12wog4x5sc7td&quot;); //     graph_t *Xg;</span>
-<span class="nc" id="L753">UNSUPPORTED(&quot;hibhvgkp511r6u6ips8yb0un&quot;); //     Last_node = NULL;</span>
-<span class="nc" id="L754">UNSUPPORTED(&quot;ey4p0fjtw4ac18jh9svmzjs23&quot;); //     Xg = agopen(&quot;level assignment constraints&quot;, Agstrictdirected, 0);</span>
-<span class="nc" id="L755">UNSUPPORTED(&quot;e4j7z7nfe33svydzyn4w6abcy&quot;); //     agbindrec(Xg,&quot;level graph rec&quot;,sizeof(Agraphinfo_t),NOT(0));</span>
-<span class="nc" id="L756">UNSUPPORTED(&quot;4j4bkw2k5v7xlf7ycqcrz8qip&quot;); //     agpushdisc(Xg,&amp;mydisc,infosizes);</span>
-<span class="nc" id="L757">UNSUPPORTED(&quot;d4pjn5ef0ywzmhe2fshhm8bvn&quot;); //     edgelabel_ranks(g);</span>
-<span class="nc" id="L758">UNSUPPORTED(&quot;e0rdg08m66a12fiixgkjnyrbj&quot;); //     if ((s = agget(g, &quot;nslimit1&quot;)))</span>
-<span class="nc" id="L759">UNSUPPORTED(&quot;9tp2zk1tsr4ce9rwsr0is9u3o&quot;); // 	maxiter = atof(s) * agnnodes(g);</span>
-<span class="nc" id="L760">UNSUPPORTED(&quot;div10atae09n36x269sl208r1&quot;); //     else</span>
-<span class="nc" id="L761">UNSUPPORTED(&quot;dapt7hf1vwq593la2oydyrv27&quot;); // 	maxiter = INT_MAX;</span>
-<span class="nc" id="L762">UNSUPPORTED(&quot;62k95fm4s1z2wzcyg28ir0x7u&quot;); //     compile_samerank(g, 0);</span>
-<span class="nc" id="L763">UNSUPPORTED(&quot;bh9imh5owlj1c9ad7mime392x&quot;); //     compile_nodes(g, Xg);</span>
-<span class="nc" id="L764">UNSUPPORTED(&quot;3kxtahvovojtzi6qqnrricpoo&quot;); //     compile_edges(g, Xg);</span>
-<span class="nc" id="L765">UNSUPPORTED(&quot;9twf7u3r2hzeic9w0gmvh10bc&quot;); //     compile_clusters(g, Xg, 0, 0);</span>
-<span class="nc" id="L766">UNSUPPORTED(&quot;cwrov5g30logh4g9omvkblonh&quot;); //     break_cycles(Xg);</span>
-<span class="nc" id="L767">UNSUPPORTED(&quot;3ficrpbhiwichejg6n1hshz7k&quot;); //     ncc = connect_components(Xg);</span>
-<span class="nc" id="L768">UNSUPPORTED(&quot;9x72se4xuqwfv27jlqpmivrwb&quot;); //     add_fast_edges (Xg);</span>
-<span class="nc" id="L769">UNSUPPORTED(&quot;2yazmwrpb1ni51wuck3ruvi2j&quot;); //     if (asp) {</span>
-<span class="nc" id="L770">UNSUPPORTED(&quot;8ow3lzc6gh107g9bcn4szm7hj&quot;); // 	init_UF_size(Xg);</span>
-<span class="nc" id="L771">UNSUPPORTED(&quot;9503vlimf1i2zv76ua88ooepc&quot;); // 	initEdgeTypes(Xg);</span>
-<span class="nc" id="L772">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
-<span class="nc" id="L773">UNSUPPORTED(&quot;b65fc1791mzxccp9zzxi8vk12&quot;); //     if ((s = agget(g, &quot;searchsize&quot;)))</span>
-<span class="nc" id="L774">UNSUPPORTED(&quot;aqd144wenl3zq15bwc41u9aha&quot;); // 	ssize = atoi(s);</span>
-<span class="nc" id="L775">UNSUPPORTED(&quot;div10atae09n36x269sl208r1&quot;); //     else</span>
-<span class="nc" id="L776">UNSUPPORTED(&quot;2n4z8w1w3il45lik0kraspkud&quot;); // 	ssize = -1;</span>
-<span class="nc" id="L777">UNSUPPORTED(&quot;aotd35u0hficqt6hlkw8xof03&quot;); //     rank2(Xg, 1, maxiter, ssize);</span>
-<span class="nc" id="L778">UNSUPPORTED(&quot;4x9mvgxbdou6xj4n98rwzucgi&quot;); // /* fastgr(Xg); */</span>
-<span class="nc" id="L779">UNSUPPORTED(&quot;8un6x92pzddrzsnq8y95af4m6&quot;); //     readout_levels(g, Xg, ncc);</span>
-<span class="nc" id="L780">UNSUPPORTED(&quot;6rs6sp7mefzzbf02kfmvycnaq&quot;); //     agclose(Xg);</span>
-<span class="nc" id="L781">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
-
-<span class="nc" id="L783">throw new UnsupportedOperationException();</span>
+public static void dot2_rank(Globals zz, ST_Agraph_s g, ST_aspect_t asp) {
+<span class="fc" id="L1303">ENTERING(&quot;590k5zi3mrpwbc3lib0w3rmr2&quot;,&quot;dot2_rank&quot;);</span>
+try {
+    int ssize; //     int ssize;
+<span class="fc" id="L1306">    int ncc, maxiter = Integer.MAX_VALUE; //     int ncc, maxiter = INT_MAX;</span>
+    CString s; //     char *s;
+    ST_Agraph_s Xg; //     graph_t *Xg;
+<span class="fc" id="L1309">    zz.Last_node = null; //     Last_node = NULL;</span>
+<span class="fc" id="L1310">    Xg = agopen(zz, new CString(&quot;level assignment constraints&quot;), zz.Agstrictdirected, null); //     Xg = agopen(&quot;level assignment constraints&quot;, Agstrictdirected, 0);</span>
+<span class="fc" id="L1311">    agbindrec(zz, Xg, new CString(&quot;level graph rec&quot;), new size_t(ZType.ST_Agraphinfo_t), true); //     agbindrec(Xg,&quot;level graph rec&quot;,sizeof(Agraphinfo_t),TRUE);</span>
+    //     agpushdisc(Xg,&amp;mydisc,infosizes);
+    // (the node and edge records are bound by makeXnode and agedge_Xg)
+<span class="fc" id="L1314">    edgelabel_ranks(zz, g); //     edgelabel_ranks(g);</span>
+<span class="pc bpc" id="L1315" title="1 of 2 branches missed.">    if ((s = agget(zz, g, new CString(&quot;nslimit1&quot;)))!=null) //     if ((s = agget(g, &quot;nslimit1&quot;)))</span>
+<span class="nc" id="L1316">	maxiter = (int) (atof(s) * agnnodes(g)); // 	maxiter = atof(s) * agnnodes(g);</span>
+    else //     else
+<span class="fc" id="L1318">	maxiter = Integer.MAX_VALUE; // 	maxiter = INT_MAX;</span>
+<span class="fc" id="L1319">    compile_samerank(zz, g, null); //     compile_samerank(g, 0);</span>
+<span class="fc" id="L1320">    compile_nodes(zz, g, Xg); //     compile_nodes(g, Xg);</span>
+<span class="fc" id="L1321">    compile_edges(zz, g, Xg); //     compile_edges(g, Xg);</span>
+<span class="fc" id="L1322">    compile_clusters(zz, g, Xg, null, null); //     compile_clusters(g, Xg, 0, 0);</span>
+<span class="fc" id="L1323">    break_cycles(zz, Xg); //     break_cycles(Xg);</span>
+<span class="fc" id="L1324">    ncc = connect_components(zz, Xg); //     ncc = connect_components(Xg);</span>
+<span class="fc" id="L1325">    add_fast_edges (zz, Xg); //     add_fast_edges (Xg);</span>
+<span class="pc bpc" id="L1326" title="1 of 2 branches missed.">    if (asp!=null) { //     if (asp) {</span>
+<span class="nc" id="L1327">UNSUPPORTED(&quot;8ow3lzc6gh107g9bcn4szm7hj&quot;); // 	init_UF_size(Xg);</span>
+<span class="nc" id="L1328">UNSUPPORTED(&quot;9503vlimf1i2zv76ua88ooepc&quot;); // 	initEdgeTypes(Xg);</span>
+    } //     }
+<span class="pc bpc" id="L1330" title="1 of 2 branches missed.">    if ((s = agget(zz, g, new CString(&quot;searchsize&quot;)))!=null) //     if ((s = agget(g, &quot;searchsize&quot;)))</span>
+<span class="nc" id="L1331">	ssize = atoi(s); // 	ssize = atoi(s);</span>
+    else //     else
+<span class="fc" id="L1333">	ssize = -1; // 	ssize = -1;</span>
+<span class="fc" id="L1334">    rank2(zz, Xg, 1, maxiter, ssize); //     rank2(Xg, 1, maxiter, ssize);</span>
+/* fastgr(Xg); */
+<span class="fc" id="L1336">    readout_levels(zz, g, Xg, ncc); //     readout_levels(g, Xg, ncc);</span>
+    //     agclose(Xg);
+    // (Xg is left to the garbage collector)
+} finally {
+<span class="fc" id="L1340">LEAVING(&quot;590k5zi3mrpwbc3lib0w3rmr2&quot;,&quot;dot2_rank&quot;);</span>
 }
+<span class="fc" id="L1342">}</span>
+
 
 
 }

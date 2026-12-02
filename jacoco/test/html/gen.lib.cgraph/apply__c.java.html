@@ -44,6 +44,9 @@
  *
  */
 package gen.lib.cgraph;
+import static gen.lib.cgraph.edge__c.agsubedge;
+import static gen.lib.cgraph.node__c.agsubnode;
+import static gen.lib.cgraph.obj__c.agraphof;
 import static gen.lib.cgraph.subg__c.agfstsubg;
 import static gen.lib.cgraph.subg__c.agnxtsubg;
 import static smetana.core.Macro.AGINEDGE;
@@ -56,6 +59,8 @@ import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
+import h.ST_Agedge_s;
+import h.ST_Agnode_s;
 import h.ST_Agobj_s;
 import h.ST_Agraph_s;
 import smetana.core.CFunction;
@@ -63,24 +68,48 @@ import smetana.core.CFunctionAbstract;
 import smetana.core.Globals;
 import smetana.core.__ptr__;
 
-<span class="nc" id="L66">public class apply__c {</span>
+<span class="nc" id="L71">public class apply__c {</span>
 
 
 
 
-<span class="fc" id="L71">public static CFunction subgraph_search = new CFunctionAbstract(&quot;subgraph_search&quot;) {</span>
+// Ported from lib/cgraph/apply.c for dot2_rank (newrank=true), which deletes
+// nodes and edges.
+<span class="fc" id="L78">public static CFunction subnode_search = new CFunctionAbstract(&quot;subnode_search&quot;) {</span>
+	public Object exe(Globals zz, Object... args) {
+<span class="fc" id="L80">		return subnode_search(zz, (ST_Agraph_s) args[0], (ST_Agobj_s) args[1]);</span>
+	}};
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/apply.c&quot;, name=&quot;subnode_search&quot;, key=&quot;&quot;, definition=&quot;static Agobj_t *subnode_search(Agraph_t * sub, Agobj_t * n)&quot;)
+public static ST_Agobj_s subnode_search(Globals zz, ST_Agraph_s sub, ST_Agobj_s n) {
+<span class="fc bfc" id="L84" title="All 2 branches covered.">    if (agraphof(n) == sub) //     if (agraphof(n) == sub)</span>
+<span class="fc" id="L85">	return n; // 	return n;</span>
+<span class="fc" id="L86">    return agsubnode(zz, sub, (ST_Agnode_s) n, false); //     return (Agobj_t *) agsubnode(sub, (Agnode_t *) n, FALSE);</span>
+}
+
+<span class="fc" id="L89">public static CFunction subedge_search = new CFunctionAbstract(&quot;subedge_search&quot;) {</span>
+	public Object exe(Globals zz, Object... args) {
+<span class="fc" id="L91">		return subedge_search(zz, (ST_Agraph_s) args[0], (ST_Agobj_s) args[1]);</span>
+	}};
+@Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/apply.c&quot;, name=&quot;subedge_search&quot;, key=&quot;&quot;, definition=&quot;static Agobj_t *subedge_search(Agraph_t * sub, Agobj_t * e)&quot;)
+public static ST_Agobj_s subedge_search(Globals zz, ST_Agraph_s sub, ST_Agobj_s e) {
+<span class="pc bpc" id="L95" title="1 of 2 branches missed.">    if (agraphof(e) == sub) //     if (agraphof(e) == sub)</span>
+<span class="fc" id="L96">	return e; // 	return e;</span>
+<span class="nc" id="L97">    return agsubedge(zz, sub, (ST_Agedge_s) e, false); //     return (Agobj_t *) agsubedge(sub, (Agedge_t *) e, FALSE);</span>
+}
+
+<span class="fc" id="L100">public static CFunction subgraph_search = new CFunctionAbstract(&quot;subgraph_search&quot;) {</span>
 	
 	public Object exe(Globals zz, Object... args) {
-<span class="fc" id="L74">		return subgraph_search((ST_Agraph_s)args[0], (ST_Agobj_s)args[1]);</span>
+<span class="fc" id="L103">		return subgraph_search((ST_Agraph_s)args[0], (ST_Agobj_s)args[1]);</span>
 	}};
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/apply.c&quot;, name=&quot;&quot;, key=&quot;95y4aknoddh42lieikrb72vxw&quot;, definition=&quot;static Agobj_t *subgraph_search(Agraph_t * sub, Agobj_t * g)&quot;)
 public static ST_Agobj_s subgraph_search(ST_Agraph_s sub, ST_Agobj_s g) {
-<span class="fc" id="L79">ENTERING(&quot;95y4aknoddh42lieikrb72vxw&quot;,&quot;subgraph_search&quot;);</span>
+<span class="fc" id="L108">ENTERING(&quot;95y4aknoddh42lieikrb72vxw&quot;,&quot;subgraph_search&quot;);</span>
 try {
-<span class="fc" id="L81">    return (ST_Agobj_s) sub.base;</span>
+<span class="fc" id="L110">    return (ST_Agobj_s) sub.base;</span>
 } finally {
-<span class="fc" id="L83">LEAVING(&quot;95y4aknoddh42lieikrb72vxw&quot;,&quot;subgraph_search&quot;);</span>
+<span class="fc" id="L112">LEAVING(&quot;95y4aknoddh42lieikrb72vxw&quot;,&quot;subgraph_search&quot;);</span>
 }
 }
 
@@ -92,22 +121,22 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/apply.c&quot;, name=&quot;rec_apply&quot;, key=&quot;8s9l15wqucf1glmbeb6fmya8e&quot;, definition=&quot;static void rec_apply(Agraph_t * g, Agobj_t * obj, agobjfn_t fn, void *arg, 		      agobjsearchfn_t objsearch, int preorder)&quot;)
 public static void rec_apply(Globals zz, ST_Agraph_s g, ST_Agobj_s obj, CFunction fn, __ptr__ arg, CFunction objsearch, boolean preorder) {
-<span class="fc" id="L95">ENTERING(&quot;8s9l15wqucf1glmbeb6fmya8e&quot;,&quot;rec_apply&quot;);</span>
+<span class="fc" id="L124">ENTERING(&quot;8s9l15wqucf1glmbeb6fmya8e&quot;,&quot;rec_apply&quot;);</span>
 try {
     ST_Agraph_s sub;
     ST_Agobj_s subobj;
-<span class="pc bpc" id="L99" title="1 of 2 branches missed.">    if (preorder)</span>
-<span class="fc" id="L100">	fn.exe(zz, g, obj, arg);</span>
-<span class="fc bfc" id="L101" title="All 2 branches covered.">    for (sub = agfstsubg(zz, g); sub!=null; sub = agnxtsubg(zz, sub)) {</span>
-<span class="pc bpc" id="L102" title="1 of 2 branches missed.">    if ((subobj = (ST_Agobj_s) objsearch.exe(zz, sub, obj))!=null)</span>
-<span class="fc" id="L103">	    rec_apply(zz, sub, subobj, fn, arg, objsearch, preorder);</span>
+<span class="fc bfc" id="L128" title="All 2 branches covered.">    if (preorder)</span>
+<span class="fc" id="L129">	fn.exe(zz, g, obj, arg);</span>
+<span class="fc bfc" id="L130" title="All 2 branches covered.">    for (sub = agfstsubg(zz, g); sub!=null; sub = agnxtsubg(zz, sub)) {</span>
+<span class="fc bfc" id="L131" title="All 2 branches covered.">    if ((subobj = (ST_Agobj_s) objsearch.exe(zz, sub, obj))!=null)</span>
+<span class="fc" id="L132">	    rec_apply(zz, sub, subobj, fn, arg, objsearch, preorder);</span>
     }
-<span class="pc bpc" id="L105" title="1 of 2 branches missed.">    if (!preorder)</span>
-<span class="nc" id="L106">	fn.exe(zz, g, obj, arg);</span>
+<span class="fc bfc" id="L134" title="All 2 branches covered.">    if (!preorder)</span>
+<span class="fc" id="L135">	fn.exe(zz, g, obj, arg);</span>
 } finally {
-<span class="fc" id="L108">LEAVING(&quot;8s9l15wqucf1glmbeb6fmya8e&quot;,&quot;rec_apply&quot;);</span>
+<span class="fc" id="L137">LEAVING(&quot;8s9l15wqucf1glmbeb6fmya8e&quot;,&quot;rec_apply&quot;);</span>
 }
-<span class="fc" id="L110">}</span>
+<span class="fc" id="L139">}</span>
 
 
 
@@ -117,36 +146,36 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/apply.c&quot;, name=&quot;agapply&quot;, key=&quot;9hqql178zpl8iudlf6sgnv7aj&quot;, definition=&quot;int agapply(Agraph_t * g, Agobj_t * obj, agobjfn_t fn, void *arg, 	    int preorder)&quot;)
 public static int agapply(Globals zz, ST_Agraph_s g, ST_Agobj_s obj, CFunction fn, __ptr__ arg, boolean preorder) {
-<span class="fc" id="L120">ENTERING(&quot;9hqql178zpl8iudlf6sgnv7aj&quot;,&quot;agapply&quot;);</span>
+<span class="fc" id="L149">ENTERING(&quot;9hqql178zpl8iudlf6sgnv7aj&quot;,&quot;agapply&quot;);</span>
 try {
 	ST_Agobj_s subobj;
-<span class="fc" id="L123">    CFunction objsearch=null;</span>
-<span class="pc bpc" id="L124" title="3 of 4 branches missed.">    switch (obj.tag.objtype) {</span>
+<span class="fc" id="L152">    CFunction objsearch=null;</span>
+<span class="pc bpc" id="L153" title="1 of 4 branches missed.">    switch (obj.tag.objtype) {</span>
     case AGRAPH:
-<span class="fc" id="L126"> 	objsearch = apply__c.subgraph_search;</span>
-<span class="fc" id="L127">	break;</span>
+<span class="fc" id="L155"> 	objsearch = apply__c.subgraph_search;</span>
+<span class="fc" id="L156">	break;</span>
     case AGNODE:
-<span class="nc" id="L129">UNSUPPORTED(&quot;arkoj4niyfqe213zut6szzeji&quot;); // 	objsearch = subnode_search;</span>
-<span class="nc" id="L130">	break;</span>
+<span class="fc" id="L158">	objsearch = apply__c.subnode_search; // 	objsearch = subnode_search;</span>
+<span class="fc" id="L159">	break;</span>
     case AGOUTEDGE:
     case AGINEDGE:
-<span class="nc" id="L133">UNSUPPORTED(&quot;3h8kzrrsobdp839772gupdrbf&quot;); // 	objsearch = subedge_search;</span>
-<span class="nc" id="L134">	break;</span>
+<span class="fc" id="L162">	objsearch = apply__c.subedge_search; // 	objsearch = subedge_search;</span>
+<span class="fc" id="L163">	break;</span>
     default:
-<span class="nc" id="L136">UNSUPPORTED(&quot;2pc67byzirrkhe1cmdoguh6i1&quot;); // 	agerr(AGERR, &quot;agapply: unknown object type %d\n&quot;, AGTYPE(obj));</span>
-<span class="nc" id="L137">UNSUPPORTED(&quot;8d9xfgejx5vgd6shva5wk5k06&quot;); // 	return -1;</span>
+<span class="nc" id="L165">UNSUPPORTED(&quot;2pc67byzirrkhe1cmdoguh6i1&quot;); // 	agerr(AGERR, &quot;agapply: unknown object type %d\n&quot;, AGTYPE(obj));</span>
+<span class="nc" id="L166">UNSUPPORTED(&quot;8d9xfgejx5vgd6shva5wk5k06&quot;); // 	return -1;</span>
 	break;
     }
-<span class="pc bpc" id="L140" title="1 of 2 branches missed.">    if ((subobj = (ST_Agobj_s) objsearch.exe(zz, g, obj))!=null) {</span>
-<span class="fc" id="L141">	rec_apply(zz, g, subobj, fn, arg, objsearch, preorder);</span>
-<span class="fc" id="L142">	return 0;</span>
+<span class="pc bpc" id="L169" title="1 of 2 branches missed.">    if ((subobj = (ST_Agobj_s) objsearch.exe(zz, g, obj))!=null) {</span>
+<span class="fc" id="L170">	rec_apply(zz, g, subobj, fn, arg, objsearch, preorder);</span>
+<span class="fc" id="L171">	return 0;</span>
     } else
-<span class="nc" id="L144">UNSUPPORTED(&quot;8d9xfgejx5vgd6shva5wk5k06&quot;); // 	return -1;</span>
-<span class="nc" id="L145">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
+<span class="nc" id="L173">UNSUPPORTED(&quot;8d9xfgejx5vgd6shva5wk5k06&quot;); // 	return -1;</span>
+<span class="nc" id="L174">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
 
-<span class="nc" id="L147">throw new UnsupportedOperationException();</span>
+<span class="nc" id="L176">throw new UnsupportedOperationException();</span>
 } finally {
-<span class="fc" id="L149">LEAVING(&quot;9hqql178zpl8iudlf6sgnv7aj&quot;,&quot;agapply&quot;);</span>
+<span class="fc" id="L178">LEAVING(&quot;9hqql178zpl8iudlf6sgnv7aj&quot;,&quot;agapply&quot;);</span>
 }
 }
 

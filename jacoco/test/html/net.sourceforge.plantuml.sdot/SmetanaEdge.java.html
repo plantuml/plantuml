@@ -144,10 +144,10 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 <span class="fc" id="L144">		ug.startGroup(group);</span>
 
 <span class="fc bfc" id="L146" title="All 2 branches covered.">		final DotPath dotPath = orthogonalPath == null ? getDisplayedPath(ug.getStringBounder()) : orthogonalPath.copy();</span>
-<span class="fc bfc" id="L147" title="All 2 branches covered.">		if (dotPath == null) {</span>
+<span class="pc bpc" id="L147" title="1 of 2 branches missed.">		if (dotPath == null) {</span>
 			// The layout dropped this edge: its labels have no meaningful position.
-<span class="fc" id="L149">			ug.closeGroup();</span>
-<span class="fc" id="L150">			return;</span>
+<span class="nc" id="L149">			ug.closeGroup();</span>
+<span class="nc" id="L150">			return;</span>
 		}
 <span class="pc bpc" id="L152" title="1 of 2 branches missed.">		if (dotPath != null) {</span>
 <span class="fc" id="L153">			final Style styleLine = getStyle();</span>
@@ -198,13 +198,13 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 
 	private DotPath getMirroredPath() {
 <span class="fc" id="L200">		final DotPath path = getDotPathInternal();</span>
-<span class="pc bpc" id="L201" title="1 of 4 branches missed.">		return path == null || ymirror == null ? path : ymirror.getMirrored(path);</span>
+<span class="pc bpc" id="L201" title="2 of 4 branches missed.">		return path == null || ymirror == null ? path : ymirror.getMirrored(path);</span>
 	}
 
 	private DotPath getDisplayedPath(StringBounder stringBounder) {
 <span class="fc" id="L205">		DotPath dotPath = getMirroredPath();</span>
-<span class="fc bfc" id="L206" title="All 2 branches covered.">		if (dotPath == null)</span>
-<span class="fc" id="L207">			return null;</span>
+<span class="pc bpc" id="L206" title="1 of 2 branches missed.">		if (dotPath == null)</span>
+<span class="nc" id="L207">			return null;</span>
 
 <span class="fc" id="L209">		RectangleArea rectangleArea1 = null;</span>
 <span class="fc" id="L210">		RectangleArea rectangleArea2 = null;</span>
@@ -633,8 +633,8 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 <span class="fc" id="L633">		final ST_splines splines = data.spl;</span>
 		// Like Graphviz, the layout can leave an edge without any spline (after
 		// &quot;trouble in init_rank&quot; on graphs with nested clusters): it is not drawn.
-<span class="pc bpc" id="L636" title="1 of 4 branches missed.">		if (splines == null || splines.size == 0)</span>
-<span class="fc" id="L637">			return null;</span>
+<span class="pc bpc" id="L636" title="2 of 4 branches missed.">		if (splines == null || splines.size == 0)</span>
+<span class="nc" id="L637">			return null;</span>
 
 <span class="fc" id="L639">		DotPath dotPath = new DotPath();</span>
 <span class="fc" id="L640">		final ST_bezier beziers = (ST_bezier) splines.list.get__(0);</span>

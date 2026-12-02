@@ -106,14 +106,17 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static <a href="../../../smetana/core/CFunction.html" title="interface in smetana.core">CFunction</a></code></div>
-<div class="col-second even-row-color"><code><a href="#agsubnodeidcmpf" class="member-name-link">agsubnodeidcmpf</a></code></div>
+<div class="col-second even-row-color"><code><a href="#agdelnodeimage" class="member-name-link">agdelnodeimage</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code>static <a href="../../../smetana/core/CFunction.html" title="interface in smetana.core">CFunction</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#agsubnodeseqcmpf" class="member-name-link">agsubnodeseqcmpf</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#agsubnodeidcmpf" class="member-name-link">agsubnodeidcmpf</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code>static <a href="../../../smetana/core/CFunction.html" title="interface in smetana.core">CFunction</a></code></div>
-<div class="col-second even-row-color"><code><a href="#free_subnode" class="member-name-link">free_subnode</a></code></div>
+<div class="col-second even-row-color"><code><a href="#agsubnodeseqcmpf" class="member-name-link">agsubnodeseqcmpf</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static <a href="../../../smetana/core/CFunction.html" title="interface in smetana.core">CFunction</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#free_subnode" class="member-name-link">free_subnode</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -141,6 +144,17 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#agdelnode(smetana.core.Globals,h.ST_Agraph_s,h.ST_Agnode_s)" class="member-name-link">agdelnode</a><wbr>(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+ <a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;g,
+ <a href="../../../h/ST_Agnode_s.html" title="class in h">ST_Agnode_s</a>&nbsp;n)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#agdelnodeimage(smetana.core.Globals,h.ST_Agraph_s,h.ST_Agnode_s,java.lang.Object)" class="member-name-link">agdelnodeimage</a><wbr>(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+ <a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;g,
+ <a href="../../../h/ST_Agnode_s.html" title="class in h">ST_Agnode_s</a>&nbsp;n,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;ignored)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../h/ST_Agnode_s.html" title="class in h">ST_Agnode_s</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#agfindnode_by_id(smetana.core.Globals,h.ST_Agraph_s,int)" class="member-name-link">agfindnode_by_id</a><wbr>(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
  <a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;g,
@@ -242,6 +256,12 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="free_subnode">
 <h3>free_subnode</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../smetana/core/CFunction.html" title="interface in smetana.core">CFunction</a></span>&nbsp;<span class="element-name">free_subnode</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="agdelnodeimage">
+<h3>agdelnodeimage</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../smetana/core/CFunction.html" title="interface in smetana.core">CFunction</a></span>&nbsp;<span class="element-name">agdelnodeimage</span></div>
 </section>
 </li>
 </ul>
@@ -371,6 +391,23 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="free_subnode(java.lang.Object...)">
 <h3>free_subnode</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name">free_subnode</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;arg_)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="agdelnodeimage(smetana.core.Globals,h.ST_Agraph_s,h.ST_Agnode_s,java.lang.Object)">
+<h3>agdelnodeimage</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">agdelnodeimage</span><wbr><span class="parameters">(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+ <a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;g,
+ <a href="../../../h/ST_Agnode_s.html" title="class in h">ST_Agnode_s</a>&nbsp;n,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;ignored)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="agdelnode(smetana.core.Globals,h.ST_Agraph_s,h.ST_Agnode_s)">
+<h3>agdelnode</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">agdelnode</span><wbr><span class="parameters">(<a href="../../../smetana/core/Globals.html" title="class in smetana.core">Globals</a>&nbsp;zz,
+ <a href="../../../h/ST_Agraph_s.html" title="class in h">ST_Agraph_s</a>&nbsp;g,
+ <a href="../../../h/ST_Agnode_s.html" title="class in h">ST_Agnode_s</a>&nbsp;n)</span></div>
 </section>
 </li>
 </ul>

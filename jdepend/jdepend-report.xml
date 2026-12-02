@@ -320,8 +320,8 @@
 
         <Package name="gen.lib.cgraph">
             <Stats>
-                <TotalClasses>37</TotalClasses>
-                <ConcreteClasses>37</ConcreteClasses>
+                <TotalClasses>41</TotalClasses>
+                <ConcreteClasses>41</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
                 <Ca>5</Ca>
                 <Ce>6</Ce>
@@ -347,6 +347,12 @@
                 <Class sourceFile="apply__c.java">
                     gen.lib.cgraph.apply__c$1
                 </Class>
+                <Class sourceFile="apply__c.java">
+                    gen.lib.cgraph.apply__c$2
+                </Class>
+                <Class sourceFile="apply__c.java">
+                    gen.lib.cgraph.apply__c$3
+                </Class>
                 <Class sourceFile="attr__c.java">
                     gen.lib.cgraph.attr__c$1
                 </Class>
@@ -361,6 +367,9 @@
                 </Class>
                 <Class sourceFile="edge__c.java">
                     gen.lib.cgraph.edge__c$2
+                </Class>
+                <Class sourceFile="edge__c.java">
+                    gen.lib.cgraph.edge__c$3
                 </Class>
                 <Class sourceFile="graph__c.java">
                     gen.lib.cgraph.graph__c
@@ -418,6 +427,9 @@
                 </Class>
                 <Class sourceFile="node__c.java">
                     gen.lib.cgraph.node__c$3
+                </Class>
+                <Class sourceFile="node__c.java">
+                    gen.lib.cgraph.node__c$4
                 </Class>
                 <Class sourceFile="obj__c.java">
                     gen.lib.cgraph.obj__c
@@ -600,8 +612,8 @@
 
         <Package name="gen.lib.dotgen">
             <Stats>
-                <TotalClasses>20</TotalClasses>
-                <ConcreteClasses>20</ConcreteClasses>
+                <TotalClasses>19</TotalClasses>
+                <ConcreteClasses>19</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
                 <Ca>2</Ca>
                 <Ce>8</Ce>
@@ -668,9 +680,6 @@
                 </Class>
                 <Class sourceFile="mincross__c.java">
                     gen.lib.dotgen.mincross__c$2
-                </Class>
-                <Class sourceFile="rank__c.java">
-                    gen.lib.dotgen.rank__c
                 </Class>
                 <Class sourceFile="sameport__c.java">
                     gen.lib.dotgen.sameport__c
