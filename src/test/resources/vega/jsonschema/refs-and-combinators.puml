@@ -1,0 +1,29 @@
+---
+output: svg
+---
+@startjsonschema
+{
+  "title": 5,
+  "properties": {
+    "value": { "oneOf": [
+      { "properties": { "text": { "type": "string" } } },
+      { "properties": { "count": { "type": "integer" } } }
+    ] },
+    "anchored": { "$ref": "#node" },
+    "spaced": { "$ref": "#/$defs/Foo%20Bar" },
+    "broken": { "$ref": 5, "format": 1 },
+    "#hash": { "type": "string" }
+  },
+  "$defs": {
+    "Node": { "$anchor": "node", "type": "object", "properties": { "id": { "type": "string" } } },
+    "Foo Bar": { "type": "object", "properties": { "a": { "type": "string" } } },
+    "Shape": { "oneOf": [ { "properties": { "radius": { "type": "number" } } }, { "$ref": "#/$defs/Node" } ] },
+    "Odd": { "enum": ["..", "==", "a---b", "{static}", "<b>", "-private"] },
+    "Merged": {
+      "required": ["p"],
+      "properties": { "p": { "properties": { "x": { "type": "string" } } } },
+      "allOf": [ { "properties": { "p": { "properties": { "y": { "type": "string" } } } } } ]
+    }
+  }
+}
+@endjsonschema

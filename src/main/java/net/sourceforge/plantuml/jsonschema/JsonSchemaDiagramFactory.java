@@ -96,7 +96,8 @@ public class JsonSchemaDiagramFactory extends PSystemAbstractFactory {
 				if (inStyle == false && trimmed.startsWith("{")) {
 					firstJsonLine = line;
 				} else {
-					if (trimmed.startsWith("</style>"))
+					// Also closes a style written on a single line
+					if (trimmed.contains("</style>"))
 						inStyle = false;
 					header.add(line);
 					continue;
@@ -130,8 +131,11 @@ public class JsonSchemaDiagramFactory extends PSystemAbstractFactory {
 			uml.add(new StringLocated(s, loc));
 		uml.add(new StringLocated("@enduml", all.get(all.size() - 1).getLocation()));
 
-		return new ClassDiagramFactory().createSystem(pathSystem, UmlSource.create(uml, false), previous,
-				preprocessing);
+		// The raw source is kept, so that the metadata embedded in the image gives
+		// back the @startjsonschema diagram and not the generated class diagram
+		final List<StringLocated> raw = source.getRawSource().isEmpty() ? all : source.getRawSource();
+		return new ClassDiagramFactory().createSystem(pathSystem, UmlSource.createWithRaw(uml, false, raw),
+				previous, preprocessing);
 	}
 
 	private Diagram error(UmlSource source, StringLocated line, List<StringLocated> trace, String message,
