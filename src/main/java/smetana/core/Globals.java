@@ -286,6 +286,17 @@ final public class Globals {
 
 	public final ST_Agdesc_s Agdirected = new ST_Agdesc_s();
 
+	// Agdesc_t Agstrictdirected = { 1, 1, 0, 1 };
+	public final ST_Agdesc_s Agstrictdirected = new ST_Agdesc_s();
+
+	// PlantUML: how many times init_rank (lib/common/ns.c) reported "trouble in
+	// init_rank", in the ranking or in the placement of the nodes.
+	public int initRankTroubles;
+	// static node_t* Last_node;
+	public ST_Agnode_s Last_node;
+	// static int id; (in weak)
+	public int weak_id;
+
 	public final ST_splineInfo sinfo = new ST_splineInfo();
 
 	public ST_Agnode_s lastn; /* last node argument */
@@ -536,6 +547,11 @@ final public class Globals {
 		Agdirected.strict = 0;
 		Agdirected.no_loop = 0;
 		Agdirected.maingraph = 1;
+
+		Agstrictdirected.directed = 1;
+		Agstrictdirected.strict = 1;
+		Agstrictdirected.no_loop = 0;
+		Agstrictdirected.maingraph = 1;
 
 		sinfo.swapEnds = dotsplines__c.swap_ends_p;
 		sinfo.splineMerge = dotsplines__c.spline_merge;

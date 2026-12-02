@@ -44,6 +44,11 @@
  *
  */
 package gen.lib.dotgen;
+import static gen.lib.cgraph.subg__c.agsubg;
+import static gen.lib.cgraph.subg__c.agdelsubg;
+import static gen.lib.cgraph.node__c.agdelnode;
+import static gen.lib.dotgen.fastgr__c.delete_fast_node;
+import static smetana.core.Macro.free_list;
 import static gen.lib.cgraph.attr__c.agget;
 import static gen.lib.cgraph.edge__c.agfstout;
 import static gen.lib.cgraph.edge__c.aghead;
@@ -267,57 +272,54 @@ throw new UnsupportedOperationException();
 
 
 //3 4jt1p8taqjuk4atqpwbxkru3g
-// static void remove_from_rank (Agraph_t * g, Agnode_t* n) 
-@Unused
+// static void remove_from_rank (Agraph_t * g, Agnode_t* n)
+// Ported for dot2_rank (newrank=true), see removeFill.
 @Original(version="2.38.0", path="lib/dotgen/dotinit.c", name="remove_from_rank", key="4jt1p8taqjuk4atqpwbxkru3g", definition="static void remove_from_rank (Agraph_t * g, Agnode_t* n)")
-public static Object remove_from_rank(Object... arg) {
-UNSUPPORTED("e2z2o5ybnr5tgpkt8ty7hwan1"); // static void
-UNSUPPORTED("9axg5z61bd5rkf0cbubkto6eb"); // remove_from_rank (Agraph_t * g, Agnode_t* n)
-UNSUPPORTED("erg9i1970wdri39osu8hx2a6e"); // {
-UNSUPPORTED("5v9scbkty9fkcyo8yw7jmkokj"); //     Agnode_t* v = NULL;
-UNSUPPORTED("86gmm9qxyhkzst815hr54r1sp"); //     int j, rk = ND_rank(n);
-UNSUPPORTED("7bstlpzg93apc08cfgp386p7m"); //     for (j = 0; j < GD_rank(g)[rk].n; j++) {
-UNSUPPORTED("5oq2646mpw8p4gen80z8g8baz"); // 	v = GD_rank(g)[rk].v[j];
-UNSUPPORTED("aby82dr89m0xbcj8mya7f9fvx"); // 	if (v == n) {
-UNSUPPORTED("5494ozi7uqin7n7xlbkqrsahd"); // 	    for (j++; j < GD_rank(g)[rk].n; j++) {
-UNSUPPORTED("a4l7560unq1yw14pck0v0yo6x"); // 		GD_rank(g)[rk].v[j-1] = GD_rank(g)[rk].v[j];
-UNSUPPORTED("6t98dcecgbvbvtpycwiq2ynnj"); // 	    }
-UNSUPPORTED("8pdkxsqmvoce243jar5hwxl3u"); // 	    GD_rank(g)[rk].n--;
-UNSUPPORTED("ai3czg6gaaxspsmndknpyvuiu"); // 	    break;
-UNSUPPORTED("flupwh3kosf3fkhkxllllt1"); // 	}
-UNSUPPORTED("dvgyxsnyeqqnyzq696k3vskib"); //     }
-UNSUPPORTED("cytanc5i1hmu0ag0vz4awfpi"); //     assert (v == n);  /* if found */
-UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
-
-throw new UnsupportedOperationException();
+public static void remove_from_rank(ST_Agraph_s g, ST_Agnode_s n) {
+    ST_Agnode_s v = null; //     Agnode_t* v = NULL;
+    int j, rk = ND_rank(n); //     int j, rk = ND_rank(n);
+    for (j = 0; j < GD_rank(g).get__(rk).n; j++) { //     for (j = 0; j < GD_rank(g)[rk].n; j++) {
+	v = GD_rank(g).get__(rk).v.get_(j); // 	v = GD_rank(g)[rk].v[j];
+	if (v == n) { // 	if (v == n) {
+	    for (j++; j < GD_rank(g).get__(rk).n; j++) { // 	    for (j++; j < GD_rank(g)[rk].n; j++) {
+		GD_rank(g).get__(rk).v.set_(j-1, GD_rank(g).get__(rk).v.get_(j)); // 		GD_rank(g)[rk].v[j-1] = GD_rank(g)[rk].v[j];
+	    } // 	    }
+	    GD_rank(g).get__(rk).n--; // 	    GD_rank(g)[rk].n--;
+	    break; // 	    break;
+	} // 	}
+    } //     }
+    if (v != n) //     assert (v == n);  /* if found */
+	throw new IllegalStateException("remove_from_rank");
 }
 
 
 
 
 //3 xgvyh3kinj6cbnknb5oo9qfr
-// static void removeFill (Agraph_t * g) 
-@Unused
+// static void removeFill (Agraph_t * g)
+/* removeFill:
+ * This removes all of the fill nodes added in mincross.
+ * It appears to be sufficient to remove them only from the
+ * rank array and fast node list of the root graph.
+ */
+// Ported for dot2_rank (newrank=true).
 @Original(version="2.38.0", path="lib/dotgen/dotinit.c", name="removeFill", key="xgvyh3kinj6cbnknb5oo9qfr", definition="static void removeFill (Agraph_t * g)")
-public static Object removeFill(Object... arg) {
-UNSUPPORTED("e2z2o5ybnr5tgpkt8ty7hwan1"); // static void
-UNSUPPORTED("8asq16rjvm285smlce6dul5nq"); // removeFill (Agraph_t * g)
-UNSUPPORTED("erg9i1970wdri39osu8hx2a6e"); // {
-UNSUPPORTED("ci2zh69w6nhi0q816i1ixuy9k"); //     Agnode_t* n;
-UNSUPPORTED("167at4ws3rrdv3znbvpsnb83o"); //     Agnode_t* nxt;
-UNSUPPORTED("22j86kdb5hbziiedfsspj3ipn"); //     Agraph_t* sg = agsubg (g, "_new_rank", 0);
-UNSUPPORTED("1pjx7ke9o4h5tgq0cs9jfui7j"); //     if (!sg) return;
-UNSUPPORTED("5sms8ok354044bziyaq1kfv93"); //     for (n = agfstnode(sg); n; n = nxt) {
-UNSUPPORTED("18crodqmo1f1apt7bwq0mv72m"); // 	nxt = agnxtnode(sg, n);
-UNSUPPORTED("227ays2g6u04e210i8wp3jntu"); // 	delete_fast_node (g, n);
-UNSUPPORTED("2tp9t78wzq032fbm3msk2gpfx"); // 	remove_from_rank (g, n);
-UNSUPPORTED("cyyixtb6lqfain86edffcd92b"); // 	dot_cleanup_node (n);
-UNSUPPORTED("3xjgsp211uvaug1aa3mvpdlnc"); // 	agdelnode(g, n);
-UNSUPPORTED("dvgyxsnyeqqnyzq696k3vskib"); //     }
-UNSUPPORTED("9ar3yxaq5s0lagg5bw59suv8u"); //     agdelsubg (g, sg);
-UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
-
-throw new UnsupportedOperationException();
+public static void removeFill(Globals zz, ST_Agraph_s g) {
+    ST_Agnode_s n; //     Agnode_t* n;
+    ST_Agnode_s nxt; //     Agnode_t* nxt;
+    ST_Agraph_s sg = agsubg (zz, g, new CString("_new_rank"), false); //     Agraph_t* sg = agsubg (g, "_new_rank", 0);
+    if (sg == null) return; //     if (!sg) return;
+    for (n = agfstnode(zz, sg); n!=null; n = nxt) { //     for (n = agfstnode(sg); n; n = nxt) {
+	nxt = agnxtnode(zz, sg, n); // 	nxt = agnxtnode(sg, n);
+	delete_fast_node (g, n); // 	delete_fast_node (g, n);
+	remove_from_rank (g, n); // 	remove_from_rank (g, n);
+	// dot_cleanup_node (n): a fill node has no label and no shape, the rest only
+	// releases memory.
+	free_list(ND_in(n));
+	free_list(ND_out(n));
+	agdelnode(zz, g, n); // 	agdelnode(g, n);
+    } //     }
+    agdelsubg (zz, g, sg); //     agdelsubg (g, sg);
 }
 
 
@@ -395,7 +397,7 @@ UNSUPPORTED("28kbszyxsjoj03gb134ov4hag"); // 	    aspect.nextIter = 0;
 	aspect.nPasses--;
     } while (aspect.nextIter!=0 && aspect.nPasses!=0);
     if ((GD_flags(g) & NEW_RANK)!=0)
-	removeFill (g);
+	removeFill (zz, g);
     dot_sameports(zz, g);
     dot_splines(zz, g);
     if (mapbool(agget(zz, g, new CString("compound"))))

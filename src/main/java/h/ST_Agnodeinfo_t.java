@@ -68,8 +68,8 @@ final public class ST_Agnodeinfo_t extends ST_Agrec_s {
 	public int showboxes;
 
 	public boolean has_port;
-	// "node_t* rep",
-	// "node_t *set",
+	public ST_Agnode_s rep;
+	public ST_Agnode_s set;
 	public int node_type, mark, onstack;
 	public int ranktype, weight_class;
 	public ST_Agnode_s next;

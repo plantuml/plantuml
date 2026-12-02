@@ -153,8 +153,8 @@ final public class ST_Agraphinfo_t extends ST_Agrec_s {
 	public ST_Agnode_s nlist;
 	public CArray<ST_rank_t> rank;
 	public ST_Agraph_s parent; /* containing cluster (not parent subgraph) */
-	// int level; /* cluster nesting level (not node level!) */
-	// node_t *minrep, *maxrep; /* set leaders for min and max rank */
+	public int level; /* cluster nesting level (not node level!) */
+	public ST_Agnode_s minrep, maxrep; /* set leaders for min and max rank */
 	//
 	// /* fast graph node list */
 	public final ST_nlist_t comp = new ST_nlist_t();
@@ -166,8 +166,8 @@ final public class ST_Agraphinfo_t extends ST_Agrec_s {
 	//
 	// /* various flags */
 	public int has_flat_edges;
-	// boolean has_sourcerank;
-	// boolean has_sinkrank;
+	public boolean has_sourcerank;
+	public boolean has_sinkrank;
 	public int showboxes;
 	public int fontnames; /* to override mangling in SVG */
 	//

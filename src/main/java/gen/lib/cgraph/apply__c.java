@@ -44,6 +44,9 @@
  *
  */
 package gen.lib.cgraph;
+import static gen.lib.cgraph.edge__c.agsubedge;
+import static gen.lib.cgraph.node__c.agsubnode;
+import static gen.lib.cgraph.obj__c.agraphof;
 import static gen.lib.cgraph.subg__c.agfstsubg;
 import static gen.lib.cgraph.subg__c.agnxtsubg;
 import static smetana.core.Macro.AGINEDGE;
@@ -56,6 +59,8 @@ import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
+import h.ST_Agedge_s;
+import h.ST_Agnode_s;
 import h.ST_Agobj_s;
 import h.ST_Agraph_s;
 import smetana.core.CFunction;
@@ -67,6 +72,30 @@ public class apply__c {
 
 
 
+
+// Ported from lib/cgraph/apply.c for dot2_rank (newrank=true), which deletes
+// nodes and edges.
+public static CFunction subnode_search = new CFunctionAbstract("subnode_search") {
+	public Object exe(Globals zz, Object... args) {
+		return subnode_search(zz, (ST_Agraph_s) args[0], (ST_Agobj_s) args[1]);
+	}};
+@Original(version="2.38.0", path="lib/cgraph/apply.c", name="subnode_search", key="", definition="static Agobj_t *subnode_search(Agraph_t * sub, Agobj_t * n)")
+public static ST_Agobj_s subnode_search(Globals zz, ST_Agraph_s sub, ST_Agobj_s n) {
+    if (agraphof(n) == sub) //     if (agraphof(n) == sub)
+	return n; // 	return n;
+    return agsubnode(zz, sub, (ST_Agnode_s) n, false); //     return (Agobj_t *) agsubnode(sub, (Agnode_t *) n, FALSE);
+}
+
+public static CFunction subedge_search = new CFunctionAbstract("subedge_search") {
+	public Object exe(Globals zz, Object... args) {
+		return subedge_search(zz, (ST_Agraph_s) args[0], (ST_Agobj_s) args[1]);
+	}};
+@Original(version="2.38.0", path="lib/cgraph/apply.c", name="subedge_search", key="", definition="static Agobj_t *subedge_search(Agraph_t * sub, Agobj_t * e)")
+public static ST_Agobj_s subedge_search(Globals zz, ST_Agraph_s sub, ST_Agobj_s e) {
+    if (agraphof(e) == sub) //     if (agraphof(e) == sub)
+	return e; // 	return e;
+    return agsubedge(zz, sub, (ST_Agedge_s) e, false); //     return (Agobj_t *) agsubedge(sub, (Agedge_t *) e, FALSE);
+}
 
 public static CFunction subgraph_search = new CFunctionAbstract("subgraph_search") {
 	
@@ -126,11 +155,11 @@ try {
  	objsearch = apply__c.subgraph_search;
 	break;
     case AGNODE:
-UNSUPPORTED("arkoj4niyfqe213zut6szzeji"); // 	objsearch = subnode_search;
+	objsearch = apply__c.subnode_search; // 	objsearch = subnode_search;
 	break;
     case AGOUTEDGE:
     case AGINEDGE:
-UNSUPPORTED("3h8kzrrsobdp839772gupdrbf"); // 	objsearch = subedge_search;
+	objsearch = apply__c.subedge_search; // 	objsearch = subedge_search;
 	break;
     default:
 UNSUPPORTED("2pc67byzirrkhe1cmdoguh6i1"); // 	agerr(AGERR, "agapply: unknown object type %d\n", AGTYPE(obj));

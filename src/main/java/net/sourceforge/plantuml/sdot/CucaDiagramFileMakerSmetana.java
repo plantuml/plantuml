@@ -58,6 +58,7 @@ import java.util.Map.Entry;
 import java.util.Set;
 
 import h.ST_Agedge_s;
+import h.ST_Agedgeinfo_t;
 import h.ST_Agnode_s;
 import h.ST_Agraph_s;
 import h.ST_Agraphinfo_t;
@@ -777,13 +778,41 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 		return drawing;
 	}
 
+	// On some graphs with nested clusters the network simplex reports "trouble in
+	// init_rank" (in the ranking or in the placement of the nodes): the layout
+	// then drops edges and breaks the clusters apart. As with Graphviz (see
+	// GraphvizImageBuilder), it is then run once more with newrank=true, which
+	// handles those graphs (dot2_rank).
 	private Drawing layoutOpen(StringBounder stringBounder) {
-		final Globals zz = Globals.open();
+		Globals zz = Globals.open();
 		try {
-			return getTextBlockInternal(stringBounder, zz);
+			final Drawing drawing = getTextBlockInternal(stringBounder, zz, false);
+			if (drawing == null || isLayoutIncomplete(zz) == false)
+				return drawing;
 		} finally {
 			Globals.close();
 		}
+		nodes.clear();
+		coreNodes.clear();
+		edges.clear();
+		clusters.clear();
+		zz = Globals.open();
+		try {
+			return getTextBlockInternal(stringBounder, zz, true);
+		} finally {
+			Globals.close();
+		}
+	}
+
+	private boolean isLayoutIncomplete(Globals zz) {
+		if (zz.initRankTroubles > 0)
+			return true;
+
+		for (Map.Entry<Link, ST_Agedge_s> ent : edges.entrySet())
+			if (ent.getKey().isInvis() == false && ((ST_Agedgeinfo_t) ent.getValue().data).spl == null)
+				return true;
+
+		return false;
 	}
 
 	// Render the current root as a self-contained IEntityImage.
@@ -797,7 +826,7 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 	}
 
 	// Returns null when there is nothing to lay out.
-	private Drawing getTextBlockInternal(StringBounder stringBounder, Globals zz) {
+	private Drawing getTextBlockInternal(StringBounder stringBounder, Globals zz, boolean newrank) {
 
 		final ST_Agraph_s g = agopen(zz, new CString("g"), zz.Agdirected, null);
 
@@ -809,6 +838,8 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 		// affects horizontal separation: the vertical gap between stacked top-level
 		// clusters is driven by ranksep, because clust_ht forces CL_OFFSET at the root.
 		agsafeset(zz, g, new CString("margin"), new CString("16"), new CString(""));
+		if (newrank)
+			agsafeset(zz, g, new CString("newrank"), new CString("true"), new CString(""));
 
 		// Honor an explicit "skinparam nodesep/ranksep" (issue #2903). Only explicit
 		// values are forwarded: when they are not set, Smetana keeps its own

@@ -44,6 +44,7 @@
  *
  */
 package gen.lib.cgraph;
+import static smetana.core.Macro.dtdelete;
 import static gen.lib.cgraph.graph__c.agopen1;
 import static gen.lib.cgraph.id__c.agmapnametoid;
 import static gen.lib.cgraph.id__c.agregister;
@@ -192,5 +193,14 @@ LEAVING("7kbp6j03hd7u6nnlivi0vt3ja","agparent");
 }
 
 
+
+
+
+// Ported from lib/cgraph/subg.c for dot2_rank (newrank=true): removeFill deletes
+// the subgraph holding the fill nodes.
+@Original(version="2.38.0", path="lib/cgraph/subg.c", name="agdelsubg", key="", definition="long agdelsubg(Agraph_t * g, Agraph_t * subg)")
+public static Object agdelsubg(Globals zz, ST_Agraph_s g, ST_Agraph_s subg) {
+    return dtdelete(zz, g.g_dict, subg); //     return (long) dtdelete(g->g_dict, subg);
+}
 
 }
