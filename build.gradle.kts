@@ -1,6 +1,11 @@
 // Remove-Item -Recurse -Force */build
 
 import java.io.ByteArrayOutputStream
+import java.net.HttpURLConnection
+import java.net.URI
+import java.time.ZoneOffset
+import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
 import java.time.LocalDateTime
 import java.util.jar.JarFile
 import java.util.Base64
@@ -291,6 +296,72 @@ val checkJarEntries = tasks.register("checkJarEntries") {
         }
         println("All required entries found in ${jarFile.name}")
     }
+}
+
+// Prints the latest TeaVM release (Maven Central) and dev build (teavm.org) with
+// their publication dates, next to the version used by this build. Informative
+// only: it has no inputs/outputs (so it runs on every build), has short
+// timeouts and never fails the build (offline gives "?").
+val teavmVersions = tasks.register("teavmVersions") {
+	group = "help"
+	description = "Shows the latest TeaVM release and dev versions, with dates"
+	val used = libs.versions.teavm.get()
+	doLast {
+		fun versions(base: String): List<String> = try {
+			val xml = URI("$base/maven-metadata.xml").toURL().openConnection().apply {
+				connectTimeout = 5000
+				readTimeout = 5000
+			}.getInputStream().bufferedReader().use { it.readText() }
+			Regex("<version>([^<]+)</version>").findAll(xml).map { it.groupValues[1] }.toList()
+		} catch (e: Exception) {
+			emptyList()
+		}
+		fun key(v: String) = Regex("\\d+").findAll(v).map { it.value.toInt() }.toList()
+		fun highest(l: List<String>) = l.maxWithOrNull { a, b ->
+			val x = key(a)
+			val y = key(b)
+			var r = 0
+			for (i in 0 until maxOf(x.size, y.size)) {
+				r = (x.getOrElse(i) { 0 }).compareTo(y.getOrElse(i) { 0 })
+				if (r != 0) break
+			}
+			r
+		}
+		fun date(base: String, v: String?): String {
+			if (v == null) return "?"
+			return try {
+				val c = URI("$base/$v/teavm-core-$v.pom").toURL().openConnection() as HttpURLConnection
+				c.requestMethod = "HEAD"
+				c.connectTimeout = 5000
+				c.readTimeout = 5000
+				val lm = c.getHeaderField("Last-Modified") ?: return "?"
+				DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm 'UTC'").format(
+					ZonedDateTime.parse(lm, DateTimeFormatter.RFC_1123_DATE_TIME)
+						.withZoneSameInstant(ZoneOffset.UTC))
+			} catch (e: Exception) {
+				"?"
+			}
+		}
+		val central = "https://repo1.maven.org/maven2/org/teavm/teavm-core"
+		val dev = "https://teavm.org/maven/repository/org/teavm/teavm-core"
+		val releases = versions(central).filter { Regex("\\d+\\.\\d+\\.\\d+").matches(it) }
+		val devs = versions(dev).filter { it.contains("-dev-") }
+		val rows = listOf(
+			Triple("Used by this build", used, ""),
+			Triple("Latest release (Maven Central)", highest(releases) ?: "?", date(central, highest(releases))),
+			Triple("Highest dev build (teavm.org)", highest(devs) ?: "?", date(dev, highest(devs))),
+			Triple("Last uploaded dev build (teavm.org)", devs.lastOrNull() ?: "?", date(dev, devs.lastOrNull()))
+		)
+		rows.forEach { println("TeaVM | %-36s | %-14s | %s".format(it.first, it.second, it.third)) }
+		System.getenv("GITHUB_STEP_SUMMARY")?.let { f ->
+			File(f).appendText("## TeaVM versions\n\n| TeaVM | Version | Published |\n|---|---|---|\n" +
+				rows.joinToString("") { "| ${it.first} | ${it.second} | ${it.third} |\n" } + "\n")
+		}
+	}
+}
+
+tasks.named<Jar>("jar") {
+	dependsOn(teavmVersions)
 }
 
 tasks.named<Jar>("jar") {
