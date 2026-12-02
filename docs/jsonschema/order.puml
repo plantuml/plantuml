@@ -1,0 +1,4 @@
+@startjsonschema
+title Order schema
+!include order.schema.json
+@endjsonschema
