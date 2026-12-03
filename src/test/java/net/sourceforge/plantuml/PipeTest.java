@@ -27,6 +27,7 @@ import net.sourceforge.plantuml.cli.CliOptions;
 import net.sourceforge.plantuml.cli.CliParser;
 import net.sourceforge.plantuml.cli.CliParsingException;
 import net.sourceforge.plantuml.cli.ExitStatus;
+import net.sourceforge.plantuml.log.Logme;
 
 @Isolated
 @Execution(ExecutionMode.SAME_THREAD)
@@ -159,11 +160,10 @@ class PipeTest {
 						+ "</map>\n\n",
 				Verification.REGEX, false, false));
 
-		// no links/invalid input => no pipemap to output (no error as of
+		// no links => no pipemap to output (no error as of
 		// https://forum.plantuml.net/10049/2019-pipemap-diagrams-containing-links-give-zero-exit-code
 		// )
 		l.add(TestCase.of("-pipemap", "@startuml\na->b\n@enduml", "\n", Verification.EXACT, false, false));
-		l.add(TestCase.of("-pipemap", "@startuml\na\n@enduml", "\n", Verification.EXACT, true, false));
 
 		return l;
 	}
@@ -180,6 +180,28 @@ class PipeTest {
 		assertEquals(testCase.isExpectedHasErrors(), errorStatus.hasErrors());
 		assertEquals(testCase.isExpectedIsNoData(), errorStatus.noDiagramFound());
 		testCase.getExpectedOutVerification().assertOk(baos, testCase.getExpectedOut());
+	}
+
+	// invalid input => no pipemap to output either, but an error (see the forum
+	// link above). At some minutes the error diagram shows a message with links
+	// (see MessageSelector): Vega mode without a clock shows none
+	@Test
+	void should_managePipe_output_no_map_for_an_error_diagram()
+			throws IOException, InterruptedException, CliParsingException {
+		option = CliParser.parse(new String[] { "-pipemap" });
+		pipe = new Pipe(option, ps, new ByteArrayInputStream("@startuml\na\n@enduml".getBytes(UTF_8)), UTF_8.name());
+
+		final boolean old = Logme.MODE_VEGA;
+		Logme.MODE_VEGA = true;
+		try {
+			pipe.managePipe(errorStatus);
+		} finally {
+			Logme.MODE_VEGA = old;
+		}
+
+		assertTrue(errorStatus.hasErrors());
+		assertFalse(errorStatus.noDiagramFound());
+		Verification.EXACT.assertOk(baos, "\n");
 	}
 
 	@Test

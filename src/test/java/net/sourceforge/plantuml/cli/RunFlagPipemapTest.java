@@ -11,6 +11,7 @@ import org.junitpioneer.jupiter.StdIo;
 import org.junitpioneer.jupiter.StdOut;
 
 import net.sourceforge.plantuml.Run;
+import net.sourceforge.plantuml.log.Logme;
 
 @Execution(ExecutionMode.SAME_THREAD)
 @Isolated
@@ -26,12 +27,20 @@ class RunFlagPipemapTest extends AbstractCliTest {
 
 	}
 
+	// At some minutes the error diagram shows a message with links (see
+	// MessageSelector): Vega mode without a clock shows none
 	@StdIo({ "foo" })
 	@Test
 	void test2(StdOut out) throws Exception {
-		assertExit(ExitStatus.ERROR_200_SOME_DIAGRAMS_HAVE_ERROR, () -> {
-			Run.main(new String[] { "-pipemap" });
-		});
+		final boolean old = Logme.MODE_VEGA;
+		Logme.MODE_VEGA = true;
+		try {
+			assertExit(ExitStatus.ERROR_200_SOME_DIAGRAMS_HAVE_ERROR, () -> {
+				Run.main(new String[] { "-pipemap" });
+			});
+		} finally {
+			Logme.MODE_VEGA = old;
+		}
 
 		assertFalse(out.capturedString().contains("<map id=\"plantuml_map\" name=\"plantuml_map\">"),
 				out.capturedString());
