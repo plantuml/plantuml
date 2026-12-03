@@ -30,7 +30,6 @@ cp "build/libs/js-plantuml-${RELEASE_VERSION}.zip" "github_release/js-plantuml-S
 for target in \
   linux-x64:linux-amd64:plantuml \
   linux-arm64:linux-arm64:plantuml \
-  macos-x64:macos-amd64:plantuml \
   macos-arm64:macos-arm64:plantuml \
   windows-x64:windows-amd64:plantuml.exe \
   windows-arm64:windows-arm64:plantuml.exe; do

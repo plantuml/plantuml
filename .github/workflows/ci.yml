@@ -373,7 +373,7 @@ jobs:
       # Experimental executables (Java -> C with TeaVM): they must not prevent the
       # snapshot of the JARs, so a failure of their build is not fatal here
       # (release-snapshot.sh simply skips the missing ones). One artifact per system
-      # and architecture (plantuml-{windows,linux,macos}-{x64,arm64}), each one
+      # and architecture (plantuml-{windows,linux}-{x64,arm64}, plantuml-macos-arm64), each one
       # downloaded in its own folder of build/executable.
       - name: Download C executables
         if: needs.workflow_config.outputs.do_snapshot_release == 'true'
@@ -612,7 +612,7 @@ jobs:
         run: |
           docker buildx imagetools inspect "${{ github.repository }}:${{ steps.meta.outputs.version }}"
 
-  # Experimental C build (Windows, Linux and macOS, x64 and arm64) on every push to master;
+  # Experimental C build (Windows and Linux, x64 and arm64; macOS arm64) on every push to master;
   # the executables are attached to the snapshot (see teavm-c.yml)
   create_c_executable:
     needs: [ workflow_config, jdk8 ]
