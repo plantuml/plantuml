@@ -1,115 +1,19 @@
 name: CI (other branch)
 
+# bug-macos only: reproduce the crash of the TeaVM C executable on macos-x64
+# (java.lang.ArrayIndexOutOfBoundsException in java.util.regex.StateMachineSet.build).
+# Everything else is cut on purpose. This branch is never merged.
+
 on:
   push:
     branches-ignore: [ master ]
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
-defaults:
-  run:
-    shell: bash
-
 jobs:
 
-  lint:
-    name: Super-Linter
-    permissions:
-      contents: read
-      packages: read
-      statuses: write
-    uses: ./.github/workflows/super-linter.yml
-
-  jdk8:
-    name: Build & Run with Ant (Java 8)
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up JDK 8 (Temurin)
-        uses: actions/setup-java@v6.3.0
-        with:
-          distribution: temurin
-          java-version: '8.0.502+7'
-
-      - name: Ensure Ant present
-        run: |
-          if ! command -v ant >/dev/null 2>&1; then
-            sudo apt-get update
-            sudo apt-get install -y ant
-          fi
-          ant -version
-
-      - name: Build with Ant
-        run: ant -noinput
-
-      - name: Check PlantUML version (expect exit code 16)
-        run: |
-          set +e
-          java -jar plantuml.jar -version
-          CODE=$?
-          echo "Exit code: $CODE"
-          if [ $CODE -ne 16 ]; then
-            echo "::error::Unexpected exit code (expected 16, got $CODE)"
-            exit 1
-          fi
-
-      - name: Run sample diagram test (ASCII)
-        run: |
-          echo "Alice -> Bob : it works!" | java -jar plantuml.jar -pipe -ttxt
-
-  test_linux:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout the repository
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up java
-        uses: actions/setup-java@v6.3.0
-        with:
-          java-version: 21
-          distribution: temurin
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.4.0
-
-      - name: Diagnostic
-        run: .github/scripts/diagnostic.sh
-
-      - name: Build (GPL only) & Test
-        run: ./gradlew test -Pfast --no-daemon -i
-
-      - name: Check Javadoc (fails on warnings)
-        run: ./gradlew javadoc --no-daemon
-
-      - name: Test Summary
-        if: always()
-        run: .github/scripts/test-summary.sh
-
-      - name: Upload test reports
-        uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: ${{ github.run_number }}-test-reports
-          path: build/reports/tests/
-
-      - name: Upload Vega test results
-        uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: vega-results
-          path: src/test/resources/vega/vega.json
-          if-no-files-found: warn
-          retention-days: 30
-
-      - name: Add Gradle title to Summary
-        run: echo "## Gradle" >> "$GITHUB_STEP_SUMMARY"
+  create_c_executable:
+    name: create_c_executable
+    uses: ./.github/workflows/teavm-c.yml
