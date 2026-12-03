@@ -1,9 +1,3 @@
-package nonreg.simple;
-
-public class SequenceArrows_0001_TestResult {
-}
-/*
-"""
 DPI: 96
 dimension: [ 348.0490 ; 4016.0000 ]
 scaleFactor: 1.0000
@@ -5174,5 +5168,3 @@ TEXT:
   color: ff000000
   extendedColor: NULL_COLOR
 
-"""
-*/

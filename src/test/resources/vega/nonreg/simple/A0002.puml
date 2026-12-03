@@ -1,14 +1,7 @@
-package nonreg.simple;
-
-import java.io.IOException;
-
-import org.junit.jupiter.api.Test;
-
-import nonreg.BasicTest;
-
-/*
-
-"""
+---
+output: debug
+expected-description: activity3
+---
 @startuml
 <style>
 activityDiagram {
@@ -43,13 +36,3 @@ end note
 stop
 
 @enduml
-"""
-
- */
-public class A0002_Test extends BasicTest {
-
-	@Test
-	void testSimple() throws IOException {
-		checkImage("activity3");
-	}
-}

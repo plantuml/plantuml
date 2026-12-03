@@ -1,15 +1,7 @@
-package nonreg.simple;
-
-import nonreg.BasicTest;
-import org.junit.jupiter.api.Test;
-
-import java.io.IOException;
-
-/*
-
-Test diagram MUST be put between triple quotes
-
-"""
+---
+output: debug
+expected-description: (4 participants)
+---
 @startuml
 !pragma teoz true
 participant Jim as j
@@ -154,14 +146,3 @@ a -/o]     : ""-/o]  ""
 a -//o]    : ""-//o] ""
 a x->o]    : ""x->o] ""
 @enduml
-"""
-
- */
-public class SequenceArrows_0002_Test extends BasicTest {
-
-	@Test
-	void testIssue1683() throws IOException {
-		checkImage("(4 participants)");
-	}
-
-}

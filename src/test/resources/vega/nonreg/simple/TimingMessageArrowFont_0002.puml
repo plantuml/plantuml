@@ -1,15 +1,7 @@
-package nonreg.simple;
-
-import nonreg.BasicTest;
-import org.junit.jupiter.api.Test;
-
-import java.io.IOException;
-
-/*
-
-Test diagram MUST be put between triple quotes
-
-"""
+---
+output: debug
+expected-description: (Timing Diagram)
+---
 @startuml
 
 <style>
@@ -48,14 +40,3 @@ DNS is Idle
 @WU
 @200 <-> @+150 : {150 ms}
 @enduml
-"""
-
- */
-public class TimingMessageArrowFont_0002_Test extends BasicTest {
-
-	@Test
-	void testIssue1746b() throws IOException {
-		checkImage("(Timing Diagram)");
-	}
-
-}

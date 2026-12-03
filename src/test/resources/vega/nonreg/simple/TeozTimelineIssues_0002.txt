@@ -1,9 +1,3 @@
-package nonreg.simple;
-
-public class TeozTimelineIssues_0002_TestResult {
-}
-/*
-"""
 DPI: 96
 dimension: [ 1283.0656 ; 189.0000 ]
 scaleFactor: 1.0000
@@ -630,5 +624,3 @@ TEXT:
   color: ff000000
   extendedColor: NULL_COLOR
 
-"""
-*/

@@ -1,9 +1,3 @@
-package nonreg.simple;
-
-public class A0002_TestResult {
-}
-/*
-"""
 DPI: 96
 dimension: [ 674.1096 ; 1008.5000 ]
 scaleFactor: 1.0000
@@ -1045,5 +1039,3 @@ TEXT:
   color: ff000000
   extendedColor: NULL_COLOR
 
-"""
-*/
