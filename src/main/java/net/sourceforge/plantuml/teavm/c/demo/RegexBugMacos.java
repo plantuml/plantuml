@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
  * <li>BitSet: what StateMachineSet does with a negated class;</li>
  * <li>the smallest patterns.</li>
  * </ol>
- * The exit code is the number of failures.
+ * The last line is the number of failures.
  */
 public class RegexBugMacos {
 
@@ -45,8 +45,9 @@ public class RegexBugMacos {
 		for (String regex : patterns)
 			compile(regex);
 
+		// No System.exit: TeaVM 0.16 does not have it in the C backend. The CI
+		// reads this line instead of the exit code.
 		System.out.println(failures + " failure(s)");
-		System.exit(failures);
 	}
 
 	private static void checkIntegers(int seed) {

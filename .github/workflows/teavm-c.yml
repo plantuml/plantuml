@@ -119,13 +119,14 @@ jobs:
       - name: Build
         run: cmake --build c-build --parallel "$(getconf _NPROCESSORS_ONLN)"
 
-      # Prints one line per pattern (OK / FAIL), the trace of the first failure,
-      # and exits with the number of failures
+      # Prints one line per check (OK / FAIL), and the number of failures last
+      # (no exit code: TeaVM 0.16 has no System.exit in the C backend)
       - name: Run RegexBugMacos
         run: |
           exe="c-sources/bin/plantuml"
           echo "Size: $(wc -c < "$exe") bytes"
-          "$exe"
+          "$exe" | tee output.txt
+          tail -n 1 output.txt | grep -qx "0 failure(s)"
 
       - name: Upload executable
         if: always()
