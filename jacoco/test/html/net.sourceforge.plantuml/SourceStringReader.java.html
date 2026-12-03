@@ -205,20 +205,20 @@ public class SourceStringReader {
 	}
 
 	public DiagramDescription generateDiagramDescription(int numImage, FileFormatOption fileFormatOption) {
-<span class="nc bnc" id="L208" title="All 2 branches missed.">		if (blocks.size() == 0)</span>
+<span class="pc bpc" id="L208" title="1 of 2 branches missed.">		if (blocks.size() == 0)</span>
 <span class="nc" id="L209">			return null;</span>
 
-<span class="nc bnc" id="L211" title="All 2 branches missed.">		for (BlockUml b : blocks) {</span>
-<span class="nc" id="L212">			final Diagram system = b.getDiagram();</span>
-<span class="nc" id="L213">			final int nbInSystem = system.getNbImages();</span>
-<span class="nc bnc" id="L214" title="All 2 branches missed.">			if (numImage &lt; nbInSystem) {</span>
+<span class="pc bpc" id="L211" title="1 of 2 branches missed.">		for (BlockUml b : blocks) {</span>
+<span class="fc" id="L212">			final Diagram system = b.getDiagram();</span>
+<span class="fc" id="L213">			final int nbInSystem = system.getNbImages();</span>
+<span class="pc bpc" id="L214" title="1 of 2 branches missed.">			if (numImage &lt; nbInSystem) {</span>
 				// final ImageData imageData = system.exportDiagram(os, numImage,
 				// fileFormatOption);
 				// if (imageData.containsCMapData()) {
 				// return
 				// system.getDescription().withCMapData(imageData.getCMapData(&quot;plantuml&quot;));
 				// }
-<span class="nc" id="L221">				return system.getDescription();</span>
+<span class="fc" id="L221">				return system.getDescription();</span>
 			}
 <span class="nc" id="L223">			numImage -= nbInSystem;</span>
 <span class="nc" id="L224">		}</span>
@@ -235,7 +235,7 @@ public class SourceStringReader {
 	}
 
 	public DiagramDescription generateDiagramDescription(int numImage) {
-<span class="nc" id="L238">		return generateDiagramDescription(numImage, new FileFormatOption(FileFormat.PNG));</span>
+<span class="fc" id="L238">		return generateDiagramDescription(numImage, new FileFormatOption(FileFormat.PNG));</span>
 	}
 
 	public String getCMapData(int numImage, FileFormatOption fileFormatOption) throws IOException {
