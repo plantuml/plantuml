@@ -1193,92 +1193,95 @@ public class TContext {
 <span class="fc" id="L1193">		} catch (NumberFormatException | PatternSyntaxException e) {</span>
 <span class="fc" id="L1194">			throw new EaterException(&quot;cannot include &quot; + what + &quot;!&quot; + suf, s);</span>
 <span class="fc" id="L1195">		}</span>
-<span class="fc bfc" id="L1196" title="All 4 branches covered.">		if (reader instanceof DiagramExtractor &amp;&amp; ((DiagramExtractor) reader).isFound() == false)</span>
-<span class="fc" id="L1197">			throw new EaterException(&quot;cannot include &quot; + what + &quot;!&quot; + suf, s);</span>
-
-<span class="fc bfc" id="L1199" title="All 2 branches covered.">		if (reader == null) {</span>
-<span class="fc" id="L1200">			final Reader tmp = f2.getReader(charset);</span>
-<span class="pc bpc" id="L1201" title="1 of 2 branches missed.">			if (tmp == null)</span>
-<span class="nc" id="L1202">				throw new EaterException(&quot;Cannot include file&quot;, s);</span>
-
-<span class="fc" id="L1204">			reader = ReadLineReader.create(tmp, what, s.getLocation());</span>
+<span class="fc bfc" id="L1196" title="All 4 branches covered.">		if (reader instanceof DiagramExtractor &amp;&amp; ((DiagramExtractor) reader).isFound() == false) {</span>
+			// The file is open: close it, or Windows cannot delete it afterwards.
+<span class="fc" id="L1198">			reader.close();</span>
+<span class="fc" id="L1199">			throw new EaterException(&quot;cannot include &quot; + what + &quot;!&quot; + suf, s);</span>
 		}
-<span class="fc" id="L1206">		return reader;</span>
+
+<span class="fc bfc" id="L1202" title="All 2 branches covered.">		if (reader == null) {</span>
+<span class="fc" id="L1203">			final Reader tmp = f2.getReader(charset);</span>
+<span class="pc bpc" id="L1204" title="1 of 2 branches missed.">			if (tmp == null)</span>
+<span class="nc" id="L1205">				throw new EaterException(&quot;Cannot include file&quot;, s);</span>
+
+<span class="fc" id="L1207">			reader = ReadLineReader.create(tmp, what, s.getLocation());</span>
+		}
+<span class="fc" id="L1209">		return reader;</span>
 	}
 
 	private void executeIncludedLines(TMemory memory, ReadLine reader) throws IOException, EaterException {
-<span class="fc" id="L1210">		final List&lt;StringLocated&gt; body = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L1213">		final List&lt;StringLocated&gt; body = new ArrayList&lt;&gt;();</span>
 		StringLocated sl;
-<span class="fc bfc" id="L1212" title="All 2 branches covered.">		while ((sl = reader.readLine()) != null)</span>
-<span class="fc" id="L1213">			body.add(sl);</span>
-<span class="fc" id="L1214">		executeLines(memory, body, null, false);</span>
-<span class="fc" id="L1215">	}</span>
+<span class="fc bfc" id="L1215" title="All 2 branches covered.">		while ((sl = reader.readLine()) != null)</span>
+<span class="fc" id="L1216">			body.add(sl);</span>
+<span class="fc" id="L1217">		executeLines(memory, body, null, false);</span>
+<span class="fc" id="L1218">	}</span>
 
 	public boolean isLegacyDefine(String functionName) {
-<span class="fc bfc" id="L1218" title="All 2 branches covered.">		for (TFunction func : functionsSet.getFunctionsByName(functionName))</span>
-<span class="fc bfc" id="L1219" title="All 2 branches covered.">			if (func.getFunctionType().isLegacy())</span>
-<span class="fc" id="L1220">				return true;</span>
+<span class="fc bfc" id="L1221" title="All 2 branches covered.">		for (TFunction func : functionsSet.getFunctionsByName(functionName))</span>
+<span class="fc bfc" id="L1222" title="All 2 branches covered.">			if (func.getFunctionType().isLegacy())</span>
+<span class="fc" id="L1223">				return true;</span>
 
-<span class="fc" id="L1222">		return false;</span>
+<span class="fc" id="L1225">		return false;</span>
 	}
 
 	public boolean isUnquoted(String functionName) {
-<span class="fc bfc" id="L1226" title="All 2 branches covered.">		for (TFunction func : functionsSet.getFunctionsByName(functionName))</span>
-<span class="fc bfc" id="L1227" title="All 2 branches covered.">			if (func.isUnquoted())</span>
-<span class="fc" id="L1228">				return true;</span>
+<span class="fc bfc" id="L1229" title="All 2 branches covered.">		for (TFunction func : functionsSet.getFunctionsByName(functionName))</span>
+<span class="fc bfc" id="L1230" title="All 2 branches covered.">			if (func.isUnquoted())</span>
+<span class="fc" id="L1231">				return true;</span>
 
-<span class="fc" id="L1230">		return false;</span>
+<span class="fc" id="L1233">		return false;</span>
 	}
 
 	public boolean doesFunctionExist(String functionName) {
-<span class="fc" id="L1234">		return functionsSet.doesFunctionExist(functionName);</span>
+<span class="fc" id="L1237">		return functionsSet.doesFunctionExist(functionName);</span>
 	}
 
 	@JawsStrange
 	private String getFunctionNameAt(String s, int pos) {
-<span class="fc bfc" id="L1239" title="All 4 branches covered.">		final boolean justAfterALetter = pos &gt; 0 &amp;&amp; TLineType.isLetterOrEmojiOrUnderscoreOrDigit(s.charAt(pos - 1))</span>
-<span class="fc bfc" id="L1240" title="All 2 branches covered.">				&amp;&amp; VariableManager.justAfterBackslashN(s, pos) == false;</span>
-<span class="fc bfc" id="L1241" title="All 6 branches covered.">		if (justAfterALetter &amp;&amp; s.charAt(pos) != '%' &amp;&amp; s.charAt(pos) != '$')</span>
-<span class="fc" id="L1242">			return null;</span>
+<span class="fc bfc" id="L1242" title="All 4 branches covered.">		final boolean justAfterALetter = pos &gt; 0 &amp;&amp; TLineType.isLetterOrEmojiOrUnderscoreOrDigit(s.charAt(pos - 1))</span>
+<span class="fc bfc" id="L1243" title="All 2 branches covered.">				&amp;&amp; VariableManager.justAfterBackslashN(s, pos) == false;</span>
+<span class="fc bfc" id="L1244" title="All 6 branches covered.">		if (justAfterALetter &amp;&amp; s.charAt(pos) != '%' &amp;&amp; s.charAt(pos) != '$')</span>
+<span class="fc" id="L1245">			return null;</span>
 
-<span class="fc" id="L1244">		final String fname = functionsSet.getLonguestMatchStartingIn(s, pos);</span>
-<span class="fc bfc" id="L1245" title="All 2 branches covered.">		if (fname.length() == 0)</span>
-<span class="fc" id="L1246">			return null;</span>
+<span class="fc" id="L1247">		final String fname = functionsSet.getLonguestMatchStartingIn(s, pos);</span>
+<span class="fc bfc" id="L1248" title="All 2 branches covered.">		if (fname.length() == 0)</span>
+<span class="fc" id="L1249">			return null;</span>
 
-<span class="fc" id="L1248">		return fname.substring(0, fname.length() - 1);</span>
+<span class="fc" id="L1251">		return fname.substring(0, fname.length() - 1);</span>
 	}
 
 	public List&lt;StringLocated&gt; getResultList() {
-<span class="fc" id="L1252">		return resultList;</span>
+<span class="fc" id="L1255">		return resultList;</span>
 	}
 
 	public List&lt;StringLocated&gt; getDebug() {
-<span class="fc" id="L1256">		return debug;</span>
+<span class="fc" id="L1259">		return debug;</span>
 	}
 
 	public String extractFromResultList(int n1) {
-<span class="nc" id="L1260">		final StringBuilder sb = new StringBuilder();</span>
-<span class="nc bnc" id="L1261" title="All 2 branches missed.">		while (resultList.size() &gt; n1) {</span>
-<span class="nc" id="L1262">			sb.append(resultList.get(n1).getString());</span>
-<span class="nc" id="L1263">			resultList.remove(n1);</span>
-<span class="nc bnc" id="L1264" title="All 2 branches missed.">			if (resultList.size() &gt; n1)</span>
-<span class="nc" id="L1265">				sb.append(Jaws.BLOCK_E1_NEWLINE);</span>
+<span class="nc" id="L1263">		final StringBuilder sb = new StringBuilder();</span>
+<span class="nc bnc" id="L1264" title="All 2 branches missed.">		while (resultList.size() &gt; n1) {</span>
+<span class="nc" id="L1265">			sb.append(resultList.get(n1).getString());</span>
+<span class="nc" id="L1266">			resultList.remove(n1);</span>
+<span class="nc bnc" id="L1267" title="All 2 branches missed.">			if (resultList.size() &gt; n1)</span>
+<span class="nc" id="L1268">				sb.append(Jaws.BLOCK_E1_NEWLINE);</span>
 
 		}
-<span class="nc" id="L1268">		return sb.toString();</span>
+<span class="nc" id="L1271">		return sb.toString();</span>
 	}
 
 	public void appendEndOfLine(String endOfLine) {
-<span class="nc bnc" id="L1272" title="All 2 branches missed.">		if (endOfLine.length() &gt; 0) {</span>
-<span class="nc" id="L1273">			final int idx = resultList.size() - 1;</span>
-<span class="nc" id="L1274">			StringLocated last = resultList.get(idx);</span>
-<span class="nc" id="L1275">			last = last.append(endOfLine);</span>
-<span class="nc" id="L1276">			resultList.set(idx, last);</span>
+<span class="nc bnc" id="L1275" title="All 2 branches missed.">		if (endOfLine.length() &gt; 0) {</span>
+<span class="nc" id="L1276">			final int idx = resultList.size() - 1;</span>
+<span class="nc" id="L1277">			StringLocated last = resultList.get(idx);</span>
+<span class="nc" id="L1278">			last = last.append(endOfLine);</span>
+<span class="nc" id="L1279">			resultList.set(idx, last);</span>
 		}
-<span class="nc" id="L1278">	}</span>
+<span class="nc" id="L1281">	}</span>
 
 	public TFunction getFunctionSmart(TFunctionSignature signature) {
-<span class="fc" id="L1281">		return functionsSet.getFunctionSmart(signature);</span>
+<span class="fc" id="L1284">		return functionsSet.getFunctionSmart(signature);</span>
 	}
 
 	/**
@@ -1292,19 +1295,19 @@ public class TContext {
 	 * word.
 	 */
 	public Optional&lt;String&gt; getXargs() {
-<span class="pc bpc" id="L1295" title="1 of 2 branches missed.">		if (resultList.size() == 0)</span>
-<span class="nc" id="L1296">			return Optional.empty();</span>
+<span class="pc bpc" id="L1298" title="1 of 2 branches missed.">		if (resultList.size() == 0)</span>
+<span class="nc" id="L1299">			return Optional.empty();</span>
 
-<span class="fc" id="L1298">		final String first = resultList.get(0).toString();</span>
-<span class="fc" id="L1299">		final int idx = first.indexOf(' ');</span>
-<span class="pc bpc" id="L1300" title="1 of 2 branches missed.">		if (idx == -1)</span>
-<span class="nc" id="L1301">			return Optional.empty();</span>
+<span class="fc" id="L1301">		final String first = resultList.get(0).toString();</span>
+<span class="fc" id="L1302">		final int idx = first.indexOf(' ');</span>
+<span class="pc bpc" id="L1303" title="1 of 2 branches missed.">		if (idx == -1)</span>
+<span class="nc" id="L1304">			return Optional.empty();</span>
 
-<span class="fc" id="L1303">		return Optional.of(first.substring(idx + 1).trim());</span>
+<span class="fc" id="L1306">		return Optional.of(first.substring(idx + 1).trim());</span>
 	}
 
 	public PreprocessingArtifact getPreprocessingArtifact() {
-<span class="fc" id="L1307">		return preprocessingArtifact;</span>
+<span class="fc" id="L1310">		return preprocessingArtifact;</span>
 	}
 
 }

@@ -128,19 +128,19 @@ public abstract class Panels implements TimeProjected {
 	}
 
 	protected final void drawNotes(UGraphic ug, Position position) {
-<span class="pc bpc" id="L131" title="1 of 2 branches missed.">		for (TimingNote note : notes)</span>
-<span class="nc bnc" id="L132" title="All 2 branches missed.">			if (note.getPosition() == position) {</span>
-<span class="nc" id="L133">				final TimeTick when = note.getWhen();</span>
-<span class="nc bnc" id="L134" title="All 2 branches missed.">				final double x = when == null ? 0 : ruler.getPosInPixel(when);</span>
-<span class="nc" id="L135">				note.drawU(ug.apply(UTranslate.dx(x)));</span>
+<span class="fc bfc" id="L131" title="All 2 branches covered.">		for (TimingNote note : notes)</span>
+<span class="fc bfc" id="L132" title="All 2 branches covered.">			if (note.getPosition() == position) {</span>
+<span class="fc" id="L133">				final TimeTick when = note.getWhen();</span>
+<span class="pc bpc" id="L134" title="1 of 2 branches missed.">				final double x = when == null ? 0 : ruler.getPosInPixel(when);</span>
+<span class="fc" id="L135">				note.drawU(ug.apply(UTranslate.dx(x)));</span>
 			}
 <span class="fc" id="L137">	}</span>
 
 	protected final double getHeightForNotes(StringBounder stringBounder, Position position) {
 <span class="fc" id="L140">		double height = 0;</span>
-<span class="pc bpc" id="L141" title="1 of 2 branches missed.">		for (TimingNote note : notes)</span>
-<span class="nc bnc" id="L142" title="All 2 branches missed.">			if (note.getPosition() == position)</span>
-<span class="nc" id="L143">				height = Math.max(height, note.getHeight(stringBounder));</span>
+<span class="fc bfc" id="L141" title="All 2 branches covered.">		for (TimingNote note : notes)</span>
+<span class="fc bfc" id="L142" title="All 2 branches covered.">			if (note.getPosition() == position)</span>
+<span class="fc" id="L143">				height = Math.max(height, note.getHeight(stringBounder));</span>
 
 <span class="fc" id="L145">		return height;</span>
 	}

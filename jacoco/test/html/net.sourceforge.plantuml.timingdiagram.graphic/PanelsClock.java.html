@@ -126,7 +126,7 @@ public class PanelsClock extends PanelsNoLeft {
 <span class="nc" id="L126">			return;</span>
 <span class="fc" id="L127">		drawVline(ug, xOfTime(value), 0, vline);</span>
 
-<span class="pc bpc" id="L129" title="1 of 2 branches missed.">		final double vpulse = pulse.doubleValue() == 0 ? period.doubleValue() / 2.0 : pulse.doubleValue();</span>
+<span class="fc bfc" id="L129" title="All 2 branches covered.">		final double vpulse = pulse.doubleValue() == 0 ? period.doubleValue() / 2.0 : pulse.doubleValue();</span>
 <span class="fc" id="L130">		final double remain = period.doubleValue() - vpulse;</span>
 <span class="pc bpc" id="L131" title="1 of 2 branches missed.">		for (int i = 0; i &lt; 1000; i++) {</span>
 <span class="fc" id="L132">			drawHorizontalBetweenTimes(ug, value, value + vpulse);</span>
@@ -136,8 +136,8 @@ public class PanelsClock extends PanelsNoLeft {
 <span class="fc" id="L136">			drawVline(ug, xOfTime(value), 0, vline);</span>
 <span class="fc" id="L137">			drawHorizontalBetweenTimes(ug.apply(UTranslate.dy(vline.getDY())), value, value + remain);</span>
 <span class="fc" id="L138">			value += remain;</span>
-<span class="pc bpc" id="L139" title="1 of 2 branches missed.">			if (xOfTime(value) &gt; ruler.getWidth())</span>
-<span class="nc" id="L140">				return;</span>
+<span class="fc bfc" id="L139" title="All 2 branches covered.">			if (xOfTime(value) &gt; ruler.getWidth())</span>
+<span class="fc" id="L140">				return;</span>
 <span class="fc" id="L141">			drawVline(ug, xOfTime(value), 0, vline);</span>
 		}
 <span class="nc" id="L143">	}</span>

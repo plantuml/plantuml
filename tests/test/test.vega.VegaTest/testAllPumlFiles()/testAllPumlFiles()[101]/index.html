@@ -24,7 +24,7 @@
 </ul>
 <div class="tab">
 <h2>Gradle Test Run :test</h2>
-<h1>python/gutter</h1>
+<h1>python/errors</h1>
 <div class="tab-container">
 <ul class="tabLinks">
 <li>
@@ -43,7 +43,7 @@
 <tr>
 <td>
 <div class="infoBox">
-<div class="counter">15</div>
+<div class="counter">20</div>
 <p>tests</p>
 </div>
 </td>
@@ -61,7 +61,7 @@
 </td>
 <td>
 <div class="infoBox duration">
-<div class="counter">0.029s</div>
+<div class="counter">2.139s</div>
 <p>duration</p>
 </div>
 </td>
@@ -91,16 +91,16 @@
 </tr>
 </thead>
 <tr>
-<td class="success">procedure_mixed.puml</td>
+<td class="success">missing_colon_for_second_line.puml</td>
 <td class="path">testAllPumlFiles()[101][10]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.003s</td>
+<td>0.002s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">procedure_recursive.puml</td>
+<td class="success">missing_colon_if_unknown_function.puml</td>
 <td class="path">testAllPumlFiles()[101][11]</td>
 <td>1</td>
 <td>0</td>
@@ -109,7 +109,7 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">procedure_text_body.puml</td>
+<td class="success">missing_colon_while_operator.puml</td>
 <td class="path">testAllPumlFiles()[101][12]</td>
 <td>1</td>
 <td>0</td>
@@ -118,7 +118,7 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">tab_indentation_rejected.puml</td>
+<td class="success">no_hint_in_a_legacy_diagram.puml</td>
 <td class="path">testAllPumlFiles()[101][13]</td>
 <td>1</td>
 <td>0</td>
@@ -127,16 +127,16 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">text_before_any_python.puml</td>
+<td class="success">no_hint_when_not_python.puml</td>
 <td class="path">testAllPumlFiles()[101][14]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.002s</td>
+<td>0.001s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">text_column0_is_top_level.puml</td>
+<td class="success">python_error_in_included_file.puml</td>
 <td class="path">testAllPumlFiles()[101][15]</td>
 <td>1</td>
 <td>0</td>
@@ -145,17 +145,26 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">blank_line_in_block.puml</td>
-<td class="path">testAllPumlFiles()[101][1]</td>
+<td class="success">recursion_is_catchable.puml</td>
+<td class="path">testAllPumlFiles()[101][16]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.002s</td>
+<td>0.005s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">dedent_closes_block.puml</td>
-<td class="path">testAllPumlFiles()[101][2]</td>
+<td class="success">recursion_is_catchable2.puml</td>
+<td class="path">testAllPumlFiles()[101][17]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.004s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">runtime_error_line.puml</td>
+<td class="path">testAllPumlFiles()[101][18]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -163,16 +172,52 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">function_returns_value.puml</td>
+<td class="success">second_line_of_a_block.puml</td>
+<td class="path">testAllPumlFiles()[101][19]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">endless_loop_is_stopped.puml</td>
+<td class="path">testAllPumlFiles()[101][1]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1.061s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">syntax_error_line.puml</td>
+<td class="path">testAllPumlFiles()[101][20]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">endless_loop_not_catchable.puml</td>
+<td class="path">testAllPumlFiles()[101][2]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.743s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">endless_loop_not_catchable2.puml</td>
 <td class="path">testAllPumlFiles()[101][3]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.002s</td>
+<td>0.305s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">if_else_text.puml</td>
+<td class="success">error_after_some_output.puml</td>
 <td class="path">testAllPumlFiles()[101][4]</td>
 <td>1</td>
 <td>0</td>
@@ -181,26 +226,8 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">loop_enumerate.puml</td>
+<td class="success">error_after_some_output2.puml</td>
 <td class="path">testAllPumlFiles()[101][5]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.002s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">loop_text.puml</td>
-<td class="path">testAllPumlFiles()[101][6]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.002s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">nested_loops.puml</td>
-<td class="path">testAllPumlFiles()[101][7]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -208,8 +235,17 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">procedure_calls_procedure.puml</td>
-<td class="path">testAllPumlFiles()[101][8]</td>
+<td class="success">error_in_function_of_earlier_chunk.puml</td>
+<td class="path">testAllPumlFiles()[101][6]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">if_without_colon_is_legacy.puml</td>
+<td class="path">testAllPumlFiles()[101][7]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -217,12 +253,21 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">procedure_emit_body.puml</td>
+<td class="success">missing_colon_else.puml</td>
+<td class="path">testAllPumlFiles()[101][8]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">missing_colon_for.puml</td>
 <td class="path">testAllPumlFiles()[101][9]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.002s</td>
+<td>0.001s</td>
 <td class="success">100%</td>
 </tr>
 </table>
@@ -238,7 +283,7 @@
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 9.3.1</a> at Dec 3, 2026, 9:03:56 PM</p>
+<a href="https://www.gradle.org">Gradle 9.3.1</a> at Dec 3, 2026, 10:15:15 PM</p>
 </div>
 </div>
 </body>

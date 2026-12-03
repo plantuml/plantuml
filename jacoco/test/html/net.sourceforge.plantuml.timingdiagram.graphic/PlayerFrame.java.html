@@ -86,8 +86,8 @@ public class PlayerFrame {
 <span class="fc" id="L86">			return;</span>
 <span class="fc" id="L87">		title.drawU(ug);</span>
 
-<span class="pc bpc" id="L89" title="1 of 2 branches missed.">		if (compact)</span>
-<span class="nc" id="L90">			return;</span>
+<span class="fc bfc" id="L89" title="All 2 branches covered.">		if (compact)</span>
+<span class="fc" id="L90">			return;</span>
 
 <span class="fc" id="L92">		ug = ug.apply(getLineColor()).apply(getUStroke());</span>
 <span class="fc" id="L93">		final XDimension2D dimTitle = title.calculateDimension(ug.getStringBounder());</span>
@@ -99,8 +99,8 @@ public class PlayerFrame {
 
 	public double getHeight(StringBounder stringBounder) {
 <span class="fc" id="L101">		final double height = title.calculateDimension(stringBounder).getHeight();</span>
-<span class="pc bpc" id="L102" title="1 of 2 branches missed.">		if (compact)</span>
-<span class="nc" id="L103">			return height - 1;</span>
+<span class="fc bfc" id="L102" title="All 2 branches covered.">		if (compact)</span>
+<span class="fc" id="L103">			return height - 1;</span>
 <span class="fc" id="L104">		return height + 1;</span>
 	}
 

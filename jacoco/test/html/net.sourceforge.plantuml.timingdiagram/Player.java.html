@@ -73,11 +73,11 @@ public abstract class Player {
 	private final SName sname;
 
 	public final void addNote(TimeTick now, Display note, Position position, Stereotype stereotype) {
-<span class="nc" id="L76">		final Style style = skinParam.getCurrentStyleBuilder()</span>
-<span class="nc" id="L77">				.getMergedStyle(StyleQueries.TIMINGDIAG_NOTE.withStereotype(stereotype));</span>
+<span class="fc" id="L76">		final Style style = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L77">				.getMergedStyle(StyleQueries.TIMINGDIAG_NOTE.withStereotype(stereotype));</span>
 
-<span class="nc" id="L79">		this.notes.add(new TimingNote(now, this, note, position, skinParam, style));</span>
-<span class="nc" id="L80">	}</span>
+<span class="fc" id="L79">		this.notes.add(new TimingNote(now, this, note, position, skinParam, style));</span>
+<span class="fc" id="L80">	}</span>
 
 	public Player(String title, ISkinParam skinParam, TimingRuler ruler, boolean compact, Stereotype stereotype,
 <span class="fc" id="L83">			HColor generalBackgroundColor, SName sname, int suggestedHeight) {</span>
@@ -146,8 +146,8 @@ public abstract class Player {
 	}
 
 	public final void setHeight(int height) {
-<span class="nc" id="L149">		this.suggestedHeight = height;</span>
-<span class="nc" id="L150">	}</span>
+<span class="fc" id="L149">		this.suggestedHeight = height;</span>
+<span class="fc" id="L150">	}</span>
 
 	public final Panels panels() {
 <span class="fc bfc" id="L153" title="All 2 branches covered.">		if (cached == null)</span>

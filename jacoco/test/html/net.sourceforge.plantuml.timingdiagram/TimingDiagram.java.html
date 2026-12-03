@@ -141,7 +141,7 @@ public class TimingDiagram extends TitledDiagram implements Clocks {
 <span class="fc" id="L141">		}</span>
 
 <span class="fc" id="L143">		final UTranslate widthPart1 = UTranslate.dx(part1MaxWidth);</span>
-<span class="pc bpc" id="L144" title="1 of 2 branches missed.">		if (compactByDefault == false)</span>
+<span class="fc bfc" id="L144" title="All 2 branches covered.">		if (compactByDefault == false)</span>
 <span class="fc" id="L145">			drawBorder(ug);</span>
 
 <span class="fc" id="L147">		ug = ug.apply(UTranslate.dx(marginX1));</span>
@@ -152,7 +152,7 @@ public class TimingDiagram extends TitledDiagram implements Clocks {
 <span class="fc bfc" id="L152" title="All 2 branches covered.">		for (Player player : players.values()) {</span>
 <span class="fc" id="L153">			final UGraphic ugPlayer = ug.apply(getUTranslateForPlayer(player, stringBounder));</span>
 <span class="fc" id="L154">			final UGraphic ugFrame = ug.apply(getUTranslateForPlayerFrame(player, stringBounder));</span>
-<span class="pc bpc" id="L155" title="1 of 2 branches missed.">			if (player.isCompact() == false)</span>
+<span class="fc bfc" id="L155" title="All 2 branches covered.">			if (player.isCompact() == false)</span>
 <span class="fc" id="L156">				drawHorizontalSeparator(ugFrame);</span>
 
 <span class="fc" id="L158">			player.drawFrameTitle(ugFrame);</span>
@@ -302,7 +302,7 @@ public class TimingDiagram extends TitledDiagram implements Clocks {
 
 	public Player createPlayerRobust(String code, String full, boolean compact, Stereotype stereotype,
 			HColor backColor) {
-<span class="pc bpc" id="L305" title="2 of 4 branches missed.">		final Player player = new PlayerRobust(full, getSkinParam(), ruler, compactByDefault || compact, stereotype,</span>
+<span class="fc bfc" id="L305" title="All 4 branches covered.">		final Player player = new PlayerRobust(full, getSkinParam(), ruler, compactByDefault || compact, stereotype,</span>
 				backColor);
 <span class="fc" id="L307">		players.put(code, player);</span>
 <span class="fc" id="L308">		lastPlayer = player;</span>
@@ -311,7 +311,7 @@ public class TimingDiagram extends TitledDiagram implements Clocks {
 
 	public Player createPlayerConcise(String code, String full, boolean compact, Stereotype stereotype,
 			HColor backColor) {
-<span class="pc bpc" id="L314" title="2 of 4 branches missed.">		final Player player = new PlayerConcise(full, getSkinParam(), ruler, compactByDefault || compact, stereotype,</span>
+<span class="fc bfc" id="L314" title="All 4 branches covered.">		final Player player = new PlayerConcise(full, getSkinParam(), ruler, compactByDefault || compact, stereotype,</span>
 				backColor);
 <span class="fc" id="L316">		players.put(code, player);</span>
 <span class="fc" id="L317">		lastPlayer = player;</span>
@@ -320,7 +320,7 @@ public class TimingDiagram extends TitledDiagram implements Clocks {
 
 	public Player createPlayerRectangle(String code, String full, boolean compact, Stereotype stereotype,
 			HColor backColor) {
-<span class="pc bpc" id="L323" title="2 of 4 branches missed.">		final Player player = new PlayerRectangle(full, getSkinParam(), ruler, compactByDefault || compact, stereotype,</span>
+<span class="fc bfc" id="L323" title="All 4 branches covered.">		final Player player = new PlayerRectangle(full, getSkinParam(), ruler, compactByDefault || compact, stereotype,</span>
 				backColor);
 <span class="fc" id="L325">		players.put(code, player);</span>
 <span class="fc" id="L326">		lastPlayer = player;</span>
@@ -329,8 +329,8 @@ public class TimingDiagram extends TitledDiagram implements Clocks {
 
 	public PlayerClock createPlayerClock(String code, String full, BigDecimal period, BigDecimal pulse,
 			BigDecimal offset, boolean compact, Stereotype stereotype) {
-<span class="fc" id="L332">		final PlayerClock player = new PlayerClock(full, getSkinParam(), ruler, period, pulse, offset, compactByDefault,</span>
-				stereotype);
+<span class="fc bfc" id="L332" title="All 4 branches covered.">		final PlayerClock player = new PlayerClock(full, getSkinParam(), ruler, period, pulse, offset,</span>
+				compactByDefault || compact, stereotype);
 <span class="fc" id="L334">		players.put(code, player);</span>
 <span class="fc" id="L335">		clocks.put(code, player);</span>
 <span class="fc" id="L336">		final TimeTick tick = new TimeTick(period, TimingFormat.DECIMAL);</span>
@@ -339,126 +339,128 @@ public class TimingDiagram extends TitledDiagram implements Clocks {
 	}
 
 	public PlayerAnalog createPlayerAnalog(String code, String full, boolean compact, Stereotype stereotype) {
-<span class="fc" id="L342">		final PlayerAnalog player = new PlayerAnalog(full, getSkinParam(), ruler, compactByDefault, stereotype);</span>
-<span class="fc" id="L343">		players.put(code, player);</span>
-<span class="fc" id="L344">		return player;</span>
+<span class="fc bfc" id="L342" title="All 4 branches covered.">		final PlayerAnalog player = new PlayerAnalog(full, getSkinParam(), ruler, compactByDefault || compact,</span>
+				stereotype);
+<span class="fc" id="L344">		players.put(code, player);</span>
+<span class="fc" id="L345">		return player;</span>
 	}
 
 	public Player createPlayerBinary(String code, String full, boolean compact, Stereotype stereotype) {
-<span class="fc" id="L348">		final Player player = new PlayerBinary(full, getSkinParam(), ruler, compactByDefault, stereotype);</span>
-<span class="fc" id="L349">		players.put(code, player);</span>
-<span class="fc" id="L350">		return player;</span>
+<span class="fc bfc" id="L349" title="All 4 branches covered.">		final Player player = new PlayerBinary(full, getSkinParam(), ruler, compactByDefault || compact, stereotype);</span>
+<span class="fc" id="L350">		players.put(code, player);</span>
+<span class="fc" id="L351">		return player;</span>
 	}
 
 	public PlayerDigital createPlayerDigital(String code, String full, boolean compact, Stereotype stereotype) {
-<span class="fc" id="L354">		final PlayerDigital player = new PlayerDigital(full, getSkinParam(), ruler, compactByDefault, stereotype);</span>
-<span class="fc" id="L355">		players.put(code, player);</span>
-<span class="fc" id="L356">		return player;</span>
+<span class="fc bfc" id="L355" title="All 4 branches covered.">		final PlayerDigital player = new PlayerDigital(full, getSkinParam(), ruler, compactByDefault || compact,</span>
+				stereotype);
+<span class="fc" id="L357">		players.put(code, player);</span>
+<span class="fc" id="L358">		return player;</span>
 	}
 
 	public TimeMessage createTimeMessage(Player player1, TimeTick time1, Player player2, TimeTick time2, String label) {
-<span class="fc" id="L360">		final TimeMessage message = new TimeMessage(new TickInPlayer(player1, time1), new TickInPlayer(player2, time2),</span>
-<span class="fc" id="L361">				label, getSkinParam());</span>
-<span class="fc" id="L362">		messages.add(message);</span>
-<span class="fc" id="L363">		return message;</span>
+<span class="fc" id="L362">		final TimeMessage message = new TimeMessage(new TickInPlayer(player1, time1), new TickInPlayer(player2, time2),</span>
+<span class="fc" id="L363">				label, getSkinParam());</span>
+<span class="fc" id="L364">		messages.add(message);</span>
+<span class="fc" id="L365">		return message;</span>
 	}
 
 	public void addTime(TimeTick time, String code) {
-<span class="fc" id="L367">		this.now = time;</span>
-<span class="fc" id="L368">		ruler.addTime(time);</span>
-<span class="fc bfc" id="L369" title="All 2 branches covered.">		if (code != null)</span>
-<span class="fc" id="L370">			this.codes.put(code, time);</span>
+<span class="fc" id="L369">		this.now = time;</span>
+<span class="fc" id="L370">		ruler.addTime(time);</span>
+<span class="fc bfc" id="L371" title="All 2 branches covered.">		if (code != null)</span>
+<span class="fc" id="L372">			this.codes.put(code, time);</span>
 
-<span class="fc" id="L372">	}</span>
+<span class="fc" id="L374">	}</span>
 
 	public TimeTick getCodeValue(String code) {
-<span class="fc" id="L375">		return codes.get(code);</span>
+<span class="fc" id="L377">		return codes.get(code);</span>
 	}
 
 	public void updateNow(TimeTick time) {
-<span class="fc" id="L379">		this.now = time;</span>
-<span class="fc" id="L380">	}</span>
+<span class="fc" id="L381">		this.now = time;</span>
+<span class="fc" id="L382">	}</span>
 
 	public Player getPlayer(String code) {
-<span class="fc" id="L383">		return players.get(code);</span>
+<span class="fc" id="L385">		return players.get(code);</span>
 	}
 
 	public TimeTick getNow() {
-<span class="fc" id="L387">		return now;</span>
+<span class="fc" id="L389">		return now;</span>
 	}
 
 	public TimeTick getClockValue(String clockName, int nb) {
-<span class="nc" id="L391">		final PlayerClock clock = clocks.get(clockName);</span>
-<span class="nc bnc" id="L392" title="All 2 branches missed.">		if (clock == null)</span>
-<span class="nc" id="L393">			return null;</span>
+<span class="nc" id="L393">		final PlayerClock clock = clocks.get(clockName);</span>
+<span class="nc bnc" id="L394" title="All 2 branches missed.">		if (clock == null)</span>
+<span class="nc" id="L395">			return null;</span>
 
-<span class="nc" id="L395">		return new TimeTick(clock.getPeriod().multiply(BigDecimal.valueOf(nb)), TimingFormat.DECIMAL);</span>
+<span class="nc" id="L397">		return new TimeTick(clock.getPeriod().multiply(BigDecimal.valueOf(nb)), TimingFormat.DECIMAL);</span>
 	}
 
 	public void setLastPlayer(Player player) {
-<span class="fc" id="L399">		this.lastPlayer = player;</span>
-<span class="fc" id="L400">	}</span>
+<span class="fc" id="L401">		this.lastPlayer = player;</span>
+<span class="fc" id="L402">	}</span>
 
 	public Player getLastPlayer() {
-<span class="fc" id="L403">		return lastPlayer;</span>
+<span class="fc" id="L405">		return lastPlayer;</span>
 	}
 
 	public void scaleInPixels(long tick, long pixel) {
-<span class="fc" id="L407">		ruler.scaleInPixels(tick, pixel);</span>
-<span class="fc" id="L408">	}</span>
+<span class="fc" id="L409">		ruler.scaleInPixels(tick, pixel);</span>
+<span class="fc" id="L410">	}</span>
 
 	public CommandExecutionResult setTimeAxisStategy(TimeAxisStategy newStrategy) {
-<span class="fc" id="L411">		this.timeAxisStategy = newStrategy;</span>
-<span class="fc" id="L412">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L413">		this.timeAxisStategy = newStrategy;</span>
+<span class="fc" id="L414">		return CommandExecutionResult.ok();</span>
 	}
 
 	public CommandExecutionResult setTimeAxisUnit(String unit) {
-<span class="fc" id="L416">		ruler.setUnit(unit);</span>
-<span class="fc" id="L417">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L418">		ruler.setUnit(unit);</span>
+<span class="fc" id="L419">		return CommandExecutionResult.ok();</span>
 	}
 
 	public CommandExecutionResult highlight(TimeTick tickFrom, TimeTick tickTo, Display caption, Colors colors) {
-<span class="fc" id="L421">		this.highlights.add(new Highlight(getSkinParam(), tickFrom, tickTo, caption, colors));</span>
-<span class="fc" id="L422">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L423">		this.highlights.add(new Highlight(getSkinParam(), tickFrom, tickTo, caption, colors));</span>
+<span class="fc" id="L424">		return CommandExecutionResult.ok();</span>
 
 	}
 
 	public CommandExecutionResult addBreak(TimeTick from, TimeTick to) {
-<span class="pc bpc" id="L427" title="2 of 4 branches missed.">		if (from == null || to == null)</span>
-<span class="nc" id="L428">			return CommandExecutionResult.error(&quot;Unknown time&quot;);</span>
-<span class="pc bpc" id="L429" title="1 of 2 branches missed.">		if (from.compareTo(to) &gt;= 0)</span>
-<span class="nc" id="L430">			return CommandExecutionResult.error(&quot;A break must end after it starts&quot;);</span>
-<span class="pc bpc" id="L431" title="1 of 2 branches missed.">		if (ruler.addBreak(from, to) == false)</span>
-<span class="nc" id="L432">			return CommandExecutionResult.error(&quot;Breaks cannot overlap&quot;);</span>
-<span class="fc" id="L433">		return CommandExecutionResult.ok();</span>
+<span class="pc bpc" id="L429" title="2 of 4 branches missed.">		if (from == null || to == null)</span>
+<span class="nc" id="L430">			return CommandExecutionResult.error(&quot;Unknown time&quot;);</span>
+<span class="pc bpc" id="L431" title="1 of 2 branches missed.">		if (from.compareTo(to) &gt;= 0)</span>
+<span class="nc" id="L432">			return CommandExecutionResult.error(&quot;A break must end after it starts&quot;);</span>
+<span class="pc bpc" id="L433" title="1 of 2 branches missed.">		if (ruler.addBreak(from, to) == false)</span>
+<span class="nc" id="L434">			return CommandExecutionResult.error(&quot;Breaks cannot overlap&quot;);</span>
+<span class="fc" id="L435">		return CommandExecutionResult.ok();</span>
 	}
 
 	public void goCompactMode() {
-<span class="nc" id="L437">		this.compactByDefault = true;</span>
-<span class="nc" id="L438">	}</span>
+<span class="fc" id="L439">		this.compactByDefault = true;</span>
+<span class="fc" id="L440">	}</span>
 
 	private SimpleDateFormat sdf;
 
 	public CommandExecutionResult useDateFormat(String dateFormat) {
 		try {
-<span class="nc" id="L444">			this.sdf = new SimpleDateFormat(dateFormat, Locale.US);</span>
-<span class="nc" id="L445">		} catch (Exception e) {</span>
-<span class="nc" id="L446">			return CommandExecutionResult.error(&quot;Bad date format&quot;);</span>
-<span class="nc" id="L447">		}</span>
+<span class="nc" id="L446">			this.sdf = new SimpleDateFormat(dateFormat, Locale.US);</span>
+<span class="nc" id="L447">		} catch (Exception e) {</span>
+<span class="nc" id="L448">			return CommandExecutionResult.error(&quot;Bad date format&quot;);</span>
+<span class="nc" id="L449">		}</span>
 
-<span class="nc" id="L449">		return CommandExecutionResult.ok();</span>
+<span class="nc" id="L451">		return CommandExecutionResult.ok();</span>
 	}
 
 	@Override
 	public TimingFormat getTimingFormatDate() {
-<span class="nc bnc" id="L454" title="All 2 branches missed.">		if (sdf == null)</span>
-<span class="nc" id="L455">			return TimingFormat.DATE;</span>
-<span class="nc" id="L456">		return TimingFormat.create(sdf);</span>
+<span class="nc bnc" id="L456" title="All 2 branches missed.">		if (sdf == null)</span>
+<span class="nc" id="L457">			return TimingFormat.DATE;</span>
+<span class="nc" id="L458">		return TimingFormat.create(sdf);</span>
 	}
 
 	public void setStopAt(TimeTick timeTick) {
-<span class="nc" id="L460">		ruler.setStopAt(timeTick);</span>
-<span class="nc" id="L461">	}</span>
+<span class="nc" id="L462">		ruler.setStopAt(timeTick);</span>
+<span class="nc" id="L463">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -144,7 +144,7 @@ public class CommandClock extends SingleLineCommand2&lt;TimingDiagram&gt; {
 <span class="fc" id="L144">		Stereotype stereotype = null;</span>
 <span class="pc bpc" id="L145" title="1 of 2 branches missed.">		if (stereotypeString != null)</span>
 <span class="nc" id="L146">			stereotype = Stereotype.build(stereotypeString);</span>
-<span class="pc bpc" id="L147" title="1 of 2 branches missed.">		diagram.createPlayerClock(code, full, period, pulse, offset, compact != null, stereotype);</span>
+<span class="fc bfc" id="L147" title="All 2 branches covered.">		diagram.createPlayerClock(code, full, period, pulse, offset, compact != null, stereotype);</span>
 <span class="fc" id="L148">		return CommandExecutionResult.ok();</span>
 	}
 
