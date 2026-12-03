@@ -1,5 +1,6 @@
 package net.sourceforge.plantuml.teavm.c.demo;
 
+import java.util.BitSet;
 import java.util.regex.Pattern;
 
 /**
@@ -7,77 +8,163 @@ import java.util.regex.Pattern;
  * macos-x64, where Pattern.compile throws ArrayIndexOutOfBoundsException in
  * java.util.regex.StateMachineSet.build (TStateMachineSet.java:335).
  * <p>
- * Nothing of PlantUML is used: only java.util.regex. The first pattern is the
- * one AtomTextUtils.java:95 compiles (Splitter openicon | sprite | img | emoji
- * patterns after Pattern2.transform, where %s became \s ). The next ones
- * are smaller and smaller pieces of it, so that a single run tells which
- * construct breaks.
+ * Nothing of PlantUML is used. The first run showed that a negated character
+ * class is enough ("[^>{}]+" fails, every non negated class passes). Line 335
+ * is "bounds[index++] = (char) i": the array is sized by BitSet.cardinality()
+ * and filled by a nextSetBit() loop, so on this machine the two disagree.
+ * Both rely on Integer.bitCount / numberOfTrailingZeros / numberOfLeadingZeros,
+ * written in Java with shifts that the C translation may turn into undefined
+ * behaviour.
  * <p>
- * Each pattern prints one line, OK or FAIL. The exit code is the number of
- * failures.
+ * Three parts, each line OK or FAIL:
+ * <ol>
+ * <li>Integer bit functions against naive loops, for every single bit and a
+ * few other values;</li>
+ * <li>BitSet: what StateMachineSet does with a negated class;</li>
+ * <li>the smallest patterns.</li>
+ * </ol>
+ * The exit code is the number of failures.
  */
 public class RegexBugMacos {
 
-	private static final String COLOR = "([\\{,]?(?:(?:scale=|\\*)[0-9.]+)?(?:,?color[= :](?:#[0-9a-fA-F]{1,8}|\\w+))?\\}?)?";
-
-	private static final String OPENICON = "\\<(#\\w+)?&([-\\w]+)" + COLOR + "\\>";
-	private static final String SPRITE = "\\<(#\\w+)?\\$([-\\p{L}0-9_/]+)" + COLOR + "\\>";
-	private static final String IMG = "\\<img[\\s :]+([^>{}]+)(\\{scale=(?:[0-9.]+)\\})?\\>";
-	private static final String EMOJI = "\\<(#\\w+)?:([0-9a-z][0-9_a-z]*):" + COLOR + "\\>";
-
-	private static final String[][] PATTERNS = {
-			// The pattern of AtomTextUtils.java:95
-			{ "AtomTextUtils", OPENICON + "|" + SPRITE + "|" + IMG + "|" + EMOJI },
-			// Each alternative alone
-			{ "openicon", OPENICON }, //
-			{ "sprite", SPRITE }, //
-			{ "img", IMG }, //
-			{ "emoji", EMOJI }, //
-			{ "color", COLOR }, //
-			// img without the non-breaking space, as before commit 268fef2
-			{ "img without NBSP", "\\<img[\\s:]+([^>{}]+)(\\{scale=(?:[0-9.]+)\\})?\\>" },
-			{ "all without NBSP",
-					OPENICON + "|" + SPRITE + "|" + IMG.replace(" ", "") + "|" + EMOJI },
-			// Pieces of img
-			{ "[\\s NBSP :]+", "[\\s :]+" }, //
-			{ "[\\s NBSP]", "[\\s ]" }, //
-			{ "[NBSP :]", "[ :]" }, //
-			{ "[NBSP]", "[ ]" }, //
-			{ "NBSP", " " }, //
-			{ "[\\s:]", "[\\s:]" }, //
-			{ "\\s", "\\s" }, //
-			{ "[^>{}]+", "[^>{}]+" }, //
-			// Pieces of sprite and of the color option
-			{ "[-\\p{L}0-9_/]+", "[-\\p{L}0-9_/]+" }, //
-			{ "\\p{L}", "\\p{L}" }, //
-			{ "[0-9a-fA-F]{1,8}", "[0-9a-fA-F]{1,8}" }, //
-			{ "\\w+", "\\w+" }, //
-			// Other non-ASCII characters inside a class (Pattern2 %q and %g)
-			{ "[' LEFT RIGHT]", "['‘’]" }, //
-			{ "[a e-acute]", "[aé]" }, //
-			// Plain ASCII, as a control
-			{ "a|b", "a|b" }, //
-			{ "[abc]+", "[abc]+" }, //
-	};
+	private static int failures = 0;
 
 	public static void main(String[] args) {
-		int failures = 0;
-		for (int i = 0; i < PATTERNS.length; i++) {
-			final String name = PATTERNS[i][0];
-			final String regex = PATTERNS[i][1];
-			try {
-				final Pattern p = Pattern.compile(regex);
-				System.out.println(String.format("%2d OK   %-20s groups=%d", i, name, p.matcher("").groupCount()));
-			} catch (Throwable t) {
-				failures++;
-				System.out.println(String.format("%2d FAIL %-20s %s", i, name, t));
-				// The first trace only: the next ones are the same
-				if (failures == 1)
-					t.printStackTrace(System.out);
-			}
-		}
-		System.out.println(failures + " failure(s) out of " + PATTERNS.length);
+		// Values computed at run time, so that the C compiler cannot fold them
+		final int seed = args.length;
+
+		System.out.println("== 1. Integer bit functions");
+		checkIntegers(seed);
+
+		System.out.println("== 2. BitSet");
+		checkBitSet(seed);
+
+		System.out.println("== 3. Patterns");
+		final String[] patterns = { "[^>{}]+", "[^>{}]", "[^>]", "[^a]", "[^\\u0000]", "[^a]+", "[\\u0000-\\uFFFF]",
+				"[\\x00-\\x{10FFFF}]", ".", "[a-z]", "a" };
+		for (String regex : patterns)
+			compile(regex);
+
+		System.out.println(failures + " failure(s)");
 		System.exit(failures);
+	}
+
+	private static void checkIntegers(int seed) {
+		final int[] values = new int[34 + 6];
+		for (int bit = 0; bit < 32; bit++)
+			values[bit] = (1 << bit) + seed;
+		values[32] = seed;
+		values[33] = -1 + seed;
+		values[34] = 0xFFFF0000 + seed;
+		values[35] = 0x0000FFFF + seed;
+		values[36] = 0x80000001 + seed;
+		values[37] = 0x7FFFFFFF + seed;
+		values[38] = 0xFFFFFFFE + seed;
+		values[39] = 0x00010000 + seed;
+
+		int bad = 0;
+		for (int v : values) {
+			bad += expect("numberOfTrailingZeros", v, Integer.numberOfTrailingZeros(v), naiveTrailingZeros(v));
+			bad += expect("numberOfLeadingZeros", v, Integer.numberOfLeadingZeros(v), naiveLeadingZeros(v));
+			bad += expect("bitCount", v, Integer.bitCount(v), naiveBitCount(v));
+		}
+		for (int d = 0; d < 32; d++) {
+			final int v = 0xFFFFFFFE + seed;
+			final int distance = d + seed;
+			bad += expect("rotateLeft(0xFFFFFFFE, " + distance + ")", v, Integer.rotateLeft(v, distance),
+					naiveRotateLeft(v, distance));
+		}
+		result("Integer bit functions", bad == 0, bad + " wrong value(s)");
+	}
+
+	// What StateMachineSet.build does with the bits of "[^>{}]": set the bounds
+	// of each run of set bits, clear 0 and everything above Character.MAX_VALUE,
+	// then size an array with cardinality() and fill it with nextSetBit().
+	private static void checkBitSet(int seed) {
+		final BitSet chars = new BitSet();
+		chars.set(seed, Character.MAX_CODE_POINT + 1);
+		chars.clear('>');
+		chars.clear('{');
+		chars.clear('}');
+
+		final BitSet bounds = new BitSet();
+		for (int j = chars.nextSetBit(0); j >= 0 && j <= Character.MAX_VALUE; j = chars.nextSetBit(j)) {
+			bounds.set(j);
+			j = chars.nextClearBit(j);
+			bounds.set(j);
+		}
+		System.out.println("   bounds before clear: " + describe(bounds));
+		bounds.clear(0);
+		bounds.clear(Character.MAX_VALUE + 1, Integer.MAX_VALUE);
+		System.out.println("   bounds after clear:  " + describe(bounds));
+
+		int iterated = 0;
+		for (int i = bounds.nextSetBit(0); i >= 0; i = bounds.nextSetBit(i + 1))
+			iterated++;
+		final int cardinality = bounds.cardinality();
+		result("cardinality() == nextSetBit() count", cardinality == iterated,
+				"cardinality=" + cardinality + " iterated=" + iterated);
+		result("bounds expected {62, 63, 123, 124, 125, 126}", "{62, 63, 123, 124, 125, 126}".equals(bounds.toString()),
+				bounds.toString());
+	}
+
+	private static String describe(BitSet set) {
+		final String s = set.toString();
+		return "length=" + set.length() + " cardinality=" + set.cardinality() + " "
+				+ (s.length() > 120 ? s.substring(0, 120) + "..." : s);
+	}
+
+	private static void compile(String regex) {
+		try {
+			Pattern.compile(regex);
+			result(regex, true, "");
+		} catch (Throwable t) {
+			result(regex, false, t.toString());
+		}
+	}
+
+	private static int expect(String what, int value, int actual, int expected) {
+		if (actual == expected)
+			return 0;
+		System.out.println("   " + what + " of 0x" + Integer.toHexString(value) + ": " + actual + ", expected "
+				+ expected);
+		return 1;
+	}
+
+	private static void result(String name, boolean ok, String detail) {
+		if (ok == false)
+			failures++;
+		System.out.println((ok ? "OK   " : "FAIL ") + name + (ok ? "" : "  " + detail));
+	}
+
+	private static int naiveTrailingZeros(int v) {
+		for (int i = 0; i < 32; i++)
+			if ((v & (1 << i)) != 0)
+				return i;
+		return 32;
+	}
+
+	private static int naiveLeadingZeros(int v) {
+		for (int i = 31; i >= 0; i--)
+			if ((v & (1 << i)) != 0)
+				return 31 - i;
+		return 32;
+	}
+
+	private static int naiveBitCount(int v) {
+		int n = 0;
+		for (int i = 0; i < 32; i++)
+			if ((v & (1 << i)) != 0)
+				n++;
+		return n;
+	}
+
+	private static int naiveRotateLeft(int v, int distance) {
+		int result = 0;
+		for (int i = 0; i < 32; i++)
+			if ((v & (1 << i)) != 0)
+				result |= 1 << ((i + distance) & 31);
+		return result;
 	}
 
 }
