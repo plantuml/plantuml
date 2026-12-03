@@ -65,6 +65,7 @@ configurations.compileClasspath {
 repositories {
 	mavenLocal()
 	mavenCentral()
+	maven { url = uri("https://teavm.org/maven/repository") } // TEST ONLY: TeaVM preview builds
 }
 
 sourceSets {

@@ -18,3 +18,5 @@ less than 5 lines.
 | `E07-error-in-procedure.puml` | An error inside a procedure, reported at the faulty line of its body |
 | `E08-long-source-skipped-lines.puml` | More than 40 lines: the middle of the source is skipped |
 | `E09-unicode-faulty-line.puml` | Non-ASCII text in the faulty line, kept as it is |
+| `E10-preprocessor-divide-by-zero.puml` | A preprocessor error: `Divide by zero` |
+| `E11-preprocessor-divide-by-zero-in-function.puml` | The same inside a function, reported at the faulty line of its body |

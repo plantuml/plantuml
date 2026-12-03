@@ -126,7 +126,6 @@ jobs:
         with:
           java-version: ${{ matrix.java_version }}
           distribution: temurin
-          cache: gradle
 
       # Use of `setup-gradle`, see https://github.com/gradle/actions/
       - name: Setup Gradle
@@ -137,15 +136,15 @@ jobs:
 
       - name: Compile
         if: needs.workflow_config.outputs.do_test_linux == 'true'
-        run: gradle -q compileJava --no-daemon
+        run: ./gradlew -q compileJava --no-daemon
 
       - name: Test
         if: needs.workflow_config.outputs.do_test_linux == 'true'
-        run: gradle test --no-daemon -i
+        run: ./gradlew test --no-daemon -i
 
       - name: Check Javadoc (fails on warnings)
         if: needs.workflow_config.outputs.do_test_linux == 'true'
-        run: gradle javadoc --no-daemon
+        run: ./gradlew javadoc --no-daemon
 
       - name: Test Summary
         if: needs.workflow_config.outputs.do_test_linux == 'true' && always()
@@ -186,15 +185,14 @@ jobs:
         with:
           java-version: 21
           distribution: temurin
-          cache: gradle
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6.4.0
       - name: Generate artifacts
         run: |
           chmod +x .github/scripts/print-gradle-properties-and-release-version.sh
           .github/scripts/print-gradle-properties-and-release-version.sh
-          gradle patchCompilationInfo
-          gradle clean build \
+          ./gradlew patchCompilationInfo
+          ./gradlew clean build \
             teavmZip \
             generateMetadataFileForMavenPublication generatePomFileForMavenPublication \
             -x test
@@ -207,7 +205,7 @@ jobs:
           ORG_GRADLE_PROJECT_signingKey: ${{ secrets.ARTIFACT_SIGNING_KEY }}
           ORG_GRADLE_PROJECT_signingPassword: ${{ secrets.ARTIFACT_SIGNING_PASSPHRASE }}
         run: |
-          gradle -i signMavenPublication
+          ./gradlew -i signMavenPublication
           echo "::group::[List LIBS]"
           ls -l build/libs
           ls -l license-variants/plantuml-asl/build/libs
@@ -221,7 +219,7 @@ jobs:
       - name: Get release version
         id: version
         run: |
-          echo "release_version=$(gradle properties -q | grep "version:" | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+          echo "release_version=$(./gradlew properties -q | grep "version:" | awk '{print $2}')" >> "$GITHUB_OUTPUT"
       - name: Cache libs
         uses: actions/cache/save@v6.1.0
         with:
@@ -294,7 +292,7 @@ jobs:
           echo "::endgroup::"
 
       - name: Build Site for GH Page (without TeaVM rebuild)
-        run: gradle siteAssemble
+        run: ./gradlew siteAssemble
 
       - name: Deploy Site to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4.1.0
@@ -333,7 +331,6 @@ jobs:
         with:
           java-version: 21
           distribution: temurin
-          cache: gradle
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6.4.0
@@ -449,8 +446,8 @@ jobs:
           chmod +x .github/scripts/print-gradle-properties-and-release-version.sh
           .github/scripts/print-gradle-properties-and-release-version.sh
           .github/scripts/release.sh
-          gradle patchCompilationInfo
-          gradle --debug publish
+          ./gradlew patchCompilationInfo
+          ./gradlew --debug publish
           NS="net.sourceforge.plantuml"
           AUTH="$(printf '%s' "$CENTRAL_USERNAME:$CENTRAL_PASSWORD" | base64 | tr -d '\n')"
           curl -fSs -X POST \

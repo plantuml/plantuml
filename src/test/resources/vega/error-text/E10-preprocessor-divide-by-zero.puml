@@ -1,0 +1,9 @@
+---
+output: utxt, atxt
+expected-status: 400
+---
+@startuml
+!$zero = 0
+!$x = 10 / $zero
+Alice -> Bob
+@enduml

@@ -224,12 +224,12 @@ public class StringUtils {
 	}
 
 	public static String manageArrowForSequence(String s) {
-		s = s.replace('=', '-').toLowerCase();
+		s = s.replace('=', '-').toLowerCase(Locale.ENGLISH);
 		return s;
 	}
 
 	public static String capitalize(String s) {
-		return s.substring(0, 1).toUpperCase() + s.substring(1).toLowerCase();
+		return s.substring(0, 1).toUpperCase(Locale.ENGLISH) + s.substring(1).toLowerCase(Locale.ENGLISH);
 	}
 
 	public static char goUpperCase(char c) {
@@ -283,7 +283,7 @@ public class StringUtils {
 		if (s.indexOf('<') != -1 || s.indexOf('>') != -1)
 			throw new IllegalArgumentException(s);
 
-		s = s.toLowerCase();
+		s = s.toLowerCase(Locale.ENGLISH);
 		if (s.contains("left"))
 			return Direction.LEFT;
 
@@ -414,7 +414,7 @@ public class StringUtils {
 	}
 
 	public static int getPragmaRevision(String uml) {
-		uml = uml.toLowerCase();
+		uml = uml.toLowerCase(Locale.ENGLISH);
 		final String header = "@startuml\n!pragma revision ";
 		if (uml.startsWith(header) == false)
 			return -1;
@@ -654,6 +654,29 @@ public class StringUtils {
 	 */
 	public static boolean isTrimmable(char c) {
 		return c <= ' ' || c == '\u00A0';
+	}
+
+	/**
+	 * Reads a line made of a keyword and its argument, as the hand-written parsers do
+	 * outside the command patterns: the keyword (in any case), at least one blank, then
+	 * the argument. The blanks are the ones {@link #trin(String)} removes, so a tab or a
+	 * non-breaking space separates the words as {@code %s} does in the commands, and the
+	 * line may be indented.
+	 *
+	 * @return the argument with its blanks removed, or {@code null} when the line does
+	 *         not start with the keyword followed by a blank, or has nothing after it
+	 */
+	public static String getKeywordArgument(String line, String keyword) {
+		final String trimmed = trin(line);
+		final int len = keyword.length();
+		if (trimmed.length() <= len || trimmed.regionMatches(true, 0, keyword, 0, len) == false)
+			return null;
+
+		if (isTrimmable(trimmed.charAt(len)) == false)
+			return null;
+
+		// trimmed has no trailing blank: something non blank follows the keyword
+		return trin(trimmed.substring(len));
 	}
 
 	public static String trin(String arg) {

@@ -24,6 +24,11 @@ jobs:
       packages: read
       # To report GitHub Actions status checks
       statuses: write
+    env:
+      # Super-Linter slim v9.0.0, run by image digest: an image tag can be pushed again.
+      # Dependabot does not follow docker image references, so an upgrade is a manual edit
+      # of the tag and of the digest that tag has on ghcr.io.
+      IMAGE: ghcr.io/super-linter/super-linter:slim-v9.0.0@sha256:7d0b4d3387deaac975e86e0787c7a05a25d530469b27d74c2b4599ab5800d9e4
     steps:
       - name: Checkout code
         uses: actions/checkout@v7.0.1
@@ -32,21 +37,43 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      # The image is pulled by a step of our own instead of "uses: docker://...":
+      # the runner pulls a docker:// image while setting up the job, with only 3
+      # attempts a few seconds apart, and ghcr.io regularly answers with EOF or a
+      # transient "not found" for a few minutes.
+      - name: Pull Super-Linter image
+        run: |
+          for delay in 15 30 60 120 0; do
+            docker pull --quiet "$IMAGE" && exit 0
+            if [ "$delay" -eq 0 ]; then
+              break
+            fi
+            echo "::warning::docker pull failed, retrying in ${delay}s"
+            sleep "$delay"
+          done
+          echo "::error::Could not pull $IMAGE"
+          exit 1
+
       - name: Lint Code Base
-        # Super-Linter slim v9.0.0, run by image digest: an image tag can be pushed again.
-        # Dependabot does not follow docker:// references, so an upgrade is a manual edit
-        # of the tag and of the digest that tag has on ghcr.io.
-        uses: docker://ghcr.io/super-linter/super-linter:slim-v9.0.0@sha256:7d0b4d3387deaac975e86e0787c7a05a25d530469b27d74c2b4599ab5800d9e4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Only lint the files changed by the push / pull request
-          VALIDATE_ALL_CODEBASE: false
-          LINTER_RULES_PATH: tools/linters
-          ENABLE_GITHUB_PULL_REQUEST_SUMMARY_COMMENT: false
-          # Linters to run (all others are disabled)
-          VALIDATE_EDITORCONFIG: true
-          VALIDATE_GITHUB_ACTIONS: true
-          VALIDATE_GITLEAKS: true
-          VALIDATE_JAVA: true
-          JAVA_FILE_NAME: checkstyle.xml
-          VALIDATE_YAML: true
+        # The workspace and the runner temp directory (event payload, step summary)
+        # are mounted at the same paths, so the GITHUB_* variables stay valid inside
+        # the container; they are all passed through, as "uses: docker://" does.
+        run: |
+          docker run --rm \
+            --env-file <(env | grep -E '^(GITHUB|RUNNER)_') \
+            -e CI=true \
+            -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" \
+            -v "$RUNNER_TEMP:$RUNNER_TEMP" \
+            -w "$GITHUB_WORKSPACE" \
+            -e VALIDATE_ALL_CODEBASE=false \
+            -e LINTER_RULES_PATH=tools/linters \
+            -e ENABLE_GITHUB_PULL_REQUEST_SUMMARY_COMMENT=false \
+            -e VALIDATE_EDITORCONFIG=true \
+            -e VALIDATE_GITHUB_ACTIONS=true \
+            -e VALIDATE_GITLEAKS=true \
+            -e VALIDATE_JAVA=true \
+            -e JAVA_FILE_NAME=checkstyle.xml \
+            -e VALIDATE_YAML=true \
+            "$IMAGE"
