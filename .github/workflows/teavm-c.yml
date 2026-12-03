@@ -42,14 +42,9 @@ jobs:
           distribution: temurin
           cache: gradle
 
-      # Version, git commit and timestamp reported by the executable (-version)
-      - name: Patch build metadata (version / git commit / timestamp)
-        run: ./gradlew --no-daemon patchCompilationInfo
-
-      # ":" prefix: only the root project (plantuml-mcp-js also has a TeaVM
-      # plugin, and therefore a generateC task, without any C configuration)
+      # bug-macos: the entry point is RegexBugMacos (java.util.regex only), not Run
       - name: Generate C sources
-        run: ./gradlew --no-daemon :generateC
+        run: ./gradlew --no-daemon :generateC -PteavmCMainClass=RegexBugMacos
 
       - name: List generated files
         run: |
@@ -116,104 +111,18 @@ jobs:
       - name: Build
         run: cmake --build c-build --parallel "$(getconf _NPROCESSORS_ONLN)"
 
-      - name: Smoke test (mindmap to SVG)
+      # Prints one line per pattern (OK / FAIL), the trace of the first failure,
+      # and exits with the number of failures
+      - name: Run RegexBugMacos
         run: |
           exe="c-sources/bin/plantuml"
           echo "Size: $(wc -c < "$exe") bytes"
-          printf '@startmindmap\n* Root\n** Alpha\n** Beta\n@endmindmap\n' > mindmap.puml
-          "$exe" -tsvg mindmap.puml
-          test -f mindmap.svg || { echo "::error::No SVG was written"; exit 1; }
-          cat mindmap.svg
-          if ! grep -q "<svg" mindmap.svg || ! grep -q "Alpha" mindmap.svg; then
-            echo "::error::The output is not the expected SVG"
-            exit 1
-          fi
+          "$exe"
 
-      - name: Smoke test (mindmap to PNG)
-        run: |
-          exe="c-sources/bin/plantuml"
-          "$exe" -tpng mindmap.puml
-          test -f mindmap.png || { echo "::error::No PNG was written"; exit 1; }
-          echo "PNG: $(wc -c < mindmap.png) bytes"
-          signature="$(head -c 4 mindmap.png | tail -c 3)"
-          if [ "$signature" != "PNG" ] || ! grep -aq "iTXtplantuml" mindmap.png; then
-            echo "::error::The output is not the expected PNG"
-            exit 1
-          fi
-
-      # -pipe: the source on the standard input, the image on the standard output (what
-      # Kroki does). TeaVM's System.in cannot read in the C build (StdinStream replaces it).
-      - name: Smoke test (pipe)
-        run: |
-          exe="c-sources/bin/plantuml"
-          cat mindmap.puml | "$exe" -pipe -tsvg > pipe.svg
-          if ! grep -q "<svg" pipe.svg || ! grep -q "Alpha" pipe.svg; then
-            echo "::error::The SVG of -pipe is not the expected one"
-            exit 1
-          fi
-          # Standard input redirected from a file, not from a pipe
-          "$exe" -pipe -tsvg < mindmap.puml > pipe-redirect.svg
-          cmp pipe.svg pipe-redirect.svg \
-            || { echo "::error::-pipe gives another SVG when the input is a file"; exit 1; }
-          cat mindmap.puml | "$exe" -pipe -tpng > pipe.png
-          signature="$(head -c 4 pipe.png | tail -c 3)"
-          if [ "$signature" != "PNG" ]; then
-            echo "::error::The PNG of -pipe is not the expected one"
-            exit 1
-          fi
-
-      # Text output (no AWT, no native code): the sequence diagrams have their own text
-      # renderer, the other diagrams are drawn by UGraphicTxt
-      - name: Smoke test (text)
-        run: |
-          exe="c-sources/bin/plantuml"
-          printf '@startuml\nAlice -> Bob: Hello\n@enduml\n' > seq.puml
-          for format in txt utxt; do
-            "$exe" -pipe -t$format < seq.puml > seq.$format
-            if ! grep -q "Alice" seq.$format || ! grep -q "Hello" seq.$format; then
-              echo "::error::The output of -t$format is not the expected text"
-              cat seq.$format
-              exit 1
-            fi
-            cat seq.$format
-          done
-
-      # The executable has the entry point of the JVM (Run): same help, same flags
-      - name: Smoke test (help)
-        run: |
-          exe="c-sources/bin/plantuml"
-          help="$("$exe" --help)"
-          echo "$help"
-          if ! grep -q "Show help and usage information" <<< "$help" \
-            || ! grep -q "Generate SVG images" <<< "$help"; then
-            echo "::error::The help is not the expected one"
-            exit 1
-          fi
-
-      - name: Smoke test (exit code)
-        run: |
-          exe="c-sources/bin/plantuml"
-          code=0
-          "$exe" no-such-file.puml || code=$?
-          # 50: no file found, as on the JVM
-          if [ "$code" -ne 50 ]; then
-            echo "::error::Expected the exit code 50, got $code"
-            exit 1
-          fi
-
-      - name: Upload the SVG and the PNG
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: mindmap-${{ matrix.os }}-${{ matrix.arch }}
-          path: |
-            mindmap.svg
-            mindmap.png
-          retention-days: 7
-
-      # upload-artifact does not keep the executable bit: release-snapshot.sh sets it again
       - name: Upload executable
+        if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: plantuml-${{ matrix.os }}-${{ matrix.arch }}
+          name: regex-bug-${{ matrix.os }}-${{ matrix.arch }}
           path: c-sources/bin/plantuml
-          retention-days: 30
+          retention-days: 7
