@@ -49,8 +49,10 @@ jobs:
 
       - name: Use TeaVM ${{ matrix.teavm }}
         run: |
-          sed -i 's/^teavm *=.*/teavm               = "${{ matrix.teavm }}"/' gradle/libs.versions.toml
-          grep '^teavm ' gradle/libs.versions.toml
+          # Only the line of [versions]: the [plugins] line also starts with "teavm ="
+          sed -i 's/^teavm *= *"[^"]*"/teavm               = "${{ matrix.teavm }}"/' gradle/libs.versions.toml
+          grep -n '^teavm' gradle/libs.versions.toml
+          grep -q '^teavm *= *"${{ matrix.teavm }}"$' gradle/libs.versions.toml
 
       # bug-macos: the entry point is RegexBugMacos (java.util.regex only), not Run
       - name: Generate C sources
