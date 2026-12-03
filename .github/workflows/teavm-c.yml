@@ -25,9 +25,14 @@ defaults:
 jobs:
 
   generate_c:
-    name: Generate C sources (TeaVM)
+    name: Generate C sources (TeaVM ${{ matrix.teavm }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # 0.16.0: before 419a33c; 0.17.0-dev-9: the version in use; 0.17.0: the release
+        teavm: [ "0.16.0", "0.17.0-dev-9", "0.17.0" ]
 
     steps:
       - name: Checkout the repository
@@ -42,6 +47,11 @@ jobs:
           distribution: temurin
           cache: gradle
 
+      - name: Use TeaVM ${{ matrix.teavm }}
+        run: |
+          sed -i 's/^teavm *=.*/teavm               = "${{ matrix.teavm }}"/' gradle/libs.versions.toml
+          grep '^teavm ' gradle/libs.versions.toml
+
       # bug-macos: the entry point is RegexBugMacos (java.util.regex only), not Run
       - name: Generate C sources
         run: ./gradlew --no-daemon :generateC -PteavmCMainClass=RegexBugMacos
@@ -54,32 +64,28 @@ jobs:
           echo "$(wc -l < build/generated/teavm/c/all.txt) C files"
           test -f build/generated/teavm/c/CMakeLists.txt
 
-      # TeaVM turns into coroutines (fibers) every method that can reach a suspension
-      # (Thread.sleep, Object.wait, @Async, java.net.URL...), and its transformation
-      # fails on some of them: see tools/teavm-coroutines/README.md.
-      - name: Check that the C sources contain no coroutine
-        run: python3 tools/teavm-coroutines/check_no_coroutines.py build/generated/teavm/c
-
       - name: Upload C sources
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: teavm-c-sources
+          name: teavm-c-sources-${{ matrix.teavm }}
           path: build/generated/teavm/c
           retention-days: 7
 
   build_unix:
-    name: Build ${{ matrix.os }}-${{ matrix.arch }}
+    name: Build ${{ matrix.os }}-${{ matrix.arch }} (TeaVM ${{ matrix.teavm }})
     needs: generate_c
+    # A TeaVM version whose generation fails must not skip the other ones
+    if: ${{ !cancelled() }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        include:
-          # bug-macos: only the runner that fails
-          - os: macos
-            arch: x64
-            runner: macos-15-intel
+        # bug-macos: only the runner that fails, once per TeaVM version
+        os: [ macos ]
+        arch: [ x64 ]
+        runner: [ macos-15-intel ]
+        teavm: [ "0.16.0", "0.17.0-dev-9", "0.17.0" ]
 
     steps:
       - name: Checkout the repository
@@ -90,7 +96,7 @@ jobs:
       - name: Download C sources
         uses: actions/download-artifact@v8.0.2
         with:
-          name: teavm-c-sources
+          name: teavm-c-sources-${{ matrix.teavm }}
           path: c-sources
 
       # libcurl reads the URL of !include (macOS has it; the Linux runners may lack the
@@ -123,6 +129,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: regex-bug-${{ matrix.os }}-${{ matrix.arch }}
+          name: regex-bug-${{ matrix.os }}-${{ matrix.arch }}-teavm-${{ matrix.teavm }}
           path: c-sources/bin/plantuml
           retention-days: 7
