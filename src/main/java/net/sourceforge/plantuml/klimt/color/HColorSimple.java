@@ -202,7 +202,13 @@ public class HColorSimple extends HColor {
 	public HColor opposite() {
 		final XColor mono = ColorUtils.getGrayScaleColor(color);
 		final int grayScale = 255 - mono.getGreen() > 127 ? 255 : 0;
-		return HColorSimple.create(new XColor(grayScale, grayScale, grayScale));
+		final HColorSimple result = HColorSimple.create(new XColor(grayScale, grayScale, grayScale));
+		// A color with a dark variant is drawn as that variant in dark mode, so its
+		// opposite must carry the opposite of the variant as well.
+		if (dark == null)
+			return result;
+
+		return result.withDark(dark.opposite());
 	}
 
 	public int distanceTo(HColorSimple other) {
