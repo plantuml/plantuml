@@ -771,6 +771,7 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 		exportGraph(stringBounder, zz, g);
 
 		addPortRankingEdges(zz, g);
+		addSiblingRankingEdges(zz, g);
 
 		if (nodes.values().isEmpty() && clusters.values().isEmpty())
 			return null;
@@ -835,6 +836,112 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 	// Every leaf below the group counts as content, whatever its position: the
 	// own-level ports are the objects being placed (selected above), but a
 	// port-only child cluster still occupies layout space in the container.
+	// Issue #2032, left-to-right mode — the Smetana counterpart of
+	// ClusterDotString.printSiblingClusterChain. Without any edge between them,
+	// two link-free sibling clusters land in the same rank column one below the
+	// other (measured on the #2032 repro: 130px top offset and both boxes sharing
+	// their whole width) instead of sitting side by side in declaration order.
+	// Same guards as the dot pipeline: left-to-right only (in top-to-bottom mode
+	// the chain would stack the children), only clusters owning a portout, and
+	// skipped entirely when a visible link joins two siblings or runs from one of
+	// the portouts into a sibling subtree — the latter plus addPortRankingEdges
+	// would close a rank cycle. Like addPortRankingEdges, these edges are never
+	// registered in edges/smetanaPathes, so they take part in ranking and are
+	// never drawn.
+	private void addSiblingRankingEdges(Globals zz, ST_Agraph_s graph) {
+		if (rankdir != Rankdir.LEFT_TO_RIGHT)
+			return;
+
+		for (Map.Entry<Entity, ST_Agraph_s> ent : clusters.entrySet()) {
+			final Entity parent = ent.getKey();
+			final List<Entity> portouts = new ArrayList<>();
+			for (Entity leaf : parent.leafs())
+				if (leaf.getEntityPosition() == EntityPosition.PORTOUT)
+					portouts.add(leaf);
+
+			if (portouts.isEmpty())
+				continue;
+
+			final List<List<Entity>> kids = new ArrayList<>();
+			for (Entity kid : getChildrenGroups(parent)) {
+				if (kid.isRemoved())
+					continue;
+
+				final List<Entity> leafs = new ArrayList<>();
+				collectLeafs(kid, leafs);
+				if (leafs.isEmpty() == false)
+					kids.add(leafs);
+			}
+			if (kids.size() < 2)
+				continue;
+
+			if (hasVisibleLinkBetweenKids(kids) || hasVisibleLinkFromPortouts(portouts, kids))
+				continue;
+
+			for (int i = 0; i + 1 < kids.size(); i++)
+				for (Entity left : kids.get(i))
+					for (Entity right : kids.get(i + 1)) {
+						final ST_Agnode_s leftNode = nodes.get(left);
+						final ST_Agnode_s rightNode = nodes.get(right);
+						if (leftNode == null || rightNode == null)
+							continue;
+
+						final ST_Agedge_s e = agedge(zz, graph, leftNode, rightNode, null, true);
+						agsafeset(zz, e, new CString("minlen"), new CString("1"), new CString(""));
+					}
+		}
+	}
+
+	private void collectLeafs(Entity entity, List<Entity> out) {
+		if (nodes.containsKey(entity))
+			out.add(entity);
+
+		for (Entity leaf : entity.leafs())
+			if (nodes.containsKey(leaf))
+				out.add(leaf);
+
+		for (Entity kid : getChildrenGroups(entity))
+			if (kid.isRemoved() == false)
+				collectLeafs(kid, out);
+	}
+
+	private boolean hasVisibleLinkBetweenKids(List<List<Entity>> kids) {
+		for (int i = 0; i < kids.size(); i++)
+			for (int j = i + 1; j < kids.size(); j++)
+				if (hasVisibleLink(kids.get(i), kids.get(j)))
+					return true;
+
+		return false;
+	}
+
+	// A visible portout -> sibling link plus the content -> portout edges of
+	// addPortRankingEdges would close a rank cycle, so the chain is dropped.
+	private boolean hasVisibleLinkFromPortouts(List<Entity> portouts, List<List<Entity>> kids) {
+		for (Link link : getLocalLinks())
+			if (link.isRemoved() == false && link.isInvis() == false && link.isHidden() == false) {
+				if (portouts.contains(link.getEntity1()) == false || portouts.contains(link.getEntity2()))
+					continue;
+
+				for (List<Entity> kid : kids)
+					if (kid.contains(link.getEntity2()))
+						return true;
+			}
+
+		return false;
+	}
+
+	private boolean hasVisibleLink(List<Entity> a, List<Entity> b) {
+		for (Link link : getLocalLinks())
+			if (link.isRemoved() == false && link.isInvis() == false && link.isHidden() == false) {
+				final Entity e1 = link.getEntity1();
+				final Entity e2 = link.getEntity2();
+				if ((a.contains(e1) && b.contains(e2)) || (a.contains(e2) && b.contains(e1)))
+					return true;
+			}
+
+		return false;
+	}
+
 	private void addDescendantLeafs(Entity group, List<Entity> content) {
 		for (Entity child : getChildrenGroups(group)) {
 			if (child.isRemoved())

@@ -1315,6 +1315,10 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 		return link.isHidden();
 	}
 
+	public boolean isInvis() {
+		return link.isInvis();
+	}
+
 	public boolean sameConnections(SvekEdge other) {
 		return link.sameConnections(other.link);
 	}
