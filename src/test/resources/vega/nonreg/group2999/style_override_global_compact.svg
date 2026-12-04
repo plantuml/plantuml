@@ -45,9 +45,9 @@
     <line style="stroke:#006400;stroke-width:3.5;" x1="184.4" x2="184.4" y1="84" y2="98"/>
     <line style="stroke:#006400;stroke-width:3.5;" x1="184.4" x2="434.4" y1="84" y2="84"/>
     <text fill="#333" font-size="14" font-weight="700" textLength="50.663" x="25" y="116.889">Concise</text>
-    <polygon fill="#E2E2F0" points="96.4,124,172.4,124,184.4,136,172.4,148,96.4,148,84.4,136" style="stroke:#006400;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <polygon fill="#E2E2F0" points="196.4,124,434.4,124,434.4,148,196.4,148,184.4,136" style="stroke:#E2E2F0;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <path d="M434.4,124 L196.4,124 L184.4,136 L196.4,148 L434.4,148" fill="#E2E2F0" style="stroke:#006400;stroke-width:2;"/>
+    <polygon fill="#E2E2F0" points="96.4,124,172.4,124,184.4,136,172.4,148,96.4,148,84.4,136" style="stroke:#006400;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <polygon fill="#E2E2F0" points="196.4,124,434.4,124,434.4,148,196.4,148,184.4,136" style="stroke:#E2E2F0;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M434.4,124 L196.4,124 L184.4,136 L196.4,148 L434.4,148" fill="#E2E2F0" style="stroke:#006400;stroke-width:1.5;"/>
     <text fill="#333" font-size="12" font-weight="700" textLength="19.35" x="124.725" y="139.333">Idle</text>
     <text fill="#333" font-size="12" font-weight="700" textLength="40.05" x="196.4" y="139.333">Waiting</text>
     <text fill="#333" font-size="14" font-weight="700" textLength="63.087" x="25" y="168.889">Rectangle</text>
@@ -60,18 +60,18 @@
     <text fill="#333" font-size="12" textLength="19.35" x="25" y="277.333">Idle</text>
     <text fill="#333" font-size="12" textLength="59.4" x="25" y="257.333">Processing</text>
     <text fill="#333" font-size="12" textLength="40.05" x="25" y="237.333">Waiting</text>
-    <line style="stroke:#006400;stroke-width:2;" x1="84.4" x2="184.4" y1="273" y2="273"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="184.4" x2="384.4" y1="253" y2="253"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="384.4" x2="434.4" y1="233" y2="233"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="184.4" x2="184.4" y1="253" y2="273"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="384.4" x2="384.4" y1="233" y2="253"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="84.4" x2="184.4" y1="273" y2="273"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="184.4" x2="384.4" y1="253" y2="253"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="384.4" x2="434.4" y1="233" y2="233"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="184.4" x2="184.4" y1="253" y2="273"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="384.4" x2="384.4" y1="233" y2="253"/>
     <text fill="#333" font-size="14" font-weight="700" textLength="43.663" x="25" y="301.889">Analog</text>
     <text fill="#333" font-size="14" font-weight="700" textLength="19.425" x="62.975" y="399.889">0.0</text>
     <text fill="#333" font-size="14" font-weight="700" textLength="19.425" x="62.975" y="315.889">3.0</text>
-    <line style="stroke:#333;stroke-width:2;" x1="84.4" x2="84.4" y1="396" y2="396"/>
-    <line style="stroke:#333;stroke-width:2;" x1="84.4" x2="184.4" y1="396" y2="312"/>
-    <line style="stroke:#333;stroke-width:2;" x1="184.4" x2="384.4" y1="312" y2="368"/>
-    <line style="stroke:#333;stroke-width:2;" x1="384.4" x2="434.4" y1="368" y2="368"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="84.4" x2="84.4" y1="396" y2="396"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="84.4" x2="184.4" y1="396" y2="312"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="184.4" x2="384.4" y1="312" y2="368"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="384.4" x2="434.4" y1="368" y2="368"/>
     <text fill="#333" font-size="14" font-weight="700" textLength="39.025" x="25" y="414.889">Digital</text>
     <text fill="#333" font-size="14" font-weight="700" textLength="19.425" x="62.975" y="512.889">0.0</text>
     <text fill="#333" font-size="14" font-weight="700" textLength="19.425" x="62.975" y="428.889">3.0</text>

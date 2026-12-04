@@ -42,64 +42,64 @@
     <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="942.425" x2="942.425" y1="20" y2="472"/>
     <text fill="#333" font-size="14" font-weight="700" textLength="146.388" x="25" y="30.889">Clock with a custom pulse</text>
     <text fill="#333" font-size="14" font-weight="700" textLength="73.063" x="25" y="44.889">and an offset</text>
-    <line style="stroke:#006400;stroke-width:2;" x1="42.425" x2="67.425" y1="69" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="67.425" x2="67.425" y1="55" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="67.425" x2="104.925" y1="55" y2="55"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="104.925" x2="104.925" y1="55" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="104.925" x2="192.425" y1="69" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="192.425" x2="192.425" y1="55" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="192.425" x2="229.925" y1="55" y2="55"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="229.925" x2="229.925" y1="55" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="229.925" x2="317.425" y1="69" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="317.425" x2="317.425" y1="55" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="317.425" x2="354.925" y1="55" y2="55"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="354.925" x2="354.925" y1="55" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="354.925" x2="442.425" y1="69" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="442.425" x2="442.425" y1="55" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="442.425" x2="479.925" y1="55" y2="55"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="479.925" x2="479.925" y1="55" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="479.925" x2="567.425" y1="69" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="567.425" x2="567.425" y1="55" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="567.425" x2="604.925" y1="55" y2="55"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="604.925" x2="604.925" y1="55" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="604.925" x2="692.425" y1="69" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="692.425" x2="692.425" y1="55" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="692.425" x2="729.925" y1="55" y2="55"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="729.925" x2="729.925" y1="55" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="729.925" x2="817.425" y1="69" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="817.425" x2="817.425" y1="55" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="817.425" x2="854.925" y1="55" y2="55"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="854.925" x2="854.925" y1="55" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="854.925" x2="942.425" y1="69" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="942.425" x2="942.425" y1="55" y2="69"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="942.425" x2="942.425" y1="55" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="42.425" x2="67.425" y1="69" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="67.425" x2="67.425" y1="55" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="67.425" x2="104.925" y1="55" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="104.925" x2="104.925" y1="55" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="104.925" x2="192.425" y1="69" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="192.425" x2="192.425" y1="55" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="192.425" x2="229.925" y1="55" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="229.925" x2="229.925" y1="55" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="229.925" x2="317.425" y1="69" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="317.425" x2="317.425" y1="55" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="317.425" x2="354.925" y1="55" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="354.925" x2="354.925" y1="55" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="354.925" x2="442.425" y1="69" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="442.425" x2="442.425" y1="55" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="442.425" x2="479.925" y1="55" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="479.925" x2="479.925" y1="55" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="479.925" x2="567.425" y1="69" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="567.425" x2="567.425" y1="55" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="567.425" x2="604.925" y1="55" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="604.925" x2="604.925" y1="55" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="604.925" x2="692.425" y1="69" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="692.425" x2="692.425" y1="55" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="692.425" x2="729.925" y1="55" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="729.925" x2="729.925" y1="55" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="729.925" x2="817.425" y1="69" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="817.425" x2="817.425" y1="55" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="817.425" x2="854.925" y1="55" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="854.925" x2="854.925" y1="55" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="854.925" x2="942.425" y1="69" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="942.425" x2="942.425" y1="55" y2="69"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="942.425" x2="942.425" y1="55" y2="55"/>
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="947.425" y1="77" y2="77"/>
     <text fill="#333" font-size="14" font-weight="700" textLength="145.6" x="25" y="87.889">Normal binary neighbour</text>
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="171.6" y1="92" y2="92"/>
     <line style="stroke:#333;stroke-width:0.5;" x1="171.6" x2="181.6" y1="92" y2="77"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="42.425" x2="42.425" y1="114" y2="114"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="42.425" x2="292.425" y1="114" y2="114"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="292.425" x2="292.425" y1="100" y2="114"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="292.425" x2="792.425" y1="100" y2="100"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="792.425" x2="792.425" y1="100" y2="114"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="792.425" x2="942.425" y1="114" y2="114"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="42.425" x2="42.425" y1="114" y2="114"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="42.425" x2="292.425" y1="114" y2="114"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="292.425" x2="292.425" y1="100" y2="114"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="292.425" x2="792.425" y1="100" y2="100"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="792.425" x2="792.425" y1="100" y2="114"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="792.425" x2="942.425" y1="114" y2="114"/>
     <text fill="#333" font-size="14" font-weight="700" textLength="94.15" x="25" y="132.889">Compact binary</text>
-    <line style="stroke:#006400;stroke-width:2;" x1="42.425" x2="42.425" y1="157" y2="157"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="42.425" x2="292.425" y1="157" y2="157"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="292.425" x2="292.425" y1="143" y2="157"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="292.425" x2="294.925" y1="143" y2="143"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="294.925" x2="294.925" y1="143" y2="157"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="294.925" x2="792.425" y1="157" y2="157"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="792.425" x2="792.425" y1="143" y2="157"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="792.425" x2="942.425" y1="143" y2="143"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="42.425" x2="42.425" y1="157" y2="157"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="42.425" x2="292.425" y1="157" y2="157"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="292.425" x2="292.425" y1="143" y2="157"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="292.425" x2="294.925" y1="143" y2="143"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="294.925" x2="294.925" y1="143" y2="157"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="294.925" x2="792.425" y1="157" y2="157"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="792.425" x2="792.425" y1="143" y2="157"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="792.425" x2="942.425" y1="143" y2="143"/>
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="947.425" y1="165" y2="165"/>
     <text fill="#333" font-size="14" font-weight="700" textLength="102.725" x="25" y="175.889">Normal rectangle</text>
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="128.725" y1="180" y2="180"/>
     <line style="stroke:#333;stroke-width:0.5;" x1="128.725" x2="138.725" y1="180" y2="165"/>
-    <rect fill="#F1F1F1" height="24" style="stroke:#333;stroke-width:2;" width="250" x="42.425" y="218"/>
-    <rect fill="#F1F1F1" height="24" style="stroke:#333;stroke-width:2;" width="500" x="292.425" y="218"/>
-    <rect fill="#F1F1F1" height="24" style="stroke:#F1F1F1;stroke-width:2;" width="150" x="792.425" y="218"/>
-    <path d="M942.425,218 L792.425,218 L792.425,242 L942.425,242" fill="#F1F1F1" style="stroke:#333;stroke-width:2;"/>
+    <rect fill="#F1F1F1" height="24" style="stroke:#333;stroke-width:1.5;" width="250" x="42.425" y="218"/>
+    <rect fill="#F1F1F1" height="24" style="stroke:#333;stroke-width:1.5;" width="500" x="292.425" y="218"/>
+    <rect fill="#F1F1F1" height="24" style="stroke:#F1F1F1;stroke-width:1.5;" width="150" x="792.425" y="218"/>
+    <path d="M942.425,218 L792.425,218 L792.425,242 L942.425,242" fill="#F1F1F1" style="stroke:#333;stroke-width:1.5;"/>
     <text fill="#333" font-size="14" font-weight="700" textLength="22.575" x="156.138" y="233.889">Idle</text>
     <text fill="#333" font-size="14" font-weight="700" textLength="46.725" x="519.063" y="233.889">Waiting</text>
     <text fill="#333" font-size="14" font-weight="700" textLength="33.512" x="804.425" y="233.889">Done</text>
@@ -109,24 +109,24 @@
     <text fill="#333" font-size="14" font-weight="700" textLength="161.35" x="25" y="262.889">Analog signal with a long title</text>
     <text fill="#333" font-size="14" font-weight="700" textLength="12.425" x="28" y="360.889">-2</text>
     <text fill="#333" font-size="14" font-weight="700" x="32.637" y="276.889">3</text>
-    <line style="stroke:#333;stroke-width:2;" x1="42.425" x2="42.425" y1="357" y2="357"/>
-    <line style="stroke:#333;stroke-width:2;" x1="42.425" x2="292.425" y1="357" y2="273"/>
-    <line style="stroke:#333;stroke-width:2;" x1="292.425" x2="294.925" y1="273" y2="306.6"/>
-    <line style="stroke:#333;stroke-width:2;" x1="294.925" x2="792.425" y1="306.6" y2="323.4"/>
-    <line style="stroke:#333;stroke-width:2;" x1="792.425" x2="942.425" y1="323.4" y2="323.4"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="42.425" x2="42.425" y1="357" y2="357"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="42.425" x2="292.425" y1="357" y2="273"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="292.425" x2="294.925" y1="273" y2="306.6"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="294.925" x2="792.425" y1="306.6" y2="323.4"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="792.425" x2="942.425" y1="323.4" y2="323.4"/>
     <text fill="#333" font-size="14" font-weight="700" textLength="75.688" x="25" y="375.889">Digital signal</text>
     <text fill="#333" font-size="14" font-weight="700" textLength="115.938" x="25" y="389.889">with a custom height</text>
     <text fill="#333" font-size="14" font-weight="700" textLength="12.425" x="28" y="467.889">-2</text>
     <text fill="#333" font-size="14" font-weight="700" x="32.637" y="403.889">3</text>
-    <line style="stroke:#333;stroke-width:2;" x1="42.425" x2="42.425" y1="464" y2="464"/>
-    <line style="stroke:#333;stroke-width:2;" x1="42.425" x2="42.425" y1="464" y2="464"/>
-    <line style="stroke:#333;stroke-width:2;" x1="42.425" x2="292.425" y1="464" y2="464"/>
-    <line style="stroke:#333;stroke-width:2;" x1="292.425" x2="292.425" y1="464" y2="400"/>
-    <line style="stroke:#333;stroke-width:2;" x1="292.425" x2="294.925" y1="400" y2="400"/>
-    <line style="stroke:#333;stroke-width:2;" x1="294.925" x2="294.925" y1="400" y2="425.6"/>
-    <line style="stroke:#333;stroke-width:2;" x1="294.925" x2="792.425" y1="425.6" y2="425.6"/>
-    <line style="stroke:#333;stroke-width:2;" x1="792.425" x2="792.425" y1="425.6" y2="438.4"/>
-    <line style="stroke:#333;stroke-width:2;" x1="792.425" x2="942.425" y1="438.4" y2="438.4"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="42.425" x2="42.425" y1="464" y2="464"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="42.425" x2="42.425" y1="464" y2="464"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="42.425" x2="292.425" y1="464" y2="464"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="292.425" x2="292.425" y1="464" y2="400"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="292.425" x2="294.925" y1="400" y2="400"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="294.925" x2="294.925" y1="400" y2="425.6"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="294.925" x2="792.425" y1="425.6" y2="425.6"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="792.425" x2="792.425" y1="425.6" y2="438.4"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="792.425" x2="942.425" y1="438.4" y2="438.4"/>
     <line style="stroke:#333;stroke-width:2;" x1="42.425" x2="42.425" y1="472" y2="477"/>
     <line style="stroke:#333;stroke-width:2;" x1="67.425" x2="67.425" y1="472" y2="477"/>
     <line style="stroke:#333;stroke-width:2;" x1="92.425" x2="92.425" y1="472" y2="477"/>

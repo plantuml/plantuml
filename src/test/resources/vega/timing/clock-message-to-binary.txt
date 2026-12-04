@@ -70,70 +70,70 @@ LINE:
 LINE:
   pt1: [ -20.0000 ; 43.0000 ]
   pt2: [ -20.0000 ; 57.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ -20.0000 ; 43.0000 ]
   pt2: [ 5.0000 ; 43.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 5.0000 ; 43.0000 ]
   pt2: [ 5.0000 ; 57.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 5.0000 ; 57.0000 ]
   pt2: [ 30.0000 ; 57.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 30.0000 ; 43.0000 ]
   pt2: [ 30.0000 ; 57.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 30.0000 ; 43.0000 ]
   pt2: [ 55.0000 ; 43.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 55.0000 ; 43.0000 ]
   pt2: [ 55.0000 ; 57.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 55.0000 ; 57.0000 ]
   pt2: [ 80.0000 ; 57.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 80.0000 ; 43.0000 ]
   pt2: [ 80.0000 ; 57.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 80.0000 ; 43.0000 ]
   pt2: [ 80.0000 ; 43.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
@@ -169,7 +169,7 @@ LINE:
 LINE:
   pt1: [ 30.0000 ; 102.0000 ]
   pt2: [ 80.0000 ; 102.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 

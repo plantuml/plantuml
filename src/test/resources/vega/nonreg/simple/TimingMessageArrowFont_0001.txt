@@ -135,35 +135,35 @@ TEXT:
 LINE:
   pt1: [ 133.4499 ; 61.0000 ]
   pt2: [ 333.4499 ; 61.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 333.4499 ; 41.0000 ]
   pt2: [ 483.4499 ; 41.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 483.4499 ; 61.0000 ]
   pt2: [ 533.4499 ; 61.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 333.4499 ; 41.0000 ]
   pt2: [ 333.4499 ; 61.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 483.4499 ; 41.0000 ]
   pt2: [ 483.4499 ; 61.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
@@ -223,35 +223,35 @@ TEXT:
 LINE:
   pt1: [ 133.4499 ; 140.0000 ]
   pt2: [ 183.4499 ; 140.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 183.4499 ; 120.0000 ]
   pt2: [ 283.4499 ; 120.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 283.4499 ; 100.0000 ]
   pt2: [ 533.4499 ; 100.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 183.4499 ; 120.0000 ]
   pt2: [ 183.4499 ; 140.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 283.4499 ; 100.0000 ]
   pt2: [ 283.4499 ; 120.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
@@ -292,7 +292,7 @@ POLYGON:
    - [ 171.4499 ; 208.0000 ]
    - [ 145.4499 ; 208.0000 ]
    - [ 133.4499 ; 196.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
   backcolor: ffe2e2f0
@@ -304,7 +304,7 @@ POLYGON:
    - [ 533.4499 ; 208.0000 ]
    - [ 195.4499 ; 208.0000 ]
    - [ 183.4499 ; 196.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ffe2e2f0
   backcolor: ffe2e2f0
@@ -320,7 +320,7 @@ PATH:
      pt1: [ 12.0000 ; 24.0000 ]
    - type: SEG_LINETO
      pt1: [ 350.0000 ; 24.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
   backcolor: ffe2e2f0

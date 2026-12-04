@@ -60,12 +60,12 @@
     <text fill="#333" font-size="14" font-weight="700" textLength="28.787" x="25" y="30.889">Web</text>
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="54.787" y1="35" y2="35"/>
     <line style="stroke:#333;stroke-width:0.5;" x1="54.787" x2="64.788" y1="35" y2="20"/>
-    <polygon fill="#E2E2F0" points="37,40,1263,40,1275,52,1263,64,37,64,25,52" style="stroke:#006400;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <polygon fill="#E2E2F0" points="1287,40,1275.5,40,1287.5,52,1275.5,64,1287,64,1275,52" style="stroke:#006400;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <polygon fill="#E2E2F0" points="1299.5,40,1325.5,40,1337.5,52,1325.5,64,1299.5,64,1287.5,52" style="stroke:#006400;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <polygon fill="#E2E2F0" points="1349.5,40,2563,40,2575,52,2563,64,1349.5,64,1337.5,52" style="stroke:#006400;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <polygon fill="#E2E2F0" points="2587,40,2625,40,2625,64,2587,64,2575,52" style="stroke:#E2E2F0;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <path d="M2625,40 L2587,40 L2575,52 L2587,64 L2625,64" fill="#E2E2F0" style="stroke:#006400;stroke-width:2;"/>
+    <polygon fill="#E2E2F0" points="37,40,1263,40,1275,52,1263,64,37,64,25,52" style="stroke:#006400;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <polygon fill="#E2E2F0" points="1287,40,1275.5,40,1287.5,52,1275.5,64,1287,64,1275,52" style="stroke:#006400;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <polygon fill="#E2E2F0" points="1299.5,40,1325.5,40,1337.5,52,1325.5,64,1299.5,64,1287.5,52" style="stroke:#006400;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <polygon fill="#E2E2F0" points="1349.5,40,2563,40,2575,52,2563,64,1349.5,64,1337.5,52" style="stroke:#006400;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <polygon fill="#E2E2F0" points="2587,40,2625,40,2625,64,2587,64,2575,52" style="stroke:#E2E2F0;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M2625,40 L2587,40 L2575,52 L2587,64 L2625,64" fill="#E2E2F0" style="stroke:#006400;stroke-width:1.5;"/>
     <text fill="#333" font-size="12" font-weight="700" textLength="19.35" x="640.325" y="55.333">Idle</text>
     <text fill="#333" font-size="12" font-weight="700" textLength="26.7" x="1267.9" y="55.333">Busy</text>
     <text fill="#333" font-size="12" font-weight="700" textLength="19.35" x="1302.825" y="55.333">Idle</text>

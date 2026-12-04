@@ -107,35 +107,35 @@ TEXT:
 LINE:
   pt1: [ 86.7849 ; 65.0000 ]
   pt2: [ 136.7849 ; 65.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 136.7849 ; 45.0000 ]
   pt2: [ 236.7849 ; 45.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 236.7849 ; 65.0000 ]
   pt2: [ 286.7849 ; 65.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 136.7849 ; 45.0000 ]
   pt2: [ 136.7849 ; 65.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
 LINE:
   pt1: [ 236.7849 ; 45.0000 ]
   pt2: [ 236.7849 ; 65.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
 
@@ -176,7 +176,7 @@ POLYGON:
    - [ 174.7849 ; 127.0000 ]
    - [ 98.7849 ; 127.0000 ]
    - [ 86.7849 ; 115.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
   backcolor: ffe2e2f0
@@ -188,7 +188,7 @@ POLYGON:
    - [ 286.7849 ; 127.0000 ]
    - [ 198.7849 ; 127.0000 ]
    - [ 186.7849 ; 115.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ffe2e2f0
   backcolor: ffe2e2f0
@@ -204,7 +204,7 @@ PATH:
      pt1: [ 12.0000 ; 24.0000 ]
    - type: SEG_LINETO
      pt1: [ 100.0000 ; 24.0000 ]
-  stroke: 0.0-0.0-2.0
+  stroke: 0.0-0.0-1.5
   shadow: 0
   color: ff006400
   backcolor: ffe2e2f0

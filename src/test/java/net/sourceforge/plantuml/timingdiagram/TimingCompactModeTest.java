@@ -33,7 +33,7 @@ class TimingCompactModeTest {
 
 	private static final String GLOBAL_COMPACT = "mode compact\n";
 
-	private static final double DEFAULT_THICKNESS = 2.0;
+	private static final double DEFAULT_THICKNESS = 1.5;
 
 	static Stream<String> declarations() {
 		return Stream.of(
