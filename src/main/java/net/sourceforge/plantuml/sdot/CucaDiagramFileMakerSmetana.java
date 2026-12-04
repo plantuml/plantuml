@@ -39,6 +39,7 @@ import static gen.lib.cgraph.attr__c.agsafeset;
 import static gen.lib.cgraph.edge__c.agedge;
 import static gen.lib.cgraph.graph__c.agopen;
 import static gen.lib.cgraph.node__c.agnode;
+import static gen.lib.cgraph.node__c.agsubnode;
 import static gen.lib.cgraph.subg__c.agsubg;
 import static gen.lib.gvc.gvc__c.gvContext;
 import static gen.lib.gvc.gvlayout__c.gvLayoutJobs;
@@ -465,6 +466,80 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 		return single;
 	}
 
+	// Issue #1443: a Smetana cluster that holds sub-clusters is grown by the
+	// cluster margin above its topmost node (position__c.pos_clusters, which only
+	// runs when GD_n_cluster > 0), and nothing pulls the border back — unlike the
+	// dot pipeline, where the drawn box ends up exactly on the port centers. The
+	// outer ports therefore sit inside the box instead of straddling its top edge
+	// (22px and 49px short on the issue repro). When the topmost thing in the
+	// group is a PORTIN, move the top edge down onto its center, which is where
+	// the dot pipeline puts it, and which drags the title along (drawn relative to
+	// the top edge). Nothing is done if any other content — a plain leaf or a
+	// nested cluster — sits above that center, since shrinking would clip it.
+	private double portinTopSnap(Entity group, YMirror ymirror, double boxTop) {
+		double target = -1;
+		double contentTop = Double.MAX_VALUE;
+		for (Entity leaf : subtreeLeafs(group)) {
+			final ST_Agnode_s node = nodes.get(leaf);
+			if (node == null)
+				continue;
+
+			final BoxInfo box = BoxInfo.fromNode(node);
+			final XPoint2D upper = ymirror.getMirrored(box.getUpperRight());
+			final XPoint2D lower = ymirror.getMirrored(box.getLowerLeft());
+			final double y0 = Math.min(upper.getY(), lower.getY());
+			final double y1 = Math.max(upper.getY(), lower.getY());
+			if (leaf.getEntityPosition() == EntityPosition.PORTIN) {
+				// The 12x12 port marker occupies the top of the node box, so its
+				// centre sits RADIUS below that top — that is the point which has to
+				// end up on the cluster border, the way the dot pipeline renders it.
+				final double markerCenter = y0 + EntityPosition.RADIUS;
+				if (markerCenter > boxTop && (target < 0 || markerCenter < target))
+					target = markerCenter;
+			} else if (y0 < contentTop) {
+				contentTop = y0;
+			}
+		}
+		if (target < 0 || contentTop < target)
+			return -1;
+
+		for (Entity child : subtreeGroups(group)) {
+			final ST_Agraph_s sub = clusters.get(child);
+			if (sub == null)
+				continue;
+
+			final BoxInfo box = BoxInfo.fromGraphInfo((ST_Agraphinfo_t) sub.data);
+			final XPoint2D upper = ymirror.getMirrored(box.getUpperRight());
+			final XPoint2D lower = ymirror.getMirrored(box.getLowerLeft());
+			if (Math.min(upper.getY(), lower.getY()) < target)
+				return -1;
+		}
+
+		return target;
+	}
+
+	private List<Entity> subtreeLeafs(Entity group) {
+		final List<Entity> result = new ArrayList<>(group.leafs());
+		for (Entity child : getChildrenGroups(group))
+			if (child.isRemoved() == false)
+				result.addAll(subtreeLeafs(child));
+
+		return result;
+	}
+
+	private List<Entity> subtreeGroups(Entity group) {
+		final List<Entity> result = new ArrayList<>();
+		for (Entity child : getChildrenGroups(group)) {
+			if (child.isRemoved())
+				continue;
+
+			result.add(child);
+			result.addAll(subtreeGroups(child));
+		}
+
+		return result;
+	}
+
 	private void drawGroup(UGraphic ug, YMirror ymirror, Entity group, ST_Agraph_s gr) {
 		JUtils.LOG2("drawGroup");
 		try {
@@ -484,8 +559,17 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 		final ST_Agrec_s tmp1 = gr.data;
 		final ST_Agraphinfo_t data = (ST_Agraphinfo_t) tmp1;
 		final BoxInfo boxInfo = BoxInfo.fromGraphInfo(data);
-		final XPoint2D upperRight = ymirror.getMirrored(boxInfo.getUpperRight());
-		final XPoint2D lowerLeft = ymirror.getMirrored(boxInfo.getLowerLeft());
+		XPoint2D upperRight = ymirror.getMirrored(boxInfo.getUpperRight());
+		XPoint2D lowerLeft = ymirror.getMirrored(boxInfo.getLowerLeft());
+
+		final double snappedTop = portinTopSnap(group, ymirror,
+				Math.min(upperRight.getY(), lowerLeft.getY()));
+		if (snappedTop >= 0) {
+			if (upperRight.getY() <= lowerLeft.getY())
+				upperRight = new XPoint2D(upperRight.getX(), snappedTop);
+			else
+				lowerLeft = new XPoint2D(lowerLeft.getX(), snappedTop);
+		}
 
 		final Cluster cluster = getBibliotekon().getCluster(group);
 		cluster.setPosition(upperRight, lowerLeft);
@@ -771,6 +855,7 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 		exportGraph(stringBounder, zz, g);
 
 		addPortRankingEdges(zz, g);
+		addPortInRankingSets(zz);
 
 		if (nodes.values().isEmpty() && clusters.values().isEmpty())
 			return null;
@@ -835,6 +920,62 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 	// Every leaf below the group counts as content, whatever its position: the
 	// own-level ports are the objects being placed (selected above), but a
 	// port-only child cluster still occupies layout space in the container.
+	// A `port`/`portin` is parsed as PORTIN, and addPortRankingEdges only ranks
+	// PORTOUT: an input port got no constraint at all, so it landed wherever the
+	// ordering phase happened to put it — inside the container instead of on its
+	// edge (issue #1443: both outer ports floating in the middle, 92px from the
+	// top border). The dot pipeline solves this with a {rank=source} group, and
+	// the Smetana layout honours the same attribute on a subgraph, so mirror it:
+	// one source-rank set per cluster holding its portins. The set has to be
+	// created inside the owning cluster, since a rank set only applies to the
+	// nodes of the subgraph it lives in. Like the ranking edges, these subgraphs
+	// take part in ranking only and are never drawn. Entry points, input pins and
+	// expansion inputs are left alone: they already land on the border.
+	private void addPortInRankingSets(Globals zz) {
+		int rankset = 0;
+		for (Map.Entry<Entity, ST_Agraph_s> ent : clusters.entrySet()) {
+			final List<ST_Agnode_s> inputs = new ArrayList<>();
+			for (Entity leaf : ent.getKey().leafs())
+				if (leaf.getEntityPosition() == EntityPosition.PORTIN) {
+					final ST_Agnode_s inputNode = nodes.get(leaf);
+					if (inputNode != null && hasIncomingLinkFromOwnOrOuterContainer(leaf) == false)
+						inputs.add(inputNode);
+				}
+
+			if (inputs.isEmpty())
+				continue;
+
+			final ST_Agraph_s set = agsubg(zz, ent.getValue(), new CString("rankin" + rankset++), true);
+			agsafeset(zz, set, new CString("rank"), new CString("source"), new CString(""));
+			for (ST_Agnode_s inputNode : inputs)
+				agsubnode(zz, set, inputNode, true);
+		}
+	}
+
+	// A source rank only helps a portin nothing enters: when the link comes from
+	// the own container or from a container around it (the portout->own-content
+	// links that the dot pipeline writes with constraint=false, so they carry no
+	// ranking of their own), giving the port a row of its own grows the container
+	// and pushes the outer portout off the bottom edge. Measured on
+	// vega/nonreg/group1602/portout_to_nested_portin, where P moves from the
+	// bottom edge of A to its right one, 50px above the bottom, while the dot
+	// pipeline keeps it on the bottom edge.
+	private boolean hasIncomingLinkFromOwnOrOuterContainer(Entity portin) {
+		final Entity container = portin.getParentContainer();
+		for (Link link : getLocalLinks()) {
+			if (link.isRemoved())
+				continue;
+			if (link.getEntity2() != portin)
+				continue;
+			final Entity origin = link.getEntity1();
+			final Entity originContainer = origin.isGroup() ? origin : origin.getParentContainer();
+			for (Entity probe = container; probe != null; probe = probe.getParentContainer())
+				if (probe == originContainer)
+					return true;
+		}
+		return false;
+	}
+
 	private void addDescendantLeafs(Entity group, List<Entity> content) {
 		for (Entity child : getChildrenGroups(group)) {
 			if (child.isRemoved())

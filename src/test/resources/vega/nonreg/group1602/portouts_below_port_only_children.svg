@@ -1,29 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DESCRIPTION" height="299px" preserveAspectRatio="none" style="width:400px;height:299px;background:#FFFFFF;" version="1.1" viewBox="0 0 400 299" width="400px" zoomAndPan="magnify">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DESCRIPTION" height="359px" preserveAspectRatio="none" style="width:409px;height:359px;background:#FFFFFF;" version="1.1" viewBox="0 0 409 359" width="409px" zoomAndPan="magnify">
   <defs/>
   <g font-family="sans-serif" lengthAdjust="spacing">
     <!--cluster maincomp-->
     <g class="cluster" data-qualified-name="maincomp" data-source-line="4" id="ent0001">
-      <rect fill="none" height="237" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1;" width="371" x="21" y="4"/>
-      <rect fill="none" height="10" style="stroke:#181818;stroke-width:1;" width="15" x="372" y="9"/>
-      <rect fill="none" height="2" style="stroke:#181818;stroke-width:1;" width="4" x="370" y="11"/>
-      <rect fill="none" height="2" style="stroke:#181818;stroke-width:1;" width="4" x="370" y="15"/>
-      <text fill="#000" font-size="14" font-weight="700" textLength="97.388" x="157.806" y="27.889">Complex_Block</text>
+      <rect fill="none" height="297" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1;" width="380" x="21" y="4"/>
+      <rect fill="none" height="10" style="stroke:#181818;stroke-width:1;" width="15" x="381" y="9"/>
+      <rect fill="none" height="2" style="stroke:#181818;stroke-width:1;" width="4" x="379" y="11"/>
+      <rect fill="none" height="2" style="stroke:#181818;stroke-width:1;" width="4" x="379" y="15"/>
+      <text fill="#000" font-size="14" font-weight="700" textLength="97.388" x="162.306" y="27.889">Complex_Block</text>
     </g>
     <!--cluster sct-->
     <g class="cluster" data-qualified-name="maincomp.sct" data-source-line="5" id="ent0002">
-      <rect fill="none" height="47" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1;" width="96.075" x="96.775" y="134"/>
-      <rect fill="none" height="10" style="stroke:#181818;stroke-width:1;" width="15" x="172.85" y="139"/>
-      <rect fill="none" height="2" style="stroke:#181818;stroke-width:1;" width="4" x="170.85" y="141"/>
-      <rect fill="none" height="2" style="stroke:#181818;stroke-width:1;" width="4" x="170.85" y="145"/>
-      <text fill="#000" font-size="14" font-weight="700" textLength="69.213" x="110.206" y="157.889">component</text>
+      <rect fill="none" height="60" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1;" width="79" x="96" y="181"/>
+      <rect fill="none" height="10" style="stroke:#181818;stroke-width:1;" width="15" x="155" y="186"/>
+      <rect fill="none" height="2" style="stroke:#181818;stroke-width:1;" width="4" x="153" y="188"/>
+      <rect fill="none" height="2" style="stroke:#181818;stroke-width:1;" width="4" x="153" y="192"/>
+      <text fill="#000" font-size="14" font-weight="700" textLength="69.213" x="100.894" y="204.889">component</text>
     </g>
     <!--cluster another_component-->
     <g class="cluster" data-qualified-name="maincomp.another_component" data-source-line="9" id="ent0005">
-      <rect fill="none" height="47" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1;" width="126" x="226.409" y="134"/>
-      <rect fill="none" height="10" style="stroke:#181818;stroke-width:1;" width="15" x="332.409" y="139"/>
-      <rect fill="none" height="2" style="stroke:#181818;stroke-width:1;" width="4" x="330.409" y="141"/>
-      <rect fill="none" height="2" style="stroke:#181818;stroke-width:1;" width="4" x="330.409" y="145"/>
-      <text fill="#000" font-size="14" font-weight="700" textLength="116.638" x="231.091" y="157.889">another component</text>
+      <rect fill="none" height="60" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1;" width="126" x="246.394" y="181"/>
+      <rect fill="none" height="10" style="stroke:#181818;stroke-width:1;" width="15" x="352.394" y="186"/>
+      <rect fill="none" height="2" style="stroke:#181818;stroke-width:1;" width="4" x="350.394" y="188"/>
+      <rect fill="none" height="2" style="stroke:#181818;stroke-width:1;" width="4" x="350.394" y="192"/>
+      <text fill="#000" font-size="14" font-weight="700" textLength="116.638" x="251.075" y="204.889">another component</text>
     </g>
     <!--cluster other_component-->
     <g class="cluster" data-qualified-name="maincomp.other_component" data-source-line="13" id="ent0008">
@@ -34,56 +34,56 @@
       <text fill="#000" font-size="14" font-weight="700" textLength="101.063" x="55.856" y="68.889">other component</text>
     </g>
     <g class="entity" data-qualified-name="maincomp.port1Out" data-source-line="16" id="ent0010">
-      <text fill="#000" font-size="14" textLength="54.337" x="262" y="257.889">port1Out</text>
-      <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="283.169" y="235"/>
+      <text fill="#000" font-size="14" textLength="54.337" x="253" y="317.889">port1Out</text>
+      <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="274.169" y="295"/>
     </g>
     <g class="entity" data-qualified-name="maincomp.port2Out" data-source-line="17" id="ent0011">
-      <text fill="#000" font-size="14" textLength="54.337" x="76" y="257.889">port2Out</text>
-      <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="97.169" y="235"/>
+      <text fill="#000" font-size="14" textLength="54.337" x="42" y="317.889">port2Out</text>
+      <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="63.169" y="295"/>
     </g>
     <g class="entity" data-qualified-name="maincomp.port3Out" data-source-line="18" id="ent0012">
-      <text fill="#000" font-size="14" textLength="54.337" x="148" y="257.889">port3Out</text>
-      <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="169.169" y="235"/>
+      <text fill="#000" font-size="14" textLength="54.337" x="114" y="317.889">port3Out</text>
+      <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="135.169" y="295"/>
     </g>
     <g class="entity" data-qualified-name="maincomp.sct.sct__portOut" data-source-line="6" id="ent0003">
-      <text fill="#000" font-size="14" textLength="46.55" x="91.5" y="197.889">portOut</text>
-      <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="108.775" y="175"/>
+      <text fill="#000" font-size="14" textLength="46.55" x="117.5" y="257.889">portOut</text>
+      <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="134.775" y="235"/>
     </g>
     <g class="entity" data-qualified-name="maincomp.sct.sct__2" data-source-line="7" id="ent0004">
-      <text fill="#000" font-size="14" textLength="35.7" x="157" y="197.889">portIn</text>
-      <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="168.85" y="175"/>
+      <text fill="#000" font-size="14" textLength="35.7" x="112" y="159.889">portIn</text>
+      <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="123.85" y="175"/>
     </g>
     <g class="entity" data-qualified-name="maincomp.another_component.another_component__inPort" data-source-line="10" id="ent0006">
-      <text fill="#000" font-size="14" textLength="36.575" x="241.5" y="197.889">inPort</text>
-      <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="253.788" y="175"/>
+      <text fill="#000" font-size="14" textLength="36.575" x="251.5" y="159.889">inPort</text>
+      <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="263.788" y="175"/>
     </g>
     <g class="entity" data-qualified-name="maincomp.another_component.another_component__outPort" data-source-line="11" id="ent0007">
-      <text fill="#000" font-size="14" textLength="45.063" x="296.5" y="197.889">outPort</text>
-      <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="313.031" y="175"/>
+      <text fill="#000" font-size="14" textLength="45.063" x="257.5" y="257.889">outPort</text>
+      <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="274.031" y="235"/>
     </g>
     <g class="entity" data-qualified-name="maincomp.other_component.other_component__outPort" data-source-line="14" id="ent0009">
       <text fill="#000" font-size="14" textLength="46.55" x="53.5" y="108.889">portOut</text>
       <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="70.775" y="86"/>
     </g>
     <g class="link" data-entity-1="ent0007" data-entity-2="ent0010" data-link-type="dependency" id="lnk13">
-      <polygon fill="#181818" points="289.314,234.851,296.055,227.671,290.961,230.13,288.501,225.036,289.314,234.851" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-      <path d="M313.031,199.183 C305.994,209.453 294.539,219.871 290.961,230.13" fill="none" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;"/>
+      <polygon fill="#181818" points="274.548,294.851,276.997,285.312,273.717,289.921,269.108,286.641,274.548,294.851" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M274.542,259.183 C272.817,269.453 271.989,279.661 273.717,289.921" fill="none" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;"/>
     </g>
     <g class="link" data-entity-1="ent0009" data-entity-2="ent0011" data-link-type="dependency" id="lnk14">
-      <polygon fill="#181818" points="97.169,239.407,90.276,232.372,92.521,237.564,87.328,239.809,97.169,239.407" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-      <path d="M70.775,110.05 C64.462,116.515 46.748,125.133 44,134 C33.343,168.386 26.492,183.544 44,215 C50.507,226.691 80.229,232.692 92.521,237.564" fill="none" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;"/>
+      <polygon fill="#181818" points="63.169,294.742,61.026,285.129,60.193,290.724,54.597,289.89,63.169,294.742" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M70.775,110.05 C64.462,116.515 46.748,125.133 44,134 C25.449,193.858 29.212,214.103 44,275 C45.687,281.945 55.994,285.056 60.193,290.724" fill="none" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;"/>
     </g>
     <g class="link" data-entity-1="ent0003" data-entity-2="ent0012" data-link-type="dependency" id="lnk15">
-      <polygon fill="#181818" points="169.169,234.851,164.805,226.022,165.324,231.655,159.691,232.174,169.169,234.851" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-      <path d="M120.775,199.183 C129.675,209.453 152.982,221.395 165.324,231.655" fill="none" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;"/>
+      <polygon fill="#181818" points="135.548,294.851,137.997,285.312,134.717,289.921,130.108,286.641,135.548,294.851" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M135.542,259.183 C133.817,269.453 132.989,279.661 134.717,289.921" fill="none" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;"/>
     </g>
     <g class="link" data-entity-1="ent0009" data-entity-2="ent0004" data-link-type="dependency" id="lnk16">
-      <polygon fill="#181818" points="171.269,174.794,171.856,164.963,169.514,170.112,164.365,167.77,171.269,174.794" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-      <path d="M82.775,106.633 C97.503,112.327 133.932,121.322 147,134 C158.922,145.566 165.213,158.635 169.514,170.112" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <polygon fill="#181818" points="126.428,174.733,127.302,164.923,124.811,170.002,119.732,167.51,126.428,174.733" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M82.775,110.217 C89.082,116.735 102.545,125.349 108,134 C116.26,147.101 121.088,159.107 124.811,170.002" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
     <g class="link" data-entity-1="ent0003" data-entity-2="ent0006" data-link-type="dependency" id="lnk17">
-      <polygon fill="#181818" points="253.788,174.744,252.782,164.947,251.301,170.406,245.841,168.926,253.788,174.744" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-      <path d="M120.125,174.588 C125.538,162.796 135.08,145.242 148,134 C164.107,119.985 199.55,129.056 204,130 C227.612,135.011 242.586,155.205 251.301,170.406" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <polygon fill="#181818" points="263.788,196.434,253.939,196.476,259.227,198.484,257.219,203.773,263.788,196.434" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M146.775,235.389 C171.7,224.183 236.307,208.789 259.227,198.484" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
   </g>
 </svg>
