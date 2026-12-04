@@ -116,7 +116,11 @@ public class XmlWriter {
 		indent(depth);
 		out.append("<!--");
 		if (value != null) {
-			String safe = value.replace("--", "- -");
+			// String#replace does not overlap matches: one pass turns "---" into
+			// "- --", which still holds "--" and lets "--->" close the comment.
+			String safe = value;
+			while (safe.contains("--"))
+				safe = safe.replace("--", "- -");
 			if (safe.endsWith("-"))
 				safe = safe + " ";
 			out.append(safe);
