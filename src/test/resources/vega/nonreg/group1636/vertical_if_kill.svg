@@ -44,9 +44,9 @@
     <line style="stroke:#181818;stroke-width:1;" x1="184.906" x2="55.631" y1="53" y2="53"/>
     <line style="stroke:#181818;stroke-width:1;" x1="55.631" x2="55.631" y1="53" y2="68"/>
     <polygon fill="#181818" points="51.631,58,55.631,68,59.631,58,55.631,62" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
-    <line style="stroke:#181818;stroke-width:1;" x1="25" x2="25" y1="156" y2="258"/>
-    <line style="stroke:#181818;stroke-width:1;" x1="25" x2="184.906" y1="258" y2="258"/>
-    <line style="stroke:#181818;stroke-width:1;" x1="184.906" x2="184.906" y1="258" y2="268"/>
+    <line style="stroke:#181818;stroke-width:1;" x1="25" x2="25" y1="156" y2="253.75"/>
+    <line style="stroke:#181818;stroke-width:1;" x1="25" x2="184.906" y1="253.75" y2="253.75"/>
+    <line style="stroke:#181818;stroke-width:1;" x1="184.906" x2="184.906" y1="253.75" y2="268"/>
     <polygon fill="#181818" points="180.906,258,184.906,268,188.906,258,184.906,262" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
     <line style="stroke:#181818;stroke-width:1;" x1="184.906" x2="184.906" y1="292" y2="312"/>
     <polygon fill="#181818" points="180.906,302,184.906,312,188.906,302,184.906,306" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>

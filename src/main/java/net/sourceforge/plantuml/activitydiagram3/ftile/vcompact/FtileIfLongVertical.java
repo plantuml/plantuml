@@ -546,7 +546,14 @@ class FtileIfLongVertical extends AbstractFtile {
 		final FtileGeometry dimTile2 = tile2.calculateDimension(stringBounder);
 		result = result.appendBottom(dimTile2);
 		final FtileGeometry dimLastDiamond = lastDiamond.calculateDimension(stringBounder);
-		final double lastElseArrowHeight = 40;
+		// The else part is drawn `elseSeparation` lower, so the band left between its
+		// bottom and the last diamond is (this height - elseSeparation). The coordinate
+		// compressor re-slots that band: below 14px it squeezes it and the line leaving
+		// the else part is then drawn inside its box (4.5 and 7.7px through the frame on
+		// the #893 repro); above 14.5px the gutter lands on the same slot as the else
+		// top and the two rails merge back into a 40px overlap (the #1636 repro). Both
+		// ends were measured, the window is 14.0 .. 14.5, so the band is pinned in it.
+		final double lastElseArrowHeight = elseSeparation + 14.25;
 		result = result.addDim(0, ySeparation * tiles.size() + lastElseArrowHeight + dimLastDiamond.getHeight());
 
 		return new FtileGeometry(result, result.getWidth() / 2, 0);
