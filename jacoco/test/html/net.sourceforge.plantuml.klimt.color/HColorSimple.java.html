@@ -200,9 +200,9 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 
 	@Override
 	public HColor opposite() {
-<span class="nc" id="L203">		final XColor mono = ColorUtils.getGrayScaleColor(color);</span>
-<span class="nc bnc" id="L204" title="All 2 branches missed.">		final int grayScale = 255 - mono.getGreen() &gt; 127 ? 255 : 0;</span>
-<span class="nc" id="L205">		return HColorSimple.create(new XColor(grayScale, grayScale, grayScale));</span>
+<span class="fc" id="L203">		final XColor mono = ColorUtils.getGrayScaleColor(color);</span>
+<span class="fc bfc" id="L204" title="All 2 branches covered.">		final int grayScale = 255 - mono.getGreen() &gt; 127 ? 255 : 0;</span>
+<span class="fc" id="L205">		return HColorSimple.create(new XColor(grayScale, grayScale, grayScale));</span>
 	}
 
 	public int distanceTo(HColorSimple other) {

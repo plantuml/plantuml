@@ -198,11 +198,11 @@ public class EntityImageClass extends AbstractEntityImage implements Stencil, Wi
 <span class="fc" id="L198">			borderColor = getStyle().value(PName.LineColor).asColor(getSkinParam().getIHtmlColorSet());</span>
 
 <span class="pc bpc" id="L200" title="1 of 2 branches missed.">		if (headerBackcolor == null)</span>
-<span class="pc bpc" id="L201" title="1 of 2 branches missed.">			headerBackcolor = backcolor == null</span>
+<span class="fc bfc" id="L201" title="All 2 branches covered.">			headerBackcolor = backcolor == null</span>
 <span class="fc" id="L202">					? getStyleHeader().value(PName.BackGroundColor).asColor(getSkinParam().getIHtmlColorSet())</span>
-<span class="pc" id="L203">					: backcolor;</span>
+<span class="fc" id="L203">					: backcolor;</span>
 
-<span class="pc bpc" id="L205" title="1 of 2 branches missed.">		if (backcolor == null)</span>
+<span class="fc bfc" id="L205" title="All 2 branches covered.">		if (backcolor == null)</span>
 <span class="fc" id="L206">			backcolor = getStyle().value(PName.BackGroundColor).asColor(getSkinParam().getIHtmlColorSet());</span>
 
 <span class="fc" id="L208">		rect.setDeltaShadow(shadow);</span>

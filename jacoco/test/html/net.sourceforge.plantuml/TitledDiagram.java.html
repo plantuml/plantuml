@@ -284,63 +284,66 @@ public abstract class TitledDiagram extends UgDiagram implements Annotated, With
 <span class="pc bpc" id="L284" title="1 of 2 branches missed.">		if (backgroundColor == null)</span>
 <span class="nc" id="L285">			backgroundColor = HColors.transparent();</span>
 
-<span class="fc" id="L287">		return backgroundColor;</span>
+		// Nothing lies behind the document, so a background-relative color
+		// (&quot;automatic&quot;, &quot;?light:dark&quot;) is resolved against the same transparent
+		// background used when none is set: toColor() would throw on it.
+<span class="fc" id="L290">		return backgroundColor.getAppropriateColor(HColors.transparent());</span>
 	}
 
 	@Override
 	protected ColorMapper muteColorMapper(ColorMapper init) {
-<span class="pc bpc" id="L292" title="1 of 2 branches missed.">		if (SkinParam.isDark(getSkinParam()))</span>
-<span class="nc" id="L293">			return ColorMapper.DARK_MODE;</span>
-<span class="fc" id="L294">		final String monochrome = getSkinParam().getValue(&quot;monochrome&quot;);</span>
-<span class="fc bfc" id="L295" title="All 2 branches covered.">		if (&quot;true&quot;.equals(monochrome))</span>
-<span class="fc" id="L296">			return ColorMapper.MONOCHROME;</span>
-<span class="fc bfc" id="L297" title="All 2 branches covered.">		if (&quot;reverse&quot;.equals(monochrome))</span>
-<span class="fc" id="L298">			return ColorMapper.MONOCHROME_REVERSE;</span>
+<span class="pc bpc" id="L295" title="1 of 2 branches missed.">		if (SkinParam.isDark(getSkinParam()))</span>
+<span class="nc" id="L296">			return ColorMapper.DARK_MODE;</span>
+<span class="fc" id="L297">		final String monochrome = getSkinParam().getValue(&quot;monochrome&quot;);</span>
+<span class="fc bfc" id="L298" title="All 2 branches covered.">		if (&quot;true&quot;.equals(monochrome))</span>
+<span class="fc" id="L299">			return ColorMapper.MONOCHROME;</span>
+<span class="fc bfc" id="L300" title="All 2 branches covered.">		if (&quot;reverse&quot;.equals(monochrome))</span>
+<span class="fc" id="L301">			return ColorMapper.MONOCHROME_REVERSE;</span>
 
-<span class="fc" id="L300">		final String reversecolor = getSkinParam().getValue(&quot;reversecolor&quot;);</span>
-<span class="pc bpc" id="L301" title="1 of 2 branches missed.">		if (reversecolor == null)</span>
-<span class="fc" id="L302">			return init;</span>
+<span class="fc" id="L303">		final String reversecolor = getSkinParam().getValue(&quot;reversecolor&quot;);</span>
+<span class="pc bpc" id="L304" title="1 of 2 branches missed.">		if (reversecolor == null)</span>
+<span class="fc" id="L305">			return init;</span>
 
-<span class="nc bnc" id="L304" title="All 2 branches missed.">		if (&quot;dark&quot;.equalsIgnoreCase(reversecolor))</span>
-<span class="nc" id="L305">			return ColorMapper.LIGTHNESS_INVERSE;</span>
+<span class="nc bnc" id="L307" title="All 2 branches missed.">		if (&quot;dark&quot;.equalsIgnoreCase(reversecolor))</span>
+<span class="nc" id="L308">			return ColorMapper.LIGTHNESS_INVERSE;</span>
 
-<span class="nc" id="L307">		final ColorOrder order = ColorOrder.fromString(reversecolor);</span>
-<span class="nc bnc" id="L308" title="All 2 branches missed.">		if (order == null)</span>
-<span class="nc" id="L309">			return init;</span>
+<span class="nc" id="L310">		final ColorOrder order = ColorOrder.fromString(reversecolor);</span>
+<span class="nc bnc" id="L311" title="All 2 branches missed.">		if (order == null)</span>
+<span class="nc" id="L312">			return init;</span>
 
-<span class="nc" id="L311">		return ColorMapper.reverse(order);</span>
+<span class="nc" id="L314">		return ColorMapper.reverse(order);</span>
 
 	}
 
 	final public Pragma getPragma() {
-<span class="fc" id="L316">		return skinParam.getPragma();</span>
+<span class="fc" id="L319">		return skinParam.getPragma();</span>
 	}
 
 	@Override
 	public void addWarning(Warning warning) {
-<span class="fc" id="L321">		getPragma().addWarning(warning);</span>
-<span class="fc" id="L322">	}</span>
+<span class="fc" id="L324">		getPragma().addWarning(warning);</span>
+<span class="fc" id="L325">	}</span>
 
 	@Override
 	public Collection&lt;Warning&gt; getWarnings() {
-<span class="fc" id="L326">		return join(getPreprocessingArtifact().getWarnings(), getPragma().getWarnings());</span>
+<span class="fc" id="L329">		return join(getPreprocessingArtifact().getWarnings(), getPragma().getWarnings());</span>
 	}
 
 	static private Collection&lt;Warning&gt; join(Collection&lt;Warning&gt; col1, Collection&lt;Warning&gt; col2) {
-<span class="fc" id="L330">		final LinkedHashSet&lt;Warning&gt; result = new LinkedHashSet&lt;&gt;();</span>
-<span class="fc" id="L331">		result.addAll(col1);</span>
-<span class="fc" id="L332">		result.addAll(col2);</span>
-<span class="fc" id="L333">		return result;</span>
+<span class="fc" id="L333">		final LinkedHashSet&lt;Warning&gt; result = new LinkedHashSet&lt;&gt;();</span>
+<span class="fc" id="L334">		result.addAll(col1);</span>
+<span class="fc" id="L335">		result.addAll(col2);</span>
+<span class="fc" id="L336">		return result;</span>
 	}
 
 	public final DisplayPositioned getFooterOrHeaderTeoz(FontParam param) {
-<span class="nc bnc" id="L337" title="All 2 branches missed.">		if (param == FontParam.FOOTER)</span>
-<span class="nc" id="L338">			return getFooter();</span>
+<span class="nc bnc" id="L340" title="All 2 branches missed.">		if (param == FontParam.FOOTER)</span>
+<span class="nc" id="L341">			return getFooter();</span>
 
-<span class="nc bnc" id="L340" title="All 2 branches missed.">		if (param == FontParam.HEADER)</span>
-<span class="nc" id="L341">			return getHeader();</span>
+<span class="nc bnc" id="L343" title="All 2 branches missed.">		if (param == FontParam.HEADER)</span>
+<span class="nc" id="L344">			return getHeader();</span>
 
-<span class="nc" id="L343">		throw new IllegalArgumentException();</span>
+<span class="nc" id="L346">		throw new IllegalArgumentException();</span>
 	}
 
 //	@Override
@@ -422,58 +425,58 @@ public abstract class TitledDiagram extends UgDiagram implements Annotated, With
 
 	final protected void exportCmap(SuggestedFile suggestedFile, int index, final ImageData cmapdata)
 			throws FileNotFoundException {
-<span class="fc" id="L425">		final String name = changeName(suggestedFile.getFile(index).getAbsolutePath());</span>
-<span class="fc" id="L426">		final SFile cmapFile = new SFile(name);</span>
-<span class="fc" id="L427">		try (PrintWriter pw = cmapFile.createPrintWriter()) {</span>
-<span class="pc bpc" id="L428" title="1 of 2 branches missed.">			if (PSystemUtils.canFileBeWritten(cmapFile) == false)</span>
-<span class="nc" id="L429">				return;</span>
+<span class="fc" id="L428">		final String name = changeName(suggestedFile.getFile(index).getAbsolutePath());</span>
+<span class="fc" id="L429">		final SFile cmapFile = new SFile(name);</span>
+<span class="fc" id="L430">		try (PrintWriter pw = cmapFile.createPrintWriter()) {</span>
+<span class="pc bpc" id="L431" title="1 of 2 branches missed.">			if (PSystemUtils.canFileBeWritten(cmapFile) == false)</span>
+<span class="nc" id="L432">				return;</span>
 
-<span class="fc" id="L431">			pw.print(cmapdata.getCMapData(cmapFile.getName().substring(0, cmapFile.getName().length() - 6)));</span>
-<span class="nc bnc" id="L432" title="All 2 branches missed.">		}</span>
-<span class="fc" id="L433">	}</span>
+<span class="fc" id="L434">			pw.print(cmapdata.getCMapData(cmapFile.getName().substring(0, cmapFile.getName().length() - 6)));</span>
+<span class="nc bnc" id="L435" title="All 2 branches missed.">		}</span>
+<span class="fc" id="L436">	}</span>
 
 	static String changeName(String name) {
-<span class="fc" id="L436">		return name.replaceAll(&quot;(?i)\\.\\w{3}$&quot;, &quot;.cmapx&quot;);</span>
+<span class="fc" id="L439">		return name.replaceAll(&quot;(?i)\\.\\w{3}$&quot;, &quot;.cmapx&quot;);</span>
 	}
 
 	@Override
 	public String getWarningOrError() {
-<span class="pc bpc" id="L441" title="1 of 2 branches missed.">		if (lastInfo == null)</span>
-<span class="fc" id="L442">			return null;</span>
+<span class="pc bpc" id="L444" title="1 of 2 branches missed.">		if (lastInfo == null)</span>
+<span class="fc" id="L445">			return null;</span>
 
-<span class="nc" id="L444">		final double actualWidth = lastInfo.getWidth();</span>
-<span class="nc bnc" id="L445" title="All 2 branches missed.">		if (actualWidth == 0)</span>
-<span class="nc" id="L446">			return null;</span>
+<span class="nc" id="L447">		final double actualWidth = lastInfo.getWidth();</span>
+<span class="nc bnc" id="L448" title="All 2 branches missed.">		if (actualWidth == 0)</span>
+<span class="nc" id="L449">			return null;</span>
 
-<span class="nc" id="L448">		final String value = getSkinParam().getValue(&quot;widthwarning&quot;);</span>
-<span class="nc bnc" id="L449" title="All 2 branches missed.">		if (value == null)</span>
-<span class="nc" id="L450">			return null;</span>
-
-<span class="nc bnc" id="L452" title="All 2 branches missed.">		if (!DIGITS.matcher(value).matches())</span>
+<span class="nc" id="L451">		final String value = getSkinParam().getValue(&quot;widthwarning&quot;);</span>
+<span class="nc bnc" id="L452" title="All 2 branches missed.">		if (value == null)</span>
 <span class="nc" id="L453">			return null;</span>
 
-<span class="nc" id="L455">		final int widthwarning = Integer.parseInt(value);</span>
-<span class="nc bnc" id="L456" title="All 2 branches missed.">		if (actualWidth &gt; widthwarning)</span>
-<span class="nc" id="L457">			return &quot;The image is &quot; + ((int) actualWidth) + &quot; pixel width. (Warning limit is &quot; + widthwarning + &quot;)&quot;;</span>
+<span class="nc bnc" id="L455" title="All 2 branches missed.">		if (!DIGITS.matcher(value).matches())</span>
+<span class="nc" id="L456">			return null;</span>
 
-<span class="nc" id="L459">		return null;</span>
+<span class="nc" id="L458">		final int widthwarning = Integer.parseInt(value);</span>
+<span class="nc bnc" id="L459" title="All 2 branches missed.">		if (actualWidth &gt; widthwarning)</span>
+<span class="nc" id="L460">			return &quot;The image is &quot; + ((int) actualWidth) + &quot; pixel width. (Warning limit is &quot; + widthwarning + &quot;)&quot;;</span>
+
+<span class="nc" id="L462">		return null;</span>
 	}
 
 	public void setHideEmptyDescription(boolean hideEmptyDescription) {
-<span class="fc" id="L463">	}</span>
+<span class="fc" id="L466">	}</span>
 
 	public Previous getPrevious() {
-<span class="fc" id="L466">		return Previous.createFrom(getSkinParam().values());</span>
+<span class="fc" id="L469">		return Previous.createFrom(getSkinParam().values());</span>
 	}
 
 	@Override
 	public TextBlock addChrome(int index, TextBlock result) {
-<span class="fc" id="L471">		DisplayPositioned title = getTitle();</span>
-<span class="pc bpc" id="L472" title="1 of 4 branches missed.">		if (index &gt; 0 &amp;&amp; this instanceof SequenceDiagram)</span>
-<span class="fc" id="L473">			title = ((SequenceDiagram) this).getTitle(index);</span>
+<span class="fc" id="L474">		DisplayPositioned title = getTitle();</span>
+<span class="pc bpc" id="L475" title="1 of 4 branches missed.">		if (index &gt; 0 &amp;&amp; this instanceof SequenceDiagram)</span>
+<span class="fc" id="L476">			title = ((SequenceDiagram) this).getTitle(index);</span>
 
-<span class="fc" id="L475">		result = DiagramChromeFactory.create(result, this, this.getSkinParam(), getWarnings(), title);</span>
-<span class="fc" id="L476">		return result;</span>
+<span class="fc" id="L478">		result = DiagramChromeFactory.create(result, this, this.getSkinParam(), getWarnings(), title);</span>
+<span class="fc" id="L479">		return result;</span>
 	}
 
 }

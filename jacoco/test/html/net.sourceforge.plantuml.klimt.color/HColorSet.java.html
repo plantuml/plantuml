@@ -82,8 +82,8 @@ public class HColorSet {
 <span class="pc bpc" id="L82" title="1 of 4 branches missed.">		if (s.equalsIgnoreCase(&quot;transparent&quot;) || s.equalsIgnoreCase(&quot;background&quot;))</span>
 <span class="fc" id="L83">			return HColors.none();</span>
 
-<span class="pc bpc" id="L85" title="1 of 2 branches missed.">		if (s.equalsIgnoreCase(&quot;automatic&quot;))</span>
-<span class="nc" id="L86">			return new HColorAutomagic();</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">		if (s.equalsIgnoreCase(&quot;automatic&quot;))</span>
+<span class="fc" id="L86">			return new HColorAutomagic();</span>
 
 <span class="pc bpc" id="L88" title="1 of 2 branches missed.">		if (s.equalsIgnoreCase(&quot;transparent&quot;))</span>
 <span class="nc" id="L89">			return HColors.simple(new XColor(0, 0, 0, 0));</span>
@@ -92,13 +92,13 @@ public class HColorSet {
 <span class="fc bfc" id="L92" title="All 2 branches covered.">		if (result != null)</span>
 <span class="fc" id="L93">			return HColors.simple(result);</span>
 
-<span class="pc bpc" id="L95" title="1 of 2 branches missed.">		if (s.startsWith(&quot;?&quot;)) {</span>
-<span class="nc" id="L96">			final String[] colors = s.substring(1).split(&quot;:&quot;);</span>
-<span class="nc bnc" id="L97" title="All 4 branches missed.">			if (colors.length == 2 || colors.length == 3) {</span>
-<span class="nc" id="L98">				final XColor col0 = parseSimpleColor(colors[0]);</span>
-<span class="nc" id="L99">				final XColor col1 = parseSimpleColor(colors[1]);</span>
-<span class="nc bnc" id="L100" title="All 6 branches missed.">				if (colors.length == 2 &amp;&amp; col0 != null &amp;&amp; col1 != null)</span>
-<span class="nc" id="L101">					return new HColorScheme(HColors.simple(col0), HColors.simple(col1), null);</span>
+<span class="fc bfc" id="L95" title="All 2 branches covered.">		if (s.startsWith(&quot;?&quot;)) {</span>
+<span class="fc" id="L96">			final String[] colors = s.substring(1).split(&quot;:&quot;);</span>
+<span class="pc bpc" id="L97" title="3 of 4 branches missed.">			if (colors.length == 2 || colors.length == 3) {</span>
+<span class="fc" id="L98">				final XColor col0 = parseSimpleColor(colors[0]);</span>
+<span class="fc" id="L99">				final XColor col1 = parseSimpleColor(colors[1]);</span>
+<span class="pc bpc" id="L100" title="3 of 6 branches missed.">				if (colors.length == 2 &amp;&amp; col0 != null &amp;&amp; col1 != null)</span>
+<span class="fc" id="L101">					return new HColorScheme(HColors.simple(col0), HColors.simple(col1), null);</span>
 <span class="nc" id="L102">				final XColor col2 = parseSimpleColor(colors[2]);</span>
 <span class="nc bnc" id="L103" title="All 2 branches missed.">				if (col2 != null)</span>
 <span class="nc" id="L104">					return new HColorScheme(HColors.simple(col0), HColors.simple(col1), HColors.simple(col2));</span>
