@@ -102,13 +102,7 @@ public abstract class UgDiagram extends AbstractDiagram {
 			return getExporter(index, fileFormatOption).exportTo(os);
 		} catch (Throwable e) {
 			Logme.error(e);
-			final CrashReportHandler report = new CrashReportHandler(e, getMetadata(), getFlashData());
-			report.anErrorHasOccurred(e, getFlashData());
-			report.addProperties();
-			report.addEmptyLine();
-			report.youShouldSendThisDiagram();
-			report.addEmptyLine();
-			report.exportDiagramError(fileFormatOption, seed(), os);
+			exportCrashReport(os, fileFormatOption, e);
 			return ImageDataSimple.error(e);
 		} finally {
 			if (!TeaVM.isTeaVM()) {
@@ -140,10 +134,31 @@ public abstract class UgDiagram extends AbstractDiagram {
 			return getExporter(index, fileFormatOption).exportTo(os);
 		} catch (Throwable e) {
 			Logme.error(e);
+			// As on the JVM: the image says that PlantUML has crashed, instead of an empty file
+			try {
+				exportCrashReport(os, fileFormatOption, e);
+			} catch (Throwable e2) {
+				Logme.error(e2);
+			}
 			return ImageDataSimple.error(e);
 		}
 	}
 	// ::done
+
+	/**
+	 * Writes the image of the crash report ("PlantUML has crashed") in place of the
+	 * diagram whose export threw the exception.
+	 */
+	private void exportCrashReport(OutputStream os, FileFormatOption fileFormatOption, Throwable e)
+			throws IOException {
+		final CrashReportHandler report = new CrashReportHandler(e, getMetadata(), getFlashData());
+		report.anErrorHasOccurred(e, getFlashData());
+		report.addProperties();
+		report.addEmptyLine();
+		report.youShouldSendThisDiagram();
+		report.addEmptyLine();
+		report.exportDiagramError(fileFormatOption, seed(), os);
+	}
 
 	/**
 	 * Exports the image as text (ATXT or UTXT) without referencing the drivers of
