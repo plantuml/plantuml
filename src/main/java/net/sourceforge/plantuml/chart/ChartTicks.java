@@ -169,7 +169,7 @@ public final class ChartTicks {
 	 */
 	public static String formatValue(double value) {
 		if (Math.abs(value) < 0.01 && value != 0)
-			return String.format(Locale.ROOT, "%.2e", value);
+			return formatScientific(value);
 		if (value == (long) value)
 			return String.format(Locale.ROOT, "%d", (long) value);
 		return String.format(Locale.ROOT, "%.2f", value).replaceAll("0+$", "");
@@ -178,9 +178,63 @@ public final class ChartTicks {
 	// A value on a numeric h-axis: one decimal at most
 	private static String formatNumericValue(double value) {
 		if (Math.abs(value) < 0.01 && value != 0)
-			return String.format(Locale.ROOT, "%.2e", value);
+			return formatScientific(value);
 		if (value == (long) value)
 			return String.format(Locale.ROOT, "%d", (long) value);
 		return String.format(Locale.ROOT, "%.1f", value);
+	}
+
+	/**
+	 * The text of {@code formatScientific(value)} for a finite value:
+	 * three significant digits and a signed exponent of at least two digits (1.25e-03,
+	 * 4.90e-324). The String.format of TeaVM (C, JS and Wasm builds) has no {@code %e},
+	 * so the digits are taken from Double.toString and rounded half up, as the JVM's
+	 * Formatter does.
+	 */
+	public static String formatScientific(double value) {
+		final StringBuilder sb = new StringBuilder();
+		if (value < 0)
+			sb.append('-');
+		// "0.00125", "1.25E-4", "4.9E-324", "123.0"
+		final String text = Double.toString(Math.abs(value));
+		final int e = text.indexOf('E');
+		final String mantissa = e < 0 ? text : text.substring(0, e);
+		int exponent = e < 0 ? 0 : Integer.parseInt(text.substring(e + 1));
+		final int dot = mantissa.indexOf('.');
+		exponent += (dot < 0 ? mantissa.length() : dot) - 1;
+		String digits = mantissa.replace(".", "");
+		int lead = 0;
+		while (lead < digits.length() - 1 && digits.charAt(lead) == '0') {
+			lead++;
+			exponent--;
+		}
+		digits = digits.substring(lead);
+
+		final int[] kept = new int[3];
+		for (int i = 0; i < kept.length; i++)
+			kept[i] = i < digits.length() ? digits.charAt(i) - '0' : 0;
+		if (digits.length() > kept.length && digits.charAt(kept.length) >= '5') {
+			int i = kept.length - 1;
+			while (i >= 0) {
+				kept[i]++;
+				if (kept[i] < 10)
+					break;
+				kept[i] = 0;
+				i--;
+			}
+			if (i < 0) {
+				// 9.995 -> 10.0: one more power of ten
+				kept[0] = 1;
+				exponent++;
+			}
+		}
+
+		sb.append(kept[0]).append('.').append(kept[1]).append(kept[2]).append('e');
+		sb.append(exponent < 0 ? '-' : '+');
+		final int abs = Math.abs(exponent);
+		if (abs < 10)
+			sb.append('0');
+		sb.append(abs);
+		return sb.toString();
 	}
 }
