@@ -990,6 +990,10 @@ public class GroupingTile extends AbstractTile {
 	protected String asciiTitle() {
 		final StringBuilder sb = new StringBuilder();
 		for (CharSequence cs : display) {
+			// A group without a label ("alt" alone) has a null second line: it
+			// gave "alt null" on the JVM, and a NullPointerException in TeaVM
+			if (cs == null)
+				continue;
 			if (sb.length() > 0)
 				sb.append(' ');
 			sb.append(cs);
