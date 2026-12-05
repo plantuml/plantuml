@@ -117,6 +117,10 @@ public class Emoji {
 	// ::done
 
 	public static Map<String, Emoji> getAll() {
+		// ::comment when JAVA8
+		if (TeaVM.isTeaVM() && TeaVM.isC() == false)
+			return MyCollections.unmodifiableMap(new TreeMap<>(getAllFromJs()));
+		// ::done
 		return MyCollections.unmodifiableMap(new TreeMap<>(ALL));
 	}
 
@@ -164,6 +168,34 @@ public class Emoji {
 	}
 	// ::done
 
+	// ::comment when JAVA8
+	private static Map<String, Emoji> allFromJs;
+
+	// The browser builds have no emoji.txt: the same list (every code, and the shortcut of
+	// each one) is made from the keys of PLANTUML_EMOJI and PLANTUML_EMOJI_SHORTCUT, once
+	// emoji.js is loaded. Until then the list is empty, and the diagram is rendered again
+	// once it is (PendingResources).
+	private static synchronized Map<String, Emoji> getAllFromJs() {
+		if (allFromJs != null)
+			return allFromJs;
+		loadEmojiJsIfNeeded();
+		final String lines = jsListEmoji();
+		if (lines == null)
+			return new HashMap<>();
+		final Map<String, Emoji> result = new HashMap<>();
+		for (String line : lines.split("\n")) {
+			if (line.length() == 0)
+				continue;
+			final Emoji emoji = new Emoji(line);
+			result.put(emoji.unicode, emoji);
+			if (emoji.shortcut != null)
+				result.put(emoji.shortcut, emoji);
+		}
+		allFromJs = result;
+		return allFromJs;
+	}
+	// ::done
+
 	private static volatile boolean emojiJsLoaded = false;
 
 	private static void loadEmojiJsIfNeeded() {
@@ -198,6 +230,18 @@ public class Emoji {
 	@JSBody(params = "unicode", script = GLOBAL + "var e = g && g.PLANTUML_EMOJI;"
 			+ "return (e && e[unicode]) ? e[unicode] : null;")
 	private static native String jsGetEmojiSvg(String unicode);
+
+	// One "code;shortcut" line per emoji (or "code" alone), as in emoji.txt; null when
+	// emoji.js is not loaded
+	@JSBody(script = GLOBAL + "var e = g && g.PLANTUML_EMOJI;"
+			+ "if (!e) return null;"
+			+ "var s = g.PLANTUML_EMOJI_SHORTCUT || {};"
+			+ "var byCode = {};"
+			+ "for (var k in s) if (Object.prototype.hasOwnProperty.call(s, k)) byCode[s[k]] = k;"
+			+ "var out = [];"
+			+ "for (var u in e) if (Object.prototype.hasOwnProperty.call(e, u)) out.push(byCode[u] ? u + ';' + byCode[u] : u);"
+			+ "return out.join('\\n');")
+	private static native String jsListEmoji();
 	// ::done
 
 	private synchronized void loadIfNeed() throws IOException {
