@@ -4,8 +4,7 @@
 
 Provide requirement-based non-regression tests for the [packet diagram](../../../../main/java/net/sourceforge/plantuml/packetdiag/) syntax (`@startpacketdiag` / `@endpacketdiag`).
 
-> [!TIP]
-> Each test is a `.puml` file rendered by the Vega harness (`test.vega.VegaTest`) and compared with its committed reference output. Some tests also check debug output or an expected error.
+See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Requirement groups
 
@@ -109,9 +108,3 @@ Provide requirement-based non-regression tests for the [packet diagram](../../..
 
 > [!WARNING]
 > The issue inventory is a snapshot from its comment; the Vega matrix above records the tests currently present in this directory.
-
-## Execution notes
-
-- Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).
-- Generate or refresh references with `VEGA_FORCE_WRITE=true`, review the generated files, then re-run without the flag.
-- `vega.json`, `vega-summary.txt` and `vega-summary.md` are rewritten on every run and must be reverted.

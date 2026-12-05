@@ -4,10 +4,7 @@
 
 Provide requirement-based non-regression tests for the the second collection of standard-library examples, organized by library and version.
 
-> [!TIP]
-> Each `.puml` input is run by `test.vega.VegaTest` and compared with its committed reference output. The matrix lists every PlantUML input currently in this directory; adjacent files show the expected output format.
-
-> A dash under “Expected outputs” means the fixture checks status, exception, or other harness expectations without an adjacent output file. “Support files” lists companion input resources such as GraphML or XMI.
+See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Requirement groups
 
@@ -108,8 +105,3 @@ Provide requirement-based non-regression tests for the the second collection of 
 |  | `R21.11` | `traps/R21.11-python-keywords-as-legacy-names.puml` | Regression case for Python Keywords As Legacy Names. | SVG | — |
 |  | `R21.12` | `traps/R21.12-unquoted-final-local-global.puml` | Regression case for Unquoted Final Local Global. | SVG | — |
 |  | `R21.13` | `traps/R21.13-yaml-with-braces.puml` | Regression case for YAML With Braces. | SVG | — |
-## Execution notes
-
-- Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).
-- Generate or refresh references with `VEGA_FORCE_WRITE=true`, review the generated files, then re-run without the flag.
-- `vega.json`, `vega-summary.txt`, and `vega-summary.md` are regenerated on every run; revert unintended changes.

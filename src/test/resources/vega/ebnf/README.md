@@ -4,8 +4,7 @@
 
 Provide requirement-based non-regression tests for [EBNF diagrams](../../../../main/java/net/sourceforge/plantuml/ebnf/) using `@startebnf` / `@endebnf`.
 
-> [!TIP]
-> Each test is a `.puml` file rendered to SVG by the Vega harness (`test.vega.VegaTest`) and compared with its committed reference `.svg`.
+See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Requirement groups
 
@@ -45,9 +44,3 @@ File names follow `Rnn.xx-<slug>.puml`; all files and their SVG references are f
 | R11 — Except/restriction | R11.01 | `R11.01-except-symbol.puml` | A character range and a rule exclusion render correctly | [QA-16735](https://forum.plantuml.net/16735/ebnf-allow-full-restriction-management-with-except-symbol) |
 | R12 — Empty rules | R12.01 | `R12.01-empty-rule.puml` | An empty rule as in §8.2 of ISO-EBNF | [QA-16779](https://forum.plantuml.net/16779/ebnf-allow-empty-definition) |
 |  | R12.02 | `R12.02-empty-special-sequence.puml` | Empty special sequence `??` | — |
-
-## Execution notes
-
-- Run `test.vega.VegaTest` from the repository root.
-- Generate or refresh references with `VEGA_FORCE_WRITE=true`, review the generated files, then re-run without the flag.
-- `vega.json`, `vega-summary.txt`, and `vega-summary.md` are rewritten on every run.

@@ -4,8 +4,9 @@
 
 Provide requirement-based non-regression tests for PlantUML's native DOT renderer (`@startdot` / `@enddot`) using the ngDOT parser, layout engine, and SVG renderer.
 
-> [!TIP]
-> Each test is a single `.puml` file rendered by the Vega harness (`test.vega.VegaTest`) and compared with its committed reference output. R01 and R02 return plain-text error output (`.utxt`) with an expected HTTP status of 400.
+See the [Vega README](../README.md) for the test harness and execution notes.
+
+R01 and R02 return plain-text error output (`.utxt`) with an expected HTTP status of 400.
 
 ## Requirement groups
 
@@ -71,9 +72,3 @@ File names follow `Rnn.xx-<slug>.puml`; all fixtures and their reference files a
 | R45 — HTML ports | R45.01 | `R45.01-html-ports.puml` | Edges end on the side of the cells with a `PORT`, nested tables and compass points included |
 | R46 — HTML ports left to right | R46.01 | `R46.01-html-ports-lr.puml` | The same with `rankdir=LR` |
 | R47 — Plain label markup | R47.01 | `R47.01-plain-label-markup.puml` | `<b>`, `<color>`... in a label that is not HTML-like are drawn as text |
-
-## Execution notes
-
-- Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).
-- Generate or refresh references with `VEGA_FORCE_WRITE=true`, review the generated files, then re-run without the flag.
-- `vega.json`, `vega-summary.txt`, and `vega-summary.md` are rewritten on every run and must be reverted.

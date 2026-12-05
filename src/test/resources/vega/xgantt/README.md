@@ -4,10 +4,7 @@
 
 Provide requirement-based non-regression tests for the gantt chart examples and hour-minute time cases.
 
-> [!TIP]
-> Each `.puml` input is run by `test.vega.VegaTest` and compared with its committed reference output. The matrix lists every PlantUML input currently in this directory; adjacent files show the expected output format.
-
-> A dash under “Expected outputs” means the fixture checks status, exception, or other harness expectations without an adjacent output file. “Support files” lists companion input resources such as GraphML or XMI.
+See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Requirement groups
 
@@ -36,8 +33,3 @@ Provide requirement-based non-regression tests for the gantt chart examples and 
 |  | `R02.02` | `R02.02-hms1.puml` | (Gantt) (expected status 0) | SVG | — |
 |  | `R02.03` | `R02.03-hms2.puml` | (Gantt) (expected status 0) | SVG | — |
 |  | `R02.04` | `R02.04-hms3.puml` | (Gantt) (expected status 0) | SVG | — |
-## Execution notes
-
-- Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).
-- Generate or refresh references with `VEGA_FORCE_WRITE=true`, review the generated files, then re-run without the flag.
-- `vega.json`, `vega-summary.txt`, and `vega-summary.md` are regenerated on every run; revert unintended changes.

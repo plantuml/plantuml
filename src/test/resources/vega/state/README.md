@@ -4,10 +4,7 @@
 
 Provide requirement-based non-regression tests for the simple, composite, nested, and concurrent states, pseudostates, and transition-label styling.
 
-> [!TIP]
-> Each `.puml` input is run by `test.vega.VegaTest` and compared with its committed reference output. The matrix lists every PlantUML input currently in this directory; adjacent files show the expected output format.
-
-> A dash under “Expected outputs” means the fixture checks status, exception, or other harness expectations without an adjacent output file. “Support files” lists companion input resources such as GraphML or XMI.
+See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Requirement groups
 
@@ -51,8 +48,3 @@ Provide requirement-based non-regression tests for the simple, composite, nested
 |  | `R04.07` | `R04.07-node-style-transition-label-remove-then-restore.puml` | Regression case for Node Style Transition Label Remove Then Restore. | SVG | — |
 |  | `R04.08` | `R04.08-node-style-transition-label.puml` | Regression case for Node Style Transition Label. | SVG | — |
 | R05 — Simple | `R05.01` | `R05.01-simple-states.puml` | Regression case for Simple States. | SVG | — |
-## Execution notes
-
-- Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).
-- Generate or refresh references with `VEGA_FORCE_WRITE=true`, review the generated files, then re-run without the flag.
-- `vega.json`, `vega-summary.txt`, and `vega-summary.md` are regenerated on every run; revert unintended changes.

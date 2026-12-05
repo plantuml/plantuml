@@ -4,10 +4,7 @@
 
 Provide requirement-based non-regression tests for the text-based diagram rendering, including alternate sequences and ASCII/Unicode output.
 
-> [!TIP]
-> Each `.puml` input is run by `test.vega.VegaTest` and compared with its committed reference output. The matrix lists every PlantUML input currently in this directory; adjacent files show the expected output format.
-
-> A dash under “Expected outputs” means the fixture checks status, exception, or other harness expectations without an adjacent output file. “Support files” lists companion input resources such as GraphML or XMI.
+See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Requirement groups
 
@@ -71,8 +68,3 @@ Provide requirement-based non-regression tests for the text-based diagram render
 |  | `R13.05` | `R13.05-selfnote-003.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
 | R14 — Timeline | `R14.01` | `R14.01-timeline-001.puml` | (3 participants) | SVG, Unicode text, ASCII text, text | — |
 |  | `R14.02` | `R14.02-timeline-002.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
-## Execution notes
-
-- Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).
-- Generate or refresh references with `VEGA_FORCE_WRITE=true`, review the generated files, then re-run without the flag.
-- `vega.json`, `vega-summary.txt`, and `vega-summary.md` are regenerated on every run; revert unintended changes.

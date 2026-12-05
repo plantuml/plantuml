@@ -4,10 +4,7 @@
 
 Provide requirement-based non-regression tests for the component-diagram node styling and edge-label behavior.
 
-> [!TIP]
-> Each `.puml` input is run by `test.vega.VegaTest` and compared with its committed reference output. The matrix lists every PlantUML input currently in this directory; adjacent files show the expected output format.
-
-> A dash under “Expected outputs” means the fixture checks status, exception, or other harness expectations without an adjacent output file. “Support files” lists companion input resources such as GraphML or XMI.
+See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Requirement groups
 
@@ -22,8 +19,3 @@ Provide requirement-based non-regression tests for the component-diagram node st
 | R01 — Node-style edge-label rendering | `R01.01` | `R01.01-node-style-edge-label-decorations.puml` | Regression case for Node Style Edge Label Decorations. | SVG | — |
 |  | `R01.02` | `R01.02-node-style-edge-label-per-link.puml` | Regression case for Node Style Edge Label Per Link. | SVG | — |
 |  | `R01.03` | `R01.03-node-style-edge-label-skinparam.puml` | Regression case for Node Style Edge Label Skinparam. | SVG | — |
-## Execution notes
-
-- Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).
-- Generate or refresh references with `VEGA_FORCE_WRITE=true`, review the generated files, then re-run without the flag.
-- `vega.json`, `vega-summary.txt`, and `vega-summary.md` are regenerated on every run; revert unintended changes.

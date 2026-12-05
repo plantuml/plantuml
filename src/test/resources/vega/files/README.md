@@ -4,10 +4,7 @@
 
 Provide requirement-based non-regression tests for the cross-cutting rendering behavior: annotations, box drawing, icons, indentation, connectors, and character sets.
 
-> [!TIP]
-> Each `.puml` input is run by `test.vega.VegaTest` and compared with its committed reference output. The matrix lists every PlantUML input currently in this directory; adjacent files show the expected output format.
-
-> A dash under “Expected outputs” means the fixture checks status, exception, or other harness expectations without an adjacent output file. “Support files” lists companion input resources such as GraphML or XMI.
+See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Requirement groups
 
@@ -34,9 +31,3 @@ Provide requirement-based non-regression tests for the cross-cutting rendering b
 | R06 — Legacy | `R06.01` | `R06.01-legacy-dark.puml` | (Files) | SVG | — |
 | R07 — Diagrams without connectors | `R07.01` | `R07.01-no-connectors.puml` | (Files) | SVG | — |
 | R08 — Windows | `R08.01` | `R08.01-windows-unicode.puml` | (Files) | Unicode text | — |
-
-## Execution notes
-
-- Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).
-- Generate or refresh references with `VEGA_FORCE_WRITE=true`, review the generated files, then re-run without the flag.
-- `vega.json`, `vega-summary.txt`, and `vega-summary.md` are regenerated on every run; revert unintended changes.

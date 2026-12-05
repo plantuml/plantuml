@@ -1,8 +1,8 @@
 # Vega tests of the formulas (`@startmath`, `@startlatex`, `<math>`, `<latex>`)
 
-Each `.puml` is one test of `test.vega.VegaTest`, with its reference next to it
-(`.svg`, and `.tex` for TikZ, `.pdf`, `.utxt`, `.atxt` where the header asks for
-them). Everything is drawn by the renderer of this repository
+See the [Vega README](../README.md) for the test harness and execution notes.
+
+Everything is drawn by the renderer of this repository
 (JLaTeXMath as paths on a `UGraphic`), so these references need no external
 jar. The SVG references have `decimal: 1`.
 
@@ -25,10 +25,8 @@ defines what it uses (`\newcommand`, `\definecolor` are global in the library, a
 later formula could use them without defining them). The references were made in
 five different orders (normal, reverse, three shuffles) with identical results.
 
-To make or change a test, write the `.puml` with its header and run Vega with
-`VEGA_FORCE_WRITE=true` (see `VegaTest`), then look at the result: a reference
-that was never looked at only freezes what the code does. A quick way to look is
-to render the same files to PNG (`java -jar plantuml.jar -tpng *.puml`).
+When reviewing a reference, a quick way to inspect it is to render the same
+file to PNG (`java -jar plantuml.jar -tpng *.puml`).
 
 Known behaviours of the library, kept in the references: in `cases`, the text
 after `&` is not separated from the preceding formula; `\cancel`, `\color`

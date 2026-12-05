@@ -1,5 +1,7 @@
 # Errors as text (ATXT, UTXT)
 
+See the [Vega README](../README.md) for the test harness and execution notes.
+
 An error is written as plain text in ATXT and UTXT (see `PSystemError.exportTxt`): where it was
 found, the source up to the faulty line, that line underlined with `^`, and the message.
 

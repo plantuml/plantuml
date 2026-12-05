@@ -4,10 +4,7 @@
 
 Provide requirement-based non-regression tests for the chen-style entity-relationship diagrams and hide/show behavior kept stable by regression tests.
 
-> [!TIP]
-> Each `.puml` input is run by `test.vega.VegaTest` and compared with its committed reference output. The matrix lists every PlantUML input currently in this directory; adjacent files show the expected output format.
-
-> A dash under “Expected outputs” means the fixture checks status, exception, or other harness expectations without an adjacent output file. “Support files” lists companion input resources such as GraphML or XMI.
+See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Requirement groups
 
@@ -31,8 +28,3 @@ Provide requirement-based non-regression tests for the chen-style entity-relatio
 |  | `R05.02` | `R05.02-hideshow002-test.puml` | (6 entities) | SVG | — |
 |  | `R05.03` | `R05.03-hideshow003-test.puml` | (3 entities) | SVG | — |
 |  | `R05.04` | `R05.04-hideshow004-test.puml` | (4 entities) | SVG | — |
-## Execution notes
-
-- Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).
-- Generate or refresh references with `VEGA_FORCE_WRITE=true`, review the generated files, then re-run without the flag.
-- `vega.json`, `vega-summary.txt`, and `vega-summary.md` are regenerated on every run; revert unintended changes.

@@ -4,10 +4,7 @@
 
 Provide requirement-based non-regression tests for the sVG-specific regressions grouped by generated IDs, interactivity, and rendering options.
 
-> [!TIP]
-> Each `.puml` input is run by `test.vega.VegaTest` and compared with its committed reference output. The matrix lists every PlantUML input currently in this directory; adjacent files show the expected output format.
-
-> A dash under “Expected outputs” means the fixture checks status, exception, or other harness expectations without an adjacent output file. “Support files” lists companion input resources such as GraphML or XMI.
+See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Requirement groups
 
@@ -40,8 +37,3 @@ Provide requirement-based non-regression tests for the sVG-specific regressions 
 | R03 — Option | `R03.01` | `option/R03.01-sequence-desc.puml` | Regression case for Sequence Desc. | SVG | — |
 |  | `R03.02` | `option/R03.02-sequence-title.puml` | Regression case for Sequence Title. | SVG | — |
 |  | `R03.03` | `option/R03.03-sequence-title-title.puml` | Regression case for Sequence Title Title. | SVG | — |
-## Execution notes
-
-- Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).
-- Generate or refresh references with `VEGA_FORCE_WRITE=true`, review the generated files, then re-run without the flag.
-- `vega.json`, `vega-summary.txt`, and `vega-summary.md` are regenerated on every run; revert unintended changes.

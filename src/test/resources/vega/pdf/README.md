@@ -4,10 +4,7 @@
 
 Provide requirement-based non-regression tests for the pDF rendering for representative diagram types, colors, links, and sprites.
 
-> [!TIP]
-> Each `.puml` input is run by `test.vega.VegaTest` and compared with its committed reference output. The matrix lists every PlantUML input currently in this directory; adjacent files show the expected output format.
-
-> A dash under “Expected outputs” means the fixture checks status, exception, or other harness expectations without an adjacent output file. “Support files” lists companion input resources such as GraphML or XMI.
+See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Requirement groups
 
@@ -28,9 +25,3 @@ Provide requirement-based non-regression tests for the pDF rendering for represe
 | R03 — Hello | `R03.01` | `R03.01-hello.puml` | Regression case for Hello. | PDF | — |
 | R04 — Link | `R04.01` | `R04.01-link.puml` | Regression case for Link. | PDF | — |
 | R05 — Sprite | `R05.01` | `R05.01-sprite-emoji.puml` | Regression case for Sprite Emoji. | PDF | — |
-
-## Execution notes
-
-- Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).
-- Generate or refresh references with `VEGA_FORCE_WRITE=true`, review the generated files, then re-run without the flag.
-- `vega.json`, `vega-summary.txt`, and `vega-summary.md` are regenerated on every run; revert unintended changes.
