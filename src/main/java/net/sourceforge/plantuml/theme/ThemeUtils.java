@@ -88,8 +88,9 @@ public class ThemeUtils {
 			// directive.
 			if (from == null)
 				return TeaVM.isC() ? loadEmbeddedTheme(name) : loadJsTheme(name);
-			// The C build embeds the libraries: !theme x from <lib> works there
-			final boolean library = TeaVM.isC() && from.startsWith("<") && from.endsWith(">");
+			// !theme x from <lib>: the C build embeds the libraries, the browser build reads
+			// the theme from the bundle of the library, as an !include <lib/...>
+			final boolean library = from.startsWith("<") && from.endsWith(">");
 			if (isLocalFolder(from) == false && library == false)
 				return null;
 		}
@@ -99,7 +100,7 @@ public class ThemeUtils {
 			return loadBundledOrLocalTheme(pathSystem, name);
 
 		if (from.startsWith("<") && from.endsWith(">"))
-			return loadStdlibTheme(name, from);
+			return loadStdlibTheme(pathSystem, name, from);
 
 		if (from.startsWith("http://") || from.startsWith("https://"))
 			return loadHttpTheme(name, from, location);
@@ -199,14 +200,21 @@ public class ThemeUtils {
 		return null;
 	}
 
-	private static Theme loadStdlibTheme(String name, String from) {
+	private static Theme loadStdlibTheme(PathSystem pathSystem, String name, String from) {
 		final String realFrom = from.substring(1, from.length() - 1);
 		final String res = realFrom + "/" + getFilename(name);
+		final String description = name + " from " + from;
+		if (TeaVM.isTeaVM() && TeaVM.isC() == false) {
+			// The browser build: the theme is a file of the bundle of the library
+			final InputStream is = pathSystem.getTeaVMStdlibInputStream("<" + res + ">");
+			if (is == null)
+				return null;
+			return new Theme(ReadLineReader.create(new InputStreamReader(is, UTF_8), description));
+		}
 		final byte[] content = Stdlib.getPumlResource(res);
 		if (content == null)
 			return null;
 
-		final String description = name + " from " + from;
 		return new Theme(ReadLineReader.create(content, description));
 	}
 

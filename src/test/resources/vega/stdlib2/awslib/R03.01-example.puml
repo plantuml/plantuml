@@ -1,5 +1,8 @@
 ---
 output: svg
+# Temporary: the awslib bundle of the browser engine is not the awslib of the .spm of the JVM:
+# its raster images differ, and the group icons ("AWS Cloud"...) are not drawn
+skip-engines: js, wasm
 ---
 @startuml
 !include <archimate/Archimate>

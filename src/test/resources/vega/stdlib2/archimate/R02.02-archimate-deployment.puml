@@ -1,6 +1,5 @@
 ---
 output: svg
-engines: js, wasm
 ---
 @startuml
 !include <archimate/Archimate>

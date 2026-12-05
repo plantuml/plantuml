@@ -1,5 +1,8 @@
 ---
 output: svg
+# Temporary: the browser engine has no bundle for the old aws library of the standard library
+# (only awslib*): "cannot include <aws/common>"
+skip-engines: js, wasm
 ---
 @startuml
 !include <aws/common>

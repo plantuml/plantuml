@@ -1,6 +1,8 @@
 ---
 output: svg
 expected-description: (2 participants)
+# The browser engine cannot !import a zip file ("Cannot import")
+skip-engines: js, wasm
 ---
 @startuml
 !import archive.zip

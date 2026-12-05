@@ -113,6 +113,11 @@ public class PathSystem {
 		// ::done
 	}
 
+	/**
+	 * The bundles have the files without their extension, as
+	 * Stdlib.getPumlResource looks them up on the JVM: !include
+	 * &lt;osa2/Common.puml&gt; is &lt;osa2/Common&gt;.
+	 */
 	public InputStream getTeaVMStdlibInputStream(String path) {
 		// ::revert when JAVA8
 		// return null;
@@ -120,7 +125,9 @@ public class PathSystem {
 			final byte[] content = Stdlib.getPumlResource(path.substring(1, path.length() - 1));
 			return content == null ? null : new ByteArrayInputStream(content);
 		}
-		final String full = path.substring(1, path.length() - 1).toLowerCase(Locale.ENGLISH);
+		String full = path.substring(1, path.length() - 1).toLowerCase(Locale.ENGLISH);
+		if (full.endsWith(".puml"))
+			full = full.substring(0, full.length() - ".puml".length());
 		final int slash = full.indexOf('/');
 		if (slash == -1)
 			return null;
@@ -135,6 +142,32 @@ public class PathSystem {
 			return null;
 		final String content = ScriptLoaderJs.joinLines(data);
 		return new ByteArrayInputStream(content.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+		// ::done
+	}
+
+	/**
+	 * The browser build: the names of the files of a library of the standard
+	 * library, read from its bundle (loaded if needed, following its link as for
+	 * !include), with the name of the library that holds them. <code>null</code>
+	 * when the bundle cannot be loaded (yet), and always outside the browser.
+	 *
+	 * @return the name of the library first, then the relative paths of its files
+	 */
+	public List<String> getTeaVMStdlibFileNames(String lib) {
+		// ::revert when JAVA8
+		// return null;
+		if (TeaVM.isC())
+			return null;
+		final String libname = loadTeaVMStdlib(lib.toLowerCase(Locale.ENGLISH));
+		if (libname == null)
+			return null;
+
+		final List<String> result = new ArrayList<>();
+		result.add(libname);
+		for (String name : ScriptLoaderJs.getStdlibFileNames(libname).split("\n"))
+			if (name.length() > 0)
+				result.add(name);
+		return result;
 		// ::done
 	}
 

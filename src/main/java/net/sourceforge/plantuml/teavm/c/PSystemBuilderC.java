@@ -55,6 +55,7 @@ import net.sourceforge.plantuml.core.UmlSource;
 import net.sourceforge.plantuml.descdiagram.DescriptionDiagramFactory;
 import net.sourceforge.plantuml.ebnf.PSystemEbnfFactory;
 import net.sourceforge.plantuml.eggs.PSystemColorsFactory;
+import net.sourceforge.plantuml.emoji.PSystemListEmojiFactory;
 import net.sourceforge.plantuml.error.PSystemError;
 import net.sourceforge.plantuml.error.PSystemErrorPreprocessor;
 import net.sourceforge.plantuml.error.PSystemErrorUtils;
@@ -74,6 +75,7 @@ import net.sourceforge.plantuml.ngdot.PSystemNgDotFactory;
 import net.sourceforge.plantuml.nio.PathSystem;
 import net.sourceforge.plantuml.nwdiag.NwDiagramFactory;
 import net.sourceforge.plantuml.openiconic.PSystemListOpenIconicFactory;
+import net.sourceforge.plantuml.openiconic.PSystemOpenIconicFactory;
 import net.sourceforge.plantuml.packetdiag.PacketDiagramFactory;
 import net.sourceforge.plantuml.preproc.Defines;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
@@ -87,6 +89,7 @@ import net.sourceforge.plantuml.teavm.TextareaSource;
 import net.sourceforge.plantuml.text.StringLocated;
 import net.sourceforge.plantuml.tim.TimLoader;
 import net.sourceforge.plantuml.timingdiagram.TimingDiagramFactory;
+import net.sourceforge.plantuml.version.PSystemLicenseFactory;
 import net.sourceforge.plantuml.version.PSystemVersionFactory;
 import net.sourceforge.plantuml.wbs.WBSDiagramFactory;
 import net.sourceforge.plantuml.yaml.YamlDiagramFactory;
@@ -95,8 +98,10 @@ public class PSystemBuilderC {
 
 	private final static PSystemBuilderC singleton = new PSystemBuilderC();
 
+	// Unlike the browser builder, no factory is tried before the others because it made the
+	// previous diagram: the executable renders its diagrams one by one, and the type of each
+	// one must not depend on the one before (as on the JVM)
 	private final List<PSystemFactory> factories = new ArrayList<>();
-	private PSystemFactory lastFactory;
 
 	private PSystemBuilderC() {
 		factories.add(new PSystemColorsFactory());
@@ -106,6 +111,7 @@ public class PSystemBuilderC {
 		factories.add(new DescriptionDiagramFactory());
 		factories.add(new StateDiagramFactory());
 		factories.add(new ActivityDiagramFactory3());
+		factories.add(new PSystemLicenseFactory());
 		factories.add(new PSystemVersionFactory());
 		factories.add(new PSystemSaltFactory());
 		factories.add(new GanttDiagramFactory());
@@ -129,15 +135,13 @@ public class PSystemBuilderC {
 		factories.add(new PSystemRegexFactory());
 		factories.add(new ChenEerDiagramFactory());
 		factories.add(new ListSpriteDiagramFactory());
+		factories.add(new PSystemListEmojiFactory());
+		factories.add(new PSystemOpenIconicFactory());
 		factories.add(new PSystemListOpenIconicFactory());
 	}
 
 	public static PSystemBuilderC getInstance() {
 		return singleton;
-	}
-
-	public void reset() {
-		lastFactory = null;
 	}
 
 	public Diagram createDiagram(String[] split) {
@@ -168,9 +172,6 @@ public class PSystemBuilderC {
 	public Diagram createDiagramFromPreprocessed(List<StringLocated> source, PreprocessingArtifact preprocessing) {
 		final UmlSource umlSource = UmlSource.create(source, false);
 
-		if (umlSource.getTotalLineCount() < 10)
-			lastFactory = null;
-
 		umlSource.patchBase64();
 
 		final Collection<DiagramType> explainTypes = umlSource.getExplainTypes();
@@ -186,27 +187,12 @@ public class PSystemBuilderC {
 
 		final List<PSystemError> errors = new ArrayList<>();
 
-		if (lastFactory != null && diagramTypes.contains(lastFactory.getDiagramType())) {
-			final Diagram sys = lastFactory.createSystem(null, umlSource, null, preprocessing);
-			if (isOk(sys)) {
-				if (explainTypes != null) {
-					final List<Explanation> explanations = lastFactory.explain(null, umlSource, null, preprocessing);
-					return new PSystemExplain(umlSource, preprocessing, explanations);
-				}
-				return sys;
-			}
-			errors.add((PSystemError) sys);
-		}
-
 		for (PSystemFactory f : factories) {
 			if (!diagramTypes.contains(f.getDiagramType()))
-				continue;
-			if (f == lastFactory)
 				continue;
 
 			final Diagram sys = f.createSystem(null, umlSource, null, preprocessing);
 			if (isOk(sys)) {
-				this.lastFactory = f;
 				if (explainTypes != null) {
 					final List<Explanation> explanations = f.explain(null, umlSource, null, preprocessing);
 					return new PSystemExplain(umlSource, preprocessing, explanations);

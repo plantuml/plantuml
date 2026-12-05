@@ -80,6 +80,10 @@ class PortableImageAwt implements PortableImage {
 	 * 
 	 * @return PNG data URL string
 	 */
+	public String toPngDataUrlLossless() {
+		return toPngDataUrl();
+	}
+
 	public String toPngDataUrl() {
 		try {
 			ByteArrayOutputStream baos = new ByteArrayOutputStream();

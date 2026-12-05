@@ -40,6 +40,7 @@ import java.util.List;
 
 import net.sourceforge.plantuml.cli.GlobalConfig;
 import net.sourceforge.plantuml.cli.GlobalConfigKey;
+import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.windowsdot.WindowsDotArchive;
 
 public class License {
@@ -104,7 +105,8 @@ public class License {
 
 	public List<String> getText2(LicenseInfo licenseInfo) {
 		final List<String> text = new ArrayList<>();
-		header2(text, licenseInfo, true);
+		// The TeaVM builds cannot draw the QR codes (AtomImg): the links are written anyway
+		header2(text, licenseInfo, TeaVM.isTeaVM() == false);
 		end3(licenseInfo, text);
 		return text;
 	}

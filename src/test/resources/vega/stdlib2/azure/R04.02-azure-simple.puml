@@ -1,5 +1,8 @@
 ---
 output: svg
+# Temporary: the stdlib bundles of the browser engine (<lib>.min.js) are not written as the .spm
+# of the JVM: the preprocessed source differs, so does the seed, and the id of the shadow filter
+skip-engines: js, wasm
 ---
 @startuml
 !include <archimate/Archimate>

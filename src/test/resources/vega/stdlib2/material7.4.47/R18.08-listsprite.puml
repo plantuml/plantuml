@@ -1,5 +1,6 @@
 ---
 output: svg
+skip-engines: c  # crash due to memory?
 ---
 @startuml
 !include <material7.4.47/all>

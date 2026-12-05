@@ -1,6 +1,8 @@
 ---
 output: svg
 expected-description: Chart Diagram
+# TeaVM's Double.parseDouble reads 4.9e-324 as 0, not as Double.MIN_VALUE (9.9e-324 is read well)
+skip-engines: c, js, wasm
 ---
 @startchart
 h-axis [A]

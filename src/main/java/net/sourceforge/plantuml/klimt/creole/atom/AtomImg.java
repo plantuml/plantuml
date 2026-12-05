@@ -133,9 +133,7 @@ public class AtomImg extends AbstractAtom implements Atom {
 		if (src.startsWith(DATA_IMAGE_PNG_SPM) && (TeaVM.isC() || !TeaVM.isTeaVM()))
 			return buildFromStdlib(src, fc, scale, url);
 
-		if (TeaVM.isTeaVM())
-			return AtomTextUtils.createLegacy("[img TBD42102]", fc);
-
+		// An SVG image is a UImageSvg, which every build can draw in an SVG
 		if (src.startsWith(DATA_IMAGE_SVG_BASE64)) {
 			final String data = src.substring(DATA_IMAGE_SVG_BASE64.length(), src.length());
 			try {
@@ -146,6 +144,9 @@ public class AtomImg extends AbstractAtom implements Atom {
 				return AtomTextUtils.createLegacy("ERROR " + e.toString(), fc);
 			}
 		}
+
+		if (TeaVM.isTeaVM())
+			return AtomTextUtils.createLegacy("[img TBD42102]", fc);
 
 		try {
 			if (src.startsWith("http:") || src.startsWith("https:")) {

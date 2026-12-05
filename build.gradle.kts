@@ -1444,3 +1444,7 @@ sonar {
 		property("sonar.organization", "plantuml")
 	}
 }
+
+// The Vega tests on the C, JS and Wasm engines (gradle vegaCheckPrerequisites, vegaJs, vegaWasm,
+// vegaC, vegaEngines): see the comment at the top of the file
+apply(from = "gradle/vega-engines.gradle.kts")

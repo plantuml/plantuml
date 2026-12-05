@@ -69,7 +69,6 @@ import net.sourceforge.plantuml.preproc.Defines;
 import net.sourceforge.plantuml.security.SImageIO;
 import net.sourceforge.plantuml.style.ISkinSimple;
 import net.sourceforge.plantuml.teavm.TeaVM;
-import net.sourceforge.plantuml.teavm.c.PSystemBuilderC;
 import net.sourceforge.plantuml.teavm.js.PSystemBuilderJs;
 import net.sourceforge.plantuml.teavm.js.browser.BrowserLog;
 import net.sourceforge.plantuml.text.StringLocated;
@@ -98,6 +97,11 @@ public class EmbeddedDiagram extends TextBlockMemoized implements Line, Atom {
 		final BlockUml blockUml = new BlockUml(noDefinitions(pathSystem), pathSystem, strings, Defines.createEmpty(),
 				previous, StandardCharsets.UTF_8);
 
+		// The browser builder first tries the factory of the previous diagram (lastFactory), here
+		// the one of the enclosing diagram: "User->System: test" would be a class diagram in a
+		// note of a class diagram. As on the JVM, the type of this diagram is found on its own
+		if (TeaVM.isTeaVM())
+			resetBuilder();
 		this.diagram = blockUml.getDiagram();
 
 	}
@@ -168,6 +172,11 @@ public class EmbeddedDiagram extends TextBlockMemoized implements Line, Atom {
 				return new XDimension2D(im.getWidth(), im.getHeight());
 			} else {
 				// ::comment when __MIT__ __EPL__ __BSD__ __ASL__ __LGPL__ __GPLV2__
+				if (stringBounder.matchesProperty("SVG")) {
+					// As on the JVM: the inner diagram is one SVG image
+					final UImageSvg svg = new UImageSvg(getImageSvg(stringBounder.getFileFormat()), 1);
+					return new XDimension2D(svg.getWidth(), svg.getHeight());
+				}
 				final TextBlock tb = getInternalTextBlock(stringBounder.getFileFormat());
 				final XDimension2D result = tb.calculateDimension(stringBounder);
 				resetBuilder();
@@ -192,10 +201,8 @@ public class EmbeddedDiagram extends TextBlockMemoized implements Line, Atom {
 	}
 
 	private static void resetBuilder() {
-		// The JavaScript and the C builds do not embed the same diagram factories
-		if (TeaVM.isC())
-			PSystemBuilderC.getInstance().reset();
-		else
+		// Only the browser builder remembers the factory of the previous diagram
+		if (TeaVM.isC() == false)
 			PSystemBuilderJs.getInstance().reset();
 	}
 
@@ -219,6 +226,12 @@ public class EmbeddedDiagram extends TextBlockMemoized implements Line, Atom {
 				ug.draw(image);
 			} else {
 				// ::comment when __MIT__ __EPL__ __BSD__ __ASL__ __LGPL__ __GPLV2__
+				if (ug.matchesProperty("SVG")) {
+					// As on the JVM: the inner diagram is one SVG image. The other formats (the
+					// PNG of the C build) draw it as shapes: there is no SVG rasterizer there
+					ug.draw(new UImageSvg(getImageSvg(stringBounder.getFileFormat()), 1));
+					return;
+				}
 				final TextBlock tb = getInternalTextBlock(stringBounder.getFileFormat());
 				ug = ug.apply(HColors.transparent().bg());
 				tb.drawU(ug);
@@ -246,7 +259,26 @@ public class EmbeddedDiagram extends TextBlockMemoized implements Line, Atom {
 			os.close();
 			return new String(os.toByteArray());
 		}
-		throw new UnsupportedOperationException("TEAVM4586");
+		// ::comment when __MIT__ __EPL__ __BSD__ __ASL__ __LGPL__ __GPLV2__
+		// TeaVM builds: the SVG exporter they all have (TextBlockExporter.exportSvgTo), the one
+		// exportDiagram uses for SVG on the JVM
+		try {
+			resetBuilder();
+			final ByteArrayOutputStream os = new ByteArrayOutputStream();
+			((UgDiagram) diagram).exportSvg(os, 0, new FileFormatOption(fileFormat));
+			os.close();
+			return new String(os.toByteArray(), StandardCharsets.UTF_8);
+		} catch (IOException e) {
+			throw e;
+		} catch (Exception e) {
+			throw new IOException(e);
+		} finally {
+			resetBuilder();
+		}
+		// ::done
+		// ::uncomment when __MIT__ __EPL__ __BSD__ __ASL__ __LGPL__ __GPLV2__
+//		throw new UnsupportedOperationException("TEAVM4586");
+		// ::done
 	}
 
 	private UImageTikz getImageTikz(FileFormat fileFormat) throws IOException, InterruptedException {

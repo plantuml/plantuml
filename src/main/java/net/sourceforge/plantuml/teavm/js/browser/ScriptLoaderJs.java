@@ -98,6 +98,19 @@ public final class ScriptLoaderJs {
 	public static native JSObject getRaw_PLANTUML_STDLIB(String namespace, String path);
 
 	/**
+	 * The names of the files of a loaded stdlib library, one per line.
+	 *
+	 * @param namespace the library name (e.g. "edgy", "awslib14")
+	 * @return the relative paths of its files (e.g. "edgy2", "compute/ec2"), or an
+	 *         empty string if the library is not loaded
+	 */
+	@JSBody(params = "namespace", script = "var g = (typeof globalThis !== 'undefined') ? globalThis"
+			+ " : ((typeof self !== 'undefined') ? self : this);"
+			+ "var ns = g.PLANTUML_STDLIB && g.PLANTUML_STDLIB[namespace];"
+			+ "return ns ? Object.keys(ns).join('\\n') : '';")
+	public static native String getStdlibFileNames(String namespace);
+
+	/**
 	 * Retrieves the raw text of a bundled theme, as published by themes.js into
 	 * the PLANTUML_THEMES map.
 	 * <p>

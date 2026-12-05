@@ -239,7 +239,7 @@ public class ScatterRenderer {
 
 	private String formatValue(double value) {
 		if (Math.abs(value) < 0.01 && value != 0)
-			return String.format(Locale.ROOT, "%.2e", value);
+			return ChartTicks.formatScientific(value);
 		if (value == (long) value)
 			return String.format(Locale.ROOT, "%d", (long) value);
 		return String.format(Locale.ROOT, "%.2f", value);

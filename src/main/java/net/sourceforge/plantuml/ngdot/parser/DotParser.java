@@ -204,8 +204,19 @@ public final class DotParser {
 
 	private DotAttributes attrListOptional() throws DotSyntaxException {
 		final DotAttributes result = new DotAttributes();
-		while (accept(DotTokenType.LBRACKET)) {
-			while (accept(DotTokenType.RBRACKET) == false) {
+		// One flat loop, on purpose: written as two nested while (the inner one
+		// reading the attributes of one [...]), the JavaScript build of TeaVM sent
+		// the inner loop back to the outer accept('[') after the first attribute,
+		// so that the ']' was never read ("Unexpected ']'" for any attribute list).
+		boolean inList = false;
+		while (true) {
+			if (inList == false) {
+				if (accept(DotTokenType.LBRACKET) == false)
+					return result;
+				inList = true;
+			} else if (accept(DotTokenType.RBRACKET)) {
+				inList = false;
+			} else {
 				if (at(DotTokenType.ID) == false)
 					throw error("Expected an attribute name but found " + peek().describe(), peek());
 				final String name = readId().getText();
@@ -219,7 +230,6 @@ public final class DotParser {
 					accept(DotTokenType.COMMA);
 			}
 		}
-		return result;
 	}
 
 	private DotSubgraph subgraph() throws DotSyntaxException {

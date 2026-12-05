@@ -1,5 +1,6 @@
 ---
 output: svg
+skip-engines: c, js, wasm   # experimental diagram, not in the TeaVM builds
 expected-description: Wire Diagram
 ---
 @startwire

@@ -41,11 +41,14 @@ import java.util.Collection;
 
 import net.sourceforge.plantuml.TitledDiagram;
 import net.sourceforge.plantuml.preproc.Stdlib;
+import net.sourceforge.plantuml.klimt.sprite.Sprite;
 import net.sourceforge.plantuml.preproc.StdlibSpriteSvg;
+import net.sourceforge.plantuml.preproc.StdlibSpritesTeaVM;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexResult;
+import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.utils.LineLocation;
 
 public class CommandSpriteStdlibSvg extends SingleLineCommand2<TitledDiagram> {
@@ -73,9 +76,17 @@ public class CommandSpriteStdlibSvg extends SingleLineCommand2<TitledDiagram> {
 	protected CommandExecutionResult executeArg(TitledDiagram system, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
 		try {
-			final Stdlib lib = Stdlib.retrieve(arg.get("STDLIB", 0));
 			final String exportedName = arg.get("STDLIB", 1);
 			final String name = arg.get("NAME", 0);
+			if (TeaVM.isTeaVM() && TeaVM.isC() == false) {
+				final Sprite sprite = StdlibSpritesTeaVM.svgSprite(system.getSkinParam().getPathSystem(),
+						arg.get("STDLIB", 0), exportedName);
+				if (sprite == null)
+					return CommandExecutionResult.error("Cannot read sprite library " + arg.get("STDLIB", 0));
+				system.addSprite(name, sprite);
+				return CommandExecutionResult.ok();
+			}
+			final Stdlib lib = Stdlib.retrieve(arg.get("STDLIB", 0));
 			system.addSprite(name, new StdlibSpriteSvg(lib, exportedName));
 		} catch (IOException e) {
 			return CommandExecutionResult.error("Cannot read sprite " + e.toString());

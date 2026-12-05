@@ -1,5 +1,6 @@
 ---
 output: svg
+skip-engines: c, js, wasm   # experimental diagram, not in the TeaVM builds
 ---
 @startgit
 *	abc1234	(HEAD) first

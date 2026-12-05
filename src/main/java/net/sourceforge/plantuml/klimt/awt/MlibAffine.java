@@ -106,9 +106,12 @@ final class MlibAffine {
 			return result;
 
 		final double a2 = d;
-		final double b2 = -b;
+		// -b and -c would be the constant -0.0: TeaVM then writes "dye -= dy" as
+		// "x=x--0.0", a syntax error in plantuml.js ("Unexpected number"). The sign of
+		// these zeros changes nothing: they are only added, compared, and cast to int.
+		final double b2 = 0.0;
 		final double tx2 = (-d * tx + b * ty);
-		final double c2 = -c;
+		final double c2 = 0.0;
 		final double d2 = a;
 		final double ty2 = (c * tx - a * ty);
 
