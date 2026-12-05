@@ -81,10 +81,9 @@ jobs:
         with:
           java-version: 21
           distribution: temurin
-          cache: gradle
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.4.0
+        uses: gradle/actions/setup-gradle@v6.4.1
 
       - name: Cache SonarQube packages
         uses: actions/cache@v6.1.0
@@ -93,20 +92,13 @@ jobs:
           key: ${{ runner.os }}-sonar
           restore-keys: ${{ runner.os }}-sonar
 
-      - name: Cache Gradle packages
-        uses: actions/cache@v6.1.0
-        with:
-          path: ~/.gradle/caches
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle') }}
-          restore-keys: ${{ runner.os }}-gradle
-
       - name: Build
-        run: gradle build --info -PjavacRelease=21
+        run: ./gradlew build --info -PjavacRelease=21
 
       - name: Analyze by Sonar
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: gradle sonar --info -PjavacRelease=21
+        run: ./gradlew sonar --info -PjavacRelease=21
 
       - name: Add Sonar and Gradle title to Summary
         run: |

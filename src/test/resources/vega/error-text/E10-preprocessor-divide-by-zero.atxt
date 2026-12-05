@@ -1,0 +1,7 @@
+[From string (line 3) ]
+
+@startuml
+!$zero = 0
+!$x = 10 / $zero
+^^^^^^^^^^^^^^^^
+ Divide by zero

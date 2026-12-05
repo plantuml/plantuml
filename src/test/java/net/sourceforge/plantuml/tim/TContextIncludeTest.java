@@ -2,18 +2,24 @@ package net.sourceforge.plantuml.tim;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import net.sourceforge.plantuml.nio.NFolderRegular;
 import net.sourceforge.plantuml.nio.PathSystem;
@@ -111,6 +117,33 @@ class TContextIncludeTest {
 		final EaterException error = assertThrows(EaterException.class,
 				() -> execute(context(), "!include two.puml!nothere"));
 		assertEquals("cannot include two.puml!nothere", error.getMessage());
+	}
+
+	// Windows cannot delete a file that is still open: the @TempDir cleanup then
+	// failed after every selector that names no diagram of the file.
+	@ParameterizedTest
+	@ValueSource(strings = { "nothere", "2", "" })
+	void unknownDiagramSuffixClosesTheFile(String selector) throws Exception {
+		final Path openFiles = Paths.get("/proc/self/fd");
+		assumeTrue(Files.isDirectory(openFiles), "needs /proc to list the open files");
+		write("two.puml", "@startuml\nfirst\n@enduml\n@startuml\nsecond\n@enduml\n");
+		final Path two = directory.resolve("two.puml").toRealPath();
+		assertThrows(EaterException.class, () -> execute(context(), "!include two.puml!" + selector));
+		assertTrue(openDescriptors(openFiles, two).isEmpty(), "two.puml is still open");
+	}
+
+	private static List<Path> openDescriptors(Path openFiles, Path target) throws IOException {
+		final List<Path> result = new ArrayList<>();
+		try (Stream<Path> fds = Files.list(openFiles)) {
+			for (Path fd : fds.collect(Collectors.toList()))
+				try {
+					if (target.equals(Files.readSymbolicLink(fd)))
+						result.add(fd);
+				} catch (IOException e) {
+					// closed while listing
+				}
+		}
+		return result;
 	}
 
 	@Test

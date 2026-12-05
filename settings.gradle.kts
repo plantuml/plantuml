@@ -2,8 +2,15 @@
 
 pluginManagement {
     // Convention plugin "plantuml.license-variant" shared by license-variants/plantuml-*.
-    // Only built when a license variant is part of the build (-Pci).
-    includeBuild("license-variants/build-logic")
+    // Only included when the license variants are part of the build (same condition as
+    // below): building it pulls the whole Kotlin Gradle plugin from Maven Central, which
+    // CI runners get rate-limited on (HTTP 429), so builds that do not need it skip it.
+    // (pluginManagement {} is evaluated on its own, so it cannot use the vals below.)
+    val withLicenseVariants = !settings.providers.gradleProperty("fast").isPresent
+        && (System.getenv("CI") != null || settings.providers.gradleProperty("ci").isPresent)
+        && System.getenv("GPL_ONLY") == null
+    if (withLicenseVariants)
+        includeBuild("license-variants/build-logic")
 }
 
 rootProject.name = "plantuml"

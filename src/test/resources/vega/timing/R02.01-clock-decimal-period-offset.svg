@@ -26,10 +26,10 @@
     <text fill="#333" font-size="14" font-weight="700" textLength="32.637" x="25" y="75.889">State</text>
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="58.637" y1="80" y2="80"/>
     <line style="stroke:#333;stroke-width:0.5;" x1="58.637" x2="68.637" y1="80" y2="65"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="30" x2="30" y1="102" y2="102"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="30" x2="292.5" y1="102" y2="102"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="292.5" x2="292.5" y1="88" y2="102"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="292.5" x2="392.5" y1="88" y2="88"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="30" x2="30" y1="102" y2="102"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="30" x2="292.5" y1="102" y2="102"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="292.5" x2="292.5" y1="88" y2="102"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="292.5" x2="392.5" y1="88" y2="88"/>
     <line style="stroke:#333;stroke-width:2;" x1="30" x2="30" y1="110" y2="115"/>
     <line style="stroke:#333;stroke-width:2;" x1="80" x2="80" y1="110" y2="115"/>
     <line style="stroke:#333;stroke-width:2;" x1="130" x2="130" y1="110" y2="115"/>

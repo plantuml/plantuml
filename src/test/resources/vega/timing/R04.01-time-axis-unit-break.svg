@@ -20,13 +20,13 @@
     <text fill="#333" font-size="12" textLength="19.35" x="25" y="89.333">Idle</text>
     <text fill="#333" font-size="12" textLength="59.4" x="25" y="69.333">Processing</text>
     <text fill="#333" font-size="12" textLength="40.05" x="25" y="49.333">Waiting</text>
-    <line style="stroke:#006400;stroke-width:2;" x1="84.4" x2="134.4" y1="85" y2="85"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="134.4" x2="234.4" y1="65" y2="65"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="234.4" x2="359.4" y1="45" y2="45"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="359.4" x2="509.4" y1="85" y2="85"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="134.4" x2="134.4" y1="65" y2="85"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="234.4" x2="234.4" y1="45" y2="65"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="359.4" x2="359.4" y1="45" y2="85"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="84.4" x2="134.4" y1="85" y2="85"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="134.4" x2="234.4" y1="65" y2="65"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="234.4" x2="359.4" y1="45" y2="45"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="359.4" x2="509.4" y1="85" y2="85"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="134.4" x2="134.4" y1="65" y2="85"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="234.4" x2="234.4" y1="45" y2="65"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="359.4" x2="359.4" y1="45" y2="85"/>
     <path d="M284.4,35 L285.9,41.182 L282.9,47.364 L285.9,53.545 L282.9,59.727 L285.9,65.909 L282.9,72.091 L285.9,78.273 L282.9,84.455 L285.9,90.636 L282.9,96.818 L284.4,103 L309.4,103 L307.9,96.818 L310.9,90.636 L307.9,84.455 L310.9,78.273 L307.9,72.091 L310.9,65.909 L307.9,59.727 L310.9,53.545 L307.9,47.364 L310.9,41.182 L309.4,35" fill="#FFF"/>
     <path d="M284.4,35 L285.9,41.182 L282.9,47.364 L285.9,53.545 L282.9,59.727 L285.9,65.909 L282.9,72.091 L285.9,78.273 L282.9,84.455 L285.9,90.636 L282.9,96.818 L284.4,103" fill="none" style="stroke:#333;stroke-width:2;"/>
     <path d="M309.4,35 L310.9,41.182 L307.9,47.364 L310.9,53.545 L307.9,59.727 L310.9,65.909 L307.9,72.091 L310.9,78.273 L307.9,84.455 L310.9,90.636 L307.9,96.818 L309.4,103" fill="none" style="stroke:#333;stroke-width:2;"/>
@@ -50,12 +50,12 @@
     <text fill="#333" font-size="14" font-weight="700" textLength="43.663" x="25" y="167.889">Enable</text>
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="69.663" y1="172" y2="172"/>
     <line style="stroke:#333;stroke-width:0.5;" x1="69.663" x2="79.663" y1="172" y2="157"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="84.4" x2="84.4" y1="194" y2="194"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="84.4" x2="134.4" y1="194" y2="194"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="134.4" x2="134.4" y1="180" y2="194"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="134.4" x2="359.4" y1="180" y2="180"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="359.4" x2="359.4" y1="180" y2="194"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="359.4" x2="509.4" y1="194" y2="194"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="84.4" x2="84.4" y1="194" y2="194"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="84.4" x2="134.4" y1="194" y2="194"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="134.4" x2="134.4" y1="180" y2="194"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="134.4" x2="359.4" y1="180" y2="180"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="359.4" x2="359.4" y1="180" y2="194"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="359.4" x2="509.4" y1="194" y2="194"/>
     <path d="M284.4,172 L285.9,178 L282.9,184 L285.9,190 L282.9,196 L284.4,202 L309.4,202 L307.9,196 L310.9,190 L307.9,184 L310.9,178 L309.4,172" fill="#FFF"/>
     <path d="M284.4,172 L285.9,178 L282.9,184 L285.9,190 L282.9,196 L284.4,202" fill="none" style="stroke:#333;stroke-width:2;"/>
     <path d="M309.4,172 L310.9,178 L307.9,184 L310.9,190 L307.9,196 L309.4,202" fill="none" style="stroke:#333;stroke-width:2;"/>

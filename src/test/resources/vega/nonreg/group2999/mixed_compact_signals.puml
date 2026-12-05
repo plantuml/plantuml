@@ -1,0 +1,42 @@
+---
+output: svg
+expected-description: (Timing Diagram)
+---
+@startuml
+scale 10 as 25 pixels
+compact clock "Clock with a custom pulse\nand an offset" as C with period 50 pulse 15 offset 10
+binary "Normal binary neighbour" as N
+compact binary "Compact binary" as B
+rectangle "Normal rectangle" as R
+compact analog "Analog signal with a long title" between -2 and 3 as A
+compact digital "Digital signal\nwith a custom height" between -2 and 3 as D
+D is 80 pixels height
+
+@0
+N is low
+B is low
+R is Idle
+A is -2
+D is -2
+
+@100
+N is high
+B is high
+R is Waiting
+A is 3
+D is 3
+note top of R : The normal row keeps its frame
+
+@101
+B is low
+A is 1
+D is 1
+
+@300
+N is low
+B is high
+R is Done
+A is 0
+D is 0
+@350
+@enduml

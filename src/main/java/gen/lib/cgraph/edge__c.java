@@ -44,6 +44,10 @@
  *
  */
 package gen.lib.cgraph;
+import static smetana.core.Macro.dtdelete;
+import static smetana.core.Macro.AGOUT2IN;
+import static smetana.core.Macro.AGIN2OUT;
+import static gen.lib.cgraph.apply__c.agapply;
 import static gen.lib.cdt.dtextract__c.dtextract;
 import static gen.lib.cdt.dtrestore__c.dtrestore;
 import static gen.lib.cgraph.attr__c.AgDataRecName;
@@ -621,5 +625,71 @@ LEAVING("15e6s5bh5hey2u79yoebir59w","agopp");
 }
 }
 
+
+
+
+// Ported from lib/cgraph/edge.c for dot2_rank (newrank=true), which deletes edges
+// of its constraint graph when it breaks cycles.
+@Original(version="2.38.0", path="lib/cgraph/edge.c", name="del", key="", definition="static void del(Dict_t * d, Dtlink_t ** set, Agedge_t * e)")
+public static void del(Globals zz, ST_dt_s d, CStarStar<ST_dtlink_s> set, ST_Agedge_s e) {
+    Object x; //     void *x;
+    dtrestore(d, set.star()); //     dtrestore(d, *set);
+    x = dtdelete(zz, d, e); //     x = dtdelete(d, e);
+    if (x == null) //     assert(x);
+	throw new IllegalStateException("del");
+    set.star(dtextract(d)); //     *set = dtextract(d);
+}
+
+
+public static CFunction agdeledgeimage = new CFunctionAbstract("agdeledgeimage") {
+	public Object exe(Globals zz, Object... args) {
+		agdeledgeimage(zz, (ST_Agraph_s) args[0], (ST_Agedge_s) args[1], args[2]);
+		return null;
+	}};
+
+@Original(version="2.38.0", path="lib/cgraph/edge.c", name="agdeledgeimage", key="", definition="void agdeledgeimage(Agraph_t * g, Agedge_t * e, void *ignored)")
+public static void agdeledgeimage(Globals zz, ST_Agraph_s g, ST_Agedge_s e, Object ignored) {
+    ST_Agedge_s in, out; //     Agedge_t *in, *out;
+    ST_Agnode_s t, h; //     Agnode_t *t, *h;
+    ST_Agsubnode_s sn; //     Agsubnode_t *sn;
+    if (e.tag.objtype == AGINEDGE) { //     if (AGTYPE(e) == AGINEDGE) {
+	in = e; // 	in = e;
+	out = AGIN2OUT(e); // 	out = AGIN2OUT(e);
+    } else { //     } else {
+	out = e; // 	out = e;
+	in = AGOUT2IN(e); // 	in = AGOUT2IN(e);
+    } //     }
+    t = in.node; //     t = in->node;
+    h = out.node; //     h = out->node;
+    sn = agsubrep(zz, g, t); //     sn = agsubrep(g, t);
+    del(zz, g.e_seq, sn.out_seq_AMP(), out); //     del(g->e_seq, &sn->out_seq, out);
+    del(zz, g.e_id, sn.out_id_AMP(), out); //     del(g->e_id, &sn->out_id, out);
+    sn = agsubrep(zz, g, h); //     sn = agsubrep(g, h);
+    del(zz, g.e_seq, sn.in_seq_AMP(), in); //     del(g->e_seq, &sn->in_seq, in);
+    del(zz, g.e_id, sn.in_id_AMP(), in); //     del(g->e_id, &sn->in_id, in);
+}
+
+
+@Original(version="2.38.0", path="lib/cgraph/edge.c", name="agdeledge", key="", definition="int agdeledge(Agraph_t * g, Agedge_t * e)")
+public static boolean agdeledge(Globals zz, ST_Agraph_s g, ST_Agedge_s e) {
+    e = AGMKOUT(e); //     e = AGMKOUT(e);
+    if (agfindedge_by_key(zz, g, agtail(e), aghead(e), e.tag) == null) //     if (agfindedge_by_key(g, agtail(e), aghead(e), AGTAG(e)) == NILedge)
+	return false; // 	return FAILURE;
+    // The rest of the root graph part only releases memory, left to the garbage
+    // collector: attributes, callbacks (none here), records and the id.
+    //     if (g == agroot(g)) {
+    // 	if (g->desc.has_attrs)
+    // 	    agedgeattr_delete(e);
+    // 	agmethod_delete(g, e);
+    // 	agrecclose((Agobj_t *) e);
+    // 	agfreeid(g, AGEDGE, AGID(e));
+    //     }
+    if (agapply(zz, g, e, agdeledgeimage, null, false) == 0) { //     if (agapply (g, (Agobj_t *) e, (agobjfn_t) agdeledgeimage, NILedge, FALSE) == SUCCESS) {
+	// 	if (g == agroot(g))
+	// 		agfree(g, e);
+	return true; // 	return SUCCESS;
+    } else //     } else
+	return false; // 	return FAILURE;
+}
 
 }

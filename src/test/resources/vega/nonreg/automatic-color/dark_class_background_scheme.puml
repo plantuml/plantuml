@@ -1,0 +1,8 @@
+---
+output: svg
+dark: true
+---
+@startuml
+skinparam classBackgroundColor ?red:blue
+class A
+@enduml

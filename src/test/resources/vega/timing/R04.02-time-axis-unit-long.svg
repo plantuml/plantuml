@@ -14,11 +14,11 @@
     <line style="stroke:#333;stroke-width:0.5;" x1="65.025" x2="75.025" y1="35" y2="20"/>
     <text fill="#333" font-size="12" textLength="19.35" x="25" y="69.333">Idle</text>
     <text fill="#333" font-size="12" textLength="26.7" x="25" y="49.333">Busy</text>
-    <line style="stroke:#006400;stroke-width:2;" x1="51.7" x2="101.7" y1="65" y2="65"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="101.7" x2="201.7" y1="45" y2="45"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="201.7" x2="251.7" y1="65" y2="65"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="101.7" x2="101.7" y1="45" y2="65"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="201.7" x2="201.7" y1="45" y2="65"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="51.7" x2="101.7" y1="65" y2="65"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="101.7" x2="201.7" y1="45" y2="45"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="201.7" x2="251.7" y1="65" y2="65"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="101.7" x2="101.7" y1="45" y2="65"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="201.7" x2="201.7" y1="45" y2="65"/>
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="256.7" y1="83" y2="83"/>
     <text fill="#333" font-size="14" font-weight="700" textLength="24.15" x="25" y="93.889">Bus</text>
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="50.15" y1="98" y2="98"/>

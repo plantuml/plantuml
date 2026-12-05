@@ -1,0 +1,8 @@
+---
+output: svg
+dark: true
+---
+@startuml
+skinparam classFontColor automatic
+class A
+@enduml

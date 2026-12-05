@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="TIMING" height="592px" preserveAspectRatio="none" style="width:460px;height:592px;background:#FFFFFF;" version="1.1" viewBox="0 0 460 592" width="460px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="20" y1="20" y2="560"/>
+    <line style="stroke:#333;stroke-width:0.5;" x1="439.4" x2="439.4" y1="20" y2="560"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="84.4" x2="84.4" y1="20" y2="560"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="134.4" x2="134.4" y1="20" y2="560"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="184.4" x2="184.4" y1="20" y2="560"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="234.4" x2="234.4" y1="20" y2="560"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="284.4" x2="284.4" y1="20" y2="560"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="334.4" x2="334.4" y1="20" y2="560"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="384.4" x2="384.4" y1="20" y2="560"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="434.4" x2="434.4" y1="20" y2="560"/>
+    <text fill="#333" font-size="14" font-weight="700" textLength="54.512" x="25" y="30.889">Clock\_0</text>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="84.4" x2="84.4" y1="41" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="84.4" x2="109.4" y1="41" y2="41"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="109.4" x2="109.4" y1="41" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="109.4" x2="134.4" y1="55" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="134.4" x2="134.4" y1="41" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="134.4" x2="159.4" y1="41" y2="41"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="159.4" x2="159.4" y1="41" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="159.4" x2="184.4" y1="55" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="184.4" x2="184.4" y1="41" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="184.4" x2="209.4" y1="41" y2="41"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="209.4" x2="209.4" y1="41" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="209.4" x2="234.4" y1="55" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="234.4" x2="234.4" y1="41" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="234.4" x2="259.4" y1="41" y2="41"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="259.4" x2="259.4" y1="41" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="259.4" x2="284.4" y1="55" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="284.4" x2="284.4" y1="41" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="284.4" x2="309.4" y1="41" y2="41"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="309.4" x2="309.4" y1="41" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="309.4" x2="334.4" y1="55" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="334.4" x2="334.4" y1="41" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="334.4" x2="359.4" y1="41" y2="41"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="359.4" x2="359.4" y1="41" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="359.4" x2="384.4" y1="55" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="384.4" x2="384.4" y1="41" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="384.4" x2="409.4" y1="41" y2="41"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="409.4" x2="409.4" y1="41" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="409.4" x2="434.4" y1="55" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="434.4" x2="434.4" y1="41" y2="55"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="434.4" x2="434.4" y1="41" y2="41"/>
+    <text fill="#333" font-size="14" font-weight="700" textLength="54.512" x="25" y="73.889">Clock\_1</text>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="84.4" x2="94.4" y1="98" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="94.4" x2="94.4" y1="84" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="94.4" x2="109.4" y1="84" y2="84"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="109.4" x2="109.4" y1="84" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="109.4" x2="144.4" y1="98" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="144.4" x2="144.4" y1="84" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="144.4" x2="159.4" y1="84" y2="84"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="159.4" x2="159.4" y1="84" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="159.4" x2="194.4" y1="98" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="194.4" x2="194.4" y1="84" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="194.4" x2="209.4" y1="84" y2="84"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="209.4" x2="209.4" y1="84" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="209.4" x2="244.4" y1="98" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="244.4" x2="244.4" y1="84" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="244.4" x2="259.4" y1="84" y2="84"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="259.4" x2="259.4" y1="84" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="259.4" x2="294.4" y1="98" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="294.4" x2="294.4" y1="84" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="294.4" x2="309.4" y1="84" y2="84"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="309.4" x2="309.4" y1="84" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="309.4" x2="344.4" y1="98" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="344.4" x2="344.4" y1="84" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="344.4" x2="359.4" y1="84" y2="84"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="359.4" x2="359.4" y1="84" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="359.4" x2="394.4" y1="98" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="394.4" x2="394.4" y1="84" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="394.4" x2="409.4" y1="84" y2="84"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="409.4" x2="409.4" y1="84" y2="98"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="409.4" x2="434.4" y1="98" y2="98"/>
+    <text fill="#333" font-size="14" font-weight="700" textLength="39.725" x="25" y="116.889">Binary</text>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="84.4" x2="184.4" y1="141" y2="141"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="184.4" x2="184.4" y1="127" y2="141"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="184.4" x2="434.4" y1="127" y2="127"/>
+    <text fill="#333" font-size="14" font-weight="700" textLength="50.663" x="25" y="159.889">Concise</text>
+    <polygon fill="#E2E2F0" points="96.4,167,172.4,167,184.4,179,172.4,191,96.4,191,84.4,179" style="stroke:#006400;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <polygon fill="#E2E2F0" points="196.4,167,434.4,167,434.4,191,196.4,191,184.4,179" style="stroke:#E2E2F0;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M434.4,167 L196.4,167 L184.4,179 L196.4,191 L434.4,191" fill="#E2E2F0" style="stroke:#006400;stroke-width:1.5;"/>
+    <text fill="#333" font-size="12" font-weight="700" textLength="19.35" x="124.725" y="182.333">Idle</text>
+    <text fill="#333" font-size="12" font-weight="700" textLength="40.05" x="196.4" y="182.333">Waiting</text>
+    <text fill="#333" font-size="14" font-weight="700" textLength="63.087" x="25" y="211.889">Rectangle</text>
+    <rect fill="#F1F1F1" height="24" style="stroke:#333;stroke-width:1.5;" width="100" x="84.4" y="219"/>
+    <rect fill="#F1F1F1" height="24" style="stroke:#F1F1F1;stroke-width:1.5;" width="250" x="184.4" y="219"/>
+    <path d="M434.4,219 L184.4,219 L184.4,243 L434.4,243" fill="#F1F1F1" style="stroke:#333;stroke-width:1.5;"/>
+    <text fill="#333" font-size="14" font-weight="700" textLength="22.575" x="123.113" y="234.889">Idle</text>
+    <text fill="#333" font-size="14" font-weight="700" textLength="46.725" x="196.4" y="234.889">Waiting</text>
+    <text fill="#333" font-size="14" font-weight="700" textLength="44.363" x="25" y="263.889">Robust</text>
+    <text fill="#333" font-size="12" textLength="19.35" x="25" y="320.333">Idle</text>
+    <text fill="#333" font-size="12" textLength="59.4" x="25" y="300.333">Processing</text>
+    <text fill="#333" font-size="12" textLength="40.05" x="25" y="280.333">Waiting</text>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="84.4" x2="184.4" y1="316" y2="316"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="184.4" x2="384.4" y1="296" y2="296"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="384.4" x2="434.4" y1="276" y2="276"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="184.4" x2="184.4" y1="296" y2="316"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="384.4" x2="384.4" y1="276" y2="296"/>
+    <text fill="#333" font-size="14" font-weight="700" textLength="43.663" x="25" y="344.889">Analog</text>
+    <text fill="#333" font-size="14" font-weight="700" textLength="19.425" x="62.975" y="442.889">0.0</text>
+    <text fill="#333" font-size="14" font-weight="700" textLength="19.425" x="62.975" y="358.889">3.0</text>
+    <line style="stroke:#333;stroke-width:1.5;" x1="84.4" x2="84.4" y1="439" y2="439"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="84.4" x2="184.4" y1="439" y2="355"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="184.4" x2="384.4" y1="355" y2="411"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="384.4" x2="434.4" y1="411" y2="411"/>
+    <text fill="#333" font-size="14" font-weight="700" textLength="39.025" x="25" y="457.889">Digital</text>
+    <text fill="#333" font-size="14" font-weight="700" textLength="19.425" x="62.975" y="555.889">0.0</text>
+    <text fill="#333" font-size="14" font-weight="700" textLength="19.425" x="62.975" y="471.889">3.0</text>
+    <line style="stroke:#333;stroke-width:1.5;" x1="84.4" x2="84.4" y1="552" y2="552"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="84.4" x2="84.4" y1="552" y2="552"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="84.4" x2="184.4" y1="552" y2="552"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="184.4" x2="184.4" y1="552" y2="468"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="184.4" x2="384.4" y1="468" y2="468"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="384.4" x2="384.4" y1="468" y2="524"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="384.4" x2="434.4" y1="524" y2="524"/>
+    <line style="stroke:#333;stroke-width:2;" x1="84.4" x2="84.4" y1="560" y2="565"/>
+    <line style="stroke:#333;stroke-width:2;" x1="134.4" x2="134.4" y1="560" y2="565"/>
+    <line style="stroke:#333;stroke-width:2;" x1="184.4" x2="184.4" y1="560" y2="565"/>
+    <line style="stroke:#333;stroke-width:2;" x1="234.4" x2="234.4" y1="560" y2="565"/>
+    <line style="stroke:#333;stroke-width:2;" x1="284.4" x2="284.4" y1="560" y2="565"/>
+    <line style="stroke:#333;stroke-width:2;" x1="334.4" x2="334.4" y1="560" y2="565"/>
+    <line style="stroke:#333;stroke-width:2;" x1="384.4" x2="384.4" y1="560" y2="565"/>
+    <line style="stroke:#333;stroke-width:2;" x1="434.4" x2="434.4" y1="560" y2="565"/>
+    <line style="stroke:#333;stroke-width:2;" x1="84.4" x2="434.4" y1="560" y2="560"/>
+    <text fill="#333" font-size="11" x="81.341" y="574.556">0</text>
+    <text fill="#333" font-size="11" textLength="12.238" x="128.281" y="574.556">50</text>
+    <text fill="#333" font-size="11" textLength="18.356" x="175.222" y="574.556">100</text>
+    <text fill="#333" font-size="11" textLength="18.356" x="375.222" y="574.556">300</text>
+  </g>
+</svg>

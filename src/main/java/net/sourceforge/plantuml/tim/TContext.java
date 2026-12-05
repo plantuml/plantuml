@@ -1193,8 +1193,11 @@ public class TContext {
 		} catch (NumberFormatException | PatternSyntaxException e) {
 			throw new EaterException("cannot include " + what + "!" + suf, s);
 		}
-		if (reader instanceof DiagramExtractor && ((DiagramExtractor) reader).isFound() == false)
+		if (reader instanceof DiagramExtractor && ((DiagramExtractor) reader).isFound() == false) {
+			// The file is open: close it, or Windows cannot delete it afterwards.
+			reader.close();
 			throw new EaterException("cannot include " + what + "!" + suf, s);
+		}
 
 		if (reader == null) {
 			final Reader tmp = f2.getReader(charset);

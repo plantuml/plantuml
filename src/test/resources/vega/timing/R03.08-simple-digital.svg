@@ -11,13 +11,13 @@
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="254.425" y1="20" y2="20"/>
     <text fill="#333" font-size="14" font-weight="700" textLength="19.425" x="28" y="116.889">0.0</text>
     <text fill="#333" font-size="14" font-weight="700" textLength="19.425" x="28" y="32.889">3.0</text>
-    <line style="stroke:#333;stroke-width:0.5;" x1="49.425" x2="49.425" y1="113" y2="113"/>
-    <line style="stroke:#333;stroke-width:0.5;" x1="49.425" x2="49.425" y1="113" y2="113"/>
-    <line style="stroke:#333;stroke-width:0.5;" x1="49.425" x2="99.425" y1="113" y2="113"/>
-    <line style="stroke:#333;stroke-width:0.5;" x1="99.425" x2="99.425" y1="113" y2="29"/>
-    <line style="stroke:#333;stroke-width:0.5;" x1="99.425" x2="199.425" y1="29" y2="29"/>
-    <line style="stroke:#333;stroke-width:0.5;" x1="199.425" x2="199.425" y1="29" y2="85"/>
-    <line style="stroke:#333;stroke-width:0.5;" x1="199.425" x2="249.425" y1="85" y2="85"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="49.425" x2="49.425" y1="113" y2="113"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="49.425" x2="49.425" y1="113" y2="113"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="49.425" x2="99.425" y1="113" y2="113"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="99.425" x2="99.425" y1="113" y2="29"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="99.425" x2="199.425" y1="29" y2="29"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="199.425" x2="199.425" y1="29" y2="85"/>
+    <line style="stroke:#333;stroke-width:1.5;" x1="199.425" x2="249.425" y1="85" y2="85"/>
     <line style="stroke:#333;stroke-width:2;" x1="49.425" x2="49.425" y1="121" y2="126"/>
     <line style="stroke:#333;stroke-width:2;" x1="99.425" x2="99.425" y1="121" y2="126"/>
     <line style="stroke:#333;stroke-width:2;" x1="149.425" x2="149.425" y1="121" y2="126"/>

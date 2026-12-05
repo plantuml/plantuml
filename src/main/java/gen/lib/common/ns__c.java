@@ -242,6 +242,8 @@ try {
 	// So it must NOT abort here; the C code just logs a warning and lets the
 	// algorithm continue with whatever ranks were computed so far.
 	LOG("trouble in init_rank");
+	// PlantUML: counted, so that the layout can be retried with newrank=true
+	zz.initRankTroubles++;
 	for (v = GD_nlist(zz.G_ns); v!=null; v = ND_next(v))
 	    if (ND_priority(v)!=0) 
 		if (false) SMETANA_TRACE("ns__c", "ns.init_rank: unranked node " + safeName(zz, v) + " priority=" + ND_priority(v) + " stale rank=" + ND_rank(v));
