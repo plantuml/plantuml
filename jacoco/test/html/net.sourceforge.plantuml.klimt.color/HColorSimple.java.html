@@ -202,32 +202,38 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 	public HColor opposite() {
 <span class="fc" id="L203">		final XColor mono = ColorUtils.getGrayScaleColor(color);</span>
 <span class="fc bfc" id="L204" title="All 2 branches covered.">		final int grayScale = 255 - mono.getGreen() &gt; 127 ? 255 : 0;</span>
-<span class="fc" id="L205">		return HColorSimple.create(new XColor(grayScale, grayScale, grayScale));</span>
+<span class="fc" id="L205">		final HColorSimple result = HColorSimple.create(new XColor(grayScale, grayScale, grayScale));</span>
+		// A color with a dark variant is drawn as that variant in dark mode, so its
+		// opposite must carry the opposite of the variant as well.
+<span class="fc bfc" id="L208" title="All 2 branches covered.">		if (dark == null)</span>
+<span class="fc" id="L209">			return result;</span>
+
+<span class="fc" id="L211">		return result.withDark(dark.opposite());</span>
 	}
 
 	public int distanceTo(HColorSimple other) {
-<span class="nc" id="L209">		return ColorUtils.distance(this.color, other.color);</span>
+<span class="nc" id="L215">		return ColorUtils.distance(this.color, other.color);</span>
 	}
 
 	public boolean isGray() {
-<span class="pc bpc" id="L213" title="1 of 4 branches missed.">		return color.getRed() == color.getGreen() &amp;&amp; color.getGreen() == color.getBlue();</span>
+<span class="pc bpc" id="L219" title="1 of 4 branches missed.">		return color.getRed() == color.getGreen() &amp;&amp; color.getGreen() == color.getBlue();</span>
 	}
 
 	@Override
 	public HColor withDark(HColor dark) {
-<span class="fc" id="L218">		return new HColorSimple(color, dark, transparentFillBehavior);</span>
+<span class="fc" id="L224">		return new HColorSimple(color, dark, transparentFillBehavior);</span>
 	}
 
 	@Override
 	public HColor withTransparentFillBehavior(TransparentFillBehavior transparentFillBehavior) {
-<span class="fc" id="L223">		return new HColorSimple(color, dark, transparentFillBehavior);</span>
+<span class="fc" id="L229">		return new HColorSimple(color, dark, transparentFillBehavior);</span>
 	}
 
 	@Override
 	public HColor darkSchemeTheme() {
-<span class="fc bfc" id="L228" title="All 2 branches covered.">		if (dark == null)</span>
-<span class="fc" id="L229">			return this;</span>
-<span class="fc" id="L230">		return dark;</span>
+<span class="fc bfc" id="L234" title="All 2 branches covered.">		if (dark == null)</span>
+<span class="fc" id="L235">			return this;</span>
+<span class="fc" id="L236">		return dark;</span>
 	}
 
 }

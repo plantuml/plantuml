@@ -48,17 +48,29 @@ public class HColorScheme extends HColor {
 
 	@Override
 	public HColor getAppropriateColor(HColor back) {
-<span class="pc bpc" id="L51" title="1 of 2 branches missed.">		if (back.isTransparent()) {</span>
-<span class="nc bnc" id="L52" title="All 2 branches missed.">			if (colorForTransparent != null)</span>
-<span class="nc" id="L53">				return colorForTransparent;</span>
+<span class="fc" id="L51">		final HColor forLight = choose(back);</span>
+		// isDark() and isTransparent() only look at the light value of a color. When
+		// the background has a dark variant (the skin colors in dark mode), choose
+		// again against that variant, which is what dark mode draws.
+<span class="fc" id="L55">		final HColor backDark = back.darkSchemeTheme();</span>
+<span class="fc bfc" id="L56" title="All 2 branches covered.">		if (backDark == back)</span>
+<span class="fc" id="L57">			return forLight;</span>
 
-<span class="nc" id="L55">			return colorForLight.withDark(colorForDark);</span>
+<span class="fc" id="L59">		return forLight.withDark(choose(backDark).darkSchemeTheme());</span>
+	}
+
+	private HColor choose(HColor back) {
+<span class="fc bfc" id="L63" title="All 2 branches covered.">		if (back.isTransparent()) {</span>
+<span class="pc bpc" id="L64" title="1 of 2 branches missed.">			if (colorForTransparent != null)</span>
+<span class="nc" id="L65">				return colorForTransparent;</span>
+
+<span class="fc" id="L67">			return colorForLight.withDark(colorForDark);</span>
 
 		}
-<span class="pc bpc" id="L58" title="1 of 2 branches missed.">		if (back.isDark())</span>
-<span class="nc" id="L59">			return colorForDark;</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">		if (back.isDark())</span>
+<span class="fc" id="L71">			return colorForDark;</span>
 
-<span class="fc" id="L61">		return colorForLight;</span>
+<span class="fc" id="L73">		return colorForLight;</span>
 	}
 
 }
