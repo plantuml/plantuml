@@ -33,11 +33,21 @@ if (MSVC)
 	# executable (MSBuild's own parallelism only works between projects).
 	if (NOT CMAKE_C_COMPILER_ID STREQUAL "Clang")
 		add_compile_options(/MP)
+	else()
+		# clang-cl optimises signed overflows as clang does: see -fwrapv below
+		add_compile_options(-fwrapv)
 	endif()
 else()
 	set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} -O2")
 	# No fused multiply-add: the images must be scaled bit for bit like the JVM
 	add_compile_options(-w -ffp-contract=off)
+	# Java int and long arithmetic wraps around on overflow; in C, a signed overflow is
+	# undefined behaviour, and gcc -O2 optimises code that relies on it. TeaVM emits Java
+	# arithmetic as plain C arithmetic: without -fwrapv, the trailingDecimalZeros of TeaVM's
+	# AbstractStringBuilder computes 100000000 * 10000 and gives 15 instead of 8, so that
+	# "" + 0.5 (or any double with one significant digit, such as 0.1 or 2e8) makes a
+	# StringBuilder of negative length and throws an IndexOutOfBoundsException.
+	add_compile_options(-fwrapv)
 	if (PLANTUML_HAS_NO_OPTIMIZE_CRC)
 		add_compile_options(-fno-optimize-crc)
 	endif()
