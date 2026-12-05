@@ -32,8 +32,9 @@ import net.sourceforge.plantuml.SourceStringReader;
 class SlantedArrowTypeTest extends SvgTest {
 
 	/** Every arrow type of the issue, slanted by 50 — the list is the issue's. */
-	private static final Pattern LINE = Pattern.compile(
-			"<line x1=\"([-0-9.]+)\" y1=\"([-0-9.]+)\" x2=\"([-0-9.]+)\" y2=\"([-0-9.]+)\"");
+	/** The whole tag: the dasharray lives in the style attribute, so only the tag
+	 * itself tells a lifeline from a message. */
+	private static final Pattern LINE = Pattern.compile("<line[^>]*>");
 
 	private static final String[] VARIANTS = { //
 			"->(50)", "->>(50)", "o->(50)", //
@@ -46,7 +47,9 @@ class SlantedArrowTypeTest extends SvgTest {
 	void everyCombinationFromTheIssueRenders() throws IOException {
 		for (final String variant : VARIANTS) {
 			final String svg = render(source(variant));
-			assertTrue(svg.contains("contains error") == false && svg.contains("Syntax Error") == false,
+			// "contains error" is the parse failure, "Assumed diagram type" is a rejected
+			// line such as "Illegal sequence arrow" — the second one used to slip through.
+			assertTrue(svg.contains("contains error") == false && svg.contains("Assumed diagram type") == false,
 					"the slanted arrow `" + variant + "` is rejected — the diagram does not render");
 		}
 	}
@@ -58,25 +61,27 @@ class SlantedArrowTypeTest extends SvgTest {
 		// "->o(50)" and "o<->o(50)" before the fix).
 		for (final String arrow : new String[] { "->o(50)", "o->(50)", "o<->o(50)", "->(50)" }) {
 			final String svg = render(source(arrow));
+			// The message, not a cross or a lifeline: take the longest line of the render.
 			final Matcher line = LINE.matcher(svg);
 			double x1 = 0, y1 = 0, x2 = 0, y2 = 0;
-			boolean found = false;
+			double best = 25;
 			while (line.find()) {
-				if (line.group(0).contains("dasharray"))
+				if (line.group().contains("dasharray"))
 					continue;
-				final double a = Double.parseDouble(line.group(1));
-				final double b = Double.parseDouble(line.group(2));
-				final double c = Double.parseDouble(line.group(3));
-				final double d = Double.parseDouble(line.group(4));
-				if (Math.sqrt((c - a) * (c - a) + (d - b) * (d - b)) > 25) {
+				final double a = attr(line.group(), "x1");
+				final double b = attr(line.group(), "y1");
+				final double c = attr(line.group(), "x2");
+				final double d = attr(line.group(), "y2");
+				final double len = Math.sqrt((c - a) * (c - a) + (d - b) * (d - b));
+				if (len > best) {
+					best = len;
 					x1 = a;
 					y1 = b;
 					x2 = c;
 					y2 = d;
-					found = true;
 				}
 			}
-			assertTrue(found, "no line drawn for " + arrow);
+			assertTrue(best > 25, "no message line drawn for " + arrow);
 			final Matcher poly = Pattern.compile("<polygon[^>]*points=\"([^\"]+)\"").matcher(svg);
 			while (poly.find()) {
 				final String[] nums = poly.group(1).trim().split("[,\\s]+");
@@ -115,12 +120,12 @@ class SlantedArrowTypeTest extends SvgTest {
 			double dx = 0;
 			final Matcher m = LINE.matcher(svg);
 			while (m.find()) {
-				if (m.group(0).contains("dasharray"))
+				if (m.group().contains("dasharray"))
 					continue;
-				final double x1 = Double.parseDouble(m.group(1));
-				final double y1 = Double.parseDouble(m.group(2));
-				final double x2 = Double.parseDouble(m.group(3));
-				final double y2 = Double.parseDouble(m.group(4));
+				final double x1 = attr(m.group(), "x1");
+				final double y1 = attr(m.group(), "y1");
+				final double x2 = attr(m.group(), "x2");
+				final double y2 = attr(m.group(), "y2");
 				if (Math.abs(x2 - x1) < 0.5)
 					continue; // a lifeline, not a message
 				final double len = Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
@@ -151,6 +156,13 @@ class SlantedArrowTypeTest extends SvgTest {
 				"participant Bob as b", //
 				"a " + arrow + " b : test", //
 				"@enduml");
+	}
+
+	/** Attribute order differs between a CLI render and a stored reference. */
+	private static double attr(String attrs, String name) {
+		final Matcher m = Pattern.compile(name + "=\"([-0-9.]+)\"").matcher(attrs);
+		assertTrue(m.find(), "attribute " + name + " not found in " + attrs);
+		return Double.parseDouble(m.group(1));
 	}
 
 	private static String render(String source) throws IOException {
