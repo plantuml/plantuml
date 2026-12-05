@@ -2,7 +2,7 @@
 
 ## Objective
 
-Provide requirement-based non-regression tests for the pDF rendering for representative diagram types, colors, links, and sprites.
+Provide requirement-based non-regression tests for the PDF rendering for representative diagram types, colors, links, and sprites.
 
 See the [Vega README](../README.md) for the test harness and execution notes.
 

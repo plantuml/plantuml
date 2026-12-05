@@ -2,7 +2,7 @@
 
 ## Objective
 
-Provide requirement-based non-regression tests for the xMI model inputs organized by class and component diagrams.
+Provide requirement-based non-regression tests for the XMI model inputs organized by class and component diagrams.
 
 See the [Vega README](../README.md) for the test harness and execution notes.
 
