@@ -154,9 +154,10 @@ def run_test(host, puml, engine, out_dir, keep_source_lines=False):
 
         if fmt == "svg":
             produced = json.loads(answer["result"])["images"]
+            references = vc.expected_files(puml, extension, len(produced))
         else:
-            produced = [answer["result"]]
-        references = vc.expected_files(puml, extension, len(produced))
+            references = vc.text_references(puml, extension)
+            produced = [answer["result"]] * len(references)
 
         target = out_dir / "output" / Path(relative).parent
         target.mkdir(parents=True, exist_ok=True)

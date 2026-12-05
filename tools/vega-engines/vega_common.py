@@ -337,6 +337,22 @@ def expected_files(puml, extension, count):
     return [Path("%s-%d%s" % (base, i + 1, extension)) for i in range(count)]
 
 
+def text_references(puml, extension):
+    """The references of a text output (utxt, atxt, preproc...): hello.utxt, or, for a
+    diagram of several images (newpage), hello-1.utxt, hello-2.utxt... The JVM writes
+    the same text, the whole diagram, in each of them: the one output of an engine is
+    compared with all of them."""
+    single = expected_files(puml, extension, 1)
+    if single[0].exists():
+        return single
+    numbered = []
+    while True:
+        candidate = expected_files(puml, extension, len(numbered) + 2)[len(numbered)]
+        if candidate.exists() is False:
+            break
+        numbered.append(candidate)
+    return numbered or single
+
 
 def unified_diff(expected, actual, name):
     return "".join(difflib.unified_diff(
