@@ -1,5 +1,8 @@
 ---
 output: svg
+# Temporary: the raster images of the stdlib bundles of the browser engine (<lib>.min.js)
+# are not the ones of the image.spm of the JVM, so the embedded PNG have other pixels
+skip-engines: js, wasm
 ---
 @startuml
 !include <awslib/AWSCommon>
