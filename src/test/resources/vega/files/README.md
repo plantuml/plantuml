@@ -13,27 +13,27 @@ Provide requirement-based non-regression tests for the cross-cutting rendering b
 
 | Group | Topic | Tests |
 |-------|-------|------:|
-| T01 | Annotations | 1 |
-| T02 | Box | 1 |
-| T03 | Icons | 1 |
-| T04 | Indentation | 1 |
-| T05 | Windows ASCII rendering regression | 1 |
-| T06 | Legacy | 1 |
-| T07 | Diagrams without connectors | 1 |
-| T08 | Windows | 1 |
+| R01 | Annotations | 1 |
+| R02 | Box | 1 |
+| R03 | Icons | 1 |
+| R04 | Indentation | 1 |
+| R05 | Windows ASCII rendering regression | 1 |
+| R06 | Legacy | 1 |
+| R07 | Diagrams without connectors | 1 |
+| R08 | Windows | 1 |
 
 ## Test matrix
 
 | Requirement | Test ID | File | Coverage | Expected outputs | Support files |
 |-------------|---------|------|----------|------------------|---------------|
-| T01 — Annotations | `annotations` | `annotations.puml` | (Files) | SVG | — |
-| T02 — Box | `box_drawing` | `box_drawing.puml` | (Files) | ASCII text | — |
-| T03 — Icons | `icons` | `icons.puml` | (Files) | SVG | — |
-| T04 — Indentation | `indentation` | `indentation.puml` | (Files) | Unicode text | — |
-| T05 — Windows ASCII rendering regression | `issue3010_windows_ascii` | `issue3010_windows_ascii.puml` | (Files) | Unicode text | — |
-| T06 — Legacy | `legacy_dark` | `legacy_dark.puml` | (Files) | SVG | — |
-| T07 — Diagrams without connectors | `no_connectors` | `no_connectors.puml` | (Files) | SVG | — |
-| T08 — Windows | `windows_unicode` | `windows_unicode.puml` | (Files) | Unicode text | — |
+| R01 — Annotations | `R01.01` | `R01.01-annotations.puml` | (Files) | SVG | — |
+| R02 — Box | `R02.01` | `R02.01-box-drawing.puml` | (Files) | ASCII text | — |
+| R03 — Icons | `R03.01` | `R03.01-icons.puml` | (Files) | SVG | — |
+| R04 — Indentation | `R04.01` | `R04.01-indentation.puml` | (Files) | Unicode text | — |
+| R05 — Windows ASCII rendering regression | `R05.01` | `R05.01-issue3010-windows-ascii.puml` | (Files) | Unicode text | — |
+| R06 — Legacy | `R06.01` | `R06.01-legacy-dark.puml` | (Files) | SVG | — |
+| R07 — Diagrams without connectors | `R07.01` | `R07.01-no-connectors.puml` | (Files) | SVG | — |
+| R08 — Windows | `R08.01` | `R08.01-windows-unicode.puml` | (Files) | Unicode text | — |
 
 ## Execution notes
 

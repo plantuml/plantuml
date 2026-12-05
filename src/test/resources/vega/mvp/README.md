@@ -13,16 +13,16 @@ Provide requirement-based non-regression tests for the small end-to-end SVG and 
 
 | Group | Topic | Tests |
 |-------|-------|------:|
-| T01 | Hello | 4 |
+| R01 | Hello | 4 |
 
 ## Test matrix
 
 | Requirement | Test ID | File | Coverage | Expected outputs | Support files |
 |-------------|---------|------|----------|------------------|---------------|
-| T01 — Hello | `hello-both` | `hello-both.puml` | (2 participants) | SVG, text | — |
-| | `hello-debug-skipped` | `hello-debug-skipped.puml` | Regression case for Hello Debug Skipped. | text | — |
-| | `hello-debug` | `hello-debug.puml` | Regression case for Hello Debug. (expected status 0) | text | — |
-| | `hello-svg` | `hello-svg.puml` | (2 participants) | SVG | — |
+| R01 — Hello | `R01.01` | `R01.01-hello-both.puml` | (2 participants) | SVG, text | — |
+|  | `R01.02` | `R01.02-hello-debug-skipped.puml` | Regression case for Hello Debug Skipped. | text | — |
+|  | `R01.03` | `R01.03-hello-debug.puml` | Regression case for Hello Debug. (expected status 0) | text | — |
+|  | `R01.04` | `R01.04-hello-svg.puml` | (2 participants) | SVG | — |
 ## Execution notes
 
 - Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).

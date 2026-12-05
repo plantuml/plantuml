@@ -13,21 +13,21 @@ Provide requirement-based non-regression tests for the pDF rendering for represe
 
 | Group | Topic | Tests |
 |-------|-------|------:|
-| T01 | Class | 1 |
-| T02 | Colors | 1 |
-| T03 | Hello | 1 |
-| T04 | Link | 1 |
-| T05 | Sprite | 1 |
+| R01 | Class | 1 |
+| R02 | Colors | 1 |
+| R03 | Hello | 1 |
+| R04 | Link | 1 |
+| R05 | Sprite | 1 |
 
 ## Test matrix
 
 | Requirement | Test ID | File | Coverage | Expected outputs | Support files |
 |-------------|---------|------|----------|------------------|---------------|
-| T01 — Class | `class` | `class.puml` | Regression case for Class. | PDF | — |
-| T02 — Colors | `colors` | `colors.puml` | Regression case for Colors. | PDF | — |
-| T03 — Hello | `hello` | `hello.puml` | Regression case for Hello. | PDF | — |
-| T04 — Link | `link` | `link.puml` | Regression case for Link. | PDF | — |
-| T05 — Sprite | `sprite_emoji` | `sprite_emoji.puml` | Regression case for Sprite Emoji. | PDF | — |
+| R01 — Class | `R01.01` | `R01.01-class.puml` | Regression case for Class. | PDF | — |
+| R02 — Colors | `R02.01` | `R02.01-colors.puml` | Regression case for Colors. | PDF | — |
+| R03 — Hello | `R03.01` | `R03.01-hello.puml` | Regression case for Hello. | PDF | — |
+| R04 — Link | `R04.01` | `R04.01-link.puml` | Regression case for Link. | PDF | — |
+| R05 — Sprite | `R05.01` | `R05.01-sprite-emoji.puml` | Regression case for Sprite Emoji. | PDF | — |
 
 ## Execution notes
 

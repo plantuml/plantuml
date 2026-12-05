@@ -13,13 +13,13 @@ Provide requirement-based non-regression tests for the text rendering of sequenc
 
 | Group | Topic | Tests |
 |-------|-------|------:|
-| T01 | Newpage | 1 |
+| R01 | Newpage | 1 |
 
 ## Test matrix
 
 | Requirement | Test ID | File | Coverage | Expected outputs | Support files |
 |-------------|---------|------|----------|------------------|---------------|
-| T01 — Newpage | `newpage` | `newpage.puml` | (2 participants) | — | — |
+| R01 — Newpage | `R01.01` | `R01.01-newpage.puml` | (2 participants) | — | — |
 
 ## Execution notes
 

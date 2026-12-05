@@ -13,16 +13,16 @@ Provide requirement-based non-regression tests for the wBS sizing and pseudo-nod
 
 | Group | Topic | Tests |
 |-------|-------|------:|
-| T01 | Autowidth | 1 |
-| T02 | Pseudo | 2 |
+| R01 | Autowidth | 1 |
+| R02 | Pseudo | 2 |
 
 ## Test matrix
 
 | Requirement | Test ID | File | Coverage | Expected outputs | Support files |
 |-------------|---------|------|----------|------------------|---------------|
-| T01 — Autowidth | `autowidth` | `autowidth.puml` | Work Breakdown Structure | SVG | — |
-| T02 — Pseudo | `pseudo-node-multiple` | `pseudo-node-multiple.puml` | Work Breakdown Structure | SVG | — |
-| | `pseudo-node` | `pseudo-node.puml` | Work Breakdown Structure | SVG | — |
+| R01 — Autowidth | `R01.01` | `R01.01-autowidth.puml` | Work Breakdown Structure | SVG | — |
+| R02 — Pseudo | `R02.01` | `R02.01-pseudo-node-multiple.puml` | Work Breakdown Structure | SVG | — |
+|  | `R02.02` | `R02.02-pseudo-node.puml` | Work Breakdown Structure | SVG | — |
 ## Execution notes
 
 - Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).

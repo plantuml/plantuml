@@ -13,19 +13,19 @@ Provide requirement-based non-regression tests for the state-diagram inputs pair
 
 | Group | Topic | Tests |
 |-------|-------|------:|
-| T01 | Junction | 1 |
-| T02 | State diagram SCXML export | 5 |
+| R01 | Junction | 1 |
+| R02 | State diagram SCXML export | 5 |
 
 ## Test matrix
 
 | Requirement | Test ID | File | Coverage | Expected outputs | Support files |
 |-------------|---------|------|----------|------------------|---------------|
-| T01 — Junction | `junction-pseudostate` | `junction-pseudostate.puml` | (4 entities) | SCXML | — |
-| T02 — State diagram SCXML export | `state1` | `state1.puml` | (3 entities) | SCXML | — |
-| | `state2` | `state2.puml` | (7 entities) | SCXML | — |
-| | `state3` | `state3.puml` | (18 entities) | SCXML | — |
-| | `state4` | `state4.puml` | (5 entities) | SCXML | — |
-| | `state5` | `state5.puml` | (1 entities) | SCXML | — |
+| R01 — Junction | `R01.01` | `R01.01-junction-pseudostate.puml` | (4 entities) | SCXML | — |
+| R02 — State diagram SCXML export | `R02.01` | `R02.01-state1.puml` | (3 entities) | SCXML | — |
+|  | `R02.02` | `R02.02-state2.puml` | (7 entities) | SCXML | — |
+|  | `R02.03` | `R02.03-state3.puml` | (18 entities) | SCXML | — |
+|  | `R02.04` | `R02.04-state4.puml` | (5 entities) | SCXML | — |
+|  | `R02.05` | `R02.05-state5.puml` | (1 entities) | SCXML | — |
 ## Execution notes
 
 - Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).

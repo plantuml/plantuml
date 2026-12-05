@@ -13,21 +13,21 @@ Provide requirement-based non-regression tests for the include-sub expansion and
 
 | Group | Topic | Tests |
 |-------|-------|------:|
-| T01 | Includesub | 4 |
-| T02 | Repro | 2 |
-| T03 | Subfile | 1 |
+| R01 | Includesub | 4 |
+| R02 | Repro | 2 |
+| R03 | Subfile | 1 |
 
 ## Test matrix
 
 | Requirement | Test ID | File | Coverage | Expected outputs | Support files |
 |-------------|---------|------|----------|------------------|---------------|
-| T01 — Includesub | `includesub-basic-with-include` | `includesub-basic-with-include.puml` | Regression case for Includesub Basic With Include. | preprocessor output | — |
-| | `includesub-basic` | `includesub-basic.puml` | Regression case for Includesub Basic. | preprocessor output | — |
-| | `includesub-minimal` | `includesub-minimal.puml` | Regression case for Includesub Minimal. | preprocessor output | — |
-| | `includesub-same-file` | `includesub-same-file.puml` | Regression case for Includesub Same File. | preprocessor output | — |
-| T02 — Repro | `repro1` | `repro1.puml` | Regression case for Repro1. | preprocessor output | — |
-| | `repro2` | `repro2.puml` | Regression case for Repro2. | preprocessor output | — |
-| T03 — Subfile | `subfile` | `subfile.puml` | Regression case for Subfile. | preprocessor output | — |
+| R01 — Includesub | `R01.01` | `R01.01-includesub-basic-with-include.puml` | Regression case for Includesub Basic With Include. | preprocessor output | — |
+|  | `R01.02` | `R01.02-includesub-basic.puml` | Regression case for Includesub Basic. | preprocessor output | — |
+|  | `R01.03` | `R01.03-includesub-minimal.puml` | Regression case for Includesub Minimal. | preprocessor output | — |
+|  | `R01.04` | `R01.04-includesub-same-file.puml` | Regression case for Includesub Same File. | preprocessor output | — |
+| R02 — Repro | `R02.01` | `R02.01-repro1.puml` | Regression case for Repro1. | preprocessor output | — |
+|  | `R02.02` | `R02.02-repro2.puml` | Regression case for Repro2. | preprocessor output | — |
+| R03 — Subfile | `R03.01` | `R03.01-subfile.puml` | Regression case for Subfile. | preprocessor output | — |
 ## Execution notes
 
 - Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).

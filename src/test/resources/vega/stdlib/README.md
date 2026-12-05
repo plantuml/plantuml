@@ -13,100 +13,100 @@ Provide requirement-based non-regression tests for the examples organized by bui
 
 | Group | Topic | Tests |
 |-------|-------|------:|
-| T01 | Adaml | 1 |
-| T02 | Archimate | 4 |
-| T03 | AWS | 1 |
-| T04 | Awslib | 1 |
-| T05 | Awslib14 | 1 |
-| T06 | Azure | 3 |
-| T07 | Bootstrap | 1 |
-| T08 | C4 | 6 |
-| T09 | Cloudinsight | 1 |
-| T10 | Cloudogu | 1 |
-| T11 | Domainstory | 1 |
-| T12 | Edgy | 5 |
-| T13 | Eip | 3 |
-| T14 | Elastic | 1 |
-| T15 | GCP | 1 |
-| T16 | K8S | 1 |
-| T17 | Kubernetes | 1 |
-| T18 | Logos | 1 |
-| T19 | Material2 | 1 |
-| T20 | Material7 | 5 |
-| T21 | Office | 9 |
-| T22 | Osa | 1 |
-| T23 | Osa2 | 2 |
-| T24 | Preproc | 9 |
-| T25 | Tupadr3 | 1 |
-| T26 | Unknown Sprite | 1 |
+| R01 | Adaml | 1 |
+| R02 | Archimate | 4 |
+| R03 | AWS | 1 |
+| R04 | Awslib | 1 |
+| R05 | Awslib14 | 1 |
+| R06 | Azure | 3 |
+| R07 | Bootstrap | 1 |
+| R08 | C4 | 6 |
+| R09 | Cloudinsight | 1 |
+| R10 | Cloudogu | 1 |
+| R11 | Domainstory | 1 |
+| R12 | Edgy | 5 |
+| R13 | Eip | 3 |
+| R14 | Elastic | 1 |
+| R15 | GCP | 1 |
+| R16 | K8S | 1 |
+| R17 | Kubernetes | 1 |
+| R18 | Logos | 1 |
+| R19 | Material2 | 1 |
+| R20 | Material7 | 5 |
+| R21 | Office | 9 |
+| R22 | Osa | 1 |
+| R23 | Osa2 | 2 |
+| R24 | Preproc | 9 |
+| R25 | Tupadr3 | 1 |
+| R26 | Unknown Sprite | 1 |
 
 ## Test matrix
 
 | Requirement | Test ID | File | Coverage | Expected outputs | Support files |
 |-------------|---------|------|----------|------------------|---------------|
-| T01 — Adaml | `adaml/example` | `adaml/example.puml` | Regression case for Example. | SVG | — |
-| T02 — Archimate | `archimate/Archimate-Elements` | `archimate/Archimate-Elements.puml` | Regression case for Archimate Elements. | SVG | — |
-| | `archimate/archimate_deployment` | `archimate/archimate_deployment.puml` | Regression case for Archimate Deployment. | SVG | — |
-| | `archimate/example` | `archimate/example.puml` | Regression case for Example. | SVG | — |
-| | `archimate/theme` | `archimate/theme.puml` | Regression case for Theme. | SVG | — |
-| T03 — AWS | `aws/s3` | `aws/s3.puml` | Regression case for S3. | SVG | — |
-| T04 — Awslib | `awslib/iot` | `awslib/iot.puml` | Regression case for Iot. | SVG | — |
-| T05 — Awslib14 | `awslib14/raster` | `awslib14/raster.puml` | Regression case for Raster. | SVG | — |
-| T06 — Azure | `azure/azure_iot` | `azure/azure_iot.puml` | Regression case for Azure Iot. | SVG | — |
-| | `azure/azure_simple` | `azure/azure_simple.puml` | Regression case for Azure Simple. | SVG | — |
-| | `azure/example` | `azure/example.puml` | Regression case for Example. | SVG | — |
-| T07 — Bootstrap | `bootstrap/example` | `bootstrap/example.puml` | Regression case for Example. | SVG | — |
-| T08 — C4 | `c4/c4m_code` | `c4/c4m_code.puml` | Regression case for C4m Code. | SVG | — |
-| | `c4/c4m_component` | `c4/c4m_component.puml` | Regression case for C4m Component. | SVG | — |
-| | `c4/c4m_container` | `c4/c4m_container.puml` | Regression case for C4m Container. | SVG | — |
-| | `c4/c4m_context` | `c4/c4m_context.puml` | Regression case for C4m Context. | SVG | — |
-| | `c4/c4m_deployment` | `c4/c4m_deployment.puml` | Regression case for C4m Deployment. | SVG | — |
-| | `c4/example` | `c4/example.puml` | Regression case for Example. | SVG | — |
-| T09 — Cloudinsight | `cloudinsight/example` | `cloudinsight/example.puml` | Regression case for Example. | SVG | — |
-| T10 — Cloudogu | `cloudogu/example` | `cloudogu/example.puml` | Regression case for Example. | SVG | — |
-| T11 — Domainstory | `domainstory/example` | `domainstory/example.puml` | Regression case for Example. | SVG | — |
-| T12 — Edgy | `edgy/example` | `edgy/example.puml` | Regression case for Example. | SVG | — |
-| | `edgy/example2` | `edgy/example2.puml` | Regression case for Example2. | SVG | — |
-| | `edgy/listsprite` | `edgy/listsprite.puml` | Regression case for Listsprite. | SVG | — |
-| | `edgy/listsprite2` | `edgy/listsprite2.puml` | Regression case for Listsprite2. | SVG | — |
-| | `edgy/sprite_from_procedure` | `edgy/sprite_from_procedure.puml` | Regression case for Sprite From Procedure. | SVG | — |
-| T13 — Eip | `eip/eip_rabbitmq` | `eip/eip_rabbitmq.puml` | Regression case for Eip Rabbitmq. | SVG | — |
-| | `eip/example` | `eip/example.puml` | Regression case for Example. | SVG | — |
-| | `eip/listsprite` | `eip/listsprite.puml` | Regression case for Listsprite. | SVG | — |
-| T14 — Elastic | `elastic/example` | `elastic/example.puml` | Regression case for Example. | SVG | — |
-| T15 — GCP | `gcp/example` | `gcp/example.puml` | Regression case for Example. | SVG | — |
-| T16 — K8S | `k8s/example` | `k8s/example.puml` | Regression case for Example. | SVG | — |
-| T17 — Kubernetes | `kubernetes/sprites` | `kubernetes/sprites.puml` | Regression case for Sprites. | SVG | — |
-| T18 — Logos | `logos/logos` | `logos/logos.puml` | Regression case for Logos. | SVG | — |
-| T19 — Material2 | `material2/example` | `material2/example.puml` | Regression case for Example. | SVG | — |
-| T20 — Material7 | `material7/C4NewStyleSample` | `material7/C4NewStyleSample.puml` | Regression case for C4newstylesample. | SVG | — |
-| | `material7/C4Sample` | `material7/C4Sample.puml` | Regression case for C4sample. | SVG | — |
-| | `material7/CommonChangedDefaultSample` | `material7/CommonChangedDefaultSample.puml` | Regression case for Commonchangeddefaultsample. | SVG | — |
-| | `material7/CommonDefaultSample` | `material7/CommonDefaultSample.puml` | Regression case for Commondefaultsample. | SVG | — |
-| | `material7/OnlySpriteSample` | `material7/OnlySpriteSample.puml` | Regression case for Onlyspritesample. | SVG | — |
-| T21 — Office | `office/example` | `office/example.puml` | Regression case for Example. | SVG | — |
-| | `office/office_features_mm` | `office/office_features_mm.puml` | Regression case for Office Features Mm. | SVG | — |
-| | `office/office_features_wbs` | `office/office_features_wbs.puml` | Regression case for Office Features WBS. | SVG | — |
-| | `office/office_network_L3` | `office/office_network_L3.puml` | Regression case for Office Network L3. | SVG | — |
-| | `office/office_onboarding_00` | `office/office_onboarding_00.puml` | Regression case for Office Onboarding 00. | SVG | — |
-| | `office/office_onboarding_01` | `office/office_onboarding_01.puml` | Regression case for Office Onboarding 01. | SVG | — |
-| | `office/office_onboarding_02` | `office/office_onboarding_02.puml` | Regression case for Office Onboarding 02. | SVG | — |
-| | `office/office_onboarding_03` | `office/office_onboarding_03.puml` | Regression case for Office Onboarding 03. | SVG | — |
-| | `office/office_onboarding_04` | `office/office_onboarding_04.puml` | Regression case for Office Onboarding 04. | SVG | — |
-| T22 — Osa | `osa/sprites` | `osa/sprites.puml` | Regression case for Sprites. | SVG | — |
-| T23 — Osa2 | `osa2/example` | `osa2/example.puml` | Regression case for Example. | SVG | — |
-| | `osa2/listsprite` | `osa2/listsprite.puml` | Regression case for Listsprite. | SVG | — |
-| T24 — Preproc | `preproc/include_archimate` | `preproc/include_archimate.puml` | Regression case for Include Archimate. | preprocessor output | — |
-| | `preproc/include_awslib_common` | `preproc/include_awslib_common.puml` | Regression case for Include Awslib Common. | preprocessor output | — |
-| | `preproc/include_c4_context` | `preproc/include_c4_context.puml` | Regression case for Include C4 Context. | preprocessor output | — |
-| | `preproc/include_classy_core` | `preproc/include_classy_core.puml` | Regression case for Include Classy Core. | preprocessor output | — |
-| | `preproc/include_cloudogu_common` | `preproc/include_cloudogu_common.puml` | Regression case for Include Cloudogu Common. | preprocessor output | — |
-| | `preproc/include_elastic_common` | `preproc/include_elastic_common.puml` | Regression case for Include Elastic Common. | preprocessor output | — |
-| | `preproc/include_osa2_common` | `preproc/include_osa2_common.puml` | Regression case for Include Osa2 Common. | preprocessor output | — |
-| | `preproc/include_tupadr3_common` | `preproc/include_tupadr3_common.puml` | Regression case for Include Tupadr3 Common. | preprocessor output | — |
-| | `preproc/theme_from_library` | `preproc/theme_from_library.puml` | Regression case for Theme From Library. | preprocessor output | — |
-| T25 — Tupadr3 | `tupadr3/font_awesome_devicons` | `tupadr3/font_awesome_devicons.puml` | Regression case for Font Awesome Devicons. | SVG | — |
-| T26 — Unknown Sprite | `unknown-sprite/unknown_sprite` | `unknown-sprite/unknown_sprite.puml` | Regression case for Unknown Sprite. | SVG | — |
+| R01 — Adaml | `R01.01` | `adaml/R01.01-example.puml` | Regression case for Example. | SVG | — |
+| R02 — Archimate | `R02.01` | `archimate/R02.01-archimate-elements.puml` | Regression case for Archimate Elements. | SVG | — |
+|  | `R02.02` | `archimate/R02.02-archimate-deployment.puml` | Regression case for Archimate Deployment. | SVG | — |
+|  | `R02.03` | `archimate/R02.03-example.puml` | Regression case for Example. | SVG | — |
+|  | `R02.04` | `archimate/R02.04-theme.puml` | Regression case for Theme. | SVG | — |
+| R03 — AWS | `R03.01` | `aws/R03.01-s3.puml` | Regression case for S3. | SVG | — |
+| R04 — Awslib | `R04.01` | `awslib/R04.01-iot.puml` | Regression case for Iot. | SVG | — |
+| R05 — Awslib14 | `R05.01` | `awslib14/R05.01-raster.puml` | Regression case for Raster. | SVG | — |
+| R06 — Azure | `R06.01` | `azure/R06.01-azure-iot.puml` | Regression case for Azure Iot. | SVG | — |
+|  | `R06.02` | `azure/R06.02-azure-simple.puml` | Regression case for Azure Simple. | SVG | — |
+|  | `R06.03` | `azure/R06.03-example.puml` | Regression case for Example. | SVG | — |
+| R07 — Bootstrap | `R07.01` | `bootstrap/R07.01-example.puml` | Regression case for Example. | SVG | — |
+| R08 — C4 | `R08.01` | `c4/R08.01-c4m-code.puml` | Regression case for C4m Code. | SVG | — |
+|  | `R08.02` | `c4/R08.02-c4m-component.puml` | Regression case for C4m Component. | SVG | — |
+|  | `R08.03` | `c4/R08.03-c4m-container.puml` | Regression case for C4m Container. | SVG | — |
+|  | `R08.04` | `c4/R08.04-c4m-context.puml` | Regression case for C4m Context. | SVG | — |
+|  | `R08.05` | `c4/R08.05-c4m-deployment.puml` | Regression case for C4m Deployment. | SVG | — |
+|  | `R08.06` | `c4/R08.06-example.puml` | Regression case for Example. | SVG | — |
+| R09 — Cloudinsight | `R09.01` | `cloudinsight/R09.01-example.puml` | Regression case for Example. | SVG | — |
+| R10 — Cloudogu | `R10.01` | `cloudogu/R10.01-example.puml` | Regression case for Example. | SVG | — |
+| R11 — Domainstory | `R11.01` | `domainstory/R11.01-example.puml` | Regression case for Example. | SVG | — |
+| R12 — Edgy | `R12.01` | `edgy/R12.01-example.puml` | Regression case for Example. | SVG | — |
+|  | `R12.02` | `edgy/R12.02-example2.puml` | Regression case for Example2. | SVG | — |
+|  | `R12.03` | `edgy/R12.03-listsprite.puml` | Regression case for Listsprite. | SVG | — |
+|  | `R12.04` | `edgy/R12.04-listsprite2.puml` | Regression case for Listsprite2. | SVG | — |
+|  | `R12.05` | `edgy/R12.05-sprite-from-procedure.puml` | Regression case for Sprite From Procedure. | SVG | — |
+| R13 — Eip | `R13.01` | `eip/R13.01-eip-rabbitmq.puml` | Regression case for Eip Rabbitmq. | SVG | — |
+|  | `R13.02` | `eip/R13.02-example.puml` | Regression case for Example. | SVG | — |
+|  | `R13.03` | `eip/R13.03-listsprite.puml` | Regression case for Listsprite. | SVG | — |
+| R14 — Elastic | `R14.01` | `elastic/R14.01-example.puml` | Regression case for Example. | SVG | — |
+| R15 — GCP | `R15.01` | `gcp/R15.01-example.puml` | Regression case for Example. | SVG | — |
+| R16 — K8S | `R16.01` | `k8s/R16.01-example.puml` | Regression case for Example. | SVG | — |
+| R17 — Kubernetes | `R17.01` | `kubernetes/R17.01-sprites.puml` | Regression case for Sprites. | SVG | — |
+| R18 — Logos | `R18.01` | `logos/R18.01-logos.puml` | Regression case for Logos. | SVG | — |
+| R19 — Material2 | `R19.01` | `material2/R19.01-example.puml` | Regression case for Example. | SVG | — |
+| R20 — Material7 | `R20.01` | `material7/R20.01-c4newstylesample.puml` | Regression case for C4newstylesample. | SVG | — |
+|  | `R20.02` | `material7/R20.02-c4sample.puml` | Regression case for C4sample. | SVG | — |
+|  | `R20.03` | `material7/R20.03-commonchangeddefaultsample.puml` | Regression case for Commonchangeddefaultsample. | SVG | — |
+|  | `R20.04` | `material7/R20.04-commondefaultsample.puml` | Regression case for Commondefaultsample. | SVG | — |
+|  | `R20.05` | `material7/R20.05-onlyspritesample.puml` | Regression case for Onlyspritesample. | SVG | — |
+| R21 — Office | `R21.01` | `office/R21.01-example.puml` | Regression case for Example. | SVG | — |
+|  | `R21.02` | `office/R21.02-office-features-mm.puml` | Regression case for Office Features Mm. | SVG | — |
+|  | `R21.03` | `office/R21.03-office-features-wbs.puml` | Regression case for Office Features WBS. | SVG | — |
+|  | `R21.04` | `office/R21.04-office-network-l3.puml` | Regression case for Office Network L3. | SVG | — |
+|  | `R21.05` | `office/R21.05-office-onboarding-00.puml` | Regression case for Office Onboarding 00. | SVG | — |
+|  | `R21.06` | `office/R21.06-office-onboarding-01.puml` | Regression case for Office Onboarding 01. | SVG | — |
+|  | `R21.07` | `office/R21.07-office-onboarding-02.puml` | Regression case for Office Onboarding 02. | SVG | — |
+|  | `R21.08` | `office/R21.08-office-onboarding-03.puml` | Regression case for Office Onboarding 03. | SVG | — |
+|  | `R21.09` | `office/R21.09-office-onboarding-04.puml` | Regression case for Office Onboarding 04. | SVG | — |
+| R22 — Osa | `R22.01` | `osa/R22.01-sprites.puml` | Regression case for Sprites. | SVG | — |
+| R23 — Osa2 | `R23.01` | `osa2/R23.01-example.puml` | Regression case for Example. | SVG | — |
+|  | `R23.02` | `osa2/R23.02-listsprite.puml` | Regression case for Listsprite. | SVG | — |
+| R24 — Preproc | `R24.01` | `preproc/R24.01-include-archimate.puml` | Regression case for Include Archimate. | preprocessor output | — |
+|  | `R24.02` | `preproc/R24.02-include-awslib-common.puml` | Regression case for Include Awslib Common. | preprocessor output | — |
+|  | `R24.03` | `preproc/R24.03-include-c4-context.puml` | Regression case for Include C4 Context. | preprocessor output | — |
+|  | `R24.04` | `preproc/R24.04-include-classy-core.puml` | Regression case for Include Classy Core. | preprocessor output | — |
+|  | `R24.05` | `preproc/R24.05-include-cloudogu-common.puml` | Regression case for Include Cloudogu Common. | preprocessor output | — |
+|  | `R24.06` | `preproc/R24.06-include-elastic-common.puml` | Regression case for Include Elastic Common. | preprocessor output | — |
+|  | `R24.07` | `preproc/R24.07-include-osa2-common.puml` | Regression case for Include Osa2 Common. | preprocessor output | — |
+|  | `R24.08` | `preproc/R24.08-include-tupadr3-common.puml` | Regression case for Include Tupadr3 Common. | preprocessor output | — |
+|  | `R24.09` | `preproc/R24.09-theme-from-library.puml` | Regression case for Theme From Library. | preprocessor output | — |
+| R25 — Tupadr3 | `R25.01` | `tupadr3/R25.01-font-awesome-devicons.puml` | Regression case for Font Awesome Devicons. | SVG | — |
+| R26 — Unknown Sprite | `R26.01` | `unknown-sprite/R26.01-unknown-sprite.puml` | Regression case for Unknown Sprite. | SVG | — |
 ## Execution notes
 
 - Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).

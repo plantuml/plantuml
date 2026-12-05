@@ -13,14 +13,14 @@ Provide requirement-based non-regression tests for the graphML input documents a
 
 | Group | Topic | Tests |
 |-------|-------|------:|
-| T01 | GML | 2 |
+| R01 | GML | 2 |
 
 ## Test matrix
 
 | Requirement | Test ID | File | Coverage | Expected outputs | Support files |
 |-------------|---------|------|----------|------------------|---------------|
-| T01 — GML | `GML0000` | `GML0000.puml` | (1 entities) | — | GraphML input |
-| | `GML0001` | `GML0001.puml` | (2 entities) | — | GraphML input |
+| R01 — GML | `R01.01` | `R01.01-gml0000.puml` | (1 entities) | — | GraphML input |
+|  | `R01.02` | `R01.02-gml0001.puml` | (2 entities) | — | GraphML input |
 ## Execution notes
 
 - Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).

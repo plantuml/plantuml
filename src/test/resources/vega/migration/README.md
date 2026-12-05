@@ -13,24 +13,24 @@ Provide requirement-based non-regression tests for the chen-style entity-relatio
 
 | Group | Topic | Tests |
 |-------|-------|------:|
-| T01 | Chen ER diagrams | 1 |
-| T02 | Chen ER diagrams with aliases | 1 |
-| T03 | Extended Chen ER diagrams | 1 |
-| T04 | Chen ER layout direction | 1 |
-| T05 | Hide and show compatibility | 4 |
+| R01 | Chen ER diagrams | 1 |
+| R02 | Chen ER diagrams with aliases | 1 |
+| R03 | Extended Chen ER diagrams | 1 |
+| R04 | Chen ER layout direction | 1 |
+| R05 | Hide and show compatibility | 4 |
 
 ## Test matrix
 
 | Requirement | Test ID | File | Coverage | Expected outputs | Support files |
 |-------------|---------|------|----------|------------------|---------------|
-| T01 — Chen ER diagrams | `ChenMovie_Test` | `ChenMovie_Test.puml` | (16 entities) | SVG | — |
-| T02 — Chen ER diagrams with aliases | `ChenMovieAlias_Test` | `ChenMovieAlias_Test.puml` | (30 entities) | SVG | — |
-| T03 — Extended Chen ER diagrams | `ChenMovieExtended_Test` | `ChenMovieExtended_Test.puml` | (30 entities) | SVG | — |
-| T04 — Chen ER layout direction | `ChenRankDir_Test` | `ChenRankDir_Test.puml` | (3 entities) | SVG | — |
-| T05 — Hide and show compatibility | `HideShow001_Test` | `HideShow001_Test.puml` | (1 entities) | SVG | — |
-| | `HideShow002_Test` | `HideShow002_Test.puml` | (6 entities) | SVG | — |
-| | `HideShow003_Test` | `HideShow003_Test.puml` | (3 entities) | SVG | — |
-| | `HideShow004_Test` | `HideShow004_Test.puml` | (4 entities) | SVG | — |
+| R01 — Chen ER diagrams | `R01.01` | `R01.01-chenmovie-test.puml` | (16 entities) | SVG | — |
+| R02 — Chen ER diagrams with aliases | `R02.01` | `R02.01-chenmoviealias-test.puml` | (30 entities) | SVG | — |
+| R03 — Extended Chen ER diagrams | `R03.01` | `R03.01-chenmovieextended-test.puml` | (30 entities) | SVG | — |
+| R04 — Chen ER layout direction | `R04.01` | `R04.01-chenrankdir-test.puml` | (3 entities) | SVG | — |
+| R05 — Hide and show compatibility | `R05.01` | `R05.01-hideshow001-test.puml` | (1 entities) | SVG | — |
+|  | `R05.02` | `R05.02-hideshow002-test.puml` | (6 entities) | SVG | — |
+|  | `R05.03` | `R05.03-hideshow003-test.puml` | (3 entities) | SVG | — |
+|  | `R05.04` | `R05.04-hideshow004-test.puml` | (4 entities) | SVG | — |
 ## Execution notes
 
 - Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).

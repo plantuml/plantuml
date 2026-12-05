@@ -34,6 +34,7 @@ Provide requirement-based non-regression tests for the [packet diagram](../../..
 | R21 | Length validation |
 | R22 | `same_height` |
 | R23 | Syntax errors |
+| R24 | Runtime errors |
 
 ## Test matrix
 
@@ -100,10 +101,10 @@ Provide requirement-based non-regression tests for the [packet diagram](../../..
 |  | R22.05 | `R22.05-same_height_true_colheight.puml` | `same_height = true` with `colheight` |
 |  | R22.06 | `R22.06-same_height_false_colheight.puml` | `same_height = false` with `colheight` |
 | R23 — Syntax error | R23.01 | `R23.01-error.puml` | Status 400 for invalid packet syntax |
+| R24 — Runtime error | R24.01 | `R24.01-error-with-exception.puml` | Status 503 with `IllegalArgumentException` for an invalid range | — |
 
 > [!NOTE]
 > - `R01.01-simple.puml` also has a committed `.txt` debug-output reference.
-> - `error-with-exception.puml` is an additional fixture expecting status 503 and an `IllegalArgumentException`.
 > - R19 to R21 (variable-length payloads, nested/composite fields, and length validation) are listed as unsupported in the [issue inventory](https://github.com/plantuml/plantuml/issues/2530#issuecomment-3951079667) and have no Vega cases here.
 
 > [!WARNING]
