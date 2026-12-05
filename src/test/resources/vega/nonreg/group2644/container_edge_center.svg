@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DESCRIPTION" height="283px" preserveAspectRatio="none" style="width:391px;height:283px;background:#FFFFFF;" version="1.1" viewBox="0 0 391 283" width="391px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--cluster FLINK-->
+    <g class="cluster" data-qualified-name="FLINK" data-source-line="5" id="ent0002">
+      <rect fill="none" height="91" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1;" width="338" x="37" y="99"/>
+      <text fill="#000" font-size="14" font-weight="700" textLength="59.237" x="176.381" y="111.889">Flink Jobs</text>
+    </g>
+    <!--entity KAFKA-->
+    <g class="entity" data-qualified-name="KAFKA" data-source-line="4" id="ent0001">
+      <path d="M16.074,20.776 C19.242,14.341 23.578,14.697 27.444,20.107 C31.186,15.114 35.382,15.958 38.547,20.761 C41.314,15.583 45.14,14.464 49.326,19.221 C53.414,13.984 57.414,13.887 61.234,19.514 C65.399,12.997 69.906,11.984 74.539,19.055 C77.819,13.403 83.03,14.219 85.803,19.574 C90.104,15.135 94.818,15.228 96.925,21.792 C100.43,15.577 105.098,16.026 108.593,21.801 C117.792,21.596 120.121,27.895 117.026,35.344 C122.139,43.75 116.475,48.899 108.392,48.895 C106.205,54.358 102.968,55.419 98.508,51.221 C95.758,58.276 90.517,57.873 86.11,52.934 C82.847,58.788 77.458,59.349 73.432,53.781 C70.985,59.754 66.75,61.367 61.773,56.504 C57.173,60.471 52.892,61.282 50.193,54.463 C45.635,58.274 41.702,58.518 39.529,52 C33.916,57.347 29.822,57.025 26.077,49.973 C22.452,55.183 17.755,55.3 15.016,49.113 C6.554,48.149 3.338,44.171 7.77,36.053 C2.763,27.315 6.032,21.334 16.074,20.776" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="14" textLength="80.15" x="21" y="37.889">Kafka Cluster</text>
+    </g>
+    <!--entity OUT-->
+    <g class="entity" data-qualified-name="OUT" data-source-line="9" id="ent0005">
+      <rect fill="#F1F1F1" height="34" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="61.913" x="30" y="233"/>
+      <text fill="#000" font-size="14" textLength="41.913" x="40" y="253.889">Output</text>
+    </g>
+    <!--entity Session Windowing-->
+    <g class="entity" data-qualified-name="FLINK.Session Windowing" data-source-line="6" id="ent0003">
+      <rect fill="#F1F1F1" height="34" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="138.475" x="221" y="140"/>
+      <text fill="#000" font-size="14" textLength="118.475" x="231" y="160.889">Session Windowing</text>
+    </g>
+    <!--entity Fraud Detection-->
+    <g class="entity" data-qualified-name="FLINK.Fraud Detection" data-source-line="7" id="ent0004">
+      <rect fill="#F1F1F1" height="34" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="115.725" x="87" y="140"/>
+      <text fill="#000" font-size="14" textLength="95.725" x="97" y="160.889">Fraud Detection</text>
+    </g>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" id="lnk6">
+      <polygon fill="#181818" points="61,98.798,65,89.798,61,93.798,57,89.798,61,98.798" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M61,56.077 C61,62.543 61,70.073 61,78.046 C61,82.032 61,86.129 61,90.259 C61,92.324 61,94.397 61,96.469 C61,96.986 61,97.504 61,98.022 C61,98.281 61,93.539 61,93.798" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="38.269" x="63" y="86.111">events</text>
+    </g>
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0005" data-link-type="dependency" id="lnk7">
+      <polygon fill="#181818" points="61,232.836,65,223.836,61,227.836,57,223.836,61,232.836" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M61,190.163 C61,190.25 61,190.338 61,190.426 C61,190.776 61,191.128 61,191.481 C61,194.305 61,197.195 61,200.104 C61,211.739 61,218.671 61,227.836" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="38.269" x="63" y="210.111">results</text>
+    </g>
+  </g>
+</svg>

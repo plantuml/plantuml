@@ -82,6 +82,7 @@ import net.sourceforge.plantuml.klimt.geom.MagneticBorder;
 import net.sourceforge.plantuml.klimt.geom.MagneticBorderNone;
 import net.sourceforge.plantuml.klimt.geom.Moveable;
 import net.sourceforge.plantuml.klimt.geom.RectangleArea;
+import net.sourceforge.plantuml.klimt.geom.Side;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.geom.XPoint2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
@@ -437,6 +438,28 @@ public class Cluster implements Moveable {
 	public void fitToEntryExitPoints(StringBounder stringBounder) {
 		if (entityPositionsExceptNormal().size() > 0)
 			manageEntryExitPoint(stringBounder);
+	}
+
+	private final Map<Side, Integer> borderClaims = new HashMap<>();
+
+	/**
+	 * Where the next edge meets this container: the first one gets the middle of the
+	 * side (issue #2644), the following ones are stepped aside so that they do not pile
+	 * up on that single point — two arrows into the same side used to stay 24px apart.
+	 */
+	XPoint2D nextBorderContact(Side side, RectangleArea rect, XPoint2D preferred) {
+		final Integer previous = borderClaims.get(side);
+		final int index = (previous == null ? 0 : previous.intValue());
+		borderClaims.put(side, index + 1);
+		if (index == 0)
+			return preferred;
+		final double offset = ((index % 2 == 1) ? 1 : -1) * Math.ceil(index / 2.0) * 18;
+		if (side == Side.NORTH || side == Side.SOUTH) {
+			final double x = Math.max(rect.getMinX() + 10, Math.min(rect.getMaxX() - 10, preferred.getX() + offset));
+			return new XPoint2D(x, preferred.getY());
+		}
+		final double y = Math.max(rect.getMinY() + 10, Math.min(rect.getMaxY() - 10, preferred.getY() + offset));
+		return new XPoint2D(preferred.getX(), y);
 	}
 
 	void manageEntryExitPoint(StringBounder stringBounder) {
