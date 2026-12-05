@@ -1,0 +1,52 @@
+---
+output: svg
+expected-description: (Timing Diagram)
+---
+@startuml
+' Half of the types get a LineThickness from <style>, the other half
+' keep the skin default (2): both must hold in global compact mode.
+<style>
+timingDiagram {
+  clock {
+    LineThickness 3.5
+  }
+  binary {
+    LineThickness 3.5
+  }
+  rectangle {
+    LineThickness 3.5
+  }
+  digital {
+    LineThickness 3.5
+  }
+}
+</style>
+mode compact
+clock     "Clock"     as K with period 50
+binary    "Binary"    as B
+concise   "Concise"   as C
+rectangle "Rectangle" as Re
+robust    "Robust"    as R
+analog    "Analog"    as A
+digital   "Digital"   as D
+
+@0
+C is Idle
+R is Idle
+Re is Idle
+A is 0
+D is 0
+
+@100
+B is high
+C is Waiting
+Re is Waiting
+R is Processing
+A is 3
+D is 3
+
+@300
+R is Waiting
+A is 1
+D is 1
+@enduml

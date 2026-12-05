@@ -5,11 +5,12 @@ name: TeaVM C (experimental)
 #
 # The generated C is platform independent: it is produced once on Linux, then
 # compiled and smoke-tested on one runner per system and architecture
-# (Windows, Linux and macOS, x64 and arm64).
+# (Windows and Linux, x64 and arm64; macOS, arm64 only: macOS on Intel is not
+# supported).
 #
 # Called by ci.yml on every push to master (so it runs once, there is no push
-# trigger here). The executables "plantuml-{windows,linux,macos}-{x64,arm64}"
-# are then attached to the snapshot release. Can also be started by hand.
+# trigger here). The executables "plantuml-{windows,linux}-{x64,arm64}" and
+# "plantuml-macos-arm64" are then attached to the snapshot release. Can also be started by hand.
 
 on:
   workflow_dispatch:
@@ -211,9 +212,6 @@ jobs:
           - os: linux
             arch: arm64
             runner: ubuntu-22.04-arm
-          - os: macos
-            arch: x64
-            runner: macos-15-intel
           - os: macos
             arch: arm64
             runner: macos-latest

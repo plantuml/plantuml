@@ -1,0 +1,7 @@
+---
+output: svg
+---
+@startuml
+participant A #automatic
+A -> A
+@enduml

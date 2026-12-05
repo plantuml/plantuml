@@ -21,7 +21,11 @@ import net.sourceforge.plantuml.SourceStringReader;
  * graphviz keeps the order of a flat edge only between nodes of the same cluster,
  * so inside a container the actor used to come out on the right of the usecase,
  * and the arrow drawn from it pointed backwards.
+ * <p>
+ * The fix does not work with older graphviz versions: 7 of these cases fail
+ * with 2.38 and 8 with 2.43. 12.1.2 is the version it was checked with.
  */
+@MinimumGraphvizVersion("12.1.2")
 class HorizontalLinkInContainerTest extends SvekSvgTest {
 
 	@Test

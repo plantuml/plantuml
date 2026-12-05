@@ -1,0 +1,26 @@
+---
+output: debug
+expected-description: (3 participants)
+---
+@startuml
+!pragma teoz true
+'Issue 1099
+  A <[#red]-o? ++
+  A -> B -- : very long\nmulti-line
+& B -> C ++ #red: single
+note over C: got it
+Deactivate C
+====
+  A <-o? ++ #green
+  A -> B -- : very long\nmulti-line
+& B -> C ++ #green : same\nheight
+note over C: got it
+Deactivate C
+====
+  A <-o? ++ #red
+  'activate A
+  A -> B -- : single
+& B -> C ++ : very long\nmulti-line
+note over C: got it
+Deactivate C
+@enduml

@@ -7,6 +7,6 @@
   },
   "devDependencies": {
     "binaryen": "132.0.0",
-    "terser": "5.46.0"
+    "terser": "5.51.3"
   }
 }
