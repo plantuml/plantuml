@@ -69,7 +69,6 @@ import net.sourceforge.plantuml.preproc.Defines;
 import net.sourceforge.plantuml.security.SImageIO;
 import net.sourceforge.plantuml.style.ISkinSimple;
 import net.sourceforge.plantuml.teavm.TeaVM;
-import net.sourceforge.plantuml.teavm.c.PSystemBuilderC;
 import net.sourceforge.plantuml.teavm.js.PSystemBuilderJs;
 import net.sourceforge.plantuml.teavm.js.browser.BrowserLog;
 import net.sourceforge.plantuml.text.StringLocated;
@@ -98,7 +97,7 @@ public class EmbeddedDiagram extends TextBlockMemoized implements Line, Atom {
 		final BlockUml blockUml = new BlockUml(noDefinitions(pathSystem), pathSystem, strings, Defines.createEmpty(),
 				previous, StandardCharsets.UTF_8);
 
-		// The TeaVM builders first try the factory of the previous diagram (lastFactory), here
+		// The browser builder first tries the factory of the previous diagram (lastFactory), here
 		// the one of the enclosing diagram: "User->System: test" would be a class diagram in a
 		// note of a class diagram. As on the JVM, the type of this diagram is found on its own
 		if (TeaVM.isTeaVM())
@@ -202,10 +201,8 @@ public class EmbeddedDiagram extends TextBlockMemoized implements Line, Atom {
 	}
 
 	private static void resetBuilder() {
-		// The JavaScript and the C builds do not embed the same diagram factories
-		if (TeaVM.isC())
-			PSystemBuilderC.getInstance().reset();
-		else
+		// Only the browser builder remembers the factory of the previous diagram
+		if (TeaVM.isC() == false)
 			PSystemBuilderJs.getInstance().reset();
 	}
 

@@ -98,8 +98,10 @@ public class PSystemBuilderC {
 
 	private final static PSystemBuilderC singleton = new PSystemBuilderC();
 
+	// Unlike the browser builder, no factory is tried before the others because it made the
+	// previous diagram: the executable renders its diagrams one by one, and the type of each
+	// one must not depend on the one before (as on the JVM)
 	private final List<PSystemFactory> factories = new ArrayList<>();
-	private PSystemFactory lastFactory;
 
 	private PSystemBuilderC() {
 		factories.add(new PSystemColorsFactory());
@@ -142,10 +144,6 @@ public class PSystemBuilderC {
 		return singleton;
 	}
 
-	public void reset() {
-		lastFactory = null;
-	}
-
 	public Diagram createDiagram(String[] split) {
 		final List<StringLocated> textarea = TextareaSource.create(split, "c");
 		// As BlockUml does: the YAML header is not part of the diagram, but Python can read it (puml.metadata)
@@ -174,9 +172,6 @@ public class PSystemBuilderC {
 	public Diagram createDiagramFromPreprocessed(List<StringLocated> source, PreprocessingArtifact preprocessing) {
 		final UmlSource umlSource = UmlSource.create(source, false);
 
-		if (umlSource.getTotalLineCount() < 10)
-			lastFactory = null;
-
 		umlSource.patchBase64();
 
 		final Collection<DiagramType> explainTypes = umlSource.getExplainTypes();
@@ -192,27 +187,12 @@ public class PSystemBuilderC {
 
 		final List<PSystemError> errors = new ArrayList<>();
 
-		if (lastFactory != null && diagramTypes.contains(lastFactory.getDiagramType())) {
-			final Diagram sys = lastFactory.createSystem(null, umlSource, null, preprocessing);
-			if (isOk(sys)) {
-				if (explainTypes != null) {
-					final List<Explanation> explanations = lastFactory.explain(null, umlSource, null, preprocessing);
-					return new PSystemExplain(umlSource, preprocessing, explanations);
-				}
-				return sys;
-			}
-			errors.add((PSystemError) sys);
-		}
-
 		for (PSystemFactory f : factories) {
 			if (!diagramTypes.contains(f.getDiagramType()))
-				continue;
-			if (f == lastFactory)
 				continue;
 
 			final Diagram sys = f.createSystem(null, umlSource, null, preprocessing);
 			if (isOk(sys)) {
-				this.lastFactory = f;
 				if (explainTypes != null) {
 					final List<Explanation> explanations = f.explain(null, umlSource, null, preprocessing);
 					return new PSystemExplain(umlSource, preprocessing, explanations);
