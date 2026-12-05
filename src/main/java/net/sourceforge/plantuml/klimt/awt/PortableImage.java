@@ -35,6 +35,13 @@ public interface PortableImage {
 
 	public String toPngDataUrl();
 
+	/**
+	 * Same as {@link #toPngDataUrl()}, but the PNG holds exactly the pixels of the
+	 * image, the color of the transparent pixels included (in a browser,
+	 * {@link #toPngDataUrl()} goes through a canvas, which does not keep them).
+	 */
+	public String toPngDataUrlLossless();
+
 	public int getTransparency();
 
 	public PortableImage getSubimage(int x, int y, int width, int height);

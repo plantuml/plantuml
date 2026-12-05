@@ -1056,9 +1056,10 @@ public class SvgGraphics {
 	}
 
 	private String toBase64(PortableImage image) throws IOException {
-		if (TeaVM.isC()) {
-			// No javax.imageio in the C build: the image is encoded in C
-			final String url = image.toPngDataUrl();
+		if (TeaVM.isTeaVM()) {
+			// No javax.imageio in a TeaVM build: the image is encoded in C, or in plain Java
+			// in the browser (PngEncoderLossless), never through a canvas, which loses colors
+			final String url = image.toPngDataUrlLossless();
 			return url.substring(url.indexOf(',') + 1);
 		}
 		final ByteArrayOutputStream baos = new ByteArrayOutputStream();
