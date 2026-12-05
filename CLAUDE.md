@@ -83,10 +83,11 @@ Notes:
   run; revert them unless the change is meaningful.
 - The `.puml` file name has no meaning for the framework: the directory groups
   the tests, so put a class-diagram non-regression in `vega/nonreg/simple/`.
-- `engines: js, wasm` in the header marks a test that must also pass on the
-  browser engine: `python3 tools/vega-js/run_vega_js.py [--engine wasm]` checks
-  them after `gradle teavm` (see `tools/vega-js/README.md`; `--all` reports on
-  every test).
+- The same tests also run on the TeaVM engines: `gradle vegaJs`, `gradle vegaWasm`
+  and `gradle vegaC` (`gradle vegaCheckPrerequisites` lists what they need: Python,
+  Node.js and Playwright, CMake and a C compiler; a task whose prerequisites are
+  missing is skipped). Every test runs on every engine, unless its header says
+  `skip-engines: c, js, wasm` (any of them). See `tools/vega-engines/README.md`.
 
 ## Digging into history
 

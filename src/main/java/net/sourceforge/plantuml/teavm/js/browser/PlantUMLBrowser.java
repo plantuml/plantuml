@@ -515,7 +515,7 @@ public class PlantUMLBrowser {
 	 * not with the fonts of the browser), through the same exporter
 	 * ({@code TextBlockExporter.exportSvgTo}), so that the output can be compared
 	 * with the reference files of the Vega tests. It is meant for the
-	 * non-regression tests ({@code tools/vega-js}), not for display.
+	 * non-regression tests ({@code tools/vega-engines}), not for display.
 	 * <p>
 	 * Options: {@code dark} (as {@code dark: true} in a Vega header),
 	 * {@code decimal} (as {@code decimal: N}) and {@code smetana} (the layout of
