@@ -70,7 +70,11 @@ public class LicenseInfo {
 
 	private static LicenseInfo cache;
 
-	private final static Preferences prefs = Preferences.userNodeForPackage(LicenseInfo.class);
+	// Not a static field: java.util.prefs is not in the TeaVM builds, which only use NONE
+	// (see PSystemLicense) and must be able to initialize this class
+	private static Preferences prefs() {
+		return Preferences.userNodeForPackage(LicenseInfo.class);
+	}
 	public final static LicenseInfo NONE = new LicenseInfo(LicenseType.NONE, 0, 0, null, null, null, null);
 
 	private final static int KEY_START_LENGTH = 8;
@@ -95,6 +99,7 @@ public class LicenseInfo {
 	}
 
 	public static void persistMe(String key) throws BackingStoreException {
+		final Preferences prefs = prefs();
 		prefs.sync();
 		prefs.put("license", key);
 	}
@@ -108,7 +113,7 @@ public class LicenseInfo {
 //		if (OptionFlags.ALLOW_INCLUDE == false)
 //			return cache;
 
-		final String key = prefs.get("license", "");
+		final String key = prefs().get("license", "");
 		if (key.length() > 0) {
 			cache = setIfValid(retrieveNamed(key), cache);
 			if (cache.isValid())

@@ -52,6 +52,7 @@ import net.sourceforge.plantuml.klimt.shape.GraphicStrings;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.UImage;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
+import net.sourceforge.plantuml.teavm.TeaVM;
 
 public class PSystemLicense extends UgSimpleDiagram {
 
@@ -81,8 +82,10 @@ public class PSystemLicense extends UgSimpleDiagram {
 	}
 
 	private TextBlock getTextBlock() {
-		final LicenseInfo licenseInfo = LicenseInfo.retrieveQuick();
-		final PortableImage logo = LicenseInfo.retrieveDistributorImage(licenseInfo);
+		// The TeaVM builds have no license key to read (no preferences, no file) and no
+		// signature to check: they show the text of a build without a license key
+		final LicenseInfo licenseInfo = TeaVM.isTeaVM() ? LicenseInfo.NONE : LicenseInfo.retrieveQuick();
+		final PortableImage logo = TeaVM.isTeaVM() ? null : LicenseInfo.retrieveDistributorImage(licenseInfo);
 
 		if (logo == null) {
 			final List<String> strings = new ArrayList<>();
