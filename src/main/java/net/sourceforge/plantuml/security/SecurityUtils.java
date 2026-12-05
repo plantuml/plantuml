@@ -205,6 +205,22 @@ public class SecurityUtils {
 		return current;
 	}
 
+	/**
+	 * Replaces the security profile, and returns the previous one (<code>null</code>
+	 * when it was not computed yet: it is then computed again on next use). Used by
+	 * the deterministic SVG of the browser engine (svg-vega), which must draw as the
+	 * Vega tests of the JVM (LEGACY profile), not as the browser (INSECURE): an SVG
+	 * image, for instance, is an &lt;image&gt; there, not inlined SVG.
+	 *
+	 * @param profile the profile to use from now on, or <code>null</code> to compute it again
+	 * @return the previous profile
+	 */
+	public static synchronized SecurityProfile replaceSecurityProfile(SecurityProfile profile) {
+		final SecurityProfile previous = current;
+		current = profile;
+		return previous;
+	}
+
 	private static boolean isJavascriptLink(String url) {
 		return url.toLowerCase(Locale.ENGLISH).replaceAll("[^a-z]", "").startsWith("javascript");
 	}
