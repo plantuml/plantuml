@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DESCRIPTION" height="84px" preserveAspectRatio="none" style="width:110px;height:84px;background:#FFFFFF;" version="1.1" viewBox="0 0 110 84" width="110px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--entity Transport\n- - - -\ndummy-->
+    <g class="entity" data-qualified-name="Transport.n----.ndummy" data-source-line="1" id="ent0001">
+      <ellipse cx="50.191" cy="39.777" fill="#F1F1F1" rx="44.191" ry="27.777" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="14" textLength="59.85" x="20.266" y="33.251">Transport</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="7.335" x2="93.048" y1="36.362" y2="36.362"/>
+      <text fill="#000" font-size="14" textLength="45.85" x="27.266" y="51.251">dummy</text>
+    </g>
+  </g>
+</svg>
