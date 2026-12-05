@@ -2,7 +2,7 @@
 
 ## Objective
 
-Provide requirement-based non-regression tests for the wBS sizing and pseudo-node behavior.
+Provide requirement-based non-regression tests for [WBS](../../../../main/java/net/sourceforge/plantuml/wbs/) sizing and pseudo-node behavior.
 
 See the [Vega README](../README.md) for the test harness and execution notes.
 

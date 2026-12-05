@@ -2163,63 +2163,63 @@
       "diagram_class": "PSystemErrorV2"
     },
     {
-      "file": "error-text/R01.01-sequence-syntax-error.puml",
+      "file": "error-text/R01-sequence-syntax-error.puml",
       "folder": "error-text",
       "status": "pass",
       "description": "(Error)",
       "diagram_class": "PSystemErrorV2"
     },
     {
-      "file": "error-text/R02.01-indented-faulty-line.puml",
+      "file": "error-text/R02-indented-faulty-line.puml",
       "folder": "error-text",
       "status": "pass",
       "description": "(Error)",
       "diagram_class": "PSystemErrorV2"
     },
     {
-      "file": "error-text/R03.01-class-diagram-error.puml",
+      "file": "error-text/R03-class-diagram-error.puml",
       "folder": "error-text",
       "status": "pass",
       "description": "(Error)",
       "diagram_class": "PSystemErrorV2"
     },
     {
-      "file": "error-text/R04.01-chart-mismatched-brackets.puml",
+      "file": "error-text/R04-chart-mismatched-brackets.puml",
       "folder": "error-text",
       "status": "pass",
       "description": "(Error)",
       "diagram_class": "PSystemErrorV2"
     },
     {
-      "file": "error-text/R05.01-chart-execution-error.puml",
+      "file": "error-text/R05-chart-execution-error.puml",
       "folder": "error-text",
       "status": "pass",
       "description": "(Error)",
       "diagram_class": "PSystemErrorV2"
     },
     {
-      "file": "error-text/R06.01-preprocessor-unknown-function.puml",
+      "file": "error-text/R06-preprocessor-unknown-function.puml",
       "folder": "error-text",
       "status": "pass",
       "description": "(Error)",
       "diagram_class": "PSystemErrorPreprocessor"
     },
     {
-      "file": "error-text/R07.01-error-in-procedure.puml",
+      "file": "error-text/R07-error-in-procedure.puml",
       "folder": "error-text",
       "status": "pass",
       "description": "(Error)",
       "diagram_class": "PSystemErrorV2"
     },
     {
-      "file": "error-text/R08.01-long-source-skipped-lines.puml",
+      "file": "error-text/R08-long-source-skipped-lines.puml",
       "folder": "error-text",
       "status": "pass",
       "description": "(Error)",
       "diagram_class": "PSystemErrorV2"
     },
     {
-      "file": "error-text/R09.01-unicode-faulty-line.puml",
+      "file": "error-text/R09-unicode-faulty-line.puml",
       "folder": "error-text",
       "status": "pass",
       "description": "(Error)",

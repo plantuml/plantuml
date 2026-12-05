@@ -1,4 +1,4 @@
-# Minimal Vega examples — Vega test plan
+# Minimum viable product (MVP) tests — Vega test plan
 
 ## Objective
 

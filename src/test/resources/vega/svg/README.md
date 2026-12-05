@@ -2,7 +2,7 @@
 
 ## Objective
 
-Provide requirement-based non-regression tests for the sVG-specific regressions grouped by generated IDs, interactivity, and rendering options.
+Provide requirement-based non-regression tests for the SVG-specific regressions grouped by generated IDs, interactivity, and rendering options.
 
 See the [Vega README](../README.md) for the test harness and execution notes.
 
