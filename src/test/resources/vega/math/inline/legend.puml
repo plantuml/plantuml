@@ -2,6 +2,9 @@
 output: svg
 decimal: 1
 expected-description: (1 entities)
+# The JavaScript build of TeaVM computes the floats of JLaTeXMath as doubles (no Math.fround),
+# so a coordinate can fall on the other side of a rounding tie (37.25 gives 37.3, not 37.2)
+skip-engines: js
 ---
 @startuml
 class A
