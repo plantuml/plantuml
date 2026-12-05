@@ -1,70 +1,64 @@
 #!/usr/bin/env python3
 r"""
-Runs the native executable built by compilec.bat (plantuml.exe) on the Vega tests.
+Runs the native executable of the C build (TeaVM Java -> C) on the Vega tests.
 
 Vega is the regression harness of PlantUML (src/test/java/test/vega/VegaTest.java):
 every .puml file under src/test/resources/vega/ is rendered, and the output is
 compared with the reference file stored next to it (hello.puml -> hello.svg).
 This script does the same with the C executable instead of the JVM.
 
-The C build is still partial (mindmap only, SVG / PNG / PDF / --preproc), so many tests
-are expected to fail. The script only reports; it does not decide what is a
-regression.
+Every test with a YAML header is run, unless its header lists `c` in `skip-engines:`.
+Any FAIL, ERROR or TIMEOUT (without `allow-failure: true`), or a PNG problem, makes the
+exit code 1, unless --report-only is given.
 
 What is checked, per test file:
-  * output: svg      -> `plantuml.exe --svg-vega`, compared (XML-normalised, as SvgCleaner
+  * output: svg      -> `plantuml --svg-vega`, compared (XML-normalised, as SvgCleaner
                         does in the Java tests) with <name>.svg / <name>-N.svg
                         (with a `decimal: N` key, `--decimal N` is added: the number of
                         decimals of the numbers of the SVG, as on the JVM; with a
                         `dark: true` key, `--dark-mode` is added)
-  * output: preproc  -> `plantuml.exe --preproc`, compared with <name>.preproc
-  * output: pdf      -> `plantuml.exe --pdf-vega` (deterministic PDF: fixed dates and /ID, no
+  * output: preproc  -> `plantuml --preproc`, compared with <name>.preproc
+  * output: pdf      -> `plantuml --pdf-vega` (deterministic PDF: fixed dates and /ID, no
                         compression), compared byte for byte with <name>.pdf / <name>-N.pdf
   * a file without a YAML header, any other output format, or a test that expects an error
-    (expected-exception,
-    expected-error-*, expected-status): reported as "skipped".
+    (expected-exception, expected-error-*, expected-status): reported as "skipped".
 The other expectations of the YAML header (expected-description, expected-stderr,
 expected-image-count...) are not checked.
 
-Usage (from anywhere):
-    python tools/vega-c/run_vega_c.py                       # all the tests
-    python tools/vega-c/run_vega_c.py mindmap               # paths containing "mindmap"
-    python tools/vega-c/run_vega_c.py -v                    # also list the PASS and SKIPPED
-    python tools/vega-c/run_vega_c.py --exe path\to\plantuml.exe -j 8 --diff
+Every test is also run with `plantuml -tpng`: there is no reference file, it only checks
+that the executable does not crash, hang, or write something that is not a PNG file.
 
-Each test is also run with `-tpng` (unless --no-png): there is no reference file,
-it only checks that the executable does not crash, hang, or write something that
-is not a PNG file. The PNG results are reported apart from the pass / fail above.
+Usually started by Gradle (gradle vegaC builds the executable first). By hand:
+    python3 tools/vega-engines/run_vega_c.py                     # all the tests
+    python3 tools/vega-engines/run_vega_c.py mindmap -v          # paths containing "mindmap"
+    python3 tools/vega-engines/run_vega_c.py --exe path/to/plantuml -j 8 --diff
 
-Results go to <repo>/build/vega-c/ (git-ignored): report.json, summary.txt,
-with --diff one .diff file per failed test, and output/ with the files
-the executable wrote (svg, png...), in the same folders as the tests.
+Results go to <repo>/build/vega-engines/c/ (git-ignored): report.json, summary.txt,
+with --diff one .diff file per failed test, and output/ with the files the executable
+wrote (svg, png...), in the same folders as the tests.
 """
 
 import argparse
-import base64
 import concurrent.futures
-import difflib
-import hashlib
 import json
 import os
-import re
 import shutil
-import struct
 import subprocess
 import sys
 import tempfile
 import time
 import zipfile
-import zlib
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-VEGA_DIR = REPO_ROOT / "src" / "test" / "resources" / "vega"
-OUT_DIR = REPO_ROOT / "build" / "vega-c"
+sys.dont_write_bytecode = True  # no __pycache__ in tools/vega-engines
+import vega_common as vc  # noqa: E402
+from vega_common import PASS, FAIL, ERROR, TIMEOUT, SKIPPED  # noqa: E402
 
-YAML_DELIMITER = "---"
+REPO_ROOT = vc.REPO_ROOT
+VEGA_DIR = vc.VEGA_DIR
+OUT_DIR = REPO_ROOT / "build" / "vega-engines" / "c"
+ENGINE = "c"
 
 # output format of the YAML header -> (command line flags, extension of the produced
 # and of the reference file)
@@ -74,61 +68,9 @@ SUPPORTED_FORMATS = {
     "pdf": (["--pdf-vega"], ".pdf"),
 }
 
-# Keys of the YAML header that make a test expect an error: the C build does not
-# check them, so these tests are skipped.
-ERROR_EXPECTATION_KEYS = (
-    "expected-exception",
-    "expected-error-line",
-    "expected-error-message",
-    "expected-status",
-)
-
-PASS, FAIL, ERROR, TIMEOUT, SKIPPED = "pass", "fail", "error", "timeout", "skipped"
-
 # Result of the PNG run (which only checks that the executable does not crash)
 PNG_OK, PNG_CRASH, PNG_TIMEOUT, PNG_NO_OUTPUT, PNG_INVALID = "ok", "crash", "timeout", "no-output", "invalid"
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
-
-# Prefix of the temporary copy of a test without its YAML header (see write_source_copy)
-COPY_PREFIX = "~vega-c-"
-
-
-# ---------------------------------------------------------------------------
-# Test file parsing
-# ---------------------------------------------------------------------------
-
-def read_header(path):
-    """Returns the top-level `key: value` pairs of the YAML header, or None if the
-    file has no header (the Java tests then run it with the defaults and write its
-    reference files themselves: such a test has nothing to check).
-
-    Same delimiting rule as VegaInputFile.parse: the first two lines that are
-    `---` enclose the header. PlantUML ignores everything outside @startuml /
-    @enduml, so the .puml file can be given as is to the executable.
-    """
-    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
-    header = []
-    inside = False
-    for line in lines:
-        if line.strip() == YAML_DELIMITER:
-            if not inside:
-                inside = True
-                continue
-            break
-        if inside:
-            header.append(line)
-    else:  # no closing delimiter: not a header
-        return None
-    if not header:  # as VegaInputFile: an empty header is no header
-        return None
-
-    result = {}
-    for line in header:
-        match = re.match(r"^([A-Za-z0-9_-]+)\s*:\s*(.*?)\s*$", line)
-        if match:
-            value = re.sub(r"\s+#.*$", "", match.group(2))
-            result[match.group(1)] = value
-    return result
 
 
 def write_source_copy(path):
@@ -138,183 +80,9 @@ def write_source_copy(path):
     so the line numbers of the output (data-source-line) start at 1. The copy is in
     the same folder as the test, so that the relative !include keep working.
     """
-    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
-    kept = []
-    inside = False
-    done = False
-    for line in lines:
-        if not done and line.strip() == YAML_DELIMITER:
-            if inside:
-                done = True
-            inside = not done
-            continue
-        if not inside:
-            kept.append(line)
-    copy = path.with_name(COPY_PREFIX + path.name)
-    copy.write_text("\n".join(kept) + "\n", encoding="utf-8", newline="\n")
+    copy = path.with_name(vc.COPY_PREFIX + path.name)
+    copy.write_text("\n".join(vc.source_lines(path)) + "\n", encoding="utf-8", newline="\n")
     return copy
-
-
-def output_formats(header):
-    value = header.get("output")
-    if value is None:
-        return ["svg"]
-    return [token.strip().lower() for token in value.split(",") if token.strip()]
-
-
-# ---------------------------------------------------------------------------
-# Normalisation of the SVG (port of test.vega.SvgCleaner)
-# ---------------------------------------------------------------------------
-
-ET.register_namespace("", "http://www.w3.org/2000/svg")
-ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
-
-
-def _tidy(element):
-    """Drops the whitespace-only text nodes and sorts the attributes."""
-    if element.text is not None and not element.text.strip():
-        element.text = None
-    if element.tail is not None and not element.tail.strip():
-        element.tail = None
-    if isinstance(element.tag, str):
-        element.attrib = dict(sorted(element.attrib.items()))
-    for child in element:
-        _tidy(child)
-
-
-PNG_HREF = re.compile(r"data:image/png;base64,([A-Za-z0-9+/=\s]+)")
-
-
-def png_fingerprint(base64_text):
-    """Width, height and a hash of the RGBA pixels of a PNG (8 bits per channel,
-    not interlaced): two encoders write different bytes for the same image, only
-    the pixels are compared. Anything else is kept as it is."""
-    try:
-        data = base64.b64decode(base64_text)
-        if data[:8] != b"\x89PNG\r\n\x1a\n":
-            return None
-        position = 8
-        palette = None
-        transparency = None
-        idat = b""
-        header = None
-        while position + 8 <= len(data):
-            length, kind = struct.unpack(">I4s", data[position:position + 8])
-            body = data[position + 8:position + 8 + length]
-            position += 12 + length
-            if kind == b"IHDR":
-                header = struct.unpack(">IIBBBBB", body)
-            elif kind == b"PLTE":
-                palette = body
-            elif kind == b"tRNS":
-                transparency = body
-            elif kind == b"IDAT":
-                idat += body
-        width, height, depth, color_type, _, _, interlace = header
-        channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[color_type]
-        if depth != 8 or interlace != 0:
-            return None
-        raw = zlib.decompress(idat)
-        stride = width * channels
-        rows = []
-        previous = bytearray(stride)
-        offset = 0
-        for _ in range(height):
-            filter_type = raw[offset]
-            line = bytearray(raw[offset + 1:offset + 1 + stride])
-            offset += 1 + stride
-            for i in range(stride):
-                left = line[i - channels] if i >= channels else 0
-                up = previous[i]
-                upper_left = previous[i - channels] if i >= channels else 0
-                if filter_type == 1:
-                    line[i] = (line[i] + left) & 255
-                elif filter_type == 2:
-                    line[i] = (line[i] + up) & 255
-                elif filter_type == 3:
-                    line[i] = (line[i] + ((left + up) >> 1)) & 255
-                elif filter_type == 4:
-                    p = left + up - upper_left
-                    pa, pb, pc = abs(p - left), abs(p - up), abs(p - upper_left)
-                    predictor = left if pa <= pb and pa <= pc else up if pb <= pc else upper_left
-                    line[i] = (line[i] + predictor) & 255
-            rows.append(line)
-            previous = line
-        rgba = bytearray()
-        for line in rows:
-            for x in range(width):
-                if color_type == 6:
-                    rgba += line[4 * x:4 * x + 4]
-                elif color_type == 2:
-                    rgba += line[3 * x:3 * x + 3] + b"\xff"
-                elif color_type == 0:
-                    rgba += bytes([line[x]] * 3) + b"\xff"
-                elif color_type == 4:
-                    rgba += bytes([line[2 * x]] * 3) + line[2 * x + 1:2 * x + 2]
-                else:
-                    index = line[x]
-                    alpha = transparency[index] if transparency and index < len(transparency) else 255
-                    rgba += palette[3 * index:3 * index + 3] + bytes([alpha])
-        # The hash tells whether two images are the same; the most frequent
-        # colors help to see why they are not
-        counts = {}
-        for i in range(0, len(rgba), 4):
-            key = bytes(rgba[i:i + 4]).hex()
-            counts[key] = counts.get(key, 0) + 1
-        top = sorted(counts.items(), key=lambda item: (-item[1], item[0]))[:4]
-        return "png:%dx%d:%s:%d colors:%s" % (width, height, hashlib.sha1(bytes(rgba)).hexdigest(),
-                                              len(counts), ",".join("%s*%d" % item for item in top))
-    except Exception:
-        return None
-
-
-def normalise_png_images(text):
-    """Replaces each embedded PNG by the fingerprint of its pixels."""
-    def replace(match):
-        fingerprint = png_fingerprint("".join(match.group(1).split()))
-        return fingerprint if fingerprint else match.group(0)
-    return PNG_HREF.sub(replace, text)
-
-
-def normalise_svg(data):
-    """Parses and pretty-prints, so that only a real change makes a difference.
-
-    Processing instructions are dropped (the parser ignores them), comments are
-    kept, as the Java normaliser does.
-    """
-    text = data.decode("utf-8", errors="replace") if isinstance(data, bytes) else data
-    text = text.replace("\r\n", "\n").replace("\r", "\n")
-    text = normalise_png_images(text)
-    parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
-    root = ET.fromstring(text.encode("utf-8"), parser=parser)
-    _tidy(root)
-    tree = ET.ElementTree(root)
-    ET.indent(tree, space="  ")
-    return ET.tostring(root, encoding="unicode")
-
-
-def normalise_pdf(data):
-    """The bytes of the PDF as ISO-8859-1 text (one character per byte, nothing lost),
-    without the carriage returns that a Git checkout may add to a file it takes for
-    text. The deterministic PDF is not compressed, so the diff is readable."""
-    return data.replace(b"\r", b"").decode("latin-1")
-
-
-def normalise_text(data):
-    text = data.decode("utf-8", errors="replace") if isinstance(data, bytes) else data
-    return text.replace("\r\n", "\n").replace("\r", "\n")
-
-
-# ---------------------------------------------------------------------------
-# Running one test
-# ---------------------------------------------------------------------------
-
-def expected_files(puml, extension, count):
-    """hello.puml -> hello.svg ; for several images hello-1.svg, hello-2.svg..."""
-    base = puml.with_suffix("")
-    if count == 1:
-        return [Path(str(base) + extension)]
-    return [Path("%s-%d%s" % (base, i + 1, extension)) for i in range(count)]
 
 
 def produced_files(outdir, puml, extension):
@@ -330,11 +98,6 @@ def produced_files(outdir, puml, extension):
     return sorted(p for p in outdir.glob("*" + extension) if p.is_file())
 
 
-def unified_diff(expected, actual, name):
-    return "".join(difflib.unified_diff(
-        expected.splitlines(keepends=True), actual.splitlines(keepends=True),
-        fromfile="expected/" + name, tofile="actual/" + name))
-
 
 def keep_files(outdir, relative):
     """Copies what the executable wrote to <out>/output/<folder of the test>/.
@@ -347,7 +110,7 @@ def keep_files(outdir, relative):
     for produced in outdir.iterdir():
         if produced.is_file():
             target.mkdir(parents=True, exist_ok=True)
-            name = produced.name[len(COPY_PREFIX):] if produced.name.startswith(COPY_PREFIX) else produced.name
+            name = produced.name[len(vc.COPY_PREFIX):] if produced.name.startswith(vc.COPY_PREFIX) else produced.name
             shutil.copyfile(produced, target / name)
 
 
@@ -379,42 +142,29 @@ def run_png(puml, exe, timeout, workdir, relative):
 
 def run_one(puml, exe, timeout, workdir, with_png):
     result = run_checks(puml, exe, timeout, workdir)
+    if result["message"].startswith("skip-engines:"):
+        return result  # left out on this engine: no PNG either (it may crash or hang)
     if with_png:
         result["png"] = run_png(puml, exe, timeout, workdir, result["file"])
     return result
 
 
-def run_checks(puml, exe, timeout, workdir):
-    relative = puml.relative_to(VEGA_DIR).as_posix()
-    result = {"file": relative, "status": SKIPPED, "message": "", "duration_ms": 0}
-    header = read_header(puml)
-    if header is None:
-        result["allow_failure"] = True
-        result["message"] = "no YAML header: not checked"
-        return result
-    result["allow_failure"] = header.get("allow-failure") == "true"
 
-    formats = output_formats(header)
-    supported = [f for f in formats if f in SUPPORTED_FORMATS]
-    if not supported:
-        result["message"] = "output format not available in the C build: " + ", ".join(formats)
+def run_checks(puml, exe, timeout, workdir):
+    result, header, supported = vc.check_header(puml, ENGINE, SUPPORTED_FORMATS, VEGA_DIR)
+    if header is None:
         return result
-    for key in ERROR_EXPECTATION_KEYS:
-        if key in header:
-            result["message"] = "test expects an error (%s): not checked" % key
-            return result
+    relative = result["file"]
     svg_flags = []
-    if "decimal" in header:
+    try:
         # the number of decimals of the SVG (the "decimal:" key of the JVM tests): --decimal N
-        try:
-            decimal = int(header["decimal"].strip())
-        except ValueError:
-            decimal = -1
-        if decimal < 0:
-            result["message"] = "bad decimal option: %r" % header["decimal"]
-            return result
+        decimal = vc.decimal_of(header)
+    except ValueError:
+        result["message"] = "bad decimal option: %r" % header["decimal"]
+        return result
+    if decimal is not None:
         svg_flags = ["--decimal", str(decimal)]
-    if header.get("dark", "").strip() == "true":
+    if vc.is_dark(header):
         # the "dark: true" key of the JVM tests: --dark-mode (ColorMapper.DARK_MODE)
         svg_flags = list(svg_flags) + ["--dark-mode"]
 
@@ -456,7 +206,7 @@ def check_formats(puml, source, supported, exe, timeout, workdir, relative, resu
                 problems.append("[%s] no output file written (exit code %d) %s" % (fmt, proc.returncode, stderr[:300]))
                 continue
 
-            references = expected_files(puml, extension, len(produced))
+            references = vc.expected_files(puml, extension, len(produced))
             for actual_file, reference in zip(produced, references):
                 if not reference.exists():
                     problems.append("[%s] no reference file %s" % (fmt, reference.name))
@@ -465,21 +215,21 @@ def check_formats(puml, source, supported, exe, timeout, workdir, relative, resu
                 expected_bytes = reference.read_bytes()
                 try:
                     if fmt == "svg":
-                        actual = normalise_svg(actual_bytes)
-                        expected = normalise_svg(expected_bytes)
+                        actual = vc.normalise_svg(actual_bytes)
+                        expected = vc.normalise_svg(expected_bytes)
                     elif fmt == "pdf":
-                        actual = normalise_pdf(actual_bytes)
-                        expected = normalise_pdf(expected_bytes)
+                        actual = vc.normalise_pdf(actual_bytes)
+                        expected = vc.normalise_pdf(expected_bytes)
                     else:
-                        actual = normalise_text(actual_bytes)
-                        expected = normalise_text(expected_bytes)
+                        actual = vc.normalise_text(actual_bytes)
+                        expected = vc.normalise_text(expected_bytes)
                 except ET.ParseError as e:
                     problems.append("[%s] XML not well-formed in %s: %s" % (fmt, actual_file.name, e))
                     continue
                 checked += 1
                 if actual != expected:
                     problems.append("[%s] output differs from %s" % (fmt, reference.name))
-                    diffs.append(unified_diff(expected, actual, reference.name))
+                    diffs.append(vc.unified_diff(expected, actual, reference.name))
                     if not actual_bytes:
                         problems[-1] += " (empty file) " + stderr[:200]
                     if fmt == "pdf":  # kept for the zip of the PDF that differ (see write_pdf_zip)
@@ -554,11 +304,15 @@ def write_pdf_zip(results, exe, target):
 # ---------------------------------------------------------------------------
 
 def find_exe(requested):
+    """The executable: --exe, else the one CMake wrote in build/generated/teavm/c/bin
+    (bin/plantuml with make or Ninja, bin/Release/plantuml.exe with Visual Studio), else
+    the one compilec.bat copies to the root of the repository."""
     if requested:
         exe = Path(requested)
         return exe if exe.is_file() else None
-    candidates = [REPO_ROOT / "plantuml.exe", REPO_ROOT / "plantuml"]
-    candidates += sorted((REPO_ROOT / "build" / "generated" / "teavm" / "c" / "bin").rglob("plantuml.exe"))
+    bin_dir = REPO_ROOT / "build" / "generated" / "teavm" / "c" / "bin"
+    candidates = [bin_dir / "plantuml", bin_dir / "plantuml.exe", bin_dir / "Release" / "plantuml.exe"]
+    candidates += [REPO_ROOT / "plantuml.exe"]
     for candidate in candidates:
         if candidate.is_file():
             return candidate
@@ -567,17 +321,19 @@ def find_exe(requested):
 
 def main(argv=None):
     global VEGA_DIR, OUT_DIR
-    parser = argparse.ArgumentParser(description="Run plantuml.exe (C build) on the Vega tests.")
+    parser = argparse.ArgumentParser(description="Runs the executable of the C build on the Vega tests.")
     parser.add_argument("filters", nargs="*",
                         help="only the tests whose path (relative to the vega folder) contains one of these strings")
-    parser.add_argument("--exe", help="path of plantuml.exe (default: the repository root, as compilec.bat puts it)")
+    parser.add_argument("--exe", help="path of the executable (default: build/generated/teavm/c/bin, "
+                        "then plantuml.exe at the root of the repository, as compilec.bat puts it)")
     parser.add_argument("--vega-dir", default=str(VEGA_DIR), help="folder of the tests (default: %(default)s)")
     parser.add_argument("-j", "--jobs", type=int, default=os.cpu_count() or 1, help="parallel runs (default: %(default)s)")
     parser.add_argument("--timeout", type=float, default=60, help="seconds per test and per format (default: %(default)s)")
     parser.add_argument("--diff", action="store_true", help="write a .diff file for each failed test")
     parser.add_argument("--out", default=str(OUT_DIR), help="folder of the reports (default: %(default)s)")
     parser.add_argument("--no-png", action="store_true", help="do not run the PNG generation")
-    parser.add_argument("--strict", action="store_true", help="exit code 1 when a test fails (default: always 0)")
+    parser.add_argument("--report-only", action="store_true",
+                        help="exit code 0 even when tests fail (default: 1 on any FAIL, ERROR, TIMEOUT or PNG problem)")
     parser.add_argument("-v", "--verbose", action="store_true",
                         help="also show the PASS and SKIPPED lines (default: only FAIL, ERROR and TIMEOUT)")
     args = parser.parse_args(argv)
@@ -587,13 +343,12 @@ def main(argv=None):
 
     exe = find_exe(args.exe)
     if exe is None:
-        print("plantuml.exe not found: run compilec.bat first, or pass --exe <path>", file=sys.stderr)
+        print("Executable of the C build not found: run `gradle vegaC` (or compilec.bat), or pass --exe <path>",
+              file=sys.stderr)
         return 2
     exe = exe.resolve()
 
-    files = sorted(VEGA_DIR.rglob("*.puml"))
-    if args.filters:
-        files = [f for f in files if any(s in f.relative_to(VEGA_DIR).as_posix() for s in args.filters)]
+    files = vc.list_tests(args.filters, VEGA_DIR)
     if not files:
         print("No .puml file found in %s" % VEGA_DIR, file=sys.stderr)
         return 2
@@ -632,6 +387,8 @@ def main(argv=None):
     png_labels = (PNG_OK, PNG_CRASH, PNG_TIMEOUT, PNG_NO_OUTPUT, PNG_INVALID)
     png_counts = {s: sum(1 for r in results if r.get("png", {}).get("status") == s) for s in png_labels}
     png_bad = [r for r in results if r.get("png", {}).get("status", PNG_OK) != PNG_OK]
+    blocking = [r for r in results if vc.is_blocking(r)]
+    blocking += [r for r in png_bad if r not in blocking and not r.get("allow_failure")]
 
     if args.diff:
         for r in results:
@@ -671,6 +428,7 @@ def main(argv=None):
     lines += ["", "Files generated: " + (", ".join("%s: %d" % item for item in generated.items()) or "none")]
     if pdf_zip_count:
         lines += ["PDF that differ: %d, in %s" % (pdf_zip_count, pdf_zip.name)]
+    lines += ["", "Blocking failures: %d%s" % (len(blocking), " (--report-only: not counted)" if args.report_only else "")]
     lines += ["", "Time: %.1fs" % (time.time() - started)]
     head = len(lines)
     lines.append("")
@@ -691,7 +449,7 @@ def main(argv=None):
     print("Reports: %s%s" % (OUT_DIR, "" if args.verbose else "  (-v: also list the PASS and SKIPPED)"))
     if pdf_zip_count:
         print("PDF that differ (%d): %s" % (pdf_zip_count, pdf_zip))
-    return 1 if args.strict and (counts[FAIL] or counts[ERROR] or counts[TIMEOUT] or png_bad) else 0
+    return 1 if blocking and not args.report_only else 0
 
 
 if __name__ == "__main__":

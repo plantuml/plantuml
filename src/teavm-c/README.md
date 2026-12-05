@@ -387,7 +387,7 @@ used. About 2 MB are added to the executable. The XML files are read by `XmlRead
 `<latex>` through (the browser build still shows them as text). Not in the C build:
 the TikZ output of a formula, and EPS.
 
-Test it with `python tools/vega-c/run_vega_c.py math`: 216 of the 221 tests of
+Test it with `gradle vegaC -Pvega.filter=math` (or `python tools/vega-engines/run_vega_c.py math`): 216 of the 221 tests of
 `vega/math` are SVG or PDF ones that the script checks (the others are TikZ and
 text outputs); `decimal:` is given to `plantuml.exe` as `--decimal`.
 
