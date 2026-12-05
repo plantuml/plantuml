@@ -1,5 +1,7 @@
 # Preprocessor traps (legacy diagrams)
 
+See the [Vega README](../../README.md) for the test harness and execution notes.
+
 Like the rest of `vega/stdlib2`, these tests are run on two branches: the one
 with the Python preprocessor and `main`, which only has the legacy
 preprocessor. They must give the same SVG on both. Each file is a **legacy**

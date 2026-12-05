@@ -1,5 +1,7 @@
 # Vega tests of Python classes in diagrams
 
+See the [Vega README](../../README.md) for the test harness and execution notes.
+
 Classes of text Python (section 9.4 of `PYTHON_PREPROCESSOR.md`) used to build a
 diagram. The tests avoid `emit`: the text is written as text lines with
 `!{expr}`, in `!for` loops, or in the body of a method (a method that contains

@@ -2,7 +2,7 @@
 output: svg
 ---
 @startuml
-' Same bug as reported_case.puml, but with the colors declared in the
+' Same bug as R26.03-reported-case.puml, but with the colors declared in the
 ' opposite order: the fix must not simply make "the first note win"
 ' instead of "the last note wins" -- each note must keep its own color
 ' regardless of parsing order.

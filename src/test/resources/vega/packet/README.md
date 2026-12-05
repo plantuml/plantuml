@@ -4,8 +4,7 @@
 
 Provide requirement-based non-regression tests for the [packet diagram](../../../../main/java/net/sourceforge/plantuml/packetdiag/) syntax (`@startpacketdiag` / `@endpacketdiag`).
 
-> [!TIP]
-> Each test is a `.puml` file rendered by the Vega harness (`test.vega.VegaTest`) and compared with its committed reference output. Some tests also check debug output or an expected error.
+See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Requirement groups
 
@@ -34,6 +33,7 @@ Provide requirement-based non-regression tests for the [packet diagram](../../..
 | R21 | Length validation |
 | R22 | `same_height` |
 | R23 | Syntax errors |
+| R24 | Runtime errors |
 
 ## Test matrix
 
@@ -100,17 +100,11 @@ Provide requirement-based non-regression tests for the [packet diagram](../../..
 |  | R22.05 | `R22.05-same_height_true_colheight.puml` | `same_height = true` with `colheight` |
 |  | R22.06 | `R22.06-same_height_false_colheight.puml` | `same_height = false` with `colheight` |
 | R23 — Syntax error | R23.01 | `R23.01-error.puml` | Status 400 for invalid packet syntax |
+| R24 — Runtime error | R24.01 | `R24.01-error-with-exception.puml` | Status 503 with `IllegalArgumentException` for an invalid range | — |
 
 > [!NOTE]
 > - `R01.01-simple.puml` also has a committed `.txt` debug-output reference.
-> - `error-with-exception.puml` is an additional fixture expecting status 503 and an `IllegalArgumentException`.
 > - R19 to R21 (variable-length payloads, nested/composite fields, and length validation) are listed as unsupported in the [issue inventory](https://github.com/plantuml/plantuml/issues/2530#issuecomment-3951079667) and have no Vega cases here.
 
 > [!WARNING]
 > The issue inventory is a snapshot from its comment; the Vega matrix above records the tests currently present in this directory.
-
-## Execution notes
-
-- Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).
-- Generate or refresh references with `VEGA_FORCE_WRITE=true`, review the generated files, then re-run without the flag.
-- `vega.json`, `vega-summary.txt` and `vega-summary.md` are rewritten on every run and must be reverted.

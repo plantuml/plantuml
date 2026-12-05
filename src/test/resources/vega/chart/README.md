@@ -4,10 +4,11 @@
 
 Provide requirement-based non-regression tests for the [chart diagram](../../../../main/java/net/sourceforge/plantuml/chart/) syntax (`@startchart` / `@endchart`).
 
-> [!TIP]
->  Each test is a single `.puml` file, rendered to SVG by the Vega harness (`test.vega.VegaTest`), and compared with the committed reference `.svg`.
->  The R18 tests are rendered as text instead, and compared with the committed `.utxt` and `.atxt`.
->  The R19 to R23 tests are rendered three times, as SVG, `.utxt` and `.atxt` (the error tests as SVG only).
+See the [Vega README](../README.md) for the test harness and execution notes.
+
+The R18 tests are rendered as text and compared with the committed `.utxt` and
+`.atxt` files. The R19 to R23 tests are rendered as SVG, `.utxt` and `.atxt`
+(the error tests as SVG only).
 
 ## Requirement groups
 
@@ -309,10 +310,3 @@ File names follow `Rnn.xx-<group>-<slug>.puml`; all files are flat in this direc
 >  gives their shape. Without a style color, each series takes a default color, its inside translucent.
 > - R12: a series name is quoted (and may hold spaces) or a single word of letters, digits, `_`, `.` and `-`,
 >  separated from the keyword by a blank.
-
-## Execution notes
-
-- Run `test.vega.VegaTest` from the repository root (see `CLAUDE.md`).
-- Generate or refresh references with `VEGA_FORCE_WRITE=true`, review the `.svg` files, then re-run without the flag.
-- `vega.json`, `vega-summary.txt` and `vega-summary.md` are rewritten on every run and must be reverted.
-
