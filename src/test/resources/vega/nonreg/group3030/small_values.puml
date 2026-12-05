@@ -1,0 +1,11 @@
+---
+output: svg
+expected-description: Chart Diagram
+---
+@startchart
+' Values below 0.01 are written in scientific notation (2.00e-03): String.format("%.2e")
+' is not available in the TeaVM builds
+h-axis [A, B, C]
+bar [0.001, 0.0025, 0.004]
+line [0.003, 0.002, 0.0035]
+@endchart
