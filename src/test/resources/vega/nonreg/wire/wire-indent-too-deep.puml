@@ -1,5 +1,6 @@
 ---
 output: utxt
+skip-engines: c, js, wasm   # experimental diagram, not in the TeaVM builds
 expected-status: 400
 ---
 @startwire
