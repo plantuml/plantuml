@@ -417,6 +417,19 @@ public final class Interp {
 	 * one, once per call, and re-enters the loop at the handler after an
 	 * exception.
 	 */
+	/**
+	 * Whether this is how the JavaScript build of TeaVM reports a stack overflow
+	 * of the browser: a RuntimeException wrapping the JavaScript error, whose
+	 * message is "(JavaScript) RangeError: Maximum call stack size exceeded"
+	 * (Chromium) or "(JavaScript) InternalError: too much recursion" (Firefox).
+	 */
+	private static boolean isJavaScriptStackOverflow(RuntimeException re) {
+		final String message = re.getMessage();
+		if (message == null || message.startsWith("(JavaScript) ") == false)
+			return false;
+		return message.contains("call stack") || message.contains("too much recursion");
+	}
+
 	private Object execute(Code code, Object[] f, Map<String, Object> globals) {
 		if (depth >= maxDepth)
 			throw PyOps.err(Types.RECURSION_ERROR, "maximum recursion depth exceeded");
@@ -436,6 +449,12 @@ public final class Interp {
 					// A safety net for the JVM and TeaVM, whose stacks are small: maxDepth and the limits on the
 					// nesting of the data (PyOps.MAX_NESTING, Resolver.MAX_NESTING) already bound every recursion,
 					// which is all a port to a language that cannot recover from a stack overflow relies on.
+					e = PyOps.err(Types.RECURSION_ERROR, "maximum recursion depth exceeded");
+				} catch (RuntimeException re) {
+					// The same safety net in a browser: the JavaScript build of TeaVM gives the stack
+					// overflow of the browser as a RuntimeException, not as a StackOverflowError
+					if (isJavaScriptStackOverflow(re) == false)
+						throw re;
 					e = PyOps.err(Types.RECURSION_ERROR, "maximum recursion depth exceeded");
 				}
 				int fault = pcs[d] - 1;
