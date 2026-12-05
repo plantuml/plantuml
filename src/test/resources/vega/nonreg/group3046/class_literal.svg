@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="234px" preserveAspectRatio="none" style="width:165px;height:234px;background:#FFFFFF;" version="1.1" viewBox="0 0 165 234" width="165px" zoomAndPan="magnify">
+  <defs>
+    <filter height="300%" id="fig1-f14gf1cj1x54v2" width="300%" x="-1" y="-1">
+      <feGaussianBlur result="blurOut" stdDeviation="2"/>
+      <feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/>
+      <feOffset dx="4" dy="4" in="blurOut2" result="blurOut3"/>
+      <feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/>
+    </filter>
+    <linearGradient id="fig1-g14gf1cj1x54v20" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEE"/>
+      <stop offset="100%" stop-color="#EEF"/>
+    </linearGradient>
+  </defs>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--cluster P-->
+    <g class="cluster" data-qualified-name="P" data-source-line="4" id="fig1-ent0001">
+      <path d="M16.5,4 L26.862,4 A3.75,3.75 0 0 1 29.362,6.5 L36.363,24 L92.5,24 A2.5,2.5 0 0 1 95,26.5 L95,207.5 A2.5,2.5 0 0 1 92.5,210 L16.5,210 A2.5,2.5 0 0 1 14,207.5 L14,6.5 A2.5,2.5 0 0 1 16.5,4" fill="none" filter="url(#fig1-f14gf1cj1x54v2)" style="stroke:#000;stroke-width:1.5;"/>
+      <line style="stroke:#000;stroke-width:1.5;" x1="14" x2="36.363" y1="24" y2="24"/>
+      <text fill="#000" font-size="14" font-weight="700" x="18" y="16.889">P</text>
+    </g>
+    <g class="entity" data-qualified-name="GMN5" data-source-line="9" id="fig1-ent0006">
+      <path d="M111,57 L111,65 L74.625,69 L111,73 L111,80 A0,0 0 0 0 111,80 L157.269,80 A0,0 0 0 0 157.269,80 L157.269,67 L147.269,57 L111,57 A0,0 0 0 0 111,57" fill="#FEFFDD" filter="url(#fig1-f14gf1cj1x54v2)" style="stroke:#181818;stroke-width:0.5;"/>
+      <path d="M147.269,57 L147.269,67 L157.269,67 L147.269,57" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="13" textLength="25.269" x="117" y="72.111">note</text>
+    </g>
+    <!--class A-->
+    <g class="entity" data-qualified-name="P.A" data-source-line="5" id="fig1-ent0002">
+      <rect fill="url(#fig1-g14gf1cj1x54v20)" filter="url(#fig1-f14gf1cj1x54v2)" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="41.363" x="33.5" y="45"/>
+      <rect fill="url(#fig1-g14gf1cj1x54v20)" height="32" rx="2.5" ry="2.5" style="stroke:url(#fig1-g14gf1cj1x54v20);stroke-width:0.5;" width="41.363" x="33.5" y="45"/>
+      <rect fill="url(#fig1-g14gf1cj1x54v20)" height="2.5" style="stroke:url(#fig1-g14gf1cj1x54v20);stroke-width:0.5;" width="41.363" x="33.5" y="74.5"/>
+      <rect fill="none" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="41.363" x="33.5" y="45"/>
+      <ellipse cx="48.5" cy="61" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="43.5" y="66">C</text>
+      <text fill="#000" font-size="14" x="62.5" y="64.889">A</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="34.5" x2="73.863" y1="77" y2="77"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="34.5" x2="73.863" y1="85" y2="85"/>
+    </g>
+    <!--class B-->
+    <g class="entity" data-qualified-name="P.B" data-source-line="6" id="fig1-ent0003">
+      <rect fill="url(#fig1-g14gf1cj1x54v20)" filter="url(#fig1-f14gf1cj1x54v2)" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="41.363" x="30.5" y="146"/>
+      <rect fill="url(#fig1-g14gf1cj1x54v20)" height="32" rx="2.5" ry="2.5" style="stroke:url(#fig1-g14gf1cj1x54v20);stroke-width:0.5;" width="41.363" x="30.5" y="146"/>
+      <rect fill="url(#fig1-g14gf1cj1x54v20)" height="2.5" style="stroke:url(#fig1-g14gf1cj1x54v20);stroke-width:0.5;" width="41.363" x="30.5" y="175.5"/>
+      <rect fill="none" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="41.363" x="30.5" y="146"/>
+      <ellipse cx="45.5" cy="162" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="40.5" y="167">C</text>
+      <text fill="#000" font-size="14" x="59.5" y="165.889">B</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="31.5" x2="70.863" y1="178" y2="178"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="31.5" x2="70.863" y1="186" y2="186"/>
+    </g>
+    <g class="link" data-entity-1="fig1-ent0002" data-entity-2="fig1-ent0003" data-link-type="dependency" id="fig1-lnk4">
+      <polygon fill="#181818" points="51.699,145.934,55.97,137.06,51.85,140.937,47.973,136.817,51.699,145.934" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M53.297,93.211 C52.815,109.099 52.331,125.08 51.85,140.937" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="27.463" x="54" y="123.111">uses</text>
+    </g>
+  </g>
+</svg>

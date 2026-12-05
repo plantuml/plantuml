@@ -1,0 +1,15 @@
+---
+output: svg
+issue: 3046
+---
+@startuml
+!option svgIdPrefix fig1
+skinparam shadowing true
+skinparam classBackgroundColor #FFEEEE/#EEEEFF
+package P {
+  class A
+  class B
+}
+A --> B : uses
+note right of A : note
+@enduml

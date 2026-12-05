@@ -1,0 +1,9 @@
+---
+output: svg
+issue: 3046
+---
+@startuml
+!$figure = 3
+!option svgIdPrefix "fig" + $figure
+Alice -> Bob : hello
+@enduml

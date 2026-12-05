@@ -1,0 +1,10 @@
+---
+output: svg
+issue: 3046
+---
+@startuml
+skinparam shadowing true
+class A
+class B
+A --> B
+@enduml

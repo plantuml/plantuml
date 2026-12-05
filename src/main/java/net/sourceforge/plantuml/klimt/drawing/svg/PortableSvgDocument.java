@@ -42,6 +42,21 @@ public abstract class PortableSvgDocument {
 	public abstract IElement createElement(String name);
 
 	public void applyGroupAttribute(IElement element, UGroupType key, String value) {
+		applyGroupAttribute(element, key, value, null);
+	}
+
+	/**
+	 * Same as {@link #applyGroupAttribute(IElement, UGroupType, String)}, with every
+	 * value that is an element id, or a reference to one, prefixed by
+	 * <code>idPrefix</code> (which already ends with its separator). The
+	 * references must follow the ids, otherwise the interactive scripts, which
+	 * look an entity up by <code>[id="..."]</code> from the
+	 * <code>data-entity-1</code>/<code>data-entity-2</code> of a link, would find
+	 * nothing.
+	 */
+	public void applyGroupAttribute(IElement element, UGroupType key, String value, String idPrefix) {
+		if (idPrefix != null && isIdOrIdReference(key))
+			value = idPrefix + value;
 		switch (key) {
 		case TITLE:
 			final IElement title = this.createElement(UGroupType.TITLE.getSvgKeyAttributeName());
@@ -74,6 +89,20 @@ public abstract class PortableSvgDocument {
 			element.setAttribute(key.getSvgKeyAttributeName(), value);
 			break;
 		// default: other keys are intentionally ignored
+		}
+	}
+
+	private static boolean isIdOrIdReference(UGroupType key) {
+		switch (key) {
+		case DATA_UID:
+		case DATA_PARTICIPANT_1:
+		case DATA_ENTITY_1_UID:
+		case DATA_PARTICIPANT_2:
+		case DATA_ENTITY_2_UID:
+		case DATA_ENTITY_UID:
+			return true;
+		default:
+			return false;
 		}
 	}
 

@@ -100,6 +100,15 @@ public class SvgOption {
 		return getValueFromOptions(OptionKey.SVG_DESC);
 	}
 
+	/**
+	 * Value of <code>!option svgIdPrefix</code>: <code>null</code> when the option
+	 * is not set (ids are not prefixed), an empty string when it is set without a
+	 * value (the prefix is then derived from the diagram seed).
+	 */
+	public String getIdPrefix() {
+		return getValueFromOptions(OptionKey.SVG_ID_PREFIX);
+	}
+
 	public SvgOption withTitle(Display titleDisplay) {
 		if (titleDisplay.size() > 0) {
 			title = StreamSupport.stream(titleDisplay.spliterator(), false) //

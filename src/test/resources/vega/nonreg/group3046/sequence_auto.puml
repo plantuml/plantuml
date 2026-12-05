@@ -1,0 +1,10 @@
+---
+output: svg
+issue: 3046
+---
+@startuml
+!option svgIdPrefix
+participant Alice
+Bob -> Alice : hello
+Alice --> Bob : ok
+@enduml

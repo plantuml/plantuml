@@ -1,0 +1,8 @@
+---
+output: svg
+issue: 3046
+---
+@startuml
+!option svgIdPrefix "2 my/fig"
+class A
+@enduml

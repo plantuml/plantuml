@@ -124,6 +124,8 @@ public class SvgGraphics {
 	private final String filterUid;
 	private final String shadowId;
 	private final String gradientId;
+	// null when ids are not prefixed, otherwise the prefix with its trailing '-'
+	private final String idPrefix;
 
 	private final SvgOption option;
 
@@ -161,9 +163,10 @@ public class SvgGraphics {
 		else if (option.getLengthAdjust() == LengthAdjust.SPACING_AND_GLYPHS)
 			gRoot.setAttribute("lengthAdjust", "spacingAndGlyphs");
 		strokeWidth = format(1);
-		this.filterUid = "b" + getSeed(seed);
-		this.shadowId = "f" + getSeed(seed);
-		this.gradientId = "g" + getSeed(seed);
+		this.idPrefix = computeIdPrefix(option.getIdPrefix(), seed);
+		this.filterUid = prefixId("b" + getSeed(seed));
+		this.shadowId = prefixId("f" + getSeed(seed));
+		this.gradientId = prefixId("g" + getSeed(seed));
 		if (option.getHover() != null)
 			defs.appendChild(getPathHover(option.getHover()));
 
@@ -295,6 +298,54 @@ public class SvgGraphics {
 		style.setAttribute("type", "text/css");
 		style.appendCData("path:hover { stroke: " + hover + " !important;}");
 		return style;
+	}
+
+	/**
+	 * Ids like <code>ent0002</code>, <code>lnk3</code> or <code>part1-head</code>
+	 * restart in every diagram, so two SVGs inlined in the same HTML page share
+	 * ids (issue #3046). <code>!option svgIdPrefix fig1</code> turns them into
+	 * <code>fig1-ent0002</code>; the value is an ordinary preprocessor
+	 * expression, so <code>%filenameNoExtension()</code> or a variable work too.
+	 * Without a value, the prefix is derived from the diagram seed, which is
+	 * what the shadow and gradient ids already rely on.
+	 * <p>
+	 * Not prefixed: the targets of user links (<code>[[#anchor]]</code>), which
+	 * usually point into the HTML page around the diagram, and the ids inside an
+	 * embedded SVG image.
+	 */
+	static String computeIdPrefix(String optionValue, long seed) {
+		if (optionValue == null)
+			return null;
+
+		String prefix = optionValue.trim();
+		if (prefix.length() == 0)
+			prefix = "d" + getSeed(seed);
+
+		return toXmlName(prefix) + "-";
+	}
+
+	// An id must be an XML name: letters, digits, '_', '-' and '.', not starting
+	// with a digit, '-' or '.'.
+	private static String toXmlName(String s) {
+		final StringBuilder sb = new StringBuilder(s.length() + 1);
+		for (int i = 0; i < s.length(); i++) {
+			final char c = s.charAt(i);
+			if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_' || c == '-'
+					|| c == '.')
+				sb.append(c);
+			else
+				sb.append('_');
+		}
+		final char first = sb.charAt(0);
+		if ((first >= 'a' && first <= 'z') == false && (first >= 'A' && first <= 'Z') == false && first != '_')
+			sb.insert(0, '_');
+		return sb.toString();
+	}
+
+	private String prefixId(String id) {
+		if (idPrefix == null)
+			return id;
+		return idPrefix + id;
 	}
 
 	private static String getSeed(final long seed) {
@@ -854,7 +905,7 @@ public class SvgGraphics {
 			fillMe(elt);
 			final String id = path.getComment();
 			if (id != null)
-				elt.setAttribute("id", id);
+				elt.setAttribute("id", prefixId(id));
 
 			final String codeLine = path.getCodeLine();
 			if (codeLine != null)
@@ -1291,7 +1342,7 @@ public class SvgGraphics {
 
 		pendingElements.add(0, document.createElement("g"));
 		for (Map.Entry<UGroupType, String> entry : typeIdents.entrySet())
-			document.applyGroupAttribute(pendingElements.get(0), entry.getKey(), entry.getValue());
+			document.applyGroupAttribute(pendingElements.get(0), entry.getKey(), entry.getValue(), idPrefix);
 
 		// Restore link state after group creation if needed
 		addTopOpenedLinkIfNeeded();

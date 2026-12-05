@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="SEQUENCE" height="141px" preserveAspectRatio="none" style="width:429px;height:141px;background:#FFFFFF;" version="1.1" viewBox="0 0 429 141" width="429px" zoomAndPan="magnify">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="SEQUENCE" height="141px" preserveAspectRatio="none" style="width:491px;height:141px;background:#FFFFFF;" version="1.1" viewBox="0 0 491 141" width="491px" zoomAndPan="magnify">
   <defs/>
   <g font-family="sans-serif" lengthAdjust="spacing">
-    <rect fill="#FFC" height="25" rx="2.5" ry="2.5" style="stroke:#FD8;stroke-width:3;" width="408.5" x="8" y="8"/>
+    <rect fill="#FFC" height="25" rx="2.5" ry="2.5" style="stroke:#FD8;stroke-width:3;" width="470.187" x="8" y="8"/>
     <text fill="#000" font-family="monospace" font-size="10" textLength="164.063" x="15" y="17">Unknown '!option foo': this line is ignored</text>
-    <text fill="#000" font-family="monospace" font-size="10" textLength="398.5" x="15" y="27">Known options are: language, use_descriptive_names, handwritten, debug, svg_desc, svg_title</text>
+    <text fill="#000" font-family="monospace" font-size="10" textLength="460.187" x="15" y="27">Known options are: language, use_descriptive_names, handwritten, debug, svg_desc, svg_title, svg_id_prefix</text>
     <g class="participant-lifeline" data-entity-uid="part1" data-qualified-name="A" data-source-line="2" id="part1-lifeline">
       <g>
         <title>A</title>

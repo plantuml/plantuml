@@ -37,7 +37,9 @@ package net.sourceforge.plantuml.preproc;
 
 public enum OptionKey {
 
-	LANGUAGE, USE_DESCRIPTIVE_NAMES, HANDWRITTEN("true"), DEBUG("true"), SVG_DESC, SVG_TITLE;
+	LANGUAGE, USE_DESCRIPTIVE_NAMES, HANDWRITTEN("true"), DEBUG("true"), SVG_DESC, SVG_TITLE,
+	// Without a value, the prefix is derived from the diagram seed: see SvgGraphics.computeIdPrefix
+	SVG_ID_PREFIX("");
 
 	private final String defaultValue;
 
