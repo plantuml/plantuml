@@ -29,6 +29,8 @@ import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.math.FormulaDiagram;
+import net.sourceforge.plantuml.security.SecurityProfile;
+import net.sourceforge.plantuml.security.SecurityUtils;
 import net.sourceforge.plantuml.teavm.js.PSystemBuilderJs;
 import net.sourceforge.plantuml.teavm.js.StringBounderTeaVM;
 import net.sourceforge.plantuml.teavm.js.SvgGraphicsJs;
@@ -528,6 +530,8 @@ public class PlantUMLBrowser {
 	private static String buildVegaSvg(String[] lines, boolean darkMode, VegaOptions vega) throws Exception {
 		final boolean previous = TitledDiagram.FORCE_SMETANA;
 		TitledDiagram.FORCE_SMETANA = vega.smetana;
+		// The security profile of the JVM tests, not the INSECURE one of the browser
+		final SecurityProfile previousProfile = SecurityUtils.replaceSecurityProfile(SecurityProfile.LEGACY);
 		try {
 			final Diagram diagram = PSystemBuilderJs.getInstance().createDiagram(lines);
 			if (PendingResources.hasMissing())
@@ -556,6 +560,7 @@ public class PlantUMLBrowser {
 			return json.append("]}").toString();
 		} finally {
 			TitledDiagram.FORCE_SMETANA = previous;
+			SecurityUtils.replaceSecurityProfile(previousProfile);
 		}
 	}
 
