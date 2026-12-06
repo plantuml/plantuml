@@ -256,17 +256,6 @@ def check_formats(puml, source, supported, exe, timeout, workdir, relative, resu
 # Zip of the PDF that differ
 # ---------------------------------------------------------------------------
 
-def count_generated_files(output_dir):
-    """Number of files written by the executable, by extension (.pdf, .svg, .png...)."""
-    counts = {}
-    if output_dir.is_dir():
-        for produced in output_dir.rglob("*"):
-            if produced.is_file():
-                extension = produced.suffix.lower() or "(none)"
-                counts[extension] = counts.get(extension, 0) + 1
-    return dict(sorted(counts.items()))
-
-
 def write_pdf_zip(results, exe, target):
     """Writes a zip with, for every PDF that differs from its reference: the expected and
     the actual PDF, their diff, and the source of the test. Meant to be handed over to
@@ -396,7 +385,7 @@ def main(argv=None):
                 target = OUT_DIR / "diffs" / (r["file"] + ".diff")
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(r["diff"], encoding="utf-8")
-    generated = count_generated_files(OUT_DIR / "output")
+    generated = vc.count_generated_files(OUT_DIR / "output")
     pdf_zip = OUT_DIR / "pdf-diffs.zip"
     pdf_zip_count = write_pdf_zip(results, exe, pdf_zip)
     for r in results:
@@ -407,15 +396,7 @@ def main(argv=None):
               "png": png_counts, "generated_files": generated, "tests": results}
     (OUT_DIR / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    lines = [
-        "VEGA (C build) SUMMARY",
-        "  Total:    %d" % len(results),
-        "  Passed:   %d" % counts[PASS],
-        "  Failed:   %d" % counts[FAIL],
-        "  Crashed:  %d" % counts[ERROR],
-        "  Timeout:  %d" % counts[TIMEOUT],
-        "  Skipped:  %d" % counts[SKIPPED],
-    ]
+    lines = vc.summary_head("VEGA (C build) SUMMARY", results)
     if not args.no_png:
         lines += [
             "PNG (only checks that the executable does not crash):",
@@ -425,17 +406,14 @@ def main(argv=None):
             "  No output: %d" % png_counts[PNG_NO_OUTPUT],
             "  Not a PNG: %d" % png_counts[PNG_INVALID],
         ]
-    lines += ["", "Files generated: " + (", ".join("%s: %d" % item for item in generated.items()) or "none")]
-    if pdf_zip_count:
-        lines += ["PDF that differ: %d, in %s" % (pdf_zip_count, pdf_zip.name)]
-    lines += ["", "Blocking failures: %d%s" % (len(blocking), " (--report-only: not counted)" if args.report_only else "")]
-    lines += ["", "Time: %.1fs" % (time.time() - started)]
+    pdf_line = ["PDF that differ: %d, in %s" % (pdf_zip_count, pdf_zip.name)] if pdf_zip_count else []
+    lines += vc.summary_tail(generated, blocking, args.report_only, time.time() - started, pdf_line)
     head = len(lines)
     lines.append("")
     lines += vc.failure_lines(results)
     if png_bad:
         lines.append("PNG problems:")
-        lines += ["  - %s  [%s] %s" % (r["file"], r["png"]["status"], r["png"]["message"][:120]) for r in png_bad]
+        lines += ["  - %s  [%s] %s" % (r["file"], r["png"]["status"], vc.one_line(r["png"]["message"])) for r in png_bad]
         lines.append("")
     (OUT_DIR / "summary.txt").write_text("\n".join(lines), encoding="utf-8")
 

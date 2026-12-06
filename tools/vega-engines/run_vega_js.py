@@ -244,13 +244,11 @@ def main(argv=None):
     finally:
         host.close()
 
-    counts = {}
-    for r in results:
-        counts[r["status"]] = counts.get(r["status"], 0) + 1
     blocking = [r for r in results if vc.is_blocking(r)]
-    summary = ["Engine: %s, %d tests in %.1f s" % (args.engine, len(results), time.time() - start),
-               "  " + ", ".join("%s: %d" % (k, counts[k]) for k in sorted(counts)),
-               "  blocking failures: %d%s" % (len(blocking), " (--report-only: not counted)" if args.report_only else "")]
+    title = "VEGA (%s build) SUMMARY" % ("JS" if args.engine == "js" else "Wasm")
+    summary = vc.summary_head(title, results)
+    summary += vc.summary_tail(vc.count_generated_files(out_dir / "output"), blocking, args.report_only,
+                               time.time() - start)
     summary += [""] + vc.failure_lines(results)
     print("\n" + "\n".join(summary))
 
