@@ -120,7 +120,11 @@ public class PathSystem {
 			final byte[] content = Stdlib.getPumlResource(path.substring(1, path.length() - 1));
 			return content == null ? null : new ByteArrayInputStream(content);
 		}
-		final String full = path.substring(1, path.length() - 1).toLowerCase(Locale.ENGLISH);
+		String full = path.substring(1, path.length() - 1).toLowerCase(Locale.ENGLISH);
+		// The bundles have the files without their extension, as Stdlib.getPumlResource
+		// looks them up on the JVM: !include <osa2/Common.puml> is <osa2/Common>
+		if (full.endsWith(".puml"))
+			full = full.substring(0, full.length() - ".puml".length());
 		final int slash = full.indexOf('/');
 		if (slash == -1)
 			return null;
