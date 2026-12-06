@@ -59,34 +59,40 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Contains classes for processing PlantUML source files.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#net.sourceforge.plantuml.klimt.creole.atom">net.sourceforge.plantuml.klimt.creole.atom</a></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><a href="#net.sourceforge.plantuml.klimt.sprite">net.sourceforge.plantuml.klimt.sprite</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#net.sourceforge.plantuml.command">net.sourceforge.plantuml.command</a></div>
+<div class="col-last odd-row-color">
+<div class="block">Provides classes used to manage
+ <a href="https://plantuml.com/commons" target="_top">
+ PlantUML End User Common Commands</a>.</div>
+</div>
+<div class="col-first even-row-color"><a href="#net.sourceforge.plantuml.klimt.creole.atom">net.sourceforge.plantuml.klimt.creole.atom</a></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><a href="#net.sourceforge.plantuml.klimt.sprite">net.sourceforge.plantuml.klimt.sprite</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Provides classes used to manage 
  <a href="https://plantuml.com/sprite" target="_top">
  Sprite</a>.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#net.sourceforge.plantuml.preproc">net.sourceforge.plantuml.preproc</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#net.sourceforge.plantuml.preproc">net.sourceforge.plantuml.preproc</a></div>
+<div class="col-last even-row-color">
 <div class="block">Provides classes used to manage 
  <a href="https://plantuml.com/preprocessing" target="_top">
  Preprocessing</a> of PlantUML input.</div>
 </div>
-<div class="col-first even-row-color"><a href="#net.sourceforge.plantuml.salt">net.sourceforge.plantuml.salt</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#net.sourceforge.plantuml.salt">net.sourceforge.plantuml.salt</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Provides classes used to manage 
  <a href="https://plantuml.com/salt" target="_top">
  Salt (or Wireframe) Diagram</a>.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#net.sourceforge.plantuml.skin">net.sourceforge.plantuml.skin</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#net.sourceforge.plantuml.skin">net.sourceforge.plantuml.skin</a></div>
+<div class="col-last even-row-color">
 <div class="block">Provides classes used to manage Skin and 
  <a href="https://plantuml.com/skinparam" target="_top">
  Skinparameter</a>.</div>
 </div>
-<div class="col-first even-row-color"><a href="#net.sourceforge.plantuml.svg.parser">net.sourceforge.plantuml.svg.parser</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#net.sourceforge.plantuml.svg.parser">net.sourceforge.plantuml.svg.parser</a></div>
+<div class="col-last odd-row-color">
 <div class="block">SVG sprite parsing support.</div>
 </div>
 </div>
@@ -108,6 +114,29 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color"><span class="type-name-label">WithSprite.</span><code><a href="../../../WithSprite.html#addSprite(java.lang.String,net.sourceforge.plantuml.klimt.sprite.Sprite)" class="member-name-link">addSprite</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="../Sprite.html" title="interface in net.sourceforge.plantuml.klimt.sprite">Sprite</a>&nbsp;sprite)</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="net.sourceforge.plantuml.command">
+<h2>Uses of <a href="../Sprite.html" title="interface in net.sourceforge.plantuml.klimt.sprite">Sprite</a> in <a href="../../../command/package-summary.html">net.sourceforge.plantuml.command</a></h2>
+<div class="caption"><span>Methods in <a href="../../../command/package-summary.html">net.sourceforge.plantuml.command</a> that return <a href="../Sprite.html" title="interface in net.sourceforge.plantuml.klimt.sprite">Sprite</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static <a href="../Sprite.html" title="interface in net.sourceforge.plantuml.klimt.sprite">Sprite</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CommandFactorySprite.</span><code><a href="../../../command/CommandFactorySprite.html#buildSprite(java.lang.String,java.lang.String,java.lang.String,boolean,boolean,java.util.List)" class="member-name-link">buildSprite</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;width,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;height,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;levels,
+ boolean&nbsp;compressed,
+ boolean&nbsp;color,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;strings)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Decodes the data of a sprite, as declared by
+ <code>sprite $name [WIDTHxHEIGHT/LEVELS] {...}</code> (or with
+ <code>LEVELSz</code>, or <code>color</code>).</div>
+</div>
 </div>
 </section>
 </li>
@@ -217,6 +246,20 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color"><code><a href="../Sprite.html" title="interface in net.sourceforge.plantuml.klimt.sprite">Sprite</a></code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">Stdlib.</span><code><a href="../../../preproc/Stdlib.html#readSvgSprite(java.lang.String)" class="member-name-link">readSvgSprite</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>static <a href="../Sprite.html" title="interface in net.sourceforge.plantuml.klimt.sprite">Sprite</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">StdlibSpritesTeaVM.</span><code><a href="../../../preproc/StdlibSpritesTeaVM.html#sprite(net.sourceforge.plantuml.nio.PathSystem,java.lang.String,java.lang.String)" class="member-name-link">sprite</a><wbr>(<a href="../../../nio/PathSystem.html" title="class in net.sourceforge.plantuml.nio">PathSystem</a>&nbsp;pathSystem,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;lib,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;exported)</code></div>
+<div class="col-last even-row-color">
+<div class="block"><code>sprite $x #lib#file:name</code>.</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="../Sprite.html" title="interface in net.sourceforge.plantuml.klimt.sprite">Sprite</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">StdlibSpritesTeaVM.</span><code><a href="../../../preproc/StdlibSpritesTeaVM.html#svgSprite(net.sourceforge.plantuml.nio.PathSystem,java.lang.String,java.lang.String)" class="member-name-link">svgSprite</a><wbr>(<a href="../../../nio/PathSystem.html" title="class in net.sourceforge.plantuml.nio">PathSystem</a>&nbsp;pathSystem,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;lib,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;exported)</code></div>
+<div class="col-last odd-row-color">
+<div class="block"><code>sprite $x :lib:file:name</code>.</div>
+</div>
 </div>
 </section>
 </li>

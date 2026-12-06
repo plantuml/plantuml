@@ -174,6 +174,13 @@ class PortableImageTeaVM implements PortableImage {
 <span class="nc" id="L174">		return copy;</span>
 	}
 
+	public String toPngDataUrlLossless() {
+<span class="nc bnc" id="L178" title="All 4 branches missed.">		if (pngDataUrl != null || TeaVM.isC())</span>
+<span class="nc" id="L179">			return toPngDataUrl();</span>
+<span class="nc" id="L180">		return &quot;data:image/png;base64,&quot;</span>
+<span class="nc" id="L181">				+ new String(Base64Coder.encode(PngEncoderLossless.encode(pixels, width, height, false)));</span>
+	}
+
 	/**
 	 * Converts this image to a PNG data URL using browser's canvas API. Creates an
 	 * offscreen canvas, writes pixels via ImageData, and exports as PNG.
@@ -181,20 +188,20 @@ class PortableImageTeaVM implements PortableImage {
 	 * @return PNG data URL string (data:image/png;base64,...)
 	 */
 	public String toPngDataUrl() {
-<span class="nc bnc" id="L184" title="All 2 branches missed.">		if (pngDataUrl != null)</span>
-<span class="nc" id="L185">			return pngDataUrl;</span>
+<span class="nc bnc" id="L191" title="All 2 branches missed.">		if (pngDataUrl != null)</span>
+<span class="nc" id="L192">			return pngDataUrl;</span>
 
-<span class="nc bnc" id="L187" title="All 2 branches missed.">		if (TeaVM.isC())</span>
-<span class="nc" id="L188">			return &quot;data:image/png;base64,&quot;</span>
-<span class="nc" id="L189">					+ new String(Base64Coder.encode(PngImageC.encode(pixels, width, height, false)));</span>
+<span class="nc bnc" id="L194" title="All 2 branches missed.">		if (TeaVM.isC())</span>
+<span class="nc" id="L195">			return &quot;data:image/png;base64,&quot;</span>
+<span class="nc" id="L196">					+ new String(Base64Coder.encode(PngImageC.encode(pixels, width, height, false)));</span>
 
-<span class="nc" id="L191">		HTMLDocument doc = HTMLDocument.current();</span>
-<span class="nc" id="L192">		HTMLCanvasElement canvas = (HTMLCanvasElement) doc.createElement(&quot;canvas&quot;);</span>
-<span class="nc" id="L193">		canvas.setWidth(width);</span>
-<span class="nc" id="L194">		canvas.setHeight(height);</span>
+<span class="nc" id="L198">		HTMLDocument doc = HTMLDocument.current();</span>
+<span class="nc" id="L199">		HTMLCanvasElement canvas = (HTMLCanvasElement) doc.createElement(&quot;canvas&quot;);</span>
+<span class="nc" id="L200">		canvas.setWidth(width);</span>
+<span class="nc" id="L201">		canvas.setHeight(height);</span>
 
-<span class="nc" id="L196">		CanvasRenderingContext2D ctx = (CanvasRenderingContext2D) canvas.getContext(&quot;2d&quot;);</span>
-<span class="nc" id="L197">		ImageData imageData = ctx.createImageData(width, height);</span>
+<span class="nc" id="L203">		CanvasRenderingContext2D ctx = (CanvasRenderingContext2D) canvas.getContext(&quot;2d&quot;);</span>
+<span class="nc" id="L204">		ImageData imageData = ctx.createImageData(width, height);</span>
 
 		// Convert ARGB (0xAARRGGBB) to RGBA bytes in a plain Java array first, then
 		// hand the whole buffer to JavaScript in ONE call. Writing the pixels one
@@ -202,19 +209,19 @@ class PortableImageTeaVM implements PortableImage {
 		// Java -&gt; JS call per byte: cheap with the JS backend, but on the Wasm GC
 		// backend every such call crosses the Wasm/JS boundary, i.e. millions of
 		// crossings for a single large image.
-<span class="nc" id="L205">		final byte[] rgba = new byte[pixels.length * 4];</span>
-<span class="nc" id="L206">		int p = 0;</span>
-<span class="nc bnc" id="L207" title="All 2 branches missed.">		for (int i = 0; i &lt; pixels.length; i++) {</span>
-<span class="nc" id="L208">			final int c = pixels[i];</span>
-<span class="nc" id="L209">			rgba[p++] = (byte) (c &gt;&gt;&gt; 16); // r</span>
-<span class="nc" id="L210">			rgba[p++] = (byte) (c &gt;&gt;&gt; 8); // g</span>
-<span class="nc" id="L211">			rgba[p++] = (byte) c; // b</span>
-<span class="nc" id="L212">			rgba[p++] = (byte) (c &gt;&gt;&gt; 24); // a</span>
+<span class="nc" id="L212">		final byte[] rgba = new byte[pixels.length * 4];</span>
+<span class="nc" id="L213">		int p = 0;</span>
+<span class="nc bnc" id="L214" title="All 2 branches missed.">		for (int i = 0; i &lt; pixels.length; i++) {</span>
+<span class="nc" id="L215">			final int c = pixels[i];</span>
+<span class="nc" id="L216">			rgba[p++] = (byte) (c &gt;&gt;&gt; 16); // r</span>
+<span class="nc" id="L217">			rgba[p++] = (byte) (c &gt;&gt;&gt; 8); // g</span>
+<span class="nc" id="L218">			rgba[p++] = (byte) c; // b</span>
+<span class="nc" id="L219">			rgba[p++] = (byte) (c &gt;&gt;&gt; 24); // a</span>
 		}
-<span class="nc" id="L214">		copyRgba(imageData.getData(), Int8Array.copyFromJavaArray(rgba));</span>
+<span class="nc" id="L221">		copyRgba(imageData.getData(), Int8Array.copyFromJavaArray(rgba));</span>
 
-<span class="nc" id="L216">		ctx.putImageData(imageData, 0, 0);</span>
-<span class="nc" id="L217">		return canvasToDataUrl(canvas);</span>
+<span class="nc" id="L223">		ctx.putImageData(imageData, 0, 0);</span>
+<span class="nc" id="L224">		return canvasToDataUrl(canvas);</span>
 	}
 
 	/**
@@ -235,110 +242,36 @@ class PortableImageTeaVM implements PortableImage {
 	 * @return a new scaled PortableImage
 	 */
 	public PortableImage scale(double scaleFactor, int interpolationType) {
-<span class="nc" id="L238">		final int dstW = (int) Math.round(width * scaleFactor);</span>
-<span class="nc" id="L239">		final int dstH = (int) Math.round(height * scaleFactor);</span>
+<span class="nc" id="L245">		final int dstW = (int) Math.round(width * scaleFactor);</span>
+<span class="nc" id="L246">		final int dstH = (int) Math.round(height * scaleFactor);</span>
 
-<span class="nc bnc" id="L241" title="All 4 branches missed.">		if (dstW &lt;= 0 || dstH &lt;= 0)</span>
-<span class="nc" id="L242">			return new PortableImageTeaVM(1, 1, imageType);</span>
+<span class="nc bnc" id="L248" title="All 4 branches missed.">		if (dstW &lt;= 0 || dstH &lt;= 0)</span>
+<span class="nc" id="L249">			return new PortableImageTeaVM(1, 1, imageType);</span>
 
-<span class="nc" id="L244">		final int[] dstPixels = new int[dstW * dstH];</span>
+<span class="nc" id="L251">		final int[] dstPixels = new int[dstW * dstH];</span>
 
-		// The C build gets the same pixels as AffineTransformOp on the JVM (see MlibAffine).
-		// TeaVM.isC() is folded at compile time, so MlibAffine is left out of the JavaScript
-		// build: it made plantuml.js fail with &quot;Uncaught SyntaxError: Unexpected number&quot;.
-<span class="nc bnc" id="L249" title="All 2 branches missed.">		if (TeaVM.isC()) {</span>
-<span class="nc bnc" id="L250" title="All 2 branches missed.">			if (interpolationType == 2)</span>
-<span class="nc" id="L251">				MlibAffine.bilinear(pixels, width, height, dstPixels, dstW, dstH, scaleFactor);</span>
-			else
-<span class="nc" id="L253">				MlibAffine.nearest(pixels, width, height, dstPixels, dstW, dstH, scaleFactor);</span>
-		} else {
-<span class="nc bnc" id="L255" title="All 2 branches missed.">			if (interpolationType == 2)</span>
-<span class="nc" id="L256">				scaleBilinear(pixels, width, height, dstPixels, dstW, dstH);</span>
-			else
-<span class="nc" id="L258">				scaleNearestNeighbor(pixels, width, height, dstPixels, dstW, dstH);</span>
-		}
+		// Same pixels as AffineTransformOp on the JVM (see MlibAffine)
+<span class="nc bnc" id="L254" title="All 2 branches missed.">		if (interpolationType == 2)</span>
+<span class="nc" id="L255">			MlibAffine.bilinear(pixels, width, height, dstPixels, dstW, dstH, scaleFactor);</span>
+		else
+<span class="nc" id="L257">			MlibAffine.nearest(pixels, width, height, dstPixels, dstW, dstH, scaleFactor);</span>
 
-<span class="nc" id="L261">		return new PortableImageTeaVM(dstW, dstH, imageType, dstPixels);</span>
-	}
-
-	/**
-	 * Nearest-neighbor scaling - fast but can be blocky.
-	 */
-	private static void scaleNearestNeighbor(int[] src, int srcW, int srcH, int[] dst, int dstW, int dstH) {
-<span class="nc bnc" id="L268" title="All 2 branches missed.">		for (int y = 0; y &lt; dstH; y++) {</span>
-<span class="nc" id="L269">			final int srcY = y * srcH / dstH;</span>
-<span class="nc bnc" id="L270" title="All 2 branches missed.">			for (int x = 0; x &lt; dstW; x++) {</span>
-<span class="nc" id="L271">				final int srcX = x * srcW / dstW;</span>
-<span class="nc" id="L272">				dst[y * dstW + x] = src[srcY * srcW + srcX];</span>
-			}
-		}
-<span class="nc" id="L275">	}</span>
-
-	/**
-	 * Bilinear interpolation scaling - smoother results.
-	 */
-	private static void scaleBilinear(int[] src, int srcW, int srcH, int[] dst, int dstW, int dstH) {
-<span class="nc" id="L281">		final double xRatio = (double) (srcW - 1) / dstW;</span>
-<span class="nc" id="L282">		final double yRatio = (double) (srcH - 1) / dstH;</span>
-
-<span class="nc bnc" id="L284" title="All 2 branches missed.">		for (int y = 0; y &lt; dstH; y++) {</span>
-<span class="nc" id="L285">			final double srcYf = y * yRatio;</span>
-<span class="nc" id="L286">			final int y0 = (int) srcYf;</span>
-<span class="nc" id="L287">			final int y1 = Math.min(y0 + 1, srcH - 1);</span>
-<span class="nc" id="L288">			final double yFrac = srcYf - y0;</span>
-
-<span class="nc bnc" id="L290" title="All 2 branches missed.">			for (int x = 0; x &lt; dstW; x++) {</span>
-<span class="nc" id="L291">				final double srcXf = x * xRatio;</span>
-<span class="nc" id="L292">				final int x0 = (int) srcXf;</span>
-<span class="nc" id="L293">				final int x1 = Math.min(x0 + 1, srcW - 1);</span>
-<span class="nc" id="L294">				final double xFrac = srcXf - x0;</span>
-
-				// Get 4 neighboring pixels
-<span class="nc" id="L297">				final int c00 = src[y0 * srcW + x0];</span>
-<span class="nc" id="L298">				final int c10 = src[y0 * srcW + x1];</span>
-<span class="nc" id="L299">				final int c01 = src[y1 * srcW + x0];</span>
-<span class="nc" id="L300">				final int c11 = src[y1 * srcW + x1];</span>
-
-				// Interpolate each channel
-<span class="nc" id="L303">				final int a = interpolateChannel(c00, c10, c01, c11, xFrac, yFrac, 24);</span>
-<span class="nc" id="L304">				final int r = interpolateChannel(c00, c10, c01, c11, xFrac, yFrac, 16);</span>
-<span class="nc" id="L305">				final int g = interpolateChannel(c00, c10, c01, c11, xFrac, yFrac, 8);</span>
-<span class="nc" id="L306">				final int b = interpolateChannel(c00, c10, c01, c11, xFrac, yFrac, 0);</span>
-
-<span class="nc" id="L308">				dst[y * dstW + x] = (a &lt;&lt; 24) | (r &lt;&lt; 16) | (g &lt;&lt; 8) | b;</span>
-			}
-		}
-<span class="nc" id="L311">	}</span>
-
-	/**
-	 * Bilinear interpolation for a single color channel.
-	 */
-	private static int interpolateChannel(int c00, int c10, int c01, int c11, double xFrac, double yFrac, int shift) {
-<span class="nc" id="L317">		final int v00 = (c00 &gt;&gt; shift) &amp; 0xFF;</span>
-<span class="nc" id="L318">		final int v10 = (c10 &gt;&gt; shift) &amp; 0xFF;</span>
-<span class="nc" id="L319">		final int v01 = (c01 &gt;&gt; shift) &amp; 0xFF;</span>
-<span class="nc" id="L320">		final int v11 = (c11 &gt;&gt; shift) &amp; 0xFF;</span>
-
-<span class="nc" id="L322">		final double top = v00 + xFrac * (v10 - v00);</span>
-<span class="nc" id="L323">		final double bottom = v01 + xFrac * (v11 - v01);</span>
-<span class="nc" id="L324">		final double result = top + yFrac * (bottom - top);</span>
-
-<span class="nc" id="L326">		return Math.min(255, Math.max(0, (int) Math.round(result)));</span>
+<span class="nc" id="L259">		return new PortableImageTeaVM(dstW, dstH, imageType, dstPixels);</span>
 	}
 
 	@Override
 	public BufferedImage getBufferedImage() {
-<span class="nc" id="L331">		throw new UnsupportedOperationException(&quot;TEAVM9834&quot;);</span>
+<span class="nc" id="L264">		throw new UnsupportedOperationException(&quot;TEAVM9834&quot;);</span>
 	}
 
 	@Override
 	public Graphics2D createGraphics() {
-<span class="nc" id="L336">		throw new UnsupportedOperationException(&quot;TEAVM9834&quot;);</span>
+<span class="nc" id="L269">		throw new UnsupportedOperationException(&quot;TEAVM9834&quot;);</span>
 	}
 
 	@Override
 	public Graphics getGraphics() {
-<span class="nc" id="L341">		throw new UnsupportedOperationException(&quot;TEAVM9834&quot;);</span>
+<span class="nc" id="L274">		throw new UnsupportedOperationException(&quot;TEAVM9834&quot;);</span>
 	}
 
 }

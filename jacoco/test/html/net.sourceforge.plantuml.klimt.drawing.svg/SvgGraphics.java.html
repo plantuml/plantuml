@@ -1056,151 +1056,152 @@ import net.sourceforge.plantuml.version.Version;
 	}
 
 	private String toBase64(PortableImage image) throws IOException {
-<span class="pc bpc" id="L1059" title="1 of 2 branches missed.">		if (TeaVM.isC()) {</span>
-			// No javax.imageio in the C build: the image is encoded in C
-<span class="nc" id="L1061">			final String url = image.toPngDataUrl();</span>
-<span class="nc" id="L1062">			return url.substring(url.indexOf(',') + 1);</span>
+<span class="pc bpc" id="L1059" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
+			// No javax.imageio in a TeaVM build: the image is encoded in C, or in plain Java
+			// in the browser (PngEncoderLossless), never through a canvas, which loses colors
+<span class="nc" id="L1062">			final String url = image.toPngDataUrlLossless();</span>
+<span class="nc" id="L1063">			return url.substring(url.indexOf(',') + 1);</span>
 		}
-<span class="fc" id="L1064">		final ByteArrayOutputStream baos = new ByteArrayOutputStream();</span>
-<span class="fc" id="L1065">		SImageIO.write(image, &quot;png&quot;, baos);</span>
-<span class="fc" id="L1066">		final byte data[] = baos.toByteArray();</span>
-<span class="fc" id="L1067">		return new String(Base64Coder.encode(data));</span>
+<span class="fc" id="L1065">		final ByteArrayOutputStream baos = new ByteArrayOutputStream();</span>
+<span class="fc" id="L1066">		SImageIO.write(image, &quot;png&quot;, baos);</span>
+<span class="fc" id="L1067">		final byte data[] = baos.toByteArray();</span>
+<span class="fc" id="L1068">		return new String(Base64Coder.encode(data));</span>
 	}
 
 	private String toBase64(String s) {
-<span class="fc" id="L1071">		final byte data[] = s.getBytes(java.nio.charset.StandardCharsets.UTF_8);</span>
-<span class="fc" id="L1072">		return new String(Base64Coder.encode(data));</span>
+<span class="fc" id="L1072">		final byte data[] = s.getBytes(java.nio.charset.StandardCharsets.UTF_8);</span>
+<span class="fc" id="L1073">		return new String(Base64Coder.encode(data));</span>
 	}
 
 	// Shadow
 
-<span class="fc" id="L1077">	private boolean withShadow = false;</span>
+<span class="fc" id="L1078">	private boolean withShadow = false;</span>
 
 	private void manageShadow(double deltaShadow) {
-<span class="fc bfc" id="L1080" title="All 2 branches covered.">		if (deltaShadow != 0) {</span>
-<span class="fc bfc" id="L1081" title="All 2 branches covered.">			if (withShadow == false) {</span>
+<span class="fc bfc" id="L1081" title="All 2 branches covered.">		if (deltaShadow != 0) {</span>
+<span class="fc bfc" id="L1082" title="All 2 branches covered.">			if (withShadow == false) {</span>
 				// &lt;filter id=&quot;f1&quot; x=&quot;0&quot; y=&quot;0&quot; width=&quot;120%&quot; height=&quot;120%&quot;&gt;
-<span class="fc" id="L1083">				final XmlNode filter = document.createElement(&quot;filter&quot;);</span>
-<span class="fc" id="L1084">				filter.setAttribute(&quot;id&quot;, shadowId);</span>
-<span class="fc" id="L1085">				filter.setAttribute(&quot;x&quot;, &quot;-1&quot;);</span>
-<span class="fc" id="L1086">				filter.setAttribute(&quot;y&quot;, &quot;-1&quot;);</span>
-<span class="fc" id="L1087">				filter.setAttribute(&quot;width&quot;, &quot;300%&quot;);</span>
-<span class="fc" id="L1088">				filter.setAttribute(&quot;height&quot;, &quot;300%&quot;);</span>
-<span class="fc" id="L1089">				addFilter(filter, &quot;feGaussianBlur&quot;, &quot;result&quot;, &quot;blurOut&quot;, &quot;stdDeviation&quot;, format(2));</span>
-<span class="fc" id="L1090">				addFilter(filter, &quot;feColorMatrix&quot;, &quot;type&quot;, &quot;matrix&quot;, &quot;in&quot;, &quot;blurOut&quot;, &quot;result&quot;, &quot;blurOut2&quot;, &quot;values&quot;,</span>
+<span class="fc" id="L1084">				final XmlNode filter = document.createElement(&quot;filter&quot;);</span>
+<span class="fc" id="L1085">				filter.setAttribute(&quot;id&quot;, shadowId);</span>
+<span class="fc" id="L1086">				filter.setAttribute(&quot;x&quot;, &quot;-1&quot;);</span>
+<span class="fc" id="L1087">				filter.setAttribute(&quot;y&quot;, &quot;-1&quot;);</span>
+<span class="fc" id="L1088">				filter.setAttribute(&quot;width&quot;, &quot;300%&quot;);</span>
+<span class="fc" id="L1089">				filter.setAttribute(&quot;height&quot;, &quot;300%&quot;);</span>
+<span class="fc" id="L1090">				addFilter(filter, &quot;feGaussianBlur&quot;, &quot;result&quot;, &quot;blurOut&quot;, &quot;stdDeviation&quot;, format(2));</span>
+<span class="fc" id="L1091">				addFilter(filter, &quot;feColorMatrix&quot;, &quot;type&quot;, &quot;matrix&quot;, &quot;in&quot;, &quot;blurOut&quot;, &quot;result&quot;, &quot;blurOut2&quot;, &quot;values&quot;,</span>
 						&quot;0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0&quot;);
-<span class="fc" id="L1092">				addFilter(filter, &quot;feOffset&quot;, &quot;result&quot;, &quot;blurOut3&quot;, &quot;in&quot;, &quot;blurOut2&quot;, &quot;dx&quot;, format(4), &quot;dy&quot;, format(4));</span>
-<span class="fc" id="L1093">				addFilter(filter, &quot;feBlend&quot;, &quot;in&quot;, &quot;SourceGraphic&quot;, &quot;in2&quot;, &quot;blurOut3&quot;, &quot;mode&quot;, &quot;normal&quot;);</span>
-<span class="fc" id="L1094">				defs.appendChild(filter);</span>
+<span class="fc" id="L1093">				addFilter(filter, &quot;feOffset&quot;, &quot;result&quot;, &quot;blurOut3&quot;, &quot;in&quot;, &quot;blurOut2&quot;, &quot;dx&quot;, format(4), &quot;dy&quot;, format(4));</span>
+<span class="fc" id="L1094">				addFilter(filter, &quot;feBlend&quot;, &quot;in&quot;, &quot;SourceGraphic&quot;, &quot;in2&quot;, &quot;blurOut3&quot;, &quot;mode&quot;, &quot;normal&quot;);</span>
+<span class="fc" id="L1095">				defs.appendChild(filter);</span>
 
 			}
-<span class="fc" id="L1097">			withShadow = true;</span>
+<span class="fc" id="L1098">			withShadow = true;</span>
 		}
-<span class="fc" id="L1099">	}</span>
+<span class="fc" id="L1100">	}</span>
 
 	private void addFilter(XmlNode filter, String name, String... data) {
-<span class="pc bpc" id="L1102" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
-<span class="pc bpc" id="L1103" title="1 of 2 branches missed.">			assert data.length % 2 == 0;</span>
-<span class="fc" id="L1104">		final XmlNode elt = document.createElement(name);</span>
-<span class="fc bfc" id="L1105" title="All 2 branches covered.">		for (int i = 0; i &lt; data.length; i += 2)</span>
-<span class="fc" id="L1106">			elt.setAttribute(data[i], data[i + 1]);</span>
+<span class="pc bpc" id="L1103" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
+<span class="pc bpc" id="L1104" title="1 of 2 branches missed.">			assert data.length % 2 == 0;</span>
+<span class="fc" id="L1105">		final XmlNode elt = document.createElement(name);</span>
+<span class="fc bfc" id="L1106" title="All 2 branches covered.">		for (int i = 0; i &lt; data.length; i += 2)</span>
+<span class="fc" id="L1107">			elt.setAttribute(data[i], data[i + 1]);</span>
 
-<span class="fc" id="L1108">		filter.appendChild(elt);</span>
-<span class="fc" id="L1109">	}</span>
+<span class="fc" id="L1109">		filter.appendChild(elt);</span>
+<span class="fc" id="L1110">	}</span>
 
 	private boolean hidden;
 
 	public void setHidden(boolean hidden) {
-<span class="fc" id="L1114">		this.hidden = hidden;</span>
-<span class="fc" id="L1115">	}</span>
+<span class="fc" id="L1115">		this.hidden = hidden;</span>
+<span class="fc" id="L1116">	}</span>
 
 	public static final String META_HEADER = &quot;&lt;!--SRC=[&quot;;
 
 	public static String getMetadataHex(String comment) {
 		try {
-<span class="fc" id="L1121">			final String encoded = TranscoderUtil.getDefaultTranscoderProtected().encode(comment);</span>
-<span class="fc" id="L1122">			return encoded;</span>
-<span class="nc" id="L1123">		} catch (IOException e) {</span>
-<span class="nc" id="L1124">			return &quot;ERROR42&quot;;</span>
+<span class="fc" id="L1122">			final String encoded = TranscoderUtil.getDefaultTranscoderProtected().encode(comment);</span>
+<span class="fc" id="L1123">			return encoded;</span>
+<span class="nc" id="L1124">		} catch (IOException e) {</span>
+<span class="nc" id="L1125">			return &quot;ERROR42&quot;;</span>
 		}
 	}
 
 	public void addCommentMetadata(String metadata) {
 		// https://github.com/plantuml/plantuml/issues/2306
-<span class="fc" id="L1130">		final String signature = getMetadataHex(metadata);</span>
-<span class="fc" id="L1131">		getG().appendProcessingInstruction(&quot;plantuml-src&quot;, signature);</span>
-<span class="fc" id="L1132">	}</span>
+<span class="fc" id="L1131">		final String signature = getMetadataHex(metadata);</span>
+<span class="fc" id="L1132">		getG().appendProcessingInstruction(&quot;plantuml-src&quot;, signature);</span>
+<span class="fc" id="L1133">	}</span>
 
 	public void addComment(String comment) {
-<span class="fc" id="L1135">		getG().appendComment(comment);</span>
-<span class="fc" id="L1136">	}</span>
+<span class="fc" id="L1136">		getG().appendComment(comment);</span>
+<span class="fc" id="L1137">	}</span>
 
 	private static class LinkData {
 		private final String url;
 		private final String title;
 		private final String target;
 
-<span class="fc" id="L1143">		public LinkData(String url, String title, String target) {</span>
+<span class="fc" id="L1144">		public LinkData(String url, String title, String target) {</span>
 			// javascript: security issue
-<span class="pc bpc" id="L1145" title="1 of 2 branches missed.">			if (SecurityUtils.ignoreThisLink(Objects.requireNonNull(url)))</span>
-<span class="nc" id="L1146">				this.url = &quot;&quot;;</span>
+<span class="pc bpc" id="L1146" title="1 of 2 branches missed.">			if (SecurityUtils.ignoreThisLink(Objects.requireNonNull(url)))</span>
+<span class="nc" id="L1147">				this.url = &quot;&quot;;</span>
 			else
-<span class="fc" id="L1148">				this.url = url;</span>
-<span class="fc" id="L1149">			this.title = title;</span>
-<span class="fc" id="L1150">			this.target = target;</span>
-<span class="fc" id="L1151">		}</span>
+<span class="fc" id="L1149">				this.url = url;</span>
+<span class="fc" id="L1150">			this.title = title;</span>
+<span class="fc" id="L1151">			this.target = target;</span>
+<span class="fc" id="L1152">		}</span>
 
-<span class="fc" id="L1153">		private static final Pattern p = Pattern.compile(&quot;\\&lt;U\\+([0-9A-Fa-f]+)\\&gt;&quot;);</span>
+<span class="fc" id="L1154">		private static final Pattern p = Pattern.compile(&quot;\\&lt;U\\+([0-9A-Fa-f]+)\\&gt;&quot;);</span>
 
 		String getXlinkTitle() {
-<span class="pc bpc" id="L1156" title="1 of 2 branches missed.">			if (title == null)</span>
-<span class="nc" id="L1157">				return url;</span>
+<span class="pc bpc" id="L1157" title="1 of 2 branches missed.">			if (title == null)</span>
+<span class="nc" id="L1158">				return url;</span>
 
-<span class="fc" id="L1159">			final Matcher m = p.matcher(title);</span>
-<span class="fc" id="L1160">			final StringBuffer sb = new StringBuffer(); // Can't be switched to StringBuilder in order to support Java 8</span>
-<span class="pc bpc" id="L1161" title="1 of 2 branches missed.">			while (m.find()) {</span>
-<span class="nc" id="L1162">				final String num = m.group(1);</span>
-<span class="nc" id="L1163">				final char c = (char) Integer.parseInt(num, 16);</span>
-<span class="nc" id="L1164">				m.appendReplacement(sb, &quot;&quot; + c);</span>
-<span class="nc" id="L1165">			}</span>
-<span class="fc" id="L1166">			m.appendTail(sb);</span>
+<span class="fc" id="L1160">			final Matcher m = p.matcher(title);</span>
+<span class="fc" id="L1161">			final StringBuffer sb = new StringBuffer(); // Can't be switched to StringBuilder in order to support Java 8</span>
+<span class="pc bpc" id="L1162" title="1 of 2 branches missed.">			while (m.find()) {</span>
+<span class="nc" id="L1163">				final String num = m.group(1);</span>
+<span class="nc" id="L1164">				final char c = (char) Integer.parseInt(num, 16);</span>
+<span class="nc" id="L1165">				m.appendReplacement(sb, &quot;&quot; + c);</span>
+<span class="nc" id="L1166">			}</span>
+<span class="fc" id="L1167">			m.appendTail(sb);</span>
 
-<span class="fc" id="L1168">			return sb.toString().replaceAll(&quot;\\\\n&quot;, &quot;\n&quot;);</span>
+<span class="fc" id="L1169">			return sb.toString().replaceAll(&quot;\\\\n&quot;, &quot;\n&quot;);</span>
 		}
 
 		public void updateAttributesOf(XmlNode element) {
-<span class="fc" id="L1172">			element.setAttribute(&quot;target&quot;, target);</span>
-<span class="fc" id="L1173">			element.setAttribute(XLINK_HREF1, url);</span>
-<span class="fc" id="L1174">			element.setAttribute(XLINK_HREF2, url);</span>
-<span class="fc" id="L1175">			element.setAttribute(&quot;xlink:type&quot;, &quot;simple&quot;);</span>
-<span class="fc" id="L1176">			element.setAttribute(&quot;xlink:actuate&quot;, &quot;onRequest&quot;);</span>
-<span class="fc" id="L1177">			element.setAttribute(&quot;xlink:show&quot;, &quot;new&quot;);</span>
-<span class="fc" id="L1178">			final String title = getXlinkTitle();</span>
-<span class="fc" id="L1179">			element.setAttribute(XLINK_TITLE1, title);</span>
-<span class="fc" id="L1180">			element.setAttribute(XLINK_TITLE2, title);</span>
+<span class="fc" id="L1173">			element.setAttribute(&quot;target&quot;, target);</span>
+<span class="fc" id="L1174">			element.setAttribute(XLINK_HREF1, url);</span>
+<span class="fc" id="L1175">			element.setAttribute(XLINK_HREF2, url);</span>
+<span class="fc" id="L1176">			element.setAttribute(&quot;xlink:type&quot;, &quot;simple&quot;);</span>
+<span class="fc" id="L1177">			element.setAttribute(&quot;xlink:actuate&quot;, &quot;onRequest&quot;);</span>
+<span class="fc" id="L1178">			element.setAttribute(&quot;xlink:show&quot;, &quot;new&quot;);</span>
+<span class="fc" id="L1179">			final String title = getXlinkTitle();</span>
+<span class="fc" id="L1180">			element.setAttribute(XLINK_TITLE1, title);</span>
+<span class="fc" id="L1181">			element.setAttribute(XLINK_TITLE2, title);</span>
 
-<span class="fc" id="L1182">		}</span>
+<span class="fc" id="L1183">		}</span>
 	}
 
-<span class="fc" id="L1185">	private final List&lt;XmlNode&gt; pendingElements = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L1186">	private final List&lt;XmlNode&gt; pendingElements = new ArrayList&lt;&gt;();</span>
 
 	/*
 	 * Note: SVG does not support nested links (&lt;a&gt; within &lt;a&gt;). Thus, we manage
 	 * link openings carefully to ensure only the topmost link remains active at any
 	 * given time.
 	 */
-<span class="fc" id="L1192">	private final List&lt;LinkData&gt; activeLinks = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L1193">	private final List&lt;LinkData&gt; activeLinks = new ArrayList&lt;&gt;();</span>
 
 	/**
 	 * Moves the first pending element (typically a link or group) to the document's
 	 * SVG group.
 	 */
 	private void closeTopPendingElement() {
-<span class="fc" id="L1199">		final XmlNode element = pendingElements.get(0);</span>
-<span class="fc" id="L1200">		pendingElements.remove(0);</span>
-<span class="fc bfc" id="L1201" title="All 2 branches covered.">		if (element.getFirstChild() != null)</span>
-<span class="fc" id="L1202">			getG().appendChild(element);</span>
-<span class="fc" id="L1203">	}</span>
+<span class="fc" id="L1200">		final XmlNode element = pendingElements.get(0);</span>
+<span class="fc" id="L1201">		pendingElements.remove(0);</span>
+<span class="fc bfc" id="L1202" title="All 2 branches covered.">		if (element.getFirstChild() != null)</span>
+<span class="fc" id="L1203">			getG().appendChild(element);</span>
+<span class="fc" id="L1204">	}</span>
 
 	/**
 	 * Closes the most recently opened link if necessary.
@@ -1208,27 +1209,27 @@ import net.sourceforge.plantuml.version.Version;
 	 * Validates state to ensure no nested or invalid link closures occur.
 	 */
 	private void closeTopActiveLinkIfNeeded() {
-<span class="fc bfc" id="L1211" title="All 2 branches covered.">		if (activeLinks.size() &gt; 0) {</span>
-<span class="pc bpc" id="L1212" title="1 of 2 branches missed.">			if (pendingElements.get(0).getTagName().equals(&quot;a&quot;) == false)</span>
-<span class="nc" id="L1213">				throw new IllegalStateException(&quot;Expected top pending element to be a link.&quot;);</span>
+<span class="fc bfc" id="L1212" title="All 2 branches covered.">		if (activeLinks.size() &gt; 0) {</span>
+<span class="pc bpc" id="L1213" title="1 of 2 branches missed.">			if (pendingElements.get(0).getTagName().equals(&quot;a&quot;) == false)</span>
+<span class="nc" id="L1214">				throw new IllegalStateException(&quot;Expected top pending element to be a link.&quot;);</span>
 			// Move active link element to document since it's being closed
-<span class="fc" id="L1215">			closeTopPendingElement();</span>
+<span class="fc" id="L1216">			closeTopPendingElement();</span>
 		}
 
 		// Check for invalid state: no links should remain pending
-<span class="fc bfc" id="L1219" title="All 2 branches covered.">		for (XmlNode elt : pendingElements)</span>
-<span class="pc bpc" id="L1220" title="1 of 2 branches missed.">			if (elt.getTagName().equals(&quot;a&quot;))</span>
-<span class="nc" id="L1221">				throw new IllegalStateException();</span>
+<span class="fc bfc" id="L1220" title="All 2 branches covered.">		for (XmlNode elt : pendingElements)</span>
+<span class="pc bpc" id="L1221" title="1 of 2 branches missed.">			if (elt.getTagName().equals(&quot;a&quot;))</span>
+<span class="nc" id="L1222">				throw new IllegalStateException();</span>
 
-<span class="fc" id="L1223">	}</span>
+<span class="fc" id="L1224">	}</span>
 
 	private void addTopOpenedLinkIfNeeded() {
-<span class="fc bfc" id="L1226" title="All 2 branches covered.">		if (activeLinks.size() &gt; 0) {</span>
-<span class="fc" id="L1227">			final LinkData link = activeLinks.get(0);</span>
-<span class="fc" id="L1228">			pendingElements.add(0, document.createElement(&quot;a&quot;));</span>
-<span class="fc" id="L1229">			link.updateAttributesOf(pendingElements.get(0));</span>
+<span class="fc bfc" id="L1227" title="All 2 branches covered.">		if (activeLinks.size() &gt; 0) {</span>
+<span class="fc" id="L1228">			final LinkData link = activeLinks.get(0);</span>
+<span class="fc" id="L1229">			pendingElements.add(0, document.createElement(&quot;a&quot;));</span>
+<span class="fc" id="L1230">			link.updateAttributesOf(pendingElements.get(0));</span>
 		}
-<span class="fc" id="L1231">	}</span>
+<span class="fc" id="L1232">	}</span>
 
 	/**
 	 * Opens a new link and adds it to the list of active links.
@@ -1240,62 +1241,62 @@ import net.sourceforge.plantuml.version.Version;
 		// https://github.com/plantuml/plantuml/issues/2148
 
 		// Ensure previous active link is closed before opening a new one
-<span class="fc" id="L1243">		closeTopActiveLinkIfNeeded();</span>
-<span class="fc" id="L1244">		activeLinks.add(0, new LinkData(url, title, target));</span>
+<span class="fc" id="L1244">		closeTopActiveLinkIfNeeded();</span>
+<span class="fc" id="L1245">		activeLinks.add(0, new LinkData(url, title, target));</span>
 
 		// Create a new pending link element based on provided details
-<span class="fc" id="L1247">		addTopOpenedLinkIfNeeded();</span>
-<span class="fc" id="L1248">	}</span>
+<span class="fc" id="L1248">		addTopOpenedLinkIfNeeded();</span>
+<span class="fc" id="L1249">	}</span>
 
 	/**
 	 * Closes the currently active link and updates the pending elements
 	 * accordingly.
 	 */
 	public void closeLink() {
-<span class="pc bpc" id="L1255" title="2 of 4 branches missed.">		if (pendingElements.size() == 0 || activeLinks.size() == 0</span>
-<span class="pc bpc" id="L1256" title="1 of 2 branches missed.">				|| pendingElements.get(0).getTagName().equals(&quot;a&quot;) == false)</span>
-<span class="nc" id="L1257">			throw new IllegalStateException(&quot;Attempting to close a link in an invalid state.&quot;);</span>
+<span class="pc bpc" id="L1256" title="2 of 4 branches missed.">		if (pendingElements.size() == 0 || activeLinks.size() == 0</span>
+<span class="pc bpc" id="L1257" title="1 of 2 branches missed.">				|| pendingElements.get(0).getTagName().equals(&quot;a&quot;) == false)</span>
+<span class="nc" id="L1258">			throw new IllegalStateException(&quot;Attempting to close a link in an invalid state.&quot;);</span>
 
 		// Close active link properly
-<span class="fc" id="L1260">		closeTopActiveLinkIfNeeded();</span>
-<span class="fc" id="L1261">		activeLinks.remove(0);</span>
+<span class="fc" id="L1261">		closeTopActiveLinkIfNeeded();</span>
+<span class="fc" id="L1262">		activeLinks.remove(0);</span>
 
 		// Re-create pending link element if necessary
-<span class="fc" id="L1264">		addTopOpenedLinkIfNeeded();</span>
+<span class="fc" id="L1265">		addTopOpenedLinkIfNeeded();</span>
 
-<span class="fc" id="L1266">	}</span>
+<span class="fc" id="L1267">	}</span>
 
 	/**
 	 * Closes the current SVG group element.
 	 */
 	public void closeGroup() {
-<span class="pc bpc" id="L1272" title="1 of 2 branches missed.">		if (pendingElements.size() == 0)</span>
-<span class="nc" id="L1273">			throw new IllegalStateException();</span>
+<span class="pc bpc" id="L1273" title="1 of 2 branches missed.">		if (pendingElements.size() == 0)</span>
+<span class="nc" id="L1274">			throw new IllegalStateException();</span>
 
 		// Ensure any active links are closed first
-<span class="fc" id="L1276">		closeTopActiveLinkIfNeeded();</span>
+<span class="fc" id="L1277">		closeTopActiveLinkIfNeeded();</span>
 
-<span class="fc" id="L1278">		closeTopPendingElement();</span>
+<span class="fc" id="L1279">		closeTopPendingElement();</span>
 
 		// Restore link state after closing group if needed
-<span class="fc" id="L1281">		addTopOpenedLinkIfNeeded();</span>
-<span class="fc" id="L1282">	}</span>
+<span class="fc" id="L1282">		addTopOpenedLinkIfNeeded();</span>
+<span class="fc" id="L1283">	}</span>
 
 	public void startGroup(Map&lt;UGroupType, String&gt; typeIdents) {
-<span class="pc bpc" id="L1285" title="1 of 2 branches missed.">		if (typeIdents.isEmpty())</span>
-<span class="nc" id="L1286">			throw new IllegalArgumentException();</span>
+<span class="pc bpc" id="L1286" title="1 of 2 branches missed.">		if (typeIdents.isEmpty())</span>
+<span class="nc" id="L1287">			throw new IllegalArgumentException();</span>
 
 		// Close any active link before starting a new group
-<span class="fc" id="L1289">		closeTopActiveLinkIfNeeded();</span>
+<span class="fc" id="L1290">		closeTopActiveLinkIfNeeded();</span>
 
-<span class="fc" id="L1291">		pendingElements.add(0, document.createElement(&quot;g&quot;));</span>
-<span class="fc bfc" id="L1292" title="All 2 branches covered.">		for (Map.Entry&lt;UGroupType, String&gt; entry : typeIdents.entrySet())</span>
-<span class="fc" id="L1293">			document.applyGroupAttribute(pendingElements.get(0), entry.getKey(), entry.getValue());</span>
+<span class="fc" id="L1292">		pendingElements.add(0, document.createElement(&quot;g&quot;));</span>
+<span class="fc bfc" id="L1293" title="All 2 branches covered.">		for (Map.Entry&lt;UGroupType, String&gt; entry : typeIdents.entrySet())</span>
+<span class="fc" id="L1294">			document.applyGroupAttribute(pendingElements.get(0), entry.getKey(), entry.getValue());</span>
 
 		// Restore link state after group creation if needed
-<span class="fc" id="L1296">		addTopOpenedLinkIfNeeded();</span>
+<span class="fc" id="L1297">		addTopOpenedLinkIfNeeded();</span>
 
-<span class="fc" id="L1298">	}</span>
+<span class="fc" id="L1299">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

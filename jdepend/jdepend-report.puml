@@ -1454,7 +1454,7 @@ Total Classes: 1
 "net.sourceforge.plantuml.elk.proxy.graph.util" --> "net.sourceforge.plantuml.elk.proxy"
 "net.sourceforge.plantuml.elk.proxy.graph.util" --> "net.sourceforge.plantuml.elk.proxy.graph"
 
-class "net.sourceforge.plantuml.emoji" %lighten("red", 87) {
+class "net.sourceforge.plantuml.emoji" %lighten("red", 93) {
 Total Classes: 5
 }
 "net.sourceforge.plantuml.emoji" --> "java.lang"
@@ -2001,12 +2001,15 @@ Total Classes: 21
 "net.sourceforge.plantuml.klimt" --> "net.sourceforge.plantuml.teavm"
 "net.sourceforge.plantuml.klimt" --> "net.sourceforge.plantuml.utils"
 
-class "net.sourceforge.plantuml.klimt.awt" %lighten("red", 37) {
-Total Classes: 4
+class "net.sourceforge.plantuml.klimt.awt" %lighten("red", 39) {
+Total Classes: 5
 }
 "net.sourceforge.plantuml.klimt.awt" --> "java.awt"
 "net.sourceforge.plantuml.klimt.awt" --> "java.awt.image"
+"net.sourceforge.plantuml.klimt.awt" --> "java.io"
 "net.sourceforge.plantuml.klimt.awt" --> "java.lang"
+"net.sourceforge.plantuml.klimt.awt" --> "java.nio.charset"
+"net.sourceforge.plantuml.klimt.awt" --> "java.util.zip"
 "net.sourceforge.plantuml.klimt.awt" --> "net.sourceforge.plantuml.teavm"
 
 class "net.sourceforge.plantuml.klimt.color" %lighten("red", 13) {
@@ -2754,8 +2757,8 @@ Total Classes: 5
 "net.sourceforge.plantuml.posimo" --> "net.sourceforge.plantuml.style"
 "net.sourceforge.plantuml.posimo" --> "net.sourceforge.plantuml.utils"
 
-class "net.sourceforge.plantuml.preproc" %lighten("red", 37) {
-Total Classes: 17
+class "net.sourceforge.plantuml.preproc" %lighten("red", 36) {
+Total Classes: 18
 }
 "net.sourceforge.plantuml.preproc" --> "java.io"
 "net.sourceforge.plantuml.preproc" --> "java.lang"
@@ -3389,6 +3392,7 @@ Total Classes: 13
 "net.sourceforge.plantuml.teavm.c" --> "net.sourceforge.plantuml.descdiagram"
 "net.sourceforge.plantuml.teavm.c" --> "net.sourceforge.plantuml.ebnf"
 "net.sourceforge.plantuml.teavm.c" --> "net.sourceforge.plantuml.eggs"
+"net.sourceforge.plantuml.teavm.c" --> "net.sourceforge.plantuml.emoji"
 "net.sourceforge.plantuml.teavm.c" --> "net.sourceforge.plantuml.error"
 "net.sourceforge.plantuml.teavm.c" --> "net.sourceforge.plantuml.explain"
 "net.sourceforge.plantuml.teavm.c" --> "net.sourceforge.plantuml.filesdiagram"
@@ -3648,7 +3652,7 @@ Total Classes: 21
 "net.sourceforge.plantuml.utils" --> "net.sourceforge.plantuml.teavm"
 "net.sourceforge.plantuml.utils" --> "net.sourceforge.plantuml.text"
 
-class "net.sourceforge.plantuml.version" %lighten("red", 89) {
+class "net.sourceforge.plantuml.version" %lighten("red", 90) {
 Total Classes: 7
 }
 "net.sourceforge.plantuml.version" --> "java.io"
@@ -3664,6 +3668,7 @@ Total Classes: 7
 "net.sourceforge.plantuml.version" --> "net.sourceforge.plantuml.klimt.geom"
 "net.sourceforge.plantuml.version" --> "net.sourceforge.plantuml.klimt.shape"
 "net.sourceforge.plantuml.version" --> "net.sourceforge.plantuml.preproc"
+"net.sourceforge.plantuml.version" --> "net.sourceforge.plantuml.teavm"
 "net.sourceforge.plantuml.version" --> "net.sourceforge.plantuml.text"
 "net.sourceforge.plantuml.version" --> "net.sourceforge.plantuml.utils"
 

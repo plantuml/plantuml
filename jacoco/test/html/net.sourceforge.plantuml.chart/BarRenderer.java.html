@@ -532,7 +532,7 @@ public class BarRenderer {
 
 	private String formatValue(double value) {
 <span class="pc bpc" id="L534" title="3 of 4 branches missed.">		if (Math.abs(value) &lt; 0.01 &amp;&amp; value != 0)</span>
-<span class="nc" id="L535">			return String.format(Locale.ROOT, &quot;%.2e&quot;, value);</span>
+<span class="nc" id="L535">			return ChartTicks.formatScientific(value);</span>
 <span class="pc bpc" id="L536" title="1 of 2 branches missed.">		if (value == (long) value)</span>
 <span class="fc" id="L537">			return String.format(Locale.ROOT, &quot;%d&quot;, (long) value);</span>
 <span class="nc" id="L538">		return String.format(Locale.ROOT, &quot;%.2f&quot;, value);</span>

@@ -169,7 +169,7 @@ public final class ChartTicks {
 	 */
 	public static String formatValue(double value) {
 <span class="fc bfc" id="L171" title="All 4 branches covered.">		if (Math.abs(value) &lt; 0.01 &amp;&amp; value != 0)</span>
-<span class="fc" id="L172">			return String.format(Locale.ROOT, &quot;%.2e&quot;, value);</span>
+<span class="fc" id="L172">			return formatScientific(value);</span>
 <span class="fc bfc" id="L173" title="All 2 branches covered.">		if (value == (long) value)</span>
 <span class="fc" id="L174">			return String.format(Locale.ROOT, &quot;%d&quot;, (long) value);</span>
 <span class="fc" id="L175">		return String.format(Locale.ROOT, &quot;%.2f&quot;, value).replaceAll(&quot;0+$&quot;, &quot;&quot;);</span>
@@ -178,10 +178,64 @@ public final class ChartTicks {
 	// A value on a numeric h-axis: one decimal at most
 	private static String formatNumericValue(double value) {
 <span class="pc bpc" id="L180" title="1 of 4 branches missed.">		if (Math.abs(value) &lt; 0.01 &amp;&amp; value != 0)</span>
-<span class="nc" id="L181">			return String.format(Locale.ROOT, &quot;%.2e&quot;, value);</span>
+<span class="nc" id="L181">			return formatScientific(value);</span>
 <span class="fc bfc" id="L182" title="All 2 branches covered.">		if (value == (long) value)</span>
 <span class="fc" id="L183">			return String.format(Locale.ROOT, &quot;%d&quot;, (long) value);</span>
 <span class="fc" id="L184">		return String.format(Locale.ROOT, &quot;%.1f&quot;, value);</span>
+	}
+
+	/**
+	 * The text of {@code formatScientific(value)} for a finite value:
+	 * three significant digits and a signed exponent of at least two digits (1.25e-03,
+	 * 4.90e-324). The String.format of TeaVM (C, JS and Wasm builds) has no {@code %e},
+	 * so the digits are taken from Double.toString and rounded half up, as the JVM's
+	 * Formatter does.
+	 */
+	public static String formatScientific(double value) {
+<span class="fc" id="L195">		final StringBuilder sb = new StringBuilder();</span>
+<span class="fc bfc" id="L196" title="All 2 branches covered.">		if (value &lt; 0)</span>
+<span class="fc" id="L197">			sb.append('-');</span>
+		// &quot;0.00125&quot;, &quot;1.25E-4&quot;, &quot;4.9E-324&quot;, &quot;123.0&quot;
+<span class="fc" id="L199">		final String text = Double.toString(Math.abs(value));</span>
+<span class="fc" id="L200">		final int e = text.indexOf('E');</span>
+<span class="fc bfc" id="L201" title="All 2 branches covered.">		final String mantissa = e &lt; 0 ? text : text.substring(0, e);</span>
+<span class="fc bfc" id="L202" title="All 2 branches covered.">		int exponent = e &lt; 0 ? 0 : Integer.parseInt(text.substring(e + 1));</span>
+<span class="fc" id="L203">		final int dot = mantissa.indexOf('.');</span>
+<span class="pc bpc" id="L204" title="1 of 2 branches missed.">		exponent += (dot &lt; 0 ? mantissa.length() : dot) - 1;</span>
+<span class="fc" id="L205">		String digits = mantissa.replace(&quot;.&quot;, &quot;&quot;);</span>
+<span class="fc" id="L206">		int lead = 0;</span>
+<span class="fc bfc" id="L207" title="All 4 branches covered.">		while (lead &lt; digits.length() - 1 &amp;&amp; digits.charAt(lead) == '0') {</span>
+<span class="fc" id="L208">			lead++;</span>
+<span class="fc" id="L209">			exponent--;</span>
+		}
+<span class="fc" id="L211">		digits = digits.substring(lead);</span>
+
+<span class="fc" id="L213">		final int[] kept = new int[3];</span>
+<span class="fc bfc" id="L214" title="All 2 branches covered.">		for (int i = 0; i &lt; kept.length; i++)</span>
+<span class="fc bfc" id="L215" title="All 2 branches covered.">			kept[i] = i &lt; digits.length() ? digits.charAt(i) - '0' : 0;</span>
+<span class="fc bfc" id="L216" title="All 4 branches covered.">		if (digits.length() &gt; kept.length &amp;&amp; digits.charAt(kept.length) &gt;= '5') {</span>
+<span class="fc" id="L217">			int i = kept.length - 1;</span>
+<span class="fc bfc" id="L218" title="All 2 branches covered.">			while (i &gt;= 0) {</span>
+<span class="fc" id="L219">				kept[i]++;</span>
+<span class="fc bfc" id="L220" title="All 2 branches covered.">				if (kept[i] &lt; 10)</span>
+<span class="fc" id="L221">					break;</span>
+<span class="fc" id="L222">				kept[i] = 0;</span>
+<span class="fc" id="L223">				i--;</span>
+			}
+<span class="fc bfc" id="L225" title="All 2 branches covered.">			if (i &lt; 0) {</span>
+				// 9.995 -&gt; 10.0: one more power of ten
+<span class="fc" id="L227">				kept[0] = 1;</span>
+<span class="fc" id="L228">				exponent++;</span>
+			}
+		}
+
+<span class="fc" id="L232">		sb.append(kept[0]).append('.').append(kept[1]).append(kept[2]).append('e');</span>
+<span class="fc bfc" id="L233" title="All 2 branches covered.">		sb.append(exponent &lt; 0 ? '-' : '+');</span>
+<span class="fc" id="L234">		final int abs = Math.abs(exponent);</span>
+<span class="fc bfc" id="L235" title="All 2 branches covered.">		if (abs &lt; 10)</span>
+<span class="fc" id="L236">			sb.append('0');</span>
+<span class="fc" id="L237">		sb.append(abs);</span>
+<span class="fc" id="L238">		return sb.toString();</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

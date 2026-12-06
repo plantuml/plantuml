@@ -204,112 +204,122 @@ public final class DotParser {
 
 	private DotAttributes attrListOptional() throws DotSyntaxException {
 <span class="fc" id="L206">		final DotAttributes result = new DotAttributes();</span>
-<span class="fc bfc" id="L207" title="All 2 branches covered.">		while (accept(DotTokenType.LBRACKET)) {</span>
-<span class="fc bfc" id="L208" title="All 2 branches covered.">			while (accept(DotTokenType.RBRACKET) == false) {</span>
-<span class="pc bpc" id="L209" title="1 of 2 branches missed.">				if (at(DotTokenType.ID) == false)</span>
-<span class="nc" id="L210">					throw error(&quot;Expected an attribute name but found &quot; + peek().describe(), peek());</span>
-<span class="fc" id="L211">				final String name = readId().getText();</span>
+		// One flat loop, on purpose: written as two nested while (the inner one
+		// reading the attributes of one [...]), the JavaScript build of TeaVM sent
+		// the inner loop back to the outer accept('[') after the first attribute,
+		// so that the ']' was never read (&quot;Unexpected ']'&quot; for any attribute list).
+<span class="fc" id="L211">		boolean inList = false;</span>
+		while (true) {
+<span class="fc bfc" id="L213" title="All 2 branches covered.">			if (inList == false) {</span>
+<span class="fc bfc" id="L214" title="All 2 branches covered.">				if (accept(DotTokenType.LBRACKET) == false)</span>
+<span class="fc" id="L215">					return result;</span>
+<span class="fc" id="L216">				inList = true;</span>
+<span class="fc bfc" id="L217" title="All 2 branches covered.">			} else if (accept(DotTokenType.RBRACKET)) {</span>
+<span class="fc" id="L218">				inList = false;</span>
+			} else {
+<span class="pc bpc" id="L220" title="1 of 2 branches missed.">				if (at(DotTokenType.ID) == false)</span>
+<span class="nc" id="L221">					throw error(&quot;Expected an attribute name but found &quot; + peek().describe(), peek());</span>
+<span class="fc" id="L222">				final String name = readId().getText();</span>
 				final DotValue value;
-<span class="fc bfc" id="L213" title="All 2 branches covered.">				if (accept(DotTokenType.EQUAL))</span>
-<span class="fc" id="L214">					value = readValue();</span>
+<span class="fc bfc" id="L224" title="All 2 branches covered.">				if (accept(DotTokenType.EQUAL))</span>
+<span class="fc" id="L225">					value = readValue();</span>
 				else
-<span class="fc" id="L216">					value = DotValue.TRUE;</span>
-<span class="fc" id="L217">				result.put(name, value);</span>
-<span class="fc bfc" id="L218" title="All 2 branches covered.">				if (accept(DotTokenType.SEMICOLON) == false)</span>
-<span class="fc" id="L219">					accept(DotTokenType.COMMA);</span>
-<span class="fc" id="L220">			}</span>
+<span class="fc" id="L227">					value = DotValue.TRUE;</span>
+<span class="fc" id="L228">				result.put(name, value);</span>
+<span class="fc bfc" id="L229" title="All 2 branches covered.">				if (accept(DotTokenType.SEMICOLON) == false)</span>
+<span class="fc" id="L230">					accept(DotTokenType.COMMA);</span>
+<span class="fc" id="L231">			}</span>
 		}
-<span class="fc" id="L222">		return result;</span>
 	}
 
 	private DotSubgraph subgraph() throws DotSyntaxException {
-<span class="fc" id="L226">		String id = null;</span>
-<span class="fc bfc" id="L227" title="All 2 branches covered.">		if (accept(DotTokenType.SUBGRAPH)) {</span>
-<span class="pc bpc" id="L228" title="1 of 2 branches missed.">			if (at(DotTokenType.ID))</span>
-<span class="fc" id="L229">				id = readId().getText();</span>
+<span class="fc" id="L236">		String id = null;</span>
+<span class="fc bfc" id="L237" title="All 2 branches covered.">		if (accept(DotTokenType.SUBGRAPH)) {</span>
+<span class="pc bpc" id="L238" title="1 of 2 branches missed.">			if (at(DotTokenType.ID))</span>
+<span class="fc" id="L239">				id = readId().getText();</span>
 		}
-<span class="fc" id="L231">		expect(DotTokenType.LBRACE, &quot;'{'&quot;);</span>
-<span class="fc" id="L232">		final DotSubgraph result = builder.openSubgraph(id);</span>
-<span class="fc" id="L233">		stmtList();</span>
-<span class="fc" id="L234">		expect(DotTokenType.RBRACE, &quot;'}'&quot;);</span>
-<span class="fc" id="L235">		builder.closeSubgraph();</span>
-<span class="fc" id="L236">		return result;</span>
+<span class="fc" id="L241">		expect(DotTokenType.LBRACE, &quot;'{'&quot;);</span>
+<span class="fc" id="L242">		final DotSubgraph result = builder.openSubgraph(id);</span>
+<span class="fc" id="L243">		stmtList();</span>
+<span class="fc" id="L244">		expect(DotTokenType.RBRACE, &quot;'}'&quot;);</span>
+<span class="fc" id="L245">		builder.closeSubgraph();</span>
+<span class="fc" id="L246">		return result;</span>
 	}
 
 	private boolean isEdgeOp() {
-<span class="fc bfc" id="L240" title="All 4 branches covered.">		return at(DotTokenType.ARROW) || at(DotTokenType.LINE);</span>
+<span class="fc bfc" id="L250" title="All 4 branches covered.">		return at(DotTokenType.ARROW) || at(DotTokenType.LINE);</span>
 	}
 
 	private void checkEdgeOp(DotToken op) throws DotSyntaxException {
-<span class="fc bfc" id="L244" title="All 4 branches covered.">		if (builder.isDirected() &amp;&amp; op.getType() == DotTokenType.LINE)</span>
-<span class="fc" id="L245">			throw error(&quot;'--' is not allowed in a digraph, use '-&gt;'&quot;, op);</span>
-<span class="fc bfc" id="L246" title="All 4 branches covered.">		if (builder.isDirected() == false &amp;&amp; op.getType() == DotTokenType.ARROW)</span>
-<span class="fc" id="L247">			throw error(&quot;'-&gt;' is not allowed in an undirected graph, use '--' (or declare a digraph)&quot;, op);</span>
-<span class="fc" id="L248">	}</span>
+<span class="fc bfc" id="L254" title="All 4 branches covered.">		if (builder.isDirected() &amp;&amp; op.getType() == DotTokenType.LINE)</span>
+<span class="fc" id="L255">			throw error(&quot;'--' is not allowed in a digraph, use '-&gt;'&quot;, op);</span>
+<span class="fc bfc" id="L256" title="All 4 branches covered.">		if (builder.isDirected() == false &amp;&amp; op.getType() == DotTokenType.ARROW)</span>
+<span class="fc" id="L257">			throw error(&quot;'-&gt;' is not allowed in an undirected graph, use '--' (or declare a digraph)&quot;, op);</span>
+<span class="fc" id="L258">	}</span>
 
 	private void edgeStmt(Endpoint first) throws DotSyntaxException {
-<span class="fc" id="L251">		final List&lt;Endpoint&gt; endpoints = new ArrayList&lt;Endpoint&gt;();</span>
-<span class="fc" id="L252">		endpoints.add(first);</span>
-<span class="fc bfc" id="L253" title="All 2 branches covered.">		while (isEdgeOp()) {</span>
-<span class="fc" id="L254">			checkEdgeOp(next());</span>
-<span class="pc bpc" id="L255" title="1 of 4 branches missed.">			if (at(DotTokenType.SUBGRAPH) || at(DotTokenType.LBRACE))</span>
-<span class="fc" id="L256">				endpoints.add(new Endpoint(subgraph()));</span>
-<span class="fc bfc" id="L257" title="All 2 branches covered.">			else if (at(DotTokenType.ID))</span>
-<span class="fc" id="L258">				endpoints.add(nodeId());</span>
+<span class="fc" id="L261">		final List&lt;Endpoint&gt; endpoints = new ArrayList&lt;Endpoint&gt;();</span>
+<span class="fc" id="L262">		endpoints.add(first);</span>
+<span class="fc bfc" id="L263" title="All 2 branches covered.">		while (isEdgeOp()) {</span>
+<span class="fc" id="L264">			checkEdgeOp(next());</span>
+<span class="pc bpc" id="L265" title="1 of 4 branches missed.">			if (at(DotTokenType.SUBGRAPH) || at(DotTokenType.LBRACE))</span>
+<span class="fc" id="L266">				endpoints.add(new Endpoint(subgraph()));</span>
+<span class="fc bfc" id="L267" title="All 2 branches covered.">			else if (at(DotTokenType.ID))</span>
+<span class="fc" id="L268">				endpoints.add(nodeId());</span>
 			else
-<span class="fc" id="L260">				throw error(&quot;Expected a node or a subgraph but found &quot; + peek().describe(), peek());</span>
+<span class="fc" id="L270">				throw error(&quot;Expected a node or a subgraph but found &quot; + peek().describe(), peek());</span>
 		}
-<span class="fc" id="L262">		final DotAttributes attributes = attrListOptional();</span>
+<span class="fc" id="L272">		final DotAttributes attributes = attrListOptional();</span>
 
-<span class="fc bfc" id="L264" title="All 2 branches covered.">		for (int i = 0; i &lt; endpoints.size() - 1; i++) {</span>
-<span class="fc" id="L265">			final Endpoint tail = endpoints.get(i);</span>
-<span class="fc" id="L266">			final Endpoint head = endpoints.get(i + 1);</span>
-<span class="fc bfc" id="L267" title="All 2 branches covered.">			for (DotNode t : tail.nodes())</span>
-<span class="fc bfc" id="L268" title="All 2 branches covered.">				for (DotNode h : head.nodes())</span>
-<span class="fc" id="L269">					builder.addEdge(t, tail.port, h, head.port, attributes);</span>
+<span class="fc bfc" id="L274" title="All 2 branches covered.">		for (int i = 0; i &lt; endpoints.size() - 1; i++) {</span>
+<span class="fc" id="L275">			final Endpoint tail = endpoints.get(i);</span>
+<span class="fc" id="L276">			final Endpoint head = endpoints.get(i + 1);</span>
+<span class="fc bfc" id="L277" title="All 2 branches covered.">			for (DotNode t : tail.nodes())</span>
+<span class="fc bfc" id="L278" title="All 2 branches covered.">				for (DotNode h : head.nodes())</span>
+<span class="fc" id="L279">					builder.addEdge(t, tail.port, h, head.port, attributes);</span>
 		}
-<span class="fc" id="L271">	}</span>
+<span class="fc" id="L281">	}</span>
 
 	private Endpoint nodeId() throws DotSyntaxException {
-<span class="fc" id="L274">		final DotToken id = readId();</span>
-<span class="fc" id="L275">		String port = null;</span>
-<span class="fc bfc" id="L276" title="All 2 branches covered.">		if (accept(DotTokenType.COLON)) {</span>
-<span class="fc" id="L277">			port = expectId(&quot;a port name&quot;).getText();</span>
-<span class="fc bfc" id="L278" title="All 2 branches covered.">			if (accept(DotTokenType.COLON))</span>
-<span class="fc" id="L279">				port = port + &quot;:&quot; + expectId(&quot;a compass point&quot;).getText();</span>
+<span class="fc" id="L284">		final DotToken id = readId();</span>
+<span class="fc" id="L285">		String port = null;</span>
+<span class="fc bfc" id="L286" title="All 2 branches covered.">		if (accept(DotTokenType.COLON)) {</span>
+<span class="fc" id="L287">			port = expectId(&quot;a port name&quot;).getText();</span>
+<span class="fc bfc" id="L288" title="All 2 branches covered.">			if (accept(DotTokenType.COLON))</span>
+<span class="fc" id="L289">				port = port + &quot;:&quot; + expectId(&quot;a compass point&quot;).getText();</span>
 		}
-<span class="fc" id="L281">		return new Endpoint(builder.mentionNode(id.getText()), port);</span>
+<span class="fc" id="L291">		return new Endpoint(builder.mentionNode(id.getText()), port);</span>
 	}
 
 	private DotToken expectId(String what) throws DotSyntaxException {
-<span class="fc bfc" id="L285" title="All 2 branches covered.">		if (at(DotTokenType.ID))</span>
-<span class="fc" id="L286">			return readId();</span>
-<span class="fc" id="L287">		throw error(&quot;Expected &quot; + what + &quot; but found &quot; + peek().describe(), peek());</span>
+<span class="fc bfc" id="L295" title="All 2 branches covered.">		if (at(DotTokenType.ID))</span>
+<span class="fc" id="L296">			return readId();</span>
+<span class="fc" id="L297">		throw error(&quot;Expected &quot; + what + &quot; but found &quot; + peek().describe(), peek());</span>
 	}
 
 	private DotValue readValue() throws DotSyntaxException {
-<span class="fc" id="L291">		final DotToken token = expectId(&quot;a value&quot;);</span>
-<span class="fc bfc" id="L292" title="All 2 branches covered.">		if (token.getIdKind() == IdKind.HTML)</span>
-<span class="fc" id="L293">			return DotValue.html(token.getText());</span>
-<span class="fc" id="L294">		return DotValue.of(token.getText());</span>
+<span class="fc" id="L301">		final DotToken token = expectId(&quot;a value&quot;);</span>
+<span class="fc bfc" id="L302" title="All 2 branches covered.">		if (token.getIdKind() == IdKind.HTML)</span>
+<span class="fc" id="L303">			return DotValue.html(token.getText());</span>
+<span class="fc" id="L304">		return DotValue.of(token.getText());</span>
 	}
 
 	/**
 	 * Reads an ID, joining {@code &quot;a&quot; + &quot;b&quot;} concatenations.
 	 */
 	private DotToken readId() throws DotSyntaxException {
-<span class="fc" id="L301">		final DotToken first = next();</span>
-<span class="fc bfc" id="L302" title="All 4 branches covered.">		if (first.getIdKind() != IdKind.QUOTED || at(DotTokenType.PLUS) == false)</span>
-<span class="fc" id="L303">			return first;</span>
+<span class="fc" id="L311">		final DotToken first = next();</span>
+<span class="fc bfc" id="L312" title="All 4 branches covered.">		if (first.getIdKind() != IdKind.QUOTED || at(DotTokenType.PLUS) == false)</span>
+<span class="fc" id="L313">			return first;</span>
 
-<span class="fc" id="L305">		final StringBuilder sb = new StringBuilder(first.getText());</span>
-<span class="fc bfc" id="L306" title="All 2 branches covered.">		while (accept(DotTokenType.PLUS)) {</span>
-<span class="fc" id="L307">			final DotToken other = peek();</span>
-<span class="fc bfc" id="L308" title="All 2 branches covered.">			if (other.getIdKind() != IdKind.QUOTED)</span>
-<span class="fc" id="L309">				throw error(&quot;Expected a double-quoted string after '+' but found &quot; + other.describe(), other);</span>
-<span class="fc" id="L310">			sb.append(next().getText());</span>
-<span class="fc" id="L311">		}</span>
-<span class="fc" id="L312">		return new DotToken(DotTokenType.ID, sb.toString(), IdKind.QUOTED, first.getLine(), first.getColumn());</span>
+<span class="fc" id="L315">		final StringBuilder sb = new StringBuilder(first.getText());</span>
+<span class="fc bfc" id="L316" title="All 2 branches covered.">		while (accept(DotTokenType.PLUS)) {</span>
+<span class="fc" id="L317">			final DotToken other = peek();</span>
+<span class="fc bfc" id="L318" title="All 2 branches covered.">			if (other.getIdKind() != IdKind.QUOTED)</span>
+<span class="fc" id="L319">				throw error(&quot;Expected a double-quoted string after '+' but found &quot; + other.describe(), other);</span>
+<span class="fc" id="L320">			sb.append(next().getText());</span>
+<span class="fc" id="L321">		}</span>
+<span class="fc" id="L322">		return new DotToken(DotTokenType.ID, sb.toString(), IdKind.QUOTED, first.getLine(), first.getColumn());</span>
 	}
 
 	/**
@@ -322,24 +332,24 @@ public final class DotParser {
 		private final String port;
 		private final DotSubgraph subgraph;
 
-<span class="fc" id="L325">		Endpoint(DotNode node, String port) {</span>
-<span class="fc" id="L326">			this.node = node;</span>
-<span class="fc" id="L327">			this.port = port;</span>
-<span class="fc" id="L328">			this.subgraph = null;</span>
-<span class="fc" id="L329">		}</span>
+<span class="fc" id="L335">		Endpoint(DotNode node, String port) {</span>
+<span class="fc" id="L336">			this.node = node;</span>
+<span class="fc" id="L337">			this.port = port;</span>
+<span class="fc" id="L338">			this.subgraph = null;</span>
+<span class="fc" id="L339">		}</span>
 
-<span class="fc" id="L331">		Endpoint(DotSubgraph subgraph) {</span>
-<span class="fc" id="L332">			this.node = null;</span>
-<span class="fc" id="L333">			this.port = null;</span>
-<span class="fc" id="L334">			this.subgraph = subgraph;</span>
-<span class="fc" id="L335">		}</span>
+<span class="fc" id="L341">		Endpoint(DotSubgraph subgraph) {</span>
+<span class="fc" id="L342">			this.node = null;</span>
+<span class="fc" id="L343">			this.port = null;</span>
+<span class="fc" id="L344">			this.subgraph = subgraph;</span>
+<span class="fc" id="L345">		}</span>
 
 		List&lt;DotNode&gt; nodes() {
-<span class="fc bfc" id="L338" title="All 2 branches covered.">			if (subgraph != null)</span>
-<span class="fc" id="L339">				return subgraph.getNodes();</span>
-<span class="fc" id="L340">			final List&lt;DotNode&gt; result = new ArrayList&lt;DotNode&gt;();</span>
-<span class="fc" id="L341">			result.add(node);</span>
-<span class="fc" id="L342">			return result;</span>
+<span class="fc bfc" id="L348" title="All 2 branches covered.">			if (subgraph != null)</span>
+<span class="fc" id="L349">				return subgraph.getNodes();</span>
+<span class="fc" id="L350">			final List&lt;DotNode&gt; result = new ArrayList&lt;DotNode&gt;();</span>
+<span class="fc" id="L351">			result.add(node);</span>
+<span class="fc" id="L352">			return result;</span>
 		}
 
 	}

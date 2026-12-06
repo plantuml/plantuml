@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>StdlibSpritesTeaVM.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.preproc</a> &gt; <span class="el_source">StdlibSpritesTeaVM.java</span></div><h1>StdlibSpritesTeaVM.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ * 
+ * If you like this project or if you find it useful, you can support us at:
+ * 
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ * 
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.preproc;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import net.sourceforge.plantuml.FileUtils;
+import net.sourceforge.plantuml.command.CommandFactorySprite;
+import net.sourceforge.plantuml.klimt.sprite.Sprite;
+import net.sourceforge.plantuml.nio.PathSystem;
+import net.sourceforge.plantuml.svg.parser.SvgSpriteParserFactory;
+
+/**
+ * The sprites of the standard library in the browser build:
+ * &lt;code&gt;sprite $x #lib#file:name&lt;/code&gt; and &lt;code&gt;sprite $x :lib:file:name&lt;/code&gt;.
+ * &lt;p&gt;
+ * On the JVM and in the C build they come from the &lt;code&gt;sprite.spm&lt;/code&gt; and
+ * &lt;code&gt;svg.spm&lt;/code&gt; channels of the library ({@link Stdlib#readSprite},
+ * {@link Stdlib#readSvgSprite}). The bundles of the browser
+ * (&lt;code&gt;&amp;lt;lib&amp;gt;.min.js&lt;/code&gt;) have no such channels, but the files of the
+ * library declare these sprites as plain text (&lt;code&gt;sprite $name [48x48/16] {&lt;/code&gt;,
+ * &lt;code&gt;sprite $name &amp;lt;svg ...&amp;gt;&lt;/code&gt;): they are read from there. A library
+ * is indexed once, the first time one of its sprites is asked for.
+ */
+public final class StdlibSpritesTeaVM {
+
+	// sprite $name &lt;svg ...&gt; (the SVG may go on over the next lines, up to &lt;/svg&gt;)
+<span class="nc" id="L68">	private static final Pattern SVG_START = Pattern.compile(&quot;^sprite\\s+\\$?([^\\s\\[{&lt;]+)\\s+(&lt;svg\\b.*)$&quot;);</span>
+
+	// sprite $name [16x16/16] {   sprite $name [16x16/16z] DATA   sprite $name {
+<span class="nc" id="L71">	private static final Pattern BITMAP_START = Pattern.compile(</span>
+			&quot;^sprite\\s+\\$?([^\\s\\[{&lt;]+)\\s*(?:\\[(\\d+)x(\\d+)/(?:(\\d+)(z)?|(color))\\])?\\s*(?:(\\{)|([-_A-Za-z0-9]+))$&quot;);
+
+<span class="nc" id="L74">	private static final Map&lt;String, Index&gt; INDEXES = new HashMap&lt;&gt;();</span>
+
+	private StdlibSpritesTeaVM() {
+	}
+
+	/**
+	 * &lt;code&gt;sprite $x :lib:file:name&lt;/code&gt;.
+	 *
+	 * @param exported &lt;code&gt;file:name&lt;/code&gt;, as the key of the SVG in svg.spm
+	 * @return the sprite, a {@link StdlibSpriteMissing} if the library does not
+	 *         have it, or &lt;code&gt;null&lt;/code&gt; if the library cannot be read
+	 */
+	public static Sprite svgSprite(PathSystem pathSystem, String lib, String exported) throws IOException {
+<span class="nc" id="L87">		final Index index = index(pathSystem, lib);</span>
+<span class="nc bnc" id="L88" title="All 2 branches missed.">		if (index == null)</span>
+<span class="nc" id="L89">			return null;</span>
+
+<span class="nc" id="L91">		final List&lt;String&gt; svg = index.svgs.get(key(exported));</span>
+<span class="nc bnc" id="L92" title="All 2 branches missed.">		if (svg == null)</span>
+<span class="nc" id="L93">			return new StdlibSpriteMissing(&quot;:&quot; + index.libname + &quot;:&quot; + exported);</span>
+
+<span class="nc" id="L95">		return SvgSpriteParserFactory.create(svg, null, null);</span>
+	}
+
+	/**
+	 * &lt;code&gt;sprite $x #lib#file:name&lt;/code&gt;.
+	 *
+	 * @param exported &lt;code&gt;file:name&lt;/code&gt;, as the key of the sprite in
+	 *                 sprite.spm
+	 * @return the sprite, a {@link StdlibSpriteMissing} if the library does not
+	 *         have it, or &lt;code&gt;null&lt;/code&gt; if the library cannot be read
+	 */
+	public static Sprite sprite(PathSystem pathSystem, String lib, String exported) throws IOException {
+<span class="nc" id="L107">		final Index index = index(pathSystem, lib);</span>
+<span class="nc bnc" id="L108" title="All 2 branches missed.">		if (index == null)</span>
+<span class="nc" id="L109">			return null;</span>
+
+<span class="nc" id="L111">		final Bitmap bitmap = index.bitmaps.get(key(exported));</span>
+<span class="nc bnc" id="L112" title="All 2 branches missed.">		final Sprite result = bitmap == null ? null</span>
+<span class="nc" id="L113">				: CommandFactorySprite.buildSprite(bitmap.width, bitmap.height, bitmap.levels, bitmap.compressed,</span>
+						bitmap.color, bitmap.data);
+<span class="nc bnc" id="L115" title="All 2 branches missed.">		if (result == null)</span>
+<span class="nc" id="L116">			return new StdlibSpriteMissing(&quot;#&quot; + index.libname + &quot;#&quot; + exported);</span>
+
+<span class="nc" id="L118">		return result;</span>
+	}
+
+	// the files of a bundle are in lower case, the name of the sprite is kept as it is
+	private static String key(String exported) {
+<span class="nc" id="L123">		final int colon = exported.lastIndexOf(':');</span>
+<span class="nc bnc" id="L124" title="All 2 branches missed.">		if (colon == -1)</span>
+<span class="nc" id="L125">			return exported;</span>
+<span class="nc" id="L126">		return exported.substring(0, colon).toLowerCase(Locale.ENGLISH) + exported.substring(colon);</span>
+	}
+
+	private static Index index(PathSystem pathSystem, String lib) throws IOException {
+<span class="nc" id="L130">		final String key = lib.toLowerCase(Locale.ENGLISH);</span>
+<span class="nc" id="L131">		synchronized (INDEXES) {</span>
+<span class="nc" id="L132">			final Index cached = INDEXES.get(key);</span>
+<span class="nc bnc" id="L133" title="All 2 branches missed.">			if (cached != null)</span>
+<span class="nc" id="L134">				return cached;</span>
+<span class="nc" id="L135">		}</span>
+		// null while the bundle is not loaded: nothing is cached, this rendering
+		// attempt is discarded and made again once the bundle is there
+<span class="nc" id="L138">		final List&lt;String&gt; names = pathSystem.getTeaVMStdlibFileNames(lib);</span>
+<span class="nc bnc" id="L139" title="All 2 branches missed.">		if (names == null)</span>
+<span class="nc" id="L140">			return null;</span>
+
+<span class="nc" id="L142">		final Index result = new Index(names.get(0));</span>
+<span class="nc bnc" id="L143" title="All 2 branches missed.">		for (String file : names.subList(1, names.size())) {</span>
+<span class="nc" id="L144">			final InputStream is = pathSystem.getTeaVMStdlibInputStream(&quot;&lt;&quot; + result.libname + &quot;/&quot; + file + &quot;&gt;&quot;);</span>
+<span class="nc bnc" id="L145" title="All 2 branches missed.">			if (is != null)</span>
+<span class="nc" id="L146">				result.read(file, FileUtils.readText(is));</span>
+<span class="nc" id="L147">		}</span>
+<span class="nc" id="L148">		synchronized (INDEXES) {</span>
+<span class="nc" id="L149">			INDEXES.put(key, result);</span>
+<span class="nc" id="L150">		}</span>
+<span class="nc" id="L151">		return result;</span>
+	}
+
+<span class="nc" id="L154">	private static final class Bitmap {</span>
+		private String width;
+		private String height;
+		private String levels;
+		private boolean compressed;
+		private boolean color;
+<span class="nc" id="L160">		private final List&lt;String&gt; data = new ArrayList&lt;&gt;();</span>
+	}
+
+	private static final class Index {
+
+		private final String libname;
+		// &quot;file:name&quot; (the file in lower case) -&gt; lines of the SVG
+<span class="nc" id="L167">		private final Map&lt;String, List&lt;String&gt;&gt; svgs = new HashMap&lt;&gt;();</span>
+		// &quot;file:name&quot; (the file in lower case) -&gt; declaration of the sprite
+<span class="nc" id="L169">		private final Map&lt;String, Bitmap&gt; bitmaps = new HashMap&lt;&gt;();</span>
+
+<span class="nc" id="L171">		Index(String libname) {</span>
+<span class="nc" id="L172">			this.libname = libname;</span>
+<span class="nc" id="L173">		}</span>
+
+		void read(String file, String text) {
+<span class="nc" id="L176">			final String[] lines = text.split(&quot;\n&quot;);</span>
+<span class="nc bnc" id="L177" title="All 2 branches missed.">			for (int i = 0; i &lt; lines.length; i++) {</span>
+<span class="nc" id="L178">				final String line = lines[i].trim();</span>
+<span class="nc bnc" id="L179" title="All 2 branches missed.">				if (line.startsWith(&quot;sprite&quot;) == false)</span>
+<span class="nc" id="L180">					continue;</span>
+
+<span class="nc" id="L182">				final Matcher svg = SVG_START.matcher(line);</span>
+<span class="nc bnc" id="L183" title="All 2 branches missed.">				if (svg.matches()) {</span>
+<span class="nc" id="L184">					final List&lt;String&gt; content = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L185">					String current = svg.group(2);</span>
+<span class="nc" id="L186">					content.add(current);</span>
+<span class="nc bnc" id="L187" title="All 4 branches missed.">					while (current.contains(&quot;&lt;/svg&gt;&quot;) == false &amp;&amp; i + 1 &lt; lines.length) {</span>
+<span class="nc" id="L188">						current = lines[++i].trim();</span>
+<span class="nc" id="L189">						content.add(current);</span>
+					}
+<span class="nc" id="L191">					final String key = file.toLowerCase(Locale.ENGLISH) + &quot;:&quot; + svg.group(1);</span>
+<span class="nc bnc" id="L192" title="All 2 branches missed.">					if (svgs.containsKey(key) == false)</span>
+<span class="nc" id="L193">						svgs.put(key, content);</span>
+					continue;
+				}
+
+<span class="nc" id="L197">				final Matcher bitmap = BITMAP_START.matcher(line);</span>
+<span class="nc bnc" id="L198" title="All 2 branches missed.">				if (bitmap.matches() == false)</span>
+<span class="nc" id="L199">					continue;</span>
+
+<span class="nc" id="L201">				final Bitmap result = new Bitmap();</span>
+<span class="nc" id="L202">				result.width = bitmap.group(2);</span>
+<span class="nc" id="L203">				result.height = bitmap.group(3);</span>
+<span class="nc" id="L204">				result.levels = bitmap.group(4);</span>
+<span class="nc bnc" id="L205" title="All 2 branches missed.">				result.compressed = bitmap.group(5) != null;</span>
+<span class="nc bnc" id="L206" title="All 2 branches missed.">				result.color = bitmap.group(6) != null;</span>
+<span class="nc bnc" id="L207" title="All 2 branches missed.">				if (bitmap.group(7) == null) {</span>
+<span class="nc" id="L208">					result.data.add(bitmap.group(8));</span>
+				} else {
+<span class="nc bnc" id="L210" title="All 2 branches missed.">					while (i + 1 &lt; lines.length) {</span>
+<span class="nc" id="L211">						final String data = lines[++i].trim();</span>
+<span class="nc bnc" id="L212" title="All 4 branches missed.">						if (data.equals(&quot;}&quot;) || data.matches(&quot;end\\s?sprite&quot;))</span>
+<span class="nc" id="L213">							break;</span>
+<span class="nc bnc" id="L214" title="All 2 branches missed.">						if (data.length() &gt; 0)</span>
+<span class="nc" id="L215">							result.data.add(data);</span>
+<span class="nc" id="L216">					}</span>
+				}
+<span class="nc" id="L218">				final String key = file.toLowerCase(Locale.ENGLISH) + &quot;:&quot; + bitmap.group(1);</span>
+<span class="nc bnc" id="L219" title="All 2 branches missed.">				if (bitmaps.containsKey(key) == false)</span>
+<span class="nc" id="L220">					bitmaps.put(key, result);</span>
+			}
+<span class="nc" id="L222">		}</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

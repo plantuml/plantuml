@@ -228,10 +228,16 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../klimt/awt/PortableImage.html" title="interface in net.sourceforge.plantuml.klimt.awt">PortableImage</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#readRasterImage(javax.swing.ImageIcon)" class="member-name-link">readRasterImage</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/ImageIcon.html" title="class or interface in javax.swing" class="external-link">ImageIcon</a>&nbsp;imageIcon)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#setCommandLineProperty(java.lang.String,java.lang.String)" class="member-name-link">setCommandLineProperty</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
- <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="SecurityProfile.html" title="enum class in net.sourceforge.plantuml.security">SecurityProfile</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#replaceSecurityProfile(net.sourceforge.plantuml.security.SecurityProfile)" class="member-name-link">replaceSecurityProfile</a><wbr>(<a href="SecurityProfile.html" title="enum class in net.sourceforge.plantuml.security">SecurityProfile</a>&nbsp;profile)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Replaces the security profile, and returns the previous one (<code>null</code>
+ when it was not computed yet: it is then computed again on next use).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#setCommandLineProperty(java.lang.String,java.lang.String)" class="member-name-link">setCommandLineProperty</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Registers a property given on the command line, such as
  PLANTUML_SECURITY_PROFILE or plantuml.include.path.</div>
 </div>
@@ -363,6 +369,23 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getSecurityProfile()">
 <h3>getSecurityProfile</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SecurityProfile.html" title="enum class in net.sourceforge.plantuml.security">SecurityProfile</a></span>&nbsp;<span class="element-name">getSecurityProfile</span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="replaceSecurityProfile(net.sourceforge.plantuml.security.SecurityProfile)">
+<h3>replaceSecurityProfile</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SecurityProfile.html" title="enum class in net.sourceforge.plantuml.security">SecurityProfile</a></span>&nbsp;<span class="element-name">replaceSecurityProfile</span><wbr><span class="parameters">(<a href="SecurityProfile.html" title="enum class in net.sourceforge.plantuml.security">SecurityProfile</a>&nbsp;profile)</span></div>
+<div class="block">Replaces the security profile, and returns the previous one (<code>null</code>
+ when it was not computed yet: it is then computed again on next use). Used by
+ the deterministic SVG of the browser engine (svg-vega), which must draw as the
+ Vega tests of the JVM (LEGACY profile), not as the browser (INSECURE): an SVG
+ image, for instance, is an &lt;image&gt; there, not inlined SVG.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>profile</code> - the profile to use from now on, or <code>null</code> to compute it again</dd>
+<dt>Returns:</dt>
+<dd>the previous profile</dd>
+</dl>
 </section>
 </li>
 <li>

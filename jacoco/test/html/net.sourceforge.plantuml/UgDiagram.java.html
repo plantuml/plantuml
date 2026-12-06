@@ -102,19 +102,13 @@ public abstract class UgDiagram extends AbstractDiagram {
 <span class="fc" id="L102">			return getExporter(index, fileFormatOption).exportTo(os);</span>
 <span class="fc" id="L103">		} catch (Throwable e) {</span>
 <span class="fc" id="L104">			Logme.error(e);</span>
-<span class="fc" id="L105">			final CrashReportHandler report = new CrashReportHandler(e, getMetadata(), getFlashData());</span>
-<span class="fc" id="L106">			report.anErrorHasOccurred(e, getFlashData());</span>
-<span class="fc" id="L107">			report.addProperties();</span>
-<span class="fc" id="L108">			report.addEmptyLine();</span>
-<span class="fc" id="L109">			report.youShouldSendThisDiagram();</span>
-<span class="fc" id="L110">			report.addEmptyLine();</span>
-<span class="fc" id="L111">			report.exportDiagramError(fileFormatOption, seed(), os);</span>
-<span class="fc" id="L112">			return ImageDataSimple.error(e);</span>
+<span class="fc" id="L105">			exportCrashReport(os, fileFormatOption, e);</span>
+<span class="fc" id="L106">			return ImageDataSimple.error(e);</span>
 		} finally {
-<span class="pc bpc" id="L114" title="1 of 2 branches missed.">			if (!TeaVM.isTeaVM()) {</span>
-<span class="fc bfc" id="L115" title="All 2 branches covered.">				if (GlobalConfig.getInstance().boolValue(GlobalConfigKey.ENABLE_STATS))</span>
-<span class="fc" id="L116">					StatsUtilsIncrement.onceMoreGenerate(System.currentTimeMillis() - now, getClass(),</span>
-<span class="fc" id="L117">							fileFormatOption.getFileFormat());</span>
+<span class="pc bpc" id="L108" title="1 of 2 branches missed.">			if (!TeaVM.isTeaVM()) {</span>
+<span class="fc bfc" id="L109" title="All 2 branches covered.">				if (GlobalConfig.getInstance().boolValue(GlobalConfigKey.ENABLE_STATS))</span>
+<span class="fc" id="L110">					StatsUtilsIncrement.onceMoreGenerate(System.currentTimeMillis() - now, getClass(),</span>
+<span class="fc" id="L111">							fileFormatOption.getFileFormat());</span>
 
 			}
 		}
@@ -134,16 +128,37 @@ public abstract class UgDiagram extends AbstractDiagram {
 	 */
 	private ImageData exportDiagramC(OutputStream os, int index, FileFormatOption fileFormatOption) {
 		try {
-<span class="nc" id="L137">			final FileFormat fileFormat = fileFormatOption.getFileFormat();</span>
-<span class="nc bnc" id="L138" title="All 4 branches missed.">			if (fileFormat == FileFormat.ATXT || fileFormat == FileFormat.UTXT)</span>
-<span class="nc" id="L139">				return exportText(os, index, fileFormat);</span>
-<span class="nc" id="L140">			return getExporter(index, fileFormatOption).exportTo(os);</span>
-<span class="nc" id="L141">		} catch (Throwable e) {</span>
-<span class="nc" id="L142">			Logme.error(e);</span>
+<span class="nc" id="L131">			final FileFormat fileFormat = fileFormatOption.getFileFormat();</span>
+<span class="nc bnc" id="L132" title="All 4 branches missed.">			if (fileFormat == FileFormat.ATXT || fileFormat == FileFormat.UTXT)</span>
+<span class="nc" id="L133">				return exportText(os, index, fileFormat);</span>
+<span class="nc" id="L134">			return getExporter(index, fileFormatOption).exportTo(os);</span>
+<span class="nc" id="L135">		} catch (Throwable e) {</span>
+<span class="nc" id="L136">			Logme.error(e);</span>
+			// As on the JVM: the image says that PlantUML has crashed, instead of an empty file
+			try {
+<span class="nc" id="L139">				exportCrashReport(os, fileFormatOption, e);</span>
+<span class="nc" id="L140">			} catch (Throwable e2) {</span>
+<span class="nc" id="L141">				Logme.error(e2);</span>
+<span class="nc" id="L142">			}</span>
 <span class="nc" id="L143">			return ImageDataSimple.error(e);</span>
 		}
 	}
 	// ::done
+
+	/**
+	 * Writes the image of the crash report (&quot;PlantUML has crashed&quot;) in place of the
+	 * diagram whose export threw the exception.
+	 */
+	private void exportCrashReport(OutputStream os, FileFormatOption fileFormatOption, Throwable e)
+			throws IOException {
+<span class="fc" id="L154">		final CrashReportHandler report = new CrashReportHandler(e, getMetadata(), getFlashData());</span>
+<span class="fc" id="L155">		report.anErrorHasOccurred(e, getFlashData());</span>
+<span class="fc" id="L156">		report.addProperties();</span>
+<span class="fc" id="L157">		report.addEmptyLine();</span>
+<span class="fc" id="L158">		report.youShouldSendThisDiagram();</span>
+<span class="fc" id="L159">		report.addEmptyLine();</span>
+<span class="fc" id="L160">		report.exportDiagramError(fileFormatOption, seed(), os);</span>
+<span class="fc" id="L161">	}</span>
 
 	/**
 	 * Exports the image as text (ATXT or UTXT) without referencing the drivers of
@@ -152,47 +167,47 @@ public abstract class UgDiagram extends AbstractDiagram {
 	 * others are drawn by {@code UGraphicTxt}, as on the JVM.
 	 */
 	public ImageData exportText(OutputStream os, int index, FileFormat fileFormat) throws Exception {
-<span class="nc bnc" id="L155" title="All 4 branches missed.">		if (fileFormat != FileFormat.ATXT &amp;&amp; fileFormat != FileFormat.UTXT)</span>
-<span class="nc" id="L156">			throw new IllegalArgumentException(&quot;Not a text format: &quot; + fileFormat);</span>
-<span class="nc" id="L157">		final ImageData txt = exportTxt(os, index, fileFormat);</span>
-<span class="nc bnc" id="L158" title="All 2 branches missed.">		if (txt != null)</span>
-<span class="nc" id="L159">			return txt;</span>
-<span class="nc" id="L160">		return getExporter(index, new FileFormatOption(fileFormat)).exportTxtTo(os);</span>
+<span class="nc bnc" id="L170" title="All 4 branches missed.">		if (fileFormat != FileFormat.ATXT &amp;&amp; fileFormat != FileFormat.UTXT)</span>
+<span class="nc" id="L171">			throw new IllegalArgumentException(&quot;Not a text format: &quot; + fileFormat);</span>
+<span class="nc" id="L172">		final ImageData txt = exportTxt(os, index, fileFormat);</span>
+<span class="nc bnc" id="L173" title="All 2 branches missed.">		if (txt != null)</span>
+<span class="nc" id="L174">			return txt;</span>
+<span class="nc" id="L175">		return getExporter(index, new FileFormatOption(fileFormat)).exportTxtTo(os);</span>
 	}
 
 	public boolean isHandwritten() {
-<span class="fc bfc" id="L164" title="All 2 branches covered.">		if (getPreprocessingArtifact().getOption().isTrue(OptionKey.HANDWRITTEN))</span>
-<span class="fc" id="L165">			return true;</span>
-<span class="fc" id="L166">		return false;</span>
+<span class="fc bfc" id="L179" title="All 2 branches covered.">		if (getPreprocessingArtifact().getOption().isTrue(OptionKey.HANDWRITTEN))</span>
+<span class="fc" id="L180">			return true;</span>
+<span class="fc" id="L181">		return false;</span>
 	}
 
 	protected TextBlockExporter getExporter(int index, FileFormatOption fileFormatOption) throws Exception {
-<span class="fc" id="L170">		TextBlock result = getTextBlock(index, fileFormatOption);</span>
+<span class="fc" id="L185">		TextBlock result = getTextBlock(index, fileFormatOption);</span>
 
-<span class="fc" id="L172">		final int status = computeStatus(result);</span>
+<span class="fc" id="L187">		final int status = computeStatus(result);</span>
 
-<span class="fc" id="L174">		result = addChrome(index, result);</span>
+<span class="fc" id="L189">		result = addChrome(index, result);</span>
 
-<span class="fc" id="L176">		final HColor backColor = calculateBackColor();</span>
-<span class="fc bfc" id="L177" title="All 2 branches covered.">		if (backColor != null)</span>
-<span class="fc" id="L178">			result = TextBlockUtils.addBackcolor(result, backColor);</span>
+<span class="fc" id="L191">		final HColor backColor = calculateBackColor();</span>
+<span class="fc bfc" id="L192" title="All 2 branches covered.">		if (backColor != null)</span>
+<span class="fc" id="L193">			result = TextBlockUtils.addBackcolor(result, backColor);</span>
 
-<span class="fc" id="L180">		final ColorMapper mutedMapper = muteColorMapper(fileFormatOption.getColorMapper());</span>
-<span class="fc" id="L181">		final FileFormatOption effectiveFormat = fileFormatOption.withColorMapper(mutedMapper);</span>
+<span class="fc" id="L195">		final ColorMapper mutedMapper = muteColorMapper(fileFormatOption.getColorMapper());</span>
+<span class="fc" id="L196">		final FileFormatOption effectiveFormat = fileFormatOption.withColorMapper(mutedMapper);</span>
 
-<span class="fc" id="L183">		final TextBlockExporter.Builder builder = TextBlockExporter.builder(result, effectiveFormat, isHandwritten());</span>
-<span class="fc bfc" id="L184" title="All 2 branches covered.">		if (this instanceof TitledDiagram)</span>
-<span class="fc" id="L185">			builder.styled((TitledDiagram) this);</span>
+<span class="fc" id="L198">		final TextBlockExporter.Builder builder = TextBlockExporter.builder(result, effectiveFormat, isHandwritten());</span>
+<span class="fc bfc" id="L199" title="All 2 branches covered.">		if (this instanceof TitledDiagram)</span>
+<span class="fc" id="L200">			builder.styled((TitledDiagram) this);</span>
 		else
-<span class="fc" id="L187">			builder.scale(getScale()) //</span>
-<span class="pc bpc" id="L188" title="1 of 2 branches missed.">					.metadata(fileFormatOption.isWithMetadata() ? getMetadata() : null) //</span>
-<span class="fc" id="L189">					.seed(seed()) //</span>
-<span class="fc" id="L190">					.warningOrError(getWarningOrError()) //</span>
-<span class="fc" id="L191">					.margin(getDefaultMargins());</span>
+<span class="fc" id="L202">			builder.scale(getScale()) //</span>
+<span class="pc bpc" id="L203" title="1 of 2 branches missed.">					.metadata(fileFormatOption.isWithMetadata() ? getMetadata() : null) //</span>
+<span class="fc" id="L204">					.seed(seed()) //</span>
+<span class="fc" id="L205">					.warningOrError(getWarningOrError()) //</span>
+<span class="fc" id="L206">					.margin(getDefaultMargins());</span>
 
-<span class="fc" id="L193">		builder.status(status);</span>
+<span class="fc" id="L208">		builder.status(status);</span>
 
-<span class="fc" id="L195">		return builder.build();</span>
+<span class="fc" id="L210">		return builder.build();</span>
 	}
 
 	/**
@@ -202,7 +217,7 @@ public abstract class UgDiagram extends AbstractDiagram {
 	 * {@link TextBlockExporter#exportSvgTo}.
 	 */
 	public ImageData exportSvg(OutputStream os) throws Exception {
-<span class="nc" id="L205">		return getExporter(0, new FileFormatOption(FileFormat.SVG)).exportSvgTo(os);</span>
+<span class="nc" id="L220">		return getExporter(0, new FileFormatOption(FileFormat.SVG)).exportSvgTo(os);</span>
 	}
 
 	/**
@@ -211,7 +226,7 @@ public abstract class UgDiagram extends AbstractDiagram {
 	 * run on the browser engine, see {@link TextBlockExporter#exportSvgTo}.
 	 */
 	public ImageData exportSvg(OutputStream os, int index, FileFormatOption fileFormatOption) throws Exception {
-<span class="nc" id="L214">		return getExporter(index, fileFormatOption).exportSvgTo(os);</span>
+<span class="nc" id="L229">		return getExporter(index, fileFormatOption).exportSvgTo(os);</span>
 	}
 
 	/**
@@ -220,19 +235,19 @@ public abstract class UgDiagram extends AbstractDiagram {
 	 * {@link TextBlockExporter#exportPngTo}.
 	 */
 	public ImageData exportPng(OutputStream os, RasterCanvas.Factory factory) throws Exception {
-<span class="fc" id="L223">		return getExporter(0, new FileFormatOption(FileFormat.PNG)).exportPngTo(os, factory);</span>
+<span class="fc" id="L238">		return getExporter(0, new FileFormatOption(FileFormat.PNG)).exportPngTo(os, factory);</span>
 	}
 
 	private int computeStatus(TextBlock textBlock) {
-<span class="fc bfc" id="L227" title="All 2 branches covered.">		if (this instanceof PSystemUnsupported)</span>
-<span class="fc" id="L228">			return FileImageData.ERROR;</span>
-<span class="fc bfc" id="L229" title="All 2 branches covered.">		if (this instanceof PSystemError)</span>
-<span class="fc" id="L230">			return FileImageData.ERROR;</span>
-<span class="pc bpc" id="L231" title="1 of 2 branches missed.">		if (textBlock instanceof GraphvizCrash)</span>
-<span class="nc" id="L232">			return FileImageData.CRASH;</span>
-<span class="pc bpc" id="L233" title="1 of 4 branches missed.">		if (textBlock instanceof IEntityImage &amp;&amp; ((IEntityImage) textBlock).isCrash())</span>
-<span class="nc" id="L234">			return FileImageData.CRASH;</span>
-<span class="fc" id="L235">		return 0;</span>
+<span class="fc bfc" id="L242" title="All 2 branches covered.">		if (this instanceof PSystemUnsupported)</span>
+<span class="fc" id="L243">			return FileImageData.ERROR;</span>
+<span class="fc bfc" id="L244" title="All 2 branches covered.">		if (this instanceof PSystemError)</span>
+<span class="fc" id="L245">			return FileImageData.ERROR;</span>
+<span class="pc bpc" id="L246" title="1 of 2 branches missed.">		if (textBlock instanceof GraphvizCrash)</span>
+<span class="nc" id="L247">			return FileImageData.CRASH;</span>
+<span class="pc bpc" id="L248" title="1 of 4 branches missed.">		if (textBlock instanceof IEntityImage &amp;&amp; ((IEntityImage) textBlock).isCrash())</span>
+<span class="nc" id="L249">			return FileImageData.CRASH;</span>
+<span class="fc" id="L250">		return 0;</span>
 	}
 
 }

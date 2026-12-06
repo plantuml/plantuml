@@ -70,8 +70,12 @@ public class LicenseInfo {
 
 	private static LicenseInfo cache;
 
-<span class="fc" id="L73">	private final static Preferences prefs = Preferences.userNodeForPackage(LicenseInfo.class);</span>
-<span class="fc" id="L74">	public final static LicenseInfo NONE = new LicenseInfo(LicenseType.NONE, 0, 0, null, null, null, null);</span>
+	// Not a static field: java.util.prefs is not in the TeaVM builds, which only use NONE
+	// (see PSystemLicense) and must be able to initialize this class
+	private static Preferences prefs() {
+<span class="fc" id="L76">		return Preferences.userNodeForPackage(LicenseInfo.class);</span>
+	}
+<span class="fc" id="L78">	public final static LicenseInfo NONE = new LicenseInfo(LicenseType.NONE, 0, 0, null, null, null, null);</span>
 
 	private final static int KEY_START_LENGTH = 8;
 
@@ -84,68 +88,69 @@ public class LicenseInfo {
 	private final String keyStart;
 
 	public LicenseInfo(LicenseType type, long generationDate, long expirationDate, String owner, String context,
-<span class="fc" id="L87">			byte[] sha, String key) {</span>
-<span class="fc" id="L88">		this.type = type;</span>
-<span class="fc" id="L89">		this.generationDate = generationDate;</span>
-<span class="fc" id="L90">		this.expirationDate = expirationDate;</span>
-<span class="fc" id="L91">		this.owner = owner;</span>
-<span class="fc" id="L92">		this.context = context;</span>
-<span class="fc" id="L93">		this.sha = sha;</span>
-<span class="pc bpc" id="L94" title="1 of 2 branches missed.">		this.keyStart = key == null ? null : key.substring(0, Math.min(KEY_START_LENGTH, key.length()));</span>
-<span class="fc" id="L95">	}</span>
+<span class="fc" id="L91">			byte[] sha, String key) {</span>
+<span class="fc" id="L92">		this.type = type;</span>
+<span class="fc" id="L93">		this.generationDate = generationDate;</span>
+<span class="fc" id="L94">		this.expirationDate = expirationDate;</span>
+<span class="fc" id="L95">		this.owner = owner;</span>
+<span class="fc" id="L96">		this.context = context;</span>
+<span class="fc" id="L97">		this.sha = sha;</span>
+<span class="pc bpc" id="L98" title="1 of 2 branches missed.">		this.keyStart = key == null ? null : key.substring(0, Math.min(KEY_START_LENGTH, key.length()));</span>
+<span class="fc" id="L99">	}</span>
 
 	public static void persistMe(String key) throws BackingStoreException {
-<span class="nc" id="L98">		prefs.sync();</span>
-<span class="nc" id="L99">		prefs.put(&quot;license&quot;, key);</span>
-<span class="nc" id="L100">	}</span>
+<span class="nc" id="L102">		final Preferences prefs = prefs();</span>
+<span class="nc" id="L103">		prefs.sync();</span>
+<span class="nc" id="L104">		prefs.put(&quot;license&quot;, key);</span>
+<span class="nc" id="L105">	}</span>
 
 	public static boolean retrieveNamedOrDistributorQuickIsValid() {
-<span class="fc" id="L103">		return retrieveQuick().isValid();</span>
+<span class="fc" id="L108">		return retrieveQuick().isValid();</span>
 	}
 
 	public static synchronized LicenseInfo retrieveNamedSlow() {
-<span class="fc" id="L107">		cache = LicenseInfo.NONE;</span>
+<span class="fc" id="L112">		cache = LicenseInfo.NONE;</span>
 //		if (OptionFlags.ALLOW_INCLUDE == false)
 //			return cache;
 
-<span class="fc" id="L111">		final String key = prefs.get(&quot;license&quot;, &quot;&quot;);</span>
-<span class="pc bpc" id="L112" title="1 of 2 branches missed.">		if (key.length() &gt; 0) {</span>
-<span class="nc" id="L113">			cache = setIfValid(retrieveNamed(key), cache);</span>
-<span class="nc bnc" id="L114" title="All 2 branches missed.">			if (cache.isValid())</span>
-<span class="nc" id="L115">				return cache;</span>
+<span class="fc" id="L116">		final String key = prefs().get(&quot;license&quot;, &quot;&quot;);</span>
+<span class="pc bpc" id="L117" title="1 of 2 branches missed.">		if (key.length() &gt; 0) {</span>
+<span class="nc" id="L118">			cache = setIfValid(retrieveNamed(key), cache);</span>
+<span class="nc bnc" id="L119" title="All 2 branches missed.">			if (cache.isValid())</span>
+<span class="nc" id="L120">				return cache;</span>
 
 		}
-<span class="fc bfc" id="L118" title="All 2 branches covered.">		for (SFile f : fileCandidates()) {</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">		for (SFile f : fileCandidates()) {</span>
 			try {
-<span class="pc bpc" id="L120" title="3 of 4 branches missed.">				if (f.exists() &amp;&amp; f.canRead()) {</span>
-<span class="nc" id="L121">					final LicenseInfo result = retrieve(f);</span>
-<span class="nc bnc" id="L122" title="All 2 branches missed.">					if (result == null)</span>
-<span class="nc" id="L123">						return null;</span>
+<span class="pc bpc" id="L125" title="3 of 4 branches missed.">				if (f.exists() &amp;&amp; f.canRead()) {</span>
+<span class="nc" id="L126">					final LicenseInfo result = retrieve(f);</span>
+<span class="nc bnc" id="L127" title="All 2 branches missed.">					if (result == null)</span>
+<span class="nc" id="L128">						return null;</span>
 
-<span class="nc" id="L125">					cache = setIfValid(result, cache);</span>
-<span class="nc bnc" id="L126" title="All 2 branches missed.">					if (cache.isValid())</span>
-<span class="nc" id="L127">						return cache;</span>
+<span class="nc" id="L130">					cache = setIfValid(result, cache);</span>
+<span class="nc bnc" id="L131" title="All 2 branches missed.">					if (cache.isValid())</span>
+<span class="nc" id="L132">						return cache;</span>
 
 				}
-<span class="nc" id="L130">			} catch (IOException e) {</span>
-<span class="nc" id="L131">				Log.info(() -&gt; &quot;Error &quot; + e);</span>
+<span class="nc" id="L135">			} catch (IOException e) {</span>
+<span class="nc" id="L136">				Log.info(() -&gt; &quot;Error &quot; + e);</span>
 				// Logme.error(e);
-<span class="fc" id="L133">			}</span>
-<span class="fc" id="L134">		}</span>
-<span class="fc" id="L135">		return cache;</span>
+<span class="fc" id="L138">			}</span>
+<span class="fc" id="L139">		}</span>
+<span class="fc" id="L140">		return cache;</span>
 	}
 
 	public static LicenseInfo retrieveNamed(final String key) {
-<span class="nc bnc" id="L139" title="All 4 branches missed.">		if (key.length() &gt; 99 &amp;&amp; key.matches(&quot;^[0-9a-z]+$&quot;)) {</span>
+<span class="nc bnc" id="L144" title="All 4 branches missed.">		if (key.length() &gt; 99 &amp;&amp; key.matches(&quot;^[0-9a-z]+$&quot;)) {</span>
 			try {
-<span class="nc" id="L141">				final String sig = SignatureUtils.toHexString(PLSSignature.signature());</span>
-<span class="nc" id="L142">				return PLSSignature.retrieveNamed(sig, key, true);</span>
-<span class="nc" id="L143">			} catch (Exception e) {</span>
+<span class="nc" id="L146">				final String sig = SignatureUtils.toHexString(PLSSignature.signature());</span>
+<span class="nc" id="L147">				return PLSSignature.retrieveNamed(sig, key, true);</span>
+<span class="nc" id="L148">			} catch (Exception e) {</span>
 				// Logme.error(e);
-<span class="nc" id="L145">				Log.info(() -&gt; &quot;Error retrieving license info&quot; + e);</span>
+<span class="nc" id="L150">				Log.info(() -&gt; &quot;Error retrieving license info&quot; + e);</span>
 			}
 		}
-<span class="nc" id="L148">		return LicenseInfo.NONE;</span>
+<span class="nc" id="L153">		return LicenseInfo.NONE;</span>
 	}
 
 	/**
@@ -153,128 +158,128 @@ public class LicenseInfo {
 	 * is not bound to a machine), then as a named license for this machine.
 	 */
 	public static LicenseInfo retrieveDistributorOrNamed(final String key) {
-<span class="nc bnc" id="L156" title="All 4 branches missed.">		if (key.length() &gt; 99 &amp;&amp; key.matches(&quot;^[0-9a-z]+$&quot;)) {</span>
+<span class="nc bnc" id="L161" title="All 4 branches missed.">		if (key.length() &gt; 99 &amp;&amp; key.matches(&quot;^[0-9a-z]+$&quot;)) {</span>
 			try {
-<span class="nc" id="L158">				final LicenseInfo distributor = PLSSignature.retrieveDistributor(key);</span>
-<span class="nc bnc" id="L159" title="All 2 branches missed.">				if (distributor.isNone() == false)</span>
-<span class="nc" id="L160">					return distributor;</span>
-<span class="nc" id="L161">			} catch (Exception e) {</span>
-<span class="nc" id="L162">				Log.info(() -&gt; &quot;Error retrieving distributor license info&quot; + e);</span>
-<span class="nc" id="L163">			}</span>
+<span class="nc" id="L163">				final LicenseInfo distributor = PLSSignature.retrieveDistributor(key);</span>
+<span class="nc bnc" id="L164" title="All 2 branches missed.">				if (distributor.isNone() == false)</span>
+<span class="nc" id="L165">					return distributor;</span>
+<span class="nc" id="L166">			} catch (Exception e) {</span>
+<span class="nc" id="L167">				Log.info(() -&gt; &quot;Error retrieving distributor license info&quot; + e);</span>
+<span class="nc" id="L168">			}</span>
 		}
-<span class="nc" id="L165">		return retrieveNamed(key);</span>
+<span class="nc" id="L170">		return retrieveNamed(key);</span>
 	}
 
 	public static PortableImage retrieveDistributorImage(LicenseInfo licenseInfo) {
-<span class="nc bnc" id="L169" title="All 2 branches missed.">		if (licenseInfo.getLicenseType() != LicenseType.DISTRIBUTOR) {</span>
-<span class="nc" id="L170">			return null;</span>
+<span class="nc bnc" id="L174" title="All 2 branches missed.">		if (licenseInfo.getLicenseType() != LicenseType.DISTRIBUTOR) {</span>
+<span class="nc" id="L175">			return null;</span>
 		}
 		try {
-<span class="nc" id="L173">			final byte[] s1 = PLSSignature.retrieveDistributorImageSignature();</span>
-<span class="nc bnc" id="L174" title="All 2 branches missed.">			if (s1 == null)</span>
-<span class="nc" id="L175">				return null;</span>
+<span class="nc" id="L178">			final byte[] s1 = PLSSignature.retrieveDistributorImageSignature();</span>
+<span class="nc bnc" id="L179" title="All 2 branches missed.">			if (s1 == null)</span>
+<span class="nc" id="L180">				return null;</span>
 
-<span class="nc bnc" id="L177" title="All 2 branches missed.">			if (SignatureUtils.toHexString(s1).equals(SignatureUtils.toHexString(licenseInfo.sha)) == false)</span>
-<span class="nc" id="L178">				return null;</span>
+<span class="nc bnc" id="L182" title="All 2 branches missed.">			if (SignatureUtils.toHexString(s1).equals(SignatureUtils.toHexString(licenseInfo.sha)) == false)</span>
+<span class="nc" id="L183">				return null;</span>
 
-<span class="nc" id="L180">			final InputStream dis = PSystemVersion.class.getResourceAsStream(&quot;/distributor.png&quot;);</span>
-<span class="nc bnc" id="L181" title="All 2 branches missed.">			if (dis == null)</span>
-<span class="nc" id="L182">				return null;</span>
+<span class="nc" id="L185">			final InputStream dis = PSystemVersion.class.getResourceAsStream(&quot;/distributor.png&quot;);</span>
+<span class="nc bnc" id="L186" title="All 2 branches missed.">			if (dis == null)</span>
+<span class="nc" id="L187">				return null;</span>
 
 			try {
-<span class="nc" id="L185">				final PortableImage result = SImageIO.read(dis);</span>
-<span class="nc" id="L186">				return result;</span>
+<span class="nc" id="L190">				final PortableImage result = SImageIO.read(dis);</span>
+<span class="nc" id="L191">				return result;</span>
 			} finally {
-<span class="nc" id="L188">				dis.close();</span>
+<span class="nc" id="L193">				dis.close();</span>
 			}
-<span class="nc" id="L190">		} catch (Exception e) {</span>
-<span class="nc" id="L191">			Logme.error(e);</span>
+<span class="nc" id="L195">		} catch (Exception e) {</span>
+<span class="nc" id="L196">			Logme.error(e);</span>
 		}
-<span class="nc" id="L193">		return null;</span>
+<span class="nc" id="L198">		return null;</span>
 	}
 
 	public static LicenseInfo retrieveDistributor() {
-<span class="fc" id="L197">		final InputStream dis = PSystemVersion.class.getResourceAsStream(&quot;/distributor.txt&quot;);</span>
-<span class="pc bpc" id="L198" title="1 of 2 branches missed.">		if (dis == null)</span>
-<span class="fc" id="L199">			return null;</span>
+<span class="fc" id="L202">		final InputStream dis = PSystemVersion.class.getResourceAsStream(&quot;/distributor.txt&quot;);</span>
+<span class="pc bpc" id="L203" title="1 of 2 branches missed.">		if (dis == null)</span>
+<span class="fc" id="L204">			return null;</span>
 
 		try {
-<span class="nc" id="L202">			final BufferedReader br = new BufferedReader(new InputStreamReader(dis));</span>
-<span class="nc" id="L203">			final String licenseString = br.readLine();</span>
-<span class="nc" id="L204">			br.close();</span>
-<span class="nc" id="L205">			final LicenseInfo result = PLSSignature.retrieveDistributor(licenseString);</span>
-<span class="nc" id="L206">			final Throwable creationPoint = new Throwable();</span>
-<span class="nc" id="L207">			creationPoint.fillInStackTrace();</span>
-<span class="nc bnc" id="L208" title="All 2 branches missed.">			for (StackTraceElement ste : creationPoint.getStackTrace())</span>
-<span class="nc bnc" id="L209" title="All 2 branches missed.">				if (ste.toString().contains(result.context))</span>
-<span class="nc" id="L210">					return result;</span>
+<span class="nc" id="L207">			final BufferedReader br = new BufferedReader(new InputStreamReader(dis));</span>
+<span class="nc" id="L208">			final String licenseString = br.readLine();</span>
+<span class="nc" id="L209">			br.close();</span>
+<span class="nc" id="L210">			final LicenseInfo result = PLSSignature.retrieveDistributor(licenseString);</span>
+<span class="nc" id="L211">			final Throwable creationPoint = new Throwable();</span>
+<span class="nc" id="L212">			creationPoint.fillInStackTrace();</span>
+<span class="nc bnc" id="L213" title="All 2 branches missed.">			for (StackTraceElement ste : creationPoint.getStackTrace())</span>
+<span class="nc bnc" id="L214" title="All 2 branches missed.">				if (ste.toString().contains(result.context))</span>
+<span class="nc" id="L215">					return result;</span>
 
-<span class="nc" id="L212">			return null;</span>
-<span class="nc" id="L213">		} catch (Exception e) {</span>
-<span class="nc" id="L214">			Logme.error(e);</span>
-<span class="nc" id="L215">			return null;</span>
+<span class="nc" id="L217">			return null;</span>
+<span class="nc" id="L218">		} catch (Exception e) {</span>
+<span class="nc" id="L219">			Logme.error(e);</span>
+<span class="nc" id="L220">			return null;</span>
 		}
 	}
 
 	public static Collection&lt;SFile&gt; fileCandidates() {
-<span class="fc" id="L220">		final Set&lt;SFile&gt; result = new TreeSet&lt;&gt;();</span>
-<span class="fc" id="L221">		final String classpath = System.getProperty(&quot;java.class.path&quot;);</span>
-<span class="fc" id="L222">		String[] classpathEntries = classpath.split(SFile.pathSeparator);</span>
-<span class="fc bfc" id="L223" title="All 2 branches covered.">		for (String s : classpathEntries) {</span>
-<span class="pc bpc" id="L224" title="1 of 2 branches missed.">			if (s == null)</span>
-<span class="nc" id="L225">				continue;</span>
-<span class="fc" id="L226">			SFile dir = new SFile(s);</span>
-<span class="fc bfc" id="L227" title="All 2 branches covered.">			if (dir.isFile())</span>
-<span class="fc" id="L228">				dir = dir.getParentFile();</span>
+<span class="fc" id="L225">		final Set&lt;SFile&gt; result = new TreeSet&lt;&gt;();</span>
+<span class="fc" id="L226">		final String classpath = System.getProperty(&quot;java.class.path&quot;);</span>
+<span class="fc" id="L227">		String[] classpathEntries = classpath.split(SFile.pathSeparator);</span>
+<span class="fc bfc" id="L228" title="All 2 branches covered.">		for (String s : classpathEntries) {</span>
+<span class="pc bpc" id="L229" title="1 of 2 branches missed.">			if (s == null)</span>
+<span class="nc" id="L230">				continue;</span>
+<span class="fc" id="L231">			SFile dir = new SFile(s);</span>
+<span class="fc bfc" id="L232" title="All 2 branches covered.">			if (dir.isFile())</span>
+<span class="fc" id="L233">				dir = dir.getParentFile();</span>
 
-<span class="pc bpc" id="L230" title="2 of 4 branches missed.">			if (dir != null &amp;&amp; dir.isDirectory())</span>
-<span class="fc" id="L231">				result.add(dir.file(&quot;license.txt&quot;));</span>
+<span class="pc bpc" id="L235" title="2 of 4 branches missed.">			if (dir != null &amp;&amp; dir.isDirectory())</span>
+<span class="fc" id="L236">				result.add(dir.file(&quot;license.txt&quot;));</span>
 
 		}
-<span class="fc" id="L234">		return result;</span>
+<span class="fc" id="L239">		return result;</span>
 	}
 
 	private static LicenseInfo setIfValid(LicenseInfo value, LicenseInfo def) {
-<span class="nc bnc" id="L238" title="All 4 branches missed.">		if (value.isValid() || def.isNone())</span>
-<span class="nc" id="L239">			return value;</span>
+<span class="nc bnc" id="L243" title="All 4 branches missed.">		if (value.isValid() || def.isNone())</span>
+<span class="nc" id="L244">			return value;</span>
 
-<span class="nc" id="L241">		return def;</span>
+<span class="nc" id="L246">		return def;</span>
 	}
 
 	private static LicenseInfo retrieve(SFile f) throws IOException {
-<span class="nc" id="L245">		final BufferedReader br = f.openBufferedReader();</span>
-<span class="nc bnc" id="L246" title="All 2 branches missed.">		if (br == null)</span>
-<span class="nc" id="L247">			return null;</span>
+<span class="nc" id="L250">		final BufferedReader br = f.openBufferedReader();</span>
+<span class="nc bnc" id="L251" title="All 2 branches missed.">		if (br == null)</span>
+<span class="nc" id="L252">			return null;</span>
 
 		try {
-<span class="nc" id="L250">			final String s = br.readLine();</span>
-<span class="nc" id="L251">			final LicenseInfo result = retrieveNamed(s);</span>
-<span class="nc bnc" id="L252" title="All 2 branches missed.">			if (result != null)</span>
-<span class="nc" id="L253">				Log.info(() -&gt; &quot;Reading license from &quot; + f.getAbsolutePath());</span>
+<span class="nc" id="L255">			final String s = br.readLine();</span>
+<span class="nc" id="L256">			final LicenseInfo result = retrieveNamed(s);</span>
+<span class="nc bnc" id="L257" title="All 2 branches missed.">			if (result != null)</span>
+<span class="nc" id="L258">				Log.info(() -&gt; &quot;Reading license from &quot; + f.getAbsolutePath());</span>
 
-<span class="nc" id="L255">			return result;</span>
+<span class="nc" id="L260">			return result;</span>
 		} finally {
-<span class="nc" id="L257">			br.close();</span>
+<span class="nc" id="L262">			br.close();</span>
 		}
 	}
 
 	public static void main(String[] args) {
-<span class="nc" id="L262">		LicenseInfo info = retrieveNamedSlow();</span>
-<span class="nc" id="L263">		System.err.println(&quot;valid=&quot; + info.isValid());</span>
-<span class="nc" id="L264">		System.err.println(&quot;info=&quot; + info.owner);</span>
+<span class="nc" id="L267">		LicenseInfo info = retrieveNamedSlow();</span>
+<span class="nc" id="L268">		System.err.println(&quot;valid=&quot; + info.isValid());</span>
+<span class="nc" id="L269">		System.err.println(&quot;info=&quot; + info.owner);</span>
 
-<span class="nc" id="L266">	}</span>
+<span class="nc" id="L271">	}</span>
 
 	public final Date getGenerationDate() {
-<span class="nc" id="L269">		return new Date(generationDate);</span>
+<span class="nc" id="L274">		return new Date(generationDate);</span>
 	}
 
 	public final Date getExpirationDate() {
-<span class="nc" id="L273">		return new Date(expirationDate);</span>
+<span class="nc" id="L278">		return new Date(expirationDate);</span>
 	}
 
 	public final String getOwner() {
-<span class="nc" id="L277">		return owner;</span>
+<span class="nc" id="L282">		return owner;</span>
 	}
 
 	/**
@@ -283,7 +288,7 @@ public class LicenseInfo {
 	 * disclosing it.
 	 */
 	public final String getKeyStart() {
-<span class="nc" id="L286">		return keyStart;</span>
+<span class="nc" id="L291">		return keyStart;</span>
 	}
 
 	/**
@@ -291,23 +296,23 @@ public class LicenseInfo {
 	 * distributor.png logo for a distributor license.
 	 */
 	public final String getShaStart() {
-<span class="nc bnc" id="L294" title="All 2 branches missed.">		return sha == null ? null : SignatureUtils.toHexString(sha).substring(0, KEY_START_LENGTH);</span>
+<span class="nc bnc" id="L299" title="All 2 branches missed.">		return sha == null ? null : SignatureUtils.toHexString(sha).substring(0, KEY_START_LENGTH);</span>
 	}
 
 	public boolean isNone() {
-<span class="nc bnc" id="L298" title="All 2 branches missed.">		return owner == null;</span>
+<span class="nc bnc" id="L303" title="All 2 branches missed.">		return owner == null;</span>
 	}
 
 	public boolean hasExpired() {
-<span class="nc bnc" id="L302" title="All 4 branches missed.">		return owner != null &amp;&amp; System.currentTimeMillis() &gt; this.expirationDate;</span>
+<span class="nc bnc" id="L307" title="All 4 branches missed.">		return owner != null &amp;&amp; System.currentTimeMillis() &gt; this.expirationDate;</span>
 	}
 
 	public final LicenseType getLicenseType() {
-<span class="nc" id="L306">		return type;</span>
+<span class="nc" id="L311">		return type;</span>
 	}
 
 	public final String getContext() {
-<span class="nc" id="L310">		return context;</span>
+<span class="nc" id="L315">		return context;</span>
 	}
 
 }

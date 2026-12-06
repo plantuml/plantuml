@@ -106,221 +106,224 @@ final class MlibAffine {
 <span class="nc" id="L106">			return result;</span>
 
 <span class="fc" id="L108">		final double a2 = d;</span>
-<span class="fc" id="L109">		final double b2 = -b;</span>
-<span class="fc" id="L110">		final double tx2 = (-d * tx + b * ty);</span>
-<span class="fc" id="L111">		final double c2 = -c;</span>
-<span class="fc" id="L112">		final double d2 = a;</span>
-<span class="fc" id="L113">		final double ty2 = (c * tx - a * ty);</span>
+		// -b and -c would be the constant -0.0: TeaVM then writes &quot;dye -= dy&quot; as
+		// &quot;x=x--0.0&quot;, a syntax error in plantuml.js (&quot;Unexpected number&quot;). The sign of
+		// these zeros changes nothing: they are only added, compared, and cast to int.
+<span class="fc" id="L112">		final double b2 = 0.0;</span>
+<span class="fc" id="L113">		final double tx2 = (-d * tx + b * ty);</span>
+<span class="fc" id="L114">		final double c2 = 0.0;</span>
+<span class="fc" id="L115">		final double d2 = a;</span>
+<span class="fc" id="L116">		final double ty2 = (c * tx - a * ty);</span>
 
-<span class="fc" id="L115">		final double dx = a2;</span>
-<span class="fc" id="L116">		final double dy = c2;</span>
+<span class="fc" id="L118">		final double dx = a2;</span>
+<span class="fc" id="L119">		final double dy = c2;</span>
 
-<span class="fc" id="L118">		tx -= 0.5;</span>
-<span class="fc" id="L119">		ty -= 0.5;</span>
+<span class="fc" id="L121">		tx -= 0.5;</span>
+<span class="fc" id="L122">		ty -= 0.5;</span>
 
-<span class="fc" id="L121">		final double[][] coords = new double[4][2];</span>
-<span class="fc" id="L122">		coords[0][0] = xClip * a + yClip * b + tx;</span>
-<span class="fc" id="L123">		coords[0][1] = xClip * c + yClip * d + ty;</span>
-<span class="fc" id="L124">		coords[2][0] = wClip * a + hClip * b + tx;</span>
-<span class="fc" id="L125">		coords[2][1] = wClip * c + hClip * d + ty;</span>
-<span class="pc bpc" id="L126" title="1 of 2 branches missed.">		if (div0 &gt; 0) {</span>
-<span class="fc" id="L127">			coords[1][0] = wClip * a + yClip * b + tx;</span>
-<span class="fc" id="L128">			coords[1][1] = wClip * c + yClip * d + ty;</span>
-<span class="fc" id="L129">			coords[3][0] = xClip * a + hClip * b + tx;</span>
-<span class="fc" id="L130">			coords[3][1] = xClip * c + hClip * d + ty;</span>
+<span class="fc" id="L124">		final double[][] coords = new double[4][2];</span>
+<span class="fc" id="L125">		coords[0][0] = xClip * a + yClip * b + tx;</span>
+<span class="fc" id="L126">		coords[0][1] = xClip * c + yClip * d + ty;</span>
+<span class="fc" id="L127">		coords[2][0] = wClip * a + hClip * b + tx;</span>
+<span class="fc" id="L128">		coords[2][1] = wClip * c + hClip * d + ty;</span>
+<span class="pc bpc" id="L129" title="1 of 2 branches missed.">		if (div0 &gt; 0) {</span>
+<span class="fc" id="L130">			coords[1][0] = wClip * a + yClip * b + tx;</span>
+<span class="fc" id="L131">			coords[1][1] = wClip * c + yClip * d + ty;</span>
+<span class="fc" id="L132">			coords[3][0] = xClip * a + hClip * b + tx;</span>
+<span class="fc" id="L133">			coords[3][1] = xClip * c + hClip * d + ty;</span>
 		} else {
-<span class="nc" id="L132">			return result; // not needed: a scale is positive</span>
+<span class="nc" id="L135">			return result; // not needed: a scale is positive</span>
 		}
 
-<span class="fc" id="L135">		int topIdx = 0;</span>
-<span class="fc bfc" id="L136" title="All 2 branches covered.">		for (int i = 1; i &lt; 4; i++)</span>
-<span class="pc bpc" id="L137" title="1 of 2 branches missed.">			if (coords[i][1] &lt; coords[topIdx][1])</span>
-<span class="nc" id="L138">				topIdx = i;</span>
+<span class="fc" id="L138">		int topIdx = 0;</span>
+<span class="fc bfc" id="L139" title="All 2 branches covered.">		for (int i = 1; i &lt; 4; i++)</span>
+<span class="pc bpc" id="L140" title="1 of 2 branches missed.">			if (coords[i][1] &lt; coords[topIdx][1])</span>
+<span class="nc" id="L141">				topIdx = i;</span>
 
-<span class="fc" id="L140">		final double dTop = coords[topIdx][1];</span>
-<span class="fc" id="L141">		int top = sat32(dTop);</span>
-<span class="fc" id="L142">		int bot = -1;</span>
-<span class="pc bpc" id="L143" title="1 of 2 branches missed.">		if (top &gt;= dstH)</span>
-<span class="nc" id="L144">			return result;</span>
+<span class="fc" id="L143">		final double dTop = coords[topIdx][1];</span>
+<span class="fc" id="L144">		int top = sat32(dTop);</span>
+<span class="fc" id="L145">		int bot = -1;</span>
+<span class="pc bpc" id="L146" title="1 of 2 branches missed.">		if (top &gt;= dstH)</span>
+<span class="nc" id="L147">			return result;</span>
 
-<span class="fc bfc" id="L146" title="All 2 branches covered.">		if (dTop &gt;= 0.0) {</span>
-<span class="pc bpc" id="L147" title="1 of 2 branches missed.">			if (dTop == top) {</span>
-<span class="nc" id="L148">				double xLeft = coords[topIdx][0];</span>
-<span class="nc" id="L149">				double xRight = coords[topIdx][0];</span>
-<span class="nc" id="L150">				int nextIdx = (topIdx + 1) &amp; 0x3;</span>
-<span class="nc bnc" id="L151" title="All 2 branches missed.">				if (dTop == coords[nextIdx][1]) {</span>
-<span class="nc" id="L152">					final double x = coords[nextIdx][0];</span>
-<span class="nc bnc" id="L153" title="All 2 branches missed.">					xLeft = (xLeft &lt;= x) ? xLeft : x;</span>
-<span class="nc bnc" id="L154" title="All 2 branches missed.">					xRight = (xRight &gt;= x) ? xRight : x;</span>
+<span class="fc bfc" id="L149" title="All 2 branches covered.">		if (dTop &gt;= 0.0) {</span>
+<span class="pc bpc" id="L150" title="1 of 2 branches missed.">			if (dTop == top) {</span>
+<span class="nc" id="L151">				double xLeft = coords[topIdx][0];</span>
+<span class="nc" id="L152">				double xRight = coords[topIdx][0];</span>
+<span class="nc" id="L153">				int nextIdx = (topIdx + 1) &amp; 0x3;</span>
+<span class="nc bnc" id="L154" title="All 2 branches missed.">				if (dTop == coords[nextIdx][1]) {</span>
+<span class="nc" id="L155">					final double x = coords[nextIdx][0];</span>
+<span class="nc bnc" id="L156" title="All 2 branches missed.">					xLeft = (xLeft &lt;= x) ? xLeft : x;</span>
+<span class="nc bnc" id="L157" title="All 2 branches missed.">					xRight = (xRight &gt;= x) ? xRight : x;</span>
 				}
-<span class="nc" id="L156">				nextIdx = (topIdx - 1) &amp; 0x3;</span>
-<span class="nc bnc" id="L157" title="All 2 branches missed.">				if (dTop == coords[nextIdx][1]) {</span>
-<span class="nc" id="L158">					final double x = coords[nextIdx][0];</span>
-<span class="nc bnc" id="L159" title="All 2 branches missed.">					xLeft = (xLeft &lt;= x) ? xLeft : x;</span>
-<span class="nc bnc" id="L160" title="All 2 branches missed.">					xRight = (xRight &gt;= x) ? xRight : x;</span>
+<span class="nc" id="L159">				nextIdx = (topIdx - 1) &amp; 0x3;</span>
+<span class="nc bnc" id="L160" title="All 2 branches missed.">				if (dTop == coords[nextIdx][1]) {</span>
+<span class="nc" id="L161">					final double x = coords[nextIdx][0];</span>
+<span class="nc bnc" id="L162" title="All 2 branches missed.">					xLeft = (xLeft &lt;= x) ? xLeft : x;</span>
+<span class="nc bnc" id="L163" title="All 2 branches missed.">					xRight = (xRight &gt;= x) ? xRight : x;</span>
 				}
-<span class="nc" id="L162">				int t = sat32(xLeft);</span>
-<span class="nc bnc" id="L163" title="All 2 branches missed.">				leftEdges[top] = (t &gt;= xLeft) ? t : ++t;</span>
-<span class="nc bnc" id="L164" title="All 2 branches missed.">				if (xLeft &gt;= Integer.MAX_VALUE)</span>
-<span class="nc" id="L165">					leftEdges[top] = Integer.MAX_VALUE;</span>
-<span class="nc" id="L166">				rightEdges[top] = sat32(xRight);</span>
-<span class="nc" id="L167">			} else {</span>
-<span class="fc" id="L168">				top++;</span>
+<span class="nc" id="L165">				int t = sat32(xLeft);</span>
+<span class="nc bnc" id="L166" title="All 2 branches missed.">				leftEdges[top] = (t &gt;= xLeft) ? t : ++t;</span>
+<span class="nc bnc" id="L167" title="All 2 branches missed.">				if (xLeft &gt;= Integer.MAX_VALUE)</span>
+<span class="nc" id="L168">					leftEdges[top] = Integer.MAX_VALUE;</span>
+<span class="nc" id="L169">				rightEdges[top] = sat32(xRight);</span>
+<span class="nc" id="L170">			} else {</span>
+<span class="fc" id="L171">				top++;</span>
 			}
 		} else {
-<span class="fc" id="L171">			top = 0;</span>
+<span class="fc" id="L174">			top = 0;</span>
 		}
 
-<span class="fc bfc" id="L174" title="All 2 branches covered.">		for (int i = 0; i &lt; 2; i++) {</span>
-<span class="fc" id="L175">			final double dY1 = coords[(topIdx - i) &amp; 0x3][1];</span>
-<span class="fc" id="L176">			final double dX1 = coords[(topIdx - i) &amp; 0x3][0];</span>
-<span class="fc" id="L177">			final double dY2 = coords[(topIdx - i - 1) &amp; 0x3][1];</span>
-<span class="fc" id="L178">			final double dX2 = coords[(topIdx - i - 1) &amp; 0x3][0];</span>
-<span class="fc" id="L179">			double x = dX1;</span>
-<span class="fc bfc" id="L180" title="All 2 branches covered.">			if (dY1 == dY2)</span>
-<span class="fc" id="L181">				continue;</span>
-<span class="fc" id="L182">			final double slope = (dX2 - dX1) / (dY2 - dY1);</span>
-<span class="pc bpc" id="L183" title="2 of 4 branches missed.">			if (Double.isNaN(slope) || Double.isInfinite(slope))</span>
-<span class="nc" id="L184">				continue;</span>
-<span class="fc bfc" id="L185" title="All 2 branches covered.">			final int y1 = dY1 &lt; 0.0 ? 0 : sat32(dY1 + 1);</span>
-<span class="fc" id="L186">			int y2 = sat32(dY2);</span>
-<span class="pc bpc" id="L187" title="1 of 2 branches missed.">			if (y2 &gt;= dstH)</span>
-<span class="nc" id="L188">				y2 = dstH - 1;</span>
-<span class="fc" id="L189">			x += slope * (y1 - dY1);</span>
-<span class="fc bfc" id="L190" title="All 2 branches covered.">			for (int j = y1; j &lt;= y2; j++) {</span>
-<span class="fc" id="L191">				int t = sat32(x);</span>
-<span class="fc bfc" id="L192" title="All 2 branches covered.">				leftEdges[j] = (t &gt;= x) ? t : ++t;</span>
-<span class="pc bpc" id="L193" title="1 of 2 branches missed.">				if (x &gt;= Integer.MAX_VALUE)</span>
-<span class="nc" id="L194">					leftEdges[j] = Integer.MAX_VALUE;</span>
-<span class="fc" id="L195">				x += slope;</span>
+<span class="fc bfc" id="L177" title="All 2 branches covered.">		for (int i = 0; i &lt; 2; i++) {</span>
+<span class="fc" id="L178">			final double dY1 = coords[(topIdx - i) &amp; 0x3][1];</span>
+<span class="fc" id="L179">			final double dX1 = coords[(topIdx - i) &amp; 0x3][0];</span>
+<span class="fc" id="L180">			final double dY2 = coords[(topIdx - i - 1) &amp; 0x3][1];</span>
+<span class="fc" id="L181">			final double dX2 = coords[(topIdx - i - 1) &amp; 0x3][0];</span>
+<span class="fc" id="L182">			double x = dX1;</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">			if (dY1 == dY2)</span>
+<span class="fc" id="L184">				continue;</span>
+<span class="fc" id="L185">			final double slope = (dX2 - dX1) / (dY2 - dY1);</span>
+<span class="pc bpc" id="L186" title="2 of 4 branches missed.">			if (Double.isNaN(slope) || Double.isInfinite(slope))</span>
+<span class="nc" id="L187">				continue;</span>
+<span class="fc bfc" id="L188" title="All 2 branches covered.">			final int y1 = dY1 &lt; 0.0 ? 0 : sat32(dY1 + 1);</span>
+<span class="fc" id="L189">			int y2 = sat32(dY2);</span>
+<span class="pc bpc" id="L190" title="1 of 2 branches missed.">			if (y2 &gt;= dstH)</span>
+<span class="nc" id="L191">				y2 = dstH - 1;</span>
+<span class="fc" id="L192">			x += slope * (y1 - dY1);</span>
+<span class="fc bfc" id="L193" title="All 2 branches covered.">			for (int j = y1; j &lt;= y2; j++) {</span>
+<span class="fc" id="L194">				int t = sat32(x);</span>
+<span class="fc bfc" id="L195" title="All 2 branches covered.">				leftEdges[j] = (t &gt;= x) ? t : ++t;</span>
+<span class="pc bpc" id="L196" title="1 of 2 branches missed.">				if (x &gt;= Integer.MAX_VALUE)</span>
+<span class="nc" id="L197">					leftEdges[j] = Integer.MAX_VALUE;</span>
+<span class="fc" id="L198">				x += slope;</span>
 			}
 		}
 
-<span class="fc bfc" id="L199" title="All 2 branches covered.">		for (int i = 0; i &lt; 2; i++) {</span>
-<span class="fc" id="L200">			final double dY1 = coords[(topIdx + i) &amp; 0x3][1];</span>
-<span class="fc" id="L201">			final double dX1 = coords[(topIdx + i) &amp; 0x3][0];</span>
-<span class="fc" id="L202">			final double dY2 = coords[(topIdx + i + 1) &amp; 0x3][1];</span>
-<span class="fc" id="L203">			final double dX2 = coords[(topIdx + i + 1) &amp; 0x3][0];</span>
-<span class="fc" id="L204">			double x = dX1;</span>
-<span class="fc bfc" id="L205" title="All 2 branches covered.">			if (dY1 == dY2)</span>
-<span class="fc" id="L206">				continue;</span>
-<span class="fc" id="L207">			final double slope = (dX2 - dX1) / (dY2 - dY1);</span>
-<span class="pc bpc" id="L208" title="2 of 4 branches missed.">			if (Double.isNaN(slope) || Double.isInfinite(slope))</span>
-<span class="nc" id="L209">				continue;</span>
-<span class="fc bfc" id="L210" title="All 2 branches covered.">			final int y1 = dY1 &lt; 0.0 ? 0 : sat32(dY1 + 1);</span>
-<span class="fc" id="L211">			int y2 = sat32(dY2);</span>
-<span class="pc bpc" id="L212" title="1 of 2 branches missed.">			if (y2 &gt;= dstH)</span>
-<span class="nc" id="L213">				y2 = dstH - 1;</span>
-<span class="fc" id="L214">			x += slope * (y1 - dY1);</span>
-<span class="fc bfc" id="L215" title="All 2 branches covered.">			for (int j = y1; j &lt;= y2; j++) {</span>
-<span class="fc" id="L216">				rightEdges[j] = sat32(x);</span>
-<span class="fc" id="L217">				x += slope;</span>
+<span class="fc bfc" id="L202" title="All 2 branches covered.">		for (int i = 0; i &lt; 2; i++) {</span>
+<span class="fc" id="L203">			final double dY1 = coords[(topIdx + i) &amp; 0x3][1];</span>
+<span class="fc" id="L204">			final double dX1 = coords[(topIdx + i) &amp; 0x3][0];</span>
+<span class="fc" id="L205">			final double dY2 = coords[(topIdx + i + 1) &amp; 0x3][1];</span>
+<span class="fc" id="L206">			final double dX2 = coords[(topIdx + i + 1) &amp; 0x3][0];</span>
+<span class="fc" id="L207">			double x = dX1;</span>
+<span class="fc bfc" id="L208" title="All 2 branches covered.">			if (dY1 == dY2)</span>
+<span class="fc" id="L209">				continue;</span>
+<span class="fc" id="L210">			final double slope = (dX2 - dX1) / (dY2 - dY1);</span>
+<span class="pc bpc" id="L211" title="2 of 4 branches missed.">			if (Double.isNaN(slope) || Double.isInfinite(slope))</span>
+<span class="nc" id="L212">				continue;</span>
+<span class="fc bfc" id="L213" title="All 2 branches covered.">			final int y1 = dY1 &lt; 0.0 ? 0 : sat32(dY1 + 1);</span>
+<span class="fc" id="L214">			int y2 = sat32(dY2);</span>
+<span class="pc bpc" id="L215" title="1 of 2 branches missed.">			if (y2 &gt;= dstH)</span>
+<span class="nc" id="L216">				y2 = dstH - 1;</span>
+<span class="fc" id="L217">			x += slope * (y1 - dY1);</span>
+<span class="fc bfc" id="L218" title="All 2 branches covered.">			for (int j = y1; j &lt;= y2; j++) {</span>
+<span class="fc" id="L219">				rightEdges[j] = sat32(x);</span>
+<span class="fc" id="L220">				x += slope;</span>
 			}
-<span class="fc" id="L219">			bot = y2;</span>
+<span class="fc" id="L222">			bot = y2;</span>
 		}
 
-<span class="fc" id="L222">		final double dxCl = xClip * div0;</span>
-<span class="fc" id="L223">		final double dyCl = yClip * div0;</span>
-<span class="fc" id="L224">		final double dwCl = wClip * div0;</span>
-<span class="fc" id="L225">		final double dhCl = hClip * div0;</span>
+<span class="fc" id="L225">		final double dxCl = xClip * div0;</span>
+<span class="fc" id="L226">		final double dyCl = yClip * div0;</span>
+<span class="fc" id="L227">		final double dwCl = wClip * div0;</span>
+<span class="fc" id="L228">		final double dhCl = hClip * div0;</span>
 
-<span class="fc" id="L227">		final int xCl = (int) (xClip + delta);</span>
-<span class="fc" id="L228">		final int yCl = (int) (yClip + delta);</span>
-<span class="fc" id="L229">		final int wCl = (int) (wClip + delta);</span>
-<span class="fc" id="L230">		final int hCl = (int) (hClip + delta);</span>
+<span class="fc" id="L230">		final int xCl = (int) (xClip + delta);</span>
+<span class="fc" id="L231">		final int yCl = (int) (yClip + delta);</span>
+<span class="fc" id="L232">		final int wCl = (int) (wClip + delta);</span>
+<span class="fc" id="L233">		final int hCl = (int) (hClip + delta);</span>
 
-<span class="fc" id="L232">		final double div = 1.0 / div0;</span>
+<span class="fc" id="L235">		final double div = 1.0 / div0;</span>
 
-<span class="fc" id="L234">		int sdx = (int) (a2 * div * (1 &lt;&lt; SHIFT));</span>
-<span class="fc" id="L235">		int sdy = (int) (c2 * div * (1 &lt;&lt; SHIFT));</span>
+<span class="fc" id="L237">		int sdx = (int) (a2 * div * (1 &lt;&lt; SHIFT));</span>
+<span class="fc" id="L238">		int sdy = (int) (c2 * div * (1 &lt;&lt; SHIFT));</span>
 
-<span class="fc bfc" id="L237" title="All 2 branches covered.">		for (int i = top; i &lt;= bot; i++) {</span>
-<span class="fc" id="L238">			int xLeft = leftEdges[i];</span>
-<span class="fc" id="L239">			int xRight = rightEdges[i];</span>
+<span class="fc bfc" id="L240" title="All 2 branches covered.">		for (int i = top; i &lt;= bot; i++) {</span>
+<span class="fc" id="L241">			int xLeft = leftEdges[i];</span>
+<span class="fc" id="L242">			int xRight = rightEdges[i];</span>
 
-<span class="pc bpc" id="L241" title="1 of 2 branches missed.">			xLeft = (xLeft &lt; 0) ? 0 : xLeft;</span>
-<span class="pc bpc" id="L242" title="1 of 2 branches missed.">			xRight = (xRight &gt;= dstW) ? dstW - 1 : xRight;</span>
+<span class="pc bpc" id="L244" title="1 of 2 branches missed.">			xLeft = (xLeft &lt; 0) ? 0 : xLeft;</span>
+<span class="pc bpc" id="L245" title="1 of 2 branches missed.">			xRight = (xRight &gt;= dstW) ? dstW - 1 : xRight;</span>
 
-<span class="fc" id="L244">			final double xl = xLeft + 0.5;</span>
-<span class="fc" id="L245">			final double ii = i + 0.5;</span>
-<span class="fc" id="L246">			final double xr = xRight + 0.5;</span>
-<span class="fc" id="L247">			double dxs = xl * a2 + ii * b2 + tx2;</span>
-<span class="fc" id="L248">			double dys = xl * c2 + ii * d2 + ty2;</span>
+<span class="fc" id="L247">			final double xl = xLeft + 0.5;</span>
+<span class="fc" id="L248">			final double ii = i + 0.5;</span>
+<span class="fc" id="L249">			final double xr = xRight + 0.5;</span>
+<span class="fc" id="L250">			double dxs = xl * a2 + ii * b2 + tx2;</span>
+<span class="fc" id="L251">			double dys = xl * c2 + ii * d2 + ty2;</span>
 
-<span class="pc bpc" id="L250" title="3 of 8 branches missed.">			if ((dxs &lt; dxCl) || (dxs &gt;= dwCl) || (dys &lt; dyCl) || (dys &gt;= dhCl)) {</span>
-<span class="fc" id="L251">				dxs += dx;</span>
-<span class="fc" id="L252">				dys += dy;</span>
-<span class="pc bpc" id="L253" title="1 of 2 branches missed.">				if (xLeft &lt; Integer.MAX_VALUE)</span>
-<span class="fc" id="L254">					xLeft++;</span>
-<span class="pc bpc" id="L255" title="4 of 8 branches missed.">				if ((dxs &lt; dxCl) || (dxs &gt;= dwCl) || (dys &lt; dyCl) || (dys &gt;= dhCl))</span>
-<span class="fc" id="L256">					xRight = -1;</span>
+<span class="pc bpc" id="L253" title="3 of 8 branches missed.">			if ((dxs &lt; dxCl) || (dxs &gt;= dwCl) || (dys &lt; dyCl) || (dys &gt;= dhCl)) {</span>
+<span class="fc" id="L254">				dxs += dx;</span>
+<span class="fc" id="L255">				dys += dy;</span>
+<span class="pc bpc" id="L256" title="1 of 2 branches missed.">				if (xLeft &lt; Integer.MAX_VALUE)</span>
+<span class="fc" id="L257">					xLeft++;</span>
+<span class="pc bpc" id="L258" title="4 of 8 branches missed.">				if ((dxs &lt; dxCl) || (dxs &gt;= dwCl) || (dys &lt; dyCl) || (dys &gt;= dhCl))</span>
+<span class="fc" id="L259">					xRight = -1;</span>
 			}
 
-<span class="fc" id="L259">			double dxe = xr * a2 + ii * b2 + tx2;</span>
-<span class="fc" id="L260">			double dye = xr * c2 + ii * d2 + ty2;</span>
+<span class="fc" id="L262">			double dxe = xr * a2 + ii * b2 + tx2;</span>
+<span class="fc" id="L263">			double dye = xr * c2 + ii * d2 + ty2;</span>
 
-<span class="pc bpc" id="L262" title="3 of 8 branches missed.">			if ((dxe &lt; dxCl) || (dxe &gt;= dwCl) || (dye &lt; dyCl) || (dye &gt;= dhCl)) {</span>
-<span class="fc" id="L263">				dxe -= dx;</span>
-<span class="fc" id="L264">				dye -= dy;</span>
-<span class="pc bpc" id="L265" title="1 of 2 branches missed.">				if (xRight &gt; Integer.MIN_VALUE)</span>
-<span class="fc" id="L266">					xRight--;</span>
-<span class="pc bpc" id="L267" title="3 of 8 branches missed.">				if ((dxe &lt; dxCl) || (dxe &gt;= dwCl) || (dye &lt; dyCl) || (dye &gt;= dhCl))</span>
-<span class="fc" id="L268">					xRight = -1;</span>
+<span class="pc bpc" id="L265" title="3 of 8 branches missed.">			if ((dxe &lt; dxCl) || (dxe &gt;= dwCl) || (dye &lt; dyCl) || (dye &gt;= dhCl)) {</span>
+<span class="fc" id="L266">				dxe -= dx;</span>
+<span class="fc" id="L267">				dye -= dy;</span>
+<span class="pc bpc" id="L268" title="1 of 2 branches missed.">				if (xRight &gt; Integer.MIN_VALUE)</span>
+<span class="fc" id="L269">					xRight--;</span>
+<span class="pc bpc" id="L270" title="3 of 8 branches missed.">				if ((dxe &lt; dxCl) || (dxe &gt;= dwCl) || (dye &lt; dyCl) || (dye &gt;= dhCl))</span>
+<span class="fc" id="L271">					xRight = -1;</span>
 			}
 
-<span class="fc" id="L271">			int xs = (int) ((dxs * div + delta) * (1 &lt;&lt; SHIFT));</span>
-<span class="fc" id="L272">			final int xS = xs &gt;&gt; SHIFT;</span>
+<span class="fc" id="L274">			int xs = (int) ((dxs * div + delta) * (1 &lt;&lt; SHIFT));</span>
+<span class="fc" id="L275">			final int xS = xs &gt;&gt; SHIFT;</span>
 
-<span class="fc" id="L274">			int ys = (int) ((dys * div + delta) * (1 &lt;&lt; SHIFT));</span>
-<span class="fc" id="L275">			final int yS = ys &gt;&gt; SHIFT;</span>
+<span class="fc" id="L277">			int ys = (int) ((dys * div + delta) * (1 &lt;&lt; SHIFT));</span>
+<span class="fc" id="L278">			final int yS = ys &gt;&gt; SHIFT;</span>
 
-<span class="pc bpc" id="L277" title="1 of 2 branches missed.">			if (xS &lt; xCl)</span>
-<span class="nc" id="L278">				xs = (xCl &lt;&lt; SHIFT);</span>
-<span class="pc bpc" id="L279" title="1 of 2 branches missed.">			else if (xS &gt;= wCl)</span>
-<span class="nc" id="L280">				xs = ((wCl &lt;&lt; SHIFT) - 1);</span>
+<span class="pc bpc" id="L280" title="1 of 2 branches missed.">			if (xS &lt; xCl)</span>
+<span class="nc" id="L281">				xs = (xCl &lt;&lt; SHIFT);</span>
+<span class="pc bpc" id="L282" title="1 of 2 branches missed.">			else if (xS &gt;= wCl)</span>
+<span class="nc" id="L283">				xs = ((wCl &lt;&lt; SHIFT) - 1);</span>
 
-<span class="pc bpc" id="L282" title="1 of 2 branches missed.">			if (yS &lt; yCl)</span>
-<span class="nc" id="L283">				ys = (yCl &lt;&lt; SHIFT);</span>
-<span class="fc bfc" id="L284" title="All 2 branches covered.">			else if (yS &gt;= hCl)</span>
-<span class="fc" id="L285">				ys = ((hCl &lt;&lt; SHIFT) - 1);</span>
+<span class="pc bpc" id="L285" title="1 of 2 branches missed.">			if (yS &lt; yCl)</span>
+<span class="nc" id="L286">				ys = (yCl &lt;&lt; SHIFT);</span>
+<span class="fc bfc" id="L287" title="All 2 branches covered.">			else if (yS &gt;= hCl)</span>
+<span class="fc" id="L288">				ys = ((hCl &lt;&lt; SHIFT) - 1);</span>
 
-<span class="fc bfc" id="L287" title="All 2 branches covered.">			if (xRight &gt;= xLeft) {</span>
-<span class="fc" id="L288">				final int xE = ((xRight - xLeft) * sdx + xs) &gt;&gt; SHIFT;</span>
-<span class="fc" id="L289">				final int yE = ((xRight - xLeft) * sdy + ys) &gt;&gt; SHIFT;</span>
+<span class="fc bfc" id="L290" title="All 2 branches covered.">			if (xRight &gt;= xLeft) {</span>
+<span class="fc" id="L291">				final int xE = ((xRight - xLeft) * sdx + xs) &gt;&gt; SHIFT;</span>
+<span class="fc" id="L292">				final int yE = ((xRight - xLeft) * sdy + ys) &gt;&gt; SHIFT;</span>
 
-<span class="pc bpc" id="L291" title="2 of 4 branches missed.">				if ((xE &lt; xCl) || (xE &gt;= wCl)) {</span>
-<span class="nc bnc" id="L292" title="All 2 branches missed.">					if (sdx &gt; 0)</span>
-<span class="nc" id="L293">						sdx -= 1;</span>
+<span class="pc bpc" id="L294" title="2 of 4 branches missed.">				if ((xE &lt; xCl) || (xE &gt;= wCl)) {</span>
+<span class="nc bnc" id="L295" title="All 2 branches missed.">					if (sdx &gt; 0)</span>
+<span class="nc" id="L296">						sdx -= 1;</span>
 					else
-<span class="nc" id="L295">						sdx += 1;</span>
+<span class="nc" id="L298">						sdx += 1;</span>
 				}
 
-<span class="pc bpc" id="L298" title="2 of 4 branches missed.">				if ((yE &lt; yCl) || (yE &gt;= hCl)) {</span>
-<span class="nc bnc" id="L299" title="All 2 branches missed.">					if (sdy &gt; 0)</span>
-<span class="nc" id="L300">						sdy -= 1;</span>
+<span class="pc bpc" id="L301" title="2 of 4 branches missed.">				if ((yE &lt; yCl) || (yE &gt;= hCl)) {</span>
+<span class="nc bnc" id="L302" title="All 2 branches missed.">					if (sdy &gt; 0)</span>
+<span class="nc" id="L303">						sdy -= 1;</span>
 					else
-<span class="nc" id="L302">						sdy += 1;</span>
+<span class="nc" id="L305">						sdy += 1;</span>
 				}
 			}
 
-<span class="fc" id="L306">			leftEdges[i] = xLeft;</span>
-<span class="fc" id="L307">			rightEdges[i] = xRight;</span>
-<span class="fc" id="L308">			xStarts[i] = xs;</span>
-<span class="fc" id="L309">			yStarts[i] = ys;</span>
+<span class="fc" id="L309">			leftEdges[i] = xLeft;</span>
+<span class="fc" id="L310">			rightEdges[i] = xRight;</span>
+<span class="fc" id="L311">			xStarts[i] = xs;</span>
+<span class="fc" id="L312">			yStarts[i] = ys;</span>
 		}
 
-<span class="pc bpc" id="L312" title="2 of 4 branches missed.">		while (top &lt;= bot &amp;&amp; leftEdges[top] &gt; rightEdges[top])</span>
-<span class="nc" id="L313">			top++;</span>
+<span class="pc bpc" id="L315" title="2 of 4 branches missed.">		while (top &lt;= bot &amp;&amp; leftEdges[top] &gt; rightEdges[top])</span>
+<span class="nc" id="L316">			top++;</span>
 
-<span class="fc bfc" id="L315" title="All 2 branches covered.">		if (top &lt; bot)</span>
-<span class="fc bfc" id="L316" title="All 2 branches covered.">			while (leftEdges[bot] &gt; rightEdges[bot])</span>
-<span class="fc" id="L317">				bot--;</span>
+<span class="fc bfc" id="L318" title="All 2 branches covered.">		if (top &lt; bot)</span>
+<span class="fc bfc" id="L319" title="All 2 branches covered.">			while (leftEdges[bot] &gt; rightEdges[bot])</span>
+<span class="fc" id="L320">				bot--;</span>
 
-<span class="fc" id="L319">		result.yStart = top;</span>
-<span class="fc" id="L320">		result.yFinish = bot;</span>
-<span class="fc" id="L321">		result.dX = sdx;</span>
-<span class="fc" id="L322">		result.dY = sdy;</span>
-<span class="fc" id="L323">		return result;</span>
+<span class="fc" id="L322">		result.yStart = top;</span>
+<span class="fc" id="L323">		result.yFinish = bot;</span>
+<span class="fc" id="L324">		result.dX = sdx;</span>
+<span class="fc" id="L325">		result.dY = sdy;</span>
+<span class="fc" id="L326">		return result;</span>
 	}
 
 	/**
@@ -328,23 +331,23 @@ final class MlibAffine {
 	 * image. The destination must be filled with 0 (transparent).
 	 */
 	static void nearest(int[] src, int srcW, int srcH, int[] dst, int dstW, int dstH, double scale) {
-<span class="fc" id="L331">		final Edges e = edges(srcW, srcH, dstW, dstH, scale, 1, false);</span>
-<span class="fc bfc" id="L332" title="All 2 branches covered.">		for (int j = e.yStart; j &lt;= e.yFinish; j++) {</span>
-<span class="fc" id="L333">			final int xLeft = e.left[j];</span>
-<span class="fc" id="L334">			final int xRight = e.right[j];</span>
-<span class="fc" id="L335">			int x = e.xStarts[j];</span>
-<span class="fc" id="L336">			int y = e.yStarts[j];</span>
-<span class="pc bpc" id="L337" title="1 of 2 branches missed.">			if (xLeft &gt; xRight)</span>
-<span class="nc" id="L338">				continue;</span>
-<span class="fc bfc" id="L339" title="All 2 branches covered.">			for (int p = xLeft; p &lt;= xRight; p++) {</span>
-<span class="fc" id="L340">				final int xSrc = clamp(x &gt;&gt; SHIFT, srcW);</span>
-<span class="fc" id="L341">				final int ySrc = clamp(y &gt;&gt; SHIFT, srcH);</span>
-<span class="fc" id="L342">				dst[j * dstW + p] = src[ySrc * srcW + xSrc];</span>
-<span class="fc" id="L343">				x += e.dX;</span>
-<span class="fc" id="L344">				y += e.dY;</span>
+<span class="fc" id="L334">		final Edges e = edges(srcW, srcH, dstW, dstH, scale, 1, false);</span>
+<span class="fc bfc" id="L335" title="All 2 branches covered.">		for (int j = e.yStart; j &lt;= e.yFinish; j++) {</span>
+<span class="fc" id="L336">			final int xLeft = e.left[j];</span>
+<span class="fc" id="L337">			final int xRight = e.right[j];</span>
+<span class="fc" id="L338">			int x = e.xStarts[j];</span>
+<span class="fc" id="L339">			int y = e.yStarts[j];</span>
+<span class="pc bpc" id="L340" title="1 of 2 branches missed.">			if (xLeft &gt; xRight)</span>
+<span class="nc" id="L341">				continue;</span>
+<span class="fc bfc" id="L342" title="All 2 branches covered.">			for (int p = xLeft; p &lt;= xRight; p++) {</span>
+<span class="fc" id="L343">				final int xSrc = clamp(x &gt;&gt; SHIFT, srcW);</span>
+<span class="fc" id="L344">				final int ySrc = clamp(y &gt;&gt; SHIFT, srcH);</span>
+<span class="fc" id="L345">				dst[j * dstW + p] = src[ySrc * srcW + xSrc];</span>
+<span class="fc" id="L346">				x += e.dX;</span>
+<span class="fc" id="L347">				y += e.dY;</span>
 			}
 		}
-<span class="fc" id="L347">	}</span>
+<span class="fc" id="L350">	}</span>
 
 	/**
 	 * &lt;code&gt;AffineTransformOp(scale, TYPE_BILINEAR)&lt;/code&gt; on an ARGB image, with
@@ -352,62 +355,62 @@ final class MlibAffine {
 	 * destination must be filled with 0 (transparent).
 	 */
 	static void bilinear(int[] src, int srcW, int srcH, int[] dst, int dstW, int dstH, double scale) {
-<span class="fc" id="L355">		final Edges main = edges(srcW, srcH, dstW, dstH, scale, 2, false);</span>
-<span class="fc bfc" id="L356" title="All 2 branches covered.">		for (int j = main.yStart; j &lt;= main.yFinish; j++) {</span>
-<span class="fc" id="L357">			final int xLeft = main.left[j];</span>
-<span class="fc" id="L358">			final int xRight = main.right[j];</span>
-<span class="fc" id="L359">			int x = main.xStarts[j];</span>
-<span class="fc" id="L360">			int y = main.yStarts[j];</span>
-<span class="pc bpc" id="L361" title="1 of 2 branches missed.">			if (xLeft &gt; xRight)</span>
-<span class="nc" id="L362">				continue;</span>
-<span class="fc bfc" id="L363" title="All 2 branches covered.">			for (int p = xLeft; p &lt;= xRight; p++) {</span>
-<span class="fc" id="L364">				final int fdx = x &amp; MASK;</span>
-<span class="fc" id="L365">				final int fdy = y &amp; MASK;</span>
-<span class="fc" id="L366">				final int xSrc = clamp(x &gt;&gt; SHIFT, srcW);</span>
-<span class="fc" id="L367">				final int ySrc = clamp(y &gt;&gt; SHIFT, srcH);</span>
-<span class="fc" id="L368">				final int xNext = Math.min(xSrc + 1, srcW - 1);</span>
-<span class="fc" id="L369">				final int yNext = Math.min(ySrc + 1, srcH - 1);</span>
-<span class="fc" id="L370">				final int c00 = src[ySrc * srcW + xSrc];</span>
-<span class="fc" id="L371">				final int c01 = src[ySrc * srcW + xNext];</span>
-<span class="fc" id="L372">				final int c10 = src[yNext * srcW + xSrc];</span>
-<span class="fc" id="L373">				final int c11 = src[yNext * srcW + xNext];</span>
-<span class="fc" id="L374">				dst[j * dstW + p] = (interpolate(c00, c01, c10, c11, fdx, fdy, 24) &lt;&lt; 24)</span>
-<span class="fc" id="L375">						| (interpolate(c00, c01, c10, c11, fdx, fdy, 16) &lt;&lt; 16)</span>
-<span class="fc" id="L376">						| (interpolate(c00, c01, c10, c11, fdx, fdy, 8) &lt;&lt; 8)</span>
-<span class="fc" id="L377">						| interpolate(c00, c01, c10, c11, fdx, fdy, 0);</span>
-<span class="fc" id="L378">				x += main.dX;</span>
-<span class="fc" id="L379">				y += main.dY;</span>
+<span class="fc" id="L358">		final Edges main = edges(srcW, srcH, dstW, dstH, scale, 2, false);</span>
+<span class="fc bfc" id="L359" title="All 2 branches covered.">		for (int j = main.yStart; j &lt;= main.yFinish; j++) {</span>
+<span class="fc" id="L360">			final int xLeft = main.left[j];</span>
+<span class="fc" id="L361">			final int xRight = main.right[j];</span>
+<span class="fc" id="L362">			int x = main.xStarts[j];</span>
+<span class="fc" id="L363">			int y = main.yStarts[j];</span>
+<span class="pc bpc" id="L364" title="1 of 2 branches missed.">			if (xLeft &gt; xRight)</span>
+<span class="nc" id="L365">				continue;</span>
+<span class="fc bfc" id="L366" title="All 2 branches covered.">			for (int p = xLeft; p &lt;= xRight; p++) {</span>
+<span class="fc" id="L367">				final int fdx = x &amp; MASK;</span>
+<span class="fc" id="L368">				final int fdy = y &amp; MASK;</span>
+<span class="fc" id="L369">				final int xSrc = clamp(x &gt;&gt; SHIFT, srcW);</span>
+<span class="fc" id="L370">				final int ySrc = clamp(y &gt;&gt; SHIFT, srcH);</span>
+<span class="fc" id="L371">				final int xNext = Math.min(xSrc + 1, srcW - 1);</span>
+<span class="fc" id="L372">				final int yNext = Math.min(ySrc + 1, srcH - 1);</span>
+<span class="fc" id="L373">				final int c00 = src[ySrc * srcW + xSrc];</span>
+<span class="fc" id="L374">				final int c01 = src[ySrc * srcW + xNext];</span>
+<span class="fc" id="L375">				final int c10 = src[yNext * srcW + xSrc];</span>
+<span class="fc" id="L376">				final int c11 = src[yNext * srcW + xNext];</span>
+<span class="fc" id="L377">				dst[j * dstW + p] = (interpolate(c00, c01, c10, c11, fdx, fdy, 24) &lt;&lt; 24)</span>
+<span class="fc" id="L378">						| (interpolate(c00, c01, c10, c11, fdx, fdy, 16) &lt;&lt; 16)</span>
+<span class="fc" id="L379">						| (interpolate(c00, c01, c10, c11, fdx, fdy, 8) &lt;&lt; 8)</span>
+<span class="fc" id="L380">						| interpolate(c00, c01, c10, c11, fdx, fdy, 0);</span>
+<span class="fc" id="L381">				x += main.dX;</span>
+<span class="fc" id="L382">				y += main.dY;</span>
 			}
 		}
 
 		// The pixels that cannot be interpolated because they are too close to the
 		// border: bilinear interpolation in double, with the image extended
-<span class="fc" id="L385">		final Edges edge = edges(srcW, srcH, dstW, dstH, scale, 2, true);</span>
-<span class="fc bfc" id="L386" title="All 2 branches covered.">		for (int i = edge.yStart; i &lt;= edge.yFinish; i++) {</span>
+<span class="fc" id="L388">		final Edges edge = edges(srcW, srcH, dstW, dstH, scale, 2, true);</span>
+<span class="fc bfc" id="L389" title="All 2 branches covered.">		for (int i = edge.yStart; i &lt;= edge.yFinish; i++) {</span>
 			// Row i of the edge pass; the interior pixels are those of the main pass
-<span class="fc bfc" id="L388" title="All 4 branches covered.">			final boolean inMain = i &gt;= main.yStart &amp;&amp; i &lt;= main.yFinish;</span>
-<span class="fc" id="L389">			final int xLeftE = edge.left[i];</span>
-<span class="fc" id="L390">			final int xRightE = edge.right[i] + 1;</span>
-<span class="fc bfc" id="L391" title="All 2 branches covered.">			if (inMain) {</span>
-<span class="fc" id="L392">				int xLeft = main.left[i];</span>
-<span class="fc" id="L393">				int xRight = main.right[i] + 1;</span>
-<span class="pc bpc" id="L394" title="1 of 2 branches missed.">				if (xLeft &lt; xRight) {</span>
-<span class="fc" id="L395">					extend(src, srcW, srcH, dst, dstW, i, xLeftE, xLeft, edge.xStarts[i], edge.yStarts[i], edge.dX,</span>
+<span class="fc bfc" id="L391" title="All 4 branches covered.">			final boolean inMain = i &gt;= main.yStart &amp;&amp; i &lt;= main.yFinish;</span>
+<span class="fc" id="L392">			final int xLeftE = edge.left[i];</span>
+<span class="fc" id="L393">			final int xRightE = edge.right[i] + 1;</span>
+<span class="fc bfc" id="L394" title="All 2 branches covered.">			if (inMain) {</span>
+<span class="fc" id="L395">				int xLeft = main.left[i];</span>
+<span class="fc" id="L396">				int xRight = main.right[i] + 1;</span>
+<span class="pc bpc" id="L397" title="1 of 2 branches missed.">				if (xLeft &lt; xRight) {</span>
+<span class="fc" id="L398">					extend(src, srcW, srcH, dst, dstW, i, xLeftE, xLeft, edge.xStarts[i], edge.yStarts[i], edge.dX,</span>
 							edge.dY);
 				} else {
-<span class="nc" id="L398">					xRight = xLeftE;</span>
+<span class="nc" id="L401">					xRight = xLeftE;</span>
 				}
-<span class="fc" id="L400">				extend(src, srcW, srcH, dst, dstW, i, xRight, xRightE, edge.xStarts[i] + edge.dX * (xRight - xLeftE),</span>
+<span class="fc" id="L403">				extend(src, srcW, srcH, dst, dstW, i, xRight, xRightE, edge.xStarts[i] + edge.dX * (xRight - xLeftE),</span>
 						edge.yStarts[i] + edge.dY * (xRight - xLeftE), edge.dX, edge.dY);
-<span class="fc" id="L402">			} else {</span>
-<span class="fc" id="L403">				extend(src, srcW, srcH, dst, dstW, i, xLeftE, xRightE, edge.xStarts[i], edge.yStarts[i], edge.dX,</span>
+<span class="fc" id="L405">			} else {</span>
+<span class="fc" id="L406">				extend(src, srcW, srcH, dst, dstW, i, xLeftE, xRightE, edge.xStarts[i], edge.yStarts[i], edge.dX,</span>
 						edge.dY);
 			}
 		}
-<span class="fc" id="L407">	}</span>
+<span class="fc" id="L410">	}</span>
 
 	private static int clamp(int value, int size) {
-<span class="pc bpc" id="L410" title="2 of 4 branches missed.">		return value &lt; 0 ? 0 : value &gt;= size ? size - 1 : value;</span>
+<span class="pc bpc" id="L413" title="2 of 4 branches missed.">		return value &lt; 0 ? 0 : value &gt;= size ? size - 1 : value;</span>
 	}
 
 	/**
@@ -415,64 +418,64 @@ final class MlibAffine {
 	 * rounded).
 	 */
 	private static int interpolate(int c00, int c01, int c10, int c11, int fdx, int fdy, int shift) {
-<span class="fc" id="L418">		final int a00 = (c00 &gt;&gt;&gt; shift) &amp; 0xFF;</span>
-<span class="fc" id="L419">		final int a01 = (c01 &gt;&gt;&gt; shift) &amp; 0xFF;</span>
-<span class="fc" id="L420">		final int a10 = (c10 &gt;&gt;&gt; shift) &amp; 0xFF;</span>
-<span class="fc" id="L421">		final int a11 = (c11 &gt;&gt;&gt; shift) &amp; 0xFF;</span>
-<span class="fc" id="L422">		final int round = 1 &lt;&lt; (SHIFT - 1);</span>
-<span class="fc" id="L423">		final int pix0 = a00 + ((fdy * (a10 - a00) + round) &gt;&gt; SHIFT);</span>
-<span class="fc" id="L424">		final int pix1 = a01 + ((fdy * (a11 - a01) + round) &gt;&gt; SHIFT);</span>
-<span class="fc" id="L425">		return pix0 + ((fdx * (pix1 - pix0) + round) &gt;&gt; SHIFT);</span>
+<span class="fc" id="L421">		final int a00 = (c00 &gt;&gt;&gt; shift) &amp; 0xFF;</span>
+<span class="fc" id="L422">		final int a01 = (c01 &gt;&gt;&gt; shift) &amp; 0xFF;</span>
+<span class="fc" id="L423">		final int a10 = (c10 &gt;&gt;&gt; shift) &amp; 0xFF;</span>
+<span class="fc" id="L424">		final int a11 = (c11 &gt;&gt;&gt; shift) &amp; 0xFF;</span>
+<span class="fc" id="L425">		final int round = 1 &lt;&lt; (SHIFT - 1);</span>
+<span class="fc" id="L426">		final int pix0 = a00 + ((fdy * (a10 - a00) + round) &gt;&gt; SHIFT);</span>
+<span class="fc" id="L427">		final int pix1 = a01 + ((fdy * (a11 - a01) + round) &gt;&gt; SHIFT);</span>
+<span class="fc" id="L428">		return pix0 + ((fdx * (pix1 - pix0) + round) &gt;&gt; SHIFT);</span>
 	}
 
 	/** Port of MLIB_EDGE_BL: the pixels [left, right) of the row, in double. */
 	private static void extend(int[] src, int srcW, int srcH, int[] dst, int dstW, int row, int left, int right,
 			int xStart, int yStart, int dX, int dY) {
-<span class="fc" id="L431">		final double scale = 1.0 / (double) PREC;</span>
-<span class="fc" id="L432">		int x = xStart;</span>
-<span class="fc" id="L433">		int y = yStart;</span>
-<span class="fc bfc" id="L434" title="All 2 branches covered.">		for (int p = left; p &lt; right; p++) {</span>
-<span class="fc" id="L435">			int ySrc = ((y - 32768) &gt;&gt; SHIFT);</span>
-<span class="fc" id="L436">			int xSrc = ((x - 32768) &gt;&gt; SHIFT);</span>
+<span class="fc" id="L434">		final double scale = 1.0 / (double) PREC;</span>
+<span class="fc" id="L435">		int x = xStart;</span>
+<span class="fc" id="L436">		int y = yStart;</span>
+<span class="fc bfc" id="L437" title="All 2 branches covered.">		for (int p = left; p &lt; right; p++) {</span>
+<span class="fc" id="L438">			int ySrc = ((y - 32768) &gt;&gt; SHIFT);</span>
+<span class="fc" id="L439">			int xSrc = ((x - 32768) &gt;&gt; SHIFT);</span>
 
-<span class="fc" id="L438">			final double t = ((x - 32768) &amp; MASK) * scale;</span>
-<span class="fc" id="L439">			final double u = ((y - 32768) &amp; MASK) * scale;</span>
+<span class="fc" id="L441">			final double t = ((x - 32768) &amp; MASK) * scale;</span>
+<span class="fc" id="L442">			final double u = ((y - 32768) &amp; MASK) * scale;</span>
 
-<span class="fc" id="L441">			int xDelta = ((xSrc + 1 - srcW) &gt;&gt; 31) &amp; 1;</span>
-<span class="fc" id="L442">			int yDelta = ((ySrc + 1 - srcH) &gt;&gt; 31) &amp; 1;</span>
+<span class="fc" id="L444">			int xDelta = ((xSrc + 1 - srcW) &gt;&gt; 31) &amp; 1;</span>
+<span class="fc" id="L445">			int yDelta = ((ySrc + 1 - srcH) &gt;&gt; 31) &amp; 1;</span>
 
-<span class="fc" id="L444">			final int xFlag = (xSrc &gt;&gt; 15);</span>
-<span class="fc" id="L445">			xSrc = xSrc + (1 &amp; xFlag);</span>
-<span class="fc" id="L446">			xDelta = xDelta &amp; ~xFlag;</span>
+<span class="fc" id="L447">			final int xFlag = (xSrc &gt;&gt; 15);</span>
+<span class="fc" id="L448">			xSrc = xSrc + (1 &amp; xFlag);</span>
+<span class="fc" id="L449">			xDelta = xDelta &amp; ~xFlag;</span>
 
-<span class="fc" id="L448">			final int yFlag = (ySrc &gt;&gt; 15);</span>
-<span class="fc" id="L449">			ySrc = ySrc + (1 &amp; yFlag);</span>
-<span class="fc" id="L450">			yDelta = yDelta &amp; ~yFlag;</span>
+<span class="fc" id="L451">			final int yFlag = (ySrc &gt;&gt; 15);</span>
+<span class="fc" id="L452">			ySrc = ySrc + (1 &amp; yFlag);</span>
+<span class="fc" id="L453">			yDelta = yDelta &amp; ~yFlag;</span>
 
 			// Never out of the image for the pixels the edges select; just in case
-<span class="fc" id="L453">			ySrc = clamp(ySrc, srcH);</span>
-<span class="fc" id="L454">			xSrc = clamp(xSrc, srcW);</span>
-<span class="fc" id="L455">			final int c00 = src[ySrc * srcW + xSrc];</span>
-<span class="fc" id="L456">			final int c01 = src[ySrc * srcW + clamp(xSrc + xDelta, srcW)];</span>
-<span class="fc" id="L457">			final int c10 = src[clamp(ySrc + yDelta, srcH) * srcW + xSrc];</span>
-<span class="fc" id="L458">			final int c11 = src[clamp(ySrc + yDelta, srcH) * srcW + clamp(xSrc + xDelta, srcW)];</span>
+<span class="fc" id="L456">			ySrc = clamp(ySrc, srcH);</span>
+<span class="fc" id="L457">			xSrc = clamp(xSrc, srcW);</span>
+<span class="fc" id="L458">			final int c00 = src[ySrc * srcW + xSrc];</span>
+<span class="fc" id="L459">			final int c01 = src[ySrc * srcW + clamp(xSrc + xDelta, srcW)];</span>
+<span class="fc" id="L460">			final int c10 = src[clamp(ySrc + yDelta, srcH) * srcW + xSrc];</span>
+<span class="fc" id="L461">			final int c11 = src[clamp(ySrc + yDelta, srcH) * srcW + clamp(xSrc + xDelta, srcW)];</span>
 
-<span class="fc" id="L460">			dst[row * dstW + p] = (extendChannel(c00, c01, c10, c11, t, u, 24) &lt;&lt; 24)</span>
-<span class="fc" id="L461">					| (extendChannel(c00, c01, c10, c11, t, u, 16) &lt;&lt; 16)</span>
-<span class="fc" id="L462">					| (extendChannel(c00, c01, c10, c11, t, u, 8) &lt;&lt; 8) | extendChannel(c00, c01, c10, c11, t, u, 0);</span>
+<span class="fc" id="L463">			dst[row * dstW + p] = (extendChannel(c00, c01, c10, c11, t, u, 24) &lt;&lt; 24)</span>
+<span class="fc" id="L464">					| (extendChannel(c00, c01, c10, c11, t, u, 16) &lt;&lt; 16)</span>
+<span class="fc" id="L465">					| (extendChannel(c00, c01, c10, c11, t, u, 8) &lt;&lt; 8) | extendChannel(c00, c01, c10, c11, t, u, 0);</span>
 
-<span class="fc" id="L464">			x += dX;</span>
-<span class="fc" id="L465">			y += dY;</span>
+<span class="fc" id="L467">			x += dX;</span>
+<span class="fc" id="L468">			y += dY;</span>
 		}
-<span class="fc" id="L467">	}</span>
+<span class="fc" id="L470">	}</span>
 
 	private static int extendChannel(int c00, int c01, int c10, int c11, double t, double u, int shift) {
-<span class="fc" id="L470">		final double a00 = (c00 &gt;&gt;&gt; shift) &amp; 0xFF;</span>
-<span class="fc" id="L471">		final double a01 = (c01 &gt;&gt;&gt; shift) &amp; 0xFF;</span>
-<span class="fc" id="L472">		final double a10 = (c10 &gt;&gt;&gt; shift) &amp; 0xFF;</span>
-<span class="fc" id="L473">		final double a11 = (c11 &gt;&gt;&gt; shift) &amp; 0xFF;</span>
-<span class="fc" id="L474">		final double pix0 = (a00 * (1 - t) + a01 * t) * (1 - u) + (a10 * (1 - t) + a11 * t) * u;</span>
-<span class="fc" id="L475">		return ((int) pix0) &amp; 0xFF;</span>
+<span class="fc" id="L473">		final double a00 = (c00 &gt;&gt;&gt; shift) &amp; 0xFF;</span>
+<span class="fc" id="L474">		final double a01 = (c01 &gt;&gt;&gt; shift) &amp; 0xFF;</span>
+<span class="fc" id="L475">		final double a10 = (c10 &gt;&gt;&gt; shift) &amp; 0xFF;</span>
+<span class="fc" id="L476">		final double a11 = (c11 &gt;&gt;&gt; shift) &amp; 0xFF;</span>
+<span class="fc" id="L477">		final double pix0 = (a00 * (1 - t) + a01 * t) * (1 - u) + (a10 * (1 - t) + a11 * t) * u;</span>
+<span class="fc" id="L478">		return ((int) pix0) &amp; 0xFF;</span>
 	}
 
 }

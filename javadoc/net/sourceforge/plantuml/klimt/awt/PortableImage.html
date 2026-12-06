@@ -167,6 +167,13 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#toPngDataUrl()" class="member-name-link">toPngDataUrl</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#toPngDataUrlLossless()" class="member-name-link">toPngDataUrlLossless</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Same as <a href="#toPngDataUrl()"><code>toPngDataUrl()</code></a>, but the PNG holds exactly the pixels of the
+ image, the color of the transparent pixels included (in a browser,
+ <a href="#toPngDataUrl()"><code>toPngDataUrl()</code></a> goes through a canvas, which does not keep them).</div>
+</div>
 </div>
 </div>
 </div>
@@ -280,6 +287,15 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="toPngDataUrl()">
 <h3>toPngDataUrl</h3>
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">toPngDataUrl</span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="toPngDataUrlLossless()">
+<h3>toPngDataUrlLossless</h3>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">toPngDataUrlLossless</span>()</div>
+<div class="block">Same as <a href="#toPngDataUrl()"><code>toPngDataUrl()</code></a>, but the PNG holds exactly the pixels of the
+ image, the color of the transparent pixels included (in a browser,
+ <a href="#toPngDataUrl()"><code>toPngDataUrl()</code></a> goes through a canvas, which does not keep them).</div>
 </section>
 </li>
 <li>

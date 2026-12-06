@@ -194,40 +194,57 @@ public final class CommandFactorySprite implements SingleMultiFactoryCommand&lt;
 	}
 
 	private CommandExecutionResult executeInternal(WithSprite system, RegexResult line0, final List&lt;String&gt; strings) {
-		final Sprite sprite;
-<span class="pc bpc" id="L198" title="1 of 2 branches missed.">		if (line0.get(&quot;DIM&quot;, 0) == null) {</span>
-<span class="nc" id="L199">			sprite = SpriteGrayLevel.GRAY_16.buildSprite(-1, -1, strings);</span>
-		} else {
-<span class="fc" id="L201">			final int width = Integer.parseInt(line0.get(&quot;DIM&quot;, 0));</span>
-<span class="fc" id="L202">			final int height = Integer.parseInt(line0.get(&quot;DIM&quot;, 1));</span>
-<span class="pc bpc" id="L203" title="1 of 2 branches missed.">			if (line0.get(&quot;DIM&quot;, 4) == null) {</span>
-<span class="fc" id="L204">				final int nbLevel = Integer.parseInt(line0.get(&quot;DIM&quot;, 2));</span>
-<span class="pc bpc" id="L205" title="3 of 6 branches missed.">				if (nbLevel != 4 &amp;&amp; nbLevel != 8 &amp;&amp; nbLevel != 16)</span>
-<span class="nc" id="L206">					return CommandExecutionResult.error(&quot;Only 4, 8 or 16 graylevel are allowed.&quot;);</span>
-
-<span class="fc" id="L208">				final SpriteGrayLevel level = SpriteGrayLevel.get(nbLevel);</span>
-<span class="fc bfc" id="L209" title="All 2 branches covered.">				if (line0.get(&quot;DIM&quot;, 3) == null) {</span>
-<span class="fc" id="L210">					sprite = level.buildSprite(width, height, strings);</span>
-				} else {
-<span class="fc" id="L212">					sprite = level.buildSpriteZ(width, height, concat(strings));</span>
-<span class="pc bpc" id="L213" title="1 of 2 branches missed.">					if (sprite == null)</span>
-<span class="nc" id="L214">						return CommandExecutionResult.error(&quot;Cannot decode sprite.&quot;);</span>
-
-				}
-<span class="fc" id="L217">			} else {</span>
-<span class="nc" id="L218">				sprite = SpriteColorBuilder4096.buildSprite(strings);</span>
-			}
+<span class="pc bpc" id="L197" title="2 of 4 branches missed.">		if (line0.get(&quot;DIM&quot;, 0) != null &amp;&amp; line0.get(&quot;DIM&quot;, 4) == null) {</span>
+<span class="fc" id="L198">			final int nbLevel = Integer.parseInt(line0.get(&quot;DIM&quot;, 2));</span>
+<span class="pc bpc" id="L199" title="3 of 6 branches missed.">			if (nbLevel != 4 &amp;&amp; nbLevel != 8 &amp;&amp; nbLevel != 16)</span>
+<span class="nc" id="L200">				return CommandExecutionResult.error(&quot;Only 4, 8 or 16 graylevel are allowed.&quot;);</span>
 		}
-<span class="fc" id="L221">		system.addSprite(line0.get(&quot;NAME&quot;, 0), sprite);</span>
-<span class="fc" id="L222">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L202">		final Sprite sprite = buildSprite(line0.get(&quot;DIM&quot;, 0), line0.get(&quot;DIM&quot;, 1), line0.get(&quot;DIM&quot;, 2),</span>
+<span class="pc bpc" id="L203" title="1 of 4 branches missed.">				line0.get(&quot;DIM&quot;, 3) != null, line0.get(&quot;DIM&quot;, 4) != null, strings);</span>
+<span class="pc bpc" id="L204" title="1 of 2 branches missed.">		if (sprite == null)</span>
+<span class="nc" id="L205">			return CommandExecutionResult.error(&quot;Cannot decode sprite.&quot;);</span>
+
+<span class="fc" id="L207">		system.addSprite(line0.get(&quot;NAME&quot;, 0), sprite);</span>
+<span class="fc" id="L208">		return CommandExecutionResult.ok();</span>
 	}
 
-	private String concat(final List&lt;String&gt; strings) {
-<span class="fc" id="L226">		final StringBuilder sb = new StringBuilder();</span>
-<span class="fc bfc" id="L227" title="All 2 branches covered.">		for (String s : strings)</span>
-<span class="fc" id="L228">			sb.append(StringUtils.trin(s));</span>
+	/**
+	 * Decodes the data of a sprite, as declared by
+	 * &lt;code&gt;sprite $name [WIDTHxHEIGHT/LEVELS] {...}&lt;/code&gt; (or with
+	 * &lt;code&gt;LEVELSz&lt;/code&gt;, or &lt;code&gt;color&lt;/code&gt;). Also used by the browser build
+	 * for the sprites of the standard library, read from its bundles.
+	 *
+	 * @param width  the width, or &lt;code&gt;null&lt;/code&gt; when there is no
+	 *               &lt;code&gt;[...]&lt;/code&gt;: 16 gray levels, size given by the data
+	 * @return the sprite, or &lt;code&gt;null&lt;/code&gt; when the data cannot be decoded or
+	 *         the number of gray levels is not 4, 8 or 16
+	 */
+	public static Sprite buildSprite(String width, String height, String levels, boolean compressed, boolean color,
+			List&lt;String&gt; strings) {
+<span class="pc bpc" id="L224" title="1 of 2 branches missed.">		if (width == null)</span>
+<span class="nc" id="L225">			return SpriteGrayLevel.GRAY_16.buildSprite(-1, -1, strings);</span>
 
-<span class="fc" id="L230">		return sb.toString();</span>
+<span class="fc" id="L227">		final int w = Integer.parseInt(width);</span>
+<span class="fc" id="L228">		final int h = Integer.parseInt(height);</span>
+<span class="pc bpc" id="L229" title="1 of 2 branches missed.">		if (color)</span>
+<span class="nc" id="L230">			return SpriteColorBuilder4096.buildSprite(strings);</span>
+
+<span class="fc" id="L232">		final int nbLevel = Integer.parseInt(levels);</span>
+<span class="pc bpc" id="L233" title="3 of 6 branches missed.">		if (nbLevel != 4 &amp;&amp; nbLevel != 8 &amp;&amp; nbLevel != 16)</span>
+<span class="nc" id="L234">			return null;</span>
+
+<span class="fc" id="L236">		final SpriteGrayLevel level = SpriteGrayLevel.get(nbLevel);</span>
+<span class="fc bfc" id="L237" title="All 2 branches covered.">		if (compressed)</span>
+<span class="fc" id="L238">			return level.buildSpriteZ(w, h, concat(strings));</span>
+<span class="fc" id="L239">		return level.buildSprite(w, h, strings);</span>
+	}
+
+	private static String concat(final List&lt;String&gt; strings) {
+<span class="fc" id="L243">		final StringBuilder sb = new StringBuilder();</span>
+<span class="fc bfc" id="L244" title="All 2 branches covered.">		for (String s : strings)</span>
+<span class="fc" id="L245">			sb.append(StringUtils.trin(s));</span>
+
+<span class="fc" id="L247">		return sb.toString();</span>
 	}
 
 }

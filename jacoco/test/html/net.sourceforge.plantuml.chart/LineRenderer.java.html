@@ -232,7 +232,7 @@ public class LineRenderer {
 
 	private String formatValue(double value) {
 <span class="pc bpc" id="L234" title="3 of 4 branches missed.">		if (Math.abs(value) &lt; 0.01 &amp;&amp; value != 0)</span>
-<span class="nc" id="L235">			return String.format(Locale.ROOT, &quot;%.2e&quot;, value);</span>
+<span class="nc" id="L235">			return ChartTicks.formatScientific(value);</span>
 <span class="fc bfc" id="L236" title="All 2 branches covered.">		if (value == (long) value)</span>
 <span class="fc" id="L237">			return String.format(Locale.ROOT, &quot;%d&quot;, (long) value);</span>
 <span class="fc" id="L238">		return String.format(Locale.ROOT, &quot;%.2f&quot;, value);</span>

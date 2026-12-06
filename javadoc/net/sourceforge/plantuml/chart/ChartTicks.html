@@ -129,24 +129,31 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#formatValue(double)" class="member-name-link">formatValue</a><wbr>(double&nbsp;value)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#formatScientific(double)" class="member-name-link">formatScientific</a><wbr>(double&nbsp;value)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The text of <code>formatScientific(value)</code> for a finite value:
+ three significant digits and a signed exponent of at least two digits (1.25e-03,
+ 4.90e-324).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#formatValue(double)" class="member-name-link">formatValue</a><wbr>(double&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">A value on a value axis, or on a point label: 0.80 is written 0.8, as the
  automatic range gives ticks like 0, 0.8, 1.6 ...</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="ChartTicks.Tick.html" title="class in net.sourceforge.plantuml.chart">ChartTicks.Tick</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#horizontalValueTicks(net.sourceforge.plantuml.chart.ChartAxis)" class="member-name-link">horizontalValueTicks</a><wbr>(<a href="ChartAxis.html" title="class in net.sourceforge.plantuml.chart">ChartAxis</a>&nbsp;axis)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="ChartTicks.Tick.html" title="class in net.sourceforge.plantuml.chart">ChartTicks.Tick</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#numericTicks(net.sourceforge.plantuml.chart.ChartAxis,java.lang.Integer)" class="member-name-link">numericTicks</a><wbr>(<a href="ChartAxis.html" title="class in net.sourceforge.plantuml.chart">ChartAxis</a>&nbsp;axis,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#horizontalValueTicks(net.sourceforge.plantuml.chart.ChartAxis)" class="member-name-link">horizontalValueTicks</a><wbr>(<a href="ChartAxis.html" title="class in net.sourceforge.plantuml.chart">ChartAxis</a>&nbsp;axis)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="ChartTicks.Tick.html" title="class in net.sourceforge.plantuml.chart">ChartTicks.Tick</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#numericTicks(net.sourceforge.plantuml.chart.ChartAxis,java.lang.Integer)" class="member-name-link">numericTicks</a><wbr>(<a href="ChartAxis.html" title="class in net.sourceforge.plantuml.chart">ChartAxis</a>&nbsp;axis,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;spacing)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The ticks of a numeric h-axis (coordinate pairs, or an h-axis range): one every
  "spacing" when given, else about ten, starting at a multiple of the interval.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="ChartTicks.Tick.html" title="class in net.sourceforge.plantuml.chart">ChartTicks.Tick</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueTicks(net.sourceforge.plantuml.chart.ChartAxis)" class="member-name-link">valueTicks</a><wbr>(<a href="ChartAxis.html" title="class in net.sourceforge.plantuml.chart">ChartAxis</a>&nbsp;axis)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="ChartTicks.Tick.html" title="class in net.sourceforge.plantuml.chart">ChartTicks.Tick</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueTicks(net.sourceforge.plantuml.chart.ChartAxis)" class="member-name-link">valueTicks</a><wbr>(<a href="ChartAxis.html" title="class in net.sourceforge.plantuml.chart">ChartAxis</a>&nbsp;axis)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The ticks of a vertical value axis (and of the radial scale of a radar): custom
  ticks if defined, else ticks every "spacing", else five automatic intervals.</div>
 </div>
@@ -197,6 +204,17 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">formatValue</span><wbr><span class="parameters">(double&nbsp;value)</span></div>
 <div class="block">A value on a value axis, or on a point label: 0.80 is written 0.8, as the
  automatic range gives ticks like 0, 0.8, 1.6 ...</div>
+</section>
+</li>
+<li>
+<section class="detail" id="formatScientific(double)">
+<h3>formatScientific</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">formatScientific</span><wbr><span class="parameters">(double&nbsp;value)</span></div>
+<div class="block">The text of <code>formatScientific(value)</code> for a finite value:
+ three significant digits and a signed exponent of at least two digits (1.25e-03,
+ 4.90e-324). The String.format of TeaVM (C, JS and Wasm builds) has no <code>%e</code>,
+ so the digits are taken from Double.toString and rounded half up, as the JVM's
+ Formatter does.</div>
 </section>
 </li>
 </ul>

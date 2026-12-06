@@ -129,61 +129,60 @@ public class UGraphicSvg extends AbstractUGraphic&lt;SvgGraphics&gt; implements 
 <span class="fc" id="L129">		registerDriver(UPixel.class, new DriverPixelSvg());</span>
 <span class="fc" id="L130">		registerDriver(UPolygon.class, new DriverPolygonSvg());</span>
 <span class="fc" id="L131">		registerDriver(UEllipse.class, new DriverEllipseSvg());</span>
-<span class="pc bpc" id="L132" title="3 of 4 branches missed.">		if (!TeaVM.isTeaVM() || TeaVM.isC())</span>
-<span class="fc" id="L133">			registerDriver(UImage.class, new DriverImagePng());</span>
-<span class="fc" id="L134">		registerDriver(UImageSvg.class, new DriverImageSvgSvg());</span>
-<span class="fc" id="L135">		ignoreShape(UImageTikz.class);</span>
-<span class="fc" id="L136">		registerDriver(UPath.class, new DriverPathSvg());</span>
-<span class="fc" id="L137">		registerDriver(DotPath.class, new DriverDotPathSvg());</span>
-<span class="pc bpc" id="L138" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM())</span>
-<span class="nc" id="L139">			registerDriver(UCenteredCharacter.class, new DriverCenteredCharacterSvgDeterministic());</span>
+<span class="fc" id="L132">		registerDriver(UImage.class, new DriverImagePng());</span>
+<span class="fc" id="L133">		registerDriver(UImageSvg.class, new DriverImageSvgSvg());</span>
+<span class="fc" id="L134">		ignoreShape(UImageTikz.class);</span>
+<span class="fc" id="L135">		registerDriver(UPath.class, new DriverPathSvg());</span>
+<span class="fc" id="L136">		registerDriver(DotPath.class, new DriverDotPathSvg());</span>
+<span class="pc bpc" id="L137" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM())</span>
+<span class="nc" id="L138">			registerDriver(UCenteredCharacter.class, new DriverCenteredCharacterSvgDeterministic());</span>
 		else
-<span class="fc" id="L141">			registerDriver(UCenteredCharacter.class, new DriverCenteredCharacterSvg(fileFormat));</span>
-<span class="fc" id="L142">	}</span>
+<span class="fc" id="L140">			registerDriver(UCenteredCharacter.class, new DriverCenteredCharacterSvg(fileFormat));</span>
+<span class="fc" id="L141">	}</span>
 
 	public SvgGraphics getSvgGraphics() {
-<span class="nc" id="L145">		return this.getGraphicObject();</span>
+<span class="nc" id="L144">		return this.getGraphicObject();</span>
 	}
 
 	@Override
 	public void writeToStream(OutputStream os, String metadata, int dpi) throws IOException {
-<span class="fc bfc" id="L150" title="All 2 branches covered.">		if (metadata != null)</span>
-<span class="fc" id="L151">			getGraphicObject().addCommentMetadata(metadata);</span>
+<span class="fc bfc" id="L149" title="All 2 branches covered.">		if (metadata != null)</span>
+<span class="fc" id="L150">			getGraphicObject().addCommentMetadata(metadata);</span>
 
-<span class="fc" id="L153">		getGraphicObject().createXml(os);</span>
-<span class="fc" id="L154">	}</span>
+<span class="fc" id="L152">		getGraphicObject().createXml(os);</span>
+<span class="fc" id="L153">	}</span>
 
 	@Override
 	public void startGroup(UGroup group) {
-<span class="fc" id="L158">		getGraphicObject().startGroup(group.asMap());</span>
-<span class="fc" id="L159">	}</span>
+<span class="fc" id="L157">		getGraphicObject().startGroup(group.asMap());</span>
+<span class="fc" id="L158">	}</span>
 
 	@Override
 	public void closeGroup() {
-<span class="fc" id="L163">		getGraphicObject().closeGroup();</span>
-<span class="fc" id="L164">	}</span>
+<span class="fc" id="L162">		getGraphicObject().closeGroup();</span>
+<span class="fc" id="L163">	}</span>
 
 	@Override
 	public void startUrl(Url url) {
-<span class="fc" id="L168">		getGraphicObject().openLink(url.getUrl(), url.getTooltip(), option.getLinkTarget());</span>
-<span class="fc" id="L169">	}</span>
+<span class="fc" id="L167">		getGraphicObject().openLink(url.getUrl(), url.getTooltip(), option.getLinkTarget());</span>
+<span class="fc" id="L168">	}</span>
 
 	@Override
 	public void closeUrl() {
-<span class="fc" id="L173">		getGraphicObject().closeLink();</span>
-<span class="fc" id="L174">	}</span>
+<span class="fc" id="L172">		getGraphicObject().closeLink();</span>
+<span class="fc" id="L173">	}</span>
 
 	@Override
 	protected void drawComment(UComment comment) {
-<span class="fc" id="L178">		getGraphicObject().addComment(comment.getComment());</span>
-<span class="fc" id="L179">	}</span>
+<span class="fc" id="L177">		getGraphicObject().addComment(comment.getComment());</span>
+<span class="fc" id="L178">	}</span>
 
 	@Override
 	public boolean matchesProperty(String propertyName) {
-<span class="fc bfc" id="L183" title="All 2 branches covered.">		if (propertyName.equalsIgnoreCase(&quot;SVG&quot;))</span>
-<span class="fc" id="L184">			return true;</span>
+<span class="fc bfc" id="L182" title="All 2 branches covered.">		if (propertyName.equalsIgnoreCase(&quot;SVG&quot;))</span>
+<span class="fc" id="L183">			return true;</span>
 
-<span class="fc" id="L186">		return super.matchesProperty(propertyName);</span>
+<span class="fc" id="L185">		return super.matchesProperty(propertyName);</span>
 	}
 
 	// @Override

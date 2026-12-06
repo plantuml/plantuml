@@ -7471,11 +7471,11 @@
                 <TotalClasses>5</TotalClasses>
                 <ConcreteClasses>4</ConcreteClasses>
                 <AbstractClasses>1</AbstractClasses>
-                <Ca>1</Ca>
+                <Ca>2</Ca>
                 <Ce>13</Ce>
                 <A>0.2</A>
-                <I>0.93</I>
-                <D>0.13</D>
+                <I>0.87</I>
+                <D>0.07</D>
                 <V>1</V>
             </Stats>
 
@@ -7518,6 +7518,7 @@
 
             <UsedBy>
                 <Package>net.sourceforge.plantuml.klimt.creole.atom</Package>
+                <Package>net.sourceforge.plantuml.teavm.c</Package>
             </UsedBy>
         </Package>
 
@@ -9839,14 +9840,14 @@
 
         <Package name="net.sourceforge.plantuml.klimt.awt">
             <Stats>
-                <TotalClasses>4</TotalClasses>
-                <ConcreteClasses>3</ConcreteClasses>
+                <TotalClasses>5</TotalClasses>
+                <ConcreteClasses>4</ConcreteClasses>
                 <AbstractClasses>1</AbstractClasses>
                 <Ca>29</Ca>
-                <Ce>4</Ce>
-                <A>0.25</A>
-                <I>0.12</I>
-                <D>0.63</D>
+                <Ce>7</Ce>
+                <A>0.2</A>
+                <I>0.19</I>
+                <D>0.61</D>
                 <V>1</V>
             </Stats>
 
@@ -9863,6 +9864,9 @@
                 <Class sourceFile="MlibAffine.java">
                     net.sourceforge.plantuml.klimt.awt.MlibAffine$Edges
                 </Class>
+                <Class sourceFile="PngEncoderLossless.java">
+                    net.sourceforge.plantuml.klimt.awt.PngEncoderLossless
+                </Class>
                 <Class sourceFile="PortableImageFactory.java">
                     net.sourceforge.plantuml.klimt.awt.PortableImageFactory
                 </Class>
@@ -9871,7 +9875,10 @@
             <DependsUpon>
                 <Package>java.awt</Package>
                 <Package>java.awt.image</Package>
+                <Package>java.io</Package>
                 <Package>java.lang</Package>
+                <Package>java.nio.charset</Package>
+                <Package>java.util.zip</Package>
                 <Package>net.sourceforge.plantuml.teavm</Package>
             </DependsUpon>
 
@@ -13935,14 +13942,14 @@
 
         <Package name="net.sourceforge.plantuml.preproc">
             <Stats>
-                <TotalClasses>17</TotalClasses>
-                <ConcreteClasses>14</ConcreteClasses>
+                <TotalClasses>18</TotalClasses>
+                <ConcreteClasses>15</ConcreteClasses>
                 <AbstractClasses>3</AbstractClasses>
                 <Ca>61</Ca>
                 <Ce>15</Ce>
-                <A>0.18</A>
+                <A>0.17</A>
                 <I>0.2</I>
-                <D>0.63</D>
+                <D>0.64</D>
                 <V>1</V>
             </Stats>
 
@@ -13997,6 +14004,9 @@
                 </Class>
                 <Class sourceFile="StdlibSprite.java">
                     net.sourceforge.plantuml.preproc.StdlibSprite
+                </Class>
+                <Class sourceFile="StdlibSpritesTeaVM.java">
+                    net.sourceforge.plantuml.preproc.StdlibSpritesTeaVM$Bitmap
                 </Class>
                 <Class sourceFile="UncommentReadLine.java">
                     net.sourceforge.plantuml.preproc.UncommentReadLine
@@ -17613,7 +17623,7 @@
                 <TotalClasses>2</TotalClasses>
                 <ConcreteClasses>2</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
-                <Ca>46</Ca>
+                <Ca>47</Ca>
                 <Ce>3</Ce>
                 <A>0</A>
                 <I>0.06</I>
@@ -17685,6 +17695,7 @@
                 <Package>net.sourceforge.plantuml.tim.iterator</Package>
                 <Package>net.sourceforge.plantuml.timingdiagram.graphic</Package>
                 <Package>net.sourceforge.plantuml.utils</Package>
+                <Package>net.sourceforge.plantuml.version</Package>
                 <Package>net.sourceforge.plantuml.wbs</Package>
             </UsedBy>
         </Package>
@@ -17695,7 +17706,7 @@
                 <ConcreteClasses>13</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
                 <Ca>3</Ca>
-                <Ce>44</Ce>
+                <Ce>45</Ce>
                 <A>0</A>
                 <I>0.94</I>
                 <D>0.06</D>
@@ -17763,6 +17774,7 @@
                 <Package>net.sourceforge.plantuml.descdiagram</Package>
                 <Package>net.sourceforge.plantuml.ebnf</Package>
                 <Package>net.sourceforge.plantuml.eggs</Package>
+                <Package>net.sourceforge.plantuml.emoji</Package>
                 <Package>net.sourceforge.plantuml.error</Package>
                 <Package>net.sourceforge.plantuml.explain</Package>
                 <Package>net.sourceforge.plantuml.filesdiagram</Package>
@@ -19397,10 +19409,10 @@
                 <ConcreteClasses>6</ConcreteClasses>
                 <AbstractClasses>1</AbstractClasses>
                 <Ca>5</Ca>
-                <Ce>15</Ce>
+                <Ce>16</Ce>
                 <A>0.14</A>
-                <I>0.75</I>
-                <D>0.11</D>
+                <I>0.76</I>
+                <D>0.1</D>
                 <V>1</V>
             </Stats>
 
@@ -19445,6 +19457,7 @@
                 <Package>net.sourceforge.plantuml.klimt.geom</Package>
                 <Package>net.sourceforge.plantuml.klimt.shape</Package>
                 <Package>net.sourceforge.plantuml.preproc</Package>
+                <Package>net.sourceforge.plantuml.teavm</Package>
                 <Package>net.sourceforge.plantuml.text</Package>
                 <Package>net.sourceforge.plantuml.utils</Package>
             </DependsUpon>
@@ -23410,9 +23423,10 @@
         </Package>
 
         <Package Name="net.sourceforge.plantuml.version">
-            <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.preproc</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.jaws</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.vizjs">

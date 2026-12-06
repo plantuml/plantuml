@@ -417,669 +417,688 @@ public final class Interp {
 	 * one, once per call, and re-enters the loop at the handler after an
 	 * exception.
 	 */
+	/**
+	 * Whether this is how the JavaScript build of TeaVM reports a stack overflow
+	 * of the browser: a RuntimeException wrapping the JavaScript error, whose
+	 * message is &quot;(JavaScript) RangeError: Maximum call stack size exceeded&quot;
+	 * (Chromium) or &quot;(JavaScript) InternalError: too much recursion&quot; (Firefox).
+	 */
+	private static boolean isJavaScriptStackOverflow(RuntimeException re) {
+<span class="fc" id="L427">		final String message = re.getMessage();</span>
+<span class="pc bpc" id="L428" title="2 of 4 branches missed.">		if (message == null || message.startsWith(&quot;(JavaScript) &quot;) == false)</span>
+<span class="fc" id="L429">			return false;</span>
+<span class="nc bnc" id="L430" title="All 4 branches missed.">		return message.contains(&quot;call stack&quot;) || message.contains(&quot;too much recursion&quot;);</span>
+	}
+
 	private Object execute(Code code, Object[] f, Map&lt;String, Object&gt; globals) {
-<span class="fc bfc" id="L421" title="All 2 branches covered.">		if (depth &gt;= maxDepth)</span>
-<span class="fc" id="L422">			throw PyOps.err(Types.RECURSION_ERROR, &quot;maximum recursion depth exceeded&quot;);</span>
-<span class="fc" id="L423">		final int d = ++depth;</span>
-<span class="fc" id="L424">		frames.add(f);</span>
-<span class="fc" id="L425">		hbase[d] = handled.size();</span>
-<span class="fc" id="L426">		int pc = 0;</span>
-<span class="fc" id="L427">		int sp = code.nslots;</span>
+<span class="fc bfc" id="L434" title="All 2 branches covered.">		if (depth &gt;= maxDepth)</span>
+<span class="fc" id="L435">			throw PyOps.err(Types.RECURSION_ERROR, &quot;maximum recursion depth exceeded&quot;);</span>
+<span class="fc" id="L436">		final int d = ++depth;</span>
+<span class="fc" id="L437">		frames.add(f);</span>
+<span class="fc" id="L438">		hbase[d] = handled.size();</span>
+<span class="fc" id="L439">		int pc = 0;</span>
+<span class="fc" id="L440">		int sp = code.nslots;</span>
 		try {
 			for (;;) {
 				PyError e;
 				try {
-<span class="fc" id="L432">					return run(code, f, globals, pc, sp, d);</span>
-<span class="fc" id="L433">				} catch (PyError pe) {</span>
-<span class="fc" id="L434">					e = pe;</span>
-<span class="fc" id="L435">				} catch (StackOverflowError so) {</span>
+<span class="fc" id="L445">					return run(code, f, globals, pc, sp, d);</span>
+<span class="fc" id="L446">				} catch (PyError pe) {</span>
+<span class="fc" id="L447">					e = pe;</span>
+<span class="fc" id="L448">				} catch (StackOverflowError so) {</span>
 					// A safety net for the JVM and TeaVM, whose stacks are small: maxDepth and the limits on the
 					// nesting of the data (PyOps.MAX_NESTING, Resolver.MAX_NESTING) already bound every recursion,
 					// which is all a port to a language that cannot recover from a stack overflow relies on.
-<span class="fc" id="L439">					e = PyOps.err(Types.RECURSION_ERROR, &quot;maximum recursion depth exceeded&quot;);</span>
-<span class="fc" id="L440">				}</span>
-<span class="fc" id="L441">				int fault = pcs[d] - 1;</span>
-<span class="fc" id="L442">				int h = findHandler(code, fault);</span>
+<span class="fc" id="L452">					e = PyOps.err(Types.RECURSION_ERROR, &quot;maximum recursion depth exceeded&quot;);</span>
+<span class="fc" id="L453">				} catch (RuntimeException re) {</span>
+					// The same safety net in a browser: the JavaScript build of TeaVM gives the stack
+					// overflow of the browser as a RuntimeException, not as a StackOverflowError
+<span class="pc bpc" id="L456" title="1 of 2 branches missed.">					if (isJavaScriptStackOverflow(re) == false)</span>
+<span class="fc" id="L457">						throw re;</span>
+<span class="nc" id="L458">					e = PyOps.err(Types.RECURSION_ERROR, &quot;maximum recursion depth exceeded&quot;);</span>
+<span class="fc" id="L459">				}</span>
+<span class="fc" id="L460">				int fault = pcs[d] - 1;</span>
+<span class="fc" id="L461">				int h = findHandler(code, fault);</span>
 				// the frame has an entry in the traceback, as CPython adds one when the error goes through it,
 				// caught or not; a bare raise adds none, the entry of the first raise is there
-<span class="fc bfc" id="L445" title="All 2 branches covered.">				if (e.reraised == false)</span>
-<span class="fc" id="L446">					e.addFrame(code.filename, code.lines[fault], code.name);</span>
-<span class="fc" id="L447">				e.reraised = false;</span>
-<span class="fc bfc" id="L448" title="All 2 branches covered.">				if (h &lt; 0)</span>
-<span class="fc" id="L449">					throw e;</span>
-<span class="fc" id="L450">				e.exc.traceback = e;</span>
-<span class="fc" id="L451">				sp = code.nslots + code.excDepth[h];</span>
-<span class="fc" id="L452">				f[sp++] = e.exc;</span>
-<span class="fc" id="L453">				pc = code.excHandler[h];</span>
-<span class="fc" id="L454">			}</span>
+<span class="fc bfc" id="L464" title="All 2 branches covered.">				if (e.reraised == false)</span>
+<span class="fc" id="L465">					e.addFrame(code.filename, code.lines[fault], code.name);</span>
+<span class="fc" id="L466">				e.reraised = false;</span>
+<span class="fc bfc" id="L467" title="All 2 branches covered.">				if (h &lt; 0)</span>
+<span class="fc" id="L468">					throw e;</span>
+<span class="fc" id="L469">				e.exc.traceback = e;</span>
+<span class="fc" id="L470">				sp = code.nslots + code.excDepth[h];</span>
+<span class="fc" id="L471">				f[sp++] = e.exc;</span>
+<span class="fc" id="L472">				pc = code.excHandler[h];</span>
+<span class="fc" id="L473">			}</span>
 		} finally {
-<span class="fc" id="L456">			truncateHandled(hbase[d]);</span>
-<span class="fc" id="L457">			frames.remove(frames.size() - 1);</span>
-<span class="fc" id="L458">			depth = d - 1;</span>
+<span class="fc" id="L475">			truncateHandled(hbase[d]);</span>
+<span class="fc" id="L476">			frames.remove(frames.size() - 1);</span>
+<span class="fc" id="L477">			depth = d - 1;</span>
 		}
 	}
 
 	private void truncateHandled(int size) {
-<span class="fc bfc" id="L463" title="All 2 branches covered.">		while (handled.size() &gt; size)</span>
-<span class="fc" id="L464">			handled.remove(handled.size() - 1);</span>
-<span class="fc" id="L465">	}</span>
+<span class="fc bfc" id="L482" title="All 2 branches covered.">		while (handled.size() &gt; size)</span>
+<span class="fc" id="L483">			handled.remove(handled.size() - 1);</span>
+<span class="fc" id="L484">	}</span>
 
 	private static int findHandler(Code code, int pc) {
-<span class="fc bfc" id="L468" title="All 2 branches covered.">		for (int i = 0; i &lt; code.excStart.length; i++)</span>
-<span class="pc bpc" id="L469" title="1 of 4 branches missed.">			if (pc &gt;= code.excStart[i] &amp;&amp; pc &lt; code.excEnd[i])</span>
-<span class="fc" id="L470">				return i;</span>
-<span class="fc" id="L471">		return -1;</span>
+<span class="fc bfc" id="L487" title="All 2 branches covered.">		for (int i = 0; i &lt; code.excStart.length; i++)</span>
+<span class="pc bpc" id="L488" title="1 of 4 branches missed.">			if (pc &gt;= code.excStart[i] &amp;&amp; pc &lt; code.excEnd[i])</span>
+<span class="fc" id="L489">				return i;</span>
+<span class="fc" id="L490">		return -1;</span>
 	}
 
 	private static PyError unbound(Code code, int slot) {
-<span class="fc" id="L475">		String name = code.slotNames[slot];</span>
-<span class="pc bpc" id="L476" title="3 of 4 branches missed.">		if (slot &gt;= code.firstFree &amp;&amp; slot &lt; code.firstFree + code.nfree)</span>
-<span class="nc" id="L477">			return PyOps.err(Types.NAME_ERROR, &quot;cannot access free variable '&quot; + name</span>
+<span class="fc" id="L494">		String name = code.slotNames[slot];</span>
+<span class="pc bpc" id="L495" title="3 of 4 branches missed.">		if (slot &gt;= code.firstFree &amp;&amp; slot &lt; code.firstFree + code.nfree)</span>
+<span class="nc" id="L496">			return PyOps.err(Types.NAME_ERROR, &quot;cannot access free variable '&quot; + name</span>
 					+ &quot;' where it is not associated with a value in enclosing scope&quot;);
-<span class="fc" id="L479">		return PyOps.err(Types.UNBOUND_LOCAL,</span>
+<span class="fc" id="L498">		return PyOps.err(Types.UNBOUND_LOCAL,</span>
 				&quot;cannot access local variable '&quot; + name + &quot;' where it is not associated with a value&quot;);
 	}
 
 	private static boolean excMatches(PyException e, Object t) {
-<span class="pc bpc" id="L484" title="1 of 4 branches missed.">		if (t instanceof PyType &amp;&amp; ((PyType) t).exception)</span>
-<span class="fc" id="L485">			return e.type.isSubtypeOf((PyType) t);</span>
-<span class="pc bpc" id="L486" title="1 of 2 branches missed.">		if (t instanceof PyTuple) {</span>
-<span class="fc bfc" id="L487" title="All 2 branches covered.">			for (Object o : ((PyTuple) t).items)</span>
-<span class="fc bfc" id="L488" title="All 2 branches covered.">				if (excMatches(e, o))</span>
-<span class="fc" id="L489">					return true;</span>
-<span class="fc" id="L490">			return false;</span>
+<span class="pc bpc" id="L503" title="1 of 4 branches missed.">		if (t instanceof PyType &amp;&amp; ((PyType) t).exception)</span>
+<span class="fc" id="L504">			return e.type.isSubtypeOf((PyType) t);</span>
+<span class="pc bpc" id="L505" title="1 of 2 branches missed.">		if (t instanceof PyTuple) {</span>
+<span class="fc bfc" id="L506" title="All 2 branches covered.">			for (Object o : ((PyTuple) t).items)</span>
+<span class="fc bfc" id="L507" title="All 2 branches covered.">				if (excMatches(e, o))</span>
+<span class="fc" id="L508">					return true;</span>
+<span class="fc" id="L509">			return false;</span>
 		}
-<span class="nc" id="L492">		throw PyOps.err(Types.TYPE_ERROR, &quot;catching classes that do not inherit from BaseException is not allowed&quot;);</span>
+<span class="nc" id="L511">		throw PyOps.err(Types.TYPE_ERROR, &quot;catching classes that do not inherit from BaseException is not allowed&quot;);</span>
 	}
 
 	private PyError toRaise(Object v) {
-<span class="fc bfc" id="L496" title="All 2 branches covered.">		if (v instanceof PyException)</span>
-<span class="fc" id="L497">			return new PyError((PyException) v);</span>
-<span class="pc bpc" id="L498" title="1 of 4 branches missed.">		if (v instanceof PyType &amp;&amp; ((PyType) v).exception) {</span>
-<span class="fc" id="L499">			PyType t = (PyType) v;</span>
-<span class="fc bfc" id="L500" title="All 2 branches covered.">			if (t.isClass())</span>
-<span class="fc" id="L501">				return toRaise(instantiate(t, new Object[0], 0, 0, null, null));</span>
-<span class="fc" id="L502">			return new PyError(new PyException(t, new Object[0]));</span>
+<span class="fc bfc" id="L515" title="All 2 branches covered.">		if (v instanceof PyException)</span>
+<span class="fc" id="L516">			return new PyError((PyException) v);</span>
+<span class="pc bpc" id="L517" title="1 of 4 branches missed.">		if (v instanceof PyType &amp;&amp; ((PyType) v).exception) {</span>
+<span class="fc" id="L518">			PyType t = (PyType) v;</span>
+<span class="fc bfc" id="L519" title="All 2 branches covered.">			if (t.isClass())</span>
+<span class="fc" id="L520">				return toRaise(instantiate(t, new Object[0], 0, 0, null, null));</span>
+<span class="fc" id="L521">			return new PyError(new PyException(t, new Object[0]));</span>
 		}
-<span class="fc" id="L504">		return PyOps.err(Types.TYPE_ERROR, &quot;exceptions must derive from BaseException&quot;);</span>
+<span class="fc" id="L523">		return PyOps.err(Types.TYPE_ERROR, &quot;exceptions must derive from BaseException&quot;);</span>
 	}
 
 	private Object run(Code code, Object[] f, Map&lt;String, Object&gt; globals, int pc, int sp, int level) {
-<span class="fc" id="L508">		final int[] pcs = this.pcs;</span>
-<span class="fc" id="L509">		final int[] c = code.code;</span>
-<span class="fc" id="L510">		final Object[] consts = code.consts;</span>
-<span class="fc" id="L511">		final String[] names = code.names;</span>
+<span class="fc" id="L527">		final int[] pcs = this.pcs;</span>
+<span class="fc" id="L528">		final int[] c = code.code;</span>
+<span class="fc" id="L529">		final Object[] consts = code.consts;</span>
+<span class="fc" id="L530">		final String[] names = code.names;</span>
 		for (;;) {
 			{
 				for (;;) {
-<span class="fc" id="L515">					int ins = c[pc++];</span>
-<span class="fc" id="L516">					pcs[level] = pc;</span>
-<span class="fc" id="L517">					int arg = ins &gt;&gt;&gt; 8;</span>
-<span class="pc bpc" id="L518" title="4 of 69 branches missed.">					switch (ins &amp; 0xff) {</span>
+<span class="fc" id="L534">					int ins = c[pc++];</span>
+<span class="fc" id="L535">					pcs[level] = pc;</span>
+<span class="fc" id="L536">					int arg = ins &gt;&gt;&gt; 8;</span>
+<span class="pc bpc" id="L537" title="4 of 69 branches missed.">					switch (ins &amp; 0xff) {</span>
 					case Op.NOP:
-<span class="nc" id="L520">						break;</span>
+<span class="nc" id="L539">						break;</span>
 					case Op.POP:
-<span class="fc" id="L522">						f[--sp] = null;</span>
-<span class="fc" id="L523">						break;</span>
+<span class="fc" id="L541">						f[--sp] = null;</span>
+<span class="fc" id="L542">						break;</span>
 					case Op.DUP:
-<span class="fc" id="L525">						f[sp] = f[sp - 1];</span>
-<span class="fc" id="L526">						sp++;</span>
-<span class="fc" id="L527">						break;</span>
+<span class="fc" id="L544">						f[sp] = f[sp - 1];</span>
+<span class="fc" id="L545">						sp++;</span>
+<span class="fc" id="L546">						break;</span>
 					case Op.DUP2:
-<span class="fc" id="L529">						f[sp] = f[sp - 2];</span>
-<span class="fc" id="L530">						f[sp + 1] = f[sp - 1];</span>
-<span class="fc" id="L531">						sp += 2;</span>
-<span class="fc" id="L532">						break;</span>
+<span class="fc" id="L548">						f[sp] = f[sp - 2];</span>
+<span class="fc" id="L549">						f[sp + 1] = f[sp - 1];</span>
+<span class="fc" id="L550">						sp += 2;</span>
+<span class="fc" id="L551">						break;</span>
 					case Op.ROT2: {
-<span class="fc" id="L534">						Object t = f[sp - 1];</span>
-<span class="fc" id="L535">						f[sp - 1] = f[sp - 2];</span>
-<span class="fc" id="L536">						f[sp - 2] = t;</span>
-<span class="fc" id="L537">						break;</span>
+<span class="fc" id="L553">						Object t = f[sp - 1];</span>
+<span class="fc" id="L554">						f[sp - 1] = f[sp - 2];</span>
+<span class="fc" id="L555">						f[sp - 2] = t;</span>
+<span class="fc" id="L556">						break;</span>
 					}
 					case Op.ROT3: {
-<span class="fc" id="L540">						Object t = f[sp - 1];</span>
-<span class="fc" id="L541">						f[sp - 1] = f[sp - 2];</span>
-<span class="fc" id="L542">						f[sp - 2] = f[sp - 3];</span>
-<span class="fc" id="L543">						f[sp - 3] = t;</span>
-<span class="fc" id="L544">						break;</span>
+<span class="fc" id="L559">						Object t = f[sp - 1];</span>
+<span class="fc" id="L560">						f[sp - 1] = f[sp - 2];</span>
+<span class="fc" id="L561">						f[sp - 2] = f[sp - 3];</span>
+<span class="fc" id="L562">						f[sp - 3] = t;</span>
+<span class="fc" id="L563">						break;</span>
 					}
 					case Op.LOAD_CONST:
-<span class="fc" id="L547">						f[sp++] = consts[arg];</span>
-<span class="fc" id="L548">						break;</span>
+<span class="fc" id="L566">						f[sp++] = consts[arg];</span>
+<span class="fc" id="L567">						break;</span>
 					case Op.LOAD_FAST: {
-<span class="fc" id="L550">						Object v = f[arg];</span>
-<span class="fc bfc" id="L551" title="All 2 branches covered.">						if (v == null)</span>
-<span class="fc" id="L552">							throw unbound(code, arg);</span>
-<span class="fc" id="L553">						f[sp++] = v;</span>
-<span class="fc" id="L554">						break;</span>
+<span class="fc" id="L569">						Object v = f[arg];</span>
+<span class="fc bfc" id="L570" title="All 2 branches covered.">						if (v == null)</span>
+<span class="fc" id="L571">							throw unbound(code, arg);</span>
+<span class="fc" id="L572">						f[sp++] = v;</span>
+<span class="fc" id="L573">						break;</span>
 					}
 					case Op.STORE_FAST:
-<span class="fc" id="L557">						f[arg] = f[--sp];</span>
-<span class="fc" id="L558">						f[sp] = null;</span>
-<span class="fc" id="L559">						break;</span>
+<span class="fc" id="L576">						f[arg] = f[--sp];</span>
+<span class="fc" id="L577">						f[sp] = null;</span>
+<span class="fc" id="L578">						break;</span>
 					case Op.DELETE_FAST:
-<span class="pc bpc" id="L561" title="1 of 2 branches missed.">						if (f[arg] == null)</span>
-<span class="nc" id="L562">							throw unbound(code, arg);</span>
-<span class="fc" id="L563">						f[arg] = null;</span>
-<span class="fc" id="L564">						break;</span>
+<span class="pc bpc" id="L580" title="1 of 2 branches missed.">						if (f[arg] == null)</span>
+<span class="nc" id="L581">							throw unbound(code, arg);</span>
+<span class="fc" id="L582">						f[arg] = null;</span>
+<span class="fc" id="L583">						break;</span>
 					case Op.DELETE_FAST_Q:
-<span class="fc" id="L566">						f[arg] = null;</span>
-<span class="fc" id="L567">						break;</span>
+<span class="fc" id="L585">						f[arg] = null;</span>
+<span class="fc" id="L586">						break;</span>
 					case Op.DELETE_CELL_Q:
-<span class="nc" id="L569">						((Cell) f[arg]).value = null;</span>
-<span class="nc" id="L570">						break;</span>
+<span class="nc" id="L588">						((Cell) f[arg]).value = null;</span>
+<span class="nc" id="L589">						break;</span>
 					case Op.DELETE_GLOBAL_Q:
-<span class="fc" id="L572">						globals.remove(names[arg]);</span>
-<span class="fc" id="L573">						break;</span>
+<span class="fc" id="L591">						globals.remove(names[arg]);</span>
+<span class="fc" id="L592">						break;</span>
 					case Op.LOAD_CELL: {
-<span class="fc" id="L575">						Object v = ((Cell) f[arg]).value;</span>
-<span class="pc bpc" id="L576" title="1 of 2 branches missed.">						if (v == null)</span>
-<span class="nc" id="L577">							throw unbound(code, arg);</span>
-<span class="fc" id="L578">						f[sp++] = v;</span>
-<span class="fc" id="L579">						break;</span>
+<span class="fc" id="L594">						Object v = ((Cell) f[arg]).value;</span>
+<span class="pc bpc" id="L595" title="1 of 2 branches missed.">						if (v == null)</span>
+<span class="nc" id="L596">							throw unbound(code, arg);</span>
+<span class="fc" id="L597">						f[sp++] = v;</span>
+<span class="fc" id="L598">						break;</span>
 					}
 					case Op.STORE_CELL:
-<span class="fc" id="L582">						((Cell) f[arg]).value = f[--sp];</span>
-<span class="fc" id="L583">						f[sp] = null;</span>
-<span class="fc" id="L584">						break;</span>
+<span class="fc" id="L601">						((Cell) f[arg]).value = f[--sp];</span>
+<span class="fc" id="L602">						f[sp] = null;</span>
+<span class="fc" id="L603">						break;</span>
 					case Op.DELETE_CELL: {
-<span class="nc" id="L586">						Cell cell = (Cell) f[arg];</span>
-<span class="nc bnc" id="L587" title="All 2 branches missed.">						if (cell.value == null)</span>
-<span class="nc" id="L588">							throw unbound(code, arg);</span>
-<span class="nc" id="L589">						cell.value = null;</span>
-<span class="nc" id="L590">						break;</span>
+<span class="nc" id="L605">						Cell cell = (Cell) f[arg];</span>
+<span class="nc bnc" id="L606" title="All 2 branches missed.">						if (cell.value == null)</span>
+<span class="nc" id="L607">							throw unbound(code, arg);</span>
+<span class="nc" id="L608">						cell.value = null;</span>
+<span class="nc" id="L609">						break;</span>
 					}
 					case Op.LOAD_CLOSURE:
-<span class="fc" id="L593">						f[sp++] = f[arg];</span>
-<span class="fc" id="L594">						break;</span>
+<span class="fc" id="L612">						f[sp++] = f[arg];</span>
+<span class="fc" id="L613">						break;</span>
 					case Op.MAKE_CELL: {
-<span class="fc" id="L596">						Cell cell = new Cell();</span>
-<span class="fc" id="L597">						cell.value = f[arg];</span>
-<span class="fc" id="L598">						f[arg] = cell;</span>
-<span class="fc" id="L599">						break;</span>
+<span class="fc" id="L615">						Cell cell = new Cell();</span>
+<span class="fc" id="L616">						cell.value = f[arg];</span>
+<span class="fc" id="L617">						f[arg] = cell;</span>
+<span class="fc" id="L618">						break;</span>
 					}
 					case Op.LOAD_GLOBAL: {
-<span class="fc" id="L602">						String name = names[arg];</span>
-<span class="fc" id="L603">						Object v = globals.get(name);</span>
-<span class="fc bfc" id="L604" title="All 2 branches covered.">						if (v == null) {</span>
-<span class="fc" id="L605">							v = builtins.get(name);</span>
-<span class="fc bfc" id="L606" title="All 2 branches covered.">							if (v == null)</span>
-<span class="fc" id="L607">								throw PyOps.err(Types.NAME_ERROR, &quot;name '&quot; + name + &quot;' is not defined&quot;);</span>
+<span class="fc" id="L621">						String name = names[arg];</span>
+<span class="fc" id="L622">						Object v = globals.get(name);</span>
+<span class="fc bfc" id="L623" title="All 2 branches covered.">						if (v == null) {</span>
+<span class="fc" id="L624">							v = builtins.get(name);</span>
+<span class="fc bfc" id="L625" title="All 2 branches covered.">							if (v == null)</span>
+<span class="fc" id="L626">								throw PyOps.err(Types.NAME_ERROR, &quot;name '&quot; + name + &quot;' is not defined&quot;);</span>
 						}
-<span class="fc" id="L609">						f[sp++] = v;</span>
-<span class="fc" id="L610">						break;</span>
+<span class="fc" id="L628">						f[sp++] = v;</span>
+<span class="fc" id="L629">						break;</span>
 					}
 					case Op.STORE_GLOBAL:
-<span class="fc" id="L613">						globals.put(names[arg], f[--sp]);</span>
-<span class="fc" id="L614">						f[sp] = null;</span>
-<span class="fc" id="L615">						break;</span>
+<span class="fc" id="L632">						globals.put(names[arg], f[--sp]);</span>
+<span class="fc" id="L633">						f[sp] = null;</span>
+<span class="fc" id="L634">						break;</span>
 					case Op.DELETE_GLOBAL:
-<span class="pc bpc" id="L617" title="1 of 2 branches missed.">						if (globals.remove(names[arg]) == null)</span>
-<span class="nc" id="L618">							throw PyOps.err(Types.NAME_ERROR, &quot;name '&quot; + names[arg] + &quot;' is not defined&quot;);</span>
+<span class="pc bpc" id="L636" title="1 of 2 branches missed.">						if (globals.remove(names[arg]) == null)</span>
+<span class="nc" id="L637">							throw PyOps.err(Types.NAME_ERROR, &quot;name '&quot; + names[arg] + &quot;' is not defined&quot;);</span>
 						break;
 					case Op.LOAD_ATTR:
-<span class="fc" id="L621">						f[sp - 1] = PyOps.getattr(f[sp - 1], names[arg]);</span>
-<span class="fc" id="L622">						break;</span>
+<span class="fc" id="L640">						f[sp - 1] = PyOps.getattr(f[sp - 1], names[arg]);</span>
+<span class="fc" id="L641">						break;</span>
 					case Op.STORE_ATTR:
-<span class="fc" id="L624">						allocated(Memory.ATTR);</span>
-<span class="fc" id="L625">						PyOps.setattr(f[sp - 1], names[arg], f[sp - 2]);</span>
-<span class="fc" id="L626">						f[--sp] = null;</span>
-<span class="fc" id="L627">						f[--sp] = null;</span>
-<span class="fc" id="L628">						break;</span>
+<span class="fc" id="L643">						allocated(Memory.ATTR);</span>
+<span class="fc" id="L644">						PyOps.setattr(f[sp - 1], names[arg], f[sp - 2]);</span>
+<span class="fc" id="L645">						f[--sp] = null;</span>
+<span class="fc" id="L646">						f[--sp] = null;</span>
+<span class="fc" id="L647">						break;</span>
 					case Op.DELETE_ATTR:
-<span class="fc" id="L630">						PyOps.delattr(f[sp - 1], names[arg]);</span>
-<span class="fc" id="L631">						f[--sp] = null;</span>
-<span class="fc" id="L632">						break;</span>
+<span class="fc" id="L649">						PyOps.delattr(f[sp - 1], names[arg]);</span>
+<span class="fc" id="L650">						f[--sp] = null;</span>
+<span class="fc" id="L651">						break;</span>
 					case Op.BINARY_OP: {
-<span class="fc" id="L634">						Object b = f[--sp];</span>
-<span class="fc" id="L635">						f[sp] = null;</span>
-<span class="fc" id="L636">						final Object a = f[sp - 1];</span>
-<span class="fc bfc" id="L637" title="All 2 branches covered.">						final long before = a instanceof PyList ? ((PyList) a).items.size()</span>
-<span class="fc bfc" id="L638" title="All 2 branches covered.">								: a instanceof PySet ? ((PySet) a).size() : 0;</span>
-<span class="fc bfc" id="L639" title="All 2 branches covered.">						if (a instanceof PySet) {</span>
-<span class="fc bfc" id="L640" title="All 2 branches covered.">							if ((arg &amp; Op.INPLACE) == 0)</span>
-<span class="fc" id="L641">								work(PyOps.size(a) + PyOps.size(b)); // a | b... reads both sets</span>
+<span class="fc" id="L653">						Object b = f[--sp];</span>
+<span class="fc" id="L654">						f[sp] = null;</span>
+<span class="fc" id="L655">						final Object a = f[sp - 1];</span>
+<span class="fc bfc" id="L656" title="All 2 branches covered.">						final long before = a instanceof PyList ? ((PyList) a).items.size()</span>
+<span class="fc bfc" id="L657" title="All 2 branches covered.">								: a instanceof PySet ? ((PySet) a).size() : 0;</span>
+<span class="fc bfc" id="L658" title="All 2 branches covered.">						if (a instanceof PySet) {</span>
+<span class="fc bfc" id="L659" title="All 2 branches covered.">							if ((arg &amp; Op.INPLACE) == 0)</span>
+<span class="fc" id="L660">								work(PyOps.size(a) + PyOps.size(b)); // a | b... reads both sets</span>
 							else // s |= o, s -= o, s ^= o read o; s &amp;= o reads s
-<span class="fc bfc" id="L643" title="All 2 branches covered.">								work((arg &amp; 0xff) == Op.BIN_AND ? PyOps.size(a) : PyOps.size(b));</span>
+<span class="fc bfc" id="L662" title="All 2 branches covered.">								work((arg &amp; 0xff) == Op.BIN_AND ? PyOps.size(a) : PyOps.size(b));</span>
 						}
-<span class="fc bfc" id="L645" title="All 2 branches covered.">						final Object r = (arg &amp; Op.INPLACE) != 0 ? PyOps.inplace(arg &amp; 0xff, a, b) : PyOps.binary(arg, a, b);</span>
-<span class="fc bfc" id="L646" title="All 4 branches covered.">						if (!(r instanceof Integer || r instanceof Double)) {</span>
-<span class="fc bfc" id="L647" title="All 2 branches covered.">							if (r != a) {</span>
-<span class="fc" id="L648">								made(r);</span>
-<span class="fc bfc" id="L649" title="All 2 branches covered.">							} else if (a instanceof PyList) {</span>
+<span class="fc bfc" id="L664" title="All 2 branches covered.">						final Object r = (arg &amp; Op.INPLACE) != 0 ? PyOps.inplace(arg &amp; 0xff, a, b) : PyOps.binary(arg, a, b);</span>
+<span class="fc bfc" id="L665" title="All 4 branches covered.">						if (!(r instanceof Integer || r instanceof Double)) {</span>
+<span class="fc bfc" id="L666" title="All 2 branches covered.">							if (r != a) {</span>
+<span class="fc" id="L667">								made(r);</span>
+<span class="fc bfc" id="L668" title="All 2 branches covered.">							} else if (a instanceof PyList) {</span>
 								// l += x, l *= n: what was added
-<span class="fc" id="L651">								final long added = Math.max(0, ((PyList) a).items.size() - before);</span>
-<span class="fc" id="L652">								work(added);</span>
-<span class="fc" id="L653">								allocated(Memory.SLOT * added);</span>
-<span class="fc bfc" id="L654" title="All 2 branches covered.">							} else if (a instanceof PySet) {</span>
+<span class="fc" id="L670">								final long added = Math.max(0, ((PyList) a).items.size() - before);</span>
+<span class="fc" id="L671">								work(added);</span>
+<span class="fc" id="L672">								allocated(Memory.SLOT * added);</span>
+<span class="fc bfc" id="L673" title="All 2 branches covered.">							} else if (a instanceof PySet) {</span>
 								// s |= o...: what was added
-<span class="fc" id="L656">								allocated(Memory.ENTRY * Math.max(0, ((PySet) a).size() - before));</span>
+<span class="fc" id="L675">								allocated(Memory.ENTRY * Math.max(0, ((PySet) a).size() - before));</span>
 							}
 						}
-<span class="fc" id="L659">						f[sp - 1] = r;</span>
-<span class="fc" id="L660">						break;</span>
+<span class="fc" id="L678">						f[sp - 1] = r;</span>
+<span class="fc" id="L679">						break;</span>
 					}
 					case Op.UNARY_NEG:
-<span class="fc" id="L663">						f[sp - 1] = PyOps.negate(f[sp - 1]);</span>
-<span class="fc" id="L664">						break;</span>
+<span class="fc" id="L682">						f[sp - 1] = PyOps.negate(f[sp - 1]);</span>
+<span class="fc" id="L683">						break;</span>
 					case Op.UNARY_POS:
-<span class="fc" id="L666">						f[sp - 1] = PyOps.plus(f[sp - 1]);</span>
-<span class="fc" id="L667">						break;</span>
+<span class="fc" id="L685">						f[sp - 1] = PyOps.plus(f[sp - 1]);</span>
+<span class="fc" id="L686">						break;</span>
 					case Op.UNARY_INVERT:
-<span class="fc" id="L669">						f[sp - 1] = PyOps.invert(f[sp - 1]);</span>
-<span class="fc" id="L670">						break;</span>
+<span class="fc" id="L688">						f[sp - 1] = PyOps.invert(f[sp - 1]);</span>
+<span class="fc" id="L689">						break;</span>
 					case Op.UNARY_NOT:
-<span class="fc bfc" id="L672" title="All 2 branches covered.">						f[sp - 1] = PyOps.isTrue(f[sp - 1]) ? Boolean.FALSE : Boolean.TRUE;</span>
-<span class="fc" id="L673">						break;</span>
+<span class="fc bfc" id="L691" title="All 2 branches covered.">						f[sp - 1] = PyOps.isTrue(f[sp - 1]) ? Boolean.FALSE : Boolean.TRUE;</span>
+<span class="fc" id="L692">						break;</span>
 					case Op.COMPARE_OP: {
-<span class="fc" id="L675">						Object b = f[--sp];</span>
-<span class="fc" id="L676">						f[sp] = null;</span>
-<span class="fc bfc" id="L677" title="All 4 branches covered.">						if (!(b instanceof Integer || b instanceof Double))</span>
-<span class="fc" id="L678">							work(Math.min(PyOps.size(f[sp - 1]), PyOps.size(b)));</span>
-<span class="fc" id="L679">						f[sp - 1] = PyOps.compare(arg, f[sp - 1], b);</span>
-<span class="fc" id="L680">						break;</span>
+<span class="fc" id="L694">						Object b = f[--sp];</span>
+<span class="fc" id="L695">						f[sp] = null;</span>
+<span class="fc bfc" id="L696" title="All 4 branches covered.">						if (!(b instanceof Integer || b instanceof Double))</span>
+<span class="fc" id="L697">							work(Math.min(PyOps.size(f[sp - 1]), PyOps.size(b)));</span>
+<span class="fc" id="L698">						f[sp - 1] = PyOps.compare(arg, f[sp - 1], b);</span>
+<span class="fc" id="L699">						break;</span>
 					}
 					case Op.IS_OP: {
-<span class="fc" id="L683">						Object b = f[--sp];</span>
-<span class="fc" id="L684">						f[sp] = null;</span>
-<span class="fc" id="L685">						boolean same = PyOps.sameObject(f[sp - 1], b);</span>
-<span class="fc bfc" id="L686" title="All 4 branches covered.">						f[sp - 1] = Boolean.valueOf(arg == 0 ? same : !same);</span>
-<span class="fc" id="L687">						break;</span>
+<span class="fc" id="L702">						Object b = f[--sp];</span>
+<span class="fc" id="L703">						f[sp] = null;</span>
+<span class="fc" id="L704">						boolean same = PyOps.sameObject(f[sp - 1], b);</span>
+<span class="fc bfc" id="L705" title="All 4 branches covered.">						f[sp - 1] = Boolean.valueOf(arg == 0 ? same : !same);</span>
+<span class="fc" id="L706">						break;</span>
 					}
 					case Op.CONTAINS_OP: {
-<span class="fc" id="L690">						Object container = f[--sp];</span>
-<span class="fc" id="L691">						f[sp] = null;</span>
-<span class="fc bfc" id="L692" title="All 4 branches covered.">						if (container instanceof PyDict == false &amp;&amp; container instanceof PySet == false)</span>
-<span class="fc" id="L693">							work(PyOps.size(container));</span>
-<span class="fc bfc" id="L694" title="All 2 branches covered.">						else if (PyStr.is(f[sp - 1]))</span>
-<span class="fc" id="L695">							work(PyOps.size(f[sp - 1]));</span>
-<span class="fc" id="L696">						boolean in = PyOps.contains(container, f[sp - 1]);</span>
-<span class="fc bfc" id="L697" title="All 4 branches covered.">						f[sp - 1] = Boolean.valueOf(arg == 0 ? in : !in);</span>
-<span class="fc" id="L698">						break;</span>
+<span class="fc" id="L709">						Object container = f[--sp];</span>
+<span class="fc" id="L710">						f[sp] = null;</span>
+<span class="fc bfc" id="L711" title="All 4 branches covered.">						if (container instanceof PyDict == false &amp;&amp; container instanceof PySet == false)</span>
+<span class="fc" id="L712">							work(PyOps.size(container));</span>
+<span class="fc bfc" id="L713" title="All 2 branches covered.">						else if (PyStr.is(f[sp - 1]))</span>
+<span class="fc" id="L714">							work(PyOps.size(f[sp - 1]));</span>
+<span class="fc" id="L715">						boolean in = PyOps.contains(container, f[sp - 1]);</span>
+<span class="fc bfc" id="L716" title="All 4 branches covered.">						f[sp - 1] = Boolean.valueOf(arg == 0 ? in : !in);</span>
+<span class="fc" id="L717">						break;</span>
 					}
 					case Op.GETITEM: {
-<span class="fc" id="L701">						Object idx = f[--sp];</span>
-<span class="fc" id="L702">						f[sp] = null;</span>
-<span class="fc" id="L703">						f[sp - 1] = PyOps.getitem(f[sp - 1], idx);</span>
-<span class="fc bfc" id="L704" title="All 2 branches covered.">						if (idx instanceof PySlice)</span>
-<span class="fc" id="L705">							made(f[sp - 1]);</span>
-<span class="fc bfc" id="L706" title="All 2 branches covered.">						else if (PyStr.is(idx))</span>
-<span class="fc" id="L707">							work(PyOps.size(idx)); // a key is hashed and compared</span>
+<span class="fc" id="L720">						Object idx = f[--sp];</span>
+<span class="fc" id="L721">						f[sp] = null;</span>
+<span class="fc" id="L722">						f[sp - 1] = PyOps.getitem(f[sp - 1], idx);</span>
+<span class="fc bfc" id="L723" title="All 2 branches covered.">						if (idx instanceof PySlice)</span>
+<span class="fc" id="L724">							made(f[sp - 1]);</span>
+<span class="fc bfc" id="L725" title="All 2 branches covered.">						else if (PyStr.is(idx))</span>
+<span class="fc" id="L726">							work(PyOps.size(idx)); // a key is hashed and compared</span>
 						break;
 					}
 					case Op.SETITEM: {
-<span class="fc" id="L711">						Object idx = f[--sp];</span>
-<span class="fc" id="L712">						Object obj = f[--sp];</span>
-<span class="fc" id="L713">						Object v = f[--sp];</span>
-<span class="fc" id="L714">						f[sp] = f[sp + 1] = f[sp + 2] = null;</span>
-<span class="fc bfc" id="L715" title="All 2 branches covered.">						if (idx instanceof PySlice) {</span>
-<span class="fc" id="L716">							work(PyOps.size(v) + PyOps.size(obj));</span>
-<span class="fc" id="L717">							allocated(Memory.SLOT * PyOps.size(v));</span>
-<span class="fc bfc" id="L718" title="All 2 branches covered.">						} else if (obj instanceof PyDict) {</span>
-<span class="fc" id="L719">							work(PyOps.size(idx));</span>
-<span class="fc" id="L720">							allocated(Memory.ENTRY);</span>
+<span class="fc" id="L730">						Object idx = f[--sp];</span>
+<span class="fc" id="L731">						Object obj = f[--sp];</span>
+<span class="fc" id="L732">						Object v = f[--sp];</span>
+<span class="fc" id="L733">						f[sp] = f[sp + 1] = f[sp + 2] = null;</span>
+<span class="fc bfc" id="L734" title="All 2 branches covered.">						if (idx instanceof PySlice) {</span>
+<span class="fc" id="L735">							work(PyOps.size(v) + PyOps.size(obj));</span>
+<span class="fc" id="L736">							allocated(Memory.SLOT * PyOps.size(v));</span>
+<span class="fc bfc" id="L737" title="All 2 branches covered.">						} else if (obj instanceof PyDict) {</span>
+<span class="fc" id="L738">							work(PyOps.size(idx));</span>
+<span class="fc" id="L739">							allocated(Memory.ENTRY);</span>
 						}
-<span class="fc" id="L722">						PyOps.setitem(obj, idx, v);</span>
-<span class="fc" id="L723">						break;</span>
+<span class="fc" id="L741">						PyOps.setitem(obj, idx, v);</span>
+<span class="fc" id="L742">						break;</span>
 					}
 					case Op.DELITEM: {
-<span class="fc" id="L726">						Object idx = f[--sp];</span>
-<span class="fc" id="L727">						Object obj = f[--sp];</span>
-<span class="fc" id="L728">						f[sp] = f[sp + 1] = null;</span>
-<span class="fc" id="L729">						PyOps.delitem(obj, idx);</span>
-<span class="fc" id="L730">						break;</span>
+<span class="fc" id="L745">						Object idx = f[--sp];</span>
+<span class="fc" id="L746">						Object obj = f[--sp];</span>
+<span class="fc" id="L747">						f[sp] = f[sp + 1] = null;</span>
+<span class="fc" id="L748">						PyOps.delitem(obj, idx);</span>
+<span class="fc" id="L749">						break;</span>
 					}
 					case Op.BUILD_SLICE: {
-<span class="fc" id="L733">						Object step = f[--sp];</span>
-<span class="fc" id="L734">						Object upper = f[--sp];</span>
-<span class="fc" id="L735">						f[sp - 1] = new PySlice(f[sp - 1], upper, step);</span>
-<span class="fc" id="L736">						f[sp] = f[sp + 1] = null;</span>
-<span class="fc" id="L737">						break;</span>
+<span class="fc" id="L752">						Object step = f[--sp];</span>
+<span class="fc" id="L753">						Object upper = f[--sp];</span>
+<span class="fc" id="L754">						f[sp - 1] = new PySlice(f[sp - 1], upper, step);</span>
+<span class="fc" id="L755">						f[sp] = f[sp + 1] = null;</span>
+<span class="fc" id="L756">						break;</span>
 					}
 					case Op.BUILD_LIST: {
-<span class="fc" id="L740">						ArrayList&lt;Object&gt; l = new ArrayList&lt;Object&gt;(arg);</span>
-<span class="fc bfc" id="L741" title="All 2 branches covered.">						for (int i = sp - arg; i &lt; sp; i++) {</span>
-<span class="fc" id="L742">							l.add(f[i]);</span>
-<span class="fc" id="L743">							f[i] = null;</span>
+<span class="fc" id="L759">						ArrayList&lt;Object&gt; l = new ArrayList&lt;Object&gt;(arg);</span>
+<span class="fc bfc" id="L760" title="All 2 branches covered.">						for (int i = sp - arg; i &lt; sp; i++) {</span>
+<span class="fc" id="L761">							l.add(f[i]);</span>
+<span class="fc" id="L762">							f[i] = null;</span>
 						}
-<span class="fc" id="L745">						sp -= arg;</span>
-<span class="fc" id="L746">						allocated(Memory.OBJECT + Memory.SLOT * arg);</span>
-<span class="fc" id="L747">						f[sp++] = new PyList(l);</span>
-<span class="fc" id="L748">						break;</span>
+<span class="fc" id="L764">						sp -= arg;</span>
+<span class="fc" id="L765">						allocated(Memory.OBJECT + Memory.SLOT * arg);</span>
+<span class="fc" id="L766">						f[sp++] = new PyList(l);</span>
+<span class="fc" id="L767">						break;</span>
 					}
 					case Op.BUILD_TUPLE: {
-<span class="fc" id="L751">						Object[] t = new Object[arg];</span>
-<span class="fc" id="L752">						System.arraycopy(f, sp - arg, t, 0, arg);</span>
-<span class="fc bfc" id="L753" title="All 2 branches covered.">						for (int i = sp - arg; i &lt; sp; i++)</span>
-<span class="fc" id="L754">							f[i] = null;</span>
-<span class="fc" id="L755">						sp -= arg;</span>
-<span class="fc" id="L756">						allocated(Memory.OBJECT + Memory.SLOT * arg);</span>
-<span class="fc" id="L757">						f[sp++] = new PyTuple(t);</span>
-<span class="fc" id="L758">						break;</span>
+<span class="fc" id="L770">						Object[] t = new Object[arg];</span>
+<span class="fc" id="L771">						System.arraycopy(f, sp - arg, t, 0, arg);</span>
+<span class="fc bfc" id="L772" title="All 2 branches covered.">						for (int i = sp - arg; i &lt; sp; i++)</span>
+<span class="fc" id="L773">							f[i] = null;</span>
+<span class="fc" id="L774">						sp -= arg;</span>
+<span class="fc" id="L775">						allocated(Memory.OBJECT + Memory.SLOT * arg);</span>
+<span class="fc" id="L776">						f[sp++] = new PyTuple(t);</span>
+<span class="fc" id="L777">						break;</span>
 					}
 					case Op.BUILD_DICT: {
-<span class="fc" id="L761">						PyDict d = new PyDict();</span>
-<span class="fc" id="L762">						int base = sp - 2 * arg;</span>
-<span class="fc bfc" id="L763" title="All 2 branches covered.">						for (int i = base; i &lt; sp; i += 2) {</span>
-<span class="fc" id="L764">							d.put(f[i], f[i + 1]);</span>
-<span class="fc" id="L765">							f[i] = f[i + 1] = null;</span>
+<span class="fc" id="L780">						PyDict d = new PyDict();</span>
+<span class="fc" id="L781">						int base = sp - 2 * arg;</span>
+<span class="fc bfc" id="L782" title="All 2 branches covered.">						for (int i = base; i &lt; sp; i += 2) {</span>
+<span class="fc" id="L783">							d.put(f[i], f[i + 1]);</span>
+<span class="fc" id="L784">							f[i] = f[i + 1] = null;</span>
 						}
-<span class="fc" id="L767">						sp = base;</span>
-<span class="fc" id="L768">						allocated(Memory.OBJECT + Memory.ENTRY * arg);</span>
-<span class="fc" id="L769">						f[sp++] = d;</span>
-<span class="fc" id="L770">						break;</span>
+<span class="fc" id="L786">						sp = base;</span>
+<span class="fc" id="L787">						allocated(Memory.OBJECT + Memory.ENTRY * arg);</span>
+<span class="fc" id="L788">						f[sp++] = d;</span>
+<span class="fc" id="L789">						break;</span>
 					}
 					case Op.BUILD_SET: {
-<span class="fc" id="L773">						allocated(Memory.OBJECT + Memory.ENTRY * arg);</span>
-<span class="fc" id="L774">						PySet s = new PySet();</span>
-<span class="fc bfc" id="L775" title="All 2 branches covered.">						for (int i = sp - arg; i &lt; sp; i++) {</span>
-<span class="fc" id="L776">							s.add(f[i]);</span>
-<span class="fc" id="L777">							f[i] = null;</span>
+<span class="fc" id="L792">						allocated(Memory.OBJECT + Memory.ENTRY * arg);</span>
+<span class="fc" id="L793">						PySet s = new PySet();</span>
+<span class="fc bfc" id="L794" title="All 2 branches covered.">						for (int i = sp - arg; i &lt; sp; i++) {</span>
+<span class="fc" id="L795">							s.add(f[i]);</span>
+<span class="fc" id="L796">							f[i] = null;</span>
 						}
-<span class="fc" id="L779">						sp -= arg;</span>
-<span class="fc" id="L780">						f[sp++] = s;</span>
-<span class="fc" id="L781">						break;</span>
+<span class="fc" id="L798">						sp -= arg;</span>
+<span class="fc" id="L799">						f[sp++] = s;</span>
+<span class="fc" id="L800">						break;</span>
 					}
 					case Op.SET_ADD: {
-<span class="fc" id="L784">						Object v = f[--sp];</span>
-<span class="fc" id="L785">						f[sp] = null;</span>
-<span class="fc" id="L786">						final PySet s = (PySet) f[sp - arg];</span>
-<span class="fc bfc" id="L787" title="All 2 branches covered.">						if (!s.contains(v)) {</span>
-<span class="fc" id="L788">							allocated(Memory.ENTRY);</span>
-<span class="fc" id="L789">							s.add(v);</span>
+<span class="fc" id="L803">						Object v = f[--sp];</span>
+<span class="fc" id="L804">						f[sp] = null;</span>
+<span class="fc" id="L805">						final PySet s = (PySet) f[sp - arg];</span>
+<span class="fc bfc" id="L806" title="All 2 branches covered.">						if (!s.contains(v)) {</span>
+<span class="fc" id="L807">							allocated(Memory.ENTRY);</span>
+<span class="fc" id="L808">							s.add(v);</span>
 						}
 						break;
 					}
 					case Op.BUILD_STRING: {
-<span class="fc" id="L794">						StringBuilder sb = new StringBuilder();</span>
-<span class="fc bfc" id="L795" title="All 2 branches covered.">						for (int i = sp - arg; i &lt; sp; i++) {</span>
-<span class="fc" id="L796">							sb.append(PyStr.text(f[i]));</span>
-<span class="fc" id="L797">							f[i] = null;</span>
-<span class="pc bpc" id="L798" title="1 of 2 branches missed.">							if (sb.length() &gt; PyOps.MAX_STRING)</span>
-<span class="nc" id="L799">								throw PyOps.err(Types.MEMORY_ERROR, &quot;string too large&quot;);</span>
+<span class="fc" id="L813">						StringBuilder sb = new StringBuilder();</span>
+<span class="fc bfc" id="L814" title="All 2 branches covered.">						for (int i = sp - arg; i &lt; sp; i++) {</span>
+<span class="fc" id="L815">							sb.append(PyStr.text(f[i]));</span>
+<span class="fc" id="L816">							f[i] = null;</span>
+<span class="pc bpc" id="L817" title="1 of 2 branches missed.">							if (sb.length() &gt; PyOps.MAX_STRING)</span>
+<span class="nc" id="L818">								throw PyOps.err(Types.MEMORY_ERROR, &quot;string too large&quot;);</span>
 						}
-<span class="fc" id="L801">						sp -= arg;</span>
-<span class="fc" id="L802">						f[sp++] = made(PyStr.of(sb.toString()));</span>
-<span class="fc" id="L803">						break;</span>
+<span class="fc" id="L820">						sp -= arg;</span>
+<span class="fc" id="L821">						f[sp++] = made(PyStr.of(sb.toString()));</span>
+<span class="fc" id="L822">						break;</span>
 					}
 					case Op.LIST_APPEND: {
-<span class="fc" id="L806">						Object v = f[--sp];</span>
-<span class="fc" id="L807">						f[sp] = null;</span>
-<span class="fc" id="L808">						final ArrayList&lt;Object&gt; items = ((PyList) f[sp - arg]).items;</span>
-<span class="fc" id="L809">						PyOps.checkList(items.size() + 1L);</span>
-<span class="fc" id="L810">						allocated(Memory.SLOT);</span>
-<span class="fc" id="L811">						items.add(v);</span>
-<span class="fc" id="L812">						break;</span>
+<span class="fc" id="L825">						Object v = f[--sp];</span>
+<span class="fc" id="L826">						f[sp] = null;</span>
+<span class="fc" id="L827">						final ArrayList&lt;Object&gt; items = ((PyList) f[sp - arg]).items;</span>
+<span class="fc" id="L828">						PyOps.checkList(items.size() + 1L);</span>
+<span class="fc" id="L829">						allocated(Memory.SLOT);</span>
+<span class="fc" id="L830">						items.add(v);</span>
+<span class="fc" id="L831">						break;</span>
 					}
 					case Op.LIST_EXTEND: {
-<span class="fc" id="L815">						Object v = f[--sp];</span>
-<span class="fc" id="L816">						f[sp] = null;</span>
-<span class="fc bfc" id="L817" title="All 2 branches covered.">						if (PyOps.isIterable(v) == false)</span>
-<span class="fc" id="L818">							throw PyOps.err(Types.TYPE_ERROR,</span>
-<span class="fc" id="L819">									&quot;argument after * must be an iterable, not &quot; + PyOps.typeName(v));</span>
-<span class="fc" id="L820">						PyOps.extend(this, ((PyList) f[sp - arg]).items, v);</span>
-<span class="fc" id="L821">						break;</span>
+<span class="fc" id="L834">						Object v = f[--sp];</span>
+<span class="fc" id="L835">						f[sp] = null;</span>
+<span class="fc bfc" id="L836" title="All 2 branches covered.">						if (PyOps.isIterable(v) == false)</span>
+<span class="fc" id="L837">							throw PyOps.err(Types.TYPE_ERROR,</span>
+<span class="fc" id="L838">									&quot;argument after * must be an iterable, not &quot; + PyOps.typeName(v));</span>
+<span class="fc" id="L839">						PyOps.extend(this, ((PyList) f[sp - arg]).items, v);</span>
+<span class="fc" id="L840">						break;</span>
 					}
 					case Op.MAP_ADD: {
-<span class="fc" id="L824">						Object v = f[--sp];</span>
-<span class="fc" id="L825">						Object k = f[--sp];</span>
-<span class="fc" id="L826">						f[sp] = f[sp + 1] = null;</span>
-<span class="fc" id="L827">						allocated(Memory.ENTRY);</span>
-<span class="fc" id="L828">						((PyDict) f[sp - arg]).put(k, v);</span>
-<span class="fc" id="L829">						break;</span>
+<span class="fc" id="L843">						Object v = f[--sp];</span>
+<span class="fc" id="L844">						Object k = f[--sp];</span>
+<span class="fc" id="L845">						f[sp] = f[sp + 1] = null;</span>
+<span class="fc" id="L846">						allocated(Memory.ENTRY);</span>
+<span class="fc" id="L847">						((PyDict) f[sp - arg]).put(k, v);</span>
+<span class="fc" id="L848">						break;</span>
 					}
 					case Op.DICT_ADD_KW: {
-<span class="fc" id="L832">						Object v = f[--sp];</span>
-<span class="fc" id="L833">						Object k = f[--sp];</span>
-<span class="fc" id="L834">						f[sp] = f[sp + 1] = null;</span>
-<span class="fc" id="L835">						PyDict d = (PyDict) f[sp - arg];</span>
-<span class="pc bpc" id="L836" title="1 of 2 branches missed.">						if (d.containsKey(k))</span>
-<span class="nc" id="L837">							throw PyOps.err(Types.TYPE_ERROR, &quot;got multiple values for keyword argument '&quot; + k + &quot;'&quot;);</span>
-<span class="fc" id="L838">						d.put(k, v);</span>
-<span class="fc" id="L839">						break;</span>
+<span class="fc" id="L851">						Object v = f[--sp];</span>
+<span class="fc" id="L852">						Object k = f[--sp];</span>
+<span class="fc" id="L853">						f[sp] = f[sp + 1] = null;</span>
+<span class="fc" id="L854">						PyDict d = (PyDict) f[sp - arg];</span>
+<span class="pc bpc" id="L855" title="1 of 2 branches missed.">						if (d.containsKey(k))</span>
+<span class="nc" id="L856">							throw PyOps.err(Types.TYPE_ERROR, &quot;got multiple values for keyword argument '&quot; + k + &quot;'&quot;);</span>
+<span class="fc" id="L857">						d.put(k, v);</span>
+<span class="fc" id="L858">						break;</span>
 					}
 					case Op.DICT_MERGE_KW: {
-<span class="fc" id="L842">						Object m = f[--sp];</span>
-<span class="fc" id="L843">						f[sp] = null;</span>
-<span class="fc bfc" id="L844" title="All 2 branches covered.">						if (!(m instanceof PyDict))</span>
-<span class="fc" id="L845">							throw PyOps.err(Types.TYPE_ERROR,</span>
-<span class="fc" id="L846">									&quot;argument after ** must be a mapping, not &quot; + PyOps.typeName(m));</span>
-<span class="fc" id="L847">						PyDict d = (PyDict) f[sp - arg];</span>
-<span class="fc bfc" id="L848" title="All 2 branches covered.">						for (PyDict.Entry e : ((PyDict) m).map.values()) {</span>
-<span class="pc bpc" id="L849" title="1 of 2 branches missed.">							if (PyStr.is(e.key) == false)</span>
-<span class="nc" id="L850">								throw PyOps.err(Types.TYPE_ERROR, &quot;keywords must be strings&quot;);</span>
-<span class="pc bpc" id="L851" title="1 of 2 branches missed.">							if (d.containsKey(e.key))</span>
-<span class="nc" id="L852">								throw PyOps.err(Types.TYPE_ERROR,</span>
+<span class="fc" id="L861">						Object m = f[--sp];</span>
+<span class="fc" id="L862">						f[sp] = null;</span>
+<span class="fc bfc" id="L863" title="All 2 branches covered.">						if (!(m instanceof PyDict))</span>
+<span class="fc" id="L864">							throw PyOps.err(Types.TYPE_ERROR,</span>
+<span class="fc" id="L865">									&quot;argument after ** must be a mapping, not &quot; + PyOps.typeName(m));</span>
+<span class="fc" id="L866">						PyDict d = (PyDict) f[sp - arg];</span>
+<span class="fc bfc" id="L867" title="All 2 branches covered.">						for (PyDict.Entry e : ((PyDict) m).map.values()) {</span>
+<span class="pc bpc" id="L868" title="1 of 2 branches missed.">							if (PyStr.is(e.key) == false)</span>
+<span class="nc" id="L869">								throw PyOps.err(Types.TYPE_ERROR, &quot;keywords must be strings&quot;);</span>
+<span class="pc bpc" id="L870" title="1 of 2 branches missed.">							if (d.containsKey(e.key))</span>
+<span class="nc" id="L871">								throw PyOps.err(Types.TYPE_ERROR,</span>
 										&quot;got multiple values for keyword argument '&quot; + e.key + &quot;'&quot;);
-<span class="fc" id="L854">							d.put(e.key, e.value);</span>
-<span class="fc" id="L855">						}</span>
-<span class="fc" id="L856">						break;</span>
+<span class="fc" id="L873">							d.put(e.key, e.value);</span>
+<span class="fc" id="L874">						}</span>
+<span class="fc" id="L875">						break;</span>
 					}
 					case Op.UNPACK: {
-<span class="fc" id="L859">						Object seq = f[--sp];</span>
+<span class="fc" id="L878">						Object seq = f[--sp];</span>
 						Object[] items;
-<span class="fc bfc" id="L861" title="All 2 branches covered.">						if (seq instanceof PyTuple)</span>
-<span class="fc" id="L862">							items = ((PyTuple) seq).items;</span>
-<span class="fc bfc" id="L863" title="All 2 branches covered.">						else if (seq instanceof PyList)</span>
-<span class="fc" id="L864">							items = ((PyList) seq).items.toArray();</span>
+<span class="fc bfc" id="L880" title="All 2 branches covered.">						if (seq instanceof PyTuple)</span>
+<span class="fc" id="L881">							items = ((PyTuple) seq).items;</span>
+<span class="fc bfc" id="L882" title="All 2 branches covered.">						else if (seq instanceof PyList)</span>
+<span class="fc" id="L883">							items = ((PyList) seq).items.toArray();</span>
 						else
-<span class="fc" id="L866">							items = PyOps.toArrayList(seq).toArray();</span>
-<span class="fc bfc" id="L867" title="All 2 branches covered.">						if (items.length &lt; arg)</span>
-<span class="fc" id="L868">							throw PyOps.err(Types.VALUE_ERROR, &quot;not enough values to unpack (expected &quot; + arg</span>
+<span class="fc" id="L885">							items = PyOps.toArrayList(seq).toArray();</span>
+<span class="fc bfc" id="L886" title="All 2 branches covered.">						if (items.length &lt; arg)</span>
+<span class="fc" id="L887">							throw PyOps.err(Types.VALUE_ERROR, &quot;not enough values to unpack (expected &quot; + arg</span>
 									+ &quot;, got &quot; + items.length + &quot;)&quot;);
-<span class="fc bfc" id="L870" title="All 2 branches covered.">						if (items.length &gt; arg)</span>
-<span class="fc" id="L871">							throw PyOps.err(Types.VALUE_ERROR, &quot;too many values to unpack (expected &quot; + arg + &quot;)&quot;);</span>
-<span class="fc bfc" id="L872" title="All 2 branches covered.">						for (int i = arg - 1; i &gt;= 0; i--)</span>
-<span class="fc" id="L873">							f[sp++] = items[i];</span>
-<span class="fc" id="L874">						break;</span>
+<span class="fc bfc" id="L889" title="All 2 branches covered.">						if (items.length &gt; arg)</span>
+<span class="fc" id="L890">							throw PyOps.err(Types.VALUE_ERROR, &quot;too many values to unpack (expected &quot; + arg + &quot;)&quot;);</span>
+<span class="fc bfc" id="L891" title="All 2 branches covered.">						for (int i = arg - 1; i &gt;= 0; i--)</span>
+<span class="fc" id="L892">							f[sp++] = items[i];</span>
+<span class="fc" id="L893">						break;</span>
 					}
 					case Op.JUMP:
-<span class="fc bfc" id="L877" title="All 4 branches covered.">						if (arg &lt; pc &amp;&amp; ++steps &gt; maxSteps)</span>
-<span class="fc" id="L878">							throw new ExecutionLimitError(&quot;instruction limit exceeded&quot;);</span>
-<span class="fc" id="L879">						pc = arg;</span>
-<span class="fc" id="L880">						break;</span>
+<span class="fc bfc" id="L896" title="All 4 branches covered.">						if (arg &lt; pc &amp;&amp; ++steps &gt; maxSteps)</span>
+<span class="fc" id="L897">							throw new ExecutionLimitError(&quot;instruction limit exceeded&quot;);</span>
+<span class="fc" id="L898">						pc = arg;</span>
+<span class="fc" id="L899">						break;</span>
 					case Op.JUMP_IF_FALSE: {
-<span class="fc" id="L882">						Object v = f[--sp];</span>
-<span class="fc" id="L883">						f[sp] = null;</span>
-<span class="fc bfc" id="L884" title="All 6 branches covered.">						if (!(v == Boolean.TRUE || (v != Boolean.FALSE &amp;&amp; PyOps.isTrue(v)))) {</span>
-<span class="pc bpc" id="L885" title="1 of 4 branches missed.">							if (arg &lt; pc &amp;&amp; ++steps &gt; maxSteps)</span>
-<span class="nc" id="L886">								throw new ExecutionLimitError(&quot;instruction limit exceeded&quot;);</span>
-<span class="fc" id="L887">							pc = arg;</span>
+<span class="fc" id="L901">						Object v = f[--sp];</span>
+<span class="fc" id="L902">						f[sp] = null;</span>
+<span class="fc bfc" id="L903" title="All 6 branches covered.">						if (!(v == Boolean.TRUE || (v != Boolean.FALSE &amp;&amp; PyOps.isTrue(v)))) {</span>
+<span class="pc bpc" id="L904" title="1 of 4 branches missed.">							if (arg &lt; pc &amp;&amp; ++steps &gt; maxSteps)</span>
+<span class="nc" id="L905">								throw new ExecutionLimitError(&quot;instruction limit exceeded&quot;);</span>
+<span class="fc" id="L906">							pc = arg;</span>
 						}
 						break;
 					}
 					case Op.JUMP_IF_TRUE: {
-<span class="fc" id="L892">						Object v = f[--sp];</span>
-<span class="fc" id="L893">						f[sp] = null;</span>
-<span class="fc bfc" id="L894" title="All 6 branches covered.">						if (v == Boolean.TRUE || (v != Boolean.FALSE &amp;&amp; PyOps.isTrue(v))) {</span>
-<span class="pc bpc" id="L895" title="3 of 4 branches missed.">							if (arg &lt; pc &amp;&amp; ++steps &gt; maxSteps)</span>
-<span class="nc" id="L896">								throw new ExecutionLimitError(&quot;instruction limit exceeded&quot;);</span>
-<span class="fc" id="L897">							pc = arg;</span>
+<span class="fc" id="L911">						Object v = f[--sp];</span>
+<span class="fc" id="L912">						f[sp] = null;</span>
+<span class="fc bfc" id="L913" title="All 6 branches covered.">						if (v == Boolean.TRUE || (v != Boolean.FALSE &amp;&amp; PyOps.isTrue(v))) {</span>
+<span class="pc bpc" id="L914" title="3 of 4 branches missed.">							if (arg &lt; pc &amp;&amp; ++steps &gt; maxSteps)</span>
+<span class="nc" id="L915">								throw new ExecutionLimitError(&quot;instruction limit exceeded&quot;);</span>
+<span class="fc" id="L916">							pc = arg;</span>
 						}
 						break;
 					}
 					case Op.JUMP_IF_FALSE_KEEP:
-<span class="fc bfc" id="L902" title="All 2 branches covered.">						if (!PyOps.isTrue(f[sp - 1]))</span>
-<span class="fc" id="L903">							pc = arg;</span>
+<span class="fc bfc" id="L921" title="All 2 branches covered.">						if (!PyOps.isTrue(f[sp - 1]))</span>
+<span class="fc" id="L922">							pc = arg;</span>
 						else
-<span class="fc" id="L905">							f[--sp] = null;</span>
-<span class="fc" id="L906">						break;</span>
+<span class="fc" id="L924">							f[--sp] = null;</span>
+<span class="fc" id="L925">						break;</span>
 					case Op.JUMP_IF_TRUE_KEEP:
-<span class="fc bfc" id="L908" title="All 2 branches covered.">						if (PyOps.isTrue(f[sp - 1]))</span>
-<span class="fc" id="L909">							pc = arg;</span>
+<span class="fc bfc" id="L927" title="All 2 branches covered.">						if (PyOps.isTrue(f[sp - 1]))</span>
+<span class="fc" id="L928">							pc = arg;</span>
 						else
-<span class="fc" id="L911">							f[--sp] = null;</span>
-<span class="fc" id="L912">						break;</span>
+<span class="fc" id="L930">							f[--sp] = null;</span>
+<span class="fc" id="L931">						break;</span>
 					case Op.GET_ITER:
-<span class="fc" id="L914">						f[sp - 1] = PyOps.getIter(f[sp - 1]);</span>
-<span class="fc" id="L915">						break;</span>
+<span class="fc" id="L933">						f[sp - 1] = PyOps.getIter(f[sp - 1]);</span>
+<span class="fc" id="L934">						break;</span>
 					case Op.FOR_ITER: {
-<span class="fc" id="L917">						Object v = ((PyIter) f[sp - 1]).next();</span>
-<span class="fc bfc" id="L918" title="All 2 branches covered.">						if (v == null) {</span>
-<span class="fc" id="L919">							f[--sp] = null;</span>
-<span class="fc" id="L920">							pc = arg;</span>
+<span class="fc" id="L936">						Object v = ((PyIter) f[sp - 1]).next();</span>
+<span class="fc bfc" id="L937" title="All 2 branches covered.">						if (v == null) {</span>
+<span class="fc" id="L938">							f[--sp] = null;</span>
+<span class="fc" id="L939">							pc = arg;</span>
 						} else {
-<span class="fc" id="L922">							f[sp++] = v;</span>
+<span class="fc" id="L941">							f[sp++] = v;</span>
 						}
-<span class="fc" id="L924">						break;</span>
-					}
-					case Op.CALL: {
-<span class="fc" id="L927">						int base = sp - arg;</span>
-<span class="fc" id="L928">						Object fn = f[base - 1];</span>
-						Object r;
-<span class="fc bfc" id="L930" title="All 2 branches covered.">						if (fn instanceof PyFunction) {</span>
-<span class="fc" id="L931">							r = invoke((PyFunction) fn, f, base, arg, null, null);</span>
-<span class="fc bfc" id="L932" title="All 4 branches covered.">						} else if (fn instanceof BoundMethod &amp;&amp; ((BoundMethod) fn).function != null) {</span>
-							// the slot of the callee receives self: no copy of the arguments
-<span class="fc" id="L934">							f[base - 1] = ((BoundMethod) fn).self;</span>
-<span class="fc" id="L935">							r = invoke(((BoundMethod) fn).function, f, base - 1, arg + 1, null, null);</span>
-						} else {
-<span class="fc" id="L937">							r = callGeneric(fn, f, base, arg, null, null);</span>
-						}
-<span class="fc bfc" id="L939" title="All 2 branches covered.">						for (int i = base - 1; i &lt; sp; i++)</span>
-<span class="fc" id="L940">							f[i] = null;</span>
-<span class="fc" id="L941">						sp = base;</span>
-<span class="fc" id="L942">						f[sp - 1] = r;</span>
 <span class="fc" id="L943">						break;</span>
 					}
-					case Op.CALL_KW: {
-<span class="fc" id="L946">						PyTuple names2 = (PyTuple) f[--sp];</span>
-<span class="fc" id="L947">						f[sp] = null;</span>
-<span class="fc" id="L948">						int k = names2.items.length;</span>
-<span class="fc" id="L949">						int npos = arg - k;</span>
-<span class="fc" id="L950">						int base = sp - arg;</span>
-<span class="fc" id="L951">						String[] kwn = new String[k];</span>
-<span class="fc" id="L952">						Object[] kwv = new Object[k];</span>
-<span class="fc bfc" id="L953" title="All 2 branches covered.">						for (int i = 0; i &lt; k; i++) {</span>
-<span class="fc" id="L954">							kwn[i] = PyStr.text(names2.items[i]);</span>
-<span class="fc" id="L955">							kwv[i] = f[base + npos + i];</span>
+					case Op.CALL: {
+<span class="fc" id="L946">						int base = sp - arg;</span>
+<span class="fc" id="L947">						Object fn = f[base - 1];</span>
+						Object r;
+<span class="fc bfc" id="L949" title="All 2 branches covered.">						if (fn instanceof PyFunction) {</span>
+<span class="fc" id="L950">							r = invoke((PyFunction) fn, f, base, arg, null, null);</span>
+<span class="fc bfc" id="L951" title="All 4 branches covered.">						} else if (fn instanceof BoundMethod &amp;&amp; ((BoundMethod) fn).function != null) {</span>
+							// the slot of the callee receives self: no copy of the arguments
+<span class="fc" id="L953">							f[base - 1] = ((BoundMethod) fn).self;</span>
+<span class="fc" id="L954">							r = invoke(((BoundMethod) fn).function, f, base - 1, arg + 1, null, null);</span>
+						} else {
+<span class="fc" id="L956">							r = callGeneric(fn, f, base, arg, null, null);</span>
 						}
-<span class="fc" id="L957">						Object r = callGeneric(f[base - 1], f, base, npos, kwn, kwv);</span>
 <span class="fc bfc" id="L958" title="All 2 branches covered.">						for (int i = base - 1; i &lt; sp; i++)</span>
 <span class="fc" id="L959">							f[i] = null;</span>
 <span class="fc" id="L960">						sp = base;</span>
 <span class="fc" id="L961">						f[sp - 1] = r;</span>
 <span class="fc" id="L962">						break;</span>
 					}
+					case Op.CALL_KW: {
+<span class="fc" id="L965">						PyTuple names2 = (PyTuple) f[--sp];</span>
+<span class="fc" id="L966">						f[sp] = null;</span>
+<span class="fc" id="L967">						int k = names2.items.length;</span>
+<span class="fc" id="L968">						int npos = arg - k;</span>
+<span class="fc" id="L969">						int base = sp - arg;</span>
+<span class="fc" id="L970">						String[] kwn = new String[k];</span>
+<span class="fc" id="L971">						Object[] kwv = new Object[k];</span>
+<span class="fc bfc" id="L972" title="All 2 branches covered.">						for (int i = 0; i &lt; k; i++) {</span>
+<span class="fc" id="L973">							kwn[i] = PyStr.text(names2.items[i]);</span>
+<span class="fc" id="L974">							kwv[i] = f[base + npos + i];</span>
+						}
+<span class="fc" id="L976">						Object r = callGeneric(f[base - 1], f, base, npos, kwn, kwv);</span>
+<span class="fc bfc" id="L977" title="All 2 branches covered.">						for (int i = base - 1; i &lt; sp; i++)</span>
+<span class="fc" id="L978">							f[i] = null;</span>
+<span class="fc" id="L979">						sp = base;</span>
+<span class="fc" id="L980">						f[sp - 1] = r;</span>
+<span class="fc" id="L981">						break;</span>
+					}
 					case Op.CALL_EX: {
-<span class="fc" id="L965">						PyDict kwd = null;</span>
-<span class="fc bfc" id="L966" title="All 2 branches covered.">						if ((arg &amp; 1) != 0) {</span>
-<span class="fc" id="L967">							kwd = (PyDict) f[--sp];</span>
-<span class="fc" id="L968">							f[sp] = null;</span>
+<span class="fc" id="L984">						PyDict kwd = null;</span>
+<span class="fc bfc" id="L985" title="All 2 branches covered.">						if ((arg &amp; 1) != 0) {</span>
+<span class="fc" id="L986">							kwd = (PyDict) f[--sp];</span>
+<span class="fc" id="L987">							f[sp] = null;</span>
 						}
-<span class="fc" id="L970">						PyList pos = (PyList) f[--sp];</span>
-<span class="fc" id="L971">						f[sp] = null;</span>
-<span class="fc" id="L972">						Object fn = f[sp - 1];</span>
-<span class="fc" id="L973">						Object[] args = pos.items.toArray();</span>
-<span class="fc" id="L974">						String[] kwn = null;</span>
-<span class="fc" id="L975">						Object[] kwv = null;</span>
-<span class="fc bfc" id="L976" title="All 4 branches covered.">						if (kwd != null &amp;&amp; kwd.size() &gt; 0) {</span>
-<span class="fc" id="L977">							kwn = new String[kwd.size()];</span>
-<span class="fc" id="L978">							kwv = new Object[kwd.size()];</span>
-<span class="fc" id="L979">							int i = 0;</span>
-<span class="fc bfc" id="L980" title="All 2 branches covered.">							for (PyDict.Entry e : kwd.map.values()) {</span>
-<span class="fc" id="L981">								kwn[i] = PyStr.text(e.key);</span>
-<span class="fc" id="L982">								kwv[i++] = e.value;</span>
-<span class="fc" id="L983">							}</span>
+<span class="fc" id="L989">						PyList pos = (PyList) f[--sp];</span>
+<span class="fc" id="L990">						f[sp] = null;</span>
+<span class="fc" id="L991">						Object fn = f[sp - 1];</span>
+<span class="fc" id="L992">						Object[] args = pos.items.toArray();</span>
+<span class="fc" id="L993">						String[] kwn = null;</span>
+<span class="fc" id="L994">						Object[] kwv = null;</span>
+<span class="fc bfc" id="L995" title="All 4 branches covered.">						if (kwd != null &amp;&amp; kwd.size() &gt; 0) {</span>
+<span class="fc" id="L996">							kwn = new String[kwd.size()];</span>
+<span class="fc" id="L997">							kwv = new Object[kwd.size()];</span>
+<span class="fc" id="L998">							int i = 0;</span>
+<span class="fc bfc" id="L999" title="All 2 branches covered.">							for (PyDict.Entry e : kwd.map.values()) {</span>
+<span class="fc" id="L1000">								kwn[i] = PyStr.text(e.key);</span>
+<span class="fc" id="L1001">								kwv[i++] = e.value;</span>
+<span class="fc" id="L1002">							}</span>
 						}
-<span class="fc" id="L985">						f[sp - 1] = callGeneric(fn, args, 0, args.length, kwn, kwv);</span>
-<span class="fc" id="L986">						break;</span>
+<span class="fc" id="L1004">						f[sp - 1] = callGeneric(fn, args, 0, args.length, kwn, kwv);</span>
+<span class="fc" id="L1005">						break;</span>
 					}
 					case Op.MAKE_FUNCTION: {
-<span class="fc" id="L989">						Code fcode = (Code) f[--sp];</span>
-<span class="fc" id="L990">						f[sp] = null;</span>
-<span class="fc" id="L991">						Cell[] closure = null;</span>
-<span class="fc" id="L992">						Map&lt;String, Object&gt; kwdef = null;</span>
-<span class="fc" id="L993">						Object[] defaults = null;</span>
-<span class="fc bfc" id="L994" title="All 2 branches covered.">						if ((arg &amp; 4) != 0) {</span>
-<span class="fc" id="L995">							Object[] items = ((PyTuple) f[--sp]).items;</span>
-<span class="fc" id="L996">							f[sp] = null;</span>
-<span class="fc" id="L997">							closure = new Cell[items.length];</span>
-<span class="fc bfc" id="L998" title="All 2 branches covered.">							for (int i = 0; i &lt; items.length; i++)</span>
-<span class="fc" id="L999">								closure[i] = (Cell) items[i];</span>
+<span class="fc" id="L1008">						Code fcode = (Code) f[--sp];</span>
+<span class="fc" id="L1009">						f[sp] = null;</span>
+<span class="fc" id="L1010">						Cell[] closure = null;</span>
+<span class="fc" id="L1011">						Map&lt;String, Object&gt; kwdef = null;</span>
+<span class="fc" id="L1012">						Object[] defaults = null;</span>
+<span class="fc bfc" id="L1013" title="All 2 branches covered.">						if ((arg &amp; 4) != 0) {</span>
+<span class="fc" id="L1014">							Object[] items = ((PyTuple) f[--sp]).items;</span>
+<span class="fc" id="L1015">							f[sp] = null;</span>
+<span class="fc" id="L1016">							closure = new Cell[items.length];</span>
+<span class="fc bfc" id="L1017" title="All 2 branches covered.">							for (int i = 0; i &lt; items.length; i++)</span>
+<span class="fc" id="L1018">								closure[i] = (Cell) items[i];</span>
 						}
-<span class="fc bfc" id="L1001" title="All 2 branches covered.">						if ((arg &amp; 2) != 0) {</span>
-<span class="fc" id="L1002">							PyDict d = (PyDict) f[--sp];</span>
-<span class="fc" id="L1003">							f[sp] = null;</span>
-<span class="fc" id="L1004">							kwdef = new HashMap&lt;String, Object&gt;();</span>
-<span class="fc bfc" id="L1005" title="All 2 branches covered.">							for (PyDict.Entry e : d.map.values())</span>
-<span class="fc" id="L1006">								kwdef.put(PyStr.text(e.key), e.value);</span>
+<span class="fc bfc" id="L1020" title="All 2 branches covered.">						if ((arg &amp; 2) != 0) {</span>
+<span class="fc" id="L1021">							PyDict d = (PyDict) f[--sp];</span>
+<span class="fc" id="L1022">							f[sp] = null;</span>
+<span class="fc" id="L1023">							kwdef = new HashMap&lt;String, Object&gt;();</span>
+<span class="fc bfc" id="L1024" title="All 2 branches covered.">							for (PyDict.Entry e : d.map.values())</span>
+<span class="fc" id="L1025">								kwdef.put(PyStr.text(e.key), e.value);</span>
 						}
-<span class="fc bfc" id="L1008" title="All 2 branches covered.">						if ((arg &amp; 1) != 0) {</span>
-<span class="fc" id="L1009">							defaults = ((PyTuple) f[--sp]).items;</span>
-<span class="fc" id="L1010">							f[sp] = null;</span>
+<span class="fc bfc" id="L1027" title="All 2 branches covered.">						if ((arg &amp; 1) != 0) {</span>
+<span class="fc" id="L1028">							defaults = ((PyTuple) f[--sp]).items;</span>
+<span class="fc" id="L1029">							f[sp] = null;</span>
 						}
-<span class="fc" id="L1012">						f[sp++] = new PyFunction(fcode, globals, defaults, kwdef, closure);</span>
-<span class="fc" id="L1013">						break;</span>
+<span class="fc" id="L1031">						f[sp++] = new PyFunction(fcode, globals, defaults, kwdef, closure);</span>
+<span class="fc" id="L1032">						break;</span>
 					}
 					case Op.RETURN:
-<span class="fc" id="L1016">						return f[--sp];</span>
+<span class="fc" id="L1035">						return f[--sp];</span>
 					case Op.RAISE:
-<span class="fc bfc" id="L1018" title="All 2 branches covered.">						if (arg == 0) {</span>
-<span class="fc bfc" id="L1019" title="All 2 branches covered.">							if (handled.isEmpty())</span>
-<span class="fc" id="L1020">								throw PyOps.err(Types.RUNTIME_ERROR, &quot;No active exception to reraise&quot;);</span>
-<span class="fc" id="L1021">							throw PyError.reraise(handled.get(handled.size() - 1));</span>
+<span class="fc bfc" id="L1037" title="All 2 branches covered.">						if (arg == 0) {</span>
+<span class="fc bfc" id="L1038" title="All 2 branches covered.">							if (handled.isEmpty())</span>
+<span class="fc" id="L1039">								throw PyOps.err(Types.RUNTIME_ERROR, &quot;No active exception to reraise&quot;);</span>
+<span class="fc" id="L1040">							throw PyError.reraise(handled.get(handled.size() - 1));</span>
 						}
-<span class="fc" id="L1023">						throw toRaise(f[--sp]);</span>
+<span class="fc" id="L1042">						throw toRaise(f[--sp]);</span>
 					case Op.HANDLER_ENTER:
-<span class="fc" id="L1025">						truncateHandled(hbase[level] + arg);</span>
-<span class="fc" id="L1026">						handled.add((PyException) f[--sp]);</span>
-<span class="fc" id="L1027">						f[sp] = null;</span>
-<span class="fc" id="L1028">						break;</span>
+<span class="fc" id="L1044">						truncateHandled(hbase[level] + arg);</span>
+<span class="fc" id="L1045">						handled.add((PyException) f[--sp]);</span>
+<span class="fc" id="L1046">						f[sp] = null;</span>
+<span class="fc" id="L1047">						break;</span>
 					case Op.HANDLER_EXIT:
-<span class="fc" id="L1030">						truncateHandled(hbase[level] + arg);</span>
-<span class="fc" id="L1031">						break;</span>
+<span class="fc" id="L1049">						truncateHandled(hbase[level] + arg);</span>
+<span class="fc" id="L1050">						break;</span>
 					case Op.RERAISE:
-<span class="fc" id="L1033">						throw PyError.reraise((PyException) f[--sp]);</span>
+<span class="fc" id="L1052">						throw PyError.reraise((PyException) f[--sp]);</span>
 					case Op.EXC_MATCH: {
-<span class="fc" id="L1035">						Object t = f[--sp];</span>
-<span class="fc" id="L1036">						f[sp] = null;</span>
-<span class="fc" id="L1037">						f[sp - 1] = Boolean.valueOf(excMatches((PyException) f[sp - 1], t));</span>
-<span class="fc" id="L1038">						break;</span>
+<span class="fc" id="L1054">						Object t = f[--sp];</span>
+<span class="fc" id="L1055">						f[sp] = null;</span>
+<span class="fc" id="L1056">						f[sp - 1] = Boolean.valueOf(excMatches((PyException) f[sp - 1], t));</span>
+<span class="fc" id="L1057">						break;</span>
 					}
 					case Op.IMPORT: {
-<span class="fc" id="L1041">						PyModule m = modules.get(names[arg]);</span>
-<span class="fc bfc" id="L1042" title="All 2 branches covered.">						if (m == null)</span>
-<span class="fc" id="L1043">							throw PyOps.err(Types.MODULE_NOT_FOUND, &quot;No module named '&quot; + names[arg] + &quot;'&quot;);</span>
-<span class="fc" id="L1044">						f[sp++] = m;</span>
-<span class="fc" id="L1045">						break;</span>
+<span class="fc" id="L1060">						PyModule m = modules.get(names[arg]);</span>
+<span class="fc bfc" id="L1061" title="All 2 branches covered.">						if (m == null)</span>
+<span class="fc" id="L1062">							throw PyOps.err(Types.MODULE_NOT_FOUND, &quot;No module named '&quot; + names[arg] + &quot;'&quot;);</span>
+<span class="fc" id="L1063">						f[sp++] = m;</span>
+<span class="fc" id="L1064">						break;</span>
 					}
 					case Op.IMPORT_FROM: {
-<span class="fc" id="L1048">						PyModule m = (PyModule) f[sp - 1];</span>
-<span class="fc" id="L1049">						Object v = m.members.get(names[arg]);</span>
-<span class="fc bfc" id="L1050" title="All 2 branches covered.">						if (v == null)</span>
-<span class="fc" id="L1051">							throw PyOps.err(Types.IMPORT_ERROR, &quot;cannot import name '&quot; + names[arg] + &quot;' from '&quot; + m.name</span>
+<span class="fc" id="L1067">						PyModule m = (PyModule) f[sp - 1];</span>
+<span class="fc" id="L1068">						Object v = m.members.get(names[arg]);</span>
+<span class="fc bfc" id="L1069" title="All 2 branches covered.">						if (v == null)</span>
+<span class="fc" id="L1070">							throw PyOps.err(Types.IMPORT_ERROR, &quot;cannot import name '&quot; + names[arg] + &quot;' from '&quot; + m.name</span>
 									+ &quot;' (unknown location)&quot;);
-<span class="fc" id="L1053">						f[sp++] = v;</span>
-<span class="fc" id="L1054">						break;</span>
+<span class="fc" id="L1072">						f[sp++] = v;</span>
+<span class="fc" id="L1073">						break;</span>
 					}
 					case Op.FORMAT_VALUE: {
-<span class="fc" id="L1057">						String spec = &quot;&quot;;</span>
-<span class="fc bfc" id="L1058" title="All 2 branches covered.">						if ((arg &amp; 4) != 0) {</span>
-<span class="fc" id="L1059">							spec = PyStr.text(f[--sp]);</span>
-<span class="fc" id="L1060">							f[sp] = null;</span>
+<span class="fc" id="L1076">						String spec = &quot;&quot;;</span>
+<span class="fc bfc" id="L1077" title="All 2 branches covered.">						if ((arg &amp; 4) != 0) {</span>
+<span class="fc" id="L1078">							spec = PyStr.text(f[--sp]);</span>
+<span class="fc" id="L1079">							f[sp] = null;</span>
 						}
-<span class="fc" id="L1062">						Object v = f[sp - 1];</span>
-<span class="fc bfc" id="L1063" title="All 4 branches covered.">						switch (arg &amp; 3) {</span>
+<span class="fc" id="L1081">						Object v = f[sp - 1];</span>
+<span class="fc bfc" id="L1082" title="All 4 branches covered.">						switch (arg &amp; 3) {</span>
 						case 1:
-<span class="fc" id="L1065">							v = PyOps.str(v);</span>
-<span class="fc" id="L1066">							break;</span>
+<span class="fc" id="L1084">							v = PyOps.str(v);</span>
+<span class="fc" id="L1085">							break;</span>
 						case 2:
-<span class="fc" id="L1068">							v = PyOps.repr(v);</span>
-<span class="fc" id="L1069">							break;</span>
+<span class="fc" id="L1087">							v = PyOps.repr(v);</span>
+<span class="fc" id="L1088">							break;</span>
 						case 3:
-<span class="fc" id="L1071">							v = Fmt.asciiStr(PyOps.repr(v));</span>
-<span class="fc" id="L1072">							break;</span>
+<span class="fc" id="L1090">							v = Fmt.asciiStr(PyOps.repr(v));</span>
+<span class="fc" id="L1091">							break;</span>
 						default:
 							break;
 						}
-<span class="fc bfc" id="L1076" title="All 2 branches covered.">						f[sp - 1] = made(PyStr.of(spec.isEmpty() ? PyOps.str(v) : Fmt.format(v, spec)));</span>
-<span class="fc" id="L1077">						break;</span>
+<span class="fc bfc" id="L1095" title="All 2 branches covered.">						f[sp - 1] = made(PyStr.of(spec.isEmpty() ? PyOps.str(v) : Fmt.format(v, spec)));</span>
+<span class="fc" id="L1096">						break;</span>
 					}
 					default:
-<span class="nc" id="L1080">						throw new IllegalStateException(&quot;bad opcode &quot; + (ins &amp; 0xff));</span>
+<span class="nc" id="L1099">						throw new IllegalStateException(&quot;bad opcode &quot; + (ins &amp; 0xff));</span>
 					}
-<span class="fc" id="L1082">				}</span>
+<span class="fc" id="L1101">				}</span>
 			}
 		}
 	}

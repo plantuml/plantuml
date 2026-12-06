@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PngEncoderLossless.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.klimt.awt</a> &gt; <span class="el_source">PngEncoderLossless.java</span></div><h1>PngEncoderLossless.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2025, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.klimt.awt;
+
+import java.io.ByteArrayOutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.zip.CRC32;
+import java.util.zip.Deflater;
+
+/**
+ * Encodes ARGB pixels as a PNG, in plain Java, without loss: 8 bits per channel,
+ * RGBA (or RGB for an opaque image), no palette, not interlaced.
+ * &lt;p&gt;
+ * The browser engine needs it to embed a raster image in an SVG: there is no
+ * javax.imageio there, and the {@code toDataURL} of a canvas is not lossless (the
+ * canvas stores premultiplied colors, so the color of a transparent or translucent
+ * pixel is lost or rounded). The pixels written here are exactly the ones of the
+ * image, as with javax.imageio on the JVM.
+ */
+public final class PngEncoderLossless {
+
+<span class="fc" id="L54">	private static final byte[] SIGNATURE = { (byte) 0x89, 'P', 'N', 'G', '\r', '\n', 0x1A, '\n' };</span>
+
+	private PngEncoderLossless() {
+	}
+
+	/**
+	 * @param argb   the pixels, row by row, as 0xAARRGGBB (not premultiplied)
+	 * @param opaque whether the alpha channel is ignored (RGB instead of RGBA)
+	 */
+	public static byte[] encode(int[] argb, int width, int height, boolean opaque) {
+<span class="fc bfc" id="L64" title="All 2 branches covered.">		final int channels = opaque ? 3 : 4;</span>
+<span class="fc" id="L65">		final int stride = 1 + width * channels;</span>
+<span class="fc" id="L66">		final byte[] raw = new byte[stride * height];</span>
+<span class="fc" id="L67">		int p = 0;</span>
+<span class="fc bfc" id="L68" title="All 2 branches covered.">		for (int y = 0; y &lt; height; y++) {</span>
+<span class="fc" id="L69">			raw[p++] = 0; // filter: none</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">			for (int x = 0; x &lt; width; x++) {</span>
+<span class="fc" id="L71">				final int index = y * width + x;</span>
+<span class="pc bpc" id="L72" title="1 of 2 branches missed.">				final int c = index &lt; argb.length ? argb[index] : 0;</span>
+<span class="fc" id="L73">				raw[p++] = (byte) (c &gt;&gt;&gt; 16);</span>
+<span class="fc" id="L74">				raw[p++] = (byte) (c &gt;&gt;&gt; 8);</span>
+<span class="fc" id="L75">				raw[p++] = (byte) c;</span>
+<span class="fc bfc" id="L76" title="All 2 branches covered.">				if (opaque == false)</span>
+<span class="fc" id="L77">					raw[p++] = (byte) (c &gt;&gt;&gt; 24);</span>
+			}
+		}
+
+<span class="fc" id="L81">		final ByteArrayOutputStream header = new ByteArrayOutputStream();</span>
+<span class="fc" id="L82">		writeInt(header, width);</span>
+<span class="fc" id="L83">		writeInt(header, height);</span>
+<span class="fc" id="L84">		header.write(8); // bit depth</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">		header.write(opaque ? 2 : 6); // color type: RGB or RGBA</span>
+<span class="fc" id="L86">		header.write(0); // compression</span>
+<span class="fc" id="L87">		header.write(0); // filter</span>
+<span class="fc" id="L88">		header.write(0); // interlace</span>
+
+<span class="fc" id="L90">		final ByteArrayOutputStream result = new ByteArrayOutputStream();</span>
+<span class="fc" id="L91">		result.write(SIGNATURE, 0, SIGNATURE.length);</span>
+<span class="fc" id="L92">		writeChunk(result, &quot;IHDR&quot;, header.toByteArray());</span>
+<span class="fc" id="L93">		writeChunk(result, &quot;IDAT&quot;, deflate(raw));</span>
+<span class="fc" id="L94">		writeChunk(result, &quot;IEND&quot;, new byte[0]);</span>
+<span class="fc" id="L95">		return result.toByteArray();</span>
+	}
+
+	private static byte[] deflate(byte[] data) {
+<span class="fc" id="L99">		final Deflater deflater = new Deflater();</span>
+		try {
+<span class="fc" id="L101">			deflater.setInput(data);</span>
+<span class="fc" id="L102">			deflater.finish();</span>
+<span class="fc" id="L103">			final ByteArrayOutputStream out = new ByteArrayOutputStream(Math.max(64, data.length / 4));</span>
+<span class="fc" id="L104">			final byte[] buffer = new byte[8192];</span>
+<span class="fc bfc" id="L105" title="All 2 branches covered.">			while (deflater.finished() == false) {</span>
+<span class="fc" id="L106">				final int n = deflater.deflate(buffer);</span>
+<span class="fc" id="L107">				out.write(buffer, 0, n);</span>
+<span class="fc" id="L108">			}</span>
+<span class="fc" id="L109">			return out.toByteArray();</span>
+		} finally {
+<span class="fc" id="L111">			deflater.end();</span>
+		}
+	}
+
+	private static void writeChunk(ByteArrayOutputStream out, String type, byte[] data) {
+<span class="fc" id="L116">		final byte[] typeBytes = type.getBytes(StandardCharsets.US_ASCII);</span>
+<span class="fc" id="L117">		writeInt(out, data.length);</span>
+<span class="fc" id="L118">		out.write(typeBytes, 0, typeBytes.length);</span>
+<span class="fc" id="L119">		out.write(data, 0, data.length);</span>
+<span class="fc" id="L120">		final CRC32 crc = new CRC32();</span>
+<span class="fc" id="L121">		crc.update(typeBytes);</span>
+<span class="fc" id="L122">		crc.update(data);</span>
+<span class="fc" id="L123">		writeInt(out, (int) crc.getValue());</span>
+<span class="fc" id="L124">	}</span>
+
+	private static void writeInt(ByteArrayOutputStream out, int value) {
+<span class="fc" id="L127">		out.write(value &gt;&gt;&gt; 24);</span>
+<span class="fc" id="L128">		out.write(value &gt;&gt;&gt; 16);</span>
+<span class="fc" id="L129">		out.write(value &gt;&gt;&gt; 8);</span>
+<span class="fc" id="L130">		out.write(value);</span>
+<span class="fc" id="L131">	}</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

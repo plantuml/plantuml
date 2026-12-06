@@ -175,7 +175,7 @@ public class AreaRenderer {
 
 	private String formatValue(double value) {
 <span class="pc bpc" id="L177" title="3 of 4 branches missed.">		if (Math.abs(value) &lt; 0.01 &amp;&amp; value != 0)</span>
-<span class="nc" id="L178">			return String.format(Locale.ROOT, &quot;%.2e&quot;, value);</span>
+<span class="nc" id="L178">			return ChartTicks.formatScientific(value);</span>
 <span class="pc bpc" id="L179" title="1 of 2 branches missed.">		if (value == (long) value)</span>
 <span class="fc" id="L180">			return String.format(Locale.ROOT, &quot;%d&quot;, (long) value);</span>
 <span class="nc" id="L181">		return String.format(Locale.ROOT, &quot;%.2f&quot;, value);</span>
