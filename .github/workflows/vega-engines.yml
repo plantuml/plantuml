@@ -1,0 +1,129 @@
+name: Vega on the TeaVM engines
+
+# The Vega tests (src/test/resources/vega) on the three TeaVM engines: JavaScript
+# and Wasm GC in headless Chromium, and the C executable. One job per engine, in
+# parallel. See tools/vega-engines/README.md.
+#
+# Called by ci-other.yml on every push to a branch other than master. Can also
+# be started by hand.
+#
+# Not blocking yet (input "blocking", false by default): a failing engine shows
+# as a failed job, but does not fail the workflow, until the runs prove stable.
+
+on:
+  workflow_dispatch:
+    inputs:
+      blocking:
+        description: 'A failing engine fails the workflow'
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      blocking:
+        description: 'A failing engine fails the workflow'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+
+  vega:
+    name: Vega (${{ matrix.engine }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    continue-on-error: ${{ !inputs.blocking }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: js
+            task: vegaJs
+            browser: true
+          - engine: wasm
+            task: vegaWasm
+            browser: true
+          - engine: c
+            task: vegaC
+            browser: false
+
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up java
+        uses: actions/setup-java@v6.3.0
+        with:
+          java-version: 21
+          distribution: temurin
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6.4.1
+
+      # Python 3, CMake and gcc are already on the runner; the browser engines
+      # also need Node.js, Playwright and its Chromium (as browser-test.yml)
+      - name: Set up Node
+        if: matrix.browser
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/browser-test/package-lock.json
+
+      - name: Install Playwright and its Chromium
+        if: matrix.browser
+        working-directory: tools/browser-test
+        run: |
+          npm ci
+          npx playwright install --with-deps --only-shell chromium
+
+      - name: Prerequisites
+        run: ./gradlew --no-daemon vegaCheckPrerequisites
+
+      # -Pvega.requirePrerequisites: a missing tool fails the job instead of
+      # skipping the tests (which would give a green job with no test)
+      - name: Run the Vega tests
+        env:
+          TASK: ${{ matrix.task }}
+        run: ./gradlew --no-daemon "$TASK" -Pvega.requirePrerequisites "-Pvega.args=--diff"
+
+      - name: Summary
+        if: always()
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          summary="build/vega-engines/$ENGINE/summary.txt"
+          {
+            echo "## Vega ($ENGINE)"
+            echo ""
+            if [ -f "$summary" ]; then
+              echo '```'
+              cat "$summary"
+              echo '```'
+            else
+              echo "No summary: the tests did not run."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # The outputs of the engine are left out: the C engine writes a PNG for
+      # every test. The .diff of the failed tests are enough to see what moved
+      # (in diff/ for js and wasm, in diffs/ for c).
+      - name: Upload the Vega results
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: vega-engines-${{ matrix.engine }}
+          path: |
+            build/vega-engines/${{ matrix.engine }}/summary.txt
+            build/vega-engines/${{ matrix.engine }}/report.json
+            build/vega-engines/${{ matrix.engine }}/diff/
+            build/vega-engines/${{ matrix.engine }}/diffs/
+          if-no-files-found: warn
+          retention-days: 30

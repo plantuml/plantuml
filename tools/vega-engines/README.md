@@ -26,6 +26,7 @@ Options:
 gradle vegaJs -Pvega.filter=archimate,mindmap   # only the tests whose path contains one of these
 gradle vegaJs -Pvega.ignoreFailures             # report, but do not fail the task
 gradle vegaJs -Pvega.args="--diff -v"           # more options for the runner (see below)
+gradle vegaJs -Pvega.requirePrerequisites      # fail, instead of skipping, when a prerequisite is missing (CI)
 ```
 
 None of these tasks is part of `gradle build` or `gradle test`: someone who only works on the
@@ -42,7 +43,8 @@ Java code needs nothing more than a JDK.
 | C compiler | `vegaC` | Windows: Visual Studio or its Build Tools, workload "Desktop development with C++" (TeaVM's runtime needs MSVC); Linux: `gcc` or `clang` (`sudo apt install build-essential`); macOS: `xcode-select --install` |
 
 When a prerequisite is missing, the task says which one and how to install it, and is
-**skipped**, together with the TeaVM build it depends on: the build does not fail.
+**skipped**, together with the TeaVM build it depends on: the build does not fail (unless
+`-Pvega.requirePrerequisites` is given, as in the CI: see `.github/workflows/vega-engines.yml`).
 `gradle vegaCheckPrerequisites` lists them all:
 
 ```
