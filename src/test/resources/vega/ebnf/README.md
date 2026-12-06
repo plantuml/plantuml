@@ -6,22 +6,22 @@ Provide requirement-based non-regression tests for [EBNF diagrams](../../../../m
 
 See the [Vega README](../README.md) for the test harness and execution notes.
 
-## Requirement groups
+## Test requirement groups
 
 | Group | Topic |
 |-------|-------|
-| R01 | Minimal EBNF diagram |
-| R02 | Elements, operators, and grouping |
-| R03 | Special sequences |
-| R04 | Full repetition |
-| R05 | Drawing modes |
-| R06 | Comments and notes |
-| R07 | Global style |
-| R08 | Rerouted arrow heads |
-| R09 | Concatenation order |
-| R10 | Unicode identifiers |
-| R11 | Except/restriction operator |
-| R12 | Empty rules and empty special sequences |
+| T01 | Minimal EBNF diagram |
+| T02 | Elements, operators, and grouping |
+| T03 | Special sequences |
+| T04 | Full repetition |
+| T05 | Drawing modes |
+| T06 | Comments and notes |
+| T07 | Global style |
+| T08 | Rerouted arrow heads |
+| T09 | Concatenation order |
+| T10 | Unicode identifiers |
+| T11 | Except/restriction operator |
+| T12 | Empty rules and empty special sequences |
 
 File names follow `Rnn.xx-<slug>.puml`; all files and their SVG references are flat in this directory.
 
@@ -29,18 +29,18 @@ File names follow `Rnn.xx-<slug>.puml`; all files and their SVG references are f
 
 | Requirement | Test ID | File | Expected Result | Request or Issue |
 |-------------|---------|------|-----------------|:----------------:|
-| R01 — Minimal diagram | R01.01 | `R01.01-minimal-binary.puml` | Renders the `binaryDigit` rule with two alternatives | [QA-16529](https://forum.plantuml.net/16529/could-we-add-syntax-diagrams) |
-| R02 — EBNF elements | R02.01 | `R02.01-all-elements.puml` | Literals, special tokens, rules, required/optional items, repetitions, separators, terminators, alternatives, and grouping | [QA-16529](https://forum.plantuml.net/16529/could-we-add-syntax-diagrams) |
-| R03 — Special sequences | R03.01 | `R03.01-special-sequences.puml` | ISO-style and Unicode special sequences | [QA-16781](https://forum.plantuml.net/16781/allow-special-sequence-management-special-sequence-symbol) |
-| R04 — Full repetition | R04.01 | `R04.01-full-repetition.puml` | Repetition counts on terminals, rules, and optional/repeated expressions | [QA-16750](https://forum.plantuml.net/16750/ebnf-allow-full-repetition-management-with-repetition-symbol) |
-| R05 — Drawing modes | R05.01 | `R05.01-expanded-mode.puml` | Expanded repetition rendering (default) | [QA-16529](https://forum.plantuml.net/16529/could-we-add-syntax-diagrams) |
-|  | R05.02 | `R05.02-compact-mode.puml` | Compact rendering selected with `!pragma compact` | [QA-16692](https://forum.plantuml.net/16692/ebnf-theo-as-default), [GH-1585](https://github.com/plantuml/plantuml/issues/1585) |
-| R06 — Comments and notes | R06.01 | `R06.01-comments.puml` | Rule notes and inline notes | [QA-16694](https://forum.plantuml.net/16694/ebnf-add-notes) |
-|  | R06.02 | `R06.02-comment-positions.puml` | Notes above and below rules, alternatives, and terms | — |
-| R07 — Global style | R07.01 | `R07.01-style.puml` | EBNF elements and notes use the configured colors | [QA-16529](https://forum.plantuml.net/16529/could-we-add-syntax-diagrams) |
-| R08 — Rerouted arrows | R08.01 | `R08.01-rerouted-arrows.puml` | Rerouted lines retain arrow heads | [EBNF more arrow head](https://github.com/plantuml/plantuml/commit/5bbb5a8d27e56db31aec97617edfbda6e3082703) |
-| R09 — Concatenation order | R09.01 | `R09.01-concatenation-order.puml` | Grouped elements and their notes preserve source order | [QA-17090](https://forum.plantuml.net/17090/ebnf-perserve-the-order-of-element), [EBNF concatenation order](https://github.com/plantuml/plantuml/commit/9521f6c06f6fa3af96c3d12ceb897c54fb97541a) |
-| R10 — Unicode identifiers | R10.01 | `R10.01-unicode-identifiers.puml` | Accented identifiers are accepted and rendered | [QA-17145](https://forum.plantuml.net/17145/ebnf-allow-accentuated-unicode-char-ebnf-meta-identifier-rule), [EBNF better unicode support](https://github.com/plantuml/plantuml/commit/99ea667a0c3b38fea848a208730d6776d668b5a6) |
-| R11 — Except/restriction | R11.01 | `R11.01-except-symbol.puml` | A character range and a rule exclusion render correctly | [QA-16735](https://forum.plantuml.net/16735/ebnf-allow-full-restriction-management-with-except-symbol) |
-| R12 — Empty rules | R12.01 | `R12.01-empty-rule.puml` | An empty rule as in §8.2 of ISO-EBNF | [QA-16779](https://forum.plantuml.net/16779/ebnf-allow-empty-definition) |
-|  | R12.02 | `R12.02-empty-special-sequence.puml` | Empty special sequence `??` | — |
+| T01 — Minimal diagram | T01.01 | `T01.01-minimal-binary.puml` | Renders the `binaryDigit` rule with two alternatives | [QA-16529](https://forum.plantuml.net/16529/could-we-add-syntax-diagrams) |
+| T02 — EBNF elements | T02.01 | `T02.01-all-elements.puml` | Literals, special tokens, rules, required/optional items, repetitions, separators, terminators, alternatives, and grouping | [QA-16529](https://forum.plantuml.net/16529/could-we-add-syntax-diagrams) |
+| T03 — Special sequences | T03.01 | `T03.01-special-sequences.puml` | ISO-style and Unicode special sequences | [QA-16781](https://forum.plantuml.net/16781/allow-special-sequence-management-special-sequence-symbol) |
+| T04 — Full repetition | T04.01 | `T04.01-full-repetition.puml` | Repetition counts on terminals, rules, and optional/repeated expressions | [QA-16750](https://forum.plantuml.net/16750/ebnf-allow-full-repetition-management-with-repetition-symbol) |
+| T05 — Drawing modes | T05.01 | `T05.01-expanded-mode.puml` | Expanded repetition rendering (default) | [QA-16529](https://forum.plantuml.net/16529/could-we-add-syntax-diagrams) |
+|  | T05.02 | `T05.02-compact-mode.puml` | Compact rendering selected with `!pragma compact` | [QA-16692](https://forum.plantuml.net/16692/ebnf-theo-as-default), [GH-1585](https://github.com/plantuml/plantuml/issues/1585) |
+| T06 — Comments and notes | T06.01 | `T06.01-comments.puml` | Rule notes and inline notes | [QA-16694](https://forum.plantuml.net/16694/ebnf-add-notes) |
+|  | T06.02 | `T06.02-comment-positions.puml` | Notes above and below rules, alternatives, and terms | — |
+| T07 — Global style | T07.01 | `T07.01-style.puml` | EBNF elements and notes use the configured colors | [QA-16529](https://forum.plantuml.net/16529/could-we-add-syntax-diagrams) |
+| T08 — Rerouted arrows | T08.01 | `T08.01-rerouted-arrows.puml` | Rerouted lines retain arrow heads | [EBNF more arrow head](https://github.com/plantuml/plantuml/commit/5bbb5a8d27e56db31aec97617edfbda6e3082703) |
+| T09 — Concatenation order | T09.01 | `T09.01-concatenation-order.puml` | Grouped elements and their notes preserve source order | [QA-17090](https://forum.plantuml.net/17090/ebnf-perserve-the-order-of-element), [EBNF concatenation order](https://github.com/plantuml/plantuml/commit/9521f6c06f6fa3af96c3d12ceb897c54fb97541a) |
+| T10 — Unicode identifiers | T10.01 | `T10.01-unicode-identifiers.puml` | Accented identifiers are accepted and rendered | [QA-17145](https://forum.plantuml.net/17145/ebnf-allow-accentuated-unicode-char-ebnf-meta-identifier-rule), [EBNF better unicode support](https://github.com/plantuml/plantuml/commit/99ea667a0c3b38fea848a208730d6776d668b5a6) |
+| T11 — Except/restriction | T11.01 | `T11.01-except-symbol.puml` | A character range and a rule exclusion render correctly | [QA-16735](https://forum.plantuml.net/16735/ebnf-allow-full-restriction-management-with-except-symbol) |
+| T12 — Empty rules | T12.01 | `T12.01-empty-rule.puml` | An empty rule as in §8.2 of ISO-EBNF | [QA-16779](https://forum.plantuml.net/16779/ebnf-allow-empty-definition) |
+|  | T12.02 | `T12.02-empty-special-sequence.puml` | Empty special sequence `??` | — |

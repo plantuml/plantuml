@@ -155,7 +155,7 @@ class StyleLoaderParseStyleTextTest {
 		// always stripped a quoted STRING token's quotes before ever handing it to readValue.
 		// Left unstripped, the literal quote characters made the font unrecognizable, silently
 		// falling back to different metrics -- caught as a genuine Vega regression on
-		// vega/xgantt/R01.09-gantt6.puml, not by any narrower test.
+		// vega/xgantt/T01.09-gantt6.puml, not by any narrower test.
 		final String text = "task { FontName \"Cascadia Code PL\" }\n";
 
 		final Style style = theOneStyle(
