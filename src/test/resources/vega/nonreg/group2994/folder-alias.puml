@@ -1,0 +1,6 @@
+---
+output: svg
+---
+@startuml
+folder "My Folder" as F
+@enduml

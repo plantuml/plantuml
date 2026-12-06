@@ -1,0 +1,12 @@
+---
+output: svg
+---
+@startuml
+package "Package P0"
+package "Package P1" as P1
+package "Package P2" as P2 {
+}
+package "Package P3" as P3 {
+   package X
+}
+@enduml

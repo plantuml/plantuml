@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DESCRIPTION" height="65px" preserveAspectRatio="none" style="width:136px;height:65px;background:#FFFFFF;" version="1.1" viewBox="0 0 136 65" width="136px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--entity P1-->
+    <g class="entity" data-qualified-name="P1" data-source-line="1" id="ent0001">
+      <path d="M8.5,12 L93.163,12 A3.75,3.75 0 0 1 95.663,14.5 L102.663,32 L117.163,32 A2.5,2.5 0 0 1 119.663,34.5 L119.663,46.5 A2.5,2.5 0 0 1 117.163,49 L8.5,49 A2.5,2.5 0 0 1 6,46.5 L6,14.5 A2.5,2.5 0 0 1 8.5,12" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="6" x2="102.663" y1="32" y2="32"/>
+      <text fill="#000" font-size="14" font-weight="700" textLength="71.663" x="16" y="25.889">Package P1</text>
+    </g>
+  </g>
+</svg>
