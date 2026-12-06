@@ -1598,13 +1598,6 @@ Total Classes: 2
 "net.sourceforge.plantuml.font" --> "net.sourceforge.plantuml.core"
 "net.sourceforge.plantuml.font" --> "net.sourceforge.plantuml.preproc"
 
-class "net.sourceforge.plantuml.ftp" %lighten("red", 100) {
-Total Classes: 2
-}
-"net.sourceforge.plantuml.ftp" --> "java.io"
-"net.sourceforge.plantuml.ftp" --> "java.lang"
-"net.sourceforge.plantuml.ftp" --> "net.sourceforge.plantuml.log"
-
 class "net.sourceforge.plantuml.gantt" %lighten("red", 93) {
 Total Classes: 25
 }
@@ -2398,7 +2391,7 @@ Total Classes: 7
 "net.sourceforge.plantuml.licensing" --> "java.security"
 "net.sourceforge.plantuml.licensing" --> "java.util"
 
-class "net.sourceforge.plantuml.log" %lighten("red", 14) {
+class "net.sourceforge.plantuml.log" %lighten("red", 15) {
 Total Classes: 2
 }
 "net.sourceforge.plantuml.log" --> "java.io"

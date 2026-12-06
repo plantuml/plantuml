@@ -96,7 +96,6 @@ net.sourceforge.plantuml.filesdiagram
 net.sourceforge.plantuml.flashcode
 net.sourceforge.plantuml.flowdiagram
 net.sourceforge.plantuml.font
-net.sourceforge.plantuml.ftp
 net.sourceforge.plantuml.fun
 net.sourceforge.plantuml.gantt
 net.sourceforge.plantuml.gantt.command
