@@ -143,6 +143,32 @@ public class PathSystem {
 	}
 
 	/**
+	 * The browser build: the names of the files of a library of the standard
+	 * library, read from its bundle (loaded if needed, following its link as for
+	 * !include), with the name of the library that holds them. <code>null</code>
+	 * when the bundle cannot be loaded (yet), and always outside the browser.
+	 *
+	 * @return the name of the library first, then the relative paths of its files
+	 */
+	public List<String> getTeaVMStdlibFileNames(String lib) {
+		// ::revert when JAVA8
+		// return null;
+		if (TeaVM.isC())
+			return null;
+		final String libname = loadTeaVMStdlib(lib.toLowerCase(Locale.ENGLISH));
+		if (libname == null)
+			return null;
+
+		final List<String> result = new ArrayList<>();
+		result.add(libname);
+		for (String name : ScriptLoaderJs.getStdlibFileNames(libname).split("\n"))
+			if (name.length() > 0)
+				result.add(name);
+		return result;
+		// ::done
+	}
+
+	/**
 	 * The identifier the browser host gave to a file its file loader delivered,
 	 * which is what an include strategy compares for such a file; <code>null</code>
 	 * for any other file, and always on the JVM, which never reaches the browser

@@ -42,7 +42,6 @@ import net.sourceforge.plantuml.classdiagram.command.CommandHideShowByVisibility
 import net.sourceforge.plantuml.classdiagram.command.CommandNamespaceSeparator;
 import net.sourceforge.plantuml.sequencediagram.command.CommandSkin;
 import net.sourceforge.plantuml.statediagram.command.CommandHideEmptyDescription;
-import net.sourceforge.plantuml.teavm.TeaVM;
 
 public final class CommonCommands {
 
@@ -78,11 +77,10 @@ public final class CommonCommands {
 		cmds.add(CommandSpriteMd5.ME);
 
 		cmds.add(CommandSpriteSvg.ME);
-		// The C build embeds the sprites of the standard library
-		if (!TeaVM.isTeaVM() || TeaVM.isC()) {
-			cmds.add(CommandSpriteStdlib.ME);
-			cmds.add(CommandSpriteStdlibSvg.ME);
-		}
+		// The C build embeds the sprites of the standard library, the browser build
+		// reads them from the bundles (StdlibSpritesTeaVM)
+		cmds.add(CommandSpriteStdlib.ME);
+		cmds.add(CommandSpriteStdlibSvg.ME);
 		cmds.add(CommandSpriteSvgMultiline.ME);
 		cmds.add(CommandSpriteFile.ME);
 

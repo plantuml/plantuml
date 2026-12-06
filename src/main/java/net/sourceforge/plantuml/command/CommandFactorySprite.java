@@ -194,35 +194,52 @@ public final class CommandFactorySprite implements SingleMultiFactoryCommand<Tit
 	}
 
 	private CommandExecutionResult executeInternal(WithSprite system, RegexResult line0, final List<String> strings) {
-		final Sprite sprite;
-		if (line0.get("DIM", 0) == null) {
-			sprite = SpriteGrayLevel.GRAY_16.buildSprite(-1, -1, strings);
-		} else {
-			final int width = Integer.parseInt(line0.get("DIM", 0));
-			final int height = Integer.parseInt(line0.get("DIM", 1));
-			if (line0.get("DIM", 4) == null) {
-				final int nbLevel = Integer.parseInt(line0.get("DIM", 2));
-				if (nbLevel != 4 && nbLevel != 8 && nbLevel != 16)
-					return CommandExecutionResult.error("Only 4, 8 or 16 graylevel are allowed.");
-
-				final SpriteGrayLevel level = SpriteGrayLevel.get(nbLevel);
-				if (line0.get("DIM", 3) == null) {
-					sprite = level.buildSprite(width, height, strings);
-				} else {
-					sprite = level.buildSpriteZ(width, height, concat(strings));
-					if (sprite == null)
-						return CommandExecutionResult.error("Cannot decode sprite.");
-
-				}
-			} else {
-				sprite = SpriteColorBuilder4096.buildSprite(strings);
-			}
+		if (line0.get("DIM", 0) != null && line0.get("DIM", 4) == null) {
+			final int nbLevel = Integer.parseInt(line0.get("DIM", 2));
+			if (nbLevel != 4 && nbLevel != 8 && nbLevel != 16)
+				return CommandExecutionResult.error("Only 4, 8 or 16 graylevel are allowed.");
 		}
+		final Sprite sprite = buildSprite(line0.get("DIM", 0), line0.get("DIM", 1), line0.get("DIM", 2),
+				line0.get("DIM", 3) != null, line0.get("DIM", 4) != null, strings);
+		if (sprite == null)
+			return CommandExecutionResult.error("Cannot decode sprite.");
+
 		system.addSprite(line0.get("NAME", 0), sprite);
 		return CommandExecutionResult.ok();
 	}
 
-	private String concat(final List<String> strings) {
+	/**
+	 * Decodes the data of a sprite, as declared by
+	 * <code>sprite $name [WIDTHxHEIGHT/LEVELS] {...}</code> (or with
+	 * <code>LEVELSz</code>, or <code>color</code>). Also used by the browser build
+	 * for the sprites of the standard library, read from its bundles.
+	 *
+	 * @param width  the width, or <code>null</code> when there is no
+	 *               <code>[...]</code>: 16 gray levels, size given by the data
+	 * @return the sprite, or <code>null</code> when the data cannot be decoded or
+	 *         the number of gray levels is not 4, 8 or 16
+	 */
+	public static Sprite buildSprite(String width, String height, String levels, boolean compressed, boolean color,
+			List<String> strings) {
+		if (width == null)
+			return SpriteGrayLevel.GRAY_16.buildSprite(-1, -1, strings);
+
+		final int w = Integer.parseInt(width);
+		final int h = Integer.parseInt(height);
+		if (color)
+			return SpriteColorBuilder4096.buildSprite(strings);
+
+		final int nbLevel = Integer.parseInt(levels);
+		if (nbLevel != 4 && nbLevel != 8 && nbLevel != 16)
+			return null;
+
+		final SpriteGrayLevel level = SpriteGrayLevel.get(nbLevel);
+		if (compressed)
+			return level.buildSpriteZ(w, h, concat(strings));
+		return level.buildSprite(w, h, strings);
+	}
+
+	private static String concat(final List<String> strings) {
 		final StringBuilder sb = new StringBuilder();
 		for (String s : strings)
 			sb.append(StringUtils.trin(s));
