@@ -184,11 +184,24 @@ fun vegaMissing(engine: String): List<VegaProbe> = vegaNeeds.getValue(engine).ma
 val vegaWarned = mutableSetOf<String>()
 
 /**
+ * -Pvega.requirePrerequisites (used by the CI): a missing prerequisite fails the build
+ * instead of skipping the task, so that a broken setup cannot give a green run with no test.
+ */
+val vegaRequirePrerequisites: Boolean =
+	findProperty("vega.requirePrerequisites")?.toString().let { it != null && it != "false" }
+
+/**
  * Whether the tests of an engine can run. When they cannot, says why (once) and what to
- * install: the task is then skipped, and so is the TeaVM build it depends on.
+ * install: the task is then skipped, and so is the TeaVM build it depends on. With
+ * -Pvega.requirePrerequisites, the build fails instead.
  */
 fun vegaCanRun(engine: String): Boolean {
 	val missing = vegaMissing(engine)
+	if (missing.isNotEmpty() && vegaRequirePrerequisites) {
+		val lines = mutableListOf("Vega ($engine): missing prerequisites (-Pvega.requirePrerequisites):")
+		missing.forEach { lines.add("  - ${it.label}: ${it.hint}") }
+		throw GradleException(lines.joinToString("\n"))
+	}
 	if (missing.isNotEmpty() && vegaWarned.add(engine)) {
 		val lines = mutableListOf("Vega ($engine): SKIPPED, missing prerequisites:")
 		missing.forEach { lines.add("  - ${it.label}: ${it.hint}") }

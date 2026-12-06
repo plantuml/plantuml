@@ -24,6 +24,10 @@ jobs:
       statuses: write
     uses: ./.github/workflows/super-linter.yml
 
+  vega_engines:
+    name: Vega on the TeaVM engines
+    uses: ./.github/workflows/vega-engines.yml
+
   jdk8:
     name: Build & Run with Ant (Java 8)
     runs-on: ubuntu-latest
