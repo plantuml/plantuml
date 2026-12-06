@@ -134,6 +134,88 @@ https://github.com/plantuml/gcc-2. The same pass has another wrong-code bug,
 [GCC PR 127984](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=127984), still open in gcc 15.3, 16 and 17: the option
 is needed for now.
 
+### WebAssembly (WASI)
+
+The same C sources also build to a WebAssembly module for WASI preview 1
+(`wasm32-wasip1`): `plantuml.wasm` runs without a JVM, without JavaScript, on any
+WASI runtime (wasmtime, Node.js, wasmer...), or embedded in a program (wasmtime has
+libraries for Rust, Go, Python, .NET...). It has the same command line as the
+native executable, and gives **the same files, byte for byte**: on the Vega tests,
+the 1682 PNG, 1335 SVG, 252 preproc and 10 PDF files of `run_vega_c.py` are
+identical to those of the native Linux executable.
+
+It needs [wasi-sdk](https://github.com/WebAssembly/wasi-sdk) 27 or later (clang
+and wasi-libc), and a C compiler for the build machine (`cc`, to build
+`embed_tool.c`, which runs during the build):
+
+```
+gradlew :generateC
+cmake -S build/generated/teavm/c -B build/c-wasi \
+      -DCMAKE_TOOLCHAIN_FILE=$WASI_SDK/share/cmake/wasi-sdk-p1.cmake -DWASI_SDK_PREFIX=$WASI_SDK
+cmake --build build/c-wasi
+```
+
+Output: `build/generated/teavm/c/bin/plantuml.wasm` (about 43 MB), next to the
+native `bin/plantuml`. Run it with
+[wasmtime](https://wasmtime.dev) 37 or later, through
+`src/teavm-c/wasi/plantuml-wasmtime.sh` (same arguments as the native executable):
+
+```
+src/teavm-c/wasi/plantuml-wasmtime.sh -tsvg mindmap.puml
+src/teavm-c/wasi/plantuml-wasmtime.sh -tpng -pipe < mindmap.puml > mindmap.png
+```
+
+or by hand:
+
+```
+wasmtime run -W exceptions=y,max-wasm-stack=67108864 --dir . plantuml.wasm -tsvg mindmap.puml
+```
+
+- `-W exceptions=y`: the exceptions of TeaVM are `setjmp`/`longjmp`, which wasi-sdk
+  turns into Wasm exceptions (standard encoding, `exnref`).
+- `max-wasm-stack`: the recursions of PlantUML (Smetana, regular expressions, the
+  Python preprocessor) need the 64 MB of stack of the native builds; with the
+  default of wasmtime (512 KB), `R07.16-recursion-is-catchable` crashes instead of
+  raising a `RecursionError`.
+- Files: the module only sees the folders it is given (`--dir`). A relative path is
+  resolved against `/`, unless the environment variable `PWD` names the current
+  folder (`native/plantuml_wasi.c` starts there): the script mounts the whole file
+  system (`--dir /::/`) and passes `--env PWD="$PWD"`, so that every path works as
+  on the native build. Mount only what a diagram may read to sandbox it.
+- Compiling the 43 MB module takes about 5 s at each start: precompile it once
+  (`wasmtime compile -W exceptions=y plantuml.wasm`, then
+  `PLANTUML_WASM=plantuml.cwasm` for the script), after which a small diagram takes
+  about 50 ms.
+
+With Node.js 22 or later: `node src/teavm-c/wasi/plantuml-node.mjs
+build/generated/teavm/c/bin/plantuml.wasm -tsvg mindmap.puml` (`node:wasi`: not a
+sandbox). Node.js 22 crashes (segmentation fault of V8) when the module grows its
+memory: the module therefore starts with 256 MB, enough for everything but very
+large images or many fonts of the machine (see below).
+
+What differs from the native build:
+
+- No `!include` of a URL: WASI preview 1 has no sockets (`plantuml_http.c` refuses
+  every URL, as in a build without libcurl).
+- The fonts of the machine are only found in the folders the module sees.
+- One thread, no signals: `--threads` is ignored, as on the native build.
+
+What it takes, besides the `if (WASI)` parts of `CMakeLists.txt`:
+`patchGeneratedC` (`gradle/teavm-c-patches.gradle.kts`) patches the runtime of
+TeaVM after `generateC`. Under WASI, the heap is allocated with `malloc` (no `mmap`),
+there is no timer nor signal (no event queue, as with Emscripten) and no `<pwd.h>`.
+It also fixes a bug of TeaVM that the 32-bit pointers of wasm32 revealed, and that
+concerns every build: the `clone()` of an array took the size of a pointer for the
+size of an item. On wasm32 a cloned `double[]` was half copied (the curves of a
+mindmap had their points at 0). On a 64-bit machine, a cloned `int[]`, `char[]`
+or `byte[]` was copied with twice too many bytes, past the end of the new array.
+
+The Vega tests run on the module with the runner of the C build:
+
+```
+python3 tools/vega-engines/run_vega_c.py --exe src/teavm-c/wasi/plantuml-wasmtime.sh
+```
+
 ## Continuous integration
 
 `.github/workflows/teavm-c.yml` is called by `ci.yml` on every push to `master`: it generates

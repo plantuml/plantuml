@@ -228,6 +228,8 @@ copyNativeSources.configure {
 		}
 	}
 }
+// Patches of the generated C runtime (clone of arrays, WebAssembly/WASI support)
+apply(from = "gradle/teavm-c-patches.gradle.kts")
 
 tasks.compileJava {
 	options.release.set(Integer.parseInt(javacRelease))

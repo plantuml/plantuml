@@ -1,5 +1,23 @@
 #include "plantuml_http.h"
 
+#ifdef __wasi__
+
+/* WASI (preview 1) has no sockets: every URL is refused, as in a build without libcurl */
+
+int32_t plantuml_http_fetch(const int8_t* url, int32_t urlLength, int32_t timeoutMs, int32_t maxBytes,
+		int32_t flags) {
+	return PLANTUML_HTTP_NOT_AVAILABLE;
+}
+
+int32_t plantuml_http_read(int8_t* dest, int32_t length) {
+	return 0;
+}
+
+void plantuml_http_release(void) {
+}
+
+#else
+
 #include <stdlib.h>
 #include <string.h>
 
@@ -430,3 +448,5 @@ int32_t plantuml_http_read(int8_t* dest, int32_t length) {
 void plantuml_http_release(void) {
 	reset_response();
 }
+
+#endif
