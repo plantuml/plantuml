@@ -180,8 +180,7 @@ public class EntityImageDescription extends AbstractEntityImage {
 		straightBorderInset = isPaintedAsItsBox(symbol) ? Math.max(roundCorner / 2, diagonalCorner) : -1;
 
 		final Display codeDisplay = Display.getWithNewlines(getSkinParam().getPragma(), entity.getName());
-		if ((entity.getDisplay().equalsLike(codeDisplay) && symbol.getSNames()[0] == SName.package_)
-				|| entity.getDisplay().isWhite())
+		if (symbol.getSNames()[0] == SName.package_ || entity.getDisplay().isWhite())
 			desc = TextBlockUtils.empty(style.value(PName.MinimumWidth).asDouble(), 0);
 		else if (entity.getDisplay().equalsLike(codeDisplay))
 			desc = BodyFactory.create3(entity.getDisplay(), getSkinParam(), defaultAlign, fcTitle, style.wrapWidth(),
@@ -200,7 +199,18 @@ public class EntityImageDescription extends AbstractEntityImage {
 					Display.create(stereotypeLabels).create(fcStereo, HorizontalAlignment.CENTER, getSkinParam()), 1,
 					0);
 
-		name = BodyFactory.create2(getSkinParam().getDefaultTextAlignment(HorizontalAlignment.CENTER), codeDisplay,
+		// A package carries its title in the tab of the shape, like ClusterHeader
+		// does for non-empty packages: the tab shows the display name (with
+		// 'package "Long name" as x', the tab shows "Long name", whatever the id)
+		// and the body stays empty. Other symbols either do not draw this block or
+		// keep showing the code.
+		// Reported in https://github.com/plantuml/plantuml/issues/2994: the tab of
+		// an empty package used to show the raw id while the display name was
+		// repeated underneath, inside the body.
+		final boolean titleInTab = symbol.getSNames()[0] == SName.package_
+				&& entity.getDisplay().isWhite() == false;
+		name = BodyFactory.create2(getSkinParam().getDefaultTextAlignment(HorizontalAlignment.CENTER),
+				titleInTab ? entity.getDisplay() : codeDisplay,
 				getSkinParam(), stereotype, entity, styleTitle);
 
 		final HorizontalAlignment stereotypeAlignment = styleStereo.getHorizontalAlignment();

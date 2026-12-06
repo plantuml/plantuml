@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DESCRIPTION" height="122px" preserveAspectRatio="none" style="width:503px;height:122px;background:#FFFFFF;" version="1.1" viewBox="0 0 503 122" width="503px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--cluster P3-->
+    <g class="cluster" data-qualified-name="P3" data-source-line="5" id="ent0004">
+      <path d="M402.5,4 L475.163,4 A3.75,3.75 0 0 1 477.663,6.5 L484.663,24 L484.5,24 A2.5,2.5 0 0 1 487,26.5 L487,95.5 A2.5,2.5 0 0 1 484.5,98 L402.5,98 A2.5,2.5 0 0 1 400,95.5 L400,6.5 A2.5,2.5 0 0 1 402.5,4" fill="none" style="stroke:#000;stroke-width:1.5;"/>
+      <line style="stroke:#000;stroke-width:1.5;" x1="400" x2="484.663" y1="24" y2="24"/>
+      <text fill="#000" font-size="14" font-weight="700" textLength="71.663" x="404" y="16.889">Package P3</text>
+    </g>
+    <!--entity Package P0-->
+    <g class="entity" data-qualified-name="Package P0" data-source-line="1" id="ent0001">
+      <path d="M140.5,45 L225.163,45 A3.75,3.75 0 0 1 227.663,47.5 L234.663,65 L249.163,65 A2.5,2.5 0 0 1 251.663,67.5 L251.663,79.5 A2.5,2.5 0 0 1 249.163,82 L140.5,82 A2.5,2.5 0 0 1 138,79.5 L138,47.5 A2.5,2.5 0 0 1 140.5,45" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="138" x2="234.663" y1="65" y2="65"/>
+      <text fill="#000" font-size="14" font-weight="700" textLength="71.663" x="148" y="58.889">Package P0</text>
+    </g>
+    <!--entity P1-->
+    <g class="entity" data-qualified-name="P1" data-source-line="2" id="ent0002">
+      <path d="M272.5,45 L357.163,45 A3.75,3.75 0 0 1 359.663,47.5 L366.663,65 L381.163,65 A2.5,2.5 0 0 1 383.663,67.5 L383.663,79.5 A2.5,2.5 0 0 1 381.163,82 L272.5,82 A2.5,2.5 0 0 1 270,79.5 L270,47.5 A2.5,2.5 0 0 1 272.5,45" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="270" x2="366.663" y1="65" y2="65"/>
+      <text fill="#000" font-size="14" font-weight="700" textLength="71.663" x="280" y="58.889">Package P1</text>
+    </g>
+    <!--entity P2-->
+    <g class="entity" data-qualified-name="P2" data-source-line="3" id="ent0003">
+      <path d="M8.5,45 L93.163,45 A3.75,3.75 0 0 1 95.663,47.5 L102.663,65 L117.163,65 A2.5,2.5 0 0 1 119.663,67.5 L119.663,79.5 A2.5,2.5 0 0 1 117.163,82 L8.5,82 A2.5,2.5 0 0 1 6,79.5 L6,47.5 A2.5,2.5 0 0 1 8.5,45" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="6" x2="102.663" y1="65" y2="65"/>
+      <text fill="#000" font-size="14" font-weight="700" textLength="71.663" x="16" y="58.889">Package P2</text>
+    </g>
+    <!--entity X-->
+    <g class="entity" data-qualified-name="P3.X" data-source-line="6" id="ent0005">
+      <path d="M420,45 L442.363,45 A3.75,3.75 0 0 1 444.863,47.5 L451.863,65 L466.363,65 A2.5,2.5 0 0 1 468.863,67.5 L468.863,79.5 A2.5,2.5 0 0 1 466.363,82 L420,82 A2.5,2.5 0 0 1 417.5,79.5 L417.5,47.5 A2.5,2.5 0 0 1 420,45" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="417.5" x2="451.863" y1="65" y2="65"/>
+      <text fill="#000" font-size="14" font-weight="700" x="427.5" y="58.889">X</text>
+    </g>
+  </g>
+</svg>

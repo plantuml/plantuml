@@ -1,0 +1,6 @@
+---
+output: svg
+---
+@startuml
+package P1 as "Package P1"
+@enduml
