@@ -2,7 +2,7 @@
 output: svg
 ---
 @startuml
-' plantuml/plantuml#2834: broader coverage than R27.02-reported-case.puml -- groups,
+' plantuml/plantuml#2834: broader coverage than T27.02-reported-case.puml -- groups,
 ' notes and activation bars all add their own RealMax/RealMin/PositiveForce
 ' constraints on top of plain arrows, so this pins that those code paths are
 ' unaffected by the recursion-guard and creationPoint changes too.

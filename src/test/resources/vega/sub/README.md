@@ -6,22 +6,22 @@ Provide requirement-based non-regression tests for the include-sub expansion and
 
 See the [Vega README](../README.md) for the test harness and execution notes.
 
-## Requirement groups
+## Test requirement groups
 
 | Group | Topic | Tests |
 |-------|-------|------:|
-| R01 | Includesub | 4 |
-| R02 | Repro | 2 |
-| R03 | Subfile | 1 |
+| T01 | Includesub | 4 |
+| T02 | Repro | 2 |
+| T03 | Subfile | 1 |
 
 ## Test matrix
 
 | Requirement | Test ID | File | Coverage | Expected outputs | Support files |
 |-------------|---------|------|----------|------------------|---------------|
-| R01 — Includesub | `R01.01` | `R01.01-includesub-basic-with-include.puml` | Regression case for Includesub Basic With Include. | preprocessor output | — |
-|  | `R01.02` | `R01.02-includesub-basic.puml` | Regression case for Includesub Basic. | preprocessor output | — |
-|  | `R01.03` | `R01.03-includesub-minimal.puml` | Regression case for Includesub Minimal. | preprocessor output | — |
-|  | `R01.04` | `R01.04-includesub-same-file.puml` | Regression case for Includesub Same File. | preprocessor output | — |
-| R02 — Repro | `R02.01` | `R02.01-repro1.puml` | Regression case for Repro1. | preprocessor output | — |
-|  | `R02.02` | `R02.02-repro2.puml` | Regression case for Repro2. | preprocessor output | — |
-| R03 — Subfile | `R03.01` | `R03.01-subfile.puml` | Regression case for Subfile. | preprocessor output | — |
+| T01 — Includesub | `T01.01` | `T01.01-includesub-basic-with-include.puml` | Regression case for Includesub Basic With Include. | preprocessor output | — |
+|  | `T01.02` | `T01.02-includesub-basic.puml` | Regression case for Includesub Basic. | preprocessor output | — |
+|  | `T01.03` | `T01.03-includesub-minimal.puml` | Regression case for Includesub Minimal. | preprocessor output | — |
+|  | `T01.04` | `T01.04-includesub-same-file.puml` | Regression case for Includesub Same File. | preprocessor output | — |
+| T02 — Repro | `T02.01` | `T02.01-repro1.puml` | Regression case for Repro1. | preprocessor output | — |
+|  | `T02.02` | `T02.02-repro2.puml` | Regression case for Repro2. | preprocessor output | — |
+| T03 — Subfile | `T03.01` | `T03.01-subfile.puml` | Regression case for Subfile. | preprocessor output | — |

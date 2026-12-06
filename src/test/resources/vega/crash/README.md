@@ -6,17 +6,17 @@ Provide requirement-based non-regression tests for the inputs that exercise pars
 
 See the [Vega README](../README.md) for the test harness and execution notes.
 
-## Requirement groups
+## Test requirement groups
 
 | Group | Topic | Tests |
 |-------|-------|------:|
-| R01 | Crash | 4 |
+| T01 | Crash | 4 |
 
 ## Test matrix
 
 | Requirement | Test ID | File | Coverage | Expected outputs | Support files |
 |-------------|---------|------|----------|------------------|---------------|
-| R01 — Crash | `R01.01` | `R01.01-crash-not-crashing.puml` | Crash Diagram (expected status 0) | SVG | — |
-|  | `R01.02` | `R01.02-crash-when-drawing.puml` | Crash Diagram (expected status 503); expects IllegalStateException - This is a normal crash when DRAWING | — | — |
-|  | `R01.03` | `R01.03-crash-when-finalizing.puml` | (Error) (expected status 400); expects IllegalStateException - This is a normal crash when FINALIZING | — | — |
-|  | `R01.04` | `R01.04-crash-when-parsing.puml` | (Error) (expected status 400); expects IllegalStateException - This is a normal crash when PARSING | — | — |
+| T01 — Crash | `T01.01` | `T01.01-crash-not-crashing.puml` | Crash Diagram (expected status 0) | SVG | — |
+|  | `T01.02` | `T01.02-crash-when-drawing.puml` | Crash Diagram (expected status 503); expects IllegalStateException - This is a normal crash when DRAWING | — | — |
+|  | `T01.03` | `T01.03-crash-when-finalizing.puml` | (Error) (expected status 400); expects IllegalStateException - This is a normal crash when FINALIZING | — | — |
+|  | `T01.04` | `T01.04-crash-when-parsing.puml` | (Error) (expected status 400); expects IllegalStateException - This is a normal crash when PARSING | — | — |

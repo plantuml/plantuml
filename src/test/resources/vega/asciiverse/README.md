@@ -6,65 +6,65 @@ Provide requirement-based non-regression tests for the text-based diagram render
 
 See the [Vega README](../README.md) for the test harness and execution notes.
 
-## Requirement groups
+## Test requirement groups
 
 | Group | Topic | Tests |
 |-------|-------|------:|
-| R01 | Alternative and parallel sequence fragments | 8 |
-| R02 | Basic | 3 |
-| R03 | Divider | 3 |
-| R04 | Group | 1 |
-| R05 | Hello | 2 |
-| R06 | Layout | 4 |
-| R07 | Leftmsg | 3 |
-| R08 | Multiline | 1 |
-| R09 | Nested | 1 |
-| R10 | Note | 4 |
-| R11 | Partition | 1 |
-| R12 | Self | 1 |
-| R13 | Selfnote | 5 |
-| R14 | Timeline | 2 |
+| T01 | Alternative and parallel sequence fragments | 8 |
+| T02 | Basic | 3 |
+| T03 | Divider | 3 |
+| T04 | Group | 1 |
+| T05 | Hello | 2 |
+| T06 | Layout | 4 |
+| T07 | Leftmsg | 3 |
+| T08 | Multiline | 1 |
+| T09 | Nested | 1 |
+| T10 | Note | 4 |
+| T11 | Partition | 1 |
+| T12 | Self | 1 |
+| T13 | Selfnote | 5 |
+| T14 | Timeline | 2 |
 
 ## Test matrix
 
 | Requirement | Test ID | File | Coverage | Expected outputs | Support files |
 |-------------|---------|------|----------|------------------|---------------|
-| R01 — Alternative and parallel sequence fragments | `R01.01` | `R01.01-altpar-001.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R01.02` | `R01.02-altpar-002.puml` | (3 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R01.03` | `R01.03-altpar-003.puml` | (4 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R01.04` | `R01.04-altpar-004.puml` | (4 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R01.05` | `R01.05-altpar-005.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R01.06` | `R01.06-altpar-006.puml` | (4 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R01.07` | `R01.07-altpar-007.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R01.08` | `R01.08-altpar-008.puml` | (5 participants) | SVG, Unicode text, ASCII text, text | — |
-| R02 — Basic | `R02.01` | `R02.01-basic-001.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R02.02` | `R02.02-basic-002.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R02.03` | `R02.03-basic-003.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
-| R03 — Divider | `R03.01` | `R03.01-divider-001.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R03.02` | `R03.02-divider-002.puml` | (3 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R03.03` | `R03.03-divider-003.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
-| R04 — Group | `R04.01` | `R04.01-group-001.puml` | (3 participants) | SVG, Unicode text, ASCII text, text | — |
-| R05 — Hello | `R05.01` | `R05.01-hello-001.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R05.02` | `R05.02-hello-002.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
-| R06 — Layout | `R06.01` | `R06.01-layout-001.puml` | (5 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R06.02` | `R06.02-layout-002.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R06.03` | `R06.03-layout-002b.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R06.04` | `R06.04-layout-003.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
-| R07 — Leftmsg | `R07.01` | `R07.01-leftmsg-001.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R07.02` | `R07.02-leftmsg-002.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R07.03` | `R07.03-leftmsg-003.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
-| R08 — Multiline | `R08.01` | `R08.01-multiline-001.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
-| R09 — Nested | `R09.01` | `R09.01-nested-001.puml` | (3 participants) | SVG, Unicode text, ASCII text, text | — |
-| R10 — Note | `R10.01` | `R10.01-note-001.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R10.02` | `R10.02-note-002.puml` | (3 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R10.03` | `R10.03-note-003.puml` | (3 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R10.04` | `R10.04-note-004.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
-| R11 — Partition | `R11.01` | `R11.01-partition-001.puml` | (3 participants) | SVG, Unicode text, ASCII text, text | — |
-| R12 — Self | `R12.01` | `R12.01-self-001.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
-| R13 — Selfnote | `R13.01` | `R13.01-selfnote-001.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R13.02` | `R13.02-selfnote-001b.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R13.03` | `R13.03-selfnote-001c.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R13.04` | `R13.04-selfnote-002.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R13.05` | `R13.05-selfnote-003.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
-| R14 — Timeline | `R14.01` | `R14.01-timeline-001.puml` | (3 participants) | SVG, Unicode text, ASCII text, text | — |
-|  | `R14.02` | `R14.02-timeline-002.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
+| T01 — Alternative and parallel sequence fragments | `T01.01` | `T01.01-altpar-001.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T01.02` | `T01.02-altpar-002.puml` | (3 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T01.03` | `T01.03-altpar-003.puml` | (4 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T01.04` | `T01.04-altpar-004.puml` | (4 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T01.05` | `T01.05-altpar-005.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T01.06` | `T01.06-altpar-006.puml` | (4 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T01.07` | `T01.07-altpar-007.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T01.08` | `T01.08-altpar-008.puml` | (5 participants) | SVG, Unicode text, ASCII text, text | — |
+| T02 — Basic | `T02.01` | `T02.01-basic-001.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T02.02` | `T02.02-basic-002.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T02.03` | `T02.03-basic-003.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
+| T03 — Divider | `T03.01` | `T03.01-divider-001.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T03.02` | `T03.02-divider-002.puml` | (3 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T03.03` | `T03.03-divider-003.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
+| T04 — Group | `T04.01` | `T04.01-group-001.puml` | (3 participants) | SVG, Unicode text, ASCII text, text | — |
+| T05 — Hello | `T05.01` | `T05.01-hello-001.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T05.02` | `T05.02-hello-002.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
+| T06 — Layout | `T06.01` | `T06.01-layout-001.puml` | (5 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T06.02` | `T06.02-layout-002.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T06.03` | `T06.03-layout-002b.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T06.04` | `T06.04-layout-003.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
+| T07 — Leftmsg | `T07.01` | `T07.01-leftmsg-001.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T07.02` | `T07.02-leftmsg-002.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T07.03` | `T07.03-leftmsg-003.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
+| T08 — Multiline | `T08.01` | `T08.01-multiline-001.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
+| T09 — Nested | `T09.01` | `T09.01-nested-001.puml` | (3 participants) | SVG, Unicode text, ASCII text, text | — |
+| T10 — Note | `T10.01` | `T10.01-note-001.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T10.02` | `T10.02-note-002.puml` | (3 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T10.03` | `T10.03-note-003.puml` | (3 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T10.04` | `T10.04-note-004.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
+| T11 — Partition | `T11.01` | `T11.01-partition-001.puml` | (3 participants) | SVG, Unicode text, ASCII text, text | — |
+| T12 — Self | `T12.01` | `T12.01-self-001.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
+| T13 — Selfnote | `T13.01` | `T13.01-selfnote-001.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T13.02` | `T13.02-selfnote-001b.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T13.03` | `T13.03-selfnote-001c.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T13.04` | `T13.04-selfnote-002.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T13.05` | `T13.05-selfnote-003.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
+| T14 — Timeline | `T14.01` | `T14.01-timeline-001.puml` | (3 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T14.02` | `T14.02-timeline-002.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |

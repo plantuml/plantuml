@@ -6,14 +6,14 @@ Provide requirement-based non-regression tests for the text rendering of sequenc
 
 See the [Vega README](../README.md) for the test harness and execution notes.
 
-## Requirement groups
+## Test requirement groups
 
 | Group | Topic | Tests |
 |-------|-------|------:|
-| R01 | Newpage | 1 |
+| T01 | Newpage | 1 |
 
 ## Test matrix
 
 | Requirement | Test ID | File | Coverage | Expected outputs | Support files |
 |-------------|---------|------|----------|------------------|---------------|
-| R01 — Newpage | `R01.01` | `R01.01-newpage.puml` | (2 participants) | — | — |
+| T01 — Newpage | `T01.01` | `T01.01-newpage.puml` | (2 participants) | — | — |
