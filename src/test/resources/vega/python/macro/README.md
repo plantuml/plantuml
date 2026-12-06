@@ -1,5 +1,7 @@
 # Vega tests of `@macro`
 
+See the [Vega README](../../README.md) for the test harness and execution notes.
+
 Tests of the macros of text Python, section 5 of `PYTHON_PREPROCESSOR.md`: a
 function declared with `@macro` (or `@puml.macro`) is called by name from the
 text lines of a diagram, like the legacy `!define` and `!unquoted procedure`.
