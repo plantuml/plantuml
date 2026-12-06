@@ -11,13 +11,6 @@ pluginManagement {
         && System.getenv("GPL_ONLY") == null
     if (withLicenseVariants)
         includeBuild("license-variants/build-logic")
-
-    // TEST ONLY: TeaVM preview builds are not on Maven Central
-    repositories {
-        maven { url = uri("https://teavm.org/maven/repository") }
-        gradlePluginPortal()
-        mavenCentral()
-    }
 }
 
 rootProject.name = "plantuml"

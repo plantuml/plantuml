@@ -12,9 +12,9 @@
     <line style="stroke:#333;stroke-width:0.5;" x1="35.363" x2="45.363" y1="35" y2="20"/>
     <text fill="#333" font-size="12" textLength="18.075" x="25" y="69.333">low</text>
     <text fill="#333" font-size="12" textLength="22.725" x="25" y="49.333">high</text>
-    <line style="stroke:#006400;stroke-width:2;" x1="47.725" x2="97.725" y1="65" y2="65"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="97.725" x2="147.725" y1="45" y2="45"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="97.725" x2="97.725" y1="45" y2="65"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="47.725" x2="97.725" y1="65" y2="65"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="97.725" x2="147.725" y1="45" y2="45"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="97.725" x2="97.725" y1="45" y2="65"/>
     <line style="stroke:#8B0000;stroke-width:1.5;" x1="34.725" x2="47.725" y1="60" y2="60"/>
     <line style="stroke:#8B0000;stroke-width:1.5;" x1="52.725" x2="65.725" y1="60" y2="60"/>
     <polygon fill="#8B0000" points="39.725,64,39.725,56,47.725,60" style="stroke:#8B0000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
@@ -26,9 +26,9 @@
     <line style="stroke:#333;stroke-width:0.5;" x1="35.363" x2="45.363" y1="98" y2="83"/>
     <text fill="#333" font-size="12" textLength="18.075" x="25" y="132.333">low</text>
     <text fill="#333" font-size="12" textLength="22.725" x="25" y="112.333">high</text>
-    <line style="stroke:#006400;stroke-width:2;" x1="47.725" x2="97.725" y1="128" y2="128"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="97.725" x2="147.725" y1="108" y2="108"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="97.725" x2="97.725" y1="108" y2="128"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="47.725" x2="97.725" y1="128" y2="128"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="97.725" x2="147.725" y1="108" y2="108"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="97.725" x2="97.725" y1="108" y2="128"/>
     <line style="stroke:#8B0000;stroke-width:1.5;" x1="34.725" x2="47.725" y1="123" y2="123"/>
     <line style="stroke:#8B0000;stroke-width:1.5;" x1="52.725" x2="65.725" y1="123" y2="123"/>
     <polygon fill="#8B0000" points="39.725,127,39.725,119,47.725,123" style="stroke:#8B0000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
@@ -40,9 +40,9 @@
     <line style="stroke:#333;stroke-width:0.5;" x1="47.787" x2="57.787" y1="161" y2="146"/>
     <text fill="#333" font-size="12" textLength="18.075" x="25" y="195.333">low</text>
     <text fill="#333" font-size="12" textLength="22.725" x="25" y="175.333">high</text>
-    <line style="stroke:#006400;stroke-width:2;" x1="47.725" x2="97.725" y1="191" y2="191"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="97.725" x2="147.725" y1="171" y2="171"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="97.725" x2="97.725" y1="171" y2="191"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="47.725" x2="97.725" y1="191" y2="191"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="97.725" x2="147.725" y1="171" y2="171"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="97.725" x2="97.725" y1="171" y2="191"/>
     <line style="stroke:#8B0000;stroke-width:1.5;" x1="34.725" x2="47.725" y1="186" y2="186"/>
     <line style="stroke:#8B0000;stroke-width:1.5;" x1="52.725" x2="65.725" y1="186" y2="186"/>
     <polygon fill="#8B0000" points="39.725,190,39.725,182,47.725,186" style="stroke:#8B0000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
@@ -54,9 +54,9 @@
     <line style="stroke:#333;stroke-width:0.5;" x1="72.725" x2="82.725" y1="224" y2="209"/>
     <text fill="#333" font-size="12" textLength="18.075" x="25" y="258.333">low</text>
     <text fill="#333" font-size="12" textLength="22.725" x="25" y="238.333">high</text>
-    <line style="stroke:#006400;stroke-width:2;" x1="47.725" x2="97.725" y1="254" y2="254"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="97.725" x2="147.725" y1="234" y2="234"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="97.725" x2="97.725" y1="234" y2="254"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="47.725" x2="97.725" y1="254" y2="254"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="97.725" x2="147.725" y1="234" y2="234"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="97.725" x2="97.725" y1="234" y2="254"/>
     <line style="stroke:#8B0000;stroke-width:1.5;" x1="34.725" x2="47.725" y1="249" y2="249"/>
     <line style="stroke:#8B0000;stroke-width:1.5;" x1="52.725" x2="65.725" y1="249" y2="249"/>
     <polygon fill="#8B0000" points="39.725,253,39.725,245,47.725,249" style="stroke:#8B0000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
@@ -68,9 +68,9 @@
     <line style="stroke:#333;stroke-width:0.5;" x1="75.788" x2="85.788" y1="287" y2="272"/>
     <text fill="#333" font-size="12" textLength="18.075" x="25" y="321.333">low</text>
     <text fill="#333" font-size="12" textLength="22.725" x="25" y="301.333">high</text>
-    <line style="stroke:#006400;stroke-width:2;" x1="47.725" x2="97.725" y1="317" y2="317"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="97.725" x2="147.725" y1="297" y2="297"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="97.725" x2="97.725" y1="297" y2="317"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="47.725" x2="97.725" y1="317" y2="317"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="97.725" x2="147.725" y1="297" y2="297"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="97.725" x2="97.725" y1="297" y2="317"/>
     <line style="stroke:#8B0000;stroke-width:1.5;" x1="34.725" x2="47.725" y1="312" y2="312"/>
     <line style="stroke:#8B0000;stroke-width:1.5;" x1="72.725" x2="85.725" y1="312" y2="312"/>
     <polygon fill="#8B0000" points="39.725,316,39.725,308,47.725,312" style="stroke:#8B0000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
@@ -82,9 +82,9 @@
     <line style="stroke:#333;stroke-width:0.5;" x1="100.725" x2="110.725" y1="350" y2="335"/>
     <text fill="#333" font-size="12" textLength="18.075" x="25" y="384.333">low</text>
     <text fill="#333" font-size="12" textLength="22.725" x="25" y="364.333">high</text>
-    <line style="stroke:#006400;stroke-width:2;" x1="47.725" x2="97.725" y1="380" y2="380"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="97.725" x2="147.725" y1="360" y2="360"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="97.725" x2="97.725" y1="360" y2="380"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="47.725" x2="97.725" y1="380" y2="380"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="97.725" x2="147.725" y1="360" y2="360"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="97.725" x2="97.725" y1="360" y2="380"/>
     <line style="stroke:#8B0000;stroke-width:1.5;" x1="34.725" x2="47.725" y1="375" y2="375"/>
     <line style="stroke:#8B0000;stroke-width:1.5;" x1="72.725" x2="85.725" y1="375" y2="375"/>
     <polygon fill="#8B0000" points="39.725,379,39.725,371,47.725,375" style="stroke:#8B0000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
@@ -96,9 +96,9 @@
     <line style="stroke:#333;stroke-width:0.5;" x1="52.512" x2="62.512" y1="413" y2="398"/>
     <text fill="#333" font-size="12" textLength="18.075" x="25" y="447.333">low</text>
     <text fill="#333" font-size="12" textLength="22.725" x="25" y="427.333">high</text>
-    <line style="stroke:#006400;stroke-width:2;" x1="47.725" x2="97.725" y1="443" y2="443"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="97.725" x2="147.725" y1="423" y2="423"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="97.725" x2="97.725" y1="423" y2="443"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="47.725" x2="97.725" y1="443" y2="443"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="97.725" x2="147.725" y1="423" y2="423"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="97.725" x2="97.725" y1="423" y2="443"/>
     <line style="stroke:#8B0000;stroke-width:1.5;" x1="53.225" x2="92.225" y1="438" y2="438"/>
     <polygon fill="#8B0000" points="58.225,442,58.225,434,50.225,438" style="stroke:#8B0000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
     <polygon fill="#8B0000" points="87.225,442,87.225,434,95.225,438" style="stroke:#8B0000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
@@ -109,9 +109,9 @@
     <line style="stroke:#333;stroke-width:0.5;" x1="77.45" x2="87.45" y1="476" y2="461"/>
     <text fill="#333" font-size="12" textLength="18.075" x="25" y="510.333">low</text>
     <text fill="#333" font-size="12" textLength="22.725" x="25" y="490.333">high</text>
-    <line style="stroke:#006400;stroke-width:2;" x1="47.725" x2="97.725" y1="506" y2="506"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="97.725" x2="147.725" y1="486" y2="486"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="97.725" x2="97.725" y1="486" y2="506"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="47.725" x2="97.725" y1="506" y2="506"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="97.725" x2="147.725" y1="486" y2="486"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="97.725" x2="97.725" y1="486" y2="506"/>
     <line style="stroke:#8B0000;stroke-width:1.5;" x1="53.225" x2="92.225" y1="501" y2="501"/>
     <polygon fill="#8B0000" points="58.225,505,58.225,497,50.225,501" style="stroke:#8B0000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
     <polygon fill="#8B0000" points="87.225,505,87.225,497,95.225,501" style="stroke:#8B0000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
@@ -122,9 +122,9 @@
     <line style="stroke:#333;stroke-width:0.5;" x1="66.425" x2="76.425" y1="539" y2="524"/>
     <text fill="#333" font-size="12" textLength="18.075" x="25" y="573.333">low</text>
     <text fill="#333" font-size="12" textLength="22.725" x="25" y="553.333">high</text>
-    <line style="stroke:#006400;stroke-width:2;" x1="47.725" x2="97.725" y1="569" y2="569"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="97.725" x2="147.725" y1="549" y2="549"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="97.725" x2="97.725" y1="549" y2="569"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="47.725" x2="97.725" y1="569" y2="569"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="97.725" x2="147.725" y1="549" y2="549"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="97.725" x2="97.725" y1="549" y2="569"/>
     <line style="stroke:#8B0000;stroke-width:1.5;" x1="34.725" x2="47.725" y1="564" y2="564"/>
     <line style="stroke:#8B0000;stroke-width:1.5;" x1="52.725" x2="65.725" y1="564" y2="564"/>
     <polygon fill="#8B0000" points="39.725,568,39.725,560,47.725,564" style="stroke:#8B0000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>

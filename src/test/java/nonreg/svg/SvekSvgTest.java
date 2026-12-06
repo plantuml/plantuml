@@ -14,7 +14,7 @@ public class SvekSvgTest extends SvgTest {
 
 	@BeforeEach
 	void setup() {
-		// Some tests (e.g. `nonreg/simple/BasicTest`) set `FORCE_SMETANA = true`,
+		// Some tests (e.g. `test.vega.VegaTest`) set `FORCE_SMETANA = true`,
 		// which prevents some Svek functionality from being exercised.
 		originalForceSmetanaSetting = TitledDiagram.FORCE_SMETANA;
 		TitledDiagram.FORCE_SMETANA = false;

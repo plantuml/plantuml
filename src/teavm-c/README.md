@@ -138,10 +138,11 @@ is needed for now.
 
 `.github/workflows/teavm-c.yml` is called by `ci.yml` on every push to `master`: it generates
 the C sources once on Linux, then builds and smoke-tests (small mindmap to SVG and PNG, help, exit code) the
-executable on Windows (MSVC), Linux and macOS, for x64 and arm64 each. The executables are available as
-workflow artifacts (`plantuml-windows-x64`, `plantuml-windows-arm64`, `plantuml-linux-x64`,
-`plantuml-linux-arm64`, `plantuml-macos-x64`, `plantuml-macos-arm64`), and they are all attached to the
-snapshot release (`plantuml-{windows,linux,macos}-{amd64,arm64}-SNAPSHOT.zip`).
+executable on Windows (MSVC) and Linux, for x64 and arm64 each, and on macOS for arm64 (Apple silicon)
+only: macOS on Intel is not supported. The executables are available as workflow artifacts
+(`plantuml-windows-x64`, `plantuml-windows-arm64`, `plantuml-linux-x64`, `plantuml-linux-arm64`,
+`plantuml-macos-arm64`), and they are all attached to the snapshot release
+(`plantuml-{windows,linux}-{amd64,arm64}-SNAPSHOT.zip`, `plantuml-macos-arm64-SNAPSHOT.zip`).
 
 ## Expected output
 

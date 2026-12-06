@@ -284,7 +284,10 @@ public abstract class TitledDiagram extends UgDiagram implements Annotated, With
 		if (backgroundColor == null)
 			backgroundColor = HColors.transparent();
 
-		return backgroundColor;
+		// Nothing lies behind the document, so a background-relative color
+		// ("automatic", "?light:dark") is resolved against the same transparent
+		// background used when none is set: toColor() would throw on it.
+		return backgroundColor.getAppropriateColor(HColors.transparent());
 	}
 
 	@Override

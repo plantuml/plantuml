@@ -544,14 +544,23 @@ timingDiagram {
 	  FontStyle plain
 	  FontSize 12
 	  LineColor darkgreen
-      LineThickness 2
+      LineThickness 1.5
 	  BackgroundColor: var(--grey-blue);
 	}
 	binary {
 	  FontStyle plain
 	  FontSize 12
 	  LineColor darkgreen
-      LineThickness 2
+      LineThickness 1.5
+	}
+	rectangle {
+	  LineThickness 1.5
+	}
+	analog {
+	  LineThickness 1.5
+	}
+	digital {
+	  LineThickness 1.5
 	}
 	highlight {
 	  BackgroundColor #e

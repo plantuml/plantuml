@@ -1,0 +1,7 @@
+---
+output: svg
+dark: true
+---
+@startuml
+class A #automatic
+@enduml

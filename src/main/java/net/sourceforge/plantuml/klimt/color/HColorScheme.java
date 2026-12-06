@@ -48,6 +48,18 @@ public class HColorScheme extends HColor {
 
 	@Override
 	public HColor getAppropriateColor(HColor back) {
+		final HColor forLight = choose(back);
+		// isDark() and isTransparent() only look at the light value of a color. When
+		// the background has a dark variant (the skin colors in dark mode), choose
+		// again against that variant, which is what dark mode draws.
+		final HColor backDark = back.darkSchemeTheme();
+		if (backDark == back)
+			return forLight;
+
+		return forLight.withDark(choose(backDark).darkSchemeTheme());
+	}
+
+	private HColor choose(HColor back) {
 		if (back.isTransparent()) {
 			if (colorForTransparent != null)
 				return colorForTransparent;

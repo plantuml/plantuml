@@ -23,7 +23,7 @@
     <text fill="#333" font-size="14" font-weight="700" textLength="118.388" x="25" y="75.889">Threshold Reached</text>
     <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="144.388" y1="80" y2="80"/>
     <line style="stroke:#333;stroke-width:0.5;" x1="144.388" x2="154.388" y1="80" y2="65"/>
-    <line style="stroke:#006400;stroke-width:2;" x1="30" x2="80" y1="102" y2="102"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="30" x2="80" y1="102" y2="102"/>
     <line style="stroke:#333;stroke-width:2;" x1="30" x2="30" y1="110" y2="115"/>
     <line style="stroke:#333;stroke-width:2;" x1="80" x2="80" y1="110" y2="115"/>
     <line style="stroke:#333;stroke-width:2;" x1="30" x2="80" y1="110" y2="110"/>

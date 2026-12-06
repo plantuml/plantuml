@@ -119,13 +119,24 @@ public abstract class AbstractCommonUGraphic implements UGraphic {
 		} else if (change instanceof UHidden) {
 			copy.hidden = change == UHidden.HIDDEN;
 		} else if (change instanceof UBackground) {
-			copy.backColor = ((UBackground) change).getBackColor();
+			copy.backColor = resolve(((UBackground) change).getBackColor());
 		} else if (change instanceof HColor) {
-			copy.color = (HColor) change;
+			copy.color = resolve((HColor) change);
 		} else if (change instanceof CopyForegroundColorToBackgroundColor) {
 			copy.backColor = this.color;
 		}
 		return copy;
+	}
+
+	// "automatic" (HColorAutomagic) and "?light:dark" (HColorScheme) only have a
+	// value relative to what lies behind them, and have no toColor() of their own:
+	// a driver given one unresolved throws UnsupportedOperationException. Text
+	// resolves them in FontConfiguration#adjustColorForBackground; a fill or a
+	// stroke is resolved here, against the diagram background, which is what
+	// that method falls back to when the text's own background is transparent.
+	// Every other color answers itself.
+	private HColor resolve(HColor color) {
+		return color.getAppropriateColor(defaultBackground);
 	}
 
 	final public UClip getClip() {

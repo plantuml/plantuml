@@ -1,0 +1,34 @@
+---
+output: svg
+expected-description: (Timing Diagram)
+---
+@startuml
+compact clock     "Clock\_0"   as C0 with period 50
+compact clock     "Clock\_1"   as C1 with period 50 pulse 15 offset 10
+compact binary    "Binary"    as B
+compact concise   "Concise"   as C
+compact rectangle "Rectangle" as Re
+compact robust    "Robust"    as R
+compact analog    "Analog"    as A
+compact digital   "Digital"   as D
+
+@0
+C is Idle
+R is Idle
+Re is Idle
+A is 0
+D is 0
+
+@100
+B is high
+C is Waiting
+Re is Waiting
+R is Processing
+A is 3
+D is 3
+
+@300
+R is Waiting
+A is 1
+D is 1
+@enduml
