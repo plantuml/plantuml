@@ -364,3 +364,60 @@ def is_blocking(result):
     """A failure that makes the run fail: FAIL, ERROR or TIMEOUT, without allow-failure."""
     return result["status"] in FAILURES and not result.get("allow_failure")
 
+
+def one_line(message, width=120):
+    """A message on one line, for summary.txt: a stack trace keeps its first frames."""
+    return " ".join(message.split())[:width]
+
+
+def failure_lines(results):
+    """The lines of summary.txt that list the tests that did not pass, with their message.
+    The passed and skipped tests are left out: they are counted above, and listing
+    some 1500 of them hides the failures (report.json still has every test)."""
+    lines = []
+    for label, status in (("Failed", FAIL), ("Errors", ERROR), ("Timeout", TIMEOUT)):
+        selected = [r for r in results if r["status"] == status]
+        if selected:
+            lines.append("%s:" % label)
+            for r in selected:
+                note = "" if is_blocking(r) else "  (allow-failure)"
+                lines.append("  - %s%s  %s" % (r["file"], note, one_line(r.get("message", ""))))
+            lines.append("")
+    if not lines:
+        lines = ["No failed test.", ""]
+    return lines
+
+
+def count_generated_files(output_dir):
+    """Number of files written by the engine, by extension (.pdf, .svg, .png...)."""
+    counts = {}
+    if output_dir.is_dir():
+        for produced in output_dir.rglob("*"):
+            if produced.is_file():
+                extension = produced.suffix.lower() or "(none)"
+                counts[extension] = counts.get(extension, 0) + 1
+    return dict(sorted(counts.items()))
+
+
+def summary_head(title, results):
+    """The first lines of summary.txt, the same for every engine: the count of each status."""
+    counts = {s: sum(1 for r in results if r["status"] == s) for s in (PASS, FAIL, ERROR, TIMEOUT, SKIPPED)}
+    return [
+        title,
+        "  Total:    %d" % len(results),
+        "  Passed:   %d" % counts[PASS],
+        "  Failed:   %d" % counts[FAIL],
+        "  Errors:   %d" % counts[ERROR],
+        "  Timeout:  %d" % counts[TIMEOUT],
+        "  Skipped:  %d" % counts[SKIPPED],
+    ]
+
+
+def summary_tail(generated, blocking, report_only, seconds, extra=()):
+    """The lines of summary.txt after the counts: the files written, the blocking failures
+    and the time; extra lines go after the files written."""
+    lines = ["", "Files generated: " + (", ".join("%s: %d" % item for item in generated.items()) or "none")]
+    lines += list(extra)
+    lines += ["", "Blocking failures: %d%s" % (len(blocking), " (--report-only: not counted)" if report_only else "")]
+    lines += ["", "Time: %.1fs" % seconds]
+    return lines

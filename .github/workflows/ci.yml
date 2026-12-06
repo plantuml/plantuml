@@ -615,14 +615,21 @@ jobs:
   # Experimental C build (Windows and Linux, x64 and arm64; macOS arm64) on every push to master;
   # the executables are attached to the snapshot (see teavm-c.yml)
   create_c_executable:
-    needs: [ workflow_config, jdk8 ]
+    needs: [ workflow_config ]
     if: github.ref == 'refs/heads/master'
     uses: ./.github/workflows/teavm-c.yml
+
+  # The Vega tests on the TeaVM engines (JS, Wasm, C); see vega-engines.yml.
+  # Not blocking yet: a failing engine shows as a failed job, not a failed workflow.
+  vega_engines:
+    name: Vega on the TeaVM engines
+    needs: [ workflow_config ]
+    uses: ./.github/workflows/vega-engines.yml
 
   # GraalVM native images: official releases only. The snapshot ships the experimental
   # TeaVM C executables instead (create_c_executable).
   create_native_image_release:
-    needs: [ workflow_config, jdk8 ]
+    needs: [ workflow_config ]
     if: needs.workflow_config.outputs.do_release == 'true'
     uses: ./.github/workflows/native-image-release.yml
 

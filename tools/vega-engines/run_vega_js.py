@@ -121,7 +121,11 @@ def run_test(host, puml, engine, out_dir, keep_source_lines=False):
         return result
     relative = result["file"]
 
-    options = {"smetana": True}
+    # freshDiagramType: the tests run one after the other in the same page, and the
+    # engine would first try the type of the previous diagram (a source of packages
+    # alone is then a description diagram after a description diagram, where the JVM
+    # makes it a class diagram)
+    options = {"smetana": True, "freshDiagramType": True}
     if vc.is_dark(header):
         options["dark"] = True
     try:
@@ -244,17 +248,15 @@ def main(argv=None):
     finally:
         host.close()
 
-    counts = {}
-    for r in results:
-        counts[r["status"]] = counts.get(r["status"], 0) + 1
     blocking = [r for r in results if vc.is_blocking(r)]
-    summary = ["Engine: %s, %d tests in %.1f s" % (args.engine, len(results), time.time() - start),
-               "  " + ", ".join("%s: %d" % (k, counts[k]) for k in sorted(counts)),
-               "  blocking failures: %d%s" % (len(blocking), " (--report-only: not counted)" if args.report_only else "")]
-    summary += ["    %-8s %s" % (r["status"].upper(), r["file"]) for r in blocking]
+    title = "VEGA (%s build) SUMMARY" % ("JS" if args.engine == "js" else "Wasm")
+    summary = vc.summary_head(title, results)
+    summary += vc.summary_tail(vc.count_generated_files(out_dir / "output"), blocking, args.report_only,
+                               time.time() - start)
+    summary += [""] + vc.failure_lines(results)
     print("\n" + "\n".join(summary))
 
-    (out_dir / "summary.txt").write_text("\n".join(summary) + "\n", encoding="utf-8")
+    (out_dir / "summary.txt").write_text("\n".join(summary), encoding="utf-8")
     (out_dir / "report.json").write_text(json.dumps(
         [{k: v for k, v in r.items() if k != "diff"} for r in results], indent=1), encoding="utf-8")
     if args.diff:
