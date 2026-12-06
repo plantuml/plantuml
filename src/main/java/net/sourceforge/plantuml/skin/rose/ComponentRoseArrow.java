@@ -178,13 +178,17 @@ public class ComponentRoseArrow extends AbstractComponentRoseArrow {
 			lineY2 = posArrow + inclination2;
 		}
 		final double circleShift = diamCircle / 2 + thinCircle;
-		final double corr1 = arrowConfiguration.getDecoration1() == ArrowDecoration.CIRCLE
-				&& dressing1.getHead() != ArrowHead.CROSSX
-						? lineYAt(lineX1, lineY1, lineX2, lineY2, pos1 + circleShift) - (posArrow + inclination1)
-						: 0;
-		final double corr2 = arrowConfiguration.getDecoration2() == ArrowDecoration.CIRCLE
-				? lineYAt(lineX1, lineY1, lineX2, lineY2, pos2 - circleShift) - (posArrow + inclination2)
-				: 0;
+		// Both arrowheads are placed where the line is at the x they are drawn at —
+		// not where the anchor happens to be. A circle shifts the head aside, and the
+		// start of the line is not where pos1 sits either, so without this the tips
+		// ended up beside the line (issue #1300, "->o(50)", "o<->o(50)", "<->(50)").
+		final boolean shifted1 = arrowConfiguration.getDecoration1() == ArrowDecoration.CIRCLE
+				&& dressing1.getHead() != ArrowHead.CROSSX;
+		final boolean shifted2 = arrowConfiguration.getDecoration2() == ArrowDecoration.CIRCLE;
+		final double corr1 = lineYAt(lineX1, lineY1, lineX2, lineY2, pos1 + (shifted1 ? circleShift : 0))
+				- (posArrow + inclination1);
+		final double corr2 = lineYAt(lineX1, lineY1, lineX2, lineY2, pos2 - (shifted2 ? circleShift : 0))
+				- (posArrow + inclination2);
 
 		drawDressing1(ug.apply(new UTranslate(pos1, posArrow + inclination1)), dressing1,
 				arrowConfiguration.getDecoration1(), drawnLen, corr1);
@@ -247,8 +251,10 @@ public class ComponentRoseArrow extends AbstractComponentRoseArrow {
 			ug.apply(UStroke.withThickness(thinCircle)).apply(getForegroundColor()).apply(getBackgroundColor().bg())
 					.apply(new UTranslate(-diamCircle / 2 - thinCircle, -diamCircle / 2 - thinCircle / 2)).draw(circle);
 			if (dressing.getHead() != ArrowHead.CROSSX)
-				ug = ug.apply(new UTranslate(diamCircle / 2 + thinCircle, circleCorrection));
+				ug = ug.apply(UTranslate.dx(diamCircle / 2 + thinCircle));
 		}
+		// Put the head itself on the line at the x it ends up drawn at.
+		ug = ug.apply(UTranslate.dy(circleCorrection));
 
 		if (dressing.getHead() == ArrowHead.ASYNC) {
 			final double angle = inclination1 != 0 ? Math.atan2(-inclination1, lenFull)
@@ -293,8 +299,10 @@ public class ComponentRoseArrow extends AbstractComponentRoseArrow {
 			final UEllipse circle = UEllipse.build(diamCircle, diamCircle);
 			ug.apply(new UTranslate(-diamCircle / 2 + thinCircle, -diamCircle / 2 - thinCircle / 2)).draw(circle);
 			ug = ug.apply(UStroke.simple());
-			ug = ug.apply(new UTranslate(-diamCircle / 2 - thinCircle, circleCorrection));
+			ug = ug.apply(UTranslate.dx(-diamCircle / 2 - thinCircle));
 		}
+		// Put the head itself on the line at the x it ends up drawn at.
+		ug = ug.apply(UTranslate.dy(circleCorrection));
 
 		if (dressing.getHead() == ArrowHead.ASYNC) {
 			if (dressing.getPart() != ArrowPart.BOTTOM_PART)
