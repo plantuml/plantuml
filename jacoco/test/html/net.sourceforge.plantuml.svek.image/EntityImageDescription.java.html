@@ -122,8 +122,8 @@ import net.sourceforge.plantuml.utils.MathUtils;
 
 <span class="fc" id="L123">		this.links = links;</span>
 <span class="fc" id="L124">		this.symbol = getUSymbol(entity);</span>
-<span class="pc bpc" id="L125" title="2 of 4 branches missed.">		if (symbol == USymbols.FOLDER || symbol == USymbols.PACKAGE)</span>
-<span class="nc" id="L126">			this.shapeType = ShapeType.FOLDER;</span>
+<span class="fc bfc" id="L125" title="All 4 branches covered.">		if (symbol == USymbols.FOLDER || symbol == USymbols.PACKAGE)</span>
+<span class="fc" id="L126">			this.shapeType = ShapeType.FOLDER;</span>
 <span class="pc bpc" id="L127" title="1 of 2 branches missed.">		else if (symbol == USymbols.HEXAGON)</span>
 <span class="nc" id="L128">			this.shapeType = ShapeType.HEXAGON;</span>
 <span class="pc bpc" id="L129" title="1 of 4 branches missed.">		else if (symbol == USymbols.USECASE || symbol == USymbols.USECASE_BUSINESS)</span>
@@ -180,201 +180,211 @@ import net.sourceforge.plantuml.utils.MathUtils;
 <span class="fc bfc" id="L180" title="All 2 branches covered.">		straightBorderInset = isPaintedAsItsBox(symbol) ? Math.max(roundCorner / 2, diagonalCorner) : -1;</span>
 
 <span class="fc" id="L182">		final Display codeDisplay = Display.getWithNewlines(getSkinParam().getPragma(), entity.getName());</span>
-<span class="pc bpc" id="L183" title="1 of 4 branches missed.">		if ((entity.getDisplay().equalsLike(codeDisplay) &amp;&amp; symbol.getSNames()[0] == SName.package_)</span>
-<span class="pc bpc" id="L184" title="1 of 2 branches missed.">				|| entity.getDisplay().isWhite())</span>
-<span class="nc" id="L185">			desc = TextBlockUtils.empty(style.value(PName.MinimumWidth).asDouble(), 0);</span>
-<span class="fc bfc" id="L186" title="All 2 branches covered.">		else if (entity.getDisplay().equalsLike(codeDisplay))</span>
-<span class="fc" id="L187">			desc = BodyFactory.create3(entity.getDisplay(), getSkinParam(), defaultAlign, fcTitle, style.wrapWidth(),</span>
+<span class="pc bpc" id="L183" title="1 of 4 branches missed.">		if (symbol.getSNames()[0] == SName.package_ || entity.getDisplay().isWhite())</span>
+<span class="fc" id="L184">			desc = TextBlockUtils.empty(style.value(PName.MinimumWidth).asDouble(), 0);</span>
+<span class="fc bfc" id="L185" title="All 2 branches covered.">		else if (entity.getDisplay().equalsLike(codeDisplay))</span>
+<span class="fc" id="L186">			desc = BodyFactory.create3(entity.getDisplay(), getSkinParam(), defaultAlign, fcTitle, style.wrapWidth(),</span>
 					styleTitle);
 		else
-<span class="fc" id="L190">			desc = BodyFactory.create3(entity.getDisplay(), getSkinParam(), defaultAlign, fc, style.wrapWidth(), style);</span>
+<span class="fc" id="L189">			desc = BodyFactory.create3(entity.getDisplay(), getSkinParam(), defaultAlign, fc, style.wrapWidth(), style);</span>
 
-<span class="fc" id="L192">		final List&lt;String&gt; stereotypeLabels = portionShower.getVisibleStereotypeLabels(entity);</span>
-<span class="fc bfc" id="L193" title="All 4 branches covered.">		if (stereotype != null &amp;&amp; stereotype.getSprite(getSkinParam()) != null)</span>
-<span class="fc" id="L194">			stereo = stereotype.getSprite(getSkinParam());</span>
-<span class="pc bpc" id="L195" title="1 of 4 branches missed.">		else if (stereotype == null || stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR) == null</span>
-<span class="fc bfc" id="L196" title="All 2 branches covered.">				|| stereotypeLabels.isEmpty())</span>
-<span class="fc" id="L197">			stereo = TextBlockUtils.empty(0, 0);</span>
+<span class="fc" id="L191">		final List&lt;String&gt; stereotypeLabels = portionShower.getVisibleStereotypeLabels(entity);</span>
+<span class="fc bfc" id="L192" title="All 4 branches covered.">		if (stereotype != null &amp;&amp; stereotype.getSprite(getSkinParam()) != null)</span>
+<span class="fc" id="L193">			stereo = stereotype.getSprite(getSkinParam());</span>
+<span class="pc bpc" id="L194" title="1 of 4 branches missed.">		else if (stereotype == null || stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR) == null</span>
+<span class="fc bfc" id="L195" title="All 2 branches covered.">				|| stereotypeLabels.isEmpty())</span>
+<span class="fc" id="L196">			stereo = TextBlockUtils.empty(0, 0);</span>
 		else
-<span class="fc" id="L199">			stereo = TextBlockUtils.withMargin(</span>
-<span class="fc" id="L200">					Display.create(stereotypeLabels).create(fcStereo, HorizontalAlignment.CENTER, getSkinParam()), 1,</span>
+<span class="fc" id="L198">			stereo = TextBlockUtils.withMargin(</span>
+<span class="fc" id="L199">					Display.create(stereotypeLabels).create(fcStereo, HorizontalAlignment.CENTER, getSkinParam()), 1,</span>
 					0);
 
-<span class="fc" id="L203">		name = BodyFactory.create2(getSkinParam().getDefaultTextAlignment(HorizontalAlignment.CENTER), codeDisplay,</span>
-<span class="fc" id="L204">				getSkinParam(), stereotype, entity, styleTitle);</span>
+		// A package carries its title in the tab of the shape, like ClusterHeader
+		// does for non-empty packages: the tab shows the display name (with
+		// 'package &quot;Long name&quot; as x', the tab shows &quot;Long name&quot;, whatever the id)
+		// and the body stays empty. Other symbols either do not draw this block or
+		// keep showing the code.
+		// Reported in https://github.com/plantuml/plantuml/issues/2994: the tab of
+		// an empty package used to show the raw id while the display name was
+		// repeated underneath, inside the body.
+<span class="fc bfc" id="L210" title="All 2 branches covered.">		final boolean titleInTab = symbol.getSNames()[0] == SName.package_</span>
+<span class="pc bpc" id="L211" title="1 of 2 branches missed.">				&amp;&amp; entity.getDisplay().isWhite() == false;</span>
+<span class="fc" id="L212">		name = BodyFactory.create2(getSkinParam().getDefaultTextAlignment(HorizontalAlignment.CENTER),</span>
+<span class="fc bfc" id="L213" title="All 2 branches covered.">				titleInTab ? entity.getDisplay() : codeDisplay,</span>
+<span class="fc" id="L214">				getSkinParam(), stereotype, entity, styleTitle);</span>
 
-<span class="fc" id="L206">		final HorizontalAlignment stereotypeAlignment = styleStereo.getHorizontalAlignment();</span>
+<span class="fc" id="L216">		final HorizontalAlignment stereotypeAlignment = styleStereo.getHorizontalAlignment();</span>
 
-<span class="fc bfc" id="L208" title="All 2 branches covered.">		if (hideText)</span>
-<span class="fc" id="L209">			asSmall = symbol.asSmall(TextBlockUtils.empty(0, 0), TextBlockUtils.empty(0, 0), TextBlockUtils.empty(0, 0),</span>
+<span class="fc bfc" id="L218" title="All 2 branches covered.">		if (hideText)</span>
+<span class="fc" id="L219">			asSmall = symbol.asSmall(TextBlockUtils.empty(0, 0), TextBlockUtils.empty(0, 0), TextBlockUtils.empty(0, 0),</span>
 					ctx, stereotypeAlignment);
 		else
-<span class="fc" id="L212">			asSmall = symbol.asSmall(name, desc, stereo, ctx, stereotypeAlignment);</span>
+<span class="fc" id="L222">			asSmall = symbol.asSmall(name, desc, stereo, ctx, stereotypeAlignment);</span>
 
-<span class="fc" id="L214">	}</span>
+<span class="fc" id="L224">	}</span>
 
 	private USymbol getUSymbol(Entity entity) {
 		final USymbol result;
-<span class="pc bpc" id="L218" title="1 of 2 branches missed.">		if (entity.getUSymbol() == null)</span>
-<span class="nc" id="L219">			result = getSkinParam().componentStyle().toUSymbol();</span>
+<span class="pc bpc" id="L228" title="1 of 2 branches missed.">		if (entity.getUSymbol() == null)</span>
+<span class="nc" id="L229">			result = getSkinParam().componentStyle().toUSymbol();</span>
 		else
-<span class="fc" id="L221">			result = entity.getUSymbol();</span>
-<span class="fc" id="L222">		return Objects.requireNonNull(result);</span>
+<span class="fc" id="L231">			result = entity.getUSymbol();</span>
+<span class="fc" id="L232">		return Objects.requireNonNull(result);</span>
 	}
 
 	public XDimension2D getNameDimension(StringBounder stringBounder) {
-<span class="nc bnc" id="L226" title="All 2 branches missed.">		if (hideText)</span>
-<span class="nc" id="L227">			return new XDimension2D(0, 0);</span>
+<span class="nc bnc" id="L236" title="All 2 branches missed.">		if (hideText)</span>
+<span class="nc" id="L237">			return new XDimension2D(0, 0);</span>
 
-<span class="nc" id="L229">		return name.calculateDimension(stringBounder);</span>
+<span class="nc" id="L239">		return name.calculateDimension(stringBounder);</span>
 	}
 
 	@Override
 	public XDimension2D calculateDimensionSlow(StringBounder stringBounder) {
-<span class="fc" id="L234">		return asSmall.calculateDimension(stringBounder);</span>
+<span class="fc" id="L244">		return asSmall.calculateDimension(stringBounder);</span>
 	}
 
 	@Override
 	public Margins getShield(StringBounder stringBounder) {
-<span class="nc bnc" id="L239" title="All 2 branches missed.">		if (hideText == false)</span>
-<span class="nc" id="L240">			return Margins.NONE;</span>
+<span class="nc bnc" id="L249" title="All 2 branches missed.">		if (hideText == false)</span>
+<span class="nc" id="L250">			return Margins.NONE;</span>
 
-<span class="nc bnc" id="L242" title="All 2 branches missed.">		if (isThereADoubleLink((Entity) getEntity(), links))</span>
-<span class="nc" id="L243">			return Margins.NONE;</span>
+<span class="nc bnc" id="L252" title="All 2 branches missed.">		if (isThereADoubleLink((Entity) getEntity(), links))</span>
+<span class="nc" id="L253">			return Margins.NONE;</span>
 
-<span class="nc bnc" id="L245" title="All 4 branches missed.">		if (fixCircleLabelOverlapping == false &amp;&amp; hasSomeHorizontalLinkVisible((Entity) getEntity(), links))</span>
-<span class="nc" id="L246">			return Margins.NONE;</span>
+<span class="nc bnc" id="L255" title="All 4 branches missed.">		if (fixCircleLabelOverlapping == false &amp;&amp; hasSomeHorizontalLinkVisible((Entity) getEntity(), links))</span>
+<span class="nc" id="L256">			return Margins.NONE;</span>
 
-<span class="nc bnc" id="L248" title="All 2 branches missed.">		if (hasSomeHorizontalLinkDoubleDecorated((Entity) getEntity(), links))</span>
-<span class="nc" id="L249">			return Margins.NONE;</span>
+<span class="nc bnc" id="L258" title="All 2 branches missed.">		if (hasSomeHorizontalLinkDoubleDecorated((Entity) getEntity(), links))</span>
+<span class="nc" id="L259">			return Margins.NONE;</span>
 
-<span class="nc" id="L251">		final XDimension2D dimStereo = stereo.calculateDimension(stringBounder);</span>
-<span class="nc" id="L252">		final XDimension2D dimDesc = desc.calculateDimension(stringBounder);</span>
-<span class="nc" id="L253">		final XDimension2D dimSmall = asSmall.calculateDimension(stringBounder);</span>
-<span class="nc" id="L254">		final double x = Math.max(dimStereo.getWidth(), dimDesc.getWidth());</span>
-<span class="nc" id="L255">		double suppX = x - dimSmall.getWidth();</span>
-<span class="nc bnc" id="L256" title="All 2 branches missed.">		if (suppX &lt; 1)</span>
-<span class="nc" id="L257">			suppX = 1;</span>
+<span class="nc" id="L261">		final XDimension2D dimStereo = stereo.calculateDimension(stringBounder);</span>
+<span class="nc" id="L262">		final XDimension2D dimDesc = desc.calculateDimension(stringBounder);</span>
+<span class="nc" id="L263">		final XDimension2D dimSmall = asSmall.calculateDimension(stringBounder);</span>
+<span class="nc" id="L264">		final double x = Math.max(dimStereo.getWidth(), dimDesc.getWidth());</span>
+<span class="nc" id="L265">		double suppX = x - dimSmall.getWidth();</span>
+<span class="nc bnc" id="L266" title="All 2 branches missed.">		if (suppX &lt; 1)</span>
+<span class="nc" id="L267">			suppX = 1;</span>
 
-<span class="nc" id="L259">		final double y = MathUtils.max(1, dimDesc.getHeight(), dimStereo.getHeight());</span>
-<span class="nc" id="L260">		return new Margins(suppX / 2, suppX / 2, y, y);</span>
+<span class="nc" id="L269">		final double y = MathUtils.max(1, dimDesc.getHeight(), dimStereo.getHeight());</span>
+<span class="nc" id="L270">		return new Margins(suppX / 2, suppX / 2, y, y);</span>
 	}
 
 	private boolean hasSomeHorizontalLinkVisible(Entity leaf, Collection&lt;Link&gt; links) {
-<span class="nc bnc" id="L264" title="All 2 branches missed.">		for (Link link : links)</span>
-<span class="nc bnc" id="L265" title="All 6 branches missed.">			if (link.getLength() == 1 &amp;&amp; link.contains(leaf) &amp;&amp; link.isInvis() == false)</span>
-<span class="nc" id="L266">				return true;</span>
+<span class="nc bnc" id="L274" title="All 2 branches missed.">		for (Link link : links)</span>
+<span class="nc bnc" id="L275" title="All 6 branches missed.">			if (link.getLength() == 1 &amp;&amp; link.contains(leaf) &amp;&amp; link.isInvis() == false)</span>
+<span class="nc" id="L276">				return true;</span>
 
-<span class="nc" id="L268">		return false;</span>
+<span class="nc" id="L278">		return false;</span>
 	}
 
 	private boolean isThereADoubleLink(Entity leaf, Collection&lt;Link&gt; links) {
-<span class="nc" id="L272">		final Set&lt;Entity&gt; others = new HashSet&lt;&gt;();</span>
-<span class="nc bnc" id="L273" title="All 2 branches missed.">		for (Link link : links) {</span>
-<span class="nc bnc" id="L274" title="All 2 branches missed.">			if (link.contains(leaf)) {</span>
-<span class="nc" id="L275">				final Entity other = link.getOther(leaf);</span>
-<span class="nc" id="L276">				final boolean changed = others.add(other);</span>
-<span class="nc bnc" id="L277" title="All 2 branches missed.">				if (changed == false)</span>
-<span class="nc" id="L278">					return true;</span>
+<span class="nc" id="L282">		final Set&lt;Entity&gt; others = new HashSet&lt;&gt;();</span>
+<span class="nc bnc" id="L283" title="All 2 branches missed.">		for (Link link : links) {</span>
+<span class="nc bnc" id="L284" title="All 2 branches missed.">			if (link.contains(leaf)) {</span>
+<span class="nc" id="L285">				final Entity other = link.getOther(leaf);</span>
+<span class="nc" id="L286">				final boolean changed = others.add(other);</span>
+<span class="nc bnc" id="L287" title="All 2 branches missed.">				if (changed == false)</span>
+<span class="nc" id="L288">					return true;</span>
 
 			}
-<span class="nc" id="L281">		}</span>
-<span class="nc" id="L282">		return false;</span>
+<span class="nc" id="L291">		}</span>
+<span class="nc" id="L292">		return false;</span>
 	}
 
 	private boolean hasSomeHorizontalLinkDoubleDecorated(Entity leaf, Collection&lt;Link&gt; links) {
-<span class="nc bnc" id="L286" title="All 2 branches missed.">		for (Link link : links)</span>
-<span class="nc bnc" id="L287" title="All 6 branches missed.">			if (link.getLength() == 1 &amp;&amp; link.contains(leaf) &amp;&amp; link.getType().isDoubleDecorated())</span>
-<span class="nc" id="L288">				return true;</span>
+<span class="nc bnc" id="L296" title="All 2 branches missed.">		for (Link link : links)</span>
+<span class="nc bnc" id="L297" title="All 6 branches missed.">			if (link.getLength() == 1 &amp;&amp; link.contains(leaf) &amp;&amp; link.getType().isDoubleDecorated())</span>
+<span class="nc" id="L298">				return true;</span>
 
-<span class="nc" id="L290">		return false;</span>
+<span class="nc" id="L300">		return false;</span>
 	}
 
 	final public void drawU(UGraphic ug) {
-<span class="fc" id="L294">		ug.draw(new UComment(&quot;entity &quot; + getEntity().getName()));</span>
-<span class="fc" id="L295">		final UGroup group = new UGroup(getEntity().getLocation());</span>
-<span class="fc" id="L296">		group.put(UGroupType.CLASS, &quot;entity&quot;);</span>
-<span class="fc" id="L297">		group.put(UGroupType.ID, &quot;entity_&quot; + getEntity().getName());</span>
-<span class="fc" id="L298">		group.put(UGroupType.DATA_ENTITY, getEntity().getName());</span>
-<span class="fc" id="L299">		group.put(UGroupType.DATA_UID, getEntity().getUid());</span>
-<span class="fc" id="L300">		group.put(UGroupType.DATA_QUALIFIED_NAME, getEntity().getQuark().getQualifiedName());</span>
-<span class="fc" id="L301">		ug.startGroup(group);</span>
+<span class="fc" id="L304">		ug.draw(new UComment(&quot;entity &quot; + getEntity().getName()));</span>
+<span class="fc" id="L305">		final UGroup group = new UGroup(getEntity().getLocation());</span>
+<span class="fc" id="L306">		group.put(UGroupType.CLASS, &quot;entity&quot;);</span>
+<span class="fc" id="L307">		group.put(UGroupType.ID, &quot;entity_&quot; + getEntity().getName());</span>
+<span class="fc" id="L308">		group.put(UGroupType.DATA_ENTITY, getEntity().getName());</span>
+<span class="fc" id="L309">		group.put(UGroupType.DATA_UID, getEntity().getUid());</span>
+<span class="fc" id="L310">		group.put(UGroupType.DATA_QUALIFIED_NAME, getEntity().getQuark().getQualifiedName());</span>
+<span class="fc" id="L311">		ug.startGroup(group);</span>
 
-<span class="fc bfc" id="L303" title="All 2 branches covered.">		if (url != null)</span>
-<span class="fc" id="L304">			ug.startUrl(url);</span>
+<span class="fc bfc" id="L313" title="All 2 branches covered.">		if (url != null)</span>
+<span class="fc" id="L314">			ug.startUrl(url);</span>
 
-<span class="pc bpc" id="L306" title="1 of 2 branches missed.">		if (shapeType == ShapeType.HEXAGON)</span>
-<span class="nc" id="L307">			drawHexagon(ctx.apply(ug));</span>
+<span class="pc bpc" id="L316" title="1 of 2 branches missed.">		if (shapeType == ShapeType.HEXAGON)</span>
+<span class="nc" id="L317">			drawHexagon(ctx.apply(ug));</span>
 
-<span class="fc" id="L309">		asSmall.drawU(ug);</span>
+<span class="fc" id="L319">		asSmall.drawU(ug);</span>
 
-<span class="fc bfc" id="L311" title="All 2 branches covered.">		if (hideText) {</span>
-<span class="fc" id="L312">			final double space = 8;</span>
-<span class="fc" id="L313">			final XDimension2D dimSmall = asSmall.calculateDimension(ug.getStringBounder());</span>
-<span class="fc" id="L314">			final XDimension2D dimDesc = desc.calculateDimension(ug.getStringBounder());</span>
-<span class="fc" id="L315">			final double posx1 = (dimSmall.getWidth() - dimDesc.getWidth()) / 2;</span>
+<span class="fc bfc" id="L321" title="All 2 branches covered.">		if (hideText) {</span>
+<span class="fc" id="L322">			final double space = 8;</span>
+<span class="fc" id="L323">			final XDimension2D dimSmall = asSmall.calculateDimension(ug.getStringBounder());</span>
+<span class="fc" id="L324">			final XDimension2D dimDesc = desc.calculateDimension(ug.getStringBounder());</span>
+<span class="fc" id="L325">			final double posx1 = (dimSmall.getWidth() - dimDesc.getWidth()) / 2;</span>
 
-<span class="fc" id="L317">			UGraphic ugDesc = ug.apply(new UTranslate(posx1, space + dimSmall.getHeight()));</span>
-<span class="fc" id="L318">			ugDesc = UGraphicStencil.create(ugDesc, dimDesc);</span>
-<span class="fc" id="L319">			desc.drawU(ugDesc);</span>
+<span class="fc" id="L327">			UGraphic ugDesc = ug.apply(new UTranslate(posx1, space + dimSmall.getHeight()));</span>
+<span class="fc" id="L328">			ugDesc = UGraphicStencil.create(ugDesc, dimDesc);</span>
+<span class="fc" id="L329">			desc.drawU(ugDesc);</span>
 
-<span class="fc" id="L321">			final XDimension2D dimStereo = stereo.calculateDimension(ug.getStringBounder());</span>
-<span class="fc" id="L322">			final double posx2 = (dimSmall.getWidth() - dimStereo.getWidth()) / 2;</span>
-<span class="fc" id="L323">			stereo.drawU(ug.apply(new UTranslate(posx2, -space - dimStereo.getHeight())));</span>
+<span class="fc" id="L331">			final XDimension2D dimStereo = stereo.calculateDimension(ug.getStringBounder());</span>
+<span class="fc" id="L332">			final double posx2 = (dimSmall.getWidth() - dimStereo.getWidth()) / 2;</span>
+<span class="fc" id="L333">			stereo.drawU(ug.apply(new UTranslate(posx2, -space - dimStereo.getHeight())));</span>
 		}
 
-<span class="fc bfc" id="L326" title="All 2 branches covered.">		if (url != null)</span>
-<span class="fc" id="L327">			ug.closeUrl();</span>
+<span class="fc bfc" id="L336" title="All 2 branches covered.">		if (url != null)</span>
+<span class="fc" id="L337">			ug.closeUrl();</span>
 
-<span class="fc" id="L329">		ug.closeGroup();</span>
-<span class="fc" id="L330">	}</span>
+<span class="fc" id="L339">		ug.closeGroup();</span>
+<span class="fc" id="L340">	}</span>
 
 	private void drawHexagon(UGraphic ug) {
-<span class="nc bnc" id="L333" title="All 2 branches missed.">		if (bibliotekon == null)</span>
-<span class="nc" id="L334">			throw new IllegalStateException();</span>
+<span class="nc bnc" id="L343" title="All 2 branches missed.">		if (bibliotekon == null)</span>
+<span class="nc" id="L344">			throw new IllegalStateException();</span>
 
-<span class="nc" id="L336">		final SvekNode node = bibliotekon.getNode(getEntity());</span>
-<span class="nc" id="L337">		final Shadowable hexagon = node.getPolygon();</span>
-<span class="nc bnc" id="L338" title="All 2 branches missed.">		if (hexagon != null) {</span>
-<span class="nc" id="L339">			hexagon.setDeltaShadow(ctx.getDeltaShadow());</span>
-<span class="nc" id="L340">			ug.draw(hexagon);</span>
+<span class="nc" id="L346">		final SvekNode node = bibliotekon.getNode(getEntity());</span>
+<span class="nc" id="L347">		final Shadowable hexagon = node.getPolygon();</span>
+<span class="nc bnc" id="L348" title="All 2 branches missed.">		if (hexagon != null) {</span>
+<span class="nc" id="L349">			hexagon.setDeltaShadow(ctx.getDeltaShadow());</span>
+<span class="nc" id="L350">			ug.draw(hexagon);</span>
 		}
-<span class="nc" id="L342">	}</span>
+<span class="nc" id="L352">	}</span>
 
 	public ShapeType getShapeType() {
-<span class="fc" id="L345">		return shapeType;</span>
+<span class="fc" id="L355">		return shapeType;</span>
 	}
 
 	// Symbols whose outline is the rectangle of the whole image, apart from its
 	// corners. Interfaces, actors, clouds, databases and the like only fit in it.
 	private static boolean isPaintedAsItsBox(USymbol symbol) {
-<span class="pc bpc" id="L351" title="2 of 14 branches missed.">		return symbol == USymbols.RECTANGLE || symbol == USymbols.COMPONENT2 || symbol == USymbols.COMPONENT_RECTANGLE</span>
+<span class="pc bpc" id="L361" title="2 of 14 branches missed.">		return symbol == USymbols.RECTANGLE || symbol == USymbols.COMPONENT2 || symbol == USymbols.COMPONENT_RECTANGLE</span>
 				|| symbol == USymbols.CARD || symbol == USymbols.AGENT || symbol == USymbols.ARTIFACT
 				|| symbol == USymbols.ARCHIMATE;
 	}
 
 	@Override
 	public double getStraightBorderInset() {
-<span class="fc" id="L358">		return straightBorderInset;</span>
+<span class="fc" id="L368">		return straightBorderInset;</span>
 	}
 
 	@Override
 	public double getOverscanX(StringBounder stringBounder) {
-<span class="nc bnc" id="L363" title="All 2 branches missed.">		if (hideText) {</span>
-<span class="nc" id="L364">			final XDimension2D dimSmall = asSmall.calculateDimension(stringBounder);</span>
-<span class="nc" id="L365">			final XDimension2D dimDesc = desc.calculateDimension(stringBounder);</span>
-<span class="nc" id="L366">			final XDimension2D dimStereo = stereo.calculateDimension(stringBounder);</span>
-<span class="nc" id="L367">			final double posx1 = (dimSmall.getWidth() - dimDesc.getWidth()) / 2;</span>
-<span class="nc" id="L368">			final double posx2 = (dimSmall.getWidth() - dimStereo.getWidth()) / 2;</span>
-<span class="nc" id="L369">			return MathUtils.max(-posx1, -posx2, 0);</span>
+<span class="nc bnc" id="L373" title="All 2 branches missed.">		if (hideText) {</span>
+<span class="nc" id="L374">			final XDimension2D dimSmall = asSmall.calculateDimension(stringBounder);</span>
+<span class="nc" id="L375">			final XDimension2D dimDesc = desc.calculateDimension(stringBounder);</span>
+<span class="nc" id="L376">			final XDimension2D dimStereo = stereo.calculateDimension(stringBounder);</span>
+<span class="nc" id="L377">			final double posx1 = (dimSmall.getWidth() - dimDesc.getWidth()) / 2;</span>
+<span class="nc" id="L378">			final double posx2 = (dimSmall.getWidth() - dimStereo.getWidth()) / 2;</span>
+<span class="nc" id="L379">			return MathUtils.max(-posx1, -posx2, 0);</span>
 		}
-<span class="nc" id="L371">		return 0;</span>
+<span class="nc" id="L381">		return 0;</span>
 	}
 
 	@Override
 	public MagneticBorder getMagneticBorder() {
-<span class="pc bpc" id="L376" title="1 of 2 branches missed.">		if (shapeType == ShapeType.FOLDER)</span>
-<span class="nc" id="L377">			return asSmall.getMagneticBorder();</span>
+<span class="pc bpc" id="L386" title="1 of 2 branches missed.">		if (shapeType == ShapeType.FOLDER)</span>
+<span class="nc" id="L387">			return asSmall.getMagneticBorder();</span>
 //			return new MagneticBorder() {
 //
 //				@Override
@@ -390,7 +400,7 @@ import net.sourceforge.plantuml.utils.MathUtils;
 //					return UTranslate.none();
 //				}
 //			};
-<span class="fc" id="L393">		return new MagneticBorderNone();</span>
+<span class="fc" id="L403">		return new MagneticBorderNone();</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

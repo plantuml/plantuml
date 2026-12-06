@@ -24,7 +24,7 @@
 </ul>
 <div class="tab">
 <h2>Gradle Test Run :test</h2>
-<h1>python/gutter</h1>
+<h1>python/errors</h1>
 <div class="tab-container">
 <ul class="tabLinks">
 <li>
@@ -43,7 +43,7 @@
 <tr>
 <td>
 <div class="infoBox">
-<div class="counter">15</div>
+<div class="counter">20</div>
 <p>tests</p>
 </div>
 </td>
@@ -61,7 +61,7 @@
 </td>
 <td>
 <div class="infoBox duration">
-<div class="counter">0.044s</div>
+<div class="counter">2.026s</div>
 <p>duration</p>
 </div>
 </td>
@@ -91,35 +91,17 @@
 </tr>
 </thead>
 <tr>
-<td class="success">R08.10-procedure-mixed.puml</td>
+<td class="success">R07.10-missing-colon-for-second-line.puml</td>
 <td class="path">testAllPumlFiles()[103][10]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.003s</td>
+<td>0.001s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">R08.11-procedure-recursive.puml</td>
+<td class="success">R07.11-missing-colon-if-unknown-function.puml</td>
 <td class="path">testAllPumlFiles()[103][11]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.003s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">R08.12-procedure-text-body.puml</td>
-<td class="path">testAllPumlFiles()[103][12]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.005s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">R08.13-tab-indentation-rejected.puml</td>
-<td class="path">testAllPumlFiles()[103][13]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -127,7 +109,25 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">R08.14-text-before-any-python.puml</td>
+<td class="success">R07.12-missing-colon-while-operator.puml</td>
+<td class="path">testAllPumlFiles()[103][12]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">R07.13-no-hint-in-a-legacy-diagram.puml</td>
+<td class="path">testAllPumlFiles()[103][13]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">R07.14-no-hint-when-not-python.puml</td>
 <td class="path">testAllPumlFiles()[103][14]</td>
 <td>1</td>
 <td>0</td>
@@ -136,93 +136,138 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">R08.15-text-column0-is-top-level.puml</td>
+<td class="success">R07.15-python-error-in-included-file.puml</td>
 <td class="path">testAllPumlFiles()[103][15]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.002s</td>
+<td>0.001s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">R08.01-blank-line-in-block.puml</td>
+<td class="success">R07.16-recursion-is-catchable.puml</td>
+<td class="path">testAllPumlFiles()[103][16]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.005s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">R07.17-recursion-is-catchable2.puml</td>
+<td class="path">testAllPumlFiles()[103][17]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.004s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">R07.18-runtime-error-line.puml</td>
+<td class="path">testAllPumlFiles()[103][18]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">R07.19-second-line-of-a-block.puml</td>
+<td class="path">testAllPumlFiles()[103][19]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">R07.01-endless-loop-is-stopped.puml</td>
 <td class="path">testAllPumlFiles()[103][1]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.002s</td>
+<td>1.312s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">R08.02-dedent-closes-block.puml</td>
+<td class="success">R07.20-syntax-error-line.puml</td>
+<td class="path">testAllPumlFiles()[103][20]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">R07.02-endless-loop-not-catchable.puml</td>
 <td class="path">testAllPumlFiles()[103][2]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.002s</td>
+<td>0.376s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">R08.03-function-returns-value.puml</td>
+<td class="success">R07.03-endless-loop-not-catchable2.puml</td>
 <td class="path">testAllPumlFiles()[103][3]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.003s</td>
+<td>0.309s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">R08.04-if-else-text.puml</td>
+<td class="success">R07.04-error-after-some-output.puml</td>
 <td class="path">testAllPumlFiles()[103][4]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.003s</td>
+<td>0.002s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">R08.05-loop-enumerate.puml</td>
+<td class="success">R07.05-error-after-some-output2.puml</td>
 <td class="path">testAllPumlFiles()[103][5]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.003s</td>
+<td>0.001s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">R08.06-loop-text.puml</td>
+<td class="success">R07.06-error-in-function-of-earlier-chunk.puml</td>
 <td class="path">testAllPumlFiles()[103][6]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.003s</td>
+<td>0.001s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">R08.07-nested-loops.puml</td>
+<td class="success">R07.07-if-without-colon-is-legacy.puml</td>
 <td class="path">testAllPumlFiles()[103][7]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.003s</td>
+<td>0.001s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">R08.08-procedure-calls-procedure.puml</td>
+<td class="success">R07.08-missing-colon-else.puml</td>
 <td class="path">testAllPumlFiles()[103][8]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.003s</td>
+<td>0.001s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">R08.09-procedure-emit-body.puml</td>
+<td class="success">R07.09-missing-colon-for.puml</td>
 <td class="path">testAllPumlFiles()[103][9]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.003s</td>
+<td>0.001s</td>
 <td class="success">100%</td>
 </tr>
 </table>
@@ -238,7 +283,7 @@
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 9.3.1</a> at Dec 6, 2026, 7:15:45 PM</p>
+<a href="https://www.gradle.org">Gradle 9.3.1</a> at Dec 6, 2026, 7:52:26 PM</p>
 </div>
 </div>
 </body>

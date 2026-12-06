@@ -127,7 +127,7 @@ public class BodyEnhanced1 extends BodyEnhancedAbstract implements TextBlock, Wi
 <span class="fc" id="L127">		urls.clear();</span>
 <span class="fc" id="L128">		final List&lt;TextBlock&gt; blocks = new ArrayList&lt;&gt;();</span>
 
-<span class="pc bpc" id="L130" title="1 of 2 branches missed.">		char separator = lineFirst ? '_' : 0;</span>
+<span class="fc bfc" id="L130" title="All 2 branches covered.">		char separator = lineFirst ? '_' : 0;</span>
 <span class="fc" id="L131">		TextBlock title = null;</span>
 <span class="fc" id="L132">		Display display = null;</span>
 <span class="fc bfc" id="L133" title="All 2 branches covered.">		for (ListIterator&lt;CharSequence&gt; it = rawBody2.iterator(); it.hasNext();) {</span>
@@ -160,7 +160,7 @@ public class BodyEnhanced1 extends BodyEnhancedAbstract implements TextBlock, Wi
 <span class="fc bfc" id="L160" title="All 2 branches covered.">				if (display == null)</span>
 <span class="fc" id="L161">					display = Display.empty();</span>
 <span class="fc" id="L162">				display = display.add(cs);</span>
-<span class="pc bpc" id="L163" title="2 of 4 branches missed.">				if (cs instanceof Member &amp;&amp; ((Member) cs).getUrl() != null)</span>
+<span class="pc bpc" id="L163" title="1 of 4 branches missed.">				if (cs instanceof Member &amp;&amp; ((Member) cs).getUrl() != null)</span>
 <span class="nc" id="L164">					urls.add(((Member) cs).getUrl());</span>
 
 			}

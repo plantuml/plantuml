@@ -83,8 +83,8 @@ import net.sourceforge.plantuml.utils.LineLocation;
 	}
 
 	final public CommandControl isValid(BlocLines lines) {
-<span class="pc bpc" id="L86" title="3 of 4 branches missed.">		if (lines.size() == 2 &amp;&amp; syntaxWithFinalBracket())</span>
-<span class="nc" id="L87">			return isValidBracket(lines);</span>
+<span class="pc bpc" id="L86" title="1 of 4 branches missed.">		if (lines.size() == 2 &amp;&amp; syntaxWithFinalBracket())</span>
+<span class="fc" id="L87">			return isValidBracket(lines);</span>
 
 <span class="pc bpc" id="L89" title="1 of 2 branches missed.">		if (lines.size() != 1)</span>
 <span class="nc" id="L90">			return CommandControl.NOT_OK;</span>
@@ -95,8 +95,8 @@ import net.sourceforge.plantuml.utils.LineLocation;
 <span class="fc" id="L95">		final StringLocated line2 = myTrim2(lines.getFirst());</span>
 <span class="fc bfc" id="L96" title="All 4 branches covered.">		if (syntaxWithFinalBracket() &amp;&amp; line2.getString().endsWith(&quot;{&quot;) == false) {</span>
 <span class="fc" id="L97">			final String vline = lines.getAt(0).getString() + &quot; {&quot;;</span>
-<span class="pc bpc" id="L98" title="1 of 2 branches missed.">			if (isValid(BlocLines.singleString(vline)) == CommandControl.OK)</span>
-<span class="nc" id="L99">				return CommandControl.OK_PARTIAL;</span>
+<span class="fc bfc" id="L98" title="All 2 branches covered.">			if (isValid(BlocLines.singleString(vline)) == CommandControl.OK)</span>
+<span class="fc" id="L99">				return CommandControl.OK_PARTIAL;</span>
 
 <span class="fc" id="L101">			return CommandControl.NOT_OK;</span>
 		}
@@ -109,12 +109,12 @@ import net.sourceforge.plantuml.utils.LineLocation;
 	}
 
 	private CommandControl isValidBracket(BlocLines lines) {
-<span class="nc bnc" id="L112" title="All 2 branches missed.">		if (TeaVM.a())</span>
-<span class="nc bnc" id="L113" title="All 2 branches missed.">			assert lines.size() == 2;</span>
-<span class="nc bnc" id="L114" title="All 2 branches missed.">		if (TeaVM.a())</span>
-<span class="nc bnc" id="L115" title="All 2 branches missed.">			assert syntaxWithFinalBracket();</span>
-<span class="nc bnc" id="L116" title="All 2 branches missed.">		if (myTrim(lines.getAt(1)).equals(&quot;{&quot;) == false)</span>
-<span class="nc" id="L117">			return CommandControl.NOT_OK;</span>
+<span class="pc bpc" id="L112" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
+<span class="pc bpc" id="L113" title="1 of 2 branches missed.">			assert lines.size() == 2;</span>
+<span class="pc bpc" id="L114" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
+<span class="pc bpc" id="L115" title="1 of 2 branches missed.">			assert syntaxWithFinalBracket();</span>
+<span class="pc bpc" id="L116" title="1 of 2 branches missed.">		if (myTrim(lines.getAt(1)).equals(&quot;{&quot;) == false)</span>
+<span class="fc" id="L117">			return CommandControl.NOT_OK;</span>
 
 <span class="nc" id="L119">		final String vline = lines.getAt(0).getString() + &quot; {&quot;;</span>
 <span class="nc" id="L120">		return isValid(BlocLines.singleString(vline));</span>

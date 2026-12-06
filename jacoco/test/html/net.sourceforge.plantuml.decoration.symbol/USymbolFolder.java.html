@@ -144,41 +144,41 @@ public class USymbolFolder extends USymbol {
 	}
 
 	private Margin getMargin() {
-<span class="nc" id="L147">		return new Margin(10, 10 + 10, 10 + 3, 10);</span>
+<span class="fc" id="L147">		return new Margin(10, 10 + 10, 10 + 3, 10);</span>
 	}
 
 	@Override
 	public TextBlock asSmall(final TextBlock title, final TextBlock label, final TextBlock stereotype,
 			final Fashion symbolContext, final HorizontalAlignment stereoAlignment) {
-<span class="nc" id="L153">		Objects.requireNonNull(title);</span>
-<span class="nc" id="L154">		return new TextBlock() {</span>
+<span class="fc" id="L153">		Objects.requireNonNull(title);</span>
+<span class="fc" id="L154">		return new TextBlock() {</span>
 
 			public void drawU(UGraphic ug) {
-<span class="nc" id="L157">				final XDimension2D dim = calculateDimension(ug.getStringBounder());</span>
-<span class="nc" id="L158">				ug = UGraphicStencil.create(ug, dim);</span>
-<span class="nc" id="L159">				ug = symbolContext.apply(ug);</span>
-<span class="nc" id="L160">				final XDimension2D dimTitle = getDimTitle(ug.getStringBounder());</span>
-<span class="nc" id="L161">				drawFolder(ug, dim.getWidth(), dim.getHeight(), dimTitle, symbolContext.getDeltaShadow(),</span>
-<span class="nc" id="L162">						symbolContext.getRoundCorner());</span>
-<span class="nc" id="L163">				final Margin margin = getMargin();</span>
-<span class="nc" id="L164">				final TextBlock tb = TextBlockUtils.mergeTB(stereotype, label, HorizontalAlignment.CENTER);</span>
-<span class="nc bnc" id="L165" title="All 2 branches missed.">				if (showTitle)</span>
-<span class="nc" id="L166">					title.drawU(ug.apply(new UTranslate(4, 3)));</span>
+<span class="fc" id="L157">				final XDimension2D dim = calculateDimension(ug.getStringBounder());</span>
+<span class="fc" id="L158">				ug = UGraphicStencil.create(ug, dim);</span>
+<span class="fc" id="L159">				ug = symbolContext.apply(ug);</span>
+<span class="fc" id="L160">				final XDimension2D dimTitle = getDimTitle(ug.getStringBounder());</span>
+<span class="fc" id="L161">				drawFolder(ug, dim.getWidth(), dim.getHeight(), dimTitle, symbolContext.getDeltaShadow(),</span>
+<span class="fc" id="L162">						symbolContext.getRoundCorner());</span>
+<span class="fc" id="L163">				final Margin margin = getMargin();</span>
+<span class="fc" id="L164">				final TextBlock tb = TextBlockUtils.mergeTB(stereotype, label, HorizontalAlignment.CENTER);</span>
+<span class="fc bfc" id="L165" title="All 2 branches covered.">				if (showTitle)</span>
+<span class="fc" id="L166">					title.drawU(ug.apply(new UTranslate(4, 3)));</span>
 
-<span class="nc" id="L168">				tb.drawU(ug.apply(new UTranslate(margin.getX1(), margin.getY1() + dimTitle.getHeight())));</span>
-<span class="nc" id="L169">			}</span>
+<span class="fc" id="L168">				tb.drawU(ug.apply(new UTranslate(margin.getX1(), margin.getY1() + dimTitle.getHeight())));</span>
+<span class="fc" id="L169">			}</span>
 
 			private XDimension2D getDimTitle(StringBounder stringBounder) {
-<span class="nc bnc" id="L172" title="All 2 branches missed.">				return showTitle ? title.calculateDimension(stringBounder) : new XDimension2D(40, 15);</span>
+<span class="fc bfc" id="L172" title="All 2 branches covered.">				return showTitle ? title.calculateDimension(stringBounder) : new XDimension2D(40, 15);</span>
 			}
 
 			@Fast
 			@Override
 			public XDimension2D calculateDimension(StringBounder stringBounder) {
-<span class="nc" id="L178">				final XDimension2D dimName = getDimTitle(stringBounder);</span>
-<span class="nc" id="L179">				final XDimension2D dimLabel = label.calculateDimension(stringBounder);</span>
-<span class="nc" id="L180">				final XDimension2D dimStereo = stereotype.calculateDimension(stringBounder);</span>
-<span class="nc" id="L181">				return getMargin().addDimension(dimName.mergeTB(dimStereo, dimLabel));</span>
+<span class="fc" id="L178">				final XDimension2D dimName = getDimTitle(stringBounder);</span>
+<span class="fc" id="L179">				final XDimension2D dimLabel = label.calculateDimension(stringBounder);</span>
+<span class="fc" id="L180">				final XDimension2D dimStereo = stereotype.calculateDimension(stringBounder);</span>
+<span class="fc" id="L181">				return getMargin().addDimension(dimName.mergeTB(dimStereo, dimLabel));</span>
 			}
 
 			@Override
