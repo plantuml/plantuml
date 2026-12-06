@@ -1,5 +1,8 @@
 ---
 output: preproc
+# Temporary: the stdlib bundle of the browser engine (classy.min.js) has lost the comment
+# lines of the library, which the JVM keeps as blank lines: the preprocessed text differs
+skip-engines: js, wasm
 ---
 @startuml
 !include <classy/core>

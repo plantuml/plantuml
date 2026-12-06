@@ -1,5 +1,9 @@
 ---
 output: preproc
+# Temporary: in the stdlib .spm of the JVM the bitmap sprites of C4_Context are replaced by
+# references to its sprite channel (sprite $person #c4#c4_context:person), while the stdlib
+# bundle of the browser engine (c4.min.js) keeps the sprite blocks: the preprocessed text differs
+skip-engines: js, wasm
 ---
 @startuml
 !include <C4/C4_Context>
