@@ -231,11 +231,12 @@ public class PlantUMLBrowser {
 		private final int maxSvgSize;
 		private final FileFormat textFormat;
 		private final VegaOptions vega;
+		private final boolean freshDiagramType;
 		private String svg;
 		private Throwable failure;
 
 		private CallbackJob(String[] lines, StringCallback onSuccess, StringCallback onError, boolean darkMode,
-				int maxSvgSize, FileFormat textFormat, VegaOptions vega) {
+				int maxSvgSize, FileFormat textFormat, VegaOptions vega, boolean freshDiagramType) {
 			this.lines = lines;
 			this.onSuccess = onSuccess;
 			this.onError = onError;
@@ -243,6 +244,7 @@ public class PlantUMLBrowser {
 			this.maxSvgSize = maxSvgSize;
 			this.textFormat = textFormat;
 			this.vega = vega;
+			this.freshDiagramType = freshDiagramType;
 		}
 
 		@Override
@@ -250,6 +252,8 @@ public class PlantUMLBrowser {
 			svg = null;
 			failure = null;
 			try {
+				if (freshDiagramType)
+					PSystemBuilderJs.getInstance().reset();
 				if (textFormat == FileFormat.SVG_DETERMINISTIC) {
 					// null: discarded attempt, which is never delivered
 					svg = buildVegaSvg(lines, darkMode, vega);
@@ -355,6 +359,12 @@ public class PlantUMLBrowser {
 	 *                  the output: {@code "svg"} (default), {@code "atxt"} (ASCII
 	 *                  art), {@code "utxt"} (Unicode art) or {@code "preproc"} (the
 	 *                  source after the preprocessor, nothing drawn).
+	 *                  {@code freshDiagramType: true} finds the type of the
+	 *                  diagram as the JVM does, without first trying the type of
+	 *                  the previous diagram (a source valid as several types, such
+	 *                  as packages alone, may otherwise get the type of the
+	 *                  diagram rendered before it): used by the Vega tests, which
+	 *                  render unrelated diagrams one after the other.
 	 */
 	@JSExport
 	public static void renderToString(String[] lines, StringCallback onSuccess, StringCallback onError,
@@ -362,7 +372,7 @@ public class PlantUMLBrowser {
 		final FileFormat format = resolveFormat(options);
 		final VegaOptions vega = format == FileFormat.SVG_DETERMINISTIC ? new VegaOptions(options) : null;
 		RenderQueue.submit(new CallbackJob(lines, onSuccess, onError, isDark(options), resolveMaxSvgSize(options),
-				format, vega));
+				format, vega, isFreshDiagramType(options)));
 	}
 
 	// =========================================================================
@@ -376,6 +386,13 @@ public class PlantUMLBrowser {
 	 */
 	@JSBody(params = "opts", script = "return (opts && opts.dark === true);")
 	private static native boolean isDark(JSObject opts);
+
+	/**
+	 * Extracts the {@code freshDiagramType} boolean property from a JavaScript
+	 * options object ({@code false} when absent).
+	 */
+	@JSBody(params = "opts", script = "return (opts && opts.freshDiagramType === true);")
+	private static native boolean isFreshDiagramType(JSObject opts);
 
 	/**
 	 * Extracts the {@code maxSvgSize} numeric property from a JavaScript options

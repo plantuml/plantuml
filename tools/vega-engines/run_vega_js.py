@@ -121,7 +121,11 @@ def run_test(host, puml, engine, out_dir, keep_source_lines=False):
         return result
     relative = result["file"]
 
-    options = {"smetana": True}
+    # freshDiagramType: the tests run one after the other in the same page, and the
+    # engine would first try the type of the previous diagram (a source of packages
+    # alone is then a description diagram after a description diagram, where the JVM
+    # makes it a class diagram)
+    options = {"smetana": True, "freshDiagramType": True}
     if vc.is_dark(header):
         options["dark"] = True
     try:
