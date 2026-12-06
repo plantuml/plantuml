@@ -55,6 +55,16 @@ endif()
 if (APPLE)
 	add_compile_definitions(_DARWIN_C_SOURCE)
 endif()
+if (WASI)
+	# WebAssembly (WASI preview 1, wasi-sdk), see "WebAssembly (WASI)" in README.md.
+	# The exceptions of TeaVM are setjmp/longjmp: wasi-sdk turns them into Wasm exceptions
+	# (-wasm-enable-sjlj, and libsetjmp when linking), in the standard encoding (exnref):
+	# the legacy one is refused by wasmtime. The runtime of TeaVM includes <sys/mman.h> and
+	# <signal.h>; the patched memory.c and fiber.c call neither mmap nor signals under WASI.
+	# (SHELL: keeps each -mllvm with its argument: CMake removes duplicate options)
+	add_compile_options("SHELL:-mllvm -wasm-enable-sjlj" "SHELL:-mllvm -wasm-use-legacy-eh=false")
+	add_compile_definitions(_WASI_EMULATED_MMAN _WASI_EMULATED_SIGNAL _WASI_EMULATED_PROCESS_CLOCKS)
+endif()
 
 # all.txt lists every generated .c file (all.c is the same set as a single unit)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/all.txt)
@@ -95,6 +105,10 @@ set(BUILD_SHARED_LIBS OFF)
 set(PLUTOVG_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 # Only the embedded fonts: never load system fonts, the output must not depend on the machine
 set(PLUTOVG_DISABLE_FONT_FACE_CACHE_LOAD ON CACHE BOOL "" FORCE)
+if (WASI)
+	# wasi-libc has <threads.h> but no mtx_*: plutovg then uses no mutex (one thread)
+	set(HAVE_THREADS_H OFF CACHE BOOL "" FORCE)
+endif()
 add_subdirectory(native/plutovg)
 
 include(native/embed_font.cmake)
@@ -157,14 +171,14 @@ endforeach()
 message(STATUS "Generated C: ${TEAVM_GEN_GROUPS} groups of files with distinct names")
 
 add_executable(plantuml ${TEAVM_GEN_OBJECTS} native/plantuml_canvas.c native/plantuml_fonts.c native/plantuml_png.c native/plantuml_resources.c
-	native/plantuml_stdin.c native/plantuml_http.c
+	native/plantuml_stdin.c native/plantuml_http.c native/plantuml_wasi.c
 	${RESOURCES_SOURCE} ${FONT_SOURCES})
 target_include_directories(plantuml PRIVATE native)
 
 # HTTP client of !include https://...: WinHTTP on Windows (part of the system), libcurl
 # elsewhere. Without the libcurl development files the executable is still built, but
 # a URL cannot be read (plantuml_http.c then only reports it).
-if (NOT WIN32)
+if (NOT WIN32 AND NOT WASI)
 	find_package(CURL QUIET)
 	if (CURL_FOUND)
 		target_compile_definitions(plantuml PRIVATE PLANTUML_HAVE_CURL)
@@ -182,7 +196,20 @@ if (MSVC)
 elseif (WIN32)
 	target_link_options(plantuml PRIVATE -Wl,--stack,67108864)
 endif()
-if (WIN32)
+if (WASI)
+	# 64 MB of stack in the linear memory, as on Windows. The runtime must give the Wasm
+	# call stack as much (wasmtime: -W max-wasm-stack=67108864), see README.md.
+	target_link_options(plantuml PRIVATE -Wl,-z,stack-size=67108864)
+	# 256 MB of memory from the start (the heap of TeaVM, 64 MB, the stack, the embedded
+	# files, the images of plutovg): Node.js 22 crashes (segmentation fault of V8) when the
+	# module has to grow its memory, as it does with the default initial size (stack and
+	# data only). The memory is reserved, not used: the runtimes commit it page by page.
+	target_link_options(plantuml PRIVATE -Wl,--initial-memory=268435456)
+	# bin/plantuml.wasm, next to (never instead of) the native bin/plantuml
+	set_target_properties(plantuml PROPERTIES SUFFIX ".wasm")
+	target_link_libraries(plantuml plutovg miniz brotlidec m setjmp wasi-emulated-signal
+		wasi-emulated-process-clocks)
+elseif (WIN32)
 	target_link_libraries(plantuml plutovg miniz brotlidec winhttp ws2_32)
 elseif (APPLE)
 	target_link_libraries(plantuml plutovg miniz brotlidec m)

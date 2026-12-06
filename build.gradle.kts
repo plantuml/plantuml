@@ -216,6 +216,8 @@ tasks.matching { it.name == "generateC" }.configureEach {
 copyNativeSources.configure {
 	mustRunAfter("generateC")
 }
+// Patches of the generated C runtime (clone of arrays, WebAssembly/WASI support)
+apply(from = "gradle/teavm-c-patches.gradle.kts")
 
 tasks.compileJava {
 	options.release.set(Integer.parseInt(javacRelease))
