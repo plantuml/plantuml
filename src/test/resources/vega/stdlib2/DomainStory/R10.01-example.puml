@@ -1,5 +1,9 @@
 ---
 output: svg
+# Temporary: the stdlib bundles of the browser engine (<lib>.min.js) write the material sprites
+# in full where the .spm of the JVM refer to them (#material2.1.19#...): the preprocessed source
+# differs, so does the seed, and the id of the <filter> of the back colors
+skip-engines: js, wasm
 ---
 @startuml
 !include <DomainStory/domainStory>
