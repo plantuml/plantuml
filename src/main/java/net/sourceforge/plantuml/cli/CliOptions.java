@@ -144,13 +144,6 @@ public class CliOptions {
 		return new StdrptNull();
 	}
 
-	public int getFtpPort() {
-		final String ftp = flags.getString(CliFlag.FTP);
-		if (ftp == null)
-			return 4242;
-		return Integer.parseInt(ftp);
-	}
-
 	public String getPicowebBindAddress() {
 		final List<Object> list = flags.getList(CliFlag.PICOWEB);
 		// Format: --http-server:port:address

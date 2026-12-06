@@ -74,7 +74,6 @@ import net.sourceforge.plantuml.dot.GraphvizRuntimeEnvironment;
 import net.sourceforge.plantuml.error.PSystemError;
 import net.sourceforge.plantuml.file.FileGroup;
 import net.sourceforge.plantuml.file.SuggestedFile;
-import net.sourceforge.plantuml.ftp.FtpServer;
 import net.sourceforge.plantuml.klimt.awt.PortableImage;
 import net.sourceforge.plantuml.klimt.drawing.svg.SvgGraphics;
 import net.sourceforge.plantuml.klimt.sprite.SpriteGrayLevel;
@@ -137,13 +136,9 @@ public class Run {
 						.setDotExecutable(StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(v));
 			}
 
-			if (option.flags.isTrue(CliFlag.FTP)) {
-				if (TeaVM.isC())
-					notAvailableInC("The FTP server (--ftp-server)");
-				else
-					goFtp(option);
-				return;
-			}
+			if (option.isTrue(CliFlag.FTP))
+				throw new CliParsingException(CliFlag.FTP,
+						"the FTP server has been removed from PlantUML, use --http-server instead");
 
 			final List<String> remainingArgs = option.flags.getRemainingArgs();
 
@@ -589,13 +584,6 @@ public class Run {
 				return sb.toString();
 
 		return sb.toString();
-	}
-
-	private static void goFtp(CliOptions option) throws IOException {
-		final int ftpPort = option.getFtpPort();
-		System.err.println("ftpPort=" + ftpPort);
-		final FtpServer ftpServer = new FtpServer(ftpPort, option.getFileFormatOption().getFileFormat());
-		ftpServer.go();
 	}
 
 	private static void goPicoweb(CliOptions option) throws IOException {

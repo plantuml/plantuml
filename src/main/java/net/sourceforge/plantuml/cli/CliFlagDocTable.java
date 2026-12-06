@@ -129,8 +129,6 @@ final class CliFlagDocTable {
 			return "Print the list of PlantUML language keywords";
 		case GRAPHVIZ_DOT:
 			return "Specify the path to the Graphviz 'dot' executable";
-		case FTP:
-			return "Start a local FTP server for diagram rendering (rarely used)";
 		case OUTPUT_DIR:
 			return "Generate output files in the specified directory";
 		case OVERWRITE:
@@ -340,8 +338,6 @@ final class CliFlagDocTable {
 		case LANGUAGE:
 			return 1;
 		case GRAPHVIZ_DOT:
-			return 1;
-		case FTP:
 			return 1;
 		case OUTPUT_DIR:
 			return 1;

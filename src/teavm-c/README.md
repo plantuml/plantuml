@@ -19,7 +19,7 @@ compile (and links nothing of) it. The flags exist and are parsed as on the JVM,
 but they only print "... is not available in the C build":
 
 - the GUI (it is also what `plantuml` without arguments would start on the
-  JVM: the C build prints the help instead), `--ftp-server`, `--http-server`,
+  JVM: the C build prints the help instead), `--http-server`,
   `--clipboard`, `-printfonts`, `-license`, the statistics, `--encode-sprite`,
   `--check-graphviz` (there is no Graphviz: Smetana computes the layout);
 - the output formats other than SVG, PNG, text (`-ttxt`, `-tutxt`) and `--preproc`

@@ -194,7 +194,8 @@ public enum CliFlag {
 	GRAPHVIZ_DOT("--dot-path", aliases(DEPRECATED("-graphvizdot"), DEPRECATED("-graphviz_dot")),
 			Arity.BINARY_NEXT_ARGUMENT_VALUE),
 
-	@CliFlagDoc(value = "Start a local FTP server for diagram rendering (rarely used)", level = 1)
+	// The FTP server has been removed: the flag is kept, undocumented, only to
+	// tell the user so instead of taking it as a file name.
 	FTP("--ftp-server", aliases(DEPRECATED("-ftp")), Arity.UNARY_OPTIONAL_COLON),
 
 	// Output control
