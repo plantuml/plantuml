@@ -49,14 +49,14 @@
       <text fill="#000" font-size="13" textLength="55.575" x="39.225" y="215.111">circle start</text>
     </g>
     <g class="message" data-entity-1="part1" data-entity-2="part2" data-source-line="9" id="msg4">
-      <line style="stroke:#181818;stroke-width:2;" x1="28.225" x2="38.225" y1="292" y2="302"/>
-      <line style="stroke:#181818;stroke-width:2;" x1="28.225" x2="38.225" y1="302" y2="292"/>
+      <line style="stroke:#181818;stroke-width:2;" x1="28.225" x2="38.225" y1="290.414" y2="300.414"/>
+      <line style="stroke:#181818;stroke-width:2;" x1="28.225" x2="38.225" y1="300.414" y2="290.414"/>
       <polygon fill="#181818" points="155.522,339.596,163.344,347,152.573,347.033,157.766,344.789" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <line style="stroke:#181818;stroke-width:1;" x1="37.225" x2="163.344" y1="297" y2="347"/>
       <text fill="#000" font-size="13" textLength="56.225" x="49.225" y="292.111">cross start</text>
     </g>
     <g class="message" data-entity-1="part1" data-entity-2="part2" data-source-line="10" id="msg5">
-      <polygon fill="#181818" points="43.995,373.967,33.225,374,41.047,381.404,38.803,376.211" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <polygon fill="#181818" points="43.995,372.381,33.225,372.414,41.047,379.818,38.803,374.625" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <polygon fill="#181818" points="155.522,416.596,163.344,424,152.573,424.033,157.766,421.789" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <line style="stroke:#181818;stroke-width:1;" x1="37.225" x2="163.344" y1="374" y2="424"/>
       <text fill="#000" font-size="13" textLength="25.269" x="49.225" y="369.111">both</text>
@@ -109,8 +109,8 @@
       <text fill="#000" font-size="13" textLength="78.813" x="49.225" y="985.111">circle both way</text>
     </g>
     <g class="message" data-entity-1="part1" data-entity-2="part2" data-source-line="20" id="msg14">
-      <line style="stroke:#181818;stroke-width:2;" x1="28.225" x2="38.225" y1="1062" y2="1072"/>
-      <line style="stroke:#181818;stroke-width:2;" x1="28.225" x2="38.225" y1="1072" y2="1062"/>
+      <line style="stroke:#181818;stroke-width:2;" x1="28.225" x2="38.225" y1="1060.414" y2="1070.414"/>
+      <line style="stroke:#181818;stroke-width:2;" x1="28.225" x2="38.225" y1="1070.414" y2="1060.414"/>
       <line style="stroke:#181818;stroke-width:2;" x1="158.344" x2="168.344" y1="1112" y2="1122"/>
       <line style="stroke:#181818;stroke-width:2;" x1="158.344" x2="168.344" y1="1122" y2="1112"/>
       <line style="stroke:#181818;stroke-width:1;" x1="37.225" x2="163.344" y1="1067" y2="1117"/>
@@ -136,8 +136,8 @@
       <text fill="#000" font-size="13" textLength="78.812" x="39.225" y="1293.111">top slash circle</text>
     </g>
     <g class="message" data-entity-1="part1" data-entity-2="part2" data-source-line="24" id="msg18">
-      <line style="stroke:#181818;stroke-width:2;" x1="28.225" x2="38.225" y1="1370" y2="1380"/>
-      <line style="stroke:#181818;stroke-width:2;" x1="28.225" x2="38.225" y1="1380" y2="1370"/>
+      <line style="stroke:#181818;stroke-width:2;" x1="28.225" x2="38.225" y1="1368.414" y2="1378.414"/>
+      <line style="stroke:#181818;stroke-width:2;" x1="28.225" x2="38.225" y1="1378.414" y2="1368.414"/>
       <ellipse cx="164.844" cy="1424.25" fill="#000" rx="4" ry="4" style="stroke:#181818;stroke-width:1.5;"/>
       <polygon fill="#181818" points="150.022,1415.416,157.844,1422.82,147.073,1422.853,152.266,1420.608" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <line style="stroke:#181818;stroke-width:1;" x1="37.225" x2="163.344" y1="1375" y2="1425"/>
