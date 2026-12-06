@@ -432,12 +432,7 @@ def main(argv=None):
     lines += ["", "Time: %.1fs" % (time.time() - started)]
     head = len(lines)
     lines.append("")
-    for label, status in (("Passed", PASS), ("Failed", FAIL), ("Crashed", ERROR), ("Timeout", TIMEOUT)):
-        selected = [r for r in results if r["status"] == status]
-        if selected:
-            lines.append("%s:" % label)
-            lines += ["  - %s%s" % (r["file"], "" if status == PASS else "  " + r["message"][:120]) for r in selected]
-            lines.append("")
+    lines += vc.failure_lines(results)
     if png_bad:
         lines.append("PNG problems:")
         lines += ["  - %s  [%s] %s" % (r["file"], r["png"]["status"], r["png"]["message"][:120]) for r in png_bad]

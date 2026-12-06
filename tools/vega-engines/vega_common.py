@@ -364,3 +364,20 @@ def is_blocking(result):
     """A failure that makes the run fail: FAIL, ERROR or TIMEOUT, without allow-failure."""
     return result["status"] in FAILURES and not result.get("allow_failure")
 
+
+def failure_lines(results):
+    """The lines of summary.txt that list the tests that did not pass, with their message.
+    The passed and skipped tests are left out: they are counted above, and listing
+    some 1500 of them hides the failures (report.json still has every test)."""
+    lines = []
+    for label, status in (("Failed", FAIL), ("Errors", ERROR), ("Timeout", TIMEOUT)):
+        selected = [r for r in results if r["status"] == status]
+        if selected:
+            lines.append("%s:" % label)
+            for r in selected:
+                note = "" if is_blocking(r) else "  (allow-failure)"
+                lines.append("  - %s%s  %s" % (r["file"], note, r.get("message", "")[:120]))
+            lines.append("")
+    if not lines:
+        lines = ["No failed test.", ""]
+    return lines

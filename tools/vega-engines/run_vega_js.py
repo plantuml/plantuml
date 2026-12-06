@@ -251,10 +251,10 @@ def main(argv=None):
     summary = ["Engine: %s, %d tests in %.1f s" % (args.engine, len(results), time.time() - start),
                "  " + ", ".join("%s: %d" % (k, counts[k]) for k in sorted(counts)),
                "  blocking failures: %d%s" % (len(blocking), " (--report-only: not counted)" if args.report_only else "")]
-    summary += ["    %-8s %s" % (r["status"].upper(), r["file"]) for r in blocking]
+    summary += [""] + vc.failure_lines(results)
     print("\n" + "\n".join(summary))
 
-    (out_dir / "summary.txt").write_text("\n".join(summary) + "\n", encoding="utf-8")
+    (out_dir / "summary.txt").write_text("\n".join(summary), encoding="utf-8")
     (out_dir / "report.json").write_text(json.dumps(
         [{k: v for k, v in r.items() if k != "diff"} for r in results], indent=1), encoding="utf-8")
     if args.diff:
