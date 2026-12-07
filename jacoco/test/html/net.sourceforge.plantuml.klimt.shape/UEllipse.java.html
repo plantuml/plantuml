@@ -92,15 +92,15 @@ public class UEllipse extends AbstractShadowable implements UShapeSized {
 	}
 
 	public double getStartingX(double y) {
-<span class="nc" id="L95">		y = y / height * 2;</span>
-<span class="nc" id="L96">		final double x = 1 - Math.sqrt(1 - (y - 1) * (y - 1));</span>
-<span class="nc" id="L97">		return x * width / 2;</span>
+<span class="fc" id="L95">		y = y / height * 2;</span>
+<span class="fc" id="L96">		final double x = 1 - Math.sqrt(1 - (y - 1) * (y - 1));</span>
+<span class="fc" id="L97">		return x * width / 2;</span>
 	}
 
 	public double getEndingX(double y) {
-<span class="nc" id="L101">		y = y / height * 2;</span>
-<span class="nc" id="L102">		final double x = 1 + Math.sqrt(1 - (y - 1) * (y - 1));</span>
-<span class="nc" id="L103">		return x * width / 2;</span>
+<span class="fc" id="L101">		y = y / height * 2;</span>
+<span class="fc" id="L102">		final double x = 1 + Math.sqrt(1 - (y - 1) * (y - 1));</span>
+<span class="fc" id="L103">		return x * width / 2;</span>
 	}
 
 	public XPoint2D getPointAtAngle(double alpha) {

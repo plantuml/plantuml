@@ -61,9 +61,9 @@ public class CommandCreoleSpace implements Command {
 
 	@Override
 	public int matchingSize(String line, int pos) {
-<span class="nc" id="L64">		final Matcher2 m = pattern.matcher(line, pos);</span>
-<span class="nc bnc" id="L65" title="All 2 branches missed.">		if (m.find() == false)</span>
-<span class="nc" id="L66">			return 0;</span>
+<span class="fc" id="L64">		final Matcher2 m = pattern.matcher(line, pos);</span>
+<span class="pc bpc" id="L65" title="1 of 2 branches missed.">		if (m.find() == false)</span>
+<span class="fc" id="L66">			return 0;</span>
 
 <span class="nc" id="L68">		return m.group(1).length();</span>
 	}

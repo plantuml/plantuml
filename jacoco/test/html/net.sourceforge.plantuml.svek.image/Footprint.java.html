@@ -100,21 +100,21 @@ public class Footprint {
 <span class="fc" id="L100">			final double y = getTranslate().getDy();</span>
 <span class="fc bfc" id="L101" title="All 2 branches covered.">			if (shape instanceof UText) {</span>
 <span class="fc" id="L102">				drawText(x, y, (UText) shape);</span>
-<span class="pc bpc" id="L103" title="1 of 2 branches missed.">			} else if (shape instanceof UHorizontalLine) {</span>
+<span class="fc bfc" id="L103" title="All 2 branches covered.">			} else if (shape instanceof UHorizontalLine) {</span>
 				// Definitively a Horizontal line
 //				line.drawTitleInternalForFootprint(this, x, y);
 <span class="pc bpc" id="L106" title="1 of 2 branches missed.">			} else if (shape instanceof ULine) {</span>
 				// Probably a Horizontal line
 <span class="pc bpc" id="L108" title="1 of 2 branches missed.">			} else if (shape instanceof UImage) {</span>
 <span class="nc" id="L109">				drawImage(x, y, (UImage) shape);</span>
-<span class="pc bpc" id="L110" title="1 of 2 branches missed.">			} else if (shape instanceof UPath) {</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">			} else if (shape instanceof UPath) {</span>
 <span class="fc" id="L111">				drawPath(x, y, (UPath) shape);</span>
-<span class="nc bnc" id="L112" title="All 2 branches missed.">			} else if (shape instanceof URectangle) {</span>
+<span class="pc bpc" id="L112" title="1 of 2 branches missed.">			} else if (shape instanceof URectangle) {</span>
 <span class="nc" id="L113">				drawRectangle(x, y, (URectangle) shape);</span>
-<span class="nc bnc" id="L114" title="All 2 branches missed.">			} else if (shape instanceof UEllipse) {</span>
+<span class="pc bpc" id="L114" title="1 of 2 branches missed.">			} else if (shape instanceof UEllipse) {</span>
 <span class="nc" id="L115">				drawEllipse(x, y, (UEllipse) shape);</span>
-<span class="nc bnc" id="L116" title="All 2 branches missed.">			} else if (shape instanceof UEmpty) {</span>
-<span class="nc" id="L117">				drawEmpty(x, y, (UEmpty) shape);</span>
+<span class="pc bpc" id="L116" title="1 of 2 branches missed.">			} else if (shape instanceof UEmpty) {</span>
+<span class="fc" id="L117">				drawEmpty(x, y, (UEmpty) shape);</span>
 			} else {
 <span class="nc" id="L119">				throw new UnsupportedOperationException(shape.getClass().toString());</span>
 			}
@@ -161,9 +161,9 @@ public class Footprint {
 <span class="nc" id="L161">		}</span>
 
 		private void drawEmpty(double x, double y, UEmpty rect) {
-<span class="nc" id="L164">			addPoint(x, y);</span>
-<span class="nc" id="L165">			addPoint(x + rect.getWidth(), y + rect.getHeight());</span>
-<span class="nc" id="L166">		}</span>
+<span class="fc" id="L164">			addPoint(x, y);</span>
+<span class="fc" id="L165">			addPoint(x + rect.getWidth(), y + rect.getHeight());</span>
+<span class="fc" id="L166">		}</span>
 	}
 
 	public ContainingEllipse getEllipse(UDrawable drawable, double alpha) {

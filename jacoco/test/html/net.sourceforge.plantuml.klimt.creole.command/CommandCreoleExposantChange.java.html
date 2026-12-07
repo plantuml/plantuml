@@ -70,10 +70,10 @@ public class CommandCreoleExposantChange implements Command {
 
 	@Override
 	public int matchingSize(String line, int pos) {
-<span class="nc" id="L73">		final UMatcher matcher = ubrex.match(line, pos);</span>
-<span class="nc" id="L74">		final List&lt;String&gt; value = matcher.findValuesByKey(&quot;V&quot;);</span>
-<span class="nc bnc" id="L75" title="All 2 branches missed.">		if (value.size() == 0)</span>
-<span class="nc" id="L76">			return 0;</span>
+<span class="fc" id="L73">		final UMatcher matcher = ubrex.match(line, pos);</span>
+<span class="fc" id="L74">		final List&lt;String&gt; value = matcher.findValuesByKey(&quot;V&quot;);</span>
+<span class="pc bpc" id="L75" title="1 of 2 branches missed.">		if (value.size() == 0)</span>
+<span class="fc" id="L76">			return 0;</span>
 <span class="nc" id="L77">		return value.get(0).length();</span>
 	}
 

@@ -58,10 +58,10 @@ public class Circle {
 <span class="fc" id="L58">	}</span>
 
 	public static Circle getCircle(XPoint2D p1, XPoint2D p2, XPoint2D p3) {
-<span class="pc bpc" id="L61" title="1 of 2 branches missed.">		if (p3.getY() != p2.getY()) {</span>
+<span class="fc bfc" id="L61" title="All 2 branches covered.">		if (p3.getY() != p2.getY()) {</span>
 <span class="fc" id="L62">			return new Circle(p1, p2, p3);</span>
 		}
-<span class="nc" id="L64">		return new Circle(p2, p1, p3);</span>
+<span class="fc" id="L64">		return new Circle(p2, p1, p3);</span>
 	}
 
 <span class="fc" id="L67">	private Circle(XPoint2D p1, XPoint2D p2, XPoint2D p3) {</span>

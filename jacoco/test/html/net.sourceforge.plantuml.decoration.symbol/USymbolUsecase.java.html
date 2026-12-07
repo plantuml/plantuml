@@ -147,43 +147,43 @@ class USymbolUsecase extends USymbol {
 <span class="fc" id="L147">		}</span>
 
 		private double getNormalized(double y) {
-<span class="nc bnc" id="L150" title="All 2 branches missed.">			if (y &lt; yTheoricalPosition)</span>
+<span class="pc bpc" id="L150" title="1 of 2 branches missed.">			if (y &lt; yTheoricalPosition)</span>
 <span class="nc" id="L151">				throw new IllegalArgumentException();</span>
 
-<span class="nc" id="L153">			y = y - yTheoricalPosition;</span>
-<span class="nc bnc" id="L154" title="All 2 branches missed.">			if (y &gt; ellipse.getHeight())</span>
+<span class="fc" id="L153">			y = y - yTheoricalPosition;</span>
+<span class="pc bpc" id="L154" title="1 of 2 branches missed.">			if (y &gt; ellipse.getHeight())</span>
 <span class="nc" id="L155">				throw new IllegalArgumentException();</span>
 
-<span class="nc" id="L157">			return y;</span>
+<span class="fc" id="L157">			return y;</span>
 		}
 
 		private double getStartingXInternal(double y) {
-<span class="nc" id="L161">			return startingX + ellipse.getStartingX(getNormalized(y));</span>
+<span class="fc" id="L161">			return startingX + ellipse.getStartingX(getNormalized(y));</span>
 		}
 
 		private double getEndingXInternal(double y) {
-<span class="nc" id="L165">			return startingX + ellipse.getEndingX(getNormalized(y));</span>
+<span class="fc" id="L165">			return startingX + ellipse.getEndingX(getNormalized(y));</span>
 		}
 
 		private Stencil getStencil2(UTranslate translate) {
-<span class="nc" id="L169">			final double dy = translate.getDy();</span>
-<span class="nc" id="L170">			return new Stencil() {</span>
+<span class="fc" id="L169">			final double dy = translate.getDy();</span>
+<span class="fc" id="L170">			return new Stencil() {</span>
 
 				public double getStartingX(StringBounder stringBounder, double y) {
-<span class="nc" id="L173">					return getStartingXInternal(y + dy);</span>
+<span class="fc" id="L173">					return getStartingXInternal(y + dy);</span>
 				}
 
 				public double getEndingX(StringBounder stringBounder, double y) {
-<span class="nc" id="L177">					return getEndingXInternal(y + dy);</span>
+<span class="fc" id="L177">					return getEndingXInternal(y + dy);</span>
 				}
 			};
 		}
 
 		@Override
 		protected void drawHline(UGraphic ug, UHorizontalLine line, UTranslate translate) {
-<span class="nc" id="L184">			final UStroke stroke = UStroke.withThickness(1.5);</span>
-<span class="nc" id="L185">			line.drawLineInternal(ug.apply(translate), getStencil2(translate), 0, stroke);</span>
-<span class="nc" id="L186">		}</span>
+<span class="fc" id="L184">			final UStroke stroke = UStroke.withThickness(1.5);</span>
+<span class="fc" id="L185">			line.drawLineInternal(ug.apply(translate), getStencil2(translate), 0, stroke);</span>
+<span class="fc" id="L186">		}</span>
 
 	}
 
