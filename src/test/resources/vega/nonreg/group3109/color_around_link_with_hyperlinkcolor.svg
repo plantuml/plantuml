@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="118px" preserveAspectRatio="none" style="width:153px;height:118px;background:#FFFFFF;" version="1.1" viewBox="0 0 153 118" width="153px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--class A-->
+    <g class="entity" data-qualified-name="A" data-source-line="3" id="ent0001">
+      <rect fill="#F1F1F1" height="90" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="130.913" x="6" y="12"/>
+      <ellipse cx="62.525" cy="28" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="57.525" y="33">C</text>
+      <text fill="#000" font-size="14" x="83.025" y="31.889">A</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="135.913" y1="44" y2="44"/>
+      <a href="http://schema.org/email" target="_top" title="http://schema.org/email" xlink:actuate="onRequest" xlink:href="http://schema.org/email" xlink:show="new" xlink:title="http://schema.org/email" xlink:type="simple">
+        <text fill="#00F" font-size="14" textLength="86.362" x="12" y="58.889">schema:email</text>
+      </a>
+      <text fill="#00F" font-size="14" textLength="32.55" x="98.362" y="58.889">"info"</text>
+      <a href="http://schema.org/name" target="_top" title="http://schema.org/name" xlink:actuate="onRequest" xlink:href="http://schema.org/name" xlink:show="new" xlink:title="http://schema.org/name" xlink:type="simple">
+        <text fill="#008000" font-size="14" textLength="87.85" x="12" y="72.889">schema:name</text>
+      </a>
+      <a href="http://schema.org/id" target="_top" title="http://schema.org/id" xlink:actuate="onRequest" xlink:href="http://schema.org/id" xlink:show="new" xlink:title="http://schema.org/id" xlink:type="simple">
+        <text fill="#000" font-size="14" textLength="63.787" x="12" y="86.889">schema:id</text>
+      </a>
+      <text fill="#000" font-size="14" textLength="29.662" x="75.788" y="86.889">plain</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="135.913" y1="94" y2="94"/>
+    </g>
+  </g>
+</svg>

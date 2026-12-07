@@ -1,0 +1,12 @@
+---
+output: svg
+---
+@startuml
+skinparam HyperlinkColor black
+skinparam HyperlinkUnderline false
+class A {
+  {field} <color:blue>[[http://schema.org/email schema:email]] "info"</color>
+  {field} <font color=green>[[http://schema.org/name schema:name]]</font>
+  {field} [[http://schema.org/id schema:id]] plain
+}
+@enduml

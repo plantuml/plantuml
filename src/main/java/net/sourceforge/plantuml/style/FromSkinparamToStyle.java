@@ -259,7 +259,9 @@ public class FromSkinparamToStyle {
 
 		// addConvert("lifelineStrategy", PName.LineStyle, SName.lifeLine);
 		addConvert("wrapWidth", PName.MaximumWidth, SName.element);
-		addConvert("HyperlinkUnderline", PName.HyperlinkUnderlineThickness, SName.element);
+		// root, like hyperlinkColor: under element only, title, legend, header, footer
+		// and caption kept their underline (issue #3109)
+		addConvert("HyperlinkUnderline", PName.HyperlinkUnderlineThickness, SName.root);
 		addConvert("StereotypeAlignment", PName.HorizontalAlignment, SName.stereotype);
 
 		addConvert("stereotypeABackgroundColor", PName.BackGroundColor, SName.spotAbstractClass);

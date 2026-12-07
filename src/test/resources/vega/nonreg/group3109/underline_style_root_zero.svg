@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="139px" preserveAspectRatio="none" style="width:127px;height:139px;background:#FFFFFF;" version="1.1" viewBox="0 0 127 139" width="127px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--class A-->
+    <g class="entity" data-qualified-name="A" data-source-line="4" id="ent0001">
+      <rect fill="#F1F1F1" height="62" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="41.363" x="6" y="12"/>
+      <ellipse cx="21" cy="28" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="16" y="33">C</text>
+      <text fill="#000" font-size="14" x="35" y="31.889">A</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="46.363" y1="44" y2="44"/>
+      <a href="http://x.org" target="_top" title="http://x.org" xlink:actuate="onRequest" xlink:href="http://x.org" xlink:show="new" xlink:title="http://x.org" xlink:type="simple">
+        <text fill="#00F" font-size="14" textLength="25.725" x="12" y="58.889">field</text>
+      </a>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="46.363" y1="66" y2="66"/>
+    </g>
+    <g class="entity" data-qualified-name="GMN2" data-source-line="7" id="ent0003">
+      <path d="M65.5,31 L65.5,39 L47.328,43 L65.5,47 L65.5,54 A0,0 0 0 0 65.5,54 L111.769,54 A0,0 0 0 0 111.769,54 L111.769,41 L101.769,31 L65.5,31 A0,0 0 0 0 65.5,31" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+      <path d="M101.769,31 L101.769,41 L111.769,41 L101.769,31" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+      <a href="http://x.org" target="_top" title="http://x.org" xlink:actuate="onRequest" xlink:href="http://x.org" xlink:show="new" xlink:title="http://x.org" xlink:type="simple">
+        <text fill="#00F" font-size="13" textLength="25.269" x="71.5" y="46.111">note</text>
+      </a>
+    </g>
+    <g class="legend" data-source-line="8">
+      <rect fill="#DDD" height="24" rx="7.5" ry="7.5" style="stroke:#000;stroke-width:1;" width="52.087" x="34.206" y="96"/>
+      <a href="http://x.org" target="_top" title="http://x.org" xlink:actuate="onRequest" xlink:href="http://x.org" xlink:show="new" xlink:title="http://x.org" xlink:type="simple">
+        <text fill="#00F" font-size="14" textLength="42.087" x="39.206" y="111.889">legend</text>
+      </a>
+    </g>
+  </g>
+</svg>

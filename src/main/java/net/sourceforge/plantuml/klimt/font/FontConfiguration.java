@@ -211,7 +211,10 @@ public class FontConfiguration {
 
 	public static FontConfiguration create(ISkinParam skinParam, Style style, Colors colors) {
 		final HColor hyperlinkColor = style.value(PName.HyperLinkColor).asColor(skinParam.getIHtmlColorSet());
-		final UStroke hyperlinkUnderlineStroke = skinParam.useUnderlineForHyperlink();
+		// From the style, not from skinParam.useUnderlineForHyperlink(): the skinparam
+		// is converted into the style anyway, and reading only the skinparam made
+		// <style> HyperlinkUnderlineThickness 0 ignored on class members (issue #3109)
+		final UStroke hyperlinkUnderlineStroke = style.getHyperlinkUnderlineStroke();
 		HColor color = colors == null ? null : colors.getColor(ColorType.TEXT);
 		if (color == null)
 			color = style.value(PName.FontColor).asColor(skinParam.getIHtmlColorSet());
@@ -250,6 +253,18 @@ public class FontConfiguration {
 	private FontConfiguration withHyperlink() {
 		return new FontConfiguration(styles, motherFont, motherColor, currentFont, hyperlinkColor, extendedColor,
 				fontPosition, svgAttributes, hyperlinkColor, hyperlinkUnderlineStroke, tabSize);
+	}
+
+	/**
+	 * Changes the text color as an explicit inline {@code <color>} (or
+	 * {@code <font color>}) does: a hyperlink written inside that span takes the
+	 * same color, instead of the diagram-wide {@code HyperlinkColor}. A plain
+	 * {@link #changeColor(HColor)} (style, stereotype, background adjustment...)
+	 * keeps the hyperlink color untouched (issue #3109).
+	 */
+	public FontConfiguration changeColorIncludingHyperlink(HColor newHtmlColor) {
+		return new FontConfiguration(styles, motherFont, motherColor, currentFont, newHtmlColor, extendedColor,
+				fontPosition, svgAttributes, newHtmlColor, hyperlinkUnderlineStroke, tabSize);
 	}
 
 	public FontConfiguration changeColor(HColor newHtmlColor) {

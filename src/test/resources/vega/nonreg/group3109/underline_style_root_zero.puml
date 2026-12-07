@@ -1,0 +1,15 @@
+---
+output: svg
+---
+@startuml
+<style>
+root { HyperlinkUnderlineThickness 0 }
+</style>
+class A {
+  [[http://x.org field]]
+}
+note right of A : [[http://x.org note]]
+legend
+  [[http://x.org legend]]
+end legend
+@enduml

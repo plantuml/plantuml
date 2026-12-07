@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="213px" preserveAspectRatio="none" style="width:83px;height:213px;background:#FFFFFF;" version="1.1" viewBox="0 0 83 213" width="83px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="header" data-source-line="3">
+      <a href="http://x.org" target="_top" title="http://x.org" xlink:actuate="onRequest" xlink:href="http://x.org" xlink:show="new" xlink:title="http://x.org" xlink:type="simple">
+        <text fill="#00F" font-size="10" textLength="31.125" x="44.962" y="7.778">header</text>
+      </a>
+    </g>
+    <g class="title" data-source-line="2">
+      <a href="http://x.org" target="_top" title="http://x.org" xlink:actuate="onRequest" xlink:href="http://x.org" xlink:show="new" xlink:title="http://x.org" xlink:type="simple">
+        <text fill="#00F" font-size="14" font-weight="700" textLength="21.787" x="27.15" y="31.889">title</text>
+      </a>
+    </g>
+    <!--class A-->
+    <g class="entity" data-qualified-name="A" data-source-line="6" id="ent0001">
+      <rect fill="#F1F1F1" height="62" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="41.363" x="16.044" y="58"/>
+      <ellipse cx="31.044" cy="74" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="26.044" y="79">C</text>
+      <text fill="#000" font-size="14" x="45.044" y="77.889">A</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="17.044" x2="56.406" y1="90" y2="90"/>
+      <a href="http://x.org" target="_top" title="http://x.org" xlink:actuate="onRequest" xlink:href="http://x.org" xlink:show="new" xlink:title="http://x.org" xlink:type="simple">
+        <text fill="#00F" font-size="14" textLength="25.725" x="22.044" y="104.889">field</text>
+      </a>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="17.044" x2="56.406" y1="112" y2="112"/>
+    </g>
+    <g class="legend" data-source-line="9">
+      <rect fill="#DDD" height="24" rx="7.5" ry="7.5" style="stroke:#000;stroke-width:1;" width="52.087" x="12" y="142"/>
+      <a href="http://x.org" target="_top" title="http://x.org" xlink:actuate="onRequest" xlink:href="http://x.org" xlink:show="new" xlink:title="http://x.org" xlink:type="simple">
+        <text fill="#00F" font-size="14" textLength="42.087" x="17" y="157.889">legend</text>
+      </a>
+    </g>
+    <g class="caption" data-source-line="5">
+      <a href="http://x.org" target="_top" title="http://x.org" xlink:actuate="onRequest" xlink:href="http://x.org" xlink:show="new" xlink:title="http://x.org" xlink:type="simple">
+        <text fill="#00F" font-size="14" textLength="45.15" x="15.469" y="190.889">caption</text>
+      </a>
+    </g>
+    <g class="footer" data-source-line="4">
+      <a href="http://x.org" target="_top" title="http://x.org" xlink:actuate="onRequest" xlink:href="http://x.org" xlink:show="new" xlink:title="http://x.org" xlink:type="simple">
+        <text fill="#00F" font-size="10" textLength="25.5" x="25.294" y="203.778">footer</text>
+      </a>
+    </g>
+  </g>
+</svg>

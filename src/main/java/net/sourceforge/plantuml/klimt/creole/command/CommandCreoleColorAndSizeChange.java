@@ -100,7 +100,7 @@ public class CommandCreoleColorAndSizeChange implements Command {
 			if (m.group(3) != null) {
 				final String s = m.group(3);
 				final HColor color = HColorSet.instance().getColor(s);
-				fc2 = fc2.changeColor(color);
+				fc2 = fc2.changeColorIncludingHyperlink(color);
 			}
 
 			stripe.setActualFontConfiguration(fc2);

@@ -1,0 +1,10 @@
+---
+output: svg
+---
+@startuml
+class A {
+  <color:red>[[http://x.org red link]]</color>
+  <color:red>before [[http://x.org middle]] after</color>
+  [[http://x.org default link]]
+}
+@enduml

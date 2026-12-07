@@ -93,7 +93,7 @@ public class CommandCreoleColorChange implements Command {
 		final String s = m.group(2);
 		try {
 			final HColor color = HColorSet.instance().getColor(s);
-			final FontConfiguration fc2 = fc1.changeColor(color);
+			final FontConfiguration fc2 = fc1.changeColorIncludingHyperlink(color);
 			stripe.setActualFontConfiguration(fc2);
 		} catch (NoSuchColorException e) {
 			// Too late for parsing error

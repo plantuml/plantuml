@@ -280,8 +280,16 @@ public class Style {
 			color = value(PName.FontColor).asColor(set);
 
 		final HColor hyperlinkColor = value(PName.HyperLinkColor).asColor(set);
-		final UStroke stroke = getStroke(PName.HyperlinkUnderlineThickness, PName.HyperlinkUnderlineStyle);
-		return FontConfiguration.create(font, color, hyperlinkColor, stroke);
+		return FontConfiguration.create(font, color, hyperlinkColor, getHyperlinkUnderlineStroke());
+	}
+
+	/**
+	 * The stroke used to underline hyperlinks. A thickness of 0 (what
+	 * {@code skinparam HyperlinkUnderline false} is converted to) means no
+	 * underline: every text driver skips an underline that thin.
+	 */
+	public UStroke getHyperlinkUnderlineStroke() {
+		return getStroke(PName.HyperlinkUnderlineThickness, PName.HyperlinkUnderlineStyle);
 	}
 
 	public Fashion getSymbolContext(HColorSet set, Colors colors) {
