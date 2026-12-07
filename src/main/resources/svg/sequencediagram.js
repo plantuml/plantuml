@@ -85,6 +85,10 @@
 
 	    const floatingHeaderGroup = originalHeader.cloneNode(true);
 		floatingHeaderGroup.classList.add("floating-header");
+		// The clone would repeat the ids of the participant heads (part1-head...):
+		// ids must stay unique, in the SVG and in a page that inlines it.
+		floatingHeaderGroup.removeAttribute("id");
+		floatingHeaderGroup.querySelectorAll("[id]").forEach(elem => elem.removeAttribute("id"));
 
 		svgRoot.querySelector("g").appendChild(floatingHeaderGroup);
 		return floatingHeaderGroup;
@@ -206,14 +210,27 @@
 	        });
 	    });
 
+	    // Several diagrams can be inlined in the same HTML page, each with its own
+	    // copy of this script: fixed filter ids would be duplicated. Pick ids that
+	    // are free in the document, and give them to the stylesheet through
+	    // custom properties set on this SVG only.
+	    let n = 1;
+	    while (document.getElementById(`plantuml-colorize-green-${n}`)) {
+	        n++;
+	    }
+	    const greenId = `plantuml-colorize-green-${n}`;
+	    const redId = `plantuml-colorize-red-${n}`;
+	    svgRoot.style.setProperty("--plantuml-colorize-green", `url(#${greenId})`);
+	    svgRoot.style.setProperty("--plantuml-colorize-red", `url(#${redId})`);
+
 	    svgRoot.querySelector("svg > defs").innerHTML += `
-            <filter id="colorize-green">
+            <filter id="${greenId}">
               <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0
                                                                       0.2 0.2 0.2 0.2 0
                                                                       0 0 0 0 0
                                                                       0 0 0 1 0" />
             </filter>
-            <filter id="colorize-red">
+            <filter id="${redId}">
               <feColorMatrix in="SourceGraphic" type="matrix" values="0.2 0.2 0.2 0.2 0
                                                                       0 0 0 0 0
                                                                       0 0 0 0 0

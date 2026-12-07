@@ -64,12 +64,12 @@ svg[data-diagram-type=SEQUENCE].filter-active g  > g:not(.header) {
 }
 
 svg[data-diagram-type=SEQUENCE].filter-active g.filter-highlight {
-    filter: url(#colorize-green);
+    filter: var(--plantuml-colorize-green);
     opacity: 1.0 !important;
 }
 
 svg[data-diagram-type=SEQUENCE].filter-active.filter-nomatch g.filter-highlight {
-    filter: url(#colorize-red) !important;
+    filter: var(--plantuml-colorize-red) !important;
 }
 
 svg[data-diagram-type=SEQUENCE].filter-active:not(.filter-nomatch) g.filter-highlight text {
