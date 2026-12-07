@@ -156,18 +156,21 @@ import net.sourceforge.plantuml.mcp.McpResult;
 <span class="nc" id="L156">		option = option.withScale(scaleFactor);</span>
 <span class="nc" id="L157">		option = option.withColorMapper(colorMapper);</span>
 <span class="nc" id="L158">		option = option.withDecimal(0);</span>
+		// The !option values (svgIdPrefix, svgTitle, svgDesc), as TextBlockExporter does
+<span class="nc bnc" id="L160" title="All 2 branches missed.">		if (diagram instanceof TitledDiagram)</span>
+<span class="nc" id="L161">			option = option.withConfigurationStore(((TitledDiagram) diagram).getSkinParam().options());</span>
 
-<span class="nc" id="L160">		UGraphic ug = UGraphicSvg.build(option, false, diagram.seed(), STRING_BOUNDER, FileFormat.SVG_DETERMINISTIC);</span>
-<span class="nc bnc" id="L161" title="All 2 branches missed.">		if (diagram.isHandwritten())</span>
-<span class="nc" id="L162">			ug = new UGraphicHandwritten(ug);</span>
+<span class="nc" id="L163">		UGraphic ug = UGraphicSvg.build(option, false, diagram.seed(), STRING_BOUNDER, FileFormat.SVG_DETERMINISTIC);</span>
+<span class="nc bnc" id="L164" title="All 2 branches missed.">		if (diagram.isHandwritten())</span>
+<span class="nc" id="L165">			ug = new UGraphicHandwritten(ug);</span>
 
-<span class="nc" id="L164">		tb.drawU(ug);</span>
-<span class="nc" id="L165">		ug.flushUg();</span>
+<span class="nc" id="L167">		tb.drawU(ug);</span>
+<span class="nc" id="L168">		ug.flushUg();</span>
 
-<span class="nc" id="L167">		final ByteArrayOutputStream baos = new ByteArrayOutputStream();</span>
-<span class="nc" id="L168">		ug.writeToStream(baos, null, 96);</span>
-<span class="nc" id="L169">		baos.flush();</span>
-<span class="nc" id="L170">		return new String(baos.toByteArray(), UTF_8);</span>
+<span class="nc" id="L170">		final ByteArrayOutputStream baos = new ByteArrayOutputStream();</span>
+<span class="nc" id="L171">		ug.writeToStream(baos, null, 96);</span>
+<span class="nc" id="L172">		baos.flush();</span>
+<span class="nc" id="L173">		return new String(baos.toByteArray(), UTF_8);</span>
 	}
 
 }

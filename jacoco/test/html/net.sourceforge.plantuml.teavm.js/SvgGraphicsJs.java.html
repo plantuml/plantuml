@@ -79,10 +79,18 @@ public class SvgGraphicsJs {
 	 */
 <span class="nc" id="L80">	private Element pendingBackground = null;</span>
 
+	/**
+	 * Prefix of the element ids and of the references to them
+	 * (&lt;code&gt;!option svgIdPrefix&lt;/code&gt;), with its trailing &lt;code&gt;-&lt;/code&gt;, or
+	 * &lt;code&gt;null&lt;/code&gt; when ids are not prefixed. Computed by
+	 * {@link SvgGraphics#computeIdPrefix(String, long)}, as for the Java backend.
+	 */
+<span class="nc" id="L88">	private String idPrefix = null;</span>
+
 	
 	public SvgGraphicsJs() {
-<span class="nc" id="L84">		this(null);</span>
-<span class="nc" id="L85">	}</span>
+<span class="nc" id="L92">		this(null);</span>
+<span class="nc" id="L93">	}</span>
 
 	/**
 	 * Creates a new SVG graphics context for TeaVM rendering.
@@ -93,73 +101,81 @@ public class SvgGraphicsJs {
 	 * {@link #updateSvgSize(double, double, double)} once the actual diagram
 	 * dimensions and scale factor are known.
 	 */
-<span class="nc" id="L96">	public SvgGraphicsJs(String defaultBackgroundcolor) {</span>
-<span class="nc" id="L97">		this.document = HTMLDocument.current();</span>
+<span class="nc" id="L104">	public SvgGraphicsJs(String defaultBackgroundcolor) {</span>
+<span class="nc" id="L105">		this.document = HTMLDocument.current();</span>
 
 		// Create SVG root element
-<span class="nc" id="L100">		this.svgRoot = createSvgElement(&quot;svg&quot;);</span>
-<span class="nc" id="L101">		svgRoot.setAttribute(&quot;xmlns&quot;, SVG_NS);</span>
-<span class="nc" id="L102">		svgRoot.setAttribute(&quot;version&quot;, &quot;1.1&quot;);</span>
+<span class="nc" id="L108">		this.svgRoot = createSvgElement(&quot;svg&quot;);</span>
+<span class="nc" id="L109">		svgRoot.setAttribute(&quot;xmlns&quot;, SVG_NS);</span>
+<span class="nc" id="L110">		svgRoot.setAttribute(&quot;version&quot;, &quot;1.1&quot;);</span>
 
 		// Create defs for gradients, filters, etc.
-<span class="nc" id="L105">		this.defs = createSvgElement(&quot;defs&quot;);</span>
-<span class="nc" id="L106">		svgRoot.appendChild(defs);</span>
+<span class="nc" id="L113">		this.defs = createSvgElement(&quot;defs&quot;);</span>
+<span class="nc" id="L114">		svgRoot.appendChild(defs);</span>
 
 		// Paint background (must be added before mainGroup so it sits behind
 		// every drawing). The rect dimensions are filled in by updateSvgSize().
 		// Aligned with SvgGraphics.paintBackcolor(): skip null, transparent, pure
 		// black and pure white to avoid emitting a useless rectangle.
-<span class="nc bnc" id="L112" title="All 4 branches missed.">		if (defaultBackgroundcolor != null &amp;&amp; defaultBackgroundcolor.equals(&quot;#00000000&quot;) == false</span>
-<span class="nc bnc" id="L113" title="All 2 branches missed.">				&amp;&amp; defaultBackgroundcolor.equals(&quot;#000000&quot;) == false</span>
-<span class="nc bnc" id="L114" title="All 2 branches missed.">				&amp;&amp; defaultBackgroundcolor.equals(&quot;#FFFFFF&quot;) == false) {</span>
-<span class="nc" id="L115">			pendingBackground = createSvgElement(&quot;rect&quot;);</span>
-<span class="nc" id="L116">			pendingBackground.setAttribute(&quot;x&quot;, &quot;0&quot;);</span>
-<span class="nc" id="L117">			pendingBackground.setAttribute(&quot;y&quot;, &quot;0&quot;);</span>
-<span class="nc" id="L118">			pendingBackground.setAttribute(&quot;width&quot;, &quot;0&quot;);</span>
-<span class="nc" id="L119">			pendingBackground.setAttribute(&quot;height&quot;, &quot;0&quot;);</span>
-<span class="nc" id="L120">			pendingBackground.setAttribute(&quot;fill&quot;, defaultBackgroundcolor);</span>
-<span class="nc" id="L121">			pendingBackground.setAttribute(&quot;stroke&quot;, &quot;none&quot;);</span>
-<span class="nc" id="L122">			svgRoot.appendChild(pendingBackground);</span>
-<span class="nc" id="L123">			svgRoot.setAttribute(&quot;style&quot;, &quot;background-color:&quot; + defaultBackgroundcolor + &quot;;&quot;);</span>
+<span class="nc bnc" id="L120" title="All 4 branches missed.">		if (defaultBackgroundcolor != null &amp;&amp; defaultBackgroundcolor.equals(&quot;#00000000&quot;) == false</span>
+<span class="nc bnc" id="L121" title="All 2 branches missed.">				&amp;&amp; defaultBackgroundcolor.equals(&quot;#000000&quot;) == false</span>
+<span class="nc bnc" id="L122" title="All 2 branches missed.">				&amp;&amp; defaultBackgroundcolor.equals(&quot;#FFFFFF&quot;) == false) {</span>
+<span class="nc" id="L123">			pendingBackground = createSvgElement(&quot;rect&quot;);</span>
+<span class="nc" id="L124">			pendingBackground.setAttribute(&quot;x&quot;, &quot;0&quot;);</span>
+<span class="nc" id="L125">			pendingBackground.setAttribute(&quot;y&quot;, &quot;0&quot;);</span>
+<span class="nc" id="L126">			pendingBackground.setAttribute(&quot;width&quot;, &quot;0&quot;);</span>
+<span class="nc" id="L127">			pendingBackground.setAttribute(&quot;height&quot;, &quot;0&quot;);</span>
+<span class="nc" id="L128">			pendingBackground.setAttribute(&quot;fill&quot;, defaultBackgroundcolor);</span>
+<span class="nc" id="L129">			pendingBackground.setAttribute(&quot;stroke&quot;, &quot;none&quot;);</span>
+<span class="nc" id="L130">			svgRoot.appendChild(pendingBackground);</span>
+<span class="nc" id="L131">			svgRoot.setAttribute(&quot;style&quot;, &quot;background-color:&quot; + defaultBackgroundcolor + &quot;;&quot;);</span>
 		}
 
 		// Create main group for all drawings
-<span class="nc" id="L127">		this.mainGroup = createSvgElement(&quot;g&quot;);</span>
-<span class="nc" id="L128">		svgRoot.appendChild(mainGroup);</span>
-<span class="nc" id="L129">		groupStack.add(mainGroup);</span>
-<span class="nc" id="L130">	}</span>
+<span class="nc" id="L135">		this.mainGroup = createSvgElement(&quot;g&quot;);</span>
+<span class="nc" id="L136">		svgRoot.appendChild(mainGroup);</span>
+<span class="nc" id="L137">		groupStack.add(mainGroup);</span>
+<span class="nc" id="L138">	}</span>
+
+	/**
+	 * Sets the prefix of the element ids (see {@link #idPrefix}). Must be called
+	 * before anything is drawn.
+	 */
+	public void setIdPrefix(String idPrefix) {
+<span class="nc" id="L145">		this.idPrefix = idPrefix;</span>
+<span class="nc" id="L146">	}</span>
 
 	private Element currentGroup() {
-<span class="nc" id="L133">		return groupStack.get(groupStack.size() - 1);</span>
+<span class="nc" id="L149">		return groupStack.get(groupStack.size() - 1);</span>
 	}
 
 	public void startGroup(Map&lt;UGroupType, String&gt; attrs) {
 		// Close any active link before starting a new group (same as SvgGraphics)
-<span class="nc" id="L138">		closeTopActiveLinkIfNeeded();</span>
+<span class="nc" id="L154">		closeTopActiveLinkIfNeeded();</span>
 
-<span class="nc" id="L140">		final Element element = createSvgElement(&quot;g&quot;);</span>
-<span class="nc" id="L141">		final ElementAdapterJs ielement = new ElementAdapterJs(element);</span>
-<span class="nc" id="L142">		final PortableSvgDocument idocument = new SvgDocumentJs();</span>
-<span class="nc bnc" id="L143" title="All 2 branches missed.">		for (Map.Entry&lt;UGroupType, String&gt; entry : attrs.entrySet())</span>
-<span class="nc" id="L144">			idocument.applyGroupAttribute(ielement, entry.getKey(), entry.getValue());</span>
+<span class="nc" id="L156">		final Element element = createSvgElement(&quot;g&quot;);</span>
+<span class="nc" id="L157">		final ElementAdapterJs ielement = new ElementAdapterJs(element);</span>
+<span class="nc" id="L158">		final PortableSvgDocument idocument = new SvgDocumentJs();</span>
+<span class="nc bnc" id="L159" title="All 2 branches missed.">		for (Map.Entry&lt;UGroupType, String&gt; entry : attrs.entrySet())</span>
+<span class="nc" id="L160">			idocument.applyGroupAttribute(ielement, entry.getKey(), entry.getValue(), idPrefix);</span>
 
-<span class="nc" id="L146">		currentGroup().appendChild(element);</span>
-<span class="nc" id="L147">		groupStack.add(element);</span>
+<span class="nc" id="L162">		currentGroup().appendChild(element);</span>
+<span class="nc" id="L163">		groupStack.add(element);</span>
 
 		// Restore link state inside the new group if needed
-<span class="nc" id="L150">		addTopOpenedLinkIfNeeded();</span>
-<span class="nc" id="L151">	}</span>
+<span class="nc" id="L166">		addTopOpenedLinkIfNeeded();</span>
+<span class="nc" id="L167">	}</span>
 
 	public void closeGroup() {
 		// Ensure any active link is closed first, so that it ends up inside this group
-<span class="nc" id="L155">		closeTopActiveLinkIfNeeded();</span>
+<span class="nc" id="L171">		closeTopActiveLinkIfNeeded();</span>
 
-<span class="nc bnc" id="L157" title="All 2 branches missed.">		if (groupStack.size() &gt; 1)</span>
-<span class="nc" id="L158">			groupStack.remove(groupStack.size() - 1);</span>
+<span class="nc bnc" id="L173" title="All 2 branches missed.">		if (groupStack.size() &gt; 1)</span>
+<span class="nc" id="L174">			groupStack.remove(groupStack.size() - 1);</span>
 
 		// Restore link state after closing the group if needed
-<span class="nc" id="L161">		addTopOpenedLinkIfNeeded();</span>
-<span class="nc" id="L162">	}</span>
+<span class="nc" id="L177">		addTopOpenedLinkIfNeeded();</span>
+<span class="nc" id="L178">	}</span>
 
 	// ========================================================================
 	// Hyperlinks
@@ -174,44 +190,44 @@ public class SvgGraphicsJs {
 		private final String title;
 		private final String target;
 
-<span class="nc" id="L177">		LinkData(String url, String title, String target) {</span>
+<span class="nc" id="L193">		LinkData(String url, String title, String target) {</span>
 			// javascript: security issue, same filter as the Java backend
-<span class="nc bnc" id="L179" title="All 4 branches missed.">			if (url == null || SecurityUtils.ignoreThisLink(url))</span>
-<span class="nc" id="L180">				this.url = &quot;&quot;;</span>
+<span class="nc bnc" id="L195" title="All 4 branches missed.">			if (url == null || SecurityUtils.ignoreThisLink(url))</span>
+<span class="nc" id="L196">				this.url = &quot;&quot;;</span>
 			else
-<span class="nc" id="L182">				this.url = url;</span>
-<span class="nc" id="L183">			this.title = title;</span>
-<span class="nc" id="L184">			this.target = target;</span>
-<span class="nc" id="L185">		}</span>
+<span class="nc" id="L198">				this.url = url;</span>
+<span class="nc" id="L199">			this.title = title;</span>
+<span class="nc" id="L200">			this.target = target;</span>
+<span class="nc" id="L201">		}</span>
 
-<span class="nc" id="L187">		private static final Pattern UNICODE_ESCAPE = Pattern.compile(&quot;\\&lt;U\\+([0-9A-Fa-f]+)\\&gt;&quot;);</span>
+<span class="nc" id="L203">		private static final Pattern UNICODE_ESCAPE = Pattern.compile(&quot;\\&lt;U\\+([0-9A-Fa-f]+)\\&gt;&quot;);</span>
 
 		private String getXlinkTitle() {
-<span class="nc bnc" id="L190" title="All 2 branches missed.">			if (title == null)</span>
-<span class="nc" id="L191">				return url;</span>
+<span class="nc bnc" id="L206" title="All 2 branches missed.">			if (title == null)</span>
+<span class="nc" id="L207">				return url;</span>
 
-<span class="nc" id="L193">			final Matcher m = UNICODE_ESCAPE.matcher(title);</span>
-<span class="nc" id="L194">			final StringBuffer sb = new StringBuffer(); // StringBuilder is not accepted by Matcher in Java 8</span>
-<span class="nc bnc" id="L195" title="All 2 branches missed.">			while (m.find()) {</span>
-<span class="nc" id="L196">				final char c = (char) Integer.parseInt(m.group(1), 16);</span>
-<span class="nc" id="L197">				m.appendReplacement(sb, &quot;&quot; + c);</span>
-<span class="nc" id="L198">			}</span>
-<span class="nc" id="L199">			m.appendTail(sb);</span>
+<span class="nc" id="L209">			final Matcher m = UNICODE_ESCAPE.matcher(title);</span>
+<span class="nc" id="L210">			final StringBuffer sb = new StringBuffer(); // StringBuilder is not accepted by Matcher in Java 8</span>
+<span class="nc bnc" id="L211" title="All 2 branches missed.">			while (m.find()) {</span>
+<span class="nc" id="L212">				final char c = (char) Integer.parseInt(m.group(1), 16);</span>
+<span class="nc" id="L213">				m.appendReplacement(sb, &quot;&quot; + c);</span>
+<span class="nc" id="L214">			}</span>
+<span class="nc" id="L215">			m.appendTail(sb);</span>
 
-<span class="nc" id="L201">			return sb.toString().replaceAll(&quot;\\\\n&quot;, &quot;\n&quot;);</span>
+<span class="nc" id="L217">			return sb.toString().replaceAll(&quot;\\\\n&quot;, &quot;\n&quot;);</span>
 		}
 
 		void updateAttributesOf(Element element) {
-<span class="nc" id="L205">			final String xlinkTitle = getXlinkTitle();</span>
-<span class="nc" id="L206">			element.setAttribute(&quot;target&quot;, target);</span>
-<span class="nc" id="L207">			element.setAttribute(&quot;href&quot;, url);</span>
-<span class="nc" id="L208">			setXlinkAttribute(element, &quot;href&quot;, url);</span>
-<span class="nc" id="L209">			setXlinkAttribute(element, &quot;type&quot;, &quot;simple&quot;);</span>
-<span class="nc" id="L210">			setXlinkAttribute(element, &quot;actuate&quot;, &quot;onRequest&quot;);</span>
-<span class="nc" id="L211">			setXlinkAttribute(element, &quot;show&quot;, &quot;new&quot;);</span>
-<span class="nc" id="L212">			element.setAttribute(&quot;title&quot;, xlinkTitle);</span>
-<span class="nc" id="L213">			setXlinkAttribute(element, &quot;title&quot;, xlinkTitle);</span>
-<span class="nc" id="L214">		}</span>
+<span class="nc" id="L221">			final String xlinkTitle = getXlinkTitle();</span>
+<span class="nc" id="L222">			element.setAttribute(&quot;target&quot;, target);</span>
+<span class="nc" id="L223">			element.setAttribute(&quot;href&quot;, url);</span>
+<span class="nc" id="L224">			setXlinkAttribute(element, &quot;href&quot;, url);</span>
+<span class="nc" id="L225">			setXlinkAttribute(element, &quot;type&quot;, &quot;simple&quot;);</span>
+<span class="nc" id="L226">			setXlinkAttribute(element, &quot;actuate&quot;, &quot;onRequest&quot;);</span>
+<span class="nc" id="L227">			setXlinkAttribute(element, &quot;show&quot;, &quot;new&quot;);</span>
+<span class="nc" id="L228">			element.setAttribute(&quot;title&quot;, xlinkTitle);</span>
+<span class="nc" id="L229">			setXlinkAttribute(element, &quot;title&quot;, xlinkTitle);</span>
+<span class="nc" id="L230">		}</span>
 	}
 
 	/**
@@ -219,7 +235,7 @@ public class SvgGraphicsJs {
 	 * nested links ({@code &lt;a&gt;} within {@code &lt;a&gt;}), so only the innermost one is
 	 * materialized as an element, on top of {@link #groupStack}.
 	 */
-<span class="nc" id="L222">	private final List&lt;LinkData&gt; activeLinks = new ArrayList&lt;LinkData&gt;();</span>
+<span class="nc" id="L238">	private final List&lt;LinkData&gt; activeLinks = new ArrayList&lt;LinkData&gt;();</span>
 
 	/**
 	 * Opens a link. The {@code &lt;a&gt;} element is put on {@link #groupStack}, and is
@@ -231,54 +247,54 @@ public class SvgGraphicsJs {
 		// See https://github.com/plantuml/plantuml/issues/1951
 		// https://github.com/plantuml/plantuml/issues/2069
 		// https://github.com/plantuml/plantuml/issues/2148
-<span class="nc" id="L234">		closeTopActiveLinkIfNeeded();</span>
-<span class="nc" id="L235">		activeLinks.add(0, new LinkData(url, title, target));</span>
-<span class="nc" id="L236">		addTopOpenedLinkIfNeeded();</span>
-<span class="nc" id="L237">	}</span>
+<span class="nc" id="L250">		closeTopActiveLinkIfNeeded();</span>
+<span class="nc" id="L251">		activeLinks.add(0, new LinkData(url, title, target));</span>
+<span class="nc" id="L252">		addTopOpenedLinkIfNeeded();</span>
+<span class="nc" id="L253">	}</span>
 
 	public void closeLink() {
-<span class="nc bnc" id="L240" title="All 4 branches missed.">		if (activeLinks.size() == 0 || isLinkOnTop() == false)</span>
-<span class="nc" id="L241">			throw new IllegalStateException(&quot;Attempting to close a link in an invalid state.&quot;);</span>
+<span class="nc bnc" id="L256" title="All 4 branches missed.">		if (activeLinks.size() == 0 || isLinkOnTop() == false)</span>
+<span class="nc" id="L257">			throw new IllegalStateException(&quot;Attempting to close a link in an invalid state.&quot;);</span>
 
-<span class="nc" id="L243">		closeTopActiveLinkIfNeeded();</span>
-<span class="nc" id="L244">		activeLinks.remove(0);</span>
+<span class="nc" id="L259">		closeTopActiveLinkIfNeeded();</span>
+<span class="nc" id="L260">		activeLinks.remove(0);</span>
 
 		// Re-create the element of the enclosing link, if any
-<span class="nc" id="L247">		addTopOpenedLinkIfNeeded();</span>
-<span class="nc" id="L248">	}</span>
+<span class="nc" id="L263">		addTopOpenedLinkIfNeeded();</span>
+<span class="nc" id="L264">	}</span>
 
 	/**
 	 * The {@code &lt;a&gt;} element of the innermost active link while it is on top of
 	 * {@link #groupStack}, {@code null} otherwise. Invariant: it is non-null if and
 	 * only if {@link #activeLinks} is not empty.
 	 */
-<span class="nc" id="L255">	private Element openedLink = null;</span>
+<span class="nc" id="L271">	private Element openedLink = null;</span>
 
 	private boolean isLinkOnTop() {
-<span class="nc bnc" id="L258" title="All 4 branches missed.">		return openedLink != null &amp;&amp; currentGroup() == openedLink;</span>
+<span class="nc bnc" id="L274" title="All 4 branches missed.">		return openedLink != null &amp;&amp; currentGroup() == openedLink;</span>
 	}
 
 	private void closeTopActiveLinkIfNeeded() {
-<span class="nc bnc" id="L262" title="All 2 branches missed.">		if (activeLinks.size() == 0)</span>
-<span class="nc" id="L263">			return;</span>
-<span class="nc bnc" id="L264" title="All 2 branches missed.">		if (isLinkOnTop() == false)</span>
-<span class="nc" id="L265">			throw new IllegalStateException(&quot;Expected top element to be a link.&quot;);</span>
+<span class="nc bnc" id="L278" title="All 2 branches missed.">		if (activeLinks.size() == 0)</span>
+<span class="nc" id="L279">			return;</span>
+<span class="nc bnc" id="L280" title="All 2 branches missed.">		if (isLinkOnTop() == false)</span>
+<span class="nc" id="L281">			throw new IllegalStateException(&quot;Expected top element to be a link.&quot;);</span>
 
-<span class="nc" id="L267">		final Element link = openedLink;</span>
-<span class="nc" id="L268">		openedLink = null;</span>
-<span class="nc" id="L269">		groupStack.remove(groupStack.size() - 1);</span>
+<span class="nc" id="L283">		final Element link = openedLink;</span>
+<span class="nc" id="L284">		openedLink = null;</span>
+<span class="nc" id="L285">		groupStack.remove(groupStack.size() - 1);</span>
 		// An empty &lt;a&gt; is useless: skip it, as SvgGraphics does
-<span class="nc bnc" id="L271" title="All 2 branches missed.">		if (hasChildNodes(link))</span>
-<span class="nc" id="L272">			currentGroup().appendChild(link);</span>
-<span class="nc" id="L273">	}</span>
+<span class="nc bnc" id="L287" title="All 2 branches missed.">		if (hasChildNodes(link))</span>
+<span class="nc" id="L288">			currentGroup().appendChild(link);</span>
+<span class="nc" id="L289">	}</span>
 
 	private void addTopOpenedLinkIfNeeded() {
-<span class="nc bnc" id="L276" title="All 2 branches missed.">		if (activeLinks.size() == 0)</span>
-<span class="nc" id="L277">			return;</span>
-<span class="nc" id="L278">		openedLink = createSvgElement(&quot;a&quot;);</span>
-<span class="nc" id="L279">		activeLinks.get(0).updateAttributesOf(openedLink);</span>
-<span class="nc" id="L280">		groupStack.add(openedLink);</span>
-<span class="nc" id="L281">	}</span>
+<span class="nc bnc" id="L292" title="All 2 branches missed.">		if (activeLinks.size() == 0)</span>
+<span class="nc" id="L293">			return;</span>
+<span class="nc" id="L294">		openedLink = createSvgElement(&quot;a&quot;);</span>
+<span class="nc" id="L295">		activeLinks.get(0).updateAttributesOf(openedLink);</span>
+<span class="nc" id="L296">		groupStack.add(openedLink);</span>
+<span class="nc" id="L297">	}</span>
 
 	@JSBody(params = { &quot;element&quot; }, script = &quot;return element.firstChild != null;&quot;)
 	private static native boolean hasChildNodes(Element element);
@@ -305,12 +321,12 @@ public class SvgGraphicsJs {
 	 * @see &lt;a href=&quot;https://github.com/plantuml/plantuml/issues/2761&quot;&gt;issue #2761&lt;/a&gt;
 	 */
 	public void addCommentMetadata(String metadata) {
-<span class="nc bnc" id="L308" title="All 2 branches missed.">		if (metadata == null)</span>
-<span class="nc" id="L309">			return;</span>
+<span class="nc bnc" id="L324" title="All 2 branches missed.">		if (metadata == null)</span>
+<span class="nc" id="L325">			return;</span>
 		// https://github.com/plantuml/plantuml/issues/2306
-<span class="nc" id="L311">		final String signature = SvgGraphics.getMetadataHex(metadata);</span>
-<span class="nc" id="L312">		appendProcessingInstruction(mainGroup, &quot;plantuml-src&quot;, signature);</span>
-<span class="nc" id="L313">	}</span>
+<span class="nc" id="L327">		final String signature = SvgGraphics.getMetadataHex(metadata);</span>
+<span class="nc" id="L328">		appendProcessingInstruction(mainGroup, &quot;plantuml-src&quot;, signature);</span>
+<span class="nc" id="L329">	}</span>
 
 	@JSBody(params = { &quot;tagName&quot; }, script = &quot;return document.createElementNS('http://www.w3.org/2000/svg', tagName);&quot;)
 	private static native Element createSvgElement(String tagName);
@@ -320,7 +336,7 @@ public class SvgGraphicsJs {
 	private static native void appendProcessingInstruction(Element parent, String target, String data);
 
 	public Element getSvgRoot() {
-<span class="nc" id="L323">		return svgRoot;</span>
+<span class="nc" id="L339">		return svgRoot;</span>
 	}
 
 	/**
@@ -338,153 +354,153 @@ public class SvgGraphicsJs {
 	 * @param scale  the scale factor (1.0 = no scaling)
 	 */
 	public void updateSvgSize(double width, double height, double scale) {
-<span class="nc" id="L341">		final int w = (int) Math.ceil(width);</span>
-<span class="nc" id="L342">		final int h = (int) Math.ceil(height);</span>
-<span class="nc" id="L343">		svgRoot.setAttribute(&quot;viewBox&quot;, &quot;0 0 &quot; + w + &quot; &quot; + h);</span>
-<span class="nc" id="L344">		svgRoot.setAttribute(&quot;width&quot;, format(w * scale));</span>
-<span class="nc" id="L345">		svgRoot.setAttribute(&quot;height&quot;, format(h * scale));</span>
+<span class="nc" id="L357">		final int w = (int) Math.ceil(width);</span>
+<span class="nc" id="L358">		final int h = (int) Math.ceil(height);</span>
+<span class="nc" id="L359">		svgRoot.setAttribute(&quot;viewBox&quot;, &quot;0 0 &quot; + w + &quot; &quot; + h);</span>
+<span class="nc" id="L360">		svgRoot.setAttribute(&quot;width&quot;, format(w * scale));</span>
+<span class="nc" id="L361">		svgRoot.setAttribute(&quot;height&quot;, format(h * scale));</span>
 
 		// Resize the background rectangle to cover the full viewBox now that the
 		// final diagram dimensions are known.
-<span class="nc bnc" id="L349" title="All 2 branches missed.">		if (pendingBackground != null) {</span>
-<span class="nc" id="L350">			pendingBackground.setAttribute(&quot;width&quot;, String.valueOf(w));</span>
-<span class="nc" id="L351">			pendingBackground.setAttribute(&quot;height&quot;, String.valueOf(h));</span>
+<span class="nc bnc" id="L365" title="All 2 branches missed.">		if (pendingBackground != null) {</span>
+<span class="nc" id="L366">			pendingBackground.setAttribute(&quot;width&quot;, String.valueOf(w));</span>
+<span class="nc" id="L367">			pendingBackground.setAttribute(&quot;height&quot;, String.valueOf(h));</span>
 		}
-<span class="nc" id="L353">	}</span>
+<span class="nc" id="L369">	}</span>
 
 	public void setFillColor(String color) {
-<span class="nc bnc" id="L356" title="All 2 branches missed.">		this.fillColor = color != null ? color : &quot;none&quot;;</span>
-<span class="nc" id="L357">	}</span>
+<span class="nc bnc" id="L372" title="All 2 branches missed.">		this.fillColor = color != null ? color : &quot;none&quot;;</span>
+<span class="nc" id="L373">	}</span>
 
 	public void setStrokeColor(String color) {
-<span class="nc bnc" id="L360" title="All 2 branches missed.">		this.strokeColor = color != null ? color : &quot;none&quot;;</span>
-<span class="nc" id="L361">	}</span>
+<span class="nc bnc" id="L376" title="All 2 branches missed.">		this.strokeColor = color != null ? color : &quot;none&quot;;</span>
+<span class="nc" id="L377">	}</span>
 
 	public void setStrokeWidth(double width) {
-<span class="nc" id="L364">		this.strokeWidth = width;</span>
-<span class="nc" id="L365">		this.strokeDasharray = null;</span>
-<span class="nc" id="L366">	}</span>
+<span class="nc" id="L380">		this.strokeWidth = width;</span>
+<span class="nc" id="L381">		this.strokeDasharray = null;</span>
+<span class="nc" id="L382">	}</span>
 
 	public void setStrokeWidth(double width, double[] dasharray) {
-<span class="nc" id="L369">		this.strokeWidth = width;</span>
-<span class="nc" id="L370">		this.strokeDasharray = dasharray;</span>
-<span class="nc" id="L371">	}</span>
+<span class="nc" id="L385">		this.strokeWidth = width;</span>
+<span class="nc" id="L386">		this.strokeDasharray = dasharray;</span>
+<span class="nc" id="L387">	}</span>
 
 	public void drawRectangle(double x, double y, double width, double height) {
-<span class="nc" id="L374">		drawRectangle(x, y, width, height, 0, 0);</span>
-<span class="nc" id="L375">	}</span>
+<span class="nc" id="L390">		drawRectangle(x, y, width, height, 0, 0);</span>
+<span class="nc" id="L391">	}</span>
 
 	public void drawRectangle(double x, double y, double width, double height, double rx, double ry) {
-<span class="nc" id="L378">		Element rect = createSvgElement(&quot;rect&quot;);</span>
-<span class="nc" id="L379">		rect.setAttribute(&quot;x&quot;, format(x));</span>
-<span class="nc" id="L380">		rect.setAttribute(&quot;y&quot;, format(y));</span>
-<span class="nc" id="L381">		rect.setAttribute(&quot;width&quot;, format(width));</span>
-<span class="nc" id="L382">		rect.setAttribute(&quot;height&quot;, format(height));</span>
-<span class="nc bnc" id="L383" title="All 2 branches missed.">		if (rx &gt; 0)</span>
-<span class="nc" id="L384">			rect.setAttribute(&quot;rx&quot;, format(rx));</span>
-<span class="nc bnc" id="L385" title="All 2 branches missed.">		if (ry &gt; 0)</span>
-<span class="nc" id="L386">			rect.setAttribute(&quot;ry&quot;, format(ry));</span>
-<span class="nc" id="L387">		applyStyles(rect);</span>
-<span class="nc" id="L388">		currentGroup().appendChild(rect);</span>
-<span class="nc" id="L389">	}</span>
+<span class="nc" id="L394">		Element rect = createSvgElement(&quot;rect&quot;);</span>
+<span class="nc" id="L395">		rect.setAttribute(&quot;x&quot;, format(x));</span>
+<span class="nc" id="L396">		rect.setAttribute(&quot;y&quot;, format(y));</span>
+<span class="nc" id="L397">		rect.setAttribute(&quot;width&quot;, format(width));</span>
+<span class="nc" id="L398">		rect.setAttribute(&quot;height&quot;, format(height));</span>
+<span class="nc bnc" id="L399" title="All 2 branches missed.">		if (rx &gt; 0)</span>
+<span class="nc" id="L400">			rect.setAttribute(&quot;rx&quot;, format(rx));</span>
+<span class="nc bnc" id="L401" title="All 2 branches missed.">		if (ry &gt; 0)</span>
+<span class="nc" id="L402">			rect.setAttribute(&quot;ry&quot;, format(ry));</span>
+<span class="nc" id="L403">		applyStyles(rect);</span>
+<span class="nc" id="L404">		currentGroup().appendChild(rect);</span>
+<span class="nc" id="L405">	}</span>
 
 	public void drawCircle(double cx, double cy, double r) {
-<span class="nc" id="L392">		Element circle = createSvgElement(&quot;circle&quot;);</span>
-<span class="nc" id="L393">		circle.setAttribute(&quot;cx&quot;, format(cx));</span>
-<span class="nc" id="L394">		circle.setAttribute(&quot;cy&quot;, format(cy));</span>
-<span class="nc" id="L395">		circle.setAttribute(&quot;r&quot;, format(r));</span>
-<span class="nc" id="L396">		applyStyles(circle);</span>
-<span class="nc" id="L397">		currentGroup().appendChild(circle);</span>
-<span class="nc" id="L398">	}</span>
+<span class="nc" id="L408">		Element circle = createSvgElement(&quot;circle&quot;);</span>
+<span class="nc" id="L409">		circle.setAttribute(&quot;cx&quot;, format(cx));</span>
+<span class="nc" id="L410">		circle.setAttribute(&quot;cy&quot;, format(cy));</span>
+<span class="nc" id="L411">		circle.setAttribute(&quot;r&quot;, format(r));</span>
+<span class="nc" id="L412">		applyStyles(circle);</span>
+<span class="nc" id="L413">		currentGroup().appendChild(circle);</span>
+<span class="nc" id="L414">	}</span>
 
 	public void drawEllipse(double cx, double cy, double rx, double ry) {
-<span class="nc" id="L401">		Element ellipse = createSvgElement(&quot;ellipse&quot;);</span>
-<span class="nc" id="L402">		ellipse.setAttribute(&quot;cx&quot;, format(cx));</span>
-<span class="nc" id="L403">		ellipse.setAttribute(&quot;cy&quot;, format(cy));</span>
-<span class="nc" id="L404">		ellipse.setAttribute(&quot;rx&quot;, format(rx));</span>
-<span class="nc" id="L405">		ellipse.setAttribute(&quot;ry&quot;, format(ry));</span>
-<span class="nc" id="L406">		applyStyles(ellipse);</span>
-<span class="nc" id="L407">		currentGroup().appendChild(ellipse);</span>
-<span class="nc" id="L408">	}</span>
+<span class="nc" id="L417">		Element ellipse = createSvgElement(&quot;ellipse&quot;);</span>
+<span class="nc" id="L418">		ellipse.setAttribute(&quot;cx&quot;, format(cx));</span>
+<span class="nc" id="L419">		ellipse.setAttribute(&quot;cy&quot;, format(cy));</span>
+<span class="nc" id="L420">		ellipse.setAttribute(&quot;rx&quot;, format(rx));</span>
+<span class="nc" id="L421">		ellipse.setAttribute(&quot;ry&quot;, format(ry));</span>
+<span class="nc" id="L422">		applyStyles(ellipse);</span>
+<span class="nc" id="L423">		currentGroup().appendChild(ellipse);</span>
+<span class="nc" id="L424">	}</span>
 
 	public void drawLine(double x1, double y1, double x2, double y2) {
-<span class="nc" id="L411">		Element line = createSvgElement(&quot;line&quot;);</span>
-<span class="nc" id="L412">		line.setAttribute(&quot;x1&quot;, format(x1));</span>
-<span class="nc" id="L413">		line.setAttribute(&quot;y1&quot;, format(y1));</span>
-<span class="nc" id="L414">		line.setAttribute(&quot;x2&quot;, format(x2));</span>
-<span class="nc" id="L415">		line.setAttribute(&quot;y2&quot;, format(y2));</span>
-<span class="nc" id="L416">		applyStrokeStyle(line);</span>
-<span class="nc" id="L417">		currentGroup().appendChild(line);</span>
-<span class="nc" id="L418">	}</span>
+<span class="nc" id="L427">		Element line = createSvgElement(&quot;line&quot;);</span>
+<span class="nc" id="L428">		line.setAttribute(&quot;x1&quot;, format(x1));</span>
+<span class="nc" id="L429">		line.setAttribute(&quot;y1&quot;, format(y1));</span>
+<span class="nc" id="L430">		line.setAttribute(&quot;x2&quot;, format(x2));</span>
+<span class="nc" id="L431">		line.setAttribute(&quot;y2&quot;, format(y2));</span>
+<span class="nc" id="L432">		applyStrokeStyle(line);</span>
+<span class="nc" id="L433">		currentGroup().appendChild(line);</span>
+<span class="nc" id="L434">	}</span>
 
 	public void drawPolyline(double... points) {
-<span class="nc" id="L421">		Element polyline = createSvgElement(&quot;polyline&quot;);</span>
-<span class="nc" id="L422">		polyline.setAttribute(&quot;points&quot;, formatPoints(points));</span>
-<span class="nc" id="L423">		polyline.setAttribute(&quot;fill&quot;, &quot;none&quot;);</span>
-<span class="nc" id="L424">		applyStrokeStyle(polyline);</span>
-<span class="nc" id="L425">		currentGroup().appendChild(polyline);</span>
-<span class="nc" id="L426">	}</span>
+<span class="nc" id="L437">		Element polyline = createSvgElement(&quot;polyline&quot;);</span>
+<span class="nc" id="L438">		polyline.setAttribute(&quot;points&quot;, formatPoints(points));</span>
+<span class="nc" id="L439">		polyline.setAttribute(&quot;fill&quot;, &quot;none&quot;);</span>
+<span class="nc" id="L440">		applyStrokeStyle(polyline);</span>
+<span class="nc" id="L441">		currentGroup().appendChild(polyline);</span>
+<span class="nc" id="L442">	}</span>
 
 	public void drawPolygon(double... points) {
-<span class="nc" id="L429">		Element polygon = createSvgElement(&quot;polygon&quot;);</span>
-<span class="nc" id="L430">		polygon.setAttribute(&quot;points&quot;, formatPoints(points));</span>
-<span class="nc" id="L431">		applyStyles(polygon);</span>
-<span class="nc" id="L432">		currentGroup().appendChild(polygon);</span>
-<span class="nc" id="L433">	}</span>
+<span class="nc" id="L445">		Element polygon = createSvgElement(&quot;polygon&quot;);</span>
+<span class="nc" id="L446">		polygon.setAttribute(&quot;points&quot;, formatPoints(points));</span>
+<span class="nc" id="L447">		applyStyles(polygon);</span>
+<span class="nc" id="L448">		currentGroup().appendChild(polygon);</span>
+<span class="nc" id="L449">	}</span>
 
 	public void drawPath(String pathData) {
-<span class="nc" id="L436">		Element path = createSvgElement(&quot;path&quot;);</span>
-<span class="nc" id="L437">		path.setAttribute(&quot;d&quot;, pathData);</span>
-<span class="nc" id="L438">		applyStyles(path);</span>
-<span class="nc" id="L439">		currentGroup().appendChild(path);</span>
-<span class="nc" id="L440">	}</span>
+<span class="nc" id="L452">		Element path = createSvgElement(&quot;path&quot;);</span>
+<span class="nc" id="L453">		path.setAttribute(&quot;d&quot;, pathData);</span>
+<span class="nc" id="L454">		applyStyles(path);</span>
+<span class="nc" id="L455">		currentGroup().appendChild(path);</span>
+<span class="nc" id="L456">	}</span>
 
 	public void drawText(String text, double x, double y, String fontFamily, int fontSize) {
-<span class="nc" id="L443">		drawText(text, x, y, fontFamily, fontSize, null, null, null, null);</span>
-<span class="nc" id="L444">	}</span>
+<span class="nc" id="L459">		drawText(text, x, y, fontFamily, fontSize, null, null, null, null);</span>
+<span class="nc" id="L460">	}</span>
 
 	public void drawText(String text, double x, double y, String fontFamily, int fontSize, String fontWeight,
 			String fontStyle, String textDecoration, String backColor) {
-<span class="nc" id="L448">		drawText(text, x, y, fontFamily, fontSize, fontWeight, fontStyle, textDecoration, backColor, 0);</span>
-<span class="nc" id="L449">	}</span>
+<span class="nc" id="L464">		drawText(text, x, y, fontFamily, fontSize, fontWeight, fontStyle, textDecoration, backColor, 0);</span>
+<span class="nc" id="L465">	}</span>
 
 	public void drawText(String text, double x, double y, String fontFamily, int fontSize, String fontWeight,
 			String fontStyle, String textDecoration, String backColor, int orientation) {
 		// Draw background rectangle if backColor is specified
-<span class="nc bnc" id="L454" title="All 2 branches missed.">		if (backColor != null) {</span>
-<span class="nc" id="L455">			double[] metrics = measureTextCanvas(text, fontFamily, fontSize,</span>
-<span class="nc bnc" id="L456" title="All 2 branches missed.">					fontWeight != null ? fontWeight : &quot;normal&quot;);</span>
-<span class="nc" id="L457">			double width = metrics[0];</span>
-<span class="nc" id="L458">			double height = metrics[1];</span>
-<span class="nc" id="L459">			Element rect = createSvgElement(&quot;rect&quot;);</span>
-<span class="nc" id="L460">			rect.setAttribute(&quot;x&quot;, format(x));</span>
-<span class="nc" id="L461">			rect.setAttribute(&quot;y&quot;, format(y - height + 2));</span>
-<span class="nc" id="L462">			rect.setAttribute(&quot;width&quot;, format(width));</span>
-<span class="nc" id="L463">			rect.setAttribute(&quot;height&quot;, format(height));</span>
-<span class="nc" id="L464">			rect.setAttribute(&quot;fill&quot;, backColor);</span>
-<span class="nc" id="L465">			rect.setAttribute(&quot;stroke&quot;, &quot;none&quot;);</span>
-<span class="nc" id="L466">			currentGroup().appendChild(rect);</span>
+<span class="nc bnc" id="L470" title="All 2 branches missed.">		if (backColor != null) {</span>
+<span class="nc" id="L471">			double[] metrics = measureTextCanvas(text, fontFamily, fontSize,</span>
+<span class="nc bnc" id="L472" title="All 2 branches missed.">					fontWeight != null ? fontWeight : &quot;normal&quot;);</span>
+<span class="nc" id="L473">			double width = metrics[0];</span>
+<span class="nc" id="L474">			double height = metrics[1];</span>
+<span class="nc" id="L475">			Element rect = createSvgElement(&quot;rect&quot;);</span>
+<span class="nc" id="L476">			rect.setAttribute(&quot;x&quot;, format(x));</span>
+<span class="nc" id="L477">			rect.setAttribute(&quot;y&quot;, format(y - height + 2));</span>
+<span class="nc" id="L478">			rect.setAttribute(&quot;width&quot;, format(width));</span>
+<span class="nc" id="L479">			rect.setAttribute(&quot;height&quot;, format(height));</span>
+<span class="nc" id="L480">			rect.setAttribute(&quot;fill&quot;, backColor);</span>
+<span class="nc" id="L481">			rect.setAttribute(&quot;stroke&quot;, &quot;none&quot;);</span>
+<span class="nc" id="L482">			currentGroup().appendChild(rect);</span>
 		}
 
-<span class="nc" id="L469">		Element textElem = createSvgElement(&quot;text&quot;);</span>
-<span class="nc" id="L470">		textElem.setAttribute(&quot;x&quot;, format(x));</span>
-<span class="nc" id="L471">		textElem.setAttribute(&quot;y&quot;, format(y));</span>
-<span class="nc" id="L472">		textElem.setAttribute(&quot;font-size&quot;, String.valueOf(fontSize));</span>
-<span class="nc" id="L473">		textElem.setAttribute(&quot;fill&quot;, fillColor);</span>
+<span class="nc" id="L485">		Element textElem = createSvgElement(&quot;text&quot;);</span>
+<span class="nc" id="L486">		textElem.setAttribute(&quot;x&quot;, format(x));</span>
+<span class="nc" id="L487">		textElem.setAttribute(&quot;y&quot;, format(y));</span>
+<span class="nc" id="L488">		textElem.setAttribute(&quot;font-size&quot;, String.valueOf(fontSize));</span>
+<span class="nc" id="L489">		textElem.setAttribute(&quot;fill&quot;, fillColor);</span>
 		// Preserve whitespace (multiple spaces, tabs, etc.)
-<span class="nc" id="L475">		textElem.setAttribute(&quot;xml:space&quot;, &quot;preserve&quot;);</span>
-<span class="nc" id="L476">		textElem.setAttribute(&quot;style&quot;, &quot;white-space: pre&quot;);</span>
-<span class="nc bnc" id="L477" title="All 2 branches missed.">		if (fontWeight != null)</span>
-<span class="nc" id="L478">			textElem.setAttribute(&quot;font-weight&quot;, fontWeight);</span>
+<span class="nc" id="L491">		textElem.setAttribute(&quot;xml:space&quot;, &quot;preserve&quot;);</span>
+<span class="nc" id="L492">		textElem.setAttribute(&quot;style&quot;, &quot;white-space: pre&quot;);</span>
+<span class="nc bnc" id="L493" title="All 2 branches missed.">		if (fontWeight != null)</span>
+<span class="nc" id="L494">			textElem.setAttribute(&quot;font-weight&quot;, fontWeight);</span>
 
-<span class="nc bnc" id="L480" title="All 2 branches missed.">		if (fontStyle != null)</span>
-<span class="nc" id="L481">			textElem.setAttribute(&quot;font-style&quot;, fontStyle);</span>
+<span class="nc bnc" id="L496" title="All 2 branches missed.">		if (fontStyle != null)</span>
+<span class="nc" id="L497">			textElem.setAttribute(&quot;font-style&quot;, fontStyle);</span>
 
-<span class="nc bnc" id="L483" title="All 2 branches missed.">		if (textDecoration != null)</span>
-<span class="nc" id="L484">			textElem.setAttribute(&quot;text-decoration&quot;, textDecoration);</span>
+<span class="nc bnc" id="L499" title="All 2 branches missed.">		if (textDecoration != null)</span>
+<span class="nc" id="L500">			textElem.setAttribute(&quot;text-decoration&quot;, textDecoration);</span>
 
-<span class="nc bnc" id="L486" title="All 2 branches missed.">		if (fontFamily != null) {</span>
-<span class="nc" id="L487">			textElem.setAttribute(&quot;font-family&quot;, fontFamily);</span>
+<span class="nc bnc" id="L502" title="All 2 branches missed.">		if (fontFamily != null) {</span>
+<span class="nc" id="L503">			textElem.setAttribute(&quot;font-family&quot;, fontFamily);</span>
 
 			// For monospace fonts, replace spaces with non-breaking spaces
 			// to ensure consistent character width
@@ -493,74 +509,74 @@ public class SvgGraphicsJs {
 			// text = text.replace(' ', (char) 160);
 		}
 
-<span class="nc bnc" id="L496" title="All 2 branches missed.">		if (orientation == 90)</span>
-<span class="nc" id="L497">			textElem.setAttribute(&quot;transform&quot;, &quot;rotate(-90 &quot; + format(x) + &quot; &quot; + format(y) + &quot;)&quot;);</span>
-<span class="nc bnc" id="L498" title="All 2 branches missed.">		else if (orientation == 270)</span>
-<span class="nc" id="L499">			textElem.setAttribute(&quot;transform&quot;, &quot;rotate(90 &quot; + format(x) + &quot; &quot; + format(y) + &quot;)&quot;);</span>
+<span class="nc bnc" id="L512" title="All 2 branches missed.">		if (orientation == 90)</span>
+<span class="nc" id="L513">			textElem.setAttribute(&quot;transform&quot;, &quot;rotate(-90 &quot; + format(x) + &quot; &quot; + format(y) + &quot;)&quot;);</span>
+<span class="nc bnc" id="L514" title="All 2 branches missed.">		else if (orientation == 270)</span>
+<span class="nc" id="L515">			textElem.setAttribute(&quot;transform&quot;, &quot;rotate(90 &quot; + format(x) + &quot; &quot; + format(y) + &quot;)&quot;);</span>
 
-<span class="nc" id="L501">		textElem.setTextContent(text);</span>
-<span class="nc" id="L502">		currentGroup().appendChild(textElem);</span>
-<span class="nc" id="L503">	}</span>
+<span class="nc" id="L517">		textElem.setTextContent(text);</span>
+<span class="nc" id="L518">		currentGroup().appendChild(textElem);</span>
+<span class="nc" id="L519">	}</span>
 
 	public Element createGroup() {
-<span class="nc" id="L506">		Element group = createSvgElement(&quot;g&quot;);</span>
-<span class="nc" id="L507">		currentGroup().appendChild(group);</span>
-<span class="nc" id="L508">		return group;</span>
+<span class="nc" id="L522">		Element group = createSvgElement(&quot;g&quot;);</span>
+<span class="nc" id="L523">		currentGroup().appendChild(group);</span>
+<span class="nc" id="L524">		return group;</span>
 	}
 
 	public String createLinearGradient(String id, String color1, String color2, boolean horizontal) {
-<span class="nc" id="L512">		Element gradient = createSvgElement(&quot;linearGradient&quot;);</span>
-<span class="nc" id="L513">		gradient.setAttribute(&quot;id&quot;, id);</span>
-<span class="nc bnc" id="L514" title="All 2 branches missed.">		if (horizontal) {</span>
-<span class="nc" id="L515">			gradient.setAttribute(&quot;x1&quot;, &quot;0%&quot;);</span>
-<span class="nc" id="L516">			gradient.setAttribute(&quot;y1&quot;, &quot;0%&quot;);</span>
-<span class="nc" id="L517">			gradient.setAttribute(&quot;x2&quot;, &quot;100%&quot;);</span>
-<span class="nc" id="L518">			gradient.setAttribute(&quot;y2&quot;, &quot;0%&quot;);</span>
+<span class="nc" id="L528">		Element gradient = createSvgElement(&quot;linearGradient&quot;);</span>
+<span class="nc" id="L529">		gradient.setAttribute(&quot;id&quot;, id);</span>
+<span class="nc bnc" id="L530" title="All 2 branches missed.">		if (horizontal) {</span>
+<span class="nc" id="L531">			gradient.setAttribute(&quot;x1&quot;, &quot;0%&quot;);</span>
+<span class="nc" id="L532">			gradient.setAttribute(&quot;y1&quot;, &quot;0%&quot;);</span>
+<span class="nc" id="L533">			gradient.setAttribute(&quot;x2&quot;, &quot;100%&quot;);</span>
+<span class="nc" id="L534">			gradient.setAttribute(&quot;y2&quot;, &quot;0%&quot;);</span>
 		} else {
-<span class="nc" id="L520">			gradient.setAttribute(&quot;x1&quot;, &quot;0%&quot;);</span>
-<span class="nc" id="L521">			gradient.setAttribute(&quot;y1&quot;, &quot;0%&quot;);</span>
-<span class="nc" id="L522">			gradient.setAttribute(&quot;x2&quot;, &quot;0%&quot;);</span>
-<span class="nc" id="L523">			gradient.setAttribute(&quot;y2&quot;, &quot;100%&quot;);</span>
+<span class="nc" id="L536">			gradient.setAttribute(&quot;x1&quot;, &quot;0%&quot;);</span>
+<span class="nc" id="L537">			gradient.setAttribute(&quot;y1&quot;, &quot;0%&quot;);</span>
+<span class="nc" id="L538">			gradient.setAttribute(&quot;x2&quot;, &quot;0%&quot;);</span>
+<span class="nc" id="L539">			gradient.setAttribute(&quot;y2&quot;, &quot;100%&quot;);</span>
 		}
 
-<span class="nc" id="L526">		Element stop1 = createSvgElement(&quot;stop&quot;);</span>
-<span class="nc" id="L527">		stop1.setAttribute(&quot;offset&quot;, &quot;0%&quot;);</span>
-<span class="nc" id="L528">		stop1.setAttribute(&quot;stop-color&quot;, color1);</span>
-<span class="nc" id="L529">		gradient.appendChild(stop1);</span>
+<span class="nc" id="L542">		Element stop1 = createSvgElement(&quot;stop&quot;);</span>
+<span class="nc" id="L543">		stop1.setAttribute(&quot;offset&quot;, &quot;0%&quot;);</span>
+<span class="nc" id="L544">		stop1.setAttribute(&quot;stop-color&quot;, color1);</span>
+<span class="nc" id="L545">		gradient.appendChild(stop1);</span>
 
-<span class="nc" id="L531">		Element stop2 = createSvgElement(&quot;stop&quot;);</span>
-<span class="nc" id="L532">		stop2.setAttribute(&quot;offset&quot;, &quot;100%&quot;);</span>
-<span class="nc" id="L533">		stop2.setAttribute(&quot;stop-color&quot;, color2);</span>
-<span class="nc" id="L534">		gradient.appendChild(stop2);</span>
+<span class="nc" id="L547">		Element stop2 = createSvgElement(&quot;stop&quot;);</span>
+<span class="nc" id="L548">		stop2.setAttribute(&quot;offset&quot;, &quot;100%&quot;);</span>
+<span class="nc" id="L549">		stop2.setAttribute(&quot;stop-color&quot;, color2);</span>
+<span class="nc" id="L550">		gradient.appendChild(stop2);</span>
 
-<span class="nc" id="L536">		defs.appendChild(gradient);</span>
-<span class="nc" id="L537">		return &quot;url(#&quot; + id + &quot;)&quot;;</span>
+<span class="nc" id="L552">		defs.appendChild(gradient);</span>
+<span class="nc" id="L553">		return &quot;url(#&quot; + id + &quot;)&quot;;</span>
 	}
 
 	private void applyStyles(Element element) {
-<span class="nc" id="L541">		element.setAttribute(&quot;fill&quot;, fillColor);</span>
-<span class="nc" id="L542">		applyStrokeStyle(element);</span>
-<span class="nc" id="L543">	}</span>
+<span class="nc" id="L557">		element.setAttribute(&quot;fill&quot;, fillColor);</span>
+<span class="nc" id="L558">		applyStrokeStyle(element);</span>
+<span class="nc" id="L559">	}</span>
 
 	private void applyStrokeStyle(Element element) {
-<span class="nc" id="L546">		element.setAttribute(&quot;stroke&quot;, strokeColor);</span>
-<span class="nc" id="L547">		element.setAttribute(&quot;stroke-width&quot;, format(strokeWidth));</span>
-<span class="nc bnc" id="L548" title="All 4 branches missed.">		if (strokeDasharray != null &amp;&amp; strokeDasharray.length &gt;= 2)</span>
-<span class="nc" id="L549">			element.setAttribute(&quot;stroke-dasharray&quot;, format(strokeDasharray[0]) + &quot;,&quot; + format(strokeDasharray[1]));</span>
-<span class="nc" id="L550">	}</span>
+<span class="nc" id="L562">		element.setAttribute(&quot;stroke&quot;, strokeColor);</span>
+<span class="nc" id="L563">		element.setAttribute(&quot;stroke-width&quot;, format(strokeWidth));</span>
+<span class="nc bnc" id="L564" title="All 4 branches missed.">		if (strokeDasharray != null &amp;&amp; strokeDasharray.length &gt;= 2)</span>
+<span class="nc" id="L565">			element.setAttribute(&quot;stroke-dasharray&quot;, format(strokeDasharray[0]) + &quot;,&quot; + format(strokeDasharray[1]));</span>
+<span class="nc" id="L566">	}</span>
 
 	private String format(double value) {
-<span class="nc" id="L553">		return StringUtils.formatDecimal(value, 2);</span>
+<span class="nc" id="L569">		return StringUtils.formatDecimal(value, 2);</span>
 	}
 
 	private String formatPoints(double... points) {
-<span class="nc" id="L557">		StringBuilder sb = new StringBuilder();</span>
-<span class="nc bnc" id="L558" title="All 2 branches missed.">		for (int i = 0; i &lt; points.length; i += 2) {</span>
-<span class="nc bnc" id="L559" title="All 2 branches missed.">			if (sb.length() &gt; 0)</span>
-<span class="nc" id="L560">				sb.append(&quot; &quot;);</span>
-<span class="nc" id="L561">			sb.append(format(points[i])).append(&quot;,&quot;).append(format(points[i + 1]));</span>
+<span class="nc" id="L573">		StringBuilder sb = new StringBuilder();</span>
+<span class="nc bnc" id="L574" title="All 2 branches missed.">		for (int i = 0; i &lt; points.length; i += 2) {</span>
+<span class="nc bnc" id="L575" title="All 2 branches missed.">			if (sb.length() &gt; 0)</span>
+<span class="nc" id="L576">				sb.append(&quot; &quot;);</span>
+<span class="nc" id="L577">			sb.append(format(points[i])).append(&quot;,&quot;).append(format(points[i + 1]));</span>
 		}
-<span class="nc" id="L563">		return sb.toString();</span>
+<span class="nc" id="L579">		return sb.toString();</span>
 	}
 
 	/**
@@ -570,7 +586,7 @@ public class SvgGraphicsJs {
 	public static native String serializeToString(Element element);
 
 	public String toSvgString() {
-<span class="nc" id="L573">		return serializeToString(svgRoot);</span>
+<span class="nc" id="L589">		return serializeToString(svgRoot);</span>
 	}
 
 	// ========================================================================
@@ -621,21 +637,21 @@ public class SvgGraphicsJs {
 	 * Measures text using Canvas with normal weight.
 	 */
 	public static double[] measureText(String text, String fontFamily, int fontSize) {
-<span class="nc" id="L624">		return measureTextCanvas(text, fontFamily, fontSize, &quot;normal&quot;);</span>
+<span class="nc" id="L640">		return measureTextCanvas(text, fontFamily, fontSize, &quot;normal&quot;);</span>
 	}
 
 	/**
 	 * Gets text width only.
 	 */
 	public static double getTextWidth(String text, String fontFamily, int fontSize) {
-<span class="nc" id="L631">		return measureText(text, fontFamily, fontSize)[0];</span>
+<span class="nc" id="L647">		return measureText(text, fontFamily, fontSize)[0];</span>
 	}
 
 	/**
 	 * Gets text height only.
 	 */
 	public static double getTextHeight(String text, String fontFamily, int fontSize) {
-<span class="nc" id="L638">		return measureText(text, fontFamily, fontSize)[1];</span>
+<span class="nc" id="L654">		return measureText(text, fontFamily, fontSize)[1];</span>
 	}
 
 	/**
@@ -690,19 +706,19 @@ public class SvgGraphicsJs {
 	 * @param fontSize   Font size in pixels
 	 */
 	public void drawCenteredCharacter(char c, double x, double y, String fontFamily, int fontSize) {
-<span class="nc" id="L693">		Element textElem = createSvgElement(&quot;text&quot;);</span>
-<span class="nc" id="L694">		textElem.setAttribute(&quot;x&quot;, format(x));</span>
-<span class="nc" id="L695">		textElem.setAttribute(&quot;y&quot;, format(y));</span>
-<span class="nc" id="L696">		textElem.setAttribute(&quot;font-family&quot;, fontFamily);</span>
-<span class="nc" id="L697">		textElem.setAttribute(&quot;font-size&quot;, String.valueOf(fontSize));</span>
-<span class="nc" id="L698">		textElem.setAttribute(&quot;fill&quot;, fillColor);</span>
+<span class="nc" id="L709">		Element textElem = createSvgElement(&quot;text&quot;);</span>
+<span class="nc" id="L710">		textElem.setAttribute(&quot;x&quot;, format(x));</span>
+<span class="nc" id="L711">		textElem.setAttribute(&quot;y&quot;, format(y));</span>
+<span class="nc" id="L712">		textElem.setAttribute(&quot;font-family&quot;, fontFamily);</span>
+<span class="nc" id="L713">		textElem.setAttribute(&quot;font-size&quot;, String.valueOf(fontSize));</span>
+<span class="nc" id="L714">		textElem.setAttribute(&quot;fill&quot;, fillColor);</span>
 		// Center horizontally
-<span class="nc" id="L700">		textElem.setAttribute(&quot;text-anchor&quot;, &quot;middle&quot;);</span>
+<span class="nc" id="L716">		textElem.setAttribute(&quot;text-anchor&quot;, &quot;middle&quot;);</span>
 		// Center vertically (dominant-baseline: central centers on x-height)
-<span class="nc" id="L702">		textElem.setAttribute(&quot;dominant-baseline&quot;, &quot;central&quot;);</span>
-<span class="nc" id="L703">		textElem.setTextContent(String.valueOf(c));</span>
-<span class="nc" id="L704">		currentGroup().appendChild(textElem);</span>
-<span class="nc" id="L705">	}</span>
+<span class="nc" id="L718">		textElem.setAttribute(&quot;dominant-baseline&quot;, &quot;central&quot;);</span>
+<span class="nc" id="L719">		textElem.setTextContent(String.valueOf(c));</span>
+<span class="nc" id="L720">		currentGroup().appendChild(textElem);</span>
+<span class="nc" id="L721">	}</span>
 
 	// ========================================================================
 	// Image drawing
@@ -719,17 +735,17 @@ public class SvgGraphicsJs {
 	 * @param height  Image height
 	 */
 	public void drawImage(String dataUrl, double x, double y, int width, int height) {
-<span class="nc" id="L722">		Element image = createSvgElement(&quot;image&quot;);</span>
-<span class="nc" id="L723">		image.setAttribute(&quot;x&quot;, format(x));</span>
-<span class="nc" id="L724">		image.setAttribute(&quot;y&quot;, format(y));</span>
-<span class="nc" id="L725">		image.setAttribute(&quot;width&quot;, String.valueOf(width));</span>
-<span class="nc" id="L726">		image.setAttribute(&quot;height&quot;, String.valueOf(height));</span>
+<span class="nc" id="L738">		Element image = createSvgElement(&quot;image&quot;);</span>
+<span class="nc" id="L739">		image.setAttribute(&quot;x&quot;, format(x));</span>
+<span class="nc" id="L740">		image.setAttribute(&quot;y&quot;, format(y));</span>
+<span class="nc" id="L741">		image.setAttribute(&quot;width&quot;, String.valueOf(width));</span>
+<span class="nc" id="L742">		image.setAttribute(&quot;height&quot;, String.valueOf(height));</span>
 		// Use href for SVG 2.0 compatibility (xlink:href is deprecated)
-<span class="nc" id="L728">		image.setAttribute(&quot;href&quot;, dataUrl);</span>
+<span class="nc" id="L744">		image.setAttribute(&quot;href&quot;, dataUrl);</span>
 		// Also set xlink:href for older browser compatibility
-<span class="nc" id="L730">		setXlinkHref(image, dataUrl);</span>
-<span class="nc" id="L731">		currentGroup().appendChild(image);</span>
-<span class="nc" id="L732">	}</span>
+<span class="nc" id="L746">		setXlinkHref(image, dataUrl);</span>
+<span class="nc" id="L747">		currentGroup().appendChild(image);</span>
+<span class="nc" id="L748">	}</span>
 
 	@JSBody(params = { &quot;element&quot;,
 			&quot;href&quot; }, script = &quot;element.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', href);&quot;)
@@ -748,36 +764,36 @@ public class SvgGraphicsJs {
 	 * @param y     Y position
 	 */
 	public void drawSvgImage(net.sourceforge.plantuml.klimt.shape.UImageSvg image, double x, double y) {
-<span class="nc" id="L751">		final double svgScale = image.getScale();</span>
-<span class="nc" id="L752">		String svg = image.getSvg(false);</span>
+<span class="nc" id="L767">		final double svgScale = image.getScale();</span>
+<span class="nc" id="L768">		String svg = image.getSvg(false);</span>
 
 		// Handle scaling if needed
-<span class="nc bnc" id="L755" title="All 2 branches missed.">		if (svgScale != 1) {</span>
-<span class="nc" id="L756">			svg = wrapWithScaleTransform(svg, svgScale);</span>
+<span class="nc bnc" id="L771" title="All 2 branches missed.">		if (svgScale != 1) {</span>
+<span class="nc" id="L772">			svg = wrapWithScaleTransform(svg, svgScale);</span>
 		}
 
 		// Create a group to position the embedded SVG
-<span class="nc" id="L760">		Element wrapper = createSvgElement(&quot;g&quot;);</span>
-<span class="nc" id="L761">		wrapper.setAttribute(&quot;transform&quot;, &quot;translate(&quot; + format(x) + &quot;,&quot; + format(y) + &quot;)&quot;);</span>
+<span class="nc" id="L776">		Element wrapper = createSvgElement(&quot;g&quot;);</span>
+<span class="nc" id="L777">		wrapper.setAttribute(&quot;transform&quot;, &quot;translate(&quot; + format(x) + &quot;,&quot; + format(y) + &quot;)&quot;);</span>
 
 		// Parse and insert the SVG content
-<span class="nc" id="L764">		insertSvgContent(wrapper, svg);</span>
+<span class="nc" id="L780">		insertSvgContent(wrapper, svg);</span>
 
-<span class="nc" id="L766">		currentGroup().appendChild(wrapper);</span>
-<span class="nc" id="L767">	}</span>
+<span class="nc" id="L782">		currentGroup().appendChild(wrapper);</span>
+<span class="nc" id="L783">	}</span>
 
 	/**
 	 * Wraps SVG content with a scale transform.
 	 */
 	private String wrapWithScaleTransform(String svg, double scale) {
-<span class="nc" id="L773">		String svg2 = svg.replace('\n', ' ').replace('\r', ' ');</span>
-<span class="nc bnc" id="L774" title="All 4 branches missed.">		if (!svg2.contains(&quot;&lt;g &quot;) &amp;&amp; !svg2.contains(&quot;&lt;g&gt;&quot;)) {</span>
-<span class="nc" id="L775">			svg = svg.replaceFirst(&quot;\\&lt;svg\\&gt;&quot;, &quot;&lt;svg&gt;&lt;g&gt;&quot;);</span>
-<span class="nc" id="L776">			svg = svg.replaceFirst(&quot;\\&lt;/svg\\&gt;&quot;, &quot;&lt;/g&gt;&lt;/svg&gt;&quot;);</span>
+<span class="nc" id="L789">		String svg2 = svg.replace('\n', ' ').replace('\r', ' ');</span>
+<span class="nc bnc" id="L790" title="All 4 branches missed.">		if (!svg2.contains(&quot;&lt;g &quot;) &amp;&amp; !svg2.contains(&quot;&lt;g&gt;&quot;)) {</span>
+<span class="nc" id="L791">			svg = svg.replaceFirst(&quot;\\&lt;svg\\&gt;&quot;, &quot;&lt;svg&gt;&lt;g&gt;&quot;);</span>
+<span class="nc" id="L792">			svg = svg.replaceFirst(&quot;\\&lt;/svg\\&gt;&quot;, &quot;&lt;/g&gt;&lt;/svg&gt;&quot;);</span>
 		}
-<span class="nc" id="L778">		final String factor = format(scale);</span>
-<span class="nc" id="L779">		svg = svg.replaceFirst(&quot;\\&lt;g\\b&quot;, &quot;&lt;g transform=\&quot;scale(&quot; + factor + &quot;,&quot; + factor + &quot;)\&quot; &quot;);</span>
-<span class="nc" id="L780">		return svg;</span>
+<span class="nc" id="L794">		final String factor = format(scale);</span>
+<span class="nc" id="L795">		svg = svg.replaceFirst(&quot;\\&lt;g\\b&quot;, &quot;&lt;g transform=\&quot;scale(&quot; + factor + &quot;,&quot; + factor + &quot;)\&quot; &quot;);</span>
+<span class="nc" id="L796">		return svg;</span>
 	}
 
 	/**
