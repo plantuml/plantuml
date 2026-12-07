@@ -83,11 +83,14 @@ import net.sourceforge.plantuml.style.StyleQueries;
 import net.sourceforge.plantuml.style.StyleQuery;
 import net.sourceforge.plantuml.svek.Bibliotekon;
 import net.sourceforge.plantuml.svek.Cluster;
+import net.sourceforge.plantuml.svek.Margins;
 import net.sourceforge.plantuml.svek.RoleLabels;
 import net.sourceforge.plantuml.svek.SvekNode;
 import net.sourceforge.plantuml.svek.extremity.Extremity;
 import net.sourceforge.plantuml.svek.extremity.ExtremityArrow;
 import net.sourceforge.plantuml.svek.extremity.ExtremityFactory;
+import net.sourceforge.plantuml.svek.image.EntityImageDescription;
+import net.sourceforge.plantuml.svek.image.EntityImagePort;
 import net.sourceforge.plantuml.url.Url;
 import net.sourceforge.plantuml.utils.Direction;
 
@@ -235,24 +238,75 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 			dotPath.moveEndPoint(force);
 		}
 
-		// A port box can be wider than its marker, to leave room for its label, and
-		// graphviz clips the edge at that box: bring the end back onto the marker.
-		dotPath.moveStartPoint(towardPortMarker(link.getEntity1(), dotPath.getStartPoint()));
-		dotPath.moveEndPoint(towardPortMarker(link.getEntity2(), dotPath.getEndPoint()));
+		// A node box can be larger than its image, to leave room for its label, and
+		// graphviz clips the edge at that box: bring the end back onto the image.
+		final XPoint2D start = dotPath.getStartPoint();
+		final XPoint2D end = dotPath.getEndPoint();
+		final UTranslate startMove = towardImage(link.getEntity1(), start);
+		final UTranslate endMove = towardImage(link.getEntity2(), end);
+		if (link.getEntity1() != link.getEntity2()) {
+			dotPath.moveStartPoint(startMove);
+			dotPath.moveEndPoint(endMove);
+			return dotPath;
+		}
+		// Moving the ends of a loop by that much would fold it up: the loop keeps its
+		// shape, next to its label, and straight lines join it to the image.
+		if (startMove.isAlmostSame(UTranslate.none()) == false)
+			dotPath = dotPath.addBefore(line(startMove.getTranslated(start), start));
+		if (endMove.isAlmostSame(UTranslate.none()) == false)
+			dotPath = dotPath.addAfter(line(end, endMove.getTranslated(end)));
 		return dotPath;
 	}
 
-	private UTranslate towardPortMarker(Entity entity, XPoint2D point) {
+	private static XCubicCurve2D line(XPoint2D from, XPoint2D to) {
+		return new XCubicCurve2D(from.getX(), from.getY(), from.getX(), from.getY(), to.getX(), to.getY(), to.getX(),
+				to.getY());
+	}
+
+	private UTranslate towardImage(Entity entity, XPoint2D point) {
 		if (entity.isGroup())
 			return UTranslate.none();
 
 		final SvekNode node = bibliotekon.getNode(entity);
-		if (node == null || node.getLayoutWidth() <= node.getWidth())
+		if (node == null)
 			return UTranslate.none();
 
-		final RectangleArea marker = node.getRectangleArea();
-		final double x = Math.max(marker.getMinX(), Math.min(marker.getMaxX(), point.getX()));
-		return UTranslate.dx(x - point.getX());
+		final Margins margins = node.getLayoutMargins();
+		if (margins.getTotalWidth() == 0 && margins.getTotalHeight() == 0)
+			return UTranslate.none();
+
+		final RectangleArea image = node.getRectangleArea();
+		// The name of a port is drawn above or below its marker, and its edge starts
+		// beyond the name, as with the dot pipeline: it only comes sideways onto the
+		// marker.
+		if (node.getImage() instanceof EntityImagePort)
+			return UTranslate.dx(Math.max(image.getMinX(), Math.min(image.getMaxX(), point.getX())) - point.getX());
+
+		// Otherwise along the line to the centre of the image, so that edges from
+		// different directions keep apart instead of meeting in a corner of it. An
+		// interface circle is reached at its rim, a box at its border.
+		final double centerX = (image.getMinX() + image.getMaxX()) / 2;
+		final double centerY = (image.getMinY() + image.getMaxY()) / 2;
+		final double dx = point.getX() - centerX;
+		final double dy = point.getY() - centerY;
+		double scale = 1;
+		if (isCircle(node)) {
+			final double radius = Math.min(image.getWidth(), image.getHeight()) / 2;
+			final double distance = Math.hypot(dx, dy);
+			if (distance > radius)
+				scale = radius / distance;
+		} else {
+			if (dx != 0)
+				scale = Math.min(scale, image.getWidth() / 2 / Math.abs(dx));
+			if (dy != 0)
+				scale = Math.min(scale, image.getHeight() / 2 / Math.abs(dy));
+		}
+		return new UTranslate(centerX + scale * dx - point.getX(), centerY + scale * dy - point.getY());
+	}
+
+	private static boolean isCircle(SvekNode node) {
+		return node.getImage() instanceof EntityImageDescription
+				&& ((EntityImageDescription) node.getImage()).isCircle();
 	}
 
 	/**
@@ -481,22 +535,25 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 		return type.getStroke3(skinParam.getThickness(LineParam.arrow, null));
 	}
 
+	// The ends of the edge on the images, as getDisplayedPath draws them.
 	public XPoint2D getStartPoint() {
-		final DotPath dotPath = getDotPathInternal();
-		XPoint2D pt = dotPath.getStartPoint();
-		if (ymirror != null)
-			pt = ymirror.getMirrored(pt);
-
-		return pt;
+		final XPoint2D pt = getLayoutStartPoint();
+		return towardImage(link.getEntity1(), pt).getTranslated(pt);
 	}
 
 	public XPoint2D getEndPoint() {
-		final DotPath dotPath = getDotPathInternal();
-		XPoint2D pt = dotPath.getEndPoint();
-		if (ymirror != null)
-			pt = ymirror.getMirrored(pt);
+		final XPoint2D pt = getLayoutEndPoint();
+		return towardImage(link.getEntity2(), pt).getTranslated(pt);
+	}
 
-		return pt;
+	private XPoint2D getLayoutStartPoint() {
+		final XPoint2D pt = getDotPathInternal().getStartPoint();
+		return ymirror == null ? pt : ymirror.getMirrored(pt);
+	}
+
+	private XPoint2D getLayoutEndPoint() {
+		final XPoint2D pt = getDotPathInternal().getEndPoint();
+		return ymirror == null ? pt : ymirror.getMirrored(pt);
 	}
 
 	// Same rules as SvekEdge. The style of the arrow can give the decorations
@@ -627,10 +684,19 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 
 		final BoxInfo boxInfo = BoxInfo.fromTextlabel(label);
 
+		final UTranslate position;
 		if (ymirror == null)
-			return new UTranslate(boxInfo.getLowerLeft().getX(), boxInfo.getUpperRight().getY());
+			position = new UTranslate(boxInfo.getLowerLeft().getX(), boxInfo.getUpperRight().getY());
+		else
+			position = ymirror.getMirrored(UTranslate.point(boxInfo.getLowerLeft()));
 
-		return ymirror.getMirrored(UTranslate.point(boxInfo.getLowerLeft()));
+		// The layout puts a label at an end of the edge next to the box of the node.
+		// It follows the end where the box is larger than the image.
+		if (label == data.head_label)
+			return position.compose(towardImage(link.getEntity2(), getLayoutEndPoint()));
+		if (label == data.tail_label)
+			return position.compose(towardImage(link.getEntity1(), getLayoutStartPoint()));
+		return position;
 	}
 
 	// private DotPath dotPath;

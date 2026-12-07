@@ -113,6 +113,7 @@ import net.sourceforge.plantuml.svek.ClusterHeader;
 import net.sourceforge.plantuml.svek.CucaDiagramFileMaker;
 import net.sourceforge.plantuml.svek.GeneralImageBuilder;
 import net.sourceforge.plantuml.svek.IEntityImage;
+import net.sourceforge.plantuml.svek.Margins;
 import net.sourceforge.plantuml.svek.RoleLabels;
 import net.sourceforge.plantuml.svek.SvekNode;
 import net.sourceforge.plantuml.svek.SvekUtils;
@@ -314,10 +315,10 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 
 		private XPoint2D moveToLayoutPosition(Entity leaf, ST_Agnode_s agnode) {
 			final SvekNode node = getBibliotekon().getNode(leaf);
-			// A port box may be wider than its marker (see getDim): keep the marker
-			// centred in it, where the edges attach, instead of at its left side.
-			final double padding = (node.getLayoutWidth() - node.getWidth()) / 2;
-			final XPoint2D corner = getCorner(agnode).move(padding, 0);
+			// The layout box may be larger than the image (see getDim): keep the image
+			// where the label table of the dot pipeline puts it, inside its margins.
+			final Margins margins = node.getLayoutMargins();
+			final XPoint2D corner = getCorner(agnode).move(margins.getX1(), margins.getY1());
 			node.resetMove();
 			node.moveDelta(corner.getX(), corner.getY());
 			return corner;
@@ -549,8 +550,9 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 	}
 
 	private XDimension2D getDim(SvekNode node) {
-		final double width = node.getLayoutWidth() / 72;
-		final double height = node.getHeight() / 72;
+		final Margins margins = node.getLayoutMargins();
+		final double width = (node.getWidth() + margins.getTotalWidth()) / 72;
+		final double height = (node.getHeight() + margins.getTotalHeight()) / 72;
 		return new XDimension2D(width, height);
 	}
 
