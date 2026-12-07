@@ -52,7 +52,7 @@ workflows:
     '.github/workflows/native-image-release.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
-        - 'graalvm/setup-graalvm@v1.6.10'
+        - 'graalvm/setup-graalvm@v1.6.11'
     '.github/workflows/perf-bench.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-java@v6.3.0'
@@ -160,9 +160,9 @@ dependencies:
         commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
         owner_id: 9919
         repo_id: 259445878
-    'graalvm/setup-graalvm@v1.6.10':
-        ref: 'v1.6.10'
-        commit: 'sha1-60e76998d25690099182b796e99b8804da582d90'
+    'graalvm/setup-graalvm@v1.6.11':
+        ref: 'v1.6.11'
+        commit: 'sha1-aa9f8f0403ea5923f3136e7d965d41f98c28ac37'
         owner_id: 10176827
         repo_id: 443997241
     'gradle/actions@v6.4.1':
