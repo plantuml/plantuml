@@ -69,11 +69,11 @@ public class EaterOption extends Eater {
 <span class="fc" id="L69">					.addWarning(new Warning(&quot;Unknown '!option &quot; + key + &quot;': this line is ignored&quot;, &quot;Known options are: &quot;</span>
 <span class="fc" id="L70">							+ Arrays.stream(OptionKey.values()).map(k -&gt; StringUtils.goLowerCase(k.name()))</span>
 <span class="fc" id="L71">									.collect(Collectors.joining(&quot;, &quot;))));</span>
-<span class="pc bpc" id="L72" title="1 of 4 branches missed.">		else if (value == null &amp;&amp; optionKey.getDefaultValue() == null)</span>
+<span class="fc bfc" id="L72" title="All 4 branches covered.">		else if (value == null &amp;&amp; optionKey.getDefaultValue() == null)</span>
 <span class="fc" id="L73">			context.getPreprocessingArtifact()</span>
 <span class="fc" id="L74">					.addWarning(new Warning(&quot;'!option &quot; + key + &quot;' needs a value: write '!option &quot; + key + &quot; &lt;value&gt;'&quot;));</span>
-<span class="pc bpc" id="L75" title="1 of 2 branches missed.">		else if (value == null)</span>
-<span class="nc" id="L76">			context.getPreprocessingArtifact().getOption().define(optionKey, optionKey.getDefaultValue());</span>
+<span class="fc bfc" id="L75" title="All 2 branches covered.">		else if (value == null)</span>
+<span class="fc" id="L76">			context.getPreprocessingArtifact().getOption().define(optionKey, optionKey.getDefaultValue());</span>
 		else
 <span class="fc" id="L78">			context.getPreprocessingArtifact().getOption().define(optionKey, value.toString());</span>
 

@@ -42,40 +42,69 @@ import net.sourceforge.plantuml.klimt.UGroupType;
 	public abstract IElement createElement(String name);
 
 	public void applyGroupAttribute(IElement element, UGroupType key, String value) {
-<span class="fc bfc" id="L45" title="All 7 branches covered.">		switch (key) {</span>
+<span class="nc" id="L45">		applyGroupAttribute(element, key, value, null);</span>
+<span class="nc" id="L46">	}</span>
+
+	/**
+	 * Same as {@link #applyGroupAttribute(IElement, UGroupType, String)}, with every
+	 * value that is an element id, or a reference to one, prefixed by
+	 * &lt;code&gt;idPrefix&lt;/code&gt; (which already ends with its separator). The
+	 * references must follow the ids, otherwise the interactive scripts, which
+	 * look an entity up by &lt;code&gt;[id=&quot;...&quot;]&lt;/code&gt; from the
+	 * &lt;code&gt;data-entity-1&lt;/code&gt;/&lt;code&gt;data-entity-2&lt;/code&gt; of a link, would find
+	 * nothing.
+	 */
+	public void applyGroupAttribute(IElement element, UGroupType key, String value, String idPrefix) {
+<span class="fc bfc" id="L58" title="All 4 branches covered.">		if (idPrefix != null &amp;&amp; isIdOrIdReference(key))</span>
+<span class="fc" id="L59">			value = idPrefix + value;</span>
+<span class="fc bfc" id="L60" title="All 7 branches covered.">		switch (key) {</span>
 		case TITLE:
-<span class="fc" id="L47">			final IElement title = this.createElement(UGroupType.TITLE.getSvgKeyAttributeName());</span>
-<span class="fc" id="L48">			title.setTextContent(value);</span>
-<span class="fc" id="L49">			element.appendChild(title);</span>
-<span class="fc" id="L50">			break;</span>
+<span class="fc" id="L62">			final IElement title = this.createElement(UGroupType.TITLE.getSvgKeyAttributeName());</span>
+<span class="fc" id="L63">			title.setTextContent(value);</span>
+<span class="fc" id="L64">			element.appendChild(title);</span>
+<span class="fc" id="L65">			break;</span>
 		case ID:
 			// ignored
-<span class="fc" id="L53">			break;</span>
+<span class="fc" id="L68">			break;</span>
 		case DATA_UID:
 			// DATA_UID *will* be renamed to ID, but right now, we do some hack
-<span class="fc" id="L56">			element.setAttribute(&quot;id&quot;, value);</span>
-<span class="fc" id="L57">			break;</span>
+<span class="fc" id="L71">			element.setAttribute(&quot;id&quot;, value);</span>
+<span class="fc" id="L72">			break;</span>
 		// I also suggest that we rename &quot;data-participant-1&quot; to &quot;data-entity-1&quot; and
 		// &quot;data-participant-2&quot; to &quot;data-entity-2&quot;
 		case DATA_PARTICIPANT_1:
 		case DATA_ENTITY_1_UID:
-<span class="fc" id="L62">			element.setAttribute(&quot;data-entity-1&quot;, value);</span>
-<span class="fc" id="L63">			break;</span>
+<span class="fc" id="L77">			element.setAttribute(&quot;data-entity-1&quot;, value);</span>
+<span class="fc" id="L78">			break;</span>
 		case DATA_PARTICIPANT_2:
 		case DATA_ENTITY_2_UID:
-<span class="fc" id="L66">			element.setAttribute(&quot;data-entity-2&quot;, value);</span>
-<span class="fc" id="L67">			break;</span>
+<span class="fc" id="L81">			element.setAttribute(&quot;data-entity-2&quot;, value);</span>
+<span class="fc" id="L82">			break;</span>
 		case CLASS:
 		case DATA_SOURCE_LINE:
 		case DATA_QUALIFIED_NAME:
 		case DATA_ENTITY_UID:
 		case DATA_VISIBILITY_MODIFIER:
 		case DATA_LINK_TYPE:
-<span class="fc" id="L74">			element.setAttribute(key.getSvgKeyAttributeName(), value);</span>
+<span class="fc" id="L89">			element.setAttribute(key.getSvgKeyAttributeName(), value);</span>
 			break;
 		// default: other keys are intentionally ignored
 		}
-<span class="fc" id="L78">	}</span>
+<span class="fc" id="L93">	}</span>
+
+	private static boolean isIdOrIdReference(UGroupType key) {
+<span class="fc bfc" id="L96" title="All 2 branches covered.">		switch (key) {</span>
+		case DATA_UID:
+		case DATA_PARTICIPANT_1:
+		case DATA_ENTITY_1_UID:
+		case DATA_PARTICIPANT_2:
+		case DATA_ENTITY_2_UID:
+		case DATA_ENTITY_UID:
+<span class="fc" id="L103">			return true;</span>
+		default:
+<span class="fc" id="L105">			return false;</span>
+		}
+	}
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

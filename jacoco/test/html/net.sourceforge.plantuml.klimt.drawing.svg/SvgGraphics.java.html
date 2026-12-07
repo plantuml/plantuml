@@ -124,107 +124,110 @@ import net.sourceforge.plantuml.version.Version;
 	private final String filterUid;
 	private final String shadowId;
 	private final String gradientId;
+	// null when ids are not prefixed, otherwise the prefix with its trailing '-'
+	private final String idPrefix;
 
 	private final SvgOption option;
 
 	private XmlNode pendingBackground;
-<span class="fc" id="L131">	private boolean robotoAdded = false;</span>
+<span class="fc" id="L133">	private boolean robotoAdded = false;</span>
 
 	final protected void ensureVisible(double x, double y) {
-<span class="fc bfc" id="L134" title="All 2 branches covered.">		if (x &gt; maxX)</span>
-<span class="fc" id="L135">			maxX = (int) (x + 1);</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">		if (x &gt; maxX)</span>
+<span class="fc" id="L137">			maxX = (int) (x + 1);</span>
 
-<span class="fc bfc" id="L137" title="All 2 branches covered.">		if (y &gt; maxY)</span>
-<span class="fc" id="L138">			maxY = (int) (y + 1);</span>
+<span class="fc bfc" id="L139" title="All 2 branches covered.">		if (y &gt; maxY)</span>
+<span class="fc" id="L140">			maxY = (int) (y + 1);</span>
 
-<span class="fc" id="L140">	}</span>
+<span class="fc" id="L142">	}</span>
 
-<span class="fc" id="L142">	public SvgGraphics(long seed, SvgOption option) {</span>
-<span class="fc" id="L143">		this.document = new XmlDocument();</span>
+<span class="fc" id="L144">	public SvgGraphics(long seed, SvgOption option) {</span>
+<span class="fc" id="L145">		this.document = new XmlDocument();</span>
 
-<span class="fc" id="L145">		this.option = option;</span>
-<span class="fc" id="L146">		final XDimension2D minDim = option.getMinDim();</span>
-<span class="fc" id="L147">		ensureVisible(minDim.getWidth(), minDim.getHeight());</span>
+<span class="fc" id="L147">		this.option = option;</span>
+<span class="fc" id="L148">		final XDimension2D minDim = option.getMinDim();</span>
+<span class="fc" id="L149">		ensureVisible(minDim.getWidth(), minDim.getHeight());</span>
 
-<span class="fc" id="L149">		this.root = getRootNode();</span>
+<span class="fc" id="L151">		this.root = getRootNode();</span>
 
-<span class="fc bfc" id="L151" title="All 2 branches covered.">		for (Map.Entry&lt;String, String&gt; ent : option.getRootAttributes().entrySet())</span>
-<span class="fc" id="L152">			root.setAttribute(ent.getKey(), ent.getValue());</span>
+<span class="fc bfc" id="L153" title="All 2 branches covered.">		for (Map.Entry&lt;String, String&gt; ent : option.getRootAttributes().entrySet())</span>
+<span class="fc" id="L154">			root.setAttribute(ent.getKey(), ent.getValue());</span>
 
 		// Create a node named defs, which will be the parent
 		// for a pair of linear gradient definitions.
-<span class="fc" id="L156">		defs = simpleElement(&quot;defs&quot;);</span>
-<span class="fc" id="L157">		gRoot = simpleElement(&quot;g&quot;);</span>
-<span class="fc" id="L158">		gRoot.setAttribute(&quot;font-family&quot;, DEFAULT_FONT_FAMILY);</span>
-<span class="pc bpc" id="L159" title="1 of 2 branches missed.">		if (option.getLengthAdjust() == LengthAdjust.SPACING)</span>
-<span class="fc" id="L160">			gRoot.setAttribute(&quot;lengthAdjust&quot;, DEFAULT_LENGTH_ADJUST);</span>
-<span class="nc bnc" id="L161" title="All 2 branches missed.">		else if (option.getLengthAdjust() == LengthAdjust.SPACING_AND_GLYPHS)</span>
-<span class="nc" id="L162">			gRoot.setAttribute(&quot;lengthAdjust&quot;, &quot;spacingAndGlyphs&quot;);</span>
-<span class="fc" id="L163">		strokeWidth = format(1);</span>
-<span class="fc" id="L164">		this.filterUid = &quot;b&quot; + getSeed(seed);</span>
-<span class="fc" id="L165">		this.shadowId = &quot;f&quot; + getSeed(seed);</span>
-<span class="fc" id="L166">		this.gradientId = &quot;g&quot; + getSeed(seed);</span>
-<span class="pc bpc" id="L167" title="1 of 2 branches missed.">		if (option.getHover() != null)</span>
-<span class="nc" id="L168">			defs.appendChild(getPathHover(option.getHover()));</span>
+<span class="fc" id="L158">		defs = simpleElement(&quot;defs&quot;);</span>
+<span class="fc" id="L159">		gRoot = simpleElement(&quot;g&quot;);</span>
+<span class="fc" id="L160">		gRoot.setAttribute(&quot;font-family&quot;, DEFAULT_FONT_FAMILY);</span>
+<span class="pc bpc" id="L161" title="1 of 2 branches missed.">		if (option.getLengthAdjust() == LengthAdjust.SPACING)</span>
+<span class="fc" id="L162">			gRoot.setAttribute(&quot;lengthAdjust&quot;, DEFAULT_LENGTH_ADJUST);</span>
+<span class="nc bnc" id="L163" title="All 2 branches missed.">		else if (option.getLengthAdjust() == LengthAdjust.SPACING_AND_GLYPHS)</span>
+<span class="nc" id="L164">			gRoot.setAttribute(&quot;lengthAdjust&quot;, &quot;spacingAndGlyphs&quot;);</span>
+<span class="fc" id="L165">		strokeWidth = format(1);</span>
+<span class="fc" id="L166">		this.idPrefix = computeIdPrefix(option.getIdPrefix(), seed);</span>
+<span class="fc" id="L167">		this.filterUid = prefixId(&quot;b&quot; + getSeed(seed));</span>
+<span class="fc" id="L168">		this.shadowId = prefixId(&quot;f&quot; + getSeed(seed));</span>
+<span class="fc" id="L169">		this.gradientId = prefixId(&quot;g&quot; + getSeed(seed));</span>
+<span class="pc bpc" id="L170" title="1 of 2 branches missed.">		if (option.getHover() != null)</span>
+<span class="nc" id="L171">			defs.appendChild(getPathHover(option.getHover()));</span>
 
-<span class="fc bfc" id="L170" title="All 2 branches covered.">		if (option.isInteractive()) {</span>
-<span class="fc" id="L171">			final XmlNode styles = getStylesForInteractiveMode();</span>
-<span class="pc bpc" id="L172" title="1 of 2 branches missed.">			if (styles != null)</span>
-<span class="fc" id="L173">				defs.appendChild(styles);</span>
+<span class="fc bfc" id="L173" title="All 2 branches covered.">		if (option.isInteractive()) {</span>
+<span class="fc" id="L174">			final XmlNode styles = getStylesForInteractiveMode();</span>
+<span class="pc bpc" id="L175" title="1 of 2 branches missed.">			if (styles != null)</span>
+<span class="fc" id="L176">				defs.appendChild(styles);</span>
 
-<span class="fc" id="L175">			final XmlNode script = getScriptForInteractiveMode();</span>
-<span class="pc bpc" id="L176" title="1 of 2 branches missed.">			if (script != null)</span>
-<span class="fc" id="L177">				defs.appendChild(script);</span>
+<span class="fc" id="L178">			final XmlNode script = getScriptForInteractiveMode();</span>
+<span class="pc bpc" id="L179" title="1 of 2 branches missed.">			if (script != null)</span>
+<span class="fc" id="L180">				defs.appendChild(script);</span>
 		}
 
-<span class="fc" id="L180">		final HColor backcolor = option.getBackcolor();</span>
+<span class="fc" id="L183">		final HColor backcolor = option.getBackcolor();</span>
 
-<span class="pc bpc" id="L182" title="1 of 2 branches missed.">		if (backcolor instanceof HColorGradient) {</span>
-<span class="nc" id="L183">			this.backcolorString = null;</span>
-<span class="nc" id="L184">			HColorGradient gr = (HColorGradient) backcolor;</span>
-<span class="nc" id="L185">			final String id = this.createSvgGradient(gr.getColor1().toRGB(option.getColorMapper()),</span>
-<span class="nc" id="L186">					gr.getColor2().toRGB(option.getColorMapper()), gr.getPolicy());</span>
-<span class="nc" id="L187">			this.paintBackcolor(&quot;url(#&quot; + id + &quot;)&quot;);</span>
-<span class="pc bpc" id="L188" title="1 of 2 branches missed.">		} else if (backcolor == null) {</span>
-<span class="nc" id="L189">			this.backcolorString = null;</span>
+<span class="pc bpc" id="L185" title="1 of 2 branches missed.">		if (backcolor instanceof HColorGradient) {</span>
+<span class="nc" id="L186">			this.backcolorString = null;</span>
+<span class="nc" id="L187">			HColorGradient gr = (HColorGradient) backcolor;</span>
+<span class="nc" id="L188">			final String id = this.createSvgGradient(gr.getColor1().toRGB(option.getColorMapper()),</span>
+<span class="nc" id="L189">					gr.getColor2().toRGB(option.getColorMapper()), gr.getPolicy());</span>
+<span class="nc" id="L190">			this.paintBackcolor(&quot;url(#&quot; + id + &quot;)&quot;);</span>
+<span class="pc bpc" id="L191" title="1 of 2 branches missed.">		} else if (backcolor == null) {</span>
+<span class="nc" id="L192">			this.backcolorString = null;</span>
 		} else {
-<span class="fc" id="L191">			this.backcolorString = backcolor.toSvg(option.getColorMapper());</span>
-<span class="fc" id="L192">			final String color = backcolor.toSvg(option.getColorMapper());</span>
-<span class="fc bfc" id="L193" title="All 4 branches covered.">			if (color.equals(&quot;#00000000&quot;) == false &amp;&amp; color.equals(&quot;#000000&quot;) == false</span>
-<span class="fc bfc" id="L194" title="All 2 branches covered.">					&amp;&amp; color.equals(&quot;#FFFFFF&quot;) == false)</span>
-<span class="fc" id="L195">				this.paintBackcolor(color);</span>
+<span class="fc" id="L194">			this.backcolorString = backcolor.toSvg(option.getColorMapper());</span>
+<span class="fc" id="L195">			final String color = backcolor.toSvg(option.getColorMapper());</span>
+<span class="fc bfc" id="L196" title="All 4 branches covered.">			if (color.equals(&quot;#00000000&quot;) == false &amp;&amp; color.equals(&quot;#000000&quot;) == false</span>
+<span class="fc bfc" id="L197" title="All 2 branches covered.">					&amp;&amp; color.equals(&quot;#FFFFFF&quot;) == false)</span>
+<span class="fc" id="L198">				this.paintBackcolor(color);</span>
 		}
-<span class="fc" id="L197">	}</span>
+<span class="fc" id="L200">	}</span>
 
 	private void addRoboto() {
-<span class="fc bfc" id="L200" title="All 2 branches covered.">		if (robotoAdded)</span>
-<span class="fc" id="L201">			return;</span>
+<span class="fc bfc" id="L203" title="All 2 branches covered.">		if (robotoAdded)</span>
+<span class="fc" id="L204">			return;</span>
 		// https://stackoverflow.com/questions/36253961/using-google-fonts-with-svg-object
-<span class="fc" id="L203">		final XmlNode style = document.createElement(&quot;style&quot;);</span>
-<span class="fc" id="L204">		style.setAttribute(&quot;type&quot;, &quot;text/css&quot;);</span>
-<span class="fc" id="L205">		style.setTextContent(</span>
+<span class="fc" id="L206">		final XmlNode style = document.createElement(&quot;style&quot;);</span>
+<span class="fc" id="L207">		style.setAttribute(&quot;type&quot;, &quot;text/css&quot;);</span>
+<span class="fc" id="L208">		style.setTextContent(</span>
 				&quot;@import url('https://fonts.googleapis.com/css?family=Roboto:400,100,100italic,300,300italic,400italic,500,500italic,700,700italic,900,900italic');&quot;);
-<span class="fc" id="L207">		defs.appendChild(style);</span>
-<span class="fc" id="L208">		robotoAdded = true;</span>
-<span class="fc" id="L209">	}</span>
+<span class="fc" id="L210">		defs.appendChild(style);</span>
+<span class="fc" id="L211">		robotoAdded = true;</span>
+<span class="fc" id="L212">	}</span>
 
 	private void paintBackcolor(String back) {
-<span class="fc" id="L212">		setFillColor(back);</span>
-<span class="fc" id="L213">		setStrokeColor(null);</span>
-<span class="fc" id="L214">		pendingBackground = createRectangleInternal(0, 0, 0, 0);</span>
-<span class="fc" id="L215">		getG().appendChild(pendingBackground);</span>
-<span class="fc" id="L216">	}</span>
+<span class="fc" id="L215">		setFillColor(back);</span>
+<span class="fc" id="L216">		setStrokeColor(null);</span>
+<span class="fc" id="L217">		pendingBackground = createRectangleInternal(0, 0, 0, 0);</span>
+<span class="fc" id="L218">		getG().appendChild(pendingBackground);</span>
+<span class="fc" id="L219">	}</span>
 
 	private XmlNode getStylesForInteractiveMode() {
 		// Prefer the minified asset to keep interactive SVGs smaller (see issue #2023).
-<span class="fc" id="L220">		final String text = getData(option.getInteractiveBaseFilename() + &quot;.min.css&quot;);</span>
-<span class="pc bpc" id="L221" title="1 of 2 branches missed.">		if (text == null)</span>
-<span class="nc" id="L222">			return null;</span>
+<span class="fc" id="L223">		final String text = getData(option.getInteractiveBaseFilename() + &quot;.min.css&quot;);</span>
+<span class="pc bpc" id="L224" title="1 of 2 branches missed.">		if (text == null)</span>
+<span class="nc" id="L225">			return null;</span>
 
-<span class="fc" id="L224">		final XmlNode style = document.createElement(&quot;style&quot;);</span>
-<span class="fc" id="L225">		style.setAttribute(&quot;type&quot;, &quot;text/css&quot;);</span>
-<span class="fc" id="L226">		style.appendCData(text);</span>
-<span class="fc" id="L227">		return style;</span>
+<span class="fc" id="L227">		final XmlNode style = document.createElement(&quot;style&quot;);</span>
+<span class="fc" id="L228">		style.setAttribute(&quot;type&quot;, &quot;text/css&quot;);</span>
+<span class="fc" id="L229">		style.appendCData(text);</span>
+<span class="fc" id="L230">		return style;</span>
 	}
 
 //	private Element getStylesForDarkness() {
@@ -257,319 +260,367 @@ import net.sourceforge.plantuml.version.Version;
 
 	private XmlNode getScriptForInteractiveMode() {
 		// Prefer the minified asset to keep interactive SVGs smaller (see issue #2023).
-<span class="fc" id="L260">		final String text = getData(option.getInteractiveBaseFilename() + &quot;.min.js&quot;);</span>
-<span class="pc bpc" id="L261" title="1 of 2 branches missed.">		if (text == null)</span>
-<span class="nc" id="L262">			return null;</span>
+<span class="fc" id="L263">		final String text = getData(option.getInteractiveBaseFilename() + &quot;.min.js&quot;);</span>
+<span class="pc bpc" id="L264" title="1 of 2 branches missed.">		if (text == null)</span>
+<span class="nc" id="L265">			return null;</span>
 
-<span class="fc" id="L264">		final XmlNode script = document.createElement(&quot;script&quot;);</span>
-<span class="fc" id="L265">		script.setTextContent(text);</span>
-<span class="fc" id="L266">		return script;</span>
+<span class="fc" id="L267">		final XmlNode script = document.createElement(&quot;script&quot;);</span>
+<span class="fc" id="L268">		script.setTextContent(text);</span>
+<span class="fc" id="L269">		return script;</span>
 	}
 
 	private static String getData(final String name) {
 		// ::comment when JAVA8
-<span class="pc bpc" id="L271" title="1 of 2 branches missed.">		if (TeaVM.isC()) {</span>
+<span class="pc bpc" id="L274" title="1 of 2 branches missed.">		if (TeaVM.isC()) {</span>
 			// No classpath in the C build: the files are embedded in the executable
-<span class="nc" id="L273">			final byte[] data = EmbeddedFiles.read(&quot;svg/&quot; + name);</span>
-<span class="nc bnc" id="L274" title="All 2 branches missed.">			if (data == null) {</span>
-<span class="nc" id="L275">				Log.error(&quot;Cannot retrieve &quot; + name);</span>
-<span class="nc" id="L276">				return null;</span>
+<span class="nc" id="L276">			final byte[] data = EmbeddedFiles.read(&quot;svg/&quot; + name);</span>
+<span class="nc bnc" id="L277" title="All 2 branches missed.">			if (data == null) {</span>
+<span class="nc" id="L278">				Log.error(&quot;Cannot retrieve &quot; + name);</span>
+<span class="nc" id="L279">				return null;</span>
 			}
-<span class="nc" id="L278">			return new String(data, java.nio.charset.StandardCharsets.UTF_8);</span>
+<span class="nc" id="L281">			return new String(data, java.nio.charset.StandardCharsets.UTF_8);</span>
 		}
 		// ::done
 		try {
-<span class="fc" id="L282">			final InputStream is = SvgGraphics.class.getResourceAsStream(&quot;/svg/&quot; + name);</span>
-<span class="pc bpc" id="L283" title="1 of 2 branches missed.">			if (is == null)</span>
-<span class="nc" id="L284">				Log.error(&quot;Cannot retrieve &quot; + name);</span>
+<span class="fc" id="L285">			final InputStream is = SvgGraphics.class.getResourceAsStream(&quot;/svg/&quot; + name);</span>
+<span class="pc bpc" id="L286" title="1 of 2 branches missed.">			if (is == null)</span>
+<span class="nc" id="L287">				Log.error(&quot;Cannot retrieve &quot; + name);</span>
 			else
-<span class="fc" id="L286">				return FileUtils.readText(is);</span>
-<span class="nc" id="L287">		} catch (IOException e) {</span>
-<span class="nc" id="L288">			Logme.error(e);</span>
-<span class="nc" id="L289">		}</span>
-<span class="nc" id="L290">		return null;</span>
+<span class="fc" id="L289">				return FileUtils.readText(is);</span>
+<span class="nc" id="L290">		} catch (IOException e) {</span>
+<span class="nc" id="L291">			Logme.error(e);</span>
+<span class="nc" id="L292">		}</span>
+<span class="nc" id="L293">		return null;</span>
 	}
 
 	private XmlNode getPathHover(String hover) {
-<span class="nc" id="L294">		final XmlNode style = document.createElement(&quot;style&quot;);</span>
-<span class="nc" id="L295">		style.setAttribute(&quot;type&quot;, &quot;text/css&quot;);</span>
-<span class="nc" id="L296">		style.appendCData(&quot;path:hover { stroke: &quot; + hover + &quot; !important;}&quot;);</span>
-<span class="nc" id="L297">		return style;</span>
+<span class="nc" id="L297">		final XmlNode style = document.createElement(&quot;style&quot;);</span>
+<span class="nc" id="L298">		style.setAttribute(&quot;type&quot;, &quot;text/css&quot;);</span>
+<span class="nc" id="L299">		style.appendCData(&quot;path:hover { stroke: &quot; + hover + &quot; !important;}&quot;);</span>
+<span class="nc" id="L300">		return style;</span>
+	}
+
+	/**
+	 * Ids like &lt;code&gt;ent0002&lt;/code&gt;, &lt;code&gt;lnk3&lt;/code&gt; or &lt;code&gt;part1-head&lt;/code&gt;
+	 * restart in every diagram, so two SVGs inlined in the same HTML page share
+	 * ids (issue #3046). &lt;code&gt;!option svgIdPrefix fig1&lt;/code&gt; turns them into
+	 * &lt;code&gt;fig1-ent0002&lt;/code&gt;; the value is an ordinary preprocessor
+	 * expression, so &lt;code&gt;%filenameNoExtension()&lt;/code&gt; or a variable work too.
+	 * Without a value, the prefix is derived from the diagram seed, which is
+	 * what the shadow and gradient ids already rely on.
+	 * &lt;p&gt;
+	 * Not prefixed: the targets of user links (&lt;code&gt;[[#anchor]]&lt;/code&gt;), which
+	 * usually point into the HTML page around the diagram, and the ids inside an
+	 * embedded SVG image.
+	 */
+	static String computeIdPrefix(String optionValue, long seed) {
+<span class="fc bfc" id="L317" title="All 2 branches covered.">		if (optionValue == null)</span>
+<span class="fc" id="L318">			return null;</span>
+
+<span class="fc" id="L320">		String prefix = optionValue.trim();</span>
+<span class="fc bfc" id="L321" title="All 2 branches covered.">		if (prefix.length() == 0)</span>
+<span class="fc" id="L322">			prefix = &quot;d&quot; + getSeed(seed);</span>
+
+<span class="fc" id="L324">		return toXmlName(prefix) + &quot;-&quot;;</span>
+	}
+
+	// An id must be an XML name: letters, digits, '_', '-' and '.', not starting
+	// with a digit, '-' or '.'.
+	private static String toXmlName(String s) {
+<span class="fc" id="L330">		final StringBuilder sb = new StringBuilder(s.length() + 1);</span>
+<span class="fc bfc" id="L331" title="All 2 branches covered.">		for (int i = 0; i &lt; s.length(); i++) {</span>
+<span class="fc" id="L332">			final char c = s.charAt(i);</span>
+<span class="pc bpc" id="L333" title="8 of 18 branches missed.">			if ((c &gt;= 'a' &amp;&amp; c &lt;= 'z') || (c &gt;= 'A' &amp;&amp; c &lt;= 'Z') || (c &gt;= '0' &amp;&amp; c &lt;= '9') || c == '_' || c == '-'</span>
+					|| c == '.')
+<span class="fc" id="L335">				sb.append(c);</span>
+			else
+<span class="fc" id="L337">				sb.append('_');</span>
+		}
+<span class="fc" id="L339">		final char first = sb.charAt(0);</span>
+<span class="pc bpc" id="L340" title="6 of 14 branches missed.">		if ((first &gt;= 'a' &amp;&amp; first &lt;= 'z') == false &amp;&amp; (first &gt;= 'A' &amp;&amp; first &lt;= 'Z') == false &amp;&amp; first != '_')</span>
+<span class="fc" id="L341">			sb.insert(0, '_');</span>
+<span class="fc" id="L342">		return sb.toString();</span>
+	}
+
+	private String prefixId(String id) {
+<span class="fc bfc" id="L346" title="All 2 branches covered.">		if (idPrefix == null)</span>
+<span class="fc" id="L347">			return id;</span>
+<span class="fc" id="L348">		return idPrefix + id;</span>
 	}
 
 	private static String getSeed(final long seed) {
-<span class="fc" id="L301">		return Long.toString(Math.abs(seed), 36);</span>
+<span class="fc" id="L352">		return Long.toString(Math.abs(seed), 36);</span>
 	}
 
 	// This method returns a reference to a simple XML
 	// element node that has no attributes.
 	private XmlNode simpleElement(String type) {
-<span class="fc" id="L307">		final XmlNode theElement = document.createElement(type);</span>
-<span class="fc" id="L308">		root.appendChild(theElement);</span>
-<span class="fc" id="L309">		return theElement;</span>
+<span class="fc" id="L358">		final XmlNode theElement = document.createElement(type);</span>
+<span class="fc" id="L359">		root.appendChild(theElement);</span>
+<span class="fc" id="L360">		return theElement;</span>
 	}
 
 	// This method returns a reference to a root node that
 	// has already been set as the document root.
 	private XmlNode getRootNode() {
 		// Create the root node named svg and set it as the document root.
-<span class="fc" id="L316">		final XmlNode svg = document.createElement(&quot;svg&quot;);</span>
-<span class="fc" id="L317">		document.setRoot(svg);</span>
+<span class="fc" id="L367">		final XmlNode svg = document.createElement(&quot;svg&quot;);</span>
+<span class="fc" id="L368">		document.setRoot(svg);</span>
 
 		// Add PlantUML version as processing instruction inside svg element
 		// (placed as first child of &lt;svg&gt; for Confluence compatibility)
 		// https://github.com/plantuml/plantuml/issues/2583
-<span class="fc" id="L322">		svg.appendProcessingInstruction(&quot;plantuml&quot;, Version.versionString());</span>
+<span class="fc" id="L373">		svg.appendProcessingInstruction(&quot;plantuml&quot;, Version.versionString());</span>
 
 		// Set some attributes on the root node that are
 		// required for proper rendering. Note that the
 		// approach used here is somewhat different from the
 		// approach used in the earlier program named Svg01,
 		// particularly with regard to the style.
-<span class="fc" id="L329">		svg.setAttribute(&quot;xmlns&quot;, &quot;http://www.w3.org/2000/svg&quot;);</span>
-<span class="fc" id="L330">		svg.setAttribute(&quot;xmlns:xlink&quot;, &quot;http://www.w3.org/1999/xlink&quot;);</span>
-<span class="fc" id="L331">		svg.setAttribute(&quot;version&quot;, &quot;1.1&quot;);</span>
+<span class="fc" id="L380">		svg.setAttribute(&quot;xmlns&quot;, &quot;http://www.w3.org/2000/svg&quot;);</span>
+<span class="fc" id="L381">		svg.setAttribute(&quot;xmlns:xlink&quot;, &quot;http://www.w3.org/1999/xlink&quot;);</span>
+<span class="fc" id="L382">		svg.setAttribute(&quot;version&quot;, &quot;1.1&quot;);</span>
 
-<span class="fc bfc" id="L333" title="All 2 branches covered.">		if (option.getTitle() != null) {</span>
+<span class="fc bfc" id="L384" title="All 2 branches covered.">		if (option.getTitle() != null) {</span>
 			// Create a title element and set its text
-<span class="fc" id="L335">			final XmlNode title = document.createElement(&quot;title&quot;);</span>
-<span class="fc" id="L336">			title.setTextContent(option.getTitle());</span>
-<span class="fc" id="L337">			svg.appendChild(title);</span>
+<span class="fc" id="L386">			final XmlNode title = document.createElement(&quot;title&quot;);</span>
+<span class="fc" id="L387">			title.setTextContent(option.getTitle());</span>
+<span class="fc" id="L388">			svg.appendChild(title);</span>
 		}
 
-<span class="fc" id="L340">		final String desc = option.getDesc();</span>
-<span class="fc bfc" id="L341" title="All 2 branches covered.">		if (desc != null) {</span>
+<span class="fc" id="L391">		final String desc = option.getDesc();</span>
+<span class="fc bfc" id="L392" title="All 2 branches covered.">		if (desc != null) {</span>
 			// Create a desc element and set its text
-<span class="fc" id="L343">			final XmlNode descElement = document.createElement(&quot;desc&quot;);</span>
-<span class="fc" id="L344">			descElement.setTextContent(desc);</span>
-<span class="fc" id="L345">			svg.appendChild(descElement);</span>
+<span class="fc" id="L394">			final XmlNode descElement = document.createElement(&quot;desc&quot;);</span>
+<span class="fc" id="L395">			descElement.setTextContent(desc);</span>
+<span class="fc" id="L396">			svg.appendChild(descElement);</span>
 		}
-<span class="fc" id="L347">		return svg;</span>
+<span class="fc" id="L398">		return svg;</span>
 	}
 
 	public void svgEllipse(double x, double y, double xRadius, double yRadius, double deltaShadow) {
-<span class="fc" id="L351">		manageShadow(deltaShadow);</span>
-<span class="fc bfc" id="L352" title="All 2 branches covered.">		if (hidden == false) {</span>
-<span class="fc" id="L353">			final XmlNode elt = document.createElement(&quot;ellipse&quot;);</span>
-<span class="fc" id="L354">			elt.setAttribute(&quot;cx&quot;, format(x));</span>
-<span class="fc" id="L355">			elt.setAttribute(&quot;cy&quot;, format(y));</span>
-<span class="fc" id="L356">			elt.setAttribute(&quot;rx&quot;, format(xRadius));</span>
-<span class="fc" id="L357">			elt.setAttribute(&quot;ry&quot;, format(yRadius));</span>
-<span class="fc" id="L358">			fillMe(elt);</span>
-<span class="fc" id="L359">			styleMe(elt, null);</span>
-<span class="fc" id="L360">			addFilterShadowId(elt, deltaShadow);</span>
-<span class="fc" id="L361">			getG().appendChild(elt);</span>
+<span class="fc" id="L402">		manageShadow(deltaShadow);</span>
+<span class="fc bfc" id="L403" title="All 2 branches covered.">		if (hidden == false) {</span>
+<span class="fc" id="L404">			final XmlNode elt = document.createElement(&quot;ellipse&quot;);</span>
+<span class="fc" id="L405">			elt.setAttribute(&quot;cx&quot;, format(x));</span>
+<span class="fc" id="L406">			elt.setAttribute(&quot;cy&quot;, format(y));</span>
+<span class="fc" id="L407">			elt.setAttribute(&quot;rx&quot;, format(xRadius));</span>
+<span class="fc" id="L408">			elt.setAttribute(&quot;ry&quot;, format(yRadius));</span>
+<span class="fc" id="L409">			fillMe(elt);</span>
+<span class="fc" id="L410">			styleMe(elt, null);</span>
+<span class="fc" id="L411">			addFilterShadowId(elt, deltaShadow);</span>
+<span class="fc" id="L412">			getG().appendChild(elt);</span>
 		}
-<span class="fc" id="L363">		ensureVisible(x + xRadius + deltaShadow * 2, y + yRadius + deltaShadow * 2);</span>
-<span class="fc" id="L364">	}</span>
+<span class="fc" id="L414">		ensureVisible(x + xRadius + deltaShadow * 2, y + yRadius + deltaShadow * 2);</span>
+<span class="fc" id="L415">	}</span>
 
 	public void svgArcEllipse(double rx, double ry, double x1, double y1, double x2, double y2) {
-<span class="pc bpc" id="L367" title="1 of 2 branches missed.">		if (hidden == false) {</span>
-<span class="fc" id="L368">			final String path = &quot;M&quot; + format(x1) + &quot;,&quot; + format(y1) + &quot; A&quot; + format(rx) + &quot;,&quot; + format(ry) + &quot; 0 0 0 &quot;</span>
-<span class="fc" id="L369">					+ format(x2) + &quot; &quot; + format(y2);</span>
-<span class="fc" id="L370">			final XmlNode elt = document.createElement(&quot;path&quot;);</span>
-<span class="fc" id="L371">			elt.setAttribute(&quot;d&quot;, path);</span>
-<span class="fc" id="L372">			fillMe(elt);</span>
-<span class="fc" id="L373">			styleMe(elt, null);</span>
-<span class="fc" id="L374">			getG().appendChild(elt);</span>
+<span class="pc bpc" id="L418" title="1 of 2 branches missed.">		if (hidden == false) {</span>
+<span class="fc" id="L419">			final String path = &quot;M&quot; + format(x1) + &quot;,&quot; + format(y1) + &quot; A&quot; + format(rx) + &quot;,&quot; + format(ry) + &quot; 0 0 0 &quot;</span>
+<span class="fc" id="L420">					+ format(x2) + &quot; &quot; + format(y2);</span>
+<span class="fc" id="L421">			final XmlNode elt = document.createElement(&quot;path&quot;);</span>
+<span class="fc" id="L422">			elt.setAttribute(&quot;d&quot;, path);</span>
+<span class="fc" id="L423">			fillMe(elt);</span>
+<span class="fc" id="L424">			styleMe(elt, null);</span>
+<span class="fc" id="L425">			getG().appendChild(elt);</span>
 		}
-<span class="fc" id="L376">		ensureVisible(x1, y1);</span>
-<span class="fc" id="L377">		ensureVisible(x2, y2);</span>
-<span class="fc" id="L378">	}</span>
+<span class="fc" id="L427">		ensureVisible(x1, y1);</span>
+<span class="fc" id="L428">		ensureVisible(x2, y2);</span>
+<span class="fc" id="L429">	}</span>
 
-<span class="fc" id="L380">	private Map&lt;List&lt;Object&gt;, String&gt; gradients = new HashMap&lt;List&lt;Object&gt;, String&gt;();</span>
+<span class="fc" id="L431">	private Map&lt;List&lt;Object&gt;, String&gt; gradients = new HashMap&lt;List&lt;Object&gt;, String&gt;();</span>
 
 	public String createSvgGradient(String color1, String color2, char policy) {
-<span class="fc" id="L383">		final List&lt;Object&gt; key = Arrays.asList((Object) color1, color2, policy);</span>
-<span class="fc" id="L384">		String id = gradients.get(key);</span>
-<span class="fc bfc" id="L385" title="All 2 branches covered.">		if (id == null) {</span>
-<span class="fc" id="L386">			final XmlNode elt = document.createElement(&quot;linearGradient&quot;);</span>
-<span class="fc bfc" id="L387" title="All 2 branches covered.">			if (policy == '|') {</span>
-<span class="fc" id="L388">				elt.setAttribute(&quot;x1&quot;, &quot;0%&quot;);</span>
-<span class="fc" id="L389">				elt.setAttribute(&quot;y1&quot;, &quot;50%&quot;);</span>
-<span class="fc" id="L390">				elt.setAttribute(&quot;x2&quot;, &quot;100%&quot;);</span>
-<span class="fc" id="L391">				elt.setAttribute(&quot;y2&quot;, &quot;50%&quot;);</span>
-<span class="fc bfc" id="L392" title="All 2 branches covered.">			} else if (policy == '\\') {</span>
-<span class="fc" id="L393">				elt.setAttribute(&quot;x1&quot;, &quot;0%&quot;);</span>
-<span class="fc" id="L394">				elt.setAttribute(&quot;y1&quot;, &quot;100%&quot;);</span>
-<span class="fc" id="L395">				elt.setAttribute(&quot;x2&quot;, &quot;100%&quot;);</span>
-<span class="fc" id="L396">				elt.setAttribute(&quot;y2&quot;, &quot;0%&quot;);</span>
-<span class="fc bfc" id="L397" title="All 2 branches covered.">			} else if (policy == '-') {</span>
-<span class="fc" id="L398">				elt.setAttribute(&quot;x1&quot;, &quot;50%&quot;);</span>
-<span class="fc" id="L399">				elt.setAttribute(&quot;y1&quot;, &quot;0%&quot;);</span>
-<span class="fc" id="L400">				elt.setAttribute(&quot;x2&quot;, &quot;50%&quot;);</span>
-<span class="fc" id="L401">				elt.setAttribute(&quot;y2&quot;, &quot;100%&quot;);</span>
+<span class="fc" id="L434">		final List&lt;Object&gt; key = Arrays.asList((Object) color1, color2, policy);</span>
+<span class="fc" id="L435">		String id = gradients.get(key);</span>
+<span class="fc bfc" id="L436" title="All 2 branches covered.">		if (id == null) {</span>
+<span class="fc" id="L437">			final XmlNode elt = document.createElement(&quot;linearGradient&quot;);</span>
+<span class="fc bfc" id="L438" title="All 2 branches covered.">			if (policy == '|') {</span>
+<span class="fc" id="L439">				elt.setAttribute(&quot;x1&quot;, &quot;0%&quot;);</span>
+<span class="fc" id="L440">				elt.setAttribute(&quot;y1&quot;, &quot;50%&quot;);</span>
+<span class="fc" id="L441">				elt.setAttribute(&quot;x2&quot;, &quot;100%&quot;);</span>
+<span class="fc" id="L442">				elt.setAttribute(&quot;y2&quot;, &quot;50%&quot;);</span>
+<span class="fc bfc" id="L443" title="All 2 branches covered.">			} else if (policy == '\\') {</span>
+<span class="fc" id="L444">				elt.setAttribute(&quot;x1&quot;, &quot;0%&quot;);</span>
+<span class="fc" id="L445">				elt.setAttribute(&quot;y1&quot;, &quot;100%&quot;);</span>
+<span class="fc" id="L446">				elt.setAttribute(&quot;x2&quot;, &quot;100%&quot;);</span>
+<span class="fc" id="L447">				elt.setAttribute(&quot;y2&quot;, &quot;0%&quot;);</span>
+<span class="fc bfc" id="L448" title="All 2 branches covered.">			} else if (policy == '-') {</span>
+<span class="fc" id="L449">				elt.setAttribute(&quot;x1&quot;, &quot;50%&quot;);</span>
+<span class="fc" id="L450">				elt.setAttribute(&quot;y1&quot;, &quot;0%&quot;);</span>
+<span class="fc" id="L451">				elt.setAttribute(&quot;x2&quot;, &quot;50%&quot;);</span>
+<span class="fc" id="L452">				elt.setAttribute(&quot;y2&quot;, &quot;100%&quot;);</span>
 			} else {
-<span class="fc" id="L403">				elt.setAttribute(&quot;x1&quot;, &quot;0%&quot;);</span>
-<span class="fc" id="L404">				elt.setAttribute(&quot;y1&quot;, &quot;0%&quot;);</span>
-<span class="fc" id="L405">				elt.setAttribute(&quot;x2&quot;, &quot;100%&quot;);</span>
-<span class="fc" id="L406">				elt.setAttribute(&quot;y2&quot;, &quot;100%&quot;);</span>
+<span class="fc" id="L454">				elt.setAttribute(&quot;x1&quot;, &quot;0%&quot;);</span>
+<span class="fc" id="L455">				elt.setAttribute(&quot;y1&quot;, &quot;0%&quot;);</span>
+<span class="fc" id="L456">				elt.setAttribute(&quot;x2&quot;, &quot;100%&quot;);</span>
+<span class="fc" id="L457">				elt.setAttribute(&quot;y2&quot;, &quot;100%&quot;);</span>
 			}
-<span class="fc" id="L408">			id = gradientId + gradients.size();</span>
-<span class="fc" id="L409">			gradients.put(key, id);</span>
-<span class="fc" id="L410">			elt.setAttribute(&quot;id&quot;, id);</span>
+<span class="fc" id="L459">			id = gradientId + gradients.size();</span>
+<span class="fc" id="L460">			gradients.put(key, id);</span>
+<span class="fc" id="L461">			elt.setAttribute(&quot;id&quot;, id);</span>
 
-<span class="fc" id="L412">			final XmlNode stop1 = document.createElement(&quot;stop&quot;);</span>
-<span class="fc" id="L413">			stop1.setAttribute(&quot;stop-color&quot;, shortenColor(color1));</span>
-<span class="fc" id="L414">			stop1.setAttribute(&quot;offset&quot;, &quot;0%&quot;);</span>
-<span class="fc" id="L415">			final XmlNode stop2 = document.createElement(&quot;stop&quot;);</span>
-<span class="fc" id="L416">			stop2.setAttribute(&quot;stop-color&quot;, shortenColor(color2));</span>
-<span class="fc" id="L417">			stop2.setAttribute(&quot;offset&quot;, &quot;100%&quot;);</span>
+<span class="fc" id="L463">			final XmlNode stop1 = document.createElement(&quot;stop&quot;);</span>
+<span class="fc" id="L464">			stop1.setAttribute(&quot;stop-color&quot;, shortenColor(color1));</span>
+<span class="fc" id="L465">			stop1.setAttribute(&quot;offset&quot;, &quot;0%&quot;);</span>
+<span class="fc" id="L466">			final XmlNode stop2 = document.createElement(&quot;stop&quot;);</span>
+<span class="fc" id="L467">			stop2.setAttribute(&quot;stop-color&quot;, shortenColor(color2));</span>
+<span class="fc" id="L468">			stop2.setAttribute(&quot;offset&quot;, &quot;100%&quot;);</span>
 
-<span class="fc" id="L419">			elt.appendChild(stop1);</span>
-<span class="fc" id="L420">			elt.appendChild(stop2);</span>
-<span class="fc" id="L421">			defs.appendChild(elt);</span>
+<span class="fc" id="L470">			elt.appendChild(stop1);</span>
+<span class="fc" id="L471">			elt.appendChild(stop2);</span>
+<span class="fc" id="L472">			defs.appendChild(elt);</span>
 		}
-<span class="fc" id="L423">		return id;</span>
+<span class="fc" id="L474">		return id;</span>
 	}
 
 	public String createSvgGradient(HColorLinearGradient gr, ColorMapper mapper) {
-<span class="fc" id="L427">		final List&lt;Object&gt; key = buildLinearGradientKey(gr, mapper);</span>
-<span class="fc" id="L428">		String id = gradients.get(key);</span>
-<span class="fc bfc" id="L429" title="All 2 branches covered.">		if (id == null) {</span>
-<span class="fc" id="L430">			final XmlNode elt = document.createElement(&quot;linearGradient&quot;);</span>
-<span class="pc bpc" id="L431" title="1 of 2 branches missed.">			if (gr.isUserSpaceOnUse()) {</span>
-<span class="nc" id="L432">				elt.setAttribute(&quot;gradientUnits&quot;, &quot;userSpaceOnUse&quot;);</span>
-<span class="nc" id="L433">				elt.setAttribute(&quot;x1&quot;, format(gr.getX1()));</span>
-<span class="nc" id="L434">				elt.setAttribute(&quot;y1&quot;, format(gr.getY1()));</span>
-<span class="nc" id="L435">				elt.setAttribute(&quot;x2&quot;, format(gr.getX2()));</span>
-<span class="nc" id="L436">				elt.setAttribute(&quot;y2&quot;, format(gr.getY2()));</span>
+<span class="fc" id="L478">		final List&lt;Object&gt; key = buildLinearGradientKey(gr, mapper);</span>
+<span class="fc" id="L479">		String id = gradients.get(key);</span>
+<span class="fc bfc" id="L480" title="All 2 branches covered.">		if (id == null) {</span>
+<span class="fc" id="L481">			final XmlNode elt = document.createElement(&quot;linearGradient&quot;);</span>
+<span class="pc bpc" id="L482" title="1 of 2 branches missed.">			if (gr.isUserSpaceOnUse()) {</span>
+<span class="nc" id="L483">				elt.setAttribute(&quot;gradientUnits&quot;, &quot;userSpaceOnUse&quot;);</span>
+<span class="nc" id="L484">				elt.setAttribute(&quot;x1&quot;, format(gr.getX1()));</span>
+<span class="nc" id="L485">				elt.setAttribute(&quot;y1&quot;, format(gr.getY1()));</span>
+<span class="nc" id="L486">				elt.setAttribute(&quot;x2&quot;, format(gr.getX2()));</span>
+<span class="nc" id="L487">				elt.setAttribute(&quot;y2&quot;, format(gr.getY2()));</span>
 			} else {
-<span class="fc" id="L438">				elt.setAttribute(&quot;x1&quot;, formatPercent(gr.getX1()));</span>
-<span class="fc" id="L439">				elt.setAttribute(&quot;y1&quot;, formatPercent(gr.getY1()));</span>
-<span class="fc" id="L440">				elt.setAttribute(&quot;x2&quot;, formatPercent(gr.getX2()));</span>
-<span class="fc" id="L441">				elt.setAttribute(&quot;y2&quot;, formatPercent(gr.getY2()));</span>
+<span class="fc" id="L489">				elt.setAttribute(&quot;x1&quot;, formatPercent(gr.getX1()));</span>
+<span class="fc" id="L490">				elt.setAttribute(&quot;y1&quot;, formatPercent(gr.getY1()));</span>
+<span class="fc" id="L491">				elt.setAttribute(&quot;x2&quot;, formatPercent(gr.getX2()));</span>
+<span class="fc" id="L492">				elt.setAttribute(&quot;y2&quot;, formatPercent(gr.getY2()));</span>
 			}
-<span class="fc bfc" id="L443" title="All 2 branches covered.">			if (gr.getSpreadMethod() != HColorLinearGradient.SpreadMethod.PAD) {</span>
-<span class="fc" id="L444">				elt.setAttribute(&quot;spreadMethod&quot;, gr.getSpreadMethod().name().toLowerCase(Locale.ENGLISH));</span>
+<span class="fc bfc" id="L494" title="All 2 branches covered.">			if (gr.getSpreadMethod() != HColorLinearGradient.SpreadMethod.PAD) {</span>
+<span class="fc" id="L495">				elt.setAttribute(&quot;spreadMethod&quot;, gr.getSpreadMethod().name().toLowerCase(Locale.ENGLISH));</span>
 			}
-<span class="fc" id="L446">			id = gradientId + gradients.size();</span>
-<span class="fc" id="L447">			gradients.put(key, id);</span>
-<span class="fc" id="L448">			elt.setAttribute(&quot;id&quot;, id);</span>
+<span class="fc" id="L497">			id = gradientId + gradients.size();</span>
+<span class="fc" id="L498">			gradients.put(key, id);</span>
+<span class="fc" id="L499">			elt.setAttribute(&quot;id&quot;, id);</span>
 
-<span class="fc bfc" id="L450" title="All 2 branches covered.">			for (HColorLinearGradient.Stop stop : gr.getStops()) {</span>
-<span class="fc" id="L451">				final XmlNode stopElt = document.createElement(&quot;stop&quot;);</span>
-<span class="fc" id="L452">				stopElt.setAttribute(&quot;offset&quot;, formatPercent(stop.getOffset()));</span>
-<span class="fc" id="L453">				final XColor color = stop.getColor().toColor(mapper);</span>
-<span class="fc" id="L454">				stopElt.setAttribute(&quot;stop-color&quot;, shortenColor(XColor.toHexRGBColor(color.getRGB())));</span>
-<span class="fc" id="L455">				final double opacity = (color.getAlpha() / 255.0) * stop.getOpacity();</span>
-<span class="fc bfc" id="L456" title="All 2 branches covered.">				if (opacity &lt; 0.9999)</span>
-<span class="fc" id="L457">					stopElt.setAttribute(&quot;stop-opacity&quot;, formatOpacity(opacity));</span>
-<span class="fc" id="L458">				elt.appendChild(stopElt);</span>
-<span class="fc" id="L459">			}</span>
-<span class="fc" id="L460">			defs.appendChild(elt);</span>
+<span class="fc bfc" id="L501" title="All 2 branches covered.">			for (HColorLinearGradient.Stop stop : gr.getStops()) {</span>
+<span class="fc" id="L502">				final XmlNode stopElt = document.createElement(&quot;stop&quot;);</span>
+<span class="fc" id="L503">				stopElt.setAttribute(&quot;offset&quot;, formatPercent(stop.getOffset()));</span>
+<span class="fc" id="L504">				final XColor color = stop.getColor().toColor(mapper);</span>
+<span class="fc" id="L505">				stopElt.setAttribute(&quot;stop-color&quot;, shortenColor(XColor.toHexRGBColor(color.getRGB())));</span>
+<span class="fc" id="L506">				final double opacity = (color.getAlpha() / 255.0) * stop.getOpacity();</span>
+<span class="fc bfc" id="L507" title="All 2 branches covered.">				if (opacity &lt; 0.9999)</span>
+<span class="fc" id="L508">					stopElt.setAttribute(&quot;stop-opacity&quot;, formatOpacity(opacity));</span>
+<span class="fc" id="L509">				elt.appendChild(stopElt);</span>
+<span class="fc" id="L510">			}</span>
+<span class="fc" id="L511">			defs.appendChild(elt);</span>
 		}
-<span class="fc" id="L462">		return id;</span>
+<span class="fc" id="L513">		return id;</span>
 	}
 
 	private List&lt;Object&gt; buildLinearGradientKey(HColorLinearGradient gr, ColorMapper mapper) {
-<span class="fc" id="L466">		final List&lt;Object&gt; key = new ArrayList&lt;Object&gt;();</span>
-<span class="fc" id="L467">		key.add(&quot;linear&quot;);</span>
-<span class="fc" id="L468">		key.add(Boolean.valueOf(gr.isUserSpaceOnUse()));</span>
-<span class="fc" id="L469">		key.add(gr.getSpreadMethod().name());</span>
-<span class="fc" id="L470">		key.add(Double.valueOf(gr.getX1()));</span>
-<span class="fc" id="L471">		key.add(Double.valueOf(gr.getY1()));</span>
-<span class="fc" id="L472">		key.add(Double.valueOf(gr.getX2()));</span>
-<span class="fc" id="L473">		key.add(Double.valueOf(gr.getY2()));</span>
-<span class="fc bfc" id="L474" title="All 2 branches covered.">		for (HColorLinearGradient.Stop stop : gr.getStops()) {</span>
-<span class="fc" id="L475">			final XColor color = stop.getColor().toColor(mapper);</span>
-<span class="fc" id="L476">			key.add(Double.valueOf(stop.getOffset()));</span>
-<span class="fc" id="L477">			key.add(XColor.toHexRGBColor(color.getRGB()));</span>
-<span class="fc" id="L478">			key.add(Double.valueOf(stop.getOpacity()));</span>
-<span class="fc" id="L479">		}</span>
-<span class="fc" id="L480">		return key;</span>
+<span class="fc" id="L517">		final List&lt;Object&gt; key = new ArrayList&lt;Object&gt;();</span>
+<span class="fc" id="L518">		key.add(&quot;linear&quot;);</span>
+<span class="fc" id="L519">		key.add(Boolean.valueOf(gr.isUserSpaceOnUse()));</span>
+<span class="fc" id="L520">		key.add(gr.getSpreadMethod().name());</span>
+<span class="fc" id="L521">		key.add(Double.valueOf(gr.getX1()));</span>
+<span class="fc" id="L522">		key.add(Double.valueOf(gr.getY1()));</span>
+<span class="fc" id="L523">		key.add(Double.valueOf(gr.getX2()));</span>
+<span class="fc" id="L524">		key.add(Double.valueOf(gr.getY2()));</span>
+<span class="fc bfc" id="L525" title="All 2 branches covered.">		for (HColorLinearGradient.Stop stop : gr.getStops()) {</span>
+<span class="fc" id="L526">			final XColor color = stop.getColor().toColor(mapper);</span>
+<span class="fc" id="L527">			key.add(Double.valueOf(stop.getOffset()));</span>
+<span class="fc" id="L528">			key.add(XColor.toHexRGBColor(color.getRGB()));</span>
+<span class="fc" id="L529">			key.add(Double.valueOf(stop.getOpacity()));</span>
+<span class="fc" id="L530">		}</span>
+<span class="fc" id="L531">		return key;</span>
 	}
 
 	private String format(double xx) {
-<span class="fc" id="L484">		return StringUtils.formatDecimal(xx * option.getScale(), option.getDecimal());</span>
+<span class="fc" id="L535">		return StringUtils.formatDecimal(xx * option.getScale(), option.getDecimal());</span>
 	}
 
 	private String formatBoolean(double x) {
-<span class="fc bfc" id="L488" title="All 2 branches covered.">		return x == 0 ? &quot;0&quot; : &quot;1&quot;;</span>
+<span class="fc bfc" id="L539" title="All 2 branches covered.">		return x == 0 ? &quot;0&quot; : &quot;1&quot;;</span>
 	}
 
 	private String formatPercent(double value) {
-<span class="fc" id="L492">		final int decimal = Math.max(option.getDecimal(), 2);</span>
-<span class="fc" id="L493">		return StringUtils.formatDecimal(value * 100.0, decimal) + &quot;%&quot;;</span>
+<span class="fc" id="L543">		final int decimal = Math.max(option.getDecimal(), 2);</span>
+<span class="fc" id="L544">		return StringUtils.formatDecimal(value * 100.0, decimal) + &quot;%&quot;;</span>
 	}
 
 	private String formatOpacity(double value) {
-<span class="fc bfc" id="L497" title="All 2 branches covered.">		if (value &lt;= 0.0)</span>
-<span class="fc" id="L498">			return &quot;0&quot;;</span>
-<span class="pc bpc" id="L499" title="1 of 2 branches missed.">		if (value &gt;= 1.0)</span>
-<span class="nc" id="L500">			return &quot;1&quot;;</span>
-<span class="fc" id="L501">		final int decimal = Math.max(option.getDecimal(), 2);</span>
-<span class="fc" id="L502">		return StringUtils.formatDecimal(value, decimal);</span>
+<span class="fc bfc" id="L548" title="All 2 branches covered.">		if (value &lt;= 0.0)</span>
+<span class="fc" id="L549">			return &quot;0&quot;;</span>
+<span class="pc bpc" id="L550" title="1 of 2 branches missed.">		if (value &gt;= 1.0)</span>
+<span class="nc" id="L551">			return &quot;1&quot;;</span>
+<span class="fc" id="L552">		final int decimal = Math.max(option.getDecimal(), 2);</span>
+<span class="fc" id="L553">		return StringUtils.formatDecimal(value, decimal);</span>
 	}
 
 	public final void setFillColor(String fill) {
-<span class="fc" id="L506">		setFillColor(fill, WITH_FILL_NONE);</span>
-<span class="fc" id="L507">	}</span>
+<span class="fc" id="L557">		setFillColor(fill, WITH_FILL_NONE);</span>
+<span class="fc" id="L558">	}</span>
 
 	public final void setFillColor(String fill, TransparentFillBehavior transparentFillBehaviour) {
-<span class="pc bpc" id="L510" title="1 of 3 branches missed.">		switch (transparentFillBehaviour) {</span>
+<span class="pc bpc" id="L561" title="1 of 3 branches missed.">		switch (transparentFillBehaviour) {</span>
 		case WITH_FILL_NONE:
-<span class="fc" id="L512">			this.fill = fixColor(fill);</span>
-<span class="fc" id="L513">			break;</span>
+<span class="fc" id="L563">			this.fill = fixColor(fill);</span>
+<span class="fc" id="L564">			break;</span>
 		case WITH_FILL_OPACITY:
-<span class="fc" id="L515">			this.fill = fill;</span>
+<span class="fc" id="L566">			this.fill = fill;</span>
 			break;
 		}
-<span class="fc" id="L518">	}</span>
+<span class="fc" id="L569">	}</span>
 
 	public final void setStrokeColor(String stroke) {
-<span class="fc" id="L521">		this.stroke = fixColor(stroke);</span>
-<span class="fc" id="L522">	}</span>
+<span class="fc" id="L572">		this.stroke = fixColor(stroke);</span>
+<span class="fc" id="L573">	}</span>
 
 	// https://forum.plantuml.net/12469/package-background-transparent-package-default-background?show=12479#c12479
 	// https://github.com/plantuml/plantuml-server/issues/348#issuecomment-2581253011
 	// https://github.com/plantuml/plantuml/issues/2071
 	private String fixColor(String color) {
-<span class="fc bfc" id="L528" title="All 4 branches covered.">		return color == null || &quot;#00000000&quot;.equals(color) ? &quot;none&quot; : color;</span>
+<span class="fc bfc" id="L579" title="All 4 branches covered.">		return color == null || &quot;#00000000&quot;.equals(color) ? &quot;none&quot; : color;</span>
 	}
 
 	// Shortens #RRGGBB into #RGB when each pair has two identical digits.
 	// Longer forms (#RRGGBBAA) and named/url colors are returned unchanged.
 	private String shortenColor(String color) {
-<span class="pc bpc" id="L534" title="2 of 6 branches missed.">		if (color == null || color.length() != 7 || color.charAt(0) != '#')</span>
-<span class="fc" id="L535">			return color;</span>
+<span class="pc bpc" id="L585" title="2 of 6 branches missed.">		if (color == null || color.length() != 7 || color.charAt(0) != '#')</span>
+<span class="fc" id="L586">			return color;</span>
 
-<span class="fc bfc" id="L537" title="All 4 branches covered.">		if (color.charAt(1) == color.charAt(2) &amp;&amp; color.charAt(3) == color.charAt(4)</span>
-<span class="fc bfc" id="L538" title="All 2 branches covered.">				&amp;&amp; color.charAt(5) == color.charAt(6))</span>
-<span class="fc" id="L539">			return &quot;#&quot; + color.charAt(1) + color.charAt(3) + color.charAt(5);</span>
+<span class="fc bfc" id="L588" title="All 4 branches covered.">		if (color.charAt(1) == color.charAt(2) &amp;&amp; color.charAt(3) == color.charAt(4)</span>
+<span class="fc bfc" id="L589" title="All 2 branches covered.">				&amp;&amp; color.charAt(5) == color.charAt(6))</span>
+<span class="fc" id="L590">			return &quot;#&quot; + color.charAt(1) + color.charAt(3) + color.charAt(5);</span>
 
-<span class="fc" id="L541">		return color;</span>
+<span class="fc" id="L592">		return color;</span>
 	}
 
 	public final void setStrokeWidth(double strokeWidth, double[] strokeDasharray) {
-<span class="fc" id="L545">		this.strokeWidth = format(strokeWidth);</span>
-<span class="fc bfc" id="L546" title="All 2 branches covered.">		if (strokeDasharray == null)</span>
-<span class="fc" id="L547">			this.strokeDasharray = null;</span>
+<span class="fc" id="L596">		this.strokeWidth = format(strokeWidth);</span>
+<span class="fc bfc" id="L597" title="All 2 branches covered.">		if (strokeDasharray == null)</span>
+<span class="fc" id="L598">			this.strokeDasharray = null;</span>
 		else
-<span class="fc" id="L549">			this.strokeDasharray = &quot;&quot; + format(strokeDasharray[0]) + &quot;,&quot; + format(strokeDasharray[1]);</span>
-<span class="fc" id="L550">	}</span>
+<span class="fc" id="L600">			this.strokeDasharray = &quot;&quot; + format(strokeDasharray[0]) + &quot;,&quot; + format(strokeDasharray[1]);</span>
+<span class="fc" id="L601">	}</span>
 
 	public final XmlNode getG() {
-<span class="fc bfc" id="L553" title="All 2 branches covered.">		if (pendingElements.size() == 0)</span>
-<span class="fc" id="L554">			return gRoot;</span>
+<span class="fc bfc" id="L604" title="All 2 branches covered.">		if (pendingElements.size() == 0)</span>
+<span class="fc" id="L605">			return gRoot;</span>
 
-<span class="fc" id="L556">		return pendingElements.get(0);</span>
+<span class="fc" id="L607">		return pendingElements.get(0);</span>
 	}
 
 	public void svgRectangle(double x, double y, double width, double height, double rx, double ry, double deltaShadow
 	/* , String id, String codeLine */) {
-<span class="pc bpc" id="L561" title="2 of 4 branches missed.">		if (height &lt;= 0 || width &lt;= 0) {</span>
-<span class="nc" id="L562">			return;</span>
+<span class="pc bpc" id="L612" title="2 of 4 branches missed.">		if (height &lt;= 0 || width &lt;= 0) {</span>
+<span class="nc" id="L613">			return;</span>
 			// To be restored when Teoz will be finished
 			// throw new IllegalArgumentException();
 		}
-<span class="fc" id="L566">		manageShadow(deltaShadow);</span>
-<span class="fc bfc" id="L567" title="All 2 branches covered.">		if (hidden == false) {</span>
-<span class="fc" id="L568">			final XmlNode elt = createRectangleInternal(x, y, width, height);</span>
-<span class="fc" id="L569">			addFilterShadowId(elt, deltaShadow);</span>
-<span class="pc bpc" id="L570" title="1 of 4 branches missed.">			if (rx &gt; 0 &amp;&amp; ry &gt; 0) {</span>
-<span class="fc" id="L571">				elt.setAttribute(&quot;rx&quot;, format(rx));</span>
-<span class="fc" id="L572">				elt.setAttribute(&quot;ry&quot;, format(ry));</span>
+<span class="fc" id="L617">		manageShadow(deltaShadow);</span>
+<span class="fc bfc" id="L618" title="All 2 branches covered.">		if (hidden == false) {</span>
+<span class="fc" id="L619">			final XmlNode elt = createRectangleInternal(x, y, width, height);</span>
+<span class="fc" id="L620">			addFilterShadowId(elt, deltaShadow);</span>
+<span class="pc bpc" id="L621" title="1 of 4 branches missed.">			if (rx &gt; 0 &amp;&amp; ry &gt; 0) {</span>
+<span class="fc" id="L622">				elt.setAttribute(&quot;rx&quot;, format(rx));</span>
+<span class="fc" id="L623">				elt.setAttribute(&quot;ry&quot;, format(ry));</span>
 			}
 //			if (id != null)
 //				elt.setAttribute(&quot;id&quot;, id);
@@ -577,110 +628,110 @@ import net.sourceforge.plantuml.version.Version;
 //			if (codeLine != null)
 //				elt.setAttribute(&quot;codeLine&quot;, codeLine);
 
-<span class="fc" id="L580">			getG().appendChild(elt);</span>
+<span class="fc" id="L631">			getG().appendChild(elt);</span>
 		}
-<span class="fc" id="L582">		ensureVisible(x + width + 2 * deltaShadow, y + height + 2 * deltaShadow);</span>
-<span class="fc" id="L583">	}</span>
+<span class="fc" id="L633">		ensureVisible(x + width + 2 * deltaShadow, y + height + 2 * deltaShadow);</span>
+<span class="fc" id="L634">	}</span>
 
 	private XmlNode createRectangleInternal(double x, double y, double width, double height) {
-<span class="fc" id="L586">		final XmlNode elt = document.createElement(&quot;rect&quot;);</span>
-<span class="fc" id="L587">		elt.setAttribute(&quot;x&quot;, format(x));</span>
-<span class="fc" id="L588">		elt.setAttribute(&quot;y&quot;, format(y));</span>
-<span class="fc" id="L589">		elt.setAttribute(&quot;width&quot;, format(width));</span>
-<span class="fc" id="L590">		elt.setAttribute(&quot;height&quot;, format(height));</span>
-<span class="fc" id="L591">		fillMe(elt);</span>
-<span class="fc" id="L592">		styleMe(elt, null);</span>
-<span class="fc" id="L593">		return elt;</span>
+<span class="fc" id="L637">		final XmlNode elt = document.createElement(&quot;rect&quot;);</span>
+<span class="fc" id="L638">		elt.setAttribute(&quot;x&quot;, format(x));</span>
+<span class="fc" id="L639">		elt.setAttribute(&quot;y&quot;, format(y));</span>
+<span class="fc" id="L640">		elt.setAttribute(&quot;width&quot;, format(width));</span>
+<span class="fc" id="L641">		elt.setAttribute(&quot;height&quot;, format(height));</span>
+<span class="fc" id="L642">		fillMe(elt);</span>
+<span class="fc" id="L643">		styleMe(elt, null);</span>
+<span class="fc" id="L644">		return elt;</span>
 	}
 
 	public void svgLine(double x1, double y1, double x2, double y2, double deltaShadow) {
-<span class="fc" id="L597">		manageShadow(deltaShadow);</span>
-<span class="fc bfc" id="L598" title="All 2 branches covered.">		if (hidden == false) {</span>
-<span class="fc" id="L599">			final XmlNode elt = document.createElement(&quot;line&quot;);</span>
-<span class="fc" id="L600">			elt.setAttribute(&quot;x1&quot;, format(x1));</span>
-<span class="fc" id="L601">			elt.setAttribute(&quot;y1&quot;, format(y1));</span>
-<span class="fc" id="L602">			elt.setAttribute(&quot;x2&quot;, format(x2));</span>
-<span class="fc" id="L603">			elt.setAttribute(&quot;y2&quot;, format(y2));</span>
-<span class="fc" id="L604">			styleMe(elt, null);</span>
-<span class="fc" id="L605">			addFilterShadowId(elt, deltaShadow);</span>
-<span class="fc" id="L606">			getG().appendChild(elt);</span>
+<span class="fc" id="L648">		manageShadow(deltaShadow);</span>
+<span class="fc bfc" id="L649" title="All 2 branches covered.">		if (hidden == false) {</span>
+<span class="fc" id="L650">			final XmlNode elt = document.createElement(&quot;line&quot;);</span>
+<span class="fc" id="L651">			elt.setAttribute(&quot;x1&quot;, format(x1));</span>
+<span class="fc" id="L652">			elt.setAttribute(&quot;y1&quot;, format(y1));</span>
+<span class="fc" id="L653">			elt.setAttribute(&quot;x2&quot;, format(x2));</span>
+<span class="fc" id="L654">			elt.setAttribute(&quot;y2&quot;, format(y2));</span>
+<span class="fc" id="L655">			styleMe(elt, null);</span>
+<span class="fc" id="L656">			addFilterShadowId(elt, deltaShadow);</span>
+<span class="fc" id="L657">			getG().appendChild(elt);</span>
 		}
-<span class="fc" id="L608">		ensureVisible(x1 + 2 * deltaShadow, y1 + 2 * deltaShadow);</span>
-<span class="fc" id="L609">		ensureVisible(x2 + 2 * deltaShadow, y2 + 2 * deltaShadow);</span>
-<span class="fc" id="L610">	}</span>
+<span class="fc" id="L659">		ensureVisible(x1 + 2 * deltaShadow, y1 + 2 * deltaShadow);</span>
+<span class="fc" id="L660">		ensureVisible(x2 + 2 * deltaShadow, y2 + 2 * deltaShadow);</span>
+<span class="fc" id="L661">	}</span>
 
 	private void styleMe(XmlNode elt, String suppStyle) {
-<span class="fc bfc" id="L613" title="All 2 branches covered.">		if (strokeWidth.equals(&quot;0&quot;))</span>
-<span class="fc" id="L614">			return;</span>
+<span class="fc bfc" id="L664" title="All 2 branches covered.">		if (strokeWidth.equals(&quot;0&quot;))</span>
+<span class="fc" id="L665">			return;</span>
 
-<span class="fc" id="L616">		final StringBuilder style = new StringBuilder();</span>
+<span class="fc" id="L667">		final StringBuilder style = new StringBuilder();</span>
 
-<span class="fc" id="L618">		style.append(&quot;stroke:&quot; + shortenColor(stroke) + &quot;;&quot;);</span>
+<span class="fc" id="L669">		style.append(&quot;stroke:&quot; + shortenColor(stroke) + &quot;;&quot;);</span>
 		// When there is no stroke, stroke-width and stroke-dasharray are useless
-<span class="fc bfc" id="L620" title="All 2 branches covered.">		if (&quot;none&quot;.equals(stroke) == false) {</span>
-<span class="fc" id="L621">			style.append(&quot;stroke-width:&quot; + strokeWidth + &quot;;&quot;);</span>
+<span class="fc bfc" id="L671" title="All 2 branches covered.">		if (&quot;none&quot;.equals(stroke) == false) {</span>
+<span class="fc" id="L672">			style.append(&quot;stroke-width:&quot; + strokeWidth + &quot;;&quot;);</span>
 
-<span class="fc bfc" id="L623" title="All 2 branches covered.">			if (strokeDasharray != null)</span>
-<span class="fc" id="L624">				style.append(&quot;stroke-dasharray:&quot; + strokeDasharray + &quot;;&quot;);</span>
+<span class="fc bfc" id="L674" title="All 2 branches covered.">			if (strokeDasharray != null)</span>
+<span class="fc" id="L675">				style.append(&quot;stroke-dasharray:&quot; + strokeDasharray + &quot;;&quot;);</span>
 		}
 
-<span class="fc bfc" id="L627" title="All 2 branches covered.">		if (suppStyle != null)</span>
-<span class="fc" id="L628">			style.append(suppStyle);</span>
+<span class="fc bfc" id="L678" title="All 2 branches covered.">		if (suppStyle != null)</span>
+<span class="fc" id="L679">			style.append(suppStyle);</span>
 
-<span class="fc" id="L630">		elt.setAttribute(&quot;style&quot;, style.toString());</span>
-<span class="fc" id="L631">	}</span>
+<span class="fc" id="L681">		elt.setAttribute(&quot;style&quot;, style.toString());</span>
+<span class="fc" id="L682">	}</span>
 
 	public void svgPolygon(double deltaShadow, double... points) {
-<span class="pc bpc" id="L634" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
-<span class="pc bpc" id="L635" title="1 of 2 branches missed.">			assert points.length % 2 == 0;</span>
-<span class="fc" id="L636">		manageShadow(deltaShadow);</span>
-<span class="pc bpc" id="L637" title="1 of 2 branches missed.">		if (hidden == false) {</span>
-<span class="fc" id="L638">			final XmlNode elt = document.createElement(&quot;polygon&quot;);</span>
-<span class="fc" id="L639">			final StringBuilder sb = new StringBuilder();</span>
-<span class="fc bfc" id="L640" title="All 2 branches covered.">			for (double coord : points) {</span>
-<span class="fc bfc" id="L641" title="All 2 branches covered.">				if (sb.length() &gt; 0)</span>
-<span class="fc" id="L642">					sb.append(&quot;,&quot;);</span>
+<span class="pc bpc" id="L685" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
+<span class="pc bpc" id="L686" title="1 of 2 branches missed.">			assert points.length % 2 == 0;</span>
+<span class="fc" id="L687">		manageShadow(deltaShadow);</span>
+<span class="pc bpc" id="L688" title="1 of 2 branches missed.">		if (hidden == false) {</span>
+<span class="fc" id="L689">			final XmlNode elt = document.createElement(&quot;polygon&quot;);</span>
+<span class="fc" id="L690">			final StringBuilder sb = new StringBuilder();</span>
+<span class="fc bfc" id="L691" title="All 2 branches covered.">			for (double coord : points) {</span>
+<span class="fc bfc" id="L692" title="All 2 branches covered.">				if (sb.length() &gt; 0)</span>
+<span class="fc" id="L693">					sb.append(&quot;,&quot;);</span>
 
-<span class="fc" id="L644">				sb.append(format(coord));</span>
+<span class="fc" id="L695">				sb.append(format(coord));</span>
 			}
-<span class="fc" id="L646">			elt.setAttribute(&quot;points&quot;, sb.toString());</span>
-<span class="fc" id="L647">			fillMe(elt);</span>
-<span class="fc" id="L648">			styleMe(elt, &quot;stroke-linejoin:miter;stroke-miterlimit:10;&quot;);</span>
-<span class="fc" id="L649">			addFilterShadowId(elt, deltaShadow);</span>
-<span class="fc" id="L650">			getG().appendChild(elt);</span>
+<span class="fc" id="L697">			elt.setAttribute(&quot;points&quot;, sb.toString());</span>
+<span class="fc" id="L698">			fillMe(elt);</span>
+<span class="fc" id="L699">			styleMe(elt, &quot;stroke-linejoin:miter;stroke-miterlimit:10;&quot;);</span>
+<span class="fc" id="L700">			addFilterShadowId(elt, deltaShadow);</span>
+<span class="fc" id="L701">			getG().appendChild(elt);</span>
 		}
 
-<span class="fc bfc" id="L653" title="All 2 branches covered.">		for (int i = 0; i &lt; points.length; i += 2) {</span>
-<span class="fc" id="L654">			ensureVisible(points[i] + 2 * deltaShadow, points[i + 1] + 2 * deltaShadow);</span>
+<span class="fc bfc" id="L704" title="All 2 branches covered.">		for (int i = 0; i &lt; points.length; i += 2) {</span>
+<span class="fc" id="L705">			ensureVisible(points[i] + 2 * deltaShadow, points[i + 1] + 2 * deltaShadow);</span>
 		}
 
-<span class="fc" id="L657">	}</span>
+<span class="fc" id="L708">	}</span>
 
 	public void text(String text, double x, double y, String fontFamily, int fontSize, String fontWeight,
 			String fontStyle, String textDecoration, double textLength, Map&lt;String, String&gt; attributes,
 			String textBackColor) {
-<span class="fc" id="L662">		text(text, x, y, fontFamily, fontSize, fontWeight, fontStyle, textDecoration, textLength, attributes,</span>
+<span class="fc" id="L713">		text(text, x, y, fontFamily, fontSize, fontWeight, fontStyle, textDecoration, textLength, attributes,</span>
 				textBackColor, 0);
-<span class="fc" id="L664">	}</span>
+<span class="fc" id="L715">	}</span>
 
 	public void text(String text, double x, double y, String fontFamily, int fontSize, String fontWeight,
 			String fontStyle, String textDecoration, double textLength, Map&lt;String, String&gt; attributes,
 			String textBackColor, int orientation) {
-<span class="fc bfc" id="L669" title="All 2 branches covered.">		if (hidden == false) {</span>
-<span class="fc" id="L670">			final XmlNode elt = document.createElement(&quot;text&quot;);</span>
+<span class="fc bfc" id="L720" title="All 2 branches covered.">		if (hidden == false) {</span>
+<span class="fc" id="L721">			final XmlNode elt = document.createElement(&quot;text&quot;);</span>
 			// required for web-kit based browsers
 			// elt.setAttribute(&quot;text-rendering&quot;, &quot;geometricPrecision&quot;);
-<span class="fc" id="L673">			elt.setAttribute(&quot;x&quot;, format(x));</span>
-<span class="fc" id="L674">			elt.setAttribute(&quot;y&quot;, format(y));</span>
-<span class="fc" id="L675">			fillMe(elt);</span>
+<span class="fc" id="L724">			elt.setAttribute(&quot;x&quot;, format(x));</span>
+<span class="fc" id="L725">			elt.setAttribute(&quot;y&quot;, format(y));</span>
+<span class="fc" id="L726">			fillMe(elt);</span>
 
 			// Add rotation if needed
-<span class="fc bfc" id="L678" title="All 2 branches covered.">			if (orientation == 90) {</span>
-<span class="fc" id="L679">				elt.setAttribute(&quot;transform&quot;, &quot;rotate(-90 &quot; + format(x) + &quot; &quot; + format(y) + &quot;)&quot;);</span>
-<span class="fc bfc" id="L680" title="All 2 branches covered.">			} else if (orientation == 270) {</span>
-<span class="fc" id="L681">				elt.setAttribute(&quot;transform&quot;, &quot;rotate(90 &quot; + format(x) + &quot; &quot; + format(y) + &quot;)&quot;);</span>
+<span class="fc bfc" id="L729" title="All 2 branches covered.">			if (orientation == 90) {</span>
+<span class="fc" id="L730">				elt.setAttribute(&quot;transform&quot;, &quot;rotate(-90 &quot; + format(x) + &quot; &quot; + format(y) + &quot;)&quot;);</span>
+<span class="fc bfc" id="L731" title="All 2 branches covered.">			} else if (orientation == 270) {</span>
+<span class="fc" id="L732">				elt.setAttribute(&quot;transform&quot;, &quot;rotate(90 &quot; + format(x) + &quot; &quot; + format(y) + &quot;)&quot;);</span>
 			}
-<span class="fc" id="L683">			elt.setAttribute(&quot;font-size&quot;, format(fontSize));</span>
+<span class="fc" id="L734">			elt.setAttribute(&quot;font-size&quot;, format(fontSize));</span>
 			// elt.setAttribute(&quot;text-anchor&quot;, &quot;middle&quot;);
 
 //			if (option.getFont() == null) {
@@ -688,46 +739,46 @@ import net.sourceforge.plantuml.version.Version;
 			// Only textLength must be emitted per &lt;text&gt; since it is not inheritable.
 			// A single glyph has no inter-character spacing to adjust, so textLength
 			// would have no visible effect: skip it to reduce output size.
-<span class="pc bpc" id="L691" title="1 of 4 branches missed.">			if (text.length() &gt; 1 &amp;&amp; (option.getLengthAdjust() == LengthAdjust.SPACING</span>
-<span class="nc bnc" id="L692" title="All 2 branches missed.">					|| option.getLengthAdjust() == LengthAdjust.SPACING_AND_GLYPHS))</span>
-<span class="fc" id="L693">				elt.setAttribute(&quot;textLength&quot;, format(textLength));</span>
+<span class="pc bpc" id="L742" title="1 of 4 branches missed.">			if (text.length() &gt; 1 &amp;&amp; (option.getLengthAdjust() == LengthAdjust.SPACING</span>
+<span class="nc bnc" id="L743" title="All 2 branches missed.">					|| option.getLengthAdjust() == LengthAdjust.SPACING_AND_GLYPHS))</span>
+<span class="fc" id="L744">				elt.setAttribute(&quot;textLength&quot;, format(textLength));</span>
 //			}
 
-<span class="fc bfc" id="L696" title="All 2 branches covered.">			if (fontWeight != null)</span>
-<span class="fc" id="L697">				elt.setAttribute(&quot;font-weight&quot;, fontWeight);</span>
+<span class="fc bfc" id="L747" title="All 2 branches covered.">			if (fontWeight != null)</span>
+<span class="fc" id="L748">				elt.setAttribute(&quot;font-weight&quot;, fontWeight);</span>
 
-<span class="fc bfc" id="L699" title="All 2 branches covered.">			if (fontStyle != null)</span>
-<span class="fc" id="L700">				elt.setAttribute(&quot;font-style&quot;, fontStyle);</span>
+<span class="fc bfc" id="L750" title="All 2 branches covered.">			if (fontStyle != null)</span>
+<span class="fc" id="L751">				elt.setAttribute(&quot;font-style&quot;, fontStyle);</span>
 
-<span class="fc bfc" id="L702" title="All 2 branches covered.">			if (textDecoration != null)</span>
-<span class="fc" id="L703">				elt.setAttribute(&quot;text-decoration&quot;, textDecoration);</span>
+<span class="fc bfc" id="L753" title="All 2 branches covered.">			if (textDecoration != null)</span>
+<span class="fc" id="L754">				elt.setAttribute(&quot;text-decoration&quot;, textDecoration);</span>
 
-<span class="pc bpc" id="L705" title="1 of 2 branches missed.">			if (fontFamily != null) {</span>
+<span class="pc bpc" id="L756" title="1 of 2 branches missed.">			if (fontFamily != null) {</span>
 
-<span class="fc bfc" id="L707" title="All 2 branches covered.">				if (&quot;roboto&quot;.equalsIgnoreCase(fontFamily))</span>
-<span class="fc" id="L708">					addRoboto();</span>
+<span class="fc bfc" id="L758" title="All 2 branches covered.">				if (&quot;roboto&quot;.equalsIgnoreCase(fontFamily))</span>
+<span class="fc" id="L759">					addRoboto();</span>
 
 				// http://plantuml.sourceforge.net/qa/?qa=5432/svg-monospace-output-has-wrong-font-family
-<span class="fc bfc" id="L711" title="All 2 branches covered.">				if (&quot;monospaced&quot;.equalsIgnoreCase(fontFamily))</span>
-<span class="fc" id="L712">					fontFamily = &quot;monospace&quot;;</span>
+<span class="fc bfc" id="L762" title="All 2 branches covered.">				if (&quot;monospaced&quot;.equalsIgnoreCase(fontFamily))</span>
+<span class="fc" id="L763">					fontFamily = &quot;monospace&quot;;</span>
 
-<span class="fc bfc" id="L714" title="All 2 branches covered.">				if (fontFamily.equalsIgnoreCase(DEFAULT_FONT_FAMILY) == false)</span>
-<span class="fc" id="L715">					elt.setAttribute(&quot;font-family&quot;, fontFamily);</span>
+<span class="fc bfc" id="L765" title="All 2 branches covered.">				if (fontFamily.equalsIgnoreCase(DEFAULT_FONT_FAMILY) == false)</span>
+<span class="fc" id="L766">					elt.setAttribute(&quot;font-family&quot;, fontFamily);</span>
 
-<span class="fc bfc" id="L717" title="All 4 branches covered.">				if (fontFamily.equalsIgnoreCase(&quot;monospace&quot;) || fontFamily.equalsIgnoreCase(&quot;courier&quot;))</span>
-<span class="fc" id="L718">					text = text.replace(' ', (char) 160);</span>
+<span class="fc bfc" id="L768" title="All 4 branches covered.">				if (fontFamily.equalsIgnoreCase(&quot;monospace&quot;) || fontFamily.equalsIgnoreCase(&quot;courier&quot;))</span>
+<span class="fc" id="L769">					text = text.replace(' ', (char) 160);</span>
 
 			}
-<span class="fc bfc" id="L721" title="All 2 branches covered.">			if (textBackColor != null) {</span>
-<span class="fc" id="L722">				final String backFilterId = getFilterBackColor(textBackColor);</span>
-<span class="fc" id="L723">				elt.setAttribute(&quot;filter&quot;, &quot;url(#&quot; + backFilterId + &quot;)&quot;);</span>
+<span class="fc bfc" id="L772" title="All 2 branches covered.">			if (textBackColor != null) {</span>
+<span class="fc" id="L773">				final String backFilterId = getFilterBackColor(textBackColor);</span>
+<span class="fc" id="L774">				elt.setAttribute(&quot;filter&quot;, &quot;url(#&quot; + backFilterId + &quot;)&quot;);</span>
 			}
-<span class="fc bfc" id="L725" title="All 2 branches covered.">			for (Map.Entry&lt;String, String&gt; ent : attributes.entrySet())</span>
-<span class="fc" id="L726">				elt.setAttribute(ent.getKey(), ent.getValue());</span>
+<span class="fc bfc" id="L776" title="All 2 branches covered.">			for (Map.Entry&lt;String, String&gt; ent : attributes.entrySet())</span>
+<span class="fc" id="L777">				elt.setAttribute(ent.getKey(), ent.getValue());</span>
 
-<span class="fc" id="L728">			elt.setTextContent(text);</span>
+<span class="fc" id="L779">			elt.setTextContent(text);</span>
 			// elt.appendChild(document.createCDATASection(text));
-<span class="fc" id="L730">			getG().appendChild(elt);</span>
+<span class="fc" id="L781">			getG().appendChild(elt);</span>
 
 			// http://forum.plantuml.net/9158/hyperlink-without-underline
 			// if (textDecoration != null &amp;&amp; textDecoration.contains(&quot;underline&quot;)) {
@@ -742,466 +793,466 @@ import net.sourceforge.plantuml.version.Version;
 			// }
 
 		}
-<span class="fc" id="L745">		ensureVisible(x, y);</span>
-<span class="fc" id="L746">		ensureVisible(x + textLength, y);</span>
-<span class="fc" id="L747">	}</span>
+<span class="fc" id="L796">		ensureVisible(x, y);</span>
+<span class="fc" id="L797">		ensureVisible(x + textLength, y);</span>
+<span class="fc" id="L798">	}</span>
 
-<span class="fc" id="L749">	private final Map&lt;String, String&gt; filterBackColor = new HashMap&lt;String, String&gt;();</span>
+<span class="fc" id="L800">	private final Map&lt;String, String&gt; filterBackColor = new HashMap&lt;String, String&gt;();</span>
 
 	private String getIdFilterBackColor(String color) {
-<span class="fc" id="L752">		String result = filterBackColor.get(color);</span>
-<span class="pc bpc" id="L753" title="1 of 2 branches missed.">		if (result == null) {</span>
-<span class="fc" id="L754">			result = filterUid + filterBackColor.size();</span>
-<span class="fc" id="L755">			filterBackColor.put(color, result);</span>
+<span class="fc" id="L803">		String result = filterBackColor.get(color);</span>
+<span class="pc bpc" id="L804" title="1 of 2 branches missed.">		if (result == null) {</span>
+<span class="fc" id="L805">			result = filterUid + filterBackColor.size();</span>
+<span class="fc" id="L806">			filterBackColor.put(color, result);</span>
 		}
-<span class="fc" id="L757">		return result;</span>
+<span class="fc" id="L808">		return result;</span>
 	}
 
 	private String getFilterBackColor(String color) {
-<span class="fc" id="L761">		String id = filterBackColor.get(color);</span>
-<span class="pc bpc" id="L762" title="1 of 2 branches missed.">		if (id != null)</span>
-<span class="nc" id="L763">			return id;</span>
+<span class="fc" id="L812">		String id = filterBackColor.get(color);</span>
+<span class="pc bpc" id="L813" title="1 of 2 branches missed.">		if (id != null)</span>
+<span class="nc" id="L814">			return id;</span>
 
-<span class="fc" id="L765">		id = getIdFilterBackColor(color);</span>
-<span class="fc" id="L766">		final XmlNode filter = document.createElement(&quot;filter&quot;);</span>
-<span class="fc" id="L767">		filter.setAttribute(&quot;id&quot;, id);</span>
-<span class="fc" id="L768">		filter.setAttribute(&quot;x&quot;, &quot;0&quot;);</span>
-<span class="fc" id="L769">		filter.setAttribute(&quot;y&quot;, &quot;0&quot;);</span>
-<span class="fc" id="L770">		filter.setAttribute(&quot;width&quot;, &quot;1&quot;);</span>
-<span class="fc" id="L771">		filter.setAttribute(&quot;height&quot;, &quot;1&quot;);</span>
-<span class="fc" id="L772">		addFilter(filter, &quot;feFlood&quot;, &quot;flood-color&quot;, color, &quot;result&quot;, &quot;flood&quot;);</span>
-<span class="fc" id="L773">		addFilter(filter, &quot;feComposite&quot;, &quot;in&quot;, &quot;SourceGraphic&quot;, &quot;in2&quot;, &quot;flood&quot;, &quot;operator&quot;, &quot;over&quot;);</span>
-<span class="fc" id="L774">		defs.appendChild(filter);</span>
-<span class="fc" id="L775">		return id;</span>
+<span class="fc" id="L816">		id = getIdFilterBackColor(color);</span>
+<span class="fc" id="L817">		final XmlNode filter = document.createElement(&quot;filter&quot;);</span>
+<span class="fc" id="L818">		filter.setAttribute(&quot;id&quot;, id);</span>
+<span class="fc" id="L819">		filter.setAttribute(&quot;x&quot;, &quot;0&quot;);</span>
+<span class="fc" id="L820">		filter.setAttribute(&quot;y&quot;, &quot;0&quot;);</span>
+<span class="fc" id="L821">		filter.setAttribute(&quot;width&quot;, &quot;1&quot;);</span>
+<span class="fc" id="L822">		filter.setAttribute(&quot;height&quot;, &quot;1&quot;);</span>
+<span class="fc" id="L823">		addFilter(filter, &quot;feFlood&quot;, &quot;flood-color&quot;, color, &quot;result&quot;, &quot;flood&quot;);</span>
+<span class="fc" id="L824">		addFilter(filter, &quot;feComposite&quot;, &quot;in&quot;, &quot;SourceGraphic&quot;, &quot;in2&quot;, &quot;flood&quot;, &quot;operator&quot;, &quot;over&quot;);</span>
+<span class="fc" id="L825">		defs.appendChild(filter);</span>
+<span class="fc" id="L826">		return id;</span>
 	}
 
 	public void createXml(OutputStream os) throws IOException {
-<span class="fc" id="L779">		finalizeRootAttributes();</span>
-<span class="fc" id="L780">		String s = document.toXml(0);</span>
-<span class="pc bpc" id="L781" title="1 of 2 branches missed.">		for (Map.Entry&lt;String, String&gt; ent : images.entrySet()) {</span>
-<span class="nc" id="L782">			final String k = &quot;&lt;&quot; + ent.getKey() + &quot;/&gt;&quot;;</span>
-<span class="nc" id="L783">			s = s.replace(k, ent.getValue());</span>
-<span class="nc" id="L784">		}</span>
-<span class="fc" id="L785">		os.write(s.getBytes(StandardCharsets.UTF_8));</span>
-<span class="fc" id="L786">	}</span>
+<span class="fc" id="L830">		finalizeRootAttributes();</span>
+<span class="fc" id="L831">		String s = document.toXml(0);</span>
+<span class="pc bpc" id="L832" title="1 of 2 branches missed.">		for (Map.Entry&lt;String, String&gt; ent : images.entrySet()) {</span>
+<span class="nc" id="L833">			final String k = &quot;&lt;&quot; + ent.getKey() + &quot;/&gt;&quot;;</span>
+<span class="nc" id="L834">			s = s.replace(k, ent.getValue());</span>
+<span class="nc" id="L835">		}</span>
+<span class="fc" id="L836">		os.write(s.getBytes(StandardCharsets.UTF_8));</span>
+<span class="fc" id="L837">	}</span>
 
 	private void finalizeRootAttributes() {
-<span class="fc" id="L789">		final int maxXscaled = (int) (maxX * option.getScale());</span>
-<span class="fc" id="L790">		final int maxYscaled = (int) (maxY * option.getScale());</span>
-<span class="fc" id="L791">		String style = &quot;width:&quot; + maxXscaled + &quot;px;height:&quot; + maxYscaled + &quot;px;&quot;;</span>
+<span class="fc" id="L840">		final int maxXscaled = (int) (maxX * option.getScale());</span>
+<span class="fc" id="L841">		final int maxYscaled = (int) (maxY * option.getScale());</span>
+<span class="fc" id="L842">		String style = &quot;width:&quot; + maxXscaled + &quot;px;height:&quot; + maxYscaled + &quot;px;&quot;;</span>
 
-<span class="pc bpc" id="L793" title="1 of 4 branches missed.">		if (backcolorString != null &amp;&amp; &quot;#00000000&quot;.equals(backcolorString) == false)</span>
-<span class="fc" id="L794">			style += &quot;background:&quot; + backcolorString + &quot;;&quot;;</span>
+<span class="pc bpc" id="L844" title="1 of 4 branches missed.">		if (backcolorString != null &amp;&amp; &quot;#00000000&quot;.equals(backcolorString) == false)</span>
+<span class="fc" id="L845">			style += &quot;background:&quot; + backcolorString + &quot;;&quot;;</span>
 
-<span class="pc bpc" id="L796" title="1 of 2 branches missed.">		if (option.getSvgDimensionStyle()) {</span>
-<span class="fc" id="L797">			root.setAttribute(&quot;style&quot;, style);</span>
-<span class="fc" id="L798">			root.setAttribute(&quot;width&quot;, format(maxX) + &quot;px&quot;);</span>
-<span class="fc" id="L799">			root.setAttribute(&quot;height&quot;, format(maxY) + &quot;px&quot;);</span>
+<span class="pc bpc" id="L847" title="1 of 2 branches missed.">		if (option.getSvgDimensionStyle()) {</span>
+<span class="fc" id="L848">			root.setAttribute(&quot;style&quot;, style);</span>
+<span class="fc" id="L849">			root.setAttribute(&quot;width&quot;, format(maxX) + &quot;px&quot;);</span>
+<span class="fc" id="L850">			root.setAttribute(&quot;height&quot;, format(maxY) + &quot;px&quot;);</span>
 		}
-<span class="fc" id="L801">		root.setAttribute(&quot;viewBox&quot;, &quot;0 0 &quot; + maxXscaled + &quot; &quot; + maxYscaled);</span>
-<span class="fc" id="L802">		root.setAttribute(&quot;zoomAndPan&quot;, &quot;magnify&quot;);</span>
-<span class="fc" id="L803">		root.setAttribute(&quot;preserveAspectRatio&quot;, option.getPreserveAspectRatio());</span>
+<span class="fc" id="L852">		root.setAttribute(&quot;viewBox&quot;, &quot;0 0 &quot; + maxXscaled + &quot; &quot; + maxYscaled);</span>
+<span class="fc" id="L853">		root.setAttribute(&quot;zoomAndPan&quot;, &quot;magnify&quot;);</span>
+<span class="fc" id="L854">		root.setAttribute(&quot;preserveAspectRatio&quot;, option.getPreserveAspectRatio());</span>
 		// root.setAttribute(&quot;contentScriptType&quot;, &quot;application/ecmascript&quot;);
-<span class="fc" id="L805">		root.setAttribute(&quot;contentStyleType&quot;, &quot;text/css&quot;);</span>
+<span class="fc" id="L856">		root.setAttribute(&quot;contentStyleType&quot;, &quot;text/css&quot;);</span>
 
-<span class="fc bfc" id="L807" title="All 2 branches covered.">		if (pendingBackground != null) {</span>
-<span class="fc" id="L808">			pendingBackground.setAttribute(&quot;width&quot;, format(maxX));</span>
-<span class="fc" id="L809">			pendingBackground.setAttribute(&quot;height&quot;, format(maxY));</span>
+<span class="fc bfc" id="L858" title="All 2 branches covered.">		if (pendingBackground != null) {</span>
+<span class="fc" id="L859">			pendingBackground.setAttribute(&quot;width&quot;, format(maxX));</span>
+<span class="fc" id="L860">			pendingBackground.setAttribute(&quot;height&quot;, format(maxY));</span>
 		}
-<span class="fc" id="L811">	}</span>
+<span class="fc" id="L862">	}</span>
 
 	public void svgPath(double x, double y, UPath path, double deltaShadow) {
-<span class="fc" id="L814">		manageShadow(deltaShadow);</span>
-<span class="fc" id="L815">		ensureVisible(x, y);</span>
-<span class="fc" id="L816">		final StringBuilder sb = new StringBuilder(path.size() * 12);</span>
-<span class="fc bfc" id="L817" title="All 2 branches covered.">		for (USegment seg : path) {</span>
-<span class="fc" id="L818">			final USegmentType type = seg.getSegmentType();</span>
-<span class="fc" id="L819">			final double coord[] = seg.getCoord();</span>
-<span class="fc bfc" id="L820" title="All 2 branches covered.">			if (type == USegmentType.SEG_MOVETO) {</span>
-<span class="fc" id="L821">				sb.append(&quot;M&quot; + format(coord[0] + x) + &quot;,&quot; + format(coord[1] + y) + &quot; &quot;);</span>
-<span class="fc" id="L822">				ensureVisible(coord[0] + x + 2 * deltaShadow, coord[1] + y + 2 * deltaShadow);</span>
-<span class="fc bfc" id="L823" title="All 2 branches covered.">			} else if (type == USegmentType.SEG_LINETO) {</span>
-<span class="fc" id="L824">				sb.append(&quot;L&quot; + format(coord[0] + x) + &quot;,&quot; + format(coord[1] + y) + &quot; &quot;);</span>
-<span class="fc" id="L825">				ensureVisible(coord[0] + x + 2 * deltaShadow, coord[1] + y + 2 * deltaShadow);</span>
-<span class="pc bpc" id="L826" title="1 of 2 branches missed.">			} else if (type == USegmentType.SEG_QUADTO) {</span>
-<span class="nc" id="L827">				sb.append(&quot;Q&quot; + format(coord[0] + x) + &quot;,&quot; + format(coord[1] + y) + &quot; &quot; + format(coord[2] + x) + &quot;,&quot;</span>
-<span class="nc" id="L828">						+ format(coord[3] + y) + &quot; &quot;);</span>
-<span class="nc" id="L829">				ensureVisible(coord[0] + x + 2 * deltaShadow, coord[1] + y + 2 * deltaShadow);</span>
-<span class="nc" id="L830">				ensureVisible(coord[2] + x + 2 * deltaShadow, coord[3] + y + 2 * deltaShadow);</span>
-<span class="fc bfc" id="L831" title="All 2 branches covered.">			} else if (type == USegmentType.SEG_CUBICTO) {</span>
-<span class="fc" id="L832">				sb.append(&quot;C&quot; + format(coord[0] + x) + &quot;,&quot; + format(coord[1] + y) + &quot; &quot; + format(coord[2] + x) + &quot;,&quot;</span>
-<span class="fc" id="L833">						+ format(coord[3] + y) + &quot; &quot; + format(coord[4] + x) + &quot;,&quot; + format(coord[5] + y) + &quot; &quot;);</span>
-<span class="fc" id="L834">				ensureVisible(coord[0] + x + 2 * deltaShadow, coord[1] + y + 2 * deltaShadow);</span>
-<span class="fc" id="L835">				ensureVisible(coord[2] + x + 2 * deltaShadow, coord[3] + y + 2 * deltaShadow);</span>
-<span class="fc" id="L836">				ensureVisible(coord[4] + x + 2 * deltaShadow, coord[5] + y + 2 * deltaShadow);</span>
-<span class="pc bpc" id="L837" title="1 of 2 branches missed.">			} else if (type == USegmentType.SEG_ARCTO) {</span>
+<span class="fc" id="L865">		manageShadow(deltaShadow);</span>
+<span class="fc" id="L866">		ensureVisible(x, y);</span>
+<span class="fc" id="L867">		final StringBuilder sb = new StringBuilder(path.size() * 12);</span>
+<span class="fc bfc" id="L868" title="All 2 branches covered.">		for (USegment seg : path) {</span>
+<span class="fc" id="L869">			final USegmentType type = seg.getSegmentType();</span>
+<span class="fc" id="L870">			final double coord[] = seg.getCoord();</span>
+<span class="fc bfc" id="L871" title="All 2 branches covered.">			if (type == USegmentType.SEG_MOVETO) {</span>
+<span class="fc" id="L872">				sb.append(&quot;M&quot; + format(coord[0] + x) + &quot;,&quot; + format(coord[1] + y) + &quot; &quot;);</span>
+<span class="fc" id="L873">				ensureVisible(coord[0] + x + 2 * deltaShadow, coord[1] + y + 2 * deltaShadow);</span>
+<span class="fc bfc" id="L874" title="All 2 branches covered.">			} else if (type == USegmentType.SEG_LINETO) {</span>
+<span class="fc" id="L875">				sb.append(&quot;L&quot; + format(coord[0] + x) + &quot;,&quot; + format(coord[1] + y) + &quot; &quot;);</span>
+<span class="fc" id="L876">				ensureVisible(coord[0] + x + 2 * deltaShadow, coord[1] + y + 2 * deltaShadow);</span>
+<span class="pc bpc" id="L877" title="1 of 2 branches missed.">			} else if (type == USegmentType.SEG_QUADTO) {</span>
+<span class="nc" id="L878">				sb.append(&quot;Q&quot; + format(coord[0] + x) + &quot;,&quot; + format(coord[1] + y) + &quot; &quot; + format(coord[2] + x) + &quot;,&quot;</span>
+<span class="nc" id="L879">						+ format(coord[3] + y) + &quot; &quot;);</span>
+<span class="nc" id="L880">				ensureVisible(coord[0] + x + 2 * deltaShadow, coord[1] + y + 2 * deltaShadow);</span>
+<span class="nc" id="L881">				ensureVisible(coord[2] + x + 2 * deltaShadow, coord[3] + y + 2 * deltaShadow);</span>
+<span class="fc bfc" id="L882" title="All 2 branches covered.">			} else if (type == USegmentType.SEG_CUBICTO) {</span>
+<span class="fc" id="L883">				sb.append(&quot;C&quot; + format(coord[0] + x) + &quot;,&quot; + format(coord[1] + y) + &quot; &quot; + format(coord[2] + x) + &quot;,&quot;</span>
+<span class="fc" id="L884">						+ format(coord[3] + y) + &quot; &quot; + format(coord[4] + x) + &quot;,&quot; + format(coord[5] + y) + &quot; &quot;);</span>
+<span class="fc" id="L885">				ensureVisible(coord[0] + x + 2 * deltaShadow, coord[1] + y + 2 * deltaShadow);</span>
+<span class="fc" id="L886">				ensureVisible(coord[2] + x + 2 * deltaShadow, coord[3] + y + 2 * deltaShadow);</span>
+<span class="fc" id="L887">				ensureVisible(coord[4] + x + 2 * deltaShadow, coord[5] + y + 2 * deltaShadow);</span>
+<span class="pc bpc" id="L888" title="1 of 2 branches missed.">			} else if (type == USegmentType.SEG_ARCTO) {</span>
 				// A25,25 0,0 5,395,40
-<span class="fc" id="L839">				sb.append(&quot;A&quot; + format(coord[0]) + &quot;,&quot; + format(coord[1]) + &quot; &quot; + format(coord[2]) + &quot; &quot;</span>
-<span class="fc" id="L840">						+ formatBoolean(coord[3]) + &quot; &quot; + formatBoolean(coord[4]) + &quot; &quot; + format(coord[5] + x) + &quot;,&quot;</span>
-<span class="fc" id="L841">						+ format(coord[6] + y) + &quot; &quot;);</span>
-<span class="fc" id="L842">				ensureVisible(coord[5] + coord[0] + x + 2 * deltaShadow, coord[6] + coord[1] + y + 2 * deltaShadow);</span>
-<span class="nc bnc" id="L843" title="All 2 branches missed.">			} else if (type == USegmentType.SEG_CLOSE) {</span>
+<span class="fc" id="L890">				sb.append(&quot;A&quot; + format(coord[0]) + &quot;,&quot; + format(coord[1]) + &quot; &quot; + format(coord[2]) + &quot; &quot;</span>
+<span class="fc" id="L891">						+ formatBoolean(coord[3]) + &quot; &quot; + formatBoolean(coord[4]) + &quot; &quot; + format(coord[5] + x) + &quot;,&quot;</span>
+<span class="fc" id="L892">						+ format(coord[6] + y) + &quot; &quot;);</span>
+<span class="fc" id="L893">				ensureVisible(coord[5] + coord[0] + x + 2 * deltaShadow, coord[6] + coord[1] + y + 2 * deltaShadow);</span>
+<span class="nc bnc" id="L894" title="All 2 branches missed.">			} else if (type == USegmentType.SEG_CLOSE) {</span>
 				// Nothing
 			} else {
-<span class="nc" id="L846">				Log.println(&quot;unknown3 &quot; + seg);</span>
+<span class="nc" id="L897">				Log.println(&quot;unknown3 &quot; + seg);</span>
 			}
 
-<span class="fc" id="L849">		}</span>
-<span class="pc bpc" id="L850" title="1 of 2 branches missed.">		if (hidden == false) {</span>
-<span class="fc" id="L851">			final XmlNode elt = document.createElement(&quot;path&quot;);</span>
-<span class="fc" id="L852">			elt.setAttribute(&quot;d&quot;, sb.toString().trim());</span>
-<span class="fc" id="L853">			styleMe(elt, null);</span>
-<span class="fc" id="L854">			fillMe(elt);</span>
-<span class="fc" id="L855">			final String id = path.getComment();</span>
-<span class="fc bfc" id="L856" title="All 2 branches covered.">			if (id != null)</span>
-<span class="fc" id="L857">				elt.setAttribute(&quot;id&quot;, id);</span>
+<span class="fc" id="L900">		}</span>
+<span class="pc bpc" id="L901" title="1 of 2 branches missed.">		if (hidden == false) {</span>
+<span class="fc" id="L902">			final XmlNode elt = document.createElement(&quot;path&quot;);</span>
+<span class="fc" id="L903">			elt.setAttribute(&quot;d&quot;, sb.toString().trim());</span>
+<span class="fc" id="L904">			styleMe(elt, null);</span>
+<span class="fc" id="L905">			fillMe(elt);</span>
+<span class="fc" id="L906">			final String id = path.getComment();</span>
+<span class="fc bfc" id="L907" title="All 2 branches covered.">			if (id != null)</span>
+<span class="fc" id="L908">				elt.setAttribute(&quot;id&quot;, prefixId(id));</span>
 
-<span class="fc" id="L859">			final String codeLine = path.getCodeLine();</span>
-<span class="pc bpc" id="L860" title="1 of 2 branches missed.">			if (codeLine != null)</span>
-<span class="nc" id="L861">				elt.setAttribute(&quot;codeLine&quot;, codeLine);</span>
+<span class="fc" id="L910">			final String codeLine = path.getCodeLine();</span>
+<span class="pc bpc" id="L911" title="1 of 2 branches missed.">			if (codeLine != null)</span>
+<span class="nc" id="L912">				elt.setAttribute(&quot;codeLine&quot;, codeLine);</span>
 
-<span class="fc" id="L863">			addFilterShadowId(elt, deltaShadow);</span>
-<span class="fc" id="L864">			getG().appendChild(elt);</span>
+<span class="fc" id="L914">			addFilterShadowId(elt, deltaShadow);</span>
+<span class="fc" id="L915">			getG().appendChild(elt);</span>
 		}
-<span class="fc" id="L866">	}</span>
+<span class="fc" id="L917">	}</span>
 
 	// Same as fill.matches(&quot;#[0-9A-Fa-f]{8}&quot;), without compiling a regex at each call.
 	private static boolean isHexColorWithAlpha(String color) {
-<span class="pc bpc" id="L870" title="1 of 4 branches missed.">		if (color.length() != 9 || color.charAt(0) != '#')</span>
-<span class="fc" id="L871">			return false;</span>
+<span class="pc bpc" id="L921" title="1 of 4 branches missed.">		if (color.length() != 9 || color.charAt(0) != '#')</span>
+<span class="fc" id="L922">			return false;</span>
 
-<span class="fc bfc" id="L873" title="All 2 branches covered.">		for (int i = 1; i &lt; 9; i++) {</span>
-<span class="fc" id="L874">			final char c = color.charAt(i);</span>
-<span class="pc bpc" id="L875" title="6 of 12 branches missed.">			if ((c &gt;= '0' &amp;&amp; c &lt;= '9') || (c &gt;= 'a' &amp;&amp; c &lt;= 'f') || (c &gt;= 'A' &amp;&amp; c &lt;= 'F'))</span>
-<span class="fc" id="L876">				continue;</span>
+<span class="fc bfc" id="L924" title="All 2 branches covered.">		for (int i = 1; i &lt; 9; i++) {</span>
+<span class="fc" id="L925">			final char c = color.charAt(i);</span>
+<span class="pc bpc" id="L926" title="6 of 12 branches missed.">			if ((c &gt;= '0' &amp;&amp; c &lt;= '9') || (c &gt;= 'a' &amp;&amp; c &lt;= 'f') || (c &gt;= 'A' &amp;&amp; c &lt;= 'F'))</span>
+<span class="fc" id="L927">				continue;</span>
 
-<span class="nc" id="L878">			return false;</span>
+<span class="nc" id="L929">			return false;</span>
 		}
-<span class="fc" id="L880">		return true;</span>
+<span class="fc" id="L931">		return true;</span>
 	}
 
 	private void fillMe(XmlNode elt) {
-<span class="fc bfc" id="L884" title="All 2 branches covered.">		if (isHexColorWithAlpha(fill)) {</span>
-<span class="fc" id="L885">			elt.setAttribute(&quot;fill&quot;, shortenColor(fill.substring(0, 7)));</span>
-<span class="fc" id="L886">			final double opacity = Integer.parseInt(fill.substring(7), 16) / 255.0;</span>
-<span class="fc" id="L887">			elt.setAttribute(&quot;fill-opacity&quot;, formatOpacity(opacity));</span>
-<span class="fc" id="L888">		} else {</span>
-<span class="fc" id="L889">			elt.setAttribute(&quot;fill&quot;, shortenColor(fill));</span>
+<span class="fc bfc" id="L935" title="All 2 branches covered.">		if (isHexColorWithAlpha(fill)) {</span>
+<span class="fc" id="L936">			elt.setAttribute(&quot;fill&quot;, shortenColor(fill.substring(0, 7)));</span>
+<span class="fc" id="L937">			final double opacity = Integer.parseInt(fill.substring(7), 16) / 255.0;</span>
+<span class="fc" id="L938">			elt.setAttribute(&quot;fill-opacity&quot;, formatOpacity(opacity));</span>
+<span class="fc" id="L939">		} else {</span>
+<span class="fc" id="L940">			elt.setAttribute(&quot;fill&quot;, shortenColor(fill));</span>
 		}
-<span class="fc" id="L891">	}</span>
+<span class="fc" id="L942">	}</span>
 
 	private void addFilterShadowId(final XmlNode elt, double deltaShadow) {
-<span class="fc bfc" id="L894" title="All 2 branches covered.">		if (deltaShadow &gt; 0)</span>
-<span class="fc" id="L895">			elt.setAttribute(&quot;filter&quot;, &quot;url(#&quot; + shadowId + &quot;)&quot;);</span>
+<span class="fc bfc" id="L945" title="All 2 branches covered.">		if (deltaShadow &gt; 0)</span>
+<span class="fc" id="L946">			elt.setAttribute(&quot;filter&quot;, &quot;url(#&quot; + shadowId + &quot;)&quot;);</span>
 
-<span class="fc" id="L897">	}</span>
+<span class="fc" id="L948">	}</span>
 
-<span class="fc" id="L899">	private StringBuilder currentPath = null;</span>
+<span class="fc" id="L950">	private StringBuilder currentPath = null;</span>
 
 	public void newpath() {
-<span class="fc" id="L902">		currentPath = new StringBuilder();</span>
+<span class="fc" id="L953">		currentPath = new StringBuilder();</span>
 
-<span class="fc" id="L904">	}</span>
+<span class="fc" id="L955">	}</span>
 
 	public void moveto(double x, double y) {
-<span class="fc" id="L907">		currentPath.append(&quot;M&quot; + format(x) + &quot;,&quot; + format(y) + &quot; &quot;);</span>
-<span class="fc" id="L908">		ensureVisible(x, y);</span>
-<span class="fc" id="L909">	}</span>
+<span class="fc" id="L958">		currentPath.append(&quot;M&quot; + format(x) + &quot;,&quot; + format(y) + &quot; &quot;);</span>
+<span class="fc" id="L959">		ensureVisible(x, y);</span>
+<span class="fc" id="L960">	}</span>
 
 	public void lineto(double x, double y) {
-<span class="fc" id="L912">		currentPath.append(&quot;L&quot; + format(x) + &quot;,&quot; + format(y) + &quot; &quot;);</span>
-<span class="fc" id="L913">		ensureVisible(x, y);</span>
-<span class="fc" id="L914">	}</span>
+<span class="fc" id="L963">		currentPath.append(&quot;L&quot; + format(x) + &quot;,&quot; + format(y) + &quot; &quot;);</span>
+<span class="fc" id="L964">		ensureVisible(x, y);</span>
+<span class="fc" id="L965">	}</span>
 
 	public void closepath() {
-<span class="fc" id="L917">		currentPath.append(&quot;Z &quot;);</span>
+<span class="fc" id="L968">		currentPath.append(&quot;Z &quot;);</span>
 
-<span class="fc" id="L919">	}</span>
+<span class="fc" id="L970">	}</span>
 
 	public void curveto(double x1, double y1, double x2, double y2, double x3, double y3) {
-<span class="nc" id="L922">		currentPath.append(&quot;C&quot; + format(x1) + &quot;,&quot; + format(y1) + &quot; &quot; + format(x2) + &quot;,&quot; + format(y2) + &quot; &quot; + format(x3)</span>
-<span class="nc" id="L923">				+ &quot;,&quot; + format(y3) + &quot; &quot;);</span>
-<span class="nc" id="L924">		ensureVisible(x1, y1);</span>
-<span class="nc" id="L925">		ensureVisible(x2, y2);</span>
-<span class="nc" id="L926">		ensureVisible(x3, y3);</span>
+<span class="nc" id="L973">		currentPath.append(&quot;C&quot; + format(x1) + &quot;,&quot; + format(y1) + &quot; &quot; + format(x2) + &quot;,&quot; + format(y2) + &quot; &quot; + format(x3)</span>
+<span class="nc" id="L974">				+ &quot;,&quot; + format(y3) + &quot; &quot;);</span>
+<span class="nc" id="L975">		ensureVisible(x1, y1);</span>
+<span class="nc" id="L976">		ensureVisible(x2, y2);</span>
+<span class="nc" id="L977">		ensureVisible(x3, y3);</span>
 
-<span class="nc" id="L928">	}</span>
+<span class="nc" id="L979">	}</span>
 
 	public void quadto(double x1, double y1, double x2, double y2) {
-<span class="fc" id="L931">		currentPath.append(&quot;Q&quot; + format(x1) + &quot;,&quot; + format(y1) + &quot; &quot; + format(x2) + &quot;,&quot; + format(y2) + &quot; &quot;);</span>
-<span class="fc" id="L932">		ensureVisible(x1, y1);</span>
-<span class="fc" id="L933">		ensureVisible(x2, y2);</span>
-<span class="fc" id="L934">	}</span>
+<span class="fc" id="L982">		currentPath.append(&quot;Q&quot; + format(x1) + &quot;,&quot; + format(y1) + &quot; &quot; + format(x2) + &quot;,&quot; + format(y2) + &quot; &quot;);</span>
+<span class="fc" id="L983">		ensureVisible(x1, y1);</span>
+<span class="fc" id="L984">		ensureVisible(x2, y2);</span>
+<span class="fc" id="L985">	}</span>
 
 	public void fill(int windingRule) {
-<span class="pc bpc" id="L937" title="1 of 2 branches missed.">		if (hidden == false) {</span>
-<span class="fc" id="L938">			final XmlNode elt = document.createElement(&quot;path&quot;);</span>
-<span class="fc" id="L939">			elt.setAttribute(&quot;d&quot;, currentPath.toString());</span>
-<span class="fc" id="L940">			fillMe(elt);</span>
-<span class="fc" id="L941">			getG().appendChild(elt);</span>
+<span class="pc bpc" id="L988" title="1 of 2 branches missed.">		if (hidden == false) {</span>
+<span class="fc" id="L989">			final XmlNode elt = document.createElement(&quot;path&quot;);</span>
+<span class="fc" id="L990">			elt.setAttribute(&quot;d&quot;, currentPath.toString());</span>
+<span class="fc" id="L991">			fillMe(elt);</span>
+<span class="fc" id="L992">			getG().appendChild(elt);</span>
 		}
-<span class="fc" id="L943">		currentPath = null;</span>
+<span class="fc" id="L994">		currentPath = null;</span>
 
-<span class="fc" id="L945">	}</span>
+<span class="fc" id="L996">	}</span>
 
 	public void drawPathIterator(double x, double y, PathIterator path) {
 
-<span class="fc" id="L949">		this.newpath();</span>
-<span class="fc" id="L950">		final double coord[] = new double[6];</span>
-<span class="fc bfc" id="L951" title="All 2 branches covered.">		while (path.isDone() == false) {</span>
-<span class="fc" id="L952">			final int code = path.currentSegment(coord);</span>
-<span class="fc bfc" id="L953" title="All 2 branches covered.">			if (code == PathIterator.SEG_MOVETO)</span>
-<span class="fc" id="L954">				this.moveto(coord[0] + x, coord[1] + y);</span>
-<span class="fc bfc" id="L955" title="All 2 branches covered.">			else if (code == PathIterator.SEG_LINETO)</span>
-<span class="fc" id="L956">				this.lineto(coord[0] + x, coord[1] + y);</span>
-<span class="fc bfc" id="L957" title="All 2 branches covered.">			else if (code == PathIterator.SEG_CLOSE)</span>
-<span class="fc" id="L958">				this.closepath();</span>
-<span class="pc bpc" id="L959" title="1 of 2 branches missed.">			else if (code == PathIterator.SEG_CUBICTO)</span>
-<span class="nc" id="L960">				this.curveto(coord[0] + x, coord[1] + y, coord[2] + x, coord[3] + y, coord[4] + x, coord[5] + y);</span>
-<span class="pc bpc" id="L961" title="1 of 2 branches missed.">			else if (code == PathIterator.SEG_QUADTO)</span>
-<span class="fc" id="L962">				this.quadto(coord[0] + x, coord[1] + y, coord[2] + x, coord[3] + y);</span>
+<span class="fc" id="L1000">		this.newpath();</span>
+<span class="fc" id="L1001">		final double coord[] = new double[6];</span>
+<span class="fc bfc" id="L1002" title="All 2 branches covered.">		while (path.isDone() == false) {</span>
+<span class="fc" id="L1003">			final int code = path.currentSegment(coord);</span>
+<span class="fc bfc" id="L1004" title="All 2 branches covered.">			if (code == PathIterator.SEG_MOVETO)</span>
+<span class="fc" id="L1005">				this.moveto(coord[0] + x, coord[1] + y);</span>
+<span class="fc bfc" id="L1006" title="All 2 branches covered.">			else if (code == PathIterator.SEG_LINETO)</span>
+<span class="fc" id="L1007">				this.lineto(coord[0] + x, coord[1] + y);</span>
+<span class="fc bfc" id="L1008" title="All 2 branches covered.">			else if (code == PathIterator.SEG_CLOSE)</span>
+<span class="fc" id="L1009">				this.closepath();</span>
+<span class="pc bpc" id="L1010" title="1 of 2 branches missed.">			else if (code == PathIterator.SEG_CUBICTO)</span>
+<span class="nc" id="L1011">				this.curveto(coord[0] + x, coord[1] + y, coord[2] + x, coord[3] + y, coord[4] + x, coord[5] + y);</span>
+<span class="pc bpc" id="L1012" title="1 of 2 branches missed.">			else if (code == PathIterator.SEG_QUADTO)</span>
+<span class="fc" id="L1013">				this.quadto(coord[0] + x, coord[1] + y, coord[2] + x, coord[3] + y);</span>
 			else
-<span class="nc" id="L964">				throw new UnsupportedOperationException(&quot;code=&quot; + code);</span>
+<span class="nc" id="L1015">				throw new UnsupportedOperationException(&quot;code=&quot; + code);</span>
 
-<span class="fc" id="L966">			path.next();</span>
-<span class="fc" id="L967">		}</span>
+<span class="fc" id="L1017">			path.next();</span>
+<span class="fc" id="L1018">		}</span>
 
-<span class="fc" id="L969">		this.fill(path.getWindingRule());</span>
+<span class="fc" id="L1020">		this.fill(path.getWindingRule());</span>
 
-<span class="fc" id="L971">	}</span>
+<span class="fc" id="L1022">	}</span>
 
 	public void svgImage(PortableImage image, double x, double y) throws IOException {
-<span class="pc bpc" id="L974" title="1 of 2 branches missed.">		if (hidden == false) {</span>
-<span class="fc" id="L975">			final XmlNode elt = document.createElement(&quot;image&quot;);</span>
-<span class="fc" id="L976">			elt.setAttribute(&quot;width&quot;, format(image.getWidth()));</span>
-<span class="fc" id="L977">			elt.setAttribute(&quot;height&quot;, format(image.getHeight()));</span>
-<span class="fc" id="L978">			elt.setAttribute(&quot;x&quot;, format(x));</span>
-<span class="fc" id="L979">			elt.setAttribute(&quot;y&quot;, format(y));</span>
-<span class="fc" id="L980">			final String s = toBase64(image);</span>
-<span class="fc" id="L981">			elt.setAttribute(&quot;xlink:href&quot;, &quot;data:image/png;base64,&quot; + s);</span>
-<span class="fc" id="L982">			getG().appendChild(elt);</span>
+<span class="pc bpc" id="L1025" title="1 of 2 branches missed.">		if (hidden == false) {</span>
+<span class="fc" id="L1026">			final XmlNode elt = document.createElement(&quot;image&quot;);</span>
+<span class="fc" id="L1027">			elt.setAttribute(&quot;width&quot;, format(image.getWidth()));</span>
+<span class="fc" id="L1028">			elt.setAttribute(&quot;height&quot;, format(image.getHeight()));</span>
+<span class="fc" id="L1029">			elt.setAttribute(&quot;x&quot;, format(x));</span>
+<span class="fc" id="L1030">			elt.setAttribute(&quot;y&quot;, format(y));</span>
+<span class="fc" id="L1031">			final String s = toBase64(image);</span>
+<span class="fc" id="L1032">			elt.setAttribute(&quot;xlink:href&quot;, &quot;data:image/png;base64,&quot; + s);</span>
+<span class="fc" id="L1033">			getG().appendChild(elt);</span>
 		}
-<span class="fc" id="L984">		ensureVisible(x, y);</span>
-<span class="fc" id="L985">		ensureVisible(x + image.getWidth(), y + image.getHeight());</span>
-<span class="fc" id="L986">	}</span>
+<span class="fc" id="L1035">		ensureVisible(x, y);</span>
+<span class="fc" id="L1036">		ensureVisible(x + image.getWidth(), y + image.getHeight());</span>
+<span class="fc" id="L1037">	}</span>
 
-<span class="fc" id="L988">	private final Map&lt;String, String&gt; images = new HashMap&lt;String, String&gt;();</span>
+<span class="fc" id="L1039">	private final Map&lt;String, String&gt; images = new HashMap&lt;String, String&gt;();</span>
 
 	private void svgImageUnsecure(UImageSvg image, double x, double y) {
-<span class="nc bnc" id="L991" title="All 2 branches missed.">		if (hidden == false) {</span>
-<span class="nc" id="L992">			String svg = manageScale(image);</span>
-<span class="nc" id="L993">			final String pos = &quot;&lt;svg x=\&quot;&quot; + format(x) + &quot;\&quot; y=\&quot;&quot; + format(y) + &quot;\&quot;&gt;&quot;;</span>
-<span class="nc" id="L994">			svg = pos + svg.substring(5);</span>
-<span class="nc" id="L995">			final String key = &quot;imagesvginlined&quot; + image.getMD5Hex() + images.size();</span>
-<span class="nc" id="L996">			final XmlNode elt = document.createElement(key);</span>
-<span class="nc" id="L997">			getG().appendChild(elt);</span>
-<span class="nc" id="L998">			images.put(key, svg);</span>
+<span class="nc bnc" id="L1042" title="All 2 branches missed.">		if (hidden == false) {</span>
+<span class="nc" id="L1043">			String svg = manageScale(image);</span>
+<span class="nc" id="L1044">			final String pos = &quot;&lt;svg x=\&quot;&quot; + format(x) + &quot;\&quot; y=\&quot;&quot; + format(y) + &quot;\&quot;&gt;&quot;;</span>
+<span class="nc" id="L1045">			svg = pos + svg.substring(5);</span>
+<span class="nc" id="L1046">			final String key = &quot;imagesvginlined&quot; + image.getMD5Hex() + images.size();</span>
+<span class="nc" id="L1047">			final XmlNode elt = document.createElement(key);</span>
+<span class="nc" id="L1048">			getG().appendChild(elt);</span>
+<span class="nc" id="L1049">			images.put(key, svg);</span>
 		}
-<span class="nc" id="L1000">		ensureVisible(x, y);</span>
-<span class="nc" id="L1001">		ensureVisible(x + image.getData(&quot;width&quot;), y + image.getData(&quot;height&quot;));</span>
-<span class="nc" id="L1002">	}</span>
+<span class="nc" id="L1051">		ensureVisible(x, y);</span>
+<span class="nc" id="L1052">		ensureVisible(x + image.getData(&quot;width&quot;), y + image.getData(&quot;height&quot;));</span>
+<span class="nc" id="L1053">	}</span>
 
 	public void svgImage(UImageSvg image, double x, double y) {
-<span class="pc bpc" id="L1005" title="1 of 2 branches missed.">		if (SecurityUtils.getSecurityProfile() == SecurityProfile.INSECURE) {</span>
-<span class="nc" id="L1006">			svgImageUnsecure(image, x, y);</span>
-<span class="nc" id="L1007">			return;</span>
+<span class="pc bpc" id="L1056" title="1 of 2 branches missed.">		if (SecurityUtils.getSecurityProfile() == SecurityProfile.INSECURE) {</span>
+<span class="nc" id="L1057">			svgImageUnsecure(image, x, y);</span>
+<span class="nc" id="L1058">			return;</span>
 		}
 
 		// https://developer.mozilla.org/fr/docs/Web/SVG/Element/image
-<span class="pc bpc" id="L1011" title="1 of 2 branches missed.">		if (hidden == false) {</span>
-<span class="fc" id="L1012">			final XmlNode elt = document.createElement(&quot;image&quot;);</span>
-<span class="fc" id="L1013">			elt.setAttribute(&quot;width&quot;, format(image.getWidth()));</span>
-<span class="fc" id="L1014">			elt.setAttribute(&quot;height&quot;, format(image.getHeight()));</span>
-<span class="fc" id="L1015">			elt.setAttribute(&quot;x&quot;, format(x));</span>
-<span class="fc" id="L1016">			elt.setAttribute(&quot;y&quot;, format(y));</span>
+<span class="pc bpc" id="L1062" title="1 of 2 branches missed.">		if (hidden == false) {</span>
+<span class="fc" id="L1063">			final XmlNode elt = document.createElement(&quot;image&quot;);</span>
+<span class="fc" id="L1064">			elt.setAttribute(&quot;width&quot;, format(image.getWidth()));</span>
+<span class="fc" id="L1065">			elt.setAttribute(&quot;height&quot;, format(image.getHeight()));</span>
+<span class="fc" id="L1066">			elt.setAttribute(&quot;x&quot;, format(x));</span>
+<span class="fc" id="L1067">			elt.setAttribute(&quot;y&quot;, format(y));</span>
 
-<span class="fc" id="L1018">			String svg = manageScale(image);</span>
+<span class="fc" id="L1069">			String svg = manageScale(image);</span>
 
 			final String svgHeader;
-<span class="fc bfc" id="L1021" title="All 2 branches covered.">			if (image.containsXlink())</span>
-<span class="fc" id="L1022">				svgHeader = &quot;&lt;svg height=\&quot;&quot; + (int) (image.getHeight() * option.getScale()) + &quot;\&quot; width=\&quot;&quot;</span>
-<span class="fc" id="L1023">						+ (int) (image.getWidth() * option.getScale())</span>
+<span class="fc bfc" id="L1072" title="All 2 branches covered.">			if (image.containsXlink())</span>
+<span class="fc" id="L1073">				svgHeader = &quot;&lt;svg height=\&quot;&quot; + (int) (image.getHeight() * option.getScale()) + &quot;\&quot; width=\&quot;&quot;</span>
+<span class="fc" id="L1074">						+ (int) (image.getWidth() * option.getScale())</span>
 						+ &quot;\&quot; xmlns:xlink=\&quot;http://www.w3.org/1999/xlink\&quot; xmlns=\&quot;http://www.w3.org/2000/svg\&quot; &gt;&quot;;
 			else
-<span class="fc" id="L1026">				svgHeader = &quot;&lt;svg height=\&quot;&quot; + (int) (image.getHeight() * option.getScale()) + &quot;\&quot; width=\&quot;&quot;</span>
-<span class="fc" id="L1027">						+ (int) (image.getWidth() * option.getScale()) + &quot;\&quot; xmlns=\&quot;http://www.w3.org/2000/svg\&quot; &gt;&quot;;</span>
+<span class="fc" id="L1077">				svgHeader = &quot;&lt;svg height=\&quot;&quot; + (int) (image.getHeight() * option.getScale()) + &quot;\&quot; width=\&quot;&quot;</span>
+<span class="fc" id="L1078">						+ (int) (image.getWidth() * option.getScale()) + &quot;\&quot; xmlns=\&quot;http://www.w3.org/2000/svg\&quot; &gt;&quot;;</span>
 
-<span class="fc" id="L1029">			svg = svgHeader + svg.substring(5);</span>
+<span class="fc" id="L1080">			svg = svgHeader + svg.substring(5);</span>
 
-<span class="fc" id="L1031">			final String s = toBase64(svg);</span>
-<span class="fc" id="L1032">			elt.setAttribute(&quot;xlink:href&quot;, &quot;data:image/svg+xml;base64,&quot; + s);</span>
+<span class="fc" id="L1082">			final String s = toBase64(svg);</span>
+<span class="fc" id="L1083">			elt.setAttribute(&quot;xlink:href&quot;, &quot;data:image/svg+xml;base64,&quot; + s);</span>
 
-<span class="fc" id="L1034">			getG().appendChild(elt);</span>
+<span class="fc" id="L1085">			getG().appendChild(elt);</span>
 		}
-<span class="fc" id="L1036">		ensureVisible(x, y);</span>
-<span class="fc" id="L1037">		ensureVisible(x + image.getData(&quot;width&quot;), y + image.getData(&quot;height&quot;));</span>
-<span class="fc" id="L1038">	}</span>
+<span class="fc" id="L1087">		ensureVisible(x, y);</span>
+<span class="fc" id="L1088">		ensureVisible(x + image.getData(&quot;width&quot;), y + image.getData(&quot;height&quot;));</span>
+<span class="fc" id="L1089">	}</span>
 
 	private String manageScale(UImageSvg svgImage) {
-<span class="fc" id="L1041">		final double svgScale = svgImage.getScale();</span>
-<span class="fc" id="L1042">		String svg = svgImage.getSvg(false);</span>
-<span class="fc bfc" id="L1043" title="All 2 branches covered.">		if (svgScale * option.getScale() == 1)</span>
-<span class="fc" id="L1044">			return svg;</span>
+<span class="fc" id="L1092">		final double svgScale = svgImage.getScale();</span>
+<span class="fc" id="L1093">		String svg = svgImage.getSvg(false);</span>
+<span class="fc bfc" id="L1094" title="All 2 branches covered.">		if (svgScale * option.getScale() == 1)</span>
+<span class="fc" id="L1095">			return svg;</span>
 
-<span class="fc" id="L1046">		final String svg2 = svg.replace('\n', ' ').replace('\r', ' ');</span>
-<span class="pc bpc" id="L1047" title="3 of 4 branches missed.">		if (svg2.contains(&quot;&lt;g &quot;) == false &amp;&amp; svg2.contains(&quot;&lt;g&gt;&quot;) == false) {</span>
-<span class="nc" id="L1048">			svg = svg.replaceFirst(&quot;\\&lt;svg\\&gt;&quot;, &quot;&lt;svg&gt;&lt;g&gt;&quot;);</span>
-<span class="nc" id="L1049">			svg = svg.replaceFirst(&quot;\\&lt;/svg\\&gt;&quot;, &quot;&lt;/g&gt;&lt;/svg&gt;&quot;);</span>
+<span class="fc" id="L1097">		final String svg2 = svg.replace('\n', ' ').replace('\r', ' ');</span>
+<span class="pc bpc" id="L1098" title="3 of 4 branches missed.">		if (svg2.contains(&quot;&lt;g &quot;) == false &amp;&amp; svg2.contains(&quot;&lt;g&gt;&quot;) == false) {</span>
+<span class="nc" id="L1099">			svg = svg.replaceFirst(&quot;\\&lt;svg\\&gt;&quot;, &quot;&lt;svg&gt;&lt;g&gt;&quot;);</span>
+<span class="nc" id="L1100">			svg = svg.replaceFirst(&quot;\\&lt;/svg\\&gt;&quot;, &quot;&lt;/g&gt;&lt;/svg&gt;&quot;);</span>
 		}
-<span class="fc" id="L1051">		final String factor = format(svgScale);</span>
-<span class="fc" id="L1052">		final String s1 = &quot;\\&lt;g\\b&quot;;</span>
-<span class="fc" id="L1053">		final String s2 = &quot;&lt;g transform=\&quot;scale(&quot; + factor + &quot;,&quot; + factor + &quot;)\&quot; &quot;;</span>
-<span class="fc" id="L1054">		svg = svg.replaceFirst(s1, s2);</span>
-<span class="fc" id="L1055">		return svg;</span>
+<span class="fc" id="L1102">		final String factor = format(svgScale);</span>
+<span class="fc" id="L1103">		final String s1 = &quot;\\&lt;g\\b&quot;;</span>
+<span class="fc" id="L1104">		final String s2 = &quot;&lt;g transform=\&quot;scale(&quot; + factor + &quot;,&quot; + factor + &quot;)\&quot; &quot;;</span>
+<span class="fc" id="L1105">		svg = svg.replaceFirst(s1, s2);</span>
+<span class="fc" id="L1106">		return svg;</span>
 	}
 
 	private String toBase64(PortableImage image) throws IOException {
-<span class="pc bpc" id="L1059" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
+<span class="pc bpc" id="L1110" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
 			// No javax.imageio in a TeaVM build: the image is encoded in C, or in plain Java
 			// in the browser (PngEncoderLossless), never through a canvas, which loses colors
-<span class="nc" id="L1062">			final String url = image.toPngDataUrlLossless();</span>
-<span class="nc" id="L1063">			return url.substring(url.indexOf(',') + 1);</span>
+<span class="nc" id="L1113">			final String url = image.toPngDataUrlLossless();</span>
+<span class="nc" id="L1114">			return url.substring(url.indexOf(',') + 1);</span>
 		}
-<span class="fc" id="L1065">		final ByteArrayOutputStream baos = new ByteArrayOutputStream();</span>
-<span class="fc" id="L1066">		SImageIO.write(image, &quot;png&quot;, baos);</span>
-<span class="fc" id="L1067">		final byte data[] = baos.toByteArray();</span>
-<span class="fc" id="L1068">		return new String(Base64Coder.encode(data));</span>
+<span class="fc" id="L1116">		final ByteArrayOutputStream baos = new ByteArrayOutputStream();</span>
+<span class="fc" id="L1117">		SImageIO.write(image, &quot;png&quot;, baos);</span>
+<span class="fc" id="L1118">		final byte data[] = baos.toByteArray();</span>
+<span class="fc" id="L1119">		return new String(Base64Coder.encode(data));</span>
 	}
 
 	private String toBase64(String s) {
-<span class="fc" id="L1072">		final byte data[] = s.getBytes(java.nio.charset.StandardCharsets.UTF_8);</span>
-<span class="fc" id="L1073">		return new String(Base64Coder.encode(data));</span>
+<span class="fc" id="L1123">		final byte data[] = s.getBytes(java.nio.charset.StandardCharsets.UTF_8);</span>
+<span class="fc" id="L1124">		return new String(Base64Coder.encode(data));</span>
 	}
 
 	// Shadow
 
-<span class="fc" id="L1078">	private boolean withShadow = false;</span>
+<span class="fc" id="L1129">	private boolean withShadow = false;</span>
 
 	private void manageShadow(double deltaShadow) {
-<span class="fc bfc" id="L1081" title="All 2 branches covered.">		if (deltaShadow != 0) {</span>
-<span class="fc bfc" id="L1082" title="All 2 branches covered.">			if (withShadow == false) {</span>
+<span class="fc bfc" id="L1132" title="All 2 branches covered.">		if (deltaShadow != 0) {</span>
+<span class="fc bfc" id="L1133" title="All 2 branches covered.">			if (withShadow == false) {</span>
 				// &lt;filter id=&quot;f1&quot; x=&quot;0&quot; y=&quot;0&quot; width=&quot;120%&quot; height=&quot;120%&quot;&gt;
-<span class="fc" id="L1084">				final XmlNode filter = document.createElement(&quot;filter&quot;);</span>
-<span class="fc" id="L1085">				filter.setAttribute(&quot;id&quot;, shadowId);</span>
-<span class="fc" id="L1086">				filter.setAttribute(&quot;x&quot;, &quot;-1&quot;);</span>
-<span class="fc" id="L1087">				filter.setAttribute(&quot;y&quot;, &quot;-1&quot;);</span>
-<span class="fc" id="L1088">				filter.setAttribute(&quot;width&quot;, &quot;300%&quot;);</span>
-<span class="fc" id="L1089">				filter.setAttribute(&quot;height&quot;, &quot;300%&quot;);</span>
-<span class="fc" id="L1090">				addFilter(filter, &quot;feGaussianBlur&quot;, &quot;result&quot;, &quot;blurOut&quot;, &quot;stdDeviation&quot;, format(2));</span>
-<span class="fc" id="L1091">				addFilter(filter, &quot;feColorMatrix&quot;, &quot;type&quot;, &quot;matrix&quot;, &quot;in&quot;, &quot;blurOut&quot;, &quot;result&quot;, &quot;blurOut2&quot;, &quot;values&quot;,</span>
+<span class="fc" id="L1135">				final XmlNode filter = document.createElement(&quot;filter&quot;);</span>
+<span class="fc" id="L1136">				filter.setAttribute(&quot;id&quot;, shadowId);</span>
+<span class="fc" id="L1137">				filter.setAttribute(&quot;x&quot;, &quot;-1&quot;);</span>
+<span class="fc" id="L1138">				filter.setAttribute(&quot;y&quot;, &quot;-1&quot;);</span>
+<span class="fc" id="L1139">				filter.setAttribute(&quot;width&quot;, &quot;300%&quot;);</span>
+<span class="fc" id="L1140">				filter.setAttribute(&quot;height&quot;, &quot;300%&quot;);</span>
+<span class="fc" id="L1141">				addFilter(filter, &quot;feGaussianBlur&quot;, &quot;result&quot;, &quot;blurOut&quot;, &quot;stdDeviation&quot;, format(2));</span>
+<span class="fc" id="L1142">				addFilter(filter, &quot;feColorMatrix&quot;, &quot;type&quot;, &quot;matrix&quot;, &quot;in&quot;, &quot;blurOut&quot;, &quot;result&quot;, &quot;blurOut2&quot;, &quot;values&quot;,</span>
 						&quot;0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0&quot;);
-<span class="fc" id="L1093">				addFilter(filter, &quot;feOffset&quot;, &quot;result&quot;, &quot;blurOut3&quot;, &quot;in&quot;, &quot;blurOut2&quot;, &quot;dx&quot;, format(4), &quot;dy&quot;, format(4));</span>
-<span class="fc" id="L1094">				addFilter(filter, &quot;feBlend&quot;, &quot;in&quot;, &quot;SourceGraphic&quot;, &quot;in2&quot;, &quot;blurOut3&quot;, &quot;mode&quot;, &quot;normal&quot;);</span>
-<span class="fc" id="L1095">				defs.appendChild(filter);</span>
+<span class="fc" id="L1144">				addFilter(filter, &quot;feOffset&quot;, &quot;result&quot;, &quot;blurOut3&quot;, &quot;in&quot;, &quot;blurOut2&quot;, &quot;dx&quot;, format(4), &quot;dy&quot;, format(4));</span>
+<span class="fc" id="L1145">				addFilter(filter, &quot;feBlend&quot;, &quot;in&quot;, &quot;SourceGraphic&quot;, &quot;in2&quot;, &quot;blurOut3&quot;, &quot;mode&quot;, &quot;normal&quot;);</span>
+<span class="fc" id="L1146">				defs.appendChild(filter);</span>
 
 			}
-<span class="fc" id="L1098">			withShadow = true;</span>
+<span class="fc" id="L1149">			withShadow = true;</span>
 		}
-<span class="fc" id="L1100">	}</span>
+<span class="fc" id="L1151">	}</span>
 
 	private void addFilter(XmlNode filter, String name, String... data) {
-<span class="pc bpc" id="L1103" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
-<span class="pc bpc" id="L1104" title="1 of 2 branches missed.">			assert data.length % 2 == 0;</span>
-<span class="fc" id="L1105">		final XmlNode elt = document.createElement(name);</span>
-<span class="fc bfc" id="L1106" title="All 2 branches covered.">		for (int i = 0; i &lt; data.length; i += 2)</span>
-<span class="fc" id="L1107">			elt.setAttribute(data[i], data[i + 1]);</span>
+<span class="pc bpc" id="L1154" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
+<span class="pc bpc" id="L1155" title="1 of 2 branches missed.">			assert data.length % 2 == 0;</span>
+<span class="fc" id="L1156">		final XmlNode elt = document.createElement(name);</span>
+<span class="fc bfc" id="L1157" title="All 2 branches covered.">		for (int i = 0; i &lt; data.length; i += 2)</span>
+<span class="fc" id="L1158">			elt.setAttribute(data[i], data[i + 1]);</span>
 
-<span class="fc" id="L1109">		filter.appendChild(elt);</span>
-<span class="fc" id="L1110">	}</span>
+<span class="fc" id="L1160">		filter.appendChild(elt);</span>
+<span class="fc" id="L1161">	}</span>
 
 	private boolean hidden;
 
 	public void setHidden(boolean hidden) {
-<span class="fc" id="L1115">		this.hidden = hidden;</span>
-<span class="fc" id="L1116">	}</span>
+<span class="fc" id="L1166">		this.hidden = hidden;</span>
+<span class="fc" id="L1167">	}</span>
 
 	public static final String META_HEADER = &quot;&lt;!--SRC=[&quot;;
 
 	public static String getMetadataHex(String comment) {
 		try {
-<span class="fc" id="L1122">			final String encoded = TranscoderUtil.getDefaultTranscoderProtected().encode(comment);</span>
-<span class="fc" id="L1123">			return encoded;</span>
-<span class="nc" id="L1124">		} catch (IOException e) {</span>
-<span class="nc" id="L1125">			return &quot;ERROR42&quot;;</span>
+<span class="fc" id="L1173">			final String encoded = TranscoderUtil.getDefaultTranscoderProtected().encode(comment);</span>
+<span class="fc" id="L1174">			return encoded;</span>
+<span class="nc" id="L1175">		} catch (IOException e) {</span>
+<span class="nc" id="L1176">			return &quot;ERROR42&quot;;</span>
 		}
 	}
 
 	public void addCommentMetadata(String metadata) {
 		// https://github.com/plantuml/plantuml/issues/2306
-<span class="fc" id="L1131">		final String signature = getMetadataHex(metadata);</span>
-<span class="fc" id="L1132">		getG().appendProcessingInstruction(&quot;plantuml-src&quot;, signature);</span>
-<span class="fc" id="L1133">	}</span>
+<span class="fc" id="L1182">		final String signature = getMetadataHex(metadata);</span>
+<span class="fc" id="L1183">		getG().appendProcessingInstruction(&quot;plantuml-src&quot;, signature);</span>
+<span class="fc" id="L1184">	}</span>
 
 	public void addComment(String comment) {
-<span class="fc" id="L1136">		getG().appendComment(comment);</span>
-<span class="fc" id="L1137">	}</span>
+<span class="fc" id="L1187">		getG().appendComment(comment);</span>
+<span class="fc" id="L1188">	}</span>
 
 	private static class LinkData {
 		private final String url;
 		private final String title;
 		private final String target;
 
-<span class="fc" id="L1144">		public LinkData(String url, String title, String target) {</span>
+<span class="fc" id="L1195">		public LinkData(String url, String title, String target) {</span>
 			// javascript: security issue
-<span class="pc bpc" id="L1146" title="1 of 2 branches missed.">			if (SecurityUtils.ignoreThisLink(Objects.requireNonNull(url)))</span>
-<span class="nc" id="L1147">				this.url = &quot;&quot;;</span>
+<span class="pc bpc" id="L1197" title="1 of 2 branches missed.">			if (SecurityUtils.ignoreThisLink(Objects.requireNonNull(url)))</span>
+<span class="nc" id="L1198">				this.url = &quot;&quot;;</span>
 			else
-<span class="fc" id="L1149">				this.url = url;</span>
-<span class="fc" id="L1150">			this.title = title;</span>
-<span class="fc" id="L1151">			this.target = target;</span>
-<span class="fc" id="L1152">		}</span>
+<span class="fc" id="L1200">				this.url = url;</span>
+<span class="fc" id="L1201">			this.title = title;</span>
+<span class="fc" id="L1202">			this.target = target;</span>
+<span class="fc" id="L1203">		}</span>
 
-<span class="fc" id="L1154">		private static final Pattern p = Pattern.compile(&quot;\\&lt;U\\+([0-9A-Fa-f]+)\\&gt;&quot;);</span>
+<span class="fc" id="L1205">		private static final Pattern p = Pattern.compile(&quot;\\&lt;U\\+([0-9A-Fa-f]+)\\&gt;&quot;);</span>
 
 		String getXlinkTitle() {
-<span class="pc bpc" id="L1157" title="1 of 2 branches missed.">			if (title == null)</span>
-<span class="nc" id="L1158">				return url;</span>
+<span class="pc bpc" id="L1208" title="1 of 2 branches missed.">			if (title == null)</span>
+<span class="nc" id="L1209">				return url;</span>
 
-<span class="fc" id="L1160">			final Matcher m = p.matcher(title);</span>
-<span class="fc" id="L1161">			final StringBuffer sb = new StringBuffer(); // Can't be switched to StringBuilder in order to support Java 8</span>
-<span class="pc bpc" id="L1162" title="1 of 2 branches missed.">			while (m.find()) {</span>
-<span class="nc" id="L1163">				final String num = m.group(1);</span>
-<span class="nc" id="L1164">				final char c = (char) Integer.parseInt(num, 16);</span>
-<span class="nc" id="L1165">				m.appendReplacement(sb, &quot;&quot; + c);</span>
-<span class="nc" id="L1166">			}</span>
-<span class="fc" id="L1167">			m.appendTail(sb);</span>
+<span class="fc" id="L1211">			final Matcher m = p.matcher(title);</span>
+<span class="fc" id="L1212">			final StringBuffer sb = new StringBuffer(); // Can't be switched to StringBuilder in order to support Java 8</span>
+<span class="pc bpc" id="L1213" title="1 of 2 branches missed.">			while (m.find()) {</span>
+<span class="nc" id="L1214">				final String num = m.group(1);</span>
+<span class="nc" id="L1215">				final char c = (char) Integer.parseInt(num, 16);</span>
+<span class="nc" id="L1216">				m.appendReplacement(sb, &quot;&quot; + c);</span>
+<span class="nc" id="L1217">			}</span>
+<span class="fc" id="L1218">			m.appendTail(sb);</span>
 
-<span class="fc" id="L1169">			return sb.toString().replaceAll(&quot;\\\\n&quot;, &quot;\n&quot;);</span>
+<span class="fc" id="L1220">			return sb.toString().replaceAll(&quot;\\\\n&quot;, &quot;\n&quot;);</span>
 		}
 
 		public void updateAttributesOf(XmlNode element) {
-<span class="fc" id="L1173">			element.setAttribute(&quot;target&quot;, target);</span>
-<span class="fc" id="L1174">			element.setAttribute(XLINK_HREF1, url);</span>
-<span class="fc" id="L1175">			element.setAttribute(XLINK_HREF2, url);</span>
-<span class="fc" id="L1176">			element.setAttribute(&quot;xlink:type&quot;, &quot;simple&quot;);</span>
-<span class="fc" id="L1177">			element.setAttribute(&quot;xlink:actuate&quot;, &quot;onRequest&quot;);</span>
-<span class="fc" id="L1178">			element.setAttribute(&quot;xlink:show&quot;, &quot;new&quot;);</span>
-<span class="fc" id="L1179">			final String title = getXlinkTitle();</span>
-<span class="fc" id="L1180">			element.setAttribute(XLINK_TITLE1, title);</span>
-<span class="fc" id="L1181">			element.setAttribute(XLINK_TITLE2, title);</span>
+<span class="fc" id="L1224">			element.setAttribute(&quot;target&quot;, target);</span>
+<span class="fc" id="L1225">			element.setAttribute(XLINK_HREF1, url);</span>
+<span class="fc" id="L1226">			element.setAttribute(XLINK_HREF2, url);</span>
+<span class="fc" id="L1227">			element.setAttribute(&quot;xlink:type&quot;, &quot;simple&quot;);</span>
+<span class="fc" id="L1228">			element.setAttribute(&quot;xlink:actuate&quot;, &quot;onRequest&quot;);</span>
+<span class="fc" id="L1229">			element.setAttribute(&quot;xlink:show&quot;, &quot;new&quot;);</span>
+<span class="fc" id="L1230">			final String title = getXlinkTitle();</span>
+<span class="fc" id="L1231">			element.setAttribute(XLINK_TITLE1, title);</span>
+<span class="fc" id="L1232">			element.setAttribute(XLINK_TITLE2, title);</span>
 
-<span class="fc" id="L1183">		}</span>
+<span class="fc" id="L1234">		}</span>
 	}
 
-<span class="fc" id="L1186">	private final List&lt;XmlNode&gt; pendingElements = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L1237">	private final List&lt;XmlNode&gt; pendingElements = new ArrayList&lt;&gt;();</span>
 
 	/*
 	 * Note: SVG does not support nested links (&lt;a&gt; within &lt;a&gt;). Thus, we manage
 	 * link openings carefully to ensure only the topmost link remains active at any
 	 * given time.
 	 */
-<span class="fc" id="L1193">	private final List&lt;LinkData&gt; activeLinks = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L1244">	private final List&lt;LinkData&gt; activeLinks = new ArrayList&lt;&gt;();</span>
 
 	/**
 	 * Moves the first pending element (typically a link or group) to the document's
 	 * SVG group.
 	 */
 	private void closeTopPendingElement() {
-<span class="fc" id="L1200">		final XmlNode element = pendingElements.get(0);</span>
-<span class="fc" id="L1201">		pendingElements.remove(0);</span>
-<span class="fc bfc" id="L1202" title="All 2 branches covered.">		if (element.getFirstChild() != null)</span>
-<span class="fc" id="L1203">			getG().appendChild(element);</span>
-<span class="fc" id="L1204">	}</span>
+<span class="fc" id="L1251">		final XmlNode element = pendingElements.get(0);</span>
+<span class="fc" id="L1252">		pendingElements.remove(0);</span>
+<span class="fc bfc" id="L1253" title="All 2 branches covered.">		if (element.getFirstChild() != null)</span>
+<span class="fc" id="L1254">			getG().appendChild(element);</span>
+<span class="fc" id="L1255">	}</span>
 
 	/**
 	 * Closes the most recently opened link if necessary.
@@ -1209,27 +1260,27 @@ import net.sourceforge.plantuml.version.Version;
 	 * Validates state to ensure no nested or invalid link closures occur.
 	 */
 	private void closeTopActiveLinkIfNeeded() {
-<span class="fc bfc" id="L1212" title="All 2 branches covered.">		if (activeLinks.size() &gt; 0) {</span>
-<span class="pc bpc" id="L1213" title="1 of 2 branches missed.">			if (pendingElements.get(0).getTagName().equals(&quot;a&quot;) == false)</span>
-<span class="nc" id="L1214">				throw new IllegalStateException(&quot;Expected top pending element to be a link.&quot;);</span>
+<span class="fc bfc" id="L1263" title="All 2 branches covered.">		if (activeLinks.size() &gt; 0) {</span>
+<span class="pc bpc" id="L1264" title="1 of 2 branches missed.">			if (pendingElements.get(0).getTagName().equals(&quot;a&quot;) == false)</span>
+<span class="nc" id="L1265">				throw new IllegalStateException(&quot;Expected top pending element to be a link.&quot;);</span>
 			// Move active link element to document since it's being closed
-<span class="fc" id="L1216">			closeTopPendingElement();</span>
+<span class="fc" id="L1267">			closeTopPendingElement();</span>
 		}
 
 		// Check for invalid state: no links should remain pending
-<span class="fc bfc" id="L1220" title="All 2 branches covered.">		for (XmlNode elt : pendingElements)</span>
-<span class="pc bpc" id="L1221" title="1 of 2 branches missed.">			if (elt.getTagName().equals(&quot;a&quot;))</span>
-<span class="nc" id="L1222">				throw new IllegalStateException();</span>
+<span class="fc bfc" id="L1271" title="All 2 branches covered.">		for (XmlNode elt : pendingElements)</span>
+<span class="pc bpc" id="L1272" title="1 of 2 branches missed.">			if (elt.getTagName().equals(&quot;a&quot;))</span>
+<span class="nc" id="L1273">				throw new IllegalStateException();</span>
 
-<span class="fc" id="L1224">	}</span>
+<span class="fc" id="L1275">	}</span>
 
 	private void addTopOpenedLinkIfNeeded() {
-<span class="fc bfc" id="L1227" title="All 2 branches covered.">		if (activeLinks.size() &gt; 0) {</span>
-<span class="fc" id="L1228">			final LinkData link = activeLinks.get(0);</span>
-<span class="fc" id="L1229">			pendingElements.add(0, document.createElement(&quot;a&quot;));</span>
-<span class="fc" id="L1230">			link.updateAttributesOf(pendingElements.get(0));</span>
+<span class="fc bfc" id="L1278" title="All 2 branches covered.">		if (activeLinks.size() &gt; 0) {</span>
+<span class="fc" id="L1279">			final LinkData link = activeLinks.get(0);</span>
+<span class="fc" id="L1280">			pendingElements.add(0, document.createElement(&quot;a&quot;));</span>
+<span class="fc" id="L1281">			link.updateAttributesOf(pendingElements.get(0));</span>
 		}
-<span class="fc" id="L1232">	}</span>
+<span class="fc" id="L1283">	}</span>
 
 	/**
 	 * Opens a new link and adds it to the list of active links.
@@ -1241,62 +1292,62 @@ import net.sourceforge.plantuml.version.Version;
 		// https://github.com/plantuml/plantuml/issues/2148
 
 		// Ensure previous active link is closed before opening a new one
-<span class="fc" id="L1244">		closeTopActiveLinkIfNeeded();</span>
-<span class="fc" id="L1245">		activeLinks.add(0, new LinkData(url, title, target));</span>
+<span class="fc" id="L1295">		closeTopActiveLinkIfNeeded();</span>
+<span class="fc" id="L1296">		activeLinks.add(0, new LinkData(url, title, target));</span>
 
 		// Create a new pending link element based on provided details
-<span class="fc" id="L1248">		addTopOpenedLinkIfNeeded();</span>
-<span class="fc" id="L1249">	}</span>
+<span class="fc" id="L1299">		addTopOpenedLinkIfNeeded();</span>
+<span class="fc" id="L1300">	}</span>
 
 	/**
 	 * Closes the currently active link and updates the pending elements
 	 * accordingly.
 	 */
 	public void closeLink() {
-<span class="pc bpc" id="L1256" title="2 of 4 branches missed.">		if (pendingElements.size() == 0 || activeLinks.size() == 0</span>
-<span class="pc bpc" id="L1257" title="1 of 2 branches missed.">				|| pendingElements.get(0).getTagName().equals(&quot;a&quot;) == false)</span>
-<span class="nc" id="L1258">			throw new IllegalStateException(&quot;Attempting to close a link in an invalid state.&quot;);</span>
+<span class="pc bpc" id="L1307" title="2 of 4 branches missed.">		if (pendingElements.size() == 0 || activeLinks.size() == 0</span>
+<span class="pc bpc" id="L1308" title="1 of 2 branches missed.">				|| pendingElements.get(0).getTagName().equals(&quot;a&quot;) == false)</span>
+<span class="nc" id="L1309">			throw new IllegalStateException(&quot;Attempting to close a link in an invalid state.&quot;);</span>
 
 		// Close active link properly
-<span class="fc" id="L1261">		closeTopActiveLinkIfNeeded();</span>
-<span class="fc" id="L1262">		activeLinks.remove(0);</span>
+<span class="fc" id="L1312">		closeTopActiveLinkIfNeeded();</span>
+<span class="fc" id="L1313">		activeLinks.remove(0);</span>
 
 		// Re-create pending link element if necessary
-<span class="fc" id="L1265">		addTopOpenedLinkIfNeeded();</span>
+<span class="fc" id="L1316">		addTopOpenedLinkIfNeeded();</span>
 
-<span class="fc" id="L1267">	}</span>
+<span class="fc" id="L1318">	}</span>
 
 	/**
 	 * Closes the current SVG group element.
 	 */
 	public void closeGroup() {
-<span class="pc bpc" id="L1273" title="1 of 2 branches missed.">		if (pendingElements.size() == 0)</span>
-<span class="nc" id="L1274">			throw new IllegalStateException();</span>
+<span class="pc bpc" id="L1324" title="1 of 2 branches missed.">		if (pendingElements.size() == 0)</span>
+<span class="nc" id="L1325">			throw new IllegalStateException();</span>
 
 		// Ensure any active links are closed first
-<span class="fc" id="L1277">		closeTopActiveLinkIfNeeded();</span>
+<span class="fc" id="L1328">		closeTopActiveLinkIfNeeded();</span>
 
-<span class="fc" id="L1279">		closeTopPendingElement();</span>
+<span class="fc" id="L1330">		closeTopPendingElement();</span>
 
 		// Restore link state after closing group if needed
-<span class="fc" id="L1282">		addTopOpenedLinkIfNeeded();</span>
-<span class="fc" id="L1283">	}</span>
+<span class="fc" id="L1333">		addTopOpenedLinkIfNeeded();</span>
+<span class="fc" id="L1334">	}</span>
 
 	public void startGroup(Map&lt;UGroupType, String&gt; typeIdents) {
-<span class="pc bpc" id="L1286" title="1 of 2 branches missed.">		if (typeIdents.isEmpty())</span>
-<span class="nc" id="L1287">			throw new IllegalArgumentException();</span>
+<span class="pc bpc" id="L1337" title="1 of 2 branches missed.">		if (typeIdents.isEmpty())</span>
+<span class="nc" id="L1338">			throw new IllegalArgumentException();</span>
 
 		// Close any active link before starting a new group
-<span class="fc" id="L1290">		closeTopActiveLinkIfNeeded();</span>
+<span class="fc" id="L1341">		closeTopActiveLinkIfNeeded();</span>
 
-<span class="fc" id="L1292">		pendingElements.add(0, document.createElement(&quot;g&quot;));</span>
-<span class="fc bfc" id="L1293" title="All 2 branches covered.">		for (Map.Entry&lt;UGroupType, String&gt; entry : typeIdents.entrySet())</span>
-<span class="fc" id="L1294">			document.applyGroupAttribute(pendingElements.get(0), entry.getKey(), entry.getValue());</span>
+<span class="fc" id="L1343">		pendingElements.add(0, document.createElement(&quot;g&quot;));</span>
+<span class="fc bfc" id="L1344" title="All 2 branches covered.">		for (Map.Entry&lt;UGroupType, String&gt; entry : typeIdents.entrySet())</span>
+<span class="fc" id="L1345">			document.applyGroupAttribute(pendingElements.get(0), entry.getKey(), entry.getValue(), idPrefix);</span>
 
 		// Restore link state after group creation if needed
-<span class="fc" id="L1297">		addTopOpenedLinkIfNeeded();</span>
+<span class="fc" id="L1348">		addTopOpenedLinkIfNeeded();</span>
 
-<span class="fc" id="L1299">	}</span>
+<span class="fc" id="L1350">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -11293,23 +11293,20 @@
 
         <Package name="net.sourceforge.plantuml.klimt.drawing.svg">
             <Stats>
-                <TotalClasses>21</TotalClasses>
+                <TotalClasses>20</TotalClasses>
                 <ConcreteClasses>18</ConcreteClasses>
-                <AbstractClasses>3</AbstractClasses>
+                <AbstractClasses>2</AbstractClasses>
                 <Ca>2</Ca>
                 <Ce>16</Ce>
-                <A>0.14</A>
+                <A>0.1</A>
                 <I>0.89</I>
-                <D>0.03</D>
+                <D>0.01</D>
                 <V>1</V>
             </Stats>
 
             <AbstractClasses>
                 <Class sourceFile="IElement.java">
                     net.sourceforge.plantuml.klimt.drawing.svg.IElement
-                </Class>
-                <Class sourceFile="PortableSvgDocument.java">
-                    net.sourceforge.plantuml.klimt.drawing.svg.PortableSvgDocument
                 </Class>
                 <Class sourceFile="XmlContent.java">
                     net.sourceforge.plantuml.klimt.drawing.svg.XmlContent

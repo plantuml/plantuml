@@ -100,132 +100,141 @@ public class SvgOption {
 <span class="fc" id="L100">		return getValueFromOptions(OptionKey.SVG_DESC);</span>
 	}
 
+	/**
+	 * Value of &lt;code&gt;!option svgIdPrefix&lt;/code&gt;: &lt;code&gt;null&lt;/code&gt; when the option
+	 * is not set (ids are not prefixed), an empty string when it is set without a
+	 * value (the prefix is then derived from the diagram seed).
+	 */
+	public String getIdPrefix() {
+<span class="fc" id="L109">		return getValueFromOptions(OptionKey.SVG_ID_PREFIX);</span>
+	}
+
 	public SvgOption withTitle(Display titleDisplay) {
-<span class="nc bnc" id="L104" title="All 2 branches missed.">		if (titleDisplay.size() &gt; 0) {</span>
-<span class="nc" id="L105">			title = StreamSupport.stream(titleDisplay.spliterator(), false) //</span>
-<span class="nc" id="L106">	            .map(CharSequence::toString) //</span>
-<span class="nc" id="L107">	            .collect(Collectors.joining(&quot;\n&quot;));</span>
+<span class="nc bnc" id="L113" title="All 2 branches missed.">		if (titleDisplay.size() &gt; 0) {</span>
+<span class="nc" id="L114">			title = StreamSupport.stream(titleDisplay.spliterator(), false) //</span>
+<span class="nc" id="L115">	            .map(CharSequence::toString) //</span>
+<span class="nc" id="L116">	            .collect(Collectors.joining(&quot;\n&quot;));</span>
 		}
-<span class="nc" id="L109">		return this;</span>
+<span class="nc" id="L118">		return this;</span>
 	}
 
 
 
 	public SvgOption withInteractive(String interactiveBaseFilename) {
-<span class="fc" id="L115">		this.interactiveBaseFilename = interactiveBaseFilename;</span>
-<span class="fc" id="L116">		return this;</span>
+<span class="fc" id="L124">		this.interactiveBaseFilename = interactiveBaseFilename;</span>
+<span class="fc" id="L125">		return this;</span>
 	}
 
 	public SvgOption withLengthAdjust(LengthAdjust lengthAdjust) {
-<span class="fc" id="L120">		this.lengthAdjust = lengthAdjust;</span>
-<span class="fc" id="L121">		return this;</span>
+<span class="fc" id="L129">		this.lengthAdjust = lengthAdjust;</span>
+<span class="fc" id="L130">		return this;</span>
 	}
 
 	public SvgOption withPreserveAspectRatio(String preserveAspectRatio) {
-<span class="fc" id="L125">		this.preserveAspectRatio = preserveAspectRatio;</span>
-<span class="fc" id="L126">		return this;</span>
+<span class="fc" id="L134">		this.preserveAspectRatio = preserveAspectRatio;</span>
+<span class="fc" id="L135">		return this;</span>
 	}
 
 	public SvgOption withHoverPathColorRGB(String hover) {
-<span class="fc" id="L130">		this.hover = hover;</span>
-<span class="fc" id="L131">		return this;</span>
+<span class="fc" id="L139">		this.hover = hover;</span>
+<span class="fc" id="L140">		return this;</span>
 	}
 
 	public SvgOption withSvgDimensionStyle(boolean svgDimensionStyle) {
-<span class="fc" id="L135">		this.svgDimensionStyle = svgDimensionStyle;</span>
-<span class="fc" id="L136">		return this;</span>
+<span class="fc" id="L144">		this.svgDimensionStyle = svgDimensionStyle;</span>
+<span class="fc" id="L145">		return this;</span>
 	}
 
 	public SvgOption withMinDim(XDimension2D minDim) {
-<span class="fc" id="L140">		this.minDim = minDim;</span>
-<span class="fc" id="L141">		return this;</span>
+<span class="fc" id="L149">		this.minDim = minDim;</span>
+<span class="fc" id="L150">		return this;</span>
 	}
 
 	public SvgOption withBackcolor(HColor backcolor) {
-<span class="fc" id="L145">		this.backcolor = backcolor;</span>
-<span class="fc" id="L146">		return this;</span>
+<span class="fc" id="L154">		this.backcolor = backcolor;</span>
+<span class="fc" id="L155">		return this;</span>
 	}
 
 	public SvgOption withScale(double scale) {
-<span class="fc" id="L150">		this.scale = scale;</span>
-<span class="fc" id="L151">		return this;</span>
+<span class="fc" id="L159">		this.scale = scale;</span>
+<span class="fc" id="L160">		return this;</span>
 	}
 
 	public SvgOption withDecimal(int decimal) {
-<span class="fc" id="L155">		this.decimal = decimal;</span>
-<span class="fc" id="L156">		return this;</span>
+<span class="fc" id="L164">		this.decimal = decimal;</span>
+<span class="fc" id="L165">		return this;</span>
 	}
 
 	public SvgOption withColorMapper(ColorMapper colorMapper) {
-<span class="fc" id="L160">		this.colorMapper = colorMapper;</span>
-<span class="fc" id="L161">		return this;</span>
+<span class="fc" id="L169">		this.colorMapper = colorMapper;</span>
+<span class="fc" id="L170">		return this;</span>
 	}
 
 	public SvgOption withLinkTarget(String linkTarget) {
-<span class="fc" id="L165">		this.linkTarget = linkTarget;</span>
-<span class="fc" id="L166">		return this;</span>
+<span class="fc" id="L174">		this.linkTarget = linkTarget;</span>
+<span class="fc" id="L175">		return this;</span>
 	}
 
 	public SvgOption withFont(String font) {
-<span class="fc" id="L170">		this.font = font;</span>
-<span class="fc" id="L171">		return this;</span>
-	}
-
-	public Map&lt;String, String&gt; getRootAttributes() {
-<span class="fc" id="L175">		return MyCollections.unmodifiableMap(rootAttributes);</span>
-	}
-
-	public SvgOption withRootAttribute(String key, String value) {
-<span class="fc" id="L179">		this.rootAttributes.put(key, value);</span>
+<span class="fc" id="L179">		this.font = font;</span>
 <span class="fc" id="L180">		return this;</span>
 	}
 
+	public Map&lt;String, String&gt; getRootAttributes() {
+<span class="fc" id="L184">		return MyCollections.unmodifiableMap(rootAttributes);</span>
+	}
+
+	public SvgOption withRootAttribute(String key, String value) {
+<span class="fc" id="L188">		this.rootAttributes.put(key, value);</span>
+<span class="fc" id="L189">		return this;</span>
+	}
+
 	public String getPreserveAspectRatio() {
-<span class="fc" id="L184">		return preserveAspectRatio;</span>
+<span class="fc" id="L193">		return preserveAspectRatio;</span>
 	}
 
 	public boolean isInteractive() {
-<span class="fc bfc" id="L188" title="All 2 branches covered.">		return interactiveBaseFilename != null;</span>
+<span class="fc bfc" id="L197" title="All 2 branches covered.">		return interactiveBaseFilename != null;</span>
 	}
 
 	public LengthAdjust getLengthAdjust() {
-<span class="fc" id="L192">		return lengthAdjust;</span>
+<span class="fc" id="L201">		return lengthAdjust;</span>
 	}
 
 	public String getHover() {
-<span class="fc" id="L196">		return hover;</span>
+<span class="fc" id="L205">		return hover;</span>
 	}
 
 	public boolean getSvgDimensionStyle() {
-<span class="fc" id="L200">		return svgDimensionStyle;</span>
+<span class="fc" id="L209">		return svgDimensionStyle;</span>
 	}
 
 	public XDimension2D getMinDim() {
-<span class="fc" id="L204">		return minDim;</span>
+<span class="fc" id="L213">		return minDim;</span>
 	}
 
 	public HColor getBackcolor() {
-<span class="fc" id="L208">		return backcolor;</span>
+<span class="fc" id="L217">		return backcolor;</span>
 	}
 
 	public double getScale() {
-<span class="fc" id="L212">		return scale;</span>
+<span class="fc" id="L221">		return scale;</span>
 	}
 
 	public int getDecimal() {
-<span class="fc" id="L216">		return decimal;</span>
+<span class="fc" id="L225">		return decimal;</span>
 	}
 
 	public ColorMapper getColorMapper() {
-<span class="fc" id="L220">		return colorMapper;</span>
+<span class="fc" id="L229">		return colorMapper;</span>
 	}
 
 	public String getLinkTarget() {
-<span class="fc" id="L224">		return linkTarget;</span>
+<span class="fc" id="L233">		return linkTarget;</span>
 	}
 
 	public String getFont() {
-<span class="nc" id="L228">		return font;</span>
+<span class="nc" id="L237">		return font;</span>
 	}
 
 }

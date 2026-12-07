@@ -129,9 +129,19 @@ loadScripts(document, 'script');</script>
  <a href="../../UGroupType.html" title="enum class in net.sourceforge.plantuml.klimt">UGroupType</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>abstract <a href="IElement.html" title="interface in net.sourceforge.plantuml.klimt.drawing.svg">IElement</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#createElement(java.lang.String)" class="member-name-link">createElement</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyGroupAttribute(net.sourceforge.plantuml.klimt.drawing.svg.IElement,net.sourceforge.plantuml.klimt.UGroupType,java.lang.String,java.lang.String)" class="member-name-link">applyGroupAttribute</a><wbr>(<a href="IElement.html" title="interface in net.sourceforge.plantuml.klimt.drawing.svg">IElement</a>&nbsp;element,
+ <a href="../../UGroupType.html" title="enum class in net.sourceforge.plantuml.klimt">UGroupType</a>&nbsp;key,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;idPrefix)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Same as <a href="#applyGroupAttribute(net.sourceforge.plantuml.klimt.drawing.svg.IElement,net.sourceforge.plantuml.klimt.UGroupType,java.lang.String)"><code>applyGroupAttribute(IElement, UGroupType, String)</code></a>, with every
+ value that is an element id, or a reference to one, prefixed by
+ <code>idPrefix</code> (which already ends with its separator).</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>abstract <a href="IElement.html" title="interface in net.sourceforge.plantuml.klimt.drawing.svg">IElement</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#createElement(java.lang.String)" class="member-name-link">createElement</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -175,6 +185,22 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">applyGroupAttribute</span><wbr><span class="parameters">(<a href="IElement.html" title="interface in net.sourceforge.plantuml.klimt.drawing.svg">IElement</a>&nbsp;element,
  <a href="../../UGroupType.html" title="enum class in net.sourceforge.plantuml.klimt">UGroupType</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="applyGroupAttribute(net.sourceforge.plantuml.klimt.drawing.svg.IElement,net.sourceforge.plantuml.klimt.UGroupType,java.lang.String,java.lang.String)">
+<h3>applyGroupAttribute</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">applyGroupAttribute</span><wbr><span class="parameters">(<a href="IElement.html" title="interface in net.sourceforge.plantuml.klimt.drawing.svg">IElement</a>&nbsp;element,
+ <a href="../../UGroupType.html" title="enum class in net.sourceforge.plantuml.klimt">UGroupType</a>&nbsp;key,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;idPrefix)</span></div>
+<div class="block">Same as <a href="#applyGroupAttribute(net.sourceforge.plantuml.klimt.drawing.svg.IElement,net.sourceforge.plantuml.klimt.UGroupType,java.lang.String)"><code>applyGroupAttribute(IElement, UGroupType, String)</code></a>, with every
+ value that is an element id, or a reference to one, prefixed by
+ <code>idPrefix</code> (which already ends with its separator). The
+ references must follow the ids, otherwise the interactive scripts, which
+ look an entity up by <code>[id="..."]</code> from the
+ <code>data-entity-1</code>/<code>data-entity-2</code> of a link, would find
+ nothing.</div>
 </section>
 </li>
 </ul>

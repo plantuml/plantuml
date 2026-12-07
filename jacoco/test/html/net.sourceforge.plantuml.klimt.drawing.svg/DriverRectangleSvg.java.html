@@ -93,12 +93,12 @@ import net.sourceforge.plantuml.klimt.shape.URectangle;
 <span class="fc" id="L93">			final HColorLinearGradient gr = (HColorLinearGradient) color;</span>
 <span class="fc" id="L94">			final String id = svg.createSvgGradient(gr, mapper);</span>
 <span class="fc" id="L95">			svg.setStrokeColor(&quot;url(#&quot; + id + &quot;)&quot;);</span>
-<span class="pc bpc" id="L96" title="1 of 2 branches missed.">		} else if (color instanceof HColorGradient) {</span>
-<span class="nc" id="L97">			final HColorGradient gr = (HColorGradient) color;</span>
-<span class="nc" id="L98">			final String id = svg.createSvgGradient(gr.getColor1().toRGB(mapper), gr.getColor2().toRGB(mapper),</span>
-<span class="nc" id="L99">					gr.getPolicy());</span>
-<span class="nc" id="L100">			svg.setStrokeColor(&quot;url(#&quot; + id + &quot;)&quot;);</span>
-<span class="nc" id="L101">		} else {</span>
+<span class="fc bfc" id="L96" title="All 2 branches covered.">		} else if (color instanceof HColorGradient) {</span>
+<span class="fc" id="L97">			final HColorGradient gr = (HColorGradient) color;</span>
+<span class="fc" id="L98">			final String id = svg.createSvgGradient(gr.getColor1().toRGB(mapper), gr.getColor2().toRGB(mapper),</span>
+<span class="fc" id="L99">					gr.getPolicy());</span>
+<span class="fc" id="L100">			svg.setStrokeColor(&quot;url(#&quot; + id + &quot;)&quot;);</span>
+<span class="fc" id="L101">		} else {</span>
 <span class="fc" id="L102">			svg.setStrokeColor(color.toSvg(mapper));</span>
 		}
 

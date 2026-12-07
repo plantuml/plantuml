@@ -2245,8 +2245,8 @@ Total Classes: 18
 "net.sourceforge.plantuml.klimt.drawing.raster" --> "net.sourceforge.plantuml.klimt.shape"
 "net.sourceforge.plantuml.klimt.drawing.raster" --> "net.sourceforge.plantuml.text"
 
-class "net.sourceforge.plantuml.klimt.drawing.svg" %lighten("red", 97) {
-Total Classes: 21
+class "net.sourceforge.plantuml.klimt.drawing.svg" %lighten("red", 99) {
+Total Classes: 20
 }
 "net.sourceforge.plantuml.klimt.drawing.svg" --> "java.awt"
 "net.sourceforge.plantuml.klimt.drawing.svg" --> "java.awt.font"
