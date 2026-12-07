@@ -366,6 +366,16 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 				Math.max(tip.x, base.x) + marginX, Math.max(tip.y, base.y) + marginY));
 	}
 
+	/**
+	 * Same rule as SvekEdge: a note draws the connector of its link as part of
+	 * its outline only if the layout routed that link as a single segment. A
+	 * longer route, around other nodes, stays an ordinary link.
+	 */
+	boolean isOpalisable() {
+		final DotPath dotPath = getDotPathInternal();
+		return dotPath != null && dotPath.getBeziers().size() <= 1;
+	}
+
 	/** A note draws the connector of its link itself, straight between both ends. */
 	void reserveNoteConnector(OrthogonalLabelPlacement placement) {
 		final XPoint2D start = getStartPoint();

@@ -203,7 +203,7 @@ public class EntityImageNote extends AbstractEntityImage implements Stencil {
 			ug.startUrl(url);
 
 		final UGraphic ug2 = UGraphicStencil.create(ug, this, UStroke.simple());
-		if (opaleLink != null) {
+		if (opaleLink != null && opaleLink.isOpale()) {
 			final StringBounder stringBounder = ug.getStringBounder();
 
 			final SmetanaEdge smetanaEdged = smetanaPathes.get(opaleLink);
