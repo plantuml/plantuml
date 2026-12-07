@@ -266,6 +266,8 @@ target.id = <span class="string">'out'</span>;
 document.body.<span class="fn">appendChild</span>(target);
 
 window.<span class="fn">addEventListener</span>(<span class="string">'message'</span>, (event) => {
+  <span class="comment">// Only accept render requests from the page that created this frame</span>
+  <span class="keyword">if</span> (event.source !== window.parent) <span class="keyword">return</span>;
   <span class="keyword">const</span> { lines, requestId, dark } = event.data;
 
   <span class="keyword">const</span> observer = <span class="keyword">new</span> <span class="fn">MutationObserver</span>(() => {
@@ -274,7 +276,7 @@ window.<span class="fn">addEventListener</span>(<span class="string">'message'</
       window.parent.<span class="fn">postMessage</span>({
         requestId,
         svg: target.innerHTML
-      }, <span class="string">'*'</span>);
+      }, location.origin);
     }
   });
   observer.<span class="fn">observe</span>(target, { childList: <span class="keyword">true</span>, subtree: <span class="keyword">true</span> });
@@ -300,6 +302,8 @@ window.<span class="fn">addEventListener</span>(<span class="string">'message'</
 
   <span class="comment">// Listen for the result</span>
   <span class="keyword">function</span> <span class="fn">onMessage</span>(e) {
+    <span class="comment">// Only trust the SVG sent by the iframe created for this render</span>
+    <span class="keyword">if</span> (e.source !== iframe.contentWindow) <span class="keyword">return</span>;
     <span class="keyword">if</span> (e.data.requestId !== requestId) <span class="keyword">return</span>;
     window.<span class="fn">removeEventListener</span>(<span class="string">'message'</span>, onMessage);
 
@@ -314,7 +318,7 @@ window.<span class="fn">addEventListener</span>(<span class="string">'message'</
   <span class="comment">// Send the render request once the iframe is ready</span>
   iframe.<span class="fn">addEventListener</span>(<span class="string">'load'</span>, () => {
     iframe.contentWindow.<span class="fn">postMessage</span>(
-      { lines, requestId, dark }, <span class="string">'*'</span>
+      { lines, requestId, dark }, location.origin
     );
   });
 }</pre>
@@ -415,10 +419,11 @@ function renderInWorker(lines, targetId, dark) {
     + 'import { render } from "./plantuml.js";'
     + 'var target = document.getElementById("out");'
     + 'window.addEventListener("message", function(e) {'
+    + '  if (e.source !== window.parent) return;'
     + '  var observer = new MutationObserver(function() {'
     + '    if (target.querySelector("svg")) {'
     + '      observer.disconnect();'
-    + '      window.parent.postMessage({ requestId: e.data.requestId, svg: target.innerHTML }, "*");'
+    + '      window.parent.postMessage({ requestId: e.data.requestId, svg: target.innerHTML }, window.origin);'
     + '    }'
     + '  });'
     + '  observer.observe(target, { childList: true, subtree: true });'
@@ -431,6 +436,8 @@ function renderInWorker(lines, targetId, dark) {
   document.body.appendChild(iframe);
 
   function onMessage(e) {
+    // Only trust the SVG sent by the iframe created for this render.
+    if (e.source !== iframe.contentWindow) return;
     if (!e.data || e.data.requestId !== requestId) return;
     window.removeEventListener('message', onMessage);
 
@@ -451,7 +458,9 @@ function renderInWorker(lines, targetId, dark) {
 
   // We cannot use blob URLs for iframes that load relative scripts.
   // Instead, use srcdoc which keeps the same origin as the parent,
-  // allowing relative script src to resolve correctly.
+  // allowing relative script src to resolve correctly. Inside it,
+  // location.origin is "null" (about:srcdoc), so the iframe replies to
+  // window.origin, the origin it inherits from this page.
   iframe.srcdoc = workerHtml;
 
   // Once loaded, send the render request
@@ -460,7 +469,7 @@ function renderInWorker(lines, targetId, dark) {
       lines: lines,
       requestId: requestId,
       dark: dark || false
-    }, '*');
+    }, location.origin);
   });
 }
 
