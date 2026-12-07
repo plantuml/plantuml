@@ -305,15 +305,21 @@ public class SvgGraphics {
 	 * restart in every diagram, so two SVGs inlined in the same HTML page share
 	 * ids (issue #3046). <code>!option svgIdPrefix fig1</code> turns them into
 	 * <code>fig1-ent0002</code>; the value is an ordinary preprocessor
-	 * expression, so <code>%filenameNoExtension()</code> or a variable work too.
+	 * expression, so <code>%filename_no_extension()</code> or a variable work too.
 	 * Without a value, the prefix is derived from the diagram seed, which is
 	 * what the shadow and gradient ids already rely on.
 	 * <p>
 	 * Not prefixed: the targets of user links (<code>[[#anchor]]</code>), which
 	 * usually point into the HTML page around the diagram, and the ids inside an
 	 * embedded SVG image.
+	 * <p>
+	 * Also used by the browser engine ({@code SvgGraphicsJs}), so that both write
+	 * the same ids.
+	 *
+	 * @return <code>null</code> when the option is not set, otherwise the prefix
+	 *         followed by its <code>-</code> separator
 	 */
-	static String computeIdPrefix(String optionValue, long seed) {
+	public static String computeIdPrefix(String optionValue, long seed) {
 		if (optionValue == null)
 			return null;
 

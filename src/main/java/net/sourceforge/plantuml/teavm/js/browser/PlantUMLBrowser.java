@@ -25,10 +25,12 @@ import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColors;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
 import net.sourceforge.plantuml.klimt.drawing.hand.UGraphicHandwritten;
+import net.sourceforge.plantuml.klimt.drawing.svg.SvgGraphics;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.math.FormulaDiagram;
+import net.sourceforge.plantuml.preproc.OptionKey;
 import net.sourceforge.plantuml.security.SecurityProfile;
 import net.sourceforge.plantuml.security.SecurityUtils;
 import net.sourceforge.plantuml.teavm.js.PSystemBuilderJs;
@@ -461,6 +463,12 @@ public class PlantUMLBrowser {
 		} else {
 			svg = new SvgGraphicsJs(tbBackcolor.toSvg(colorMapper));
 		}
+
+		// !option svgIdPrefix, computed as the Java backend does (TextBlockExporter)
+		if (diagram instanceof TitledDiagram)
+			svg.setIdPrefix(SvgGraphics.computeIdPrefix(
+					((TitledDiagram) diagram).getSkinParam().options().getValue(OptionKey.SVG_ID_PREFIX),
+					((AbstractDiagram) diagram).seed()));
 
 		UGraphic ug = UGraphicJs.build(tbBackcolor, colorMapper, STRING_BOUNDER, svg);
 

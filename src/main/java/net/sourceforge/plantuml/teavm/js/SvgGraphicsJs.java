@@ -79,6 +79,14 @@ public class SvgGraphicsJs {
 	 */
 	private Element pendingBackground = null;
 
+	/**
+	 * Prefix of the element ids and of the references to them
+	 * (<code>!option svgIdPrefix</code>), with its trailing <code>-</code>, or
+	 * <code>null</code> when ids are not prefixed. Computed by
+	 * {@link SvgGraphics#computeIdPrefix(String, long)}, as for the Java backend.
+	 */
+	private String idPrefix = null;
+
 	
 	public SvgGraphicsJs() {
 		this(null);
@@ -129,6 +137,14 @@ public class SvgGraphicsJs {
 		groupStack.add(mainGroup);
 	}
 
+	/**
+	 * Sets the prefix of the element ids (see {@link #idPrefix}). Must be called
+	 * before anything is drawn.
+	 */
+	public void setIdPrefix(String idPrefix) {
+		this.idPrefix = idPrefix;
+	}
+
 	private Element currentGroup() {
 		return groupStack.get(groupStack.size() - 1);
 	}
@@ -141,7 +157,7 @@ public class SvgGraphicsJs {
 		final ElementAdapterJs ielement = new ElementAdapterJs(element);
 		final PortableSvgDocument idocument = new SvgDocumentJs();
 		for (Map.Entry<UGroupType, String> entry : attrs.entrySet())
-			idocument.applyGroupAttribute(ielement, entry.getKey(), entry.getValue());
+			idocument.applyGroupAttribute(ielement, entry.getKey(), entry.getValue(), idPrefix);
 
 		currentGroup().appendChild(element);
 		groupStack.add(element);

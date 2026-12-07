@@ -156,6 +156,9 @@ public class DiagramRendererTeaVM {
 		option = option.withScale(scaleFactor);
 		option = option.withColorMapper(colorMapper);
 		option = option.withDecimal(0);
+		// The !option values (svgIdPrefix, svgTitle, svgDesc), as TextBlockExporter does
+		if (diagram instanceof TitledDiagram)
+			option = option.withConfigurationStore(((TitledDiagram) diagram).getSkinParam().options());
 
 		UGraphic ug = UGraphicSvg.build(option, false, diagram.seed(), STRING_BOUNDER, FileFormat.SVG_DETERMINISTIC);
 		if (diagram.isHandwritten())
