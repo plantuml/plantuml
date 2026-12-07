@@ -61,7 +61,7 @@ workflows:
         - 'gradle/actions@v6.4.1'
     '.github/workflows/plumber.yml':
         - 'actions/checkout@v7.0.1'
-        - 'getplumber/plumber@v0.7.24'
+        - 'getplumber/plumber@v0.7.27'
     '.github/workflows/super-linter.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/teavm-c.yml':
@@ -142,9 +142,9 @@ dependencies:
         commit: 'sha1-f87e5991a6d7451dcb8d9637bfbc97413f497069'
         owner_id: 5429470
         repo_id: 288485773
-    'getplumber/plumber@v0.7.24':
-        ref: 'v0.7.24'
-        commit: 'sha1-a8e7aed044e37c1ec5c7e30b2bcb2bf9a4746fc3'
+    'getplumber/plumber@v0.7.27':
+        ref: 'v0.7.27'
+        commit: 'sha1-d4b25f36f0cdcdd5ca21c1045458f65068fd964a'
         owner_id: 255179076
         repo_id: 1137327132
         uses:
