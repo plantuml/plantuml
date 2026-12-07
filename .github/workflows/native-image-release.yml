@@ -29,7 +29,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: graalvm/setup-graalvm@v1.6.10
+      - uses: graalvm/setup-graalvm@v1.6.11
         with:
           java-version: '21.0.12'
           distribution: liberica
@@ -86,7 +86,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: graalvm/setup-graalvm@v1.6.10
+      - uses: graalvm/setup-graalvm@v1.6.11
         with:
           java-version: '21.0.12'
           distribution: liberica
@@ -130,7 +130,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: graalvm/setup-graalvm@v1.6.10
+      - uses: graalvm/setup-graalvm@v1.6.11
         with:
           java-version: '21.0.12'
           distribution: liberica
@@ -174,7 +174,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: graalvm/setup-graalvm@v1.6.10
+      - uses: graalvm/setup-graalvm@v1.6.11
         with:
           java-version: '21.0.12'
           distribution: liberica
