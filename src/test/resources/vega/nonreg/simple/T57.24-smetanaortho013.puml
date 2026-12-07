@@ -1,0 +1,24 @@
+---
+output: svg
+expected-description: (5 entities)
+---
+@startuml
+!pragma layout smetana
+!pragma smetana_ortho
+skinparam linetype ortho
+
+' As in the dot pipeline, a label stays out of the layout and goes along its
+' route. Kept in the layout, the label of A to E took a node of its own: it
+' moved C to the right of D, and the two edges into E crossed in front of it.
+class A
+class B
+class C
+class D
+class E
+A --> C
+B --> D
+A --> E : bypass
+A --> B
+C --> E
+B --> C
+@enduml

@@ -43,6 +43,7 @@ import h.ST_pointf;
 import h.ST_splines;
 import h.ST_textlabel_t;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -93,6 +94,9 @@ import net.sourceforge.plantuml.utils.Direction;
 
 public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 
+	// Between a spline and a label that the layout did not place.
+	private static final double SPLINE_LABEL_GAP = 4;
+
 	private final ST_Agedge_s edge;
 	private final YMirror ymirror;
 	private final TextBlock label;
@@ -104,7 +108,7 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 	private DotPath orthogonalPath;
 	// Set once the routing budget of the diagram is spent. Looking for a free
 	// place for the label of a spline costs more than the search it replaces.
-	private boolean keepsLayoutLabel;
+	private boolean skipsLabelSearch;
 	private UTranslate labelPosition;
 	private UTranslate headLabelPosition;
 	private UTranslate tailLabelPosition;
@@ -281,7 +285,7 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 			OrthogonalPath.SearchBudget budget) {
 		final DotPath spline = getDisplayedPath(stringBounder);
 		if (budget.isSpent()) {
-			keepsLayoutLabel = true;
+			skipsLabelSearch = true;
 			return spline;
 		}
 		// The edge enters the clusters around its ends. Any other cluster is as solid as a node.
@@ -373,7 +377,13 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 	 */
 	boolean isOpalisable() {
 		final DotPath dotPath = getDotPathInternal();
-		return dotPath != null && dotPath.getBeziers().size() <= 1;
+		// The outline of a note has no room for a label: a labelled link stays a link.
+		return dotPath != null && dotPath.getBeziers().size() <= 1 && hasVisibleLabel() == false;
+	}
+
+	// The middle label shows a note, a text, or at least the icon of a visibility modifier.
+	private boolean hasVisibleLabel() {
+		return link.getNote() != null || link.getLabel().isWhite() == false || link.getVisibilityModifier() != null;
 	}
 
 	/** A note draws the connector of its link itself, straight between both ends. */
@@ -393,16 +403,55 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 	}
 
 	void placeMiddleLabel(OrthogonalLabelPlacement placement, DotPath path, StringBounder stringBounder) {
-		final UTranslate original = getLabelRectangleTranslate("label");
-		if (original == null || (link.getNote() == null && link.getLabel().isWhite()))
+		if (TextBlockUtils.isEmpty(label, stringBounder) || hasVisibleLabel() == false)
 			return;
 		final XDimension2D dimension = label.calculateDimension(stringBounder);
-		if (keepsLayoutLabel)
-			labelPosition = placement.keepLabel(original, dimension);
-		else if (orthogonalPath == null)
-			labelPosition = placement.placeSplineLabel(path, original, dimension);
-		else
+		if (orthogonalPath != null) {
 			labelPosition = placement.placeMidpoint(orthogonalPath, dimension);
+			return;
+		}
+		final List<UTranslate> positions = besideMiddle(path, dimension);
+		if (skipsLabelSearch)
+			labelPosition = placement.placeFirstClear(path, positions, dimension);
+		else
+			labelPosition = placement.placeSplineLabel(path, positions.get(0), dimension);
+	}
+
+	// The layout left the label out, so a spline gets it next to its middle. The
+	// first position is above a spline that runs rather horizontally, beside one
+	// that runs rather vertically. Then come the other sides of the middle, and
+	// last the same sides beyond both ends, for a short edge between tall nodes.
+	private List<UTranslate> besideMiddle(DotPath path, XDimension2D dimension) {
+		final XPoint2D middle = path.getMiddle().getPt();
+		final double width = dimension.getWidth();
+		final double height = dimension.getHeight();
+		final RectangleArea ends = getEndsArea(middle);
+		final double centerX = middle.getX() - width / 2;
+		final double centerY = middle.getY() - height / 2;
+		final UTranslate above = new UTranslate(centerX, middle.getY() - SPLINE_LABEL_GAP - height);
+		final UTranslate below = new UTranslate(centerX, middle.getY() + SPLINE_LABEL_GAP);
+		final UTranslate right = new UTranslate(middle.getX() + SPLINE_LABEL_GAP, centerY);
+		final UTranslate left = new UTranslate(middle.getX() - SPLINE_LABEL_GAP - width, centerY);
+		final UTranslate aboveEnds = new UTranslate(centerX, ends.getMinY() - SPLINE_LABEL_GAP - height);
+		final UTranslate belowEnds = new UTranslate(centerX, ends.getMaxY() + SPLINE_LABEL_GAP);
+		final UTranslate rightOfEnds = new UTranslate(ends.getMaxX() + SPLINE_LABEL_GAP, centerY);
+		final UTranslate leftOfEnds = new UTranslate(ends.getMinX() - SPLINE_LABEL_GAP - width, centerY);
+		final double dx = path.getEndPoint().getX() - path.getStartPoint().getX();
+		final double dy = path.getEndPoint().getY() - path.getStartPoint().getY();
+		if (Math.abs(dx) > Math.abs(dy))
+			return Arrays.asList(above, below, right, left, aboveEnds, belowEnds);
+		return Arrays.asList(right, left, above, below, rightOfEnds, leftOfEnds);
+	}
+
+	// The boxes of both ends, or the given point for an end that is a cluster.
+	private RectangleArea getEndsArea(XPoint2D point) {
+		RectangleArea area = new RectangleArea(point.getX(), point.getY(), point.getX(), point.getY());
+		for (Entity entity : new Entity[] { link.getEntity1(), link.getEntity2() }) {
+			final SvekNode node = entity.isGroup() ? null : bibliotekon.getNode(entity);
+			if (node != null)
+				area = area.merge(node.getRectangleArea());
+		}
+		return area;
 	}
 
 	// Blank labels keep the position from the layout and leave their room to visible ones.

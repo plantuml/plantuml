@@ -164,22 +164,37 @@ final class OrthogonalLabelPlacement {
 		return best == null ? placeNear(midpoint, dimension, null) : reserve(best);
 	}
 
-	// Keeps the position assigned by the layout, and other labels off it.
-	UTranslate keepLabel(UTranslate original, XDimension2D dimension) {
-		return reserve(new RectangleArea(original.getDx(), original.getDy(), original.getDx() + dimension.getWidth(),
-				original.getDy() + dimension.getHeight()));
+	// Once the routing budget is spent: takes the first of a few positions that is
+	// clear, or else the first one. Each position costs one pass over the obstacles,
+	// unlike the search of placeNear.
+	UTranslate placeFirstClear(DotPath path, List<UTranslate> positions, XDimension2D dimension) {
+		for (UTranslate position : positions) {
+			final RectangleArea area = area(position, dimension);
+			if (isClearOfAll(area, path))
+				return reserve(area);
+		}
+		return reserve(area(positions.get(0), dimension));
+	}
+
+	private static RectangleArea area(UTranslate position, XDimension2D dimension) {
+		return new RectangleArea(position.getDx(), position.getDy(), position.getDx() + dimension.getWidth(),
+				position.getDy() + dimension.getHeight());
 	}
 
 	UTranslate placeSplineLabel(DotPath path, UTranslate original, XDimension2D dimension) {
-		final RectangleArea area = new RectangleArea(original.getDx(), original.getDy(),
-				original.getDx() + dimension.getWidth(), original.getDy() + dimension.getHeight());
-		final PathStroke stroke = strokes.get(path);
-		// Refine the bounds of its own curve before moving a label away
-		// from the position assigned by the layout.
-		if (isClear(area, stroke.bounds) && path.getBeziers().stream()
-				.noneMatch(curve -> intersectsStroke(area, curve, stroke.radius, 8)))
+		final RectangleArea area = area(original, dimension);
+		if (isClearOfAll(area, path))
 			return reserve(area);
 		return placeNear(area.getPointCenter(), dimension, null);
+	}
+
+	// Clear of all obstacles and of the label's own curve. The bounds of that
+	// curve are refined first: they are coarse, and a label close to its curve
+	// is just what is wanted.
+	private boolean isClearOfAll(RectangleArea area, DotPath path) {
+		final PathStroke stroke = strokes.get(path);
+		return isClear(area, stroke.bounds)
+				&& path.getBeziers().stream().noneMatch(curve -> intersectsStroke(area, curve, stroke.radius, 8));
 	}
 
 	private boolean isClear(RectangleArea area, List<RectangleArea> ignored) {

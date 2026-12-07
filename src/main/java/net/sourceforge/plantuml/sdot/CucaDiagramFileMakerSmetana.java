@@ -1331,8 +1331,11 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 		if (link.isPortoutToOwnContent())
 			agsafeset(zz, e, new CString("constraint"), new CString("false"), new CString(""));
 
+		// Like the dot pipeline, which passes it as an xlabel with splines=ortho, an
+		// orthogonal edge leaves its label out of the layout: a label would take a
+		// rank of its own and reorder the nodes. The label goes along the route.
 		final TextBlock label = getLabel(stringBounder, link);
-		if (TextBlockUtils.isEmpty(label, stringBounder) == false) {
+		if (isOrthogonal() == false && TextBlockUtils.isEmpty(label, stringBounder) == false) {
 			final XDimension2D dimLabel = label.calculateDimension(stringBounder);
 			final CString hackDim = createLabelDim(dimLabel.getWidth(), dimLabel.getHeight());
 			agsafeset(zz, e, new CString("label"), hackDim, new CString(""));

@@ -1,0 +1,21 @@
+---
+output: svg
+expected-description: (4 entities)
+---
+@startuml
+!pragma layout smetana
+!pragma smetana_ortho
+skinparam linetype ortho
+
+' The layout leaves the labels of orthogonal edges out. A labelled link to a
+' note still is a link, drawn with its label, and not the pointer of the note.
+' A label made only of a visibility modifier still shows its icon.
+class A
+class B
+class C
+note "Note content" as N
+B --> C
+A -> B
+A ---> N : uniqueLabel
+A --> B : "-  "
+@enduml
