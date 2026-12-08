@@ -203,7 +203,7 @@ public class EntityImageNote extends AbstractEntityImage implements Stencil {
 <span class="nc" id="L203">			ug.startUrl(url);</span>
 
 <span class="fc" id="L205">		final UGraphic ug2 = UGraphicStencil.create(ug, this, UStroke.simple());</span>
-<span class="fc bfc" id="L206" title="All 2 branches covered.">		if (opaleLink != null) {</span>
+<span class="fc bfc" id="L206" title="All 4 branches covered.">		if (opaleLink != null &amp;&amp; opaleLink.isOpale()) {</span>
 <span class="fc" id="L207">			final StringBounder stringBounder = ug.getStringBounder();</span>
 
 <span class="fc" id="L209">			final SmetanaEdge smetanaEdged = smetanaPathes.get(opaleLink);</span>
@@ -304,7 +304,7 @@ public class EntityImageNote extends AbstractEntityImage implements Stencil {
 <span class="pc bpc" id="L304" title="2 of 6 branches missed.">		if (d1 &lt;= d2 &amp;&amp; d1 &lt;= d3 &amp;&amp; d1 &lt;= d4)</span>
 <span class="fc" id="L305">			return Direction.RIGHT;</span>
 
-<span class="pc bpc" id="L307" title="2 of 6 branches missed.">		if (d4 &lt;= d1 &amp;&amp; d4 &lt;= d2 &amp;&amp; d4 &lt;= d3)</span>
+<span class="pc bpc" id="L307" title="1 of 6 branches missed.">		if (d4 &lt;= d1 &amp;&amp; d4 &lt;= d2 &amp;&amp; d4 &lt;= d3)</span>
 <span class="fc" id="L308">			return Direction.UP;</span>
 
 <span class="pc bpc" id="L310" title="3 of 6 branches missed.">		if (d2 &lt;= d1 &amp;&amp; d2 &lt;= d3 &amp;&amp; d2 &lt;= d4)</span>
