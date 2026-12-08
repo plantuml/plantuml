@@ -1,0 +1,22 @@
+---
+output: svg
+expected-description: (13 entities)
+---
+@startuml
+' L -r- M is a flat edge in its own connected component, and Smetana lays
+' it out first. The second component then has crossings on the same rank,
+' and the transpose in build_ranks reads the flat matrix of the first
+' component with indices it was not built for. This must not crash.
+!pragma layout smetana
+A --> B
+C --> A
+D --> A
+A --> E
+E --> F
+B --> G
+H --> F
+H --> I
+H --> J
+F --> K
+L -r- M
+@enduml
