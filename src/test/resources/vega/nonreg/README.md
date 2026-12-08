@@ -66,7 +66,7 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 | T54 | Mindmap | 4 |
 | T55 | Note Across Group | 5 |
 | T56 | Object Stereotype Style | 2 |
-| T57 | Simple | 22 |
+| T57 | Simple | 23 |
 | T58 | Smetana Input Order | 4 |
 | T59 | Stereogroup | 1 |
 | T60 | Stereotype | 7 |

@@ -224,15 +224,48 @@ try {
 	ST_adjmatrix_t rv = new ST_adjmatrix_t();
     rv.nrows = i;
     rv.ncols = j;
-    // Arnaud 15/09/2022: the j+1 is needed in some case to avoid ArrayIndexOutOfBoundsException
-    // Arnaud 02/03/2023: the j+3 is needed in some case to avoid ArrayIndexOutOfBoundsException
-    // Arnaud 15/03/2023: the i+3 is needed in some case to avoid ArrayIndexOutOfBoundsException when LR direction
-    // Arnaud 20/12/2024: Even bigger
-    rv.data = new int[Math.max(i, j) + 8][Math.max(i, j) + 8];
+    rv.data = new int[i][j];
     return rv;
 } finally {
 LEAVING("756bre1tpxb1tq68p7xhkrxkc","new_matrix");
 }
+}
+
+
+
+
+// Port of the Graphviz fix for https://gitlab.com/graphviz/graphviz/-/issues/1472
+// (commits 042e8e8a, a259a6a8 and 1a84d1a7, in Graphviz 14.0.0; the bit packing
+// of f1466c9e is left out): the matrix can be accessed with indices it was not
+// built for, so a cell outside it reads as unset, and setting one grows it.
+
+// get the value of a matrix cell
+public static boolean matrix_get(ST_adjmatrix_t me, int row, int col) {
+	// if this index is beyond anything allocated, infer it as unset
+	// (Graphviz takes the indices as size_t, so a negative one is beyond too)
+	if (row < 0 || row >= me.nrows)
+		return false;
+	if (col < 0 || col >= me.ncols)
+		return false;
+	return me.data[row][col] != 0;
+}
+
+// set the value of a matrix cell to true
+public static void matrix_set(ST_adjmatrix_t me, int row, int col) {
+	// if we are updating beyond allocated space, expand the backing store
+	if (row >= me.nrows || col >= me.ncols) {
+		final int nrows = Math.max(me.nrows, row + 1);
+		final int ncols = Math.max(me.ncols, col + 1);
+		final int[][] data = new int[nrows][ncols];
+		// replicate set cells
+		for (int r = 0; r < me.nrows; r++)
+			System.arraycopy(me.data[r], 0, data[r], 0, me.ncols);
+		// replace old matrix with newly expanded one
+		me.nrows = nrows;
+		me.ncols = ncols;
+		me.data = data;
+	}
+	me.data[row][col] = 1;
 }
 
 
@@ -389,7 +422,7 @@ try {
 	    v = w;
 	    w = t;
 	}
-	rv = M.data[ND_low(v)][ND_low(w)]!=0;
+	rv = matrix_get(M, ND_low(v), ND_low(w));
     }
     return rv;
 } finally {
@@ -1245,18 +1278,14 @@ try {
 	    if (ED_weight(e) == 0)
 		continue;
 	    if (ND_onstack(aghead(e)) == true) {
-		assert(ND_low(aghead(e)) < M.nrows);
-		assert(ND_low(agtail(e)) < M.ncols);
-		M.data[ND_low(aghead(e))][ND_low(agtail(e))]=1;
+		matrix_set(M, ND_low(aghead(e)), ND_low(agtail(e)));
 		delete_flat_edge(e);
 		i--;
 		if (ED_edge_type(e) == FLATORDER)
 		    continue;
 		flat_rev(g, e);
 	    } else {
-		assert(ND_low(aghead(e)) < M.nrows);
-		assert(ND_low(agtail(e)) < M.ncols);
-		M.data[ND_low(agtail(e))][ND_low(aghead(e))]=1;
+		matrix_set(M, ND_low(agtail(e)), ND_low(aghead(e)));
 		if (ND_mark(aghead(e)) == 0)
 		    flat_search(zz, g, aghead(e));
 	    }
