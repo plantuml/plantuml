@@ -8,29 +8,29 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Test requirement groups
 
-| Group | Topic | Tests |
-|-------|-------|------:|
-| T01 | Adaml | 1 |
-| T02 | Archimate | 3 |
-| T03 | Awslib | 1 |
-| T04 | Azure | 3 |
-| T05 | Bootstrap1 12 1 | 2 |
-| T06 | Bootstrap1 13 1 | 2 |
-| T07 | C4 | 6 |
-| T08 | Cloudinsight | 2 |
-| T09 | Cloudogu | 1 |
-| T10 | Domainstory | 1 |
-| T11 | Edgy | 5 |
-| T12 | Eip | 3 |
-| T13 | Elastic | 2 |
-| T14 | GCP | 1 |
-| T15 | Ibm | 1 |
-| T16 | K8S | 1 |
-| T17 | Material2 1 19 | 1 |
-| T18 | Material7 4 47 | 8 |
-| T19 | Office | 9 |
-| T20 | Osa2 | 3 |
-| T21 | Traps | 13 |
+| Group | Topic |
+|-------|-------|
+| T01 | Adaml |
+| T02 | Archimate |
+| T03 | Awslib |
+| T04 | Azure |
+| T05 | Bootstrap1 12 1 |
+| T06 | Bootstrap1 13 1 |
+| T07 | C4 |
+| T08 | Cloudinsight |
+| T09 | Cloudogu |
+| T10 | Domainstory |
+| T11 | Edgy |
+| T12 | Eip |
+| T13 | Elastic |
+| T14 | GCP |
+| T15 | Ibm |
+| T16 | K8S |
+| T17 | Material2 1 19 |
+| T18 | Material7 4 47 |
+| T19 | Office |
+| T20 | Osa2 |
+| T21 | Traps |
 
 ## Test matrix
 

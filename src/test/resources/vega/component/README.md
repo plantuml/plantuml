@@ -8,9 +8,9 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Test requirement groups
 
-| Group | Topic | Tests |
-|-------|-------|------:|
-| T01 | Node-style edge-label rendering | 3 |
+| Group | Topic |
+|-------|-------|
+| T01 | Node-style edge-label rendering |
 
 ## Test matrix
 

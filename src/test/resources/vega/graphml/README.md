@@ -8,9 +8,9 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Test requirement groups
 
-| Group | Topic | Tests |
-|-------|-------|------:|
-| T01 | GML | 2 |
+| Group | Topic |
+|-------|-------|
+| T01 | GML |
 
 ## Test matrix
 

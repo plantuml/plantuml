@@ -8,13 +8,13 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Test requirement groups
 
-| Group | Topic | Tests |
-|-------|-------|------:|
-| T01 | Class | 1 |
-| T02 | Colors | 1 |
-| T03 | Hello | 1 |
-| T04 | Link | 1 |
-| T05 | Sprite | 1 |
+| Group | Topic |
+|-------|-------|
+| T01 | Class |
+| T02 | Colors |
+| T03 | Hello |
+| T04 | Link |
+| T05 | Sprite |
 
 ## Test matrix
 

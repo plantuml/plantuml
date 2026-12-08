@@ -8,10 +8,10 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Test requirement groups
 
-| Group | Topic | Tests |
-|-------|-------|------:|
-| T01 | Gantt | 12 |
-| T02 | Hms | 4 |
+| Group | Topic |
+|-------|-------|
+| T01 | Gantt |
+| T02 | Hms |
 
 ## Test matrix
 

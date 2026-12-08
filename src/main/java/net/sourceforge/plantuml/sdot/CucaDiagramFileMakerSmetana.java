@@ -285,6 +285,8 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 							getLabel(stringBounder, link), quantifier1, quantifier2, role1, role2,
 						getBibliotekon(), diagram.getSkinParam(), isOrthogonal());
 				smetanaPathes.put(link, smetanaPath);
+				if (link.isOpale() && smetanaPath.isOpalisable() == false)
+					link.setOpale(false);
 			}
 		}
 

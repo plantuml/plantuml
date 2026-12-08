@@ -8,13 +8,13 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Test requirement groups
 
-| Group | Topic | Tests |
-|-------|-------|------:|
-| T01 | Eval | 1 |
-| T02 | If | 1 |
-| T03 | Unclosed preprocessor blocks | 4 |
-| T04 | Upper | 1 |
-| T05 | Variable | 1 |
+| Group | Topic |
+|-------|-------|
+| T01 | Eval |
+| T02 | If |
+| T03 | Unclosed preprocessor blocks |
+| T04 | Upper |
+| T05 | Variable |
 
 ## Test matrix
 
