@@ -197,7 +197,7 @@ public class CommandCreateElementParenthesis extends SingleLineCommand2&lt;Class
 <span class="nc" id="L197">			return CommandExecutionResult.error(&quot;This element (&quot; + quark.getName() + &quot;) is already defined&quot;);</span>
 
 <span class="fc" id="L199">		String display = displayRaw;</span>
-<span class="pc bpc" id="L200" title="1 of 2 branches missed.">		if (display == null)</span>
+<span class="fc bfc" id="L200" title="All 2 branches covered.">		if (display == null)</span>
 <span class="fc" id="L201">			display = quark.getName();</span>
 
 <span class="fc" id="L203">		display = StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(display);</span>

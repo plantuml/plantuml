@@ -317,9 +317,9 @@ import net.sourceforge.plantuml.utils.MyCollections;
 	}
 
 	public DotPath addBefore(XCubicCurve2D before) {
-<span class="nc" id="L320">		final List&lt;XCubicCurve2D&gt; copy = new ArrayList&lt;&gt;(beziers);</span>
-<span class="nc" id="L321">		copy.add(0, before);</span>
-<span class="nc" id="L322">		return fromBeziers(copy);</span>
+<span class="fc" id="L320">		final List&lt;XCubicCurve2D&gt; copy = new ArrayList&lt;&gt;(beziers);</span>
+<span class="fc" id="L321">		copy.add(0, before);</span>
+<span class="fc" id="L322">		return fromBeziers(copy);</span>
 	}
 
 	private DotPath addBefore(DotPath other) {
@@ -329,9 +329,9 @@ import net.sourceforge.plantuml.utils.MyCollections;
 	}
 
 	public DotPath addAfter(XCubicCurve2D after) {
-<span class="nc" id="L332">		final List&lt;XCubicCurve2D&gt; copy = new ArrayList&lt;&gt;(beziers);</span>
-<span class="nc" id="L333">		copy.add(after);</span>
-<span class="nc" id="L334">		return fromBeziers(copy);</span>
+<span class="fc" id="L332">		final List&lt;XCubicCurve2D&gt; copy = new ArrayList&lt;&gt;(beziers);</span>
+<span class="fc" id="L333">		copy.add(after);</span>
+<span class="fc" id="L334">		return fromBeziers(copy);</span>
 	}
 
 	public DotPath addAfter(DotPath other) {

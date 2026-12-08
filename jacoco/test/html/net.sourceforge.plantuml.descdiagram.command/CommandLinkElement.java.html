@@ -505,9 +505,9 @@ public class CommandLinkElement extends SingleLineCommand2&lt;DescriptionDiagram
 <span class="nc" id="L505">				return diagram.reallyCreateLeaf(location, quark, display, LeafType.DESCRIPTION,</span>
 <span class="nc" id="L506">						diagram.getSkinParam().actorStyle().toUSymbol());</span>
 
-<span class="pc bpc" id="L508" title="1 of 2 branches missed.">		} else if (codeChar == '[') {</span>
-<span class="nc" id="L509">			final USymbol sym = diagram.getSkinParam().componentStyle().toUSymbol();</span>
-<span class="nc" id="L510">			return diagram.reallyCreateLeaf(location, quark, display, LeafType.DESCRIPTION, sym);</span>
+<span class="fc bfc" id="L508" title="All 2 branches covered.">		} else if (codeChar == '[') {</span>
+<span class="fc" id="L509">			final USymbol sym = diagram.getSkinParam().componentStyle().toUSymbol();</span>
+<span class="fc" id="L510">			return diagram.reallyCreateLeaf(location, quark, display, LeafType.DESCRIPTION, sym);</span>
 		}
 
 <span class="fc" id="L513">		return diagram.reallyCreateLeaf(location, quark, display, LeafType.STILL_UNKNOWN, null);</span>
