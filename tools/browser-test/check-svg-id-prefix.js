@@ -8,10 +8,11 @@
 //
 // Ids like ent0002, lnk3 or part1-head restart in every diagram, so two diagrams inlined in
 // one HTML page share ids. The option prefixes every element id and every reference to one
-// (data-entity-1, data-entity-2, data-entity-uid), so that the interactive scripts, which look
-// an entity up by [id="..."], keep working. The Java build is covered by the Vega tests of
-// src/test/resources/vega/nonreg/group3046, which also run on this engine through svg-vega;
-// this check covers what those cannot: render(), which draws with SvgGraphicsJs.
+// (data-entity-1, data-entity-2, data-entity-uid), so that a reference keeps matching what it
+// points to: an element id, which the interactive scripts look up by [id="..."], or, in a
+// sequence diagram, the data-entity-uid of a participant. The Java build is covered by the
+// Vega tests of src/test/resources/vega/nonreg/group3046, which also run on this engine through
+// svg-vega; this check covers what those cannot: render(), which draws with SvgGraphicsJs.
 // Every check runs; the exit code is non-zero if any failed.
 const path = require('path');
 const { createCheckReporter, isErrorImage } = require('../lib/browser-check');
@@ -48,7 +49,8 @@ const referencesOf = svg => ['data-entity-1', 'data-entity-2', 'data-entity-uid'
 const { check, finish } = createCheckReporter();
 
 // Every id and every reference starts with the prefix, and every data-entity-1/2 still points
-// to an id of the same SVG.
+// to an entity of the same SVG: to its id, or, for a sequence participant, which has no element
+// of its own but a head, a lifeline and a tail (<uid>-head, ...), to its data-entity-uid.
 function expectPrefixed(label, svg, prefix) {
   const ids = idsOf(svg);
   const refs = referencesOf(svg);
@@ -58,9 +60,14 @@ function expectPrefixed(label, svg, prefix) {
   const badRefs = refs.filter(ref => ref.startsWith(prefix) === false);
   check(`${label}: every data-entity-* value starts with ${prefix}`, badRefs.length === 0,
     `not prefixed: ${badRefs.join(', ')}`);
+  const participantParts = [...svg.matchAll(/<g\s[^>]*>/g)].map(m => m[0])
+    .filter(tag => /\sclass="participant[\s"-]/.test(tag))
+    .map(tag => ({ uid: attributeValues(tag, 'data-entity-uid')[0], id: attributeValues(tag, 'id')[0] }));
+  const isParticipant = ref => participantParts.some(part =>
+    part.uid === ref && ['-head', '-lifeline', '-tail'].some(suffix => part.id === ref + suffix));
   const links = attributeValues(svg, 'data-entity-1').concat(attributeValues(svg, 'data-entity-2'));
-  const dangling = links.filter(ref => ids.includes(ref) === false);
-  check(`${label}: every data-entity-1/2 points to an id of the diagram`, dangling.length === 0,
+  const dangling = links.filter(ref => ids.includes(ref) === false && isParticipant(ref) === false);
+  check(`${label}: every data-entity-1/2 points to an entity of the diagram`, dangling.length === 0,
     `dangling: ${dangling.join(', ')}`);
   return ids;
 }
