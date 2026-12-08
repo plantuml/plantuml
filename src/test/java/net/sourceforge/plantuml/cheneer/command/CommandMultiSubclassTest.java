@@ -182,6 +182,29 @@ public class CommandMultiSubclassTest {
 	}
 
 	@Test
+	void test_executeSymbolInOtherCase() throws NoSuchColorException {
+		for (String name : new String[] { "E1", "E2", "E3", "E4", "E5" })
+			new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity " + name + " {"), ParserPass.ONE);
+
+		// a lowercase u is a union like U, an uppercase D is disjoint like d
+		assertTrue(command.execute(diagram, BlocLines.singleString("E1 ->- u { E2, E3 }"), ParserPass.ONE).isOk());
+		assertTrue(command.execute(diagram, BlocLines.singleString("E1 ->- D { E4, E5 }"), ParserPass.ONE).isOk());
+
+		assertEquals(6, diagram.getLinks().size());
+		final Link union = diagram.getLinks().get(0);
+		assertEquals("E1/U E2, E3 /center", union.getEntity2().getName());
+		assertEquals("[U]", union.getEntity2().getDisplay().toString());
+		assertEquals(LinkMiddleDecor.SUPERSET, union.getType().getMiddleDecor());
+		assertEquals(LinkMiddleDecor.NONE, diagram.getLinks().get(1).getType().getMiddleDecor());
+
+		final Link disjoint = diagram.getLinks().get(3);
+		assertEquals("E1/d E4, E5 /center", disjoint.getEntity2().getName());
+		assertEquals("[d]", disjoint.getEntity2().getDisplay().toString());
+		assertEquals(LinkMiddleDecor.NONE, disjoint.getType().getMiddleDecor());
+		assertEquals(LinkMiddleDecor.SUPERSET, diagram.getLinks().get(4).getType().getMiddleDecor());
+	}
+
+	@Test
 	void test_executeCategoriesWithCompulsaryParticipation() throws NoSuchColorException {
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E1 {"), ParserPass.ONE);
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E2 {"), ParserPass.ONE);

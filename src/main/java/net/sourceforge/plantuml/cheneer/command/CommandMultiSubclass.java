@@ -39,6 +39,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import net.sourceforge.plantuml.StringUtils;
 import net.sourceforge.plantuml.abel.Entity;
 import net.sourceforge.plantuml.abel.LeafType;
 import net.sourceforge.plantuml.abel.Link;
@@ -116,7 +117,9 @@ public class CommandMultiSubclass extends SingleLineCommand2<ChenEerDiagram> {
 			subclassIds.add(diagram.cleanId(subclass.trim()));
 
 		final boolean isDouble = arg.get("PARTICIPATION", 0).equals("=");
-		final String symbol = arg.get("SYMBOL", 0);
+		// The regex matches in any case: union is drawn as "U", disjoint and overlapping as "d" and "o"
+		final String raw = arg.get("SYMBOL", 0);
+		final String symbol = raw.equalsIgnoreCase("U") ? "U" : StringUtils.goLowerCase(raw);
 
 		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());
 
