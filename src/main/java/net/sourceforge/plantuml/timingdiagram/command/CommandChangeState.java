@@ -47,6 +47,7 @@ import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexOr;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.timingdiagram.Player;
+import net.sourceforge.plantuml.timingdiagram.PlayerClock;
 import net.sourceforge.plantuml.timingdiagram.TimeTick;
 import net.sourceforge.plantuml.timingdiagram.TimingDiagram;
 
@@ -64,6 +65,9 @@ abstract class CommandChangeState extends SingleLineCommand2<TimingDiagram> {
 
 	protected CommandExecutionResult addState(TimingDiagram diagram, RegexResult arg, final Player player,
 			final TimeTick now) throws NoSuchColorException {
+		if (player instanceof PlayerClock)
+			return CommandExecutionResult.error("A clock has no states");
+
 		final String comment = arg.get("COMMENT", 0);
 		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());
 		player.setState(now, comment, colors, getStates(arg));

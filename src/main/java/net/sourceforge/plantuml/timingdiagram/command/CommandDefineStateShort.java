@@ -48,6 +48,7 @@ import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.timingdiagram.Player;
+import net.sourceforge.plantuml.timingdiagram.PlayerClock;
 import net.sourceforge.plantuml.timingdiagram.TimingDiagram;
 import net.sourceforge.plantuml.utils.LineLocation;
 
@@ -98,6 +99,8 @@ public class CommandDefineStateShort extends SingleLineCommand2<TimingDiagram> {
 		if (player == null) {
 			return CommandExecutionResult.error("Unknown " + playerCode);
 		}
+		if (player instanceof PlayerClock)
+			return CommandExecutionResult.error("A clock has no states");
 		final String stateCode = arg.get("STATE", 0);
 		player.defineState(stateCode, stateCode);
 		final String states = arg.get("STATES", 0);

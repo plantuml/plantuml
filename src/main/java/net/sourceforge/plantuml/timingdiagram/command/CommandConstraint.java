@@ -51,6 +51,7 @@ import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.sequencediagram.command.CommandArrow;
 import net.sourceforge.plantuml.skin.ArrowConfiguration;
 import net.sourceforge.plantuml.timingdiagram.Player;
+import net.sourceforge.plantuml.timingdiagram.PlayerClock;
 import net.sourceforge.plantuml.timingdiagram.TimeTick;
 import net.sourceforge.plantuml.timingdiagram.TimingDiagram;
 import net.sourceforge.plantuml.utils.LineLocation;
@@ -128,6 +129,9 @@ public class CommandConstraint extends SingleLineCommand2<TimingDiagram> {
 				return CommandExecutionResult.error("No such participant " + part1);
 
 		}
+		if (player1 instanceof PlayerClock)
+			return CommandExecutionResult.error("A clock has no constraints");
+
 		final TimeTick tick1 = TimeTickBuilder.parseTimeTick("TIME1", arg, diagram);
 		if (tick1 == null)
 			return CommandExecutionResult.error("Unknown time label");
