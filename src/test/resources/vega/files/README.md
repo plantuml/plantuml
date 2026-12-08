@@ -8,16 +8,16 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Test requirement groups
 
-| Group | Topic | Tests |
-|-------|-------|------:|
-| T01 | Annotations | 1 |
-| T02 | Box | 1 |
-| T03 | Icons | 1 |
-| T04 | Indentation | 1 |
-| T05 | Windows ASCII rendering regression | 1 |
-| T06 | Legacy | 1 |
-| T07 | Diagrams without connectors | 1 |
-| T08 | Windows | 1 |
+| Group | Topic |
+|-------|-------|
+| T01 | Annotations |
+| T02 | Box |
+| T03 | Icons |
+| T04 | Indentation |
+| T05 | Windows ASCII rendering regression |
+| T06 | Legacy |
+| T07 | Diagrams without connectors |
+| T08 | Windows |
 
 ## Test matrix
 

@@ -8,16 +8,16 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Test requirement groups
 
-| Group | Topic | Tests |
-|-------|-------|------:|
-| T01 | Patreon | 1 |
-| T02 | Liberapay | 1 |
-| T03 | GitHub Sponsors message | 1 |
-| T04 | Arecibo | 1 |
-| T05 | Sponsor message ordering | 1 |
-| T06 | Missing message rule | 1 |
-| T07 | Missing clock | 1 |
-| T08 | Text output | 1 |
+| Group | Topic |
+|-------|-------|
+| T01 | Patreon |
+| T02 | Liberapay |
+| T03 | GitHub Sponsors message |
+| T04 | Arecibo |
+| T05 | Sponsor message ordering |
+| T06 | Missing message rule |
+| T07 | Missing clock |
+| T08 | Text output |
 
 ## Test matrix
 

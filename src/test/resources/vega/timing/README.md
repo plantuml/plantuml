@@ -8,12 +8,12 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Test requirement groups
 
-| Group | Topic | Tests |
-|-------|-------|------:|
-| T01 | Axis | 1 |
-| T02 | Clock and binary message conversion | 3 |
-| T03 | Basic analog and digital signals | 8 |
-| T04 | Time-axis units and breaks | 5 |
+| Group | Topic |
+|-------|-------|
+| T01 | Axis |
+| T02 | Clock and binary message conversion |
+| T03 | Basic analog and digital signals |
+| T04 | Time-axis units and breaks |
 
 ## Test matrix
 

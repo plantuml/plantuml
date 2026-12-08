@@ -8,13 +8,13 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Test requirement groups
 
-| Group | Topic | Tests |
-|-------|-------|------:|
-| T01 | Chen ER diagrams | 1 |
-| T02 | Chen ER diagrams with aliases | 1 |
-| T03 | Extended Chen ER diagrams | 1 |
-| T04 | Chen ER layout direction | 1 |
-| T05 | Hide and show compatibility | 4 |
+| Group | Topic |
+|-------|-------|
+| T01 | Chen ER diagrams |
+| T02 | Chen ER diagrams with aliases |
+| T03 | Extended Chen ER diagrams |
+| T04 | Chen ER layout direction |
+| T05 | Hide and show compatibility |
 
 ## Test matrix
 

@@ -8,11 +8,11 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Test requirement groups
 
-| Group | Topic | Tests |
-|-------|-------|------:|
-| T01 | Includesub | 4 |
-| T02 | Repro | 2 |
-| T03 | Subfile | 1 |
+| Group | Topic |
+|-------|-------|
+| T01 | Includesub |
+| T02 | Repro |
+| T03 | Subfile |
 
 ## Test matrix
 

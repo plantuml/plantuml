@@ -8,11 +8,11 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Test requirement groups
 
-| Group | Topic | Tests |
-|-------|-------|------:|
-| T01 | Clazz | 4 |
-| T02 | Component | 1 |
-| T03 | XMI | 1 |
+| Group | Topic |
+|-------|-------|
+| T01 | Clazz |
+| T02 | Component |
+| T03 | XMI |
 
 ## Test matrix
 

@@ -8,24 +8,24 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Test requirement groups
 
-| Group | Topic | Tests |
-|-------|-------|------:|
-| T01 | Basic | 7 |
-| T02 | Blocks | 21 |
-| T03 | Classes | 25 |
-| T04 | Classify | 14 |
-| T05 | Color | 7 |
-| T06 | Datetime | 6 |
-| T07 | Errors | 20 |
-| T08 | Gutter | 15 |
-| T09 | Interpolation | 28 |
-| T10 | Language | 18 |
-| T11 | Legacy | 24 |
-| T12 | Macro | 33 |
-| T13 | Metadata | 11 |
-| T14 | Puml | 50 |
-| T15 | Recipes | 1 |
-| T16 | Time | 8 |
+| Group | Topic |
+|-------|-------|
+| T01 | Basic |
+| T02 | Blocks |
+| T03 | Classes |
+| T04 | Classify |
+| T05 | Color |
+| T06 | Datetime |
+| T07 | Errors |
+| T08 | Gutter |
+| T09 | Interpolation |
+| T10 | Language |
+| T11 | Legacy |
+| T12 | Macro |
+| T13 | Metadata |
+| T14 | Puml |
+| T15 | Recipes |
+| T16 | Time |
 
 ## Test matrix
 

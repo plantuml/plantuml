@@ -8,34 +8,34 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Test requirement groups
 
-| Group | Topic | Tests |
-|-------|-------|------:|
-| T01 | Adaml | 1 |
-| T02 | Archimate | 4 |
-| T03 | AWS | 1 |
-| T04 | Awslib | 1 |
-| T05 | Awslib14 | 1 |
-| T06 | Azure | 3 |
-| T07 | Bootstrap | 1 |
-| T08 | C4 | 6 |
-| T09 | Cloudinsight | 1 |
-| T10 | Cloudogu | 1 |
-| T11 | Domainstory | 1 |
-| T12 | Edgy | 5 |
-| T13 | Eip | 3 |
-| T14 | Elastic | 1 |
-| T15 | GCP | 1 |
-| T16 | K8S | 1 |
-| T17 | Kubernetes | 1 |
-| T18 | Logos | 1 |
-| T19 | Material2 | 1 |
-| T20 | Material7 | 5 |
-| T21 | Office | 9 |
-| T22 | Osa | 1 |
-| T23 | Osa2 | 2 |
-| T24 | Preproc | 9 |
-| T25 | Tupadr3 | 1 |
-| T26 | Unknown Sprite | 1 |
+| Group | Topic |
+|-------|-------|
+| T01 | Adaml |
+| T02 | Archimate |
+| T03 | AWS |
+| T04 | Awslib |
+| T05 | Awslib14 |
+| T06 | Azure |
+| T07 | Bootstrap |
+| T08 | C4 |
+| T09 | Cloudinsight |
+| T10 | Cloudogu |
+| T11 | Domainstory |
+| T12 | Edgy |
+| T13 | Eip |
+| T14 | Elastic |
+| T15 | GCP |
+| T16 | K8S |
+| T17 | Kubernetes |
+| T18 | Logos |
+| T19 | Material2 |
+| T20 | Material7 |
+| T21 | Office |
+| T22 | Osa |
+| T23 | Osa2 |
+| T24 | Preproc |
+| T25 | Tupadr3 |
+| T26 | Unknown Sprite |
 
 ## Test matrix
 
