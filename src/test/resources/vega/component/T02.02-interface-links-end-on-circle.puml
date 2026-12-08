@@ -1,0 +1,21 @@
+---
+output: svg
+---
+@startuml
+' The layout box of a named interface circle is larger than the circle. Links
+' still end on the circle, apart from each other, the label at the end of a
+' link stays at the circle, the pointer of a note reaches its circle, and a
+' loop keeps its shape.
+!pragma layout smetana
+skinparam fixCircleLabelOverlapping true
+() "A rather long interface name" as CI
+() "Second interface" as SI
+note top of SI : test note
+() "Looping interface" as LI
+LI --> LI : self
+[Server] -left-> "end" CI
+[A] --> CI
+[B] --> CI
+[C] --> CI
+[D] --> CI
+@enduml

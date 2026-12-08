@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DESCRIPTION" height="189px" preserveAspectRatio="none" style="width:583px;height:189px;background:#FFFFFF;" version="1.1" viewBox="0 0 583 189" width="583px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--entity CI-->
+    <g class="entity" data-qualified-name="CI" data-source-line="7" id="ent0001">
+      <ellipse cx="131.5" cy="142" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="14" textLength="161" x="51" y="169.889">A rather long interface name</text>
+    </g>
+    <!--entity SI-->
+    <g class="entity" data-qualified-name="SI" data-source-line="8" id="ent0002">
+      <ellipse cx="379.575" cy="142" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="14" textLength="101.15" x="329" y="169.889">Second interface</text>
+    </g>
+    <g class="entity" data-qualified-name="GMN3" data-source-line="9" id="ent0004">
+      <path d="M346,31 L346,54 A0,0 0 0 0 346,54 L375.5,54 L379.554,133 L383.5,54 L413.15,54 A0,0 0 0 0 413.15,54 L413.15,41 L403.15,31 L346,31 A0,0 0 0 0 346,31" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+      <path d="M403.15,31 L403.15,41 L413.15,41 L403.15,31" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="13" textLength="46.15" x="352" y="46.111">test note</text>
+    </g>
+    <!--entity LI-->
+    <g class="entity" data-qualified-name="LI" data-source-line="10" id="ent0006">
+      <ellipse cx="483.256" cy="43" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="14" textLength="103.513" x="431.5" y="70.889">Looping interface</text>
+    </g>
+    <!--entity Server-->
+    <g class="entity" data-qualified-name="Server" data-source-line="12" id="ent0008">
+      <rect fill="#F1F1F1" height="44" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="81.213" x="230" y="120"/>
+      <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="291.213" y="125"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="289.213" y="127"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="289.213" y="131"/>
+      <text fill="#000" font-size="14" textLength="41.213" x="245" y="150.889">Server</text>
+    </g>
+    <!--entity A-->
+    <g class="entity" data-qualified-name="A" data-source-line="13" id="ent0011">
+      <rect fill="#F1F1F1" height="44" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="49.363" x="6" y="21"/>
+      <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="35.363" y="26"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="33.363" y="28"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="33.363" y="32"/>
+      <text fill="#000" font-size="14" x="21" y="51.889">A</text>
+    </g>
+    <!--entity B-->
+    <g class="entity" data-qualified-name="B" data-source-line="14" id="ent0013">
+      <rect fill="#F1F1F1" height="44" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="49.363" x="73" y="21"/>
+      <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="102.363" y="26"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="100.363" y="28"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="100.363" y="32"/>
+      <text fill="#000" font-size="14" x="88" y="51.889">B</text>
+    </g>
+    <!--entity C-->
+    <g class="entity" data-qualified-name="C" data-source-line="15" id="ent0015">
+      <rect fill="#F1F1F1" height="44" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="50.15" x="140.5" y="21"/>
+      <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="170.65" y="26"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="168.65" y="28"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="168.65" y="32"/>
+      <text fill="#000" font-size="14" x="155.5" y="51.889">C</text>
+    </g>
+    <!--entity D-->
+    <g class="entity" data-qualified-name="D" data-source-line="16" id="ent0017">
+      <rect fill="#F1F1F1" height="44" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="50.15" x="208.5" y="21"/>
+      <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="238.65" y="26"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="236.65" y="28"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="236.65" y="32"/>
+      <text fill="#000" font-size="14" x="223.5" y="51.889">D</text>
+    </g>
+    <g class="link" data-entity-1="ent0006" data-entity-2="ent0006" data-link-type="dependency" id="lnk7">
+      <polygon fill="#181818" points="492.137,44.461,500.368,49.869,497.071,45.273,501.667,41.975,492.137,44.461" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M492.137,41.539 C492.137,41.539 535.702,34.371 535.702,34.371 C546.092,35.343 553.5,38.219 553.5,43 C553.5,47.781 546.092,50.657 535.702,51.629 C535.702,51.629 497.071,45.273 497.071,45.273" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="20.231" x="555.5" y="46.611">self</text>
+    </g>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0008" data-link-type="dependency" id="lnk10">
+      <polygon fill="#181818" points="140.5,142,149.5,146,145.5,142,149.5,138,140.5,142" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M145.5,142 C151.428,142 223.987,142 229.915,142" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="21.694" x="141.5" y="138.111">end</text>
+    </g>
+    <g class="link" data-entity-1="ent0011" data-entity-2="ent0001" data-link-type="dependency" id="lnk12">
+      <polygon fill="#181818" points="125.111,135.661,121.391,126.542,121.505,132.198,115.849,132.312,125.111,135.661" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M52.415,65.048 C66.34,78.42 106.047,117.352 121.505,132.198" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+    <g class="link" data-entity-1="ent0013" data-entity-2="ent0001" data-link-type="dependency" id="lnk14">
+      <polygon fill="#181818" points="128.608,133.477,129.406,123.661,126.954,128.759,121.856,126.307,128.608,133.477" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M104.877,65.048 C109.565,78.42 121.751,113.913 126.954,128.759" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+    <g class="link" data-entity-1="ent0015" data-entity-2="ent0001" data-link-type="dependency" id="lnk16">
+      <polygon fill="#181818" points="134.392,133.477,141.144,126.307,136.046,128.759,133.594,123.661,134.392,133.477" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M158.123,65.048 C153.435,78.42 141.249,113.913 136.046,128.759" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+    <g class="link" data-entity-1="ent0017" data-entity-2="ent0001" data-link-type="dependency" id="lnk18">
+      <polygon fill="#181818" points="137.92,135.693,147.198,132.389,141.543,132.247,141.685,126.592,137.92,135.693" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M211.368,65.048 C197.305,78.42 157.154,117.401 141.543,132.247" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+  </g>
+</svg>

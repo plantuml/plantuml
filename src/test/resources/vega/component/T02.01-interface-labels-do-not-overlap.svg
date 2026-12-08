@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DESCRIPTION" height="170px" preserveAspectRatio="none" style="width:377px;height:170px;background:#FFFFFF;" version="1.1" viewBox="0 0 377 170" width="377px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--entity CI-->
+    <g class="entity" data-qualified-name="CI" data-source-line="4" id="ent0001">
+      <ellipse cx="57.319" cy="43" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="14" textLength="102.638" x="6" y="70.889">Command Intake</text>
+    </g>
+    <!--entity SB-->
+    <g class="entity" data-qualified-name="SB" data-source-line="5" id="ent0002">
+      <ellipse cx="178.319" cy="43" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="14" textLength="102.638" x="127" y="70.889">Status Broadcast</text>
+    </g>
+    <!--entity MaintenanceHook-->
+    <g class="entity" data-qualified-name="MaintenanceHook" data-source-line="6" id="ent0003">
+      <ellipse cx="304.438" cy="43" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="14" textLength="112.875" x="248" y="70.889">MaintenanceHook</text>
+      <text fill="#000" font-size="14" font-style="italic" textLength="61.512" x="273.681" y="22.889">«internal»</text>
+    </g>
+    <!--entity Server-->
+    <g class="entity" data-qualified-name="Server" data-source-line="7" id="ent0004">
+      <rect fill="#F1F1F1" height="44" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="81.213" x="17" y="110"/>
+      <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="78.213" y="115"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="76.213" y="117"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="76.213" y="121"/>
+      <text fill="#000" font-size="14" textLength="41.213" x="32" y="140.889">Server</text>
+    </g>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0004" data-link-type="association" id="lnk6">
+      <path d="M57.371,52 C57.371,63.662 57.5,99.134 57.5,109.756" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+  </g>
+</svg>

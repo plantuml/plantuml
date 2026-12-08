@@ -99,6 +99,9 @@ public class EntityImageDescription extends AbstractEntityImage {
 
 	private TextBlock stereo;
 
+	// The space between an interface circle and the texts drawn above and below it.
+	private static final double TEXT_SPACE = 8;
+
 	private final boolean hideText;
 	private final Collection<Link> links;
 	private final boolean useRankSame;
@@ -270,6 +273,22 @@ public class EntityImageDescription extends AbstractEntityImage {
 		return new Margins(suppX / 2, suppX / 2, y, y);
 	}
 
+	// The shield above leaves out the space drawU keeps between the circle and its
+	// texts: the name then reaches past the label table, and only the margins of
+	// the clusters the dot pipeline wraps around it keep it off a frame below.
+	// Smetana has no such clusters, so it adds that space. The room stays the same
+	// above and below, as in the shield: the layout centres the boxes of a rank,
+	// so this keeps all circles of a rank on one line.
+	@Override
+	public Margins getLayoutShield(StringBounder stringBounder) {
+		final Margins shield = getShield(stringBounder);
+		if (shield.isZero())
+			return shield;
+
+		final double y = Math.max(shield.getY1(), shield.getY2()) + TEXT_SPACE;
+		return new Margins(shield.getX1(), shield.getX2(), y, y);
+	}
+
 	private boolean hasSomeHorizontalLinkVisible(Entity leaf, Collection<Link> links) {
 		for (Link link : links)
 			if (link.getLength() == 1 && link.contains(leaf) && link.isInvis() == false)
@@ -319,18 +338,17 @@ public class EntityImageDescription extends AbstractEntityImage {
 		asSmall.drawU(ug);
 
 		if (hideText) {
-			final double space = 8;
 			final XDimension2D dimSmall = asSmall.calculateDimension(ug.getStringBounder());
 			final XDimension2D dimDesc = desc.calculateDimension(ug.getStringBounder());
 			final double posx1 = (dimSmall.getWidth() - dimDesc.getWidth()) / 2;
 
-			UGraphic ugDesc = ug.apply(new UTranslate(posx1, space + dimSmall.getHeight()));
+			UGraphic ugDesc = ug.apply(new UTranslate(posx1, TEXT_SPACE + dimSmall.getHeight()));
 			ugDesc = UGraphicStencil.create(ugDesc, dimDesc);
 			desc.drawU(ugDesc);
 
 			final XDimension2D dimStereo = stereo.calculateDimension(ug.getStringBounder());
 			final double posx2 = (dimSmall.getWidth() - dimStereo.getWidth()) / 2;
-			stereo.drawU(ug.apply(new UTranslate(posx2, -space - dimStereo.getHeight())));
+			stereo.drawU(ug.apply(new UTranslate(posx2, -TEXT_SPACE - dimStereo.getHeight())));
 		}
 
 		if (url != null)
@@ -353,6 +371,11 @@ public class EntityImageDescription extends AbstractEntityImage {
 
 	public ShapeType getShapeType() {
 		return shapeType;
+	}
+
+	// An interface is painted as a circle across its image, its texts outside.
+	public boolean isCircle() {
+		return hideText;
 	}
 
 	// Symbols whose outline is the rectangle of the whole image, apart from its

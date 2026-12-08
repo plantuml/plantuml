@@ -1,0 +1,13 @@
+---
+output: svg
+---
+@startuml
+' The name of an interface circle is drawn below it and its stereotype above it:
+' the layout must keep room for both, so that the names of neighbouring circles
+' do not overlap, and a link must still end on its circle.
+() "Command Intake" as CI
+() "Status Broadcast" as SB
+interface MaintenanceHook <<internal>>
+[Server]
+[Server] -up- CI
+@enduml

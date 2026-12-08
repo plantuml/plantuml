@@ -49,6 +49,14 @@ public interface IEntityImage extends Hideable, TextBlock {
 
 	public Margins getShield(StringBounder stringBounder);
 
+	/**
+	 * The room Smetana keeps around the image for what the image draws outside of
+	 * it. By default the shield the dot pipeline keeps with its label table.
+	 */
+	public default Margins getLayoutShield(StringBounder stringBounder) {
+		return getShield(stringBounder);
+	}
+
 	public double getOverscanX(StringBounder stringBounder);
 
 	public default boolean isCrash() {

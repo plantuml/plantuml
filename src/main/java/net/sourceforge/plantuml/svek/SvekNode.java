@@ -165,17 +165,28 @@ public class SvekNode implements XNode {
 		SvekUtils.println(sb);
 	}
 
-	// Issue #1068: the label of a port is drawn next to its 12x12 marker. The dot
-	// pipeline reserves room for it with a label table (appendLabelHtmlSpecialForPort),
-	// but Smetana sized the node from the marker alone, so neighbouring ports of one
-	// container were laid out 34px apart while their labels are 53px wide, and the
-	// labels overlapped. This is the width Smetana has to reserve for the node: the
-	// marker, widened to its label for a port.
-	public double getLayoutWidth() {
-		if (image instanceof EntityImagePort)
-			return Math.max(getWidth(), getMaxWidthFromLabelForEntryExit(stringBounder));
+	// Smetana lays out a plain box for each node, without the label tables the dot
+	// pipeline wraps around some of them to keep room for a label drawn outside the
+	// image. These are the margins Smetana has to add around the image to reserve
+	// the same room:
+	// - a port is widened to its label (appendLabelHtmlSpecialForPort). Issue #1068:
+	//   without it, neighbouring ports of one container were laid out 34px apart
+	//   while their labels are 53px wide;
+	// - a shielded node keeps room around it like the shield of its label table
+	//   (appendHtml), as the image measures it for Smetana (getLayoutShield). This
+	//   is where an interface circle reserves room for its name below and its
+	//   stereotype above: without it, neighbouring circles were packed as if they
+	//   had no name, and the names were printed over each other. Only these two
+	//   shapes can have a shield, and an unshielded one has none.
+	public Margins getLayoutMargins() {
+		if (image instanceof EntityImagePort) {
+			final double padding = Math.max(0, getMaxWidthFromLabelForEntryExit(stringBounder) - getWidth()) / 2;
+			return new Margins(padding, padding, 0, 0);
+		}
+		if (type == ShapeType.RECTANGLE || type == ShapeType.RECTANGLE_WITH_CIRCLE_INSIDE)
+			return image.getLayoutShield(stringBounder);
 
-		return getWidth();
+		return Margins.NONE;
 	}
 
 	private double getMaxWidthFromLabelForEntryExit(StringBounder stringBounder) {
