@@ -119,6 +119,19 @@ public class CommandCreateEntityTest {
 	}
 
 	@Test
+	void test_executeWithUppercaseKeyword() throws NoSuchColorException {
+		// The command regex is case-insensitive, so the keyword can arrive in any case
+		CommandExecutionResult result = command.execute(diagram, BlocLines.singleString("ENTITY Person {"),
+				ParserPass.ONE);
+		assertTrue(result.isOk());
+		assertEquals(LeafType.CHEN_ENTITY, diagram.quarkInContext(true, "Person").getData().getLeafType());
+
+		result = command.execute(diagram, BlocLines.singleString("Relationship Drives {"), ParserPass.ONE);
+		assertTrue(result.isOk());
+		assertEquals(LeafType.CHEN_RELATIONSHIP, diagram.quarkInContext(true, "Drives").getData().getLeafType());
+	}
+
+	@Test
 	void test_executeWithEntityWhenAlreadyExists() throws NoSuchColorException {
 		BlocLines lines = BlocLines.singleString("entity \"display\" as code <<stereo>> {");
 		command.execute(diagram, lines, ParserPass.ONE);

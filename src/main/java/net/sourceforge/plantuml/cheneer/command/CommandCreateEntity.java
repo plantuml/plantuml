@@ -38,6 +38,7 @@ package net.sourceforge.plantuml.cheneer.command;
 import java.util.Arrays;
 import java.util.Collection;
 
+import net.sourceforge.plantuml.StringUtils;
 import net.sourceforge.plantuml.abel.Entity;
 import net.sourceforge.plantuml.abel.LeafType;
 import net.sourceforge.plantuml.annotation.Explain;
@@ -102,7 +103,7 @@ public class CommandCreateEntity extends SingleLineCommand2<ChenEerDiagram> {
 	protected CommandExecutionResult executeArg(ChenEerDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) throws NoSuchColorException {
 		LeafType type;
-		switch (arg.get("TYPE", 0)) {
+		switch (StringUtils.goLowerCase(arg.get("TYPE", 0))) {
 		case "entity":
 			type = LeafType.CHEN_ENTITY;
 			break;
