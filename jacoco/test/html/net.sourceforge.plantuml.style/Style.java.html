@@ -280,87 +280,95 @@ public class Style {
 <span class="fc" id="L280">			color = value(PName.FontColor).asColor(set);</span>
 
 <span class="fc" id="L282">		final HColor hyperlinkColor = value(PName.HyperLinkColor).asColor(set);</span>
-<span class="fc" id="L283">		final UStroke stroke = getStroke(PName.HyperlinkUnderlineThickness, PName.HyperlinkUnderlineStyle);</span>
-<span class="fc" id="L284">		return FontConfiguration.create(font, color, hyperlinkColor, stroke);</span>
+<span class="fc" id="L283">		return FontConfiguration.create(font, color, hyperlinkColor, getHyperlinkUnderlineStroke());</span>
+	}
+
+	/**
+	 * The stroke used to underline hyperlinks. A thickness of 0 (what
+	 * {@code skinparam HyperlinkUnderline false} is converted to) means no
+	 * underline: every text driver skips an underline that thin.
+	 */
+	public UStroke getHyperlinkUnderlineStroke() {
+<span class="fc" id="L292">		return getStroke(PName.HyperlinkUnderlineThickness, PName.HyperlinkUnderlineStyle);</span>
 	}
 
 	public Fashion getSymbolContext(HColorSet set, Colors colors) {
-<span class="fc bfc" id="L288" title="All 2 branches covered.">		HColor backColor = colors == null ? null : colors.getColor(ColorType.BACK);</span>
-<span class="fc bfc" id="L289" title="All 2 branches covered.">		if (backColor == null)</span>
-<span class="fc" id="L290">			backColor = value(PName.BackGroundColor).asColor(set);</span>
-<span class="fc bfc" id="L291" title="All 2 branches covered.">		HColor foreColor = colors == null ? null : colors.getColor(ColorType.LINE);</span>
-<span class="pc bpc" id="L292" title="1 of 2 branches missed.">		if (foreColor == null)</span>
-<span class="fc" id="L293">			foreColor = value(PName.LineColor).asColor(set);</span>
-<span class="fc" id="L294">		final double deltaShadowing = getShadowing();</span>
-<span class="fc" id="L295">		final double roundCorner = value(PName.RoundCorner).asDouble();</span>
-<span class="fc" id="L296">		final double diagonalCorner = value(PName.DiagonalCorner).asDouble();</span>
-<span class="fc" id="L297">		return new Fashion(backColor, foreColor).withStroke(getStroke()).withDeltaShadow(deltaShadowing)</span>
-<span class="fc" id="L298">				.withCorner(roundCorner, diagonalCorner);</span>
+<span class="fc bfc" id="L296" title="All 2 branches covered.">		HColor backColor = colors == null ? null : colors.getColor(ColorType.BACK);</span>
+<span class="fc bfc" id="L297" title="All 2 branches covered.">		if (backColor == null)</span>
+<span class="fc" id="L298">			backColor = value(PName.BackGroundColor).asColor(set);</span>
+<span class="fc bfc" id="L299" title="All 2 branches covered.">		HColor foreColor = colors == null ? null : colors.getColor(ColorType.LINE);</span>
+<span class="pc bpc" id="L300" title="1 of 2 branches missed.">		if (foreColor == null)</span>
+<span class="fc" id="L301">			foreColor = value(PName.LineColor).asColor(set);</span>
+<span class="fc" id="L302">		final double deltaShadowing = getShadowing();</span>
+<span class="fc" id="L303">		final double roundCorner = value(PName.RoundCorner).asDouble();</span>
+<span class="fc" id="L304">		final double diagonalCorner = value(PName.DiagonalCorner).asDouble();</span>
+<span class="fc" id="L305">		return new Fashion(backColor, foreColor).withStroke(getStroke()).withDeltaShadow(deltaShadowing)</span>
+<span class="fc" id="L306">				.withCorner(roundCorner, diagonalCorner);</span>
 	}
 
 	public Fashion getSymbolContext(HColorSet set) {
-<span class="fc" id="L302">		return getSymbolContext(set, null);</span>
+<span class="fc" id="L310">		return getSymbolContext(set, null);</span>
 	}
 
 	public Style eventuallyOverride(UStroke stroke) {
-<span class="pc bpc" id="L306" title="1 of 2 branches missed.">		if (stroke == null)</span>
-<span class="nc" id="L307">			return this;</span>
+<span class="pc bpc" id="L314" title="1 of 2 branches missed.">		if (stroke == null)</span>
+<span class="nc" id="L315">			return this;</span>
 
-<span class="fc" id="L309">		Style result = this.eventuallyOverride(PName.LineThickness, stroke.getThickness());</span>
-<span class="fc" id="L310">		final double space = stroke.getDashSpace();</span>
-<span class="fc" id="L311">		final double visible = stroke.getDashVisible();</span>
-<span class="fc" id="L312">		result = result.eventuallyOverride(PName.LineStyle, &quot;&quot; + visible + &quot;-&quot; + space);</span>
-<span class="fc" id="L313">		return result;</span>
+<span class="fc" id="L317">		Style result = this.eventuallyOverride(PName.LineThickness, stroke.getThickness());</span>
+<span class="fc" id="L318">		final double space = stroke.getDashSpace();</span>
+<span class="fc" id="L319">		final double visible = stroke.getDashVisible();</span>
+<span class="fc" id="L320">		result = result.eventuallyOverride(PName.LineStyle, &quot;&quot; + visible + &quot;-&quot; + space);</span>
+<span class="fc" id="L321">		return result;</span>
 	}
 
 	public UStroke getStroke() {
-<span class="fc" id="L317">		return getStroke(PName.LineThickness, PName.LineStyle);</span>
+<span class="fc" id="L325">		return getStroke(PName.LineThickness, PName.LineStyle);</span>
 	}
 
 	private UStroke getStroke(final PName thicknessParam, final PName styleParam) {
-<span class="fc" id="L321">		final double thickness = value(thicknessParam).asDouble();</span>
-<span class="fc" id="L322">		final String dash = value(styleParam).asString();</span>
-<span class="fc bfc" id="L323" title="All 2 branches covered.">		if (dash.length() == 0)</span>
-<span class="fc" id="L324">			return UStroke.withThickness(thickness);</span>
+<span class="fc" id="L329">		final double thickness = value(thicknessParam).asDouble();</span>
+<span class="fc" id="L330">		final String dash = value(styleParam).asString();</span>
+<span class="fc bfc" id="L331" title="All 2 branches covered.">		if (dash.length() == 0)</span>
+<span class="fc" id="L332">			return UStroke.withThickness(thickness);</span>
 
 		try {
-<span class="fc" id="L327">			final StringTokenizer st = new StringTokenizer(dash, &quot;-;,&quot;);</span>
-<span class="fc" id="L328">			final double dashVisible = Double.parseDouble(st.nextToken().trim());</span>
-<span class="fc" id="L329">			double dashSpace = dashVisible;</span>
-<span class="fc bfc" id="L330" title="All 2 branches covered.">			if (st.hasMoreTokens())</span>
-<span class="fc" id="L331">				dashSpace = Double.parseDouble(st.nextToken().trim());</span>
+<span class="fc" id="L335">			final StringTokenizer st = new StringTokenizer(dash, &quot;-;,&quot;);</span>
+<span class="fc" id="L336">			final double dashVisible = Double.parseDouble(st.nextToken().trim());</span>
+<span class="fc" id="L337">			double dashSpace = dashVisible;</span>
+<span class="fc bfc" id="L338" title="All 2 branches covered.">			if (st.hasMoreTokens())</span>
+<span class="fc" id="L339">				dashSpace = Double.parseDouble(st.nextToken().trim());</span>
 
-<span class="fc" id="L333">			return new UStroke(dashVisible, dashSpace, thickness);</span>
-<span class="fc" id="L334">		} catch (Exception e) {</span>
-<span class="fc" id="L335">			return UStroke.withThickness(thickness);</span>
+<span class="fc" id="L341">			return new UStroke(dashVisible, dashSpace, thickness);</span>
+<span class="fc" id="L342">		} catch (Exception e) {</span>
+<span class="fc" id="L343">			return UStroke.withThickness(thickness);</span>
 		}
 	}
 
 	public UStroke getStroke(Colors colors) {
-<span class="fc" id="L340">		final UStroke stroke = colors.getSpecificLineStroke();</span>
-<span class="fc bfc" id="L341" title="All 2 branches covered.">		if (stroke == null)</span>
-<span class="fc" id="L342">			return getStroke();</span>
+<span class="fc" id="L348">		final UStroke stroke = colors.getSpecificLineStroke();</span>
+<span class="fc bfc" id="L349" title="All 2 branches covered.">		if (stroke == null)</span>
+<span class="fc" id="L350">			return getStroke();</span>
 
-<span class="fc" id="L344">		return stroke;</span>
+<span class="fc" id="L352">		return stroke;</span>
 	}
 
 	public LineBreakStrategy wrapWidth() {
-<span class="fc" id="L348">		final String value = value(PName.MaximumWidth).asString();</span>
-<span class="fc" id="L349">		return new LineBreakStrategy(value);</span>
+<span class="fc" id="L356">		final String value = value(PName.MaximumWidth).asString();</span>
+<span class="fc" id="L357">		return new LineBreakStrategy(value);</span>
 	}
 
 	public ClockwiseTopRightBottomLeft getPadding() {
-<span class="fc" id="L353">		final String padding = value(PName.Padding).asString();</span>
-<span class="fc" id="L354">		return ClockwiseTopRightBottomLeft.read(padding);</span>
+<span class="fc" id="L361">		final String padding = value(PName.Padding).asString();</span>
+<span class="fc" id="L362">		return ClockwiseTopRightBottomLeft.read(padding);</span>
 	}
 
 	public ClockwiseTopRightBottomLeft getMargin() {
-<span class="fc" id="L358">		final String margin = value(PName.Margin).asString();</span>
-<span class="fc" id="L359">		return ClockwiseTopRightBottomLeft.read(margin);</span>
+<span class="fc" id="L366">		final String margin = value(PName.Margin).asString();</span>
+<span class="fc" id="L367">		return ClockwiseTopRightBottomLeft.read(margin);</span>
 	}
 
 	public HorizontalAlignment getHorizontalAlignment() {
-<span class="fc" id="L363">		return value(PName.HorizontalAlignment).asHorizontalAlignment();</span>
+<span class="fc" id="L371">		return value(PName.HorizontalAlignment).asHorizontalAlignment();</span>
 	}
 
 	public static final String ID_TITLE = &quot;_title&quot;;
@@ -369,36 +377,36 @@ public class Style {
 
 	public TextBlock createTextBlockBordered(Display note, HColorSet set, ISkinSimple spriteContainer, String id,
 			LineBreakStrategy lineBreak) {
-<span class="fc" id="L372">		final HorizontalAlignment alignment = this.getHorizontalAlignment();</span>
-<span class="fc" id="L373">		final FontConfiguration fc = this.getFontConfiguration(set);</span>
+<span class="fc" id="L380">		final HorizontalAlignment alignment = this.getHorizontalAlignment();</span>
+<span class="fc" id="L381">		final FontConfiguration fc = this.getFontConfiguration(set);</span>
 
-<span class="fc" id="L375">		final TextBlock textBlock = note.create0(fc, alignment, spriteContainer, lineBreak, CreoleMode.FULL, null,</span>
+<span class="fc" id="L383">		final TextBlock textBlock = note.create0(fc, alignment, spriteContainer, lineBreak, CreoleMode.FULL, null,</span>
 				null);
 
-<span class="fc" id="L378">		final HColor backgroundColor = this.value(PName.BackGroundColor).asColor(set);</span>
-<span class="fc" id="L379">		final HColor lineColor = this.value(PName.LineColor).asColor(set);</span>
-<span class="fc" id="L380">		final UStroke stroke = this.getStroke();</span>
-<span class="fc" id="L381">		final int cornersize = this.value(PName.RoundCorner).asInt();</span>
-<span class="fc" id="L382">		final ClockwiseTopRightBottomLeft margin = this.getMargin();</span>
-<span class="fc" id="L383">		final ClockwiseTopRightBottomLeft padding = this.getPadding();</span>
-<span class="fc" id="L384">		final TextBlock result = TextBlockUtils.bordered(textBlock, stroke, lineColor, backgroundColor, cornersize,</span>
+<span class="fc" id="L386">		final HColor backgroundColor = this.value(PName.BackGroundColor).asColor(set);</span>
+<span class="fc" id="L387">		final HColor lineColor = this.value(PName.LineColor).asColor(set);</span>
+<span class="fc" id="L388">		final UStroke stroke = this.getStroke();</span>
+<span class="fc" id="L389">		final int cornersize = this.value(PName.RoundCorner).asInt();</span>
+<span class="fc" id="L390">		final ClockwiseTopRightBottomLeft margin = this.getMargin();</span>
+<span class="fc" id="L391">		final ClockwiseTopRightBottomLeft padding = this.getPadding();</span>
+<span class="fc" id="L392">		final TextBlock result = TextBlockUtils.bordered(textBlock, stroke, lineColor, backgroundColor, cornersize,</span>
 				padding, id);
-<span class="fc" id="L386">		return TextBlockUtils.withMargin(result, margin);</span>
+<span class="fc" id="L394">		return TextBlockUtils.withMargin(result, margin);</span>
 	}
 
 	public UGraphic applyStrokeAndLineColor(UGraphic ug, HColorSet colorSet) {
-<span class="fc" id="L390">		final HColor color = value(PName.LineColor).asColor(colorSet);</span>
-<span class="pc bpc" id="L391" title="1 of 2 branches missed.">		if (color == null)</span>
-<span class="nc" id="L392">			ug = ug.apply(HColors.none());</span>
+<span class="fc" id="L398">		final HColor color = value(PName.LineColor).asColor(colorSet);</span>
+<span class="pc bpc" id="L399" title="1 of 2 branches missed.">		if (color == null)</span>
+<span class="nc" id="L400">			ug = ug.apply(HColors.none());</span>
 		else
-<span class="fc" id="L394">			ug = ug.apply(color);</span>
+<span class="fc" id="L402">			ug = ug.apply(color);</span>
 
-<span class="fc" id="L396">		ug = ug.apply(getStroke());</span>
-<span class="fc" id="L397">		return ug;</span>
+<span class="fc" id="L404">		ug = ug.apply(getStroke());</span>
+<span class="fc" id="L405">		return ug;</span>
 	}
 
 	public Colors toColors(HColorSet colorSet) {
-<span class="fc" id="L401">		return Colors.empty().applyStyle(this, colorSet);</span>
+<span class="fc" id="L409">		return Colors.empty().applyStyle(this, colorSet);</span>
 
 	}
 

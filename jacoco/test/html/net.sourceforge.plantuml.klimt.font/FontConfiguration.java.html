@@ -211,68 +211,83 @@ public class FontConfiguration {
 
 	public static FontConfiguration create(ISkinParam skinParam, Style style, Colors colors) {
 <span class="fc" id="L213">		final HColor hyperlinkColor = style.value(PName.HyperLinkColor).asColor(skinParam.getIHtmlColorSet());</span>
-<span class="fc" id="L214">		final UStroke hyperlinkUnderlineStroke = skinParam.useUnderlineForHyperlink();</span>
-<span class="fc bfc" id="L215" title="All 2 branches covered.">		HColor color = colors == null ? null : colors.getColor(ColorType.TEXT);</span>
-<span class="pc bpc" id="L216" title="1 of 2 branches missed.">		if (color == null)</span>
-<span class="fc" id="L217">			color = style.value(PName.FontColor).asColor(skinParam.getIHtmlColorSet());</span>
-<span class="fc" id="L218">		return create(style.getUFont(), color, hyperlinkColor, hyperlinkUnderlineStroke, skinParam.getTabSize());</span>
+		// From the style, not from skinParam.useUnderlineForHyperlink(): the skinparam
+		// is converted into the style anyway, and reading only the skinparam made
+		// &lt;style&gt; HyperlinkUnderlineThickness 0 ignored on class members (issue #3109)
+<span class="fc" id="L217">		final UStroke hyperlinkUnderlineStroke = style.getHyperlinkUnderlineStroke();</span>
+<span class="fc bfc" id="L218" title="All 2 branches covered.">		HColor color = colors == null ? null : colors.getColor(ColorType.TEXT);</span>
+<span class="pc bpc" id="L219" title="1 of 2 branches missed.">		if (color == null)</span>
+<span class="fc" id="L220">			color = style.value(PName.FontColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L221">		return create(style.getUFont(), color, hyperlinkColor, hyperlinkUnderlineStroke, skinParam.getTabSize());</span>
 	}
 
 	@Override
 	public String toString() {
-<span class="nc" id="L223">		return styles.toString() + &quot; &quot; + currentColor;</span>
+<span class="nc" id="L226">		return styles.toString() + &quot; &quot; + currentColor;</span>
 	}
 
 	public static FontConfiguration create(UFont font, HColor color, HColor hyperlinkColor,
 			UStroke hyperlinkUnderlineStroke) {
-<span class="fc" id="L228">		return create(font, color, hyperlinkColor, hyperlinkUnderlineStroke, 8);</span>
+<span class="fc" id="L231">		return create(font, color, hyperlinkColor, hyperlinkUnderlineStroke, 8);</span>
 	}
 
 	// ---
 
 	public FontConfiguration forceFont(UFont newFont, HColor htmlColorForStereotype) {
-<span class="fc bfc" id="L234" title="All 2 branches covered.">		if (newFont == null)</span>
-<span class="fc" id="L235">			return add(FontStyle.ITALIC);</span>
+<span class="fc bfc" id="L237" title="All 2 branches covered.">		if (newFont == null)</span>
+<span class="fc" id="L238">			return add(FontStyle.ITALIC);</span>
 
-<span class="fc" id="L237">		FontConfiguration result = new FontConfiguration(styles, newFont, motherColor, newFont, currentColor,</span>
+<span class="fc" id="L240">		FontConfiguration result = new FontConfiguration(styles, newFont, motherColor, newFont, currentColor,</span>
 				extendedColor, fontPosition, svgAttributes, hyperlinkColor, hyperlinkUnderlineStroke, tabSize);
-<span class="pc bpc" id="L239" title="1 of 2 branches missed.">		if (htmlColorForStereotype != null)</span>
-<span class="fc" id="L240">			result = result.changeColor(htmlColorForStereotype);</span>
+<span class="pc bpc" id="L242" title="1 of 2 branches missed.">		if (htmlColorForStereotype != null)</span>
+<span class="fc" id="L243">			result = result.changeColor(htmlColorForStereotype);</span>
 
-<span class="fc" id="L242">		return result;</span>
+<span class="fc" id="L245">		return result;</span>
 	}
 
 	public FontConfiguration changeAttributes(SvgAttributes toBeAdded) {
-<span class="fc" id="L246">		return new FontConfiguration(styles, motherFont, motherColor, currentFont, currentColor, extendedColor,</span>
-<span class="fc" id="L247">				fontPosition, svgAttributes.add(toBeAdded), hyperlinkColor, hyperlinkUnderlineStroke, tabSize);</span>
+<span class="fc" id="L249">		return new FontConfiguration(styles, motherFont, motherColor, currentFont, currentColor, extendedColor,</span>
+<span class="fc" id="L250">				fontPosition, svgAttributes.add(toBeAdded), hyperlinkColor, hyperlinkUnderlineStroke, tabSize);</span>
 	}
 
 	private FontConfiguration withHyperlink() {
-<span class="fc" id="L251">		return new FontConfiguration(styles, motherFont, motherColor, currentFont, hyperlinkColor, extendedColor,</span>
+<span class="fc" id="L254">		return new FontConfiguration(styles, motherFont, motherColor, currentFont, hyperlinkColor, extendedColor,</span>
 				fontPosition, svgAttributes, hyperlinkColor, hyperlinkUnderlineStroke, tabSize);
 	}
 
+	/**
+	 * Changes the text color as an explicit inline {@code &lt;color&gt;} (or
+	 * {@code &lt;font color&gt;}) does: a hyperlink written inside that span takes the
+	 * same color, instead of the diagram-wide {@code HyperlinkColor}. A plain
+	 * {@link #changeColor(HColor)} (style, stereotype, background adjustment...)
+	 * keeps the hyperlink color untouched (issue #3109).
+	 */
+	public FontConfiguration changeColorIncludingHyperlink(HColor newHtmlColor) {
+<span class="fc" id="L266">		return new FontConfiguration(styles, motherFont, motherColor, currentFont, newHtmlColor, extendedColor,</span>
+				fontPosition, svgAttributes, newHtmlColor, hyperlinkUnderlineStroke, tabSize);
+	}
+
 	public FontConfiguration changeColor(HColor newHtmlColor) {
-<span class="fc" id="L256">		return new FontConfiguration(styles, motherFont, motherColor, currentFont, newHtmlColor, extendedColor,</span>
+<span class="fc" id="L271">		return new FontConfiguration(styles, motherFont, motherColor, currentFont, newHtmlColor, extendedColor,</span>
 				fontPosition, svgAttributes, hyperlinkColor, hyperlinkUnderlineStroke, tabSize);
 	}
 
 	public FontConfiguration changeExtendedColor(HColor newExtendedColor) {
-<span class="fc" id="L261">		return new FontConfiguration(styles, motherFont, motherColor, currentFont, currentColor, newExtendedColor,</span>
+<span class="fc" id="L276">		return new FontConfiguration(styles, motherFont, motherColor, currentFont, currentColor, newExtendedColor,</span>
 				fontPosition, svgAttributes, hyperlinkColor, hyperlinkUnderlineStroke, tabSize);
 	}
 
 	public FontConfiguration changeSize(float size) {
-<span class="fc" id="L266">		return new FontConfiguration(styles, motherFont, motherColor, currentFont.withSize(size), currentColor,</span>
+<span class="fc" id="L281">		return new FontConfiguration(styles, motherFont, motherColor, currentFont.withSize(size), currentColor,</span>
 				extendedColor, fontPosition, svgAttributes, hyperlinkColor, hyperlinkUnderlineStroke, tabSize);
 	}
 
 	public FontConfiguration bigger(double delta) {
-<span class="fc" id="L271">		return changeSize((float) (currentFont.getSize() + delta));</span>
+<span class="fc" id="L286">		return changeSize((float) (currentFont.getSize() + delta));</span>
 	}
 
 	public FontConfiguration changeFontPosition(FontPosition fontPosition) {
-<span class="nc" id="L275">		return new FontConfiguration(styles, motherFont, motherColor, currentFont, currentColor, extendedColor,</span>
+<span class="nc" id="L290">		return new FontConfiguration(styles, motherFont, motherColor, currentFont, currentColor, extendedColor,</span>
 				fontPosition, svgAttributes, hyperlinkColor, hyperlinkUnderlineStroke, tabSize);
 	}
 
@@ -285,103 +300,103 @@ public class FontConfiguration {
 	 * @return a new {@code FontConfiguration} with the updated family
 	 */
 	public FontConfiguration changeFamily(String family) {
-<span class="fc" id="L288">		final UFont font = UFontFactory.build(family, currentFont.getFontFace(), currentFont.getSize());</span>
-<span class="fc" id="L289">		return new FontConfiguration(styles, motherFont, motherColor, font, currentColor, extendedColor, fontPosition,</span>
+<span class="fc" id="L303">		final UFont font = UFontFactory.build(family, currentFont.getFontFace(), currentFont.getSize());</span>
+<span class="fc" id="L304">		return new FontConfiguration(styles, motherFont, motherColor, font, currentColor, extendedColor, fontPosition,</span>
 				svgAttributes, hyperlinkColor, hyperlinkUnderlineStroke, tabSize);
 	}
 
 	public FontConfiguration resetFont() {
-<span class="nc" id="L294">		return new FontConfiguration(styles, motherFont, motherColor, motherFont, motherColor, null,</span>
-<span class="nc" id="L295">				FontPosition.NORMAL, SvgAttributes.empty(), hyperlinkColor, hyperlinkUnderlineStroke, tabSize);</span>
+<span class="nc" id="L309">		return new FontConfiguration(styles, motherFont, motherColor, motherFont, motherColor, null,</span>
+<span class="nc" id="L310">				FontPosition.NORMAL, SvgAttributes.empty(), hyperlinkColor, hyperlinkUnderlineStroke, tabSize);</span>
 	}
 
 	public FontConfiguration add(FontStyle style) {
-<span class="fc" id="L299">		final EnumSet&lt;FontStyle&gt; r = styles.clone();</span>
-<span class="pc bpc" id="L300" title="1 of 2 branches missed.">		if (style == FontStyle.PLAIN)</span>
-<span class="nc" id="L301">			r.clear();</span>
+<span class="fc" id="L314">		final EnumSet&lt;FontStyle&gt; r = styles.clone();</span>
+<span class="pc bpc" id="L315" title="1 of 2 branches missed.">		if (style == FontStyle.PLAIN)</span>
+<span class="nc" id="L316">			r.clear();</span>
 
-<span class="fc" id="L303">		r.add(style);</span>
-<span class="fc" id="L304">		return new FontConfiguration(r, motherFont, motherColor, currentFont, currentColor, extendedColor, fontPosition,</span>
+<span class="fc" id="L318">		r.add(style);</span>
+<span class="fc" id="L319">		return new FontConfiguration(r, motherFont, motherColor, currentFont, currentColor, extendedColor, fontPosition,</span>
 				svgAttributes, hyperlinkColor, hyperlinkUnderlineStroke, tabSize);
 	}
 
 	public FontConfiguration italic() {
-<span class="fc" id="L309">		return add(FontStyle.ITALIC);</span>
+<span class="fc" id="L324">		return add(FontStyle.ITALIC);</span>
 	}
 
 	public FontConfiguration bold() {
-<span class="fc" id="L313">		return add(FontStyle.BOLD);</span>
+<span class="fc" id="L328">		return add(FontStyle.BOLD);</span>
 	}
 
 	public FontConfiguration unbold() {
-<span class="nc" id="L317">		return remove(FontStyle.BOLD);</span>
+<span class="nc" id="L332">		return remove(FontStyle.BOLD);</span>
 	}
 
 	public FontConfiguration unitalic() {
-<span class="nc" id="L321">		return remove(FontStyle.ITALIC);</span>
+<span class="nc" id="L336">		return remove(FontStyle.ITALIC);</span>
 	}
 
 	public FontConfiguration underline() {
-<span class="fc" id="L325">		return add(FontStyle.UNDERLINE);</span>
+<span class="fc" id="L340">		return add(FontStyle.UNDERLINE);</span>
 	}
 
 	public FontConfiguration wave(HColor color) {
-<span class="fc" id="L329">		return add(FontStyle.WAVE).changeExtendedColor(color);</span>
+<span class="fc" id="L344">		return add(FontStyle.WAVE).changeExtendedColor(color);</span>
 	}
 
 	public FontConfiguration hyperlink() {
-<span class="fc bfc" id="L333" title="All 2 branches covered.">		if (hyperlinkUnderlineStroke != null)</span>
-<span class="fc" id="L334">			return add(FontStyle.UNDERLINE).withHyperlink();</span>
+<span class="fc bfc" id="L348" title="All 2 branches covered.">		if (hyperlinkUnderlineStroke != null)</span>
+<span class="fc" id="L349">			return add(FontStyle.UNDERLINE).withHyperlink();</span>
 
-<span class="fc" id="L336">		return withHyperlink();</span>
+<span class="fc" id="L351">		return withHyperlink();</span>
 	}
 
 	public FontConfiguration remove(FontStyle style) {
-<span class="nc" id="L340">		final EnumSet&lt;FontStyle&gt; r = styles.clone();</span>
-<span class="nc" id="L341">		r.remove(style);</span>
-<span class="nc" id="L342">		return new FontConfiguration(r, motherFont, motherColor, currentFont, currentColor, extendedColor, fontPosition,</span>
+<span class="nc" id="L355">		final EnumSet&lt;FontStyle&gt; r = styles.clone();</span>
+<span class="nc" id="L356">		r.remove(style);</span>
+<span class="nc" id="L357">		return new FontConfiguration(r, motherFont, motherColor, currentFont, currentColor, extendedColor, fontPosition,</span>
 				svgAttributes, hyperlinkColor, hyperlinkUnderlineStroke, tabSize);
 	}
 
 	public FontConfiguration adjustColorForBackground(UGraphic ug) {
-<span class="fc" id="L347">		HColor backcolor = ug.getParam().getBackcolor();</span>
-<span class="fc bfc" id="L348" title="All 2 branches covered.">		if (backcolor.isTransparent())</span>
-<span class="fc" id="L349">			backcolor = ug.getDefaultBackground();</span>
+<span class="fc" id="L362">		HColor backcolor = ug.getParam().getBackcolor();</span>
+<span class="fc bfc" id="L363" title="All 2 branches covered.">		if (backcolor.isTransparent())</span>
+<span class="fc" id="L364">			backcolor = ug.getDefaultBackground();</span>
 
-<span class="fc" id="L351">		final HColor textColor = getColor().getAppropriateColor(backcolor);</span>
-<span class="fc" id="L352">		return changeColor(textColor);</span>
+<span class="fc" id="L366">		final HColor textColor = getColor().getAppropriateColor(backcolor);</span>
+<span class="fc" id="L367">		return changeColor(textColor);</span>
 	}
 
 	public HColor getColor() {
-<span class="fc" id="L356">		return currentColor;</span>
+<span class="fc" id="L371">		return currentColor;</span>
 	}
 
 	public HColor getExtendedColor() {
-<span class="fc" id="L360">		return extendedColor;</span>
+<span class="fc" id="L375">		return extendedColor;</span>
 	}
 
 	public boolean containsStyle(FontStyle style) {
-<span class="fc" id="L364">		return styles.contains(style);</span>
+<span class="fc" id="L379">		return styles.contains(style);</span>
 	}
 
 	public int getSpace() {
-<span class="fc" id="L368">		return fontPosition.getSpace();</span>
+<span class="fc" id="L383">		return fontPosition.getSpace();</span>
 	}
 
 	public Map&lt;String, String&gt; getAttributes() {
-<span class="fc" id="L372">		return svgAttributes.attributes();</span>
+<span class="fc" id="L387">		return svgAttributes.attributes();</span>
 	}
 
 	public double getSize2D() {
-<span class="fc" id="L376">		return currentFont.getSize2D();</span>
+<span class="fc" id="L391">		return currentFont.getSize2D();</span>
 	}
 
 	public int getTabSize() {
-<span class="fc" id="L380">		return tabSize;</span>
+<span class="fc" id="L395">		return tabSize;</span>
 	}
 
 	public UStroke getUnderlineStroke() {
-<span class="fc" id="L384">		return hyperlinkUnderlineStroke;</span>
+<span class="fc" id="L399">		return hyperlinkUnderlineStroke;</span>
 		// return UStroke.simple();
 		// return new UStroke(3, 5, 2);
 	}

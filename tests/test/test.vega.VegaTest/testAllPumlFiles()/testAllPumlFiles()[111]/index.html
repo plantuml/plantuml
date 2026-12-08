@@ -24,7 +24,7 @@
 </ul>
 <div class="tab">
 <h2>Gradle Test Run :test</h2>
-<h1>python/metadata</h1>
+<h1>python/macro</h1>
 <div class="tab-container">
 <ul class="tabLinks">
 <li>
@@ -43,7 +43,7 @@
 <tr>
 <td>
 <div class="infoBox">
-<div class="counter">11</div>
+<div class="counter">33</div>
 <p>tests</p>
 </div>
 </td>
@@ -61,7 +61,7 @@
 </td>
 <td>
 <div class="infoBox duration">
-<div class="counter">0.017s</div>
+<div class="counter">0.090s</div>
 <p>duration</p>
 </div>
 </td>
@@ -91,16 +91,16 @@
 </tr>
 </thead>
 <tr>
-<td class="success">T13.10-no-header-is-empty-dict.puml</td>
+<td class="success">T12.10-emits-then-returns.puml</td>
 <td class="path">testAllPumlFiles()[111][10]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.001s</td>
+<td>0.003s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T13.11-values-are-str.puml</td>
+<td class="success">T12.11-error-inside-a-macro.puml</td>
 <td class="path">testAllPumlFiles()[111][11]</td>
 <td>1</td>
 <td>0</td>
@@ -109,8 +109,17 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T13.01-basic.puml</td>
-<td class="path">testAllPumlFiles()[111][1]</td>
+<td class="success">T12.12-explicit-dollar-name.puml</td>
+<td class="path">testAllPumlFiles()[111][12]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.13-explicit-legacy-name.puml</td>
+<td class="path">testAllPumlFiles()[111][13]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -118,7 +127,160 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T13.02-block-text-keeps-indentation.puml</td>
+<td class="success">T12.14-function-still-callable.puml</td>
+<td class="path">testAllPumlFiles()[111][14]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.15-inline-value.puml</td>
+<td class="path">testAllPumlFiles()[111][15]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.16-interpolation-first.puml</td>
+<td class="path">testAllPumlFiles()[111][16]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.17-invalid-explicit-name.puml</td>
+<td class="path">testAllPumlFiles()[111][17]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.18-keyword-arguments-and-defaults.puml</td>
+<td class="path">testAllPumlFiles()[111][18]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.005s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.19-legacy-define-after-macro.puml</td>
+<td class="path">testAllPumlFiles()[111][19]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.01-arguments-are-strings.puml</td>
+<td class="path">testAllPumlFiles()[111][1]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.20-macro-calls-macro-as-python.puml</td>
+<td class="path">testAllPumlFiles()[111][20]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.21-name-followed-directly-by-parenthesis.puml</td>
+<td class="path">testAllPumlFiles()[111][21]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.004s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.22-no-arguments.puml</td>
+<td class="path">testAllPumlFiles()[111][22]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.23-no-macro-no-change.puml</td>
+<td class="path">testAllPumlFiles()[111][23]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.24-parentheses-inside-arguments.puml</td>
+<td class="path">testAllPumlFiles()[111][24]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.25-procedure-emits-lines.puml</td>
+<td class="path">testAllPumlFiles()[111][25]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.26-procedure-with-text-lines.puml</td>
+<td class="path">testAllPumlFiles()[111][26]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.27-puml-macro-alias.puml</td>
+<td class="path">testAllPumlFiles()[111][27]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.28-quoted-and-bare-arguments.puml</td>
+<td class="path">testAllPumlFiles()[111][28]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.004s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.29-replaced-inside-quotes.puml</td>
+<td class="path">testAllPumlFiles()[111][29]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.02-arguments-are-strings2.puml</td>
 <td class="path">testAllPumlFiles()[111][2]</td>
 <td>1</td>
 <td>0</td>
@@ -127,53 +289,71 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T13.03-chart-pie-from-header.puml</td>
+<td class="success">T12.30-result-not-rescanned.puml</td>
+<td class="path">testAllPumlFiles()[111][30]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.31-returns-none-and-emits-nothing.puml</td>
+<td class="path">testAllPumlFiles()[111][31]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.32-several-calls-per-line.puml</td>
+<td class="path">testAllPumlFiles()[111][32]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.33-too-many-arguments.puml</td>
+<td class="path">testAllPumlFiles()[111][33]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.03-arguments-are-strings3.puml</td>
 <td class="path">testAllPumlFiles()[111][3]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.002s</td>
+<td>0.003s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T13.04-duplicate-key-is-an-error.puml</td>
+<td class="success">T12.04-called-from-a-legacy-procedure.puml</td>
 <td class="path">testAllPumlFiles()[111][4]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0s</td>
+<td>0.002s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T13.05-get-with-default.puml</td>
+<td class="success">T12.05-called-inside-a-python-block.puml</td>
 <td class="path">testAllPumlFiles()[111][5]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.001s</td>
+<td>0.003s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T13.06-header-must-be-a-map.puml</td>
+<td class="success">T12.06-conflict-with-legacy-define.puml</td>
 <td class="path">testAllPumlFiles()[111][6]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.001s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">T13.07-header-without-python-is-ignored.puml</td>
-<td class="path">testAllPumlFiles()[111][7]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.001s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">T13.08-keys-in-document-order.puml</td>
-<td class="path">testAllPumlFiles()[111][8]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -181,7 +361,25 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T13.09-nested-map-and-list.puml</td>
+<td class="success">T12.07-declared-before-use.puml</td>
+<td class="path">testAllPumlFiles()[111][7]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.08-declared-on-a-bang-line.puml</td>
+<td class="path">testAllPumlFiles()[111][8]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T12.09-duplicate-declaration.puml</td>
 <td class="path">testAllPumlFiles()[111][9]</td>
 <td>1</td>
 <td>0</td>
@@ -202,7 +400,7 @@
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 9.3.1</a> at Dec 8, 2026, 3:05:14 PM</p>
+<a href="https://www.gradle.org">Gradle 9.3.1</a> at Dec 8, 2026, 6:40:39 PM</p>
 </div>
 </div>
 </body>

@@ -2143,28 +2143,35 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color"><span class="type-name-label">FontConfiguration.</span><code><a href="../../font/FontConfiguration.html#changeColor(net.sourceforge.plantuml.klimt.color.HColor)" class="member-name-link">changeColor</a><wbr>(<a href="../HColor.html" title="class in net.sourceforge.plantuml.klimt.color">HColor</a>&nbsp;newHtmlColor)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code><a href="../../font/FontConfiguration.html" title="class in net.sourceforge.plantuml.klimt.font">FontConfiguration</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">FontConfiguration.</span><code><a href="../../font/FontConfiguration.html#changeExtendedColor(net.sourceforge.plantuml.klimt.color.HColor)" class="member-name-link">changeExtendedColor</a><wbr>(<a href="../HColor.html" title="class in net.sourceforge.plantuml.klimt.color">HColor</a>&nbsp;newExtendedColor)</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>static <a href="../../font/FontConfiguration.html" title="class in net.sourceforge.plantuml.klimt.font">FontConfiguration</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">FontConfiguration.</span><code><a href="../../font/FontConfiguration.html#create(net.sourceforge.plantuml.klimt.font.UFont,net.sourceforge.plantuml.klimt.color.HColor,net.sourceforge.plantuml.klimt.color.HColor,net.sourceforge.plantuml.klimt.UStroke)" class="member-name-link">create</a><wbr>(<a href="../../font/UFont.html" title="class in net.sourceforge.plantuml.klimt.font">UFont</a>&nbsp;font,
+<div class="col-second odd-row-color"><span class="type-name-label">FontConfiguration.</span><code><a href="../../font/FontConfiguration.html#changeColorIncludingHyperlink(net.sourceforge.plantuml.klimt.color.HColor)" class="member-name-link">changeColorIncludingHyperlink</a><wbr>(<a href="../HColor.html" title="class in net.sourceforge.plantuml.klimt.color">HColor</a>&nbsp;newHtmlColor)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Changes the text color as an explicit inline <code>&lt;color&gt;</code> (or
+ <code>&lt;font color&gt;</code>) does: a hyperlink written inside that span takes the
+ same color, instead of the diagram-wide <code>HyperlinkColor</code>.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../../font/FontConfiguration.html" title="class in net.sourceforge.plantuml.klimt.font">FontConfiguration</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">FontConfiguration.</span><code><a href="../../font/FontConfiguration.html#changeExtendedColor(net.sourceforge.plantuml.klimt.color.HColor)" class="member-name-link">changeExtendedColor</a><wbr>(<a href="../HColor.html" title="class in net.sourceforge.plantuml.klimt.color">HColor</a>&nbsp;newExtendedColor)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static <a href="../../font/FontConfiguration.html" title="class in net.sourceforge.plantuml.klimt.font">FontConfiguration</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">FontConfiguration.</span><code><a href="../../font/FontConfiguration.html#create(net.sourceforge.plantuml.klimt.font.UFont,net.sourceforge.plantuml.klimt.color.HColor,net.sourceforge.plantuml.klimt.color.HColor,net.sourceforge.plantuml.klimt.UStroke)" class="member-name-link">create</a><wbr>(<a href="../../font/UFont.html" title="class in net.sourceforge.plantuml.klimt.font">UFont</a>&nbsp;font,
  <a href="../HColor.html" title="class in net.sourceforge.plantuml.klimt.color">HColor</a>&nbsp;color,
  <a href="../HColor.html" title="class in net.sourceforge.plantuml.klimt.color">HColor</a>&nbsp;hyperlinkColor,
  <a href="../../UStroke.html" title="class in net.sourceforge.plantuml.klimt">UStroke</a>&nbsp;hyperlinkUnderlineStroke)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static <a href="../../font/FontConfiguration.html" title="class in net.sourceforge.plantuml.klimt.font">FontConfiguration</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">FontConfiguration.</span><code><a href="../../font/FontConfiguration.html#create(net.sourceforge.plantuml.klimt.font.UFont,net.sourceforge.plantuml.klimt.color.HColor,net.sourceforge.plantuml.klimt.color.HColor,net.sourceforge.plantuml.klimt.UStroke,int)" class="member-name-link">create</a><wbr>(<a href="../../font/UFont.html" title="class in net.sourceforge.plantuml.klimt.font">UFont</a>&nbsp;font,
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>static <a href="../../font/FontConfiguration.html" title="class in net.sourceforge.plantuml.klimt.font">FontConfiguration</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">FontConfiguration.</span><code><a href="../../font/FontConfiguration.html#create(net.sourceforge.plantuml.klimt.font.UFont,net.sourceforge.plantuml.klimt.color.HColor,net.sourceforge.plantuml.klimt.color.HColor,net.sourceforge.plantuml.klimt.UStroke,int)" class="member-name-link">create</a><wbr>(<a href="../../font/UFont.html" title="class in net.sourceforge.plantuml.klimt.font">UFont</a>&nbsp;font,
  <a href="../HColor.html" title="class in net.sourceforge.plantuml.klimt.color">HColor</a>&nbsp;color,
  <a href="../HColor.html" title="class in net.sourceforge.plantuml.klimt.color">HColor</a>&nbsp;hyperlinkColor,
  <a href="../../UStroke.html" title="class in net.sourceforge.plantuml.klimt">UStroke</a>&nbsp;hyperlinkUnderlineStroke,
  int&nbsp;tabSize)</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="../../font/FontConfiguration.html" title="class in net.sourceforge.plantuml.klimt.font">FontConfiguration</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">FontConfiguration.</span><code><a href="../../font/FontConfiguration.html#forceFont(net.sourceforge.plantuml.klimt.font.UFont,net.sourceforge.plantuml.klimt.color.HColor)" class="member-name-link">forceFont</a><wbr>(<a href="../../font/UFont.html" title="class in net.sourceforge.plantuml.klimt.font">UFont</a>&nbsp;newFont,
- <a href="../HColor.html" title="class in net.sourceforge.plantuml.klimt.color">HColor</a>&nbsp;htmlColorForStereotype)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code><a href="../../font/FontConfiguration.html" title="class in net.sourceforge.plantuml.klimt.font">FontConfiguration</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">FontConfiguration.</span><code><a href="../../font/FontConfiguration.html#wave(net.sourceforge.plantuml.klimt.color.HColor)" class="member-name-link">wave</a><wbr>(<a href="../HColor.html" title="class in net.sourceforge.plantuml.klimt.color">HColor</a>&nbsp;color)</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">FontConfiguration.</span><code><a href="../../font/FontConfiguration.html#forceFont(net.sourceforge.plantuml.klimt.font.UFont,net.sourceforge.plantuml.klimt.color.HColor)" class="member-name-link">forceFont</a><wbr>(<a href="../../font/UFont.html" title="class in net.sourceforge.plantuml.klimt.font">UFont</a>&nbsp;newFont,
+ <a href="../HColor.html" title="class in net.sourceforge.plantuml.klimt.color">HColor</a>&nbsp;htmlColorForStereotype)</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="../../font/FontConfiguration.html" title="class in net.sourceforge.plantuml.klimt.font">FontConfiguration</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">FontConfiguration.</span><code><a href="../../font/FontConfiguration.html#wave(net.sourceforge.plantuml.klimt.color.HColor)" class="member-name-link">wave</a><wbr>(<a href="../HColor.html" title="class in net.sourceforge.plantuml.klimt.color">HColor</a>&nbsp;color)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
 </li>

@@ -259,186 +259,188 @@ public class FromSkinparamToStyle {
 
 		// addConvert(&quot;lifelineStrategy&quot;, PName.LineStyle, SName.lifeLine);
 <span class="fc" id="L261">		addConvert(&quot;wrapWidth&quot;, PName.MaximumWidth, SName.element);</span>
-<span class="fc" id="L262">		addConvert(&quot;HyperlinkUnderline&quot;, PName.HyperlinkUnderlineThickness, SName.element);</span>
-<span class="fc" id="L263">		addConvert(&quot;StereotypeAlignment&quot;, PName.HorizontalAlignment, SName.stereotype);</span>
+		// root, like hyperlinkColor: under element only, title, legend, header, footer
+		// and caption kept their underline (issue #3109)
+<span class="fc" id="L264">		addConvert(&quot;HyperlinkUnderline&quot;, PName.HyperlinkUnderlineThickness, SName.root);</span>
+<span class="fc" id="L265">		addConvert(&quot;StereotypeAlignment&quot;, PName.HorizontalAlignment, SName.stereotype);</span>
 
-<span class="fc" id="L265">		addConvert(&quot;stereotypeABackgroundColor&quot;, PName.BackGroundColor, SName.spotAbstractClass);</span>
-<span class="fc" id="L266">		addConvert(&quot;stereotypeABorderColor&quot;, PName.LineColor, SName.spotAbstractClass);</span>
-<span class="fc" id="L267">		addConvert(&quot;stereotypeCBackgroundColor&quot;, PName.BackGroundColor, SName.spotClass);</span>
-<span class="fc" id="L268">		addConvert(&quot;stereotypeCBorderColor&quot;, PName.LineColor, SName.spotClass);</span>
-<span class="fc" id="L269">		addConvert(&quot;stereotypeEBackgroundColor&quot;, PName.BackGroundColor, SName.spotEnum);</span>
-<span class="fc" id="L270">		addConvert(&quot;stereotypeEBorderColor&quot;, PName.LineColor, SName.spotEnum);</span>
-<span class="fc" id="L271">		addConvert(&quot;stereotypeIBackgroundColor&quot;, PName.BackGroundColor, SName.spotInterface);</span>
-<span class="fc" id="L272">		addConvert(&quot;stereotypeIBorderColor&quot;, PName.LineColor, SName.spotInterface);</span>
-<span class="fc" id="L273">		addConvert(&quot;stereotypeNBackgroundColor&quot;, PName.BackGroundColor, SName.spotAnnotation);</span>
-<span class="fc" id="L274">		addConvert(&quot;stereotypeNBorderColor&quot;, PName.LineColor, SName.spotAnnotation);</span>
-<span class="fc" id="L275">		addConvert(&quot;stereotypeRBackgroundColor&quot;, PName.BackGroundColor, SName.spotRecord);</span>
-<span class="fc" id="L276">		addConvert(&quot;stereotypeRBorderColor&quot;, PName.LineColor, SName.spotRecord);</span>
-<span class="fc" id="L277">		addConvert(&quot;stereotypeDBackgroundColor&quot;, PName.BackGroundColor, SName.spotDataClass);</span>
-<span class="fc" id="L278">		addConvert(&quot;stereotypeDBorderColor&quot;, PName.LineColor, SName.spotDataClass);</span>
-<span class="fc" id="L279">	}</span>
+<span class="fc" id="L267">		addConvert(&quot;stereotypeABackgroundColor&quot;, PName.BackGroundColor, SName.spotAbstractClass);</span>
+<span class="fc" id="L268">		addConvert(&quot;stereotypeABorderColor&quot;, PName.LineColor, SName.spotAbstractClass);</span>
+<span class="fc" id="L269">		addConvert(&quot;stereotypeCBackgroundColor&quot;, PName.BackGroundColor, SName.spotClass);</span>
+<span class="fc" id="L270">		addConvert(&quot;stereotypeCBorderColor&quot;, PName.LineColor, SName.spotClass);</span>
+<span class="fc" id="L271">		addConvert(&quot;stereotypeEBackgroundColor&quot;, PName.BackGroundColor, SName.spotEnum);</span>
+<span class="fc" id="L272">		addConvert(&quot;stereotypeEBorderColor&quot;, PName.LineColor, SName.spotEnum);</span>
+<span class="fc" id="L273">		addConvert(&quot;stereotypeIBackgroundColor&quot;, PName.BackGroundColor, SName.spotInterface);</span>
+<span class="fc" id="L274">		addConvert(&quot;stereotypeIBorderColor&quot;, PName.LineColor, SName.spotInterface);</span>
+<span class="fc" id="L275">		addConvert(&quot;stereotypeNBackgroundColor&quot;, PName.BackGroundColor, SName.spotAnnotation);</span>
+<span class="fc" id="L276">		addConvert(&quot;stereotypeNBorderColor&quot;, PName.LineColor, SName.spotAnnotation);</span>
+<span class="fc" id="L277">		addConvert(&quot;stereotypeRBackgroundColor&quot;, PName.BackGroundColor, SName.spotRecord);</span>
+<span class="fc" id="L278">		addConvert(&quot;stereotypeRBorderColor&quot;, PName.LineColor, SName.spotRecord);</span>
+<span class="fc" id="L279">		addConvert(&quot;stereotypeDBackgroundColor&quot;, PName.BackGroundColor, SName.spotDataClass);</span>
+<span class="fc" id="L280">		addConvert(&quot;stereotypeDBorderColor&quot;, PName.LineColor, SName.spotDataClass);</span>
+<span class="fc" id="L281">	}</span>
 
 	private static void addMagic(SName sname) {
-<span class="fc" id="L282">		final String cleanName = sname.name().replace(&quot;_&quot;, &quot;&quot;);</span>
-<span class="fc" id="L283">		addConvert(cleanName + &quot;BackgroundColor&quot;, PName.BackGroundColor, sname);</span>
-<span class="fc" id="L284">		addConvert(cleanName + &quot;BorderColor&quot;, PName.LineColor, sname);</span>
-<span class="fc" id="L285">		addConvert(cleanName + &quot;BorderThickness&quot;, PName.LineThickness, sname);</span>
-<span class="fc" id="L286">		addConvert(cleanName + &quot;RoundCorner&quot;, PName.RoundCorner, sname);</span>
-<span class="fc" id="L287">		addConvert(cleanName + &quot;DiagonalCorner&quot;, PName.DiagonalCorner, sname);</span>
-<span class="fc" id="L288">		addConvert(cleanName + &quot;BorderStyle&quot;, PName.LineStyle, sname);</span>
-<span class="fc" id="L289">		addConFont(cleanName, sname);</span>
-<span class="fc" id="L290">		addConvert(cleanName + &quot;Shadowing&quot;, PName.Shadowing, sname);</span>
+<span class="fc" id="L284">		final String cleanName = sname.name().replace(&quot;_&quot;, &quot;&quot;);</span>
+<span class="fc" id="L285">		addConvert(cleanName + &quot;BackgroundColor&quot;, PName.BackGroundColor, sname);</span>
+<span class="fc" id="L286">		addConvert(cleanName + &quot;BorderColor&quot;, PName.LineColor, sname);</span>
+<span class="fc" id="L287">		addConvert(cleanName + &quot;BorderThickness&quot;, PName.LineThickness, sname);</span>
+<span class="fc" id="L288">		addConvert(cleanName + &quot;RoundCorner&quot;, PName.RoundCorner, sname);</span>
+<span class="fc" id="L289">		addConvert(cleanName + &quot;DiagonalCorner&quot;, PName.DiagonalCorner, sname);</span>
+<span class="fc" id="L290">		addConvert(cleanName + &quot;BorderStyle&quot;, PName.LineStyle, sname);</span>
+<span class="fc" id="L291">		addConFont(cleanName, sname);</span>
+<span class="fc" id="L292">		addConvert(cleanName + &quot;Shadowing&quot;, PName.Shadowing, sname);</span>
 
-<span class="fc" id="L292">		addConvert(cleanName + &quot;StereotypeFontSize&quot;, PName.FontSize, SName.stereotype, sname);</span>
-<span class="fc" id="L293">		addConvert(cleanName + &quot;StereotypeFontStyle&quot;, PName.FontStyle, SName.stereotype, sname);</span>
-<span class="fc" id="L294">		addConvert(cleanName + &quot;StereotypeFontColor&quot;, PName.FontColor, SName.stereotype, sname);</span>
-<span class="fc" id="L295">		addConvert(cleanName + &quot;StereotypeFontName&quot;, PName.FontName, SName.stereotype, sname);</span>
+<span class="fc" id="L294">		addConvert(cleanName + &quot;StereotypeFontSize&quot;, PName.FontSize, SName.stereotype, sname);</span>
+<span class="fc" id="L295">		addConvert(cleanName + &quot;StereotypeFontStyle&quot;, PName.FontStyle, SName.stereotype, sname);</span>
+<span class="fc" id="L296">		addConvert(cleanName + &quot;StereotypeFontColor&quot;, PName.FontColor, SName.stereotype, sname);</span>
+<span class="fc" id="L297">		addConvert(cleanName + &quot;StereotypeFontName&quot;, PName.FontName, SName.stereotype, sname);</span>
 
-<span class="fc" id="L297">	}</span>
+<span class="fc" id="L299">	}</span>
 
-<span class="fc" id="L299">	private final List&lt;Style&gt; styles = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L301">	private final List&lt;Style&gt; styles = new ArrayList&lt;&gt;();</span>
 	private final String stereo;
 	private final String key;
 
-<span class="fc" id="L303">	public FromSkinparamToStyle(String key) {</span>
+<span class="fc" id="L305">	public FromSkinparamToStyle(String key) {</span>
 
-<span class="fc bfc" id="L305" title="All 2 branches covered.">		if (key.contains(&quot;&lt;&lt;&quot;)) {</span>
-<span class="fc" id="L306">			final StringTokenizer st = new StringTokenizer(key, &quot;&lt;&gt;&quot;);</span>
-<span class="fc" id="L307">			this.key = st.nextToken();</span>
-<span class="pc bpc" id="L308" title="1 of 2 branches missed.">			this.stereo = st.hasMoreTokens() ? st.nextToken().trim() : null;</span>
-<span class="fc" id="L309">		} else {</span>
-<span class="fc" id="L310">			this.key = key;</span>
-<span class="fc" id="L311">			this.stereo = null;</span>
+<span class="fc bfc" id="L307" title="All 2 branches covered.">		if (key.contains(&quot;&lt;&lt;&quot;)) {</span>
+<span class="fc" id="L308">			final StringTokenizer st = new StringTokenizer(key, &quot;&lt;&gt;&quot;);</span>
+<span class="fc" id="L309">			this.key = st.nextToken();</span>
+<span class="pc bpc" id="L310" title="1 of 2 branches missed.">			this.stereo = st.hasMoreTokens() ? st.nextToken().trim() : null;</span>
+<span class="fc" id="L311">		} else {</span>
+<span class="fc" id="L312">			this.key = key;</span>
+<span class="fc" id="L313">			this.stereo = null;</span>
 		}
 
-<span class="fc" id="L314">	}</span>
+<span class="fc" id="L316">	}</span>
 
 	public void convertNow(String value, final AutomaticCounter counter) {
-<span class="fc bfc" id="L317" title="All 2 branches covered.">		if (key.endsWith(&quot;shadowing&quot;)) {</span>
-<span class="fc bfc" id="L318" title="All 2 branches covered.">			if (value.equalsIgnoreCase(&quot;false&quot;))</span>
-<span class="fc" id="L319">				value = &quot;0&quot;;</span>
-<span class="pc bpc" id="L320" title="1 of 2 branches missed.">			else if (value.equalsIgnoreCase(&quot;true&quot;))</span>
-<span class="fc" id="L321">				value = &quot;3&quot;;</span>
+<span class="fc bfc" id="L319" title="All 2 branches covered.">		if (key.endsWith(&quot;shadowing&quot;)) {</span>
+<span class="fc bfc" id="L320" title="All 2 branches covered.">			if (value.equalsIgnoreCase(&quot;false&quot;))</span>
+<span class="fc" id="L321">				value = &quot;0&quot;;</span>
+<span class="pc bpc" id="L322" title="1 of 2 branches missed.">			else if (value.equalsIgnoreCase(&quot;true&quot;))</span>
+<span class="fc" id="L323">				value = &quot;3&quot;;</span>
 //		} else if (key.equals(&quot;lifelinestrategy&quot;)) {
 //			if (value.equalsIgnoreCase(&quot;solid&quot;))
 //				value = &quot;0&quot;;
-<span class="fc bfc" id="L325" title="All 2 branches covered.">		} else if (key.equals(&quot;hyperlinkunderline&quot;)) {</span>
-<span class="fc bfc" id="L326" title="All 2 branches covered.">			if (value.equalsIgnoreCase(&quot;false&quot;))</span>
-<span class="fc" id="L327">				value = &quot;0&quot;;</span>
-<span class="pc bpc" id="L328" title="1 of 2 branches missed.">			if (value.equalsIgnoreCase(&quot;true&quot;))</span>
-<span class="nc" id="L329">				value = &quot;1&quot;;</span>
+<span class="fc bfc" id="L327" title="All 2 branches covered.">		} else if (key.equals(&quot;hyperlinkunderline&quot;)) {</span>
+<span class="fc bfc" id="L328" title="All 2 branches covered.">			if (value.equalsIgnoreCase(&quot;false&quot;))</span>
+<span class="fc" id="L329">				value = &quot;0&quot;;</span>
+<span class="pc bpc" id="L330" title="1 of 2 branches missed.">			if (value.equalsIgnoreCase(&quot;true&quot;))</span>
+<span class="nc" id="L331">				value = &quot;1&quot;;</span>
 		}
 
-<span class="pc bpc" id="L332" title="1 of 2 branches missed.">		if (value.equalsIgnoreCase(&quot;right:right&quot;))</span>
-<span class="nc" id="L333">			value = &quot;right&quot;;</span>
-<span class="fc bfc" id="L334" title="All 2 branches covered.">		if (value.equalsIgnoreCase(&quot;dotted&quot;))</span>
-<span class="fc" id="L335">			value = &quot;1;3&quot;;</span>
-<span class="fc bfc" id="L336" title="All 2 branches covered.">		if (value.equalsIgnoreCase(&quot;dashed&quot;))</span>
-<span class="fc" id="L337">			value = &quot;7;7&quot;;</span>
+<span class="pc bpc" id="L334" title="1 of 2 branches missed.">		if (value.equalsIgnoreCase(&quot;right:right&quot;))</span>
+<span class="nc" id="L335">			value = &quot;right&quot;;</span>
+<span class="fc bfc" id="L336" title="All 2 branches covered.">		if (value.equalsIgnoreCase(&quot;dotted&quot;))</span>
+<span class="fc" id="L337">			value = &quot;1;3&quot;;</span>
+<span class="fc bfc" id="L338" title="All 2 branches covered.">		if (value.equalsIgnoreCase(&quot;dashed&quot;))</span>
+<span class="fc" id="L339">			value = &quot;7;7&quot;;</span>
 
-<span class="fc" id="L339">		final List&lt;Data&gt; datas = knowledge.get(key.toLowerCase(Locale.ENGLISH));</span>
+<span class="fc" id="L341">		final List&lt;Data&gt; datas = knowledge.get(key.toLowerCase(Locale.ENGLISH));</span>
 
-<span class="fc bfc" id="L341" title="All 2 branches covered.">		if (datas == null) {</span>
-<span class="fc bfc" id="L342" title="All 2 branches covered.">			if (key.equalsIgnoreCase(&quot;shadowing&quot;))</span>
-<span class="fc" id="L343">				addStyle(PName.Shadowing, getShadowingValue(value, counter), SName.root);</span>
-<span class="fc bfc" id="L344" title="All 2 branches covered.">			else if (key.equalsIgnoreCase(&quot;noteshadowing&quot;))</span>
-<span class="fc" id="L345">				addStyle(PName.Shadowing, getShadowingValue(value, counter), SName.root, SName.note);</span>
-<span class="fc" id="L346">			return;</span>
+<span class="fc bfc" id="L343" title="All 2 branches covered.">		if (datas == null) {</span>
+<span class="fc bfc" id="L344" title="All 2 branches covered.">			if (key.equalsIgnoreCase(&quot;shadowing&quot;))</span>
+<span class="fc" id="L345">				addStyle(PName.Shadowing, getShadowingValue(value, counter), SName.root);</span>
+<span class="fc bfc" id="L346" title="All 2 branches covered.">			else if (key.equalsIgnoreCase(&quot;noteshadowing&quot;))</span>
+<span class="fc" id="L347">				addStyle(PName.Shadowing, getShadowingValue(value, counter), SName.root, SName.note);</span>
+<span class="fc" id="L348">			return;</span>
 		}
 
-<span class="fc" id="L349">		final boolean complex = isComplexValue(value);</span>
-<span class="fc bfc" id="L350" title="All 2 branches covered.">		if (complex) {</span>
-<span class="pc bpc" id="L351" title="1 of 2 branches missed.">			if (value.contains(&quot;;&quot;)) {</span>
-<span class="pc bpc" id="L352" title="1 of 2 branches missed.">				if (value.startsWith(&quot;;&quot;))</span>
-<span class="nc" id="L353">					value = &quot; &quot; + value;</span>
-<span class="fc" id="L354">				final StringTokenizer st = new StringTokenizer(value, &quot;;&quot;);</span>
-<span class="fc" id="L355">				value = st.nextToken();</span>
-<span class="fc bfc" id="L356" title="All 2 branches covered.">				while (st.hasMoreTokens()) {</span>
-<span class="fc" id="L357">					final String read = st.nextToken();</span>
-<span class="fc" id="L358">					readValue(read, datas, counter);</span>
-<span class="fc" id="L359">				}</span>
-<span class="fc" id="L360">			} else {</span>
-<span class="nc" id="L361">				readValue(value, datas, counter);</span>
-<span class="nc" id="L362">				return;</span>
+<span class="fc" id="L351">		final boolean complex = isComplexValue(value);</span>
+<span class="fc bfc" id="L352" title="All 2 branches covered.">		if (complex) {</span>
+<span class="pc bpc" id="L353" title="1 of 2 branches missed.">			if (value.contains(&quot;;&quot;)) {</span>
+<span class="pc bpc" id="L354" title="1 of 2 branches missed.">				if (value.startsWith(&quot;;&quot;))</span>
+<span class="nc" id="L355">					value = &quot; &quot; + value;</span>
+<span class="fc" id="L356">				final StringTokenizer st = new StringTokenizer(value, &quot;;&quot;);</span>
+<span class="fc" id="L357">				value = st.nextToken();</span>
+<span class="fc bfc" id="L358" title="All 2 branches covered.">				while (st.hasMoreTokens()) {</span>
+<span class="fc" id="L359">					final String read = st.nextToken();</span>
+<span class="fc" id="L360">					readValue(read, datas, counter);</span>
+<span class="fc" id="L361">				}</span>
+<span class="fc" id="L362">			} else {</span>
+<span class="nc" id="L363">				readValue(value, datas, counter);</span>
+<span class="nc" id="L364">				return;</span>
 			}
 		}
 
-<span class="pc bpc" id="L366" title="1 of 2 branches missed.">		if (&quot; &quot;.equals(value) == false)</span>
-<span class="fc bfc" id="L367" title="All 2 branches covered.">			for (Data data : datas)</span>
-<span class="fc" id="L368">				addStyle(data.propertyName, ValueImpl.regular(value, counter), data.styleNames);</span>
+<span class="pc bpc" id="L368" title="1 of 2 branches missed.">		if (&quot; &quot;.equals(value) == false)</span>
+<span class="fc bfc" id="L369" title="All 2 branches covered.">			for (Data data : datas)</span>
+<span class="fc" id="L370">				addStyle(data.propertyName, ValueImpl.regular(value, counter), data.styleNames);</span>
 
-<span class="fc" id="L370">	}</span>
+<span class="fc" id="L372">	}</span>
 
 	private void readValue(final String read, final List&lt;Data&gt; datas, final AutomaticCounter counter) {
-<span class="pc bpc" id="L373" title="1 of 2 branches missed.">		if (read.startsWith(&quot;text:&quot;)) {</span>
-<span class="nc" id="L374">			final String value2 = read.split(&quot;:&quot;)[1];</span>
-<span class="nc bnc" id="L375" title="All 2 branches missed.">			for (Data data : datas)</span>
-<span class="nc" id="L376">				addStyle(PName.FontColor, ValueImpl.regular(value2, counter), data.styleNames);</span>
-<span class="pc bpc" id="L377" title="1 of 2 branches missed.">		} else if (read.startsWith(&quot;line.dotted&quot;)) {</span>
-<span class="nc bnc" id="L378" title="All 2 branches missed.">			for (Data data : datas)</span>
-<span class="nc" id="L379">				addStyle(PName.LineStyle, ValueImpl.regular(&quot;1;3&quot;, counter), data.styleNames);</span>
-<span class="pc bpc" id="L380" title="1 of 2 branches missed.">		} else if (read.startsWith(&quot;line.dashed&quot;)) {</span>
-<span class="nc bnc" id="L381" title="All 2 branches missed.">			for (Data data : datas)</span>
-<span class="nc" id="L382">				addStyle(PName.LineStyle, ValueImpl.regular(&quot;7;7&quot;, counter), data.styleNames);</span>
-<span class="pc bpc" id="L383" title="1 of 2 branches missed.">		} else if (read.toLowerCase(Locale.ENGLISH).contains(&quot;bold&quot;)) {</span>
-<span class="nc bnc" id="L384" title="All 2 branches missed.">			for (Data data : datas)</span>
-<span class="nc" id="L385">				addStyle(PName.LineThickness, ValueImpl.regular(&quot;2&quot;, counter), data.styleNames);</span>
+<span class="pc bpc" id="L375" title="1 of 2 branches missed.">		if (read.startsWith(&quot;text:&quot;)) {</span>
+<span class="nc" id="L376">			final String value2 = read.split(&quot;:&quot;)[1];</span>
+<span class="nc bnc" id="L377" title="All 2 branches missed.">			for (Data data : datas)</span>
+<span class="nc" id="L378">				addStyle(PName.FontColor, ValueImpl.regular(value2, counter), data.styleNames);</span>
+<span class="pc bpc" id="L379" title="1 of 2 branches missed.">		} else if (read.startsWith(&quot;line.dotted&quot;)) {</span>
+<span class="nc bnc" id="L380" title="All 2 branches missed.">			for (Data data : datas)</span>
+<span class="nc" id="L381">				addStyle(PName.LineStyle, ValueImpl.regular(&quot;1;3&quot;, counter), data.styleNames);</span>
+<span class="pc bpc" id="L382" title="1 of 2 branches missed.">		} else if (read.startsWith(&quot;line.dashed&quot;)) {</span>
+<span class="nc bnc" id="L383" title="All 2 branches missed.">			for (Data data : datas)</span>
+<span class="nc" id="L384">				addStyle(PName.LineStyle, ValueImpl.regular(&quot;7;7&quot;, counter), data.styleNames);</span>
+<span class="pc bpc" id="L385" title="1 of 2 branches missed.">		} else if (read.toLowerCase(Locale.ENGLISH).contains(&quot;bold&quot;)) {</span>
+<span class="nc bnc" id="L386" title="All 2 branches missed.">			for (Data data : datas)</span>
+<span class="nc" id="L387">				addStyle(PName.LineThickness, ValueImpl.regular(&quot;2&quot;, counter), data.styleNames);</span>
 		}
-<span class="fc" id="L387">	}</span>
+<span class="fc" id="L389">	}</span>
 
 	private boolean isComplexValue(String value) {
-<span class="fc bfc" id="L390" title="All 2 branches covered.">		if (value.contains(&quot;;&quot;))</span>
-<span class="fc" id="L391">			return true;</span>
-<span class="pc bpc" id="L392" title="1 of 2 branches missed.">		if (value.startsWith(&quot;text:&quot;))</span>
-<span class="nc" id="L393">			return true;</span>
-<span class="fc" id="L394">		return false;</span>
+<span class="fc bfc" id="L392" title="All 2 branches covered.">		if (value.contains(&quot;;&quot;))</span>
+<span class="fc" id="L393">			return true;</span>
+<span class="pc bpc" id="L394" title="1 of 2 branches missed.">		if (value.startsWith(&quot;text:&quot;))</span>
+<span class="nc" id="L395">			return true;</span>
+<span class="fc" id="L396">		return false;</span>
 	}
 
 	private ValueImpl getShadowingValue(final String value, final AutomaticCounter counter) {
-<span class="pc bpc" id="L398" title="2 of 4 branches missed.">		if (value.equalsIgnoreCase(&quot;false&quot;) || value.equalsIgnoreCase(&quot;no&quot;))</span>
-<span class="nc" id="L399">			return ValueImpl.regular(&quot;0&quot;, counter);</span>
+<span class="pc bpc" id="L400" title="2 of 4 branches missed.">		if (value.equalsIgnoreCase(&quot;false&quot;) || value.equalsIgnoreCase(&quot;no&quot;))</span>
+<span class="nc" id="L401">			return ValueImpl.regular(&quot;0&quot;, counter);</span>
 
-<span class="pc bpc" id="L401" title="2 of 4 branches missed.">		if (value.equalsIgnoreCase(&quot;true&quot;) || value.equalsIgnoreCase(&quot;yes&quot;))</span>
-<span class="nc" id="L402">			return ValueImpl.regular(&quot;3&quot;, counter);</span>
+<span class="pc bpc" id="L403" title="2 of 4 branches missed.">		if (value.equalsIgnoreCase(&quot;true&quot;) || value.equalsIgnoreCase(&quot;yes&quot;))</span>
+<span class="nc" id="L404">			return ValueImpl.regular(&quot;3&quot;, counter);</span>
 
-<span class="fc" id="L404">		return ValueImpl.regular(value, counter);</span>
+<span class="fc" id="L406">		return ValueImpl.regular(value, counter);</span>
 	}
 
 	private void addStyle(PName propertyName, Value value, SName... styleNames) {
-<span class="fc" id="L408">		Map&lt;PName, Value&gt; map = new EnumMap&lt;PName, Value&gt;(PName.class);</span>
-<span class="fc" id="L409">		map.put(propertyName, value);</span>
-<span class="fc" id="L410">		StyleQuery sig = StyleQuery.of3(styleNames);</span>
-<span class="fc bfc" id="L411" title="All 2 branches covered.">		if (stereo != null) {</span>
-<span class="fc" id="L412">			final String[] names = stereo.split(&quot;\\&amp;&quot;);</span>
-<span class="fc" id="L413">			map = StyleLoader.addStereotypeCount(map, names.length);</span>
-<span class="fc bfc" id="L414" title="All 2 branches covered.">			for (String s : names)</span>
-<span class="fc" id="L415">				sig = sig.withStereotype(s);</span>
+<span class="fc" id="L410">		Map&lt;PName, Value&gt; map = new EnumMap&lt;PName, Value&gt;(PName.class);</span>
+<span class="fc" id="L411">		map.put(propertyName, value);</span>
+<span class="fc" id="L412">		StyleQuery sig = StyleQuery.of3(styleNames);</span>
+<span class="fc bfc" id="L413" title="All 2 branches covered.">		if (stereo != null) {</span>
+<span class="fc" id="L414">			final String[] names = stereo.split(&quot;\\&amp;&quot;);</span>
+<span class="fc" id="L415">			map = StyleLoader.addStereotypeCount(map, names.length);</span>
+<span class="fc bfc" id="L416" title="All 2 branches covered.">			for (String s : names)</span>
+<span class="fc" id="L417">				sig = sig.withStereotype(s);</span>
 		}
 
-<span class="fc" id="L418">		final Style style = new Style(sig, map);</span>
-<span class="fc" id="L419">		styles.add(style);</span>
-<span class="fc" id="L420">	}</span>
+<span class="fc" id="L420">		final Style style = new Style(sig, map);</span>
+<span class="fc" id="L421">		styles.add(style);</span>
+<span class="fc" id="L422">	}</span>
 
 	public List&lt;Style&gt; getStyles() {
-<span class="fc" id="L423">		return MyCollections.unmodifiableList(styles);</span>
+<span class="fc" id="L425">		return MyCollections.unmodifiableList(styles);</span>
 	}
 
 	private static void addConvert(String skinparam, PName propertyName, SName... styleNames) {
-<span class="fc" id="L427">		skinparam = skinparam.toLowerCase(Locale.ENGLISH);</span>
-<span class="fc" id="L428">		List&lt;Data&gt; datas = knowledge.get(skinparam);</span>
-<span class="fc bfc" id="L429" title="All 2 branches covered.">		if (datas == null) {</span>
-<span class="fc" id="L430">			datas = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L431">			knowledge.put(skinparam, datas);</span>
+<span class="fc" id="L429">		skinparam = skinparam.toLowerCase(Locale.ENGLISH);</span>
+<span class="fc" id="L430">		List&lt;Data&gt; datas = knowledge.get(skinparam);</span>
+<span class="fc bfc" id="L431" title="All 2 branches covered.">		if (datas == null) {</span>
+<span class="fc" id="L432">			datas = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L433">			knowledge.put(skinparam, datas);</span>
 		}
-<span class="fc" id="L433">		datas.add(new Data(styleNames, propertyName));</span>
-<span class="fc" id="L434">	}</span>
+<span class="fc" id="L435">		datas.add(new Data(styleNames, propertyName));</span>
+<span class="fc" id="L436">	}</span>
 
 	private static void addConFont(String skinparam, SName... styleNames) {
-<span class="fc" id="L437">		addConvert(skinparam + &quot;FontSize&quot;, PName.FontSize, styleNames);</span>
-<span class="fc" id="L438">		addConvert(skinparam + &quot;FontStyle&quot;, PName.FontStyle, styleNames);</span>
-<span class="fc" id="L439">		addConvert(skinparam + &quot;FontColor&quot;, PName.FontColor, styleNames);</span>
-<span class="fc" id="L440">		addConvert(skinparam + &quot;FontName&quot;, PName.FontName, styleNames);</span>
-<span class="fc" id="L441">	}</span>
+<span class="fc" id="L439">		addConvert(skinparam + &quot;FontSize&quot;, PName.FontSize, styleNames);</span>
+<span class="fc" id="L440">		addConvert(skinparam + &quot;FontStyle&quot;, PName.FontStyle, styleNames);</span>
+<span class="fc" id="L441">		addConvert(skinparam + &quot;FontColor&quot;, PName.FontColor, styleNames);</span>
+<span class="fc" id="L442">		addConvert(skinparam + &quot;FontName&quot;, PName.FontName, styleNames);</span>
+<span class="fc" id="L443">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

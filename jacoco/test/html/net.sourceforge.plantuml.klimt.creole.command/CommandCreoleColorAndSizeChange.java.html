@@ -77,36 +77,36 @@ public class CommandCreoleColorAndSizeChange implements Command {
 
 	@Override
 	public int matchingSize(String line, int pos) {
-<span class="nc" id="L80">		final Matcher2 m = mypattern.matcher(line, pos);</span>
-<span class="nc bnc" id="L81" title="All 2 branches missed.">		if (m.find() == false)</span>
+<span class="fc" id="L80">		final Matcher2 m = mypattern.matcher(line, pos);</span>
+<span class="pc bpc" id="L81" title="1 of 2 branches missed.">		if (m.find() == false)</span>
 <span class="nc" id="L82">			return 0;</span>
 
-<span class="nc" id="L84">		return m.group(1).length();</span>
+<span class="fc" id="L84">		return m.group(1).length();</span>
 	}
 
 	@Override
 	public int executeAndAdvance(ISkinSimple skinSimple, String line, int pos, StripeSimple stripe)
 			throws NoSuchColorRuntimeException {
-<span class="nc" id="L90">		final Matcher2 m = mypattern.matcher(line, pos);</span>
-<span class="nc bnc" id="L91" title="All 2 branches missed.">		if (m.find() == false)</span>
+<span class="fc" id="L90">		final Matcher2 m = mypattern.matcher(line, pos);</span>
+<span class="pc bpc" id="L91" title="1 of 2 branches missed.">		if (m.find() == false)</span>
 <span class="nc" id="L92">			throw new IllegalStateException();</span>
 
-<span class="nc" id="L94">		final FontConfiguration fc1 = stripe.getActualFontConfiguration();</span>
-<span class="nc" id="L95">		FontConfiguration fc2 = fc1;</span>
-<span class="nc bnc" id="L96" title="All 2 branches missed.">		if (m.group(2) != null)</span>
+<span class="fc" id="L94">		final FontConfiguration fc1 = stripe.getActualFontConfiguration();</span>
+<span class="fc" id="L95">		FontConfiguration fc2 = fc1;</span>
+<span class="pc bpc" id="L96" title="1 of 2 branches missed.">		if (m.group(2) != null)</span>
 <span class="nc" id="L97">			fc2 = fc2.changeSize(Integer.parseInt(m.group(2)));</span>
 
 		try {
-<span class="nc bnc" id="L100" title="All 2 branches missed.">			if (m.group(3) != null) {</span>
-<span class="nc" id="L101">				final String s = m.group(3);</span>
-<span class="nc" id="L102">				final HColor color = HColorSet.instance().getColor(s);</span>
-<span class="nc" id="L103">				fc2 = fc2.changeColor(color);</span>
+<span class="pc bpc" id="L100" title="1 of 2 branches missed.">			if (m.group(3) != null) {</span>
+<span class="fc" id="L101">				final String s = m.group(3);</span>
+<span class="fc" id="L102">				final HColor color = HColorSet.instance().getColor(s);</span>
+<span class="fc" id="L103">				fc2 = fc2.changeColorIncludingHyperlink(color);</span>
 			}
 
-<span class="nc" id="L106">			stripe.setActualFontConfiguration(fc2);</span>
-<span class="nc" id="L107">			stripe.analyzeAndAdd(m.group(4));</span>
-<span class="nc" id="L108">			stripe.setActualFontConfiguration(fc1);</span>
-<span class="nc" id="L109">			return m.group(1).length();</span>
+<span class="fc" id="L106">			stripe.setActualFontConfiguration(fc2);</span>
+<span class="fc" id="L107">			stripe.analyzeAndAdd(m.group(4));</span>
+<span class="fc" id="L108">			stripe.setActualFontConfiguration(fc1);</span>
+<span class="fc" id="L109">			return m.group(1).length();</span>
 <span class="nc" id="L110">		} catch (NoSuchColorException e) {</span>
 <span class="nc" id="L111">			throw new NoSuchColorRuntimeException();</span>
 		}
