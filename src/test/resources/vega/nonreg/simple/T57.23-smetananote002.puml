@@ -1,0 +1,18 @@
+---
+output: svg
+expected-description: (4 entities)
+---
+@startuml
+' With orthogonal routing too, a note far from its class gets a dashed link
+' routed around the others, not a pointer drawn straight across them.
+!pragma layout smetana
+skinparam linetype ortho
+!pragma smetana_ortho
+left to right direction
+package P {
+	class A
+	class B
+}
+note bottom of A : note of A
+note bottom of B : note of B
+@enduml

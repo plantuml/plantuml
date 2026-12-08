@@ -8,10 +8,10 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Test requirement groups
 
-| Group | Topic | Tests |
-|-------|-------|------:|
-| T01 | Junction | 1 |
-| T02 | State diagram SCXML export | 5 |
+| Group | Topic |
+|-------|-------|
+| T01 | Junction |
+| T02 | State diagram SCXML export |
 
 ## Test matrix
 

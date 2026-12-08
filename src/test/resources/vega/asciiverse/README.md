@@ -8,22 +8,22 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Test requirement groups
 
-| Group | Topic | Tests |
-|-------|-------|------:|
-| T01 | Alternative and parallel sequence fragments | 8 |
-| T02 | Basic | 3 |
-| T03 | Divider | 3 |
-| T04 | Group | 1 |
-| T05 | Hello | 2 |
-| T06 | Layout | 4 |
-| T07 | Leftmsg | 3 |
-| T08 | Multiline | 1 |
-| T09 | Nested | 1 |
-| T10 | Note | 4 |
-| T11 | Partition | 1 |
-| T12 | Self | 1 |
-| T13 | Selfnote | 5 |
-| T14 | Timeline | 2 |
+| Group | Topic |
+|-------|-------|
+| T01 | Alternative and parallel sequence fragments |
+| T02 | Basic |
+| T03 | Divider |
+| T04 | Group |
+| T05 | Hello |
+| T06 | Layout |
+| T07 | Leftmsg |
+| T08 | Multiline |
+| T09 | Nested |
+| T10 | Note |
+| T11 | Partition |
+| T12 | Self |
+| T13 | Selfnote |
+| T14 | Timeline |
 
 ## Test matrix
 

@@ -8,13 +8,13 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 
 ## Test requirement groups
 
-| Group | Topic | Tests |
-|-------|-------|------:|
-| T01 | Composite | 6 |
-| T02 | Concurrent | 12 |
-| T03 | Junction | 1 |
-| T04 | Node | 8 |
-| T05 | Simple | 1 |
+| Group | Topic |
+|-------|-------|
+| T01 | Composite |
+| T02 | Concurrent |
+| T03 | Junction |
+| T04 | Node |
+| T05 | Simple |
 
 ## Test matrix
 
