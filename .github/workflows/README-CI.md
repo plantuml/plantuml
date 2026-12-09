@@ -26,44 +26,54 @@ artifact types including Java JARs (with various licenses) and a JavaScript vers
 compiled via TeaVM. PDF output is built into the main JAR since the migration from
 Batik to OpenPDF (see `src/main/java/net/sourceforge/plantuml/openpdf/readme.md`).
 
+Two workflows share the work:
+
+- `ci.yml` (**CI**): `master`, pull requests to `master`, release tags. Everything this
+  document describes.
+- `ci-other.yml` (**CI (other branch)**): a push to any other branch. Super-Linter, the
+  Ant build in Java 8, the Gradle tests (`-Pfast`) and javadoc, the Vega tests on the
+  TeaVM engines. No artifact is published.
+
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────┐
-│                           PlantUML CI/CD Pipeline                               │
+│                         PlantUML CI/CD Pipeline (ci.yml)                        │
 ├─────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                 │
-│   TRIGGERS: push (all branches) | pull_request | tag create | workflow_dispatch │
+│   TRIGGERS: push (master) | pull_request (master) | tag create | dispatch       │
 │                                                                                 │
-│   ┌─────────────┐     ┌─────────────────┐     ┌─────────────────┐               │
-│   │    jdk8     │     │ workflow_config │     │   test_linux    │               │
-│   │ (Ant build) │     │  (determines    │────▶│  (Gradle test)  │              │
-│   │  Java 8     │     │   release type) │     │    Java 17      │               │
-│   └──────┬──────┘     └────────┬────────┘     └────────┬────────┘               │
-│          │                     │                       │                        │
-│          │                     ▼                       │                        │
-│          │            ┌─────────────────┐              │                        │
-│          │            │ build_artifacts │◀─────────────┘                       │
-│          │            │  (Gradle build) │                                       │
-│          │            │ JARs + TeaVM JS │                                       │
-│          │            └────────┬────────┘                                       │
-│          │                     │                                                │
-│          │    ┌────────────────┼────────────────┐                               │
-│          │    │                │                │                               │
-│          ▼    ▼                ▼                ▼                               │
-│   ┌────────────────┐  ┌──────────────┐  ┌─────────────────┐                     │
-│   │ deploy_site_to │  │    upload    │  │ Uploaded always │                     │
-│   │   _gh_page     │  │  (releases)  │  │ ─────────────── │                     │
-│   │ (if release or │  │ (if release  │  │ • plantuml-jar  │                     │
-│   │   snapshot)    │  │ or snapshot) │  │ • js-plantuml   │                     │
-│   └────────────────┘  └──────┬───────┘  └─────────────────┘                     │
-│                              │                                                  │
-│              ┌───────────────┴───────────────┐                                  │
-│              │                               │                                  │
-│              ▼                               ▼                                  │
-│   ┌──────────────────┐               ┌────────────────────┐                     │
-│   │ push_to_docker   │               │ trigger_plantuml   │                     │
-│   │    _registry     │               │  _eclipse_release  │                     │
-│   │ (release only)   │               │   (release only)   │                     │
-│   └──────────────────┘               └────────────────────┘                     │
+│   Started at once, in parallel:                                                 │
+│                                                                                 │
+│   ┌──────────┐ ┌─────────────────┐ ┌──────────────────┐ ┌───────────────────┐   │
+│   │   jdk8   │ │ workflow_config │ │   vega_engines   │ │create_c_executable│   │
+│   │   Ant    │ │ (release type)  │ │ js | wasm | c    │ │  (master only)    │   │
+│   │  Java 8  │ └────────┬────────┘ │ (not blocking)   │ │ generate_c ──►    │   │
+│   └────┬─────┘          │          └──────────────────┘ │ 5 native builds   │   │
+│        │       ┌────────┴──────────────┐                └─────────┬─────────┘   │
+│        │       ▼                       ▼                          │             │
+│        │ ┌─────────────┐      ┌─────────────────┐                 │             │
+│        │ │ test_linux  │      │ build_artifacts │                 │             │
+│        │ │ Gradle test │      │ JARs, javadoc,  │                 │             │
+│        │ │   Java 21   │      │ TeaVM JS        │                 │             │
+│        │ └──────┬──────┘      └───────┬─────────┘                 │             │
+│        │        │           ┌─────────┴────────┐                  │             │
+│        │        │           ▼                  │                  │             │
+│        │        │   ┌────────────────┐         │                  │             │
+│        ├────────┼──►│ deploy_site_to │         │                  │             │
+│        │        │   │   _gh_page     │         │                  │             │
+│        │        │   └────────────────┘         │                  │             │
+│        ▼        ▼                              ▼                  ▼             │
+│   ┌───────────────────────────────────────────────────────────────────────┐     │
+│   │  upload  (snapshot or release: GitHub release, Maven Central)         │     │
+│   └──────────────────────────────┬────────────────────────────────────────┘     │
+│                    ┌─────────────┴──────────────┐                               │
+│                    ▼                            ▼                               │
+│   ┌────────────────────────────────┐  ┌────────────────────┐                    │
+│   │ docker_build ──► docker_merge  │  │ trigger_plantuml   │                    │
+│   │        (release only)          │  │  _eclipse_release  │                    │
+│   └────────────────────────────────┘  │   (release only)   │                    │
+│                                       └────────────────────┘                    │
+│   Release only, from workflow_config: create_native_image_release (feeds        │
+│   upload), build_for_sonar                                                      │
 │                                                                                 │
 └─────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -76,10 +86,23 @@ The workflow runs on the following events:
 
 | Event              | Condition                        | Effect                          |
 |--------------------|----------------------------------|---------------------------------|
-| `push`             | Any branch (except .md, docs/)   | Build + Test + Upload artifacts |
-| `pull_request`     | opened, synchronize, reopened    | Build + Test                    |
-| `create` (tag)     | Tag starting with `v*`           | Full release (if authorized)    |
+| `push`             | `master` only                    | Build + Test (+ snapshot if authorized) |
+| `pull_request`     | to `master`: opened, synchronize, reopened | Build + Test          |
+| `create`           | Tag starting with `v*`           | Full release (if authorized)    |
 | `workflow_dispatch`| Manual trigger                   | Depends on branch/user          |
+
+`create` cannot be filtered at the trigger level: it also fires for every new branch.
+`workflow_config`, `jdk8` and `vega_engines` carry the condition
+`github.event_name != 'create' || github.event.ref_type == 'tag'`, and every other job
+depends on one of them (or, for `create_c_executable`, runs on `master` only), so the
+creation of a branch runs nothing: `ci-other.yml` already tests its pushes.
+
+### Concurrency
+
+A new push to a pull request cancels the run still in progress for its previous push.
+Runs on `master` and on tags are never cancelled: a cancelled run could leave a
+snapshot or a release half published. In `ci-other.yml`, a new push to a branch cancels
+the previous run of that branch.
 
 ### Path Filters
 
@@ -189,51 +212,52 @@ timestamp as the GPL artifact.
 ### Dependency Graph
 
 ```
-                                    ┌───────────────────┐
-                                    │  workflow_config  │
-                                    │                   │
-                                    │ Outputs:          │
-                                    │ • do_release      │
-                                    │ • do_snapshot     │
-                                    │ • do_javadoc      │
-                                    │ • do_test_linux   │
-                                    └─────────┬─────────┘
-                                              │
-                       ┌──────────────────────┼──────────────────────┐
-                       │                      │                      │
-                       ▼                      ▼                      │
-              ┌─────────────────┐    ┌─────────────────┐             │
-              │   test_linux    │    │ build_artifacts │             │
-              │                 │    │                 │             │
-              │ needs:          │    │ needs:          │             │
-              │ • workflow_     │    │ • workflow_     │             │
-              │   config        │    │   config        │             │
-              └────────┬────────┘    └────────┬────────┘             │
-                       │                      │                      │
-                       │    ┌─────────────────┤                      │
-                       │    │                 │                      │
-                       │    │    ┌────────────┴────────────┐         │
-                       │    │    │                         │         │
-┌────────┐             │    │    ▼                         ▼         │
-│  jdk8  │─────────────┼────┼───►┌───────────────┐  ┌─────────────┐  │
-│        │             │    │    │ deploy_site   │  │   upload    │◀─┘
-│ (no    │             │    │    │ _to_gh_page   │  │             │
-│ deps)  │             │    │    │               │  │ if release  │
-└────────┘             │    │    │ if do_javadoc │  │ or snapshot │
-                       │    │    └───────────────┘  └──────┬──────┘
-                       │    │                              │
-                       │    │         ┌────────────────────┴────────────────────┐
-                       │    │         │                                         │
-                       ▼    ▼         ▼                                         ▼
-              ┌─────────────────────────────┐                      ┌──────────────────┐
-              │     push_to_docker_registry │                      │ trigger_plantuml │
-              │                             │                      │ _eclipse_release │
-              │ needs: workflow_config,     │                      │                  │
-              │        upload, test_linux   │                      │ needs: upload,   │
-              │                             │                      │  build_artifacts │
-              │ if: do_release == true      │                      │                  │
-              └─────────────────────────────┘                      └──────────────────┘
+ Started at once (no `needs`):
+
+   jdk8            workflow_config            vega_engines        create_c_executable
+   (no deps)       Outputs:                   (no deps)           (no deps, master only)
+     │             • do_release                                          │
+     │             • do_snapshot_release                                 │
+     │             • do_javadoc                                          │
+     │             • do_test_linux                                       │
+     │                    │                                              │
+     │   ┌────────────────┼──────────────────┬─────────────────────┐     │
+     │   ▼                ▼                  ▼                     ▼     │
+     │ test_linux   build_artifacts   create_native_image   build_for_sonar
+     │   │                │           _release (release)    (release)    │
+     │   │                │                  │                           │
+     ├───┼───────────────►├──► deploy_site_to_gh_page (if do_javadoc)    │
+     │   │                │                  │                           │
+     ▼   ▼                ▼                  ▼                           ▼
+   ┌───────────────────────────────────────────────────────────────────────┐
+   │ upload                                                                │
+   │ needs: workflow_config, build_artifacts, test_linux, jdk8,            │
+   │        create_c_executable, create_native_image_release               │
+   │ if: !cancelled() && build_artifacts, jdk8 and test_linux succeeded    │
+   │     && (snapshot || (release && native images succeeded))             │
+   └───────────────────────────────┬───────────────────────────────────────┘
+                     ┌─────────────┴──────────────────┐
+                     ▼                                ▼
+            docker_build (amd64, arm64)     trigger_plantuml_eclipse_release
+                     │                      needs: upload, build_artifacts
+                     ▼                      if: release && upload succeeded
+               docker_merge
+            if: release && upload succeeded
 ```
+
+`create_c_executable` is skipped on a tag and `create_native_image_release` on a
+snapshot, so one of them is always skipped. By default that would skip `upload` too:
+`!cancelled()` overrides it, and the condition then checks explicitly every job whose
+success matters. A failed C build does not block the snapshot (the missing executables
+are simply not attached), failed tests do.
+
+### Critical Path
+
+On a snapshot, the longest chain is `create_c_executable` (`generate_c`, then the five
+native builds, macOS being the slowest) followed by `upload`, about 9 minutes;
+`test_linux` and `build_artifacts` take about 5 minutes each, in parallel. This is why
+the jobs that need nothing from `workflow_config` do not wait for it, and why
+`generate_c` does nothing but generate and check the C sources.
 
 ### Execution Matrix
 
@@ -241,25 +265,30 @@ timestamp as the GPL artifact.
 ┌────────────────────────────────────────────────────────────────────────────────────┐
 │                              Job Execution by Trigger                              │
 ├──────────────────────┬──────────┬─────────────┬─────────────┬──────────────────────┤
-│        Job           │  Push    │ Pull Request│ Tag (v*)    │ Manual (master)      │
-│                      │ (branch) │             │ by author   │ by author            │
+│        Job           │  Push    │ Pull Request│ Tag (v*)    │ Push / manual        │
+│                      │ (master) │ (to master) │ by author   │ (master) by author   │
 ├──────────────────────┼──────────┼─────────────┼─────────────┼──────────────────────┤
-│ jdk8                 │    ✓     │      ✓      │      ✓     │         ✓            │
-│ workflow_config      │    ✓     │      ✓      │      ✓     │         ✓            │
-│ test_linux           │    ✓     │      ✓      │      ✓     │         ✓            │
-│ build_artifacts      │    ✓     │      ✓      │      ✓     │         ✓            │
+│ jdk8                 │    ✓     │      ✓      │      ✓      │         ✓            │
+│ workflow_config      │    ✓     │      ✓      │      ✓      │         ✓            │
+│ test_linux           │    ✓     │      ✓      │      ✓      │         ✓            │
+│ build_artifacts      │    ✓     │      ✓      │      ✓      │         ✓            │
+│ vega_engines         │    ✓     │      ✓      │      ✓      │         ✓            │
+│ create_c_executable  │    ✓     │      ✗      │      ✗      │         ✓            │
 ├──────────────────────┼──────────┼─────────────┼─────────────┼──────────────────────┤
-│ deploy_site_gh_page  │    ✗     │      ✗      │      ✓     │         ✓            │
-│ upload (release)     │    ✗     │      ✗      │      ✓     │         ✓ (snapshot) │
-│ push_to_docker       │    ✗     │      ✗      │      ✓     │         ✗            │
-│ trigger_eclipse      │    ✗     │      ✗      │      ✓     │         ✗            │
+│ deploy_site_gh_page  │    ✗     │      ✗      │      ✓      │         ✓            │
+│ upload               │    ✗     │      ✗      │      ✓      │         ✓ (snapshot) │
+│ create_native_image  │    ✗     │      ✗      │      ✓      │         ✗            │
+│ build_for_sonar      │    ✗     │      ✗      │      ✓      │         ✗            │
+│ docker_build / merge │    ✗     │      ✗      │      ✓      │         ✗            │
+│ trigger_eclipse      │    ✗     │      ✗      │      ✓      │         ✗            │
 ├──────────────────────┼──────────┼─────────────┼─────────────┼──────────────────────┤
-│ ARTIFACTS UPLOADED   │    ✓     │      ✓      │      ✓     │         ✓            │
+│ ARTIFACTS UPLOADED   │    ✓     │      ✓      │      ✓      │         ✓            │
 │ (plantuml-jar,       │  always  │   always    │   always    │       always         │
 │  js-plantuml-zip)    │          │             │             │                      │
 └──────────────────────┴──────────┴─────────────┴─────────────┴──────────────────────┘
 
 Legend:  ✓ = Runs    ✗ = Skipped    author = arnaudroques or The-Lum
+         (a push to master by anyone else runs the first block only)
 ```
 
 ---
@@ -352,40 +381,41 @@ Legend:  ✓ = Runs    ✗ = Skipped    author = arnaudroques or The-Lum
 
 ### 3. `test_linux` - Test Suite Execution
 
-**Purpose:** Runs the full test suite on Linux with Java 17.
+**Purpose:** Runs the full test suite (JUnit and the Vega tests) on Linux with Java 21.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                       test_linux Job                            │
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                 │
-│  Matrix:  java_version: [17]                                    │
+│  Condition: do_test_linux == 'true' (always)                    │
+│  Matrix:  java_version: [21]                                    │
 │           os: [ubuntu-latest]                                   │
 │                                                                 │
 │  ┌──────────────┐     ┌──────────────┐    ┌───────────────────┐ │
-│  │   Checkout   │───▶│ Setup JDK 17 │───▶│ gradle compileJava│ │
-│  └──────────────┘     │  + Gradle    │    └────────┬──────────┘ │
-│                       │    cache     │             │            │
-│                       └──────────────┘             ▼            │
-│                                          ┌──────────────────┐   │
-│                                          │   gradle test    │   │
-│                                          │   --no-daemon -i │   │
-│                                          └────────┬─────────┘   │
-│                                                   │             │
-│                                                   ▼             │
+│  │   Checkout   │───▶│ Setup JDK 21 │───▶│   gradle test     │ │
+│  └──────────────┘     │ + setup-     │    │   --no-daemon -i  │ │
+│                       │   gradle     │    └────────┬──────────┘ │
+│                       └──────────────┘             │            │
+│                                                    ▼            │
 │                                      ┌────────────────────────┐ │
-│                                      │  Upload test reports   │ │
-│                                      │  {run}-{os}-java-{ver} │ │
-│                                      │  -test-reports         │ │
+│                                      │ Test summary, upload   │ │
+│                                      │ of the test reports    │ │
+│                                      │ and vega.json (even    │ │
+│                                      │ when the tests fail)   │ │
 │                                      └────────────────────────┘ │
 │                                                                 │
-│  Gradle tasks: compileJava, test                                │
+│  Gradle tasks: test (compiles as needed)                        │
 │  Output: build/reports/tests/                                   │
 │                                                                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-**Artifact:** `{run_number}-ubuntu-latest-java-17-test-reports`
+No javadoc step: `build_artifacts` builds the javadoc JAR, and the `javadoc` task fails
+on any warning (`-Werror`, see `build.gradle.kts`). The matrix has a single entry, kept
+so that the name of the check (`test_linux (21, ubuntu-latest)`) does not change.
+
+**Artifacts:** `{run_number}-ubuntu-latest-java-21-test-reports`, `vega-results`
 
 ---
 
@@ -399,7 +429,7 @@ Legend:  ✓ = Runs    ✗ = Skipped    author = arnaudroques or The-Lum
 ├─────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                 │
 │  ┌──────────────┐     ┌──────────────┐    ┌─────────────────────────────────┐   │
-│  │   Checkout   │───▶│ Setup JDK 17 │───▶│         gradle clean build      │   │
+│  │   Checkout   │───▶│ Setup JDK 21 │───▶│         gradle clean build      │   │
 │  └──────────────┘     │  + cache     │    │               teavmZip          │   │
 │                       └──────────────┘    │  generateMetadataFileFor...     │   │
 │                                           │  generatePomFileFor...          │   │
@@ -457,11 +487,13 @@ Legend:  ✓ = Runs    ✗ = Skipped    author = arnaudroques or The-Lum
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                 │
 │  Condition: do_javadoc == 'true' (release or snapshot only)     │
-│  Depends on: build_artifacts, jdk8                              │
+│  Depends on: build_artifacts (js-plantuml-zip), jdk8            │
 │                                                                 │
 │  ┌──────────────┐     ┌──────────────┐    ┌──────────────────┐  │
-│  │   Checkout   │───▶│ Setup JDK 17 │───▶│   gradle site    │  │
-│  └──────────────┘     └──────────────┘    └────────┬─────────┘  │
+│  │   Checkout   │───▶│ Setup JDK 21 │───▶│ unzip js-plantuml│  │
+│  └──────────────┘     └──────────────┘    │ gradle           │  │
+│                                           │   siteAssemble   │  │
+│                                           └────────┬─────────┘  │
 │                                                   │             │
 │                                                   ▼             │
 │                                      ┌────────────────────────┐ │
@@ -473,7 +505,7 @@ Legend:  ✓ = Runs    ✗ = Skipped    author = arnaudroques or The-Lum
 │                                      │    ./build/site        │ │
 │                                      └────────────────────────┘ │
 │                                                                 │
-│  Site contents (from gradle 'site' task):                       │
+│  Site contents (from gradle 'siteAssemble' task):               │
 │  ├── index.html ........... Project overview                    │
 │  ├── javadoc/ ............. API documentation                   │
 │  ├── tests/ ............... Test reports                        │
@@ -495,8 +527,14 @@ Legend:  ✓ = Runs    ✗ = Skipped    author = arnaudroques or The-Lum
 │                              upload Job                                        │
 ├────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                │
-│  Condition: do_release == 'true' OR do_snapshot_release == 'true'              │
-│  Depends on: workflow_config, build_artifacts, test_linux, jdk8                │
+│  Condition: !cancelled() AND build_artifacts, jdk8, test_linux succeeded       │
+│             AND (do_snapshot_release == 'true'                                 │
+│                  OR (do_release == 'true' AND native images succeeded))        │
+│  Depends on: workflow_config, build_artifacts, test_linux, jdk8,               │
+│              create_c_executable, create_native_image_release                  │
+│                                                                                │
+│  Downloads: plantuml-jdk8-jar; the C executables (snapshot, a missing one is   │
+│             skipped); the GraalVM native images (release)                      │
 │                                                                                │
 │  ┌──────────────────────────────────────────────────────────────────────────┐  │
 │  │                        Restore cached libs                               │  │
@@ -530,43 +568,35 @@ Legend:  ✓ = Runs    ✗ = Skipped    author = arnaudroques or The-Lum
 
 ---
 
-### 7. `push_to_docker_registry` - Docker Image Publishing
+### 7. `docker_build` and `docker_merge` - Docker Image Publishing
 
 **Purpose:** Builds and pushes multi-architecture Docker images (release only).
 
 ```
 ┌───────────────────────────────────────────────────────────────┐
-│                  push_to_docker_registry Job                  │
+│                docker_build / docker_merge Jobs               │
 ├───────────────────────────────────────────────────────────────┤
 │                                                               │
-│  Condition: do_release == 'true'                              │
+│  Condition: !cancelled() AND do_release == 'true'             │
+│             AND upload succeeded                              │
 │  Depends on: workflow_config, upload, test_linux              │
 │                                                               │
-│  ┌─────────────────────────────────────────────────────────┐  │
-│  │                   Setup & Login                         │  │
-│  │                                                         │  │
-│  │  • QEMU (for multi-arch builds)                         │  │
-│  │  • Docker Buildx                                        │  │
-│  │  • Login to Docker Hub                                  │  │
-│  │  • Login to GitHub Container Registry (ghcr.io)         │  │
-│  └─────────────────────────────────────────────────────────┘  │
-│                              │                                │
-│                              ▼                                │
-│  ┌─────────────────────────────────────────────────────────┐  │
-│  │                 Build & Push Image                      │  │
-│  │                                                         │  │
-│  │  Platforms: linux/amd64, linux/arm64                    │  │
-│  │                                                         │  │
-│  │  Registries:                                            │  │
-│  │    • docker.io/plantuml/plantuml                        │  │
-│  │    • ghcr.io/plantuml/plantuml                          │  │
-│  │                                                         │  │
-│  │  Tags:                                                  │  │
-│  │    • {version} (e.g., 1.2024.1)                         │  │
-│  │    • {major}.{minor} (e.g., 1.2024)                     │  │
-│  │    • {major} (e.g., 1)                                  │  │
-│  │    • sha-{commit}                                       │  │
-│  └─────────────────────────────────────────────────────────┘  │
+│  docker_build: one native runner per architecture (no QEMU)   │
+│    • linux/amd64 on ubuntu-latest                             │
+│    • linux/arm64 on ubuntu-24.04-arm                          │
+│    Each image is pushed by digest only, the digest uploaded   │
+│    as an artifact (digests-linux-amd64, digests-linux-arm64). │
+│                               │                               │
+│                               ▼                               │
+│  docker_merge: one multi-arch manifest list per registry      │
+│    • docker.io/plantuml/plantuml                              │
+│    • ghcr.io/plantuml/plantuml                                │
+│                                                               │
+│  Tags:                                                        │
+│    • {version} (e.g., 1.2024.1)                               │
+│    • {major}.{minor} (e.g., 1.2024)                           │
+│    • {major} (e.g., 1)                                        │
+│    • sha-{commit}                                             │
 │                                                               │
 └───────────────────────────────────────────────────────────────┘
 ```
@@ -600,6 +630,40 @@ Legend:  ✓ = Runs    ✗ = Skipped    author = arnaudroques or The-Lum
 
 ---
 
+### 9. `create_c_executable` - Experimental C Executables
+
+**Purpose:** Java to C with TeaVM, then a native executable per system and architecture,
+attached to the snapshot. Calls `teavm-c.yml`. Runs on `master` only, without waiting
+for `workflow_config`.
+
+- `generate_c`: `patchCompilationInfo`, `:generateC`, a check that the C sources contain
+  no coroutine (`tools/teavm-coroutines/check_no_coroutines.py`), then the upload of
+  the sources (`teavm-c-sources`). Kept short: the five builds wait for it.
+- `build_windows` (x64, arm64, MSVC) and `build_unix` (Linux x64 and arm64 on Ubuntu
+  22.04 for an old glibc, macOS arm64): build, smoke tests, upload of
+  `plantuml-{os}-{arch}`.
+
+There is no coroutine check of the JavaScript engines here: TeaVM 0.17 disables async
+support by default (`asyncEnabled`, never set by PlantUML), so the compiler itself fails
+on any reachable `@Async` method (see `tools/teavm-coroutines/README.md`).
+
+### 10. `vega_engines` - Vega on the TeaVM Engines
+
+**Purpose:** The Vega tests on the JavaScript, Wasm GC and C engines, one job per engine,
+in parallel. Calls `vega-engines.yml` (also called by `ci-other.yml`). Not blocking yet:
+a failing engine shows as a failed job but does not fail the workflow, and `upload` does
+not wait for it. Artifacts: `vega-engines-{js,wasm,c}`.
+
+### 11. `create_native_image_release` and `build_for_sonar` - Release Only
+
+- `create_native_image_release` calls `native-image-release.yml`: the GraalVM native
+  images (`windows-amd64`, `linux-amd64`, `linux-arm64`, `macos-arm64`), which `upload`
+  attaches to the release and requires.
+- `build_for_sonar` calls `build-for-sonar.yml` (SonarQube analysis), which is
+  otherwise also run on its own schedule.
+
+---
+
 ## Gradle Tasks Reference
 
 ### Mapping: CI Jobs → Gradle Tasks → Outputs
@@ -627,18 +691,17 @@ Legend:  ✓ = Runs    ✗ = Skipped    author = arnaudroques or The-Lum
 │                                                                                │
 │  test_linux job:                                                               │
 │  ┌─────────────────────────────────────────────────────────────────────────┐   │
-│  │  gradle compileJava                                                     │   │
 │  │  gradle test --no-daemon -i                                             │   │
 │  └─────────────────────────────────────────────────────────────────────────┘   │
 │                                                                                │
 │  deploy_site job:                                                              │
 │  ┌─────────────────────────────────────────────────────────────────────────┐   │
-│  │  gradle site                                                            │   │
+│  │  gradle siteAssemble   (TeaVM JS unzipped from js-plantuml-zip)         │   │
 │  └─────────────────────────────────────────────────────────────────────────┘   │
 │                                                                                │
 │  Task                              │  Output                                   │
 │  ───────────────────────────────────────────────────────────────────────────── │
-│  site ............................ │  build/site/                              │
+│  siteAssemble .................... │  build/site/                              │
 │    └── javadoc ................... │    ├── javadoc/                           │
 │    └── test ...................... │    ├── tests/                             │
 │    └── jacocoTestReport .......... │    ├── jacoco/                            │
@@ -708,12 +771,16 @@ Legend:  ✓ = Runs    ✗ = Skipped    author = arnaudroques or The-Lum
 | `plantuml-jar`     | plantuml-{ver}.jar (main JAR only) | 30 days   |
 | `js-plantuml-zip`  | js-plantuml-{ver}.zip (TeaVM JS)   | 30 days   |
 | `{run}-{os}-java-{ver}-test-reports` | Test reports    | default   |
+| `vega-results`     | vega.json of the Vega tests        | 30 days   |
+| `vega-engines-{js,wasm,c}` | Summary, report and diffs of the TeaVM engines | 30 days |
 
 ### Release/Snapshot Only
 
 | Artifact Name         | Contents                                      |
 |-----------------------|-----------------------------------------------|
 | `{run_number}-artifacts` | All JARs, POMs, license variants, signatures |
+| `plantuml-{windows,linux}-{x64,arm64}`, `plantuml-macos-arm64` | C executables (master only, 30 days) |
+| `windows-amd64`, `linux-amd64`, `linux-arm64`, `macos-arm64` | GraalVM native images (release only) |
 
 ---
 
@@ -749,10 +816,11 @@ Snapshot version:    Extracted from src/net/sourceforge/plantuml/version/Version
 │   4. All jobs run:                                                              │
 │      ┌─────────────────────────────────────────────────────────────────────┐    │
 │      │  jdk8 ──────────────┐                                               │    │
-│      │  test_linux ────────┼──► upload ──┬──► push_to_docker_registry      │    │
-│      │  build_artifacts ───┘             │                                 │    │
-│      │  deploy_site_to_gh_page           │                                 │    │
-│      │                                   └──► trigger_plantuml_eclipse     │    │
+│      │  test_linux ────────┤                                               │    │
+│      │  build_artifacts ───┼──► upload ──┬──► docker_build ─► docker_merge │    │
+│      │  native images ─────┘             │                                 │    │
+│      │  deploy_site_to_gh_page           └──► trigger_plantuml_eclipse     │    │
+│      │  build_for_sonar, vega_engines                                      │    │
 │      └─────────────────────────────────────────────────────────────────────┘    │
 │                                                                                 │
 │   5. Artifacts published to:                                                    │
@@ -778,7 +846,7 @@ Snapshot version:    Extracted from src/net/sourceforge/plantuml/version/Version
 │      • do_javadoc = true                                                        │
 │                                                                                 │
 │   Actions:                                                                      │
-│      • Run release-snapshot.sh                                                  │
+│      • Run release-snapshot.sh (JARs, plus the C executables that built)        │
 │      • Publish to Maven Central Snapshots                                       │
 │      • Update GitHub Pages documentation                                        │
 │                                                                                 │
@@ -799,9 +867,10 @@ Snapshot version:    Extracted from src/net/sourceforge/plantuml/version/Version
 | `ARTIFACT_SIGNING_PASSPHRASE`    | build_artifacts, upload    | GPG key passphrase             |
 | `CENTRAL_USERNAME`               | upload                     | Maven Central username         |
 | `CENTRAL_PASSWORD`               | upload                     | Maven Central password         |
-| `DOCKERHUB_USERNAME`             | push_to_docker_registry    | Docker Hub login               |
-| `DOCKERHUB_TOKEN`                | push_to_docker_registry    | Docker Hub access token        |
+| `DOCKERHUB_USERNAME`             | docker_build, docker_merge | Docker Hub login               |
+| `DOCKERHUB_TOKEN`                | docker_build, docker_merge | Docker Hub access token        |
 | `GITHUB_TOKEN`                   | (automatic)                | GitHub API access              |
+| `SONAR_TOKEN`                    | build_for_sonar            | SonarQube analysis             |
 | `PLANTUML_ECLIPSE_DISPATCH_TOKEN`| trigger_eclipse_release    | Cross-repo workflow dispatch   |
 
 ---
@@ -835,7 +904,7 @@ gradle teavmZip
 gradle test
 
 # Generate full site
-gradle site
+gradle siteAssemble
 
 # Build all license variants (asl, bsd, epl, lgpl, mit, gplv2, mit-light)
 # By default, these are only built in CI environments

@@ -21,14 +21,24 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request cancels the run of the previous one. Not on master
+# nor on a tag: a cancelled run could leave a snapshot or a release half published.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 defaults:
   run:
     shell: bash
 
 jobs:
 
+  # `create` also fires for every new branch, which ci-other.yml already tests:
+  # only a tag (a release) goes on. workflow_config, jdk8 and vega_engines carry the
+  # condition; every other job depends on one of them, so it is skipped with them.
   jdk8:
     name: Build & Run with Ant (Java 8)
+    if: github.event_name != 'create' || github.event.ref_type == 'tag'
     runs-on: ubuntu-latest
 
     steps:
@@ -80,6 +90,7 @@ jobs:
 
 
   workflow_config:
+    if: github.event_name != 'create' || github.event.ref_type == 'tag'
     runs-on: ubuntu-latest
     outputs:
       do_release: ${{ steps.config.outputs.do_release }}
@@ -88,10 +99,12 @@ jobs:
       do_test_linux: ${{ steps.config.outputs.do_test_linux }}
       do_test_windows: ${{ steps.config.outputs.do_test_windows }}
     steps:
+      # Only the script is needed
       - name: Checkout the repository
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+          sparse-checkout: .github/scripts
 
       - name: Configure workflow
         id: config
@@ -107,6 +120,7 @@ jobs:
   # We split windows and ubuntu because windows is so slow...
   test_linux:
     needs: workflow_config
+    if: needs.workflow_config.outputs.do_test_linux == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -115,13 +129,11 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout the repository
-        if: needs.workflow_config.outputs.do_test_linux == 'true'
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Set up java
-        if: needs.workflow_config.outputs.do_test_linux == 'true'
         uses: actions/setup-java@v6.3.0
         with:
           java-version: ${{ matrix.java_version }}
@@ -134,25 +146,18 @@ jobs:
       - name: Diagnostic
         run: .github/scripts/diagnostic.sh
 
-      - name: Compile
-        if: needs.workflow_config.outputs.do_test_linux == 'true'
-        run: ./gradlew -q compileJava --no-daemon
-
-      - name: Test
-        if: needs.workflow_config.outputs.do_test_linux == 'true'
+      # No javadoc here: build_artifacts builds the javadoc jar, and the javadoc
+      # task fails on any warning (-Werror, see build.gradle.kts)
+      - name: Compile & Test
         run: ./gradlew test --no-daemon -i
 
-      - name: Check Javadoc (fails on warnings)
-        if: needs.workflow_config.outputs.do_test_linux == 'true'
-        run: ./gradlew javadoc --no-daemon
-
       - name: Test Summary
-        if: needs.workflow_config.outputs.do_test_linux == 'true' && always()
+        if: always()
         run: .github/scripts/test-summary.sh
 
       - name: Upload test reports
         uses: actions/upload-artifact@v7.0.2
-        if: needs.workflow_config.outputs.do_test_linux == 'true'
+        if: always()
         with:
           # Using github.run_number here to reduce confusion when downloading & comparing from several builds
           name: ${{ github.run_number }}-${{ matrix.os }}-java-${{ matrix.java_version }}-test-reports
@@ -160,7 +165,7 @@ jobs:
 
       - name: Upload Vega test results
         uses: actions/upload-artifact@v7.0.2
-        if: needs.workflow_config.outputs.do_test_linux == 'true' && always()
+        if: always()
         with:
           name: vega-results
           path: src/test/resources/vega/vega.json
@@ -308,11 +313,13 @@ jobs:
     # `upload` too. !cancelled() overrides that default; build_artifacts and jdk8
     # must have succeeded (their jars/poms are what the release scripts copy); a
     # snapshot never waits for a native image; an official release requires the
-    # GraalVM native images to have been built successfully.
+    # GraalVM native images to have been built successfully. test_linux must have
+    # succeeded too: without this line, !cancelled() would publish after failed tests.
     if: |
       !cancelled()
       && needs.build_artifacts.result == 'success'
       && needs.jdk8.result == 'success'
+      && needs.test_linux.result == 'success'
       && (needs.workflow_config.outputs.do_snapshot_release == 'true'
           || (needs.workflow_config.outputs.do_release == 'true'
               && needs.create_native_image_release.result == 'success'))
@@ -614,8 +621,8 @@ jobs:
 
   # Experimental C build (Windows and Linux, x64 and arm64; macOS arm64) on every push to master;
   # the executables are attached to the snapshot (see teavm-c.yml)
+  # No `needs`: nothing from workflow_config is used, the job starts at once.
   create_c_executable:
-    needs: [ workflow_config ]
     if: github.ref == 'refs/heads/master'
     uses: ./.github/workflows/teavm-c.yml
 
@@ -623,7 +630,7 @@ jobs:
   # Not blocking yet: a failing engine shows as a failed job, not a failed workflow.
   vega_engines:
     name: Vega on the TeaVM engines
-    needs: [ workflow_config ]
+    if: github.event_name != 'create' || github.event.ref_type == 'tag'
     uses: ./.github/workflows/vega-engines.yml
 
   # GraalVM native images: official releases only. The snapshot ships the experimental

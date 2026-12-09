@@ -1,8 +1,9 @@
 # teavm-coroutines
 
 `check_no_coroutines.py` fails when the code TeaVM generated for PlantUML still
-contains coroutines. It runs in CI on the browser engine, the headless engine
-(MCP server) and the C sources (`browser-test.yml`, `teavm-c.yml`).
+contains coroutines. It runs in CI on the browser engine (`browser-test.yml`)
+and on the C sources (`teavm-c.yml`), where the output is built anyway: a
+second check only, the compiler being the first one (see below).
 
 ```
 python3 tools/teavm-coroutines/check_no_coroutines.py build/generated/teavm/js/plantuml.js

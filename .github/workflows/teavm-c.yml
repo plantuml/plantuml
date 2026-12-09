@@ -66,15 +66,6 @@ jobs:
       - name: Check that the C sources contain no coroutine
         run: python3 tools/teavm-coroutines/check_no_coroutines.py build/generated/teavm/c
 
-      # Same check for the JavaScript engines (browser and headless), built from the
-      # same code: browser-test.yml does it too, but does not run on this branch.
-      - name: Check that the JavaScript engines contain no coroutine
-        run: |
-          ./gradlew --no-daemon :generateJavaScript :plantuml-mcp-js:generateJavaScript
-          python3 tools/teavm-coroutines/check_no_coroutines.py \
-            build/generated/teavm/js/plantuml.js \
-            plantuml-mcp-js/build/generated/teavm/js/plantuml-mcp-js.js
-
       - name: Upload C sources
         uses: actions/upload-artifact@v7.0.2
         with:
