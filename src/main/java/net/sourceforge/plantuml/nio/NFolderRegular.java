@@ -55,12 +55,12 @@ public class NFolderRegular implements NFolder {
 	public InputFile getInputFile(Path nameOrPath) throws IOException {
 		final SFile result;
 		if (nameOrPath.isAbsolute()) {
-			result = SFile.fromFile(nameOrPath.toFile());
+			result = SFile.fromFile(nameOrPath.toFile()).getCanonicalFile();
 			if (result.canRead())
 				return result;
 
 		} else {
-			result = SFile.fromFile(dir.resolve(nameOrPath).toFile());
+			result = SFile.fromFile(dir.resolve(nameOrPath).toFile()).getCanonicalFile();
 			if (result.canRead())
 				return result;
 

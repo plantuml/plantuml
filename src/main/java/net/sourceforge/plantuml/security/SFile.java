@@ -293,11 +293,20 @@ public class SFile implements Comparable<SFile>, InputFile {
 	}
 
 	private boolean isInAllowList(List<SFile> allowlist) {
-		final String path = getCleanPathSecure();
+		final Path path;
+		try {
+			path = getSanitizedPath();
+		} catch (IOException e) {
+			return false;
+		}
 		for (SFile allow : allowlist)
-			if (path.startsWith(allow.getCleanPathSecure()))
-				// File directory is in the allowlist
-				return true;
+			try {
+				if (path.startsWith(allow.getSanitizedPath()))
+					// File directory is in the allowlist
+					return true;
+			} catch (IOException e) {
+				// Ignore this entry
+			}
 
 		return false;
 	}
@@ -325,10 +334,12 @@ public class SFile implements Comparable<SFile>, InputFile {
 	 *                     filesystem queries
 	 * @see #getCleanPathSecure()
 	 * @see File#getCanonicalPath()
-	 * @see Path#normalize()
 	 */
 	private Path getSanitizedPath() throws IOException {
-		return Paths.get(new File(getCleanPathSecure()).getCanonicalPath()).normalize();
+		// getCanonicalPath() already resolves "." and "..", so no normalize() here:
+		// TeaVM's Path.normalize() throws IndexOutOfBoundsException on any path
+		// not starting with "/", which is every path on Windows (C:\...).
+		return Paths.get(new File(getCleanPathSecure()).getCanonicalPath());
 	}
 
 	private String getCleanPathSecure() {
