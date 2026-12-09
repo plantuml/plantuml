@@ -1,0 +1,20 @@
+---
+output: svg
+expected-description: (4 entities)
+---
+@startuml
+' The long end label at WorkItem has no free room beside its end of the
+' link. It stays near that end, beside the link, instead of drifting below
+' WorkItem.
+!pragma layout smetana
+skinparam linetype ortho
+!pragma smetana_ortho
+class Session
+class WorkItem
+class Executor
+class Submitter
+Session "1" o-- "0..kMaxOutstandingOperationsPerConnection" WorkItem
+Executor --> Submitter
+Session --> Submitter
+Executor --> WorkItem
+@enduml

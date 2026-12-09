@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="160px" preserveAspectRatio="none" style="width:434px;height:160px;background:#FFFFFF;" version="1.1" viewBox="0 0 434 160" width="434px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--class Session-->
+    <g class="entity" data-qualified-name="Session" data-source-line="7" id="ent0001">
+      <rect fill="#F1F1F1" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="81.875" x="233.438" y="12"/>
+      <ellipse cx="248.438" cy="28" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="243.438" y="33">C</text>
+      <text fill="#000" font-size="14" textLength="49.875" x="262.438" y="31.889">Session</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="234.438" x2="314.313" y1="44" y2="44"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="234.438" x2="314.313" y1="52" y2="52"/>
+    </g>
+    <!--class WorkItem-->
+    <g class="entity" data-qualified-name="WorkItem" data-source-line="8" id="ent0002">
+      <rect fill="#F1F1F1" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="91.762" x="226.438" y="96"/>
+      <ellipse cx="241.438" cy="112" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="236.438" y="117">C</text>
+      <text fill="#000" font-size="14" textLength="59.762" x="255.438" y="115.889">WorkItem</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="227.438" x2="317.2" y1="128" y2="128"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="227.438" x2="317.2" y1="136" y2="136"/>
+    </g>
+    <!--class Executor-->
+    <g class="entity" data-qualified-name="Executor" data-source-line="9" id="ent0003">
+      <rect fill="#F1F1F1" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="87.212" x="336.938" y="12"/>
+      <ellipse cx="351.938" cy="28" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="346.938" y="33">C</text>
+      <text fill="#000" font-size="14" textLength="55.212" x="365.938" y="31.889">Executor</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="337.938" x2="423.15" y1="44" y2="44"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="337.938" x2="423.15" y1="52" y2="52"/>
+    </g>
+    <!--class Submitter-->
+    <g class="entity" data-qualified-name="Submitter" data-source-line="10" id="ent0004">
+      <rect fill="#F1F1F1" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="91.85" x="336.438" y="96"/>
+      <ellipse cx="351.438" cy="112" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="346.438" y="117">C</text>
+      <text fill="#000" font-size="14" textLength="59.85" x="365.438" y="115.889">Submitter</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="337.438" x2="427.288" y1="128" y2="128"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="337.438" x2="427.288" y1="136" y2="136"/>
+    </g>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="aggregation" id="lnk5">
+      <polygon fill="none" points="274.375,60.279,270.375,66.279,274.375,72.279,278.375,66.279,274.375,60.279" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M274.375,72.279 C274.375,72.279 274.375,95.947 274.375,95.947" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="265.037" x="5.838" y="90.058">0..kMaxOutstandingOperationsPerConnection</text>
+      <text fill="#000" font-size="13" x="281.375" y="73.111">1</text>
+    </g>
+    <g class="link" data-entity-1="ent0003" data-entity-2="ent0004" data-link-type="dependency" id="lnk6">
+      <polygon fill="#181818" points="380.544,95.947,384.544,86.947,380.544,90.947,376.544,86.947,380.544,95.947" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M380.544,60.279 C380.544,60.279 380.544,90.947 380.544,90.947" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0004" data-link-type="dependency" id="lnk7">
+      <polygon fill="#181818" points="350.938,95.829,354.938,86.829,350.938,90.829,346.938,86.829,350.938,95.829" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M300.813,60.06 C300.813,60.06 300.813,77.944 300.813,77.944 C300.813,77.944 350.938,77.944 350.938,77.944 C350.938,77.944 350.938,90.829 350.938,90.829" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+    <g class="link" data-entity-1="ent0003" data-entity-2="ent0002" data-link-type="dependency" id="lnk8">
+      <polygon fill="#181818" points="303.7,95.829,307.7,86.829,303.7,90.829,299.7,86.829,303.7,95.829" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M351.438,60.06 C351.438,60.06 351.438,77.944 351.438,77.944 C351.438,77.944 303.7,77.944 303.7,77.944 C303.7,77.944 303.7,90.829 303.7,90.829" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+  </g>
+</svg>
