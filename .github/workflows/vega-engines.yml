@@ -71,7 +71,7 @@ jobs:
       # also need Node.js, Playwright and its Chromium (as browser-test.yml)
       - name: Set up Node
         if: matrix.browser
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: 22
           cache: npm
