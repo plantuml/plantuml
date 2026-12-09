@@ -55,12 +55,12 @@ import net.sourceforge.plantuml.security.SecurityUtils;
 	public InputFile getInputFile(Path nameOrPath) throws IOException {
 		final SFile result;
 <span class="fc bfc" id="L57" title="All 2 branches covered.">		if (nameOrPath.isAbsolute()) {</span>
-<span class="fc" id="L58">			result = SFile.fromFile(nameOrPath.toFile());</span>
+<span class="fc" id="L58">			result = SFile.fromFile(nameOrPath.toFile()).getCanonicalFile();</span>
 <span class="fc bfc" id="L59" title="All 2 branches covered.">			if (result.canRead())</span>
 <span class="fc" id="L60">				return result;</span>
 
 		} else {
-<span class="fc" id="L63">			result = SFile.fromFile(dir.resolve(nameOrPath).toFile());</span>
+<span class="fc" id="L63">			result = SFile.fromFile(dir.resolve(nameOrPath).toFile()).getCanonicalFile();</span>
 <span class="fc bfc" id="L64" title="All 2 branches covered.">			if (result.canRead())</span>
 <span class="fc" id="L65">				return result;</span>
 
