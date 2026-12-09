@@ -150,6 +150,61 @@ class OrthogonalLabelPlacementTest {
 		assertEquals(7.5, Math.abs(position.getDx() + 5), "The label clears the painted stroke by two pixels");
 	}
 
+	@Test
+	void aMiddleLabelKeepsItsDistanceFromAFreeRoute() {
+		final OrthogonalLabelPlacement placement = new OrthogonalLabelPlacement(Collections.emptyList());
+		final DotPath path = horizontalPath(120);
+		placement.addPath(path, 1);
+
+		final UTranslate position = placement.placeMidpoint(path, new XDimension2D(10, 10));
+
+		assertTrue(position.getDy() == -14 || position.getDy() == 4, "The label sits four pixels from its route");
+	}
+
+	@Test
+	void aMiddleLabelStaysBesideItsRouteRatherThanFloatNearItsMiddle() {
+		// Beside the middle, the nearest free place is 30 px away. Past the
+		// crowded area, the label fits right beside its route.
+		final OrthogonalLabelPlacement placement = new OrthogonalLabelPlacement(
+				Arrays.asList(new RectangleArea(0, -28, 330, -6), new RectangleArea(0, 6, 330, 28)));
+		final DotPath path = horizontalPath(400);
+		placement.addPath(path, 1);
+
+		final UTranslate position = placement.placeMidpoint(path, new XDimension2D(10, 10));
+
+		assertTrue(position.getDy() == -14 || position.getDy() == 4, "The label sits four pixels from its route");
+	}
+
+	@Test
+	void anEndLabelStaysAtItsEndRatherThanSlideAlongItsRoute() {
+		// Obstacles beside the first 100 px leave no room right beside the
+		// route there, but there is room above the corner of the node.
+		final OrthogonalLabelPlacement placement = new OrthogonalLabelPlacement(Arrays.asList(
+				new RectangleArea(-60, -20, 0, 20), new RectangleArea(10, -28, 110, -8),
+				new RectangleArea(10, 8, 110, 28)));
+		final DotPath path = horizontalPath(500);
+		placement.addPath(path, 1);
+
+		final UTranslate position = placement.placeEndpoint(path, false, new XDimension2D(30, 12), 0);
+
+		assertTrue(Math.hypot(position.getDx() + 15, position.getDy() + 6) < 40,
+				"The label stays within 40 px of its end");
+	}
+
+	@Test
+	void anEndLabelBesideItsRouteStaysWhollyInItsOwnHalf() {
+		// Right beside the route, the nearest free place would reach past the
+		// middle of the link. Past the obstacles, the label fits in the tail's half.
+		final OrthogonalLabelPlacement placement = new OrthogonalLabelPlacement(
+				Arrays.asList(new RectangleArea(-200, -100, 60, -3), new RectangleArea(-200, 3, 300, 100)));
+		final DotPath path = horizontalPath(200);
+		placement.addPath(path, 1);
+
+		final UTranslate position = placement.placeEndpoint(path, false, new XDimension2D(50, 10), 0);
+
+		assertTrue(position.getDx() + 50 <= 98, "The label ends two pixels before the middle of the link");
+	}
+
 	private static UTranslate placeMidpointLabel(RectangleArea first, RectangleArea second) {
 		final DotPath path = horizontalPath(120);
 		final OrthogonalLabelPlacement placement = new OrthogonalLabelPlacement(Arrays.asList(first, second));
