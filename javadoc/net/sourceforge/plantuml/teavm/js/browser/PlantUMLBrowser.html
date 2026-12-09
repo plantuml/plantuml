@@ -344,7 +344,13 @@ loadScripts(document, 'script');</script>
                   <code>0</code> disables the size check. <code>format</code> selects
                   the output: <code>"svg"</code> (default), <code>"atxt"</code> (ASCII
                   art), <code>"utxt"</code> (Unicode art) or <code>"preproc"</code> (the
-                  source after the preprocessor, nothing drawn).</dd>
+                  source after the preprocessor, nothing drawn).
+                  <code>freshDiagramType: true</code> finds the type of the
+                  diagram as the JVM does, without first trying the type of
+                  the previous diagram (a source valid as several types, such
+                  as packages alone, may otherwise get the type of the
+                  diagram rendered before it): used by the Vega tests, which
+                  render unrelated diagrams one after the other.</dd>
 </dl>
 </section>
 </li>
