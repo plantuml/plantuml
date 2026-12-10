@@ -301,11 +301,19 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 				final XPoint2D corner = moveToLayoutPosition(ent.getKey(), ent.getValue());
 
 				final SvekNode node = getBibliotekon().getNode(ent.getKey());
+				// resetMove inside moveToLayoutPosition wipes any snap applied during
+				// drawGroup; re-apply it now, the cluster border being final here.
+				final Cluster cluster = node.getCluster();
+				if (cluster != null)
+					cluster.snapOutputPinToBorder(node);
 				final IEntityImage image = node.getImage();
 				// Same as SvekResult on the dot pipeline: 'hide' (as opposed to 'remove')
 				// keeps the node in the layout but must not paint it.
 				final UGraphic ugNode = node.isHidden() ? ug.apply(UHidden.HIDDEN) : ug;
-				image.drawU(ugNode.apply(UTranslate.point(corner)));
+				// Draw at the node's current position, not the raw layout corner, so a
+				// pin moved by snapOutputPinToBorder is painted on the border; for an
+				// unmoved node getMinX/getMinY equal the corner.
+				image.drawU(ugNode.apply(new UTranslate(node.getMinX(), node.getMinY())));
 			}
 
 			for (Entry<Link, SmetanaEdge> ent : smetanaPathes.entrySet())
