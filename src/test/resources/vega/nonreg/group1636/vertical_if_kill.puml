@@ -1,0 +1,29 @@
+---
+output: svg
+issue: 1636
+---
+@startuml
+!pragma useVerticalIf on
+
+' #1636: with a kill on the first branch, the route to whatever follows the
+' if/elseif used to stop in mid-air instead of joining the gutter.
+' The colour prefixes of the issue repro are left out on purpose: they are
+' deprecated and would draw the warning sentence into the SVG, which has
+' nothing to do with the route.
+:""incorrect render. useVerticalIf on"";
+
+if (try once) then (Yes)
+    :success 1;
+    kill
+(No) elseif (try twice) then (No)
+    if (try one last time) then (Yes)
+        :success 2;
+        kill
+    else (No)
+        :failed;
+    endif
+else
+endif
+:Go Home;
+
+@enduml
