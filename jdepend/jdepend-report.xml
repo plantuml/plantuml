@@ -14713,8 +14713,8 @@
 
         <Package name="net.sourceforge.plantuml.sdot">
             <Stats>
-                <TotalClasses>19</TotalClasses>
-                <ConcreteClasses>19</ConcreteClasses>
+                <TotalClasses>21</TotalClasses>
+                <ConcreteClasses>21</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
                 <Ca>0</Ca>
                 <Ce>14</Ce>
@@ -14745,6 +14745,12 @@
                 </Class>
                 <Class sourceFile="OrthogonalLabelPlacement.java">
                     net.sourceforge.plantuml.sdot.OrthogonalLabelPlacement$PathStroke
+                </Class>
+                <Class sourceFile="OrthogonalLabelPlacement.java">
+                    net.sourceforge.plantuml.sdot.OrthogonalLabelPlacement$Place
+                </Class>
+                <Class sourceFile="OrthogonalLabelPlacement.java">
+                    net.sourceforge.plantuml.sdot.OrthogonalLabelPlacement$Stretch
                 </Class>
                 <Class sourceFile="OrthogonalPath.java">
                     net.sourceforge.plantuml.sdot.OrthogonalPath
