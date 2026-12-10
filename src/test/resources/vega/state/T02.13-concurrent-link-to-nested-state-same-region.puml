@@ -1,0 +1,18 @@
+---
+output: svg
+---
+@startuml
+!pragma layout smetana
+state Parent {
+  state A
+  --
+  state B {
+    state B1
+  }
+  state C {
+    state C1
+  }
+  B1 --> D
+  B1 --> C1
+}
+@enduml
