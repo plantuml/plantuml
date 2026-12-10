@@ -206,6 +206,23 @@ public final class GraphvizImageBuilder {
 
 	public IEntityImage buildImage(StringBounder stringBounder, BaseFile basefile, String dotStrings[],
 			boolean fileFormatOptionIsDebugSvek) {
+		final IEntityImage degenerated = getDegeneratedImage();
+		if (degenerated != null)
+			return degenerated;
+
+		prepare(stringBounder);
+
+		if (TeaVM.isTeaVM() == false && dotStringFactory.illegalDotExe())
+			return error(dotStringFactory.getDotExe());
+
+		return layoutAndSolve(stringBounder, basefile, dotStrings, fileFormatOptionIsDebugSvek);
+	}
+
+	/**
+	 * The image drawn without any layout, for a diagram too small to need one, or
+	 * {@code null} when the diagram has to go through Graphviz.
+	 */
+	IEntityImage getDegeneratedImage() {
 		if (dotData.isDegeneratedWithFewEntities(0))
 			return new EntityImageSimpleEmpty(dotData.getSkinParam().getBackgroundColor());
 
@@ -219,6 +236,17 @@ public final class GraphvizImageBuilder {
 				return new EntityImageDegenerated(tmp, getBackcolor());
 			}
 		}
+		return null;
+	}
+
+	/**
+	 * Everything that comes before Graphviz: the nodes, the clusters and the edges
+	 * of the graph, from which {@link #createDotString} writes the DOT text. Pure
+	 * Java: Graphviz is neither run nor even looked for, provided its version was
+	 * given to the {@link DotStringFactory} (see
+	 * {@link DotStringFactory#setGraphvizVersion}).
+	 */
+	void prepare(StringBounder stringBounder) {
 		dotData.removeIrrelevantSametail();
 
 		printGroups(stringBounder, dotData.getRootGroup());
@@ -271,11 +299,15 @@ public final class GraphvizImageBuilder {
 				Logme.error(e);
 			}
 		}
+	}
 
-		if (!TeaVM.isTeaVM()) {
-			if (dotStringFactory.illegalDotExe())
-				return error(dotStringFactory.getDotExe());
-		}
+	/** The DOT text given to Graphviz, once {@link #prepare} has run. */
+	String createDotString(StringBounder stringBounder, String dotStrings[]) {
+		return dotStringFactory.createDotString(stringBounder, dotMode, dotStrings);
+	}
+
+	private IEntityImage layoutAndSolve(StringBounder stringBounder, BaseFile basefile, String dotStrings[],
+			boolean fileFormatOptionIsDebugSvek) {
 		if (basefile == null && (fileFormatOptionIsDebugSvek || isSvekTrace())
 				&& (SecurityUtils.getSecurityProfile() == SecurityProfile.INSECURE
 						|| SecurityUtils.getSecurityProfile() == SecurityProfile.LEGACY
@@ -292,7 +324,7 @@ public final class GraphvizImageBuilder {
 		} catch (IOException e) {
 			svg = null;
 		}
-		if (svg == null || svg.length() == 0 || dotStringFactory.isLayoutComplete(svg) == false) {
+		if (dotStringFactory.needsNewrankRetry(svg)) {
 			Log.info(() -> "Incomplete Graphviz layout, retrying with newrank=true");
 			dotStringFactory.setNewrank(true);
 			try {

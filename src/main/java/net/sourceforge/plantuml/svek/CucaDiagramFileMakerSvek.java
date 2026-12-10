@@ -46,10 +46,13 @@ import net.sourceforge.plantuml.core.DiagramType;
 import net.sourceforge.plantuml.dot.CucaDiagramSimplifierActivity;
 import net.sourceforge.plantuml.dot.CucaDiagramSimplifierState;
 import net.sourceforge.plantuml.dot.DotData;
+import net.sourceforge.plantuml.dot.GraphvizVersion;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 
 public final class CucaDiagramFileMakerSvek extends CucaDiagramFileMaker {
+
+	private DotStringFactory dotStringFactory;
 
 	public CucaDiagramFileMakerSvek(CucaDiagram diagram) throws IOException {
 		super(diagram);
@@ -63,19 +66,7 @@ public final class CucaDiagramFileMakerSvek extends CucaDiagramFileMaker {
 		final StringBounder stringBounder = fileFormatOption.getDefaultStringBounder(diagram.getSkinParam(),
 				diagram.getPragma());
 
-		if (diagram.getDiagramType() == DiagramType.ACTIVITY)
-			new CucaDiagramSimplifierActivity().simplify(diagram, stringBounder, DotMode.NORMAL);
-		else if (diagram.getDiagramType() == DiagramType.STATE)
-			new CucaDiagramSimplifierState().simplify(diagram, stringBounder, DotMode.NORMAL);
-
-		final DotStringFactory dotStringFactory = new DotStringFactory(bibliotekon, clusterManager.getCurrent(),
-				diagram.getDiagramType(), diagram.getSkinParam());
-
-		final DotData dotData = new DotData(diagram, diagram.getRootGroup(), getOrderedLinks(), diagram.leafs(),
-				diagram, diagram);
-
-		GraphvizImageBuilder imageBuilder = new GraphvizImageBuilder(dotData, diagram.getSource(), diagram.getPragma(),
-				diagram.getDiagramType().getStyleName(), DotMode.NORMAL, dotStringFactory, clusterManager);
+		final GraphvizImageBuilder imageBuilder = createImageBuilder(stringBounder);
 		BaseFile basefile = null;
 //		if (fileFormatOption.isDebugSvek() && os instanceof NamedOutputStream)
 //			basefile = ((NamedOutputStream) os).getBasefile();
@@ -85,6 +76,52 @@ public final class CucaDiagramFileMakerSvek extends CucaDiagramFileMaker {
 
 		return result;
 
+	}
+
+	/**
+	 * The DOT text that {@link #getTextBlock} would give to Graphviz, built
+	 * without running nor looking for Graphviz.
+	 *
+	 * @param graphvizVersion the version the text is written for, since a few
+	 *                        details depend on it
+	 * @param newrank         as when the layout is retried with
+	 *                        {@code newrank=true}
+	 * @return {@code null} when the diagram is too small to need Graphviz
+	 */
+	public String getDotString(FileFormatOption fileFormatOption, GraphvizVersion graphvizVersion, boolean newrank)
+			throws IOException, InterruptedException {
+		final StringBounder stringBounder = fileFormatOption.getDefaultStringBounder(diagram.getSkinParam(),
+				diagram.getPragma());
+		final GraphvizImageBuilder imageBuilder = createImageBuilder(stringBounder);
+		if (imageBuilder.getDegeneratedImage() != null)
+			return null;
+
+		dotStringFactory.setGraphvizVersion(graphvizVersion);
+		dotStringFactory.setNewrank(newrank);
+		imageBuilder.prepare(stringBounder);
+		return imageBuilder.createDotString(stringBounder, diagram.getDotStringSkek());
+	}
+
+	/** The factory of the last DOT text built, by {@link #getTextBlock} or {@link #getDotString}. */
+	DotStringFactory getDotStringFactory() {
+		return dotStringFactory;
+	}
+
+	private GraphvizImageBuilder createImageBuilder(StringBounder stringBounder)
+			throws IOException, InterruptedException {
+		if (diagram.getDiagramType() == DiagramType.ACTIVITY)
+			new CucaDiagramSimplifierActivity().simplify(diagram, stringBounder, DotMode.NORMAL);
+		else if (diagram.getDiagramType() == DiagramType.STATE)
+			new CucaDiagramSimplifierState().simplify(diagram, stringBounder, DotMode.NORMAL);
+
+		this.dotStringFactory = new DotStringFactory(bibliotekon, clusterManager.getCurrent(),
+				diagram.getDiagramType(), diagram.getSkinParam());
+
+		final DotData dotData = new DotData(diagram, diagram.getRootGroup(), getOrderedLinks(), diagram.leafs(),
+				diagram, diagram);
+
+		return new GraphvizImageBuilder(dotData, diagram.getSource(), diagram.getPragma(),
+				diagram.getDiagramType().getStyleName(), DotMode.NORMAL, dotStringFactory, clusterManager);
 	}
 
 	private List<Link> getOrderedLinks() {

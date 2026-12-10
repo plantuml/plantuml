@@ -99,6 +99,14 @@ public final class DotStringFactory implements Moveable {
 	}
 
 	/**
+	 * Tells whether the layout has to be done again with {@code newrank=true}:
+	 * Graphviz gave nothing back, or left out a node or a visible edge.
+	 */
+	public boolean needsNewrankRetry(String svg) {
+		return svg == null || svg.length() == 0 || isLayoutComplete(svg) == false;
+	}
+
+	/**
 	 * Tells whether Graphviz laid out every node and every visible edge.
 	 */
 	public boolean isLayoutComplete(String svg) {
@@ -138,7 +146,7 @@ public final class DotStringFactory implements Moveable {
 		return max / 10;
 	}
 
-	private String createDotString(StringBounder stringBounder, DotMode dotMode, String... dotStrings) {
+	String createDotString(StringBounder stringBounder, DotMode dotMode, String... dotStrings) {
 		final StringBuilder sb = new StringBuilder();
 
 		double nodesep = getHorizontalDzeta(stringBounder);
@@ -285,6 +293,14 @@ public final class DotStringFactory implements Moveable {
 	}
 
 	private GraphvizVersion graphvizVersion;
+
+	/**
+	 * Fixes the Graphviz version the DOT text is written for, instead of asking
+	 * the dot executable for it: with it, building the DOT text runs nothing.
+	 */
+	public void setGraphvizVersion(GraphvizVersion graphvizVersion) {
+		this.graphvizVersion = graphvizVersion;
+	}
 
 	public GraphvizVersion getGraphvizVersion() {
 		if (TeaVM.isTeaVM())
