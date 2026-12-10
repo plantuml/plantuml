@@ -112,7 +112,7 @@ final class PortoutRanking {
 		return true;
 	}
 
-	private static boolean containsPortout(List<SvekNode> entries) {
+	static boolean containsPortout(List<SvekNode> entries) {
 		for (SvekNode sh : entries)
 			if (sh.getEntityPosition() == EntityPosition.PORTOUT)
 				return true;
