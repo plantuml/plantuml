@@ -135,10 +135,13 @@ public class ClusterDotString {
 			final List<SvekNode> outputs = withPosition(EntityPosition.getOutputs());
 			if (PortoutRanking.print(cluster, outputs, sb, stringBounder) == false)
 				printRanks(Cluster.RANK_SINK, outputs, sb, stringBounder);
-			if (hasPort())
-				subgraphClusterNoLabel(sb, ID_EE);
-			else
-				subgraphClusterWithLabel(sb, ID_EE, label);
+			// The title band must be reserved by graphviz at the top of the content,
+			// because PlantUML draws the title there itself. It used to be attached to
+			// the za node when the cluster holds ports, and printRanks then links the
+			// portouts to that node — which reserves the band at the bottom, next to
+			// the ports, leaving the top free for a nested element to cover the title
+			// (issue #1441). The za node is emitted unlabelled further down.
+			subgraphClusterWithLabel(sb, ID_EE, label);
 
 		} else {
 			sb.append("label=" + label + ";");
@@ -175,11 +178,7 @@ public class ClusterDotString {
 
 		final SvekNode added = cluster.printCluster2(sb, lines, stringBounder, dotMode, graphvizVersion, type);
 		if (entityPositionsExceptNormal.size() > 0)
-			if (hasPort()) {
-				sb.append(empty() + " [shape=rect,width=.01,height=.01,label=");
-				sb.append(label);
-				sb.append("];");
-			} else if (added == null) {
+			if (added == null) {
 				sb.append(empty() + " [shape=point,width=.01,label=\"\"];");
 			}
 		SvekUtils.println(sb);
