@@ -384,7 +384,9 @@ public class Worm {
 			change = change || removePattern2();
 			change = change || removePattern3();
 			change = change || removePattern4();
-			change = change || removePattern5();
+			// removePattern5() collapsed a DOWN/RIGHT/DOWN/LEFT tail back onto the
+			// left column, which dragged the right hand line through the very
+			// actions it is supposed to pass beside (see #893). The detour stays.
 			change = change || removePattern6();
 			change = change || removePattern7();
 			if (merge == MergeStrategy.FULL)
@@ -490,26 +492,6 @@ public class Worm {
 				final XPoint2D p1 = getPoint(i + 1);
 				final XPoint2D p4 = getPoint(i + 4);
 				if (p4.x > p1.x) {
-					final XPoint2D newPoint = new XPoint2D(getPoint(i + 1).x, getPoint(i + 3).y);
-					points.remove(i + 3);
-					points.remove(i + 2);
-					points.remove(i + 1);
-					points.add(i + 1, newPoint);
-					return true;
-				}
-			}
-		}
-		return false;
-	}
-
-	private boolean removePattern5() {
-		final int i = size() - 5;
-		if (i >= 0) {
-			final List<Direction> patternAt = getPatternAt(i);
-			if (Arrays.asList(Direction.DOWN, Direction.RIGHT, Direction.DOWN, Direction.LEFT).equals(patternAt)) {
-				final XPoint2D p1 = getPoint(i + 1);
-				final XPoint2D p4 = getPoint(i + 4);
-				if (p4.x + 4 < p1.x) {
 					final XPoint2D newPoint = new XPoint2D(getPoint(i + 1).x, getPoint(i + 3).y);
 					points.remove(i + 3);
 					points.remove(i + 2);
