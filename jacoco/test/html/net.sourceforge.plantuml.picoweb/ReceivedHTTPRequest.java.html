@@ -8,6 +8,7 @@ import java.util.StringTokenizer;
 <span class="fc" id="L8">public class ReceivedHTTPRequest {</span>
 
 	private static final String CONTENT_LENGTH_HEADER = &quot;content-length: &quot;;
+	private static final int MAX_BODY_SIZE = 16 * 1024 * 1024;
 
 	private String method;
 
@@ -18,104 +19,108 @@ import java.util.StringTokenizer;
 	private String origin;
 
 	public String getOrigin() {
-<span class="fc" id="L21">		return origin;</span>
+<span class="fc" id="L22">		return origin;</span>
 	}
 
 	public String getMethod() {
-<span class="fc" id="L25">		return method;</span>
+<span class="fc" id="L26">		return method;</span>
 	}
 
 	public String getPath() {
-<span class="fc" id="L29">		return path;</span>
+<span class="fc" id="L30">		return path;</span>
 	}
 
 	public byte[] getBody() {
-<span class="fc" id="L33">		return body;</span>
+<span class="fc" id="L34">		return body;</span>
 	}
 
 	public static ReceivedHTTPRequest fromStream(InputStream in) throws IOException {
-<span class="fc" id="L37">		final ReceivedHTTPRequest request = new ReceivedHTTPRequest();</span>
+<span class="fc" id="L38">		final ReceivedHTTPRequest request = new ReceivedHTTPRequest();</span>
 
-<span class="fc" id="L39">		final String requestLine = readLine(in);</span>
+<span class="fc" id="L40">		final String requestLine = readLine(in);</span>
 
-<span class="fc" id="L41">		final StringTokenizer tokenizer = new StringTokenizer(requestLine);</span>
-<span class="pc bpc" id="L42" title="1 of 2 branches missed.">		if (tokenizer.countTokens() != 3) {</span>
-<span class="nc" id="L43">			throw new BadRequest400(&quot;Bad request line&quot;);</span>
+<span class="fc" id="L42">		final StringTokenizer tokenizer = new StringTokenizer(requestLine);</span>
+<span class="pc bpc" id="L43" title="1 of 2 branches missed.">		if (tokenizer.countTokens() != 3) {</span>
+<span class="nc" id="L44">			throw new BadRequest400(&quot;Bad request line&quot;);</span>
 		}
 
-<span class="fc" id="L46">		request.method = tokenizer.nextToken().toUpperCase(Locale.ENGLISH);</span>
-<span class="fc" id="L47">		request.path = tokenizer.nextToken();</span>
+<span class="fc" id="L47">		request.method = tokenizer.nextToken().toUpperCase(Locale.ENGLISH);</span>
+<span class="fc" id="L48">		request.path = tokenizer.nextToken();</span>
 
 		// Headers
-<span class="fc" id="L50">		int contentLength = 0;</span>
+<span class="fc" id="L51">		int contentLength = 0;</span>
 
 		while (true) {
-<span class="fc" id="L53">			String line = readLine(in);</span>
-<span class="fc bfc" id="L54" title="All 2 branches covered.">			if (line.isEmpty()) {</span>
-<span class="fc" id="L55">				break;</span>
-<span class="fc bfc" id="L56" title="All 2 branches covered.">			} else if (line.toLowerCase(Locale.ENGLISH).startsWith(CONTENT_LENGTH_HEADER)) {</span>
-<span class="fc" id="L57">				contentLength = parseContentLengthHeader(line);</span>
-<span class="fc bfc" id="L58" title="All 2 branches covered.">			} else if (line.toLowerCase(Locale.ENGLISH).startsWith(&quot;origin:&quot;)) {</span>
-<span class="fc" id="L59">				request.origin = line.substring(&quot;origin:&quot;.length()).trim();</span>
+<span class="fc" id="L54">			String line = readLine(in);</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">			if (line.isEmpty()) {</span>
+<span class="fc" id="L56">				break;</span>
+<span class="fc bfc" id="L57" title="All 2 branches covered.">			} else if (line.toLowerCase(Locale.ENGLISH).startsWith(CONTENT_LENGTH_HEADER)) {</span>
+<span class="fc" id="L58">				contentLength = parseContentLengthHeader(line);</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">			} else if (line.toLowerCase(Locale.ENGLISH).startsWith(&quot;origin:&quot;)) {</span>
+<span class="fc" id="L60">				request.origin = line.substring(&quot;origin:&quot;.length()).trim();</span>
 			}
-<span class="fc" id="L61">		}</span>
+<span class="fc" id="L62">		}</span>
 
-<span class="fc" id="L63">		request.body = readBody(in, contentLength);</span>
-<span class="fc" id="L64">		return request;</span>
+<span class="fc" id="L64">		request.body = readBody(in, contentLength);</span>
+<span class="fc" id="L65">		return request;</span>
 	}
 
 	private static int parseContentLengthHeader(String line) throws IOException {
 		int contentLength;
 
 		try {
-<span class="fc" id="L71">			contentLength = Integer.parseInt(line.substring(CONTENT_LENGTH_HEADER.length()).trim());</span>
-<span class="nc" id="L72">		} catch (NumberFormatException e) {</span>
-<span class="nc" id="L73">			throw new BadRequest400(&quot;Invalid content length&quot;);</span>
-<span class="fc" id="L74">		}</span>
+<span class="fc" id="L72">			contentLength = Integer.parseInt(line.substring(CONTENT_LENGTH_HEADER.length()).trim());</span>
+<span class="nc" id="L73">		} catch (NumberFormatException e) {</span>
+<span class="nc" id="L74">			throw new BadRequest400(&quot;Invalid content length&quot;);</span>
+<span class="fc" id="L75">		}</span>
 
-<span class="pc bpc" id="L76" title="1 of 2 branches missed.">		if (contentLength &lt; 0) {</span>
-<span class="nc" id="L77">			throw new BadRequest400(&quot;Negative content length&quot;);</span>
+<span class="pc bpc" id="L77" title="1 of 2 branches missed.">		if (contentLength &lt; 0) {</span>
+<span class="nc" id="L78">			throw new BadRequest400(&quot;Negative content length&quot;);</span>
 		}
 
-<span class="fc" id="L80">		return contentLength;</span>
+<span class="fc" id="L81">		return contentLength;</span>
 	}
 
 	private static byte[] readBody(InputStream in, int contentLength) throws IOException {
-<span class="fc bfc" id="L84" title="All 2 branches covered.">		if (contentLength == 0) {</span>
-<span class="fc" id="L85">			return new byte[0];</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">		if (contentLength &gt; MAX_BODY_SIZE) {</span>
+<span class="fc" id="L86">			throw new BadRequest400(&quot;Body too large&quot;);</span>
 		}
 
-<span class="fc" id="L88">		final byte[] body = new byte[contentLength];</span>
-<span class="fc" id="L89">		int n = 0;</span>
-<span class="fc" id="L90">		int offset = 0;</span>
+<span class="fc bfc" id="L89" title="All 2 branches covered.">		if (contentLength == 0) {</span>
+<span class="fc" id="L90">			return new byte[0];</span>
+		}
+
+<span class="fc" id="L93">		final byte[] body = new byte[contentLength];</span>
+<span class="fc" id="L94">		int n = 0;</span>
+<span class="fc" id="L95">		int offset = 0;</span>
 
 		// java.io.InputStream.readNBytes() can replace this from Java 9
-<span class="fc bfc" id="L93" title="All 2 branches covered.">		while (n &lt; contentLength) {</span>
-<span class="fc" id="L94">			int count = in.read(body, offset + n, contentLength - n);</span>
-<span class="pc bpc" id="L95" title="1 of 2 branches missed.">			if (count &lt; 0) {</span>
-<span class="nc" id="L96">				throw new BadRequest400(&quot;Body too short&quot;);</span>
+<span class="fc bfc" id="L98" title="All 2 branches covered.">		while (n &lt; contentLength) {</span>
+<span class="fc" id="L99">			int count = in.read(body, offset + n, contentLength - n);</span>
+<span class="pc bpc" id="L100" title="1 of 2 branches missed.">			if (count &lt; 0) {</span>
+<span class="nc" id="L101">				throw new BadRequest400(&quot;Body too short&quot;);</span>
 			}
-<span class="fc" id="L98">			n += count;</span>
-<span class="fc" id="L99">		}</span>
-<span class="fc" id="L100">		return body;</span>
+<span class="fc" id="L103">			n += count;</span>
+<span class="fc" id="L104">		}</span>
+<span class="fc" id="L105">		return body;</span>
 	}
 
 	private static String readLine(InputStream in) throws IOException {
-<span class="fc" id="L104">		final StringBuilder builder = new StringBuilder();</span>
+<span class="fc" id="L109">		final StringBuilder builder = new StringBuilder();</span>
 
 		while (true) {
-<span class="fc" id="L107">			int c = in.read();</span>
-<span class="pc bpc" id="L108" title="1 of 4 branches missed.">			if (c == -1 || c == '\n') {</span>
-<span class="fc" id="L109">				break;</span>
+<span class="fc" id="L112">			int c = in.read();</span>
+<span class="pc bpc" id="L113" title="1 of 4 branches missed.">			if (c == -1 || c == '\n') {</span>
+<span class="fc" id="L114">				break;</span>
 			}
-<span class="fc" id="L111">			builder.append((char) c);</span>
-<span class="fc" id="L112">		}</span>
+<span class="fc" id="L116">			builder.append((char) c);</span>
+<span class="fc" id="L117">		}</span>
 
-<span class="pc bpc" id="L114" title="2 of 4 branches missed.">		if (builder.length() &gt; 0 &amp;&amp; builder.charAt(builder.length() - 1) == '\r') {</span>
-<span class="fc" id="L115">			builder.deleteCharAt(builder.length() - 1);</span>
+<span class="pc bpc" id="L119" title="2 of 4 branches missed.">		if (builder.length() &gt; 0 &amp;&amp; builder.charAt(builder.length() - 1) == '\r') {</span>
+<span class="fc" id="L120">			builder.deleteCharAt(builder.length() - 1);</span>
 		}
 
-<span class="fc" id="L118">		return builder.toString();</span>
+<span class="fc" id="L123">		return builder.toString();</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
