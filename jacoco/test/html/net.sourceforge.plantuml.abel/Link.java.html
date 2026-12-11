@@ -217,17 +217,17 @@ public class Link extends WithLinkType implements Hideable, Removeable {
 	}
 
 	public EntityPort getEntityPort1(Bibliotekon bibliotekon) {
-<span class="nc" id="L220">		return getEntityPort(cl1, port1, bibliotekon);</span>
+<span class="fc" id="L220">		return getEntityPort(cl1, port1, bibliotekon);</span>
 	}
 
 	public EntityPort getEntityPort2(Bibliotekon bibliotekon) {
-<span class="nc" id="L224">		return getEntityPort(cl2, port2, bibliotekon);</span>
+<span class="fc" id="L224">		return getEntityPort(cl2, port2, bibliotekon);</span>
 	}
 
 	private EntityPort getEntityPort(Entity leaf, String port, Bibliotekon bibliotekon) {
-<span class="nc bnc" id="L228" title="All 2 branches missed.">		if (leaf.getEntityPosition().usePortP())</span>
-<span class="nc" id="L229">			return EntityPort.forPort(bibliotekon.getNodeUid(leaf));</span>
-<span class="nc" id="L230">		return EntityPort.create(bibliotekon.getNodeUid(leaf), port);</span>
+<span class="fc bfc" id="L228" title="All 2 branches covered.">		if (leaf.getEntityPosition().usePortP())</span>
+<span class="fc" id="L229">			return EntityPort.forPort(bibliotekon.getNodeUid(leaf));</span>
+<span class="fc" id="L230">		return EntityPort.create(bibliotekon.getNodeUid(leaf), port);</span>
 	}
 
 	@Override
@@ -251,22 +251,22 @@ public class Link extends WithLinkType implements Hideable, Removeable {
 	}
 
 	private boolean isReallyGroup(Entity ent) {
-<span class="nc bnc" id="L254" title="All 2 branches missed.">		if (ent.isGroup() == false)</span>
-<span class="nc" id="L255">			return false;</span>
+<span class="pc bpc" id="L254" title="1 of 2 branches missed.">		if (ent.isGroup() == false)</span>
+<span class="fc" id="L255">			return false;</span>
 
 <span class="nc" id="L257">		final Entity group = (Entity) ent;</span>
 <span class="nc bnc" id="L258" title="All 2 branches missed.">		return group.groups().size() + group.leafs().size() &gt; 0;</span>
 	}
 
 	public LinkType getTypePatchCluster() {
-<span class="nc" id="L262">		LinkType result = getType();</span>
-<span class="nc bnc" id="L263" title="All 2 branches missed.">		if (isReallyGroup(getEntity1()))</span>
+<span class="fc" id="L262">		LinkType result = getType();</span>
+<span class="pc bpc" id="L263" title="1 of 2 branches missed.">		if (isReallyGroup(getEntity1()))</span>
 <span class="nc" id="L264">			result = result.withoutDecors2();</span>
 
-<span class="nc bnc" id="L266" title="All 2 branches missed.">		if (isReallyGroup(getEntity2()))</span>
+<span class="pc bpc" id="L266" title="1 of 2 branches missed.">		if (isReallyGroup(getEntity2()))</span>
 <span class="nc" id="L267">			result = result.withoutDecors1();</span>
 
-<span class="nc" id="L269">		return result;</span>
+<span class="fc" id="L269">		return result;</span>
 	}
 
 	private LinkType getTypeSpecialForPrinting() {
@@ -401,7 +401,7 @@ public class Link extends WithLinkType implements Hideable, Removeable {
 	}
 
 	public final boolean isConstraint() {
-<span class="nc" id="L404">		return constraint;</span>
+<span class="fc" id="L404">		return constraint;</span>
 	}
 
 	public final void setConstraint(boolean constraint) {
@@ -441,10 +441,10 @@ public class Link extends WithLinkType implements Hideable, Removeable {
 	}
 
 	public boolean hasTwoEntryPointsSameContainer() {
-<span class="nc bnc" id="L444" title="All 4 branches missed.">		return getEntity1().isGroup() == false &amp;&amp; getEntity2().isGroup() == false</span>
-<span class="nc bnc" id="L445" title="All 2 branches missed.">				&amp;&amp; getEntity1().getEntityPosition() != EntityPosition.NORMAL</span>
-<span class="nc bnc" id="L446" title="All 2 branches missed.">				&amp;&amp; getEntity2().getEntityPosition() != EntityPosition.NORMAL</span>
-<span class="nc bnc" id="L447" title="All 2 branches missed.">				&amp;&amp; getEntity1().getParentContainer() == getEntity2().getParentContainer();</span>
+<span class="pc bpc" id="L444" title="2 of 4 branches missed.">		return getEntity1().isGroup() == false &amp;&amp; getEntity2().isGroup() == false</span>
+<span class="fc bfc" id="L445" title="All 2 branches covered.">				&amp;&amp; getEntity1().getEntityPosition() != EntityPosition.NORMAL</span>
+<span class="fc bfc" id="L446" title="All 2 branches covered.">				&amp;&amp; getEntity2().getEntityPosition() != EntityPosition.NORMAL</span>
+<span class="pc bpc" id="L447" title="1 of 2 branches missed.">				&amp;&amp; getEntity1().getParentContainer() == getEntity2().getParentContainer();</span>
 	}
 
 	/**
@@ -454,7 +454,7 @@ public class Link extends WithLinkType implements Hideable, Removeable {
 	 * put it above the node it is linked to (issue #2457).
 	 */
 	public boolean isPortoutToOwnContent() {
-<span class="pc bpc" id="L457" title="1 of 4 branches missed.">		return isPortoutToContentOf(getEntity1(), getEntity2()) || isPortoutToContentOf(getEntity2(), getEntity1());</span>
+<span class="fc bfc" id="L457" title="All 4 branches covered.">		return isPortoutToContentOf(getEntity1(), getEntity2()) || isPortoutToContentOf(getEntity2(), getEntity1());</span>
 	}
 
 	private static boolean isPortoutToContentOf(Entity port, Entity other) {
@@ -488,8 +488,8 @@ public class Link extends WithLinkType implements Hideable, Removeable {
 <span class="fc bfc" id="L488" title="All 4 branches covered.">		if (this.cl1 == other.cl1 &amp;&amp; this.cl2 == other.cl2)</span>
 <span class="fc" id="L489">			return true;</span>
 
-<span class="pc bpc" id="L491" title="1 of 4 branches missed.">		if (this.cl1 == other.cl2 &amp;&amp; this.cl2 == other.cl1)</span>
-<span class="nc" id="L492">			return true;</span>
+<span class="fc bfc" id="L491" title="All 4 branches covered.">		if (this.cl1 == other.cl2 &amp;&amp; this.cl2 == other.cl1)</span>
+<span class="fc" id="L492">			return true;</span>
 
 <span class="fc" id="L494">		return false;</span>
 	}
@@ -555,7 +555,7 @@ public class Link extends WithLinkType implements Hideable, Removeable {
 <span class="nc" id="L555">	}</span>
 
 	public final LinkConstraint getLinkConstraint() {
-<span class="nc" id="L558">		return linkConstraint;</span>
+<span class="fc" id="L558">		return linkConstraint;</span>
 	}
 
 	private LineLocation codeLine;
@@ -592,11 +592,11 @@ public class Link extends WithLinkType implements Hideable, Removeable {
 	}
 
 	public final boolean hasKal1() {
-<span class="nc bnc" id="L595" title="All 4 branches missed.">		return this.linkArg.getKal1() != null &amp;&amp; !this.linkArg.getKal1().isEmpty();</span>
+<span class="pc bpc" id="L595" title="3 of 4 branches missed.">		return this.linkArg.getKal1() != null &amp;&amp; !this.linkArg.getKal1().isEmpty();</span>
 	}
 
 	public final boolean hasKal2() {
-<span class="nc bnc" id="L599" title="All 4 branches missed.">		return this.linkArg.getKal2() != null &amp;&amp; !this.linkArg.getKal2().isEmpty();</span>
+<span class="pc bpc" id="L599" title="3 of 4 branches missed.">		return this.linkArg.getKal2() != null &amp;&amp; !this.linkArg.getKal2().isEmpty();</span>
 	}
 
 	public LineLocation getLocation() {

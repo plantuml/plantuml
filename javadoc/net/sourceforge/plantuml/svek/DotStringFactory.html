@@ -155,6 +155,18 @@ implements <a href="../klimt/geom/Moveable.html" title="interface in net.sourcef
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#moveDelta(double,double)" class="member-name-link">moveDelta</a><wbr>(double&nbsp;deltaX,
  double&nbsp;deltaY)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#needsNewrankRetry(java.lang.String)" class="member-name-link">needsNewrankRetry</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;svg)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Tells whether the layout has to be done again with <code>newrank=true</code>:
+ Graphviz gave nothing back, or left out a node or a visible edge.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGraphvizVersion(net.sourceforge.plantuml.dot.GraphvizVersion)" class="member-name-link">setGraphvizVersion</a><wbr>(<a href="../dot/GraphvizVersion.html" title="interface in net.sourceforge.plantuml.dot">GraphvizVersion</a>&nbsp;graphvizVersion)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Fixes the Graphviz version the DOT text is written for, instead of asking
+ the dot executable for it: with it, building the DOT text runs nothing.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setNewrank(boolean)" class="member-name-link">setNewrank</a><wbr>(boolean&nbsp;newrank)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -215,10 +227,26 @@ implements <a href="../klimt/geom/Moveable.html" title="interface in net.sourcef
 </section>
 </li>
 <li>
+<section class="detail" id="needsNewrankRetry(java.lang.String)">
+<h3>needsNewrankRetry</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">needsNewrankRetry</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;svg)</span></div>
+<div class="block">Tells whether the layout has to be done again with <code>newrank=true</code>:
+ Graphviz gave nothing back, or left out a node or a visible edge.</div>
+</section>
+</li>
+<li>
 <section class="detail" id="isLayoutComplete(java.lang.String)">
 <h3>isLayoutComplete</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isLayoutComplete</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;svg)</span></div>
 <div class="block">Tells whether Graphviz laid out every node and every visible edge.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setGraphvizVersion(net.sourceforge.plantuml.dot.GraphvizVersion)">
+<h3>setGraphvizVersion</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setGraphvizVersion</span><wbr><span class="parameters">(<a href="../dot/GraphvizVersion.html" title="interface in net.sourceforge.plantuml.dot">GraphvizVersion</a>&nbsp;graphvizVersion)</span></div>
+<div class="block">Fixes the Graphviz version the DOT text is written for, instead of asking
+ the dot executable for it: with it, building the DOT text runs nothing.</div>
 </section>
 </li>
 <li>

@@ -100,6 +100,13 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color"><code><a href="../GraphvizVersion.html" title="interface in net.sourceforge.plantuml.dot">GraphvizVersion</a></code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">GraphvizVersionFinder.</span><code><a href="../GraphvizVersionFinder.html#getVersion()" class="member-name-link">getVersion</a>()</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>static <a href="../GraphvizVersion.html" title="interface in net.sourceforge.plantuml.dot">GraphvizVersion</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">GraphvizVersionFinder.</span><code><a href="../GraphvizVersionFinder.html#parse(java.lang.String)" class="member-name-link">parse</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;dotVersion)</code></div>
+<div class="col-last even-row-color">
+<div class="block">The version described by the output of <code>dot -V</code>, such as
+ <code>"dot - graphviz version 12.1.2 (20240928.0832)"</code>, or
+ <a href="../GraphvizVersionFinder.html#DEFAULT"><code>GraphvizVersionFinder.DEFAULT</code></a> when it holds no version number.</div>
+</div>
 </div>
 </section>
 </li>
@@ -140,8 +147,24 @@ loadScripts(document, 'script');</script>
  <a href="../GraphvizVersion.html" title="interface in net.sourceforge.plantuml.dot">GraphvizVersion</a>&nbsp;graphvizVersion,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="../../abel/Link.html" title="class in net.sourceforge.plantuml.abel">Link</a>&gt;&nbsp;links)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="../../svek/SvekNode.html" title="class in net.sourceforge.plantuml.svek">SvekNode</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">Cluster.</span><code><a href="../../svek/Cluster.html#printCluster2(java.lang.StringBuilder,java.util.Collection,net.sourceforge.plantuml.klimt.font.StringBounder,net.sourceforge.plantuml.svek.DotMode,net.sourceforge.plantuml.dot.GraphvizVersion,net.sourceforge.plantuml.core.DiagramType)" class="member-name-link">printCluster2</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StringBuilder.html" title="class or interface in java.lang" class="external-link">StringBuilder</a>&nbsp;sb,
+<div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">CucaDiagramFileMakerSvek.</span><code><a href="../../svek/CucaDiagramFileMakerSvek.html#getDotString(net.sourceforge.plantuml.FileFormatOption,net.sourceforge.plantuml.dot.GraphvizVersion,boolean)" class="member-name-link">getDotString</a><wbr>(<a href="../../FileFormatOption.html" title="class in net.sourceforge.plantuml">FileFormatOption</a>&nbsp;fileFormatOption,
+ <a href="../GraphvizVersion.html" title="interface in net.sourceforge.plantuml.dot">GraphvizVersion</a>&nbsp;graphvizVersion,
+ boolean&nbsp;newrank)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">The DOT text that <a href="../../svek/CucaDiagramFileMakerSvek.html#getTextBlock(java.util.List,net.sourceforge.plantuml.FileFormatOption)"><code>CucaDiagramFileMakerSvek.getTextBlock(java.util.List&lt;java.lang.String&gt;, net.sourceforge.plantuml.FileFormatOption)</code></a> would give to Graphviz, built
+ without running nor looking for Graphviz.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../../svek/SvekNode.html" title="class in net.sourceforge.plantuml.svek">SvekNode</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Cluster.</span><code><a href="../../svek/Cluster.html#printCluster2(java.lang.StringBuilder,java.util.Collection,net.sourceforge.plantuml.klimt.font.StringBounder,net.sourceforge.plantuml.svek.DotMode,net.sourceforge.plantuml.dot.GraphvizVersion,net.sourceforge.plantuml.core.DiagramType)" class="member-name-link">printCluster2</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StringBuilder.html" title="class or interface in java.lang" class="external-link">StringBuilder</a>&nbsp;sb,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="../../svek/SvekEdge.html" title="class in net.sourceforge.plantuml.svek">SvekEdge</a>&gt;&nbsp;lines,
+ <a href="../../klimt/font/StringBounder.html" title="interface in net.sourceforge.plantuml.klimt.font">StringBounder</a>&nbsp;stringBounder,
+ <a href="../../svek/DotMode.html" title="enum class in net.sourceforge.plantuml.svek">DotMode</a>&nbsp;dotMode,
+ <a href="../GraphvizVersion.html" title="interface in net.sourceforge.plantuml.dot">GraphvizVersion</a>&nbsp;graphvizVersion,
+ <a href="../../core/DiagramType.html" title="enum class in net.sourceforge.plantuml.core">DiagramType</a>&nbsp;type)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>void</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Cluster.</span><code><a href="../../svek/Cluster.html#printCluster3_forKermor(java.lang.StringBuilder,java.util.Collection,net.sourceforge.plantuml.klimt.font.StringBounder,net.sourceforge.plantuml.svek.DotMode,net.sourceforge.plantuml.dot.GraphvizVersion,net.sourceforge.plantuml.core.DiagramType)" class="member-name-link">printCluster3_forKermor</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StringBuilder.html" title="class or interface in java.lang" class="external-link">StringBuilder</a>&nbsp;sb,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="../../svek/SvekEdge.html" title="class in net.sourceforge.plantuml.svek">SvekEdge</a>&gt;&nbsp;lines,
  <a href="../../klimt/font/StringBounder.html" title="interface in net.sourceforge.plantuml.klimt.font">StringBounder</a>&nbsp;stringBounder,
  <a href="../../svek/DotMode.html" title="enum class in net.sourceforge.plantuml.svek">DotMode</a>&nbsp;dotMode,
@@ -149,13 +172,11 @@ loadScripts(document, 'script');</script>
  <a href="../../core/DiagramType.html" title="enum class in net.sourceforge.plantuml.core">DiagramType</a>&nbsp;type)</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code>void</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">Cluster.</span><code><a href="../../svek/Cluster.html#printCluster3_forKermor(java.lang.StringBuilder,java.util.Collection,net.sourceforge.plantuml.klimt.font.StringBounder,net.sourceforge.plantuml.svek.DotMode,net.sourceforge.plantuml.dot.GraphvizVersion,net.sourceforge.plantuml.core.DiagramType)" class="member-name-link">printCluster3_forKermor</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StringBuilder.html" title="class or interface in java.lang" class="external-link">StringBuilder</a>&nbsp;sb,
- <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="../../svek/SvekEdge.html" title="class in net.sourceforge.plantuml.svek">SvekEdge</a>&gt;&nbsp;lines,
- <a href="../../klimt/font/StringBounder.html" title="interface in net.sourceforge.plantuml.klimt.font">StringBounder</a>&nbsp;stringBounder,
- <a href="../../svek/DotMode.html" title="enum class in net.sourceforge.plantuml.svek">DotMode</a>&nbsp;dotMode,
- <a href="../GraphvizVersion.html" title="interface in net.sourceforge.plantuml.dot">GraphvizVersion</a>&nbsp;graphvizVersion,
- <a href="../../core/DiagramType.html" title="enum class in net.sourceforge.plantuml.core">DiagramType</a>&nbsp;type)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-second even-row-color"><span class="type-name-label">DotStringFactory.</span><code><a href="../../svek/DotStringFactory.html#setGraphvizVersion(net.sourceforge.plantuml.dot.GraphvizVersion)" class="member-name-link">setGraphvizVersion</a><wbr>(<a href="../GraphvizVersion.html" title="interface in net.sourceforge.plantuml.dot">GraphvizVersion</a>&nbsp;graphvizVersion)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Fixes the Graphviz version the DOT text is written for, instead of asking
+ the dot executable for it: with it, building the DOT text runs nothing.</div>
+</div>
 </div>
 <div class="caption"><span>Constructors in <a href="../../svek/package-summary.html">net.sourceforge.plantuml.svek</a> with parameters of type <a href="../GraphvizVersion.html" title="interface in net.sourceforge.plantuml.dot">GraphvizVersion</a></span></div>
 <div class="summary-table three-column-summary">

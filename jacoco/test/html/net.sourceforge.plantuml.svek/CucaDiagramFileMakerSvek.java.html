@@ -46,72 +46,109 @@ import net.sourceforge.plantuml.core.DiagramType;
 import net.sourceforge.plantuml.dot.CucaDiagramSimplifierActivity;
 import net.sourceforge.plantuml.dot.CucaDiagramSimplifierState;
 import net.sourceforge.plantuml.dot.DotData;
+import net.sourceforge.plantuml.dot.GraphvizVersion;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 
 public final class CucaDiagramFileMakerSvek extends CucaDiagramFileMaker {
 
-	public CucaDiagramFileMakerSvek(CucaDiagram diagram) throws IOException {
-<span class="nc" id="L55">		super(diagram);</span>
+	private DotStringFactory dotStringFactory;
 
-<span class="nc" id="L57">	}</span>
+	public CucaDiagramFileMakerSvek(CucaDiagram diagram) throws IOException {
+<span class="fc" id="L58">		super(diagram);</span>
+
+<span class="fc" id="L60">	}</span>
 
 	@Override
 	public TextBlock getTextBlock(List&lt;String&gt; dotStrings, FileFormatOption fileFormatOption)
 			throws IOException, InterruptedException {
 
-<span class="nc" id="L63">		final StringBounder stringBounder = fileFormatOption.getDefaultStringBounder(diagram.getSkinParam(),</span>
-<span class="nc" id="L64">				diagram.getPragma());</span>
+<span class="nc" id="L66">		final StringBounder stringBounder = fileFormatOption.getDefaultStringBounder(diagram.getSkinParam(),</span>
+<span class="nc" id="L67">				diagram.getPragma());</span>
 
-<span class="nc bnc" id="L66" title="All 2 branches missed.">		if (diagram.getDiagramType() == DiagramType.ACTIVITY)</span>
-<span class="nc" id="L67">			new CucaDiagramSimplifierActivity().simplify(diagram, stringBounder, DotMode.NORMAL);</span>
-<span class="nc bnc" id="L68" title="All 2 branches missed.">		else if (diagram.getDiagramType() == DiagramType.STATE)</span>
-<span class="nc" id="L69">			new CucaDiagramSimplifierState().simplify(diagram, stringBounder, DotMode.NORMAL);</span>
-
-<span class="nc" id="L71">		final DotStringFactory dotStringFactory = new DotStringFactory(bibliotekon, clusterManager.getCurrent(),</span>
-<span class="nc" id="L72">				diagram.getDiagramType(), diagram.getSkinParam());</span>
-
-<span class="nc" id="L74">		final DotData dotData = new DotData(diagram, diagram.getRootGroup(), getOrderedLinks(), diagram.leafs(),</span>
-				diagram, diagram);
-
-<span class="nc" id="L77">		GraphvizImageBuilder imageBuilder = new GraphvizImageBuilder(dotData, diagram.getSource(), diagram.getPragma(),</span>
-<span class="nc" id="L78">				diagram.getDiagramType().getStyleName(), DotMode.NORMAL, dotStringFactory, clusterManager);</span>
-<span class="nc" id="L79">		BaseFile basefile = null;</span>
+<span class="nc" id="L69">		final GraphvizImageBuilder imageBuilder = createImageBuilder(stringBounder);</span>
+<span class="nc" id="L70">		BaseFile basefile = null;</span>
 //		if (fileFormatOption.isDebugSvek() &amp;&amp; os instanceof NamedOutputStream)
 //			basefile = ((NamedOutputStream) os).getBasefile();
 
-<span class="nc" id="L83">		TextBlock result = imageBuilder.buildImage(stringBounder, basefile, diagram.getDotStringSkek(),</span>
-<span class="nc" id="L84">				fileFormatOption.isDebugSvek());</span>
+<span class="nc" id="L74">		TextBlock result = imageBuilder.buildImage(stringBounder, basefile, diagram.getDotStringSkek(),</span>
+<span class="nc" id="L75">				fileFormatOption.isDebugSvek());</span>
 
-<span class="nc" id="L86">		return result;</span>
+<span class="nc" id="L77">		return result;</span>
 
+	}
+
+	/**
+	 * The DOT text that {@link #getTextBlock} would give to Graphviz, built
+	 * without running nor looking for Graphviz.
+	 *
+	 * @param graphvizVersion the version the text is written for, since a few
+	 *                        details depend on it
+	 * @param newrank         as when the layout is retried with
+	 *                        {@code newrank=true}
+	 * @return {@code null} when the diagram is too small to need Graphviz
+	 */
+	public String getDotString(FileFormatOption fileFormatOption, GraphvizVersion graphvizVersion, boolean newrank)
+			throws IOException, InterruptedException {
+<span class="fc" id="L93">		final StringBounder stringBounder = fileFormatOption.getDefaultStringBounder(diagram.getSkinParam(),</span>
+<span class="fc" id="L94">				diagram.getPragma());</span>
+<span class="fc" id="L95">		final GraphvizImageBuilder imageBuilder = createImageBuilder(stringBounder);</span>
+<span class="pc bpc" id="L96" title="1 of 2 branches missed.">		if (imageBuilder.getDegeneratedImage() != null)</span>
+<span class="nc" id="L97">			return null;</span>
+
+<span class="fc" id="L99">		dotStringFactory.setGraphvizVersion(graphvizVersion);</span>
+<span class="fc" id="L100">		dotStringFactory.setNewrank(newrank);</span>
+<span class="fc" id="L101">		imageBuilder.prepare(stringBounder);</span>
+<span class="fc" id="L102">		return imageBuilder.createDotString(stringBounder, diagram.getDotStringSkek());</span>
+	}
+
+	/** The factory of the last DOT text built, by {@link #getTextBlock} or {@link #getDotString}. */
+	DotStringFactory getDotStringFactory() {
+<span class="fc" id="L107">		return dotStringFactory;</span>
+	}
+
+	private GraphvizImageBuilder createImageBuilder(StringBounder stringBounder)
+			throws IOException, InterruptedException {
+<span class="pc bpc" id="L112" title="1 of 2 branches missed.">		if (diagram.getDiagramType() == DiagramType.ACTIVITY)</span>
+<span class="nc" id="L113">			new CucaDiagramSimplifierActivity().simplify(diagram, stringBounder, DotMode.NORMAL);</span>
+<span class="pc bpc" id="L114" title="1 of 2 branches missed.">		else if (diagram.getDiagramType() == DiagramType.STATE)</span>
+<span class="nc" id="L115">			new CucaDiagramSimplifierState().simplify(diagram, stringBounder, DotMode.NORMAL);</span>
+
+<span class="fc" id="L117">		this.dotStringFactory = new DotStringFactory(bibliotekon, clusterManager.getCurrent(),</span>
+<span class="fc" id="L118">				diagram.getDiagramType(), diagram.getSkinParam());</span>
+
+<span class="fc" id="L120">		final DotData dotData = new DotData(diagram, diagram.getRootGroup(), getOrderedLinks(), diagram.leafs(),</span>
+				diagram, diagram);
+
+<span class="fc" id="L123">		return new GraphvizImageBuilder(dotData, diagram.getSource(), diagram.getPragma(),</span>
+<span class="fc" id="L124">				diagram.getDiagramType().getStyleName(), DotMode.NORMAL, dotStringFactory, clusterManager);</span>
 	}
 
 	private List&lt;Link&gt; getOrderedLinks() {
-<span class="nc" id="L91">		final List&lt;Link&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L92" title="All 2 branches missed.">		for (Link l : diagram.getLinks())</span>
-<span class="nc" id="L93">			addLinkNew(result, l);</span>
+<span class="fc" id="L128">		final List&lt;Link&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L129" title="All 2 branches covered.">		for (Link l : diagram.getLinks())</span>
+<span class="fc" id="L130">			addLinkNew(result, l);</span>
 
-<span class="nc" id="L95">		return result;</span>
+<span class="fc" id="L132">		return result;</span>
 	}
 
 	private void addLinkNew(List&lt;Link&gt; result, Link link) {
-<span class="nc bnc" id="L99" title="All 2 branches missed.">		for (int i = 0; i &lt; result.size(); i++) {</span>
-<span class="nc" id="L100">			final Link other = result.get(i);</span>
-<span class="nc bnc" id="L101" title="All 2 branches missed.">			if (other.sameConnections(link)) {</span>
-<span class="nc bnc" id="L102" title="All 4 branches missed.">				while (i &lt; result.size() &amp;&amp; result.get(i).sameConnections(link))</span>
-<span class="nc" id="L103">					i++;</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">		for (int i = 0; i &lt; result.size(); i++) {</span>
+<span class="fc" id="L137">			final Link other = result.get(i);</span>
+<span class="fc bfc" id="L138" title="All 2 branches covered.">			if (other.sameConnections(link)) {</span>
+<span class="pc bpc" id="L139" title="1 of 4 branches missed.">				while (i &lt; result.size() &amp;&amp; result.get(i).sameConnections(link))</span>
+<span class="fc" id="L140">					i++;</span>
 
-<span class="nc bnc" id="L105" title="All 2 branches missed.">				if (i == result.size())</span>
-<span class="nc" id="L106">					result.add(link);</span>
+<span class="pc bpc" id="L142" title="1 of 2 branches missed.">				if (i == result.size())</span>
+<span class="nc" id="L143">					result.add(link);</span>
 				else
-<span class="nc" id="L108">					result.add(i, link);</span>
+<span class="fc" id="L145">					result.add(i, link);</span>
 
-<span class="nc" id="L110">				return;</span>
+<span class="fc" id="L147">				return;</span>
 			}
 		}
-<span class="nc" id="L113">		result.add(link);</span>
-<span class="nc" id="L114">	}</span>
+<span class="fc" id="L150">		result.add(link);</span>
+<span class="fc" id="L151">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -383,9 +383,9 @@ try {
 <span class="fc bfc" id="L383" title="All 2 branches covered.">	for (e = agfstout(zz, g, n); e!=null; e = agnxtout(zz, g, e)) {</span>
 		
 	    /* already processed */
-<span class="pc bpc" id="L386" title="1 of 2 branches missed.">	    if (ED_to_virt(e)!=null) {</span>
-<span class="nc" id="L387">		prev = e;</span>
-<span class="nc" id="L388">		continue;</span>
+<span class="fc bfc" id="L386" title="All 2 branches covered.">	    if (ED_to_virt(e)!=null) {</span>
+<span class="fc" id="L387">		prev = e;</span>
+<span class="fc" id="L388">		continue;</span>
 	    }
 	    
 	    /* edges involving sub-clusters of g */
@@ -462,8 +462,8 @@ try {
 		/* avoid when opp==e in undirected graph */
 <span class="pc bpc" id="L463" title="1 of 4 branches missed.">		if ((opp = agfindedge(zz, g, aghead(e), agtail(e)))!=null &amp;&amp; (aghead(opp) != aghead(e))) {</span>
 		    /* shadows a forward edge */
-<span class="pc bpc" id="L465" title="1 of 2 branches missed.">		    if (ED_to_virt(opp) == null)</span>
-<span class="nc" id="L466">			make_chain(g, agtail(opp), aghead(opp), opp);</span>
+<span class="fc bfc" id="L465" title="All 2 branches covered.">		    if (ED_to_virt(opp) == null)</span>
+<span class="fc" id="L466">			make_chain(g, agtail(opp), aghead(opp), opp);</span>
 <span class="pc bpc" id="L467" title="2 of 4 branches missed.">		    if ((ED_label(e) == null) &amp;&amp; (ED_label(opp) == null)</span>
 <span class="pc bpc" id="L468" title="1 of 2 branches missed.">			&amp;&amp; ports_eq(e, opp)) {</span>
 <span class="pc bpc" id="L469" title="1 of 2 branches missed.">			if (zz.Concentrate) {</span>

@@ -374,19 +374,19 @@ import net.sourceforge.plantuml.utils.MyCollections;
 	}
 
 	static public String toString(XCubicCurve2D c) {
-<span class="nc" id="L377">		return &quot;(&quot; + c.x1 + &quot;,&quot; + c.y1 + &quot;) &quot; + &quot;(&quot; + c.ctrlx1 + &quot;,&quot; + c.ctrly1 + &quot;) &quot; + &quot;(&quot; + c.ctrlx2 + &quot;,&quot; + c.ctrly2</span>
+<span class="fc" id="L377">		return &quot;(&quot; + c.x1 + &quot;,&quot; + c.y1 + &quot;) &quot; + &quot;(&quot; + c.ctrlx1 + &quot;,&quot; + c.ctrly1 + &quot;) &quot; + &quot;(&quot; + c.ctrlx2 + &quot;,&quot; + c.ctrly2</span>
 				+ &quot;) &quot; + &quot;(&quot; + c.x2 + &quot;,&quot; + c.y2 + &quot;) &quot;;
 
 	}
 
 	@Override
 	public String toString() {
-<span class="nc" id="L384">		final StringBuilder sb = new StringBuilder();</span>
-<span class="nc bnc" id="L385" title="All 2 branches missed.">		for (XCubicCurve2D c : beziers) {</span>
-<span class="nc" id="L386">			sb.append(toString(c));</span>
-<span class="nc" id="L387">			sb.append(&quot; - &quot;);</span>
-<span class="nc" id="L388">		}</span>
-<span class="nc" id="L389">		return sb.toString();</span>
+<span class="fc" id="L384">		final StringBuilder sb = new StringBuilder();</span>
+<span class="fc bfc" id="L385" title="All 2 branches covered.">		for (XCubicCurve2D c : beziers) {</span>
+<span class="fc" id="L386">			sb.append(toString(c));</span>
+<span class="fc" id="L387">			sb.append(&quot; - &quot;);</span>
+<span class="fc" id="L388">		}</span>
+<span class="fc" id="L389">		return sb.toString();</span>
 	}
 
 	public static XCubicCurve2D reverse(XCubicCurve2D curv) {
@@ -513,126 +513,126 @@ import net.sourceforge.plantuml.utils.MyCollections;
 	 * @param radius Corner radius in pixels
 	 */
 	public void muteToRoundOrthogonalPaths(double radius) {
-<span class="nc bnc" id="L516" title="All 4 branches missed.">		if (radius &lt;= 0 || beziers.size() &lt; 2)</span>
+<span class="pc bpc" id="L516" title="2 of 4 branches missed.">		if (radius &lt;= 0 || beziers.size() &lt; 2)</span>
 <span class="nc" id="L517">			return;</span>
 
-<span class="nc bnc" id="L519" title="All 2 branches missed.">		if (!isOrthogonalPathInternal())</span>
-<span class="nc" id="L520">			return;</span>
+<span class="fc bfc" id="L519" title="All 2 branches covered.">		if (!isOrthogonalPathInternal())</span>
+<span class="fc" id="L520">			return;</span>
 
 		// Build list of all points in the path
-<span class="nc" id="L523">		final List&lt;XPoint2D&gt; points = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L524" title="All 2 branches missed.">		if (beziers.size() &gt; 0) {</span>
-<span class="nc" id="L525">			points.add(beziers.get(0).getP1());</span>
-<span class="nc bnc" id="L526" title="All 2 branches missed.">			for (XCubicCurve2D bez : beziers)</span>
-<span class="nc" id="L527">				points.add(bez.getP2());</span>
+<span class="fc" id="L523">		final List&lt;XPoint2D&gt; points = new ArrayList&lt;&gt;();</span>
+<span class="pc bpc" id="L524" title="1 of 2 branches missed.">		if (beziers.size() &gt; 0) {</span>
+<span class="fc" id="L525">			points.add(beziers.get(0).getP1());</span>
+<span class="fc bfc" id="L526" title="All 2 branches covered.">			for (XCubicCurve2D bez : beziers)</span>
+<span class="fc" id="L527">				points.add(bez.getP2());</span>
 		}
 
-<span class="nc bnc" id="L530" title="All 2 branches missed.">		if (points.size() &lt; 3)</span>
+<span class="pc bpc" id="L530" title="1 of 2 branches missed.">		if (points.size() &lt; 3)</span>
 <span class="nc" id="L531">			return;</span>
 
 		// Detect corners
-<span class="nc" id="L534">		final List&lt;Integer&gt; corners = detectCorners(points);</span>
-<span class="nc bnc" id="L535" title="All 2 branches missed.">		if (corners.isEmpty())</span>
-<span class="nc" id="L536">			return;</span>
+<span class="fc" id="L534">		final List&lt;Integer&gt; corners = detectCorners(points);</span>
+<span class="fc bfc" id="L535" title="All 2 branches covered.">		if (corners.isEmpty())</span>
+<span class="fc" id="L536">			return;</span>
 
 		// Build new path with rounded corners
-<span class="nc" id="L539">		final List&lt;XPoint2D&gt; newPoints = buildRoundedPath(points, corners, radius);</span>
+<span class="fc" id="L539">		final List&lt;XPoint2D&gt; newPoints = buildRoundedPath(points, corners, radius);</span>
 
 		// Build beziers from new points
-<span class="nc" id="L542">		final List&lt;XCubicCurve2D&gt; newBeziers = buildBeziersFromPoints(newPoints, points, corners);</span>
+<span class="fc" id="L542">		final List&lt;XCubicCurve2D&gt; newBeziers = buildBeziersFromPoints(newPoints, points, corners);</span>
 
 		// Replace beziers
-<span class="nc" id="L545">		beziers.clear();</span>
-<span class="nc" id="L546">		beziers.addAll(newBeziers);</span>
-<span class="nc" id="L547">	}</span>
+<span class="fc" id="L545">		beziers.clear();</span>
+<span class="fc" id="L546">		beziers.addAll(newBeziers);</span>
+<span class="fc" id="L547">	}</span>
 
 	/**
 	 * Detect corners in the path where segments meet at 90 degrees
 	 */
 	private List&lt;Integer&gt; detectCorners(List&lt;XPoint2D&gt; points) {
-<span class="nc" id="L553">		final List&lt;Integer&gt; corners = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L554" title="All 2 branches missed.">		for (int i = 1; i &lt; points.size() - 1; i++) {</span>
-<span class="nc" id="L555">			final XPoint2D prev = points.get(i - 1);</span>
-<span class="nc" id="L556">			final XPoint2D curr = points.get(i);</span>
-<span class="nc" id="L557">			final XPoint2D next = points.get(i + 1);</span>
+<span class="fc" id="L553">		final List&lt;Integer&gt; corners = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L554" title="All 2 branches covered.">		for (int i = 1; i &lt; points.size() - 1; i++) {</span>
+<span class="fc" id="L555">			final XPoint2D prev = points.get(i - 1);</span>
+<span class="fc" id="L556">			final XPoint2D curr = points.get(i);</span>
+<span class="fc" id="L557">			final XPoint2D next = points.get(i + 1);</span>
 
 			// Calculate direction vectors
-<span class="nc" id="L560">			double dx1 = curr.getX() - prev.getX();</span>
-<span class="nc" id="L561">			double dy1 = curr.getY() - prev.getY();</span>
-<span class="nc" id="L562">			double dx2 = next.getX() - curr.getX();</span>
-<span class="nc" id="L563">			double dy2 = next.getY() - curr.getY();</span>
+<span class="fc" id="L560">			double dx1 = curr.getX() - prev.getX();</span>
+<span class="fc" id="L561">			double dy1 = curr.getY() - prev.getY();</span>
+<span class="fc" id="L562">			double dx2 = next.getX() - curr.getX();</span>
+<span class="fc" id="L563">			double dy2 = next.getY() - curr.getY();</span>
 
-<span class="nc" id="L565">			final double len1 = Math.sqrt(dx1 * dx1 + dy1 * dy1);</span>
-<span class="nc" id="L566">			final double len2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);</span>
+<span class="fc" id="L565">			final double len1 = Math.sqrt(dx1 * dx1 + dy1 * dy1);</span>
+<span class="fc" id="L566">			final double len2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);</span>
 
-<span class="nc bnc" id="L568" title="All 4 branches missed.">			if (len1 &lt; 0.01 || len2 &lt; 0.01)</span>
+<span class="pc bpc" id="L568" title="2 of 4 branches missed.">			if (len1 &lt; 0.01 || len2 &lt; 0.01)</span>
 <span class="nc" id="L569">				continue;</span>
 
 			// Normalize
-<span class="nc" id="L572">			dx1 /= len1;</span>
-<span class="nc" id="L573">			dy1 /= len1;</span>
-<span class="nc" id="L574">			dx2 /= len2;</span>
-<span class="nc" id="L575">			dy2 /= len2;</span>
+<span class="fc" id="L572">			dx1 /= len1;</span>
+<span class="fc" id="L573">			dy1 /= len1;</span>
+<span class="fc" id="L574">			dx2 /= len2;</span>
+<span class="fc" id="L575">			dy2 /= len2;</span>
 
 			// Check if perpendicular (dot product ≈ 0 for 90 degrees)
-<span class="nc" id="L578">			final double dotProduct = dx1 * dx2 + dy1 * dy2;</span>
-<span class="nc bnc" id="L579" title="All 2 branches missed.">			if (Math.abs(dotProduct) &lt; 0.1)</span>
-<span class="nc" id="L580">				corners.add(i);</span>
+<span class="fc" id="L578">			final double dotProduct = dx1 * dx2 + dy1 * dy2;</span>
+<span class="fc bfc" id="L579" title="All 2 branches covered.">			if (Math.abs(dotProduct) &lt; 0.1)</span>
+<span class="fc" id="L580">				corners.add(i);</span>
 		}
-<span class="nc" id="L582">		return corners;</span>
+<span class="fc" id="L582">		return corners;</span>
 	}
 
 	/**
 	 * Build new path with truncated corners ready for rounding
 	 */
 	private List&lt;XPoint2D&gt; buildRoundedPath(List&lt;XPoint2D&gt; points, List&lt;Integer&gt; corners, double radius) {
-<span class="nc" id="L589">		final List&lt;XPoint2D&gt; newPoints = new ArrayList&lt;&gt;();</span>
-<span class="nc" id="L590">		newPoints.add(points.get(0)); // Start point</span>
+<span class="fc" id="L589">		final List&lt;XPoint2D&gt; newPoints = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L590">		newPoints.add(points.get(0)); // Start point</span>
 
-<span class="nc bnc" id="L592" title="All 2 branches missed.">		for (int i = 1; i &lt; points.size() - 1; i++) {</span>
-<span class="nc bnc" id="L593" title="All 2 branches missed.">			if (corners.contains(i)) {</span>
+<span class="fc bfc" id="L592" title="All 2 branches covered.">		for (int i = 1; i &lt; points.size() - 1; i++) {</span>
+<span class="pc bpc" id="L593" title="1 of 2 branches missed.">			if (corners.contains(i)) {</span>
 				// This is a corner - add truncated points around it
-<span class="nc" id="L595">				final XPoint2D prev = points.get(i - 1);</span>
-<span class="nc" id="L596">				final XPoint2D curr = points.get(i);</span>
-<span class="nc" id="L597">				final XPoint2D next = points.get(i + 1);</span>
+<span class="fc" id="L595">				final XPoint2D prev = points.get(i - 1);</span>
+<span class="fc" id="L596">				final XPoint2D curr = points.get(i);</span>
+<span class="fc" id="L597">				final XPoint2D next = points.get(i + 1);</span>
 
 				// Direction vectors
-<span class="nc" id="L600">				double dx1 = curr.getX() - prev.getX();</span>
-<span class="nc" id="L601">				double dy1 = curr.getY() - prev.getY();</span>
-<span class="nc" id="L602">				double dx2 = next.getX() - curr.getX();</span>
-<span class="nc" id="L603">				double dy2 = next.getY() - curr.getY();</span>
+<span class="fc" id="L600">				double dx1 = curr.getX() - prev.getX();</span>
+<span class="fc" id="L601">				double dy1 = curr.getY() - prev.getY();</span>
+<span class="fc" id="L602">				double dx2 = next.getX() - curr.getX();</span>
+<span class="fc" id="L603">				double dy2 = next.getY() - curr.getY();</span>
 
-<span class="nc" id="L605">				final double len1 = Math.sqrt(dx1 * dx1 + dy1 * dy1);</span>
-<span class="nc" id="L606">				final double len2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);</span>
+<span class="fc" id="L605">				final double len1 = Math.sqrt(dx1 * dx1 + dy1 * dy1);</span>
+<span class="fc" id="L606">				final double len2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);</span>
 
-<span class="nc" id="L608">				dx1 /= len1;</span>
-<span class="nc" id="L609">				dy1 /= len1;</span>
-<span class="nc" id="L610">				dx2 /= len2;</span>
-<span class="nc" id="L611">				dy2 /= len2;</span>
+<span class="fc" id="L608">				dx1 /= len1;</span>
+<span class="fc" id="L609">				dy1 /= len1;</span>
+<span class="fc" id="L610">				dx2 /= len2;</span>
+<span class="fc" id="L611">				dy2 /= len2;</span>
 
-<span class="nc" id="L613">				final double truncDist1 = Math.min(radius, len1 / 2);</span>
-<span class="nc" id="L614">				final double truncDist2 = Math.min(radius, len2 / 2);</span>
+<span class="fc" id="L613">				final double truncDist1 = Math.min(radius, len1 / 2);</span>
+<span class="fc" id="L614">				final double truncDist2 = Math.min(radius, len2 / 2);</span>
 
 				// Add point before corner
-<span class="nc" id="L617">				final double beforeX = curr.getX() - dx1 * truncDist1;</span>
-<span class="nc" id="L618">				final double beforeY = curr.getY() - dy1 * truncDist1;</span>
-<span class="nc" id="L619">				newPoints.add(new XPoint2D(beforeX, beforeY));</span>
+<span class="fc" id="L617">				final double beforeX = curr.getX() - dx1 * truncDist1;</span>
+<span class="fc" id="L618">				final double beforeY = curr.getY() - dy1 * truncDist1;</span>
+<span class="fc" id="L619">				newPoints.add(new XPoint2D(beforeX, beforeY));</span>
 
 				// Add the corner point itself (will be used as control point)
-<span class="nc" id="L622">				newPoints.add(curr);</span>
+<span class="fc" id="L622">				newPoints.add(curr);</span>
 
 				// Add point after corner
-<span class="nc" id="L625">				final double afterX = curr.getX() + dx2 * truncDist2;</span>
-<span class="nc" id="L626">				final double afterY = curr.getY() + dy2 * truncDist2;</span>
-<span class="nc" id="L627">				newPoints.add(new XPoint2D(afterX, afterY));</span>
-<span class="nc" id="L628">			} else {</span>
+<span class="fc" id="L625">				final double afterX = curr.getX() + dx2 * truncDist2;</span>
+<span class="fc" id="L626">				final double afterY = curr.getY() + dy2 * truncDist2;</span>
+<span class="fc" id="L627">				newPoints.add(new XPoint2D(afterX, afterY));</span>
+<span class="fc" id="L628">			} else {</span>
 				// Regular point
 <span class="nc" id="L630">				newPoints.add(points.get(i));</span>
 			}
 		}
 
-<span class="nc" id="L634">		newPoints.add(points.get(points.size() - 1)); // End point</span>
-<span class="nc" id="L635">		return newPoints;</span>
+<span class="fc" id="L634">		newPoints.add(points.get(points.size() - 1)); // End point</span>
+<span class="fc" id="L635">		return newPoints;</span>
 	}
 
 	/**
@@ -640,69 +640,69 @@ import net.sourceforge.plantuml.utils.MyCollections;
 	 */
 	private List&lt;XCubicCurve2D&gt; buildBeziersFromPoints(List&lt;XPoint2D&gt; newPoints, List&lt;XPoint2D&gt; originalPoints,
 			List&lt;Integer&gt; corners) {
-<span class="nc" id="L643">		final List&lt;XCubicCurve2D&gt; newBeziers = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L644" title="All 2 branches missed.">		for (int i = 0; i &lt; newPoints.size() - 1; i++) {</span>
-<span class="nc" id="L645">			final XPoint2D p1 = newPoints.get(i);</span>
-<span class="nc" id="L646">			final XPoint2D p2 = newPoints.get(i + 1);</span>
+<span class="fc" id="L643">		final List&lt;XCubicCurve2D&gt; newBeziers = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L644" title="All 2 branches covered.">		for (int i = 0; i &lt; newPoints.size() - 1; i++) {</span>
+<span class="fc" id="L645">			final XPoint2D p1 = newPoints.get(i);</span>
+<span class="fc" id="L646">			final XPoint2D p2 = newPoints.get(i + 1);</span>
 
 			// Check if next point is a control point (corner)
-<span class="nc bnc" id="L649" title="All 2 branches missed.">			if (i + 2 &lt; newPoints.size()) {</span>
-<span class="nc" id="L650">				final XPoint2D p3 = newPoints.get(i + 2);</span>
+<span class="fc bfc" id="L649" title="All 2 branches covered.">			if (i + 2 &lt; newPoints.size()) {</span>
+<span class="fc" id="L650">				final XPoint2D p3 = newPoints.get(i + 2);</span>
 
 				// Check if p2 was originally a corner point
-<span class="nc" id="L653">				boolean isCornerControl = false;</span>
-<span class="nc bnc" id="L654" title="All 2 branches missed.">				for (int cornerIdx : corners) {</span>
-<span class="nc bnc" id="L655" title="All 2 branches missed.">					if (originalPoints.get(cornerIdx).equals(p2)) {</span>
-<span class="nc" id="L656">						isCornerControl = true;</span>
-<span class="nc" id="L657">						break;</span>
+<span class="fc" id="L653">				boolean isCornerControl = false;</span>
+<span class="fc bfc" id="L654" title="All 2 branches covered.">				for (int cornerIdx : corners) {</span>
+<span class="fc bfc" id="L655" title="All 2 branches covered.">					if (originalPoints.get(cornerIdx).equals(p2)) {</span>
+<span class="fc" id="L656">						isCornerControl = true;</span>
+<span class="fc" id="L657">						break;</span>
 					}
-<span class="nc" id="L659">				}</span>
+<span class="fc" id="L659">				}</span>
 
-<span class="nc bnc" id="L661" title="All 2 branches missed.">				if (isCornerControl) {</span>
+<span class="fc bfc" id="L661" title="All 2 branches covered.">				if (isCornerControl) {</span>
 					// Create rounded corner with p2 as control point
 					// For circular arc approximation
-<span class="nc" id="L664">					final double dx1 = p2.getX() - p1.getX();</span>
-<span class="nc" id="L665">					final double dy1 = p2.getY() - p1.getY();</span>
-<span class="nc" id="L666">					final double dx2 = p3.getX() - p2.getX();</span>
-<span class="nc" id="L667">					final double dy2 = p3.getY() - p2.getY();</span>
-<span class="nc" id="L668">					final double len1 = Math.sqrt(dx1 * dx1 + dy1 * dy1);</span>
-<span class="nc" id="L669">					final double len2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);</span>
+<span class="fc" id="L664">					final double dx1 = p2.getX() - p1.getX();</span>
+<span class="fc" id="L665">					final double dy1 = p2.getY() - p1.getY();</span>
+<span class="fc" id="L666">					final double dx2 = p3.getX() - p2.getX();</span>
+<span class="fc" id="L667">					final double dy2 = p3.getY() - p2.getY();</span>
+<span class="fc" id="L668">					final double len1 = Math.sqrt(dx1 * dx1 + dy1 * dy1);</span>
+<span class="fc" id="L669">					final double len2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);</span>
 
-<span class="nc" id="L671">					final double controlDist = Math.min(len1, len2) * 0.55228;</span>
+<span class="fc" id="L671">					final double controlDist = Math.min(len1, len2) * 0.55228;</span>
 
-<span class="nc" id="L673">					final double ctrl1X = p1.getX() + (dx1 / len1) * controlDist;</span>
-<span class="nc" id="L674">					final double ctrl1Y = p1.getY() + (dy1 / len1) * controlDist;</span>
-<span class="nc" id="L675">					final double ctrl2X = p3.getX() - (dx2 / len2) * controlDist;</span>
-<span class="nc" id="L676">					final double ctrl2Y = p3.getY() - (dy2 / len2) * controlDist;</span>
+<span class="fc" id="L673">					final double ctrl1X = p1.getX() + (dx1 / len1) * controlDist;</span>
+<span class="fc" id="L674">					final double ctrl1Y = p1.getY() + (dy1 / len1) * controlDist;</span>
+<span class="fc" id="L675">					final double ctrl2X = p3.getX() - (dx2 / len2) * controlDist;</span>
+<span class="fc" id="L676">					final double ctrl2Y = p3.getY() - (dy2 / len2) * controlDist;</span>
 
-<span class="nc" id="L678">					newBeziers.add(new XCubicCurve2D(p1.getX(), p1.getY(), ctrl1X, ctrl1Y,</span>
-<span class="nc" id="L679">							ctrl2X, ctrl2Y, p3.getX(), p3.getY()));</span>
+<span class="fc" id="L678">					newBeziers.add(new XCubicCurve2D(p1.getX(), p1.getY(), ctrl1X, ctrl1Y,</span>
+<span class="fc" id="L679">							ctrl2X, ctrl2Y, p3.getX(), p3.getY()));</span>
 
-<span class="nc" id="L681">					i++; // Skip the control point and the next point</span>
-<span class="nc" id="L682">					continue;</span>
+<span class="fc" id="L681">					i++; // Skip the control point and the next point</span>
+<span class="fc" id="L682">					continue;</span>
 				}
 			}
 
 			// Regular straight segment
-<span class="nc" id="L687">			newBeziers.add(new XCubicCurve2D(p1.getX(), p1.getY(), p1.getX(), p1.getY(),</span>
-<span class="nc" id="L688">					p2.getX(), p2.getY(), p2.getX(), p2.getY()));</span>
+<span class="fc" id="L687">			newBeziers.add(new XCubicCurve2D(p1.getX(), p1.getY(), p1.getX(), p1.getY(),</span>
+<span class="fc" id="L688">					p2.getX(), p2.getY(), p2.getX(), p2.getY()));</span>
 		}
-<span class="nc" id="L690">		return newBeziers;</span>
+<span class="fc" id="L690">		return newBeziers;</span>
 	}
 
 	/**
 	 * Check if path consists of orthogonal (horizontal/vertical) segments
 	 */
 	private boolean isOrthogonalPathInternal() {
-<span class="nc bnc" id="L697" title="All 2 branches missed.">		for (XCubicCurve2D curve : beziers) {</span>
-<span class="nc" id="L698">			final double dx = Math.abs(curve.x2 - curve.x1);</span>
-<span class="nc" id="L699">			final double dy = Math.abs(curve.y2 - curve.y1);</span>
+<span class="fc bfc" id="L697" title="All 2 branches covered.">		for (XCubicCurve2D curve : beziers) {</span>
+<span class="fc" id="L698">			final double dx = Math.abs(curve.x2 - curve.x1);</span>
+<span class="fc" id="L699">			final double dy = Math.abs(curve.y2 - curve.y1);</span>
 
 			// Check if segment is either horizontal or vertical (not diagonal)
-<span class="nc bnc" id="L702" title="All 4 branches missed.">			if (dx &gt; 0.1 &amp;&amp; dy &gt; 0.1)</span>
-<span class="nc" id="L703">				return false;</span>
-<span class="nc" id="L704">		}</span>
-<span class="nc" id="L705">		return true;</span>
+<span class="fc bfc" id="L702" title="All 4 branches covered.">			if (dx &gt; 0.1 &amp;&amp; dy &gt; 0.1)</span>
+<span class="fc" id="L703">				return false;</span>
+<span class="fc" id="L704">		}</span>
+<span class="fc" id="L705">		return true;</span>
 	}
 
 	@Override

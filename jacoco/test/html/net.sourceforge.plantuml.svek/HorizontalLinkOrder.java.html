@@ -72,13 +72,13 @@ final class HorizontalLinkOrder {
 	private final Set&lt;SvekNode&gt; wrapped;
 	private final List&lt;Object&gt; sequence;
 
-<span class="nc" id="L75">	private HorizontalLinkOrder(Set&lt;SvekNode&gt; wrapped, List&lt;Object&gt; sequence) {</span>
-<span class="nc" id="L76">		this.wrapped = wrapped;</span>
-<span class="nc" id="L77">		this.sequence = sequence;</span>
-<span class="nc" id="L78">	}</span>
+<span class="fc" id="L75">	private HorizontalLinkOrder(Set&lt;SvekNode&gt; wrapped, List&lt;Object&gt; sequence) {</span>
+<span class="fc" id="L76">		this.wrapped = wrapped;</span>
+<span class="fc" id="L77">		this.sequence = sequence;</span>
+<span class="fc" id="L78">	}</span>
 
-<span class="nc" id="L80">	private static final HorizontalLinkOrder NONE = new HorizontalLinkOrder(Collections.&lt;SvekNode&gt;emptySet(),</span>
-<span class="nc" id="L81">			Collections.emptyList());</span>
+<span class="fc" id="L80">	private static final HorizontalLinkOrder NONE = new HorizontalLinkOrder(Collections.&lt;SvekNode&gt;emptySet(),</span>
+<span class="fc" id="L81">			Collections.emptyList());</span>
 
 	static HorizontalLinkOrder of(Cluster cluster, Collection&lt;SvekEdge&gt; lines, Rankdir rankdir) {
 		// At the root, the edges are declared before any node, so graphviz creates
@@ -86,118 +86,118 @@ final class HorizontalLinkOrder {
 		// order of the clusters: the root is left as it is. Left-to-right mode is
 		// left as it is too: a one-dash link runs vertically there, and graphviz
 		// alone would put its tail below its head, which is not what is drawn today.
-<span class="nc bnc" id="L89" title="All 4 branches missed.">		if (cluster.getParentCluster() == null || rankdir != Rankdir.TOP_TO_BOTTOM)</span>
-<span class="nc" id="L90">			return NONE;</span>
+<span class="fc bfc" id="L89" title="All 4 branches covered.">		if (cluster.getParentCluster() == null || rankdir != Rankdir.TOP_TO_BOTTOM)</span>
+<span class="fc" id="L90">			return NONE;</span>
 
 		// Every uid of this level, mapped to the item that declares it: a node of
 		// this cluster, or the child cluster whose subtree holds it. Items that
 		// belong to a together group are left alone: the group already orders them.
-<span class="nc" id="L95">		final Map&lt;String, Object&gt; itemOf = new HashMap&lt;&gt;();</span>
-<span class="nc" id="L96">		final List&lt;Object&gt; items = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L97" title="All 2 branches missed.">		for (SvekNode node : cluster.getNodes())</span>
-<span class="nc bnc" id="L98" title="All 4 branches missed.">			if (node.getEntityPosition() == EntityPosition.NORMAL &amp;&amp; node.getTogether() == null</span>
-<span class="nc bnc" id="L99" title="All 2 branches missed.">					&amp;&amp; itemOf.containsKey(node.getUid()) == false) {</span>
-<span class="nc" id="L100">				itemOf.put(node.getUid(), node);</span>
-<span class="nc" id="L101">				items.add(node);</span>
+<span class="fc" id="L95">		final Map&lt;String, Object&gt; itemOf = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L96">		final List&lt;Object&gt; items = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L97" title="All 2 branches covered.">		for (SvekNode node : cluster.getNodes())</span>
+<span class="pc bpc" id="L98" title="1 of 4 branches missed.">			if (node.getEntityPosition() == EntityPosition.NORMAL &amp;&amp; node.getTogether() == null</span>
+<span class="pc bpc" id="L99" title="1 of 2 branches missed.">					&amp;&amp; itemOf.containsKey(node.getUid()) == false) {</span>
+<span class="fc" id="L100">				itemOf.put(node.getUid(), node);</span>
+<span class="fc" id="L101">				items.add(node);</span>
 			}
 
-<span class="nc bnc" id="L104" title="All 2 branches missed.">		for (Cluster child : cluster.getChildren())</span>
-<span class="nc bnc" id="L105" title="All 2 branches missed.">			if (child.getGroup().getTogether() == null) {</span>
-<span class="nc" id="L106">				collectUids(child, child, itemOf);</span>
-<span class="nc" id="L107">				items.add(child);</span>
+<span class="fc bfc" id="L104" title="All 2 branches covered.">		for (Cluster child : cluster.getChildren())</span>
+<span class="pc bpc" id="L105" title="1 of 2 branches missed.">			if (child.getGroup().getTogether() == null) {</span>
+<span class="fc" id="L106">				collectUids(child, child, itemOf);</span>
+<span class="fc" id="L107">				items.add(child);</span>
 			}
 
-<span class="nc" id="L110">		final List&lt;Object[]&gt; pairs = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L111" title="All 2 branches missed.">		for (SvekEdge line : lines) {</span>
-<span class="nc bnc" id="L112" title="All 2 branches missed.">			if (line.getLength() != 1)</span>
-<span class="nc" id="L113">				continue;</span>
+<span class="fc" id="L110">		final List&lt;Object[]&gt; pairs = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L111" title="All 2 branches covered.">		for (SvekEdge line : lines) {</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">			if (line.getLength() != 1)</span>
+<span class="fc" id="L113">				continue;</span>
 
-<span class="nc" id="L115">			final Object tail = itemOf.get(line.getStartUidPrefix());</span>
-<span class="nc" id="L116">			final Object head = itemOf.get(line.getEndUidPrefix());</span>
-<span class="nc bnc" id="L117" title="All 6 branches missed.">			if (tail != null &amp;&amp; head != null &amp;&amp; tail != head)</span>
-<span class="nc" id="L118">				pairs.add(new Object[] { tail, head });</span>
-<span class="nc" id="L119">		}</span>
+<span class="fc" id="L115">			final Object tail = itemOf.get(line.getStartUidPrefix());</span>
+<span class="fc" id="L116">			final Object head = itemOf.get(line.getEndUidPrefix());</span>
+<span class="pc bpc" id="L117" title="1 of 6 branches missed.">			if (tail != null &amp;&amp; head != null &amp;&amp; tail != head)</span>
+<span class="fc" id="L118">				pairs.add(new Object[] { tail, head });</span>
+<span class="fc" id="L119">		}</span>
 
 		// Only a link that reaches a sub-cluster needs help. A plain node joined to
 		// a wrapped one by a horizontal link is wrapped as well, otherwise their own
 		// flat edge would become an inter-cluster one and lose its order too.
-<span class="nc" id="L124">		final Set&lt;Object&gt; involved = new LinkedHashSet&lt;&gt;();</span>
-<span class="nc bnc" id="L125" title="All 2 branches missed.">		for (Object[] pair : pairs)</span>
-<span class="nc bnc" id="L126" title="All 4 branches missed.">			if (pair[0] instanceof Cluster || pair[1] instanceof Cluster) {</span>
-<span class="nc" id="L127">				involved.add(pair[0]);</span>
-<span class="nc" id="L128">				involved.add(pair[1]);</span>
+<span class="fc" id="L124">		final Set&lt;Object&gt; involved = new LinkedHashSet&lt;&gt;();</span>
+<span class="fc bfc" id="L125" title="All 2 branches covered.">		for (Object[] pair : pairs)</span>
+<span class="pc bpc" id="L126" title="1 of 4 branches missed.">			if (pair[0] instanceof Cluster || pair[1] instanceof Cluster) {</span>
+<span class="fc" id="L127">				involved.add(pair[0]);</span>
+<span class="fc" id="L128">				involved.add(pair[1]);</span>
 			}
 
-<span class="nc bnc" id="L131" title="All 2 branches missed.">		boolean changed = involved.isEmpty() == false;</span>
-<span class="nc bnc" id="L132" title="All 2 branches missed.">		while (changed) {</span>
-<span class="nc" id="L133">			changed = false;</span>
-<span class="nc bnc" id="L134" title="All 2 branches missed.">			for (Object[] pair : pairs)</span>
-<span class="nc bnc" id="L135" title="All 2 branches missed.">				if (involved.contains(pair[0]) != involved.contains(pair[1])) {</span>
+<span class="fc bfc" id="L131" title="All 2 branches covered.">		boolean changed = involved.isEmpty() == false;</span>
+<span class="fc bfc" id="L132" title="All 2 branches covered.">		while (changed) {</span>
+<span class="fc" id="L133">			changed = false;</span>
+<span class="fc bfc" id="L134" title="All 2 branches covered.">			for (Object[] pair : pairs)</span>
+<span class="pc bpc" id="L135" title="1 of 2 branches missed.">				if (involved.contains(pair[0]) != involved.contains(pair[1])) {</span>
 <span class="nc" id="L136">					involved.add(pair[0]);</span>
 <span class="nc" id="L137">					involved.add(pair[1]);</span>
 <span class="nc" id="L138">					changed = true;</span>
 				}
 		}
-<span class="nc bnc" id="L141" title="All 2 branches missed.">		if (involved.isEmpty())</span>
-<span class="nc" id="L142">			return NONE;</span>
+<span class="fc bfc" id="L141" title="All 2 branches covered.">		if (involved.isEmpty())</span>
+<span class="fc" id="L142">			return NONE;</span>
 
-<span class="nc" id="L144">		final Set&lt;SvekNode&gt; wrapped = new LinkedHashSet&lt;&gt;();</span>
-<span class="nc" id="L145">		final List&lt;Object&gt; start = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L146" title="All 2 branches missed.">		for (Object item : items)</span>
-<span class="nc bnc" id="L147" title="All 4 branches missed.">			if (item instanceof SvekNode &amp;&amp; involved.contains(item)) {</span>
-<span class="nc" id="L148">				wrapped.add((SvekNode) item);</span>
-<span class="nc" id="L149">				start.add(item);</span>
+<span class="fc" id="L144">		final Set&lt;SvekNode&gt; wrapped = new LinkedHashSet&lt;&gt;();</span>
+<span class="fc" id="L145">		final List&lt;Object&gt; start = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">		for (Object item : items)</span>
+<span class="fc bfc" id="L147" title="All 4 branches covered.">			if (item instanceof SvekNode &amp;&amp; involved.contains(item)) {</span>
+<span class="fc" id="L148">				wrapped.add((SvekNode) item);</span>
+<span class="fc" id="L149">				start.add(item);</span>
 			}
 
-<span class="nc bnc" id="L152" title="All 2 branches missed.">		for (Object item : items)</span>
-<span class="nc bnc" id="L153" title="All 2 branches missed.">			if (item instanceof Cluster)</span>
-<span class="nc" id="L154">				start.add(item);</span>
+<span class="fc bfc" id="L152" title="All 2 branches covered.">		for (Object item : items)</span>
+<span class="fc bfc" id="L153" title="All 2 branches covered.">			if (item instanceof Cluster)</span>
+<span class="fc" id="L154">				start.add(item);</span>
 
-<span class="nc" id="L156">		return new HorizontalLinkOrder(wrapped, sort(start, pairs, involved));</span>
+<span class="fc" id="L156">		return new HorizontalLinkOrder(wrapped, sort(start, pairs, involved));</span>
 	}
 
 	private static void collectUids(Cluster cluster, Cluster item, Map&lt;String, Object&gt; itemOf) {
-<span class="nc bnc" id="L160" title="All 2 branches missed.">		for (SvekNode node : cluster.getNodes())</span>
-<span class="nc" id="L161">			itemOf.put(node.getUid(), item);</span>
+<span class="fc bfc" id="L160" title="All 2 branches covered.">		for (SvekNode node : cluster.getNodes())</span>
+<span class="fc" id="L161">			itemOf.put(node.getUid(), item);</span>
 
-<span class="nc bnc" id="L163" title="All 2 branches missed.">		for (Cluster child : cluster.getChildren())</span>
-<span class="nc" id="L164">			collectUids(child, item, itemOf);</span>
-<span class="nc" id="L165">	}</span>
+<span class="fc bfc" id="L163" title="All 2 branches covered.">		for (Cluster child : cluster.getChildren())</span>
+<span class="fc" id="L164">			collectUids(child, item, itemOf);</span>
+<span class="fc" id="L165">	}</span>
 
 	// Stable topological sort: an item comes out as soon as every tail it is the
 	// head of has come out, otherwise the declaration order is kept. A cycle of
 	// horizontal links cannot be satisfied, so it falls back to that order.
 	private static List&lt;Object&gt; sort(List&lt;Object&gt; start, List&lt;Object[]&gt; pairs, Set&lt;Object&gt; involved) {
-<span class="nc" id="L171">		final List&lt;Object&gt; pending = new ArrayList&lt;&gt;(start);</span>
-<span class="nc" id="L172">		final List&lt;Object&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L173" title="All 2 branches missed.">		while (pending.isEmpty() == false) {</span>
-<span class="nc" id="L174">			Object next = pending.get(0);</span>
-<span class="nc bnc" id="L175" title="All 2 branches missed.">			for (Object candidate : pending)</span>
-<span class="nc bnc" id="L176" title="All 2 branches missed.">				if (hasPendingTail(candidate, pending, pairs, involved) == false) {</span>
-<span class="nc" id="L177">					next = candidate;</span>
-<span class="nc" id="L178">					break;</span>
+<span class="fc" id="L171">		final List&lt;Object&gt; pending = new ArrayList&lt;&gt;(start);</span>
+<span class="fc" id="L172">		final List&lt;Object&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L173" title="All 2 branches covered.">		while (pending.isEmpty() == false) {</span>
+<span class="fc" id="L174">			Object next = pending.get(0);</span>
+<span class="pc bpc" id="L175" title="1 of 2 branches missed.">			for (Object candidate : pending)</span>
+<span class="fc bfc" id="L176" title="All 2 branches covered.">				if (hasPendingTail(candidate, pending, pairs, involved) == false) {</span>
+<span class="fc" id="L177">					next = candidate;</span>
+<span class="fc" id="L178">					break;</span>
 				}
-<span class="nc" id="L180">			pending.remove(next);</span>
-<span class="nc" id="L181">			result.add(next);</span>
-<span class="nc" id="L182">		}</span>
-<span class="nc" id="L183">		return result;</span>
+<span class="fc" id="L180">			pending.remove(next);</span>
+<span class="fc" id="L181">			result.add(next);</span>
+<span class="fc" id="L182">		}</span>
+<span class="fc" id="L183">		return result;</span>
 	}
 
 	private static boolean hasPendingTail(Object item, List&lt;Object&gt; pending, List&lt;Object[]&gt; pairs,
 			Set&lt;Object&gt; involved) {
-<span class="nc bnc" id="L188" title="All 2 branches missed.">		for (Object[] pair : pairs)</span>
-<span class="nc bnc" id="L189" title="All 8 branches missed.">			if (pair[1] == item &amp;&amp; pair[0] != item &amp;&amp; involved.contains(pair[0]) &amp;&amp; pending.contains(pair[0]))</span>
-<span class="nc" id="L190">				return true;</span>
+<span class="fc bfc" id="L188" title="All 2 branches covered.">		for (Object[] pair : pairs)</span>
+<span class="pc bpc" id="L189" title="2 of 8 branches missed.">			if (pair[1] == item &amp;&amp; pair[0] != item &amp;&amp; involved.contains(pair[0]) &amp;&amp; pending.contains(pair[0]))</span>
+<span class="fc" id="L190">				return true;</span>
 
-<span class="nc" id="L192">		return false;</span>
+<span class="fc" id="L192">		return false;</span>
 	}
 
 	boolean isEmpty() {
-<span class="nc" id="L196">		return sequence.isEmpty();</span>
+<span class="fc" id="L196">		return sequence.isEmpty();</span>
 	}
 
 	boolean isWrapped(SvekNode node) {
-<span class="nc" id="L200">		return wrapped.contains(node);</span>
+<span class="fc" id="L200">		return wrapped.contains(node);</span>
 	}
 
 	/**
@@ -205,7 +205,7 @@ final class HorizontalLinkOrder {
 	 * order they have to be declared.
 	 */
 	List&lt;Object&gt; getSequence() {
-<span class="nc" id="L208">		return sequence;</span>
+<span class="fc" id="L208">		return sequence;</span>
 	}
 
 }

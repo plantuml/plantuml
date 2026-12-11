@@ -74,15 +74,15 @@ public final class DotStringFactory implements Moveable {
 	private final Bibliotekon bibliotekon;
 	private final Cluster root;
 
-<span class="nc" id="L77">	public DotStringFactory(Bibliotekon bibliotekon, Cluster root, DiagramType diagramType, ISkinParam skinParam) {</span>
-<span class="nc" id="L78">		this.bibliotekon = bibliotekon;</span>
-<span class="nc" id="L79">		this.skinParam = skinParam;</span>
-<span class="nc" id="L80">		this.diagramType = diagramType;</span>
-<span class="nc" id="L81">		this.root = root;</span>
-<span class="nc" id="L82">	}</span>
+<span class="fc" id="L77">	public DotStringFactory(Bibliotekon bibliotekon, Cluster root, DiagramType diagramType, ISkinParam skinParam) {</span>
+<span class="fc" id="L78">		this.bibliotekon = bibliotekon;</span>
+<span class="fc" id="L79">		this.skinParam = skinParam;</span>
+<span class="fc" id="L80">		this.diagramType = diagramType;</span>
+<span class="fc" id="L81">		this.root = root;</span>
+<span class="fc" id="L82">	}</span>
 
 	public Bibliotekon getBibliotekon() {
-<span class="nc" id="L85">		return bibliotekon;</span>
+<span class="fc" id="L85">		return bibliotekon;</span>
 	}
 
 	private boolean newrank;
@@ -95,402 +95,418 @@ public final class DotStringFactory implements Moveable {
 	 * edges, and since Graphviz 11 even nodes, from its output.
 	 */
 	public void setNewrank(boolean newrank) {
-<span class="nc" id="L98">		this.newrank = newrank;</span>
-<span class="nc" id="L99">	}</span>
+<span class="fc" id="L98">		this.newrank = newrank;</span>
+<span class="fc" id="L99">	}</span>
+
+	/**
+	 * Tells whether the layout has to be done again with {@code newrank=true}:
+	 * Graphviz gave nothing back, or left out a node or a visible edge.
+	 */
+	public boolean needsNewrankRetry(String svg) {
+<span class="pc bpc" id="L106" title="3 of 6 branches missed.">		return svg == null || svg.length() == 0 || isLayoutComplete(svg) == false;</span>
+	}
 
 	/**
 	 * Tells whether Graphviz laid out every node and every visible edge.
 	 */
 	public boolean isLayoutComplete(String svg) {
-<span class="nc bnc" id="L105" title="All 2 branches missed.">		for (SvekNode node : getBibliotekon().allNodes())</span>
-<span class="nc bnc" id="L106" title="All 2 branches missed.">			if (svg.contains(&quot;&lt;title&gt;&quot; + node.getUid() + &quot;&lt;/title&gt;&quot;) == false)</span>
-<span class="nc" id="L107">				return false;</span>
+<span class="nc bnc" id="L113" title="All 2 branches missed.">		for (SvekNode node : getBibliotekon().allNodes())</span>
+<span class="nc bnc" id="L114" title="All 2 branches missed.">			if (svg.contains(&quot;&lt;title&gt;&quot; + node.getUid() + &quot;&lt;/title&gt;&quot;) == false)</span>
+<span class="nc" id="L115">				return false;</span>
 
-<span class="nc" id="L109">		final SvgResult svgResult = new SvgResult(svg, null);</span>
-<span class="nc bnc" id="L110" title="All 2 branches missed.">		for (SvekEdge line : getBibliotekon().allLines())</span>
-<span class="nc bnc" id="L111" title="All 2 branches missed.">			if (line.isMissingFrom(svgResult))</span>
-<span class="nc" id="L112">				return false;</span>
+<span class="nc" id="L117">		final SvgResult svgResult = new SvgResult(svg, null);</span>
+<span class="nc bnc" id="L118" title="All 2 branches missed.">		for (SvekEdge line : getBibliotekon().allLines())</span>
+<span class="nc bnc" id="L119" title="All 2 branches missed.">			if (line.isMissingFrom(svgResult))</span>
+<span class="nc" id="L120">				return false;</span>
 
-<span class="nc" id="L114">		return true;</span>
+<span class="nc" id="L122">		return true;</span>
 	}
 
 	private double getHorizontalDzeta(StringBounder stringBounder) {
-<span class="nc" id="L118">		double max = 0;</span>
-<span class="nc bnc" id="L119" title="All 2 branches missed.">		for (SvekEdge l : getBibliotekon().allLines()) {</span>
-<span class="nc" id="L120">			final double c = l.getHorizontalDzeta(stringBounder);</span>
-<span class="nc bnc" id="L121" title="All 2 branches missed.">			if (c &gt; max)</span>
-<span class="nc" id="L122">				max = c;</span>
+<span class="fc" id="L126">		double max = 0;</span>
+<span class="fc bfc" id="L127" title="All 2 branches covered.">		for (SvekEdge l : getBibliotekon().allLines()) {</span>
+<span class="fc" id="L128">			final double c = l.getHorizontalDzeta(stringBounder);</span>
+<span class="fc bfc" id="L129" title="All 2 branches covered.">			if (c &gt; max)</span>
+<span class="fc" id="L130">				max = c;</span>
 
-<span class="nc" id="L124">		}</span>
-<span class="nc" id="L125">		return max / 10;</span>
+<span class="fc" id="L132">		}</span>
+<span class="fc" id="L133">		return max / 10;</span>
 	}
 
 	private double getVerticalDzeta(StringBounder stringBounder) {
-<span class="nc" id="L129">		double max = 0;</span>
-<span class="nc bnc" id="L130" title="All 2 branches missed.">		for (SvekEdge l : getBibliotekon().allLines()) {</span>
-<span class="nc" id="L131">			final double c = l.getVerticalDzeta(stringBounder);</span>
-<span class="nc bnc" id="L132" title="All 2 branches missed.">			if (c &gt; max)</span>
-<span class="nc" id="L133">				max = c;</span>
+<span class="fc" id="L137">		double max = 0;</span>
+<span class="fc bfc" id="L138" title="All 2 branches covered.">		for (SvekEdge l : getBibliotekon().allLines()) {</span>
+<span class="fc" id="L139">			final double c = l.getVerticalDzeta(stringBounder);</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">			if (c &gt; max)</span>
+<span class="fc" id="L141">				max = c;</span>
 
-<span class="nc" id="L135">		}</span>
-<span class="nc bnc" id="L136" title="All 2 branches missed.">		if (root.diagram.getPragma().isTrue(PragmaKey.KERMOR))</span>
-<span class="nc" id="L137">			return max / 100;</span>
-<span class="nc" id="L138">		return max / 10;</span>
+<span class="fc" id="L143">		}</span>
+<span class="pc bpc" id="L144" title="1 of 2 branches missed.">		if (root.diagram.getPragma().isTrue(PragmaKey.KERMOR))</span>
+<span class="nc" id="L145">			return max / 100;</span>
+<span class="fc" id="L146">		return max / 10;</span>
 	}
 
-	private String createDotString(StringBounder stringBounder, DotMode dotMode, String... dotStrings) {
-<span class="nc" id="L142">		final StringBuilder sb = new StringBuilder();</span>
+	String createDotString(StringBounder stringBounder, DotMode dotMode, String... dotStrings) {
+<span class="fc" id="L150">		final StringBuilder sb = new StringBuilder();</span>
 
-<span class="nc" id="L144">		double nodesep = getHorizontalDzeta(stringBounder);</span>
-<span class="nc bnc" id="L145" title="All 2 branches missed.">		if (nodesep &lt; getMinNodeSep())</span>
-<span class="nc" id="L146">			nodesep = getMinNodeSep();</span>
+<span class="fc" id="L152">		double nodesep = getHorizontalDzeta(stringBounder);</span>
+<span class="pc bpc" id="L153" title="1 of 2 branches missed.">		if (nodesep &lt; getMinNodeSep())</span>
+<span class="fc" id="L154">			nodesep = getMinNodeSep();</span>
 
-<span class="nc bnc" id="L148" title="All 2 branches missed.">		if (skinParam.getNodesep() != 0)</span>
-<span class="nc" id="L149">			nodesep = skinParam.getNodesep();</span>
+<span class="pc bpc" id="L156" title="1 of 2 branches missed.">		if (skinParam.getNodesep() != 0)</span>
+<span class="nc" id="L157">			nodesep = skinParam.getNodesep();</span>
 
-<span class="nc" id="L151">		final String nodesepInches = SvekUtils.pixelToInches(nodesep);</span>
+<span class="fc" id="L159">		final String nodesepInches = SvekUtils.pixelToInches(nodesep);</span>
 		// Log.println(&quot;nodesep=&quot; + nodesepInches);
-<span class="nc" id="L153">		double ranksep = getVerticalDzeta(stringBounder);</span>
-<span class="nc bnc" id="L154" title="All 2 branches missed.">		if (ranksep &lt; getMinRankSep())</span>
-<span class="nc" id="L155">			ranksep = getMinRankSep();</span>
+<span class="fc" id="L161">		double ranksep = getVerticalDzeta(stringBounder);</span>
+<span class="pc bpc" id="L162" title="1 of 2 branches missed.">		if (ranksep &lt; getMinRankSep())</span>
+<span class="fc" id="L163">			ranksep = getMinRankSep();</span>
 
-<span class="nc bnc" id="L157" title="All 2 branches missed.">		if (skinParam.getRanksep() != 0)</span>
-<span class="nc" id="L158">			ranksep = skinParam.getRanksep();</span>
+<span class="pc bpc" id="L165" title="1 of 2 branches missed.">		if (skinParam.getRanksep() != 0)</span>
+<span class="nc" id="L166">			ranksep = skinParam.getRanksep();</span>
 
-<span class="nc" id="L160">		final String ranksepInches = SvekUtils.pixelToInches(ranksep);</span>
+<span class="fc" id="L168">		final String ranksepInches = SvekUtils.pixelToInches(ranksep);</span>
 		// Log.println(&quot;ranksep=&quot; + ranksepInches);
-<span class="nc" id="L162">		sb.append(&quot;digraph unix {&quot;);</span>
-<span class="nc" id="L163">		SvekUtils.println(sb);</span>
+<span class="fc" id="L170">		sb.append(&quot;digraph unix {&quot;);</span>
+<span class="fc" id="L171">		SvekUtils.println(sb);</span>
 
-<span class="nc bnc" id="L165" title="All 2 branches missed.">		for (String s : dotStrings) {</span>
-<span class="nc bnc" id="L166" title="All 2 branches missed.">			if (s.startsWith(&quot;ranksep&quot;))</span>
-<span class="nc" id="L167">				sb.append(&quot;ranksep=&quot; + ranksepInches + &quot;;&quot;);</span>
-<span class="nc bnc" id="L168" title="All 2 branches missed.">			else if (s.startsWith(&quot;nodesep&quot;))</span>
-<span class="nc" id="L169">				sb.append(&quot;nodesep=&quot; + nodesepInches + &quot;;&quot;);</span>
+<span class="fc bfc" id="L173" title="All 2 branches covered.">		for (String s : dotStrings) {</span>
+<span class="fc bfc" id="L174" title="All 2 branches covered.">			if (s.startsWith(&quot;ranksep&quot;))</span>
+<span class="fc" id="L175">				sb.append(&quot;ranksep=&quot; + ranksepInches + &quot;;&quot;);</span>
+<span class="pc bpc" id="L176" title="1 of 2 branches missed.">			else if (s.startsWith(&quot;nodesep&quot;))</span>
+<span class="fc" id="L177">				sb.append(&quot;nodesep=&quot; + nodesepInches + &quot;;&quot;);</span>
 			else
-<span class="nc" id="L171">				sb.append(s);</span>
+<span class="nc" id="L179">				sb.append(s);</span>
 
-<span class="nc" id="L173">			SvekUtils.println(sb);</span>
+<span class="fc" id="L181">			SvekUtils.println(sb);</span>
 		}
-<span class="nc bnc" id="L175" title="All 2 branches missed.">		if (newrank) {</span>
-<span class="nc" id="L176">			sb.append(&quot;newrank=true;&quot;);</span>
-<span class="nc" id="L177">			SvekUtils.println(sb);</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">		if (newrank) {</span>
+<span class="fc" id="L184">			sb.append(&quot;newrank=true;&quot;);</span>
+<span class="fc" id="L185">			SvekUtils.println(sb);</span>
 		}
-<span class="nc" id="L179">		sb.append(&quot;remincross=true;&quot;);</span>
-<span class="nc" id="L180">		SvekUtils.println(sb);</span>
-<span class="nc" id="L181">		sb.append(&quot;searchsize=500;&quot;);</span>
-<span class="nc" id="L182">		SvekUtils.println(sb);</span>
+<span class="fc" id="L187">		sb.append(&quot;remincross=true;&quot;);</span>
+<span class="fc" id="L188">		SvekUtils.println(sb);</span>
+<span class="fc" id="L189">		sb.append(&quot;searchsize=500;&quot;);</span>
+<span class="fc" id="L190">		SvekUtils.println(sb);</span>
 		// if (OptionFlags.USE_COMPOUND) {
 		// sb.append(&quot;compound=true;&quot;);
 		// SvekUtils.println(sb);
 		// }
 
-<span class="nc" id="L188">		final DotSplines dotSplines = skinParam.getDotSplines();</span>
-<span class="nc bnc" id="L189" title="All 2 branches missed.">		if (dotSplines == DotSplines.POLYLINE) {</span>
-<span class="nc" id="L190">			sb.append(&quot;splines=polyline;&quot;);</span>
-<span class="nc" id="L191">			SvekUtils.println(sb);</span>
-<span class="nc bnc" id="L192" title="All 2 branches missed.">		} else if (dotSplines == DotSplines.ORTHO) {</span>
-<span class="nc" id="L193">			sb.append(&quot;splines=ortho;&quot;);</span>
-<span class="nc" id="L194">			sb.append(&quot;forcelabels=true;&quot;);</span>
-<span class="nc" id="L195">			SvekUtils.println(sb);</span>
+<span class="fc" id="L196">		final DotSplines dotSplines = skinParam.getDotSplines();</span>
+<span class="pc bpc" id="L197" title="1 of 2 branches missed.">		if (dotSplines == DotSplines.POLYLINE) {</span>
+<span class="nc" id="L198">			sb.append(&quot;splines=polyline;&quot;);</span>
+<span class="nc" id="L199">			SvekUtils.println(sb);</span>
+<span class="fc bfc" id="L200" title="All 2 branches covered.">		} else if (dotSplines == DotSplines.ORTHO) {</span>
+<span class="fc" id="L201">			sb.append(&quot;splines=ortho;&quot;);</span>
+<span class="fc" id="L202">			sb.append(&quot;forcelabels=true;&quot;);</span>
+<span class="fc" id="L203">			SvekUtils.println(sb);</span>
 		}
 
-<span class="nc bnc" id="L198" title="All 2 branches missed.">		if (skinParam.getRankdir() == Rankdir.LEFT_TO_RIGHT) {</span>
-<span class="nc" id="L199">			sb.append(&quot;rankdir=LR;&quot;);</span>
-<span class="nc" id="L200">			SvekUtils.println(sb);</span>
+<span class="fc bfc" id="L206" title="All 2 branches covered.">		if (skinParam.getRankdir() == Rankdir.LEFT_TO_RIGHT) {</span>
+<span class="fc" id="L207">			sb.append(&quot;rankdir=LR;&quot;);</span>
+<span class="fc" id="L208">			SvekUtils.println(sb);</span>
 		}
 
-<span class="nc" id="L203">		manageMinMaxCluster(sb);</span>
+<span class="fc" id="L211">		manageMinMaxCluster(sb);</span>
 
-<span class="nc bnc" id="L205" title="All 2 branches missed.">		if (root.diagram.getPragma().isTrue(PragmaKey.KERMOR)) {</span>
-<span class="nc bnc" id="L206" title="All 2 branches missed.">			for (SvekEdge line : getBibliotekon().lines0())</span>
-<span class="nc" id="L207">				line.appendLine(getGraphvizVersion(), sb, dotMode, dotSplines);</span>
-<span class="nc bnc" id="L208" title="All 2 branches missed.">			for (SvekEdge line : getBibliotekon().lines1())</span>
-<span class="nc" id="L209">				line.appendLine(getGraphvizVersion(), sb, dotMode, dotSplines);</span>
+<span class="pc bpc" id="L213" title="1 of 2 branches missed.">		if (root.diagram.getPragma().isTrue(PragmaKey.KERMOR)) {</span>
+<span class="nc bnc" id="L214" title="All 2 branches missed.">			for (SvekEdge line : getBibliotekon().lines0())</span>
+<span class="nc" id="L215">				line.appendLine(getGraphvizVersion(), sb, dotMode, dotSplines);</span>
+<span class="nc bnc" id="L216" title="All 2 branches missed.">			for (SvekEdge line : getBibliotekon().lines1())</span>
+<span class="nc" id="L217">				line.appendLine(getGraphvizVersion(), sb, dotMode, dotSplines);</span>
 
-<span class="nc" id="L211">			root.printCluster3_forKermor(sb, getBibliotekon().allLines(), stringBounder, dotMode, getGraphvizVersion(),</span>
+<span class="nc" id="L219">			root.printCluster3_forKermor(sb, getBibliotekon().allLines(), stringBounder, dotMode, getGraphvizVersion(),</span>
 					diagramType);
 
 		} else {
-<span class="nc" id="L215">			root.printCluster1(sb, getBibliotekon().allLines(), stringBounder);</span>
+<span class="fc" id="L223">			root.printCluster1(sb, getBibliotekon().allLines(), stringBounder);</span>
 
-<span class="nc bnc" id="L217" title="All 2 branches missed.">			for (SvekEdge line : getBibliotekon().lines0())</span>
-<span class="nc" id="L218">				line.appendLine(getGraphvizVersion(), sb, dotMode, dotSplines);</span>
+<span class="fc bfc" id="L225" title="All 2 branches covered.">			for (SvekEdge line : getBibliotekon().lines0())</span>
+<span class="fc" id="L226">				line.appendLine(getGraphvizVersion(), sb, dotMode, dotSplines);</span>
 
-<span class="nc" id="L220">			root.printCluster2(sb, getBibliotekon().allLines(), stringBounder, dotMode, getGraphvizVersion(),</span>
+<span class="fc" id="L228">			root.printCluster2(sb, getBibliotekon().allLines(), stringBounder, dotMode, getGraphvizVersion(),</span>
 					diagramType);
 
-<span class="nc bnc" id="L223" title="All 2 branches missed.">			for (SvekEdge line : getBibliotekon().lines1())</span>
-<span class="nc" id="L224">				line.appendLine(getGraphvizVersion(), sb, dotMode, dotSplines);</span>
+<span class="fc bfc" id="L231" title="All 2 branches covered.">			for (SvekEdge line : getBibliotekon().lines1())</span>
+<span class="fc" id="L232">				line.appendLine(getGraphvizVersion(), sb, dotMode, dotSplines);</span>
 
 		}
 
-<span class="nc" id="L228">		SvekUtils.println(sb);</span>
-<span class="nc" id="L229">		sb.append(&quot;}&quot;);</span>
+<span class="fc" id="L236">		SvekUtils.println(sb);</span>
+<span class="fc" id="L237">		sb.append(&quot;}&quot;);</span>
 
-<span class="nc" id="L231">		return sb.toString();</span>
+<span class="fc" id="L239">		return sb.toString();</span>
 	}
 
 	private void manageMinMaxCluster(final StringBuilder sb) {
-<span class="nc" id="L235">		final List&lt;String&gt; minPointCluster = new ArrayList&lt;&gt;();</span>
-<span class="nc" id="L236">		final List&lt;String&gt; maxPointCluster = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L237" title="All 2 branches missed.">		for (Cluster cluster : getBibliotekon().allCluster()) {</span>
-<span class="nc" id="L238">			final String minPoint = cluster.getMinPoint(diagramType);</span>
-<span class="nc bnc" id="L239" title="All 2 branches missed.">			if (minPoint != null)</span>
-<span class="nc" id="L240">				minPointCluster.add(minPoint);</span>
+<span class="fc" id="L243">		final List&lt;String&gt; minPointCluster = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L244">		final List&lt;String&gt; maxPointCluster = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L245" title="All 2 branches covered.">		for (Cluster cluster : getBibliotekon().allCluster()) {</span>
+<span class="fc" id="L246">			final String minPoint = cluster.getMinPoint(diagramType);</span>
+<span class="pc bpc" id="L247" title="1 of 2 branches missed.">			if (minPoint != null)</span>
+<span class="nc" id="L248">				minPointCluster.add(minPoint);</span>
 
-<span class="nc" id="L242">			final String maxPoint = cluster.getMaxPoint(diagramType);</span>
-<span class="nc bnc" id="L243" title="All 2 branches missed.">			if (maxPoint != null)</span>
-<span class="nc" id="L244">				maxPointCluster.add(maxPoint);</span>
+<span class="fc" id="L250">			final String maxPoint = cluster.getMaxPoint(diagramType);</span>
+<span class="pc bpc" id="L251" title="1 of 2 branches missed.">			if (maxPoint != null)</span>
+<span class="nc" id="L252">				maxPointCluster.add(maxPoint);</span>
 
-<span class="nc" id="L246">		}</span>
-<span class="nc bnc" id="L247" title="All 2 branches missed.">		if (minPointCluster.size() &gt; 0) {</span>
-<span class="nc" id="L248">			sb.append(&quot;{rank=min;&quot;);</span>
-<span class="nc bnc" id="L249" title="All 2 branches missed.">			for (String s : minPointCluster) {</span>
-<span class="nc" id="L250">				sb.append(s);</span>
-<span class="nc" id="L251">				sb.append(&quot; [shape=point,width=.01,label=\&quot;\&quot;]&quot;);</span>
-<span class="nc" id="L252">				sb.append(&quot;;&quot;);</span>
-<span class="nc" id="L253">			}</span>
-<span class="nc" id="L254">			sb.append(&quot;}&quot;);</span>
-<span class="nc" id="L255">			SvekUtils.println(sb);</span>
+<span class="fc" id="L254">		}</span>
+<span class="pc bpc" id="L255" title="1 of 2 branches missed.">		if (minPointCluster.size() &gt; 0) {</span>
+<span class="nc" id="L256">			sb.append(&quot;{rank=min;&quot;);</span>
+<span class="nc bnc" id="L257" title="All 2 branches missed.">			for (String s : minPointCluster) {</span>
+<span class="nc" id="L258">				sb.append(s);</span>
+<span class="nc" id="L259">				sb.append(&quot; [shape=point,width=.01,label=\&quot;\&quot;]&quot;);</span>
+<span class="nc" id="L260">				sb.append(&quot;;&quot;);</span>
+<span class="nc" id="L261">			}</span>
+<span class="nc" id="L262">			sb.append(&quot;}&quot;);</span>
+<span class="nc" id="L263">			SvekUtils.println(sb);</span>
 		}
-<span class="nc bnc" id="L257" title="All 2 branches missed.">		if (maxPointCluster.size() &gt; 0) {</span>
-<span class="nc" id="L258">			sb.append(&quot;{rank=max;&quot;);</span>
-<span class="nc bnc" id="L259" title="All 2 branches missed.">			for (String s : maxPointCluster) {</span>
-<span class="nc" id="L260">				sb.append(s);</span>
-<span class="nc" id="L261">				sb.append(&quot; [shape=point,width=.01,label=\&quot;\&quot;]&quot;);</span>
-<span class="nc" id="L262">				sb.append(&quot;;&quot;);</span>
-<span class="nc" id="L263">			}</span>
-<span class="nc" id="L264">			sb.append(&quot;}&quot;);</span>
-<span class="nc" id="L265">			SvekUtils.println(sb);</span>
+<span class="pc bpc" id="L265" title="1 of 2 branches missed.">		if (maxPointCluster.size() &gt; 0) {</span>
+<span class="nc" id="L266">			sb.append(&quot;{rank=max;&quot;);</span>
+<span class="nc bnc" id="L267" title="All 2 branches missed.">			for (String s : maxPointCluster) {</span>
+<span class="nc" id="L268">				sb.append(s);</span>
+<span class="nc" id="L269">				sb.append(&quot; [shape=point,width=.01,label=\&quot;\&quot;]&quot;);</span>
+<span class="nc" id="L270">				sb.append(&quot;;&quot;);</span>
+<span class="nc" id="L271">			}</span>
+<span class="nc" id="L272">			sb.append(&quot;}&quot;);</span>
+<span class="nc" id="L273">			SvekUtils.println(sb);</span>
 		}
-<span class="nc" id="L267">	}</span>
+<span class="fc" id="L275">	}</span>
 
 	private int getMinRankSep() {
-<span class="nc bnc" id="L270" title="All 2 branches missed.">		if (diagramType == DiagramType.ACTIVITY) {</span>
+<span class="pc bpc" id="L278" title="1 of 2 branches missed.">		if (diagramType == DiagramType.ACTIVITY) {</span>
 			// return 29;
-<span class="nc" id="L272">			return 40;</span>
+<span class="nc" id="L280">			return 40;</span>
 		}
-<span class="nc bnc" id="L274" title="All 2 branches missed.">		if (root.diagram.getPragma().isTrue(PragmaKey.KERMOR))</span>
-<span class="nc" id="L275">			return 40;</span>
-<span class="nc" id="L276">		return 60;</span>
+<span class="pc bpc" id="L282" title="1 of 2 branches missed.">		if (root.diagram.getPragma().isTrue(PragmaKey.KERMOR))</span>
+<span class="nc" id="L283">			return 40;</span>
+<span class="fc" id="L284">		return 60;</span>
 	}
 
 	private int getMinNodeSep() {
-<span class="nc bnc" id="L280" title="All 2 branches missed.">		if (diagramType == DiagramType.ACTIVITY) {</span>
+<span class="pc bpc" id="L288" title="1 of 2 branches missed.">		if (diagramType == DiagramType.ACTIVITY) {</span>
 			// return 15;
-<span class="nc" id="L282">			return 20;</span>
+<span class="nc" id="L290">			return 20;</span>
 		}
-<span class="nc" id="L284">		return 35;</span>
+<span class="fc" id="L292">		return 35;</span>
 	}
 
 	private GraphvizVersion graphvizVersion;
 
-	public GraphvizVersion getGraphvizVersion() {
-<span class="nc bnc" id="L290" title="All 2 branches missed.">		if (TeaVM.isTeaVM())</span>
-<span class="nc" id="L291">			return null;</span>
-		else {
-<span class="nc bnc" id="L293" title="All 2 branches missed.">			if (graphvizVersion == null)</span>
-<span class="nc" id="L294">				graphvizVersion = getGraphvizVersionInternal();</span>
+	/**
+	 * Fixes the Graphviz version the DOT text is written for, instead of asking
+	 * the dot executable for it: with it, building the DOT text runs nothing.
+	 */
+	public void setGraphvizVersion(GraphvizVersion graphvizVersion) {
+<span class="fc" id="L302">		this.graphvizVersion = graphvizVersion;</span>
+<span class="fc" id="L303">	}</span>
 
-<span class="nc" id="L296">			return graphvizVersion;</span>
+	public GraphvizVersion getGraphvizVersion() {
+<span class="pc bpc" id="L306" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM())</span>
+<span class="nc" id="L307">			return null;</span>
+		else {
+<span class="pc bpc" id="L309" title="1 of 2 branches missed.">			if (graphvizVersion == null)</span>
+<span class="nc" id="L310">				graphvizVersion = getGraphvizVersionInternal();</span>
+
+<span class="fc" id="L312">			return graphvizVersion;</span>
 		}
 	}
 
 	private GraphvizVersion getGraphvizVersionInternal() {
-<span class="nc bnc" id="L301" title="All 2 branches missed.">		if (TeaVM.isTeaVM())</span>
-<span class="nc" id="L302">			return null;</span>
+<span class="nc bnc" id="L317" title="All 2 branches missed.">		if (TeaVM.isTeaVM())</span>
+<span class="nc" id="L318">			return null;</span>
 		else {
-<span class="nc" id="L304">			final Graphviz graphviz = GraphvizRuntimeEnvironment.getInstance().create(skinParam, &quot;foo;&quot;, &quot;svg&quot;);</span>
-<span class="nc bnc" id="L305" title="All 2 branches missed.">			if (graphviz instanceof GraphvizJs)</span>
-<span class="nc" id="L306">				return GraphvizJs.getGraphvizVersion(false);</span>
+<span class="nc" id="L320">			final Graphviz graphviz = GraphvizRuntimeEnvironment.getInstance().create(skinParam, &quot;foo;&quot;, &quot;svg&quot;);</span>
+<span class="nc bnc" id="L321" title="All 2 branches missed.">			if (graphviz instanceof GraphvizJs)</span>
+<span class="nc" id="L322">				return GraphvizJs.getGraphvizVersion(false);</span>
 
-<span class="nc" id="L308">			final File f = graphviz.getDotExe();</span>
-<span class="nc" id="L309">			return GraphvizRuntimeEnvironment.getInstance().getVersion(f);</span>
+<span class="nc" id="L324">			final File f = graphviz.getDotExe();</span>
+<span class="nc" id="L325">			return GraphvizRuntimeEnvironment.getInstance().getVersion(f);</span>
 		}
 	}
 
 	public String getSvg(StringBounder stringBounder, DotMode dotMode, BaseFile basefile, String[] dotOptions)
 			throws IOException {
-<span class="nc" id="L315">		String dotString = createDotString(stringBounder, dotMode, dotOptions);</span>
+<span class="nc" id="L331">		String dotString = createDotString(stringBounder, dotMode, dotOptions);</span>
 
-<span class="nc bnc" id="L317" title="All 2 branches missed.">		if (TeaVM.isC())</span>
-<span class="nc" id="L318">			throw new IOException(&quot;Graphviz is not available in the TeaVM C build&quot;);</span>
+<span class="nc bnc" id="L333" title="All 2 branches missed.">		if (TeaVM.isC())</span>
+<span class="nc" id="L334">			throw new IOException(&quot;Graphviz is not available in the TeaVM C build&quot;);</span>
 
-<span class="nc bnc" id="L320" title="All 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
+<span class="nc bnc" id="L336" title="All 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
 			// Surface layout-engine failures (e.g. viz-global.js not loaded) as an
 			// IOException so GraphvizImageBuilder turns them into a crash report
 			// image instead of an uncaught exception escaping the render call.
 			// ::revert when JAVA8
 			try {
-<span class="nc" id="L326">				return net.sourceforge.plantuml.teavm.js.GraphVizEngineJs.renderDotToSvg(dotString);</span>
-<span class="nc" id="L327">			} catch (RuntimeException e) {</span>
-<span class="nc" id="L328">				throw new IOException(e.getMessage(), e);</span>
+<span class="nc" id="L342">				return net.sourceforge.plantuml.teavm.js.GraphVizEngineJs.renderDotToSvg(dotString);</span>
+<span class="nc" id="L343">			} catch (RuntimeException e) {</span>
+<span class="nc" id="L344">				throw new IOException(e.getMessage(), e);</span>
 			}
 			// return null;
 			// ::done
 		} else {
 
-<span class="nc bnc" id="L334" title="All 2 branches missed.">			if (basefile != null) {</span>
-<span class="nc" id="L335">				final SFile f = basefile.getTraceFile(&quot;svek.dot&quot;);</span>
-<span class="nc" id="L336">				SvekUtils.traceString(f, dotString);</span>
+<span class="nc bnc" id="L350" title="All 2 branches missed.">			if (basefile != null) {</span>
+<span class="nc" id="L351">				final SFile f = basefile.getTraceFile(&quot;svek.dot&quot;);</span>
+<span class="nc" id="L352">				SvekUtils.traceString(f, dotString);</span>
 			}
 
-<span class="nc" id="L339">			Graphviz graphviz = GraphvizRuntimeEnvironment.getInstance().create(skinParam, dotString, &quot;svg&quot;);</span>
-<span class="nc" id="L340">			ByteArrayOutputStream baos = new ByteArrayOutputStream();</span>
+<span class="nc" id="L355">			Graphviz graphviz = GraphvizRuntimeEnvironment.getInstance().create(skinParam, dotString, &quot;svg&quot;);</span>
+<span class="nc" id="L356">			ByteArrayOutputStream baos = new ByteArrayOutputStream();</span>
 			try {
-<span class="nc" id="L342">				final ProcessState state = graphviz.createFile3(baos);</span>
-<span class="nc" id="L343">				baos.close();</span>
-<span class="nc bnc" id="L344" title="All 2 branches missed.">				if (state.differs(ProcessState.TERMINATED_OK()))</span>
-<span class="nc" id="L345">					throw new IllegalStateException(&quot;Timeout4 &quot; + state, state.getCause());</span>
+<span class="nc" id="L358">				final ProcessState state = graphviz.createFile3(baos);</span>
+<span class="nc" id="L359">				baos.close();</span>
+<span class="nc bnc" id="L360" title="All 2 branches missed.">				if (state.differs(ProcessState.TERMINATED_OK()))</span>
+<span class="nc" id="L361">					throw new IllegalStateException(&quot;Timeout4 &quot; + state, state.getCause());</span>
 
-<span class="nc" id="L347">			} catch (GraphvizJsRuntimeException e) {</span>
-<span class="nc" id="L348">				System.err.println(&quot;GraphvizJsRuntimeException&quot;);</span>
-<span class="nc" id="L349">				graphvizVersion = GraphvizJs.getGraphvizVersion(true);</span>
-<span class="nc" id="L350">				dotString = createDotString(stringBounder, dotMode, dotOptions);</span>
-<span class="nc" id="L351">				graphviz = GraphvizRuntimeEnvironment.getInstance().create(skinParam, dotString, &quot;svg&quot;);</span>
-<span class="nc" id="L352">				baos = new ByteArrayOutputStream();</span>
-<span class="nc" id="L353">				final ProcessState state = graphviz.createFile3(baos);</span>
-<span class="nc" id="L354">				baos.close();</span>
-<span class="nc bnc" id="L355" title="All 2 branches missed.">				if (state.differs(ProcessState.TERMINATED_OK()))</span>
-<span class="nc" id="L356">					throw new IllegalStateException(&quot;Timeout4 &quot; + state, state.getCause());</span>
+<span class="nc" id="L363">			} catch (GraphvizJsRuntimeException e) {</span>
+<span class="nc" id="L364">				System.err.println(&quot;GraphvizJsRuntimeException&quot;);</span>
+<span class="nc" id="L365">				graphvizVersion = GraphvizJs.getGraphvizVersion(true);</span>
+<span class="nc" id="L366">				dotString = createDotString(stringBounder, dotMode, dotOptions);</span>
+<span class="nc" id="L367">				graphviz = GraphvizRuntimeEnvironment.getInstance().create(skinParam, dotString, &quot;svg&quot;);</span>
+<span class="nc" id="L368">				baos = new ByteArrayOutputStream();</span>
+<span class="nc" id="L369">				final ProcessState state = graphviz.createFile3(baos);</span>
+<span class="nc" id="L370">				baos.close();</span>
+<span class="nc bnc" id="L371" title="All 2 branches missed.">				if (state.differs(ProcessState.TERMINATED_OK()))</span>
+<span class="nc" id="L372">					throw new IllegalStateException(&quot;Timeout4 &quot; + state, state.getCause());</span>
 
-<span class="nc" id="L358">			}</span>
-<span class="nc" id="L359">			final byte[] result = baos.toByteArray();</span>
-<span class="nc" id="L360">			final String s = new String(result, UTF_8);</span>
+<span class="nc" id="L374">			}</span>
+<span class="nc" id="L375">			final byte[] result = baos.toByteArray();</span>
+<span class="nc" id="L376">			final String s = new String(result, UTF_8);</span>
 
-<span class="nc bnc" id="L362" title="All 2 branches missed.">			if (basefile != null) {</span>
-<span class="nc" id="L363">				final SFile f = basefile.getTraceFile(&quot;svek.svg&quot;);</span>
-<span class="nc" id="L364">				SvekUtils.traceString(f, s);</span>
+<span class="nc bnc" id="L378" title="All 2 branches missed.">			if (basefile != null) {</span>
+<span class="nc" id="L379">				final SFile f = basefile.getTraceFile(&quot;svek.svg&quot;);</span>
+<span class="nc" id="L380">				SvekUtils.traceString(f, s);</span>
 			}
 
-<span class="nc" id="L367">			return s;</span>
+<span class="nc" id="L383">			return s;</span>
 		}
 	}
 
 	public boolean illegalDotExe() {
-<span class="nc bnc" id="L372" title="All 2 branches missed.">		if (TeaVM.isTeaVM())</span>
-<span class="nc" id="L373">			return false;</span>
-<span class="nc" id="L374">		final Graphviz graphviz = GraphvizRuntimeEnvironment.getInstance().create(skinParam, &quot;svg&quot;);</span>
-<span class="nc bnc" id="L375" title="All 2 branches missed.">		if (graphviz instanceof GraphvizJs)</span>
-<span class="nc" id="L376">			return false;</span>
+<span class="nc bnc" id="L388" title="All 2 branches missed.">		if (TeaVM.isTeaVM())</span>
+<span class="nc" id="L389">			return false;</span>
+<span class="nc" id="L390">		final Graphviz graphviz = GraphvizRuntimeEnvironment.getInstance().create(skinParam, &quot;svg&quot;);</span>
+<span class="nc bnc" id="L391" title="All 2 branches missed.">		if (graphviz instanceof GraphvizJs)</span>
+<span class="nc" id="L392">			return false;</span>
 
-<span class="nc" id="L378">		final File dotExe = graphviz.getDotExe();</span>
-<span class="nc bnc" id="L379" title="All 6 branches missed.">		return dotExe == null || dotExe.isFile() == false || dotExe.canRead() == false;</span>
+<span class="nc" id="L394">		final File dotExe = graphviz.getDotExe();</span>
+<span class="nc bnc" id="L395" title="All 6 branches missed.">		return dotExe == null || dotExe.isFile() == false || dotExe.canRead() == false;</span>
 	}
 
 	public File getDotExe() {
-<span class="nc bnc" id="L383" title="All 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
-<span class="nc" id="L384">			final Graphviz graphviz = GraphvizRuntimeEnvironment.getInstance().create(skinParam, &quot;svg&quot;);</span>
-<span class="nc" id="L385">			return graphviz.getDotExe();</span>
+<span class="nc bnc" id="L399" title="All 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
+<span class="nc" id="L400">			final Graphviz graphviz = GraphvizRuntimeEnvironment.getInstance().create(skinParam, &quot;svg&quot;);</span>
+<span class="nc" id="L401">			return graphviz.getDotExe();</span>
 		} else {
-<span class="nc" id="L387">			throw new UnsupportedOperationException(&quot;TEAVM777&quot;);</span>
+<span class="nc" id="L403">			throw new UnsupportedOperationException(&quot;TEAVM777&quot;);</span>
 		}
 	}
 
-<span class="nc" id="L391">	private static final Pattern pGraph = Pattern.compile(&quot;(?m)\\&lt;svg\\s+width=\&quot;(\\d+)pt\&quot;\\s+height=\&quot;(\\d+)pt\&quot;&quot;);</span>
+<span class="fc" id="L407">	private static final Pattern pGraph = Pattern.compile(&quot;(?m)\\&lt;svg\\s+width=\&quot;(\\d+)pt\&quot;\\s+height=\&quot;(\\d+)pt\&quot;&quot;);</span>
 
 	public void solve(final String svg) throws IOException, InterruptedException {
-<span class="nc bnc" id="L394" title="All 2 branches missed.">		if (svg.length() == 0)</span>
-<span class="nc" id="L395">			throw new EmptySvgException();</span>
+<span class="nc bnc" id="L410" title="All 2 branches missed.">		if (svg.length() == 0)</span>
+<span class="nc" id="L411">			throw new EmptySvgException();</span>
 
-<span class="nc" id="L397">		final Matcher mGraph = pGraph.matcher(svg);</span>
-<span class="nc bnc" id="L398" title="All 2 branches missed.">		if (mGraph.find() == false)</span>
-<span class="nc" id="L399">			throw new IllegalStateException();</span>
+<span class="nc" id="L413">		final Matcher mGraph = pGraph.matcher(svg);</span>
+<span class="nc bnc" id="L414" title="All 2 branches missed.">		if (mGraph.find() == false)</span>
+<span class="nc" id="L415">			throw new IllegalStateException();</span>
 
-<span class="nc" id="L401">		final int fullHeight = Integer.parseInt(mGraph.group(2));</span>
+<span class="nc" id="L417">		final int fullHeight = Integer.parseInt(mGraph.group(2));</span>
 
-<span class="nc" id="L403">		final Point2DFunction move = new YDelta(fullHeight);</span>
-<span class="nc" id="L404">		final SvgResult svgResult = new SvgResult(svg, move);</span>
-<span class="nc bnc" id="L405" title="All 2 branches missed.">		for (SvekNode node : getBibliotekon().allNodes()) {</span>
-<span class="nc" id="L406">			int idx = svg.indexOf(&quot;&lt;title&gt;&quot; + node.getUid() + &quot;&lt;/title&gt;&quot;);</span>
-<span class="nc bnc" id="L407" title="All 2 branches missed.">			if (idx == -1)</span>
-<span class="nc" id="L408">				throw new IllegalStateException(&quot;Graphviz did not lay out node &quot; + node.getUid());</span>
-<span class="nc bnc" id="L409" title="All 4 branches missed.">			if (node.getType() == ShapeType.RECTANGLE || node.getType() == ShapeType.RECTANGLE_HTML_FOR_PORTS</span>
-<span class="nc bnc" id="L410" title="All 4 branches missed.">					|| node.getType() == ShapeType.RECTANGLE_WITH_CIRCLE_INSIDE || node.getType() == ShapeType.FOLDER</span>
-<span class="nc bnc" id="L411" title="All 4 branches missed.">					|| node.getType() == ShapeType.DIAMOND || node.getType() == ShapeType.RECTANGLE_PORT) {</span>
-<span class="nc" id="L412">				final List&lt;XPoint2D&gt; points = svgResult.substring(idx).extractList(SvgResult.POINTS_EQUALS);</span>
-<span class="nc" id="L413">				final XPoint2D min = SvekUtils.getMinXY(points);</span>
-<span class="nc" id="L414">				node.moveDelta(min.getX(), min.getY());</span>
-<span class="nc bnc" id="L415" title="All 2 branches missed.">			} else if (node.getType() == ShapeType.ROUND_RECTANGLE) {</span>
-<span class="nc" id="L416">				final int idx2 = svg.indexOf(&quot;d=\&quot;&quot;, idx + 1);</span>
-<span class="nc" id="L417">				idx = svg.indexOf(&quot;points=\&quot;&quot;, idx + 1);</span>
-				final List&lt;XPoint2D&gt; points;
-<span class="nc bnc" id="L419" title="All 6 branches missed.">				if (idx2 != -1 &amp;&amp; (idx == -1 || idx2 &lt; idx)) {</span>
-					// GraphViz 2.30
-<span class="nc" id="L421">					points = svgResult.substring(idx2).extractList(SvgResult.D_EQUALS);</span>
-				} else {
-<span class="nc" id="L423">					points = svgResult.substring(idx).extractList(SvgResult.POINTS_EQUALS);</span>
-<span class="nc bnc" id="L424" title="All 2 branches missed.">					for (int i = 0; i &lt; 3; i++) {</span>
-<span class="nc" id="L425">						idx = svg.indexOf(&quot;points=\&quot;&quot;, idx + 1);</span>
-<span class="nc" id="L426">						points.addAll(svgResult.substring(idx).extractList(SvgResult.POINTS_EQUALS));</span>
-					}
-				}
+<span class="nc" id="L419">		final Point2DFunction move = new YDelta(fullHeight);</span>
+<span class="nc" id="L420">		final SvgResult svgResult = new SvgResult(svg, move);</span>
+<span class="nc bnc" id="L421" title="All 2 branches missed.">		for (SvekNode node : getBibliotekon().allNodes()) {</span>
+<span class="nc" id="L422">			int idx = svg.indexOf(&quot;&lt;title&gt;&quot; + node.getUid() + &quot;&lt;/title&gt;&quot;);</span>
+<span class="nc bnc" id="L423" title="All 2 branches missed.">			if (idx == -1)</span>
+<span class="nc" id="L424">				throw new IllegalStateException(&quot;Graphviz did not lay out node &quot; + node.getUid());</span>
+<span class="nc bnc" id="L425" title="All 4 branches missed.">			if (node.getType() == ShapeType.RECTANGLE || node.getType() == ShapeType.RECTANGLE_HTML_FOR_PORTS</span>
+<span class="nc bnc" id="L426" title="All 4 branches missed.">					|| node.getType() == ShapeType.RECTANGLE_WITH_CIRCLE_INSIDE || node.getType() == ShapeType.FOLDER</span>
+<span class="nc bnc" id="L427" title="All 4 branches missed.">					|| node.getType() == ShapeType.DIAMOND || node.getType() == ShapeType.RECTANGLE_PORT) {</span>
+<span class="nc" id="L428">				final List&lt;XPoint2D&gt; points = svgResult.substring(idx).extractList(SvgResult.POINTS_EQUALS);</span>
 <span class="nc" id="L429">				final XPoint2D min = SvekUtils.getMinXY(points);</span>
 <span class="nc" id="L430">				node.moveDelta(min.getX(), min.getY());</span>
-<span class="nc bnc" id="L431" title="All 4 branches missed.">			} else if (node.getType() == ShapeType.OCTAGON || node.getType() == ShapeType.HEXAGON) {</span>
-<span class="nc" id="L432">				idx = svg.indexOf(&quot;points=\&quot;&quot;, idx + 1);</span>
-<span class="nc" id="L433">				final int starting = idx;</span>
-<span class="nc" id="L434">				final List&lt;XPoint2D&gt; points = svgResult.substring(starting).extractList(SvgResult.POINTS_EQUALS);</span>
-<span class="nc" id="L435">				final XPoint2D min = SvekUtils.getMinXY(points);</span>
+<span class="nc bnc" id="L431" title="All 2 branches missed.">			} else if (node.getType() == ShapeType.ROUND_RECTANGLE) {</span>
+<span class="nc" id="L432">				final int idx2 = svg.indexOf(&quot;d=\&quot;&quot;, idx + 1);</span>
+<span class="nc" id="L433">				idx = svg.indexOf(&quot;points=\&quot;&quot;, idx + 1);</span>
+				final List&lt;XPoint2D&gt; points;
+<span class="nc bnc" id="L435" title="All 6 branches missed.">				if (idx2 != -1 &amp;&amp; (idx == -1 || idx2 &lt; idx)) {</span>
+					// GraphViz 2.30
+<span class="nc" id="L437">					points = svgResult.substring(idx2).extractList(SvgResult.D_EQUALS);</span>
+				} else {
+<span class="nc" id="L439">					points = svgResult.substring(idx).extractList(SvgResult.POINTS_EQUALS);</span>
+<span class="nc bnc" id="L440" title="All 2 branches missed.">					for (int i = 0; i &lt; 3; i++) {</span>
+<span class="nc" id="L441">						idx = svg.indexOf(&quot;points=\&quot;&quot;, idx + 1);</span>
+<span class="nc" id="L442">						points.addAll(svgResult.substring(idx).extractList(SvgResult.POINTS_EQUALS));</span>
+					}
+				}
+<span class="nc" id="L445">				final XPoint2D min = SvekUtils.getMinXY(points);</span>
+<span class="nc" id="L446">				node.moveDelta(min.getX(), min.getY());</span>
+<span class="nc bnc" id="L447" title="All 4 branches missed.">			} else if (node.getType() == ShapeType.OCTAGON || node.getType() == ShapeType.HEXAGON) {</span>
+<span class="nc" id="L448">				idx = svg.indexOf(&quot;points=\&quot;&quot;, idx + 1);</span>
+<span class="nc" id="L449">				final int starting = idx;</span>
+<span class="nc" id="L450">				final List&lt;XPoint2D&gt; points = svgResult.substring(starting).extractList(SvgResult.POINTS_EQUALS);</span>
+<span class="nc" id="L451">				final XPoint2D min = SvekUtils.getMinXY(points);</span>
 				// corner1.manage(minX, minY);
-<span class="nc" id="L437">				node.moveDelta(min.getX(), min.getY());</span>
-<span class="nc" id="L438">				node.setPolygon(min.getX(), min.getY(), points);</span>
-<span class="nc bnc" id="L439" title="All 4 branches missed.">			} else if (node.getType() == ShapeType.CIRCLE || node.getType() == ShapeType.OVAL) {</span>
-<span class="nc" id="L440">				final double cx = SvekUtils.getValue(svg, idx, &quot;cx&quot;);</span>
-<span class="nc" id="L441">				final double cy = SvekUtils.getValue(svg, idx, &quot;cy&quot;) + fullHeight;</span>
-<span class="nc" id="L442">				final double rx = SvekUtils.getValue(svg, idx, &quot;rx&quot;);</span>
-<span class="nc" id="L443">				final double ry = SvekUtils.getValue(svg, idx, &quot;ry&quot;);</span>
-<span class="nc" id="L444">				node.moveDelta(cx - rx, cy - ry);</span>
-<span class="nc" id="L445">			} else {</span>
-<span class="nc" id="L446">				throw new IllegalStateException(node.getType().toString() + &quot; &quot; + node.getUid());</span>
+<span class="nc" id="L453">				node.moveDelta(min.getX(), min.getY());</span>
+<span class="nc" id="L454">				node.setPolygon(min.getX(), min.getY(), points);</span>
+<span class="nc bnc" id="L455" title="All 4 branches missed.">			} else if (node.getType() == ShapeType.CIRCLE || node.getType() == ShapeType.OVAL) {</span>
+<span class="nc" id="L456">				final double cx = SvekUtils.getValue(svg, idx, &quot;cx&quot;);</span>
+<span class="nc" id="L457">				final double cy = SvekUtils.getValue(svg, idx, &quot;cy&quot;) + fullHeight;</span>
+<span class="nc" id="L458">				final double rx = SvekUtils.getValue(svg, idx, &quot;rx&quot;);</span>
+<span class="nc" id="L459">				final double ry = SvekUtils.getValue(svg, idx, &quot;ry&quot;);</span>
+<span class="nc" id="L460">				node.moveDelta(cx - rx, cy - ry);</span>
+<span class="nc" id="L461">			} else {</span>
+<span class="nc" id="L462">				throw new IllegalStateException(node.getType().toString() + &quot; &quot; + node.getUid());</span>
 			}
-<span class="nc" id="L448">		}</span>
+<span class="nc" id="L464">		}</span>
 
-<span class="nc bnc" id="L450" title="All 2 branches missed.">		for (Cluster cluster : getBibliotekon().allCluster()) {</span>
-<span class="nc bnc" id="L451" title="All 2 branches missed.">			if (cluster.getGroup().isPacked())</span>
-<span class="nc" id="L452">				continue;</span>
+<span class="nc bnc" id="L466" title="All 2 branches missed.">		for (Cluster cluster : getBibliotekon().allCluster()) {</span>
+<span class="nc bnc" id="L467" title="All 2 branches missed.">			if (cluster.getGroup().isPacked())</span>
+<span class="nc" id="L468">				continue;</span>
 
-<span class="nc" id="L454">			int idx = getClusterIndex(svg, cluster.getColor());</span>
-<span class="nc" id="L455">			final int starting = idx;</span>
-<span class="nc" id="L456">			final List&lt;XPoint2D&gt; points = svgResult.substring(starting).extractList(SvgResult.POINTS_EQUALS);</span>
-<span class="nc" id="L457">			final XPoint2D min = SvekUtils.getMinXY(points);</span>
-<span class="nc" id="L458">			final XPoint2D max = SvekUtils.getMaxXY(points);</span>
-<span class="nc" id="L459">			cluster.setPosition(min, max);</span>
+<span class="nc" id="L470">			int idx = getClusterIndex(svg, cluster.getColor());</span>
+<span class="nc" id="L471">			final int starting = idx;</span>
+<span class="nc" id="L472">			final List&lt;XPoint2D&gt; points = svgResult.substring(starting).extractList(SvgResult.POINTS_EQUALS);</span>
+<span class="nc" id="L473">			final XPoint2D min = SvekUtils.getMinXY(points);</span>
+<span class="nc" id="L474">			final XPoint2D max = SvekUtils.getMaxXY(points);</span>
+<span class="nc" id="L475">			cluster.setPosition(min, max);</span>
 
-<span class="nc bnc" id="L461" title="All 4 branches missed.">			if (cluster.getTitleAndAttributeWidth() == 0 || cluster.getTitleAndAttributeHeight() == 0)</span>
-<span class="nc" id="L462">				continue;</span>
+<span class="nc bnc" id="L477" title="All 4 branches missed.">			if (cluster.getTitleAndAttributeWidth() == 0 || cluster.getTitleAndAttributeHeight() == 0)</span>
+<span class="nc" id="L478">				continue;</span>
 
-<span class="nc" id="L464">			idx = getClusterIndex(svg, cluster.getTitleColor());</span>
-<span class="nc" id="L465">			final List&lt;XPoint2D&gt; pointsTitle = svgResult.substring(idx).extractList(SvgResult.POINTS_EQUALS);</span>
-<span class="nc" id="L466">			cluster.setTitlePosition(SvekUtils.getMinXY(pointsTitle));</span>
+<span class="nc" id="L480">			idx = getClusterIndex(svg, cluster.getTitleColor());</span>
+<span class="nc" id="L481">			final List&lt;XPoint2D&gt; pointsTitle = svgResult.substring(idx).extractList(SvgResult.POINTS_EQUALS);</span>
+<span class="nc" id="L482">			cluster.setTitlePosition(SvekUtils.getMinXY(pointsTitle));</span>
 
-<span class="nc bnc" id="L468" title="All 2 branches missed.">			if (root.diagram.getPragma().isTrue(PragmaKey.KERMOR)) {</span>
-<span class="nc bnc" id="L469" title="All 2 branches missed.">				if (cluster.getGroup().getNotes(Position.TOP).size() &gt; 0) {</span>
-<span class="nc" id="L470">					final List&lt;XPoint2D&gt; noteUp = svgResult.substring(getClusterIndex(svg, cluster.getColorNoteTop()))</span>
-<span class="nc" id="L471">							.extractList(SvgResult.POINTS_EQUALS);</span>
-<span class="nc" id="L472">					cluster.setNoteTopPosition(SvekUtils.getMinXY(noteUp));</span>
+<span class="nc bnc" id="L484" title="All 2 branches missed.">			if (root.diagram.getPragma().isTrue(PragmaKey.KERMOR)) {</span>
+<span class="nc bnc" id="L485" title="All 2 branches missed.">				if (cluster.getGroup().getNotes(Position.TOP).size() &gt; 0) {</span>
+<span class="nc" id="L486">					final List&lt;XPoint2D&gt; noteUp = svgResult.substring(getClusterIndex(svg, cluster.getColorNoteTop()))</span>
+<span class="nc" id="L487">							.extractList(SvgResult.POINTS_EQUALS);</span>
+<span class="nc" id="L488">					cluster.setNoteTopPosition(SvekUtils.getMinXY(noteUp));</span>
 				}
-<span class="nc bnc" id="L474" title="All 2 branches missed.">				if (cluster.getGroup().getNotes(Position.BOTTOM).size() &gt; 0) {</span>
-<span class="nc" id="L475">					final List&lt;XPoint2D&gt; noteBottom = svgResult</span>
-<span class="nc" id="L476">							.substring(getClusterIndex(svg, cluster.getColorNoteBottom()))</span>
-<span class="nc" id="L477">							.extractList(SvgResult.POINTS_EQUALS);</span>
-<span class="nc" id="L478">					cluster.setNoteBottomPosition(SvekUtils.getMinXY(noteBottom));</span>
+<span class="nc bnc" id="L490" title="All 2 branches missed.">				if (cluster.getGroup().getNotes(Position.BOTTOM).size() &gt; 0) {</span>
+<span class="nc" id="L491">					final List&lt;XPoint2D&gt; noteBottom = svgResult</span>
+<span class="nc" id="L492">							.substring(getClusterIndex(svg, cluster.getColorNoteBottom()))</span>
+<span class="nc" id="L493">							.extractList(SvgResult.POINTS_EQUALS);</span>
+<span class="nc" id="L494">					cluster.setNoteBottomPosition(SvekUtils.getMinXY(noteBottom));</span>
 				}
 			}
-<span class="nc" id="L481">		}</span>
+<span class="nc" id="L497">		}</span>
 
-<span class="nc bnc" id="L483" title="All 2 branches missed.">		for (SvekEdge line : getBibliotekon().allLines())</span>
-<span class="nc" id="L484">			line.solveLine(svgResult);</span>
+<span class="nc bnc" id="L499" title="All 2 branches missed.">		for (SvekEdge line : getBibliotekon().allLines())</span>
+<span class="nc" id="L500">			line.solveLine(svgResult);</span>
 
 		// Align edges at label nodes for orthogonal routing
-<span class="nc bnc" id="L487" title="All 2 branches missed.">		if (skinParam.getDotSplines() == DotSplines.ORTHO)</span>
-<span class="nc" id="L488">			alignEdgesAtLabelNodes();</span>
+<span class="nc bnc" id="L503" title="All 2 branches missed.">		if (skinParam.getDotSplines() == DotSplines.ORTHO)</span>
+<span class="nc" id="L504">			alignEdgesAtLabelNodes();</span>
 
-<span class="nc bnc" id="L490" title="All 2 branches missed.">		for (SvekEdge line : getBibliotekon().allLines())</span>
-<span class="nc" id="L491">			line.manageCollision(getBibliotekon().allNodes());</span>
+<span class="nc bnc" id="L506" title="All 2 branches missed.">		for (SvekEdge line : getBibliotekon().allLines())</span>
+<span class="nc" id="L507">			line.manageCollision(getBibliotekon().allNodes());</span>
 
-<span class="nc" id="L493">	}</span>
+<span class="nc" id="L509">	}</span>
 
 	/**
 	 * Insert horizontal corners in orthogonal edges to align them through label
@@ -499,106 +515,106 @@ public final class DotStringFactory implements Moveable {
 	 */
 	private void alignEdgesAtLabelNodes() {
 		// Find all nodes that are edge labels (typically named &quot;transition_...&quot;)
-<span class="nc" id="L502">		final List&lt;SvekNode&gt; labelNodes = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L503" title="All 2 branches missed.">		for (SvekNode node : getBibliotekon().allNodes()) {</span>
-<span class="nc" id="L504">			final Entity entity = getBibliotekon().getLeaf(node);</span>
-<span class="nc bnc" id="L505" title="All 6 branches missed.">			if (entity != null &amp;&amp; entity.getName() != null &amp;&amp; entity.getName().startsWith(&quot;transition_&quot;)) {</span>
-<span class="nc" id="L506">				labelNodes.add(node);</span>
+<span class="nc" id="L518">		final List&lt;SvekNode&gt; labelNodes = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L519" title="All 2 branches missed.">		for (SvekNode node : getBibliotekon().allNodes()) {</span>
+<span class="nc" id="L520">			final Entity entity = getBibliotekon().getLeaf(node);</span>
+<span class="nc bnc" id="L521" title="All 6 branches missed.">			if (entity != null &amp;&amp; entity.getName() != null &amp;&amp; entity.getName().startsWith(&quot;transition_&quot;)) {</span>
+<span class="nc" id="L522">				labelNodes.add(node);</span>
 			}
-<span class="nc" id="L508">		}</span>
+<span class="nc" id="L524">		}</span>
 
 		// For each label node, find edges connecting through it and align them
-<span class="nc bnc" id="L511" title="All 2 branches missed.">		for (SvekNode labelNode : labelNodes) {</span>
-<span class="nc" id="L512">			alignEdgesThroughLabel(labelNode);</span>
-<span class="nc" id="L513">		}</span>
-<span class="nc" id="L514">	}</span>
+<span class="nc bnc" id="L527" title="All 2 branches missed.">		for (SvekNode labelNode : labelNodes) {</span>
+<span class="nc" id="L528">			alignEdgesThroughLabel(labelNode);</span>
+<span class="nc" id="L529">		}</span>
+<span class="nc" id="L530">	}</span>
 
 	/**
 	 * Align edges that pass through a specific label node
 	 */
 	private void alignEdgesThroughLabel(SvekNode labelNode) {
 		// Find edges coming into and out of this label node
-<span class="nc" id="L521">		final Entity labelEntity = getBibliotekon().getLeaf(labelNode);</span>
-<span class="nc bnc" id="L522" title="All 2 branches missed.">		if (labelEntity == null)</span>
-<span class="nc" id="L523">			return;</span>
+<span class="nc" id="L537">		final Entity labelEntity = getBibliotekon().getLeaf(labelNode);</span>
+<span class="nc bnc" id="L538" title="All 2 branches missed.">		if (labelEntity == null)</span>
+<span class="nc" id="L539">			return;</span>
 
 		// Get all edges connected to this label node
-<span class="nc" id="L526">		final List&lt;SvekEdge&gt; connectedEdges = getBibliotekon().getAllLineConnectedTo(labelEntity);</span>
-<span class="nc bnc" id="L527" title="All 2 branches missed.">		if (connectedEdges.size() != 2)</span>
-<span class="nc" id="L528">			return; // We need exactly 2 edges (one in, one out)</span>
+<span class="nc" id="L542">		final List&lt;SvekEdge&gt; connectedEdges = getBibliotekon().getAllLineConnectedTo(labelEntity);</span>
+<span class="nc bnc" id="L543" title="All 2 branches missed.">		if (connectedEdges.size() != 2)</span>
+<span class="nc" id="L544">			return; // We need exactly 2 edges (one in, one out)</span>
 
 		// Determine which edge is incoming and which is outgoing
-<span class="nc" id="L531">		final SvekEdge edge0 = connectedEdges.get(0);</span>
-<span class="nc" id="L532">		final SvekEdge edge1 = connectedEdges.get(1);</span>
+<span class="nc" id="L547">		final SvekEdge edge0 = connectedEdges.get(0);</span>
+<span class="nc" id="L548">		final SvekEdge edge1 = connectedEdges.get(1);</span>
 
-<span class="nc bnc" id="L534" title="All 4 branches missed.">		if (edge0.getDotPath() == null || edge1.getDotPath() == null)</span>
-<span class="nc" id="L535">			return;</span>
+<span class="nc bnc" id="L550" title="All 4 branches missed.">		if (edge0.getDotPath() == null || edge1.getDotPath() == null)</span>
+<span class="nc" id="L551">			return;</span>
 
 		// The edge whose endpoint is above the label is incoming (ends at label)
 		// The edge whose startpoint is below the label is outgoing (starts from label)
-<span class="nc" id="L539">		final double labelCenterY = labelNode.getMinY() + labelNode.getHeight() / 2.0;</span>
-<span class="nc" id="L540">		final double edge0EndY = edge0.getDotPath().getEndPoint().getY();</span>
-<span class="nc" id="L541">		final double edge0StartY = edge0.getDotPath().getStartPoint().getY();</span>
+<span class="nc" id="L555">		final double labelCenterY = labelNode.getMinY() + labelNode.getHeight() / 2.0;</span>
+<span class="nc" id="L556">		final double edge0EndY = edge0.getDotPath().getEndPoint().getY();</span>
+<span class="nc" id="L557">		final double edge0StartY = edge0.getDotPath().getStartPoint().getY();</span>
 
 		SvekEdge edgeIn, edgeOut;
 		// If edge0 ends near the label (incoming to label), then edge1 starts from
 		// label (outgoing)
-<span class="nc bnc" id="L546" title="All 2 branches missed.">		if (Math.abs(edge0EndY - labelCenterY) &lt; Math.abs(edge0StartY - labelCenterY)) {</span>
-<span class="nc" id="L547">			edgeIn = edge0;</span>
-<span class="nc" id="L548">			edgeOut = edge1;</span>
+<span class="nc bnc" id="L562" title="All 2 branches missed.">		if (Math.abs(edge0EndY - labelCenterY) &lt; Math.abs(edge0StartY - labelCenterY)) {</span>
+<span class="nc" id="L563">			edgeIn = edge0;</span>
+<span class="nc" id="L564">			edgeOut = edge1;</span>
 		} else {
-<span class="nc" id="L550">			edgeIn = edge1;</span>
-<span class="nc" id="L551">			edgeOut = edge0;</span>
+<span class="nc" id="L566">			edgeIn = edge1;</span>
+<span class="nc" id="L567">			edgeOut = edge0;</span>
 		}
 
-<span class="nc" id="L554">		insertCornersForAlignment(edgeIn, edgeOut, labelNode);</span>
-<span class="nc" id="L555">	}</span>
+<span class="nc" id="L570">		insertCornersForAlignment(edgeIn, edgeOut, labelNode);</span>
+<span class="nc" id="L571">	}</span>
 
 	/**
 	 * Insert horizontal corners in edges to align them at the label node center.
 	 * This creates new paths with straight line segments and right-angle corners.
 	 */
 	private void insertCornersForAlignment(SvekEdge edgeIn, SvekEdge edgeOut, SvekNode labelNode) {
-<span class="nc" id="L562">		final net.sourceforge.plantuml.klimt.shape.DotPath pathIn = edgeIn.getDotPath();</span>
-<span class="nc" id="L563">		final net.sourceforge.plantuml.klimt.shape.DotPath pathOut = edgeOut.getDotPath();</span>
+<span class="nc" id="L578">		final net.sourceforge.plantuml.klimt.shape.DotPath pathIn = edgeIn.getDotPath();</span>
+<span class="nc" id="L579">		final net.sourceforge.plantuml.klimt.shape.DotPath pathOut = edgeOut.getDotPath();</span>
 
-<span class="nc bnc" id="L565" title="All 4 branches missed.">		if (pathIn == null || pathOut == null)</span>
-<span class="nc" id="L566">			return;</span>
+<span class="nc bnc" id="L581" title="All 4 branches missed.">		if (pathIn == null || pathOut == null)</span>
+<span class="nc" id="L582">			return;</span>
 
 		// Get the label node center position
-<span class="nc" id="L569">		final double labelCenterX = labelNode.getMinX() + labelNode.getWidth() / 2.0;</span>
-<span class="nc" id="L570">		final double labelCenterY = labelNode.getMinY() + labelNode.getHeight() / 2.0;</span>
+<span class="nc" id="L585">		final double labelCenterX = labelNode.getMinX() + labelNode.getWidth() / 2.0;</span>
+<span class="nc" id="L586">		final double labelCenterY = labelNode.getMinY() + labelNode.getHeight() / 2.0;</span>
 
 		// Get edge endpoints
-<span class="nc" id="L573">		final XPoint2D inStart = pathIn.getStartPoint();</span>
-<span class="nc" id="L574">		final XPoint2D inEnd = pathIn.getEndPoint();</span>
-<span class="nc" id="L575">		final XPoint2D outStart = pathOut.getStartPoint();</span>
-<span class="nc" id="L576">		final XPoint2D outEnd = pathOut.getEndPoint();</span>
+<span class="nc" id="L589">		final XPoint2D inStart = pathIn.getStartPoint();</span>
+<span class="nc" id="L590">		final XPoint2D inEnd = pathIn.getEndPoint();</span>
+<span class="nc" id="L591">		final XPoint2D outStart = pathOut.getStartPoint();</span>
+<span class="nc" id="L592">		final XPoint2D outEnd = pathOut.getEndPoint();</span>
 
 		// Check if edges are misaligned horizontally
-<span class="nc" id="L579">		final double xDiff = Math.abs(inEnd.getX() - outStart.getX());</span>
-<span class="nc bnc" id="L580" title="All 2 branches missed.">		if (xDiff &lt; 5.0) // Already aligned</span>
-<span class="nc" id="L581">			return;</span>
+<span class="nc" id="L595">		final double xDiff = Math.abs(inEnd.getX() - outStart.getX());</span>
+<span class="nc bnc" id="L596" title="All 2 branches missed.">		if (xDiff &lt; 5.0) // Already aligned</span>
+<span class="nc" id="L597">			return;</span>
 
 		// Check if they connect through this label (vertically adjacent)
-<span class="nc" id="L584">		final double yGap = Math.abs(inEnd.getY() - outStart.getY());</span>
-<span class="nc bnc" id="L585" title="All 2 branches missed.">		if (yGap &gt; 30.0) // Not connected through this label</span>
-<span class="nc" id="L586">			return;</span>
+<span class="nc" id="L600">		final double yGap = Math.abs(inEnd.getY() - outStart.getY());</span>
+<span class="nc bnc" id="L601" title="All 2 branches missed.">		if (yGap &gt; 30.0) // Not connected through this label</span>
+<span class="nc" id="L602">			return;</span>
 
 		// Rebuild incoming edge with corner to align at label center
-<span class="nc" id="L589">		final net.sourceforge.plantuml.klimt.shape.DotPath newPathIn = rebuildPathWithCorner(inStart, inEnd,</span>
+<span class="nc" id="L605">		final net.sourceforge.plantuml.klimt.shape.DotPath newPathIn = rebuildPathWithCorner(inStart, inEnd,</span>
 				labelCenterX, labelCenterY, true);
-<span class="nc bnc" id="L591" title="All 2 branches missed.">		if (newPathIn != null) {</span>
-<span class="nc" id="L592">			edgeIn.replaceDotPath(newPathIn);</span>
+<span class="nc bnc" id="L607" title="All 2 branches missed.">		if (newPathIn != null) {</span>
+<span class="nc" id="L608">			edgeIn.replaceDotPath(newPathIn);</span>
 		}
 
 		// Rebuild outgoing edge with corner to align at label center
-<span class="nc" id="L596">		final net.sourceforge.plantuml.klimt.shape.DotPath newPathOut = rebuildPathWithCorner(outStart, outEnd,</span>
+<span class="nc" id="L612">		final net.sourceforge.plantuml.klimt.shape.DotPath newPathOut = rebuildPathWithCorner(outStart, outEnd,</span>
 				labelCenterX, labelCenterY, false);
-<span class="nc bnc" id="L598" title="All 2 branches missed.">		if (newPathOut != null) {</span>
-<span class="nc" id="L599">			edgeOut.replaceDotPath(newPathOut);</span>
+<span class="nc bnc" id="L614" title="All 2 branches missed.">		if (newPathOut != null) {</span>
+<span class="nc" id="L615">			edgeOut.replaceDotPath(newPathOut);</span>
 		}
-<span class="nc" id="L601">	}</span>
+<span class="nc" id="L617">	}</span>
 
 	/**
 	 * Rebuild a path with a horizontal corner to route through the target X
@@ -609,14 +625,14 @@ public final class DotStringFactory implements Moveable {
 	private net.sourceforge.plantuml.klimt.shape.DotPath rebuildPathWithCorner(XPoint2D start, XPoint2D end,
 			double targetX, double targetY, boolean isIncoming) {
 
-<span class="nc" id="L612">		final double startX = start.getX();</span>
-<span class="nc" id="L613">		final double startY = start.getY();</span>
-<span class="nc" id="L614">		final double endX = end.getX();</span>
-<span class="nc" id="L615">		final double endY = end.getY();</span>
+<span class="nc" id="L628">		final double startX = start.getX();</span>
+<span class="nc" id="L629">		final double startY = start.getY();</span>
+<span class="nc" id="L630">		final double endX = end.getX();</span>
+<span class="nc" id="L631">		final double endY = end.getY();</span>
 
 		// Check if we need to add a corner
-<span class="nc bnc" id="L618" title="All 4 branches missed.">		if (Math.abs(startX - targetX) &lt; 1.0 &amp;&amp; Math.abs(endX - targetX) &lt; 1.0) {</span>
-<span class="nc" id="L619">			return null; // Already aligned, no change needed</span>
+<span class="nc bnc" id="L634" title="All 4 branches missed.">		if (Math.abs(startX - targetX) &lt; 1.0 &amp;&amp; Math.abs(endX - targetX) &lt; 1.0) {</span>
+<span class="nc" id="L635">			return null; // Already aligned, no change needed</span>
 		}
 
 		// Create path with vertical alignment at targetX
@@ -624,68 +640,68 @@ public final class DotStringFactory implements Moveable {
 		// targetX) → end
 		// Pattern for outgoing: start → vertical (aligned at targetX) → horizontal →
 		// vertical → end
-<span class="nc" id="L627">		final List&lt;XCubicCurve2D&gt; beziers = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L643">		final List&lt;XCubicCurve2D&gt; beziers = new ArrayList&lt;&gt;();</span>
 
-<span class="nc bnc" id="L629" title="All 2 branches missed.">		if (isIncoming) {</span>
+<span class="nc bnc" id="L645" title="All 2 branches missed.">		if (isIncoming) {</span>
 			// Incoming edge: vertical → horizontal → vertical (aligned at targetX)
-<span class="nc" id="L631">			final double horizontalY = endY - 20;</span>
+<span class="nc" id="L647">			final double horizontalY = endY - 20;</span>
 
 			// Segment 1: vertical from start down to horizontal routing level
-<span class="nc" id="L634">			beziers.add(new XCubicCurve2D(startX, startY, startX, startY, startX, horizontalY, startX, horizontalY));</span>
+<span class="nc" id="L650">			beziers.add(new XCubicCurve2D(startX, startY, startX, startY, startX, horizontalY, startX, horizontalY));</span>
 
 			// Segment 2: horizontal jog from startX to targetX
-<span class="nc" id="L637">			beziers.add(new XCubicCurve2D(startX, horizontalY, startX, horizontalY, targetX, horizontalY, targetX,</span>
+<span class="nc" id="L653">			beziers.add(new XCubicCurve2D(startX, horizontalY, startX, horizontalY, targetX, horizontalY, targetX,</span>
 					horizontalY));
 
 			// Segment 3: vertical aligned segment at targetX down to endY (path ends at
 			// targetX)
-<span class="nc" id="L642">			beziers.add(new XCubicCurve2D(targetX, horizontalY, targetX, horizontalY, targetX, endY, targetX, endY));</span>
+<span class="nc" id="L658">			beziers.add(new XCubicCurve2D(targetX, horizontalY, targetX, horizontalY, targetX, endY, targetX, endY));</span>
 
-<span class="nc" id="L644">		} else {</span>
+<span class="nc" id="L660">		} else {</span>
 			// Outgoing edge: vertical (aligned at targetX) → horizontal → vertical
-<span class="nc" id="L646">			final double horizontalY = startY + 20;</span>
+<span class="nc" id="L662">			final double horizontalY = startY + 20;</span>
 
 			// Segment 1: vertical aligned segment at targetX from startY (path starts at
 			// targetX)
-<span class="nc" id="L650">			beziers.add(</span>
+<span class="nc" id="L666">			beziers.add(</span>
 					new XCubicCurve2D(targetX, startY, targetX, startY, targetX, horizontalY, targetX, horizontalY));
 
 			// Segment 2: horizontal jog from targetX to endX
-<span class="nc" id="L654">			beziers.add(new XCubicCurve2D(targetX, horizontalY, targetX, horizontalY, endX, horizontalY, endX,</span>
+<span class="nc" id="L670">			beziers.add(new XCubicCurve2D(targetX, horizontalY, targetX, horizontalY, endX, horizontalY, endX,</span>
 					horizontalY));
 
 			// Segment 3: vertical down to actual end point
-<span class="nc" id="L658">			beziers.add(new XCubicCurve2D(endX, horizontalY, endX, horizontalY, endX, endY, endX, endY));</span>
+<span class="nc" id="L674">			beziers.add(new XCubicCurve2D(endX, horizontalY, endX, horizontalY, endX, endY, endX, endY));</span>
 		}
 
-<span class="nc" id="L661">		return net.sourceforge.plantuml.klimt.shape.DotPath.fromBeziers(beziers);</span>
+<span class="nc" id="L677">		return net.sourceforge.plantuml.klimt.shape.DotPath.fromBeziers(beziers);</span>
 	}
 
 	private int getClusterIndex(final String svg, int colorInt) {
-<span class="nc" id="L665">		final String colorString = StringUtils.goLowerCase(XColor.toHexRGBColor(colorInt));</span>
-<span class="nc" id="L666">		final String keyTitle1 = &quot;=\&quot;&quot; + colorString + &quot;\&quot;&quot;;</span>
-<span class="nc" id="L667">		int idx = svg.indexOf(keyTitle1);</span>
-<span class="nc bnc" id="L668" title="All 2 branches missed.">		if (idx == -1) {</span>
-<span class="nc" id="L669">			final String keyTitle2 = &quot;stroke:&quot; + colorString + &quot;;&quot;;</span>
-<span class="nc" id="L670">			idx = svg.indexOf(keyTitle2);</span>
+<span class="nc" id="L681">		final String colorString = StringUtils.goLowerCase(XColor.toHexRGBColor(colorInt));</span>
+<span class="nc" id="L682">		final String keyTitle1 = &quot;=\&quot;&quot; + colorString + &quot;\&quot;&quot;;</span>
+<span class="nc" id="L683">		int idx = svg.indexOf(keyTitle1);</span>
+<span class="nc bnc" id="L684" title="All 2 branches missed.">		if (idx == -1) {</span>
+<span class="nc" id="L685">			final String keyTitle2 = &quot;stroke:&quot; + colorString + &quot;;&quot;;</span>
+<span class="nc" id="L686">			idx = svg.indexOf(keyTitle2);</span>
 		}
-<span class="nc bnc" id="L672" title="All 2 branches missed.">		if (idx == -1)</span>
-<span class="nc" id="L673">			throw new IllegalStateException(&quot;Cannot find color &quot; + colorString);</span>
+<span class="nc bnc" id="L688" title="All 2 branches missed.">		if (idx == -1)</span>
+<span class="nc" id="L689">			throw new IllegalStateException(&quot;Cannot find color &quot; + colorString);</span>
 
-<span class="nc" id="L675">		return idx;</span>
+<span class="nc" id="L691">		return idx;</span>
 	}
 
 	public void moveDelta(double deltaX, double deltaY) {
-<span class="nc bnc" id="L679" title="All 2 branches missed.">		for (SvekNode sh : getBibliotekon().allNodes())</span>
-<span class="nc" id="L680">			sh.moveDelta(deltaX, deltaY);</span>
+<span class="nc bnc" id="L695" title="All 2 branches missed.">		for (SvekNode sh : getBibliotekon().allNodes())</span>
+<span class="nc" id="L696">			sh.moveDelta(deltaX, deltaY);</span>
 
-<span class="nc bnc" id="L682" title="All 2 branches missed.">		for (SvekEdge line : getBibliotekon().allLines())</span>
-<span class="nc" id="L683">			line.moveDelta(deltaX, deltaY);</span>
+<span class="nc bnc" id="L698" title="All 2 branches missed.">		for (SvekEdge line : getBibliotekon().allLines())</span>
+<span class="nc" id="L699">			line.moveDelta(deltaX, deltaY);</span>
 
-<span class="nc bnc" id="L685" title="All 2 branches missed.">		for (Cluster cl : getBibliotekon().allCluster())</span>
-<span class="nc" id="L686">			cl.moveDelta(deltaX, deltaY);</span>
+<span class="nc bnc" id="L701" title="All 2 branches missed.">		for (Cluster cl : getBibliotekon().allCluster())</span>
+<span class="nc" id="L702">			cl.moveDelta(deltaX, deltaY);</span>
 
-<span class="nc" id="L688">	}</span>
+<span class="nc" id="L704">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

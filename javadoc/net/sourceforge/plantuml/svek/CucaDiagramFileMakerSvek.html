@@ -131,10 +131,18 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTextBlock(java.util.List,net.sourceforge.plantuml.FileFormatOption)" class="member-name-link">getTextBlock</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;dotStrings,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDotString(net.sourceforge.plantuml.FileFormatOption,net.sourceforge.plantuml.dot.GraphvizVersion,boolean)" class="member-name-link">getDotString</a><wbr>(<a href="../FileFormatOption.html" title="class in net.sourceforge.plantuml">FileFormatOption</a>&nbsp;fileFormatOption,
+ <a href="../dot/GraphvizVersion.html" title="interface in net.sourceforge.plantuml.dot">GraphvizVersion</a>&nbsp;graphvizVersion,
+ boolean&nbsp;newrank)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The DOT text that <a href="#getTextBlock(java.util.List,net.sourceforge.plantuml.FileFormatOption)"><code>getTextBlock(java.util.List&lt;java.lang.String&gt;, net.sourceforge.plantuml.FileFormatOption)</code></a> would give to Graphviz, built
+ without running nor looking for Graphviz.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTextBlock(java.util.List,net.sourceforge.plantuml.FileFormatOption)" class="member-name-link">getTextBlock</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;dotStrings,
  <a href="../FileFormatOption.html" title="class in net.sourceforge.plantuml">FileFormatOption</a>&nbsp;fileFormatOption)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -184,6 +192,30 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="CucaDiagramFileMaker.html#getTextBlock(java.util.List,net.sourceforge.plantuml.FileFormatOption)">getTextBlock</a></code>&nbsp;in class&nbsp;<code><a href="CucaDiagramFileMaker.html" title="class in net.sourceforge.plantuml.svek">CucaDiagramFileMaker</a></code></dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/InterruptedException.html" title="class or interface in java.lang" class="external-link">InterruptedException</a></code></dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getDotString(net.sourceforge.plantuml.FileFormatOption,net.sourceforge.plantuml.dot.GraphvizVersion,boolean)">
+<h3>getDotString</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getDotString</span><wbr><span class="parameters">(<a href="../FileFormatOption.html" title="class in net.sourceforge.plantuml">FileFormatOption</a>&nbsp;fileFormatOption,
+ <a href="../dot/GraphvizVersion.html" title="interface in net.sourceforge.plantuml.dot">GraphvizVersion</a>&nbsp;graphvizVersion,
+ boolean&nbsp;newrank)</span>
+                    throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a>,
+<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/InterruptedException.html" title="class or interface in java.lang" class="external-link">InterruptedException</a></span></div>
+<div class="block">The DOT text that <a href="#getTextBlock(java.util.List,net.sourceforge.plantuml.FileFormatOption)"><code>getTextBlock(java.util.List&lt;java.lang.String&gt;, net.sourceforge.plantuml.FileFormatOption)</code></a> would give to Graphviz, built
+ without running nor looking for Graphviz.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>graphvizVersion</code> - the version the text is written for, since a few
+                        details depend on it</dd>
+<dd><code>newrank</code> - as when the layout is retried with
+                        <code>newrank=true</code></dd>
+<dt>Returns:</dt>
+<dd><code>null</code> when the diagram is too small to need Graphviz</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/InterruptedException.html" title="class or interface in java.lang" class="external-link">InterruptedException</a></code></dd>

@@ -95,9 +95,9 @@ public class SvekNode implements XNode {
 	private final Entity leaf;
 
 	public final Together getTogether() {
-<span class="nc bnc" id="L98" title="All 2 branches missed.">		if (leaf == null)</span>
+<span class="pc bpc" id="L98" title="1 of 2 branches missed.">		if (leaf == null)</span>
 <span class="nc" id="L99">			return null;</span>
-<span class="nc" id="L100">		return leaf.getTogether();</span>
+<span class="fc" id="L100">		return leaf.getTogether();</span>
 	}
 
 <span class="fc" id="L103">	SvekNode(Entity ent, IEntityImage image, ColorSequence colorSequence, StringBounder stringBounder) {</span>
@@ -130,40 +130,40 @@ public class SvekNode implements XNode {
 	}
 
 	public void appendShape(StringBuilder sb, StringBounder stringBounder) {
-<span class="nc bnc" id="L133" title="All 2 branches missed.">		if (type == ShapeType.RECTANGLE_HTML_FOR_PORTS) {</span>
+<span class="pc bpc" id="L133" title="1 of 2 branches missed.">		if (type == ShapeType.RECTANGLE_HTML_FOR_PORTS) {</span>
 <span class="nc" id="L134">			appendLabelHtmlSpecialForLink(sb, stringBounder);</span>
 <span class="nc" id="L135">			SvekUtils.println(sb);</span>
 <span class="nc" id="L136">			return;</span>
 		}
-<span class="nc bnc" id="L138" title="All 2 branches missed.">		if (type == ShapeType.RECTANGLE_PORT) {</span>
-<span class="nc" id="L139">			appendLabelHtmlSpecialForPort(sb, stringBounder);</span>
-<span class="nc" id="L140">			SvekUtils.println(sb);</span>
-<span class="nc" id="L141">			return;</span>
+<span class="fc bfc" id="L138" title="All 2 branches covered.">		if (type == ShapeType.RECTANGLE_PORT) {</span>
+<span class="fc" id="L139">			appendLabelHtmlSpecialForPort(sb, stringBounder);</span>
+<span class="fc" id="L140">			SvekUtils.println(sb);</span>
+<span class="fc" id="L141">			return;</span>
 		}
-<span class="nc bnc" id="L143" title="All 2 branches missed.">		if (type == ShapeType.RECTANGLE_WITH_CIRCLE_INSIDE) {</span>
+<span class="pc bpc" id="L143" title="1 of 2 branches missed.">		if (type == ShapeType.RECTANGLE_WITH_CIRCLE_INSIDE) {</span>
 <span class="nc" id="L144">			appendHtml(sb);</span>
 <span class="nc" id="L145">			SvekUtils.println(sb);</span>
 <span class="nc" id="L146">			return;</span>
 		}
-<span class="nc bnc" id="L148" title="All 4 branches missed.">		if (type == ShapeType.RECTANGLE &amp;&amp; isShielded()) {</span>
+<span class="pc bpc" id="L148" title="1 of 4 branches missed.">		if (type == ShapeType.RECTANGLE &amp;&amp; isShielded()) {</span>
 <span class="nc" id="L149">			appendHtml(sb);</span>
 <span class="nc" id="L150">			SvekUtils.println(sb);</span>
 <span class="nc" id="L151">			return;</span>
 		}
-<span class="nc" id="L153">		sb.append(uid);</span>
-<span class="nc" id="L154">		sb.append(&quot; [&quot;);</span>
-<span class="nc" id="L155">		appendShapeInternal(sb);</span>
-<span class="nc" id="L156">		sb.append(&quot;,&quot;);</span>
-<span class="nc" id="L157">		sb.append(&quot;label=\&quot;\&quot;&quot;);</span>
-<span class="nc" id="L158">		sb.append(&quot;,&quot;);</span>
-<span class="nc" id="L159">		sb.append(&quot;width=&quot; + SvekUtils.pixelToInches(getWidth()));</span>
-<span class="nc" id="L160">		sb.append(&quot;,&quot;);</span>
-<span class="nc" id="L161">		sb.append(&quot;height=&quot; + SvekUtils.pixelToInches(getHeight()));</span>
-<span class="nc" id="L162">		sb.append(&quot;,&quot;);</span>
-<span class="nc" id="L163">		sb.append(&quot;color=\&quot;&quot; + XColor.toHexRGBColor(color) + &quot;\&quot;&quot;);</span>
-<span class="nc" id="L164">		sb.append(&quot;];&quot;);</span>
-<span class="nc" id="L165">		SvekUtils.println(sb);</span>
-<span class="nc" id="L166">	}</span>
+<span class="fc" id="L153">		sb.append(uid);</span>
+<span class="fc" id="L154">		sb.append(&quot; [&quot;);</span>
+<span class="fc" id="L155">		appendShapeInternal(sb);</span>
+<span class="fc" id="L156">		sb.append(&quot;,&quot;);</span>
+<span class="fc" id="L157">		sb.append(&quot;label=\&quot;\&quot;&quot;);</span>
+<span class="fc" id="L158">		sb.append(&quot;,&quot;);</span>
+<span class="fc" id="L159">		sb.append(&quot;width=&quot; + SvekUtils.pixelToInches(getWidth()));</span>
+<span class="fc" id="L160">		sb.append(&quot;,&quot;);</span>
+<span class="fc" id="L161">		sb.append(&quot;height=&quot; + SvekUtils.pixelToInches(getHeight()));</span>
+<span class="fc" id="L162">		sb.append(&quot;,&quot;);</span>
+<span class="fc" id="L163">		sb.append(&quot;color=\&quot;&quot; + XColor.toHexRGBColor(color) + &quot;\&quot;&quot;);</span>
+<span class="fc" id="L164">		sb.append(&quot;];&quot;);</span>
+<span class="fc" id="L165">		SvekUtils.println(sb);</span>
+<span class="fc" id="L166">	}</span>
 
 	// Smetana lays out a plain box for each node, without the label tables the dot
 	// pipeline wraps around some of them to keep room for a label drawn outside the
@@ -202,37 +202,37 @@ public class SvekNode implements XNode {
 	}
 
 	private void appendLabelHtmlSpecialForPort(StringBuilder sb, StringBounder stringBounder) {
-<span class="nc" id="L205">		final int width2 = (int) getMaxWidthFromLabelForEntryExit(stringBounder);</span>
-<span class="nc" id="L206">		appendLabelHtmlSpecialForPortHtml(sb, stringBounder, width2 - 40);</span>
-<span class="nc" id="L207">	}</span>
+<span class="fc" id="L205">		final int width2 = (int) getMaxWidthFromLabelForEntryExit(stringBounder);</span>
+<span class="fc" id="L206">		appendLabelHtmlSpecialForPortHtml(sb, stringBounder, width2 - 40);</span>
+<span class="fc" id="L207">	}</span>
 
 	private void appendLabelHtmlSpecialForPortHtml(StringBuilder sb, StringBounder stringBounder, int fullWidth) {
-<span class="nc bnc" id="L210" title="All 2 branches missed.">		if (fullWidth &lt; 10)</span>
-<span class="nc" id="L211">			fullWidth = 10;</span>
-<span class="nc" id="L212">		sb.append(uid);</span>
-<span class="nc" id="L213">		sb.append(&quot; [&quot;);</span>
-<span class="nc" id="L214">		sb.append(&quot;shape=plaintext&quot;);</span>
-<span class="nc" id="L215">		sb.append(&quot;,&quot;);</span>
-<span class="nc" id="L216">		sb.append(&quot;label=&lt;&quot;);</span>
-<span class="nc" id="L217">		sb.append(&quot;&lt;TABLE BORDER=\&quot;0\&quot; CELLBORDER=\&quot;0\&quot; CELLSPACING=\&quot;0\&quot; CELLPADDING=\&quot;0\&quot;&gt;&quot;);</span>
-<span class="nc" id="L218">		sb.append(&quot;&lt;TR&gt;&lt;TD WIDTH=\&quot;&quot; + fullWidth + &quot;\&quot; HEIGHT=\&quot;1\&quot; COLSPAN=\&quot;3\&quot;&gt;&lt;/TD&gt;&lt;/TR&gt;&quot;);</span>
-<span class="nc" id="L219">		sb.append(&quot;&lt;TR&gt;&lt;TD&gt;&lt;/TD&gt;&lt;TD FIXEDSIZE=\&quot;TRUE\&quot; PORT=\&quot;P\&quot;  BORDER=\&quot;1\&quot; COLOR=\&quot;&quot;</span>
-<span class="nc" id="L220">				+ XColor.toHexRGBColor(color) + &quot;\&quot; WIDTH=\&quot;&quot; + (int) getWidth() + &quot;\&quot; HEIGHT=\&quot;&quot; + (int) getHeight()</span>
+<span class="fc bfc" id="L210" title="All 2 branches covered.">		if (fullWidth &lt; 10)</span>
+<span class="fc" id="L211">			fullWidth = 10;</span>
+<span class="fc" id="L212">		sb.append(uid);</span>
+<span class="fc" id="L213">		sb.append(&quot; [&quot;);</span>
+<span class="fc" id="L214">		sb.append(&quot;shape=plaintext&quot;);</span>
+<span class="fc" id="L215">		sb.append(&quot;,&quot;);</span>
+<span class="fc" id="L216">		sb.append(&quot;label=&lt;&quot;);</span>
+<span class="fc" id="L217">		sb.append(&quot;&lt;TABLE BORDER=\&quot;0\&quot; CELLBORDER=\&quot;0\&quot; CELLSPACING=\&quot;0\&quot; CELLPADDING=\&quot;0\&quot;&gt;&quot;);</span>
+<span class="fc" id="L218">		sb.append(&quot;&lt;TR&gt;&lt;TD WIDTH=\&quot;&quot; + fullWidth + &quot;\&quot; HEIGHT=\&quot;1\&quot; COLSPAN=\&quot;3\&quot;&gt;&lt;/TD&gt;&lt;/TR&gt;&quot;);</span>
+<span class="fc" id="L219">		sb.append(&quot;&lt;TR&gt;&lt;TD&gt;&lt;/TD&gt;&lt;TD FIXEDSIZE=\&quot;TRUE\&quot; PORT=\&quot;P\&quot;  BORDER=\&quot;1\&quot; COLOR=\&quot;&quot;</span>
+<span class="fc" id="L220">				+ XColor.toHexRGBColor(color) + &quot;\&quot; WIDTH=\&quot;&quot; + (int) getWidth() + &quot;\&quot; HEIGHT=\&quot;&quot; + (int) getHeight()</span>
 				+ &quot;\&quot;&gt;&lt;/TD&gt;&lt;TD&gt;&lt;/TD&gt;&lt;/TR&gt;&quot;);
-<span class="nc" id="L222">		sb.append(&quot;&lt;TR&gt;&lt;TD WIDTH=\&quot;&quot; + fullWidth + &quot;\&quot; HEIGHT=\&quot;1\&quot; COLSPAN=\&quot;3\&quot;&gt;&lt;/TD&gt;&lt;/TR&gt;&quot;);</span>
-<span class="nc" id="L223">		sb.append(&quot;&lt;/TABLE&gt;&quot;);</span>
-<span class="nc" id="L224">		sb.append(&quot;&gt;];&quot;);</span>
-<span class="nc" id="L225">	}</span>
+<span class="fc" id="L222">		sb.append(&quot;&lt;TR&gt;&lt;TD WIDTH=\&quot;&quot; + fullWidth + &quot;\&quot; HEIGHT=\&quot;1\&quot; COLSPAN=\&quot;3\&quot;&gt;&lt;/TD&gt;&lt;/TR&gt;&quot;);</span>
+<span class="fc" id="L223">		sb.append(&quot;&lt;/TABLE&gt;&quot;);</span>
+<span class="fc" id="L224">		sb.append(&quot;&gt;];&quot;);</span>
+<span class="fc" id="L225">	}</span>
 
 	private Margins shield() {
-<span class="nc bnc" id="L228" title="All 2 branches missed.">		if (shield == null) {</span>
-<span class="nc" id="L229">			this.shield = image.getShield(stringBounder);</span>
-<span class="nc bnc" id="L230" title="All 8 branches missed.">			if (!shield.isZero() &amp;&amp; type != ShapeType.RECTANGLE &amp;&amp; type != ShapeType.RECTANGLE_HTML_FOR_PORTS</span>
+<span class="fc bfc" id="L228" title="All 2 branches covered.">		if (shield == null) {</span>
+<span class="fc" id="L229">			this.shield = image.getShield(stringBounder);</span>
+<span class="pc bpc" id="L230" title="7 of 8 branches missed.">			if (!shield.isZero() &amp;&amp; type != ShapeType.RECTANGLE &amp;&amp; type != ShapeType.RECTANGLE_HTML_FOR_PORTS</span>
 					&amp;&amp; type != ShapeType.RECTANGLE_WITH_CIRCLE_INSIDE)
 <span class="nc" id="L232">				throw new IllegalStateException();</span>
 		}
 
-<span class="nc" id="L235">		return shield;</span>
+<span class="fc" id="L235">		return shield;</span>
 	}
 
 	private void appendHtml(StringBuilder sb) {
@@ -330,29 +330,29 @@ public class SvekNode implements XNode {
 <span class="nc" id="L330">	}</span>
 
 	private void appendShapeInternal(StringBuilder sb) {
-<span class="nc bnc" id="L333" title="All 4 branches missed.">		if (type == ShapeType.RECTANGLE &amp;&amp; isShielded())</span>
+<span class="pc bpc" id="L333" title="1 of 4 branches missed.">		if (type == ShapeType.RECTANGLE &amp;&amp; isShielded())</span>
 <span class="nc" id="L334">			throw new UnsupportedOperationException();</span>
-<span class="nc bnc" id="L335" title="All 6 branches missed.">		else if (type == ShapeType.RECTANGLE || type == ShapeType.RECTANGLE_WITH_CIRCLE_INSIDE</span>
+<span class="pc bpc" id="L335" title="2 of 6 branches missed.">		else if (type == ShapeType.RECTANGLE || type == ShapeType.RECTANGLE_WITH_CIRCLE_INSIDE</span>
 				|| type == ShapeType.FOLDER)
-<span class="nc" id="L337">			sb.append(&quot;shape=rect&quot;);</span>
-<span class="nc bnc" id="L338" title="All 2 branches missed.">		else if (type == ShapeType.RECTANGLE_HTML_FOR_PORTS)</span>
+<span class="fc" id="L337">			sb.append(&quot;shape=rect&quot;);</span>
+<span class="pc bpc" id="L338" title="1 of 2 branches missed.">		else if (type == ShapeType.RECTANGLE_HTML_FOR_PORTS)</span>
 <span class="nc" id="L339">			throw new UnsupportedOperationException();</span>
-<span class="nc bnc" id="L340" title="All 2 branches missed.">		else if (type == ShapeType.OCTAGON)</span>
+<span class="pc bpc" id="L340" title="1 of 2 branches missed.">		else if (type == ShapeType.OCTAGON)</span>
 <span class="nc" id="L341">			sb.append(&quot;shape=octagon&quot;);</span>
-<span class="nc bnc" id="L342" title="All 2 branches missed.">		else if (type == ShapeType.HEXAGON)</span>
+<span class="pc bpc" id="L342" title="1 of 2 branches missed.">		else if (type == ShapeType.HEXAGON)</span>
 <span class="nc" id="L343">			sb.append(&quot;shape=hexagon&quot;);</span>
-<span class="nc bnc" id="L344" title="All 2 branches missed.">		else if (type == ShapeType.DIAMOND)</span>
+<span class="pc bpc" id="L344" title="1 of 2 branches missed.">		else if (type == ShapeType.DIAMOND)</span>
 <span class="nc" id="L345">			sb.append(&quot;shape=diamond&quot;);</span>
-<span class="nc bnc" id="L346" title="All 2 branches missed.">		else if (type == ShapeType.CIRCLE)</span>
+<span class="pc bpc" id="L346" title="1 of 2 branches missed.">		else if (type == ShapeType.CIRCLE)</span>
 <span class="nc" id="L347">			sb.append(&quot;shape=circle&quot;);</span>
-<span class="nc bnc" id="L348" title="All 2 branches missed.">		else if (type == ShapeType.OVAL)</span>
-<span class="nc" id="L349">			sb.append(&quot;shape=ellipse&quot;);</span>
+<span class="pc bpc" id="L348" title="1 of 2 branches missed.">		else if (type == ShapeType.OVAL)</span>
+<span class="fc" id="L349">			sb.append(&quot;shape=ellipse&quot;);</span>
 <span class="nc bnc" id="L350" title="All 2 branches missed.">		else if (type == ShapeType.ROUND_RECTANGLE)</span>
 <span class="nc" id="L351">			sb.append(&quot;shape=rect,style=rounded&quot;);</span>
 		else
 <span class="nc" id="L353">			throw new IllegalStateException(type.toString());</span>
 
-<span class="nc" id="L355">	}</span>
+<span class="fc" id="L355">	}</span>
 
 	public final String getUid() {
 <span class="pc bpc" id="L358" title="1 of 2 branches missed.">		if (uid == null)</span>
@@ -392,12 +392,12 @@ public class SvekNode implements XNode {
 		// This node will have a shield if it is target of a qualified association (will
 		// have a qualifier label
 		// placed besides this type's bounding box.)
-<span class="nc bnc" id="L395" title="All 2 branches missed.">		for (Link link : this.leaf.getDiagram().getLinks())</span>
-<span class="nc bnc" id="L396" title="All 4 branches missed.">			if ((this.leaf == link.getEntity1() &amp;&amp; link.hasKal1())</span>
-<span class="nc bnc" id="L397" title="All 4 branches missed.">					|| (this.leaf == link.getEntity2() &amp;&amp; link.hasKal2()))</span>
+<span class="fc bfc" id="L395" title="All 2 branches covered.">		for (Link link : this.leaf.getDiagram().getLinks())</span>
+<span class="pc bpc" id="L396" title="1 of 4 branches missed.">			if ((this.leaf == link.getEntity1() &amp;&amp; link.hasKal1())</span>
+<span class="pc bpc" id="L397" title="1 of 4 branches missed.">					|| (this.leaf == link.getEntity2() &amp;&amp; link.hasKal2()))</span>
 <span class="nc" id="L398">				return true;</span>
 
-<span class="nc bnc" id="L400" title="All 2 branches missed.">		return shield().isZero() == false;</span>
+<span class="pc bpc" id="L400" title="1 of 2 branches missed.">		return shield().isZero() == false;</span>
 	}
 
 	public void resetMove() {

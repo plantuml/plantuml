@@ -194,7 +194,7 @@ public class Cluster implements Moveable {
 <span class="fc" id="L194">	}</span>
 
 	public final List&lt;SvekNode&gt; getNodes() {
-<span class="nc" id="L197">		return MyCollections.unmodifiableList(nodes);</span>
+<span class="fc" id="L197">		return MyCollections.unmodifiableList(nodes);</span>
 	}
 
 	public final List&lt;SvekNode&gt; getNodes(EnumSet&lt;EntityPosition&gt; position) {
@@ -206,22 +206,22 @@ public class Cluster implements Moveable {
 	}
 
 	private List&lt;SvekNode&gt; getNodesOrderedTop(Collection&lt;SvekEdge&gt; lines) {
-<span class="nc" id="L209">		final List&lt;SvekNode&gt; firsts = new ArrayList&lt;&gt;();</span>
-<span class="nc" id="L210">		final Map&lt;String, SvekNode&gt; shs = new HashMap&lt;String, SvekNode&gt;();</span>
+<span class="fc" id="L209">		final List&lt;SvekNode&gt; firsts = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L210">		final Map&lt;String, SvekNode&gt; shs = new HashMap&lt;String, SvekNode&gt;();</span>
 
-<span class="nc bnc" id="L212" title="All 2 branches missed.">		for (final Iterator&lt;SvekNode&gt; it = nodes.iterator(); it.hasNext();) {</span>
-<span class="nc" id="L213">			final SvekNode node = it.next();</span>
-<span class="nc" id="L214">			shs.put(node.getUid(), node);</span>
-<span class="nc" id="L215">		}</span>
+<span class="fc bfc" id="L212" title="All 2 branches covered.">		for (final Iterator&lt;SvekNode&gt; it = nodes.iterator(); it.hasNext();) {</span>
+<span class="fc" id="L213">			final SvekNode node = it.next();</span>
+<span class="fc" id="L214">			shs.put(node.getUid(), node);</span>
+<span class="fc" id="L215">		}</span>
 
-<span class="nc bnc" id="L217" title="All 2 branches missed.">		for (SvekEdge l : lines)</span>
-<span class="nc bnc" id="L218" title="All 2 branches missed.">			if (l.isInverted()) {</span>
-<span class="nc" id="L219">				final SvekNode sh = shs.get(l.getStartUidPrefix());</span>
-<span class="nc bnc" id="L220" title="All 4 branches missed.">				if (sh != null &amp;&amp; isNormalPosition(sh))</span>
-<span class="nc" id="L221">					firsts.add(0, sh);</span>
+<span class="fc bfc" id="L217" title="All 2 branches covered.">		for (SvekEdge l : lines)</span>
+<span class="fc bfc" id="L218" title="All 2 branches covered.">			if (l.isInverted()) {</span>
+<span class="fc" id="L219">				final SvekNode sh = shs.get(l.getStartUidPrefix());</span>
+<span class="pc bpc" id="L220" title="1 of 4 branches missed.">				if (sh != null &amp;&amp; isNormalPosition(sh))</span>
+<span class="fc" id="L221">					firsts.add(0, sh);</span>
 			}
 
-<span class="nc" id="L224">		return firsts;</span>
+<span class="fc" id="L224">		return firsts;</span>
 	}
 
 	private boolean isNormalPosition(final SvekNode sh) {
@@ -229,30 +229,30 @@ public class Cluster implements Moveable {
 	}
 
 	private List&lt;SvekNode&gt; getNodesOrderedWithoutTop(Collection&lt;SvekEdge&gt; lines) {
-<span class="nc" id="L232">		final List&lt;SvekNode&gt; all = new ArrayList&lt;&gt;(nodes);</span>
-<span class="nc" id="L233">		final Map&lt;String, SvekNode&gt; shs = new HashMap&lt;String, SvekNode&gt;();</span>
+<span class="fc" id="L232">		final List&lt;SvekNode&gt; all = new ArrayList&lt;&gt;(nodes);</span>
+<span class="fc" id="L233">		final Map&lt;String, SvekNode&gt; shs = new HashMap&lt;String, SvekNode&gt;();</span>
 
-<span class="nc bnc" id="L235" title="All 2 branches missed.">		for (final Iterator&lt;SvekNode&gt; it = all.iterator(); it.hasNext();) {</span>
-<span class="nc" id="L236">			final SvekNode sh = it.next();</span>
-<span class="nc bnc" id="L237" title="All 2 branches missed.">			if (isNormalPosition(sh) == false) {</span>
-<span class="nc" id="L238">				it.remove();</span>
-<span class="nc" id="L239">				continue;</span>
+<span class="fc bfc" id="L235" title="All 2 branches covered.">		for (final Iterator&lt;SvekNode&gt; it = all.iterator(); it.hasNext();) {</span>
+<span class="fc" id="L236">			final SvekNode sh = it.next();</span>
+<span class="fc bfc" id="L237" title="All 2 branches covered.">			if (isNormalPosition(sh) == false) {</span>
+<span class="fc" id="L238">				it.remove();</span>
+<span class="fc" id="L239">				continue;</span>
 			}
-<span class="nc" id="L241">			shs.put(sh.getUid(), sh);</span>
-<span class="nc" id="L242">		}</span>
+<span class="fc" id="L241">			shs.put(sh.getUid(), sh);</span>
+<span class="fc" id="L242">		}</span>
 
-<span class="nc bnc" id="L244" title="All 2 branches missed.">		for (SvekEdge l : lines)</span>
-<span class="nc bnc" id="L245" title="All 2 branches missed.">			if (l.isInverted()) {</span>
-<span class="nc" id="L246">				final SvekNode sh = shs.get(l.getStartUidPrefix());</span>
-<span class="nc bnc" id="L247" title="All 2 branches missed.">				if (sh != null)</span>
-<span class="nc" id="L248">					all.remove(sh);</span>
+<span class="fc bfc" id="L244" title="All 2 branches covered.">		for (SvekEdge l : lines)</span>
+<span class="fc bfc" id="L245" title="All 2 branches covered.">			if (l.isInverted()) {</span>
+<span class="fc" id="L246">				final SvekNode sh = shs.get(l.getStartUidPrefix());</span>
+<span class="fc bfc" id="L247" title="All 2 branches covered.">				if (sh != null)</span>
+<span class="fc" id="L248">					all.remove(sh);</span>
 			}
 
-<span class="nc" id="L251">		return all;</span>
+<span class="fc" id="L251">		return all;</span>
 	}
 
 	public final List&lt;Cluster&gt; getChildren() {
-<span class="nc" id="L255">		return MyCollections.unmodifiableList(children);</span>
+<span class="fc" id="L255">		return MyCollections.unmodifiableList(children);</span>
 	}
 
 	public Cluster createChild(LineLocation location, ClusterHeader clusterHeader, ColorSequence colorSequence,
@@ -268,7 +268,7 @@ public class Cluster implements Moveable {
 	}
 
 	final Entity getGroup() {
-<span class="nc" id="L271">		return group;</span>
+<span class="fc" id="L271">		return group;</span>
 	}
 
 	public final int getTitleAndAttributeWidth() {
@@ -548,16 +548,16 @@ public class Cluster implements Moveable {
 <span class="fc" id="L548">	}</span>
 
 	public boolean printCluster1(StringBuilder sb, Collection&lt;SvekEdge&gt; lines, StringBounder stringBounder) {
-<span class="nc" id="L551">		final List&lt;SvekNode&gt; tmp = getNodesOrderedTop(lines);</span>
-<span class="nc bnc" id="L552" title="All 2 branches missed.">		if (tmp.size() == 0)</span>
-<span class="nc" id="L553">			return false;</span>
+<span class="fc" id="L551">		final List&lt;SvekNode&gt; tmp = getNodesOrderedTop(lines);</span>
+<span class="fc bfc" id="L552" title="All 2 branches covered.">		if (tmp.size() == 0)</span>
+<span class="fc" id="L553">			return false;</span>
 		// A node wrapped for a horizontal link is declared by printCluster2.
-<span class="nc" id="L555">		final HorizontalLinkOrder horizontalLinkOrder = HorizontalLinkOrder.of(this, lines, skinParam.getRankdir());</span>
-<span class="nc bnc" id="L556" title="All 2 branches missed.">		for (SvekNode node : tmp)</span>
-<span class="nc bnc" id="L557" title="All 2 branches missed.">			if (horizontalLinkOrder.isWrapped(node) == false)</span>
+<span class="fc" id="L555">		final HorizontalLinkOrder horizontalLinkOrder = HorizontalLinkOrder.of(this, lines, skinParam.getRankdir());</span>
+<span class="fc bfc" id="L556" title="All 2 branches covered.">		for (SvekNode node : tmp)</span>
+<span class="pc bpc" id="L557" title="1 of 2 branches missed.">			if (horizontalLinkOrder.isWrapped(node) == false)</span>
 <span class="nc" id="L558">				node.appendShape(sb, stringBounder);</span>
 
-<span class="nc" id="L560">		return true;</span>
+<span class="fc" id="L560">		return true;</span>
 
 	}
 
@@ -588,42 +588,42 @@ public class Cluster implements Moveable {
 	public SvekNode printCluster2(StringBuilder sb, Collection&lt;SvekEdge&gt; lines, StringBounder stringBounder,
 			DotMode dotMode, GraphvizVersion graphvizVersion, DiagramType type) {
 
-<span class="nc" id="L591">		SvekNode added = null;</span>
-<span class="nc" id="L592">		final Collection&lt;Together&gt; togethers = new LinkedHashSet&lt;&gt;();</span>
-<span class="nc" id="L593">		final List&lt;SvekNode&gt; nodesOrderedWithoutTop = getNodesOrderedWithoutTop(lines);</span>
-<span class="nc" id="L594">		final HorizontalLinkOrder horizontalLinkOrder = HorizontalLinkOrder.of(this, lines, skinParam.getRankdir());</span>
-<span class="nc bnc" id="L595" title="All 2 branches missed.">		for (SvekNode node : nodesOrderedWithoutTop) {</span>
-<span class="nc" id="L596">			final Together together = node.getTogether();</span>
-<span class="nc bnc" id="L597" title="All 2 branches missed.">			if (together != null)</span>
+<span class="fc" id="L591">		SvekNode added = null;</span>
+<span class="fc" id="L592">		final Collection&lt;Together&gt; togethers = new LinkedHashSet&lt;&gt;();</span>
+<span class="fc" id="L593">		final List&lt;SvekNode&gt; nodesOrderedWithoutTop = getNodesOrderedWithoutTop(lines);</span>
+<span class="fc" id="L594">		final HorizontalLinkOrder horizontalLinkOrder = HorizontalLinkOrder.of(this, lines, skinParam.getRankdir());</span>
+<span class="fc bfc" id="L595" title="All 2 branches covered.">		for (SvekNode node : nodesOrderedWithoutTop) {</span>
+<span class="fc" id="L596">			final Together together = node.getTogether();</span>
+<span class="pc bpc" id="L597" title="1 of 2 branches missed.">			if (together != null)</span>
 <span class="nc" id="L598">				addTogetherWithParents(togethers, together);</span>
-<span class="nc bnc" id="L599" title="All 2 branches missed.">			else if (horizontalLinkOrder.isWrapped(node) == false)</span>
-<span class="nc" id="L600">				node.appendShape(sb, stringBounder);</span>
+<span class="fc bfc" id="L599" title="All 2 branches covered.">			else if (horizontalLinkOrder.isWrapped(node) == false)</span>
+<span class="fc" id="L600">				node.appendShape(sb, stringBounder);</span>
 
-<span class="nc" id="L602">			added = node;</span>
-<span class="nc" id="L603">		}</span>
-<span class="nc bnc" id="L604" title="All 2 branches missed.">		for (Cluster child : children)</span>
-<span class="nc bnc" id="L605" title="All 2 branches missed.">			if (child.group.getTogether() != null)</span>
+<span class="fc" id="L602">			added = node;</span>
+<span class="fc" id="L603">		}</span>
+<span class="fc bfc" id="L604" title="All 2 branches covered.">		for (Cluster child : children)</span>
+<span class="pc bpc" id="L605" title="1 of 2 branches missed.">			if (child.group.getTogether() != null)</span>
 <span class="nc" id="L606">				addTogetherWithParents(togethers, child.group.getTogether());</span>
 
-<span class="nc bnc" id="L608" title="All 2 branches missed.">		for (Together together : togethers)</span>
+<span class="pc bpc" id="L608" title="1 of 2 branches missed.">		for (Together together : togethers)</span>
 <span class="nc bnc" id="L609" title="All 2 branches missed.">			if (together.getParent() == null)</span>
 <span class="nc" id="L610">				printTogether(together, togethers, sb, nodesOrderedWithoutTop, stringBounder, lines, dotMode,</span>
 						graphvizVersion, type);
 
-<span class="nc bnc" id="L613" title="All 4 branches missed.">		if (skinParam.useRankSame() &amp;&amp; dotMode != DotMode.NO_LEFT_RIGHT_AND_XLABEL</span>
+<span class="pc bpc" id="L613" title="3 of 4 branches missed.">		if (skinParam.useRankSame() &amp;&amp; dotMode != DotMode.NO_LEFT_RIGHT_AND_XLABEL</span>
 <span class="nc bnc" id="L614" title="All 2 branches missed.">				&amp;&amp; graphvizVersion.ignoreHorizontalLinks() == false)</span>
 <span class="nc" id="L615">			appendRankSame(sb, lines);</span>
 
-<span class="nc bnc" id="L617" title="All 2 branches missed.">		if (horizontalLinkOrder.isEmpty()) {</span>
-<span class="nc bnc" id="L618" title="All 2 branches missed.">			for (Cluster child : children)</span>
-<span class="nc bnc" id="L619" title="All 2 branches missed.">				if (child.group.getTogether() == null)</span>
-<span class="nc" id="L620">					child.printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
+<span class="fc bfc" id="L617" title="All 2 branches covered.">		if (horizontalLinkOrder.isEmpty()) {</span>
+<span class="fc bfc" id="L618" title="All 2 branches covered.">			for (Cluster child : children)</span>
+<span class="pc bpc" id="L619" title="1 of 2 branches missed.">				if (child.group.getTogether() == null)</span>
+<span class="fc" id="L620">					child.printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
 		} else {
-<span class="nc" id="L622">			printInHorizontalLinkOrder(sb, horizontalLinkOrder, lines, stringBounder, dotMode, graphvizVersion,</span>
+<span class="fc" id="L622">			printInHorizontalLinkOrder(sb, horizontalLinkOrder, lines, stringBounder, dotMode, graphvizVersion,</span>
 					type);
 		}
 
-<span class="nc" id="L626">		return added;</span>
+<span class="fc" id="L626">		return added;</span>
 	}
 
 <span class="fc" id="L629">	private int horizontalCounter = 0;</span>
@@ -631,16 +631,16 @@ public class Cluster implements Moveable {
 	private void printInHorizontalLinkOrder(StringBuilder sb, HorizontalLinkOrder horizontalLinkOrder,
 			Collection&lt;SvekEdge&gt; lines, StringBounder stringBounder, DotMode dotMode, GraphvizVersion graphvizVersion,
 			DiagramType type) {
-<span class="nc bnc" id="L634" title="All 2 branches missed.">		for (Object item : horizontalLinkOrder.getSequence())</span>
-<span class="nc bnc" id="L635" title="All 2 branches missed.">			if (item instanceof Cluster) {</span>
-<span class="nc" id="L636">				((Cluster) item).printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
+<span class="fc bfc" id="L634" title="All 2 branches covered.">		for (Object item : horizontalLinkOrder.getSequence())</span>
+<span class="fc bfc" id="L635" title="All 2 branches covered.">			if (item instanceof Cluster) {</span>
+<span class="fc" id="L636">				((Cluster) item).printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
 			} else {
-<span class="nc" id="L638">				sb.append(&quot;subgraph &quot; + getClusterId() + &quot;h&quot; + horizontalCounter + &quot; {label=\&quot;\&quot;;\n&quot;);</span>
-<span class="nc" id="L639">				((SvekNode) item).appendShape(sb, stringBounder);</span>
-<span class="nc" id="L640">				sb.append(&quot;}\n&quot;);</span>
-<span class="nc" id="L641">				horizontalCounter++;</span>
+<span class="fc" id="L638">				sb.append(&quot;subgraph &quot; + getClusterId() + &quot;h&quot; + horizontalCounter + &quot; {label=\&quot;\&quot;;\n&quot;);</span>
+<span class="fc" id="L639">				((SvekNode) item).appendShape(sb, stringBounder);</span>
+<span class="fc" id="L640">				sb.append(&quot;}\n&quot;);</span>
+<span class="fc" id="L641">				horizontalCounter++;</span>
 			}
-<span class="nc" id="L643">	}</span>
+<span class="fc" id="L643">	}</span>
 
 	private static void addTogetherWithParents(Collection&lt;Together&gt; collection, Together together) {
 <span class="nc" id="L646">		Together t = together;</span>
@@ -668,8 +668,8 @@ public class Cluster implements Moveable {
 
 	private void printInternal(StringBuilder sb, Collection&lt;SvekEdge&gt; lines, StringBounder stringBounder,
 			DotMode dotMode, GraphvizVersion graphvizVersion, DiagramType type) {
-<span class="nc" id="L671">		new ClusterDotString(this, skinParam).printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
-<span class="nc" id="L672">	}</span>
+<span class="fc" id="L671">		new ClusterDotString(this, skinParam).printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
+<span class="fc" id="L672">	}</span>
 
 	private void appendRankSame(StringBuilder sb, Collection&lt;SvekEdge&gt; lines) {
 <span class="nc bnc" id="L675" title="All 2 branches missed.">		for (String same : getRankSame(lines)) {</span>
@@ -709,21 +709,21 @@ public class Cluster implements Moveable {
 	}
 
 	static String getSpecialPointId(Entity group) {
-<span class="nc" id="L712">		return CENTER_ID + group.getUid();</span>
+<span class="fc" id="L712">		return CENTER_ID + group.getUid();</span>
 	}
 
 	String getMinPoint(DiagramType type) {
-<span class="nc bnc" id="L716" title="All 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
+<span class="pc bpc" id="L716" title="1 of 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
 <span class="nc" id="L717">			return &quot;minPoint&quot; + color;</span>
 
-<span class="nc" id="L719">		return null;</span>
+<span class="fc" id="L719">		return null;</span>
 	}
 
 	String getMaxPoint(DiagramType type) {
-<span class="nc bnc" id="L723" title="All 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
+<span class="pc bpc" id="L723" title="1 of 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
 <span class="nc" id="L724">			return &quot;maxPoint&quot; + color;</span>
 
-<span class="nc" id="L726">		return null;</span>
+<span class="fc" id="L726">		return null;</span>
 	}
 
 	public boolean isLabel() {
@@ -731,11 +731,11 @@ public class Cluster implements Moveable {
 	}
 
 	int getColor() {
-<span class="nc" id="L734">		return color;</span>
+<span class="fc" id="L734">		return color;</span>
 	}
 
 	int getTitleColor() {
-<span class="nc" id="L738">		return colorTitle;</span>
+<span class="fc" id="L738">		return colorTitle;</span>
 	}
 
 	private final HColor getBackColor(Style style) {

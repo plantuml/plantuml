@@ -42,43 +42,43 @@ public class EntityPort {
 	private final String entityUid;
 	private final String portId;
 
-<span class="nc" id="L45">	private EntityPort(String entityUid, String portId) {</span>
-<span class="nc" id="L46">		this.entityUid = entityUid;</span>
-<span class="nc" id="L47">		this.portId = portId;</span>
-<span class="nc" id="L48">	}</span>
+<span class="fc" id="L45">	private EntityPort(String entityUid, String portId) {</span>
+<span class="fc" id="L46">		this.entityUid = entityUid;</span>
+<span class="fc" id="L47">		this.portId = portId;</span>
+<span class="fc" id="L48">	}</span>
 
 	public static EntityPort create(String entityUid, String portName) {
-<span class="nc bnc" id="L51" title="All 2 branches missed.">		return new EntityPort(entityUid, portName == null ? null : Ports.encodePortNameToId(portName));</span>
+<span class="pc bpc" id="L51" title="1 of 2 branches missed.">		return new EntityPort(entityUid, portName == null ? null : Ports.encodePortNameToId(portName));</span>
 	}
 
 	public static EntityPort forPort(String entityUid) {
-<span class="nc" id="L55">		return new EntityPort(entityUid, &quot;P&quot;);</span>
+<span class="fc" id="L55">		return new EntityPort(entityUid, &quot;P&quot;);</span>
 	}
 
 	public String getFullString() {
-<span class="nc bnc" id="L59" title="All 2 branches missed.">		if (portId != null)</span>
-<span class="nc" id="L60">			return entityUid + &quot;:&quot; + portId;</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">		if (portId != null)</span>
+<span class="fc" id="L60">			return entityUid + &quot;:&quot; + portId;</span>
 
-<span class="nc" id="L62">		return entityUid;</span>
+<span class="fc" id="L62">		return entityUid;</span>
 	}
 
 	private boolean isShielded() {
-<span class="nc" id="L66">		return entityUid.endsWith(&quot;:h&quot;);</span>
+<span class="fc" id="L66">		return entityUid.endsWith(&quot;:h&quot;);</span>
 	}
 
 	public String getPrefix() {
-<span class="nc bnc" id="L70" title="All 2 branches missed.">		if (isShielded())</span>
+<span class="pc bpc" id="L70" title="1 of 2 branches missed.">		if (isShielded())</span>
 <span class="nc" id="L71">			return entityUid.substring(0, entityUid.length() - 2);</span>
 
-<span class="nc" id="L73">		return entityUid;</span>
+<span class="fc" id="L73">		return entityUid;</span>
 	}
 
 	public boolean startsWith(String centerId) {
-<span class="nc" id="L77">		return entityUid.startsWith(centerId);</span>
+<span class="fc" id="L77">		return entityUid.startsWith(centerId);</span>
 	}
 
 	public boolean equalsId(EntityPort other) {
-<span class="nc" id="L81">		return this.entityUid.equals(other.entityUid);</span>
+<span class="fc" id="L81">		return this.entityUid.equals(other.entityUid);</span>
 	}
 
 }

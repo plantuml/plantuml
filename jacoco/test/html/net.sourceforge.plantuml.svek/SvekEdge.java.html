@@ -119,7 +119,7 @@ import net.sourceforge.plantuml.utils.Position;
 @DuplicateCode(reference = &quot;SvekEdge, CucaDiagramFileMakerElk, CucaDiagramFileMakerSmetana&quot;)
 public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 
-<span class="nc" id="L122">	private static final XDimension2D CONSTRAINT_SPOT = new XDimension2D(10, 10);</span>
+<span class="fc" id="L122">	private static final XDimension2D CONSTRAINT_SPOT = new XDimension2D(10, 10);</span>
 
 	private final Cluster ltail;
 	private final Cluster lhead;
@@ -132,7 +132,7 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 	private final TextBlock startTailRoleText;
 	private final TextBlock endHeadRoleText;
 	private final TextBlock labelText;
-<span class="nc" id="L135">	private boolean divideLabelWidthByTwo = false;</span>
+<span class="fc" id="L135">	private boolean divideLabelWidthByTwo = false;</span>
 
 	private final int lineColor;
 	private final int noteLabelColor;
@@ -171,7 +171,7 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 	}
 
 	private LinkStrategy getLinkStrategy() {
-<span class="nc" id="L174">		return link.getLinkStrategy();</span>
+<span class="fc" id="L174">		return link.getLinkStrategy();</span>
 	}
 
 	public Direction getArrowDirection() {
@@ -227,87 +227,87 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 	public SvekEdge(Link link, ISkinParam skinParam, StringBounder stringBounder, FontConfiguration font,
 			FontConfiguration cardinalityFont, Bibliotekon bibliotekon, Pragma pragma,
 			GraphvizVersion graphvizVersion) {
-<span class="nc" id="L230">		super(link, skinParam, bibliotekon);</span>
+<span class="fc" id="L230">		super(link, skinParam, bibliotekon);</span>
 
-<span class="nc bnc" id="L232" title="All 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
-<span class="nc bnc" id="L233" title="All 2 branches missed.">			if (graphvizVersion.useShieldForQuantifier()</span>
+<span class="pc bpc" id="L232" title="1 of 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
+<span class="pc bpc" id="L233" title="1 of 2 branches missed.">			if (graphvizVersion.useShieldForQuantifier()</span>
 <span class="nc bnc" id="L234" title="All 4 branches missed.">					&amp;&amp; (link.getLinkArg().getQuantifier1() != null || link.getLinkArg().getRole1() != null))</span>
 <span class="nc" id="L235">				link.getEntity1().ensureMargins(Margins.uniform(16));</span>
 
-<span class="nc bnc" id="L237" title="All 2 branches missed.">			if (graphvizVersion.useShieldForQuantifier()</span>
+<span class="pc bpc" id="L237" title="1 of 2 branches missed.">			if (graphvizVersion.useShieldForQuantifier()</span>
 <span class="nc bnc" id="L238" title="All 4 branches missed.">					&amp;&amp; (link.getLinkArg().getQuantifier2() != null || link.getLinkArg().getRole2() != null))</span>
 <span class="nc" id="L239">				link.getEntity2().ensureMargins(Margins.uniform(16));</span>
 		}
 
-<span class="nc bnc" id="L242" title="All 2 branches missed.">		if (link.getLinkArg().getKal1() != null)</span>
+<span class="pc bpc" id="L242" title="1 of 2 branches missed.">		if (link.getLinkArg().getKal1() != null)</span>
 <span class="nc" id="L243">			this.kal1 = new Kal(this, link.getLinkArg().getKal1(), skinParam, link.getEntity1(), link, stringBounder);</span>
 
-<span class="nc bnc" id="L245" title="All 2 branches missed.">		if (link.getLinkArg().getKal2() != null)</span>
+<span class="pc bpc" id="L245" title="1 of 2 branches missed.">		if (link.getLinkArg().getKal2() != null)</span>
 <span class="nc" id="L246">			this.kal2 = new Kal(this, link.getLinkArg().getKal2(), skinParam, link.getEntity2(), link, stringBounder);</span>
 
-<span class="nc" id="L248">		this.useRankSame = skinParam.useRankSame();</span>
-<span class="nc" id="L249">		this.startUid = link.getEntityPort1(bibliotekon);</span>
-<span class="nc" id="L250">		this.endUid = link.getEntityPort2(bibliotekon);</span>
+<span class="fc" id="L248">		this.useRankSame = skinParam.useRankSame();</span>
+<span class="fc" id="L249">		this.startUid = link.getEntityPort1(bibliotekon);</span>
+<span class="fc" id="L250">		this.endUid = link.getEntityPort2(bibliotekon);</span>
 
-<span class="nc" id="L252">		Cluster ltail = null;</span>
-<span class="nc bnc" id="L253" title="All 2 branches missed.">		if (startUid.startsWith(Cluster.CENTER_ID))</span>
+<span class="fc" id="L252">		Cluster ltail = null;</span>
+<span class="pc bpc" id="L253" title="1 of 2 branches missed.">		if (startUid.startsWith(Cluster.CENTER_ID))</span>
 <span class="nc" id="L254">			ltail = getCluster2(bibliotekon, link.getEntity1());</span>
 
-<span class="nc" id="L256">		Cluster lhead = null;</span>
-<span class="nc bnc" id="L257" title="All 2 branches missed.">		if (endUid.startsWith(Cluster.CENTER_ID))</span>
+<span class="fc" id="L256">		Cluster lhead = null;</span>
+<span class="pc bpc" id="L257" title="1 of 2 branches missed.">		if (endUid.startsWith(Cluster.CENTER_ID))</span>
 <span class="nc" id="L258">			lhead = getCluster2(bibliotekon, link.getEntity2());</span>
 
-<span class="nc bnc" id="L260" title="All 2 branches missed.">		if (link.getColors() != null) {</span>
-<span class="nc" id="L261">			skinParam = link.getColors().mute(skinParam);</span>
-<span class="nc" id="L262">			font = font.mute(link.getColors());</span>
+<span class="pc bpc" id="L260" title="1 of 2 branches missed.">		if (link.getColors() != null) {</span>
+<span class="fc" id="L261">			skinParam = link.getColors().mute(skinParam);</span>
+<span class="fc" id="L262">			font = font.mute(link.getColors());</span>
 		}
-<span class="nc" id="L264">		this.backgroundColor = skinParam.getBackgroundColor();</span>
-<span class="nc" id="L265">		this.defaultThickness = skinParam.getThickness(LineParam.arrow, null);</span>
-<span class="nc" id="L266">		this.arrowLollipopColor = skinParam.getHtmlColor(ColorParam.arrowLollipop, null, false);</span>
-<span class="nc bnc" id="L267" title="All 2 branches missed.">		if (arrowLollipopColor == null)</span>
-<span class="nc" id="L268">			this.arrowLollipopColor = backgroundColor;</span>
+<span class="fc" id="L264">		this.backgroundColor = skinParam.getBackgroundColor();</span>
+<span class="fc" id="L265">		this.defaultThickness = skinParam.getThickness(LineParam.arrow, null);</span>
+<span class="fc" id="L266">		this.arrowLollipopColor = skinParam.getHtmlColor(ColorParam.arrowLollipop, null, false);</span>
+<span class="pc bpc" id="L267" title="1 of 2 branches missed.">		if (arrowLollipopColor == null)</span>
+<span class="fc" id="L268">			this.arrowLollipopColor = backgroundColor;</span>
 
-<span class="nc" id="L270">		this.pragma = pragma;</span>
-<span class="nc" id="L271">		this.stringBounder = stringBounder;</span>
-<span class="nc" id="L272">		this.ltail = ltail;</span>
-<span class="nc" id="L273">		this.lhead = lhead;</span>
+<span class="fc" id="L270">		this.pragma = pragma;</span>
+<span class="fc" id="L271">		this.stringBounder = stringBounder;</span>
+<span class="fc" id="L272">		this.ltail = ltail;</span>
+<span class="fc" id="L273">		this.lhead = lhead;</span>
 
-<span class="nc" id="L275">		this.lineColor = bibliotekon.getColorSequence().getValue();</span>
-<span class="nc" id="L276">		this.noteLabelColor = bibliotekon.getColorSequence().getValue();</span>
-<span class="nc" id="L277">		this.startTailColor = bibliotekon.getColorSequence().getValue();</span>
-<span class="nc" id="L278">		this.endHeadColor = bibliotekon.getColorSequence().getValue();</span>
+<span class="fc" id="L275">		this.lineColor = bibliotekon.getColorSequence().getValue();</span>
+<span class="fc" id="L276">		this.noteLabelColor = bibliotekon.getColorSequence().getValue();</span>
+<span class="fc" id="L277">		this.startTailColor = bibliotekon.getColorSequence().getValue();</span>
+<span class="fc" id="L278">		this.endHeadColor = bibliotekon.getColorSequence().getValue();</span>
 
 		TextBlock labelOnly;
-<span class="nc bnc" id="L281" title="All 2 branches missed.">		if (Display.isNull(link.getLabel())) {</span>
-<span class="nc" id="L282">			labelOnly = TextBlockUtils.EMPTY_TEXT_BLOCK;</span>
-<span class="nc bnc" id="L283" title="All 2 branches missed.">			if (getLinkArrow() != LinkArrow.NONE_OR_SEVERAL)</span>
+<span class="fc bfc" id="L281" title="All 2 branches covered.">		if (Display.isNull(link.getLabel())) {</span>
+<span class="fc" id="L282">			labelOnly = TextBlockUtils.EMPTY_TEXT_BLOCK;</span>
+<span class="pc bpc" id="L283" title="1 of 2 branches missed.">			if (getLinkArrow() != LinkArrow.NONE_OR_SEVERAL)</span>
 <span class="nc" id="L284">				labelOnly = StringWithArrow.addMagicArrow(labelOnly, this, font);</span>
 
 		} else {
-<span class="nc" id="L287">			final HorizontalAlignment alignment = getMessageTextAlignment(diagramType(), skinParam);</span>
-<span class="nc" id="L288">			final boolean hasSeveralGuideLines = link.getLabel().hasSeveralGuideLines();</span>
-<span class="nc" id="L289">			final Style arrowStyle = skinParam.getCurrentStyleBuilder()</span>
-<span class="nc" id="L290">					.getMergedStyle(getDefaultStyleDefinition(link.getStereotype()));</span>
-<span class="nc" id="L291">			final LineBreakStrategy styleWidth = arrowStyle.wrapWidth();</span>
-<span class="nc bnc" id="L292" title="All 2 branches missed.">			final LineBreakStrategy wrapWidth = styleWidth.getMaxWidth() &gt; 0</span>
+<span class="fc" id="L287">			final HorizontalAlignment alignment = getMessageTextAlignment(diagramType(), skinParam);</span>
+<span class="fc" id="L288">			final boolean hasSeveralGuideLines = link.getLabel().hasSeveralGuideLines();</span>
+<span class="fc" id="L289">			final Style arrowStyle = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L290">					.getMergedStyle(getDefaultStyleDefinition(link.getStereotype()));</span>
+<span class="fc" id="L291">			final LineBreakStrategy styleWidth = arrowStyle.wrapWidth();</span>
+<span class="pc bpc" id="L292" title="1 of 2 branches missed.">			final LineBreakStrategy wrapWidth = styleWidth.getMaxWidth() &gt; 0</span>
 <span class="nc" id="L293">					? styleWidth</span>
-<span class="nc" id="L294">					: skinParam.maxMessageSize();</span>
+<span class="fc" id="L294">					: skinParam.maxMessageSize();</span>
 			final TextBlock block;
-<span class="nc bnc" id="L296" title="All 2 branches missed.">			if (hasSeveralGuideLines)</span>
+<span class="pc bpc" id="L296" title="1 of 2 branches missed.">			if (hasSeveralGuideLines)</span>
 <span class="nc" id="L297">				block = StringWithArrow.addSeveralMagicArrows(link.getLabel(), this, font, alignment, skinParam);</span>
 			else
-<span class="nc" id="L299">				block = link.getLabel().create0(font, alignment, skinParam, wrapWidth,</span>
+<span class="fc" id="L299">				block = link.getLabel().create0(font, alignment, skinParam, wrapWidth,</span>
 						CreoleMode.SIMPLE_LINE, null, null);
 
-<span class="nc" id="L302">			labelOnly = addVisibilityModifier(block, link, skinParam);</span>
-<span class="nc bnc" id="L303" title="All 4 branches missed.">			if (getLinkArrow() != LinkArrow.NONE_OR_SEVERAL &amp;&amp; hasSeveralGuideLines == false)</span>
+<span class="fc" id="L302">			labelOnly = addVisibilityModifier(block, link, skinParam);</span>
+<span class="pc bpc" id="L303" title="3 of 4 branches missed.">			if (getLinkArrow() != LinkArrow.NONE_OR_SEVERAL &amp;&amp; hasSeveralGuideLines == false)</span>
 <span class="nc" id="L304">				labelOnly = StringWithArrow.addMagicArrow(labelOnly, this, font);</span>
 
 		}
 
-<span class="nc" id="L308">		final CucaNote note = link.getNote();</span>
-<span class="nc bnc" id="L309" title="All 2 branches missed.">		if (note == null) {</span>
-<span class="nc" id="L310">			labelText = labelOnly;</span>
+<span class="fc" id="L308">		final CucaNote note = link.getNote();</span>
+<span class="pc bpc" id="L309" title="1 of 2 branches missed.">		if (note == null) {</span>
+<span class="fc" id="L310">			labelText = labelOnly;</span>
 		} else {
 <span class="nc" id="L312">			final TextBlock noteOnly = new EntityImageNoteLink(note.getDisplay(), note.getColors(), skinParam,</span>
 <span class="nc" id="L313">					link.getStyleBuilder());</span>
@@ -326,34 +326,34 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 
 		}
 
-<span class="nc bnc" id="L329" title="All 2 branches missed.">		if (link.getQuantifier1() == null)</span>
-<span class="nc" id="L330">			startTailText = null;</span>
+<span class="pc bpc" id="L329" title="1 of 2 branches missed.">		if (link.getQuantifier1() == null)</span>
+<span class="fc" id="L330">			startTailText = null;</span>
 		else
 <span class="nc" id="L332">			startTailText = Display.getWithNewlines(skinParam.getPragma(), link.getQuantifier1())</span>
 <span class="nc" id="L333">					.create(cardinalityFont, HorizontalAlignment.CENTER, skinParam);</span>
 
-<span class="nc bnc" id="L335" title="All 2 branches missed.">		if (link.getQuantifier2() == null)</span>
-<span class="nc" id="L336">			endHeadText = null;</span>
+<span class="pc bpc" id="L335" title="1 of 2 branches missed.">		if (link.getQuantifier2() == null)</span>
+<span class="fc" id="L336">			endHeadText = null;</span>
 		else
 <span class="nc" id="L338">			endHeadText = Display.getWithNewlines(skinParam.getPragma(), link.getQuantifier2()).create(cardinalityFont,</span>
 					HorizontalAlignment.CENTER, skinParam);
 
-<span class="nc bnc" id="L341" title="All 2 branches missed.">		if (link.getRole1() == null)</span>
-<span class="nc" id="L342">			startTailRoleText = null;</span>
+<span class="pc bpc" id="L341" title="1 of 2 branches missed.">		if (link.getRole1() == null)</span>
+<span class="fc" id="L342">			startTailRoleText = null;</span>
 		else
 <span class="nc" id="L344">			startTailRoleText = RoleLabels.create(link.getRole1(), skinParam.getPragma(), cardinalityFont, skinParam);</span>
 
-<span class="nc bnc" id="L346" title="All 2 branches missed.">		if (link.getRole2() == null)</span>
-<span class="nc" id="L347">			endHeadRoleText = null;</span>
+<span class="pc bpc" id="L346" title="1 of 2 branches missed.">		if (link.getRole2() == null)</span>
+<span class="fc" id="L347">			endHeadRoleText = null;</span>
 		else
 <span class="nc" id="L349">			endHeadRoleText = RoleLabels.create(link.getRole2(), skinParam.getPragma(), cardinalityFont, skinParam);</span>
 
-<span class="nc bnc" id="L351" title="All 2 branches missed.">		if (link.getType().getMiddleDecor() == LinkMiddleDecor.NONE)</span>
-<span class="nc" id="L352">			this.labelShield = 0;</span>
+<span class="pc bpc" id="L351" title="1 of 2 branches missed.">		if (link.getType().getMiddleDecor() == LinkMiddleDecor.NONE)</span>
+<span class="fc" id="L352">			this.labelShield = 0;</span>
 		else
 <span class="nc" id="L354">			this.labelShield = 7;</span>
 
-<span class="nc" id="L356">	}</span>
+<span class="fc" id="L356">	}</span>
 
 	/**
 	 * Graphviz only knows about the size of the quantifier (see appendLine()), but
@@ -387,31 +387,31 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 	private Kal kal2;
 
 	private TextBlock addVisibilityModifier(TextBlock block, Link link, ISkinParam skinParam) {
-<span class="nc" id="L390">		final VisibilityModifier visibilityModifier = link.getVisibilityModifier();</span>
-<span class="nc bnc" id="L391" title="All 2 branches missed.">		if (visibilityModifier != null) {</span>
+<span class="fc" id="L390">		final VisibilityModifier visibilityModifier = link.getVisibilityModifier();</span>
+<span class="pc bpc" id="L391" title="1 of 2 branches missed.">		if (visibilityModifier != null) {</span>
 <span class="nc" id="L392">			final Rose rose = new Rose();</span>
 <span class="nc" id="L393">			final HColor fore = rose.getHtmlColor(skinParam, visibilityModifier.getForeground());</span>
 <span class="nc" id="L394">			TextBlock visibility = visibilityModifier.getUBlock(skinParam.classAttributeIconSize(), fore, null, false);</span>
 <span class="nc" id="L395">			visibility = TextBlockUtils.withMargin(visibility, 0, 1, 2, 0);</span>
 <span class="nc" id="L396">			block = TextBlockUtils.mergeLR(visibility, block, VerticalAlignment.CENTER);</span>
 		}
-<span class="nc bnc" id="L398" title="All 2 branches missed.">		final double marginLabel = startUid.equalsId(endUid) ? 6 : 1;</span>
-<span class="nc" id="L399">		return TextBlockUtils.withMargin(block, marginLabel, marginLabel);</span>
+<span class="pc bpc" id="L398" title="1 of 2 branches missed.">		final double marginLabel = startUid.equalsId(endUid) ? 6 : 1;</span>
+<span class="fc" id="L399">		return TextBlockUtils.withMargin(block, marginLabel, marginLabel);</span>
 	}
 
 	private HorizontalAlignment getMessageTextAlignment(DiagramType diagramType, ISkinParam skinParam) {
-<span class="nc bnc" id="L403" title="All 2 branches missed.">		if (diagramType == DiagramType.STATE)</span>
+<span class="pc bpc" id="L403" title="1 of 2 branches missed.">		if (diagramType == DiagramType.STATE)</span>
 <span class="nc" id="L404">			return skinParam.getHorizontalAlignment(AlignmentParam.stateMessageAlignment, null, false, null);</span>
 
-<span class="nc" id="L406">		return skinParam.getDefaultTextAlignment(HorizontalAlignment.CENTER);</span>
+<span class="fc" id="L406">		return skinParam.getDefaultTextAlignment(HorizontalAlignment.CENTER);</span>
 	}
 
 	public boolean hasNoteLabelText() {
-<span class="nc bnc" id="L410" title="All 4 branches missed.">		return labelText != null &amp;&amp; labelText != TextBlockUtils.EMPTY_TEXT_BLOCK;</span>
+<span class="pc bpc" id="L410" title="1 of 4 branches missed.">		return labelText != null &amp;&amp; labelText != TextBlockUtils.EMPTY_TEXT_BLOCK;</span>
 	}
 
 	private LinkArrow getLinkArrow() {
-<span class="nc" id="L414">		return link.getLinkArrow();</span>
+<span class="fc" id="L414">		return link.getLinkArrow();</span>
 	}
 
 	public void appendLine(GraphvizVersion graphvizVersion, StringBuilder sb, DotMode dotMode, DotSplines dotSplines) {
@@ -421,26 +421,26 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 		// sb.append(&quot;-&gt;&quot;);
 		// sb.append(startUid);
 		// } else {
-<span class="nc" id="L424">		sb.append(startUid.getFullString());</span>
-<span class="nc" id="L425">		sb.append(&quot;-&gt;&quot;);</span>
-<span class="nc" id="L426">		sb.append(endUid.getFullString());</span>
+<span class="fc" id="L424">		sb.append(startUid.getFullString());</span>
+<span class="fc" id="L425">		sb.append(&quot;-&gt;&quot;);</span>
+<span class="fc" id="L426">		sb.append(endUid.getFullString());</span>
 		// }
-<span class="nc" id="L428">		sb.append(&quot;[&quot;);</span>
-<span class="nc" id="L429">		final LinkType linkType = link.getTypePatchCluster();</span>
-<span class="nc" id="L430">		String decoration = linkType.getSpecificDecorationSvek(getLinkStrategy());</span>
-<span class="nc bnc" id="L431" title="All 4 branches missed.">		if (decoration.length() &gt; 0 &amp;&amp; decoration.endsWith(&quot;,&quot;) == false)</span>
-<span class="nc" id="L432">			decoration += &quot;,&quot;;</span>
+<span class="fc" id="L428">		sb.append(&quot;[&quot;);</span>
+<span class="fc" id="L429">		final LinkType linkType = link.getTypePatchCluster();</span>
+<span class="fc" id="L430">		String decoration = linkType.getSpecificDecorationSvek(getLinkStrategy());</span>
+<span class="pc bpc" id="L431" title="2 of 4 branches missed.">		if (decoration.length() &gt; 0 &amp;&amp; decoration.endsWith(&quot;,&quot;) == false)</span>
+<span class="fc" id="L432">			decoration += &quot;,&quot;;</span>
 
-<span class="nc" id="L434">		sb.append(decoration);</span>
+<span class="fc" id="L434">		sb.append(decoration);</span>
 
-<span class="nc" id="L436">		int length = link.getLength();</span>
+<span class="fc" id="L436">		int length = link.getLength();</span>
 
-<span class="nc bnc" id="L438" title="All 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
-<span class="nc bnc" id="L439" title="All 4 branches missed.">			if (graphvizVersion.ignoreHorizontalLinks() &amp;&amp; length == 1)</span>
+<span class="pc bpc" id="L438" title="1 of 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
+<span class="pc bpc" id="L439" title="3 of 4 branches missed.">			if (graphvizVersion.ignoreHorizontalLinks() &amp;&amp; length == 1)</span>
 <span class="nc" id="L440">				length = 2;</span>
 		}
 
-<span class="nc bnc" id="L443" title="All 2 branches missed.">		if (useRankSame) {</span>
+<span class="pc bpc" id="L443" title="1 of 2 branches missed.">		if (useRankSame) {</span>
 <span class="nc bnc" id="L444" title="All 6 branches missed.">			if (pragma.isDefine(PragmaKey.HORIZONTAL_LINE_BETWEEN_DIFFERENT_PACKAGE_ALLOWED) || link.isInvis()</span>
 					|| length != 1) {
 				// if (graphvizVersion.isJs() == false) {
@@ -449,70 +449,70 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 				// }
 			}
 		} else {
-<span class="nc" id="L452">			sb.append(&quot;minlen=&quot; + (length - 1));</span>
-<span class="nc" id="L453">			sb.append(&quot;,&quot;);</span>
+<span class="fc" id="L452">			sb.append(&quot;minlen=&quot; + (length - 1));</span>
+<span class="fc" id="L453">			sb.append(&quot;,&quot;);</span>
 		}
-<span class="nc" id="L455">		sb.append(&quot;color=\&quot;&quot; + XColor.toHexRGBColor(lineColor) + &quot;\&quot;&quot;);</span>
-<span class="nc bnc" id="L456" title="All 4 branches missed.">		if (hasNoteLabelText() || link.getLinkConstraint() != null) {</span>
-<span class="nc" id="L457">			sb.append(&quot;,&quot;);</span>
-<span class="nc bnc" id="L458" title="All 2 branches missed.">			if (TeaVM.isTeaVM()) {</span>
+<span class="fc" id="L455">		sb.append(&quot;color=\&quot;&quot; + XColor.toHexRGBColor(lineColor) + &quot;\&quot;&quot;);</span>
+<span class="pc bpc" id="L456" title="1 of 4 branches missed.">		if (hasNoteLabelText() || link.getLinkConstraint() != null) {</span>
+<span class="fc" id="L457">			sb.append(&quot;,&quot;);</span>
+<span class="pc bpc" id="L458" title="1 of 2 branches missed.">			if (TeaVM.isTeaVM()) {</span>
 <span class="nc" id="L459">				sb.append(&quot;label=&lt;&quot;);</span>
-<span class="nc bnc" id="L460" title="All 6 branches missed.">			} else if (graphvizVersion.useXLabelInsteadOfLabel() || dotMode == DotMode.NO_LEFT_RIGHT_AND_XLABEL</span>
+<span class="pc bpc" id="L460" title="2 of 6 branches missed.">			} else if (graphvizVersion.useXLabelInsteadOfLabel() || dotMode == DotMode.NO_LEFT_RIGHT_AND_XLABEL</span>
 					|| dotSplines == DotSplines.ORTHO) {
-<span class="nc" id="L462">				sb.append(&quot;xlabel=&lt;&quot;);</span>
+<span class="fc" id="L462">				sb.append(&quot;xlabel=&lt;&quot;);</span>
 			} else {
-<span class="nc" id="L464">				sb.append(&quot;label=&lt;&quot;);</span>
+<span class="fc" id="L464">				sb.append(&quot;label=&lt;&quot;);</span>
 			}
-<span class="nc bnc" id="L466" title="All 2 branches missed.">			XDimension2D dimNote = hasNoteLabelText() ? labelText.calculateDimension(stringBounder) : CONSTRAINT_SPOT;</span>
-<span class="nc" id="L467">			dimNote = dimNote.delta(2 * labelShield);</span>
+<span class="pc bpc" id="L466" title="1 of 2 branches missed.">			XDimension2D dimNote = hasNoteLabelText() ? labelText.calculateDimension(stringBounder) : CONSTRAINT_SPOT;</span>
+<span class="fc" id="L467">			dimNote = dimNote.delta(2 * labelShield);</span>
 
-<span class="nc" id="L469">			appendTable(sb, eventuallyDivideByTwo(dimNote), noteLabelColor, graphvizVersion);</span>
-<span class="nc" id="L470">			sb.append(&quot;&gt;&quot;);</span>
+<span class="fc" id="L469">			appendTable(sb, eventuallyDivideByTwo(dimNote), noteLabelColor, graphvizVersion);</span>
+<span class="fc" id="L470">			sb.append(&quot;&gt;&quot;);</span>
 		}
 
-<span class="nc bnc" id="L473" title="All 2 branches missed.">		if (startTailText != null) {</span>
+<span class="pc bpc" id="L473" title="1 of 2 branches missed.">		if (startTailText != null) {</span>
 <span class="nc" id="L474">			sb.append(&quot;,&quot;);</span>
 <span class="nc" id="L475">			sb.append(&quot;taillabel=&lt;&quot;);</span>
 <span class="nc" id="L476">			appendTable(sb, startTailText.calculateDimension(stringBounder), startTailColor, graphvizVersion);</span>
 <span class="nc" id="L477">			sb.append(&quot;&gt;&quot;);</span>
-<span class="nc bnc" id="L478" title="All 2 branches missed.">		} else if (startTailRoleText != null) {</span>
+<span class="pc bpc" id="L478" title="1 of 2 branches missed.">		} else if (startTailRoleText != null) {</span>
 <span class="nc" id="L479">			sb.append(&quot;,&quot;);</span>
 <span class="nc" id="L480">			sb.append(&quot;taillabel=&lt;&quot;);</span>
 <span class="nc" id="L481">			appendTable(sb, startTailRoleText.calculateDimension(stringBounder), startTailColor, graphvizVersion);</span>
 <span class="nc" id="L482">			sb.append(&quot;&gt;&quot;);</span>
 		}
-<span class="nc bnc" id="L484" title="All 2 branches missed.">		if (endHeadText != null) {</span>
+<span class="pc bpc" id="L484" title="1 of 2 branches missed.">		if (endHeadText != null) {</span>
 <span class="nc" id="L485">			sb.append(&quot;,&quot;);</span>
 <span class="nc" id="L486">			sb.append(&quot;headlabel=&lt;&quot;);</span>
 <span class="nc" id="L487">			appendTable(sb, endHeadText.calculateDimension(stringBounder), endHeadColor, graphvizVersion);</span>
 <span class="nc" id="L488">			sb.append(&quot;&gt;&quot;);</span>
-<span class="nc bnc" id="L489" title="All 2 branches missed.">		} else if (endHeadRoleText != null) {</span>
+<span class="pc bpc" id="L489" title="1 of 2 branches missed.">		} else if (endHeadRoleText != null) {</span>
 <span class="nc" id="L490">			sb.append(&quot;,&quot;);</span>
 <span class="nc" id="L491">			sb.append(&quot;headlabel=&lt;&quot;);</span>
 <span class="nc" id="L492">			appendTable(sb, endHeadRoleText.calculateDimension(stringBounder), endHeadColor, graphvizVersion);</span>
 <span class="nc" id="L493">			sb.append(&quot;&gt;&quot;);</span>
 		}
 
-<span class="nc bnc" id="L496" title="All 2 branches missed.">		if (link.isInvis()) {</span>
+<span class="pc bpc" id="L496" title="1 of 2 branches missed.">		if (link.isInvis()) {</span>
 <span class="nc" id="L497">			sb.append(&quot;,&quot;);</span>
 <span class="nc" id="L498">			sb.append(&quot;style=invis&quot;);</span>
 		}
 
-<span class="nc bnc" id="L501" title="All 4 branches missed.">		if (link.isConstraint() == false || link.hasTwoEntryPointsSameContainer())</span>
+<span class="pc bpc" id="L501" title="2 of 4 branches missed.">		if (link.isConstraint() == false || link.hasTwoEntryPointsSameContainer())</span>
 <span class="nc" id="L502">			sb.append(&quot;,constraint=false&quot;);</span>
 
-<span class="nc bnc" id="L504" title="All 2 branches missed.">		if (link.getSametail() != null)</span>
+<span class="pc bpc" id="L504" title="1 of 2 branches missed.">		if (link.getSametail() != null)</span>
 <span class="nc" id="L505">			sb.append(&quot;,sametail=&quot; + link.getSametail());</span>
 
-<span class="nc" id="L507">		sb.append(&quot;];&quot;);</span>
-<span class="nc" id="L508">		SvekUtils.println(sb);</span>
-<span class="nc" id="L509">	}</span>
+<span class="fc" id="L507">		sb.append(&quot;];&quot;);</span>
+<span class="fc" id="L508">		SvekUtils.println(sb);</span>
+<span class="fc" id="L509">	}</span>
 
 	private XDimension2D eventuallyDivideByTwo(XDimension2D dim) {
-<span class="nc bnc" id="L512" title="All 2 branches missed.">		if (divideLabelWidthByTwo)</span>
+<span class="pc bpc" id="L512" title="1 of 2 branches missed.">		if (divideLabelWidthByTwo)</span>
 <span class="nc" id="L513">			return new XDimension2D(dim.getWidth() / 2, dim.getHeight());</span>
 
-<span class="nc" id="L515">		return dim;</span>
+<span class="fc" id="L515">		return dim;</span>
 	}
 
 	public String rankSame() {
@@ -528,32 +528,32 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 	}
 
 	public static void appendTable(StringBuilder sb, XDimension2D dim, int col, GraphvizVersion graphvizVersion) {
-<span class="nc" id="L531">		final int w = (int) dim.getWidth();</span>
-<span class="nc" id="L532">		final int h = (int) dim.getHeight();</span>
-<span class="nc" id="L533">		appendTable(sb, w, h, col);</span>
-<span class="nc" id="L534">	}</span>
+<span class="fc" id="L531">		final int w = (int) dim.getWidth();</span>
+<span class="fc" id="L532">		final int h = (int) dim.getHeight();</span>
+<span class="fc" id="L533">		appendTable(sb, w, h, col);</span>
+<span class="fc" id="L534">	}</span>
 
 	public static void appendTable(StringBuilder sb, int w, int h, int col) {
-<span class="nc" id="L537">		sb.append(&quot;&lt;TABLE &quot;);</span>
-<span class="nc" id="L538">		sb.append(&quot;BGCOLOR=\&quot;&quot; + XColor.toHexRGBColor(col) + &quot;\&quot; &quot;);</span>
-<span class="nc" id="L539">		sb.append(&quot;FIXEDSIZE=\&quot;TRUE\&quot; WIDTH=\&quot;&quot; + w + &quot;\&quot; HEIGHT=\&quot;&quot; + h + &quot;\&quot;&gt;&quot;);</span>
-<span class="nc" id="L540">		sb.append(&quot;&lt;TR&quot;);</span>
-<span class="nc" id="L541">		sb.append(&quot;&gt;&quot;);</span>
-<span class="nc" id="L542">		sb.append(&quot;&lt;TD&quot;);</span>
+<span class="fc" id="L537">		sb.append(&quot;&lt;TABLE &quot;);</span>
+<span class="fc" id="L538">		sb.append(&quot;BGCOLOR=\&quot;&quot; + XColor.toHexRGBColor(col) + &quot;\&quot; &quot;);</span>
+<span class="fc" id="L539">		sb.append(&quot;FIXEDSIZE=\&quot;TRUE\&quot; WIDTH=\&quot;&quot; + w + &quot;\&quot; HEIGHT=\&quot;&quot; + h + &quot;\&quot;&gt;&quot;);</span>
+<span class="fc" id="L540">		sb.append(&quot;&lt;TR&quot;);</span>
+<span class="fc" id="L541">		sb.append(&quot;&gt;&quot;);</span>
+<span class="fc" id="L542">		sb.append(&quot;&lt;TD&quot;);</span>
 		// sb.append(&quot; FIXEDSIZE=\&quot;TRUE\&quot; WIDTH=\&quot;&quot; + 0 + &quot;\&quot; HEIGHT=\&quot;&quot; + 0 +
 		// &quot;\&quot;&quot;);
-<span class="nc" id="L545">		sb.append(&quot;&gt;&quot;);</span>
-<span class="nc" id="L546">		sb.append(&quot;&lt;/TD&gt;&quot;);</span>
-<span class="nc" id="L547">		sb.append(&quot;&lt;/TR&gt;&quot;);</span>
-<span class="nc" id="L548">		sb.append(&quot;&lt;/TABLE&gt;&quot;);</span>
-<span class="nc" id="L549">	}</span>
+<span class="fc" id="L545">		sb.append(&quot;&gt;&quot;);</span>
+<span class="fc" id="L546">		sb.append(&quot;&lt;/TD&gt;&quot;);</span>
+<span class="fc" id="L547">		sb.append(&quot;&lt;/TR&gt;&quot;);</span>
+<span class="fc" id="L548">		sb.append(&quot;&lt;/TABLE&gt;&quot;);</span>
+<span class="fc" id="L549">	}</span>
 
 	public final String getStartUidPrefix() {
-<span class="nc" id="L552">		return startUid.getPrefix();</span>
+<span class="fc" id="L552">		return startUid.getPrefix();</span>
 	}
 
 	public final String getEndUidPrefix() {
-<span class="nc" id="L556">		return endUid.getPrefix();</span>
+<span class="fc" id="L556">		return endUid.getPrefix();</span>
 	}
 
 	private UDrawable getExtremitySpecial(XPoint2D center, LinkDecor decor, double angle, Cluster cluster,
@@ -867,9 +867,9 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 	}
 
 	private StyleQuery getDefaultStyleDefinition(Stereotype stereotype) {
-<span class="nc" id="L870">		final StyleQuery result = StyleQueries.ARROW.add(diagramType().getStyleName());</span>
+<span class="fc" id="L870">		final StyleQuery result = StyleQueries.ARROW.add(diagramType().getStyleName());</span>
 
-<span class="nc" id="L872">		return result.withStereotype(stereotype);</span>
+<span class="fc" id="L872">		return result.withStereotype(stereotype);</span>
 	}
 
 	private Set&lt;String&gt; ids;
@@ -1177,60 +1177,60 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 <span class="nc" id="L1177">	}</span>
 
 	public boolean isInverted() {
-<span class="nc" id="L1180">		return link.isInverted();</span>
+<span class="fc" id="L1180">		return link.isInverted();</span>
 	}
 
 	private double getDecorDzeta() {
-<span class="nc" id="L1184">		final LinkType linkType = link.getType();</span>
-<span class="nc" id="L1185">		final int size1 = linkType.getDecor1().getMargin();</span>
-<span class="nc" id="L1186">		final int size2 = linkType.getDecor2().getMargin();</span>
-<span class="nc" id="L1187">		return size1 + size2;</span>
+<span class="fc" id="L1184">		final LinkType linkType = link.getType();</span>
+<span class="fc" id="L1185">		final int size1 = linkType.getDecor1().getMargin();</span>
+<span class="fc" id="L1186">		final int size2 = linkType.getDecor2().getMargin();</span>
+<span class="fc" id="L1187">		return size1 + size2;</span>
 	}
 
 	public double getHorizontalDzeta(StringBounder stringBounder) {
-<span class="nc bnc" id="L1191" title="All 2 branches missed.">		if (startUid.equalsId(endUid))</span>
+<span class="pc bpc" id="L1191" title="1 of 2 branches missed.">		if (startUid.equalsId(endUid))</span>
 <span class="nc" id="L1192">			return getDecorDzeta();</span>
 
 		final ArithmeticStrategy strategy;
-<span class="nc bnc" id="L1195" title="All 2 branches missed.">		if (isHorizontal())</span>
-<span class="nc" id="L1196">			strategy = new ArithmeticStrategySum();</span>
+<span class="fc bfc" id="L1195" title="All 2 branches covered.">		if (isHorizontal())</span>
+<span class="fc" id="L1196">			strategy = new ArithmeticStrategySum();</span>
 		else
-<span class="nc" id="L1198">			return 0;</span>
+<span class="fc" id="L1198">			return 0;</span>
 
-<span class="nc bnc" id="L1200" title="All 2 branches missed.">		if (hasNoteLabelText())</span>
+<span class="pc bpc" id="L1200" title="1 of 2 branches missed.">		if (hasNoteLabelText())</span>
 <span class="nc" id="L1201">			strategy.eat(labelText.calculateDimension(stringBounder).getWidth());</span>
 
-<span class="nc bnc" id="L1203" title="All 2 branches missed.">		if (startTailText != null)</span>
+<span class="pc bpc" id="L1203" title="1 of 2 branches missed.">		if (startTailText != null)</span>
 <span class="nc" id="L1204">			strategy.eat(startTailText.calculateDimension(stringBounder).getWidth());</span>
 
-<span class="nc bnc" id="L1206" title="All 2 branches missed.">		if (endHeadText != null)</span>
+<span class="pc bpc" id="L1206" title="1 of 2 branches missed.">		if (endHeadText != null)</span>
 <span class="nc" id="L1207">			strategy.eat(endHeadText.calculateDimension(stringBounder).getWidth());</span>
 
-<span class="nc" id="L1209">		return strategy.getResult() + getDecorDzeta();</span>
+<span class="fc" id="L1209">		return strategy.getResult() + getDecorDzeta();</span>
 	}
 
 	private boolean isHorizontal() {
-<span class="nc bnc" id="L1213" title="All 2 branches missed.">		return link.getLength() == 1;</span>
+<span class="fc bfc" id="L1213" title="All 2 branches covered.">		return link.getLength() == 1;</span>
 	}
 
 	public double getVerticalDzeta(StringBounder stringBounder) {
-<span class="nc bnc" id="L1217" title="All 2 branches missed.">		if (startUid.equalsId(endUid))</span>
+<span class="pc bpc" id="L1217" title="1 of 2 branches missed.">		if (startUid.equalsId(endUid))</span>
 <span class="nc" id="L1218">			return getDecorDzeta();</span>
 
-<span class="nc bnc" id="L1220" title="All 2 branches missed.">		if (isHorizontal())</span>
-<span class="nc" id="L1221">			return 0;</span>
+<span class="fc bfc" id="L1220" title="All 2 branches covered.">		if (isHorizontal())</span>
+<span class="fc" id="L1221">			return 0;</span>
 
-<span class="nc" id="L1223">		final ArithmeticStrategy strategy = new ArithmeticStrategySum();</span>
-<span class="nc bnc" id="L1224" title="All 2 branches missed.">		if (hasNoteLabelText())</span>
-<span class="nc" id="L1225">			strategy.eat(labelText.calculateDimension(stringBounder).getHeight());</span>
+<span class="fc" id="L1223">		final ArithmeticStrategy strategy = new ArithmeticStrategySum();</span>
+<span class="fc bfc" id="L1224" title="All 2 branches covered.">		if (hasNoteLabelText())</span>
+<span class="fc" id="L1225">			strategy.eat(labelText.calculateDimension(stringBounder).getHeight());</span>
 
-<span class="nc bnc" id="L1227" title="All 2 branches missed.">		if (startTailText != null)</span>
+<span class="pc bpc" id="L1227" title="1 of 2 branches missed.">		if (startTailText != null)</span>
 <span class="nc" id="L1228">			strategy.eat(startTailText.calculateDimension(stringBounder).getHeight());</span>
 
-<span class="nc bnc" id="L1230" title="All 2 branches missed.">		if (endHeadText != null)</span>
+<span class="pc bpc" id="L1230" title="1 of 2 branches missed.">		if (endHeadText != null)</span>
 <span class="nc" id="L1231">			strategy.eat(endHeadText.calculateDimension(stringBounder).getHeight());</span>
 
-<span class="nc" id="L1233">		return strategy.getResult() + getDecorDzeta();</span>
+<span class="fc" id="L1233">		return strategy.getResult() + getDecorDzeta();</span>
 	}
 
 	public void manageCollision(Collection&lt;SvekNode&gt; allNodes) {
@@ -1281,7 +1281,7 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 	}
 
 	public int getLength() {
-<span class="nc" id="L1284">		return link.getLength();</span>
+<span class="fc" id="L1284">		return link.getLength();</span>
 	}
 
 	public void setOpale(boolean opale) {
@@ -1299,7 +1299,7 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 	}
 
 	public boolean isLinkFromOrTo(Entity group) {
-<span class="nc bnc" id="L1302" title="All 4 branches missed.">		return link.getEntity1() == group || link.getEntity2() == group;</span>
+<span class="pc bpc" id="L1302" title="2 of 4 branches missed.">		return link.getEntity1() == group || link.getEntity2() == group;</span>
 	}
 
 	public boolean hasEntryPoint() {

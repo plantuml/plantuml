@@ -192,9 +192,9 @@ public class FontConfiguration {
 	}
 
 	public FontConfiguration mute(Colors colors) {
-<span class="nc" id="L195">		final HColor color = Objects.requireNonNull(colors).getColor(ColorType.TEXT);</span>
-<span class="nc bnc" id="L196" title="All 2 branches missed.">		if (color == null)</span>
-<span class="nc" id="L197">			return this;</span>
+<span class="fc" id="L195">		final HColor color = Objects.requireNonNull(colors).getColor(ColorType.TEXT);</span>
+<span class="pc bpc" id="L196" title="1 of 2 branches missed.">		if (color == null)</span>
+<span class="fc" id="L197">			return this;</span>
 
 <span class="nc" id="L199">		return changeColor(color);</span>
 	}
