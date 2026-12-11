@@ -282,9 +282,21 @@ public class SURL {
 		// Thanks to Agasthya Kasturi
 		if (full.contains("@"))
 			return false;
-		for (String allow : getUrlAllowList())
-			if (full.startsWith(cleanPath(allow)))
-				return true;
+		for (String allow : getUrlAllowList()) {
+			final String cleanAllow = cleanPath(allow);
+			if (full.startsWith(cleanAllow)) {
+				try {
+					final URL allowedUrl = new URL(cleanAllow);
+					final int allowedPort = allowedUrl.getPort() == -1 ? allowedUrl.getDefaultPort() : allowedUrl.getPort();
+					final int urlPort = internal.getPort() == -1 ? internal.getDefaultPort() : internal.getPort();
+					if (internal.getProtocol().equalsIgnoreCase(allowedUrl.getProtocol())
+							&& internal.getHost().equalsIgnoreCase(allowedUrl.getHost()) && urlPort == allowedPort)
+						return true;
+				} catch (MalformedURLException e) {
+					// Invalid allowlist entries do not authorize a URL.
+				}
+			}
+		}
 
 		return false;
 	}
