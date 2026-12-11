@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - allowListMatchesSchemeHostPortAndPath(String, String, boolean)</title>
+<link href="../../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<div class="breadcrumbs">
+<a class="breadcrumb" href="../../index.html">all</a> &gt; 
+<a class="breadcrumb" href="../index.html">net.sourceforge.plantuml.security.UrlAllowListTest</a> &gt; 
+<span class="breadcrumb">allowListMatchesSchemeHostPortAndPath(String, String, boolean)</span>
+</div>
+<div class="tab-container">
+<ul class="tabLinks">
+<li>
+<a class="successGroup" href="#">Gradle Test Run :test</a>
+</li>
+</ul>
+<div class="tab">
+<h2>Gradle Test Run :test</h2>
+<h1>allowListMatchesSchemeHostPortAndPath(String, String, boolean)</h1>
+<div class="tab-container">
+<ul class="tabLinks">
+<li>
+<a class="" href="#">summary</a>
+</li>
+</ul>
+<div class="tab">
+<h2>summary</h2>
+<div>
+<div class="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox">
+<div class="counter">28</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox">
+<div class="counter">0</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox">
+<div class="counter">0</div>
+<p>skipped</p>
+</div>
+</td>
+<td>
+<div class="infoBox duration">
+<div class="counter">0.019s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox success successRate">
+<div class="percent">100%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<table class="test-results">
+<thead>
+<tr>
+<th>Child</th>
+<th>Name</th>
+<th>Tests</th>
+<th>Failures</th>
+<th>Skipped</th>
+<th>Duration</th>
+<th>Success rate</th>
+</tr>
+</thead>
+<tr>
+<td class="success">&quot;https://trusted.example:443/&quot; | &quot;https://trusted.example/private&quot; -&gt; &quot;true&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[10]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;http://trusted.example&quot; | &quot;http://trusted.example:80/private&quot; -&gt; &quot;true&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[11]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;http://trusted.example:8080&quot; | &quot;http://trusted.example:8080/private&quot; -&gt; &quot;true&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[12]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;http://trusted.example:8080&quot; | &quot;http://trusted.example/private&quot; -&gt; &quot;false&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[13]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;http://trusted.example:8080&quot; | &quot;http://trusted.example:80800/private&quot; -&gt; &quot;false&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[14]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://trusted.example&quot; | &quot;http://trusted.example/private&quot; -&gt; &quot;false&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[15]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://trusted.example/repo&quot; | &quot;https://trusted.example/repo/a.puml&quot; -&gt; &quot;true&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[16]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://trusted.example/repo&quot; | &quot;https://trusted.example/repo?x=1&quot; -&gt; &quot;true&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[17]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://trusted.example/repo&quot; | &quot;https://trusted.example/repository&quot; -&gt; &quot;false&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[18]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://trusted.example/repo/&quot; | &quot;https://trusted.example/repo/a.puml&quot; -&gt; &quot;true&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[19]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://trusted.example&quot; | &quot;https://trusted.example/private&quot; -&gt; &quot;true&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[1]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://trusted.example/repo/&quot; | &quot;https://trusted.example/other&quot; -&gt; &quot;false&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[20]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://trusted.example/repo/&quot; | &quot;https://trusted.example/repo/../admin&quot; -&gt; &quot;false&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[21]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://trusted.example/repo/&quot; | &quot;https://trusted.example/repo/%2e%2e/admin&quot; -&gt; &quot;false&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[22]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://trusted.example&quot; | &quot;https://user@trusted.example/private&quot; -&gt; &quot;true&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[23]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://trusted.example&quot; | &quot;https://trusted.example@attacker.invalid/private&quot; -&gt; &quot;false&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[24]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://other.example;;https://another.example&quot; | &quot;https://attacker.invalid/&quot; -&gt; &quot;false&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[25]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://&quot; | &quot;https://attacker.invalid/&quot; -&gt; &quot;false&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[26]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;trusted.example&quot; | &quot;https://trusted.example/&quot; -&gt; &quot;false&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[27]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://other.example;https://trusted.example&quot; | &quot;https://trusted.example/private&quot; -&gt; &quot;true&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[28]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://trusted.example&quot; | &quot;https://trusted.example&quot; -&gt; &quot;true&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[2]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://trusted.example&quot; | &quot;https://TRUSTED.example/private&quot; -&gt; &quot;true&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[3]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://trusted.example&quot; | &quot;https://trusted.example.attacker.invalid/private&quot; -&gt; &quot;false&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[4]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://trusted.example&quot; | &quot;https://trusted.example.attacker.invalid:9443/private&quot; -&gt; &quot;false&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[5]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://trusted.example&quot; | &quot;https://trusted.examplex/&quot; -&gt; &quot;false&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[6]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://trusted.example&quot; | &quot;https://trusted.example:9443/private&quot; -&gt; &quot;false&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[7]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://trusted.example&quot; | &quot;https://trusted.example:443/private&quot; -&gt; &quot;true&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[8]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">&quot;https://trusted.example&quot; | &quot;https://trusted.example:80/private&quot; -&gt; &quot;false&quot;</td>
+<td class="path">allowListMatchesSchemeHostPortAndPath(String, String, boolean)[9]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="https://www.gradle.org">Gradle 9.3.1</a> at Dec 11, 2026, 7:04:55 PM</p>
+</div>
+</div>
+</body>
+</html>

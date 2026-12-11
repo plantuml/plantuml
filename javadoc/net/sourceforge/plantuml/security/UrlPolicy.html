@@ -94,7 +94,8 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">UrlPolicy</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Decides which URL a diagram may read, working on the string of the URL only
- (no java.net, no DNS), for the C build.
+ (no java.net, no DNS), for the C build. Its allowlist rule,
+ <code>isInAllowList(String)</code>, is also the one of <a href="SURL.html" title="class in net.sourceforge.plantuml.security"><code>SURL</code></a> on the JVM.
  <p>
  It applies the rules of <a href="SURL.html#isUrlOk()"><code>SURL.isUrlOk()</code></a> and of <a href="URLCheck.html" title="class in net.sourceforge.plantuml.security"><code>URLCheck</code></a> on the
  JVM. What needs the network is left to the native code: the refusal of the

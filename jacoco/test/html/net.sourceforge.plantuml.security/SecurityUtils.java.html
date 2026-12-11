@@ -216,9 +216,9 @@ import net.sourceforge.plantuml.utils.MyCollections;
 	 * @return the previous profile
 	 */
 	public static synchronized SecurityProfile replaceSecurityProfile(SecurityProfile profile) {
-<span class="nc" id="L219">		final SecurityProfile previous = current;</span>
-<span class="nc" id="L220">		current = profile;</span>
-<span class="nc" id="L221">		return previous;</span>
+<span class="fc" id="L219">		final SecurityProfile previous = current;</span>
+<span class="fc" id="L220">		current = profile;</span>
+<span class="fc" id="L221">		return previous;</span>
 	}
 
 	private static boolean isJavascriptLink(String url) {

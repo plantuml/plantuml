@@ -10234,16 +10234,16 @@ Used By:
 --------------------------------------------------
 
 Stats:
-    Total Classes: 8
-    Concrete Classes: 8
+    Total Classes: 7
+    Concrete Classes: 7
     Abstract Classes: 0
 
     Ca: 17
-    Ce: 20
+    Ce: 19
 
     A: 0
-    I: 0.54
-    D: 0.46
+    I: 0.53
+    D: 0.47
 
 Abstract Classes:
 
@@ -10255,7 +10255,6 @@ Concrete Classes:
     net.sourceforge.plantuml.security.SURL$3
     net.sourceforge.plantuml.security.SecurityProfile
     net.sourceforge.plantuml.security.URLCheck
-    net.sourceforge.plantuml.security.UrlPolicy
 
 Depends Upon:
     java.awt.image
@@ -10267,7 +10266,6 @@ Depends Upon:
     java.nio.file
     java.util
     java.util.concurrent
-    java.util.regex
     javax.imageio
     javax.imageio.stream
     javax.swing
@@ -16316,7 +16314,7 @@ java.util.concurrent,0,0,8,0,0,0,1,1
 java.util.concurrent.atomic,0,0,5,0,0,0,1,1
 java.util.function,0,0,3,0,0,0,1,1
 java.util.logging,0,0,2,0,0,0,1,1
-java.util.regex,0,0,15,0,0,0,1,1
+java.util.regex,0,0,14,0,0,0,1,1
 java.util.zip,0,0,5,0,0,0,1,1
 javax.crypto,0,0,1,0,0,0,1,1
 javax.crypto.spec,0,0,1,0,0,0,1,1
@@ -16498,7 +16496,7 @@ net.sourceforge.plantuml.salt,9,1,3,21,0.11,0.88,0.01,1
 net.sourceforge.plantuml.salt.element,32,3,3,16,0.09,0.84,0.06,1
 net.sourceforge.plantuml.salt.factory,19,2,1,8,0.11,0.89,0.01,1
 net.sourceforge.plantuml.sdot,21,0,0,14,0,1,0,1
-net.sourceforge.plantuml.security,8,0,17,20,0,0.54,0.46,1
+net.sourceforge.plantuml.security,7,0,17,19,0,0.53,0.47,1
 net.sourceforge.plantuml.security.authentication,6,3,4,3,0.5,0.43,0.07,1
 net.sourceforge.plantuml.security.authentication.basicauth,1,0,1,3,0,0.75,0.25,1
 net.sourceforge.plantuml.security.authentication.oauth,4,1,0,11,0.25,1,0.25,1

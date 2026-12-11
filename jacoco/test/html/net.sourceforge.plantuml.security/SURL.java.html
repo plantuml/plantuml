@@ -49,8 +49,6 @@ import java.net.URL;
 import java.net.URLConnection;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -122,10 +120,10 @@ public class SURL {
 	 */
 	private final String securityIdentifier;
 
-<span class="fc" id="L125">	private SURL(URL url, String securityIdentifier) {</span>
-<span class="fc" id="L126">		this.internal = Objects.requireNonNull(url);</span>
-<span class="fc" id="L127">		this.securityIdentifier = Objects.requireNonNull(securityIdentifier);</span>
-<span class="fc" id="L128">	}</span>
+<span class="fc" id="L123">	private SURL(URL url, String securityIdentifier) {</span>
+<span class="fc" id="L124">		this.internal = Objects.requireNonNull(url);</span>
+<span class="fc" id="L125">		this.securityIdentifier = Objects.requireNonNull(securityIdentifier);</span>
+<span class="fc" id="L126">	}</span>
 
 	/**
 	 * Create a secure URL from a String.
@@ -137,16 +135,16 @@ public class SURL {
 	 * @return the secure URL or null
 	 */
 	public static SURL create(String url) {
-<span class="pc bpc" id="L140" title="1 of 2 branches missed.">		if (url == null)</span>
-<span class="nc" id="L141">			return null;</span>
+<span class="pc bpc" id="L138" title="1 of 2 branches missed.">		if (url == null)</span>
+<span class="nc" id="L139">			return null;</span>
 
-<span class="pc bpc" id="L143" title="1 of 4 branches missed.">		if (url.startsWith(&quot;http://&quot;) || url.startsWith(&quot;https://&quot;))</span>
+<span class="pc bpc" id="L141" title="1 of 4 branches missed.">		if (url.startsWith(&quot;http://&quot;) || url.startsWith(&quot;https://&quot;))</span>
 			try {
-<span class="fc" id="L145">				return create(new URI(url).toURL());</span>
-<span class="nc" id="L146">			} catch (MalformedURLException | URISyntaxException e) {</span>
-<span class="nc" id="L147">				Logme.error(e);</span>
+<span class="fc" id="L143">				return create(new URI(url).toURL());</span>
+<span class="nc" id="L144">			} catch (MalformedURLException | URISyntaxException e) {</span>
+<span class="nc" id="L145">				Logme.error(e);</span>
 			}
-<span class="nc" id="L149">		return null;</span>
+<span class="nc" id="L147">		return null;</span>
 	}
 
 	/**
@@ -160,92 +158,92 @@ public class SURL {
 	 * @throws URISyntaxException
 	 */
 	public static SURL create(URL url) throws MalformedURLException, URISyntaxException {
-<span class="pc bpc" id="L163" title="1 of 2 branches missed.">		if (url == null)</span>
-<span class="nc" id="L164">			throw new MalformedURLException(&quot;URL cannot be null&quot;);</span>
+<span class="pc bpc" id="L161" title="1 of 2 branches missed.">		if (url == null)</span>
+<span class="nc" id="L162">			throw new MalformedURLException(&quot;URL cannot be null&quot;);</span>
 
-<span class="pc bpc" id="L166" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
-<span class="nc" id="L167">			return new SURL(url, WITHOUT_AUTHENTICATION);</span>
+<span class="pc bpc" id="L164" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
+<span class="nc" id="L165">			return new SURL(url, WITHOUT_AUTHENTICATION);</span>
 		} else {
-<span class="fc" id="L169">			final String credentialId = url.getUserInfo();</span>
+<span class="fc" id="L167">			final String credentialId = url.getUserInfo();</span>
 
-<span class="fc bfc" id="L171" title="All 4 branches covered.">			if (credentialId == null || credentialId.indexOf(':') &gt; 0)</span>
+<span class="fc bfc" id="L169" title="All 4 branches covered.">			if (credentialId == null || credentialId.indexOf(':') &gt; 0)</span>
 				// No user info at all, or a user with password (This is a legacy BasicAuth
 				// access, and we bypass it):
-<span class="fc" id="L174">				return new SURL(url, WITHOUT_AUTHENTICATION);</span>
-<span class="fc bfc" id="L175" title="All 2 branches covered.">			else if (SecurityUtils.existsSecurityCredentials(credentialId))</span>
+<span class="fc" id="L172">				return new SURL(url, WITHOUT_AUTHENTICATION);</span>
+<span class="fc bfc" id="L173" title="All 2 branches covered.">			else if (SecurityUtils.existsSecurityCredentials(credentialId))</span>
 				// Given userInfo, but without a password. We try to find SecurityCredentials
-<span class="fc" id="L177">				return new SURL(removeUserInfo(url), credentialId);</span>
+<span class="fc" id="L175">				return new SURL(removeUserInfo(url), credentialId);</span>
 			else
-<span class="fc" id="L179">				return new SURL(url, WITHOUT_AUTHENTICATION);</span>
+<span class="fc" id="L177">				return new SURL(url, WITHOUT_AUTHENTICATION);</span>
 		}
 	}
 
 	public PortableImage readRasterImageFromURL() {
-<span class="nc bnc" id="L184" title="All 2 branches missed.">		if (isUrlOk())</span>
+<span class="nc bnc" id="L182" title="All 2 branches missed.">		if (isUrlOk())</span>
 			try {
-<span class="nc" id="L186">				final byte[] bytes = getBytes();</span>
-<span class="nc bnc" id="L187" title="All 4 branches missed.">				if (bytes == null || bytes.length == 0)</span>
-<span class="nc" id="L188">					return null;</span>
-<span class="nc" id="L189">				final ImageIcon tmp = new ImageIcon(bytes);</span>
-<span class="nc" id="L190">				return SecurityUtils.readRasterImage(tmp);</span>
-<span class="nc" id="L191">			} catch (Exception e) {</span>
-<span class="nc" id="L192">				Logme.error(e);</span>
+<span class="nc" id="L184">				final byte[] bytes = getBytes();</span>
+<span class="nc bnc" id="L185" title="All 4 branches missed.">				if (bytes == null || bytes.length == 0)</span>
+<span class="nc" id="L186">					return null;</span>
+<span class="nc" id="L187">				final ImageIcon tmp = new ImageIcon(bytes);</span>
+<span class="nc" id="L188">				return SecurityUtils.readRasterImage(tmp);</span>
+<span class="nc" id="L189">			} catch (Exception e) {</span>
+<span class="nc" id="L190">				Logme.error(e);</span>
 			}
-<span class="nc" id="L194">		return null;</span>
+<span class="nc" id="L192">		return null;</span>
 	}
 
 	/**
 	 * Check SecurityProfile to see if this URL can be opened.
 	 */
 	public boolean isUrlOk() {
-<span class="pc bpc" id="L201" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
-<span class="nc" id="L202">			return true;</span>
+<span class="pc bpc" id="L199" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
+<span class="nc" id="L200">			return true;</span>
 		} else {
-<span class="pc bpc" id="L204" title="1 of 2 branches missed.">			if (SecurityUtils.getSecurityProfile() == SecurityProfile.SANDBOX)</span>
+<span class="pc bpc" id="L202" title="1 of 2 branches missed.">			if (SecurityUtils.getSecurityProfile() == SecurityProfile.SANDBOX)</span>
 				// In SANDBOX, we cannot read any URL
-<span class="nc" id="L206">				return false;</span>
+<span class="nc" id="L204">				return false;</span>
 
-<span class="pc bpc" id="L208" title="1 of 2 branches missed.">			if (isInUrlAllowList())</span>
-<span class="nc" id="L209">				return true;</span>
+<span class="fc bfc" id="L206" title="All 2 branches covered.">			if (isInUrlAllowList())</span>
+<span class="fc" id="L207">				return true;</span>
 
-<span class="pc bpc" id="L211" title="1 of 2 branches missed.">			if (SecurityUtils.getSecurityProfile() == SecurityProfile.LEGACY) {</span>
-<span class="pc bpc" id="L212" title="1 of 2 branches missed.">				if (URLCheck.isURLforbidden(cleanPath(internal.toString())))</span>
-<span class="nc" id="L213">					return false;</span>
-<span class="fc" id="L214">				return true;</span>
+<span class="fc bfc" id="L209" title="All 2 branches covered.">			if (SecurityUtils.getSecurityProfile() == SecurityProfile.LEGACY) {</span>
+<span class="pc bpc" id="L210" title="1 of 2 branches missed.">				if (URLCheck.isURLforbidden(cleanPath(internal.toString())))</span>
+<span class="nc" id="L211">					return false;</span>
+<span class="fc" id="L212">				return true;</span>
 			}
 
-<span class="nc bnc" id="L217" title="All 2 branches missed.">			if (SecurityUtils.getSecurityProfile() == SecurityProfile.INSECURE)</span>
+<span class="pc bpc" id="L215" title="1 of 2 branches missed.">			if (SecurityUtils.getSecurityProfile() == SecurityProfile.INSECURE)</span>
 				// We are INSECURE anyway
-<span class="nc" id="L219">				return true;</span>
+<span class="nc" id="L217">				return true;</span>
 
-<span class="nc bnc" id="L221" title="All 2 branches missed.">			if (SecurityUtils.getSecurityProfile() == SecurityProfile.INTERNET</span>
-<span class="nc bnc" id="L222" title="All 2 branches missed.">					|| SecurityUtils.getSecurityProfile() == SecurityProfile.INTERNET_WITH_DOTSVG) {</span>
-<span class="nc bnc" id="L223" title="All 2 branches missed.">				if (URLCheck.isURLforbidden(cleanPath(internal.toString())))</span>
-<span class="nc" id="L224">					return false;</span>
+<span class="pc bpc" id="L219" title="1 of 2 branches missed.">			if (SecurityUtils.getSecurityProfile() == SecurityProfile.INTERNET</span>
+<span class="pc bpc" id="L220" title="1 of 2 branches missed.">					|| SecurityUtils.getSecurityProfile() == SecurityProfile.INTERNET_WITH_DOTSVG) {</span>
+<span class="nc bnc" id="L221" title="All 2 branches missed.">				if (URLCheck.isURLforbidden(cleanPath(internal.toString())))</span>
+<span class="nc" id="L222">					return false;</span>
 
-<span class="nc" id="L226">				final int port = internal.getPort();</span>
+<span class="nc" id="L224">				final int port = internal.getPort();</span>
 				// Using INTERNET profile, port 80 and 443 are ok
-<span class="nc bnc" id="L228" title="All 6 branches missed.">				return port == 80 || port == 443 || port == -1;</span>
+<span class="nc bnc" id="L226" title="All 6 branches missed.">				return port == 80 || port == 443 || port == -1;</span>
 			}
-<span class="nc" id="L230">			return false;</span>
+<span class="fc" id="L228">			return false;</span>
 		}
 	}
 
 	/**
 	 * Regex to remove the UserInfo part from a URL.
 	 */
-<span class="fc" id="L237">	private static final Pattern PATTERN_USERINFO = Pattern.compile(&quot;(^https?://)([-_0-9a-zA-Z]+@)([^@]*)$&quot;);</span>
+<span class="fc" id="L235">	private static final Pattern PATTERN_USERINFO = Pattern.compile(&quot;(^https?://)([-_0-9a-zA-Z]+@)([^@]*)$&quot;);</span>
 
-<span class="pc bpc" id="L239" title="1 of 2 branches missed.">	private static final ExecutorService EXE = TeaVM.isTeaVM() ? null</span>
-<span class="fc" id="L240">			: Executors.newCachedThreadPool(new ThreadFactory() {</span>
+<span class="pc bpc" id="L237" title="1 of 2 branches missed.">	private static final ExecutorService EXE = TeaVM.isTeaVM() ? null</span>
+<span class="fc" id="L238">			: Executors.newCachedThreadPool(new ThreadFactory() {</span>
 				public Thread newThread(Runnable r) {
-<span class="fc" id="L242">					final Thread t = Executors.defaultThreadFactory().newThread(r);</span>
-<span class="fc" id="L243">					t.setDaemon(true);</span>
-<span class="fc" id="L244">					return t;</span>
+<span class="fc" id="L240">					final Thread t = Executors.defaultThreadFactory().newThread(r);</span>
+<span class="fc" id="L241">					t.setDaemon(true);</span>
+<span class="fc" id="L242">					return t;</span>
 				}
 			});
 
-<span class="fc" id="L248">	private static final Map&lt;String, Long&gt; BAD_HOSTS = new ConcurrentHashMap&lt;String, Long&gt;();</span>
+<span class="fc" id="L246">	private static final Map&lt;String, Long&gt; BAD_HOSTS = new ConcurrentHashMap&lt;String, Long&gt;();</span>
 
 	/**
 	 * Creates a URL without UserInfo part and without SecurityCredentials.
@@ -256,7 +254,7 @@ public class SURL {
 	 * @throws URISyntaxException
 	 */
 	static SURL createWithoutUser(URL url) throws MalformedURLException, URISyntaxException {
-<span class="fc" id="L259">		return new SURL(removeUserInfo(url), WITHOUT_AUTHENTICATION);</span>
+<span class="fc" id="L257">		return new SURL(removeUserInfo(url), WITHOUT_AUTHENTICATION);</span>
 	}
 
 	/**
@@ -269,43 +267,27 @@ public class SURL {
 	 * or we have unpredicted results.
 	 */
 	static void resetBadHosts() {
-<span class="nc" id="L272">		BAD_HOSTS.clear();</span>
-<span class="nc" id="L273">	}</span>
+<span class="nc" id="L270">		BAD_HOSTS.clear();</span>
+<span class="nc" id="L271">	}</span>
 
 	@Override
 	public String toString() {
-<span class="fc" id="L277">		return internal.toString();</span>
+<span class="fc" id="L275">		return internal.toString();</span>
 	}
 
 	private boolean isInUrlAllowList() {
-<span class="fc" id="L281">		final String full = cleanPath(internal.toString());</span>
-		// Thanks to Agasthya Kasturi
-<span class="pc bpc" id="L283" title="1 of 2 branches missed.">		if (full.contains(&quot;@&quot;))</span>
-<span class="nc" id="L284">			return false;</span>
-<span class="pc bpc" id="L285" title="1 of 2 branches missed.">		for (String allow : getUrlAllowList())</span>
-<span class="nc bnc" id="L286" title="All 2 branches missed.">			if (full.startsWith(cleanPath(allow)))</span>
-<span class="nc" id="L287">				return true;</span>
-
-<span class="fc" id="L289">		return false;</span>
+<span class="fc" id="L279">		return UrlPolicy.isInAllowList(internal.toString());</span>
 	}
 
 	private String cleanPath(String path) {
 		// Remove user information, because we don't like to store user/password or
 		// userTokens in allow-list
-<span class="fc" id="L295">		path = removeUserInfoFromUrlPath(path);</span>
-<span class="fc" id="L296">		path = path.trim().toLowerCase(Locale.ROOT);</span>
+<span class="fc" id="L285">		path = removeUserInfoFromUrlPath(path);</span>
+<span class="fc" id="L286">		path = path.trim().toLowerCase(Locale.ROOT);</span>
 		// We simplify/normalize the url, removing default ports
-<span class="fc" id="L298">		path = path.replace(&quot;:80/&quot;, &quot;&quot;);</span>
-<span class="fc" id="L299">		path = path.replace(&quot;:443/&quot;, &quot;&quot;);</span>
-<span class="fc" id="L300">		return path;</span>
-	}
-
-	private List&lt;String&gt; getUrlAllowList() {
-<span class="fc" id="L304">		final String env = SecurityUtils.getenv(SecurityUtils.ALLOWLIST_URL);</span>
-<span class="pc bpc" id="L305" title="1 of 2 branches missed.">		if (env == null)</span>
-<span class="fc" id="L306">			return Collections.emptyList();</span>
-
-<span class="nc" id="L308">		return Arrays.asList(StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(env).split(&quot;;&quot;));</span>
+<span class="fc" id="L288">		path = path.replace(&quot;:80/&quot;, &quot;&quot;);</span>
+<span class="fc" id="L289">		path = path.replace(&quot;:443/&quot;, &quot;&quot;);</span>
+<span class="fc" id="L290">		return path;</span>
 	}
 
 	/**
@@ -322,52 +304,52 @@ public class SURL {
 	 * @return data loaded data from endpoint
 	 */
 	public byte[] getBytes() {
-<span class="pc bpc" id="L325" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
-<span class="nc" id="L326">			final InputStream is = openStream();</span>
-<span class="nc bnc" id="L327" title="All 2 branches missed.">			if (is != null)</span>
+<span class="pc bpc" id="L307" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
+<span class="nc" id="L308">			final InputStream is = openStream();</span>
+<span class="nc bnc" id="L309" title="All 2 branches missed.">			if (is != null)</span>
 				try {
-<span class="nc" id="L329">					final ByteArrayOutputStream baos = new ByteArrayOutputStream();</span>
-<span class="nc" id="L330">					FileUtils.copyInternal(is, baos, true);</span>
-<span class="nc" id="L331">					return baos.toByteArray();</span>
-<span class="nc" id="L332">				} catch (IOException e) {</span>
-<span class="nc" id="L333">					System.err.println(&quot;SURL::getBytes &quot; + e);</span>
+<span class="nc" id="L311">					final ByteArrayOutputStream baos = new ByteArrayOutputStream();</span>
+<span class="nc" id="L312">					FileUtils.copyInternal(is, baos, true);</span>
+<span class="nc" id="L313">					return baos.toByteArray();</span>
+<span class="nc" id="L314">				} catch (IOException e) {</span>
+<span class="nc" id="L315">					System.err.println(&quot;SURL::getBytes &quot; + e);</span>
 				}
-<span class="nc" id="L335">			return null;</span>
+<span class="nc" id="L317">			return null;</span>
 
 		} else {
-<span class="pc bpc" id="L338" title="1 of 2 branches missed.">			if (isUrlOk() == false)</span>
-<span class="nc" id="L339">				return null;</span>
+<span class="pc bpc" id="L320" title="1 of 2 branches missed.">			if (isUrlOk() == false)</span>
+<span class="nc" id="L321">				return null;</span>
 
-<span class="fc" id="L341">			final SecurityCredentials credentials = SecurityUtils.loadSecurityCredentials(securityIdentifier);</span>
-<span class="fc" id="L342">			final SecurityAuthentication authentication = SecurityUtils.getAuthenticationManager(credentials)</span>
-<span class="fc" id="L343">					.create(credentials);</span>
+<span class="fc" id="L323">			final SecurityCredentials credentials = SecurityUtils.loadSecurityCredentials(securityIdentifier);</span>
+<span class="fc" id="L324">			final SecurityAuthentication authentication = SecurityUtils.getAuthenticationManager(credentials)</span>
+<span class="fc" id="L325">					.create(credentials);</span>
 			try {
-<span class="fc" id="L345">				final String host = internal.getHost();</span>
-<span class="fc" id="L346">				final Long bad = BAD_HOSTS.get(host);</span>
-<span class="pc bpc" id="L347" title="1 of 2 branches missed.">				if (bad != null) {</span>
-<span class="nc bnc" id="L348" title="All 2 branches missed.">					if ((System.currentTimeMillis() - bad) &lt; 1000L * 60)</span>
-<span class="nc" id="L349">						return null;</span>
-<span class="nc" id="L350">					BAD_HOSTS.remove(host);</span>
+<span class="fc" id="L327">				final String host = internal.getHost();</span>
+<span class="fc" id="L328">				final Long bad = BAD_HOSTS.get(host);</span>
+<span class="pc bpc" id="L329" title="1 of 2 branches missed.">				if (bad != null) {</span>
+<span class="nc bnc" id="L330" title="All 2 branches missed.">					if ((System.currentTimeMillis() - bad) &lt; 1000L * 60)</span>
+<span class="nc" id="L331">						return null;</span>
+<span class="nc" id="L332">					BAD_HOSTS.remove(host);</span>
 				}
 
 				try {
-<span class="fc" id="L354">					final Future&lt;byte[]&gt; result = EXE</span>
-<span class="fc" id="L355">							.submit(requestWithGetAndResponse(internal, credentials.getProxy(), authentication, null));</span>
-<span class="fc" id="L356">					final byte[] data = result.get(SecurityUtils.getSecurityProfile().getTimeout(),</span>
+<span class="fc" id="L336">					final Future&lt;byte[]&gt; result = EXE</span>
+<span class="fc" id="L337">							.submit(requestWithGetAndResponse(internal, credentials.getProxy(), authentication, null));</span>
+<span class="fc" id="L338">					final byte[] data = result.get(SecurityUtils.getSecurityProfile().getTimeout(),</span>
 							TimeUnit.MILLISECONDS);
-<span class="pc bpc" id="L358" title="1 of 2 branches missed.">					if (data != null)</span>
-<span class="fc" id="L359">						return data;</span>
+<span class="pc bpc" id="L340" title="1 of 2 branches missed.">					if (data != null)</span>
+<span class="fc" id="L341">						return data;</span>
 
-<span class="nc" id="L361">				} catch (Exception e) {</span>
-<span class="nc" id="L362">					System.err.println(&quot;issue &quot; + host + &quot; &quot; + e);</span>
-<span class="nc" id="L363">				}</span>
+<span class="nc" id="L343">				} catch (Exception e) {</span>
+<span class="nc" id="L344">					System.err.println(&quot;issue &quot; + host + &quot; &quot; + e);</span>
+<span class="nc" id="L345">				}</span>
 
-<span class="nc" id="L365">				BAD_HOSTS.put(host, System.currentTimeMillis());</span>
-<span class="nc" id="L366">				return null;</span>
+<span class="nc" id="L347">				BAD_HOSTS.put(host, System.currentTimeMillis());</span>
+<span class="nc" id="L348">				return null;</span>
 			} finally {
 				// clean up. We don't cache tokens, no expire handling. All time a re-request.
-<span class="fc" id="L369">				credentials.eraseCredentials();</span>
-<span class="fc" id="L370">				authentication.eraseCredentials();</span>
+<span class="fc" id="L351">				credentials.eraseCredentials();</span>
+<span class="fc" id="L352">				authentication.eraseCredentials();</span>
 			}
 		}
 	}
@@ -392,16 +374,16 @@ public class SURL {
 	 * @return loaded data from endpoint
 	 */
 	private byte[] getBytes(Proxy proxy, SecurityAuthentication authentication, Map&lt;String, Object&gt; headers) {
-<span class="nc bnc" id="L395" title="All 2 branches missed.">		if (isUrlOk() == false)</span>
-<span class="nc" id="L396">			return null;</span>
+<span class="nc bnc" id="L377" title="All 2 branches missed.">		if (isUrlOk() == false)</span>
+<span class="nc" id="L378">			return null;</span>
 
-<span class="nc" id="L398">		final Future&lt;byte[]&gt; result = EXE.submit(requestWithGetAndResponse(internal, proxy, authentication, headers));</span>
+<span class="nc" id="L380">		final Future&lt;byte[]&gt; result = EXE.submit(requestWithGetAndResponse(internal, proxy, authentication, headers));</span>
 
 		try {
-<span class="nc" id="L401">			return result.get(SecurityUtils.getSecurityProfile().getTimeout(), TimeUnit.MILLISECONDS);</span>
-<span class="nc" id="L402">		} catch (Exception e) {</span>
-<span class="nc" id="L403">			System.err.println(&quot;SURL response issue to &quot; + internal.getHost() + &quot; &quot; + e);</span>
-<span class="nc" id="L404">			return null;</span>
+<span class="nc" id="L383">			return result.get(SecurityUtils.getSecurityProfile().getTimeout(), TimeUnit.MILLISECONDS);</span>
+<span class="nc" id="L384">		} catch (Exception e) {</span>
+<span class="nc" id="L385">			System.err.println(&quot;SURL response issue to &quot; + internal.getHost() + &quot; &quot; + e);</span>
+<span class="nc" id="L386">			return null;</span>
 		}
 	}
 
@@ -427,17 +409,17 @@ public class SURL {
 	 */
 	public byte[] getBytesOnPost(Proxy proxy, SecurityAuthentication authentication, String data,
 			Map&lt;String, Object&gt; headers) {
-<span class="nc bnc" id="L430" title="All 2 branches missed.">		if (isUrlOk() == false)</span>
-<span class="nc" id="L431">			return null;</span>
+<span class="nc bnc" id="L412" title="All 2 branches missed.">		if (isUrlOk() == false)</span>
+<span class="nc" id="L413">			return null;</span>
 
-<span class="nc" id="L433">		final Future&lt;byte[]&gt; result = EXE</span>
-<span class="nc" id="L434">				.submit(requestWithPostAndResponse(internal, proxy, authentication, data, headers));</span>
+<span class="nc" id="L415">		final Future&lt;byte[]&gt; result = EXE</span>
+<span class="nc" id="L416">				.submit(requestWithPostAndResponse(internal, proxy, authentication, data, headers));</span>
 
 		try {
-<span class="nc" id="L437">			return result.get(SecurityUtils.getSecurityProfile().getTimeout(), TimeUnit.MILLISECONDS);</span>
-<span class="nc" id="L438">		} catch (Exception e) {</span>
-<span class="nc" id="L439">			System.err.println(&quot;SURL response issue to &quot; + internal.getHost() + &quot; &quot; + e);</span>
-<span class="nc" id="L440">			return null;</span>
+<span class="nc" id="L419">			return result.get(SecurityUtils.getSecurityProfile().getTimeout(), TimeUnit.MILLISECONDS);</span>
+<span class="nc" id="L420">		} catch (Exception e) {</span>
+<span class="nc" id="L421">			System.err.println(&quot;SURL response issue to &quot; + internal.getHost() + &quot; &quot; + e);</span>
+<span class="nc" id="L422">			return null;</span>
 		}
 	}
 
@@ -459,11 +441,11 @@ public class SURL {
 	 * @see SecurityProfile
 	 */
 	protected static void configure(URLConnection connection) {
-<span class="fc" id="L462">		connection.setAllowUserInteraction(false);</span>
+<span class="fc" id="L444">		connection.setAllowUserInteraction(false);</span>
 
-<span class="pc bpc" id="L464" title="2 of 4 branches missed.">		if (SecurityUtils.getSecurityProfile() != SecurityProfile.INSECURE &amp;&amp; connection instanceof HttpURLConnection)</span>
-<span class="fc" id="L465">			((HttpURLConnection) connection).setInstanceFollowRedirects(false);</span>
-<span class="fc" id="L466">	}</span>
+<span class="pc bpc" id="L446" title="2 of 4 branches missed.">		if (SecurityUtils.getSecurityProfile() != SecurityProfile.INSECURE &amp;&amp; connection instanceof HttpURLConnection)</span>
+<span class="fc" id="L447">			((HttpURLConnection) connection).setInstanceFollowRedirects(false);</span>
+<span class="fc" id="L448">	}</span>
 
 	/**
 	 * Creates a GET request and response handler
@@ -476,24 +458,24 @@ public class SURL {
 	 */
 	private static Callable&lt;byte[]&gt; requestWithGetAndResponse(final URL url, final Proxy proxy,
 			final SecurityAuthentication authentication, final Map&lt;String, Object&gt; headers) {
-<span class="fc" id="L479">		return new Callable&lt;byte[]&gt;() {</span>
+<span class="fc" id="L461">		return new Callable&lt;byte[]&gt;() {</span>
 
 			private HttpURLConnection openConnection(final URL url) throws IOException {
 				// Add proxy, if passed throw parameters
-<span class="pc bpc" id="L483" title="1 of 2 branches missed.">				final URLConnection connection = proxy == null ? url.openConnection() : url.openConnection(proxy);</span>
-<span class="pc bpc" id="L484" title="1 of 2 branches missed.">				if (connection == null)</span>
-<span class="nc" id="L485">					return null;</span>
-<span class="fc" id="L486">				configure(connection);</span>
+<span class="pc bpc" id="L465" title="1 of 2 branches missed.">				final URLConnection connection = proxy == null ? url.openConnection() : url.openConnection(proxy);</span>
+<span class="pc bpc" id="L466" title="1 of 2 branches missed.">				if (connection == null)</span>
+<span class="nc" id="L467">					return null;</span>
+<span class="fc" id="L468">				configure(connection);</span>
 
-<span class="fc" id="L488">				final HttpURLConnection http = (HttpURLConnection) connection;</span>
+<span class="fc" id="L470">				final HttpURLConnection http = (HttpURLConnection) connection;</span>
 
-<span class="fc" id="L490">				applyEndpointAccessAuthentication(http, authentication);</span>
-<span class="fc" id="L491">				applyAdditionalHeaders(http, headers);</span>
-<span class="fc" id="L492">				return http;</span>
+<span class="fc" id="L472">				applyEndpointAccessAuthentication(http, authentication);</span>
+<span class="fc" id="L473">				applyAdditionalHeaders(http, headers);</span>
+<span class="fc" id="L474">				return http;</span>
 			}
 
 			public byte[] call() throws IOException, URISyntaxException {
-<span class="fc" id="L496">				final HttpURLConnection http = openConnection(url);</span>
+<span class="fc" id="L478">				final HttpURLConnection http = openConnection(url);</span>
 				// final int responseCode = http.getResponseCode();
 
 //				if (responseCode == HttpURLConnection.HTTP_MOVED_TEMP
@@ -502,7 +484,7 @@ public class SURL {
 //					http = openConnection(new URI(newUrl).toURL());
 //				}
 
-<span class="fc" id="L505">				return retrieveResponseAsBytes(http);</span>
+<span class="fc" id="L487">				return retrieveResponseAsBytes(http);</span>
 			}
 		};
 	}
@@ -522,49 +504,49 @@ public class SURL {
 	 */
 	private static Callable&lt;byte[]&gt; requestWithPostAndResponse(final URL url, final Proxy proxy,
 			final SecurityAuthentication authentication, final String data, final Map&lt;String, Object&gt; headers) {
-<span class="nc" id="L525">		return new Callable&lt;byte[]&gt;() {</span>
+<span class="nc" id="L507">		return new Callable&lt;byte[]&gt;() {</span>
 			public byte[] call() throws IOException {
 				// Add proxy, if passed throw parameters
-<span class="nc bnc" id="L528" title="All 2 branches missed.">				final URLConnection connection = proxy == null ? url.openConnection() : url.openConnection(proxy);</span>
-<span class="nc bnc" id="L529" title="All 2 branches missed.">				if (connection == null)</span>
-<span class="nc" id="L530">					return null;</span>
+<span class="nc bnc" id="L510" title="All 2 branches missed.">				final URLConnection connection = proxy == null ? url.openConnection() : url.openConnection(proxy);</span>
+<span class="nc bnc" id="L511" title="All 2 branches missed.">				if (connection == null)</span>
+<span class="nc" id="L512">					return null;</span>
 
-<span class="nc" id="L532">				configure(connection);</span>
-<span class="nc" id="L533">				final boolean withContent = StringUtils.isNotEmpty(data);</span>
+<span class="nc" id="L514">				configure(connection);</span>
+<span class="nc" id="L515">				final boolean withContent = StringUtils.isNotEmpty(data);</span>
 
-<span class="nc" id="L535">				final HttpURLConnection http = (HttpURLConnection) connection;</span>
-<span class="nc" id="L536">				http.setRequestMethod(&quot;POST&quot;);</span>
-<span class="nc bnc" id="L537" title="All 2 branches missed.">				if (withContent)</span>
-<span class="nc" id="L538">					http.setDoOutput(true);</span>
+<span class="nc" id="L517">				final HttpURLConnection http = (HttpURLConnection) connection;</span>
+<span class="nc" id="L518">				http.setRequestMethod(&quot;POST&quot;);</span>
+<span class="nc bnc" id="L519" title="All 2 branches missed.">				if (withContent)</span>
+<span class="nc" id="L520">					http.setDoOutput(true);</span>
 
-<span class="nc" id="L540">				applyEndpointAccessAuthentication(http, authentication);</span>
-<span class="nc" id="L541">				applyAdditionalHeaders(http, headers);</span>
+<span class="nc" id="L522">				applyEndpointAccessAuthentication(http, authentication);</span>
+<span class="nc" id="L523">				applyAdditionalHeaders(http, headers);</span>
 
-<span class="nc" id="L543">				final Charset charSet = extractCharset(http.getRequestProperty(&quot;Content-Type&quot;));</span>
+<span class="nc" id="L525">				final Charset charSet = extractCharset(http.getRequestProperty(&quot;Content-Type&quot;));</span>
 
-<span class="nc bnc" id="L545" title="All 2 branches missed.">				if (withContent)</span>
-<span class="nc bnc" id="L546" title="All 2 branches missed.">					sendRequestAsBytes(http, data.getBytes(charSet != null ? charSet : StandardCharsets.UTF_8));</span>
+<span class="nc bnc" id="L527" title="All 2 branches missed.">				if (withContent)</span>
+<span class="nc bnc" id="L528" title="All 2 branches missed.">					sendRequestAsBytes(http, data.getBytes(charSet != null ? charSet : StandardCharsets.UTF_8));</span>
 
-<span class="nc" id="L548">				return retrieveResponseAsBytes(http);</span>
+<span class="nc" id="L530">				return retrieveResponseAsBytes(http);</span>
 			}
 		};
 	}
 
-<span class="fc" id="L553">	private static final Pattern pattern = Pattern.compile(&quot;(?i)\\bcharset=\\s*\&quot;?([^\\s;\&quot;]*)&quot;);</span>
+<span class="fc" id="L535">	private static final Pattern pattern = Pattern.compile(&quot;(?i)\\bcharset=\\s*\&quot;?([^\\s;\&quot;]*)&quot;);</span>
 
 	private static Charset extractCharset(String contentType) {
-<span class="nc bnc" id="L556" title="All 2 branches missed.">		if (StringUtils.isEmpty(contentType))</span>
-<span class="nc" id="L557">			return null;</span>
+<span class="nc bnc" id="L538" title="All 2 branches missed.">		if (StringUtils.isEmpty(contentType))</span>
+<span class="nc" id="L539">			return null;</span>
 
-<span class="nc" id="L559">		final Matcher matcher = pattern.matcher(contentType);</span>
-<span class="nc bnc" id="L560" title="All 2 branches missed.">		if (matcher.find())</span>
+<span class="nc" id="L541">		final Matcher matcher = pattern.matcher(contentType);</span>
+<span class="nc bnc" id="L542" title="All 2 branches missed.">		if (matcher.find())</span>
 			try {
-<span class="nc" id="L562">				return Charset.forName(matcher.group(1));</span>
-<span class="nc" id="L563">			} catch (Exception e) {</span>
-<span class="nc" id="L564">				Logme.error(e);</span>
+<span class="nc" id="L544">				return Charset.forName(matcher.group(1));</span>
+<span class="nc" id="L545">			} catch (Exception e) {</span>
+<span class="nc" id="L546">				Logme.error(e);</span>
 			}
 
-<span class="nc" id="L567">		return null;</span>
+<span class="nc" id="L549">		return null;</span>
 	}
 
 	/**
@@ -576,15 +558,15 @@ public class SURL {
 	 *                     download was broken
 	 */
 	private static byte[] retrieveResponseAsBytes(HttpURLConnection connection) throws IOException {
-<span class="fc" id="L579">		final int responseCode = connection.getResponseCode();</span>
-<span class="pc bpc" id="L580" title="1 of 2 branches missed.">		if (responseCode &lt; HttpURLConnection.HTTP_BAD_REQUEST) {</span>
-<span class="fc" id="L581">			try (InputStream input = connection.getInputStream()) {</span>
-<span class="fc" id="L582">				return retrieveData(input);</span>
+<span class="fc" id="L561">		final int responseCode = connection.getResponseCode();</span>
+<span class="pc bpc" id="L562" title="1 of 2 branches missed.">		if (responseCode &lt; HttpURLConnection.HTTP_BAD_REQUEST) {</span>
+<span class="fc" id="L563">			try (InputStream input = connection.getInputStream()) {</span>
+<span class="fc" id="L564">				return retrieveData(input);</span>
 			}
 		} else {
-<span class="nc" id="L585">			try (InputStream error = connection.getErrorStream()) {</span>
-<span class="nc" id="L586">				final byte[] bytes = retrieveData(error);</span>
-<span class="nc" id="L587">				throw new IOException(</span>
+<span class="nc" id="L567">			try (InputStream error = connection.getErrorStream()) {</span>
+<span class="nc" id="L568">				final byte[] bytes = retrieveData(error);</span>
+<span class="nc" id="L569">				throw new IOException(</span>
 						&quot;HTTP error &quot; + responseCode + &quot; with &quot; + new String(bytes, StandardCharsets.UTF_8));
 			}
 		}
@@ -598,14 +580,14 @@ public class SURL {
 	 * @throws IOException if something went wrong
 	 */
 	private static byte[] retrieveData(InputStream input) throws IOException {
-<span class="fc" id="L601">		final ByteArrayOutputStream out = new ByteArrayOutputStream();</span>
-<span class="fc" id="L602">		final byte[] buffer = new byte[1024];</span>
+<span class="fc" id="L583">		final ByteArrayOutputStream out = new ByteArrayOutputStream();</span>
+<span class="fc" id="L584">		final byte[] buffer = new byte[1024];</span>
 		int read;
-<span class="fc bfc" id="L604" title="All 2 branches covered.">		while ((read = input.read(buffer)) &gt; 0) {</span>
-<span class="fc" id="L605">			out.write(buffer, 0, read);</span>
+<span class="fc bfc" id="L586" title="All 2 branches covered.">		while ((read = input.read(buffer)) &gt; 0) {</span>
+<span class="fc" id="L587">			out.write(buffer, 0, read);</span>
 		}
-<span class="fc" id="L607">		out.close();</span>
-<span class="fc" id="L608">		return out.toByteArray();</span>
+<span class="fc" id="L589">		out.close();</span>
+<span class="fc" id="L590">		return out.toByteArray();</span>
 	}
 
 	/**
@@ -616,11 +598,11 @@ public class SURL {
 	 * @throws IOException if something went wrong
 	 */
 	private static void sendRequestAsBytes(HttpURLConnection connection, byte[] data) throws IOException {
-<span class="nc" id="L619">		connection.setFixedLengthStreamingMode(data.length);</span>
-<span class="nc" id="L620">		try (OutputStream os = connection.getOutputStream()) {</span>
-<span class="nc" id="L621">			os.write(data);</span>
+<span class="nc" id="L601">		connection.setFixedLengthStreamingMode(data.length);</span>
+<span class="nc" id="L602">		try (OutputStream os = connection.getOutputStream()) {</span>
+<span class="nc" id="L603">			os.write(data);</span>
 		}
-<span class="nc" id="L623">	}</span>
+<span class="nc" id="L605">	}</span>
 
 	public InputStream openStream() {
 		// No URL is read by the TeaVM builds (JavaScript and C). java.net.URL goes
@@ -628,17 +610,17 @@ public class SURL {
 		// would turn most of PlantUML into coroutines (see tools/teavm-coroutines).
 		// Nothing calls this at run time anyway: !include, !includesub, !theme, sprite
 		// and &lt;img&gt; of a URL are refused before getting here in the TeaVM builds.
-<span class="pc bpc" id="L631" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
-<span class="nc" id="L632">			return null;</span>
+<span class="pc bpc" id="L613" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
+<span class="nc" id="L614">			return null;</span>
 		} else {
-<span class="pc bpc" id="L634" title="1 of 2 branches missed.">			if (isUrlOk()) {</span>
-<span class="fc" id="L635">				final byte[] data = getBytes();</span>
-<span class="pc bpc" id="L636" title="1 of 2 branches missed.">				if (data != null)</span>
-<span class="fc" id="L637">					return new ByteArrayInputStream(data);</span>
+<span class="pc bpc" id="L616" title="1 of 2 branches missed.">			if (isUrlOk()) {</span>
+<span class="fc" id="L617">				final byte[] data = getBytes();</span>
+<span class="pc bpc" id="L618" title="1 of 2 branches missed.">				if (data != null)</span>
+<span class="fc" id="L619">					return new ByteArrayInputStream(data);</span>
 
 			}
 		}
-<span class="nc" id="L641">		return null;</span>
+<span class="nc" id="L623">		return null;</span>
 	}
 
 	/**
@@ -647,7 +629,7 @@ public class SURL {
 	 * @return true, if credentials will be used for a connection
 	 */
 	public boolean isAuthorizationConfigured() {
-<span class="fc bfc" id="L650" title="All 2 branches covered.">		return WITHOUT_AUTHENTICATION.equals(securityIdentifier) == false;</span>
+<span class="fc bfc" id="L632" title="All 2 branches covered.">		return WITHOUT_AUTHENTICATION.equals(securityIdentifier) == false;</span>
 	}
 
 	/**
@@ -660,20 +642,20 @@ public class SURL {
 	 * @see SecurityUtils#isNonSSLAuthenticationAllowed()
 	 */
 	private static void applyEndpointAccessAuthentication(URLConnection http, SecurityAuthentication authentication) {
-<span class="pc bpc" id="L663" title="1 of 2 branches missed.">		if (authentication.isPublic())</span>
+<span class="pc bpc" id="L645" title="1 of 2 branches missed.">		if (authentication.isPublic())</span>
 			// Shortcut: No need to apply authentication.
-<span class="fc" id="L665">			return;</span>
+<span class="fc" id="L647">			return;</span>
 
-<span class="nc bnc" id="L667" title="All 4 branches missed.">		if (http instanceof HttpsURLConnection || SecurityUtils.isNonSSLAuthenticationAllowed()) {</span>
-<span class="nc" id="L668">			SecurityAccessInterceptor accessInterceptor = SecurityUtils.getAccessInterceptor(authentication);</span>
-<span class="nc" id="L669">			accessInterceptor.apply(authentication, http);</span>
-<span class="nc" id="L670">		} else {</span>
+<span class="nc bnc" id="L649" title="All 4 branches missed.">		if (http instanceof HttpsURLConnection || SecurityUtils.isNonSSLAuthenticationAllowed()) {</span>
+<span class="nc" id="L650">			SecurityAccessInterceptor accessInterceptor = SecurityUtils.getAccessInterceptor(authentication);</span>
+<span class="nc" id="L651">			accessInterceptor.apply(authentication, http);</span>
+<span class="nc" id="L652">		} else {</span>
 			// We cannot allow applying secret tokens on plain connections. Everyone can
 			// read the data.
-<span class="nc" id="L673">			throw new IllegalStateException(</span>
+<span class="nc" id="L655">			throw new IllegalStateException(</span>
 					&quot;The transport of authentication data over an unencrypted http connection is not allowed&quot;);
 		}
-<span class="nc" id="L676">	}</span>
+<span class="nc" id="L658">	}</span>
 
 	/**
 	 * Set the headers for a URL connection
@@ -682,20 +664,20 @@ public class SURL {
 	 * @param headers map Keys with values (can be String or list of String)
 	 */
 	private static void applyAdditionalHeaders(URLConnection http, Map&lt;String, Object&gt; headers) {
-<span class="pc bpc" id="L685" title="3 of 4 branches missed.">		if (headers == null || headers.isEmpty())</span>
-<span class="fc" id="L686">			return;</span>
+<span class="pc bpc" id="L667" title="3 of 4 branches missed.">		if (headers == null || headers.isEmpty())</span>
+<span class="fc" id="L668">			return;</span>
 
-<span class="nc bnc" id="L688" title="All 2 branches missed.">		for (Map.Entry&lt;String, Object&gt; header : headers.entrySet()) {</span>
-<span class="nc" id="L689">			final Object value = header.getValue();</span>
-<span class="nc bnc" id="L690" title="All 2 branches missed.">			if (value instanceof String)</span>
-<span class="nc" id="L691">				http.setRequestProperty(header.getKey(), (String) value);</span>
-<span class="nc bnc" id="L692" title="All 2 branches missed.">			else if (value instanceof List)</span>
-<span class="nc bnc" id="L693" title="All 2 branches missed.">				for (Object item : (List&lt;?&gt;) value)</span>
-<span class="nc bnc" id="L694" title="All 2 branches missed.">					if (item != null)</span>
-<span class="nc" id="L695">						http.addRequestProperty(header.getKey(), item.toString());</span>
+<span class="nc bnc" id="L670" title="All 2 branches missed.">		for (Map.Entry&lt;String, Object&gt; header : headers.entrySet()) {</span>
+<span class="nc" id="L671">			final Object value = header.getValue();</span>
+<span class="nc bnc" id="L672" title="All 2 branches missed.">			if (value instanceof String)</span>
+<span class="nc" id="L673">				http.setRequestProperty(header.getKey(), (String) value);</span>
+<span class="nc bnc" id="L674" title="All 2 branches missed.">			else if (value instanceof List)</span>
+<span class="nc bnc" id="L675" title="All 2 branches missed.">				for (Object item : (List&lt;?&gt;) value)</span>
+<span class="nc bnc" id="L676" title="All 2 branches missed.">					if (item != null)</span>
+<span class="nc" id="L677">						http.addRequestProperty(header.getKey(), item.toString());</span>
 
-<span class="nc" id="L697">		}</span>
-<span class="nc" id="L698">	}</span>
+<span class="nc" id="L679">		}</span>
+<span class="nc" id="L680">	}</span>
 
 	/**
 	 * Removes the userInfo part from the URL, because we want to use the
@@ -707,7 +689,7 @@ public class SURL {
 	 * @throws URISyntaxException
 	 */
 	private static URL removeUserInfo(URL url) throws MalformedURLException, URISyntaxException {
-<span class="fc" id="L710">		return new URI(removeUserInfoFromUrlPath(url.toExternalForm())).toURL();</span>
+<span class="fc" id="L692">		return new URI(removeUserInfoFromUrlPath(url.toExternalForm())).toURL();</span>
 	}
 
 	/**
@@ -719,11 +701,11 @@ public class SURL {
 	 */
 	private static String removeUserInfoFromUrlPath(String url) {
 		// Simple solution:
-<span class="fc" id="L722">		final Matcher matcher = PATTERN_USERINFO.matcher(url);</span>
-<span class="fc bfc" id="L723" title="All 2 branches covered.">		if (matcher.find())</span>
-<span class="fc" id="L724">			return matcher.replaceFirst(&quot;$1$3&quot;);</span>
+<span class="fc" id="L704">		final Matcher matcher = PATTERN_USERINFO.matcher(url);</span>
+<span class="fc bfc" id="L705" title="All 2 branches covered.">		if (matcher.find())</span>
+<span class="fc" id="L706">			return matcher.replaceFirst(&quot;$1$3&quot;);</span>
 
-<span class="fc" id="L726">		return url;</span>
+<span class="fc" id="L708">		return url;</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

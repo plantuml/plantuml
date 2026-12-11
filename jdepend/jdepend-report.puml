@@ -2903,8 +2903,8 @@ Total Classes: 21
 "net.sourceforge.plantuml.sdot" --> "net.sourceforge.plantuml.svek"
 "net.sourceforge.plantuml.sdot" --> "net.sourceforge.plantuml.svek.image"
 
-class "net.sourceforge.plantuml.security" %lighten("red", 54) {
-Total Classes: 8
+class "net.sourceforge.plantuml.security" %lighten("red", 53) {
+Total Classes: 7
 }
 "net.sourceforge.plantuml.security" --> "java.awt.image"
 "net.sourceforge.plantuml.security" --> "java.io"
@@ -2915,7 +2915,6 @@ Total Classes: 8
 "net.sourceforge.plantuml.security" --> "java.nio.file"
 "net.sourceforge.plantuml.security" --> "java.util"
 "net.sourceforge.plantuml.security" --> "java.util.concurrent"
-"net.sourceforge.plantuml.security" --> "java.util.regex"
 "net.sourceforge.plantuml.security" --> "javax.imageio"
 "net.sourceforge.plantuml.security" --> "javax.imageio.stream"
 "net.sourceforge.plantuml.security" --> "javax.swing"

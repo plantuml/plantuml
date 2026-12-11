@@ -14816,14 +14816,14 @@
 
         <Package name="net.sourceforge.plantuml.security">
             <Stats>
-                <TotalClasses>8</TotalClasses>
-                <ConcreteClasses>8</ConcreteClasses>
+                <TotalClasses>7</TotalClasses>
+                <ConcreteClasses>7</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
                 <Ca>17</Ca>
-                <Ce>20</Ce>
+                <Ce>19</Ce>
                 <A>0</A>
-                <I>0.54</I>
-                <D>0.46</D>
+                <I>0.53</I>
+                <D>0.47</D>
                 <V>1</V>
             </Stats>
 
@@ -14852,9 +14852,6 @@
                 <Class sourceFile="URLCheck.java">
                     net.sourceforge.plantuml.security.URLCheck
                 </Class>
-                <Class sourceFile="UrlPolicy.java">
-                    net.sourceforge.plantuml.security.UrlPolicy
-                </Class>
             </ConcreteClasses>
 
             <DependsUpon>
@@ -14867,7 +14864,6 @@
                 <Package>java.nio.file</Package>
                 <Package>java.util</Package>
                 <Package>java.util.concurrent</Package>
-                <Package>java.util.regex</Package>
                 <Package>javax.imageio</Package>
                 <Package>javax.imageio.stream</Package>
                 <Package>javax.swing</Package>

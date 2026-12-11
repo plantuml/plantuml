@@ -42,7 +42,8 @@ import net.sourceforge.plantuml.StringUtils;
 
 /**
  * Decides which URL a diagram may read, working on the string of the URL only
- * (no java.net, no DNS), for the C build.
+ * (no java.net, no DNS), for the C build. Its allowlist rule,
+ * {@link #isInAllowList(String)}, is also the one of {@link SURL} on the JVM.
  * &lt;p&gt;
  * It applies the rules of {@link SURL#isUrlOk()} and of {@link URLCheck} on the
  * JVM. What needs the network is left to the native code: the refusal of the
@@ -54,7 +55,7 @@ public final class UrlPolicy {
 	/**
 	 * Regex to remove the UserInfo part from a URL.
 	 */
-<span class="nc" id="L57">	private static final Pattern PATTERN_USERINFO = Pattern.compile(&quot;(^https?://)([-_0-9a-zA-Z]+@)([^@]*)$&quot;);</span>
+<span class="fc" id="L58">	private static final Pattern PATTERN_USERINFO = Pattern.compile(&quot;(^https?://)([-_0-9a-zA-Z]+@)([^@]*)$&quot;);</span>
 
 	private UrlPolicy() {
 	}
@@ -63,32 +64,32 @@ public final class UrlPolicy {
 	 * Whether the security profile lets a diagram read this URL.
 	 */
 	public static boolean isAllowed(String url) {
-<span class="nc bnc" id="L66" title="All 2 branches missed.">		if (url == null)</span>
-<span class="nc" id="L67">			return false;</span>
+<span class="pc bpc" id="L67" title="1 of 2 branches missed.">		if (url == null)</span>
+<span class="nc" id="L68">			return false;</span>
 
-<span class="nc" id="L69">		final SecurityProfile profile = SecurityUtils.getSecurityProfile();</span>
-<span class="nc bnc" id="L70" title="All 2 branches missed.">		if (profile == SecurityProfile.SANDBOX)</span>
+<span class="fc" id="L70">		final SecurityProfile profile = SecurityUtils.getSecurityProfile();</span>
+<span class="pc bpc" id="L71" title="1 of 2 branches missed.">		if (profile == SecurityProfile.SANDBOX)</span>
 			// In SANDBOX, we cannot read any URL
-<span class="nc" id="L72">			return false;</span>
+<span class="nc" id="L73">			return false;</span>
 
-<span class="nc bnc" id="L74" title="All 2 branches missed.">		if (isInAllowList(url))</span>
-<span class="nc" id="L75">			return true;</span>
+<span class="fc bfc" id="L75" title="All 2 branches covered.">		if (isInAllowList(url))</span>
+<span class="fc" id="L76">			return true;</span>
 
-<span class="nc bnc" id="L77" title="All 2 branches missed.">		if (profile == SecurityProfile.LEGACY)</span>
-<span class="nc bnc" id="L78" title="All 2 branches missed.">			return isForbidden(cleanPath(url)) == false;</span>
+<span class="pc bpc" id="L78" title="1 of 2 branches missed.">		if (profile == SecurityProfile.LEGACY)</span>
+<span class="nc bnc" id="L79" title="All 2 branches missed.">			return isForbidden(cleanPath(url)) == false;</span>
 
-<span class="nc bnc" id="L80" title="All 2 branches missed.">		if (profile == SecurityProfile.INSECURE)</span>
-<span class="nc" id="L81">			return true;</span>
+<span class="pc bpc" id="L81" title="1 of 2 branches missed.">		if (profile == SecurityProfile.INSECURE)</span>
+<span class="nc" id="L82">			return true;</span>
 
-<span class="nc bnc" id="L83" title="All 4 branches missed.">		if (profile == SecurityProfile.INTERNET || profile == SecurityProfile.INTERNET_WITH_DOTSVG) {</span>
-<span class="nc bnc" id="L84" title="All 2 branches missed.">			if (isForbidden(cleanPath(url)))</span>
-<span class="nc" id="L85">				return false;</span>
+<span class="pc bpc" id="L84" title="2 of 4 branches missed.">		if (profile == SecurityProfile.INTERNET || profile == SecurityProfile.INTERNET_WITH_DOTSVG) {</span>
+<span class="nc bnc" id="L85" title="All 2 branches missed.">			if (isForbidden(cleanPath(url)))</span>
+<span class="nc" id="L86">				return false;</span>
 
-<span class="nc" id="L87">			final int port = getPort(url);</span>
+<span class="nc" id="L88">			final int port = getPort(url);</span>
 			// Using INTERNET profile, port 80 and 443 are ok
-<span class="nc bnc" id="L89" title="All 6 branches missed.">			return port == 80 || port == 443 || port == -1;</span>
+<span class="nc bnc" id="L90" title="All 6 branches missed.">			return port == 80 || port == 443 || port == -1;</span>
 		}
-<span class="nc" id="L91">		return false;</span>
+<span class="fc" id="L92">		return false;</span>
 	}
 
 	/**
@@ -96,28 +97,158 @@ public final class UrlPolicy {
 	 * the URL of the allowlist, as on the JVM.
 	 */
 	public static boolean isInnerAddressAllowed(String url) {
-<span class="nc bnc" id="L99" title="All 4 branches missed.">		return SecurityUtils.getSecurityProfile() == SecurityProfile.INSECURE || isInAllowList(url);</span>
+<span class="nc bnc" id="L100" title="All 4 branches missed.">		return SecurityUtils.getSecurityProfile() == SecurityProfile.INSECURE || isInAllowList(url);</span>
 	}
 
-	private static boolean isInAllowList(String url) {
-<span class="nc" id="L103">		final String full = cleanPath(url);</span>
+	/**
+	 * Whether an entry of {@code plantuml.allowlist.url} covers this URL. This is
+	 * the rule of the JVM too: {@link SURL} calls it.
+	 * &lt;p&gt;
+	 * An entry covers a URL with the same scheme, the same host and the same port
+	 * (80 and 443 being the ports of http and https when none is written), whose
+	 * path starts with the path of the entry, on a segment boundary:
+	 * {@code https://example.com/repo} covers {@code https://example.com/repo/a.puml}
+	 * but neither {@code https://example.com.attacker.invalid/},
+	 * {@code https://example.com:8443/} nor {@code https://example.com/repository}.
+	 * An entry that is not an absolute URL covers nothing.
+	 */
+	static boolean isInAllowList(String url) {
+<span class="pc bpc" id="L116" title="1 of 2 branches missed.">		if (url == null)</span>
+<span class="nc" id="L117">			return false;</span>
+
+<span class="fc" id="L119">		final String full = normalizeForAllowList(url);</span>
 		// Thanks to Agasthya Kasturi
-<span class="nc bnc" id="L105" title="All 2 branches missed.">		if (full.contains(&quot;@&quot;))</span>
-<span class="nc" id="L106">			return false;</span>
+<span class="fc bfc" id="L121" title="All 2 branches covered.">		if (full.contains(&quot;@&quot;))</span>
+<span class="fc" id="L122">			return false;</span>
 
-<span class="nc" id="L108">		final String env = SecurityUtils.getenv(SecurityUtils.ALLOWLIST_URL);</span>
-<span class="nc bnc" id="L109" title="All 2 branches missed.">		if (env == null)</span>
-<span class="nc" id="L110">			return false;</span>
+<span class="fc" id="L124">		final String env = SecurityUtils.getenv(SecurityUtils.ALLOWLIST_URL);</span>
+<span class="fc bfc" id="L125" title="All 2 branches covered.">		if (env == null)</span>
+<span class="fc" id="L126">			return false;</span>
 
-<span class="nc bnc" id="L112" title="All 2 branches missed.">		for (String allow : StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(env).split(&quot;;&quot;)) {</span>
+<span class="fc bfc" id="L128" title="All 2 branches covered.">		for (String allow : StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(env).split(&quot;;&quot;)) {</span>
 			// An empty entry would allow every URL
-<span class="nc bnc" id="L114" title="All 2 branches missed.">			if (allow.trim().isEmpty())</span>
-<span class="nc" id="L115">				continue;</span>
+<span class="fc bfc" id="L130" title="All 2 branches covered.">			if (allow.trim().isEmpty())</span>
+<span class="fc" id="L131">				continue;</span>
 
-<span class="nc bnc" id="L117" title="All 2 branches missed.">			if (full.startsWith(cleanPath(allow)))</span>
-<span class="nc" id="L118">				return true;</span>
+<span class="fc bfc" id="L133" title="All 2 branches covered.">			if (isCoveredBy(full, normalizeForAllowList(allow)))</span>
+<span class="fc" id="L134">				return true;</span>
 		}
-<span class="nc" id="L120">		return false;</span>
+<span class="fc" id="L136">		return false;</span>
+	}
+
+	private static String normalizeForAllowList(String url) {
+		// Remove user information, because we don't like to store user/password or
+		// userTokens in allow-list
+<span class="fc" id="L142">		return removeUserInfoFromUrlPath(url.trim()).toLowerCase(Locale.ENGLISH);</span>
+	}
+
+	/**
+	 * Whether the URL {@code full} is covered by the allowlist entry
+	 * {@code allow}, both already normalized.
+	 */
+	private static boolean isCoveredBy(String full, String allow) {
+<span class="fc" id="L150">		final String scheme = getScheme(allow);</span>
+<span class="fc bfc" id="L151" title="All 4 branches covered.">		if (scheme == null || scheme.equals(getScheme(full)) == false)</span>
+<span class="fc" id="L152">			return false;</span>
+
+<span class="fc" id="L154">		final String host = getHost(allow);</span>
+<span class="pc bpc" id="L155" title="1 of 6 branches missed.">		if (host == null || host.isEmpty() || host.equals(getHost(full)) == false)</span>
+<span class="fc" id="L156">			return false;</span>
+
+<span class="fc" id="L158">		final int port = getEffectivePort(allow, scheme);</span>
+<span class="pc bpc" id="L159" title="1 of 4 branches missed.">		if (port == -2 || port != getEffectivePort(full, scheme))</span>
+<span class="fc" id="L160">			return false;</span>
+
+<span class="fc" id="L162">		final String path = getPathQueryFragment(allow);</span>
+<span class="fc" id="L163">		final String fullPath = getPathQueryFragment(full);</span>
+<span class="fc bfc" id="L164" title="All 2 branches covered.">		if (hasDotSegment(fullPath))</span>
+<span class="fc" id="L165">			return false;</span>
+
+<span class="fc bfc" id="L167" title="All 2 branches covered.">		if (fullPath.startsWith(path) == false)</span>
+<span class="fc" id="L168">			return false;</span>
+
+<span class="pc bpc" id="L170" title="1 of 4 branches missed.">		if (path.endsWith(&quot;/&quot;) || fullPath.length() == path.length())</span>
+<span class="fc" id="L171">			return true;</span>
+
+<span class="fc" id="L173">		final char next = fullPath.charAt(path.length());</span>
+<span class="pc bpc" id="L174" title="1 of 6 branches missed.">		return next == '/' || next == '?' || next == '#';</span>
+	}
+
+	/**
+	 * The scheme of the URL, {@code null} if it does not start with
+	 * {@code scheme://}.
+	 */
+	private static String getScheme(String url) {
+<span class="fc" id="L182">		final int end = url.indexOf(&quot;://&quot;);</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">		if (end &lt;= 0)</span>
+<span class="fc" id="L184">			return null;</span>
+
+<span class="fc" id="L186">		final String scheme = url.substring(0, end);</span>
+<span class="pc bpc" id="L187" title="1 of 2 branches missed.">		if (scheme.matches(&quot;[a-z][-+.a-z0-9]*&quot;) == false)</span>
+<span class="nc" id="L188">			return null;</span>
+
+<span class="fc" id="L190">		return scheme;</span>
+	}
+
+	/**
+	 * The port of the URL, the one of the scheme if none is written, -2 if it is
+	 * not a number.
+	 */
+	private static int getEffectivePort(String url, String scheme) {
+<span class="fc" id="L198">		final int port = getPort(url);</span>
+<span class="fc bfc" id="L199" title="All 2 branches covered.">		if (port != -1)</span>
+<span class="fc" id="L200">			return port;</span>
+
+<span class="fc bfc" id="L202" title="All 2 branches covered.">		if (scheme.equals(&quot;http&quot;))</span>
+<span class="fc" id="L203">			return 80;</span>
+
+<span class="pc bpc" id="L205" title="1 of 2 branches missed.">		if (scheme.equals(&quot;https&quot;))</span>
+<span class="fc" id="L206">			return 443;</span>
+
+<span class="nc" id="L208">		return -1;</span>
+	}
+
+	/**
+	 * What follows the authority, starting with {@code /} ({@code /} alone if
+	 * nothing follows it).
+	 */
+	private static String getPathQueryFragment(String url) {
+<span class="fc" id="L216">		final int start = url.indexOf(&quot;://&quot;) + 3;</span>
+<span class="fc" id="L217">		int end = start;</span>
+<span class="fc bfc" id="L218" title="All 2 branches covered.">		while (end &lt; url.length()) {</span>
+<span class="fc" id="L219">			final char c = url.charAt(end);</span>
+<span class="pc bpc" id="L220" title="2 of 6 branches missed.">			if (c == '/' || c == '?' || c == '#')</span>
+<span class="nc" id="L221">				break;</span>
+<span class="fc" id="L222">			end++;</span>
+<span class="fc" id="L223">		}</span>
+<span class="fc" id="L224">		final String rest = url.substring(end);</span>
+<span class="fc bfc" id="L225" title="All 2 branches covered.">		if (rest.startsWith(&quot;/&quot;))</span>
+<span class="fc" id="L226">			return rest;</span>
+
+<span class="fc" id="L228">		return &quot;/&quot; + rest;</span>
+	}
+
+	/**
+	 * Whether the path holds a {@code .} or {@code ..} segment, written plainly or
+	 * percent-encoded, which could leave the path of an allowlist entry once the
+	 * server resolves it.
+	 */
+	private static boolean hasDotSegment(String pathQueryFragment) {
+<span class="fc" id="L237">		String path = pathQueryFragment;</span>
+<span class="fc" id="L238">		final int query = path.indexOf('?');</span>
+<span class="fc bfc" id="L239" title="All 2 branches covered.">		if (query != -1)</span>
+<span class="fc" id="L240">			path = path.substring(0, query);</span>
+
+<span class="fc" id="L242">		final int fragment = path.indexOf('#');</span>
+<span class="pc bpc" id="L243" title="1 of 2 branches missed.">		if (fragment != -1)</span>
+<span class="nc" id="L244">			path = path.substring(0, fragment);</span>
+
+<span class="fc bfc" id="L246" title="All 2 branches covered.">		for (String segment : path.replace(&quot;%2e&quot;, &quot;.&quot;).replace(&quot;%2f&quot;, &quot;/&quot;).replace(&quot;%5c&quot;, &quot;/&quot;).replace('\\', '/')</span>
+<span class="fc" id="L247">				.split(&quot;/&quot;))</span>
+<span class="pc bpc" id="L248" title="1 of 4 branches missed.">			if (segment.equals(&quot;.&quot;) || segment.equals(&quot;..&quot;))</span>
+<span class="fc" id="L249">				return true;</span>
+
+<span class="fc" id="L251">		return false;</span>
 	}
 
 	/**
@@ -126,20 +257,20 @@ public final class UrlPolicy {
 	private static String cleanPath(String path) {
 		// Remove user information, because we don't like to store user/password or
 		// userTokens in allow-list
-<span class="nc" id="L129">		path = removeUserInfoFromUrlPath(path);</span>
-<span class="nc" id="L130">		path = path.trim().toLowerCase(Locale.ENGLISH);</span>
+<span class="nc" id="L260">		path = removeUserInfoFromUrlPath(path);</span>
+<span class="nc" id="L261">		path = path.trim().toLowerCase(Locale.ENGLISH);</span>
 		// We simplify/normalize the url, removing default ports
-<span class="nc" id="L132">		path = path.replace(&quot;:80/&quot;, &quot;&quot;);</span>
-<span class="nc" id="L133">		path = path.replace(&quot;:443/&quot;, &quot;&quot;);</span>
-<span class="nc" id="L134">		return path;</span>
+<span class="nc" id="L263">		path = path.replace(&quot;:80/&quot;, &quot;&quot;);</span>
+<span class="nc" id="L264">		path = path.replace(&quot;:443/&quot;, &quot;&quot;);</span>
+<span class="nc" id="L265">		return path;</span>
 	}
 
 	private static String removeUserInfoFromUrlPath(String url) {
-<span class="nc" id="L138">		final Matcher matcher = PATTERN_USERINFO.matcher(url);</span>
-<span class="nc bnc" id="L139" title="All 2 branches missed.">		if (matcher.find())</span>
-<span class="nc" id="L140">			return matcher.replaceFirst(&quot;$1$3&quot;);</span>
+<span class="fc" id="L269">		final Matcher matcher = PATTERN_USERINFO.matcher(url);</span>
+<span class="fc bfc" id="L270" title="All 2 branches covered.">		if (matcher.find())</span>
+<span class="fc" id="L271">			return matcher.replaceFirst(&quot;$1$3&quot;);</span>
 
-<span class="nc" id="L142">		return url;</span>
+<span class="fc" id="L273">		return url;</span>
 	}
 
 	/**
@@ -148,27 +279,27 @@ public final class UrlPolicy {
 	 */
 	private static boolean isForbidden(String full) {
 		// Thanks to Agasthya Kasturi
-<span class="nc bnc" id="L151" title="All 2 branches missed.">		if (full.contains(&quot;@&quot;))</span>
-<span class="nc" id="L152">			return true;</span>
-<span class="nc bnc" id="L153" title="All 4 branches missed.">		if (full.startsWith(&quot;https://&quot;) == false &amp;&amp; full.startsWith(&quot;http://&quot;) == false)</span>
-<span class="nc" id="L154">			return true;</span>
-<span class="nc bnc" id="L155" title="All 2 branches missed.">		if (full.matches(&quot;^https?://[-#.0-9:\\[\\]+]+/.*&quot;))</span>
-<span class="nc" id="L156">			return true;</span>
-<span class="nc bnc" id="L157" title="All 2 branches missed.">		if (full.matches(&quot;^https?://[^.]+/.*&quot;))</span>
-<span class="nc" id="L158">			return true;</span>
-<span class="nc bnc" id="L159" title="All 2 branches missed.">		if (full.matches(&quot;^https?://[^.]+$&quot;))</span>
-<span class="nc" id="L160">			return true;</span>
+<span class="nc bnc" id="L282" title="All 2 branches missed.">		if (full.contains(&quot;@&quot;))</span>
+<span class="nc" id="L283">			return true;</span>
+<span class="nc bnc" id="L284" title="All 4 branches missed.">		if (full.startsWith(&quot;https://&quot;) == false &amp;&amp; full.startsWith(&quot;http://&quot;) == false)</span>
+<span class="nc" id="L285">			return true;</span>
+<span class="nc bnc" id="L286" title="All 2 branches missed.">		if (full.matches(&quot;^https?://[-#.0-9:\\[\\]+]+/.*&quot;))</span>
+<span class="nc" id="L287">			return true;</span>
+<span class="nc bnc" id="L288" title="All 2 branches missed.">		if (full.matches(&quot;^https?://[^.]+/.*&quot;))</span>
+<span class="nc" id="L289">			return true;</span>
+<span class="nc bnc" id="L290" title="All 2 branches missed.">		if (full.matches(&quot;^https?://[^.]+$&quot;))</span>
+<span class="nc" id="L291">			return true;</span>
 
-<span class="nc" id="L162">		final String host = getHost(full);</span>
-<span class="nc bnc" id="L163" title="All 6 branches missed.">		if (host == null || host.isEmpty() || host.contains(&quot;.&quot;) == false)</span>
-<span class="nc" id="L164">			return true;</span>
+<span class="nc" id="L293">		final String host = getHost(full);</span>
+<span class="nc bnc" id="L294" title="All 6 branches missed.">		if (host == null || host.isEmpty() || host.contains(&quot;.&quot;) == false)</span>
+<span class="nc" id="L295">			return true;</span>
 
 		// Additional check for IP addresses or invalid host patterns
-<span class="nc bnc" id="L167" title="All 2 branches missed.">		if (host.matches(&quot;^[-#.0-9:\\[\\]+]+$&quot;))</span>
-<span class="nc" id="L168">			return true;</span>
+<span class="nc bnc" id="L298" title="All 2 branches missed.">		if (host.matches(&quot;^[-#.0-9:\\[\\]+]+$&quot;))</span>
+<span class="nc" id="L299">			return true;</span>
 
 		// The JVM refuses a host that changes when it is URL decoded
-<span class="nc" id="L171">		return host.contains(&quot;%&quot;);</span>
+<span class="nc" id="L302">		return host.contains(&quot;%&quot;);</span>
 	}
 
 	/**
@@ -176,55 +307,55 @@ public final class UrlPolicy {
 	 * {@code #}, without its user information.
 	 */
 	private static String getAuthority(String url) {
-<span class="nc" id="L179">		final int start = url.indexOf(&quot;://&quot;);</span>
-<span class="nc bnc" id="L180" title="All 2 branches missed.">		if (start == -1)</span>
-<span class="nc" id="L181">			return null;</span>
+<span class="fc" id="L310">		final int start = url.indexOf(&quot;://&quot;);</span>
+<span class="pc bpc" id="L311" title="1 of 2 branches missed.">		if (start == -1)</span>
+<span class="nc" id="L312">			return null;</span>
 
-<span class="nc" id="L183">		int end = start + 3;</span>
-<span class="nc bnc" id="L184" title="All 2 branches missed.">		while (end &lt; url.length()) {</span>
-<span class="nc" id="L185">			final char c = url.charAt(end);</span>
-<span class="nc bnc" id="L186" title="All 6 branches missed.">			if (c == '/' || c == '?' || c == '#')</span>
-<span class="nc" id="L187">				break;</span>
-<span class="nc" id="L188">			end++;</span>
-<span class="nc" id="L189">		}</span>
-<span class="nc" id="L190">		final String authority = url.substring(start + 3, end);</span>
-<span class="nc" id="L191">		final int at = authority.lastIndexOf('@');</span>
-<span class="nc bnc" id="L192" title="All 2 branches missed.">		return at == -1 ? authority : authority.substring(at + 1);</span>
+<span class="fc" id="L314">		int end = start + 3;</span>
+<span class="fc bfc" id="L315" title="All 2 branches covered.">		while (end &lt; url.length()) {</span>
+<span class="fc" id="L316">			final char c = url.charAt(end);</span>
+<span class="pc bpc" id="L317" title="2 of 6 branches missed.">			if (c == '/' || c == '?' || c == '#')</span>
+<span class="nc" id="L318">				break;</span>
+<span class="fc" id="L319">			end++;</span>
+<span class="fc" id="L320">		}</span>
+<span class="fc" id="L321">		final String authority = url.substring(start + 3, end);</span>
+<span class="fc" id="L322">		final int at = authority.lastIndexOf('@');</span>
+<span class="pc bpc" id="L323" title="1 of 2 branches missed.">		return at == -1 ? authority : authority.substring(at + 1);</span>
 	}
 
 	private static String getHost(String url) {
-<span class="nc" id="L196">		final String authority = getAuthority(url);</span>
-<span class="nc bnc" id="L197" title="All 2 branches missed.">		if (authority == null)</span>
-<span class="nc" id="L198">			return null;</span>
+<span class="fc" id="L327">		final String authority = getAuthority(url);</span>
+<span class="pc bpc" id="L328" title="1 of 2 branches missed.">		if (authority == null)</span>
+<span class="nc" id="L329">			return null;</span>
 
-<span class="nc bnc" id="L200" title="All 2 branches missed.">		if (authority.startsWith(&quot;[&quot;)) {</span>
-<span class="nc" id="L201">			final int close = authority.indexOf(']');</span>
-<span class="nc bnc" id="L202" title="All 2 branches missed.">			return close == -1 ? null : authority.substring(0, close + 1);</span>
+<span class="pc bpc" id="L331" title="1 of 2 branches missed.">		if (authority.startsWith(&quot;[&quot;)) {</span>
+<span class="nc" id="L332">			final int close = authority.indexOf(']');</span>
+<span class="nc bnc" id="L333" title="All 2 branches missed.">			return close == -1 ? null : authority.substring(0, close + 1);</span>
 		}
-<span class="nc" id="L204">		final int colon = authority.indexOf(':');</span>
-<span class="nc bnc" id="L205" title="All 2 branches missed.">		return colon == -1 ? authority : authority.substring(0, colon);</span>
+<span class="fc" id="L335">		final int colon = authority.indexOf(':');</span>
+<span class="fc bfc" id="L336" title="All 2 branches covered.">		return colon == -1 ? authority : authority.substring(0, colon);</span>
 	}
 
 	/**
 	 * The port of the URL, -1 if it is not written, -2 if it is not a number.
 	 */
 	private static int getPort(String url) {
-<span class="nc" id="L212">		final String authority = getAuthority(url);</span>
-<span class="nc bnc" id="L213" title="All 2 branches missed.">		if (authority == null)</span>
-<span class="nc" id="L214">			return -2;</span>
+<span class="fc" id="L343">		final String authority = getAuthority(url);</span>
+<span class="pc bpc" id="L344" title="1 of 2 branches missed.">		if (authority == null)</span>
+<span class="nc" id="L345">			return -2;</span>
 
-<span class="nc bnc" id="L216" title="All 2 branches missed.">		final int colon = authority.startsWith(&quot;[&quot;) ? authority.indexOf(&quot;]:&quot;) + 1 : authority.indexOf(':');</span>
-<span class="nc bnc" id="L217" title="All 2 branches missed.">		if (colon &lt;= 0)</span>
-<span class="nc" id="L218">			return -1;</span>
+<span class="pc bpc" id="L347" title="1 of 2 branches missed.">		final int colon = authority.startsWith(&quot;[&quot;) ? authority.indexOf(&quot;]:&quot;) + 1 : authority.indexOf(':');</span>
+<span class="fc bfc" id="L348" title="All 2 branches covered.">		if (colon &lt;= 0)</span>
+<span class="fc" id="L349">			return -1;</span>
 
-<span class="nc" id="L220">		final String port = authority.substring(colon + 1);</span>
-<span class="nc bnc" id="L221" title="All 2 branches missed.">		if (port.isEmpty())</span>
-<span class="nc" id="L222">			return -1;</span>
+<span class="fc" id="L351">		final String port = authority.substring(colon + 1);</span>
+<span class="pc bpc" id="L352" title="1 of 2 branches missed.">		if (port.isEmpty())</span>
+<span class="nc" id="L353">			return -1;</span>
 
 		try {
-<span class="nc" id="L225">			return Integer.parseInt(port);</span>
-<span class="nc" id="L226">		} catch (NumberFormatException e) {</span>
-<span class="nc" id="L227">			return -2;</span>
+<span class="fc" id="L356">			return Integer.parseInt(port);</span>
+<span class="nc" id="L357">		} catch (NumberFormatException e) {</span>
+<span class="nc" id="L358">			return -2;</span>
 		}
 	}
 
