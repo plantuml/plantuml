@@ -50,7 +50,6 @@ import net.sourceforge.plantuml.chart.command.CommandChartPie;
 import net.sourceforge.plantuml.chart.command.CommandChartRAxis;
 import net.sourceforge.plantuml.chart.command.CommandChartRadar;
 import net.sourceforge.plantuml.chart.command.CommandChartScatter;
-import net.sourceforge.plantuml.chart.command.CommandChartSquare;
 import net.sourceforge.plantuml.chart.command.CommandChartStackMode;
 import net.sourceforge.plantuml.chart.command.CommandChartVAxis;
 import net.sourceforge.plantuml.command.Command;
@@ -77,7 +76,6 @@ public class ChartDiagramFactory extends PSystemCommandFactory {
 		cmds.add(new CommandChartArea());
 		cmds.add(new CommandChartScatter());
 		cmds.add(new CommandChartPie());
-		cmds.add(new CommandChartSquare());
 		cmds.add(new CommandChartRadar());
 		cmds.add(new CommandChartAAxis());
 		cmds.add(new CommandChartRAxis());
