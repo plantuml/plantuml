@@ -121,7 +121,9 @@ public class ChartDiagram extends TitledDiagram {
 	}
 
 	private void drawMe(UGraphic ug) {
-		if (kind == Kind.PIE)
+		if (kind == Kind.PIE && series.get(0).isSquare())
+			getSquareRenderer().drawU(ug);
+		else if (kind == Kind.PIE)
 			getPieRenderer().drawU(ug);
 		else if (kind == Kind.RADAR)
 			getRadarRenderer().drawU(ug);
@@ -130,6 +132,8 @@ public class ChartDiagram extends TitledDiagram {
 	}
 
 	private XDimension2D calculateDimension(StringBounder stringBounder) {
+		if (kind == Kind.PIE && series.get(0).isSquare())
+			return getSquareRenderer().calculateDimension(stringBounder);
 		if (kind == Kind.PIE)
 			return getPieRenderer().calculateDimension(stringBounder);
 		if (kind == Kind.RADAR)
@@ -139,6 +143,10 @@ public class ChartDiagram extends TitledDiagram {
 
 	private PieRenderer getPieRenderer() {
 		return new PieRenderer(getSkinParam(), resolvePie());
+	}
+
+	private SquareRenderer getSquareRenderer() {
+		return new SquareRenderer(getSkinParam(), resolvePie());
 	}
 
 	private RadarRenderer getRadarRenderer() {
@@ -577,6 +585,13 @@ public class ChartDiagram extends TitledDiagram {
 		return CommandExecutionResult.ok();
 	}
 
+	// The keyword a series is written with, as named in the errors of checkKind
+	private static String getKeyword(ChartSeries s) {
+		if (s.isSquare())
+			return "square";
+		return s.getType().name().toLowerCase(Locale.ROOT);
+	}
+
 	// The values of a pie cannot be negative, and one at least must be greater than 0.
 	// Returns an error message, or null
 	private static String checkPieValues(ChartSeries s) {
@@ -601,7 +616,7 @@ public class ChartDiagram extends TitledDiagram {
 	public CommandExecutionResult openSeries(ChartSeries s) {
 		final Kind seriesKind = s.getType() == ChartSeries.SeriesType.PIE ? Kind.PIE
 				: s.getType() == ChartSeries.SeriesType.RADAR ? Kind.RADAR : Kind.CARTESIAN;
-		final CommandExecutionResult error = checkKind(s.getType().name().toLowerCase(Locale.ROOT), seriesKind);
+		final CommandExecutionResult error = checkKind(getKeyword(s), seriesKind);
 		if (error != null)
 			return error;
 		if (s.getType() == ChartSeries.SeriesType.PIE && series.isEmpty() == false)
@@ -818,7 +833,7 @@ public class ChartDiagram extends TitledDiagram {
 				|| series.getType() == ChartSeries.SeriesType.RADAR;
 		final Kind seriesKind = series.getType() == ChartSeries.SeriesType.PIE ? Kind.PIE
 				: series.getType() == ChartSeries.SeriesType.RADAR ? Kind.RADAR : Kind.CARTESIAN;
-		final CommandExecutionResult error = checkKind(series.getType().name().toLowerCase(Locale.ROOT), seriesKind);
+		final CommandExecutionResult error = checkKind(getKeyword(series), seriesKind);
 		if (error != null)
 			return error;
 		if (polar)

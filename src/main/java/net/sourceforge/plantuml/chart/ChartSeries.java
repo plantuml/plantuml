@@ -68,6 +68,8 @@ public class ChartSeries {
 	// Pie only: show percentages, and size of the hole of a donut (0 for a plain pie)
 	private boolean showPercent;
 	private double donutHole;
+	// Pie only: drawn as a square of 10 x 10 cells instead of a circle
+	private boolean square;
 
 	public ChartSeries(String name, SeriesType type, List<Double> values) {
 		this.name = name;
@@ -118,6 +120,7 @@ public class ChartSeries {
 		result.itemColors = itemColors;
 		result.showPercent = showPercent;
 		result.donutHole = donutHole;
+		result.square = square;
 		return result;
 	}
 
@@ -255,5 +258,13 @@ public class ChartSeries {
 
 	public void setDonutHole(double donutHole) {
 		this.donutHole = donutHole;
+	}
+
+	public boolean isSquare() {
+		return square;
+	}
+
+	public void setSquare(boolean square) {
+		this.square = square;
 	}
 }
