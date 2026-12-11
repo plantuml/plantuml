@@ -4,6 +4,7 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 import static net.sourceforge.plantuml.code.TranscoderUtil.getDefaultTranscoder;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.awt.image.BufferedImage;
@@ -260,6 +261,12 @@ class PicowebTest {
 				renderRequestJson("!include /nonexistent-%chr(13)%chr(10)X-Injected: yes.txt"));
 		assertFalse(resp.headers().firstValue("X-Injected").isPresent());
 		assertTrue(resp.headers().firstValue("X-PlantUML-Diagram-Error").get().contains("X-Injected"));
+	}
+
+	@Test
+	void huge_content_length_is_refused_before_allocating_the_body() {
+		final byte[] request = "POST /render HTTP/1.1\r\nContent-Length: 2147483647\r\n\r\n".getBytes(UTF_8);
+		assertThrows(BadRequest400.class, () -> ReceivedHTTPRequest.fromStream(new ByteArrayInputStream(request)));
 	}
 
 	@Test

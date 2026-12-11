@@ -8,6 +8,7 @@ import java.util.StringTokenizer;
 public class ReceivedHTTPRequest {
 
 	private static final String CONTENT_LENGTH_HEADER = "content-length: ";
+	private static final int MAX_BODY_SIZE = 16 * 1024 * 1024;
 
 	private String method;
 
@@ -81,6 +82,10 @@ public class ReceivedHTTPRequest {
 	}
 
 	private static byte[] readBody(InputStream in, int contentLength) throws IOException {
+		if (contentLength > MAX_BODY_SIZE) {
+			throw new BadRequest400("Body too large");
+		}
+
 		if (contentLength == 0) {
 			return new byte[0];
 		}
