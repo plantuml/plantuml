@@ -42,7 +42,8 @@ import net.sourceforge.plantuml.StringUtils;
 
 /**
  * Decides which URL a diagram may read, working on the string of the URL only
- * (no java.net, no DNS), for the C build.
+ * (no java.net, no DNS), for the C build. Its allowlist rule,
+ * {@link #isInAllowList(String)}, is also the one of {@link SURL} on the JVM.
  * <p>
  * It applies the rules of {@link SURL#isUrlOk()} and of {@link URLCheck} on the
  * JVM. What needs the network is left to the native code: the refusal of the
@@ -99,8 +100,23 @@ public final class UrlPolicy {
 		return SecurityUtils.getSecurityProfile() == SecurityProfile.INSECURE || isInAllowList(url);
 	}
 
-	private static boolean isInAllowList(String url) {
-		final String full = cleanPath(url);
+	/**
+	 * Whether an entry of {@code plantuml.allowlist.url} covers this URL. This is
+	 * the rule of the JVM too: {@link SURL} calls it.
+	 * <p>
+	 * An entry covers a URL with the same scheme, the same host and the same port
+	 * (80 and 443 being the ports of http and https when none is written), whose
+	 * path starts with the path of the entry, on a segment boundary:
+	 * {@code https://example.com/repo} covers {@code https://example.com/repo/a.puml}
+	 * but neither {@code https://example.com.attacker.invalid/},
+	 * {@code https://example.com:8443/} nor {@code https://example.com/repository}.
+	 * An entry that is not an absolute URL covers nothing.
+	 */
+	static boolean isInAllowList(String url) {
+		if (url == null)
+			return false;
+
+		final String full = normalizeForAllowList(url);
 		// Thanks to Agasthya Kasturi
 		if (full.contains("@"))
 			return false;
@@ -114,9 +130,124 @@ public final class UrlPolicy {
 			if (allow.trim().isEmpty())
 				continue;
 
-			if (full.startsWith(cleanPath(allow)))
+			if (isCoveredBy(full, normalizeForAllowList(allow)))
 				return true;
 		}
+		return false;
+	}
+
+	private static String normalizeForAllowList(String url) {
+		// Remove user information, because we don't like to store user/password or
+		// userTokens in allow-list
+		return removeUserInfoFromUrlPath(url.trim()).toLowerCase(Locale.ENGLISH);
+	}
+
+	/**
+	 * Whether the URL {@code full} is covered by the allowlist entry
+	 * {@code allow}, both already normalized.
+	 */
+	private static boolean isCoveredBy(String full, String allow) {
+		final String scheme = getScheme(allow);
+		if (scheme == null || scheme.equals(getScheme(full)) == false)
+			return false;
+
+		final String host = getHost(allow);
+		if (host == null || host.isEmpty() || host.equals(getHost(full)) == false)
+			return false;
+
+		final int port = getEffectivePort(allow, scheme);
+		if (port == -2 || port != getEffectivePort(full, scheme))
+			return false;
+
+		final String path = getPathQueryFragment(allow);
+		final String fullPath = getPathQueryFragment(full);
+		if (hasDotSegment(fullPath))
+			return false;
+
+		if (fullPath.startsWith(path) == false)
+			return false;
+
+		if (path.endsWith("/") || fullPath.length() == path.length())
+			return true;
+
+		final char next = fullPath.charAt(path.length());
+		return next == '/' || next == '?' || next == '#';
+	}
+
+	/**
+	 * The scheme of the URL, {@code null} if it does not start with
+	 * {@code scheme://}.
+	 */
+	private static String getScheme(String url) {
+		final int end = url.indexOf("://");
+		if (end <= 0)
+			return null;
+
+		final String scheme = url.substring(0, end);
+		if (scheme.matches("[a-z][-+.a-z0-9]*") == false)
+			return null;
+
+		return scheme;
+	}
+
+	/**
+	 * The port of the URL, the one of the scheme if none is written, -2 if it is
+	 * not a number.
+	 */
+	private static int getEffectivePort(String url, String scheme) {
+		final int port = getPort(url);
+		if (port != -1)
+			return port;
+
+		if (scheme.equals("http"))
+			return 80;
+
+		if (scheme.equals("https"))
+			return 443;
+
+		return -1;
+	}
+
+	/**
+	 * What follows the authority, starting with {@code /} ({@code /} alone if
+	 * nothing follows it).
+	 */
+	private static String getPathQueryFragment(String url) {
+		final int start = url.indexOf("://") + 3;
+		int end = start;
+		while (end < url.length()) {
+			final char c = url.charAt(end);
+			if (c == '/' || c == '?' || c == '#')
+				break;
+			end++;
+		}
+		final String rest = url.substring(end);
+		if (rest.startsWith("/"))
+			return rest;
+
+		return "/" + rest;
+	}
+
+	/**
+	 * Whether the path holds a {@code .} or {@code ..} segment, written plainly or
+	 * percent-encoded, which could leave the path of an allowlist entry once the
+	 * server resolves it.
+	 */
+	private static boolean hasDotSegment(String pathQueryFragment) {
+		String path = pathQueryFragment;
+		final int query = path.indexOf('?');
+		if (query != -1)
+			path = path.substring(0, query);
+
+		final int fragment = path.indexOf('#');
+		if (fragment != -1)
+			path = path.substring(0, fragment);
+
+		for (String segment : path.replace("%2e", ".").replace("%2f", "/").replace("%5c", "/").replace('\\', '/')
+				.split("/"))
+			if (segment.equals(".") || segment.equals(".."))
+				return true;
+
 		return false;
 	}
 
