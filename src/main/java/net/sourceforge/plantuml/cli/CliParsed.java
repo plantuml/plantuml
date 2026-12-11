@@ -133,7 +133,7 @@ public class CliParsed {
 		final Map<String, String> result = new LinkedHashMap<String, String>(getMap(mapFlag));
 
 		for (Object s : getList(listFlag)) {
-			final String keyValue[] = s.toString().split("=");
+			final String keyValue[] = s.toString().split("=", 2);
 			if (keyValue.length == 1)
 				result.put(keyValue[0], null);
 			else if (keyValue.length == 2)
