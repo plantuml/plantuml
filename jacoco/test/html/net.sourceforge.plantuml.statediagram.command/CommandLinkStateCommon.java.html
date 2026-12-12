@@ -167,9 +167,9 @@ abstract class CommandLinkStateCommon extends SingleLineCommand2&lt;StateDiagram
 <span class="nc" id="L167">					.error(&quot;The state &quot; + ent1 + &quot; cannot be used here.&quot;);</span>
 
 <span class="fc" id="L169">		final Entity cl2 = getEntityEnd(location, diagram, ent2);</span>
-<span class="pc bpc" id="L170" title="1 of 2 branches missed.">		if (cl2 == null)</span>
-<span class="nc" id="L171">			return CommandExecutionResult</span>
-<span class="nc" id="L172">					.error(&quot;The state &quot; + ent2 + &quot; cannot be used here.&quot;);</span>
+<span class="fc bfc" id="L170" title="All 2 branches covered.">		if (cl2 == null)</span>
+<span class="fc" id="L171">			return CommandExecutionResult</span>
+<span class="fc" id="L172">					.error(&quot;The state &quot; + ent2 + &quot; cannot be used here.&quot;);</span>
 
 <span class="fc" id="L174">		String queue = arg.get(&quot;ARROW_BODY1&quot;, 0) + arg.get(&quot;ARROW_BODY2&quot;, 0);</span>
 <span class="fc" id="L175">		final Direction dir = getDirection(arg);</span>
@@ -266,8 +266,8 @@ abstract class CommandLinkStateCommon extends SingleLineCommand2&lt;StateDiagram
 <span class="nc" id="L266">			return diagram.getCurrentGroup();</span>
 
 <span class="fc" id="L268">		final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, diagram.cleanId(code));</span>
-<span class="pc bpc" id="L269" title="1 of 2 branches missed.">		if (diagram.checkConcurrentStateOk(quark) == false)</span>
-<span class="nc" id="L270">			return null;</span>
+<span class="fc bfc" id="L269" title="All 2 branches covered.">		if (diagram.checkConcurrentStateOk(quark) == false)</span>
+<span class="fc" id="L270">			return null;</span>
 
 <span class="fc bfc" id="L272" title="All 2 branches covered.">		if (quark.getData() != null)</span>
 <span class="fc" id="L273">			return quark.getData();</span>
