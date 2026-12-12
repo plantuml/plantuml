@@ -1,0 +1,10 @@
+---
+output: preproc
+---
+@startuml
+' "!let = 3" is not the directive: it assigns the Python variable "let".
+' EXPECT (preproc):
+' Alice -> Bob : 3
+!let = 3
+Alice -> Bob : !{let}
+@enduml

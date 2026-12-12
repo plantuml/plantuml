@@ -121,7 +121,9 @@ public class ChartDiagram extends TitledDiagram {
 	}
 
 	private void drawMe(UGraphic ug) {
-		if (kind == Kind.PIE)
+		if (kind == Kind.PIE && series.get(0).isSquare())
+			getSquareRenderer().drawU(ug);
+		else if (kind == Kind.PIE)
 			getPieRenderer().drawU(ug);
 		else if (kind == Kind.RADAR)
 			getRadarRenderer().drawU(ug);
@@ -130,6 +132,8 @@ public class ChartDiagram extends TitledDiagram {
 	}
 
 	private XDimension2D calculateDimension(StringBounder stringBounder) {
+		if (kind == Kind.PIE && series.get(0).isSquare())
+			return getSquareRenderer().calculateDimension(stringBounder);
 		if (kind == Kind.PIE)
 			return getPieRenderer().calculateDimension(stringBounder);
 		if (kind == Kind.RADAR)
@@ -139,6 +143,10 @@ public class ChartDiagram extends TitledDiagram {
 
 	private PieRenderer getPieRenderer() {
 		return new PieRenderer(getSkinParam(), resolvePie());
+	}
+
+	private SquareRenderer getSquareRenderer() {
+		return new SquareRenderer(getSkinParam(), resolvePie());
 	}
 
 	private RadarRenderer getRadarRenderer() {
@@ -564,7 +572,7 @@ public class ChartDiagram extends TitledDiagram {
 	private CommandExecutionResult addPolarSeries(ChartSeries s) {
 		if (s.getType() == ChartSeries.SeriesType.PIE) {
 			if (series.isEmpty() == false)
-				return CommandExecutionResult.error("Only one pie is allowed in a chart");
+				return CommandExecutionResult.error("Only one " + getKeyword(s) + " is allowed in a chart");
 			final String error = checkPieValues(s);
 			if (error != null)
 				return CommandExecutionResult.error(error);
@@ -577,6 +585,13 @@ public class ChartDiagram extends TitledDiagram {
 		return CommandExecutionResult.ok();
 	}
 
+	// The keyword a series is written with, as named in the errors
+	private static String getKeyword(ChartSeries s) {
+		if (s.isSquare())
+			return "square";
+		return s.getType().name().toLowerCase(Locale.ROOT);
+	}
+
 	// The values of a pie cannot be negative, and one at least must be greater than 0.
 	// Returns an error message, or null
 	private static String checkPieValues(ChartSeries s) {
@@ -584,12 +599,12 @@ public class ChartDiagram extends TitledDiagram {
 		for (Double value : s.getValues())
 			if (value != null) {
 				if (value < 0)
-					return "A pie cannot have a negative value: " + value;
+					return "A " + getKeyword(s) + " cannot have a negative value: " + value;
 				if (value > 0)
 					positive = true;
 			}
 		if (positive == false)
-			return "A pie needs at least one value greater than 0";
+			return "A " + getKeyword(s) + " needs at least one value greater than 0";
 		return null;
 	}
 
@@ -601,11 +616,11 @@ public class ChartDiagram extends TitledDiagram {
 	public CommandExecutionResult openSeries(ChartSeries s) {
 		final Kind seriesKind = s.getType() == ChartSeries.SeriesType.PIE ? Kind.PIE
 				: s.getType() == ChartSeries.SeriesType.RADAR ? Kind.RADAR : Kind.CARTESIAN;
-		final CommandExecutionResult error = checkKind(s.getType().name().toLowerCase(Locale.ROOT), seriesKind);
+		final CommandExecutionResult error = checkKind(getKeyword(s), seriesKind);
 		if (error != null)
 			return error;
 		if (s.getType() == ChartSeries.SeriesType.PIE && series.isEmpty() == false)
-			return CommandExecutionResult.error("Only one pie is allowed in a chart");
+			return CommandExecutionResult.error("Only one " + getKeyword(s) + " is allowed in a chart");
 		// A list gives values, which cannot be drawn with coordinate pairs
 		if (seriesKind == Kind.CARTESIAN && hasCoordinatePairs())
 			return CommandExecutionResult.error(
@@ -626,7 +641,7 @@ public class ChartDiagram extends TitledDiagram {
 		if (openSeries.getValues().isEmpty() == false && openSeries.hasKeys() != (key != null))
 			return CommandExecutionResult.error("Either every value has a key (key: value), or none has");
 		if (openSeries.getType() == ChartSeries.SeriesType.PIE && value != null && value < 0)
-			return CommandExecutionResult.error("A pie cannot have a negative value: " + value);
+			return CommandExecutionResult.error("A " + getKeyword(openSeries) + " cannot have a negative value: " + value);
 		if (openSeries.getType() == ChartSeries.SeriesType.RADAR && key != null && angularLabels.isEmpty() == false
 				&& angularLabels.contains(key) == false)
 			return CommandExecutionResult.error("\"" + key + "\" is not in a-axis");
@@ -818,7 +833,7 @@ public class ChartDiagram extends TitledDiagram {
 				|| series.getType() == ChartSeries.SeriesType.RADAR;
 		final Kind seriesKind = series.getType() == ChartSeries.SeriesType.PIE ? Kind.PIE
 				: series.getType() == ChartSeries.SeriesType.RADAR ? Kind.RADAR : Kind.CARTESIAN;
-		final CommandExecutionResult error = checkKind(series.getType().name().toLowerCase(Locale.ROOT), seriesKind);
+		final CommandExecutionResult error = checkKind(getKeyword(series), seriesKind);
 		if (error != null)
 			return error;
 		if (polar)

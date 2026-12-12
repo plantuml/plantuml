@@ -1,0 +1,7 @@
+---
+output: svg
+---
+@startchart
+title Air composition
+square {Nitrogen : 78, Oxygen : 21, Argon : 1}
+@endchart

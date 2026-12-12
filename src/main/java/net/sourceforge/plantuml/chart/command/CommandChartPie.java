@@ -57,6 +57,9 @@ import net.sourceforge.plantuml.utils.LineLocation;
  * <pre>
  * pie "Air" [Nitrogen: 78, Oxygen: 21, Argon: 1] labels percent donut 40%
  * </pre>
+ * Written "square" instead of "pie", the same data is drawn as a square pie (a waffle
+ * chart) of 10 x 10 cells, whose "labels" and "percent" are written in the legend. A
+ * square cannot be a donut.
  * Written without data, the pie takes its values from the list items that follow it (see
  * {@link CommandChartItem}):
  * <pre>
@@ -69,7 +72,7 @@ import net.sourceforge.plantuml.utils.LineLocation;
  */
 public class CommandChartPie extends SingleLineCommand2<ChartDiagram> {
 
-	private static final Collection<String> FIRST_TOKENS = Arrays.asList("pie");
+	private static final Collection<String> FIRST_TOKENS = Arrays.asList("pie", "square");
 
 	public CommandChartPie() {
 		super(false, getRegexConcat());
@@ -78,7 +81,7 @@ public class CommandChartPie extends SingleLineCommand2<ChartDiagram> {
 	static IRegex getRegexConcat() {
 		return RegexConcat.build(CommandChartPie.class.getName(), RegexLeaf.start(), //
 				RegexLeaf.spaceZeroOrMore(), //
-				new RegexLeaf("pie"), //
+				new RegexLeaf(1, "KEYWORD", "(pie|square)"), //
 				RegexLeaf.spaceZeroOrMore(), //
 				new RegexOptional(new RegexLeaf(1, "STEREO", "(\\<\\<.+?\\>\\>)")), //
 				RegexLeaf.spaceZeroOrMore(), //
@@ -108,6 +111,7 @@ public class CommandChartPie extends SingleLineCommand2<ChartDiagram> {
 			return CommandExecutionResult.error(data.getError());
 
 		final ChartSeries series = new ChartSeries(name, ChartSeries.SeriesType.PIE, data.getValues());
+		series.setSquare(arg.get("KEYWORD", 0).equals("square"));
 		data.applyTo(series);
 		if (stereo != null)
 			series.setStereotype(Stereotype.build(stereo));
@@ -121,6 +125,8 @@ public class CommandChartPie extends SingleLineCommand2<ChartDiagram> {
 				} else if (words[i].equals("percent")) {
 					series.setShowPercent(true);
 				} else if (words[i].equals("donut")) {
+					if (series.isSquare())
+						return CommandExecutionResult.error("\"donut\" cannot be used with \"square\"");
 					double hole = 50;
 					if (i + 1 < words.length && words[i + 1].endsWith("%")) {
 						i++;

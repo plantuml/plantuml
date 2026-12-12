@@ -1,0 +1,9 @@
+---
+output: svg
+---
+@startchart
+square "Air" labels
+  * Nitrogen : 78
+  * Oxygen : 21 #DarkRed
+  * Argon : 1
+@endchart

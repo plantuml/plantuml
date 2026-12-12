@@ -199,6 +199,7 @@ public enum SName {
 	area, //
 	scatter, //
 	pie, //
+	square, //
 	radar, //
 	axis, //
 	hAxis, //

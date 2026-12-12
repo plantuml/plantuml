@@ -47,7 +47,7 @@ public class ShuntingYard {
 	final private List<ReToken> ouputQueue = new ArrayList<>();
 	final private Deque<ReToken> operatorStack = new ArrayDeque<>();
 
-	public ShuntingYard(Iterator<ReToken> it) {
+	public ShuntingYard(Iterator<ReToken> it) throws RegexParsingException {
 		while (it.hasNext()) {
 			final ReToken token = it.next();
 //			System.err.println("token=" + token);
@@ -81,7 +81,9 @@ public class ShuntingYard {
 				while (operatorStack.peekFirst() != null
 						&& operatorStack.peekFirst().getType() != ReTokenType.PARENTHESIS_OPEN)
 					ouputQueue.add(operatorStack.removeFirst());
-				final ReToken first = operatorStack.removeFirst();
+				if (operatorStack.isEmpty())
+					throw new RegexParsingException("Unbalanced parenthesis");
+				operatorStack.removeFirst();
 				if (operatorStack.peekFirst() != null && operatorStack.peekFirst().getType().isNamedGroupOrLookAheadOrLookBehind())
 					ouputQueue.add(operatorStack.removeFirst());
 
@@ -93,6 +95,8 @@ public class ShuntingYard {
 
 		while (operatorStack.isEmpty() == false) {
 			final ReToken token = operatorStack.removeFirst();
+			if (token.getType() == ReTokenType.PARENTHESIS_OPEN)
+				throw new RegexParsingException("Unbalanced parenthesis");
 			ouputQueue.add(token);
 		}
 

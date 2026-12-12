@@ -1,0 +1,16 @@
+---
+output: preproc, svg
+---
+@startuml
+' "!let" assigns a legacy variable written without '$': never a Python line,
+' and no warning about the missing '$'. The name is only read by "!if" here,
+' where "!X = 2" would have been a Python assignment.
+' EXPECT (preproc):
+' title ok
+!let X = 2
+!if (X == 2)
+title ok
+!else
+title ko
+!endif
+@enduml

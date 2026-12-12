@@ -75,6 +75,13 @@ class CliParsedTest {
 	}
 
 	@Test
+	void define11KeepsEqualsInValue() throws CliParsingException {
+		final CliParsed parsed = CliParsed.parse("--define", "FOO=a=b");
+		final Map<String, String> map = parsed.getMap(CliFlag.DEFINE, CliFlag.DEFINE_LONG);
+		assertEquals("{FOO=a=b}", map.toString());
+	}
+
+	@Test
 	void define12() throws CliParsingException {
 		final CliParsed parsed = CliParsed.parse("-D", "FOO=42");
 		assertEquals("{DEFINE={FOO=42}}", parsed.toString());

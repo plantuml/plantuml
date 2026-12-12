@@ -173,6 +173,9 @@ public class PSystemRegex extends TitledDiagram {
 		} catch (RegexParsingException ex) {
 			return CommandExecutionResult.error("Error parsing: " + ex.getMessage());
 		}
+		// "()" or "(?:)" produce no tile at all, so there is nothing to draw
+		if (stack.isEmpty())
+			return CommandExecutionResult.error("Error parsing: Empty expression");
 
 		return CommandExecutionResult.ok();
 	}
@@ -193,46 +196,56 @@ public class PSystemRegex extends TitledDiagram {
 				getPreprocessingArtifact().getOption()));
 	}
 
-	private void pushRegexGroup(ReToken element) {
+	private void pushRegexGroup(ReToken element) throws RegexParsingException {
 		final List<String> elements = new GroupSplitter().split(element.getData());
+		// "[]" and "[^]" match nothing to draw
+		if (elements.isEmpty() || (elements.size() == 1 && elements.get(0).equals("^")))
+			throw new RegexParsingException("Empty character class");
 		if (elements.get(0).equals("^"))
 			stack.addFirst(new ETileRegexGroupAllBut(elements, fontConfiguration, style, colorSet, getSkinParam()));
 		else
 			stack.addFirst(new ETileRegexGroup(elements, fontConfiguration, style, colorSet, getSkinParam()));
 	}
 
-	private void lookAheadOrBehind(String name) {
-		final ETile arg1 = stack.removeFirst();
+	// An operator whose operand is missing, such as "*" alone, "a|" or "(?=)", is a parse error
+	private ETile popOperand() throws RegexParsingException {
+		if (stack.isEmpty())
+			throw new RegexParsingException("Missing operand");
+		return stack.removeFirst();
+	}
+
+	private void lookAheadOrBehind(String name) throws RegexParsingException {
+		final ETile arg1 = popOperand();
 		stack.addFirst(new ETileLookAheadOrBehind(arg1, fontConfiguration, style, colorSet, name));
 	}
 
-	private void namedGroup(String name) {
-		final ETile arg1 = stack.removeFirst();
+	private void namedGroup(String name) throws RegexParsingException {
+		final ETile arg1 = popOperand();
 		stack.addFirst(new ETileNamedGroup(arg1, fontConfiguration, colorSet, getSkinParam(), name));
 	}
 
-	private void repetitionZeroOrMore() {
-		final ETile arg1 = stack.removeFirst();
+	private void repetitionZeroOrMore() throws RegexParsingException {
+		final ETile arg1 = popOperand();
 		stack.addFirst(new ETileZeroOrMore(arg1, getSkinParam()));
 	}
 
-	private void optional() {
-		final ETile arg1 = stack.removeFirst();
+	private void optional() throws RegexParsingException {
+		final ETile arg1 = popOperand();
 		stack.addFirst(new ETileOptional2(arg1, getSkinParam()));
 	}
 
-	private void repetitionOneOrMore() {
-		final ETile arg1 = stack.removeFirst();
+	private void repetitionOneOrMore() throws RegexParsingException {
+		final ETile arg1 = popOperand();
 		stack.addFirst(new ETileOneOrMore(arg1));
 	}
 
-	private void repetitionOneOrMore(String repetition) {
-		final ETile arg1 = stack.removeFirst();
+	private void repetitionOneOrMore(String repetition) throws RegexParsingException {
+		final ETile arg1 = popOperand();
 		stack.addFirst(new ETileOneOrMore(arg1, repetition, fontConfiguration.bigger(-2), getSkinParam()));
 
 	}
 
-	private void repetitionBraced(String repetition) {
+	private void repetitionBraced(String repetition) throws RegexParsingException {
 		// repetition is of the form "{N}", "{N,}" or "{N,M}" (optionally followed by '?')
 		final int min = parseBracedMin(repetition);
 		final boolean unboundedOrZeroMax = isBracedMaxUnbounded(repetition) || parseBracedMax(repetition) == 0;
@@ -249,7 +262,7 @@ public class PSystemRegex extends TitledDiagram {
 				return;
 			}
 			// {0,N} with N >= 2: wrap a OneOrMore (labeled) into an Optional
-			final ETile arg1 = stack.removeFirst();
+			final ETile arg1 = popOperand();
 			final ETile inner = new ETileOneOrMore(arg1, repetition, fontConfiguration.bigger(-2), getSkinParam());
 			stack.addFirst(new ETileOptional2(inner, getSkinParam()));
 			return;
@@ -304,9 +317,9 @@ public class PSystemRegex extends TitledDiagram {
 		return inside.substring(comma + 1).trim().length() == 0;
 	}
 
-	private void alternation() {
-		final ETile arg1 = stack.removeFirst();
-		final ETile arg2 = stack.removeFirst();
+	private void alternation() throws RegexParsingException {
+		final ETile arg1 = popOperand();
+		final ETile arg2 = popOperand();
 		if (arg1 instanceof ETileAlternation) {
 			arg1.push(arg2);
 			stack.addFirst(arg1);
@@ -321,9 +334,9 @@ public class PSystemRegex extends TitledDiagram {
 		}
 	}
 
-	private void concatenation() {
-		final ETile arg1 = stack.removeFirst();
-		final ETile arg2 = stack.removeFirst();
+	private void concatenation() throws RegexParsingException {
+		final ETile arg1 = popOperand();
+		final ETile arg2 = popOperand();
 		if (isBoxMergeable(arg1) && isBoxMergeable(arg2)) {
 			final ETileBox box1 = (ETileBox) arg1;
 			final ETileBox box2 = (ETileBox) arg2;

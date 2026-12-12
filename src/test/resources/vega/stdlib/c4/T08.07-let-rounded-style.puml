@@ -1,0 +1,12 @@
+---
+output: svg
+---
+@startuml
+' C4-PlantUML reads ROUNDED_STYLE only in "!if": "!let" sets it before the
+' include, without Python taking the line and without a warning.
+!let ROUNDED_STYLE = 1
+!include <C4/C4_Container>
+Person(user, "User")
+System(sys, "System")
+Rel(user, sys, "Uses")
+@enduml

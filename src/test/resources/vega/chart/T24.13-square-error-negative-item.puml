@@ -1,0 +1,9 @@
+---
+output: svg
+expected-status: 400
+---
+@startchart
+square "Air"
+  * Nitrogen : 78
+  * Oxygen : -21
+@endchart
