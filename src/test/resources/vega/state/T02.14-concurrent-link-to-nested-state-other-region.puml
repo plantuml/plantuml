@@ -1,0 +1,17 @@
+---
+output: svg
+expected-description: (Error)
+expected-status: 400
+expected-error-line: 7
+expected-error-message: 'The state A1 cannot be used here. (Assumed diagram type: state)'
+---
+@startuml
+state Parent {
+  state A {
+    state A1
+  }
+  --
+  state B
+  B --> A1
+}
+@enduml

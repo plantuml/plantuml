@@ -38,6 +38,8 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 |  | `T02.10` | `T02.10-concurrent-region-nested-composite.puml` | Regression case for Concurrent Region Nested Composite. | SVG | — |
 |  | `T02.11` | `T02.11-concurrent-top-level-root.puml` | Regression case for Concurrent Top Level Root. | SVG | — |
 |  | `T02.12` | `T02.12-concurrent-with-internal-transitions.puml` | Regression case for Concurrent With Internal Transitions. | SVG | — |
+|  | `T02.13` | `T02.13-concurrent-link-to-nested-state-same-region.puml` | A region links to a state nested in one of its own composite states (#1484). | SVG | — |
+|  | `T02.14` | `T02.14-concurrent-link-to-nested-state-other-region.puml` | A region still cannot link to a state nested in a composite of another region. | Status 400, message `The state A1 cannot be used here. (Assumed diagram type: state)` | — |
 | T03 — Junction | `T03.01` | `T03.01-junction-pseudostate.puml` | Regression case for Junction Pseudostate. | SVG | — |
 | T04 — Node | `T04.01` | `T04.01-node-style-nonode-override.puml` | Regression case for Node Style Nonode Override. | SVG | — |
 |  | `T04.02` | `T04.02-node-style-transition-label-arrow-style.puml` | Regression case for Node Style Transition Label Arrow Style. | SVG | — |
