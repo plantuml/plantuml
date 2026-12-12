@@ -816,7 +816,7 @@ Total Classes: 9
 "net.sourceforge.plantuml.brotli" --> "java.nio"
 
 class "net.sourceforge.plantuml.chart" %lighten("red", 87) {
-Total Classes: 32
+Total Classes: 33
 }
 "net.sourceforge.plantuml.chart" --> "java.io"
 "net.sourceforge.plantuml.chart" --> "java.lang"

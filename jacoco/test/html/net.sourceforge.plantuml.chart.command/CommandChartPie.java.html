@@ -57,6 +57,9 @@ import net.sourceforge.plantuml.utils.LineLocation;
  * &lt;pre&gt;
  * pie &quot;Air&quot; [Nitrogen: 78, Oxygen: 21, Argon: 1] labels percent donut 40%
  * &lt;/pre&gt;
+ * Written &quot;square&quot; instead of &quot;pie&quot;, the same data is drawn as a square pie (a waffle
+ * chart) of 10 x 10 cells, whose &quot;labels&quot; and &quot;percent&quot; are written in the legend. A
+ * square cannot be a donut.
  * Written without data, the pie takes its values from the list items that follow it (see
  * {@link CommandChartItem}):
  * &lt;pre&gt;
@@ -69,82 +72,85 @@ import net.sourceforge.plantuml.utils.LineLocation;
  */
 public class CommandChartPie extends SingleLineCommand2&lt;ChartDiagram&gt; {
 
-<span class="fc" id="L72">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;pie&quot;);</span>
+<span class="fc" id="L75">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;pie&quot;, &quot;square&quot;);</span>
 
 	public CommandChartPie() {
-<span class="fc" id="L75">		super(false, getRegexConcat());</span>
-<span class="fc" id="L76">	}</span>
+<span class="fc" id="L78">		super(false, getRegexConcat());</span>
+<span class="fc" id="L79">	}</span>
 
 	static IRegex getRegexConcat() {
-<span class="fc" id="L79">		return RegexConcat.build(CommandChartPie.class.getName(), RegexLeaf.start(), //</span>
-<span class="fc" id="L80">				RegexLeaf.spaceZeroOrMore(), //</span>
-				new RegexLeaf(&quot;pie&quot;), //
-<span class="fc" id="L82">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L82">		return RegexConcat.build(CommandChartPie.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L83">				RegexLeaf.spaceZeroOrMore(), //</span>
+				new RegexLeaf(1, &quot;KEYWORD&quot;, &quot;(pie|square)&quot;), //
+<span class="fc" id="L85">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexOptional(new RegexLeaf(1, &quot;STEREO&quot;, &quot;(\\&lt;\\&lt;.+?\\&gt;\\&gt;)&quot;)), //
-<span class="fc" id="L84">				RegexLeaf.spaceZeroOrMore(), //</span>
-<span class="fc" id="L85">				new RegexOptional(ChartSeriesName.regex(&quot;labels&quot;, &quot;percent&quot;, &quot;donut&quot;)), //</span>
-<span class="fc" id="L86">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L87">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L88">				new RegexOptional(ChartSeriesName.regex(&quot;labels&quot;, &quot;percent&quot;, &quot;donut&quot;)), //</span>
+<span class="fc" id="L89">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexOptional(new RegexLeaf(1, &quot;DATA&quot;, ChartDataItems.BRACKETED)), //
 				new RegexLeaf(1, &quot;OPTIONS&quot;, &quot;((?:[%s]+(?:labels|percent|donut(?:[%s]+[0-9.]+%)?))*)&quot;), //
-<span class="fc" id="L89">				RegexLeaf.spaceZeroOrMore(), //</span>
-<span class="fc" id="L90">				RegexLeaf.end());</span>
+<span class="fc" id="L92">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L93">				RegexLeaf.end());</span>
 	}
 
 	@Override
 	@Explain
 	protected String explainArg(LineLocation location, RegexResult arg) {
-<span class="nc" id="L96">		return null;</span>
+<span class="nc" id="L99">		return null;</span>
 	}
 
 	@Override
 	protected CommandExecutionResult executeArg(ChartDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
-<span class="fc" id="L102">		final String stereo = arg.get(&quot;STEREO&quot;, 0);</span>
-<span class="fc" id="L103">		final String name = ChartSeriesName.get(arg);</span>
-<span class="fc" id="L104">		final String rawData = arg.get(&quot;DATA&quot;, 0);</span>
-<span class="fc" id="L105">		final ChartDataItems data = ChartDataItems.parse(rawData,</span>
-<span class="fc" id="L106">				diagram.getSkinParam().getIHtmlColorSet());</span>
-<span class="fc bfc" id="L107" title="All 2 branches covered.">		if (data.getError() != null)</span>
-<span class="fc" id="L108">			return CommandExecutionResult.error(data.getError());</span>
+<span class="fc" id="L105">		final String stereo = arg.get(&quot;STEREO&quot;, 0);</span>
+<span class="fc" id="L106">		final String name = ChartSeriesName.get(arg);</span>
+<span class="fc" id="L107">		final String rawData = arg.get(&quot;DATA&quot;, 0);</span>
+<span class="fc" id="L108">		final ChartDataItems data = ChartDataItems.parse(rawData,</span>
+<span class="fc" id="L109">				diagram.getSkinParam().getIHtmlColorSet());</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">		if (data.getError() != null)</span>
+<span class="fc" id="L111">			return CommandExecutionResult.error(data.getError());</span>
 
-<span class="fc" id="L110">		final ChartSeries series = new ChartSeries(name, ChartSeries.SeriesType.PIE, data.getValues());</span>
-<span class="fc" id="L111">		data.applyTo(series);</span>
-<span class="fc bfc" id="L112" title="All 2 branches covered.">		if (stereo != null)</span>
-<span class="fc" id="L113">			series.setStereotype(Stereotype.build(stereo));</span>
+<span class="fc" id="L113">		final ChartSeries series = new ChartSeries(name, ChartSeries.SeriesType.PIE, data.getValues());</span>
+<span class="fc" id="L114">		series.setSquare(arg.get(&quot;KEYWORD&quot;, 0).equals(&quot;square&quot;));</span>
+<span class="fc" id="L115">		data.applyTo(series);</span>
+<span class="fc bfc" id="L116" title="All 2 branches covered.">		if (stereo != null)</span>
+<span class="fc" id="L117">			series.setStereotype(Stereotype.build(stereo));</span>
 
-<span class="fc" id="L115">		final String options = arg.get(&quot;OPTIONS&quot;, 0);</span>
-<span class="pc bpc" id="L116" title="1 of 2 branches missed.">		if (options != null) {</span>
-<span class="fc" id="L117">			final String[] words = StringUtils.trin(options).split(&quot;[\\s\u00A0]+&quot;);</span>
-<span class="fc bfc" id="L118" title="All 2 branches covered.">			for (int i = 0; i &lt; words.length; i++) {</span>
-<span class="fc bfc" id="L119" title="All 2 branches covered.">				if (words[i].equals(&quot;labels&quot;)) {</span>
-<span class="fc" id="L120">					series.setShowLabels(true);</span>
-<span class="fc bfc" id="L121" title="All 2 branches covered.">				} else if (words[i].equals(&quot;percent&quot;)) {</span>
-<span class="fc" id="L122">					series.setShowPercent(true);</span>
-<span class="fc bfc" id="L123" title="All 2 branches covered.">				} else if (words[i].equals(&quot;donut&quot;)) {</span>
-<span class="fc" id="L124">					double hole = 50;</span>
-<span class="pc bpc" id="L125" title="1 of 4 branches missed.">					if (i + 1 &lt; words.length &amp;&amp; words[i + 1].endsWith(&quot;%&quot;)) {</span>
-<span class="fc" id="L126">						i++;</span>
+<span class="fc" id="L119">		final String options = arg.get(&quot;OPTIONS&quot;, 0);</span>
+<span class="pc bpc" id="L120" title="1 of 2 branches missed.">		if (options != null) {</span>
+<span class="fc" id="L121">			final String[] words = StringUtils.trin(options).split(&quot;[\\s\u00A0]+&quot;);</span>
+<span class="fc bfc" id="L122" title="All 2 branches covered.">			for (int i = 0; i &lt; words.length; i++) {</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">				if (words[i].equals(&quot;labels&quot;)) {</span>
+<span class="fc" id="L124">					series.setShowLabels(true);</span>
+<span class="fc bfc" id="L125" title="All 2 branches covered.">				} else if (words[i].equals(&quot;percent&quot;)) {</span>
+<span class="fc" id="L126">					series.setShowPercent(true);</span>
+<span class="fc bfc" id="L127" title="All 2 branches covered.">				} else if (words[i].equals(&quot;donut&quot;)) {</span>
+<span class="fc bfc" id="L128" title="All 2 branches covered.">					if (series.isSquare())</span>
+<span class="fc" id="L129">						return CommandExecutionResult.error(&quot;\&quot;donut\&quot; cannot be used with \&quot;square\&quot;&quot;);</span>
+<span class="fc" id="L130">					double hole = 50;</span>
+<span class="pc bpc" id="L131" title="1 of 4 branches missed.">					if (i + 1 &lt; words.length &amp;&amp; words[i + 1].endsWith(&quot;%&quot;)) {</span>
+<span class="fc" id="L132">						i++;</span>
 						try {
-<span class="fc" id="L128">							hole = ChartNumber.parse(words[i].substring(0, words[i].length() - 1));</span>
-<span class="nc" id="L129">						} catch (NumberFormatException e) {</span>
-<span class="nc" id="L130">							return CommandExecutionResult.error(&quot;Invalid donut size &quot; + words[i]);</span>
-<span class="fc" id="L131">						}</span>
+<span class="fc" id="L134">							hole = ChartNumber.parse(words[i].substring(0, words[i].length() - 1));</span>
+<span class="nc" id="L135">						} catch (NumberFormatException e) {</span>
+<span class="nc" id="L136">							return CommandExecutionResult.error(&quot;Invalid donut size &quot; + words[i]);</span>
+<span class="fc" id="L137">						}</span>
 					}
-<span class="pc bpc" id="L133" title="2 of 4 branches missed.">					if (hole &lt;= 0 || hole &gt; 90)</span>
-<span class="nc" id="L134">						return CommandExecutionResult.error(&quot;The donut size must be between 1% and 90%&quot;);</span>
-<span class="fc" id="L135">					series.setDonutHole(hole / 100);</span>
+<span class="pc bpc" id="L139" title="2 of 4 branches missed.">					if (hole &lt;= 0 || hole &gt; 90)</span>
+<span class="nc" id="L140">						return CommandExecutionResult.error(&quot;The donut size must be between 1% and 90%&quot;);</span>
+<span class="fc" id="L141">					series.setDonutHole(hole / 100);</span>
 				}
 			}
 		}
 
-<span class="fc bfc" id="L140" title="All 2 branches covered.">		if (rawData == null)</span>
-<span class="fc" id="L141">			return diagram.openSeries(series);</span>
-<span class="fc" id="L142">		return diagram.addSeries(series);</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">		if (rawData == null)</span>
+<span class="fc" id="L147">			return diagram.openSeries(series);</span>
+<span class="fc" id="L148">		return diagram.addSeries(series);</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L147">		return FIRST_TOKENS;</span>
+<span class="fc" id="L153">		return FIRST_TOKENS;</span>
 	}
 
 }

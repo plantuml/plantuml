@@ -121,106 +121,114 @@ public class ChartDiagram extends TitledDiagram {
 <span class="fc" id="L121">	}</span>
 
 	private void drawMe(UGraphic ug) {
-<span class="fc bfc" id="L124" title="All 2 branches covered.">		if (kind == Kind.PIE)</span>
-<span class="fc" id="L125">			getPieRenderer().drawU(ug);</span>
-<span class="fc bfc" id="L126" title="All 2 branches covered.">		else if (kind == Kind.RADAR)</span>
-<span class="fc" id="L127">			getRadarRenderer().drawU(ug);</span>
+<span class="fc bfc" id="L124" title="All 4 branches covered.">		if (kind == Kind.PIE &amp;&amp; series.get(0).isSquare())</span>
+<span class="fc" id="L125">			getSquareRenderer().drawU(ug);</span>
+<span class="fc bfc" id="L126" title="All 2 branches covered.">		else if (kind == Kind.PIE)</span>
+<span class="fc" id="L127">			getPieRenderer().drawU(ug);</span>
+<span class="fc bfc" id="L128" title="All 2 branches covered.">		else if (kind == Kind.RADAR)</span>
+<span class="fc" id="L129">			getRadarRenderer().drawU(ug);</span>
 		else
-<span class="fc" id="L129">			getRenderer().drawU(ug);</span>
-<span class="fc" id="L130">	}</span>
+<span class="fc" id="L131">			getRenderer().drawU(ug);</span>
+<span class="fc" id="L132">	}</span>
 
 	private XDimension2D calculateDimension(StringBounder stringBounder) {
-<span class="fc bfc" id="L133" title="All 2 branches covered.">		if (kind == Kind.PIE)</span>
-<span class="fc" id="L134">			return getPieRenderer().calculateDimension(stringBounder);</span>
-<span class="fc bfc" id="L135" title="All 2 branches covered.">		if (kind == Kind.RADAR)</span>
-<span class="fc" id="L136">			return getRadarRenderer().calculateDimension(stringBounder);</span>
-<span class="fc" id="L137">		return getRenderer().calculateDimension(stringBounder);</span>
+<span class="fc bfc" id="L135" title="All 4 branches covered.">		if (kind == Kind.PIE &amp;&amp; series.get(0).isSquare())</span>
+<span class="fc" id="L136">			return getSquareRenderer().calculateDimension(stringBounder);</span>
+<span class="fc bfc" id="L137" title="All 2 branches covered.">		if (kind == Kind.PIE)</span>
+<span class="fc" id="L138">			return getPieRenderer().calculateDimension(stringBounder);</span>
+<span class="fc bfc" id="L139" title="All 2 branches covered.">		if (kind == Kind.RADAR)</span>
+<span class="fc" id="L140">			return getRadarRenderer().calculateDimension(stringBounder);</span>
+<span class="fc" id="L141">		return getRenderer().calculateDimension(stringBounder);</span>
 	}
 
 	private PieRenderer getPieRenderer() {
-<span class="fc" id="L141">		return new PieRenderer(getSkinParam(), resolvePie());</span>
+<span class="fc" id="L145">		return new PieRenderer(getSkinParam(), resolvePie());</span>
+	}
+
+	private SquareRenderer getSquareRenderer() {
+<span class="fc" id="L149">		return new SquareRenderer(getSkinParam(), resolvePie());</span>
 	}
 
 	private RadarRenderer getRadarRenderer() {
-<span class="fc" id="L145">		return new RadarRenderer(getSkinParam(), resolveRadar());</span>
+<span class="fc" id="L153">		return new RadarRenderer(getSkinParam(), resolveRadar());</span>
 	}
 
 	/**
 	 * The pie, its slices resolved: see {@link PieChart}.
 	 */
 	public PieChart resolvePie() {
-<span class="fc" id="L152">		return new PieChart(series.get(0), angularLabels, legendPosition);</span>
+<span class="fc" id="L160">		return new PieChart(series.get(0), angularLabels, legendPosition);</span>
 	}
 
 	/**
 	 * The radar, its categories, values and scale resolved: see {@link RadarChart}.
 	 */
 	public RadarChart resolveRadar() {
-<span class="fc" id="L159">		return new RadarChart(getRadarCategories(), getRadarValues(), series, getRadialAxis(), radarCircleGrid,</span>
+<span class="fc" id="L167">		return new RadarChart(getRadarCategories(), getRadarValues(), series, getRadialAxis(), radarCircleGrid,</span>
 				legendPosition);
 	}
 
 	public Kind getKind() {
-<span class="fc" id="L164">		return kind;</span>
+<span class="fc" id="L172">		return kind;</span>
 	}
 
 	// The categories around a radar: the a-axis labels, else the keys of the first series
 	// with keys, then the keys of the next ones not seen yet, else 1, 2, ..., n
 	private List&lt;String&gt; getRadarCategories() {
-<span class="fc bfc" id="L170" title="All 2 branches covered.">		if (angularLabels.isEmpty() == false)</span>
-<span class="fc" id="L171">			return angularLabels;</span>
-<span class="fc" id="L172">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L173" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
-<span class="pc bpc" id="L174" title="1 of 2 branches missed.">			if (s.hasKeys())</span>
-<span class="fc bfc" id="L175" title="All 2 branches covered.">				for (String key : s.getKeys())</span>
-<span class="fc bfc" id="L176" title="All 2 branches covered.">					if (result.contains(key) == false)</span>
-<span class="fc" id="L177">						result.add(key);</span>
-<span class="fc" id="L178">		int count = 0;</span>
-<span class="fc bfc" id="L179" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
-<span class="pc bpc" id="L180" title="1 of 2 branches missed.">			if (s.hasKeys() == false)</span>
-<span class="nc" id="L181">				count = Math.max(count, s.getValues().size());</span>
-<span class="pc bpc" id="L182" title="1 of 2 branches missed.">		for (int i = result.size() + 1; i &lt;= count; i++)</span>
-<span class="nc" id="L183">			result.add(Integer.toString(i));</span>
-<span class="fc" id="L184">		return result;</span>
+<span class="fc bfc" id="L178" title="All 2 branches covered.">		if (angularLabels.isEmpty() == false)</span>
+<span class="fc" id="L179">			return angularLabels;</span>
+<span class="fc" id="L180">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L181" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
+<span class="pc bpc" id="L182" title="1 of 2 branches missed.">			if (s.hasKeys())</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">				for (String key : s.getKeys())</span>
+<span class="fc bfc" id="L184" title="All 2 branches covered.">					if (result.contains(key) == false)</span>
+<span class="fc" id="L185">						result.add(key);</span>
+<span class="fc" id="L186">		int count = 0;</span>
+<span class="fc bfc" id="L187" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
+<span class="pc bpc" id="L188" title="1 of 2 branches missed.">			if (s.hasKeys() == false)</span>
+<span class="nc" id="L189">				count = Math.max(count, s.getValues().size());</span>
+<span class="pc bpc" id="L190" title="1 of 2 branches missed.">		for (int i = result.size() + 1; i &lt;= count; i++)</span>
+<span class="nc" id="L191">			result.add(Integer.toString(i));</span>
+<span class="fc" id="L192">		return result;</span>
 	}
 
 	// The values of each radar series, one per category (null when missing)
 	private List&lt;List&lt;Double&gt;&gt; getRadarValues() {
-<span class="fc" id="L189">		final List&lt;String&gt; categories = getRadarCategories();</span>
-<span class="fc" id="L190">		final List&lt;List&lt;Double&gt;&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L191" title="All 2 branches covered.">		for (ChartSeries s : series) {</span>
-<span class="fc" id="L192">			final List&lt;Double&gt; values = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L193" title="All 2 branches covered.">			for (int i = 0; i &lt; categories.size(); i++)</span>
-<span class="fc" id="L194">				values.add(null);</span>
-<span class="fc bfc" id="L195" title="All 2 branches covered.">			for (int i = 0; i &lt; s.getValues().size(); i++) {</span>
-<span class="fc bfc" id="L196" title="All 2 branches covered.">				final int index = s.hasKeys() ? categories.indexOf(s.getKeys().get(i)) : i;</span>
-<span class="pc bpc" id="L197" title="2 of 4 branches missed.">				if (index &gt;= 0 &amp;&amp; index &lt; values.size())</span>
-<span class="fc" id="L198">					values.set(index, s.getValues().get(i));</span>
+<span class="fc" id="L197">		final List&lt;String&gt; categories = getRadarCategories();</span>
+<span class="fc" id="L198">		final List&lt;List&lt;Double&gt;&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L199" title="All 2 branches covered.">		for (ChartSeries s : series) {</span>
+<span class="fc" id="L200">			final List&lt;Double&gt; values = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L201" title="All 2 branches covered.">			for (int i = 0; i &lt; categories.size(); i++)</span>
+<span class="fc" id="L202">				values.add(null);</span>
+<span class="fc bfc" id="L203" title="All 2 branches covered.">			for (int i = 0; i &lt; s.getValues().size(); i++) {</span>
+<span class="fc bfc" id="L204" title="All 2 branches covered.">				final int index = s.hasKeys() ? categories.indexOf(s.getKeys().get(i)) : i;</span>
+<span class="pc bpc" id="L205" title="2 of 4 branches missed.">				if (index &gt;= 0 &amp;&amp; index &lt; values.size())</span>
+<span class="fc" id="L206">					values.set(index, s.getValues().get(i));</span>
 			}
-<span class="fc" id="L200">			result.add(values);</span>
-<span class="fc" id="L201">		}</span>
-<span class="fc" id="L202">		return result;</span>
+<span class="fc" id="L208">			result.add(values);</span>
+<span class="fc" id="L209">		}</span>
+<span class="fc" id="L210">		return result;</span>
 	}
 
 	// Without an r-axis range, the radial scale goes from 0 to a round value above the data
 	private ChartAxis getRadialAxis() {
-<span class="fc bfc" id="L207" title="All 2 branches covered.">		if (radialAxis.isAutoScale() == false)</span>
-<span class="fc" id="L208">			return radialAxis;</span>
-<span class="fc" id="L209">		double min = Double.POSITIVE_INFINITY;</span>
-<span class="fc" id="L210">		double max = Double.NEGATIVE_INFINITY;</span>
-<span class="fc bfc" id="L211" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
-<span class="fc bfc" id="L212" title="All 2 branches covered.">			for (Double value : s.getValues())</span>
-<span class="fc bfc" id="L213" title="All 2 branches covered.">				if (value != null) {</span>
-<span class="fc" id="L214">					min = Math.min(min, value);</span>
-<span class="fc" id="L215">					max = Math.max(max, value);</span>
+<span class="fc bfc" id="L215" title="All 2 branches covered.">		if (radialAxis.isAutoScale() == false)</span>
+<span class="fc" id="L216">			return radialAxis;</span>
+<span class="fc" id="L217">		double min = Double.POSITIVE_INFINITY;</span>
+<span class="fc" id="L218">		double max = Double.NEGATIVE_INFINITY;</span>
+<span class="fc bfc" id="L219" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
+<span class="fc bfc" id="L220" title="All 2 branches covered.">			for (Double value : s.getValues())</span>
+<span class="fc bfc" id="L221" title="All 2 branches covered.">				if (value != null) {</span>
+<span class="fc" id="L222">					min = Math.min(min, value);</span>
+<span class="fc" id="L223">					max = Math.max(max, value);</span>
 				}
-<span class="pc bpc" id="L217" title="1 of 2 branches missed.">		if (min &gt; max)</span>
-<span class="nc" id="L218">			return radialAxis;</span>
-<span class="fc" id="L219">		return radialAxis.withNiceRange(min, max);</span>
+<span class="pc bpc" id="L225" title="1 of 2 branches missed.">		if (min &gt; max)</span>
+<span class="nc" id="L226">			return radialAxis;</span>
+<span class="fc" id="L227">		return radialAxis.withNiceRange(min, max);</span>
 	}
 
 	private ChartRenderer getRenderer() {
-<span class="fc" id="L223">		return new ChartRenderer(getSkinParam(), resolveCartesian());</span>
+<span class="fc" id="L231">		return new ChartRenderer(getSkinParam(), resolveCartesian());</span>
 	}
 
 	/**
@@ -228,29 +236,29 @@ public class ChartDiagram extends TitledDiagram {
 	 * {@link CartesianChart}.
 	 */
 	public CartesianChart resolveCartesian() {
-<span class="fc" id="L231">		final ChartAxis hAxis = getHAxis();</span>
-<span class="fc bfc" id="L232" title="All 2 branches covered.">		if (orientation == Orientation.HORIZONTAL) {</span>
+<span class="fc" id="L239">		final ChartAxis hAxis = getHAxis();</span>
+<span class="fc bfc" id="L240" title="All 2 branches covered.">		if (orientation == Orientation.HORIZONTAL) {</span>
 			// The categories are given by the v-axis and go down the left side, the
 			// values go along the bottom, against the h-axis range. The grid modes are
 			// swapped: &quot;v-axis [A, B] grid&quot; gives one line per category
-<span class="fc" id="L236">			final List&lt;String&gt; categories = getCategories(yAxisLabels);</span>
-<span class="fc" id="L237">			final List&lt;ChartSeries&gt; resolved = alignKeys(categories);</span>
-<span class="pc bpc" id="L238" title="1 of 2 branches missed.">			final ChartAxis valueAxis = hasCoordinatePairs() ? hAxis : getValueAxis(xAxis, false, resolved);</span>
-<span class="fc" id="L239">			return new CartesianChart(orientation, categories, yAxis.getTitle(), null, xAxisLabelPosition, hAxis,</span>
+<span class="fc" id="L244">			final List&lt;String&gt; categories = getCategories(yAxisLabels);</span>
+<span class="fc" id="L245">			final List&lt;ChartSeries&gt; resolved = alignKeys(categories);</span>
+<span class="pc bpc" id="L246" title="1 of 2 branches missed.">			final ChartAxis valueAxis = hasCoordinatePairs() ? hAxis : getValueAxis(xAxis, false, resolved);</span>
+<span class="fc" id="L247">			return new CartesianChart(orientation, categories, yAxis.getTitle(), null, xAxisLabelPosition, hAxis,</span>
 					resolved, valueAxis, null, legendPosition, yGridMode, xGridMode, stackMode, annotations);
 		}
 
 		// Vertical: the categories (h-axis) along the bottom, the values (v-axis) on the
 		// left. The h-axis title is the one given with a range, else with the labels
-<span class="pc bpc" id="L245" title="2 of 6 branches missed.">		final String hAxisTitle = (xAxis != null &amp;&amp; xAxis.getTitle() != null &amp;&amp; !xAxis.getTitle().isEmpty())</span>
-<span class="fc" id="L246">				? xAxis.getTitle()</span>
-<span class="fc" id="L247">				: xAxisTitle;</span>
+<span class="pc bpc" id="L253" title="2 of 6 branches missed.">		final String hAxisTitle = (xAxis != null &amp;&amp; xAxis.getTitle() != null &amp;&amp; !xAxis.getTitle().isEmpty())</span>
+<span class="fc" id="L254">				? xAxis.getTitle()</span>
+<span class="fc" id="L255">				: xAxisTitle;</span>
 		// A numeric h-axis range (h-axis 0 --&gt; 10) is kept as it is
-<span class="fc bfc" id="L249" title="All 2 branches covered.">		final List&lt;String&gt; categories = xAxis.isAutoScale() ? getCategories(xAxisLabels) : xAxisLabels;</span>
-<span class="fc" id="L250">		final List&lt;ChartSeries&gt; resolved = alignKeys(categories);</span>
-<span class="fc" id="L251">		return new CartesianChart(orientation, categories, hAxisTitle, xAxisTickSpacing, xAxisLabelPosition, hAxis,</span>
-<span class="fc" id="L252">				getPlottedSeries(resolved), getValueAxis(yAxis, false, resolved),</span>
-<span class="fc bfc" id="L253" title="All 2 branches covered.">				y2Axis == null ? null : getValueAxis(y2Axis, true, resolved), legendPosition, xGridMode, yGridMode,</span>
+<span class="fc bfc" id="L257" title="All 2 branches covered.">		final List&lt;String&gt; categories = xAxis.isAutoScale() ? getCategories(xAxisLabels) : xAxisLabels;</span>
+<span class="fc" id="L258">		final List&lt;ChartSeries&gt; resolved = alignKeys(categories);</span>
+<span class="fc" id="L259">		return new CartesianChart(orientation, categories, hAxisTitle, xAxisTickSpacing, xAxisLabelPosition, hAxis,</span>
+<span class="fc" id="L260">				getPlottedSeries(resolved), getValueAxis(yAxis, false, resolved),</span>
+<span class="fc bfc" id="L261" title="All 2 branches covered.">				y2Axis == null ? null : getValueAxis(y2Axis, true, resolved), legendPosition, xGridMode, yGridMode,</span>
 				stackMode, annotations);
 	}
 
@@ -260,50 +268,50 @@ public class ChartDiagram extends TitledDiagram {
 	// and stacked bars and areas reach the sum of their values, not each value.
 	// Series are drawn against y2Axis when they ask for it and it exists, as ChartRenderer does
 	private ChartAxis getValueAxis(ChartAxis axis, boolean secondary, List&lt;ChartSeries&gt; series) {
-<span class="fc bfc" id="L263" title="All 2 branches covered.">		if (axis.isAutoScale() == false)</span>
-<span class="fc" id="L264">			return axis;</span>
+<span class="fc bfc" id="L271" title="All 2 branches covered.">		if (axis.isAutoScale() == false)</span>
+<span class="fc" id="L272">			return axis;</span>
 
-<span class="fc" id="L266">		double min = Double.POSITIVE_INFINITY;</span>
-<span class="fc" id="L267">		double max = Double.NEGATIVE_INFINITY;</span>
+<span class="fc" id="L274">		double min = Double.POSITIVE_INFINITY;</span>
+<span class="fc" id="L275">		double max = Double.NEGATIVE_INFINITY;</span>
 		// Stacked bars and areas reach the top of their stack (see StackLayout)
-<span class="fc" id="L269">		final List&lt;ChartSeries&gt; bars = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L270">		final List&lt;ChartSeries&gt; areas = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L271" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
-<span class="fc bfc" id="L272" title="All 6 branches covered.">			if ((s.isUseSecondaryAxis() &amp;&amp; y2Axis != null) == secondary)</span>
-<span class="fc bfc" id="L273" title="All 2 branches covered.">				if (s.getType() == ChartSeries.SeriesType.BAR)</span>
-<span class="fc" id="L274">					bars.add(s);</span>
-<span class="fc bfc" id="L275" title="All 2 branches covered.">				else if (s.getType() == ChartSeries.SeriesType.AREA)</span>
-<span class="fc" id="L276">					areas.add(s);</span>
-<span class="fc" id="L277">		final StackLayout barStack = StackLayout.bars(bars);</span>
-<span class="fc" id="L278">		final StackLayout areaStack = StackLayout.areas(areas);</span>
-<span class="fc bfc" id="L279" title="All 2 branches covered.">		for (ChartSeries s : series) {</span>
-<span class="fc bfc" id="L280" title="All 6 branches covered.">			if ((s.isUseSecondaryAxis() &amp;&amp; y2Axis != null) != secondary)</span>
-<span class="fc" id="L281">				continue;</span>
-<span class="fc" id="L282">			final List&lt;Double&gt; values = s.getValues();</span>
-<span class="fc bfc" id="L283" title="All 2 branches covered.">			for (int i = 0; i &lt; values.size(); i++) {</span>
-<span class="fc" id="L284">				final Double value = values.get(i);</span>
-<span class="fc bfc" id="L285" title="All 2 branches covered.">				if (value == null)</span>
-<span class="fc" id="L286">					continue;</span>
+<span class="fc" id="L277">		final List&lt;ChartSeries&gt; bars = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L278">		final List&lt;ChartSeries&gt; areas = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L279" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
+<span class="fc bfc" id="L280" title="All 6 branches covered.">			if ((s.isUseSecondaryAxis() &amp;&amp; y2Axis != null) == secondary)</span>
+<span class="fc bfc" id="L281" title="All 2 branches covered.">				if (s.getType() == ChartSeries.SeriesType.BAR)</span>
+<span class="fc" id="L282">					bars.add(s);</span>
+<span class="fc bfc" id="L283" title="All 2 branches covered.">				else if (s.getType() == ChartSeries.SeriesType.AREA)</span>
+<span class="fc" id="L284">					areas.add(s);</span>
+<span class="fc" id="L285">		final StackLayout barStack = StackLayout.bars(bars);</span>
+<span class="fc" id="L286">		final StackLayout areaStack = StackLayout.areas(areas);</span>
+<span class="fc bfc" id="L287" title="All 2 branches covered.">		for (ChartSeries s : series) {</span>
+<span class="fc bfc" id="L288" title="All 6 branches covered.">			if ((s.isUseSecondaryAxis() &amp;&amp; y2Axis != null) != secondary)</span>
+<span class="fc" id="L289">				continue;</span>
+<span class="fc" id="L290">			final List&lt;Double&gt; values = s.getValues();</span>
+<span class="fc bfc" id="L291" title="All 2 branches covered.">			for (int i = 0; i &lt; values.size(); i++) {</span>
+<span class="fc" id="L292">				final Double value = values.get(i);</span>
+<span class="fc bfc" id="L293" title="All 2 branches covered.">				if (value == null)</span>
+<span class="fc" id="L294">					continue;</span>
 				final double reached;
-<span class="fc bfc" id="L288" title="All 2 branches covered.">				if (s.getType() == ChartSeries.SeriesType.AREA)</span>
-<span class="fc" id="L289">					reached = areaStack.getTop(areas.indexOf(s), i);</span>
-<span class="fc bfc" id="L290" title="All 4 branches covered.">				else if (s.getType() == ChartSeries.SeriesType.BAR &amp;&amp; stackMode == StackMode.STACKED)</span>
-<span class="fc" id="L291">					reached = barStack.getTop(bars.indexOf(s), i);</span>
+<span class="fc bfc" id="L296" title="All 2 branches covered.">				if (s.getType() == ChartSeries.SeriesType.AREA)</span>
+<span class="fc" id="L297">					reached = areaStack.getTop(areas.indexOf(s), i);</span>
+<span class="fc bfc" id="L298" title="All 4 branches covered.">				else if (s.getType() == ChartSeries.SeriesType.BAR &amp;&amp; stackMode == StackMode.STACKED)</span>
+<span class="fc" id="L299">					reached = barStack.getTop(bars.indexOf(s), i);</span>
 				else
-<span class="fc" id="L293">					reached = value;</span>
-<span class="fc" id="L294">				min = Math.min(min, reached);</span>
-<span class="fc" id="L295">				max = Math.max(max, reached);</span>
+<span class="fc" id="L301">					reached = value;</span>
+<span class="fc" id="L302">				min = Math.min(min, reached);</span>
+<span class="fc" id="L303">				max = Math.max(max, reached);</span>
 			}
-<span class="fc bfc" id="L297" title="All 4 branches covered.">			if (s.getType() == ChartSeries.SeriesType.LINE &amp;&amp; s.isInterpolate())</span>
-<span class="fc bfc" id="L298" title="All 2 branches covered.">				for (XCubicCurve2D curve : NaturalSpline.through(valuePoints(s)))</span>
-<span class="fc bfc" id="L299" title="All 2 branches covered.">					for (int k = 1; k &lt; CURVE_SAMPLES; k++) {</span>
-<span class="fc" id="L300">						final double y = bezierY(curve, (double) k / CURVE_SAMPLES);</span>
-<span class="fc" id="L301">						min = Math.min(min, y);</span>
-<span class="fc" id="L302">						max = Math.max(max, y);</span>
+<span class="fc bfc" id="L305" title="All 4 branches covered.">			if (s.getType() == ChartSeries.SeriesType.LINE &amp;&amp; s.isInterpolate())</span>
+<span class="fc bfc" id="L306" title="All 2 branches covered.">				for (XCubicCurve2D curve : NaturalSpline.through(valuePoints(s)))</span>
+<span class="fc bfc" id="L307" title="All 2 branches covered.">					for (int k = 1; k &lt; CURVE_SAMPLES; k++) {</span>
+<span class="fc" id="L308">						final double y = bezierY(curve, (double) k / CURVE_SAMPLES);</span>
+<span class="fc" id="L309">						min = Math.min(min, y);</span>
+<span class="fc" id="L310">						max = Math.max(max, y);</span>
 					}
-<span class="fc" id="L304">		}</span>
-<span class="fc bfc" id="L305" title="All 2 branches covered.">		if (min &gt; max)</span>
-<span class="fc" id="L306">			return axis;</span>
+<span class="fc" id="L312">		}</span>
+<span class="fc bfc" id="L313" title="All 2 branches covered.">		if (min &gt; max)</span>
+<span class="fc" id="L314">			return axis;</span>
 
 		// Annotations are placed against the primary value axis. An arrow is drawn
 		// downwards from its text only when it has about 55 px (text + 40) above the
@@ -311,16 +319,16 @@ public class ChartDiagram extends TitledDiagram {
 		// (see ChartRenderer.drawAnnotations). Asking for the point plus 25% of its
 		// distance to the bottom keeps the arrow above it even when the point is the
 		// maximum, as in annotation &quot;Peak&quot; at (B, 40) over a bar of 40
-<span class="fc bfc" id="L314" title="All 2 branches covered.">		if (secondary == false)</span>
-<span class="fc bfc" id="L315" title="All 2 branches covered.">			for (ChartAnnotation annotation : annotations) {</span>
-<span class="fc" id="L316">				final double y = annotation.getYPosition();</span>
-<span class="fc" id="L317">				min = Math.min(min, y);</span>
-<span class="fc" id="L318">				max = Math.max(max, y);</span>
-<span class="pc bpc" id="L319" title="2 of 4 branches missed.">				if (annotation.isShowArrow() &amp;&amp; orientation == Orientation.VERTICAL)</span>
-<span class="fc" id="L320">					max = Math.max(max, y + 0.25 * (y - Math.min(0, min)));</span>
-<span class="fc" id="L321">			}</span>
+<span class="fc bfc" id="L322" title="All 2 branches covered.">		if (secondary == false)</span>
+<span class="fc bfc" id="L323" title="All 2 branches covered.">			for (ChartAnnotation annotation : annotations) {</span>
+<span class="fc" id="L324">				final double y = annotation.getYPosition();</span>
+<span class="fc" id="L325">				min = Math.min(min, y);</span>
+<span class="fc" id="L326">				max = Math.max(max, y);</span>
+<span class="pc bpc" id="L327" title="2 of 4 branches missed.">				if (annotation.isShowArrow() &amp;&amp; orientation == Orientation.VERTICAL)</span>
+<span class="fc" id="L328">					max = Math.max(max, y + 0.25 * (y - Math.min(0, min)));</span>
+<span class="fc" id="L329">			}</span>
 
-<span class="fc" id="L323">		return axis.withNiceRange(min, max);</span>
+<span class="fc" id="L331">		return axis.withNiceRange(min, max);</span>
 	}
 
 	// An interpolated line is a natural spline, which overshoots its points: 38 between 12
@@ -331,18 +339,18 @@ public class ChartDiagram extends TitledDiagram {
 
 	// The points of a series in value space (x = explicit x, or index), missing values left out
 	private static List&lt;XPoint2D&gt; valuePoints(ChartSeries s) {
-<span class="fc" id="L334">		final List&lt;XPoint2D&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L335">		final List&lt;Double&gt; values = s.getValues();</span>
-<span class="fc bfc" id="L336" title="All 2 branches covered.">		for (int i = 0; i &lt; values.size(); i++)</span>
-<span class="fc bfc" id="L337" title="All 2 branches covered.">			if (values.get(i) != null)</span>
-<span class="fc bfc" id="L338" title="All 2 branches covered.">				result.add(new XPoint2D(s.hasExplicitXValues() ? s.getXValues().get(i) : i, values.get(i)));</span>
-<span class="fc" id="L339">		return result;</span>
+<span class="fc" id="L342">		final List&lt;XPoint2D&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L343">		final List&lt;Double&gt; values = s.getValues();</span>
+<span class="fc bfc" id="L344" title="All 2 branches covered.">		for (int i = 0; i &lt; values.size(); i++)</span>
+<span class="fc bfc" id="L345" title="All 2 branches covered.">			if (values.get(i) != null)</span>
+<span class="fc bfc" id="L346" title="All 2 branches covered.">				result.add(new XPoint2D(s.hasExplicitXValues() ? s.getXValues().get(i) : i, values.get(i)));</span>
+<span class="fc" id="L347">		return result;</span>
 	}
 
 	private static double bezierY(XCubicCurve2D c, double t) {
-<span class="fc" id="L343">		final double u = 1 - t;</span>
-<span class="fc" id="L344">		return u * u * u * c.getY1() + 3 * u * u * t * c.getCtrlY1() + 3 * u * t * t * c.getCtrlY2()</span>
-<span class="fc" id="L345">				+ t * t * t * c.getY2();</span>
+<span class="fc" id="L351">		final double u = 1 - t;</span>
+<span class="fc" id="L352">		return u * u * u * c.getY1() + 3 * u * u * t * c.getCtrlY1() + 3 * u * t * t * c.getCtrlY2()</span>
+<span class="fc" id="L353">				+ t * t * t * c.getY2();</span>
 	}
 
 	// When no labels are given for the category axis (h-axis, or v-axis for a horizontal
@@ -351,105 +359,105 @@ public class ChartDiagram extends TitledDiagram {
 	// against 2, 3, ..., n, n being the number of values in the longest series without keys:
 	// with no keys at all, as if &quot;h-axis [1, 2, ..., n]&quot; had been written
 	private List&lt;String&gt; getCategories(List&lt;String&gt; labels) {
-<span class="pc bpc" id="L354" title="1 of 6 branches missed.">		if (!labels.isEmpty() || series.isEmpty() || series.get(0).hasExplicitXValues())</span>
-<span class="fc" id="L355">			return labels;</span>
+<span class="pc bpc" id="L362" title="1 of 6 branches missed.">		if (!labels.isEmpty() || series.isEmpty() || series.get(0).hasExplicitXValues())</span>
+<span class="fc" id="L363">			return labels;</span>
 
-<span class="fc" id="L357">		final List&lt;String&gt; categories = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L358" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
-<span class="fc bfc" id="L359" title="All 2 branches covered.">			if (s.hasKeys())</span>
-<span class="fc bfc" id="L360" title="All 2 branches covered.">				for (String key : s.getKeys())</span>
-<span class="fc bfc" id="L361" title="All 2 branches covered.">					if (categories.contains(key) == false)</span>
-<span class="fc" id="L362">						categories.add(key);</span>
+<span class="fc" id="L365">		final List&lt;String&gt; categories = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L366" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
+<span class="fc bfc" id="L367" title="All 2 branches covered.">			if (s.hasKeys())</span>
+<span class="fc bfc" id="L368" title="All 2 branches covered.">				for (String key : s.getKeys())</span>
+<span class="fc bfc" id="L369" title="All 2 branches covered.">					if (categories.contains(key) == false)</span>
+<span class="fc" id="L370">						categories.add(key);</span>
 
-<span class="fc" id="L364">		int count = 0;</span>
-<span class="fc bfc" id="L365" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
-<span class="fc bfc" id="L366" title="All 2 branches covered.">			if (s.hasKeys() == false)</span>
-<span class="fc" id="L367">				count = Math.max(count, s.getValues().size());</span>
+<span class="fc" id="L372">		int count = 0;</span>
+<span class="fc bfc" id="L373" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
+<span class="fc bfc" id="L374" title="All 2 branches covered.">			if (s.hasKeys() == false)</span>
+<span class="fc" id="L375">				count = Math.max(count, s.getValues().size());</span>
 
-<span class="fc bfc" id="L369" title="All 2 branches covered.">		for (int i = categories.size() + 1; i &lt;= count; i++)</span>
-<span class="fc" id="L370">			categories.add(Integer.toString(i));</span>
+<span class="fc bfc" id="L377" title="All 2 branches covered.">		for (int i = categories.size() + 1; i &lt;= count; i++)</span>
+<span class="fc" id="L378">			categories.add(Integer.toString(i));</span>
 
-<span class="fc" id="L372">		return categories;</span>
+<span class="fc" id="L380">		return categories;</span>
 	}
 
 	// The series with their keyed values put in the order of the categories, a category
 	// missing from a series being a missing value: [Feb: 20, Jan: 10] on h-axis [Jan, Feb, Mar]
 	// is drawn as [10, 20, ]. The other series are kept as they are
 	private List&lt;ChartSeries&gt; alignKeys(List&lt;String&gt; categories) {
-<span class="fc" id="L379">		final List&lt;ChartSeries&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L380" title="All 2 branches covered.">		for (ChartSeries s : series) {</span>
-<span class="fc bfc" id="L381" title="All 2 branches covered.">			if (s.hasKeys() == false) {</span>
-<span class="fc" id="L382">				result.add(s);</span>
-<span class="fc" id="L383">				continue;</span>
+<span class="fc" id="L387">		final List&lt;ChartSeries&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L388" title="All 2 branches covered.">		for (ChartSeries s : series) {</span>
+<span class="fc bfc" id="L389" title="All 2 branches covered.">			if (s.hasKeys() == false) {</span>
+<span class="fc" id="L390">				result.add(s);</span>
+<span class="fc" id="L391">				continue;</span>
 			}
-<span class="fc" id="L385">			final List&lt;Double&gt; values = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L386" title="All 2 branches covered.">			for (int i = 0; i &lt; categories.size(); i++)</span>
-<span class="fc" id="L387">				values.add(null);</span>
-<span class="fc bfc" id="L388" title="All 2 branches covered.">			for (int i = 0; i &lt; s.getValues().size(); i++) {</span>
-<span class="fc" id="L389">				final int index = categories.indexOf(s.getKeys().get(i));</span>
-<span class="pc bpc" id="L390" title="1 of 2 branches missed.">				if (index &gt;= 0)</span>
-<span class="fc" id="L391">					values.set(index, s.getValues().get(i));</span>
+<span class="fc" id="L393">			final List&lt;Double&gt; values = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L394" title="All 2 branches covered.">			for (int i = 0; i &lt; categories.size(); i++)</span>
+<span class="fc" id="L395">				values.add(null);</span>
+<span class="fc bfc" id="L396" title="All 2 branches covered.">			for (int i = 0; i &lt; s.getValues().size(); i++) {</span>
+<span class="fc" id="L397">				final int index = categories.indexOf(s.getKeys().get(i));</span>
+<span class="pc bpc" id="L398" title="1 of 2 branches missed.">				if (index &gt;= 0)</span>
+<span class="fc" id="L399">					values.set(index, s.getValues().get(i));</span>
 			}
-<span class="fc" id="L393">			result.add(s.withValues(values));</span>
-<span class="fc" id="L394">		}</span>
-<span class="fc" id="L395">		return result;</span>
+<span class="fc" id="L401">			result.add(s.withValues(values));</span>
+<span class="fc" id="L402">		}</span>
+<span class="fc" id="L403">		return result;</span>
 	}
 
 	// The key of a bar, line, area or scatter value written as a list item, checked as the
 	// keys of a series written with its data (see checkCartesianKeys)
 	private CommandExecutionResult checkCartesianKey(String key) {
-<span class="fc bfc" id="L401" title="All 4 branches covered.">		if (orientation == Orientation.VERTICAL &amp;&amp; xAxis.isAutoScale() == false)</span>
-<span class="fc" id="L402">			return CommandExecutionResult</span>
-<span class="fc" id="L403">					.error(&quot;Keyed values (key: value) need h-axis categories, not an h-axis range&quot;);</span>
-<span class="fc" id="L404">		final List&lt;String&gt; labels = getCategoryLabels();</span>
-<span class="fc bfc" id="L405" title="All 4 branches covered.">		if (labels.isEmpty() == false &amp;&amp; labels.contains(key) == false)</span>
-<span class="fc" id="L406">			return CommandExecutionResult.error(</span>
-<span class="fc bfc" id="L407" title="All 2 branches covered.">					&quot;\&quot;&quot; + key + &quot;\&quot; is not in &quot; + (orientation == Orientation.HORIZONTAL ? &quot;v-axis&quot; : &quot;h-axis&quot;));</span>
-<span class="fc" id="L408">		return null;</span>
+<span class="fc bfc" id="L409" title="All 4 branches covered.">		if (orientation == Orientation.VERTICAL &amp;&amp; xAxis.isAutoScale() == false)</span>
+<span class="fc" id="L410">			return CommandExecutionResult</span>
+<span class="fc" id="L411">					.error(&quot;Keyed values (key: value) need h-axis categories, not an h-axis range&quot;);</span>
+<span class="fc" id="L412">		final List&lt;String&gt; labels = getCategoryLabels();</span>
+<span class="fc bfc" id="L413" title="All 4 branches covered.">		if (labels.isEmpty() == false &amp;&amp; labels.contains(key) == false)</span>
+<span class="fc" id="L414">			return CommandExecutionResult.error(</span>
+<span class="fc bfc" id="L415" title="All 2 branches covered.">					&quot;\&quot;&quot; + key + &quot;\&quot; is not in &quot; + (orientation == Orientation.HORIZONTAL ? &quot;v-axis&quot; : &quot;h-axis&quot;));</span>
+<span class="fc" id="L416">		return null;</span>
 	}
 
 	// The labels of the category axis: the h-axis, or the v-axis for a horizontal chart
 	private List&lt;String&gt; getCategoryLabels() {
-<span class="fc bfc" id="L413" title="All 2 branches covered.">		return orientation == Orientation.HORIZONTAL ? yAxisLabels : xAxisLabels;</span>
+<span class="fc bfc" id="L421" title="All 2 branches covered.">		return orientation == Orientation.HORIZONTAL ? yAxisLabels : xAxisLabels;</span>
 	}
 
 	// The keys of a bar, line, area or scatter must be categories of the category axis, when
 	// its labels are given, and there must be categories: a vertical chart with an h-axis range
 	// has none. Returns an error, or null
 	private CommandExecutionResult checkCartesianKeys(ChartSeries s, List&lt;String&gt; labels) {
-<span class="fc bfc" id="L420" title="All 2 branches covered.">		if (s.hasKeys() == false)</span>
-<span class="fc" id="L421">			return null;</span>
-<span class="fc bfc" id="L422" title="All 4 branches covered.">		if (orientation == Orientation.VERTICAL &amp;&amp; xAxis.isAutoScale() == false)</span>
-<span class="fc" id="L423">			return CommandExecutionResult</span>
-<span class="fc" id="L424">					.error(&quot;Keyed values (key: value) need h-axis categories, not an h-axis range&quot;);</span>
-<span class="fc bfc" id="L425" title="All 2 branches covered.">		if (labels.isEmpty() == false)</span>
-<span class="fc bfc" id="L426" title="All 2 branches covered.">			for (String key : s.getKeys())</span>
-<span class="fc bfc" id="L427" title="All 2 branches covered.">				if (labels.contains(key) == false)</span>
-<span class="fc" id="L428">					return CommandExecutionResult.error(&quot;\&quot;&quot; + key + &quot;\&quot; is not in &quot;</span>
-<span class="fc bfc" id="L429" title="All 2 branches covered.">							+ (orientation == Orientation.HORIZONTAL ? &quot;v-axis&quot; : &quot;h-axis&quot;));</span>
-<span class="fc" id="L430">		return null;</span>
+<span class="fc bfc" id="L428" title="All 2 branches covered.">		if (s.hasKeys() == false)</span>
+<span class="fc" id="L429">			return null;</span>
+<span class="fc bfc" id="L430" title="All 4 branches covered.">		if (orientation == Orientation.VERTICAL &amp;&amp; xAxis.isAutoScale() == false)</span>
+<span class="fc" id="L431">			return CommandExecutionResult</span>
+<span class="fc" id="L432">					.error(&quot;Keyed values (key: value) need h-axis categories, not an h-axis range&quot;);</span>
+<span class="fc bfc" id="L433" title="All 2 branches covered.">		if (labels.isEmpty() == false)</span>
+<span class="fc bfc" id="L434" title="All 2 branches covered.">			for (String key : s.getKeys())</span>
+<span class="fc bfc" id="L435" title="All 2 branches covered.">				if (labels.contains(key) == false)</span>
+<span class="fc" id="L436">					return CommandExecutionResult.error(&quot;\&quot;&quot; + key + &quot;\&quot; is not in &quot;</span>
+<span class="fc bfc" id="L437" title="All 2 branches covered.">							+ (orientation == Orientation.HORIZONTAL ? &quot;v-axis&quot; : &quot;h-axis&quot;));</span>
+<span class="fc" id="L438">		return null;</span>
 	}
 
 	// When no h-axis range is given, coordinate-pair data is drawn against a numeric h-axis
 	// from the smallest to the largest x value, as if &quot;h-axis min -&gt; max&quot; had been written.
 	// If all x values are equal, the h-axis goes from x - 1 to x + 1
 	private ChartAxis getHAxis() {
-<span class="fc bfc" id="L437" title="All 4 branches covered.">		if (xAxis.isAutoScale() == false || hasCoordinatePairs() == false)</span>
-<span class="fc" id="L438">			return xAxis;</span>
+<span class="fc bfc" id="L445" title="All 4 branches covered.">		if (xAxis.isAutoScale() == false || hasCoordinatePairs() == false)</span>
+<span class="fc" id="L446">			return xAxis;</span>
 
-<span class="fc" id="L440">		double min = Double.POSITIVE_INFINITY;</span>
-<span class="fc" id="L441">		double max = Double.NEGATIVE_INFINITY;</span>
-<span class="fc bfc" id="L442" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
-<span class="fc bfc" id="L443" title="All 2 branches covered.">			for (double x : s.getXValues()) {</span>
-<span class="fc" id="L444">				min = Math.min(min, x);</span>
-<span class="fc" id="L445">				max = Math.max(max, x);</span>
-<span class="fc" id="L446">			}</span>
+<span class="fc" id="L448">		double min = Double.POSITIVE_INFINITY;</span>
+<span class="fc" id="L449">		double max = Double.NEGATIVE_INFINITY;</span>
+<span class="fc bfc" id="L450" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
+<span class="fc bfc" id="L451" title="All 2 branches covered.">			for (double x : s.getXValues()) {</span>
+<span class="fc" id="L452">				min = Math.min(min, x);</span>
+<span class="fc" id="L453">				max = Math.max(max, x);</span>
+<span class="fc" id="L454">			}</span>
 
-<span class="fc bfc" id="L448" title="All 2 branches covered.">		if (min == max) {</span>
-<span class="fc" id="L449">			min = min - 1;</span>
-<span class="fc" id="L450">			max = max + 1;</span>
+<span class="fc bfc" id="L456" title="All 2 branches covered.">		if (min == max) {</span>
+<span class="fc" id="L457">			min = min - 1;</span>
+<span class="fc" id="L458">			max = max + 1;</span>
 		}
-<span class="fc" id="L452">		return new ChartAxis(xAxis.getTitle(), min, max);</span>
+<span class="fc" id="L460">		return new ChartAxis(xAxis.getTitle(), min, max);</span>
 	}
 
 	// When an h-axis range is given without h-axis labels, index-based values are spread evenly
@@ -457,27 +465,27 @@ public class ChartDiagram extends TitledDiagram {
 	// written as coordinate pairs. The i-th value of every series is at the same x, n being the
 	// number of values in the longest series. A single value is drawn in the middle of the range
 	private List&lt;ChartSeries&gt; getPlottedSeries(List&lt;ChartSeries&gt; series) {
-<span class="pc bpc" id="L460" title="1 of 8 branches missed.">		if (xAxis.isAutoScale() || xAxisLabels.isEmpty() == false || series.isEmpty() || hasCoordinatePairs())</span>
-<span class="fc" id="L461">			return series;</span>
+<span class="pc bpc" id="L468" title="1 of 8 branches missed.">		if (xAxis.isAutoScale() || xAxisLabels.isEmpty() == false || series.isEmpty() || hasCoordinatePairs())</span>
+<span class="fc" id="L469">			return series;</span>
 
-<span class="fc" id="L463">		int count = 0;</span>
-<span class="fc bfc" id="L464" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
-<span class="fc" id="L465">			count = Math.max(count, s.getValues().size());</span>
+<span class="fc" id="L471">		int count = 0;</span>
+<span class="fc bfc" id="L472" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
+<span class="fc" id="L473">			count = Math.max(count, s.getValues().size());</span>
 
-<span class="fc" id="L467">		final double min = xAxis.getMin();</span>
-<span class="fc" id="L468">		final double max = xAxis.getMax();</span>
-<span class="fc" id="L469">		final List&lt;ChartSeries&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L470" title="All 2 branches covered.">		for (ChartSeries s : series) {</span>
-<span class="fc" id="L471">			final List&lt;Double&gt; xValues = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L472" title="All 2 branches covered.">			for (int i = 0; i &lt; s.getValues().size(); i++)</span>
-<span class="fc bfc" id="L473" title="All 2 branches covered.">				xValues.add(count == 1 ? (min + max) / 2 : min + (max - min) * i / (count - 1));</span>
-<span class="fc" id="L474">			result.add(s.withXValues(xValues));</span>
-<span class="fc" id="L475">		}</span>
-<span class="fc" id="L476">		return result;</span>
+<span class="fc" id="L475">		final double min = xAxis.getMin();</span>
+<span class="fc" id="L476">		final double max = xAxis.getMax();</span>
+<span class="fc" id="L477">		final List&lt;ChartSeries&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L478" title="All 2 branches covered.">		for (ChartSeries s : series) {</span>
+<span class="fc" id="L479">			final List&lt;Double&gt; xValues = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L480" title="All 2 branches covered.">			for (int i = 0; i &lt; s.getValues().size(); i++)</span>
+<span class="fc bfc" id="L481" title="All 2 branches covered.">				xValues.add(count == 1 ? (min + max) / 2 : min + (max - min) * i / (count - 1));</span>
+<span class="fc" id="L482">			result.add(s.withXValues(xValues));</span>
+<span class="fc" id="L483">		}</span>
+<span class="fc" id="L484">		return result;</span>
 	}
 
 	private boolean hasCoordinatePairs() {
-<span class="fc bfc" id="L480" title="All 4 branches covered.">		return series.isEmpty() == false &amp;&amp; series.get(0).hasExplicitXValues();</span>
+<span class="fc bfc" id="L488" title="All 4 branches covered.">		return series.isEmpty() == false &amp;&amp; series.get(0).hasExplicitXValues();</span>
 	}
 
 	// Command methods
@@ -488,43 +496,43 @@ public class ChartDiagram extends TitledDiagram {
 	 * null when the keyword is accepted.
 	 */
 	public CommandExecutionResult checkKind(String keyword, Kind wanted) {
-<span class="pc bpc" id="L491" title="2 of 10 branches missed.">		if (kind == null || kind == wanted || wanted == Kind.POLAR &amp;&amp; (kind == Kind.PIE || kind == Kind.RADAR)) {</span>
-<span class="fc bfc" id="L492" title="All 2 branches covered.">			if (kind == null)</span>
-<span class="fc" id="L493">				kindKeyword = keyword;</span>
-<span class="pc bpc" id="L494" title="1 of 4 branches missed.">			if (kind == null || kind == Kind.POLAR)</span>
-<span class="fc" id="L495">				kind = wanted;</span>
-<span class="fc" id="L496">			return null;</span>
+<span class="pc bpc" id="L499" title="2 of 10 branches missed.">		if (kind == null || kind == wanted || wanted == Kind.POLAR &amp;&amp; (kind == Kind.PIE || kind == Kind.RADAR)) {</span>
+<span class="fc bfc" id="L500" title="All 2 branches covered.">			if (kind == null)</span>
+<span class="fc" id="L501">				kindKeyword = keyword;</span>
+<span class="pc bpc" id="L502" title="1 of 4 branches missed.">			if (kind == null || kind == Kind.POLAR)</span>
+<span class="fc" id="L503">				kind = wanted;</span>
+<span class="fc" id="L504">			return null;</span>
 		}
-<span class="pc bpc" id="L498" title="1 of 6 branches missed.">		if (kind == Kind.POLAR &amp;&amp; (wanted == Kind.PIE || wanted == Kind.RADAR)) {</span>
-<span class="fc" id="L499">			kind = wanted;</span>
-<span class="fc" id="L500">			kindKeyword = keyword;</span>
-<span class="fc" id="L501">			return null;</span>
+<span class="pc bpc" id="L506" title="1 of 6 branches missed.">		if (kind == Kind.POLAR &amp;&amp; (wanted == Kind.PIE || wanted == Kind.RADAR)) {</span>
+<span class="fc" id="L507">			kind = wanted;</span>
+<span class="fc" id="L508">			kindKeyword = keyword;</span>
+<span class="fc" id="L509">			return null;</span>
 		}
-<span class="fc" id="L503">		return CommandExecutionResult.error(&quot;\&quot;&quot; + keyword + &quot;\&quot; cannot be used with \&quot;&quot; + kindKeyword + &quot;\&quot;&quot;);</span>
+<span class="fc" id="L511">		return CommandExecutionResult.error(&quot;\&quot;&quot; + keyword + &quot;\&quot; cannot be used with \&quot;&quot; + kindKeyword + &quot;\&quot;&quot;);</span>
 	}
 
 	public CommandExecutionResult setAngularLabels(List&lt;String&gt; labels) {
-<span class="fc" id="L507">		final CommandExecutionResult error = checkKind(&quot;a-axis&quot;, Kind.POLAR);</span>
-<span class="pc bpc" id="L508" title="1 of 2 branches missed.">		if (error != null)</span>
-<span class="nc" id="L509">			return error;</span>
-<span class="fc bfc" id="L510" title="All 2 branches covered.">		for (ChartSeries s : series) {</span>
-<span class="fc" id="L511">			final CommandExecutionResult unknown = checkKeys(s, labels);</span>
-<span class="fc bfc" id="L512" title="All 2 branches covered.">			if (unknown != null)</span>
-<span class="fc" id="L513">				return unknown;</span>
-<span class="fc" id="L514">		}</span>
-<span class="fc" id="L515">		this.angularLabels.clear();</span>
-<span class="fc" id="L516">		this.angularLabels.addAll(labels);</span>
-<span class="fc" id="L517">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L515">		final CommandExecutionResult error = checkKind(&quot;a-axis&quot;, Kind.POLAR);</span>
+<span class="pc bpc" id="L516" title="1 of 2 branches missed.">		if (error != null)</span>
+<span class="nc" id="L517">			return error;</span>
+<span class="fc bfc" id="L518" title="All 2 branches covered.">		for (ChartSeries s : series) {</span>
+<span class="fc" id="L519">			final CommandExecutionResult unknown = checkKeys(s, labels);</span>
+<span class="fc bfc" id="L520" title="All 2 branches covered.">			if (unknown != null)</span>
+<span class="fc" id="L521">				return unknown;</span>
+<span class="fc" id="L522">		}</span>
+<span class="fc" id="L523">		this.angularLabels.clear();</span>
+<span class="fc" id="L524">		this.angularLabels.addAll(labels);</span>
+<span class="fc" id="L525">		return CommandExecutionResult.ok();</span>
 	}
 
 	// The keys of a radar series must be categories of the a-axis, when it is given
 	private static CommandExecutionResult checkKeys(ChartSeries s, List&lt;String&gt; labels) {
-<span class="pc bpc" id="L522" title="1 of 6 branches missed.">		if (s.getType() != ChartSeries.SeriesType.RADAR || s.hasKeys() == false || labels.isEmpty())</span>
-<span class="fc" id="L523">			return null;</span>
-<span class="fc bfc" id="L524" title="All 2 branches covered.">		for (String key : s.getKeys())</span>
-<span class="fc bfc" id="L525" title="All 2 branches covered.">			if (labels.contains(key) == false)</span>
-<span class="fc" id="L526">				return CommandExecutionResult.error(&quot;\&quot;&quot; + key + &quot;\&quot; is not in a-axis&quot;);</span>
-<span class="fc" id="L527">		return null;</span>
+<span class="pc bpc" id="L530" title="1 of 6 branches missed.">		if (s.getType() != ChartSeries.SeriesType.RADAR || s.hasKeys() == false || labels.isEmpty())</span>
+<span class="fc" id="L531">			return null;</span>
+<span class="fc bfc" id="L532" title="All 2 branches covered.">		for (String key : s.getKeys())</span>
+<span class="fc bfc" id="L533" title="All 2 branches covered.">			if (labels.contains(key) == false)</span>
+<span class="fc" id="L534">				return CommandExecutionResult.error(&quot;\&quot;&quot; + key + &quot;\&quot; is not in a-axis&quot;);</span>
+<span class="fc" id="L535">		return null;</span>
 	}
 
 	// Every renderer places a value at (value - min) / (max - min): an empty range
@@ -532,65 +540,72 @@ public class ChartDiagram extends TitledDiagram {
 	// is drawn inconsistently (upside-down lines, missing bars and grid, mirrored
 	// horizontal bars). Both are refused on the axis line itself. See #3031.
 	private static CommandExecutionResult checkRange(String axis, Double min, Double max) {
-<span class="pc bpc" id="L535" title="1 of 6 branches missed.">		if (min != null &amp;&amp; max != null &amp;&amp; min &gt;= max)</span>
-<span class="fc" id="L536">			return CommandExecutionResult.error(axis + &quot; range must go from a lower to a higher value&quot;);</span>
+<span class="pc bpc" id="L543" title="1 of 6 branches missed.">		if (min != null &amp;&amp; max != null &amp;&amp; min &gt;= max)</span>
+<span class="fc" id="L544">			return CommandExecutionResult.error(axis + &quot; range must go from a lower to a higher value&quot;);</span>
 		// -1.7e308 --&gt; 1.7e308: each bound is a double, the distance between them is not
-<span class="pc bpc" id="L538" title="2 of 6 branches missed.">		if (min != null &amp;&amp; max != null &amp;&amp; Double.isInfinite(max - min))</span>
-<span class="nc" id="L539">			return CommandExecutionResult.error(axis + &quot; range is too large to be drawn&quot;);</span>
-<span class="fc" id="L540">		return null;</span>
+<span class="pc bpc" id="L546" title="2 of 6 branches missed.">		if (min != null &amp;&amp; max != null &amp;&amp; Double.isInfinite(max - min))</span>
+<span class="nc" id="L547">			return CommandExecutionResult.error(axis + &quot; range is too large to be drawn&quot;);</span>
+<span class="fc" id="L548">		return null;</span>
 	}
 
 	public CommandExecutionResult setRadialAxis(Double min, Double max, Map&lt;Double, String&gt; customTicks,
 			Double tickSpacing, Boolean circleGrid) {
-<span class="fc" id="L545">		final CommandExecutionResult error = checkKind(&quot;r-axis&quot;, Kind.RADAR);</span>
-<span class="pc bpc" id="L546" title="1 of 2 branches missed.">		if (error != null)</span>
-<span class="nc" id="L547">			return error;</span>
-<span class="fc" id="L548">		final CommandExecutionResult range = checkRange(&quot;r-axis&quot;, min, max);</span>
-<span class="pc bpc" id="L549" title="1 of 2 branches missed.">		if (range != null)</span>
-<span class="nc" id="L550">			return range;</span>
-<span class="fc bfc" id="L551" title="All 2 branches covered.">		if (min != null)</span>
-<span class="fc" id="L552">			radialAxis.setMin(min);</span>
-<span class="fc bfc" id="L553" title="All 2 branches covered.">		if (max != null)</span>
-<span class="fc" id="L554">			radialAxis.setMax(max);</span>
-<span class="fc bfc" id="L555" title="All 2 branches covered.">		if (customTicks != null)</span>
-<span class="fc" id="L556">			radialAxis.setCustomTicks(customTicks);</span>
-<span class="fc bfc" id="L557" title="All 2 branches covered.">		if (tickSpacing != null)</span>
-<span class="fc" id="L558">			radialAxis.setTickSpacing(tickSpacing);</span>
-<span class="fc bfc" id="L559" title="All 2 branches covered.">		if (circleGrid != null)</span>
-<span class="fc" id="L560">			radarCircleGrid = circleGrid;</span>
-<span class="fc" id="L561">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L553">		final CommandExecutionResult error = checkKind(&quot;r-axis&quot;, Kind.RADAR);</span>
+<span class="pc bpc" id="L554" title="1 of 2 branches missed.">		if (error != null)</span>
+<span class="nc" id="L555">			return error;</span>
+<span class="fc" id="L556">		final CommandExecutionResult range = checkRange(&quot;r-axis&quot;, min, max);</span>
+<span class="pc bpc" id="L557" title="1 of 2 branches missed.">		if (range != null)</span>
+<span class="nc" id="L558">			return range;</span>
+<span class="fc bfc" id="L559" title="All 2 branches covered.">		if (min != null)</span>
+<span class="fc" id="L560">			radialAxis.setMin(min);</span>
+<span class="fc bfc" id="L561" title="All 2 branches covered.">		if (max != null)</span>
+<span class="fc" id="L562">			radialAxis.setMax(max);</span>
+<span class="fc bfc" id="L563" title="All 2 branches covered.">		if (customTicks != null)</span>
+<span class="fc" id="L564">			radialAxis.setCustomTicks(customTicks);</span>
+<span class="fc bfc" id="L565" title="All 2 branches covered.">		if (tickSpacing != null)</span>
+<span class="fc" id="L566">			radialAxis.setTickSpacing(tickSpacing);</span>
+<span class="fc bfc" id="L567" title="All 2 branches covered.">		if (circleGrid != null)</span>
+<span class="fc" id="L568">			radarCircleGrid = circleGrid;</span>
+<span class="fc" id="L569">		return CommandExecutionResult.ok();</span>
 	}
 
 	private CommandExecutionResult addPolarSeries(ChartSeries s) {
-<span class="fc bfc" id="L565" title="All 2 branches covered.">		if (s.getType() == ChartSeries.SeriesType.PIE) {</span>
-<span class="fc bfc" id="L566" title="All 2 branches covered.">			if (series.isEmpty() == false)</span>
-<span class="fc" id="L567">				return CommandExecutionResult.error(&quot;Only one pie is allowed in a chart&quot;);</span>
-<span class="fc" id="L568">			final String error = checkPieValues(s);</span>
-<span class="fc bfc" id="L569" title="All 2 branches covered.">			if (error != null)</span>
-<span class="fc" id="L570">				return CommandExecutionResult.error(error);</span>
-<span class="fc" id="L571">		} else {</span>
-<span class="fc" id="L572">			final CommandExecutionResult unknown = checkKeys(s, angularLabels);</span>
-<span class="fc bfc" id="L573" title="All 2 branches covered.">			if (unknown != null)</span>
-<span class="fc" id="L574">				return unknown;</span>
+<span class="fc bfc" id="L573" title="All 2 branches covered.">		if (s.getType() == ChartSeries.SeriesType.PIE) {</span>
+<span class="fc bfc" id="L574" title="All 2 branches covered.">			if (series.isEmpty() == false)</span>
+<span class="fc" id="L575">				return CommandExecutionResult.error(&quot;Only one &quot; + getKeyword(s) + &quot; is allowed in a chart&quot;);</span>
+<span class="fc" id="L576">			final String error = checkPieValues(s);</span>
+<span class="fc bfc" id="L577" title="All 2 branches covered.">			if (error != null)</span>
+<span class="fc" id="L578">				return CommandExecutionResult.error(error);</span>
+<span class="fc" id="L579">		} else {</span>
+<span class="fc" id="L580">			final CommandExecutionResult unknown = checkKeys(s, angularLabels);</span>
+<span class="fc bfc" id="L581" title="All 2 branches covered.">			if (unknown != null)</span>
+<span class="fc" id="L582">				return unknown;</span>
 		}
-<span class="fc" id="L576">		series.add(s);</span>
-<span class="fc" id="L577">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L584">		series.add(s);</span>
+<span class="fc" id="L585">		return CommandExecutionResult.ok();</span>
+	}
+
+	// The keyword a series is written with, as named in the errors
+	private static String getKeyword(ChartSeries s) {
+<span class="fc bfc" id="L590" title="All 2 branches covered.">		if (s.isSquare())</span>
+<span class="fc" id="L591">			return &quot;square&quot;;</span>
+<span class="fc" id="L592">		return s.getType().name().toLowerCase(Locale.ROOT);</span>
 	}
 
 	// The values of a pie cannot be negative, and one at least must be greater than 0.
 	// Returns an error message, or null
 	private static String checkPieValues(ChartSeries s) {
-<span class="fc" id="L583">		boolean positive = false;</span>
-<span class="fc bfc" id="L584" title="All 2 branches covered.">		for (Double value : s.getValues())</span>
-<span class="fc bfc" id="L585" title="All 2 branches covered.">			if (value != null) {</span>
-<span class="fc bfc" id="L586" title="All 2 branches covered.">				if (value &lt; 0)</span>
-<span class="fc" id="L587">					return &quot;A pie cannot have a negative value: &quot; + value;</span>
-<span class="fc bfc" id="L588" title="All 2 branches covered.">				if (value &gt; 0)</span>
-<span class="fc" id="L589">					positive = true;</span>
+<span class="fc" id="L598">		boolean positive = false;</span>
+<span class="fc bfc" id="L599" title="All 2 branches covered.">		for (Double value : s.getValues())</span>
+<span class="fc bfc" id="L600" title="All 2 branches covered.">			if (value != null) {</span>
+<span class="fc bfc" id="L601" title="All 2 branches covered.">				if (value &lt; 0)</span>
+<span class="fc" id="L602">					return &quot;A &quot; + getKeyword(s) + &quot; cannot have a negative value: &quot; + value;</span>
+<span class="fc bfc" id="L603" title="All 2 branches covered.">				if (value &gt; 0)</span>
+<span class="fc" id="L604">					positive = true;</span>
 			}
-<span class="fc bfc" id="L591" title="All 2 branches covered.">		if (positive == false)</span>
-<span class="fc" id="L592">			return &quot;A pie needs at least one value greater than 0&quot;;</span>
-<span class="fc" id="L593">		return null;</span>
+<span class="fc bfc" id="L606" title="All 2 branches covered.">		if (positive == false)</span>
+<span class="fc" id="L607">			return &quot;A &quot; + getKeyword(s) + &quot; needs at least one value greater than 0&quot;;</span>
+<span class="fc" id="L608">		return null;</span>
 	}
 
 	/**
@@ -599,20 +614,20 @@ public class ChartDiagram extends TitledDiagram {
 	 * line is read (see {@link #checkFinalError}).
 	 */
 	public CommandExecutionResult openSeries(ChartSeries s) {
-<span class="fc bfc" id="L602" title="All 2 branches covered.">		final Kind seriesKind = s.getType() == ChartSeries.SeriesType.PIE ? Kind.PIE</span>
-<span class="fc bfc" id="L603" title="All 2 branches covered.">				: s.getType() == ChartSeries.SeriesType.RADAR ? Kind.RADAR : Kind.CARTESIAN;</span>
-<span class="fc" id="L604">		final CommandExecutionResult error = checkKind(s.getType().name().toLowerCase(Locale.ROOT), seriesKind);</span>
-<span class="pc bpc" id="L605" title="1 of 2 branches missed.">		if (error != null)</span>
-<span class="nc" id="L606">			return error;</span>
-<span class="pc bpc" id="L607" title="1 of 4 branches missed.">		if (s.getType() == ChartSeries.SeriesType.PIE &amp;&amp; series.isEmpty() == false)</span>
-<span class="nc" id="L608">			return CommandExecutionResult.error(&quot;Only one pie is allowed in a chart&quot;);</span>
+<span class="fc bfc" id="L617" title="All 2 branches covered.">		final Kind seriesKind = s.getType() == ChartSeries.SeriesType.PIE ? Kind.PIE</span>
+<span class="fc bfc" id="L618" title="All 2 branches covered.">				: s.getType() == ChartSeries.SeriesType.RADAR ? Kind.RADAR : Kind.CARTESIAN;</span>
+<span class="fc" id="L619">		final CommandExecutionResult error = checkKind(getKeyword(s), seriesKind);</span>
+<span class="pc bpc" id="L620" title="1 of 2 branches missed.">		if (error != null)</span>
+<span class="nc" id="L621">			return error;</span>
+<span class="pc bpc" id="L622" title="1 of 4 branches missed.">		if (s.getType() == ChartSeries.SeriesType.PIE &amp;&amp; series.isEmpty() == false)</span>
+<span class="nc" id="L623">			return CommandExecutionResult.error(&quot;Only one &quot; + getKeyword(s) + &quot; is allowed in a chart&quot;);</span>
 		// A list gives values, which cannot be drawn with coordinate pairs
-<span class="fc bfc" id="L610" title="All 4 branches covered.">		if (seriesKind == Kind.CARTESIAN &amp;&amp; hasCoordinatePairs())</span>
-<span class="fc" id="L611">			return CommandExecutionResult.error(</span>
+<span class="fc bfc" id="L625" title="All 4 branches covered.">		if (seriesKind == Kind.CARTESIAN &amp;&amp; hasCoordinatePairs())</span>
+<span class="fc" id="L626">			return CommandExecutionResult.error(</span>
 					&quot;All series must use the same data format (either all coordinate pairs or all index-based)&quot;);
-<span class="fc" id="L613">		series.add(s);</span>
-<span class="fc" id="L614">		openSeries = s;</span>
-<span class="fc" id="L615">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L628">		series.add(s);</span>
+<span class="fc" id="L629">		openSeries = s;</span>
+<span class="fc" id="L630">		return CommandExecutionResult.ok();</span>
 	}
 
 	/**
@@ -620,45 +635,45 @@ public class ChartDiagram extends TitledDiagram {
 	 * written without data before it.
 	 */
 	public CommandExecutionResult addItem(String key, Double value, HColor color) {
-<span class="fc bfc" id="L623" title="All 2 branches covered.">		if (openSeries == null)</span>
-<span class="fc" id="L624">			return CommandExecutionResult</span>
-<span class="fc" id="L625">					.error(&quot;A list item must follow a series written without data, as in: pie \&quot;Air\&quot;&quot;);</span>
-<span class="fc bfc" id="L626" title="All 6 branches covered.">		if (openSeries.getValues().isEmpty() == false &amp;&amp; openSeries.hasKeys() != (key != null))</span>
-<span class="fc" id="L627">			return CommandExecutionResult.error(&quot;Either every value has a key (key: value), or none has&quot;);</span>
-<span class="fc bfc" id="L628" title="All 6 branches covered.">		if (openSeries.getType() == ChartSeries.SeriesType.PIE &amp;&amp; value != null &amp;&amp; value &lt; 0)</span>
-<span class="fc" id="L629">			return CommandExecutionResult.error(&quot;A pie cannot have a negative value: &quot; + value);</span>
-<span class="fc bfc" id="L630" title="All 6 branches covered.">		if (openSeries.getType() == ChartSeries.SeriesType.RADAR &amp;&amp; key != null &amp;&amp; angularLabels.isEmpty() == false</span>
-<span class="fc bfc" id="L631" title="All 2 branches covered.">				&amp;&amp; angularLabels.contains(key) == false)</span>
-<span class="fc" id="L632">			return CommandExecutionResult.error(&quot;\&quot;&quot; + key + &quot;\&quot; is not in a-axis&quot;);</span>
-<span class="fc bfc" id="L633" title="All 2 branches covered.">		if (openSeries.getType() != ChartSeries.SeriesType.PIE</span>
-<span class="fc bfc" id="L634" title="All 2 branches covered.">				&amp;&amp; openSeries.getType() != ChartSeries.SeriesType.RADAR) {</span>
-<span class="fc bfc" id="L635" title="All 2 branches covered.">			if (color != null)</span>
-<span class="fc" id="L636">				return CommandExecutionResult</span>
-<span class="fc" id="L637">						.error(&quot;A value of a &quot; + openSeries.getType().name().toLowerCase(Locale.ROOT)</span>
+<span class="fc bfc" id="L638" title="All 2 branches covered.">		if (openSeries == null)</span>
+<span class="fc" id="L639">			return CommandExecutionResult</span>
+<span class="fc" id="L640">					.error(&quot;A list item must follow a series written without data, as in: pie \&quot;Air\&quot;&quot;);</span>
+<span class="fc bfc" id="L641" title="All 6 branches covered.">		if (openSeries.getValues().isEmpty() == false &amp;&amp; openSeries.hasKeys() != (key != null))</span>
+<span class="fc" id="L642">			return CommandExecutionResult.error(&quot;Either every value has a key (key: value), or none has&quot;);</span>
+<span class="fc bfc" id="L643" title="All 6 branches covered.">		if (openSeries.getType() == ChartSeries.SeriesType.PIE &amp;&amp; value != null &amp;&amp; value &lt; 0)</span>
+<span class="fc" id="L644">			return CommandExecutionResult.error(&quot;A &quot; + getKeyword(openSeries) + &quot; cannot have a negative value: &quot; + value);</span>
+<span class="fc bfc" id="L645" title="All 6 branches covered.">		if (openSeries.getType() == ChartSeries.SeriesType.RADAR &amp;&amp; key != null &amp;&amp; angularLabels.isEmpty() == false</span>
+<span class="fc bfc" id="L646" title="All 2 branches covered.">				&amp;&amp; angularLabels.contains(key) == false)</span>
+<span class="fc" id="L647">			return CommandExecutionResult.error(&quot;\&quot;&quot; + key + &quot;\&quot; is not in a-axis&quot;);</span>
+<span class="fc bfc" id="L648" title="All 2 branches covered.">		if (openSeries.getType() != ChartSeries.SeriesType.PIE</span>
+<span class="fc bfc" id="L649" title="All 2 branches covered.">				&amp;&amp; openSeries.getType() != ChartSeries.SeriesType.RADAR) {</span>
+<span class="fc bfc" id="L650" title="All 2 branches covered.">			if (color != null)</span>
+<span class="fc" id="L651">				return CommandExecutionResult</span>
+<span class="fc" id="L652">						.error(&quot;A value of a &quot; + openSeries.getType().name().toLowerCase(Locale.ROOT)</span>
 								+ &quot; cannot have a color of its own&quot;);
-<span class="fc bfc" id="L639" title="All 2 branches covered.">			if (key != null) {</span>
-<span class="fc" id="L640">				final CommandExecutionResult unknown = checkCartesianKey(key);</span>
-<span class="fc bfc" id="L641" title="All 2 branches covered.">				if (unknown != null)</span>
-<span class="fc" id="L642">					return unknown;</span>
+<span class="fc bfc" id="L654" title="All 2 branches covered.">			if (key != null) {</span>
+<span class="fc" id="L655">				final CommandExecutionResult unknown = checkCartesianKey(key);</span>
+<span class="fc bfc" id="L656" title="All 2 branches covered.">				if (unknown != null)</span>
+<span class="fc" id="L657">					return unknown;</span>
 			}
 		}
-<span class="fc" id="L645">		openSeries.addItem(key, value, color);</span>
-<span class="fc" id="L646">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L660">		openSeries.addItem(key, value, color);</span>
+<span class="fc" id="L661">		return CommandExecutionResult.ok();</span>
 	}
 
 	// A pie written as a list is checked once all its items are read
 	@Override
 	public String checkFinalError() {
-<span class="fc bfc" id="L652" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
-<span class="fc bfc" id="L653" title="All 2 branches covered.">			if (s.getType() == ChartSeries.SeriesType.PIE) {</span>
-<span class="fc" id="L654">				final String error = checkPieValues(s);</span>
-<span class="fc bfc" id="L655" title="All 2 branches covered.">				if (error != null)</span>
-<span class="fc" id="L656">					return error;</span>
+<span class="fc bfc" id="L667" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
+<span class="fc bfc" id="L668" title="All 2 branches covered.">			if (s.getType() == ChartSeries.SeriesType.PIE) {</span>
+<span class="fc" id="L669">				final String error = checkPieValues(s);</span>
+<span class="fc bfc" id="L670" title="All 2 branches covered.">				if (error != null)</span>
+<span class="fc" id="L671">					return error;</span>
 			}
-<span class="fc" id="L658">		final String range = checkAutomaticRanges();</span>
-<span class="fc bfc" id="L659" title="All 2 branches covered.">		if (range != null)</span>
-<span class="fc" id="L660">			return range;</span>
-<span class="fc" id="L661">		return super.checkFinalError();</span>
+<span class="fc" id="L673">		final String range = checkAutomaticRanges();</span>
+<span class="fc bfc" id="L674" title="All 2 branches covered.">		if (range != null)</span>
+<span class="fc" id="L675">			return range;</span>
+<span class="fc" id="L676">		return super.checkFinalError();</span>
 	}
 
 	// An automatic range is fitted to the values (see ChartAxis.withNiceRange). Values
@@ -668,313 +683,313 @@ public class ChartDiagram extends TitledDiagram {
 	// the axis line is checked there (see checkRange), but a stack can still overflow
 	// against it: StackLayout gives the renderers an infinite top, which crashed
 	private String checkAutomaticRanges() {
-<span class="fc bfc" id="L671" title="All 2 branches covered.">		if (kind == Kind.PIE)</span>
-<span class="fc" id="L672">			return null;</span>
-<span class="fc bfc" id="L673" title="All 2 branches covered.">		if (kind == Kind.RADAR)</span>
-<span class="pc bpc" id="L674" title="1 of 2 branches missed.">			return resolveRadar().getAxis().isDrawable() ? null : TOO_LARGE;</span>
-<span class="pc bpc" id="L675" title="1 of 4 branches missed.">		if (hasFiniteStacks(false) == false || hasFiniteStacks(true) == false)</span>
-<span class="fc" id="L676">			return TOO_LARGE;</span>
-<span class="fc" id="L677">		final CartesianChart chart = resolveCartesian();</span>
-<span class="pc bpc" id="L678" title="1 of 4 branches missed.">		if (chart.getNumericAxis().isDrawable() == false || chart.getValueAxis().isDrawable() == false)</span>
-<span class="fc" id="L679">			return TOO_LARGE;</span>
-<span class="pc bpc" id="L680" title="1 of 4 branches missed.">		if (chart.getValueAxis2() != null &amp;&amp; chart.getValueAxis2().isDrawable() == false)</span>
-<span class="nc" id="L681">			return TOO_LARGE;</span>
-<span class="fc" id="L682">		return null;</span>
+<span class="fc bfc" id="L686" title="All 2 branches covered.">		if (kind == Kind.PIE)</span>
+<span class="fc" id="L687">			return null;</span>
+<span class="fc bfc" id="L688" title="All 2 branches covered.">		if (kind == Kind.RADAR)</span>
+<span class="pc bpc" id="L689" title="1 of 2 branches missed.">			return resolveRadar().getAxis().isDrawable() ? null : TOO_LARGE;</span>
+<span class="pc bpc" id="L690" title="1 of 4 branches missed.">		if (hasFiniteStacks(false) == false || hasFiniteStacks(true) == false)</span>
+<span class="fc" id="L691">			return TOO_LARGE;</span>
+<span class="fc" id="L692">		final CartesianChart chart = resolveCartesian();</span>
+<span class="pc bpc" id="L693" title="1 of 4 branches missed.">		if (chart.getNumericAxis().isDrawable() == false || chart.getValueAxis().isDrawable() == false)</span>
+<span class="fc" id="L694">			return TOO_LARGE;</span>
+<span class="pc bpc" id="L695" title="1 of 4 branches missed.">		if (chart.getValueAxis2() != null &amp;&amp; chart.getValueAxis2().isDrawable() == false)</span>
+<span class="nc" id="L696">			return TOO_LARGE;</span>
+<span class="fc" id="L697">		return null;</span>
 	}
 
 	// Whether every stack drawn against the primary (or secondary) value axis has a finite
 	// top. Areas are always stacked, bars only in stacked mode, as in getValueAxis
 	private boolean hasFiniteStacks(boolean secondary) {
-<span class="fc" id="L688">		final List&lt;ChartSeries&gt; bars = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L689">		final List&lt;ChartSeries&gt; areas = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L690" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
-<span class="fc bfc" id="L691" title="All 6 branches covered.">			if ((s.isUseSecondaryAxis() &amp;&amp; y2Axis != null) == secondary)</span>
-<span class="fc bfc" id="L692" title="All 2 branches covered.">				if (s.getType() == ChartSeries.SeriesType.BAR)</span>
-<span class="fc" id="L693">					bars.add(s);</span>
-<span class="fc bfc" id="L694" title="All 2 branches covered.">				else if (s.getType() == ChartSeries.SeriesType.AREA)</span>
-<span class="fc" id="L695">					areas.add(s);</span>
-<span class="fc bfc" id="L696" title="All 4 branches covered.">		if (stackMode == StackMode.STACKED &amp;&amp; hasFiniteTops(StackLayout.bars(bars), bars) == false)</span>
-<span class="fc" id="L697">			return false;</span>
-<span class="fc" id="L698">		return hasFiniteTops(StackLayout.areas(areas), areas);</span>
+<span class="fc" id="L703">		final List&lt;ChartSeries&gt; bars = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L704">		final List&lt;ChartSeries&gt; areas = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L705" title="All 2 branches covered.">		for (ChartSeries s : series)</span>
+<span class="fc bfc" id="L706" title="All 6 branches covered.">			if ((s.isUseSecondaryAxis() &amp;&amp; y2Axis != null) == secondary)</span>
+<span class="fc bfc" id="L707" title="All 2 branches covered.">				if (s.getType() == ChartSeries.SeriesType.BAR)</span>
+<span class="fc" id="L708">					bars.add(s);</span>
+<span class="fc bfc" id="L709" title="All 2 branches covered.">				else if (s.getType() == ChartSeries.SeriesType.AREA)</span>
+<span class="fc" id="L710">					areas.add(s);</span>
+<span class="fc bfc" id="L711" title="All 4 branches covered.">		if (stackMode == StackMode.STACKED &amp;&amp; hasFiniteTops(StackLayout.bars(bars), bars) == false)</span>
+<span class="fc" id="L712">			return false;</span>
+<span class="fc" id="L713">		return hasFiniteTops(StackLayout.areas(areas), areas);</span>
 	}
 
 	private static boolean hasFiniteTops(StackLayout stack, List&lt;ChartSeries&gt; series) {
-<span class="fc bfc" id="L702" title="All 2 branches covered.">		for (int s = 0; s &lt; series.size(); s++)</span>
-<span class="fc bfc" id="L703" title="All 2 branches covered.">			for (int i = 0; i &lt; series.get(s).getValues().size(); i++)</span>
-<span class="fc bfc" id="L704" title="All 4 branches covered.">				if (stack.has(s, i) &amp;&amp; Double.isInfinite(stack.getTop(s, i)))</span>
-<span class="fc" id="L705">					return false;</span>
-<span class="fc" id="L706">		return true;</span>
+<span class="fc bfc" id="L717" title="All 2 branches covered.">		for (int s = 0; s &lt; series.size(); s++)</span>
+<span class="fc bfc" id="L718" title="All 2 branches covered.">			for (int i = 0; i &lt; series.get(s).getValues().size(); i++)</span>
+<span class="fc bfc" id="L719" title="All 4 branches covered.">				if (stack.has(s, i) &amp;&amp; Double.isInfinite(stack.getTop(s, i)))</span>
+<span class="fc" id="L720">					return false;</span>
+<span class="fc" id="L721">		return true;</span>
 	}
 
 	private static final String TOO_LARGE = &quot;The values are too large to be drawn&quot;;
 
 	public CommandExecutionResult setXAxisLabels(List&lt;String&gt; labels) {
-<span class="fc bfc" id="L712" title="All 6 branches covered.">		if (labels.isEmpty() == false &amp;&amp; xAxis.isAutoScale() &amp;&amp; hasCoordinatePairs())</span>
-<span class="fc" id="L713">			return CommandExecutionResult.error(</span>
+<span class="fc bfc" id="L727" title="All 6 branches covered.">		if (labels.isEmpty() == false &amp;&amp; xAxis.isAutoScale() &amp;&amp; hasCoordinatePairs())</span>
+<span class="fc" id="L728">			return CommandExecutionResult.error(</span>
 					&quot;Coordinate pair notation requires numeric h-axis (e.g., h-axis \&quot;x\&quot; -5 --&gt; 5), not categorical labels&quot;);
 
-<span class="pc bpc" id="L716" title="1 of 2 branches missed.">		if (orientation == Orientation.VERTICAL)</span>
-<span class="fc bfc" id="L717" title="All 2 branches covered.">			for (ChartSeries s : series) {</span>
-<span class="fc" id="L718">				final CommandExecutionResult unknown = checkCartesianKeys(s, labels);</span>
-<span class="fc bfc" id="L719" title="All 2 branches covered.">				if (unknown != null)</span>
-<span class="fc" id="L720">					return unknown;</span>
-<span class="fc" id="L721">			}</span>
+<span class="pc bpc" id="L731" title="1 of 2 branches missed.">		if (orientation == Orientation.VERTICAL)</span>
+<span class="fc bfc" id="L732" title="All 2 branches covered.">			for (ChartSeries s : series) {</span>
+<span class="fc" id="L733">				final CommandExecutionResult unknown = checkCartesianKeys(s, labels);</span>
+<span class="fc bfc" id="L734" title="All 2 branches covered.">				if (unknown != null)</span>
+<span class="fc" id="L735">					return unknown;</span>
+<span class="fc" id="L736">			}</span>
 
-<span class="fc" id="L723">		this.xAxisLabels.clear();</span>
-<span class="fc" id="L724">		this.xAxisLabels.addAll(labels);</span>
-<span class="fc" id="L725">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L738">		this.xAxisLabels.clear();</span>
+<span class="fc" id="L739">		this.xAxisLabels.addAll(labels);</span>
+<span class="fc" id="L740">		return CommandExecutionResult.ok();</span>
 	}
 
 	public void setXAxisTitle(String title) {
-<span class="fc" id="L729">		this.xAxisTitle = title;</span>
-<span class="fc" id="L730">	}</span>
+<span class="fc" id="L744">		this.xAxisTitle = title;</span>
+<span class="fc" id="L745">	}</span>
 
 	public void setXAxisLabelPosition(ChartAxis.LabelPosition position) {
-<span class="fc" id="L733">		this.xAxisLabelPosition = position;</span>
-<span class="fc" id="L734">	}</span>
+<span class="fc" id="L748">		this.xAxisLabelPosition = position;</span>
+<span class="fc" id="L749">	}</span>
 
 	public ChartAxis.LabelPosition getXAxisLabelPosition() {
-<span class="nc" id="L737">		return xAxisLabelPosition;</span>
+<span class="nc" id="L752">		return xAxisLabelPosition;</span>
 	}
 
 	public void setXAxisTickSpacing(Integer spacing) {
-<span class="fc" id="L741">		this.xAxisTickSpacing = spacing;</span>
-<span class="fc" id="L742">	}</span>
+<span class="fc" id="L756">		this.xAxisTickSpacing = spacing;</span>
+<span class="fc" id="L757">	}</span>
 
 	public Integer getXAxisTickSpacing() {
-<span class="nc" id="L745">		return xAxisTickSpacing;</span>
+<span class="nc" id="L760">		return xAxisTickSpacing;</span>
 	}
 
 	public CommandExecutionResult setXAxis(String title, Double min, Double max) {
-<span class="fc" id="L749">		final CommandExecutionResult range = checkRange(&quot;h-axis&quot;, min, max);</span>
-<span class="fc bfc" id="L750" title="All 2 branches covered.">		if (range != null)</span>
-<span class="fc" id="L751">			return range;</span>
+<span class="fc" id="L764">		final CommandExecutionResult range = checkRange(&quot;h-axis&quot;, min, max);</span>
+<span class="fc bfc" id="L765" title="All 2 branches covered.">		if (range != null)</span>
+<span class="fc" id="L766">			return range;</span>
 		// Coordinate pairs given without a range have not been checked against one
-<span class="pc bpc" id="L753" title="4 of 8 branches missed.">		if ((min != null || max != null) &amp;&amp; xAxis.isAutoScale() &amp;&amp; hasCoordinatePairs())</span>
-<span class="fc" id="L754">			return CommandExecutionResult.error(&quot;h-axis range must be given before coordinate pair data&quot;);</span>
-<span class="pc bpc" id="L755" title="3 of 6 branches missed.">		if ((min != null || max != null) &amp;&amp; orientation == Orientation.VERTICAL)</span>
-<span class="fc bfc" id="L756" title="All 2 branches covered.">			for (ChartSeries s : series)</span>
-<span class="pc bpc" id="L757" title="1 of 4 branches missed.">				if (s.hasKeys() &amp;&amp; s.getType() != ChartSeries.SeriesType.PIE</span>
-<span class="pc bpc" id="L758" title="1 of 2 branches missed.">						&amp;&amp; s.getType() != ChartSeries.SeriesType.RADAR)</span>
-<span class="fc" id="L759">					return CommandExecutionResult</span>
-<span class="fc" id="L760">							.error(&quot;Keyed values (key: value) need h-axis categories, not an h-axis range&quot;);</span>
+<span class="pc bpc" id="L768" title="4 of 8 branches missed.">		if ((min != null || max != null) &amp;&amp; xAxis.isAutoScale() &amp;&amp; hasCoordinatePairs())</span>
+<span class="fc" id="L769">			return CommandExecutionResult.error(&quot;h-axis range must be given before coordinate pair data&quot;);</span>
+<span class="pc bpc" id="L770" title="3 of 6 branches missed.">		if ((min != null || max != null) &amp;&amp; orientation == Orientation.VERTICAL)</span>
+<span class="fc bfc" id="L771" title="All 2 branches covered.">			for (ChartSeries s : series)</span>
+<span class="pc bpc" id="L772" title="1 of 4 branches missed.">				if (s.hasKeys() &amp;&amp; s.getType() != ChartSeries.SeriesType.PIE</span>
+<span class="pc bpc" id="L773" title="1 of 2 branches missed.">						&amp;&amp; s.getType() != ChartSeries.SeriesType.RADAR)</span>
+<span class="fc" id="L774">					return CommandExecutionResult</span>
+<span class="fc" id="L775">							.error(&quot;Keyed values (key: value) need h-axis categories, not an h-axis range&quot;);</span>
 
-<span class="fc bfc" id="L762" title="All 2 branches covered.">		if (title != null)</span>
-<span class="fc" id="L763">			xAxis.setTitle(title);</span>
-<span class="pc bpc" id="L764" title="1 of 2 branches missed.">		if (min != null)</span>
-<span class="fc" id="L765">			xAxis.setMin(min);</span>
-<span class="pc bpc" id="L766" title="1 of 2 branches missed.">		if (max != null)</span>
-<span class="fc" id="L767">			xAxis.setMax(max);</span>
-<span class="fc" id="L768">		return CommandExecutionResult.ok();</span>
+<span class="fc bfc" id="L777" title="All 2 branches covered.">		if (title != null)</span>
+<span class="fc" id="L778">			xAxis.setTitle(title);</span>
+<span class="pc bpc" id="L779" title="1 of 2 branches missed.">		if (min != null)</span>
+<span class="fc" id="L780">			xAxis.setMin(min);</span>
+<span class="pc bpc" id="L781" title="1 of 2 branches missed.">		if (max != null)</span>
+<span class="fc" id="L782">			xAxis.setMax(max);</span>
+<span class="fc" id="L783">		return CommandExecutionResult.ok();</span>
 	}
 
 	public ChartAxis getXAxis() {
-<span class="nc" id="L772">		return xAxis;</span>
+<span class="nc" id="L787">		return xAxis;</span>
 	}
 
 	public CommandExecutionResult setYAxis(String title, Double min, Double max) {
-<span class="fc" id="L776">		final CommandExecutionResult range = checkRange(&quot;v-axis&quot;, min, max);</span>
-<span class="fc bfc" id="L777" title="All 2 branches covered.">		if (range != null)</span>
-<span class="fc" id="L778">			return range;</span>
-<span class="fc bfc" id="L779" title="All 2 branches covered.">		if (title != null)</span>
-<span class="fc" id="L780">			yAxis.setTitle(title);</span>
-<span class="fc bfc" id="L781" title="All 2 branches covered.">		if (min != null)</span>
-<span class="fc" id="L782">			yAxis.setMin(min);</span>
-<span class="fc bfc" id="L783" title="All 2 branches covered.">		if (max != null)</span>
-<span class="fc" id="L784">			yAxis.setMax(max);</span>
-<span class="fc" id="L785">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L791">		final CommandExecutionResult range = checkRange(&quot;v-axis&quot;, min, max);</span>
+<span class="fc bfc" id="L792" title="All 2 branches covered.">		if (range != null)</span>
+<span class="fc" id="L793">			return range;</span>
+<span class="fc bfc" id="L794" title="All 2 branches covered.">		if (title != null)</span>
+<span class="fc" id="L795">			yAxis.setTitle(title);</span>
+<span class="fc bfc" id="L796" title="All 2 branches covered.">		if (min != null)</span>
+<span class="fc" id="L797">			yAxis.setMin(min);</span>
+<span class="fc bfc" id="L798" title="All 2 branches covered.">		if (max != null)</span>
+<span class="fc" id="L799">			yAxis.setMax(max);</span>
+<span class="fc" id="L800">		return CommandExecutionResult.ok();</span>
 	}
 
 	public CommandExecutionResult setYAxisLabels(List&lt;String&gt; labels) {
-<span class="pc bpc" id="L789" title="1 of 2 branches missed.">		if (orientation == Orientation.HORIZONTAL)</span>
-<span class="pc bpc" id="L790" title="1 of 2 branches missed.">			for (ChartSeries s : series) {</span>
-<span class="nc" id="L791">				final CommandExecutionResult unknown = checkCartesianKeys(s, labels);</span>
-<span class="nc bnc" id="L792" title="All 2 branches missed.">				if (unknown != null)</span>
-<span class="nc" id="L793">					return unknown;</span>
-<span class="nc" id="L794">			}</span>
-<span class="fc" id="L795">		this.yAxisLabels.clear();</span>
-<span class="fc" id="L796">		this.yAxisLabels.addAll(labels);</span>
-<span class="fc" id="L797">		return CommandExecutionResult.ok();</span>
-	}
-
-	public CommandExecutionResult setY2Axis(String title, Double min, Double max) {
-<span class="fc" id="L801">		final CommandExecutionResult range = checkRange(&quot;v2-axis&quot;, min, max);</span>
-<span class="fc bfc" id="L802" title="All 2 branches covered.">		if (range != null)</span>
-<span class="fc" id="L803">			return range;</span>
-<span class="pc bpc" id="L804" title="1 of 2 branches missed.">		if (y2Axis == null)</span>
-<span class="fc" id="L805">			y2Axis = new ChartAxis();</span>
-<span class="fc bfc" id="L806" title="All 2 branches covered.">		if (title != null)</span>
-<span class="fc" id="L807">			y2Axis.setTitle(title);</span>
-<span class="fc bfc" id="L808" title="All 2 branches covered.">		if (min != null)</span>
-<span class="fc" id="L809">			y2Axis.setMin(min);</span>
-<span class="fc bfc" id="L810" title="All 2 branches covered.">		if (max != null)</span>
-<span class="fc" id="L811">			y2Axis.setMax(max);</span>
+<span class="pc bpc" id="L804" title="1 of 2 branches missed.">		if (orientation == Orientation.HORIZONTAL)</span>
+<span class="pc bpc" id="L805" title="1 of 2 branches missed.">			for (ChartSeries s : series) {</span>
+<span class="nc" id="L806">				final CommandExecutionResult unknown = checkCartesianKeys(s, labels);</span>
+<span class="nc bnc" id="L807" title="All 2 branches missed.">				if (unknown != null)</span>
+<span class="nc" id="L808">					return unknown;</span>
+<span class="nc" id="L809">			}</span>
+<span class="fc" id="L810">		this.yAxisLabels.clear();</span>
+<span class="fc" id="L811">		this.yAxisLabels.addAll(labels);</span>
 <span class="fc" id="L812">		return CommandExecutionResult.ok();</span>
 	}
 
+	public CommandExecutionResult setY2Axis(String title, Double min, Double max) {
+<span class="fc" id="L816">		final CommandExecutionResult range = checkRange(&quot;v2-axis&quot;, min, max);</span>
+<span class="fc bfc" id="L817" title="All 2 branches covered.">		if (range != null)</span>
+<span class="fc" id="L818">			return range;</span>
+<span class="pc bpc" id="L819" title="1 of 2 branches missed.">		if (y2Axis == null)</span>
+<span class="fc" id="L820">			y2Axis = new ChartAxis();</span>
+<span class="fc bfc" id="L821" title="All 2 branches covered.">		if (title != null)</span>
+<span class="fc" id="L822">			y2Axis.setTitle(title);</span>
+<span class="fc bfc" id="L823" title="All 2 branches covered.">		if (min != null)</span>
+<span class="fc" id="L824">			y2Axis.setMin(min);</span>
+<span class="fc bfc" id="L825" title="All 2 branches covered.">		if (max != null)</span>
+<span class="fc" id="L826">			y2Axis.setMax(max);</span>
+<span class="fc" id="L827">		return CommandExecutionResult.ok();</span>
+	}
+
 	public CommandExecutionResult addSeries(ChartSeries series) {
-<span class="fc" id="L816">		openSeries = null;</span>
-<span class="fc bfc" id="L817" title="All 2 branches covered.">		final boolean polar = series.getType() == ChartSeries.SeriesType.PIE</span>
-<span class="fc bfc" id="L818" title="All 2 branches covered.">				|| series.getType() == ChartSeries.SeriesType.RADAR;</span>
-<span class="fc bfc" id="L819" title="All 2 branches covered.">		final Kind seriesKind = series.getType() == ChartSeries.SeriesType.PIE ? Kind.PIE</span>
-<span class="fc bfc" id="L820" title="All 2 branches covered.">				: series.getType() == ChartSeries.SeriesType.RADAR ? Kind.RADAR : Kind.CARTESIAN;</span>
-<span class="fc" id="L821">		final CommandExecutionResult error = checkKind(series.getType().name().toLowerCase(Locale.ROOT), seriesKind);</span>
-<span class="fc bfc" id="L822" title="All 2 branches covered.">		if (error != null)</span>
-<span class="fc" id="L823">			return error;</span>
-<span class="fc bfc" id="L824" title="All 2 branches covered.">		if (polar)</span>
-<span class="fc" id="L825">			return addPolarSeries(series);</span>
+<span class="fc" id="L831">		openSeries = null;</span>
+<span class="fc bfc" id="L832" title="All 2 branches covered.">		final boolean polar = series.getType() == ChartSeries.SeriesType.PIE</span>
+<span class="fc bfc" id="L833" title="All 2 branches covered.">				|| series.getType() == ChartSeries.SeriesType.RADAR;</span>
+<span class="fc bfc" id="L834" title="All 2 branches covered.">		final Kind seriesKind = series.getType() == ChartSeries.SeriesType.PIE ? Kind.PIE</span>
+<span class="fc bfc" id="L835" title="All 2 branches covered.">				: series.getType() == ChartSeries.SeriesType.RADAR ? Kind.RADAR : Kind.CARTESIAN;</span>
+<span class="fc" id="L836">		final CommandExecutionResult error = checkKind(getKeyword(series), seriesKind);</span>
+<span class="fc bfc" id="L837" title="All 2 branches covered.">		if (error != null)</span>
+<span class="fc" id="L838">			return error;</span>
+<span class="fc bfc" id="L839" title="All 2 branches covered.">		if (polar)</span>
+<span class="fc" id="L840">			return addPolarSeries(series);</span>
 
 		// Validation for coordinate-pair notation
-<span class="fc bfc" id="L828" title="All 2 branches covered.">		if (series.hasExplicitXValues()) {</span>
+<span class="fc bfc" id="L843" title="All 2 branches covered.">		if (series.hasExplicitXValues()) {</span>
 			// Coordinate pairs only allowed for line and scatter charts
-<span class="pc bpc" id="L830" title="1 of 4 branches missed.">			if (series.getType() != ChartSeries.SeriesType.LINE &amp;&amp; series.getType() != ChartSeries.SeriesType.SCATTER) {</span>
-<span class="nc" id="L831">				return CommandExecutionResult</span>
-<span class="nc" id="L832">						.error(&quot;Coordinate pair notation (x:y) is only supported for line and scatter charts&quot;);</span>
+<span class="pc bpc" id="L845" title="1 of 4 branches missed.">			if (series.getType() != ChartSeries.SeriesType.LINE &amp;&amp; series.getType() != ChartSeries.SeriesType.SCATTER) {</span>
+<span class="nc" id="L846">				return CommandExecutionResult</span>
+<span class="nc" id="L847">						.error(&quot;Coordinate pair notation (x:y) is only supported for line and scatter charts&quot;);</span>
 			}
 
 			// Coordinate pairs require numeric h-axis (not categorical labels)
-<span class="fc bfc" id="L836" title="All 2 branches covered.">			if (!xAxisLabels.isEmpty()) {</span>
-<span class="fc" id="L837">				return CommandExecutionResult.error(</span>
+<span class="fc bfc" id="L851" title="All 2 branches covered.">			if (!xAxisLabels.isEmpty()) {</span>
+<span class="fc" id="L852">				return CommandExecutionResult.error(</span>
 						&quot;Coordinate pair notation requires numeric h-axis (e.g., h-axis \&quot;x\&quot; -5 --&gt; 5), not categorical labels&quot;);
 			}
 
 			// Without an h-axis range, the h-axis spans the x values (see getHAxis())
-<span class="pc bpc" id="L842" title="1 of 4 branches missed.">			if (xAxis.isAutoScale() == false &amp;&amp; xAxis.getMax() == xAxis.getMin()) {</span>
-<span class="nc" id="L843">				return CommandExecutionResult</span>
-<span class="nc" id="L844">						.error(&quot;Coordinate pair notation requires explicit h-axis range (e.g., h-axis \&quot;x\&quot; -5 --&gt; 5)&quot;);</span>
+<span class="pc bpc" id="L857" title="1 of 4 branches missed.">			if (xAxis.isAutoScale() == false &amp;&amp; xAxis.getMax() == xAxis.getMin()) {</span>
+<span class="nc" id="L858">				return CommandExecutionResult</span>
+<span class="nc" id="L859">						.error(&quot;Coordinate pair notation requires explicit h-axis range (e.g., h-axis \&quot;x\&quot; -5 --&gt; 5)&quot;);</span>
 			}
 
 			// All series must use the same format
-<span class="fc bfc" id="L848" title="All 2 branches covered.">			if (!this.series.isEmpty()) {</span>
-<span class="fc" id="L849">				final boolean firstHasX = this.series.get(0).hasExplicitXValues();</span>
-<span class="pc bpc" id="L850" title="1 of 2 branches missed.">				if (firstHasX != series.hasExplicitXValues()) {</span>
-<span class="nc" id="L851">					return CommandExecutionResult.error(</span>
+<span class="fc bfc" id="L863" title="All 2 branches covered.">			if (!this.series.isEmpty()) {</span>
+<span class="fc" id="L864">				final boolean firstHasX = this.series.get(0).hasExplicitXValues();</span>
+<span class="pc bpc" id="L865" title="1 of 2 branches missed.">				if (firstHasX != series.hasExplicitXValues()) {</span>
+<span class="nc" id="L866">					return CommandExecutionResult.error(</span>
 							&quot;All series must use the same data format (either all coordinate pairs or all index-based)&quot;);
 				}
 			}
 
 			// Validate x-coordinates fall within axis range
-<span class="fc bfc" id="L857" title="All 2 branches covered.">			for (double x : series.getXValues()) {</span>
-<span class="pc bpc" id="L858" title="1 of 6 branches missed.">				if (xAxis.isAutoScale() == false &amp;&amp; (x &lt; xAxis.getMin() || x &gt; xAxis.getMax())) {</span>
-<span class="fc" id="L859">					return CommandExecutionResult.error(&quot;X-coordinate &quot; + x + &quot; is outside h-axis range [&quot;</span>
-<span class="fc" id="L860">							+ xAxis.getMin() + &quot;, &quot; + xAxis.getMax() + &quot;]&quot;);</span>
+<span class="fc bfc" id="L872" title="All 2 branches covered.">			for (double x : series.getXValues()) {</span>
+<span class="pc bpc" id="L873" title="1 of 6 branches missed.">				if (xAxis.isAutoScale() == false &amp;&amp; (x &lt; xAxis.getMin() || x &gt; xAxis.getMax())) {</span>
+<span class="fc" id="L874">					return CommandExecutionResult.error(&quot;X-coordinate &quot; + x + &quot; is outside h-axis range [&quot;</span>
+<span class="fc" id="L875">							+ xAxis.getMin() + &quot;, &quot; + xAxis.getMax() + &quot;]&quot;);</span>
 				}
-<span class="fc" id="L862">			}</span>
+<span class="fc" id="L877">			}</span>
 		} else {
-<span class="fc" id="L864">			final CommandExecutionResult unknown = checkCartesianKeys(series, getCategoryLabels());</span>
-<span class="fc bfc" id="L865" title="All 2 branches covered.">			if (unknown != null)</span>
-<span class="fc" id="L866">				return unknown;</span>
+<span class="fc" id="L879">			final CommandExecutionResult unknown = checkCartesianKeys(series, getCategoryLabels());</span>
+<span class="fc bfc" id="L880" title="All 2 branches covered.">			if (unknown != null)</span>
+<span class="fc" id="L881">				return unknown;</span>
 			// Index-based mode: ensure consistency
-<span class="fc bfc" id="L868" title="All 2 branches covered.">			if (!this.series.isEmpty()) {</span>
-<span class="fc" id="L869">				final boolean firstHasX = this.series.get(0).hasExplicitXValues();</span>
-<span class="fc bfc" id="L870" title="All 2 branches covered.">				if (firstHasX != series.hasExplicitXValues()) {</span>
-<span class="fc" id="L871">					return CommandExecutionResult.error(</span>
+<span class="fc bfc" id="L883" title="All 2 branches covered.">			if (!this.series.isEmpty()) {</span>
+<span class="fc" id="L884">				final boolean firstHasX = this.series.get(0).hasExplicitXValues();</span>
+<span class="fc bfc" id="L885" title="All 2 branches covered.">				if (firstHasX != series.hasExplicitXValues()) {</span>
+<span class="fc" id="L886">					return CommandExecutionResult.error(</span>
 							&quot;All series must use the same data format (either all coordinate pairs or all index-based)&quot;);
 				}
 			}
 		}
 
-<span class="fc" id="L877">		this.series.add(series);</span>
+<span class="fc" id="L892">		this.series.add(series);</span>
 
-<span class="fc" id="L879">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L894">		return CommandExecutionResult.ok();</span>
 	}
 
 	public List&lt;String&gt; getXAxisLabels() {
-<span class="nc" id="L883">		return xAxisLabels;</span>
+<span class="nc" id="L898">		return xAxisLabels;</span>
 	}
 
 	public List&lt;ChartSeries&gt; getSeries() {
-<span class="fc" id="L887">		return series;</span>
+<span class="fc" id="L902">		return series;</span>
 	}
 
 	public ChartAxis getYAxis() {
-<span class="fc" id="L891">		return yAxis;</span>
+<span class="fc" id="L906">		return yAxis;</span>
 	}
 
 	public ChartAxis getY2Axis() {
-<span class="nc" id="L895">		return y2Axis;</span>
+<span class="nc" id="L910">		return y2Axis;</span>
 	}
 
 	public CommandExecutionResult setLegendPosition(LegendPosition position) {
-<span class="fc" id="L899">		this.legendPosition = position;</span>
-<span class="fc" id="L900">		return CommandExecutionResult.ok();</span>
-	}
-
-	public LegendPosition getLegendPosition() {
-<span class="nc" id="L904">		return legendPosition;</span>
-	}
-
-	public CommandExecutionResult setGridMode(GridMode mode) {
-<span class="nc" id="L908">		this.xGridMode = mode;</span>
-<span class="nc" id="L909">		this.yGridMode = mode;</span>
-<span class="nc" id="L910">		return CommandExecutionResult.ok();</span>
-	}
-
-	public CommandExecutionResult setXGridMode(GridMode mode) {
-<span class="fc" id="L914">		this.xGridMode = mode;</span>
+<span class="fc" id="L914">		this.legendPosition = position;</span>
 <span class="fc" id="L915">		return CommandExecutionResult.ok();</span>
 	}
 
+	public LegendPosition getLegendPosition() {
+<span class="nc" id="L919">		return legendPosition;</span>
+	}
+
+	public CommandExecutionResult setGridMode(GridMode mode) {
+<span class="nc" id="L923">		this.xGridMode = mode;</span>
+<span class="nc" id="L924">		this.yGridMode = mode;</span>
+<span class="nc" id="L925">		return CommandExecutionResult.ok();</span>
+	}
+
+	public CommandExecutionResult setXGridMode(GridMode mode) {
+<span class="fc" id="L929">		this.xGridMode = mode;</span>
+<span class="fc" id="L930">		return CommandExecutionResult.ok();</span>
+	}
+
 	public CommandExecutionResult setYGridMode(GridMode mode) {
-<span class="fc" id="L919">		this.yGridMode = mode;</span>
-<span class="fc" id="L920">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L934">		this.yGridMode = mode;</span>
+<span class="fc" id="L935">		return CommandExecutionResult.ok();</span>
 	}
 
 	public GridMode getXGridMode() {
-<span class="nc" id="L924">		return xGridMode;</span>
+<span class="nc" id="L939">		return xGridMode;</span>
 	}
 
 	public GridMode getYGridMode() {
-<span class="nc" id="L928">		return yGridMode;</span>
+<span class="nc" id="L943">		return yGridMode;</span>
 	}
 
 	public CommandExecutionResult setStackMode(StackMode mode) {
-<span class="fc" id="L932">		this.stackMode = mode;</span>
-<span class="fc" id="L933">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L947">		this.stackMode = mode;</span>
+<span class="fc" id="L948">		return CommandExecutionResult.ok();</span>
 	}
 
 	public StackMode getStackMode() {
-<span class="nc" id="L937">		return stackMode;</span>
+<span class="nc" id="L952">		return stackMode;</span>
 	}
 
 	public CommandExecutionResult setOrientation(Orientation orientation) {
-<span class="fc" id="L941">		this.orientation = orientation;</span>
-<span class="fc" id="L942">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L956">		this.orientation = orientation;</span>
+<span class="fc" id="L957">		return CommandExecutionResult.ok();</span>
 	}
 
 	public Orientation getOrientation() {
-<span class="nc" id="L946">		return orientation;</span>
+<span class="nc" id="L961">		return orientation;</span>
 	}
 
 	public CommandExecutionResult addAnnotation(ChartAnnotation annotation) {
-<span class="fc" id="L950">		this.annotations.add(annotation);</span>
-<span class="fc" id="L951">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L965">		this.annotations.add(annotation);</span>
+<span class="fc" id="L966">		return CommandExecutionResult.ok();</span>
 	}
 
 	public List&lt;ChartAnnotation&gt; getAnnotations() {
-<span class="nc" id="L955">		return annotations;</span>
+<span class="nc" id="L970">		return annotations;</span>
 	}
 
 	// ATXT and UTXT: see ChartTxt
 	@Override
 	protected ImageData exportTxt(OutputStream os, int index, FileFormat fileFormat) throws IOException {
-<span class="fc" id="L961">		final PrintStream ps = SecurityUtils.createPrintStream(os, true, StandardCharsets.UTF_8);</span>
-<span class="fc bfc" id="L962" title="All 4 branches covered.">		for (String line : ChartTxt.getLines(this, fileFormat == FileFormat.UTXT))</span>
-<span class="fc" id="L963">			ps.println(line);</span>
-<span class="fc" id="L964">		ps.flush();</span>
-<span class="fc" id="L965">		return ImageDataSimple.ok();</span>
+<span class="fc" id="L976">		final PrintStream ps = SecurityUtils.createPrintStream(os, true, StandardCharsets.UTF_8);</span>
+<span class="fc bfc" id="L977" title="All 4 branches covered.">		for (String line : ChartTxt.getLines(this, fileFormat == FileFormat.UTXT))</span>
+<span class="fc" id="L978">			ps.println(line);</span>
+<span class="fc" id="L979">		ps.flush();</span>
+<span class="fc" id="L980">		return ImageDataSimple.ok();</span>
 	}
 
 	@Override
 	public TextBlock getTextBlock(int num, FileFormatOption fileFormatOption) {
-<span class="fc" id="L970">		return new TextBlock() {</span>
+<span class="fc" id="L985">		return new TextBlock() {</span>
 
 			public void drawU(UGraphic ug) {
-<span class="fc" id="L973">				drawMe(ug);</span>
-<span class="fc" id="L974">			}</span>
+<span class="fc" id="L988">				drawMe(ug);</span>
+<span class="fc" id="L989">			}</span>
 
 			public XDimension2D calculateDimension(StringBounder stringBounder) {
-<span class="fc" id="L977">				return ChartDiagram.this.calculateDimension(stringBounder);</span>
+<span class="fc" id="L992">				return ChartDiagram.this.calculateDimension(stringBounder);</span>
 			}
 		};
 	}

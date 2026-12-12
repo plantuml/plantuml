@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SquareRenderer.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.chart</a> &gt; <span class="el_source">SquareRenderer.java</span></div><h1>SquareRenderer.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.chart;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.sourceforge.plantuml.klimt.UStroke;
+import net.sourceforge.plantuml.klimt.UTranslate;
+import net.sourceforge.plantuml.klimt.color.HColor;
+import net.sourceforge.plantuml.klimt.drawing.UGraphic;
+import net.sourceforge.plantuml.klimt.font.StringBounder;
+import net.sourceforge.plantuml.klimt.geom.XDimension2D;
+import net.sourceforge.plantuml.klimt.shape.URectangle;
+import net.sourceforge.plantuml.style.ISkinParam;
+import net.sourceforge.plantuml.style.PName;
+import net.sourceforge.plantuml.style.Style;
+import net.sourceforge.plantuml.style.StyleQueries;
+
+/**
+ * Draws a square pie (a waffle chart): a grid of 10 x 10 cells, each slice taking a number
+ * of cells proportional to its share. The cells are filled in the order of the values, row
+ * by row from the top left. The names, with what &quot;labels&quot; and &quot;percent&quot; ask, are written
+ * in the legend, on the right unless another position is given.
+ */
+public class SquareRenderer {
+
+	private static final int SIDE = 10;
+	private static final double CELL = 26;
+	private static final double GAP = 2;
+	private static final double MARGIN = 20;
+	private static final double LEGEND_MARGIN = 20;
+
+	private final ISkinParam skinParam;
+	private final PieChart pie;
+	private final ChartDiagram.LegendPosition legendPosition;
+	private final Style style;
+<span class="fc" id="L70">	private final List&lt;HColor&gt; colors = new ArrayList&lt;&gt;();</span>
+	private final int[] cells;
+
+<span class="fc" id="L73">	public SquareRenderer(ISkinParam skinParam, PieChart pie) {</span>
+<span class="fc" id="L74">		this.skinParam = skinParam;</span>
+<span class="fc" id="L75">		this.pie = pie;</span>
+<span class="fc bfc" id="L76" title="All 2 branches covered.">		this.legendPosition = pie.getLegendPosition() == ChartDiagram.LegendPosition.NONE</span>
+<span class="fc" id="L77">				? ChartDiagram.LegendPosition.RIGHT</span>
+<span class="fc" id="L78">				: pie.getLegendPosition();</span>
+<span class="fc" id="L79">		this.style = ChartRenderer.getSeriesStyle(skinParam, StyleQueries.CHARTDIAG_SQUARE, pie.getSeries());</span>
+<span class="fc bfc" id="L80" title="All 2 branches covered.">		for (PieChart.Slice slice : pie.getSlices()) {</span>
+<span class="fc" id="L81">			HColor color = pie.getSeries().getItemColor(slice.getIndex());</span>
+<span class="fc bfc" id="L82" title="All 2 branches covered.">			if (color == null)</span>
+<span class="fc" id="L83">				color = ChartRenderer.getDefaultColor(skinParam, slice.getIndex());</span>
+<span class="fc" id="L84">			colors.add(color);</span>
+<span class="fc" id="L85">		}</span>
+<span class="fc" id="L86">		this.cells = getCells(pie, SIDE * SIDE);</span>
+<span class="fc" id="L87">	}</span>
+
+	/**
+	 * The number of cells of each slice, out of the given count, by the largest remainder
+	 * method: each slice first gets the whole part of its share, and the cells left go to the
+	 * largest fractional parts, the first slice winning a tie. A slice can get no cell.
+	 */
+	static int[] getCells(PieChart pie, int count) {
+<span class="fc" id="L95">		final List&lt;PieChart.Slice&gt; slices = pie.getSlices();</span>
+<span class="fc" id="L96">		final int[] result = new int[slices.size()];</span>
+<span class="fc" id="L97">		final double[] remainders = new double[slices.size()];</span>
+<span class="fc" id="L98">		int left = count;</span>
+<span class="fc bfc" id="L99" title="All 2 branches covered.">		for (int i = 0; i &lt; slices.size(); i++) {</span>
+<span class="fc" id="L100">			final double share = count * slices.get(i).getValue() / pie.getTotal();</span>
+<span class="fc" id="L101">			result[i] = (int) Math.floor(share);</span>
+<span class="fc" id="L102">			remainders[i] = share - result[i];</span>
+<span class="fc" id="L103">			left -= result[i];</span>
+		}
+<span class="fc bfc" id="L105" title="All 2 branches covered.">		for (; left &gt; 0; left--) {</span>
+<span class="fc" id="L106">			int best = 0;</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">			for (int i = 1; i &lt; slices.size(); i++)</span>
+<span class="pc bpc" id="L108" title="1 of 2 branches missed.">				if (remainders[i] &gt; remainders[best])</span>
+<span class="nc" id="L109">					best = i;</span>
+<span class="fc" id="L110">			result[best]++;</span>
+<span class="fc" id="L111">			remainders[best] = -1;</span>
+		}
+<span class="fc" id="L113">		return result;</span>
+	}
+
+	private ChartLegendBlock getLegend() {
+<span class="fc" id="L117">		final ChartLegendBlock legend = new ChartLegendBlock(skinParam, legendPosition);</span>
+<span class="fc" id="L118">		final List&lt;PieChart.Slice&gt; slices = pie.getSlices();</span>
+<span class="fc bfc" id="L119" title="All 2 branches covered.">		for (int i = 0; i &lt; slices.size(); i++) {</span>
+<span class="fc" id="L120">			final String name = slices.get(i).getName();</span>
+<span class="fc" id="L121">			final String label = pie.getLabel(slices.get(i));</span>
+<span class="pc bpc" id="L122" title="1 of 4 branches missed.">			if (name != null &amp;&amp; label != null)</span>
+<span class="fc" id="L123">				legend.add(name + &quot; &quot; + label, colors.get(i));</span>
+<span class="pc bpc" id="L124" title="3 of 4 branches missed.">			else if (name != null || label != null)</span>
+<span class="pc bpc" id="L125" title="1 of 2 branches missed.">				legend.add(name != null ? name : label, colors.get(i));</span>
+		}
+<span class="fc" id="L127">		return legend;</span>
+	}
+
+	private static double gridSize() {
+<span class="fc" id="L131">		return SIDE * CELL + (SIDE - 1) * GAP;</span>
+	}
+
+	public XDimension2D calculateDimension(StringBounder stringBounder) {
+<span class="fc" id="L135">		double width = gridSize() + 2 * MARGIN;</span>
+<span class="fc" id="L136">		double height = gridSize() + 2 * MARGIN;</span>
+<span class="fc" id="L137">		final XDimension2D legend = getLegend().calculateDimension(stringBounder);</span>
+<span class="fc bfc" id="L138" title="All 4 branches covered.">		if (legendPosition == ChartDiagram.LegendPosition.LEFT || legendPosition == ChartDiagram.LegendPosition.RIGHT) {</span>
+<span class="fc" id="L139">			width += legend.getWidth() + LEGEND_MARGIN;</span>
+<span class="fc" id="L140">			height = Math.max(height, legend.getHeight() + 2 * MARGIN);</span>
+		} else {
+<span class="fc" id="L142">			height += legend.getHeight() + LEGEND_MARGIN;</span>
+<span class="fc" id="L143">			width = Math.max(width, legend.getWidth() + 2 * MARGIN);</span>
+		}
+<span class="fc" id="L145">		return new XDimension2D(width, height);</span>
+	}
+
+	public void drawU(UGraphic ug) {
+<span class="fc" id="L149">		final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L150">		final XDimension2D dim = calculateDimension(stringBounder);</span>
+<span class="fc" id="L151">		final ChartLegendBlock legend = getLegend();</span>
+<span class="fc" id="L152">		final XDimension2D legendDim = legend.calculateDimension(stringBounder);</span>
+<span class="fc" id="L153">		final double boxSize = gridSize() + 2 * MARGIN;</span>
+
+		// Where the box of the grid starts, the legend being on one of its sides
+<span class="fc" id="L156">		double boxX = (dim.getWidth() - boxSize) / 2;</span>
+<span class="fc" id="L157">		double boxY = (dim.getHeight() - boxSize) / 2;</span>
+		final double legendX;
+		final double legendY;
+<span class="fc bfc" id="L160" title="All 4 branches covered.">		switch (legendPosition) {</span>
+		case LEFT:
+<span class="fc" id="L162">			boxX = legendDim.getWidth() + LEGEND_MARGIN;</span>
+<span class="fc" id="L163">			legendX = MARGIN;</span>
+<span class="fc" id="L164">			legendY = (dim.getHeight() - legendDim.getHeight()) / 2;</span>
+<span class="fc" id="L165">			break;</span>
+		case RIGHT:
+<span class="fc" id="L167">			boxX = 0;</span>
+<span class="fc" id="L168">			legendX = boxSize - MARGIN + LEGEND_MARGIN;</span>
+<span class="fc" id="L169">			legendY = (dim.getHeight() - legendDim.getHeight()) / 2;</span>
+<span class="fc" id="L170">			break;</span>
+		case TOP:
+<span class="fc" id="L172">			boxY = legendDim.getHeight() + LEGEND_MARGIN;</span>
+<span class="fc" id="L173">			legendX = (dim.getWidth() - legendDim.getWidth()) / 2;</span>
+<span class="fc" id="L174">			legendY = MARGIN;</span>
+<span class="fc" id="L175">			break;</span>
+		default:
+<span class="fc" id="L177">			boxY = 0;</span>
+<span class="fc" id="L178">			legendX = (dim.getWidth() - legendDim.getWidth()) / 2;</span>
+<span class="fc" id="L179">			legendY = boxSize - MARGIN + LEGEND_MARGIN;</span>
+			break;
+		}
+<span class="fc" id="L182">		legend.drawU(ug.apply(new UTranslate(legendX, legendY)));</span>
+<span class="fc" id="L183">		drawCells(ug.apply(new UTranslate(boxX + MARGIN, boxY + MARGIN)));</span>
+<span class="fc" id="L184">	}</span>
+
+	private void drawCells(UGraphic ug) {
+<span class="fc" id="L187">		final HColor lineColor = style.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L188">		final double thickness = style.value(PName.LineThickness).asDouble();</span>
+<span class="fc" id="L189">		int cell = 0;</span>
+<span class="fc bfc" id="L190" title="All 2 branches covered.">		for (int i = 0; i &lt; cells.length; i++) {</span>
+<span class="fc" id="L191">			final HColor color = colors.get(i);</span>
+<span class="pc bpc" id="L192" title="1 of 2 branches missed.">			final UGraphic ugCell = ug.apply(color.bg()).apply(lineColor == null ? color : lineColor)</span>
+<span class="fc" id="L193">					.apply(UStroke.withThickness(thickness));</span>
+<span class="fc bfc" id="L194" title="All 2 branches covered.">			for (int j = 0; j &lt; cells[i]; j++, cell++) {</span>
+<span class="fc" id="L195">				final double x = (cell % SIDE) * (CELL + GAP);</span>
+<span class="fc" id="L196">				final double y = (cell / SIDE) * (CELL + GAP);</span>
+<span class="fc" id="L197">				ugCell.apply(new UTranslate(x, y)).draw(URectangle.build(CELL, CELL));</span>
+			}
+		}
+<span class="fc" id="L200">	}</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

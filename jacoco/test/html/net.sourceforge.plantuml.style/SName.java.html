@@ -199,24 +199,25 @@ import java.util.Map;
 <span class="fc" id="L199">	area, //</span>
 <span class="fc" id="L200">	scatter, //</span>
 <span class="fc" id="L201">	pie, //</span>
-<span class="fc" id="L202">	radar, //</span>
-<span class="fc" id="L203">	axis, //</span>
-<span class="fc" id="L204">	hAxis, //</span>
-<span class="fc" id="L205">	vAxis, //</span>
-<span class="fc" id="L206">	grid, //</span>
-<span class="fc" id="L207">	annotation; //</span>
+<span class="fc" id="L202">	square, //</span>
+<span class="fc" id="L203">	radar, //</span>
+<span class="fc" id="L204">	axis, //</span>
+<span class="fc" id="L205">	hAxis, //</span>
+<span class="fc" id="L206">	vAxis, //</span>
+<span class="fc" id="L207">	grid, //</span>
+<span class="fc" id="L208">	annotation; //</span>
 
-<span class="fc" id="L209">	private static final Map&lt;String, SName&gt; ALL = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L210">	private static final Map&lt;String, SName&gt; ALL = new HashMap&lt;&gt;();</span>
 
 	static {
-<span class="fc bfc" id="L212" title="All 2 branches covered.">		for (SName sname : SName.values()) {</span>
-<span class="fc" id="L213">			final String s = sname.name().replace(&quot;_&quot;, &quot;&quot;).toLowerCase(Locale.ENGLISH);</span>
-<span class="fc" id="L214">			ALL.put(s, sname);</span>
+<span class="fc bfc" id="L213" title="All 2 branches covered.">		for (SName sname : SName.values()) {</span>
+<span class="fc" id="L214">			final String s = sname.name().replace(&quot;_&quot;, &quot;&quot;).toLowerCase(Locale.ENGLISH);</span>
+<span class="fc" id="L215">			ALL.put(s, sname);</span>
 		}
-<span class="fc" id="L216">	}</span>
+<span class="fc" id="L217">	}</span>
 
 	public static SName retrieve(String s) {
-<span class="fc" id="L219">		return ALL.get(s.toLowerCase(Locale.ENGLISH));</span>
+<span class="fc" id="L220">		return ALL.get(s.toLowerCase(Locale.ENGLISH));</span>
 	}
 
 }
