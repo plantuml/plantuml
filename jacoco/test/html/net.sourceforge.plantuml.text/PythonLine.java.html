@@ -106,36 +106,40 @@ public final class PythonLine {
 <span class="fc" id="L106">		return false;</span>
 	}
 
-	/** &quot;!$x = 1&quot;, &quot;!local $x = 1&quot; and &quot;!x ?= 1&quot; are legacy. &quot;!x = 1&quot; is not. */
+	/**
+	 * &quot;!$x = 1&quot;, &quot;!local $x = 1&quot;, &quot;!let x = 1&quot; and &quot;!x ?= 1&quot; are legacy. &quot;!x = 1&quot;
+	 * is not.
+	 */
 	public static boolean isLegacyAffectation(String s) {
-<span class="fc" id="L111">		int i = afterBang(s);</span>
-<span class="fc bfc" id="L112" title="All 2 branches covered.">		if (i &lt; 0)</span>
-<span class="fc" id="L113">			return false;</span>
-<span class="fc" id="L114">		boolean explicitScope = false;</span>
-<span class="fc" id="L115">		final int end = identifierEnd(s, i);</span>
-<span class="fc" id="L116">		final String word = s.substring(i, end);</span>
-<span class="fc bfc" id="L117" title="All 4 branches covered.">		if (word.equals(&quot;local&quot;) || word.equals(&quot;global&quot;)) {</span>
-<span class="fc" id="L118">			final int next = skipSpaces(s, end);</span>
-			// &quot;!global x&quot; alone is the Python statement, &quot;!global x = 1&quot; would be legacy
-<span class="pc bpc" id="L120" title="3 of 8 branches missed.">			if (next &gt; end &amp;&amp; next &lt; s.length() &amp;&amp; (s.charAt(next) == '$' || isIdentifierStart(s.charAt(next)))) {</span>
-<span class="fc" id="L121">				explicitScope = true;</span>
-<span class="fc" id="L122">				i = next;</span>
+<span class="fc" id="L114">		int i = afterBang(s);</span>
+<span class="fc bfc" id="L115" title="All 2 branches covered.">		if (i &lt; 0)</span>
+<span class="fc" id="L116">			return false;</span>
+<span class="fc" id="L117">		boolean explicitScope = false;</span>
+<span class="fc" id="L118">		final int end = identifierEnd(s, i);</span>
+<span class="fc" id="L119">		final String word = s.substring(i, end);</span>
+<span class="fc bfc" id="L120" title="All 6 branches covered.">		if (word.equals(&quot;local&quot;) || word.equals(&quot;global&quot;) || word.equals(&quot;let&quot;)) {</span>
+<span class="fc" id="L121">			final int next = skipSpaces(s, end);</span>
+			// &quot;!global x&quot; alone is the Python statement, &quot;!global x = 1&quot; would be legacy;
+			// &quot;!let = 1&quot; assigns the Python variable &quot;let&quot;
+<span class="pc bpc" id="L124" title="2 of 8 branches missed.">			if (next &gt; end &amp;&amp; next &lt; s.length() &amp;&amp; (s.charAt(next) == '$' || isIdentifierStart(s.charAt(next)))) {</span>
+<span class="fc" id="L125">				explicitScope = true;</span>
+<span class="fc" id="L126">				i = next;</span>
 			}
 		}
-<span class="pc bpc" id="L125" title="1 of 4 branches missed.">		final boolean dollar = i &lt; s.length() &amp;&amp; s.charAt(i) == '$';</span>
-<span class="fc bfc" id="L126" title="All 2 branches covered.">		if (dollar)</span>
-<span class="fc" id="L127">			i++;</span>
-<span class="fc" id="L128">		final int idEnd = identifierEnd(s, i);</span>
-<span class="fc bfc" id="L129" title="All 2 branches covered.">		if (idEnd == i)</span>
-<span class="fc" id="L130">			return false;</span>
-<span class="fc" id="L131">		i = skipSpaces(s, idEnd);</span>
-<span class="fc bfc" id="L132" title="All 2 branches covered.">		if (i &gt;= s.length())</span>
-<span class="fc" id="L133">			return false;</span>
-<span class="fc bfc" id="L134" title="All 2 branches covered.">		if (s.charAt(i) == '?')</span>
-<span class="pc bpc" id="L135" title="2 of 4 branches missed.">			return i + 1 &lt; s.length() &amp;&amp; s.charAt(i + 1) == '=';</span>
-<span class="fc bfc" id="L136" title="All 2 branches covered.">		if (s.charAt(i) != '=')</span>
+<span class="pc bpc" id="L129" title="1 of 4 branches missed.">		final boolean dollar = i &lt; s.length() &amp;&amp; s.charAt(i) == '$';</span>
+<span class="fc bfc" id="L130" title="All 2 branches covered.">		if (dollar)</span>
+<span class="fc" id="L131">			i++;</span>
+<span class="fc" id="L132">		final int idEnd = identifierEnd(s, i);</span>
+<span class="fc bfc" id="L133" title="All 2 branches covered.">		if (idEnd == i)</span>
+<span class="fc" id="L134">			return false;</span>
+<span class="fc" id="L135">		i = skipSpaces(s, idEnd);</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">		if (i &gt;= s.length())</span>
 <span class="fc" id="L137">			return false;</span>
-<span class="pc bpc" id="L138" title="1 of 4 branches missed.">		return dollar || explicitScope;</span>
+<span class="fc bfc" id="L138" title="All 2 branches covered.">		if (s.charAt(i) == '?')</span>
+<span class="pc bpc" id="L139" title="2 of 4 branches missed.">			return i + 1 &lt; s.length() &amp;&amp; s.charAt(i + 1) == '=';</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">		if (s.charAt(i) != '=')</span>
+<span class="fc" id="L141">			return false;</span>
+<span class="fc bfc" id="L142" title="All 4 branches covered.">		return dollar || explicitScope;</span>
 	}
 
 	/**
@@ -145,19 +149,19 @@ public final class PythonLine {
 	 * Python existed (see TContext, section 6 of PYTHON_PREPROCESSOR.md).
 	 */
 	public static String nameAssignedWithoutDollar(String s) {
-<span class="fc" id="L148">		final int i = afterBang(s);</span>
-<span class="fc bfc" id="L149" title="All 2 branches covered.">		if (i &lt; 0)</span>
-<span class="fc" id="L150">			return null;</span>
-<span class="fc" id="L151">		final int end = identifierEnd(s, i);</span>
-<span class="fc bfc" id="L152" title="All 2 branches covered.">		if (end == i)</span>
-<span class="fc" id="L153">			return null;</span>
-<span class="fc" id="L154">		final int equal = skipSpaces(s, end);</span>
-<span class="fc bfc" id="L155" title="All 4 branches covered.">		if (equal &gt;= s.length() || s.charAt(equal) != '=')</span>
-<span class="fc" id="L156">			return null;</span>
+<span class="fc" id="L152">		final int i = afterBang(s);</span>
+<span class="fc bfc" id="L153" title="All 2 branches covered.">		if (i &lt; 0)</span>
+<span class="fc" id="L154">			return null;</span>
+<span class="fc" id="L155">		final int end = identifierEnd(s, i);</span>
+<span class="fc bfc" id="L156" title="All 2 branches covered.">		if (end == i)</span>
+<span class="fc" id="L157">			return null;</span>
+<span class="fc" id="L158">		final int equal = skipSpaces(s, end);</span>
+<span class="fc bfc" id="L159" title="All 4 branches covered.">		if (equal &gt;= s.length() || s.charAt(equal) != '=')</span>
+<span class="fc" id="L160">			return null;</span>
 		// &quot;!x == 1&quot; is a comparison
-<span class="pc bpc" id="L158" title="1 of 4 branches missed.">		if (equal + 1 &lt; s.length() &amp;&amp; s.charAt(equal + 1) == '=')</span>
-<span class="fc" id="L159">			return null;</span>
-<span class="fc" id="L160">		return s.substring(i, end);</span>
+<span class="pc bpc" id="L162" title="1 of 4 branches missed.">		if (equal + 1 &lt; s.length() &amp;&amp; s.charAt(equal + 1) == '=')</span>
+<span class="fc" id="L163">			return null;</span>
+<span class="fc" id="L164">		return s.substring(i, end);</span>
 	}
 
 
@@ -169,7 +173,7 @@ public final class PythonLine {
 	 * instance &quot;!define 4K(...)&quot;, whose name starts with a digit, or
 	 * &quot;!pragma teoz true&quot;, which the diagram reads).
 	 */
-<span class="fc" id="L172">	private static final Set&lt;String&gt; NOT_PYTHON_WORDS = Collections.unmodifiableSet(new HashSet&lt;&gt;(Arrays.asList(</span>
+<span class="fc" id="L176">	private static final Set&lt;String&gt; NOT_PYTHON_WORDS = Collections.unmodifiableSet(new HashSet&lt;&gt;(Arrays.asList(</span>
 			&quot;python&quot;, &quot;endpy&quot;, &quot;define&quot;, &quot;definelong&quot;, &quot;enddefinelong&quot;, &quot;undef&quot;, &quot;ifdef&quot;, &quot;ifndef&quot;, &quot;if&quot;, &quot;elseif&quot;,
 			&quot;else&quot;, &quot;endif&quot;, &quot;while&quot;, &quot;endwhile&quot;, &quot;foreach&quot;, &quot;endfor&quot;, &quot;function&quot;, &quot;procedure&quot;, &quot;unquoted&quot;, &quot;final&quot;,
 			&quot;end&quot;, &quot;endfunction&quot;, &quot;endprocedure&quot;, &quot;return&quot;, &quot;include&quot;, &quot;includeurl&quot;, &quot;include_many&quot;, &quot;include_once&quot;,
@@ -185,49 +189,49 @@ public final class PythonLine {
 	 * are excluded. To be tested after every legacy directive.
 	 */
 	public static boolean isStatementLine(String s) {
-<span class="fc" id="L188">		final int i = afterBang(s);</span>
-<span class="pc bpc" id="L189" title="1 of 4 branches missed.">		if (i &lt; 0 || i &gt;= s.length())</span>
-<span class="fc" id="L190">			return false;</span>
-<span class="fc" id="L191">		final char c = s.charAt(i);</span>
-<span class="fc bfc" id="L192" title="All 8 branches covered.">		if (c == '(' || c == '[' || (c &gt;= '0' &amp;&amp; c &lt;= '9'))</span>
-<span class="fc" id="L193">			return true;</span>
-<span class="fc bfc" id="L194" title="All 2 branches covered.">		if (isIdentifierStart(c) == false)</span>
-<span class="fc" id="L195">			return false;</span>
-<span class="fc" id="L196">		final String word = s.substring(i, identifierEnd(s, i));</span>
-<span class="fc bfc" id="L197" title="All 2 branches covered.">		return NOT_PYTHON_WORDS.contains(word) == false;</span>
+<span class="fc" id="L192">		final int i = afterBang(s);</span>
+<span class="pc bpc" id="L193" title="1 of 4 branches missed.">		if (i &lt; 0 || i &gt;= s.length())</span>
+<span class="fc" id="L194">			return false;</span>
+<span class="fc" id="L195">		final char c = s.charAt(i);</span>
+<span class="fc bfc" id="L196" title="All 8 branches covered.">		if (c == '(' || c == '[' || (c &gt;= '0' &amp;&amp; c &lt;= '9'))</span>
+<span class="fc" id="L197">			return true;</span>
+<span class="fc bfc" id="L198" title="All 2 branches covered.">		if (isIdentifierStart(c) == false)</span>
+<span class="fc" id="L199">			return false;</span>
+<span class="fc" id="L200">		final String word = s.substring(i, identifierEnd(s, i));</span>
+<span class="fc bfc" id="L201" title="All 2 branches covered.">		return NOT_PYTHON_WORDS.contains(word) == false;</span>
 	}
 
 	private static boolean endsWithColon(String s) {
-<span class="fc" id="L201">		int e = s.length();</span>
-<span class="pc bpc" id="L202" title="2 of 4 branches missed.">		while (e &gt; 0 &amp;&amp; Character.isWhitespace(s.charAt(e - 1)))</span>
-<span class="nc" id="L203">			e--;</span>
-<span class="pc bpc" id="L204" title="1 of 4 branches missed.">		return e &gt; 0 &amp;&amp; s.charAt(e - 1) == ':';</span>
+<span class="fc" id="L205">		int e = s.length();</span>
+<span class="pc bpc" id="L206" title="2 of 4 branches missed.">		while (e &gt; 0 &amp;&amp; Character.isWhitespace(s.charAt(e - 1)))</span>
+<span class="nc" id="L207">			e--;</span>
+<span class="pc bpc" id="L208" title="1 of 4 branches missed.">		return e &gt; 0 &amp;&amp; s.charAt(e - 1) == ':';</span>
 	}
 
 	/** Index of the first character after &quot;!&quot; (blanks before and after skipped), or -1. */
 	private static int afterBang(String s) {
-<span class="fc" id="L209">		int i = skipSpaces(s, 0);</span>
-<span class="pc bpc" id="L210" title="1 of 4 branches missed.">		if (i &gt;= s.length() || s.charAt(i) != '!')</span>
-<span class="fc" id="L211">			return -1;</span>
-<span class="fc" id="L212">		return skipSpaces(s, i + 1);</span>
+<span class="fc" id="L213">		int i = skipSpaces(s, 0);</span>
+<span class="pc bpc" id="L214" title="1 of 4 branches missed.">		if (i &gt;= s.length() || s.charAt(i) != '!')</span>
+<span class="fc" id="L215">			return -1;</span>
+<span class="fc" id="L216">		return skipSpaces(s, i + 1);</span>
 	}
 
 	private static int skipSpaces(String s, int i) {
-<span class="fc bfc" id="L216" title="All 4 branches covered.">		while (i &lt; s.length() &amp;&amp; Character.isWhitespace(s.charAt(i)))</span>
-<span class="fc" id="L217">			i++;</span>
-<span class="fc" id="L218">		return i;</span>
+<span class="fc bfc" id="L220" title="All 4 branches covered.">		while (i &lt; s.length() &amp;&amp; Character.isWhitespace(s.charAt(i)))</span>
+<span class="fc" id="L221">			i++;</span>
+<span class="fc" id="L222">		return i;</span>
 	}
 
 	private static boolean isIdentifierStart(char ch) {
-<span class="pc bpc" id="L222" title="1 of 6 branches missed.">		return Character.isLetter(ch) || ch == '_' || Character.isSurrogate(ch);</span>
+<span class="pc bpc" id="L226" title="1 of 6 branches missed.">		return Character.isLetter(ch) || ch == '_' || Character.isSurrogate(ch);</span>
 	}
 
 	private static int identifierEnd(String s, int i) {
-<span class="pc bpc" id="L226" title="1 of 4 branches missed.">		if (i &gt;= s.length() || isIdentifierStart(s.charAt(i)) == false)</span>
-<span class="fc" id="L227">			return i;</span>
-<span class="fc bfc" id="L228" title="All 4 branches covered.">		while (i &lt; s.length() &amp;&amp; TLineType.isLetterOrEmojiOrUnderscoreOrDigit(s.charAt(i)))</span>
-<span class="fc" id="L229">			i++;</span>
-<span class="fc" id="L230">		return i;</span>
+<span class="pc bpc" id="L230" title="1 of 4 branches missed.">		if (i &gt;= s.length() || isIdentifierStart(s.charAt(i)) == false)</span>
+<span class="fc" id="L231">			return i;</span>
+<span class="fc bfc" id="L232" title="All 4 branches covered.">		while (i &lt; s.length() &amp;&amp; TLineType.isLetterOrEmojiOrUnderscoreOrDigit(s.charAt(i)))</span>
+<span class="fc" id="L233">			i++;</span>
+<span class="fc" id="L234">		return i;</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

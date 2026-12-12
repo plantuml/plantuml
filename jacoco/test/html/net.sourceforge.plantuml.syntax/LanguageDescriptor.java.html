@@ -300,89 +300,90 @@ public class LanguageDescriptor {
 <span class="fc" id="L300">		preproc.add(&quot;!include&quot;);</span>
 <span class="fc" id="L301">		preproc.add(&quot;!includedef&quot;);</span>
 <span class="fc" id="L302">		preproc.add(&quot;!includesub&quot;);</span>
-<span class="fc" id="L303">		preproc.add(&quot;!local&quot;);</span>
-<span class="fc" id="L304">		preproc.add(&quot;!log&quot;);</span>
-<span class="fc" id="L305">		preproc.add(&quot;!option&quot;);</span>
-<span class="fc" id="L306">		preproc.add(&quot;!pragma&quot;);</span>
-<span class="fc" id="L307">		preproc.add(&quot;!procedure&quot;);</span>
-<span class="fc" id="L308">		preproc.add(&quot;!return&quot;);</span>
-<span class="fc" id="L309">		preproc.add(&quot;!startsub&quot;);</span>
-<span class="fc" id="L310">		preproc.add(&quot;!theme&quot;);</span>
-<span class="fc" id="L311">		preproc.add(&quot;!undef&quot;);</span>
-<span class="fc" id="L312">		preproc.add(&quot;!unquoted&quot;);</span>
-<span class="fc" id="L313">		preproc.add(&quot;!while&quot;);</span>
-<span class="fc" id="L314">	}</span>
+<span class="fc" id="L303">		preproc.add(&quot;!let&quot;);</span>
+<span class="fc" id="L304">		preproc.add(&quot;!local&quot;);</span>
+<span class="fc" id="L305">		preproc.add(&quot;!log&quot;);</span>
+<span class="fc" id="L306">		preproc.add(&quot;!option&quot;);</span>
+<span class="fc" id="L307">		preproc.add(&quot;!pragma&quot;);</span>
+<span class="fc" id="L308">		preproc.add(&quot;!procedure&quot;);</span>
+<span class="fc" id="L309">		preproc.add(&quot;!return&quot;);</span>
+<span class="fc" id="L310">		preproc.add(&quot;!startsub&quot;);</span>
+<span class="fc" id="L311">		preproc.add(&quot;!theme&quot;);</span>
+<span class="fc" id="L312">		preproc.add(&quot;!undef&quot;);</span>
+<span class="fc" id="L313">		preproc.add(&quot;!unquoted&quot;);</span>
+<span class="fc" id="L314">		preproc.add(&quot;!while&quot;);</span>
+<span class="fc" id="L315">	}</span>
 
 	private void addDirectivePair(String type) {
-<span class="fc" id="L317">		keyword.add(&quot;@start&quot; + type);</span>
-<span class="fc" id="L318">		keyword.add(&quot;@end&quot; + type);</span>
-<span class="fc" id="L319">	}</span>
+<span class="fc" id="L318">		keyword.add(&quot;@start&quot; + type);</span>
+<span class="fc" id="L319">		keyword.add(&quot;@end&quot; + type);</span>
+<span class="fc" id="L320">	}</span>
 
 	public Obfuscate getObfuscate() {
-<span class="fc" id="L322">		final Obfuscate result = new Obfuscate();</span>
-<span class="fc bfc" id="L323" title="All 2 branches covered.">		for (String s : type)</span>
-<span class="fc" id="L324">			result.addException(s);</span>
+<span class="fc" id="L323">		final Obfuscate result = new Obfuscate();</span>
+<span class="fc bfc" id="L324" title="All 2 branches covered.">		for (String s : type)</span>
+<span class="fc" id="L325">			result.addException(s);</span>
 
-<span class="fc bfc" id="L326" title="All 2 branches covered.">		for (String s : keyword)</span>
-<span class="fc" id="L327">			result.addException(s.replace(&quot;@&quot;, &quot;&quot;));</span>
+<span class="fc bfc" id="L327" title="All 2 branches covered.">		for (String s : keyword)</span>
+<span class="fc" id="L328">			result.addException(s.replace(&quot;@&quot;, &quot;&quot;));</span>
 
-<span class="fc bfc" id="L329" title="All 2 branches covered.">		for (String s : preproc)</span>
-<span class="fc" id="L330">			result.addException(s.substring(1));</span>
+<span class="fc bfc" id="L330" title="All 2 branches covered.">		for (String s : preproc)</span>
+<span class="fc" id="L331">			result.addException(s.substring(1));</span>
 
-<span class="fc bfc" id="L332" title="All 2 branches covered.">		for (String s : SkinParam.getPossibleValues())</span>
-<span class="fc" id="L333">			result.addException(s);</span>
+<span class="fc bfc" id="L333" title="All 2 branches covered.">		for (String s : SkinParam.getPossibleValues())</span>
+<span class="fc" id="L334">			result.addException(s);</span>
 
-<span class="fc bfc" id="L335" title="All 2 branches covered.">		for (String s : HColorSet.instance().names())</span>
-<span class="fc" id="L336">			result.addException(s);</span>
+<span class="fc bfc" id="L336" title="All 2 branches covered.">		for (String s : HColorSet.instance().names())</span>
+<span class="fc" id="L337">			result.addException(s);</span>
 
-<span class="fc" id="L338">		result.addException(&quot;o&quot;);</span>
-<span class="fc" id="L339">		return result;</span>
+<span class="fc" id="L339">		result.addException(&quot;o&quot;);</span>
+<span class="fc" id="L340">		return result;</span>
 	}
 
 	public void print(PrintStream ps) {
-<span class="fc" id="L343">		print(ps, &quot;type&quot;, type);</span>
-<span class="fc" id="L344">		print(ps, &quot;keyword&quot;, keyword);</span>
-<span class="fc" id="L345">		print(ps, &quot;preprocessor&quot;, preproc);</span>
-<span class="fc" id="L346">		print(ps, &quot;skinparameter&quot;, SkinParam.getPossibleValues());</span>
-<span class="fc" id="L347">		print(ps, &quot;color&quot;, HColorSet.instance().names());</span>
-<span class="fc" id="L348">		ps.println(&quot;;EOF&quot;);</span>
-<span class="fc" id="L349">	}</span>
+<span class="fc" id="L344">		print(ps, &quot;type&quot;, type);</span>
+<span class="fc" id="L345">		print(ps, &quot;keyword&quot;, keyword);</span>
+<span class="fc" id="L346">		print(ps, &quot;preprocessor&quot;, preproc);</span>
+<span class="fc" id="L347">		print(ps, &quot;skinparameter&quot;, SkinParam.getPossibleValues());</span>
+<span class="fc" id="L348">		print(ps, &quot;color&quot;, HColorSet.instance().names());</span>
+<span class="fc" id="L349">		ps.println(&quot;;EOF&quot;);</span>
+<span class="fc" id="L350">	}</span>
 
 	private static void print(PrintStream ps, String name, Collection&lt;String&gt; data) {
-<span class="fc" id="L352">		ps.println(&quot;;&quot; + name);</span>
-<span class="fc" id="L353">		ps.println(&quot;;&quot; + data.size());</span>
-<span class="fc bfc" id="L354" title="All 2 branches covered.">		for (String k : data)</span>
-<span class="fc" id="L355">			ps.println(k);</span>
+<span class="fc" id="L353">		ps.println(&quot;;&quot; + name);</span>
+<span class="fc" id="L354">		ps.println(&quot;;&quot; + data.size());</span>
+<span class="fc bfc" id="L355" title="All 2 branches covered.">		for (String k : data)</span>
+<span class="fc" id="L356">			ps.println(k);</span>
 
-<span class="fc" id="L357">		ps.println();</span>
-<span class="fc" id="L358">	}</span>
+<span class="fc" id="L358">		ps.println();</span>
+<span class="fc" id="L359">	}</span>
 
 	public final Set&lt;String&gt; getType() {
-<span class="nc" id="L361">		return MyCollections.unmodifiableSet(type);</span>
+<span class="nc" id="L362">		return MyCollections.unmodifiableSet(type);</span>
 	}
 
 	public final Set&lt;String&gt; getKeyword() {
-<span class="nc" id="L365">		return MyCollections.unmodifiableSet(keyword);</span>
+<span class="nc" id="L366">		return MyCollections.unmodifiableSet(keyword);</span>
 	}
 
 	public final Set&lt;String&gt; getPreproc() {
-<span class="nc" id="L369">		return MyCollections.unmodifiableSet(preproc);</span>
+<span class="nc" id="L370">		return MyCollections.unmodifiableSet(preproc);</span>
 	}
 
 	public static void main(String[] args) {
-<span class="nc" id="L373">		LanguageDescriptor languageDescriptor = new LanguageDescriptor();</span>
-<span class="nc bnc" id="L374" title="All 2 branches missed.">		for (String s : languageDescriptor.type) {</span>
-<span class="nc" id="L375">			System.out.print(s);</span>
-<span class="nc" id="L376">			System.out.print(&quot;|&quot;);</span>
-<span class="nc" id="L377">		}</span>
-<span class="nc" id="L378">		System.out.println();</span>
-<span class="nc bnc" id="L379" title="All 2 branches missed.">		for (String s : languageDescriptor.keyword) {</span>
-<span class="nc bnc" id="L380" title="All 2 branches missed.">			if (s.startsWith(&quot;@&quot;))</span>
-<span class="nc" id="L381">				continue;</span>
-<span class="nc" id="L382">			System.out.print(s);</span>
-<span class="nc" id="L383">			System.out.print(&quot;|&quot;);</span>
-<span class="nc" id="L384">		}</span>
-<span class="nc" id="L385">	}</span>
+<span class="nc" id="L374">		LanguageDescriptor languageDescriptor = new LanguageDescriptor();</span>
+<span class="nc bnc" id="L375" title="All 2 branches missed.">		for (String s : languageDescriptor.type) {</span>
+<span class="nc" id="L376">			System.out.print(s);</span>
+<span class="nc" id="L377">			System.out.print(&quot;|&quot;);</span>
+<span class="nc" id="L378">		}</span>
+<span class="nc" id="L379">		System.out.println();</span>
+<span class="nc bnc" id="L380" title="All 2 branches missed.">		for (String s : languageDescriptor.keyword) {</span>
+<span class="nc bnc" id="L381" title="All 2 branches missed.">			if (s.startsWith(&quot;@&quot;))</span>
+<span class="nc" id="L382">				continue;</span>
+<span class="nc" id="L383">			System.out.print(s);</span>
+<span class="nc" id="L384">			System.out.print(&quot;|&quot;);</span>
+<span class="nc" id="L385">		}</span>
+<span class="nc" id="L386">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

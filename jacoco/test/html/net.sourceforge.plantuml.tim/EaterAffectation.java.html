@@ -49,32 +49,43 @@ public class EaterAffectation extends Eater {
 <span class="fc" id="L49">		checkAndEatChar(&quot;!&quot;);</span>
 <span class="fc" id="L50">		skipSpaces();</span>
 <span class="fc" id="L51">		String varname = eatAndGetVarname();</span>
-<span class="fc" id="L52">		TVariableScope scope = TVariableScope.lazzyParse(varname);</span>
-<span class="fc bfc" id="L53" title="All 2 branches covered.">		if (scope != null) {</span>
-<span class="fc" id="L54">			skipSpaces();</span>
-<span class="pc bpc" id="L55" title="2 of 4 branches missed.">			if (peekChar() == '?' || peekChar() == '=') {</span>
+		// &quot;!let name = value&quot;: a variable of the legacy preprocessor, written without
+		// &quot;$&quot; on purpose, so neither a Python line nor a deprecated syntax
+<span class="fc" id="L54">		boolean let = false;</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">		if (varname.equals(&quot;let&quot;)) {</span>
+<span class="fc" id="L56">			skipSpaces();</span>
+<span class="pc bpc" id="L57" title="2 of 4 branches missed.">			if (peekChar() != '?' &amp;&amp; peekChar() != '=') {</span>
+<span class="fc" id="L58">				let = true;</span>
+<span class="fc" id="L59">				varname = eatAndGetVarname();</span>
+			}
+		}
+<span class="fc bfc" id="L62" title="All 2 branches covered.">		TVariableScope scope = let ? null : TVariableScope.lazzyParse(varname);</span>
+<span class="fc bfc" id="L63" title="All 2 branches covered.">		if (scope != null) {</span>
+<span class="fc" id="L64">			skipSpaces();</span>
+<span class="pc bpc" id="L65" title="2 of 4 branches missed.">			if (peekChar() == '?' || peekChar() == '=') {</span>
 				// The variable itself is &quot;local&quot; or &quot;global&quot;, which is not a good idea by the
 				// way
-<span class="nc" id="L58">				scope = null;</span>
+<span class="nc" id="L68">				scope = null;</span>
 			} else
-<span class="fc" id="L60">				varname = eatAndGetVarname();</span>
+<span class="fc" id="L70">				varname = eatAndGetVarname();</span>
 		}
-<span class="fc" id="L62">		checkVariableStartsWithDollar(context, varname);</span>
-<span class="fc" id="L63">		skipSpaces();</span>
-<span class="fc" id="L64">		boolean conditional = false;</span>
-<span class="fc bfc" id="L65" title="All 2 branches covered.">		if (peekChar() == '?') {</span>
-<span class="fc" id="L66">			checkAndEatChar('?');</span>
-<span class="fc" id="L67">			conditional = true;</span>
-		}
-<span class="fc" id="L69">		checkAndEatChar('=');</span>
-<span class="fc bfc" id="L70" title="All 2 branches covered.">		if (conditional)</span>
-<span class="fc bfc" id="L71" title="All 2 branches covered.">			if (memory.getVariable(varname) != null)</span>
-<span class="fc" id="L72">				return;</span>
-
+<span class="fc bfc" id="L72" title="All 2 branches covered.">		if (let == false)</span>
+<span class="fc" id="L73">			checkVariableStartsWithDollar(context, varname);</span>
 <span class="fc" id="L74">		skipSpaces();</span>
-<span class="fc" id="L75">		final TValue value = eatExpression(context, memory);</span>
-<span class="fc" id="L76">		memory.putVariable(varname, value, scope, getStringLocated());</span>
-<span class="fc" id="L77">	}</span>
+<span class="fc" id="L75">		boolean conditional = false;</span>
+<span class="fc bfc" id="L76" title="All 2 branches covered.">		if (peekChar() == '?') {</span>
+<span class="fc" id="L77">			checkAndEatChar('?');</span>
+<span class="fc" id="L78">			conditional = true;</span>
+		}
+<span class="fc" id="L80">		checkAndEatChar('=');</span>
+<span class="fc bfc" id="L81" title="All 2 branches covered.">		if (conditional)</span>
+<span class="fc bfc" id="L82" title="All 2 branches covered.">			if (memory.getVariable(varname) != null)</span>
+<span class="fc" id="L83">				return;</span>
+
+<span class="fc" id="L85">		skipSpaces();</span>
+<span class="fc" id="L86">		final TValue value = eatExpression(context, memory);</span>
+<span class="fc" id="L87">		memory.putVariable(varname, value, scope, getStringLocated());</span>
+<span class="fc" id="L88">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
