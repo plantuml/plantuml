@@ -77,207 +77,210 @@ import net.sourceforge.plantuml.utils.LineLocation;
 <span class="fc" id="L77">			return true;</span>
 
 <span class="fc" id="L79">		final Entity existing = code.getData();</span>
-<span class="fc bfc" id="L80" title="All 2 branches covered.">		if (getCurrentGroup().getGroupType() == GroupType.CONCURRENT_STATE</span>
-<span class="pc bpc" id="L81" title="1 of 2 branches missed.">				&amp;&amp; getCurrentGroup() != existing.getParentContainer())</span>
-<span class="nc" id="L82">			return false;</span>
+		// Inside a region, a state nested in a composite state of the same region
+		// is still in that region: compare with the closest region, as
+		// checkFinalError does, not only with the direct parent.
+<span class="fc bfc" id="L83" title="All 2 branches covered.">		if (getCurrentGroup().getGroupType() == GroupType.CONCURRENT_STATE</span>
+<span class="pc bpc" id="L84" title="1 of 2 branches missed.">				&amp;&amp; getCurrentGroup() != getGroupParentIfItIsConcurrentState(existing))</span>
+<span class="nc" id="L85">			return false;</span>
 
-<span class="pc bpc" id="L84" title="1 of 2 branches missed.">		if (existing.getParentContainer() != null</span>
-<span class="fc bfc" id="L85" title="All 2 branches covered.">				&amp;&amp; existing.getParentContainer().getGroupType() == GroupType.CONCURRENT_STATE</span>
-<span class="pc bpc" id="L86" title="1 of 2 branches missed.">				&amp;&amp; getCurrentGroup() != existing.getParentContainer())</span>
-<span class="nc" id="L87">			return false;</span>
+<span class="pc bpc" id="L87" title="1 of 2 branches missed.">		if (existing.getParentContainer() != null</span>
+<span class="fc bfc" id="L88" title="All 2 branches covered.">				&amp;&amp; existing.getParentContainer().getGroupType() == GroupType.CONCURRENT_STATE</span>
+<span class="pc bpc" id="L89" title="1 of 2 branches missed.">				&amp;&amp; getCurrentGroup() != existing.getParentContainer())</span>
+<span class="nc" id="L90">			return false;</span>
 
-<span class="fc" id="L89">		return true;</span>
+<span class="fc" id="L92">		return true;</span>
 	}
 
 	public Entity getStart(LineLocation location) {
-<span class="fc" id="L93">		final Entity g = getCurrentGroup();</span>
-<span class="fc bfc" id="L94" title="All 2 branches covered.">		if (g.isRoot()) {</span>
-<span class="fc" id="L95">			final String idShort = &quot;*start*&quot;;</span>
-<span class="fc" id="L96">			final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
-<span class="pc bpc" id="L97" title="1 of 2 branches missed.">			if (quark.getData() == null)</span>
-<span class="fc" id="L98">				reallyCreateLeaf(location, quark, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.CIRCLE_START,</span>
+<span class="fc" id="L96">		final Entity g = getCurrentGroup();</span>
+<span class="fc bfc" id="L97" title="All 2 branches covered.">		if (g.isRoot()) {</span>
+<span class="fc" id="L98">			final String idShort = &quot;*start*&quot;;</span>
+<span class="fc" id="L99">			final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
+<span class="pc bpc" id="L100" title="1 of 2 branches missed.">			if (quark.getData() == null)</span>
+<span class="fc" id="L101">				reallyCreateLeaf(location, quark, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.CIRCLE_START,</span>
 						null);
-<span class="fc" id="L100">			return quark.getData();</span>
+<span class="fc" id="L103">			return quark.getData();</span>
 		}
-<span class="fc" id="L102">		final String idShort = &quot;*start*&quot; + g.getName();</span>
-<span class="fc" id="L103">		final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
-<span class="pc bpc" id="L104" title="1 of 2 branches missed.">		if (quark.getData() == null)</span>
-<span class="fc" id="L105">			reallyCreateLeaf(location, quark, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.CIRCLE_START, null);</span>
-<span class="fc" id="L106">		return quark.getData();</span>
+<span class="fc" id="L105">		final String idShort = &quot;*start*&quot; + g.getName();</span>
+<span class="fc" id="L106">		final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
+<span class="pc bpc" id="L107" title="1 of 2 branches missed.">		if (quark.getData() == null)</span>
+<span class="fc" id="L108">			reallyCreateLeaf(location, quark, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.CIRCLE_START, null);</span>
+<span class="fc" id="L109">		return quark.getData();</span>
 	}
 
 	public Entity getEnd(LineLocation location) {
-<span class="fc" id="L110">		final Entity p = getCurrentGroup();</span>
-<span class="fc bfc" id="L111" title="All 2 branches covered.">		if (p.isRoot()) {</span>
-<span class="fc" id="L112">			final String idShort = &quot;*end*&quot;;</span>
-<span class="fc" id="L113">			final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
-<span class="fc bfc" id="L114" title="All 2 branches covered.">			if (quark.getData() == null)</span>
-<span class="fc" id="L115">				reallyCreateLeaf(location, quark, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.CIRCLE_END, null);</span>
-<span class="fc" id="L116">			return quark.getData();</span>
+<span class="fc" id="L113">		final Entity p = getCurrentGroup();</span>
+<span class="fc bfc" id="L114" title="All 2 branches covered.">		if (p.isRoot()) {</span>
+<span class="fc" id="L115">			final String idShort = &quot;*end*&quot;;</span>
+<span class="fc" id="L116">			final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
+<span class="fc bfc" id="L117" title="All 2 branches covered.">			if (quark.getData() == null)</span>
+<span class="fc" id="L118">				reallyCreateLeaf(location, quark, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.CIRCLE_END, null);</span>
+<span class="fc" id="L119">			return quark.getData();</span>
 		}
-<span class="fc" id="L118">		final String idShort = &quot;*end*&quot; + p.getName();</span>
-<span class="fc" id="L119">		final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
-<span class="pc bpc" id="L120" title="1 of 2 branches missed.">		if (quark.getData() == null)</span>
-<span class="fc" id="L121">			reallyCreateLeaf(location, quark, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.CIRCLE_END, null);</span>
-<span class="fc" id="L122">		return quark.getData();</span>
+<span class="fc" id="L121">		final String idShort = &quot;*end*&quot; + p.getName();</span>
+<span class="fc" id="L122">		final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
+<span class="pc bpc" id="L123" title="1 of 2 branches missed.">		if (quark.getData() == null)</span>
+<span class="fc" id="L124">			reallyCreateLeaf(location, quark, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.CIRCLE_END, null);</span>
+<span class="fc" id="L125">		return quark.getData();</span>
 	}
 
 	public Entity getHistorical(LineLocation location) {
-<span class="fc" id="L126">		final Entity g = getCurrentGroup();</span>
-<span class="fc bfc" id="L127" title="All 2 branches covered.">		if (g.isRoot()) {</span>
-<span class="fc" id="L128">			final String idShort = &quot;*historical*&quot;;</span>
-<span class="fc" id="L129">			final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
-<span class="pc bpc" id="L130" title="1 of 2 branches missed.">			if (quark.getData() == null)</span>
-<span class="fc" id="L131">				reallyCreateLeaf(location, quark, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.PSEUDO_STATE,</span>
+<span class="fc" id="L129">		final Entity g = getCurrentGroup();</span>
+<span class="fc bfc" id="L130" title="All 2 branches covered.">		if (g.isRoot()) {</span>
+<span class="fc" id="L131">			final String idShort = &quot;*historical*&quot;;</span>
+<span class="fc" id="L132">			final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
+<span class="pc bpc" id="L133" title="1 of 2 branches missed.">			if (quark.getData() == null)</span>
+<span class="fc" id="L134">				reallyCreateLeaf(location, quark, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.PSEUDO_STATE,</span>
 						null);
-<span class="fc" id="L133">			return quark.getData();</span>
+<span class="fc" id="L136">			return quark.getData();</span>
 		}
-<span class="fc" id="L135">		final String idShort = &quot;*historical*&quot; + g.getName();</span>
-<span class="fc" id="L136">		final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
-<span class="pc bpc" id="L137" title="1 of 2 branches missed.">		if (quark.getData() == null)</span>
-<span class="fc" id="L138">			reallyCreateLeaf(location, quark, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.PSEUDO_STATE, null);</span>
-<span class="fc" id="L139">		return quark.getData();</span>
+<span class="fc" id="L138">		final String idShort = &quot;*historical*&quot; + g.getName();</span>
+<span class="fc" id="L139">		final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
+<span class="pc bpc" id="L140" title="1 of 2 branches missed.">		if (quark.getData() == null)</span>
+<span class="fc" id="L141">			reallyCreateLeaf(location, quark, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.PSEUDO_STATE, null);</span>
+<span class="fc" id="L142">		return quark.getData();</span>
 	}
 
 	public Entity getHistorical(LineLocation location, String idShort) {
-<span class="nc" id="L143">		final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
-<span class="nc" id="L144">		gotoGroup(location, quark, Display.getWithNewlines(quark), GroupType.STATE);</span>
-<span class="nc" id="L145">		final Entity g = getCurrentGroup();</span>
-<span class="nc" id="L146">		final String tmp = &quot;*historical*&quot; + g.getName();</span>
-<span class="nc" id="L147">		final Quark&lt;Entity&gt; ident = quarkInContext(true, tmp);</span>
+<span class="nc" id="L146">		final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
+<span class="nc" id="L147">		gotoGroup(location, quark, Display.getWithNewlines(quark), GroupType.STATE);</span>
+<span class="nc" id="L148">		final Entity g = getCurrentGroup();</span>
+<span class="nc" id="L149">		final String tmp = &quot;*historical*&quot; + g.getName();</span>
+<span class="nc" id="L150">		final Quark&lt;Entity&gt; ident = quarkInContext(true, tmp);</span>
 		final Entity result;
-<span class="nc bnc" id="L149" title="All 2 branches missed.">		if (ident.getData() == null)</span>
-<span class="nc" id="L150">			result = reallyCreateLeaf(location, ident, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.PSEUDO_STATE,</span>
+<span class="nc bnc" id="L152" title="All 2 branches missed.">		if (ident.getData() == null)</span>
+<span class="nc" id="L153">			result = reallyCreateLeaf(location, ident, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.PSEUDO_STATE,</span>
 					null);
 		else
-<span class="nc" id="L153">			result = ident.getData();</span>
-<span class="nc" id="L154">		endGroup();</span>
-<span class="nc" id="L155">		return result;</span>
+<span class="nc" id="L156">			result = ident.getData();</span>
+<span class="nc" id="L157">		endGroup();</span>
+<span class="nc" id="L158">		return result;</span>
 	}
 
 	public Entity getDeepHistory(LineLocation location) {
-<span class="fc" id="L159">		final Entity g = getCurrentGroup();</span>
-<span class="pc bpc" id="L160" title="1 of 2 branches missed.">		if (g.isRoot()) {</span>
-<span class="fc" id="L161">			final String idShort = &quot;*deephistory*&quot;;</span>
-<span class="fc" id="L162">			final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
-<span class="pc bpc" id="L163" title="1 of 2 branches missed.">			if (quark.getData() == null)</span>
-<span class="fc" id="L164">				reallyCreateLeaf(location, quark, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.DEEP_HISTORY,</span>
+<span class="fc" id="L162">		final Entity g = getCurrentGroup();</span>
+<span class="pc bpc" id="L163" title="1 of 2 branches missed.">		if (g.isRoot()) {</span>
+<span class="fc" id="L164">			final String idShort = &quot;*deephistory*&quot;;</span>
+<span class="fc" id="L165">			final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
+<span class="pc bpc" id="L166" title="1 of 2 branches missed.">			if (quark.getData() == null)</span>
+<span class="fc" id="L167">				reallyCreateLeaf(location, quark, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.DEEP_HISTORY,</span>
 						null);
-<span class="fc" id="L166">			return quark.getData();</span>
+<span class="fc" id="L169">			return quark.getData();</span>
 		}
 
-<span class="nc" id="L169">		final String idShort = &quot;*deephistory*&quot; + g.getName();</span>
-<span class="nc" id="L170">		final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
-<span class="nc bnc" id="L171" title="All 2 branches missed.">		if (quark.getData() == null)</span>
-<span class="nc" id="L172">			reallyCreateLeaf(location, quark, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.DEEP_HISTORY, null);</span>
-<span class="nc" id="L173">		return quark.getData();</span>
+<span class="nc" id="L172">		final String idShort = &quot;*deephistory*&quot; + g.getName();</span>
+<span class="nc" id="L173">		final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
+<span class="nc bnc" id="L174" title="All 2 branches missed.">		if (quark.getData() == null)</span>
+<span class="nc" id="L175">			reallyCreateLeaf(location, quark, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.DEEP_HISTORY, null);</span>
+<span class="nc" id="L176">		return quark.getData();</span>
 
 	}
 
 	public Entity getDeepHistory(LineLocation location, String idShort) {
-<span class="nc" id="L178">		final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
+<span class="nc" id="L181">		final Quark&lt;Entity&gt; quark = quarkInContext(true, cleanId(idShort));</span>
 
-<span class="nc" id="L180">		gotoGroup(location, quark, Display.getWithNewlines(quark), GroupType.STATE);</span>
-<span class="nc" id="L181">		final Entity g = getCurrentGroup();</span>
-<span class="nc" id="L182">		final String tmp = &quot;*deephistory*&quot; + g.getName();</span>
-<span class="nc" id="L183">		final Quark&lt;Entity&gt; ident = quarkInContext(true, cleanId(tmp));</span>
+<span class="nc" id="L183">		gotoGroup(location, quark, Display.getWithNewlines(quark), GroupType.STATE);</span>
+<span class="nc" id="L184">		final Entity g = getCurrentGroup();</span>
+<span class="nc" id="L185">		final String tmp = &quot;*deephistory*&quot; + g.getName();</span>
+<span class="nc" id="L186">		final Quark&lt;Entity&gt; ident = quarkInContext(true, cleanId(tmp));</span>
 		final Entity result;
-<span class="nc bnc" id="L185" title="All 2 branches missed.">		if (ident.getData() == null)</span>
-<span class="nc" id="L186">			result = reallyCreateLeaf(location, ident, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.DEEP_HISTORY,</span>
+<span class="nc bnc" id="L188" title="All 2 branches missed.">		if (ident.getData() == null)</span>
+<span class="nc" id="L189">			result = reallyCreateLeaf(location, ident, Display.getWithNewlines(getPragma(), &quot;&quot;), LeafType.DEEP_HISTORY,</span>
 					null);
 		else
-<span class="nc" id="L189">			result = ident.getData();</span>
-<span class="nc" id="L190">		endGroup();</span>
-<span class="nc" id="L191">		return result;</span>
+<span class="nc" id="L192">			result = ident.getData();</span>
+<span class="nc" id="L193">		endGroup();</span>
+<span class="nc" id="L194">		return result;</span>
 	}
 
 	public boolean concurrentState(LineLocation location, char direction, ParserPass currentPass) {
-<span class="fc" id="L195">		final Entity cur = getCurrentGroup();</span>
-<span class="fc" id="L196">		getCurrentGroup().setConcurrentSeparator(direction);</span>
+<span class="fc" id="L198">		final Entity cur = getCurrentGroup();</span>
+<span class="fc" id="L199">		getCurrentGroup().setConcurrentSeparator(direction);</span>
 
-<span class="fc bfc" id="L198" title="All 2 branches covered.">		if (cur.getGroupType() == GroupType.CONCURRENT_STATE)</span>
-<span class="fc" id="L199">			super.endGroup();</span>
+<span class="fc bfc" id="L201" title="All 2 branches covered.">		if (cur.getGroupType() == GroupType.CONCURRENT_STATE)</span>
+<span class="fc" id="L202">			super.endGroup();</span>
 
-<span class="fc" id="L201">		final String tmp1 = this.getUniqueSequence2(CONCURRENT_PREFIX);</span>
-<span class="fc" id="L202">		final Quark&lt;Entity&gt; ident1 = quarkInContext(true, cleanId(tmp1));</span>
+<span class="fc" id="L204">		final String tmp1 = this.getUniqueSequence2(CONCURRENT_PREFIX);</span>
+<span class="fc" id="L205">		final Quark&lt;Entity&gt; ident1 = quarkInContext(true, cleanId(tmp1));</span>
 
-<span class="fc" id="L204">		gotoGroup(location, ident1, Display.create(&quot;&quot;), GroupType.CONCURRENT_STATE);</span>
-<span class="fc" id="L205">		getCurrentGroup().setConcurrentSeparator(direction);</span>
+<span class="fc" id="L207">		gotoGroup(location, ident1, Display.create(&quot;&quot;), GroupType.CONCURRENT_STATE);</span>
+<span class="fc" id="L208">		getCurrentGroup().setConcurrentSeparator(direction);</span>
 
-<span class="fc" id="L207">		return true;</span>
+<span class="fc" id="L210">		return true;</span>
 	}
 
 	@Override
 	public boolean endGroup() {
-<span class="fc" id="L212">		final Entity cur = getCurrentGroup();</span>
-<span class="fc bfc" id="L213" title="All 2 branches covered.">		if (cur.getGroupType() == GroupType.CONCURRENT_STATE)</span>
-<span class="fc" id="L214">			super.endGroup();</span>
+<span class="fc" id="L215">		final Entity cur = getCurrentGroup();</span>
+<span class="fc bfc" id="L216" title="All 2 branches covered.">		if (cur.getGroupType() == GroupType.CONCURRENT_STATE)</span>
+<span class="fc" id="L217">			super.endGroup();</span>
 
-<span class="fc" id="L216">		return super.endGroup();</span>
+<span class="fc" id="L219">		return super.endGroup();</span>
 	}
 
-<span class="fc" id="L219">	private boolean hideEmptyDescription = false;</span>
+<span class="fc" id="L222">	private boolean hideEmptyDescription = false;</span>
 
 	@Override
 	public final void setHideEmptyDescription(boolean hideEmptyDescription) {
-<span class="fc" id="L223">		this.hideEmptyDescription = hideEmptyDescription;</span>
-<span class="fc" id="L224">	}</span>
+<span class="fc" id="L226">		this.hideEmptyDescription = hideEmptyDescription;</span>
+<span class="fc" id="L227">	}</span>
 
 	@Override
 	public final boolean isHideEmptyDescriptionForState() {
-<span class="fc" id="L228">		return hideEmptyDescription;</span>
+<span class="fc" id="L231">		return hideEmptyDescription;</span>
 	}
 
 	@Override
 	public String checkFinalError() {
-<span class="fc bfc" id="L233" title="All 2 branches covered.">		for (Link link : this.getLinks()) {</span>
-<span class="fc" id="L234">			final Entity parent1 = getGroupParentIfItIsConcurrentState(link.getEntity1());</span>
-<span class="fc" id="L235">			final Entity parent2 = getGroupParentIfItIsConcurrentState(link.getEntity2());</span>
-<span class="pc bpc" id="L236" title="1 of 2 branches missed.">			if (isCompatible(parent1, parent2) == false)</span>
-<span class="nc" id="L237">				return &quot;State within concurrent state cannot be linked out of this concurrent state (between &quot;</span>
-<span class="nc" id="L238">						+ link.getEntity1().getName() + &quot; and &quot; + link.getEntity2().getName() + &quot;)&quot;;</span>
+<span class="fc bfc" id="L236" title="All 2 branches covered.">		for (Link link : this.getLinks()) {</span>
+<span class="fc" id="L237">			final Entity parent1 = getGroupParentIfItIsConcurrentState(link.getEntity1());</span>
+<span class="fc" id="L238">			final Entity parent2 = getGroupParentIfItIsConcurrentState(link.getEntity2());</span>
+<span class="pc bpc" id="L239" title="1 of 2 branches missed.">			if (isCompatible(parent1, parent2) == false)</span>
+<span class="nc" id="L240">				return &quot;State within concurrent state cannot be linked out of this concurrent state (between &quot;</span>
+<span class="nc" id="L241">						+ link.getEntity1().getName() + &quot; and &quot; + link.getEntity2().getName() + &quot;)&quot;;</span>
 
-<span class="fc" id="L240">		}</span>
-<span class="fc" id="L241">		return super.checkFinalError();</span>
+<span class="fc" id="L243">		}</span>
+<span class="fc" id="L244">		return super.checkFinalError();</span>
 	}
 
 	private static boolean isCompatible(Entity parent1, Entity parent2) {
-<span class="pc bpc" id="L245" title="1 of 4 branches missed.">		if (parent1 == null &amp;&amp; parent2 == null)</span>
-<span class="fc" id="L246">			return true;</span>
+<span class="pc bpc" id="L248" title="1 of 4 branches missed.">		if (parent1 == null &amp;&amp; parent2 == null)</span>
+<span class="fc" id="L249">			return true;</span>
 
-<span class="pc bpc" id="L248" title="3 of 6 branches missed.">		if (parent1 != null ^ parent2 != null)</span>
-<span class="nc" id="L249">			return false;</span>
+<span class="pc bpc" id="L251" title="3 of 6 branches missed.">		if (parent1 != null ^ parent2 != null)</span>
+<span class="nc" id="L252">			return false;</span>
 
-<span class="pc bpc" id="L251" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
-<span class="pc bpc" id="L252" title="2 of 4 branches missed.">			assert parent1 != null &amp;&amp; parent2 != null;</span>
-<span class="pc bpc" id="L253" title="1 of 2 branches missed.">		return parent1 == parent2;</span>
+<span class="pc bpc" id="L254" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
+<span class="pc bpc" id="L255" title="2 of 4 branches missed.">			assert parent1 != null &amp;&amp; parent2 != null;</span>
+<span class="pc bpc" id="L256" title="1 of 2 branches missed.">		return parent1 == parent2;</span>
 	}
 
 	private static Entity getGroupParentIfItIsConcurrentState(Entity ent) {
-<span class="fc" id="L257">		Entity parent = ent.getParentContainer();</span>
-<span class="fc bfc" id="L258" title="All 2 branches covered.">		while (parent != null) {</span>
-<span class="fc bfc" id="L259" title="All 2 branches covered.">			if (parent.getGroupType() == GroupType.CONCURRENT_STATE)</span>
-<span class="fc" id="L260">				return parent;</span>
+<span class="fc" id="L260">		Entity parent = ent.getParentContainer();</span>
+<span class="fc bfc" id="L261" title="All 2 branches covered.">		while (parent != null) {</span>
+<span class="fc bfc" id="L262" title="All 2 branches covered.">			if (parent.getGroupType() == GroupType.CONCURRENT_STATE)</span>
+<span class="fc" id="L263">				return parent;</span>
 
-<span class="fc" id="L262">			parent = parent.getParentContainer();</span>
+<span class="fc" id="L265">			parent = parent.getParentContainer();</span>
 		}
-<span class="fc" id="L264">		return null;</span>
+<span class="fc" id="L267">		return null;</span>
 
 	}
 
 	public void ensureParentState(LineLocation location, Quark&lt;Entity&gt; current) {
-<span class="pc bpc" id="L269" title="1 of 2 branches missed.">		while (current != null) {</span>
-<span class="fc" id="L270">			final Quark&lt;Entity&gt; parent = current.getParent();</span>
+<span class="pc bpc" id="L272" title="1 of 2 branches missed.">		while (current != null) {</span>
+<span class="fc" id="L273">			final Quark&lt;Entity&gt; parent = current.getParent();</span>
 
-<span class="pc bpc" id="L272" title="1 of 4 branches missed.">			if (parent == null || parent.getData() != null)</span>
-<span class="fc" id="L273">				return;</span>
+<span class="pc bpc" id="L275" title="1 of 4 branches missed.">			if (parent == null || parent.getData() != null)</span>
+<span class="fc" id="L276">				return;</span>
 
-<span class="fc" id="L275">			final Entity parentGroup = this.createGroup(location, parent, GroupType.STATE);</span>
-<span class="fc" id="L276">			parentGroup.setDisplay(Display.getWithNewlines(parent));</span>
+<span class="fc" id="L278">			final Entity parentGroup = this.createGroup(location, parent, GroupType.STATE);</span>
+<span class="fc" id="L279">			parentGroup.setDisplay(Display.getWithNewlines(parent));</span>
 
-<span class="fc" id="L278">			current = parent;</span>
-<span class="fc" id="L279">		}</span>
-<span class="nc" id="L280">	}</span>
+<span class="fc" id="L281">			current = parent;</span>
+<span class="fc" id="L282">		}</span>
+<span class="nc" id="L283">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
