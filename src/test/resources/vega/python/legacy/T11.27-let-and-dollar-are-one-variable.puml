@@ -1,0 +1,16 @@
+---
+output: preproc
+---
+@startuml
+' "!let X" and "$X" are the same variable: "!$X ?= 0" does not override it,
+' as a stdlib file declaring "!global $X ?= 0" would not.
+' EXPECT (preproc):
+' Alice -> Bob : 7
+' Alice -> Bob : exists
+!let X = 7
+!$X ?= 0
+Alice -> Bob : %get_variable_value("$X")
+!if %variable_exists("$X")
+Alice -> Bob : exists
+!endif
+@enduml

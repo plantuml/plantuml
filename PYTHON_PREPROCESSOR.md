@@ -381,7 +381,8 @@ The rules are applied in this order:
 2. **`!{...`**: a line that starts with an interpolation is a text line
    (`!{a} -> !{b} : call`).
 3. **Legacy assignments** are legacy: `!$x = 1` (with the `$`), `!x ?= 1`,
-   `!local $x = 1`, `!global $x = 1`, and `!define` / `!definelong`.
+   `!local $x = 1`, `!global $x = 1`, `!let x = 1`, and `!define` /
+   `!definelong`.
 4. **Python keywords** make a Python line: `def`, `class`, `for`, `try`,
    `except`, `elif`, `pass`, `lambda`, `del`, `raise`, `global`, `nonlocal`,
    `break`, `continue`; and a decorator line, `!@macro`.
@@ -441,6 +442,16 @@ Consequences worth knowing:
   without `$`, it gives a deprecation warning. Otherwise the line is a Python
   assignment. Write `!$t = ...` for a legacy variable in a diagram that uses
   Python.
+- **`!let`: a legacy variable without `$`, whatever the lines around it.**
+  `!let name = value` (and `!let name ?= value`) is always the legacy
+  assignment, never a Python line, and gives no deprecation warning: the name is
+  written without `$` on purpose. This is the form for a setting that a library
+  reads only in its directives, for instance `!let ROUNDED_STYLE = 1` before
+  `!include <C4/C4_Container>`, where `!ROUNDED_STYLE = 1` would be a Python
+  assignment because the name is not a word of a text line. `!let` assigns as
+  `!$name = value` does, and `name` and `$name` are the same variable in the
+  expressions (`!if`, `?=`, `%variable_exists`, ...). `!let = 3` alone assigns
+  the Python variable `let`.
 
 ## 7. Python and the legacy preprocessor
 

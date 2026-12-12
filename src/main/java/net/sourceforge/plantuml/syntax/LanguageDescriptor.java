@@ -300,6 +300,7 @@ public class LanguageDescriptor {
 		preproc.add("!include");
 		preproc.add("!includedef");
 		preproc.add("!includesub");
+		preproc.add("!let");
 		preproc.add("!local");
 		preproc.add("!log");
 		preproc.add("!option");

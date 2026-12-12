@@ -1,0 +1,16 @@
+---
+output: preproc, svg
+---
+@startuml
+' In a diagram that uses Python, "!x = 5" is Python and "!let x = 1" is the
+' legacy variable: the two are separate, even with the same name.
+' EXPECT (preproc):
+' Alice -> Bob : python 5
+' Alice -> Bob : legacy 1
+!x = 5
+!let x = 1
+!emit("Alice -> Bob : python " + str(x))
+!if (x == 1)
+Alice -> Bob : legacy 1
+!endif
+@enduml

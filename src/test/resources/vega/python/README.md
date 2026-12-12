@@ -216,6 +216,12 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 |  | `T11.22` | `legacy/T11.22-return-inside-python-def.puml` | Regression case for Return Inside Python Def. | SVG, preprocessor output | — |
 |  | `T11.23` | `legacy/T11.23-theme-untouched.puml` | Regression case for Theme Untouched. | SVG | — |
 |  | `T11.24` | `legacy/T11.24-theme-untouched2.puml` | Regression case for Theme Untouched2. | SVG | — |
+|  | `T11.25` | `legacy/T11.25-let-without-python.puml` | Regression case for Let Without Python. | SVG, preprocessor output | — |
+|  | `T11.26` | `legacy/T11.26-let-question-equal.puml` | Regression case for Let Question Equal. | preprocessor output | — |
+|  | `T11.27` | `legacy/T11.27-let-and-dollar-are-one-variable.puml` | Regression case for Let And Dollar Are One Variable. | preprocessor output | — |
+|  | `T11.28` | `legacy/T11.28-let-beside-python.puml` | Regression case for Let Beside Python. | SVG, preprocessor output | — |
+|  | `T11.29` | `legacy/T11.29-let-alone-is-a-python-name.puml` | Regression case for Let Alone Is A Python Name. | preprocessor output | — |
+|  | `T11.30` | `legacy/T11.30-let-in-procedure.puml` | Regression case for Let In Procedure. | preprocessor output | — |
 | T12 — Macro | `T12.01` | `macro/T12.01-arguments-are-strings.puml` | Regression case for Arguments Are Strings. | SVG, preprocessor output | — |
 |  | `T12.02` | `macro/T12.02-arguments-are-strings2.puml` | Regression case for Arguments Are Strings2. | SVG, preprocessor output | — |
 |  | `T12.03` | `macro/T12.03-arguments-are-strings3.puml` | Regression case for Arguments Are Strings3. | SVG, preprocessor output | — |

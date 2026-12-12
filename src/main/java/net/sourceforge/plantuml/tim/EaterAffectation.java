@@ -49,7 +49,17 @@ public class EaterAffectation extends Eater {
 		checkAndEatChar("!");
 		skipSpaces();
 		String varname = eatAndGetVarname();
-		TVariableScope scope = TVariableScope.lazzyParse(varname);
+		// "!let name = value": a variable of the legacy preprocessor, written without
+		// "$" on purpose, so neither a Python line nor a deprecated syntax
+		boolean let = false;
+		if (varname.equals("let")) {
+			skipSpaces();
+			if (peekChar() != '?' && peekChar() != '=') {
+				let = true;
+				varname = eatAndGetVarname();
+			}
+		}
+		TVariableScope scope = let ? null : TVariableScope.lazzyParse(varname);
 		if (scope != null) {
 			skipSpaces();
 			if (peekChar() == '?' || peekChar() == '=') {
@@ -59,7 +69,8 @@ public class EaterAffectation extends Eater {
 			} else
 				varname = eatAndGetVarname();
 		}
-		checkVariableStartsWithDollar(context, varname);
+		if (let == false)
+			checkVariableStartsWithDollar(context, varname);
 		skipSpaces();
 		boolean conditional = false;
 		if (peekChar() == '?') {
