@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="TIMING" height="128px" preserveAspectRatio="none" style="width:781px;height:128px;background:#FFFFFF;" version="1.1" viewBox="0 0 781 128" width="781px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="20" y1="20" y2="96"/>
+    <line style="stroke:#333;stroke-width:0.5;" x1="760" x2="760" y1="20" y2="96"/>
+    <rect fill="#EEE" height="76" style="stroke:none;" width="200" x="80" y="20"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="30" x2="30" y1="20" y2="96"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="80" x2="80" y1="20" y2="96"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="130" x2="130" y1="20" y2="96"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="180" x2="180" y1="20" y2="96"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="230" x2="230" y1="20" y2="96"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="280" x2="280" y1="20" y2="96"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="330" x2="330" y1="20" y2="96"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="380" x2="380" y1="20" y2="96"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="405" x2="405" y1="20" y2="96"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="455" x2="455" y1="20" y2="96"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="505" x2="505" y1="20" y2="96"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="555" x2="555" y1="20" y2="96"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="605" x2="605" y1="20" y2="96"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="655" x2="655" y1="20" y2="96"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="705" x2="705" y1="20" y2="96"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="755" x2="755" y1="20" y2="96"/>
+    <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="760" y1="20" y2="20"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="30" x2="30" y1="29" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="30" x2="80" y1="29" y2="29"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="80" x2="80" y1="29" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="80" x2="130" y1="43" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="130" x2="130" y1="29" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="130" x2="180" y1="29" y2="29"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="180" x2="180" y1="29" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="180" x2="230" y1="43" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="230" x2="230" y1="29" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="230" x2="280" y1="29" y2="29"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="280" x2="280" y1="29" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="280" x2="330" y1="43" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="330" x2="330" y1="29" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="330" x2="380" y1="29" y2="29"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="380" x2="380" y1="29" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="380" x2="388.333" y1="43" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="388.333" x2="388.333" y1="29" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="388.333" x2="396.667" y1="29" y2="29"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="396.667" x2="396.667" y1="29" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="396.667" x2="405" y1="43" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="405" x2="405" y1="29" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="405" x2="455" y1="29" y2="29"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="455" x2="455" y1="29" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="455" x2="505" y1="43" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="505" x2="505" y1="29" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="505" x2="555" y1="29" y2="29"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="555" x2="555" y1="29" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="555" x2="605" y1="43" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="605" x2="605" y1="29" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="605" x2="655" y1="29" y2="29"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="655" x2="655" y1="29" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="655" x2="705" y1="43" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="705" x2="705" y1="29" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="705" x2="755" y1="29" y2="29"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="755" x2="755" y1="29" y2="43"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="755" x2="755" y1="43" y2="43"/>
+    <path d="M380,21 L381.5,27 L378.5,33 L381.5,39 L378.5,45 L380,51 L405,51 L403.5,45 L406.5,39 L403.5,33 L406.5,27 L405,21" fill="#FFF"/>
+    <path d="M380,21 L381.5,27 L378.5,33 L381.5,39 L378.5,45 L380,51" fill="none" style="stroke:#333;stroke-width:2;"/>
+    <path d="M405,21 L406.5,27 L403.5,33 L406.5,39 L403.5,45 L405,51" fill="none" style="stroke:#333;stroke-width:2;"/>
+    <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="760" y1="51" y2="51"/>
+    <text fill="#333" font-size="14" font-weight="700" x="25" y="61.889">B</text>
+    <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="35.363" y1="66" y2="66"/>
+    <line style="stroke:#333;stroke-width:0.5;" x1="35.363" x2="45.363" y1="66" y2="51"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="30" x2="30" y1="88" y2="88"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="30" x2="330" y1="88" y2="88"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="330" x2="330" y1="74" y2="88"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="330" x2="505" y1="74" y2="74"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="505" x2="705" y1="74" y2="74"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="705" x2="705" y1="74" y2="88"/>
+    <line style="stroke:#006400;stroke-width:1.5;" x1="705" x2="755" y1="88" y2="88"/>
+    <path d="M380,66 L381.5,72 L378.5,78 L381.5,84 L378.5,90 L380,96 L405,96 L403.5,90 L406.5,84 L403.5,78 L406.5,72 L405,66" fill="#FFF"/>
+    <path d="M380,66 L381.5,72 L378.5,78 L381.5,84 L378.5,90 L380,96" fill="none" style="stroke:#333;stroke-width:2;"/>
+    <path d="M405,66 L406.5,72 L403.5,78 L406.5,84 L403.5,90 L405,96" fill="none" style="stroke:#333;stroke-width:2;"/>
+    <line style="stroke:#333;stroke-width:2;" x1="30" x2="30" y1="96" y2="101"/>
+    <line style="stroke:#333;stroke-width:2;" x1="80" x2="80" y1="96" y2="101"/>
+    <line style="stroke:#333;stroke-width:2;" x1="130" x2="130" y1="96" y2="101"/>
+    <line style="stroke:#333;stroke-width:2;" x1="180" x2="180" y1="96" y2="101"/>
+    <line style="stroke:#333;stroke-width:2;" x1="230" x2="230" y1="96" y2="101"/>
+    <line style="stroke:#333;stroke-width:2;" x1="280" x2="280" y1="96" y2="101"/>
+    <line style="stroke:#333;stroke-width:2;" x1="330" x2="330" y1="96" y2="101"/>
+    <line style="stroke:#333;stroke-width:2;" x1="380" x2="380" y1="96" y2="101"/>
+    <line style="stroke:#333;stroke-width:2;" x1="405" x2="405" y1="96" y2="101"/>
+    <line style="stroke:#333;stroke-width:2;" x1="455" x2="455" y1="96" y2="101"/>
+    <line style="stroke:#333;stroke-width:2;" x1="505" x2="505" y1="96" y2="101"/>
+    <line style="stroke:#333;stroke-width:2;" x1="555" x2="555" y1="96" y2="101"/>
+    <line style="stroke:#333;stroke-width:2;" x1="605" x2="605" y1="96" y2="101"/>
+    <line style="stroke:#333;stroke-width:2;" x1="655" x2="655" y1="96" y2="101"/>
+    <line style="stroke:#333;stroke-width:2;" x1="705" x2="705" y1="96" y2="101"/>
+    <line style="stroke:#333;stroke-width:2;" x1="755" x2="755" y1="96" y2="101"/>
+    <line style="stroke:#333;stroke-width:2;" x1="380" x2="380" y1="96" y2="101"/>
+    <line style="stroke:#333;stroke-width:2;" x1="405" x2="405" y1="96" y2="101"/>
+    <line style="stroke:#333;stroke-width:2;" x1="30" x2="380" y1="96" y2="96"/>
+    <line style="stroke:#333;stroke-width:2;" x1="405" x2="755" y1="96" y2="96"/>
+    <text fill="#333" font-size="11" x="26.941" y="110.556">0</text>
+    <text fill="#333" font-size="11" textLength="12.238" x="123.881" y="110.556">10</text>
+    <text fill="#333" font-size="11" textLength="12.238" x="323.881" y="110.556">30</text>
+    <text fill="#333" font-size="11" textLength="12.238" x="367.763" y="110.556">35</text>
+    <text fill="#333" font-size="11" textLength="12.238" x="405" y="110.556">50</text>
+    <text fill="#333" font-size="11" textLength="12.238" x="498.881" y="110.556">60</text>
+    <text fill="#333" font-size="11" textLength="12.238" x="698.881" y="110.556">80</text>
+    <line style="stroke:#333;stroke-width:2;stroke-dasharray:4,4;" x1="80" x2="80" y1="20" y2="96"/>
+    <line style="stroke:#333;stroke-width:2;stroke-dasharray:4,4;" x1="280" x2="280" y1="20" y2="96"/>
+    <text fill="#000" font-size="12" textLength="40.125" x="83" y="31.333">window</text>
+  </g>
+</svg>
