@@ -77,8 +77,11 @@ public class StateDiagram extends AbstractEntityDiagram {
 			return true;
 
 		final Entity existing = code.getData();
+		// Inside a region, a state nested in a composite state of the same region
+		// is still in that region: compare with the closest region, as
+		// checkFinalError does, not only with the direct parent.
 		if (getCurrentGroup().getGroupType() == GroupType.CONCURRENT_STATE
-				&& getCurrentGroup() != existing.getParentContainer())
+				&& getCurrentGroup() != getGroupParentIfItIsConcurrentState(existing))
 			return false;
 
 		if (existing.getParentContainer() != null

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="STATE" height="394px" preserveAspectRatio="none" style="width:215px;height:394px;background:#FFFFFF;" version="1.1" viewBox="0 0 215 394" width="215px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="entity" data-qualified-name="Parent" data-source-line="2" id="ent0001">
+      <path d="M18.5,12 L186.5,12 A12.5,12.5 0 0 1 199,24.5 L199,36 L6,36 L6,24.5 A12.5,12.5 0 0 1 18.5,12" fill="#F1F1F1"/>
+      <rect fill="none" height="365.611" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="193" x="6" y="12"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="6" x2="199" y1="36" y2="36"/>
+      <text fill="#000" font-size="14" textLength="41.213" x="81.894" y="27.889">Parent</text>
+      <g class="entity" data-qualified-name="Parent.A" data-source-line="3" id="ent0002">
+        <rect fill="#F1F1F1" height="50" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="50" x="18" y="53"/>
+        <line style="stroke:#181818;stroke-width:0.5;" x1="18" x2="68" y1="77" y2="77"/>
+        <text fill="#000" font-size="14" x="38.319" y="68.889">A</text>
+      </g>
+      <line style="stroke:#181818;stroke-width:1.5;stroke-dasharray:8,10;" x1="11" x2="184" y1="119" y2="119"/>
+      <!--cluster B-->
+      <g class="cluster" data-qualified-name="Parent.CONC1.B" data-source-line="5" id="ent0004">
+        <path d="M75.5,126.611 L132.5,126.611 A12.5,12.5 0 0 1 145,139.111 L145,145.611 L63,145.611 L63,139.111 A12.5,12.5 0 0 1 75.5,126.611" fill="#F1F1F1"/>
+        <rect fill="none" height="107" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="82" x="63" y="126.611"/>
+        <line style="stroke:#181818;stroke-width:0.5;" x1="63" x2="145" y1="145.611" y2="145.611"/>
+        <text fill="#000" font-size="14" x="99.319" y="137.5">B</text>
+      </g>
+      <!--cluster C-->
+      <g class="cluster" data-qualified-name="Parent.CONC1.C" data-source-line="8" id="ent0006">
+        <path d="M96.5,241.611 L153.5,241.611 A12.5,12.5 0 0 1 166,254.111 L166,260.611 L84,260.611 L84,254.111 A12.5,12.5 0 0 1 96.5,241.611" fill="#F1F1F1"/>
+        <rect fill="none" height="107" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="82" x="84" y="241.611"/>
+        <line style="stroke:#181818;stroke-width:0.5;" x1="84" x2="166" y1="260.611" y2="260.611"/>
+        <text fill="#000" font-size="14" x="119.925" y="252.5">C</text>
+      </g>
+      <g class="entity" data-qualified-name="Parent.CONC1.D" data-source-line="11" id="ent0008">
+        <rect fill="#F1F1F1" height="50" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="50" x="18" y="282.611"/>
+        <line style="stroke:#181818;stroke-width:0.5;" x1="18" x2="68" y1="306.611" y2="306.611"/>
+        <text fill="#000" font-size="14" x="37.925" y="298.5">D</text>
+      </g>
+      <g class="entity" data-qualified-name="Parent.CONC1.B.B1" data-source-line="6" id="ent0005">
+        <rect fill="#F1F1F1" height="50" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="50" x="79" y="167.611"/>
+        <line style="stroke:#181818;stroke-width:0.5;" x1="79" x2="129" y1="191.611" y2="191.611"/>
+        <text fill="#000" font-size="14" textLength="17.15" x="95.425" y="183.5">B1</text>
+      </g>
+      <g class="entity" data-qualified-name="Parent.CONC1.C.C1" data-source-line="9" id="ent0007">
+        <rect fill="#F1F1F1" height="50" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="50" x="100" y="282.611"/>
+        <line style="stroke:#181818;stroke-width:0.5;" x1="100" x2="150" y1="306.611" y2="306.611"/>
+        <text fill="#000" font-size="14" textLength="17.938" x="116.031" y="298.5">C1</text>
+      </g>
+      <g class="link" data-entity-1="ent0005" data-entity-2="ent0008" data-link-type="dependency" id="lnk9">
+        <polygon fill="#181818" points="56.064,282.41,63.86,276.39,58.44,278.01,56.82,272.59,56.064,282.41" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+        <path d="M90.914,217.852 C80.622,236.918 68.726,258.955 58.44,278.01" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      </g>
+      <g class="link" data-entity-1="ent0005" data-entity-2="ent0007" data-link-type="dependency" id="lnk10">
+        <polygon fill="#181818" points="120.502,282.41,122.791,272.831,119.589,277.494,114.925,274.292,120.502,282.41" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+        <path d="M108.505,217.852 C112.048,236.918 116.048,258.439 119.589,277.494" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      </g>
+    </g>
+  </g>
+</svg>
