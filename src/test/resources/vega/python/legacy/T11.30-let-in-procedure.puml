@@ -1,0 +1,22 @@
+---
+output: preproc
+---
+@startuml
+' In a procedure, "!let" assigns as "!$x = ..." does: a global variable that
+' exists is updated, a new variable is local to the procedure.
+' EXPECT (preproc):
+' Alice -> Bob : inside 2 3
+' Alice -> Bob : outside 2
+' Alice -> Bob : M is local
+!let N = 1
+!procedure $p()
+!let N = 2
+!let M = 3
+Alice -> Bob : inside N M
+!endprocedure
+$p()
+Alice -> Bob : outside N
+!if %not(%variable_exists("M"))
+Alice -> Bob : M is local
+!endif
+@enduml

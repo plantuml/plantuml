@@ -18,14 +18,14 @@ import net.sourceforge.plantuml.SourceStringReader;
 /**
  * Issue #2457: a portout must sit on the bottom edge of its container, also
  * when it is linked to a node inside that container (<code>po --&gt; c</code>).
- * That link closes a cycle with the invisible "content -&gt; portout" ranking
- * edges, so the layout engine has to break it without leaving the port in the
- * middle of the container.
  * <p>
- * Runs through Svek (skipped when dot is not installed); the Smetana variant
- * needs <code>constraint=false</code>, ported in dot_init_edge.
+ * Smetana lays it out in Java, so the SVG is checked here. That link closes a
+ * cycle with the invisible "content -&gt; portout" ranking edges; Smetana
+ * breaks it thanks to <code>constraint=false</code>, ported in dot_init_edge.
+ * The DOT text Svek gives to Graphviz for the same diagram is checked by
+ * <code>net.sourceforge.plantuml.svek.PortDotTest</code>.
  */
-class PortoutInnerLinkTest extends SvekSvgTest {
+class PortoutInnerLinkSmetanaTest {
 
 	private static final String SOURCE = String.join("\n", //
 			"@startuml", //
@@ -49,12 +49,6 @@ class PortoutInnerLinkTest extends SvekSvgTest {
 	private static final double PORT_SIZE = 12;
 	private static final double TOLERANCE = 1;
 
-	@Test
-	void portoutLinkedToInnerNodeStaysOnBottomEdge() throws IOException {
-		assertPortsOnBottomEdge(render(SOURCE), "C.po1", "C.po2");
-	}
-
-	/** Smetana must honour constraint=false on the po1 --> c2 link. */
 	@Test
 	void smetanaPortoutLinkedToInnerNode() throws IOException {
 		assertPortsOnBottomEdge(render(SOURCE.replace("@startuml", "@startuml\n!pragma layout smetana")), "C.po1",

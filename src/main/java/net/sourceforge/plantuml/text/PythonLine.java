@@ -106,7 +106,10 @@ public final class PythonLine {
 		return false;
 	}
 
-	/** "!$x = 1", "!local $x = 1" and "!x ?= 1" are legacy. "!x = 1" is not. */
+	/**
+	 * "!$x = 1", "!local $x = 1", "!let x = 1" and "!x ?= 1" are legacy. "!x = 1"
+	 * is not.
+	 */
 	public static boolean isLegacyAffectation(String s) {
 		int i = afterBang(s);
 		if (i < 0)
@@ -114,9 +117,10 @@ public final class PythonLine {
 		boolean explicitScope = false;
 		final int end = identifierEnd(s, i);
 		final String word = s.substring(i, end);
-		if (word.equals("local") || word.equals("global")) {
+		if (word.equals("local") || word.equals("global") || word.equals("let")) {
 			final int next = skipSpaces(s, end);
-			// "!global x" alone is the Python statement, "!global x = 1" would be legacy
+			// "!global x" alone is the Python statement, "!global x = 1" would be legacy;
+			// "!let = 1" assigns the Python variable "let"
 			if (next > end && next < s.length() && (s.charAt(next) == '$' || isIdentifierStart(s.charAt(next)))) {
 				explicitScope = true;
 				i = next;

@@ -59,6 +59,7 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 |  | `T08.04` | `c4/T08.04-c4m-context.puml` | Regression case for C4m Context. | SVG | — |
 |  | `T08.05` | `c4/T08.05-c4m-deployment.puml` | Regression case for C4m Deployment. | SVG | — |
 |  | `T08.06` | `c4/T08.06-example.puml` | Regression case for Example. | SVG | — |
+|  | `T08.07` | `c4/T08.07-let-rounded-style.puml` | Regression case for Let Rounded Style. | SVG | — |
 | T09 — Cloudinsight | `T09.01` | `cloudinsight/T09.01-example.puml` | Regression case for Example. | SVG | — |
 | T10 — Cloudogu | `T10.01` | `cloudogu/T10.01-example.puml` | Regression case for Example. | SVG | — |
 | T11 — Domainstory | `T11.01` | `domainstory/T11.01-example.puml` | Regression case for Example. | SVG | — |

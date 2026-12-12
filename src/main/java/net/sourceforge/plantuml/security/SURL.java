@@ -49,8 +49,6 @@ import java.net.URL;
 import java.net.URLConnection;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -278,15 +276,7 @@ public class SURL {
 	}
 
 	private boolean isInUrlAllowList() {
-		final String full = cleanPath(internal.toString());
-		// Thanks to Agasthya Kasturi
-		if (full.contains("@"))
-			return false;
-		for (String allow : getUrlAllowList())
-			if (full.startsWith(cleanPath(allow)))
-				return true;
-
-		return false;
+		return UrlPolicy.isInAllowList(internal.toString());
 	}
 
 	private String cleanPath(String path) {
@@ -298,14 +288,6 @@ public class SURL {
 		path = path.replace(":80/", "");
 		path = path.replace(":443/", "");
 		return path;
-	}
-
-	private List<String> getUrlAllowList() {
-		final String env = SecurityUtils.getenv(SecurityUtils.ALLOWLIST_URL);
-		if (env == null)
-			return Collections.emptyList();
-
-		return Arrays.asList(StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(env).split(";"));
 	}
 
 	/**

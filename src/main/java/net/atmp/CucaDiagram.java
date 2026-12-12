@@ -494,6 +494,17 @@ public abstract class CucaDiagram extends TitledDiagram implements GroupHierarch
 		return maker.getTextBlock(getDotStrings(), fileFormatOption);
 	}
 
+	/**
+	 * The file maker of the Graphviz layout (Svek) for this diagram, as
+	 * {@link #getTextBlock} creates it when Graphviz is used. Its
+	 * {@link CucaDiagramFileMakerSvek#getDotString} gives the DOT text without
+	 * running Graphviz.
+	 */
+	public CucaDiagramFileMakerSvek createFileMakerSvek() throws IOException {
+		this.eventuallyBuildPhantomGroups(null);
+		return new CucaDiagramFileMakerSvek(this);
+	}
+
 	private boolean dotIsAvailable() {
 		final GraphvizRuntimeEnvironment gre = GraphvizRuntimeEnvironment.getInstance();
 

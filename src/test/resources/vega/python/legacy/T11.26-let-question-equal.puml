@@ -1,0 +1,12 @@
+---
+output: preproc
+---
+@startuml
+' "!let name ?= value" only assigns a variable that does not exist yet.
+' EXPECT (preproc):
+' Alice -> Bob : 1 3
+!let A = 1
+!let A ?= 2
+!let B ?= 3
+Alice -> Bob : %get_variable_value("A") %get_variable_value("B")
+@enduml

@@ -1,0 +1,4 @@
+@startuml
+Alice -> Bob : python 5
+Alice -> Bob : legacy 1
+@enduml

@@ -72,7 +72,15 @@ public class GraphvizVersionFinder {
 	}
 
 	public GraphvizVersion getVersion() {
-		final String dotVersion = dotVersion();
+		return parse(dotVersion());
+	}
+
+	/**
+	 * The version described by the output of {@code dot -V}, such as
+	 * {@code "dot - graphviz version 12.1.2 (20240928.0832)"}, or
+	 * {@link #DEFAULT} when it holds no version number.
+	 */
+	public static GraphvizVersion parse(String dotVersion) {
 		final Pattern p = Pattern.compile("(\\d+)\\.(\\d\\d?)");
 		final Matcher m = p.matcher(dotVersion);
 		final boolean find = m.find();

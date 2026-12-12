@@ -441,9 +441,9 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 		final XPoint2D start = path.getStartPoint();
 		final XPoint2D end = path.getEndPoint();
 		if (isBlank(link.getQuantifier2(), link.getRole2()) == false)
-			headLabelPosition = headLabel.place(placement, end, start, stringBounder);
+			headLabelPosition = headLabel.place(placement, orthogonalPath, true, end, start, stringBounder);
 		if (isBlank(link.getQuantifier1(), link.getRole1()) == false)
-			tailLabelPosition = tailLabel.place(placement, start, end, stringBounder);
+			tailLabelPosition = tailLabel.place(placement, orthogonalPath, false, start, end, stringBounder);
 	}
 
 	void placeMiddleLabel(OrthogonalLabelPlacement placement, DotPath path, StringBounder stringBounder) {
@@ -501,8 +501,9 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 			return quantifier != null && role != null;
 		}
 
-		UTranslate place(OrthogonalLabelPlacement placement, XPoint2D end, XPoint2D other,
-				StringBounder stringBounder) {
+		// A route is the orthogonal one, null for an edge that keeps its spline.
+		UTranslate place(OrthogonalLabelPlacement placement, DotPath route, boolean head, XPoint2D end,
+				XPoint2D other, StringBounder stringBounder) {
 			if (text == null)
 				return null;
 
@@ -513,7 +514,10 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 				final TextBlock adjacentRow = other.y > end.y ? quantifier : role;
 				rowOffset = adjacentRow.calculateDimension(stringBounder).getHeight() / 2;
 			}
-			return placement.placeEndpoint(end, other, text.calculateDimension(stringBounder), rowOffset);
+			final XDimension2D dimension = text.calculateDimension(stringBounder);
+			if (route != null)
+				return placement.placeEndpoint(route, head, dimension, rowOffset);
+			return placement.placeEndpoint(end, other, dimension, rowOffset);
 		}
 	}
 
