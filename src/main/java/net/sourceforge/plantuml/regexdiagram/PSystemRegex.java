@@ -173,6 +173,9 @@ public class PSystemRegex extends TitledDiagram {
 		} catch (RegexParsingException ex) {
 			return CommandExecutionResult.error("Error parsing: " + ex.getMessage());
 		}
+		// "()" or "(?:)" produce no tile at all, so there is nothing to draw
+		if (stack.isEmpty())
+			return CommandExecutionResult.error("Error parsing: Empty expression");
 
 		return CommandExecutionResult.ok();
 	}
@@ -195,7 +198,8 @@ public class PSystemRegex extends TitledDiagram {
 
 	private void pushRegexGroup(ReToken element) throws RegexParsingException {
 		final List<String> elements = new GroupSplitter().split(element.getData());
-		if (elements.isEmpty())
+		// "[]" and "[^]" match nothing to draw
+		if (elements.isEmpty() || (elements.size() == 1 && elements.get(0).equals("^")))
 			throw new RegexParsingException("Empty character class");
 		if (elements.get(0).equals("^"))
 			stack.addFirst(new ETileRegexGroupAllBut(elements, fontConfiguration, style, colorSet, getSkinParam()));

@@ -95,6 +95,8 @@ public class ShuntingYard {
 
 		while (operatorStack.isEmpty() == false) {
 			final ReToken token = operatorStack.removeFirst();
+			if (token.getType() == ReTokenType.PARENTHESIS_OPEN)
+				throw new RegexParsingException("Unbalanced parenthesis");
 			ouputQueue.add(token);
 		}
 
