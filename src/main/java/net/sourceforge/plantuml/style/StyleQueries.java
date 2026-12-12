@@ -111,6 +111,8 @@ public final class StyleQueries {
 
 	public static final StyleQuery CHARTDIAG_SCATTER = CHARTDIAG.add(SName.scatter);
 
+	public static final StyleQuery CHARTDIAG_SQUARE = CHARTDIAG_PIE.add(SName.square);
+
 	public static final StyleQuery CHENEER_ATTRIBUTE = ELEMENT.add(SName.chenEerDiagram, SName.chenAttribute);
 
 	public static final StyleQuery CHENEER_ATTRIBUTE_TITLE = ELEMENT.add(SName.chenEerDiagram, SName.chenAttribute, SName.title);

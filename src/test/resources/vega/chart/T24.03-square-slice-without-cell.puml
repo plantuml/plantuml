@@ -1,0 +1,6 @@
+---
+output: svg
+---
+@startchart
+square {Big: 999, Small: 1} labels
+@endchart
