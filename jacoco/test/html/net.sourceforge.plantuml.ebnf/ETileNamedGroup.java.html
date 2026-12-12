@@ -54,21 +54,21 @@ public class ETileNamedGroup extends ETile {
 	private String commentAbove;
 	private String commentBelow;
 	private final HColorSet colorSet;
-<span class="nc" id="L57">	private final double deltax = 10;</span>
-<span class="nc" id="L58">	private final double deltay1 = 10;</span>
-<span class="nc" id="L59">	private final double deltay2 = 10;</span>
+<span class="fc" id="L57">	private final double deltax = 10;</span>
+<span class="fc" id="L58">	private final double deltay1 = 10;</span>
+<span class="fc" id="L59">	private final double deltay2 = 10;</span>
 	private final UText groupName;
 
 	private final FontConfiguration fc;
 
-<span class="nc" id="L64">	public ETileNamedGroup(ETile orig, FontConfiguration fc, HColorSet colorSet, ISkinParam skinParam, String name) {</span>
-<span class="nc" id="L65">		this.skinParam = skinParam;</span>
-<span class="nc" id="L66">		this.orig = orig;</span>
-<span class="nc" id="L67">		this.fc = fc;</span>
-<span class="nc" id="L68">		this.colorSet = colorSet;</span>
-<span class="nc" id="L69">		this.groupName = UText.build(name, fc);</span>
+<span class="fc" id="L64">	public ETileNamedGroup(ETile orig, FontConfiguration fc, HColorSet colorSet, ISkinParam skinParam, String name) {</span>
+<span class="fc" id="L65">		this.skinParam = skinParam;</span>
+<span class="fc" id="L66">		this.orig = orig;</span>
+<span class="fc" id="L67">		this.fc = fc;</span>
+<span class="fc" id="L68">		this.colorSet = colorSet;</span>
+<span class="fc" id="L69">		this.groupName = UText.build(name, fc);</span>
 
-<span class="nc" id="L71">	}</span>
+<span class="fc" id="L71">	}</span>
 
 	@Override
 	public double getH1(StringBounder stringBounder) {

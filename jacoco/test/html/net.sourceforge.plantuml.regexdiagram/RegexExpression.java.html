@@ -43,126 +43,126 @@ import net.sourceforge.plantuml.utils.CharInspector;
 <span class="nc" id="L43">public class RegexExpression {</span>
 
 	public static List&lt;ReToken&gt; parse(CharInspector it) throws RegexParsingException {
-<span class="nc" id="L46">		final List&lt;ReToken&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L46">		final List&lt;ReToken&gt; result = new ArrayList&lt;&gt;();</span>
 		while (true) {
-<span class="nc" id="L48">			final char current = it.peek(0);</span>
-<span class="nc bnc" id="L49" title="All 2 branches missed.">			if (current == '\0')</span>
-<span class="nc" id="L50">				break;</span>
+<span class="fc" id="L48">			final char current = it.peek(0);</span>
+<span class="fc bfc" id="L49" title="All 2 branches covered.">			if (current == '\0')</span>
+<span class="fc" id="L50">				break;</span>
 			// System.err.println(&quot;current=&quot; + current);
-<span class="nc bnc" id="L52" title="All 2 branches missed.">			if (isStartAnchor(it)) {</span>
+<span class="pc bpc" id="L52" title="1 of 2 branches missed.">			if (isStartAnchor(it)) {</span>
 <span class="nc" id="L53">				final String s = readAnchor(it);</span>
 <span class="nc" id="L54">				result.add(new ReToken(ReTokenType.ANCHOR, s));</span>
-<span class="nc bnc" id="L55" title="All 2 branches missed.">			} else if (isEscapedChar(it)) {</span>
+<span class="pc bpc" id="L55" title="1 of 2 branches missed.">			} else if (isEscapedChar(it)) {</span>
 <span class="nc" id="L56">				result.add(new ReToken(ReTokenType.ESCAPED_CHAR, &quot;&quot; + it.peek(1)));</span>
 <span class="nc" id="L57">				it.jump();</span>
 <span class="nc" id="L58">				it.jump();</span>
-<span class="nc bnc" id="L59" title="All 2 branches missed.">			} else if (current == '|') {</span>
-<span class="nc" id="L60">				result.add(new ReToken(ReTokenType.ALTERNATIVE, &quot;|&quot;));</span>
-<span class="nc" id="L61">				it.jump();</span>
-<span class="nc bnc" id="L62" title="All 2 branches missed.">			} else if (isStartPosixGroup(it)) {</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">			} else if (current == '|') {</span>
+<span class="fc" id="L60">				result.add(new ReToken(ReTokenType.ALTERNATIVE, &quot;|&quot;));</span>
+<span class="fc" id="L61">				it.jump();</span>
+<span class="pc bpc" id="L62" title="1 of 2 branches missed.">			} else if (isStartPosixGroup(it)) {</span>
 <span class="nc" id="L63">				final String s = readGroupPosix(it);</span>
 <span class="nc" id="L64">				result.add(new ReToken(ReTokenType.CLASS, s));</span>
-<span class="nc bnc" id="L65" title="All 2 branches missed.">			} else if (current == '[') {</span>
-<span class="nc" id="L66">				final String s = readGroup(it);</span>
-<span class="nc" id="L67">				result.add(new ReToken(ReTokenType.GROUP, s));</span>
-<span class="nc bnc" id="L68" title="All 2 branches missed.">			} else if (isStartComment(it)) {</span>
+<span class="pc bfc" id="L65" title="All 2 branches covered.">			} else if (current == '[') {</span>
+<span class="fc" id="L66">				final String s = readGroup(it);</span>
+<span class="fc" id="L67">				result.add(new ReToken(ReTokenType.GROUP, s));</span>
+<span class="pc bpc" id="L68" title="1 of 2 branches missed.">			} else if (isStartComment(it)) {</span>
 <span class="nc" id="L69">				skipComment(it);</span>
-<span class="nc bnc" id="L70" title="All 2 branches missed.">			} else if (isStartLookAhead(it)) {</span>
-<span class="nc" id="L71">				final ReToken token = readLookAhead(it);</span>
-<span class="nc" id="L72">				result.add(token);</span>
-<span class="nc" id="L73">				result.add(new ReToken(ReTokenType.PARENTHESIS_OPEN, &quot;(&quot;));</span>
-<span class="nc bnc" id="L74" title="All 2 branches missed.">			} else if (isStartLookBehind(it)) {</span>
-<span class="nc" id="L75">				final ReToken token = readLookBehind(it);</span>
-<span class="nc" id="L76">				result.add(token);</span>
-<span class="nc" id="L77">				result.add(new ReToken(ReTokenType.PARENTHESIS_OPEN, &quot;(&quot;));</span>
-<span class="nc bnc" id="L78" title="All 2 branches missed.">			} else if (isStartNamedCapturingGroup(it)) {</span>
-<span class="nc" id="L79">				final ReToken token = readNamedGroup(it);</span>
-<span class="nc" id="L80">				result.add(token);</span>
-<span class="nc" id="L81">				result.add(new ReToken(ReTokenType.PARENTHESIS_OPEN, &quot;(&quot;));</span>
-<span class="nc bnc" id="L82" title="All 2 branches missed.">			} else if (isStartOpenParenthesis(it)) {</span>
-<span class="nc" id="L83">				final ReToken token = readOpenParenthesis(it);</span>
-<span class="nc" id="L84">				result.add(token);</span>
-<span class="nc bnc" id="L85" title="All 2 branches missed.">			} else if (current == ')') {</span>
-<span class="nc" id="L86">				result.add(new ReToken(ReTokenType.PARENTHESIS_CLOSE, &quot;)&quot;));</span>
-<span class="nc" id="L87">				it.jump();</span>
-<span class="nc bnc" id="L88" title="All 2 branches missed.">			} else if (isStartQuantifier(it)) {</span>
-<span class="nc" id="L89">				final String s = readQuantifier(it);</span>
-<span class="nc" id="L90">				result.add(new ReToken(ReTokenType.QUANTIFIER, s));</span>
-<span class="nc bnc" id="L91" title="All 2 branches missed.">			} else if (isStartOctalEscape(it)) {</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">			} else if (isStartLookAhead(it)) {</span>
+<span class="fc" id="L71">				final ReToken token = readLookAhead(it);</span>
+<span class="fc" id="L72">				result.add(token);</span>
+<span class="fc" id="L73">				result.add(new ReToken(ReTokenType.PARENTHESIS_OPEN, &quot;(&quot;));</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">			} else if (isStartLookBehind(it)) {</span>
+<span class="fc" id="L75">				final ReToken token = readLookBehind(it);</span>
+<span class="fc" id="L76">				result.add(token);</span>
+<span class="fc" id="L77">				result.add(new ReToken(ReTokenType.PARENTHESIS_OPEN, &quot;(&quot;));</span>
+<span class="fc bfc" id="L78" title="All 2 branches covered.">			} else if (isStartNamedCapturingGroup(it)) {</span>
+<span class="fc" id="L79">				final ReToken token = readNamedGroup(it);</span>
+<span class="fc" id="L80">				result.add(token);</span>
+<span class="fc" id="L81">				result.add(new ReToken(ReTokenType.PARENTHESIS_OPEN, &quot;(&quot;));</span>
+<span class="fc bfc" id="L82" title="All 2 branches covered.">			} else if (isStartOpenParenthesis(it)) {</span>
+<span class="fc" id="L83">				final ReToken token = readOpenParenthesis(it);</span>
+<span class="fc" id="L84">				result.add(token);</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">			} else if (current == ')') {</span>
+<span class="fc" id="L86">				result.add(new ReToken(ReTokenType.PARENTHESIS_CLOSE, &quot;)&quot;));</span>
+<span class="fc" id="L87">				it.jump();</span>
+<span class="fc bfc" id="L88" title="All 2 branches covered.">			} else if (isStartQuantifier(it)) {</span>
+<span class="fc" id="L89">				final String s = readQuantifier(it);</span>
+<span class="fc" id="L90">				result.add(new ReToken(ReTokenType.QUANTIFIER, s));</span>
+<span class="pc bpc" id="L91" title="1 of 2 branches missed.">			} else if (isStartOctalEscape(it)) {</span>
 <span class="nc" id="L92">				final String s = readUnicodeOrOctalEscape(it, 4);</span>
 <span class="nc" id="L93">				result.add(new ReToken(ReTokenType.CLASS, s));</span>
-<span class="nc bnc" id="L94" title="All 2 branches missed.">			} else if (isStartUnicodeEscape(it)) {</span>
+<span class="pc bpc" id="L94" title="1 of 2 branches missed.">			} else if (isStartUnicodeEscape(it)) {</span>
 <span class="nc" id="L95">				final String s = readUnicodeOrOctalEscape(it, 5);</span>
 <span class="nc" id="L96">				result.add(new ReToken(ReTokenType.CLASS, s));</span>
-<span class="nc bnc" id="L97" title="All 2 branches missed.">			} else if (isStartUnicodeClass(it)) {</span>
+<span class="pc bpc" id="L97" title="1 of 2 branches missed.">			} else if (isStartUnicodeClass(it)) {</span>
 <span class="nc" id="L98">				final String s = readUnicodeClass(it);</span>
 <span class="nc" id="L99">				result.add(new ReToken(ReTokenType.CLASS, s));</span>
-<span class="nc bnc" id="L100" title="All 2 branches missed.">			} else if (isStartClass(it)) {</span>
+<span class="pc bpc" id="L100" title="1 of 2 branches missed.">			} else if (isStartClass(it)) {</span>
 <span class="nc" id="L101">				final String s = readClass(it);</span>
 <span class="nc" id="L102">				result.add(new ReToken(ReTokenType.CLASS, s));</span>
-<span class="nc bnc" id="L103" title="All 2 branches missed.">			} else if (isSimpleLetter(current)) {</span>
-<span class="nc" id="L104">				result.add(new ReToken(ReTokenType.SIMPLE_CHAR, &quot;&quot; + current));</span>
-<span class="nc" id="L105">				it.jump();</span>
+<span class="pc bpc" id="L103" title="1 of 2 branches missed.">			} else if (isSimpleLetter(current)) {</span>
+<span class="fc" id="L104">				result.add(new ReToken(ReTokenType.SIMPLE_CHAR, &quot;&quot; + current));</span>
+<span class="fc" id="L105">				it.jump();</span>
 			} else {
 <span class="nc" id="L107">				throw new IllegalStateException();</span>
 			}
-<span class="nc" id="L109">		}</span>
+<span class="fc" id="L109">		}</span>
 		// System.err.println(&quot;result=&quot; + result);
-<span class="nc" id="L111">		return result;</span>
+<span class="fc" id="L111">		return result;</span>
 
 	}
 
 	private static boolean isStartLookAhead(CharInspector it) {
-<span class="nc" id="L116">		final char current0 = it.peek(0);</span>
-<span class="nc bnc" id="L117" title="All 8 branches missed.">		if (current0 == '(' &amp;&amp; it.peek(1) == '?' &amp;&amp; (it.peek(2) == '=' || it.peek(2) == '!'))</span>
-<span class="nc" id="L118">			return true;</span>
-<span class="nc" id="L119">		return false;</span>
+<span class="fc" id="L116">		final char current0 = it.peek(0);</span>
+<span class="pc bpc" id="L117" title="1 of 8 branches missed.">		if (current0 == '(' &amp;&amp; it.peek(1) == '?' &amp;&amp; (it.peek(2) == '=' || it.peek(2) == '!'))</span>
+<span class="fc" id="L118">			return true;</span>
+<span class="fc" id="L119">		return false;</span>
 	}
 
 	private static boolean isStartLookBehind(CharInspector it) {
-<span class="nc" id="L123">		final char current0 = it.peek(0);</span>
-<span class="nc bnc" id="L124" title="All 10 branches missed.">		if (current0 == '(' &amp;&amp; it.peek(1) == '?' &amp;&amp; it.peek(2) == '&lt;' &amp;&amp; (it.peek(3) == '=' || it.peek(3) == '!'))</span>
-<span class="nc" id="L125">			return true;</span>
-<span class="nc" id="L126">		return false;</span>
+<span class="fc" id="L123">		final char current0 = it.peek(0);</span>
+<span class="pc bpc" id="L124" title="1 of 10 branches missed.">		if (current0 == '(' &amp;&amp; it.peek(1) == '?' &amp;&amp; it.peek(2) == '&lt;' &amp;&amp; (it.peek(3) == '=' || it.peek(3) == '!'))</span>
+<span class="fc" id="L125">			return true;</span>
+<span class="fc" id="L126">		return false;</span>
 	}
 
 	private static boolean isStartOpenParenthesis(CharInspector it) {
-<span class="nc" id="L130">		final char current0 = it.peek(0);</span>
-<span class="nc bnc" id="L131" title="All 2 branches missed.">		if (current0 == '(')</span>
-<span class="nc" id="L132">			return true;</span>
-<span class="nc" id="L133">		return false;</span>
+<span class="fc" id="L130">		final char current0 = it.peek(0);</span>
+<span class="fc bfc" id="L131" title="All 2 branches covered.">		if (current0 == '(')</span>
+<span class="fc" id="L132">			return true;</span>
+<span class="fc" id="L133">		return false;</span>
 	}
 
 	private static boolean isStartPosixGroup(CharInspector it) {
-<span class="nc" id="L137">		final char current0 = it.peek(0);</span>
-<span class="nc bnc" id="L138" title="All 6 branches missed.">		if (current0 == '[' &amp;&amp; it.peek(1) == '[' &amp;&amp; it.peek(2) == ':')</span>
+<span class="fc" id="L137">		final char current0 = it.peek(0);</span>
+<span class="pc bpc" id="L138" title="3 of 6 branches missed.">		if (current0 == '[' &amp;&amp; it.peek(1) == '[' &amp;&amp; it.peek(2) == ':')</span>
 <span class="nc" id="L139">			return true;</span>
-<span class="nc" id="L140">		return false;</span>
+<span class="fc" id="L140">		return false;</span>
 	}
 
 	private static boolean isStartNamedCapturingGroup(CharInspector it) {
-<span class="nc" id="L144">		final char current0 = it.peek(0);</span>
-<span class="nc bnc" id="L145" title="All 6 branches missed.">		if (current0 == '(' &amp;&amp; it.peek(1) == '?' &amp;&amp; it.peek(2) == '&lt;') {</span>
-<span class="nc" id="L146">			int i = 3;</span>
-<span class="nc bnc" id="L147" title="All 2 branches missed.">			while (it.peek(i) != 0) {</span>
-<span class="nc bnc" id="L148" title="All 4 branches missed.">				if (it.peek(i) == '&gt;' &amp;&amp; i == 3)</span>
+<span class="fc" id="L144">		final char current0 = it.peek(0);</span>
+<span class="fc bfc" id="L145" title="All 6 branches covered.">		if (current0 == '(' &amp;&amp; it.peek(1) == '?' &amp;&amp; it.peek(2) == '&lt;') {</span>
+<span class="fc" id="L146">			int i = 3;</span>
+<span class="pc bpc" id="L147" title="1 of 2 branches missed.">			while (it.peek(i) != 0) {</span>
+<span class="pc bpc" id="L148" title="1 of 4 branches missed.">				if (it.peek(i) == '&gt;' &amp;&amp; i == 3)</span>
 <span class="nc" id="L149">					return false;</span>
-<span class="nc bnc" id="L150" title="All 2 branches missed.">				if (it.peek(i) == '&gt;')</span>
-<span class="nc" id="L151">					return true;</span>
-<span class="nc bnc" id="L152" title="All 2 branches missed.">				if (Character.isLetter(it.peek(i)) == false)</span>
+<span class="fc bfc" id="L150" title="All 2 branches covered.">				if (it.peek(i) == '&gt;')</span>
+<span class="fc" id="L151">					return true;</span>
+<span class="pc bpc" id="L152" title="1 of 2 branches missed.">				if (Character.isLetter(it.peek(i)) == false)</span>
 <span class="nc" id="L153">					return false;</span>
-<span class="nc" id="L154">				i++;</span>
+<span class="fc" id="L154">				i++;</span>
 			}
 
 		}
-<span class="nc" id="L158">		return false;</span>
+<span class="fc" id="L158">		return false;</span>
 	}
 
 	private static boolean isStartComment(CharInspector it) {
-<span class="nc" id="L162">		final char current0 = it.peek(0);</span>
-<span class="nc bnc" id="L163" title="All 6 branches missed.">		if (current0 == '(' &amp;&amp; it.peek(1) == '?' &amp;&amp; it.peek(2) == '#')</span>
+<span class="fc" id="L162">		final char current0 = it.peek(0);</span>
+<span class="pc bpc" id="L163" title="1 of 6 branches missed.">		if (current0 == '(' &amp;&amp; it.peek(1) == '?' &amp;&amp; it.peek(2) == '#')</span>
 <span class="nc" id="L164">			return true;</span>
-<span class="nc" id="L165">		return false;</span>
+<span class="fc" id="L165">		return false;</span>
 	}
 
 	private static void skipComment(CharInspector it) throws RegexParsingException {
@@ -183,98 +183,98 @@ import net.sourceforge.plantuml.utils.CharInspector;
 	}
 
 	private static ReToken readLookAhead(CharInspector it) throws RegexParsingException {
-<span class="nc" id="L186">		it.jump();</span>
-<span class="nc" id="L187">		it.jump();</span>
-<span class="nc" id="L188">		final char ch = it.peek(0);</span>
-<span class="nc" id="L189">		it.jump();</span>
-<span class="nc" id="L190">		return new ReToken(ReTokenType.LOOK_AHEAD, &quot;?&quot; + ch);</span>
+<span class="fc" id="L186">		it.jump();</span>
+<span class="fc" id="L187">		it.jump();</span>
+<span class="fc" id="L188">		final char ch = it.peek(0);</span>
+<span class="fc" id="L189">		it.jump();</span>
+<span class="fc" id="L190">		return new ReToken(ReTokenType.LOOK_AHEAD, &quot;?&quot; + ch);</span>
 	}
 
 	private static ReToken readLookBehind(CharInspector it) throws RegexParsingException {
-<span class="nc" id="L194">		it.jump();</span>
-<span class="nc" id="L195">		it.jump();</span>
-<span class="nc" id="L196">		it.jump();</span>
-<span class="nc" id="L197">		final char ch = it.peek(0);</span>
-<span class="nc" id="L198">		it.jump();</span>
-<span class="nc" id="L199">		return new ReToken(ReTokenType.LOOK_BEHIND, &quot;?&lt;&quot; + ch);</span>
+<span class="fc" id="L194">		it.jump();</span>
+<span class="fc" id="L195">		it.jump();</span>
+<span class="fc" id="L196">		it.jump();</span>
+<span class="fc" id="L197">		final char ch = it.peek(0);</span>
+<span class="fc" id="L198">		it.jump();</span>
+<span class="fc" id="L199">		return new ReToken(ReTokenType.LOOK_BEHIND, &quot;?&lt;&quot; + ch);</span>
 	}
 
 	private static ReToken readNamedGroup(CharInspector it) throws RegexParsingException {
-<span class="nc" id="L203">		it.jump();</span>
-<span class="nc" id="L204">		it.jump();</span>
-<span class="nc" id="L205">		it.jump();</span>
-<span class="nc" id="L206">		final StringBuilder namedGroup = new StringBuilder();</span>
+<span class="fc" id="L203">		it.jump();</span>
+<span class="fc" id="L204">		it.jump();</span>
+<span class="fc" id="L205">		it.jump();</span>
+<span class="fc" id="L206">		final StringBuilder namedGroup = new StringBuilder();</span>
 		while (true) {
-<span class="nc bnc" id="L208" title="All 2 branches missed.">			if (it.peek(0) == 0)</span>
+<span class="pc bpc" id="L208" title="1 of 2 branches missed.">			if (it.peek(0) == 0)</span>
 <span class="nc" id="L209">				throw new RegexParsingException(&quot;Unclosed named capturing group&quot;);</span>
-<span class="nc bnc" id="L210" title="All 2 branches missed.">			if (it.peek(0) == '&gt;') {</span>
-<span class="nc" id="L211">				it.jump();</span>
-<span class="nc" id="L212">				return new ReToken(ReTokenType.NAMED_GROUP, namedGroup.toString());</span>
+<span class="fc bfc" id="L210" title="All 2 branches covered.">			if (it.peek(0) == '&gt;') {</span>
+<span class="fc" id="L211">				it.jump();</span>
+<span class="fc" id="L212">				return new ReToken(ReTokenType.NAMED_GROUP, namedGroup.toString());</span>
 			}
-<span class="nc" id="L214">			namedGroup.append(it.peek(0));</span>
-<span class="nc" id="L215">			it.jump();</span>
+<span class="fc" id="L214">			namedGroup.append(it.peek(0));</span>
+<span class="fc" id="L215">			it.jump();</span>
 		}
 	}
 
 	private static ReToken readOpenParenthesis(CharInspector it) {
-<span class="nc" id="L220">		final char current0 = it.peek(0);</span>
-<span class="nc" id="L221">		it.jump();</span>
-<span class="nc" id="L222">		final StringBuilder result = new StringBuilder();</span>
-<span class="nc" id="L223">		result.append(current0);</span>
-<span class="nc bnc" id="L224" title="All 4 branches missed.">		if (it.peek(0) == '?' &amp;&amp; it.peek(1) == ':') {</span>
-<span class="nc" id="L225">			it.jump();</span>
-<span class="nc" id="L226">			it.jump();</span>
-<span class="nc" id="L227">			result.append(&quot;?:&quot;);</span>
+<span class="fc" id="L220">		final char current0 = it.peek(0);</span>
+<span class="fc" id="L221">		it.jump();</span>
+<span class="fc" id="L222">		final StringBuilder result = new StringBuilder();</span>
+<span class="fc" id="L223">		result.append(current0);</span>
+<span class="pc bpc" id="L224" title="1 of 4 branches missed.">		if (it.peek(0) == '?' &amp;&amp; it.peek(1) == ':') {</span>
+<span class="fc" id="L225">			it.jump();</span>
+<span class="fc" id="L226">			it.jump();</span>
+<span class="fc" id="L227">			result.append(&quot;?:&quot;);</span>
 		}
-<span class="nc bnc" id="L229" title="All 4 branches missed.">		if (it.peek(0) == '?' &amp;&amp; it.peek(1) == '!') {</span>
+<span class="pc bpc" id="L229" title="3 of 4 branches missed.">		if (it.peek(0) == '?' &amp;&amp; it.peek(1) == '!') {</span>
 <span class="nc" id="L230">			it.jump();</span>
 <span class="nc" id="L231">			it.jump();</span>
 <span class="nc" id="L232">			result.append(&quot;?!&quot;);</span>
 		}
-<span class="nc" id="L234">		return new ReToken(ReTokenType.PARENTHESIS_OPEN, result.toString());</span>
+<span class="fc" id="L234">		return new ReToken(ReTokenType.PARENTHESIS_OPEN, result.toString());</span>
 	}
 
 	private static boolean isStartQuantifier(CharInspector it) {
-<span class="nc" id="L238">		final char current0 = it.peek(0);</span>
-<span class="nc bnc" id="L239" title="All 8 branches missed.">		if (current0 == '*' || current0 == '+' || current0 == '?' || current0 == '{')</span>
-<span class="nc" id="L240">			return true;</span>
-<span class="nc" id="L241">		return false;</span>
+<span class="fc" id="L238">		final char current0 = it.peek(0);</span>
+<span class="fc bfc" id="L239" title="All 8 branches covered.">		if (current0 == '*' || current0 == '+' || current0 == '?' || current0 == '{')</span>
+<span class="fc" id="L240">			return true;</span>
+<span class="fc" id="L241">		return false;</span>
 	}
 
 	private static String readQuantifier(CharInspector it) throws RegexParsingException {
-<span class="nc" id="L245">		final char current0 = it.peek(0);</span>
-<span class="nc" id="L246">		it.jump();</span>
-<span class="nc" id="L247">		final StringBuilder tmp = new StringBuilder();</span>
-<span class="nc" id="L248">		tmp.append(current0);</span>
-<span class="nc bnc" id="L249" title="All 2 branches missed.">		if (current0 == '{')</span>
-<span class="nc bnc" id="L250" title="All 2 branches missed.">			while (it.peek(0) != 0) {</span>
-<span class="nc" id="L251">				final char ch = it.peek(0);</span>
-<span class="nc" id="L252">				tmp.append(ch);</span>
-<span class="nc" id="L253">				it.jump();</span>
-<span class="nc bnc" id="L254" title="All 2 branches missed.">				if (ch == '}')</span>
-<span class="nc" id="L255">					break;</span>
-<span class="nc" id="L256">			}</span>
-<span class="nc bnc" id="L257" title="All 2 branches missed.">		if (it.peek(0) == '?') {</span>
+<span class="fc" id="L245">		final char current0 = it.peek(0);</span>
+<span class="fc" id="L246">		it.jump();</span>
+<span class="fc" id="L247">		final StringBuilder tmp = new StringBuilder();</span>
+<span class="fc" id="L248">		tmp.append(current0);</span>
+<span class="fc bfc" id="L249" title="All 2 branches covered.">		if (current0 == '{')</span>
+<span class="pc bpc" id="L250" title="1 of 2 branches missed.">			while (it.peek(0) != 0) {</span>
+<span class="fc" id="L251">				final char ch = it.peek(0);</span>
+<span class="fc" id="L252">				tmp.append(ch);</span>
+<span class="fc" id="L253">				it.jump();</span>
+<span class="fc bfc" id="L254" title="All 2 branches covered.">				if (ch == '}')</span>
+<span class="fc" id="L255">					break;</span>
+<span class="fc" id="L256">			}</span>
+<span class="pc bpc" id="L257" title="1 of 2 branches missed.">		if (it.peek(0) == '?') {</span>
 <span class="nc" id="L258">			tmp.append('?');</span>
 <span class="nc" id="L259">			it.jump();</span>
 		}
 		// System.err.println(&quot;RESULT=&quot; + tmp);
-<span class="nc" id="L262">		final String result = tmp.toString();</span>
-<span class="nc bnc" id="L263" title="All 4 branches missed.">		if (result.startsWith(&quot;{&quot;) &amp;&amp; result.matches(&quot;^\\{[0-9,]+\\}$&quot;) == false)</span>
+<span class="fc" id="L262">		final String result = tmp.toString();</span>
+<span class="pc bpc" id="L263" title="1 of 4 branches missed.">		if (result.startsWith(&quot;{&quot;) &amp;&amp; result.matches(&quot;^\\{[0-9,]+\\}$&quot;) == false)</span>
 <span class="nc" id="L264">			throw new RegexParsingException(&quot;Bad quantifier &quot; + result);</span>
-<span class="nc" id="L265">		return result;</span>
+<span class="fc" id="L265">		return result;</span>
 	}
 
 	private static boolean isEscapedChar(CharInspector it) {
-<span class="nc" id="L269">		final char current0 = it.peek(0);</span>
-<span class="nc bnc" id="L270" title="All 2 branches missed.">		if (current0 == '\\') {</span>
+<span class="fc" id="L269">		final char current0 = it.peek(0);</span>
+<span class="pc bpc" id="L270" title="1 of 2 branches missed.">		if (current0 == '\\') {</span>
 <span class="nc" id="L271">			final char current1 = it.peek(1);</span>
 <span class="nc bnc" id="L272" title="All 30 branches missed.">			if (current1 == '.' || current1 == '*' || current1 == '\\' || current1 == '?' || current1 == '^'</span>
 					|| current1 == '$' || current1 == '|' || current1 == '(' || current1 == ')' || current1 == '['
 					|| current1 == ']' || current1 == '{' || current1 == '}' || current1 == '&lt;' || current1 == '&gt;')
 <span class="nc" id="L275">				return true;</span>
 		}
-<span class="nc" id="L277">		return false;</span>
+<span class="fc" id="L277">		return false;</span>
 	}
 
 	private static String readGroupPosix(CharInspector it) {
@@ -295,25 +295,25 @@ import net.sourceforge.plantuml.utils.CharInspector;
 	}
 
 	private static String readGroup(CharInspector it) {
-<span class="nc" id="L298">		final char current0 = it.peek(0);</span>
-<span class="nc bnc" id="L299" title="All 2 branches missed.">		if (current0 != '[')</span>
+<span class="fc" id="L298">		final char current0 = it.peek(0);</span>
+<span class="pc bpc" id="L299" title="1 of 2 branches missed.">		if (current0 != '[')</span>
 <span class="nc" id="L300">			throw new IllegalStateException();</span>
-<span class="nc" id="L301">		it.jump();</span>
-<span class="nc" id="L302">		final StringBuilder result = new StringBuilder();</span>
-<span class="nc bnc" id="L303" title="All 2 branches missed.">		while (it.peek(0) != 0) {</span>
-<span class="nc" id="L304">			char ch = it.peek(0);</span>
-<span class="nc" id="L305">			it.jump();</span>
-<span class="nc bnc" id="L306" title="All 2 branches missed.">			if (ch == ']')</span>
-<span class="nc" id="L307">				break;</span>
-<span class="nc" id="L308">			result.append(ch);</span>
-<span class="nc bnc" id="L309" title="All 2 branches missed.">			if (ch == '\\') {</span>
+<span class="fc" id="L301">		it.jump();</span>
+<span class="fc" id="L302">		final StringBuilder result = new StringBuilder();</span>
+<span class="pc bpc" id="L303" title="1 of 2 branches missed.">		while (it.peek(0) != 0) {</span>
+<span class="fc" id="L304">			char ch = it.peek(0);</span>
+<span class="fc" id="L305">			it.jump();</span>
+<span class="fc bfc" id="L306" title="All 2 branches covered.">			if (ch == ']')</span>
+<span class="fc" id="L307">				break;</span>
+<span class="fc" id="L308">			result.append(ch);</span>
+<span class="pc bpc" id="L309" title="1 of 2 branches missed.">			if (ch == '\\') {</span>
 <span class="nc" id="L310">				ch = it.peek(0);</span>
 <span class="nc" id="L311">				it.jump();</span>
 <span class="nc" id="L312">				result.append(ch);</span>
 			}
 
-<span class="nc" id="L315">		}</span>
-<span class="nc" id="L316">		return result.toString();</span>
+<span class="fc" id="L315">		}</span>
+<span class="fc" id="L316">		return result.toString();</span>
 	}
 
 	private static String readUnicodeClass(CharInspector it) throws RegexParsingException {
@@ -366,51 +366,51 @@ import net.sourceforge.plantuml.utils.CharInspector;
 	}
 
 	private static boolean isStartClass(CharInspector it) {
-<span class="nc" id="L369">		final char current0 = it.peek(0);</span>
-<span class="nc bnc" id="L370" title="All 2 branches missed.">		if (current0 == '.')</span>
+<span class="fc" id="L369">		final char current0 = it.peek(0);</span>
+<span class="pc bpc" id="L370" title="1 of 2 branches missed.">		if (current0 == '.')</span>
 <span class="nc" id="L371">			return true;</span>
-<span class="nc bnc" id="L372" title="All 2 branches missed.">		if (current0 == '\\')</span>
+<span class="pc bpc" id="L372" title="1 of 2 branches missed.">		if (current0 == '\\')</span>
 <span class="nc" id="L373">			return true;</span>
-<span class="nc" id="L374">		return false;</span>
+<span class="fc" id="L374">		return false;</span>
 	}
 
 	private static boolean isStartUnicodeClass(CharInspector it) {
-<span class="nc bnc" id="L378" title="All 6 branches missed.">		if (it.peek(0) == '\\' &amp;&amp; it.peek(1) == 'p' &amp;&amp; it.peek(2) == '{')</span>
+<span class="pc bpc" id="L378" title="5 of 6 branches missed.">		if (it.peek(0) == '\\' &amp;&amp; it.peek(1) == 'p' &amp;&amp; it.peek(2) == '{')</span>
 <span class="nc" id="L379">			return true;</span>
-<span class="nc bnc" id="L380" title="All 6 branches missed.">		if (it.peek(0) == '\\' &amp;&amp; it.peek(1) == 'x' &amp;&amp; it.peek(2) == '{')</span>
+<span class="pc bpc" id="L380" title="5 of 6 branches missed.">		if (it.peek(0) == '\\' &amp;&amp; it.peek(1) == 'x' &amp;&amp; it.peek(2) == '{')</span>
 <span class="nc" id="L381">			return true;</span>
-<span class="nc" id="L382">		return false;</span>
+<span class="fc" id="L382">		return false;</span>
 	}
 
 	private static boolean isStartUnicodeEscape(CharInspector it) {
-<span class="nc bnc" id="L386" title="All 4 branches missed.">		if (it.peek(0) == '\\' &amp;&amp; it.peek(1) == 'u')</span>
+<span class="pc bpc" id="L386" title="3 of 4 branches missed.">		if (it.peek(0) == '\\' &amp;&amp; it.peek(1) == 'u')</span>
 <span class="nc" id="L387">			return true;</span>
-<span class="nc" id="L388">		return false;</span>
+<span class="fc" id="L388">		return false;</span>
 	}
 
 	private static boolean isStartOctalEscape(CharInspector it) {
-<span class="nc bnc" id="L392" title="All 4 branches missed.">		if (it.peek(0) == '\\' &amp;&amp; it.peek(1) == '0')</span>
+<span class="pc bpc" id="L392" title="3 of 4 branches missed.">		if (it.peek(0) == '\\' &amp;&amp; it.peek(1) == '0')</span>
 <span class="nc" id="L393">			return true;</span>
-<span class="nc" id="L394">		return false;</span>
+<span class="fc" id="L394">		return false;</span>
 	}
 
 	private static boolean isSimpleLetter(char ch) {
-<span class="nc bnc" id="L398" title="All 4 branches missed.">		if (ch == '\\' || ch == '.')</span>
+<span class="pc bpc" id="L398" title="2 of 4 branches missed.">		if (ch == '\\' || ch == '.')</span>
 <span class="nc" id="L399">			return false;</span>
-<span class="nc" id="L400">		return true;</span>
+<span class="fc" id="L400">		return true;</span>
 	}
 
 	private static boolean isStartAnchor(CharInspector it) {
-<span class="nc" id="L404">		final char current0 = it.peek(0);</span>
-<span class="nc bnc" id="L405" title="All 4 branches missed.">		if (current0 == '^' || current0 == '$')</span>
+<span class="fc" id="L404">		final char current0 = it.peek(0);</span>
+<span class="pc bpc" id="L405" title="2 of 4 branches missed.">		if (current0 == '^' || current0 == '$')</span>
 <span class="nc" id="L406">			return true;</span>
-<span class="nc bnc" id="L407" title="All 2 branches missed.">		if (current0 == '\\') {</span>
+<span class="pc bpc" id="L407" title="1 of 2 branches missed.">		if (current0 == '\\') {</span>
 <span class="nc" id="L408">			final char current1 = it.peek(1);</span>
 <span class="nc bnc" id="L409" title="All 12 branches missed.">			if (current1 == 'A' || current1 == 'Z' || current1 == 'z' || current1 == 'G' || current1 == 'b'</span>
 					|| current1 == 'B')
 <span class="nc" id="L411">				return true;</span>
 		}
-<span class="nc" id="L413">		return false;</span>
+<span class="fc" id="L413">		return false;</span>
 	}
 
 	private static String readAnchor(CharInspector it) {

@@ -52,22 +52,22 @@ public class ETileLookAheadOrBehind extends ETile {
 
 	private final ETile orig;
 	private final HColorSet colorSet;
-<span class="nc" id="L55">	private final double deltax1 = 4;</span>
-<span class="nc" id="L56">	private final double deltax2 = 8;</span>
-<span class="nc" id="L57">	private final double deltay = 6;</span>
+<span class="fc" id="L55">	private final double deltax1 = 4;</span>
+<span class="fc" id="L56">	private final double deltax2 = 8;</span>
+<span class="fc" id="L57">	private final double deltay = 6;</span>
 	private final Style style;
 	private final UText supText;
 
 	private final FontConfiguration fc;
 
-<span class="nc" id="L63">	public ETileLookAheadOrBehind(ETile orig, FontConfiguration fc, Style style, HColorSet colorSet, String type) {</span>
-<span class="nc" id="L64">		this.style = style;</span>
-<span class="nc" id="L65">		this.orig = orig;</span>
-<span class="nc" id="L66">		this.fc = fc;</span>
-<span class="nc" id="L67">		this.colorSet = colorSet;</span>
-<span class="nc" id="L68">		this.supText = UText.build(type, fc);</span>
+<span class="fc" id="L63">	public ETileLookAheadOrBehind(ETile orig, FontConfiguration fc, Style style, HColorSet colorSet, String type) {</span>
+<span class="fc" id="L64">		this.style = style;</span>
+<span class="fc" id="L65">		this.orig = orig;</span>
+<span class="fc" id="L66">		this.fc = fc;</span>
+<span class="fc" id="L67">		this.colorSet = colorSet;</span>
+<span class="fc" id="L68">		this.supText = UText.build(type, fc);</span>
 
-<span class="nc" id="L70">	}</span>
+<span class="fc" id="L70">	}</span>
 
 	@Override
 	public double getH1(StringBounder stringBounder) {

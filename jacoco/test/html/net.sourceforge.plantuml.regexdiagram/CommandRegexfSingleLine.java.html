@@ -60,7 +60,7 @@ public class CommandRegexfSingleLine extends SingleLineCommand2&lt;PSystemRegex&
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="nc" id="L63">		return FirstTokens.ANYTHING;</span>
+<span class="fc" id="L63">		return FirstTokens.ANYTHING;</span>
 	}
 
 
@@ -81,10 +81,10 @@ public class CommandRegexfSingleLine extends SingleLineCommand2&lt;PSystemRegex&
 	@Override
 	protected CommandExecutionResult executeArg(PSystemRegex diagram, LineLocation location, RegexResult arg, ParserPass currentPass)
 			throws NoSuchColorException {
-<span class="nc" id="L84">		final String line = arg.get(&quot;LINE&quot;, 0);</span>
+<span class="fc" id="L84">		final String line = arg.get(&quot;LINE&quot;, 0);</span>
 
-<span class="nc" id="L86">		final StringLocated string = new StringLocated(line, location);</span>
-<span class="nc" id="L87">		return diagram.addBlocLines(BlocLines.from(Collections.singletonList(string)));</span>
+<span class="fc" id="L86">		final StringLocated string = new StringLocated(line, location);</span>
+<span class="fc" id="L87">		return diagram.addBlocLines(BlocLines.from(Collections.singletonList(string)));</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

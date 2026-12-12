@@ -60,13 +60,13 @@ public class ETileRegexGroupAllBut extends ETile {
 	private final HColorSet colorSet;
 
 	public ETileRegexGroupAllBut(List&lt;String&gt; elements, FontConfiguration fc, Style style, HColorSet colorSet,
-<span class="nc" id="L63">			ISkinParam skinParam) {</span>
-<span class="nc" id="L64">		this.elements1 = elements.subList(0, 1);</span>
-<span class="nc" id="L65">		this.elements2 = elements.subList(1, elements.size());</span>
-<span class="nc" id="L66">		this.fc = fc;</span>
-<span class="nc" id="L67">		this.style = style;</span>
-<span class="nc" id="L68">		this.colorSet = colorSet;</span>
-<span class="nc" id="L69">	}</span>
+<span class="fc" id="L63">			ISkinParam skinParam) {</span>
+<span class="fc" id="L64">		this.elements1 = elements.subList(0, 1);</span>
+<span class="fc" id="L65">		this.elements2 = elements.subList(1, elements.size());</span>
+<span class="fc" id="L66">		this.fc = fc;</span>
+<span class="fc" id="L67">		this.style = style;</span>
+<span class="fc" id="L68">		this.colorSet = colorSet;</span>
+<span class="fc" id="L69">	}</span>
 
 	private double getHalfHeight(StringBounder stringBounder) {
 <span class="nc" id="L72">		final double height1 = getTextDim(elements1, stringBounder).getHeight();</span>
