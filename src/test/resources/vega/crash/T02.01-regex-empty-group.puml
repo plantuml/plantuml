@@ -1,0 +1,8 @@
+---
+output: svg
+# Regex: an empty group draws nothing, so it is a parse error, not a crash
+expected-status: 400
+---
+@startregex
+()
+@endregex
