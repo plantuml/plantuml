@@ -128,6 +128,10 @@ public class CommandConstraint extends SingleLineCommand2<TimingDiagram> {
 				return CommandExecutionResult.error("No such participant " + part1);
 
 		}
+		final String constraintError = player1.cannotCreateConstraint();
+		if (constraintError != null)
+			return CommandExecutionResult.error(constraintError);
+
 		final TimeTick tick1 = TimeTickBuilder.parseTimeTick("TIME1", arg, diagram);
 		if (tick1 == null)
 			return CommandExecutionResult.error("Unknown time label");

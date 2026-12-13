@@ -68,6 +68,11 @@ public class PlayerBinary extends Player {
 	}
 
 	@Override
+	public String cannotDefineState() {
+		return "A binary only has high and low states";
+	}
+
+	@Override
 	public void defineState(String stateCode, String label) {
 		throw new UnsupportedOperationException();
 	}

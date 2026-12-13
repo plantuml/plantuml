@@ -137,6 +137,18 @@ public abstract class Player {
 
 	public abstract void createConstraint(TimeTick tick1, TimeTick tick2, String message, ArrowConfiguration config);
 
+	public String cannotDefineState() {
+		return null;
+	}
+
+	public String cannotSetState() {
+		return null;
+	}
+
+	public String cannotCreateConstraint() {
+		return null;
+	}
+
 	public final void drawFrameTitle(UGraphic ug) {
 		playerFrame.drawFrameTitle(ug);
 	}

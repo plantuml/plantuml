@@ -64,6 +64,10 @@ abstract class CommandChangeState extends SingleLineCommand2<TimingDiagram> {
 
 	protected CommandExecutionResult addState(TimingDiagram diagram, RegexResult arg, final Player player,
 			final TimeTick now) throws NoSuchColorException {
+		final String stateError = player.cannotSetState();
+		if (stateError != null)
+			return CommandExecutionResult.error(stateError);
+
 		final String comment = arg.get("COMMENT", 0);
 		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());
 		player.setState(now, comment, colors, getStates(arg));
