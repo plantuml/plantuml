@@ -1,0 +1,15 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: the rose skin gives objects the same default paddings as the
+' default skin (its header had lost its 2 px when the padding moved to the
+' style).
+skin rose
+object foobar {
+    foo = int
+    bar = bool
+}
+object empty
+foobar -> empty
+@enduml

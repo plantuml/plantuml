@@ -64,6 +64,7 @@ import net.sourceforge.plantuml.klimt.shape.TextBlockLineBefore;
 import net.sourceforge.plantuml.klimt.shape.TextBlockUtils;
 import net.sourceforge.plantuml.klimt.shape.URectangle;
 import net.sourceforge.plantuml.stereo.Stereotype;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.SName;
 import net.sourceforge.plantuml.style.Style;
@@ -96,7 +97,10 @@ public class EntityImageObject extends AbstractEntityImage implements Stencil, W
 		final FontConfiguration fcHeader = getStyleHeader().getFontConfiguration(getSkinParam().getIHtmlColorSet());
 
 		final TextBlock tmp = getUnderlinedName(entity).create(fcHeader, HorizontalAlignment.CENTER, getSkinParam());
-		this.name = TextBlockUtils.withMargin(tmp, getStyle().getPadding());
+		// The header query also matches the object's own declarations, so an
+		// "object { Padding ... }" (or "element") pads both the header and the
+		// fields; "object { header { Padding ... } }" pads the header only.
+		this.name = TextBlockUtils.withMargin(tmp, paddingOf(getStyleHeader(), DEFAULT_HEADER_PADDING));
 
 		if (stereotype == null || stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR) == null
 				|| portionShower.showPortion(EntityPortion.STEREOTYPE, entity) == false)
@@ -108,15 +112,35 @@ public class EntityImageObject extends AbstractEntityImage implements Stencil, W
 
 		showFields = portionShower.showPortion(EntityPortion.FIELD, entity);
 
-		if (entity.getBodier().getFieldsToDisplay().size() == 0 && showFields)
+		if (entity.getBodier().getFieldsToDisplay().size() == 0 && showFields) {
+			// An empty field compartment: one empty line (8) inside the same vertical
+			// padding as a filled one, 16 with the default padding.
+			final ClockwiseTopRightBottomLeft padding = paddingOf(getStyle(), DEFAULT_FIELDS_PADDING);
 			this.fields = new TextBlockLineBefore(getStyle().value(PName.LineThickness).asDouble(),
-					new TextBlockEmpty(10, 16));
-		else
+					new TextBlockEmpty(10, padding.getTop() + 8 + padding.getBottom()));
+		} else
 			this.fields = entity.getBodier().getBody(getSkinParam(), false, showFields, entity.getStereotype(),
 					getStyle(), null);
 
 		this.url = entity.getUrl99();
 
+	}
+
+	/**
+	 * The spacing an object has always had, kept when no style declares a Padding
+	 * (a skin that says nothing about it, such as debug.skin or a user's own):
+	 * 2 around the name, 4 above and below and 6 beside the fields (issue #2622).
+	 * The fields themselves fall back the same way, in BodyFactory.
+	 */
+	private static final ClockwiseTopRightBottomLeft DEFAULT_HEADER_PADDING = ClockwiseTopRightBottomLeft.same(2);
+	private static final ClockwiseTopRightBottomLeft DEFAULT_FIELDS_PADDING = ClockwiseTopRightBottomLeft
+			.topRightBottomLeft(4, 6, 4, 6);
+
+	private static ClockwiseTopRightBottomLeft paddingOf(Style style, ClockwiseTopRightBottomLeft ifUndeclared) {
+		if (style.hasValue(PName.Padding))
+			return style.getPadding();
+
+		return ifUndeclared;
 	}
 
 	private FontConfiguration getStereotypeFontConfiguration(Stereotype stereotype) {

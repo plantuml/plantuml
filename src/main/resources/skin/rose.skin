@@ -217,6 +217,16 @@ sequenceDiagram {
 classDiagram {
 }
 
+classDiagram,componentDiagram,objectDiagram {
+  object {
+    // Same object paddings as plantuml.skin (issue #2622)
+    Padding 4 6
+    header {
+      Padding 2 2
+    }
+  }
+}
+
 visibilityIcon {
   public {
     LineColor #038048

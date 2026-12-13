@@ -55,6 +55,7 @@ import net.sourceforge.plantuml.klimt.geom.XRectangle2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.TextBlockUtils;
 import net.sourceforge.plantuml.klimt.shape.TextBlockVertical;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.Style;
@@ -75,10 +76,18 @@ public class BodyEnhanced1 extends BodyEnhancedAbstract implements TextBlock, Wi
 	private final boolean inEllipse;
 	private final Style style;
 
+	/**
+	 * The space around each block of the body, inside its separator lines, when
+	 * it comes from a style (an object, issue #2622). Null keeps the historical
+	 * spacing of every other body: 4 above and below, getMarginX() on the sides.
+	 */
+	private final ClockwiseTopRightBottomLeft stylePadding;
+
 	BodyEnhanced1(HorizontalAlignment align, List<CharSequence> rawBody, ISkinParam skinParam, Entity entity,
-			Style style) {
+			Style style, ClockwiseTopRightBottomLeft stylePadding) {
 		super(align, style.getFontConfiguration(skinParam.getIHtmlColorSet(), entity.getColors()), style);
 		this.style = style;
+		this.stylePadding = stylePadding;
 		this.rawBody2 = Display.create(rawBody);
 
 		this.skinParam = skinParam;
@@ -93,6 +102,7 @@ public class BodyEnhanced1 extends BodyEnhancedAbstract implements TextBlock, Wi
 		super(align, style.getFontConfiguration(skinParam.getIHtmlColorSet(), entity.getColors()), style);
 
 		this.style = style;
+		this.stylePadding = null;
 		this.entity = entity;
 
 		this.skinParam = skinParam;
@@ -189,9 +199,11 @@ public class BodyEnhanced1 extends BodyEnhancedAbstract implements TextBlock, Wi
 	private TextBlock buildTextBlock(Display display, char separator, TextBlock title, StringBounder stringBounder) {
 		// TextBlock result = display.create9(titleConfig, align, skinParam,
 		// LineBreakStrategy.NONE);
-		TextBlock result = new MethodsOrFieldsArea(display, skinParam, align, entity, style);
-		result = decorate(result, separator, title, stringBounder);
-		return result;
+		final TextBlock result = new MethodsOrFieldsArea(display, skinParam, align, entity, style);
+		if (stylePadding == null)
+			return decorate(result, separator, title, stringBounder);
+
+		return decorate(result, separator, title, stringBounder, stylePadding);
 	}
 
 	private static final Pattern p = Pattern.compile("^(\\s+)");

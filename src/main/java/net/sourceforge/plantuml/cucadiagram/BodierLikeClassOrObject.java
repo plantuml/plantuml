@@ -233,8 +233,8 @@ public class BodierLikeClassOrObject extends BodierAbstract {
 				// TextBlockUtils.empty(0, 0));
 				return TextBlockUtils.empty(0, 0);
 
-			return BodyFactory.create1(skinParam.getDefaultTextAlignment(HorizontalAlignment.LEFT),
-					rawBodyWithoutHidden(), skinParam, stereotype, leaf, style);
+			return BodyFactory.create1WithStylePadding(skinParam.getDefaultTextAlignment(HorizontalAlignment.LEFT),
+					rawBodyWithoutHidden(), skinParam, leaf, style);
 		}
 		if (TeaVM.a())
 			assert type.isLikeClass();

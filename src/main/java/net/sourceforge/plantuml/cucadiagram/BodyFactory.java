@@ -47,8 +47,10 @@ import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.skin.VisibilityModifier;
 import net.sourceforge.plantuml.stereo.Stereotype;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.ISkinSimple;
+import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.Style;
 
 public class BodyFactory {
@@ -68,7 +70,19 @@ public class BodyFactory {
 
 	public static TextBlock create1(HorizontalAlignment align, List<CharSequence> rawBody, ISkinParam skinParam,
 			Stereotype stereotype, Entity entity, Style style) {
-		return new BodyEnhanced1(align, rawBody, skinParam, entity, style);
+		return new BodyEnhanced1(align, rawBody, skinParam, entity, style, null);
+	}
+
+	/**
+	 * Like {@link #create1}, but each block of the body is padded by the Padding of
+	 * the style instead of the historical constants (issue #2622). A style that
+	 * declares no Padding at all (a skin that says nothing about it) keeps the
+	 * historical spacing.
+	 */
+	public static TextBlock create1WithStylePadding(HorizontalAlignment align, List<CharSequence> rawBody,
+			ISkinParam skinParam, Entity entity, Style style) {
+		final ClockwiseTopRightBottomLeft padding = style.hasValue(PName.Padding) ? style.getPadding() : null;
+		return new BodyEnhanced1(align, rawBody, skinParam, entity, style, padding);
 	}
 
 	public static TextBlock create2(HorizontalAlignment align, Display display, ISkinParam skinParam,

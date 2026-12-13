@@ -3,7 +3,8 @@ output: svg
 ---
 @startuml
 ' issue #2622: Padding of an object set through a style pads its header
-' (the fields are not padded yet, see the issue).
+' and its (here empty) field compartment: one empty line between the same
+' 2 px above and below as a filled one.
 <style>
 object {
   FontColor Red

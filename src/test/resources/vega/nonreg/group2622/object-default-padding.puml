@@ -1,0 +1,17 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: with no style, an object keeps the spacing it always had:
+' 2 px around the name, 4 px above and below and 6 px beside each block of
+' fields, 16 px for an empty compartment.
+object foobar {
+    foo = int
+    --
+    bar = bool
+    == Title ==
+    baz = long
+}
+object empty
+foobar -> empty
+@enduml

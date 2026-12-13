@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="190px" preserveAspectRatio="none" style="width:277px;height:190px;background:#FFFFFF;" version="1.1" viewBox="0 0 277 190" width="277px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="entity" data-qualified-name="foobar" data-source-line="9" id="ent0001">
+      <rect fill="#F1F1F1" height="162" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="254.95" x="6" y="12"/>
+      <text fill="#000" font-size="14" textLength="39.637" x="113.656" y="52.889">foobar</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="259.95" y1="86" y2="86"/>
+      <text fill="#000" font-size="14" textLength="42.438" x="106" y="126.889">foo = int</text>
+      <text fill="#000" font-size="14" textLength="54.95" x="106" y="140.889">bar = bool</text>
+    </g>
+  </g>
+</svg>
