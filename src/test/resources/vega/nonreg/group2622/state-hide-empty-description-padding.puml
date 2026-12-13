@@ -1,0 +1,22 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: with "hide empty description", a state without description
+' is its name inside the padding (A); the minimum size of 50 x 40 still
+' applies (Bb, padding 2). C has a description and two compartments.
+hide empty description
+<style>
+state {
+  Padding 20 40
+}
+.small {
+  Padding 2
+}
+</style>
+state A
+state Bb <<small>>
+state C : with desc
+A --> Bb
+Bb --> C
+@enduml

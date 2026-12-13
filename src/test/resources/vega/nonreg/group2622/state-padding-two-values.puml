@@ -1,0 +1,18 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: the Padding of a state pads its name (20 px above and below,
+' centered between 40 px on each side) and its description (20 px below the
+' line, 40 px from the left border). An empty description keeps its own
+' padded compartment.
+<style>
+state {
+  Padding 20 40
+}
+</style>
+state A
+state B : first line
+B : second line
+A --> B
+@enduml

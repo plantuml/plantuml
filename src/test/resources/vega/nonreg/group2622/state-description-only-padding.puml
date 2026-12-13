@@ -1,0 +1,18 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: "state { description { Padding } }" pads the description
+' compartment only; the name keeps its historical 5 px above and below.
+<style>
+state {
+  description {
+    Padding 15 30
+  }
+}
+</style>
+state A
+state B : first line
+B : second line
+A --> B
+@enduml

@@ -1,0 +1,19 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: Padding 0 puts the name against the line and the borders; a
+' right-aligned description ends on the right border. The minimum height of
+' 50 px leaves room below.
+<style>
+state {
+  Padding 0
+  description {
+    HorizontalAlignment right
+  }
+}
+</style>
+state "A rather long state name" as A
+A : short
+state B : a much longer description line
+@enduml

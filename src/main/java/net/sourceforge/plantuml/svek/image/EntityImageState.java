@@ -47,11 +47,13 @@ import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
+import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.UEllipse;
 import net.sourceforge.plantuml.klimt.shape.ULine;
 import net.sourceforge.plantuml.stereo.Stereotype;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.SName;
 import net.sourceforge.plantuml.style.Style;
@@ -77,6 +79,21 @@ public class EntityImageState extends EntityImageStateCommon {
 	final private Style styleDescription;
 	final private Style style;
 
+	/**
+	 * The style paddings of the name and of the description compartments, null when
+	 * no style declares one (or only "root" does, see Style#getPaddingNotFromRoot):
+	 * when both are null, the state keeps its historical spacing (issue #2622).
+	 */
+	final private ClockwiseTopRightBottomLeft namePadding;
+	final private ClockwiseTopRightBottomLeft descriptionPadding;
+
+	/**
+	 * The historical spacing of the name: 5 above and below it, centered in a box 20
+	 * wider than the text.
+	 */
+	private static final ClockwiseTopRightBottomLeft DEFAULT_NAME_PADDING = ClockwiseTopRightBottomLeft
+			.topRightBottomLeft(MARGIN, 2 * MARGIN, MARGIN_LINE, 2 * MARGIN);
+
 	public EntityImageState(Entity entity) {
 		super(entity);
 
@@ -98,10 +115,59 @@ public class EntityImageState extends EntityImageStateCommon {
 		this.fields = list.create8(fieldsFontConfiguration, styleDescription.getHorizontalAlignment(), getSkinParam(),
 				CreoleMode.FULL, getStyleState().wrapWidth());
 
+		this.namePadding = styleName.getPaddingNotFromRoot(styleBuilder);
+		this.descriptionPadding = styleDescription.getPaddingNotFromRoot(styleBuilder);
+	}
+
+	private boolean isPadded() {
+		return namePadding != null || descriptionPadding != null;
+	}
+
+	private ClockwiseTopRightBottomLeft getNamePadding() {
+		if (namePadding == null)
+			return DEFAULT_NAME_PADDING;
+		return namePadding;
+	}
+
+	private double getHeightSymbol() {
+		if (withSymbol)
+			return 2 * smallRadius + smallMarginY;
+		return 0;
+	}
+
+	/**
+	 * With a style padding, the name compartment is the name inside the name padding,
+	 * and the description compartment the description inside the description padding.
+	 * A compartment whose style declares none keeps its historical spacing.
+	 */
+	private XDimension2D calculateDimensionPadded(StringBounder stringBounder) {
+		final XDimension2D dimName = name.calculateDimension(stringBounder);
+		final XDimension2D dimFields = fields.calculateDimension(stringBounder);
+		final ClockwiseTopRightBottomLeft np = getNamePadding();
+
+		final double widthName = dimName.getWidth() + np.getLeft() + np.getRight();
+		final double heightName = dimName.getHeight() + np.getTop() + np.getBottom();
+
+		final double widthFields;
+		final double heightFields;
+		if (descriptionPadding == null) {
+			widthFields = dimFields.getWidth() + 2 * MARGIN + 2 * MARGIN_LINE;
+			heightFields = dimFields.getHeight() + MARGIN_LINE + MARGIN;
+		} else {
+			widthFields = dimFields.getWidth() + descriptionPadding.getLeft() + descriptionPadding.getRight();
+			heightFields = dimFields.getHeight() + descriptionPadding.getTop() + descriptionPadding.getBottom();
+		}
+
+		final XDimension2D result = new XDimension2D(Math.max(widthName, widthFields),
+				heightName + heightFields + getHeightSymbol());
+		return result.atLeast(MIN_WIDTH, MIN_HEIGHT);
 	}
 
 	@Override
 	public XDimension2D calculateDimensionSlow(StringBounder stringBounder) {
+		if (isPadded())
+			return calculateDimensionPadded(stringBounder);
+
 		final XDimension2D dim = name.calculateDimension(stringBounder)
 				.mergeTB(fields.calculateDimension(stringBounder));
 		double heightSymbol = 0;
@@ -133,7 +199,11 @@ public class EntityImageState extends EntityImageStateCommon {
 		ug = ug.apply(stroke);
 
 		final HColorSet colorSet = getSkinParam().getIHtmlColorSet();
-		final double yLine = MARGIN + dimName.getHeight() + MARGIN_LINE;
+		final double yLine;
+		if (isPadded())
+			yLine = getNamePadding().getTop() + dimName.getHeight() + getNamePadding().getBottom();
+		else
+			yLine = MARGIN + dimName.getHeight() + MARGIN_LINE;
 
 		HColor northBackcolor = styleName.value(PName.BackGroundColor).asColor(colorSet);
 		HColor southBackcolor = styleDescription.value(PName.BackGroundColor).asColor(colorSet);
@@ -157,18 +227,40 @@ public class EntityImageState extends EntityImageStateCommon {
 			drawSymbol(ug, xSymbol, ySymbol);
 		}
 
-		final double xDesc = (dimTotal.getWidth() - dimName.getWidth()) / 2;
-		final double yDesc = MARGIN;
-		this.name.drawU(ug.apply(new UTranslate(xDesc, yDesc)));
+		if (isPadded()) {
+			drawPadded(ug, dimTotal, dimName, yLine);
+		} else {
+			final double xDesc = (dimTotal.getWidth() - dimName.getWidth()) / 2;
+			final double yDesc = MARGIN;
+			this.name.drawU(ug.apply(new UTranslate(xDesc, yDesc)));
 
-		final double xFields = MARGIN;
-		final double yFields = yLine + MARGIN_LINE;
-		this.styleDescription.getHorizontalAlignment().draw(ug, fields, xFields, yFields, dimTotal.getWidth());
+			final double xFields = MARGIN;
+			final double yFields = yLine + MARGIN_LINE;
+			this.styleDescription.getHorizontalAlignment().draw(ug, fields, xFields, yFields, dimTotal.getWidth());
+		}
 
 		if (url != null)
 			ug.closeUrl();
 
 		ug.closeGroup();
+	}
+
+	private void drawPadded(UGraphic ug, XDimension2D dimTotal, XDimension2D dimName, double yLine) {
+		final double width = dimTotal.getWidth();
+		final ClockwiseTopRightBottomLeft np = getNamePadding();
+		final double xName = np.getLeft() + (width - np.getLeft() - np.getRight() - dimName.getWidth()) / 2;
+		this.name.drawU(ug.apply(new UTranslate(xName, np.getTop())));
+
+		final HorizontalAlignment alignment = this.styleDescription.getHorizontalAlignment();
+		if (descriptionPadding == null) {
+			alignment.draw(ug, fields, MARGIN, yLine + MARGIN_LINE, width);
+			return;
+		}
+		final double left = descriptionPadding.getLeft();
+		final double inner = width - left - descriptionPadding.getRight();
+		final double widthFields = fields.calculateDimension(ug.getStringBounder()).getWidth();
+		final double xFields = left + alignment.getPosition(widthFields, inner);
+		this.fields.drawU(ug.apply(new UTranslate(xFields, yLine + descriptionPadding.getTop())));
 	}
 
 	public static void drawSymbol(UGraphic ug, double xSymbol, double ySymbol) {

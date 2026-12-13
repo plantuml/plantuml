@@ -1,0 +1,12 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: cerulean declares "root { Padding 6 }"; states keep the
+' spacing they had before style padding, with or without description.
+!theme cerulean
+state A
+state B : first line
+B : second line
+A --> B
+@enduml
