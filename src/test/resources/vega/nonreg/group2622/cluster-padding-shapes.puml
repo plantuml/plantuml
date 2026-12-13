@@ -1,0 +1,35 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: every cluster shape takes the Padding of its style, measured
+' from its frame and, at the top, from under its title (lower in a cloud or a
+' database than in a rectangle).
+<style>
+rectangle, node, frame, cloud, database, folder, component {
+  Padding 25
+}
+</style>
+rectangle R {
+  rectangle X
+}
+node N {
+  rectangle Y
+}
+frame F {
+  rectangle Z
+}
+cloud C {
+  rectangle W
+}
+database D {
+  rectangle V
+}
+folder Fo {
+  rectangle U
+}
+component Co {
+  rectangle T
+}
+X --> Y
+@enduml

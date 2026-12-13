@@ -103,6 +103,7 @@ import net.sourceforge.plantuml.skin.PragmaKey;
 import net.sourceforge.plantuml.skin.VisibilityModifier;
 import net.sourceforge.plantuml.skin.rose.Rose;
 import net.sourceforge.plantuml.stereo.Stereotype;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.SName;
 import net.sourceforge.plantuml.style.Style;
@@ -110,6 +111,7 @@ import net.sourceforge.plantuml.style.StyleQueries;
 import net.sourceforge.plantuml.style.StyleQuery;
 import net.sourceforge.plantuml.svek.Cluster;
 import net.sourceforge.plantuml.svek.ClusterHeader;
+import net.sourceforge.plantuml.svek.ClusterPadding;
 import net.sourceforge.plantuml.svek.CucaDiagramFileMaker;
 import net.sourceforge.plantuml.svek.GeneralImageBuilder;
 import net.sourceforge.plantuml.svek.IEntityImage;
@@ -899,7 +901,7 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 			created.put(link, createEdge(stringBounder, zz, g, link, node1, node2));
 		}
 
-		exportLevelContent(zz, g, rootLeaves, rootGroups, rootStarts, links);
+		exportLevelContent(stringBounder, zz, g, rootLeaves, rootGroups, rootStarts, links);
 
 		for (Link link : lines1)
 			created.put(link, createEdge(stringBounder, zz, g, link, getAgnode(zz, link.getEntity1()),
@@ -1079,30 +1081,32 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 	// Mirrors Cluster.printCluster1 followed by Cluster.printCluster2 for one
 	// cluster: the start nodes of inverted links, the other leaves, then the
 	// nested clusters. For a packed group, 'graph' is the graph of its parent.
-	private void exportLevel(Globals zz, ST_Agraph_s graph, Entity parent, List<Link> links) {
+	private void exportLevel(StringBounder stringBounder, Globals zz, ST_Agraph_s graph, Entity parent,
+			List<Link> links) {
 		final List<Entity> leaves = new ArrayList<>();
 		final List<Entity> groups = new ArrayList<>();
 		collectLevel(parent, false, leaves, groups);
 		final List<Entity> starts = getInvertedStarts(leaves, links);
 		exportEntities(zz, graph, starts);
-		exportLevelContent(zz, graph, leaves, groups, starts, links);
+		exportLevelContent(stringBounder, zz, graph, leaves, groups, starts, links);
 	}
 
-	private void exportLevelContent(Globals zz, ST_Agraph_s graph, List<Entity> leaves, List<Entity> groups,
-			List<Entity> alreadyExported, List<Link> links) {
+	private void exportLevelContent(StringBounder stringBounder, Globals zz, ST_Agraph_s graph, List<Entity> leaves,
+			List<Entity> groups, List<Entity> alreadyExported, List<Link> links) {
 		for (Entity leaf : leaves)
 			if (alreadyExported.contains(leaf) == false)
 				exportEntity(zz, graph, leaf);
 
 		for (Entity group : groups)
-			exportGroup(zz, graph, group, links);
+			exportGroup(stringBounder, zz, graph, group, links);
 	}
 
-	private void exportGroup(Globals zz, ST_Agraph_s graph, Entity group, List<Link> links) {
+	private void exportGroup(StringBounder stringBounder, Globals zz, ST_Agraph_s graph, Entity group,
+			List<Link> links) {
 		// A packed group draws no frame of its own: its content goes into the parent
 		// graph, ordered as a level of its own (ClusterDotString, packed case).
 		if (group.isPacked()) {
-			exportLevel(zz, graph, group, links);
+			exportLevel(stringBounder, zz, graph, group, links);
 			return;
 		}
 
@@ -1113,14 +1117,6 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 		}
 		JUtils.LOG2("cluster = " + cluster.getClusterId());
 		final ST_Agraph_s cluster1 = agsubg(zz, graph, new CString(cluster.getClusterId()), true);
-		if (cluster.isLabel()) {
-			final double width = cluster.getTitleAndAttributeWidth();
-			// +8: artificial extra margin for the Smetana pipeline only (issue #1638 -
-			// Smetana does not reserve enough vertical space between a cluster's title
-			// and its nested components, unlike the external dot pipeline).
-			final double height = cluster.getTitleAndAttributeHeight() - 5 + 8;
-			agsafeset(zz, cluster1, new CString("label"), createLabelDim(width, height), new CString(""));
-		}
 		// Base containment margin applied to EVERY cluster. Smetana's default is
 		// CL_OFFSET = 8 (see gen.lib.dotgen.position__c: clust_ht for the vertical
 		// padding, separate_subclust for the horizontal gap between two sibling
@@ -1138,10 +1134,39 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 		if (uSymbol != null && uSymbol.suppWidthBecauseOfShape() > 0)
 			clusterMargin = Math.max(clusterMargin, 20);
 
-		agsafeset(zz, cluster1, new CString("margin"), new CString("" + clusterMargin), new CString(""));
+		// A style Padding (issue #2622) puts the content into a subcluster that keeps
+		// the margin above, so that the room between the clusters it holds does not
+		// change: the padding is the margin of the cluster around it.
+		final ClockwiseTopRightBottomLeft stylePadding = cluster.getStylePadding();
+		final ClusterPadding padding = stylePadding == null ? null
+				: ClusterPadding.create(stylePadding, clusterMargin, cluster.isLabel(),
+						cluster.getTitleAndAttributeWidth(), cluster.getTitleAndAttributeHeight() - 5,
+						cluster.getHeaderHeight(stringBounder));
+		cluster.setPadding(padding);
+
+		if (cluster.isLabel()) {
+			final double width = cluster.getTitleAndAttributeWidth();
+			// +8: artificial extra margin for the Smetana pipeline only (issue #1638 -
+			// Smetana does not reserve enough vertical space between a cluster's title
+			// and its nested components, unlike the external dot pipeline). A padding
+			// sets that room itself.
+			final double height = padding == null ? cluster.getTitleAndAttributeHeight() - 5 + 8
+					: padding.getLabelHeight();
+			agsafeset(zz, cluster1, new CString("label"), createLabelDim(width, height), new CString(""));
+		}
 
 		this.clusters.put(group, cluster1);
-		this.exportLevel(zz, cluster1, group, links);
+		if (padding == null) {
+			agsafeset(zz, cluster1, new CString("margin"), new CString("" + clusterMargin), new CString(""));
+			this.exportLevel(stringBounder, zz, cluster1, group, links);
+			return;
+		}
+		agsafeset(zz, cluster1, new CString("margin"), new CString("" + padding.getClusterMargin()), new CString(""));
+		// A subgraph inherits the attributes of its parent: reset its label and margin
+		final ST_Agraph_s content = agsubg(zz, cluster1, new CString(cluster.getClusterId() + "p"), true);
+		agsafeset(zz, content, new CString("label"), new CString(""), new CString(""));
+		agsafeset(zz, content, new CString("margin"), new CString("" + clusterMargin), new CString(""));
+		this.exportLevel(stringBounder, zz, content, group, links);
 	}
 
 	private CString createLabelDim(final double width, final double height) {

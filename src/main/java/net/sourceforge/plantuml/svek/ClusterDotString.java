@@ -52,6 +52,7 @@ import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
 import net.sourceforge.plantuml.skin.AlignmentParam;
 import net.sourceforge.plantuml.skin.PragmaKey;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.utils.MyCollections;
@@ -112,15 +113,21 @@ public class ClusterDotString {
 		if (protection0)
 			subgraphClusterNoLabel(sb, "p0");
 
+		final ClusterPadding padding = getPadding(stringBounder, thereALinkFromOrToGroup1, protection1);
+		cluster.setPadding(padding);
+
 		sb.append("subgraph " + cluster.getClusterId() + " {");
 		sb.append("style=solid;");
 		sb.append("color=\"" + XColor.toHexRGBColor(cluster.getColor()) + "\";");
+		if (padding != null)
+			sb.append("margin=" + padding.getClusterMargin() + ";");
 
 		final String label;
 		if (cluster.isLabel()) {
 			final StringBuilder sblabel = new StringBuilder("<");
-			SvekEdge.appendTable(sblabel, cluster.getTitleAndAttributeWidth(), cluster.getTitleAndAttributeHeight() - 5,
-					cluster.getTitleColor());
+			final int labelHeight = padding == null ? cluster.getTitleAndAttributeHeight() - 5
+					: padding.getLabelHeight();
+			SvekEdge.appendTable(sblabel, cluster.getTitleAndAttributeWidth(), labelHeight, cluster.getTitleColor());
 			sblabel.append(">");
 			label = sblabel.toString();
 			final HorizontalAlignment align = skinParam.getHorizontalAlignment(AlignmentParam.packageTitleAlignment,
@@ -149,10 +156,10 @@ public class ClusterDotString {
 			sb.append(Cluster.getSpecialPointId(cluster.getGroup()) + " [shape=point,width=.01,label=\"\"];");
 
 		if (thereALinkFromOrToGroup1)
-			subgraphClusterNoLabel(sb, "i");
+			subgraphClusterInner(sb, "i", padding);
 
 		if (protection1)
-			subgraphClusterNoLabel(sb, "p1");
+			subgraphClusterInner(sb, "p1", padding);
 
 		if (skinParam.useSwimlanes(type)) {
 			sb.append("{rank = source; ");
@@ -203,6 +210,31 @@ public class ClusterDotString {
 		SvekUtils.println(sb);
 	}
 
+	/**
+	 * What to ask Graphviz for, so that the style Padding of the cluster can be
+	 * honoured (issue #2622); null when the cluster declares none. The subclusters
+	 * nested inside it ("i" and "p1") keep their margin, so the room between the
+	 * clusters it holds does not change. Without them (Graphviz 2.39 and 2.40),
+	 * every cluster inside would inherit the margin of this one: the padding is
+	 * not honoured there.
+	 */
+	private ClusterPadding getPadding(StringBounder stringBounder, boolean withInnerLinkProtection,
+			boolean withInnerProtection) {
+		final ClockwiseTopRightBottomLeft stylePadding = cluster.getStylePadding();
+		if (stylePadding == null)
+			return null;
+
+		int innerMargin = 0;
+		if (withInnerLinkProtection)
+			innerMargin += ClusterPadding.GRAPHVIZ_MARGIN;
+		if (withInnerProtection)
+			innerMargin += ClusterPadding.GRAPHVIZ_MARGIN;
+		if (innerMargin == 0)
+			return null;
+		return ClusterPadding.create(stylePadding, innerMargin, cluster.isLabel(), cluster.getTitleAndAttributeWidth(),
+				cluster.getTitleAndAttributeHeight() - 5, cluster.getHeaderHeight(stringBounder));
+	}
+
 	private String getSourceInPoint(DiagramType type) {
 		if (skinParam.useSwimlanes(type))
 			return "sourceIn" + cluster.getColor();
@@ -244,6 +276,14 @@ public class ClusterDotString {
 
 	private void subgraphClusterNoLabel(StringBuilder sb, String id) {
 		subgraphClusterWithLabel(sb, id, "\"\"");
+	}
+
+	// A subgraph inherits the margin of the cluster around it: a padded cluster
+	// gives the ones nested inside it the default margin back.
+	private void subgraphClusterInner(StringBuilder sb, String id, ClusterPadding padding) {
+		subgraphClusterNoLabel(sb, id);
+		if (padding != null)
+			sb.append("margin=" + ClusterPadding.GRAPHVIZ_MARGIN + ";");
 	}
 
 	private void subgraphClusterWithLabel(StringBuilder sb, String id, String label) {

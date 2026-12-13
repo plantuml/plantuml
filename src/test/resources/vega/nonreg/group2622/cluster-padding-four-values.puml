@@ -1,0 +1,18 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: four values (top 10, right 30, bottom 20, left 40), left to
+' right.
+left to right direction
+<style>
+package {
+  Padding 10 30 20 40
+}
+</style>
+package P {
+  class A
+  class B
+  A --> B
+}
+@enduml

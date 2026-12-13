@@ -3,9 +3,9 @@ output: svg
 ---
 @startuml
 ' issue #2622: transitions cross the borders, so the composite states are
-' clusters laid out by Graphviz/Smetana. Their name and description are
-' padded (20 px, 40 px on the sides) and the cluster label reserves that
-' room; the space around the inner states is left to the layout.
+' clusters laid out by Graphviz/Smetana. Their name, their description and
+' their body are padded (20 px, 40 px on the sides): the inner states are
+' 20 px below the line and 40 px from the side borders.
 <style>
 state {
   Padding 20 40

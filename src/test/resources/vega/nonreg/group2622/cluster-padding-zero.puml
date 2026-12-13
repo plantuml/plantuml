@@ -1,0 +1,21 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: "Padding 0": the classes touch the frame of their package and
+' the line of its tab. A package keeps the width its title needs.
+<style>
+package {
+  Padding 0
+}
+</style>
+package "A rather long package title" as P {
+  class A
+}
+package Q {
+  class B
+  class C
+  B --> C
+}
+A --> B
+@enduml

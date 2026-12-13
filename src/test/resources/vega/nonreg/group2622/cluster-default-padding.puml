@@ -1,0 +1,31 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: with no Padding declared (here only "root" has one, which a
+' cluster ignores), packages, nested packages and deployment shapes keep the
+' room the layout has always left around their content.
+<style>
+root {
+  Padding 12
+}
+</style>
+allowmixing
+package P1 {
+  class A
+  class B
+  A --> B
+  package Inner {
+    class C
+  }
+}
+class Out
+Out --> P1
+node N {
+  rectangle X
+}
+cloud Cl {
+  database Db
+}
+X --> Db
+@enduml
