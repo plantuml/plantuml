@@ -68,7 +68,7 @@ public abstract class AbstractNumericPlayer extends Player {
 
 	@Override
 	public String cannotDefineState() {
-		return "A numeric player has no named states";
+		return "An analog or digital player has no named states";
 	}
 
 	@Override
