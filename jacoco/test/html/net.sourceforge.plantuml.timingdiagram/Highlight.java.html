@@ -82,8 +82,8 @@ public class Highlight {
 
 	private HColor getBackColor() {
 <span class="fc" id="L84">		final HColor result = colors.getColor(ColorType.BACK);</span>
-<span class="pc bpc" id="L85" title="1 of 2 branches missed.">		if (result == null)</span>
-<span class="nc" id="L86">			return getStyle().value(PName.BackGroundColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">		if (result == null)</span>
+<span class="fc" id="L86">			return getStyle().value(PName.BackGroundColor).asColor(skinParam.getIHtmlColorSet());</span>
 
 <span class="fc" id="L88">		return result;</span>
 	}

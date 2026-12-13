@@ -390,9 +390,9 @@ public class TimingDiagram extends TitledDiagram implements Clocks {
 	}
 
 	public TimeTick getClockValue(String clockName, int nb) {
-<span class="nc" id="L393">		final PlayerClock clock = clocks.get(clockName);</span>
-<span class="nc bnc" id="L394" title="All 2 branches missed.">		if (clock == null)</span>
-<span class="nc" id="L395">			return null;</span>
+<span class="fc" id="L393">		final PlayerClock clock = clocks.get(clockName);</span>
+<span class="pc bpc" id="L394" title="1 of 2 branches missed.">		if (clock == null)</span>
+<span class="fc" id="L395">			return null;</span>
 
 <span class="nc" id="L397">		return new TimeTick(clock.getPeriod().multiply(BigDecimal.valueOf(nb)), TimingFormat.DECIMAL);</span>
 	}
@@ -426,8 +426,8 @@ public class TimingDiagram extends TitledDiagram implements Clocks {
 	}
 
 	public CommandExecutionResult addBreak(TimeTick from, TimeTick to) {
-<span class="pc bpc" id="L429" title="2 of 4 branches missed.">		if (from == null || to == null)</span>
-<span class="nc" id="L430">			return CommandExecutionResult.error(&quot;Unknown time&quot;);</span>
+<span class="fc bfc" id="L429" title="All 4 branches covered.">		if (from == null || to == null)</span>
+<span class="fc" id="L430">			return CommandExecutionResult.error(&quot;Unknown time&quot;);</span>
 <span class="pc bpc" id="L431" title="1 of 2 branches missed.">		if (from.compareTo(to) &gt;= 0)</span>
 <span class="nc" id="L432">			return CommandExecutionResult.error(&quot;A break must end after it starts&quot;);</span>
 <span class="pc bpc" id="L433" title="1 of 2 branches missed.">		if (ruler.addBreak(from, to) == false)</span>

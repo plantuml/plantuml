@@ -138,8 +138,8 @@ public class CommandClock extends SingleLineCommand2&lt;TimingDiagram&gt; {
 <span class="fc" id="L138">		final BigDecimal pulse = getBigDecimal(arg.get(&quot;PULSE&quot;, 0));</span>
 <span class="fc" id="L139">		final BigDecimal offset = getBigDecimal(arg.get(&quot;OFFSET&quot;, 0));</span>
 <span class="fc" id="L140">		String full = arg.get(&quot;FULL&quot;, 0);</span>
-<span class="pc bpc" id="L141" title="1 of 2 branches missed.">		if (full == null)</span>
-<span class="nc" id="L142">			full = &quot;&quot;;</span>
+<span class="fc bfc" id="L141" title="All 2 branches covered.">		if (full == null)</span>
+<span class="fc" id="L142">			full = &quot;&quot;;</span>
 <span class="fc" id="L143">		final String stereotypeString = arg.get(&quot;STEREO&quot;, 0);</span>
 <span class="fc" id="L144">		Stereotype stereotype = null;</span>
 <span class="pc bpc" id="L145" title="1 of 2 branches missed.">		if (stereotypeString != null)</span>
