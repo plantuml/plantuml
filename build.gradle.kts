@@ -1436,17 +1436,20 @@ if (fastBuild) {
 }
 
 // ===============
-// Sonar analysis (CI: .github/workflows/build-for-sonar.yml runs `gradle build sonar -PjavacRelease=21`)
+// Sonar analysis (CI: .github/workflows/build-for-sonar.yml runs `gradle build`, then `gradle sonar`, with -PjavacRelease=21)
 // ===============
 sonar {
 	properties {
 		property("sonar.projectKey", "plantuml_plantuml")
 		property("sonar.organization", "plantuml")
+		property("sonar.coverage.jacoco.xmlReportPaths",
+			layout.buildDirectory.file("reports/jacoco/test/jacocoTestReport.xml").get().asFile.path)
 	}
 }
 
-tasks.named("sonar") {
-    dependsOn(tasks.jacocoTestReport)
+// `build` does not generate the JaCoCo XML report that Sonar reads
+tasks.sonar {
+	dependsOn(tasks.jacocoTestReport)
 }
 
 // The Vega tests on the C, JS and Wasm engines (gradle vegaCheckPrerequisites, vegaJs, vegaWasm,
