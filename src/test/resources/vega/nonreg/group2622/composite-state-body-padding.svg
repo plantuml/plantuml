@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="STATE" height="188px" preserveAspectRatio="none" style="width:202px;height:188px;background:#FFFFFF;" version="1.1" viewBox="0 0 202 188" width="202px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="entity" data-qualified-name="Pad" data-source-line="17" id="ent0001">
+      <path d="M18.5,15.5 L104.5,15.5 A12.5,12.5 0 0 1 117,28 L117,39.5 L6,39.5 L6,28 A12.5,12.5 0 0 1 18.5,15.5" fill="#F1F1F1"/>
+      <rect fill="#F1F1F1" height="19" style="stroke:#F1F1F1;stroke-width:1;" width="111" x="6" y="39.5"/>
+      <rect fill="none" height="153" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="111" x="6" y="15.5"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="6" x2="117" y1="39.5" y2="39.5"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="6" x2="117" y1="58.5" y2="58.5"/>
+      <text fill="#000" font-size="14" textLength="24.938" x="49.031" y="31.389">Pad</text>
+      <text fill="#000" font-size="14" textLength="42" x="11" y="50.389">attr line</text>
+      <g class="entity" data-qualified-name="Pad.P1" data-source-line="19" id="ent0002">
+        <rect fill="#F1F1F1" height="50" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="50" x="37" y="89.5"/>
+        <line style="stroke:#181818;stroke-width:0.5;" x1="37" x2="87" y1="113.5" y2="113.5"/>
+        <text fill="#000" font-size="14" textLength="17.15" x="53.425" y="105.389">P1</text>
+      </g>
+    </g>
+    <g class="entity" data-qualified-name="Zero" data-source-line="21" id="ent0003">
+      <path d="M147.5,12 L173.5,12 A12.5,12.5 0 0 1 186,24.5 L186,36 L135,36 L135,24.5 A12.5,12.5 0 0 1 147.5,12" fill="#F1F1F1"/>
+      <rect fill="none" height="160" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="51" x="135" y="12"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="135" x2="186" y1="36" y2="36"/>
+      <text fill="#000" font-size="14" textLength="28.788" x="146.106" y="27.889">Zero</text>
+      <g class="entity" data-qualified-name="Zero.Z1" data-source-line="22" id="ent0004">
+        <rect fill="#F1F1F1" height="50" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="50" x="136" y="37"/>
+        <line style="stroke:#181818;stroke-width:0.5;" x1="136" x2="186" y1="61" y2="61"/>
+        <text fill="#000" font-size="14" textLength="16.363" x="152.819" y="52.889">Z1</text>
+      </g>
+      <g class="entity" data-qualified-name="Zero.Z2" data-source-line="23" id="ent0005">
+        <rect fill="#F1F1F1" height="50" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="50" x="136" y="123"/>
+        <line style="stroke:#181818;stroke-width:0.5;" x1="136" x2="186" y1="147" y2="147"/>
+        <text fill="#000" font-size="14" textLength="16.363" x="152.819" y="138.889">Z2</text>
+      </g>
+      <g class="link" data-entity-1="ent0004" data-entity-2="ent0005" data-link-type="dependency" id="lnk6">
+        <polygon fill="#181818" points="161,122.758,165,113.758,161,117.758,157,113.758,161,122.758" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+        <path d="M161,87.296 C161,98.441 161,106.621 161,117.758" fill="none" style="stroke:#181818;stroke-width:1;"/>
+      </g>
+    </g>
+  </g>
+</svg>

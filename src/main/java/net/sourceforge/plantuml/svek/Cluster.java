@@ -456,8 +456,13 @@ public class Cluster implements Moveable {
 
 		final FrontierCalculator frontierCalculator = new FrontierCalculator(getRectangleArea(), insides, points,
 				skinParam.getRankdir());
-		if (getTitleAndAttributeWidth() > 0 && getTitleAndAttributeHeight() > 0)
-			frontierCalculator.ensureMinWidth(getTitleAndAttributeWidth() + 10);
+		if (getTitleAndAttributeWidth() > 0 && getTitleAndAttributeHeight() > 0) {
+			final CompositeStatePadding padding = CompositeStatePadding.ofCluster(group);
+			if (padding.isPadded())
+				frontierCalculator.ensureMinWidth(padding.getClusterWidth(getTitleAndAttributeWidth()));
+			else
+				frontierCalculator.ensureMinWidth(getTitleAndAttributeWidth() + 10);
+		}
 
 		this.rectangleArea = frontierCalculator.getSuggestedPosition();
 
@@ -518,6 +523,13 @@ public class Cluster implements Moveable {
 			stroke = EntityImageStateCommon.getStyleState(group.getStereotype(), styleBuilder4).getStroke();
 		}
 
+		final CompositeStatePadding padding = CompositeStatePadding.ofCluster(group);
+		if (padding.isPadded()) {
+			drawUStatePadded(ug, rounded, shadowing, title, attribute, padding, borderColor, northBackcolor,
+					centerBackColor, southBackcolor, stroke);
+			return;
+		}
+
 		final double descriptionHeight = attributeHeight + (attributeHeight > 0 ? IEntityImage.MARGIN : 0);
 
 		final double nameHeight = title.calculateDimension(ug.getStringBounder()).getHeight() + IEntityImage.MARGIN;
@@ -536,11 +548,43 @@ public class Cluster implements Moveable {
 			attribute.drawU(ug.apply(new UTranslate(rectangleArea.getMinX() + IEntityImage.MARGIN,
 					rectangleArea.getMinY() + nameHeight + IEntityImage.MARGIN / 2.0)));
 
+		drawStateSymbol(ug, borderColor);
+	}
+
+	private void drawStateSymbol(UGraphic ug, HColor borderColor) {
 		final Stereotype stereotype = group.getStereotype();
 		final boolean withSymbol = stereotype != null && stereotype.isWithOOSymbol();
 		if (withSymbol)
 			EntityImageState.drawSymbol(ug.apply(borderColor), rectangleArea.getMaxX(), rectangleArea.getMaxY());
+	}
 
+	/**
+	 * A composite state whose style declares a Padding: its name and its description
+	 * are drawn inside their padded zones, as the label of the cluster reserves them
+	 * (ClusterHeader). The room around the inner states is left to the layout.
+	 */
+	private void drawUStatePadded(UGraphic ug, double rounded, double shadowing, TextBlock title,
+			TextBlock attribute, CompositeStatePadding padding, HColor borderColor, HColor northBackcolor,
+			HColor centerBackColor, HColor southBackcolor, UStroke stroke) {
+		final StringBounder stringBounder = ug.getStringBounder();
+		final XDimension2D dimTitle = title.calculateDimension(stringBounder);
+		final XDimension2D dimAttribute = attribute.calculateDimension(stringBounder);
+		final double nameHeight = padding.getNameZone(dimTitle).getHeight();
+		final double descriptionHeight = padding.getDescriptionZone(dimAttribute).getHeight();
+
+		final RoundedContainer r = new RoundedContainer(borderColor, rectangleArea.getDimension(), nameHeight,
+				descriptionHeight, northBackcolor, centerBackColor, southBackcolor, stroke, rounded, shadowing);
+		final UGraphic ugState = ug.apply(rectangleArea.getPosition());
+		r.drawU(ugState);
+
+		final double width = rectangleArea.getWidth();
+		padding.drawName(ugState, title, dimTitle, width);
+		final HorizontalAlignment alignment = EntityImageStateCommon
+				.getStyleStateDescription(group.getStereotype(), skinParam.getCurrentStyleBuilder())
+				.getHorizontalAlignment();
+		padding.drawDescription(ugState.apply(UTranslate.dy(nameHeight)), attribute, dimAttribute, alignment, width);
+
+		drawStateSymbol(ug, borderColor);
 	}
 
 	public void setPosition(XPoint2D min, XPoint2D max) {

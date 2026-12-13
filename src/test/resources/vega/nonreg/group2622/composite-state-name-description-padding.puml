@@ -1,0 +1,25 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: the name and the description of a composite state have their
+' own sub-styles; the body keeps its historical spacing.
+<style>
+state {
+  name {
+    Padding 15 30
+  }
+  description {
+    Padding 10 20
+    HorizontalAlignment right
+  }
+}
+</style>
+state "A long composite name" as C {
+  state D
+}
+state F : attr line
+state F {
+  state G
+}
+@enduml

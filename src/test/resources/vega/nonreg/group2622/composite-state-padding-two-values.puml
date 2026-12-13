@@ -1,0 +1,29 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: the Padding of a composite state pads its name (20 px above
+' and below), its description and its body: the inner states are 20 px
+' below the line and 40 px from the side borders, within a pixel (their
+' bounds are measured as for any diagram). Concurrent regions (X) too. No
+' transition crosses the borders: each one is drawn whole (InnerStateAutonom).
+<style>
+state {
+  Padding 20 40
+}
+</style>
+state C {
+  state D
+  state E
+  D --> E
+}
+state F : attr line
+state F {
+  state G
+}
+state X {
+  state X1
+  --
+  state X2
+}
+@enduml

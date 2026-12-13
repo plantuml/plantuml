@@ -90,9 +90,17 @@ public final class ClusterHeader {
 			final int suppHeightBecauseOfShape = uSymbol == null ? 0 : uSymbol.suppHeightBecauseOfShape();
 			final int suppWidthBecauseOfShape = uSymbol == null ? 0 : uSymbol.suppWidthBecauseOfShape();
 
-			this.titleAndAttributeWidth = (int) Math.max(dimLabel.getWidth(), attributeWidth) + suppWidthBecauseOfShape;
-			this.titleAndAttributeHeight = (int) (dimLabel.getHeight() + attributeHeight + marginForFields
-					+ suppHeightBecauseOfShape);
+			final CompositeStatePadding padding = CompositeStatePadding.ofCluster(g);
+			if (padding.isPadded()) {
+				// The label reserves the room of the padded name and description (issue #2622)
+				this.titleAndAttributeWidth = padding.getClusterLabelWidth(dimLabel, dimAttribute);
+				this.titleAndAttributeHeight = padding.getClusterLabelHeight(dimLabel, dimAttribute);
+			} else {
+				this.titleAndAttributeWidth = (int) Math.max(dimLabel.getWidth(), attributeWidth)
+						+ suppWidthBecauseOfShape;
+				this.titleAndAttributeHeight = (int) (dimLabel.getHeight() + attributeHeight + marginForFields
+						+ suppHeightBecauseOfShape);
+			}
 		}
 
 	}
