@@ -1,0 +1,16 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: Padding of an object set through a style pads its header
+' (the fields are not padded yet, see the issue).
+<style>
+object {
+  FontColor Red
+  Padding 2 20
+}
+</style>
+object A
+object B
+A -> B
+@enduml

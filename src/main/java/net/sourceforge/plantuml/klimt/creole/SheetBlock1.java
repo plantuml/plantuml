@@ -195,7 +195,13 @@ public class SheetBlock1 extends TextBlockMemoized implements Atom, Stencil {
 	@Override
 	public XDimension2D calculateDimensionSlow(StringBounder stringBounder) {
 		initMap(stringBounder);
-		return minMax.getDimension().delta(padding.getBottom() + padding.getTop());
+		// The width grows by the left and right padding, the height by the top and
+		// bottom one, matching the (left, top) translation of drawU(). Adding top +
+		// bottom to both only looked right with a uniform padding: a style such as
+		// "Padding 2 50" (mindmap/wbs nodes, gantt notes) drew the text 50 px to the
+		// right inside a box only 4 px wider (issue #2622).
+		return minMax.getDimension().delta(padding.getLeft() + padding.getRight(),
+				padding.getTop() + padding.getBottom());
 	}
 
 	@Override

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="WBS" height="156px" preserveAspectRatio="none" style="width:237px;height:156px;background:#FFFFFF;" version="1.1" viewBox="0 0 237 156" width="237px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <line style="stroke:#181818;stroke-width:1.5;" x1="53.338" x2="53.338" y1="68" y2="88"/>
+    <rect fill="#F1F1F1" height="16" style="stroke:#181818;stroke-width:1.5;" width="66.675" x="20" y="88"/>
+    <text fill="#000" font-size="12" x="50" y="99.333">a</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="140.013" x2="140.013" y1="68" y2="88"/>
+    <rect fill="#F1F1F1" height="16" style="stroke:#181818;stroke-width:1.5;" width="66.675" x="106.675" y="88"/>
+    <text fill="#000" font-size="12" x="136.675" y="99.333">b</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="140.013" x2="150.013" y1="127" y2="127"/>
+    <rect fill="#F1F1F1" height="16" style="stroke:#181818;stroke-width:1.5;" width="66" x="150.013" y="119"/>
+    <text fill="#000" font-size="12" x="180.013" y="130.333">c</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="140.013" x2="140.013" y1="104" y2="127"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="53.338" x2="140.013" y1="68" y2="68"/>
+    <rect fill="#F1F1F1" height="28" style="stroke:#181818;stroke-width:1.5;" width="117.45" x="37.95" y="20"/>
+    <text fill="#000" font-size="12" textLength="38.025" x="67.95" y="31.333">first line</text>
+    <text fill="#000" font-size="12" textLength="57.45" x="67.95" y="43.333">second line</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="96.675" x2="96.675" y1="48" y2="68"/>
+  </g>
+</svg>

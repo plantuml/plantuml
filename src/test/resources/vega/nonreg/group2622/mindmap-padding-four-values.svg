@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="MINDMAP" height="65px" preserveAspectRatio="none" style="width:367px;height:65px;background:#FFFFFF;" version="1.1" viewBox="0 0 367 65" width="367px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <rect fill="#F1F1F1" height="24" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="67.488" x="131.425" y="20"/>
+    <text fill="#000" font-size="14" textLength="22.488" x="136.425" y="30.889">first</text>
+    <rect fill="#F1F1F1" height="24" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="97.938" x="248.913" y="20"/>
+    <text fill="#000" font-size="14" textLength="52.937" x="253.913" y="30.889">second 1</text>
+    <path d="M198.913,32 L208.913,32 C223.913,32 223.913,32 238.913,32 L248.913,32" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#F1F1F1" height="24" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="71.425" x="10" y="20"/>
+    <text fill="#000" font-size="14" textLength="26.425" x="15" y="30.889">left 1</text>
+    <path d="M131.425,32 L121.425,32 C106.425,32 106.425,32 91.425,32 L81.425,32" fill="none" style="stroke:#181818;stroke-width:1;"/>
+  </g>
+</svg>

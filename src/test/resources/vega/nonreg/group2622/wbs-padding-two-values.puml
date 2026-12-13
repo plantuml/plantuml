@@ -1,0 +1,19 @@
+---
+output: svg
+---
+@startwbs
+' issue #2622: a non-uniform Padding ("2 50": 2 top/bottom, 50 left/right)
+' used to grow the node by top+bottom (4 px) in both directions while the
+' text was shifted by the left padding (50 px): the labels spilled out of
+' their boxes. The box must now be 100 px wider than its text.
+<style>
+node {
+  FontColor Red
+  Padding 2 50
+}
+</style>
+* first
+** second 1
+** second 2
+** second 3
+@endwbs

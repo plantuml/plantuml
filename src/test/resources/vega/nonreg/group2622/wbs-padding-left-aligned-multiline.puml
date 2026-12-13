@@ -1,0 +1,17 @@
+---
+output: svg
+---
+@startwbs
+' issue #2622: same defect with a left-aligned multi-line label and a
+' nested node: each box must keep 30 px on the left and on the right.
+<style>
+node {
+  Padding 2 30
+  HorizontalAlignment left
+}
+</style>
+* first line\nsecond line
+** a
+** b
+*** c
+@endwbs

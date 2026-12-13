@@ -1,0 +1,19 @@
+---
+output: svg
+---
+@startgantt
+' issue #2622: a gantt note goes through the same text block; with a
+' non-uniform Padding its text used to run into the folded corner.
+<style>
+ganttDiagram {
+  note {
+    Padding 2 30
+  }
+}
+</style>
+[Task1] requires 4 days
+note bottom
+  a note
+  on two lines
+end note
+@endgantt
