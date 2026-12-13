@@ -1,0 +1,17 @@
+---
+output: svg
+---
+@startmindmap
+' issue #2622: four different sides (top 0, right 40, bottom 10, left 5),
+' on both sides of the root: the text sits at (5, 0) inside its node and
+' the node is 45 px wider and 10 px taller than the text.
+<style>
+node {
+  Padding 0 40 10 5
+}
+</style>
+* first
+** second 1
+left side
+** left 1
+@endmindmap

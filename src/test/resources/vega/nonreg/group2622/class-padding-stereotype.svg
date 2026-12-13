@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="202px" preserveAspectRatio="none" style="width:197px;height:202px;background:#FFFFFF;" version="1.1" viewBox="0 0 197 202" width="197px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--class Big-->
+    <g class="entity" data-qualified-name="Big" data-source-line="8" id="ent0001">
+      <rect fill="#F1F1F1" height="174" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="94.4" x="6" y="12"/>
+      <ellipse cx="37" cy="45" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="32" y="50">C</text>
+      <text fill="#000" font-size="12" font-style="italic" textLength="29.4" x="51" y="41.333">«big»</text>
+      <text fill="#000" font-size="14" textLength="20.3" x="55.55" y="54.889">Big</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="99.4" y1="78" y2="78"/>
+      <text fill="#000" font-size="14" x="26" y="108.889">x</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="99.4" y1="132" y2="132"/>
+      <text fill="#000" font-size="14" textLength="16.275" x="26" y="162.889">y()</text>
+    </g>
+    <!--class Plain-->
+    <g class="entity" data-qualified-name="Plain" data-source-line="12" id="ent0002">
+      <rect fill="#F1F1F1" height="76" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="63.238" x="118.5" y="61"/>
+      <ellipse cx="133.5" cy="77" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="128.5" y="82">C</text>
+      <text fill="#000" font-size="14" textLength="31.238" x="147.5" y="80.889">Plain</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="119.5" x2="180.738" y1="93" y2="93"/>
+      <text fill="#000" font-size="14" x="124.5" y="107.889">x</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="119.5" x2="180.738" y1="115" y2="115"/>
+      <text fill="#000" font-size="14" textLength="16.275" x="124.5" y="129.889">y()</text>
+    </g>
+  </g>
+</svg>

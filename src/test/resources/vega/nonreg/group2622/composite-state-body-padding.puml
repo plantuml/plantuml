@@ -1,0 +1,30 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: "state { body { Padding } }" pads the body only: the inner
+' states are 30 px from the line and from the borders (Pad), or touch them
+' (Zero, through a stereotype), within a pixel. The name and the
+' description keep their historical spacing.
+<style>
+state {
+  body {
+    Padding 30
+  }
+}
+.zero {
+  body {
+    Padding 0
+  }
+}
+</style>
+state Pad : attr line
+state Pad {
+  state P1
+}
+state Zero <<zero>> {
+  state Z1
+  state Z2
+  Z1 --> Z2
+}
+@enduml

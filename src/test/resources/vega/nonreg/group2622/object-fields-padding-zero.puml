@@ -1,0 +1,17 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: Padding 0 means no space at all between the border and the
+' text, in the header and in the fields.
+<style>
+object {
+  Padding 0
+}
+</style>
+object foobar {
+    foo = int
+    bar = bool
+}
+object empty
+@enduml

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="122px" preserveAspectRatio="none" style="width:161px;height:122px;background:#FFFFFF;" version="1.1" viewBox="0 0 161 122" width="161px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="entity" data-qualified-name="foobar" data-source-line="4" id="ent0001">
+      <rect fill="#F1F1F1" height="94" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="69.313" x="6" y="12"/>
+      <text fill="#000" font-size="14" textLength="39.637" x="20.838" y="24.889">foobar</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="74.313" y1="30" y2="30"/>
+      <text fill="#000" font-size="14" textLength="42.438" x="12" y="44.889">foo = int</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="7" x2="74.313" y1="52" y2="52"/>
+      <text fill="#000" font-size="14" textLength="54.95" x="12" y="66.889">bar = bool</text>
+      <text fill="#000" font-size="14" textLength="57.313" x="12" y="98.889">baz = long</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="7" x2="27.4" y1="81" y2="81"/>
+      <line style="stroke:#181818;stroke-width:1;" x1="7" x2="27.4" y1="83" y2="83"/>
+      <text fill="#000" font-size="14" textLength="26.513" x="27.4" y="84.389">Title</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="53.913" x2="74.313" y1="81" y2="81"/>
+      <line style="stroke:#181818;stroke-width:1;" x1="53.913" x2="74.313" y1="83" y2="83"/>
+    </g>
+    <g class="entity" data-qualified-name="empty" data-source-line="11" id="ent0002">
+      <rect fill="#F1F1F1" height="34" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="52.063" x="93.5" y="42"/>
+      <text fill="#000" font-size="14" textLength="38.063" x="100.5" y="54.889">empty</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="94.5" x2="144.563" y1="60" y2="60"/>
+    </g>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" id="lnk3">
+      <polygon fill="#181818" points="93.462,59,84.462,55,88.462,59,84.462,63,93.462,59" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M75.063,59 C81.196,59 82.329,59 88.462,59" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+  </g>
+</svg>

@@ -68,6 +68,7 @@ public final class ClusterHeader {
 
 	private int titleAndAttributeWidth = 0;
 	private int titleAndAttributeHeight = 0;
+	private double headerHeight = 0;
 	private final TextBlock title;
 	private final TextBlock stereo;
 	private final Entity g;
@@ -90,9 +91,22 @@ public final class ClusterHeader {
 			final int suppHeightBecauseOfShape = uSymbol == null ? 0 : uSymbol.suppHeightBecauseOfShape();
 			final int suppWidthBecauseOfShape = uSymbol == null ? 0 : uSymbol.suppWidthBecauseOfShape();
 
-			this.titleAndAttributeWidth = (int) Math.max(dimLabel.getWidth(), attributeWidth) + suppWidthBecauseOfShape;
-			this.titleAndAttributeHeight = (int) (dimLabel.getHeight() + attributeHeight + marginForFields
-					+ suppHeightBecauseOfShape);
+			final CompositeStatePadding padding = CompositeStatePadding.ofCluster(g);
+			if (padding.isPadded()) {
+				// The label reserves the room of the padded name and description (issue #2622)
+				this.titleAndAttributeWidth = padding.getClusterLabelWidth(dimLabel, dimAttribute);
+				this.titleAndAttributeHeight = padding.getClusterLabelHeight(dimLabel, dimAttribute);
+				this.headerHeight = padding.getNameZone(dimLabel).getHeight()
+						+ padding.getDescriptionZone(dimAttribute).getHeight();
+			} else {
+				this.titleAndAttributeWidth = (int) Math.max(dimLabel.getWidth(), attributeWidth)
+						+ suppWidthBecauseOfShape;
+				this.titleAndAttributeHeight = (int) (dimLabel.getHeight() + attributeHeight + marginForFields
+						+ suppHeightBecauseOfShape);
+				// The room the layout has always reserved for the header: the label,
+				// 5 shorter, and 8 around it
+				this.headerHeight = titleAndAttributeHeight - 5 + ClusterPadding.LABEL_TO_CLUSTER_HEIGHT;
+			}
 		}
 
 	}
@@ -103,6 +117,14 @@ public final class ClusterHeader {
 
 	public final int getTitleAndAttributeHeight() {
 		return titleAndAttributeHeight;
+	}
+
+	/**
+	 * From the top of the frame to the bottom of the header, where the style
+	 * Padding of the cluster starts (issue #2622); 0 without header.
+	 */
+	public final double getHeaderHeight() {
+		return headerHeight;
 	}
 
 	public final TextBlock getTitle() {

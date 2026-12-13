@@ -1,0 +1,24 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: Padding 0 removes every historical margin, in the header
+' (only 3 px are kept between the circle and the name) and in the body.
+<style>
+class {
+  Padding 0
+}
+</style>
+class Foo<T> <<stereo>> {
+  field : int
+  method()
+}
+class Bar
+class Sep {
+  a
+  --
+  b
+  .. t ..
+  c
+}
+@enduml

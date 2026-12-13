@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="212px" preserveAspectRatio="none" style="width:130px;height:212px;background:#FFFFFF;" version="1.1" viewBox="0 0 130 212" width="130px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="entity" data-qualified-name="foobar" data-source-line="9" id="ent0001">
+      <rect fill="#F1F1F1" height="184" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="108.012" x="6" y="12"/>
+      <text fill="#000" font-size="14" textLength="39.637" x="40.188" y="32.889">foobar</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="113.012" y1="46" y2="46"/>
+      <text fill="#000" font-size="14" textLength="42.438" x="31" y="66.889">foo = int</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="7" x2="113.012" y1="80" y2="80"/>
+      <text fill="#000" font-size="14" textLength="54.95" x="31" y="100.889">bar = bool</text>
+      <text fill="#000" font-size="14" textLength="57.313" x="31" y="141.889">baz = long</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="7" x2="46.75" y1="121" y2="121"/>
+      <line style="stroke:#181818;stroke-width:1;" x1="7" x2="46.75" y1="123" y2="123"/>
+      <text fill="#000" font-size="14" textLength="26.513" x="46.75" y="124.389">Title</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="73.262" x2="113.012" y1="121" y2="121"/>
+      <line style="stroke:#181818;stroke-width:1;" x1="73.262" x2="113.012" y1="123" y2="123"/>
+      <text fill="#000" font-size="14" textLength="58.012" x="31" y="182.889">qux = char</text>
+      <line style="stroke:#181818;stroke-width:1;stroke-dasharray:1,2;" x1="7" x2="42.55" y1="162" y2="162"/>
+      <text fill="#000" font-size="14" textLength="34.913" x="42.55" y="165.389">Other</text>
+      <line style="stroke:#181818;stroke-width:1;stroke-dasharray:1,2;" x1="77.462" x2="113.012" y1="162" y2="162"/>
+    </g>
+  </g>
+</svg>

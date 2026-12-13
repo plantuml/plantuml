@@ -77,6 +77,11 @@ class USymbolPerson extends USymbol {
 		return new Margin(10, 10, 10, 10);
 	}
 
+	private Margin getMargin(Fashion fashion) {
+		// The head is added above the body.
+		return withPadding(fashion, getMargin(), NO_DECORATION);
+	}
+
 	@Override
 	public TextBlock asSmall(TextBlock name, final TextBlock label, final TextBlock stereotype,
 			final Fashion symbolContext, final HorizontalAlignment stereoAlignment) {
@@ -90,7 +95,7 @@ class USymbolPerson extends USymbol {
 				final double headSize = headSize(dimBody);
 				drawHeadAndBody(ug, symbolContext.getDeltaShadow(), dimBody, headSize);
 				final TextBlock tb = TextBlockUtils.mergeTB(stereotype, label, stereoAlignment);
-				final Margin margin = getMargin();
+				final Margin margin = getMargin(symbolContext);
 				tb.drawU(ug.apply(new UTranslate(margin.getX1(), margin.getY1() + headSize)));
 			}
 
@@ -104,7 +109,7 @@ class USymbolPerson extends USymbol {
 			private XDimension2D bodyDimension(StringBounder stringBounder) {
 				final XDimension2D dimLabel = label.calculateDimension(stringBounder);
 				final XDimension2D dimStereo = stereotype.calculateDimension(stringBounder);
-				return getMargin().addDimension(dimStereo.mergeTB(dimLabel));
+				return getMargin(symbolContext).addDimension(dimStereo.mergeTB(dimLabel));
 			}
 		};
 	}

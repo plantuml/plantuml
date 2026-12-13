@@ -49,9 +49,12 @@ import net.sourceforge.plantuml.klimt.drawing.UGraphic;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
+import net.sourceforge.plantuml.klimt.geom.MinMax;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.TextBlockMemoized;
+import net.sourceforge.plantuml.klimt.shape.TextBlockUtils;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.SName;
@@ -77,6 +80,8 @@ public final class InnerStateAutonom extends TextBlockMemoized implements IEntit
 	private HColor northBackcolor;
 	private HColor centerBackColor;
 	private HColor southBackcolor;
+	private final CompositeStatePadding padding;
+	private MinMax bodyContent;
 
 	public InnerStateAutonom(IEntityImage im, Entity group) {
 		this.im = Objects.requireNonNull(im);
@@ -88,6 +93,7 @@ public final class InnerStateAutonom extends TextBlockMemoized implements IEntit
 		final Style style = EntityImageStateCommon.getStyleState(group.getStereotype(), styleBuilder);
 		this.styleDescription = EntityImageStateCommon.getStyleStateDescription(group.getStereotype(), styleBuilder);
 
+		this.padding = CompositeStatePadding.of(group.getStereotype(), styleBuilder);
 		this.rounded = style.value(PName.RoundCorner).asDouble();
 		this.shadowing = style.getShadowing();
 
@@ -133,8 +139,15 @@ public final class InnerStateAutonom extends TextBlockMemoized implements IEntit
 		final XDimension2D total = calculateDimension(ug.getStringBounder());
 		final double marginForFields = attr.getHeight() > 0 ? IEntityImage.MARGIN : 0;
 
-		final double nameHeight = IEntityImage.MARGIN + text.getHeight() + IEntityImage.MARGIN_LINE;
-		final double descriptionHeight = attr.getHeight() + marginForFields;
+		final double nameHeight;
+		final double descriptionHeight;
+		if (padding.isPadded()) {
+			nameHeight = padding.getNameZone(text).getHeight();
+			descriptionHeight = padding.getDescriptionZone(attr).getHeight();
+		} else {
+			nameHeight = IEntityImage.MARGIN + text.getHeight() + IEntityImage.MARGIN_LINE;
+			descriptionHeight = attr.getHeight() + marginForFields;
+		}
 
 		final RoundedContainer r = new RoundedContainer(borderColor, total, nameHeight, descriptionHeight,
 				northBackcolor, centerBackColor, southBackcolor, stroke, rounded, shadowing);
@@ -151,13 +164,23 @@ public final class InnerStateAutonom extends TextBlockMemoized implements IEntit
 			ug.startUrl(url);
 
 		r.drawU(ug);
-		name.drawU(ug.apply(new UTranslate((total.getWidth() - text.getWidth()) / 2, IEntityImage.MARGIN)));
 		final HorizontalAlignment horizontalAlignment = styleDescription.getHorizontalAlignment();
-		horizontalAlignment.draw(ug, attribute, IEntityImage.MARGIN,
-				IEntityImage.MARGIN + text.getHeight() + IEntityImage.MARGIN, total.getWidth());
+		if (padding.isPadded()) {
+			padding.drawName(ug, name, text, total.getWidth());
+			padding.drawDescription(ug.apply(UTranslate.dy(nameHeight)), attribute, attr, horizontalAlignment,
+					total.getWidth());
+			final ClockwiseTopRightBottomLeft body = padding.getBody();
+			final MinMax inner = getBodyContent(ug.getStringBounder());
+			im.drawU(ug.apply(new UTranslate(body.getLeft() - inner.getMinX(),
+					nameHeight + descriptionHeight + body.getTop() - inner.getMinY())));
+		} else {
+			name.drawU(ug.apply(new UTranslate((total.getWidth() - text.getWidth()) / 2, IEntityImage.MARGIN)));
+			horizontalAlignment.draw(ug, attribute, IEntityImage.MARGIN,
+					IEntityImage.MARGIN + text.getHeight() + IEntityImage.MARGIN, total.getWidth());
 
-		final double spaceYforURL = getSpaceYforURL(ug.getStringBounder());
-		im.drawU(ug.apply(new UTranslate(IEntityImage.MARGIN, spaceYforURL)));
+			final double spaceYforURL = getSpaceYforURL(ug.getStringBounder());
+			im.drawU(ug.apply(new UTranslate(IEntityImage.MARGIN, spaceYforURL)));
+		}
 
 		if (withSymbol)
 			EntityImageState.drawSymbol(ug.apply(borderColor), total.getWidth(), total.getHeight());
@@ -178,6 +201,25 @@ public final class InnerStateAutonom extends TextBlockMemoized implements IEntit
 		return suppY + IEntityImage.MARGIN_LINE;
 	}
 
+	/**
+	 * What the body padding is measured from, in the coordinates of im. im comes with
+	 * margins of its own (6 before and 9 after the inner states, see SvekResult): a
+	 * body Padding is measured from the inner states themselves, while the historical
+	 * spacing is measured from im, margins included.
+	 */
+	private MinMax getBodyContent(StringBounder stringBounder) {
+		if (bodyContent == null) {
+			final XDimension2D dim = im.calculateDimension(stringBounder);
+			final MinMax minMax = padding.hasBodyPadding() ? TextBlockUtils.getMinMax(im, stringBounder, false)
+					: null;
+			if (minMax != null && minMax.getWidth() >= 0 && minMax.getHeight() >= 0)
+				bodyContent = minMax;
+			else
+				bodyContent = MinMax.fromDim(dim);
+		}
+		return bodyContent;
+	}
+
 	public HColor getBackcolor() {
 		return null;
 	}
@@ -187,6 +229,10 @@ public final class InnerStateAutonom extends TextBlockMemoized implements IEntit
 		final XDimension2D img = im.calculateDimension(stringBounder);
 		final XDimension2D text = name.calculateDimension(stringBounder);
 		final XDimension2D attr = attribute.calculateDimension(stringBounder);
+
+		if (padding.isPadded())
+			return padding.getNameZone(text).mergeTB(padding.getDescriptionZone(attr),
+					padding.getBodyZone(getBodyContent(stringBounder).getDimension()));
 
 		final XDimension2D dim = text.mergeTB(attr, img);
 		final double marginForFields = attr.getHeight() > 0 ? IEntityImage.MARGIN : 0;

@@ -69,6 +69,7 @@ import net.sourceforge.plantuml.klimt.shape.TextBlockMemoized;
 import net.sourceforge.plantuml.klimt.shape.TextBlockUtils;
 import net.sourceforge.plantuml.klimt.shape.TextBlockWithUrl;
 import net.sourceforge.plantuml.skin.VisibilityModifier;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.Style;
@@ -80,8 +81,17 @@ import net.sourceforge.plantuml.utils.CharHidder;
 public class MethodsOrFieldsArea extends TextBlockMemoized implements WithPorts {
 
 	public TextBlock asBlockMemberImpl() {
-		return new TextBlockLineBefore(style.value(PName.LineThickness).asDouble(),
-				TextBlockUtils.withMargin(this, 6, 4));
+		return asBlockMemberImpl(null);
+	}
+
+	/**
+	 * This compartment under its separator line, padded by {@code padding}, or by the
+	 * historical 6 beside and 4 above and below when it is null (issue #2622).
+	 */
+	public TextBlock asBlockMemberImpl(ClockwiseTopRightBottomLeft padding) {
+		final TextBlock padded = padding == null ? TextBlockUtils.withMargin(this, 6, 4)
+				: TextBlockUtils.withMargin(this, padding);
+		return new TextBlockLineBefore(style.value(PName.LineThickness).asDouble(), padded);
 	}
 
 	private final ISkinParam skinParam;

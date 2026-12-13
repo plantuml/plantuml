@@ -1,0 +1,18 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: a Padding given to the header sub-style pads the header only;
+' the fields keep their default spacing.
+<style>
+object {
+  header {
+    Padding 10 30
+  }
+}
+</style>
+object foobar {
+    foo = int
+    bar = bool
+}
+@enduml

@@ -1,0 +1,27 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: a Padding through a stereotype, on a package that holds other
+' packages and is the end of links: the packages inside keep their own
+' spacing, the links end on the frame.
+<style>
+.big {
+  Padding 40
+}
+</style>
+package Outer <<big>> {
+  package Inner1 {
+    class A
+  }
+  package Inner2 {
+    class B
+  }
+  class C
+  A --> B
+}
+class D
+D --> Outer
+Outer --> D
+C --> D
+@enduml

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DESCRIPTION" height="324px" preserveAspectRatio="none" style="width:473px;height:324px;background:#FFFFFF;" version="1.1" viewBox="0 0 473 324" width="473px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--entity H-->
+    <g class="entity" data-qualified-name="H" data-source-line="9" id="ent0001">
+      <text fill="#000" font-size="14" textLength="53.725" x="82.863" y="63.889">hexagon</text>
+    </g>
+    <!--entity Pe-->
+    <g class="entity" data-qualified-name="Pe" data-source-line="10" id="ent0002">
+      <ellipse cx="277.394" cy="28.183" fill="#F1F1F1" rx="16.183" ry="16.183" style="stroke:#181818;stroke-width:0.5;"/>
+      <rect fill="#F1F1F1" height="64" rx="16.183" ry="16.183" style="stroke:#181818;stroke-width:0.5;" width="92.788" x="231" y="44.366"/>
+      <text fill="#000" font-size="14" textLength="42.788" x="256" y="80.255">person</text>
+    </g>
+    <!--entity Pa-->
+    <g class="entity" data-qualified-name="Pa" data-source-line="11" id="ent0003">
+      <path d="M344.5,25 L410.438,25 A3.75,3.75 0 0 1 412.938,27.5 L419.938,45 L454.438,45 A2.5,2.5 0 0 1 456.938,47.5 L456.938,92.5 A2.5,2.5 0 0 1 454.438,95 L344.5,95 A2.5,2.5 0 0 1 342,92.5 L342,27.5 A2.5,2.5 0 0 1 344.5,25" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="342" x2="419.938" y1="45" y2="45"/>
+      <text fill="#000" font-size="14" font-weight="700" textLength="52.937" x="352" y="38.889">package</text>
+    </g>
+    <!--entity L-->
+    <g class="entity" data-qualified-name="L" data-source-line="12" id="ent0004">
+      <text fill="#000" font-size="14" textLength="29.662" x="94.5" y="179.889">label</text>
+    </g>
+    <!--entity Ac-->
+    <g class="entity" data-qualified-name="Ac" data-source-line="13" id="ent0005">
+      <polygon fill="#F1F1F1" points="168,144,255.363,144,265.363,176,255.363,208,168,208" style="stroke:#181818;stroke-width:0.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <text fill="#000" font-size="14" textLength="37.363" x="193" y="179.889">action</text>
+    </g>
+    <!--entity St-->
+    <g class="entity" data-qualified-name="St" data-source-line="14" id="ent0006">
+      <rect fill="#F1F1F1" height="64" rx="35" ry="35" style="stroke:#181818;stroke-width:0.5;" width="96.637" x="283" y="144"/>
+      <text fill="#000" font-size="14" textLength="46.637" x="308" y="179.889">storage</text>
+    </g>
+    <!--entity Ag-->
+    <g class="entity" data-qualified-name="Ag" data-source-line="15" id="ent0007">
+      <rect fill="#F1F1F1" height="64" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="85" x="67" y="244"/>
+      <text fill="#000" font-size="14" textLength="35" x="92" y="279.889">agent</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="196px" preserveAspectRatio="none" style="width:170px;height:196px;background:#FFFFFF;" version="1.1" viewBox="0 0 170 196" width="170px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--class Foo-->
+    <g class="entity" data-qualified-name="Foo" data-source-line="8" id="ent0001">
+      <rect fill="#F1F1F1" height="54" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="83" x="6" y="12"/>
+      <ellipse cx="17" cy="25" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="12" y="30">C</text>
+      <text fill="#000" font-size="12" font-style="italic" textLength="46.65" x="31" y="21.333">«stereo»</text>
+      <text fill="#000" font-size="14" textLength="24.15" x="42.25" y="34.889">Foo</text>
+      <rect fill="#FFF" height="14" style="stroke:#181818;stroke-width:1;stroke-dasharray:2,2;" width="9.35" x="82.65" y="9"/>
+      <text fill="#000" font-size="12" font-style="italic" x="83.65" y="19.333">T</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="88" y1="38" y2="38"/>
+      <text fill="#000" font-size="14" textLength="44.363" x="6" y="48.889">field : int</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="88" y1="52" y2="52"/>
+      <text fill="#000" font-size="14" textLength="55.912" x="6" y="62.889">method()</text>
+    </g>
+    <!--class Bar-->
+    <g class="entity" data-qualified-name="Bar" data-source-line="12" id="ent0002">
+      <rect fill="#F1F1F1" height="22" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="46.788" x="107" y="27"/>
+      <ellipse cx="118" cy="38" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="113" y="43">C</text>
+      <text fill="#000" font-size="14" textLength="21.788" x="132" y="41.889">Bar</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="108" x2="152.788" y1="49" y2="49"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="108" x2="152.788" y1="49" y2="49"/>
+    </g>
+    <!--class Sep-->
+    <g class="entity" data-qualified-name="Sep" data-source-line="13" id="ent0003">
+      <rect fill="#F1F1F1" height="78" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="49.938" x="22.5" y="102"/>
+      <ellipse cx="33.5" cy="113" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="28.5" y="118">C</text>
+      <text fill="#000" font-size="14" textLength="24.938" x="47.5" y="116.889">Sep</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="23.5" x2="71.438" y1="124" y2="124"/>
+      <text fill="#000" font-size="14" x="22.5" y="134.889">a</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="23.5" x2="71.438" y1="138" y2="138"/>
+      <text fill="#000" font-size="14" x="22.5" y="148.889">b</text>
+      <text fill="#000" font-size="14" x="22.5" y="176.889">c</text>
+      <line style="stroke:#181818;stroke-width:1;stroke-dasharray:1,2;" x1="23.5" x2="45.544" y1="159" y2="159"/>
+      <text fill="#000" font-size="14" x="45.544" y="162.389">t</text>
+      <line style="stroke:#181818;stroke-width:1;stroke-dasharray:1,2;" x1="49.394" x2="71.438" y1="159" y2="159"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: four values, clockwise from the top (2, 20, 12, 4), with
+' visibility icons, a visibility on the class itself, a hidden circle and a
+' generic, which stays on the top right corner beyond the padding.
+<style>
+class {
+  Padding 2 20 12 4
+}
+</style>
+class Visib {
+  - priv : int
+  # prot()
+  ~ pack
+  + pub()
+}
+-class Pkg
+class NoCircle {
+  y
+}
+hide NoCircle circle
+class Long<K, V> {
+  a
+}
+@enduml

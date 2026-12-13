@@ -41,21 +41,35 @@ import net.sourceforge.plantuml.klimt.UTranslate;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
+import net.sourceforge.plantuml.style.StyleBuilder;
 
 public class EntityImageStateEmptyDescription extends EntityImageStateCommon {
 
 	final private static int MIN_WIDTH = 50;
 	final private static int MIN_HEIGHT = 40;
 
+	/**
+	 * The style padding around the name, null when no style declares one (or only
+	 * "root" does, see Style#getPaddingNotFromRoot): the name is then centered in a
+	 * box 10 larger than it, as it always was (issue #2622).
+	 */
+	final private ClockwiseTopRightBottomLeft padding;
+
 	public EntityImageStateEmptyDescription(Entity entity) {
 		super(entity);
-
+		final StyleBuilder styleBuilder = getSkinParam().getCurrentStyleBuilder();
+		this.padding = getStyleStateName(entity.getStereotype(), styleBuilder).getPaddingNotFromRoot(styleBuilder);
 	}
 
 	@Override
 	public XDimension2D calculateDimensionSlow(StringBounder stringBounder) {
 		final XDimension2D dim = name.calculateDimension(stringBounder);
-		final XDimension2D result = dim.delta(MARGIN * 2);
+		final XDimension2D result;
+		if (padding == null)
+			result = dim.delta(MARGIN * 2);
+		else
+			result = dim.delta(padding.getLeft() + padding.getRight(), padding.getTop() + padding.getBottom());
 		return result.atLeast(MIN_WIDTH, MIN_HEIGHT);
 	}
 
@@ -74,8 +88,18 @@ public class EntityImageStateEmptyDescription extends EntityImageStateCommon {
 
 		ug.draw(getShape(dimTotal));
 
-		final double xDesc = (dimTotal.getWidth() - dimHeader.getWidth()) / 2;
-		final double yDesc = (dimTotal.getHeight() - dimHeader.getHeight()) / 2;
+		final double xDesc;
+		final double yDesc;
+		if (padding == null) {
+			xDesc = (dimTotal.getWidth() - dimHeader.getWidth()) / 2;
+			yDesc = (dimTotal.getHeight() - dimHeader.getHeight()) / 2;
+		} else {
+			// Centered inside the padding, the box being possibly larger (minimum size)
+			xDesc = padding.getLeft()
+					+ (dimTotal.getWidth() - padding.getLeft() - padding.getRight() - dimHeader.getWidth()) / 2;
+			yDesc = padding.getTop()
+					+ (dimTotal.getHeight() - padding.getTop() - padding.getBottom() - dimHeader.getHeight()) / 2;
+		}
 		name.drawU(ug.apply(new UTranslate(xDesc, yDesc)));
 
 		if (url != null)

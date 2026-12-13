@@ -1,0 +1,20 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: "component { Padding 30 }" leaves 30 px between the texts of
+' a component and its border, and between the texts and its icon on the
+' right. "node { Padding 30 }" measures the 30 px from the front face, below
+' the 3D top and left of the 3D side.
+<style>
+component {
+  Padding 30
+}
+node {
+  Padding 30
+}
+</style>
+component "Component" <<service>> as C
+node "Node" as N
+C --> N
+@enduml

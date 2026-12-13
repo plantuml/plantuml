@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DESCRIPTION" height="159px" preserveAspectRatio="none" style="width:394px;height:159px;background:#FFFFFF;" version="1.1" viewBox="0 0 394 159" width="394px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--entity Ca-->
+    <g class="entity" data-qualified-name="Ca" data-source-line="10" id="ent0001">
+      <rect fill="#F1F1F1" height="29" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="87.213" x="10.5" y="22.5"/>
+      <text fill="#000" font-size="14" textLength="27.213" x="30.5" y="38.389">card</text>
+    </g>
+    <!--entity Fi-->
+    <g class="entity" data-qualified-name="Fi" data-source-line="11" id="ent0002">
+      <path d="M116,25 L116,49 A2.5,2.5 0 0 0 118.5,51.5 L191.438,51.5 A2.5,2.5 0 0 0 193.938,49 L193.938,32.5 L183.938,22.5 L118.5,22.5 A2.5,2.5 0 0 0 116,25" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <path d="M183.938,22.5 L183.938,30 A2.5,2.5 0 0 0 186.438,32.5 L193.938,32.5" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="14" textLength="17.938" x="136" y="38.389">file</text>
+    </g>
+    <!--entity Fo-->
+    <g class="entity" data-qualified-name="Fo" data-source-line="12" id="ent0003">
+      <path d="M214.5,12 L255.5,12 A3.75,3.75 0 0 1 258,14.5 L265,33 L309.5,33 A2.5,2.5 0 0 1 312,35.5 L312,59.5 A2.5,2.5 0 0 1 309.5,62 L214.5,62 A2.5,2.5 0 0 1 212,59.5 L212,14.5 A2.5,2.5 0 0 1 214.5,12" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="212" x2="265" y1="33" y2="33"/>
+      <text fill="#000" font-size="14" textLength="35" x="232" y="48.889">folder</text>
+    </g>
+    <!--entity Fr-->
+    <g class="entity" data-qualified-name="Fr" data-source-line="13" id="ent0004">
+      <rect fill="#F1F1F1" height="41" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="95.7" x="6" y="100"/>
+      <path d="M37.9,100 L37.9,105 L30.9,112 L6,112" fill="none" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="14" textLength="35.7" x="26" y="127.889">frame</text>
+    </g>
+    <!--entity Co-->
+    <g class="entity" data-qualified-name="Co" data-source-line="14" id="ent0005">
+      <rect fill="#F1F1F1" height="29" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="125.45" x="124.5" y="108"/>
+      <rect fill="#F1F1F1" height="29" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="125.45" x="120.5" y="104"/>
+      <text fill="#000" font-size="14" textLength="65.45" x="140.5" y="119.889">collections</text>
+    </g>
+    <!--entity Cl-->
+    <g class="entity" data-qualified-name="Cl" data-source-line="15" id="ent0006">
+      <path d="M277.888,108.173 C280.681,102.417 284.755,101.528 289.321,106.237 C292.546,100.396 296.15,100.274 300.295,105.308 C304.123,98.925 308.87,100.168 312.4,105.613 C315.966,99.819 319.892,98.582 324.943,103.944 C328.428,99.571 333.235,99.845 335.744,105.045 C339.667,99.584 343.635,99.086 347.191,105.401 C350.953,100.655 355.273,100.687 357.867,106.574 C361.772,100.486 366.356,100.661 369.515,107.259 C377.748,110.09 379.985,115.889 373.044,122.285 C380.019,127.798 378.233,132.734 371.236,136.466 C367.577,141.504 362.529,142.571 358.894,136.439 C356.133,142.516 352.33,142.112 348.32,137.696 C345.005,144.872 339.621,144.231 335.005,139.103 C331.344,144.009 327.107,144.644 323.512,139.031 C319.818,144.241 316.478,145.011 312.638,139.174 C308.957,143.675 303.765,143.834 301.197,137.949 C297.565,144.646 291.826,142.882 288.615,137.51 C284.305,143.456 279.324,142.007 276.271,136.19 C268.216,133.877 265.685,126.467 272.722,120.697 C267.45,114.253 270.846,109.539 277.888,108.173" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="14" textLength="33.512" x="296" y="121.889">cloud</text>
+    </g>
+  </g>
+</svg>

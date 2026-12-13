@@ -1,0 +1,18 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: "element" reaches states too, and a stereotype style only
+' the states that carry it (Small).
+<style>
+element {
+  Padding 10 30
+}
+.small {
+  Padding 2
+}
+</style>
+state Big : description
+state Small <<small>> : description
+Big --> Small
+@enduml

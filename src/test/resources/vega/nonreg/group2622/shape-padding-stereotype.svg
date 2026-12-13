@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DESCRIPTION" height="226px" preserveAspectRatio="none" style="width:254px;height:226px;background:#FFFFFF;" version="1.1" viewBox="0 0 254 226" width="254px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--entity B-->
+    <g class="entity" data-qualified-name="B" data-source-line="8" id="ent0001">
+      <rect fill="#F1F1F1" height="88" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="118.3" x="6" y="27"/>
+      <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="104.3" y="32"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="102.3" y="34"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="102.3" y="38"/>
+      <text fill="#000" font-size="14" font-style="italic" textLength="34.3" x="37" y="67.889">«big»</text>
+      <text fill="#000" font-size="14" textLength="20.3" x="44" y="81.889">Big</text>
+    </g>
+    <!--entity S-->
+    <g class="entity" data-qualified-name="S" data-source-line="9" id="ent0002">
+      <rect fill="#F1F1F1" height="44" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="75.088" x="27.5" y="166"/>
+      <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="82.588" y="171"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="80.588" y="173"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="80.588" y="177"/>
+      <text fill="#000" font-size="14" textLength="35.088" x="42.5" y="196.889">Small</text>
+    </g>
+    <!--entity D-->
+    <g class="entity" data-qualified-name="D" data-source-line="10" id="ent0003">
+      <path d="M142,22 C142,12 190.15,12 190.15,12 C190.15,12 238.3,12 238.3,22 L238.3,120 C238.3,130 190.15,130 190.15,130 C190.15,130 142,130 142,120 L142,22" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <path d="M142,22 C142,32 190.15,32 190.15,32 C190.15,32 238.3,32 238.3,22" fill="none" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="14" font-style="italic" textLength="34.3" x="173" y="72.889">«big»</text>
+      <text fill="#000" font-size="14" textLength="35.875" x="172.213" y="86.889">Big db</text>
+    </g>
+    <!--entity E-->
+    <g class="entity" data-qualified-name="E" data-source-line="11" id="ent0004">
+      <path d="M154.5,176.5 C154.5,166.5 189.831,166.5 189.831,166.5 C189.831,166.5 225.163,166.5 225.163,176.5 L225.163,199.5 C225.163,209.5 189.831,209.5 189.831,209.5 C189.831,209.5 154.5,209.5 154.5,199.5 L154.5,176.5" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <path d="M154.5,176.5 C154.5,186.5 189.831,186.5 189.831,186.5 C189.831,186.5 225.163,186.5 225.163,176.5" fill="none" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="14" textLength="50.663" x="164.5" y="201.389">Small db</text>
+    </g>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" id="lnk5">
+      <polygon fill="#181818" points="65,165.865,69,156.865,65,160.865,61,156.865,65,165.865" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M65,115.149 C65,132.485 65,146.679 65,160.865" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+    <g class="link" data-entity-1="ent0003" data-entity-2="ent0004" data-link-type="dependency" id="lnk6">
+      <polygon fill="#181818" points="190,166.463,194,157.463,190,161.463,186,157.463,190,166.463" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M190,130.174 C190,143.21 190,151.2 190,161.463" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+  </g>
+</svg>

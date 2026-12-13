@@ -1,0 +1,17 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: the Padding of an object also pads its fields, not only its
+' header. Here the reporter's own diagram: 30 px above and below, 100 px on
+' each side, given through the "element" selector.
+<style>
+element {
+  Padding 30 100
+}
+</style>
+object foobar {
+    foo = int
+    bar = bool
+}
+@enduml

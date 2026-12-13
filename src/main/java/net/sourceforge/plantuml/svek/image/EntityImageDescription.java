@@ -178,8 +178,12 @@ public class EntityImageDescription extends AbstractEntityImage {
 		if (TeaVM.a())
 			assert getStereo() == stereotype;
 
-		ctx = new Fashion(backcolor, forecolor).withStroke(stroke).withShadow(deltaShadow).withCorner(roundCorner,
-				diagonalCorner);
+		// The style Padding sets the room between the texts and the inner edge of the
+		// shape; without one, each symbol keeps its own margins.
+		// See https://github.com/plantuml/plantuml/issues/2622
+		ctx = new Fashion(backcolor, forecolor).withStroke(stroke).withShadow(deltaShadow)
+				.withCorner(roundCorner, diagonalCorner)
+				.withPadding(style.getPaddingNotFromRoot(getEntity().getCurrentStyleBuilder()));
 		straightBorderInset = isPaintedAsItsBox(symbol) ? Math.max(roundCorner / 2, diagonalCorner) : -1;
 
 		final Display codeDisplay = Display.getWithNewlines(getSkinParam().getPragma(), entity.getName());

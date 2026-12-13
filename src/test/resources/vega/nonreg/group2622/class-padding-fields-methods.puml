@@ -1,0 +1,19 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: "element" reaches classes too. Fields and methods are 30 px
+' below their separator line and 100 px from the left border; the header
+' keeps the circle 100 px from the left.
+<style>
+element {
+  Padding 30 100
+}
+</style>
+class Foo {
+  - field : int
+  + other : String
+  + method() : void
+  {static} sm()
+}
+@enduml

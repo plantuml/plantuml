@@ -39,6 +39,7 @@ import net.sourceforge.plantuml.klimt.Fashion;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.SName;
 
 public abstract class USymbol {
@@ -83,6 +84,23 @@ public abstract class USymbol {
 		public double getY1() {
 			return y1;
 		}
+	}
+
+	static final Margin NO_DECORATION = new Margin(0, 0, 0, 0);
+
+	// The room around the texts of a small symbol. Without a style Padding, it is
+	// the symbol's own margin. With one, it is the room that the drawing of the
+	// shape takes inside its box (its decoration: an icon, a 3D side, a cap...)
+	// plus that Padding, so the Padding is the room between the texts and the
+	// inner edge of the shape.
+	// See https://github.com/plantuml/plantuml/issues/2622
+	static Margin withPadding(Fashion fashion, Margin legacy, Margin decoration) {
+		final ClockwiseTopRightBottomLeft padding = fashion.getPadding();
+		if (padding == null)
+			return legacy;
+
+		return new Margin(decoration.x1 + padding.getLeft(), decoration.x2 + padding.getRight(),
+				decoration.y1 + padding.getTop(), decoration.y2 + padding.getBottom());
 	}
 
 	public int suppHeightBecauseOfShape() {

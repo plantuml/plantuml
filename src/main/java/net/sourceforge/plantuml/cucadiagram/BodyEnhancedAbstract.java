@@ -45,6 +45,7 @@ import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.TextBlockLineBefore;
 import net.sourceforge.plantuml.klimt.shape.TextBlockUtils;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinSimple;
 import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.Style;
@@ -115,6 +116,35 @@ public abstract class BodyEnhancedAbstract implements TextBlock {
 		final XDimension2D dimTitle = title.calculateDimension(stringBounder);
 		final TextBlock raw = new TextBlockLineBefore(getDefaultThickness(),
 				TextBlockUtils.withMargin(block, marginX, 6, dimTitle.getHeight() / 2, 4), separator, title);
+		return TextBlockUtils.withMargin(raw, 0, 0, dimTitle.getHeight() / 2, 0);
+	}
+
+	/**
+	 * Same as {@link #decorate(TextBlock, char, TextBlock, StringBounder)}, but the
+	 * space between the block and its separator line (or the sides of the box) is
+	 * the given padding, typically the Padding of a style (issue #2622). With a
+	 * padding of 4 above and below and 6 on each side, this draws what the
+	 * historical constants draw when getMarginX() is 6 (under a titled separator,
+	 * as long as the title is at least 8 px tall).
+	 *
+	 * Under a titled separator, the title, centered on the line, already takes half
+	 * its height below it: the block starts at the larger of that half height and
+	 * the top padding, so that a small padding never puts the text under the title.
+	 */
+	final protected TextBlock decorate(TextBlock block, char separator, TextBlock title, StringBounder stringBounder,
+			ClockwiseTopRightBottomLeft padding) {
+		if (separator == 0)
+			return TextBlockUtils.withMargin(block, padding.getLeft(), padding.getRight(), 0, 0);
+
+		if (title == null)
+			return new TextBlockLineBefore(getDefaultThickness(), TextBlockUtils.withMargin(block, padding),
+					separator);
+
+		final XDimension2D dimTitle = title.calculateDimension(stringBounder);
+		final double top = Math.max(dimTitle.getHeight() / 2, padding.getTop());
+		final TextBlock raw = new TextBlockLineBefore(getDefaultThickness(),
+				TextBlockUtils.withMargin(block, padding.getLeft(), padding.getRight(), top, padding.getBottom()),
+				separator, title);
 		return TextBlockUtils.withMargin(raw, 0, 0, dimTitle.getHeight() / 2, 0);
 	}
 

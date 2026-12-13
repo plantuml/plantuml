@@ -205,7 +205,12 @@ sequenceDiagram {
 
 classDiagram,componentDiagram,objectDiagram {
   object {
-   Padding 2 2 
+    // Padding is the space around the fields; the header keeps its own,
+    // declared after it so that it wins for the header (issue #2622)
+    Padding 4 6
+    header {
+      Padding 2 2
+    }
   }
   element {
     RoundCorner 5

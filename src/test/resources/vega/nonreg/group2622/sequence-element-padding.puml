@@ -1,0 +1,13 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: the diagram first reported. The "element" selector reaches
+' the participants like the "participant" one does.
+<style>
+element {
+  Padding 20
+}
+</style>
+Bob -> Alice : hello
+@enduml

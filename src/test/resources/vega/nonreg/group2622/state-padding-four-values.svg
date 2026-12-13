@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="STATE" height="98px" preserveAspectRatio="none" style="width:183px;height:98px;background:#FFFFFF;" version="1.1" viewBox="0 0 183 98" width="183px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="entity" data-qualified-name="Foo" data-source-line="8" id="ent0001">
+      <rect fill="#F1F1F1" height="70" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="50" x="6" y="12"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="6" x2="56" y1="40" y2="40"/>
+      <text fill="#000" font-size="14" textLength="24.15" x="10.925" y="24.889">Foo</text>
+      <text fill="#000" font-size="14" textLength="20.213" x="10" y="52.889">bar</text>
+      <text fill="#000" font-size="14" textLength="22.575" x="10" y="66.889">baz</text>
+    </g>
+    <g class="entity" data-qualified-name="Sym" data-source-line="10" id="ent0002">
+      <rect fill="#F1F1F1" height="66" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="93.3" x="74.5" y="14"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="74.5" x2="167.8" y1="42" y2="42"/>
+      <ellipse cx="148.8" cy="73" fill="#F1F1F1" rx="3" ry="3" style="stroke:#181818;stroke-width:0.5;"/>
+      <ellipse cx="157.8" cy="73" fill="#F1F1F1" rx="3" ry="3" style="stroke:#181818;stroke-width:0.5;"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="151.8" x2="154.8" y1="73" y2="73"/>
+      <text fill="#000" font-size="14" textLength="28" x="99.15" y="26.889">Sym</text>
+      <text fill="#000" font-size="14" textLength="69.3" x="78.5" y="54.889">with symbol</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: "package { Padding 20 40 }" leaves 20 px between the tab of
+' the package and its classes, and below them, and 40 px on the sides. The
+' layout only knows one margin: it reserves 40 px everywhere, and the frame
+' is drawn 20 px closer above and below.
+<style>
+package {
+  Padding 20 40
+}
+</style>
+package P {
+  class A
+  class B
+  A --> B
+}
+class Out
+Out --> A
+@enduml

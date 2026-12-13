@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="STATE" height="356px" preserveAspectRatio="none" style="width:136px;height:356px;background:#FFFFFF;" version="1.1" viewBox="0 0 136 356" width="136px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="entity" data-qualified-name="A" data-source-line="5" id="ent0001">
+      <rect fill="#F1F1F1" height="50" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="50" x="38" y="12"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="38" x2="88" y1="36" y2="36"/>
+      <text fill="#000" font-size="14" x="58.319" y="27.889">A</text>
+    </g>
+    <g class="entity" data-qualified-name="B" data-source-line="6" id="ent0002">
+      <rect fill="#F1F1F1" height="62" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="87.025" x="19.5" y="98"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="19.5" x2="106.525" y1="122" y2="122"/>
+      <text fill="#000" font-size="14" x="58.331" y="113.889">B</text>
+      <text fill="#000" font-size="14" textLength="44.363" x="24.5" y="137.889">first line</text>
+      <text fill="#000" font-size="14" textLength="67.025" x="24.5" y="151.889">second line</text>
+    </g>
+    <g class="entity" data-qualified-name="Sym" data-source-line="8" id="ent0003">
+      <rect fill="#F1F1F1" height="58" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="99.3" x="13.5" y="196"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="13.5" x2="112.8" y1="220" y2="220"/>
+      <ellipse cx="93.8" cy="247" fill="#F1F1F1" rx="3" ry="3" style="stroke:#181818;stroke-width:0.5;"/>
+      <ellipse cx="102.8" cy="247" fill="#F1F1F1" rx="3" ry="3" style="stroke:#181818;stroke-width:0.5;"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="96.8" x2="99.8" y1="247" y2="247"/>
+      <text fill="#000" font-size="14" textLength="28" x="49.15" y="211.889">Sym</text>
+      <text fill="#000" font-size="14" textLength="69.3" x="18.5" y="235.889">with symbol</text>
+    </g>
+    <g class="entity" data-qualified-name="L" data-source-line="10" id="ent0004">
+      <rect fill="#F1F1F1" height="50" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="114.15" x="6" y="290"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="6" x2="120.15" y1="314" y2="314"/>
+      <text fill="#000" font-size="14" textLength="94.15" x="16" y="305.889">Long name here</text>
+      <text fill="#000" font-size="14" textLength="29.575" x="11" y="329.889">desc</text>
+    </g>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" id="lnk5">
+      <polygon fill="#181818" points="63,97.689,67,88.689,63,92.689,59,88.689,63,97.689" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M63,62.118 C63,73.053 63,81.101 63,92.689" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0003" data-link-type="dependency" id="lnk6">
+      <polygon fill="#181818" points="63,195.881,67,186.881,63,190.881,59,186.881,63,195.881" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M63,160.001 C63,171.499 63,179.566 63,190.881" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+    <g class="link" data-entity-1="ent0003" data-entity-2="ent0004" data-link-type="dependency" id="lnk7">
+      <polygon fill="#181818" points="63,289.863,67,280.863,63,284.863,59,280.863,63,289.863" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M63,254.328 C63,265.784 63,273.87 63,284.863" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+  </g>
+</svg>

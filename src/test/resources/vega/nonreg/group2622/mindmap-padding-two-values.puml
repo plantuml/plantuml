@@ -1,0 +1,17 @@
+---
+output: svg
+---
+@startmindmap
+' issue #2622: a non-uniform Padding used to leave the labels outside
+' their (too narrow) nodes.
+<style>
+node {
+  FontColor Red
+  Padding 2 50
+}
+</style>
+* first
+** second 1
+** second 2
+** second 3
+@endmindmap

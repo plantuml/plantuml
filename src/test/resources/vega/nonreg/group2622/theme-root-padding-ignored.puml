@@ -1,0 +1,22 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: cerulean declares "root { Padding 6 }": classes and the fields
+' of objects keep the spacing they had before style padding.
+!theme cerulean
+class Foo<T> <<entity>> {
+  - id : int
+  + name() : String
+}
+abstract class Bar {
+  a
+  --
+  b
+}
+object o1 {
+  x = 1
+}
+object o2
+Foo --> Bar
+@enduml

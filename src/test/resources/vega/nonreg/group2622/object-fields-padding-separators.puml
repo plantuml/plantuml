@@ -1,0 +1,22 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: every block of the fields gets the padding, under a plain
+' separator as under a titled one (where the block starts at least half the
+' title's height below the line, so the text never runs under the title).
+<style>
+object {
+  Padding 10 25
+}
+</style>
+object foobar {
+    foo = int
+    --
+    bar = bool
+    == Title ==
+    baz = long
+    .. Other ..
+    qux = char
+}
+@enduml

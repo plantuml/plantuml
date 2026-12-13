@@ -1,0 +1,17 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: Padding of an object set through a style pads its header
+' and its (here empty) field compartment: one empty line between the same
+' 2 px above and below as a filled one.
+<style>
+object {
+  FontColor Red
+  Padding 2 20
+}
+</style>
+object A
+object B
+A -> B
+@enduml

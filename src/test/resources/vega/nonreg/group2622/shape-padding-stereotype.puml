@@ -1,0 +1,18 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: ".big { Padding 30 }" only pads the shapes marked <<big>>;
+' the others keep their usual margins.
+<style>
+.big {
+  Padding 30
+}
+</style>
+component "Big" <<big>> as B
+component "Small" as S
+database "Big db" <<big>> as D
+database "Small db" as E
+B --> S
+D --> E
+@enduml

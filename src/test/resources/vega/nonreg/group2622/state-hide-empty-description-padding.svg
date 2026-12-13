@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="STATE" height="302px" preserveAspectRatio="none" style="width:157px;height:302px;background:#FFFFFF;" version="1.1" viewBox="0 0 157 302" width="157px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <rect fill="#F1F1F1" height="54" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="89.363" x="29" y="12"/>
+    <text fill="#000" font-size="14" x="69" y="42.889">A</text>
+    <rect fill="#F1F1F1" height="40" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="50" x="48.5" y="102"/>
+    <text fill="#000" font-size="14" textLength="17.15" x="64.925" y="125.889">Bb</text>
+    <g class="entity" data-qualified-name="C" data-source-line="15" id="ent0003">
+      <rect fill="#F1F1F1" height="108" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="134.513" x="6" y="178"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="6" x2="140.513" y1="232" y2="232"/>
+      <text fill="#000" font-size="14" x="68.181" y="208.889">C</text>
+      <text fill="#000" font-size="14" textLength="54.512" x="46" y="262.889">with desc</text>
+    </g>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" id="lnk4">
+      <polygon fill="#181818" points="73.5,101.91,77.5,92.91,73.5,96.91,69.5,92.91,73.5,101.91" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M73.5,66.075 C73.5,77.729 73.5,86.217 73.5,96.91" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0003" data-link-type="dependency" id="lnk5">
+      <polygon fill="#181818" points="73.5,177.817,77.5,168.817,73.5,172.817,69.5,168.817,73.5,177.817" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M73.5,142.06 C73.5,152.112 73.5,159.995 73.5,172.817" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+  </g>
+</svg>

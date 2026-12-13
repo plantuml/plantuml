@@ -1,0 +1,16 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: four values, clockwise from the top (2, 20, 12, 4); the
+' symbol of a <<O-O>> state stays in the bottom right corner.
+<style>
+state {
+  Padding 2 20 12 4
+}
+</style>
+state Foo : bar
+Foo : baz
+state Sym <<O-O>>
+Sym : with symbol
+@enduml

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="STATE" height="78px" preserveAspectRatio="none" style="width:349px;height:78px;background:#FFFFFF;" version="1.1" viewBox="0 0 349 78" width="349px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="entity" data-qualified-name="A" data-source-line="12" id="ent0001">
+      <rect fill="#F1F1F1" height="50" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="137.638" x="6" y="12"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="6" x2="143.638" y1="26" y2="26"/>
+      <text fill="#000" font-size="14" textLength="137.638" x="6" y="22.889">A rather long state name</text>
+      <text fill="#000" font-size="14" textLength="31.063" x="112.575" y="36.889">short</text>
+    </g>
+    <g class="entity" data-qualified-name="B" data-source-line="14" id="ent0002">
+      <rect fill="#F1F1F1" height="50" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="170.538" x="162.5" y="12"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="162.5" x2="333.038" y1="26" y2="26"/>
+      <text fill="#000" font-size="14" x="243.088" y="22.889">B</text>
+      <text fill="#000" font-size="14" textLength="170.538" x="162.5" y="36.889">a much longer description line</text>
+    </g>
+  </g>
+</svg>

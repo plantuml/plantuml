@@ -1,0 +1,33 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: with no Padding declared, composite states keep the spacing
+' they always had, whether drawn as a whole (C, F, X) or as clusters (P, Q).
+state A
+state C {
+  state D
+  state E : inner desc
+  D --> E
+}
+state F : attr line
+F : second
+state F {
+  state G
+}
+state X {
+  state X1
+  --
+  state X2
+}
+state P {
+  state in1 <<entryPoint>>
+  state P1
+  in1 --> P1
+}
+state Q <<O-O>> {
+  state Q1
+}
+A --> in1
+A --> Q1
+@enduml

@@ -1,0 +1,21 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: "element { Padding 0 }" puts the texts against the inner edge
+' of each shape: the cap of the database, the icon of the artifact, the ends
+' of the queue, the walls of the stack and the notch of the process are kept
+' clear of the texts, and the boxes stay high enough for their icons.
+<style>
+element {
+  Padding 0
+}
+</style>
+rectangle "rectangle" as R
+database "database" as D
+artifact "artifact" as A
+queue "queue" as Q
+stack "stack" as S
+process "process" as P
+component "c" as C
+@enduml

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="STATE" height="196px" preserveAspectRatio="none" style="width:331px;height:196px;background:#FFFFFF;" version="1.1" viewBox="0 0 331 196" width="331px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="entity" data-qualified-name="C" data-source-line="14" id="ent0001">
+      <path d="M18.5,29 L188.163,29 A12.5,12.5 0 0 1 200.663,41.5 L200.663,73 L6,73 L6,41.5 A12.5,12.5 0 0 1 18.5,29" fill="#F1F1F1"/>
+      <rect fill="none" height="134" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="194.663" x="6" y="29"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="6" x2="200.663" y1="73" y2="73"/>
+      <text fill="#000" font-size="14" textLength="134.663" x="36" y="54.889">A long composite name</text>
+      <g class="entity" data-qualified-name="C.D" data-source-line="15" id="ent0002">
+        <rect fill="#F1F1F1" height="64" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="70.15" x="12" y="84"/>
+        <line style="stroke:#181818;stroke-width:0.5;" x1="12" x2="82.15" y1="128" y2="128"/>
+        <text fill="#000" font-size="14" x="42" y="109.889">D</text>
+      </g>
+    </g>
+    <g class="entity" data-qualified-name="F" data-source-line="17" id="ent0003">
+      <path d="M232,12 L303,12 A12.5,12.5 0 0 1 315.5,24.5 L315.5,56 L219.5,56 L219.5,24.5 A12.5,12.5 0 0 1 232,12" fill="#F1F1F1"/>
+      <rect fill="#F1F1F1" height="34" style="stroke:#F1F1F1;stroke-width:1;" width="96" x="219.5" y="56"/>
+      <rect fill="none" height="168" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="96" x="219.5" y="12"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="219.5" x2="315.5" y1="56" y2="56"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="219.5" x2="315.5" y1="90" y2="90"/>
+      <text fill="#000" font-size="14" x="263.213" y="37.889">F</text>
+      <text fill="#000" font-size="14" textLength="42" x="253.5" y="76.889">attr line</text>
+      <g class="entity" data-qualified-name="F.G" data-source-line="19" id="ent0004">
+        <rect fill="#F1F1F1" height="64" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="70.85" x="225.5" y="101"/>
+        <line style="stroke:#181818;stroke-width:0.5;" x1="225.5" x2="296.35" y1="145" y2="145"/>
+        <text fill="#000" font-size="14" x="255.5" y="126.889">G</text>
+      </g>
+    </g>
+  </g>
+</svg>

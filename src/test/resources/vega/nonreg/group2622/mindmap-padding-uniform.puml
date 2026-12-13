@@ -1,0 +1,14 @@
+---
+output: svg
+---
+@startmindmap
+' issue #2622: a uniform Padding was already right and must not move.
+<style>
+node {
+  Padding 20
+}
+</style>
+* first
+** second 1
+** second 2
+@endmindmap

@@ -94,6 +94,7 @@ import net.sourceforge.plantuml.klimt.shape.UText;
 import net.sourceforge.plantuml.skin.AlignmentParam;
 import net.sourceforge.plantuml.skin.PragmaKey;
 import net.sourceforge.plantuml.stereo.Stereotype;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.SName;
@@ -116,6 +117,12 @@ public class Cluster implements Moveable {
 	/* private */ static final String RANK_SINK = "sink";
 	public final static String CENTER_ID = "za";
 
+	/**
+	 * The room under the title of a cluster that belongs to its header, where its
+	 * style Padding starts: a package draws the line of its tab there.
+	 */
+	private static final double HEADER_GAP = 4;
+
 	private final Cluster parentCluster;
 	private final Entity group;
 	private final List<SvekNode> nodes = new ArrayList<>();
@@ -135,6 +142,7 @@ public class Cluster implements Moveable {
 	private XPoint2D xyNoteBottom;
 
 	private RectangleArea rectangleArea;
+	private ClusterPadding padding;
 	private final LineLocation location;
 
 	public void moveDelta(double deltaX, double deltaY) {
@@ -456,8 +464,13 @@ public class Cluster implements Moveable {
 
 		final FrontierCalculator frontierCalculator = new FrontierCalculator(getRectangleArea(), insides, points,
 				skinParam.getRankdir());
-		if (getTitleAndAttributeWidth() > 0 && getTitleAndAttributeHeight() > 0)
-			frontierCalculator.ensureMinWidth(getTitleAndAttributeWidth() + 10);
+		if (getTitleAndAttributeWidth() > 0 && getTitleAndAttributeHeight() > 0) {
+			final CompositeStatePadding padding = CompositeStatePadding.ofCluster(group);
+			if (padding.isPadded())
+				frontierCalculator.ensureMinWidth(padding.getClusterWidth(getTitleAndAttributeWidth()));
+			else
+				frontierCalculator.ensureMinWidth(getTitleAndAttributeWidth() + 10);
+		}
 
 		this.rectangleArea = frontierCalculator.getSuggestedPosition();
 
@@ -518,6 +531,13 @@ public class Cluster implements Moveable {
 			stroke = EntityImageStateCommon.getStyleState(group.getStereotype(), styleBuilder4).getStroke();
 		}
 
+		final CompositeStatePadding padding = CompositeStatePadding.ofCluster(group);
+		if (padding.isPadded()) {
+			drawUStatePadded(ug, rounded, shadowing, title, attribute, padding, borderColor, northBackcolor,
+					centerBackColor, southBackcolor, stroke);
+			return;
+		}
+
 		final double descriptionHeight = attributeHeight + (attributeHeight > 0 ? IEntityImage.MARGIN : 0);
 
 		final double nameHeight = title.calculateDimension(ug.getStringBounder()).getHeight() + IEntityImage.MARGIN;
@@ -536,15 +556,109 @@ public class Cluster implements Moveable {
 			attribute.drawU(ug.apply(new UTranslate(rectangleArea.getMinX() + IEntityImage.MARGIN,
 					rectangleArea.getMinY() + nameHeight + IEntityImage.MARGIN / 2.0)));
 
+		drawStateSymbol(ug, borderColor);
+	}
+
+	private void drawStateSymbol(UGraphic ug, HColor borderColor) {
 		final Stereotype stereotype = group.getStereotype();
 		final boolean withSymbol = stereotype != null && stereotype.isWithOOSymbol();
 		if (withSymbol)
 			EntityImageState.drawSymbol(ug.apply(borderColor), rectangleArea.getMaxX(), rectangleArea.getMaxY());
+	}
 
+	/**
+	 * A composite state whose style declares a Padding: its name and its description
+	 * are drawn inside their padded zones, as the label of the cluster reserves them
+	 * (ClusterHeader). The room around the inner states is left to the layout.
+	 */
+	private void drawUStatePadded(UGraphic ug, double rounded, double shadowing, TextBlock title,
+			TextBlock attribute, CompositeStatePadding padding, HColor borderColor, HColor northBackcolor,
+			HColor centerBackColor, HColor southBackcolor, UStroke stroke) {
+		final StringBounder stringBounder = ug.getStringBounder();
+		final XDimension2D dimTitle = title.calculateDimension(stringBounder);
+		final XDimension2D dimAttribute = attribute.calculateDimension(stringBounder);
+		final double nameHeight = padding.getNameZone(dimTitle).getHeight();
+		final double descriptionHeight = padding.getDescriptionZone(dimAttribute).getHeight();
+
+		final RoundedContainer r = new RoundedContainer(borderColor, rectangleArea.getDimension(), nameHeight,
+				descriptionHeight, northBackcolor, centerBackColor, southBackcolor, stroke, rounded, shadowing);
+		final UGraphic ugState = ug.apply(rectangleArea.getPosition());
+		r.drawU(ugState);
+
+		final double width = rectangleArea.getWidth();
+		padding.drawName(ugState, title, dimTitle, width);
+		final HorizontalAlignment alignment = EntityImageStateCommon
+				.getStyleStateDescription(group.getStereotype(), skinParam.getCurrentStyleBuilder())
+				.getHorizontalAlignment();
+		padding.drawDescription(ugState.apply(UTranslate.dy(nameHeight)), attribute, dimAttribute, alignment, width);
+
+		drawStateSymbol(ug, borderColor);
 	}
 
 	public void setPosition(XPoint2D min, XPoint2D max) {
-		this.rectangleArea = RectangleArea.build(min, max);
+		final RectangleArea layout = RectangleArea.build(min, max);
+		this.rectangleArea = padding == null ? layout : padding.fit(layout);
+	}
+
+	/**
+	 * The style Padding of this cluster (issue #2622), or null to leave the room
+	 * around its content to the layout, as it has always been: a cluster drawn as
+	 * swimlanes, with entry or exit points, or under the kermor pragma keeps it
+	 * too. A composite state takes the Padding of its body.
+	 */
+	public ClockwiseTopRightBottomLeft getStylePadding() {
+		final DiagramType diagramType = diagram.getDiagramType();
+		if (skinParam.useSwimlanes(diagramType) || group.isPacked() || diagram.getPragma().isTrue(PragmaKey.KERMOR)
+				|| entityPositionsExceptNormal().size() > 0)
+			return null;
+
+		if (diagramType == DiagramType.STATE && group.getUSymbol() == null) {
+			final CompositeStatePadding state = CompositeStatePadding.ofCluster(group);
+			return state.hasBodyPadding() ? state.getBody() : null;
+		}
+		return getStyle().getPaddingNotFromRoot(skinParam.getCurrentStyleBuilder());
+	}
+
+	/**
+	 * From the top of the frame to the bottom of its header, where the top padding
+	 * starts: under the name and the description of a composite state, or
+	 * HEADER_GAP under the title and the stereotype as the symbol of the cluster
+	 * lays them out (a cloud starts them lower than a rectangle, for example).
+	 */
+	public double getHeaderHeight(StringBounder stringBounder) {
+		if (isLabel() == false)
+			return 0;
+		if (diagram.getDiagramType() == DiagramType.STATE && group.getUSymbol() == null)
+			return clusterHeader.getHeaderHeight();
+
+		// Where the header is drawn does not depend on the size of the frame: replay
+		// the drawing in a frame that only holds it
+		final double width = getTitleAndAttributeWidth() + ClusterPadding.LABEL_TO_CLUSTER_WIDTH;
+		final double height = clusterHeader.getHeaderHeight() + 2 * ClusterPadding.LABEL_TO_CLUSTER_WIDTH;
+		final double[] bottom = new double[1];
+		final HeaderFinder finder = new HeaderFinder(stringBounder, UTranslate.none(), new ArrayList<RectangleArea>(),
+				new AtomicReference<LimitFinder>());
+		final RectangleArea layout = rectangleArea;
+		this.rectangleArea = new RectangleArea(0, 0, width, height);
+		try {
+			drawFrameAndHeader(finder, block -> finder.bottomOf(block, bottom));
+		} catch (UnsupportedOperationException e) {
+			// A package style without a symbol draws no frame and no header either.
+		} finally {
+			this.rectangleArea = layout;
+		}
+		if (bottom[0] <= 0)
+			return clusterHeader.getHeaderHeight();
+
+		return bottom[0] + HEADER_GAP;
+	}
+
+	/**
+	 * What the layout was asked for to honour the style Padding, so that the frame
+	 * can be drawn where the Padding puts it; null when it was not.
+	 */
+	public void setPadding(ClusterPadding padding) {
+		this.padding = padding;
 	}
 
 	public boolean printCluster1(StringBuilder sb, Collection<SvekEdge> lines, StringBounder stringBounder) {
@@ -859,6 +973,24 @@ public class Cluster implements Moveable {
 					// A shape without known bounds cannot be routed around.
 				}
 			}
+		}
+
+		// Records where the block ends as it is laid out, rather than where its
+		// letters end: the line a symbol draws under its title follows the former.
+		TextBlock bottomOf(final TextBlock block, final double[] bottom) {
+			return new TextBlock() {
+				@Override
+				public XDimension2D calculateDimension(StringBounder stringBounder) {
+					return block.calculateDimension(stringBounder);
+				}
+
+				@Override
+				public void drawU(UGraphic ug) {
+					final XDimension2D dim = block.calculateDimension(ug.getStringBounder());
+					if (ug instanceof HeaderFinder && dim.getWidth() > 0 && dim.getHeight() > 0)
+						bottom[0] = Math.max(bottom[0], ((HeaderFinder) ug).getTranslate().getDy() + dim.getHeight());
+				}
+			};
 		}
 
 		TextBlock probe(final TextBlock block) {

@@ -1,0 +1,27 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: transitions cross the borders, so the composite states are
+' clusters laid out by Graphviz/Smetana. Their name, their description and
+' their body are padded (20 px, 40 px on the sides): the inner states are
+' 20 px below the line and 40 px from the side borders.
+<style>
+state {
+  Padding 20 40
+}
+</style>
+state A
+state C {
+  state D
+  state E
+  D --> E
+}
+state F : attr line
+F : second attr
+state F {
+  state G
+}
+A --> D
+A --> G
+@enduml

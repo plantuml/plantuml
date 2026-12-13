@@ -147,6 +147,11 @@ public class USymbolFolder extends USymbol {
 		return new Margin(10, 10 + 10, 10 + 3, 10);
 	}
 
+	private Margin getMargin(Fashion fashion) {
+		// The tab around the title, whose height is added to the texts.
+		return withPadding(fashion, getMargin(), new Margin(0, 0, marginTitleY1 + marginTitleY2, 0));
+	}
+
 	@Override
 	public TextBlock asSmall(final TextBlock title, final TextBlock label, final TextBlock stereotype,
 			final Fashion symbolContext, final HorizontalAlignment stereoAlignment) {
@@ -160,7 +165,7 @@ public class USymbolFolder extends USymbol {
 				final XDimension2D dimTitle = getDimTitle(ug.getStringBounder());
 				drawFolder(ug, dim.getWidth(), dim.getHeight(), dimTitle, symbolContext.getDeltaShadow(),
 						symbolContext.getRoundCorner());
-				final Margin margin = getMargin();
+				final Margin margin = getMargin(symbolContext);
 				final TextBlock tb = TextBlockUtils.mergeTB(stereotype, label, HorizontalAlignment.CENTER);
 				if (showTitle)
 					title.drawU(ug.apply(new UTranslate(4, 3)));
@@ -178,7 +183,12 @@ public class USymbolFolder extends USymbol {
 				final XDimension2D dimName = getDimTitle(stringBounder);
 				final XDimension2D dimLabel = label.calculateDimension(stringBounder);
 				final XDimension2D dimStereo = stereotype.calculateDimension(stringBounder);
-				return getMargin().addDimension(dimName.mergeTB(dimStereo, dimLabel));
+				final XDimension2D dim = getMargin(symbolContext).addDimension(dimName.mergeTB(dimStereo, dimLabel));
+				if (symbolContext.getPadding() == null)
+					return dim;
+
+				// A small Padding must still leave room for the tab and its slope
+				return dim.atLeast(getWTitle(dim.getWidth(), dimName) + marginTitleX3, 0);
 			}
 
 			@Override

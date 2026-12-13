@@ -1,0 +1,19 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: with no Padding declared (or only the "root" one of a theme,
+' see theme-root-padding-ignored), a state keeps the spacing it always had:
+' the name 5 px below the top, the line 5 px below it, the description 5 px
+' below the line and 5 px from the left border, in a box at least 50 x 50.
+state A
+state B : first line
+B : second line
+state Sym <<O-O>>
+Sym : with symbol
+state "Long name here" as L
+L : desc
+A --> B
+B --> Sym
+Sym --> L
+@enduml

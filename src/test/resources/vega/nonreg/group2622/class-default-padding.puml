@@ -1,0 +1,28 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: with no Padding declared, a class keeps the spacing it always
+' had: in the header, 4 px before the circle, 3 px around the name, 5 px
+' above and below the circle; in the body, 4 px above and below and 6 px
+' beside each compartment.
+class Foo<T> <<stereo>> {
+  - field : int
+  + method()
+}
+-class Pkg
+abstract class Abs {
+  a
+  --
+  b
+  .. title ..
+  c
+}
+interface Itf
+enum E {
+  A
+}
+annotation Ann
+class Empty
+Foo --> Abs
+@enduml

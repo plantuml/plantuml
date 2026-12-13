@@ -1,0 +1,34 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: without a style Padding, every shape keeps its usual margins,
+' even when "root { Padding 25 }" is declared: a Padding inherited from root
+' is ignored, as it is by the themes.
+<style>
+root {
+  Padding 25
+}
+</style>
+rectangle "rectangle" as s1
+node "node" as s2
+component "component" as s3
+database "database" as s4
+cloud "cloud" as s5
+file "file" as s6
+artifact "artifact" as s7
+folder "folder" as s8
+frame "frame" as s9
+card "card" as s10
+storage "storage" as s11
+queue "queue" as s12
+stack "stack" as s13
+hexagon "hexagon" as s14
+collections "collections" as s15
+agent "agent" as s16
+label "label" as s17
+person "person" as s18
+action "action" as s19
+process "process" as s20
+package "package" as s21
+@enduml
