@@ -1,0 +1,22 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: each block between separators is padded (10 px above and below,
+' 25 px beside); a titled separator keeps at least half its title above
+' the block.
+<style>
+class {
+  Padding 10 25
+}
+</style>
+class Foo {
+  foo : int
+  --
+  bar : bool
+  == Title ==
+  baz()
+  .. Other ..
+  qux()
+}
+@enduml

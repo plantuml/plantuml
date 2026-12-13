@@ -362,6 +362,26 @@ public class Style {
 		return ClockwiseTopRightBottomLeft.read(padding);
 	}
 
+	/**
+	 * This style's Padding for a box whose spacing predates style padding (a class,
+	 * the fields of an object), or null for "keep the historical spacing". That is
+	 * the case when no selector declares a Padding, but also when the one that wins
+	 * is the global "root { Padding ... }": many themes declare one for the other
+	 * diagrams, and honouring it here would move every themed class (issue #2622).
+	 * A Padding declared on "element", "class", "object", a stereotype... is used.
+	 */
+	public ClockwiseTopRightBottomLeft getPaddingNotFromRoot(StyleBuilder styleBuilder) {
+		if (hasValue(PName.Padding) == false)
+			return null;
+
+		final Style root = styleBuilder.getMergedStyle(StyleQueries.ROOT);
+		if (root != null && root.hasValue(PName.Padding) && root.value(PName.Padding).getSpecificity()
+				.compareTo(value(PName.Padding).getSpecificity()) == 0)
+			return null;
+
+		return getPadding();
+	}
+
 	public ClockwiseTopRightBottomLeft getMargin() {
 		final String margin = value(PName.Margin).asString();
 		return ClockwiseTopRightBottomLeft.read(margin);

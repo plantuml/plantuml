@@ -1,0 +1,20 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: "class { header { Padding } }" pads the header only; the
+' fields and methods keep their historical 4 px above and below and 6 px
+' beside.
+<style>
+class {
+  header {
+    Padding 15 40
+  }
+}
+</style>
+class Foo<T> <<stereo>> {
+  field : int
+  method()
+}
+class Bar
+@enduml

@@ -52,6 +52,7 @@ import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.TextBlockUtils;
 import net.sourceforge.plantuml.skin.VisibilityModifier;
 import net.sourceforge.plantuml.stereo.Stereotype;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.Style;
 import net.sourceforge.plantuml.teavm.TeaVM;
@@ -219,8 +220,8 @@ public class BodierLikeClassOrObject extends BodierAbstract {
 
 		if (type.isLikeClass() && isBodyEnhanced()) {
 			if (showMethods || showFields)
-				return BodyFactory.create1(skinParam.getDefaultTextAlignment(HorizontalAlignment.LEFT),
-						rawBodyWithoutHidden(), skinParam, stereotype, leaf, style);
+				return BodyFactory.create1WithStylePadding(skinParam.getDefaultTextAlignment(HorizontalAlignment.LEFT),
+						rawBodyWithoutHidden(), skinParam, leaf, style);
 
 			return null;
 		}
@@ -242,15 +243,17 @@ public class BodierLikeClassOrObject extends BodierAbstract {
 		final MethodsOrFieldsArea fields = new MethodsOrFieldsArea(getFieldsToDisplay(), skinParam, leaf, style);
 
 		final MethodsOrFieldsArea methods = new MethodsOrFieldsArea(getMethodsToDisplay(), skinParam, leaf, style);
+		// null: the historical spacing (issue #2622)
+		final ClockwiseTopRightBottomLeft padding = style.getPaddingNotFromRoot(skinParam.getCurrentStyleBuilder());
 		if (showFields && showMethods == false)
-			return fields.asBlockMemberImpl();
+			return fields.asBlockMemberImpl(padding);
 		else if (showMethods && showFields == false)
-			return methods.asBlockMemberImpl();
+			return methods.asBlockMemberImpl(padding);
 		else if (showFields == false && showMethods == false)
 			return TextBlockUtils.empty(0, 0);
 
-		final TextBlock bb1 = fields.asBlockMemberImpl();
-		final TextBlock bb2 = methods.asBlockMemberImpl();
+		final TextBlock bb1 = fields.asBlockMemberImpl(padding);
+		final TextBlock bb2 = methods.asBlockMemberImpl(padding);
 		return TextBlockUtils.mergeTB(bb1, bb2, HorizontalAlignment.LEFT);
 	}
 

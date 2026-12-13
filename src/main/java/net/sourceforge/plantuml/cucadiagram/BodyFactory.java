@@ -50,7 +50,6 @@ import net.sourceforge.plantuml.stereo.Stereotype;
 import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.ISkinSimple;
-import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.Style;
 
 public class BodyFactory {
@@ -76,12 +75,12 @@ public class BodyFactory {
 	/**
 	 * Like {@link #create1}, but each block of the body is padded by the Padding of
 	 * the style instead of the historical constants (issue #2622). A style that
-	 * declares no Padding at all (a skin that says nothing about it) keeps the
-	 * historical spacing.
+	 * declares no Padding (a skin that says nothing about it), or only a "root"
+	 * one, keeps the historical spacing: see Style#getPaddingNotFromRoot.
 	 */
 	public static TextBlock create1WithStylePadding(HorizontalAlignment align, List<CharSequence> rawBody,
 			ISkinParam skinParam, Entity entity, Style style) {
-		final ClockwiseTopRightBottomLeft padding = style.hasValue(PName.Padding) ? style.getPadding() : null;
+		final ClockwiseTopRightBottomLeft padding = style.getPaddingNotFromRoot(skinParam.getCurrentStyleBuilder());
 		return new BodyEnhanced1(align, rawBody, skinParam, entity, style, padding);
 	}
 

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="220px" preserveAspectRatio="none" style="width:123px;height:220px;background:#FFFFFF;" version="1.1" viewBox="0 0 123 220" width="123px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--class Foo-->
+    <g class="entity" data-qualified-name="Foo" data-source-line="9" id="ent0001">
+      <rect fill="#F1F1F1" height="192" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="100.575" x="6" y="12"/>
+      <ellipse cx="42.641" cy="33" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="37.641" y="38">C</text>
+      <text fill="#000" font-size="14" textLength="24.15" x="56.784" y="36.889">Foo</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="105.575" y1="54" y2="54"/>
+      <text fill="#000" font-size="14" textLength="38.063" x="31" y="74.889">foo : int</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="7" x2="105.575" y1="88" y2="88"/>
+      <text fill="#000" font-size="14" textLength="50.575" x="31" y="108.889">bar : bool</text>
+      <text fill="#000" font-size="14" textLength="31.85" x="31" y="149.889">baz()</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="7" x2="43.031" y1="129" y2="129"/>
+      <line style="stroke:#181818;stroke-width:1;" x1="7" x2="43.031" y1="131" y2="131"/>
+      <text fill="#000" font-size="14" textLength="26.513" x="43.031" y="132.389">Title</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="69.544" x2="105.575" y1="129" y2="129"/>
+      <line style="stroke:#181818;stroke-width:1;" x1="69.544" x2="105.575" y1="131" y2="131"/>
+      <text fill="#000" font-size="14" textLength="31.85" x="31" y="190.889">qux()</text>
+      <line style="stroke:#181818;stroke-width:1;stroke-dasharray:1,2;" x1="7" x2="38.831" y1="170" y2="170"/>
+      <text fill="#000" font-size="14" textLength="34.913" x="38.831" y="173.389">Other</text>
+      <line style="stroke:#181818;stroke-width:1;stroke-dasharray:1,2;" x1="73.744" x2="105.575" y1="170" y2="170"/>
+    </g>
+  </g>
+</svg>

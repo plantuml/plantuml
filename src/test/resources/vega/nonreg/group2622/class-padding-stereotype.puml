@@ -1,0 +1,20 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: a Padding given to a stereotype only pads the classes that
+' carry it; Plain keeps the historical spacing.
+<style>
+.big {
+  Padding 20
+}
+</style>
+class Big <<big>> {
+  x
+  y()
+}
+class Plain {
+  x
+  y()
+}
+@enduml

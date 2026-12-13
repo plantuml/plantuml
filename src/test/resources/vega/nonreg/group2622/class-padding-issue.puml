@@ -1,0 +1,17 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: the reporter's class diagram. The Padding of a class now pads
+' its header (2 px above and below the circle, 50 px on each side) and its
+' compartments, which are empty here: 2 + 2 px each.
+<style>
+class {
+  FontColor Red
+  Padding 2 50
+}
+</style>
+class A
+class B
+A -> B
+@enduml

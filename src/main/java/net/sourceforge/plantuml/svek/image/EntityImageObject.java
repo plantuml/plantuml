@@ -115,7 +115,10 @@ public class EntityImageObject extends AbstractEntityImage implements Stencil, W
 		if (entity.getBodier().getFieldsToDisplay().size() == 0 && showFields) {
 			// An empty field compartment: one empty line (8) inside the same vertical
 			// padding as a filled one, 16 with the default padding.
-			final ClockwiseTopRightBottomLeft padding = paddingOf(getStyle(), DEFAULT_FIELDS_PADDING);
+			ClockwiseTopRightBottomLeft padding = getStyle()
+					.getPaddingNotFromRoot(getSkinParam().getCurrentStyleBuilder());
+			if (padding == null)
+				padding = DEFAULT_FIELDS_PADDING;
 			this.fields = new TextBlockLineBefore(getStyle().value(PName.LineThickness).asDouble(),
 					new TextBlockEmpty(10, padding.getTop() + 8 + padding.getBottom()));
 		} else
@@ -130,7 +133,9 @@ public class EntityImageObject extends AbstractEntityImage implements Stencil, W
 	 * The spacing an object has always had, kept when no style declares a Padding
 	 * (a skin that says nothing about it, such as debug.skin or a user's own):
 	 * 2 around the name, 4 above and below and 6 beside the fields (issue #2622).
-	 * The fields themselves fall back the same way, in BodyFactory.
+	 * The fields themselves fall back the same way, in BodyFactory, and also when
+	 * the Padding only comes from "root" (see Style#getPaddingNotFromRoot). The
+	 * name has honoured that one for a long time and keeps doing so.
 	 */
 	private static final ClockwiseTopRightBottomLeft DEFAULT_HEADER_PADDING = ClockwiseTopRightBottomLeft.same(2);
 	private static final ClockwiseTopRightBottomLeft DEFAULT_FIELDS_PADDING = ClockwiseTopRightBottomLeft

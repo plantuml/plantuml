@@ -60,6 +60,7 @@ import net.sourceforge.plantuml.skin.SkinParamUtils;
 import net.sourceforge.plantuml.skin.VisibilityModifier;
 import net.sourceforge.plantuml.skin.rose.Rose;
 import net.sourceforge.plantuml.stereo.Stereotype;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.SName;
@@ -100,6 +101,10 @@ public class EntityImageClassHeader extends AbstractEntityImage {
 				.withStereotype(stereotype) //
 				.withStereostyles(entity.getStereostyles()));
 
+		// null: the historical margins, carried by each block (issue #2622)
+		final ClockwiseTopRightBottomLeft padding = styleHeader
+				.getPaddingNotFromRoot(getSkinParam().getCurrentStyleBuilder());
+
 		FontConfiguration fontConfigurationName = FontConfiguration.create(getSkinParam(), styleHeader,
 				entity.getColors());
 		if (italic)
@@ -112,9 +117,7 @@ public class EntityImageClassHeader extends AbstractEntityImage {
 		TextBlock name = display.create8(fontConfigurationName, HorizontalAlignment.CENTER, getSkinParam(),
 				CreoleMode.FULL_BUT_UNDERSCORE, styleHeader.wrapWidth());
 		final VisibilityModifier modifier = entity.getVisibilityModifier();
-		if (modifier == null) {
-			name = TextBlockUtils.withMargin(name, 3, 3, 0, 0);
-		} else {
+		if (modifier != null) {
 			final Rose rose = new Rose();
 			final HColor back = rose.getHtmlColor(getSkinParam(), modifier.getBackground());
 			final HColor fore = rose.getHtmlColor(getSkinParam(), modifier.getForeground());
@@ -123,17 +126,21 @@ public class EntityImageClassHeader extends AbstractEntityImage {
 					modifier.getUBlock(getSkinParam().classAttributeIconSize(), fore, back, false), 0, 0, 4, 0);
 
 			name = TextBlockUtils.mergeLR(uBlock, name, VerticalAlignment.CENTER);
-			name = TextBlockUtils.withMargin(name, 3, 3, 0, 0);
 		}
+		if (padding == null)
+			name = TextBlockUtils.withMargin(name, 3, 3, 0, 0);
 
-		final TextBlock stereo;
+		TextBlock stereo;
 		final List<String> stereotypeLabels = portionShower.getVisibleStereotypeLabels(entity);
 		if (stereotype == null || stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR) == null
-				|| stereotypeLabels.isEmpty())
+				|| stereotypeLabels.isEmpty()) {
 			stereo = null;
-		else
-			stereo = TextBlockUtils.withMargin(Display.create(stereotypeLabels).create(
-					getStereotypeFontConfiguration(stereotype), HorizontalAlignment.CENTER, getSkinParam()), 1, 0);
+		} else {
+			stereo = Display.create(stereotypeLabels).create(getStereotypeFontConfiguration(stereotype),
+					HorizontalAlignment.CENTER, getSkinParam());
+			if (padding == null)
+				stereo = TextBlockUtils.withMargin(stereo, 1, 0);
+		}
 
 		TextBlock genericBlock;
 		if (generic == null) {
@@ -155,13 +162,16 @@ public class EntityImageClassHeader extends AbstractEntityImage {
 			genericBlock = TextBlockUtils.withMargin(genericBlock, 1, 1);
 		}
 
-		final TextBlock circledCharacter;
-		if (portionShower.showPortion(EntityPortion.CIRCLED_CHARACTER, (Entity) getEntity()))
-			circledCharacter = TextBlockUtils.withMargin(getCircledCharacter(entity, getSkinParam()), 4, 0, 5, 5);
-		else
+		TextBlock circledCharacter;
+		if (portionShower.showPortion(EntityPortion.CIRCLED_CHARACTER, (Entity) getEntity())) {
+			circledCharacter = getCircledCharacter(entity, getSkinParam());
+			if (padding == null)
+				circledCharacter = TextBlockUtils.withMargin(circledCharacter, 4, 0, 5, 5);
+		} else {
 			circledCharacter = null;
+		}
 
-		this.headerLayout = new HeaderLayout(circledCharacter, stereo, name, genericBlock);
+		this.headerLayout = new HeaderLayout(circledCharacter, stereo, name, genericBlock, padding);
 	}
 
 	private TextBlock getCircledCharacter(Entity entity, ISkinParam skinParam) {

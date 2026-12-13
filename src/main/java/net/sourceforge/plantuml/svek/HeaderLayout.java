@@ -41,6 +41,7 @@ import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.TextBlockEmpty;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.utils.MathUtils;
 
@@ -50,12 +51,31 @@ public class HeaderLayout {
 	final private TextBlock stereo;
 	final private TextBlock generic;
 	final private TextBlock circledCharacter;
+	final private ClockwiseTopRightBottomLeft padding;
+
+	/**
+	 * The space between the circled character and the text, when a style padding
+	 * replaces the margins the blocks used to carry: the name always had 3.
+	 */
+	private static final double GAP_AFTER_CIRCLE = 3;
 
 	public HeaderLayout(TextBlock circledCharacter, TextBlock stereo, TextBlock name, TextBlock generic) {
+		this(circledCharacter, stereo, name, generic, null);
+	}
+
+	/**
+	 * With a null padding, the historical layout: each block comes with its own
+	 * margins, and 10 is added to the height of the text. Otherwise the blocks come
+	 * without margins and the padding is the space between the border and them; the
+	 * generic box still sits on the top right corner, beyond the padding (issue #2622).
+	 */
+	public HeaderLayout(TextBlock circledCharacter, TextBlock stereo, TextBlock name, TextBlock generic,
+			ClockwiseTopRightBottomLeft padding) {
 		this.circledCharacter = protectAgaintNull(circledCharacter);
 		this.stereo = protectAgaintNull(stereo);
 		this.name = protectAgaintNull(name);
 		this.generic = protectAgaintNull(generic);
+		this.padding = padding;
 	}
 
 	private static TextBlock protectAgaintNull(TextBlock block) {
@@ -71,11 +91,25 @@ public class HeaderLayout {
 		final XDimension2D stereoDim = stereo.calculateDimension(stringBounder);
 		final XDimension2D circleDim = circledCharacter.calculateDimension(stringBounder);
 
+		if (padding != null) {
+			final double width = padding.getLeft() + circleDim.getWidth() + gapAfterCircle(circleDim)
+					+ Math.max(stereoDim.getWidth(), nameDim.getWidth()) + padding.getRight() + genericDim.getWidth();
+			final double content = Math.max(circleDim.getHeight(), stereoDim.getHeight() + nameDim.getHeight());
+			final double height = Math.max(content + padding.getTop() + padding.getBottom(), genericDim.getHeight());
+			return new XDimension2D(width, height);
+		}
+
 		final double width = circleDim.getWidth() + Math.max(stereoDim.getWidth(), nameDim.getWidth())
 				+ genericDim.getWidth();
 		final double height = MathUtils.max(circleDim.getHeight(), stereoDim.getHeight() + nameDim.getHeight() + 10,
 				genericDim.getHeight());
 		return new XDimension2D(width, height);
+	}
+
+	private static double gapAfterCircle(XDimension2D circleDim) {
+		if (circleDim.getWidth() == 0)
+			return 0;
+		return GAP_AFTER_CIRCLE;
 	}
 
 	public void drawU(UGraphic ug, double width, double height) {
@@ -85,6 +119,11 @@ public class HeaderLayout {
 		final XDimension2D genericDim = generic.calculateDimension(stringBounder);
 		final XDimension2D stereoDim = stereo.calculateDimension(stringBounder);
 		final XDimension2D circleDim = circledCharacter.calculateDimension(stringBounder);
+
+		if (padding != null) {
+			drawPadded(ug, width, height, nameDim, genericDim, stereoDim, circleDim);
+			return;
+		}
 
 		final double widthStereoAndName = Math.max(stereoDim.getWidth(), nameDim.getWidth());
 		final double suppWith = Math.max(0, width - circleDim.getWidth() - widthStereoAndName - genericDim.getWidth());
@@ -113,6 +152,36 @@ public class HeaderLayout {
 			final double xGeneric = width - genericDim.getWidth() + delta;
 			final double yGeneric = -delta;
 			generic.drawU(ug.apply(new UTranslate(xGeneric, yGeneric)));
+		}
+	}
+
+	private void drawPadded(UGraphic ug, double width, double height, XDimension2D nameDim, XDimension2D genericDim,
+			XDimension2D stereoDim, XDimension2D circleDim) {
+		final double gap = gapAfterCircle(circleDim);
+		final double widthStereoAndName = Math.max(stereoDim.getWidth(), nameDim.getWidth());
+		final double innerWidth = width - padding.getLeft() - padding.getRight() - genericDim.getWidth();
+		final double innerHeight = height - padding.getTop() - padding.getBottom();
+
+		// Any extra width is spread as in the historical layout: the circle and the
+		// text move towards the center, the text a little more.
+		final double suppWith = Math.max(0, innerWidth - circleDim.getWidth() - gap - widthStereoAndName);
+		final double h2 = Math.min(circleDim.getWidth() / 4, suppWith * 0.1);
+		final double h1 = (suppWith - h2) / 2;
+
+		final double xCircle = padding.getLeft() + h1;
+		final double yCircle = padding.getTop() + (innerHeight - circleDim.getHeight()) / 2;
+		circledCharacter.drawU(ug.apply(new UTranslate(xCircle, yCircle)));
+
+		final double xText = xCircle + circleDim.getWidth() + gap + h2;
+		final double yStereo = padding.getTop() + (innerHeight - stereoDim.getHeight() - nameDim.getHeight()) / 2;
+		stereo.drawU(ug.apply(new UTranslate(xText + (widthStereoAndName - stereoDim.getWidth()) / 2, yStereo)));
+
+		final double yName = yStereo + stereoDim.getHeight();
+		name.drawU(ug.apply(new UTranslate(xText + (widthStereoAndName - nameDim.getWidth()) / 2, yName)));
+
+		if (genericDim.getWidth() > 0) {
+			final double delta = 4;
+			generic.drawU(ug.apply(new UTranslate(width - genericDim.getWidth() + delta, -delta)));
 		}
 	}
 

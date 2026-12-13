@@ -1,0 +1,21 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: a Padding declared on "root" only (as many themes do) does not
+' reach classes nor the fields of objects, which keep their historical
+' spacing. The name of an object has honoured it for a long time.
+<style>
+root {
+  Padding 12
+}
+</style>
+class Foo<T> {
+  - field : int
+  + method()
+}
+object o1 {
+  x = 1
+}
+object o2
+@enduml
