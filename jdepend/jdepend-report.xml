@@ -6641,44 +6641,13 @@
             </UsedBy>
         </Package>
 
-        <Package name="net.sourceforge.plantuml.directdoc">
-            <Stats>
-                <TotalClasses>1</TotalClasses>
-                <ConcreteClasses>1</ConcreteClasses>
-                <AbstractClasses>0</AbstractClasses>
-                <Ca>1</Ca>
-                <Ce>1</Ce>
-                <A>0</A>
-                <I>0.5</I>
-                <D>0.5</D>
-                <V>1</V>
-            </Stats>
-
-            <AbstractClasses>
-            </AbstractClasses>
-
-            <ConcreteClasses>
-                <Class sourceFile="CounterOutputStream.java">
-                    net.sourceforge.plantuml.directdoc.CounterOutputStream
-                </Class>
-            </ConcreteClasses>
-
-            <DependsUpon>
-                <Package>java.io</Package>
-            </DependsUpon>
-
-            <UsedBy>
-                <Package>net.sourceforge.plantuml.directdot</Package>
-            </UsedBy>
-        </Package>
-
         <Package name="net.sourceforge.plantuml.directdot">
             <Stats>
-                <TotalClasses>3</TotalClasses>
-                <ConcreteClasses>3</ConcreteClasses>
+                <TotalClasses>4</TotalClasses>
+                <ConcreteClasses>4</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
                 <Ca>0</Ca>
-                <Ce>14</Ce>
+                <Ce>13</Ce>
                 <A>0</A>
                 <I>1</I>
                 <D>0</D>
@@ -6689,6 +6658,9 @@
             </AbstractClasses>
 
             <ConcreteClasses>
+                <Class sourceFile="CounterOutputStream.java">
+                    net.sourceforge.plantuml.directdot.CounterOutputStream
+                </Class>
                 <Class sourceFile="PSystemDot.java">
                     net.sourceforge.plantuml.directdot.PSystemDot
                 </Class>
@@ -6708,7 +6680,6 @@
                 <Package>net.sourceforge.plantuml.api</Package>
                 <Package>net.sourceforge.plantuml.command</Package>
                 <Package>net.sourceforge.plantuml.core</Package>
-                <Package>net.sourceforge.plantuml.directdoc</Package>
                 <Package>net.sourceforge.plantuml.dot</Package>
                 <Package>net.sourceforge.plantuml.klimt.shape</Package>
                 <Package>net.sourceforge.plantuml.ngdot</Package>

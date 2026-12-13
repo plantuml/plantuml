@@ -1230,13 +1230,8 @@ Total Classes: 4
 "net.sourceforge.plantuml.descdiagram.command" --> "net.sourceforge.plantuml.svek"
 "net.sourceforge.plantuml.descdiagram.command" --> "net.sourceforge.plantuml.utils"
 
-class "net.sourceforge.plantuml.directdoc" %lighten("red", 50) {
-Total Classes: 1
-}
-"net.sourceforge.plantuml.directdoc" --> "java.io"
-
 class "net.sourceforge.plantuml.directdot" %lighten("red", 100) {
-Total Classes: 3
+Total Classes: 4
 }
 "net.sourceforge.plantuml.directdot" --> "java.io"
 "net.sourceforge.plantuml.directdot" --> "java.lang"
@@ -1245,7 +1240,6 @@ Total Classes: 3
 "net.sourceforge.plantuml.directdot" --> "net.sourceforge.plantuml.api"
 "net.sourceforge.plantuml.directdot" --> "net.sourceforge.plantuml.command"
 "net.sourceforge.plantuml.directdot" --> "net.sourceforge.plantuml.core"
-"net.sourceforge.plantuml.directdot" --> "net.sourceforge.plantuml.directdoc"
 "net.sourceforge.plantuml.directdot" --> "net.sourceforge.plantuml.dot"
 "net.sourceforge.plantuml.directdot" --> "net.sourceforge.plantuml.klimt.shape"
 "net.sourceforge.plantuml.directdot" --> "net.sourceforge.plantuml.ngdot"

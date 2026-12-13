@@ -70,7 +70,6 @@ net.sourceforge.plantuml.dedication
 net.sourceforge.plantuml.definition
 net.sourceforge.plantuml.descdiagram
 net.sourceforge.plantuml.descdiagram.command
-net.sourceforge.plantuml.directdoc
 net.sourceforge.plantuml.directdot
 net.sourceforge.plantuml.ditaa
 net.sourceforge.plantuml.donors

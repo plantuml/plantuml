@@ -4319,43 +4319,16 @@ Used By:
     net.sourceforge.plantuml.statediagram.command
 
 --------------------------------------------------
-- Package: net.sourceforge.plantuml.directdoc
---------------------------------------------------
-
-Stats:
-    Total Classes: 1
-    Concrete Classes: 1
-    Abstract Classes: 0
-
-    Ca: 1
-    Ce: 1
-
-    A: 0
-    I: 0.5
-    D: 0.5
-
-Abstract Classes:
-
-Concrete Classes:
-    net.sourceforge.plantuml.directdoc.CounterOutputStream
-
-Depends Upon:
-    java.io
-
-Used By:
-    net.sourceforge.plantuml.directdot
-
---------------------------------------------------
 - Package: net.sourceforge.plantuml.directdot
 --------------------------------------------------
 
 Stats:
-    Total Classes: 3
-    Concrete Classes: 3
+    Total Classes: 4
+    Concrete Classes: 4
     Abstract Classes: 0
 
     Ca: 0
-    Ce: 14
+    Ce: 13
 
     A: 0
     I: 1
@@ -4364,6 +4337,7 @@ Stats:
 Abstract Classes:
 
 Concrete Classes:
+    net.sourceforge.plantuml.directdot.CounterOutputStream
     net.sourceforge.plantuml.directdot.PSystemDot
     net.sourceforge.plantuml.directdot.PSystemDotFactory
     net.sourceforge.plantuml.directdot.PSystemDotSelectorFactory
@@ -4376,7 +4350,6 @@ Depends Upon:
     net.sourceforge.plantuml.api
     net.sourceforge.plantuml.command
     net.sourceforge.plantuml.core
-    net.sourceforge.plantuml.directdoc
     net.sourceforge.plantuml.dot
     net.sourceforge.plantuml.klimt.shape
     net.sourceforge.plantuml.ngdot
@@ -16296,7 +16269,7 @@ java.awt.event,0,0,1,0,0,0,1,1
 java.awt.font,0,0,3,0,0,0,1,1
 java.awt.geom,0,0,6,0,0,0,1,1
 java.awt.image,0,0,13,0,0,0,1,1
-java.io,0,0,86,0,0,0,1,1
+java.io,0,0,85,0,0,0,1,1
 java.lang,0,0,255,0,0,0,1,1
 java.lang.annotation,0,0,5,0,0,0,1,1
 java.lang.reflect,0,0,3,0,0,0,1,1
@@ -16387,8 +16360,7 @@ net.sourceforge.plantuml.dedication,7,1,0,9,0.14,1,0.14,1
 net.sourceforge.plantuml.definition,2,0,0,14,0,1,0,1
 net.sourceforge.plantuml.descdiagram,8,0,4,29,0,0.88,0.12,1
 net.sourceforge.plantuml.descdiagram.command,4,0,5,17,0,0.77,0.23,1
-net.sourceforge.plantuml.directdoc,1,0,1,1,0,0.5,0.5,1
-net.sourceforge.plantuml.directdot,3,0,0,14,0,1,0,1
+net.sourceforge.plantuml.directdot,4,0,0,13,0,1,0,1
 net.sourceforge.plantuml.ditaa,2,0,0,19,0,1,0,1
 net.sourceforge.plantuml.donors,3,0,0,13,0,1,0,1
 net.sourceforge.plantuml.dot,18,3,5,30,0.17,0.86,0.02,1
