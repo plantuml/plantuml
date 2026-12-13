@@ -67,6 +67,11 @@ public abstract class AbstractNumericPlayer extends Player {
 	}
 
 	@Override
+	public String cannotDefineState() {
+		return "A numeric player has no named states";
+	}
+
+	@Override
 	public final void defineState(String stateCode, String label) {
 		throw new UnsupportedOperationException();
 	}

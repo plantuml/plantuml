@@ -84,4 +84,19 @@ public class PlayerClock extends Player {
 		return period;
 	}
 
+	@Override
+	public String cannotDefineState() {
+		return "A clock has no states";
+	}
+
+	@Override
+	public String cannotSetState() {
+		return "A clock has no states";
+	}
+
+	@Override
+	public String cannotCreateConstraint() {
+		return "A clock has no constraints";
+	}
+
 }
