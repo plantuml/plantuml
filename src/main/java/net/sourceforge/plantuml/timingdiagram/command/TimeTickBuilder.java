@@ -73,7 +73,7 @@ public class TimeTickBuilder {
 		if (code != null) {
 			final String delta = arg.get(name + "CODE", 1);
 			TimeTick result = clock.getCodeValue(code);
-			if (delta == null)
+			if (result == null || delta == null)
 				return result;
 
 			final BigDecimal value = result.getTime().add(new BigDecimal(delta));

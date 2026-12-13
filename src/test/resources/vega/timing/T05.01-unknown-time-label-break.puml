@@ -1,0 +1,16 @@
+---
+output: svg
+expected-description: (Error)
+expected-status: 400
+expected-error-line: 7
+expected-error-message: 'Unknown time (Assumed diagram type: timing)'
+---
+@startuml
+clock clk with period 10
+binary "B" as B
+@0
+B is low
+@50
+B is high
+break :nope+5 to 40
+@enduml

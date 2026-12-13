@@ -1,0 +1,18 @@
+---
+output: svg, debug
+expected-description: (Timing Diagram)
+---
+@startuml
+clock clk with period 10
+binary "B" as B
+@0 as :start
+B is low
+@30 as :mid
+B is high
+@80
+B is low
+break :mid+5 to :mid+20
+highlight :start+5 to :mid-5 : window
+@:mid+30
+B is high
+@enduml
