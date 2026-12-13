@@ -879,6 +879,7 @@ Total Classes: 2
 }
 "net.sourceforge.plantuml.cheneer.command" --> "java.lang"
 "net.sourceforge.plantuml.cheneer.command" --> "java.util"
+"net.sourceforge.plantuml.cheneer.command" --> "net.sourceforge.plantuml"
 "net.sourceforge.plantuml.cheneer.command" --> "net.sourceforge.plantuml.abel"
 "net.sourceforge.plantuml.cheneer.command" --> "net.sourceforge.plantuml.cheneer"
 "net.sourceforge.plantuml.cheneer.command" --> "net.sourceforge.plantuml.command"
