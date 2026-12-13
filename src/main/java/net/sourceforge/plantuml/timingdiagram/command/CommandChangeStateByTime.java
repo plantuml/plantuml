@@ -100,18 +100,21 @@ public class CommandChangeStateByTime extends CommandChangeState {
 			sb.append(" with background color ").append(color);
 		if (comment != null && comment.isEmpty() == false)
 			sb.append(" labelled \"").append(comment).append("\"");
-		// executeArg fails when there is no current player (missing @ line before this)
+		// executeArg fails when the time names an unknown label or clock, or when there is no current player
 		return sb.toString();
 	}
 
 	@Override
 	final protected CommandExecutionResult executeArg(TimingDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) throws NoSuchColorException {
+		final TimeTick tick = TimeTickBuilder.parseTimeTick("TIME", arg, diagram);
+		if (tick == null)
+			return CommandExecutionResult.error(TimeTickBuilder.unknownTime("TIME", arg));
+
 		final Player player = diagram.getLastPlayer();
 		if (player == null)
 			return CommandExecutionResult.error("Missing @ line before this");
 
-		final TimeTick tick = TimeTickBuilder.parseTimeTick("TIME", arg, diagram);
 		diagram.addTime(tick, null);
 		return addState(diagram, arg, player, tick);
 	}

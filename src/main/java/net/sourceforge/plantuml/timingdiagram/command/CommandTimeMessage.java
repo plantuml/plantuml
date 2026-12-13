@@ -108,7 +108,7 @@ public class CommandTimeMessage extends SingleLineCommand2<TimingDiagram> {
 			sb.append(" with arrow style ").append(style);
 		if (message != null && message.isEmpty() == false)
 			sb.append(" labelled \"").append(message).append("\"");
-		// executeArg fails when either player does not exist
+		// executeArg fails when either player does not exist, or when a time names an unknown label or clock
 		return sb.toString();
 	}
 
@@ -128,8 +128,14 @@ public class CommandTimeMessage extends SingleLineCommand2<TimingDiagram> {
 		if (player2 == null) {
 			return CommandExecutionResult.error("No such element: " + arg.get("PART2", 0));
 		}
+		// With no time written, a message uses the current time; only a label or a clock can be unknown
 		final TimeTick tick1 = TimeTickBuilder.parseTimeTick("TIME1", arg, diagram);
+		if (tick1 == null && TimeTickBuilder.refersToLabelOrClock("TIME1", arg))
+			return CommandExecutionResult.error(TimeTickBuilder.unknownTime("TIME1", arg));
+
 		final TimeTick tick2 = TimeTickBuilder.parseTimeTick("TIME2", arg, diagram);
+		if (tick2 == null && TimeTickBuilder.refersToLabelOrClock("TIME2", arg))
+			return CommandExecutionResult.error(TimeTickBuilder.unknownTime("TIME2", arg));
 		final TimeMessage result = diagram.createTimeMessage(player1, tick1, player2, tick2, arg.get("MESSAGE", 0));
 		result.applyStyle(arg.getLazzy("ARROW_STYLE", 0));
 		return CommandExecutionResult.ok();

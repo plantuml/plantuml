@@ -85,7 +85,7 @@ public class CommandAtTime extends SingleLineCommand2<TimingDiagram> {
 		sb.append("Adding a time mark at ").append(time);
 		if (code != null)
 			sb.append(" labelled '").append(code).append("'");
-		// executeArg fails when the time expression cannot be resolved ("What time?")
+		// executeArg fails when the time expression names an unknown time label or clock
 		return sb.toString();
 	}
 
@@ -94,7 +94,7 @@ public class CommandAtTime extends SingleLineCommand2<TimingDiagram> {
 			ParserPass currentPass) {
 		final TimeTick timeTick = TimeTickBuilder.parseTimeTick("TIME", arg, diagram);
 		if (timeTick == null)
-			return CommandExecutionResult.error("What time?");
+			return CommandExecutionResult.error(TimeTickBuilder.unknownTime("TIME", arg));
 
 		final String code = arg.get("CODE", 0);
 		diagram.addTime(timeTick, code);

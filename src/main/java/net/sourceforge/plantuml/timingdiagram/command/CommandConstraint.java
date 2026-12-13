@@ -134,14 +134,14 @@ public class CommandConstraint extends SingleLineCommand2<TimingDiagram> {
 
 		final TimeTick tick1 = TimeTickBuilder.parseTimeTick("TIME1", arg, diagram);
 		if (tick1 == null)
-			return CommandExecutionResult.error("Unknown time label");
+			return CommandExecutionResult.error(TimeTickBuilder.unknownTime("TIME1", arg));
 
 		final TimeTick restore = diagram.getNow();
 		diagram.updateNow(tick1);
 		final TimeTick tick2 = TimeTickBuilder.parseTimeTick("TIME2", arg, diagram);
 		diagram.updateNow(restore);
 		if (tick2 == null)
-			return CommandExecutionResult.error("Unknown time label");
+			return CommandExecutionResult.error(TimeTickBuilder.unknownTime("TIME2", arg));
 
 		ArrowConfiguration config = ArrowConfiguration.withDirectionBoth();
 		config = CommandArrow.applyStyle(arg.getLazzy("ARROW_STYLE", 0), config);

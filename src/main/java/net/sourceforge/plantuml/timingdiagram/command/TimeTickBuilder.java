@@ -68,6 +68,25 @@ public class TimeTickBuilder {
 		return new RegexOptional(expressionAtWithArobase(name));
 	}
 
+	// True when the time expression NAME refers to a time label (:code) or a clock (clk*2), the only forms that
+	// parseTimeTick cannot always resolve.
+	public static boolean refersToLabelOrClock(String name, RegexResult arg) {
+		return arg.get(name + "CODE", 0) != null || arg.get(name + "CLOCK", 0) != null;
+	}
+
+	// The error message for a time expression NAME that parseTimeTick resolved to null.
+	public static String unknownTime(String name, RegexResult arg) {
+		final String code = arg.get(name + "CODE", 0);
+		if (code != null)
+			return "Unknown time label :" + code;
+
+		final String clockName = arg.get(name + "CLOCK", 0);
+		if (clockName != null)
+			return "Unknown clock " + clockName;
+
+		return "Unknown time";
+	}
+
 	public static TimeTick parseTimeTick(String name, RegexResult arg, Clocks clock) {
 		final String code = arg.get(name + "CODE", 0);
 		if (code != null) {

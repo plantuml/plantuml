@@ -1,0 +1,17 @@
+---
+output: svg
+expected-description: (Error)
+expected-status: 400
+expected-error-line: 8
+expected-error-message: 'Unknown time label :nope (Assumed diagram type: timing)'
+---
+@startuml
+binary "B" as B
+binary "C" as C
+@0
+B is low
+C is low
+@50
+B is high
+B@:nope+1 -> C@40 : lost message
+@enduml

@@ -14,7 +14,7 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 | T02 | Clock and binary message conversion |
 | T03 | Basic analog and digital signals |
 | T04 | Time-axis units and breaks |
-| T05 | Time labels with offsets |
+| T05 | Time labels, offsets and unknown labels |
 
 ## Test matrix
 
@@ -37,5 +37,7 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 |  | `T04.03` | `T04.03-time-axis-unit-manual.puml` | (Timing Diagram) | SVG, text | — |
 |  | `T04.04` | `T04.04-time-axis-unit-scale.puml` | (Timing Diagram) | SVG, text | — |
 |  | `T04.05` | `T04.05-time-axis-unit.puml` | (Timing Diagram) | SVG, text | — |
-| T05: Time labels with offsets | `T05.01` | `T05.01-unknown-time-label-break.puml` | (Error) | Error status 400 on line 7 | |
-|  | `T05.02` | `T05.02-time-label-offset.puml` | (Timing Diagram) | SVG, text | |
+| T05 — Time labels, offsets and unknown labels | `T05.01` | `T05.01-unknown-time-label-break.puml` | (Error) | Error status 400 on line 7 | — |
+|  | `T05.02` | `T05.02-time-label-offset.puml` | (Timing Diagram) | SVG, text | — |
+|  | `T05.03` | `T05.03-unknown-time-label-message.puml` | (Error) | Error status 400 on line 8 | — |
+|  | `T05.04` | `T05.04-unknown-time-label-state.puml` | (Error) | Error status 400 on line 7 | — |

@@ -420,6 +420,8 @@ public class TimingDiagram extends TitledDiagram implements Clocks {
 	}
 
 	public CommandExecutionResult highlight(TimeTick tickFrom, TimeTick tickTo, Display caption, Colors colors) {
+		if (tickFrom == null || tickTo == null)
+			return CommandExecutionResult.error("Unknown time");
 		this.highlights.add(new Highlight(getSkinParam(), tickFrom, tickTo, caption, colors));
 		return CommandExecutionResult.ok();
 

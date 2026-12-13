@@ -78,7 +78,7 @@ public class CommandBreak extends SingleLineCommand2<TimingDiagram> {
 		// FROM/TO are resolved by parseTimeTick against clock/diagram state; describe them lexically only
 		final String from = TimeTickBuilder.describeTime("FROM", arg);
 		final String to = TimeTickBuilder.describeTime("TO", arg);
-		// executeArg fails when the range is empty or overlaps another break
+		// executeArg fails when a time names an unknown label or clock, or when the range is empty or overlaps another break
 		return "Breaking the time axis from " + from + " to " + to;
 	}
 
@@ -86,7 +86,13 @@ public class CommandBreak extends SingleLineCommand2<TimingDiagram> {
 	final protected CommandExecutionResult executeArg(TimingDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
 		final TimeTick tickFrom = TimeTickBuilder.parseTimeTick("FROM", arg, diagram);
+		if (tickFrom == null)
+			return CommandExecutionResult.error(TimeTickBuilder.unknownTime("FROM", arg));
+
 		final TimeTick tickTo = TimeTickBuilder.parseTimeTick("TO", arg, diagram);
+		if (tickTo == null)
+			return CommandExecutionResult.error(TimeTickBuilder.unknownTime("TO", arg));
+
 		return diagram.addBreak(tickFrom, tickTo);
 	}
 
