@@ -107,6 +107,11 @@ class USymbolFrame extends USymbol {
 		return new Margin(10 + 5, 20 + 5, 15 + 5, 5 + 5);
 	}
 
+	private Margin getMargin(Fashion fashion) {
+		// The tab in the top left corner.
+		return withPadding(fashion, getMargin(), new Margin(0, 0, getYpos(new XDimension2D(0, 0)), 0));
+	}
+
 	@Override
 	public TextBlock asSmall(TextBlock name, final TextBlock label, final TextBlock stereotype,
 			final Fashion symbolContext, final HorizontalAlignment stereoAlignment) {
@@ -118,7 +123,7 @@ class USymbolFrame extends USymbol {
 				ug = symbolContext.apply(ug);
 				drawFrame(ug, dim.getWidth(), dim.getHeight(), new XDimension2D(0, 0), symbolContext.getDeltaShadow(),
 						symbolContext.getRoundCorner());
-				final Margin margin = getMargin();
+				final Margin margin = getMargin(symbolContext);
 				final TextBlock tb = TextBlockUtils.mergeTB(stereotype, label, HorizontalAlignment.CENTER);
 				tb.drawU(ug.apply(new UTranslate(margin.getX1(), margin.getY1())));
 			}
@@ -128,7 +133,7 @@ class USymbolFrame extends USymbol {
 			public XDimension2D calculateDimension(StringBounder stringBounder) {
 				final XDimension2D dimLabel = label.calculateDimension(stringBounder);
 				final XDimension2D dimStereo = stereotype.calculateDimension(stringBounder);
-				return getMargin().addDimension(dimStereo.mergeTB(dimLabel));
+				return getMargin(symbolContext).addDimension(dimStereo.mergeTB(dimLabel));
 			}
 		};
 	}

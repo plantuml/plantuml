@@ -69,6 +69,13 @@ class USymbolCollections extends USymbol {
 		return new Margin(10, 10, 10, 10);
 	}
 
+	private Margin getMargin(Fashion fashion) {
+		// The front rectangle is getDeltaCollection() smaller than the box, and the
+		// texts are drawn half of it up and left of the margin.
+		final double half = getDeltaCollection() / 2;
+		return withPadding(fashion, getMargin(), new Margin(half, half, half, half));
+	}
+
 	private double getDeltaCollection() {
 		return 4;
 	}
@@ -84,7 +91,7 @@ class USymbolCollections extends USymbol {
 				ug = symbolContext.apply(ug);
 				drawCollections(ug, dim.getWidth(), dim.getHeight(), symbolContext.getDeltaShadow(),
 						symbolContext.getRoundCorner());
-				final Margin margin = getMargin();
+				final Margin margin = getMargin(symbolContext);
 				final TextBlock tb = TextBlockUtils.mergeTB(stereotype, label, stereoAlignment);
 				tb.drawU(ug.apply(new UTranslate(margin.getX1() - getDeltaCollection() / 2,
 						margin.getY1() - getDeltaCollection() / 2)));
@@ -95,7 +102,7 @@ class USymbolCollections extends USymbol {
 			public XDimension2D calculateDimension(StringBounder stringBounder) {
 				final XDimension2D dimLabel = label.calculateDimension(stringBounder);
 				final XDimension2D dimStereo = stereotype.calculateDimension(stringBounder);
-				return getMargin().addDimension(dimStereo.mergeTB(dimLabel));
+				return getMargin(symbolContext).addDimension(dimStereo.mergeTB(dimLabel));
 			}
 		};
 	}

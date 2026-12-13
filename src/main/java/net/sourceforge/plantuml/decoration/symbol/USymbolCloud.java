@@ -219,6 +219,11 @@ class USymbolCloud extends USymbol {
 		return new Margin(10, 10, 10, 10);
 	}
 
+	private Margin getMargin(Fashion fashion) {
+		// The bubbles are drawn around a rectangle 8 inside the box.
+		return withPadding(fashion, getMargin(), NEW ? new Margin(8, 8, 8, 8) : NO_DECORATION);
+	}
+
 	@Override
 	public TextBlock asSmall(TextBlock name, final TextBlock label, final TextBlock stereotype,
 			final Fashion symbolContext, final HorizontalAlignment stereoAlignment) {
@@ -229,7 +234,7 @@ class USymbolCloud extends USymbol {
 				ug = UGraphicStencil.create(ug, dim);
 				ug = symbolContext.apply(ug);
 				drawCloud(ug, dim.getWidth(), dim.getHeight(), symbolContext.getDeltaShadow());
-				final Margin margin = getMargin();
+				final Margin margin = getMargin(symbolContext);
 				final TextBlock tb = TextBlockUtils.mergeTB(stereotype, label, HorizontalAlignment.CENTER);
 				tb.drawU(ug.apply(new UTranslate(margin.getX1(), margin.getY1())));
 			}
@@ -239,7 +244,7 @@ class USymbolCloud extends USymbol {
 			public XDimension2D calculateDimension(StringBounder stringBounder) {
 				final XDimension2D dimLabel = label.calculateDimension(stringBounder);
 				final XDimension2D dimStereo = stereotype.calculateDimension(stringBounder);
-				return getMargin().addDimension(dimStereo.mergeTB(dimLabel));
+				return getMargin(symbolContext).addDimension(dimStereo.mergeTB(dimLabel));
 			}
 		};
 	}

@@ -92,6 +92,11 @@ class USymbolArtifact extends USymbol {
 		return new Margin(10, 10 + 10, 10 + 3, 10);
 	}
 
+	private Margin getMargin(Fashion fashion) {
+		// The icon in the top right corner, 12 wide and 5 from the border.
+		return withPadding(fashion, getMargin(), new Margin(0, 17, 0, 0));
+	}
+
 	@Override
 	public TextBlock asSmall(TextBlock name, final TextBlock label, final TextBlock stereotype,
 			final Fashion symbolContext, final HorizontalAlignment stereoAlignment) {
@@ -103,7 +108,7 @@ class USymbolArtifact extends USymbol {
 				ug = symbolContext.apply(ug);
 				drawArtifact(ug, dim.getWidth(), dim.getHeight(), symbolContext.getDeltaShadow(),
 						symbolContext.getRoundCorner());
-				final Margin margin = getMargin();
+				final Margin margin = getMargin(symbolContext);
 				final TextBlock tb = TextBlockUtils.mergeTB(stereotype, label, HorizontalAlignment.CENTER);
 				tb.drawU(ug.apply(new UTranslate(margin.getX1(), margin.getY1())));
 			}
@@ -113,7 +118,12 @@ class USymbolArtifact extends USymbol {
 			public XDimension2D calculateDimension(StringBounder stringBounder) {
 				final XDimension2D dimLabel = label.calculateDimension(stringBounder);
 				final XDimension2D dimStereo = stereotype.calculateDimension(stringBounder);
-				return getMargin().addDimension(dimStereo.mergeTB(dimLabel));
+				final XDimension2D dim = getMargin(symbolContext).addDimension(dimStereo.mergeTB(dimLabel));
+				if (symbolContext.getPadding() == null)
+					return dim;
+
+				// The icon, 14 high and 5 from the top, must stay inside the box
+				return dim.atLeast(0, 5 + 14 + 5);
 			}
 		};
 	}

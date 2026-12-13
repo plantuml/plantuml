@@ -117,6 +117,11 @@ class USymbolDatabase extends USymbol {
 		return new Margin(10, 10, 24, 5);
 	}
 
+	private Margin getMargin(Fashion fashion) {
+		// The top cap goes down to 20, the bottom curve rises 10 from the bottom.
+		return withPadding(fashion, getMargin(), new Margin(0, 0, 20, 10));
+	}
+
 	@Override
 	public TextBlock asSmall(TextBlock name, final TextBlock label, final TextBlock stereotype,
 			final Fashion symbolContext, final HorizontalAlignment stereoAlignment) {
@@ -126,7 +131,7 @@ class USymbolDatabase extends USymbol {
 				final XDimension2D dim = calculateDimension(ug.getStringBounder());
 				ug = symbolContext.apply(ug);
 				drawDatabase(ug, dim.getWidth(), dim.getHeight(), symbolContext.getDeltaShadow());
-				final Margin margin = getMargin();
+				final Margin margin = getMargin(symbolContext);
 				final TextBlock tb = TextBlockUtils.mergeTB(stereotype, label, HorizontalAlignment.CENTER);
 				final UGraphic ug2 = new MyUGraphicDatabase(ug, dim.getWidth());
 				tb.drawU(ug2.apply(new UTranslate(margin.getX1(), margin.getY1())));
@@ -137,7 +142,7 @@ class USymbolDatabase extends USymbol {
 			public XDimension2D calculateDimension(StringBounder stringBounder) {
 				final XDimension2D dimLabel = label.calculateDimension(stringBounder);
 				final XDimension2D dimStereo = stereotype.calculateDimension(stringBounder);
-				return getMargin().addDimension(dimStereo.mergeTB(dimLabel));
+				return getMargin(symbolContext).addDimension(dimStereo.mergeTB(dimLabel));
 			}
 		};
 	}

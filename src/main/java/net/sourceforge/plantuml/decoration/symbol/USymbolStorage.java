@@ -66,6 +66,10 @@ class USymbolStorage extends USymbol {
 		return new Margin(10, 10, 10, 10);
 	}
 
+	private Margin getMargin(Fashion fashion) {
+		return withPadding(fashion, getMargin(), NO_DECORATION);
+	}
+
 	@Override
 	public TextBlock asSmall(TextBlock name, final TextBlock label, final TextBlock stereotype,
 			final Fashion symbolContext, final HorizontalAlignment stereoAlignment) {
@@ -76,7 +80,7 @@ class USymbolStorage extends USymbol {
 				ug = UGraphicStencil.create(ug, dim);
 				ug = symbolContext.apply(ug);
 				drawStorage(ug, dim.getWidth(), dim.getHeight(), symbolContext.getDeltaShadow());
-				final Margin margin = getMargin();
+				final Margin margin = getMargin(symbolContext);
 				final TextBlock tb = TextBlockUtils.mergeTB(stereotype, label, HorizontalAlignment.CENTER);
 				tb.drawU(ug.apply(new UTranslate(margin.getX1(), margin.getY1())));
 			}
@@ -86,7 +90,7 @@ class USymbolStorage extends USymbol {
 			public XDimension2D calculateDimension(StringBounder stringBounder) {
 				final XDimension2D dimLabel = label.calculateDimension(stringBounder);
 				final XDimension2D dimStereo = stereotype.calculateDimension(stringBounder);
-				return getMargin().addDimension(dimStereo.mergeTB(dimLabel));
+				return getMargin(symbolContext).addDimension(dimStereo.mergeTB(dimLabel));
 			}
 		};
 	}

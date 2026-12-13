@@ -1,0 +1,20 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: with the UML 1 style, the Padding of a component is measured
+' from the inner edge of the two small rectangles on its left; with
+' "Padding 0", the box stays high enough for them not to overlap.
+skinparam componentStyle uml1
+<style>
+component {
+  Padding 0
+}
+.big {
+  Padding 20
+}
+</style>
+component "c" as A
+component "Big" <<big>> as B
+A --> B
+@enduml

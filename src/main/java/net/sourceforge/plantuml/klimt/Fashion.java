@@ -38,6 +38,7 @@ package net.sourceforge.plantuml.klimt;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColors;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 
 public class Fashion {
 	private final HColor backColor;
@@ -46,15 +47,19 @@ public class Fashion {
 	private final double deltaShadow;
 	private final double roundCorner;
 	private final double diagonalCorner;
+	// The style Padding of the element drawn with this Fashion, or null when the
+	// style declares none: the symbol then keeps its own margins.
+	private final ClockwiseTopRightBottomLeft padding;
 
 	private Fashion(HColor backColor, HColor foreColor, UStroke stroke, double deltaShadow, double roundCorner,
-			double diagonalCorner) {
+			double diagonalCorner, ClockwiseTopRightBottomLeft padding) {
 		this.backColor = backColor;
 		this.foreColor = foreColor;
 		this.stroke = stroke;
 		this.deltaShadow = deltaShadow;
 		this.roundCorner = roundCorner;
 		this.diagonalCorner = diagonalCorner;
+		this.padding = padding;
 	}
 
 	@Override
@@ -86,31 +91,35 @@ public class Fashion {
 	}
 
 	public Fashion(HColor backColor, HColor foreColor) {
-		this(backColor, foreColor, UStroke.simple(), 0, 0, 0);
+		this(backColor, foreColor, UStroke.simple(), 0, 0, 0, null);
 	}
 
 	public Fashion withShadow(double deltaShadow2) {
-		return new Fashion(backColor, foreColor, stroke, deltaShadow2, roundCorner, diagonalCorner);
+		return new Fashion(backColor, foreColor, stroke, deltaShadow2, roundCorner, diagonalCorner, padding);
 	}
 
 	public Fashion withDeltaShadow(double deltaShadow2) {
-		return new Fashion(backColor, foreColor, stroke, deltaShadow2, roundCorner, diagonalCorner);
+		return new Fashion(backColor, foreColor, stroke, deltaShadow2, roundCorner, diagonalCorner, padding);
 	}
 
 	public Fashion withStroke(UStroke newStroke) {
-		return new Fashion(backColor, foreColor, newStroke, deltaShadow, roundCorner, diagonalCorner);
+		return new Fashion(backColor, foreColor, newStroke, deltaShadow, roundCorner, diagonalCorner, padding);
 	}
 
 	public Fashion withBackColor(HColor backColor) {
-		return new Fashion(backColor, foreColor, stroke, deltaShadow, roundCorner, diagonalCorner);
+		return new Fashion(backColor, foreColor, stroke, deltaShadow, roundCorner, diagonalCorner, padding);
 	}
 
 	public Fashion withForeColor(HColor foreColor) {
-		return new Fashion(backColor, foreColor, stroke, deltaShadow, roundCorner, diagonalCorner);
+		return new Fashion(backColor, foreColor, stroke, deltaShadow, roundCorner, diagonalCorner, padding);
 	}
 
 	public Fashion withCorner(double roundCorner, double diagonalCorner) {
-		return new Fashion(backColor, foreColor, stroke, deltaShadow, roundCorner, diagonalCorner);
+		return new Fashion(backColor, foreColor, stroke, deltaShadow, roundCorner, diagonalCorner, padding);
+	}
+
+	public Fashion withPadding(ClockwiseTopRightBottomLeft padding) {
+		return new Fashion(backColor, foreColor, stroke, deltaShadow, roundCorner, diagonalCorner, padding);
 	}
 
 	public HColor getBackColor() {
@@ -139,6 +148,10 @@ public class Fashion {
 
 	public double getDiagonalCorner() {
 		return diagonalCorner;
+	}
+
+	public ClockwiseTopRightBottomLeft getPadding() {
+		return padding;
 	}
 
 }

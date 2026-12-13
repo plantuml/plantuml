@@ -1,0 +1,20 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: "element { Padding 5 40 10 20 }" leaves 5 px above the texts,
+' 40 px on their right, 10 px below them and 20 px on their left, measured
+' below the tab of the folder and of the frame, and inside the front sheet
+' of the collections.
+<style>
+element {
+  Padding 5 40 10 20
+}
+</style>
+card "card" as Ca
+file "file" as Fi
+folder "folder" as Fo
+frame "frame" as Fr
+collections "collections" as Co
+cloud "cloud" as Cl
+@enduml

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DESCRIPTION" height="236px" preserveAspectRatio="none" style="width:176px;height:236px;background:#FFFFFF;" version="1.1" viewBox="0 0 176 236" width="176px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--entity C-->
+    <g class="entity" data-qualified-name="C" data-source-line="13" id="ent0001">
+      <rect fill="#F1F1F1" height="88" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="154.363" x="6" y="12"/>
+      <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="140.363" y="17"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="138.363" y="19"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="138.363" y="23"/>
+      <text fill="#000" font-size="14" font-style="italic" textLength="59.938" x="42.213" y="52.889">«service»</text>
+      <text fill="#000" font-size="14" textLength="72.363" x="36" y="66.889">Component</text>
+    </g>
+    <!--entity N-->
+    <g class="entity" data-qualified-name="N" data-source-line="14" id="ent0002">
+      <polygon fill="#F1F1F1" points="31,146,41,136,134.513,136,134.513,210,124.512,220,31,220,31,146" style="stroke:#181818;stroke-width:0.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="124.512" x2="134.513" y1="146" y2="136"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="31" x2="124.512" y1="146" y2="146"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="124.512" x2="124.512" y1="146" y2="220"/>
+      <text fill="#000" font-size="14" textLength="33.512" x="61" y="186.889">Node</text>
+    </g>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" id="lnk3">
+      <polygon fill="#181818" points="83,135.745,87,126.745,83,130.745,79,126.745,83,135.745" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M83,100.323 C83,111.87 83,119.312 83,130.745" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+  </g>
+</svg>

@@ -45,6 +45,7 @@ import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.TextBlockUtils;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.SName;
 
 public class USymbolHexagon extends USymbol {
@@ -66,8 +67,15 @@ public class USymbolHexagon extends USymbol {
 				// ug = UGraphicStencil.create(ug, dim);
 
 				final TextBlock tb = TextBlockUtils.mergeTB(stereotype, label, stereoAlignment);
-				final double deltaX = dim.getWidth() / 4;
-				tb.drawU(ug.apply(new UTranslate(deltaX, marginY)));
+				final ClockwiseTopRightBottomLeft padding = symbolContext.getPadding();
+				if (padding == null) {
+					final double deltaX = dim.getWidth() / 4;
+					tb.drawU(ug.apply(new UTranslate(deltaX, marginY)));
+				} else {
+					// The flat top and bottom of the hexagon span the middle half of the box
+					final double deltaX = dim.getWidth() / 4 + padding.getLeft();
+					tb.drawU(ug.apply(new UTranslate(deltaX, padding.getTop())));
+				}
 			}
 
 			@Fast
@@ -76,7 +84,13 @@ public class USymbolHexagon extends USymbol {
 				final XDimension2D dimLabel = label.calculateDimension(stringBounder);
 				final XDimension2D dimStereo = stereotype.calculateDimension(stringBounder);
 				final XDimension2D full = dimStereo.mergeTB(dimLabel);
-				return new XDimension2D(full.getWidth() * 2, full.getHeight() + 2 * marginY);
+				final ClockwiseTopRightBottomLeft padding = symbolContext.getPadding();
+				if (padding == null)
+					return new XDimension2D(full.getWidth() * 2, full.getHeight() + 2 * marginY);
+
+				// The Padding is the room between the texts and the flat top and bottom
+				final XDimension2D padded = padding.apply(full);
+				return new XDimension2D(padded.getWidth() * 2, padded.getHeight());
 			}
 		};
 	}

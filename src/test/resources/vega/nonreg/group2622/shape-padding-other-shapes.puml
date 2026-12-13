@@ -1,0 +1,20 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: "element { Padding 25 }" also pads the hexagon (from its flat
+' top and bottom), the body of the person, the body of the package (under
+' its tab), the label, the action, the storage and the agent.
+<style>
+element {
+  Padding 25
+}
+</style>
+hexagon "hexagon" as H
+person "person" as Pe
+package "package" as Pa
+label "label" as L
+action "action" as Ac
+storage "storage" as St
+agent "agent" as Ag
+@enduml

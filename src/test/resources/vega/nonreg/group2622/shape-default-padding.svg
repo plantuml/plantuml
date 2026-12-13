@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="DESCRIPTION" height="392px" preserveAspectRatio="none" style="width:509px;height:392px;background:#FFFFFF;" version="1.1" viewBox="0 0 509 392" width="509px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--entity s1-->
+    <g class="entity" data-qualified-name="s1" data-source-line="9" id="ent0001">
+      <rect fill="#F1F1F1" height="34" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="77.575" x="14.5" y="17"/>
+      <text fill="#000" font-size="14" textLength="57.575" x="24.5" y="37.889">rectangle</text>
+    </g>
+    <!--entity s2-->
+    <g class="entity" data-qualified-name="s2" data-source-line="10" id="ent0002">
+      <polygon fill="#F1F1F1" points="111,22,121,12,182.15,12,182.15,46,172.15,56,111,56,111,22" style="stroke:#181818;stroke-width:0.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="172.15" x2="182.15" y1="22" y2="12"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="111" x2="172.15" y1="22" y2="22"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="172.15" x2="172.15" y1="22" y2="56"/>
+      <text fill="#000" font-size="14" textLength="31.15" x="126" y="42.889">node</text>
+    </g>
+    <!--entity s3-->
+    <g class="entity" data-qualified-name="s3" data-source-line="11" id="ent0003">
+      <rect fill="#F1F1F1" height="44" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="109.213" x="200" y="12"/>
+      <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="289.213" y="17"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="287.213" y="19"/>
+      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="287.213" y="23"/>
+      <text fill="#000" font-size="14" textLength="69.213" x="215" y="42.889">component</text>
+    </g>
+    <!--entity s4-->
+    <g class="entity" data-qualified-name="s4" data-source-line="12" id="ent0004">
+      <path d="M327.5,22.5 C327.5,12.5 366.288,12.5 366.288,12.5 C366.288,12.5 405.075,12.5 405.075,22.5 L405.075,45.5 C405.075,55.5 366.288,55.5 366.288,55.5 C366.288,55.5 327.5,55.5 327.5,45.5 L327.5,22.5" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <path d="M327.5,22.5 C327.5,32.5 366.288,32.5 366.288,32.5 C366.288,32.5 405.075,32.5 405.075,22.5" fill="none" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="14" textLength="57.575" x="337.5" y="47.389">database</text>
+    </g>
+    <!--entity s5-->
+    <g class="entity" data-qualified-name="s5" data-source-line="13" id="ent0005">
+      <path d="M433.594,20.65 C437.311,15.362 440.461,16.502 443.873,20.972 C446.136,13.966 452.116,13.305 456.493,18.844 C460.623,13.623 464.037,13.843 467.241,19.74 C472,13.792 475.633,15.716 479.18,21.026 C486.931,23.583 487.712,27.778 483.327,34.166 C490.593,39.08 488.932,46.123 481.032,48.63 C480.097,55.79 473.996,57.32 468.766,53.374 C467.15,61.339 462.009,63.295 455.585,58.243 C450.358,62.202 445.845,60.223 445.35,53.646 C440.088,58.162 433.692,56.958 432.447,49.366 C424.404,48.884 420.185,43.97 423.662,35.946 C419.562,26.21 423.428,21.122 433.594,20.65" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="14" textLength="33.512" x="438.5" y="37.889">cloud</text>
+    </g>
+    <!--entity s6-->
+    <g class="entity" data-qualified-name="s6" data-source-line="14" id="ent0006">
+      <path d="M34.5,103.5 L34.5,132.5 A2.5,2.5 0 0 0 37,135 L69.938,135 A2.5,2.5 0 0 0 72.438,132.5 L72.438,111 L62.438,101 L37,101 A2.5,2.5 0 0 0 34.5,103.5" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <path d="M62.438,101 L62.438,108.5 A2.5,2.5 0 0 0 64.938,111 L72.438,111" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="14" textLength="17.938" x="44.5" y="121.889">file</text>
+    </g>
+    <!--entity s7-->
+    <g class="entity" data-qualified-name="s7" data-source-line="15" id="ent0007">
+      <rect fill="#F1F1F1" height="37" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="71.913" x="90.5" y="99.5"/>
+      <polygon fill="#F1F1F1" points="145.413,104.5,145.413,118.5,157.413,118.5,157.413,110.5,151.413,104.5,145.413,104.5" style="stroke:#181818;stroke-width:0.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="151.413" x2="151.413" y1="104.5" y2="110.5"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="157.413" x2="151.413" y1="110.5" y2="110.5"/>
+      <text fill="#000" font-size="14" textLength="41.913" x="100.5" y="123.389">artifact</text>
+    </g>
+    <!--entity s8-->
+    <g class="entity" data-qualified-name="s8" data-source-line="16" id="ent0008">
+      <path d="M183,92 L224,92 A3.75,3.75 0 0 1 226.5,94.5 L233.5,113 L248,113 A2.5,2.5 0 0 1 250.5,115.5 L250.5,141.5 A2.5,2.5 0 0 1 248,144 L183,144 A2.5,2.5 0 0 1 180.5,141.5 L180.5,94.5 A2.5,2.5 0 0 1 183,92" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="180.5" x2="233.5" y1="113" y2="113"/>
+      <text fill="#000" font-size="14" textLength="35" x="190.5" y="130.889">folder</text>
+    </g>
+    <!--entity s9-->
+    <g class="entity" data-qualified-name="s9" data-source-line="17" id="ent0009">
+      <rect fill="#F1F1F1" height="44" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="75.7" x="268.5" y="96"/>
+      <path d="M293.733,96 L293.733,101 L286.733,108 L268.5,108" fill="none" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="14" textLength="35.7" x="283.5" y="126.889">frame</text>
+    </g>
+    <!--entity s10-->
+    <g class="entity" data-qualified-name="s10" data-source-line="18" id="ent0010">
+      <rect fill="#F1F1F1" height="20" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="47.213" x="363" y="106"/>
+      <text fill="#000" font-size="14" textLength="27.213" x="373" y="119.889">card</text>
+    </g>
+    <!--entity s11-->
+    <g class="entity" data-qualified-name="s11" data-source-line="19" id="ent0011">
+      <rect fill="#F1F1F1" height="34" rx="35" ry="35" style="stroke:#181818;stroke-width:0.5;" width="66.637" x="20" y="180"/>
+      <text fill="#000" font-size="14" textLength="46.637" x="30" y="200.889">storage</text>
+    </g>
+    <!--entity s12-->
+    <g class="entity" data-qualified-name="s12" data-source-line="20" id="ent0012">
+      <path d="M110,185 L158.938,185 C163.938,185 163.938,197 163.938,197 C163.938,197 163.938,209 158.938,209 L110,209 C105,209 105,197 105,197 C105,197 105,185 110,185" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <path d="M158.938,185 C153.938,185 153.938,197 153.938,197 C153.938,209 158.938,209 158.938,209" fill="none" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="14" textLength="38.938" x="110" y="200.889">queue</text>
+    </g>
+    <!--entity s13-->
+    <g class="entity" data-qualified-name="s13" data-source-line="21" id="ent0013">
+      <rect fill="#F1F1F1" height="34" rx="2.5" ry="2.5" style="stroke:none;" width="52.637" x="197" y="180"/>
+      <path d="M182,180 L194.5,180 A2.5,2.5 0 0 1 197,182.5 L197,211.5 A2.5,2.5 0 0 0 199.5,214 L247.138,214 A2.5,2.5 0 0 0 249.638,211.5 L249.638,182.5 A2.5,2.5 0 0 1 252.138,180 L264.638,180" fill="none" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="14" textLength="32.637" x="207" y="200.889">stack</text>
+    </g>
+    <!--entity s14-->
+    <g class="entity" data-qualified-name="s14" data-source-line="22" id="ent0014">
+      <text fill="#000" font-size="14" textLength="53.725" x="309.863" y="200.889">hexagon</text>
+    </g>
+    <!--entity s15-->
+    <g class="entity" data-qualified-name="s15" data-source-line="23" id="ent0015">
+      <rect fill="#F1F1F1" height="30" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="81.45" x="412" y="184"/>
+      <rect fill="#F1F1F1" height="30" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="81.45" x="408" y="180"/>
+      <text fill="#000" font-size="14" textLength="65.45" x="416" y="198.889">collections</text>
+    </g>
+    <!--entity s16-->
+    <g class="entity" data-qualified-name="s16" data-source-line="24" id="ent0016">
+      <rect fill="#F1F1F1" height="34" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="55" x="26" y="259.5"/>
+      <text fill="#000" font-size="14" textLength="35" x="36" y="280.389">agent</text>
+    </g>
+    <!--entity s17-->
+    <g class="entity" data-qualified-name="s17" data-source-line="25" id="ent0017">
+      <text fill="#000" font-size="14" textLength="29.662" x="109.5" y="280.389">label</text>
+    </g>
+    <!--entity s18-->
+    <g class="entity" data-qualified-name="s18" data-source-line="26" id="ent0018">
+      <ellipse cx="199.394" cy="259.703" fill="#F1F1F1" rx="9.703" ry="9.703" style="stroke:#181818;stroke-width:0.5;"/>
+      <rect fill="#F1F1F1" height="34" rx="9.703" ry="9.703" style="stroke:#181818;stroke-width:0.5;" width="62.788" x="168" y="269.406"/>
+      <text fill="#000" font-size="14" textLength="42.788" x="178" y="290.294">person</text>
+    </g>
+    <!--entity s19-->
+    <g class="entity" data-qualified-name="s19" data-source-line="27" id="ent0019">
+      <polygon fill="#F1F1F1" points="249,259.5,306.363,259.5,316.363,276.5,306.363,293.5,249,293.5" style="stroke:#181818;stroke-width:0.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <text fill="#000" font-size="14" textLength="37.363" x="259" y="280.389">action</text>
+    </g>
+    <!--entity s20-->
+    <g class="entity" data-qualified-name="s20" data-source-line="28" id="ent0020">
+      <polygon fill="#F1F1F1" points="334,259.5,413,259.5,423,276.5,413,293.5,334,293.5,344,276.5" style="stroke:#181818;stroke-width:0.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <text fill="#000" font-size="14" textLength="49" x="354" y="280.389">process</text>
+    </g>
+    <!--entity s21-->
+    <g class="entity" data-qualified-name="s21" data-source-line="29" id="ent0021">
+      <path d="M8.5,339 L74.438,339 A3.75,3.75 0 0 1 76.938,341.5 L83.938,359 L98.438,359 A2.5,2.5 0 0 1 100.938,361.5 L100.938,373.5 A2.5,2.5 0 0 1 98.438,376 L8.5,376 A2.5,2.5 0 0 1 6,373.5 L6,341.5 A2.5,2.5 0 0 1 8.5,339" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="6" x2="83.938" y1="359" y2="359"/>
+      <text fill="#000" font-size="14" font-weight="700" textLength="52.937" x="16" y="352.889">package</text>
+    </g>
+  </g>
+</svg>
