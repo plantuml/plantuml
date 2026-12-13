@@ -84,5 +84,20 @@ public class PlayerClock extends Player {
 <span class="nc" id="L84">		return period;</span>
 	}
 
+	@Override
+	public String cannotDefineState() {
+<span class="fc" id="L89">		return &quot;A clock has no states&quot;;</span>
+	}
+
+	@Override
+	public String cannotSetState() {
+<span class="fc" id="L94">		return &quot;A clock has no states&quot;;</span>
+	}
+
+	@Override
+	public String cannotCreateConstraint() {
+<span class="fc" id="L99">		return &quot;A clock has no constraints&quot;;</span>
+	}
+
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

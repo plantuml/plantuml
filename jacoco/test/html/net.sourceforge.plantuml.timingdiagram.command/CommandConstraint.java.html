@@ -128,22 +128,26 @@ public class CommandConstraint extends SingleLineCommand2&lt;TimingDiagram&gt; {
 <span class="nc" id="L128">				return CommandExecutionResult.error(&quot;No such participant &quot; + part1);</span>
 
 		}
-<span class="fc" id="L131">		final TimeTick tick1 = TimeTickBuilder.parseTimeTick(&quot;TIME1&quot;, arg, diagram);</span>
-<span class="pc bpc" id="L132" title="1 of 2 branches missed.">		if (tick1 == null)</span>
-<span class="nc" id="L133">			return CommandExecutionResult.error(&quot;Unknown time label&quot;);</span>
+<span class="fc" id="L131">		final String constraintError = player1.cannotCreateConstraint();</span>
+<span class="fc bfc" id="L132" title="All 2 branches covered.">		if (constraintError != null)</span>
+<span class="fc" id="L133">			return CommandExecutionResult.error(constraintError);</span>
 
-<span class="fc" id="L135">		final TimeTick restore = diagram.getNow();</span>
-<span class="fc" id="L136">		diagram.updateNow(tick1);</span>
-<span class="fc" id="L137">		final TimeTick tick2 = TimeTickBuilder.parseTimeTick(&quot;TIME2&quot;, arg, diagram);</span>
-<span class="fc" id="L138">		diagram.updateNow(restore);</span>
-<span class="pc bpc" id="L139" title="1 of 2 branches missed.">		if (tick2 == null)</span>
-<span class="nc" id="L140">			return CommandExecutionResult.error(&quot;Unknown time label&quot;);</span>
+<span class="fc" id="L135">		final TimeTick tick1 = TimeTickBuilder.parseTimeTick(&quot;TIME1&quot;, arg, diagram);</span>
+<span class="pc bpc" id="L136" title="1 of 2 branches missed.">		if (tick1 == null)</span>
+<span class="nc" id="L137">			return CommandExecutionResult.error(&quot;Unknown time label&quot;);</span>
 
-<span class="fc" id="L142">		ArrowConfiguration config = ArrowConfiguration.withDirectionBoth();</span>
-<span class="fc" id="L143">		config = CommandArrow.applyStyle(arg.getLazzy(&quot;ARROW_STYLE&quot;, 0), config);</span>
+<span class="fc" id="L139">		final TimeTick restore = diagram.getNow();</span>
+<span class="fc" id="L140">		diagram.updateNow(tick1);</span>
+<span class="fc" id="L141">		final TimeTick tick2 = TimeTickBuilder.parseTimeTick(&quot;TIME2&quot;, arg, diagram);</span>
+<span class="fc" id="L142">		diagram.updateNow(restore);</span>
+<span class="pc bpc" id="L143" title="1 of 2 branches missed.">		if (tick2 == null)</span>
+<span class="nc" id="L144">			return CommandExecutionResult.error(&quot;Unknown time label&quot;);</span>
 
-<span class="fc" id="L145">		player1.createConstraint(tick1, tick2, arg.get(&quot;MESSAGE&quot;, 0), config);</span>
-<span class="fc" id="L146">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L146">		ArrowConfiguration config = ArrowConfiguration.withDirectionBoth();</span>
+<span class="fc" id="L147">		config = CommandArrow.applyStyle(arg.getLazzy(&quot;ARROW_STYLE&quot;, 0), config);</span>
+
+<span class="fc" id="L149">		player1.createConstraint(tick1, tick2, arg.get(&quot;MESSAGE&quot;, 0), config);</span>
+<span class="fc" id="L150">		return CommandExecutionResult.ok();</span>
 	}
 
 }

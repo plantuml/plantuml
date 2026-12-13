@@ -137,23 +137,35 @@ public abstract class Player {
 
 	public abstract void createConstraint(TimeTick tick1, TimeTick tick2, String message, ArrowConfiguration config);
 
+	public String cannotDefineState() {
+<span class="nc" id="L141">		return null;</span>
+	}
+
+	public String cannotSetState() {
+<span class="fc" id="L145">		return null;</span>
+	}
+
+	public String cannotCreateConstraint() {
+<span class="fc" id="L149">		return null;</span>
+	}
+
 	public final void drawFrameTitle(UGraphic ug) {
-<span class="fc" id="L141">		playerFrame.drawFrameTitle(ug);</span>
-<span class="fc" id="L142">	}</span>
+<span class="fc" id="L153">		playerFrame.drawFrameTitle(ug);</span>
+<span class="fc" id="L154">	}</span>
 
 	public final double getFrameHeight(StringBounder stringBounder) {
-<span class="fc" id="L145">		return playerFrame.getHeight(stringBounder);</span>
+<span class="fc" id="L157">		return playerFrame.getHeight(stringBounder);</span>
 	}
 
 	public final void setHeight(int height) {
-<span class="fc" id="L149">		this.suggestedHeight = height;</span>
-<span class="fc" id="L150">	}</span>
+<span class="fc" id="L161">		this.suggestedHeight = height;</span>
+<span class="fc" id="L162">	}</span>
 
 	public final Panels panels() {
-<span class="fc bfc" id="L153" title="All 2 branches covered.">		if (cached == null)</span>
-<span class="fc" id="L154">			cached = buildPlayerPanels();</span>
+<span class="fc bfc" id="L165" title="All 2 branches covered.">		if (cached == null)</span>
+<span class="fc" id="L166">			cached = buildPlayerPanels();</span>
 
-<span class="fc" id="L156">		return cached;</span>
+<span class="fc" id="L168">		return cached;</span>
 	}
 
 	protected abstract Panels buildPlayerPanels();

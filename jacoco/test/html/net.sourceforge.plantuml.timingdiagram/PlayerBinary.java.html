@@ -68,36 +68,41 @@ public class PlayerBinary extends Player {
 	}
 
 	@Override
+	public String cannotDefineState() {
+<span class="fc" id="L72">		return &quot;A binary only has high and low states&quot;;</span>
+	}
+
+	@Override
 	public void defineState(String stateCode, String label) {
-<span class="nc" id="L72">		throw new UnsupportedOperationException();</span>
+<span class="nc" id="L77">		throw new UnsupportedOperationException();</span>
 	}
 
 	@Override
 	public void setState(TimeTick now, String comment, Colors color, String... states) {
-<span class="fc" id="L77">		final ChangeState cs = new ChangeState(now, comment, color, convert(states));</span>
-<span class="pc bpc" id="L78" title="1 of 2 branches missed.">		if (now == null)</span>
-<span class="nc" id="L79">			this.initialState = cs;</span>
+<span class="fc" id="L82">		final ChangeState cs = new ChangeState(now, comment, color, convert(states));</span>
+<span class="pc bpc" id="L83" title="1 of 2 branches missed.">		if (now == null)</span>
+<span class="nc" id="L84">			this.initialState = cs;</span>
 		else
-<span class="fc" id="L81">			this.values.put(now, cs);</span>
+<span class="fc" id="L86">			this.values.put(now, cs);</span>
 
-<span class="fc" id="L83">	}</span>
+<span class="fc" id="L88">	}</span>
 
 	private String[] convert(String[] states) {
-<span class="pc bpc" id="L86" title="1 of 2 branches missed.">		if (states.length == 1)</span>
-<span class="fc" id="L87">			return new String[] { convert(states[0]) };</span>
-<span class="nc" id="L88">		return new String[] { convert(states[0]), convert(states[1]) };</span>
+<span class="pc bpc" id="L91" title="1 of 2 branches missed.">		if (states.length == 1)</span>
+<span class="fc" id="L92">			return new String[] { convert(states[0]) };</span>
+<span class="nc" id="L93">		return new String[] { convert(states[0]), convert(states[1]) };</span>
 	}
 
 	private String convert(String value) {
-<span class="fc bfc" id="L92" title="All 4 branches covered.">		if (&quot;1&quot;.equals(value) || &quot;high&quot;.equalsIgnoreCase(value))</span>
-<span class="fc" id="L93">			return HIGH_STRING;</span>
-<span class="fc" id="L94">		return LOW_STRING;</span>
+<span class="fc bfc" id="L97" title="All 4 branches covered.">		if (&quot;1&quot;.equals(value) || &quot;high&quot;.equalsIgnoreCase(value))</span>
+<span class="fc" id="L98">			return HIGH_STRING;</span>
+<span class="fc" id="L99">		return LOW_STRING;</span>
 	}
 
 	@Override
 	public void createConstraint(TimeTick tick1, TimeTick tick2, String message, ArrowConfiguration config) {
-<span class="fc" id="L99">		this.constraints.add(new TimeConstraint(2.5, tick1, tick2, message, getSkinParam(), config));</span>
-<span class="fc" id="L100">	}</span>
+<span class="fc" id="L104">		this.constraints.add(new TimeConstraint(2.5, tick1, tick2, message, getSkinParam(), config));</span>
+<span class="fc" id="L105">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
