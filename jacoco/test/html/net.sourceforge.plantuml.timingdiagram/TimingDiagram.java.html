@@ -391,10 +391,10 @@ public class TimingDiagram extends TitledDiagram implements Clocks {
 
 	public TimeTick getClockValue(String clockName, int nb) {
 <span class="fc" id="L393">		final PlayerClock clock = clocks.get(clockName);</span>
-<span class="pc bpc" id="L394" title="1 of 2 branches missed.">		if (clock == null)</span>
+<span class="fc bfc" id="L394" title="All 2 branches covered.">		if (clock == null)</span>
 <span class="fc" id="L395">			return null;</span>
 
-<span class="nc" id="L397">		return new TimeTick(clock.getPeriod().multiply(BigDecimal.valueOf(nb)), TimingFormat.DECIMAL);</span>
+<span class="fc" id="L397">		return new TimeTick(clock.getPeriod().multiply(BigDecimal.valueOf(nb)), TimingFormat.DECIMAL);</span>
 	}
 
 	public void setLastPlayer(Player player) {
@@ -420,47 +420,49 @@ public class TimingDiagram extends TitledDiagram implements Clocks {
 	}
 
 	public CommandExecutionResult highlight(TimeTick tickFrom, TimeTick tickTo, Display caption, Colors colors) {
-<span class="fc" id="L423">		this.highlights.add(new Highlight(getSkinParam(), tickFrom, tickTo, caption, colors));</span>
-<span class="fc" id="L424">		return CommandExecutionResult.ok();</span>
+<span class="pc bpc" id="L423" title="2 of 4 branches missed.">		if (tickFrom == null || tickTo == null)</span>
+<span class="nc" id="L424">			return CommandExecutionResult.error(&quot;Unknown time&quot;);</span>
+<span class="fc" id="L425">		this.highlights.add(new Highlight(getSkinParam(), tickFrom, tickTo, caption, colors));</span>
+<span class="fc" id="L426">		return CommandExecutionResult.ok();</span>
 
 	}
 
 	public CommandExecutionResult addBreak(TimeTick from, TimeTick to) {
-<span class="fc bfc" id="L429" title="All 4 branches covered.">		if (from == null || to == null)</span>
-<span class="fc" id="L430">			return CommandExecutionResult.error(&quot;Unknown time&quot;);</span>
-<span class="pc bpc" id="L431" title="1 of 2 branches missed.">		if (from.compareTo(to) &gt;= 0)</span>
-<span class="nc" id="L432">			return CommandExecutionResult.error(&quot;A break must end after it starts&quot;);</span>
-<span class="pc bpc" id="L433" title="1 of 2 branches missed.">		if (ruler.addBreak(from, to) == false)</span>
-<span class="nc" id="L434">			return CommandExecutionResult.error(&quot;Breaks cannot overlap&quot;);</span>
-<span class="fc" id="L435">		return CommandExecutionResult.ok();</span>
+<span class="pc bpc" id="L431" title="2 of 4 branches missed.">		if (from == null || to == null)</span>
+<span class="nc" id="L432">			return CommandExecutionResult.error(&quot;Unknown time&quot;);</span>
+<span class="pc bpc" id="L433" title="1 of 2 branches missed.">		if (from.compareTo(to) &gt;= 0)</span>
+<span class="nc" id="L434">			return CommandExecutionResult.error(&quot;A break must end after it starts&quot;);</span>
+<span class="pc bpc" id="L435" title="1 of 2 branches missed.">		if (ruler.addBreak(from, to) == false)</span>
+<span class="nc" id="L436">			return CommandExecutionResult.error(&quot;Breaks cannot overlap&quot;);</span>
+<span class="fc" id="L437">		return CommandExecutionResult.ok();</span>
 	}
 
 	public void goCompactMode() {
-<span class="fc" id="L439">		this.compactByDefault = true;</span>
-<span class="fc" id="L440">	}</span>
+<span class="fc" id="L441">		this.compactByDefault = true;</span>
+<span class="fc" id="L442">	}</span>
 
 	private SimpleDateFormat sdf;
 
 	public CommandExecutionResult useDateFormat(String dateFormat) {
 		try {
-<span class="nc" id="L446">			this.sdf = new SimpleDateFormat(dateFormat, Locale.US);</span>
-<span class="nc" id="L447">		} catch (Exception e) {</span>
-<span class="nc" id="L448">			return CommandExecutionResult.error(&quot;Bad date format&quot;);</span>
-<span class="nc" id="L449">		}</span>
+<span class="nc" id="L448">			this.sdf = new SimpleDateFormat(dateFormat, Locale.US);</span>
+<span class="nc" id="L449">		} catch (Exception e) {</span>
+<span class="nc" id="L450">			return CommandExecutionResult.error(&quot;Bad date format&quot;);</span>
+<span class="nc" id="L451">		}</span>
 
-<span class="nc" id="L451">		return CommandExecutionResult.ok();</span>
+<span class="nc" id="L453">		return CommandExecutionResult.ok();</span>
 	}
 
 	@Override
 	public TimingFormat getTimingFormatDate() {
-<span class="nc bnc" id="L456" title="All 2 branches missed.">		if (sdf == null)</span>
-<span class="nc" id="L457">			return TimingFormat.DATE;</span>
-<span class="nc" id="L458">		return TimingFormat.create(sdf);</span>
+<span class="nc bnc" id="L458" title="All 2 branches missed.">		if (sdf == null)</span>
+<span class="nc" id="L459">			return TimingFormat.DATE;</span>
+<span class="nc" id="L460">		return TimingFormat.create(sdf);</span>
 	}
 
 	public void setStopAt(TimeTick timeTick) {
-<span class="nc" id="L462">		ruler.setStopAt(timeTick);</span>
-<span class="nc" id="L463">	}</span>
+<span class="nc" id="L464">		ruler.setStopAt(timeTick);</span>
+<span class="nc" id="L465">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -108,7 +108,7 @@ public class CommandTimeMessage extends SingleLineCommand2&lt;TimingDiagram&gt; 
 <span class="nc" id="L108">			sb.append(&quot; with arrow style &quot;).append(style);</span>
 <span class="nc bnc" id="L109" title="All 4 branches missed.">		if (message != null &amp;&amp; message.isEmpty() == false)</span>
 <span class="nc" id="L110">			sb.append(&quot; labelled \&quot;&quot;).append(message).append(&quot;\&quot;&quot;);</span>
-		// executeArg fails when either player does not exist
+		// executeArg fails when either player does not exist, or when a time names an unknown label or clock
 <span class="nc" id="L112">		return sb.toString();</span>
 	}
 
@@ -128,11 +128,17 @@ public class CommandTimeMessage extends SingleLineCommand2&lt;TimingDiagram&gt; 
 <span class="pc bpc" id="L128" title="1 of 2 branches missed.">		if (player2 == null) {</span>
 <span class="nc" id="L129">			return CommandExecutionResult.error(&quot;No such element: &quot; + arg.get(&quot;PART2&quot;, 0));</span>
 		}
-<span class="fc" id="L131">		final TimeTick tick1 = TimeTickBuilder.parseTimeTick(&quot;TIME1&quot;, arg, diagram);</span>
-<span class="fc" id="L132">		final TimeTick tick2 = TimeTickBuilder.parseTimeTick(&quot;TIME2&quot;, arg, diagram);</span>
-<span class="fc" id="L133">		final TimeMessage result = diagram.createTimeMessage(player1, tick1, player2, tick2, arg.get(&quot;MESSAGE&quot;, 0));</span>
-<span class="fc" id="L134">		result.applyStyle(arg.getLazzy(&quot;ARROW_STYLE&quot;, 0));</span>
-<span class="fc" id="L135">		return CommandExecutionResult.ok();</span>
+		// With no time written, a message uses the current time; only a label or a clock can be unknown
+<span class="fc" id="L132">		final TimeTick tick1 = TimeTickBuilder.parseTimeTick(&quot;TIME1&quot;, arg, diagram);</span>
+<span class="fc bfc" id="L133" title="All 4 branches covered.">		if (tick1 == null &amp;&amp; TimeTickBuilder.refersToLabelOrClock(&quot;TIME1&quot;, arg))</span>
+<span class="fc" id="L134">			return CommandExecutionResult.error(TimeTickBuilder.unknownTime(&quot;TIME1&quot;, arg));</span>
+
+<span class="fc" id="L136">		final TimeTick tick2 = TimeTickBuilder.parseTimeTick(&quot;TIME2&quot;, arg, diagram);</span>
+<span class="fc bfc" id="L137" title="All 4 branches covered.">		if (tick2 == null &amp;&amp; TimeTickBuilder.refersToLabelOrClock(&quot;TIME2&quot;, arg))</span>
+<span class="fc" id="L138">			return CommandExecutionResult.error(TimeTickBuilder.unknownTime(&quot;TIME2&quot;, arg));</span>
+<span class="fc" id="L139">		final TimeMessage result = diagram.createTimeMessage(player1, tick1, player2, tick2, arg.get(&quot;MESSAGE&quot;, 0));</span>
+<span class="fc" id="L140">		result.applyStyle(arg.getLazzy(&quot;ARROW_STYLE&quot;, 0));</span>
+<span class="fc" id="L141">		return CommandExecutionResult.ok();</span>
 	}
 
 }
