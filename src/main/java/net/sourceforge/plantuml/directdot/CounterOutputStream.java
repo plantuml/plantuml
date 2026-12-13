@@ -33,7 +33,7 @@
  *
  *
  */
-package net.sourceforge.plantuml.directdoc;
+package net.sourceforge.plantuml.directdot;
 
 import java.io.IOException;
 import java.io.OutputStream;
