@@ -71,6 +71,8 @@ public class SequenceDiagramFileMakerTeoz implements FileMaker {
 	private final LivingSpaces livingSpaces = new LivingSpaces();
 	private final double heightEnglober1;
 	private final double heightEnglober2;
+	// The room between the participants and the bottom of the box frames
+	private final double heightFrameBottom;
 
 	public SequenceDiagramFileMakerTeoz(SequenceDiagram diagram, Rose skin, FileFormatOption fileFormatOption,
 			int index) {
@@ -82,7 +84,10 @@ public class SequenceDiagramFileMakerTeoz implements FileMaker {
 		this.min1 = body.getMinX(stringBounder);
 
 		this.heightEnglober1 = dolls.getOffsetForEnglobers(stringBounder);
-		this.heightEnglober2 = heightEnglober1 == 0 ? 0 : 10;
+		// The frames end 5 px below the participants (or at the bottom Padding of the
+		// boxes, issue #2622), and the diagram 5 px below the frames
+		this.heightFrameBottom = heightEnglober1 == 0 ? 0 : dolls.getFrameBottom();
+		this.heightEnglober2 = heightEnglober1 == 0 ? 0 : heightFrameBottom + 5;
 	}
 
 	private PlayingSpace createMainTile() {
@@ -142,7 +147,7 @@ public class SequenceDiagramFileMakerTeoz implements FileMaker {
 				ug = ug.apply(min1translate);
 
 				dolls.drawEnglobers(ug,
-						body.calculateDimension(stringBounder).getHeight() + heightEnglober1 + heightEnglober2 / 2,
+						body.calculateDimension(stringBounder).getHeight() + heightEnglober1 + heightFrameBottom,
 						new SimpleContext2D(true));
 
 				ug = ug.apply(UTranslate.dy(heightEnglober1));

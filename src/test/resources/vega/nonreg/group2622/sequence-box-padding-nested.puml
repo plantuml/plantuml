@@ -1,0 +1,23 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: with "box { Padding 20 }", a box nested in another starts
+' 20 px under the title of the outer one, and its participants 20 px under
+' its own title.
+<style>
+box {
+  Padding 20
+}
+</style>
+box "Outer"
+participant A
+box "Inner"
+participant B
+participant C
+end box
+end box
+participant D
+A -> B : x
+C -> D : y
+@enduml

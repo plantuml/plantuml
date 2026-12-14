@@ -1,0 +1,23 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: "box { Padding 20 }" leaves 20 px between the frame of a box
+' and its participants: on the sides, between the title and the heads, and
+' below the tails. The participants outside the boxes move down with them.
+<style>
+box {
+  Padding 20
+}
+</style>
+box "Foo1"
+participant Alice1
+participant Alice2
+end box
+box "Foo2"
+participant Bob1
+participant Bob2
+end box
+Alice1 -> Bob1 : hello
+Alice1 -> Out : out
+@enduml

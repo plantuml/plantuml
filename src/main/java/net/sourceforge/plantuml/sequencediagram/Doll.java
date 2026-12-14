@@ -132,6 +132,53 @@ public class Doll implements WithStyle {
 		return comp.getPreferredHeight(tileArguments.getStringBounder());
 	}
 
+	// The height above the participants: the title, then the top Padding
+	public double getHeaderHeight() {
+		final ClockwiseTopRightBottomLeft padding = stylePadding();
+		if (padding == null)
+			return getTitlePreferredHeight();
+
+		return getTitlePreferredHeight() + padding.getTop();
+	}
+
+	// The room under the participants, down to the bottom of the frame
+	public double getFrameBottom() {
+		final ClockwiseTopRightBottomLeft padding = stylePadding();
+		if (padding == null)
+			return FRAME_BOTTOM;
+
+		return padding.getBottom();
+	}
+
+	// The style Padding of the box, the room between its frame and its
+	// participants, or null when the style declares none (or only "root" does):
+	// the frame is then 4 px beside its participants and 5 px below them.
+	// See https://github.com/plantuml/plantuml/issues/2622
+	private ClockwiseTopRightBottomLeft stylePadding() {
+		return getUsedStyles()[0].getPaddingNotFromRoot(styleBuilder);
+	}
+
+	public static final double FRAME_BOTTOM = 5;
+	private static final double FRAME_INSET = 4;
+
+	// How far the frame is drawn outside the participants' margins: 4 px, less
+	// when the Padding asks for less
+	private double getInsetLeft() {
+		final ClockwiseTopRightBottomLeft padding = stylePadding();
+		if (padding == null)
+			return FRAME_INSET;
+
+		return Math.min(FRAME_INSET, padding.getLeft());
+	}
+
+	private double getInsetRight() {
+		final ClockwiseTopRightBottomLeft padding = stylePadding();
+		if (padding == null)
+			return FRAME_INSET;
+
+		return Math.min(FRAME_INSET, padding.getRight());
+	}
+
 	public final Participant getFirst2TOBEPRIVATE() {
 		return participants.get(0);
 	}
@@ -203,13 +250,13 @@ public class Doll implements WithStyle {
 
 	public void drawMe(UGraphic ug, double height, Context2D context, Doll group) {
 		final StringBounder stringBounder = ug.getStringBounder();
-		final double x1 = getPosA(stringBounder).getCurrentValue() - 4;
-		final double x2 = getPosE(stringBounder).getCurrentValue() + 4;
+		final double x1 = getPosA(stringBounder).getCurrentValue() - getInsetLeft();
+		final double x2 = getPosE(stringBounder).getCurrentValue() + getInsetRight();
 
 		for (Doll current = group; current != null; current = current.getParent()) {
-			final double titlePreferredHeight = current.getTitlePreferredHeight();
-			ug = ug.apply(UTranslate.dy(titlePreferredHeight));
-			height -= titlePreferredHeight;
+			final double headerHeight = current.getHeaderHeight();
+			ug = ug.apply(UTranslate.dy(headerHeight));
+			height -= headerHeight;
 		}
 
 		final XDimension2D dim = new XDimension2D(x2 - x1, height);
@@ -233,6 +280,12 @@ public class Doll implements WithStyle {
 			getFirstLivingSpace().ensureMarginBefore(marginX);
 			getLastLivingSpace().ensureMarginAfter(marginX);
 		}
+
+		final ClockwiseTopRightBottomLeft padding = stylePadding();
+		if (padding != null) {
+			getFirstLivingSpace().ensureMarginBefore(padding.getLeft() - getInsetLeft());
+			getLastLivingSpace().ensureMarginAfter(padding.getRight() - getInsetRight());
+		}
 	}
 
 	// Added for issue #2791: makes sure this box's frame clears the previous
@@ -249,8 +302,8 @@ public class Doll implements WithStyle {
 	// xorigin or the previous participant's bare posD, neither of which is
 	// margin-adjusted.
 	public void addNeighborConstraintBefore(StringBounder stringBounder) {
-		final ClockwiseTopRightBottomLeft padding = padding();
-		getPosALive(stringBounder).ensureBiggerThan(getPosAA(stringBounder).addFixed(10 + padding.getLeft()));
+		final ClockwiseTopRightBottomLeft margin = margin();
+		getPosALive(stringBounder).ensureBiggerThan(getPosAA(stringBounder).addFixed(10 + margin.getLeft()));
 	}
 
 	// Symmetric counterpart of addNeighborConstraintBefore() above: makes
@@ -264,12 +317,18 @@ public class Doll implements WithStyle {
 		if (next == null)
 			return;
 
-		final ClockwiseTopRightBottomLeft padding = padding();
+		final ClockwiseTopRightBottomLeft margin = margin();
 		next.getPosALive(stringBounder)
-				.ensureBiggerThan(getPosELive(stringBounder).addFixed(20 + padding.getLeft() + padding.getRight()));
+				.ensureBiggerThan(getPosELive(stringBounder).addFixed(20 + margin.getLeft() + margin.getRight()));
 	}
 
-	private ClockwiseTopRightBottomLeft padding() {
+	// The room outside the box, before it and after it: the style Margin of the
+	// box, or else "skinparam BoxPadding" (issue #2622)
+	private ClockwiseTopRightBottomLeft margin() {
+		final ClockwiseTopRightBottomLeft margin = getUsedStyles()[0].getMarginNotFromRoot(styleBuilder);
+		if (margin != null)
+			return margin;
+
 		return tileArguments.getSkinParam().getPaddingTOBEREMOVED(PaddingParam.BOX);
 	}
 

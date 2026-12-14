@@ -1,0 +1,28 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: "box { Padding 5 30 15 10 }" leaves 5 px between the title
+' and the heads, 30 px right of the last participant, 15 px below the tails
+' and 10 px left of the first participant. ".tight { Padding 0 }" puts the
+' sides of the second box against its participants; all the frames share
+' the largest room above and below the participants.
+<style>
+box {
+  Padding 5 30 15 10
+}
+.tight {
+  Padding 0
+}
+</style>
+box "Foo1"
+participant Alice1
+participant Alice2
+end box
+box "Foo2" <<tight>>
+participant Bob1
+participant Bob2
+end box
+Alice1 -> Bob1 : hello
+Alice1 -> Out : out
+@enduml

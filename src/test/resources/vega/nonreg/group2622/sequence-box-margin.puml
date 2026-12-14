@@ -1,0 +1,23 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: "box { Margin 40 }" leaves room outside the boxes, as
+' "skinparam BoxPadding 40" does: 40 px more before a box, and 80 px more
+' between a box and the next participant or box.
+<style>
+box {
+  Margin 40
+}
+</style>
+box "Foo1"
+participant Alice1
+participant Alice2
+end box
+box "Foo2"
+participant Bob1
+participant Bob2
+end box
+Alice1 -> Bob1 : hello
+Alice1 -> Out : out
+@enduml

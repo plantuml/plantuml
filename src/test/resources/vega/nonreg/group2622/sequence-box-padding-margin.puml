@@ -1,0 +1,28 @@
+---
+output: svg
+---
+@startuml
+' issue #2622 (The-Lum's example): the participants take their Padding and
+' Margin, the boxes their Padding (inside the frame) and their Margin
+' (outside it).
+<style>
+participant {
+  padding 5 10
+  margin 0 20
+}
+box {
+  padding 10
+  margin 20
+}
+</style>
+box "Foo1"
+participant Alice1
+participant Alice2
+end box
+box "Foo2"
+participant Bob1
+participant Bob2
+end box
+Alice1 -> Bob1 : hello
+Alice1 -> Out : out
+@enduml

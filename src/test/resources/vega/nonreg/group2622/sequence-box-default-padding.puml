@@ -1,0 +1,30 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: without a style Padding or Margin on the box, the frames keep
+' their usual room (4 px beside the participants, 5 px below them) and
+' "skinparam BoxPadding" still sets the room outside them. A Padding and a
+' Margin declared on "root" are ignored by the boxes (the participants take
+' them, as before).
+skinparam BoxPadding 25
+<style>
+root {
+  Padding 25
+  Margin 25
+}
+</style>
+box "Foo1"
+participant Alice1
+actor Alice2
+end box
+box "Outer"
+participant A
+box "Inner"
+database B
+end box
+end box
+participant Out
+Alice1 -> B : hello
+Alice1 -> Out : out
+@enduml

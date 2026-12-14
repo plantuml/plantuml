@@ -371,12 +371,7 @@ public class Style {
 	 * A Padding declared on "element", "class", "object", a stereotype... is used.
 	 */
 	public ClockwiseTopRightBottomLeft getPaddingNotFromRoot(StyleBuilder styleBuilder) {
-		if (hasValue(PName.Padding) == false)
-			return null;
-
-		final Style root = styleBuilder.getMergedStyle(StyleQueries.ROOT);
-		if (root != null && root.hasValue(PName.Padding) && root.value(PName.Padding).getSpecificity()
-				.compareTo(value(PName.Padding).getSpecificity()) == 0)
+		if (isDeclaredNotFromRoot(PName.Padding, styleBuilder) == false)
 			return null;
 
 		return getPadding();
@@ -385,6 +380,30 @@ public class Style {
 	public ClockwiseTopRightBottomLeft getMargin() {
 		final String margin = value(PName.Margin).asString();
 		return ClockwiseTopRightBottomLeft.read(margin);
+	}
+
+	/**
+	 * The Margin counterpart of {@link #getPaddingNotFromRoot(StyleBuilder)}: this
+	 * style's Margin, or null when no selector declares one or when the one that
+	 * wins is the global "root { Margin ... }".
+	 */
+	public ClockwiseTopRightBottomLeft getMarginNotFromRoot(StyleBuilder styleBuilder) {
+		if (isDeclaredNotFromRoot(PName.Margin, styleBuilder) == false)
+			return null;
+
+		return getMargin();
+	}
+
+	private boolean isDeclaredNotFromRoot(PName name, StyleBuilder styleBuilder) {
+		if (hasValue(name) == false)
+			return false;
+
+		final Style root = styleBuilder.getMergedStyle(StyleQueries.ROOT);
+		if (root != null && root.hasValue(name)
+				&& root.value(name).getSpecificity().compareTo(value(name).getSpecificity()) == 0)
+			return false;
+
+		return true;
 	}
 
 	public HorizontalAlignment getHorizontalAlignment() {

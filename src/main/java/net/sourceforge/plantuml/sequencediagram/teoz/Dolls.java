@@ -82,7 +82,7 @@ public class Dolls {
 		for (Doll doll : alls.values()) {
 			double height = 0;
 			for (Doll current = doll; current != null; current = current.getParent())
-				height += current.getTitlePreferredHeight();
+				height += current.getHeaderHeight();
 
 			if (height > result)
 				result = height;
@@ -109,6 +109,16 @@ public class Dolls {
 		for (Doll doll : alls.values())
 			doll.addConstraintAfter(stringBounder);
 
+	}
+
+	// The room between the participants and the bottom of the frames, which all
+	// end at the same height: the largest bottom Padding of the boxes
+	public double getFrameBottom() {
+		double result = 0;
+		for (Doll doll : alls.values())
+			result = Math.max(result, doll.getFrameBottom());
+
+		return result;
 	}
 
 	public void drawEnglobers(UGraphic ug, double height, Context2D context) {
