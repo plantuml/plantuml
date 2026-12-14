@@ -1,0 +1,6 @@
+---
+output: utxt, atxt
+---
+@startchart
+square [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+@endchart
