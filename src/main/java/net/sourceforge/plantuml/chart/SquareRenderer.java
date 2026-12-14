@@ -91,7 +91,7 @@ public class SquareRenderer {
 	 * method: each slice first gets the whole part of its share, and the cells left go to the
 	 * largest fractional parts, the first slice winning a tie. A slice can get no cell.
 	 */
-	static int[] getCells(PieChart pie, int count) {
+	public static int[] getCells(PieChart pie, int count) {
 		final List<PieChart.Slice> slices = pie.getSlices();
 		final int[] result = new int[slices.size()];
 		final double[] remainders = new double[slices.size()];

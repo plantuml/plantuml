@@ -44,8 +44,9 @@ import net.sourceforge.plantuml.klimt.creole.Display;
 
 /**
  * A chart drawn as text (ATXT, UTXT): its title, its legend, then the chart itself. Bars
- * and lines are drawn on axes (see {@link CartesianTxt}); a pie, and the charts that
- * cannot be drawn so, are written as tables of values (see {@link ValueTableTxt}).
+ * and lines are drawn on axes (see {@link CartesianTxt}), a square pie as a grid of cells
+ * (see {@link SquareTxt}); a pie, and the charts that cannot be drawn so, are written as
+ * tables of values (see {@link ValueTableTxt}).
  */
 public final class ChartTxt {
 
@@ -61,6 +62,8 @@ public final class ChartTxt {
 		final ChartDiagram.Kind kind = diagram.getKind();
 		if (diagram.getSeries().isEmpty()) {
 			// Nothing to draw
+		} else if (kind == ChartDiagram.Kind.PIE && diagram.getSeries().get(0).isSquare()) {
+			body = SquareTxt.getLines(diagram.resolvePie(), charset);
 		} else if (kind == ChartDiagram.Kind.PIE) {
 			body = tables.pie(diagram.resolvePie());
 		} else if (kind == ChartDiagram.Kind.RADAR) {

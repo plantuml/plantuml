@@ -44,6 +44,11 @@ final class TxtCharset {
 	private static final char[] UNICODE_FILLS = { '█', '▓', '▒', '░' }; // █ ▓ ▒ ░
 	private static final char[] ASCII_FILLS = { '#', '%', '@', '*' };
 
+	// Fill of the cells of the n-th slice of a square pie, then letters when they run out
+	private static final String UNICODE_SQUARE_FILLS = "\u2588\u2593\u2592\u2591" // █▓▒░
+			+ "\u25A0\u25A1\u25C6\u25C7\u25CF\u25CB\u25B2\u25B3"; // ■□◆◇●○▲△
+	private static final String ASCII_SQUARE_FILLS = "#$o+x*=@%.";
+
 	// Lines of the n-th line series: horizontal, vertical, then the corners joining
 	// right-down, left-down, right-up and left-up
 	private static final String[] UNICODE_LINES = { "─│╭╮╰╯", // ─│╭╮╰╯
@@ -86,6 +91,13 @@ final class TxtCharset {
 	char fill(int style) {
 		final char[] fills = unicode ? UNICODE_FILLS : ASCII_FILLS;
 		return fills[style % fills.length];
+	}
+
+	char squareFill(int slice) {
+		final String fills = unicode ? UNICODE_SQUARE_FILLS : ASCII_SQUARE_FILLS;
+		if (slice < fills.length())
+			return fills.charAt(slice);
+		return (char) ('A' + (slice - fills.length()) % 26);
 	}
 
 	// Only the plain block has halves: a bar ends on a half cell
