@@ -60,6 +60,7 @@ import net.sourceforge.plantuml.skin.SkinParamUtils;
 import net.sourceforge.plantuml.skin.VisibilityModifier;
 import net.sourceforge.plantuml.skin.rose.Rose;
 import net.sourceforge.plantuml.stereo.Stereotype;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.SName;
@@ -71,210 +72,219 @@ import net.sourceforge.plantuml.svek.HeaderLayout;
 import net.sourceforge.plantuml.svek.ShapeType;
 import net.sourceforge.plantuml.text.Guillemet;
 
-<span class="fc" id="L74">public class EntityImageClassHeader extends AbstractEntityImage {</span>
+<span class="fc" id="L75">public class EntityImageClassHeader extends AbstractEntityImage {</span>
 
 	final private HeaderLayout headerLayout;
 
 	@Override
 	public StyleQuery getStyleQuery() {
-<span class="fc" id="L80">		return StyleQueries.CLASSDIAG_CLASS_HEADER;</span>
+<span class="fc" id="L81">		return StyleQueries.CLASSDIAG_CLASS_HEADER;</span>
 	}
 
 	private FontConfiguration getStereotypeFontConfiguration(Stereotype stereotype) {
-<span class="fc" id="L84">		final Style styleStereo = getSkinParam().getCurrentStyleBuilder()</span>
-<span class="fc" id="L85">				.getMergedStyle(StyleQueries.CLASSDIAG_CLASS.add(SName.stereotype).forStereotypeItself(stereotype));</span>
-<span class="fc" id="L86">		return styleStereo.getFontConfiguration(getSkinParam().getIHtmlColorSet());</span>
+<span class="fc" id="L85">		final Style styleStereo = getSkinParam().getCurrentStyleBuilder()</span>
+<span class="fc" id="L86">				.getMergedStyle(StyleQueries.CLASSDIAG_CLASS.add(SName.stereotype).forStereotypeItself(stereotype));</span>
+<span class="fc" id="L87">		return styleStereo.getFontConfiguration(getSkinParam().getIHtmlColorSet());</span>
 	}
 
 	public EntityImageClassHeader(Entity entity, PortionShower portionShower) {
-<span class="fc" id="L90">		super(entity);</span>
+<span class="fc" id="L91">		super(entity);</span>
 
-<span class="pc bpc" id="L92" title="1 of 2 branches missed.">		final boolean italic = entity.getLeafType() == LeafType.ABSTRACT_CLASS</span>
-<span class="fc bfc" id="L93" title="All 2 branches covered.">				|| entity.getLeafType() == LeafType.INTERFACE;</span>
+<span class="fc bfc" id="L93" title="All 2 branches covered.">		final boolean italic = entity.getLeafType() == LeafType.ABSTRACT_CLASS</span>
+<span class="fc bfc" id="L94" title="All 2 branches covered.">				|| entity.getLeafType() == LeafType.INTERFACE;</span>
 
-<span class="fc" id="L95">		final Stereotype stereotype = entity.getStereotype();</span>
-<span class="fc" id="L96">		final boolean displayGenericWithOldFashion = getSkinParam().displayGenericWithOldFashion();</span>
-<span class="pc bpc" id="L97" title="1 of 2 branches missed.">		final String generic = displayGenericWithOldFashion ? null : entity.getGeneric();</span>
+<span class="fc" id="L96">		final Stereotype stereotype = entity.getStereotype();</span>
+<span class="fc" id="L97">		final boolean displayGenericWithOldFashion = getSkinParam().displayGenericWithOldFashion();</span>
+<span class="pc bpc" id="L98" title="1 of 2 branches missed.">		final String generic = displayGenericWithOldFashion ? null : entity.getGeneric();</span>
 
-<span class="fc" id="L99">		final Style styleHeader = getSkinParam().getCurrentStyleBuilder().getMergedStyle(getStyleQuery() //</span>
-<span class="fc" id="L100">				.withStereotype(stereotype) //</span>
-<span class="fc" id="L101">				.withStereostyles(entity.getStereostyles()));</span>
+<span class="fc" id="L100">		final Style styleHeader = getSkinParam().getCurrentStyleBuilder().getMergedStyle(getStyleQuery() //</span>
+<span class="fc" id="L101">				.withStereotype(stereotype) //</span>
+<span class="fc" id="L102">				.withStereostyles(entity.getStereostyles()));</span>
 
-<span class="fc" id="L103">		FontConfiguration fontConfigurationName = FontConfiguration.create(getSkinParam(), styleHeader,</span>
-<span class="fc" id="L104">				entity.getColors());</span>
-<span class="fc bfc" id="L105" title="All 2 branches covered.">		if (italic)</span>
-<span class="fc" id="L106">			fontConfigurationName = fontConfigurationName.italic();</span>
+		// null: the historical margins, carried by each block (issue #2622)
+<span class="fc" id="L105">		final ClockwiseTopRightBottomLeft padding = styleHeader</span>
+<span class="fc" id="L106">				.getPaddingNotFromRoot(getSkinParam().getCurrentStyleBuilder());</span>
 
-<span class="fc" id="L108">		Display display = entity.getDisplay();</span>
-<span class="pc bpc" id="L109" title="3 of 4 branches missed.">		if (displayGenericWithOldFashion &amp;&amp; entity.getGeneric() != null)</span>
-<span class="nc" id="L110">			display = display.addGeneric(entity.getGeneric());</span>
+<span class="fc" id="L108">		FontConfiguration fontConfigurationName = FontConfiguration.create(getSkinParam(), styleHeader,</span>
+<span class="fc" id="L109">				entity.getColors());</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">		if (italic)</span>
+<span class="fc" id="L111">			fontConfigurationName = fontConfigurationName.italic();</span>
 
-<span class="fc" id="L112">		TextBlock name = display.create8(fontConfigurationName, HorizontalAlignment.CENTER, getSkinParam(),</span>
-<span class="fc" id="L113">				CreoleMode.FULL_BUT_UNDERSCORE, styleHeader.wrapWidth());</span>
-<span class="fc" id="L114">		final VisibilityModifier modifier = entity.getVisibilityModifier();</span>
-<span class="pc bpc" id="L115" title="1 of 2 branches missed.">		if (modifier == null) {</span>
-<span class="fc" id="L116">			name = TextBlockUtils.withMargin(name, 3, 3, 0, 0);</span>
-		} else {
-<span class="nc" id="L118">			final Rose rose = new Rose();</span>
-<span class="nc" id="L119">			final HColor back = rose.getHtmlColor(getSkinParam(), modifier.getBackground());</span>
-<span class="nc" id="L120">			final HColor fore = rose.getHtmlColor(getSkinParam(), modifier.getForeground());</span>
+<span class="fc" id="L113">		Display display = entity.getDisplay();</span>
+<span class="pc bpc" id="L114" title="3 of 4 branches missed.">		if (displayGenericWithOldFashion &amp;&amp; entity.getGeneric() != null)</span>
+<span class="nc" id="L115">			display = display.addGeneric(entity.getGeneric());</span>
 
-<span class="nc" id="L122">			final TextBlock uBlock = TextBlockUtils.withMargin(</span>
-<span class="nc" id="L123">					modifier.getUBlock(getSkinParam().classAttributeIconSize(), fore, back, false), 0, 0, 4, 0);</span>
+<span class="fc" id="L117">		TextBlock name = display.create8(fontConfigurationName, HorizontalAlignment.CENTER, getSkinParam(),</span>
+<span class="fc" id="L118">				CreoleMode.FULL_BUT_UNDERSCORE, styleHeader.wrapWidth());</span>
+<span class="fc" id="L119">		final VisibilityModifier modifier = entity.getVisibilityModifier();</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">		if (modifier != null) {</span>
+<span class="fc" id="L121">			final Rose rose = new Rose();</span>
+<span class="fc" id="L122">			final HColor back = rose.getHtmlColor(getSkinParam(), modifier.getBackground());</span>
+<span class="fc" id="L123">			final HColor fore = rose.getHtmlColor(getSkinParam(), modifier.getForeground());</span>
 
-<span class="nc" id="L125">			name = TextBlockUtils.mergeLR(uBlock, name, VerticalAlignment.CENTER);</span>
-<span class="nc" id="L126">			name = TextBlockUtils.withMargin(name, 3, 3, 0, 0);</span>
+<span class="fc" id="L125">			final TextBlock uBlock = TextBlockUtils.withMargin(</span>
+<span class="fc" id="L126">					modifier.getUBlock(getSkinParam().classAttributeIconSize(), fore, back, false), 0, 0, 4, 0);</span>
+
+<span class="fc" id="L128">			name = TextBlockUtils.mergeLR(uBlock, name, VerticalAlignment.CENTER);</span>
 		}
+<span class="fc bfc" id="L130" title="All 2 branches covered.">		if (padding == null)</span>
+<span class="fc" id="L131">			name = TextBlockUtils.withMargin(name, 3, 3, 0, 0);</span>
 
-		final TextBlock stereo;
-<span class="fc" id="L130">		final List&lt;String&gt; stereotypeLabels = portionShower.getVisibleStereotypeLabels(entity);</span>
-<span class="pc bpc" id="L131" title="1 of 4 branches missed.">		if (stereotype == null || stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR) == null</span>
-<span class="fc bfc" id="L132" title="All 2 branches covered.">				|| stereotypeLabels.isEmpty())</span>
-<span class="fc" id="L133">			stereo = null;</span>
-		else
-<span class="fc" id="L135">			stereo = TextBlockUtils.withMargin(Display.create(stereotypeLabels).create(</span>
-<span class="fc" id="L136">					getStereotypeFontConfiguration(stereotype), HorizontalAlignment.CENTER, getSkinParam()), 1, 0);</span>
+		TextBlock stereo;
+<span class="fc" id="L134">		final List&lt;String&gt; stereotypeLabels = portionShower.getVisibleStereotypeLabels(entity);</span>
+<span class="pc bpc" id="L135" title="1 of 4 branches missed.">		if (stereotype == null || stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR) == null</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">				|| stereotypeLabels.isEmpty()) {</span>
+<span class="fc" id="L137">			stereo = null;</span>
+		} else {
+<span class="fc" id="L139">			stereo = Display.create(stereotypeLabels).create(getStereotypeFontConfiguration(stereotype),</span>
+<span class="fc" id="L140">					HorizontalAlignment.CENTER, getSkinParam());</span>
+<span class="fc bfc" id="L141" title="All 2 branches covered.">			if (padding == null)</span>
+<span class="fc" id="L142">				stereo = TextBlockUtils.withMargin(stereo, 1, 0);</span>
+		}
 
 		TextBlock genericBlock;
-<span class="fc bfc" id="L139" title="All 2 branches covered.">		if (generic == null) {</span>
-<span class="fc" id="L140">			genericBlock = null;</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">		if (generic == null) {</span>
+<span class="fc" id="L147">			genericBlock = null;</span>
 		} else {
-<span class="fc" id="L142">			final Style styleGeneric = getSkinParam().getCurrentStyleBuilder().getMergedStyle(StyleQueries.CLASSDIAG_CLASS_GENERIC //</span>
-<span class="fc" id="L143">					.withStereotype(stereotype) //</span>
-<span class="fc" id="L144">					.withStereostyles(entity.getStereostyles()));</span>
+<span class="fc" id="L149">			final Style styleGeneric = getSkinParam().getCurrentStyleBuilder().getMergedStyle(StyleQueries.CLASSDIAG_CLASS_GENERIC //</span>
+<span class="fc" id="L150">					.withStereotype(stereotype) //</span>
+<span class="fc" id="L151">					.withStereostyles(entity.getStereostyles()));</span>
 
-<span class="fc" id="L146">			genericBlock = Display.getWithNewlines(getSkinParam().getPragma(), generic).create(</span>
-<span class="fc" id="L147">					getStereotypeFontConfiguration(stereotype), HorizontalAlignment.CENTER, getSkinParam());</span>
-<span class="fc" id="L148">			genericBlock = TextBlockUtils.withMargin(genericBlock, 1, 1);</span>
-
-<span class="fc" id="L150">			final HColor classBackground = styleGeneric.value(PName.BackGroundColor)</span>
-<span class="fc" id="L151">					.asColor(getSkinParam().getIHtmlColorSet());</span>
-<span class="fc" id="L152">			final HColor classBorder = styleGeneric.value(PName.LineColor).asColor(getSkinParam().getIHtmlColorSet());</span>
-
-<span class="fc" id="L154">			genericBlock = new TextBlockGeneric(genericBlock, classBackground, classBorder);</span>
+<span class="fc" id="L153">			genericBlock = Display.getWithNewlines(getSkinParam().getPragma(), generic).create(</span>
+<span class="fc" id="L154">					getStereotypeFontConfiguration(stereotype), HorizontalAlignment.CENTER, getSkinParam());</span>
 <span class="fc" id="L155">			genericBlock = TextBlockUtils.withMargin(genericBlock, 1, 1);</span>
+
+<span class="fc" id="L157">			final HColor classBackground = styleGeneric.value(PName.BackGroundColor)</span>
+<span class="fc" id="L158">					.asColor(getSkinParam().getIHtmlColorSet());</span>
+<span class="fc" id="L159">			final HColor classBorder = styleGeneric.value(PName.LineColor).asColor(getSkinParam().getIHtmlColorSet());</span>
+
+<span class="fc" id="L161">			genericBlock = new TextBlockGeneric(genericBlock, classBackground, classBorder);</span>
+<span class="fc" id="L162">			genericBlock = TextBlockUtils.withMargin(genericBlock, 1, 1);</span>
 		}
 
-		final TextBlock circledCharacter;
-<span class="fc bfc" id="L159" title="All 2 branches covered.">		if (portionShower.showPortion(EntityPortion.CIRCLED_CHARACTER, (Entity) getEntity()))</span>
-<span class="fc" id="L160">			circledCharacter = TextBlockUtils.withMargin(getCircledCharacter(entity, getSkinParam()), 4, 0, 5, 5);</span>
-		else
-<span class="fc" id="L162">			circledCharacter = null;</span>
+		TextBlock circledCharacter;
+<span class="fc bfc" id="L166" title="All 2 branches covered.">		if (portionShower.showPortion(EntityPortion.CIRCLED_CHARACTER, (Entity) getEntity())) {</span>
+<span class="fc" id="L167">			circledCharacter = getCircledCharacter(entity, getSkinParam());</span>
+<span class="fc bfc" id="L168" title="All 2 branches covered.">			if (padding == null)</span>
+<span class="fc" id="L169">				circledCharacter = TextBlockUtils.withMargin(circledCharacter, 4, 0, 5, 5);</span>
+		} else {
+<span class="fc" id="L171">			circledCharacter = null;</span>
+		}
 
-<span class="fc" id="L164">		this.headerLayout = new HeaderLayout(circledCharacter, stereo, name, genericBlock);</span>
-<span class="fc" id="L165">	}</span>
+<span class="fc" id="L174">		this.headerLayout = new HeaderLayout(circledCharacter, stereo, name, genericBlock, padding);</span>
+<span class="fc" id="L175">	}</span>
 
 	private TextBlock getCircledCharacter(Entity entity, ISkinParam skinParam) {
-<span class="fc" id="L168">		final Stereotype stereotype = entity.getStereotype();</span>
-<span class="pc bpc" id="L169" title="1 of 4 branches missed.">		if (stereotype != null &amp;&amp; stereotype.getSprite(skinParam) != null)</span>
-<span class="nc" id="L170">			return stereotype.getSprite(skinParam);</span>
+<span class="fc" id="L178">		final Stereotype stereotype = entity.getStereotype();</span>
+<span class="pc bpc" id="L179" title="1 of 4 branches missed.">		if (stereotype != null &amp;&amp; stereotype.getSprite(skinParam) != null)</span>
+<span class="nc" id="L180">			return stereotype.getSprite(skinParam);</span>
 
-<span class="fc" id="L172">		final UFont font = SkinParamUtils.getFont(getSkinParam(), FontParam.CIRCLED_CHARACTER, null);</span>
+<span class="fc" id="L182">		final UFont font = SkinParamUtils.getFont(getSkinParam(), FontParam.CIRCLED_CHARACTER, null);</span>
 
-<span class="fc" id="L174">		final LeafType leafType = entity.getLeafType();</span>
+<span class="fc" id="L184">		final LeafType leafType = entity.getLeafType();</span>
 
-<span class="fc" id="L176">		final Style style = skinParam.getCurrentStyleBuilder().getMergedStyle(spotStyleSignature(leafType));</span>
-<span class="fc" id="L177">		final HColor spotBorder = style.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());</span>
-<span class="fc" id="L178">		final HColor spotBackColor = style.value(PName.BackGroundColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L186">		final Style style = skinParam.getCurrentStyleBuilder().getMergedStyle(spotStyleSignature(leafType));</span>
+<span class="fc" id="L187">		final HColor spotBorder = style.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L188">		final HColor spotBackColor = style.value(PName.BackGroundColor).asColor(skinParam.getIHtmlColorSet());</span>
 
-<span class="fc" id="L180">		final HColor fontColor = style.value(PName.FontColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L190">		final HColor fontColor = style.value(PName.FontColor).asColor(skinParam.getIHtmlColorSet());</span>
 
-<span class="fc bfc" id="L182" title="All 4 branches covered.">		if (stereotype != null &amp;&amp; stereotype.getCharacter() != 0)</span>
-<span class="fc" id="L183">			return new CircledCharacter(stereotype.getCharacter(), getSkinParam().getCircledCharacterRadius(), font,</span>
-<span class="pc bpc" id="L184" title="1 of 2 branches missed.">					stereotype.getHtmlColor() == null ? spotBackColor : stereotype.getHtmlColor(), spotBorder,</span>
+<span class="fc bfc" id="L192" title="All 4 branches covered.">		if (stereotype != null &amp;&amp; stereotype.getCharacter() != 0)</span>
+<span class="fc" id="L193">			return new CircledCharacter(stereotype.getCharacter(), getSkinParam().getCircledCharacterRadius(), font,</span>
+<span class="pc bpc" id="L194" title="1 of 2 branches missed.">					stereotype.getHtmlColor() == null ? spotBackColor : stereotype.getHtmlColor(), spotBorder,</span>
 					fontColor);
 
-<span class="fc" id="L187">		char circledChar = 0;</span>
-<span class="fc bfc" id="L188" title="All 2 branches covered.">		if (stereotype != null)</span>
-<span class="fc" id="L189">			circledChar = getSkinParam().getCircledCharacter(stereotype);</span>
+<span class="fc" id="L197">		char circledChar = 0;</span>
+<span class="fc bfc" id="L198" title="All 2 branches covered.">		if (stereotype != null)</span>
+<span class="fc" id="L199">			circledChar = getSkinParam().getCircledCharacter(stereotype);</span>
 
-<span class="pc bpc" id="L191" title="1 of 2 branches missed.">		if (circledChar == 0)</span>
-<span class="fc" id="L192">			circledChar = getCircledChar(leafType);</span>
+<span class="pc bpc" id="L201" title="1 of 2 branches missed.">		if (circledChar == 0)</span>
+<span class="fc" id="L202">			circledChar = getCircledChar(leafType);</span>
 
-<span class="fc" id="L194">		return new CircledCharacter(circledChar, getSkinParam().getCircledCharacterRadius(), font, spotBackColor,</span>
+<span class="fc" id="L204">		return new CircledCharacter(circledChar, getSkinParam().getCircledCharacterRadius(), font, spotBackColor,</span>
 				spotBorder, fontColor);
 	}
 
 	private StyleQuery spotStyleSignature(LeafType leafType) {
-<span class="pc bpc" id="L199" title="6 of 14 branches missed.">		switch (leafType) {</span>
+<span class="pc bpc" id="L209" title="3 of 14 branches missed.">		switch (leafType) {</span>
 		case ANNOTATION:
-<span class="nc" id="L201">			return StyleQueries.SPOT_ANNOTATION;</span>
+<span class="fc" id="L211">			return StyleQueries.SPOT_ANNOTATION;</span>
 		case ABSTRACT_CLASS:
-<span class="nc" id="L203">			return StyleQueries.SPOT_ABSTRACT_CLASS;</span>
+<span class="fc" id="L213">			return StyleQueries.SPOT_ABSTRACT_CLASS;</span>
 		case CLASS:
-<span class="fc" id="L205">			return StyleQueries.SPOT_CLASS;</span>
+<span class="fc" id="L215">			return StyleQueries.SPOT_CLASS;</span>
 		case INTERFACE:
-<span class="fc" id="L207">			return StyleQueries.SPOT_INTERFACE;</span>
+<span class="fc" id="L217">			return StyleQueries.SPOT_INTERFACE;</span>
 		case ENUM:
-<span class="nc" id="L209">			return StyleQueries.SPOT_ENUM;</span>
+<span class="fc" id="L219">			return StyleQueries.SPOT_ENUM;</span>
 		case ENTITY:
-<span class="fc" id="L211">			return StyleQueries.SPOT_ENTITY;</span>
+<span class="fc" id="L221">			return StyleQueries.SPOT_ENTITY;</span>
 		case PROTOCOL:
-<span class="fc" id="L213">			return StyleQueries.SPOT_PROTOCOL;</span>
+<span class="fc" id="L223">			return StyleQueries.SPOT_PROTOCOL;</span>
 		case STRUCT:
-<span class="fc" id="L215">			return StyleQueries.SPOT_STRUCT;</span>
+<span class="fc" id="L225">			return StyleQueries.SPOT_STRUCT;</span>
 		case EXCEPTION:
-<span class="fc" id="L217">			return StyleQueries.SPOT_EXCEPTION;</span>
+<span class="fc" id="L227">			return StyleQueries.SPOT_EXCEPTION;</span>
 		case METACLASS:
-<span class="fc" id="L219">			return StyleQueries.SPOT_META_CLASS;</span>
+<span class="fc" id="L229">			return StyleQueries.SPOT_META_CLASS;</span>
 		case STEREOTYPE:
-<span class="fc" id="L221">			return StyleQueries.SPOT_STEREOTYPE;</span>
+<span class="fc" id="L231">			return StyleQueries.SPOT_STEREOTYPE;</span>
 		case DATACLASS:
-<span class="nc" id="L223">			return StyleQueries.SPOT_DATA_CLASS;</span>
+<span class="nc" id="L233">			return StyleQueries.SPOT_DATA_CLASS;</span>
 		case RECORD:
-<span class="nc" id="L225">			return StyleQueries.SPOT_RECORD;</span>
+<span class="nc" id="L235">			return StyleQueries.SPOT_RECORD;</span>
 		}
-<span class="nc" id="L227">		throw new IllegalStateException();</span>
+<span class="nc" id="L237">		throw new IllegalStateException();</span>
 	}
 
 	private char getCircledChar(LeafType leafType) {
-<span class="pc bpc" id="L231" title="6 of 14 branches missed.">		switch (leafType) {</span>
+<span class="pc bpc" id="L241" title="3 of 14 branches missed.">		switch (leafType) {</span>
 		case ANNOTATION:
-<span class="nc" id="L233">			return '@';</span>
+<span class="fc" id="L243">			return '@';</span>
 		case ABSTRACT_CLASS:
-<span class="nc" id="L235">			return 'A';</span>
+<span class="fc" id="L245">			return 'A';</span>
 		case CLASS:
-<span class="fc" id="L237">			return 'C';</span>
+<span class="fc" id="L247">			return 'C';</span>
 		case INTERFACE:
-<span class="fc" id="L239">			return 'I';</span>
+<span class="fc" id="L249">			return 'I';</span>
 		case ENUM:
-<span class="nc" id="L241">			return 'E';</span>
+<span class="fc" id="L251">			return 'E';</span>
 		case ENTITY:
-<span class="fc" id="L243">			return 'E';</span>
+<span class="fc" id="L253">			return 'E';</span>
 		case PROTOCOL:
-<span class="fc" id="L245">			return 'P';</span>
+<span class="fc" id="L255">			return 'P';</span>
 		case STRUCT:
-<span class="fc" id="L247">			return 'S';</span>
+<span class="fc" id="L257">			return 'S';</span>
 		case EXCEPTION:
-<span class="fc" id="L249">			return 'X';</span>
+<span class="fc" id="L259">			return 'X';</span>
 		case METACLASS:
-<span class="fc" id="L251">			return 'M';</span>
+<span class="fc" id="L261">			return 'M';</span>
 		case STEREOTYPE:
-<span class="fc" id="L253">			return 'S';</span>
+<span class="fc" id="L263">			return 'S';</span>
 		case DATACLASS:
-<span class="nc" id="L255">			return 'D';</span>
+<span class="nc" id="L265">			return 'D';</span>
 		case RECORD:
-<span class="nc" id="L257">			return 'R';</span>
+<span class="nc" id="L267">			return 'R';</span>
 		}
-<span class="nc" id="L259">		assert false;</span>
-<span class="nc" id="L260">		return '?';</span>
+<span class="nc" id="L269">		assert false;</span>
+<span class="nc" id="L270">		return '?';</span>
 	}
 
 	@Override
 	public XDimension2D calculateDimensionSlow(StringBounder stringBounder) {
-<span class="fc" id="L265">		return headerLayout.getDimension(stringBounder);</span>
+<span class="fc" id="L275">		return headerLayout.getDimension(stringBounder);</span>
 	}
 
 	final public void drawU(UGraphic ug) {
-<span class="nc" id="L269">		throw new UnsupportedOperationException();</span>
+<span class="nc" id="L279">		throw new UnsupportedOperationException();</span>
 	}
 
 	public void drawU(UGraphic ug, double width, double height) {
-<span class="fc" id="L273">		headerLayout.drawU(ug, width, height);</span>
-<span class="fc" id="L274">	}</span>
+<span class="fc" id="L283">		headerLayout.drawU(ug, width, height);</span>
+<span class="fc" id="L284">	}</span>
 
 	public ShapeType getShapeType() {
-<span class="nc" id="L277">		return ShapeType.RECTANGLE;</span>
+<span class="nc" id="L287">		return ShapeType.RECTANGLE;</span>
 	}
 
 }

@@ -131,28 +131,33 @@ import net.sourceforge.plantuml.style.SName;
 <span class="fc" id="L131">		return new Margin(5, 15, 5, 5);</span>
 	}
 
+	private Margin getMargin(Fashion fashion) {
+		// The rounded ends, and the closing curve on the right.
+<span class="fc" id="L136">		return withPadding(fashion, getMargin(), new Margin(dx, 2 * dx, 0, 0));</span>
+	}
+
 	@Override
 	public TextBlock asSmall(TextBlock name, final TextBlock label, final TextBlock stereotype,
 			final Fashion symbolContext, final HorizontalAlignment stereoAlignment) {
-<span class="fc" id="L137">		return new TextBlock() {</span>
+<span class="fc" id="L142">		return new TextBlock() {</span>
 
 			public void drawU(UGraphic ug) {
-<span class="fc" id="L140">				final XDimension2D dim = calculateDimension(ug.getStringBounder());</span>
-<span class="fc" id="L141">				ug = symbolContext.apply(ug);</span>
-<span class="fc" id="L142">				drawQueue(ug, dim.getWidth(), dim.getHeight(), symbolContext.getDeltaShadow());</span>
-<span class="fc" id="L143">				final Margin margin = getMargin();</span>
-<span class="fc" id="L144">				final TextBlock tb = TextBlockUtils.mergeTB(stereotype, label, HorizontalAlignment.CENTER);</span>
-<span class="fc" id="L145">				final UGraphic ug2 = new MyUGraphicQueue(ug, dim.getWidth() - 2 * dx, dim.getWidth() - dx,</span>
-<span class="fc" id="L146">						dim.getHeight());</span>
-<span class="fc" id="L147">				tb.drawU(ug2.apply(new UTranslate(margin.getX1(), margin.getY1())));</span>
-<span class="fc" id="L148">			}</span>
+<span class="fc" id="L145">				final XDimension2D dim = calculateDimension(ug.getStringBounder());</span>
+<span class="fc" id="L146">				ug = symbolContext.apply(ug);</span>
+<span class="fc" id="L147">				drawQueue(ug, dim.getWidth(), dim.getHeight(), symbolContext.getDeltaShadow());</span>
+<span class="fc" id="L148">				final Margin margin = getMargin(symbolContext);</span>
+<span class="fc" id="L149">				final TextBlock tb = TextBlockUtils.mergeTB(stereotype, label, HorizontalAlignment.CENTER);</span>
+<span class="fc" id="L150">				final UGraphic ug2 = new MyUGraphicQueue(ug, dim.getWidth() - 2 * dx, dim.getWidth() - dx,</span>
+<span class="fc" id="L151">						dim.getHeight());</span>
+<span class="fc" id="L152">				tb.drawU(ug2.apply(new UTranslate(margin.getX1(), margin.getY1())));</span>
+<span class="fc" id="L153">			}</span>
 
 			@Fast
 			@Override
 			public XDimension2D calculateDimension(StringBounder stringBounder) {
-<span class="fc" id="L153">				final XDimension2D dimLabel = label.calculateDimension(stringBounder);</span>
-<span class="fc" id="L154">				final XDimension2D dimStereo = stereotype.calculateDimension(stringBounder);</span>
-<span class="fc" id="L155">				return getMargin().addDimension(dimStereo.mergeTB(dimLabel));</span>
+<span class="fc" id="L158">				final XDimension2D dimLabel = label.calculateDimension(stringBounder);</span>
+<span class="fc" id="L159">				final XDimension2D dimStereo = stereotype.calculateDimension(stringBounder);</span>
+<span class="fc" id="L160">				return getMargin(symbolContext).addDimension(dimStereo.mergeTB(dimLabel));</span>
 			}
 		};
 	}
@@ -161,25 +166,25 @@ import net.sourceforge.plantuml.style.SName;
 	public TextBlock asBig(final TextBlock title, HorizontalAlignment labelAlignment, final TextBlock stereotype,
 			final double width, final double height, final Fashion symbolContext,
 			final HorizontalAlignment stereoAlignment) {
-<span class="nc" id="L164">		return new TextBlock() {</span>
+<span class="nc" id="L169">		return new TextBlock() {</span>
 
 			public void drawU(UGraphic ug) {
-<span class="nc" id="L167">				final XDimension2D dim = calculateDimension(ug.getStringBounder());</span>
-<span class="nc" id="L168">				ug = symbolContext.apply(ug);</span>
-<span class="nc" id="L169">				drawQueue(ug, dim.getWidth(), dim.getHeight(), symbolContext.getDeltaShadow());</span>
-<span class="nc" id="L170">				final XDimension2D dimStereo = stereotype.calculateDimension(ug.getStringBounder());</span>
-<span class="nc" id="L171">				final double posStereo = (width - dimStereo.getWidth()) / 2;</span>
-<span class="nc" id="L172">				stereotype.drawU(ug.apply(new UTranslate(posStereo, 2)));</span>
+<span class="nc" id="L172">				final XDimension2D dim = calculateDimension(ug.getStringBounder());</span>
+<span class="nc" id="L173">				ug = symbolContext.apply(ug);</span>
+<span class="nc" id="L174">				drawQueue(ug, dim.getWidth(), dim.getHeight(), symbolContext.getDeltaShadow());</span>
+<span class="nc" id="L175">				final XDimension2D dimStereo = stereotype.calculateDimension(ug.getStringBounder());</span>
+<span class="nc" id="L176">				final double posStereo = (width - dimStereo.getWidth()) / 2;</span>
+<span class="nc" id="L177">				stereotype.drawU(ug.apply(new UTranslate(posStereo, 2)));</span>
 
-<span class="nc" id="L174">				final XDimension2D dimTitle = title.calculateDimension(ug.getStringBounder());</span>
-<span class="nc" id="L175">				final double posTitle = (width - dimTitle.getWidth()) / 2;</span>
-<span class="nc" id="L176">				title.drawU(ug.apply(new UTranslate(posTitle, 2 + dimStereo.getHeight())));</span>
-<span class="nc" id="L177">			}</span>
+<span class="nc" id="L179">				final XDimension2D dimTitle = title.calculateDimension(ug.getStringBounder());</span>
+<span class="nc" id="L180">				final double posTitle = (width - dimTitle.getWidth()) / 2;</span>
+<span class="nc" id="L181">				title.drawU(ug.apply(new UTranslate(posTitle, 2 + dimStereo.getHeight())));</span>
+<span class="nc" id="L182">			}</span>
 
 			@Fast
 			@Override
 			public XDimension2D calculateDimension(StringBounder stringBounder) {
-<span class="nc" id="L182">				return new XDimension2D(width, height);</span>
+<span class="nc" id="L187">				return new XDimension2D(width, height);</span>
 			}
 		};
 	}

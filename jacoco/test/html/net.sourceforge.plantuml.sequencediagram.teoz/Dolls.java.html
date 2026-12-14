@@ -82,7 +82,7 @@ public class Dolls {
 <span class="fc bfc" id="L82" title="All 2 branches covered.">		for (Doll doll : alls.values()) {</span>
 <span class="fc" id="L83">			double height = 0;</span>
 <span class="fc bfc" id="L84" title="All 2 branches covered.">			for (Doll current = doll; current != null; current = current.getParent())</span>
-<span class="fc" id="L85">				height += current.getTitlePreferredHeight();</span>
+<span class="fc" id="L85">				height += current.getHeaderHeight();</span>
 
 <span class="fc bfc" id="L87" title="All 2 branches covered.">			if (height &gt; result)</span>
 <span class="fc" id="L88">				result = height;</span>
@@ -111,32 +111,42 @@ public class Dolls {
 
 <span class="fc" id="L112">	}</span>
 
-	public void drawEnglobers(UGraphic ug, double height, Context2D context) {
-<span class="fc bfc" id="L115" title="All 2 branches covered.">		for (Doll doll : alls.values())</span>
-<span class="fc" id="L116">			doll.drawMe(ug, height, context, doll.getParent());</span>
+	// The room between the participants and the bottom of the frames, which all
+	// end at the same height: the largest bottom Padding of the boxes
+	public double getFrameBottom() {
+<span class="fc" id="L117">		double result = 0;</span>
+<span class="fc bfc" id="L118" title="All 2 branches covered.">		for (Doll doll : alls.values())</span>
+<span class="fc" id="L119">			result = Math.max(result, doll.getFrameBottom());</span>
 
-<span class="fc" id="L118">	}</span>
+<span class="fc" id="L121">		return result;</span>
+	}
+
+	public void drawEnglobers(UGraphic ug, double height, Context2D context) {
+<span class="fc bfc" id="L125" title="All 2 branches covered.">		for (Doll doll : alls.values())</span>
+<span class="fc" id="L126">			doll.drawMe(ug, height, context, doll.getParent());</span>
+
+<span class="fc" id="L128">	}</span>
 
 	public Real getMinX(StringBounder stringBounder) {
-<span class="pc bpc" id="L121" title="1 of 2 branches missed.">		if (size() == 0)</span>
-<span class="nc" id="L122">			throw new IllegalStateException();</span>
+<span class="pc bpc" id="L131" title="1 of 2 branches missed.">		if (size() == 0)</span>
+<span class="nc" id="L132">			throw new IllegalStateException();</span>
 
-<span class="fc" id="L124">		final List&lt;Real&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L125" title="All 2 branches covered.">		for (Doll doll : alls.values())</span>
-<span class="fc" id="L126">			result.add(doll.getMinX(stringBounder));</span>
+<span class="fc" id="L134">		final List&lt;Real&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L135" title="All 2 branches covered.">		for (Doll doll : alls.values())</span>
+<span class="fc" id="L136">			result.add(doll.getMinX(stringBounder));</span>
 
-<span class="fc" id="L128">		return RealUtils.min(result);</span>
+<span class="fc" id="L138">		return RealUtils.min(result);</span>
 	}
 
 	public Real getMaxX(StringBounder stringBounder) {
-<span class="pc bpc" id="L132" title="1 of 2 branches missed.">		if (size() == 0)</span>
-<span class="nc" id="L133">			throw new IllegalStateException();</span>
+<span class="pc bpc" id="L142" title="1 of 2 branches missed.">		if (size() == 0)</span>
+<span class="nc" id="L143">			throw new IllegalStateException();</span>
 
-<span class="fc" id="L135">		final List&lt;Real&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L136" title="All 2 branches covered.">		for (Doll doll : alls.values())</span>
-<span class="fc" id="L137">			result.add(doll.getMaxX(stringBounder));</span>
+<span class="fc" id="L145">		final List&lt;Real&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">		for (Doll doll : alls.values())</span>
+<span class="fc" id="L147">			result.add(doll.getMaxX(stringBounder));</span>
 
-<span class="fc" id="L139">		return RealUtils.max(result);</span>
+<span class="fc" id="L149">		return RealUtils.max(result);</span>
 	}
 
 }

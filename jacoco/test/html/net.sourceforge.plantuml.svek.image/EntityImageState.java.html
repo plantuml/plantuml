@@ -47,11 +47,13 @@ import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
+import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.UEllipse;
 import net.sourceforge.plantuml.klimt.shape.ULine;
 import net.sourceforge.plantuml.stereo.Stereotype;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.SName;
 import net.sourceforge.plantuml.style.Style;
@@ -77,108 +79,198 @@ public class EntityImageState extends EntityImageStateCommon {
 	final private Style styleDescription;
 	final private Style style;
 
+	/**
+	 * The style paddings of the name and of the description compartments, null when
+	 * no style declares one (or only &quot;root&quot; does, see Style#getPaddingNotFromRoot):
+	 * when both are null, the state keeps its historical spacing (issue #2622).
+	 */
+	final private ClockwiseTopRightBottomLeft namePadding;
+	final private ClockwiseTopRightBottomLeft descriptionPadding;
+
+	/**
+	 * The historical spacing of the name: 5 above and below it, centered in a box 20
+	 * wider than the text.
+	 */
+<span class="fc" id="L94">	private static final ClockwiseTopRightBottomLeft DEFAULT_NAME_PADDING = ClockwiseTopRightBottomLeft</span>
+<span class="fc" id="L95">			.topRightBottomLeft(MARGIN, 2 * MARGIN, MARGIN_LINE, 2 * MARGIN);</span>
+
 	public EntityImageState(Entity entity) {
-<span class="fc" id="L81">		super(entity);</span>
+<span class="fc" id="L98">		super(entity);</span>
 
-<span class="fc" id="L83">		final Stereotype stereotype = entity.getStereotype();</span>
+<span class="fc" id="L100">		final Stereotype stereotype = entity.getStereotype();</span>
 
-<span class="pc bpc" id="L85" title="1 of 4 branches missed.">		this.withSymbol = stereotype != null &amp;&amp; stereotype.isWithOOSymbol();</span>
-<span class="fc" id="L86">		final Display list = Display.create(entity.getBodier().getRawBody());</span>
+<span class="fc bfc" id="L102" title="All 4 branches covered.">		this.withSymbol = stereotype != null &amp;&amp; stereotype.isWithOOSymbol();</span>
+<span class="fc" id="L103">		final Display list = Display.create(entity.getBodier().getRawBody());</span>
 
-<span class="fc" id="L88">		final StyleBuilder styleBuilder = getSkinParam().getCurrentStyleBuilder();</span>
-<span class="fc" id="L89">		this.style = styleBuilder.getMergedStyle(STYLE.withStereotype(getEntity().getStereotype()));</span>
-<span class="fc" id="L90">		this.styleName = styleBuilder</span>
-<span class="fc" id="L91">				.getMergedStyle(STYLE.add(SName.name).withStereotype(getEntity().getStereotype()));</span>
-<span class="fc" id="L92">		this.styleDescription = styleBuilder</span>
-<span class="fc" id="L93">				.getMergedStyle(STYLE.add(SName.description).withStereotype(getEntity().getStereotype()));</span>
+<span class="fc" id="L105">		final StyleBuilder styleBuilder = getSkinParam().getCurrentStyleBuilder();</span>
+<span class="fc" id="L106">		this.style = styleBuilder.getMergedStyle(STYLE.withStereotype(getEntity().getStereotype()));</span>
+<span class="fc" id="L107">		this.styleName = styleBuilder</span>
+<span class="fc" id="L108">				.getMergedStyle(STYLE.add(SName.name).withStereotype(getEntity().getStereotype()));</span>
+<span class="fc" id="L109">		this.styleDescription = styleBuilder</span>
+<span class="fc" id="L110">				.getMergedStyle(STYLE.add(SName.description).withStereotype(getEntity().getStereotype()));</span>
 
-<span class="fc" id="L95">		final FontConfiguration fieldsFontConfiguration = styleDescription</span>
-<span class="fc" id="L96">				.getFontConfiguration(getSkinParam().getIHtmlColorSet());</span>
+<span class="fc" id="L112">		final FontConfiguration fieldsFontConfiguration = styleDescription</span>
+<span class="fc" id="L113">				.getFontConfiguration(getSkinParam().getIHtmlColorSet());</span>
 
-<span class="fc" id="L98">		this.fields = list.create8(fieldsFontConfiguration, styleDescription.getHorizontalAlignment(), getSkinParam(),</span>
-<span class="fc" id="L99">				CreoleMode.FULL, getStyleState().wrapWidth());</span>
+<span class="fc" id="L115">		this.fields = list.create8(fieldsFontConfiguration, styleDescription.getHorizontalAlignment(), getSkinParam(),</span>
+<span class="fc" id="L116">				CreoleMode.FULL, getStyleState().wrapWidth());</span>
 
-<span class="fc" id="L101">	}</span>
+<span class="fc" id="L118">		this.namePadding = styleName.getPaddingNotFromRoot(styleBuilder);</span>
+<span class="fc" id="L119">		this.descriptionPadding = styleDescription.getPaddingNotFromRoot(styleBuilder);</span>
+<span class="fc" id="L120">	}</span>
+
+	private boolean isPadded() {
+<span class="fc bfc" id="L123" title="All 4 branches covered.">		return namePadding != null || descriptionPadding != null;</span>
+	}
+
+	private ClockwiseTopRightBottomLeft getNamePadding() {
+<span class="fc bfc" id="L127" title="All 2 branches covered.">		if (namePadding == null)</span>
+<span class="fc" id="L128">			return DEFAULT_NAME_PADDING;</span>
+<span class="fc" id="L129">		return namePadding;</span>
+	}
+
+	private double getHeightSymbol() {
+<span class="fc bfc" id="L133" title="All 2 branches covered.">		if (withSymbol)</span>
+<span class="fc" id="L134">			return 2 * smallRadius + smallMarginY;</span>
+<span class="fc" id="L135">		return 0;</span>
+	}
+
+	/**
+	 * With a style padding, the name compartment is the name inside the name padding,
+	 * and the description compartment the description inside the description padding.
+	 * A compartment whose style declares none keeps its historical spacing.
+	 */
+	private XDimension2D calculateDimensionPadded(StringBounder stringBounder) {
+<span class="fc" id="L144">		final XDimension2D dimName = name.calculateDimension(stringBounder);</span>
+<span class="fc" id="L145">		final XDimension2D dimFields = fields.calculateDimension(stringBounder);</span>
+<span class="fc" id="L146">		final ClockwiseTopRightBottomLeft np = getNamePadding();</span>
+
+<span class="fc" id="L148">		final double widthName = dimName.getWidth() + np.getLeft() + np.getRight();</span>
+<span class="fc" id="L149">		final double heightName = dimName.getHeight() + np.getTop() + np.getBottom();</span>
+
+		final double widthFields;
+		final double heightFields;
+<span class="fc bfc" id="L153" title="All 2 branches covered.">		if (descriptionPadding == null) {</span>
+<span class="fc" id="L154">			widthFields = dimFields.getWidth() + 2 * MARGIN + 2 * MARGIN_LINE;</span>
+<span class="fc" id="L155">			heightFields = dimFields.getHeight() + MARGIN_LINE + MARGIN;</span>
+		} else {
+<span class="fc" id="L157">			widthFields = dimFields.getWidth() + descriptionPadding.getLeft() + descriptionPadding.getRight();</span>
+<span class="fc" id="L158">			heightFields = dimFields.getHeight() + descriptionPadding.getTop() + descriptionPadding.getBottom();</span>
+		}
+
+<span class="fc" id="L161">		final XDimension2D result = new XDimension2D(Math.max(widthName, widthFields),</span>
+<span class="fc" id="L162">				heightName + heightFields + getHeightSymbol());</span>
+<span class="fc" id="L163">		return result.atLeast(MIN_WIDTH, MIN_HEIGHT);</span>
+	}
 
 	@Override
 	public XDimension2D calculateDimensionSlow(StringBounder stringBounder) {
-<span class="fc" id="L105">		final XDimension2D dim = name.calculateDimension(stringBounder)</span>
-<span class="fc" id="L106">				.mergeTB(fields.calculateDimension(stringBounder));</span>
-<span class="fc" id="L107">		double heightSymbol = 0;</span>
-<span class="pc bpc" id="L108" title="1 of 2 branches missed.">		if (withSymbol)</span>
-<span class="nc" id="L109">			heightSymbol += 2 * smallRadius + smallMarginY;</span>
+<span class="fc bfc" id="L168" title="All 2 branches covered.">		if (isPadded())</span>
+<span class="fc" id="L169">			return calculateDimensionPadded(stringBounder);</span>
 
-<span class="fc" id="L111">		final XDimension2D result = dim.delta(MARGIN * 2 + 2 * MARGIN_LINE + heightSymbol);</span>
-<span class="fc" id="L112">		return result.atLeast(MIN_WIDTH, MIN_HEIGHT);</span>
+<span class="fc" id="L171">		final XDimension2D dim = name.calculateDimension(stringBounder)</span>
+<span class="fc" id="L172">				.mergeTB(fields.calculateDimension(stringBounder));</span>
+<span class="fc" id="L173">		double heightSymbol = 0;</span>
+<span class="fc bfc" id="L174" title="All 2 branches covered.">		if (withSymbol)</span>
+<span class="fc" id="L175">			heightSymbol += 2 * smallRadius + smallMarginY;</span>
+
+<span class="fc" id="L177">		final XDimension2D result = dim.delta(MARGIN * 2 + 2 * MARGIN_LINE + heightSymbol);</span>
+<span class="fc" id="L178">		return result.atLeast(MIN_WIDTH, MIN_HEIGHT);</span>
 	}
 
 	final public void drawU(UGraphic ug) {
-<span class="fc" id="L116">		final UGroup group = new UGroup(getEntity().getLocation());</span>
-<span class="fc" id="L117">		group.put(UGroupType.CLASS, &quot;entity&quot;);</span>
-<span class="fc" id="L118">		group.put(UGroupType.ID, &quot;entity_&quot; + getEntity().getName());</span>
-<span class="fc" id="L119">		group.put(UGroupType.DATA_ENTITY, getEntity().getName());</span>
-<span class="fc" id="L120">		group.put(UGroupType.DATA_UID, getEntity().getUid());</span>
-<span class="fc" id="L121">		group.put(UGroupType.DATA_QUALIFIED_NAME, getEntity().getQuark().getQualifiedName());</span>
-<span class="fc" id="L122">		ug.startGroup(group);</span>
-<span class="pc bpc" id="L123" title="1 of 2 branches missed.">		if (url != null)</span>
-<span class="nc" id="L124">			ug.startUrl(url);</span>
+<span class="fc" id="L182">		final UGroup group = new UGroup(getEntity().getLocation());</span>
+<span class="fc" id="L183">		group.put(UGroupType.CLASS, &quot;entity&quot;);</span>
+<span class="fc" id="L184">		group.put(UGroupType.ID, &quot;entity_&quot; + getEntity().getName());</span>
+<span class="fc" id="L185">		group.put(UGroupType.DATA_ENTITY, getEntity().getName());</span>
+<span class="fc" id="L186">		group.put(UGroupType.DATA_UID, getEntity().getUid());</span>
+<span class="fc" id="L187">		group.put(UGroupType.DATA_QUALIFIED_NAME, getEntity().getQuark().getQualifiedName());</span>
+<span class="fc" id="L188">		ug.startGroup(group);</span>
+<span class="pc bpc" id="L189" title="1 of 2 branches missed.">		if (url != null)</span>
+<span class="nc" id="L190">			ug.startUrl(url);</span>
 
-<span class="fc" id="L126">		final StringBounder stringBounder = ug.getStringBounder();</span>
-<span class="fc" id="L127">		final XDimension2D dimTotal = calculateDimension(stringBounder);</span>
-<span class="fc" id="L128">		final XDimension2D dimName = name.calculateDimension(stringBounder);</span>
+<span class="fc" id="L192">		final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L193">		final XDimension2D dimTotal = calculateDimension(stringBounder);</span>
+<span class="fc" id="L194">		final XDimension2D dimName = name.calculateDimension(stringBounder);</span>
 
-<span class="fc" id="L130">		final UStroke stroke = style.getStroke(lineConfig.getColors());</span>
+<span class="fc" id="L196">		final UStroke stroke = style.getStroke(lineConfig.getColors());</span>
 
-<span class="fc" id="L132">		ug = applyColor(ug, getStyleState());</span>
-<span class="fc" id="L133">		ug = ug.apply(stroke);</span>
+<span class="fc" id="L198">		ug = applyColor(ug, getStyleState());</span>
+<span class="fc" id="L199">		ug = ug.apply(stroke);</span>
 
-<span class="fc" id="L135">		final HColorSet colorSet = getSkinParam().getIHtmlColorSet();</span>
-<span class="fc" id="L136">		final double yLine = MARGIN + dimName.getHeight() + MARGIN_LINE;</span>
+<span class="fc" id="L201">		final HColorSet colorSet = getSkinParam().getIHtmlColorSet();</span>
+		final double yLine;
+<span class="fc bfc" id="L203" title="All 2 branches covered.">		if (isPadded())</span>
+<span class="fc" id="L204">			yLine = getNamePadding().getTop() + dimName.getHeight() + getNamePadding().getBottom();</span>
+		else
+<span class="fc" id="L206">			yLine = MARGIN + dimName.getHeight() + MARGIN_LINE;</span>
 
-<span class="fc" id="L138">		HColor northBackcolor = styleName.value(PName.BackGroundColor).asColor(colorSet);</span>
-<span class="fc" id="L139">		HColor southBackcolor = styleDescription.value(PName.BackGroundColor).asColor(colorSet);</span>
+<span class="fc" id="L208">		HColor northBackcolor = styleName.value(PName.BackGroundColor).asColor(colorSet);</span>
+<span class="fc" id="L209">		HColor southBackcolor = styleDescription.value(PName.BackGroundColor).asColor(colorSet);</span>
 
-<span class="pc bpc" id="L141" title="1 of 2 branches missed.">		if (northBackcolor.equals(southBackcolor)) {</span>
-<span class="fc" id="L142">			ug.draw(getShape(dimTotal));</span>
+<span class="fc bfc" id="L211" title="All 2 branches covered.">		if (northBackcolor.equals(southBackcolor)) {</span>
+<span class="fc" id="L212">			ug.draw(getShape(dimTotal));</span>
 		} else {
-<span class="nc" id="L144">			final double corner = getStyleState().value(PName.RoundCorner).asDouble();</span>
-<span class="nc" id="L145">			final double shadowing = getStyleState().getShadowing();</span>
+<span class="fc" id="L214">			final double corner = getStyleState().value(PName.RoundCorner).asDouble();</span>
+<span class="fc" id="L215">			final double shadowing = getStyleState().getShadowing();</span>
 
-<span class="nc" id="L147">			final RoundedContainer r = new RoundedContainer(getBorderColor(), dimTotal, yLine, 0, northBackcolor,</span>
+<span class="fc" id="L217">			final RoundedContainer r = new RoundedContainer(getBorderColor(), dimTotal, yLine, 0, northBackcolor,</span>
 					southBackcolor, southBackcolor, stroke, corner, shadowing);
-<span class="nc" id="L149">			r.drawU(ug);</span>
+<span class="fc" id="L219">			r.drawU(ug);</span>
 		}
 
-<span class="fc" id="L152">		ug.apply(UTranslate.dy(yLine)).draw(ULine.hline(dimTotal.getWidth()));</span>
+<span class="fc" id="L222">		ug.apply(UTranslate.dy(yLine)).draw(ULine.hline(dimTotal.getWidth()));</span>
 
-<span class="pc bpc" id="L154" title="1 of 2 branches missed.">		if (withSymbol) {</span>
-<span class="nc" id="L155">			final double xSymbol = dimTotal.getWidth();</span>
-<span class="nc" id="L156">			final double ySymbol = dimTotal.getHeight();</span>
-<span class="nc" id="L157">			drawSymbol(ug, xSymbol, ySymbol);</span>
+<span class="fc bfc" id="L224" title="All 2 branches covered.">		if (withSymbol) {</span>
+<span class="fc" id="L225">			final double xSymbol = dimTotal.getWidth();</span>
+<span class="fc" id="L226">			final double ySymbol = dimTotal.getHeight();</span>
+<span class="fc" id="L227">			drawSymbol(ug, xSymbol, ySymbol);</span>
 		}
 
-<span class="fc" id="L160">		final double xDesc = (dimTotal.getWidth() - dimName.getWidth()) / 2;</span>
-<span class="fc" id="L161">		final double yDesc = MARGIN;</span>
-<span class="fc" id="L162">		this.name.drawU(ug.apply(new UTranslate(xDesc, yDesc)));</span>
+<span class="fc bfc" id="L230" title="All 2 branches covered.">		if (isPadded()) {</span>
+<span class="fc" id="L231">			drawPadded(ug, dimTotal, dimName, yLine);</span>
+		} else {
+<span class="fc" id="L233">			final double xDesc = (dimTotal.getWidth() - dimName.getWidth()) / 2;</span>
+<span class="fc" id="L234">			final double yDesc = MARGIN;</span>
+<span class="fc" id="L235">			this.name.drawU(ug.apply(new UTranslate(xDesc, yDesc)));</span>
 
-<span class="fc" id="L164">		final double xFields = MARGIN;</span>
-<span class="fc" id="L165">		final double yFields = yLine + MARGIN_LINE;</span>
-<span class="fc" id="L166">		this.styleDescription.getHorizontalAlignment().draw(ug, fields, xFields, yFields, dimTotal.getWidth());</span>
+<span class="fc" id="L237">			final double xFields = MARGIN;</span>
+<span class="fc" id="L238">			final double yFields = yLine + MARGIN_LINE;</span>
+<span class="fc" id="L239">			this.styleDescription.getHorizontalAlignment().draw(ug, fields, xFields, yFields, dimTotal.getWidth());</span>
+		}
 
-<span class="pc bpc" id="L168" title="1 of 2 branches missed.">		if (url != null)</span>
-<span class="nc" id="L169">			ug.closeUrl();</span>
+<span class="pc bpc" id="L242" title="1 of 2 branches missed.">		if (url != null)</span>
+<span class="nc" id="L243">			ug.closeUrl();</span>
 
-<span class="fc" id="L171">		ug.closeGroup();</span>
-<span class="fc" id="L172">	}</span>
+<span class="fc" id="L245">		ug.closeGroup();</span>
+<span class="fc" id="L246">	}</span>
+
+	private void drawPadded(UGraphic ug, XDimension2D dimTotal, XDimension2D dimName, double yLine) {
+<span class="fc" id="L249">		final double width = dimTotal.getWidth();</span>
+<span class="fc" id="L250">		final ClockwiseTopRightBottomLeft np = getNamePadding();</span>
+<span class="fc" id="L251">		final double xName = np.getLeft() + (width - np.getLeft() - np.getRight() - dimName.getWidth()) / 2;</span>
+<span class="fc" id="L252">		this.name.drawU(ug.apply(new UTranslate(xName, np.getTop())));</span>
+
+<span class="fc" id="L254">		final HorizontalAlignment alignment = this.styleDescription.getHorizontalAlignment();</span>
+<span class="fc bfc" id="L255" title="All 2 branches covered.">		if (descriptionPadding == null) {</span>
+<span class="fc" id="L256">			alignment.draw(ug, fields, MARGIN, yLine + MARGIN_LINE, width);</span>
+<span class="fc" id="L257">			return;</span>
+		}
+<span class="fc" id="L259">		final double left = descriptionPadding.getLeft();</span>
+<span class="fc" id="L260">		final double inner = width - left - descriptionPadding.getRight();</span>
+<span class="fc" id="L261">		final double widthFields = fields.calculateDimension(ug.getStringBounder()).getWidth();</span>
+<span class="fc" id="L262">		final double xFields = left + alignment.getPosition(widthFields, inner);</span>
+<span class="fc" id="L263">		this.fields.drawU(ug.apply(new UTranslate(xFields, yLine + descriptionPadding.getTop())));</span>
+<span class="fc" id="L264">	}</span>
 
 	public static void drawSymbol(UGraphic ug, double xSymbol, double ySymbol) {
-<span class="nc" id="L175">		xSymbol -= 4 * smallRadius + smallLine + smallMarginX;</span>
-<span class="nc" id="L176">		ySymbol -= 2 * smallRadius + smallMarginY;</span>
-<span class="nc" id="L177">		final UEllipse small = UEllipse.build(2 * smallRadius, 2 * smallRadius);</span>
-<span class="nc" id="L178">		ug.apply(new UTranslate(xSymbol, ySymbol)).draw(small);</span>
-<span class="nc" id="L179">		ug.apply(new UTranslate(xSymbol + smallLine + 2 * smallRadius, ySymbol)).draw(small);</span>
-<span class="nc" id="L180">		ug.apply(new UTranslate(xSymbol + 2 * smallRadius, ySymbol + smallLine)).draw(ULine.hline(smallLine));</span>
-<span class="nc" id="L181">	}</span>
+<span class="fc" id="L267">		xSymbol -= 4 * smallRadius + smallLine + smallMarginX;</span>
+<span class="fc" id="L268">		ySymbol -= 2 * smallRadius + smallMarginY;</span>
+<span class="fc" id="L269">		final UEllipse small = UEllipse.build(2 * smallRadius, 2 * smallRadius);</span>
+<span class="fc" id="L270">		ug.apply(new UTranslate(xSymbol, ySymbol)).draw(small);</span>
+<span class="fc" id="L271">		ug.apply(new UTranslate(xSymbol + smallLine + 2 * smallRadius, ySymbol)).draw(small);</span>
+<span class="fc" id="L272">		ug.apply(new UTranslate(xSymbol + 2 * smallRadius, ySymbol + smallLine)).draw(ULine.hline(smallLine));</span>
+<span class="fc" id="L273">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

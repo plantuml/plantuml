@@ -521,23 +521,41 @@ loadScripts(document, 'script');</script>
  <a href="../Style.html" title="class in net.sourceforge.plantuml.style">Style</a>&nbsp;style)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code>static <a href="../../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">BodyFactory.</span><code><a href="../../cucadiagram/BodyFactory.html#create2(net.sourceforge.plantuml.klimt.geom.HorizontalAlignment,net.sourceforge.plantuml.klimt.creole.Display,net.sourceforge.plantuml.style.ISkinParam,net.sourceforge.plantuml.stereo.Stereotype,net.sourceforge.plantuml.abel.Entity,net.sourceforge.plantuml.style.Style)" class="member-name-link">create2</a><wbr>(<a href="../../klimt/geom/HorizontalAlignment.html" title="enum class in net.sourceforge.plantuml.klimt.geom">HorizontalAlignment</a>&nbsp;align,
+<div class="col-second odd-row-color"><span class="type-name-label">BodyFactory.</span><code><a href="../../cucadiagram/BodyFactory.html#create1WithStylePadding(net.sourceforge.plantuml.klimt.geom.HorizontalAlignment,java.util.List,net.sourceforge.plantuml.style.ISkinParam,net.sourceforge.plantuml.abel.Entity,net.sourceforge.plantuml.style.Style)" class="member-name-link">create1WithStylePadding</a><wbr>(<a href="../../klimt/geom/HorizontalAlignment.html" title="enum class in net.sourceforge.plantuml.klimt.geom">HorizontalAlignment</a>&nbsp;align,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/CharSequence.html" title="class or interface in java.lang" class="external-link">CharSequence</a>&gt;&nbsp;rawBody,
+ <a href="../ISkinParam.html" title="interface in net.sourceforge.plantuml.style">ISkinParam</a>&nbsp;skinParam,
+ <a href="../../abel/Entity.html" title="class in net.sourceforge.plantuml.abel">Entity</a>&nbsp;entity,
+ <a href="../Style.html" title="class in net.sourceforge.plantuml.style">Style</a>&nbsp;style)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Like <a href="../../cucadiagram/BodyFactory.html#create1(net.sourceforge.plantuml.klimt.geom.HorizontalAlignment,java.util.List,net.sourceforge.plantuml.style.ISkinParam,net.sourceforge.plantuml.stereo.Stereotype,net.sourceforge.plantuml.abel.Entity,net.sourceforge.plantuml.style.Style)"><code>BodyFactory.create1(net.sourceforge.plantuml.klimt.geom.HorizontalAlignment, java.util.List&lt;java.lang.CharSequence&gt;, net.sourceforge.plantuml.style.ISkinParam, net.sourceforge.plantuml.stereo.Stereotype, net.sourceforge.plantuml.abel.Entity, net.sourceforge.plantuml.style.Style)</code></a>, but each block of the body is padded by the Padding of
+ the style instead of the historical constants (issue #2622).</div>
+</div>
+<div class="col-first even-row-color"><code>static <a href="../../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">BodyFactory.</span><code><a href="../../cucadiagram/BodyFactory.html#create2(net.sourceforge.plantuml.klimt.geom.HorizontalAlignment,net.sourceforge.plantuml.klimt.creole.Display,net.sourceforge.plantuml.style.ISkinParam,net.sourceforge.plantuml.stereo.Stereotype,net.sourceforge.plantuml.abel.Entity,net.sourceforge.plantuml.style.Style)" class="member-name-link">create2</a><wbr>(<a href="../../klimt/geom/HorizontalAlignment.html" title="enum class in net.sourceforge.plantuml.klimt.geom">HorizontalAlignment</a>&nbsp;align,
  <a href="../../klimt/creole/Display.html" title="class in net.sourceforge.plantuml.klimt.creole">Display</a>&nbsp;display,
  <a href="../ISkinParam.html" title="interface in net.sourceforge.plantuml.style">ISkinParam</a>&nbsp;skinParam,
  <a href="../../stereo/Stereotype.html" title="class in net.sourceforge.plantuml.stereo">Stereotype</a>&nbsp;stereotype,
  <a href="../../abel/Entity.html" title="class in net.sourceforge.plantuml.abel">Entity</a>&nbsp;entity,
  <a href="../Style.html" title="class in net.sourceforge.plantuml.style">Style</a>&nbsp;style)</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>static <a href="../../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">BodyFactory.</span><code><a href="../../cucadiagram/BodyFactory.html#create3(net.sourceforge.plantuml.klimt.creole.Display,net.sourceforge.plantuml.style.ISkinSimple,net.sourceforge.plantuml.klimt.geom.HorizontalAlignment,net.sourceforge.plantuml.klimt.font.FontConfiguration,net.sourceforge.plantuml.klimt.LineBreakStrategy,net.sourceforge.plantuml.style.Style)" class="member-name-link">create3</a><wbr>(<a href="../../klimt/creole/Display.html" title="class in net.sourceforge.plantuml.klimt.creole">Display</a>&nbsp;rawBody,
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static <a href="../../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">BodyFactory.</span><code><a href="../../cucadiagram/BodyFactory.html#create3(net.sourceforge.plantuml.klimt.creole.Display,net.sourceforge.plantuml.style.ISkinSimple,net.sourceforge.plantuml.klimt.geom.HorizontalAlignment,net.sourceforge.plantuml.klimt.font.FontConfiguration,net.sourceforge.plantuml.klimt.LineBreakStrategy,net.sourceforge.plantuml.style.Style)" class="member-name-link">create3</a><wbr>(<a href="../../klimt/creole/Display.html" title="class in net.sourceforge.plantuml.klimt.creole">Display</a>&nbsp;rawBody,
  <a href="../ISkinSimple.html" title="interface in net.sourceforge.plantuml.style">ISkinSimple</a>&nbsp;skinParam,
  <a href="../../klimt/geom/HorizontalAlignment.html" title="enum class in net.sourceforge.plantuml.klimt.geom">HorizontalAlignment</a>&nbsp;align,
  <a href="../../klimt/font/FontConfiguration.html" title="class in net.sourceforge.plantuml.klimt.font">FontConfiguration</a>&nbsp;fc,
  <a href="../../klimt/LineBreakStrategy.html" title="class in net.sourceforge.plantuml.klimt">LineBreakStrategy</a>&nbsp;lineBreakStrategy,
  <a href="../Style.html" title="class in net.sourceforge.plantuml.style">Style</a>&nbsp;style)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="../../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Bodier.</span><code><a href="../../cucadiagram/Bodier.html#getBody(net.sourceforge.plantuml.style.ISkinParam,boolean,boolean,net.sourceforge.plantuml.stereo.Stereotype,net.sourceforge.plantuml.style.Style,net.sourceforge.plantuml.klimt.font.FontConfiguration)" class="member-name-link">getBody</a><wbr>(<a href="../ISkinParam.html" title="interface in net.sourceforge.plantuml.style">ISkinParam</a>&nbsp;skinParam,
+ boolean&nbsp;showMethods,
+ boolean&nbsp;showFields,
+ <a href="../../stereo/Stereotype.html" title="class in net.sourceforge.plantuml.stereo">Stereotype</a>&nbsp;stereotype,
+ <a href="../Style.html" title="class in net.sourceforge.plantuml.style">Style</a>&nbsp;style,
+ <a href="../../klimt/font/FontConfiguration.html" title="class in net.sourceforge.plantuml.klimt.font">FontConfiguration</a>&nbsp;fontConfiguration)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code><a href="../../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">Bodier.</span><code><a href="../../cucadiagram/Bodier.html#getBody(net.sourceforge.plantuml.style.ISkinParam,boolean,boolean,net.sourceforge.plantuml.stereo.Stereotype,net.sourceforge.plantuml.style.Style,net.sourceforge.plantuml.klimt.font.FontConfiguration)" class="member-name-link">getBody</a><wbr>(<a href="../ISkinParam.html" title="interface in net.sourceforge.plantuml.style">ISkinParam</a>&nbsp;skinParam,
+<div class="col-second odd-row-color"><span class="type-name-label">BodierJSon.</span><code><a href="../../cucadiagram/BodierJSon.html#getBody(net.sourceforge.plantuml.style.ISkinParam,boolean,boolean,net.sourceforge.plantuml.stereo.Stereotype,net.sourceforge.plantuml.style.Style,net.sourceforge.plantuml.klimt.font.FontConfiguration)" class="member-name-link">getBody</a><wbr>(<a href="../ISkinParam.html" title="interface in net.sourceforge.plantuml.style">ISkinParam</a>&nbsp;skinParam,
  boolean&nbsp;showMethods,
  boolean&nbsp;showFields,
  <a href="../../stereo/Stereotype.html" title="class in net.sourceforge.plantuml.stereo">Stereotype</a>&nbsp;stereotype,
@@ -545,7 +563,7 @@ loadScripts(document, 'script');</script>
  <a href="../../klimt/font/FontConfiguration.html" title="class in net.sourceforge.plantuml.klimt.font">FontConfiguration</a>&nbsp;fontConfiguration)</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code><a href="../../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">BodierJSon.</span><code><a href="../../cucadiagram/BodierJSon.html#getBody(net.sourceforge.plantuml.style.ISkinParam,boolean,boolean,net.sourceforge.plantuml.stereo.Stereotype,net.sourceforge.plantuml.style.Style,net.sourceforge.plantuml.klimt.font.FontConfiguration)" class="member-name-link">getBody</a><wbr>(<a href="../ISkinParam.html" title="interface in net.sourceforge.plantuml.style">ISkinParam</a>&nbsp;skinParam,
+<div class="col-second even-row-color"><span class="type-name-label">BodierLikeClassOrObject.</span><code><a href="../../cucadiagram/BodierLikeClassOrObject.html#getBody(net.sourceforge.plantuml.style.ISkinParam,boolean,boolean,net.sourceforge.plantuml.stereo.Stereotype,net.sourceforge.plantuml.style.Style,net.sourceforge.plantuml.klimt.font.FontConfiguration)" class="member-name-link">getBody</a><wbr>(<a href="../ISkinParam.html" title="interface in net.sourceforge.plantuml.style">ISkinParam</a>&nbsp;skinParam,
  boolean&nbsp;showMethods,
  boolean&nbsp;showFields,
  <a href="../../stereo/Stereotype.html" title="class in net.sourceforge.plantuml.stereo">Stereotype</a>&nbsp;stereotype,
@@ -553,7 +571,7 @@ loadScripts(document, 'script');</script>
  <a href="../../klimt/font/FontConfiguration.html" title="class in net.sourceforge.plantuml.klimt.font">FontConfiguration</a>&nbsp;fontConfiguration)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code><a href="../../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">BodierLikeClassOrObject.</span><code><a href="../../cucadiagram/BodierLikeClassOrObject.html#getBody(net.sourceforge.plantuml.style.ISkinParam,boolean,boolean,net.sourceforge.plantuml.stereo.Stereotype,net.sourceforge.plantuml.style.Style,net.sourceforge.plantuml.klimt.font.FontConfiguration)" class="member-name-link">getBody</a><wbr>(<a href="../ISkinParam.html" title="interface in net.sourceforge.plantuml.style">ISkinParam</a>&nbsp;skinParam,
+<div class="col-second odd-row-color"><span class="type-name-label">BodierMap.</span><code><a href="../../cucadiagram/BodierMap.html#getBody(net.sourceforge.plantuml.style.ISkinParam,boolean,boolean,net.sourceforge.plantuml.stereo.Stereotype,net.sourceforge.plantuml.style.Style,net.sourceforge.plantuml.klimt.font.FontConfiguration)" class="member-name-link">getBody</a><wbr>(<a href="../ISkinParam.html" title="interface in net.sourceforge.plantuml.style">ISkinParam</a>&nbsp;skinParam,
  boolean&nbsp;showMethods,
  boolean&nbsp;showFields,
  <a href="../../stereo/Stereotype.html" title="class in net.sourceforge.plantuml.stereo">Stereotype</a>&nbsp;stereotype,
@@ -561,21 +579,13 @@ loadScripts(document, 'script');</script>
  <a href="../../klimt/font/FontConfiguration.html" title="class in net.sourceforge.plantuml.klimt.font">FontConfiguration</a>&nbsp;fontConfiguration)</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code><a href="../../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">BodierMap.</span><code><a href="../../cucadiagram/BodierMap.html#getBody(net.sourceforge.plantuml.style.ISkinParam,boolean,boolean,net.sourceforge.plantuml.stereo.Stereotype,net.sourceforge.plantuml.style.Style,net.sourceforge.plantuml.klimt.font.FontConfiguration)" class="member-name-link">getBody</a><wbr>(<a href="../ISkinParam.html" title="interface in net.sourceforge.plantuml.style">ISkinParam</a>&nbsp;skinParam,
+<div class="col-second even-row-color"><span class="type-name-label">BodierSimple.</span><code><a href="../../cucadiagram/BodierSimple.html#getBody(net.sourceforge.plantuml.style.ISkinParam,boolean,boolean,net.sourceforge.plantuml.stereo.Stereotype,net.sourceforge.plantuml.style.Style,net.sourceforge.plantuml.klimt.font.FontConfiguration)" class="member-name-link">getBody</a><wbr>(<a href="../ISkinParam.html" title="interface in net.sourceforge.plantuml.style">ISkinParam</a>&nbsp;skinParam,
  boolean&nbsp;showMethods,
  boolean&nbsp;showFields,
  <a href="../../stereo/Stereotype.html" title="class in net.sourceforge.plantuml.stereo">Stereotype</a>&nbsp;stereotype,
  <a href="../Style.html" title="class in net.sourceforge.plantuml.style">Style</a>&nbsp;style,
  <a href="../../klimt/font/FontConfiguration.html" title="class in net.sourceforge.plantuml.klimt.font">FontConfiguration</a>&nbsp;fontConfiguration)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="../../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">BodierSimple.</span><code><a href="../../cucadiagram/BodierSimple.html#getBody(net.sourceforge.plantuml.style.ISkinParam,boolean,boolean,net.sourceforge.plantuml.stereo.Stereotype,net.sourceforge.plantuml.style.Style,net.sourceforge.plantuml.klimt.font.FontConfiguration)" class="member-name-link">getBody</a><wbr>(<a href="../ISkinParam.html" title="interface in net.sourceforge.plantuml.style">ISkinParam</a>&nbsp;skinParam,
- boolean&nbsp;showMethods,
- boolean&nbsp;showFields,
- <a href="../../stereo/Stereotype.html" title="class in net.sourceforge.plantuml.stereo">Stereotype</a>&nbsp;stereotype,
- <a href="../Style.html" title="class in net.sourceforge.plantuml.style">Style</a>&nbsp;style,
- <a href="../../klimt/font/FontConfiguration.html" title="class in net.sourceforge.plantuml.klimt.font">FontConfiguration</a>&nbsp;fontConfiguration)</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 <div class="caption"><span>Constructors in <a href="../../cucadiagram/package-summary.html">net.sourceforge.plantuml.cucadiagram</a> with parameters of type <a href="../Style.html" title="class in net.sourceforge.plantuml.style">Style</a></span></div>
 <div class="summary-table three-column-summary">

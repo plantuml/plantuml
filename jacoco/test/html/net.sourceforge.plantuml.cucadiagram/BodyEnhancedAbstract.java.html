@@ -45,6 +45,7 @@ import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.TextBlockLineBefore;
 import net.sourceforge.plantuml.klimt.shape.TextBlockUtils;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinSimple;
 import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.Style;
@@ -58,44 +59,44 @@ public abstract class BodyEnhancedAbstract implements TextBlock {
 	protected TextBlock area;
 	private final Style style;
 
-<span class="fc" id="L61">	BodyEnhancedAbstract(HorizontalAlignment align, FontConfiguration titleConfig, Style style) {</span>
-<span class="fc" id="L62">		this.align = align;</span>
-<span class="fc" id="L63">		this.titleConfig = titleConfig;</span>
-<span class="fc" id="L64">		this.style = style;</span>
-<span class="fc" id="L65">	}</span>
+<span class="fc" id="L62">	BodyEnhancedAbstract(HorizontalAlignment align, FontConfiguration titleConfig, Style style) {</span>
+<span class="fc" id="L63">		this.align = align;</span>
+<span class="fc" id="L64">		this.titleConfig = titleConfig;</span>
+<span class="fc" id="L65">		this.style = style;</span>
+<span class="fc" id="L66">	}</span>
 
 	public static boolean isBlockSeparator(CharSequence cs) {
-<span class="fc" id="L68">		final String s = cs.toString();</span>
-<span class="pc bpc" id="L69" title="1 of 4 branches missed.">		if (s.startsWith(&quot;--&quot;) &amp;&amp; s.endsWith(&quot;--&quot;))</span>
-<span class="fc" id="L70">			return true;</span>
+<span class="fc" id="L69">		final String s = cs.toString();</span>
+<span class="pc bpc" id="L70" title="1 of 4 branches missed.">		if (s.startsWith(&quot;--&quot;) &amp;&amp; s.endsWith(&quot;--&quot;))</span>
+<span class="fc" id="L71">			return true;</span>
 
-<span class="fc bfc" id="L72" title="All 4 branches covered.">		if (s.startsWith(&quot;==&quot;) &amp;&amp; s.endsWith(&quot;==&quot;))</span>
-<span class="fc" id="L73">			return true;</span>
+<span class="fc bfc" id="L73" title="All 4 branches covered.">		if (s.startsWith(&quot;==&quot;) &amp;&amp; s.endsWith(&quot;==&quot;))</span>
+<span class="fc" id="L74">			return true;</span>
 
-<span class="pc bpc" id="L75" title="5 of 6 branches missed.">		if (s.startsWith(&quot;..&quot;) &amp;&amp; s.endsWith(&quot;..&quot;) &amp;&amp; s.equals(&quot;...&quot;) == false)</span>
-<span class="nc" id="L76">			return true;</span>
+<span class="pc bpc" id="L76" title="2 of 6 branches missed.">		if (s.startsWith(&quot;..&quot;) &amp;&amp; s.endsWith(&quot;..&quot;) &amp;&amp; s.equals(&quot;...&quot;) == false)</span>
+<span class="fc" id="L77">			return true;</span>
 
-<span class="pc bpc" id="L78" title="3 of 4 branches missed.">		if (s.startsWith(&quot;__&quot;) &amp;&amp; s.endsWith(&quot;__&quot;))</span>
-<span class="nc" id="L79">			return true;</span>
+<span class="pc bpc" id="L79" title="3 of 4 branches missed.">		if (s.startsWith(&quot;__&quot;) &amp;&amp; s.endsWith(&quot;__&quot;))</span>
+<span class="nc" id="L80">			return true;</span>
 
-<span class="fc" id="L81">		return false;</span>
+<span class="fc" id="L82">		return false;</span>
 	}
 
 	@Fast
 	public final XDimension2D calculateDimension(StringBounder stringBounder) {
-<span class="fc" id="L86">		return getArea(stringBounder).calculateDimension(stringBounder);</span>
+<span class="fc" id="L87">		return getArea(stringBounder).calculateDimension(stringBounder);</span>
 	}
 
 	final public void drawU(UGraphic ug) {
-<span class="fc" id="L90">		getArea(ug.getStringBounder()).drawU(ug);</span>
-<span class="fc" id="L91">	}</span>
+<span class="fc" id="L91">		getArea(ug.getStringBounder()).drawU(ug);</span>
+<span class="fc" id="L92">	}</span>
 
 	final protected TextBlock getTitle(String s, ISkinSimple spriteContainer) {
-<span class="fc bfc" id="L94" title="All 2 branches covered.">		if (s.length() &lt;= 4)</span>
-<span class="fc" id="L95">			return null;</span>
+<span class="fc bfc" id="L95" title="All 2 branches covered.">		if (s.length() &lt;= 4)</span>
+<span class="fc" id="L96">			return null;</span>
 
-<span class="fc" id="L97">		s = StringUtils.trin(s.substring(2, s.length() - 2));</span>
-<span class="fc" id="L98">		return Display.getWithNewlines(spriteContainer.getPragma(), s).create(titleConfig, HorizontalAlignment.LEFT,</span>
+<span class="fc" id="L98">		s = StringUtils.trin(s.substring(2, s.length() - 2));</span>
+<span class="fc" id="L99">		return Display.getWithNewlines(spriteContainer.getPragma(), s).create(titleConfig, HorizontalAlignment.LEFT,</span>
 				spriteContainer);
 	}
 
@@ -104,26 +105,55 @@ public abstract class BodyEnhancedAbstract implements TextBlock {
 	abstract protected double getMarginX();
 
 	final protected TextBlock decorate(TextBlock block, char separator, TextBlock title, StringBounder stringBounder) {
-<span class="fc" id="L107">		final double marginX = getMarginX();</span>
-<span class="fc bfc" id="L108" title="All 2 branches covered.">		if (separator == 0)</span>
-<span class="fc" id="L109">			return TextBlockUtils.withMargin(block, marginX, 0);</span>
+<span class="fc" id="L108">		final double marginX = getMarginX();</span>
+<span class="fc bfc" id="L109" title="All 2 branches covered.">		if (separator == 0)</span>
+<span class="fc" id="L110">			return TextBlockUtils.withMargin(block, marginX, 0);</span>
 
-<span class="fc bfc" id="L111" title="All 2 branches covered.">		if (title == null)</span>
-<span class="fc" id="L112">			return new TextBlockLineBefore(getDefaultThickness(), TextBlockUtils.withMargin(block, marginX, 4),</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">		if (title == null)</span>
+<span class="fc" id="L113">			return new TextBlockLineBefore(getDefaultThickness(), TextBlockUtils.withMargin(block, marginX, 4),</span>
 					separator);
 
-<span class="fc" id="L115">		final XDimension2D dimTitle = title.calculateDimension(stringBounder);</span>
-<span class="fc" id="L116">		final TextBlock raw = new TextBlockLineBefore(getDefaultThickness(),</span>
-<span class="fc" id="L117">				TextBlockUtils.withMargin(block, marginX, 6, dimTitle.getHeight() / 2, 4), separator, title);</span>
-<span class="fc" id="L118">		return TextBlockUtils.withMargin(raw, 0, 0, dimTitle.getHeight() / 2, 0);</span>
+<span class="fc" id="L116">		final XDimension2D dimTitle = title.calculateDimension(stringBounder);</span>
+<span class="fc" id="L117">		final TextBlock raw = new TextBlockLineBefore(getDefaultThickness(),</span>
+<span class="fc" id="L118">				TextBlockUtils.withMargin(block, marginX, 6, dimTitle.getHeight() / 2, 4), separator, title);</span>
+<span class="fc" id="L119">		return TextBlockUtils.withMargin(raw, 0, 0, dimTitle.getHeight() / 2, 0);</span>
+	}
+
+	/**
+	 * Same as {@link #decorate(TextBlock, char, TextBlock, StringBounder)}, but the
+	 * space between the block and its separator line (or the sides of the box) is
+	 * the given padding, typically the Padding of a style (issue #2622). With a
+	 * padding of 4 above and below and 6 on each side, this draws what the
+	 * historical constants draw when getMarginX() is 6 (under a titled separator,
+	 * as long as the title is at least 8 px tall).
+	 *
+	 * Under a titled separator, the title, centered on the line, already takes half
+	 * its height below it: the block starts at the larger of that half height and
+	 * the top padding, so that a small padding never puts the text under the title.
+	 */
+	final protected TextBlock decorate(TextBlock block, char separator, TextBlock title, StringBounder stringBounder,
+			ClockwiseTopRightBottomLeft padding) {
+<span class="pc bpc" id="L136" title="1 of 2 branches missed.">		if (separator == 0)</span>
+<span class="nc" id="L137">			return TextBlockUtils.withMargin(block, padding.getLeft(), padding.getRight(), 0, 0);</span>
+
+<span class="fc bfc" id="L139" title="All 2 branches covered.">		if (title == null)</span>
+<span class="fc" id="L140">			return new TextBlockLineBefore(getDefaultThickness(), TextBlockUtils.withMargin(block, padding),</span>
+					separator);
+
+<span class="fc" id="L143">		final XDimension2D dimTitle = title.calculateDimension(stringBounder);</span>
+<span class="fc" id="L144">		final double top = Math.max(dimTitle.getHeight() / 2, padding.getTop());</span>
+<span class="fc" id="L145">		final TextBlock raw = new TextBlockLineBefore(getDefaultThickness(),</span>
+<span class="fc" id="L146">				TextBlockUtils.withMargin(block, padding.getLeft(), padding.getRight(), top, padding.getBottom()),</span>
+				separator, title);
+<span class="fc" id="L148">		return TextBlockUtils.withMargin(raw, 0, 0, dimTitle.getHeight() / 2, 0);</span>
 	}
 
 	final protected double getDefaultThickness() {
-<span class="fc" id="L122">		return style.value(PName.LineThickness).asDouble();</span>
+<span class="fc" id="L152">		return style.value(PName.LineThickness).asDouble();</span>
 	}
 
 	public final Style getStyle() {
-<span class="fc" id="L126">		return style;</span>
+<span class="fc" id="L156">		return style;</span>
 	}
 
 }

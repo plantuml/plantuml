@@ -63,22 +63,28 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color"><a href="#net.sourceforge.plantuml.core">net.sourceforge.plantuml.core</a></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><a href="#net.sourceforge.plantuml.flowdiagram">net.sourceforge.plantuml.flowdiagram</a></div>
+<div class="col-first odd-row-color"><a href="#net.sourceforge.plantuml.cucadiagram">net.sourceforge.plantuml.cucadiagram</a></div>
 <div class="col-last odd-row-color">
+<div class="block">Provides classes used to manage PlantUML Class-UseCase-Activity (CUCA) Diagram.</div>
+</div>
+<div class="col-first even-row-color"><a href="#net.sourceforge.plantuml.flowdiagram">net.sourceforge.plantuml.flowdiagram</a></div>
+<div class="col-last even-row-color">
 <div class="block">Provides classes used to manage 
  <a href="http://alphadoc.plantuml.com/doc/markdown/en/flow-diagram" target="_top">
  Flow Diagram</a>.</div>
 </div>
-<div class="col-first even-row-color"><a href="#net.sourceforge.plantuml.gantt">net.sourceforge.plantuml.gantt</a></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><a href="#net.sourceforge.plantuml.gantt">net.sourceforge.plantuml.gantt</a></div>
+<div class="col-last odd-row-color">
 <div class="block">Provides classes used to manage
  <a href="https://plantuml.com/gantt-diagram" target="_top"> Gantt
  Diagram</a>.</div>
 </div>
-<div class="col-first odd-row-color"><a href="#net.sourceforge.plantuml.help">net.sourceforge.plantuml.help</a></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><a href="#net.sourceforge.plantuml.help">net.sourceforge.plantuml.help</a></div>
+<div class="col-last even-row-color">
 <div class="block">Provides classes used to manage Help list.</div>
 </div>
+<div class="col-first odd-row-color"><a href="#net.sourceforge.plantuml.klimt">net.sourceforge.plantuml.klimt</a></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><a href="#net.sourceforge.plantuml.klimt.creole">net.sourceforge.plantuml.klimt.creole</a></div>
 <div class="col-last even-row-color">
 <div class="block">Provides classes used to manage 
@@ -130,6 +136,12 @@ loadScripts(document, 'script');</script>
 <div class="block">Provides classes used to manage 
  <a href="https://plantuml.com/style-evolution" target="_top">
  Style</a>.</div>
+</div>
+<div class="col-first even-row-color"><a href="#net.sourceforge.plantuml.svek">net.sourceforge.plantuml.svek</a></div>
+<div class="col-last even-row-color">
+<div class="block">Provides classes used to manage 
+ <a href="https://plantuml.com/svek" target="_top">
+ PlantUML Svek Architecture</a>.</div>
 </div>
 </div>
 <section class="class-uses">
@@ -186,6 +198,55 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="net.sourceforge.plantuml.cucadiagram">
+<h2>Uses of <a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a> in <a href="../../cucadiagram/package-summary.html">net.sourceforge.plantuml.cucadiagram</a></h2>
+<div class="caption"><span>Methods in <a href="../../cucadiagram/package-summary.html">net.sourceforge.plantuml.cucadiagram</a> with parameters of type <a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">MethodsOrFieldsArea.</span><code><a href="../../cucadiagram/MethodsOrFieldsArea.html#asBlockMemberImpl(net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft)" class="member-name-link">asBlockMemberImpl</a><wbr>(<a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a>&nbsp;padding)</code></div>
+<div class="col-last even-row-color">
+<div class="block">This compartment under its separator line, padded by <code>padding</code>, or by the
+ historical 6 beside and 4 above and below when it is null (issue #2622).</div>
+</div>
+<div class="col-first odd-row-color"><code>protected final <a href="../../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">BodyEnhancedAbstract.</span><code><a href="../../cucadiagram/BodyEnhancedAbstract.html#decorate(net.sourceforge.plantuml.klimt.shape.TextBlock,char,net.sourceforge.plantuml.klimt.shape.TextBlock,net.sourceforge.plantuml.klimt.font.StringBounder,net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft)" class="member-name-link">decorate</a><wbr>(<a href="../../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>&nbsp;block,
+ char&nbsp;separator,
+ <a href="../../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>&nbsp;title,
+ <a href="../../klimt/font/StringBounder.html" title="interface in net.sourceforge.plantuml.klimt.font">StringBounder</a>&nbsp;stringBounder,
+ <a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a>&nbsp;padding)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Same as <a href="../../cucadiagram/BodyEnhancedAbstract.html#decorate(net.sourceforge.plantuml.klimt.shape.TextBlock,char,net.sourceforge.plantuml.klimt.shape.TextBlock,net.sourceforge.plantuml.klimt.font.StringBounder)"><code>BodyEnhancedAbstract.decorate(TextBlock, char, TextBlock, StringBounder)</code></a>, but the
+ space between the block and its separator line (or the sides of the box) is
+ the given padding, typically the Padding of a style (issue #2622).</div>
+</div>
+</div>
+<div class="caption"><span>Constructors in <a href="../../cucadiagram/package-summary.html">net.sourceforge.plantuml.cucadiagram</a> with parameters of type <a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier</div>
+<div class="table-header col-second">Constructor</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../cucadiagram/TextBlockCucaJSon.html#%3Cinit%3E(net.sourceforge.plantuml.klimt.font.FontConfiguration,net.sourceforge.plantuml.style.ISkinParam,net.sourceforge.plantuml.json.JsonValue,net.sourceforge.plantuml.klimt.LineBreakStrategy,net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft)" class="member-name-link">TextBlockCucaJSon</a><wbr>(<a href="../../klimt/font/FontConfiguration.html" title="class in net.sourceforge.plantuml.klimt.font">FontConfiguration</a>&nbsp;fontConfiguration,
+ <a href="../ISkinParam.html" title="interface in net.sourceforge.plantuml.style">ISkinParam</a>&nbsp;skinParam,
+ <a href="../../json/JsonValue.html" title="class in net.sourceforge.plantuml.json">JsonValue</a>&nbsp;json,
+ <a href="../../klimt/LineBreakStrategy.html" title="class in net.sourceforge.plantuml.klimt">LineBreakStrategy</a>&nbsp;wordWrap,
+ <a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a>&nbsp;padding)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="../../cucadiagram/TextBlockMap.html#%3Cinit%3E(net.sourceforge.plantuml.klimt.font.FontConfiguration,net.sourceforge.plantuml.style.ISkinParam,java.util.Map,net.sourceforge.plantuml.klimt.LineBreakStrategy,net.sourceforge.plantuml.klimt.geom.HorizontalAlignment,net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft)" class="member-name-link">TextBlockMap</a><wbr>(<a href="../../klimt/font/FontConfiguration.html" title="class in net.sourceforge.plantuml.klimt.font">FontConfiguration</a>&nbsp;fontConfiguration,
+ <a href="../ISkinParam.html" title="interface in net.sourceforge.plantuml.style">ISkinParam</a>&nbsp;skinParam,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;map,
+ <a href="../../klimt/LineBreakStrategy.html" title="class in net.sourceforge.plantuml.klimt">LineBreakStrategy</a>&nbsp;wordWrap,
+ <a href="../../klimt/geom/HorizontalAlignment.html" title="enum class in net.sourceforge.plantuml.klimt.geom">HorizontalAlignment</a>&nbsp;horizontalAlignment,
+ <a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a>&nbsp;padding)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="net.sourceforge.plantuml.flowdiagram">
 <h2>Uses of <a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a> in <a href="../../flowdiagram/package-summary.html">net.sourceforge.plantuml.flowdiagram</a></h2>
 <div class="caption"><span>Methods in <a href="../../flowdiagram/package-summary.html">net.sourceforge.plantuml.flowdiagram</a> that return <a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></span></div>
@@ -223,6 +284,29 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code><a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></code></div>
 <div class="col-second even-row-color"><span class="type-name-label">Help.</span><code><a href="../../help/Help.html#getDefaultMargins()" class="member-name-link">getDefaultMargins</a>()</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="net.sourceforge.plantuml.klimt">
+<h2>Uses of <a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a> in <a href="../../klimt/package-summary.html">net.sourceforge.plantuml.klimt</a></h2>
+<div class="caption"><span>Methods in <a href="../../klimt/package-summary.html">net.sourceforge.plantuml.klimt</a> that return <a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Fashion.</span><code><a href="../../klimt/Fashion.html#getPadding()" class="member-name-link">getPadding</a>()</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+</div>
+<div class="caption"><span>Methods in <a href="../../klimt/package-summary.html">net.sourceforge.plantuml.klimt</a> with parameters of type <a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../../klimt/Fashion.html" title="class in net.sourceforge.plantuml.klimt">Fashion</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Fashion.</span><code><a href="../../klimt/Fashion.html#withPadding(net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft)" class="member-name-link">withPadding</a><wbr>(<a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a>&nbsp;padding)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
@@ -466,11 +550,24 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color"><span class="type-name-label">Style.</span><code><a href="../Style.html#getMargin()" class="member-name-link">getMargin</a>()</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code><a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">ISkinSimple.</span><code><a href="../ISkinSimple.html#getPadding()" class="member-name-link">getPadding</a>()</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Style.</span><code><a href="../Style.html#getMarginNotFromRoot(net.sourceforge.plantuml.style.StyleBuilder)" class="member-name-link">getMarginNotFromRoot</a><wbr>(<a href="../StyleBuilder.html" title="class in net.sourceforge.plantuml.style">StyleBuilder</a>&nbsp;styleBuilder)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">The Margin counterpart of <a href="../Style.html#getPaddingNotFromRoot(net.sourceforge.plantuml.style.StyleBuilder)"><code>Style.getPaddingNotFromRoot(StyleBuilder)</code></a>: this
+ style's Margin, or null when no selector declares one or when the one that
+ wins is the global "root { Margin ...</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ISkinSimple.</span><code><a href="../ISkinSimple.html#getPadding()" class="member-name-link">getPadding</a>()</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code><a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Style.</span><code><a href="../Style.html#getPadding()" class="member-name-link">getPadding</a>()</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code><a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">Style.</span><code><a href="../Style.html#getPadding()" class="member-name-link">getPadding</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-second even-row-color"><span class="type-name-label">Style.</span><code><a href="../Style.html#getPaddingNotFromRoot(net.sourceforge.plantuml.style.StyleBuilder)" class="member-name-link">getPaddingNotFromRoot</a><wbr>(<a href="../StyleBuilder.html" title="class in net.sourceforge.plantuml.style">StyleBuilder</a>&nbsp;styleBuilder)</code></div>
+<div class="col-last even-row-color">
+<div class="block">This style's Padding for a box whose spacing predates style padding (a class,
+ the fields of an object), or null for "keep the historical spacing".</div>
+</div>
 <div class="col-first odd-row-color"><code><a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">ISkinParam.</span><code><a href="../ISkinParam.html#getPaddingTOBEREMOVED(net.sourceforge.plantuml.skin.PaddingParam)" class="member-name-link">getPaddingTOBEREMOVED</a><wbr>(<a href="../../skin/PaddingParam.html" title="enum class in net.sourceforge.plantuml.skin">PaddingParam</a>&nbsp;param)</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
@@ -499,6 +596,60 @@ loadScripts(document, 'script');</script>
  double&nbsp;bottom,
  double&nbsp;left)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="net.sourceforge.plantuml.svek">
+<h2>Uses of <a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a> in <a href="../../svek/package-summary.html">net.sourceforge.plantuml.svek</a></h2>
+<div class="caption"><span>Methods in <a href="../../svek/package-summary.html">net.sourceforge.plantuml.svek</a> that return <a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code><a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">CompositeStatePadding.</span><code><a href="../../svek/CompositeStatePadding.html#getBody()" class="member-name-link">getBody</a>()</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code><a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Cluster.</span><code><a href="../../svek/Cluster.html#getStylePadding()" class="member-name-link">getStylePadding</a>()</code></div>
+<div class="col-last odd-row-color">
+<div class="block">The style Padding of this cluster (issue #2622), or null to leave the room
+ around its content to the layout, as it has always been: a cluster drawn as
+ swimlanes, with entry or exit points, or under the kermor pragma keeps it
+ too.</div>
+</div>
+</div>
+<div class="caption"><span>Methods in <a href="../../svek/package-summary.html">net.sourceforge.plantuml.svek</a> with parameters of type <a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static <a href="../../svek/ClusterPadding.html" title="class in net.sourceforge.plantuml.svek">ClusterPadding</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ClusterPadding.</span><code><a href="../../svek/ClusterPadding.html#create(net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft,int,boolean,int,int,double)" class="member-name-link">create</a><wbr>(<a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a>&nbsp;padding,
+ int&nbsp;innerMargin,
+ boolean&nbsp;withLabel,
+ int&nbsp;labelWidth,
+ int&nbsp;labelHeight,
+ double&nbsp;header)</code></div>
+<div class="col-last even-row-color">
+<div class="block">What to ask the layout for.</div>
+</div>
+</div>
+<div class="caption"><span>Constructors in <a href="../../svek/package-summary.html">net.sourceforge.plantuml.svek</a> with parameters of type <a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier</div>
+<div class="table-header col-second">Constructor</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="../../svek/HeaderLayout.html#%3Cinit%3E(net.sourceforge.plantuml.klimt.shape.TextBlock,net.sourceforge.plantuml.klimt.shape.TextBlock,net.sourceforge.plantuml.klimt.shape.TextBlock,net.sourceforge.plantuml.klimt.shape.TextBlock,net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft)" class="member-name-link">HeaderLayout</a><wbr>(<a href="../../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>&nbsp;circledCharacter,
+ <a href="../../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>&nbsp;stereo,
+ <a href="../../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>&nbsp;name,
+ <a href="../../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>&nbsp;generic,
+ <a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a>&nbsp;padding)</code></div>
+<div class="col-last even-row-color">
+<div class="block">With a null padding, the historical layout: each block comes with its own
+ margins, and 10 is added to the height of the text.</div>
+</div>
 </div>
 </section>
 </li>

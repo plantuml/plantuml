@@ -55,6 +55,7 @@ import net.sourceforge.plantuml.klimt.geom.XRectangle2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.TextBlockUtils;
 import net.sourceforge.plantuml.klimt.shape.TextBlockVertical;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.Style;
@@ -69,177 +70,188 @@ public class BodyEnhanced1 extends BodyEnhancedAbstract implements TextBlock, Wi
 
 	private final ISkinParam skinParam;
 	private final boolean lineFirst;
-<span class="fc" id="L72">	private final List&lt;Url&gt; urls = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L73">	private final List&lt;Url&gt; urls = new ArrayList&lt;&gt;();</span>
 
 	private final Entity entity;
 	private final boolean inEllipse;
 	private final Style style;
 
+	/**
+	 * The space around each block of the body, inside its separator lines, when
+	 * it comes from a style (an object, issue #2622). Null keeps the historical
+	 * spacing of every other body: 4 above and below, getMarginX() on the sides.
+	 */
+	private final ClockwiseTopRightBottomLeft stylePadding;
+
 	BodyEnhanced1(HorizontalAlignment align, List&lt;CharSequence&gt; rawBody, ISkinParam skinParam, Entity entity,
-			Style style) {
-<span class="fc" id="L80">		super(align, style.getFontConfiguration(skinParam.getIHtmlColorSet(), entity.getColors()), style);</span>
-<span class="fc" id="L81">		this.style = style;</span>
-<span class="fc" id="L82">		this.rawBody2 = Display.create(rawBody);</span>
+			Style style, ClockwiseTopRightBottomLeft stylePadding) {
+<span class="fc" id="L88">		super(align, style.getFontConfiguration(skinParam.getIHtmlColorSet(), entity.getColors()), style);</span>
+<span class="fc" id="L89">		this.style = style;</span>
+<span class="fc" id="L90">		this.stylePadding = stylePadding;</span>
+<span class="fc" id="L91">		this.rawBody2 = Display.create(rawBody);</span>
 
-<span class="fc" id="L84">		this.skinParam = skinParam;</span>
+<span class="fc" id="L93">		this.skinParam = skinParam;</span>
 
-<span class="fc" id="L86">		this.lineFirst = true;</span>
+<span class="fc" id="L95">		this.lineFirst = true;</span>
 
-<span class="fc" id="L88">		this.entity = entity;</span>
-<span class="fc" id="L89">		this.inEllipse = false;</span>
-<span class="fc" id="L90">	}</span>
+<span class="fc" id="L97">		this.entity = entity;</span>
+<span class="fc" id="L98">		this.inEllipse = false;</span>
+<span class="fc" id="L99">	}</span>
 
 	BodyEnhanced1(HorizontalAlignment align, Display display, ISkinParam skinParam, Entity entity, Style style) {
-<span class="fc" id="L93">		super(align, style.getFontConfiguration(skinParam.getIHtmlColorSet(), entity.getColors()), style);</span>
+<span class="fc" id="L102">		super(align, style.getFontConfiguration(skinParam.getIHtmlColorSet(), entity.getColors()), style);</span>
 
-<span class="fc" id="L95">		this.style = style;</span>
-<span class="fc" id="L96">		this.entity = entity;</span>
+<span class="fc" id="L104">		this.style = style;</span>
+<span class="fc" id="L105">		this.stylePadding = null;</span>
+<span class="fc" id="L106">		this.entity = entity;</span>
 
-<span class="fc" id="L98">		this.skinParam = skinParam;</span>
+<span class="fc" id="L108">		this.skinParam = skinParam;</span>
 
-<span class="fc" id="L100">		this.lineFirst = false;</span>
+<span class="fc" id="L110">		this.lineFirst = false;</span>
 
-<span class="fc" id="L102">		final LeafType leafType = entity.getLeafType();</span>
-<span class="pc bpc" id="L103" title="1 of 4 branches missed.">		this.inEllipse = leafType == LeafType.USECASE || leafType == LeafType.USECASE_BUSINESS;</span>
+<span class="fc" id="L112">		final LeafType leafType = entity.getLeafType();</span>
+<span class="pc bpc" id="L113" title="1 of 4 branches missed.">		this.inEllipse = leafType == LeafType.USECASE || leafType == LeafType.USECASE_BUSINESS;</span>
 
-<span class="pc bpc" id="L105" title="2 of 6 branches missed.">		if (inEllipse &amp;&amp; display.size() &gt; 0 &amp;&amp; isBlockSeparator(display.get(0).toString()))</span>
-<span class="nc" id="L106">			display = display.add(&quot;&quot;);</span>
+<span class="pc bpc" id="L115" title="2 of 6 branches missed.">		if (inEllipse &amp;&amp; display.size() &gt; 0 &amp;&amp; isBlockSeparator(display.get(0).toString()))</span>
+<span class="nc" id="L116">			display = display.add(&quot;&quot;);</span>
 
-<span class="fc" id="L108">		this.rawBody2 = display;</span>
+<span class="fc" id="L118">		this.rawBody2 = display;</span>
 
-<span class="fc" id="L110">	}</span>
+<span class="fc" id="L120">	}</span>
 
 	@Override
 	protected double getMarginX() {
-<span class="fc" id="L114">		return 6;</span>
+<span class="fc" id="L124">		return 6;</span>
 	}
 
 	private static boolean isTreeOrTable(CharSequence s) {
-<span class="fc" id="L118">		s = StringUtils.trim2(s);</span>
-<span class="pc bpc" id="L119" title="2 of 4 branches missed.">		return Parser.isTreeStart(s) || CreoleParser.isTableLine(s);</span>
+<span class="fc" id="L128">		s = StringUtils.trim2(s);</span>
+<span class="pc bpc" id="L129" title="2 of 4 branches missed.">		return Parser.isTreeStart(s) || CreoleParser.isTableLine(s);</span>
 	}
 
 	@Override
 	final protected TextBlock getArea(StringBounder stringBounder) {
-<span class="fc bfc" id="L124" title="All 2 branches covered.">		if (area != null)</span>
-<span class="fc" id="L125">			return area;</span>
+<span class="fc bfc" id="L134" title="All 2 branches covered.">		if (area != null)</span>
+<span class="fc" id="L135">			return area;</span>
 
-<span class="fc" id="L127">		urls.clear();</span>
-<span class="fc" id="L128">		final List&lt;TextBlock&gt; blocks = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L137">		urls.clear();</span>
+<span class="fc" id="L138">		final List&lt;TextBlock&gt; blocks = new ArrayList&lt;&gt;();</span>
 
-<span class="fc bfc" id="L130" title="All 2 branches covered.">		char separator = lineFirst ? '_' : 0;</span>
-<span class="fc" id="L131">		TextBlock title = null;</span>
-<span class="fc" id="L132">		Display display = null;</span>
-<span class="fc bfc" id="L133" title="All 2 branches covered.">		for (ListIterator&lt;CharSequence&gt; it = rawBody2.iterator(); it.hasNext();) {</span>
-<span class="fc" id="L134">			final CharSequence cs = it.next();</span>
-<span class="fc" id="L135">			final String s = cs.toString();</span>
-<span class="fc bfc" id="L136" title="All 2 branches covered.">			if (isBlockSeparator(s)) {</span>
-<span class="pc bpc" id="L137" title="1 of 2 branches missed.">				if (display == null)</span>
-<span class="nc" id="L138">					display = Display.empty();</span>
-<span class="fc" id="L139">				blocks.add(buildTextBlock(display, separator, title, stringBounder));</span>
-<span class="fc" id="L140">				separator = s.charAt(0);</span>
-<span class="fc" id="L141">				title = getTitle(s, skinParam);</span>
-<span class="fc" id="L142">				display = null;</span>
-<span class="pc bpc" id="L143" title="1 of 2 branches missed.">			} else if (isTreeOrTable(s)) {</span>
-<span class="nc" id="L144">				final boolean isTable = CreoleParser.isTableLine(s);</span>
-<span class="nc bnc" id="L145" title="All 2 branches missed.">				if (display == null)</span>
-<span class="nc" id="L146">					display = Display.empty();</span>
-<span class="nc" id="L147">				blocks.add(buildTextBlock(display, separator, title, stringBounder));</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">		char separator = lineFirst ? '_' : 0;</span>
+<span class="fc" id="L141">		TextBlock title = null;</span>
+<span class="fc" id="L142">		Display display = null;</span>
+<span class="fc bfc" id="L143" title="All 2 branches covered.">		for (ListIterator&lt;CharSequence&gt; it = rawBody2.iterator(); it.hasNext();) {</span>
+<span class="fc" id="L144">			final CharSequence cs = it.next();</span>
+<span class="fc" id="L145">			final String s = cs.toString();</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">			if (isBlockSeparator(s)) {</span>
+<span class="pc bpc" id="L147" title="1 of 2 branches missed.">				if (display == null)</span>
+<span class="nc" id="L148">					display = Display.empty();</span>
+<span class="fc" id="L149">				blocks.add(buildTextBlock(display, separator, title, stringBounder));</span>
+<span class="fc" id="L150">				separator = s.charAt(0);</span>
+<span class="fc" id="L151">				title = getTitle(s, skinParam);</span>
+<span class="fc" id="L152">				display = null;</span>
+<span class="pc bpc" id="L153" title="1 of 2 branches missed.">			} else if (isTreeOrTable(s)) {</span>
+<span class="nc" id="L154">				final boolean isTable = CreoleParser.isTableLine(s);</span>
+<span class="nc bnc" id="L155" title="All 2 branches missed.">				if (display == null)</span>
+<span class="nc" id="L156">					display = Display.empty();</span>
+<span class="nc" id="L157">				blocks.add(buildTextBlock(display, separator, title, stringBounder));</span>
 
-<span class="nc" id="L149">				separator = 0;</span>
-<span class="nc" id="L150">				title = null;</span>
-<span class="nc" id="L151">				display = null;</span>
-<span class="nc" id="L152">				final List&lt;CharSequence&gt; allTree = buildTreeOrTable(s, it);</span>
-<span class="nc" id="L153">				final FontConfiguration fontConfiguration = style.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
-<span class="nc" id="L154">				TextBlock block = Display.create(allTree).create7(fontConfiguration, align, skinParam, CreoleMode.FULL);</span>
-<span class="nc bnc" id="L155" title="All 2 branches missed.">				if (isTable)</span>
-<span class="nc" id="L156">					block = TextBlockUtils.withMargin(block, 10, 10, 0, 5);</span>
+<span class="nc" id="L159">				separator = 0;</span>
+<span class="nc" id="L160">				title = null;</span>
+<span class="nc" id="L161">				display = null;</span>
+<span class="nc" id="L162">				final List&lt;CharSequence&gt; allTree = buildTreeOrTable(s, it);</span>
+<span class="nc" id="L163">				final FontConfiguration fontConfiguration = style.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
+<span class="nc" id="L164">				TextBlock block = Display.create(allTree).create7(fontConfiguration, align, skinParam, CreoleMode.FULL);</span>
+<span class="nc bnc" id="L165" title="All 2 branches missed.">				if (isTable)</span>
+<span class="nc" id="L166">					block = TextBlockUtils.withMargin(block, 10, 10, 0, 5);</span>
 
-<span class="nc" id="L158">				blocks.add(block);</span>
-<span class="nc" id="L159">			} else {</span>
-<span class="fc bfc" id="L160" title="All 2 branches covered.">				if (display == null)</span>
-<span class="fc" id="L161">					display = Display.empty();</span>
-<span class="fc" id="L162">				display = display.add(cs);</span>
-<span class="pc bpc" id="L163" title="1 of 4 branches missed.">				if (cs instanceof Member &amp;&amp; ((Member) cs).getUrl() != null)</span>
-<span class="nc" id="L164">					urls.add(((Member) cs).getUrl());</span>
+<span class="nc" id="L168">				blocks.add(block);</span>
+<span class="nc" id="L169">			} else {</span>
+<span class="fc bfc" id="L170" title="All 2 branches covered.">				if (display == null)</span>
+<span class="fc" id="L171">					display = Display.empty();</span>
+<span class="fc" id="L172">				display = display.add(cs);</span>
+<span class="pc bpc" id="L173" title="1 of 4 branches missed.">				if (cs instanceof Member &amp;&amp; ((Member) cs).getUrl() != null)</span>
+<span class="nc" id="L174">					urls.add(((Member) cs).getUrl());</span>
 
 			}
 //			}
-<span class="fc" id="L168">		}</span>
+<span class="fc" id="L178">		}</span>
 
-<span class="pc bpc" id="L170" title="1 of 2 branches missed.">		if (display == null)</span>
-<span class="nc" id="L171">			display = Display.empty();</span>
-<span class="pc bpc" id="L172" title="3 of 4 branches missed.">		if (inEllipse &amp;&amp; display.size() == 0)</span>
-<span class="nc" id="L173">			display = display.add(&quot;&quot;);</span>
+<span class="pc bpc" id="L180" title="1 of 2 branches missed.">		if (display == null)</span>
+<span class="nc" id="L181">			display = Display.empty();</span>
+<span class="pc bpc" id="L182" title="3 of 4 branches missed.">		if (inEllipse &amp;&amp; display.size() == 0)</span>
+<span class="nc" id="L183">			display = display.add(&quot;&quot;);</span>
 
-<span class="fc" id="L175">		blocks.add(buildTextBlock(display, separator, title, stringBounder));</span>
+<span class="fc" id="L185">		blocks.add(buildTextBlock(display, separator, title, stringBounder));</span>
 
-<span class="fc bfc" id="L177" title="All 2 branches covered.">		if (blocks.size() == 1)</span>
-<span class="fc" id="L178">			this.area = blocks.get(0);</span>
+<span class="fc bfc" id="L187" title="All 2 branches covered.">		if (blocks.size() == 1)</span>
+<span class="fc" id="L188">			this.area = blocks.get(0);</span>
 		else
-<span class="fc" id="L180">			this.area = new TextBlockVertical(blocks, align);</span>
+<span class="fc" id="L190">			this.area = new TextBlockVertical(blocks, align);</span>
 
-<span class="fc" id="L182">		final double minClassWidth = style.value(PName.MinimumWidth).asDouble();</span>
-<span class="pc bpc" id="L183" title="1 of 2 branches missed.">		if (minClassWidth &gt; 0)</span>
-<span class="nc" id="L184">			this.area = TextBlockUtils.withMinWidth(this.area, minClassWidth, align);</span>
+<span class="fc" id="L192">		final double minClassWidth = style.value(PName.MinimumWidth).asDouble();</span>
+<span class="pc bpc" id="L193" title="1 of 2 branches missed.">		if (minClassWidth &gt; 0)</span>
+<span class="nc" id="L194">			this.area = TextBlockUtils.withMinWidth(this.area, minClassWidth, align);</span>
 
-<span class="fc" id="L186">		return area;</span>
+<span class="fc" id="L196">		return area;</span>
 	}
 
 	private TextBlock buildTextBlock(Display display, char separator, TextBlock title, StringBounder stringBounder) {
 		// TextBlock result = display.create9(titleConfig, align, skinParam,
 		// LineBreakStrategy.NONE);
-<span class="fc" id="L192">		TextBlock result = new MethodsOrFieldsArea(display, skinParam, align, entity, style);</span>
-<span class="fc" id="L193">		result = decorate(result, separator, title, stringBounder);</span>
-<span class="fc" id="L194">		return result;</span>
+<span class="fc" id="L202">		final TextBlock result = new MethodsOrFieldsArea(display, skinParam, align, entity, style);</span>
+<span class="fc bfc" id="L203" title="All 2 branches covered.">		if (stylePadding == null)</span>
+<span class="fc" id="L204">			return decorate(result, separator, title, stringBounder);</span>
+
+<span class="fc" id="L206">		return decorate(result, separator, title, stringBounder, stylePadding);</span>
 	}
 
-<span class="fc" id="L197">	private static final Pattern p = Pattern.compile(&quot;^(\\s+)&quot;);</span>
+<span class="fc" id="L209">	private static final Pattern p = Pattern.compile(&quot;^(\\s+)&quot;);</span>
 	
 	private static List&lt;CharSequence&gt; buildTreeOrTable(String init, ListIterator&lt;CharSequence&gt; it) {
-<span class="nc" id="L200">		final List&lt;CharSequence&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="nc" id="L201">		final Matcher m = p.matcher(init);</span>
-<span class="nc" id="L202">		String start = &quot;&quot;;</span>
-<span class="nc bnc" id="L203" title="All 2 branches missed.">		if (m.find())</span>
-<span class="nc" id="L204">			start = m.group(1);</span>
+<span class="nc" id="L212">		final List&lt;CharSequence&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L213">		final Matcher m = p.matcher(init);</span>
+<span class="nc" id="L214">		String start = &quot;&quot;;</span>
+<span class="nc bnc" id="L215" title="All 2 branches missed.">		if (m.find())</span>
+<span class="nc" id="L216">			start = m.group(1);</span>
 
-<span class="nc" id="L206">		result.add(purge(init, start));</span>
-<span class="nc bnc" id="L207" title="All 2 branches missed.">		while (it.hasNext()) {</span>
-<span class="nc" id="L208">			String s = it.next().toString();</span>
-<span class="nc bnc" id="L209" title="All 2 branches missed.">			if (isTreeOrTable(s)) {</span>
-<span class="nc" id="L210">				result.add(purge(s, start));</span>
+<span class="nc" id="L218">		result.add(purge(init, start));</span>
+<span class="nc bnc" id="L219" title="All 2 branches missed.">		while (it.hasNext()) {</span>
+<span class="nc" id="L220">			String s = it.next().toString();</span>
+<span class="nc bnc" id="L221" title="All 2 branches missed.">			if (isTreeOrTable(s)) {</span>
+<span class="nc" id="L222">				result.add(purge(s, start));</span>
 			} else {
-<span class="nc" id="L212">				it.previous();</span>
-<span class="nc" id="L213">				return result;</span>
+<span class="nc" id="L224">				it.previous();</span>
+<span class="nc" id="L225">				return result;</span>
 			}
 
-<span class="nc" id="L216">		}</span>
-<span class="nc" id="L217">		return result;</span>
+<span class="nc" id="L228">		}</span>
+<span class="nc" id="L229">		return result;</span>
 	}
 
 	private static String purge(String s, String start) {
-<span class="nc bnc" id="L221" title="All 2 branches missed.">		if (s.startsWith(start))</span>
-<span class="nc" id="L222">			return s.substring(start.length());</span>
+<span class="nc bnc" id="L233" title="All 2 branches missed.">		if (s.startsWith(start))</span>
+<span class="nc" id="L234">			return s.substring(start.length());</span>
 
-<span class="nc" id="L224">		return s;</span>
+<span class="nc" id="L236">		return s;</span>
 	}
 
 	@Override
 	public Ports getPorts(StringBounder stringBounder) {
-<span class="nc" id="L229">		final TextBlock area = getArea(stringBounder);</span>
-<span class="nc bnc" id="L230" title="All 2 branches missed.">		if (area instanceof WithPorts)</span>
-<span class="nc" id="L231">			return ((WithPorts) area).getPorts(stringBounder);</span>
+<span class="nc" id="L241">		final TextBlock area = getArea(stringBounder);</span>
+<span class="nc bnc" id="L242" title="All 2 branches missed.">		if (area instanceof WithPorts)</span>
+<span class="nc" id="L243">			return ((WithPorts) area).getPorts(stringBounder);</span>
 
-<span class="nc" id="L233">		return new Ports();</span>
+<span class="nc" id="L245">		return new Ports();</span>
 	}
 
 	public List&lt;Url&gt; getUrls() {
-<span class="nc" id="L237">		return MyCollections.unmodifiableList(urls);</span>
+<span class="nc" id="L249">		return MyCollections.unmodifiableList(urls);</span>
 	}
 
 	@Override
 	public XRectangle2D getInnerPosition(CharSequence member, StringBounder stringBounder) {
-<span class="nc" id="L242">		return getArea(stringBounder).getInnerPosition(member, stringBounder);</span>
+<span class="nc" id="L254">		return getArea(stringBounder).getInnerPosition(member, stringBounder);</span>
 	}
 
 }

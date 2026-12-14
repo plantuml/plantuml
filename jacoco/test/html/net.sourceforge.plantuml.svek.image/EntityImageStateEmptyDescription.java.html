@@ -41,47 +41,71 @@ import net.sourceforge.plantuml.klimt.UTranslate;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
+import net.sourceforge.plantuml.style.StyleBuilder;
 
 public class EntityImageStateEmptyDescription extends EntityImageStateCommon {
 
 	final private static int MIN_WIDTH = 50;
 	final private static int MIN_HEIGHT = 40;
 
-	public EntityImageStateEmptyDescription(Entity entity) {
-<span class="fc" id="L51">		super(entity);</span>
+	/**
+	 * The style padding around the name, null when no style declares one (or only
+	 * &quot;root&quot; does, see Style#getPaddingNotFromRoot): the name is then centered in a
+	 * box 10 larger than it, as it always was (issue #2622).
+	 */
+	final private ClockwiseTopRightBottomLeft padding;
 
-<span class="fc" id="L53">	}</span>
+	public EntityImageStateEmptyDescription(Entity entity) {
+<span class="fc" id="L60">		super(entity);</span>
+<span class="fc" id="L61">		final StyleBuilder styleBuilder = getSkinParam().getCurrentStyleBuilder();</span>
+<span class="fc" id="L62">		this.padding = getStyleStateName(entity.getStereotype(), styleBuilder).getPaddingNotFromRoot(styleBuilder);</span>
+<span class="fc" id="L63">	}</span>
 
 	@Override
 	public XDimension2D calculateDimensionSlow(StringBounder stringBounder) {
-<span class="fc" id="L57">		final XDimension2D dim = name.calculateDimension(stringBounder);</span>
-<span class="fc" id="L58">		final XDimension2D result = dim.delta(MARGIN * 2);</span>
-<span class="fc" id="L59">		return result.atLeast(MIN_WIDTH, MIN_HEIGHT);</span>
+<span class="fc" id="L67">		final XDimension2D dim = name.calculateDimension(stringBounder);</span>
+		final XDimension2D result;
+<span class="fc bfc" id="L69" title="All 2 branches covered.">		if (padding == null)</span>
+<span class="fc" id="L70">			result = dim.delta(MARGIN * 2);</span>
+		else
+<span class="fc" id="L72">			result = dim.delta(padding.getLeft() + padding.getRight(), padding.getTop() + padding.getBottom());</span>
+<span class="fc" id="L73">		return result.atLeast(MIN_WIDTH, MIN_HEIGHT);</span>
 	}
 
 	final public void drawU(UGraphic ug) {
-<span class="pc bpc" id="L63" title="1 of 2 branches missed.">		if (url != null)</span>
-<span class="nc" id="L64">			ug.startUrl(url);</span>
+<span class="pc bpc" id="L77" title="1 of 2 branches missed.">		if (url != null)</span>
+<span class="nc" id="L78">			ug.startUrl(url);</span>
 
-<span class="fc" id="L66">		final StringBounder stringBounder = ug.getStringBounder();</span>
-<span class="fc" id="L67">		final XDimension2D dimTotal = calculateDimension(stringBounder);</span>
-<span class="fc" id="L68">		final XDimension2D dimHeader = name.calculateDimension(stringBounder);</span>
+<span class="fc" id="L80">		final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L81">		final XDimension2D dimTotal = calculateDimension(stringBounder);</span>
+<span class="fc" id="L82">		final XDimension2D dimHeader = name.calculateDimension(stringBounder);</span>
 
-<span class="fc" id="L70">		final UStroke stroke = getStyleState().getStroke(lineConfig.getColors());</span>
+<span class="fc" id="L84">		final UStroke stroke = getStyleState().getStroke(lineConfig.getColors());</span>
 
-<span class="fc" id="L72">		ug = applyColor(ug, getStyleStateDescription());</span>
-<span class="fc" id="L73">		ug = ug.apply(stroke);</span>
+<span class="fc" id="L86">		ug = applyColor(ug, getStyleStateDescription());</span>
+<span class="fc" id="L87">		ug = ug.apply(stroke);</span>
 
-<span class="fc" id="L75">		ug.draw(getShape(dimTotal));</span>
+<span class="fc" id="L89">		ug.draw(getShape(dimTotal));</span>
 
-<span class="fc" id="L77">		final double xDesc = (dimTotal.getWidth() - dimHeader.getWidth()) / 2;</span>
-<span class="fc" id="L78">		final double yDesc = (dimTotal.getHeight() - dimHeader.getHeight()) / 2;</span>
-<span class="fc" id="L79">		name.drawU(ug.apply(new UTranslate(xDesc, yDesc)));</span>
+		final double xDesc;
+		final double yDesc;
+<span class="fc bfc" id="L93" title="All 2 branches covered.">		if (padding == null) {</span>
+<span class="fc" id="L94">			xDesc = (dimTotal.getWidth() - dimHeader.getWidth()) / 2;</span>
+<span class="fc" id="L95">			yDesc = (dimTotal.getHeight() - dimHeader.getHeight()) / 2;</span>
+		} else {
+			// Centered inside the padding, the box being possibly larger (minimum size)
+<span class="fc" id="L98">			xDesc = padding.getLeft()</span>
+<span class="fc" id="L99">					+ (dimTotal.getWidth() - padding.getLeft() - padding.getRight() - dimHeader.getWidth()) / 2;</span>
+<span class="fc" id="L100">			yDesc = padding.getTop()</span>
+<span class="fc" id="L101">					+ (dimTotal.getHeight() - padding.getTop() - padding.getBottom() - dimHeader.getHeight()) / 2;</span>
+		}
+<span class="fc" id="L103">		name.drawU(ug.apply(new UTranslate(xDesc, yDesc)));</span>
 
-<span class="pc bpc" id="L81" title="1 of 2 branches missed.">		if (url != null)</span>
-<span class="nc" id="L82">			ug.closeUrl();</span>
+<span class="pc bpc" id="L105" title="1 of 2 branches missed.">		if (url != null)</span>
+<span class="nc" id="L106">			ug.closeUrl();</span>
 
-<span class="fc" id="L84">	}</span>
+<span class="fc" id="L108">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

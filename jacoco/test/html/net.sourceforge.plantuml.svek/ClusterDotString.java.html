@@ -52,6 +52,7 @@ import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
 import net.sourceforge.plantuml.skin.AlignmentParam;
 import net.sourceforge.plantuml.skin.PragmaKey;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.utils.MyCollections;
@@ -62,159 +63,190 @@ public class ClusterDotString {
 	private final ISkinParam skinParam;
 	private static final String ID_EE = &quot;ee&quot;;
 
-<span class="fc" id="L65">	public ClusterDotString(Cluster cluster, ISkinParam skinParam) {</span>
-<span class="fc" id="L66">		this.cluster = cluster;</span>
-<span class="fc" id="L67">		this.skinParam = skinParam;</span>
-<span class="fc" id="L68">	}</span>
+<span class="fc" id="L66">	public ClusterDotString(Cluster cluster, ISkinParam skinParam) {</span>
+<span class="fc" id="L67">		this.cluster = cluster;</span>
+<span class="fc" id="L68">		this.skinParam = skinParam;</span>
+<span class="fc" id="L69">	}</span>
 
 	private boolean isPacked() {
-<span class="fc" id="L71">		return cluster.getGroup().isPacked();</span>
+<span class="fc" id="L72">		return cluster.getGroup().isPacked();</span>
 	}
 
 	void printInternal(StringBuilder sb, Collection&lt;SvekEdge&gt; lines, StringBounder stringBounder, DotMode dotMode,
 			GraphvizVersion graphvizVersion, DiagramType type) {
-<span class="pc bpc" id="L76" title="1 of 2 branches missed.">		if (cluster.diagram.getPragma().isTrue(PragmaKey.KERMOR)) {</span>
-<span class="nc" id="L77">			new ClusterDotStringKermor(cluster, skinParam).printInternal(sb, lines, stringBounder, dotMode,</span>
+<span class="pc bpc" id="L77" title="1 of 2 branches missed.">		if (cluster.diagram.getPragma().isTrue(PragmaKey.KERMOR)) {</span>
+<span class="nc" id="L78">			new ClusterDotStringKermor(cluster, skinParam).printInternal(sb, lines, stringBounder, dotMode,</span>
 					graphvizVersion, type);
-<span class="nc" id="L79">			return;</span>
+<span class="nc" id="L80">			return;</span>
 		}
-<span class="fc" id="L81">		final boolean packed = isPacked();</span>
+<span class="fc" id="L82">		final boolean packed = isPacked();</span>
 
-<span class="pc bpc" id="L83" title="1 of 2 branches missed.">		if (packed) {</span>
-<span class="nc" id="L84">			cluster.printCluster1(sb, lines, stringBounder);</span>
-<span class="nc" id="L85">			final SvekNode added = cluster.printCluster2(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
-<span class="nc" id="L86">			return;</span>
+<span class="pc bpc" id="L84" title="1 of 2 branches missed.">		if (packed) {</span>
+<span class="nc" id="L85">			cluster.printCluster1(sb, lines, stringBounder);</span>
+<span class="nc" id="L86">			final SvekNode added = cluster.printCluster2(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
+<span class="nc" id="L87">			return;</span>
 
 		}
-<span class="fc" id="L89">		final boolean thereALinkFromOrToGroup2 = isThereALinkFromOrToGroup(lines);</span>
-<span class="fc" id="L90">		boolean thereALinkFromOrToGroup1 = thereALinkFromOrToGroup2;</span>
-<span class="pc bpc" id="L91" title="1 of 2 branches missed.">		final boolean useProtectionWhenThereALinkFromOrToGroup = TeaVM.isTeaVM() ? true</span>
-<span class="fc" id="L92">				: graphvizVersion.useProtectionWhenThereALinkFromOrToGroup();</span>
-<span class="pc bpc" id="L93" title="1 of 2 branches missed.">		if (useProtectionWhenThereALinkFromOrToGroup == false)</span>
-<span class="nc" id="L94">			thereALinkFromOrToGroup1 = false;</span>
+<span class="fc" id="L90">		final boolean thereALinkFromOrToGroup2 = isThereALinkFromOrToGroup(lines);</span>
+<span class="fc" id="L91">		boolean thereALinkFromOrToGroup1 = thereALinkFromOrToGroup2;</span>
+<span class="pc bpc" id="L92" title="1 of 2 branches missed.">		final boolean useProtectionWhenThereALinkFromOrToGroup = TeaVM.isTeaVM() ? true</span>
+<span class="fc" id="L93">				: graphvizVersion.useProtectionWhenThereALinkFromOrToGroup();</span>
+<span class="pc bpc" id="L94" title="1 of 2 branches missed.">		if (useProtectionWhenThereALinkFromOrToGroup == false)</span>
+<span class="nc" id="L95">			thereALinkFromOrToGroup1 = false;</span>
 
-<span class="pc bpc" id="L96" title="1 of 2 branches missed.">		if (thereALinkFromOrToGroup1)</span>
-<span class="nc" id="L97">			subgraphClusterNoLabel(sb, &quot;a&quot;);</span>
+<span class="pc bpc" id="L97" title="1 of 2 branches missed.">		if (thereALinkFromOrToGroup1)</span>
+<span class="nc" id="L98">			subgraphClusterNoLabel(sb, &quot;a&quot;);</span>
 
-<span class="fc" id="L99">		final Set&lt;EntityPosition&gt; entityPositionsExceptNormal = entityPositionsExceptNormal();</span>
-<span class="fc bfc" id="L100" title="All 2 branches covered.">		if (entityPositionsExceptNormal.size() &gt; 0)</span>
-<span class="fc bfc" id="L101" title="All 2 branches covered.">			for (SvekEdge line : lines)</span>
-<span class="pc bpc" id="L102" title="1 of 2 branches missed.">				if (line.isLinkFromOrTo(cluster.getGroup()))</span>
-<span class="nc" id="L103">					line.setProjectionCluster(cluster);</span>
+<span class="fc" id="L100">		final Set&lt;EntityPosition&gt; entityPositionsExceptNormal = entityPositionsExceptNormal();</span>
+<span class="fc bfc" id="L101" title="All 2 branches covered.">		if (entityPositionsExceptNormal.size() &gt; 0)</span>
+<span class="fc bfc" id="L102" title="All 2 branches covered.">			for (SvekEdge line : lines)</span>
+<span class="pc bpc" id="L103" title="1 of 2 branches missed.">				if (line.isLinkFromOrTo(cluster.getGroup()))</span>
+<span class="nc" id="L104">					line.setProjectionCluster(cluster);</span>
 
-<span class="fc" id="L105">		boolean protection0 = protection0(type);</span>
-<span class="fc" id="L106">		boolean protection1 = protection1(type);</span>
-<span class="pc bpc" id="L107" title="1 of 4 branches missed.">		if (entityPositionsExceptNormal.size() &gt; 0 || useProtectionWhenThereALinkFromOrToGroup == false) {</span>
-<span class="fc" id="L108">			protection0 = false;</span>
-<span class="fc" id="L109">			protection1 = false;</span>
+<span class="fc" id="L106">		boolean protection0 = protection0(type);</span>
+<span class="fc" id="L107">		boolean protection1 = protection1(type);</span>
+<span class="pc bpc" id="L108" title="1 of 4 branches missed.">		if (entityPositionsExceptNormal.size() &gt; 0 || useProtectionWhenThereALinkFromOrToGroup == false) {</span>
+<span class="fc" id="L109">			protection0 = false;</span>
+<span class="fc" id="L110">			protection1 = false;</span>
 		}
 
-<span class="fc bfc" id="L112" title="All 2 branches covered.">		if (protection0)</span>
-<span class="fc" id="L113">			subgraphClusterNoLabel(sb, &quot;p0&quot;);</span>
+<span class="fc bfc" id="L113" title="All 2 branches covered.">		if (protection0)</span>
+<span class="fc" id="L114">			subgraphClusterNoLabel(sb, &quot;p0&quot;);</span>
 
-<span class="fc" id="L115">		sb.append(&quot;subgraph &quot; + cluster.getClusterId() + &quot; {&quot;);</span>
-<span class="fc" id="L116">		sb.append(&quot;style=solid;&quot;);</span>
-<span class="fc" id="L117">		sb.append(&quot;color=\&quot;&quot; + XColor.toHexRGBColor(cluster.getColor()) + &quot;\&quot;;&quot;);</span>
+<span class="fc" id="L116">		final ClusterPadding padding = getPadding(stringBounder, thereALinkFromOrToGroup1, protection1);</span>
+<span class="fc" id="L117">		cluster.setPadding(padding);</span>
+
+<span class="fc" id="L119">		sb.append(&quot;subgraph &quot; + cluster.getClusterId() + &quot; {&quot;);</span>
+<span class="fc" id="L120">		sb.append(&quot;style=solid;&quot;);</span>
+<span class="fc" id="L121">		sb.append(&quot;color=\&quot;&quot; + XColor.toHexRGBColor(cluster.getColor()) + &quot;\&quot;;&quot;);</span>
+<span class="pc bpc" id="L122" title="1 of 2 branches missed.">		if (padding != null)</span>
+<span class="nc" id="L123">			sb.append(&quot;margin=&quot; + padding.getClusterMargin() + &quot;;&quot;);</span>
 
 		final String label;
-<span class="pc bpc" id="L120" title="1 of 2 branches missed.">		if (cluster.isLabel()) {</span>
-<span class="fc" id="L121">			final StringBuilder sblabel = new StringBuilder(&quot;&lt;&quot;);</span>
-<span class="fc" id="L122">			SvekEdge.appendTable(sblabel, cluster.getTitleAndAttributeWidth(), cluster.getTitleAndAttributeHeight() - 5,</span>
-<span class="fc" id="L123">					cluster.getTitleColor());</span>
-<span class="fc" id="L124">			sblabel.append(&quot;&gt;&quot;);</span>
-<span class="fc" id="L125">			label = sblabel.toString();</span>
-<span class="fc" id="L126">			final HorizontalAlignment align = skinParam.getHorizontalAlignment(AlignmentParam.packageTitleAlignment,</span>
+<span class="pc bpc" id="L126" title="1 of 2 branches missed.">		if (cluster.isLabel()) {</span>
+<span class="fc" id="L127">			final StringBuilder sblabel = new StringBuilder(&quot;&lt;&quot;);</span>
+<span class="pc bpc" id="L128" title="1 of 2 branches missed.">			final int labelHeight = padding == null ? cluster.getTitleAndAttributeHeight() - 5</span>
+<span class="pc" id="L129">					: padding.getLabelHeight();</span>
+<span class="fc" id="L130">			SvekEdge.appendTable(sblabel, cluster.getTitleAndAttributeWidth(), labelHeight, cluster.getTitleColor());</span>
+<span class="fc" id="L131">			sblabel.append(&quot;&gt;&quot;);</span>
+<span class="fc" id="L132">			label = sblabel.toString();</span>
+<span class="fc" id="L133">			final HorizontalAlignment align = skinParam.getHorizontalAlignment(AlignmentParam.packageTitleAlignment,</span>
 					null, false, null);
-<span class="fc" id="L128">			sb.append(&quot;labeljust=\&quot;&quot; + align.getGraphVizValue() + &quot;\&quot;;&quot;);</span>
-<span class="fc" id="L129">		} else {</span>
-<span class="nc" id="L130">			label = &quot;\&quot;\&quot;&quot;;</span>
+<span class="fc" id="L135">			sb.append(&quot;labeljust=\&quot;&quot; + align.getGraphVizValue() + &quot;\&quot;;&quot;);</span>
+<span class="fc" id="L136">		} else {</span>
+<span class="nc" id="L137">			label = &quot;\&quot;\&quot;&quot;;</span>
 		}
 
-<span class="fc bfc" id="L133" title="All 2 branches covered.">		if (entityPositionsExceptNormal.size() &gt; 0) {</span>
-<span class="fc" id="L134">			printRanks(Cluster.RANK_SOURCE, withPosition(EntityPosition.getInputs()), sb, stringBounder);</span>
-<span class="fc" id="L135">			final List&lt;SvekNode&gt; outputs = withPosition(EntityPosition.getOutputs());</span>
-<span class="fc bfc" id="L136" title="All 2 branches covered.">			if (PortoutRanking.print(cluster, outputs, sb, stringBounder) == false)</span>
-<span class="fc" id="L137">				printRanks(Cluster.RANK_SINK, outputs, sb, stringBounder);</span>
-<span class="pc bpc" id="L138" title="1 of 2 branches missed.">			if (hasPort())</span>
-<span class="fc" id="L139">				subgraphClusterNoLabel(sb, ID_EE);</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">		if (entityPositionsExceptNormal.size() &gt; 0) {</span>
+<span class="fc" id="L141">			printRanks(Cluster.RANK_SOURCE, withPosition(EntityPosition.getInputs()), sb, stringBounder);</span>
+<span class="fc" id="L142">			final List&lt;SvekNode&gt; outputs = withPosition(EntityPosition.getOutputs());</span>
+<span class="fc bfc" id="L143" title="All 2 branches covered.">			if (PortoutRanking.print(cluster, outputs, sb, stringBounder) == false)</span>
+<span class="fc" id="L144">				printRanks(Cluster.RANK_SINK, outputs, sb, stringBounder);</span>
+<span class="pc bpc" id="L145" title="1 of 2 branches missed.">			if (hasPort())</span>
+<span class="fc" id="L146">				subgraphClusterNoLabel(sb, ID_EE);</span>
 			else
-<span class="nc" id="L141">				subgraphClusterWithLabel(sb, ID_EE, label);</span>
+<span class="nc" id="L148">				subgraphClusterWithLabel(sb, ID_EE, label);</span>
 
-<span class="fc" id="L143">		} else {</span>
-<span class="fc" id="L144">			sb.append(&quot;label=&quot; + label + &quot;;&quot;);</span>
-<span class="fc" id="L145">			SvekUtils.println(sb);</span>
+<span class="fc" id="L150">		} else {</span>
+<span class="fc" id="L151">			sb.append(&quot;label=&quot; + label + &quot;;&quot;);</span>
+<span class="fc" id="L152">			SvekUtils.println(sb);</span>
 		}
 
-<span class="pc bpc" id="L148" title="1 of 2 branches missed.">		if (thereALinkFromOrToGroup2)</span>
-<span class="nc" id="L149">			sb.append(Cluster.getSpecialPointId(cluster.getGroup()) + &quot; [shape=point,width=.01,label=\&quot;\&quot;];&quot;);</span>
+<span class="pc bpc" id="L155" title="1 of 2 branches missed.">		if (thereALinkFromOrToGroup2)</span>
+<span class="nc" id="L156">			sb.append(Cluster.getSpecialPointId(cluster.getGroup()) + &quot; [shape=point,width=.01,label=\&quot;\&quot;];&quot;);</span>
 
-<span class="pc bpc" id="L151" title="1 of 2 branches missed.">		if (thereALinkFromOrToGroup1)</span>
-<span class="nc" id="L152">			subgraphClusterNoLabel(sb, &quot;i&quot;);</span>
+<span class="pc bpc" id="L158" title="1 of 2 branches missed.">		if (thereALinkFromOrToGroup1)</span>
+<span class="nc" id="L159">			subgraphClusterInner(sb, &quot;i&quot;, padding);</span>
 
-<span class="fc bfc" id="L154" title="All 2 branches covered.">		if (protection1)</span>
-<span class="fc" id="L155">			subgraphClusterNoLabel(sb, &quot;p1&quot;);</span>
+<span class="fc bfc" id="L161" title="All 2 branches covered.">		if (protection1)</span>
+<span class="fc" id="L162">			subgraphClusterInner(sb, &quot;p1&quot;, padding);</span>
 
-<span class="pc bpc" id="L157" title="1 of 2 branches missed.">		if (skinParam.useSwimlanes(type)) {</span>
-<span class="nc" id="L158">			sb.append(&quot;{rank = source; &quot;);</span>
-<span class="nc" id="L159">			sb.append(getSourceInPoint(type));</span>
-<span class="nc" id="L160">			sb.append(&quot; [shape=point,width=.01,label=\&quot;\&quot;];&quot;);</span>
-<span class="nc" id="L161">			sb.append(cluster.getMinPoint(type) + &quot;-&gt;&quot; + getSourceInPoint(type) + &quot;  [weight=999];&quot;);</span>
-<span class="nc" id="L162">			sb.append(&quot;}&quot;);</span>
-<span class="nc" id="L163">			SvekUtils.println(sb);</span>
-<span class="nc" id="L164">			sb.append(&quot;{rank = sink; &quot;);</span>
-<span class="nc" id="L165">			sb.append(getSinkInPoint(type));</span>
-<span class="nc" id="L166">			sb.append(&quot; [shape=point,width=.01,label=\&quot;\&quot;];&quot;);</span>
-<span class="nc" id="L167">			sb.append(&quot;}&quot;);</span>
-<span class="nc" id="L168">			sb.append(getSinkInPoint(type) + &quot;-&gt;&quot; + cluster.getMaxPoint(type) + &quot;  [weight=999];&quot;);</span>
-<span class="nc" id="L169">			SvekUtils.println(sb);</span>
+<span class="pc bpc" id="L164" title="1 of 2 branches missed.">		if (skinParam.useSwimlanes(type)) {</span>
+<span class="nc" id="L165">			sb.append(&quot;{rank = source; &quot;);</span>
+<span class="nc" id="L166">			sb.append(getSourceInPoint(type));</span>
+<span class="nc" id="L167">			sb.append(&quot; [shape=point,width=.01,label=\&quot;\&quot;];&quot;);</span>
+<span class="nc" id="L168">			sb.append(cluster.getMinPoint(type) + &quot;-&gt;&quot; + getSourceInPoint(type) + &quot;  [weight=999];&quot;);</span>
+<span class="nc" id="L169">			sb.append(&quot;}&quot;);</span>
+<span class="nc" id="L170">			SvekUtils.println(sb);</span>
+<span class="nc" id="L171">			sb.append(&quot;{rank = sink; &quot;);</span>
+<span class="nc" id="L172">			sb.append(getSinkInPoint(type));</span>
+<span class="nc" id="L173">			sb.append(&quot; [shape=point,width=.01,label=\&quot;\&quot;];&quot;);</span>
+<span class="nc" id="L174">			sb.append(&quot;}&quot;);</span>
+<span class="nc" id="L175">			sb.append(getSinkInPoint(type) + &quot;-&gt;&quot; + cluster.getMaxPoint(type) + &quot;  [weight=999];&quot;);</span>
+<span class="nc" id="L176">			SvekUtils.println(sb);</span>
 		}
-<span class="fc" id="L171">		SvekUtils.println(sb);</span>
+<span class="fc" id="L178">		SvekUtils.println(sb);</span>
 
 		// -----------
-<span class="fc" id="L174">		cluster.printCluster1(sb, lines, stringBounder);</span>
+<span class="fc" id="L181">		cluster.printCluster1(sb, lines, stringBounder);</span>
 
-<span class="fc" id="L176">		final SvekNode added = cluster.printCluster2(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
-<span class="fc bfc" id="L177" title="All 2 branches covered.">		if (entityPositionsExceptNormal.size() &gt; 0)</span>
-<span class="pc bpc" id="L178" title="1 of 2 branches missed.">			if (hasPort()) {</span>
-<span class="fc" id="L179">				sb.append(empty() + &quot; [shape=rect,width=.01,height=.01,label=&quot;);</span>
-<span class="fc" id="L180">				sb.append(label);</span>
-<span class="fc" id="L181">				sb.append(&quot;];&quot;);</span>
-<span class="nc bnc" id="L182" title="All 2 branches missed.">			} else if (added == null) {</span>
-<span class="nc" id="L183">				sb.append(empty() + &quot; [shape=point,width=.01,label=\&quot;\&quot;];&quot;);</span>
+<span class="fc" id="L183">		final SvekNode added = cluster.printCluster2(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
+<span class="fc bfc" id="L184" title="All 2 branches covered.">		if (entityPositionsExceptNormal.size() &gt; 0)</span>
+<span class="pc bpc" id="L185" title="1 of 2 branches missed.">			if (hasPort()) {</span>
+<span class="fc" id="L186">				sb.append(empty() + &quot; [shape=rect,width=.01,height=.01,label=&quot;);</span>
+<span class="fc" id="L187">				sb.append(label);</span>
+<span class="fc" id="L188">				sb.append(&quot;];&quot;);</span>
+<span class="nc bnc" id="L189" title="All 2 branches missed.">			} else if (added == null) {</span>
+<span class="nc" id="L190">				sb.append(empty() + &quot; [shape=point,width=.01,label=\&quot;\&quot;];&quot;);</span>
 			}
-<span class="fc" id="L185">		SvekUtils.println(sb);</span>
+<span class="fc" id="L192">		SvekUtils.println(sb);</span>
 
 		// -----------
 
-<span class="fc" id="L189">		sb.append(&quot;}&quot;);</span>
-<span class="fc bfc" id="L190" title="All 2 branches covered.">		if (protection1)</span>
-<span class="fc" id="L191">			sb.append(&quot;}&quot;);</span>
-
-<span class="pc bpc" id="L193" title="1 of 2 branches missed.">		if (thereALinkFromOrToGroup1) {</span>
-<span class="nc" id="L194">			sb.append(&quot;}&quot;);</span>
-<span class="nc" id="L195">			sb.append(&quot;}&quot;);</span>
-		}
-<span class="fc bfc" id="L197" title="All 2 branches covered.">		if (entityPositionsExceptNormal.size() &gt; 0)</span>
+<span class="fc" id="L196">		sb.append(&quot;}&quot;);</span>
+<span class="fc bfc" id="L197" title="All 2 branches covered.">		if (protection1)</span>
 <span class="fc" id="L198">			sb.append(&quot;}&quot;);</span>
 
-<span class="fc bfc" id="L200" title="All 2 branches covered.">		if (protection0)</span>
-<span class="fc" id="L201">			sb.append(&quot;}&quot;);</span>
+<span class="pc bpc" id="L200" title="1 of 2 branches missed.">		if (thereALinkFromOrToGroup1) {</span>
+<span class="nc" id="L201">			sb.append(&quot;}&quot;);</span>
+<span class="nc" id="L202">			sb.append(&quot;}&quot;);</span>
+		}
+<span class="fc bfc" id="L204" title="All 2 branches covered.">		if (entityPositionsExceptNormal.size() &gt; 0)</span>
+<span class="fc" id="L205">			sb.append(&quot;}&quot;);</span>
 
-<span class="fc" id="L203">		SvekUtils.println(sb);</span>
-<span class="fc" id="L204">	}</span>
+<span class="fc bfc" id="L207" title="All 2 branches covered.">		if (protection0)</span>
+<span class="fc" id="L208">			sb.append(&quot;}&quot;);</span>
+
+<span class="fc" id="L210">		SvekUtils.println(sb);</span>
+<span class="fc" id="L211">	}</span>
+
+	/**
+	 * What to ask Graphviz for, so that the style Padding of the cluster can be
+	 * honoured (issue #2622); null when the cluster declares none. The subclusters
+	 * nested inside it (&quot;i&quot; and &quot;p1&quot;) keep their margin, so the room between the
+	 * clusters it holds does not change. Without them (Graphviz 2.39 and 2.40),
+	 * every cluster inside would inherit the margin of this one: the padding is
+	 * not honoured there.
+	 */
+	private ClusterPadding getPadding(StringBounder stringBounder, boolean withInnerLinkProtection,
+			boolean withInnerProtection) {
+<span class="fc" id="L223">		final ClockwiseTopRightBottomLeft stylePadding = cluster.getStylePadding();</span>
+<span class="pc bpc" id="L224" title="1 of 2 branches missed.">		if (stylePadding == null)</span>
+<span class="fc" id="L225">			return null;</span>
+
+<span class="nc" id="L227">		int innerMargin = 0;</span>
+<span class="nc bnc" id="L228" title="All 2 branches missed.">		if (withInnerLinkProtection)</span>
+<span class="nc" id="L229">			innerMargin += ClusterPadding.GRAPHVIZ_MARGIN;</span>
+<span class="nc bnc" id="L230" title="All 2 branches missed.">		if (withInnerProtection)</span>
+<span class="nc" id="L231">			innerMargin += ClusterPadding.GRAPHVIZ_MARGIN;</span>
+<span class="nc bnc" id="L232" title="All 2 branches missed.">		if (innerMargin == 0)</span>
+<span class="nc" id="L233">			return null;</span>
+<span class="nc" id="L234">		return ClusterPadding.create(stylePadding, innerMargin, cluster.isLabel(), cluster.getTitleAndAttributeWidth(),</span>
+<span class="nc" id="L235">				cluster.getTitleAndAttributeHeight() - 5, cluster.getHeaderHeight(stringBounder));</span>
+	}
 
 	private String getSourceInPoint(DiagramType type) {
-<span class="nc bnc" id="L207" title="All 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
-<span class="nc" id="L208">			return &quot;sourceIn&quot; + cluster.getColor();</span>
+<span class="nc bnc" id="L239" title="All 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
+<span class="nc" id="L240">			return &quot;sourceIn&quot; + cluster.getColor();</span>
 
-<span class="nc" id="L210">		return null;</span>
+<span class="nc" id="L242">		return null;</span>
 	}
 
 	private String getSinkInPoint(DiagramType type) {
-<span class="nc bnc" id="L214" title="All 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
-<span class="nc" id="L215">			return &quot;sinkIn&quot; + cluster.getColor();</span>
+<span class="nc bnc" id="L246" title="All 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
+<span class="nc" id="L247">			return &quot;sinkIn&quot; + cluster.getColor();</span>
 
-<span class="nc" id="L217">		return null;</span>
+<span class="nc" id="L249">		return null;</span>
 	}
 
 	private String empty() {
@@ -222,104 +254,112 @@ public class ClusterDotString {
 		// We use the same node with one for thereALinkFromOrToGroup2 as an empty
 		// because we cannot put a new node in the nested inside of the cluster
 		// if thereALinkFromOrToGroup2 is enabled.
-<span class="fc" id="L225">		return Cluster.getSpecialPointId(cluster.getGroup());</span>
+<span class="fc" id="L257">		return Cluster.getSpecialPointId(cluster.getGroup());</span>
 	}
 
 	private boolean hasPort() {
-<span class="pc bpc" id="L229" title="1 of 2 branches missed.">		for (EntityPosition pos : entityPositionsExceptNormal())</span>
-<span class="pc bpc" id="L230" title="1 of 2 branches missed.">			if (pos.isPort())</span>
-<span class="fc" id="L231">				return true;</span>
+<span class="pc bpc" id="L261" title="1 of 2 branches missed.">		for (EntityPosition pos : entityPositionsExceptNormal())</span>
+<span class="pc bpc" id="L262" title="1 of 2 branches missed.">			if (pos.isPort())</span>
+<span class="fc" id="L263">				return true;</span>
 
-<span class="nc" id="L233">		return false;</span>
+<span class="nc" id="L265">		return false;</span>
 	}
 
 	private Set&lt;EntityPosition&gt; entityPositionsExceptNormal() {
-<span class="fc" id="L237">		final Set&lt;EntityPosition&gt; result = EnumSet.&lt;EntityPosition&gt;noneOf(EntityPosition.class);</span>
-<span class="fc bfc" id="L238" title="All 2 branches covered.">		for (SvekNode sh : cluster.getNodes())</span>
-<span class="fc bfc" id="L239" title="All 2 branches covered.">			if (sh.getEntityPosition() != EntityPosition.NORMAL)</span>
-<span class="fc" id="L240">				result.add(sh.getEntityPosition());</span>
+<span class="fc" id="L269">		final Set&lt;EntityPosition&gt; result = EnumSet.&lt;EntityPosition&gt;noneOf(EntityPosition.class);</span>
+<span class="fc bfc" id="L270" title="All 2 branches covered.">		for (SvekNode sh : cluster.getNodes())</span>
+<span class="fc bfc" id="L271" title="All 2 branches covered.">			if (sh.getEntityPosition() != EntityPosition.NORMAL)</span>
+<span class="fc" id="L272">				result.add(sh.getEntityPosition());</span>
 
-<span class="fc" id="L242">		return MyCollections.unmodifiableSet(result);</span>
+<span class="fc" id="L274">		return MyCollections.unmodifiableSet(result);</span>
 	}
 
 	private void subgraphClusterNoLabel(StringBuilder sb, String id) {
-<span class="fc" id="L246">		subgraphClusterWithLabel(sb, id, &quot;\&quot;\&quot;&quot;);</span>
-<span class="fc" id="L247">	}</span>
+<span class="fc" id="L278">		subgraphClusterWithLabel(sb, id, &quot;\&quot;\&quot;&quot;);</span>
+<span class="fc" id="L279">	}</span>
+
+	// A subgraph inherits the margin of the cluster around it: a padded cluster
+	// gives the ones nested inside it the default margin back.
+	private void subgraphClusterInner(StringBuilder sb, String id, ClusterPadding padding) {
+<span class="fc" id="L284">		subgraphClusterNoLabel(sb, id);</span>
+<span class="pc bpc" id="L285" title="1 of 2 branches missed.">		if (padding != null)</span>
+<span class="nc" id="L286">			sb.append(&quot;margin=&quot; + ClusterPadding.GRAPHVIZ_MARGIN + &quot;;&quot;);</span>
+<span class="fc" id="L287">	}</span>
 
 	private void subgraphClusterWithLabel(StringBuilder sb, String id, String label) {
-<span class="fc" id="L250">		sb.append(&quot;subgraph &quot; + cluster.getClusterId() + id + &quot; {&quot;);</span>
-<span class="fc" id="L251">		sb.append(&quot;label=&quot; + label + &quot;;&quot;);</span>
-<span class="fc" id="L252">	}</span>
+<span class="fc" id="L290">		sb.append(&quot;subgraph &quot; + cluster.getClusterId() + id + &quot; {&quot;);</span>
+<span class="fc" id="L291">		sb.append(&quot;label=&quot; + label + &quot;;&quot;);</span>
+<span class="fc" id="L292">	}</span>
 
 	private void printRanks(String rank, List&lt;? extends SvekNode&gt; entries, StringBuilder sb,
 			StringBounder stringBounder) {
-<span class="fc bfc" id="L256" title="All 2 branches covered.">		if (entries.size() &gt; 0) {</span>
-<span class="fc" id="L257">			sb.append(&quot;{rank=&quot; + rank + &quot;;&quot;);</span>
-<span class="fc bfc" id="L258" title="All 2 branches covered.">			for (SvekNode sh1 : entries)</span>
-<span class="fc" id="L259">				sb.append(sh1.getUid() + &quot;;&quot;);</span>
+<span class="fc bfc" id="L296" title="All 2 branches covered.">		if (entries.size() &gt; 0) {</span>
+<span class="fc" id="L297">			sb.append(&quot;{rank=&quot; + rank + &quot;;&quot;);</span>
+<span class="fc bfc" id="L298" title="All 2 branches covered.">			for (SvekNode sh1 : entries)</span>
+<span class="fc" id="L299">				sb.append(sh1.getUid() + &quot;;&quot;);</span>
 
-<span class="fc" id="L261">			sb.append(&quot;}&quot;);</span>
-<span class="fc" id="L262">			SvekUtils.println(sb);</span>
-<span class="fc bfc" id="L263" title="All 2 branches covered.">			for (SvekNode sh2 : entries)</span>
-<span class="fc" id="L264">				sh2.appendShape(sb, stringBounder);</span>
+<span class="fc" id="L301">			sb.append(&quot;}&quot;);</span>
+<span class="fc" id="L302">			SvekUtils.println(sb);</span>
+<span class="fc bfc" id="L303" title="All 2 branches covered.">			for (SvekNode sh2 : entries)</span>
+<span class="fc" id="L304">				sh2.appendShape(sb, stringBounder);</span>
 
-<span class="fc" id="L266">			SvekUtils.println(sb);</span>
-<span class="pc bpc" id="L267" title="1 of 2 branches missed.">			if (hasPort()) {</span>
-<span class="fc" id="L268">				boolean arrow = false;</span>
-<span class="fc" id="L269">				String node = null;</span>
-<span class="fc bfc" id="L270" title="All 2 branches covered.">				for (SvekNode sh : entries) {</span>
-<span class="fc bfc" id="L271" title="All 2 branches covered.">					if (arrow)</span>
-<span class="fc" id="L272">						sb.append(&quot;-&gt;&quot;);</span>
+<span class="fc" id="L306">			SvekUtils.println(sb);</span>
+<span class="pc bpc" id="L307" title="1 of 2 branches missed.">			if (hasPort()) {</span>
+<span class="fc" id="L308">				boolean arrow = false;</span>
+<span class="fc" id="L309">				String node = null;</span>
+<span class="fc bfc" id="L310" title="All 2 branches covered.">				for (SvekNode sh : entries) {</span>
+<span class="fc bfc" id="L311" title="All 2 branches covered.">					if (arrow)</span>
+<span class="fc" id="L312">						sb.append(&quot;-&gt;&quot;);</span>
 
-<span class="fc" id="L274">					arrow = true;</span>
-<span class="fc" id="L275">					node = sh.getUid();</span>
-<span class="fc" id="L276">					sb.append(node);</span>
-<span class="fc" id="L277">				}</span>
-<span class="pc bpc" id="L278" title="1 of 2 branches missed.">				if (arrow)</span>
-<span class="fc" id="L279">					sb.append(&quot; [arrowhead=none]&quot;);</span>
+<span class="fc" id="L314">					arrow = true;</span>
+<span class="fc" id="L315">					node = sh.getUid();</span>
+<span class="fc" id="L316">					sb.append(node);</span>
+<span class="fc" id="L317">				}</span>
+<span class="pc bpc" id="L318" title="1 of 2 branches missed.">				if (arrow)</span>
+<span class="fc" id="L319">					sb.append(&quot; [arrowhead=none]&quot;);</span>
 
-<span class="fc" id="L281">				sb.append(';');</span>
-<span class="fc" id="L282">				SvekUtils.println(sb);</span>
-<span class="fc" id="L283">				sb.append(node + &quot;-&gt;&quot; + empty() + &quot;;&quot;);</span>
-<span class="fc" id="L284">				SvekUtils.println(sb);</span>
+<span class="fc" id="L321">				sb.append(';');</span>
+<span class="fc" id="L322">				SvekUtils.println(sb);</span>
+<span class="fc" id="L323">				sb.append(node + &quot;-&gt;&quot; + empty() + &quot;;&quot;);</span>
+<span class="fc" id="L324">				SvekUtils.println(sb);</span>
 			}
 		}
-<span class="fc" id="L287">	}</span>
+<span class="fc" id="L327">	}</span>
 
 	private List&lt;SvekNode&gt; withPosition(Set&lt;EntityPosition&gt; positions) {
-<span class="fc" id="L290">		final List&lt;SvekNode&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L291" title="All 2 branches covered.">		for (final Iterator&lt;SvekNode&gt; it = cluster.getNodes().iterator(); it.hasNext();) {</span>
-<span class="fc" id="L292">			final SvekNode sh = it.next();</span>
-<span class="fc bfc" id="L293" title="All 2 branches covered.">			if (positions.contains(sh.getEntityPosition()))</span>
-<span class="fc" id="L294">				result.add(sh);</span>
+<span class="fc" id="L330">		final List&lt;SvekNode&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L331" title="All 2 branches covered.">		for (final Iterator&lt;SvekNode&gt; it = cluster.getNodes().iterator(); it.hasNext();) {</span>
+<span class="fc" id="L332">			final SvekNode sh = it.next();</span>
+<span class="fc bfc" id="L333" title="All 2 branches covered.">			if (positions.contains(sh.getEntityPosition()))</span>
+<span class="fc" id="L334">				result.add(sh);</span>
 
-<span class="fc" id="L296">		}</span>
-<span class="fc" id="L297">		return result;</span>
+<span class="fc" id="L336">		}</span>
+<span class="fc" id="L337">		return result;</span>
 	}
 
 	private boolean protection0(DiagramType type) {
-<span class="pc bpc" id="L301" title="1 of 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
-<span class="nc" id="L302">			return false;</span>
+<span class="pc bpc" id="L341" title="1 of 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
+<span class="nc" id="L342">			return false;</span>
 
-<span class="fc" id="L304">		return true;</span>
+<span class="fc" id="L344">		return true;</span>
 	}
 
 	private boolean protection1(DiagramType type) {
-<span class="pc bpc" id="L308" title="1 of 2 branches missed.">		if (cluster.getGroup().getUSymbol() == USymbols.NODE)</span>
-<span class="nc" id="L309">			return true;</span>
+<span class="pc bpc" id="L348" title="1 of 2 branches missed.">		if (cluster.getGroup().getUSymbol() == USymbols.NODE)</span>
+<span class="nc" id="L349">			return true;</span>
 
-<span class="pc bpc" id="L311" title="1 of 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
-<span class="nc" id="L312">			return false;</span>
+<span class="pc bpc" id="L351" title="1 of 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
+<span class="nc" id="L352">			return false;</span>
 
-<span class="fc" id="L314">		return true;</span>
+<span class="fc" id="L354">		return true;</span>
 	}
 
 	private boolean isThereALinkFromOrToGroup(Collection&lt;SvekEdge&gt; lines) {
-<span class="fc bfc" id="L318" title="All 2 branches covered.">		for (SvekEdge line : lines)</span>
-<span class="pc bpc" id="L319" title="1 of 2 branches missed.">			if (line.isLinkFromOrTo(cluster.getGroup()))</span>
-<span class="nc" id="L320">				return true;</span>
+<span class="fc bfc" id="L358" title="All 2 branches covered.">		for (SvekEdge line : lines)</span>
+<span class="pc bpc" id="L359" title="1 of 2 branches missed.">			if (line.isLinkFromOrTo(cluster.getGroup()))</span>
+<span class="nc" id="L360">				return true;</span>
 
-<span class="fc" id="L322">		return false;</span>
+<span class="fc" id="L362">		return false;</span>
 	}
 
 }

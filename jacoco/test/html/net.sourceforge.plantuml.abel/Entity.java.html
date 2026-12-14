@@ -627,10 +627,10 @@ final public class Entity implements SpecificBackcolorable, Hideable, Removeable
 
 <span class="fc" id="L628">		Display display = null;</span>
 <span class="fc bfc" id="L629" title="All 2 branches covered.">		for (CharSequence s : details)</span>
-<span class="pc bpc" id="L630" title="1 of 2 branches missed.">			if (display == null)</span>
+<span class="fc bfc" id="L630" title="All 2 branches covered.">			if (display == null)</span>
 <span class="fc" id="L631">				display = Display.getWithNewlines(skinParam.getPragma(), s.toString());</span>
 			else
-<span class="nc" id="L633">				display = display.addAll(Display.getWithNewlines(skinParam.getPragma(), s.toString()));</span>
+<span class="fc" id="L633">				display = display.addAll(Display.getWithNewlines(skinParam.getPragma(), s.toString()));</span>
 
 <span class="fc" id="L635">		final HorizontalAlignment horizontalAlignment = style.getHorizontalAlignment();</span>
 <span class="fc" id="L636">		return display.create(fontConfiguration, horizontalAlignment, skinParam);</span>

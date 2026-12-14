@@ -121,40 +121,40 @@ public abstract class USymbols {
 
 	public static USymbol fromString(String symbol, ISkinParam skinParam) {
 <span class="fc" id="L123">		USymbol usymbol = null;</span>
-<span class="pc bpc" id="L124" title="1 of 2 branches missed.">		if (symbol.equalsIgnoreCase(&quot;artifact&quot;))</span>
-<span class="nc" id="L125">			usymbol = USymbols.ARTIFACT;</span>
+<span class="fc bfc" id="L124" title="All 2 branches covered.">		if (symbol.equalsIgnoreCase(&quot;artifact&quot;))</span>
+<span class="fc" id="L125">			usymbol = USymbols.ARTIFACT;</span>
 <span class="fc bfc" id="L126" title="All 2 branches covered.">		else if (symbol.equalsIgnoreCase(&quot;folder&quot;))</span>
 <span class="fc" id="L127">			usymbol = USymbols.FOLDER;</span>
-<span class="pc bpc" id="L128" title="1 of 2 branches missed.">		else if (symbol.equalsIgnoreCase(&quot;file&quot;))</span>
-<span class="nc" id="L129">			usymbol = USymbols.FILE;</span>
+<span class="fc bfc" id="L128" title="All 2 branches covered.">		else if (symbol.equalsIgnoreCase(&quot;file&quot;))</span>
+<span class="fc" id="L129">			usymbol = USymbols.FILE;</span>
 <span class="fc bfc" id="L130" title="All 2 branches covered.">		else if (symbol.equalsIgnoreCase(&quot;package&quot;))</span>
 <span class="fc" id="L131">			usymbol = USymbols.PACKAGE;</span>
 <span class="fc bfc" id="L132" title="All 2 branches covered.">		else if (symbol.equalsIgnoreCase(&quot;rectangle&quot;))</span>
 <span class="fc" id="L133">			usymbol = USymbols.RECTANGLE;</span>
-<span class="pc bpc" id="L134" title="1 of 2 branches missed.">		else if (symbol.equalsIgnoreCase(&quot;person&quot;))</span>
-<span class="nc" id="L135">			usymbol = USymbols.PERSON;</span>
-<span class="pc bpc" id="L136" title="1 of 2 branches missed.">		else if (symbol.equalsIgnoreCase(&quot;hexagon&quot;))</span>
-<span class="nc" id="L137">			usymbol = USymbols.HEXAGON;</span>
+<span class="fc bfc" id="L134" title="All 2 branches covered.">		else if (symbol.equalsIgnoreCase(&quot;person&quot;))</span>
+<span class="fc" id="L135">			usymbol = USymbols.PERSON;</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">		else if (symbol.equalsIgnoreCase(&quot;hexagon&quot;))</span>
+<span class="fc" id="L137">			usymbol = USymbols.HEXAGON;</span>
 <span class="fc bfc" id="L138" title="All 2 branches covered.">		else if (symbol.equalsIgnoreCase(&quot;label&quot;))</span>
 <span class="fc" id="L139">			usymbol = USymbols.LABEL;</span>
-<span class="pc bpc" id="L140" title="1 of 2 branches missed.">		else if (symbol.equalsIgnoreCase(&quot;collections&quot;))</span>
-<span class="nc" id="L141">			usymbol = USymbols.COLLECTIONS;</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">		else if (symbol.equalsIgnoreCase(&quot;collections&quot;))</span>
+<span class="fc" id="L141">			usymbol = USymbols.COLLECTIONS;</span>
 <span class="fc bfc" id="L142" title="All 2 branches covered.">		else if (symbol.equalsIgnoreCase(&quot;node&quot;))</span>
 <span class="fc" id="L143">			usymbol = USymbols.NODE;</span>
-<span class="pc bpc" id="L144" title="1 of 2 branches missed.">		else if (symbol.equalsIgnoreCase(&quot;frame&quot;))</span>
-<span class="nc" id="L145">			usymbol = USymbols.FRAME;</span>
-<span class="pc bpc" id="L146" title="1 of 2 branches missed.">		else if (symbol.equalsIgnoreCase(&quot;cloud&quot;))</span>
-<span class="nc" id="L147">			usymbol = USymbols.CLOUD;</span>
-<span class="pc bpc" id="L148" title="1 of 2 branches missed.">		else if (symbol.equalsIgnoreCase(&quot;action&quot;))</span>
-<span class="nc" id="L149">			usymbol = USymbols.ACTION;</span>
-<span class="pc bpc" id="L150" title="1 of 2 branches missed.">		else if (symbol.equalsIgnoreCase(&quot;process&quot;))</span>
-<span class="nc" id="L151">			usymbol = USymbols.PROCESS;</span>
+<span class="fc bfc" id="L144" title="All 2 branches covered.">		else if (symbol.equalsIgnoreCase(&quot;frame&quot;))</span>
+<span class="fc" id="L145">			usymbol = USymbols.FRAME;</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">		else if (symbol.equalsIgnoreCase(&quot;cloud&quot;))</span>
+<span class="fc" id="L147">			usymbol = USymbols.CLOUD;</span>
+<span class="fc bfc" id="L148" title="All 2 branches covered.">		else if (symbol.equalsIgnoreCase(&quot;action&quot;))</span>
+<span class="fc" id="L149">			usymbol = USymbols.ACTION;</span>
+<span class="fc bfc" id="L150" title="All 2 branches covered.">		else if (symbol.equalsIgnoreCase(&quot;process&quot;))</span>
+<span class="fc" id="L151">			usymbol = USymbols.PROCESS;</span>
 <span class="fc bfc" id="L152" title="All 2 branches covered.">		else if (symbol.equalsIgnoreCase(&quot;database&quot;))</span>
 <span class="fc" id="L153">			usymbol = USymbols.DATABASE;</span>
 <span class="fc bfc" id="L154" title="All 2 branches covered.">		else if (symbol.equalsIgnoreCase(&quot;queue&quot;))</span>
 <span class="fc" id="L155">			usymbol = USymbols.QUEUE;</span>
-<span class="pc bpc" id="L156" title="1 of 2 branches missed.">		else if (symbol.equalsIgnoreCase(&quot;stack&quot;))</span>
-<span class="nc" id="L157">			usymbol = USymbols.STACK;</span>
+<span class="fc bfc" id="L156" title="All 2 branches covered.">		else if (symbol.equalsIgnoreCase(&quot;stack&quot;))</span>
+<span class="fc" id="L157">			usymbol = USymbols.STACK;</span>
 <span class="fc bfc" id="L158" title="All 2 branches covered.">		else if (symbol.equalsIgnoreCase(&quot;storage&quot;))</span>
 <span class="fc" id="L159">			usymbol = USymbols.STORAGE;</span>
 <span class="fc bfc" id="L160" title="All 2 branches covered.">		else if (symbol.equalsIgnoreCase(&quot;agent&quot;))</span>

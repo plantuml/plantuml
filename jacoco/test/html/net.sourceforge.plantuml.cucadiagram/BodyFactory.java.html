@@ -47,38 +47,51 @@ import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.skin.VisibilityModifier;
 import net.sourceforge.plantuml.stereo.Stereotype;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.ISkinSimple;
 import net.sourceforge.plantuml.style.Style;
 
-<span class="nc" id="L54">public class BodyFactory {</span>
+<span class="nc" id="L55">public class BodyFactory {</span>
 
 	public final static boolean BODY3 = false;
 
 	public static Bodier createLeaf(ISkinParam skinParam, LeafType type, Set&lt;VisibilityModifier&gt; hideVisibilityModifier) {
-<span class="fc bfc" id="L59" title="All 4 branches covered.">		if (type.isLikeClass() || type == LeafType.OBJECT)</span>
-<span class="fc" id="L60">			return new BodierLikeClassOrObject(type, hideVisibilityModifier);</span>
+<span class="fc bfc" id="L60" title="All 4 branches covered.">		if (type.isLikeClass() || type == LeafType.OBJECT)</span>
+<span class="fc" id="L61">			return new BodierLikeClassOrObject(type, hideVisibilityModifier);</span>
 
-<span class="fc" id="L62">		return new BodierSimple(skinParam);</span>
+<span class="fc" id="L63">		return new BodierSimple(skinParam);</span>
 	}
 
 	public static Bodier createGroup(ISkinParam skinParam) {
-<span class="fc" id="L66">		return new BodierSimple(skinParam);</span>
+<span class="fc" id="L67">		return new BodierSimple(skinParam);</span>
 	}
 
 	public static TextBlock create1(HorizontalAlignment align, List&lt;CharSequence&gt; rawBody, ISkinParam skinParam,
 			Stereotype stereotype, Entity entity, Style style) {
-<span class="fc" id="L71">		return new BodyEnhanced1(align, rawBody, skinParam, entity, style);</span>
+<span class="nc" id="L72">		return new BodyEnhanced1(align, rawBody, skinParam, entity, style, null);</span>
+	}
+
+	/**
+	 * Like {@link #create1}, but each block of the body is padded by the Padding of
+	 * the style instead of the historical constants (issue #2622). A style that
+	 * declares no Padding (a skin that says nothing about it), or only a &quot;root&quot;
+	 * one, keeps the historical spacing: see Style#getPaddingNotFromRoot.
+	 */
+	public static TextBlock create1WithStylePadding(HorizontalAlignment align, List&lt;CharSequence&gt; rawBody,
+			ISkinParam skinParam, Entity entity, Style style) {
+<span class="fc" id="L83">		final ClockwiseTopRightBottomLeft padding = style.getPaddingNotFromRoot(skinParam.getCurrentStyleBuilder());</span>
+<span class="fc" id="L84">		return new BodyEnhanced1(align, rawBody, skinParam, entity, style, padding);</span>
 	}
 
 	public static TextBlock create2(HorizontalAlignment align, Display display, ISkinParam skinParam,
 			Stereotype stereotype, Entity entity, Style style) {
-<span class="fc" id="L76">		return new BodyEnhanced1(align, display, skinParam, entity, style);</span>
+<span class="fc" id="L89">		return new BodyEnhanced1(align, display, skinParam, entity, style);</span>
 	}
 
 	public static TextBlock create3(Display rawBody, ISkinSimple skinParam, HorizontalAlignment align,
 			FontConfiguration fc, LineBreakStrategy lineBreakStrategy, Style style) {
-<span class="fc" id="L81">		return new BodyEnhanced2(rawBody, skinParam, align, fc, lineBreakStrategy, style);</span>
+<span class="fc" id="L94">		return new BodyEnhanced2(rawBody, skinParam, align, fc, lineBreakStrategy, style);</span>
 	}
 
 }

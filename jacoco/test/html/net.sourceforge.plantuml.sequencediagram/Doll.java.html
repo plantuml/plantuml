@@ -132,108 +132,161 @@ public class Doll implements WithStyle {
 <span class="fc" id="L132">		return comp.getPreferredHeight(tileArguments.getStringBounder());</span>
 	}
 
+	// The height above the participants: the title, then the top Padding
+	public double getHeaderHeight() {
+<span class="fc" id="L137">		final ClockwiseTopRightBottomLeft padding = stylePadding();</span>
+<span class="fc bfc" id="L138" title="All 2 branches covered.">		if (padding == null)</span>
+<span class="fc" id="L139">			return getTitlePreferredHeight();</span>
+
+<span class="fc" id="L141">		return getTitlePreferredHeight() + padding.getTop();</span>
+	}
+
+	// The room under the participants, down to the bottom of the frame
+	public double getFrameBottom() {
+<span class="fc" id="L146">		final ClockwiseTopRightBottomLeft padding = stylePadding();</span>
+<span class="fc bfc" id="L147" title="All 2 branches covered.">		if (padding == null)</span>
+<span class="fc" id="L148">			return FRAME_BOTTOM;</span>
+
+<span class="fc" id="L150">		return padding.getBottom();</span>
+	}
+
+	// The style Padding of the box, the room between its frame and its
+	// participants, or null when the style declares none (or only &quot;root&quot; does):
+	// the frame is then 4 px beside its participants and 5 px below them.
+	// See https://github.com/plantuml/plantuml/issues/2622
+	private ClockwiseTopRightBottomLeft stylePadding() {
+<span class="fc" id="L158">		return getUsedStyles()[0].getPaddingNotFromRoot(styleBuilder);</span>
+	}
+
+	public static final double FRAME_BOTTOM = 5;
+	private static final double FRAME_INSET = 4;
+
+	// How far the frame is drawn outside the participants' margins: 4 px, less
+	// when the Padding asks for less
+	private double getInsetLeft() {
+<span class="fc" id="L167">		final ClockwiseTopRightBottomLeft padding = stylePadding();</span>
+<span class="fc bfc" id="L168" title="All 2 branches covered.">		if (padding == null)</span>
+<span class="fc" id="L169">			return FRAME_INSET;</span>
+
+<span class="fc" id="L171">		return Math.min(FRAME_INSET, padding.getLeft());</span>
+	}
+
+	private double getInsetRight() {
+<span class="fc" id="L175">		final ClockwiseTopRightBottomLeft padding = stylePadding();</span>
+<span class="fc bfc" id="L176" title="All 2 branches covered.">		if (padding == null)</span>
+<span class="fc" id="L177">			return FRAME_INSET;</span>
+
+<span class="fc" id="L179">		return Math.min(FRAME_INSET, padding.getRight());</span>
+	}
+
 	public final Participant getFirst2TOBEPRIVATE() {
-<span class="fc" id="L136">		return participants.get(0);</span>
+<span class="fc" id="L183">		return participants.get(0);</span>
 	}
 
 	public final Participant getLast2TOBEPRIVATE() {
-<span class="fc" id="L140">		return participants.get(participants.size() - 1);</span>
+<span class="fc" id="L187">		return participants.get(participants.size() - 1);</span>
 	}
 
 	private Real getPosA(StringBounder stringBounder) {
-<span class="fc" id="L144">		return getFirstLivingSpace().getPosA(stringBounder);</span>
+<span class="fc" id="L191">		return getFirstLivingSpace().getPosA(stringBounder);</span>
 	}
 
 	// Live counterpart of getPosA(), used only by addNeighborConstraintBefore()
 	// -- see the comment on LivingSpace.getPosALive()/getPosELive() for why.
 	private Real getPosALive(StringBounder stringBounder) {
-<span class="fc" id="L150">		return getFirstLivingSpace().getPosALive(stringBounder);</span>
+<span class="fc" id="L197">		return getFirstLivingSpace().getPosALive(stringBounder);</span>
 	}
 
 	private Real getPosB(StringBounder stringBounder) {
-<span class="fc" id="L154">		return getFirstLivingSpace().getPosB(stringBounder);</span>
+<span class="fc" id="L201">		return getFirstLivingSpace().getPosB(stringBounder);</span>
 	}
 
 	private Real getPosD(StringBounder stringBounder) {
-<span class="fc" id="L158">		return getLastLivingSpace().getPosD(stringBounder);</span>
+<span class="fc" id="L205">		return getLastLivingSpace().getPosD(stringBounder);</span>
 	}
 
 	private Real getPosE(StringBounder stringBounder) {
-<span class="fc" id="L162">		return getLastLivingSpace().getPosE(stringBounder);</span>
+<span class="fc" id="L209">		return getLastLivingSpace().getPosE(stringBounder);</span>
 	}
 
 	// Live counterpart of getPosE(), used only by addConstraintAfter() -- see
 	// the comment on LivingSpace.getPosALive()/getPosELive() for why.
 	private Real getPosELive(StringBounder stringBounder) {
-<span class="fc" id="L168">		return getLastLivingSpace().getPosELive(stringBounder);</span>
+<span class="fc" id="L215">		return getLastLivingSpace().getPosELive(stringBounder);</span>
 	}
 
 	private Real getPosAA(StringBounder stringBounder) {
-<span class="fc" id="L172">		final LivingSpace previous = tileArguments.getLivingSpaces().previous(getFirstLivingSpace());</span>
-<span class="fc bfc" id="L173" title="All 2 branches covered.">		if (previous == null)</span>
-<span class="fc" id="L174">			return tileArguments.getXOrigin();</span>
+<span class="fc" id="L219">		final LivingSpace previous = tileArguments.getLivingSpaces().previous(getFirstLivingSpace());</span>
+<span class="fc bfc" id="L220" title="All 2 branches covered.">		if (previous == null)</span>
+<span class="fc" id="L221">			return tileArguments.getXOrigin();</span>
 
-<span class="fc" id="L176">		return previous.getPosD(stringBounder);</span>
+<span class="fc" id="L223">		return previous.getPosD(stringBounder);</span>
 	}
 
 	private LivingSpace getFirstLivingSpace() {
-<span class="fc" id="L180">		return tileArguments.getLivingSpace(getFirst2TOBEPRIVATE());</span>
+<span class="fc" id="L227">		return tileArguments.getLivingSpace(getFirst2TOBEPRIVATE());</span>
 	}
 
 	private LivingSpace getLastLivingSpace() {
-<span class="fc" id="L184">		return tileArguments.getLivingSpace(getLast2TOBEPRIVATE());</span>
+<span class="fc" id="L231">		return tileArguments.getLivingSpace(getLast2TOBEPRIVATE());</span>
 	}
 
 	public boolean contains(Participant p) {
-<span class="nc" id="L188">		return participants.contains(p);</span>
+<span class="nc" id="L235">		return participants.contains(p);</span>
 	}
 
 	public void addParticipant(Participant p) {
-<span class="fc" id="L192">		participants.add(Objects.requireNonNull(p));</span>
-<span class="fc" id="L193">	}</span>
+<span class="fc" id="L239">		participants.add(Objects.requireNonNull(p));</span>
+<span class="fc" id="L240">	}</span>
 
 	@Override
 	public String toString() {
-<span class="nc" id="L197">		return &quot;Doll:&quot; + englober.getTitle().toString() + &quot; &quot; + participants;</span>
+<span class="nc" id="L244">		return &quot;Doll:&quot; + englober.getTitle().toString() + &quot; &quot; + participants;</span>
 	}
 
 	private double getTitleWidth() {
-<span class="fc" id="L201">		return getComponent().getPreferredWidth(tileArguments.getStringBounder());</span>
+<span class="fc" id="L248">		return getComponent().getPreferredWidth(tileArguments.getStringBounder());</span>
 	}
 
 	public void drawMe(UGraphic ug, double height, Context2D context, Doll group) {
-<span class="fc" id="L205">		final StringBounder stringBounder = ug.getStringBounder();</span>
-<span class="fc" id="L206">		final double x1 = getPosA(stringBounder).getCurrentValue() - 4;</span>
-<span class="fc" id="L207">		final double x2 = getPosE(stringBounder).getCurrentValue() + 4;</span>
+<span class="fc" id="L252">		final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L253">		final double x1 = getPosA(stringBounder).getCurrentValue() - getInsetLeft();</span>
+<span class="fc" id="L254">		final double x2 = getPosE(stringBounder).getCurrentValue() + getInsetRight();</span>
 
-<span class="fc bfc" id="L209" title="All 2 branches covered.">		for (Doll current = group; current != null; current = current.getParent()) {</span>
-<span class="fc" id="L210">			final double titlePreferredHeight = current.getTitlePreferredHeight();</span>
-<span class="fc" id="L211">			ug = ug.apply(UTranslate.dy(titlePreferredHeight));</span>
-<span class="fc" id="L212">			height -= titlePreferredHeight;</span>
+<span class="fc bfc" id="L256" title="All 2 branches covered.">		for (Doll current = group; current != null; current = current.getParent()) {</span>
+<span class="fc" id="L257">			final double headerHeight = current.getHeaderHeight();</span>
+<span class="fc" id="L258">			ug = ug.apply(UTranslate.dy(headerHeight));</span>
+<span class="fc" id="L259">			height -= headerHeight;</span>
 		}
 
-<span class="fc" id="L215">		final XDimension2D dim = new XDimension2D(x2 - x1, height);</span>
-<span class="fc" id="L216">		getComponent().drawU(ug.apply(new UTranslate(x1, 1)), new Area(dim), context);</span>
-<span class="fc" id="L217">	}</span>
+<span class="fc" id="L262">		final XDimension2D dim = new XDimension2D(x2 - x1, height);</span>
+<span class="fc" id="L263">		getComponent().drawU(ug.apply(new UTranslate(x1, 1)), new Area(dim), context);</span>
+<span class="fc" id="L264">	}</span>
 
 	public Doll getParent() {
-<span class="fc" id="L220">		final ParticipantEnglober parent = getParticipantEnglober().getParent();</span>
-<span class="fc bfc" id="L221" title="All 2 branches covered.">		if (parent == null)</span>
-<span class="fc" id="L222">			return null;</span>
-<span class="fc" id="L223">		return alls.get(parent);</span>
+<span class="fc" id="L267">		final ParticipantEnglober parent = getParticipantEnglober().getParent();</span>
+<span class="fc bfc" id="L268" title="All 2 branches covered.">		if (parent == null)</span>
+<span class="fc" id="L269">			return null;</span>
+<span class="fc" id="L270">		return alls.get(parent);</span>
 	}
 
 	public void addInternalConstraints(StringBounder stringBounder) {
-<span class="fc" id="L227">		final double titleWidth = getTitleWidth();</span>
-<span class="fc" id="L228">		final double x1 = getPosB(stringBounder).getCurrentValue();</span>
-<span class="fc" id="L229">		final double x2 = getPosD(stringBounder).getCurrentValue();</span>
-<span class="fc" id="L230">		final double actualWidth = x2 - x1;</span>
-<span class="fc" id="L231">		final double marginX = (titleWidth + 10 - actualWidth) / 2;</span>
-<span class="fc bfc" id="L232" title="All 2 branches covered.">		if (marginX &gt; 0) {</span>
-<span class="fc" id="L233">			getFirstLivingSpace().ensureMarginBefore(marginX);</span>
-<span class="fc" id="L234">			getLastLivingSpace().ensureMarginAfter(marginX);</span>
+<span class="fc" id="L274">		final double titleWidth = getTitleWidth();</span>
+<span class="fc" id="L275">		final double x1 = getPosB(stringBounder).getCurrentValue();</span>
+<span class="fc" id="L276">		final double x2 = getPosD(stringBounder).getCurrentValue();</span>
+<span class="fc" id="L277">		final double actualWidth = x2 - x1;</span>
+<span class="fc" id="L278">		final double marginX = (titleWidth + 10 - actualWidth) / 2;</span>
+<span class="fc bfc" id="L279" title="All 2 branches covered.">		if (marginX &gt; 0) {</span>
+<span class="fc" id="L280">			getFirstLivingSpace().ensureMarginBefore(marginX);</span>
+<span class="fc" id="L281">			getLastLivingSpace().ensureMarginAfter(marginX);</span>
 		}
-<span class="fc" id="L236">	}</span>
+
+<span class="fc" id="L284">		final ClockwiseTopRightBottomLeft padding = stylePadding();</span>
+<span class="fc bfc" id="L285" title="All 2 branches covered.">		if (padding != null) {</span>
+<span class="fc" id="L286">			getFirstLivingSpace().ensureMarginBefore(padding.getLeft() - getInsetLeft());</span>
+<span class="fc" id="L287">			getLastLivingSpace().ensureMarginAfter(padding.getRight() - getInsetRight());</span>
+		}
+<span class="fc" id="L289">	}</span>
 
 	// Added for issue #2791: makes sure this box's frame clears the previous
 	// participant (or another box ending right before it), instead of
@@ -249,9 +302,9 @@ public class Doll implements WithStyle {
 	// xorigin or the previous participant's bare posD, neither of which is
 	// margin-adjusted.
 	public void addNeighborConstraintBefore(StringBounder stringBounder) {
-<span class="fc" id="L252">		final ClockwiseTopRightBottomLeft padding = padding();</span>
-<span class="fc" id="L253">		getPosALive(stringBounder).ensureBiggerThan(getPosAA(stringBounder).addFixed(10 + padding.getLeft()));</span>
-<span class="fc" id="L254">	}</span>
+<span class="fc" id="L305">		final ClockwiseTopRightBottomLeft margin = margin();</span>
+<span class="fc" id="L306">		getPosALive(stringBounder).ensureBiggerThan(getPosAA(stringBounder).addFixed(10 + margin.getLeft()));</span>
+<span class="fc" id="L307">	}</span>
 
 	// Symmetric counterpart of addNeighborConstraintBefore() above: makes
 	// sure the following participant clears this box's own trailing edge
@@ -260,25 +313,31 @@ public class Doll implements WithStyle {
 	// that neighbour is itself the first member of another box whose own
 	// margin hasn't finished growing yet either.
 	public void addConstraintAfter(StringBounder stringBounder) {
-<span class="fc" id="L263">		final LivingSpace next = tileArguments.getLivingSpaces().next(getLastLivingSpace());</span>
-<span class="fc bfc" id="L264" title="All 2 branches covered.">		if (next == null)</span>
-<span class="fc" id="L265">			return;</span>
+<span class="fc" id="L316">		final LivingSpace next = tileArguments.getLivingSpaces().next(getLastLivingSpace());</span>
+<span class="fc bfc" id="L317" title="All 2 branches covered.">		if (next == null)</span>
+<span class="fc" id="L318">			return;</span>
 
-<span class="fc" id="L267">		final ClockwiseTopRightBottomLeft padding = padding();</span>
-<span class="fc" id="L268">		next.getPosALive(stringBounder)</span>
-<span class="fc" id="L269">				.ensureBiggerThan(getPosELive(stringBounder).addFixed(20 + padding.getLeft() + padding.getRight()));</span>
-<span class="fc" id="L270">	}</span>
+<span class="fc" id="L320">		final ClockwiseTopRightBottomLeft margin = margin();</span>
+<span class="fc" id="L321">		next.getPosALive(stringBounder)</span>
+<span class="fc" id="L322">				.ensureBiggerThan(getPosELive(stringBounder).addFixed(20 + margin.getLeft() + margin.getRight()));</span>
+<span class="fc" id="L323">	}</span>
 
-	private ClockwiseTopRightBottomLeft padding() {
-<span class="fc" id="L273">		return tileArguments.getSkinParam().getPaddingTOBEREMOVED(PaddingParam.BOX);</span>
+	// The room outside the box, before it and after it: the style Margin of the
+	// box, or else &quot;skinparam BoxPadding&quot; (issue #2622)
+	private ClockwiseTopRightBottomLeft margin() {
+<span class="fc" id="L328">		final ClockwiseTopRightBottomLeft margin = getUsedStyles()[0].getMarginNotFromRoot(styleBuilder);</span>
+<span class="fc bfc" id="L329" title="All 2 branches covered.">		if (margin != null)</span>
+<span class="fc" id="L330">			return margin;</span>
+
+<span class="fc" id="L332">		return tileArguments.getSkinParam().getPaddingTOBEREMOVED(PaddingParam.BOX);</span>
 	}
 
 	public Real getMinX(StringBounder stringBounder) {
-<span class="fc" id="L277">		return getPosA(stringBounder);</span>
+<span class="fc" id="L336">		return getPosA(stringBounder);</span>
 	}
 
 	public Real getMaxX(StringBounder stringBounder) {
-<span class="fc" id="L281">		return getPosE(stringBounder).addFixed(10);</span>
+<span class="fc" id="L340">		return getPosE(stringBounder).addFixed(10);</span>
 	}
 
 }

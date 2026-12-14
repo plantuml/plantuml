@@ -41,80 +41,149 @@ import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.TextBlockEmpty;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.utils.MathUtils;
 
-<span class="fc" id="L47">public class HeaderLayout {</span>
+<span class="fc" id="L48">public class HeaderLayout {</span>
 
 	final private TextBlock name;
 	final private TextBlock stereo;
 	final private TextBlock generic;
 	final private TextBlock circledCharacter;
+	final private ClockwiseTopRightBottomLeft padding;
 
-<span class="fc" id="L54">	public HeaderLayout(TextBlock circledCharacter, TextBlock stereo, TextBlock name, TextBlock generic) {</span>
-<span class="fc" id="L55">		this.circledCharacter = protectAgaintNull(circledCharacter);</span>
-<span class="fc" id="L56">		this.stereo = protectAgaintNull(stereo);</span>
-<span class="fc" id="L57">		this.name = protectAgaintNull(name);</span>
-<span class="fc" id="L58">		this.generic = protectAgaintNull(generic);</span>
-<span class="fc" id="L59">	}</span>
+	/**
+	 * The space between the circled character and the text, when a style padding
+	 * replaces the margins the blocks used to carry: the name always had 3.
+	 */
+	private static final double GAP_AFTER_CIRCLE = 3;
+
+	public HeaderLayout(TextBlock circledCharacter, TextBlock stereo, TextBlock name, TextBlock generic) {
+<span class="nc" id="L63">		this(circledCharacter, stereo, name, generic, null);</span>
+<span class="nc" id="L64">	}</span>
+
+	/**
+	 * With a null padding, the historical layout: each block comes with its own
+	 * margins, and 10 is added to the height of the text. Otherwise the blocks come
+	 * without margins and the padding is the space between the border and them; the
+	 * generic box still sits on the top right corner, beyond the padding (issue #2622).
+	 */
+	public HeaderLayout(TextBlock circledCharacter, TextBlock stereo, TextBlock name, TextBlock generic,
+<span class="fc" id="L73">			ClockwiseTopRightBottomLeft padding) {</span>
+<span class="fc" id="L74">		this.circledCharacter = protectAgaintNull(circledCharacter);</span>
+<span class="fc" id="L75">		this.stereo = protectAgaintNull(stereo);</span>
+<span class="fc" id="L76">		this.name = protectAgaintNull(name);</span>
+<span class="fc" id="L77">		this.generic = protectAgaintNull(generic);</span>
+<span class="fc" id="L78">		this.padding = padding;</span>
+<span class="fc" id="L79">	}</span>
 
 	private static TextBlock protectAgaintNull(TextBlock block) {
-<span class="fc bfc" id="L62" title="All 2 branches covered.">		if (block == null) {</span>
-<span class="fc" id="L63">			return new TextBlockEmpty();</span>
+<span class="fc bfc" id="L82" title="All 2 branches covered.">		if (block == null) {</span>
+<span class="fc" id="L83">			return new TextBlockEmpty();</span>
 		}
-<span class="fc" id="L65">		return block;</span>
+<span class="fc" id="L85">		return block;</span>
 	}
 
 	public XDimension2D getDimension(StringBounder stringBounder) {
-<span class="fc" id="L69">		final XDimension2D nameDim = name.calculateDimension(stringBounder);</span>
-<span class="fc" id="L70">		final XDimension2D genericDim = generic.calculateDimension(stringBounder);</span>
-<span class="fc" id="L71">		final XDimension2D stereoDim = stereo.calculateDimension(stringBounder);</span>
-<span class="fc" id="L72">		final XDimension2D circleDim = circledCharacter.calculateDimension(stringBounder);</span>
+<span class="fc" id="L89">		final XDimension2D nameDim = name.calculateDimension(stringBounder);</span>
+<span class="fc" id="L90">		final XDimension2D genericDim = generic.calculateDimension(stringBounder);</span>
+<span class="fc" id="L91">		final XDimension2D stereoDim = stereo.calculateDimension(stringBounder);</span>
+<span class="fc" id="L92">		final XDimension2D circleDim = circledCharacter.calculateDimension(stringBounder);</span>
 
-<span class="fc" id="L74">		final double width = circleDim.getWidth() + Math.max(stereoDim.getWidth(), nameDim.getWidth())</span>
-<span class="fc" id="L75">				+ genericDim.getWidth();</span>
-<span class="fc" id="L76">		final double height = MathUtils.max(circleDim.getHeight(), stereoDim.getHeight() + nameDim.getHeight() + 10,</span>
-<span class="fc" id="L77">				genericDim.getHeight());</span>
-<span class="fc" id="L78">		return new XDimension2D(width, height);</span>
+<span class="fc bfc" id="L94" title="All 2 branches covered.">		if (padding != null) {</span>
+<span class="fc" id="L95">			final double width = padding.getLeft() + circleDim.getWidth() + gapAfterCircle(circleDim)</span>
+<span class="fc" id="L96">					+ Math.max(stereoDim.getWidth(), nameDim.getWidth()) + padding.getRight() + genericDim.getWidth();</span>
+<span class="fc" id="L97">			final double content = Math.max(circleDim.getHeight(), stereoDim.getHeight() + nameDim.getHeight());</span>
+<span class="fc" id="L98">			final double height = Math.max(content + padding.getTop() + padding.getBottom(), genericDim.getHeight());</span>
+<span class="fc" id="L99">			return new XDimension2D(width, height);</span>
+		}
+
+<span class="fc" id="L102">		final double width = circleDim.getWidth() + Math.max(stereoDim.getWidth(), nameDim.getWidth())</span>
+<span class="fc" id="L103">				+ genericDim.getWidth();</span>
+<span class="fc" id="L104">		final double height = MathUtils.max(circleDim.getHeight(), stereoDim.getHeight() + nameDim.getHeight() + 10,</span>
+<span class="fc" id="L105">				genericDim.getHeight());</span>
+<span class="fc" id="L106">		return new XDimension2D(width, height);</span>
+	}
+
+	private static double gapAfterCircle(XDimension2D circleDim) {
+<span class="fc bfc" id="L110" title="All 2 branches covered.">		if (circleDim.getWidth() == 0)</span>
+<span class="fc" id="L111">			return 0;</span>
+<span class="fc" id="L112">		return GAP_AFTER_CIRCLE;</span>
 	}
 
 	public void drawU(UGraphic ug, double width, double height) {
 
-<span class="fc" id="L83">		final StringBounder stringBounder = ug.getStringBounder();</span>
-<span class="fc" id="L84">		final XDimension2D nameDim = name.calculateDimension(stringBounder);</span>
-<span class="fc" id="L85">		final XDimension2D genericDim = generic.calculateDimension(stringBounder);</span>
-<span class="fc" id="L86">		final XDimension2D stereoDim = stereo.calculateDimension(stringBounder);</span>
-<span class="fc" id="L87">		final XDimension2D circleDim = circledCharacter.calculateDimension(stringBounder);</span>
+<span class="fc" id="L117">		final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L118">		final XDimension2D nameDim = name.calculateDimension(stringBounder);</span>
+<span class="fc" id="L119">		final XDimension2D genericDim = generic.calculateDimension(stringBounder);</span>
+<span class="fc" id="L120">		final XDimension2D stereoDim = stereo.calculateDimension(stringBounder);</span>
+<span class="fc" id="L121">		final XDimension2D circleDim = circledCharacter.calculateDimension(stringBounder);</span>
 
-<span class="fc" id="L89">		final double widthStereoAndName = Math.max(stereoDim.getWidth(), nameDim.getWidth());</span>
-<span class="fc" id="L90">		final double suppWith = Math.max(0, width - circleDim.getWidth() - widthStereoAndName - genericDim.getWidth());</span>
-<span class="pc bpc" id="L91" title="2 of 4 branches missed.">		if (TeaVM.a()) assert suppWith &gt;= 0;</span>
-
-<span class="fc" id="L93">		final double h2 = Math.min(circleDim.getWidth() / 4, suppWith * 0.1);</span>
-<span class="fc" id="L94">		final double h1 = (suppWith - h2) / 2;</span>
-<span class="pc bpc" id="L95" title="2 of 4 branches missed.">		if (TeaVM.a()) assert h1 &gt;= 0;</span>
-<span class="pc bpc" id="L96" title="2 of 4 branches missed.">		if (TeaVM.a()) assert h2 &gt;= 0;</span>
-
-<span class="fc" id="L98">		final double xCircle = h1;</span>
-<span class="fc" id="L99">		final double yCircle = (height - circleDim.getHeight()) / 2;</span>
-<span class="fc" id="L100">		circledCharacter.drawU(ug.apply(new UTranslate(xCircle, yCircle)));</span>
-
-<span class="fc" id="L102">		final double diffHeight = height - stereoDim.getHeight() - nameDim.getHeight();</span>
-<span class="fc" id="L103">		final double xStereo = circleDim.getWidth() + (widthStereoAndName - stereoDim.getWidth()) / 2 + h1 + h2;</span>
-<span class="fc" id="L104">		final double yStereo = diffHeight / 2;</span>
-<span class="fc" id="L105">		stereo.drawU(ug.apply(new UTranslate(xStereo, yStereo)));</span>
-
-<span class="fc" id="L107">		final double xName = circleDim.getWidth() + (widthStereoAndName - nameDim.getWidth()) / 2 + h1 + h2;</span>
-<span class="fc" id="L108">		final double yName = diffHeight / 2 + stereoDim.getHeight();</span>
-<span class="fc" id="L109">		name.drawU(ug.apply(new UTranslate(xName, yName)));</span>
-
-<span class="fc bfc" id="L111" title="All 2 branches covered.">		if (genericDim.getWidth() &gt; 0) {</span>
-<span class="fc" id="L112">			final double delta = 4;</span>
-<span class="fc" id="L113">			final double xGeneric = width - genericDim.getWidth() + delta;</span>
-<span class="fc" id="L114">			final double yGeneric = -delta;</span>
-<span class="fc" id="L115">			generic.drawU(ug.apply(new UTranslate(xGeneric, yGeneric)));</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">		if (padding != null) {</span>
+<span class="fc" id="L124">			drawPadded(ug, width, height, nameDim, genericDim, stereoDim, circleDim);</span>
+<span class="fc" id="L125">			return;</span>
 		}
-<span class="fc" id="L117">	}</span>
+
+<span class="fc" id="L128">		final double widthStereoAndName = Math.max(stereoDim.getWidth(), nameDim.getWidth());</span>
+<span class="fc" id="L129">		final double suppWith = Math.max(0, width - circleDim.getWidth() - widthStereoAndName - genericDim.getWidth());</span>
+<span class="pc bpc" id="L130" title="2 of 4 branches missed.">		if (TeaVM.a()) assert suppWith &gt;= 0;</span>
+
+<span class="fc" id="L132">		final double h2 = Math.min(circleDim.getWidth() / 4, suppWith * 0.1);</span>
+<span class="fc" id="L133">		final double h1 = (suppWith - h2) / 2;</span>
+<span class="pc bpc" id="L134" title="2 of 4 branches missed.">		if (TeaVM.a()) assert h1 &gt;= 0;</span>
+<span class="pc bpc" id="L135" title="2 of 4 branches missed.">		if (TeaVM.a()) assert h2 &gt;= 0;</span>
+
+<span class="fc" id="L137">		final double xCircle = h1;</span>
+<span class="fc" id="L138">		final double yCircle = (height - circleDim.getHeight()) / 2;</span>
+<span class="fc" id="L139">		circledCharacter.drawU(ug.apply(new UTranslate(xCircle, yCircle)));</span>
+
+<span class="fc" id="L141">		final double diffHeight = height - stereoDim.getHeight() - nameDim.getHeight();</span>
+<span class="fc" id="L142">		final double xStereo = circleDim.getWidth() + (widthStereoAndName - stereoDim.getWidth()) / 2 + h1 + h2;</span>
+<span class="fc" id="L143">		final double yStereo = diffHeight / 2;</span>
+<span class="fc" id="L144">		stereo.drawU(ug.apply(new UTranslate(xStereo, yStereo)));</span>
+
+<span class="fc" id="L146">		final double xName = circleDim.getWidth() + (widthStereoAndName - nameDim.getWidth()) / 2 + h1 + h2;</span>
+<span class="fc" id="L147">		final double yName = diffHeight / 2 + stereoDim.getHeight();</span>
+<span class="fc" id="L148">		name.drawU(ug.apply(new UTranslate(xName, yName)));</span>
+
+<span class="fc bfc" id="L150" title="All 2 branches covered.">		if (genericDim.getWidth() &gt; 0) {</span>
+<span class="fc" id="L151">			final double delta = 4;</span>
+<span class="fc" id="L152">			final double xGeneric = width - genericDim.getWidth() + delta;</span>
+<span class="fc" id="L153">			final double yGeneric = -delta;</span>
+<span class="fc" id="L154">			generic.drawU(ug.apply(new UTranslate(xGeneric, yGeneric)));</span>
+		}
+<span class="fc" id="L156">	}</span>
+
+	private void drawPadded(UGraphic ug, double width, double height, XDimension2D nameDim, XDimension2D genericDim,
+			XDimension2D stereoDim, XDimension2D circleDim) {
+<span class="fc" id="L160">		final double gap = gapAfterCircle(circleDim);</span>
+<span class="fc" id="L161">		final double widthStereoAndName = Math.max(stereoDim.getWidth(), nameDim.getWidth());</span>
+<span class="fc" id="L162">		final double innerWidth = width - padding.getLeft() - padding.getRight() - genericDim.getWidth();</span>
+<span class="fc" id="L163">		final double innerHeight = height - padding.getTop() - padding.getBottom();</span>
+
+		// Any extra width is spread as in the historical layout: the circle and the
+		// text move towards the center, the text a little more.
+<span class="fc" id="L167">		final double suppWith = Math.max(0, innerWidth - circleDim.getWidth() - gap - widthStereoAndName);</span>
+<span class="fc" id="L168">		final double h2 = Math.min(circleDim.getWidth() / 4, suppWith * 0.1);</span>
+<span class="fc" id="L169">		final double h1 = (suppWith - h2) / 2;</span>
+
+<span class="fc" id="L171">		final double xCircle = padding.getLeft() + h1;</span>
+<span class="fc" id="L172">		final double yCircle = padding.getTop() + (innerHeight - circleDim.getHeight()) / 2;</span>
+<span class="fc" id="L173">		circledCharacter.drawU(ug.apply(new UTranslate(xCircle, yCircle)));</span>
+
+<span class="fc" id="L175">		final double xText = xCircle + circleDim.getWidth() + gap + h2;</span>
+<span class="fc" id="L176">		final double yStereo = padding.getTop() + (innerHeight - stereoDim.getHeight() - nameDim.getHeight()) / 2;</span>
+<span class="fc" id="L177">		stereo.drawU(ug.apply(new UTranslate(xText + (widthStereoAndName - stereoDim.getWidth()) / 2, yStereo)));</span>
+
+<span class="fc" id="L179">		final double yName = yStereo + stereoDim.getHeight();</span>
+<span class="fc" id="L180">		name.drawU(ug.apply(new UTranslate(xText + (widthStereoAndName - nameDim.getWidth()) / 2, yName)));</span>
+
+<span class="fc bfc" id="L182" title="All 2 branches covered.">		if (genericDim.getWidth() &gt; 0) {</span>
+<span class="fc" id="L183">			final double delta = 4;</span>
+<span class="fc" id="L184">			generic.drawU(ug.apply(new UTranslate(width - genericDim.getWidth() + delta, -delta)));</span>
+		}
+<span class="fc" id="L186">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

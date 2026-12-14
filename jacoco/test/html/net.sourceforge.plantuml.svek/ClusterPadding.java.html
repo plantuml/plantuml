@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClusterPadding.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.svek</a> &gt; <span class="el_source">ClusterPadding.java</span></div><h1>ClusterPadding.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ *
+ */
+package net.sourceforge.plantuml.svek;
+
+import net.sourceforge.plantuml.klimt.geom.RectangleArea;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
+
+/**
+ * The style Padding of a cluster (issue #2622): the room between its frame and
+ * the entities and clusters it holds, and at the top between its header and
+ * them.
+ *
+ * Graphviz and Smetana know one margin per cluster, the same on its four sides,
+ * and a label at its top. The layout is asked for the largest of the left, right
+ * and bottom paddings as margin, and for a label tall enough for the header and
+ * the top padding; the frame is then drawn closer to the content on each side
+ * that asks for less, so that what the layout reserved in excess is left empty
+ * outside the frame. The frame stays wide enough for its header.
+ */
+public final class ClusterPadding {
+
+	/** How much wider than its label Graphviz and Smetana make a cluster. */
+	public static final int LABEL_TO_CLUSTER_WIDTH = 16;
+
+	/**
+	 * How much room Graphviz and Smetana reserve above the content of a cluster
+	 * for its label, on top of the height of the label.
+	 */
+	public static final int LABEL_TO_CLUSTER_HEIGHT = 8;
+
+	/** The margin of a Graphviz cluster that does not declare one. */
+	public static final int GRAPHVIZ_MARGIN = 8;
+
+	private final ClockwiseTopRightBottomLeft padding;
+	private final int clusterMargin;
+	private final int labelHeight;
+	private final double margin;
+	private final double top;
+	private final double header;
+	private final double minWidth;
+
+	private ClusterPadding(ClockwiseTopRightBottomLeft padding, int clusterMargin, int labelHeight, double margin,
+<span class="fc" id="L76">			double top, double header, double minWidth) {</span>
+<span class="fc" id="L77">		this.padding = padding;</span>
+<span class="fc" id="L78">		this.clusterMargin = clusterMargin;</span>
+<span class="fc" id="L79">		this.labelHeight = labelHeight;</span>
+<span class="fc" id="L80">		this.margin = margin;</span>
+<span class="fc" id="L81">		this.top = top;</span>
+<span class="fc" id="L82">		this.header = header;</span>
+<span class="fc" id="L83">		this.minWidth = minWidth;</span>
+<span class="fc" id="L84">	}</span>
+
+	/**
+	 * What to ask the layout for.
+	 *
+	 * @param padding     the style Padding of the cluster
+	 * @param innerMargin the room the layout already leaves between the cluster
+	 *                    and its content, through the subclusters it nests inside
+	 *                    it
+	 * @param withLabel   whether the cluster has a label
+	 * @param labelWidth  the width of its label
+	 * @param labelHeight the height its label has without padding
+	 * @param header      from the top of the frame to the bottom of the header,
+	 *                    where the top padding starts
+	 */
+	public static ClusterPadding create(ClockwiseTopRightBottomLeft padding, int innerMargin, boolean withLabel,
+			int labelWidth, int labelHeight, double header) {
+<span class="fc" id="L101">		final double sides = Math.max(padding.getBottom(), Math.max(padding.getLeft(), padding.getRight()));</span>
+		// Without a label, only the margin makes room above the content
+<span class="pc bpc" id="L103" title="1 of 2 branches missed.">		final double needed = withLabel ? sides : Math.max(sides, padding.getTop());</span>
+<span class="fc" id="L104">		final int clusterMargin = Math.max(0, (int) Math.ceil(needed) - innerMargin);</span>
+<span class="fc" id="L105">		final double margin = clusterMargin + innerMargin;</span>
+<span class="pc bpc" id="L106" title="1 of 2 branches missed.">		if (withLabel == false)</span>
+<span class="nc" id="L107">			return new ClusterPadding(padding, clusterMargin, 0, margin, margin, 0, 0);</span>
+
+<span class="fc" id="L109">		int height = labelHeight;</span>
+<span class="fc" id="L110">		final double missing = header + padding.getTop() - (labelHeight + LABEL_TO_CLUSTER_HEIGHT + margin);</span>
+<span class="fc bfc" id="L111" title="All 2 branches covered.">		if (missing &gt; 0)</span>
+<span class="fc" id="L112">			height += (int) Math.ceil(missing);</span>
+<span class="fc" id="L113">		return new ClusterPadding(padding, clusterMargin, height, margin, height + LABEL_TO_CLUSTER_HEIGHT + margin,</span>
+				header, labelWidth + LABEL_TO_CLUSTER_WIDTH);
+	}
+
+	/** The margin of the cluster itself. */
+	public int getClusterMargin() {
+<span class="fc" id="L119">		return clusterMargin;</span>
+	}
+
+	/** The height of the label of the cluster. */
+	public int getLabelHeight() {
+<span class="fc" id="L124">		return labelHeight;</span>
+	}
+
+	/**
+	 * The frame of the cluster, from the box the layout gave it: closer to the
+	 * content on each side whose padding is smaller than what the layout reserved.
+	 */
+	public RectangleArea fit(RectangleArea layout) {
+<span class="fc" id="L132">		double left = Math.max(0, margin - padding.getLeft());</span>
+<span class="fc" id="L133">		double right = Math.max(0, margin - padding.getRight());</span>
+<span class="fc" id="L134">		final double room = Math.max(0, layout.getWidth() - minWidth);</span>
+<span class="fc bfc" id="L135" title="All 2 branches covered.">		if (left + right &gt; room) {</span>
+			// The header needs that width: give it back to both sides in proportion
+<span class="fc" id="L137">			left = left * room / (left + right);</span>
+<span class="fc" id="L138">			right = room - left;</span>
+		}
+<span class="fc" id="L140">		final double above = Math.max(0, top - header - padding.getTop());</span>
+<span class="fc" id="L141">		final double below = Math.max(0, margin - padding.getBottom());</span>
+<span class="fc" id="L142">		return new RectangleArea(layout.getMinX() + left, layout.getMinY() + above, layout.getMaxX() - right,</span>
+<span class="fc" id="L143">				layout.getMaxY() - below);</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

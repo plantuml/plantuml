@@ -267,13 +267,13 @@ public class CommandHideShowByGender extends SingleLineCommand2&lt;TitledDiagram
 				// Not sure it could really happens... to be checked
 <span class="nc" id="L268">				return CommandExecutionResult.error(&quot;No such quark &quot; + arg1);</span>
 
-<span class="pc bpc" id="L270" title="1 of 2 branches missed.">			if (portion == EntityPortion.METHOD)</span>
+<span class="fc bfc" id="L270" title="All 2 branches covered.">			if (portion == EntityPortion.METHOD)</span>
 <span class="fc" id="L271">				gender = EntityGenderUtils.byClassName(arg1);</span>
 			else {
-<span class="nc" id="L273">				Entity entity = quark.getData();</span>
-<span class="nc bnc" id="L274" title="All 2 branches missed.">				if (entity == null)</span>
+<span class="fc" id="L273">				Entity entity = quark.getData();</span>
+<span class="pc bpc" id="L274" title="1 of 2 branches missed.">				if (entity == null)</span>
 <span class="nc" id="L275">					return CommandExecutionResult.error(&quot;No such element &quot; + quark.getName());</span>
-<span class="nc" id="L276">				gender = EntityGenderUtils.byEntityAlone(entity);</span>
+<span class="fc" id="L276">				gender = EntityGenderUtils.byEntityAlone(entity);</span>
 			}
 		}
 <span class="fc bfc" id="L279" title="All 2 branches covered.">		final boolean empty = arg.get(&quot;EMPTY&quot;, 0) != null;</span>

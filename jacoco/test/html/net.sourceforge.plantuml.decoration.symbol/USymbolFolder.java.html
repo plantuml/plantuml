@@ -147,64 +147,74 @@ public class USymbolFolder extends USymbol {
 <span class="fc" id="L147">		return new Margin(10, 10 + 10, 10 + 3, 10);</span>
 	}
 
+	private Margin getMargin(Fashion fashion) {
+		// The tab around the title, whose height is added to the texts.
+<span class="fc" id="L152">		return withPadding(fashion, getMargin(), new Margin(0, 0, marginTitleY1 + marginTitleY2, 0));</span>
+	}
+
 	@Override
 	public TextBlock asSmall(final TextBlock title, final TextBlock label, final TextBlock stereotype,
 			final Fashion symbolContext, final HorizontalAlignment stereoAlignment) {
-<span class="fc" id="L153">		Objects.requireNonNull(title);</span>
-<span class="fc" id="L154">		return new TextBlock() {</span>
+<span class="fc" id="L158">		Objects.requireNonNull(title);</span>
+<span class="fc" id="L159">		return new TextBlock() {</span>
 
 			public void drawU(UGraphic ug) {
-<span class="fc" id="L157">				final XDimension2D dim = calculateDimension(ug.getStringBounder());</span>
-<span class="fc" id="L158">				ug = UGraphicStencil.create(ug, dim);</span>
-<span class="fc" id="L159">				ug = symbolContext.apply(ug);</span>
-<span class="fc" id="L160">				final XDimension2D dimTitle = getDimTitle(ug.getStringBounder());</span>
-<span class="fc" id="L161">				drawFolder(ug, dim.getWidth(), dim.getHeight(), dimTitle, symbolContext.getDeltaShadow(),</span>
-<span class="fc" id="L162">						symbolContext.getRoundCorner());</span>
-<span class="fc" id="L163">				final Margin margin = getMargin();</span>
-<span class="fc" id="L164">				final TextBlock tb = TextBlockUtils.mergeTB(stereotype, label, HorizontalAlignment.CENTER);</span>
-<span class="fc bfc" id="L165" title="All 2 branches covered.">				if (showTitle)</span>
-<span class="fc" id="L166">					title.drawU(ug.apply(new UTranslate(4, 3)));</span>
+<span class="fc" id="L162">				final XDimension2D dim = calculateDimension(ug.getStringBounder());</span>
+<span class="fc" id="L163">				ug = UGraphicStencil.create(ug, dim);</span>
+<span class="fc" id="L164">				ug = symbolContext.apply(ug);</span>
+<span class="fc" id="L165">				final XDimension2D dimTitle = getDimTitle(ug.getStringBounder());</span>
+<span class="fc" id="L166">				drawFolder(ug, dim.getWidth(), dim.getHeight(), dimTitle, symbolContext.getDeltaShadow(),</span>
+<span class="fc" id="L167">						symbolContext.getRoundCorner());</span>
+<span class="fc" id="L168">				final Margin margin = getMargin(symbolContext);</span>
+<span class="fc" id="L169">				final TextBlock tb = TextBlockUtils.mergeTB(stereotype, label, HorizontalAlignment.CENTER);</span>
+<span class="fc bfc" id="L170" title="All 2 branches covered.">				if (showTitle)</span>
+<span class="fc" id="L171">					title.drawU(ug.apply(new UTranslate(4, 3)));</span>
 
-<span class="fc" id="L168">				tb.drawU(ug.apply(new UTranslate(margin.getX1(), margin.getY1() + dimTitle.getHeight())));</span>
-<span class="fc" id="L169">			}</span>
+<span class="fc" id="L173">				tb.drawU(ug.apply(new UTranslate(margin.getX1(), margin.getY1() + dimTitle.getHeight())));</span>
+<span class="fc" id="L174">			}</span>
 
 			private XDimension2D getDimTitle(StringBounder stringBounder) {
-<span class="fc bfc" id="L172" title="All 2 branches covered.">				return showTitle ? title.calculateDimension(stringBounder) : new XDimension2D(40, 15);</span>
+<span class="fc bfc" id="L177" title="All 2 branches covered.">				return showTitle ? title.calculateDimension(stringBounder) : new XDimension2D(40, 15);</span>
 			}
 
 			@Fast
 			@Override
 			public XDimension2D calculateDimension(StringBounder stringBounder) {
-<span class="fc" id="L178">				final XDimension2D dimName = getDimTitle(stringBounder);</span>
-<span class="fc" id="L179">				final XDimension2D dimLabel = label.calculateDimension(stringBounder);</span>
-<span class="fc" id="L180">				final XDimension2D dimStereo = stereotype.calculateDimension(stringBounder);</span>
-<span class="fc" id="L181">				return getMargin().addDimension(dimName.mergeTB(dimStereo, dimLabel));</span>
+<span class="fc" id="L183">				final XDimension2D dimName = getDimTitle(stringBounder);</span>
+<span class="fc" id="L184">				final XDimension2D dimLabel = label.calculateDimension(stringBounder);</span>
+<span class="fc" id="L185">				final XDimension2D dimStereo = stereotype.calculateDimension(stringBounder);</span>
+<span class="fc" id="L186">				final XDimension2D dim = getMargin(symbolContext).addDimension(dimName.mergeTB(dimStereo, dimLabel));</span>
+<span class="fc bfc" id="L187" title="All 2 branches covered.">				if (symbolContext.getPadding() == null)</span>
+<span class="fc" id="L188">					return dim;</span>
+
+				// A small Padding must still leave room for the tab and its slope
+<span class="fc" id="L191">				return dim.atLeast(getWTitle(dim.getWidth(), dimName) + marginTitleX3, 0);</span>
 			}
 
 			@Override
 			public MagneticBorder getMagneticBorder() {
-<span class="nc" id="L186">				return new MagneticBorder() {</span>
+<span class="nc" id="L196">				return new MagneticBorder() {</span>
 
 					@Override
 					public UTranslate getForceAt(StringBounder stringBounder, XPoint2D position) {
-<span class="nc" id="L190">						final XDimension2D dim = calculateDimension(stringBounder);</span>
-<span class="nc" id="L191">						final XDimension2D dimTitle = getDimTitle(stringBounder);</span>
-<span class="nc" id="L192">						final double wtitle = getWTitle(dim.getWidth(), dimTitle);</span>
-<span class="nc" id="L193">						final double htitle = getHTitle(dimTitle);</span>
+<span class="nc" id="L200">						final XDimension2D dim = calculateDimension(stringBounder);</span>
+<span class="nc" id="L201">						final XDimension2D dimTitle = getDimTitle(stringBounder);</span>
+<span class="nc" id="L202">						final double wtitle = getWTitle(dim.getWidth(), dimTitle);</span>
+<span class="nc" id="L203">						final double htitle = getHTitle(dimTitle);</span>
 
-<span class="nc bnc" id="L195" title="All 6 branches missed.">						if (position.getX() &gt;= wtitle &amp;&amp; position.getY() &gt;= 0 &amp;&amp; position.getY() &lt;= htitle)</span>
-<span class="nc" id="L196">							return new UTranslate(0, htitle);</span>
+<span class="nc bnc" id="L205" title="All 6 branches missed.">						if (position.getX() &gt;= wtitle &amp;&amp; position.getY() &gt;= 0 &amp;&amp; position.getY() &lt;= htitle)</span>
+<span class="nc" id="L206">							return new UTranslate(0, htitle);</span>
 
-<span class="nc bnc" id="L198" title="All 4 branches missed.">						if (position.getY() &lt;= 0 &amp;&amp; position.getX() &gt;= wtitle + marginTitleX3)</span>
-<span class="nc" id="L199">							return new UTranslate(0, htitle);</span>
+<span class="nc bnc" id="L208" title="All 4 branches missed.">						if (position.getY() &lt;= 0 &amp;&amp; position.getX() &gt;= wtitle + marginTitleX3)</span>
+<span class="nc" id="L209">							return new UTranslate(0, htitle);</span>
 
-<span class="nc bnc" id="L201" title="All 4 branches missed.">						if (position.getY() &lt;= 0 &amp;&amp; position.getX() &gt;= wtitle - marginTitleX3) {</span>
-<span class="nc" id="L202">							final double delta = position.getX() - (wtitle - marginTitleX3);</span>
-<span class="nc" id="L203">							final double how = delta / (2 * marginTitleX3);</span>
-<span class="nc" id="L204">							return new UTranslate(0, htitle * how);</span>
+<span class="nc bnc" id="L211" title="All 4 branches missed.">						if (position.getY() &lt;= 0 &amp;&amp; position.getX() &gt;= wtitle - marginTitleX3) {</span>
+<span class="nc" id="L212">							final double delta = position.getX() - (wtitle - marginTitleX3);</span>
+<span class="nc" id="L213">							final double how = delta / (2 * marginTitleX3);</span>
+<span class="nc" id="L214">							return new UTranslate(0, htitle * how);</span>
 						}
 
-<span class="nc" id="L207">						return UTranslate.none();</span>
+<span class="nc" id="L217">						return UTranslate.none();</span>
 					}
 				};
 
@@ -216,51 +226,51 @@ public class USymbolFolder extends USymbol {
 	public TextBlock asBig(final TextBlock title, HorizontalAlignment labelAlignment, final TextBlock stereotype,
 			final double width, final double height, final Fashion symbolContext,
 			final HorizontalAlignment stereoAlignment) {
-<span class="fc" id="L219">		return new TextBlock() {</span>
+<span class="fc" id="L229">		return new TextBlock() {</span>
 
 			public void drawU(UGraphic ug) {
-<span class="fc" id="L222">				final StringBounder stringBounder = ug.getStringBounder();</span>
-<span class="fc" id="L223">				final XDimension2D dim = calculateDimension(stringBounder);</span>
-<span class="fc" id="L224">				ug = symbolContext.apply(ug);</span>
-<span class="fc" id="L225">				final XDimension2D dimTitle = title.calculateDimension(stringBounder);</span>
-<span class="fc" id="L226">				drawFolder(ug, dim.getWidth(), dim.getHeight(), dimTitle, symbolContext.getDeltaShadow(),</span>
-<span class="fc" id="L227">						symbolContext.getRoundCorner());</span>
-<span class="fc" id="L228">				title.drawU(ug.apply(new UTranslate(4, 2)));</span>
-<span class="fc" id="L229">				final XDimension2D dimStereo = stereotype.calculateDimension(stringBounder);</span>
-<span class="fc" id="L230">				final double posStereo = (width - dimStereo.getWidth()) / 2;</span>
+<span class="fc" id="L232">				final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L233">				final XDimension2D dim = calculateDimension(stringBounder);</span>
+<span class="fc" id="L234">				ug = symbolContext.apply(ug);</span>
+<span class="fc" id="L235">				final XDimension2D dimTitle = title.calculateDimension(stringBounder);</span>
+<span class="fc" id="L236">				drawFolder(ug, dim.getWidth(), dim.getHeight(), dimTitle, symbolContext.getDeltaShadow(),</span>
+<span class="fc" id="L237">						symbolContext.getRoundCorner());</span>
+<span class="fc" id="L238">				title.drawU(ug.apply(new UTranslate(4, 2)));</span>
+<span class="fc" id="L239">				final XDimension2D dimStereo = stereotype.calculateDimension(stringBounder);</span>
+<span class="fc" id="L240">				final double posStereo = (width - dimStereo.getWidth()) / 2;</span>
 
-<span class="fc" id="L232">				stereotype.drawU(ug.apply(new UTranslate(4 + posStereo, 2 + getHTitle(dimTitle))));</span>
-<span class="fc" id="L233">			}</span>
+<span class="fc" id="L242">				stereotype.drawU(ug.apply(new UTranslate(4 + posStereo, 2 + getHTitle(dimTitle))));</span>
+<span class="fc" id="L243">			}</span>
 
 			@Fast
 			@Override
 			public XDimension2D calculateDimension(StringBounder stringBounder) {
-<span class="fc" id="L238">				return new XDimension2D(width, height);</span>
+<span class="fc" id="L248">				return new XDimension2D(width, height);</span>
 			}
 
 			@Override
 			public MagneticBorder getMagneticBorder() {
-<span class="fc" id="L243">				return new MagneticBorder() {</span>
+<span class="fc" id="L253">				return new MagneticBorder() {</span>
 
 					@Override
 					public UTranslate getForceAt(StringBounder stringBounder, XPoint2D position) {
-<span class="fc" id="L247">						final XDimension2D dim = calculateDimension(stringBounder);</span>
-<span class="fc" id="L248">						final XDimension2D dimTitle = title.calculateDimension(stringBounder);</span>
-<span class="fc" id="L249">						final double wtitle = getWTitle(dim.getWidth(), dimTitle);</span>
-<span class="fc" id="L250">						final double htitle = getHTitle(dimTitle);</span>
+<span class="fc" id="L257">						final XDimension2D dim = calculateDimension(stringBounder);</span>
+<span class="fc" id="L258">						final XDimension2D dimTitle = title.calculateDimension(stringBounder);</span>
+<span class="fc" id="L259">						final double wtitle = getWTitle(dim.getWidth(), dimTitle);</span>
+<span class="fc" id="L260">						final double htitle = getHTitle(dimTitle);</span>
 
-<span class="pc bpc" id="L252" title="3 of 6 branches missed.">						if (position.getX() &gt;= wtitle &amp;&amp; position.getY() &gt;= 0 &amp;&amp; position.getY() &lt;= htitle)</span>
-<span class="nc" id="L253">							return new UTranslate(0, htitle);</span>
+<span class="pc bpc" id="L262" title="1 of 6 branches missed.">						if (position.getX() &gt;= wtitle &amp;&amp; position.getY() &gt;= 0 &amp;&amp; position.getY() &lt;= htitle)</span>
+<span class="nc" id="L263">							return new UTranslate(0, htitle);</span>
 
-<span class="pc bpc" id="L255" title="1 of 4 branches missed.">						if (position.getY() &lt;= 0 &amp;&amp; position.getX() &gt;= wtitle + marginTitleX3)</span>
-<span class="fc" id="L256">							return new UTranslate(0, htitle);</span>
+<span class="fc bfc" id="L265" title="All 4 branches covered.">						if (position.getY() &lt;= 0 &amp;&amp; position.getX() &gt;= wtitle + marginTitleX3)</span>
+<span class="fc" id="L266">							return new UTranslate(0, htitle);</span>
 
-<span class="pc bpc" id="L258" title="3 of 4 branches missed.">						if (position.getY() &lt;= 0 &amp;&amp; position.getX() &gt;= wtitle - marginTitleX3) {</span>
-<span class="nc" id="L259">							final double delta = position.getX() - (wtitle - marginTitleX3);</span>
-<span class="nc" id="L260">							final double how = delta / (2 * marginTitleX3);</span>
-<span class="nc" id="L261">							return new UTranslate(0, htitle * how);</span>
+<span class="pc bpc" id="L268" title="1 of 4 branches missed.">						if (position.getY() &lt;= 0 &amp;&amp; position.getX() &gt;= wtitle - marginTitleX3) {</span>
+<span class="fc" id="L269">							final double delta = position.getX() - (wtitle - marginTitleX3);</span>
+<span class="fc" id="L270">							final double how = delta / (2 * marginTitleX3);</span>
+<span class="fc" id="L271">							return new UTranslate(0, htitle * how);</span>
 						}
-<span class="fc" id="L263">						return UTranslate.none();</span>
+<span class="fc" id="L273">						return UTranslate.none();</span>
 					}
 				};
 

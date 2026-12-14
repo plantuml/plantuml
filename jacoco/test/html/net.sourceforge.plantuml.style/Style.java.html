@@ -362,13 +362,52 @@ public class Style {
 <span class="fc" id="L362">		return ClockwiseTopRightBottomLeft.read(padding);</span>
 	}
 
+	/**
+	 * This style's Padding for a box whose spacing predates style padding (a class,
+	 * the fields of an object), or null for &quot;keep the historical spacing&quot;. That is
+	 * the case when no selector declares a Padding, but also when the one that wins
+	 * is the global &quot;root { Padding ... }&quot;: many themes declare one for the other
+	 * diagrams, and honouring it here would move every themed class (issue #2622).
+	 * A Padding declared on &quot;element&quot;, &quot;class&quot;, &quot;object&quot;, a stereotype... is used.
+	 */
+	public ClockwiseTopRightBottomLeft getPaddingNotFromRoot(StyleBuilder styleBuilder) {
+<span class="fc bfc" id="L374" title="All 2 branches covered.">		if (isDeclaredNotFromRoot(PName.Padding, styleBuilder) == false)</span>
+<span class="fc" id="L375">			return null;</span>
+
+<span class="fc" id="L377">		return getPadding();</span>
+	}
+
 	public ClockwiseTopRightBottomLeft getMargin() {
-<span class="fc" id="L366">		final String margin = value(PName.Margin).asString();</span>
-<span class="fc" id="L367">		return ClockwiseTopRightBottomLeft.read(margin);</span>
+<span class="fc" id="L381">		final String margin = value(PName.Margin).asString();</span>
+<span class="fc" id="L382">		return ClockwiseTopRightBottomLeft.read(margin);</span>
+	}
+
+	/**
+	 * The Margin counterpart of {@link #getPaddingNotFromRoot(StyleBuilder)}: this
+	 * style's Margin, or null when no selector declares one or when the one that
+	 * wins is the global &quot;root { Margin ... }&quot;.
+	 */
+	public ClockwiseTopRightBottomLeft getMarginNotFromRoot(StyleBuilder styleBuilder) {
+<span class="fc bfc" id="L391" title="All 2 branches covered.">		if (isDeclaredNotFromRoot(PName.Margin, styleBuilder) == false)</span>
+<span class="fc" id="L392">			return null;</span>
+
+<span class="fc" id="L394">		return getMargin();</span>
+	}
+
+	private boolean isDeclaredNotFromRoot(PName name, StyleBuilder styleBuilder) {
+<span class="fc bfc" id="L398" title="All 2 branches covered.">		if (hasValue(name) == false)</span>
+<span class="fc" id="L399">			return false;</span>
+
+<span class="fc" id="L401">		final Style root = styleBuilder.getMergedStyle(StyleQueries.ROOT);</span>
+<span class="pc bpc" id="L402" title="1 of 4 branches missed.">		if (root != null &amp;&amp; root.hasValue(name)</span>
+<span class="pc bpc" id="L403" title="1 of 2 branches missed.">				&amp;&amp; root.value(name).getSpecificity().compareTo(value(name).getSpecificity()) == 0)</span>
+<span class="fc" id="L404">			return false;</span>
+
+<span class="fc" id="L406">		return true;</span>
 	}
 
 	public HorizontalAlignment getHorizontalAlignment() {
-<span class="fc" id="L371">		return value(PName.HorizontalAlignment).asHorizontalAlignment();</span>
+<span class="fc" id="L410">		return value(PName.HorizontalAlignment).asHorizontalAlignment();</span>
 	}
 
 	public static final String ID_TITLE = &quot;_title&quot;;
@@ -377,36 +416,36 @@ public class Style {
 
 	public TextBlock createTextBlockBordered(Display note, HColorSet set, ISkinSimple spriteContainer, String id,
 			LineBreakStrategy lineBreak) {
-<span class="fc" id="L380">		final HorizontalAlignment alignment = this.getHorizontalAlignment();</span>
-<span class="fc" id="L381">		final FontConfiguration fc = this.getFontConfiguration(set);</span>
+<span class="fc" id="L419">		final HorizontalAlignment alignment = this.getHorizontalAlignment();</span>
+<span class="fc" id="L420">		final FontConfiguration fc = this.getFontConfiguration(set);</span>
 
-<span class="fc" id="L383">		final TextBlock textBlock = note.create0(fc, alignment, spriteContainer, lineBreak, CreoleMode.FULL, null,</span>
+<span class="fc" id="L422">		final TextBlock textBlock = note.create0(fc, alignment, spriteContainer, lineBreak, CreoleMode.FULL, null,</span>
 				null);
 
-<span class="fc" id="L386">		final HColor backgroundColor = this.value(PName.BackGroundColor).asColor(set);</span>
-<span class="fc" id="L387">		final HColor lineColor = this.value(PName.LineColor).asColor(set);</span>
-<span class="fc" id="L388">		final UStroke stroke = this.getStroke();</span>
-<span class="fc" id="L389">		final int cornersize = this.value(PName.RoundCorner).asInt();</span>
-<span class="fc" id="L390">		final ClockwiseTopRightBottomLeft margin = this.getMargin();</span>
-<span class="fc" id="L391">		final ClockwiseTopRightBottomLeft padding = this.getPadding();</span>
-<span class="fc" id="L392">		final TextBlock result = TextBlockUtils.bordered(textBlock, stroke, lineColor, backgroundColor, cornersize,</span>
+<span class="fc" id="L425">		final HColor backgroundColor = this.value(PName.BackGroundColor).asColor(set);</span>
+<span class="fc" id="L426">		final HColor lineColor = this.value(PName.LineColor).asColor(set);</span>
+<span class="fc" id="L427">		final UStroke stroke = this.getStroke();</span>
+<span class="fc" id="L428">		final int cornersize = this.value(PName.RoundCorner).asInt();</span>
+<span class="fc" id="L429">		final ClockwiseTopRightBottomLeft margin = this.getMargin();</span>
+<span class="fc" id="L430">		final ClockwiseTopRightBottomLeft padding = this.getPadding();</span>
+<span class="fc" id="L431">		final TextBlock result = TextBlockUtils.bordered(textBlock, stroke, lineColor, backgroundColor, cornersize,</span>
 				padding, id);
-<span class="fc" id="L394">		return TextBlockUtils.withMargin(result, margin);</span>
+<span class="fc" id="L433">		return TextBlockUtils.withMargin(result, margin);</span>
 	}
 
 	public UGraphic applyStrokeAndLineColor(UGraphic ug, HColorSet colorSet) {
-<span class="fc" id="L398">		final HColor color = value(PName.LineColor).asColor(colorSet);</span>
-<span class="pc bpc" id="L399" title="1 of 2 branches missed.">		if (color == null)</span>
-<span class="nc" id="L400">			ug = ug.apply(HColors.none());</span>
+<span class="fc" id="L437">		final HColor color = value(PName.LineColor).asColor(colorSet);</span>
+<span class="pc bpc" id="L438" title="1 of 2 branches missed.">		if (color == null)</span>
+<span class="nc" id="L439">			ug = ug.apply(HColors.none());</span>
 		else
-<span class="fc" id="L402">			ug = ug.apply(color);</span>
+<span class="fc" id="L441">			ug = ug.apply(color);</span>
 
-<span class="fc" id="L404">		ug = ug.apply(getStroke());</span>
-<span class="fc" id="L405">		return ug;</span>
+<span class="fc" id="L443">		ug = ug.apply(getStroke());</span>
+<span class="fc" id="L444">		return ug;</span>
 	}
 
 	public Colors toColors(HColorSet colorSet) {
-<span class="fc" id="L409">		return Colors.empty().applyStyle(this, colorSet);</span>
+<span class="fc" id="L448">		return Colors.empty().applyStyle(this, colorSet);</span>
 
 	}
 

@@ -109,6 +109,15 @@ loadScripts(document, 'script');</script>
  <a href="../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>&nbsp;name,
  <a href="../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>&nbsp;generic)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(net.sourceforge.plantuml.klimt.shape.TextBlock,net.sourceforge.plantuml.klimt.shape.TextBlock,net.sourceforge.plantuml.klimt.shape.TextBlock,net.sourceforge.plantuml.klimt.shape.TextBlock,net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft)" class="member-name-link">HeaderLayout</a><wbr>(<a href="../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>&nbsp;circledCharacter,
+ <a href="../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>&nbsp;stereo,
+ <a href="../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>&nbsp;name,
+ <a href="../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>&nbsp;generic,
+ <a href="../style/ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a>&nbsp;padding)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">With a null padding, the historical layout: each block comes with its own
+ margins, and 10 is added to the height of the text.</div>
+</div>
 </div>
 </section>
 </li>
@@ -155,6 +164,20 @@ loadScripts(document, 'script');</script>
  <a href="../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>&nbsp;stereo,
  <a href="../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>&nbsp;name,
  <a href="../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>&nbsp;generic)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(net.sourceforge.plantuml.klimt.shape.TextBlock,net.sourceforge.plantuml.klimt.shape.TextBlock,net.sourceforge.plantuml.klimt.shape.TextBlock,net.sourceforge.plantuml.klimt.shape.TextBlock,net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft)">
+<h3>HeaderLayout</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">HeaderLayout</span><wbr><span class="parameters">(<a href="../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>&nbsp;circledCharacter,
+ <a href="../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>&nbsp;stereo,
+ <a href="../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>&nbsp;name,
+ <a href="../klimt/shape/TextBlock.html" title="interface in net.sourceforge.plantuml.klimt.shape">TextBlock</a>&nbsp;generic,
+ <a href="../style/ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a>&nbsp;padding)</span></div>
+<div class="block">With a null padding, the historical layout: each block comes with its own
+ margins, and 10 is added to the height of the text. Otherwise the blocks come
+ without margins and the padding is the space between the border and them; the
+ generic box still sits on the top right corner, beyond the padding (issue #2622).</div>
 </section>
 </li>
 </ul>

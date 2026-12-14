@@ -196,8 +196,21 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMargin()" class="member-name-link">getMargin</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPadding()" class="member-name-link">getPadding</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMarginNotFromRoot(net.sourceforge.plantuml.style.StyleBuilder)" class="member-name-link">getMarginNotFromRoot</a><wbr>(<a href="StyleBuilder.html" title="class in net.sourceforge.plantuml.style">StyleBuilder</a>&nbsp;styleBuilder)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The Margin counterpart of <a href="#getPaddingNotFromRoot(net.sourceforge.plantuml.style.StyleBuilder)"><code>getPaddingNotFromRoot(StyleBuilder)</code></a>: this
+ style's Margin, or null when no selector declares one or when the one that
+ wins is the global "root { Margin ...</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPadding()" class="member-name-link">getPadding</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPaddingNotFromRoot(net.sourceforge.plantuml.style.StyleBuilder)" class="member-name-link">getPaddingNotFromRoot</a><wbr>(<a href="StyleBuilder.html" title="class in net.sourceforge.plantuml.style">StyleBuilder</a>&nbsp;styleBuilder)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">This style's Padding for a box whose spacing predates style padding (a class,
+ the fields of an object), or null for "keep the historical spacing".</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="StyleQuery.html" title="class in net.sourceforge.plantuml.style">StyleQuery</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getQuery()" class="member-name-link">getQuery</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -548,9 +561,30 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="getPaddingNotFromRoot(net.sourceforge.plantuml.style.StyleBuilder)">
+<h3>getPaddingNotFromRoot</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></span>&nbsp;<span class="element-name">getPaddingNotFromRoot</span><wbr><span class="parameters">(<a href="StyleBuilder.html" title="class in net.sourceforge.plantuml.style">StyleBuilder</a>&nbsp;styleBuilder)</span></div>
+<div class="block">This style's Padding for a box whose spacing predates style padding (a class,
+ the fields of an object), or null for "keep the historical spacing". That is
+ the case when no selector declares a Padding, but also when the one that wins
+ is the global "root { Padding ... }": many themes declare one for the other
+ diagrams, and honouring it here would move every themed class (issue #2622).
+ A Padding declared on "element", "class", "object", a stereotype... is used.</div>
+</section>
+</li>
+<li>
 <section class="detail" id="getMargin()">
 <h3>getMargin</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></span>&nbsp;<span class="element-name">getMargin</span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getMarginNotFromRoot(net.sourceforge.plantuml.style.StyleBuilder)">
+<h3>getMarginNotFromRoot</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></span>&nbsp;<span class="element-name">getMarginNotFromRoot</span><wbr><span class="parameters">(<a href="StyleBuilder.html" title="class in net.sourceforge.plantuml.style">StyleBuilder</a>&nbsp;styleBuilder)</span></div>
+<div class="block">The Margin counterpart of <a href="#getPaddingNotFromRoot(net.sourceforge.plantuml.style.StyleBuilder)"><code>getPaddingNotFromRoot(StyleBuilder)</code></a>: this
+ style's Margin, or null when no selector declares one or when the one that
+ wins is the global "root { Margin ... }".</div>
 </section>
 </li>
 <li>

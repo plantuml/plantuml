@@ -180,8 +180,8 @@ public class CommandCreateClass extends SingleLineCommand2&lt;ClassDiagram&gt; {
 <span class="fc" id="L180">		final LeafType type = LeafType.getLeafType(typeString);</span>
 <span class="fc" id="L181">		final String visibilityString = arg.get(&quot;VISIBILITY&quot;, 0);</span>
 <span class="fc" id="L182">		VisibilityModifier visibilityModifier = null;</span>
-<span class="pc bpc" id="L183" title="1 of 2 branches missed.">		if (visibilityString != null)</span>
-<span class="nc" id="L184">			visibilityModifier = VisibilityModifier.getVisibilityModifier(visibilityString + &quot;FOO&quot;, false);</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">		if (visibilityString != null)</span>
+<span class="fc" id="L184">			visibilityModifier = VisibilityModifier.getVisibilityModifier(visibilityString + &quot;FOO&quot;, false);</span>
 
 <span class="fc" id="L186">		final String idShort = diagram.cleanId(arg.getLazzy(&quot;CODE&quot;, 0));</span>
 <span class="fc" id="L187">		final String displayString = arg.getLazzy(&quot;DISPLAY&quot;, 0);</span>

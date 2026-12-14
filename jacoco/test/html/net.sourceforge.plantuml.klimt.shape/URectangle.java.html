@@ -122,18 +122,18 @@ public class URectangle extends AbstractShadowable implements UShapeSized, UShap
 	}
 
 	public Shadowable halfRounded(double roundCorner) {
-<span class="nc bnc" id="L125" title="All 2 branches missed.">		if (roundCorner == 0)</span>
+<span class="pc bpc" id="L125" title="1 of 2 branches missed.">		if (roundCorner == 0)</span>
 <span class="nc" id="L126">			return this;</span>
 
-<span class="nc" id="L128">		final UPath path = UPath.none();</span>
-<span class="nc" id="L129">		path.moveTo(roundCorner / 2, 0);</span>
-<span class="nc" id="L130">		path.lineTo(width - roundCorner / 2, 0);</span>
-<span class="nc" id="L131">		path.arcTo(roundCorner / 2, roundCorner / 2, 0, 0, 1, width, roundCorner / 2);</span>
-<span class="nc" id="L132">		path.lineTo(width, height);</span>
-<span class="nc" id="L133">		path.lineTo(0, height);</span>
-<span class="nc" id="L134">		path.lineTo(0, roundCorner / 2);</span>
-<span class="nc" id="L135">		path.arcTo(roundCorner / 2, roundCorner / 2, 0, 0, 1, roundCorner / 2, 0);</span>
-<span class="nc" id="L136">		return path;</span>
+<span class="fc" id="L128">		final UPath path = UPath.none();</span>
+<span class="fc" id="L129">		path.moveTo(roundCorner / 2, 0);</span>
+<span class="fc" id="L130">		path.lineTo(width - roundCorner / 2, 0);</span>
+<span class="fc" id="L131">		path.arcTo(roundCorner / 2, roundCorner / 2, 0, 0, 1, width, roundCorner / 2);</span>
+<span class="fc" id="L132">		path.lineTo(width, height);</span>
+<span class="fc" id="L133">		path.lineTo(0, height);</span>
+<span class="fc" id="L134">		path.lineTo(0, roundCorner / 2);</span>
+<span class="fc" id="L135">		path.arcTo(roundCorner / 2, roundCorner / 2, 0, 0, 1, roundCorner / 2, 0);</span>
+<span class="fc" id="L136">		return path;</span>
 	}
 
 	private URectangle(double width, double height, double rx, double ry, String comment,

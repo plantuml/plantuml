@@ -333,8 +333,8 @@ public class SkinParam implements ISkinParam {
 	@Override
 	public HColor getBackgroundColor() {
 <span class="fc" id="L335">		final HColor result = getHtmlColor(ColorParam.background, null, false);</span>
-<span class="pc bpc" id="L336" title="1 of 2 branches missed.">		if (result != null)</span>
-<span class="nc" id="L337">			return result;</span>
+<span class="fc bfc" id="L336" title="All 2 branches covered.">		if (result != null)</span>
+<span class="fc" id="L337">			return result;</span>
 
 <span class="fc" id="L339">		final Style style = getCurrentStyleBuilder().getMergedStyle(StyleQueries.DOCUMENT);</span>
 <span class="fc" id="L340">		return style.value(PName.BackGroundColor).asColor(getIHtmlColorSet());</span>
@@ -399,12 +399,12 @@ public class SkinParam implements ISkinParam {
 <span class="nc" id="L399">			}</span>
 		}
 <span class="fc" id="L401">		final String value = getValue(getParamName(param, clickable));</span>
-<span class="pc bpc" id="L402" title="1 of 2 branches missed.">		if (value == null)</span>
+<span class="fc bfc" id="L402" title="All 2 branches covered.">		if (value == null)</span>
 <span class="fc" id="L403">			return null;</span>
 
-<span class="nc bnc" id="L405" title="All 4 branches missed.">		if ((param == ColorParam.background || param == ColorParam.arrowHead)</span>
-<span class="nc bnc" id="L406" title="All 4 branches missed.">				&amp;&amp; (value.equalsIgnoreCase(&quot;transparent&quot;) || value.equalsIgnoreCase(&quot;none&quot;)))</span>
-<span class="nc" id="L407">			return HColors.transparent();</span>
+<span class="pc bpc" id="L405" title="3 of 4 branches missed.">		if ((param == ColorParam.background || param == ColorParam.arrowHead)</span>
+<span class="pc bpc" id="L406" title="3 of 4 branches missed.">				&amp;&amp; (value.equalsIgnoreCase(&quot;transparent&quot;) || value.equalsIgnoreCase(&quot;none&quot;)))</span>
+<span class="fc" id="L407">			return HColors.transparent();</span>
 
 <span class="nc bnc" id="L409" title="All 2 branches missed.">		if (param == ColorParam.background)</span>
 <span class="nc" id="L410">			return getIHtmlColorSet().getColorOrWhite(value);</span>
@@ -852,8 +852,8 @@ public class SkinParam implements ISkinParam {
 <span class="nc" id="L852">			return ComponentStyle.UML2;</span>
 
 <span class="fc" id="L854">		final String value = getValue(&quot;componentstyle&quot;);</span>
-<span class="pc bpc" id="L855" title="1 of 2 branches missed.">		if (&quot;uml1&quot;.equalsIgnoreCase(value))</span>
-<span class="nc" id="L856">			return ComponentStyle.UML1;</span>
+<span class="fc bfc" id="L855" title="All 2 branches covered.">		if (&quot;uml1&quot;.equalsIgnoreCase(value))</span>
+<span class="fc" id="L856">			return ComponentStyle.UML1;</span>
 <span class="fc bfc" id="L857" title="All 2 branches covered.">		if (&quot;uml2&quot;.equalsIgnoreCase(value))</span>
 <span class="fc" id="L858">			return ComponentStyle.UML2;</span>
 <span class="pc bpc" id="L859" title="1 of 2 branches missed.">		if (&quot;rectangle&quot;.equalsIgnoreCase(value))</span>

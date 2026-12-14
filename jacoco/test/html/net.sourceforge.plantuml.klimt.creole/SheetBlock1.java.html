@@ -195,47 +195,53 @@ public class SheetBlock1 extends TextBlockMemoized implements Atom, Stencil {
 	@Override
 	public XDimension2D calculateDimensionSlow(StringBounder stringBounder) {
 <span class="fc" id="L197">		initMap(stringBounder);</span>
-<span class="fc" id="L198">		return minMax.getDimension().delta(padding.getBottom() + padding.getTop());</span>
+		// The width grows by the left and right padding, the height by the top and
+		// bottom one, matching the (left, top) translation of drawU(). Adding top +
+		// bottom to both only looked right with a uniform padding: a style such as
+		// &quot;Padding 2 50&quot; (mindmap/wbs nodes, gantt notes) drew the text 50 px to the
+		// right inside a box only 4 px wider (issue #2622).
+<span class="fc" id="L203">		return minMax.getDimension().delta(padding.getLeft() + padding.getRight(),</span>
+<span class="fc" id="L204">				padding.getTop() + padding.getBottom());</span>
 	}
 
 	@Override
 	public XRectangle2D getInnerPosition(CharSequence member, StringBounder stringBounder) {
-<span class="nc" id="L203">		return null;</span>
+<span class="nc" id="L209">		return null;</span>
 	}
 
 	@Override
 	public void drawU(UGraphic ug) {
-<span class="fc" id="L208">		initMap(ug.getStringBounder());</span>
-<span class="pc bpc" id="L209" title="1 of 4 branches missed.">		if (padding.getLeft() &gt; 0 || padding.getTop() &gt; 0)</span>
-<span class="fc" id="L210">			ug = ug.apply(new UTranslate(padding.getLeft(), padding.getTop()));</span>
+<span class="fc" id="L214">		initMap(ug.getStringBounder());</span>
+<span class="pc bpc" id="L215" title="1 of 4 branches missed.">		if (padding.getLeft() &gt; 0 || padding.getTop() &gt; 0)</span>
+<span class="fc" id="L216">			ug = ug.apply(new UTranslate(padding.getLeft(), padding.getTop()));</span>
 
-<span class="fc bfc" id="L212" title="All 2 branches covered.">		for (Stripe stripe : stripes)</span>
-<span class="fc bfc" id="L213" title="All 2 branches covered.">			for (Atom atom : stripe.getAtoms()) {</span>
-<span class="fc" id="L214">				final Position position = positions.get(atom);</span>
-<span class="fc" id="L215">				atom.drawU(position.translate(ug));</span>
+<span class="fc bfc" id="L218" title="All 2 branches covered.">		for (Stripe stripe : stripes)</span>
+<span class="fc bfc" id="L219" title="All 2 branches covered.">			for (Atom atom : stripe.getAtoms()) {</span>
+<span class="fc" id="L220">				final Position position = positions.get(atom);</span>
+<span class="fc" id="L221">				atom.drawU(position.translate(ug));</span>
 				// position.drawDebug(ug);
-<span class="fc" id="L217">			}</span>
-<span class="fc" id="L218">	}</span>
+<span class="fc" id="L223">			}</span>
+<span class="fc" id="L224">	}</span>
 
 	public double getStartingAltitude(StringBounder stringBounder) {
-<span class="nc" id="L221">		return 0;</span>
+<span class="nc" id="L227">		return 0;</span>
 	}
 
 	public double getStartingX(StringBounder stringBounder, double y) {
-<span class="fc" id="L225">		return -marginX1;</span>
+<span class="fc" id="L231">		return -marginX1;</span>
 	}
 
 	public double getEndingX(StringBounder stringBounder, double y) {
-<span class="fc" id="L229">		return calculateDimension(stringBounder).getWidth() + marginX2;</span>
+<span class="fc" id="L235">		return calculateDimension(stringBounder).getWidth() + marginX2;</span>
 	}
 
 	public final double getMinimumWidth() {
-<span class="fc" id="L233">		return minimumWidth;</span>
+<span class="fc" id="L239">		return minimumWidth;</span>
 	}
 
 	@Override
 	public List&lt;Neutron&gt; getNeutrons() {
-<span class="nc" id="L238">		throw new UnsupportedOperationException();</span>
+<span class="nc" id="L244">		throw new UnsupportedOperationException();</span>
 	}
 
 }

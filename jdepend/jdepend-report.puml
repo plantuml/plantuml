@@ -3228,8 +3228,8 @@ Total Classes: 4
 "net.sourceforge.plantuml.sudoku" --> "net.sourceforge.plantuml.preproc"
 "net.sourceforge.plantuml.sudoku" --> "net.sourceforge.plantuml.regex"
 
-class "net.sourceforge.plantuml.svek" %lighten("red", 79) {
-Total Classes: 69
+class "net.sourceforge.plantuml.svek" %lighten("red", 78) {
+Total Classes: 72
 }
 "net.sourceforge.plantuml.svek" --> "java.io"
 "net.sourceforge.plantuml.svek" --> "java.lang"

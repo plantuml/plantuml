@@ -166,8 +166,8 @@ public class Stereotype implements CharSequence {
 	}
 
 	public String getLabel(Guillemet guillemet) {
-<span class="pc bpc" id="L169" title="1 of 2 branches missed.">		if (isWithOOSymbol())</span>
-<span class="nc" id="L170">			return null;</span>
+<span class="fc bfc" id="L169" title="All 2 branches covered.">		if (isWithOOSymbol())</span>
+<span class="fc" id="L170">			return null;</span>
 
 <span class="fc bfc" id="L172" title="All 4 branches covered.">		if (decoration.spriteName != null &amp;&amp; decoration.spriteName.startsWith(&quot;archimate/&quot;))</span>
 <span class="fc" id="L173">			return guillemet.manageGuillemet(&quot;&lt;&lt;&quot; + decoration.spriteName.substring(&quot;archimate/&quot;.length()) + &quot;&gt;&gt;&quot;);</span>
@@ -177,8 +177,8 @@ public class Stereotype implements CharSequence {
 
 	public List&lt;String&gt; getLabels(Guillemet guillemet) {
 <span class="fc" id="L179">		final String labelLocal = getLabel(Guillemet.DOUBLE_COMPARATOR);</span>
-<span class="pc bpc" id="L180" title="1 of 2 branches missed.">		if (labelLocal == null)</span>
-<span class="nc" id="L181">			return Collections.emptyList();</span>
+<span class="fc bfc" id="L180" title="All 2 branches covered.">		if (labelLocal == null)</span>
+<span class="fc" id="L181">			return Collections.emptyList();</span>
 
 <span class="fc" id="L183">		return StereotypeDecoration.cutLabels(labelLocal, guillemet);</span>
 	}

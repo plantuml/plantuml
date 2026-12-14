@@ -123,9 +123,9 @@ public class CommandBoxStart extends SingleLineCommand2&lt;SequenceDiagram&gt; {
 
 <span class="fc" id="L124">		final String stereo = arg.get(&quot;STEREO&quot;, 0);</span>
 <span class="fc" id="L125">		Stereotype stereotype = null;</span>
-<span class="pc bpc" id="L126" title="1 of 2 branches missed.">		if (stereo != null) {</span>
-<span class="nc" id="L127">			final ISkinParam skinParam = diagram.getSkinParam();</span>
-<span class="nc" id="L128">			stereotype = Stereotype.build(stereo);</span>
+<span class="fc bfc" id="L126" title="All 2 branches covered.">		if (stereo != null) {</span>
+<span class="fc" id="L127">			final ISkinParam skinParam = diagram.getSkinParam();</span>
+<span class="fc" id="L128">			stereotype = Stereotype.build(stereo);</span>
 		}
 
 <span class="fc" id="L131">		Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());</span>

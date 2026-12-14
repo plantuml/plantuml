@@ -63,6 +63,7 @@ import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.TextBlockUtils;
 import net.sourceforge.plantuml.klimt.shape.URectangle;
 import net.sourceforge.plantuml.stereo.Stereotype;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.SName;
 import net.sourceforge.plantuml.style.Style;
@@ -86,173 +87,182 @@ public class EntityImageJson extends AbstractEntityImage implements Stencil, Wit
 	final private LineConfigurable lineConfig;
 
 	public EntityImageJson(Entity entity, PortionShower portionShower) {
-<span class="fc" id="L89">		super(entity);</span>
-<span class="fc" id="L90">		this.lineConfig = entity;</span>
-<span class="fc" id="L91">		final Stereotype stereotype = entity.getStereotype();</span>
-<span class="fc" id="L92">		this.roundCorner = getStyle().value(PName.RoundCorner).asDouble();</span>
+<span class="fc" id="L90">		super(entity);</span>
+<span class="fc" id="L91">		this.lineConfig = entity;</span>
+<span class="fc" id="L92">		final Stereotype stereotype = entity.getStereotype();</span>
+<span class="fc" id="L93">		this.roundCorner = getStyle().value(PName.RoundCorner).asDouble();</span>
 
-<span class="fc" id="L94">		final FontConfiguration fcHeader = getStyleHeader().getFontConfiguration(getSkinParam().getIHtmlColorSet());</span>
+<span class="fc" id="L95">		final FontConfiguration fcHeader = getStyleHeader().getFontConfiguration(getSkinParam().getIHtmlColorSet());</span>
 
-<span class="fc" id="L96">		this.name = TextBlockUtils</span>
-<span class="fc" id="L97">				.withMargin(entity.getDisplay().create(fcHeader, HorizontalAlignment.CENTER, getSkinParam()), 2, 2);</span>
-
-<span class="pc bpc" id="L99" title="2 of 4 branches missed.">		if (stereotype == null || stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR) == null</span>
-<span class="pc bpc" id="L100" title="1 of 2 branches missed.">				|| portionShower.showPortion(EntityPortion.STEREOTYPE, entity) == false)</span>
-<span class="nc" id="L101">			this.stereo = null;</span>
+		// The header query also matches what the json itself declares:
+		// &quot;json { Padding ... }&quot; (or &quot;element&quot;) pads the header and the cells,
+		// &quot;json { header { Padding ... } }&quot; pads the header only.
+		// Without either, 2 px around the name.
+<span class="fc" id="L101">		final TextBlock display = entity.getDisplay().create(fcHeader, HorizontalAlignment.CENTER, getSkinParam());</span>
+<span class="fc" id="L102">		final ClockwiseTopRightBottomLeft headerPadding = getStyleHeader()</span>
+<span class="fc" id="L103">				.getPaddingNotFromRoot(getSkinParam().getCurrentStyleBuilder());</span>
+<span class="fc bfc" id="L104" title="All 2 branches covered.">		if (headerPadding == null)</span>
+<span class="fc" id="L105">			this.name = TextBlockUtils.withMargin(display, 2, 2);</span>
 		else
-<span class="fc" id="L103">			this.stereo = Display.create(stereotype.getLabels(getSkinParam().guillemet())).create(</span>
-<span class="fc" id="L104">					getStereotypeFontConfiguration(stereotype),</span>
-<span class="fc" id="L105">					HorizontalAlignment.CENTER, getSkinParam());</span>
+<span class="fc" id="L107">			this.name = TextBlockUtils.withMargin(display, headerPadding);</span>
 
-<span class="fc" id="L107">		final FontConfiguration fontConfiguration = getStyle().getFontConfiguration(getSkinParam().getIHtmlColorSet());</span>
-<span class="fc" id="L108">		this.entries = entity.getBodier().getBody(getSkinParam(), false, false, entity.getStereotype(), getStyle(),</span>
+<span class="pc bpc" id="L109" title="1 of 4 branches missed.">		if (stereotype == null || stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR) == null</span>
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">				|| portionShower.showPortion(EntityPortion.STEREOTYPE, entity) == false)</span>
+<span class="fc" id="L111">			this.stereo = null;</span>
+		else
+<span class="fc" id="L113">			this.stereo = Display.create(stereotype.getLabels(getSkinParam().guillemet())).create(</span>
+<span class="fc" id="L114">					getStereotypeFontConfiguration(stereotype),</span>
+<span class="fc" id="L115">					HorizontalAlignment.CENTER, getSkinParam());</span>
+
+<span class="fc" id="L117">		final FontConfiguration fontConfiguration = getStyle().getFontConfiguration(getSkinParam().getIHtmlColorSet());</span>
+<span class="fc" id="L118">		this.entries = entity.getBodier().getBody(getSkinParam(), false, false, entity.getStereotype(), getStyle(),</span>
 				fontConfiguration);
 
-<span class="fc" id="L111">		this.url = entity.getUrl99();</span>
+<span class="fc" id="L121">		this.url = entity.getUrl99();</span>
 
-<span class="fc" id="L113">	}</span>
+<span class="fc" id="L123">	}</span>
 
 	@Override
 	public Ports getPorts(StringBounder stringBounder) {
-<span class="nc" id="L117">		final XDimension2D dimTitle = getTitleDimension(stringBounder);</span>
-<span class="nc" id="L118">		return ((WithPorts) entries).getPorts(stringBounder).translateY(dimTitle.getHeight());</span>
+<span class="nc" id="L127">		final XDimension2D dimTitle = getTitleDimension(stringBounder);</span>
+<span class="nc" id="L128">		return ((WithPorts) entries).getPorts(stringBounder).translateY(dimTitle.getHeight());</span>
 	}
 
-<span class="fc" id="L121">	private int marginEmptyFieldsOrMethod = 13;</span>
+<span class="fc" id="L131">	private int marginEmptyFieldsOrMethod = 13;</span>
 
 	@Override
 	public XDimension2D calculateDimensionSlow(StringBounder stringBounder) {
-<span class="fc" id="L125">		final XDimension2D dimTitle = getTitleDimension(stringBounder);</span>
-<span class="fc" id="L126">		final XDimension2D dimFields = entries.calculateDimension(stringBounder);</span>
-<span class="fc" id="L127">		double width = Math.max(dimFields.getWidth(), dimTitle.getWidth() + 2 * xMarginCircle);</span>
-<span class="fc" id="L128">		final Style style = getStyle();</span>
+<span class="fc" id="L135">		final XDimension2D dimTitle = getTitleDimension(stringBounder);</span>
+<span class="fc" id="L136">		final XDimension2D dimFields = entries.calculateDimension(stringBounder);</span>
+<span class="fc" id="L137">		double width = Math.max(dimFields.getWidth(), dimTitle.getWidth() + 2 * xMarginCircle);</span>
+<span class="fc" id="L138">		final Style style = getStyle();</span>
 
-<span class="fc" id="L130">		final double minimumWidth = style.value(PName.MinimumWidth).asDouble();</span>
-<span class="pc bpc" id="L131" title="1 of 2 branches missed.">		if (width &lt; minimumWidth)</span>
-<span class="nc" id="L132">			width = minimumWidth;</span>
+<span class="fc" id="L140">		final double minimumWidth = style.value(PName.MinimumWidth).asDouble();</span>
+<span class="pc bpc" id="L141" title="1 of 2 branches missed.">		if (width &lt; minimumWidth)</span>
+<span class="nc" id="L142">			width = minimumWidth;</span>
 
-<span class="fc" id="L134">		final double height = getMethodOrFieldHeight(dimFields) + dimTitle.getHeight();</span>
-<span class="fc" id="L135">		return new XDimension2D(width, height);</span>
+<span class="fc" id="L144">		final double height = getMethodOrFieldHeight(dimFields) + dimTitle.getHeight();</span>
+<span class="fc" id="L145">		return new XDimension2D(width, height);</span>
 	}
 
 	private FontConfiguration getStereotypeFontConfiguration(Stereotype stereotype) {
-<span class="fc" id="L139">		final Style styleStereo = getSkinParam().getCurrentStyleBuilder()</span>
-<span class="fc" id="L140">				.getMergedStyle(getStyleQuery().add(SName.stereotype).forStereotypeItself(stereotype));</span>
-<span class="fc" id="L141">		return styleStereo.getFontConfiguration(getSkinParam().getIHtmlColorSet());</span>
+<span class="fc" id="L149">		final Style styleStereo = getSkinParam().getCurrentStyleBuilder()</span>
+<span class="fc" id="L150">				.getMergedStyle(getStyleQuery().add(SName.stereotype).forStereotypeItself(stereotype));</span>
+<span class="fc" id="L151">		return styleStereo.getFontConfiguration(getSkinParam().getIHtmlColorSet());</span>
 	}
 
 	@Override
 	public StyleQuery getStyleQuery() {
-<span class="fc" id="L146">		return StyleQueries.OBJECTDIAG_JSON;</span>
+<span class="fc" id="L156">		return StyleQueries.OBJECTDIAG_JSON;</span>
 	}
 
 	private Style getStyle() {
-<span class="fc" id="L150">		return getSkinParam().getCurrentStyleBuilder()</span>
-<span class="fc" id="L151">				.getMergedStyle(getStyleQuery().withStereotype(getEntity().getStereotype()));</span>
+<span class="fc" id="L160">		return getSkinParam().getCurrentStyleBuilder()</span>
+<span class="fc" id="L161">				.getMergedStyle(getStyleQuery().withStereotype(getEntity().getStereotype()));</span>
 	}
 
 	private Style getStyleHeader() {
-<span class="fc" id="L155">		return getSkinParam().getCurrentStyleBuilder()</span>
-<span class="fc" id="L156">				.getMergedStyle(StyleQueries.OBJECTDIAG_JSON_HEADER.withStereotype(getEntity().getStereotype()));</span>
+<span class="fc" id="L165">		return getSkinParam().getCurrentStyleBuilder()</span>
+<span class="fc" id="L166">				.getMergedStyle(StyleQueries.OBJECTDIAG_JSON_HEADER.withStereotype(getEntity().getStereotype()));</span>
 	}
 
 	final public void drawU(UGraphic ug) {
-<span class="fc" id="L160">		final StringBounder stringBounder = ug.getStringBounder();</span>
-<span class="fc" id="L161">		final XDimension2D dimTotal = calculateDimension(stringBounder);</span>
-<span class="fc" id="L162">		final XDimension2D dimTitle = getTitleDimension(stringBounder);</span>
+<span class="fc" id="L170">		final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L171">		final XDimension2D dimTotal = calculateDimension(stringBounder);</span>
+<span class="fc" id="L172">		final XDimension2D dimTitle = getTitleDimension(stringBounder);</span>
 
-<span class="fc" id="L164">		final double widthTotal = dimTotal.getWidth();</span>
-<span class="fc" id="L165">		final double heightTotal = dimTotal.getHeight();</span>
-<span class="fc" id="L166">		final Shadowable rect = URectangle.build(widthTotal, heightTotal).rounded(roundCorner);</span>
-<span class="fc" id="L167">		HColor headerBackcolor = getEntity().getColors().getColor(ColorType.HEADER);</span>
+<span class="fc" id="L174">		final double widthTotal = dimTotal.getWidth();</span>
+<span class="fc" id="L175">		final double heightTotal = dimTotal.getHeight();</span>
+<span class="fc" id="L176">		final Shadowable rect = URectangle.build(widthTotal, heightTotal).rounded(roundCorner);</span>
+<span class="fc" id="L177">		HColor headerBackcolor = getEntity().getColors().getColor(ColorType.HEADER);</span>
 
-<span class="fc" id="L169">		HColor backcolor = getEntity().getColors().getColor(ColorType.BACK);</span>
+<span class="fc" id="L179">		HColor backcolor = getEntity().getColors().getColor(ColorType.BACK);</span>
 
-<span class="fc" id="L171">		final Style style = getStyle();</span>
-<span class="fc" id="L172">		final HColor borderColor = style.value(PName.LineColor).asColor(getSkinParam().getIHtmlColorSet());</span>
+<span class="fc" id="L181">		final Style style = getStyle();</span>
+<span class="fc" id="L182">		final HColor borderColor = style.value(PName.LineColor).asColor(getSkinParam().getIHtmlColorSet());</span>
 
-<span class="pc bpc" id="L174" title="1 of 2 branches missed.">		if (headerBackcolor == null)</span>
-<span class="pc bpc" id="L175" title="1 of 2 branches missed.">			headerBackcolor = backcolor == null</span>
-<span class="fc" id="L176">					? getStyleHeader().value(PName.BackGroundColor).asColor(getSkinParam().getIHtmlColorSet())</span>
-<span class="pc" id="L177">					: backcolor;</span>
+<span class="pc bpc" id="L184" title="1 of 2 branches missed.">		if (headerBackcolor == null)</span>
+<span class="pc bpc" id="L185" title="1 of 2 branches missed.">			headerBackcolor = backcolor == null</span>
+<span class="fc" id="L186">					? getStyleHeader().value(PName.BackGroundColor).asColor(getSkinParam().getIHtmlColorSet())</span>
+<span class="pc" id="L187">					: backcolor;</span>
 
-<span class="pc bpc" id="L179" title="1 of 2 branches missed.">		if (backcolor == null)</span>
-<span class="fc" id="L180">			backcolor = style.value(PName.BackGroundColor).asColor(getSkinParam().getIHtmlColorSet());</span>
+<span class="pc bpc" id="L189" title="1 of 2 branches missed.">		if (backcolor == null)</span>
+<span class="fc" id="L190">			backcolor = style.value(PName.BackGroundColor).asColor(getSkinParam().getIHtmlColorSet());</span>
 
-<span class="fc" id="L182">		rect.setDeltaShadow(style.getShadowing());</span>
-<span class="fc" id="L183">		final UStroke stroke = style.getStroke();</span>
+<span class="fc" id="L192">		rect.setDeltaShadow(style.getShadowing());</span>
+<span class="fc" id="L193">		final UStroke stroke = style.getStroke();</span>
 
-<span class="fc" id="L185">		ug = ug.apply(borderColor).apply(backcolor.bg());</span>
+<span class="fc" id="L195">		ug = ug.apply(borderColor).apply(backcolor.bg());</span>
 
-<span class="pc bpc" id="L187" title="1 of 2 branches missed.">		if (url != null)</span>
-<span class="nc" id="L188">			ug.startUrl(url);</span>
+<span class="pc bpc" id="L197" title="1 of 2 branches missed.">		if (url != null)</span>
+<span class="nc" id="L198">			ug.startUrl(url);</span>
 
-<span class="fc" id="L190">		final UGroup group = new UGroup(getEntity().getLocation());</span>
-<span class="fc" id="L191">		group.put(UGroupType.CLASS, &quot;entity&quot;);</span>
-<span class="fc" id="L192">		group.put(UGroupType.ID, &quot;entity_&quot; + getEntity().getName());</span>
-<span class="fc" id="L193">		group.put(UGroupType.DATA_ENTITY, getEntity().getName());</span>
-<span class="fc" id="L194">		group.put(UGroupType.DATA_UID, getEntity().getUid());</span>
-<span class="fc" id="L195">		group.put(UGroupType.DATA_QUALIFIED_NAME, getEntity().getQuark().getQualifiedName());</span>
-<span class="fc" id="L196">		ug.startGroup(group);</span>
+<span class="fc" id="L200">		final UGroup group = new UGroup(getEntity().getLocation());</span>
+<span class="fc" id="L201">		group.put(UGroupType.CLASS, &quot;entity&quot;);</span>
+<span class="fc" id="L202">		group.put(UGroupType.ID, &quot;entity_&quot; + getEntity().getName());</span>
+<span class="fc" id="L203">		group.put(UGroupType.DATA_ENTITY, getEntity().getName());</span>
+<span class="fc" id="L204">		group.put(UGroupType.DATA_UID, getEntity().getUid());</span>
+<span class="fc" id="L205">		group.put(UGroupType.DATA_QUALIFIED_NAME, getEntity().getQuark().getQualifiedName());</span>
+<span class="fc" id="L206">		ug.startGroup(group);</span>
 
-<span class="fc" id="L198">		ug.apply(stroke).draw(rect);</span>
-<span class="pc bpc" id="L199" title="2 of 4 branches missed.">		if (headerBackcolor != null &amp;&amp; backcolor.equals(headerBackcolor) == false) {</span>
-<span class="nc" id="L200">			final Shadowable rect2 = URectangle.build(widthTotal, dimTitle.getHeight()).halfRounded(roundCorner);</span>
-<span class="nc" id="L201">			final UGraphic ugHeader = ug.apply(headerBackcolor.bg());</span>
-<span class="nc" id="L202">			ugHeader.apply(stroke).draw(rect2);</span>
+<span class="fc" id="L208">		ug.apply(stroke).draw(rect);</span>
+<span class="pc bpc" id="L209" title="2 of 4 branches missed.">		if (headerBackcolor != null &amp;&amp; backcolor.equals(headerBackcolor) == false) {</span>
+<span class="nc" id="L210">			final Shadowable rect2 = URectangle.build(widthTotal, dimTitle.getHeight()).halfRounded(roundCorner);</span>
+<span class="nc" id="L211">			final UGraphic ugHeader = ug.apply(headerBackcolor.bg());</span>
+<span class="nc" id="L212">			ugHeader.apply(stroke).draw(rect2);</span>
 		}
 
-<span class="fc" id="L205">		final ULayoutGroup header = new ULayoutGroup(new PlacementStrategyY1Y2(ug.getStringBounder()));</span>
-<span class="pc bpc" id="L206" title="1 of 2 branches missed.">		if (stereo != null)</span>
-<span class="fc" id="L207">			header.add(stereo);</span>
+<span class="fc" id="L215">		final ULayoutGroup header = new ULayoutGroup(new PlacementStrategyY1Y2(ug.getStringBounder()));</span>
+<span class="fc bfc" id="L216" title="All 2 branches covered.">		if (stereo != null)</span>
+<span class="fc" id="L217">			header.add(stereo);</span>
 
-<span class="fc" id="L209">		header.add(name);</span>
-<span class="fc" id="L210">		header.drawU(ug, dimTotal.getWidth(), dimTitle.getHeight());</span>
+<span class="fc" id="L219">		header.add(name);</span>
+<span class="fc" id="L220">		header.drawU(ug, dimTotal.getWidth(), dimTitle.getHeight());</span>
 
-<span class="fc" id="L212">		final UGraphic ug2 = UGraphicStencil.create(ug, this, stroke);</span>
-<span class="fc" id="L213">		((TextBlockCucaJSon) entries).setTotalWidth(dimTotal.getWidth());</span>
-<span class="fc" id="L214">		entries.drawU(ug2.apply(UTranslate.dy(dimTitle.getHeight())));</span>
+<span class="fc" id="L222">		final UGraphic ug2 = UGraphicStencil.create(ug, this, stroke);</span>
+<span class="fc" id="L223">		((TextBlockCucaJSon) entries).setTotalWidth(dimTotal.getWidth());</span>
+<span class="fc" id="L224">		entries.drawU(ug2.apply(UTranslate.dy(dimTitle.getHeight())));</span>
 
-<span class="fc" id="L216">		ug.closeGroup();</span>
+<span class="fc" id="L226">		ug.closeGroup();</span>
 
-<span class="pc bpc" id="L218" title="1 of 2 branches missed.">		if (url != null)</span>
-<span class="nc" id="L219">			ug.closeUrl();</span>
+<span class="pc bpc" id="L228" title="1 of 2 branches missed.">		if (url != null)</span>
+<span class="nc" id="L229">			ug.closeUrl();</span>
 
-<span class="fc" id="L221">	}</span>
+<span class="fc" id="L231">	}</span>
 
 	private double getMethodOrFieldHeight(final XDimension2D dim) {
-<span class="fc" id="L224">		final double fieldsHeight = dim.getHeight();</span>
-<span class="pc bpc" id="L225" title="3 of 4 branches missed.">		if (fieldsHeight == 0 &amp;&amp; this.getEntity().getLeafType() != LeafType.MAP)</span>
-<span class="nc" id="L226">			return marginEmptyFieldsOrMethod;</span>
+<span class="fc" id="L234">		final double fieldsHeight = dim.getHeight();</span>
+<span class="pc bpc" id="L235" title="3 of 4 branches missed.">		if (fieldsHeight == 0 &amp;&amp; this.getEntity().getLeafType() != LeafType.MAP)</span>
+<span class="nc" id="L236">			return marginEmptyFieldsOrMethod;</span>
 
-<span class="fc" id="L228">		return fieldsHeight;</span>
+<span class="fc" id="L238">		return fieldsHeight;</span>
 	}
 
-<span class="fc" id="L231">	private int xMarginCircle = 5;</span>
+<span class="fc" id="L241">	private int xMarginCircle = 5;</span>
 
 	private XDimension2D getTitleDimension(StringBounder stringBounder) {
-<span class="fc" id="L234">		return getNameAndSteretypeDimension(stringBounder);</span>
+<span class="fc" id="L244">		return getNameAndSteretypeDimension(stringBounder);</span>
 	}
 
 	private XDimension2D getNameAndSteretypeDimension(StringBounder stringBounder) {
-<span class="fc" id="L238">		final XDimension2D nameDim = name.calculateDimension(stringBounder);</span>
-<span class="pc bpc" id="L239" title="1 of 2 branches missed.">		final XDimension2D stereoDim = stereo == null ? new XDimension2D(0, 0)</span>
-<span class="fc" id="L240">				: stereo.calculateDimension(stringBounder);</span>
-<span class="fc" id="L241">		final XDimension2D nameAndStereo = new XDimension2D(Math.max(nameDim.getWidth(), stereoDim.getWidth()),</span>
-<span class="fc" id="L242">				nameDim.getHeight() + stereoDim.getHeight());</span>
-<span class="fc" id="L243">		return nameAndStereo;</span>
+<span class="fc" id="L248">		final XDimension2D nameDim = name.calculateDimension(stringBounder);</span>
+<span class="fc bfc" id="L249" title="All 2 branches covered.">		final XDimension2D stereoDim = stereo == null ? new XDimension2D(0, 0)</span>
+<span class="fc" id="L250">				: stereo.calculateDimension(stringBounder);</span>
+<span class="fc" id="L251">		final XDimension2D nameAndStereo = new XDimension2D(Math.max(nameDim.getWidth(), stereoDim.getWidth()),</span>
+<span class="fc" id="L252">				nameDim.getHeight() + stereoDim.getHeight());</span>
+<span class="fc" id="L253">		return nameAndStereo;</span>
 	}
 
 	public ShapeType getShapeType() {
-<span class="fc" id="L247">		return ShapeType.RECTANGLE_HTML_FOR_PORTS;</span>
+<span class="fc" id="L257">		return ShapeType.RECTANGLE_HTML_FOR_PORTS;</span>
 	}
 
 	public double getStartingX(StringBounder stringBounder, double y) {
-<span class="nc" id="L251">		return 0;</span>
+<span class="nc" id="L261">		return 0;</span>
 	}
 
 	public double getEndingX(StringBounder stringBounder, double y) {
-<span class="nc" id="L255">		return calculateDimension(stringBounder).getWidth();</span>
+<span class="nc" id="L265">		return calculateDimension(stringBounder).getWidth();</span>
 	}
 
 }

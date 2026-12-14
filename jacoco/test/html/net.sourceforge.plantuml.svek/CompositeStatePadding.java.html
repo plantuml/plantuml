@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CompositeStatePadding.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.svek</a> &gt; <span class="el_source">CompositeStatePadding.java</span></div><h1>CompositeStatePadding.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ *
+ */
+package net.sourceforge.plantuml.svek;
+
+import net.sourceforge.plantuml.abel.Entity;
+import net.sourceforge.plantuml.abel.GroupType;
+import net.sourceforge.plantuml.core.DiagramType;
+import net.sourceforge.plantuml.klimt.UTranslate;
+import net.sourceforge.plantuml.klimt.drawing.UGraphic;
+import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
+import net.sourceforge.plantuml.klimt.geom.XDimension2D;
+import net.sourceforge.plantuml.klimt.shape.TextBlock;
+import net.sourceforge.plantuml.stereo.Stereotype;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
+import net.sourceforge.plantuml.style.ISkinParam;
+import net.sourceforge.plantuml.style.StyleBuilder;
+import net.sourceforge.plantuml.svek.image.EntityImageStateCommon;
+
+/**
+ * The style paddings of a composite state (issue #2622), one per zone: the name
+ * (&quot;state name&quot;), the description (&quot;state description&quot;) and the body around the
+ * inner states (&quot;state body&quot;). The three sub-styles inherit &quot;state { Padding }&quot;.
+ *
+ * A zone whose style declares no Padding (or only &quot;root&quot; does, see
+ * Style#getPaddingNotFromRoot) keeps the spacing an autonomous composite state
+ * (InnerStateAutonom) has always had. When no zone declares one, callers keep
+ * their historical code untouched: see {@link #isPadded()}.
+ */
+public final class CompositeStatePadding {
+
+	/** 5 above and below the name, centered in 10 on each side. */
+<span class="fc" id="L65">	private static final ClockwiseTopRightBottomLeft DEFAULT_NAME = ClockwiseTopRightBottomLeft</span>
+<span class="fc" id="L66">			.topRightBottomLeft(IEntityImage.MARGIN, 2 * IEntityImage.MARGIN, IEntityImage.MARGIN_LINE,</span>
+					2 * IEntityImage.MARGIN);
+
+	/** 5 around the inner states, 15 on the right. */
+<span class="fc" id="L70">	private static final ClockwiseTopRightBottomLeft DEFAULT_BODY = ClockwiseTopRightBottomLeft.topRightBottomLeft(</span>
+			IEntityImage.MARGIN_LINE, IEntityImage.MARGIN + 2 * IEntityImage.MARGIN_LINE, IEntityImage.MARGIN,
+			IEntityImage.MARGIN);
+
+	private final ClockwiseTopRightBottomLeft name;
+	private final ClockwiseTopRightBottomLeft description;
+	private final ClockwiseTopRightBottomLeft body;
+
+	private CompositeStatePadding(ClockwiseTopRightBottomLeft name, ClockwiseTopRightBottomLeft description,
+<span class="fc" id="L79">			ClockwiseTopRightBottomLeft body) {</span>
+<span class="fc" id="L80">		this.name = name;</span>
+<span class="fc" id="L81">		this.description = description;</span>
+<span class="fc" id="L82">		this.body = body;</span>
+<span class="fc" id="L83">	}</span>
+
+<span class="fc" id="L85">	private static final CompositeStatePadding NONE = new CompositeStatePadding(null, null, null);</span>
+
+	/**
+	 * How much wider than its label Graphviz and Smetana make a cluster: 8 on each
+	 * side.
+	 */
+	private static final double LABEL_TO_CLUSTER_WIDTH = 16;
+
+	/**
+	 * How much shorter than the drawn name and description the label of a cluster has
+	 * always been (ClusterHeader): keeping it keeps the room between them and the
+	 * inner states.
+	 */
+	private static final double DRAWN_TO_LABEL_HEIGHT = 5;
+
+	/**
+	 * The paddings of a group that Cluster.drawUState draws as a composite state (a
+	 * state of a state diagram, without symbol); none for any other group.
+	 */
+	public static CompositeStatePadding ofCluster(Entity group) {
+<span class="fc" id="L105">		final ISkinParam skinParam = group.getSkinParam();</span>
+<span class="pc bpc" id="L106" title="1 of 4 branches missed.">		if (skinParam.getDiagramType() != DiagramType.STATE || group.getUSymbol() != null</span>
+<span class="pc bpc" id="L107" title="1 of 2 branches missed.">				|| group.getGroupType() != GroupType.STATE)</span>
+<span class="fc" id="L108">			return NONE;</span>
+<span class="fc" id="L109">		return of(group.getStereotype(), skinParam.getCurrentStyleBuilder());</span>
+	}
+
+	/** The width of the cluster label, so that the cluster holds both zones. */
+	public int getClusterLabelWidth(XDimension2D dimName, XDimension2D dimDescription) {
+<span class="fc" id="L114">		final double width = Math.max(getNameZone(dimName).getWidth(), getDescriptionZone(dimDescription).getWidth());</span>
+<span class="fc" id="L115">		return (int) Math.ceil(Math.max(0, width - LABEL_TO_CLUSTER_WIDTH));</span>
+	}
+
+	/** The width of a cluster whose label is labelWidth wide. */
+	public double getClusterWidth(int labelWidth) {
+<span class="nc" id="L120">		return labelWidth + LABEL_TO_CLUSTER_WIDTH;</span>
+	}
+
+	/** The height of the cluster label, for both zones. */
+	public int getClusterLabelHeight(XDimension2D dimName, XDimension2D dimDescription) {
+<span class="fc" id="L125">		final double height = getNameZone(dimName).getHeight() + getDescriptionZone(dimDescription).getHeight();</span>
+<span class="fc" id="L126">		return (int) Math.ceil(Math.max(0, height - DRAWN_TO_LABEL_HEIGHT));</span>
+	}
+
+	public static CompositeStatePadding of(Stereotype stereotype, StyleBuilder styleBuilder) {
+<span class="fc" id="L130">		return new CompositeStatePadding(</span>
+<span class="fc" id="L131">				EntityImageStateCommon.getStyleStateName(stereotype, styleBuilder).getPaddingNotFromRoot(styleBuilder),</span>
+<span class="fc" id="L132">				EntityImageStateCommon.getStyleStateDescription(stereotype, styleBuilder)</span>
+<span class="fc" id="L133">						.getPaddingNotFromRoot(styleBuilder),</span>
+<span class="fc" id="L134">				EntityImageStateCommon.getStyleStateBody(stereotype, styleBuilder).getPaddingNotFromRoot(styleBuilder));</span>
+	}
+
+	public boolean isPadded() {
+<span class="pc bpc" id="L138" title="1 of 6 branches missed.">		return name != null || description != null || body != null;</span>
+	}
+
+	private ClockwiseTopRightBottomLeft getName() {
+<span class="fc bfc" id="L142" title="All 2 branches covered.">		if (name == null)</span>
+<span class="fc" id="L143">			return DEFAULT_NAME;</span>
+<span class="fc" id="L144">		return name;</span>
+	}
+
+	/**
+	 * Whether the body declares a Padding: it is then measured from the inner states,
+	 * otherwise the historical one is measured from the inner diagram and its margins.
+	 */
+	public boolean hasBodyPadding() {
+<span class="fc bfc" id="L152" title="All 2 branches covered.">		return body != null;</span>
+	}
+
+	public ClockwiseTopRightBottomLeft getBody() {
+<span class="fc bfc" id="L156" title="All 2 branches covered.">		if (body == null)</span>
+<span class="fc" id="L157">			return DEFAULT_BODY;</span>
+<span class="fc" id="L158">		return body;</span>
+	}
+
+	/** The name zone, from the top border to the line under the name. */
+	public XDimension2D getNameZone(XDimension2D dimName) {
+<span class="fc" id="L163">		final ClockwiseTopRightBottomLeft p = getName();</span>
+<span class="fc" id="L164">		return dimName.delta(p.getLeft() + p.getRight(), p.getTop() + p.getBottom());</span>
+	}
+
+	/**
+	 * The description zone, between the line under the name and the line under the
+	 * description, empty when there is no description. Without a Padding of its own,
+	 * the description sits on the line, 5 above the next one, in a box 20 wider.
+	 */
+	public XDimension2D getDescriptionZone(XDimension2D dimDescription) {
+<span class="fc bfc" id="L173" title="All 2 branches covered.">		if (dimDescription.getHeight() == 0)</span>
+<span class="fc" id="L174">			return new XDimension2D(0, 0);</span>
+<span class="fc bfc" id="L175" title="All 2 branches covered.">		if (description == null)</span>
+<span class="fc" id="L176">			return dimDescription.delta(2 * IEntityImage.MARGIN + 2 * IEntityImage.MARGIN_LINE,</span>
+					IEntityImage.MARGIN);
+<span class="fc" id="L178">		return dimDescription.delta(description.getLeft() + description.getRight(),</span>
+<span class="fc" id="L179">				description.getTop() + description.getBottom());</span>
+	}
+
+	/** The body zone, the inner states and the padding around them. */
+	public XDimension2D getBodyZone(XDimension2D dimInner) {
+<span class="fc" id="L184">		final ClockwiseTopRightBottomLeft p = getBody();</span>
+<span class="fc" id="L185">		return dimInner.delta(p.getLeft() + p.getRight(), p.getTop() + p.getBottom());</span>
+	}
+
+	/** Draws the name centered between the left and the right padding of its zone. */
+	public void drawName(UGraphic ug, TextBlock title, XDimension2D dimName, double width) {
+<span class="fc" id="L190">		final ClockwiseTopRightBottomLeft p = getName();</span>
+<span class="fc" id="L191">		final double x = p.getLeft() + (width - p.getLeft() - p.getRight() - dimName.getWidth()) / 2;</span>
+<span class="fc" id="L192">		title.drawU(ug.apply(new UTranslate(x, p.getTop())));</span>
+<span class="fc" id="L193">	}</span>
+
+	/** Draws the description; ug is at the top left corner of its zone. */
+	public void drawDescription(UGraphic ug, TextBlock attribute, XDimension2D dimDescription,
+			HorizontalAlignment alignment, double width) {
+<span class="fc bfc" id="L198" title="All 2 branches covered.">		if (description == null) {</span>
+<span class="fc" id="L199">			alignment.draw(ug, attribute, IEntityImage.MARGIN, 0, width);</span>
+<span class="fc" id="L200">			return;</span>
+		}
+<span class="fc" id="L202">		final double inner = width - description.getLeft() - description.getRight();</span>
+<span class="fc" id="L203">		final double x = description.getLeft() + alignment.getPosition(dimDescription.getWidth(), inner);</span>
+<span class="fc" id="L204">		attribute.drawU(ug.apply(new UTranslate(x, description.getTop())));</span>
+<span class="fc" id="L205">	}</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

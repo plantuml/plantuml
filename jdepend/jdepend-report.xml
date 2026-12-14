@@ -16663,14 +16663,14 @@
 
         <Package name="net.sourceforge.plantuml.svek">
             <Stats>
-                <TotalClasses>69</TotalClasses>
-                <ConcreteClasses>59</ConcreteClasses>
+                <TotalClasses>72</TotalClasses>
+                <ConcreteClasses>62</ConcreteClasses>
                 <AbstractClasses>10</AbstractClasses>
                 <Ca>20</Ca>
                 <Ce>36</Ce>
                 <A>0.14</A>
                 <I>0.64</I>
-                <D>0.21</D>
+                <D>0.22</D>
                 <V>1</V>
             </Stats>
 
@@ -16732,6 +16732,9 @@
                 <Class sourceFile="Cluster.java">
                     net.sourceforge.plantuml.svek.Cluster$HeaderFinder$1
                 </Class>
+                <Class sourceFile="Cluster.java">
+                    net.sourceforge.plantuml.svek.Cluster$HeaderFinder$2
+                </Class>
                 <Class sourceFile="ClusterDecoration.java">
                     net.sourceforge.plantuml.svek.ClusterDecoration
                 </Class>
@@ -16741,8 +16744,14 @@
                 <Class sourceFile="ClusterManager.java">
                     net.sourceforge.plantuml.svek.ClusterManager
                 </Class>
+                <Class sourceFile="ClusterPadding.java">
+                    net.sourceforge.plantuml.svek.ClusterPadding
+                </Class>
                 <Class sourceFile="ColorSequence.java">
                     net.sourceforge.plantuml.svek.ColorSequence
+                </Class>
+                <Class sourceFile="CompositeStatePadding.java">
+                    net.sourceforge.plantuml.svek.CompositeStatePadding
                 </Class>
                 <Class sourceFile="ConcurrentStates.java">
                     net.sourceforge.plantuml.svek.ConcurrentStates

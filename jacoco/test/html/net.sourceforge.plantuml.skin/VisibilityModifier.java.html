@@ -134,7 +134,7 @@ import net.sourceforge.plantuml.style.StyleQuery;
 
 <span class="fc" id="L135">		ug = ug.apply(foregroundColor);</span>
 <span class="fc" id="L136">		size = ensureEven(size);</span>
-<span class="pc bpc" id="L137" title="3 of 10 branches missed.">		switch (this) {</span>
+<span class="pc bpc" id="L137" title="1 of 10 branches missed.">		switch (this) {</span>
 		case PACKAGE_PRIVATE_FIELD:
 <span class="fc" id="L139">			drawTriangle(ug, false, size, x, y);</span>
 <span class="fc" id="L140">			break;</span>
@@ -156,12 +156,12 @@ import net.sourceforge.plantuml.style.StyleQuery;
 <span class="fc" id="L156">			break;</span>
 
 		case PRIVATE_METHOD:
-<span class="nc" id="L159">			drawSquare(ug, true, size, x, y);</span>
-<span class="nc" id="L160">			break;</span>
+<span class="fc" id="L159">			drawSquare(ug, true, size, x, y);</span>
+<span class="fc" id="L160">			break;</span>
 
 		case PROTECTED_METHOD:
-<span class="nc" id="L163">			drawDiamond(ug, true, size, x, y);</span>
-<span class="nc" id="L164">			break;</span>
+<span class="fc" id="L163">			drawDiamond(ug, true, size, x, y);</span>
+<span class="fc" id="L164">			break;</span>
 
 		case PUBLIC_METHOD:
 <span class="fc" id="L167">			drawCircle(ug, true, size, x, y);</span>
@@ -328,7 +328,7 @@ import net.sourceforge.plantuml.style.StyleQuery;
 	}
 
 	public boolean isField() {
-<span class="pc bpc" id="L331" title="2 of 8 branches missed.">		if (this == PUBLIC_FIELD || this == PRIVATE_FIELD || this == PROTECTED_FIELD || this == PACKAGE_PRIVATE_FIELD)</span>
+<span class="pc bpc" id="L331" title="1 of 8 branches missed.">		if (this == PUBLIC_FIELD || this == PRIVATE_FIELD || this == PROTECTED_FIELD || this == PACKAGE_PRIVATE_FIELD)</span>
 <span class="fc" id="L332">			return true;</span>
 
 <span class="fc" id="L334">		return false;</span>
@@ -344,10 +344,10 @@ import net.sourceforge.plantuml.style.StyleQuery;
 <span class="pc bpc" id="L344" title="1 of 4 branches missed.">		if (this == PRIVATE_FIELD || this == PRIVATE_METHOD)</span>
 <span class="fc" id="L345">			return StyleQueries.VISIBILITYICON_PRIVATE;</span>
 
-<span class="pc bpc" id="L347" title="2 of 4 branches missed.">		if (this == PROTECTED_FIELD || this == PROTECTED_METHOD)</span>
-<span class="nc" id="L348">			return StyleQueries.VISIBILITYICON_PROTECTED;</span>
+<span class="pc bpc" id="L347" title="1 of 4 branches missed.">		if (this == PROTECTED_FIELD || this == PROTECTED_METHOD)</span>
+<span class="fc" id="L348">			return StyleQueries.VISIBILITYICON_PROTECTED;</span>
 
-<span class="pc bpc" id="L350" title="2 of 4 branches missed.">		if (this == PACKAGE_PRIVATE_FIELD || this == VisibilityModifier.PACKAGE_PRIVATE_METHOD)</span>
+<span class="pc bpc" id="L350" title="1 of 4 branches missed.">		if (this == PACKAGE_PRIVATE_FIELD || this == VisibilityModifier.PACKAGE_PRIVATE_METHOD)</span>
 <span class="fc" id="L351">			return StyleQueries.VISIBILITYICON_PACKAGE;</span>
 
 <span class="nc" id="L353">		throw new IllegalStateException();</span>

@@ -891,10 +891,23 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../PName.html" title="enum class in net.sourceforge.plantuml.style">PName</a>&gt;</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">StyleLoader.</span><code><a href="../StyleLoader.html#getMissingRootProperties(net.sourceforge.plantuml.style.StyleBuilder)" class="member-name-link">getMissingRootProperties</a><wbr>(<a href="../StyleBuilder.html" title="class in net.sourceforge.plantuml.style">StyleBuilder</a>&nbsp;styleBuilder)</code></div>
+<div class="col-first even-row-color"><code><a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Style.</span><code><a href="../Style.html#getMarginNotFromRoot(net.sourceforge.plantuml.style.StyleBuilder)" class="member-name-link">getMarginNotFromRoot</a><wbr>(<a href="../StyleBuilder.html" title="class in net.sourceforge.plantuml.style">StyleBuilder</a>&nbsp;styleBuilder)</code></div>
 <div class="col-last even-row-color">
+<div class="block">The Margin counterpart of <a href="../Style.html#getPaddingNotFromRoot(net.sourceforge.plantuml.style.StyleBuilder)"><code>Style.getPaddingNotFromRoot(StyleBuilder)</code></a>: this
+ style's Margin, or null when no selector declares one or when the one that
+ wins is the global "root { Margin ...</div>
+</div>
+<div class="col-first odd-row-color"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../PName.html" title="enum class in net.sourceforge.plantuml.style">PName</a>&gt;</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">StyleLoader.</span><code><a href="../StyleLoader.html#getMissingRootProperties(net.sourceforge.plantuml.style.StyleBuilder)" class="member-name-link">getMissingRootProperties</a><wbr>(<a href="../StyleBuilder.html" title="class in net.sourceforge.plantuml.style">StyleBuilder</a>&nbsp;styleBuilder)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Returns the mandatory root properties that this style sheet does not define.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Style.</span><code><a href="../Style.html#getPaddingNotFromRoot(net.sourceforge.plantuml.style.StyleBuilder)" class="member-name-link">getPaddingNotFromRoot</a><wbr>(<a href="../StyleBuilder.html" title="class in net.sourceforge.plantuml.style">StyleBuilder</a>&nbsp;styleBuilder)</code></div>
+<div class="col-last even-row-color">
+<div class="block">This style's Padding for a box whose spacing predates style padding (a class,
+ the fields of an object), or null for "keep the historical spacing".</div>
 </div>
 <div class="col-first odd-row-color"><code>static <a href="../ClockwiseTopRightBottomLeft.html" title="class in net.sourceforge.plantuml.style">ClockwiseTopRightBottomLeft</a></code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">ClockwiseTopRightBottomLeft.</span><code><a href="../ClockwiseTopRightBottomLeft.html#marginForDocument(net.sourceforge.plantuml.style.StyleBuilder)" class="member-name-link">marginForDocument</a><wbr>(<a href="../StyleBuilder.html" title="class in net.sourceforge.plantuml.style">StyleBuilder</a>&nbsp;styleBuilder)</code></div>
@@ -928,6 +941,10 @@ loadScripts(document, 'script');</script>
  <a href="../../klimt/color/HColorSet.html" title="class in net.sourceforge.plantuml.klimt.color">HColorSet</a>&nbsp;colorSet,
  <a href="../../abel/GroupType.html" title="enum class in net.sourceforge.plantuml.abel">GroupType</a>&nbsp;groupType)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static <a href="../../svek/CompositeStatePadding.html" title="class in net.sourceforge.plantuml.svek">CompositeStatePadding</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">CompositeStatePadding.</span><code><a href="../../svek/CompositeStatePadding.html#of(net.sourceforge.plantuml.stereo.Stereotype,net.sourceforge.plantuml.style.StyleBuilder)" class="member-name-link">of</a><wbr>(<a href="../../stereo/Stereotype.html" title="class in net.sourceforge.plantuml.stereo">Stereotype</a>&nbsp;stereotype,
+ <a href="../StyleBuilder.html" title="class in net.sourceforge.plantuml.style">StyleBuilder</a>&nbsp;styleBuilder)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </section>
 </li>

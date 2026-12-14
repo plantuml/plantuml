@@ -39,9 +39,10 @@ import net.sourceforge.plantuml.klimt.Fashion;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.SName;
 
-<span class="fc" id="L44">public abstract class USymbol {</span>
+<span class="fc" id="L45">public abstract class USymbol {</span>
 
 	abstract public SName[] getSNames();
 
@@ -57,40 +58,57 @@ import net.sourceforge.plantuml.style.SName;
 		private final double y1;
 		private final double y2;
 
-<span class="fc" id="L60">		Margin(double x1, double x2, double y1, double y2) {</span>
-<span class="fc" id="L61">			this.x1 = x1;</span>
-<span class="fc" id="L62">			this.x2 = x2;</span>
-<span class="fc" id="L63">			this.y1 = y1;</span>
-<span class="fc" id="L64">			this.y2 = y2;</span>
-<span class="fc" id="L65">		}</span>
+<span class="fc" id="L61">		Margin(double x1, double x2, double y1, double y2) {</span>
+<span class="fc" id="L62">			this.x1 = x1;</span>
+<span class="fc" id="L63">			this.x2 = x2;</span>
+<span class="fc" id="L64">			this.y1 = y1;</span>
+<span class="fc" id="L65">			this.y2 = y2;</span>
+<span class="fc" id="L66">		}</span>
 
 		double getWidth() {
-<span class="nc" id="L68">			return x1 + x2;</span>
+<span class="nc" id="L69">			return x1 + x2;</span>
 		}
 
 		double getHeight() {
-<span class="nc" id="L72">			return y1 + y2;</span>
+<span class="nc" id="L73">			return y1 + y2;</span>
 		}
 
 		public XDimension2D addDimension(XDimension2D dim) {
-<span class="fc" id="L76">			return new XDimension2D(dim.getWidth() + x1 + x2, dim.getHeight() + y1 + y2);</span>
+<span class="fc" id="L77">			return new XDimension2D(dim.getWidth() + x1 + x2, dim.getHeight() + y1 + y2);</span>
 		}
 
 		public double getX1() {
-<span class="fc" id="L80">			return x1;</span>
+<span class="fc" id="L81">			return x1;</span>
 		}
 
 		public double getY1() {
-<span class="fc" id="L84">			return y1;</span>
+<span class="fc" id="L85">			return y1;</span>
 		}
 	}
 
+<span class="fc" id="L89">	static final Margin NO_DECORATION = new Margin(0, 0, 0, 0);</span>
+
+	// The room around the texts of a small symbol. Without a style Padding, it is
+	// the symbol's own margin. With one, it is the room that the drawing of the
+	// shape takes inside its box (its decoration: an icon, a 3D side, a cap...)
+	// plus that Padding, so the Padding is the room between the texts and the
+	// inner edge of the shape.
+	// See https://github.com/plantuml/plantuml/issues/2622
+	static Margin withPadding(Fashion fashion, Margin legacy, Margin decoration) {
+<span class="fc" id="L98">		final ClockwiseTopRightBottomLeft padding = fashion.getPadding();</span>
+<span class="fc bfc" id="L99" title="All 2 branches covered.">		if (padding == null)</span>
+<span class="fc" id="L100">			return legacy;</span>
+
+<span class="fc" id="L102">		return new Margin(decoration.x1 + padding.getLeft(), decoration.x2 + padding.getRight(),</span>
+<span class="fc" id="L103">				decoration.y1 + padding.getTop(), decoration.y2 + padding.getBottom());</span>
+	}
+
 	public int suppHeightBecauseOfShape() {
-<span class="fc" id="L89">		return 0;</span>
+<span class="fc" id="L107">		return 0;</span>
 	}
 
 	public int suppWidthBecauseOfShape() {
-<span class="fc" id="L93">		return 0;</span>
+<span class="fc" id="L111">		return 0;</span>
 	}
 
 }

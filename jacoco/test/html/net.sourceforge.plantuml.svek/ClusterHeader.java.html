@@ -68,122 +68,144 @@ public final class ClusterHeader {
 
 <span class="fc" id="L69">	private int titleAndAttributeWidth = 0;</span>
 <span class="fc" id="L70">	private int titleAndAttributeHeight = 0;</span>
+<span class="fc" id="L71">	private double headerHeight = 0;</span>
 	private final TextBlock title;
 	private final TextBlock stereo;
 	private final Entity g;
 
-<span class="fc" id="L75">	public ClusterHeader(Entity g, PortionShower portionShower, StringBounder stringBounder) {</span>
+<span class="fc" id="L76">	public ClusterHeader(Entity g, PortionShower portionShower, StringBounder stringBounder) {</span>
 
-<span class="fc" id="L77">		final ISkinParam skinParam = g.getSkinParam();</span>
+<span class="fc" id="L78">		final ISkinParam skinParam = g.getSkinParam();</span>
 
-<span class="fc" id="L79">		this.g = g;</span>
-<span class="fc" id="L80">		this.title = getTitleBlock();</span>
-<span class="fc" id="L81">		this.stereo = getStereoBlock(portionShower);</span>
-<span class="fc" id="L82">		final TextBlock stereoAndTitle = TextBlockUtils.mergeTB(stereo, title, getTitleHorizontalAlignment());</span>
-<span class="fc" id="L83">		final XDimension2D dimLabel = stereoAndTitle.calculateDimension(stringBounder);</span>
-<span class="pc bpc" id="L84" title="1 of 2 branches missed.">		if (dimLabel.getWidth() &gt; 0) {</span>
-<span class="fc" id="L85">			final XDimension2D dimAttribute = g.getStateDescription(skinParam).calculateDimension(stringBounder);</span>
-<span class="fc" id="L86">			final double attributeHeight = dimAttribute.getHeight();</span>
-<span class="fc" id="L87">			final double attributeWidth = dimAttribute.getWidth();</span>
-<span class="fc bfc" id="L88" title="All 2 branches covered.">			final double marginForFields = attributeHeight &gt; 0 ? IEntityImage.MARGIN : 0;</span>
-<span class="fc" id="L89">			final USymbol uSymbol = g.getUSymbol();</span>
-<span class="fc bfc" id="L90" title="All 2 branches covered.">			final int suppHeightBecauseOfShape = uSymbol == null ? 0 : uSymbol.suppHeightBecauseOfShape();</span>
-<span class="fc bfc" id="L91" title="All 2 branches covered.">			final int suppWidthBecauseOfShape = uSymbol == null ? 0 : uSymbol.suppWidthBecauseOfShape();</span>
+<span class="fc" id="L80">		this.g = g;</span>
+<span class="fc" id="L81">		this.title = getTitleBlock();</span>
+<span class="fc" id="L82">		this.stereo = getStereoBlock(portionShower);</span>
+<span class="fc" id="L83">		final TextBlock stereoAndTitle = TextBlockUtils.mergeTB(stereo, title, getTitleHorizontalAlignment());</span>
+<span class="fc" id="L84">		final XDimension2D dimLabel = stereoAndTitle.calculateDimension(stringBounder);</span>
+<span class="pc bpc" id="L85" title="1 of 2 branches missed.">		if (dimLabel.getWidth() &gt; 0) {</span>
+<span class="fc" id="L86">			final XDimension2D dimAttribute = g.getStateDescription(skinParam).calculateDimension(stringBounder);</span>
+<span class="fc" id="L87">			final double attributeHeight = dimAttribute.getHeight();</span>
+<span class="fc" id="L88">			final double attributeWidth = dimAttribute.getWidth();</span>
+<span class="fc bfc" id="L89" title="All 2 branches covered.">			final double marginForFields = attributeHeight &gt; 0 ? IEntityImage.MARGIN : 0;</span>
+<span class="fc" id="L90">			final USymbol uSymbol = g.getUSymbol();</span>
+<span class="fc bfc" id="L91" title="All 2 branches covered.">			final int suppHeightBecauseOfShape = uSymbol == null ? 0 : uSymbol.suppHeightBecauseOfShape();</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">			final int suppWidthBecauseOfShape = uSymbol == null ? 0 : uSymbol.suppWidthBecauseOfShape();</span>
 
-<span class="fc" id="L93">			this.titleAndAttributeWidth = (int) Math.max(dimLabel.getWidth(), attributeWidth) + suppWidthBecauseOfShape;</span>
-<span class="fc" id="L94">			this.titleAndAttributeHeight = (int) (dimLabel.getHeight() + attributeHeight + marginForFields</span>
-					+ suppHeightBecauseOfShape);
+<span class="fc" id="L94">			final CompositeStatePadding padding = CompositeStatePadding.ofCluster(g);</span>
+<span class="fc bfc" id="L95" title="All 2 branches covered.">			if (padding.isPadded()) {</span>
+				// The label reserves the room of the padded name and description (issue #2622)
+<span class="fc" id="L97">				this.titleAndAttributeWidth = padding.getClusterLabelWidth(dimLabel, dimAttribute);</span>
+<span class="fc" id="L98">				this.titleAndAttributeHeight = padding.getClusterLabelHeight(dimLabel, dimAttribute);</span>
+<span class="fc" id="L99">				this.headerHeight = padding.getNameZone(dimLabel).getHeight()</span>
+<span class="fc" id="L100">						+ padding.getDescriptionZone(dimAttribute).getHeight();</span>
+			} else {
+<span class="fc" id="L102">				this.titleAndAttributeWidth = (int) Math.max(dimLabel.getWidth(), attributeWidth)</span>
+						+ suppWidthBecauseOfShape;
+<span class="fc" id="L104">				this.titleAndAttributeHeight = (int) (dimLabel.getHeight() + attributeHeight + marginForFields</span>
+						+ suppHeightBecauseOfShape);
+				// The room the layout has always reserved for the header: the label,
+				// 5 shorter, and 8 around it
+<span class="fc" id="L108">				this.headerHeight = titleAndAttributeHeight - 5 + ClusterPadding.LABEL_TO_CLUSTER_HEIGHT;</span>
+			}
 		}
 
-<span class="fc" id="L98">	}</span>
+<span class="fc" id="L112">	}</span>
 
 	public final int getTitleAndAttributeWidth() {
-<span class="fc" id="L101">		return titleAndAttributeWidth;</span>
+<span class="fc" id="L115">		return titleAndAttributeWidth;</span>
 	}
 
 	public final int getTitleAndAttributeHeight() {
-<span class="fc" id="L105">		return titleAndAttributeHeight;</span>
+<span class="fc" id="L119">		return titleAndAttributeHeight;</span>
+	}
+
+	/**
+	 * From the top of the frame to the bottom of the header, where the style
+	 * Padding of the cluster starts (issue #2622); 0 without header.
+	 */
+	public final double getHeaderHeight() {
+<span class="fc" id="L127">		return headerHeight;</span>
 	}
 
 	public final TextBlock getTitle() {
-<span class="fc" id="L109">		return title;</span>
+<span class="fc" id="L131">		return title;</span>
 	}
 
 	public final TextBlock getStereo() {
-<span class="fc" id="L113">		return stereo;</span>
+<span class="fc" id="L135">		return stereo;</span>
 	}
 
 	private TextBlock getTitleBlock() {
-<span class="fc" id="L117">		final Display label = g.getDisplay();</span>
-<span class="pc bpc" id="L118" title="1 of 2 branches missed.">		if (label == null)</span>
-<span class="nc" id="L119">			return TextBlockUtils.empty(0, 0);</span>
+<span class="fc" id="L139">		final Display label = g.getDisplay();</span>
+<span class="pc bpc" id="L140" title="1 of 2 branches missed.">		if (label == null)</span>
+<span class="nc" id="L141">			return TextBlockUtils.empty(0, 0);</span>
 
-<span class="fc" id="L121">		final Style style = getStyle();</span>
+<span class="fc" id="L143">		final Style style = getStyle();</span>
 
-<span class="fc" id="L123">		final FontConfiguration fontConfiguration = style.getFontConfiguration(g.getSkinParam().getIHtmlColorSet(),</span>
-<span class="fc" id="L124">				g.getColors());</span>
+<span class="fc" id="L145">		final FontConfiguration fontConfiguration = style.getFontConfiguration(g.getSkinParam().getIHtmlColorSet(),</span>
+<span class="fc" id="L146">				g.getColors());</span>
 
-<span class="fc" id="L126">		final HorizontalAlignment alignment = style.getHorizontalAlignment();</span>
+<span class="fc" id="L148">		final HorizontalAlignment alignment = style.getHorizontalAlignment();</span>
 		// final HorizontalAlignment alignment = getTitleHorizontalAlignment();
 		// final HorizontalAlignment alignment = HorizontalAlignment.CENTER;
-<span class="fc" id="L129">		TextBlock result = label.create9(fontConfiguration, alignment, g.getSkinParam(), style.wrapWidth());</span>
+<span class="fc" id="L151">		TextBlock result = label.create9(fontConfiguration, alignment, g.getSkinParam(), style.wrapWidth());</span>
 
-<span class="fc" id="L131">		final VisibilityModifier modifier = g.getVisibilityModifier();</span>
-<span class="fc bfc" id="L132" title="All 2 branches covered.">		if (modifier != null) {</span>
-<span class="fc" id="L133">			final Rose rose = new Rose();</span>
-<span class="fc" id="L134">			final HColor back = rose.getHtmlColor(g.getSkinParam(), modifier.getBackground());</span>
-<span class="fc" id="L135">			final HColor fore = rose.getHtmlColor(g.getSkinParam(), modifier.getForeground());</span>
-<span class="fc" id="L136">			final TextBlock uBlock = TextBlockUtils.withMargin(</span>
-<span class="fc" id="L137">					modifier.getUBlock(g.getSkinParam().classAttributeIconSize(), fore, back, false), 0, 0, 4, 0);</span>
+<span class="fc" id="L153">		final VisibilityModifier modifier = g.getVisibilityModifier();</span>
+<span class="fc bfc" id="L154" title="All 2 branches covered.">		if (modifier != null) {</span>
+<span class="fc" id="L155">			final Rose rose = new Rose();</span>
+<span class="fc" id="L156">			final HColor back = rose.getHtmlColor(g.getSkinParam(), modifier.getBackground());</span>
+<span class="fc" id="L157">			final HColor fore = rose.getHtmlColor(g.getSkinParam(), modifier.getForeground());</span>
+<span class="fc" id="L158">			final TextBlock uBlock = TextBlockUtils.withMargin(</span>
+<span class="fc" id="L159">					modifier.getUBlock(g.getSkinParam().classAttributeIconSize(), fore, back, false), 0, 0, 4, 0);</span>
 
-<span class="fc" id="L139">			result = TextBlockUtils.mergeLR(uBlock, result, VerticalAlignment.CENTER);</span>
+<span class="fc" id="L161">			result = TextBlockUtils.mergeLR(uBlock, result, VerticalAlignment.CENTER);</span>
 		}
 
-<span class="fc" id="L142">		return result;</span>
+<span class="fc" id="L164">		return result;</span>
 	}
 
 	private Style getStyle() {
-<span class="fc" id="L146">		final StyleQuery signature = getSignature();</span>
-<span class="fc" id="L147">		return g.getSkinParam().getCurrentStyleBuilder().getMergedStyle(signature //</span>
-<span class="fc" id="L148">				.withStereotype(g.getStereotype()) //</span>
-<span class="fc" id="L149">				.withStereostyles(g.getStereostyles()));</span>
+<span class="fc" id="L168">		final StyleQuery signature = getSignature();</span>
+<span class="fc" id="L169">		return g.getSkinParam().getCurrentStyleBuilder().getMergedStyle(signature //</span>
+<span class="fc" id="L170">				.withStereotype(g.getStereotype()) //</span>
+<span class="fc" id="L171">				.withStereostyles(g.getStereostyles()));</span>
 	}
 
 	private StyleQuery getSignature() {
-<span class="fc" id="L153">		final SName sname = g.getSkinParam().getDiagramType().getStyleName();</span>
+<span class="fc" id="L175">		final SName sname = g.getSkinParam().getDiagramType().getStyleName();</span>
 		final StyleQuery signature;
-<span class="fc" id="L155">		final USymbol uSymbol = g.getUSymbol();</span>
-<span class="fc bfc" id="L156" title="All 2 branches covered.">		if (g.getGroupType() == GroupType.STATE)</span>
-<span class="fc" id="L157">			signature = StyleQueries.STATEDIAG_STATE_NAME;</span>
-<span class="fc bfc" id="L158" title="All 2 branches covered.">		else if (uSymbol != null)</span>
-<span class="fc" id="L159">			signature = StyleQueries.COMPOSITE_TITLE.add(sname).addSNames(uSymbol.getSNames());</span>
-<span class="pc bpc" id="L160" title="1 of 2 branches missed.">		else if (g.getGroupType() == GroupType.PACKAGE)</span>
-<span class="fc" id="L161">			signature = StyleQueries.PACKAGE_TITLE.add(sname);</span>
+<span class="fc" id="L177">		final USymbol uSymbol = g.getUSymbol();</span>
+<span class="fc bfc" id="L178" title="All 2 branches covered.">		if (g.getGroupType() == GroupType.STATE)</span>
+<span class="fc" id="L179">			signature = StyleQueries.STATEDIAG_STATE_NAME;</span>
+<span class="fc bfc" id="L180" title="All 2 branches covered.">		else if (uSymbol != null)</span>
+<span class="fc" id="L181">			signature = StyleQueries.COMPOSITE_TITLE.add(sname).addSNames(uSymbol.getSNames());</span>
+<span class="pc bpc" id="L182" title="1 of 2 branches missed.">		else if (g.getGroupType() == GroupType.PACKAGE)</span>
+<span class="fc" id="L183">			signature = StyleQueries.PACKAGE_TITLE.add(sname);</span>
 		else
-<span class="nc" id="L163">			signature = StyleQueries.COMPOSITE_TITLE.add(sname);</span>
-<span class="fc" id="L164">		return signature;</span>
+<span class="nc" id="L185">			signature = StyleQueries.COMPOSITE_TITLE.add(sname);</span>
+<span class="fc" id="L186">		return signature;</span>
 	}
 
 	public HorizontalAlignment getTitleHorizontalAlignment() {
-<span class="fc" id="L168">		return getStyle().getHorizontalAlignment();</span>
+<span class="fc" id="L190">		return getStyle().getHorizontalAlignment();</span>
 	}
 
 	private TextBlock getStereoBlock(PortionShower portionShower) {
-<span class="fc" id="L172">		final TextBlock stereo = getStereoBlockWithoutLegend(portionShower);</span>
-<span class="fc" id="L173">		final DisplayPositioned legend = g.getLegend();</span>
-<span class="pc bpc" id="L174" title="3 of 4 branches missed.">		if (legend == null || legend.isNull())</span>
-<span class="fc" id="L175">			return stereo;</span>
+<span class="fc" id="L194">		final TextBlock stereo = getStereoBlockWithoutLegend(portionShower);</span>
+<span class="fc" id="L195">		final DisplayPositioned legend = g.getLegend();</span>
+<span class="pc bpc" id="L196" title="3 of 4 branches missed.">		if (legend == null || legend.isNull())</span>
+<span class="fc" id="L197">			return stereo;</span>
 
-<span class="nc" id="L177">		final TextBlock legendBlock = EntityImageLegend.create(legend.getDisplay(), g.getSkinParam());</span>
-<span class="nc" id="L178">		return DecorateEntityImage.add(null, legendBlock, stereo, legend.getHorizontalAlignment(),</span>
-<span class="nc" id="L179">				legend.getVerticalAlignment());</span>
+<span class="nc" id="L199">		final TextBlock legendBlock = EntityImageLegend.create(legend.getDisplay(), g.getSkinParam());</span>
+<span class="nc" id="L200">		return DecorateEntityImage.add(null, legendBlock, stereo, legend.getHorizontalAlignment(),</span>
+<span class="nc" id="L201">				legend.getVerticalAlignment());</span>
 	}
 
 	private TextBlock getStereoBlockWithoutLegend(PortionShower portionShower) {
-<span class="fc" id="L183">		final Stereotype stereotype = g.getStereotype();</span>
+<span class="fc" id="L205">		final Stereotype stereotype = g.getStereotype();</span>
 		// final DisplayPositionned legend = g.getLegend();
-<span class="fc bfc" id="L185" title="All 2 branches covered.">		if (stereotype == null)</span>
-<span class="fc" id="L186">			return TextBlockUtils.empty(0, 0);</span>
+<span class="fc bfc" id="L207" title="All 2 branches covered.">		if (stereotype == null)</span>
+<span class="fc" id="L208">			return TextBlockUtils.empty(0, 0);</span>
 
 		// A composite state without a USymbol (i.e. not a pseudo-state like &lt;&lt;choice&gt;&gt; or
 		// &lt;&lt;start&gt;&gt;) is painted by Cluster.drawUState(), which only draws the title and never
@@ -191,31 +213,31 @@ public final class ClusterHeader {
 		// same way a leaf state's stereotype never renders as text (see EntityImageState).
 		// Reserving height/width for a block that is never painted leaves a blank gap above the
 		// title (issue #2783), so keep the two in sync by not measuring it here either.
-<span class="fc" id="L194">		final ISkinParam skinParam = g.getSkinParam();</span>
-<span class="pc bpc" id="L195" title="1 of 4 branches missed.">		if (skinParam.getDiagramType() == DiagramType.STATE &amp;&amp; g.getUSymbol() == null)</span>
-<span class="fc" id="L196">			return TextBlockUtils.empty(0, 0);</span>
+<span class="fc" id="L216">		final ISkinParam skinParam = g.getSkinParam();</span>
+<span class="pc bpc" id="L217" title="1 of 4 branches missed.">		if (skinParam.getDiagramType() == DiagramType.STATE &amp;&amp; g.getUSymbol() == null)</span>
+<span class="fc" id="L218">			return TextBlockUtils.empty(0, 0);</span>
 
-<span class="fc" id="L198">		final TextBlock tmp = stereotype.getSprite(skinParam);</span>
-<span class="fc bfc" id="L199" title="All 2 branches covered.">		if (tmp != null)</span>
-<span class="fc" id="L200">			return tmp;</span>
+<span class="fc" id="L220">		final TextBlock tmp = stereotype.getSprite(skinParam);</span>
+<span class="fc bfc" id="L221" title="All 2 branches covered.">		if (tmp != null)</span>
+<span class="fc" id="L222">			return tmp;</span>
 
-<span class="fc" id="L202">		final List&lt;String&gt; stereos = stereotype.getLabels(skinParam.guillemet());</span>
-<span class="pc bpc" id="L203" title="1 of 2 branches missed.">		if (stereos == null)</span>
-<span class="nc" id="L204">			return TextBlockUtils.empty(0, 0);</span>
+<span class="fc" id="L224">		final List&lt;String&gt; stereos = stereotype.getLabels(skinParam.guillemet());</span>
+<span class="pc bpc" id="L225" title="1 of 2 branches missed.">		if (stereos == null)</span>
+<span class="nc" id="L226">			return TextBlockUtils.empty(0, 0);</span>
 
-<span class="fc" id="L206">		final List&lt;String&gt; visibleStereotypes = portionShower.getVisibleStereotypeLabels(g);</span>
-<span class="pc bpc" id="L207" title="1 of 4 branches missed.">		if (visibleStereotypes == null || visibleStereotypes.isEmpty())</span>
-<span class="fc" id="L208">			return TextBlockUtils.empty(0, 0);</span>
+<span class="fc" id="L228">		final List&lt;String&gt; visibleStereotypes = portionShower.getVisibleStereotypeLabels(g);</span>
+<span class="pc bpc" id="L229" title="1 of 4 branches missed.">		if (visibleStereotypes == null || visibleStereotypes.isEmpty())</span>
+<span class="fc" id="L230">			return TextBlockUtils.empty(0, 0);</span>
 
-<span class="fc" id="L210">		final Style style = skinParam.getCurrentStyleBuilder()</span>
-<span class="fc" id="L211">				.getMergedStyle(Cluster</span>
-<span class="fc" id="L212">						.getDefaultStyleDefinition(skinParam.getDiagramType().getStyleName(), g.getUSymbol(),</span>
-<span class="fc" id="L213">								g.getGroupType())</span>
-<span class="fc" id="L214">						.forStereotypeItself(g.getStereotype()));</span>
+<span class="fc" id="L232">		final Style style = skinParam.getCurrentStyleBuilder()</span>
+<span class="fc" id="L233">				.getMergedStyle(Cluster</span>
+<span class="fc" id="L234">						.getDefaultStyleDefinition(skinParam.getDiagramType().getStyleName(), g.getUSymbol(),</span>
+<span class="fc" id="L235">								g.getGroupType())</span>
+<span class="fc" id="L236">						.forStereotypeItself(g.getStereotype()));</span>
 
-<span class="fc" id="L216">		final FontConfiguration fontConfiguration = style.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
-<span class="fc" id="L217">		final HorizontalAlignment horizontalAlignment = getTitleHorizontalAlignment();</span>
-<span class="fc" id="L218">		return Display.create(visibleStereotypes).create(fontConfiguration, horizontalAlignment, skinParam);</span>
+<span class="fc" id="L238">		final FontConfiguration fontConfiguration = style.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L239">		final HorizontalAlignment horizontalAlignment = getTitleHorizontalAlignment();</span>
+<span class="fc" id="L240">		return Display.create(visibleStereotypes).create(fontConfiguration, horizontalAlignment, skinParam);</span>
 
 	}
 
