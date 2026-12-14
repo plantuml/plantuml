@@ -6,7 +6,7 @@
 [versions]
 ant                 = "1.10.18"
 elk                 = "0.12.2"
-gorylenko-gradle-git-properties = "4.0.1"
+gorylenko-gradle-git-properties = "4.0.2"
 graalvm-native      = "1.1.20"
 jdepend             = "2.9.1"
 junit-jupiter       = "6.1.3"
