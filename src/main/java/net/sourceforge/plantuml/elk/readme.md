@@ -11,7 +11,6 @@ This package provides classes used to export diagram with the [Eclipse Layout Ke
 - [ELK Documentation](https://eclipse.dev/elk/documentation.html)
 
 ## Credit
-- [`elk/proxy`](./proxy/) _(included in PlantUML)_
 - :octocat: [eclipse/elk](https://github.com/eclipse/elk)
 
 ## See also other engines

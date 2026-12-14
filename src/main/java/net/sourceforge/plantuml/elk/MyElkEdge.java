@@ -47,28 +47,10 @@ import net.sourceforge.plantuml.annotation.DuplicateCode;
 import net.sourceforge.plantuml.decoration.LinkDecor;
 import net.sourceforge.plantuml.decoration.LinkType;
 
-/*
- * You can choose between real "org.eclipse.elk..." classes or proxied "net.sourceforge.plantuml.elk.proxy..."
- *
- * Using proxied classes allows to compile PlantUML without having ELK available on the classpath.
- * Since GraphViz is the default layout engine up to now, we do not want to enforce the use of ELK just for compilation.
- * (for people not using maven)
- *
- * If you are debugging, you should probably switch to "org.eclipse.elk..." classes
- *
- */
-
-/*
 import org.eclipse.elk.graph.ElkBendPoint;
 import org.eclipse.elk.graph.ElkEdge;
 import org.eclipse.elk.graph.ElkEdgeSection;
 import org.eclipse.elk.graph.ElkLabel;
-*/
-
-import net.sourceforge.plantuml.elk.proxy.graph.ElkBendPoint;
-import net.sourceforge.plantuml.elk.proxy.graph.ElkEdge;
-import net.sourceforge.plantuml.elk.proxy.graph.ElkEdgeSection;
-import net.sourceforge.plantuml.elk.proxy.graph.ElkLabel;
 import net.sourceforge.plantuml.klimt.UStroke;
 import net.sourceforge.plantuml.klimt.UTranslate;
 import net.sourceforge.plantuml.klimt.color.ColorType;

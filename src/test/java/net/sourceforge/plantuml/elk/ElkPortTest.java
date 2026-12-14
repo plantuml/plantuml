@@ -24,12 +24,8 @@ import net.sourceforge.plantuml.klimt.shape.TextBlock;
  * a {@link NullPointerException} from {@code EntityImagePort.upPosition()} propagates
  * without being swallowed by the higher-level error handling in PlantUML's export pipeline.</p>
  *
- * <p>ELK itself ({@code org.eclipse.elk.*}) is an optional runtime dependency: PlantUML compiles
- * against its own reflective proxy ({@link net.sourceforge.plantuml.elk.proxy}) so the project
- * builds without ELK on the classpath (see {@link CucaDiagramFileMakerElk}'s header comment), and
- * only needs the real ELK jars present when a diagram actually asks for {@code !pragma layout elk}.
- * On a build that does not pull it in (e.g. an Ant/non-Maven build), these tests are skipped rather
- * than failed, since a {@code ClassNotFoundException} there would not be this test's regression.</p>
+ * <p>ELK ({@code org.eclipse.elk.*}) is a regular Gradle dependency. The Ant (Java 8) build
+ * leaves the ELK code out, so on a classpath without ELK these tests are skipped rather than failed.</p>
  */
 class ElkPortTest {
 
