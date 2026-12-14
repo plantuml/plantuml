@@ -91,7 +91,7 @@ public class SquareRenderer {
 	 * method: each slice first gets the whole part of its share, and the cells left go to the
 	 * largest fractional parts, the first slice winning a tie. A slice can get no cell.
 	 */
-	static int[] getCells(PieChart pie, int count) {
+	public static int[] getCells(PieChart pie, int count) {
 <span class="fc" id="L95">		final List&lt;PieChart.Slice&gt; slices = pie.getSlices();</span>
 <span class="fc" id="L96">		final int[] result = new int[slices.size()];</span>
 <span class="fc" id="L97">		final double[] remainders = new double[slices.size()];</span>
@@ -105,8 +105,8 @@ public class SquareRenderer {
 <span class="fc bfc" id="L105" title="All 2 branches covered.">		for (; left &gt; 0; left--) {</span>
 <span class="fc" id="L106">			int best = 0;</span>
 <span class="fc bfc" id="L107" title="All 2 branches covered.">			for (int i = 1; i &lt; slices.size(); i++)</span>
-<span class="pc bpc" id="L108" title="1 of 2 branches missed.">				if (remainders[i] &gt; remainders[best])</span>
-<span class="nc" id="L109">					best = i;</span>
+<span class="fc bfc" id="L108" title="All 2 branches covered.">				if (remainders[i] &gt; remainders[best])</span>
+<span class="fc" id="L109">					best = i;</span>
 <span class="fc" id="L110">			result[best]++;</span>
 <span class="fc" id="L111">			remainders[best] = -1;</span>
 		}
