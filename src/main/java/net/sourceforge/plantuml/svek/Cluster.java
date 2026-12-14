@@ -135,6 +135,10 @@ public class Cluster implements Moveable {
 	private XPoint2D xyNoteBottom;
 
 	private RectangleArea rectangleArea;
+
+	/** The box the layout engine produced: the anchor for every later fit. */
+	private RectangleArea layoutArea;
+
 	private final LineLocation location;
 
 	public void moveDelta(double deltaX, double deltaY) {
@@ -146,6 +150,8 @@ public class Cluster implements Moveable {
 			this.xyTitle = this.xyTitle.move(deltaX, deltaY);
 		if (this.rectangleArea != null)
 			this.rectangleArea = this.rectangleArea.move(deltaX, deltaY);
+		if (this.layoutArea != null)
+			this.layoutArea = this.layoutArea.move(deltaX, deltaY);
 
 	}
 
@@ -454,7 +460,8 @@ public class Cluster implements Moveable {
 			else
 				insides.add(in.getRectangleArea());
 
-		final FrontierCalculator frontierCalculator = new FrontierCalculator(getRectangleArea(), insides, points,
+		final RectangleArea anchor = this.layoutArea == null ? this.rectangleArea : this.layoutArea;
+		final FrontierCalculator frontierCalculator = new FrontierCalculator(anchor, insides, points,
 				skinParam.getRankdir());
 		if (getTitleAndAttributeWidth() > 0 && getTitleAndAttributeHeight() > 0)
 			frontierCalculator.ensureMinWidth(getTitleAndAttributeWidth() + 10);
@@ -545,6 +552,7 @@ public class Cluster implements Moveable {
 
 	public void setPosition(XPoint2D min, XPoint2D max) {
 		this.rectangleArea = RectangleArea.build(min, max);
+		this.layoutArea = this.rectangleArea;
 	}
 
 	public boolean printCluster1(StringBuilder sb, Collection<SvekEdge> lines, StringBounder stringBounder) {

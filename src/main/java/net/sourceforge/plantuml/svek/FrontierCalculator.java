@@ -161,6 +161,15 @@ public class FrontierCalculator {
 				newMinX -= error;
 				newMaxX -= error;
 			}
+			final double overflow = newMaxX - initial.getMaxX();
+			if (overflow > 0) {
+				// Never grow wider than the box the layout engine produced for this
+				// cluster: the neighbouring clusters were laid out against that box,
+				// and growing past it makes the frames overlap (issue #259).
+				final double shift = Math.min(overflow, newMinX - initial.getMinX());
+				newMinX -= shift;
+				newMaxX -= shift;
+			}
 			core = core.withMinX(newMinX);
 			core = core.withMaxX(newMaxX);
 		}
