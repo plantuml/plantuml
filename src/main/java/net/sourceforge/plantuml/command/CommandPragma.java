@@ -126,6 +126,11 @@ public class CommandPragma extends SingleLineCommand2<TitledDiagram> {
 			if (name.equalsIgnoreCase("layout") && "smetana".equalsIgnoreCase(value))
 				system.setUseSmetana(true);
 
+			// ELK is plain Java too: the TeaVM builds run it as well. A build without
+			// ELK (Java 8, non-EPL variants) ignores it, see CucaDiagram.getTextBlock.
+			if (name.equalsIgnoreCase("layout") && "elk".equalsIgnoreCase(value))
+				system.setUseElk(true);
+
 			if (!TeaVM.isTeaVM()) {
 				if (name.equalsIgnoreCase("graphviz_dot") && "jdot".equalsIgnoreCase(value))
 					return CommandExecutionResult.error(
@@ -134,9 +139,6 @@ public class CommandPragma extends SingleLineCommand2<TitledDiagram> {
 				if (name.equalsIgnoreCase("graphviz_dot"))
 					return CommandExecutionResult.error("This directive has been renamed to '!pragma layout " + value
 							+ "'. Please update your diagram.");
-
-				if (name.equalsIgnoreCase("layout") && "elk".equalsIgnoreCase(value))
-					system.setUseElk(true);
 
 				if (name.equalsIgnoreCase("layout") && GraphvizRuntimeEnvironment.VIZJS.equalsIgnoreCase(value))
 					system.getSkinParam().setUseVizJs(true);
