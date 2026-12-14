@@ -35,6 +35,10 @@
  */
 package net.sourceforge.plantuml.elk;
 
+// ELK (EPL) is a compile-time dependency: this folder is left out of the Java 8 (Ant)
+// build and of the license variants that do not ship ELK.
+// ::remove folder when JAVA8 or __MIT__ or __BSD__ or __ASL__ or __LGPL__ or __GPLV2__
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -54,18 +58,6 @@ import net.sourceforge.plantuml.abel.LinkArrow;
 import net.sourceforge.plantuml.annotation.DuplicateCode;
 import net.sourceforge.plantuml.core.DiagramType;
 
-/*
- * You can choose between real "org.eclipse.elk..." classes or proxied "net.sourceforge.plantuml.elk.proxy..."
- * 
- * Using proxied classes allows to compile PlantUML without having ELK available on the classpath.
- * Since GraphViz is the default layout engine up to now, we do not want to enforce the use of ELK just for compilation.
- * (for people not using maven)
- * 
- * If you are debugging, you should probably switch to "org.eclipse.elk..." classes
- * 
- */
-
-/*
 import org.eclipse.elk.core.RecursiveGraphLayoutEngine;
 import org.eclipse.elk.core.math.ElkPadding;
 import org.eclipse.elk.core.options.CoreOptions;
@@ -78,20 +70,6 @@ import org.eclipse.elk.graph.ElkEdge;
 import org.eclipse.elk.graph.ElkLabel;
 import org.eclipse.elk.graph.ElkNode;
 import org.eclipse.elk.graph.util.ElkGraphUtil;
-*/
-
-import net.sourceforge.plantuml.elk.proxy.core.RecursiveGraphLayoutEngine;
-import net.sourceforge.plantuml.elk.proxy.core.math.ElkPadding;
-import net.sourceforge.plantuml.elk.proxy.core.options.CoreOptions;
-import net.sourceforge.plantuml.elk.proxy.core.options.Direction;
-import net.sourceforge.plantuml.elk.proxy.core.options.EdgeLabelPlacement;
-import net.sourceforge.plantuml.elk.proxy.core.options.HierarchyHandling;
-import net.sourceforge.plantuml.elk.proxy.core.options.NodeLabelPlacement;
-import net.sourceforge.plantuml.elk.proxy.core.util.NullElkProgressMonitor;
-import net.sourceforge.plantuml.elk.proxy.graph.ElkEdge;
-import net.sourceforge.plantuml.elk.proxy.graph.ElkLabel;
-import net.sourceforge.plantuml.elk.proxy.graph.ElkNode;
-import net.sourceforge.plantuml.elk.proxy.graph.util.ElkGraphUtil;
 import net.sourceforge.plantuml.klimt.LineBreakStrategy;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.creole.CreoleMode;

@@ -80,7 +80,9 @@ import net.sourceforge.plantuml.cucadiagram.PortionShower;
 import net.sourceforge.plantuml.decoration.symbol.USymbol;
 import net.sourceforge.plantuml.dot.CucaDiagramTxtMaker;
 import net.sourceforge.plantuml.dot.GraphvizRuntimeEnvironment;
+// ::comment when JAVA8 or __MIT__ or __BSD__ or __ASL__ or __LGPL__ or __GPLV2__
 import net.sourceforge.plantuml.elk.CucaDiagramFileMakerElk;
+// ::done
 import net.sourceforge.plantuml.gantt.Failable;
 import net.sourceforge.plantuml.graphml.CucaDiagramGraphmlMaker;
 import net.sourceforge.plantuml.klimt.creole.Display;
@@ -475,8 +477,11 @@ public abstract class CucaDiagram extends TitledDiagram implements GroupHierarch
 			maker = (TeaVM.isC() || this.isUseSmetana() || net.sourceforge.plantuml.teavm.js.GraphVizEngineJs.vizMissingFallback()) ? new CucaDiagramFileMakerSmetana(this) : new CucaDiagramFileMakerTeaVM(this);
 		// maker = new CucaDiagramFileMakerSmetana(this);
 		// ::done
+		// Without ELK (Java 8 build, non-EPL variants), "!pragma layout elk" is ignored.
+		// ::comment when JAVA8 or __MIT__ or __BSD__ or __ASL__ or __LGPL__ or __GPLV2__
 		else if (this.isUseElk())
 			maker = new CucaDiagramFileMakerElk(this);
+		// ::done
 		else if (this.isUseSmetana() || this.dotIsAvailable() == false)
 			maker = new CucaDiagramFileMakerSmetana(this);
 		else

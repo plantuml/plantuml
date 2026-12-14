@@ -14,7 +14,6 @@ This package provides classes used to export diagram with the [Vizjs _(a port to
 - [GraphViz dot](https://plantuml.com/graphviz-dot)
   - [`plantuml/dot`](../dot/) _(included in PlantUML)_
 - [PlantUML 'Eclipse Layout Kernel (ELK)' Engine](https://plantuml.com/elk)
-  - [`elk/proxy`](./proxy/) _(included in PlantUML)_
 - [Smetana _(internal port of GraphViz in plantuml)_](https://plantuml.com/smetana02) and :octocat: [plantuml/smetana](https://github.com/plantuml/smetana)
   - [`plantuml/sdot`](../sdot/)
   - [`src/gen`](../../../../gen)
