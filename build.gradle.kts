@@ -215,6 +215,18 @@ tasks.matching { it.name == "generateC" }.configureEach {
 }
 copyNativeSources.configure {
 	mustRunAfter("generateC")
+	// TeaVM 0.17.1 C bug: core.h defines teavm_initNewInstance without "static inline"
+	// once Class.newInstance() is reachable (it is with ELK), so every .c file that
+	// includes core.h defines it again and the link fails ("multiple definition").
+	doLast {
+		val coreH = layout.buildDirectory.file("generated/teavm/c/core.h").get().asFile
+		if (coreH.isFile) {
+			val text = coreH.readText()
+			val fixed = text.replace("    int32_t teavm_initNewInstance(", "    static inline int32_t teavm_initNewInstance(")
+			if (fixed != text)
+				coreH.writeText(fixed)
+		}
+	}
 }
 
 tasks.compileJava {
@@ -1075,6 +1087,28 @@ tasks.register("teavm") {
 //   open http://localhost:8080/bench.html
 val teavmWasmGcOutputDir = layout.buildDirectory.dir("generated/teavm/wasm-gc")
 
+// TeaVM 0.17.1 Wasm GC bug: the runtime creates a JavaScript WeakRef for each
+// java.lang.ref.WeakReference, and "new WeakRef(null)" throws ("WeakRef: invalid
+// target") where "new WeakReference(null)" is legal Java. EMF (under ELK) does it
+// for the sentinel entry of its interning pools. A null referent now gets a
+// reference that is already cleared, which is what the JVM gives.
+tasks.matching { it.name == "generateWasmGC" }.configureEach {
+	doLast {
+		val runtime = teavmWasmGcOutputDir.get().file("plantuml.wasm-runtime.js").asFile
+		if (runtime.isFile) {
+			val text = runtime.readText()
+			val pattern = Regex("""createWeakRef\((\w+),(\w+),(\w+)\)\{(?!if\()""")
+			val fixed = pattern.replace(text) { m ->
+				"createWeakRef(${m.groupValues[1]},${m.groupValues[2]},${m.groupValues[3]}){if(${m.groupValues[1]}===null)return{deref(){}};"
+			}
+			if (fixed != text)
+				runtime.writeText(fixed)
+			else if (text.contains("createWeakRef(") && text.contains("===null)return{deref(){}}") == false)
+				logger.warn("plantuml.wasm-runtime.js: createWeakRef not patched, a null WeakReference will crash")
+		}
+	}
+}
+
 tasks.register("teavmWasm") {
 	description = "Builds the experimental Wasm GC engine next to the TeaVM JS version"
 	group = "teavm"
@@ -1455,3 +1489,9 @@ tasks.sonar {
 // The Vega tests on the C, JS and Wasm engines (gradle vegaCheckPrerequisites, vegaJs, vegaWasm,
 // vegaC, vegaEngines): see the comment at the top of the file
 apply(from = "gradle/vega-engines.gradle.kts")
+
+// The TeaVM compiler plugin of src/teavm/java (net.sourceforge.plantuml.teavm.emf)
+// is written against the TeaVM compiler API.
+dependencies {
+	"teavmCompileOnly"("org.teavm:teavm-core:${libs.versions.teavm.get()}")
+}
