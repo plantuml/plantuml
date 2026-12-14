@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="184px" preserveAspectRatio="none" style="width:400px;height:184px;background:#FFFFFF;" version="1.1" viewBox="0 0 400 184" width="400px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="entity" data-qualified-name="B" data-source-line="9" id="ent0001">
+      <rect fill="#F1F1F1" height="36" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="69.088" x="120.5" y="36"/>
+      <text fill="#000" font-size="14" x="150.363" y="48.889">B</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="120.5" x2="189.588" y1="54" y2="54"/>
+      <text fill="#000" font-size="14" textLength="25.725" x="125.5" y="66.889">only</text>
+      <text fill="#000" font-size="14" textLength="23.363" x="161.225" y="66.889">one</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="156.225" x2="156.225" y1="54" y2="72"/>
+    </g>
+    <g class="entity" data-qualified-name="A" data-source-line="12" id="ent0002">
+      <rect fill="#F1F1F1" height="66" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="95.512" x="6" y="21"/>
+      <text fill="#000" font-size="12" font-style="italic" textLength="33.375" x="37.069" y="30.333">«geo»</text>
+      <text fill="#000" font-size="14" textLength="50.663" x="28.425" y="45.889">Capitals</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="6" x2="101.512" y1="51" y2="51"/>
+      <text fill="#000" font-size="14" textLength="43.575" x="11" y="63.889">France</text>
+      <text fill="#000" font-size="14" textLength="31.938" x="64.575" y="63.889">Paris</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="59.575" x2="59.575" y1="51" y2="69"/>
+      <line style="stroke:#181818;stroke-width:1;" x1="6" x2="101.512" y1="69" y2="69"/>
+      <text fill="#000" font-size="14" textLength="36.663" x="35.425" y="81.889">linked</text>
+    </g>
+    <g class="entity" data-qualified-name="Empty" data-source-line="16" id="ent0004">
+      <rect fill="#F1F1F1" height="18" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="53.637" x="208" y="42"/>
+      <text fill="#000" font-size="14" textLength="39.637" x="215" y="54.889">Empty</text>
+    </g>
+    <g class="entity" data-qualified-name="J" data-source-line="17" id="ent0005">
+      <rect fill="#F1F1F1" height="84" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="103.85" x="280" y="12"/>
+      <text fill="#000" font-size="12" font-style="italic" textLength="36.675" x="313.588" y="21.333">«data»</text>
+      <text fill="#000" font-size="14" x="328.425" y="36.889">J</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="332" x2="332" y1="42" y2="96"/>
+      <line style="stroke:#181818;stroke-width:1;" x1="280" x2="383.85" y1="42" y2="42"/>
+      <text fill="#000" font-size="14" textLength="24.938" x="285" y="54.889">size</text>
+      <text fill="#000" font-size="14" x="337" y="54.889">1</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="332" x2="383.85" y1="60" y2="60"/>
+      <text fill="#000" font-size="14" x="337" y="72.889">2</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="280" x2="383.85" y1="78" y2="78"/>
+      <text fill="#000" font-size="14" textLength="42" x="285" y="90.889">nested</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="349.788" x2="349.788" y1="78" y2="96"/>
+      <line style="stroke:#181818;stroke-width:1;" x1="332" x2="383.85" y1="78" y2="78"/>
+      <text fill="#000" font-size="14" x="337" y="90.889">a</text>
+      <text fill="#000" font-size="14" textLength="24.063" x="354.788" y="90.889">true</text>
+    </g>
+    <g class="entity" data-qualified-name="Scalar" data-source-line="21" id="ent0006">
+      <rect fill="#F1F1F1" height="36" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="53.725" x="208" y="132"/>
+      <text fill="#000" font-size="14" textLength="39.725" x="215" y="144.889">Scalar</text>
+      <text fill="#000" font-size="14" x="213" y="162.889">1</text>
+    </g>
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" id="lnk3">
+      <polygon fill="#181818" points="120.306,54,111.306,50,115.306,54,111.306,58,120.306,54" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M102.133,54 C108.191,54 109.248,54 115.306,54" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+  </g>
+</svg>

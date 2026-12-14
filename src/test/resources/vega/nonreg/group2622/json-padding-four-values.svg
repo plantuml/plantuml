@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="144px" preserveAspectRatio="none" style="width:394px;height:144px;background:#FFFFFF;" version="1.1" viewBox="0 0 394 144" width="394px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="entity" data-qualified-name="J" data-source-line="9" id="ent0001">
+      <rect fill="#F1F1F1" height="116" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="179.238" x="6" y="12"/>
+      <text fill="#000" font-size="14" x="82.119" y="27.889">J</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="90.938" x2="90.938" y1="41" y2="128"/>
+      <line style="stroke:#181818;stroke-width:1;" x1="6" x2="185.238" y1="41" y2="41"/>
+      <text fill="#000" font-size="14" textLength="23.275" x="26" y="56.889">fruit</text>
+      <text fill="#000" font-size="14" textLength="34.3" x="110.938" y="56.889">apple</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="6" x2="185.238" y1="70" y2="70"/>
+      <text fill="#000" font-size="14" textLength="24.938" x="26" y="85.889">size</text>
+      <text fill="#000" font-size="14" x="110.938" y="85.889">1</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="90.938" x2="185.238" y1="99" y2="99"/>
+      <text fill="#000" font-size="14" x="110.938" y="114.889">2</text>
+    </g>
+    <g class="entity" data-qualified-name="M" data-source-line="13" id="ent0002">
+      <rect fill="#F1F1F1" height="58" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="175.3" x="203" y="41"/>
+      <text fill="#000" font-size="14" x="274.831" y="56.889">M</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="203" x2="378.3" y1="70" y2="70"/>
+      <text fill="#000" font-size="14" textLength="21.787" x="223" y="85.889">key</text>
+      <text fill="#000" font-size="14" textLength="33.512" x="304.788" y="85.889">value</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="284.788" x2="284.788" y1="70" y2="99"/>
+    </g>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" id="lnk3">
+      <polygon fill="#181818" points="202.722,70,193.722,66,197.722,70,193.722,74,202.722,70" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M185.002,70 C190.909,70 191.816,70 197.722,70" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: "json { Padding 2 50 }" leaves 2 px above and below the name
+' and the text of each cell, and 50 px on their sides, in the arrays and the
+' nested objects too.
+<style>
+json {
+  FontColor Red
+  Padding 2 50
+}
+</style>
+json A <<data>> {
+  "fruit": "apple",
+  "size": [1, 2],
+  "nested": {"a": true, "b": null}
+}
+json B 2
+A -> B
+@enduml

@@ -44,6 +44,7 @@ import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.stereo.Stereotype;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.Style;
 
@@ -82,7 +83,8 @@ public class BodierJSon implements Bodier {
 	@Override
 	public TextBlock getBody(ISkinParam skinParam, final boolean showMethods, final boolean showFields,
 			Stereotype stereotype, Style style, FontConfiguration fontConfiguration) {
-		return new TextBlockCucaJSon(fontConfiguration, skinParam, json, style.wrapWidth());
+		final ClockwiseTopRightBottomLeft padding = style.getPaddingNotFromRoot(skinParam.getCurrentStyleBuilder());
+		return new TextBlockCucaJSon(fontConfiguration, skinParam, json, style.wrapWidth(), padding);
 	}
 
 	@Override

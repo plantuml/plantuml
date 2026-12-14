@@ -1,0 +1,18 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: "map { header { Padding 20 } }" pads the name only: the cells
+' keep 5 px on their sides and 2 px above and below.
+<style>
+map {
+  header {
+    Padding 20
+  }
+}
+</style>
+map "Capitals" as A {
+  France => Paris
+  Italy => Rome
+}
+@enduml

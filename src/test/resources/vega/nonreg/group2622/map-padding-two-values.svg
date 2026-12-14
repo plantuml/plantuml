@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="112px" preserveAspectRatio="none" style="width:570px;height:112px;background:#FFFFFF;" version="1.1" viewBox="0 0 570 112" width="570px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="entity" data-qualified-name="B" data-source-line="10" id="ent0001">
+      <rect fill="#F1F1F1" height="36" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="249.088" x="305" y="36"/>
+      <text fill="#F00" font-size="14" x="424.863" y="48.889">B</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="305" x2="554.088" y1="54" y2="54"/>
+      <text fill="#F00" font-size="14" textLength="25.725" x="355" y="66.889">only</text>
+      <text fill="#F00" font-size="14" textLength="23.363" x="480.725" y="66.889">one</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="430.725" x2="430.725" y1="54" y2="72"/>
+    </g>
+    <g class="entity" data-qualified-name="A" data-source-line="13" id="ent0002">
+      <rect fill="#F1F1F1" height="84" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="280.938" x="6" y="12"/>
+      <text fill="#F00" font-size="12" font-style="italic" textLength="33.375" x="129.781" y="21.333">«geo»</text>
+      <text fill="#F00" font-size="14" textLength="50.663" x="121.138" y="36.889">Capitals</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="6" x2="286.938" y1="42" y2="42"/>
+      <text fill="#F00" font-size="14" textLength="43.575" x="56" y="54.889">France</text>
+      <text fill="#F00" font-size="14" textLength="31.938" x="199.575" y="54.889">Paris</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="149.575" x2="149.575" y1="42" y2="60"/>
+      <line style="stroke:#181818;stroke-width:1;" x1="6" x2="286.938" y1="60" y2="60"/>
+      <text fill="#F00" font-size="14" textLength="25.638" x="64.969" y="72.889">Italy</text>
+      <text fill="#F00" font-size="14" textLength="37.363" x="199.575" y="72.889">Rome</text>
+      <line style="stroke:#181818;stroke-width:1;" x1="149.575" x2="149.575" y1="60" y2="78"/>
+      <line style="stroke:#181818;stroke-width:1;" x1="6" x2="286.938" y1="78" y2="78"/>
+      <text fill="#F00" font-size="14" textLength="36.663" x="128.138" y="90.889">linked</text>
+    </g>
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" id="lnk3">
+      <polygon fill="#181818" points="380.574,72.017,370.815,70.694,375.774,73.416,373.052,78.375,380.574,72.017" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M287.171,85.499 C318.305,85.58 344.639,82.485 375.774,73.416" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" id="lnk4">
+      <polygon fill="#181818" points="380.574,35.983,373.052,29.625,375.774,34.584,370.815,37.306,380.574,35.983" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M287.171,22.501 C318.305,22.42 344.639,25.515 375.774,34.584" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+  </g>
+</svg>

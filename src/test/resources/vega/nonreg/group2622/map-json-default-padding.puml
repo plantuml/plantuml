@@ -1,0 +1,26 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: without a style Padding, a map and a json keep 2 px around
+' the name, 5 px beside and 2 px above and below each cell, even when
+' "root { Padding 25 }" is declared: a Padding inherited from root is ignored.
+<style>
+root {
+  Padding 25
+}
+</style>
+map B {
+  only => one
+}
+map "Capitals" as A <<geo>> {
+  France => Paris
+  linked *-> B
+}
+map Empty
+json J <<data>> {
+  "size": [1, 2],
+  "nested": {"a": true}
+}
+json Scalar 1
+@enduml

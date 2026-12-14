@@ -63,6 +63,7 @@ import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.TextBlockUtils;
 import net.sourceforge.plantuml.klimt.shape.URectangle;
 import net.sourceforge.plantuml.stereo.Stereotype;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.SName;
 import net.sourceforge.plantuml.style.Style;
@@ -93,8 +94,17 @@ public class EntityImageJson extends AbstractEntityImage implements Stencil, Wit
 
 		final FontConfiguration fcHeader = getStyleHeader().getFontConfiguration(getSkinParam().getIHtmlColorSet());
 
-		this.name = TextBlockUtils
-				.withMargin(entity.getDisplay().create(fcHeader, HorizontalAlignment.CENTER, getSkinParam()), 2, 2);
+		// The header query also matches what the json itself declares:
+		// "json { Padding ... }" (or "element") pads the header and the cells,
+		// "json { header { Padding ... } }" pads the header only.
+		// Without either, 2 px around the name.
+		final TextBlock display = entity.getDisplay().create(fcHeader, HorizontalAlignment.CENTER, getSkinParam());
+		final ClockwiseTopRightBottomLeft headerPadding = getStyleHeader()
+				.getPaddingNotFromRoot(getSkinParam().getCurrentStyleBuilder());
+		if (headerPadding == null)
+			this.name = TextBlockUtils.withMargin(display, 2, 2);
+		else
+			this.name = TextBlockUtils.withMargin(display, headerPadding);
 
 		if (stereotype == null || stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR) == null
 				|| portionShower.showPortion(EntityPortion.STEREOTYPE, entity) == false)

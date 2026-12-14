@@ -59,6 +59,7 @@ import net.sourceforge.plantuml.klimt.shape.TextBlockUtils;
 import net.sourceforge.plantuml.klimt.shape.UEllipse;
 import net.sourceforge.plantuml.klimt.shape.ULine;
 import net.sourceforge.plantuml.skin.VisibilityModifier;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.svek.Ports;
 import net.sourceforge.plantuml.svek.WithPorts;
@@ -71,11 +72,15 @@ public class TextBlockMap extends TextBlockMemoized implements WithPorts {
 	private final List<String> keys = new ArrayList<>();
 	private double totalWidth;
 	private final HorizontalAlignment horizontalAlignment;
+	// The room around the text of each cell, or null for the usual 5 px beside
+	// and 2 px above and below it (issue #2622)
+	private final ClockwiseTopRightBottomLeft padding;
 
 	public TextBlockMap(FontConfiguration fontConfiguration, ISkinParam skinParam, Map<String, String> map,
-			LineBreakStrategy wordWrap, HorizontalAlignment horizontalAlignment) {
+			LineBreakStrategy wordWrap, HorizontalAlignment horizontalAlignment, ClockwiseTopRightBottomLeft padding) {
 		this.skinParam = skinParam;
 		this.horizontalAlignment = horizontalAlignment;
+		this.padding = padding;
 		this.fontConfiguration = fontConfiguration;
 		for (Map.Entry<String, String> ent : map.entrySet()) {
 			String key = ent.getKey();
@@ -176,8 +181,10 @@ public class TextBlockMap extends TextBlockMemoized implements WithPorts {
 		final Display display = Display.getWithNewlines(skinParam.getPragma(), key);
 		TextBlock result = display.create0(fontConfiguration, HorizontalAlignment.LEFT, skinParam, wordWrap,
 				CreoleMode.FULL, null, null);
-		result = TextBlockUtils.withMargin(result, 5, 2);
-		return result;
+		if (padding == null)
+			return TextBlockUtils.withMargin(result, 5, 2);
+
+		return TextBlockUtils.withMargin(result, padding);
 	}
 
 	static class Point implements TextBlock {

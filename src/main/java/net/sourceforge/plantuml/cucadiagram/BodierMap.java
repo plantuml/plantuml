@@ -46,6 +46,7 @@ import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.stereo.Stereotype;
+import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.Style;
 
@@ -103,7 +104,8 @@ public class BodierMap extends BodierAbstract {
 			Stereotype stereotype, Style style, FontConfiguration fontConfiguration) {
 		final LineBreakStrategy wordWrap = style.wrapWidth();
 		final HorizontalAlignment horizontalAlignment = style.getHorizontalAlignment();
-		return new TextBlockMap(fontConfiguration, skinParam, map, wordWrap, horizontalAlignment);
+		final ClockwiseTopRightBottomLeft padding = style.getPaddingNotFromRoot(skinParam.getCurrentStyleBuilder());
+		return new TextBlockMap(fontConfiguration, skinParam, map, wordWrap, horizontalAlignment, padding);
 	}
 
 }

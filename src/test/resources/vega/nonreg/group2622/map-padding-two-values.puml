@@ -1,0 +1,23 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: "map { Padding 2 50 }" leaves 2 px above and below the name
+' and the text of each cell, and 50 px on their sides. The row of a link
+' (*->) is padded like the others.
+<style>
+map {
+  FontColor Red
+  Padding 2 50
+}
+</style>
+map B {
+  only => one
+}
+map "Capitals" as A <<geo>> {
+  France => Paris
+  Italy => Rome
+  linked *-> B
+}
+A -> B
+@enduml

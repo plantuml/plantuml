@@ -1,0 +1,21 @@
+---
+output: svg
+---
+@startuml
+' issue #2622: "element { Padding 5 40 10 20 }" also pads the json and the
+' map: 5 px above the texts, 40 on their right, 10 below and 20 on their
+' left, in the header and in every cell.
+<style>
+element {
+  Padding 5 40 10 20
+}
+</style>
+json J {
+  "fruit": "apple",
+  "size": [1, 2]
+}
+map M {
+  key => value
+}
+J -> M
+@enduml
