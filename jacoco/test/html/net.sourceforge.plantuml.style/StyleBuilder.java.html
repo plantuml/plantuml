@@ -137,26 +137,74 @@ public class StyleBuilder implements AutomaticCounter {
 <span class="fc" id="L137">		return index.getMergedStyle(query, perDiagramMergedStyleCache);</span>
 	}
 
+	/**
+	 * The merged style for {@code query} with {@code qualifier} added, except that a
+	 * declaration naming {@code qualifier} only takes part when it also names one of
+	 * {@code scopes}. Every other declaration matching {@code query} takes part as usual, in
+	 * the same order as for {@link #getMergedStyle(StyleQuery)}, which this is exactly when
+	 * {@code qualifier} is null or no scoped declaration names it.
+	 *
+	 * This is for a selector word that already means something elsewhere. The per-type
+	 * selectors of a class diagram (issue #2592) reuse &quot;interface&quot; and &quot;entity&quot;, and those
+	 * are declared at top level, for the component and sequence elements of that name, by
+	 * the skins (rose.skin's &quot;entity&quot;), by most themes (their &quot;skinparam interface&quot; and
+	 * &quot;skinparam entity&quot;) and by any diagram converting the same skinparams (see
+	 * FromSkinparamToStyle#addMagic). Taken as a plain tag, every one of those would restyle
+	 * the interfaces and entities of every class diagram; requiring a scope, such as
+	 * &quot;classDiagram { interface { ... } }&quot;, keeps them out.
+	 *
+	 * Not memoized, unlike getMergedStyle: callers resolve it once per element.
+	 */
+	public Style getMergedStyleQualified(StyleQuery query, SName qualifier, SName... scopes) {
+<span class="fc bfc" id="L159" title="All 2 branches covered.">		if (qualifier == null)</span>
+<span class="fc" id="L160">			return getMergedStyle(query);</span>
+
+<span class="fc" id="L162">		final StyleAtom qualifierAtom = StyleAtom.of(qualifier);</span>
+<span class="pc bpc" id="L163" title="1 of 2 branches missed.">		if (query.getAtoms().contains(qualifierAtom))</span>
+<span class="nc" id="L164">			return getMergedStyle(query);</span>
+
+<span class="fc" id="L166">		Style mergedStyle = null;</span>
+<span class="fc bfc" id="L167" title="All 2 branches covered.">		for (Style style : index.findMatching(query.add(qualifier))) {</span>
+<span class="fc" id="L168">			final AtomArray atoms = style.getQuery().getAtoms();</span>
+<span class="fc bfc" id="L169" title="All 4 branches covered.">			if (atoms.contains(qualifierAtom) &amp;&amp; containsAny(atoms, scopes) == false)</span>
+<span class="fc" id="L170">				continue;</span>
+
+<span class="fc bfc" id="L172" title="All 2 branches covered.">			if (mergedStyle == null)</span>
+<span class="fc" id="L173">				mergedStyle = style;</span>
+			else
+<span class="fc" id="L175">				mergedStyle = mergedStyle.mergeWith(style, MergeStrategy.OVERWRITE_EXISTING_VALUE);</span>
+<span class="fc" id="L176">		}</span>
+<span class="fc" id="L177">		return mergedStyle;</span>
+	}
+
+	private static boolean containsAny(AtomArray atoms, SName... names) {
+<span class="fc bfc" id="L181" title="All 2 branches covered.">		for (SName name : names)</span>
+<span class="fc bfc" id="L182" title="All 2 branches covered.">			if (atoms.contains(StyleAtom.of(name)))</span>
+<span class="fc" id="L183">				return true;</span>
+
+<span class="fc" id="L185">		return false;</span>
+	}
+
 	public Style getMergedStyleSpecial(StyleQuery query, int ancestorRank) {
 //		boolean added = this.printedForLog.add(query);
 //		if (added)
 //			Log.info(() -&gt; &quot;Using style &quot; + query);
 
-<span class="fc" id="L145">		Style mergedStyle = null;</span>
-<span class="fc bfc" id="L146" title="All 2 branches covered.">		for (Style style : index.findMatching(query)) {</span>
-<span class="fc" id="L147">			final StyleQuery key = style.getQuery();</span>
+<span class="fc" id="L193">		Style mergedStyle = null;</span>
+<span class="fc bfc" id="L194" title="All 2 branches covered.">		for (Style style : index.findMatching(query)) {</span>
+<span class="fc" id="L195">			final StyleQuery key = style.getQuery();</span>
 
-<span class="fc" id="L149">			Style tmp = style;</span>
-<span class="fc bfc" id="L150" title="All 2 branches covered.">			if (key.getLevelConstraint().isStar())</span>
-<span class="fc" id="L151">				tmp = tmp.withAncestorRank(ancestorRank);</span>
+<span class="fc" id="L197">			Style tmp = style;</span>
+<span class="fc bfc" id="L198" title="All 2 branches covered.">			if (key.getLevelConstraint().isStar())</span>
+<span class="fc" id="L199">				tmp = tmp.withAncestorRank(ancestorRank);</span>
 
-<span class="fc bfc" id="L153" title="All 2 branches covered.">			if (mergedStyle == null)</span>
-<span class="fc" id="L154">				mergedStyle = tmp;</span>
+<span class="fc bfc" id="L201" title="All 2 branches covered.">			if (mergedStyle == null)</span>
+<span class="fc" id="L202">				mergedStyle = tmp;</span>
 			else
-<span class="fc" id="L156">				mergedStyle = mergedStyle.mergeWith(tmp, MergeStrategy.OVERWRITE_EXISTING_VALUE);</span>
+<span class="fc" id="L204">				mergedStyle = mergedStyle.mergeWith(tmp, MergeStrategy.OVERWRITE_EXISTING_VALUE);</span>
 
-<span class="fc" id="L158">		}</span>
-<span class="fc" id="L159">		return mergedStyle;</span>
+<span class="fc" id="L206">		}</span>
+<span class="fc" id="L207">		return mergedStyle;</span>
 	}
 
 }

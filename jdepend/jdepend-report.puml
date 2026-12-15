@@ -3237,8 +3237,8 @@ Total Classes: 55
 "net.sourceforge.plantuml.svek.extremity" --> "net.sourceforge.plantuml.svek"
 "net.sourceforge.plantuml.svek.extremity" --> "net.sourceforge.plantuml.svek.image"
 
-class "net.sourceforge.plantuml.svek.image" %lighten("red", 69) {
-Total Classes: 37
+class "net.sourceforge.plantuml.svek.image" %lighten("red", 68) {
+Total Classes: 38
 }
 "net.sourceforge.plantuml.svek.image" --> "java.io"
 "net.sourceforge.plantuml.svek.image" --> "java.lang"

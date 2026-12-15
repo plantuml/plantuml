@@ -135,22 +135,31 @@ implements <a href="AutomaticCounter.html" title="interface in net.sourceforge.p
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMergedStyle(net.sourceforge.plantuml.style.StyleQuery)" class="member-name-link">getMergedStyle</a><wbr>(<a href="StyleQuery.html" title="class in net.sourceforge.plantuml.style">StyleQuery</a>&nbsp;query)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Style.html" title="class in net.sourceforge.plantuml.style">Style</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMergedStyleSpecial(net.sourceforge.plantuml.style.StyleQuery,int)" class="member-name-link">getMergedStyleSpecial</a><wbr>(<a href="StyleQuery.html" title="class in net.sourceforge.plantuml.style">StyleQuery</a>&nbsp;query,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMergedStyleQualified(net.sourceforge.plantuml.style.StyleQuery,net.sourceforge.plantuml.style.SName,net.sourceforge.plantuml.style.SName...)" class="member-name-link">getMergedStyleQualified</a><wbr>(<a href="StyleQuery.html" title="class in net.sourceforge.plantuml.style">StyleQuery</a>&nbsp;query,
+ <a href="SName.html" title="enum class in net.sourceforge.plantuml.style">SName</a>&nbsp;qualifier,
+ <a href="SName.html" title="enum class in net.sourceforge.plantuml.style">SName</a>...&nbsp;scopes)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The merged style for <code>query</code> with <code>qualifier</code> added, except that a
+ declaration naming <code>qualifier</code> only takes part when it also names one of
+ <code>scopes</code>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Style.html" title="class in net.sourceforge.plantuml.style">Style</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMergedStyleSpecial(net.sourceforge.plantuml.style.StyleQuery,int)" class="member-name-link">getMergedStyleSpecial</a><wbr>(<a href="StyleQuery.html" title="class in net.sourceforge.plantuml.style">StyleQuery</a>&nbsp;query,
  int&nbsp;ancestorRank)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNextInt()" class="member-name-link">getNextInt</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#loadInternal(net.sourceforge.plantuml.style.StyleQuery,net.sourceforge.plantuml.style.Style)" class="member-name-link">loadInternal</a><wbr>(<a href="StyleQuery.html" title="class in net.sourceforge.plantuml.style">StyleQuery</a>&nbsp;signature,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNextInt()" class="member-name-link">getNextInt</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#loadInternal(net.sourceforge.plantuml.style.StyleQuery,net.sourceforge.plantuml.style.Style)" class="member-name-link">loadInternal</a><wbr>(<a href="StyleQuery.html" title="class in net.sourceforge.plantuml.style">StyleQuery</a>&nbsp;signature,
  <a href="Style.html" title="class in net.sourceforge.plantuml.style">Style</a>&nbsp;newStyle)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="StyleBuilder.html" title="class in net.sourceforge.plantuml.style">StyleBuilder</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#muteStyle(java.util.Collection)" class="member-name-link">muteStyle</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="Style.html" title="class in net.sourceforge.plantuml.style">Style</a>&gt;&nbsp;modifiedStyles)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#printMe()" class="member-name-link">printMe</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="StyleBuilder.html" title="class in net.sourceforge.plantuml.style">StyleBuilder</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#muteStyle(java.util.Collection)" class="member-name-link">muteStyle</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="Style.html" title="class in net.sourceforge.plantuml.style">Style</a>&gt;&nbsp;modifiedStyles)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#printMe()" class="member-name-link">printMe</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -227,6 +236,30 @@ implements <a href="AutomaticCounter.html" title="interface in net.sourceforge.p
 <section class="detail" id="getMergedStyle(net.sourceforge.plantuml.style.StyleQuery)">
 <h3>getMergedStyle</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Style.html" title="class in net.sourceforge.plantuml.style">Style</a></span>&nbsp;<span class="element-name">getMergedStyle</span><wbr><span class="parameters">(<a href="StyleQuery.html" title="class in net.sourceforge.plantuml.style">StyleQuery</a>&nbsp;query)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="getMergedStyleQualified(net.sourceforge.plantuml.style.StyleQuery,net.sourceforge.plantuml.style.SName,net.sourceforge.plantuml.style.SName...)">
+<h3>getMergedStyleQualified</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Style.html" title="class in net.sourceforge.plantuml.style">Style</a></span>&nbsp;<span class="element-name">getMergedStyleQualified</span><wbr><span class="parameters">(<a href="StyleQuery.html" title="class in net.sourceforge.plantuml.style">StyleQuery</a>&nbsp;query,
+ <a href="SName.html" title="enum class in net.sourceforge.plantuml.style">SName</a>&nbsp;qualifier,
+ <a href="SName.html" title="enum class in net.sourceforge.plantuml.style">SName</a>...&nbsp;scopes)</span></div>
+<div class="block">The merged style for <code>query</code> with <code>qualifier</code> added, except that a
+ declaration naming <code>qualifier</code> only takes part when it also names one of
+ <code>scopes</code>. Every other declaration matching <code>query</code> takes part as usual, in
+ the same order as for <a href="#getMergedStyle(net.sourceforge.plantuml.style.StyleQuery)"><code>getMergedStyle(StyleQuery)</code></a>, which this is exactly when
+ <code>qualifier</code> is null or no scoped declaration names it.
+
+ This is for a selector word that already means something elsewhere. The per-type
+ selectors of a class diagram (issue #2592) reuse "interface" and "entity", and those
+ are declared at top level, for the component and sequence elements of that name, by
+ the skins (rose.skin's "entity"), by most themes (their "skinparam interface" and
+ "skinparam entity") and by any diagram converting the same skinparams (see
+ FromSkinparamToStyle#addMagic). Taken as a plain tag, every one of those would restyle
+ the interfaces and entities of every class diagram; requiring a scope, such as
+ "classDiagram { interface { ... } }", keeps them out.
+
+ Not memoized, unlike getMergedStyle: callers resolve it once per element.</div>
 </section>
 </li>
 <li>

@@ -16896,14 +16896,14 @@
 
         <Package name="net.sourceforge.plantuml.svek.image">
             <Stats>
-                <TotalClasses>37</TotalClasses>
-                <ConcreteClasses>35</ConcreteClasses>
+                <TotalClasses>38</TotalClasses>
+                <ConcreteClasses>36</ConcreteClasses>
                 <AbstractClasses>2</AbstractClasses>
                 <Ca>14</Ca>
                 <Ce>24</Ce>
                 <A>0.05</A>
                 <I>0.63</I>
-                <D>0.31</D>
+                <D>0.32</D>
                 <V>1</V>
             </Stats>
 
@@ -16949,6 +16949,9 @@
                 </Class>
                 <Class sourceFile="EntityImageChenRelationship.java">
                     net.sourceforge.plantuml.svek.image.EntityImageChenRelationship
+                </Class>
+                <Class sourceFile="EntityImageClass.java">
+                    net.sourceforge.plantuml.svek.image.EntityImageClass$1
                 </Class>
                 <Class sourceFile="EntityImageClassHeader.java">
                     net.sourceforge.plantuml.svek.image.EntityImageClassHeader

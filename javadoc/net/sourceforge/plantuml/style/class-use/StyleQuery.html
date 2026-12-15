@@ -1111,13 +1111,22 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color"><span class="type-name-label">StyleBuilder.</span><code><a href="../StyleBuilder.html#getMergedStyle(net.sourceforge.plantuml.style.StyleQuery)" class="member-name-link">getMergedStyle</a><wbr>(<a href="../StyleQuery.html" title="class in net.sourceforge.plantuml.style">StyleQuery</a>&nbsp;query)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code><a href="../Style.html" title="class in net.sourceforge.plantuml.style">Style</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">StyleBuilder.</span><code><a href="../StyleBuilder.html#getMergedStyleSpecial(net.sourceforge.plantuml.style.StyleQuery,int)" class="member-name-link">getMergedStyleSpecial</a><wbr>(<a href="../StyleQuery.html" title="class in net.sourceforge.plantuml.style">StyleQuery</a>&nbsp;query,
+<div class="col-second odd-row-color"><span class="type-name-label">StyleBuilder.</span><code><a href="../StyleBuilder.html#getMergedStyleQualified(net.sourceforge.plantuml.style.StyleQuery,net.sourceforge.plantuml.style.SName,net.sourceforge.plantuml.style.SName...)" class="member-name-link">getMergedStyleQualified</a><wbr>(<a href="../StyleQuery.html" title="class in net.sourceforge.plantuml.style">StyleQuery</a>&nbsp;query,
+ <a href="../SName.html" title="enum class in net.sourceforge.plantuml.style">SName</a>&nbsp;qualifier,
+ <a href="../SName.html" title="enum class in net.sourceforge.plantuml.style">SName</a>...&nbsp;scopes)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">The merged style for <code>query</code> with <code>qualifier</code> added, except that a
+ declaration naming <code>qualifier</code> only takes part when it also names one of
+ <code>scopes</code>.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../Style.html" title="class in net.sourceforge.plantuml.style">Style</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">StyleBuilder.</span><code><a href="../StyleBuilder.html#getMergedStyleSpecial(net.sourceforge.plantuml.style.StyleQuery,int)" class="member-name-link">getMergedStyleSpecial</a><wbr>(<a href="../StyleQuery.html" title="class in net.sourceforge.plantuml.style">StyleQuery</a>&nbsp;query,
  int&nbsp;ancestorRank)</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>void</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">StyleBuilder.</span><code><a href="../StyleBuilder.html#loadInternal(net.sourceforge.plantuml.style.StyleQuery,net.sourceforge.plantuml.style.Style)" class="member-name-link">loadInternal</a><wbr>(<a href="../StyleQuery.html" title="class in net.sourceforge.plantuml.style">StyleQuery</a>&nbsp;signature,
- <a href="../Style.html" title="class in net.sourceforge.plantuml.style">Style</a>&nbsp;newStyle)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>void</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">StyleBuilder.</span><code><a href="../StyleBuilder.html#loadInternal(net.sourceforge.plantuml.style.StyleQuery,net.sourceforge.plantuml.style.Style)" class="member-name-link">loadInternal</a><wbr>(<a href="../StyleQuery.html" title="class in net.sourceforge.plantuml.style">StyleQuery</a>&nbsp;signature,
+ <a href="../Style.html" title="class in net.sourceforge.plantuml.style">Style</a>&nbsp;newStyle)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 <div class="caption"><span>Constructors in <a href="../package-summary.html">net.sourceforge.plantuml.style</a> with parameters of type <a href="../StyleQuery.html" title="class in net.sourceforge.plantuml.style">StyleQuery</a></span></div>
 <div class="summary-table three-column-summary">
