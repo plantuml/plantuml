@@ -5,7 +5,7 @@
 ! Grouping messages /                                                                                                                                                                                                     | !
 !__________________/                                                                                                                                                                                                      | !
 !   ,----------------------------!.                                                                                                                                                                                  ,----| !
-!   | A note on the self message |_\    The group frame [now] does draw a border around the text (located on the left side), [no longer] ignores its presence, and also [no longer] ignores the presence of a line.  |    | !
+!   | A note on the self message |_\     The group frame [now] does draw a border around the text (located on the left side), [no longer] ignores its presence, and also [no longer] ignores the presence of a line. |    | !
 !   `------------------------------'                                                                                                                                                                                 `--->| !
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                                                                                                                                                                                                                        ,--+-.

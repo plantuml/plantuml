@@ -8,10 +8,10 @@
                   | the location of the Comment is correct |_\   |    | Text
                   `------------------------------------------'   |< - '
                                                             ,- - |   ,----------------------------------------------!. 
-                                                      Text  |    |   | the location of the Comment is [now correct] |_\
+                                                       Text |    |   | the location of the Comment is [now correct] |_\
                                                             `- ->|   `------------------------------------------------'
 ,----------------------------------------------!.           ,- - |
-| the location of the Comment is [now correct] |_\    Text  |    |
+| the location of the Comment is [now correct] |_\     Text |    |
 `------------------------------------------------'          `- ->|
                                                               ,--+-.
                                                               |Test|

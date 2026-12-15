@@ -1,0 +1,15 @@
+,---.                           ,-----.
+|Bob|                           |Alice|
+`-+-'                           `--+--'
+  |                           ,----|
+  | This is a signal to self. |    |
+  | It also demonstrates      |    |
+  | multiline                 |    |
+  | text                      |    |
+  |                           `--->|
+  |                                |----.
+  |                                |    | right
+  |                                |<---'
+,-+-.                           ,--+--.
+|Bob|                           |Alice|
+`---'                           `-----'

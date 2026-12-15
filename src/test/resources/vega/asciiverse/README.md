@@ -61,6 +61,7 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 |  | `T10.04` | `T10.04-note-004.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
 | T11 — Partition | `T11.01` | `T11.01-partition-001.puml` | (3 participants) | SVG, Unicode text, ASCII text, text | — |
 | T12 — Self | `T12.01` | `T12.01-self-001.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
+|  | `T12.02` | `T12.02-self-002.puml` | (2 participants) | Unicode text, ASCII text | — |
 | T13 — Selfnote | `T13.01` | `T13.01-selfnote-001.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
 |  | `T13.02` | `T13.02-selfnote-001b.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
 |  | `T13.03` | `T13.03-selfnote-001c.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |

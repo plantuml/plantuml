@@ -8,10 +8,10 @@
                   ║ the location of the Comment is correct  ░║   │    │ Text
                   ╚══════════════════════════════════════════╝   │< ─ ┘
                                                             ┌─ ─ │   ╔════════════════════════════════════════════════╗
-                                                      Text  │    │   ║ the location of the Comment is [now correct]  ░║
+                                                       Text │    │   ║ the location of the Comment is [now correct]  ░║
                                                             └─ ─>│   ╚════════════════════════════════════════════════╝
 ╔════════════════════════════════════════════════╗          ┌─ ─ │
-║ the location of the Comment is [now correct]  ░║    Text  │    │
+║ the location of the Comment is [now correct]  ░║     Text │    │
 ╚════════════════════════════════════════════════╝          └─ ─>│
                                                               ┌──┴─┐
                                                               │Test│

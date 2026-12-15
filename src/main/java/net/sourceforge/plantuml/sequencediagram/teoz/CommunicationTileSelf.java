@@ -388,8 +388,13 @@ public class CommunicationTileSelf extends AbstractCommunicationTile {
 			plan.move(farCol, bottomRow).drawChar(plan.getBottomLeftChar());
 			plan.move(nearCol, bottomRow).drawChar('>');
 
+			// Exact mirror of the right-opening case below, where the label starts
+			// at farCol + ASCII_SELF_LABEL_GAP: here it ENDS at farCol -
+			// ASCII_SELF_LABEL_GAP. Starting it one column further left made the
+			// label overflow asciiSelfWidth() by one column, so its margin landed
+			// on the previous lifeline, or left of the diagram (issue #1924).
 			if (labelWidth > 0)
-				label.asciiDraw(plan.move(farCol - ASCII_SELF_LABEL_GAP - labelWidth, 1));
+				label.asciiDraw(plan.move(farCol - ASCII_SELF_LABEL_GAP - labelWidth + 1, 1));
 		} else {
 			// The loop opens to the RIGHT of the lifeline (the common case): the
 			// box's far corner sits at xa + ASCII_SELF_BOX_WIDTH, the arrowhead

@@ -1,0 +1,13 @@
+---
+output: atxt, utxt
+expected-description: (2 participants)
+---
+@startuml
+' Issue #1924: a left self-message (a <- a) is the mirror of a right one:
+' its label keeps one blank column on each side and never touches the
+' previous lifeline.
+participant Bob
+participant Alice
+Alice <- Alice: This is a signal to self.\nIt also demonstrates\nmultiline \ntext
+Alice -> Alice: right
+@enduml
