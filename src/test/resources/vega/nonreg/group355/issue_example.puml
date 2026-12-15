@@ -1,0 +1,11 @@
+---
+output: eps
+---
+@startuml
+' issue #355: an SVG image inserted with <img:...> made the EPS export crash
+' with an UnsupportedOperationException on UImageSvg. It is now drawn as
+' PostScript vectors.
+class svg {
+  <img:data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSIzMCIgdmlld0JveD0iMCAwIDQwIDMwIj48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iMzgiIGhlaWdodD0iMjgiIGZpbGw9IiNmZmNjMDAiIHN0cm9rZT0iIzAwMDAwMCIvPjxwYXRoIGQ9Ik04IDI0IEwyMCA2IEwzMiAyNCBaIiBmaWxsPSIjMzM2NmZmIi8+PC9zdmc+Cg==>
+}
+@enduml

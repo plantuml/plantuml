@@ -50,6 +50,7 @@ import net.sourceforge.plantuml.klimt.shape.UCenteredCharacter;
 import net.sourceforge.plantuml.klimt.shape.UDrawable;
 import net.sourceforge.plantuml.klimt.shape.UEllipse;
 import net.sourceforge.plantuml.klimt.shape.UImage;
+import net.sourceforge.plantuml.klimt.shape.UImageSvg;
 import net.sourceforge.plantuml.klimt.shape.ULine;
 import net.sourceforge.plantuml.klimt.shape.UPolygon;
 import net.sourceforge.plantuml.klimt.shape.URectangle;
@@ -80,6 +81,18 @@ public class UGraphicEps extends AbstractUGraphic<EpsGraphics> implements ClipCo
 		register();
 	}
 
+	/**
+	 * A UGraphicEps writing into an existing EpsGraphics, for the drawing of an
+	 * embedded SVG image (see DriverImageSvgEps).
+	 */
+	UGraphicEps(HColor defaultBackground, ColorMapper colorMapper, StringBounder stringBounder,
+			EpsStrategy strategy, EpsGraphics eps) {
+		super(stringBounder);
+		copy(defaultBackground, colorMapper, eps);
+		this.strategyTOBEREMOVED = strategy;
+		register();
+	}
+
 	private void register() {
 		registerDriver(URectangle.class, new DriverRectangleEps());
 		registerDriver(UText.class, new DriverTextEps(strategyTOBEREMOVED));
@@ -87,6 +100,8 @@ public class UGraphicEps extends AbstractUGraphic<EpsGraphics> implements ClipCo
 		registerDriver(UPolygon.class, new DriverPolygonEps());
 		registerDriver(UEllipse.class, new DriverEllipseEps());
 		registerDriver(UImage.class, new DriverImageEps());
+		registerDriver(UImageSvg.class,
+				new DriverImageSvgEps(getDefaultBackground(), getStringBounder(), strategyTOBEREMOVED));
 		registerDriver(UPath.class, new DriverPathEps());
 		registerDriver(DotPath.class, new DriverDotPathEps());
 		registerDriver(UCenteredCharacter.class, new DriverCenteredCharacterEps());
