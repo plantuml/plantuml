@@ -1087,28 +1087,6 @@ tasks.register("teavm") {
 //   open http://localhost:8080/bench.html
 val teavmWasmGcOutputDir = layout.buildDirectory.dir("generated/teavm/wasm-gc")
 
-// TeaVM 0.17.1 Wasm GC bug: the runtime creates a JavaScript WeakRef for each
-// java.lang.ref.WeakReference, and "new WeakRef(null)" throws ("WeakRef: invalid
-// target") where "new WeakReference(null)" is legal Java. EMF (under ELK) does it
-// for the sentinel entry of its interning pools. A null referent now gets a
-// reference that is already cleared, which is what the JVM gives.
-tasks.matching { it.name == "generateWasmGC" }.configureEach {
-	doLast {
-		val runtime = teavmWasmGcOutputDir.get().file("plantuml.wasm-runtime.js").asFile
-		if (runtime.isFile) {
-			val text = runtime.readText()
-			val pattern = Regex("""createWeakRef\((\w+),(\w+),(\w+)\)\{(?!if\()""")
-			val fixed = pattern.replace(text) { m ->
-				"createWeakRef(${m.groupValues[1]},${m.groupValues[2]},${m.groupValues[3]}){if(${m.groupValues[1]}===null)return{deref(){}};"
-			}
-			if (fixed != text)
-				runtime.writeText(fixed)
-			else if (text.contains("createWeakRef(") && text.contains("===null)return{deref(){}}") == false)
-				logger.warn("plantuml.wasm-runtime.js: createWeakRef not patched, a null WeakReference will crash")
-		}
-	}
-}
-
 tasks.register("teavmWasm") {
 	description = "Builds the experimental Wasm GC engine next to the TeaVM JS version"
 	group = "teavm"
