@@ -388,30 +388,35 @@ public class CommunicationTileSelf extends AbstractCommunicationTile {
 <span class="fc" id="L388">			plan.move(farCol, bottomRow).drawChar(plan.getBottomLeftChar());</span>
 <span class="fc" id="L389">			plan.move(nearCol, bottomRow).drawChar('&gt;');</span>
 
-<span class="fc bfc" id="L391" title="All 2 branches covered.">			if (labelWidth &gt; 0)</span>
-<span class="fc" id="L392">				label.asciiDraw(plan.move(farCol - ASCII_SELF_LABEL_GAP - labelWidth, 1));</span>
-<span class="fc" id="L393">		} else {</span>
+			// Exact mirror of the right-opening case below, where the label starts
+			// at farCol + ASCII_SELF_LABEL_GAP: here it ENDS at farCol -
+			// ASCII_SELF_LABEL_GAP. Starting it one column further left made the
+			// label overflow asciiSelfWidth() by one column, so its margin landed
+			// on the previous lifeline, or left of the diagram (issue #1924).
+<span class="fc bfc" id="L396" title="All 2 branches covered.">			if (labelWidth &gt; 0)</span>
+<span class="fc" id="L397">				label.asciiDraw(plan.move(farCol - ASCII_SELF_LABEL_GAP - labelWidth + 1, 1));</span>
+<span class="fc" id="L398">		} else {</span>
 			// The loop opens to the RIGHT of the lifeline (the common case): the
 			// box's far corner sits at xa + ASCII_SELF_BOX_WIDTH, the arrowhead
 			// points back into the lifeline (leftward, '&lt;'), and the label -- if
 			// any -- starts one gap column after the box.
-<span class="fc" id="L398">			final int nearCol = xa + 1; // dash/arrowhead column closest to the lifeline</span>
-<span class="fc" id="L399">			final int farCol = xa + ASCII_SELF_BOX_WIDTH; // the box's own far corner column</span>
+<span class="fc" id="L403">			final int nearCol = xa + 1; // dash/arrowhead column closest to the lifeline</span>
+<span class="fc" id="L404">			final int farCol = xa + ASCII_SELF_BOX_WIDTH; // the box's own far corner column</span>
 
-<span class="fc" id="L401">			plan.drawHLine(nearCol, farCol - 1, 0, dotted);</span>
-<span class="fc" id="L402">			plan.move(farCol, 0).drawChar(plan.getTopRightChar());</span>
+<span class="fc" id="L406">			plan.drawHLine(nearCol, farCol - 1, 0, dotted);</span>
+<span class="fc" id="L407">			plan.move(farCol, 0).drawChar(plan.getTopRightChar());</span>
 
-<span class="fc bfc" id="L404" title="All 2 branches covered.">			for (int r = 1; r &lt;= rows; r++)</span>
-<span class="fc" id="L405">				plan.move(farCol, r).drawChar(plan.getVLineChar());</span>
+<span class="fc bfc" id="L409" title="All 2 branches covered.">			for (int r = 1; r &lt;= rows; r++)</span>
+<span class="fc" id="L410">				plan.move(farCol, r).drawChar(plan.getVLineChar());</span>
 
-<span class="fc" id="L407">			plan.drawHLine(nearCol, farCol - 1, bottomRow, dotted);</span>
-<span class="fc" id="L408">			plan.move(farCol, bottomRow).drawChar(plan.getBottomRightChar());</span>
-<span class="fc" id="L409">			plan.move(nearCol, bottomRow).drawChar('&lt;');</span>
+<span class="fc" id="L412">			plan.drawHLine(nearCol, farCol - 1, bottomRow, dotted);</span>
+<span class="fc" id="L413">			plan.move(farCol, bottomRow).drawChar(plan.getBottomRightChar());</span>
+<span class="fc" id="L414">			plan.move(nearCol, bottomRow).drawChar('&lt;');</span>
 
-<span class="fc bfc" id="L411" title="All 2 branches covered.">			if (labelWidth &gt; 0)</span>
-<span class="fc" id="L412">				label.asciiDraw(plan.move(farCol + ASCII_SELF_LABEL_GAP, 1));</span>
+<span class="fc bfc" id="L416" title="All 2 branches covered.">			if (labelWidth &gt; 0)</span>
+<span class="fc" id="L417">				label.asciiDraw(plan.move(farCol + ASCII_SELF_LABEL_GAP, 1));</span>
 		}
-<span class="fc" id="L414">	}</span>
+<span class="fc" id="L419">	}</span>
 
 	// Total ASCII footprint: the loop's own width (box, plus label if any)
 	// and label rows + 2 (top row, label rows, bottom row) -- the exact same
@@ -419,7 +424,7 @@ public class CommunicationTileSelf extends AbstractCommunicationTile {
 	// for a multi-line label.
 	@Override
 	public ADimension2D asciiDimension() {
-<span class="fc" id="L422">		return new ADimension2D(asciiSelfWidth(), asciiLabelRows() + 2);</span>
+<span class="fc" id="L427">		return new ADimension2D(asciiSelfWidth(), asciiLabelRows() + 2);</span>
 	}
 
 	// ASCII counterpart of addConstraints() above: reserves room for the loop
@@ -430,17 +435,17 @@ public class CommunicationTileSelf extends AbstractCommunicationTile {
 	// LivingSpaces map, no pixel-specific state involved.
 	@Override
 	public void asciiAddConstraints() {
-<span class="fc" id="L433">		final int width = asciiSelfWidth();</span>
-<span class="fc bfc" id="L434" title="All 2 branches covered.">		if (isReverseDefine()) {</span>
-<span class="fc" id="L435">			final LivingSpace previous = getPrevious();</span>
-<span class="fc bfc" id="L436" title="All 2 branches covered.">			if (previous != null)</span>
-<span class="fc" id="L437">				livingSpace1.getAsciiPosC().ensureBiggerThan(previous.getAsciiPosC().addFixed(width));</span>
-<span class="fc" id="L438">		} else {</span>
-<span class="fc" id="L439">			final LivingSpace next = getNext();</span>
-<span class="fc bfc" id="L440" title="All 2 branches covered.">			if (next != null)</span>
-<span class="fc" id="L441">				next.getAsciiPosC().ensureBiggerThan(livingSpace1.getAsciiPosC().addFixed(width));</span>
+<span class="fc" id="L438">		final int width = asciiSelfWidth();</span>
+<span class="fc bfc" id="L439" title="All 2 branches covered.">		if (isReverseDefine()) {</span>
+<span class="fc" id="L440">			final LivingSpace previous = getPrevious();</span>
+<span class="fc bfc" id="L441" title="All 2 branches covered.">			if (previous != null)</span>
+<span class="fc" id="L442">				livingSpace1.getAsciiPosC().ensureBiggerThan(previous.getAsciiPosC().addFixed(width));</span>
+<span class="fc" id="L443">		} else {</span>
+<span class="fc" id="L444">			final LivingSpace next = getNext();</span>
+<span class="fc bfc" id="L445" title="All 2 branches covered.">			if (next != null)</span>
+<span class="fc" id="L446">				next.getAsciiPosC().ensureBiggerThan(livingSpace1.getAsciiPosC().addFixed(width));</span>
 		}
-<span class="fc" id="L443">	}</span>
+<span class="fc" id="L448">	}</span>
 
 	// ASCII counterpart of getMinX()/getMaxX(): composable Real (not yet
 	// resolved to columns), so an enclosing GroupingTile can fold this tile's
@@ -448,18 +453,18 @@ public class CommunicationTileSelf extends AbstractCommunicationTile {
 	// same contract as CommunicationTile.getAsciiMinX()/getAsciiMaxX().
 	@Override
 	public Real getAsciiMinX() {
-<span class="fc bfc" id="L451" title="All 2 branches covered.">		if (isReverseDefine())</span>
-<span class="fc" id="L452">			return livingSpace1.getAsciiPosC().addFixed(-asciiSelfWidth());</span>
+<span class="fc bfc" id="L456" title="All 2 branches covered.">		if (isReverseDefine())</span>
+<span class="fc" id="L457">			return livingSpace1.getAsciiPosC().addFixed(-asciiSelfWidth());</span>
 
-<span class="fc" id="L454">		return livingSpace1.getAsciiPosC();</span>
+<span class="fc" id="L459">		return livingSpace1.getAsciiPosC();</span>
 	}
 
 	@Override
 	public Real getAsciiMaxX() {
-<span class="fc bfc" id="L459" title="All 2 branches covered.">		if (isReverseDefine())</span>
-<span class="fc" id="L460">			return livingSpace1.getAsciiPosC();</span>
+<span class="fc bfc" id="L464" title="All 2 branches covered.">		if (isReverseDefine())</span>
+<span class="fc" id="L465">			return livingSpace1.getAsciiPosC();</span>
 
-<span class="fc" id="L462">		return livingSpace1.getAsciiPosC().addFixed(asciiSelfWidth());</span>
+<span class="fc" id="L467">		return livingSpace1.getAsciiPosC().addFixed(asciiSelfWidth());</span>
 	}
 
 }
