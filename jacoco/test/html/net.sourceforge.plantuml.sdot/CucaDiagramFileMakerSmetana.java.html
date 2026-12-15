@@ -674,7 +674,7 @@ public class CucaDiagramFileMakerSmetana extends CucaDiagramFileMaker {
 <span class="fc bfc" id="L674" title="All 2 branches covered.">			} else if (isOpalisable(link.getEntity2())) {</span>
 <span class="fc" id="L675">				final SvekNode node = getBibliotekon().getNode(link.getEntity2());</span>
 <span class="fc" id="L676">				final SvekNode other = getBibliotekon().getNode(link.getEntity1());</span>
-<span class="pc bpc" id="L677" title="1 of 2 branches missed.">				if (other != null) {</span>
+<span class="fc bfc" id="L677" title="All 2 branches covered.">				if (other != null) {</span>
 <span class="fc" id="L678">					((EntityImageNote) node.getImage()).setOpaleLink(link, node, other, smetanaPathes);</span>
 <span class="fc" id="L679">					link.setOpale(true);</span>
 				}
