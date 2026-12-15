@@ -7111,7 +7111,7 @@
                 <ConcreteClasses>4</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
                 <Ca>0</Ca>
-                <Ce>29</Ce>
+                <Ce>30</Ce>
                 <A>0</A>
                 <I>1</I>
                 <D>0</D>
@@ -7145,12 +7145,6 @@
                 <Package>net.sourceforge.plantuml.abel</Package>
                 <Package>net.sourceforge.plantuml.core</Package>
                 <Package>net.sourceforge.plantuml.decoration.symbol</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy.core</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy.core.math</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy.core.options</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy.core.util</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy.graph</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy.graph.util</Package>
                 <Package>net.sourceforge.plantuml.klimt</Package>
                 <Package>net.sourceforge.plantuml.klimt.color</Package>
                 <Package>net.sourceforge.plantuml.klimt.creole</Package>
@@ -7166,279 +7160,16 @@
                 <Package>net.sourceforge.plantuml.svek</Package>
                 <Package>net.sourceforge.plantuml.svek.image</Package>
                 <Package>net.sourceforge.plantuml.utils</Package>
+                <Package>org.eclipse.elk.core</Package>
+                <Package>org.eclipse.elk.core.math</Package>
+                <Package>org.eclipse.elk.core.options</Package>
+                <Package>org.eclipse.elk.core.util</Package>
+                <Package>org.eclipse.elk.graph</Package>
+                <Package>org.eclipse.elk.graph.util</Package>
+                <Package>org.eclipse.emf.common.util</Package>
             </DependsUpon>
 
             <UsedBy>
-            </UsedBy>
-        </Package>
-
-        <Package name="net.sourceforge.plantuml.elk.proxy">
-            <Stats>
-                <TotalClasses>2</TotalClasses>
-                <ConcreteClasses>1</ConcreteClasses>
-                <AbstractClasses>1</AbstractClasses>
-                <Ca>6</Ca>
-                <Ce>3</Ce>
-                <A>0.5</A>
-                <I>0.33</I>
-                <D>0.17</D>
-                <V>1</V>
-            </Stats>
-
-            <AbstractClasses>
-                <Class sourceFile="ElkObjectProxy.java">
-                    net.sourceforge.plantuml.elk.proxy.ElkObjectProxy
-                </Class>
-            </AbstractClasses>
-
-            <ConcreteClasses>
-                <Class sourceFile="Reflect.java">
-                    net.sourceforge.plantuml.elk.proxy.Reflect
-                </Class>
-            </ConcreteClasses>
-
-            <DependsUpon>
-                <Package>java.lang</Package>
-                <Package>java.lang.reflect</Package>
-                <Package>net.sourceforge.plantuml.log</Package>
-            </DependsUpon>
-
-            <UsedBy>
-                <Package>net.sourceforge.plantuml.elk.proxy.core</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy.core.math</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy.core.options</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy.core.util</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy.graph</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy.graph.util</Package>
-            </UsedBy>
-        </Package>
-
-        <Package name="net.sourceforge.plantuml.elk.proxy.core">
-            <Stats>
-                <TotalClasses>1</TotalClasses>
-                <ConcreteClasses>1</ConcreteClasses>
-                <AbstractClasses>0</AbstractClasses>
-                <Ca>1</Ca>
-                <Ce>4</Ce>
-                <A>0</A>
-                <I>0.8</I>
-                <D>0.2</D>
-                <V>1</V>
-            </Stats>
-
-            <AbstractClasses>
-            </AbstractClasses>
-
-            <ConcreteClasses>
-                <Class sourceFile="RecursiveGraphLayoutEngine.java">
-                    net.sourceforge.plantuml.elk.proxy.core.RecursiveGraphLayoutEngine
-                </Class>
-            </ConcreteClasses>
-
-            <DependsUpon>
-                <Package>java.lang</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy.core.util</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy.graph</Package>
-            </DependsUpon>
-
-            <UsedBy>
-                <Package>net.sourceforge.plantuml.elk</Package>
-            </UsedBy>
-        </Package>
-
-        <Package name="net.sourceforge.plantuml.elk.proxy.core.math">
-            <Stats>
-                <TotalClasses>1</TotalClasses>
-                <ConcreteClasses>1</ConcreteClasses>
-                <AbstractClasses>0</AbstractClasses>
-                <Ca>1</Ca>
-                <Ce>2</Ce>
-                <A>0</A>
-                <I>0.67</I>
-                <D>0.33</D>
-                <V>1</V>
-            </Stats>
-
-            <AbstractClasses>
-            </AbstractClasses>
-
-            <ConcreteClasses>
-                <Class sourceFile="ElkPadding.java">
-                    net.sourceforge.plantuml.elk.proxy.core.math.ElkPadding
-                </Class>
-            </ConcreteClasses>
-
-            <DependsUpon>
-                <Package>java.lang</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy</Package>
-            </DependsUpon>
-
-            <UsedBy>
-                <Package>net.sourceforge.plantuml.elk</Package>
-            </UsedBy>
-        </Package>
-
-        <Package name="net.sourceforge.plantuml.elk.proxy.core.options">
-            <Stats>
-                <TotalClasses>6</TotalClasses>
-                <ConcreteClasses>6</ConcreteClasses>
-                <AbstractClasses>0</AbstractClasses>
-                <Ca>1</Ca>
-                <Ce>2</Ce>
-                <A>0</A>
-                <I>0.67</I>
-                <D>0.33</D>
-                <V>1</V>
-            </Stats>
-
-            <AbstractClasses>
-            </AbstractClasses>
-
-            <ConcreteClasses>
-                <Class sourceFile="CoreOptions.java">
-                    net.sourceforge.plantuml.elk.proxy.core.options.CoreOptions
-                </Class>
-                <Class sourceFile="Direction.java">
-                    net.sourceforge.plantuml.elk.proxy.core.options.Direction
-                </Class>
-                <Class sourceFile="EdgeLabelPlacement.java">
-                    net.sourceforge.plantuml.elk.proxy.core.options.EdgeLabelPlacement
-                </Class>
-                <Class sourceFile="HierarchyHandling.java">
-                    net.sourceforge.plantuml.elk.proxy.core.options.HierarchyHandling
-                </Class>
-                <Class sourceFile="NodeLabelPlacement.java">
-                    net.sourceforge.plantuml.elk.proxy.core.options.NodeLabelPlacement
-                </Class>
-                <Class sourceFile="SizeConstraint.java">
-                    net.sourceforge.plantuml.elk.proxy.core.options.SizeConstraint
-                </Class>
-            </ConcreteClasses>
-
-            <DependsUpon>
-                <Package>java.lang</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy</Package>
-            </DependsUpon>
-
-            <UsedBy>
-                <Package>net.sourceforge.plantuml.elk</Package>
-            </UsedBy>
-        </Package>
-
-        <Package name="net.sourceforge.plantuml.elk.proxy.core.util">
-            <Stats>
-                <TotalClasses>1</TotalClasses>
-                <ConcreteClasses>1</ConcreteClasses>
-                <AbstractClasses>0</AbstractClasses>
-                <Ca>2</Ca>
-                <Ce>2</Ce>
-                <A>0</A>
-                <I>0.5</I>
-                <D>0.5</D>
-                <V>1</V>
-            </Stats>
-
-            <AbstractClasses>
-            </AbstractClasses>
-
-            <ConcreteClasses>
-                <Class sourceFile="NullElkProgressMonitor.java">
-                    net.sourceforge.plantuml.elk.proxy.core.util.NullElkProgressMonitor
-                </Class>
-            </ConcreteClasses>
-
-            <DependsUpon>
-                <Package>java.lang</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy</Package>
-            </DependsUpon>
-
-            <UsedBy>
-                <Package>net.sourceforge.plantuml.elk</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy.core</Package>
-            </UsedBy>
-        </Package>
-
-        <Package name="net.sourceforge.plantuml.elk.proxy.graph">
-            <Stats>
-                <TotalClasses>6</TotalClasses>
-                <ConcreteClasses>6</ConcreteClasses>
-                <AbstractClasses>0</AbstractClasses>
-                <Ca>3</Ca>
-                <Ce>3</Ce>
-                <A>0</A>
-                <I>0.5</I>
-                <D>0.5</D>
-                <V>1</V>
-            </Stats>
-
-            <AbstractClasses>
-            </AbstractClasses>
-
-            <ConcreteClasses>
-                <Class sourceFile="ElkBendPoint.java">
-                    net.sourceforge.plantuml.elk.proxy.graph.ElkBendPoint
-                </Class>
-                <Class sourceFile="ElkEdge.java">
-                    net.sourceforge.plantuml.elk.proxy.graph.ElkEdge
-                </Class>
-                <Class sourceFile="ElkEdgeSection.java">
-                    net.sourceforge.plantuml.elk.proxy.graph.ElkEdgeSection
-                </Class>
-                <Class sourceFile="ElkLabel.java">
-                    net.sourceforge.plantuml.elk.proxy.graph.ElkLabel
-                </Class>
-                <Class sourceFile="ElkNode.java">
-                    net.sourceforge.plantuml.elk.proxy.graph.ElkNode
-                </Class>
-                <Class sourceFile="ElkWithProperty.java">
-                    net.sourceforge.plantuml.elk.proxy.graph.ElkWithProperty
-                </Class>
-            </ConcreteClasses>
-
-            <DependsUpon>
-                <Package>java.lang</Package>
-                <Package>java.util</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy</Package>
-            </DependsUpon>
-
-            <UsedBy>
-                <Package>net.sourceforge.plantuml.elk</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy.core</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy.graph.util</Package>
-            </UsedBy>
-        </Package>
-
-        <Package name="net.sourceforge.plantuml.elk.proxy.graph.util">
-            <Stats>
-                <TotalClasses>1</TotalClasses>
-                <ConcreteClasses>1</ConcreteClasses>
-                <AbstractClasses>0</AbstractClasses>
-                <Ca>1</Ca>
-                <Ce>3</Ce>
-                <A>0</A>
-                <I>0.75</I>
-                <D>0.25</D>
-                <V>1</V>
-            </Stats>
-
-            <AbstractClasses>
-            </AbstractClasses>
-
-            <ConcreteClasses>
-                <Class sourceFile="ElkGraphUtil.java">
-                    net.sourceforge.plantuml.elk.proxy.graph.util.ElkGraphUtil
-                </Class>
-            </ConcreteClasses>
-
-            <DependsUpon>
-                <Package>java.lang</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy.graph</Package>
-            </DependsUpon>
-
-            <UsedBy>
-                <Package>net.sourceforge.plantuml.elk</Package>
             </UsedBy>
         </Package>
 
@@ -12369,7 +12100,7 @@
                 <TotalClasses>2</TotalClasses>
                 <ConcreteClasses>2</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
-                <Ca>23</Ca>
+                <Ca>22</Ca>
                 <Ce>4</Ce>
                 <A>0</A>
                 <I>0.15</I>
@@ -12399,7 +12130,6 @@
             <UsedBy>
                 <Package>net.sourceforge.plantuml.code</Package>
                 <Package>net.sourceforge.plantuml.dot</Package>
-                <Package>net.sourceforge.plantuml.elk.proxy</Package>
                 <Package>net.sourceforge.plantuml.gantt</Package>
                 <Package>net.sourceforge.plantuml.graphml</Package>
                 <Package>net.sourceforge.plantuml.hcl</Package>
@@ -20198,6 +19928,34 @@
             <UsedBy>
                 <Package>net.sourceforge.plantuml.code</Package>
             </UsedBy>
+        </Package>
+
+        <Package name="org.eclipse.elk.core">
+            <error>No stats available: package referenced, but not analyzed.</error>
+        </Package>
+
+        <Package name="org.eclipse.elk.core.math">
+            <error>No stats available: package referenced, but not analyzed.</error>
+        </Package>
+
+        <Package name="org.eclipse.elk.core.options">
+            <error>No stats available: package referenced, but not analyzed.</error>
+        </Package>
+
+        <Package name="org.eclipse.elk.core.util">
+            <error>No stats available: package referenced, but not analyzed.</error>
+        </Package>
+
+        <Package name="org.eclipse.elk.graph">
+            <error>No stats available: package referenced, but not analyzed.</error>
+        </Package>
+
+        <Package name="org.eclipse.elk.graph.util">
+            <error>No stats available: package referenced, but not analyzed.</error>
+        </Package>
+
+        <Package name="org.eclipse.emf.common.util">
+            <error>No stats available: package referenced, but not analyzed.</error>
         </Package>
 
         <Package name="org.openpdf.text">

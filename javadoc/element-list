@@ -77,13 +77,6 @@ net.sourceforge.plantuml.dot
 net.sourceforge.plantuml.ebnf
 net.sourceforge.plantuml.eggs
 net.sourceforge.plantuml.elk
-net.sourceforge.plantuml.elk.proxy
-net.sourceforge.plantuml.elk.proxy.core
-net.sourceforge.plantuml.elk.proxy.core.math
-net.sourceforge.plantuml.elk.proxy.core.options
-net.sourceforge.plantuml.elk.proxy.core.util
-net.sourceforge.plantuml.elk.proxy.graph
-net.sourceforge.plantuml.elk.proxy.graph.util
 net.sourceforge.plantuml.emoji
 net.sourceforge.plantuml.emoji.data
 net.sourceforge.plantuml.error

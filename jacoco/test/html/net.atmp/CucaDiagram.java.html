@@ -80,7 +80,9 @@ import net.sourceforge.plantuml.cucadiagram.PortionShower;
 import net.sourceforge.plantuml.decoration.symbol.USymbol;
 import net.sourceforge.plantuml.dot.CucaDiagramTxtMaker;
 import net.sourceforge.plantuml.dot.GraphvizRuntimeEnvironment;
+// ::comment when JAVA8 or __MIT__ or __BSD__ or __ASL__ or __LGPL__ or __GPLV2__
 import net.sourceforge.plantuml.elk.CucaDiagramFileMakerElk;
+// ::done
 import net.sourceforge.plantuml.gantt.Failable;
 import net.sourceforge.plantuml.graphml.CucaDiagramGraphmlMaker;
 import net.sourceforge.plantuml.klimt.creole.Display;
@@ -113,358 +115,368 @@ public abstract class CucaDiagram extends TitledDiagram implements GroupHierarch
 		private final EntityPortion portion;
 		private final boolean show;
 
-<span class="fc" id="L116">		EntityHideOrShow(EntityGender gender, EntityPortion portion, boolean show) {</span>
-<span class="fc" id="L117">			this.gender = gender;</span>
-<span class="fc" id="L118">			this.portion = portion;</span>
-<span class="fc" id="L119">			this.show = show;</span>
-<span class="fc" id="L120">		}</span>
+<span class="fc" id="L118">		EntityHideOrShow(EntityGender gender, EntityPortion portion, boolean show) {</span>
+<span class="fc" id="L119">			this.gender = gender;</span>
+<span class="fc" id="L120">			this.portion = portion;</span>
+<span class="fc" id="L121">			this.show = show;</span>
+<span class="fc" id="L122">		}</span>
 	}
 
-<span class="fc" id="L123">	private final List&lt;EntityHideOrShow&gt; hideOrShows = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L124">	private final Set&lt;VisibilityModifier&gt; hideVisibilityModifier = new HashSet&lt;&gt;();</span>
+<span class="fc" id="L125">	private final List&lt;EntityHideOrShow&gt; hideOrShows = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L126">	private final Set&lt;VisibilityModifier&gt; hideVisibilityModifier = new HashSet&lt;&gt;();</span>
 
-<span class="fc" id="L126">	private final List&lt;HideOrShow&gt; hides2 = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L127">	private final List&lt;HideOrShow&gt; removed = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L128">	private final List&lt;HideOrShow&gt; hides2 = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L129">	private final List&lt;HideOrShow&gt; removed = new ArrayList&lt;&gt;();</span>
 
-<span class="fc" id="L129">	private final AtomicInteger cpt1 = new AtomicInteger(0);</span>
-<span class="fc" id="L130">	private final AtomicInteger cpt2 = new AtomicInteger(0);</span>
+<span class="fc" id="L131">	private final AtomicInteger cpt1 = new AtomicInteger(0);</span>
+<span class="fc" id="L132">	private final AtomicInteger cpt2 = new AtomicInteger(0);</span>
 
-<span class="fc" id="L132">	private List&lt;Bag&gt; stacks = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L134">	private List&lt;Bag&gt; stacks = new ArrayList&lt;&gt;();</span>
 
 	private boolean visibilityModifierPresent;
 
-<span class="fc" id="L136">	private final List&lt;Link&gt; links = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L138">	private final List&lt;Link&gt; links = new ArrayList&lt;&gt;();</span>
 
 	private final Plasma&lt;Entity&gt; namespace;
 	private final Quark&lt;Entity&gt; root;
 
 	private int rawLayout;
-<span class="fc" id="L142">	private Entity lastEntity = null;</span>
+<span class="fc" id="L144">	private Entity lastEntity = null;</span>
 	private String warningOrError;
 
 	@Override
 	final public void setNamespaceSeparator(String namespaceSeparator) {
-<span class="fc" id="L147">		super.setNamespaceSeparator(namespaceSeparator);</span>
-<span class="fc" id="L148">		this.setSeparator(namespaceSeparator);</span>
-<span class="fc" id="L149">	}</span>
+<span class="fc" id="L149">		super.setNamespaceSeparator(namespaceSeparator);</span>
+<span class="fc" id="L150">		this.setSeparator(namespaceSeparator);</span>
+<span class="fc" id="L151">	}</span>
 
 	public CucaDiagram(UmlSource source, DiagramType type, Previous previous, PreprocessingArtifact preprocessing) {
-<span class="fc" id="L152">		super(source, type, previous, preprocessing);</span>
-<span class="fc" id="L153">		this.namespace = new Plasma&lt;Entity&gt;();</span>
-<span class="fc" id="L154">		this.root = namespace.root();</span>
-<span class="fc" id="L155">		new Entity(null, null, this.root, this, null, GroupType.ROOT, 0);</span>
+<span class="fc" id="L154">		super(source, type, previous, preprocessing);</span>
+<span class="fc" id="L155">		this.namespace = new Plasma&lt;Entity&gt;();</span>
+<span class="fc" id="L156">		this.root = namespace.root();</span>
+<span class="fc" id="L157">		new Entity(null, null, this.root, this, null, GroupType.ROOT, 0);</span>
 
-<span class="fc" id="L157">		this.stacks.add(this.root.getData());</span>
-<span class="fc" id="L158">	}</span>
+<span class="fc" id="L159">		this.stacks.add(this.root.getData());</span>
+<span class="fc" id="L160">	}</span>
 
 	@Override
 	public void startingPass(ParserPass pass) {
-<span class="fc" id="L162">		this.setLastEntity(null);</span>
-<span class="fc" id="L163">		this.cpt2.set(0);</span>
-<span class="fc bfc" id="L164" title="All 2 branches covered.">		if (stacks.size() &gt; 1)</span>
-<span class="fc" id="L165">			stacks.subList(1, stacks.size()).clear();</span>
-<span class="fc" id="L166">	}</span>
+<span class="fc" id="L164">		this.setLastEntity(null);</span>
+<span class="fc" id="L165">		this.cpt2.set(0);</span>
+<span class="fc bfc" id="L166" title="All 2 branches covered.">		if (stacks.size() &gt; 1)</span>
+<span class="fc" id="L167">			stacks.subList(1, stacks.size()).clear();</span>
+<span class="fc" id="L168">	}</span>
 
 	public String getPortFor(String entString, Quark&lt;Entity&gt; ident) {
-<span class="nc" id="L169">		final int x = entString.lastIndexOf(&quot;::&quot;);</span>
-<span class="nc bnc" id="L170" title="All 2 branches missed.">		if (x == -1)</span>
-<span class="nc" id="L171">			return null;</span>
-<span class="nc bnc" id="L172" title="All 2 branches missed.">		if (entString.startsWith(ident.getName()))</span>
-<span class="nc" id="L173">			return entString.substring(x + 2);</span>
-<span class="nc" id="L174">		return null;</span>
+<span class="nc" id="L171">		final int x = entString.lastIndexOf(&quot;::&quot;);</span>
+<span class="nc bnc" id="L172" title="All 2 branches missed.">		if (x == -1)</span>
+<span class="nc" id="L173">			return null;</span>
+<span class="nc bnc" id="L174" title="All 2 branches missed.">		if (entString.startsWith(ident.getName()))</span>
+<span class="nc" id="L175">			return entString.substring(x + 2);</span>
+<span class="nc" id="L176">		return null;</span>
 	}
 
 	public final Entity getCurrentGroup() {
-<span class="fc" id="L178">		int pos = stacks.size() - 1;</span>
-<span class="pc bpc" id="L179" title="1 of 2 branches missed.">		while (pos &gt;= 0) {</span>
-<span class="fc" id="L180">			final Bag tmp = this.stacks.get(pos);</span>
-<span class="fc bfc" id="L181" title="All 2 branches covered.">			if (tmp instanceof Entity)</span>
-<span class="fc" id="L182">				return (Entity) tmp;</span>
-<span class="fc" id="L183">			pos--;</span>
-<span class="fc" id="L184">		}</span>
-<span class="nc" id="L185">		throw new IllegalStateException();</span>
+<span class="fc" id="L180">		int pos = stacks.size() - 1;</span>
+<span class="pc bpc" id="L181" title="1 of 2 branches missed.">		while (pos &gt;= 0) {</span>
+<span class="fc" id="L182">			final Bag tmp = this.stacks.get(pos);</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">			if (tmp instanceof Entity)</span>
+<span class="fc" id="L184">				return (Entity) tmp;</span>
+<span class="fc" id="L185">			pos--;</span>
+<span class="fc" id="L186">		}</span>
+<span class="nc" id="L187">		throw new IllegalStateException();</span>
 	}
 
 	public final Together currentTogether() {
-<span class="fc" id="L189">		final int pos = stacks.size() - 1;</span>
-<span class="fc" id="L190">		final Bag tmp = this.stacks.get(pos);</span>
-<span class="fc bfc" id="L191" title="All 2 branches covered.">		if (tmp instanceof Together)</span>
-<span class="fc" id="L192">			return (Together) tmp;</span>
-<span class="fc" id="L193">		return null;</span>
+<span class="fc" id="L191">		final int pos = stacks.size() - 1;</span>
+<span class="fc" id="L192">		final Bag tmp = this.stacks.get(pos);</span>
+<span class="fc bfc" id="L193" title="All 2 branches covered.">		if (tmp instanceof Together)</span>
+<span class="fc" id="L194">			return (Together) tmp;</span>
+<span class="fc" id="L195">		return null;</span>
 	}
 
 	public String cleanId(String id) {
-<span class="fc bfc" id="L197" title="All 2 branches covered.">		if (id == null)</span>
-<span class="fc" id="L198">			return null;</span>
-<span class="fc" id="L199">		return StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(id);</span>
+<span class="fc bfc" id="L199" title="All 2 branches covered.">		if (id == null)</span>
+<span class="fc" id="L200">			return null;</span>
+<span class="fc" id="L201">		return StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(id);</span>
 	}
 
 	@Override
 	public boolean hasUrl() {
-<span class="nc bnc" id="L204" title="All 2 branches missed.">		for (Quark&lt;Entity&gt; quark : this.quarks()) {</span>
-<span class="nc" id="L205">			final Entity ent = quark.getData();</span>
-<span class="nc bnc" id="L206" title="All 4 branches missed.">			if (ent != null &amp;&amp; ent.hasUrl())</span>
-<span class="nc" id="L207">				return true;</span>
-<span class="nc" id="L208">		}</span>
+<span class="nc bnc" id="L206" title="All 2 branches missed.">		for (Quark&lt;Entity&gt; quark : this.quarks()) {</span>
+<span class="nc" id="L207">			final Entity ent = quark.getData();</span>
+<span class="nc bnc" id="L208" title="All 4 branches missed.">			if (ent != null &amp;&amp; ent.hasUrl())</span>
+<span class="nc" id="L209">				return true;</span>
+<span class="nc" id="L210">		}</span>
 
-<span class="nc" id="L210">		return false;</span>
+<span class="nc" id="L212">		return false;</span>
 	}
 
 	final public void setLastEntity(Entity last) {
-<span class="fc" id="L214">		this.lastEntity = last;</span>
-<span class="fc" id="L215">	}</span>
+<span class="fc" id="L216">		this.lastEntity = last;</span>
+<span class="fc" id="L217">	}</span>
 
 	protected void updateLasts(Entity result) {
-<span class="fc" id="L218">	}</span>
+<span class="fc" id="L220">	}</span>
 
 	final public Entity reallyCreateLeaf(LineLocation location, Quark&lt;Entity&gt; ident, Display display, LeafType type,
 			USymbol symbol) {
-<span class="fc" id="L222">		Objects.requireNonNull(type);</span>
-<span class="pc bpc" id="L223" title="1 of 2 branches missed.">		if (ident.getData() != null)</span>
-<span class="nc" id="L224">			throw new IllegalStateException();</span>
-<span class="pc bpc" id="L225" title="1 of 2 branches missed.">		if (Display.isNull(display))</span>
-<span class="nc" id="L226">			throw new IllegalArgumentException();</span>
+<span class="fc" id="L224">		Objects.requireNonNull(type);</span>
+<span class="pc bpc" id="L225" title="1 of 2 branches missed.">		if (ident.getData() != null)</span>
+<span class="nc" id="L226">			throw new IllegalStateException();</span>
+<span class="pc bpc" id="L227" title="1 of 2 branches missed.">		if (Display.isNull(display))</span>
+<span class="nc" id="L228">			throw new IllegalArgumentException();</span>
 
-<span class="fc" id="L228">		final Entity result = this.createLeaf(location, ident, this, type, getHidesVisibilityModifier());</span>
-<span class="fc" id="L229">		result.setUSymbol(symbol);</span>
-<span class="fc" id="L230">		this.lastEntity = result;</span>
+<span class="fc" id="L230">		final Entity result = this.createLeaf(location, ident, this, type, getHidesVisibilityModifier());</span>
+<span class="fc" id="L231">		result.setUSymbol(symbol);</span>
+<span class="fc" id="L232">		this.lastEntity = result;</span>
 
-<span class="fc" id="L232">		result.setTogether(currentTogether());</span>
+<span class="fc" id="L234">		result.setTogether(currentTogether());</span>
 
-<span class="fc" id="L234">		updateLasts(result);</span>
+<span class="fc" id="L236">		updateLasts(result);</span>
 //			if (type == LeafType.OBJECT)
 //				((EntityImp) parent.getData()).muteToType2(type);
-<span class="fc" id="L237">		result.setDisplay(display);</span>
+<span class="fc" id="L239">		result.setDisplay(display);</span>
 
-<span class="fc bfc" id="L239" title="All 2 branches covered.">		if (type.isLikeClass())</span>
-<span class="fc" id="L240">			eventuallyBuildPhantomGroups(location);</span>
+<span class="fc bfc" id="L241" title="All 2 branches covered.">		if (type.isLikeClass())</span>
+<span class="fc" id="L242">			eventuallyBuildPhantomGroups(location);</span>
 
-<span class="fc" id="L242">		return result;</span>
+<span class="fc" id="L244">		return result;</span>
 
 	}
 
 	final public Quark&lt;Entity&gt; quarkInContext(boolean reuseExistingChild, String full) {
-<span class="fc" id="L247">		return quarkInContextSafe(reuseExistingChild, full).get();</span>
+<span class="fc" id="L249">		return quarkInContextSafe(reuseExistingChild, full).get();</span>
 	}
 
 	final public Failable&lt;Quark&lt;Entity&gt;&gt; quarkInContextSafe(boolean reuseExistingChild, String full) {
-<span class="fc" id="L251">		final String sep = getNamespaceSeparator();</span>
-<span class="fc bfc" id="L252" title="All 2 branches covered.">		if (sep == null) {</span>
-<span class="fc" id="L253">			final Quark&lt;Entity&gt; result = this.firstWithName(full);</span>
-<span class="fc bfc" id="L254" title="All 2 branches covered.">			if (result != null)</span>
-<span class="fc" id="L255">				return Failable.ok(result);</span>
-<span class="fc" id="L256">			return Failable.ok(getCurrentGroup().getQuark().child(full));</span>
+<span class="fc" id="L253">		final String sep = getNamespaceSeparator();</span>
+<span class="fc bfc" id="L254" title="All 2 branches covered.">		if (sep == null) {</span>
+<span class="fc" id="L255">			final Quark&lt;Entity&gt; result = this.firstWithName(full);</span>
+<span class="fc bfc" id="L256" title="All 2 branches covered.">			if (result != null)</span>
+<span class="fc" id="L257">				return Failable.ok(result);</span>
+<span class="fc" id="L258">			return Failable.ok(getCurrentGroup().getQuark().child(full));</span>
 		} else {
-<span class="pc bpc" id="L258" title="1 of 2 branches missed.">			if (badName(sep, full))</span>
-<span class="nc" id="L259">				return Failable.error(&quot;Bad name since &quot; + sep + &quot; is a separator&quot;, 3);</span>
+<span class="pc bpc" id="L260" title="1 of 2 branches missed.">			if (badName(sep, full))</span>
+<span class="nc" id="L261">				return Failable.error(&quot;Bad name since &quot; + sep + &quot; is a separator&quot;, 3);</span>
 		}
 
-<span class="fc" id="L262">		final Quark&lt;Entity&gt; currentQuark = getCurrentGroup().getQuark();</span>
-<span class="pc bpc" id="L263" title="1 of 2 branches missed.">		if (full.startsWith(sep))</span>
-<span class="nc" id="L264">			return Failable.ok(this.root.child(full.substring(sep.length())));</span>
-<span class="fc" id="L265">		final int x = full.indexOf(sep);</span>
-<span class="fc bfc" id="L266" title="All 2 branches covered.">		if (x == -1) {</span>
-<span class="fc bfc" id="L267" title="All 4 branches covered.">			if (reuseExistingChild &amp;&amp; this.countByName(full) == 1) {</span>
-<span class="fc" id="L268">				final Quark&lt;Entity&gt; byName = this.firstWithName(full);</span>
-<span class="pc bpc" id="L269" title="1 of 2 branches missed.">				if (TeaVM.a())</span>
-<span class="pc bpc" id="L270" title="1 of 2 branches missed.">					assert byName != null;</span>
-<span class="pc bpc" id="L271" title="1 of 2 branches missed.">				if (byName != currentQuark)</span>
-<span class="fc" id="L272">					return Failable.ok(byName);</span>
+<span class="fc" id="L264">		final Quark&lt;Entity&gt; currentQuark = getCurrentGroup().getQuark();</span>
+<span class="pc bpc" id="L265" title="1 of 2 branches missed.">		if (full.startsWith(sep))</span>
+<span class="nc" id="L266">			return Failable.ok(this.root.child(full.substring(sep.length())));</span>
+<span class="fc" id="L267">		final int x = full.indexOf(sep);</span>
+<span class="fc bfc" id="L268" title="All 2 branches covered.">		if (x == -1) {</span>
+<span class="fc bfc" id="L269" title="All 4 branches covered.">			if (reuseExistingChild &amp;&amp; this.countByName(full) == 1) {</span>
+<span class="fc" id="L270">				final Quark&lt;Entity&gt; byName = this.firstWithName(full);</span>
+<span class="pc bpc" id="L271" title="1 of 2 branches missed.">				if (TeaVM.a())</span>
+<span class="pc bpc" id="L272" title="1 of 2 branches missed.">					assert byName != null;</span>
+<span class="pc bpc" id="L273" title="1 of 2 branches missed.">				if (byName != currentQuark)</span>
+<span class="fc" id="L274">					return Failable.ok(byName);</span>
 			}
-<span class="fc" id="L274">			return Failable.ok(currentQuark.child(full));</span>
+<span class="fc" id="L276">			return Failable.ok(currentQuark.child(full));</span>
 		}
 
-<span class="fc" id="L277">		final Quark&lt;Entity&gt; first = this.root.childIfExists(full.substring(0, x));</span>
+<span class="fc" id="L279">		final Quark&lt;Entity&gt; first = this.root.childIfExists(full.substring(0, x));</span>
 
-<span class="fc bfc" id="L279" title="All 2 branches covered.">		final boolean firstPackageDoesExist = first != null;</span>
+<span class="fc bfc" id="L281" title="All 2 branches covered.">		final boolean firstPackageDoesExist = first != null;</span>
 
-<span class="pc bpc" id="L281" title="1 of 6 branches missed.">		if (firstPackageDoesExist &amp;&amp; first.getData() != null &amp;&amp; first.getData().isGroup() == false)</span>
-<span class="nc" id="L282">			return Failable.error(&quot;Not a package: &quot; + full.substring(0, x));</span>
+<span class="pc bpc" id="L283" title="1 of 6 branches missed.">		if (firstPackageDoesExist &amp;&amp; first.getData() != null &amp;&amp; first.getData().isGroup() == false)</span>
+<span class="nc" id="L284">			return Failable.error(&quot;Not a package: &quot; + full.substring(0, x));</span>
 
-<span class="fc bfc" id="L284" title="All 2 branches covered.">		if (firstPackageDoesExist)</span>
-<span class="fc" id="L285">			return Failable.ok(this.root.child(full));</span>
-<span class="fc" id="L286">		return Failable.ok(currentQuark.child(full));</span>
+<span class="fc bfc" id="L286" title="All 2 branches covered.">		if (firstPackageDoesExist)</span>
+<span class="fc" id="L287">			return Failable.ok(this.root.child(full));</span>
+<span class="fc" id="L288">		return Failable.ok(currentQuark.child(full));</span>
 
 	}
 
 	private boolean badName(String separator, String full) {
-<span class="pc bpc" id="L291" title="1 of 2 branches missed.">		if (full.endsWith(separator))</span>
-<span class="nc" id="L292">			return true;</span>
+<span class="pc bpc" id="L293" title="1 of 2 branches missed.">		if (full.endsWith(separator))</span>
+<span class="nc" id="L294">			return true;</span>
 
-<span class="pc bpc" id="L294" title="1 of 2 branches missed.">		if (full.contains(separator + separator))</span>
-<span class="nc" id="L295">			return true;</span>
+<span class="pc bpc" id="L296" title="1 of 2 branches missed.">		if (full.contains(separator + separator))</span>
+<span class="nc" id="L297">			return true;</span>
 
-<span class="fc" id="L297">		return false;</span>
+<span class="fc" id="L299">		return false;</span>
 	}
 
 	public String removePortId(String id) {
 		// To be kept
-<span class="pc bpc" id="L302" title="1 of 2 branches missed.">		if (&quot;::&quot;.equals(getNamespaceSeparator()))</span>
-<span class="nc" id="L303">			return id;</span>
-<span class="fc" id="L304">		final int x = id.lastIndexOf(&quot;::&quot;);</span>
-<span class="pc bpc" id="L305" title="1 of 2 branches missed.">		if (x == -1)</span>
-<span class="nc" id="L306">			return id;</span>
-<span class="fc" id="L307">		return id.substring(0, x);</span>
+<span class="pc bpc" id="L304" title="1 of 2 branches missed.">		if (&quot;::&quot;.equals(getNamespaceSeparator()))</span>
+<span class="nc" id="L305">			return id;</span>
+<span class="fc" id="L306">		final int x = id.lastIndexOf(&quot;::&quot;);</span>
+<span class="pc bpc" id="L307" title="1 of 2 branches missed.">		if (x == -1)</span>
+<span class="nc" id="L308">			return id;</span>
+<span class="fc" id="L309">		return id.substring(0, x);</span>
 	}
 
 	public String getPortId(String id) {
 		// To be kept
-<span class="pc bpc" id="L312" title="1 of 2 branches missed.">		if (&quot;::&quot;.equals(getNamespaceSeparator()))</span>
-<span class="nc" id="L313">			return null;</span>
-<span class="fc" id="L314">		final int x = id.lastIndexOf(&quot;::&quot;);</span>
-<span class="fc bfc" id="L315" title="All 2 branches covered.">		if (x == -1)</span>
-<span class="fc" id="L316">			return null;</span>
-<span class="fc" id="L317">		return id.substring(x + 2);</span>
+<span class="pc bpc" id="L314" title="1 of 2 branches missed.">		if (&quot;::&quot;.equals(getNamespaceSeparator()))</span>
+<span class="nc" id="L315">			return null;</span>
+<span class="fc" id="L316">		final int x = id.lastIndexOf(&quot;::&quot;);</span>
+<span class="fc bfc" id="L317" title="All 2 branches covered.">		if (x == -1)</span>
+<span class="fc" id="L318">			return null;</span>
+<span class="fc" id="L319">		return id.substring(x + 2);</span>
 	}
 
 	@Override
 	final public Collection&lt;Entity&gt; getChildrenGroups(Entity entity) {
-<span class="fc" id="L322">		return entity.groups();</span>
+<span class="fc" id="L324">		return entity.groups();</span>
 	}
 
 	private void eventuallyBuildPhantomGroups(LineLocation location) {
-<span class="fc bfc" id="L326" title="All 2 branches covered.">		for (Quark&lt;Entity&gt; quark : this.quarks()) {</span>
-<span class="fc bfc" id="L327" title="All 2 branches covered.">			if (quark.getData() != null)</span>
-<span class="fc" id="L328">				continue;</span>
-<span class="fc" id="L329">			int countChildren = quark.countChildren();</span>
-<span class="fc bfc" id="L330" title="All 2 branches covered.">			if (countChildren &gt; 0) {</span>
+<span class="fc bfc" id="L328" title="All 2 branches covered.">		for (Quark&lt;Entity&gt; quark : this.quarks()) {</span>
+<span class="fc bfc" id="L329" title="All 2 branches covered.">			if (quark.getData() != null)</span>
+<span class="fc" id="L330">				continue;</span>
+<span class="fc" id="L331">			int countChildren = quark.countChildren();</span>
+<span class="fc bfc" id="L332" title="All 2 branches covered.">			if (countChildren &gt; 0) {</span>
 				// final Display display = Display.getWithNewlines(quark.getQualifiedName());
-<span class="fc" id="L332">				final Display display = Display.getWithNewlines(getPragma(), quark.getName());</span>
-<span class="fc" id="L333">				final Entity result = this.createGroup(location, quark, GroupType.PACKAGE);</span>
-<span class="fc" id="L334">				result.setDisplay(display);</span>
+<span class="fc" id="L334">				final Display display = Display.getWithNewlines(getPragma(), quark.getName());</span>
+<span class="fc" id="L335">				final Entity result = this.createGroup(location, quark, GroupType.PACKAGE);</span>
+<span class="fc" id="L336">				result.setDisplay(display);</span>
 			}
-<span class="fc" id="L336">		}</span>
-<span class="fc" id="L337">	}</span>
+<span class="fc" id="L338">		}</span>
+<span class="fc" id="L339">	}</span>
 
 	final public CommandExecutionResult gotoTogether() {
-<span class="fc" id="L340">		this.stacks.add(new Together(currentTogether()));</span>
-<span class="fc" id="L341">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L342">		this.stacks.add(new Together(currentTogether()));</span>
+<span class="fc" id="L343">		return CommandExecutionResult.ok();</span>
 	}
 
 	final public CommandExecutionResult gotoGroup(LineLocation location, Quark&lt;Entity&gt; quark, Display display,
 			GroupType type) {
-<span class="fc" id="L346">		return gotoGroup(location, quark, display, type, null);</span>
+<span class="fc" id="L348">		return gotoGroup(location, quark, display, type, null);</span>
 	}
 
 	final public CommandExecutionResult gotoGroup(LineLocation location, Quark&lt;Entity&gt; quark, Display display,
 			GroupType type, USymbol usymbol) {
-<span class="fc bfc" id="L351" title="All 2 branches covered.">		if (quark.getData() == null) {</span>
-<span class="fc" id="L352">			final Entity result = this.createGroup(location, quark, type);</span>
-<span class="fc" id="L353">			result.setTogether(currentTogether());</span>
-<span class="fc" id="L354">			result.setDisplay(display);</span>
+<span class="fc bfc" id="L353" title="All 2 branches covered.">		if (quark.getData() == null) {</span>
+<span class="fc" id="L354">			final Entity result = this.createGroup(location, quark, type);</span>
+<span class="fc" id="L355">			result.setTogether(currentTogether());</span>
+<span class="fc" id="L356">			result.setDisplay(display);</span>
 		}
-<span class="fc" id="L356">		final Entity ent = quark.getData();</span>
-<span class="fc" id="L357">		ent.muteToGroupType(type);</span>
-<span class="fc bfc" id="L358" title="All 2 branches covered.">		if (usymbol != null)</span>
-<span class="fc" id="L359">			ent.setUSymbol(usymbol);</span>
+<span class="fc" id="L358">		final Entity ent = quark.getData();</span>
+<span class="fc" id="L359">		ent.muteToGroupType(type);</span>
+<span class="fc bfc" id="L360" title="All 2 branches covered.">		if (usymbol != null)</span>
+<span class="fc" id="L361">			ent.setUSymbol(usymbol);</span>
 
-<span class="fc" id="L361">		this.stacks.add(quark.getData());</span>
+<span class="fc" id="L363">		this.stacks.add(quark.getData());</span>
 
-<span class="fc" id="L363">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L365">		return CommandExecutionResult.ok();</span>
 
 	}
 
 	public boolean endGroup() {
-<span class="pc bpc" id="L368" title="1 of 2 branches missed.">		if (stacks.size() &gt; 0) {</span>
-<span class="fc" id="L369">			stacks.remove(stacks.size() - 1);</span>
-<span class="fc" id="L370">			return true;</span>
+<span class="pc bpc" id="L370" title="1 of 2 branches missed.">		if (stacks.size() &gt; 0) {</span>
+<span class="fc" id="L371">			stacks.remove(stacks.size() - 1);</span>
+<span class="fc" id="L372">			return true;</span>
 		}
-<span class="nc" id="L372">		return false;</span>
+<span class="nc" id="L374">		return false;</span>
 
 	}
 
 	public final Entity getGroup(String code) {
-<span class="nc" id="L377">		final Quark&lt;Entity&gt; quark = this.firstWithName(code);</span>
-<span class="nc bnc" id="L378" title="All 2 branches missed.">		if (quark == null)</span>
-<span class="nc" id="L379">			return null;</span>
-<span class="nc" id="L380">		return quark.getData();</span>
+<span class="nc" id="L379">		final Quark&lt;Entity&gt; quark = this.firstWithName(code);</span>
+<span class="nc bnc" id="L380" title="All 2 branches missed.">		if (quark == null)</span>
+<span class="nc" id="L381">			return null;</span>
+<span class="nc" id="L382">		return quark.getData();</span>
 	}
 
 	public final boolean isGroup(String code) {
-<span class="fc" id="L384">		final Quark&lt;Entity&gt; quark = this.firstWithName(code);</span>
-<span class="fc bfc" id="L385" title="All 2 branches covered.">		if (quark == null)</span>
-<span class="fc" id="L386">			return false;</span>
-<span class="fc" id="L387">		return isGroup(quark);</span>
+<span class="fc" id="L386">		final Quark&lt;Entity&gt; quark = this.firstWithName(code);</span>
+<span class="fc bfc" id="L387" title="All 2 branches covered.">		if (quark == null)</span>
+<span class="fc" id="L388">			return false;</span>
+<span class="fc" id="L389">		return isGroup(quark);</span>
 	}
 
 	public final boolean isGroup(Quark&lt;Entity&gt; quark) {
-<span class="fc" id="L391">		final Entity ent = quark.getData();</span>
-<span class="fc bfc" id="L392" title="All 2 branches covered.">		if (ent == null)</span>
-<span class="fc" id="L393">			return false;</span>
-<span class="fc" id="L394">		return ent.isGroup();</span>
+<span class="fc" id="L393">		final Entity ent = quark.getData();</span>
+<span class="fc bfc" id="L394" title="All 2 branches covered.">		if (ent == null)</span>
+<span class="fc" id="L395">			return false;</span>
+<span class="fc" id="L396">		return ent.isGroup();</span>
 	}
 
 	abstract protected List&lt;String&gt; getDotStrings();
 
 	final public String[] getDotStringSkek() {
-<span class="fc" id="L400">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L401" title="All 2 branches covered.">		for (String s : getDotStrings())</span>
-<span class="pc bpc" id="L402" title="1 of 6 branches missed.">			if (s.startsWith(&quot;nodesep&quot;) || s.startsWith(&quot;ranksep&quot;) || s.startsWith(&quot;layout&quot;))</span>
-<span class="fc" id="L403">				result.add(s);</span>
+<span class="fc" id="L402">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L403" title="All 2 branches covered.">		for (String s : getDotStrings())</span>
+<span class="pc bpc" id="L404" title="1 of 6 branches missed.">			if (s.startsWith(&quot;nodesep&quot;) || s.startsWith(&quot;ranksep&quot;) || s.startsWith(&quot;layout&quot;))</span>
+<span class="fc" id="L405">				result.add(s);</span>
 
-<span class="fc" id="L405">		String aspect = getPragma().getValue(PragmaKey.ASPECT);</span>
-<span class="pc bpc" id="L406" title="1 of 2 branches missed.">		if (aspect != null) {</span>
-<span class="nc" id="L407">			aspect = aspect.replace(',', '.');</span>
-<span class="nc" id="L408">			result.add(&quot;aspect=&quot; + aspect + &quot;;&quot;);</span>
+<span class="fc" id="L407">		String aspect = getPragma().getValue(PragmaKey.ASPECT);</span>
+<span class="pc bpc" id="L408" title="1 of 2 branches missed.">		if (aspect != null) {</span>
+<span class="nc" id="L409">			aspect = aspect.replace(',', '.');</span>
+<span class="nc" id="L410">			result.add(&quot;aspect=&quot; + aspect + &quot;;&quot;);</span>
 		}
-<span class="fc" id="L410">		final String ratio = getPragma().getValue(PragmaKey.RATIO);</span>
-<span class="pc bpc" id="L411" title="1 of 2 branches missed.">		if (ratio != null)</span>
-<span class="nc" id="L412">			result.add(&quot;ratio=&quot; + ratio + &quot;;&quot;);</span>
+<span class="fc" id="L412">		final String ratio = getPragma().getValue(PragmaKey.RATIO);</span>
+<span class="pc bpc" id="L413" title="1 of 2 branches missed.">		if (ratio != null)</span>
+<span class="nc" id="L414">			result.add(&quot;ratio=&quot; + ratio + &quot;;&quot;);</span>
 
-<span class="fc" id="L414">		return result.toArray(new String[result.size()]);</span>
+<span class="fc" id="L416">		return result.toArray(new String[result.size()]);</span>
 	}
 
 	private void createFilesGraphml(OutputStream suggestedFile) throws IOException {
-<span class="fc" id="L418">		final CucaDiagramGraphmlMaker maker = new CucaDiagramGraphmlMaker(this);</span>
-<span class="fc" id="L419">		maker.createFiles(suggestedFile);</span>
-<span class="fc" id="L420">	}</span>
+<span class="fc" id="L420">		final CucaDiagramGraphmlMaker maker = new CucaDiagramGraphmlMaker(this);</span>
+<span class="fc" id="L421">		maker.createFiles(suggestedFile);</span>
+<span class="fc" id="L422">	}</span>
 
 	private void createFilesXmi(OutputStream suggestedFile, FileFormat fileFormat) throws IOException {
-<span class="fc" id="L423">		final CucaDiagramXmiMaker maker = new CucaDiagramXmiMaker(this, fileFormat);</span>
-<span class="fc" id="L424">		maker.createFiles(suggestedFile);</span>
-<span class="fc" id="L425">	}</span>
+<span class="fc" id="L425">		final CucaDiagramXmiMaker maker = new CucaDiagramXmiMaker(this, fileFormat);</span>
+<span class="fc" id="L426">		maker.createFiles(suggestedFile);</span>
+<span class="fc" id="L427">	}</span>
 
 	@Override
 	protected ImageData exportXmi(OutputStream os, FileFormat fileFormat) throws IOException {
-<span class="fc" id="L429">		createFilesXmi(os, fileFormat);</span>
-<span class="fc" id="L430">		return ImageDataSimple.ok();</span>
+<span class="fc" id="L431">		createFilesXmi(os, fileFormat);</span>
+<span class="fc" id="L432">		return ImageDataSimple.ok();</span>
 	}
 
 	@Override
 	protected ImageData exportScxml(OutputStream os) throws IOException {
-<span class="fc" id="L435">		createFilesScxml(os);</span>
-<span class="fc" id="L436">		return ImageDataSimple.ok();</span>
+<span class="fc" id="L437">		createFilesScxml(os);</span>
+<span class="fc" id="L438">		return ImageDataSimple.ok();</span>
 	}
 
 	@Override
 	protected ImageData exportGraphml(OutputStream os) throws IOException {
-<span class="fc" id="L441">		createFilesGraphml(os);</span>
-<span class="fc" id="L442">		return ImageDataSimple.ok();</span>
+<span class="fc" id="L443">		createFilesGraphml(os);</span>
+<span class="fc" id="L444">		return ImageDataSimple.ok();</span>
 	}
 
 	@Override
 	protected ImageData exportTxt(OutputStream os, int index, FileFormat fileFormat) throws IOException {
-<span class="fc" id="L447">		createFilesTxt(os, index, fileFormat);</span>
-<span class="fc" id="L448">		return ImageDataSimple.ok();</span>
+<span class="fc" id="L449">		createFilesTxt(os, index, fileFormat);</span>
+<span class="fc" id="L450">		return ImageDataSimple.ok();</span>
 	}
 
 	private void createFilesScxml(OutputStream suggestedFile) throws IOException {
-<span class="fc" id="L452">		final StateDiagramScxmlMaker maker = new StateDiagramScxmlMaker((StateDiagram) this);</span>
-<span class="fc" id="L453">		maker.createFiles(suggestedFile);</span>
-<span class="fc" id="L454">	}</span>
+<span class="fc" id="L454">		final StateDiagramScxmlMaker maker = new StateDiagramScxmlMaker((StateDiagram) this);</span>
+<span class="fc" id="L455">		maker.createFiles(suggestedFile);</span>
+<span class="fc" id="L456">	}</span>
 
 	private void createFilesTxt(OutputStream os, int index, FileFormat fileFormat) throws IOException {
-<span class="fc" id="L457">		final CucaDiagramTxtMaker maker = new CucaDiagramTxtMaker(this, fileFormat);</span>
-<span class="fc" id="L458">		maker.createFiles(os, index);</span>
-<span class="fc" id="L459">	}</span>
+<span class="fc" id="L459">		final CucaDiagramTxtMaker maker = new CucaDiagramTxtMaker(this, fileFormat);</span>
+<span class="fc" id="L460">		maker.createFiles(os, index);</span>
+<span class="fc" id="L461">	}</span>
 
 	@Override
 	public TextBlock getTextBlock(int num, FileFormatOption fileFormatOption) throws IOException, InterruptedException {
 
-<span class="fc" id="L464">		this.eventuallyBuildPhantomGroups(null);</span>
+<span class="fc" id="L466">		this.eventuallyBuildPhantomGroups(null);</span>
 		final CucaDiagramFileMaker maker;
 
-<span class="pc bpc" id="L467" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM())</span>
+		// ELK is plain Java: it is used on the JVM and on the TeaVM C target, but not
+		// in the JavaScript and Wasm GC engines, where &quot;!pragma layout elk&quot; is ignored.
+		// The platform markers must stay in this condition: TeaVM then drops ELK (and
+		// EMF) from the JavaScript and Wasm GC output.
+		// Without ELK (Java 8 build, non-EPL variants), &quot;!pragma layout elk&quot; is ignored.
+		// ::comment when JAVA8 or __MIT__ or __BSD__ or __ASL__ or __LGPL__ or __GPLV2__
+<span class="pc bpc" id="L475" title="4 of 6 branches missed.">		if ((TeaVM.isTeaVM() == false || TeaVM.isC()) &amp;&amp; this.isUseElk())</span>
+<span class="nc" id="L476">			maker = new CucaDiagramFileMakerElk(this);</span>
+		else
+		// ::done
+<span class="pc bpc" id="L479" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM())</span>
 			// In the browser build, &quot;!pragma layout smetana&quot; selects the pure-Java
 			// layout engine; with viz-global.js loaded, the default remains the
 			// Graphviz bridge. When viz-global.js is NOT loaded, the diagram falls
@@ -472,26 +484,24 @@ public abstract class CucaDiagram extends TitledDiagram implements GroupHierarch
 			// fallback of the JVM branch below (the pragma short-circuits, so the
 			// probe and its one-time console note only run on the default path).
 			// ::revert when JAVA8
-<span class="nc bnc" id="L475" title="All 6 branches missed.">			maker = (TeaVM.isC() || this.isUseSmetana() || net.sourceforge.plantuml.teavm.js.GraphVizEngineJs.vizMissingFallback()) ? new CucaDiagramFileMakerSmetana(this) : new CucaDiagramFileMakerTeaVM(this);</span>
+<span class="nc bnc" id="L487" title="All 6 branches missed.">			maker = (TeaVM.isC() || this.isUseSmetana() || net.sourceforge.plantuml.teavm.js.GraphVizEngineJs.vizMissingFallback()) ? new CucaDiagramFileMakerSmetana(this) : new CucaDiagramFileMakerTeaVM(this);</span>
 		// maker = new CucaDiagramFileMakerSmetana(this);
 		// ::done
-<span class="pc bpc" id="L478" title="1 of 2 branches missed.">		else if (this.isUseElk())</span>
-<span class="nc" id="L479">			maker = new CucaDiagramFileMakerElk(this);</span>
-<span class="pc bpc" id="L480" title="1 of 4 branches missed.">		else if (this.isUseSmetana() || this.dotIsAvailable() == false)</span>
-<span class="fc" id="L481">			maker = new CucaDiagramFileMakerSmetana(this);</span>
+<span class="pc bpc" id="L490" title="1 of 4 branches missed.">		else if (this.isUseSmetana() || this.dotIsAvailable() == false)</span>
+<span class="fc" id="L491">			maker = new CucaDiagramFileMakerSmetana(this);</span>
 		else
-<span class="nc" id="L483">			maker = new CucaDiagramFileMakerSvek(this);</span>
+<span class="nc" id="L493">			maker = new CucaDiagramFileMakerSvek(this);</span>
 
 		// ::comment when JAVA8
 		// The browser build renders the diagram again once the Viz.js instance is
 		// ready (PendingResources): an attempt made before is discarded, so it stops
 		// here instead of computing a layout for nothing.
-<span class="pc bpc" id="L489" title="5 of 6 branches missed.">		if (TeaVM.isTeaVM() &amp;&amp; TeaVM.isC() == false &amp;&amp; maker instanceof CucaDiagramFileMakerTeaVM</span>
-<span class="nc bnc" id="L490" title="All 2 branches missed.">				&amp;&amp; net.sourceforge.plantuml.teavm.js.GraphVizEngineJs.isAvailable() == false)</span>
-<span class="nc" id="L491">			throw new IOException(&quot;Viz is loading&quot;);</span>
+<span class="pc bpc" id="L499" title="5 of 6 branches missed.">		if (TeaVM.isTeaVM() &amp;&amp; TeaVM.isC() == false &amp;&amp; maker instanceof CucaDiagramFileMakerTeaVM</span>
+<span class="nc bnc" id="L500" title="All 2 branches missed.">				&amp;&amp; net.sourceforge.plantuml.teavm.js.GraphVizEngineJs.isAvailable() == false)</span>
+<span class="nc" id="L501">			throw new IOException(&quot;Viz is loading&quot;);</span>
 		// ::done
 
-<span class="fc" id="L494">		return maker.getTextBlock(getDotStrings(), fileFormatOption);</span>
+<span class="fc" id="L504">		return maker.getTextBlock(getDotStrings(), fileFormatOption);</span>
 	}
 
 	/**
@@ -501,325 +511,325 @@ public abstract class CucaDiagram extends TitledDiagram implements GroupHierarch
 	 * running Graphviz.
 	 */
 	public CucaDiagramFileMakerSvek createFileMakerSvek() throws IOException {
-<span class="fc" id="L504">		this.eventuallyBuildPhantomGroups(null);</span>
-<span class="fc" id="L505">		return new CucaDiagramFileMakerSvek(this);</span>
+<span class="fc" id="L514">		this.eventuallyBuildPhantomGroups(null);</span>
+<span class="fc" id="L515">		return new CucaDiagramFileMakerSvek(this);</span>
 	}
 
 	private boolean dotIsAvailable() {
-<span class="fc" id="L509">		final GraphvizRuntimeEnvironment gre = GraphvizRuntimeEnvironment.getInstance();</span>
+<span class="fc" id="L519">		final GraphvizRuntimeEnvironment gre = GraphvizRuntimeEnvironment.getInstance();</span>
 
 		// An explicit request for VizJs (skinparam or GRAPHVIZ_DOT=vizjs) must be honored
 		// even though Smetana is otherwise preferred over an implicit VizJs fallback.
-<span class="pc bpc" id="L513" title="1 of 2 branches missed.">		if (gre.useVizJs(getSkinParam()))</span>
-<span class="nc" id="L514">			return true;</span>
+<span class="pc bpc" id="L523" title="1 of 2 branches missed.">		if (gre.useVizJs(getSkinParam()))</span>
+<span class="nc" id="L524">			return true;</span>
 
 		try {
-<span class="fc" id="L517">			final int dotVersion = gre.getDotVersion();</span>
-<span class="pc bpc" id="L518" title="1 of 2 branches missed.">			return dotVersion != -1;</span>
-<span class="nc" id="L519">		} catch (Exception e) {</span>
-<span class="nc" id="L520">			Logme.error(e);</span>
-<span class="nc" id="L521">			e.printStackTrace();</span>
-<span class="nc" id="L522">			return false;</span>
+<span class="fc" id="L527">			final int dotVersion = gre.getDotVersion();</span>
+<span class="pc bpc" id="L528" title="1 of 2 branches missed.">			return dotVersion != -1;</span>
+<span class="nc" id="L529">		} catch (Exception e) {</span>
+<span class="nc" id="L530">			Logme.error(e);</span>
+<span class="nc" id="L531">			e.printStackTrace();</span>
+<span class="nc" id="L532">			return false;</span>
 		}
 	}
 
 	@Override
 	public String getWarningOrError() {
-<span class="fc" id="L528">		final String generalWarningOrError = super.getWarningOrError();</span>
-<span class="pc bpc" id="L529" title="1 of 2 branches missed.">		if (warningOrError == null)</span>
-<span class="fc" id="L530">			return generalWarningOrError;</span>
+<span class="fc" id="L538">		final String generalWarningOrError = super.getWarningOrError();</span>
+<span class="pc bpc" id="L539" title="1 of 2 branches missed.">		if (warningOrError == null)</span>
+<span class="fc" id="L540">			return generalWarningOrError;</span>
 
-<span class="nc bnc" id="L532" title="All 2 branches missed.">		if (generalWarningOrError == null)</span>
-<span class="nc" id="L533">			return warningOrError;</span>
+<span class="nc bnc" id="L542" title="All 2 branches missed.">		if (generalWarningOrError == null)</span>
+<span class="nc" id="L543">			return warningOrError;</span>
 
-<span class="nc" id="L535">		return generalWarningOrError + BackSlash.NEWLINE + warningOrError;</span>
+<span class="nc" id="L545">		return generalWarningOrError + BackSlash.NEWLINE + warningOrError;</span>
 	}
 
-<span class="fc" id="L538">	private static final Pattern NUMBER_PATTERN = Pattern.compile(&quot;[+-]?(\\.?\\d+|\\d+\\.\\d*)&quot;);</span>
+<span class="fc" id="L548">	private static final Pattern NUMBER_PATTERN = Pattern.compile(&quot;[+-]?(\\.?\\d+|\\d+\\.\\d*)&quot;);</span>
 
 	private static boolean isNumber(String s) {
-<span class="nc" id="L541">		return NUMBER_PATTERN.matcher(s).matches();</span>
+<span class="nc" id="L551">		return NUMBER_PATTERN.matcher(s).matches();</span>
 	}
 
 	public void resetPragmaLabel() {
-<span class="nc" id="L545">		getPragma().undefine(PragmaKey.LABEL_DISTANCE);</span>
-<span class="nc" id="L546">		getPragma().undefine(PragmaKey.LABEL_ANGLE);</span>
-<span class="nc" id="L547">	}</span>
+<span class="nc" id="L555">		getPragma().undefine(PragmaKey.LABEL_DISTANCE);</span>
+<span class="nc" id="L556">		getPragma().undefine(PragmaKey.LABEL_ANGLE);</span>
+<span class="nc" id="L557">	}</span>
 
 	public String getLabeldistance() {
-<span class="pc bpc" id="L550" title="1 of 2 branches missed.">		if (getPragma().isDefine(PragmaKey.LABEL_DISTANCE)) {</span>
-<span class="nc" id="L551">			final String s = getPragma().getValue(PragmaKey.LABEL_DISTANCE);</span>
-<span class="nc bnc" id="L552" title="All 2 branches missed.">			if (isNumber(s))</span>
-<span class="nc" id="L553">				return s;</span>
+<span class="pc bpc" id="L560" title="1 of 2 branches missed.">		if (getPragma().isDefine(PragmaKey.LABEL_DISTANCE)) {</span>
+<span class="nc" id="L561">			final String s = getPragma().getValue(PragmaKey.LABEL_DISTANCE);</span>
+<span class="nc bnc" id="L562" title="All 2 branches missed.">			if (isNumber(s))</span>
+<span class="nc" id="L563">				return s;</span>
 
 		}
-<span class="pc bpc" id="L556" title="1 of 2 branches missed.">		if (getPragma().isDefine(PragmaKey.DEFAULT_LABEL_DISTANCE)) {</span>
-<span class="nc" id="L557">			final String s = getPragma().getValue(PragmaKey.DEFAULT_LABEL_DISTANCE);</span>
-<span class="nc bnc" id="L558" title="All 2 branches missed.">			if (isNumber(s))</span>
-<span class="nc" id="L559">				return s;</span>
+<span class="pc bpc" id="L566" title="1 of 2 branches missed.">		if (getPragma().isDefine(PragmaKey.DEFAULT_LABEL_DISTANCE)) {</span>
+<span class="nc" id="L567">			final String s = getPragma().getValue(PragmaKey.DEFAULT_LABEL_DISTANCE);</span>
+<span class="nc bnc" id="L568" title="All 2 branches missed.">			if (isNumber(s))</span>
+<span class="nc" id="L569">				return s;</span>
 
 		}
 		// Default in dot 1.0
-<span class="fc" id="L563">		return &quot;1.7&quot;;</span>
+<span class="fc" id="L573">		return &quot;1.7&quot;;</span>
 	}
 
 	public String getLabelangle() {
-<span class="pc bpc" id="L567" title="1 of 2 branches missed.">		if (getPragma().isDefine(PragmaKey.LABEL_ANGLE)) {</span>
-<span class="nc" id="L568">			final String s = getPragma().getValue(PragmaKey.LABEL_ANGLE);</span>
-<span class="nc bnc" id="L569" title="All 2 branches missed.">			if (isNumber(s))</span>
-<span class="nc" id="L570">				return s;</span>
+<span class="pc bpc" id="L577" title="1 of 2 branches missed.">		if (getPragma().isDefine(PragmaKey.LABEL_ANGLE)) {</span>
+<span class="nc" id="L578">			final String s = getPragma().getValue(PragmaKey.LABEL_ANGLE);</span>
+<span class="nc bnc" id="L579" title="All 2 branches missed.">			if (isNumber(s))</span>
+<span class="nc" id="L580">				return s;</span>
 
 		}
-<span class="pc bpc" id="L573" title="1 of 2 branches missed.">		if (getPragma().isDefine(PragmaKey.DEFAULT_LABEL_ANGLE)) {</span>
-<span class="nc" id="L574">			final String s = getPragma().getValue(PragmaKey.DEFAULT_LABEL_ANGLE);</span>
-<span class="nc bnc" id="L575" title="All 2 branches missed.">			if (isNumber(s))</span>
-<span class="nc" id="L576">				return s;</span>
+<span class="pc bpc" id="L583" title="1 of 2 branches missed.">		if (getPragma().isDefine(PragmaKey.DEFAULT_LABEL_ANGLE)) {</span>
+<span class="nc" id="L584">			final String s = getPragma().getValue(PragmaKey.DEFAULT_LABEL_ANGLE);</span>
+<span class="nc bnc" id="L585" title="All 2 branches missed.">			if (isNumber(s))</span>
+<span class="nc" id="L586">				return s;</span>
 
 		}
 		// Default in dot -25
-<span class="fc" id="L580">		return &quot;25&quot;;</span>
+<span class="fc" id="L590">		return &quot;25&quot;;</span>
 	}
 
 	@Override
 	final public boolean isEmpty(Entity entity) {
-<span class="fc" id="L585">		return entity.isEmpty();</span>
+<span class="fc" id="L595">		return entity.isEmpty();</span>
 	}
 
 	public final boolean isVisibilityModifierPresent() {
-<span class="nc" id="L589">		return visibilityModifierPresent;</span>
+<span class="nc" id="L599">		return visibilityModifierPresent;</span>
 	}
 
 	public final void setVisibilityModifierPresent(boolean visibilityModifierPresent) {
-<span class="fc" id="L593">		this.visibilityModifierPresent = visibilityModifierPresent;</span>
-<span class="fc" id="L594">	}</span>
+<span class="fc" id="L603">		this.visibilityModifierPresent = visibilityModifierPresent;</span>
+<span class="fc" id="L604">	}</span>
 
 	public final boolean showPortion(EntityPortion portion, Entity entity) {
-<span class="pc bpc" id="L597" title="3 of 4 branches missed.">		if (getSkinParam().strictUmlStyle() &amp;&amp; portion == EntityPortion.CIRCLED_CHARACTER)</span>
-<span class="nc" id="L598">			return false;</span>
+<span class="pc bpc" id="L607" title="3 of 4 branches missed.">		if (getSkinParam().strictUmlStyle() &amp;&amp; portion == EntityPortion.CIRCLED_CHARACTER)</span>
+<span class="nc" id="L608">			return false;</span>
 
-<span class="fc" id="L600">		boolean result = true;</span>
-<span class="fc bfc" id="L601" title="All 2 branches covered.">		for (EntityHideOrShow cmd : hideOrShows)</span>
-<span class="fc bfc" id="L602" title="All 4 branches covered.">			if (cmd.portion == portion &amp;&amp; cmd.gender.contains(entity))</span>
-<span class="fc" id="L603">				result = cmd.show;</span>
+<span class="fc" id="L610">		boolean result = true;</span>
+<span class="fc bfc" id="L611" title="All 2 branches covered.">		for (EntityHideOrShow cmd : hideOrShows)</span>
+<span class="fc bfc" id="L612" title="All 4 branches covered.">			if (cmd.portion == portion &amp;&amp; cmd.gender.contains(entity))</span>
+<span class="fc" id="L613">				result = cmd.show;</span>
 
-<span class="fc" id="L605">		return result;</span>
+<span class="fc" id="L615">		return result;</span>
 	}
 
 	public void hideOrShowVisibilityModifier(Set&lt;VisibilityModifier&gt; visibilities, boolean show) {
-<span class="nc bnc" id="L609" title="All 2 branches missed.">		if (show)</span>
-<span class="nc" id="L610">			hideVisibilityModifier.removeAll(visibilities);</span>
+<span class="nc bnc" id="L619" title="All 2 branches missed.">		if (show)</span>
+<span class="nc" id="L620">			hideVisibilityModifier.removeAll(visibilities);</span>
 		else
-<span class="nc" id="L612">			hideVisibilityModifier.addAll(visibilities);</span>
-<span class="nc" id="L613">	}</span>
+<span class="nc" id="L622">			hideVisibilityModifier.addAll(visibilities);</span>
+<span class="nc" id="L623">	}</span>
 
 	@Override
 	public List&lt;String&gt; getVisibleStereotypeLabels(Entity entity) {
-<span class="fc" id="L617">		final Stereotype stereotype = entity.getStereotype();</span>
+<span class="fc" id="L627">		final Stereotype stereotype = entity.getStereotype();</span>
 
-<span class="fc bfc" id="L619" title="All 2 branches covered.">		if (stereotype == null)</span>
-<span class="fc" id="L620">			return null;</span>
+<span class="fc bfc" id="L629" title="All 2 branches covered.">		if (stereotype == null)</span>
+<span class="fc" id="L630">			return null;</span>
 
-<span class="fc" id="L622">		final List&lt;String&gt; visibleStereotypeLabels = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L623" title="All 2 branches covered.">		for (String stereoTypeLabel : entity.getStereotype().getLabels(Guillemet.DOUBLE_COMPARATOR))</span>
-<span class="fc bfc" id="L624" title="All 2 branches covered.">			if (isStereotypeLabelShown(stereoTypeLabel))</span>
-<span class="fc" id="L625">				visibleStereotypeLabels.add(stereoTypeLabel);</span>
+<span class="fc" id="L632">		final List&lt;String&gt; visibleStereotypeLabels = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L633" title="All 2 branches covered.">		for (String stereoTypeLabel : entity.getStereotype().getLabels(Guillemet.DOUBLE_COMPARATOR))</span>
+<span class="fc bfc" id="L634" title="All 2 branches covered.">			if (isStereotypeLabelShown(stereoTypeLabel))</span>
+<span class="fc" id="L635">				visibleStereotypeLabels.add(stereoTypeLabel);</span>
 
-<span class="fc" id="L627">		return visibleStereotypeLabels;</span>
+<span class="fc" id="L637">		return visibleStereotypeLabels;</span>
 	}
 
 	private boolean isStereotypeLabelShown(String stereoTypeLabel) {
-<span class="fc" id="L631">		boolean result = true;</span>
-<span class="fc bfc" id="L632" title="All 2 branches covered.">		for (EntityHideOrShow cmd : hideOrShows) {</span>
-<span class="pc bpc" id="L633" title="1 of 2 branches missed.">			if (cmd.portion != EntityPortion.STEREOTYPE)</span>
-<span class="nc" id="L634">				continue;</span>
-<span class="fc" id="L635">			final String gender = cmd.gender.getGender();</span>
-<span class="fc bfc" id="L636" title="All 4 branches covered.">			if (gender == null || gender.equals(stereoTypeLabel))</span>
-<span class="fc" id="L637">				result = cmd.show;</span>
-<span class="fc" id="L638">		}</span>
-<span class="fc" id="L639">		return result;</span>
+<span class="fc" id="L641">		boolean result = true;</span>
+<span class="fc bfc" id="L642" title="All 2 branches covered.">		for (EntityHideOrShow cmd : hideOrShows) {</span>
+<span class="pc bpc" id="L643" title="1 of 2 branches missed.">			if (cmd.portion != EntityPortion.STEREOTYPE)</span>
+<span class="nc" id="L644">				continue;</span>
+<span class="fc" id="L645">			final String gender = cmd.gender.getGender();</span>
+<span class="fc bfc" id="L646" title="All 4 branches covered.">			if (gender == null || gender.equals(stereoTypeLabel))</span>
+<span class="fc" id="L647">				result = cmd.show;</span>
+<span class="fc" id="L648">		}</span>
+<span class="fc" id="L649">		return result;</span>
 	}
 
 	public final void hideOrShow(EntityGender gender, EntityPortion portions, boolean show) {
-<span class="fc bfc" id="L643" title="All 2 branches covered.">		for (EntityPortion portion : portions.asSet())</span>
-<span class="fc" id="L644">			this.hideOrShows.add(new EntityHideOrShow(gender, portion, show));</span>
+<span class="fc bfc" id="L653" title="All 2 branches covered.">		for (EntityPortion portion : portions.asSet())</span>
+<span class="fc" id="L654">			this.hideOrShows.add(new EntityHideOrShow(gender, portion, show));</span>
 
-<span class="fc" id="L646">	}</span>
-
-	public void hideOrShow2(String what, boolean show) {
-<span class="fc" id="L649">		what = fixWhat(what);</span>
-<span class="fc" id="L650">		this.hides2.add(new HideOrShow(what, show));</span>
-<span class="fc" id="L651">	}</span>
-
-	public void removeOrRestore(String what, boolean show) {
-<span class="fc" id="L654">		what = fixWhat(what);</span>
-<span class="fc" id="L655">		this.removed.add(new HideOrShow(what, show));</span>
 <span class="fc" id="L656">	}</span>
 
+	public void hideOrShow2(String what, boolean show) {
+<span class="fc" id="L659">		what = fixWhat(what);</span>
+<span class="fc" id="L660">		this.hides2.add(new HideOrShow(what, show));</span>
+<span class="fc" id="L661">	}</span>
+
+	public void removeOrRestore(String what, boolean show) {
+<span class="fc" id="L664">		what = fixWhat(what);</span>
+<span class="fc" id="L665">		this.removed.add(new HideOrShow(what, show));</span>
+<span class="fc" id="L666">	}</span>
+
 	private String fixWhat(String what) {
-<span class="fc" id="L659">		final String sep = getNamespaceSeparator();</span>
-<span class="fc bfc" id="L660" title="All 2 branches covered.">		if (sep != null) {</span>
-<span class="fc" id="L661">			final Quark&lt;Entity&gt; currentQuark = getCurrentGroup().getQuark();</span>
-<span class="pc bpc" id="L662" title="1 of 2 branches missed.">			if (currentQuark.getQualifiedName().length() &gt; 0)</span>
-<span class="nc" id="L663">				what = currentQuark.getQualifiedName() + sep + what;</span>
+<span class="fc" id="L669">		final String sep = getNamespaceSeparator();</span>
+<span class="fc bfc" id="L670" title="All 2 branches covered.">		if (sep != null) {</span>
+<span class="fc" id="L671">			final Quark&lt;Entity&gt; currentQuark = getCurrentGroup().getQuark();</span>
+<span class="pc bpc" id="L672" title="1 of 2 branches missed.">			if (currentQuark.getQualifiedName().length() &gt; 0)</span>
+<span class="nc" id="L673">				what = currentQuark.getQualifiedName() + sep + what;</span>
 		}
-<span class="fc" id="L665">		return what;</span>
+<span class="fc" id="L675">		return what;</span>
 	}
 
 	public final Set&lt;VisibilityModifier&gt; getHidesVisibilityModifier() {
-<span class="fc" id="L669">		return MyCollections.unmodifiableSet(hideVisibilityModifier);</span>
+<span class="fc" id="L679">		return MyCollections.unmodifiableSet(hideVisibilityModifier);</span>
 	}
 
 	final public boolean isStandalone(Entity ent) {
-<span class="fc bfc" id="L673" title="All 2 branches covered.">		for (final Link link : getLinks())</span>
-<span class="fc bfc" id="L674" title="All 4 branches covered.">			if (link.getEntity1() == ent || link.getEntity2() == ent)</span>
-<span class="fc" id="L675">				return false;</span>
+<span class="fc bfc" id="L683" title="All 2 branches covered.">		for (final Link link : getLinks())</span>
+<span class="fc bfc" id="L684" title="All 4 branches covered.">			if (link.getEntity1() == ent || link.getEntity2() == ent)</span>
+<span class="fc" id="L685">				return false;</span>
 
-<span class="fc" id="L677">		return true;</span>
+<span class="fc" id="L687">		return true;</span>
 	}
 
 	final public boolean isStandaloneForArgo(Entity ent) {
-<span class="nc bnc" id="L681" title="All 2 branches missed.">		for (final Link link : getLinks()) {</span>
-<span class="nc bnc" id="L682" title="All 4 branches missed.">			if (link.isHidden() || link.isInvis())</span>
-<span class="nc" id="L683">				continue;</span>
-<span class="nc bnc" id="L684" title="All 4 branches missed.">			if (link.getEntity1() == ent || link.getEntity2() == ent)</span>
-<span class="nc" id="L685">				return false;</span>
-<span class="nc" id="L686">		}</span>
+<span class="nc bnc" id="L691" title="All 2 branches missed.">		for (final Link link : getLinks()) {</span>
+<span class="nc bnc" id="L692" title="All 4 branches missed.">			if (link.isHidden() || link.isInvis())</span>
+<span class="nc" id="L693">				continue;</span>
+<span class="nc bnc" id="L694" title="All 4 branches missed.">			if (link.getEntity1() == ent || link.getEntity2() == ent)</span>
+<span class="nc" id="L695">				return false;</span>
+<span class="nc" id="L696">		}</span>
 
-<span class="nc" id="L688">		return true;</span>
+<span class="nc" id="L698">		return true;</span>
 	}
 
 	final public Link getLastLink() {
-<span class="nc" id="L692">		final List&lt;Link&gt; links = getLinks();</span>
-<span class="nc bnc" id="L693" title="All 2 branches missed.">		for (int i = links.size() - 1; i &gt;= 0; i--) {</span>
-<span class="nc" id="L694">			final Link link = links.get(i);</span>
-<span class="nc bnc" id="L695" title="All 4 branches missed.">			if (link.getEntity1().getLeafType() != LeafType.NOTE &amp;&amp; link.getEntity2().getLeafType() != LeafType.NOTE)</span>
-<span class="nc" id="L696">				return link;</span>
+<span class="nc" id="L702">		final List&lt;Link&gt; links = getLinks();</span>
+<span class="nc bnc" id="L703" title="All 2 branches missed.">		for (int i = links.size() - 1; i &gt;= 0; i--) {</span>
+<span class="nc" id="L704">			final Link link = links.get(i);</span>
+<span class="nc bnc" id="L705" title="All 4 branches missed.">			if (link.getEntity1().getLeafType() != LeafType.NOTE &amp;&amp; link.getEntity2().getLeafType() != LeafType.NOTE)</span>
+<span class="nc" id="L706">				return link;</span>
 
 		}
-<span class="nc" id="L699">		return null;</span>
+<span class="nc" id="L709">		return null;</span>
 	}
 
 	final public List&lt;Link&gt; getTwoLastLinks() {
-<span class="nc" id="L703">		final List&lt;Link&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="nc" id="L704">		final List&lt;Link&gt; links = getLinks();</span>
-<span class="nc bnc" id="L705" title="All 2 branches missed.">		for (int i = links.size() - 1; i &gt;= 0; i--) {</span>
-<span class="nc" id="L706">			final Link link = links.get(i);</span>
-<span class="nc bnc" id="L707" title="All 4 branches missed.">			if (link.getEntity1().getLeafType() != LeafType.NOTE &amp;&amp; link.getEntity2().getLeafType() != LeafType.NOTE) {</span>
-<span class="nc" id="L708">				result.add(link);</span>
-<span class="nc bnc" id="L709" title="All 2 branches missed.">				if (result.size() == 2)</span>
-<span class="nc" id="L710">					return MyCollections.unmodifiableList(result);</span>
+<span class="nc" id="L713">		final List&lt;Link&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L714">		final List&lt;Link&gt; links = getLinks();</span>
+<span class="nc bnc" id="L715" title="All 2 branches missed.">		for (int i = links.size() - 1; i &gt;= 0; i--) {</span>
+<span class="nc" id="L716">			final Link link = links.get(i);</span>
+<span class="nc bnc" id="L717" title="All 4 branches missed.">			if (link.getEntity1().getLeafType() != LeafType.NOTE &amp;&amp; link.getEntity2().getLeafType() != LeafType.NOTE) {</span>
+<span class="nc" id="L718">				result.add(link);</span>
+<span class="nc bnc" id="L719" title="All 2 branches missed.">				if (result.size() == 2)</span>
+<span class="nc" id="L720">					return MyCollections.unmodifiableList(result);</span>
 
 			}
 		}
-<span class="nc" id="L714">		return null;</span>
+<span class="nc" id="L724">		return null;</span>
 	}
 
 	final public Entity getLastEntity() {
-<span class="fc" id="L718">		return lastEntity;</span>
+<span class="fc" id="L728">		return lastEntity;</span>
 	}
 
 	public void applySingleStrategy() {
-<span class="fc" id="L722">		final MagmaList magmaList = new MagmaList();</span>
+<span class="fc" id="L732">		final MagmaList magmaList = new MagmaList();</span>
 
-<span class="fc" id="L724">		final Collection&lt;Entity&gt; groups = this.groupsAndRoot();</span>
-<span class="fc bfc" id="L725" title="All 2 branches covered.">		for (Entity g : groups) {</span>
-<span class="fc" id="L726">			final List&lt;Entity&gt; standalones = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L734">		final Collection&lt;Entity&gt; groups = this.groupsAndRoot();</span>
+<span class="fc bfc" id="L735" title="All 2 branches covered.">		for (Entity g : groups) {</span>
+<span class="fc" id="L736">			final List&lt;Entity&gt; standalones = new ArrayList&lt;&gt;();</span>
 
-<span class="fc bfc" id="L728" title="All 2 branches covered.">			for (Entity ent : g.leafs())</span>
-<span class="fc bfc" id="L729" title="All 2 branches covered.">				if (isStandalone(ent))</span>
-<span class="fc" id="L730">					standalones.add(ent);</span>
+<span class="fc bfc" id="L738" title="All 2 branches covered.">			for (Entity ent : g.leafs())</span>
+<span class="fc bfc" id="L739" title="All 2 branches covered.">				if (isStandalone(ent))</span>
+<span class="fc" id="L740">					standalones.add(ent);</span>
 
-<span class="fc bfc" id="L732" title="All 2 branches covered.">			if (standalones.size() &lt; 3)</span>
-<span class="fc" id="L733">				continue;</span>
-
-<span class="fc" id="L735">			final Magma magma = new Magma(this, standalones);</span>
-<span class="fc" id="L736">			magma.putInSquare();</span>
-<span class="fc" id="L737">			magmaList.add(magma);</span>
-<span class="fc" id="L738">		}</span>
-
-<span class="fc bfc" id="L740" title="All 2 branches covered.">		for (Entity g : groups) {</span>
-<span class="fc" id="L741">			final MagmaList magmas = magmaList.getMagmas(g);</span>
-<span class="pc bpc" id="L742" title="1 of 2 branches missed.">			if (magmas.size() &lt; 3)</span>
+<span class="fc bfc" id="L742" title="All 2 branches covered.">			if (standalones.size() &lt; 3)</span>
 <span class="fc" id="L743">				continue;</span>
 
-<span class="nc" id="L745">			magmas.putInSquare();</span>
-<span class="nc" id="L746">		}</span>
+<span class="fc" id="L745">			final Magma magma = new Magma(this, standalones);</span>
+<span class="fc" id="L746">			magma.putInSquare();</span>
+<span class="fc" id="L747">			magmaList.add(magma);</span>
+<span class="fc" id="L748">		}</span>
 
-<span class="fc" id="L748">	}</span>
+<span class="fc bfc" id="L750" title="All 2 branches covered.">		for (Entity g : groups) {</span>
+<span class="fc" id="L751">			final MagmaList magmas = magmaList.getMagmas(g);</span>
+<span class="pc bpc" id="L752" title="1 of 2 branches missed.">			if (magmas.size() &lt; 3)</span>
+<span class="fc" id="L753">				continue;</span>
+
+<span class="nc" id="L755">			magmas.putInSquare();</span>
+<span class="nc" id="L756">		}</span>
+
+<span class="fc" id="L758">	}</span>
 
 	public boolean isHideEmptyDescriptionForState() {
-<span class="fc" id="L751">		return false;</span>
+<span class="fc" id="L761">		return false;</span>
 	}
 
 	public CommandExecutionResult constraintOnLinks(Link link1, Link link2, Display display) {
-<span class="nc" id="L755">		final LinkConstraint linkConstraint = new LinkConstraint(link1, link2, display);</span>
-<span class="nc" id="L756">		link1.setLinkConstraint(linkConstraint);</span>
-<span class="nc" id="L757">		link2.setLinkConstraint(linkConstraint);</span>
-<span class="nc" id="L758">		return CommandExecutionResult.ok();</span>
+<span class="nc" id="L765">		final LinkConstraint linkConstraint = new LinkConstraint(link1, link2, display);</span>
+<span class="nc" id="L766">		link1.setLinkConstraint(linkConstraint);</span>
+<span class="nc" id="L767">		link2.setLinkConstraint(linkConstraint);</span>
+<span class="nc" id="L768">		return CommandExecutionResult.ok();</span>
 	}
 
 	@Override
 	public ClockwiseTopRightBottomLeft getDefaultMargins() {
 		// Strange numbers here for backwards compatibility
-<span class="fc" id="L764">		return ClockwiseTopRightBottomLeft.topRightBottomLeft(0, 5, 5, 0);</span>
+<span class="fc" id="L774">		return ClockwiseTopRightBottomLeft.topRightBottomLeft(0, 5, 5, 0);</span>
 	}
 
 	public int getUniqueSequenceValue() {
-<span class="fc" id="L768">		return cpt1.addAndGet(1);</span>
+<span class="fc" id="L778">		return cpt1.addAndGet(1);</span>
 	}
 
 	public String getUniqueSequence(String prefix) {
-<span class="fc" id="L772">		return prefix + cpt1.addAndGet(1);</span>
+<span class="fc" id="L782">		return prefix + cpt1.addAndGet(1);</span>
 	}
 
 	public String getUniqueSequence2(String prefix) {
-<span class="fc" id="L776">		return prefix + cpt2.addAndGet(1);</span>
+<span class="fc" id="L786">		return prefix + cpt2.addAndGet(1);</span>
 	}
 
 	// Coming from EntityFactory
 
 	public boolean isStereotypeRemoved(Stereotype stereotype) {
-<span class="nc" id="L782">		boolean result = false;</span>
-<span class="nc bnc" id="L783" title="All 2 branches missed.">		for (HideOrShow hide : this.removed)</span>
-<span class="nc" id="L784">			result = hide.apply(result, stereotype);</span>
+<span class="nc" id="L792">		boolean result = false;</span>
+<span class="nc bnc" id="L793" title="All 2 branches missed.">		for (HideOrShow hide : this.removed)</span>
+<span class="nc" id="L794">			result = hide.apply(result, stereotype);</span>
 
-<span class="nc" id="L786">		return result;</span>
+<span class="nc" id="L796">		return result;</span>
 	}
 
 	public boolean isHidden(Entity leaf) {
-<span class="pc bpc" id="L790" title="1 of 2 branches missed.">		if (leaf.isRoot())</span>
-<span class="nc" id="L791">			return false;</span>
+<span class="pc bpc" id="L800" title="1 of 2 branches missed.">		if (leaf.isRoot())</span>
+<span class="nc" id="L801">			return false;</span>
 
-<span class="fc" id="L793">		final Entity other = isNoteWithSingleLinkAttachedTo(leaf);</span>
-<span class="pc bpc" id="L794" title="1 of 4 branches missed.">		if (other != null &amp;&amp; other != leaf)</span>
-<span class="fc" id="L795">			return isHidden(other);</span>
+<span class="fc" id="L803">		final Entity other = isNoteWithSingleLinkAttachedTo(leaf);</span>
+<span class="pc bpc" id="L804" title="1 of 4 branches missed.">		if (other != null &amp;&amp; other != leaf)</span>
+<span class="fc" id="L805">			return isHidden(other);</span>
 
-<span class="fc" id="L797">		boolean hidden = false;</span>
-<span class="fc bfc" id="L798" title="All 2 branches covered.">		for (HideOrShow hide : this.hides2)</span>
-<span class="fc" id="L799">			hidden = hide.apply(hidden, leaf);</span>
+<span class="fc" id="L807">		boolean hidden = false;</span>
+<span class="fc bfc" id="L808" title="All 2 branches covered.">		for (HideOrShow hide : this.hides2)</span>
+<span class="fc" id="L809">			hidden = hide.apply(hidden, leaf);</span>
 
-<span class="pc bpc" id="L801" title="1 of 4 branches missed.">		if (hidden == false &amp;&amp; isOrphanedTransitionLabel(leaf))</span>
-<span class="nc" id="L802">			hidden = true;</span>
+<span class="pc bpc" id="L811" title="1 of 4 branches missed.">		if (hidden == false &amp;&amp; isOrphanedTransitionLabel(leaf))</span>
+<span class="nc" id="L812">			hidden = true;</span>
 
-<span class="fc" id="L804">		return hidden;</span>
+<span class="fc" id="L814">		return hidden;</span>
 	}
 
 	public boolean isRemoved(Entity leaf) {
-<span class="pc bpc" id="L808" title="1 of 2 branches missed.">		if (leaf.isRoot())</span>
-<span class="nc" id="L809">			return false;</span>
+<span class="pc bpc" id="L818" title="1 of 2 branches missed.">		if (leaf.isRoot())</span>
+<span class="nc" id="L819">			return false;</span>
 
-<span class="fc" id="L811">		final Entity other = isNoteWithSingleLinkAttachedTo(leaf);</span>
-<span class="fc bfc" id="L812" title="All 2 branches covered.">		if (other != null)</span>
-<span class="fc" id="L813">			return isRemoved(other);</span>
+<span class="fc" id="L821">		final Entity other = isNoteWithSingleLinkAttachedTo(leaf);</span>
+<span class="fc bfc" id="L822" title="All 2 branches covered.">		if (other != null)</span>
+<span class="fc" id="L823">			return isRemoved(other);</span>
 
-<span class="fc" id="L815">		boolean result = false;</span>
-<span class="fc bfc" id="L816" title="All 2 branches covered.">		for (HideOrShow hide : this.removed)</span>
-<span class="fc" id="L817">			result = hide.apply(result, leaf);</span>
+<span class="fc" id="L825">		boolean result = false;</span>
+<span class="fc bfc" id="L826" title="All 2 branches covered.">		for (HideOrShow hide : this.removed)</span>
+<span class="fc" id="L827">			result = hide.apply(result, leaf);</span>
 
-<span class="fc bfc" id="L819" title="All 4 branches covered.">		if (result == false &amp;&amp; isOrphanedTransitionLabel(leaf))</span>
-<span class="fc" id="L820">			result = true;</span>
+<span class="fc bfc" id="L829" title="All 4 branches covered.">		if (result == false &amp;&amp; isOrphanedTransitionLabel(leaf))</span>
+<span class="fc" id="L830">			result = true;</span>
 
-<span class="fc" id="L822">		return result;</span>
+<span class="fc" id="L832">		return result;</span>
 	}
 
 	// A &quot;stateDiagramEdgeLabelStyle node&quot; transition label (see
@@ -829,178 +839,178 @@ public abstract class CucaDiagram extends TitledDiagram implements GroupHierarch
 	// two endpoints would otherwise leave the label floating with a dangling
 	// arrow to nowhere. Once either real endpoint is gone, drop the label too.
 	private boolean isOrphanedTransitionLabel(Entity leaf) {
-<span class="fc bfc" id="L832" title="All 2 branches covered.">		if (leaf.getLeafType() != LeafType.STATE_TRANSITION_LABEL)</span>
-<span class="fc" id="L833">			return false;</span>
+<span class="fc bfc" id="L842" title="All 2 branches covered.">		if (leaf.getLeafType() != LeafType.STATE_TRANSITION_LABEL)</span>
+<span class="fc" id="L843">			return false;</span>
 
-<span class="fc bfc" id="L835" title="All 2 branches covered.">		for (Link link : getLinks()) {</span>
-<span class="fc bfc" id="L836" title="All 2 branches covered.">			if (link.contains(leaf) == false)</span>
-<span class="fc" id="L837">				continue;</span>
-<span class="fc" id="L838">			final Entity other = link.getOther(leaf);</span>
-<span class="pc bpc" id="L839" title="1 of 6 branches missed.">			if (other != leaf &amp;&amp; (other.isRemoved() || other.isHidden()))</span>
-<span class="fc" id="L840">				return true;</span>
-<span class="fc" id="L841">		}</span>
+<span class="fc bfc" id="L845" title="All 2 branches covered.">		for (Link link : getLinks()) {</span>
+<span class="fc bfc" id="L846" title="All 2 branches covered.">			if (link.contains(leaf) == false)</span>
+<span class="fc" id="L847">				continue;</span>
+<span class="fc" id="L848">			final Entity other = link.getOther(leaf);</span>
+<span class="pc bpc" id="L849" title="1 of 6 branches missed.">			if (other != leaf &amp;&amp; (other.isRemoved() || other.isHidden()))</span>
+<span class="fc" id="L850">				return true;</span>
+<span class="fc" id="L851">		}</span>
 
-<span class="fc" id="L843">		return false;</span>
+<span class="fc" id="L853">		return false;</span>
 	}
 
 	private Entity isNoteWithSingleLinkAttachedTo(Entity note) {
-<span class="fc bfc" id="L847" title="All 2 branches covered.">		if (note.getLeafType() != LeafType.NOTE)</span>
-<span class="fc" id="L848">			return null;</span>
-<span class="pc bpc" id="L849" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
-<span class="pc bpc" id="L850" title="1 of 2 branches missed.">			assert note.getLeafType() == LeafType.NOTE;</span>
-<span class="fc" id="L851">		Entity other = null;</span>
-<span class="fc bfc" id="L852" title="All 2 branches covered.">		for (Link link : this.getLinks()) {</span>
-<span class="fc bfc" id="L853" title="All 2 branches covered.">			if (link.getType().isInvisible())</span>
-<span class="fc" id="L854">				continue;</span>
-<span class="fc bfc" id="L855" title="All 2 branches covered.">			if (link.contains(note) == false)</span>
-<span class="fc" id="L856">				continue;</span>
-<span class="pc bpc" id="L857" title="1 of 2 branches missed.">			if (other != null)</span>
-<span class="nc" id="L858">				return null;</span>
-<span class="fc" id="L859">			other = link.getOther(note);</span>
-<span class="pc bpc" id="L860" title="1 of 2 branches missed.">			if (other.getLeafType() == LeafType.NOTE)</span>
-<span class="nc" id="L861">				return null;</span>
+<span class="fc bfc" id="L857" title="All 2 branches covered.">		if (note.getLeafType() != LeafType.NOTE)</span>
+<span class="fc" id="L858">			return null;</span>
+<span class="pc bpc" id="L859" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
+<span class="pc bpc" id="L860" title="1 of 2 branches missed.">			assert note.getLeafType() == LeafType.NOTE;</span>
+<span class="fc" id="L861">		Entity other = null;</span>
+<span class="fc bfc" id="L862" title="All 2 branches covered.">		for (Link link : this.getLinks()) {</span>
+<span class="fc bfc" id="L863" title="All 2 branches covered.">			if (link.getType().isInvisible())</span>
+<span class="fc" id="L864">				continue;</span>
+<span class="fc bfc" id="L865" title="All 2 branches covered.">			if (link.contains(note) == false)</span>
+<span class="fc" id="L866">				continue;</span>
+<span class="pc bpc" id="L867" title="1 of 2 branches missed.">			if (other != null)</span>
+<span class="nc" id="L868">				return null;</span>
+<span class="fc" id="L869">			other = link.getOther(note);</span>
+<span class="pc bpc" id="L870" title="1 of 2 branches missed.">			if (other.getLeafType() == LeafType.NOTE)</span>
+<span class="nc" id="L871">				return null;</span>
 
-<span class="fc" id="L863">		}</span>
-<span class="fc" id="L864">		return other;</span>
+<span class="fc" id="L873">		}</span>
+<span class="fc" id="L874">		return other;</span>
 
 	}
 
 	public boolean isRemovedIgnoreUnlinked(Entity leaf) {
-<span class="nc" id="L869">		boolean result = false;</span>
-<span class="nc bnc" id="L870" title="All 2 branches missed.">		for (HideOrShow hide : this.removed)</span>
-<span class="nc bnc" id="L871" title="All 2 branches missed.">			if (hide.isAboutUnlinked() == false)</span>
-<span class="nc" id="L872">				result = hide.apply(result, leaf);</span>
+<span class="nc" id="L879">		boolean result = false;</span>
+<span class="nc bnc" id="L880" title="All 2 branches missed.">		for (HideOrShow hide : this.removed)</span>
+<span class="nc bnc" id="L881" title="All 2 branches missed.">			if (hide.isAboutUnlinked() == false)</span>
+<span class="nc" id="L882">				result = hide.apply(result, leaf);</span>
 
-<span class="nc" id="L874">		return result;</span>
+<span class="nc" id="L884">		return result;</span>
 	}
 
 	final public Entity createLeaf(LineLocation location, Quark&lt;Entity&gt; quark, CucaDiagram diagram, LeafType entityType,
 			Set&lt;VisibilityModifier&gt; hideVisibilityModifier) {
 		final Bodier bodier;
-<span class="fc bfc" id="L880" title="All 2 branches covered.">		if (Objects.requireNonNull(entityType) == LeafType.MAP)</span>
-<span class="fc" id="L881">			bodier = new BodierMap();</span>
-<span class="fc bfc" id="L882" title="All 2 branches covered.">		else if (Objects.requireNonNull(entityType) == LeafType.JSON)</span>
-<span class="fc" id="L883">			bodier = new BodierJSon();</span>
+<span class="fc bfc" id="L890" title="All 2 branches covered.">		if (Objects.requireNonNull(entityType) == LeafType.MAP)</span>
+<span class="fc" id="L891">			bodier = new BodierMap();</span>
+<span class="fc bfc" id="L892" title="All 2 branches covered.">		else if (Objects.requireNonNull(entityType) == LeafType.JSON)</span>
+<span class="fc" id="L893">			bodier = new BodierJSon();</span>
 		else
-<span class="fc" id="L885">			bodier = BodyFactory.createLeaf(getSkinParam(), entityType, hideVisibilityModifier);</span>
+<span class="fc" id="L895">			bodier = BodyFactory.createLeaf(getSkinParam(), entityType, hideVisibilityModifier);</span>
 
-<span class="fc" id="L887">		final Entity result = new Entity(getSkinParam().getCurrentStyleBuilder(), location, quark, this, bodier,</span>
+<span class="fc" id="L897">		final Entity result = new Entity(getSkinParam().getCurrentStyleBuilder(), location, quark, this, bodier,</span>
 				entityType, diagram.rawLayout);
-<span class="fc" id="L889">		bodier.setLeaf(result);</span>
-<span class="fc" id="L890">		return result;</span>
+<span class="fc" id="L899">		bodier.setLeaf(result);</span>
+<span class="fc" id="L900">		return result;</span>
 	}
 
 	public Entity createGroup(LineLocation location, Quark&lt;Entity&gt; quark, GroupType groupType) {
-<span class="fc" id="L894">		Objects.requireNonNull(groupType);</span>
-<span class="pc bpc" id="L895" title="1 of 2 branches missed.">		if (quark.getData() != null)</span>
-<span class="nc" id="L896">			return quark.getData();</span>
+<span class="fc" id="L904">		Objects.requireNonNull(groupType);</span>
+<span class="pc bpc" id="L905" title="1 of 2 branches missed.">		if (quark.getData() != null)</span>
+<span class="nc" id="L906">			return quark.getData();</span>
 
-<span class="fc" id="L898">		final Bodier bodier = BodyFactory.createGroup(getSkinParam());</span>
-<span class="fc" id="L899">		final Entity result = new Entity(getSkinParam().getCurrentStyleBuilder(), location, quark, this, bodier,</span>
+<span class="fc" id="L908">		final Bodier bodier = BodyFactory.createGroup(getSkinParam());</span>
+<span class="fc" id="L909">		final Entity result = new Entity(getSkinParam().getCurrentStyleBuilder(), location, quark, this, bodier,</span>
 				groupType, this.rawLayout);
 
-<span class="fc" id="L902">		return result;</span>
+<span class="fc" id="L912">		return result;</span>
 	}
 
 	public final Collection&lt;Entity&gt; leafs() {
-<span class="fc" id="L906">		final List&lt;Entity&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L907" title="All 2 branches covered.">		for (Quark&lt;Entity&gt; quark : quarks()) {</span>
-<span class="fc bfc" id="L908" title="All 2 branches covered.">			if (quark.isRoot())</span>
-<span class="fc" id="L909">				continue;</span>
-<span class="fc" id="L910">			final Entity data = quark.getData();</span>
-<span class="fc bfc" id="L911" title="All 4 branches covered.">			if (data != null &amp;&amp; data.isGroup() == false)</span>
-<span class="fc" id="L912">				result.add(data);</span>
-<span class="fc" id="L913">		}</span>
-<span class="fc" id="L914">		return MyCollections.unmodifiableCollection(result);</span>
+<span class="fc" id="L916">		final List&lt;Entity&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L917" title="All 2 branches covered.">		for (Quark&lt;Entity&gt; quark : quarks()) {</span>
+<span class="fc bfc" id="L918" title="All 2 branches covered.">			if (quark.isRoot())</span>
+<span class="fc" id="L919">				continue;</span>
+<span class="fc" id="L920">			final Entity data = quark.getData();</span>
+<span class="fc bfc" id="L921" title="All 4 branches covered.">			if (data != null &amp;&amp; data.isGroup() == false)</span>
+<span class="fc" id="L922">				result.add(data);</span>
+<span class="fc" id="L923">		}</span>
+<span class="fc" id="L924">		return MyCollections.unmodifiableCollection(result);</span>
 
 	}
 
 	public final Collection&lt;Entity&gt; groups() {
-<span class="fc" id="L919">		final List&lt;Entity&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L920" title="All 2 branches covered.">		for (Quark&lt;Entity&gt; quark : quarks()) {</span>
-<span class="fc bfc" id="L921" title="All 2 branches covered.">			if (quark.isRoot())</span>
-<span class="fc" id="L922">				continue;</span>
+<span class="fc" id="L929">		final List&lt;Entity&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L930" title="All 2 branches covered.">		for (Quark&lt;Entity&gt; quark : quarks()) {</span>
+<span class="fc bfc" id="L931" title="All 2 branches covered.">			if (quark.isRoot())</span>
+<span class="fc" id="L932">				continue;</span>
 
-<span class="fc" id="L924">			final Entity data = quark.getData();</span>
-<span class="pc bpc" id="L925" title="1 of 4 branches missed.">			if (data != null &amp;&amp; data.isGroup())</span>
-<span class="fc" id="L926">				result.add(data);</span>
-<span class="fc" id="L927">		}</span>
-<span class="fc" id="L928">		return MyCollections.unmodifiableCollection(result);</span>
-	}
-
-	public final Collection&lt;Entity&gt; groupsAndRoot() {
-<span class="fc" id="L932">		final List&lt;Entity&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L933" title="All 2 branches covered.">		for (Quark&lt;Entity&gt; quark : quarks()) {</span>
 <span class="fc" id="L934">			final Entity data = quark.getData();</span>
-<span class="fc bfc" id="L935" title="All 4 branches covered.">			if (data != null &amp;&amp; data.isGroup())</span>
+<span class="pc bpc" id="L935" title="1 of 4 branches missed.">			if (data != null &amp;&amp; data.isGroup())</span>
 <span class="fc" id="L936">				result.add(data);</span>
 <span class="fc" id="L937">		}</span>
 <span class="fc" id="L938">		return MyCollections.unmodifiableCollection(result);</span>
 	}
 
+	public final Collection&lt;Entity&gt; groupsAndRoot() {
+<span class="fc" id="L942">		final List&lt;Entity&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L943" title="All 2 branches covered.">		for (Quark&lt;Entity&gt; quark : quarks()) {</span>
+<span class="fc" id="L944">			final Entity data = quark.getData();</span>
+<span class="fc bfc" id="L945" title="All 4 branches covered.">			if (data != null &amp;&amp; data.isGroup())</span>
+<span class="fc" id="L946">				result.add(data);</span>
+<span class="fc" id="L947">		}</span>
+<span class="fc" id="L948">		return MyCollections.unmodifiableCollection(result);</span>
+	}
+
 	public void incRawLayout() {
-<span class="nc" id="L942">		this.rawLayout++;</span>
-<span class="nc" id="L943">	}</span>
+<span class="nc" id="L952">		this.rawLayout++;</span>
+<span class="nc" id="L953">	}</span>
 
 	public final List&lt;Link&gt; getLinks() {
-<span class="fc" id="L946">		return MyCollections.unmodifiableList(this.links);</span>
+<span class="fc" id="L956">		return MyCollections.unmodifiableList(this.links);</span>
 	}
 
 	public void addLink(Link link) {
-<span class="pc bpc" id="L950" title="3 of 4 branches missed.">		if (link.isSingle() &amp;&amp; containsSimilarLink(link))</span>
-<span class="nc" id="L951">			return;</span>
+<span class="pc bpc" id="L960" title="3 of 4 branches missed.">		if (link.isSingle() &amp;&amp; containsSimilarLink(link))</span>
+<span class="nc" id="L961">			return;</span>
 
-<span class="fc" id="L953">		this.links.add(link);</span>
-<span class="fc" id="L954">	}</span>
+<span class="fc" id="L963">		this.links.add(link);</span>
+<span class="fc" id="L964">	}</span>
 
 	private boolean containsSimilarLink(Link other) {
-<span class="nc bnc" id="L957" title="All 2 branches missed.">		for (Link link : this.links)</span>
-<span class="nc bnc" id="L958" title="All 2 branches missed.">			if (other.sameConnections(link))</span>
-<span class="nc" id="L959">				return true;</span>
+<span class="nc bnc" id="L967" title="All 2 branches missed.">		for (Link link : this.links)</span>
+<span class="nc bnc" id="L968" title="All 2 branches missed.">			if (other.sameConnections(link))</span>
+<span class="nc" id="L969">				return true;</span>
 
-<span class="nc" id="L961">		return false;</span>
+<span class="nc" id="L971">		return false;</span>
 	}
 
 	public void removeLink(Link link) {
-<span class="fc" id="L965">		final boolean ok = this.links.remove(link);</span>
-<span class="pc bpc" id="L966" title="1 of 2 branches missed.">		if (ok == false)</span>
-<span class="nc" id="L967">			throw new IllegalArgumentException();</span>
+<span class="fc" id="L975">		final boolean ok = this.links.remove(link);</span>
+<span class="pc bpc" id="L976" title="1 of 2 branches missed.">		if (ok == false)</span>
+<span class="nc" id="L977">			throw new IllegalArgumentException();</span>
 
-<span class="fc" id="L969">	}</span>
+<span class="fc" id="L979">	}</span>
 
 	public Collection&lt;Quark&lt;Entity&gt;&gt; quarks() {
-<span class="fc" id="L972">		final List&lt;Quark&lt;Entity&gt;&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L973" title="All 2 branches covered.">		for (Quark&lt;Entity&gt; quark : this.namespace.quarks())</span>
-<span class="fc" id="L974">			result.add(quark);</span>
+<span class="fc" id="L982">		final List&lt;Quark&lt;Entity&gt;&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L983" title="All 2 branches covered.">		for (Quark&lt;Entity&gt; quark : this.namespace.quarks())</span>
+<span class="fc" id="L984">			result.add(quark);</span>
 
-<span class="fc" id="L976">		return result;</span>
+<span class="fc" id="L986">		return result;</span>
 	}
 
 	@Override
 	public Entity getRootGroup() {
-<span class="fc" id="L981">		return this.root.getData();</span>
+<span class="fc" id="L991">		return this.root.getData();</span>
 	}
 
 	public void setSeparator(String namespaceSeparator) {
-<span class="fc" id="L985">		this.namespace.setSeparator(namespaceSeparator);</span>
-<span class="fc" id="L986">	}</span>
+<span class="fc" id="L995">		this.namespace.setSeparator(namespaceSeparator);</span>
+<span class="fc" id="L996">	}</span>
 
 	public Quark&lt;Entity&gt; firstWithName(String full) {
-<span class="fc" id="L989">		return this.namespace.firstWithName(full);</span>
+<span class="fc" id="L999">		return this.namespace.firstWithName(full);</span>
 	}
 
 	public int countByName(String full) {
-<span class="fc" id="L993">		return this.namespace.countByName(full);</span>
+<span class="fc" id="L1003">		return this.namespace.countByName(full);</span>
 	}
 
 	@Override
 	public final InstallationRequirement getInstallationRequirement() {
-<span class="nc bnc" id="L998" title="All 2 branches missed.">		if (this.isUseElk())</span>
-<span class="nc" id="L999">			return InstallationRequirement.ELK_LIBRARY_REQUIRED;</span>
-<span class="nc bnc" id="L1000" title="All 2 branches missed.">		else if (this.isUseSmetana())</span>
-<span class="nc" id="L1001">			return InstallationRequirement.NONE;</span>
+<span class="nc bnc" id="L1008" title="All 2 branches missed.">		if (this.isUseElk())</span>
+<span class="nc" id="L1009">			return InstallationRequirement.ELK_LIBRARY_REQUIRED;</span>
+<span class="nc bnc" id="L1010" title="All 2 branches missed.">		else if (this.isUseSmetana())</span>
+<span class="nc" id="L1011">			return InstallationRequirement.NONE;</span>
 		else
-<span class="nc" id="L1003">			return InstallationRequirement.GRAPHVIZ_ENGINE_REQUIRED;</span>
+<span class="nc" id="L1013">			return InstallationRequirement.GRAPHVIZ_ENGINE_REQUIRED;</span>
 	}
 
 }

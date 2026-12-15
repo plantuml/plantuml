@@ -1380,12 +1380,6 @@ Total Classes: 4
 "net.sourceforge.plantuml.elk" --> "net.sourceforge.plantuml.abel"
 "net.sourceforge.plantuml.elk" --> "net.sourceforge.plantuml.core"
 "net.sourceforge.plantuml.elk" --> "net.sourceforge.plantuml.decoration.symbol"
-"net.sourceforge.plantuml.elk" --> "net.sourceforge.plantuml.elk.proxy.core"
-"net.sourceforge.plantuml.elk" --> "net.sourceforge.plantuml.elk.proxy.core.math"
-"net.sourceforge.plantuml.elk" --> "net.sourceforge.plantuml.elk.proxy.core.options"
-"net.sourceforge.plantuml.elk" --> "net.sourceforge.plantuml.elk.proxy.core.util"
-"net.sourceforge.plantuml.elk" --> "net.sourceforge.plantuml.elk.proxy.graph"
-"net.sourceforge.plantuml.elk" --> "net.sourceforge.plantuml.elk.proxy.graph.util"
 "net.sourceforge.plantuml.elk" --> "net.sourceforge.plantuml.klimt"
 "net.sourceforge.plantuml.elk" --> "net.sourceforge.plantuml.klimt.color"
 "net.sourceforge.plantuml.elk" --> "net.sourceforge.plantuml.klimt.creole"
@@ -1401,53 +1395,13 @@ Total Classes: 4
 "net.sourceforge.plantuml.elk" --> "net.sourceforge.plantuml.svek"
 "net.sourceforge.plantuml.elk" --> "net.sourceforge.plantuml.svek.image"
 "net.sourceforge.plantuml.elk" --> "net.sourceforge.plantuml.utils"
-
-class "net.sourceforge.plantuml.elk.proxy" %lighten("red", 83) {
-Total Classes: 2
-}
-"net.sourceforge.plantuml.elk.proxy" --> "java.lang"
-"net.sourceforge.plantuml.elk.proxy" --> "java.lang.reflect"
-"net.sourceforge.plantuml.elk.proxy" --> "net.sourceforge.plantuml.log"
-
-class "net.sourceforge.plantuml.elk.proxy.core" %lighten("red", 80) {
-Total Classes: 1
-}
-"net.sourceforge.plantuml.elk.proxy.core" --> "java.lang"
-"net.sourceforge.plantuml.elk.proxy.core" --> "net.sourceforge.plantuml.elk.proxy"
-"net.sourceforge.plantuml.elk.proxy.core" --> "net.sourceforge.plantuml.elk.proxy.core.util"
-"net.sourceforge.plantuml.elk.proxy.core" --> "net.sourceforge.plantuml.elk.proxy.graph"
-
-class "net.sourceforge.plantuml.elk.proxy.core.math" %lighten("red", 67) {
-Total Classes: 1
-}
-"net.sourceforge.plantuml.elk.proxy.core.math" --> "java.lang"
-"net.sourceforge.plantuml.elk.proxy.core.math" --> "net.sourceforge.plantuml.elk.proxy"
-
-class "net.sourceforge.plantuml.elk.proxy.core.options" %lighten("red", 67) {
-Total Classes: 6
-}
-"net.sourceforge.plantuml.elk.proxy.core.options" --> "java.lang"
-"net.sourceforge.plantuml.elk.proxy.core.options" --> "net.sourceforge.plantuml.elk.proxy"
-
-class "net.sourceforge.plantuml.elk.proxy.core.util" %lighten("red", 50) {
-Total Classes: 1
-}
-"net.sourceforge.plantuml.elk.proxy.core.util" --> "java.lang"
-"net.sourceforge.plantuml.elk.proxy.core.util" --> "net.sourceforge.plantuml.elk.proxy"
-
-class "net.sourceforge.plantuml.elk.proxy.graph" %lighten("red", 50) {
-Total Classes: 6
-}
-"net.sourceforge.plantuml.elk.proxy.graph" --> "java.lang"
-"net.sourceforge.plantuml.elk.proxy.graph" --> "java.util"
-"net.sourceforge.plantuml.elk.proxy.graph" --> "net.sourceforge.plantuml.elk.proxy"
-
-class "net.sourceforge.plantuml.elk.proxy.graph.util" %lighten("red", 75) {
-Total Classes: 1
-}
-"net.sourceforge.plantuml.elk.proxy.graph.util" --> "java.lang"
-"net.sourceforge.plantuml.elk.proxy.graph.util" --> "net.sourceforge.plantuml.elk.proxy"
-"net.sourceforge.plantuml.elk.proxy.graph.util" --> "net.sourceforge.plantuml.elk.proxy.graph"
+"net.sourceforge.plantuml.elk" --> "org.eclipse.elk.core"
+"net.sourceforge.plantuml.elk" --> "org.eclipse.elk.core.math"
+"net.sourceforge.plantuml.elk" --> "org.eclipse.elk.core.options"
+"net.sourceforge.plantuml.elk" --> "org.eclipse.elk.core.util"
+"net.sourceforge.plantuml.elk" --> "org.eclipse.elk.graph"
+"net.sourceforge.plantuml.elk" --> "org.eclipse.elk.graph.util"
+"net.sourceforge.plantuml.elk" --> "org.eclipse.emf.common.util"
 
 class "net.sourceforge.plantuml.emoji" %lighten("red", 93) {
 Total Classes: 5
@@ -3840,6 +3794,34 @@ Total Classes: 19
 }
 "net.sourceforge.plantuml.zopfli" --> "java.lang"
 "net.sourceforge.plantuml.zopfli" --> "java.util"
+
+class "org.eclipse.elk.core"{
+
+}
+
+class "org.eclipse.elk.core.math"{
+
+}
+
+class "org.eclipse.elk.core.options"{
+
+}
+
+class "org.eclipse.elk.core.util"{
+
+}
+
+class "org.eclipse.elk.graph"{
+
+}
+
+class "org.eclipse.elk.graph.util"{
+
+}
+
+class "org.eclipse.emf.common.util"{
+
+}
 
 class "org.openpdf.text" %lighten("red", 84) {
 Total Classes: 13

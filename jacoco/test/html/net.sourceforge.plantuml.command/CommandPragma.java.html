@@ -126,29 +126,33 @@ public class CommandPragma extends SingleLineCommand2&lt;TitledDiagram&gt; {
 <span class="fc bfc" id="L126" title="All 4 branches covered.">			if (name.equalsIgnoreCase(&quot;layout&quot;) &amp;&amp; &quot;smetana&quot;.equalsIgnoreCase(value))</span>
 <span class="fc" id="L127">				system.setUseSmetana(true);</span>
 
-<span class="pc bpc" id="L129" title="1 of 2 branches missed.">			if (!TeaVM.isTeaVM()) {</span>
-<span class="pc bpc" id="L130" title="3 of 4 branches missed.">				if (name.equalsIgnoreCase(&quot;graphviz_dot&quot;) &amp;&amp; &quot;jdot&quot;.equalsIgnoreCase(value))</span>
-<span class="nc" id="L131">					return CommandExecutionResult.error(</span>
+			// ELK is plain Java too: the TeaVM C build runs it as well. The JavaScript
+			// and Wasm GC engines leave ELK out and ignore it, and so does a build
+			// without ELK (Java 8, non-EPL variants), see CucaDiagram.getTextBlock.
+<span class="pc bpc" id="L132" title="3 of 6 branches missed.">			if ((TeaVM.isTeaVM() == false || TeaVM.isC()) &amp;&amp; name.equalsIgnoreCase(&quot;layout&quot;)</span>
+<span class="fc bfc" id="L133" title="All 2 branches covered.">					&amp;&amp; &quot;elk&quot;.equalsIgnoreCase(value))</span>
+<span class="fc" id="L134">				system.setUseElk(true);</span>
+
+<span class="pc bpc" id="L136" title="1 of 2 branches missed.">			if (!TeaVM.isTeaVM()) {</span>
+<span class="pc bpc" id="L137" title="3 of 4 branches missed.">				if (name.equalsIgnoreCase(&quot;graphviz_dot&quot;) &amp;&amp; &quot;jdot&quot;.equalsIgnoreCase(value))</span>
+<span class="nc" id="L138">					return CommandExecutionResult.error(</span>
 							&quot;This directive has been renamed to '!pragma layout smetana'. Please update your diagram.&quot;);
 
-<span class="pc bpc" id="L134" title="1 of 2 branches missed.">				if (name.equalsIgnoreCase(&quot;graphviz_dot&quot;))</span>
-<span class="nc" id="L135">					return CommandExecutionResult.error(&quot;This directive has been renamed to '!pragma layout &quot; + value</span>
+<span class="pc bpc" id="L141" title="1 of 2 branches missed.">				if (name.equalsIgnoreCase(&quot;graphviz_dot&quot;))</span>
+<span class="nc" id="L142">					return CommandExecutionResult.error(&quot;This directive has been renamed to '!pragma layout &quot; + value</span>
 							+ &quot;'. Please update your diagram.&quot;);
 
-<span class="fc bfc" id="L138" title="All 4 branches covered.">				if (name.equalsIgnoreCase(&quot;layout&quot;) &amp;&amp; &quot;elk&quot;.equalsIgnoreCase(value))</span>
-<span class="fc" id="L139">					system.setUseElk(true);</span>
-
-<span class="pc bpc" id="L141" title="1 of 4 branches missed.">				if (name.equalsIgnoreCase(&quot;layout&quot;) &amp;&amp; GraphvizRuntimeEnvironment.VIZJS.equalsIgnoreCase(value))</span>
-<span class="nc" id="L142">					system.getSkinParam().setUseVizJs(true);</span>
+<span class="pc bpc" id="L145" title="1 of 4 branches missed.">				if (name.equalsIgnoreCase(&quot;layout&quot;) &amp;&amp; GraphvizRuntimeEnvironment.VIZJS.equalsIgnoreCase(value))</span>
+<span class="nc" id="L146">					system.getSkinParam().setUseVizJs(true);</span>
 			}
 
 		}
-<span class="fc" id="L146">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L150">		return CommandExecutionResult.ok();</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L151">		return FIRST_TOKENS;</span>
+<span class="fc" id="L155">		return FIRST_TOKENS;</span>
 	}
 
 }

@@ -35,6 +35,10 @@
  */
 package net.sourceforge.plantuml.elk;
 
+// ELK (EPL) is a compile-time dependency: this folder is left out of the Java 8 (Ant)
+// build and of the license variants that do not ship ELK.
+// ::remove folder when JAVA8 or __MIT__ or __BSD__ or __ASL__ or __LGPL__ or __GPLV2__
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -54,18 +58,6 @@ import net.sourceforge.plantuml.abel.LinkArrow;
 import net.sourceforge.plantuml.annotation.DuplicateCode;
 import net.sourceforge.plantuml.core.DiagramType;
 
-/*
- * You can choose between real &quot;org.eclipse.elk...&quot; classes or proxied &quot;net.sourceforge.plantuml.elk.proxy...&quot;
- * 
- * Using proxied classes allows to compile PlantUML without having ELK available on the classpath.
- * Since GraphViz is the default layout engine up to now, we do not want to enforce the use of ELK just for compilation.
- * (for people not using maven)
- * 
- * If you are debugging, you should probably switch to &quot;org.eclipse.elk...&quot; classes
- * 
- */
-
-/*
 import org.eclipse.elk.core.RecursiveGraphLayoutEngine;
 import org.eclipse.elk.core.math.ElkPadding;
 import org.eclipse.elk.core.options.CoreOptions;
@@ -78,20 +70,6 @@ import org.eclipse.elk.graph.ElkEdge;
 import org.eclipse.elk.graph.ElkLabel;
 import org.eclipse.elk.graph.ElkNode;
 import org.eclipse.elk.graph.util.ElkGraphUtil;
-*/
-
-import net.sourceforge.plantuml.elk.proxy.core.RecursiveGraphLayoutEngine;
-import net.sourceforge.plantuml.elk.proxy.core.math.ElkPadding;
-import net.sourceforge.plantuml.elk.proxy.core.options.CoreOptions;
-import net.sourceforge.plantuml.elk.proxy.core.options.Direction;
-import net.sourceforge.plantuml.elk.proxy.core.options.EdgeLabelPlacement;
-import net.sourceforge.plantuml.elk.proxy.core.options.HierarchyHandling;
-import net.sourceforge.plantuml.elk.proxy.core.options.NodeLabelPlacement;
-import net.sourceforge.plantuml.elk.proxy.core.util.NullElkProgressMonitor;
-import net.sourceforge.plantuml.elk.proxy.graph.ElkEdge;
-import net.sourceforge.plantuml.elk.proxy.graph.ElkLabel;
-import net.sourceforge.plantuml.elk.proxy.graph.ElkNode;
-import net.sourceforge.plantuml.elk.proxy.graph.util.ElkGraphUtil;
 import net.sourceforge.plantuml.klimt.LineBreakStrategy;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.creole.CreoleMode;
@@ -138,264 +116,264 @@ https://rtsys.informatik.uni-kiel.de/~biblio/downloads/theses/thw-bt.pdf
 @DuplicateCode(reference = &quot;SvekEdge, CucaDiagramFileMakerElk, CucaDiagramFileMakerSmetana&quot;)
 public class CucaDiagramFileMakerElk extends CucaDiagramFileMaker {
 
-<span class="fc" id="L141">	private final Map&lt;Entity, ElkNode&gt; nodes = new LinkedHashMap&lt;Entity, ElkNode&gt;();</span>
-<span class="fc" id="L142">	private final Map&lt;Entity, ElkNode&gt; clusters = new LinkedHashMap&lt;Entity, ElkNode&gt;();</span>
-<span class="fc" id="L143">	private final Map&lt;Link, ElkEdge&gt; edges = new LinkedHashMap&lt;Link, ElkEdge&gt;();</span>
+<span class="fc" id="L119">	private final Map&lt;Entity, ElkNode&gt; nodes = new LinkedHashMap&lt;Entity, ElkNode&gt;();</span>
+<span class="fc" id="L120">	private final Map&lt;Entity, ElkNode&gt; clusters = new LinkedHashMap&lt;Entity, ElkNode&gt;();</span>
+<span class="fc" id="L121">	private final Map&lt;Link, ElkEdge&gt; edges = new LinkedHashMap&lt;Link, ElkEdge&gt;();</span>
 
 	public CucaDiagramFileMakerElk(CucaDiagram diagram) {
-<span class="fc" id="L146">		super(diagram);</span>
-<span class="fc" id="L147">	}</span>
+<span class="fc" id="L124">		super(diagram);</span>
+<span class="fc" id="L125">	}</span>
 
 	// Duplication from SvekEdge
 	private StyleQuery getDefaultStyleDefinitionArrow(Stereotype stereotype, SName styleName) {
-<span class="fc" id="L151">		StyleQuery result = StyleQueries.ARROW.add(styleName);</span>
-<span class="pc bpc" id="L152" title="1 of 2 branches missed.">		if (stereotype != null)</span>
-<span class="nc" id="L153">			result = result.withStereotype(stereotype);</span>
+<span class="fc" id="L129">		StyleQuery result = StyleQueries.ARROW.add(styleName);</span>
+<span class="pc bpc" id="L130" title="1 of 2 branches missed.">		if (stereotype != null)</span>
+<span class="nc" id="L131">			result = result.withStereotype(stereotype);</span>
 
-<span class="fc" id="L155">		return result;</span>
+<span class="fc" id="L133">		return result;</span>
 	}
 
 	private FontConfiguration getFontForLink(Link link, final ISkinParam skinParam) {
-<span class="fc" id="L159">		final SName styleName = skinParam.getDiagramType().getStyleName();</span>
+<span class="fc" id="L137">		final SName styleName = skinParam.getDiagramType().getStyleName();</span>
 
-<span class="fc" id="L161">		final Style style = link.getStyleBuilder()</span>
-<span class="fc" id="L162">				.getMergedStyle(getDefaultStyleDefinitionArrow(link.getStereotype(), styleName));</span>
-<span class="fc" id="L163">		return style.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L139">		final Style style = link.getStyleBuilder()</span>
+<span class="fc" id="L140">				.getMergedStyle(getDefaultStyleDefinitionArrow(link.getStereotype(), styleName));</span>
+<span class="fc" id="L141">		return style.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
 	}
 
 	private HorizontalAlignment getMessageTextAlignment(DiagramType diagramType, ISkinParam skinParam) {
-<span class="nc bnc" id="L167" title="All 2 branches missed.">		if (diagramType == DiagramType.STATE)</span>
-<span class="nc" id="L168">			return skinParam.getHorizontalAlignment(AlignmentParam.stateMessageAlignment, null, false, null);</span>
+<span class="nc bnc" id="L145" title="All 2 branches missed.">		if (diagramType == DiagramType.STATE)</span>
+<span class="nc" id="L146">			return skinParam.getHorizontalAlignment(AlignmentParam.stateMessageAlignment, null, false, null);</span>
 
-<span class="nc" id="L170">		return skinParam.getDefaultTextAlignment(HorizontalAlignment.CENTER);</span>
+<span class="nc" id="L148">		return skinParam.getDefaultTextAlignment(HorizontalAlignment.CENTER);</span>
 	}
 
 	private TextBlock addVisibilityModifier(TextBlock block, Link link, ISkinParam skinParam) {
-<span class="nc" id="L174">		final VisibilityModifier visibilityModifier = link.getVisibilityModifier();</span>
-<span class="nc bnc" id="L175" title="All 2 branches missed.">		if (visibilityModifier != null) {</span>
-<span class="nc" id="L176">			final Rose rose = new Rose();</span>
-<span class="nc" id="L177">			final HColor fore = rose.getHtmlColor(skinParam, visibilityModifier.getForeground());</span>
-<span class="nc" id="L178">			TextBlock visibility = visibilityModifier.getUBlock(skinParam.classAttributeIconSize(), fore, null, false);</span>
-<span class="nc" id="L179">			visibility = TextBlockUtils.withMargin(visibility, 0, 1, 2, 0);</span>
-<span class="nc" id="L180">			block = TextBlockUtils.mergeLR(visibility, block, VerticalAlignment.CENTER);</span>
+<span class="nc" id="L152">		final VisibilityModifier visibilityModifier = link.getVisibilityModifier();</span>
+<span class="nc bnc" id="L153" title="All 2 branches missed.">		if (visibilityModifier != null) {</span>
+<span class="nc" id="L154">			final Rose rose = new Rose();</span>
+<span class="nc" id="L155">			final HColor fore = rose.getHtmlColor(skinParam, visibilityModifier.getForeground());</span>
+<span class="nc" id="L156">			TextBlock visibility = visibilityModifier.getUBlock(skinParam.classAttributeIconSize(), fore, null, false);</span>
+<span class="nc" id="L157">			visibility = TextBlockUtils.withMargin(visibility, 0, 1, 2, 0);</span>
+<span class="nc" id="L158">			block = TextBlockUtils.mergeLR(visibility, block, VerticalAlignment.CENTER);</span>
 		}
-<span class="nc" id="L182">		final double marginLabel = 1; // startUid.equalsId(endUid) ? 6 : 1;</span>
-<span class="nc" id="L183">		return TextBlockUtils.withMargin(block, marginLabel, marginLabel);</span>
+<span class="nc" id="L160">		final double marginLabel = 1; // startUid.equalsId(endUid) ? 6 : 1;</span>
+<span class="nc" id="L161">		return TextBlockUtils.withMargin(block, marginLabel, marginLabel);</span>
 	}
 
 	private LinkArrow getLinkArrow(Link link) {
-<span class="fc" id="L187">		return link.getLinkArrow();</span>
+<span class="fc" id="L165">		return link.getLinkArrow();</span>
 	}
 
 	private TextBlock getLabel(StringBounder stringBounder, Link link) {
-<span class="fc" id="L191">		ISkinParam skinParam = diagram.getSkinParam();</span>
-<span class="fc" id="L192">		final double marginLabel = 1; // startUid.equals(endUid) ? 6 : 1;</span>
+<span class="fc" id="L169">		ISkinParam skinParam = diagram.getSkinParam();</span>
+<span class="fc" id="L170">		final double marginLabel = 1; // startUid.equals(endUid) ? 6 : 1;</span>
 
 		// final FontConfiguration labelFont =
 		// style.getFontConfiguration(skinParam.getIHtmlColorSet());
 //		TextBlock labelOnly = link.getLabel().create(labelFont,
 //				skinParam.getDefaultTextAlignment(HorizontalAlignment.CENTER), skinParam);
 
-<span class="fc" id="L199">		final DiagramType type = skinParam.getDiagramType();</span>
-<span class="fc" id="L200">		final FontConfiguration font = getFontForLink(link, skinParam);</span>
+<span class="fc" id="L177">		final DiagramType type = skinParam.getDiagramType();</span>
+<span class="fc" id="L178">		final FontConfiguration font = getFontForLink(link, skinParam);</span>
 
 		TextBlock labelOnly;
 		// toto2
-<span class="pc bpc" id="L204" title="1 of 2 branches missed.">		if (Display.isNull(link.getLabel())) {</span>
-<span class="fc" id="L205">			labelOnly = TextBlockUtils.EMPTY_TEXT_BLOCK;</span>
-<span class="pc bpc" id="L206" title="1 of 2 branches missed.">			if (getLinkArrow(link) != LinkArrow.NONE_OR_SEVERAL) {</span>
+<span class="pc bpc" id="L182" title="1 of 2 branches missed.">		if (Display.isNull(link.getLabel())) {</span>
+<span class="fc" id="L183">			labelOnly = TextBlockUtils.EMPTY_TEXT_BLOCK;</span>
+<span class="pc bpc" id="L184" title="1 of 2 branches missed.">			if (getLinkArrow(link) != LinkArrow.NONE_OR_SEVERAL) {</span>
 				// labelOnly = StringWithArrow.addMagicArrow(labelOnly, this, font);
 			}
 
 		} else {
-<span class="nc" id="L211">			final HorizontalAlignment alignment = getMessageTextAlignment(type, skinParam);</span>
-<span class="nc" id="L212">			final boolean hasSeveralGuideLines = link.getLabel().hasSeveralGuideLines();</span>
+<span class="nc" id="L189">			final HorizontalAlignment alignment = getMessageTextAlignment(type, skinParam);</span>
+<span class="nc" id="L190">			final boolean hasSeveralGuideLines = link.getLabel().hasSeveralGuideLines();</span>
 			final TextBlock block;
 			// if (hasSeveralGuideLines)
 			// block = StringWithArrow.addSeveralMagicArrows(link.getLabel(), this, font,
 			// alignment, skinParam);
 			// else
-<span class="nc" id="L218">			final Style arrowStyle = link.getStyleBuilder().getMergedStyle(getDefaultStyleDefinitionArrow(</span>
-<span class="nc" id="L219">					link.getStereotype(), skinParam.getDiagramType().getStyleName()));</span>
-<span class="nc" id="L220">			final LineBreakStrategy styleWidth = arrowStyle.wrapWidth();</span>
-<span class="nc bnc" id="L221" title="All 2 branches missed.">			final LineBreakStrategy wrapWidth = styleWidth.getMaxWidth() &gt; 0 ? styleWidth : skinParam.maxMessageSize();</span>
-<span class="nc" id="L222">			block = link.getLabel().create0(font, alignment, skinParam, wrapWidth, CreoleMode.SIMPLE_LINE, null, null);</span>
+<span class="nc" id="L196">			final Style arrowStyle = link.getStyleBuilder().getMergedStyle(getDefaultStyleDefinitionArrow(</span>
+<span class="nc" id="L197">					link.getStereotype(), skinParam.getDiagramType().getStyleName()));</span>
+<span class="nc" id="L198">			final LineBreakStrategy styleWidth = arrowStyle.wrapWidth();</span>
+<span class="nc bnc" id="L199" title="All 2 branches missed.">			final LineBreakStrategy wrapWidth = styleWidth.getMaxWidth() &gt; 0 ? styleWidth : skinParam.maxMessageSize();</span>
+<span class="nc" id="L200">			block = link.getLabel().create0(font, alignment, skinParam, wrapWidth, CreoleMode.SIMPLE_LINE, null, null);</span>
 
-<span class="nc" id="L224">			labelOnly = addVisibilityModifier(block, link, skinParam);</span>
-<span class="nc bnc" id="L225" title="All 4 branches missed.">			if (getLinkArrow(link) != LinkArrow.NONE_OR_SEVERAL &amp;&amp; hasSeveralGuideLines == false) {</span>
+<span class="nc" id="L202">			labelOnly = addVisibilityModifier(block, link, skinParam);</span>
+<span class="nc bnc" id="L203" title="All 4 branches missed.">			if (getLinkArrow(link) != LinkArrow.NONE_OR_SEVERAL &amp;&amp; hasSeveralGuideLines == false) {</span>
 				// labelOnly = StringWithArrow.addMagicArrow(labelOnly, this, font);
 			}
 
 		}
 
-<span class="fc" id="L231">		final CucaNote note = link.getNote();</span>
-<span class="pc bpc" id="L232" title="1 of 2 branches missed.">		if (note == null) {</span>
-<span class="pc bpc" id="L233" title="1 of 2 branches missed.">			if (TextBlockUtils.isEmpty(labelOnly, stringBounder) == false)</span>
-<span class="nc" id="L234">				labelOnly = TextBlockUtils.withMargin(labelOnly, marginLabel, marginLabel);</span>
-<span class="fc" id="L235">			return labelOnly;</span>
+<span class="fc" id="L209">		final CucaNote note = link.getNote();</span>
+<span class="pc bpc" id="L210" title="1 of 2 branches missed.">		if (note == null) {</span>
+<span class="pc bpc" id="L211" title="1 of 2 branches missed.">			if (TextBlockUtils.isEmpty(labelOnly, stringBounder) == false)</span>
+<span class="nc" id="L212">				labelOnly = TextBlockUtils.withMargin(labelOnly, marginLabel, marginLabel);</span>
+<span class="fc" id="L213">			return labelOnly;</span>
 		}
-<span class="nc" id="L237">		final TextBlock noteOnly = new EntityImageNoteLink(note.getDisplay(), note.getColors(), skinParam,</span>
-<span class="nc" id="L238">				link.getStyleBuilder());</span>
+<span class="nc" id="L215">		final TextBlock noteOnly = new EntityImageNoteLink(note.getDisplay(), note.getColors(), skinParam,</span>
+<span class="nc" id="L216">				link.getStyleBuilder());</span>
 
-<span class="nc bnc" id="L240" title="All 2 branches missed.">		if (note.getPosition() == Position.LEFT)</span>
-<span class="nc" id="L241">			return TextBlockUtils.mergeLR(noteOnly, labelOnly, VerticalAlignment.CENTER);</span>
-<span class="nc bnc" id="L242" title="All 2 branches missed.">		else if (note.getPosition() == Position.RIGHT)</span>
-<span class="nc" id="L243">			return TextBlockUtils.mergeLR(labelOnly, noteOnly, VerticalAlignment.CENTER);</span>
-<span class="nc bnc" id="L244" title="All 2 branches missed.">		else if (note.getPosition() == Position.TOP)</span>
-<span class="nc" id="L245">			return TextBlockUtils.mergeTB(noteOnly, labelOnly, HorizontalAlignment.CENTER);</span>
+<span class="nc bnc" id="L218" title="All 2 branches missed.">		if (note.getPosition() == Position.LEFT)</span>
+<span class="nc" id="L219">			return TextBlockUtils.mergeLR(noteOnly, labelOnly, VerticalAlignment.CENTER);</span>
+<span class="nc bnc" id="L220" title="All 2 branches missed.">		else if (note.getPosition() == Position.RIGHT)</span>
+<span class="nc" id="L221">			return TextBlockUtils.mergeLR(labelOnly, noteOnly, VerticalAlignment.CENTER);</span>
+<span class="nc bnc" id="L222" title="All 2 branches missed.">		else if (note.getPosition() == Position.TOP)</span>
+<span class="nc" id="L223">			return TextBlockUtils.mergeTB(noteOnly, labelOnly, HorizontalAlignment.CENTER);</span>
 		else
-<span class="nc" id="L247">			return TextBlockUtils.mergeTB(labelOnly, noteOnly, HorizontalAlignment.CENTER);</span>
+<span class="nc" id="L225">			return TextBlockUtils.mergeTB(labelOnly, noteOnly, HorizontalAlignment.CENTER);</span>
 
 	}
 
 	private TextBlock getQuantifier(StringBounder stringBounder, Link link, int n) {
-<span class="nc bnc" id="L252" title="All 2 branches missed.">		final String tmp = n == 1 ? link.getQuantifier1() : link.getQuantifier2();</span>
-<span class="nc bnc" id="L253" title="All 2 branches missed.">		if (tmp == null)</span>
-<span class="nc" id="L254">			return null;</span>
+<span class="nc bnc" id="L230" title="All 2 branches missed.">		final String tmp = n == 1 ? link.getQuantifier1() : link.getQuantifier2();</span>
+<span class="nc bnc" id="L231" title="All 2 branches missed.">		if (tmp == null)</span>
+<span class="nc" id="L232">			return null;</span>
 
-<span class="nc" id="L256">		final ISkinParam skinParam = diagram.getSkinParam();</span>
-<span class="nc" id="L257">		final FontConfiguration labelFont = FontConfiguration.create(skinParam, FontParam.ARROW, null);</span>
-<span class="nc" id="L258">		final TextBlock label = Display.getWithNewlines(diagram.getPragma(), tmp).create(labelFont,</span>
-<span class="nc" id="L259">				skinParam.getDefaultTextAlignment(HorizontalAlignment.CENTER), skinParam);</span>
-<span class="nc bnc" id="L260" title="All 2 branches missed.">		if (TextBlockUtils.isEmpty(label, stringBounder))</span>
-<span class="nc" id="L261">			return null;</span>
+<span class="nc" id="L234">		final ISkinParam skinParam = diagram.getSkinParam();</span>
+<span class="nc" id="L235">		final FontConfiguration labelFont = FontConfiguration.create(skinParam, FontParam.ARROW, null);</span>
+<span class="nc" id="L236">		final TextBlock label = Display.getWithNewlines(diagram.getPragma(), tmp).create(labelFont,</span>
+<span class="nc" id="L237">				skinParam.getDefaultTextAlignment(HorizontalAlignment.CENTER), skinParam);</span>
+<span class="nc bnc" id="L238" title="All 2 branches missed.">		if (TextBlockUtils.isEmpty(label, stringBounder))</span>
+<span class="nc" id="L239">			return null;</span>
 
-<span class="nc" id="L263">		return label;</span>
+<span class="nc" id="L241">		return label;</span>
 	}
 
 	private TextBlock getRoleLabel(StringBounder stringBounder, Link link, int n) {
-<span class="nc bnc" id="L267" title="All 2 branches missed.">		final String role = n == 1 ? link.getRole1() : link.getRole2();</span>
-<span class="nc bnc" id="L268" title="All 2 branches missed.">		if (role == null)</span>
-<span class="nc" id="L269">			return null;</span>
+<span class="nc bnc" id="L245" title="All 2 branches missed.">		final String role = n == 1 ? link.getRole1() : link.getRole2();</span>
+<span class="nc bnc" id="L246" title="All 2 branches missed.">		if (role == null)</span>
+<span class="nc" id="L247">			return null;</span>
 
-<span class="nc" id="L271">		final ISkinParam skinParam = diagram.getSkinParam();</span>
-<span class="nc" id="L272">		final FontConfiguration labelFont = FontConfiguration.create(skinParam, FontParam.ARROW, null);</span>
-<span class="nc" id="L273">		final TextBlock label = RoleLabels.create(role, diagram.getPragma(), labelFont, skinParam);</span>
-<span class="nc bnc" id="L274" title="All 2 branches missed.">		if (TextBlockUtils.isEmpty(label, stringBounder))</span>
-<span class="nc" id="L275">			return null;</span>
+<span class="nc" id="L249">		final ISkinParam skinParam = diagram.getSkinParam();</span>
+<span class="nc" id="L250">		final FontConfiguration labelFont = FontConfiguration.create(skinParam, FontParam.ARROW, null);</span>
+<span class="nc" id="L251">		final TextBlock label = RoleLabels.create(role, diagram.getPragma(), labelFont, skinParam);</span>
+<span class="nc bnc" id="L252" title="All 2 branches missed.">		if (TextBlockUtils.isEmpty(label, stringBounder))</span>
+<span class="nc" id="L253">			return null;</span>
 
-<span class="nc" id="L277">		return label;</span>
+<span class="nc" id="L255">		return label;</span>
 	}
 
 	// Retrieve the real position of a node, depending on its parents
 	public static XPoint2D getPosition(ElkNode elkNode) {
-<span class="fc" id="L282">		final ElkNode parent = elkNode.getParent();</span>
+<span class="fc" id="L260">		final ElkNode parent = elkNode.getParent();</span>
 
-<span class="fc" id="L284">		final double x = elkNode.getX();</span>
-<span class="fc" id="L285">		final double y = elkNode.getY();</span>
+<span class="fc" id="L262">		final double x = elkNode.getX();</span>
+<span class="fc" id="L263">		final double y = elkNode.getY();</span>
 
 		// This nasty test checks that parent is &quot;root&quot;
-<span class="fc bfc" id="L288" title="All 4 branches covered.">		if (parent == null || parent.getLabels().size() == 0) {</span>
-<span class="fc" id="L289">			return new XPoint2D(x, y);</span>
+<span class="fc bfc" id="L266" title="All 4 branches covered.">		if (parent == null || parent.getLabels().size() == 0) {</span>
+<span class="fc" id="L267">			return new XPoint2D(x, y);</span>
 		}
 
 		// Right now, this is recursive
-<span class="fc" id="L293">		final XPoint2D parentPosition = getPosition(parent);</span>
-<span class="fc" id="L294">		return new XPoint2D(parentPosition.getX() + x, parentPosition.getY() + y);</span>
+<span class="fc" id="L271">		final XPoint2D parentPosition = getPosition(parent);</span>
+<span class="fc" id="L272">		return new XPoint2D(parentPosition.getX() + x, parentPosition.getY() + y);</span>
 
 	}
 
 	private Collection&lt;Entity&gt; getUnpackagedEntities() {
-<span class="fc" id="L299">		final List&lt;Entity&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L300" title="All 2 branches covered.">		for (Entity ent : diagram.leafs())</span>
-<span class="fc bfc" id="L301" title="All 2 branches covered.">			if (diagram.getRootGroup() == ent.getParentContainer())</span>
-<span class="fc" id="L302">				result.add(ent);</span>
+<span class="fc" id="L277">		final List&lt;Entity&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L278" title="All 2 branches covered.">		for (Entity ent : diagram.leafs())</span>
+<span class="fc bfc" id="L279" title="All 2 branches covered.">			if (diagram.getRootGroup() == ent.getParentContainer())</span>
+<span class="fc" id="L280">				result.add(ent);</span>
 
-<span class="fc" id="L304">		return result;</span>
+<span class="fc" id="L282">		return result;</span>
 	}
 
 	private ElkNode getElkNode(final Entity entity) {
-<span class="fc" id="L308">		ElkNode node = nodes.get(entity);</span>
-<span class="fc bfc" id="L309" title="All 2 branches covered.">		if (node == null)</span>
-<span class="fc" id="L310">			node = clusters.get(entity);</span>
+<span class="fc" id="L286">		ElkNode node = nodes.get(entity);</span>
+<span class="fc bfc" id="L287" title="All 2 branches covered.">		if (node == null)</span>
+<span class="fc" id="L288">			node = clusters.get(entity);</span>
 
-<span class="fc" id="L312">		return node;</span>
+<span class="fc" id="L290">		return node;</span>
 	}
 
 	private void printAllSubgroups(StringBounder stringBounder, ElkNode cluster, Entity group) {
-<span class="fc bfc" id="L316" title="All 2 branches covered.">		for (Entity g : diagram.getChildrenGroups(group)) {</span>
-<span class="pc bpc" id="L317" title="1 of 2 branches missed.">			if (g.isRemoved())</span>
-<span class="nc" id="L318">				continue;</span>
+<span class="fc bfc" id="L294" title="All 2 branches covered.">		for (Entity g : diagram.getChildrenGroups(group)) {</span>
+<span class="pc bpc" id="L295" title="1 of 2 branches missed.">			if (g.isRemoved())</span>
+<span class="nc" id="L296">				continue;</span>
 
-<span class="pc bpc" id="L320" title="3 of 4 branches missed.">			if (diagram.isEmpty(g) &amp;&amp; g.getGroupType() == GroupType.PACKAGE) {</span>
-<span class="nc" id="L321">				g.muteToType(LeafType.EMPTY_PACKAGE);</span>
-<span class="nc" id="L322">				this.prinEntity(stringBounder, g, cluster);</span>
+<span class="pc bpc" id="L298" title="3 of 4 branches missed.">			if (diagram.isEmpty(g) &amp;&amp; g.getGroupType() == GroupType.PACKAGE) {</span>
+<span class="nc" id="L299">				g.muteToType(LeafType.EMPTY_PACKAGE);</span>
+<span class="nc" id="L300">				this.prinEntity(stringBounder, g, cluster);</span>
 			} else {
 
 				// We create the &quot;cluster&quot; in ELK for this group
-<span class="fc" id="L326">				final ElkNode elkCluster = ElkGraphUtil.createNode(cluster);</span>
-<span class="fc" id="L327">				elkCluster.setProperty(CoreOptions.DIRECTION, Direction.DOWN);</span>
+<span class="fc" id="L304">				final ElkNode elkCluster = ElkGraphUtil.createNode(cluster);</span>
+<span class="fc" id="L305">				elkCluster.setProperty(CoreOptions.DIRECTION, Direction.DOWN);</span>
 
-<span class="fc" id="L329">				final ClusterHeader clusterHeader = new ClusterHeader(g, diagram, stringBounder);</span>
+<span class="fc" id="L307">				final ClusterHeader clusterHeader = new ClusterHeader(g, diagram, stringBounder);</span>
 
-<span class="fc" id="L331">				final int titleAndAttributeHeight = clusterHeader.getTitleAndAttributeHeight();</span>
+<span class="fc" id="L309">				final int titleAndAttributeHeight = clusterHeader.getTitleAndAttributeHeight();</span>
 
-<span class="fc" id="L333">				final double topPadding = Math.max(25, titleAndAttributeHeight) + 15;</span>
-<span class="fc" id="L334">				elkCluster.setProperty(CoreOptions.PADDING, new ElkPadding(topPadding, 15, 15, 15));</span>
+<span class="fc" id="L311">				final double topPadding = Math.max(25, titleAndAttributeHeight) + 15;</span>
+<span class="fc" id="L312">				elkCluster.setProperty(CoreOptions.PADDING, new ElkPadding(topPadding, 15, 15, 15));</span>
 
 				// Not sure this is usefull to put a label on a &quot;cluster&quot;
-<span class="fc" id="L337">				final ElkLabel label = ElkGraphUtil.createLabel(elkCluster);</span>
-<span class="fc" id="L338">				label.setText(&quot;C&quot;);</span>
+<span class="fc" id="L315">				final ElkLabel label = ElkGraphUtil.createLabel(elkCluster);</span>
+<span class="fc" id="L316">				label.setText(&quot;C&quot;);</span>
 				// We need it anyway to recurse up to the real &quot;root&quot;
 
-<span class="fc" id="L341">				this.clusters.put(g, elkCluster);</span>
-<span class="fc" id="L342">				this.printSingleGroup(stringBounder, g);</span>
+<span class="fc" id="L319">				this.clusters.put(g, elkCluster);</span>
+<span class="fc" id="L320">				this.printSingleGroup(stringBounder, g);</span>
 			}
-<span class="fc" id="L344">		}</span>
+<span class="fc" id="L322">		}</span>
 
-<span class="fc" id="L346">	}</span>
+<span class="fc" id="L324">	}</span>
 
 	private void printSingleGroup(StringBounder stringBounder, Entity g) {
-<span class="pc bpc" id="L349" title="1 of 2 branches missed.">		if (g.getGroupType() == GroupType.CONCURRENT_STATE)</span>
-<span class="nc" id="L350">			return;</span>
+<span class="pc bpc" id="L327" title="1 of 2 branches missed.">		if (g.getGroupType() == GroupType.CONCURRENT_STATE)</span>
+<span class="nc" id="L328">			return;</span>
 
-<span class="fc" id="L352">		this.printEntities(stringBounder, clusters.get(g), g.leafs());</span>
-<span class="fc" id="L353">		this.printAllSubgroups(stringBounder, clusters.get(g), g);</span>
-<span class="fc" id="L354">	}</span>
+<span class="fc" id="L330">		this.printEntities(stringBounder, clusters.get(g), g.leafs());</span>
+<span class="fc" id="L331">		this.printAllSubgroups(stringBounder, clusters.get(g), g);</span>
+<span class="fc" id="L332">	}</span>
 
 	private void printEntities(StringBounder stringBounder, ElkNode parent, Collection&lt;Entity&gt; entities) {
 		// Convert all &quot;leaf&quot; to ELK node
-<span class="fc bfc" id="L358" title="All 2 branches covered.">		for (Entity ent : entities) {</span>
-<span class="pc bpc" id="L359" title="1 of 2 branches missed.">			if (ent.isRemoved())</span>
-<span class="nc" id="L360">				continue;</span>
+<span class="fc bfc" id="L336" title="All 2 branches covered.">		for (Entity ent : entities) {</span>
+<span class="pc bpc" id="L337" title="1 of 2 branches missed.">			if (ent.isRemoved())</span>
+<span class="nc" id="L338">				continue;</span>
 
-<span class="fc" id="L362">			this.prinEntity(stringBounder, ent, parent);</span>
-<span class="fc" id="L363">		}</span>
-<span class="fc" id="L364">	}</span>
+<span class="fc" id="L340">			this.prinEntity(stringBounder, ent, parent);</span>
+<span class="fc" id="L341">		}</span>
+<span class="fc" id="L342">	}</span>
 
 	private void manageAllEdges(StringBounder stringBounder) {
 		// Convert all &quot;link&quot; to ELK edge
-<span class="fc bfc" id="L368" title="All 2 branches covered.">		for (final Link link : diagram.getLinks())</span>
-<span class="fc" id="L369">			this.manageSingleEdge(stringBounder, link);</span>
+<span class="fc bfc" id="L346" title="All 2 branches covered.">		for (final Link link : diagram.getLinks())</span>
+<span class="fc" id="L347">			this.manageSingleEdge(stringBounder, link);</span>
 
-<span class="fc" id="L371">	}</span>
+<span class="fc" id="L349">	}</span>
 
 	@DuplicateCode(reference = &quot;CucaDiagramFileMakerSmetana::printEntity&quot;)
 	private void prinEntity(StringBounder stringBounder, Entity ent, ElkNode parent) {
-<span class="fc" id="L375">		final IEntityImage image = printEntityInternal(ent);</span>
+<span class="fc" id="L353">		final IEntityImage image = printEntityInternal(ent);</span>
 
 		// Expected dimension of the node
-<span class="fc" id="L378">		final XDimension2D dimension = image.calculateDimension(stringBounder);</span>
+<span class="fc" id="L356">		final XDimension2D dimension = image.calculateDimension(stringBounder);</span>
 
-<span class="fc" id="L380">		final SvekNode node = getBibliotekon().createNode(ent, image, stringBounder);</span>
-<span class="fc" id="L381">		clusterManager.addNode(node);</span>
+<span class="fc" id="L358">		final SvekNode node = getBibliotekon().createNode(ent, image, stringBounder);</span>
+<span class="fc" id="L359">		clusterManager.addNode(node);</span>
 
 		// Here, we try to tell ELK to use this dimension as node dimension
-<span class="fc" id="L384">		final ElkNode elkNode = ElkGraphUtil.createNode(parent);</span>
-<span class="fc" id="L385">		elkNode.setDimensions(dimension.getWidth(), dimension.getHeight());</span>
+<span class="fc" id="L362">		final ElkNode elkNode = ElkGraphUtil.createNode(parent);</span>
+<span class="fc" id="L363">		elkNode.setDimensions(dimension.getWidth(), dimension.getHeight());</span>
 
 		// There is no real &quot;label&quot; here
 		// We just would like to force node dimension
-<span class="fc" id="L389">		final ElkLabel label = ElkGraphUtil.createLabel(elkNode);</span>
-<span class="fc" id="L390">		label.setText(&quot;X&quot;);</span>
+<span class="fc" id="L367">		final ElkLabel label = ElkGraphUtil.createLabel(elkNode);</span>
+<span class="fc" id="L368">		label.setText(&quot;X&quot;);</span>
 
 		// I don't know why we have to do this hack, but somebody has to fix it
-<span class="fc" id="L393">		final double VERY_STRANGE_OFFSET = 10;</span>
-<span class="fc" id="L394">		label.setDimensions(dimension.getWidth(), dimension.getHeight() - VERY_STRANGE_OFFSET);</span>
+<span class="fc" id="L371">		final double VERY_STRANGE_OFFSET = 10;</span>
+<span class="fc" id="L372">		label.setDimensions(dimension.getWidth(), dimension.getHeight() - VERY_STRANGE_OFFSET);</span>
 
 		// No idea of what we are doing here :-)
-<span class="fc" id="L397">		label.setProperty(CoreOptions.NODE_LABELS_PLACEMENT,</span>
-<span class="fc" id="L398">				EnumSet.of(NodeLabelPlacement.INSIDE, NodeLabelPlacement.H_CENTER, NodeLabelPlacement.V_CENTER));</span>
+<span class="fc" id="L375">		label.setProperty(CoreOptions.NODE_LABELS_PLACEMENT,</span>
+<span class="fc" id="L376">				EnumSet.of(NodeLabelPlacement.INSIDE, NodeLabelPlacement.H_CENTER, NodeLabelPlacement.V_CENTER));</span>
 
 		// This padding setting have no impact ?
 		// label.setProperty(CoreOptions.NODE_LABELS_PADDING, new ElkPadding(100.0));
@@ -408,94 +386,94 @@ public class CucaDiagramFileMakerElk extends CucaDiagramFileMaker {
 		// EnumSet.noneOf(SizeOptions.class));
 
 		// Let's store this
-<span class="fc" id="L411">		nodes.put(ent, elkNode);</span>
-<span class="fc" id="L412">	}</span>
+<span class="fc" id="L389">		nodes.put(ent, elkNode);</span>
+<span class="fc" id="L390">	}</span>
 
 	private void manageSingleEdge(StringBounder stringBounder, final Link link) {
-<span class="fc" id="L415">		final ElkNode node1 = getElkNode(link.getEntity1());</span>
-<span class="fc" id="L416">		final ElkNode node2 = getElkNode(link.getEntity2());</span>
+<span class="fc" id="L393">		final ElkNode node1 = getElkNode(link.getEntity1());</span>
+<span class="fc" id="L394">		final ElkNode node2 = getElkNode(link.getEntity2());</span>
 
-<span class="fc" id="L418">		final ElkEdge edge = ElkGraphUtil.createSimpleEdge(node1, node2);</span>
+<span class="fc" id="L396">		final ElkEdge edge = ElkGraphUtil.createSimpleEdge(node1, node2);</span>
 
-<span class="fc" id="L420">		final TextBlock labelLink = getLabel(stringBounder, link);</span>
-<span class="pc bpc" id="L421" title="1 of 2 branches missed.">		if (labelLink != null) {</span>
-<span class="fc" id="L422">			final ElkLabel edgeLabel = ElkGraphUtil.createLabel(edge);</span>
-<span class="fc" id="L423">			final XDimension2D dim = labelLink.calculateDimension(stringBounder);</span>
-<span class="fc" id="L424">			edgeLabel.setText(&quot;X&quot;);</span>
-<span class="fc" id="L425">			edgeLabel.setDimensions(dim.getWidth(), dim.getHeight());</span>
+<span class="fc" id="L398">		final TextBlock labelLink = getLabel(stringBounder, link);</span>
+<span class="pc bpc" id="L399" title="1 of 2 branches missed.">		if (labelLink != null) {</span>
+<span class="fc" id="L400">			final ElkLabel edgeLabel = ElkGraphUtil.createLabel(edge);</span>
+<span class="fc" id="L401">			final XDimension2D dim = labelLink.calculateDimension(stringBounder);</span>
+<span class="fc" id="L402">			edgeLabel.setText(&quot;X&quot;);</span>
+<span class="fc" id="L403">			edgeLabel.setDimensions(dim.getWidth(), dim.getHeight());</span>
 			// Duplicated, with qualifier, but who cares?
-<span class="fc" id="L427">			edge.setProperty(CoreOptions.EDGE_LABELS_INLINE, true);</span>
+<span class="fc" id="L405">			edge.setProperty(CoreOptions.EDGE_LABELS_INLINE, true);</span>
 			// edge.setProperty(CoreOptions.EDGE_TYPE, EdgeType.ASSOCIATION);
 		}
-<span class="pc bpc" id="L430" title="2 of 4 branches missed.">		if (link.getQuantifier1() != null || link.getRole1() != null) {</span>
-<span class="nc" id="L431">			final TextBlock q1 = getQuantifier(stringBounder, link, 1);</span>
-<span class="nc" id="L432">			final TextBlock r1 = getRoleLabel(stringBounder, link, 1);</span>
-<span class="nc bnc" id="L433" title="All 2 branches missed.">			final TextBlock forLayout = q1 != null ? q1 : r1;</span>
-<span class="nc" id="L434">			final ElkLabel edgeLabel = ElkGraphUtil.createLabel(edge);</span>
-<span class="nc" id="L435">			final XDimension2D dim = forLayout.calculateDimension(stringBounder);</span>
+<span class="pc bpc" id="L408" title="2 of 4 branches missed.">		if (link.getQuantifier1() != null || link.getRole1() != null) {</span>
+<span class="nc" id="L409">			final TextBlock q1 = getQuantifier(stringBounder, link, 1);</span>
+<span class="nc" id="L410">			final TextBlock r1 = getRoleLabel(stringBounder, link, 1);</span>
+<span class="nc bnc" id="L411" title="All 2 branches missed.">			final TextBlock forLayout = q1 != null ? q1 : r1;</span>
+<span class="nc" id="L412">			final ElkLabel edgeLabel = ElkGraphUtil.createLabel(edge);</span>
+<span class="nc" id="L413">			final XDimension2D dim = forLayout.calculateDimension(stringBounder);</span>
 			// Nasty trick, we store the kind of label in the text
-<span class="nc" id="L437">			edgeLabel.setText(&quot;1&quot;);</span>
-<span class="nc" id="L438">			edgeLabel.setDimensions(dim.getWidth(), dim.getHeight());</span>
-<span class="nc" id="L439">			edgeLabel.setProperty(CoreOptions.EDGE_LABELS_PLACEMENT, EdgeLabelPlacement.TAIL);</span>
+<span class="nc" id="L415">			edgeLabel.setText(&quot;1&quot;);</span>
+<span class="nc" id="L416">			edgeLabel.setDimensions(dim.getWidth(), dim.getHeight());</span>
+<span class="nc" id="L417">			edgeLabel.setProperty(CoreOptions.EDGE_LABELS_PLACEMENT, EdgeLabelPlacement.TAIL);</span>
 			// Duplicated, with main label, but who cares?
-<span class="nc" id="L441">			edge.setProperty(CoreOptions.EDGE_LABELS_INLINE, true);</span>
+<span class="nc" id="L419">			edge.setProperty(CoreOptions.EDGE_LABELS_INLINE, true);</span>
 			// edge.setProperty(CoreOptions.EDGE_TYPE, EdgeType.ASSOCIATION);
 		}
-<span class="pc bpc" id="L444" title="2 of 4 branches missed.">		if (link.getQuantifier2() != null || link.getRole2() != null) {</span>
-<span class="nc" id="L445">			final TextBlock q2 = getQuantifier(stringBounder, link, 2);</span>
-<span class="nc" id="L446">			final TextBlock r2 = getRoleLabel(stringBounder, link, 2);</span>
-<span class="nc bnc" id="L447" title="All 2 branches missed.">			final TextBlock forLayout = q2 != null ? q2 : r2;</span>
-<span class="nc" id="L448">			final ElkLabel edgeLabel = ElkGraphUtil.createLabel(edge);</span>
-<span class="nc" id="L449">			final XDimension2D dim = forLayout.calculateDimension(stringBounder);</span>
+<span class="pc bpc" id="L422" title="2 of 4 branches missed.">		if (link.getQuantifier2() != null || link.getRole2() != null) {</span>
+<span class="nc" id="L423">			final TextBlock q2 = getQuantifier(stringBounder, link, 2);</span>
+<span class="nc" id="L424">			final TextBlock r2 = getRoleLabel(stringBounder, link, 2);</span>
+<span class="nc bnc" id="L425" title="All 2 branches missed.">			final TextBlock forLayout = q2 != null ? q2 : r2;</span>
+<span class="nc" id="L426">			final ElkLabel edgeLabel = ElkGraphUtil.createLabel(edge);</span>
+<span class="nc" id="L427">			final XDimension2D dim = forLayout.calculateDimension(stringBounder);</span>
 			// Nasty trick, we store the kind of label in the text
-<span class="nc" id="L451">			edgeLabel.setText(&quot;2&quot;);</span>
-<span class="nc" id="L452">			edgeLabel.setDimensions(dim.getWidth(), dim.getHeight());</span>
-<span class="nc" id="L453">			edgeLabel.setProperty(CoreOptions.EDGE_LABELS_PLACEMENT, EdgeLabelPlacement.HEAD);</span>
+<span class="nc" id="L429">			edgeLabel.setText(&quot;2&quot;);</span>
+<span class="nc" id="L430">			edgeLabel.setDimensions(dim.getWidth(), dim.getHeight());</span>
+<span class="nc" id="L431">			edgeLabel.setProperty(CoreOptions.EDGE_LABELS_PLACEMENT, EdgeLabelPlacement.HEAD);</span>
 			// Duplicated, with main label, but who cares?
-<span class="nc" id="L455">			edge.setProperty(CoreOptions.EDGE_LABELS_INLINE, true);</span>
+<span class="nc" id="L433">			edge.setProperty(CoreOptions.EDGE_LABELS_INLINE, true);</span>
 			// edge.setProperty(CoreOptions.EDGE_TYPE, EdgeType.ASSOCIATION);
 		}
 
-<span class="fc" id="L459">		edges.put(link, edge);</span>
-<span class="fc" id="L460">	}</span>
+<span class="fc" id="L437">		edges.put(link, edge);</span>
+<span class="fc" id="L438">	}</span>
 
 	private IEntityImage printEntityInternal(Entity ent) {
-<span class="pc bpc" id="L463" title="1 of 2 branches missed.">		if (ent.isRemoved())</span>
-<span class="nc" id="L464">			throw new IllegalStateException();</span>
+<span class="pc bpc" id="L441" title="1 of 2 branches missed.">		if (ent.isRemoved())</span>
+<span class="nc" id="L442">			throw new IllegalStateException();</span>
 
-<span class="pc bpc" id="L466" title="1 of 2 branches missed.">		if (ent.getSvekImage() == null) {</span>
-<span class="fc" id="L467">			final ISkinParam skinParam = diagram.getSkinParam();</span>
-<span class="pc bpc" id="L468" title="1 of 2 branches missed.">			if (skinParam.sameClassWidth())</span>
-<span class="nc" id="L469">				System.err.println(&quot;NOT YET IMPLEMENTED&quot;);</span>
+<span class="pc bpc" id="L444" title="1 of 2 branches missed.">		if (ent.getSvekImage() == null) {</span>
+<span class="fc" id="L445">			final ISkinParam skinParam = diagram.getSkinParam();</span>
+<span class="pc bpc" id="L446" title="1 of 2 branches missed.">			if (skinParam.sameClassWidth())</span>
+<span class="nc" id="L447">				System.err.println(&quot;NOT YET IMPLEMENTED&quot;);</span>
 
-<span class="fc" id="L471">			return GeneralImageBuilder.createEntityImageBlock(ent, diagram.isHideEmptyDescriptionForState(), diagram,</span>
-<span class="fc" id="L472">					getBibliotekon(), null, diagram.getLinks());</span>
+<span class="fc" id="L449">			return GeneralImageBuilder.createEntityImageBlock(ent, diagram.isHideEmptyDescriptionForState(), diagram,</span>
+<span class="fc" id="L450">					getBibliotekon(), null, diagram.getLinks());</span>
 		}
-<span class="nc" id="L474">		return ent.getSvekImage();</span>
+<span class="nc" id="L452">		return ent.getSvekImage();</span>
 	}
 
 	@Override
 	public TextBlock getTextBlock(List&lt;String&gt; dotStrings, FileFormatOption fileFormatOption)
 			throws IOException, InterruptedException {
 
-<span class="fc" id="L481">		final ElkNode root = ElkGraphUtil.createGraph();</span>
-<span class="fc" id="L482">		root.setProperty(CoreOptions.DIRECTION, Direction.DOWN);</span>
-<span class="fc" id="L483">		root.setProperty(CoreOptions.HIERARCHY_HANDLING, HierarchyHandling.INCLUDE_CHILDREN);</span>
+<span class="fc" id="L459">		final ElkNode root = ElkGraphUtil.createGraph();</span>
+<span class="fc" id="L460">		root.setProperty(CoreOptions.DIRECTION, Direction.DOWN);</span>
+<span class="fc" id="L461">		root.setProperty(CoreOptions.HIERARCHY_HANDLING, HierarchyHandling.INCLUDE_CHILDREN);</span>
 
-<span class="fc" id="L485">		final StringBounder stringBounder = fileFormatOption.getDefaultStringBounder(diagram.getSkinParam(),</span>
-<span class="fc" id="L486">				diagram.getPragma());</span>
+<span class="fc" id="L463">		final StringBounder stringBounder = fileFormatOption.getDefaultStringBounder(diagram.getSkinParam(),</span>
+<span class="fc" id="L464">				diagram.getPragma());</span>
 
-<span class="fc" id="L488">		this.printAllSubgroups(stringBounder, root, diagram.getRootGroup());</span>
-<span class="fc" id="L489">		this.printEntities(stringBounder, root, getUnpackagedEntities());</span>
+<span class="fc" id="L466">		this.printAllSubgroups(stringBounder, root, diagram.getRootGroup());</span>
+<span class="fc" id="L467">		this.printEntities(stringBounder, root, getUnpackagedEntities());</span>
 
-<span class="fc" id="L491">		this.manageAllEdges(stringBounder);</span>
+<span class="fc" id="L469">		this.manageAllEdges(stringBounder);</span>
 
-<span class="fc" id="L493">		new RecursiveGraphLayoutEngine().layout(root, new NullElkProgressMonitor());</span>
+<span class="fc" id="L471">		new RecursiveGraphLayoutEngine().layout(root, new NullElkProgressMonitor());</span>
 
-<span class="fc" id="L495">		final MinMax minMax = TextBlockUtils.getMinMax(</span>
+<span class="fc" id="L473">		final MinMax minMax = TextBlockUtils.getMinMax(</span>
 				new MyElkDrawing(clusterManager, diagram, null, clusters, edges, nodes), stringBounder, false);
 
-<span class="fc" id="L498">		return new MyElkDrawing(clusterManager, diagram, minMax, clusters, edges, nodes);</span>
+<span class="fc" id="L476">		return new MyElkDrawing(clusterManager, diagram, minMax, clusters, edges, nodes);</span>
 	}
 
 }

@@ -4661,7 +4661,7 @@ Stats:
     Abstract Classes: 0
 
     Ca: 0
-    Ce: 29
+    Ce: 30
 
     A: 0
     I: 1
@@ -4684,12 +4684,6 @@ Depends Upon:
     net.sourceforge.plantuml.abel
     net.sourceforge.plantuml.core
     net.sourceforge.plantuml.decoration.symbol
-    net.sourceforge.plantuml.elk.proxy.core
-    net.sourceforge.plantuml.elk.proxy.core.math
-    net.sourceforge.plantuml.elk.proxy.core.options
-    net.sourceforge.plantuml.elk.proxy.core.util
-    net.sourceforge.plantuml.elk.proxy.graph
-    net.sourceforge.plantuml.elk.proxy.graph.util
     net.sourceforge.plantuml.klimt
     net.sourceforge.plantuml.klimt.color
     net.sourceforge.plantuml.klimt.creole
@@ -4705,229 +4699,16 @@ Depends Upon:
     net.sourceforge.plantuml.svek
     net.sourceforge.plantuml.svek.image
     net.sourceforge.plantuml.utils
+    org.eclipse.elk.core
+    org.eclipse.elk.core.math
+    org.eclipse.elk.core.options
+    org.eclipse.elk.core.util
+    org.eclipse.elk.graph
+    org.eclipse.elk.graph.util
+    org.eclipse.emf.common.util
 
 Used By:
     Not used by any packages.
-
---------------------------------------------------
-- Package: net.sourceforge.plantuml.elk.proxy
---------------------------------------------------
-
-Stats:
-    Total Classes: 2
-    Concrete Classes: 1
-    Abstract Classes: 1
-
-    Ca: 6
-    Ce: 3
-
-    A: 0.5
-    I: 0.33
-    D: 0.17
-
-Abstract Classes:
-    net.sourceforge.plantuml.elk.proxy.ElkObjectProxy
-
-Concrete Classes:
-    net.sourceforge.plantuml.elk.proxy.Reflect
-
-Depends Upon:
-    java.lang
-    java.lang.reflect
-    net.sourceforge.plantuml.log
-
-Used By:
-    net.sourceforge.plantuml.elk.proxy.core
-    net.sourceforge.plantuml.elk.proxy.core.math
-    net.sourceforge.plantuml.elk.proxy.core.options
-    net.sourceforge.plantuml.elk.proxy.core.util
-    net.sourceforge.plantuml.elk.proxy.graph
-    net.sourceforge.plantuml.elk.proxy.graph.util
-
---------------------------------------------------
-- Package: net.sourceforge.plantuml.elk.proxy.core
---------------------------------------------------
-
-Stats:
-    Total Classes: 1
-    Concrete Classes: 1
-    Abstract Classes: 0
-
-    Ca: 1
-    Ce: 4
-
-    A: 0
-    I: 0.8
-    D: 0.2
-
-Abstract Classes:
-
-Concrete Classes:
-    net.sourceforge.plantuml.elk.proxy.core.RecursiveGraphLayoutEngine
-
-Depends Upon:
-    java.lang
-    net.sourceforge.plantuml.elk.proxy
-    net.sourceforge.plantuml.elk.proxy.core.util
-    net.sourceforge.plantuml.elk.proxy.graph
-
-Used By:
-    net.sourceforge.plantuml.elk
-
---------------------------------------------------
-- Package: net.sourceforge.plantuml.elk.proxy.core.math
---------------------------------------------------
-
-Stats:
-    Total Classes: 1
-    Concrete Classes: 1
-    Abstract Classes: 0
-
-    Ca: 1
-    Ce: 2
-
-    A: 0
-    I: 0.67
-    D: 0.33
-
-Abstract Classes:
-
-Concrete Classes:
-    net.sourceforge.plantuml.elk.proxy.core.math.ElkPadding
-
-Depends Upon:
-    java.lang
-    net.sourceforge.plantuml.elk.proxy
-
-Used By:
-    net.sourceforge.plantuml.elk
-
---------------------------------------------------
-- Package: net.sourceforge.plantuml.elk.proxy.core.options
---------------------------------------------------
-
-Stats:
-    Total Classes: 6
-    Concrete Classes: 6
-    Abstract Classes: 0
-
-    Ca: 1
-    Ce: 2
-
-    A: 0
-    I: 0.67
-    D: 0.33
-
-Abstract Classes:
-
-Concrete Classes:
-    net.sourceforge.plantuml.elk.proxy.core.options.CoreOptions
-    net.sourceforge.plantuml.elk.proxy.core.options.Direction
-    net.sourceforge.plantuml.elk.proxy.core.options.EdgeLabelPlacement
-    net.sourceforge.plantuml.elk.proxy.core.options.HierarchyHandling
-    net.sourceforge.plantuml.elk.proxy.core.options.NodeLabelPlacement
-    net.sourceforge.plantuml.elk.proxy.core.options.SizeConstraint
-
-Depends Upon:
-    java.lang
-    net.sourceforge.plantuml.elk.proxy
-
-Used By:
-    net.sourceforge.plantuml.elk
-
---------------------------------------------------
-- Package: net.sourceforge.plantuml.elk.proxy.core.util
---------------------------------------------------
-
-Stats:
-    Total Classes: 1
-    Concrete Classes: 1
-    Abstract Classes: 0
-
-    Ca: 2
-    Ce: 2
-
-    A: 0
-    I: 0.5
-    D: 0.5
-
-Abstract Classes:
-
-Concrete Classes:
-    net.sourceforge.plantuml.elk.proxy.core.util.NullElkProgressMonitor
-
-Depends Upon:
-    java.lang
-    net.sourceforge.plantuml.elk.proxy
-
-Used By:
-    net.sourceforge.plantuml.elk
-    net.sourceforge.plantuml.elk.proxy.core
-
---------------------------------------------------
-- Package: net.sourceforge.plantuml.elk.proxy.graph
---------------------------------------------------
-
-Stats:
-    Total Classes: 6
-    Concrete Classes: 6
-    Abstract Classes: 0
-
-    Ca: 3
-    Ce: 3
-
-    A: 0
-    I: 0.5
-    D: 0.5
-
-Abstract Classes:
-
-Concrete Classes:
-    net.sourceforge.plantuml.elk.proxy.graph.ElkBendPoint
-    net.sourceforge.plantuml.elk.proxy.graph.ElkEdge
-    net.sourceforge.plantuml.elk.proxy.graph.ElkEdgeSection
-    net.sourceforge.plantuml.elk.proxy.graph.ElkLabel
-    net.sourceforge.plantuml.elk.proxy.graph.ElkNode
-    net.sourceforge.plantuml.elk.proxy.graph.ElkWithProperty
-
-Depends Upon:
-    java.lang
-    java.util
-    net.sourceforge.plantuml.elk.proxy
-
-Used By:
-    net.sourceforge.plantuml.elk
-    net.sourceforge.plantuml.elk.proxy.core
-    net.sourceforge.plantuml.elk.proxy.graph.util
-
---------------------------------------------------
-- Package: net.sourceforge.plantuml.elk.proxy.graph.util
---------------------------------------------------
-
-Stats:
-    Total Classes: 1
-    Concrete Classes: 1
-    Abstract Classes: 0
-
-    Ca: 1
-    Ce: 3
-
-    A: 0
-    I: 0.75
-    D: 0.25
-
-Abstract Classes:
-
-Concrete Classes:
-    net.sourceforge.plantuml.elk.proxy.graph.util.ElkGraphUtil
-
-Depends Upon:
-    java.lang
-    net.sourceforge.plantuml.elk.proxy
-    net.sourceforge.plantuml.elk.proxy.graph
-
-Used By:
-    net.sourceforge.plantuml.elk
 
 --------------------------------------------------
 - Package: net.sourceforge.plantuml.emoji
@@ -8457,7 +8238,7 @@ Stats:
     Concrete Classes: 2
     Abstract Classes: 0
 
-    Ca: 23
+    Ca: 22
     Ce: 4
 
     A: 0
@@ -8479,7 +8260,6 @@ Depends Upon:
 Used By:
     net.sourceforge.plantuml.code
     net.sourceforge.plantuml.dot
-    net.sourceforge.plantuml.elk.proxy
     net.sourceforge.plantuml.gantt
     net.sourceforge.plantuml.graphml
     net.sourceforge.plantuml.hcl
@@ -13735,6 +13515,41 @@ Used By:
     net.sourceforge.plantuml.code
 
 --------------------------------------------------
+- Package: org.eclipse.elk.core
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: org.eclipse.elk.core.math
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: org.eclipse.elk.core.options
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: org.eclipse.elk.core.util
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: org.eclipse.elk.graph
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: org.eclipse.elk.graph.util
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
+- Package: org.eclipse.emf.common.util
+--------------------------------------------------
+No stats available: package referenced, but not analyzed.
+
+--------------------------------------------------
 - Package: org.openpdf.text
 --------------------------------------------------
 
@@ -16275,9 +16090,9 @@ java.awt.font,0,0,3,0,0,0,1,1
 java.awt.geom,0,0,6,0,0,0,1,1
 java.awt.image,0,0,13,0,0,0,1,1
 java.io,0,0,85,0,0,0,1,1
-java.lang,0,0,255,0,0,0,1,1
+java.lang,0,0,248,0,0,0,1,1
 java.lang.annotation,0,0,5,0,0,0,1,1
-java.lang.reflect,0,0,3,0,0,0,1,1
+java.lang.reflect,0,0,2,0,0,0,1,1
 java.math,0,0,6,0,0,0,1,1
 java.net,0,0,6,0,0,0,1,1
 java.nio,0,0,1,0,0,0,1,1
@@ -16288,7 +16103,7 @@ java.security.spec,0,0,2,0,0,0,1,1
 java.text,0,0,5,0,0,0,1,1
 java.time,0,0,12,0,0,0,1,1
 java.time.temporal,0,0,2,0,0,0,1,1
-java.util,0,0,199,0,0,0,1,1
+java.util,0,0,198,0,0,0,1,1
 java.util.concurrent,0,0,8,0,0,0,1,1
 java.util.concurrent.atomic,0,0,5,0,0,0,1,1
 java.util.function,0,0,3,0,0,0,1,1
@@ -16371,14 +16186,7 @@ net.sourceforge.plantuml.donors,3,0,0,13,0,1,0,1
 net.sourceforge.plantuml.dot,18,3,5,30,0.17,0.86,0.02,1
 net.sourceforge.plantuml.ebnf,26,1,2,19,0.04,0.9,0.06,1
 net.sourceforge.plantuml.eggs,8,0,2,20,0,0.91,0.09,1
-net.sourceforge.plantuml.elk,4,0,0,29,0,1,0,1
-net.sourceforge.plantuml.elk.proxy,2,1,6,3,0.5,0.33,0.17,1
-net.sourceforge.plantuml.elk.proxy.core,1,0,1,4,0,0.8,0.2,1
-net.sourceforge.plantuml.elk.proxy.core.math,1,0,1,2,0,0.67,0.33,1
-net.sourceforge.plantuml.elk.proxy.core.options,6,0,1,2,0,0.67,0.33,1
-net.sourceforge.plantuml.elk.proxy.core.util,1,0,2,2,0,0.5,0.5,1
-net.sourceforge.plantuml.elk.proxy.graph,6,0,3,3,0,0.5,0.5,1
-net.sourceforge.plantuml.elk.proxy.graph.util,1,0,1,3,0,0.75,0.25,1
+net.sourceforge.plantuml.elk,4,0,0,30,0,1,0,1
 net.sourceforge.plantuml.emoji,5,1,2,13,0.2,0.87,0.07,1
 net.sourceforge.plantuml.emoji.data,1,0,0,1,0,1,0,1
 net.sourceforge.plantuml.error,3,0,6,8,0,0.57,0.43,1
@@ -16437,7 +16245,7 @@ net.sourceforge.plantuml.klimt.geom,35,6,96,9,0.17,0.09,0.74,1
 net.sourceforge.plantuml.klimt.shape,41,3,89,16,0.07,0.15,0.77,1
 net.sourceforge.plantuml.klimt.sprite,18,2,13,25,0.11,0.66,0.23,1
 net.sourceforge.plantuml.licensing,7,0,0,5,0,1,0,1
-net.sourceforge.plantuml.log,2,0,23,4,0,0.15,0.85,1
+net.sourceforge.plantuml.log,2,0,22,4,0,0.15,0.85,1
 net.sourceforge.plantuml.math,20,3,4,20,0.15,0.83,0.02,1
 net.sourceforge.plantuml.mcp,3,0,0,9,0,1,0,1
 net.sourceforge.plantuml.mda,2,0,1,5,0,0.83,0.17,1
@@ -16532,6 +16340,13 @@ net.sourceforge.plantuml.xmlsc,2,0,0,17,0,1,0,1
 net.sourceforge.plantuml.yaml,2,0,2,17,0,0.89,0.11,1
 net.sourceforge.plantuml.yaml.parser,7,0,1,3,0,0.75,0.25,1
 net.sourceforge.plantuml.zopfli,19,0,1,2,0,0.67,0.33,1
+org.eclipse.elk.core,0,0,1,0,0,0,1,1
+org.eclipse.elk.core.math,0,0,1,0,0,0,1,1
+org.eclipse.elk.core.options,0,0,1,0,0,0,1,1
+org.eclipse.elk.core.util,0,0,1,0,0,0,1,1
+org.eclipse.elk.graph,0,0,1,0,0,0,1,1
+org.eclipse.elk.graph.util,0,0,1,0,0,0,1,1
+org.eclipse.emf.common.util,0,0,1,0,0,0,1,1
 org.openpdf.text,13,5,2,7,0.38,0.78,0.16,1
 org.openpdf.text.error_messages,0,0,2,0,0,0,1,1
 org.openpdf.text.exceptions,1,0,1,1,0,0.5,0.5,1

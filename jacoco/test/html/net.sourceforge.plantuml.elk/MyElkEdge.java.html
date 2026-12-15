@@ -47,28 +47,10 @@ import net.sourceforge.plantuml.annotation.DuplicateCode;
 import net.sourceforge.plantuml.decoration.LinkDecor;
 import net.sourceforge.plantuml.decoration.LinkType;
 
-/*
- * You can choose between real &quot;org.eclipse.elk...&quot; classes or proxied &quot;net.sourceforge.plantuml.elk.proxy...&quot;
- *
- * Using proxied classes allows to compile PlantUML without having ELK available on the classpath.
- * Since GraphViz is the default layout engine up to now, we do not want to enforce the use of ELK just for compilation.
- * (for people not using maven)
- *
- * If you are debugging, you should probably switch to &quot;org.eclipse.elk...&quot; classes
- *
- */
-
-/*
 import org.eclipse.elk.graph.ElkBendPoint;
 import org.eclipse.elk.graph.ElkEdge;
 import org.eclipse.elk.graph.ElkEdgeSection;
 import org.eclipse.elk.graph.ElkLabel;
-*/
-
-import net.sourceforge.plantuml.elk.proxy.graph.ElkBendPoint;
-import net.sourceforge.plantuml.elk.proxy.graph.ElkEdge;
-import net.sourceforge.plantuml.elk.proxy.graph.ElkEdgeSection;
-import net.sourceforge.plantuml.elk.proxy.graph.ElkLabel;
 import net.sourceforge.plantuml.klimt.UStroke;
 import net.sourceforge.plantuml.klimt.UTranslate;
 import net.sourceforge.plantuml.klimt.color.ColorType;
@@ -119,205 +101,205 @@ public class MyElkEdge implements UDrawable {
 	public MyElkEdge(CucaDiagram diagram, SName styleName, Link link, ElkEdge edge, TextBlock centerLabel,
 			TextBlock tailLabel, TextBlock headLabel, TextBlock tailRole, TextBlock headRole,
 			double magicY2, Map&lt;Entity, MyElkCluster&gt; elkClusters,
-<span class="fc" id="L122">			UTranslate translate, Map&lt;Entity, IEntityImage&gt; nodeImages) {</span>
-<span class="fc" id="L123">		this.link = link;</span>
-<span class="fc" id="L124">		this.edge = edge;</span>
-<span class="fc" id="L125">		this.translate = translate;</span>
-<span class="fc" id="L126">		this.nodeImages = nodeImages;</span>
+<span class="fc" id="L104">			UTranslate translate, Map&lt;Entity, IEntityImage&gt; nodeImages) {</span>
+<span class="fc" id="L105">		this.link = link;</span>
+<span class="fc" id="L106">		this.edge = edge;</span>
+<span class="fc" id="L107">		this.translate = translate;</span>
+<span class="fc" id="L108">		this.nodeImages = nodeImages;</span>
 
-<span class="fc" id="L128">		this.diagram = diagram;</span>
-<span class="fc" id="L129">		this.centerLabel = centerLabel;</span>
-<span class="fc" id="L130">		this.tailLabel = tailLabel;</span>
-<span class="fc" id="L131">		this.headLabel = headLabel;</span>
-<span class="fc" id="L132">		this.tailRole = tailRole;</span>
-<span class="fc" id="L133">		this.headRole = headRole;</span>
-<span class="fc" id="L134">		this.styleName = styleName;</span>
-<span class="fc" id="L135">		this.magicY2 = magicY2;</span>
-<span class="fc" id="L136">		this.elkClusters = elkClusters;</span>
+<span class="fc" id="L110">		this.diagram = diagram;</span>
+<span class="fc" id="L111">		this.centerLabel = centerLabel;</span>
+<span class="fc" id="L112">		this.tailLabel = tailLabel;</span>
+<span class="fc" id="L113">		this.headLabel = headLabel;</span>
+<span class="fc" id="L114">		this.tailRole = tailRole;</span>
+<span class="fc" id="L115">		this.headRole = headRole;</span>
+<span class="fc" id="L116">		this.styleName = styleName;</span>
+<span class="fc" id="L117">		this.magicY2 = magicY2;</span>
+<span class="fc" id="L118">		this.elkClusters = elkClusters;</span>
 
-<span class="fc" id="L138">	}</span>
+<span class="fc" id="L120">	}</span>
 
 	private Style getStyle() {
-<span class="fc" id="L141">		final StyleQuery result = StyleQueries.ARROW.add(diagram.getDiagramType().getStyleName())</span>
-<span class="fc" id="L142">				.withStereotype(link.getStereotype());</span>
-<span class="fc" id="L143">		return diagram.getSkinParam().getCurrentStyleBuilder().getMergedStyle(result);</span>
+<span class="fc" id="L123">		final StyleQuery result = StyleQueries.ARROW.add(diagram.getDiagramType().getStyleName())</span>
+<span class="fc" id="L124">				.withStereotype(link.getStereotype());</span>
+<span class="fc" id="L125">		return diagram.getSkinParam().getCurrentStyleBuilder().getMergedStyle(result);</span>
 	}
 
 	@DuplicateCode(reference = &quot;SvekEdge&quot;)
 	public void drawU(UGraphic ug) {
 
-<span class="pc bpc" id="L149" title="1 of 2 branches missed.">		if (link.isHidden())</span>
-<span class="nc" id="L150">			return;</span>
+<span class="pc bpc" id="L131" title="1 of 2 branches missed.">		if (link.isHidden())</span>
+<span class="nc" id="L132">			return;</span>
 
-<span class="fc" id="L152">		ug = ug.apply(translate);</span>
-<span class="fc" id="L153">		UGraphic ugOrig = ug;</span>
+<span class="fc" id="L134">		ug = ug.apply(translate);</span>
+<span class="fc" id="L135">		UGraphic ugOrig = ug;</span>
 
-<span class="fc" id="L155">		final ISkinParam skinParam = diagram.getSkinParam();</span>
-<span class="fc" id="L156">		final Style styleLine = getStyle();</span>
+<span class="fc" id="L137">		final ISkinParam skinParam = diagram.getSkinParam();</span>
+<span class="fc" id="L138">		final Style styleLine = getStyle();</span>
 
-<span class="fc" id="L158">		HColor color = styleLine.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L140">		HColor color = styleLine.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());</span>
 
-<span class="pc bpc" id="L160" title="1 of 2 branches missed.">		if (this.link.getColors() != null) {</span>
-<span class="fc" id="L161">			final HColor newColor = this.link.getColors().getColor(ColorType.ARROW, ColorType.LINE);</span>
-<span class="pc bpc" id="L162" title="1 of 2 branches missed.">			if (newColor != null)</span>
-<span class="nc" id="L163">				color = newColor;</span>
-<span class="pc bnc" id="L164" title="All 2 branches missed.">		} else if (this.link.getSpecificColor() != null) {</span>
-<span class="nc" id="L165">			color = this.link.getSpecificColor();</span>
+<span class="pc bpc" id="L142" title="1 of 2 branches missed.">		if (this.link.getColors() != null) {</span>
+<span class="fc" id="L143">			final HColor newColor = this.link.getColors().getColor(ColorType.ARROW, ColorType.LINE);</span>
+<span class="pc bpc" id="L144" title="1 of 2 branches missed.">			if (newColor != null)</span>
+<span class="nc" id="L145">				color = newColor;</span>
+<span class="pc bnc" id="L146" title="All 2 branches missed.">		} else if (this.link.getSpecificColor() != null) {</span>
+<span class="nc" id="L147">			color = this.link.getSpecificColor();</span>
 		}
 
-<span class="fc" id="L168">		final LinkType linkType = link.getType();</span>
-<span class="fc" id="L169">		final UStroke suggestedStroke = styleLine.getStroke();</span>
-<span class="fc" id="L170">		final UStroke defaultThickness = diagram.getSkinParam().getThickness(LineParam.arrow, null);</span>
+<span class="fc" id="L150">		final LinkType linkType = link.getType();</span>
+<span class="fc" id="L151">		final UStroke suggestedStroke = styleLine.getStroke();</span>
+<span class="fc" id="L152">		final UStroke defaultThickness = diagram.getSkinParam().getThickness(LineParam.arrow, null);</span>
 
 		UStroke stroke;
-<span class="pc bpc" id="L173" title="2 of 4 branches missed.">		if (suggestedStroke == null || linkType.getStyle().isNormal() == false)</span>
-<span class="nc" id="L174">			stroke = linkType.getStroke3(defaultThickness);</span>
+<span class="pc bpc" id="L155" title="2 of 4 branches missed.">		if (suggestedStroke == null || linkType.getStyle().isNormal() == false)</span>
+<span class="nc" id="L156">			stroke = linkType.getStroke3(defaultThickness);</span>
 		else
-<span class="fc" id="L176">			stroke = linkType.getStroke3(suggestedStroke);</span>
+<span class="fc" id="L158">			stroke = linkType.getStroke3(suggestedStroke);</span>
 
-<span class="pc bpc" id="L178" title="2 of 4 branches missed.">		if (link.getColors() != null &amp;&amp; link.getColors().getSpecificLineStroke() != null)</span>
-<span class="nc" id="L179">			stroke = link.getColors().getSpecificLineStroke();</span>
+<span class="pc bpc" id="L160" title="2 of 4 branches missed.">		if (link.getColors() != null &amp;&amp; link.getColors().getSpecificLineStroke() != null)</span>
+<span class="nc" id="L161">			stroke = link.getColors().getSpecificLineStroke();</span>
 
-<span class="fc" id="L181">		final MyElkCluster elkCluster1 = elkClusters.get(link.getEntity1());</span>
-<span class="fc" id="L182">		final MyElkCluster elkCluster2 = elkClusters.get(link.getEntity2());</span>
-<span class="fc" id="L183">		final IEntityImage elkNode1 = nodeImages.get(link.getEntity1());</span>
-<span class="fc" id="L184">		final IEntityImage elkNode2 = nodeImages.get(link.getEntity2());</span>
-<span class="fc" id="L185">		MagneticBorder magneticBorder1 = new MagneticBorderNone();</span>
-<span class="fc" id="L186">		MagneticBorder magneticBorder2 = new MagneticBorderNone();</span>
-<span class="fc bfc" id="L187" title="All 2 branches covered.">		if (elkNode1 != null)</span>
-<span class="fc" id="L188">			magneticBorder1 = elkNode1.getMagneticBorder();</span>
-<span class="pc bpc" id="L189" title="1 of 2 branches missed.">		else if (elkCluster1 != null)</span>
-<span class="fc" id="L190">			magneticBorder1 = elkCluster1.getMagneticBorder(ug.getStringBounder());</span>
+<span class="fc" id="L163">		final MyElkCluster elkCluster1 = elkClusters.get(link.getEntity1());</span>
+<span class="fc" id="L164">		final MyElkCluster elkCluster2 = elkClusters.get(link.getEntity2());</span>
+<span class="fc" id="L165">		final IEntityImage elkNode1 = nodeImages.get(link.getEntity1());</span>
+<span class="fc" id="L166">		final IEntityImage elkNode2 = nodeImages.get(link.getEntity2());</span>
+<span class="fc" id="L167">		MagneticBorder magneticBorder1 = new MagneticBorderNone();</span>
+<span class="fc" id="L168">		MagneticBorder magneticBorder2 = new MagneticBorderNone();</span>
+<span class="fc bfc" id="L169" title="All 2 branches covered.">		if (elkNode1 != null)</span>
+<span class="fc" id="L170">			magneticBorder1 = elkNode1.getMagneticBorder();</span>
+<span class="pc bpc" id="L171" title="1 of 2 branches missed.">		else if (elkCluster1 != null)</span>
+<span class="fc" id="L172">			magneticBorder1 = elkCluster1.getMagneticBorder(ug.getStringBounder());</span>
 
-<span class="pc bpc" id="L192" title="1 of 2 branches missed.">		if (elkNode2 != null)</span>
-<span class="fc" id="L193">			magneticBorder2 = elkNode2.getMagneticBorder();</span>
-<span class="pc bpc" id="L194" title="1 of 2 branches missed.">		if (elkCluster2 != null)</span>
-<span class="nc" id="L195">			magneticBorder2 = elkCluster2.getMagneticBorder(ug.getStringBounder());</span>
+<span class="pc bpc" id="L174" title="1 of 2 branches missed.">		if (elkNode2 != null)</span>
+<span class="fc" id="L175">			magneticBorder2 = elkNode2.getMagneticBorder();</span>
+<span class="pc bpc" id="L176" title="1 of 2 branches missed.">		if (elkCluster2 != null)</span>
+<span class="nc" id="L177">			magneticBorder2 = elkCluster2.getMagneticBorder(ug.getStringBounder());</span>
 
-<span class="fc" id="L197">		ug = ug.apply(stroke).apply(color);</span>
+<span class="fc" id="L179">		ug = ug.apply(stroke).apply(color);</span>
 
-<span class="fc" id="L199">		final List&lt;ElkEdgeSection&gt; sections = edge.getSections();</span>
-<span class="pc bpc" id="L200" title="1 of 2 branches missed.">		if (sections.size() == 0) {</span>
-<span class="nc" id="L201">			System.err.println(&quot;Strange: no section?&quot;);</span>
-<span class="nc" id="L202">			System.err.println(&quot;Maybe a 'Long hierarchical edge' &quot; + edge.isHierarchical());</span>
-<span class="nc" id="L203">			return;</span>
+<span class="fc" id="L181">		final List&lt;ElkEdgeSection&gt; sections = edge.getSections();</span>
+<span class="pc bpc" id="L182" title="1 of 2 branches missed.">		if (sections.size() == 0) {</span>
+<span class="nc" id="L183">			System.err.println(&quot;Strange: no section?&quot;);</span>
+<span class="nc" id="L184">			System.err.println(&quot;Maybe a 'Long hierarchical edge' &quot; + edge.isHierarchical());</span>
+<span class="nc" id="L185">			return;</span>
 		} else {
-<span class="fc" id="L205">			drawSections(ug, sections, magneticBorder1, magneticBorder2);</span>
+<span class="fc" id="L187">			drawSections(ug, sections, magneticBorder1, magneticBorder2);</span>
 		}
 
-<span class="fc" id="L208">		final UDrawable extremityFactory1 = getDecors(link.getType().getDecor1(), Math.PI / 2, HColors.WHITE);</span>
-<span class="fc" id="L209">		final UDrawable extremityFactory2 = getDecors(link.getType().getDecor2(), -Math.PI / 2, HColors.WHITE);</span>
+<span class="fc" id="L190">		final UDrawable extremityFactory1 = getDecors(link.getType().getDecor1(), Math.PI / 2, HColors.WHITE);</span>
+<span class="fc" id="L191">		final UDrawable extremityFactory2 = getDecors(link.getType().getDecor2(), -Math.PI / 2, HColors.WHITE);</span>
 
-<span class="fc bfc" id="L211" title="All 2 branches covered.">		if (extremityFactory1 != null) {</span>
-<span class="fc" id="L212">			final double x = sections.get(0).getEndX();</span>
-<span class="fc" id="L213">			final double y = sections.get(0).getEndY();</span>
-<span class="fc" id="L214">			final UTranslate force = magneticBorder2.getForceAt(ug.getStringBounder(), new XPoint2D(x, y));</span>
-<span class="fc" id="L215">			extremityFactory1.drawU(ug.apply(stroke.onlyThickness()).apply(new UTranslate(x, y).compose(force)));</span>
+<span class="fc bfc" id="L193" title="All 2 branches covered.">		if (extremityFactory1 != null) {</span>
+<span class="fc" id="L194">			final double x = sections.get(0).getEndX();</span>
+<span class="fc" id="L195">			final double y = sections.get(0).getEndY();</span>
+<span class="fc" id="L196">			final UTranslate force = magneticBorder2.getForceAt(ug.getStringBounder(), new XPoint2D(x, y));</span>
+<span class="fc" id="L197">			extremityFactory1.drawU(ug.apply(stroke.onlyThickness()).apply(new UTranslate(x, y).compose(force)));</span>
 		}
 
-<span class="fc bfc" id="L218" title="All 2 branches covered.">		if (extremityFactory2 != null) {</span>
-<span class="fc" id="L219">			final double x = sections.get(0).getStartX();</span>
-<span class="fc" id="L220">			final double y = sections.get(0).getStartY();</span>
-<span class="fc" id="L221">			final UTranslate force = magneticBorder1.getForceAt(ug.getStringBounder(), new XPoint2D(x, y));</span>
-<span class="fc" id="L222">			extremityFactory2.drawU(ug.apply(stroke.onlyThickness()).apply(new UTranslate(x, y).compose(force)));</span>
+<span class="fc bfc" id="L200" title="All 2 branches covered.">		if (extremityFactory2 != null) {</span>
+<span class="fc" id="L201">			final double x = sections.get(0).getStartX();</span>
+<span class="fc" id="L202">			final double y = sections.get(0).getStartY();</span>
+<span class="fc" id="L203">			final UTranslate force = magneticBorder1.getForceAt(ug.getStringBounder(), new XPoint2D(x, y));</span>
+<span class="fc" id="L204">			extremityFactory2.drawU(ug.apply(stroke.onlyThickness()).apply(new UTranslate(x, y).compose(force)));</span>
 		}
 
-<span class="fc" id="L225">		drawLabels(ugOrig);</span>
-<span class="fc" id="L226">	}</span>
+<span class="fc" id="L207">		drawLabels(ugOrig);</span>
+<span class="fc" id="L208">	}</span>
 
 	private UDrawable getDecors(LinkDecor decors, double angle, HColor backColor) {
 		// For legacy reason, extends are treated differently
-<span class="pc bpc" id="L230" title="1 of 2 branches missed.">		if (decors == LinkDecor.EXTENDS)</span>
-<span class="nc" id="L231">			return new ExtremityFactoryExtends(backColor).createUDrawable(new XPoint2D(0, 0), angle, null);</span>
+<span class="pc bpc" id="L212" title="1 of 2 branches missed.">		if (decors == LinkDecor.EXTENDS)</span>
+<span class="nc" id="L213">			return new ExtremityFactoryExtends(backColor).createUDrawable(new XPoint2D(0, 0), angle, null);</span>
 
-<span class="fc" id="L233">		final ExtremityFactory extremityFactory = decors.getExtremityFactoryLegacy(backColor);</span>
-<span class="fc bfc" id="L234" title="All 2 branches covered.">		if (extremityFactory == null)</span>
-<span class="fc" id="L235">			return null;</span>
+<span class="fc" id="L215">		final ExtremityFactory extremityFactory = decors.getExtremityFactoryLegacy(backColor);</span>
+<span class="fc bfc" id="L216" title="All 2 branches covered.">		if (extremityFactory == null)</span>
+<span class="fc" id="L217">			return null;</span>
 
-<span class="fc" id="L237">		return extremityFactory.createUDrawable(new XPoint2D(0, 0), angle, null);</span>
+<span class="fc" id="L219">		return extremityFactory.createUDrawable(new XPoint2D(0, 0), angle, null);</span>
 	}
 
 	private void drawLabels(UGraphic ug) {
-<span class="fc" id="L241">		XPoint2D tailLabelPos = null;</span>
-<span class="fc" id="L242">		XPoint2D headLabelPos = null;</span>
-<span class="fc bfc" id="L243" title="All 2 branches covered.">		for (ElkLabel label : edge.getLabels()) {</span>
-<span class="fc" id="L244">			final double x = label.getX();</span>
-<span class="fc" id="L245">			final double y = label.getY();</span>
+<span class="fc" id="L223">		XPoint2D tailLabelPos = null;</span>
+<span class="fc" id="L224">		XPoint2D headLabelPos = null;</span>
+<span class="fc bfc" id="L225" title="All 2 branches covered.">		for (ElkLabel label : edge.getLabels()) {</span>
+<span class="fc" id="L226">			final double x = label.getX();</span>
+<span class="fc" id="L227">			final double y = label.getY();</span>
 			final TextBlock labelLink;
 			// Nasty trick: we store the type of label (center/head/tail) in the text
-<span class="fc" id="L248">			final String type = label.getText();</span>
-<span class="pc bpc" id="L249" title="1 of 2 branches missed.">			if (&quot;X&quot;.equals(type))</span>
-<span class="fc" id="L250">				labelLink = centerLabel;</span>
-<span class="nc bnc" id="L251" title="All 2 branches missed.">			else if (&quot;1&quot;.equals(type)) {</span>
-<span class="nc" id="L252">				labelLink = tailLabel;</span>
-<span class="nc" id="L253">				tailLabelPos = new XPoint2D(x, y);</span>
-<span class="nc bnc" id="L254" title="All 2 branches missed.">			} else if (&quot;2&quot;.equals(type)) {</span>
-<span class="nc" id="L255">				labelLink = headLabel;</span>
-<span class="nc" id="L256">				headLabelPos = new XPoint2D(x, y);</span>
+<span class="fc" id="L230">			final String type = label.getText();</span>
+<span class="pc bpc" id="L231" title="1 of 2 branches missed.">			if (&quot;X&quot;.equals(type))</span>
+<span class="fc" id="L232">				labelLink = centerLabel;</span>
+<span class="nc bnc" id="L233" title="All 2 branches missed.">			else if (&quot;1&quot;.equals(type)) {</span>
+<span class="nc" id="L234">				labelLink = tailLabel;</span>
+<span class="nc" id="L235">				tailLabelPos = new XPoint2D(x, y);</span>
+<span class="nc bnc" id="L236" title="All 2 branches missed.">			} else if (&quot;2&quot;.equals(type)) {</span>
+<span class="nc" id="L237">				labelLink = headLabel;</span>
+<span class="nc" id="L238">				headLabelPos = new XPoint2D(x, y);</span>
 			} else
 				continue;
 
-<span class="fc" id="L260">			labelLink.drawU(ug.apply(new UTranslate(x, y)));</span>
-<span class="fc" id="L261">		}</span>
+<span class="fc" id="L242">			labelLink.drawU(ug.apply(new UTranslate(x, y)));</span>
+<span class="fc" id="L243">		}</span>
 
 		// Draw role labels at reflected positions
-<span class="fc" id="L264">		final List&lt;ElkEdgeSection&gt; sections = edge.getSections();</span>
-<span class="pc bpc" id="L265" title="1 of 2 branches missed.">		if (sections.size() &gt; 0) {</span>
-<span class="fc" id="L266">			final ElkEdgeSection section = sections.get(0);</span>
-<span class="fc" id="L267">			final XPoint2D startPt = new XPoint2D(section.getStartX(), section.getStartY());</span>
-<span class="fc" id="L268">			final XPoint2D endPt = new XPoint2D(section.getEndX(), section.getEndY());</span>
+<span class="fc" id="L246">		final List&lt;ElkEdgeSection&gt; sections = edge.getSections();</span>
+<span class="pc bpc" id="L247" title="1 of 2 branches missed.">		if (sections.size() &gt; 0) {</span>
+<span class="fc" id="L248">			final ElkEdgeSection section = sections.get(0);</span>
+<span class="fc" id="L249">			final XPoint2D startPt = new XPoint2D(section.getStartX(), section.getStartY());</span>
+<span class="fc" id="L250">			final XPoint2D endPt = new XPoint2D(section.getEndX(), section.getEndY());</span>
 
-<span class="pc bpc" id="L270" title="3 of 4 branches missed.">			if (tailRole != null &amp;&amp; tailLabelPos != null)</span>
-<span class="nc" id="L271">				drawRoleLabel(ug, tailRole, tailLabel, tailLabelPos, startPt, endPt);</span>
+<span class="pc bpc" id="L252" title="3 of 4 branches missed.">			if (tailRole != null &amp;&amp; tailLabelPos != null)</span>
+<span class="nc" id="L253">				drawRoleLabel(ug, tailRole, tailLabel, tailLabelPos, startPt, endPt);</span>
 
-<span class="pc bpc" id="L273" title="3 of 4 branches missed.">			if (headRole != null &amp;&amp; headLabelPos != null)</span>
-<span class="nc" id="L274">				drawRoleLabel(ug, headRole, headLabel, headLabelPos, endPt, startPt);</span>
+<span class="pc bpc" id="L255" title="3 of 4 branches missed.">			if (headRole != null &amp;&amp; headLabelPos != null)</span>
+<span class="nc" id="L256">				drawRoleLabel(ug, headRole, headLabel, headLabelPos, endPt, startPt);</span>
 		}
-<span class="fc" id="L276">	}</span>
+<span class="fc" id="L258">	}</span>
 
 	private void drawRoleLabel(UGraphic ug, TextBlock role, TextBlock quantifier,
 			XPoint2D quantifierPos, XPoint2D thisEndpoint, XPoint2D otherEndpoint) {
-<span class="nc" id="L280">		final StringBounder stringBounder = ug.getStringBounder();</span>
-<span class="nc" id="L281">		final XPoint2D pos = RoleLabels.getPosition(quantifier.calculateDimension(stringBounder),</span>
-<span class="nc" id="L282">				role.calculateDimension(stringBounder), quantifierPos, thisEndpoint, otherEndpoint, null,</span>
-<span class="nc" id="L283">				Collections.&lt;RectangleArea&gt;emptyList());</span>
-<span class="nc" id="L284">		role.drawU(ug.apply(new UTranslate(pos.getX(), pos.getY())));</span>
-<span class="nc" id="L285">	}</span>
+<span class="nc" id="L262">		final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="nc" id="L263">		final XPoint2D pos = RoleLabels.getPosition(quantifier.calculateDimension(stringBounder),</span>
+<span class="nc" id="L264">				role.calculateDimension(stringBounder), quantifierPos, thisEndpoint, otherEndpoint, null,</span>
+<span class="nc" id="L265">				Collections.&lt;RectangleArea&gt;emptyList());</span>
+<span class="nc" id="L266">		role.drawU(ug.apply(new UTranslate(pos.getX(), pos.getY())));</span>
+<span class="nc" id="L267">	}</span>
 
 	private void drawSections(UGraphic ug, final Collection&lt;ElkEdgeSection&gt; sections, MagneticBorder magneticBorder1,
 			MagneticBorder magneticBorder2) {
-<span class="fc bfc" id="L289" title="All 2 branches covered.">		for (ElkEdgeSection section : sections) {</span>
-<span class="fc" id="L290">			final Collection&lt;ElkBendPoint&gt; points = section.getBendPoints();</span>
+<span class="fc bfc" id="L271" title="All 2 branches covered.">		for (ElkEdgeSection section : sections) {</span>
+<span class="fc" id="L272">			final Collection&lt;ElkBendPoint&gt; points = section.getBendPoints();</span>
 
-<span class="fc" id="L292">			double x1 = section.getStartX();</span>
-<span class="fc" id="L293">			double y1 = section.getStartY();</span>
+<span class="fc" id="L274">			double x1 = section.getStartX();</span>
+<span class="fc" id="L275">			double y1 = section.getStartY();</span>
 
-<span class="fc" id="L295">			final XPoint2D tmpStart = new XPoint2D(x1, y1);</span>
-<span class="fc" id="L296">			final UTranslate force1 = magneticBorder1.getForceAt(ug.getStringBounder(),</span>
-<span class="fc" id="L297">					translate.getTranslated(tmpStart));</span>
-<span class="fc" id="L298">			final XPoint2D start = force1.getTranslated(tmpStart);</span>
-<span class="fc" id="L299">			x1 = start.x;</span>
-<span class="fc" id="L300">			y1 = start.y;</span>
+<span class="fc" id="L277">			final XPoint2D tmpStart = new XPoint2D(x1, y1);</span>
+<span class="fc" id="L278">			final UTranslate force1 = magneticBorder1.getForceAt(ug.getStringBounder(),</span>
+<span class="fc" id="L279">					translate.getTranslated(tmpStart));</span>
+<span class="fc" id="L280">			final XPoint2D start = force1.getTranslated(tmpStart);</span>
+<span class="fc" id="L281">			x1 = start.x;</span>
+<span class="fc" id="L282">			y1 = start.y;</span>
 
-<span class="fc bfc" id="L302" title="All 2 branches covered.">			for (ElkBendPoint pt : points) {</span>
-<span class="fc" id="L303">				drawLine(ug, x1, y1, pt.getX(), pt.getY());</span>
-<span class="fc" id="L304">				x1 = pt.getX();</span>
-<span class="fc" id="L305">				y1 = pt.getY();</span>
-<span class="fc" id="L306">			}</span>
+<span class="fc bfc" id="L284" title="All 2 branches covered.">			for (ElkBendPoint pt : points) {</span>
+<span class="fc" id="L285">				drawLine(ug, x1, y1, pt.getX(), pt.getY());</span>
+<span class="fc" id="L286">				x1 = pt.getX();</span>
+<span class="fc" id="L287">				y1 = pt.getY();</span>
+<span class="fc" id="L288">			}</span>
 
-<span class="fc" id="L308">			final XPoint2D tmpEnd = new XPoint2D(section.getEndX(), section.getEndY() + magicY2);</span>
-<span class="fc" id="L309">			final UTranslate force2 = magneticBorder2.getForceAt(ug.getStringBounder(),</span>
-<span class="fc" id="L310">					translate.getTranslated(tmpEnd));</span>
-<span class="fc" id="L311">			final XPoint2D end = force2.getTranslated(tmpEnd);</span>
+<span class="fc" id="L290">			final XPoint2D tmpEnd = new XPoint2D(section.getEndX(), section.getEndY() + magicY2);</span>
+<span class="fc" id="L291">			final UTranslate force2 = magneticBorder2.getForceAt(ug.getStringBounder(),</span>
+<span class="fc" id="L292">					translate.getTranslated(tmpEnd));</span>
+<span class="fc" id="L293">			final XPoint2D end = force2.getTranslated(tmpEnd);</span>
 
-<span class="fc" id="L313">			drawLine(ug, x1, y1, end.x, end.y);</span>
-<span class="fc" id="L314">		}</span>
-<span class="fc" id="L315">	}</span>
+<span class="fc" id="L295">			drawLine(ug, x1, y1, end.x, end.y);</span>
+<span class="fc" id="L296">		}</span>
+<span class="fc" id="L297">	}</span>
 
 	private void drawLine(UGraphic ug, double x1, double y1, double x2, double y2) {
-<span class="fc" id="L318">		final ULine line = new ULine(x2 - x1, y2 - y1);</span>
-<span class="fc" id="L319">		ug.apply(new UTranslate(x1, y1)).draw(line);</span>
-<span class="fc" id="L320">	}</span>
+<span class="fc" id="L300">		final ULine line = new ULine(x2 - x1, y2 - y1);</span>
+<span class="fc" id="L301">		ug.apply(new UTranslate(x1, y1)).draw(line);</span>
+<span class="fc" id="L302">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
