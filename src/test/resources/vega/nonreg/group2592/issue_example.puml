@@ -1,0 +1,23 @@
+---
+output: svg
+---
+@startuml
+' issue #2592: each class-like type has a selector of its own under
+' classDiagram, on top of "class", which still styles all of them.
+<style>
+classDiagram {
+    class { BackgroundColor cyan }
+    interface { BackgroundColor lightyellow }
+    enum       { BackgroundColor lightgreen }
+    annotation { BackgroundColor pink }
+    abstract   { FontColor blue }
+    record     { BackgroundColor mintcream }
+}
+</style>
+class Foo
+abstract class AbstractFoo
+interface IBar
+enum Colour
+annotation MyAnnotation
+record Coord
+@enduml

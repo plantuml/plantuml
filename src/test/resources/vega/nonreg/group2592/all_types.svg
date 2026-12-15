@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="328px" preserveAspectRatio="none" style="width:288px;height:328px;background:#FFFFFF;" version="1.1" viewBox="0 0 288 328" width="288px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--class C1-->
+    <g class="entity" data-qualified-name="C1" data-source-line="20" id="ent0001">
+      <rect fill="#EEE" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="49.938" x="9.5" y="12"/>
+      <ellipse cx="24.5" cy="28" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="19.5" y="33">C</text>
+      <text fill="#000" font-size="14" textLength="17.938" x="38.5" y="31.889">C1</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="10.5" x2="58.438" y1="44" y2="44"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="10.5" x2="58.438" y1="52" y2="52"/>
+    </g>
+    <!--class A1-->
+    <g class="entity" data-qualified-name="A1" data-source-line="21" id="ent0002">
+      <rect fill="#FFD8D8" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="49.15" x="78" y="12"/>
+      <ellipse cx="93" cy="28" fill="#A9DCDF" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="88" y="33">A</text>
+      <text fill="#000" font-size="14" font-style="italic" textLength="17.15" x="107" y="31.889">A1</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="79" x2="126.15" y1="44" y2="44"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="79" x2="126.15" y1="52" y2="52"/>
+    </g>
+    <!--class I1-->
+    <g class="entity" data-qualified-name="I1" data-source-line="22" id="ent0003">
+      <rect fill="#FFFFC0" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="43.638" x="145.5" y="12"/>
+      <ellipse cx="160.5" cy="28" fill="#B4A7E5" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="155.5" y="33">I</text>
+      <text fill="#000" font-size="14" font-style="italic" textLength="11.638" x="174.5" y="31.889">I1</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="146.5" x2="188.138" y1="44" y2="44"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="146.5" x2="188.138" y1="52" y2="52"/>
+    </g>
+    <!--class E1-->
+    <g class="entity" data-qualified-name="E1" data-source-line="23" id="ent0004">
+      <rect fill="#C8F0C8" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="49.15" x="208" y="12"/>
+      <ellipse cx="223" cy="28" fill="#EB937F" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="218" y="33">E</text>
+      <text fill="#000" font-size="14" textLength="17.15" x="237" y="31.889">E1</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="209" x2="256.15" y1="44" y2="44"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="209" x2="256.15" y1="52" y2="52"/>
+    </g>
+    <!--class An1-->
+    <g class="entity" data-qualified-name="An1" data-source-line="24" id="ent0005">
+      <rect fill="#FFC0E0" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="56.938" x="6" y="96"/>
+      <ellipse cx="21" cy="112" fill="#E3664A" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="16" y="117">@</text>
+      <text fill="#000" font-size="14" textLength="24.938" x="35" y="115.889">An1</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="61.938" y1="128" y2="128"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="61.938" y1="136" y2="136"/>
+    </g>
+    <!--class En1-->
+    <g class="entity" data-qualified-name="En1" data-source-line="25" id="ent0006">
+      <rect fill="#C0E0FF" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="56.938" x="81" y="96"/>
+      <ellipse cx="96" cy="112" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="91" y="117">E</text>
+      <text fill="#000" font-size="14" textLength="24.938" x="110" y="115.889">En1</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="82" x2="136.938" y1="128" y2="128"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="82" x2="136.938" y1="136" y2="136"/>
+    </g>
+    <!--class P1-->
+    <g class="entity" data-qualified-name="P1" data-source-line="26" id="ent0007">
+      <rect fill="#E0C0FF" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="49.15" x="156" y="96"/>
+      <ellipse cx="171" cy="112" fill="#F1F1F1" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="166" y="117">P</text>
+      <text fill="#000" font-size="14" textLength="17.15" x="185" y="115.889">P1</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="157" x2="204.15" y1="128" y2="128"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="157" x2="204.15" y1="136" y2="136"/>
+    </g>
+    <!--class S1-->
+    <g class="entity" data-qualified-name="S1" data-source-line="27" id="ent0008">
+      <rect fill="#FFE0B0" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="49.15" x="223" y="96"/>
+      <ellipse cx="238" cy="112" fill="#F1F1F1" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="233" y="117">S</text>
+      <text fill="#000" font-size="14" textLength="17.15" x="252" y="115.889">S1</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="224" x2="271.15" y1="128" y2="128"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="224" x2="271.15" y1="136" y2="136"/>
+    </g>
+    <!--class X1-->
+    <g class="entity" data-qualified-name="X1" data-source-line="28" id="ent0009">
+      <rect fill="#FF9090" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="49.15" x="10" y="180"/>
+      <ellipse cx="25" cy="196" fill="#D94321" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="20" y="201">X</text>
+      <text fill="#000" font-size="14" textLength="17.15" x="39" y="199.889">X1</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="11" x2="58.15" y1="212" y2="212"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="11" x2="58.15" y1="220" y2="220"/>
+    </g>
+    <!--class M1-->
+    <g class="entity" data-qualified-name="M1" data-source-line="29" id="ent0010">
+      <rect fill="#B0FFFF" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="51.425" x="77" y="180"/>
+      <ellipse cx="92" cy="196" fill="#CCC" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="87" y="201">M</text>
+      <text fill="#000" font-size="14" textLength="19.425" x="106" y="199.889">M1</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="78" x2="127.425" y1="212" y2="212"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="78" x2="127.425" y1="220" y2="220"/>
+    </g>
+    <!--class D1-->
+    <g class="entity" data-qualified-name="D1" data-source-line="30" id="ent0011">
+      <rect fill="#D0D0FF" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="49.938" x="146.5" y="180"/>
+      <ellipse cx="161.5" cy="196" fill="#7E57C2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="156.5" y="201">D</text>
+      <text fill="#000" font-size="14" textLength="17.938" x="175.5" y="199.889">D1</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="147.5" x2="195.438" y1="212" y2="212"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="147.5" x2="195.438" y1="220" y2="220"/>
+    </g>
+    <!--class R1-->
+    <g class="entity" data-qualified-name="R1" data-source-line="31" id="ent0012">
+      <rect fill="#F0FFF0" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="49.938" x="214.5" y="180"/>
+      <ellipse cx="229.5" cy="196" fill="#FF8F00" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="224.5" y="201">R</text>
+      <text fill="#000" font-size="14" textLength="17.938" x="243.5" y="199.889">R1</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="215.5" x2="263.438" y1="212" y2="212"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="215.5" x2="263.438" y1="220" y2="220"/>
+    </g>
+    <!--class St1-->
+    <g class="entity" data-qualified-name="St1" data-source-line="32" id="ent0013">
+      <rect fill="#EEE" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="53" x="8" y="264"/>
+      <ellipse cx="23" cy="280" fill="#F7F" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="18" y="285">S</text>
+      <text fill="#000" font-size="14" textLength="21" x="37" y="283.889">St1</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="9" x2="60" y1="296" y2="296"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="9" x2="60" y1="304" y2="304"/>
+    </g>
+  </g>
+</svg>

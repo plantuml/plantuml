@@ -1,0 +1,15 @@
+---
+output: svg
+---
+@startuml
+' issue #2592: rose.skin declares a top-level "entity" (thicker, centered) for
+' sequence participants; an entity of a class diagram must not take it.
+skin rose
+entity Customer {
+  * id : number
+  --
+  name : text
+  description : text
+}
+interface Service
+@enduml

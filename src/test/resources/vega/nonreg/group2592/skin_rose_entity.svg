@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="118px" preserveAspectRatio="none" style="width:225px;height:118px;background:#FFFFFF;" version="1.1" viewBox="0 0 225 118" width="225px" zoomAndPan="magnify">
+  <defs>
+    <filter height="300%" id="fnqolm2a39rn2" width="300%" x="-1" y="-1">
+      <feGaussianBlur result="blurOut" stdDeviation="2"/>
+      <feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/>
+      <feOffset dx="4" dy="4" in="blurOut2" result="blurOut3"/>
+      <feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/>
+    </filter>
+  </defs>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--class Customer-->
+    <g class="entity" data-qualified-name="Customer" data-source-line="4" id="ent0001">
+      <rect fill="#FEFECE" filter="url(#fnqolm2a39rn2)" height="90" style="stroke:#A80036;stroke-width:1;" width="106.063" x="6" y="12"/>
+      <ellipse cx="27.041" cy="28" fill="#ADD1B2" rx="11" ry="11" style="stroke:#A80036;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="22.041" y="33">E</text>
+      <text fill="#000" font-size="14" textLength="60.637" x="42.384" y="31.889">Customer</text>
+      <line style="stroke:#A80036;stroke-width:1;" x1="7" x2="111.063" y1="44" y2="44"/>
+      <g data-visibility-modifier="IE_MANDATORY">
+        <ellipse cx="17" cy="56.5" fill="#000" rx="3" ry="3" style="stroke:#000;stroke-width:1;"/>
+      </g>
+      <text fill="#000" font-size="14" textLength="62.212" x="26" y="58.889">id : number</text>
+      <line style="stroke:#A80036;stroke-width:1;" x1="7" x2="111.063" y1="66" y2="66"/>
+      <text fill="#000" font-size="14" textLength="61.337" x="12" y="80.889">name : text</text>
+      <text fill="#000" font-size="14" textLength="94.063" x="12" y="94.889">description : text</text>
+    </g>
+    <!--class Service-->
+    <g class="entity" data-qualified-name="Service" data-source-line="10" id="ent0002">
+      <rect fill="#FEFECE" filter="url(#fnqolm2a39rn2)" height="48" style="stroke:#A80036;stroke-width:1;" width="78.725" x="130.5" y="33"/>
+      <ellipse cx="145.5" cy="49" fill="#B4A7E5" rx="11" ry="11" style="stroke:#A80036;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="140.5" y="54">I</text>
+      <text fill="#000" font-size="14" font-style="italic" textLength="46.725" x="159.5" y="52.889">Service</text>
+      <line style="stroke:#A80036;stroke-width:1;" x1="131.5" x2="208.225" y1="65" y2="65"/>
+      <line style="stroke:#A80036;stroke-width:1;" x1="131.5" x2="208.225" y1="73" y2="73"/>
+    </g>
+  </g>
+</svg>

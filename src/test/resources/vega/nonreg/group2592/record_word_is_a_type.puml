@@ -1,0 +1,19 @@
+---
+output: svg
+---
+@startuml
+' issue #2592: "record" was not a selector name, so "record { }" used to be
+' read as the stereotype ".record" and styled Foo. It now selects the record
+' elements (Bar); the stereotype keeps its own ".record" (Baz).
+<style>
+classDiagram {
+  record { BackgroundColor #FFC0C0 }
+}
+.record { FontColor blue }
+</style>
+class Foo <<record>>
+record Bar
+class Baz <<record>> {
+  + x : int
+}
+@enduml

@@ -1,0 +1,37 @@
+---
+output: svg
+---
+@startuml
+' issue #2592: one selector per class-like type. "stereotype St1" has none:
+' "stereotype" already selects the stereotype label of every element, so it
+' keeps the "class" style.
+<style>
+classDiagram {
+  class      { BackgroundColor #EEEEEE }
+  abstract   { BackgroundColor #FFD8D8 }
+  interface  { BackgroundColor #FFFFC0 }
+  enum       { BackgroundColor #C8F0C8 }
+  annotation { BackgroundColor #FFC0E0 }
+  entity     { BackgroundColor #C0E0FF }
+  protocol   { BackgroundColor #E0C0FF }
+  struct     { BackgroundColor #FFE0B0 }
+  exception  { BackgroundColor #FF9090 }
+  metaclass  { BackgroundColor #B0FFFF }
+  dataclass  { BackgroundColor #D0D0FF }
+  record     { BackgroundColor #F0FFF0 }
+}
+</style>
+class C1
+abstract class A1
+interface I1
+enum E1
+annotation An1
+entity En1
+protocol P1
+struct S1
+exception X1
+metaclass M1
+dataclass D1
+record R1
+stereotype St1
+@enduml

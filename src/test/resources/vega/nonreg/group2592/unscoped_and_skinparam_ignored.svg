@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="164px" preserveAspectRatio="none" style="width:156px;height:164px;background:#FFFFFF;" version="1.1" viewBox="0 0 156 164" width="156px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--class I1-->
+    <g class="entity" data-qualified-name="I1" data-source-line="13" id="ent0001">
+      <rect fill="#F1F1F1" height="52" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="59.35" x="6" y="12"/>
+      <ellipse cx="21" cy="30" fill="#B4A7E5" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="16" y="35">I</text>
+      <text fill="#000" font-size="12" font-style="italic" textLength="31.35" x="33" y="26.333">«svc»</text>
+      <text fill="#000" font-size="14" font-style="italic" textLength="11.638" x="42.856" y="39.889">I1</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="64.35" y1="48" y2="48"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="64.35" y1="56" y2="56"/>
+    </g>
+    <!--class En1-->
+    <g class="entity" data-qualified-name="En1" data-source-line="14" id="ent0002">
+      <rect fill="#F1F1F1" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="56.938" x="83" y="14"/>
+      <ellipse cx="98" cy="30" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="93" y="35">E</text>
+      <text fill="#000" font-size="14" textLength="24.938" x="112" y="33.889">En1</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="84" x2="138.938" y1="46" y2="46"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="84" x2="138.938" y1="54" y2="54"/>
+    </g>
+    <!--class E1-->
+    <g class="entity" data-qualified-name="E1" data-source-line="15" id="ent0003">
+      <rect fill="#F1F1F1" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="49.15" x="11" y="100"/>
+      <ellipse cx="26" cy="116" fill="#EB937F" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="21" y="121">E</text>
+      <text fill="#000" font-size="14" textLength="17.15" x="40" y="119.889">E1</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="12" x2="59.15" y1="132" y2="132"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="12" x2="59.15" y1="140" y2="140"/>
+    </g>
+    <!--class C1-->
+    <g class="entity" data-qualified-name="C1" data-source-line="16" id="ent0004">
+      <rect fill="#F1F1F1" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="49.938" x="78.5" y="100"/>
+      <ellipse cx="93.5" cy="116" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="88.5" y="121">C</text>
+      <text fill="#000" font-size="14" textLength="17.938" x="107.5" y="119.889">C1</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="79.5" x2="127.438" y1="132" y2="132"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="79.5" x2="127.438" y1="140" y2="140"/>
+    </g>
+  </g>
+</svg>

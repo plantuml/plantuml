@@ -1,0 +1,21 @@
+---
+output: svg
+---
+@startuml
+' issue #2592: a type selector only counts under classDiagram (or class).
+' "interface" and "entity" alone, and the skinparams converted to them, are
+' for the component and sequence elements of that name: they must leave class
+' diagrams alone, as they always did.
+skinparam interfaceBackgroundColor red
+skinparam entityBackgroundColor orange
+skinparam interfaceStereotypeFontColor red
+<style>
+interface { BackgroundColor blue }
+entity { BackgroundColor green }
+enum { BackgroundColor magenta }
+</style>
+interface I1 <<svc>>
+entity En1
+enum E1
+class C1
+@enduml

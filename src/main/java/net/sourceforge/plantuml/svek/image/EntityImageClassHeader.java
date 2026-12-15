@@ -82,8 +82,9 @@ public class EntityImageClassHeader extends AbstractEntityImage {
 	}
 
 	private FontConfiguration getStereotypeFontConfiguration(Stereotype stereotype) {
-		final Style styleStereo = getSkinParam().getCurrentStyleBuilder()
-				.getMergedStyle(StyleQueries.CLASSDIAG_CLASS.add(SName.stereotype).forStereotypeItself(stereotype));
+		final Style styleStereo = EntityImageClass.getMergedStyle(getSkinParam().getCurrentStyleBuilder(),
+				StyleQueries.CLASSDIAG_CLASS.add(SName.stereotype).forStereotypeItself(stereotype),
+				getEntity().getLeafType());
 		return styleStereo.getFontConfiguration(getSkinParam().getIHtmlColorSet());
 	}
 
@@ -97,9 +98,11 @@ public class EntityImageClassHeader extends AbstractEntityImage {
 		final boolean displayGenericWithOldFashion = getSkinParam().displayGenericWithOldFashion();
 		final String generic = displayGenericWithOldFashion ? null : entity.getGeneric();
 
-		final Style styleHeader = getSkinParam().getCurrentStyleBuilder().getMergedStyle(getStyleQuery() //
-				.withStereotype(stereotype) //
-				.withStereostyles(entity.getStereostyles()));
+		final Style styleHeader = EntityImageClass.getMergedStyle(getSkinParam().getCurrentStyleBuilder(),
+				getStyleQuery() //
+						.withStereotype(stereotype) //
+						.withStereostyles(entity.getStereostyles()),
+				entity.getLeafType());
 
 		// null: the historical margins, carried by each block (issue #2622)
 		final ClockwiseTopRightBottomLeft padding = styleHeader
@@ -146,9 +149,11 @@ public class EntityImageClassHeader extends AbstractEntityImage {
 		if (generic == null) {
 			genericBlock = null;
 		} else {
-			final Style styleGeneric = getSkinParam().getCurrentStyleBuilder().getMergedStyle(StyleQueries.CLASSDIAG_CLASS_GENERIC //
-					.withStereotype(stereotype) //
-					.withStereostyles(entity.getStereostyles()));
+			final Style styleGeneric = EntityImageClass.getMergedStyle(getSkinParam().getCurrentStyleBuilder(),
+					StyleQueries.CLASSDIAG_CLASS_GENERIC //
+							.withStereotype(stereotype) //
+							.withStereostyles(entity.getStereostyles()),
+					entity.getLeafType());
 
 			genericBlock = Display.getWithNewlines(getSkinParam().getPragma(), generic).create(
 					getStereotypeFontConfiguration(stereotype), HorizontalAlignment.CENTER, getSkinParam());

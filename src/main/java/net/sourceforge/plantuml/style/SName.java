@@ -189,6 +189,18 @@ public enum SName {
 	spotDataClass, //
 	spotRecord, //
 
+	// The class-like element types of a class diagram, each a selector of its own, as in
+	// "classDiagram { enum { ... } }" (issue #2592). class_, interface_, entity and
+	// annotation, declared above, are reused for the other ones.
+	abstract_, //
+	dataclass, //
+	enum_, //
+	exception, //
+	metaclass, //
+	protocol, //
+	record, //
+	struct, //
+
 	wbsDiagram, //
 	yamlDiagram, //
 	chartDiagram, //

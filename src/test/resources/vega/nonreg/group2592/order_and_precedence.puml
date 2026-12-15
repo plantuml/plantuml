@@ -1,0 +1,21 @@
+---
+output: svg
+---
+@startuml
+' issue #2592: a type selector weighs the same as "class", so the one declared
+' last wins (IBefore is cyan, EAfter is green), as between any two selectors.
+' A stereotype rule and an inline color still win over both.
+<style>
+classDiagram {
+  interface { BackgroundColor #FFFFC0 }
+  class { BackgroundColor cyan }
+  enum { BackgroundColor #C8F0C8 }
+  .special { BackgroundColor #FF8080 }
+}
+</style>
+interface IBefore
+enum EAfter
+enum ESpecial <<special>>
+interface IColored #pink
+class C
+@enduml

@@ -1,0 +1,20 @@
+---
+output: svg
+---
+@startuml
+' issue #2592: most themes declare "skinparam interface" and "skinparam entity"
+' for component diagrams; the interfaces and entities of a class diagram must
+' keep the theme's class look.
+!theme materia
+class C1 {
+  + f : int
+}
+interface I1
+entity En1 {
+  id
+}
+enum E1 {
+  A
+}
+I1 <|.. C1
+@enduml

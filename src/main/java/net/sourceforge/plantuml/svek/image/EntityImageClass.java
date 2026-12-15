@@ -38,6 +38,7 @@ package net.sourceforge.plantuml.svek.image;
 
 import net.sourceforge.plantuml.abel.Entity;
 import net.sourceforge.plantuml.abel.EntityPortion;
+import net.sourceforge.plantuml.abel.LeafType;
 import net.sourceforge.plantuml.abel.LineConfigurable;
 import net.sourceforge.plantuml.cucadiagram.PortionShower;
 import net.sourceforge.plantuml.klimt.Shadowable;
@@ -58,7 +59,9 @@ import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.UComment;
 import net.sourceforge.plantuml.klimt.shape.URectangle;
 import net.sourceforge.plantuml.style.PName;
+import net.sourceforge.plantuml.style.SName;
 import net.sourceforge.plantuml.style.Style;
+import net.sourceforge.plantuml.style.StyleBuilder;
 import net.sourceforge.plantuml.style.StyleQueries;
 import net.sourceforge.plantuml.style.StyleQuery;
 import net.sourceforge.plantuml.svek.AbstractEntityImage;
@@ -80,10 +83,14 @@ public class EntityImageClass extends AbstractEntityImage implements Stencil, Wi
 	final private double roundCorner;
 
 	final private LineConfigurable lineConfig;
+	final private Style style;
 
 	public EntityImageClass(Entity entity, PortionShower portionShower) {
 		super(entity);
 		this.lineConfig = entity;
+		this.style = getMergedStyle(getEntity().getCurrentStyleBuilder(), getStyleQuery() //
+				.withStereotype(getEntity().getStereotype()) //
+				.withStereostyles(getEntity().getStereostyles()), getEntity().getLeafType());
 
 		this.roundCorner = getStyle().value(PName.RoundCorner).asDouble();
 
@@ -163,16 +170,63 @@ public class EntityImageClass extends AbstractEntityImage implements Stencil, Wi
 		return StyleQueries.CLASSDIAG_CLASS;
 	}
 
+	/**
+	 * The selector naming a class-like element's own type, such as "interface" in
+	 * "classDiagram { interface { ... } }" (issue #2592), or null for a plain class, which
+	 * "class" already selects. A "stereotype" element gets none: that word already selects
+	 * the stereotype label of every element (the skin's own "stereotype { FontStyle italic }"
+	 * and "classDiagram { class { stereotype { ... } } }"), which would then apply to its
+	 * whole body.
+	 */
+	static SName typeSelector(LeafType leafType) {
+		switch (leafType) {
+		case ABSTRACT_CLASS:
+			return SName.abstract_;
+		case ANNOTATION:
+			return SName.annotation;
+		case DATACLASS:
+			return SName.dataclass;
+		case ENTITY:
+			return SName.entity;
+		case ENUM:
+			return SName.enum_;
+		case EXCEPTION:
+			return SName.exception;
+		case INTERFACE:
+			return SName.interface_;
+		case METACLASS:
+			return SName.metaclass;
+		case PROTOCOL:
+			return SName.protocol;
+		case RECORD:
+			return SName.record;
+		case STRUCT:
+			return SName.struct;
+		default:
+			return null;
+		}
+	}
+
+	/**
+	 * The style of a part of a class-like element ({@code query} is one of the class
+	 * diagram's own, CLASSDIAG_CLASS and its children), refined by the selector of its type.
+	 * That selector only counts declared under "classDiagram" or "class": "interface" and
+	 * "entity" alone already style the component and sequence elements of that name, in
+	 * the skins and themes too (see StyleBuilder#getMergedStyleQualified).
+	 */
+	static Style getMergedStyle(StyleBuilder styleBuilder, StyleQuery query, LeafType leafType) {
+		return styleBuilder.getMergedStyleQualified(query, typeSelector(leafType), SName.classDiagram,
+				SName.class_);
+	}
+
 	private Style getStyle() {
-		return getEntity().getCurrentStyleBuilder().getMergedStyle(getStyleQuery() //
-				.withStereotype(getEntity().getStereotype()) //
-				.withStereostyles(getEntity().getStereostyles()));
+		return style;
 	}
 
 	private Style getStyleHeader() {
-		return getEntity().getCurrentStyleBuilder().getMergedStyle(StyleQueries.CLASSDIAG_CLASS_HEADER //
+		return getMergedStyle(getEntity().getCurrentStyleBuilder(), StyleQueries.CLASSDIAG_CLASS_HEADER //
 				.withStereotype(getEntity().getStereotype()) //
-				.withStereostyles(getEntity().getStereostyles()));
+				.withStereostyles(getEntity().getStereostyles()), getEntity().getLeafType());
 	}
 
 	private void drawInternal(UGraphic ug) {

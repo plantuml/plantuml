@@ -1,0 +1,45 @@
+---
+output: svg
+---
+@startuml
+' issue #2592: a type selector also works nested in "class", and reaches the
+' parts "class" has: header, stereotype label and generic box. The body
+' properties (font, line, corner) follow it too.
+<style>
+classDiagram {
+  class {
+    BackgroundColor #EEEEEE
+    interface {
+      BackgroundColor #FFFFC0
+      LineColor #A08000
+      header {
+        BackgroundColor #FFE060
+        FontColor #604000
+      }
+      stereotype {
+        FontColor red
+      }
+      generic {
+        BackgroundColor #FFD0D0
+      }
+    }
+  }
+  enum {
+    FontColor #006000
+    LineThickness 2
+    RoundCorner 15
+  }
+}
+</style>
+class Plain<T> <<stereo>> {
+  + field : int
+}
+interface Repo<T> <<service>> {
+  + find(id : T)
+}
+enum Color {
+  RED
+  GREEN
+}
+Repo --> Plain
+@enduml

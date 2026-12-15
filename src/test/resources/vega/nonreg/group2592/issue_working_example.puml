@@ -1,0 +1,18 @@
+---
+output: svg
+---
+@startuml
+' issue #2592: the working example of the issue. "class" alone still styles
+' every class-like type, as it did before the per-type selectors existed.
+<style>
+classDiagram {
+    class {
+        BackgroundColor cyan
+        FontStyle Bold
+    }
+}
+</style>
+class Alice
+interface Bob
+enum Status
+@enduml

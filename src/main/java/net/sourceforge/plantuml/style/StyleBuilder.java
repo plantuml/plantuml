@@ -137,6 +137,54 @@ public class StyleBuilder implements AutomaticCounter {
 		return index.getMergedStyle(query, perDiagramMergedStyleCache);
 	}
 
+	/**
+	 * The merged style for {@code query} with {@code qualifier} added, except that a
+	 * declaration naming {@code qualifier} only takes part when it also names one of
+	 * {@code scopes}. Every other declaration matching {@code query} takes part as usual, in
+	 * the same order as for {@link #getMergedStyle(StyleQuery)}, which this is exactly when
+	 * {@code qualifier} is null or no scoped declaration names it.
+	 *
+	 * This is for a selector word that already means something elsewhere. The per-type
+	 * selectors of a class diagram (issue #2592) reuse "interface" and "entity", and those
+	 * are declared at top level, for the component and sequence elements of that name, by
+	 * the skins (rose.skin's "entity"), by most themes (their "skinparam interface" and
+	 * "skinparam entity") and by any diagram converting the same skinparams (see
+	 * FromSkinparamToStyle#addMagic). Taken as a plain tag, every one of those would restyle
+	 * the interfaces and entities of every class diagram; requiring a scope, such as
+	 * "classDiagram { interface { ... } }", keeps them out.
+	 *
+	 * Not memoized, unlike getMergedStyle: callers resolve it once per element.
+	 */
+	public Style getMergedStyleQualified(StyleQuery query, SName qualifier, SName... scopes) {
+		if (qualifier == null)
+			return getMergedStyle(query);
+
+		final StyleAtom qualifierAtom = StyleAtom.of(qualifier);
+		if (query.getAtoms().contains(qualifierAtom))
+			return getMergedStyle(query);
+
+		Style mergedStyle = null;
+		for (Style style : index.findMatching(query.add(qualifier))) {
+			final AtomArray atoms = style.getQuery().getAtoms();
+			if (atoms.contains(qualifierAtom) && containsAny(atoms, scopes) == false)
+				continue;
+
+			if (mergedStyle == null)
+				mergedStyle = style;
+			else
+				mergedStyle = mergedStyle.mergeWith(style, MergeStrategy.OVERWRITE_EXISTING_VALUE);
+		}
+		return mergedStyle;
+	}
+
+	private static boolean containsAny(AtomArray atoms, SName... names) {
+		for (SName name : names)
+			if (atoms.contains(StyleAtom.of(name)))
+				return true;
+
+		return false;
+	}
+
 	public Style getMergedStyleSpecial(StyleQuery query, int ancestorRank) {
 //		boolean added = this.printedForLog.add(query);
 //		if (added)
