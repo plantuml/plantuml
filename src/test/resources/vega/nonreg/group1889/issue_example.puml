@@ -1,0 +1,18 @@
+---
+output: eps
+---
+@startuml
+' issue #1889: a -[hidden]-> arrow made the EPS export crash with an
+' IllegalStateException, while PNG and SVG drew nothing for it.
+split
+   -[hidden]->
+   :A;
+split again
+   -[hidden]->
+   :B;
+split again
+   -[hidden]->
+   :C;
+end split
+:D;
+@enduml

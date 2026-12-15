@@ -85,6 +85,7 @@ public class VegaInputFile {
 		CHECKERS.put(FileFormat.ATXT, new VegaCheckerAtxt());
 		CHECKERS.put(FileFormat.UTXT, new VegaCheckerUtxt());
 		CHECKERS.put(FileFormat.PDF_DETERMINISTIC, new VegaCheckerPdf());
+		CHECKERS.put(FileFormat.EPS_DETERMINISTIC, new VegaCheckerEps());
 	}
 
 	private final Path path;
@@ -268,6 +269,8 @@ public class VegaInputFile {
 				result.add(FileFormat.ATXT);
 			else if (trimmed.equals("PDF"))
 				result.add(FileFormat.PDF_DETERMINISTIC);
+			else if (trimmed.equals("EPS"))
+				result.add(FileFormat.EPS_DETERMINISTIC);
 			else
 				result.add(FileFormat.valueOf(trimmed));
 		}

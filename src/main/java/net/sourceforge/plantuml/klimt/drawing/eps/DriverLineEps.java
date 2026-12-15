@@ -59,6 +59,9 @@ public class DriverLineEps implements UDriver<ULine, EpsGraphics> {
 			y2 = line.y2;
 		}
 
+		if (param.getColor().isTransparent())
+			return;
+
 		eps.setStrokeColor(param.getColor().toColor(mapper));
 		eps.setStrokeWidth(param.getStroke().getThickness(), param.getStroke().getDashVisible(),
 				param.getStroke().getDashSpace());

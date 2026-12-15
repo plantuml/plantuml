@@ -78,6 +78,8 @@ import net.sourceforge.plantuml.tikz.TikzFontDistortion;
  */
 public enum FileFormat {
 
+	// Declared before EPS: fromCli("eps") must give EPS
+	EPS_DETERMINISTIC("eps", "application/postscript"), //
 	EPS("eps", "application/postscript"), //
 	EPS_TEXT("eps-text", "application/postscript"), //
 	ATXT("txt", "text/plain"), //
@@ -145,6 +147,8 @@ public enum FileFormat {
 			return ".svg";
 		if (this == PDF_DETERMINISTIC)
 			return ".pdf";
+		if (this == EPS_DETERMINISTIC)
+			return ".eps";
 
 		if (!TeaVM.isTeaVM()) {
 			if (name().startsWith("XMI_CUSTOM"))
@@ -229,6 +233,7 @@ public enum FileFormat {
 
 		case LATEX_DETERMINISTIC:
 		case SVG_DETERMINISTIC:
+		case EPS_DETERMINISTIC:
 			return new StringBounderFromWidthTable(this);
 			
 		case ATXT:
@@ -329,6 +334,9 @@ public enum FileFormat {
 			return true;
 
 		if (this == EPS_TEXT)
+			return true;
+
+		if (this == EPS_DETERMINISTIC)
 			return true;
 
 		return false;

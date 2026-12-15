@@ -163,7 +163,8 @@ public class ScientificEquationSafe {
 			HColor backgroundColor) throws IOException {
 		final FileFormat format = fileFormat.getFileFormat();
 		if (format == FileFormat.PNG || format == FileFormat.SVG || format == FileFormat.SVG_DETERMINISTIC
-				|| format == FileFormat.EPS || format == FileFormat.PDF || format == FileFormat.PDF_DETERMINISTIC) {
+				|| format == FileFormat.EPS || format == FileFormat.EPS_DETERMINISTIC || format == FileFormat.PDF
+				|| format == FileFormat.PDF_DETERMINISTIC) {
 			final TextBlock block = getTextBlock(foregroundColor, backgroundColor);
 			return TextBlockExporter.builder(block, fileFormat, false).backcolor(DEFAULT_BACKGROUND)
 					.scale(new ScaleSimple(scale)).build().exportTo(os);

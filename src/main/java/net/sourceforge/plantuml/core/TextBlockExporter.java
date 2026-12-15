@@ -367,6 +367,9 @@ public class TextBlockExporter {
 		case EPS:
 			return new UGraphicEps(backcolor, colorMapper, stringBounder, EpsStrategy.getDefault2());
 		case EPS_TEXT:
+		// EPS measured with the width table and written as PostScript text, not as
+		// the outlines of the AWT glyphs, so that it does not depend on the machine
+		case EPS_DETERMINISTIC:
 			return new UGraphicEps(backcolor, colorMapper, stringBounder, EpsStrategy.WITH_MACRO_AND_TEXT);
 		case HTML5:
 			return new UGraphicHtml5(backcolor, colorMapper, stringBounder);
