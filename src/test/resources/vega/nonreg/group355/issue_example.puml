@@ -1,5 +1,5 @@
 ---
-output: eps
+output: svg, eps
 ---
 @startuml
 ' issue #355: an SVG image inserted with <img:...> made the EPS export crash

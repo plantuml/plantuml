@@ -39,16 +39,35 @@ import java.awt.font.TextLayout;
 import net.sourceforge.plantuml.klimt.UParam;
 import net.sourceforge.plantuml.klimt.color.ColorMapper;
 import net.sourceforge.plantuml.klimt.drawing.UDriver;
+import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.klimt.font.UFont;
+import net.sourceforge.plantuml.klimt.font.UFontFactory;
 import net.sourceforge.plantuml.klimt.font.UnusedSpace;
 import net.sourceforge.plantuml.klimt.shape.UCenteredCharacter;
 
 public class DriverCenteredCharacterEps implements UDriver<UCenteredCharacter, EpsGraphics> {
-	
+
+	private final EpsStrategy strategy;
+
+	public DriverCenteredCharacterEps(EpsStrategy strategy) {
+		this.strategy = strategy;
+	}
 
 	public void draw(UCenteredCharacter centeredCharacter, double x, double y, ColorMapper mapper, UParam param,
 			EpsGraphics eps) {
 		final char c = centeredCharacter.getChar();
+
+		// When the text is written as PostScript text (EPS_TEXT, EPS_DETERMINISTIC),
+		// write the character as text too, as DriverCenteredCharacterSvg does for
+		// SVG_DETERMINISTIC: the outline of the AWT glyph depends on the fonts of the
+		// machine.
+		if (strategy == EpsStrategy.WITH_MACRO_AND_TEXT) {
+			eps.setStrokeColor(param.getColor().toColor(mapper));
+			((EpsGraphicsMacroAndText) eps).drawText(String.valueOf(c),
+					FontConfiguration.blackBlueTrue(UFontFactory.monospace(14)), x - 5, y + 5);
+			return;
+		}
+
 		final UFont font = centeredCharacter.getFont();
 		final UnusedSpace unusedSpace = UnusedSpace.getUnusedSpace(font, c);
 

@@ -104,7 +104,7 @@ public class UGraphicEps extends AbstractUGraphic<EpsGraphics> implements ClipCo
 				new DriverImageSvgEps(getDefaultBackground(), getStringBounder(), strategyTOBEREMOVED));
 		registerDriver(UPath.class, new DriverPathEps());
 		registerDriver(DotPath.class, new DriverDotPathEps());
-		registerDriver(UCenteredCharacter.class, new DriverCenteredCharacterEps());
+		registerDriver(UCenteredCharacter.class, new DriverCenteredCharacterEps(strategyTOBEREMOVED));
 	}
 
 	public void close() {

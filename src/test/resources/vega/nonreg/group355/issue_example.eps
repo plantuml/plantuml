@@ -19,27 +19,6 @@ pop pop pop pop pop
 /rquadto {
 3 index 3 index 4 2 roll rcurveto
 } def
-/P$0 {
--57 29 -121 43 rquadto
--64 15 -134 15 rquadto
--250 0 -382 -164 rquadto
--131 -165 -131 -478 rquadto
-0 -312 131 -478 rquadto
-132 -165 382 -165 rquadto
-70 0 134 15 rquadto
-65 15 121 45 rquadto
-0 271 rlineto
--62 -57 -121 -84 rquadto
--59 -28 -121 -28 rquadto
--134 0 -203 107 rquadto
--68 106 -68 315 rquadto
-0 209 68 317 rquadto
-68 106 203 106 rquadto
-62 0 121 -26 rquadto
-59 -28 121 -85 rquadto
-0 271 rlineto
-closepath
-} def
 0.95 0.95 0.95 setrgbcolor
 5378 7800 600 1200 250 roundrect
 closepath eofill
@@ -56,13 +35,12 @@ closepath eofill
 newpath
 2100 2800 1100 0 360 arc
 closepath stroke
-0 setlinewidth
-[] 0 setdash
+1600 3300 moveto
 0 0 0 setrgbcolor
-newpath
-2396 3364 moveto
-P$0
-fill
+/Monospaced.plain findfont 14 scalefont setfont
+100 -100 scale
+(C) show
+.01 -.01 scale
 3500 3088 moveto
 0 0 0 setrgbcolor
 /SansSerif.plain findfont 14 scalefont setfont

@@ -1,0 +1,12 @@
+---
+output: eps
+---
+@startuml
+' In EPS_DETERMINISTIC, the letter of a class circle is written as PostScript
+' text, as in SVG_DETERMINISTIC, and not from the outline of an AWT glyph,
+' which depends on the fonts of the machine.
+class Foo
+interface Bar
+enum Baz
+abstract Qux
+@enduml
