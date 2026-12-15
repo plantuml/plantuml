@@ -78,60 +78,62 @@ import net.sourceforge.plantuml.tikz.TikzFontDistortion;
  */
 <span class="fc" id="L79">public enum FileFormat {</span>
 
-<span class="fc" id="L81">	EPS(&quot;eps&quot;, &quot;application/postscript&quot;), //</span>
-<span class="fc" id="L82">	EPS_TEXT(&quot;eps-text&quot;, &quot;application/postscript&quot;), //</span>
-<span class="fc" id="L83">	ATXT(&quot;txt&quot;, &quot;text/plain&quot;), //</span>
-<span class="fc" id="L84">	UTXT(&quot;utxt&quot;, &quot;text/plain;charset=UTF-8&quot;), //</span>
-<span class="fc" id="L85">	XMI_STANDARD(&quot;xmi&quot;, &quot;application/vnd.xmi+xml&quot;), //</span>
-<span class="fc" id="L86">	XMI_STAR(&quot;xmi-star&quot;, &quot;application/vnd.xmi+xml&quot;), //</span>
-<span class="fc" id="L87">	XMI_ARGO(&quot;xmi-argo&quot;, &quot;application/vnd.xmi+xml&quot;), //</span>
-<span class="fc" id="L88">	XMI_CUSTOM(&quot;xmi-custom&quot;, &quot;application/vnd.xmi+xml&quot;), //</span>
-<span class="fc" id="L89">	XMI_SCRIPT(&quot;xmi-script&quot;, &quot;application/vnd.xmi+xml&quot;), //</span>
-<span class="fc" id="L90">	SCXML(&quot;scxml&quot;, &quot;application/scxml+xml&quot;), //</span>
-<span class="fc" id="L91">	GRAPHML(&quot;graphml&quot;, &quot;application/graphml+xml&quot;), //</span>
+	// Declared before EPS: fromCli(&quot;eps&quot;) must give EPS
+<span class="fc" id="L82">	EPS_DETERMINISTIC(&quot;eps&quot;, &quot;application/postscript&quot;), //</span>
+<span class="fc" id="L83">	EPS(&quot;eps&quot;, &quot;application/postscript&quot;), //</span>
+<span class="fc" id="L84">	EPS_TEXT(&quot;eps-text&quot;, &quot;application/postscript&quot;), //</span>
+<span class="fc" id="L85">	ATXT(&quot;txt&quot;, &quot;text/plain&quot;), //</span>
+<span class="fc" id="L86">	UTXT(&quot;utxt&quot;, &quot;text/plain;charset=UTF-8&quot;), //</span>
+<span class="fc" id="L87">	XMI_STANDARD(&quot;xmi&quot;, &quot;application/vnd.xmi+xml&quot;), //</span>
+<span class="fc" id="L88">	XMI_STAR(&quot;xmi-star&quot;, &quot;application/vnd.xmi+xml&quot;), //</span>
+<span class="fc" id="L89">	XMI_ARGO(&quot;xmi-argo&quot;, &quot;application/vnd.xmi+xml&quot;), //</span>
+<span class="fc" id="L90">	XMI_CUSTOM(&quot;xmi-custom&quot;, &quot;application/vnd.xmi+xml&quot;), //</span>
+<span class="fc" id="L91">	XMI_SCRIPT(&quot;xmi-script&quot;, &quot;application/vnd.xmi+xml&quot;), //</span>
+<span class="fc" id="L92">	SCXML(&quot;scxml&quot;, &quot;application/scxml+xml&quot;), //</span>
+<span class="fc" id="L93">	GRAPHML(&quot;graphml&quot;, &quot;application/graphml+xml&quot;), //</span>
 	// Declared before PDF: fromCli(&quot;pdf&quot;) must give PDF
-<span class="fc" id="L93">	PDF_DETERMINISTIC(&quot;pdf&quot;, &quot;application/pdf&quot;), //</span>
-<span class="fc" id="L94">	PDF(&quot;pdf&quot;, &quot;application/pdf&quot;), //</span>
-<span class="fc" id="L95">	HTML(&quot;html&quot;, &quot;text/html&quot;), //</span>
-<span class="fc" id="L96">	HTML5(&quot;html5&quot;, &quot;text/html&quot;), //</span>
-<span class="fc" id="L97">	VDX(&quot;vdx&quot;, &quot;application/vnd.visio.xml&quot;), //</span>
-<span class="fc" id="L98">	LATEX(&quot;eps&quot;, &quot;application/x-latex&quot;), //</span>
-<span class="fc" id="L99">	LATEX_NO_PREAMBLE(&quot;eps-no-preamble&quot;, &quot;application/x-latex&quot;), //</span>
-<span class="fc" id="L100">	LATEX_DETERMINISTIC(&quot;eps&quot;, &quot;application/x-latex&quot;), //</span>
-<span class="fc" id="L101">	BASE64(&quot;base64&quot;, &quot;text/plain; charset=x-user-defined&quot;), //</span>
-<span class="fc" id="L102">	BRAILLE_PNG(&quot;braille-png&quot;, &quot;image/png&quot;), //</span>
-<span class="fc" id="L103">	OBFUSCATE(&quot;obfuscate&quot;, &quot;text/plain&quot;), //</span>
-<span class="fc" id="L104">	DEBUG(&quot;debug&quot;, &quot;text/plain&quot;), //</span>
-<span class="fc" id="L105">	NULL(&quot;null&quot;, &quot;text/plain&quot;), //</span>
+<span class="fc" id="L95">	PDF_DETERMINISTIC(&quot;pdf&quot;, &quot;application/pdf&quot;), //</span>
+<span class="fc" id="L96">	PDF(&quot;pdf&quot;, &quot;application/pdf&quot;), //</span>
+<span class="fc" id="L97">	HTML(&quot;html&quot;, &quot;text/html&quot;), //</span>
+<span class="fc" id="L98">	HTML5(&quot;html5&quot;, &quot;text/html&quot;), //</span>
+<span class="fc" id="L99">	VDX(&quot;vdx&quot;, &quot;application/vnd.visio.xml&quot;), //</span>
+<span class="fc" id="L100">	LATEX(&quot;eps&quot;, &quot;application/x-latex&quot;), //</span>
+<span class="fc" id="L101">	LATEX_NO_PREAMBLE(&quot;eps-no-preamble&quot;, &quot;application/x-latex&quot;), //</span>
+<span class="fc" id="L102">	LATEX_DETERMINISTIC(&quot;eps&quot;, &quot;application/x-latex&quot;), //</span>
+<span class="fc" id="L103">	BASE64(&quot;base64&quot;, &quot;text/plain; charset=x-user-defined&quot;), //</span>
+<span class="fc" id="L104">	BRAILLE_PNG(&quot;braille-png&quot;, &quot;image/png&quot;), //</span>
+<span class="fc" id="L105">	OBFUSCATE(&quot;obfuscate&quot;, &quot;text/plain&quot;), //</span>
+<span class="fc" id="L106">	DEBUG(&quot;debug&quot;, &quot;text/plain&quot;), //</span>
+<span class="fc" id="L107">	NULL(&quot;null&quot;, &quot;text/plain&quot;), //</span>
 
-<span class="fc" id="L107">	PREPROC(&quot;preproc&quot;, &quot;text/plain&quot;), //</span>
-<span class="fc" id="L108">	PNG(&quot;png&quot;, &quot;image/png&quot;), //</span>
-<span class="fc" id="L109">	PNG_EMPTY(&quot;png-empty&quot;, &quot;image/png&quot;), //</span>
-<span class="fc" id="L110">	RAW(&quot;raw&quot;, &quot;image/raw&quot;), //</span>
-<span class="fc" id="L111">	SVG_DETERMINISTIC(&quot;svg&quot;, &quot;image/svg+xml&quot;), //</span>
-<span class="fc" id="L112">	SVG(&quot;svg&quot;, &quot;image/svg+xml&quot;); //</span>
+<span class="fc" id="L109">	PREPROC(&quot;preproc&quot;, &quot;text/plain&quot;), //</span>
+<span class="fc" id="L110">	PNG(&quot;png&quot;, &quot;image/png&quot;), //</span>
+<span class="fc" id="L111">	PNG_EMPTY(&quot;png-empty&quot;, &quot;image/png&quot;), //</span>
+<span class="fc" id="L112">	RAW(&quot;raw&quot;, &quot;image/raw&quot;), //</span>
+<span class="fc" id="L113">	SVG_DETERMINISTIC(&quot;svg&quot;, &quot;image/svg+xml&quot;), //</span>
+<span class="fc" id="L114">	SVG(&quot;svg&quot;, &quot;image/svg+xml&quot;); //</span>
 
 	private final String mimeType;
 	private final String name;
 	private final static Map&lt;String, FileFormat&gt; byName;
 
 	static {
-<span class="fc" id="L119">		byName = new HashMap&lt;&gt;();</span>
-<span class="fc bfc" id="L120" title="All 2 branches covered.">		for (FileFormat format : values())</span>
-<span class="fc" id="L121">			byName.put(format.name, format);</span>
+<span class="fc" id="L121">		byName = new HashMap&lt;&gt;();</span>
+<span class="fc bfc" id="L122" title="All 2 branches covered.">		for (FileFormat format : values())</span>
+<span class="fc" id="L123">			byName.put(format.name, format);</span>
 	}
 
 	public static FileFormat fromCli(String formatName) {
-<span class="fc" id="L125">		return byName.get(formatName);</span>
+<span class="fc" id="L127">		return byName.get(formatName);</span>
 	}
 
-<span class="fc" id="L128">	private FileFormat(String name, String mimeType) {</span>
-<span class="fc" id="L129">		this.mimeType = mimeType;</span>
-<span class="fc" id="L130">		this.name = name;</span>
-<span class="fc" id="L131">	}</span>
+<span class="fc" id="L130">	private FileFormat(String name, String mimeType) {</span>
+<span class="fc" id="L131">		this.mimeType = mimeType;</span>
+<span class="fc" id="L132">		this.name = name;</span>
+<span class="fc" id="L133">	}</span>
 
 	public String getMimeType() {
-<span class="fc" id="L134">		return mimeType;</span>
+<span class="fc" id="L136">		return mimeType;</span>
 	}
 
 	/**
@@ -141,125 +143,128 @@ import net.sourceforge.plantuml.tikz.TikzFontDistortion;
 	 */
 	public String getFileSuffix() {
 		// Also in the TeaVM builds: the name() fallback below would give &quot;.svg_deterministic&quot;
-<span class="pc bpc" id="L144" title="1 of 2 branches missed.">		if (this == SVG_DETERMINISTIC)</span>
-<span class="nc" id="L145">			return &quot;.svg&quot;;</span>
-<span class="pc bpc" id="L146" title="1 of 2 branches missed.">		if (this == PDF_DETERMINISTIC)</span>
-<span class="nc" id="L147">			return &quot;.pdf&quot;;</span>
+<span class="pc bpc" id="L146" title="1 of 2 branches missed.">		if (this == SVG_DETERMINISTIC)</span>
+<span class="nc" id="L147">			return &quot;.svg&quot;;</span>
+<span class="pc bpc" id="L148" title="1 of 2 branches missed.">		if (this == PDF_DETERMINISTIC)</span>
+<span class="nc" id="L149">			return &quot;.pdf&quot;;</span>
+<span class="pc bpc" id="L150" title="1 of 2 branches missed.">		if (this == EPS_DETERMINISTIC)</span>
+<span class="nc" id="L151">			return &quot;.eps&quot;;</span>
 
-<span class="pc bpc" id="L149" title="1 of 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
-<span class="pc bpc" id="L150" title="1 of 2 branches missed.">			if (name().startsWith(&quot;XMI_CUSTOM&quot;))</span>
-<span class="nc" id="L151">				return &quot;.xmi_custom&quot;;</span>
+<span class="pc bpc" id="L153" title="1 of 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
+<span class="pc bpc" id="L154" title="1 of 2 branches missed.">			if (name().startsWith(&quot;XMI_CUSTOM&quot;))</span>
+<span class="nc" id="L155">				return &quot;.xmi_custom&quot;;</span>
 
-<span class="fc bfc" id="L153" title="All 2 branches covered.">			if (name().startsWith(&quot;XMI&quot;))</span>
-<span class="fc" id="L154">				return &quot;.xmi&quot;;</span>
+<span class="fc bfc" id="L157" title="All 2 branches covered.">			if (name().startsWith(&quot;XMI&quot;))</span>
+<span class="fc" id="L158">				return &quot;.xmi&quot;;</span>
 
-<span class="pc bpc" id="L156" title="3 of 6 branches missed.">			if (this == LATEX || this == LATEX_NO_PREAMBLE || this == LATEX_DETERMINISTIC)</span>
-<span class="nc" id="L157">				return &quot;.tex&quot;;</span>
+<span class="pc bpc" id="L160" title="3 of 6 branches missed.">			if (this == LATEX || this == LATEX_NO_PREAMBLE || this == LATEX_DETERMINISTIC)</span>
+<span class="nc" id="L161">				return &quot;.tex&quot;;</span>
 
-<span class="pc bpc" id="L159" title="1 of 2 branches missed.">			if (this == BRAILLE_PNG)</span>
-<span class="nc" id="L160">				return &quot;.braille.png&quot;;</span>
+<span class="pc bpc" id="L163" title="1 of 2 branches missed.">			if (this == BRAILLE_PNG)</span>
+<span class="nc" id="L164">				return &quot;.braille.png&quot;;</span>
 
-<span class="pc bpc" id="L162" title="1 of 2 branches missed.">			if (this == SVG_DETERMINISTIC)</span>
-<span class="nc" id="L163">				return &quot;.svg&quot;;</span>
+<span class="pc bpc" id="L166" title="1 of 2 branches missed.">			if (this == SVG_DETERMINISTIC)</span>
+<span class="nc" id="L167">				return &quot;.svg&quot;;</span>
 
-<span class="fc bfc" id="L165" title="All 2 branches covered.">			if (this == EPS_TEXT)</span>
-<span class="fc" id="L166">				return EPS.getFileSuffix();</span>
+<span class="fc bfc" id="L169" title="All 2 branches covered.">			if (this == EPS_TEXT)</span>
+<span class="fc" id="L170">				return EPS.getFileSuffix();</span>
 		}
 
-<span class="fc" id="L169">		return &quot;.&quot; + StringUtils.goLowerCase(name());</span>
+<span class="fc" id="L173">		return &quot;.&quot; + StringUtils.goLowerCase(name());</span>
 	}
 
-<span class="pc bpc" id="L172" title="1 of 2 branches missed.">	final static private BufferedImage imDummy = TeaVM.isTeaVM() ? null</span>
-<span class="fc" id="L173">			: new BufferedImage(100, 100, BufferedImage.TYPE_INT_RGB);</span>
-<span class="pc bpc" id="L174" title="1 of 2 branches missed.">	final static public Graphics2D gg = TeaVM.isTeaVM() ? null : imDummy.createGraphics();</span>
+<span class="pc bpc" id="L176" title="1 of 2 branches missed.">	final static private BufferedImage imDummy = TeaVM.isTeaVM() ? null</span>
+<span class="fc" id="L177">			: new BufferedImage(100, 100, BufferedImage.TYPE_INT_RGB);</span>
+<span class="pc bpc" id="L178" title="1 of 2 branches missed.">	final static public Graphics2D gg = TeaVM.isTeaVM() ? null : imDummy.createGraphics();</span>
 	static {
-<span class="pc bpc" id="L176" title="1 of 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
-<span class="fc" id="L177">			gg.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);</span>
-<span class="fc" id="L178">			gg.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, RenderingHints.VALUE_FRACTIONALMETRICS_ON);</span>
+<span class="pc bpc" id="L180" title="1 of 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
+<span class="fc" id="L181">			gg.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);</span>
+<span class="fc" id="L182">			gg.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, RenderingHints.VALUE_FRACTIONALMETRICS_ON);</span>
 		}
 	}
 
 	public StringBounder getDefaultStringBounder() {
-<span class="fc" id="L183">		return getDefaultStringBounder(TikzFontDistortion.getDefault(), SvgCharSizeHack.NO_HACK, Pragma.createEmpty());</span>
+<span class="fc" id="L187">		return getDefaultStringBounder(TikzFontDistortion.getDefault(), SvgCharSizeHack.NO_HACK, Pragma.createEmpty());</span>
 	}
 
 	public StringBounder getDefaultStringBounder(TikzFontDistortion tikzFontDistortion, SvgCharSizeHack charSizeHack,
 			Pragma pragma) {
 		// ::comment when JAVA8
-<span class="pc bpc" id="L189" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
-<span class="nc bnc" id="L190" title="All 2 branches missed.">			if (this == SVG_DETERMINISTIC)</span>
-<span class="nc" id="L191">				return new StringBounderFromWidthTable(this);</span>
+<span class="pc bpc" id="L193" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
+<span class="nc bnc" id="L194" title="All 2 branches missed.">			if (this == SVG_DETERMINISTIC)</span>
+<span class="nc" id="L195">				return new StringBounderFromWidthTable(this);</span>
 			// The PDF is written with the base-14 fonts: it measures with their AFM metrics, as on the JVM
-<span class="nc bnc" id="L193" title="All 4 branches missed.">			if (this == PDF || this == PDF_DETERMINISTIC)</span>
-<span class="nc" id="L194">				return new StringBounderOpenPdf();</span>
+<span class="nc bnc" id="L197" title="All 4 branches missed.">			if (this == PDF || this == PDF_DETERMINISTIC)</span>
+<span class="nc" id="L198">				return new StringBounderOpenPdf();</span>
 			// The text formats measure in character cells, not in pixels, in every build
-<span class="nc bnc" id="L196" title="All 6 branches missed.">			if (TeaVM.isC() &amp;&amp; (this == ATXT || this == UTXT))</span>
-<span class="nc" id="L197">				return new TextStringBounder(this);</span>
+<span class="nc bnc" id="L200" title="All 6 branches missed.">			if (TeaVM.isC() &amp;&amp; (this == ATXT || this == UTXT))</span>
+<span class="nc" id="L201">				return new TextStringBounder(this);</span>
 			// TeaVM C has no canvas to measure the text: the metrics of the fonts it
 			// embeds, which measure as Java does on Windows
-<span class="nc bnc" id="L200" title="All 2 branches missed.">			if (TeaVM.isC())</span>
-<span class="nc" id="L201">				return new StringBounderEmbeddedFont(this);</span>
-<span class="nc" id="L202">			return new StringBounderTeaVM();</span>
+<span class="nc bnc" id="L204" title="All 2 branches missed.">			if (TeaVM.isC())</span>
+<span class="nc" id="L205">				return new StringBounderEmbeddedFont(this);</span>
+<span class="nc" id="L206">			return new StringBounderTeaVM();</span>
 		}
 		// ::done
 
-<span class="pc bpc" id="L206" title="2 of 8 branches missed.">		switch (this) {</span>
+<span class="pc bpc" id="L210" title="2 of 8 branches missed.">		switch (this) {</span>
 		case LATEX:
 		case LATEX_NO_PREAMBLE:
-<span class="nc" id="L209">			final LatexEngine latexEngine = pragma.getLatexEngine();</span>
-<span class="nc bnc" id="L210" title="All 4 branches missed.">			if (latexEngine == LatexEngine.NONE || latexEngine == LatexEngine.UNKNOWN_OR_NOT_INSTALLED)</span>
-<span class="nc" id="L211">				return new StringBounderFromWidthTable(this);</span>
+<span class="nc" id="L213">			final LatexEngine latexEngine = pragma.getLatexEngine();</span>
+<span class="nc bnc" id="L214" title="All 4 branches missed.">			if (latexEngine == LatexEngine.NONE || latexEngine == LatexEngine.UNKNOWN_OR_NOT_INSTALLED)</span>
+<span class="nc" id="L215">				return new StringBounderFromWidthTable(this);</span>
 			try {
-<span class="nc" id="L213">				return new StringBounderTikz(latexEngine, tikzFontDistortion, this);</span>
-<span class="nc" id="L214">			} catch (Throwable e) {</span>
+<span class="nc" id="L217">				return new StringBounderTikz(latexEngine, tikzFontDistortion, this);</span>
+<span class="nc" id="L218">			} catch (Throwable e) {</span>
 				// The engine passed the --version probe but failed to actually measure
 				// text (e.g. missing tikz/standalone package). Fall back rather than
 				// propagate and produce empty output. See issue #2764.
-<span class="nc" id="L218">				return new StringBounderFromWidthTable(this);</span>
+<span class="nc" id="L222">				return new StringBounderFromWidthTable(this);</span>
 			}
 
 		case BRAILLE_PNG:
-<span class="nc" id="L222">			return new StringBounderBraille();</span>
+<span class="nc" id="L226">			return new StringBounderBraille();</span>
 
 		case DEBUG:
-<span class="fc" id="L225">			return new StringBounderDebug();</span>
+<span class="fc" id="L229">			return new StringBounderDebug();</span>
 
 		case SVG:
-<span class="fc" id="L228">			return new StringBounderSvg(charSizeHack);</span>
+<span class="fc" id="L232">			return new StringBounderSvg(charSizeHack);</span>
 
 		case LATEX_DETERMINISTIC:
 		case SVG_DETERMINISTIC:
-<span class="fc" id="L232">			return new StringBounderFromWidthTable(this);</span>
+		case EPS_DETERMINISTIC:
+<span class="fc" id="L237">			return new StringBounderFromWidthTable(this);</span>
 			
 		case ATXT:
 		case UTXT:
-<span class="fc" id="L236">			return new TextStringBounder(this);</span>
+<span class="fc" id="L241">			return new TextStringBounder(this);</span>
 
 		// ::comment when JAVA8
 		case PDF:
 		case PDF_DETERMINISTIC:
-<span class="fc" id="L241">			return new StringBounderOpenPdf();</span>
+<span class="fc" id="L246">			return new StringBounderOpenPdf();</span>
 		// ::done
 		}
 
-<span class="fc" id="L245">		return new StringBounderAwt();</span>
+<span class="fc" id="L250">		return new StringBounderAwt();</span>
 	}
 
 	private static final int CACHE_SIZE = 10_000;
 
-<span class="fc" id="L250">	private static final Map&lt;FontTextKey, XDimension2D&gt; DIMENSION_CACHE = new LinkedHashMap&lt;FontTextKey, XDimension2D&gt;(</span>
-<span class="fc" id="L251">			CACHE_SIZE, 0.75f, true) {</span>
+<span class="fc" id="L255">	private static final Map&lt;FontTextKey, XDimension2D&gt; DIMENSION_CACHE = new LinkedHashMap&lt;FontTextKey, XDimension2D&gt;(</span>
+<span class="fc" id="L256">			CACHE_SIZE, 0.75f, true) {</span>
 		@Override
 		protected boolean removeEldestEntry(Map.Entry&lt;FontTextKey, XDimension2D&gt; eldest) {
-<span class="pc bpc" id="L254" title="1 of 2 branches missed.">			return size() &gt; CACHE_SIZE;</span>
+<span class="pc bpc" id="L259" title="1 of 2 branches missed.">			return size() &gt; CACHE_SIZE;</span>
 		}
 	};
 
-<span class="fc" id="L258">	private static final Map&lt;FontTextKey, Double&gt; DESCENT_CACHE = new LinkedHashMap&lt;FontTextKey, Double&gt;(CACHE_SIZE,</span>
-<span class="fc" id="L259">			0.75f, true) {</span>
+<span class="fc" id="L263">	private static final Map&lt;FontTextKey, Double&gt; DESCENT_CACHE = new LinkedHashMap&lt;FontTextKey, Double&gt;(CACHE_SIZE,</span>
+<span class="fc" id="L264">			0.75f, true) {</span>
 		@Override
 		protected boolean removeEldestEntry(Map.Entry&lt;FontTextKey, Double&gt; eldest) {
-<span class="pc bpc" id="L262" title="1 of 2 branches missed.">			return size() &gt; CACHE_SIZE;</span>
+<span class="pc bpc" id="L267" title="1 of 2 branches missed.">			return size() &gt; CACHE_SIZE;</span>
 		}
 	};
 
@@ -267,55 +272,55 @@ import net.sourceforge.plantuml.tikz.TikzFontDistortion;
 		private final UFont font;
 		private final String text;
 
-<span class="fc" id="L270">		FontTextKey(UFont font, String text) {</span>
-<span class="fc" id="L271">			this.font = font;</span>
-<span class="fc" id="L272">			this.text = text;</span>
-<span class="fc" id="L273">		}</span>
+<span class="fc" id="L275">		FontTextKey(UFont font, String text) {</span>
+<span class="fc" id="L276">			this.font = font;</span>
+<span class="fc" id="L277">			this.text = text;</span>
+<span class="fc" id="L278">		}</span>
 
 		@Override
 		public boolean equals(Object obj) {
-<span class="fc" id="L277">			final FontTextKey other = (FontTextKey) obj;</span>
-<span class="pc bpc" id="L278" title="1 of 4 branches missed.">			return font.equals(other.font) &amp;&amp; text.equals(other.text);</span>
+<span class="fc" id="L282">			final FontTextKey other = (FontTextKey) obj;</span>
+<span class="pc bpc" id="L283" title="1 of 4 branches missed.">			return font.equals(other.font) &amp;&amp; text.equals(other.text);</span>
 		}
 
 		@Override
 		public int hashCode() {
-<span class="fc" id="L283">			return font.hashCode() * 31 + text.hashCode();</span>
+<span class="fc" id="L288">			return font.hashCode() * 31 + text.hashCode();</span>
 		}
 	}
 
 	static public XDimension2D getJavaDimension(UFont font, String text) {
-<span class="pc bpc" id="L288" title="1 of 2 branches missed.">		if (text.length() == 0)</span>
-<span class="nc" id="L289">			return new XDimension2D(0, 0);</span>
+<span class="pc bpc" id="L293" title="1 of 2 branches missed.">		if (text.length() == 0)</span>
+<span class="nc" id="L294">			return new XDimension2D(0, 0);</span>
 
-<span class="fc" id="L291">		final FontTextKey key = new FontTextKey(font, text);</span>
+<span class="fc" id="L296">		final FontTextKey key = new FontTextKey(font, text);</span>
 
-<span class="fc" id="L293">		synchronized (DIMENSION_CACHE) {</span>
-<span class="fc" id="L294">			XDimension2D cached = DIMENSION_CACHE.get(key);</span>
-<span class="fc bfc" id="L295" title="All 2 branches covered.">			if (cached != null)</span>
-<span class="fc" id="L296">				return cached;</span>
+<span class="fc" id="L298">		synchronized (DIMENSION_CACHE) {</span>
+<span class="fc" id="L299">			XDimension2D cached = DIMENSION_CACHE.get(key);</span>
+<span class="fc bfc" id="L300" title="All 2 branches covered.">			if (cached != null)</span>
+<span class="fc" id="L301">				return cached;</span>
 
-<span class="fc" id="L298">			final Font javaFont = font.getUnderlayingFont(text);</span>
-<span class="fc" id="L299">			final FontMetrics fm = gg.getFontMetrics(javaFont);</span>
-<span class="fc" id="L300">			final Rectangle2D rect = fm.getStringBounds(text, gg);</span>
-<span class="fc" id="L301">			final XDimension2D result = new XDimension2D(rect.getWidth(), rect.getHeight());</span>
-<span class="fc" id="L302">			DIMENSION_CACHE.put(key, result);</span>
-<span class="fc" id="L303">			return result;</span>
+<span class="fc" id="L303">			final Font javaFont = font.getUnderlayingFont(text);</span>
+<span class="fc" id="L304">			final FontMetrics fm = gg.getFontMetrics(javaFont);</span>
+<span class="fc" id="L305">			final Rectangle2D rect = fm.getStringBounds(text, gg);</span>
+<span class="fc" id="L306">			final XDimension2D result = new XDimension2D(rect.getWidth(), rect.getHeight());</span>
+<span class="fc" id="L307">			DIMENSION_CACHE.put(key, result);</span>
+<span class="fc" id="L308">			return result;</span>
 		}
 	}
 
 	static public double getJavaDescent(UFont font, String text) {
-<span class="fc" id="L308">		final FontTextKey key = new FontTextKey(font, text);</span>
+<span class="fc" id="L313">		final FontTextKey key = new FontTextKey(font, text);</span>
 
-<span class="fc" id="L310">		synchronized (DESCENT_CACHE) {</span>
-<span class="fc" id="L311">			final Double cached = DESCENT_CACHE.get(key);</span>
-<span class="fc bfc" id="L312" title="All 2 branches covered.">			if (cached != null)</span>
-<span class="fc" id="L313">				return cached;</span>
+<span class="fc" id="L315">		synchronized (DESCENT_CACHE) {</span>
+<span class="fc" id="L316">			final Double cached = DESCENT_CACHE.get(key);</span>
+<span class="fc bfc" id="L317" title="All 2 branches covered.">			if (cached != null)</span>
+<span class="fc" id="L318">				return cached;</span>
 
-<span class="fc" id="L315">			final double result = font.getUnderlayingFont(text).getLineMetrics(text, gg.getFontRenderContext())</span>
-<span class="fc" id="L316">					.getDescent();</span>
-<span class="fc" id="L317">			DESCENT_CACHE.put(key, result);</span>
-<span class="fc" id="L318">			return result;</span>
+<span class="fc" id="L320">			final double result = font.getUnderlayingFont(text).getLineMetrics(text, gg.getFontRenderContext())</span>
+<span class="fc" id="L321">					.getDescent();</span>
+<span class="fc" id="L322">			DESCENT_CACHE.put(key, result);</span>
+<span class="fc" id="L323">			return result;</span>
 		}
 	}
 
@@ -325,37 +330,40 @@ import net.sourceforge.plantuml.tikz.TikzFontDistortion;
 	 * @return &lt;code&gt;true&lt;/code&gt; for EPS.
 	 */
 	public boolean isEps() {
-<span class="nc bnc" id="L328" title="All 2 branches missed.">		if (this == EPS)</span>
-<span class="nc" id="L329">			return true;</span>
+<span class="nc bnc" id="L333" title="All 2 branches missed.">		if (this == EPS)</span>
+<span class="nc" id="L334">			return true;</span>
 
-<span class="nc bnc" id="L331" title="All 2 branches missed.">		if (this == EPS_TEXT)</span>
-<span class="nc" id="L332">			return true;</span>
+<span class="nc bnc" id="L336" title="All 2 branches missed.">		if (this == EPS_TEXT)</span>
+<span class="nc" id="L337">			return true;</span>
 
-<span class="nc" id="L334">		return false;</span>
+<span class="nc bnc" id="L339" title="All 2 branches missed.">		if (this == EPS_DETERMINISTIC)</span>
+<span class="nc" id="L340">			return true;</span>
+
+<span class="nc" id="L342">		return false;</span>
 	}
 
 	public boolean isXmi() {
-<span class="fc" id="L338">		return name().startsWith(&quot;XMI&quot;);</span>
+<span class="fc" id="L346">		return name().startsWith(&quot;XMI&quot;);</span>
 	}
 
 	public String changeName(String fileName, int cpt) {
-<span class="fc bfc" id="L342" title="All 2 branches covered.">		if (cpt == 0)</span>
-<span class="fc" id="L343">			return changeName(fileName, getFileSuffix());</span>
+<span class="fc bfc" id="L350" title="All 2 branches covered.">		if (cpt == 0)</span>
+<span class="fc" id="L351">			return changeName(fileName, getFileSuffix());</span>
 
-<span class="fc" id="L345">		return changeName(fileName, (String) GlobalConfig.getInstance().value(GlobalConfigKey.FILE_SEPARATOR)</span>
-<span class="fc" id="L346">				+ String.format(&quot;%03d&quot;, cpt) + getFileSuffix());</span>
+<span class="fc" id="L353">		return changeName(fileName, (String) GlobalConfig.getInstance().value(GlobalConfigKey.FILE_SEPARATOR)</span>
+<span class="fc" id="L354">				+ String.format(&quot;%03d&quot;, cpt) + getFileSuffix());</span>
 	}
 
 	private String changeName(String fileName, String replacement) {
-<span class="fc" id="L350">		String result = fileName.replaceAll(&quot;\\.\\w+$&quot;, replacement);</span>
-<span class="fc bfc" id="L351" title="All 2 branches covered.">		if (result.equals(fileName))</span>
-<span class="fc" id="L352">			result = fileName + replacement;</span>
+<span class="fc" id="L358">		String result = fileName.replaceAll(&quot;\\.\\w+$&quot;, replacement);</span>
+<span class="fc bfc" id="L359" title="All 2 branches covered.">		if (result.equals(fileName))</span>
+<span class="fc" id="L360">			result = fileName + replacement;</span>
 
-<span class="fc" id="L354">		return result;</span>
+<span class="fc" id="L362">		return result;</span>
 	}
 
 	public boolean doesSupportMetadata() {
-<span class="pc bpc" id="L358" title="1 of 4 branches missed.">		return this == PNG || this == SVG;</span>
+<span class="pc bpc" id="L366" title="1 of 4 branches missed.">		return this == PNG || this == SVG;</span>
 	}
 
 	private static final String META_HEADER_NEW = &quot;&lt;?plantuml-src &quot;;
@@ -364,37 +372,37 @@ import net.sourceforge.plantuml.tikz.TikzFontDistortion;
 		try {
 			// The C build cannot read the metadata of a PNG file (it needs ImageIO): the
 			// file is generated again
-<span class="pc bpc" id="L367" title="1 of 4 branches missed.">			if (this == PNG &amp;&amp; !TeaVM.isC()) {</span>
-<span class="fc" id="L368">				final MetadataTag tag = new MetadataTag(existingFile, &quot;plantuml&quot;);</span>
-<span class="fc" id="L369">				final String previousMetadata = tag.getData();</span>
-<span class="fc" id="L370">				final boolean sameMetadata = currentMetadata.equals(previousMetadata);</span>
-<span class="fc" id="L371">				return sameMetadata;</span>
+<span class="pc bpc" id="L375" title="1 of 4 branches missed.">			if (this == PNG &amp;&amp; !TeaVM.isC()) {</span>
+<span class="fc" id="L376">				final MetadataTag tag = new MetadataTag(existingFile, &quot;plantuml&quot;);</span>
+<span class="fc" id="L377">				final String previousMetadata = tag.getData();</span>
+<span class="fc" id="L378">				final boolean sameMetadata = currentMetadata.equals(previousMetadata);</span>
+<span class="fc" id="L379">				return sameMetadata;</span>
 			}
-<span class="pc bpc" id="L373" title="1 of 2 branches missed.">			if (this == SVG) {</span>
-<span class="fc" id="L374">				final String svg = FileUtils.readSvg(existingFile);</span>
-<span class="pc bpc" id="L375" title="1 of 2 branches missed.">				if (svg == null)</span>
-<span class="nc" id="L376">					return false;</span>
+<span class="pc bpc" id="L381" title="1 of 2 branches missed.">			if (this == SVG) {</span>
+<span class="fc" id="L382">				final String svg = FileUtils.readSvg(existingFile);</span>
+<span class="pc bpc" id="L383" title="1 of 2 branches missed.">				if (svg == null)</span>
+<span class="nc" id="L384">					return false;</span>
 
-<span class="fc" id="L378">				final String currentSignature = SvgGraphics.getMetadataHex(currentMetadata);</span>
+<span class="fc" id="L386">				final String currentSignature = SvgGraphics.getMetadataHex(currentMetadata);</span>
 
 				// New format: &lt;?plantuml-src ...?&gt;
-<span class="fc" id="L381">				final int idxNew = svg.lastIndexOf(META_HEADER_NEW);</span>
-<span class="pc bpc" id="L382" title="1 of 2 branches missed.">				if (idxNew != -1) {</span>
-<span class="fc" id="L383">					final String part = svg.substring(idxNew + META_HEADER_NEW.length());</span>
-<span class="fc" id="L384">					return part.startsWith(currentSignature + &quot;?&gt;&quot;);</span>
+<span class="fc" id="L389">				final int idxNew = svg.lastIndexOf(META_HEADER_NEW);</span>
+<span class="pc bpc" id="L390" title="1 of 2 branches missed.">				if (idxNew != -1) {</span>
+<span class="fc" id="L391">					final String part = svg.substring(idxNew + META_HEADER_NEW.length());</span>
+<span class="fc" id="L392">					return part.startsWith(currentSignature + &quot;?&gt;&quot;);</span>
 				}
 
 				// Old format: &lt;!--SRC=[...]--&gt;
-<span class="nc" id="L388">				final int idxOld = svg.lastIndexOf(SvgGraphics.META_HEADER);</span>
-<span class="nc bnc" id="L389" title="All 2 branches missed.">				if (idxOld != -1) {</span>
-<span class="nc" id="L390">					final String part = svg.substring(idxOld + SvgGraphics.META_HEADER.length());</span>
-<span class="nc" id="L391">					return part.startsWith(currentSignature + &quot;]&quot;);</span>
+<span class="nc" id="L396">				final int idxOld = svg.lastIndexOf(SvgGraphics.META_HEADER);</span>
+<span class="nc bnc" id="L397" title="All 2 branches missed.">				if (idxOld != -1) {</span>
+<span class="nc" id="L398">					final String part = svg.substring(idxOld + SvgGraphics.META_HEADER.length());</span>
+<span class="nc" id="L399">					return part.startsWith(currentSignature + &quot;]&quot;);</span>
 				}
 			}
-<span class="nc" id="L394">		} catch (IOException e) {</span>
-<span class="nc" id="L395">			Logme.error(e);</span>
-<span class="nc" id="L396">		}</span>
-<span class="nc" id="L397">		return false;</span>
+<span class="nc" id="L402">		} catch (IOException e) {</span>
+<span class="nc" id="L403">			Logme.error(e);</span>
+<span class="nc" id="L404">		}</span>
+<span class="nc" id="L405">		return false;</span>
 	}
 
 }

@@ -248,28 +248,28 @@ public class ActivityDiagram3 extends TitledDiagram {
 	}
 
 	public void split() {
-<span class="nc" id="L251">		final InstructionSplit instructionSplit = new InstructionSplit(current(), nextLinkRenderer(),</span>
-<span class="nc" id="L252">				swimlanes.getCurrentSwimlane(), null);</span>
-<span class="nc" id="L253">		setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="nc" id="L254">		current().add(instructionSplit);</span>
-<span class="nc" id="L255">		setCurrent(instructionSplit);</span>
-<span class="nc" id="L256">	}</span>
+<span class="fc" id="L251">		final InstructionSplit instructionSplit = new InstructionSplit(current(), nextLinkRenderer(),</span>
+<span class="fc" id="L252">				swimlanes.getCurrentSwimlane(), null);</span>
+<span class="fc" id="L253">		setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="fc" id="L254">		current().add(instructionSplit);</span>
+<span class="fc" id="L255">		setCurrent(instructionSplit);</span>
+<span class="fc" id="L256">	}</span>
 
 	public CommandExecutionResult splitAgain() {
-<span class="nc bnc" id="L259" title="All 2 branches missed.">		if (current() instanceof InstructionSplit) {</span>
-<span class="nc" id="L260">			((InstructionSplit) current()).splitAgain(nextLinkRenderer());</span>
-<span class="nc" id="L261">			setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="nc" id="L262">			return CommandExecutionResult.ok();</span>
+<span class="pc bpc" id="L259" title="1 of 2 branches missed.">		if (current() instanceof InstructionSplit) {</span>
+<span class="fc" id="L260">			((InstructionSplit) current()).splitAgain(nextLinkRenderer());</span>
+<span class="fc" id="L261">			setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="fc" id="L262">			return CommandExecutionResult.ok();</span>
 		}
 <span class="nc" id="L264">		return CommandExecutionResult.error(&quot;Cannot find split&quot;);</span>
 	}
 
 	public CommandExecutionResult endSplit() {
-<span class="nc bnc" id="L268" title="All 2 branches missed.">		if (current() instanceof InstructionSplit) {</span>
-<span class="nc" id="L269">			((InstructionSplit) current()).endSplit(nextLinkRenderer(), swimlanes.getCurrentSwimlane());</span>
-<span class="nc" id="L270">			setNextLinkRendererInternal(LinkRendering.none());</span>
-<span class="nc" id="L271">			setCurrent(((InstructionSplit) current()).getParent());</span>
-<span class="nc" id="L272">			return CommandExecutionResult.ok();</span>
+<span class="pc bpc" id="L268" title="1 of 2 branches missed.">		if (current() instanceof InstructionSplit) {</span>
+<span class="fc" id="L269">			((InstructionSplit) current()).endSplit(nextLinkRenderer(), swimlanes.getCurrentSwimlane());</span>
+<span class="fc" id="L270">			setNextLinkRendererInternal(LinkRendering.none());</span>
+<span class="fc" id="L271">			setCurrent(((InstructionSplit) current()).getParent());</span>
+<span class="fc" id="L272">			return CommandExecutionResult.ok();</span>
 		}
 <span class="nc" id="L274">		return CommandExecutionResult.error(&quot;Cannot find split&quot;);</span>
 	}
@@ -442,9 +442,9 @@ public class ActivityDiagram3 extends TitledDiagram {
 <span class="fc" id="L442">	}</span>
 
 	private void setNextLink(LinkRendering linkRenderer) {
-<span class="nc" id="L445">		Objects.requireNonNull(linkRenderer);</span>
+<span class="fc" id="L445">		Objects.requireNonNull(linkRenderer);</span>
 		// System.err.println(&quot;setNextLink=&quot; + linkRenderer);
-<span class="nc bnc" id="L447" title="All 2 branches missed.">		if (current() instanceof InstructionCollection) {</span>
+<span class="pc bpc" id="L447" title="1 of 2 branches missed.">		if (current() instanceof InstructionCollection) {</span>
 <span class="nc" id="L448">			final Instruction last = ((InstructionCollection) current()).getLast();</span>
 <span class="nc bnc" id="L449" title="All 2 branches missed.">			if (last instanceof InstructionWhile)</span>
 <span class="nc" id="L450">				((InstructionWhile) last).outColor(linkRenderer.getRainbow());</span>
@@ -452,8 +452,8 @@ public class ActivityDiagram3 extends TitledDiagram {
 <span class="nc" id="L452">				((InstructionIf) last).outColor(linkRenderer);</span>
 
 		}
-<span class="nc" id="L455">		this.setNextLinkRendererInternal(linkRenderer);</span>
-<span class="nc" id="L456">	}</span>
+<span class="fc" id="L455">		this.setNextLinkRendererInternal(linkRenderer);</span>
+<span class="fc" id="L456">	}</span>
 
 	public void setLabelNextArrow(Display label) {
 //		if (current() instanceof InstructionRepeat &amp;&amp; ((InstructionRepeat) current()).hasBackward()) {
@@ -470,12 +470,12 @@ public class ActivityDiagram3 extends TitledDiagram {
 <span class="fc" id="L470">	}</span>
 
 	public void setColorNextArrow(Rainbow color) {
-<span class="nc bnc" id="L473" title="All 2 branches missed.">		if (color == null)</span>
+<span class="pc bpc" id="L473" title="1 of 2 branches missed.">		if (color == null)</span>
 <span class="nc" id="L474">			return;</span>
 
-<span class="nc" id="L476">		final LinkRendering link = LinkRendering.create(color);</span>
-<span class="nc" id="L477">		setNextLink(link);</span>
-<span class="nc" id="L478">	}</span>
+<span class="fc" id="L476">		final LinkRendering link = LinkRendering.create(color);</span>
+<span class="fc" id="L477">		setNextLink(link);</span>
+<span class="fc" id="L478">	}</span>
 
 	public CommandExecutionResult addNote(Display note, NotePosition position, NoteType type, Colors colors,
 			Stereotype stereotype) {

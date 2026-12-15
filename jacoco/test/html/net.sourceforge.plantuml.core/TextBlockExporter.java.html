@@ -367,70 +367,73 @@ public class TextBlockExporter {
 		case EPS:
 <span class="fc" id="L368">			return new UGraphicEps(backcolor, colorMapper, stringBounder, EpsStrategy.getDefault2());</span>
 		case EPS_TEXT:
-<span class="fc" id="L370">			return new UGraphicEps(backcolor, colorMapper, stringBounder, EpsStrategy.WITH_MACRO_AND_TEXT);</span>
+		// EPS measured with the width table and written as PostScript text, not as
+		// the outlines of the AWT glyphs, so that it does not depend on the machine
+		case EPS_DETERMINISTIC:
+<span class="fc" id="L373">			return new UGraphicEps(backcolor, colorMapper, stringBounder, EpsStrategy.WITH_MACRO_AND_TEXT);</span>
 		case HTML5:
-<span class="nc" id="L372">			return new UGraphicHtml5(backcolor, colorMapper, stringBounder);</span>
+<span class="nc" id="L375">			return new UGraphicHtml5(backcolor, colorMapper, stringBounder);</span>
 		case VDX:
-<span class="nc" id="L374">			return new UGraphicVdx(backcolor, colorMapper, stringBounder);</span>
+<span class="nc" id="L377">			return new UGraphicVdx(backcolor, colorMapper, stringBounder);</span>
 		case LATEX:
 		case LATEX_DETERMINISTIC:
 		case LATEX_NO_PREAMBLE:
-<span class="fc" id="L378">			return new UGraphicTikz(backcolor, colorMapper, stringBounder, scaleFactor,</span>
-<span class="fc" id="L379">					fileFormatOption.getFileFormat(), p);</span>
+<span class="fc" id="L381">			return new UGraphicTikz(backcolor, colorMapper, stringBounder, scaleFactor,</span>
+<span class="fc" id="L382">					fileFormatOption.getFileFormat(), p);</span>
 		case BRAILLE_PNG:
-<span class="nc" id="L381">			return new UGraphicBraille(backcolor, colorMapper, stringBounder);</span>
+<span class="nc" id="L384">			return new UGraphicBraille(backcolor, colorMapper, stringBounder);</span>
 		case UTXT:
 		case ATXT:
-<span class="fc" id="L384">			return new UGraphicTxt(fileFormatOption.getFileFormat());</span>
+<span class="fc" id="L387">			return new UGraphicTxt(fileFormatOption.getFileFormat());</span>
 		case DEBUG:
-<span class="fc" id="L386">			return new UGraphicDebug(scaleFactor, dim, getSvgLinkTarget(), getHoverPathColorRGB(), seed,</span>
-<span class="fc" id="L387">					getPreserveAspectRatio());</span>
+<span class="fc" id="L389">			return new UGraphicDebug(scaleFactor, dim, getSvgLinkTarget(), getHoverPathColorRGB(), seed,</span>
+<span class="fc" id="L390">					getPreserveAspectRatio());</span>
 		default:
-<span class="nc" id="L389">			throw new UnsupportedOperationException(fileFormatOption.getFileFormat().toString());</span>
+<span class="nc" id="L392">			throw new UnsupportedOperationException(fileFormatOption.getFileFormat().toString());</span>
 		}
 	}
 
 	private UGraphic createUGraphicSVG(double scaleFactor, XDimension2D dim, Pragma p) {
-<span class="fc" id="L394">		SvgOption option = SvgOption.basic().withPreserveAspectRatio(getPreserveAspectRatio());</span>
-<span class="fc" id="L395">		option = option.withHoverPathColorRGB(getHoverPathColorRGB());</span>
-<span class="fc" id="L396">		option = option.withMinDim(dim);</span>
-<span class="fc" id="L397">		option = option.withBackcolor(backcolor);</span>
-<span class="fc" id="L398">		option = option.withScale(scaleFactor);</span>
-<span class="fc" id="L399">		option = option.withColorMapper(fileFormatOption.getColorMapper());</span>
-<span class="fc" id="L400">		option = option.withLinkTarget(getSvgLinkTarget());</span>
-<span class="fc" id="L401">		option = option.withFont(p.getValue(PragmaKey.SVG_FONT));</span>
-<span class="fc bfc" id="L402" title="All 2 branches covered.">		if (skinParam != null)</span>
-<span class="fc" id="L403">			option = option.withConfigurationStore(skinParam.options());</span>
-<span class="fc bfc" id="L404" title="All 2 branches covered.">		if (diagramType != null) {</span>
-<span class="fc" id="L405">			option = option.withRootAttribute(&quot;data-diagram-type&quot;, diagramType.name());</span>
+<span class="fc" id="L397">		SvgOption option = SvgOption.basic().withPreserveAspectRatio(getPreserveAspectRatio());</span>
+<span class="fc" id="L398">		option = option.withHoverPathColorRGB(getHoverPathColorRGB());</span>
+<span class="fc" id="L399">		option = option.withMinDim(dim);</span>
+<span class="fc" id="L400">		option = option.withBackcolor(backcolor);</span>
+<span class="fc" id="L401">		option = option.withScale(scaleFactor);</span>
+<span class="fc" id="L402">		option = option.withColorMapper(fileFormatOption.getColorMapper());</span>
+<span class="fc" id="L403">		option = option.withLinkTarget(getSvgLinkTarget());</span>
+<span class="fc" id="L404">		option = option.withFont(p.getValue(PragmaKey.SVG_FONT));</span>
+<span class="fc bfc" id="L405" title="All 2 branches covered.">		if (skinParam != null)</span>
+<span class="fc" id="L406">			option = option.withConfigurationStore(skinParam.options());</span>
+<span class="fc bfc" id="L407" title="All 2 branches covered.">		if (diagramType != null) {</span>
+<span class="fc" id="L408">			option = option.withRootAttribute(&quot;data-diagram-type&quot;, diagramType.name());</span>
 		}
 
-<span class="fc bfc" id="L408" title="All 2 branches covered.">		if (fileFormatOption.getDecimal() &gt;= 0)</span>
-<span class="fc" id="L409">			option = option.withDecimal(fileFormatOption.getDecimal());</span>
+<span class="fc bfc" id="L411" title="All 2 branches covered.">		if (fileFormatOption.getDecimal() &gt;= 0)</span>
+<span class="fc" id="L412">			option = option.withDecimal(fileFormatOption.getDecimal());</span>
 
-<span class="fc bfc" id="L411" title="All 2 branches covered.">		if (p.isTrue(PragmaKey.SVG_INTERACTIVE)) {</span>
-<span class="fc" id="L412">			String interactiveBaseFilename = &quot;default&quot;;</span>
-<span class="fc bfc" id="L413" title="All 2 branches covered.">			if (diagramType == DiagramType.SEQUENCE)</span>
-<span class="fc" id="L414">				interactiveBaseFilename = &quot;sequencediagram&quot;;</span>
-<span class="fc" id="L415">			option = option.withInteractive(interactiveBaseFilename);</span>
+<span class="fc bfc" id="L414" title="All 2 branches covered.">		if (p.isTrue(PragmaKey.SVG_INTERACTIVE)) {</span>
+<span class="fc" id="L415">			String interactiveBaseFilename = &quot;default&quot;;</span>
+<span class="fc bfc" id="L416" title="All 2 branches covered.">			if (diagramType == DiagramType.SEQUENCE)</span>
+<span class="fc" id="L417">				interactiveBaseFilename = &quot;sequencediagram&quot;;</span>
+<span class="fc" id="L418">			option = option.withInteractive(interactiveBaseFilename);</span>
 		}
 
-<span class="fc bfc" id="L418" title="All 2 branches covered.">		if (skinParam != null) {</span>
-<span class="fc" id="L419">			option = option.withLengthAdjust(skinParam.getlengthAdjust());</span>
-<span class="fc" id="L420">			option = option.withSvgDimensionStyle(skinParam.svgDimensionStyle());</span>
+<span class="fc bfc" id="L421" title="All 2 branches covered.">		if (skinParam != null) {</span>
+<span class="fc" id="L422">			option = option.withLengthAdjust(skinParam.getlengthAdjust());</span>
+<span class="fc" id="L423">			option = option.withSvgDimensionStyle(skinParam.svgDimensionStyle());</span>
 		}
 
-<span class="fc" id="L423">		return UGraphicSvg.build(option, false, seed, stringBounder, fileFormatOption.getFileFormat());</span>
+<span class="fc" id="L426">		return UGraphicSvg.build(option, false, seed, stringBounder, fileFormatOption.getFileFormat());</span>
 	}
 
 	// ::comment when JAVA8
 	private UGraphic createUGraphicPDF(double scaleFactor, XDimension2D dim, Pragma p) {
-<span class="fc" id="L428">		PdfOption option = new PdfOption();</span>
+<span class="fc" id="L431">		PdfOption option = new PdfOption();</span>
 //		SvgOption option = SvgOption.basic().withPreserveAspectRatio(getPreserveAspectRatio());
 //		option = option.withHoverPathColorRGB(getHoverPathColorRGB());
 //		option = option.withMinDim(dim);
-<span class="fc" id="L432">		option = option.withBackgroundColor(backcolor);</span>
-<span class="pc bpc" id="L433" title="1 of 2 branches missed.">		option = option.withDeterministic(fileFormatOption.getFileFormat() == FileFormat.PDF_DETERMINISTIC);</span>
+<span class="fc" id="L435">		option = option.withBackgroundColor(backcolor);</span>
+<span class="pc bpc" id="L436" title="1 of 2 branches missed.">		option = option.withDeterministic(fileFormatOption.getFileFormat() == FileFormat.PDF_DETERMINISTIC);</span>
 //		option = option.withScale(scaleFactor);
 //		option = option.withColorMapper(fileFormatOption.getColorMapper());
 //		option = option.withLinkTarget(getSvgLinkTarget());
@@ -441,92 +444,92 @@ public class TextBlockExporter {
 //			option = option.withRootAttribute(&quot;data-diagram-type&quot;, diagramType.name());
 //		}
 
-<span class="fc" id="L444">		return UGraphicPdf.build(option, stringBounder);</span>
+<span class="fc" id="L447">		return UGraphicPdf.build(option, stringBounder);</span>
 	}
 	// ::done
 
 	private UGraphic createUGraphicPNG(double scaleFactor, XDimension2D dim, String watermark, FileFormat format) {
-<span class="fc" id="L449">		XColor pngBackColor = new XColor(0, 0, 0, 0);</span>
+<span class="fc" id="L452">		XColor pngBackColor = new XColor(0, 0, 0, 0);</span>
 
-<span class="pc bpc" id="L451" title="1 of 2 branches missed.">		if (this.backcolor instanceof HColorSimple)</span>
-<span class="fc" id="L452">			pngBackColor = this.backcolor.toColor(fileFormatOption.getColorMapper());</span>
+<span class="pc bpc" id="L454" title="1 of 2 branches missed.">		if (this.backcolor instanceof HColorSimple)</span>
+<span class="fc" id="L455">			pngBackColor = this.backcolor.toColor(fileFormatOption.getColorMapper());</span>
 
-<span class="pc bpc" id="L454" title="1 of 2 branches missed.">		if (GlobalConfig.getInstance().boolValue(GlobalConfigKey.REPLACE_WHITE_BACKGROUND_BY_TRANSPARENT)</span>
-<span class="nc bnc" id="L455" title="All 4 branches missed.">				&amp;&amp; (XColor.WHITE.equals(pngBackColor) || XColor.BLACK.equals(pngBackColor)))</span>
-<span class="nc" id="L456">			pngBackColor = new XColor(0, 0, 0, 0);</span>
+<span class="pc bpc" id="L457" title="1 of 2 branches missed.">		if (GlobalConfig.getInstance().boolValue(GlobalConfigKey.REPLACE_WHITE_BACKGROUND_BY_TRANSPARENT)</span>
+<span class="nc bnc" id="L458" title="All 4 branches missed.">				&amp;&amp; (XColor.WHITE.equals(pngBackColor) || XColor.BLACK.equals(pngBackColor)))</span>
+<span class="nc" id="L459">			pngBackColor = new XColor(0, 0, 0, 0);</span>
 
-<span class="fc" id="L458">		final EmptyImageBuilder builder = new EmptyImageBuilder(watermark, (int) (dim.getWidth() * scaleFactor),</span>
-<span class="fc" id="L459">				(int) (dim.getHeight() * scaleFactor), pngBackColor, stringBounder);</span>
-<span class="fc" id="L460">		final Graphics2D graphics2D = builder.getGraphics2D();</span>
+<span class="fc" id="L461">		final EmptyImageBuilder builder = new EmptyImageBuilder(watermark, (int) (dim.getWidth() * scaleFactor),</span>
+<span class="fc" id="L462">				(int) (dim.getHeight() * scaleFactor), pngBackColor, stringBounder);</span>
+<span class="fc" id="L463">		final Graphics2D graphics2D = builder.getGraphics2D();</span>
 
-<span class="fc" id="L462">		final UGraphicG2d ug = new UGraphicG2d(backcolor, fileFormatOption.getColorMapper(), stringBounder, graphics2D,</span>
+<span class="fc" id="L465">		final UGraphicG2d ug = new UGraphicG2d(backcolor, fileFormatOption.getColorMapper(), stringBounder, graphics2D,</span>
 				scaleFactor, format);
 
-<span class="fc" id="L465">		ug.setPortableImage(builder.getPortableImage());</span>
-<span class="fc" id="L466">		final PortableImage im = ug.getPortableImage();</span>
-<span class="pc bpc" id="L467" title="1 of 2 branches missed.">		if (this.backcolor instanceof HColorGradient)</span>
-<span class="nc" id="L468">			ug.apply(this.backcolor.bg())</span>
-<span class="nc" id="L469">					.draw(URectangle.build(im.getWidth() / scaleFactor, im.getHeight() / scaleFactor));</span>
+<span class="fc" id="L468">		ug.setPortableImage(builder.getPortableImage());</span>
+<span class="fc" id="L469">		final PortableImage im = ug.getPortableImage();</span>
+<span class="pc bpc" id="L470" title="1 of 2 branches missed.">		if (this.backcolor instanceof HColorGradient)</span>
+<span class="nc" id="L471">			ug.apply(this.backcolor.bg())</span>
+<span class="nc" id="L472">					.draw(URectangle.build(im.getWidth() / scaleFactor, im.getHeight() / scaleFactor));</span>
 
-<span class="fc" id="L471">		return ug;</span>
+<span class="fc" id="L474">		return ug;</span>
 	}
 
 	// As createUGraphicPNG and EmptyImageBuilder (no watermark)
 	private UGraphic createUGraphicRaster(double scaleFactor, XDimension2D dim, RasterCanvas.Factory factory) {
-<span class="fc" id="L476">		XColor pngBackColor = new XColor(0, 0, 0, 0);</span>
+<span class="fc" id="L479">		XColor pngBackColor = new XColor(0, 0, 0, 0);</span>
 
-<span class="pc bpc" id="L478" title="1 of 2 branches missed.">		if (this.backcolor instanceof HColorSimple)</span>
-<span class="fc" id="L479">			pngBackColor = this.backcolor.toColor(fileFormatOption.getColorMapper());</span>
+<span class="pc bpc" id="L481" title="1 of 2 branches missed.">		if (this.backcolor instanceof HColorSimple)</span>
+<span class="fc" id="L482">			pngBackColor = this.backcolor.toColor(fileFormatOption.getColorMapper());</span>
 
-<span class="pc bpc" id="L481" title="1 of 2 branches missed.">		if (GlobalConfig.getInstance().boolValue(GlobalConfigKey.REPLACE_WHITE_BACKGROUND_BY_TRANSPARENT)</span>
-<span class="nc bnc" id="L482" title="All 4 branches missed.">				&amp;&amp; (XColor.WHITE.equals(pngBackColor) || XColor.BLACK.equals(pngBackColor)))</span>
-<span class="nc" id="L483">			pngBackColor = new XColor(0, 0, 0, 0);</span>
+<span class="pc bpc" id="L484" title="1 of 2 branches missed.">		if (GlobalConfig.getInstance().boolValue(GlobalConfigKey.REPLACE_WHITE_BACKGROUND_BY_TRANSPARENT)</span>
+<span class="nc bnc" id="L485" title="All 4 branches missed.">				&amp;&amp; (XColor.WHITE.equals(pngBackColor) || XColor.BLACK.equals(pngBackColor)))</span>
+<span class="nc" id="L486">			pngBackColor = new XColor(0, 0, 0, 0);</span>
 
-<span class="fc" id="L485">		final int limit = GraphvizUtils.getenvImageLimit();</span>
-<span class="fc" id="L486">		final int width = Math.min(limit, (int) (dim.getWidth() * scaleFactor));</span>
-<span class="fc" id="L487">		final int height = Math.min(limit, (int) (dim.getHeight() * scaleFactor));</span>
-<span class="pc bpc" id="L488" title="2 of 4 branches missed.">		if (width &lt;= 0 || height &lt;= 0)</span>
-<span class="nc" id="L489">			throw new IllegalArgumentException(&quot;width and height must be positive&quot;);</span>
+<span class="fc" id="L488">		final int limit = GraphvizUtils.getenvImageLimit();</span>
+<span class="fc" id="L489">		final int width = Math.min(limit, (int) (dim.getWidth() * scaleFactor));</span>
+<span class="fc" id="L490">		final int height = Math.min(limit, (int) (dim.getHeight() * scaleFactor));</span>
+<span class="pc bpc" id="L491" title="2 of 4 branches missed.">		if (width &lt;= 0 || height &lt;= 0)</span>
+<span class="nc" id="L492">			throw new IllegalArgumentException(&quot;width and height must be positive&quot;);</span>
 
-<span class="pc bpc" id="L491" title="1 of 2 branches missed.">		final RasterCanvas canvas = factory.create(width, height, pngBackColor.getAlpha() == 255);</span>
-<span class="pc bpc" id="L492" title="1 of 2 branches missed.">		if (pngBackColor.getAlpha() != 0) {</span>
-<span class="fc" id="L493">			canvas.setColor(pngBackColor.getRGB());</span>
-<span class="fc" id="L494">			canvas.fill(RasterPath.rectangle(0, 0, width, height, 0, 0));</span>
+<span class="pc bpc" id="L494" title="1 of 2 branches missed.">		final RasterCanvas canvas = factory.create(width, height, pngBackColor.getAlpha() == 255);</span>
+<span class="pc bpc" id="L495" title="1 of 2 branches missed.">		if (pngBackColor.getAlpha() != 0) {</span>
+<span class="fc" id="L496">			canvas.setColor(pngBackColor.getRGB());</span>
+<span class="fc" id="L497">			canvas.fill(RasterPath.rectangle(0, 0, width, height, 0, 0));</span>
 		}
 
-<span class="fc" id="L497">		final UGraphicRaster ug = new UGraphicRaster(backcolor, fileFormatOption.getColorMapper(), stringBounder,</span>
+<span class="fc" id="L500">		final UGraphicRaster ug = new UGraphicRaster(backcolor, fileFormatOption.getColorMapper(), stringBounder,</span>
 				canvas, scaleFactor);
-<span class="pc bpc" id="L499" title="1 of 2 branches missed.">		if (this.backcolor instanceof HColorGradient)</span>
-<span class="nc" id="L500">			ug.apply(this.backcolor.bg()).draw(URectangle.build(width / scaleFactor, height / scaleFactor));</span>
+<span class="pc bpc" id="L502" title="1 of 2 branches missed.">		if (this.backcolor instanceof HColorGradient)</span>
+<span class="nc" id="L503">			ug.apply(this.backcolor.bg()).draw(URectangle.build(width / scaleFactor, height / scaleFactor));</span>
 
-<span class="fc" id="L502">		return ug;</span>
+<span class="fc" id="L505">		return ug;</span>
 	}
 
 	private String getHoverPathColorRGB() {
-<span class="pc bpc" id="L506" title="1 of 2 branches missed.">		if (fileFormatOption.getHoverColor() != null)</span>
-<span class="nc" id="L507">			return fileFormatOption.getHoverColor();</span>
-<span class="fc bfc" id="L508" title="All 2 branches covered.">		if (skinParam != null) {</span>
-<span class="fc" id="L509">			final HColor color = skinParam.hoverPathColor();</span>
-<span class="pc bpc" id="L510" title="1 of 2 branches missed.">			if (color != null)</span>
-<span class="nc" id="L511">				return color.toRGB(fileFormatOption.getColorMapper());</span>
+<span class="pc bpc" id="L509" title="1 of 2 branches missed.">		if (fileFormatOption.getHoverColor() != null)</span>
+<span class="nc" id="L510">			return fileFormatOption.getHoverColor();</span>
+<span class="fc bfc" id="L511" title="All 2 branches covered.">		if (skinParam != null) {</span>
+<span class="fc" id="L512">			final HColor color = skinParam.hoverPathColor();</span>
+<span class="pc bpc" id="L513" title="1 of 2 branches missed.">			if (color != null)</span>
+<span class="nc" id="L514">				return color.toRGB(fileFormatOption.getColorMapper());</span>
 		}
-<span class="fc" id="L513">		return null;</span>
+<span class="fc" id="L516">		return null;</span>
 	}
 
 	private String getSvgLinkTarget() {
-<span class="pc bpc" id="L517" title="1 of 2 branches missed.">		if (fileFormatOption.getSvgLinkTarget() != null)</span>
-<span class="nc" id="L518">			return fileFormatOption.getSvgLinkTarget();</span>
-<span class="fc bfc" id="L519" title="All 2 branches covered.">		if (skinParam != null)</span>
-<span class="fc" id="L520">			return skinParam.getSvgLinkTarget();</span>
-<span class="fc" id="L521">		return null;</span>
+<span class="pc bpc" id="L520" title="1 of 2 branches missed.">		if (fileFormatOption.getSvgLinkTarget() != null)</span>
+<span class="nc" id="L521">			return fileFormatOption.getSvgLinkTarget();</span>
+<span class="fc bfc" id="L522" title="All 2 branches covered.">		if (skinParam != null)</span>
+<span class="fc" id="L523">			return skinParam.getSvgLinkTarget();</span>
+<span class="fc" id="L524">		return null;</span>
 	}
 
 	private String getPreserveAspectRatio() {
-<span class="pc bpc" id="L525" title="1 of 2 branches missed.">		if (fileFormatOption.getPreserveAspectRatio() != null)</span>
-<span class="nc" id="L526">			return fileFormatOption.getPreserveAspectRatio();</span>
-<span class="fc bfc" id="L527" title="All 2 branches covered.">		if (skinParam != null)</span>
-<span class="fc" id="L528">			return skinParam.getPreserveAspectRatio();</span>
-<span class="fc" id="L529">		return SkinParam.DEFAULT_PRESERVE_ASPECT_RATIO;</span>
+<span class="pc bpc" id="L528" title="1 of 2 branches missed.">		if (fileFormatOption.getPreserveAspectRatio() != null)</span>
+<span class="nc" id="L529">			return fileFormatOption.getPreserveAspectRatio();</span>
+<span class="fc bfc" id="L530" title="All 2 branches covered.">		if (skinParam != null)</span>
+<span class="fc" id="L531">			return skinParam.getPreserveAspectRatio();</span>
+<span class="fc" id="L532">		return SkinParam.DEFAULT_PRESERVE_ASPECT_RATIO;</span>
 	}
 
 	// =======================================================================
@@ -543,7 +546,7 @@ public class TextBlockExporter {
 	 * @return a new builder
 	 */
 	public static Builder builder(TextBlock textBlock, FileFormatOption fileFormatOption, boolean isHandwritten) {
-<span class="fc" id="L546">		return new Builder(textBlock, fileFormatOption, isHandwritten);</span>
+<span class="fc" id="L549">		return new Builder(textBlock, fileFormatOption, isHandwritten);</span>
 	}
 
 	public static class Builder {
@@ -554,73 +557,73 @@ public class TextBlockExporter {
 
 		// Optional with defaults
 		private ISkinParam skinParam;
-<span class="fc" id="L557">		private HColor backcolor = HColors.WHITE.withDark(HColors.BLACK);</span>
-<span class="fc" id="L558">		private ClockwiseTopRightBottomLeft margin = ClockwiseTopRightBottomLeft.none();</span>
+<span class="fc" id="L560">		private HColor backcolor = HColors.WHITE.withDark(HColors.BLACK);</span>
+<span class="fc" id="L561">		private ClockwiseTopRightBottomLeft margin = ClockwiseTopRightBottomLeft.none();</span>
 		private String metadata;
-<span class="fc" id="L560">		private long seed = 42;</span>
-<span class="fc" id="L561">		private int status = 0;</span>
+<span class="fc" id="L563">		private long seed = 42;</span>
+<span class="fc" id="L564">		private int status = 0;</span>
 		private Scale scale;
 		private String warningOrError;
 		private Pragma pragma;
 		private DiagramType diagramType;
 
-<span class="fc" id="L567">		private Builder(TextBlock textBlock, FileFormatOption fileFormatOption, boolean isHandwritten) {</span>
-<span class="fc" id="L568">			this.textBlock = textBlock;</span>
-<span class="fc" id="L569">			this.fileFormatOption = fileFormatOption;</span>
-<span class="fc" id="L570">			this.isHandwritten = isHandwritten;</span>
-<span class="fc bfc" id="L571" title="All 2 branches covered.">			if (textBlock.getBackcolor() != null) {</span>
-<span class="fc" id="L572">				this.backcolor = textBlock.getBackcolor();</span>
+<span class="fc" id="L570">		private Builder(TextBlock textBlock, FileFormatOption fileFormatOption, boolean isHandwritten) {</span>
+<span class="fc" id="L571">			this.textBlock = textBlock;</span>
+<span class="fc" id="L572">			this.fileFormatOption = fileFormatOption;</span>
+<span class="fc" id="L573">			this.isHandwritten = isHandwritten;</span>
+<span class="fc bfc" id="L574" title="All 2 branches covered.">			if (textBlock.getBackcolor() != null) {</span>
+<span class="fc" id="L575">				this.backcolor = textBlock.getBackcolor();</span>
 			}
-<span class="fc" id="L574">		}</span>
+<span class="fc" id="L577">		}</span>
 
 		public Builder skinParam(ISkinParam skinParam) {
-<span class="nc" id="L577">			this.skinParam = skinParam;</span>
-<span class="nc" id="L578">			return this;</span>
+<span class="nc" id="L580">			this.skinParam = skinParam;</span>
+<span class="nc" id="L581">			return this;</span>
 		}
 
 		public Builder backcolor(HColor backcolor) {
-<span class="fc" id="L582">			this.backcolor = backcolor;</span>
-<span class="fc" id="L583">			return this;</span>
+<span class="fc" id="L585">			this.backcolor = backcolor;</span>
+<span class="fc" id="L586">			return this;</span>
 		}
 
 		public Builder margin(ClockwiseTopRightBottomLeft margin) {
-<span class="fc" id="L587">			this.margin = margin;</span>
-<span class="fc" id="L588">			return this;</span>
+<span class="fc" id="L590">			this.margin = margin;</span>
+<span class="fc" id="L591">			return this;</span>
 		}
 
 		public Builder metadata(String metadata) {
-<span class="fc" id="L592">			this.metadata = metadata;</span>
-<span class="fc" id="L593">			return this;</span>
+<span class="fc" id="L595">			this.metadata = metadata;</span>
+<span class="fc" id="L596">			return this;</span>
 		}
 
 		public Builder seed(long seed) {
-<span class="fc" id="L597">			this.seed = seed;</span>
-<span class="fc" id="L598">			return this;</span>
+<span class="fc" id="L600">			this.seed = seed;</span>
+<span class="fc" id="L601">			return this;</span>
 		}
 
 		public Builder status(int status) {
-<span class="fc" id="L602">			this.status = status;</span>
-<span class="fc" id="L603">			return this;</span>
+<span class="fc" id="L605">			this.status = status;</span>
+<span class="fc" id="L606">			return this;</span>
 		}
 
 		public Builder scale(Scale scale) {
-<span class="fc" id="L607">			this.scale = scale;</span>
-<span class="fc" id="L608">			return this;</span>
+<span class="fc" id="L610">			this.scale = scale;</span>
+<span class="fc" id="L611">			return this;</span>
 		}
 
 		public Builder warningOrError(String warningOrError) {
-<span class="fc" id="L612">			this.warningOrError = warningOrError;</span>
-<span class="fc" id="L613">			return this;</span>
+<span class="fc" id="L615">			this.warningOrError = warningOrError;</span>
+<span class="fc" id="L616">			return this;</span>
 		}
 
 		public Builder pragma(Pragma pragma) {
-<span class="nc" id="L617">			this.pragma = pragma;</span>
-<span class="nc" id="L618">			return this;</span>
+<span class="nc" id="L620">			this.pragma = pragma;</span>
+<span class="nc" id="L621">			return this;</span>
 		}
 
 		public Builder diagramType(DiagramType diagramType) {
-<span class="nc" id="L622">			this.diagramType = diagramType;</span>
-<span class="nc" id="L623">			return this;</span>
+<span class="nc" id="L625">			this.diagramType = diagramType;</span>
+<span class="nc" id="L626">			return this;</span>
 		}
 
 		/**
@@ -631,32 +634,32 @@ public class TextBlockExporter {
 		 * @return this builder
 		 */
 		public Builder styled(TitledDiagram diagram) {
-<span class="fc" id="L634">			this.skinParam = diagram.getSkinParam();</span>
-<span class="fc" id="L635">			this.backcolor = diagram.calculateBackColor();</span>
-<span class="fc" id="L636">			this.margin = calculateMargin(diagram);</span>
-<span class="fc bfc" id="L637" title="All 2 branches covered.">			this.metadata = fileFormatOption.isWithMetadata() ? diagram.getMetadata() : null;</span>
-<span class="fc" id="L638">			this.seed = diagram.seed();</span>
-<span class="fc" id="L639">			this.warningOrError = diagram.getWarningOrError();</span>
-<span class="fc" id="L640">			this.status = 0;</span>
-<span class="fc" id="L641">			this.scale = diagram.getScale();</span>
-<span class="fc" id="L642">			this.pragma = diagram.getPragma();</span>
-<span class="fc" id="L643">			this.diagramType = diagram.getDiagramType();</span>
-<span class="fc" id="L644">			this.fileFormatOption = fileFormatOption</span>
-<span class="fc" id="L645">					.withTikzFontDistortion(diagram.getSkinParam().getTikzFontDistortion());</span>
-<span class="fc" id="L646">			this.fileFormatOption.getTikzFontDistortion().updateFromPragma(diagram.getPragma());</span>
-<span class="fc" id="L647">			return this;</span>
+<span class="fc" id="L637">			this.skinParam = diagram.getSkinParam();</span>
+<span class="fc" id="L638">			this.backcolor = diagram.calculateBackColor();</span>
+<span class="fc" id="L639">			this.margin = calculateMargin(diagram);</span>
+<span class="fc bfc" id="L640" title="All 2 branches covered.">			this.metadata = fileFormatOption.isWithMetadata() ? diagram.getMetadata() : null;</span>
+<span class="fc" id="L641">			this.seed = diagram.seed();</span>
+<span class="fc" id="L642">			this.warningOrError = diagram.getWarningOrError();</span>
+<span class="fc" id="L643">			this.status = 0;</span>
+<span class="fc" id="L644">			this.scale = diagram.getScale();</span>
+<span class="fc" id="L645">			this.pragma = diagram.getPragma();</span>
+<span class="fc" id="L646">			this.diagramType = diagram.getDiagramType();</span>
+<span class="fc" id="L647">			this.fileFormatOption = fileFormatOption</span>
+<span class="fc" id="L648">					.withTikzFontDistortion(diagram.getSkinParam().getTikzFontDistortion());</span>
+<span class="fc" id="L649">			this.fileFormatOption.getTikzFontDistortion().updateFromPragma(diagram.getPragma());</span>
+<span class="fc" id="L650">			return this;</span>
 		}
 
 		public TextBlockExporter build() {
-<span class="fc" id="L651">			return new TextBlockExporter(this);</span>
+<span class="fc" id="L654">			return new TextBlockExporter(this);</span>
 		}
 
 		private static ClockwiseTopRightBottomLeft calculateMargin(net.sourceforge.plantuml.TitledDiagram diagram) {
-<span class="fc" id="L655">			final Style style = diagram.getSkinParam().getCurrentStyleBuilder()</span>
-<span class="fc" id="L656">					.getMergedStyle(StyleQueries.DOCUMENT);</span>
-<span class="fc bfc" id="L657" title="All 2 branches covered.">			if (style.hasValue(PName.Margin))</span>
-<span class="fc" id="L658">				return style.getMargin();</span>
-<span class="fc" id="L659">			return diagram.getDefaultMargins();</span>
+<span class="fc" id="L658">			final Style style = diagram.getSkinParam().getCurrentStyleBuilder()</span>
+<span class="fc" id="L659">					.getMergedStyle(StyleQueries.DOCUMENT);</span>
+<span class="fc bfc" id="L660" title="All 2 branches covered.">			if (style.hasValue(PName.Margin))</span>
+<span class="fc" id="L661">				return style.getMargin();</span>
+<span class="fc" id="L662">			return diagram.getDefaultMargins();</span>
 		}
 	}
 

@@ -162,21 +162,22 @@ public class ScientificEquationSafe {
 	public ImageData export(OutputStream os, FileFormatOption fileFormat, float scale, HColor foregroundColor,
 			HColor backgroundColor) throws IOException {
 <span class="fc" id="L164">		final FileFormat format = fileFormat.getFileFormat();</span>
-<span class="pc bpc" id="L165" title="5 of 12 branches missed.">		if (format == FileFormat.PNG || format == FileFormat.SVG || format == FileFormat.SVG_DETERMINISTIC</span>
-				|| format == FileFormat.EPS || format == FileFormat.PDF || format == FileFormat.PDF_DETERMINISTIC) {
-<span class="fc" id="L167">			final TextBlock block = getTextBlock(foregroundColor, backgroundColor);</span>
-<span class="fc" id="L168">			return TextBlockExporter.builder(block, fileFormat, false).backcolor(DEFAULT_BACKGROUND)</span>
-<span class="fc" id="L169">					.scale(new ScaleSimple(scale)).build().exportTo(os);</span>
+<span class="pc bpc" id="L165" title="6 of 14 branches missed.">		if (format == FileFormat.PNG || format == FileFormat.SVG || format == FileFormat.SVG_DETERMINISTIC</span>
+				|| format == FileFormat.EPS || format == FileFormat.EPS_DETERMINISTIC || format == FileFormat.PDF
+				|| format == FileFormat.PDF_DETERMINISTIC) {
+<span class="fc" id="L168">			final TextBlock block = getTextBlock(foregroundColor, backgroundColor);</span>
+<span class="fc" id="L169">			return TextBlockExporter.builder(block, fileFormat, false).backcolor(DEFAULT_BACKGROUND)</span>
+<span class="fc" id="L170">					.scale(new ScaleSimple(scale)).build().exportTo(os);</span>
 		}
-<span class="nc" id="L171">		throw new UnsupportedOperationException();</span>
+<span class="nc" id="L172">		throw new UnsupportedOperationException();</span>
 	}
 
 	public final String getFormula() {
-<span class="nc" id="L175">		return formula;</span>
+<span class="nc" id="L176">		return formula;</span>
 	}
 
 	public final String getSource() {
-<span class="fc" id="L179">		return equation.getSource();</span>
+<span class="fc" id="L180">		return equation.getSource();</span>
 	}
 
 }

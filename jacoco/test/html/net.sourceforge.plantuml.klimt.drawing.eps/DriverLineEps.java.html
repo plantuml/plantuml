@@ -59,10 +59,13 @@ import net.sourceforge.plantuml.klimt.shape.ULine;
 <span class="nc" id="L59">			y2 = line.y2;</span>
 		}
 
-<span class="fc" id="L62">		eps.setStrokeColor(param.getColor().toColor(mapper));</span>
-<span class="fc" id="L63">		eps.setStrokeWidth(param.getStroke().getThickness(), param.getStroke().getDashVisible(),</span>
-<span class="fc" id="L64">				param.getStroke().getDashSpace());</span>
-<span class="fc" id="L65">		eps.epsLine(x, y, x2, y2);</span>
-<span class="fc" id="L66">	}</span>
+<span class="fc bfc" id="L62" title="All 2 branches covered.">		if (param.getColor().isTransparent())</span>
+<span class="fc" id="L63">			return;</span>
+
+<span class="fc" id="L65">		eps.setStrokeColor(param.getColor().toColor(mapper));</span>
+<span class="fc" id="L66">		eps.setStrokeWidth(param.getStroke().getThickness(), param.getStroke().getDashVisible(),</span>
+<span class="fc" id="L67">				param.getStroke().getDashSpace());</span>
+<span class="fc" id="L68">		eps.epsLine(x, y, x2, y2);</span>
+<span class="fc" id="L69">	}</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

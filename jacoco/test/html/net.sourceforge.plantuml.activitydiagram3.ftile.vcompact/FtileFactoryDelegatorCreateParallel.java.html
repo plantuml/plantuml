@@ -54,8 +54,8 @@ public final class FtileFactoryDelegatorCreateParallel extends FtileFactoryDeleg
 	public Ftile createParallel(List&lt;Ftile&gt; all, ForkStyle style, String label, Swimlane in, Swimlane out, Colors colors) {
 
 		AbstractParallelFtilesBuilder builder;
-<span class="pc bpc" id="L57" title="1 of 2 branches missed.">		if (style == ForkStyle.SPLIT)</span>
-<span class="nc" id="L58">			builder = new ParallelBuilderSplit(skinParam(), getStringBounder(), all, colors);</span>
+<span class="fc bfc" id="L57" title="All 2 branches covered.">		if (style == ForkStyle.SPLIT)</span>
+<span class="fc" id="L58">			builder = new ParallelBuilderSplit(skinParam(), getStringBounder(), all, colors);</span>
 <span class="pc bpc" id="L59" title="1 of 2 branches missed.">		else if (style == ForkStyle.MERGE)</span>
 <span class="nc" id="L60">			builder = new ParallelBuilderMerge(skinParam(), getStringBounder(), all, colors);</span>
 <span class="pc bpc" id="L61" title="1 of 2 branches missed.">		else if (style == ForkStyle.FORK)</span>

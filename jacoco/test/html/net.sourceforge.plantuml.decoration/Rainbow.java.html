@@ -107,20 +107,20 @@ public class Rainbow {
 
 	public static Rainbow build(ISkinParam skinParam, String colorString, int colorArrowSeparationSpace)
 			throws NoSuchColorException {
-<span class="nc bnc" id="L110" title="All 2 branches missed.">		if (colorString == null)</span>
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">		if (colorString == null)</span>
 <span class="nc" id="L111">			return Rainbow.none();</span>
 
-<span class="nc" id="L113">		final Rainbow result = new Rainbow(colorArrowSeparationSpace);</span>
-<span class="nc bnc" id="L114" title="All 2 branches missed.">		for (String s : colorString.split(&quot;;&quot;))</span>
-<span class="nc" id="L115">			result.colors.add(HtmlColorAndStyle.build(skinParam, s));</span>
+<span class="fc" id="L113">		final Rainbow result = new Rainbow(colorArrowSeparationSpace);</span>
+<span class="fc bfc" id="L114" title="All 2 branches covered.">		for (String s : colorString.split(&quot;;&quot;))</span>
+<span class="fc" id="L115">			result.colors.add(HtmlColorAndStyle.build(skinParam, s));</span>
 
-<span class="nc" id="L117">		return result;</span>
+<span class="fc" id="L117">		return result;</span>
 	}
 
 	public boolean isInvisible() {
-<span class="nc bnc" id="L121" title="All 2 branches missed.">		for (HtmlColorAndStyle style : colors)</span>
-<span class="nc bnc" id="L122" title="All 2 branches missed.">			if (style.getStyle().isInvisible())</span>
-<span class="nc" id="L123">				return true;</span>
+<span class="pc bpc" id="L121" title="1 of 2 branches missed.">		for (HtmlColorAndStyle style : colors)</span>
+<span class="pc bpc" id="L122" title="1 of 2 branches missed.">			if (style.getStyle().isInvisible())</span>
+<span class="fc" id="L123">				return true;</span>
 
 <span class="nc" id="L125">		return false;</span>
 	}
