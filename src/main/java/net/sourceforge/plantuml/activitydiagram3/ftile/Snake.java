@@ -297,7 +297,7 @@ public class Snake implements UShape {
 	}
 
 	static public boolean same(XPoint2D pt1, XPoint2D pt2) {
-		return pt1.distance(pt2) < 0.001;
+		return pt1.distance(pt2) < Direction.EPSILON;
 	}
 
 	public Snake merge(Snake other, StringBounder stringBounder) {
