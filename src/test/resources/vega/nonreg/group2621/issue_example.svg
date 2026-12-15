@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="175px" preserveAspectRatio="none" style="width:550px;height:175px;background:#FFFFFF;" version="1.1" viewBox="0 0 550 175" width="550px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--cluster Rectangle1-->
+    <g class="cluster" data-qualified-name="Rectangle1" data-source-line="35" id="ent0002">
+      <rect fill="none" height="147" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1;" width="156" x="378" y="4"/>
+      <text fill="#F00" font-size="14" font-style="italic" textLength="107.275" x="402.362" y="16.889">«my_stereotype»</text>
+      <text fill="#000" font-size="14" font-weight="700" textLength="70.875" x="420.563" y="30.889">Rectangle1</text>
+    </g>
+    <!--class Class1-->
+    <g class="entity" data-qualified-name="Class1" data-source-line="30" id="ent0001">
+      <rect fill="#F1F1F1" height="80" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="119.95" x="6" y="57"/>
+      <ellipse cx="21" cy="75" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="16" y="80">C</text>
+      <text fill="#F00" font-size="12" font-style="italic" textLength="91.95" x="33" y="71.333">«my_stereotype»</text>
+      <text fill="#000" font-size="14" textLength="42.875" x="57.538" y="84.889">Class1</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="124.95" y1="93" y2="93"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="124.95" y1="101" y2="101"/>
+      <g data-visibility-modifier="PUBLIC_METHOD">
+        <ellipse cx="17" cy="113.5" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/>
+      </g>
+      <text fill="#000" font-size="14" textLength="63.7" x="26" y="115.889">method1()</text>
+      <g data-visibility-modifier="PRIVATE_METHOD">
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="14" y="124.5"/>
+      </g>
+      <text fill="#000" font-size="14" textLength="63.7" x="26" y="129.889">method2()</text>
+    </g>
+    <g class="entity" data-qualified-name="GMN4" data-source-line="42" id="ent0005">
+      <path d="M282,85 L282,108 L361.581,108 L361.581,95 L351.581,85 L282,85" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+      <path d="M351.581,85 L351.581,95 L361.581,95 L351.581,85" fill="#FEFFDD" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-size="13" textLength="58.581" x="288" y="100.111">This works</text>
+    </g>
+    <g class="entity" data-qualified-name="GMN7" data-source-line="43" id="ent0008">
+      <path d="M144.5,85 L144.5,93 L126.105,97 L144.5,101 L144.5,108 A0,0 0 0 0 144.5,108 L263.813,108 A0,0 0 0 0 263.813,108 L263.813,95 L253.813,85 L144.5,85 A0,0 0 0 0 144.5,85" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+      <path d="M253.813,85 L253.813,95 L263.813,95 L253.813,85" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/>
+      <text fill="#000" font-size="13" textLength="98.313" x="150.5" y="100.111">This does not work</text>
+    </g>
+    <!--class Class2-->
+    <g class="entity" data-qualified-name="Rectangle1.Class2" data-source-line="36" id="ent0003">
+      <rect fill="#F1F1F1" height="76" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="89.7" x="428" y="59"/>
+      <ellipse cx="449.671" cy="75" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="444.671" y="80">C</text>
+      <text fill="#000" font-size="14" textLength="42.875" x="465.154" y="78.889">Class2</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="429" x2="516.7" y1="91" y2="91"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="429" x2="516.7" y1="99" y2="99"/>
+      <g data-visibility-modifier="PUBLIC_METHOD">
+        <ellipse cx="439" cy="111.5" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/>
+      </g>
+      <text fill="#000" font-size="14" textLength="63.7" x="448" y="113.889">method3()</text>
+      <g data-visibility-modifier="PRIVATE_METHOD">
+        <rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="436" y="122.5"/>
+      </g>
+      <text fill="#000" font-size="14" textLength="63.7" x="448" y="127.889">method4()</text>
+    </g>
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0005" data-link-type="association" id="lnk6">
+      <path d="M377.878,97 C377.796,97 377.714,97 377.631,97 C377.467,97 377.302,97 377.137,97 C376.808,97 376.478,97 376.149,97 C375.49,97 374.831,97 374.172,97 C372.854,97 371.537,97 370.219,97 C367.583,97 364.948,97 362.313,97" fill="none" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;"/>
+    </g>
+  </g>
+</svg>

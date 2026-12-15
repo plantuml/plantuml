@@ -1,0 +1,19 @@
+---
+output: svg
+---
+@startuml
+' issue #2621: "element { stereotype { ... } }" alone, one of the forms the
+' issue tried, colors the stereotype label of every class-like element.
+<style>
+element {
+  stereotype {
+    FontColor Red
+  }
+}
+</style>
+class C <<my_stereotype>> {
+  +method1()
+}
+interface I <<my_stereotype>>
+enum E <<my_stereotype>>
+@enduml

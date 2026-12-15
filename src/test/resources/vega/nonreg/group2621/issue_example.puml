@@ -1,0 +1,48 @@
+---
+output: svg
+---
+@startuml
+' issue #2621: the example of the issue. The stereotype of Class1 used to stay
+' black (only the skinparam ClassStereotypeFontColor reached it), while the one
+' of Rectangle1 was red. Both are red since #2936.
+<style>
+stereotype {
+    FontColor Red
+}
+element {
+    stereotype {
+        FontColor Red
+    }
+}
+class {
+    stereotype {
+        FontColor Red
+    }
+}
+classDiagram {
+    class {
+        stereotype {
+            FontColor Red
+        }
+    }
+    stereotype {
+        FontColor Red
+    }
+}
+</style>
+
+class Class1 <<my_stereotype>> {
+    +method1()
+    -method2()
+}
+
+rectangle Rectangle1 <<my_stereotype>> {
+    class Class2 {
+        +method3()
+        -method4()
+    }
+}
+
+note right of Rectangle1: This works
+note right of Class1: This does not work
+@enduml
