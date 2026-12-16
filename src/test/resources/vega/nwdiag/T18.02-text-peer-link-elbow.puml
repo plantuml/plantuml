@@ -1,0 +1,14 @@
+---
+output: utxt, atxt
+expected-description: (Nwdiag)
+---
+@startnwdiag
+network dmz {
+  web01 [address = "10.0.0.1"]
+  web02
+  web03
+}
+web03 -- backup
+web01 -- db
+backup [address = "10.0.9.9"]
+@endnwdiag

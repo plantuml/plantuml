@@ -1,0 +1,17 @@
+---
+output: utxt, atxt
+expected-description: (Nwdiag)
+---
+@startnwdiag
+network a {
+  web01 [address = "10.0.0.1, 10.0.0.2"]
+}
+network b {
+  web02 [address = "20.0.0.2"]
+  web01 [address = "20.0.0.1"]
+}
+network c {
+  address = "30.x.x.x/24"
+  web02 [address = "30.0.0.2"]
+}
+@endnwdiag

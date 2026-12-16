@@ -2,13 +2,13 @@
 
 Design note for the `nwdiag` package (`@startnwdiag`). It records what the current
 code does and why it keeps breaking, then proposes a new implementation that draws
-the same diagram in pixels (SVG, PNG...) and as text (`-tutxt`, `-tatxt`) from one
+the same diagram in pixels (SVG, PNG...) and as text (`-tutxt`, `-ttxt`) from one
 layout.
 
 The regression net is in `src/test/resources/vega/nwdiag/` (see its README): one
 test per example of <https://plantuml.com/nwdiag> (T01 to T15), the diagrams of the
-closed issues (T16) and the error messages (T17). Every step below is checked
-against it.
+closed issues (T16), the error messages and the warnings (T17), and what only the
+text output draws for now (T18). Every step below is checked against it.
 
 ---
 
@@ -22,8 +22,8 @@ against it.
   (address, label) nor go sideways.
 - Positions are computed while drawing: `drawNetworkTube()` stores `y`, `xmin` and
   `xmax` in each `Network`, which `NServerDraw.drawLinks()` reads afterwards.
-- There is no text rendering: `-tutxt` falls back to the generic output, which only
-  places the labels.
+- There was no text rendering: `-tutxt` fell back to the generic output, which only
+  places the labels. Since step 3 of section 5, the text output is the new renderer.
 
 The proposal is the pipeline that `chart` already uses (resolve once, then one
 renderer per medium), with one more stage because a network diagram has a real
@@ -276,7 +276,12 @@ line (the box is centered on the line, the addresses are written **beside** it, 
 the right, never across it), the height of each level (the addresses above and
 below the boxes, a header line for a group), the x of every line, and the
 rectangles of the groups. A group is at least as wide as its label, and the label
-is placed on the top border, between the lines when there is room.
+is written on the top border, between the lines that cross it: when no stretch of
+the border is long enough, the group widens where it costs the least (between two
+lines, or beside them). The first version of this note let the label hide a line
+when there was no room, as on T04.02, T06.01, T14 and T16.08. An address is written
+just under the bus, or the hidden bus of a peer link, that the line comes from, and
+just over the bus it goes down to: never on the border of a group.
 
 ### 4.4 Renderers
 
@@ -296,9 +301,13 @@ The text renderer draws the same geometry on an `InfinitePlan`, through an
 | Box | `┌─┐ └─┘`, line ends `┴` `┬` | ``,-. `-'``, line ends `+` |
 | Rounded shapes (cloud, database, storage, usecase, person, actor) | `╭─╮ ╰─╯` | `(` `)` |
 | Group | `┌┄┐ ┆ └┄┘`, label on the top border | `. : '` |
+| Peer link whose ends are not in the same column, on its hidden bus | `─`, `└ ┘ ┌ ┐` | `-`, `+` |
 
 Sprites and OpenIconic are left out of the text. Colors are ignored. The title goes
-through `DiagramChromeFactory.createAscii()`.
+through `DiagramChromeFactory.createAscii()`. A shorter line of a label is centered
+in its box, the odd space on its right. The diagram is drawn on a sparse canvas of
+its own, then copied to the `InfinitePlan`: an `AsciiBlock` gives its size before
+it is drawn, and the drawing starts left of its first column (the network labels).
 
 Text renderings of the Vega examples by the prototype (UTXT unless said otherwise):
 
@@ -472,10 +481,19 @@ as well; each step is one commit, checked against the whole Vega suite.
    first-fit, none after the crossing pass, and `arrangement = alternate`, which the
    model now reads (drawn from step 3 in text, step 4 in pixels). Groups are flat:
    nesting comes with step 6.
-3. **Text renderer**: `NwMetrics` for characters, `NwGeometry`, `NwCharset`,
-   `NwDiagram.exportTxt()`. `-tutxt`/`-tatxt` were useless, so nothing can regress:
-   add `utxt, atxt` to the `output:` of the T01 to T16 tests (the error tests stay
-   SVG only), as chart did with its T18 to T23.
+3. **Text renderer** (done). `nwdiag.geometry`: `NwMetrics`, the questions that
+   need a unit, and `NwGeometry`, every position computed once from the layout.
+   `nwdiag.txt`: `NwMetricsTxt` (characters), `NwCharset` (UTXT and ATXT), `NwTxt`,
+   the `AsciiBlock` that draws the geometry, and `NwDiagram.exportTxt()`.
+   `-tutxt`/`-ttxt` were useless, so nothing could regress: the T01 to T16 tests
+   record `utxt, atxt` too (T17 stays SVG only), and T18 holds what only the text
+   draws for now: `arrangement = alternate`, a peer link between two columns, two
+   networks one right after the other. The text is the prototype's on every Vega
+   example, except for three things the prototype did not handle: the label of a
+   group never hides a line (4.3), a peer link whose ends are in two columns turns
+   on its hidden bus, and the addresses of the links between two networks that
+   follow each other get rows of their own instead of being written over the upper
+   network.
 4. **Pixel renderer** on the same geometry: addresses beside the line, labels next
    to their bus, groups as wide as their label, the hexagon drawn. No pragma (section
    7): it replaces the old renderer at once, and the SVG references of T01 to T17

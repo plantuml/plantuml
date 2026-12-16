@@ -1,5 +1,5 @@
 ---
-output: svg
+output: svg, utxt, atxt
 expected-description: (Nwdiag)
 ---
 @startnwdiag

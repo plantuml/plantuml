@@ -9,9 +9,10 @@ GitHub that have been fixed.
 See the [Vega README](../README.md) for the test harness and execution notes.
 
 T01 to T15 follow the sections of the documentation page, in order. T16 keeps the diagrams of closed issues, T17 the
-error messages and the warnings. Every test is rendered as SVG only: the current implementation has no text rendering of its own
-(`-tutxt` falls back to the generic text output, which only places the labels), so no `.utxt`/`.atxt` reference is
-recorded yet.
+error messages and the warnings, T18 what only the text output draws for now. T01 to T16 are rendered as SVG, UTXT and
+ATXT: the text output is the new renderer of [NWDIAG.md](../../../../../NWDIAG.md) (model, unit-free layout,
+geometry in characters), the SVG is still the former one until step 4 of its migration plan. T17 is SVG only, T18
+text only.
 
 ## Test requirement groups
 
@@ -34,6 +35,7 @@ recorded yet.
 | T15 | Every shape |
 | T16 | Closed issues |
 | T17 | Errors and warnings |
+| T18 | Text output only: what the SVG renderer does not draw yet |
 
 File names follow `Tnn.xx-<group>-<slug>.puml`; all files are flat in this directory.
 
@@ -106,6 +108,9 @@ File names follow `Tnn.xx-<group>-<slug>.puml`; all files are flat in this direc
 |  | T17.03 | `T17.03-error-nested-network.puml` | A network cannot be nested |
 |  | T17.04 | `T17.04-warning-unknown-attribute.puml` | Unknown attributes of a node and of a group: a warning with the line and the known attributes, the diagram is drawn | [#1223](https://github.com/plantuml/plantuml/issues/1223) |
 |  | T17.05 | `T17.05-warning-attribute-outside.puml` | An attribute outside any network or group: a warning (it used to throw a `NullPointerException`) |
+| T18 — Text output | T18.01 | `T18.01-text-alternate-arrangement.puml` | `arrangement = alternate`: every other node above the bus, half the width | [#2038](https://github.com/plantuml/plantuml/issues/2038) |
+|  | T18.02 | `T18.02-text-peer-link-elbow.puml` | A peer link whose ends are not in the same column turns on its hidden bus |
+|  | T18.03 | `T18.03-text-consecutive-networks.puml` | Two networks one right after the other: the addresses of the links between them get their own rows |
 
 ## Notes
 

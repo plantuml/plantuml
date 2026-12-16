@@ -34,16 +34,24 @@
  */
 package net.sourceforge.plantuml.nwdiag;
 
+import java.io.IOException;
+import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import net.sourceforge.plantuml.FileFormat;
 import net.sourceforge.plantuml.FileFormatOption;
 import net.sourceforge.plantuml.TitledDiagram;
+import net.sourceforge.plantuml.api.ImageDataSimple;
+import net.sourceforge.plantuml.asciiverse.AsciiBlock;
+import net.sourceforge.plantuml.asciiverse.InfinitePlan;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
+import net.sourceforge.plantuml.core.DiagramChromeFactory;
 import net.sourceforge.plantuml.core.DiagramDescription;
 import net.sourceforge.plantuml.core.DiagramType;
+import net.sourceforge.plantuml.core.ImageData;
 import net.sourceforge.plantuml.core.UmlSource;
 import net.sourceforge.plantuml.jaws.Jaws;
 import net.sourceforge.plantuml.klimt.UTranslate;
@@ -63,6 +71,7 @@ import net.sourceforge.plantuml.nwdiag.core.NServer;
 import net.sourceforge.plantuml.nwdiag.core.NStackable;
 import net.sourceforge.plantuml.nwdiag.core.Network;
 import net.sourceforge.plantuml.nwdiag.core.NwGroup;
+import net.sourceforge.plantuml.nwdiag.layout.NwLayout;
 import net.sourceforge.plantuml.nwdiag.model.NwAttributes;
 import net.sourceforge.plantuml.nwdiag.model.NwModel;
 import net.sourceforge.plantuml.nwdiag.model.NwModelBuilder;
@@ -70,6 +79,7 @@ import net.sourceforge.plantuml.nwdiag.next.GridTextBlockDecorated;
 import net.sourceforge.plantuml.nwdiag.next.NBar;
 import net.sourceforge.plantuml.nwdiag.next.NPlayField;
 import net.sourceforge.plantuml.nwdiag.next.NServerDraw;
+import net.sourceforge.plantuml.nwdiag.txt.NwTxt;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.SName;
@@ -105,6 +115,21 @@ public class NwDiagram extends TitledDiagram {
 	 */
 	public NwModel getModel() {
 		return modelBuilder.getModel();
+	}
+
+	/**
+	 * UTXT and ATXT: the new model, laid out without unit, drawn in characters
+	 * (NWDIAG.md, 4.4). The title is the only chrome of the text output.
+	 */
+	@Override
+	protected ImageData exportTxt(OutputStream os, int index, FileFormat fileFormat) throws IOException {
+		final NwLayout layout = NwLayout.create(getModel());
+		final AsciiBlock raw = new NwTxt(layout, getPragma(), fileFormat == FileFormat.UTXT);
+		final AsciiBlock block = DiagramChromeFactory.createAscii(raw, this);
+		final InfinitePlan plan = new InfinitePlan(fileFormat);
+		block.asciiDraw(plan);
+		plan.exportTxt(os);
+		return ImageDataSimple.ok();
 	}
 
 	private void warn(String[] lines) {
