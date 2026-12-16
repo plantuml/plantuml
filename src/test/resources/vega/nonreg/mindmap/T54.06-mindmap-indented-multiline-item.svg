@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="MINDMAP" height="143px" preserveAspectRatio="none" style="width:331px;height:143px;background:#FFFFFF;" version="1.1" viewBox="0 0 331 143" width="331px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <rect fill="#F1F1F1" height="34" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="44.063" x="10" y="54"/>
+    <text fill="#000" font-size="14" textLength="24.063" x="20" y="74.889">root</text>
+    <rect fill="#F1F1F1" height="48" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="71.45" x="104.063" y="20"/>
+    <text fill="#000" font-size="14" textLength="51.45" x="114.063" y="40.889">multiline</text>
+    <text fill="#000" font-size="14" textLength="28.875" x="114.063" y="54.889">child</text>
+    <rect fill="#F1F1F1" height="34" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="84.663" x="225.513" y="27"/>
+    <text fill="#000" font-size="14" textLength="64.663" x="235.513" y="47.889">grandchild</text>
+    <path d="M175.513,44 L185.513,44 C200.513,44 200.513,44 215.513,44 L225.513,44" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M54.063,71 L64.063,71 C79.063,71 79.063,44 94.063,44 L104.063,44" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#F1F1F1" height="34" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="59.813" x="104.063" y="88"/>
+    <text fill="#000" font-size="14" textLength="39.813" x="114.063" y="108.889">sibling</text>
+    <path d="M54.063,71 L64.063,71 C79.063,71 79.063,105 94.063,105 L104.063,105" fill="none" style="stroke:#181818;stroke-width:1;"/>
+  </g>
+</svg>

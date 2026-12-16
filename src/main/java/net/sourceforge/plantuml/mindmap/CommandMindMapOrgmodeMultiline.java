@@ -89,7 +89,7 @@ public class CommandMindMapOrgmodeMultiline extends CommandMultilines2<MindMapDi
 		final String type = line0.get("TYPE", 0);
 		final String stringColor = line0.get("BACKCOLOR", 0);
 		final String shape = line0.get("SHAPE", 0);
-		// In this multiline variant the depth is simply the marker count minus one (no getSmartLevel)
+		// The actual depth comes from getSmartLevel; report the marker count minus one instead
 		final int level = type.length() - 1;
 		// The optional trailing stereotype is captured on the last line by the end pattern
 		final List<String> lineLast = StringUtils.getSplit(getEndPattern(), lines.getLast().getString());
@@ -110,6 +110,7 @@ public class CommandMindMapOrgmodeMultiline extends CommandMultilines2<MindMapDi
 	@Override
 	protected CommandExecutionResult executeNow(MindMapDiagram diagram, BlocLines lines, ParserPass currentPass)
 			throws NoSuchColorException {
+		final String firstLine = lines.getFirst().getString();
 		final RegexResult line0 = getStartingPattern().matcher(lines.getFirst().getTrimmed().getString());
 
 		final List<String> lineLast = StringUtils.getSplit(getEndPattern(), lines.getLast().getString());
@@ -125,11 +126,13 @@ public class CommandMindMapOrgmodeMultiline extends CommandMultilines2<MindMapDi
 		if (stringColor != null)
 			backColor = diagram.getSkinParam().getIHtmlColorSet().getColor(stringColor);
 
+		// The indentation before the markers is part of the type, as in CommandMindMapOrgmode
+		final int level = diagram.getSmartLevel(firstLine.substring(0, firstLine.indexOf(type)) + type);
 		if (stereotype == null)
-			return diagram.addIdea(backColor, type.length() - 1, lines.toDisplay(),
+			return diagram.addIdea(backColor, level, lines.toDisplay(),
 					IdeaShape.fromDesc(line0.get("SHAPE", 0)));
 
-		return diagram.addIdea(Stereotype.build(stereotype), backColor, type.length() - 1, lines.toDisplay(),
+		return diagram.addIdea(Stereotype.build(stereotype), backColor, level, lines.toDisplay(),
 				IdeaShape.fromDesc(line0.get("SHAPE", 0)));
 	}
 

@@ -1,0 +1,10 @@
+---
+output: svg
+---
+@startmindmap
+* root
+    *: multiline
+    child;
+        * grandchild
+    * sibling
+@endmindmap
