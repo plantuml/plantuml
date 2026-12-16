@@ -5,42 +5,20 @@
  * Copyright (C) 2004-2007 Universiteit Gent
  * Copyright (C) 2009 DENIZET Calixte
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or (at
- * your option) any later version.
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * This program is dual-licensed: you can redistribute it and/or modify it
+ * under the terms of either
+ *
+ *   a) the GNU General Public License as published by the Free Software
+ *      Foundation; either version 2 of the License, or (at your option)
+ *      any later version, with the Classpath exception (see the LICENSE
+ *      and COPYING files); or
+ *
+ *   b) the MIT License (see the LICENSE-MIT file).
  *
  * This program is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- * General Public License for more details.
- *
- * A copy of the GNU General Public License can be found in the file
- * LICENSE.txt provided with the source distribution of this program (see
- * the META-INF directory in the source jar). This license can also be
- * found on the GNU website at http://www.gnu.org/licenses/gpl.html.
- *
- * If you did not receive a copy of the GNU General Public License along
- * with this program, contact the lead developer, or write to the Free
- * Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- * 02110-1301, USA.
- *
- * Linking this library statically or dynamically with other modules
- * is making a combined work based on this library. Thus, the terms
- * and conditions of the GNU General Public License cover the whole
- * combination.
- *
- * As a special exception, the copyright holders of this library give you
- * permission to link this library with independent modules to produce
- * an executable, regardless of the license terms of these independent
- * modules, and to copy and distribute the resulting executable under terms
- * of your choice, provided that you also meet, for each linked independent
- * module, the terms and conditions of the license of that module.
- * An independent module is a module which is not derived from or based
- * on this library. If you modify this library, you may extend this exception
- * to your version of the library, but you are not obliged to do so.
- * If you do not wish to do so, delete this exception statement from your
- * version.
+ * WITHOUT ANY WARRANTY; see the license you have chosen for details.
  *
  */
 
@@ -72,32 +50,32 @@ public class SymbolAtom extends CharSymbol {
     private char unicode;
 
     static {
-<span class="fc" id="L75">        symbols = new TeXSymbolParser().readSymbols();</span>
+<span class="fc" id="L53">        symbols = new TeXSymbolParser().readSymbols();</span>
 
         // set valid symbol types
-<span class="fc" id="L78">        validSymbolTypes =  new BitSet(16);</span>
-<span class="fc" id="L79">        validSymbolTypes.set(TeXConstants.TYPE_ORDINARY);</span>
-<span class="fc" id="L80">        validSymbolTypes.set(TeXConstants.TYPE_BIG_OPERATOR);</span>
-<span class="fc" id="L81">        validSymbolTypes.set(TeXConstants.TYPE_BINARY_OPERATOR);</span>
-<span class="fc" id="L82">        validSymbolTypes.set(TeXConstants.TYPE_RELATION);</span>
-<span class="fc" id="L83">        validSymbolTypes.set(TeXConstants.TYPE_OPENING);</span>
-<span class="fc" id="L84">        validSymbolTypes.set(TeXConstants.TYPE_CLOSING);</span>
-<span class="fc" id="L85">        validSymbolTypes.set(TeXConstants.TYPE_PUNCTUATION);</span>
-<span class="fc" id="L86">        validSymbolTypes.set(TeXConstants.TYPE_ACCENT);</span>
-<span class="fc" id="L87">    }</span>
+<span class="fc" id="L56">        validSymbolTypes =  new BitSet(16);</span>
+<span class="fc" id="L57">        validSymbolTypes.set(TeXConstants.TYPE_ORDINARY);</span>
+<span class="fc" id="L58">        validSymbolTypes.set(TeXConstants.TYPE_BIG_OPERATOR);</span>
+<span class="fc" id="L59">        validSymbolTypes.set(TeXConstants.TYPE_BINARY_OPERATOR);</span>
+<span class="fc" id="L60">        validSymbolTypes.set(TeXConstants.TYPE_RELATION);</span>
+<span class="fc" id="L61">        validSymbolTypes.set(TeXConstants.TYPE_OPENING);</span>
+<span class="fc" id="L62">        validSymbolTypes.set(TeXConstants.TYPE_CLOSING);</span>
+<span class="fc" id="L63">        validSymbolTypes.set(TeXConstants.TYPE_PUNCTUATION);</span>
+<span class="fc" id="L64">        validSymbolTypes.set(TeXConstants.TYPE_ACCENT);</span>
+<span class="fc" id="L65">    }</span>
 
-<span class="nc" id="L89">    public SymbolAtom(SymbolAtom s, int type) throws InvalidSymbolTypeException {</span>
-<span class="nc bnc" id="L90" title="All 2 branches missed.">        if (!validSymbolTypes.get(type))</span>
-<span class="nc" id="L91">            throw new InvalidSymbolTypeException(</span>
+<span class="nc" id="L67">    public SymbolAtom(SymbolAtom s, int type) throws InvalidSymbolTypeException {</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">        if (!validSymbolTypes.get(type))</span>
+<span class="nc" id="L69">            throw new InvalidSymbolTypeException(</span>
                 &quot;The symbol type was not valid! &quot;
                 + &quot;Use one of the symbol type constants from the class 'TeXConstants'.&quot;);
-<span class="nc" id="L94">        name = s.name;</span>
-<span class="nc" id="L95">        this.type = type;</span>
-<span class="nc bnc" id="L96" title="All 2 branches missed.">        if (type == TeXConstants.TYPE_BIG_OPERATOR)</span>
-<span class="nc" id="L97">            this.type_limits = TeXConstants.SCRIPT_NORMAL;</span>
+<span class="nc" id="L72">        name = s.name;</span>
+<span class="nc" id="L73">        this.type = type;</span>
+<span class="nc bnc" id="L74" title="All 2 branches missed.">        if (type == TeXConstants.TYPE_BIG_OPERATOR)</span>
+<span class="nc" id="L75">            this.type_limits = TeXConstants.SCRIPT_NORMAL;</span>
 
-<span class="nc" id="L99">        delimiter = s.delimiter;</span>
-<span class="nc" id="L100">    }</span>
+<span class="nc" id="L77">        delimiter = s.delimiter;</span>
+<span class="nc" id="L78">    }</span>
 
     /**
      * Constructs a new symbol. This used by &quot;TeXSymbolParser&quot; and the symbol
@@ -107,24 +85,24 @@ public class SymbolAtom extends CharSymbol {
      * @param type symbol type constant
      * @param del whether the symbol is a delimiter
      */
-<span class="fc" id="L110">    public SymbolAtom(String name, int type, boolean del) {</span>
-<span class="fc" id="L111">        this.name = name;</span>
-<span class="fc" id="L112">        this.type = type;</span>
-<span class="fc bfc" id="L113" title="All 2 branches covered.">        if (type == TeXConstants.TYPE_BIG_OPERATOR)</span>
-<span class="fc" id="L114">            this.type_limits = TeXConstants.SCRIPT_NORMAL;</span>
+<span class="fc" id="L88">    public SymbolAtom(String name, int type, boolean del) {</span>
+<span class="fc" id="L89">        this.name = name;</span>
+<span class="fc" id="L90">        this.type = type;</span>
+<span class="fc bfc" id="L91" title="All 2 branches covered.">        if (type == TeXConstants.TYPE_BIG_OPERATOR)</span>
+<span class="fc" id="L92">            this.type_limits = TeXConstants.SCRIPT_NORMAL;</span>
 
-<span class="fc" id="L116">        delimiter = del;</span>
-<span class="fc" id="L117">    }</span>
+<span class="fc" id="L94">        delimiter = del;</span>
+<span class="fc" id="L95">    }</span>
 
     public SymbolAtom setUnicode(char c) {
-<span class="fc" id="L120">        this.unicode = c;</span>
-<span class="fc" id="L121">        return this;</span>
+<span class="fc" id="L98">        this.unicode = c;</span>
+<span class="fc" id="L99">        return this;</span>
     }
 
     public static void addSymbolAtom(InputStream in, String name) {
-<span class="fc" id="L125">        TeXSymbolParser tsp = new TeXSymbolParser(in, name);</span>
-<span class="fc" id="L126">        symbols.putAll(tsp.readSymbols());</span>
-<span class="fc" id="L127">    }</span>
+<span class="fc" id="L103">        TeXSymbolParser tsp = new TeXSymbolParser(in, name);</span>
+<span class="fc" id="L104">        symbols.putAll(tsp.readSymbols());</span>
+<span class="fc" id="L105">    }</span>
 
     /**
      * Looks up the name in the table and returns the corresponding SymbolAtom representing
@@ -135,48 +113,48 @@ public class SymbolAtom extends CharSymbol {
      * @throws SymbolNotFoundException if no symbol with the given name was found
      */
     public static SymbolAtom get(String name) throws SymbolNotFoundException {
-<span class="fc" id="L138">        Object obj = symbols.get(name);</span>
-<span class="fc bfc" id="L139" title="All 2 branches covered.">        if (obj == null) // not found</span>
-<span class="fc" id="L140">            throw new SymbolNotFoundException(name);</span>
+<span class="fc" id="L116">        Object obj = symbols.get(name);</span>
+<span class="fc bfc" id="L117" title="All 2 branches covered.">        if (obj == null) // not found</span>
+<span class="fc" id="L118">            throw new SymbolNotFoundException(name);</span>
         else
             // A copy: the macros (\limits, \nolimits, \normal), setUnicode and others change the
             // atom that they are given. On the one of the table they changed every later formula
             // of the JVM (a \sum\nolimits made all the following \sum have their limits as scripts).
-<span class="fc" id="L145">            return (SymbolAtom) ((SymbolAtom) obj).clone();</span>
+<span class="fc" id="L123">            return (SymbolAtom) ((SymbolAtom) obj).clone();</span>
     }
 
     public String getName() {
-<span class="fc" id="L149">        return name;</span>
+<span class="fc" id="L127">        return name;</span>
     }
 
     public Box createBox(TeXEnvironment env) {
-<span class="fc" id="L153">        TeXFont tf = env.getTeXFont();</span>
-<span class="fc" id="L154">        int style = env.getStyle();</span>
-<span class="fc" id="L155">        Char c = tf.getChar(name, style);</span>
-<span class="fc" id="L156">        Box cb = new CharBox(c);</span>
-<span class="pc bpc" id="L157" title="5 of 6 branches missed.">        if (env.getSmallCap() &amp;&amp; unicode != 0 &amp;&amp; Character.isLowerCase(unicode)) {</span>
+<span class="fc" id="L131">        TeXFont tf = env.getTeXFont();</span>
+<span class="fc" id="L132">        int style = env.getStyle();</span>
+<span class="fc" id="L133">        Char c = tf.getChar(name, style);</span>
+<span class="fc" id="L134">        Box cb = new CharBox(c);</span>
+<span class="pc bpc" id="L135" title="5 of 6 branches missed.">        if (env.getSmallCap() &amp;&amp; unicode != 0 &amp;&amp; Character.isLowerCase(unicode)) {</span>
             try {
-<span class="nc" id="L159">                cb = new ScaleBox(new CharBox(tf.getChar(TeXFormula.symbolTextMappings[Character.toUpperCase(unicode)], style)), 0.8, 0.8);</span>
-<span class="nc" id="L160">            } catch (SymbolMappingNotFoundException e) { }</span>
+<span class="nc" id="L137">                cb = new ScaleBox(new CharBox(tf.getChar(TeXFormula.symbolTextMappings[Character.toUpperCase(unicode)], style)), 0.8, 0.8);</span>
+<span class="nc" id="L138">            } catch (SymbolMappingNotFoundException e) { }</span>
         }
 
-<span class="fc bfc" id="L163" title="All 2 branches covered.">        if (type == TeXConstants.TYPE_BIG_OPERATOR) {</span>
-<span class="pc bpc" id="L164" title="1 of 4 branches missed.">            if (style &lt; TeXConstants.STYLE_TEXT &amp;&amp; tf.hasNextLarger(c))</span>
-<span class="fc" id="L165">                c = tf.getNextLarger(c, style);</span>
-<span class="fc" id="L166">            cb = new CharBox(c);</span>
-<span class="fc" id="L167">            cb.setShift(-(cb.getHeight() + cb.getDepth()) / 2 - env.getTeXFont().getAxisHeight(env.getStyle()));</span>
-<span class="fc" id="L168">            float delta = c.getItalic();</span>
-<span class="fc" id="L169">            HorizontalBox hb = new HorizontalBox(cb);</span>
-<span class="fc bfc" id="L170" title="All 2 branches covered.">            if (delta &gt; TeXFormula.PREC)</span>
-<span class="fc" id="L171">                hb.add(new StrutBox(delta, 0, 0, 0));</span>
-<span class="fc" id="L172">            return hb;</span>
+<span class="fc bfc" id="L141" title="All 2 branches covered.">        if (type == TeXConstants.TYPE_BIG_OPERATOR) {</span>
+<span class="pc bpc" id="L142" title="1 of 4 branches missed.">            if (style &lt; TeXConstants.STYLE_TEXT &amp;&amp; tf.hasNextLarger(c))</span>
+<span class="fc" id="L143">                c = tf.getNextLarger(c, style);</span>
+<span class="fc" id="L144">            cb = new CharBox(c);</span>
+<span class="fc" id="L145">            cb.setShift(-(cb.getHeight() + cb.getDepth()) / 2 - env.getTeXFont().getAxisHeight(env.getStyle()));</span>
+<span class="fc" id="L146">            float delta = c.getItalic();</span>
+<span class="fc" id="L147">            HorizontalBox hb = new HorizontalBox(cb);</span>
+<span class="fc bfc" id="L148" title="All 2 branches covered.">            if (delta &gt; TeXFormula.PREC)</span>
+<span class="fc" id="L149">                hb.add(new StrutBox(delta, 0, 0, 0));</span>
+<span class="fc" id="L150">            return hb;</span>
         }
-<span class="fc" id="L174">        return cb;</span>
+<span class="fc" id="L152">        return cb;</span>
     }
 
     public CharFont getCharFont(TeXFont tf) {
         // style doesn't matter here
-<span class="fc" id="L179">        return tf.getChar(name, TeXConstants.STYLE_DISPLAY).getCharFont();</span>
+<span class="fc" id="L157">        return tf.getChar(name, TeXConstants.STYLE_DISPLAY).getCharFont();</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

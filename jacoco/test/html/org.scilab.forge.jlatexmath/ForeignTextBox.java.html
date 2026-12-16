@@ -2,9 +2,13 @@
  * =========================================================================
  * This file is NOT part of upstream JLaTeXMath, it was added for PLAN.md
  * (text that has no TeX glyph, such as CJK, is drawn by the host application).
- * It is released under the same terms as the library: GNU GPL version 2 or
- * later, with the GNU linking exception (see the header of the other files of
- * this package).
+ * It is released under the same terms as the library:
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * that is, at your option, the GNU General Public License version 2 or later
+ * with the Classpath exception, or the MIT License (see the LICENSE-MIT file
+ * and readme.md in this directory).
  * =========================================================================
  */
 
@@ -21,24 +25,24 @@ public class ForeignTextBox extends Box {
     /**
      * @param fontSize the font size, in the units of the box (the size of 1 em)
      */
-<span class="fc" id="L24">    public ForeignTextBox(String text, float width, float height, float depth, float fontSize) {</span>
-<span class="fc" id="L25">        this.text = text;</span>
-<span class="fc" id="L26">        this.width = width;</span>
-<span class="fc" id="L27">        this.height = height;</span>
-<span class="fc" id="L28">        this.depth = depth;</span>
-<span class="fc" id="L29">        this.fontSize = fontSize;</span>
-<span class="fc" id="L30">    }</span>
+<span class="fc" id="L28">    public ForeignTextBox(String text, float width, float height, float depth, float fontSize) {</span>
+<span class="fc" id="L29">        this.text = text;</span>
+<span class="fc" id="L30">        this.width = width;</span>
+<span class="fc" id="L31">        this.height = height;</span>
+<span class="fc" id="L32">        this.depth = depth;</span>
+<span class="fc" id="L33">        this.fontSize = fontSize;</span>
+<span class="fc" id="L34">    }</span>
 
     public void draw(TeXGraphics g2, float x, float y) {
-<span class="fc" id="L33">        drawDebug(g2, x, y);</span>
-<span class="fc" id="L34">        g2.saveTransform();</span>
-<span class="fc" id="L35">        g2.translate(x, y);</span>
-<span class="fc" id="L36">        g2.drawText(text, fontSize);</span>
-<span class="fc" id="L37">        g2.restoreTransform();</span>
-<span class="fc" id="L38">    }</span>
+<span class="fc" id="L37">        drawDebug(g2, x, y);</span>
+<span class="fc" id="L38">        g2.saveTransform();</span>
+<span class="fc" id="L39">        g2.translate(x, y);</span>
+<span class="fc" id="L40">        g2.drawText(text, fontSize);</span>
+<span class="fc" id="L41">        g2.restoreTransform();</span>
+<span class="fc" id="L42">    }</span>
 
     public int getLastFontId() {
-<span class="fc" id="L41">        return TeXFont.NO_FONT;</span>
+<span class="fc" id="L45">        return TeXFont.NO_FONT;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

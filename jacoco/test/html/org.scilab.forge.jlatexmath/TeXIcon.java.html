@@ -5,42 +5,20 @@
  * Copyright (C) 2004-2007 Universiteit Gent
  * Copyright (C) 2009 DENIZET Calixte
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or (at
- * your option) any later version.
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * This program is dual-licensed: you can redistribute it and/or modify it
+ * under the terms of either
+ *
+ *   a) the GNU General Public License as published by the Free Software
+ *      Foundation; either version 2 of the License, or (at your option)
+ *      any later version, with the Classpath exception (see the LICENSE
+ *      and COPYING files); or
+ *
+ *   b) the MIT License (see the LICENSE-MIT file).
  *
  * This program is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- * General Public License for more details.
- *
- * A copy of the GNU General Public License can be found in the file
- * LICENSE.txt provided with the source distribution of this program (see
- * the META-INF directory in the source jar). This license can also be
- * found on the GNU website at http://www.gnu.org/licenses/gpl.html.
- *
- * If you did not receive a copy of the GNU General Public License along
- * with this program, contact the lead developer, or write to the Free
- * Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- * 02110-1301, USA.
- *
- * Linking this library statically or dynamically with other modules
- * is making a combined work based on this library. Thus, the terms
- * and conditions of the GNU General Public License cover the whole
- * combination.
- *
- * As a special exception, the copyright holders of this library give you
- * permission to link this library with independent modules to produce
- * an executable, regardless of the license terms of these independent
- * modules, and to copy and distribute the resulting executable under terms
- * of your choice, provided that you also meet, for each linked independent
- * module, the terms and conditions of the license of that module.
- * An independent module is a module which is not derived from or based
- * on this library. If you modify this library, you may extend this exception
- * to your version of the library, but you are not obliged to do so.
- * If you do not wish to do so, delete this exception statement from your
- * version.
+ * WITHOUT ANY WARRANTY; see the license you have chosen for details.
  *
  */
 
@@ -63,18 +41,18 @@ package org.scilab.forge.jlatexmath;
 public class TeXIcon {
 
 
-<span class="fc" id="L66">    public static float defaultSize = -1;</span>
-<span class="fc" id="L67">    public static float magFactor = 0;</span>
+<span class="fc" id="L44">    public static float defaultSize = -1;</span>
+<span class="fc" id="L45">    public static float magFactor = 0;</span>
 
     private Box box;
 
     private final float size;
 
-<span class="fc" id="L73">    private TeXInsets insets = new TeXInsets(0, 0, 0, 0);</span>
+<span class="fc" id="L51">    private TeXInsets insets = new TeXInsets(0, 0, 0, 0);</span>
 
-<span class="fc" id="L75">    private TeXColor fg = null;</span>
+<span class="fc" id="L53">    private TeXColor fg = null;</span>
 
-<span class="fc" id="L77">    public boolean isColored = false;</span>
+<span class="fc" id="L55">    public boolean isColored = false;</span>
 
     /**
      * Creates a new icon that will paint the given formula box in the given point size.
@@ -83,36 +61,36 @@ public class TeXIcon {
      * @param size the point size
      */
     protected TeXIcon(Box b, float size) {
-<span class="nc" id="L86">        this(b, size, false);</span>
-<span class="nc" id="L87">    }</span>
+<span class="nc" id="L64">        this(b, size, false);</span>
+<span class="nc" id="L65">    }</span>
 
-<span class="fc" id="L89">    protected TeXIcon(Box b, float size, boolean trueValues) {</span>
-<span class="fc" id="L90">        box = b;</span>
+<span class="fc" id="L67">    protected TeXIcon(Box b, float size, boolean trueValues) {</span>
+<span class="fc" id="L68">        box = b;</span>
 
-<span class="pc bpc" id="L92" title="1 of 2 branches missed.">        if (defaultSize != -1) {</span>
-<span class="nc" id="L93">            size = defaultSize;</span>
+<span class="pc bpc" id="L70" title="1 of 2 branches missed.">        if (defaultSize != -1) {</span>
+<span class="nc" id="L71">            size = defaultSize;</span>
         }
 
-<span class="pc bpc" id="L96" title="1 of 2 branches missed.">        if (magFactor != 0) {</span>
-<span class="nc" id="L97">            this.size = size * Math.abs(magFactor);</span>
+<span class="pc bpc" id="L74" title="1 of 2 branches missed.">        if (magFactor != 0) {</span>
+<span class="nc" id="L75">            this.size = size * Math.abs(magFactor);</span>
         } else {
-<span class="fc" id="L99">            this.size = size;</span>
+<span class="fc" id="L77">            this.size = size;</span>
         }
 
         /* I add this little value because it seems that tftopl calculates badly
            the height and the depth of certains characters.
         */
-<span class="pc bpc" id="L105" title="1 of 2 branches missed.">        if (!trueValues) {</span>
-<span class="fc" id="L106">            insets.top += (int)(0.18f * size);</span>
-<span class="fc" id="L107">            insets.bottom += (int)(0.18f * size);</span>
-<span class="fc" id="L108">            insets.left += (int)(0.18f * size);</span>
-<span class="fc" id="L109">            insets.right += (int)(0.18f * size);</span>
+<span class="pc bpc" id="L83" title="1 of 2 branches missed.">        if (!trueValues) {</span>
+<span class="fc" id="L84">            insets.top += (int)(0.18f * size);</span>
+<span class="fc" id="L85">            insets.bottom += (int)(0.18f * size);</span>
+<span class="fc" id="L86">            insets.left += (int)(0.18f * size);</span>
+<span class="fc" id="L87">            insets.right += (int)(0.18f * size);</span>
         }
-<span class="fc" id="L111">    }</span>
+<span class="fc" id="L89">    }</span>
 
     public void setForeground(TeXColor fg) {
-<span class="nc" id="L114">        this.fg = fg;</span>
-<span class="nc" id="L115">    }</span>
+<span class="nc" id="L92">        this.fg = fg;</span>
+<span class="nc" id="L93">    }</span>
 
     /**
      * Set the insets of the TeXIcon.
@@ -121,14 +99,14 @@ public class TeXIcon {
      * @param trueValues true to force the true values
      */
     public void setInsets(TeXInsets insets, boolean trueValues) {
-<span class="fc" id="L124">        this.insets = insets;</span>
-<span class="pc bpc" id="L125" title="1 of 2 branches missed.">        if (!trueValues) {</span>
-<span class="fc" id="L126">            this.insets.top += (int)(0.18f * size);</span>
-<span class="fc" id="L127">            this.insets.bottom += (int)(0.18f * size);</span>
-<span class="fc" id="L128">            this.insets.left += (int)(0.18f * size);</span>
-<span class="fc" id="L129">            this.insets.right += (int)(0.18f * size);</span>
+<span class="fc" id="L102">        this.insets = insets;</span>
+<span class="pc bpc" id="L103" title="1 of 2 branches missed.">        if (!trueValues) {</span>
+<span class="fc" id="L104">            this.insets.top += (int)(0.18f * size);</span>
+<span class="fc" id="L105">            this.insets.bottom += (int)(0.18f * size);</span>
+<span class="fc" id="L106">            this.insets.left += (int)(0.18f * size);</span>
+<span class="fc" id="L107">            this.insets.right += (int)(0.18f * size);</span>
         }
-<span class="fc" id="L131">    }</span>
+<span class="fc" id="L109">    }</span>
 
     /**
      * Set the insets of the TeXIcon.
@@ -136,14 +114,14 @@ public class TeXIcon {
      * @param insets the insets
      */
     public void setInsets(TeXInsets insets) {
-<span class="fc" id="L139">        setInsets(insets, false);</span>
-<span class="fc" id="L140">    }</span>
+<span class="fc" id="L117">        setInsets(insets, false);</span>
+<span class="fc" id="L118">    }</span>
 
     /**
      * Get the total height of the TeXIcon. This also includes the insets.
      */
     public int getIconHeight() {
-<span class="fc" id="L146">        return ((int) ((box.getHeight()) * size + 0.99 + insets.top)) +  ((int) ((box.getDepth()) * size + 0.99 + insets.bottom));</span>
+<span class="fc" id="L124">        return ((int) ((box.getHeight()) * size + 0.99 + insets.top)) +  ((int) ((box.getDepth()) * size + 0.99 + insets.bottom));</span>
     }
 
     /**
@@ -151,7 +129,7 @@ public class TeXIcon {
      */
 
     public int getIconWidth() {
-<span class="fc" id="L154">        return (int) (box.getWidth() * size + 0.99 + insets.left + insets.right);</span>
+<span class="fc" id="L132">        return (int) (box.getWidth() * size + 0.99 + insets.left + insets.right);</span>
     }
 
     /**
@@ -165,15 +143,15 @@ public class TeXIcon {
      * both are null, the color of the canvas is kept.
      */
     public void paint(TeXGraphics g2, TeXColor defaultForeground, int x, int y) {
-<span class="fc" id="L168">        final TeXColor oldColor = g2.getColor();</span>
-<span class="fc" id="L169">        g2.saveTransform();</span>
-<span class="fc" id="L170">        g2.scale(size, size); // the point size</span>
-<span class="pc bpc" id="L171" title="1 of 2 branches missed.">        final TeXColor foreground = fg != null ? fg : defaultForeground;</span>
-<span class="fc bfc" id="L172" title="All 2 branches covered.">        if (foreground != null)</span>
-<span class="fc" id="L173">            g2.setColor(foreground);</span>
-<span class="fc" id="L174">        box.draw(g2, (x + insets.left) / size, (y + insets.top) / size + box.getHeight());</span>
-<span class="fc" id="L175">        g2.restoreTransform();</span>
-<span class="fc" id="L176">        g2.setColor(oldColor);</span>
-<span class="fc" id="L177">    }</span>
+<span class="fc" id="L146">        final TeXColor oldColor = g2.getColor();</span>
+<span class="fc" id="L147">        g2.saveTransform();</span>
+<span class="fc" id="L148">        g2.scale(size, size); // the point size</span>
+<span class="pc bpc" id="L149" title="1 of 2 branches missed.">        final TeXColor foreground = fg != null ? fg : defaultForeground;</span>
+<span class="fc bfc" id="L150" title="All 2 branches covered.">        if (foreground != null)</span>
+<span class="fc" id="L151">            g2.setColor(foreground);</span>
+<span class="fc" id="L152">        box.draw(g2, (x + insets.left) / size, (y + insets.top) / size + box.getHeight());</span>
+<span class="fc" id="L153">        g2.restoreTransform();</span>
+<span class="fc" id="L154">        g2.setColor(oldColor);</span>
+<span class="fc" id="L155">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

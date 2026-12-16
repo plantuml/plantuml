@@ -5,42 +5,20 @@
  * Copyright (C) 2004-2007 Universiteit Gent
  * Copyright (C) 2009 DENIZET Calixte
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or (at
- * your option) any later version.
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * This program is dual-licensed: you can redistribute it and/or modify it
+ * under the terms of either
+ *
+ *   a) the GNU General Public License as published by the Free Software
+ *      Foundation; either version 2 of the License, or (at your option)
+ *      any later version, with the Classpath exception (see the LICENSE
+ *      and COPYING files); or
+ *
+ *   b) the MIT License (see the LICENSE-MIT file).
  *
  * This program is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- * General Public License for more details.
- *
- * A copy of the GNU General Public License can be found in the file
- * LICENSE.txt provided with the source distribution of this program (see
- * the META-INF directory in the source jar). This license can also be
- * found on the GNU website at http://www.gnu.org/licenses/gpl.html.
- *
- * If you did not receive a copy of the GNU General Public License along
- * with this program, contact the lead developer, or write to the Free
- * Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- * 02110-1301, USA.
- *
- * Linking this library statically or dynamically with other modules
- * is making a combined work based on this library. Thus, the terms
- * and conditions of the GNU General Public License cover the whole
- * combination.
- *
- * As a special exception, the copyright holders of this library give you
- * permission to link this library with independent modules to produce
- * an executable, regardless of the license terms of these independent
- * modules, and to copy and distribute the resulting executable under terms
- * of your choice, provided that you also meet, for each linked independent
- * module, the terms and conditions of the license of that module.
- * An independent module is a module which is not derived from or based
- * on this library. If you modify this library, you may extend this exception
- * to your version of the library, but you are not obliged to do so.
- * If you do not wish to do so, delete this exception statement from your
- * version.
+ * WITHOUT ANY WARRANTY; see the license you have chosen for details.
  *
  */
 
@@ -93,67 +71,70 @@ public class TeXFormula {
     public static final int TYPEWRITER = 16;
 
     // point-to-pixel conversion
-<span class="fc" id="L96">    public static float PIXELS_PER_POINT = 1f;</span>
+<span class="fc" id="L74">    public static float PIXELS_PER_POINT = 1f;</span>
 
     // font scale for deriving
-<span class="fc" id="L99">    public static float FONT_SCALE_FACTOR = 100f;</span>
+<span class="fc" id="L77">    public static float FONT_SCALE_FACTOR = 100f;</span>
 
     // for comparing floats with 0
     protected static final float PREC = 0.0000001f;
 
     // predefined TeXFormula's
-<span class="fc" id="L105">    public static Map&lt;String, TeXFormula&gt; predefinedTeXFormulas = new HashMap&lt;String, TeXFormula&gt;(150);</span>
-<span class="fc" id="L106">    public static Map&lt;String, String&gt; predefinedTeXFormulasAsString = new HashMap&lt;String, String&gt;(150);</span>
+<span class="fc" id="L83">    public static Map&lt;String, TeXFormula&gt; predefinedTeXFormulas = new HashMap&lt;String, TeXFormula&gt;(150);</span>
+<span class="fc" id="L84">    public static Map&lt;String, String&gt; predefinedTeXFormulasAsString = new HashMap&lt;String, String&gt;(150);</span>
 
     // character-to-symbol and character-to-delimiter mappings
-<span class="fc" id="L109">    public static String[] symbolMappings = new String[65536];</span>
-<span class="fc" id="L110">    public static String[] symbolTextMappings = new String[65536];</span>
-<span class="fc" id="L111">    public static String[] symbolFormulaMappings = new String[65536];</span>
+<span class="fc" id="L87">    public static String[] symbolMappings = new String[65536];</span>
+<span class="fc" id="L88">    public static String[] symbolTextMappings = new String[65536];</span>
+<span class="fc" id="L89">    public static String[] symbolFormulaMappings = new String[65536];</span>
 
-<span class="pc" id="L113">    public List&lt;MiddleAtom&gt; middle = new LinkedList&lt;MiddleAtom&gt;();</span>
+<span class="pc" id="L91">    public List&lt;MiddleAtom&gt; middle = new LinkedList&lt;MiddleAtom&gt;();</span>
 
     protected Map&lt;String, String&gt; jlmXMLMap;
     private TeXParser parser;
 
     static {
         // character-to-symbol and character-to-delimiter mappings
-<span class="fc" id="L120">        TeXFormulaSettingsParser parser = new TeXFormulaSettingsParser();</span>
-<span class="fc" id="L121">        parser.parseSymbolMappings(symbolMappings, symbolTextMappings);</span>
+<span class="fc" id="L98">        TeXFormulaSettingsParser parser = new TeXFormulaSettingsParser();</span>
+<span class="fc" id="L99">        parser.parseSymbolMappings(symbolMappings, symbolTextMappings);</span>
 
-<span class="fc" id="L123">        new PredefinedCommands();</span>
-<span class="fc" id="L124">        new PredefinedTeXFormulas();</span>
-<span class="fc" id="L125">        new PredefMacros();</span>
+<span class="fc" id="L101">        new PredefinedCommands();</span>
+<span class="fc" id="L102">        new PredefinedTeXFormulas();</span>
+<span class="fc" id="L103">        new PredefMacros();</span>
 
-<span class="fc" id="L127">        parser.parseSymbolToFormulaMappings(symbolFormulaMappings, symbolTextMappings);</span>
+<span class="fc" id="L105">        parser.parseSymbolToFormulaMappings(symbolFormulaMappings, symbolTextMappings);</span>
 
         // direct: the reflection (Class.forName + newInstance) does not work in the TeaVM C build
-<span class="fc" id="L130">        DefaultTeXFont.registerAlphabet(new CyrillicRegistration());</span>
-<span class="fc" id="L131">        DefaultTeXFont.registerAlphabet(new GreekRegistration());</span>
+<span class="fc" id="L108">        DefaultTeXFont.registerAlphabet(new CyrillicRegistration());</span>
+        // The Greek fonts are GPL only: not in the other license variants (see greek/package-info.java)
+        // ::comment when __MIT__ __EPL__ __BSD__ __ASL__ __LGPL__
+<span class="fc" id="L111">        DefaultTeXFont.registerAlphabet(new GreekRegistration());</span>
+        // ::done
 
         //setDefaultDPI();
-<span class="fc" id="L134">    }</span>
+<span class="fc" id="L115">    }</span>
 
     public static void addSymbolMappings(InputStream in, String name) throws ResourceParseException {
-<span class="fc" id="L137">        TeXFormulaSettingsParser tfsp = new TeXFormulaSettingsParser(in, name);</span>
-<span class="fc" id="L138">        tfsp.parseSymbolMappings(symbolMappings, symbolTextMappings);</span>
-<span class="fc" id="L139">        tfsp.parseSymbolToFormulaMappings(symbolFormulaMappings, symbolTextMappings);</span>
-<span class="fc" id="L140">    }</span>
+<span class="fc" id="L118">        TeXFormulaSettingsParser tfsp = new TeXFormulaSettingsParser(in, name);</span>
+<span class="fc" id="L119">        tfsp.parseSymbolMappings(symbolMappings, symbolTextMappings);</span>
+<span class="fc" id="L120">        tfsp.parseSymbolToFormulaMappings(symbolFormulaMappings, symbolTextMappings);</span>
+<span class="fc" id="L121">    }</span>
 
     // the root atom of the &quot;atom tree&quot; that represents the formula
-<span class="pc" id="L143">    public Atom root = null;</span>
+<span class="pc" id="L124">    public Atom root = null;</span>
 
     // the current text style
-<span class="pc" id="L146">    public String textStyle = null;</span>
+<span class="pc" id="L127">    public String textStyle = null;</span>
 
-<span class="pc" id="L148">    public boolean isColored = false;</span>
+<span class="pc" id="L129">    public boolean isColored = false;</span>
 
     /**
      * Creates an empty TeXFormula.
      *
      */
-<span class="fc" id="L154">    public TeXFormula() {</span>
-<span class="fc" id="L155">        parser = new TeXParser(&quot;&quot;, this, false);</span>
-<span class="fc" id="L156">    }</span>
+<span class="fc" id="L135">    public TeXFormula() {</span>
+<span class="fc" id="L136">        parser = new TeXParser(&quot;&quot;, this, false);</span>
+<span class="fc" id="L137">    }</span>
 
     /**
      * Creates a new TeXFormula by parsing the given string (using a primitive TeX parser).
@@ -161,11 +142,11 @@ public class TeXFormula {
      * @param s the string to be parsed
      * @throws ParseException if the string could not be parsed correctly
      */
-<span class="nc" id="L164">    public TeXFormula(String s, Map&lt;String, String&gt; map) throws ParseException {</span>
-<span class="nc" id="L165">        this.jlmXMLMap = map;</span>
-<span class="nc" id="L166">        parser = new TeXParser(s, this);</span>
-<span class="nc" id="L167">        parser.parse();</span>
-<span class="nc" id="L168">    }</span>
+<span class="nc" id="L145">    public TeXFormula(String s, Map&lt;String, String&gt; map) throws ParseException {</span>
+<span class="nc" id="L146">        this.jlmXMLMap = map;</span>
+<span class="nc" id="L147">        parser = new TeXParser(s, this);</span>
+<span class="nc" id="L148">        parser.parse();</span>
+<span class="nc" id="L149">    }</span>
 
     /**
      * Creates a new TeXFormula by parsing the given string (using a primitive TeX parser).
@@ -174,30 +155,30 @@ public class TeXFormula {
      * @throws ParseException if the string could not be parsed correctly
      */
     public TeXFormula(String s) throws ParseException {
-<span class="fc" id="L177">        this(s, (String) null);</span>
-<span class="fc" id="L178">    }</span>
+<span class="fc" id="L158">        this(s, (String) null);</span>
+<span class="fc" id="L159">    }</span>
 
-<span class="nc" id="L180">    public TeXFormula(String s, boolean firstpass) throws ParseException {</span>
-<span class="nc" id="L181">        this.textStyle = null;</span>
-<span class="nc" id="L182">        parser = new TeXParser(s, this, firstpass);</span>
-<span class="nc" id="L183">        parser.parse();</span>
-<span class="nc" id="L184">    }</span>
+<span class="nc" id="L161">    public TeXFormula(String s, boolean firstpass) throws ParseException {</span>
+<span class="nc" id="L162">        this.textStyle = null;</span>
+<span class="nc" id="L163">        parser = new TeXParser(s, this, firstpass);</span>
+<span class="nc" id="L164">        parser.parse();</span>
+<span class="nc" id="L165">    }</span>
 
     /*
      * Creates a TeXFormula by parsing the given string in the given text style.
      * Used when a text style command was found in the parse string.
      */
-<span class="fc" id="L190">    public TeXFormula(String s, String textStyle) throws ParseException {</span>
-<span class="fc" id="L191">        this.textStyle = textStyle;</span>
-<span class="fc" id="L192">        parser = new TeXParser(s, this);</span>
-<span class="fc" id="L193">        parser.parse();</span>
-<span class="fc" id="L194">    }</span>
+<span class="fc" id="L171">    public TeXFormula(String s, String textStyle) throws ParseException {</span>
+<span class="fc" id="L172">        this.textStyle = textStyle;</span>
+<span class="fc" id="L173">        parser = new TeXParser(s, this);</span>
+<span class="fc" id="L174">        parser.parse();</span>
+<span class="fc" id="L175">    }</span>
 
-<span class="nc" id="L196">    public TeXFormula(String s, String textStyle, boolean firstpass, boolean space) throws ParseException {</span>
-<span class="nc" id="L197">        this.textStyle = textStyle;</span>
-<span class="nc" id="L198">        parser = new TeXParser(s, this, firstpass, space);</span>
-<span class="nc" id="L199">        parser.parse();</span>
-<span class="nc" id="L200">    }</span>
+<span class="nc" id="L177">    public TeXFormula(String s, String textStyle, boolean firstpass, boolean space) throws ParseException {</span>
+<span class="nc" id="L178">        this.textStyle = textStyle;</span>
+<span class="nc" id="L179">        parser = new TeXParser(s, this, firstpass, space);</span>
+<span class="nc" id="L180">        parser.parse();</span>
+<span class="nc" id="L181">    }</span>
 
     /**
      * Creates a new TeXFormula that is a copy of the given TeXFormula.
@@ -206,20 +187,20 @@ public class TeXFormula {
      *
      * @param f the formula to be copied
      */
-<span class="fc" id="L209">    public TeXFormula(TeXFormula f) {</span>
-<span class="pc bpc" id="L210" title="1 of 2 branches missed.">        if (f != null) {</span>
-<span class="fc" id="L211">            addImpl(f);</span>
+<span class="fc" id="L190">    public TeXFormula(TeXFormula f) {</span>
+<span class="pc bpc" id="L191" title="1 of 2 branches missed.">        if (f != null) {</span>
+<span class="fc" id="L192">            addImpl(f);</span>
         }
-<span class="fc" id="L213">    }</span>
+<span class="fc" id="L194">    }</span>
 
     /**
      * Creates an empty TeXFormula.
      *
      */
-<span class="nc" id="L219">    protected TeXFormula(TeXParser tp) {</span>
-<span class="nc" id="L220">        this.jlmXMLMap = tp.formula.jlmXMLMap;</span>
-<span class="nc" id="L221">        parser = new TeXParser(tp.getIsPartial(), &quot;&quot;, this, false);</span>
-<span class="nc" id="L222">    }</span>
+<span class="nc" id="L200">    protected TeXFormula(TeXParser tp) {</span>
+<span class="nc" id="L201">        this.jlmXMLMap = tp.formula.jlmXMLMap;</span>
+<span class="nc" id="L202">        parser = new TeXParser(tp.getIsPartial(), &quot;&quot;, this, false);</span>
+<span class="nc" id="L203">    }</span>
 
     /**
      * Creates a new TeXFormula by parsing the given string (using a primitive TeX parser).
@@ -228,62 +209,62 @@ public class TeXFormula {
      * @throws ParseException if the string could not be parsed correctly
      */
     protected TeXFormula(TeXParser tp, String s) throws ParseException {
-<span class="fc" id="L231">        this(tp, s, null);</span>
-<span class="fc" id="L232">    }</span>
+<span class="fc" id="L212">        this(tp, s, null);</span>
+<span class="fc" id="L213">    }</span>
 
-<span class="fc" id="L234">    protected TeXFormula(TeXParser tp, String s, boolean firstpass) throws ParseException {</span>
-<span class="fc" id="L235">        this.textStyle = null;</span>
-<span class="fc" id="L236">        this.jlmXMLMap = tp.formula.jlmXMLMap;</span>
-<span class="fc" id="L237">        boolean isPartial = tp.getIsPartial();</span>
-<span class="fc" id="L238">        parser = new TeXParser(isPartial, s, this, firstpass);</span>
-<span class="pc bpc" id="L239" title="1 of 2 branches missed.">        if (isPartial) {</span>
+<span class="fc" id="L215">    protected TeXFormula(TeXParser tp, String s, boolean firstpass) throws ParseException {</span>
+<span class="fc" id="L216">        this.textStyle = null;</span>
+<span class="fc" id="L217">        this.jlmXMLMap = tp.formula.jlmXMLMap;</span>
+<span class="fc" id="L218">        boolean isPartial = tp.getIsPartial();</span>
+<span class="fc" id="L219">        parser = new TeXParser(isPartial, s, this, firstpass);</span>
+<span class="pc bpc" id="L220" title="1 of 2 branches missed.">        if (isPartial) {</span>
             try {
-<span class="nc" id="L241">                parser.parse();</span>
-<span class="nc" id="L242">            } catch (Exception e) { }</span>
+<span class="nc" id="L222">                parser.parse();</span>
+<span class="nc" id="L223">            } catch (Exception e) { }</span>
         } else {
-<span class="fc" id="L244">            parser.parse();</span>
+<span class="fc" id="L225">            parser.parse();</span>
         }
-<span class="fc" id="L246">    }</span>
+<span class="fc" id="L227">    }</span>
 
     /*
      * Creates a TeXFormula by parsing the given string in the given text style.
      * Used when a text style command was found in the parse string.
      */
-<span class="fc" id="L252">    protected TeXFormula(TeXParser tp, String s, String textStyle) throws ParseException {</span>
-<span class="fc" id="L253">        this.textStyle = textStyle;</span>
-<span class="fc" id="L254">        this.jlmXMLMap = tp.formula.jlmXMLMap;</span>
-<span class="fc" id="L255">        boolean isPartial = tp.getIsPartial();</span>
-<span class="fc" id="L256">        parser = new TeXParser(isPartial, s, this);</span>
-<span class="pc bpc" id="L257" title="1 of 2 branches missed.">        if (isPartial) {</span>
+<span class="fc" id="L233">    protected TeXFormula(TeXParser tp, String s, String textStyle) throws ParseException {</span>
+<span class="fc" id="L234">        this.textStyle = textStyle;</span>
+<span class="fc" id="L235">        this.jlmXMLMap = tp.formula.jlmXMLMap;</span>
+<span class="fc" id="L236">        boolean isPartial = tp.getIsPartial();</span>
+<span class="fc" id="L237">        parser = new TeXParser(isPartial, s, this);</span>
+<span class="pc bpc" id="L238" title="1 of 2 branches missed.">        if (isPartial) {</span>
             try {
-<span class="nc" id="L259">                parser.parse();</span>
-<span class="nc" id="L260">            } catch (Exception e) {</span>
-<span class="nc bnc" id="L261" title="All 2 branches missed.">                if (root == null) {</span>
-<span class="nc" id="L262">                    root = new EmptyAtom();</span>
+<span class="nc" id="L240">                parser.parse();</span>
+<span class="nc" id="L241">            } catch (Exception e) {</span>
+<span class="nc bnc" id="L242" title="All 2 branches missed.">                if (root == null) {</span>
+<span class="nc" id="L243">                    root = new EmptyAtom();</span>
                 }
-<span class="nc" id="L264">            }</span>
+<span class="nc" id="L245">            }</span>
         } else {
-<span class="fc" id="L266">            parser.parse();</span>
+<span class="fc" id="L247">            parser.parse();</span>
         }
-<span class="fc" id="L268">    }</span>
+<span class="fc" id="L249">    }</span>
 
-<span class="fc" id="L270">    protected TeXFormula(TeXParser tp, String s, String textStyle, boolean firstpass, boolean space) throws ParseException {</span>
-<span class="fc" id="L271">        this.textStyle = textStyle;</span>
-<span class="fc" id="L272">        this.jlmXMLMap = tp.formula.jlmXMLMap;</span>
-<span class="fc" id="L273">        boolean isPartial = tp.getIsPartial();</span>
-<span class="fc" id="L274">        parser = new TeXParser(isPartial, s, this, firstpass, space);</span>
-<span class="pc bpc" id="L275" title="1 of 2 branches missed.">        if (isPartial) {</span>
+<span class="fc" id="L251">    protected TeXFormula(TeXParser tp, String s, String textStyle, boolean firstpass, boolean space) throws ParseException {</span>
+<span class="fc" id="L252">        this.textStyle = textStyle;</span>
+<span class="fc" id="L253">        this.jlmXMLMap = tp.formula.jlmXMLMap;</span>
+<span class="fc" id="L254">        boolean isPartial = tp.getIsPartial();</span>
+<span class="fc" id="L255">        parser = new TeXParser(isPartial, s, this, firstpass, space);</span>
+<span class="pc bpc" id="L256" title="1 of 2 branches missed.">        if (isPartial) {</span>
             try {
-<span class="nc" id="L277">                parser.parse();</span>
-<span class="nc" id="L278">            } catch (Exception e) {</span>
-<span class="nc bnc" id="L279" title="All 2 branches missed.">                if (root == null) {</span>
-<span class="nc" id="L280">                    root = new EmptyAtom();</span>
+<span class="nc" id="L258">                parser.parse();</span>
+<span class="nc" id="L259">            } catch (Exception e) {</span>
+<span class="nc bnc" id="L260" title="All 2 branches missed.">                if (root == null) {</span>
+<span class="nc" id="L261">                    root = new EmptyAtom();</span>
                 }
-<span class="nc" id="L282">            }</span>
+<span class="nc" id="L263">            }</span>
         } else {
-<span class="fc" id="L284">            parser.parse();</span>
+<span class="fc" id="L265">            parser.parse();</span>
         }
-<span class="fc" id="L286">    }</span>
+<span class="fc" id="L267">    }</span>
 
     /**
      * Change the text of the TeXFormula and regenerate the root
@@ -291,87 +272,87 @@ public class TeXFormula {
      * @param ltx the latex formula
      */
     public void setLaTeX(String ltx) throws ParseException {
-<span class="nc" id="L294">        parser.reset(ltx);</span>
-<span class="nc bnc" id="L295" title="All 4 branches missed.">        if (ltx != null &amp;&amp; ltx.length() != 0)</span>
-<span class="nc" id="L296">            parser.parse();</span>
-<span class="nc" id="L297">    }</span>
+<span class="nc" id="L275">        parser.reset(ltx);</span>
+<span class="nc bnc" id="L276" title="All 4 branches missed.">        if (ltx != null &amp;&amp; ltx.length() != 0)</span>
+<span class="nc" id="L277">            parser.parse();</span>
+<span class="nc" id="L278">    }</span>
 
     /**
      * Inserts an atom at the end of the current formula
      */
     public TeXFormula add(Atom el) {
-<span class="fc bfc" id="L303" title="All 2 branches covered.">        if (el != null) {</span>
-<span class="fc bfc" id="L304" title="All 2 branches covered.">            if (el instanceof MiddleAtom)</span>
-<span class="fc" id="L305">                middle.add((MiddleAtom) el);</span>
-<span class="fc bfc" id="L306" title="All 2 branches covered.">            if (root == null) {</span>
-<span class="fc" id="L307">                root = el;</span>
+<span class="fc bfc" id="L284" title="All 2 branches covered.">        if (el != null) {</span>
+<span class="fc bfc" id="L285" title="All 2 branches covered.">            if (el instanceof MiddleAtom)</span>
+<span class="fc" id="L286">                middle.add((MiddleAtom) el);</span>
+<span class="fc bfc" id="L287" title="All 2 branches covered.">            if (root == null) {</span>
+<span class="fc" id="L288">                root = el;</span>
             } else {
-<span class="fc bfc" id="L309" title="All 2 branches covered.">                if (!(root instanceof RowAtom)) {</span>
-<span class="fc" id="L310">                    root = new RowAtom(root);</span>
+<span class="fc bfc" id="L290" title="All 2 branches covered.">                if (!(root instanceof RowAtom)) {</span>
+<span class="fc" id="L291">                    root = new RowAtom(root);</span>
                 }
-<span class="fc" id="L312">                ((RowAtom) root).add(el);</span>
-<span class="fc bfc" id="L313" title="All 2 branches covered.">                if (el instanceof TypedAtom) {</span>
-<span class="fc" id="L314">                    TypedAtom ta = (TypedAtom) el;</span>
-<span class="fc" id="L315">                    int rtype = ta.getRightType();</span>
-<span class="fc bfc" id="L316" title="All 4 branches covered.">                    if (rtype == TeXConstants.TYPE_BINARY_OPERATOR || rtype == TeXConstants.TYPE_RELATION) {</span>
-<span class="fc" id="L317">                        ((RowAtom) root).add(new BreakMarkAtom());</span>
+<span class="fc" id="L293">                ((RowAtom) root).add(el);</span>
+<span class="fc bfc" id="L294" title="All 2 branches covered.">                if (el instanceof TypedAtom) {</span>
+<span class="fc" id="L295">                    TypedAtom ta = (TypedAtom) el;</span>
+<span class="fc" id="L296">                    int rtype = ta.getRightType();</span>
+<span class="fc bfc" id="L297" title="All 4 branches covered.">                    if (rtype == TeXConstants.TYPE_BINARY_OPERATOR || rtype == TeXConstants.TYPE_RELATION) {</span>
+<span class="fc" id="L298">                        ((RowAtom) root).add(new BreakMarkAtom());</span>
                     }
                 }
             }
         }
-<span class="fc" id="L322">        return this;</span>
+<span class="fc" id="L303">        return this;</span>
     }
 
     public TeXFormula append(boolean isPartial, String s) throws ParseException {
-<span class="nc bnc" id="L326" title="All 4 branches missed.">        if (s != null &amp;&amp; s.length() != 0) {</span>
-<span class="nc" id="L327">            TeXParser tp = new TeXParser(isPartial, s, this);</span>
-<span class="nc" id="L328">            tp.parse();</span>
+<span class="nc bnc" id="L307" title="All 4 branches missed.">        if (s != null &amp;&amp; s.length() != 0) {</span>
+<span class="nc" id="L308">            TeXParser tp = new TeXParser(isPartial, s, this);</span>
+<span class="nc" id="L309">            tp.parse();</span>
         }
-<span class="nc" id="L330">        return this;</span>
+<span class="nc" id="L311">        return this;</span>
     }
 
     private void addImpl(TeXFormula f) {
-<span class="pc bpc" id="L334" title="1 of 2 branches missed.">        if (f.root != null) {</span>
+<span class="pc bpc" id="L315" title="1 of 2 branches missed.">        if (f.root != null) {</span>
             // special copy-treatment for Mrow as a root!!
-<span class="pc bpc" id="L336" title="1 of 2 branches missed.">            if (f.root instanceof RowAtom)</span>
-<span class="nc" id="L337">                add(new RowAtom(f.root));</span>
+<span class="pc bpc" id="L317" title="1 of 2 branches missed.">            if (f.root instanceof RowAtom)</span>
+<span class="nc" id="L318">                add(new RowAtom(f.root));</span>
             else
-<span class="fc" id="L339">                add(f.root);</span>
+<span class="fc" id="L320">                add(f.root);</span>
         }
-<span class="fc" id="L341">    }</span>
+<span class="fc" id="L322">    }</span>
 
     /*
      * Convert this TeXFormula into a box, starting form the given style
      */
     private Box createBox(TeXEnvironment style) {
-<span class="pc bpc" id="L347" title="1 of 2 branches missed.">        if (root == null)</span>
-<span class="nc" id="L348">            return new StrutBox(0, 0, 0, 0);</span>
+<span class="pc bpc" id="L328" title="1 of 2 branches missed.">        if (root == null)</span>
+<span class="nc" id="L329">            return new StrutBox(0, 0, 0, 0);</span>
         else
-<span class="fc" id="L350">            return root.createBox(style);</span>
+<span class="fc" id="L331">            return root.createBox(style);</span>
     }
 
     private DefaultTeXFont createFont(float size, int type) {
-<span class="nc" id="L354">        DefaultTeXFont dtf = new DefaultTeXFont(size);</span>
-<span class="nc bnc" id="L355" title="All 2 branches missed.">        if (type == 0) {</span>
-<span class="nc" id="L356">            dtf.setSs(false);</span>
+<span class="nc" id="L335">        DefaultTeXFont dtf = new DefaultTeXFont(size);</span>
+<span class="nc bnc" id="L336" title="All 2 branches missed.">        if (type == 0) {</span>
+<span class="nc" id="L337">            dtf.setSs(false);</span>
         }
-<span class="nc bnc" id="L358" title="All 2 branches missed.">        if ((type &amp; ROMAN) != 0) {</span>
-<span class="nc" id="L359">            dtf.setRoman(true);</span>
+<span class="nc bnc" id="L339" title="All 2 branches missed.">        if ((type &amp; ROMAN) != 0) {</span>
+<span class="nc" id="L340">            dtf.setRoman(true);</span>
         }
-<span class="nc bnc" id="L361" title="All 2 branches missed.">        if ((type &amp; TYPEWRITER) != 0) {</span>
-<span class="nc" id="L362">            dtf.setTt(true);</span>
+<span class="nc bnc" id="L342" title="All 2 branches missed.">        if ((type &amp; TYPEWRITER) != 0) {</span>
+<span class="nc" id="L343">            dtf.setTt(true);</span>
         }
-<span class="nc bnc" id="L364" title="All 2 branches missed.">        if ((type &amp; SANSSERIF) != 0) {</span>
-<span class="nc" id="L365">            dtf.setSs(true);</span>
+<span class="nc bnc" id="L345" title="All 2 branches missed.">        if ((type &amp; SANSSERIF) != 0) {</span>
+<span class="nc" id="L346">            dtf.setSs(true);</span>
         }
-<span class="nc bnc" id="L367" title="All 2 branches missed.">        if ((type &amp; ITALIC) != 0) {</span>
-<span class="nc" id="L368">            dtf.setIt(true);</span>
+<span class="nc bnc" id="L348" title="All 2 branches missed.">        if ((type &amp; ITALIC) != 0) {</span>
+<span class="nc" id="L349">            dtf.setIt(true);</span>
         }
-<span class="nc bnc" id="L370" title="All 2 branches missed.">        if ((type &amp; BOLD) != 0) {</span>
-<span class="nc" id="L371">            dtf.setBold(true);</span>
+<span class="nc bnc" id="L351" title="All 2 branches missed.">        if ((type &amp; BOLD) != 0) {</span>
+<span class="nc" id="L352">            dtf.setBold(true);</span>
         }
 
-<span class="nc" id="L374">        return dtf;</span>
+<span class="nc" id="L355">        return dtf;</span>
     }
 
     /**
@@ -379,16 +360,16 @@ public class TeXFormula {
      * @author Felix Natter
      *
      */
-<span class="fc" id="L382">    public class TeXIconBuilder {</span>
+<span class="fc" id="L363">    public class TeXIconBuilder {</span>
         private Integer style;
         private Float size;
         private Integer type;
         private TeXColor fgcolor;
-<span class="fc" id="L387">        private boolean trueValues = false;</span>
+<span class="fc" id="L368">        private boolean trueValues = false;</span>
         private Integer widthUnit;
         private Float textWidth;
         private Integer align;
-<span class="fc" id="L391">        private boolean isMaxWidth = false;</span>
+<span class="fc" id="L372">        private boolean isMaxWidth = false;</span>
         private Integer interLineUnit;
         private Float interLineSpacing;
 
@@ -400,8 +381,8 @@ public class TeXFormula {
          * @return the builder, used for chaining
          */
         public TeXIconBuilder setStyle(final int style) {
-<span class="fc" id="L403">            this.style = style;</span>
-<span class="fc" id="L404">            return this;</span>
+<span class="fc" id="L384">            this.style = style;</span>
+<span class="fc" id="L385">            return this;</span>
         }
 
         /**
@@ -410,8 +391,8 @@ public class TeXFormula {
          * @return the builder, used for chaining
          */
         public TeXIconBuilder setSize(final float size) {
-<span class="fc" id="L413">            this.size = size;</span>
-<span class="fc" id="L414">            return this;</span>
+<span class="fc" id="L394">            this.size = size;</span>
+<span class="fc" id="L395">            return this;</span>
         }
 
         /**
@@ -420,8 +401,8 @@ public class TeXFormula {
          * @return the builder, used for chaining
          */
         public TeXIconBuilder setType(final int type) {
-<span class="nc" id="L423">            this.type = type;</span>
-<span class="nc" id="L424">            return this;</span>
+<span class="nc" id="L404">            this.type = type;</span>
+<span class="nc" id="L405">            return this;</span>
         }
 
         /**
@@ -430,8 +411,8 @@ public class TeXFormula {
          * @return the builder, used for chaining
          */
         public TeXIconBuilder setFGColor(final TeXColor fgcolor) {
-<span class="nc" id="L433">            this.fgcolor = fgcolor;</span>
-<span class="nc" id="L434">            return this;</span>
+<span class="nc" id="L414">            this.fgcolor = fgcolor;</span>
+<span class="nc" id="L415">            return this;</span>
         }
 
         /**
@@ -440,8 +421,8 @@ public class TeXFormula {
          * @return the builder, used for chaining
          */
         public TeXIconBuilder setTrueValues(final boolean trueValues) {
-<span class="nc" id="L443">            this.trueValues = trueValues;</span>
-<span class="nc" id="L444">            return this;</span>
+<span class="nc" id="L424">            this.trueValues = trueValues;</span>
+<span class="nc" id="L425">            return this;</span>
         }
 
         /**
@@ -452,11 +433,11 @@ public class TeXFormula {
          * @return the builder, used for chaining
          */
         public TeXIconBuilder setWidth(final int widthUnit, final float textWidth, final int align) {
-<span class="nc" id="L455">            this.widthUnit = widthUnit;</span>
-<span class="nc" id="L456">            this.textWidth = textWidth;</span>
-<span class="nc" id="L457">            this.align = align;</span>
-<span class="nc" id="L458">            trueValues = true; // TODO: is this necessary?</span>
-<span class="nc" id="L459">            return this;</span>
+<span class="nc" id="L436">            this.widthUnit = widthUnit;</span>
+<span class="nc" id="L437">            this.textWidth = textWidth;</span>
+<span class="nc" id="L438">            this.align = align;</span>
+<span class="nc" id="L439">            trueValues = true; // TODO: is this necessary?</span>
+<span class="nc" id="L440">            return this;</span>
         }
 
         /**
@@ -465,10 +446,10 @@ public class TeXFormula {
          * @return the builder, used for chaining
          */
         public TeXIconBuilder setIsMaxWidth(final boolean isMaxWidth) {
-<span class="nc bnc" id="L468" title="All 2 branches missed.">            if (widthUnit == null) {</span>
-<span class="nc" id="L469">                throw new IllegalStateException(&quot;Cannot set 'isMaxWidth' without having specified a width!&quot;);</span>
+<span class="nc bnc" id="L449" title="All 2 branches missed.">            if (widthUnit == null) {</span>
+<span class="nc" id="L450">                throw new IllegalStateException(&quot;Cannot set 'isMaxWidth' without having specified a width!&quot;);</span>
             }
-<span class="nc bnc" id="L471" title="All 2 branches missed.">            if (isMaxWidth) {</span>
+<span class="nc bnc" id="L452" title="All 2 branches missed.">            if (isMaxWidth) {</span>
                 // NOTE: Currently isMaxWidth==true does not work with ALIGN_CENTER or ALIGN_RIGHT (see HorizontalBox ctor)
                 // The case (1) we don't support by setting align := ALIGN_LEFT here is this:
                 //  \text{hello world\\hello} with align=ALIGN_CENTER (but forced to ALIGN_LEFT) and isMaxWidth==true results in:
@@ -484,10 +465,10 @@ public class TeXFormula {
                 // [  hello world  ]
                 // [     hello     ]
                 // =&gt; until (2) is solved, we stick with the hack to set align := ALIGN_LEFT!
-<span class="nc" id="L487">                this.align = TeXConstants.ALIGN_LEFT;</span>
+<span class="nc" id="L468">                this.align = TeXConstants.ALIGN_LEFT;</span>
             }
-<span class="nc" id="L489">            this.isMaxWidth = isMaxWidth;</span>
-<span class="nc" id="L490">            return this;</span>
+<span class="nc" id="L470">            this.isMaxWidth = isMaxWidth;</span>
+<span class="nc" id="L471">            return this;</span>
         }
 
         /**
@@ -497,12 +478,12 @@ public class TeXFormula {
          * @return the builder, used for chaining
          */
         public TeXIconBuilder setInterLineSpacing(final int interLineUnit, final float interLineSpacing) {
-<span class="nc bnc" id="L500" title="All 2 branches missed.">            if (widthUnit == null) {</span>
-<span class="nc" id="L501">                throw new IllegalStateException(&quot;Cannot set inter line spacing without having specified a width!&quot;);</span>
+<span class="nc bnc" id="L481" title="All 2 branches missed.">            if (widthUnit == null) {</span>
+<span class="nc" id="L482">                throw new IllegalStateException(&quot;Cannot set inter line spacing without having specified a width!&quot;);</span>
             }
-<span class="nc" id="L503">            this.interLineUnit = interLineUnit;</span>
-<span class="nc" id="L504">            this.interLineSpacing = interLineSpacing;</span>
-<span class="nc" id="L505">            return this;</span>
+<span class="nc" id="L484">            this.interLineUnit = interLineUnit;</span>
+<span class="nc" id="L485">            this.interLineSpacing = interLineSpacing;</span>
+<span class="nc" id="L486">            return this;</span>
         }
 
         /**
@@ -512,8 +493,8 @@ public class TeXFormula {
          * @return the builder, used for chaining
          */
         public TeXIconBuilder setTextMeasurer(final TeXTextMeasurer textMeasurer) {
-<span class="fc" id="L515">            this.textMeasurer = textMeasurer;</span>
-<span class="fc" id="L516">            return this;</span>
+<span class="fc" id="L496">            this.textMeasurer = textMeasurer;</span>
+<span class="fc" id="L497">            return this;</span>
         }
 
         /**
@@ -522,45 +503,45 @@ public class TeXFormula {
          * @return the TeXIcon
          */
         public TeXIcon build() {
-<span class="pc bpc" id="L525" title="1 of 2 branches missed.">            if (style == null) {</span>
-<span class="nc" id="L526">                throw new IllegalStateException(&quot;A style is required. Use setStyle()&quot;);</span>
+<span class="pc bpc" id="L506" title="1 of 2 branches missed.">            if (style == null) {</span>
+<span class="nc" id="L507">                throw new IllegalStateException(&quot;A style is required. Use setStyle()&quot;);</span>
             }
-<span class="pc bpc" id="L528" title="1 of 2 branches missed.">            if (size == null) {</span>
-<span class="nc" id="L529">                throw new IllegalStateException(&quot;A size is required. Use setStyle()&quot;);</span>
+<span class="pc bpc" id="L509" title="1 of 2 branches missed.">            if (size == null) {</span>
+<span class="nc" id="L510">                throw new IllegalStateException(&quot;A size is required. Use setStyle()&quot;);</span>
             }
-<span class="pc bpc" id="L531" title="1 of 2 branches missed.">            DefaultTeXFont font = (type == null) ? new DefaultTeXFont(size) : createFont(size, type);</span>
+<span class="pc bpc" id="L512" title="1 of 2 branches missed.">            DefaultTeXFont font = (type == null) ? new DefaultTeXFont(size) : createFont(size, type);</span>
             TeXEnvironment te;
-<span class="pc bpc" id="L533" title="1 of 2 branches missed.">            if (widthUnit != null) {</span>
-<span class="nc" id="L534">                te = new TeXEnvironment(style, font, widthUnit, textWidth);</span>
+<span class="pc bpc" id="L514" title="1 of 2 branches missed.">            if (widthUnit != null) {</span>
+<span class="nc" id="L515">                te = new TeXEnvironment(style, font, widthUnit, textWidth);</span>
             } else {
-<span class="fc" id="L536">                te = new TeXEnvironment(style, font);</span>
+<span class="fc" id="L517">                te = new TeXEnvironment(style, font);</span>
             }
 
-<span class="pc bpc" id="L539" title="1 of 2 branches missed.">            if (interLineUnit != null) {</span>
-<span class="nc" id="L540">                te.setInterline(interLineUnit, interLineSpacing);</span>
+<span class="pc bpc" id="L520" title="1 of 2 branches missed.">            if (interLineUnit != null) {</span>
+<span class="nc" id="L521">                te.setInterline(interLineUnit, interLineSpacing);</span>
             }
-<span class="fc" id="L542">            te.setTextMeasurer(textMeasurer);</span>
+<span class="fc" id="L523">            te.setTextMeasurer(textMeasurer);</span>
 
-<span class="fc" id="L544">            Box box = createBox(te);</span>
+<span class="fc" id="L525">            Box box = createBox(te);</span>
             TeXIcon ti;
-<span class="pc bpc" id="L546" title="1 of 2 branches missed.">            if (widthUnit != null) {</span>
+<span class="pc bpc" id="L527" title="1 of 2 branches missed.">            if (widthUnit != null) {</span>
                 HorizontalBox hb;
-<span class="nc bnc" id="L548" title="All 2 branches missed.">                if (interLineUnit != null) {</span>
-<span class="nc" id="L549">                    float il = interLineSpacing * SpaceAtom.getFactor(interLineUnit, te);</span>
-<span class="nc" id="L550">                    Box b = BreakFormula.split(box, te.getTextwidth(), il);</span>
-<span class="nc bnc" id="L551" title="All 2 branches missed.">                    hb = new HorizontalBox(b, isMaxWidth ? b.getWidth() : te.getTextwidth(), align);</span>
-<span class="nc" id="L552">                } else {</span>
-<span class="nc bnc" id="L553" title="All 2 branches missed.">                    hb = new HorizontalBox(box, isMaxWidth ? box.getWidth() : te.getTextwidth(), align);</span>
+<span class="nc bnc" id="L529" title="All 2 branches missed.">                if (interLineUnit != null) {</span>
+<span class="nc" id="L530">                    float il = interLineSpacing * SpaceAtom.getFactor(interLineUnit, te);</span>
+<span class="nc" id="L531">                    Box b = BreakFormula.split(box, te.getTextwidth(), il);</span>
+<span class="nc bnc" id="L532" title="All 2 branches missed.">                    hb = new HorizontalBox(b, isMaxWidth ? b.getWidth() : te.getTextwidth(), align);</span>
+<span class="nc" id="L533">                } else {</span>
+<span class="nc bnc" id="L534" title="All 2 branches missed.">                    hb = new HorizontalBox(box, isMaxWidth ? box.getWidth() : te.getTextwidth(), align);</span>
                 }
-<span class="nc" id="L555">                ti = new TeXIcon(hb, size, trueValues);</span>
-<span class="nc" id="L556">            } else {</span>
-<span class="fc" id="L557">                ti = new TeXIcon(box, size, trueValues);</span>
+<span class="nc" id="L536">                ti = new TeXIcon(hb, size, trueValues);</span>
+<span class="nc" id="L537">            } else {</span>
+<span class="fc" id="L538">                ti = new TeXIcon(box, size, trueValues);</span>
             }
-<span class="pc bpc" id="L559" title="1 of 2 branches missed.">            if (fgcolor != null) {</span>
-<span class="nc" id="L560">                ti.setForeground(fgcolor);</span>
+<span class="pc bpc" id="L540" title="1 of 2 branches missed.">            if (fgcolor != null) {</span>
+<span class="nc" id="L541">                ti.setForeground(fgcolor);</span>
             }
-<span class="fc" id="L562">            ti.isColored = te.isColored;</span>
-<span class="fc" id="L563">            return ti;</span>
+<span class="fc" id="L543">            ti.isColored = te.isColored;</span>
+<span class="fc" id="L544">            return ti;</span>
         }
     }
 
@@ -575,7 +556,7 @@ public class TeXFormula {
      * @return the created TeXIcon
      */
     public TeXIcon createTeXIcon(int style, float size) {
-<span class="nc" id="L578">        return new TeXIconBuilder().setStyle(style).setSize(size).build();</span>
+<span class="nc" id="L559">        return new TeXIconBuilder().setStyle(style).setSize(size).build();</span>
     }
 
     /**
@@ -587,21 +568,21 @@ public class TeXFormula {
      *                  given name
      */
     public static TeXFormula get(String name) throws FormulaNotFoundException {
-<span class="fc" id="L590">        TeXFormula formula = predefinedTeXFormulas.get(name);</span>
-<span class="fc bfc" id="L591" title="All 2 branches covered.">        if (formula == null) {</span>
-<span class="fc" id="L592">            String f = predefinedTeXFormulasAsString.get(name);</span>
-<span class="fc bfc" id="L593" title="All 2 branches covered.">            if (f == null) {</span>
-<span class="fc" id="L594">                throw new FormulaNotFoundException(name);</span>
+<span class="fc" id="L571">        TeXFormula formula = predefinedTeXFormulas.get(name);</span>
+<span class="fc bfc" id="L572" title="All 2 branches covered.">        if (formula == null) {</span>
+<span class="fc" id="L573">            String f = predefinedTeXFormulasAsString.get(name);</span>
+<span class="fc bfc" id="L574" title="All 2 branches covered.">            if (f == null) {</span>
+<span class="fc" id="L575">                throw new FormulaNotFoundException(name);</span>
             }
-<span class="fc" id="L596">            TeXFormula tf = new TeXFormula(f);</span>
-<span class="fc bfc" id="L597" title="All 2 branches covered.">            if (!(tf.root instanceof RowAtom)) {</span>
+<span class="fc" id="L577">            TeXFormula tf = new TeXFormula(f);</span>
+<span class="fc bfc" id="L578" title="All 2 branches covered.">            if (!(tf.root instanceof RowAtom)) {</span>
                 // depending of the context a RowAtom can be modified
                 // so we can't reuse it
-<span class="fc" id="L600">                predefinedTeXFormulas.put(name, tf);</span>
+<span class="fc" id="L581">                predefinedTeXFormulas.put(name, tf);</span>
             }
-<span class="fc" id="L602">            return tf;</span>
+<span class="fc" id="L583">            return tf;</span>
         } else {
-<span class="fc" id="L604">            return new TeXFormula(formula);</span>
+<span class="fc" id="L585">            return new TeXFormula(formula);</span>
         }
     }
 }

@@ -4,42 +4,20 @@
  *
  * Copyright (C) 2010 DENIZET Calixte
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or (at
- * your option) any later version.
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * This program is dual-licensed: you can redistribute it and/or modify it
+ * under the terms of either
+ *
+ *   a) the GNU General Public License as published by the Free Software
+ *      Foundation; either version 2 of the License, or (at your option)
+ *      any later version, with the Classpath exception (see the LICENSE
+ *      and COPYING files); or
+ *
+ *   b) the MIT License (see the LICENSE-MIT file).
  *
  * This program is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- * General Public License for more details.
- *
- * A copy of the GNU General Public License can be found in the file
- * LICENSE.txt provided with the source distribution of this program (see
- * the META-INF directory in the source jar). This license can also be
- * found on the GNU website at http://www.gnu.org/licenses/gpl.html.
- *
- * If you did not receive a copy of the GNU General Public License along
- * with this program, contact the lead developer, or write to the Free
- * Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- * 02110-1301, USA.
- *
- * Linking this library statically or dynamically with other modules
- * is making a combined work based on this library. Thus, the terms
- * and conditions of the GNU General Public License cover the whole
- * combination.
- *
- * As a special exception, the copyright holders of this library give you
- * permission to link this library with independent modules to produce
- * an executable, regardless of the license terms of these independent
- * modules, and to copy and distribute the resulting executable under terms
- * of your choice, provided that you also meet, for each linked independent
- * module, the terms and conditions of the license of that module.
- * An independent module is a module which is not derived from or based
- * on this library. If you modify this library, you may extend this exception
- * to your version of the library, but you are not obliged to do so.
- * If you do not wish to do so, delete this exception statement from your
- * version.
+ * WITHOUT ANY WARRANTY; see the license you have chosen for details.
  *
  */
 
@@ -50,7 +28,7 @@ package org.scilab.forge.jlatexmath;
  */
 public class MultlineAtom extends Atom {
 
-<span class="nc" id="L53">    public static SpaceAtom vsep_in = new SpaceAtom(TeXConstants.UNIT_EX, 0.0f, 1.0f, 0.0f);</span>
+<span class="nc" id="L31">    public static SpaceAtom vsep_in = new SpaceAtom(TeXConstants.UNIT_EX, 0.0f, 1.0f, 0.0f);</span>
     public static final int MULTLINE = 0;
     public static final int GATHER = 1;
     public static final int GATHERED = 2;
@@ -59,55 +37,55 @@ public class MultlineAtom extends Atom {
     private int type;
     private boolean isPartial;
 
-<span class="nc" id="L62">    public MultlineAtom(boolean isPartial, ArrayOfAtoms column, int type) {</span>
-<span class="nc" id="L63">        this.isPartial = isPartial;</span>
-<span class="nc" id="L64">        this.column = column;</span>
-<span class="nc" id="L65">        this.type = type;</span>
-<span class="nc" id="L66">    }</span>
+<span class="nc" id="L40">    public MultlineAtom(boolean isPartial, ArrayOfAtoms column, int type) {</span>
+<span class="nc" id="L41">        this.isPartial = isPartial;</span>
+<span class="nc" id="L42">        this.column = column;</span>
+<span class="nc" id="L43">        this.type = type;</span>
+<span class="nc" id="L44">    }</span>
 
     public MultlineAtom(ArrayOfAtoms column, int type) {
-<span class="nc" id="L69">        this(false, column, type);</span>
-<span class="nc" id="L70">    }</span>
+<span class="nc" id="L47">        this(false, column, type);</span>
+<span class="nc" id="L48">    }</span>
 
     public Box createBox(TeXEnvironment env) {
-<span class="nc" id="L73">        float tw = env.getTextwidth();</span>
-<span class="nc bnc" id="L74" title="All 4 branches missed.">        if (tw == Float.POSITIVE_INFINITY || type == GATHERED) {</span>
-<span class="nc" id="L75">            return new MatrixAtom(isPartial, column, &quot;&quot;).createBox(env);</span>
+<span class="nc" id="L51">        float tw = env.getTextwidth();</span>
+<span class="nc bnc" id="L52" title="All 4 branches missed.">        if (tw == Float.POSITIVE_INFINITY || type == GATHERED) {</span>
+<span class="nc" id="L53">            return new MatrixAtom(isPartial, column, &quot;&quot;).createBox(env);</span>
         }
 
-<span class="nc" id="L78">        VerticalBox vb = new VerticalBox();</span>
-<span class="nc" id="L79">        Atom at = column.array.get(0).get(0);</span>
-<span class="nc bnc" id="L80" title="All 2 branches missed.">        int alignment = type == GATHER ? TeXConstants.ALIGN_CENTER : TeXConstants.ALIGN_LEFT;</span>
-<span class="nc bnc" id="L81" title="All 2 branches missed.">        if (at.alignment != -1) {</span>
-<span class="nc" id="L82">            alignment = at.alignment;</span>
+<span class="nc" id="L56">        VerticalBox vb = new VerticalBox();</span>
+<span class="nc" id="L57">        Atom at = column.array.get(0).get(0);</span>
+<span class="nc bnc" id="L58" title="All 2 branches missed.">        int alignment = type == GATHER ? TeXConstants.ALIGN_CENTER : TeXConstants.ALIGN_LEFT;</span>
+<span class="nc bnc" id="L59" title="All 2 branches missed.">        if (at.alignment != -1) {</span>
+<span class="nc" id="L60">            alignment = at.alignment;</span>
         }
-<span class="nc" id="L84">        vb.add(new HorizontalBox(at.createBox(env), tw, alignment));</span>
-<span class="nc" id="L85">        Box Vsep = vsep_in.createBox(env);</span>
-<span class="nc bnc" id="L86" title="All 2 branches missed.">        for (int i = 1; i &lt; column.row - 1; i++) {</span>
-<span class="nc" id="L87">            at = column.array.get(i).get(0);</span>
-<span class="nc" id="L88">            alignment = TeXConstants.ALIGN_CENTER;</span>
-<span class="nc bnc" id="L89" title="All 2 branches missed.">            if (at.alignment != -1) {</span>
-<span class="nc" id="L90">                alignment = at.alignment;</span>
+<span class="nc" id="L62">        vb.add(new HorizontalBox(at.createBox(env), tw, alignment));</span>
+<span class="nc" id="L63">        Box Vsep = vsep_in.createBox(env);</span>
+<span class="nc bnc" id="L64" title="All 2 branches missed.">        for (int i = 1; i &lt; column.row - 1; i++) {</span>
+<span class="nc" id="L65">            at = column.array.get(i).get(0);</span>
+<span class="nc" id="L66">            alignment = TeXConstants.ALIGN_CENTER;</span>
+<span class="nc bnc" id="L67" title="All 2 branches missed.">            if (at.alignment != -1) {</span>
+<span class="nc" id="L68">                alignment = at.alignment;</span>
             }
-<span class="nc" id="L92">            vb.add(Vsep);</span>
-<span class="nc" id="L93">            vb.add(new HorizontalBox(at.createBox(env), tw, alignment));</span>
+<span class="nc" id="L70">            vb.add(Vsep);</span>
+<span class="nc" id="L71">            vb.add(new HorizontalBox(at.createBox(env), tw, alignment));</span>
         }
 
-<span class="nc bnc" id="L96" title="All 2 branches missed.">        if (column.row &gt; 1) {</span>
-<span class="nc" id="L97">            at = column.array.get(column.row - 1).get(0);</span>
-<span class="nc bnc" id="L98" title="All 2 branches missed.">            alignment = type == GATHER ? TeXConstants.ALIGN_CENTER : TeXConstants.ALIGN_RIGHT;</span>
-<span class="nc bnc" id="L99" title="All 2 branches missed.">            if (at.alignment != -1) {</span>
-<span class="nc" id="L100">                alignment = at.alignment;</span>
+<span class="nc bnc" id="L74" title="All 2 branches missed.">        if (column.row &gt; 1) {</span>
+<span class="nc" id="L75">            at = column.array.get(column.row - 1).get(0);</span>
+<span class="nc bnc" id="L76" title="All 2 branches missed.">            alignment = type == GATHER ? TeXConstants.ALIGN_CENTER : TeXConstants.ALIGN_RIGHT;</span>
+<span class="nc bnc" id="L77" title="All 2 branches missed.">            if (at.alignment != -1) {</span>
+<span class="nc" id="L78">                alignment = at.alignment;</span>
             }
-<span class="nc" id="L102">            vb.add(Vsep);</span>
-<span class="nc" id="L103">            vb.add(new HorizontalBox(at.createBox(env), tw, alignment));</span>
+<span class="nc" id="L80">            vb.add(Vsep);</span>
+<span class="nc" id="L81">            vb.add(new HorizontalBox(at.createBox(env), tw, alignment));</span>
         }
 
-<span class="nc" id="L106">        float height = vb.getHeight() + vb.getDepth();</span>
-<span class="nc" id="L107">        vb.setHeight(height / 2);</span>
-<span class="nc" id="L108">        vb.setDepth(height / 2);</span>
+<span class="nc" id="L84">        float height = vb.getHeight() + vb.getDepth();</span>
+<span class="nc" id="L85">        vb.setHeight(height / 2);</span>
+<span class="nc" id="L86">        vb.setDepth(height / 2);</span>
 
-<span class="nc" id="L110">        return vb;</span>
+<span class="nc" id="L88">        return vb;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

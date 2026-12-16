@@ -5,42 +5,20 @@
  * Copyright (C) 2004-2007 Universiteit Gent
  * Copyright (C) 2009 DENIZET Calixte
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or (at
- * your option) any later version.
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * This program is dual-licensed: you can redistribute it and/or modify it
+ * under the terms of either
+ *
+ *   a) the GNU General Public License as published by the Free Software
+ *      Foundation; either version 2 of the License, or (at your option)
+ *      any later version, with the Classpath exception (see the LICENSE
+ *      and COPYING files); or
+ *
+ *   b) the MIT License (see the LICENSE-MIT file).
  *
  * This program is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- * General Public License for more details.
- *
- * A copy of the GNU General Public License can be found in the file
- * LICENSE.txt provided with the source distribution of this program (see
- * the META-INF directory in the source jar). This license can also be
- * found on the GNU website at http://www.gnu.org/licenses/gpl.html.
- *
- * If you did not receive a copy of the GNU General Public License along
- * with this program, contact the lead developer, or write to the Free
- * Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- * 02110-1301, USA.
- *
- * Linking this library statically or dynamically with other modules
- * is making a combined work based on this library. Thus, the terms
- * and conditions of the GNU General Public License cover the whole
- * combination.
- *
- * As a special exception, the copyright holders of this library give you
- * permission to link this library with independent modules to produce
- * an executable, regardless of the license terms of these independent
- * modules, and to copy and distribute the resulting executable under terms
- * of your choice, provided that you also meet, for each linked independent
- * module, the terms and conditions of the license of that module.
- * An independent module is a module which is not derived from or based
- * on this library. If you modify this library, you may extend this exception
- * to your version of the library, but you are not obliged to do so.
- * If you do not wish to do so, delete this exception statement from your
- * version.
+ * WITHOUT ANY WARRANTY; see the license you have chosen for details.
  *
  */
 
@@ -57,108 +35,108 @@ package org.scilab.forge.jlatexmath;
 public class TeXEnvironment {
 
     // colors
-<span class="fc" id="L60">    private TeXColor background = null, color = null;</span>
+<span class="fc" id="L38">    private TeXColor background = null, color = null;</span>
 
     // current style
-<span class="fc" id="L63">    private int style = TeXConstants.STYLE_DISPLAY;</span>
+<span class="fc" id="L41">    private int style = TeXConstants.STYLE_DISPLAY;</span>
 
     // TeXFont used
     private TeXFont tf;
 
     // last used font
-<span class="fc" id="L69">    private int lastFontId = TeXFont.NO_FONT;</span>
+<span class="fc" id="L47">    private int lastFontId = TeXFont.NO_FONT;</span>
 
-<span class="fc" id="L71">    private float textwidth = Float.POSITIVE_INFINITY;</span>
+<span class="fc" id="L49">    private float textwidth = Float.POSITIVE_INFINITY;</span>
 
     private String textStyle;
     private boolean smallCap;
-<span class="fc" id="L75">    private float scaleFactor = 1;</span>
+<span class="fc" id="L53">    private float scaleFactor = 1;</span>
     private int interlineUnit;
     private float interline;
     private TeXTextMeasurer textMeasurer;
 
-<span class="fc" id="L80">    public boolean isColored = false;</span>
+<span class="fc" id="L58">    public boolean isColored = false;</span>
 
     public TeXEnvironment(int style, TeXFont tf) {
-<span class="fc" id="L83">        this(style, tf, null, null);</span>
-<span class="fc" id="L84">    }</span>
+<span class="fc" id="L61">        this(style, tf, null, null);</span>
+<span class="fc" id="L62">    }</span>
 
     public TeXEnvironment(int style, TeXFont tf, int widthUnit, float textwidth) {
-<span class="nc" id="L87">        this(style, tf, null, null);</span>
-<span class="nc" id="L88">        this.textwidth = textwidth * SpaceAtom.getFactor(widthUnit, this);</span>
-<span class="nc" id="L89">    }</span>
+<span class="nc" id="L65">        this(style, tf, null, null);</span>
+<span class="nc" id="L66">        this.textwidth = textwidth * SpaceAtom.getFactor(widthUnit, this);</span>
+<span class="nc" id="L67">    }</span>
 
-<span class="fc" id="L91">    private TeXEnvironment(int style, TeXFont tf, TeXColor bg, TeXColor c) {</span>
-<span class="fc" id="L92">        this.style = style;</span>
-<span class="fc" id="L93">        this.tf = tf;</span>
-<span class="fc" id="L94">        background = bg;</span>
-<span class="fc" id="L95">        color = c;</span>
-<span class="fc" id="L96">        setInterline(TeXConstants.UNIT_EX, 1f);</span>
-<span class="fc" id="L97">    }</span>
+<span class="fc" id="L69">    private TeXEnvironment(int style, TeXFont tf, TeXColor bg, TeXColor c) {</span>
+<span class="fc" id="L70">        this.style = style;</span>
+<span class="fc" id="L71">        this.tf = tf;</span>
+<span class="fc" id="L72">        background = bg;</span>
+<span class="fc" id="L73">        color = c;</span>
+<span class="fc" id="L74">        setInterline(TeXConstants.UNIT_EX, 1f);</span>
+<span class="fc" id="L75">    }</span>
 
-<span class="fc" id="L99">    private TeXEnvironment(int style, float scaleFactor, TeXFont tf, TeXColor bg, TeXColor c, String textStyle, boolean smallCap) {</span>
-<span class="fc" id="L100">        this.style = style;</span>
-<span class="fc" id="L101">        this.scaleFactor = scaleFactor;</span>
-<span class="fc" id="L102">        this.tf = tf;</span>
-<span class="fc" id="L103">        this.textStyle = textStyle;</span>
-<span class="fc" id="L104">        this.smallCap = smallCap;</span>
-<span class="fc" id="L105">        background = bg;</span>
-<span class="fc" id="L106">        color = c;</span>
-<span class="fc" id="L107">        setInterline(TeXConstants.UNIT_EX, 1f);</span>
-<span class="fc" id="L108">    }</span>
+<span class="fc" id="L77">    private TeXEnvironment(int style, float scaleFactor, TeXFont tf, TeXColor bg, TeXColor c, String textStyle, boolean smallCap) {</span>
+<span class="fc" id="L78">        this.style = style;</span>
+<span class="fc" id="L79">        this.scaleFactor = scaleFactor;</span>
+<span class="fc" id="L80">        this.tf = tf;</span>
+<span class="fc" id="L81">        this.textStyle = textStyle;</span>
+<span class="fc" id="L82">        this.smallCap = smallCap;</span>
+<span class="fc" id="L83">        background = bg;</span>
+<span class="fc" id="L84">        color = c;</span>
+<span class="fc" id="L85">        setInterline(TeXConstants.UNIT_EX, 1f);</span>
+<span class="fc" id="L86">    }</span>
 
     /** The measure of the text that has no TeX glyph, or null (a rough estimate is used). */
     public TeXTextMeasurer getTextMeasurer() {
-<span class="fc" id="L112">        return textMeasurer;</span>
+<span class="fc" id="L90">        return textMeasurer;</span>
     }
 
     public void setTextMeasurer(TeXTextMeasurer textMeasurer) {
-<span class="fc" id="L116">        this.textMeasurer = textMeasurer;</span>
-<span class="fc" id="L117">    }</span>
+<span class="fc" id="L94">        this.textMeasurer = textMeasurer;</span>
+<span class="fc" id="L95">    }</span>
 
     public void setInterline(int unit, float len) {
-<span class="fc" id="L120">        this.interline = len;</span>
-<span class="fc" id="L121">        this.interlineUnit = unit;</span>
-<span class="fc" id="L122">    }</span>
+<span class="fc" id="L98">        this.interline = len;</span>
+<span class="fc" id="L99">        this.interlineUnit = unit;</span>
+<span class="fc" id="L100">    }</span>
 
     public float getInterline() {
-<span class="fc" id="L125">        return interline * SpaceAtom.getFactor(interlineUnit, this);</span>
+<span class="fc" id="L103">        return interline * SpaceAtom.getFactor(interlineUnit, this);</span>
     }
 
     public float getTextwidth() {
-<span class="fc" id="L129">        return textwidth;</span>
+<span class="fc" id="L107">        return textwidth;</span>
     }
 
     public void setScaleFactor(float f) {
-<span class="nc" id="L133">        scaleFactor = f;</span>
-<span class="nc" id="L134">    }</span>
+<span class="nc" id="L111">        scaleFactor = f;</span>
+<span class="nc" id="L112">    }</span>
 
     public float getScaleFactor() {
-<span class="nc" id="L137">        return scaleFactor;</span>
+<span class="nc" id="L115">        return scaleFactor;</span>
     }
 
     protected TeXEnvironment copy() {
-<span class="fc" id="L141">        TeXEnvironment te = new TeXEnvironment(style, scaleFactor, tf, background, color, textStyle, smallCap);</span>
-<span class="fc" id="L142">        te.textMeasurer = textMeasurer;</span>
-<span class="fc" id="L143">        return te;</span>
+<span class="fc" id="L119">        TeXEnvironment te = new TeXEnvironment(style, scaleFactor, tf, background, color, textStyle, smallCap);</span>
+<span class="fc" id="L120">        te.textMeasurer = textMeasurer;</span>
+<span class="fc" id="L121">        return te;</span>
     }
 
     protected TeXEnvironment copy(TeXFont tf) {
-<span class="fc" id="L147">        TeXEnvironment te = new TeXEnvironment(style, scaleFactor, tf, background, color, textStyle, smallCap);</span>
-<span class="fc" id="L148">        te.textMeasurer = textMeasurer;</span>
-<span class="fc" id="L149">        te.textwidth = textwidth;</span>
-<span class="fc" id="L150">        te.interline = interline;</span>
-<span class="fc" id="L151">        te.interlineUnit = interlineUnit;</span>
-<span class="fc" id="L152">        return te;</span>
+<span class="fc" id="L125">        TeXEnvironment te = new TeXEnvironment(style, scaleFactor, tf, background, color, textStyle, smallCap);</span>
+<span class="fc" id="L126">        te.textMeasurer = textMeasurer;</span>
+<span class="fc" id="L127">        te.textwidth = textwidth;</span>
+<span class="fc" id="L128">        te.interline = interline;</span>
+<span class="fc" id="L129">        te.interlineUnit = interlineUnit;</span>
+<span class="fc" id="L130">        return te;</span>
     }
 
     /**
      * @return a copy of the environment, but in a cramped style.
      */
     public TeXEnvironment crampStyle() {
-<span class="fc" id="L159">        TeXEnvironment s = copy();</span>
-<span class="fc bfc" id="L160" title="All 2 branches covered.">        s.style = (style % 2 == 1 ? style : style + 1);</span>
-<span class="fc" id="L161">        return s;</span>
+<span class="fc" id="L137">        TeXEnvironment s = copy();</span>
+<span class="fc bfc" id="L138" title="All 2 branches covered.">        s.style = (style % 2 == 1 ? style : style + 1);</span>
+<span class="fc" id="L139">        return s;</span>
     }
 
     /**
@@ -166,9 +144,9 @@ public class TeXEnvironment {
      * @return a copy of the environment, but in denominator style.
      */
     public TeXEnvironment denomStyle() {
-<span class="fc" id="L169">        TeXEnvironment s = copy();</span>
-<span class="fc" id="L170">        s.style = 2 * (style / 2) + 1 + 2 - 2 * (style / 6);</span>
-<span class="fc" id="L171">        return s;</span>
+<span class="fc" id="L147">        TeXEnvironment s = copy();</span>
+<span class="fc" id="L148">        s.style = 2 * (style / 2) + 1 + 2 - 2 * (style / 6);</span>
+<span class="fc" id="L149">        return s;</span>
     }
 
     /**
@@ -176,7 +154,7 @@ public class TeXEnvironment {
      * @return the background color setting
      */
     public TeXColor getBackground() {
-<span class="fc" id="L179">        return background;</span>
+<span class="fc" id="L157">        return background;</span>
     }
 
     /**
@@ -184,7 +162,7 @@ public class TeXEnvironment {
      * @return the foreground color setting
      */
     public TeXColor getColor() {
-<span class="fc" id="L187">        return color;</span>
+<span class="fc" id="L165">        return color;</span>
     }
 
     /**
@@ -192,7 +170,7 @@ public class TeXEnvironment {
      * @return the point size of the TeXFont
      */
     public float getSize() {
-<span class="fc" id="L195">        return tf.getSize();</span>
+<span class="fc" id="L173">        return tf.getSize();</span>
     }
 
     /**
@@ -200,41 +178,41 @@ public class TeXEnvironment {
      * @return the current style
      */
     public int getStyle() {
-<span class="fc" id="L203">        return style;</span>
+<span class="fc" id="L181">        return style;</span>
     }
 
     public void setStyle(int style) {
-<span class="fc" id="L207">        this.style = style;</span>
-<span class="fc" id="L208">    }</span>
+<span class="fc" id="L185">        this.style = style;</span>
+<span class="fc" id="L186">    }</span>
 
     /**
      * @return the current textStyle
      */
     public String getTextStyle() {
-<span class="fc" id="L214">        return textStyle;</span>
+<span class="fc" id="L192">        return textStyle;</span>
     }
 
     public void setTextStyle(String textStyle) {
-<span class="fc" id="L218">        this.textStyle = textStyle;</span>
-<span class="fc" id="L219">    }</span>
+<span class="fc" id="L196">        this.textStyle = textStyle;</span>
+<span class="fc" id="L197">    }</span>
 
     /**
      * @return the current textStyle
      */
     public boolean getSmallCap() {
-<span class="fc" id="L225">        return smallCap;</span>
+<span class="fc" id="L203">        return smallCap;</span>
     }
 
     public void setSmallCap(boolean smallCap) {
-<span class="fc" id="L229">        this.smallCap = smallCap;</span>
-<span class="fc" id="L230">    }</span>
+<span class="fc" id="L207">        this.smallCap = smallCap;</span>
+<span class="fc" id="L208">    }</span>
 
     /**
      *
      * @return the TeXFont to be used
      */
     public TeXFont getTeXFont() {
-<span class="fc" id="L237">        return tf;</span>
+<span class="fc" id="L215">        return tf;</span>
     }
 
     /**
@@ -242,9 +220,9 @@ public class TeXEnvironment {
      * @return a copy of the environment, but in numerator style.
      */
     public TeXEnvironment numStyle() {
-<span class="fc" id="L245">        TeXEnvironment s = copy();</span>
-<span class="fc" id="L246">        s.style = style + 2 - 2 * (style / 6);</span>
-<span class="fc" id="L247">        return s;</span>
+<span class="fc" id="L223">        TeXEnvironment s = copy();</span>
+<span class="fc" id="L224">        s.style = style + 2 - 2 * (style / 6);</span>
+<span class="fc" id="L225">        return s;</span>
     }
 
     /**
@@ -252,18 +230,18 @@ public class TeXEnvironment {
      *
      */
     public void reset() {
-<span class="fc" id="L255">        color = null;</span>
-<span class="fc" id="L256">        background = null;</span>
-<span class="fc" id="L257">    }</span>
+<span class="fc" id="L233">        color = null;</span>
+<span class="fc" id="L234">        background = null;</span>
+<span class="fc" id="L235">    }</span>
 
     /**
      *
      * @return a copy of the environment, but with the style changed for roots
      */
     public TeXEnvironment rootStyle() {
-<span class="fc" id="L264">        TeXEnvironment s = copy();</span>
-<span class="fc" id="L265">        s.style = TeXConstants.STYLE_SCRIPT_SCRIPT;</span>
-<span class="fc" id="L266">        return s;</span>
+<span class="fc" id="L242">        TeXEnvironment s = copy();</span>
+<span class="fc" id="L243">        s.style = TeXConstants.STYLE_SCRIPT_SCRIPT;</span>
+<span class="fc" id="L244">        return s;</span>
     }
 
     /**
@@ -271,25 +249,25 @@ public class TeXEnvironment {
      * @param c the background color to be set
      */
     public void setBackground(TeXColor c) {
-<span class="nc" id="L274">        background = c;</span>
-<span class="nc" id="L275">    }</span>
+<span class="nc" id="L252">        background = c;</span>
+<span class="nc" id="L253">    }</span>
 
     /**
      *
      * @param c the foreground color to be set
      */
     public void setColor(TeXColor c) {
-<span class="fc" id="L282">        color = c;</span>
-<span class="fc" id="L283">    }</span>
+<span class="fc" id="L260">        color = c;</span>
+<span class="fc" id="L261">    }</span>
 
     /**
      *
      * @return a copy of the environment, but in subscript style.
      */
     public TeXEnvironment subStyle() {
-<span class="fc" id="L290">        TeXEnvironment s = copy();</span>
-<span class="fc" id="L291">        s.style = 2 * (style / 4) + 4 + 1;</span>
-<span class="fc" id="L292">        return s;</span>
+<span class="fc" id="L268">        TeXEnvironment s = copy();</span>
+<span class="fc" id="L269">        s.style = 2 * (style / 4) + 4 + 1;</span>
+<span class="fc" id="L270">        return s;</span>
     }
 
     /**
@@ -297,22 +275,22 @@ public class TeXEnvironment {
      * @return a copy of the environment, but in superscript style.
      */
     public TeXEnvironment supStyle() {
-<span class="fc" id="L300">        TeXEnvironment s = copy();</span>
-<span class="fc" id="L301">        s.style = 2 * (style / 4) + 4 + (style % 2);</span>
-<span class="fc" id="L302">        return s;</span>
+<span class="fc" id="L278">        TeXEnvironment s = copy();</span>
+<span class="fc" id="L279">        s.style = 2 * (style / 4) + 4 + (style % 2);</span>
+<span class="fc" id="L280">        return s;</span>
     }
 
     public float getSpace() {
-<span class="fc" id="L306">        return tf.getSpace(style) * tf.getScaleFactor();</span>
+<span class="fc" id="L284">        return tf.getSpace(style) * tf.getScaleFactor();</span>
     }
 
     public void setLastFontId(int id) {
-<span class="fc" id="L310">        lastFontId = id;</span>
-<span class="fc" id="L311">    }</span>
+<span class="fc" id="L288">        lastFontId = id;</span>
+<span class="fc" id="L289">    }</span>
 
     public int getLastFontId() {
         // if there was no last font id (whitespace boxes only), use default &quot;mu font&quot;
-<span class="fc bfc" id="L315" title="All 2 branches covered.">        return (lastFontId == TeXFont.NO_FONT ? tf.getMuFontId() : lastFontId);</span>
+<span class="fc bfc" id="L293" title="All 2 branches covered.">        return (lastFontId == TeXFont.NO_FONT ? tf.getMuFontId() : lastFontId);</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

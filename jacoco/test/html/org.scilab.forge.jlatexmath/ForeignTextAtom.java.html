@@ -2,9 +2,13 @@
  * =========================================================================
  * This file is NOT part of upstream JLaTeXMath, it was added for PLAN.md
  * (text that has no TeX glyph, such as CJK, is drawn by the host application).
- * It is released under the same terms as the library: GNU GPL version 2 or
- * later, with the GNU linking exception (see the header of the other files of
- * this package).
+ * It is released under the same terms as the library:
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * that is, at your option, the GNU General Public License version 2 or later
+ * with the Classpath exception, or the MIT License (see the LICENSE-MIT file
+ * and readme.md in this directory).
  * =========================================================================
  */
 
@@ -19,15 +23,15 @@ public class ForeignTextAtom extends Atom {
 
     private final String text;
 
-<span class="fc" id="L22">    public ForeignTextAtom(String text) {</span>
-<span class="fc" id="L23">        this.text = text;</span>
-<span class="fc" id="L24">    }</span>
+<span class="fc" id="L26">    public ForeignTextAtom(String text) {</span>
+<span class="fc" id="L27">        this.text = text;</span>
+<span class="fc" id="L28">    }</span>
 
     public Box createBox(TeXEnvironment env) {
-<span class="fc" id="L27">        final TeXTextMeasurer measurer = env.getTextMeasurer();</span>
-<span class="fc bfc" id="L28" title="All 2 branches covered.">        final float[] size = measurer == null ? estimate(text) : measurer.measure(text);</span>
-<span class="fc" id="L29">        final float em = SpaceAtom.getFactor(TeXConstants.UNIT_EM, env);</span>
-<span class="fc" id="L30">        return new ForeignTextBox(text, size[0] * em, size[1] * em, size[2] * em, em);</span>
+<span class="fc" id="L31">        final TeXTextMeasurer measurer = env.getTextMeasurer();</span>
+<span class="fc bfc" id="L32" title="All 2 branches covered.">        final float[] size = measurer == null ? estimate(text) : measurer.measure(text);</span>
+<span class="fc" id="L33">        final float em = SpaceAtom.getFactor(TeXConstants.UNIT_EM, env);</span>
+<span class="fc" id="L34">        return new ForeignTextBox(text, size[0] * em, size[1] * em, size[2] * em, em);</span>
     }
 
     /**
@@ -35,15 +39,15 @@ public class ForeignTextAtom extends Atom {
      * em wide, the others half an em.
      */
     static float[] estimate(String text) {
-<span class="fc" id="L38">        float width = 0;</span>
-<span class="fc bfc" id="L39" title="All 2 branches covered.">        for (int i = 0; i &lt; text.length(); i++) {</span>
-<span class="fc" id="L40">            final char c = text.charAt(i);</span>
-<span class="pc bpc" id="L41" title="1 of 2 branches missed.">            if (Character.isLowSurrogate(c))</span>
-<span class="nc" id="L42">                continue;</span>
-<span class="fc" id="L43">            width += (c &gt;= 0x1100 &amp;&amp; c &lt;= 0x11FF) || (c &gt;= 0x2E80 &amp;&amp; c &lt;= 0xD7FF) || (c &gt;= 0xF900 &amp;&amp; c &lt;= 0xFAFF)</span>
-<span class="pc bpc" id="L44" title="14 of 18 branches missed.">                     || (c &gt;= 0xFF00 &amp;&amp; c &lt;= 0xFFEF) || Character.isHighSurrogate(c) ? 1f : 0.5f;</span>
+<span class="fc" id="L42">        float width = 0;</span>
+<span class="fc bfc" id="L43" title="All 2 branches covered.">        for (int i = 0; i &lt; text.length(); i++) {</span>
+<span class="fc" id="L44">            final char c = text.charAt(i);</span>
+<span class="pc bpc" id="L45" title="1 of 2 branches missed.">            if (Character.isLowSurrogate(c))</span>
+<span class="nc" id="L46">                continue;</span>
+<span class="fc" id="L47">            width += (c &gt;= 0x1100 &amp;&amp; c &lt;= 0x11FF) || (c &gt;= 0x2E80 &amp;&amp; c &lt;= 0xD7FF) || (c &gt;= 0xF900 &amp;&amp; c &lt;= 0xFAFF)</span>
+<span class="pc bpc" id="L48" title="14 of 18 branches missed.">                     || (c &gt;= 0xFF00 &amp;&amp; c &lt;= 0xFFEF) || Character.isHighSurrogate(c) ? 1f : 0.5f;</span>
         }
-<span class="fc" id="L46">        return new float[] {width, 0.8f, 0.2f};</span>
+<span class="fc" id="L50">        return new float[] {width, 0.8f, 0.2f};</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

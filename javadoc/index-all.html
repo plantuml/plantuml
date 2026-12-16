@@ -38184,10 +38184,6 @@ loadScripts(document, 'script');</script>
  instance is there, or creating it failed (which <code>renderDotToSvg</code>
  then reports).</div>
 </dd>
-<dt><a href="net/sourceforge/plantuml/teavm/js/JlatexmathResourcesJs.html#isAvailable()" class="member-name-link">isAvailable()</a> - Static method in class net.sourceforge.plantuml.teavm.js.<a href="net/sourceforge/plantuml/teavm/js/JlatexmathResourcesJs.html" title="class in net.sourceforge.plantuml.teavm.js">JlatexmathResourcesJs</a></dt>
-<dd>
-<div class="block">Whether the data of the library is registered.</div>
-</dd>
 <dt><a href="net/sourceforge/plantuml/tim/builtin/Feature.html#isAvailable(java.lang.String)" class="member-name-link">isAvailable(String)</a> - Static method in class net.sourceforge.plantuml.tim.builtin.<a href="net/sourceforge/plantuml/tim/builtin/Feature.html" title="class in net.sourceforge.plantuml.tim.builtin">Feature</a></dt>
 <dd>
 <div class="block">True if the feature exists in this version.</div>
@@ -39970,10 +39966,10 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/math/JlatexmathJsGenerator.html" class="type-name-link" title="class in net.sourceforge.plantuml.math">JlatexmathJsGenerator</a> - Class in <a href="net/sourceforge/plantuml/math/package-summary.html">net.sourceforge.plantuml.math</a></dt>
 <dd>
-<div class="block">Generates <code>src/main/teavm/generated/jlatexmath.js</code>, the companion
- script that gives the resources of JLaTeXMath (the XML files and the glyph
- outlines, the same files as the C build embeds) to the browser build, which
- has no class loader.</div>
+<div class="block">Generates <code>src/main/teavm/generated/jlatexmath.js</code> and
+ <code>jlatexmath-greek.js</code>, the companion scripts that give the
+ resources of JLaTeXMath (the XML files and the glyph outlines, the same files
+ as the C build embeds) to the browser build, which has no class loader.</div>
 </dd>
 <dt><a href="net/sourceforge/plantuml/teavm/c/JlatexmathResources.html" class="type-name-link" title="class in net.sourceforge.plantuml.teavm.c">JlatexmathResources</a> - Class in <a href="net/sourceforge/plantuml/teavm/c/package-summary.html">net.sourceforge.plantuml.teavm.c</a></dt>
 <dd>
@@ -43704,6 +43700,11 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/jsondiagram/Mirror.html#%3Cinit%3E(double)" class="member-name-link">Mirror(double)</a> - Constructor for class net.sourceforge.plantuml.jsondiagram.<a href="net/sourceforge/plantuml/jsondiagram/Mirror.html" title="class in net.sourceforge.plantuml.jsondiagram">Mirror</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/teavm/js/JlatexmathResourcesJs.html#missingScripts()" class="member-name-link">missingScripts()</a> - Static method in class net.sourceforge.plantuml.teavm.js.<a href="net/sourceforge/plantuml/teavm/js/JlatexmathResourcesJs.html" title="class in net.sourceforge.plantuml.teavm.js">JlatexmathResourcesJs</a></dt>
+<dd>
+<div class="block">The scripts whose data is not registered yet, among the ones this variant
+ needs: empty when the library can start.</div>
+</dd>
 <dt><a href="net/sourceforge/plantuml/security/SFile.html#mkdirs()" class="member-name-link">mkdirs()</a> - Method in class net.sourceforge.plantuml.security.<a href="net/sourceforge/plantuml/security/SFile.html" title="class in net.sourceforge.plantuml.security">SFile</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="gen/lib/common/routespl__c.html#mkspacep(smetana.core.Globals,int)" class="member-name-link">mkspacep(Globals, int)</a> - Static method in class gen.lib.common.<a href="gen/lib/common/routespl__c.html" title="class in gen.lib.common">routespl__c</a></dt>
@@ -47093,15 +47094,17 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="org/scilab/forge/jlatexmath/package-summary.html">org.scilab.forge.jlatexmath</a> - package org.scilab.forge.jlatexmath</dt>
 <dd>
-<div class="block">JLaTeXMath, vendored unmodified (GPL v2 or later with the linking exception),
- see <code>readme.md</code> in this directory.</div>
+<div class="block">JLaTeXMath, vendored and modified, see <code>readme.md</code> in this directory.</div>
 </dd>
 <dt><a href="org/scilab/forge/jlatexmath/cyrillic/package-summary.html">org.scilab.forge.jlatexmath.cyrillic</a> - package org.scilab.forge.jlatexmath.cyrillic</dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/scilab/forge/jlatexmath/dynamic/package-summary.html">org.scilab.forge.jlatexmath.dynamic</a> - package org.scilab.forge.jlatexmath.dynamic</dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/scilab/forge/jlatexmath/greek/package-summary.html">org.scilab.forge.jlatexmath.greek</a> - package org.scilab.forge.jlatexmath.greek</dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">The Greek alphabet of JLaTeXMath: the upright Greek letters typed as Unicode
+ characters in a formula (<code>\alpha</code> and the other commands do not use it).</div>
+</dd>
 <dt><a href="org/stathissideris/ascii2image/core/package-summary.html">org.stathissideris.ascii2image.core</a> - package org.stathissideris.ascii2image.core</dt>
 <dd>
 <div class="block">Internal copy of 

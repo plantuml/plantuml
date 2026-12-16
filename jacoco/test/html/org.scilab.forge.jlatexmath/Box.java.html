@@ -5,42 +5,20 @@
  * Copyright (C) 2004-2007 Universiteit Gent
  * Copyright (C) 2009 DENIZET Calixte
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or (at
- * your option) any later version.
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * This program is dual-licensed: you can redistribute it and/or modify it
+ * under the terms of either
+ *
+ *   a) the GNU General Public License as published by the Free Software
+ *      Foundation; either version 2 of the License, or (at your option)
+ *      any later version, with the Classpath exception (see the LICENSE
+ *      and COPYING files); or
+ *
+ *   b) the MIT License (see the LICENSE-MIT file).
  *
  * This program is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- * General Public License for more details.
- *
- * A copy of the GNU General Public License can be found in the file
- * LICENSE.txt provided with the source distribution of this program (see
- * the META-INF directory in the source jar). This license can also be
- * found on the GNU website at http://www.gnu.org/licenses/gpl.html.
- *
- * If you did not receive a copy of the GNU General Public License along
- * with this program, contact the lead developer, or write to the Free
- * Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- * 02110-1301, USA.
- *
- * Linking this library statically or dynamically with other modules
- * is making a combined work based on this library. Thus, the terms
- * and conditions of the GNU General Public License cover the whole
- * combination.
- *
- * As a special exception, the copyright holders of this library give you
- * permission to link this library with independent modules to produce
- * an executable, regardless of the license terms of these independent
- * modules, and to copy and distribute the resulting executable under terms
- * of your choice, provided that you also meet, for each linked independent
- * module, the terms and conditions of the license of that module.
- * An independent module is a module which is not derived from or based
- * on this library. If you modify this library, you may extend this exception
- * to your version of the library, but you are not obliged to do so.
- * If you do not wish to do so, delete this exception statement from your
- * version.
+ * WITHOUT ANY WARRANTY; see the license you have chosen for details.
  *
  */
 
@@ -67,7 +45,7 @@ import java.util.LinkedList;
  */
 public abstract class Box {
 
-<span class="fc" id="L70">    public static boolean DEBUG = false;</span>
+<span class="fc" id="L48">    public static boolean DEBUG = false;</span>
 
     /**
      * The foreground color of the whole box. Child boxes can override this color.
@@ -89,32 +67,32 @@ public abstract class Box {
      * The width of this box, i.e. the value that will be used for further
      * calculations.
      */
-<span class="fc" id="L92">    protected float width = 0;</span>
+<span class="fc" id="L70">    protected float width = 0;</span>
 
     /**
      * The height of this box, i.e. the value that will be used for further
      * calculations.
      */
-<span class="fc" id="L98">    protected float height = 0;</span>
+<span class="fc" id="L76">    protected float height = 0;</span>
 
     /**
      * The depth of this box, i.e. the value that will be used for further
      * calculations.
      */
-<span class="fc" id="L104">    protected float depth = 0;</span>
+<span class="fc" id="L82">    protected float depth = 0;</span>
 
     /**
      * The shift amount: the meaning depends on the particular kind of box
      * (up, down, left, right)
      */
-<span class="fc" id="L110">    protected float shift = 0;</span>
+<span class="fc" id="L88">    protected float shift = 0;</span>
 
-<span class="fc" id="L112">    protected int type = -1;</span>
+<span class="fc" id="L90">    protected int type = -1;</span>
 
     /**
      * List of child boxes
      */
-<span class="fc" id="L117">    protected LinkedList&lt;Box&gt; children = new LinkedList&lt;Box&gt;();</span>
+<span class="fc" id="L95">    protected LinkedList&lt;Box&gt; children = new LinkedList&lt;Box&gt;();</span>
     protected Box parent;
     protected Box elderParent;
     protected TeXColor markForDEBUG;
@@ -125,10 +103,10 @@ public abstract class Box {
      * @param b the box to be inserted
      */
     public void add(Box b) {
-<span class="fc" id="L128">        children.add(b);</span>
-<span class="fc" id="L129">        b.parent = this;</span>
-<span class="fc" id="L130">        b.elderParent = elderParent;</span>
-<span class="fc" id="L131">    }</span>
+<span class="fc" id="L106">        children.add(b);</span>
+<span class="fc" id="L107">        b.parent = this;</span>
+<span class="fc" id="L108">        b.elderParent = elderParent;</span>
+<span class="fc" id="L109">    }</span>
 
     /**
      * Inserts the given box at the given position in the list of child boxes.
@@ -137,18 +115,18 @@ public abstract class Box {
      * @param b the box to be inserted
      */
     public void add(int pos, Box b) {
-<span class="fc" id="L140">        children.add(pos, b);</span>
-<span class="fc" id="L141">        b.parent = this;</span>
-<span class="fc" id="L142">        b.elderParent = elderParent;</span>
-<span class="fc" id="L143">    }</span>
+<span class="fc" id="L118">        children.add(pos, b);</span>
+<span class="fc" id="L119">        b.parent = this;</span>
+<span class="fc" id="L120">        b.elderParent = elderParent;</span>
+<span class="fc" id="L121">    }</span>
 
     /**
      * Creates an empty box (no children) with all dimensions set to 0 and no
      * foreground and background color set (default values will be used: null)
      */
     protected Box() {
-<span class="fc" id="L150">        this(null, null);</span>
-<span class="fc" id="L151">    }</span>
+<span class="fc" id="L128">        this(null, null);</span>
+<span class="fc" id="L129">    }</span>
 
     /**
      * Creates an empty box (no children) with all dimensions set to 0 and sets
@@ -157,10 +135,10 @@ public abstract class Box {
      * @param fg the foreground color
      * @param bg the background color
      */
-<span class="fc" id="L160">    protected Box(TeXColor fg, TeXColor bg) {</span>
-<span class="fc" id="L161">        foreground = fg;</span>
-<span class="fc" id="L162">        background = bg;</span>
-<span class="fc" id="L163">    }</span>
+<span class="fc" id="L138">    protected Box(TeXColor fg, TeXColor bg) {</span>
+<span class="fc" id="L139">        foreground = fg;</span>
+<span class="fc" id="L140">        background = bg;</span>
+<span class="fc" id="L141">    }</span>
 
     /**
      * Get the width of this box.
@@ -168,12 +146,12 @@ public abstract class Box {
      * @return the width of this box
      */
     public float getWidth() {
-<span class="fc" id="L171">        return width;</span>
+<span class="fc" id="L149">        return width;</span>
     }
 
     public void negWidth() {
-<span class="fc" id="L175">        width = -width;</span>
-<span class="fc" id="L176">    }</span>
+<span class="fc" id="L153">        width = -width;</span>
+<span class="fc" id="L154">    }</span>
 
     /**
      * Get the height of this box.
@@ -181,7 +159,7 @@ public abstract class Box {
      * @return the height of this box
      */
     public float getHeight() {
-<span class="fc" id="L184">        return height;</span>
+<span class="fc" id="L162">        return height;</span>
     }
 
     /**
@@ -190,7 +168,7 @@ public abstract class Box {
      * @return the depth of this box
      */
     public float getDepth() {
-<span class="fc" id="L193">        return depth;</span>
+<span class="fc" id="L171">        return depth;</span>
     }
 
     /**
@@ -199,7 +177,7 @@ public abstract class Box {
      * @return the shift amount
      */
     public float getShift() {
-<span class="fc" id="L202">        return shift;</span>
+<span class="fc" id="L180">        return shift;</span>
     }
 
     /**
@@ -208,8 +186,8 @@ public abstract class Box {
      * @param w the width
      */
     public void setWidth(float w) {
-<span class="fc" id="L211">        width = w;</span>
-<span class="fc" id="L212">    }</span>
+<span class="fc" id="L189">        width = w;</span>
+<span class="fc" id="L190">    }</span>
 
     /**
      * Set the depth for this box.
@@ -217,8 +195,8 @@ public abstract class Box {
      * @param d the depth
      */
     public void setDepth(float d) {
-<span class="fc" id="L220">        depth = d;</span>
-<span class="fc" id="L221">    }</span>
+<span class="fc" id="L198">        depth = d;</span>
+<span class="fc" id="L199">    }</span>
 
     /**
      * Set the height for this box.
@@ -226,8 +204,8 @@ public abstract class Box {
      * @param h the height
      */
     public void setHeight(float h) {
-<span class="fc" id="L229">        height = h;</span>
-<span class="fc" id="L230">    }</span>
+<span class="fc" id="L207">        height = h;</span>
+<span class="fc" id="L208">    }</span>
 
     /**
      * Set the shift amount for this box.
@@ -235,8 +213,8 @@ public abstract class Box {
      * @param s the shift amount
      */
     public void setShift(float s) {
-<span class="fc" id="L238">        shift = s;</span>
-<span class="fc" id="L239">    }</span>
+<span class="fc" id="L216">        shift = s;</span>
+<span class="fc" id="L217">    }</span>
 
     /**
      * Paints this box at the given coordinates using the given graphics context.
@@ -264,58 +242,58 @@ public abstract class Box {
      */
     protected void startDraw(TeXGraphics g2, float x, float y) {
         // old color
-<span class="fc" id="L267">        prevColor = g2.getColor();</span>
-<span class="pc bpc" id="L268" title="1 of 2 branches missed.">        if (background != null) { // draw background</span>
-<span class="nc" id="L269">            g2.setColor(background);</span>
-<span class="nc" id="L270">            g2.fillRect(x, y - height, width, height + depth);</span>
+<span class="fc" id="L245">        prevColor = g2.getColor();</span>
+<span class="pc bpc" id="L246" title="1 of 2 branches missed.">        if (background != null) { // draw background</span>
+<span class="nc" id="L247">            g2.setColor(background);</span>
+<span class="nc" id="L248">            g2.fillRect(x, y - height, width, height + depth);</span>
         }
-<span class="fc bfc" id="L272" title="All 2 branches covered.">        if (foreground == null) {</span>
-<span class="fc" id="L273">            g2.setColor(prevColor); // old foreground color</span>
+<span class="fc bfc" id="L250" title="All 2 branches covered.">        if (foreground == null) {</span>
+<span class="fc" id="L251">            g2.setColor(prevColor); // old foreground color</span>
         } else {
-<span class="fc" id="L275">            g2.setColor(foreground); // overriding foreground color</span>
+<span class="fc" id="L253">            g2.setColor(foreground); // overriding foreground color</span>
         }
-<span class="fc" id="L277">        drawDebug(g2, x, y);</span>
-<span class="fc" id="L278">    }</span>
+<span class="fc" id="L255">        drawDebug(g2, x, y);</span>
+<span class="fc" id="L256">    }</span>
 
     protected void drawDebug(TeXGraphics g2, float x, float y, boolean showDepth) {
-<span class="pc bpc" id="L281" title="1 of 2 branches missed.">        if (DEBUG) {</span>
-<span class="nc" id="L282">            g2.saveStroke();</span>
-<span class="nc bnc" id="L283" title="All 2 branches missed.">            if (markForDEBUG != null) {</span>
-<span class="nc" id="L284">                TeXColor c = g2.getColor();</span>
-<span class="nc" id="L285">                g2.setColor(markForDEBUG);</span>
-<span class="nc" id="L286">                g2.fillRect(x, y - height, width, height + depth);</span>
-<span class="nc" id="L287">                g2.setColor(c);</span>
+<span class="pc bpc" id="L259" title="1 of 2 branches missed.">        if (DEBUG) {</span>
+<span class="nc" id="L260">            g2.saveStroke();</span>
+<span class="nc bnc" id="L261" title="All 2 branches missed.">            if (markForDEBUG != null) {</span>
+<span class="nc" id="L262">                TeXColor c = g2.getColor();</span>
+<span class="nc" id="L263">                g2.setColor(markForDEBUG);</span>
+<span class="nc" id="L264">                g2.fillRect(x, y - height, width, height + depth);</span>
+<span class="nc" id="L265">                g2.setColor(c);</span>
             }
-<span class="nc" id="L289">            g2.setLineWidth((float) (Math.abs(1 / g2.getScaleX())));</span>
-<span class="nc bnc" id="L290" title="All 2 branches missed.">            if (width &lt; 0) {</span>
-<span class="nc" id="L291">                x += width;</span>
-<span class="nc" id="L292">                width = -width;</span>
+<span class="nc" id="L267">            g2.setLineWidth((float) (Math.abs(1 / g2.getScaleX())));</span>
+<span class="nc bnc" id="L268" title="All 2 branches missed.">            if (width &lt; 0) {</span>
+<span class="nc" id="L269">                x += width;</span>
+<span class="nc" id="L270">                width = -width;</span>
             }
-<span class="nc" id="L294">            g2.drawRect(x, y - height, width, height + depth);</span>
-<span class="nc bnc" id="L295" title="All 2 branches missed.">            if (showDepth) {</span>
-<span class="nc" id="L296">                TeXColor c = g2.getColor();</span>
-<span class="nc" id="L297">                g2.setColor(TeXColor.RED);</span>
-<span class="nc bnc" id="L298" title="All 2 branches missed.">                if (depth &gt; 0) {</span>
-<span class="nc" id="L299">                    g2.fillRect(x, y, width, depth);</span>
-<span class="nc" id="L300">                    g2.setColor(c);</span>
-<span class="nc" id="L301">                    g2.drawRect(x, y, width, depth);</span>
-<span class="nc bnc" id="L302" title="All 2 branches missed.">                } else if (depth &lt; 0) {</span>
-<span class="nc" id="L303">                    g2.fillRect(x, y + depth, width, -depth);</span>
-<span class="nc" id="L304">                    g2.setColor(c);</span>
-<span class="nc" id="L305">                    g2.drawRect(x, y + depth, width, -depth);</span>
+<span class="nc" id="L272">            g2.drawRect(x, y - height, width, height + depth);</span>
+<span class="nc bnc" id="L273" title="All 2 branches missed.">            if (showDepth) {</span>
+<span class="nc" id="L274">                TeXColor c = g2.getColor();</span>
+<span class="nc" id="L275">                g2.setColor(TeXColor.RED);</span>
+<span class="nc bnc" id="L276" title="All 2 branches missed.">                if (depth &gt; 0) {</span>
+<span class="nc" id="L277">                    g2.fillRect(x, y, width, depth);</span>
+<span class="nc" id="L278">                    g2.setColor(c);</span>
+<span class="nc" id="L279">                    g2.drawRect(x, y, width, depth);</span>
+<span class="nc bnc" id="L280" title="All 2 branches missed.">                } else if (depth &lt; 0) {</span>
+<span class="nc" id="L281">                    g2.fillRect(x, y + depth, width, -depth);</span>
+<span class="nc" id="L282">                    g2.setColor(c);</span>
+<span class="nc" id="L283">                    g2.drawRect(x, y + depth, width, -depth);</span>
                 } else {
-<span class="nc" id="L307">                    g2.setColor(c);</span>
+<span class="nc" id="L285">                    g2.setColor(c);</span>
                 }
             }
-<span class="nc" id="L310">            g2.restoreStroke();</span>
+<span class="nc" id="L288">            g2.restoreStroke();</span>
         }
-<span class="fc" id="L312">    }</span>
+<span class="fc" id="L290">    }</span>
 
     protected void drawDebug(TeXGraphics g2, float x, float y) {
-<span class="pc bpc" id="L315" title="1 of 2 branches missed.">        if (DEBUG) {</span>
-<span class="nc" id="L316">            drawDebug(g2, x, y, true);</span>
+<span class="pc bpc" id="L293" title="1 of 2 branches missed.">        if (DEBUG) {</span>
+<span class="nc" id="L294">            drawDebug(g2, x, y, true);</span>
         }
-<span class="fc" id="L318">    }</span>
+<span class="fc" id="L296">    }</span>
 
     /**
      * Restores the previous color setting.
@@ -323,7 +301,7 @@ public abstract class Box {
      * @param g2 the graphics (2D) context
      */
     protected void endDraw(TeXGraphics g2) {
-<span class="fc" id="L326">        g2.setColor(prevColor);</span>
-<span class="fc" id="L327">    }</span>
+<span class="fc" id="L304">        g2.setColor(prevColor);</span>
+<span class="fc" id="L305">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

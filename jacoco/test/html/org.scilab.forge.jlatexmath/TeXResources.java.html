@@ -2,9 +2,13 @@
  * =========================================================================
  * This file is NOT part of upstream JLaTeXMath, it was added for PLAN.md
  * (phase 3, step 3e). Every resource of the library is read here.
- * It is released under the same terms as the library: GNU GPL version 2 or
- * later, with the GNU linking exception (see the header of the other files of
- * this package).
+ * It is released under the same terms as the library:
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * that is, at your option, the GNU General Public License version 2 or later
+ * with the Classpath exception, or the MIT License (see the LICENSE-MIT file
+ * and readme.md in this directory).
  * =========================================================================
  */
 
@@ -35,11 +39,11 @@ public final class TeXResources {
 
     /** Null removes it: the library then finds no resource. */
     public static void setProvider(TeXResourceProvider provider) {
-<span class="fc" id="L38">        TeXResources.provider = provider;</span>
-<span class="fc" id="L39">    }</span>
+<span class="fc" id="L42">        TeXResources.provider = provider;</span>
+<span class="fc" id="L43">    }</span>
 
     public static TeXResourceProvider getProvider() {
-<span class="fc" id="L42">        return provider;</span>
+<span class="fc" id="L46">        return provider;</span>
     }
 
     /**
@@ -47,28 +51,28 @@ public final class TeXResources {
      * @return the content, or null if there is no such resource
      */
     public static InputStream open(Class&lt;?&gt; anchor, String name) {
-<span class="fc" id="L50">        final TeXResourceProvider current = provider;</span>
-<span class="fc bfc" id="L51" title="All 2 branches covered.">        if (current == null) {</span>
-<span class="fc" id="L52">            return null;</span>
+<span class="fc" id="L54">        final TeXResourceProvider current = provider;</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">        if (current == null) {</span>
+<span class="fc" id="L56">            return null;</span>
         }
         try {
-<span class="fc" id="L55">            return current.open(absoluteName(anchor, name));</span>
-<span class="fc" id="L56">        } catch (IOException e) {</span>
-<span class="fc" id="L57">            return null;</span>
+<span class="fc" id="L59">            return current.open(absoluteName(anchor, name));</span>
+<span class="fc" id="L60">        } catch (IOException e) {</span>
+<span class="fc" id="L61">            return null;</span>
         }
     }
 
     /** The name from the root, without slash: &quot;fonts/x.xml&quot; asked by org.a.B is &quot;org/a/fonts/x.xml&quot;. */
     static String absoluteName(Class&lt;?&gt; anchor, String name) {
-<span class="fc bfc" id="L63" title="All 2 branches covered.">        if (name.startsWith(&quot;/&quot;)) {</span>
-<span class="fc" id="L64">            return name.substring(1);</span>
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        if (name.startsWith(&quot;/&quot;)) {</span>
+<span class="fc" id="L68">            return name.substring(1);</span>
         }
-<span class="fc" id="L66">        final String className = anchor.getName();</span>
-<span class="fc" id="L67">        final int dot = className.lastIndexOf('.');</span>
-<span class="pc bpc" id="L68" title="1 of 2 branches missed.">        if (dot &lt; 0) {</span>
-<span class="nc" id="L69">            return name;</span>
+<span class="fc" id="L70">        final String className = anchor.getName();</span>
+<span class="fc" id="L71">        final int dot = className.lastIndexOf('.');</span>
+<span class="pc bpc" id="L72" title="1 of 2 branches missed.">        if (dot &lt; 0) {</span>
+<span class="nc" id="L73">            return name;</span>
         }
-<span class="fc" id="L71">        return className.substring(0, dot).replace('.', '/') + &quot;/&quot; + name;</span>
+<span class="fc" id="L75">        return className.substring(0, dot).replace('.', '/') + &quot;/&quot; + name;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

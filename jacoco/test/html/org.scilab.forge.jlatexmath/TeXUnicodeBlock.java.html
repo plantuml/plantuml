@@ -2,9 +2,13 @@
  * =========================================================================
  * This file is NOT part of upstream JLaTeXMath, it was added for PLAN.md
  * (phase 3, step 3c). It replaces java.lang.Character.UnicodeBlock, which the TeaVM class library does not have.
- * It is released under the same terms as the library: GNU GPL version 2 or
- * later, with the GNU linking exception (see the header of the other files of
- * this package).
+ * It is released under the same terms as the library:
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * that is, at your option, the GNU General Public License version 2 or later
+ * with the Classpath exception, or the MIT License (see the LICENSE-MIT file
+ * and readme.md in this directory).
  * =========================================================================
  */
 
@@ -23,37 +27,37 @@ package org.scilab.forge.jlatexmath;
  */
 public final class TeXUnicodeBlock {
 
-<span class="fc" id="L26">    public static final TeXUnicodeBlock BASIC_LATIN = new TeXUnicodeBlock(&quot;BASIC_LATIN&quot;);</span>
-<span class="fc" id="L27">    public static final TeXUnicodeBlock GREEK = new TeXUnicodeBlock(&quot;GREEK&quot;);</span>
-<span class="fc" id="L28">    public static final TeXUnicodeBlock GREEK_EXTENDED = new TeXUnicodeBlock(&quot;GREEK_EXTENDED&quot;);</span>
-<span class="fc" id="L29">    public static final TeXUnicodeBlock CYRILLIC = new TeXUnicodeBlock(&quot;CYRILLIC&quot;);</span>
+<span class="fc" id="L30">    public static final TeXUnicodeBlock BASIC_LATIN = new TeXUnicodeBlock(&quot;BASIC_LATIN&quot;);</span>
+<span class="fc" id="L31">    public static final TeXUnicodeBlock GREEK = new TeXUnicodeBlock(&quot;GREEK&quot;);</span>
+<span class="fc" id="L32">    public static final TeXUnicodeBlock GREEK_EXTENDED = new TeXUnicodeBlock(&quot;GREEK_EXTENDED&quot;);</span>
+<span class="fc" id="L33">    public static final TeXUnicodeBlock CYRILLIC = new TeXUnicodeBlock(&quot;CYRILLIC&quot;);</span>
     /** Any character that is in none of the blocks above. */
-<span class="fc" id="L31">    public static final TeXUnicodeBlock OTHER = new TeXUnicodeBlock(&quot;OTHER&quot;);</span>
+<span class="fc" id="L35">    public static final TeXUnicodeBlock OTHER = new TeXUnicodeBlock(&quot;OTHER&quot;);</span>
 
     private final String name;
 
-<span class="fc" id="L35">    private TeXUnicodeBlock(String name) {</span>
-<span class="fc" id="L36">        this.name = name;</span>
-<span class="fc" id="L37">    }</span>
+<span class="fc" id="L39">    private TeXUnicodeBlock(String name) {</span>
+<span class="fc" id="L40">        this.name = name;</span>
+<span class="fc" id="L41">    }</span>
 
     public static TeXUnicodeBlock of(char c) {
-<span class="fc bfc" id="L40" title="All 2 branches covered.">        if (c &lt; 0x0080) {</span>
-<span class="fc" id="L41">            return BASIC_LATIN;</span>
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        if (c &lt; 0x0080) {</span>
+<span class="fc" id="L45">            return BASIC_LATIN;</span>
         }
-<span class="fc bfc" id="L43" title="All 4 branches covered.">        if (c &gt;= 0x0370 &amp;&amp; c &lt;= 0x03FF) {</span>
-<span class="fc" id="L44">            return GREEK;</span>
+<span class="fc bfc" id="L47" title="All 4 branches covered.">        if (c &gt;= 0x0370 &amp;&amp; c &lt;= 0x03FF) {</span>
+<span class="fc" id="L48">            return GREEK;</span>
         }
-<span class="fc bfc" id="L46" title="All 4 branches covered.">        if (c &gt;= 0x0400 &amp;&amp; c &lt;= 0x04FF) {</span>
-<span class="fc" id="L47">            return CYRILLIC;</span>
+<span class="fc bfc" id="L50" title="All 4 branches covered.">        if (c &gt;= 0x0400 &amp;&amp; c &lt;= 0x04FF) {</span>
+<span class="fc" id="L51">            return CYRILLIC;</span>
         }
-<span class="fc bfc" id="L49" title="All 4 branches covered.">        if (c &gt;= 0x1F00 &amp;&amp; c &lt;= 0x1FFF) {</span>
-<span class="fc" id="L50">            return GREEK_EXTENDED;</span>
+<span class="fc bfc" id="L53" title="All 4 branches covered.">        if (c &gt;= 0x1F00 &amp;&amp; c &lt;= 0x1FFF) {</span>
+<span class="fc" id="L54">            return GREEK_EXTENDED;</span>
         }
-<span class="fc" id="L52">        return OTHER;</span>
+<span class="fc" id="L56">        return OTHER;</span>
     }
 
     public String toString() {
-<span class="fc" id="L56">        return name;</span>
+<span class="fc" id="L60">        return name;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

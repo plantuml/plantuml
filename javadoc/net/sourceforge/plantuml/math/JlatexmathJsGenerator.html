@@ -93,15 +93,19 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">JlatexmathJsGenerator</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Generates <code>src/main/teavm/generated/jlatexmath.js</code>, the companion
- script that gives the resources of JLaTeXMath (the XML files and the glyph
- outlines, the same files as the C build embeds) to the browser build, which
- has no class loader. It fills <code>PLANTUML_JLATEXMATH</code>, a map from the
- path under <code>org/scilab/forge/jlatexmath/</code> to the Base64 of the file.
+<div class="block">Generates <code>src/main/teavm/generated/jlatexmath.js</code> and
+ <code>jlatexmath-greek.js</code>, the companion scripts that give the
+ resources of JLaTeXMath (the XML files and the glyph outlines, the same files
+ as the C build embeds) to the browser build, which has no class loader. They
+ fill <code>PLANTUML_JLATEXMATH</code>, a map from the path under
+ <code>org/scilab/forge/jlatexmath/</code> to the Base64 of the file.
  <p>
  Loaded on demand, only by a diagram that has a formula, like
- <code>emoji.js</code>. It is GPL (as the library): it is not in the packages
- of the MIT, EPL, BSD, ASL and LGPL variants.
+ <code>emoji.js</code>. <code>jlatexmath.js</code> is dual-licensed like the
+ library (GPL v2 or later with the Classpath exception, or MIT) and is in
+ every package. <code>jlatexmath-greek.js</code> has the Greek alphabet
+ (<code>greek/</code>), whose fonts are GPL v2 only: it is only in the GPL
+ package (see <code>org/scilab/forge/jlatexmath/greek/package-info.java</code>).
  <p>
  Run it after changing the resources of the library:
 

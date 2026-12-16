@@ -4,42 +4,20 @@
  *
  * Copyright (C) 2009 DENIZET Calixte
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or (at
- * your option) any later version.
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * This program is dual-licensed: you can redistribute it and/or modify it
+ * under the terms of either
+ *
+ *   a) the GNU General Public License as published by the Free Software
+ *      Foundation; either version 2 of the License, or (at your option)
+ *      any later version, with the Classpath exception (see the LICENSE
+ *      and COPYING files); or
+ *
+ *   b) the MIT License (see the LICENSE-MIT file).
  *
  * This program is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- * General Public License for more details.
- *
- * A copy of the GNU General Public License can be found in the file
- * LICENSE.txt provided with the source distribution of this program (see
- * the META-INF directory in the source jar). This license can also be
- * found on the GNU website at http://www.gnu.org/licenses/gpl.html.
- *
- * If you did not receive a copy of the GNU General Public License along
- * with this program, contact the lead developer, or write to the Free
- * Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- * 02110-1301, USA.
- *
- * Linking this library statically or dynamically with other modules
- * is making a combined work based on this library. Thus, the terms
- * and conditions of the GNU General Public License cover the whole
- * combination.
- *
- * As a special exception, the copyright holders of this library give you
- * permission to link this library with independent modules to produce
- * an executable, regardless of the license terms of these independent
- * modules, and to copy and distribute the resulting executable under terms
- * of your choice, provided that you also meet, for each linked independent
- * module, the terms and conditions of the license of that module.
- * An independent module is a module which is not derived from or based
- * on this library. If you modify this library, you may extend this exception
- * to your version of the library, but you are not obliged to do so.
- * If you do not wish to do so, delete this exception statement from your
- * version.
+ * WITHOUT ANY WARRANTY; see the license you have chosen for details.
  *
  */
 
@@ -54,45 +32,45 @@ public class VlineAtom extends Atom {
     private float shift;
     private int n;
 
-<span class="fc" id="L57">    public VlineAtom(int n) {</span>
-<span class="fc" id="L58">        this.n = n;</span>
-<span class="fc" id="L59">    }</span>
+<span class="fc" id="L35">    public VlineAtom(int n) {</span>
+<span class="fc" id="L36">        this.n = n;</span>
+<span class="fc" id="L37">    }</span>
 
     public void setHeight(float height) {
-<span class="fc" id="L62">        this.height = height;</span>
-<span class="fc" id="L63">    }</span>
+<span class="fc" id="L40">        this.height = height;</span>
+<span class="fc" id="L41">    }</span>
 
     public void setShift(float shift) {
-<span class="fc" id="L66">        this.shift = shift;</span>
-<span class="fc" id="L67">    }</span>
+<span class="fc" id="L44">        this.shift = shift;</span>
+<span class="fc" id="L45">    }</span>
 
     public float getWidth(TeXEnvironment env) {
-<span class="pc bpc" id="L70" title="1 of 2 branches missed.">        if (n != 0) {</span>
-<span class="fc" id="L71">            float drt = env.getTeXFont().getDefaultRuleThickness(env.getStyle());</span>
-<span class="fc" id="L72">            return drt * (3 * n - 2);</span>
+<span class="pc bpc" id="L48" title="1 of 2 branches missed.">        if (n != 0) {</span>
+<span class="fc" id="L49">            float drt = env.getTeXFont().getDefaultRuleThickness(env.getStyle());</span>
+<span class="fc" id="L50">            return drt * (3 * n - 2);</span>
         } else
-<span class="nc" id="L74">            return 0;</span>
+<span class="nc" id="L52">            return 0;</span>
     }
 
     public Box createBox(TeXEnvironment env) {
-<span class="pc bpc" id="L78" title="1 of 2 branches missed.">        if (n != 0) {</span>
-<span class="fc" id="L79">            float drt = env.getTeXFont().getDefaultRuleThickness(env.getStyle());</span>
-<span class="fc" id="L80">            Box b = new HorizontalRule(height, drt, shift);</span>
-<span class="fc" id="L81">            Box sep = new StrutBox(2 * drt, 0, 0, 0);</span>
-<span class="fc" id="L82">            HorizontalBox hb = new HorizontalBox();</span>
-<span class="pc bpc" id="L83" title="1 of 2 branches missed.">            for (int i = 0; i &lt; n - 1; i++) {</span>
-<span class="nc" id="L84">                hb.add(b);</span>
-<span class="nc" id="L85">                hb.add(sep);</span>
+<span class="pc bpc" id="L56" title="1 of 2 branches missed.">        if (n != 0) {</span>
+<span class="fc" id="L57">            float drt = env.getTeXFont().getDefaultRuleThickness(env.getStyle());</span>
+<span class="fc" id="L58">            Box b = new HorizontalRule(height, drt, shift);</span>
+<span class="fc" id="L59">            Box sep = new StrutBox(2 * drt, 0, 0, 0);</span>
+<span class="fc" id="L60">            HorizontalBox hb = new HorizontalBox();</span>
+<span class="pc bpc" id="L61" title="1 of 2 branches missed.">            for (int i = 0; i &lt; n - 1; i++) {</span>
+<span class="nc" id="L62">                hb.add(b);</span>
+<span class="nc" id="L63">                hb.add(sep);</span>
             }
 
-<span class="pc bpc" id="L88" title="1 of 2 branches missed.">            if (n &gt; 0) {</span>
-<span class="fc" id="L89">                hb.add(b);</span>
+<span class="pc bpc" id="L66" title="1 of 2 branches missed.">            if (n &gt; 0) {</span>
+<span class="fc" id="L67">                hb.add(b);</span>
             }
 
-<span class="fc" id="L92">            return hb;</span>
+<span class="fc" id="L70">            return hb;</span>
         }
 
-<span class="nc" id="L95">        return new StrutBox(0, 0, 0, 0);</span>
+<span class="nc" id="L73">        return new StrutBox(0, 0, 0, 0);</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -4,42 +4,20 @@
  *
  * Copyright (C) 2009 DENIZET Calixte
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or (at
- * your option) any later version.
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * This program is dual-licensed: you can redistribute it and/or modify it
+ * under the terms of either
+ *
+ *   a) the GNU General Public License as published by the Free Software
+ *      Foundation; either version 2 of the License, or (at your option)
+ *      any later version, with the Classpath exception (see the LICENSE
+ *      and COPYING files); or
+ *
+ *   b) the MIT License (see the LICENSE-MIT file).
  *
  * This program is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- * General Public License for more details.
- *
- * A copy of the GNU General Public License can be found in the file
- * LICENSE.txt provided with the source distribution of this program (see
- * the META-INF directory in the source jar). This license can also be
- * found on the GNU website at http://www.gnu.org/licenses/gpl.html.
- *
- * If you did not receive a copy of the GNU General Public License along
- * with this program, contact the lead developer, or write to the Free
- * Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- * 02110-1301, USA.
- *
- * Linking this library statically or dynamically with other modules
- * is making a combined work based on this library. Thus, the terms
- * and conditions of the GNU General Public License cover the whole
- * combination.
- *
- * As a special exception, the copyright holders of this library give you
- * permission to link this library with independent modules to produce
- * an executable, regardless of the license terms of these independent
- * modules, and to copy and distribute the resulting executable under terms
- * of your choice, provided that you also meet, for each linked independent
- * module, the terms and conditions of the license of that module.
- * An independent module is a module which is not derived from or based
- * on this library. If you modify this library, you may extend this exception
- * to your version of the library, but you are not obliged to do so.
- * If you do not wish to do so, delete this exception statement from your
- * version.
+ * WITHOUT ANY WARRANTY; see the license you have chosen for details.
  *
  */
 
@@ -53,38 +31,38 @@ public class XArrowAtom extends Atom {
     private Atom over, under;
     private boolean left;
 
-<span class="fc" id="L56">    public XArrowAtom(Atom over, Atom under, boolean left) {</span>
-<span class="fc" id="L57">        this.over = over;</span>
-<span class="fc" id="L58">        this.under = under;</span>
-<span class="fc" id="L59">        this.left = left;</span>
-<span class="fc" id="L60">    }</span>
+<span class="fc" id="L34">    public XArrowAtom(Atom over, Atom under, boolean left) {</span>
+<span class="fc" id="L35">        this.over = over;</span>
+<span class="fc" id="L36">        this.under = under;</span>
+<span class="fc" id="L37">        this.left = left;</span>
+<span class="fc" id="L38">    }</span>
 
     public Box createBox(TeXEnvironment env) {
-<span class="pc bpc" id="L63" title="1 of 2 branches missed.">        Box O = over != null ? over.createBox(env.supStyle()) : new StrutBox(0, 0, 0, 0);</span>
-<span class="pc bpc" id="L64" title="1 of 2 branches missed.">        Box U = under != null ? under.createBox(env.subStyle()) : new StrutBox(0, 0, 0, 0);</span>
-<span class="fc" id="L65">        Box oside = new SpaceAtom(TeXConstants.UNIT_EM, 1.5f, 0, 0).createBox(env.supStyle());</span>
-<span class="fc" id="L66">        Box uside = new SpaceAtom(TeXConstants.UNIT_EM, 1.5f, 0, 0).createBox(env.subStyle());</span>
-<span class="fc" id="L67">        Box sep = new SpaceAtom(TeXConstants.UNIT_MU, 0, 2f, 0).createBox(env);</span>
-<span class="fc" id="L68">        float width = Math.max(O.getWidth() + 2 * oside.getWidth(), U.getWidth() + 2 * uside.getWidth());</span>
-<span class="fc" id="L69">        Box arrow = XLeftRightArrowFactory.create(left, env, width);</span>
+<span class="pc bpc" id="L41" title="1 of 2 branches missed.">        Box O = over != null ? over.createBox(env.supStyle()) : new StrutBox(0, 0, 0, 0);</span>
+<span class="pc bpc" id="L42" title="1 of 2 branches missed.">        Box U = under != null ? under.createBox(env.subStyle()) : new StrutBox(0, 0, 0, 0);</span>
+<span class="fc" id="L43">        Box oside = new SpaceAtom(TeXConstants.UNIT_EM, 1.5f, 0, 0).createBox(env.supStyle());</span>
+<span class="fc" id="L44">        Box uside = new SpaceAtom(TeXConstants.UNIT_EM, 1.5f, 0, 0).createBox(env.subStyle());</span>
+<span class="fc" id="L45">        Box sep = new SpaceAtom(TeXConstants.UNIT_MU, 0, 2f, 0).createBox(env);</span>
+<span class="fc" id="L46">        float width = Math.max(O.getWidth() + 2 * oside.getWidth(), U.getWidth() + 2 * uside.getWidth());</span>
+<span class="fc" id="L47">        Box arrow = XLeftRightArrowFactory.create(left, env, width);</span>
 
-<span class="fc" id="L71">        Box ohb = new HorizontalBox(O, width, TeXConstants.ALIGN_CENTER);</span>
-<span class="fc" id="L72">        Box uhb = new HorizontalBox(U, width, TeXConstants.ALIGN_CENTER);</span>
+<span class="fc" id="L49">        Box ohb = new HorizontalBox(O, width, TeXConstants.ALIGN_CENTER);</span>
+<span class="fc" id="L50">        Box uhb = new HorizontalBox(U, width, TeXConstants.ALIGN_CENTER);</span>
 
-<span class="fc" id="L74">        VerticalBox vb = new VerticalBox();</span>
-<span class="fc" id="L75">        vb.add(ohb);</span>
-<span class="fc" id="L76">        vb.add(sep);</span>
-<span class="fc" id="L77">        vb.add(arrow);</span>
-<span class="fc" id="L78">        vb.add(sep);</span>
-<span class="fc" id="L79">        vb.add(uhb);</span>
+<span class="fc" id="L52">        VerticalBox vb = new VerticalBox();</span>
+<span class="fc" id="L53">        vb.add(ohb);</span>
+<span class="fc" id="L54">        vb.add(sep);</span>
+<span class="fc" id="L55">        vb.add(arrow);</span>
+<span class="fc" id="L56">        vb.add(sep);</span>
+<span class="fc" id="L57">        vb.add(uhb);</span>
 
-<span class="fc" id="L81">        float h = vb.getHeight() + vb.getDepth();</span>
-<span class="fc" id="L82">        float d = sep.getHeight() + sep.getDepth() + uhb.getHeight() + uhb.getDepth();</span>
-<span class="fc" id="L83">        vb.setDepth(d);</span>
-<span class="fc" id="L84">        vb.setHeight(h - d);</span>
+<span class="fc" id="L59">        float h = vb.getHeight() + vb.getDepth();</span>
+<span class="fc" id="L60">        float d = sep.getHeight() + sep.getDepth() + uhb.getHeight() + uhb.getDepth();</span>
+<span class="fc" id="L61">        vb.setDepth(d);</span>
+<span class="fc" id="L62">        vb.setHeight(h - d);</span>
 
-<span class="fc" id="L86">        HorizontalBox hb = new HorizontalBox(vb, vb.getWidth() + 2*sep.getHeight(), TeXConstants.ALIGN_CENTER);</span>
-<span class="fc" id="L87">        return hb;</span>
+<span class="fc" id="L64">        HorizontalBox hb = new HorizontalBox(vb, vb.getWidth() + 2*sep.getHeight(), TeXConstants.ALIGN_CENTER);</span>
+<span class="fc" id="L65">        return hb;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

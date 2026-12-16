@@ -5,42 +5,20 @@
  * Copyright (C) 2004-2007 Universiteit Gent
  * Copyright (C) 2009 DENIZET Calixte
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or (at
- * your option) any later version.
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * This program is dual-licensed: you can redistribute it and/or modify it
+ * under the terms of either
+ *
+ *   a) the GNU General Public License as published by the Free Software
+ *      Foundation; either version 2 of the License, or (at your option)
+ *      any later version, with the Classpath exception (see the LICENSE
+ *      and COPYING files); or
+ *
+ *   b) the MIT License (see the LICENSE-MIT file).
  *
  * This program is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- * General Public License for more details.
- *
- * A copy of the GNU General Public License can be found in the file
- * LICENSE.txt provided with the source distribution of this program (see
- * the META-INF directory in the source jar). This license can also be
- * found on the GNU website at http://www.gnu.org/licenses/gpl.html.
- *
- * If you did not receive a copy of the GNU General Public License along
- * with this program, contact the lead developer, or write to the Free
- * Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- * 02110-1301, USA.
- *
- * Linking this library statically or dynamically with other modules
- * is making a combined work based on this library. Thus, the terms
- * and conditions of the GNU General Public License cover the whole
- * combination.
- *
- * As a special exception, the copyright holders of this library give you
- * permission to link this library with independent modules to produce
- * an executable, regardless of the license terms of these independent
- * modules, and to copy and distribute the resulting executable under terms
- * of your choice, provided that you also meet, for each linked independent
- * module, the terms and conditions of the license of that module.
- * An independent module is a module which is not derived from or based
- * on this library. If you modify this library, you may extend this exception
- * to your version of the library, but you are not obliged to do so.
- * If you do not wish to do so, delete this exception statement from your
- * version.
+ * WITHOUT ANY WARRANTY; see the license you have chosen for details.
  *
  */
 
@@ -57,114 +35,114 @@ import java.util.Map;
  */
 public class SpaceAtom extends Atom {
 
-<span class="fc" id="L60">    private static Map&lt;String, Integer&gt; units = new HashMap&lt;String, Integer&gt;();</span>
+<span class="fc" id="L38">    private static Map&lt;String, Integer&gt; units = new HashMap&lt;String, Integer&gt;();</span>
     static {
-<span class="fc" id="L62">        units.put(&quot;em&quot;, TeXConstants.UNIT_EM);</span>
-<span class="fc" id="L63">        units.put(&quot;ex&quot;, TeXConstants.UNIT_EX);</span>
-<span class="fc" id="L64">        units.put(&quot;px&quot;, TeXConstants.UNIT_PIXEL);</span>
-<span class="fc" id="L65">        units.put(&quot;pix&quot;, TeXConstants.UNIT_PIXEL);</span>
-<span class="fc" id="L66">        units.put(&quot;pixel&quot;, TeXConstants.UNIT_PIXEL);</span>
-<span class="fc" id="L67">        units.put(&quot;pt&quot;, TeXConstants.UNIT_PT);</span>
-<span class="fc" id="L68">        units.put(&quot;bp&quot;, TeXConstants.UNIT_POINT);</span>
-<span class="fc" id="L69">        units.put(&quot;pica&quot;, TeXConstants.UNIT_PICA);</span>
-<span class="fc" id="L70">        units.put(&quot;pc&quot;, TeXConstants.UNIT_PICA);</span>
-<span class="fc" id="L71">        units.put(&quot;mu&quot;, TeXConstants.UNIT_MU);</span>
-<span class="fc" id="L72">        units.put(&quot;cm&quot;, TeXConstants.UNIT_CM);</span>
-<span class="fc" id="L73">        units.put(&quot;mm&quot;, TeXConstants.UNIT_MM);</span>
-<span class="fc" id="L74">        units.put(&quot;in&quot;, TeXConstants.UNIT_IN);</span>
-<span class="fc" id="L75">        units.put(&quot;sp&quot;, TeXConstants.UNIT_SP);</span>
-<span class="fc" id="L76">        units.put(&quot;dd&quot;, TeXConstants.UNIT_DD);</span>
-<span class="fc" id="L77">        units.put(&quot;cc&quot;, TeXConstants.UNIT_CC);</span>
+<span class="fc" id="L40">        units.put(&quot;em&quot;, TeXConstants.UNIT_EM);</span>
+<span class="fc" id="L41">        units.put(&quot;ex&quot;, TeXConstants.UNIT_EX);</span>
+<span class="fc" id="L42">        units.put(&quot;px&quot;, TeXConstants.UNIT_PIXEL);</span>
+<span class="fc" id="L43">        units.put(&quot;pix&quot;, TeXConstants.UNIT_PIXEL);</span>
+<span class="fc" id="L44">        units.put(&quot;pixel&quot;, TeXConstants.UNIT_PIXEL);</span>
+<span class="fc" id="L45">        units.put(&quot;pt&quot;, TeXConstants.UNIT_PT);</span>
+<span class="fc" id="L46">        units.put(&quot;bp&quot;, TeXConstants.UNIT_POINT);</span>
+<span class="fc" id="L47">        units.put(&quot;pica&quot;, TeXConstants.UNIT_PICA);</span>
+<span class="fc" id="L48">        units.put(&quot;pc&quot;, TeXConstants.UNIT_PICA);</span>
+<span class="fc" id="L49">        units.put(&quot;mu&quot;, TeXConstants.UNIT_MU);</span>
+<span class="fc" id="L50">        units.put(&quot;cm&quot;, TeXConstants.UNIT_CM);</span>
+<span class="fc" id="L51">        units.put(&quot;mm&quot;, TeXConstants.UNIT_MM);</span>
+<span class="fc" id="L52">        units.put(&quot;in&quot;, TeXConstants.UNIT_IN);</span>
+<span class="fc" id="L53">        units.put(&quot;sp&quot;, TeXConstants.UNIT_SP);</span>
+<span class="fc" id="L54">        units.put(&quot;dd&quot;, TeXConstants.UNIT_DD);</span>
+<span class="fc" id="L55">        units.put(&quot;cc&quot;, TeXConstants.UNIT_CC);</span>
     }
 
     private static interface UnitConversion { // NOPMD
         public float getPixelConversion(TeXEnvironment env);
     }
 
-<span class="fc" id="L84">    private static UnitConversion[] unitConversions = new UnitConversion[] {</span>
+<span class="fc" id="L62">    private static UnitConversion[] unitConversions = new UnitConversion[] {</span>
 
-<span class="fc" id="L86">    new UnitConversion() {//EM</span>
+<span class="fc" id="L64">    new UnitConversion() {//EM</span>
         public float getPixelConversion(TeXEnvironment env) {
-<span class="fc" id="L88">            return env.getTeXFont().getEM(env.getStyle());</span>
+<span class="fc" id="L66">            return env.getTeXFont().getEM(env.getStyle());</span>
         }
     },
 
-<span class="fc" id="L92">    new UnitConversion() {//EX</span>
+<span class="fc" id="L70">    new UnitConversion() {//EX</span>
         public float getPixelConversion(TeXEnvironment env) {
-<span class="fc" id="L94">            return env.getTeXFont().getXHeight(env.getStyle(), env.getLastFontId());</span>
+<span class="fc" id="L72">            return env.getTeXFont().getXHeight(env.getStyle(), env.getLastFontId());</span>
         }
     },
 
-<span class="fc" id="L98">    new UnitConversion() {//PIXEL</span>
+<span class="fc" id="L76">    new UnitConversion() {//PIXEL</span>
         public float getPixelConversion(TeXEnvironment env) {
-<span class="fc" id="L100">            return 1 / env.getSize();</span>
+<span class="fc" id="L78">            return 1 / env.getSize();</span>
         }
     },
 
-<span class="fc" id="L104">    new UnitConversion() {//BP (or PostScript point)</span>
+<span class="fc" id="L82">    new UnitConversion() {//BP (or PostScript point)</span>
         public float getPixelConversion(TeXEnvironment env) {
-<span class="fc" id="L106">            return TeXFormula.PIXELS_PER_POINT / env.getSize();</span>
+<span class="fc" id="L84">            return TeXFormula.PIXELS_PER_POINT / env.getSize();</span>
         }
     },
 
-<span class="fc" id="L110">    new UnitConversion() {//PICA</span>
+<span class="fc" id="L88">    new UnitConversion() {//PICA</span>
         public float getPixelConversion(TeXEnvironment env) {
-<span class="nc" id="L112">            return (12 * TeXFormula.PIXELS_PER_POINT) / env.getSize();</span>
+<span class="nc" id="L90">            return (12 * TeXFormula.PIXELS_PER_POINT) / env.getSize();</span>
         }
     },
 
-<span class="fc" id="L116">    new UnitConversion() {//MU</span>
+<span class="fc" id="L94">    new UnitConversion() {//MU</span>
         public float getPixelConversion(TeXEnvironment env) {
-<span class="fc" id="L118">            TeXFont tf = env.getTeXFont();</span>
-<span class="fc" id="L119">            return tf.getQuad(env.getStyle(), tf.getMuFontId()) / 18;</span>
+<span class="fc" id="L96">            TeXFont tf = env.getTeXFont();</span>
+<span class="fc" id="L97">            return tf.getQuad(env.getStyle(), tf.getMuFontId()) / 18;</span>
         }
     },
 
-<span class="fc" id="L123">    new UnitConversion() {//CM</span>
+<span class="fc" id="L101">    new UnitConversion() {//CM</span>
         public float getPixelConversion(TeXEnvironment env) {
-<span class="fc" id="L125">            return (28.346456693f * TeXFormula.PIXELS_PER_POINT) / env.getSize();</span>
+<span class="fc" id="L103">            return (28.346456693f * TeXFormula.PIXELS_PER_POINT) / env.getSize();</span>
         }
     },
 
-<span class="fc" id="L129">    new UnitConversion() {//MM</span>
+<span class="fc" id="L107">    new UnitConversion() {//MM</span>
         public float getPixelConversion(TeXEnvironment env) {
-<span class="nc" id="L131">            return (2.8346456693f * TeXFormula.PIXELS_PER_POINT) / env.getSize();</span>
+<span class="nc" id="L109">            return (2.8346456693f * TeXFormula.PIXELS_PER_POINT) / env.getSize();</span>
         }
     },
 
-<span class="fc" id="L135">    new UnitConversion() {//IN</span>
+<span class="fc" id="L113">    new UnitConversion() {//IN</span>
         public float getPixelConversion(TeXEnvironment env) {
-<span class="nc" id="L137">            return (72 * TeXFormula.PIXELS_PER_POINT) / env.getSize();</span>
+<span class="nc" id="L115">            return (72 * TeXFormula.PIXELS_PER_POINT) / env.getSize();</span>
         }
     },
 
-<span class="fc" id="L141">    new UnitConversion() {//SP</span>
+<span class="fc" id="L119">    new UnitConversion() {//SP</span>
         public float getPixelConversion(TeXEnvironment env) {
-<span class="nc" id="L143">            return (65536 * TeXFormula.PIXELS_PER_POINT) / env.getSize();</span>
+<span class="nc" id="L121">            return (65536 * TeXFormula.PIXELS_PER_POINT) / env.getSize();</span>
         }
     },
 
-<span class="fc" id="L147">    new UnitConversion() {//PT (or Standard Anglo-American point)</span>
+<span class="fc" id="L125">    new UnitConversion() {//PT (or Standard Anglo-American point)</span>
         public float getPixelConversion(TeXEnvironment env) {
-<span class="fc" id="L149">            return (.9962640099f * TeXFormula.PIXELS_PER_POINT) / env.getSize();</span>
+<span class="fc" id="L127">            return (.9962640099f * TeXFormula.PIXELS_PER_POINT) / env.getSize();</span>
         }
     },
 
-<span class="fc" id="L153">    new UnitConversion() {//DD</span>
+<span class="fc" id="L131">    new UnitConversion() {//DD</span>
         public float getPixelConversion(TeXEnvironment env) {
-<span class="nc" id="L155">            return (1.0660349422f * TeXFormula.PIXELS_PER_POINT) / env.getSize();</span>
+<span class="nc" id="L133">            return (1.0660349422f * TeXFormula.PIXELS_PER_POINT) / env.getSize();</span>
         }
     },
 
-<span class="fc" id="L159">    new UnitConversion() {//CC</span>
+<span class="fc" id="L137">    new UnitConversion() {//CC</span>
         public float getPixelConversion(TeXEnvironment env) {
-<span class="nc" id="L161">            return (12.7924193070f * TeXFormula.PIXELS_PER_POINT) / env.getSize();</span>
+<span class="nc" id="L139">            return (12.7924193070f * TeXFormula.PIXELS_PER_POINT) / env.getSize();</span>
         }
     },
 
-<span class="fc" id="L165">    new UnitConversion() {//X8</span>
+<span class="fc" id="L143">    new UnitConversion() {//X8</span>
         public float getPixelConversion(TeXEnvironment env) {
-<span class="nc" id="L167">            return env.getTeXFont().getDefaultRuleThickness(env.getStyle());</span>
+<span class="nc" id="L145">            return env.getTeXFont().getDefaultRuleThickness(env.getStyle());</span>
         }
     }
     };
@@ -185,27 +163,27 @@ public class SpaceAtom extends Atom {
     private int hUnit;
     private int dUnit;
 
-<span class="fc" id="L188">    public SpaceAtom() {</span>
-<span class="fc" id="L189">        blankSpace = true;</span>
-<span class="fc" id="L190">    }</span>
+<span class="fc" id="L166">    public SpaceAtom() {</span>
+<span class="fc" id="L167">        blankSpace = true;</span>
+<span class="fc" id="L168">    }</span>
 
-<span class="fc" id="L192">    public SpaceAtom(int type) {</span>
-<span class="fc" id="L193">        blankSpace = true;</span>
-<span class="fc" id="L194">        blankType = type;</span>
-<span class="fc" id="L195">    }</span>
+<span class="fc" id="L170">    public SpaceAtom(int type) {</span>
+<span class="fc" id="L171">        blankSpace = true;</span>
+<span class="fc" id="L172">        blankType = type;</span>
+<span class="fc" id="L173">    }</span>
 
-<span class="fc" id="L197">    public SpaceAtom(int unit, float width, float height, float depth) throws InvalidUnitException {</span>
+<span class="fc" id="L175">    public SpaceAtom(int unit, float width, float height, float depth) throws InvalidUnitException {</span>
         // check if unit is valid
-<span class="fc" id="L199">        checkUnit(unit);</span>
+<span class="fc" id="L177">        checkUnit(unit);</span>
 
         // unit valid
-<span class="fc" id="L202">        this.wUnit = unit;</span>
-<span class="fc" id="L203">        this.hUnit = unit;</span>
-<span class="fc" id="L204">        this.dUnit = unit;</span>
-<span class="fc" id="L205">        this.width = width;</span>
-<span class="fc" id="L206">        this.height = height;</span>
-<span class="fc" id="L207">        this.depth = depth;</span>
-<span class="fc" id="L208">    }</span>
+<span class="fc" id="L180">        this.wUnit = unit;</span>
+<span class="fc" id="L181">        this.hUnit = unit;</span>
+<span class="fc" id="L182">        this.dUnit = unit;</span>
+<span class="fc" id="L183">        this.width = width;</span>
+<span class="fc" id="L184">        this.height = height;</span>
+<span class="fc" id="L185">        this.depth = depth;</span>
+<span class="fc" id="L186">    }</span>
 
     /**
      * Check if the given unit is valid
@@ -215,79 +193,79 @@ public class SpaceAtom extends Atom {
      *                  a valid unit
      */
     public static void checkUnit(int unit) throws InvalidUnitException {
-<span class="pc bpc" id="L218" title="2 of 4 branches missed.">        if (unit &lt; 0 || unit &gt;= unitConversions.length)</span>
-<span class="nc" id="L219">            throw new InvalidUnitException();</span>
-<span class="fc" id="L220">    }</span>
+<span class="pc bpc" id="L196" title="2 of 4 branches missed.">        if (unit &lt; 0 || unit &gt;= unitConversions.length)</span>
+<span class="nc" id="L197">            throw new InvalidUnitException();</span>
+<span class="fc" id="L198">    }</span>
 
     public SpaceAtom(int widthUnit, float width, int heightUnit, float height,
-<span class="nc" id="L223">                     int depthUnit, float depth) throws InvalidUnitException {</span>
+<span class="nc" id="L201">                     int depthUnit, float depth) throws InvalidUnitException {</span>
         // check if units are valid
-<span class="nc" id="L225">        checkUnit(widthUnit);</span>
-<span class="nc" id="L226">        checkUnit(heightUnit);</span>
-<span class="nc" id="L227">        checkUnit(depthUnit);</span>
+<span class="nc" id="L203">        checkUnit(widthUnit);</span>
+<span class="nc" id="L204">        checkUnit(heightUnit);</span>
+<span class="nc" id="L205">        checkUnit(depthUnit);</span>
 
         // all units valid
-<span class="nc" id="L230">        wUnit = widthUnit;</span>
-<span class="nc" id="L231">        hUnit = heightUnit;</span>
-<span class="nc" id="L232">        dUnit = depthUnit;</span>
-<span class="nc" id="L233">        this.width = width;</span>
-<span class="nc" id="L234">        this.height = height;</span>
-<span class="nc" id="L235">        this.depth = depth;</span>
-<span class="nc" id="L236">    }</span>
+<span class="nc" id="L208">        wUnit = widthUnit;</span>
+<span class="nc" id="L209">        hUnit = heightUnit;</span>
+<span class="nc" id="L210">        dUnit = depthUnit;</span>
+<span class="nc" id="L211">        this.width = width;</span>
+<span class="nc" id="L212">        this.height = height;</span>
+<span class="nc" id="L213">        this.depth = depth;</span>
+<span class="nc" id="L214">    }</span>
 
     public static int getUnit(String unit) {
-<span class="fc" id="L239">        Integer u = (Integer) units.get(unit);</span>
-<span class="pc bpc" id="L240" title="1 of 2 branches missed.">        return u == null ? TeXConstants.UNIT_PIXEL : u.intValue();</span>
+<span class="fc" id="L217">        Integer u = (Integer) units.get(unit);</span>
+<span class="pc bpc" id="L218" title="1 of 2 branches missed.">        return u == null ? TeXConstants.UNIT_PIXEL : u.intValue();</span>
     }
 
     public static float[] getLength(String lgth) {
-<span class="fc bfc" id="L244" title="All 2 branches covered.">        if (lgth == null) {</span>
-<span class="fc" id="L245">            return new float[] {TeXConstants.UNIT_PIXEL, 0f};</span>
+<span class="fc bfc" id="L222" title="All 2 branches covered.">        if (lgth == null) {</span>
+<span class="fc" id="L223">            return new float[] {TeXConstants.UNIT_PIXEL, 0f};</span>
         }
 
-<span class="fc" id="L248">        int i = 0;</span>
-<span class="fc bfc" id="L249" title="All 4 branches covered.">        for (; i &lt; lgth.length() &amp;&amp; !Character.isLetter(lgth.charAt(i)); i++);</span>
-<span class="fc" id="L250">        float f = 0;</span>
+<span class="fc" id="L226">        int i = 0;</span>
+<span class="fc bfc" id="L227" title="All 4 branches covered.">        for (; i &lt; lgth.length() &amp;&amp; !Character.isLetter(lgth.charAt(i)); i++);</span>
+<span class="fc" id="L228">        float f = 0;</span>
         try {
-<span class="fc" id="L252">            f = Float.parseFloat(lgth.substring(0, i));</span>
-<span class="fc" id="L253">        } catch (NumberFormatException e) {</span>
-<span class="fc" id="L254">            return new float[] {Float.NaN};</span>
-<span class="fc" id="L255">        }</span>
+<span class="fc" id="L230">            f = Float.parseFloat(lgth.substring(0, i));</span>
+<span class="fc" id="L231">        } catch (NumberFormatException e) {</span>
+<span class="fc" id="L232">            return new float[] {Float.NaN};</span>
+<span class="fc" id="L233">        }</span>
 
         int unit;
-<span class="pc bpc" id="L258" title="1 of 2 branches missed.">        if (i != lgth.length()) {</span>
-<span class="fc" id="L259">            unit = getUnit(lgth.substring(i).toLowerCase());</span>
+<span class="pc bpc" id="L236" title="1 of 2 branches missed.">        if (i != lgth.length()) {</span>
+<span class="fc" id="L237">            unit = getUnit(lgth.substring(i).toLowerCase());</span>
         } else {
-<span class="nc" id="L261">            unit = TeXConstants.UNIT_PIXEL;</span>
+<span class="nc" id="L239">            unit = TeXConstants.UNIT_PIXEL;</span>
         }
 
-<span class="fc" id="L264">        return new float[] {(float) unit, f};</span>
+<span class="fc" id="L242">        return new float[] {(float) unit, f};</span>
     }
 
     public Box createBox(TeXEnvironment env) {
-<span class="fc bfc" id="L268" title="All 2 branches covered.">        if (blankSpace) {</span>
-<span class="fc bfc" id="L269" title="All 2 branches covered.">            if (blankType == 0)</span>
-<span class="fc" id="L270">                return new StrutBox(env.getSpace(), 0, 0, 0);</span>
+<span class="fc bfc" id="L246" title="All 2 branches covered.">        if (blankSpace) {</span>
+<span class="fc bfc" id="L247" title="All 2 branches covered.">            if (blankType == 0)</span>
+<span class="fc" id="L248">                return new StrutBox(env.getSpace(), 0, 0, 0);</span>
             else {
-<span class="fc bfc" id="L272" title="All 2 branches covered.">                int bl = blankType &lt; 0 ? -blankType : blankType;</span>
+<span class="fc bfc" id="L250" title="All 2 branches covered.">                int bl = blankType &lt; 0 ? -blankType : blankType;</span>
                 Box b;
-<span class="fc bfc" id="L274" title="All 2 branches covered.">                if (bl == TeXConstants.THINMUSKIP) {</span>
-<span class="fc" id="L275">                    b = Glue.get(TeXConstants.TYPE_INNER, TeXConstants.TYPE_BIG_OPERATOR, env);</span>
-<span class="fc bfc" id="L276" title="All 2 branches covered.">                } else if (bl == TeXConstants.MEDMUSKIP)</span>
-<span class="fc" id="L277">                    b = Glue.get(TeXConstants.TYPE_BINARY_OPERATOR, TeXConstants.TYPE_BIG_OPERATOR, env);</span>
+<span class="fc bfc" id="L252" title="All 2 branches covered.">                if (bl == TeXConstants.THINMUSKIP) {</span>
+<span class="fc" id="L253">                    b = Glue.get(TeXConstants.TYPE_INNER, TeXConstants.TYPE_BIG_OPERATOR, env);</span>
+<span class="fc bfc" id="L254" title="All 2 branches covered.">                } else if (bl == TeXConstants.MEDMUSKIP)</span>
+<span class="fc" id="L255">                    b = Glue.get(TeXConstants.TYPE_BINARY_OPERATOR, TeXConstants.TYPE_BIG_OPERATOR, env);</span>
                 else
-<span class="fc" id="L279">                    b = Glue.get(TeXConstants.TYPE_RELATION, TeXConstants.TYPE_BIG_OPERATOR, env);</span>
-<span class="fc bfc" id="L280" title="All 2 branches covered.">                if (blankType &lt; 0)</span>
-<span class="fc" id="L281">                    b.negWidth();</span>
-<span class="fc" id="L282">                return b;</span>
+<span class="fc" id="L257">                    b = Glue.get(TeXConstants.TYPE_RELATION, TeXConstants.TYPE_BIG_OPERATOR, env);</span>
+<span class="fc bfc" id="L258" title="All 2 branches covered.">                if (blankType &lt; 0)</span>
+<span class="fc" id="L259">                    b.negWidth();</span>
+<span class="fc" id="L260">                return b;</span>
             }
         } else {
-<span class="fc" id="L285">            return new StrutBox(width * getFactor(wUnit, env), height * getFactor(hUnit, env), depth * getFactor(dUnit, env), 0);</span>
+<span class="fc" id="L263">            return new StrutBox(width * getFactor(wUnit, env), height * getFactor(hUnit, env), depth * getFactor(dUnit, env), 0);</span>
         }
     }
 
     public static float getFactor(int unit, TeXEnvironment env) {
-<span class="fc" id="L290">        return unitConversions[unit].getPixelConversion(env);</span>
+<span class="fc" id="L268">        return unitConversions[unit].getPixelConversion(env);</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

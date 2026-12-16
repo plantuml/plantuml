@@ -41,7 +41,7 @@ import java.io.InputStream;
 
 import org.scilab.forge.jlatexmath.TeXResourceProvider;
 
-// ::remove file when JAVA8 or __MIT__ or __EPL__ or __BSD__ or __ASL__ or __LGPL__
+// ::remove file when JAVA8
 
 /**
  * Where JLaTeXMath finds its resources (the XML files of the font metrics, the

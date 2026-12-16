@@ -4,42 +4,20 @@
  *
  * Copyright (C) 2010 DENIZET Calixte
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or (at
- * your option) any later version.
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * This program is dual-licensed: you can redistribute it and/or modify it
+ * under the terms of either
+ *
+ *   a) the GNU General Public License as published by the Free Software
+ *      Foundation; either version 2 of the License, or (at your option)
+ *      any later version, with the Classpath exception (see the LICENSE
+ *      and COPYING files); or
+ *
+ *   b) the MIT License (see the LICENSE-MIT file).
  *
  * This program is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- * General Public License for more details.
- *
- * A copy of the GNU General Public License can be found in the file
- * LICENSE.txt provided with the source distribution of this program (see
- * the META-INF directory in the source jar). This license can also be
- * found on the GNU website at http://www.gnu.org/licenses/gpl.html.
- *
- * If you did not receive a copy of the GNU General Public License along
- * with this program, contact the lead developer, or write to the Free
- * Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- * 02110-1301, USA.
- *
- * Linking this library statically or dynamically with other modules
- * is making a combined work based on this library. Thus, the terms
- * and conditions of the GNU General Public License cover the whole
- * combination.
- *
- * As a special exception, the copyright holders of this library give you
- * permission to link this library with independent modules to produce
- * an executable, regardless of the license terms of these independent
- * modules, and to copy and distribute the resulting executable under terms
- * of your choice, provided that you also meet, for each linked independent
- * module, the terms and conditions of the license of that module.
- * An independent module is a module which is not derived from or based
- * on this library. If you modify this library, you may extend this exception
- * to your version of the library, but you are not obliged to do so.
- * If you do not wish to do so, delete this exception statement from your
- * version.
+ * WITHOUT ANY WARRANTY; see the license you have chosen for details.
  *
  */
 
@@ -62,59 +40,59 @@ public class DynamicAtom extends Atom {
 
     private static ExternalConverterFactory ecFactory;
     private ExternalConverter converter;
-<span class="nc" id="L65">    private TeXFormula formula = new TeXFormula();</span>
+<span class="nc" id="L43">    private TeXFormula formula = new TeXFormula();</span>
     private String externalCode;
     private boolean insert;
     private boolean refreshed;
 
-<span class="nc" id="L70">    public DynamicAtom(String externalCode, String option) {</span>
-<span class="nc" id="L71">        this.externalCode = externalCode;</span>
-<span class="nc bnc" id="L72" title="All 2 branches missed.">        if (ecFactory != null) {</span>
-<span class="nc" id="L73">            this.converter = ecFactory.getExternalConverter();</span>
+<span class="nc" id="L48">    public DynamicAtom(String externalCode, String option) {</span>
+<span class="nc" id="L49">        this.externalCode = externalCode;</span>
+<span class="nc bnc" id="L50" title="All 2 branches missed.">        if (ecFactory != null) {</span>
+<span class="nc" id="L51">            this.converter = ecFactory.getExternalConverter();</span>
         }
-<span class="nc bnc" id="L75" title="All 4 branches missed.">        if (option != null &amp;&amp; option.equals(&quot;i&quot;)) {</span>
-<span class="nc" id="L76">            insert = true;</span>
+<span class="nc bnc" id="L53" title="All 4 branches missed.">        if (option != null &amp;&amp; option.equals(&quot;i&quot;)) {</span>
+<span class="nc" id="L54">            insert = true;</span>
         }
-<span class="nc" id="L78">    }</span>
+<span class="nc" id="L56">    }</span>
 
     public static boolean hasAnExternalConverterFactory() {
-<span class="nc bnc" id="L81" title="All 2 branches missed.">        return ecFactory != null;</span>
+<span class="nc bnc" id="L59" title="All 2 branches missed.">        return ecFactory != null;</span>
     }
 
     public static void setExternalConverterFactory(ExternalConverterFactory factory) {
-<span class="nc" id="L85">        ecFactory = factory;</span>
-<span class="nc" id="L86">    }</span>
+<span class="nc" id="L63">        ecFactory = factory;</span>
+<span class="nc" id="L64">    }</span>
 
     public boolean getInsertMode() {
-<span class="nc" id="L89">        return insert;</span>
+<span class="nc" id="L67">        return insert;</span>
     }
 
     public Atom getAtom() {
-<span class="nc bnc" id="L93" title="All 2 branches missed.">        if (!refreshed) {</span>
-<span class="nc" id="L94">            formula.setLaTeX(converter.getLaTeXString(externalCode));</span>
-<span class="nc" id="L95">            refreshed = true;</span>
+<span class="nc bnc" id="L71" title="All 2 branches missed.">        if (!refreshed) {</span>
+<span class="nc" id="L72">            formula.setLaTeX(converter.getLaTeXString(externalCode));</span>
+<span class="nc" id="L73">            refreshed = true;</span>
         }
 
-<span class="nc bnc" id="L98" title="All 2 branches missed.">        if (formula.root == null) {</span>
-<span class="nc" id="L99">            return new EmptyAtom();</span>
+<span class="nc bnc" id="L76" title="All 2 branches missed.">        if (formula.root == null) {</span>
+<span class="nc" id="L77">            return new EmptyAtom();</span>
         }
 
-<span class="nc" id="L102">        return formula.root;</span>
+<span class="nc" id="L80">        return formula.root;</span>
     }
 
     public Box createBox(TeXEnvironment env) {
-<span class="nc bnc" id="L106" title="All 2 branches missed.">        if (converter != null) {</span>
-<span class="nc bnc" id="L107" title="All 2 branches missed.">            if (refreshed) {</span>
-<span class="nc" id="L108">                refreshed = false;</span>
+<span class="nc bnc" id="L84" title="All 2 branches missed.">        if (converter != null) {</span>
+<span class="nc bnc" id="L85" title="All 2 branches missed.">            if (refreshed) {</span>
+<span class="nc" id="L86">                refreshed = false;</span>
             } else {
-<span class="nc" id="L110">                formula.setLaTeX(converter.getLaTeXString(externalCode));</span>
+<span class="nc" id="L88">                formula.setLaTeX(converter.getLaTeXString(externalCode));</span>
             }
-<span class="nc bnc" id="L112" title="All 2 branches missed.">            if (formula.root != null) {</span>
-<span class="nc" id="L113">                return formula.root.createBox(env);</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">            if (formula.root != null) {</span>
+<span class="nc" id="L91">                return formula.root.createBox(env);</span>
             }
         }
 
-<span class="nc" id="L117">        return new StrutBox(0, 0, 0, 0);</span>
+<span class="nc" id="L95">        return new StrutBox(0, 0, 0, 0);</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

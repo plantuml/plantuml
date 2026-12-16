@@ -5,42 +5,20 @@
  * Copyright (C) 2004-2007 Universiteit Gent
  * Copyright (C) 2009 DENIZET Calixte
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or (at
- * your option) any later version.
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * This program is dual-licensed: you can redistribute it and/or modify it
+ * under the terms of either
+ *
+ *   a) the GNU General Public License as published by the Free Software
+ *      Foundation; either version 2 of the License, or (at your option)
+ *      any later version, with the Classpath exception (see the LICENSE
+ *      and COPYING files); or
+ *
+ *   b) the MIT License (see the LICENSE-MIT file).
  *
  * This program is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- * General Public License for more details.
- *
- * A copy of the GNU General Public License can be found in the file
- * LICENSE.txt provided with the source distribution of this program (see
- * the META-INF directory in the source jar). This license can also be
- * found on the GNU website at http://www.gnu.org/licenses/gpl.html.
- *
- * If you did not receive a copy of the GNU General Public License along
- * with this program, contact the lead developer, or write to the Free
- * Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- * 02110-1301, USA.
- *
- * Linking this library statically or dynamically with other modules
- * is making a combined work based on this library. Thus, the terms
- * and conditions of the GNU General Public License cover the whole
- * combination.
- *
- * As a special exception, the copyright holders of this library give you
- * permission to link this library with independent modules to produce
- * an executable, regardless of the license terms of these independent
- * modules, and to copy and distribute the resulting executable under terms
- * of your choice, provided that you also meet, for each linked independent
- * module, the terms and conditions of the license of that module.
- * An independent module is a module which is not derived from or based
- * on this library. If you modify this library, you may extend this exception
- * to your version of the library, but you are not obliged to do so.
- * If you do not wish to do so, delete this exception statement from your
- * version.
+ * WITHOUT ANY WARRANTY; see the license you have chosen for details.
  *
  */
 
@@ -65,23 +43,23 @@ public class Glue {
     private static final int[][][] glueTable;
 
     static {
-<span class="fc" id="L68">        GlueSettingsParser parser = new GlueSettingsParser();</span>
-<span class="fc" id="L69">        glueTypes = parser.getGlueTypes();</span>
-<span class="fc" id="L70">        glueTable = parser.createGlueTable();</span>
-<span class="fc" id="L71">    }</span>
+<span class="fc" id="L46">        GlueSettingsParser parser = new GlueSettingsParser();</span>
+<span class="fc" id="L47">        glueTypes = parser.getGlueTypes();</span>
+<span class="fc" id="L48">        glueTable = parser.createGlueTable();</span>
+<span class="fc" id="L49">    }</span>
 
-<span class="fc" id="L73">    public Glue(float space, float stretch, float shrink, String name) {</span>
-<span class="fc" id="L74">        this.space = space;</span>
-<span class="fc" id="L75">        this.stretch = stretch;</span>
-<span class="fc" id="L76">        this.shrink = shrink;</span>
-<span class="fc" id="L77">        this.name = name;</span>
-<span class="fc" id="L78">    }</span>
+<span class="fc" id="L51">    public Glue(float space, float stretch, float shrink, String name) {</span>
+<span class="fc" id="L52">        this.space = space;</span>
+<span class="fc" id="L53">        this.stretch = stretch;</span>
+<span class="fc" id="L54">        this.shrink = shrink;</span>
+<span class="fc" id="L55">        this.name = name;</span>
+<span class="fc" id="L56">    }</span>
 
     /**
      * Name of this glue object.
      */
     public String getName () {
-<span class="fc" id="L84">        return this.name;</span>
+<span class="fc" id="L62">        return this.name;</span>
     }
 
     /**
@@ -95,21 +73,21 @@ public class Glue {
      */
     public static Box get(int lType, int rType, TeXEnvironment env) {
         // types &gt; INNER are considered of type ORD for glue calculations
-<span class="pc bpc" id="L98" title="1 of 2 branches missed.">        int l = (lType &gt; TeXConstants.TYPE_INNER ? TeXConstants.TYPE_ORDINARY : lType);</span>
-<span class="pc bpc" id="L99" title="1 of 2 branches missed.">        int r = (rType &gt; TeXConstants.TYPE_INNER ? TeXConstants.TYPE_ORDINARY : rType);</span>
+<span class="pc bpc" id="L76" title="1 of 2 branches missed.">        int l = (lType &gt; TeXConstants.TYPE_INNER ? TeXConstants.TYPE_ORDINARY : lType);</span>
+<span class="pc bpc" id="L77" title="1 of 2 branches missed.">        int r = (rType &gt; TeXConstants.TYPE_INNER ? TeXConstants.TYPE_ORDINARY : rType);</span>
 
         // search right glue-type in &quot;glue-table&quot;
-<span class="fc" id="L102">        int glueType = glueTable[l][r][env.getStyle() / 2];</span>
+<span class="fc" id="L80">        int glueType = glueTable[l][r][env.getStyle() / 2];</span>
 
-<span class="fc" id="L104">        return glueTypes[glueType].createBox(env);</span>
+<span class="fc" id="L82">        return glueTypes[glueType].createBox(env);</span>
     }
 
     private Box createBox(TeXEnvironment env) {
-<span class="fc" id="L108">        TeXFont tf = env.getTeXFont();</span>
+<span class="fc" id="L86">        TeXFont tf = env.getTeXFont();</span>
         // use &quot;quad&quot; from a font marked as an &quot;mu font&quot;
-<span class="fc" id="L110">        float quad = tf.getQuad(env.getStyle(), tf.getMuFontId());</span>
+<span class="fc" id="L88">        float quad = tf.getQuad(env.getStyle(), tf.getMuFontId());</span>
 
-<span class="fc" id="L112">        return new GlueBox((space / 18.0f) * quad, (stretch / 18.0f) * quad, (shrink / 18.0f) * quad);</span>
+<span class="fc" id="L90">        return new GlueBox((space / 18.0f) * quad, (stretch / 18.0f) * quad, (shrink / 18.0f) * quad);</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

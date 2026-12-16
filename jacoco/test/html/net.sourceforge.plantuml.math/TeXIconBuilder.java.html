@@ -39,48 +39,40 @@ import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
-// ::comment when __MIT__ __EPL__ __BSD__ __ASL__ __LGPL__
 import org.scilab.forge.jlatexmath.TeXConstants;
 import org.scilab.forge.jlatexmath.TeXFormula;
 import org.scilab.forge.jlatexmath.TeXIcon;
 import org.scilab.forge.jlatexmath.TeXInsets;
-// ::done
 
 public class TeXIconBuilder {
 
 	private MathDrawing drawing;
 
-<span class="fc" id="L53">	public TeXIconBuilder(String tex, StringBounder stringBounder) throws ClassNotFoundException {</span>
-		// ::comment when __MIT__ __EPL__ __BSD__ __ASL__ __LGPL__
-<span class="fc" id="L55">		MathResources.ensure();</span>
-<span class="fc" id="L56">		final TeXFormula formula = new TeXFormula(tex);</span>
-<span class="fc" id="L57">		final TeXIcon teXIcon = formula.new TeXIconBuilder().setStyle(TeXConstants.STYLE_DISPLAY).setSize(20)</span>
-<span class="fc" id="L58">				.setTextMeasurer(new StringBounderTextMeasurer(stringBounder)).build();</span>
+<span class="fc" id="L51">	public TeXIconBuilder(String tex, StringBounder stringBounder) throws ClassNotFoundException {</span>
+<span class="fc" id="L52">		MathResources.ensure();</span>
+<span class="fc" id="L53">		final TeXFormula formula = new TeXFormula(tex);</span>
+<span class="fc" id="L54">		final TeXIcon teXIcon = formula.new TeXIconBuilder().setStyle(TeXConstants.STYLE_DISPLAY).setSize(20)</span>
+<span class="fc" id="L55">				.setTextMeasurer(new StringBounderTextMeasurer(stringBounder)).build();</span>
 
-<span class="fc" id="L60">		final int margin = 1;</span>
-<span class="fc" id="L61">		teXIcon.setInsets(new TeXInsets(margin, margin, margin, margin));</span>
-<span class="fc" id="L62">		final XDimension2D dimension = new XDimension2D(teXIcon.getIconWidth(), teXIcon.getIconHeight());</span>
-<span class="fc" id="L63">		drawing = new MathDrawing() {</span>
+<span class="fc" id="L57">		final int margin = 1;</span>
+<span class="fc" id="L58">		teXIcon.setInsets(new TeXInsets(margin, margin, margin, margin));</span>
+<span class="fc" id="L59">		final XDimension2D dimension = new XDimension2D(teXIcon.getIconWidth(), teXIcon.getIconHeight());</span>
+<span class="fc" id="L60">		drawing = new MathDrawing() {</span>
 
 			public XDimension2D getDimension() {
-<span class="fc" id="L66">				return dimension;</span>
+<span class="fc" id="L63">				return dimension;</span>
 			}
 
 			public void draw(UGraphic ug, HColor foreground) {
-<span class="fc" id="L70">				final UGraphicTeXGraphics canvas = new UGraphicTeXGraphics(ug, foreground);</span>
-<span class="fc" id="L71">				teXIcon.paint(canvas, null, 0, 0);</span>
-<span class="fc" id="L72">				canvas.flush();</span>
-<span class="fc" id="L73">			}</span>
+<span class="fc" id="L67">				final UGraphicTeXGraphics canvas = new UGraphicTeXGraphics(ug, foreground);</span>
+<span class="fc" id="L68">				teXIcon.paint(canvas, null, 0, 0);</span>
+<span class="fc" id="L69">				canvas.flush();</span>
+<span class="fc" id="L70">			}</span>
 		};
-		// ::done
-		// ::uncomment when __MIT__ __EPL__ __BSD__ __ASL__ __LGPL__
-//		// JLaTeXMath is GPL: this license variant does not contain it
-//		throw new ClassNotFoundException(&quot;org.scilab.forge.jlatexmath.TeXFormula&quot;);
-		// ::done
-<span class="fc" id="L80">	}</span>
+<span class="fc" id="L72">	}</span>
 
 	public MathDrawing getDrawing() {
-<span class="fc" id="L83">		return drawing;</span>
+<span class="fc" id="L75">		return drawing;</span>
 	}
 
 }

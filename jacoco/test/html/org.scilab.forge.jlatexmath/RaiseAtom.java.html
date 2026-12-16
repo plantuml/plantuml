@@ -4,42 +4,20 @@
  *
  * Copyright (C) 2011 DENIZET Calixte
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or (at
- * your option) any later version.
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * This program is dual-licensed: you can redistribute it and/or modify it
+ * under the terms of either
+ *
+ *   a) the GNU General Public License as published by the Free Software
+ *      Foundation; either version 2 of the License, or (at your option)
+ *      any later version, with the Classpath exception (see the LICENSE
+ *      and COPYING files); or
+ *
+ *   b) the MIT License (see the LICENSE-MIT file).
  *
  * This program is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- * General Public License for more details.
- *
- * A copy of the GNU General Public License can be found in the file
- * LICENSE.txt provided with the source distribution of this program (see
- * the META-INF directory in the source jar). This license can also be
- * found on the GNU website at http://www.gnu.org/licenses/gpl.html.
- *
- * If you did not receive a copy of the GNU General Public License along
- * with this program, contact the lead developer, or write to the Free
- * Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- * 02110-1301, USA.
- *
- * Linking this library statically or dynamically with other modules
- * is making a combined work based on this library. Thus, the terms
- * and conditions of the GNU General Public License cover the whole
- * combination.
- *
- * As a special exception, the copyright holders of this library give you
- * permission to link this library with independent modules to produce
- * an executable, regardless of the license terms of these independent
- * modules, and to copy and distribute the resulting executable under terms
- * of your choice, provided that you also meet, for each linked independent
- * module, the terms and conditions of the license of that module.
- * An independent module is a module which is not derived from or based
- * on this library. If you modify this library, you may extend this exception
- * to your version of the library, but you are not obliged to do so.
- * If you do not wish to do so, delete this exception statement from your
- * version.
+ * WITHOUT ANY WARRANTY; see the license you have chosen for details.
  *
  */
 
@@ -54,45 +32,45 @@ public class RaiseAtom extends Atom {
     private int runit, hunit, dunit;
     private float r, h, d;
 
-<span class="fc" id="L57">    public RaiseAtom(Atom base, int runit, float r, int hunit, float h, int dunit, float d) {</span>
-<span class="fc" id="L58">        this.base = base;</span>
-<span class="fc" id="L59">        this.runit = runit;</span>
-<span class="fc" id="L60">        this.r = r;</span>
-<span class="fc" id="L61">        this.hunit = hunit;</span>
-<span class="fc" id="L62">        this.h = h;</span>
-<span class="fc" id="L63">        this.dunit = dunit;</span>
-<span class="fc" id="L64">        this.d = d;</span>
-<span class="fc" id="L65">    }</span>
+<span class="fc" id="L35">    public RaiseAtom(Atom base, int runit, float r, int hunit, float h, int dunit, float d) {</span>
+<span class="fc" id="L36">        this.base = base;</span>
+<span class="fc" id="L37">        this.runit = runit;</span>
+<span class="fc" id="L38">        this.r = r;</span>
+<span class="fc" id="L39">        this.hunit = hunit;</span>
+<span class="fc" id="L40">        this.h = h;</span>
+<span class="fc" id="L41">        this.dunit = dunit;</span>
+<span class="fc" id="L42">        this.d = d;</span>
+<span class="fc" id="L43">    }</span>
 
     public int getLeftType() {
-<span class="fc" id="L68">        return base.getLeftType();</span>
+<span class="fc" id="L46">        return base.getLeftType();</span>
     }
 
     public int getRightType() {
-<span class="nc" id="L72">        return base.getRightType();</span>
+<span class="nc" id="L50">        return base.getRightType();</span>
     }
 
     public Box createBox(TeXEnvironment env) {
-<span class="fc" id="L76">        Box bbox = base.createBox(env);</span>
-<span class="pc bpc" id="L77" title="1 of 2 branches missed.">        if (runit == -1) {</span>
-<span class="nc" id="L78">            bbox.setShift(0);</span>
+<span class="fc" id="L54">        Box bbox = base.createBox(env);</span>
+<span class="pc bpc" id="L55" title="1 of 2 branches missed.">        if (runit == -1) {</span>
+<span class="nc" id="L56">            bbox.setShift(0);</span>
         } else {
-<span class="fc" id="L80">            bbox.setShift(-r * SpaceAtom.getFactor(runit, env));</span>
+<span class="fc" id="L58">            bbox.setShift(-r * SpaceAtom.getFactor(runit, env));</span>
         }
 
-<span class="pc bpc" id="L83" title="1 of 2 branches missed.">        if (hunit == -1) {</span>
-<span class="fc" id="L84">            return bbox;</span>
+<span class="pc bpc" id="L61" title="1 of 2 branches missed.">        if (hunit == -1) {</span>
+<span class="fc" id="L62">            return bbox;</span>
         }
 
-<span class="nc" id="L87">        HorizontalBox hbox = new HorizontalBox(bbox);</span>
-<span class="nc" id="L88">        hbox.setHeight(h * SpaceAtom.getFactor(hunit, env));</span>
-<span class="nc bnc" id="L89" title="All 2 branches missed.">        if (dunit == -1) {</span>
-<span class="nc" id="L90">            hbox.setDepth(0);</span>
+<span class="nc" id="L65">        HorizontalBox hbox = new HorizontalBox(bbox);</span>
+<span class="nc" id="L66">        hbox.setHeight(h * SpaceAtom.getFactor(hunit, env));</span>
+<span class="nc bnc" id="L67" title="All 2 branches missed.">        if (dunit == -1) {</span>
+<span class="nc" id="L68">            hbox.setDepth(0);</span>
         } else {
-<span class="nc" id="L92">            hbox.setDepth(d * SpaceAtom.getFactor(dunit, env));</span>
+<span class="nc" id="L70">            hbox.setDepth(d * SpaceAtom.getFactor(dunit, env));</span>
         }
 
-<span class="nc" id="L95">        return hbox;</span>
+<span class="nc" id="L73">        return hbox;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

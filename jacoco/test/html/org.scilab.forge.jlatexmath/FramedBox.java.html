@@ -4,42 +4,20 @@
  *
  * Copyright (C) 2009 DENIZET Calixte
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or (at
- * your option) any later version.
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * This program is dual-licensed: you can redistribute it and/or modify it
+ * under the terms of either
+ *
+ *   a) the GNU General Public License as published by the Free Software
+ *      Foundation; either version 2 of the License, or (at your option)
+ *      any later version, with the Classpath exception (see the LICENSE
+ *      and COPYING files); or
+ *
+ *   b) the MIT License (see the LICENSE-MIT file).
  *
  * This program is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- * General Public License for more details.
- *
- * A copy of the GNU General Public License can be found in the file
- * LICENSE.txt provided with the source distribution of this program (see
- * the META-INF directory in the source jar). This license can also be
- * found on the GNU website at http://www.gnu.org/licenses/gpl.html.
- *
- * If you did not receive a copy of the GNU General Public License along
- * with this program, contact the lead developer, or write to the Free
- * Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- * 02110-1301, USA.
- *
- * Linking this library statically or dynamically with other modules
- * is making a combined work based on this library. Thus, the terms
- * and conditions of the GNU General Public License cover the whole
- * combination.
- *
- * As a special exception, the copyright holders of this library give you
- * permission to link this library with independent modules to produce
- * an executable, regardless of the license terms of these independent
- * modules, and to copy and distribute the resulting executable under terms
- * of your choice, provided that you also meet, for each linked independent
- * module, the terms and conditions of the license of that module.
- * An independent module is a module which is not derived from or based
- * on this library. If you modify this library, you may extend this exception
- * to your version of the library, but you are not obliged to do so.
- * If you do not wish to do so, delete this exception statement from your
- * version.
+ * WITHOUT ANY WARRANTY; see the license you have chosen for details.
  *
  */
 
@@ -57,47 +35,47 @@ public class FramedBox extends Box {
     private TeXColor line;
     private TeXColor bg;
 
-<span class="fc" id="L60">    public FramedBox(Box box, float thickness, float space) {</span>
-<span class="fc" id="L61">        this.box = box;</span>
-<span class="fc" id="L62">        this.width = box.width + 2 * thickness + 2 * space;</span>
-<span class="fc" id="L63">        this.height = box.height + thickness + space;</span>
-<span class="fc" id="L64">        this.depth = box.depth + thickness + space;</span>
-<span class="fc" id="L65">        this.shift = box.shift;</span>
-<span class="fc" id="L66">        this.thickness = thickness;</span>
-<span class="fc" id="L67">        this.space = space;</span>
-<span class="fc" id="L68">    }</span>
+<span class="fc" id="L38">    public FramedBox(Box box, float thickness, float space) {</span>
+<span class="fc" id="L39">        this.box = box;</span>
+<span class="fc" id="L40">        this.width = box.width + 2 * thickness + 2 * space;</span>
+<span class="fc" id="L41">        this.height = box.height + thickness + space;</span>
+<span class="fc" id="L42">        this.depth = box.depth + thickness + space;</span>
+<span class="fc" id="L43">        this.shift = box.shift;</span>
+<span class="fc" id="L44">        this.thickness = thickness;</span>
+<span class="fc" id="L45">        this.space = space;</span>
+<span class="fc" id="L46">    }</span>
 
     public FramedBox(Box box, float thickness, float space, TeXColor line, TeXColor bg) {
-<span class="fc" id="L71">        this(box, thickness, space);</span>
-<span class="fc" id="L72">        this.line = line;</span>
-<span class="fc" id="L73">        this.bg = bg;</span>
-<span class="fc" id="L74">    }</span>
+<span class="fc" id="L49">        this(box, thickness, space);</span>
+<span class="fc" id="L50">        this.line = line;</span>
+<span class="fc" id="L51">        this.bg = bg;</span>
+<span class="fc" id="L52">    }</span>
 
     public void draw(TeXGraphics g2, float x, float y) {
-<span class="fc" id="L77">        g2.saveStroke();</span>
-<span class="fc" id="L78">        g2.setLineWidth(thickness);</span>
-<span class="fc" id="L79">        float th = thickness / 2;</span>
-<span class="fc bfc" id="L80" title="All 2 branches covered.">        if (bg != null) {</span>
-<span class="fc" id="L81">            TeXColor prev = g2.getColor();</span>
-<span class="fc" id="L82">            g2.setColor(bg);</span>
-<span class="fc" id="L83">            g2.fillRect(x + th, y - height + th, width - thickness, height + depth - thickness);</span>
-<span class="fc" id="L84">            g2.setColor(prev);</span>
+<span class="fc" id="L55">        g2.saveStroke();</span>
+<span class="fc" id="L56">        g2.setLineWidth(thickness);</span>
+<span class="fc" id="L57">        float th = thickness / 2;</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">        if (bg != null) {</span>
+<span class="fc" id="L59">            TeXColor prev = g2.getColor();</span>
+<span class="fc" id="L60">            g2.setColor(bg);</span>
+<span class="fc" id="L61">            g2.fillRect(x + th, y - height + th, width - thickness, height + depth - thickness);</span>
+<span class="fc" id="L62">            g2.setColor(prev);</span>
         }
-<span class="fc bfc" id="L86" title="All 2 branches covered.">        if (line != null) {</span>
-<span class="fc" id="L87">            TeXColor prev = g2.getColor();</span>
-<span class="fc" id="L88">            g2.setColor(line);</span>
-<span class="fc" id="L89">            g2.drawRect(x + th, y - height + th, width - thickness, height + depth - thickness);</span>
-<span class="fc" id="L90">            g2.setColor(prev);</span>
-<span class="fc" id="L91">        } else {</span>
-<span class="fc" id="L92">            g2.drawRect(x + th, y - height + th, width - thickness, height + depth - thickness);</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">        if (line != null) {</span>
+<span class="fc" id="L65">            TeXColor prev = g2.getColor();</span>
+<span class="fc" id="L66">            g2.setColor(line);</span>
+<span class="fc" id="L67">            g2.drawRect(x + th, y - height + th, width - thickness, height + depth - thickness);</span>
+<span class="fc" id="L68">            g2.setColor(prev);</span>
+<span class="fc" id="L69">        } else {</span>
+<span class="fc" id="L70">            g2.drawRect(x + th, y - height + th, width - thickness, height + depth - thickness);</span>
         }
         //drawDebug(g2, x, y);
-<span class="fc" id="L95">        g2.restoreStroke();</span>
-<span class="fc" id="L96">        box.draw(g2, x + space + thickness, y);</span>
-<span class="fc" id="L97">    }</span>
+<span class="fc" id="L73">        g2.restoreStroke();</span>
+<span class="fc" id="L74">        box.draw(g2, x + space + thickness, y);</span>
+<span class="fc" id="L75">    }</span>
 
     public int getLastFontId() {
-<span class="fc" id="L100">        return box.getLastFontId();</span>
+<span class="fc" id="L78">        return box.getLastFontId();</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

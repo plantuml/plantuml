@@ -5,42 +5,20 @@
  * Copyright (C) 2004-2007 Universiteit Gent
  * Copyright (C) 2009 DENIZET Calixte
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or (at
- * your option) any later version.
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * This program is dual-licensed: you can redistribute it and/or modify it
+ * under the terms of either
+ *
+ *   a) the GNU General Public License as published by the Free Software
+ *      Foundation; either version 2 of the License, or (at your option)
+ *      any later version, with the Classpath exception (see the LICENSE
+ *      and COPYING files); or
+ *
+ *   b) the MIT License (see the LICENSE-MIT file).
  *
  * This program is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- * General Public License for more details.
- *
- * A copy of the GNU General Public License can be found in the file
- * LICENSE.txt provided with the source distribution of this program (see
- * the META-INF directory in the source jar). This license can also be
- * found on the GNU website at http://www.gnu.org/licenses/gpl.html.
- *
- * If you did not receive a copy of the GNU General Public License along
- * with this program, contact the lead developer, or write to the Free
- * Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- * 02110-1301, USA.
- *
- * Linking this library statically or dynamically with other modules
- * is making a combined work based on this library. Thus, the terms
- * and conditions of the GNU General Public License cover the whole
- * combination.
- *
- * As a special exception, the copyright holders of this library give you
- * permission to link this library with independent modules to produce
- * an executable, regardless of the license terms of these independent
- * modules, and to copy and distribute the resulting executable under terms
- * of your choice, provided that you also meet, for each linked independent
- * module, the terms and conditions of the license of that module.
- * An independent module is a module which is not derived from or based
- * on this library. If you modify this library, you may extend this exception
- * to your version of the library, but you are not obliged to do so.
- * If you do not wish to do so, delete this exception statement from your
- * version.
+ * WITHOUT ANY WARRANTY; see the license you have chosen for details.
  *
  */
 
@@ -59,24 +37,24 @@ public class FontInfo {
      */
     public static final int NUMBER_OF_CHAR_CODES = 256;
 
-<span class="fc" id="L62">    private static Map&lt;Integer, FontInfo&gt; fonts = new HashMap&lt;Integer, FontInfo&gt;();</span>
+<span class="fc" id="L40">    private static Map&lt;Integer, FontInfo&gt; fonts = new HashMap&lt;Integer, FontInfo&gt;();</span>
 
     private class CharCouple {
 
         private final char left, right;
 
-<span class="fc" id="L68">        CharCouple(char l, char r) {</span>
-<span class="fc" id="L69">            left = l;</span>
-<span class="fc" id="L70">            right = r;</span>
-<span class="fc" id="L71">        }</span>
+<span class="fc" id="L46">        CharCouple(char l, char r) {</span>
+<span class="fc" id="L47">            left = l;</span>
+<span class="fc" id="L48">            right = r;</span>
+<span class="fc" id="L49">        }</span>
 
         public boolean equals(Object o) {
-<span class="fc" id="L74">            CharCouple lig = (CharCouple) o;</span>
-<span class="fc bfc" id="L75" title="All 4 branches covered.">            return left == lig.left &amp;&amp; right == lig.right;</span>
+<span class="fc" id="L52">            CharCouple lig = (CharCouple) o;</span>
+<span class="fc bfc" id="L53" title="All 4 branches covered.">            return left == lig.left &amp;&amp; right == lig.right;</span>
         }
 
         public int hashCode() {
-<span class="fc" id="L79">            return (left + right) % 128;</span>
+<span class="fc" id="L57">            return (left + right) % 128;</span>
         }
     }
 
@@ -88,15 +66,15 @@ public class FontInfo {
     private final Object base;
     private final String fontName;
 
-<span class="fc" id="L91">    private final Map&lt;CharCouple,Character&gt; lig = new HashMap&lt;CharCouple,Character&gt; ();</span>
-<span class="fc" id="L92">    private final Map&lt;CharCouple,Float&gt; kern = new HashMap&lt;CharCouple,Float&gt;();</span>
+<span class="fc" id="L69">    private final Map&lt;CharCouple,Character&gt; lig = new HashMap&lt;CharCouple,Character&gt; ();</span>
+<span class="fc" id="L70">    private final Map&lt;CharCouple,Float&gt; kern = new HashMap&lt;CharCouple,Float&gt;();</span>
     private float[][] metrics;
     private CharFont[] nextLarger;
     private int[][] extensions;
-<span class="fc" id="L96">    private HashMap&lt;Character, Character&gt; unicode = null;</span>
+<span class="fc" id="L74">    private HashMap&lt;Character, Character&gt; unicode = null;</span>
 
     // skew character of the font (used for positioning accents)
-<span class="fc" id="L99">    private char skewChar = (char) -1;</span>
+<span class="fc" id="L77">    private char skewChar = (char) -1;</span>
 
     // general parameters for this font
     private final float xHeight;
@@ -113,28 +91,28 @@ public class FontInfo {
     protected final String ttVersion;
     protected final String itVersion;
 
-<span class="fc" id="L116">    public FontInfo(int fontId, Object base, String fontName, int unicode, float xHeight, float space, float quad, String boldVersion, String romanVersion, String ssVersion, String ttVersion, String itVersion) {</span>
-<span class="fc" id="L117">        this.fontId = fontId;</span>
-<span class="fc" id="L118">        this.base = base;</span>
-<span class="fc" id="L119">        this.fontName = fontName;</span>
-<span class="fc" id="L120">        this.xHeight = xHeight;</span>
-<span class="fc" id="L121">        this.space = space;</span>
-<span class="fc" id="L122">        this.quad = quad;</span>
-<span class="fc" id="L123">        this.boldVersion = boldVersion;</span>
-<span class="fc" id="L124">        this.romanVersion = romanVersion;</span>
-<span class="fc" id="L125">        this.ssVersion = ssVersion;</span>
-<span class="fc" id="L126">        this.ttVersion = ttVersion;</span>
-<span class="fc" id="L127">        this.itVersion = itVersion;</span>
-<span class="fc" id="L128">        int num = NUMBER_OF_CHAR_CODES;</span>
-<span class="fc bfc" id="L129" title="All 2 branches covered.">        if (unicode != 0) {</span>
-<span class="fc" id="L130">            this.unicode = new HashMap&lt;Character, Character&gt;(unicode);</span>
-<span class="fc" id="L131">            num = unicode;</span>
+<span class="fc" id="L94">    public FontInfo(int fontId, Object base, String fontName, int unicode, float xHeight, float space, float quad, String boldVersion, String romanVersion, String ssVersion, String ttVersion, String itVersion) {</span>
+<span class="fc" id="L95">        this.fontId = fontId;</span>
+<span class="fc" id="L96">        this.base = base;</span>
+<span class="fc" id="L97">        this.fontName = fontName;</span>
+<span class="fc" id="L98">        this.xHeight = xHeight;</span>
+<span class="fc" id="L99">        this.space = space;</span>
+<span class="fc" id="L100">        this.quad = quad;</span>
+<span class="fc" id="L101">        this.boldVersion = boldVersion;</span>
+<span class="fc" id="L102">        this.romanVersion = romanVersion;</span>
+<span class="fc" id="L103">        this.ssVersion = ssVersion;</span>
+<span class="fc" id="L104">        this.ttVersion = ttVersion;</span>
+<span class="fc" id="L105">        this.itVersion = itVersion;</span>
+<span class="fc" id="L106">        int num = NUMBER_OF_CHAR_CODES;</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">        if (unicode != 0) {</span>
+<span class="fc" id="L108">            this.unicode = new HashMap&lt;Character, Character&gt;(unicode);</span>
+<span class="fc" id="L109">            num = unicode;</span>
         }
-<span class="fc" id="L133">        metrics = new float[num][];</span>
-<span class="fc" id="L134">        nextLarger = new CharFont[num];</span>
-<span class="fc" id="L135">        extensions = new int[num][];</span>
-<span class="fc" id="L136">        fonts.put(fontId, this);</span>
-<span class="fc" id="L137">    }</span>
+<span class="fc" id="L111">        metrics = new float[num][];</span>
+<span class="fc" id="L112">        nextLarger = new CharFont[num];</span>
+<span class="fc" id="L113">        extensions = new int[num][];</span>
+<span class="fc" id="L114">        fonts.put(fontId, this);</span>
+<span class="fc" id="L115">    }</span>
 
     /**
      *
@@ -146,8 +124,8 @@ public class FontInfo {
      *           kern value
      */
     public void addKern(char left, char right, float k) {
-<span class="fc" id="L149">        kern.put(new CharCouple(left, right), new Float(k));</span>
-<span class="fc" id="L150">    }</span>
+<span class="fc" id="L127">        kern.put(new CharCouple(left, right), new Float(k));</span>
+<span class="fc" id="L128">    }</span>
 
     /**
      * @param left
@@ -158,45 +136,45 @@ public class FontInfo {
      *           ligature to replace left and right character
      */
     public void addLigature(char left, char right, char ligChar) {
-<span class="fc" id="L161">        lig.put(new CharCouple(left, right), new Character(ligChar));</span>
-<span class="fc" id="L162">    }</span>
+<span class="fc" id="L139">        lig.put(new CharCouple(left, right), new Character(ligChar));</span>
+<span class="fc" id="L140">    }</span>
 
     public int[] getExtension(char ch) {
-<span class="pc bpc" id="L165" title="1 of 2 branches missed.">        if (unicode == null)</span>
-<span class="fc" id="L166">            return extensions[ch];</span>
-<span class="nc" id="L167">        return extensions[unicode.get(ch)];</span>
+<span class="pc bpc" id="L143" title="1 of 2 branches missed.">        if (unicode == null)</span>
+<span class="fc" id="L144">            return extensions[ch];</span>
+<span class="nc" id="L145">        return extensions[unicode.get(ch)];</span>
     }
 
     public float getKern(char left, char right, float factor) {
-<span class="fc" id="L171">        Object obj = kern.get(new CharCouple(left, right));</span>
-<span class="fc bfc" id="L172" title="All 2 branches covered.">        if (obj == null)</span>
-<span class="fc" id="L173">            return 0;</span>
+<span class="fc" id="L149">        Object obj = kern.get(new CharCouple(left, right));</span>
+<span class="fc bfc" id="L150" title="All 2 branches covered.">        if (obj == null)</span>
+<span class="fc" id="L151">            return 0;</span>
         else
-<span class="fc" id="L175">            return ((Float) obj).floatValue() * factor;</span>
+<span class="fc" id="L153">            return ((Float) obj).floatValue() * factor;</span>
     }
 
     public CharFont getLigature(char left, char right) {
-<span class="fc" id="L179">        Object obj = lig.get(new CharCouple(left, right));</span>
-<span class="pc bpc" id="L180" title="1 of 2 branches missed.">        if (obj == null)</span>
-<span class="fc" id="L181">            return null;</span>
+<span class="fc" id="L157">        Object obj = lig.get(new CharCouple(left, right));</span>
+<span class="pc bpc" id="L158" title="1 of 2 branches missed.">        if (obj == null)</span>
+<span class="fc" id="L159">            return null;</span>
         else
-<span class="nc" id="L183">            return new CharFont(((Character) obj).charValue(), fontId);</span>
+<span class="nc" id="L161">            return new CharFont(((Character) obj).charValue(), fontId);</span>
     }
 
     public float[] getMetrics(char c) {
-<span class="fc bfc" id="L187" title="All 2 branches covered.">        if (unicode == null)</span>
-<span class="fc" id="L188">            return metrics[c];</span>
-<span class="fc" id="L189">        return metrics[unicode.get(c)];</span>
+<span class="fc bfc" id="L165" title="All 2 branches covered.">        if (unicode == null)</span>
+<span class="fc" id="L166">            return metrics[c];</span>
+<span class="fc" id="L167">        return metrics[unicode.get(c)];</span>
     }
 
     public CharFont getNextLarger(char ch) {
-<span class="pc bpc" id="L193" title="1 of 2 branches missed.">        if (unicode == null)</span>
-<span class="fc" id="L194">            return nextLarger[ch];</span>
-<span class="nc" id="L195">        return nextLarger[unicode.get(ch)];</span>
+<span class="pc bpc" id="L171" title="1 of 2 branches missed.">        if (unicode == null)</span>
+<span class="fc" id="L172">            return nextLarger[ch];</span>
+<span class="nc" id="L173">        return nextLarger[unicode.get(ch)];</span>
     }
 
     public float getQuad(float factor) {
-<span class="fc" id="L199">        return quad * factor;</span>
+<span class="fc" id="L177">        return quad * factor;</span>
     }
 
     /**
@@ -204,110 +182,110 @@ public class FontInfo {
      *         accents)
      */
     public char getSkewChar() {
-<span class="fc" id="L207">        return skewChar;</span>
+<span class="fc" id="L185">        return skewChar;</span>
     }
 
     public float getSpace(float factor) {
-<span class="fc" id="L211">        return space * factor;</span>
+<span class="fc" id="L189">        return space * factor;</span>
     }
 
     public float getXHeight(float factor) {
-<span class="fc" id="L215">        return xHeight * factor;</span>
+<span class="fc" id="L193">        return xHeight * factor;</span>
     }
 
     public boolean hasSpace() {
-<span class="nc bnc" id="L219" title="All 2 branches missed.">        return space &gt; TeXFormula.PREC;</span>
+<span class="nc bnc" id="L197" title="All 2 branches missed.">        return space &gt; TeXFormula.PREC;</span>
     }
 
     public void setExtension(char ch, int[] ext) {
+<span class="pc bpc" id="L201" title="1 of 2 branches missed.">        if (unicode == null)</span>
+<span class="fc" id="L202">            extensions[ch] = ext;</span>
+<span class="nc bnc" id="L203" title="All 2 branches missed.">        else if (!unicode.containsKey(ch)) {</span>
+<span class="nc" id="L204">            char s = (char)unicode.size();</span>
+<span class="nc" id="L205">            unicode.put(ch, s);</span>
+<span class="nc" id="L206">            extensions[s] = ext;</span>
+<span class="nc" id="L207">        } else</span>
+<span class="nc" id="L208">            extensions[unicode.get(ch)] = ext;</span>
+<span class="fc" id="L209">    }</span>
+
+    public void setMetrics(char c, float[] arr) {
+<span class="fc bfc" id="L212" title="All 2 branches covered.">        if (unicode == null)</span>
+<span class="fc" id="L213">            metrics[c] = arr;</span>
+<span class="pc bpc" id="L214" title="1 of 2 branches missed.">        else if (!unicode.containsKey(c)) {</span>
+<span class="fc" id="L215">            char s = (char)unicode.size();</span>
+<span class="fc" id="L216">            unicode.put(c, s);</span>
+<span class="fc" id="L217">            metrics[s] = arr;</span>
+<span class="fc" id="L218">        } else</span>
+<span class="nc" id="L219">            metrics[unicode.get(c)] = arr;</span>
+<span class="fc" id="L220">    }</span>
+
+    public void setNextLarger(char ch, char larger, int fontLarger) {
 <span class="pc bpc" id="L223" title="1 of 2 branches missed.">        if (unicode == null)</span>
-<span class="fc" id="L224">            extensions[ch] = ext;</span>
+<span class="fc" id="L224">            nextLarger[ch] = new CharFont(larger, fontLarger);</span>
 <span class="nc bnc" id="L225" title="All 2 branches missed.">        else if (!unicode.containsKey(ch)) {</span>
 <span class="nc" id="L226">            char s = (char)unicode.size();</span>
 <span class="nc" id="L227">            unicode.put(ch, s);</span>
-<span class="nc" id="L228">            extensions[s] = ext;</span>
+<span class="nc" id="L228">            nextLarger[s] = new CharFont(larger, fontLarger);</span>
 <span class="nc" id="L229">        } else</span>
-<span class="nc" id="L230">            extensions[unicode.get(ch)] = ext;</span>
+<span class="nc" id="L230">            nextLarger[unicode.get(ch)] = new CharFont(larger, fontLarger);</span>
 <span class="fc" id="L231">    }</span>
 
-    public void setMetrics(char c, float[] arr) {
-<span class="fc bfc" id="L234" title="All 2 branches covered.">        if (unicode == null)</span>
-<span class="fc" id="L235">            metrics[c] = arr;</span>
-<span class="pc bpc" id="L236" title="1 of 2 branches missed.">        else if (!unicode.containsKey(c)) {</span>
-<span class="fc" id="L237">            char s = (char)unicode.size();</span>
-<span class="fc" id="L238">            unicode.put(c, s);</span>
-<span class="fc" id="L239">            metrics[s] = arr;</span>
-<span class="fc" id="L240">        } else</span>
-<span class="nc" id="L241">            metrics[unicode.get(c)] = arr;</span>
-<span class="fc" id="L242">    }</span>
-
-    public void setNextLarger(char ch, char larger, int fontLarger) {
-<span class="pc bpc" id="L245" title="1 of 2 branches missed.">        if (unicode == null)</span>
-<span class="fc" id="L246">            nextLarger[ch] = new CharFont(larger, fontLarger);</span>
-<span class="nc bnc" id="L247" title="All 2 branches missed.">        else if (!unicode.containsKey(ch)) {</span>
-<span class="nc" id="L248">            char s = (char)unicode.size();</span>
-<span class="nc" id="L249">            unicode.put(ch, s);</span>
-<span class="nc" id="L250">            nextLarger[s] = new CharFont(larger, fontLarger);</span>
-<span class="nc" id="L251">        } else</span>
-<span class="nc" id="L252">            nextLarger[unicode.get(ch)] = new CharFont(larger, fontLarger);</span>
-<span class="fc" id="L253">    }</span>
-
     public void setSkewChar(char c) {
-<span class="fc" id="L256">        skewChar = c;</span>
-<span class="fc" id="L257">    }</span>
+<span class="fc" id="L234">        skewChar = c;</span>
+<span class="fc" id="L235">    }</span>
 
     public int getBoldId() {
-<span class="fc" id="L260">        return boldId;</span>
+<span class="fc" id="L238">        return boldId;</span>
     }
 
     public int getRomanId() {
-<span class="fc" id="L264">        return romanId;</span>
+<span class="fc" id="L242">        return romanId;</span>
     }
 
     public int getTtId() {
-<span class="fc" id="L268">        return ttId;</span>
+<span class="fc" id="L246">        return ttId;</span>
     }
 
     public int getItId() {
-<span class="fc" id="L272">        return itId;</span>
+<span class="fc" id="L250">        return itId;</span>
     }
 
     public int getSsId() {
-<span class="fc" id="L276">        return ssId;</span>
+<span class="fc" id="L254">        return ssId;</span>
     }
 
     public void setSsId(int id) {
-<span class="fc bfc" id="L280" title="All 2 branches covered.">        ssId = id == -1 ? fontId : id;</span>
-<span class="fc" id="L281">    }</span>
+<span class="fc bfc" id="L258" title="All 2 branches covered.">        ssId = id == -1 ? fontId : id;</span>
+<span class="fc" id="L259">    }</span>
 
     public void setTtId(int id) {
-<span class="fc bfc" id="L284" title="All 2 branches covered.">        ttId = id == -1 ? fontId : id;</span>
-<span class="fc" id="L285">    }</span>
+<span class="fc bfc" id="L262" title="All 2 branches covered.">        ttId = id == -1 ? fontId : id;</span>
+<span class="fc" id="L263">    }</span>
 
     public void setItId(int id) {
-<span class="fc bfc" id="L288" title="All 2 branches covered.">        itId = id == -1 ? fontId : id;</span>
-<span class="fc" id="L289">    }</span>
+<span class="fc bfc" id="L266" title="All 2 branches covered.">        itId = id == -1 ? fontId : id;</span>
+<span class="fc" id="L267">    }</span>
 
     public void setRomanId(int id) {
-<span class="fc bfc" id="L292" title="All 2 branches covered.">        romanId = id == -1 ? fontId : id;</span>
-<span class="fc" id="L293">    }</span>
+<span class="fc bfc" id="L270" title="All 2 branches covered.">        romanId = id == -1 ? fontId : id;</span>
+<span class="fc" id="L271">    }</span>
 
     public void setBoldId(int id) {
-<span class="fc bfc" id="L296" title="All 2 branches covered.">        boldId = id == -1 ? fontId : id;</span>
-<span class="fc" id="L297">    }</span>
+<span class="fc bfc" id="L274" title="All 2 branches covered.">        boldId = id == -1 ? fontId : id;</span>
+<span class="fc" id="L275">    }</span>
 
     /**
      * The outlines of the glyphs of this font (read from glyphs.bin), or null
      * if there are none for it. 
      */
     public GlyphOutlines.GlyphFont getGlyphs() {
-<span class="fc bfc" id="L304" title="All 2 branches covered.">        if (glyphs == null)</span>
-<span class="fc" id="L305">            glyphs = GlyphOutlines.forBase(base).getFont(fontName);</span>
-<span class="fc" id="L306">        return glyphs;</span>
+<span class="fc bfc" id="L282" title="All 2 branches covered.">        if (glyphs == null)</span>
+<span class="fc" id="L283">            glyphs = GlyphOutlines.forBase(base).getFont(fontName);</span>
+<span class="fc" id="L284">        return glyphs;</span>
     }
 
     public static FontInfo getFontInfo(int id) {
-<span class="fc" id="L310">        return fonts.get(id);</span>
+<span class="fc" id="L288">        return fonts.get(id);</span>
     }
 
 }

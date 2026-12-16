@@ -44,8 +44,6 @@ import net.sourceforge.plantuml.teavm.js.browser.ScriptLoaderJs;
 import org.scilab.forge.jlatexmath.TeXClassLoaderResources;
 import org.scilab.forge.jlatexmath.TeXResources;
 
-// ::remove file when __MIT__ or __EPL__ or __BSD__ or __ASL__ or __LGPL__
-
 /**
  * Tells JLaTeXMath where to read its resources (the XML files, the glyph
  * outlines): the files embedded in the executable in the C build (no class loader
@@ -60,28 +58,32 @@ final class MathResources {
 
 	static synchronized void ensure() {
 		// Done once (and again if something took the provider away)
-<span class="pc bpc" id="L63" title="1 of 2 branches missed.">		if (TeXResources.getProvider() != null)</span>
-<span class="fc" id="L64">			return;</span>
+<span class="pc bpc" id="L61" title="1 of 2 branches missed.">		if (TeXResources.getProvider() != null)</span>
+<span class="fc" id="L62">			return;</span>
 
 		// The marker is tested here, so that TeaVM prunes the class loader code
 		// ::comment when JAVA8
-<span class="nc bnc" id="L68" title="All 2 branches missed.">		if (TeaVM.isC()) {</span>
-<span class="nc" id="L69">			TeXResources.setProvider(new JlatexmathResources());</span>
-<span class="nc" id="L70">			return;</span>
+<span class="nc bnc" id="L66" title="All 2 branches missed.">		if (TeaVM.isC()) {</span>
+<span class="nc" id="L67">			TeXResources.setProvider(new JlatexmathResources());</span>
+<span class="nc" id="L68">			return;</span>
 		}
-		// Browser: the resources come from jlatexmath.js (loaded on demand, like
-		// emoji.js). It never waits: when the script is not there yet, this attempt
-		// stops here (the formula is shown as text) and the diagram is rendered
-		// again once the script is loaded (PendingResources).
-<span class="nc bnc" id="L76" title="All 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
-<span class="nc bnc" id="L77" title="All 4 branches missed.">			if (JlatexmathResourcesJs.isAvailable() == false &amp;&amp; ScriptLoaderJs.require(&quot;jlatexmath.js&quot;) == false)</span>
-<span class="nc" id="L78">				throw new IllegalStateException(&quot;jlatexmath.js is being loaded&quot;);</span>
-<span class="nc" id="L79">			TeXResources.setProvider(new JlatexmathResourcesJs());</span>
-<span class="nc" id="L80">			return;</span>
+		// Browser: the resources come from jlatexmath.js, and jlatexmath-greek.js in
+		// the GPL variant (loaded on demand, like emoji.js). It never waits: when a
+		// script is not there yet, this attempt stops here (the formula is shown as
+		// text) and the diagram is rendered again once it is loaded (PendingResources).
+<span class="nc bnc" id="L74" title="All 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
+<span class="nc" id="L75">			boolean loading = false;</span>
+<span class="nc bnc" id="L76" title="All 2 branches missed.">			for (String script : JlatexmathResourcesJs.missingScripts())</span>
+<span class="nc bnc" id="L77" title="All 2 branches missed.">				if (ScriptLoaderJs.require(script) == false)</span>
+<span class="nc" id="L78">					loading = true;</span>
+<span class="nc bnc" id="L79" title="All 2 branches missed.">			if (loading)</span>
+<span class="nc" id="L80">				throw new IllegalStateException(&quot;jlatexmath.js is being loaded&quot;);</span>
+<span class="nc" id="L81">			TeXResources.setProvider(new JlatexmathResourcesJs());</span>
+<span class="nc" id="L82">			return;</span>
 		}
 		// ::done
-<span class="nc" id="L83">		TeXResources.setProvider(new TeXClassLoaderResources());</span>
-<span class="nc" id="L84">	}</span>
+<span class="nc" id="L85">		TeXResources.setProvider(new TeXClassLoaderResources());</span>
+<span class="nc" id="L86">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

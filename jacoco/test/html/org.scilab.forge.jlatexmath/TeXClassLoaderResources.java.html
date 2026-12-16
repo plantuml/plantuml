@@ -2,9 +2,13 @@
  * =========================================================================
  * This file is NOT part of upstream JLaTeXMath, it was added for PLAN.md
  * (phase 3, step 3e). The resources of the library found through the class loaders (the JVM).
- * It is released under the same terms as the library: GNU GPL version 2 or
- * later, with the GNU linking exception (see the header of the other files of
- * this package).
+ * It is released under the same terms as the library:
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * that is, at your option, the GNU General Public License version 2 or later
+ * with the Classpath exception, or the MIT License (see the LICENSE-MIT file
+ * and readme.md in this directory).
  * =========================================================================
  */
 
@@ -23,26 +27,26 @@ import java.io.InputStream;
  */
 public final class TeXClassLoaderResources implements TeXResourceProvider {
 
-<span class="fc" id="L26">    public TeXClassLoaderResources() {</span>
-<span class="fc" id="L27">    }</span>
+<span class="fc" id="L30">    public TeXClassLoaderResources() {</span>
+<span class="fc" id="L31">    }</span>
 
     public InputStream open(String name) throws IOException {
-<span class="fc" id="L30">        InputStream in = null;</span>
+<span class="fc" id="L34">        InputStream in = null;</span>
         try {
-<span class="fc" id="L32">            final ClassLoader contextClassLoader = Thread.currentThread().getContextClassLoader();</span>
-<span class="pc bpc" id="L33" title="1 of 2 branches missed.">            if (contextClassLoader != null) {</span>
-<span class="fc" id="L34">                in = contextClassLoader.getResourceAsStream(name);</span>
+<span class="fc" id="L36">            final ClassLoader contextClassLoader = Thread.currentThread().getContextClassLoader();</span>
+<span class="pc bpc" id="L37" title="1 of 2 branches missed.">            if (contextClassLoader != null) {</span>
+<span class="fc" id="L38">                in = contextClassLoader.getResourceAsStream(name);</span>
             }
-<span class="nc" id="L36">        } catch (SecurityException e) {</span>
+<span class="nc" id="L40">        } catch (SecurityException e) {</span>
             // try the others
-<span class="fc" id="L38">        }</span>
-<span class="fc bfc" id="L39" title="All 2 branches covered.">        if (in == null) {</span>
-<span class="fc" id="L40">            in = TeXClassLoaderResources.class.getResourceAsStream(&quot;/&quot; + name);</span>
+<span class="fc" id="L42">        }</span>
+<span class="fc bfc" id="L43" title="All 2 branches covered.">        if (in == null) {</span>
+<span class="fc" id="L44">            in = TeXClassLoaderResources.class.getResourceAsStream(&quot;/&quot; + name);</span>
         }
-<span class="fc bfc" id="L42" title="All 2 branches covered.">        if (in == null) {</span>
-<span class="fc" id="L43">            in = ClassLoader.getSystemResourceAsStream(name);</span>
+<span class="fc bfc" id="L46" title="All 2 branches covered.">        if (in == null) {</span>
+<span class="fc" id="L47">            in = ClassLoader.getSystemResourceAsStream(name);</span>
         }
-<span class="fc" id="L45">        return in;</span>
+<span class="fc" id="L49">        return in;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

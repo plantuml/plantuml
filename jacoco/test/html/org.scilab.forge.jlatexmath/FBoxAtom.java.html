@@ -4,42 +4,20 @@
  *
  * Copyright (C) 2009 DENIZET Calixte
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or (at
- * your option) any later version.
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * This program is dual-licensed: you can redistribute it and/or modify it
+ * under the terms of either
+ *
+ *   a) the GNU General Public License as published by the Free Software
+ *      Foundation; either version 2 of the License, or (at your option)
+ *      any later version, with the Classpath exception (see the LICENSE
+ *      and COPYING files); or
+ *
+ *   b) the MIT License (see the LICENSE-MIT file).
  *
  * This program is distributed in the hope that it will be useful, but
- * WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- * General Public License for more details.
- *
- * A copy of the GNU General Public License can be found in the file
- * LICENSE.txt provided with the source distribution of this program (see
- * the META-INF directory in the source jar). This license can also be
- * found on the GNU website at http://www.gnu.org/licenses/gpl.html.
- *
- * If you did not receive a copy of the GNU General Public License along
- * with this program, contact the lead developer, or write to the Free
- * Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- * 02110-1301, USA.
- *
- * Linking this library statically or dynamically with other modules
- * is making a combined work based on this library. Thus, the terms
- * and conditions of the GNU General Public License cover the whole
- * combination.
- *
- * As a special exception, the copyright holders of this library give you
- * permission to link this library with independent modules to produce
- * an executable, regardless of the license terms of these independent
- * modules, and to copy and distribute the resulting executable under terms
- * of your choice, provided that you also meet, for each linked independent
- * module, the terms and conditions of the license of that module.
- * An independent module is a module which is not derived from or based
- * on this library. If you modify this library, you may extend this exception
- * to your version of the library, but you are not obliged to do so.
- * If you do not wish to do so, delete this exception statement from your
- * version.
+ * WITHOUT ANY WARRANTY; see the license you have chosen for details.
  *
  */
 
@@ -51,36 +29,36 @@ package org.scilab.forge.jlatexmath;
  */
 public class FBoxAtom extends Atom {
 
-<span class="fc" id="L54">    public float INTERSPACE = 0.65f;</span>
+<span class="fc" id="L32">    public float INTERSPACE = 0.65f;</span>
 
     // base atom
     protected final Atom base;
-<span class="fc" id="L58">    protected TeXColor bg = null, line = null;</span>
+<span class="fc" id="L36">    protected TeXColor bg = null, line = null;</span>
 
-<span class="fc" id="L60">    public FBoxAtom(Atom base) {</span>
-<span class="pc bpc" id="L61" title="1 of 2 branches missed.">        if (base == null)</span>
-<span class="nc" id="L62">            this.base = new RowAtom(); // empty base</span>
+<span class="fc" id="L38">    public FBoxAtom(Atom base) {</span>
+<span class="pc bpc" id="L39" title="1 of 2 branches missed.">        if (base == null)</span>
+<span class="nc" id="L40">            this.base = new RowAtom(); // empty base</span>
         else {
-<span class="fc" id="L64">            this.base = base;</span>
-<span class="fc" id="L65">            this.type = base.type;</span>
+<span class="fc" id="L42">            this.base = base;</span>
+<span class="fc" id="L43">            this.type = base.type;</span>
         }
-<span class="fc" id="L67">    }</span>
+<span class="fc" id="L45">    }</span>
 
     public FBoxAtom(Atom base, TeXColor bg, TeXColor line) {
-<span class="fc" id="L70">        this(base);</span>
-<span class="fc" id="L71">        this.bg = bg;</span>
-<span class="fc" id="L72">        this.line = line;</span>
-<span class="fc" id="L73">    }</span>
+<span class="fc" id="L48">        this(base);</span>
+<span class="fc" id="L49">        this.bg = bg;</span>
+<span class="fc" id="L50">        this.line = line;</span>
+<span class="fc" id="L51">    }</span>
 
     public Box createBox(TeXEnvironment env) {
-<span class="fc" id="L76">        Box bbase = base.createBox(env);</span>
-<span class="fc" id="L77">        float drt = env.getTeXFont().getDefaultRuleThickness(env.getStyle());</span>
-<span class="fc" id="L78">        float space = INTERSPACE * SpaceAtom.getFactor(TeXConstants.UNIT_EM, env);</span>
-<span class="fc bfc" id="L79" title="All 2 branches covered.">        if (bg == null) {</span>
-<span class="fc" id="L80">            return new FramedBox(bbase, drt, space);</span>
+<span class="fc" id="L54">        Box bbase = base.createBox(env);</span>
+<span class="fc" id="L55">        float drt = env.getTeXFont().getDefaultRuleThickness(env.getStyle());</span>
+<span class="fc" id="L56">        float space = INTERSPACE * SpaceAtom.getFactor(TeXConstants.UNIT_EM, env);</span>
+<span class="fc bfc" id="L57" title="All 2 branches covered.">        if (bg == null) {</span>
+<span class="fc" id="L58">            return new FramedBox(bbase, drt, space);</span>
         } else {
-<span class="fc" id="L82">            env.isColored = true;</span>
-<span class="fc" id="L83">            return new FramedBox(bbase, drt, space, line, bg);</span>
+<span class="fc" id="L60">            env.isColored = true;</span>
+<span class="fc" id="L61">            return new FramedBox(bbase, drt, space, line, bg);</span>
         }
     }
 }
