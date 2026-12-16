@@ -43,6 +43,10 @@ import net.sourceforge.plantuml.regex.RegexResult;
 public enum Direction {
 	RIGHT, LEFT, DOWN, UP;
 
+	// Layout can leave a sub-pixel offset between points that are meant to share
+	// a coordinate. Below this delta, two coordinates are considered equal.
+	public static final double EPSILON = 0.001;
+
 	public Direction getInv() {
 		switch (this) {
 		case RIGHT:
@@ -114,15 +118,19 @@ public enum Direction {
 		final double y1 = p1.getY();
 		final double x2 = p2.getX();
 		final double y2 = p2.getY();
-		if (x1 == x2 && y1 == y2)
+		final double dx = Math.abs(x1 - x2);
+		final double dy = Math.abs(y1 - y2);
+		// A sub-pixel offset is not a diagonal: such segments are horizontal or
+		// vertical in intent; a real diagonal has to be clearly off. See issue #3131.
+		if (dx < EPSILON && dy < EPSILON)
 			return null;
 
-		if (x1 == x2) {
+		if (dx < EPSILON) {
 			if (y2 > y1)
 				return DOWN;
 			return UP;
 		}
-		if (y1 == y2) {
+		if (dy < EPSILON) {
 			if (x2 > x1)
 				return RIGHT;
 			return LEFT;
