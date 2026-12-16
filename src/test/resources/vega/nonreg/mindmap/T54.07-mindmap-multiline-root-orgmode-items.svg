@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="MINDMAP" height="183px" preserveAspectRatio="none" style="width:476px;height:183px;background:#FFFFFF;" version="1.1" viewBox="0 0 476 183" width="476px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <rect fill="#F1F1F1" height="48" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="102.513" x="10" y="67"/>
+    <text fill="#000" font-size="14" textLength="33.512" x="20" y="87.889">Linux</text>
+    <text fill="#000" font-size="14" textLength="82.513" x="20" y="101.889">Multiline entry</text>
+    <rect fill="#F1F1F1" height="34" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="60.512" x="162.513" y="20"/>
+    <text fill="#000" font-size="14" textLength="40.512" x="172.513" y="40.889">NixOS</text>
+    <path d="M112.513,91 L122.513,91 C137.513,91 137.513,37 152.513,37 L162.513,37" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <text fill="#000" font-size="14" textLength="44.45" x="165.513" y="121.889">Debian</text>
+    <rect fill="#F1F1F1" height="34" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="65.15" x="259.963" y="101"/>
+    <text fill="#000" font-size="14" textLength="45.15" x="269.963" y="121.889">Ubuntu</text>
+    <rect fill="#F1F1F1" height="34" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="79.938" x="375.112" y="74"/>
+    <text fill="#000" font-size="14" textLength="59.938" x="385.112" y="94.889">Linux Mint</text>
+    <path d="M325.112,118 L335.112,118 C350.112,118 350.112,91 365.112,91 L375.112,91" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#F1F1F1" height="34" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="72.15" x="375.112" y="128"/>
+    <text fill="#000" font-size="14" textLength="52.15" x="385.112" y="148.889">Kubuntu</text>
+    <path d="M325.112,118 L335.112,118 C350.112,118 350.112,145 365.112,145 L375.112,145" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M209.963,118 L219.963,118 C234.963,118 234.963,118 249.963,118 L259.963,118" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M112.513,91 L122.513,91 C137.513,91 137.513,118 152.513,118 L162.513,118" fill="none" style="stroke:#181818;stroke-width:1;"/>
+  </g>
+</svg>
