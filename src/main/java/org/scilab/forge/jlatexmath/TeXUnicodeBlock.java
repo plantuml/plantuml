@@ -2,9 +2,13 @@
  * =========================================================================
  * This file is NOT part of upstream JLaTeXMath, it was added for PLAN.md
  * (phase 3, step 3c). It replaces java.lang.Character.UnicodeBlock, which the TeaVM class library does not have.
- * It is released under the same terms as the library: GNU GPL version 2 or
- * later, with the GNU linking exception (see the header of the other files of
- * this package).
+ * It is released under the same terms as the library:
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * that is, at your option, the GNU General Public License version 2 or later
+ * with the Classpath exception, or the MIT License (see the LICENSE-MIT file
+ * and readme.md in this directory).
  * =========================================================================
  */
 

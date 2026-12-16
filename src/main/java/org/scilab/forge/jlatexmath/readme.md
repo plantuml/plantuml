@@ -8,9 +8,22 @@ Vendored copy of **JLaTeXMath**, a Java library that renders LaTeX formulas.
   `cyrillic` and `greek` registration classes of the font modules. The
   resources (fonts and XML descriptions) are in
   `src/main/resources/org/scilab/forge/jlatexmath`.
-- License: GNU GPL version 2 **or later**, with the GNU linking exception, see
-  the header of every file and the `COPYING` file of this directory.
-  The headers are kept as they are.
+- License: **dual**, `GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT`, at
+  the user's option. Upstream relicensed the library on 2026-12-16 (commit
+  [`29c6ed8`](https://github.com/opencollab/jlatexmath/commit/29c6ed83f9caf1e1c9c0a162eca7b5e85f75a129),
+  issue [opencollab/jlatexmath#112](https://github.com/opencollab/jlatexmath/issues/112));
+  before, it was GPL version 2 or later with the GNU linking exception. The
+  headers of the vendored files were replaced by the ones of that commit, word
+  for word (only the header changed); the files PlantUML added carry the same
+  SPDX identifier. `GreekRegistration.java` and the `language_*.xml`,
+  `mappings_greek.xml` and `symbols_greek.xml` files never had the exception:
+  they are `GPL-2.0-or-later OR MIT`, as upstream.
+  The license texts are next to the resources, so that every jar has them:
+  `LICENSE`, `LICENSE-MIT` and `COPYING` in
+  `src/main/resources/org/scilab/forge/jlatexmath`.
+- Fonts: they keep their own licenses (OFL, Knuth License, public domain, see the
+  "Fonts" section of `LICENSE` and `fonts/licences`), except the **Greek** fonts,
+  which are GPL version 2 only (see "License variants" below).
 
 ## State
 
@@ -209,15 +222,33 @@ external packages, so that edits stay deliberate.
 
 ## License variants
 
-This code is GPL, so it is removed from the MIT, EPL, BSD, ASL and LGPL
-variants:
+Since the MIT relicensing, the library is in **every** license variant of
+PlantUML (GPL, GPLv2, LGPL, ASL, EPL, BSD, MIT, MIT light, and the MIT npm
+package of the JavaScript engine). SJPP keeps the header of every file under
+the header of the variant, so the copyright notices and the dual-license notice
+that the MIT License asks for stay in the sources, and the license texts are in
+the resources of every jar.
+
+The one exception is the **Greek alphabet** (the upright Greek letters typed as
+Unicode characters; `\alpha` and the other commands use `cmmi10`, under the
+Knuth License, and are in every variant). Its fonts (`fcm*pg.ttf`) are GPL
+version 2 only, and `greek/fonts` holds what PlantUML made from them (the glyph
+outlines of `glyphs.bin`, the metrics of `jlm_fc*.xml`). So it is only in the
+GPL variant:
 
 - the Java sources, by the `// ::remove folder` directive of
-  [`package-info.java`](./package-info.java), the only file of this directory
-  that is not from upstream (apart from this readme and `COPYING`);
+  [`greek/package-info.java`](./greek/package-info.java), and the call in
+  `TeXFormula`, by a `// ::comment when ...` block;
 - the resources, by the `processResources` exclusion in
   `license-variants/build-logic/.../plantuml.license-variant.gradle.kts`;
-- the callers in `net.sourceforge.plantuml.math` (`TeXIconBuilder`,
-  `ConverterSvg`) are guarded with `// ::comment when ...` and, for
-  `TeXIconBuilder`, replaced by a `ClassNotFoundException`: the formula is then
-  shown as text, exactly as when the jar was missing.
+- in the JavaScript engine, by a script of its own: `jlatexmath-greek.js`
+  (generated with `jlatexmath.js` by `JlatexmathJsGenerator`) is only in the GPL
+  package, and `JlatexmathResourcesJs.missingScripts()` only asks for it in the
+  GPL variant.
+
+Without it, a Greek character in math mode is drawn as before (`cmmi10`, as
+`\alpha`), and in text mode (`\text{αβγ}`) as text that no TeX font can draw
+(as CJK), with the font of the diagram. The text mappings of
+`TeXFormulaSettings.xml` point to the symbols of `symbols_greek.xml`: when such a
+symbol is not defined, `TeXParser` gives a `ForeignTextAtom` instead of the
+`ParseException` that turned the whole formula into text.

@@ -52,7 +52,8 @@ from copying ~100 MB on every build.
 |---|---|
 | `themes.js` | `java net.sourceforge.plantuml.theme.ThemesJsGenerator` (guarded by `ThemesJsTest`) |
 | `emoji.js` | `Emoji.main()` (generator code is commented out in `net.sourceforge.plantuml.emoji.Emoji`) |
-| `jlatexmath.js` | `java net.sourceforge.plantuml.math.JlatexmathJsGenerator` (guarded by `JlatexmathJsTest`; GPL, not in the MIT package) |
+| `jlatexmath.js` | `java net.sourceforge.plantuml.math.JlatexmathJsGenerator` (guarded by `JlatexmathJsTest`; GPL/MIT dual license, in every package) |
+| `jlatexmath-greek.js` | the same generator: the Greek alphabet of JLaTeXMath (GPL v2 only fonts), only in the GPL package |
 | `openiconic.js` | `OpenIconic.main()` (generator code is commented out in `net.sourceforge.plantuml.openiconic.OpenIconic`) |
 | `sprites.js` | `java net.sourceforge.plantuml.klimt.sprite.SpritesJsGenerator` (the SVG sprites of `src/main/resources/sprites`, such as the ArchiMate icons; guarded by `SpritesJsTest`) |
 

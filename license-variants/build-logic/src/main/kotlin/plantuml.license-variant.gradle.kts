@@ -78,11 +78,12 @@ sourceSets {
 	}
 }
 
-// JLaTeXMath (GPL v2 or later) is vendored in src/main: only the GPL variants keep it.
-// SJPP removes its Java sources (see the "::remove folder" directive in
-// org/scilab/forge/jlatexmath/package-info.java); this removes its resources.
+// JLaTeXMath (GPL v2 or later with the Classpath exception, or MIT) is vendored in
+// src/main and is in every variant, except its Greek alphabet: the Greek fonts are
+// GPL v2 only. SJPP removes its Java sources (see the "::remove folder" directive in
+// org/scilab/forge/jlatexmath/greek/package-info.java); this removes its resources.
 tasks.processResources {
-	exclude { it.path.startsWith("org/scilab/") && licenseVariant.id.get() != "gplv2" }
+	exclude { it.path.startsWith("org/scilab/forge/jlatexmath/greek/") && licenseVariant.id.get() != "gplv2" }
 }
 
 tasks.compileJava {

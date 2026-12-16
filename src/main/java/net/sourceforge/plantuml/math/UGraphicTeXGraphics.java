@@ -74,8 +74,6 @@ import net.sourceforge.plantuml.klimt.geom.USegment;
  * (an AWT color, from \color) replaces it until it is set back.
  */
 public class UGraphicTeXGraphics implements TeXGraphics {
-	// ::remove file when __MIT__ or __EPL__ or __BSD__ or __ASL__ or __LGPL__
-
 	/** Control point of a cubic curve that approximates a quarter of circle. */
 	private static final double KAPPA = 0.5522847498307936;
 

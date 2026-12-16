@@ -2,6 +2,13 @@
  * =========================================================================
  * This file is NOT part of the upstream JLaTeXMath library: it was added by
  * PlantUML (phase 2 of PLAN.md). See readme.md in this directory.
+ * It is released under the same terms as the library:
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later WITH Classpath-exception-2.0 OR MIT
+ *
+ * that is, at your option, the GNU General Public License version 2 or later
+ * with the Classpath exception, or the MIT License (see the LICENSE-MIT file
+ * and readme.md in this directory).
  * =========================================================================
  */
 

@@ -44,8 +44,6 @@ import net.sourceforge.plantuml.teavm.js.browser.ScriptLoaderJs;
 import org.scilab.forge.jlatexmath.TeXClassLoaderResources;
 import org.scilab.forge.jlatexmath.TeXResources;
 
-// ::remove file when __MIT__ or __EPL__ or __BSD__ or __ASL__ or __LGPL__
-
 /**
  * Tells JLaTeXMath where to read its resources (the XML files, the glyph
  * outlines): the files embedded in the executable in the C build (no class loader
@@ -69,12 +67,16 @@ final class MathResources {
 			TeXResources.setProvider(new JlatexmathResources());
 			return;
 		}
-		// Browser: the resources come from jlatexmath.js (loaded on demand, like
-		// emoji.js). It never waits: when the script is not there yet, this attempt
-		// stops here (the formula is shown as text) and the diagram is rendered
-		// again once the script is loaded (PendingResources).
+		// Browser: the resources come from jlatexmath.js, and jlatexmath-greek.js in
+		// the GPL variant (loaded on demand, like emoji.js). It never waits: when a
+		// script is not there yet, this attempt stops here (the formula is shown as
+		// text) and the diagram is rendered again once it is loaded (PendingResources).
 		if (TeaVM.isTeaVM()) {
-			if (JlatexmathResourcesJs.isAvailable() == false && ScriptLoaderJs.require("jlatexmath.js") == false)
+			boolean loading = false;
+			for (String script : JlatexmathResourcesJs.missingScripts())
+				if (ScriptLoaderJs.require(script) == false)
+					loading = true;
+			if (loading)
 				throw new IllegalStateException("jlatexmath.js is being loaded");
 			TeXResources.setProvider(new JlatexmathResourcesJs());
 			return;

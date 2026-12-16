@@ -49,8 +49,6 @@ import org.scilab.forge.jlatexmath.TeXTextMeasurer;
  * used for the layout is the one of the drawing, in every output format.
  */
 public class StringBounderTextMeasurer implements TeXTextMeasurer {
-	// ::remove file when __MIT__ or __EPL__ or __BSD__ or __ASL__ or __LGPL__
-
 	/** The size, in pixels, of the font used to measure: the result is given for a size of 1. */
 	private static final int REFERENCE_SIZE = 100;
 

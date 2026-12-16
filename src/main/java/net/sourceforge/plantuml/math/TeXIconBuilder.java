@@ -39,19 +39,16 @@ import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
-// ::comment when __MIT__ __EPL__ __BSD__ __ASL__ __LGPL__
 import org.scilab.forge.jlatexmath.TeXConstants;
 import org.scilab.forge.jlatexmath.TeXFormula;
 import org.scilab.forge.jlatexmath.TeXIcon;
 import org.scilab.forge.jlatexmath.TeXInsets;
-// ::done
 
 public class TeXIconBuilder {
 
 	private MathDrawing drawing;
 
 	public TeXIconBuilder(String tex, StringBounder stringBounder) throws ClassNotFoundException {
-		// ::comment when __MIT__ __EPL__ __BSD__ __ASL__ __LGPL__
 		MathResources.ensure();
 		final TeXFormula formula = new TeXFormula(tex);
 		final TeXIcon teXIcon = formula.new TeXIconBuilder().setStyle(TeXConstants.STYLE_DISPLAY).setSize(20)
@@ -72,11 +69,6 @@ public class TeXIconBuilder {
 				canvas.flush();
 			}
 		};
-		// ::done
-		// ::uncomment when __MIT__ __EPL__ __BSD__ __ASL__ __LGPL__
-//		// JLaTeXMath is GPL: this license variant does not contain it
-//		throw new ClassNotFoundException("org.scilab.forge.jlatexmath.TeXFormula");
-		// ::done
 	}
 
 	public MathDrawing getDrawing() {

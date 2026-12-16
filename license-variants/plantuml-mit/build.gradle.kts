@@ -150,6 +150,7 @@ tasks.register("npmPackage") {
 		val include = listOf(
 			"viz-global.js",
 			"emoji.js",
+			"jlatexmath.js",
 			"openiconic.js",
 			"sprites.js",
 			"themes.js",
@@ -309,6 +310,7 @@ tasks.register("npmPackageNowasm") {
 		// and the integration guide are rewritten to load viz-global-nowasm.js.
 		val include = listOf(
 			"emoji.js",
+			"jlatexmath.js",
 			"openiconic.js",
 			"sprites.js",
 			"themes.js",

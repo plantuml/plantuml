@@ -1024,7 +1024,7 @@ tasks.register("teavm") {
 		// PLANTUML_STDLIB_LOADER hooks and the integration docs rely on.
 		copy {
 			from(teavmSrcDir.dir("web"))        // hand-written pages/scripts (keeps preview/)
-			from(teavmSrcDir.dir("generated"))  // themes.js, emoji.js, openiconic.js, sprites.js, jlatexmath.js (GPL: not in the other license variants)
+			from(teavmSrcDir.dir("generated"))  // themes.js, emoji.js, openiconic.js, sprites.js, jlatexmath.js, jlatexmath-greek.js (the Greek alphabet, GPL only: not in the other license variants)
 			from(teavmSrcDir.dir("stdlib"))     // <lib>.min.js from plantuml-stdlib
 			from(teavmSrcDir.dir("vendor")) {   // third-party code
 				// viz-global.js is historically loaded from the root
@@ -1211,6 +1211,7 @@ tasks.register("npmPackage") {
 			"viz-global.js",
 			"emoji.js",
 			"jlatexmath.js",
+			"jlatexmath-greek.js",
 			"openiconic.js",
 			"sprites.js",
 			"themes.js",
@@ -1252,6 +1253,7 @@ tasks.register("npmPackage") {
 			    "./viz-global.js": "./viz-global.js",
 			    "./emoji.js": "./emoji.js",
 			    "./jlatexmath.js": "./jlatexmath.js",
+			    "./jlatexmath-greek.js": "./jlatexmath-greek.js",
 			    "./openiconic.js": "./openiconic.js",
 			    "./sprites.js": "./sprites.js",
 			    "./themes.js": "./themes.js",
@@ -1262,6 +1264,7 @@ tasks.register("npmPackage") {
 			    "viz-global.js",
 			    "emoji.js",
 			    "jlatexmath.js",
+			    "jlatexmath-greek.js",
 			    "openiconic.js",
 			    "sprites.js",
 			    "themes.js",
@@ -1301,7 +1304,7 @@ tasks.register("npmPackage") {
 			  },
 			  "author": "Arnaud Roques",
 			  "license": "GPL-3.0-or-later",
-			  "sideEffects": ["./viz-global.js", "./emoji.js", "./jlatexmath.js", "./openiconic.js", "./sprites.js", "./themes.js"]
+			  "sideEffects": ["./viz-global.js", "./emoji.js", "./jlatexmath.js", "./jlatexmath-greek.js", "./openiconic.js", "./sprites.js", "./themes.js"]
 			}
 		""".trimIndent()
 		file("$pkgDir/package.json").writeText(packageJson + "\n")
