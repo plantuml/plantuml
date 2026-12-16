@@ -1,0 +1,18 @@
+---
+output: svg
+issue: 2644
+---
+@startuml
+' #2644: the arrows have to meet the container in the middle of the side they cross.
+' Vega runs under FORCE_SMETANA and this fix lives in the graphviz path (SvekEdge), so
+' the fixture locks the smetana leg only — the dot proof is the nonreg test.
+cloud "Kafka Cluster" as KAFKA
+rectangle "Flink Jobs" as FLINK {
+  rectangle "Session Windowing"
+  rectangle "Fraud Detection"
+}
+rectangle "Output" as OUT
+
+KAFKA --> FLINK : events
+FLINK --> OUT : results
+@enduml

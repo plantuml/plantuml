@@ -722,6 +722,8 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 		}
 		dotPath = dotPath.simulateCompound(lhead == null ? null : lhead.getRectangleArea(),
 				ltail == null ? null : ltail.getRectangleArea());
+		dotPath = centerOnContainerSide(dotPath, lhead, true);
+		dotPath = centerOnContainerSide(dotPath, ltail, false);
 
 		final SvgResult lineSvg = fullSvg.substring(end);
 		PointListIterator pointListIterator = null;
@@ -1304,6 +1306,56 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 
 	public boolean hasEntryPoint() {
 		return link.hasEntryPoint();
+	}
+
+	/**
+	 * The path into a container is clipped where it meets the container border, so the
+	 * arrow lands wherever the graphviz anchor of that container happens to sit — on the
+	 * issue #2644 repro, 182px away from the middle of the top edge. Sliding the contact
+	 * along the side it already crosses puts it in the middle of that side, where the
+	 * arrow is expected to meet the container.
+	 */
+	private DotPath centerOnContainerSide(DotPath path, Cluster cluster, boolean isEnd) {
+		if (cluster == null)
+			return path;
+		final RectangleArea rect = cluster.getRectangleArea();
+		if (rect == null)
+			return path;
+		final XPoint2D p = isEnd ? path.getEndPoint() : path.getStartPoint();
+		if (p.getX() < rect.getMinX() - 1 || p.getX() > rect.getMaxX() + 1 || p.getY() < rect.getMinY() - 1
+				|| p.getY() > rect.getMaxY() + 1)
+			return path;
+		final double dist = Math.min(Math.min(Math.abs(p.getX() - rect.getMinX()), Math.abs(p.getX() - rect.getMaxX())),
+				Math.min(Math.abs(p.getY() - rect.getMinY()), Math.abs(p.getY() - rect.getMaxY())));
+		if (dist > 1)
+			return path;
+		final Side side = rect.getClosestSide(p);
+		double tx = p.getX();
+		double ty = p.getY();
+		if (side == Side.NORTH) {
+			tx = (rect.getMinX() + rect.getMaxX()) / 2;
+			ty = rect.getMinY();
+		} else if (side == Side.SOUTH) {
+			tx = (rect.getMinX() + rect.getMaxX()) / 2;
+			ty = rect.getMaxY();
+		} else if (side == Side.WEST) {
+			tx = rect.getMinX();
+			ty = (rect.getMinY() + rect.getMaxY()) / 2;
+		} else if (side == Side.EAST) {
+			tx = rect.getMaxX();
+			ty = (rect.getMinY() + rect.getMaxY()) / 2;
+		}
+		if (tx == p.getX() && ty == p.getY())
+			return path;
+		final XPoint2D target = cluster.nextBorderContact(side, rect, new XPoint2D(tx, ty));
+		if (target.getX() == p.getX() && target.getY() == p.getY())
+			return path;
+		final UTranslate move = new UTranslate(target.getX() - p.getX(), target.getY() - p.getY());
+		if (isEnd)
+			path.moveEndPoint(move);
+		else
+			path.moveStartPoint(move);
+		return path;
 	}
 
 	public void setProjectionCluster(Cluster cluster) {
