@@ -9,7 +9,7 @@ GitHub that have been fixed.
 See the [Vega README](../README.md) for the test harness and execution notes.
 
 T01 to T15 follow the sections of the documentation page, in order. T16 keeps the diagrams of closed issues, T17 the
-error messages. Every test is rendered as SVG only: the current implementation has no text rendering of its own
+error messages and the warnings. Every test is rendered as SVG only: the current implementation has no text rendering of its own
 (`-tutxt` falls back to the generic text output, which only places the labels), so no `.utxt`/`.atxt` reference is
 recorded yet.
 
@@ -33,7 +33,7 @@ recorded yet.
 | T14 | Global style |
 | T15 | Every shape |
 | T16 | Closed issues |
-| T17 | Errors |
+| T17 | Errors and warnings |
 
 File names follow `Tnn.xx-<group>-<slug>.puml`; all files are flat in this directory.
 
@@ -104,6 +104,8 @@ File names follow `Tnn.xx-<group>-<slug>.puml`; all files are flat in this direc
 | T17 — Errors | T17.01 | `T17.01-error-startuml.puml` | `nwdiag {` under `@startuml` asks for `@startnwdiag` | [#2603](https://github.com/plantuml/plantuml/issues/2603) |
 |  | T17.02 | `T17.02-error-network-in-group.puml` | A network cannot be opened in a group |
 |  | T17.03 | `T17.03-error-nested-network.puml` | A network cannot be nested |
+|  | T17.04 | `T17.04-warning-unknown-attribute.puml` | Unknown attributes of a node and of a group: a warning with the line and the known attributes, the diagram is drawn | [#1223](https://github.com/plantuml/plantuml/issues/1223) |
+|  | T17.05 | `T17.05-warning-attribute-outside.puml` | An attribute outside any network or group: a warning (it used to throw a `NullPointerException`) |
 
 ## Notes
 
@@ -117,6 +119,6 @@ File names follow `Tnn.xx-<group>-<slug>.puml`; all files are flat in this direc
 >  [#2220](https://github.com/plantuml/plantuml/issues/2220) an element in two groups,
 >  [#2217](https://github.com/plantuml/plantuml/issues/2217)/[#2218](https://github.com/plantuml/plantuml/issues/2218)
 >  labels on links, [#1749](https://github.com/plantuml/plantuml/issues/1749) peer links to the left or right,
->  [#1752](https://github.com/plantuml/plantuml/issues/1752) address on a peer link,
->  [#1223](https://github.com/plantuml/plantuml/issues/1223) unknown attributes ignored...) have no test here yet: a
->  test would only freeze today's error or silence.
+>  [#1752](https://github.com/plantuml/plantuml/issues/1752) address on a peer link...) have no test here yet: a
+>  test would only freeze today's error or silence. [#1223](https://github.com/plantuml/plantuml/issues/1223)
+>  (unknown attributes) is T17.04: a warning for now.

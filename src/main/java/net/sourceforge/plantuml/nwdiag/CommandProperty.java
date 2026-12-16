@@ -73,7 +73,7 @@ public class CommandProperty extends SingleLineCommand2<NwDiagram> {
 
 	@Override
 	protected CommandExecutionResult executeArg(NwDiagram diagram, LineLocation location, RegexResult arg, ParserPass currentPass) {
-		return diagram.setProperty(arg.get("NAME", 0), arg.get("VALUE", 0));
+		return diagram.setProperty(arg.get("NAME", 0), arg.get("VALUE", 0), location);
 	}
 
 	@Override

@@ -1,0 +1,18 @@
+---
+output: svg
+expected-description: (Nwdiag)
+---
+@startnwdiag
+nwdiag {
+  network dmz {
+    address = "210.x.x.x/24"
+    web01 [adress = "210.x.x.1"];
+    web02 [address = "210.x.x.2", colour = "#ffaaaa", shape = cloud];
+  }
+  group {
+    width = full;
+    web01;
+    web02;
+  }
+}
+@endnwdiag

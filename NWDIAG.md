@@ -112,12 +112,12 @@ Open, and where they land in the plan of section 5:
 
 | Issue | Request | Step |
 |-------|---------|------|
-| [#2038](https://github.com/plantuml/plantuml/issues/2038) | Nodes on both sides of the bus ("opposite" or "alternate" arrangement), centered nodes | 2 (levels above the bus), 6 (the option) |
-| [#1223](https://github.com/plantuml/plantuml/issues/1223) | Unknown attributes should be an error | 1 (attribute table) |
+| [#2038](https://github.com/plantuml/plantuml/issues/2038) | Nodes on both sides of the bus ("opposite" or "alternate" arrangement), centered nodes | 2 (levels above the bus), 6 (the option, `arrangement = alternate`) |
+| [#1223](https://github.com/plantuml/plantuml/issues/1223) | Unknown attributes should be an error | 1 (attribute table; a warning for now) |
 | [#1752](https://github.com/plantuml/plantuml/issues/1752) | Address on a peer link | 6 |
 | [#2217](https://github.com/plantuml/plantuml/issues/2217), [#2218](https://github.com/plantuml/plantuml/issues/2218) | Labels on links | 6 |
 | [#1221](https://github.com/plantuml/plantuml/issues/1221) | Nested groups | 6 |
-| [#2220](https://github.com/plantuml/plantuml/issues/2220) | A node in two groups | 6 (nested: yes; crossing groups: a clear error) |
+| [#2220](https://github.com/plantuml/plantuml/issues/2220) | A node in two groups | 6 (nested: yes; crossing groups: laid out when possible, else a clear error) |
 | [#1964](https://github.com/plantuml/plantuml/issues/1964) | Line color per network | 6 (stereotypes) |
 | [#1640](https://github.com/plantuml/plantuml/issues/1640), [#2033](https://github.com/plantuml/plantuml/issues/2033) | `HorizontalAlignment` from the style | 4 |
 | [#1749](https://github.com/plantuml/plantuml/issues/1749) | Peer link to the left or right | later |
@@ -165,7 +165,8 @@ Parsing only records facts; no statement creates layout structures.
 - `NwGroup`: description, color, members, and its parent group (a tree).
 - `NwAttributes`: the table of the known attributes per kind (network, node, group,
   link). An unknown one is reported with its line (#1223), with the list of the
-  known ones.
+  known ones: a warning for now (section 7), so that a diagram with a typo still
+  draws.
 
 The statements keep one order-related meaning only: the **order of the slots**,
 where a slot is a network or a peer link, in declaration order. That is all the
@@ -201,9 +202,9 @@ Network ════╪═══════════╪═══════
          ╰─────╯   └────────┘   └────┘    └───────────┘
 ```
 
-It stays an option (an attribute of the network, or a style property): on a
-diagram with several networks, a node above a bus sits in the band of the network
-before it, which reads less well.
+It stays an option, an attribute of the network (`arrangement = alternate`, section
+7): on a diagram with several networks, a node above a bus sits in the band of the
+network before it, which reads less well.
 
 **Columns.** A node occupies its column over its span: from its own level to the
 lowest bus it joins. Two spans can share a column when one ends on the bus where the
@@ -433,8 +434,8 @@ does not close a door.
   `web1 -- db1 : retrieve token` (#2218); labels at both ends `"1" a -- b "443"`
   (#2217).
 - Nested groups (#1221). A node in two groups (#2220) when one group contains the
-  other; two groups that only overlap cannot be drawn as rectangles in a column
-  layout, so they get an error that says so.
+  other; two groups that only overlap are laid out when the members of each group
+  can be made contiguous, and get an error that says so otherwise.
 - Stereotypes on networks, nodes and groups, for the style:
   `network dmz <<public>> {` then `.public { LineColor ... }` (#1964, #1224).
 - `HorizontalAlignment` read from the style for network names, addresses and node
@@ -448,9 +449,17 @@ The new code lives next to the old one until it draws every Vega example at leas
 as well; each step is one commit, checked against the whole Vega suite.
 
 0. **Vega test plan** (done): `vega/nwdiag/`, SVG references of today's rendering.
-1. **Model and attribute table.** `nwdiag.model`, built by the commands, with
-   unknown attributes reported. The old structures are still built as before, so
-   the SVGs do not move. The T17 tests gain a case for #1223.
+   Completed later with the examples the documentation page gained since (T12.09 to
+   T12.16, T14.03, T15.06, T15.07).
+1. **Model and attribute table** (done). `nwdiag.model`: `NwNode`, `NwNetwork` and
+   its `NwAttachment`s, `NwPeerLink`, `NwGroup`, built by `NwModelBuilder` from the
+   commands (`NwDiagram.getModel()`), next to the old structures, so the SVGs do not
+   move. `NwAttributes` holds the known attributes per kind; an unknown one is a
+   warning that gives its line and the known ones (T17.04). The names in brackets
+   are case sensitive, as the old code reads them (`Shape` was silently dropped, it
+   is now reported); the `key = value` lines are not, as before. An attribute outside
+   any network or group, which threw a `NullPointerException` for `description`, is
+   a warning too (T17.05). `NwModelTest` checks the facts the model records.
 2. **Layout** (`nwdiag.layout`): levels, columns, first-fit then the crossing pass,
    with unit tests on the abstract layout (levels and columns of T01 to T16, the
    #2038 case).
@@ -458,14 +467,12 @@ as well; each step is one commit, checked against the whole Vega suite.
    `NwDiagram.exportTxt()`. `-tutxt`/`-tatxt` were useless, so nothing can regress:
    add `utxt, atxt` to the `output:` of the T01 to T16 tests (the error tests stay
    SVG only), as chart did with its T18 to T23.
-4. **Pixel renderer** on the same geometry, behind a pragma (for instance
-   `!pragma nwdiag v2`). A copy of the T01 to T16 tests under the pragma shows both
-   renderings side by side in Vega; addresses beside the line, labels next to their
-   bus, groups as wide as their label, the hexagon drawn.
-5. **Switch.** The new renderer becomes the default, `!pragma nwdiag legacy` keeps
-   the old one for a few releases, the SVG references are regenerated and reviewed
-   one by one, then the old classes go (`next/*`, `VerticalLine`, most of
-   `NwDiagram`, `NServer`).
+4. **Pixel renderer** on the same geometry: addresses beside the line, labels next
+   to their bus, groups as wide as their label, the hexagon drawn. No pragma (section
+   7): it replaces the old renderer at once, and the SVG references of T01 to T17
+   are regenerated and reviewed one by one in the same commit.
+5. **Clean-up.** The old classes go (`next/*`, `VerticalLine`, most of `NwDiagram`,
+   `NServer`), and the commands only feed the model.
 6. **Features**: peer link attributes and labels, nested groups, stereotypes,
    alignment, then sideways peer links and routes.
 
@@ -486,16 +493,20 @@ the 49 Vega files that draw a diagram (T17 are errors):
   columns; "alternate", none on 4 columns but harder to read;
 - the renderings of section 4 come from it unchanged.
 
-## 7. Open questions
+## 7. Decisions
+
+The open questions of the first version of this note, and their answers:
 
 1. An unknown attribute (#1223): error, as the issue asks, or a warning for a few
-   releases? An error may break diagrams that carry a typo today.
+   releases? **A warning for now**, with the line and the known attributes.
 2. A node in two groups that only overlap (#2220): error, or try to lay them out
-   (it works only when the members of each group can be made contiguous)?
+   (it works only when the members of each group can be made contiguous)? **Try**;
+   an error only when it cannot be done.
 3. The column order may change on a diagram that has crossings today, and inside a
    row that holds a group (T03.02); a node named before any network no longer
-   floats above the first one. Acceptable at step 5?
-4. The name of the pragma, and how long the legacy renderer stays.
-5. UTXT bus: `═` (proposed, reads as a bus and keeps `─` for the boxes) or `━`?
-6. #2038: the "alternate" arrangement as an attribute of the network
-   (`arrangement = alternate`) or as a style property?
+   floats above the first one, it hangs from its first network. **Acceptable.**
+4. The name of the pragma, and how long the legacy renderer stays. **No pragma**:
+   the new renderer replaces the old one directly (steps 4 and 5).
+5. UTXT bus: `═` or `━`? **`═`**, which reads as a bus and keeps `─` for the boxes.
+6. #2038: the "alternate" arrangement as an attribute of the network or as a style
+   property? **An attribute of the network**, `arrangement = alternate`.

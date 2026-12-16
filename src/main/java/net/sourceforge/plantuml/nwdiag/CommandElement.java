@@ -69,7 +69,7 @@ public class CommandElement extends SingleLineCommand2<NwDiagram> {
 
 	@Override
 	protected CommandExecutionResult executeArg(NwDiagram diagram, LineLocation location, RegexResult arg, ParserPass currentPass) {
-		return diagram.addElement(arg.get("NAME", 0), arg.get("DEFINITION", 1));
+		return diagram.addElement(arg.get("NAME", 0), arg.get("DEFINITION", 1), location);
 	}
 
 }

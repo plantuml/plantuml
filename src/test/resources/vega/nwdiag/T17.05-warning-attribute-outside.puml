@@ -1,0 +1,12 @@
+---
+output: svg
+expected-description: (Nwdiag)
+---
+@startnwdiag
+nwdiag {
+  description = "outside";
+  network dmz {
+    web01;
+  }
+}
+@endnwdiag

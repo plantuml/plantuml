@@ -35,12 +35,9 @@
 package net.sourceforge.plantuml.nwdiag;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import net.sourceforge.plantuml.FileFormatOption;
 import net.sourceforge.plantuml.TitledDiagram;
@@ -66,6 +63,9 @@ import net.sourceforge.plantuml.nwdiag.core.NServer;
 import net.sourceforge.plantuml.nwdiag.core.NStackable;
 import net.sourceforge.plantuml.nwdiag.core.Network;
 import net.sourceforge.plantuml.nwdiag.core.NwGroup;
+import net.sourceforge.plantuml.nwdiag.model.NwAttributes;
+import net.sourceforge.plantuml.nwdiag.model.NwModel;
+import net.sourceforge.plantuml.nwdiag.model.NwModelBuilder;
 import net.sourceforge.plantuml.nwdiag.next.GridTextBlockDecorated;
 import net.sourceforge.plantuml.nwdiag.next.NBar;
 import net.sourceforge.plantuml.nwdiag.next.NPlayField;
@@ -77,6 +77,8 @@ import net.sourceforge.plantuml.style.Style;
 import net.sourceforge.plantuml.style.StyleBuilder;
 import net.sourceforge.plantuml.style.StyleQueries;
 import net.sourceforge.plantuml.style.StyleQuery;
+import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.warning.Warning;
 
 public class NwDiagram extends TitledDiagram {
 
@@ -87,12 +89,33 @@ public class NwDiagram extends TitledDiagram {
 
 	private final NPlayField playField = new NPlayField();
 
+	// The new model, built next to the structures above (see NWDIAG.md, section 5)
+	private final NwModelBuilder modelBuilder = new NwModelBuilder();
+
 	public DiagramDescription getDescription() {
 		return new DiagramDescription("(Nwdiag)");
 	}
 
 	public NwDiagram(UmlSource source, PreprocessingArtifact preprocessing) {
 		super(source, DiagramType.NWDIAG, null, preprocessing);
+	}
+
+	/**
+	 * What the diagram says, as facts, for the layout and the text renderer.
+	 */
+	public NwModel getModel() {
+		return modelBuilder.getModel();
+	}
+
+	private void warn(String[] lines) {
+		if (lines != null)
+			addWarning(new Warning(lines));
+	}
+
+	private static int lineOf(LineLocation location) {
+		if (location == null)
+			return 0;
+		return location.getPosition() + 1;
 	}
 
 	private Network currentNetwork() {
@@ -128,6 +151,7 @@ public class NwDiagram extends TitledDiagram {
 		final NwGroup newGroup = new NwGroup(name);
 		stack.add(0, newGroup);
 		groups.add(newGroup);
+		modelBuilder.openGroup(name);
 		return CommandExecutionResult.ok();
 	}
 
@@ -144,6 +168,7 @@ public class NwDiagram extends TitledDiagram {
 
 		final Network network = createNetwork(name);
 		stack.add(0, network);
+		modelBuilder.openNetwork(name);
 		return CommandExecutionResult.ok();
 	}
 
@@ -163,6 +188,7 @@ public class NwDiagram extends TitledDiagram {
 		if (stack.size() > 0)
 			stack.remove(0);
 
+		modelBuilder.close();
 		return CommandExecutionResult.ok();
 	}
 
@@ -173,6 +199,13 @@ public class NwDiagram extends TitledDiagram {
 	}
 
 	public CommandExecutionResult link(String name1, String name2) {
+		final CommandExecutionResult result = linkLegacy(name1, name2);
+		if (result.isOk())
+			modelBuilder.peerLink(name1, name2);
+		return result;
+	}
+
+	private CommandExecutionResult linkLegacy(String name1, String name2) {
 		NServer server1 = servers.get(name1);
 		if (server1 == null) {
 			if (networks.size() == 0)
@@ -230,8 +263,15 @@ public class NwDiagram extends TitledDiagram {
 		return CommandExecutionResult.ok();
 	}
 
-	public CommandExecutionResult addElement(String name, String definition) {
+	public CommandExecutionResult addElement(String name, String definition, LineLocation location) {
 		final Map<String, String> props = toSet(definition);
+		final CommandExecutionResult result = addElementLegacy(name, props);
+		if (result.isOk())
+			warn(modelBuilder.node(name, props, lineOf(location)));
+		return result;
+	}
+
+	private CommandExecutionResult addElementLegacy(String name, Map<String, String> props) {
 		NServer server = servers.get(name);
 		if (server == null) {
 			server = NServer.create(name, getSkinParam());
@@ -286,21 +326,8 @@ public class NwDiagram extends TitledDiagram {
 		return false;
 	}
 
-	private static final Pattern p = Pattern.compile("\\s*(\\w+)\\s*=\\s*(\"([^\"]*)\"|[^\\s,]+)");
-
 	public static Map<String, String> toSet(String definition) {
-		final Map<String, String> result = new HashMap<String, String>();
-		if (definition == null)
-			return result;
-
-		final Matcher m = p.matcher(definition);
-		while (m.find()) {
-			final String name = m.group(1);
-			final String value = m.group(3) == null ? m.group(2) : m.group(3);
-			result.put(name, value);
-		}
-		return result;
-
+		return NwAttributes.parse(definition);
 	}
 
 	@Override
@@ -430,7 +457,7 @@ public class NwDiagram extends TitledDiagram {
 		return null;
 	}
 
-	public CommandExecutionResult setProperty(String property, String value) {
+	public CommandExecutionResult setProperty(String property, String value, LineLocation location) {
 		if ("address".equalsIgnoreCase(property) && currentNetwork() != null)
 			currentNetwork().setOwnAdress(value);
 
@@ -446,11 +473,12 @@ public class NwDiagram extends TitledDiagram {
 
 		}
 		if ("description".equalsIgnoreCase(property))
-			if (currentGroup() == null)
-				currentNetwork().setDescription(value);
-			else
+			if (currentGroup() != null)
 				currentGroup().setDescription(value);
+			else if (currentNetwork() != null)
+				currentNetwork().setDescription(value);
 
+		warn(modelBuilder.attribute(property, value, lineOf(location)));
 		return CommandExecutionResult.ok();
 	}
 
