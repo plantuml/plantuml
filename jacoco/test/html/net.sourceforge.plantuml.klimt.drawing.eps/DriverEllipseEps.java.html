@@ -43,11 +43,11 @@ import net.sourceforge.plantuml.klimt.shape.UEllipse;
 <span class="fc" id="L43">public class DriverEllipseEps implements UDriver&lt;UEllipse, EpsGraphics&gt; {</span>
 
 	public void draw(UEllipse shape, double x, double y, ColorMapper mapper, UParam param, EpsGraphics eps) {
-<span class="nc" id="L46">		final double width = shape.getWidth();</span>
-<span class="nc" id="L47">		final double height = shape.getHeight();</span>
+<span class="fc" id="L46">		final double width = shape.getWidth();</span>
+<span class="fc" id="L47">		final double height = shape.getHeight();</span>
 
-<span class="nc" id="L49">		final UClip clip = param.getClip();</span>
-<span class="nc bnc" id="L50" title="All 2 branches missed.">		if (clip != null) {</span>
+<span class="fc" id="L49">		final UClip clip = param.getClip();</span>
+<span class="pc bpc" id="L50" title="1 of 2 branches missed.">		if (clip != null) {</span>
 <span class="nc bnc" id="L51" title="All 2 branches missed.">			if (clip.isInside(x, y) == false) {</span>
 <span class="nc" id="L52">				return;</span>
 			}
@@ -57,21 +57,21 @@ import net.sourceforge.plantuml.klimt.shape.UEllipse;
 		}
 
 		// Shadow
-<span class="nc bnc" id="L60" title="All 2 branches missed.">		if (shape.getDeltaShadow() != 0) {</span>
+<span class="pc bpc" id="L60" title="1 of 2 branches missed.">		if (shape.getDeltaShadow() != 0) {</span>
 <span class="nc" id="L61">			eps.epsEllipseShadow(x + width / 2, y + height / 2, width / 2, height / 2, shape.getDeltaShadow());</span>
 		}
 
-<span class="nc" id="L64">		eps.setFillColor(param.getBackcolor().toColor(mapper));</span>
-<span class="nc" id="L65">		eps.setStrokeColor(param.getColor().toColor(mapper));</span>
-<span class="nc" id="L66">		eps.setStrokeWidth(param.getStroke().getThickness(), param.getStroke().getDashVisible(),</span>
-<span class="nc" id="L67">				param.getStroke().getDashSpace());</span>
+<span class="fc" id="L64">		eps.setFillColor(param.getBackcolor().toColor(mapper));</span>
+<span class="fc" id="L65">		eps.setStrokeColor(param.getColor().toColor(mapper));</span>
+<span class="fc" id="L66">		eps.setStrokeWidth(param.getStroke().getThickness(), param.getStroke().getDashVisible(),</span>
+<span class="fc" id="L67">				param.getStroke().getDashSpace());</span>
 
-<span class="nc bnc" id="L69" title="All 4 branches missed.">		if (shape.getStart() == 0 &amp;&amp; shape.getExtend() == 0) {</span>
-<span class="nc" id="L70">			eps.epsEllipse(x + width / 2, y + height / 2, width / 2, height / 2);</span>
+<span class="pc bpc" id="L69" title="2 of 4 branches missed.">		if (shape.getStart() == 0 &amp;&amp; shape.getExtend() == 0) {</span>
+<span class="fc" id="L70">			eps.epsEllipse(x + width / 2, y + height / 2, width / 2, height / 2);</span>
 		} else {
 <span class="nc" id="L72">			eps.epsEllipse(x + width / 2, y + height / 2, width / 2, height / 2, shape.getStart(), shape.getExtend());</span>
 		}
-<span class="nc" id="L74">	}</span>
+<span class="fc" id="L74">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

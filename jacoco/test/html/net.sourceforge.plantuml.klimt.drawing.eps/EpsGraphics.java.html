@@ -281,17 +281,17 @@ import net.sourceforge.plantuml.version.Version;
 <span class="nc" id="L281">	}</span>
 
 	final public void epsPath(double x, double y, UPath path) {
-<span class="nc" id="L284">		checkCloseDone();</span>
-<span class="nc bnc" id="L285" title="All 2 branches missed.">		if (isNull(fillcolor) == false) {</span>
-<span class="nc" id="L286">			appendColor(fillcolor);</span>
-<span class="nc" id="L287">			append(&quot;newpath&quot;, true);</span>
-<span class="nc bnc" id="L288" title="All 2 branches missed.">			for (USegment seg : path) {</span>
-<span class="nc" id="L289">				final USegmentType type = seg.getSegmentType();</span>
-<span class="nc" id="L290">				final double coord[] = seg.getCoord();</span>
-<span class="nc bnc" id="L291" title="All 2 branches missed.">				if (type == USegmentType.SEG_MOVETO) {</span>
-<span class="nc" id="L292">					movetoNoMacro(coord[0] + x, coord[1] + y);</span>
-<span class="nc bnc" id="L293" title="All 2 branches missed.">				} else if (type == USegmentType.SEG_LINETO) {</span>
-<span class="nc" id="L294">					linetoNoMacro(coord[0] + x, coord[1] + y);</span>
+<span class="fc" id="L284">		checkCloseDone();</span>
+<span class="pc bpc" id="L285" title="1 of 2 branches missed.">		if (isNull(fillcolor) == false) {</span>
+<span class="fc" id="L286">			appendColor(fillcolor);</span>
+<span class="fc" id="L287">			append(&quot;newpath&quot;, true);</span>
+<span class="fc bfc" id="L288" title="All 2 branches covered.">			for (USegment seg : path) {</span>
+<span class="fc" id="L289">				final USegmentType type = seg.getSegmentType();</span>
+<span class="fc" id="L290">				final double coord[] = seg.getCoord();</span>
+<span class="fc bfc" id="L291" title="All 2 branches covered.">				if (type == USegmentType.SEG_MOVETO) {</span>
+<span class="fc" id="L292">					movetoNoMacro(coord[0] + x, coord[1] + y);</span>
+<span class="pc bpc" id="L293" title="1 of 2 branches missed.">				} else if (type == USegmentType.SEG_LINETO) {</span>
+<span class="fc" id="L294">					linetoNoMacro(coord[0] + x, coord[1] + y);</span>
 <span class="nc bnc" id="L295" title="All 2 branches missed.">				} else if (type == USegmentType.SEG_QUADTO) {</span>
 <span class="nc" id="L296">					throw new UnsupportedOperationException();</span>
 <span class="nc bnc" id="L297" title="All 2 branches missed.">				} else if (type == USegmentType.SEG_CUBICTO) {</span>
@@ -303,21 +303,21 @@ import net.sourceforge.plantuml.version.Version;
 				} else {
 <span class="nc" id="L304">					Log.println(&quot;unknown1 &quot; + seg);</span>
 				}
-<span class="nc" id="L306">			}</span>
-<span class="nc" id="L307">			append(&quot;closepath eofill&quot;, true);</span>
+<span class="fc" id="L306">			}</span>
+<span class="fc" id="L307">			append(&quot;closepath eofill&quot;, true);</span>
 		}
 
-<span class="nc bnc" id="L310" title="All 2 branches missed.">		if (isNull(color) == false) {</span>
-<span class="nc" id="L311">			append(strokeWidth + &quot; setlinewidth&quot;, true);</span>
-<span class="nc" id="L312">			appendColor(color);</span>
-<span class="nc" id="L313">			append(&quot;newpath&quot;, true);</span>
-<span class="nc bnc" id="L314" title="All 2 branches missed.">			for (USegment seg : path) {</span>
-<span class="nc" id="L315">				final USegmentType type = seg.getSegmentType();</span>
-<span class="nc" id="L316">				final double coord[] = seg.getCoord();</span>
-<span class="nc bnc" id="L317" title="All 2 branches missed.">				if (type == USegmentType.SEG_MOVETO) {</span>
-<span class="nc" id="L318">					movetoNoMacro(coord[0] + x, coord[1] + y);</span>
-<span class="nc bnc" id="L319" title="All 2 branches missed.">				} else if (type == USegmentType.SEG_LINETO) {</span>
-<span class="nc" id="L320">					linetoNoMacro(coord[0] + x, coord[1] + y);</span>
+<span class="pc bpc" id="L310" title="1 of 2 branches missed.">		if (isNull(color) == false) {</span>
+<span class="fc" id="L311">			append(strokeWidth + &quot; setlinewidth&quot;, true);</span>
+<span class="fc" id="L312">			appendColor(color);</span>
+<span class="fc" id="L313">			append(&quot;newpath&quot;, true);</span>
+<span class="fc bfc" id="L314" title="All 2 branches covered.">			for (USegment seg : path) {</span>
+<span class="fc" id="L315">				final USegmentType type = seg.getSegmentType();</span>
+<span class="fc" id="L316">				final double coord[] = seg.getCoord();</span>
+<span class="fc bfc" id="L317" title="All 2 branches covered.">				if (type == USegmentType.SEG_MOVETO) {</span>
+<span class="fc" id="L318">					movetoNoMacro(coord[0] + x, coord[1] + y);</span>
+<span class="pc bpc" id="L319" title="1 of 2 branches missed.">				} else if (type == USegmentType.SEG_LINETO) {</span>
+<span class="fc" id="L320">					linetoNoMacro(coord[0] + x, coord[1] + y);</span>
 <span class="nc bnc" id="L321" title="All 2 branches missed.">				} else if (type == USegmentType.SEG_QUADTO) {</span>
 <span class="nc" id="L322">					throw new UnsupportedOperationException();</span>
 <span class="nc bnc" id="L323" title="All 2 branches missed.">				} else if (type == USegmentType.SEG_CUBICTO) {</span>
@@ -329,11 +329,11 @@ import net.sourceforge.plantuml.version.Version;
 				} else {
 <span class="nc" id="L330">					Log.println(&quot;unknown2 &quot; + seg);</span>
 				}
-<span class="nc" id="L332">			}</span>
-<span class="nc" id="L333">			append(&quot;stroke&quot;, true);</span>
+<span class="fc" id="L332">			}</span>
+<span class="fc" id="L333">			append(&quot;stroke&quot;, true);</span>
 		}
 
-<span class="nc" id="L336">	}</span>
+<span class="fc" id="L336">	}</span>
 
 	private final boolean isNull(XColor c) {
 <span class="pc bpc" id="L339" title="1 of 4 branches missed.">		return c == null || c.getAlpha() == 0;</span>
@@ -543,33 +543,33 @@ import net.sourceforge.plantuml.version.Version;
 <span class="nc" id="L543">	}</span>
 
 	final public void epsEllipse(double x, double y, double xRadius, double yRadius) {
-<span class="nc" id="L546">		checkCloseDone();</span>
-<span class="nc" id="L547">		ensureVisible(x + xRadius, y + yRadius);</span>
-<span class="nc" id="L548">		double scale = 1;</span>
-<span class="nc bnc" id="L549" title="All 2 branches missed.">		if (xRadius != yRadius) {</span>
+<span class="fc" id="L546">		checkCloseDone();</span>
+<span class="fc" id="L547">		ensureVisible(x + xRadius, y + yRadius);</span>
+<span class="fc" id="L548">		double scale = 1;</span>
+<span class="pc bpc" id="L549" title="1 of 2 branches missed.">		if (xRadius != yRadius) {</span>
 <span class="nc" id="L550">			scale = yRadius / xRadius;</span>
 <span class="nc" id="L551">			append(&quot;gsave&quot;, true);</span>
 <span class="nc" id="L552">			append(&quot;1 &quot; + formatSimple4(scale) + &quot; scale&quot;, true);</span>
 		}
-<span class="nc bnc" id="L554" title="All 2 branches missed.">		if (isNull(fillcolor) == false) {</span>
-<span class="nc" id="L555">			appendColor(fillcolor);</span>
-<span class="nc" id="L556">			append(&quot;newpath&quot;, true);</span>
-<span class="nc" id="L557">			append(format(x) + &quot; &quot; + format(y / scale) + &quot; &quot; + format(xRadius) + &quot; 0 360 arc&quot;, true);</span>
-<span class="nc" id="L558">			append(&quot;closepath eofill&quot;, true);</span>
+<span class="pc bpc" id="L554" title="1 of 2 branches missed.">		if (isNull(fillcolor) == false) {</span>
+<span class="fc" id="L555">			appendColor(fillcolor);</span>
+<span class="fc" id="L556">			append(&quot;newpath&quot;, true);</span>
+<span class="fc" id="L557">			append(format(x) + &quot; &quot; + format(y / scale) + &quot; &quot; + format(xRadius) + &quot; 0 360 arc&quot;, true);</span>
+<span class="fc" id="L558">			append(&quot;closepath eofill&quot;, true);</span>
 		}
 
-<span class="nc bnc" id="L561" title="All 2 branches missed.">		if (isNull(color) == false) {</span>
-<span class="nc" id="L562">			append(strokeWidth + &quot; setlinewidth&quot;, true);</span>
-<span class="nc" id="L563">			appendColor(color);</span>
-<span class="nc" id="L564">			append(&quot;newpath&quot;, true);</span>
-<span class="nc" id="L565">			append(format(x) + &quot; &quot; + format(y / scale) + &quot; &quot; + format(xRadius) + &quot; 0 360 arc&quot;, true);</span>
-<span class="nc" id="L566">			append(&quot;closepath stroke&quot;, true);</span>
+<span class="pc bpc" id="L561" title="1 of 2 branches missed.">		if (isNull(color) == false) {</span>
+<span class="fc" id="L562">			append(strokeWidth + &quot; setlinewidth&quot;, true);</span>
+<span class="fc" id="L563">			appendColor(color);</span>
+<span class="fc" id="L564">			append(&quot;newpath&quot;, true);</span>
+<span class="fc" id="L565">			append(format(x) + &quot; &quot; + format(y / scale) + &quot; &quot; + format(xRadius) + &quot; 0 360 arc&quot;, true);</span>
+<span class="fc" id="L566">			append(&quot;closepath stroke&quot;, true);</span>
 		}
 
-<span class="nc bnc" id="L569" title="All 2 branches missed.">		if (scale != 1)</span>
+<span class="pc bpc" id="L569" title="1 of 2 branches missed.">		if (scale != 1)</span>
 <span class="nc" id="L570">			append(&quot;grestore&quot;, true);</span>
 
-<span class="nc" id="L572">	}</span>
+<span class="fc" id="L572">	}</span>
 
 	final protected void appendColor(XColor c) {
 <span class="pc bpc" id="L575" title="1 of 2 branches missed.">		if (isNull(c))</span>
@@ -614,14 +614,14 @@ import net.sourceforge.plantuml.version.Version;
 <span class="nc" id="L614">	}</span>
 
 	final public void linetoNoMacro(double x1, double y1) {
-<span class="nc" id="L617">		append(format(x1) + &quot; &quot; + format(y1) + &quot; lineto&quot;, true);</span>
-<span class="nc" id="L618">		ensureVisible(x1, y1);</span>
-<span class="nc" id="L619">	}</span>
+<span class="fc" id="L617">		append(format(x1) + &quot; &quot; + format(y1) + &quot; lineto&quot;, true);</span>
+<span class="fc" id="L618">		ensureVisible(x1, y1);</span>
+<span class="fc" id="L619">	}</span>
 
 	final public void movetoNoMacro(double x1, double y1) {
-<span class="nc" id="L622">		append(format(x1) + &quot; &quot; + format(y1) + &quot; moveto&quot;, true);</span>
-<span class="nc" id="L623">		ensureVisible(x1, y1);</span>
-<span class="nc" id="L624">	}</span>
+<span class="fc" id="L622">		append(format(x1) + &quot; &quot; + format(y1) + &quot; moveto&quot;, true);</span>
+<span class="fc" id="L623">		ensureVisible(x1, y1);</span>
+<span class="fc" id="L624">	}</span>
 
 	final public void curvetoNoMacro(double x1, double y1, double x2, double y2, double x3, double y3) {
 <span class="nc" id="L627">		append(format(x1) + &quot; &quot; + format(y1) + &quot; &quot; + format(x2) + &quot; &quot; + format(y2) + &quot; &quot; + format(x3) + &quot; &quot; + format(y3)</span>

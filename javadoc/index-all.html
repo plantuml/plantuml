@@ -14135,6 +14135,8 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/klimt/drawing/tikz/DriverImageTikz.html#draw(net.sourceforge.plantuml.klimt.shape.UImage,double,double,net.sourceforge.plantuml.klimt.color.ColorMapper,net.sourceforge.plantuml.klimt.UParam,net.sourceforge.plantuml.tikz.TikzGraphics)" class="member-name-link">draw(UImage, double, double, ColorMapper, UParam, TikzGraphics)</a> - Method in class net.sourceforge.plantuml.klimt.drawing.tikz.<a href="net/sourceforge/plantuml/klimt/drawing/tikz/DriverImageTikz.html" title="class in net.sourceforge.plantuml.klimt.drawing.tikz">DriverImageTikz</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/klimt/drawing/eps/DriverImageSvgEps.html#draw(net.sourceforge.plantuml.klimt.shape.UImageSvg,double,double,net.sourceforge.plantuml.klimt.color.ColorMapper,net.sourceforge.plantuml.klimt.UParam,net.sourceforge.plantuml.klimt.drawing.eps.EpsGraphics)" class="member-name-link">draw(UImageSvg, double, double, ColorMapper, UParam, EpsGraphics)</a> - Method in class net.sourceforge.plantuml.klimt.drawing.eps.<a href="net/sourceforge/plantuml/klimt/drawing/eps/DriverImageSvgEps.html" title="class in net.sourceforge.plantuml.klimt.drawing.eps">DriverImageSvgEps</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/klimt/drawing/svg/DriverImageSvgSvg.html#draw(net.sourceforge.plantuml.klimt.shape.UImageSvg,double,double,net.sourceforge.plantuml.klimt.color.ColorMapper,net.sourceforge.plantuml.klimt.UParam,net.sourceforge.plantuml.klimt.drawing.svg.SvgGraphics)" class="member-name-link">draw(UImageSvg, double, double, ColorMapper, UParam, SvgGraphics)</a> - Method in class net.sourceforge.plantuml.klimt.drawing.svg.<a href="net/sourceforge/plantuml/klimt/drawing/svg/DriverImageSvgSvg.html" title="class in net.sourceforge.plantuml.klimt.drawing.svg">DriverImageSvgSvg</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/teavm/js/DriverImageSvgJs.html#draw(net.sourceforge.plantuml.klimt.shape.UImageSvg,double,double,net.sourceforge.plantuml.klimt.color.ColorMapper,net.sourceforge.plantuml.klimt.UParam,net.sourceforge.plantuml.teavm.js.SvgGraphicsJs)" class="member-name-link">draw(UImageSvg, double, double, ColorMapper, UParam, SvgGraphicsJs)</a> - Method in class net.sourceforge.plantuml.teavm.js.<a href="net/sourceforge/plantuml/teavm/js/DriverImageSvgJs.html" title="class in net.sourceforge.plantuml.teavm.js">DriverImageSvgJs</a></dt>
@@ -15644,7 +15646,7 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/klimt/drawing/eps/DriverCenteredCharacterEps.html" class="type-name-link" title="class in net.sourceforge.plantuml.klimt.drawing.eps">DriverCenteredCharacterEps</a> - Class in <a href="net/sourceforge/plantuml/klimt/drawing/eps/package-summary.html">net.sourceforge.plantuml.klimt.drawing.eps</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/sourceforge/plantuml/klimt/drawing/eps/DriverCenteredCharacterEps.html#%3Cinit%3E()" class="member-name-link">DriverCenteredCharacterEps()</a> - Constructor for class net.sourceforge.plantuml.klimt.drawing.eps.<a href="net/sourceforge/plantuml/klimt/drawing/eps/DriverCenteredCharacterEps.html" title="class in net.sourceforge.plantuml.klimt.drawing.eps">DriverCenteredCharacterEps</a></dt>
+<dt><a href="net/sourceforge/plantuml/klimt/drawing/eps/DriverCenteredCharacterEps.html#%3Cinit%3E(net.sourceforge.plantuml.klimt.drawing.eps.EpsStrategy)" class="member-name-link">DriverCenteredCharacterEps(EpsStrategy)</a> - Constructor for class net.sourceforge.plantuml.klimt.drawing.eps.<a href="net/sourceforge/plantuml/klimt/drawing/eps/DriverCenteredCharacterEps.html" title="class in net.sourceforge.plantuml.klimt.drawing.eps">DriverCenteredCharacterEps</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/klimt/drawing/g2d/DriverCenteredCharacterG2d.html" class="type-name-link" title="class in net.sourceforge.plantuml.klimt.drawing.g2d">DriverCenteredCharacterG2d</a> - Class in <a href="net/sourceforge/plantuml/klimt/drawing/g2d/package-summary.html">net.sourceforge.plantuml.klimt.drawing.g2d</a></dt>
 <dd>&nbsp;</dd>
@@ -15786,6 +15788,14 @@ loadScripts(document, 'script');</script>
  output, on the device grid.</div>
 </dd>
 <dt><a href="net/sourceforge/plantuml/klimt/drawing/raster/DriverImageRaster.html#%3Cinit%3E(double)" class="member-name-link">DriverImageRaster(double)</a> - Constructor for class net.sourceforge.plantuml.klimt.drawing.raster.<a href="net/sourceforge/plantuml/klimt/drawing/raster/DriverImageRaster.html" title="class in net.sourceforge.plantuml.klimt.drawing.raster">DriverImageRaster</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/klimt/drawing/eps/DriverImageSvgEps.html" class="type-name-link" title="class in net.sourceforge.plantuml.klimt.drawing.eps">DriverImageSvgEps</a> - Class in <a href="net/sourceforge/plantuml/klimt/drawing/eps/package-summary.html">net.sourceforge.plantuml.klimt.drawing.eps</a></dt>
+<dd>
+<div class="block">Draws an SVG image (<code>&lt;img:foo.svg&gt;</code>) as PostScript vectors,
+ by handing the SVG to the sprite parser on a UGraphicEps that writes into the
+ same EpsGraphics.</div>
+</dd>
+<dt><a href="net/sourceforge/plantuml/klimt/drawing/eps/DriverImageSvgEps.html#%3Cinit%3E(net.sourceforge.plantuml.klimt.color.HColor,net.sourceforge.plantuml.klimt.font.StringBounder,net.sourceforge.plantuml.klimt.drawing.eps.EpsStrategy)" class="member-name-link">DriverImageSvgEps(HColor, StringBounder, EpsStrategy)</a> - Constructor for class net.sourceforge.plantuml.klimt.drawing.eps.<a href="net/sourceforge/plantuml/klimt/drawing/eps/DriverImageSvgEps.html" title="class in net.sourceforge.plantuml.klimt.drawing.eps">DriverImageSvgEps</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/teavm/js/DriverImageSvgJs.html" class="type-name-link" title="class in net.sourceforge.plantuml.teavm.js">DriverImageSvgJs</a> - Class in <a href="net/sourceforge/plantuml/teavm/js/package-summary.html">net.sourceforge.plantuml.teavm.js</a></dt>
 <dd>

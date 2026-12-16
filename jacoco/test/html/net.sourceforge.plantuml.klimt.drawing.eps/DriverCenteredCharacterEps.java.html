@@ -39,26 +39,45 @@ import java.awt.font.TextLayout;
 import net.sourceforge.plantuml.klimt.UParam;
 import net.sourceforge.plantuml.klimt.color.ColorMapper;
 import net.sourceforge.plantuml.klimt.drawing.UDriver;
+import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.klimt.font.UFont;
+import net.sourceforge.plantuml.klimt.font.UFontFactory;
 import net.sourceforge.plantuml.klimt.font.UnusedSpace;
 import net.sourceforge.plantuml.klimt.shape.UCenteredCharacter;
 
-<span class="fc" id="L46">public class DriverCenteredCharacterEps implements UDriver&lt;UCenteredCharacter, EpsGraphics&gt; {</span>
-	
+public class DriverCenteredCharacterEps implements UDriver&lt;UCenteredCharacter, EpsGraphics&gt; {
+
+	private final EpsStrategy strategy;
+
+<span class="fc" id="L52">	public DriverCenteredCharacterEps(EpsStrategy strategy) {</span>
+<span class="fc" id="L53">		this.strategy = strategy;</span>
+<span class="fc" id="L54">	}</span>
 
 	public void draw(UCenteredCharacter centeredCharacter, double x, double y, ColorMapper mapper, UParam param,
 			EpsGraphics eps) {
-<span class="nc" id="L51">		final char c = centeredCharacter.getChar();</span>
-<span class="nc" id="L52">		final UFont font = centeredCharacter.getFont();</span>
-<span class="nc" id="L53">		final UnusedSpace unusedSpace = UnusedSpace.getUnusedSpace(font, c);</span>
+<span class="fc" id="L58">		final char c = centeredCharacter.getChar();</span>
 
-<span class="nc" id="L55">		final double xpos = x - unusedSpace.getCenterX() - 0.5;</span>
-<span class="nc" id="L56">		final double ypos = y - unusedSpace.getCenterY() - 0.5;</span>
+		// When the text is written as PostScript text (EPS_TEXT, EPS_DETERMINISTIC),
+		// write the character as text too, as DriverCenteredCharacterSvg does for
+		// SVG_DETERMINISTIC: the outline of the AWT glyph depends on the fonts of the
+		// machine.
+<span class="pc bpc" id="L64" title="1 of 2 branches missed.">		if (strategy == EpsStrategy.WITH_MACRO_AND_TEXT) {</span>
+<span class="fc" id="L65">			eps.setStrokeColor(param.getColor().toColor(mapper));</span>
+<span class="fc" id="L66">			((EpsGraphicsMacroAndText) eps).drawText(String.valueOf(c),</span>
+<span class="fc" id="L67">					FontConfiguration.blackBlueTrue(UFontFactory.monospace(14)), x - 5, y + 5);</span>
+<span class="fc" id="L68">			return;</span>
+		}
 
-<span class="nc" id="L58">		final TextLayout t = font.createTextLayout(&quot;&quot; + c);</span>
-<span class="nc" id="L59">		eps.setStrokeColor(param.getColor().toColor(mapper));</span>
-<span class="nc" id="L60">		DriverTextEps.drawPathIterator(eps, xpos, ypos, t.getOutline(null));</span>
-<span class="nc" id="L61">	}</span>
+<span class="nc" id="L71">		final UFont font = centeredCharacter.getFont();</span>
+<span class="nc" id="L72">		final UnusedSpace unusedSpace = UnusedSpace.getUnusedSpace(font, c);</span>
+
+<span class="nc" id="L74">		final double xpos = x - unusedSpace.getCenterX() - 0.5;</span>
+<span class="nc" id="L75">		final double ypos = y - unusedSpace.getCenterY() - 0.5;</span>
+
+<span class="nc" id="L77">		final TextLayout t = font.createTextLayout(&quot;&quot; + c);</span>
+<span class="nc" id="L78">		eps.setStrokeColor(param.getColor().toColor(mapper));</span>
+<span class="nc" id="L79">		DriverTextEps.drawPathIterator(eps, xpos, ypos, t.getOutline(null));</span>
+<span class="nc" id="L80">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
