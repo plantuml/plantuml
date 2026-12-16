@@ -107,35 +107,35 @@ public class FtileIfDown extends AbstractFtile {
 
 	private FtileIfDown(Ftile thenBlock, Ftile diamond1, Ftile diamond2, Ftile optionalStop,
 			ConditionEndStyle conditionEndStyle, Collection&lt;PositionedNote&gt; notes) {
-<span class="nc" id="L110">		super(thenBlock.skinParam());</span>
-<span class="nc" id="L111">		this.thenBlock = thenBlock;</span>
-<span class="nc" id="L112">		this.diamond1 = diamond1;</span>
-<span class="nc" id="L113">		this.diamond2 = diamond2;</span>
-<span class="nc" id="L114">		this.optionalStop = optionalStop;</span>
-<span class="nc" id="L115">		this.conditionEndStyle = conditionEndStyle;</span>
-<span class="nc bnc" id="L116" title="All 2 branches missed.">		if (notes.size() == 1) {</span>
+<span class="fc" id="L110">		super(thenBlock.skinParam());</span>
+<span class="fc" id="L111">		this.thenBlock = thenBlock;</span>
+<span class="fc" id="L112">		this.diamond1 = diamond1;</span>
+<span class="fc" id="L113">		this.diamond2 = diamond2;</span>
+<span class="fc" id="L114">		this.optionalStop = optionalStop;</span>
+<span class="fc" id="L115">		this.conditionEndStyle = conditionEndStyle;</span>
+<span class="pc bpc" id="L116" title="1 of 2 branches missed.">		if (notes.size() == 1) {</span>
 <span class="nc" id="L117">			final PositionedNote first = notes.iterator().next();</span>
 <span class="nc" id="L118">			this.opale = FtileIfWithDiamonds.createOpale(first, skinParam());</span>
 <span class="nc" id="L119">		} else {</span>
-<span class="nc" id="L120">			this.opale = TextBlockUtils.EMPTY_TEXT_BLOCK;</span>
+<span class="fc" id="L120">			this.opale = TextBlockUtils.EMPTY_TEXT_BLOCK;</span>
 		}
-<span class="nc" id="L122">	}</span>
+<span class="fc" id="L122">	}</span>
 
 	public static Ftile create(Ftile diamond1, Ftile diamond2, Swimlane swimlane, Ftile thenBlock, Rainbow arrowColor,
 			ConditionEndStyle conditionEndStyle, FtileFactory ftileFactory, Ftile optionalStop, Rainbow elseColor,
 			Collection&lt;PositionedNote&gt; notes) {
 
-<span class="nc" id="L128">		elseColor = elseColor.withDefault(arrowColor);</span>
+<span class="fc" id="L128">		elseColor = elseColor.withDefault(arrowColor);</span>
 
-<span class="nc" id="L130">		final FtileIfDown result = new FtileIfDown(thenBlock, diamond1,</span>
-<span class="nc bnc" id="L131" title="All 2 branches missed.">				optionalStop == null ? diamond2 : new FtileEmpty(ftileFactory.skinParam()), optionalStop,</span>
+<span class="fc" id="L130">		final FtileIfDown result = new FtileIfDown(thenBlock, diamond1,</span>
+<span class="pc bpc" id="L131" title="1 of 2 branches missed.">				optionalStop == null ? diamond2 : new FtileEmpty(ftileFactory.skinParam()), optionalStop,</span>
 				conditionEndStyle, notes);
 
-<span class="nc" id="L134">		final List&lt;Connection&gt; conns = new ArrayList&lt;&gt;();</span>
-<span class="nc" id="L135">		conns.add(result.new ConnectionIn(thenBlock.getInLinkRendering().getRainbow(arrowColor)));</span>
-<span class="nc" id="L136">		final boolean hasPointOut1 = thenBlock.calculateDimension(ftileFactory.getStringBounder()).hasPointOut();</span>
-<span class="nc bnc" id="L137" title="All 2 branches missed.">		if (optionalStop == null) {</span>
-<span class="nc bnc" id="L138" title="All 2 branches missed.">			if (hasPointOut1) {</span>
+<span class="fc" id="L134">		final List&lt;Connection&gt; conns = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L135">		conns.add(result.new ConnectionIn(thenBlock.getInLinkRendering().getRainbow(arrowColor)));</span>
+<span class="fc" id="L136">		final boolean hasPointOut1 = thenBlock.calculateDimension(ftileFactory.getStringBounder()).hasPointOut();</span>
+<span class="pc bpc" id="L137" title="1 of 2 branches missed.">		if (optionalStop == null) {</span>
+<span class="pc bpc" id="L138" title="1 of 2 branches missed.">			if (hasPointOut1) {</span>
 <span class="nc bnc" id="L139" title="All 2 branches missed.">				if (conditionEndStyle == ConditionEndStyle.DIAMOND) {</span>
 <span class="nc bnc" id="L140" title="All 4 branches missed.">					if (swimlane != null &amp;&amp; swimlane.isSmallerThanAllOthers(thenBlock.getSwimlanes())) {</span>
 <span class="nc" id="L141">						conns.add(result.new ConnectionElse1(elseColor));</span>
@@ -149,13 +149,13 @@ public class FtileIfDown extends AbstractFtile {
 <span class="nc" id="L149">					conns.add(result.new ConnectionHline(elseColor));</span>
 				}
 			} else {
-<span class="nc" id="L152">				conns.add(result.new ConnectionElseNoDiamond(elseColor));</span>
+<span class="fc" id="L152">				conns.add(result.new ConnectionElseNoDiamond(elseColor));</span>
 			}
 		} else {
 <span class="nc" id="L155">			conns.add(result.new ConnectionHorizontal(elseColor));</span>
 		}
-<span class="nc" id="L157">		conns.add(result.new ConnectionOut(thenBlock.getOutLinkRendering().getRainbow(arrowColor)));</span>
-<span class="nc" id="L158">		return FtileUtils.addConnection(result, conns);</span>
+<span class="fc" id="L157">		conns.add(result.new ConnectionOut(thenBlock.getOutLinkRendering().getRainbow(arrowColor)));</span>
+<span class="fc" id="L158">		return FtileUtils.addConnection(result, conns);</span>
 	}
 
 	class ConnectionHorizontal extends AbstractConnection {
@@ -196,30 +196,30 @@ public class FtileIfDown extends AbstractFtile {
 	class ConnectionIn extends AbstractConnection implements ConnectionTranslatable {
 		private final Rainbow arrowColor;
 
-<span class="nc" id="L199">		public ConnectionIn(Rainbow arrowColor) {</span>
-<span class="nc" id="L200">			super(diamond1, thenBlock);</span>
-<span class="nc" id="L201">			this.arrowColor = arrowColor;</span>
-<span class="nc" id="L202">		}</span>
+<span class="fc" id="L199">		public ConnectionIn(Rainbow arrowColor) {</span>
+<span class="fc" id="L200">			super(diamond1, thenBlock);</span>
+<span class="fc" id="L201">			this.arrowColor = arrowColor;</span>
+<span class="fc" id="L202">		}</span>
 
 		private XPoint2D getP1(final StringBounder stringBounder) {
-<span class="nc" id="L205">			return getTranslateDiamond1(stringBounder)</span>
-<span class="nc" id="L206">					.getTranslated(getFtile1().calculateDimension(stringBounder).getPointOut());</span>
+<span class="fc" id="L205">			return getTranslateDiamond1(stringBounder)</span>
+<span class="fc" id="L206">					.getTranslated(getFtile1().calculateDimension(stringBounder).getPointOut());</span>
 		}
 
 		private XPoint2D getP2(final StringBounder stringBounder) {
-<span class="nc" id="L210">			return getTranslateForThen(stringBounder)</span>
-<span class="nc" id="L211">					.getTranslated(getFtile2().calculateDimension(stringBounder).getPointIn());</span>
+<span class="fc" id="L210">			return getTranslateForThen(stringBounder)</span>
+<span class="fc" id="L211">					.getTranslated(getFtile2().calculateDimension(stringBounder).getPointIn());</span>
 		}
 
 		public void drawU(UGraphic ug) {
-<span class="nc" id="L215">			final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L215">			final StringBounder stringBounder = ug.getStringBounder();</span>
 
-<span class="nc" id="L217">			final Snake snake = Snake.create(skinParam(), arrowColor, skinParam().arrows().asToDown());</span>
-<span class="nc" id="L218">			snake.addPoint(getP1(stringBounder));</span>
-<span class="nc" id="L219">			snake.addPoint(getP2(stringBounder));</span>
+<span class="fc" id="L217">			final Snake snake = Snake.create(skinParam(), arrowColor, skinParam().arrows().asToDown());</span>
+<span class="fc" id="L218">			snake.addPoint(getP1(stringBounder));</span>
+<span class="fc" id="L219">			snake.addPoint(getP2(stringBounder));</span>
 
-<span class="nc" id="L221">			ug.draw(snake);</span>
-<span class="nc" id="L222">		}</span>
+<span class="fc" id="L221">			ug.draw(snake);</span>
+<span class="fc" id="L222">		}</span>
 
 		@Override
 		public void drawTranslate(UGraphic ug, UTranslate translate1, UTranslate translate2) {
@@ -241,10 +241,10 @@ public class FtileIfDown extends AbstractFtile {
 	class ConnectionOut extends AbstractConnection implements ConnectionTranslatable {
 		private final Rainbow arrowColor;
 
-<span class="nc" id="L244">		public ConnectionOut(Rainbow arrowColor) {</span>
-<span class="nc" id="L245">			super(thenBlock, diamond2);</span>
-<span class="nc" id="L246">			this.arrowColor = arrowColor;</span>
-<span class="nc" id="L247">		}</span>
+<span class="fc" id="L244">		public ConnectionOut(Rainbow arrowColor) {</span>
+<span class="fc" id="L245">			super(thenBlock, diamond2);</span>
+<span class="fc" id="L246">			this.arrowColor = arrowColor;</span>
+<span class="fc" id="L247">		}</span>
 
 		private XPoint2D getP1(final StringBounder stringBounder) {
 <span class="nc" id="L250">			return getTranslateForThen(stringBounder)</span>
@@ -264,10 +264,10 @@ public class FtileIfDown extends AbstractFtile {
 		}
 
 		public void drawU(UGraphic ug) {
-<span class="nc" id="L267">			final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L267">			final StringBounder stringBounder = ug.getStringBounder();</span>
 
-<span class="nc bnc" id="L269" title="All 2 branches missed.">			if (getFtile1().calculateDimension(ug.getStringBounder()).hasPointOut() == false)</span>
-<span class="nc" id="L270">				return;</span>
+<span class="pc bpc" id="L269" title="1 of 2 branches missed.">			if (getFtile1().calculateDimension(ug.getStringBounder()).hasPointOut() == false)</span>
+<span class="fc" id="L270">				return;</span>
 
 <span class="nc" id="L272">			final Snake snake = Snake.create(skinParam(), arrowColor, skinParam().arrows().asToDown());</span>
 <span class="nc" id="L273">			snake.addPoint(getP1(stringBounder));</span>
@@ -356,16 +356,16 @@ public class FtileIfDown extends AbstractFtile {
 	class ConnectionElse2 extends AbstractConnection {
 		private final Rainbow endInlinkColor;
 
-<span class="nc" id="L359">		public ConnectionElse2(Rainbow endInlinkColor) {</span>
-<span class="nc" id="L360">			super(diamond1, diamond2);</span>
-<span class="nc" id="L361">			this.endInlinkColor = endInlinkColor;</span>
-<span class="nc" id="L362">		}</span>
+<span class="fc" id="L359">		public ConnectionElse2(Rainbow endInlinkColor) {</span>
+<span class="fc" id="L360">			super(diamond1, diamond2);</span>
+<span class="fc" id="L361">			this.endInlinkColor = endInlinkColor;</span>
+<span class="fc" id="L362">		}</span>
 
 		protected XPoint2D getP1(StringBounder stringBounder) {
-<span class="nc" id="L365">			final FtileGeometry dimDiamond1 = diamond1.calculateDimension(stringBounder);</span>
-<span class="nc" id="L366">			final double x = dimDiamond1.getWidth();</span>
-<span class="nc" id="L367">			final double half = (dimDiamond1.getOutY() - dimDiamond1.getInY()) / 2;</span>
-<span class="nc" id="L368">			return getTranslateDiamond1(stringBounder).getTranslated(new XPoint2D(x, dimDiamond1.getInY() + half));</span>
+<span class="fc" id="L365">			final FtileGeometry dimDiamond1 = diamond1.calculateDimension(stringBounder);</span>
+<span class="fc" id="L366">			final double x = dimDiamond1.getWidth();</span>
+<span class="fc" id="L367">			final double half = (dimDiamond1.getOutY() - dimDiamond1.getInY()) / 2;</span>
+<span class="fc" id="L368">			return getTranslateDiamond1(stringBounder).getTranslated(new XPoint2D(x, dimDiamond1.getInY() + half));</span>
 		}
 
 		protected XPoint2D getP2(final StringBounder stringBounder) {
@@ -376,33 +376,33 @@ public class FtileIfDown extends AbstractFtile {
 		}
 
 		public void drawU(UGraphic ug) {
-<span class="nc" id="L379">			final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L379">			final StringBounder stringBounder = ug.getStringBounder();</span>
 
-<span class="nc" id="L381">			final XPoint2D p1 = getP1(stringBounder);</span>
-<span class="nc bnc" id="L382" title="All 2 branches missed.">			if (calculateDimension(stringBounder).hasPointOut() == false)</span>
+<span class="fc" id="L381">			final XPoint2D p1 = getP1(stringBounder);</span>
+<span class="pc bpc" id="L382" title="1 of 2 branches missed.">			if (calculateDimension(stringBounder).hasPointOut() == false)</span>
 <span class="nc" id="L383">				return;</span>
 
-<span class="nc" id="L385">			final XPoint2D p2 = getP2(stringBounder);</span>
+<span class="fc" id="L385">			final XPoint2D p2 = getP2(stringBounder);</span>
 
-<span class="nc" id="L387">			final double x1 = p1.getX();</span>
-<span class="nc" id="L388">			final double y1 = p1.getY();</span>
-<span class="nc" id="L389">			final double x2 = p2.getX();</span>
-<span class="nc" id="L390">			final double y2 = p2.getY();</span>
+<span class="fc" id="L387">			final double x1 = p1.getX();</span>
+<span class="fc" id="L388">			final double y1 = p1.getY();</span>
+<span class="fc" id="L389">			final double x2 = p2.getX();</span>
+<span class="fc" id="L390">			final double y2 = p2.getY();</span>
 
-<span class="nc" id="L392">			final FtileGeometry thenGeom = thenBlock.calculateDimension(stringBounder);</span>
-<span class="nc" id="L393">			final double xmax = Math.max(x1 + Hexagon.hexagonHalfSize,</span>
-<span class="nc" id="L394">					getTranslateForThen(stringBounder).getDx() + thenGeom.getWidth());</span>
+<span class="fc" id="L392">			final FtileGeometry thenGeom = thenBlock.calculateDimension(stringBounder);</span>
+<span class="fc" id="L393">			final double xmax = Math.max(x1 + Hexagon.hexagonHalfSize,</span>
+<span class="fc" id="L394">					getTranslateForThen(stringBounder).getDx() + thenGeom.getWidth());</span>
 
-<span class="nc" id="L396">			final Snake snake = Snake.create(skinParam(), endInlinkColor, skinParam().arrows().asToLeft())</span>
-<span class="nc" id="L397">					.emphasizeDirection(Direction.DOWN);</span>
-<span class="nc" id="L398">			snake.addPoint(x1, y1);</span>
-<span class="nc" id="L399">			snake.addPoint(xmax, y1);</span>
-<span class="nc" id="L400">			snake.addPoint(xmax, y2);</span>
-<span class="nc" id="L401">			snake.addPoint(x2, y2);</span>
-<span class="nc" id="L402">			ug.apply(new UTranslate(x2, y2 - Hexagon.hexagonHalfSize)).draw(new UEmpty(5, Hexagon.hexagonHalfSize));</span>
-<span class="nc" id="L403">			ug.draw(snake);</span>
+<span class="fc" id="L396">			final Snake snake = Snake.create(skinParam(), endInlinkColor, skinParam().arrows().asToLeft())</span>
+<span class="fc" id="L397">					.emphasizeDirection(Direction.DOWN);</span>
+<span class="fc" id="L398">			snake.addPoint(x1, y1);</span>
+<span class="fc" id="L399">			snake.addPoint(xmax, y1);</span>
+<span class="fc" id="L400">			snake.addPoint(xmax, y2);</span>
+<span class="fc" id="L401">			snake.addPoint(x2, y2);</span>
+<span class="fc" id="L402">			ug.apply(new UTranslate(x2, y2 - Hexagon.hexagonHalfSize)).draw(new UEmpty(5, Hexagon.hexagonHalfSize));</span>
+<span class="fc" id="L403">			ug.draw(snake);</span>
 
-<span class="nc" id="L405">		}</span>
+<span class="fc" id="L405">		}</span>
 
 	}
 
@@ -446,13 +446,13 @@ public class FtileIfDown extends AbstractFtile {
 
 	class ConnectionElseNoDiamond extends ConnectionElse2 {
 
-<span class="nc" id="L449">		public ConnectionElseNoDiamond(Rainbow endInlinkColor) {</span>
-<span class="nc" id="L450">			super(endInlinkColor);</span>
-<span class="nc" id="L451">		}</span>
+<span class="fc" id="L449">		public ConnectionElseNoDiamond(Rainbow endInlinkColor) {</span>
+<span class="fc" id="L450">			super(endInlinkColor);</span>
+<span class="fc" id="L451">		}</span>
 
 		@Override
 		protected XPoint2D getP2(final StringBounder stringBounder) {
-<span class="nc" id="L455">			return calculateDimension(stringBounder).getPointOut();</span>
+<span class="fc" id="L455">			return calculateDimension(stringBounder).getPointOut();</span>
 		}
 
 	}
@@ -522,58 +522,58 @@ public class FtileIfDown extends AbstractFtile {
 	}
 
 	public void drawU(UGraphic ug) {
-<span class="nc" id="L525">		final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L525">		final StringBounder stringBounder = ug.getStringBounder();</span>
 
-<span class="nc bnc" id="L527" title="All 2 branches missed.">		if (TextBlockUtils.isEmpty(opale, stringBounder) == false) {</span>
+<span class="pc bpc" id="L527" title="1 of 2 branches missed.">		if (TextBlockUtils.isEmpty(opale, stringBounder) == false) {</span>
 <span class="nc" id="L528">			final double xOpale = getTranslateDiamond1(stringBounder).getDx()</span>
 <span class="nc" id="L529">					- opale.calculateDimension(stringBounder).getWidth();</span>
 <span class="nc" id="L530">			opale.drawU(ug.apply(UTranslate.dx(xOpale)));</span>
 		}
 
-<span class="nc" id="L533">		ug.apply(getTranslateForThen(stringBounder)).draw(thenBlock);</span>
-<span class="nc" id="L534">		ug.apply(getTranslateDiamond1(stringBounder)).draw(diamond1);</span>
-<span class="nc bnc" id="L535" title="All 2 branches missed.">		if (optionalStop == null)</span>
-<span class="nc" id="L536">			ug.apply(getTranslateDiamond2(stringBounder)).draw(diamond2);</span>
+<span class="fc" id="L533">		ug.apply(getTranslateForThen(stringBounder)).draw(thenBlock);</span>
+<span class="fc" id="L534">		ug.apply(getTranslateDiamond1(stringBounder)).draw(diamond1);</span>
+<span class="pc bpc" id="L535" title="1 of 2 branches missed.">		if (optionalStop == null)</span>
+<span class="fc" id="L536">			ug.apply(getTranslateDiamond2(stringBounder)).draw(diamond2);</span>
 		else
 <span class="nc" id="L538">			ug.apply(getTranslateOptionalStop(stringBounder)).draw(optionalStop);</span>
 
-<span class="nc" id="L540">	}</span>
+<span class="fc" id="L540">	}</span>
 
 	@Override
 	protected FtileGeometry calculateDimensionFtile(StringBounder stringBounder) {
 
-<span class="nc" id="L545">		final XDimension2D dimOpale = opale.calculateDimension(stringBounder);</span>
+<span class="fc" id="L545">		final XDimension2D dimOpale = opale.calculateDimension(stringBounder);</span>
 
-<span class="nc" id="L547">		final FtileGeometry geoDiamond1 = diamond1.calculateDimension(stringBounder);</span>
-<span class="nc" id="L548">		final FtileGeometry geoThen = thenBlock.calculateDimension(stringBounder);</span>
-<span class="nc" id="L549">		final FtileGeometry geoDiamond2 = diamond2.calculateDimension(stringBounder);</span>
-<span class="nc" id="L550">		final FtileGeometry geo = geoDiamond1.appendBottom(geoThen).appendBottom(geoDiamond2);</span>
+<span class="fc" id="L547">		final FtileGeometry geoDiamond1 = diamond1.calculateDimension(stringBounder);</span>
+<span class="fc" id="L548">		final FtileGeometry geoThen = thenBlock.calculateDimension(stringBounder);</span>
+<span class="fc" id="L549">		final FtileGeometry geoDiamond2 = diamond2.calculateDimension(stringBounder);</span>
+<span class="fc" id="L550">		final FtileGeometry geo = geoDiamond1.appendBottom(geoThen).appendBottom(geoDiamond2);</span>
 
-<span class="nc" id="L552">		final double opaleWidth = dimOpale.getWidth();</span>
-<span class="nc" id="L553">		final double opaleHeight = dimOpale.getHeight();</span>
+<span class="fc" id="L552">		final double opaleWidth = dimOpale.getWidth();</span>
+<span class="fc" id="L553">		final double opaleHeight = dimOpale.getHeight();</span>
 
-<span class="nc" id="L555">		final double height = geo.getHeight() + 3 * Hexagon.hexagonHalfSize</span>
-<span class="nc" id="L556">				+ Math.max(Hexagon.hexagonHalfSize * 1, getSouthLabelHeight(stringBounder)) + opaleHeight;</span>
+<span class="fc" id="L555">		final double height = geo.getHeight() + 3 * Hexagon.hexagonHalfSize</span>
+<span class="fc" id="L556">				+ Math.max(Hexagon.hexagonHalfSize * 1, getSouthLabelHeight(stringBounder)) + opaleHeight;</span>
 
-<span class="nc" id="L558">		double supp = 0;</span>
-<span class="nc bnc" id="L559" title="All 2 branches missed.">		if (opaleWidth &gt; geo.getLeft())</span>
+<span class="fc" id="L558">		double supp = 0;</span>
+<span class="pc bpc" id="L559" title="1 of 2 branches missed.">		if (opaleWidth &gt; geo.getLeft())</span>
 <span class="nc" id="L560">			supp = opaleWidth - geo.getLeft();</span>
 
-<span class="nc" id="L562">		double width = supp + geo.getWidth() + Hexagon.hexagonHalfSize;</span>
-<span class="nc bnc" id="L563" title="All 2 branches missed.">		if (optionalStop != null)</span>
+<span class="fc" id="L562">		double width = supp + geo.getWidth() + Hexagon.hexagonHalfSize;</span>
+<span class="pc bpc" id="L563" title="1 of 2 branches missed.">		if (optionalStop != null)</span>
 <span class="nc" id="L564">			width += optionalStop.calculateDimension(stringBounder).getWidth() + getAdditionalWidth(stringBounder);</span>
 
 		final FtileGeometry result;
-<span class="nc bnc" id="L567" title="All 2 branches missed.">		if (supp &gt; 0)</span>
+<span class="pc bpc" id="L567" title="1 of 2 branches missed.">		if (supp &gt; 0)</span>
 <span class="nc" id="L568">			result = new FtileGeometry(width, height, opaleWidth + geoDiamond1.getLeft(),</span>
 <span class="nc" id="L569">					geoDiamond1.getInY() + opaleHeight, height);</span>
 		else
-<span class="nc" id="L571">			result = new FtileGeometry(width, height, geo.getLeft(), geoDiamond1.getInY() + opaleHeight, height);</span>
+<span class="fc" id="L571">			result = new FtileGeometry(width, height, geo.getLeft(), geoDiamond1.getInY() + opaleHeight, height);</span>
 
-<span class="nc bnc" id="L573" title="All 4 branches missed.">		if (geoThen.hasPointOut() == false &amp;&amp; optionalStop != null)</span>
+<span class="pc bpc" id="L573" title="2 of 4 branches missed.">		if (geoThen.hasPointOut() == false &amp;&amp; optionalStop != null)</span>
 <span class="nc" id="L574">			return result.withoutPointOut();</span>
 
-<span class="nc" id="L576">		return result;</span>
+<span class="fc" id="L576">		return result;</span>
 
 	}
 
@@ -585,8 +585,8 @@ public class FtileIfDown extends AbstractFtile {
 	}
 
 	private double getSouthLabelHeight(StringBounder stringBounder) {
-<span class="nc bnc" id="L588" title="All 2 branches missed.">		if (diamond1 instanceof FtileDiamondInside)</span>
-<span class="nc" id="L589">			return ((FtileDiamondInside) diamond1).getSouthLabelHeight(stringBounder);</span>
+<span class="pc bpc" id="L588" title="1 of 2 branches missed.">		if (diamond1 instanceof FtileDiamondInside)</span>
+<span class="fc" id="L589">			return ((FtileDiamondInside) diamond1).getSouthLabelHeight(stringBounder);</span>
 
 <span class="nc bnc" id="L591" title="All 2 branches missed.">		if (diamond1 instanceof FtileDiamond)</span>
 <span class="nc" id="L592">			return ((FtileDiamond) diamond1).getSouthLabelHeight(stringBounder);</span>
@@ -622,27 +622,27 @@ public class FtileIfDown extends AbstractFtile {
 	}
 
 	private UTranslate getTranslateForThen(StringBounder stringBounder) {
-<span class="nc" id="L625">		final FtileGeometry dimDiamond1 = diamond1.calculateDimension(stringBounder);</span>
-<span class="nc" id="L626">		final FtileGeometry dimDiamond2 = diamond2.calculateDimension(stringBounder);</span>
+<span class="fc" id="L625">		final FtileGeometry dimDiamond1 = diamond1.calculateDimension(stringBounder);</span>
+<span class="fc" id="L626">		final FtileGeometry dimDiamond2 = diamond2.calculateDimension(stringBounder);</span>
 
-<span class="nc" id="L628">		final FtileGeometry dimTotal = calculateDimension(stringBounder);</span>
-<span class="nc" id="L629">		final FtileGeometry dimThen = thenBlock.calculateDimension(stringBounder);</span>
+<span class="fc" id="L628">		final FtileGeometry dimTotal = calculateDimension(stringBounder);</span>
+<span class="fc" id="L629">		final FtileGeometry dimThen = thenBlock.calculateDimension(stringBounder);</span>
 
-<span class="nc" id="L631">		final double opaleHeight = opale.calculateDimension(stringBounder).getHeight();</span>
-<span class="nc" id="L632">		final double y = opaleHeight + dimDiamond1.getHeight() + (dimTotal.getHeight() - opaleHeight</span>
-<span class="nc" id="L633">				- dimDiamond1.getHeight() - dimDiamond2.getHeight() - dimThen.getHeight()) / 2;</span>
+<span class="fc" id="L631">		final double opaleHeight = opale.calculateDimension(stringBounder).getHeight();</span>
+<span class="fc" id="L632">		final double y = opaleHeight + dimDiamond1.getHeight() + (dimTotal.getHeight() - opaleHeight</span>
+<span class="fc" id="L633">				- dimDiamond1.getHeight() - dimDiamond2.getHeight() - dimThen.getHeight()) / 2;</span>
 
-<span class="nc" id="L635">		final double x = dimTotal.getLeft() - dimThen.getLeft();</span>
-<span class="nc" id="L636">		return new UTranslate(x, y);</span>
+<span class="fc" id="L635">		final double x = dimTotal.getLeft() - dimThen.getLeft();</span>
+<span class="fc" id="L636">		return new UTranslate(x, y);</span>
 
 	}
 
 	private UTranslate getTranslateDiamond1(StringBounder stringBounder) {
-<span class="nc" id="L641">		final FtileGeometry dimTotal = calculateDimension(stringBounder);</span>
-<span class="nc" id="L642">		final FtileGeometry dimDiamond1 = diamond1.calculateDimension(stringBounder);</span>
-<span class="nc" id="L643">		final double y1 = opale.calculateDimension(stringBounder).getHeight();</span>
-<span class="nc" id="L644">		final double x1 = dimTotal.getLeft() - dimDiamond1.getLeft();</span>
-<span class="nc" id="L645">		return new UTranslate(x1, y1);</span>
+<span class="fc" id="L641">		final FtileGeometry dimTotal = calculateDimension(stringBounder);</span>
+<span class="fc" id="L642">		final FtileGeometry dimDiamond1 = diamond1.calculateDimension(stringBounder);</span>
+<span class="fc" id="L643">		final double y1 = opale.calculateDimension(stringBounder).getHeight();</span>
+<span class="fc" id="L644">		final double x1 = dimTotal.getLeft() - dimDiamond1.getLeft();</span>
+<span class="fc" id="L645">		return new UTranslate(x1, y1);</span>
 	}
 
 	private UTranslate getTranslateOptionalStop(StringBounder stringBounder) {
@@ -657,11 +657,11 @@ public class FtileIfDown extends AbstractFtile {
 	}
 
 	private UTranslate getTranslateDiamond2(StringBounder stringBounder) {
-<span class="nc" id="L660">		final FtileGeometry dimTotal = calculateDimension(stringBounder);</span>
-<span class="nc" id="L661">		final FtileGeometry dimDiamond2 = diamond2.calculateDimension(stringBounder);</span>
-<span class="nc" id="L662">		final double y2 = dimTotal.getHeight() - dimDiamond2.getHeight();</span>
-<span class="nc" id="L663">		final double x2 = dimTotal.getLeft() - dimDiamond2.getLeft();</span>
-<span class="nc" id="L664">		return new UTranslate(x2, y2);</span>
+<span class="fc" id="L660">		final FtileGeometry dimTotal = calculateDimension(stringBounder);</span>
+<span class="fc" id="L661">		final FtileGeometry dimDiamond2 = diamond2.calculateDimension(stringBounder);</span>
+<span class="fc" id="L662">		final double y2 = dimTotal.getHeight() - dimDiamond2.getHeight();</span>
+<span class="fc" id="L663">		final double x2 = dimTotal.getLeft() - dimDiamond2.getLeft();</span>
+<span class="fc" id="L664">		return new UTranslate(x2, y2);</span>
 	}
 
 }

@@ -54,11 +54,11 @@ import net.sourceforge.plantuml.skin.PragmaKey;
 <span class="fc" id="L54">	private static final Map&lt;String, Boolean&gt; isInstalledCache = new ConcurrentHashMap&lt;String, Boolean&gt;();</span>
 
 	public static LatexEngine getSuggestedEngine(Pragma pragma) {
-<span class="nc bnc" id="L57" title="All 2 branches missed.">		if (FORCE_NONE)</span>
+<span class="pc bpc" id="L57" title="1 of 2 branches missed.">		if (FORCE_NONE)</span>
 <span class="nc" id="L58">			return NONE;</span>
 
-<span class="nc" id="L60">		final String value = pragma.getValue(PragmaKey.TEX_SYSTEM);</span>
-<span class="nc bnc" id="L61" title="All 2 branches missed.">		if (value != null) {</span>
+<span class="fc" id="L60">		final String value = pragma.getValue(PragmaKey.TEX_SYSTEM);</span>
+<span class="pc bpc" id="L61" title="1 of 2 branches missed.">		if (value != null) {</span>
 <span class="nc bnc" id="L62" title="All 4 branches missed.">			if (&quot;lualatex&quot;.equalsIgnoreCase(value) &amp;&amp; isInstalled(&quot;lualatex&quot;))</span>
 <span class="nc" id="L63">				return LUALATEX;</span>
 <span class="nc bnc" id="L64" title="All 4 branches missed.">			if (&quot;xelatex&quot;.equalsIgnoreCase(value) &amp;&amp; isInstalled(&quot;xelatex&quot;))</span>
@@ -68,17 +68,17 @@ import net.sourceforge.plantuml.skin.PragmaKey;
 
 <span class="nc" id="L69">			return UNKNOWN_OR_NOT_INSTALLED;</span>
 		}
-<span class="nc bnc" id="L71" title="All 2 branches missed.">		if (isInstalled(&quot;lualatex&quot;))</span>
+<span class="pc bpc" id="L71" title="1 of 2 branches missed.">		if (isInstalled(&quot;lualatex&quot;))</span>
 <span class="nc" id="L72">			return LUALATEX;</span>
-<span class="nc bnc" id="L73" title="All 2 branches missed.">		if (isInstalled(&quot;xelatex&quot;))</span>
+<span class="pc bpc" id="L73" title="1 of 2 branches missed.">		if (isInstalled(&quot;xelatex&quot;))</span>
 <span class="nc" id="L74">			return XELATEX;</span>
 		// Last resort: pdflatex has no native unicode/fontspec support like lualatex
 		// and xelatex, but it is often the only engine present on minimal TeX
 		// installations, so it is worth trying before giving up on LaTeX/TikZ
 		// output entirely.
-<span class="nc bnc" id="L79" title="All 2 branches missed.">		if (isInstalled(&quot;pdflatex&quot;))</span>
+<span class="pc bpc" id="L79" title="1 of 2 branches missed.">		if (isInstalled(&quot;pdflatex&quot;))</span>
 <span class="nc" id="L80">			return PDFLATEX;</span>
-<span class="nc" id="L81">		return NONE;</span>
+<span class="fc" id="L81">		return NONE;</span>
 	}
 
 	public String getCommand() {
@@ -94,7 +94,7 @@ import net.sourceforge.plantuml.skin.PragmaKey;
 	}
 
 	private static boolean isInstalled(String command) {
-<span class="nc" id="L97">		return isInstalledCache.computeIfAbsent(command, LatexEngine::probeInstalled);</span>
+<span class="fc" id="L97">		return isInstalledCache.computeIfAbsent(command, LatexEngine::probeInstalled);</span>
 	}
 
 	private static boolean probeInstalled(String command) {
@@ -104,9 +104,9 @@ import net.sourceforge.plantuml.skin.PragmaKey;
 <span class="nc" id="L104">			drain(process.getInputStream());</span>
 <span class="nc" id="L105">			final int exit = process.waitFor();</span>
 <span class="nc bnc" id="L106" title="All 2 branches missed.">			return exit == 0;</span>
-<span class="nc" id="L107">		} catch (IOException e) {</span>
+<span class="fc" id="L107">		} catch (IOException e) {</span>
 			// &quot;Cannot run program&quot;: binary not on PATH
-<span class="nc" id="L109">			return false;</span>
+<span class="fc" id="L109">			return false;</span>
 <span class="nc" id="L110">		} catch (InterruptedException e) {</span>
 <span class="nc" id="L111">			Thread.currentThread().interrupt();</span>
 <span class="nc" id="L112">			return false;</span>

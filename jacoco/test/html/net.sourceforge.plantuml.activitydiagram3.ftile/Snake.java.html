@@ -297,7 +297,7 @@ public class Snake implements UShape {
 	}
 
 	static public boolean same(XPoint2D pt1, XPoint2D pt2) {
-<span class="fc bfc" id="L300" title="All 2 branches covered.">		return pt1.distance(pt2) &lt; 0.001;</span>
+<span class="fc bfc" id="L300" title="All 2 branches covered.">		return pt1.distance(pt2) &lt; Direction.EPSILON;</span>
 	}
 
 	public Snake merge(Snake other, StringBounder stringBounder) {

@@ -146,8 +146,8 @@ public class ConditionalBuilder {
 			Collection&lt;PositionedNote&gt; notes) {
 <span class="fc" id="L147">		final ConditionalBuilder builder = new ConditionalBuilder(swimlane, backColor, ftileFactory, conditionStyle,</span>
 				conditionEndStyle, branch1, branch2, skinParam, stringBounder, url, styleArrow, styleDiamond, notes);
-<span class="pc bpc" id="L149" title="3 of 4 branches missed.">		if (isEmptyOrOnlySingleStopOrSpot(branch2) &amp;&amp; isEmptyOrOnlySingleStopOrSpot(branch1) == false)</span>
-<span class="nc" id="L150">			return builder.createDown(builder.branch1, builder.branch2);</span>
+<span class="pc bpc" id="L149" title="1 of 4 branches missed.">		if (isEmptyOrOnlySingleStopOrSpot(branch2) &amp;&amp; isEmptyOrOnlySingleStopOrSpot(branch1) == false)</span>
+<span class="fc" id="L150">			return builder.createDown(builder.branch1, builder.branch2);</span>
 
 <span class="pc bpc" id="L152" title="3 of 4 branches missed.">		if (branch1.isEmpty() &amp;&amp; branch2.isOnlySingleStopOrSpot())</span>
 <span class="nc" id="L153">			return builder.createDown(builder.branch1, builder.branch2);</span>
@@ -164,30 +164,30 @@ public class ConditionalBuilder {
 	}
 
 	private static boolean isEmptyOrOnlySingleStopOrSpot(Branch branch) {
-<span class="pc bpc" id="L167" title="2 of 4 branches missed.">		return branch.isEmpty() || branch.isOnlySingleStopOrSpot();</span>
+<span class="pc bpc" id="L167" title="1 of 4 branches missed.">		return branch.isEmpty() || branch.isOnlySingleStopOrSpot();</span>
 	}
 
 	private Ftile createDown(Branch branch1, Branch branch2) {
-<span class="nc" id="L171">		final Ftile tile1 = new FtileMinWidthCentered(branch1.getFtile(), 30);</span>
-<span class="nc" id="L172">		final Ftile tile2 = new FtileMinWidthCentered(branch2.getFtile(), 30);</span>
-<span class="nc" id="L173">		final TextBlock tb1 = getLabelPositive(branch1);</span>
-<span class="nc" id="L174">		final TextBlock tb2 = getLabelPositive(branch2);</span>
-<span class="nc" id="L175">		final Ftile diamond1 = getShape1(false, tb1, tb2);</span>
-<span class="nc" id="L176">		final Ftile diamond2 = getShape2(branch1, branch2, true);</span>
-<span class="nc bnc" id="L177" title="All 2 branches missed.">		if (branch2.isOnlySingleStopOrSpot())</span>
+<span class="fc" id="L171">		final Ftile tile1 = new FtileMinWidthCentered(branch1.getFtile(), 30);</span>
+<span class="fc" id="L172">		final Ftile tile2 = new FtileMinWidthCentered(branch2.getFtile(), 30);</span>
+<span class="fc" id="L173">		final TextBlock tb1 = getLabelPositive(branch1);</span>
+<span class="fc" id="L174">		final TextBlock tb2 = getLabelPositive(branch2);</span>
+<span class="fc" id="L175">		final Ftile diamond1 = getShape1(false, tb1, tb2);</span>
+<span class="fc" id="L176">		final Ftile diamond2 = getShape2(branch1, branch2, true);</span>
+<span class="pc bpc" id="L177" title="1 of 2 branches missed.">		if (branch2.isOnlySingleStopOrSpot())</span>
 <span class="nc" id="L178">			return FtileIfDown.create(diamond1, diamond2, swimlane, FtileUtils.addHorizontalMargin(tile1, 10),</span>
 <span class="nc" id="L179">					arrowColor, conditionEndStyle, ftileFactory, branch2.getFtile(), branch2.getOut(), notes);</span>
 
-<span class="nc bnc" id="L181" title="All 2 branches missed.">		if (branch1.isOnlySingleStopOrSpot())</span>
+<span class="pc bpc" id="L181" title="1 of 2 branches missed.">		if (branch1.isOnlySingleStopOrSpot())</span>
 <span class="nc" id="L182">			return FtileIfDown.create(diamond1, diamond2, swimlane, FtileUtils.addHorizontalMargin(tile2, 10),</span>
 <span class="nc" id="L183">					arrowColor, conditionEndStyle, ftileFactory, branch1.getFtile(), branch1.getOut(), notes);</span>
 
-<span class="nc bnc" id="L185" title="All 2 branches missed.">		if (branch1.isEmpty())</span>
+<span class="pc bpc" id="L185" title="1 of 2 branches missed.">		if (branch1.isEmpty())</span>
 <span class="nc" id="L186">			return FtileIfDown.create(diamond1, diamond2, swimlane, FtileUtils.addHorizontalMargin(tile2, 10),</span>
 					arrowColor, conditionEndStyle, ftileFactory, null, null, notes);
 
-<span class="nc" id="L189">		return FtileIfDown.create(diamond1, diamond2, swimlane, FtileUtils.addHorizontalMargin(tile1, 10), arrowColor,</span>
-<span class="nc" id="L190">				conditionEndStyle, ftileFactory, null, branch2.getOut(), notes);</span>
+<span class="fc" id="L189">		return FtileIfDown.create(diamond1, diamond2, swimlane, FtileUtils.addHorizontalMargin(tile1, 10), arrowColor,</span>
+<span class="fc" id="L190">				conditionEndStyle, ftileFactory, null, branch2.getOut(), notes);</span>
 	}
 
 	private Ftile createNude() {
@@ -249,12 +249,12 @@ public class ConditionalBuilder {
 
 		final Ftile shape1;
 <span class="pc bpc" id="L251" title="1 of 2 branches missed.">		if (conditionStyle == ConditionStyle.INSIDE_HEXAGON) {</span>
-<span class="pc bpc" id="L252" title="1 of 2 branches missed.">			if (eastWest)</span>
+<span class="fc bfc" id="L252" title="All 2 branches covered.">			if (eastWest)</span>
 <span class="fc" id="L253">				shape1 = new FtileDiamondInside(tbTest, tile1.skinParam(), backColor, borderColor, swimlane)</span>
 <span class="fc" id="L254">						.withWestAndEast(tb1, tb2);</span>
 			else
-<span class="nc" id="L256">				shape1 = new FtileDiamondInside(tbTest, tile1.skinParam(), backColor, borderColor, swimlane)</span>
-<span class="nc" id="L257">						.withSouth(tb1).withEast(tb2);</span>
+<span class="fc" id="L256">				shape1 = new FtileDiamondInside(tbTest, tile1.skinParam(), backColor, borderColor, swimlane)</span>
+<span class="fc" id="L257">						.withSouth(tb1).withEast(tb2);</span>
 
 <span class="nc bnc" id="L259" title="All 2 branches missed.">		} else if (conditionStyle == ConditionStyle.EMPTY_DIAMOND) {</span>
 <span class="nc bnc" id="L260" title="All 2 branches missed.">			if (eastWest)</span>
@@ -288,7 +288,7 @@ public class ConditionalBuilder {
 <span class="nc" id="L288">			return new FtileEmpty(tile1.skinParam(), 0, Hexagon.hexagonHalfSize, swimlane);</span>
 
 		// else use default ConditionEndStyle.DIAMOND
-<span class="pc bpc" id="L291" title="1 of 2 branches missed.">		if (hasTwoBranches()) {</span>
+<span class="fc bfc" id="L291" title="All 2 branches covered.">		if (hasTwoBranches()) {</span>
 <span class="fc" id="L292">			final Display out1 = branch1.getFtile().getOutLinkRendering().getDisplay();</span>
 <span class="pc bpc" id="L293" title="1 of 2 branches missed.">			final TextBlock tbout1 = out1 == null ? null</span>
 <span class="fc" id="L294">					: out1.create7(fontArrow, HorizontalAlignment.LEFT, ftileFactory.skinParam(),</span>
@@ -303,13 +303,13 @@ public class ConditionalBuilder {
 <span class="fc" id="L303">			tmp = tmp.withEast(tbout2);</span>
 <span class="fc" id="L304">			shape2 = tmp;</span>
 <span class="fc" id="L305">		} else {</span>
-<span class="nc" id="L306">			shape2 = new FtileEmpty(tile1.skinParam(), 0, Hexagon.hexagonHalfSize / 2, swimlane);</span>
+<span class="fc" id="L306">			shape2 = new FtileEmpty(tile1.skinParam(), 0, Hexagon.hexagonHalfSize / 2, swimlane);</span>
 		}
 <span class="fc" id="L308">		return shape2;</span>
 	}
 
 	public boolean hasTwoBranches() {
-<span class="pc bpc" id="L312" title="1 of 2 branches missed.">		return tile1.calculateDimension(stringBounder).hasPointOut()</span>
+<span class="fc bfc" id="L312" title="All 2 branches covered.">		return tile1.calculateDimension(stringBounder).hasPointOut()</span>
 <span class="pc bpc" id="L313" title="1 of 2 branches missed.">				&amp;&amp; tile2.calculateDimension(stringBounder).hasPointOut();</span>
 	}
 

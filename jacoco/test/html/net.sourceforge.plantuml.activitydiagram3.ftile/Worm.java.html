@@ -292,8 +292,8 @@ public class Worm {
 	}
 
 	private List&lt;Direction&gt; getPatternAt(int i) {
-<span class="nc" id="L295">		return Arrays.asList(getDirectionAtPoint(i), getDirectionAtPoint(i + 1), getDirectionAtPoint(i + 2),</span>
-<span class="nc" id="L296">				getDirectionAtPoint(i + 3));</span>
+<span class="fc" id="L295">		return Arrays.asList(getDirectionAtPoint(i), getDirectionAtPoint(i + 1), getDirectionAtPoint(i + 2),</span>
+<span class="fc" id="L296">				getDirectionAtPoint(i + 3));</span>
 	}
 
 	private boolean isForwardAndBackwardAt(int i) {
@@ -434,11 +434,11 @@ public class Worm {
 	}
 
 	private boolean removePattern7() {
-<span class="pc bpc" id="L437" title="1 of 2 branches missed.">		if (size() &gt; 4) {</span>
-<span class="nc" id="L438">			final int i = 0;</span>
-<span class="nc" id="L439">			final List&lt;Direction&gt; patternAt = getPatternAt(i);</span>
-<span class="nc bnc" id="L440" title="All 2 branches missed.">			if (Arrays.asList(Direction.RIGHT, Direction.DOWN, Direction.LEFT, Direction.DOWN).equals(patternAt)</span>
-<span class="nc bnc" id="L441" title="All 2 branches missed.">					&amp;&amp; getPoint(i + 3).x &gt; getPoint(i).x) {</span>
+<span class="fc bfc" id="L437" title="All 2 branches covered.">		if (size() &gt; 4) {</span>
+<span class="fc" id="L438">			final int i = 0;</span>
+<span class="fc" id="L439">			final List&lt;Direction&gt; patternAt = getPatternAt(i);</span>
+<span class="pc bpc" id="L440" title="1 of 2 branches missed.">			if (Arrays.asList(Direction.RIGHT, Direction.DOWN, Direction.LEFT, Direction.DOWN).equals(patternAt)</span>
+<span class="pc bpc" id="L441" title="1 of 2 branches missed.">					&amp;&amp; getPoint(i + 3).x &gt; getPoint(i).x) {</span>
 <span class="nc" id="L442">				final XPoint2D newPoint = new XPoint2D(getPoint(i + 3).x, getPoint(i).y);</span>
 <span class="nc" id="L443">				points.remove(i + 2);</span>
 <span class="nc" id="L444">				points.remove(i + 1);</span>
@@ -466,11 +466,11 @@ public class Worm {
 	}
 
 	private boolean removePattern3() {
-<span class="pc bpc" id="L469" title="1 of 2 branches missed.">		for (int i = 0; i &lt; size() - 4; i++) {</span>
-<span class="nc" id="L470">			final List&lt;Direction&gt; patternAt = getPatternAt(i);</span>
-<span class="nc bnc" id="L471" title="All 2 branches missed.">			if (Arrays.asList(Direction.DOWN, Direction.RIGHT, Direction.DOWN, Direction.RIGHT).equals(patternAt)</span>
-<span class="nc" id="L472">					|| Arrays.asList(Direction.DOWN, Direction.LEFT, Direction.DOWN, Direction.LEFT)</span>
-<span class="nc bnc" id="L473" title="All 2 branches missed.">							.equals(patternAt)) {</span>
+<span class="fc bfc" id="L469" title="All 2 branches covered.">		for (int i = 0; i &lt; size() - 4; i++) {</span>
+<span class="fc" id="L470">			final List&lt;Direction&gt; patternAt = getPatternAt(i);</span>
+<span class="pc bpc" id="L471" title="1 of 2 branches missed.">			if (Arrays.asList(Direction.DOWN, Direction.RIGHT, Direction.DOWN, Direction.RIGHT).equals(patternAt)</span>
+<span class="fc" id="L472">					|| Arrays.asList(Direction.DOWN, Direction.LEFT, Direction.DOWN, Direction.LEFT)</span>
+<span class="pc bpc" id="L473" title="1 of 2 branches missed.">							.equals(patternAt)) {</span>
 <span class="nc" id="L474">				final XPoint2D newPoint = new XPoint2D(getPoint(i + 1).x, getPoint(i + 3).y);</span>
 <span class="nc" id="L475">				points.remove(i + 3);</span>
 <span class="nc" id="L476">				points.remove(i + 2);</span>
@@ -484,9 +484,9 @@ public class Worm {
 
 	private boolean removePattern4() {
 <span class="fc" id="L486">		final int i = size() - 5;</span>
-<span class="pc bpc" id="L487" title="1 of 2 branches missed.">		if (i &gt;= 0) {</span>
-<span class="nc" id="L488">			final List&lt;Direction&gt; patternAt = getPatternAt(i);</span>
-<span class="nc bnc" id="L489" title="All 2 branches missed.">			if (Arrays.asList(Direction.DOWN, Direction.LEFT, Direction.DOWN, Direction.RIGHT).equals(patternAt)) {</span>
+<span class="fc bfc" id="L487" title="All 2 branches covered.">		if (i &gt;= 0) {</span>
+<span class="fc" id="L488">			final List&lt;Direction&gt; patternAt = getPatternAt(i);</span>
+<span class="pc bpc" id="L489" title="1 of 2 branches missed.">			if (Arrays.asList(Direction.DOWN, Direction.LEFT, Direction.DOWN, Direction.RIGHT).equals(patternAt)) {</span>
 <span class="nc" id="L490">				final XPoint2D p1 = getPoint(i + 1);</span>
 <span class="nc" id="L491">				final XPoint2D p4 = getPoint(i + 4);</span>
 <span class="nc bnc" id="L492" title="All 2 branches missed.">				if (p4.x &gt; p1.x) {</span>
@@ -504,9 +504,9 @@ public class Worm {
 
 	private boolean removePattern5() {
 <span class="fc" id="L506">		final int i = size() - 5;</span>
-<span class="pc bpc" id="L507" title="1 of 2 branches missed.">		if (i &gt;= 0) {</span>
-<span class="nc" id="L508">			final List&lt;Direction&gt; patternAt = getPatternAt(i);</span>
-<span class="nc bnc" id="L509" title="All 2 branches missed.">			if (Arrays.asList(Direction.DOWN, Direction.RIGHT, Direction.DOWN, Direction.LEFT).equals(patternAt)) {</span>
+<span class="fc bfc" id="L507" title="All 2 branches covered.">		if (i &gt;= 0) {</span>
+<span class="fc" id="L508">			final List&lt;Direction&gt; patternAt = getPatternAt(i);</span>
+<span class="pc bpc" id="L509" title="1 of 2 branches missed.">			if (Arrays.asList(Direction.DOWN, Direction.RIGHT, Direction.DOWN, Direction.LEFT).equals(patternAt)) {</span>
 <span class="nc" id="L510">				final XPoint2D p1 = getPoint(i + 1);</span>
 <span class="nc" id="L511">				final XPoint2D p4 = getPoint(i + 4);</span>
 <span class="nc bnc" id="L512" title="All 2 branches missed.">				if (p4.x + 4 &lt; p1.x) {</span>
@@ -533,11 +533,11 @@ public class Worm {
 	}
 
 	private boolean removePattern8() {
-<span class="pc bpc" id="L536" title="1 of 2 branches missed.">		for (int i = 0; i &lt; size() - 4; i++) {</span>
-<span class="nc" id="L537">			final List&lt;Direction&gt; patternAt = getPatternAt(i);</span>
-<span class="nc bnc" id="L538" title="All 2 branches missed.">			if (Arrays.asList(Direction.LEFT, Direction.DOWN, Direction.LEFT, Direction.DOWN).equals(patternAt)</span>
-<span class="nc" id="L539">					|| Arrays.asList(Direction.RIGHT, Direction.DOWN, Direction.RIGHT, Direction.DOWN)</span>
-<span class="nc bnc" id="L540" title="All 2 branches missed.">							.equals(patternAt)) {</span>
+<span class="fc bfc" id="L536" title="All 2 branches covered.">		for (int i = 0; i &lt; size() - 4; i++) {</span>
+<span class="fc" id="L537">			final List&lt;Direction&gt; patternAt = getPatternAt(i);</span>
+<span class="pc bpc" id="L538" title="1 of 2 branches missed.">			if (Arrays.asList(Direction.LEFT, Direction.DOWN, Direction.LEFT, Direction.DOWN).equals(patternAt)</span>
+<span class="fc" id="L539">					|| Arrays.asList(Direction.RIGHT, Direction.DOWN, Direction.RIGHT, Direction.DOWN)</span>
+<span class="pc bpc" id="L540" title="1 of 2 branches missed.">							.equals(patternAt)) {</span>
 <span class="nc" id="L541">				final XPoint2D newPoint = new XPoint2D(getPoint(i + 3).x, getPoint(i + 1).y);</span>
 <span class="nc" id="L542">				points.remove(i + 3);</span>
 <span class="nc" id="L543">				points.remove(i + 2);</span>

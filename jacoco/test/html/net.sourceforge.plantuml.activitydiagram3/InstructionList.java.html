@@ -88,8 +88,8 @@ public class InstructionList extends WithNote implements Instruction, Instructio
 	}
 
 	public boolean isOnlySingleStopOrSpot() {
-<span class="pc bpc" id="L91" title="1 of 2 branches missed.">		if (all.size() != 1)</span>
-<span class="nc" id="L92">			return false;</span>
+<span class="fc bfc" id="L91" title="All 2 branches covered.">		if (all.size() != 1)</span>
+<span class="fc" id="L92">			return false;</span>
 
 <span class="fc" id="L94">		final Instruction last = getLast();</span>
 
@@ -137,7 +137,7 @@ public class InstructionList extends WithNote implements Instruction, Instructio
 <span class="fc bfc" id="L137" title="All 2 branches covered.">		if (all.size() == 0) {</span>
 <span class="fc" id="L138">			Ftile result = new FtileEmpty(factory.skinParam(), defaultSwimlane);</span>
 			// Not a typo, in that case, we decide to decorate the entry link.
-<span class="pc bpc" id="L140" title="1 of 2 branches missed.">			if (outlinkRendering != null)</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">			if (outlinkRendering != null)</span>
 <span class="fc" id="L141">				result = factory.decorateIn(result, outlinkRendering);</span>
 <span class="fc" id="L142">			return result;</span>
 		}

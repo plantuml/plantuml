@@ -189,8 +189,8 @@ public class InstructionIf extends WithNote implements Instruction, InstructionC
 
 	public void endif(LinkRendering nextLinkRenderer, Colors colors) {
 <span class="fc" id="L191">		endifCalled = true;</span>
-<span class="pc bpc" id="L192" title="1 of 2 branches missed.">		if (elseBranch == null)</span>
-<span class="nc" id="L193">			this.elseBranch = new Branch(swimlane, LinkRendering.none(), Display.NULL, null, LinkRendering.none(),</span>
+<span class="fc bfc" id="L192" title="All 2 branches covered.">		if (elseBranch == null)</span>
+<span class="fc" id="L193">			this.elseBranch = new Branch(swimlane, LinkRendering.none(), Display.NULL, null, LinkRendering.none(),</span>
 					stereotype);
 
 <span class="fc" id="L196">		this.elseBranch.setSpecial(nextLinkRenderer, colors);</span>
@@ -221,10 +221,10 @@ public class InstructionIf extends WithNote implements Instruction, InstructionC
 	@Override
 	public boolean addNote(Display note, NotePosition position, NoteType type, Colors colors, Swimlane swimlaneNote,
 			Stereotype stereotype) {
-<span class="nc bnc" id="L224" title="All 4 branches missed.">		if (endifCalled || current.isEmpty())</span>
+<span class="pc bpc" id="L224" title="2 of 4 branches missed.">		if (endifCalled || current.isEmpty())</span>
 <span class="nc" id="L225">			return super.addNote(note, position, type, colors, swimlaneNote, stereotype);</span>
 		else
-<span class="nc" id="L227">			return current.addNote(note, position, type, colors, swimlaneNote, stereotype);</span>
+<span class="fc" id="L227">			return current.addNote(note, position, type, colors, swimlaneNote, stereotype);</span>
 
 	}
 

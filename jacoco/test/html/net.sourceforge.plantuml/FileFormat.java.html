@@ -207,12 +207,12 @@ import net.sourceforge.plantuml.tikz.TikzFontDistortion;
 		}
 		// ::done
 
-<span class="pc bpc" id="L210" title="2 of 8 branches missed.">		switch (this) {</span>
+<span class="pc bpc" id="L210" title="1 of 8 branches missed.">		switch (this) {</span>
 		case LATEX:
 		case LATEX_NO_PREAMBLE:
-<span class="nc" id="L213">			final LatexEngine latexEngine = pragma.getLatexEngine();</span>
-<span class="nc bnc" id="L214" title="All 4 branches missed.">			if (latexEngine == LatexEngine.NONE || latexEngine == LatexEngine.UNKNOWN_OR_NOT_INSTALLED)</span>
-<span class="nc" id="L215">				return new StringBounderFromWidthTable(this);</span>
+<span class="fc" id="L213">			final LatexEngine latexEngine = pragma.getLatexEngine();</span>
+<span class="pc bpc" id="L214" title="3 of 4 branches missed.">			if (latexEngine == LatexEngine.NONE || latexEngine == LatexEngine.UNKNOWN_OR_NOT_INSTALLED)</span>
+<span class="fc" id="L215">				return new StringBounderFromWidthTable(this);</span>
 			try {
 <span class="nc" id="L217">				return new StringBounderTikz(latexEngine, tikzFontDistortion, this);</span>
 <span class="nc" id="L218">			} catch (Throwable e) {</span>

@@ -68,8 +68,8 @@ public class FtileMinWidthCentered extends FtileDecorate {
 	private FtileGeometry calculateDimensionSlow(StringBounder stringBounder) {
 <span class="fc" id="L69">		final FtileGeometry geo = super.calculateDimension(stringBounder);</span>
 <span class="fc" id="L70">		final double left = getPoint2(geo.getLeft(), stringBounder);</span>
-<span class="pc bpc" id="L71" title="1 of 2 branches missed.">		if (geo.hasPointOut() == false) </span>
-<span class="nc" id="L72">			return new FtileGeometry(getDimensionInternal(stringBounder), left, geo.getInY());</span>
+<span class="fc bfc" id="L71" title="All 2 branches covered.">		if (geo.hasPointOut() == false) </span>
+<span class="fc" id="L72">			return new FtileGeometry(getDimensionInternal(stringBounder), left, geo.getInY());</span>
 		
 <span class="fc" id="L74">		return new FtileGeometry(getDimensionInternal(stringBounder), left, geo.getInY(), geo.getOutY());</span>
 	}
