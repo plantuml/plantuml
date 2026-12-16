@@ -1,0 +1,26 @@
+---
+output: svg
+expected-description: (Nwdiag)
+---
+@startnwdiag
+nwdiag {
+  internet [shape = cloud];
+  internet -- router;
+
+  group {
+    color = "pink";
+    app;
+    db;
+  }
+
+  network proxy {
+    router;
+    app;
+  }
+
+  network default {
+    app;
+    db;
+  }
+}
+@endnwdiag

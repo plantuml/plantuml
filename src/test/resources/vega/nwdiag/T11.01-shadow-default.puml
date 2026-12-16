@@ -1,0 +1,13 @@
+---
+output: svg
+expected-description: (Nwdiag)
+---
+@startnwdiag
+nwdiag {
+  network nw {
+    server;
+    internet;
+  }
+  internet [shape = cloud];
+}
+@endnwdiag

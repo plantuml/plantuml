@@ -1,0 +1,17 @@
+---
+output: svg
+expected-description: (Nwdiag)
+---
+@startnwdiag
+nwdiag {
+  network NETWORK_BASE {
+   dev_A [address = "dev.A" ]
+   dev_B [address = "dev.B" ]
+   dev_C [address = "dev.C" ]
+  }
+  network IntNET1 {
+   dev_B [address = "dev.B1" ]
+   dev_M [address = "dev.M1" ]
+  }
+}
+@endnwdiag

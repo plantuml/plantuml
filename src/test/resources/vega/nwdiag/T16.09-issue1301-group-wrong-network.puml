@@ -1,0 +1,17 @@
+---
+output: svg
+expected-description: (Nwdiag)
+---
+@startnwdiag
+nwdiag {
+network net1 {
+thing_1
+}
+network net2 {
+thing_2
+}
+group uniqueNode {
+  thing_1
+}
+}
+@endnwdiag

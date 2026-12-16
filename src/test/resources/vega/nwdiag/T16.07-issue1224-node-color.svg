@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="117px" preserveAspectRatio="none" style="width:201px;height:117px;background:#FFFFFF;" version="1.1" viewBox="0 0 201 117" width="201px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <text fill="#000" font-size="12" textLength="15.375" x="5" y="14.333">nw</text>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="169.35" x="25.375" y="8.5"/>
+    <path d="M55.713,13.5 L55.713,43.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M112.387,13.5 L112.387,43.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M168.725,13.5 L168.725,43.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#ADD8E6" height="32" style="stroke:#181818;stroke-width:0.5;" width="26.675" x="40.375" y="43.5"/>
+    <text fill="#000" font-size="12" x="50.375" y="62.833">a</text>
+    <rect fill="#FAA" height="32" style="stroke:#181818;stroke-width:0.5;" width="26.675" x="97.05" y="43.5"/>
+    <text fill="#000" font-size="12" x="107.05" y="62.833">b</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="26" x="153.725" y="43.5"/>
+    <text fill="#000" font-size="12" x="163.725" y="62.833">c</text>
+  </g>
+</svg>

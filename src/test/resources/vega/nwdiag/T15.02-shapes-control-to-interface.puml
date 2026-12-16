@@ -1,0 +1,18 @@
+---
+output: svg
+expected-description: (Nwdiag)
+---
+@startnwdiag
+nwdiag {
+  network Network {
+    Control     [shape = control]
+    Database    [shape = database]
+    Entity      [shape = entity]
+    File        [shape = file]
+    Folder      [shape = folder]
+    Frame       [shape = frame]
+    Hexagon     [shape = hexagon]
+    Interface   [shape = interface]
+  }
+}
+@endnwdiag

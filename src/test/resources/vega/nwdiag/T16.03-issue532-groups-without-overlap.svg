@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="821px" preserveAspectRatio="none" style="width:175px;height:821px;background:#FFFFFF;" version="1.1" viewBox="0 0 175 821" width="175px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <text fill="#000" font-size="12" x="51.725" y="14.333"> </text>
+    <text fill="#000" font-size="12" x="51.725" y="130.333"> </text>
+    <text fill="#000" font-size="12" textLength="46.725" x="5" y="256.333">scope_A</text>
+    <text fill="#000" font-size="12" textLength="35.4" x="16.325" y="392.333">middle</text>
+    <text fill="#000" font-size="12" textLength="46.725" x="5" y="528.333">scope_B</text>
+    <text fill="#000" font-size="12" x="51.725" y="694.333"> </text>
+    <rect fill="#E7E7E7" height="306" style="stroke:#E7E7E7;stroke-width:1;" width="91.35" x="66.725" y="38.5"/>
+    <text fill="#000" font-size="12" x="71.725" y="47.833">A</text>
+    <rect fill="#E7E7E7" height="356" style="stroke:#E7E7E7;stroke-width:1;" width="74.025" x="75.387" y="416.5"/>
+    <text fill="#000" font-size="12" x="80.387" y="425.833">B</text>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="111.35" x="56.725" y="250.5"/>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="111.35" x="56.725" y="386.5"/>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="111.35" x="56.725" y="522.5"/>
+    <path d="M112.4,77.5 L112.4,124.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M112.4,124.5 L112.4,171.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M110.4,203.5 L110.4,250.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M114.4,255.5 L114.4,297.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M114.4,339.5 L114.4,386.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M110.4,391.5 L110.4,433.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M110.4,475.5 L110.4,522.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M114.4,527.5 L114.4,569.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M112.4,641.5 L112.4,688.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M112.4,688.5 L112.4,735.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M92.4,55.5 L132.4,55.5 C137.4,55.5 137.4,66.5 137.4,66.5 C137.4,66.5 137.4,77.5 132.4,77.5 L92.4,77.5 C87.4,77.5 87.4,66.5 87.4,66.5 C87.4,66.5 87.4,55.5 92.4,55.5" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+    <path d="M132.4,55.5 C127.4,55.5 127.4,66.5 127.4,66.5 C127.4,77.5 132.4,77.5 132.4,77.5" fill="none" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="12" textLength="30" x="92.4" y="69.833">fed_a</text>
+    <rect fill="#F1F1F1" height="28" style="stroke:#181818;stroke-width:0.5;" width="77.35" x="75.725" y="175.5"/>
+    <rect fill="#F1F1F1" height="28" style="stroke:#181818;stroke-width:0.5;" width="77.35" x="71.725" y="171.5"/>
+    <text fill="#000" font-size="12" textLength="61.35" x="79.725" y="188.833">dataSource</text>
+    <path d="M94.663,306.537 C98.305,295.893 105.474,293.608 113.904,301.59 C121.939,293.418 128.355,297.034 131.699,306.36 C140.422,306.434 145.292,309.193 141.951,319.029 C144.39,326.858 141.824,332.144 132.769,331.53 C128.082,342.765 120.868,344.855 112.542,335.023 C105.711,343.339 99.202,343.964 93.806,333.585 C87.627,331.285 85.653,325.136 90.842,320.299 C86.365,314.487 86.469,308.831 94.663,306.537" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="12" textLength="23.4" x="100.7" y="321.833">FSA</text>
+    <path d="M94.663,442.537 C98.305,431.893 105.474,429.608 113.904,437.59 C121.939,429.418 128.355,433.034 131.699,442.36 C140.422,442.434 145.292,445.193 141.951,455.029 C144.39,462.858 141.824,468.144 132.769,467.53 C128.082,478.765 120.868,480.855 112.542,471.023 C105.711,479.339 99.202,479.964 93.806,469.585 C87.627,467.285 85.653,461.136 90.842,456.299 C86.365,450.487 86.469,444.831 94.663,442.537" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="12" textLength="23.4" x="100.7" y="457.833">FSB</text>
+    <ellipse cx="112.4" cy="578" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/>
+    <path d="M112.4,586 L112.4,613 M99.4,594 L125.4,594 M112.4,613 L99.4,628 M112.4,613 L125.4,628" fill="none" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="12" textLength="31.35" x="96.725" y="638.833">userB</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="64.025" x="80.387" y="735.5"/>
+    <text fill="#000" font-size="12" textLength="44.025" x="90.387" y="754.833">searchB</text>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="321px" preserveAspectRatio="none" style="width:236px;height:321px;background:#FFFFFF;" version="1.1" viewBox="0 0 236 321" width="236px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <text fill="#000" font-size="12" textLength="13.35" x="34.325" y="14.333">dg</text>
+    <text fill="#000" font-size="12" textLength="42" x="5.675" y="116.333">telekom</text>
+    <text fill="#000" font-size="12" textLength="42.675" x="5" y="218.333">external</text>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="87.425" x="52.675" y="8.5"/>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="89.3" x="140.1" y="110.5"/>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="176.725" x="52.675" y="212.5"/>
+    <path d="M98.388,13.5 L98.388,43.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M94.388,75.5 L94.388,212.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M182.75,115.5 L182.75,145.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M182.75,177.5 L182.75,212.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M98.388,217.5 L98.388,247.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="51.275" x="70.75" y="43.5"/>
+    <text fill="#000" font-size="12" textLength="31.275" x="80.75" y="62.833">router</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="59.3" x="155.1" y="145.5"/>
+    <text fill="#000" font-size="12" textLength="39.3" x="165.1" y="164.833">draytek</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="57.425" x="67.675" y="247.5"/>
+    <text fill="#000" font-size="12" textLength="37.425" x="77.675" y="266.833">firewall</text>
+  </g>
+</svg>

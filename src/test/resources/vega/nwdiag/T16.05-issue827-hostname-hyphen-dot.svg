@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="134px" preserveAspectRatio="none" style="width:444px;height:134px;background:#FFFFFF;" version="1.1" viewBox="0 0 444 134" width="444px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <text fill="#000" font-size="12" textLength="108.075" x="5" y="14.333">internal-lan.example</text>
+    <text fill="#000" font-size="12" textLength="86.625" x="26.45" y="26.333">192.168.40.0/24</text>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="319.3" x="118.075" y="14.5"/>
+    <path d="M202.075,19.5 L202.075,55" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <text fill="#000" font-size="11" textLength="64.144" x="170.003" y="37.806">192.168.40.2</text>
+    <path d="M361.725,19.5 L361.725,55" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="134" x="133.075" y="55"/>
+    <text fill="#000" font-size="12" textLength="114" x="143.075" y="74.333">web-01.example.com</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="125.3" x="297.075" y="55"/>
+    <text fill="#000" font-size="12" textLength="105.3" x="307.075" y="74.333">db-01.example.com</text>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="377px" preserveAspectRatio="none" style="width:299px;height:377px;background:#FFFFFF;" version="1.1" viewBox="0 0 299 377" width="299px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="title" data-source-line="31">
+      <text fill="#000" font-size="14" font-weight="700" textLength="101.325" x="97.85" y="20.889">Nwdiag Example</text>
+    </g>
+    <text fill="#000080" font-size="18" textLength="39.038" x="41.787" y="54">DMZ</text>
+    <text fill="#000080" font-size="18" textLength="75.825" x="5" y="72">y.x.x.x/24</text>
+    <text fill="#000080" font-size="18" textLength="59.963" x="20.862" y="207">Internal</text>
+    <rect fill="#FF0" height="224" style="stroke:#F00;stroke-width:1;" width="186.2" x="95.825" y="94"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="91.962" x="100.825" y="104.889">long group label</text>
+    <rect fill="#E2E2F0" height="5" style="stroke:#008000;stroke-width:1;" width="206.2" x="85.825" y="55.5"/>
+    <rect fill="#E2E2F0" height="5" style="stroke:#008000;stroke-width:1;" width="206.2" x="85.825" y="208.5"/>
+    <path d="M139.375,60.5 L139.375,113" fill="none" style="stroke:#000;stroke-width:1;"/>
+    <text fill="#F00" font-family="monospace" font-size="17" textLength="48.981" x="114.884" y="81.972">y.x.x.1</text>
+    <path d="M139.375,151 L139.375,208.5" fill="none" style="stroke:#000;stroke-width:1;"/>
+    <path d="M242.475,60.5 L242.475,113" fill="none" style="stroke:#000;stroke-width:1;"/>
+    <text fill="#F00" font-family="monospace" font-size="17" textLength="48.981" x="217.984" y="81.972">y.x.x.2</text>
+    <path d="M242.475,151 L242.475,208.5" fill="none" style="stroke:#000;stroke-width:1;"/>
+    <path d="M135.375,213.5 L135.375,266" fill="none" style="stroke:#000;stroke-width:1;"/>
+    <text fill="#F00" font-family="monospace" font-size="17" textLength="59.5" x="105.625" y="234.972">w.w.w.z</text>
+    <rect fill="#FFC0CB" height="38" style="stroke:#008000;stroke-width:1;" width="73.1" x="100.825" y="113"/>
+    <text fill="#00F" font-size="18" textLength="53.1" x="110.825" y="137">web01</text>
+    <rect fill="#FFC0CB" height="38" style="stroke:#008000;stroke-width:1;" width="73.1" x="203.925" y="113"/>
+    <text fill="#00F" font-size="18" textLength="53.1" x="213.925" y="137">web02</text>
+    <path d="M107.35,276 C107.35,266 137.375,266 137.375,266 C137.375,266 167.4,266 167.4,276 L167.4,303 C167.4,313 137.375,313 137.375,313 C137.375,313 107.35,313 107.35,303 L107.35,276" fill="#FFC0CB" style="stroke:#008000;stroke-width:1;"/>
+    <path d="M107.35,276 C107.35,286 137.375,286 137.375,286 C137.375,286 167.4,286 167.4,276" fill="none" style="stroke:#008000;stroke-width:1;"/>
+    <text fill="#00F" font-size="18" textLength="40.05" x="117.35" y="304">db01</text>
+  </g>
+</svg>

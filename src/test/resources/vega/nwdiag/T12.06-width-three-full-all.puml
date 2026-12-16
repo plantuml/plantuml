@@ -1,0 +1,25 @@
+---
+output: svg
+expected-description: (Nwdiag)
+---
+@startnwdiag
+nwdiag {
+  network Network1 {
+    width = full
+    a1;
+  }
+  network Network2 {
+    width = full
+    a1;
+    b1;
+    b2;
+  }
+  network Network3 {
+    width = full
+    c1;
+    c2;
+    c3;
+    c4;
+  }
+}
+@endnwdiag

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="219px" preserveAspectRatio="none" style="width:129px;height:219px;background:#FFFFFF;" version="1.1" viewBox="0 0 129 219" width="129px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <text fill="#000" font-size="12" textLength="23.325" x="5" y="14.333">net1</text>
+    <text fill="#000" font-size="12" textLength="23.325" x="5" y="116.333">net2</text>
+    <rect fill="#E7E7E7" height="42" style="stroke:#E7E7E7;stroke-width:1;" width="69.375" x="43.325" y="38.5"/>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="89.375" x="33.325" y="8.5"/>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="89.375" x="33.325" y="110.5"/>
+    <path d="M80.013,13.5 L80.013,43.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M76.013,115.5 L76.013,145.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="59.375" x="48.325" y="43.5"/>
+    <text fill="#000" font-size="12" textLength="39.375" x="58.325" y="62.833">thing_1</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="59.375" x="48.325" y="145.5"/>
+    <text fill="#000" font-size="12" textLength="39.375" x="58.325" y="164.833">thing_2</text>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="252px" preserveAspectRatio="none" style="width:371px;height:252px;background:#FFFFFF;" version="1.1" viewBox="0 0 371 252" width="371px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <text fill="#000" font-size="12" textLength="100.2" x="5" y="14.333">NETWORK_BASE</text>
+    <text fill="#000" font-size="12" textLength="44.025" x="61.175" y="138.333">IntNET1</text>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="254.775" x="110.2" y="8.5"/>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="170.05" x="110.2" y="132.5"/>
+    <path d="M155.2,13.5 L155.2,54.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <text fill="#000" font-size="11" textLength="28.119" x="141.141" y="34.556">dev.A</text>
+    <path d="M240.225,13.5 L240.225,54.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <text fill="#000" font-size="11" textLength="28.119" x="226.166" y="34.556">dev.B</text>
+    <path d="M240.225,86.5 L240.225,132.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <text fill="#000" font-size="11" textLength="34.238" x="223.106" y="112.556">dev.B1</text>
+    <path d="M324.613,13.5 L324.613,54.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <text fill="#000" font-size="11" textLength="28.738" x="310.244" y="34.556">dev.C</text>
+    <path d="M151.2,137.5 L151.2,173" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <text fill="#000" font-size="11" textLength="36.025" x="133.188" y="155.806">dev.M1</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="54.05" x="126.175" y="54.5"/>
+    <text fill="#000" font-size="12" textLength="34.05" x="136.175" y="73.833">dev_A</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="54.05" x="211.2" y="54.5"/>
+    <text fill="#000" font-size="12" textLength="34.05" x="221.2" y="73.833">dev_B</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="54.725" x="295.25" y="54.5"/>
+    <text fill="#000" font-size="12" textLength="34.725" x="305.25" y="73.833">dev_C</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="56" x="125.2" y="173"/>
+    <text fill="#000" font-size="12" textLength="36" x="135.2" y="192.333">dev_M</text>
+  </g>
+</svg>

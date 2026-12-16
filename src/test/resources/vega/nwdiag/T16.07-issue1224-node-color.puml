@@ -1,0 +1,13 @@
+---
+output: svg
+expected-description: (Nwdiag)
+---
+@startnwdiag
+nwdiag {
+    network nw {
+         a [color = "lightblue"];
+         b [color = "#FFAAAA"];
+         c;
+    }
+}
+@endnwdiag

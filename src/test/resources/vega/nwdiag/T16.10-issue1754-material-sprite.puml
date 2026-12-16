@@ -1,0 +1,11 @@
+---
+output: svg
+expected-description: (Nwdiag)
+---
+@startnwdiag
+!include <material/dns>
+
+nwdiag {
+  node  [ description= "<$ma_dns>"]
+}
+@endnwdiag

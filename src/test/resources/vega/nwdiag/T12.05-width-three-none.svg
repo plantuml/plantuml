@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="321px" preserveAspectRatio="none" style="width:319px;height:321px;background:#FFFFFF;" version="1.1" viewBox="0 0 319 321" width="319px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <text fill="#000" font-size="12" textLength="50.7" x="5" y="14.333">Network1</text>
+    <text fill="#000" font-size="12" textLength="50.7" x="5" y="116.333">Network2</text>
+    <text fill="#000" font-size="12" textLength="50.7" x="5" y="218.333">Network3</text>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="70" x="60.7" y="8.5"/>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="126.7" x="60.7" y="110.5"/>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="252.05" x="60.7" y="212.5"/>
+    <path d="M94.375,13.5 L94.375,43.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M94.375,75.5 L94.375,110.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M90.375,115.5 L90.375,145.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M153.725,115.5 L153.725,145.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M94.375,217.5 L94.375,247.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M157.725,217.5 L157.725,247.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M220.738,217.5 L220.738,247.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M283.412,217.5 L283.412,247.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="33.35" x="75.7" y="43.5"/>
+    <text fill="#000" font-size="12" textLength="13.35" x="85.7" y="62.833">a1</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="33.35" x="75.7" y="145.5"/>
+    <text fill="#000" font-size="12" textLength="13.35" x="85.7" y="164.833">b1</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="33.35" x="139.05" y="145.5"/>
+    <text fill="#000" font-size="12" textLength="13.35" x="149.05" y="164.833">b2</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="32.675" x="76.038" y="247.5"/>
+    <text fill="#000" font-size="12" textLength="12.675" x="86.038" y="266.833">c1</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="32.675" x="139.388" y="247.5"/>
+    <text fill="#000" font-size="12" textLength="12.675" x="149.388" y="266.833">c2</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="32.675" x="202.4" y="247.5"/>
+    <text fill="#000" font-size="12" textLength="12.675" x="212.4" y="266.833">c3</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="32.675" x="265.075" y="247.5"/>
+    <text fill="#000" font-size="12" textLength="12.675" x="275.075" y="266.833">c4</text>
+  </g>
+</svg>

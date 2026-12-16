@@ -1,0 +1,16 @@
+---
+output: svg
+expected-description: (Error)
+expected-status: 400
+expected-error-line: 3
+expected-error-message: 'Cannot open network in a group (Assumed diagram type: nwdiag)'
+---
+@startnwdiag
+nwdiag {
+  group {
+    network dmz {
+      web01;
+    }
+  }
+}
+@endnwdiag

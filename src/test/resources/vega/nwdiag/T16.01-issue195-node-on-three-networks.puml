@@ -1,0 +1,19 @@
+---
+output: svg
+expected-description: (Nwdiag)
+---
+@startnwdiag
+nwdiag {
+  network dg {
+    router;
+  }
+  network telekom {
+    draytek;
+  }
+  network external {
+    draytek;
+    router;
+    firewall;
+  }
+}
+@endnwdiag

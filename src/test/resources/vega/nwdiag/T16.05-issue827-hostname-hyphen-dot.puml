@@ -1,0 +1,13 @@
+---
+output: svg
+expected-description: (Nwdiag)
+---
+@startnwdiag
+nwdiag {
+  network internal-lan.example {
+    address = "192.168.40.0/24";
+    web-01.example.com [address = "192.168.40.2"];
+    db-01.example.com;
+  }
+}
+@endnwdiag

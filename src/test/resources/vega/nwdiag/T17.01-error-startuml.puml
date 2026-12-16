@@ -1,0 +1,13 @@
+---
+output: svg
+expected-description: (Error)
+expected-status: 400
+expected-error-message: 'This looks like a network diagram. Please use @startnwdiag instead of @startuml. (Assumed diagram type: sequence)'
+---
+@startuml
+nwdiag {
+  network dmz {
+    address = "210.x.x.x/24"
+  }
+}
+@enduml

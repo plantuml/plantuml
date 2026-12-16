@@ -1,0 +1,13 @@
+---
+output: svg
+expected-description: (Nwdiag)
+---
+@startnwdiag
+hide footbox
+nwdiag {
+  network dmz {
+    web01;
+    web02;
+  }
+}
+@endnwdiag
