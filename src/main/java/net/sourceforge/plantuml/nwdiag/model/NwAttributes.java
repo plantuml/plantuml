@@ -53,7 +53,7 @@ import java.util.regex.Pattern;
  */
 public enum NwAttributes {
 
-	NETWORK("a network", "address", "color", "description", "width"), //
+	NETWORK("a network", "address", "arrangement", "color", "description", "width"), //
 	NODE("a node", "address", "color", "description", "shape"), //
 	GROUP("a group", "color", "description"), //
 	// Nothing yet: the address and the label of a peer link come later (#1752, #2218)

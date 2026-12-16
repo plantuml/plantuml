@@ -112,7 +112,7 @@ Open, and where they land in the plan of section 5:
 
 | Issue | Request | Step |
 |-------|---------|------|
-| [#2038](https://github.com/plantuml/plantuml/issues/2038) | Nodes on both sides of the bus ("opposite" or "alternate" arrangement), centered nodes | 2 (levels above the bus), 6 (the option, `arrangement = alternate`) |
+| [#2038](https://github.com/plantuml/plantuml/issues/2038) | Nodes on both sides of the bus ("opposite" or "alternate" arrangement), centered nodes | 2 (levels above the bus, `arrangement = alternate`), 3 and 4 (drawn) |
 | [#1223](https://github.com/plantuml/plantuml/issues/1223) | Unknown attributes should be an error | 1 (attribute table; a warning for now) |
 | [#1752](https://github.com/plantuml/plantuml/issues/1752) | Address on a peer link | 6 |
 | [#2217](https://github.com/plantuml/plantuml/issues/2217), [#2218](https://github.com/plantuml/plantuml/issues/2218) | Labels on links | 6 |
@@ -218,8 +218,8 @@ columns.
 diagrams keep their picture. Then, only if a link goes through a bus it does not
 join (a crossing), a second pass: blocks are taken level by level, those whose
 links go down the deepest first, each one at the free column nearest to the bus it
-hangs from (rightwards, then leftwards). The result is kept if it has fewer
-crossings, then fewer columns.
+hangs from, rightwards (the prototype tried leftwards only past 100 columns, so
+never). The result is kept if it has fewer crossings, then fewer columns.
 
 An example, with the diagram of #2038 (`e1` named first, then `n1 {e1 e2 e3}`,
 `n2 {e3 e4 e5}`, `n3 {e2 e6 e7 e8}`). Today `e1` is drawn above `n1`, because it was
@@ -248,8 +248,10 @@ n3 ═══╤══════╪══════╤══        n3 ══
     └──┘   └──┘   └──┘             └──┘   └──┘   └──┘
 ```
 
-`e2` goes down to `n3`: placed first, it no longer cuts `n2`. None of the Vega
-examples has a crossing (section 6), so the second pass changes nothing there.
+`e2` goes down to `n3`: placed first, it no longer cuts `n2`. Among the Vega
+examples, only the variants of this diagram on the documentation page have a
+crossing after first-fit (section 6): the second pass removes it in T12.13 and
+T12.14, and nothing can in T12.15 and T12.16, where `n2` is `width = full`.
 
 **Links.** One vertical line per node: up to the bus (or the peer) it hangs from,
 and down through every lower bus it joins. A bus it joins on the way is a junction,
@@ -460,9 +462,16 @@ as well; each step is one commit, checked against the whole Vega suite.
    is now reported); the `key = value` lines are not, as before. An attribute outside
    any network or group, which threw a `NullPointerException` for `description`, is
    a warning too (T17.05). `NwModelTest` checks the facts the model records.
-2. **Layout** (`nwdiag.layout`): levels, columns, first-fit then the crossing pass,
-   with unit tests on the abstract layout (levels and columns of T01 to T16, the
-   #2038 case).
+2. **Layout** (done). `nwdiag.layout`: `NwLevels` (the levels and their
+   compaction), `NwOccupancy` (the sparse occupancy set, where a node may sit right
+   under another one), `NwColumns` (first-fit in declaration order, then the
+   crossing pass) and `NwLayout`, the immutable result: levels, columns, the span of
+   every bus, the line of every node with its crossings, and a `dump()` for the
+   tests. `NwLayoutTest` checks the levels and columns of every Vega example from T01
+   to T16, the same as the prototype's, and the #2038 cases: one crossing after
+   first-fit, none after the crossing pass, and `arrangement = alternate`, which the
+   model now reads (drawn from step 3 in text, step 4 in pixels). Groups are flat:
+   nesting comes with step 6.
 3. **Text renderer**: `NwMetrics` for characters, `NwGeometry`, `NwCharset`,
    `NwDiagram.exportTxt()`. `-tutxt`/`-tatxt` were useless, so nothing can regress:
    add `utxt, atxt` to the `output:` of the T01 to T16 tests (the error tests stay
@@ -484,7 +493,10 @@ the 49 Vega files that draw a diagram (T17 are errors):
 
 - the column count is the one of today's SVG reference in every case (counted on
   the SVG from the node labels; T16.07 and T16.10 by eye, their labels are a single
-  letter or a sprite), and no example has a crossing;
+  letter or a sprite), and no example has a crossing. The examples added later to
+  the page (T12.09 to T12.16) give the Java layout the same levels and columns as
+  the prototype; T12.13 to T12.16 are the diagram of #2038 with fewer nodes, see
+  4.2;
 - the order of the levels is today's, including the peer links of T08, T09, T13 and
   T16.02/T16.03;
 - the order inside a row may differ when a group is involved (T03.02: the group

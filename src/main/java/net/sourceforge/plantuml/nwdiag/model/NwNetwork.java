@@ -50,6 +50,7 @@ public final class NwNetwork extends NwSlot {
 	private String address;
 	private String color;
 	private boolean fullWidth;
+	private boolean alternate;
 	private final Map<NwNode, NwAttachment> attachments = new LinkedHashMap<>();
 
 	NwNetwork(int index, String name) {
@@ -66,6 +67,8 @@ public final class NwNetwork extends NwSlot {
 			this.color = value;
 		else if ("width".equals(key))
 			this.fullWidth = "full".equalsIgnoreCase(value);
+		else if ("arrangement".equals(key))
+			this.alternate = "alternate".equalsIgnoreCase(value);
 	}
 
 	/**
@@ -135,6 +138,14 @@ public final class NwNetwork extends NwSlot {
 	 */
 	public boolean isFullWidth() {
 		return fullWidth;
+	}
+
+	/**
+	 * {@code arrangement = alternate} (#2038): every other node that is only on this
+	 * network sits above the bus instead of below it.
+	 */
+	public boolean isAlternate() {
+		return alternate;
 	}
 
 	@Override
