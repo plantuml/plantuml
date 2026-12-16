@@ -1,0 +1,12 @@
+---
+output: svg, utxt, atxt
+expected-description: MindMap
+---
+@startmindmap
+* Root 1
+** Foo
+** Bar
+* Root 2
+** Lorem
+** Ipsum
+@endmindmap

@@ -1,0 +1,13 @@
+                                             ,---second level node
+                                             |
+                                             +---another second level node
+                  ,-----------------------.  |
+               ,--+ some first level node +--+---foo
+               |  `-----------------------'  |
+,-----------.  |                             +---bar
+| root node +--+                             |
+`-----------'  |                             `---foobar
+               |
+               |  ,--------------------------.
+               `--+ another first level node |
+                  `--------------------------'

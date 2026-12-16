@@ -1,0 +1,15 @@
+---
+output: svg, utxt, atxt
+expected-description: Work Breakdown Structure
+---
+@startwbs
+* main
+** B
+*** Ba
+*** Bb
+**_ D
+***_ Da
+***_ Db
+** C
+*** Ca
+@endwbs

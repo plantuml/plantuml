@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="WBS" height="326px" preserveAspectRatio="none" style="width:350px;height:326px;background:#FFFFFF;" version="1.1" viewBox="0 0 350 326" width="350px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <line style="stroke:#F00;stroke-width:1.5;" x1="98.75" x2="98.75" y1="72" y2="92"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#000;stroke-width:1.5;" width="64.025" x="66.738" y="92"/>
+    <text fill="#000" font-size="12" textLength="44.025" x="76.738" y="111.333">America</text>
+    <line style="stroke:#008000;stroke-width:1.5;" x1="88.75" x2="98.75" y1="155" y2="155"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#000;stroke-width:2.5;stroke-dasharray:2,2;" width="68.75" x="20" y="139"/>
+    <text fill="#000" font-size="12" textLength="48.75" x="30" y="158.333">New York</text>
+    <line style="stroke:#008000;stroke-width:1.5;" x1="98.75" x2="108.75" y1="146" y2="146"/>
+    <text fill="#006400" font-size="12" textLength="42.075" x="108.75" y="149.333">Canada</text>
+    <line style="stroke:#008000;stroke-width:1.5;" x1="98.75" x2="108.75" y1="175" y2="175"/>
+    <text fill="#006400" font-size="12" textLength="38.025" x="108.75" y="178.333">Mexico</text>
+    <line style="stroke:#00F;stroke-width:0.5;stroke-dasharray:4,4;" x1="129.263" x2="139.263" y1="213" y2="213"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#000;stroke-width:1.5;" width="78.125" x="139.263" y="197"/>
+    <text fill="#000" font-size="12" textLength="58.125" x="149.263" y="216.333">Chihuahua</text>
+    <line style="stroke:#00F;stroke-width:0.5;stroke-dasharray:4,4;" x1="129.263" x2="129.263" y1="182" y2="213"/>
+    <line style="stroke:#008000;stroke-width:1.5;" x1="98.75" x2="108.75" y1="251" y2="251"/>
+    <text fill="#006400" font-size="12" textLength="24.75" x="108.75" y="254.333">USA</text>
+    <line style="stroke:#00F;stroke-width:0.5;stroke-dasharray:4,4;" x1="122.625" x2="132.625" y1="289" y2="289"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#000;stroke-width:1.5;" width="52.7" x="132.625" y="273"/>
+    <text fill="#000" font-size="12" textLength="32.7" x="142.625" y="292.333">Texas</text>
+    <line style="stroke:#00F;stroke-width:0.5;stroke-dasharray:4,4;" x1="122.625" x2="122.625" y1="258" y2="289"/>
+    <line style="stroke:#008000;stroke-width:1.5;" x1="98.75" x2="98.75" y1="124" y2="251"/>
+    <line style="stroke:#F00;stroke-width:1.5;" x1="266.737" x2="266.737" y1="72" y2="92"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#000;stroke-width:1.5;" width="58.7" x="237.388" y="92"/>
+    <text fill="#000" font-size="12" textLength="38.7" x="247.388" y="111.333">Europe</text>
+    <line style="stroke:#008000;stroke-width:1.5;" x1="266.738" x2="276.738" y1="146" y2="146"/>
+    <text fill="#006400" font-size="12" textLength="44.1" x="276.738" y="149.333">England</text>
+    <line style="stroke:#008000;stroke-width:1.5;" x1="266.738" x2="276.738" y1="175" y2="175"/>
+    <text fill="#006400" font-size="12" textLength="49.275" x="276.738" y="178.333">Germany</text>
+    <line style="stroke:#008000;stroke-width:1.5;" x1="266.738" x2="276.738" y1="204" y2="204"/>
+    <text fill="#006400" font-size="12" textLength="30.75" x="276.738" y="207.333">Spain</text>
+    <line style="stroke:#008000;stroke-width:1.5;" x1="266.738" x2="266.738" y1="124" y2="204"/>
+    <line style="stroke:#F00;stroke-width:1.5;" x1="98.75" x2="266.737" y1="72" y2="72"/>
+    <rect fill="#FFF" height="32" rx="5" ry="5" style="stroke:#F00;stroke-width:1.5;" width="51.35" x="157.069" y="20"/>
+    <text fill="#000" font-size="12" textLength="31.35" x="167.069" y="39.333">World</text>
+    <line style="stroke:#F00;stroke-width:1.5;" x1="182.744" x2="182.744" y1="52" y2="72"/>
+  </g>
+</svg>

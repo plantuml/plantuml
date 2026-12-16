@@ -1,0 +1,17 @@
+---
+output: svg, utxt, atxt
+expected-description: MindMap
+---
+@startmindmap
+* Root
+** A short one
+** A parent with many children
+*** c1
+*** c2
+*** c3
+*** c4
+*** c5
+** B
+** C
+*** c6
+@endmindmap

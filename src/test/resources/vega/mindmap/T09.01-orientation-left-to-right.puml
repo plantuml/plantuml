@@ -1,0 +1,13 @@
+---
+output: svg, utxt, atxt
+expected-description: MindMap
+---
+@startmindmap
+* 1
+** 2
+*** 4
+*** 5
+** 3
+*** 6
+*** 7
+@endmindmap

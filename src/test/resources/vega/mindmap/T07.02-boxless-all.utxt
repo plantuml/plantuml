@@ -1,0 +1,6 @@
+                                        ╭───second level node
+                                        ├───another second level node
+            ╭───some first level node───┼───foo
+root node───┤                           ├───bar
+            │                           ╰───foobar
+            ╰───another first level node

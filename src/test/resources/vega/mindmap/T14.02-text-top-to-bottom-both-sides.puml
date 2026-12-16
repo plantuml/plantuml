@@ -1,0 +1,16 @@
+---
+output: svg, utxt, atxt
+expected-description: MindMap
+---
+@startmindmap
+top to bottom direction
+* Root node
+** Below 1
+*** Child 1
+*** Child 2
+** Below 2
+left side
+** Above 1
+*** Child 3
+** Above 2
+@endmindmap

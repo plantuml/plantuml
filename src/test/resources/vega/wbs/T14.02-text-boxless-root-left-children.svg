@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="WBS" height="221px" preserveAspectRatio="none" style="width:374px;height:221px;background:#FFFFFF;" version="1.1" viewBox="0 0 374 221" width="374px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <line style="stroke:#181818;stroke-width:1.5;" x1="148.775" x2="148.775" y1="54" y2="74"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:1.5;" width="43.325" x="127.113" y="74"/>
+    <text fill="#000" font-size="12" textLength="23.325" x="137.113" y="93.333">First</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="138.775" x2="148.775" y1="137" y2="137"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:1.5;" width="46.625" x="92.15" y="121"/>
+    <text fill="#000" font-size="12" textLength="26.625" x="102.15" y="140.333">Left 1</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="138.775" x2="148.775" y1="184" y2="184"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:1.5;" width="118.775" x="20" y="168"/>
+    <text fill="#000" font-size="12" textLength="98.775" x="30" y="187.333">Left 2 on a longer line</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="148.775" x2="158.775" y1="137" y2="137"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:1.5;" width="54.725" x="158.775" y="121"/>
+    <text fill="#000" font-size="12" textLength="34.725" x="168.775" y="140.333">Right 1</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="148.775" x2="148.775" y1="106" y2="184"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="289.038" x2="289.038" y1="54" y2="74"/>
+    <text fill="#000" font-size="12" textLength="108.075" x="233.5" y="84.333">Second, without a box</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="289.038" x2="299.038" y1="119" y2="119"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:1.5;" width="54.725" x="299.038" y="103"/>
+    <text fill="#000" font-size="12" textLength="34.725" x="309.038" y="122.333">Right 2</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="289.038" x2="289.038" y1="88" y2="119"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="148.775" x2="289.038" y1="54" y2="54"/>
+    <text fill="#000" font-size="12" textLength="89.4" x="172.706" y="30.333">Root without a box</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="218.906" x2="218.906" y1="34" y2="54"/>
+  </g>
+</svg>

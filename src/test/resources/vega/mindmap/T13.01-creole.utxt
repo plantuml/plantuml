@@ -1,0 +1,12 @@
+╭───────────────────────────╮                             ╭──────────────────────────────────────────╮
+│==Creole                   │                             │<b>HTML Creole                            │
+│This is **bold**           │                             │This is <b>bold</b>                       │
+│This is //italics//        │                             │This is <i>italics</i>                    │
+│This is ""monospaced""     │                             │This is <font:monospaced>monospaced</font>│
+│This is --stricken-out--   │     ╭─────────────────╮     │This is <s>stroked</s>                    │
+│This is __underlined__     ├─────┤Creole on Mindmap├─────┤This is <u>underlined</u>                 │
+│This is ~~wave-underlined~~│     ╰─────────────────╯     │This is <w>waved</w>                      │
+│--test Unicode and icons-- │                             │--test Unicode and icons--                │
+│This is ∞ long             │                             │This is ∞ long                            │
+│This is a icon             │                             │This is a icon                            │
+╰───────────────────────────╯                             ╰──────────────────────────────────────────╯

@@ -116,6 +116,10 @@ class Branch implements UDrawable {
 		return root != null;
 	}
 
+	Idea getRoot() {
+		return root;
+	}
+
 	public void doNotDrawFirstPhalanx() {
 		finger.doNotDrawFirstPhalanx();
 	}

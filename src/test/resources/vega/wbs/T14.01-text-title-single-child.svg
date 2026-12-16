@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="WBS" height="227px" preserveAspectRatio="none" style="width:200px;height:227px;background:#FFFFFF;" version="1.1" viewBox="0 0 200 227" width="200px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="title" data-source-line="1">
+      <text fill="#000" font-size="14" font-weight="700" textLength="112.788" x="42.856" y="30.889">A title above the tree</text>
+    </g>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="43.725" x2="43.725" y1="107" y2="127"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:1.5;" width="47.45" x="20" y="127"/>
+    <text fill="#000" font-size="12" textLength="27.45" x="30" y="146.333">Child</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="43.725" x2="53.725" y1="190" y2="190"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:1.5;" width="78.05" x="53.725" y="174"/>
+    <text fill="#000" font-size="12" textLength="58.05" x="63.725" y="193.333">Grandchild</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="43.725" x2="43.725" y1="159" y2="190"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="43.725" x2="99.75" y1="107" y2="107"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:1.5;" width="159.5" x="20" y="55"/>
+    <text fill="#000" font-size="12" textLength="139.5" x="30" y="74.333">A root wider than its only child</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="99.75" x2="99.75" y1="87" y2="107"/>
+  </g>
+</svg>

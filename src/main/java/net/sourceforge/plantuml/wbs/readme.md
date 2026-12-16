@@ -14,3 +14,6 @@ This package provides classes used to manage [PlantUML WBS Diagram](https://plan
 
 ## Misc.
 
+- The text output (`-tutxt`, `-ttxt`) is drawn by `wbs.txt.WbsTxt`: the layout of `Fork`, `ITFComposed` and
+  `ITFLeaf` in characters, on the `asciiverse.ACanvas` shared with MindMap. Its tests are in
+  `src/test/resources/vega/wbs`.

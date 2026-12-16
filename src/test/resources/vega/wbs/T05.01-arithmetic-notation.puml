@@ -1,0 +1,20 @@
+---
+output: svg, utxt, atxt
+expected-description: Work Breakdown Structure
+---
+@startwbs
++ New Job
+++ Decide on Job Requirements
++++ Identity gaps
++++ Review JDs
+++++ Sign-Up for courses
+++++ Volunteer
+++++ Reading
+++- Checklist
++++- Responsibilities
++++- Location
+++ CI/CD
++++ Testing
++++ Deploy
++++ Release
+@endwbs

@@ -145,6 +145,23 @@ public class MindMap extends TextBlockMemoized {
 		}
 	}
 
+	/**
+	 * The root and the ideas on its right (below it, top to bottom); null when
+	 * there is no root. It is not the same object as {@link #getReverseRoot()},
+	 * but they have the same label.
+	 */
+	public Idea getRegularRoot() {
+		return regular.getRoot();
+	}
+
+	/**
+	 * The root and the ideas on its left (above it, top to bottom); null when there
+	 * is no root.
+	 */
+	public Idea getReverseRoot() {
+		return reverse.getRoot();
+	}
+
 	boolean isFull(int level) {
 		return level == 0 && this.regular.hasRoot();
 	}

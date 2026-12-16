@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="WBS" height="167px" preserveAspectRatio="none" style="width:137px;height:167px;background:#FFFFFF;" version="1.1" viewBox="0 0 137 167" width="137px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <line style="stroke:#181818;stroke-width:1.5;" x1="30" x2="30" y1="54" y2="74"/>
+    <text fill="#000" font-size="12" x="24.488" y="84.333">B</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="30" x2="40" y1="110" y2="110"/>
+    <text fill="#000" font-size="12" textLength="14.7" x="40" y="113.333">Ba</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="30" x2="40" y1="139" y2="139"/>
+    <text fill="#000" font-size="12" textLength="14.7" x="40" y="142.333">Bb</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="30" x2="30" y1="88" y2="139"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="87.7" x2="87.7" y1="54" y2="74"/>
+    <text fill="#000" font-size="12" x="81.85" y="84.333">D</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="87.7" x2="97.7" y1="110" y2="110"/>
+    <text fill="#000" font-size="12" textLength="15.375" x="97.7" y="113.333">Da</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="87.7" x2="97.7" y1="139" y2="139"/>
+    <text fill="#000" font-size="12" textLength="15.375" x="97.7" y="142.333">Db</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="87.7" x2="87.7" y1="88" y2="139"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="30" x2="87.7" y1="54" y2="54"/>
+    <text fill="#000" font-size="12" textLength="26.025" x="44.338" y="30.333">main</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="58.85" x2="58.85" y1="34" y2="54"/>
+  </g>
+</svg>

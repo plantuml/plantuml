@@ -1,0 +1,10 @@
+---
+output: svg, utxt, atxt
+expected-description: Work Breakdown Structure
+---
+@startwbs
+title A title above the tree
+* A root wider than its only child
+** Child
+*** Grandchild
+@endwbs

@@ -13,3 +13,5 @@ This package provides classes used to manage [PlantUML Mindmap Diagram](https://
 
 ## Misc.
 
+- The text output (`-tutxt`, `-ttxt`) is drawn by `mindmap.txt.MindMapTxt`: the layout of `FingerImpl` and `Tetris`
+  in characters, on the `asciiverse.ACanvas` shared with WBS. Its tests are in `src/test/resources/vega/mindmap`.

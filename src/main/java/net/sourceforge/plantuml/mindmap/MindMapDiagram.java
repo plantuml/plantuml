@@ -35,14 +35,22 @@
  */
 package net.sourceforge.plantuml.mindmap;
 
+import java.io.IOException;
+import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.sourceforge.plantuml.FileFormat;
 import net.sourceforge.plantuml.FileFormatOption;
 import net.sourceforge.plantuml.TitledDiagram;
+import net.sourceforge.plantuml.api.ImageDataSimple;
+import net.sourceforge.plantuml.asciiverse.AsciiBlock;
+import net.sourceforge.plantuml.asciiverse.InfinitePlan;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
+import net.sourceforge.plantuml.core.DiagramChromeFactory;
 import net.sourceforge.plantuml.core.DiagramDescription;
 import net.sourceforge.plantuml.core.DiagramType;
+import net.sourceforge.plantuml.core.ImageData;
 import net.sourceforge.plantuml.core.UmlSource;
 import net.sourceforge.plantuml.klimt.UTranslate;
 import net.sourceforge.plantuml.klimt.color.HColor;
@@ -52,6 +60,7 @@ import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.Rankdir;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
+import net.sourceforge.plantuml.mindmap.txt.MindMapTxt;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 import net.sourceforge.plantuml.skin.SkinParam;
 import net.sourceforge.plantuml.stereo.Stereotype;
@@ -101,6 +110,21 @@ public class MindMapDiagram extends TitledDiagram {
 			}
 
 		};
+	}
+
+	/**
+	 * UTXT and ATXT: the ideas laid out as the pixel rendering, in characters. The
+	 * title is the only chrome of the text output.
+	 */
+	@Override
+	protected ImageData exportTxt(OutputStream os, int index, FileFormat fileFormat) throws IOException {
+		final boolean topToBottom = getSkinParam().getRankdir() == Rankdir.TOP_TO_BOTTOM;
+		final AsciiBlock raw = new MindMapTxt(mindmaps, topToBottom, fileFormat == FileFormat.UTXT);
+		final AsciiBlock block = DiagramChromeFactory.createAscii(raw, this);
+		final InfinitePlan plan = new InfinitePlan(fileFormat);
+		block.asciiDraw(plan);
+		plan.exportTxt(os);
+		return ImageDataSimple.ok();
 	}
 
 	public CommandExecutionResult addIdea(HColor backColor, int level, Display label, IdeaShape shape) {

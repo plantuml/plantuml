@@ -1,0 +1,47 @@
+---
+output: svg, utxt, atxt
+expected-description: Work Breakdown Structure
+---
+@startwbs
+<style>
+wbsDiagram {
+  Linecolor black
+  arrow {
+    LineColor green
+  }
+  :depth(0) {
+      BackgroundColor White
+      RoundCorner 10
+      LineColor red
+  }
+  arrow {
+    :depth(2) {
+      LineColor blue
+      LineStyle 4
+      LineThickness .5
+    }
+  }
+  node {
+    :depth(2) {
+      LineStyle 2
+      LineThickness 2.5
+    }
+  }
+  boxless {
+    FontColor darkgreen
+  }
+}
+</style>
+* World
+** America
+***_ Canada
+***_ Mexico
+**** Chihuahua
+***_ USA
+**** Texas
+***< New York
+** Europe
+***_  England
+***_  Germany
+***_  Spain
+@endwbs

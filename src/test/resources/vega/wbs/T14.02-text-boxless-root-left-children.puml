@@ -1,0 +1,13 @@
+---
+output: svg, utxt, atxt
+expected-description: Work Breakdown Structure
+---
+@startwbs
+*_ Root without a box
+** First
+***< Left 1
+***< Left 2 on a longer line
+*** Right 1
+**_ Second, without a box
+*** Right 2
+@endwbs

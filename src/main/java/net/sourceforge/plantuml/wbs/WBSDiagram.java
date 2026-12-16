@@ -46,8 +46,10 @@ import net.sourceforge.plantuml.FileFormat;
 import net.sourceforge.plantuml.FileFormatOption;
 import net.sourceforge.plantuml.TitledDiagram;
 import net.sourceforge.plantuml.api.ImageDataSimple;
+import net.sourceforge.plantuml.asciiverse.AsciiBlock;
 import net.sourceforge.plantuml.asciiverse.InfinitePlan;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
+import net.sourceforge.plantuml.core.DiagramChromeFactory;
 import net.sourceforge.plantuml.core.DiagramDescription;
 import net.sourceforge.plantuml.core.DiagramType;
 import net.sourceforge.plantuml.core.ImageData;
@@ -73,6 +75,7 @@ import net.sourceforge.plantuml.style.Style;
 import net.sourceforge.plantuml.style.StyleQueries;
 import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.utils.Direction;
+import net.sourceforge.plantuml.wbs.txt.WbsTxt;
 
 public class WBSDiagram extends TitledDiagram implements TextBlock {
 
@@ -105,17 +108,18 @@ public class WBSDiagram extends TitledDiagram implements TextBlock {
 		return getDrawingElement().calculateDimension(stringBounder).delta(20);
 	}
 
+	/**
+	 * UTXT and ATXT: the tree laid out as the pixel rendering, in characters. The
+	 * title is the only chrome of the text output.
+	 */
 	@Override
 	protected ImageData exportTxt(OutputStream os, int index, FileFormat fileFormat) throws IOException {
-
-		final InfinitePlan plan = new InfinitePlan(FileFormat.ATXT);
-		final Fork fork = getDrawingElement();
-
-		fork.asciiDraw(plan);
+		final AsciiBlock raw = new WbsTxt(root, fileFormat == FileFormat.UTXT);
+		final AsciiBlock block = DiagramChromeFactory.createAscii(raw, this);
+		final InfinitePlan plan = new InfinitePlan(fileFormat);
+		block.asciiDraw(plan);
 		plan.exportTxt(os);
-
 		return ImageDataSimple.ok();
-
 	}
 
 	private void drawMe(UGraphic ug) {

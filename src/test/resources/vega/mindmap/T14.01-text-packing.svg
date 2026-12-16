@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="MINDMAP" height="291px" preserveAspectRatio="none" style="width:392px;height:291px;background:#FFFFFF;" version="1.1" viewBox="0 0 392 291" width="392px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <rect fill="#F1F1F1" height="34" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="49.575" x="10" y="128"/>
+    <text fill="#000" font-size="14" textLength="29.575" x="20" y="148.889">Root</text>
+    <rect fill="#F1F1F1" height="34" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="83.788" x="109.575" y="74"/>
+    <text fill="#000" font-size="14" textLength="63.787" x="119.575" y="94.889">A short one</text>
+    <path d="M59.575,145 L69.575,145 C84.575,145 84.575,91 99.575,91 L109.575,91" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#F1F1F1" height="34" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="177.238" x="109.575" y="128"/>
+    <text fill="#000" font-size="14" textLength="157.238" x="119.575" y="148.889">A parent with many children</text>
+    <rect fill="#F1F1F1" height="34" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="34.787" x="336.813" y="20"/>
+    <text fill="#000" font-size="14" textLength="14.787" x="346.813" y="40.889">c1</text>
+    <path d="M286.813,145 L296.813,145 C311.813,145 311.813,37 326.813,37 L336.813,37" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#F1F1F1" height="34" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="34.787" x="336.813" y="74"/>
+    <text fill="#000" font-size="14" textLength="14.787" x="346.813" y="94.889">c2</text>
+    <path d="M286.813,145 L296.813,145 C311.813,145 311.813,91 326.813,91 L336.813,91" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#F1F1F1" height="34" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="34.787" x="336.813" y="128"/>
+    <text fill="#000" font-size="14" textLength="14.787" x="346.813" y="148.889">c3</text>
+    <path d="M286.813,145 L296.813,145 C311.813,145 311.813,145 326.813,145 L336.813,145" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#F1F1F1" height="34" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="34.787" x="336.813" y="182"/>
+    <text fill="#000" font-size="14" textLength="14.787" x="346.813" y="202.889">c4</text>
+    <path d="M286.813,145 L296.813,145 C311.813,145 311.813,199 326.813,199 L336.813,199" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#F1F1F1" height="34" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="34.787" x="336.813" y="236"/>
+    <text fill="#000" font-size="14" textLength="14.787" x="346.813" y="256.889">c5</text>
+    <path d="M286.813,145 L296.813,145 C311.813,145 311.813,253 326.813,253 L336.813,253" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M59.575,145 L69.575,145 C84.575,145 84.575,145 99.575,145 L109.575,145" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#F1F1F1" height="34" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="29.362" x="109.575" y="182"/>
+    <text fill="#000" font-size="14" x="119.575" y="202.889">B</text>
+    <path d="M59.575,145 L69.575,145 C84.575,145 84.575,199 99.575,199 L109.575,199" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#F1F1F1" height="34" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="30.15" x="109.575" y="236"/>
+    <text fill="#000" font-size="14" x="119.575" y="256.889">C</text>
+    <rect fill="#F1F1F1" height="34" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="34.787" x="189.725" y="236"/>
+    <text fill="#000" font-size="14" textLength="14.787" x="199.725" y="256.889">c6</text>
+    <path d="M139.725,253 L149.725,253 C164.725,253 164.725,253 179.725,253 L189.725,253" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M59.575,145 L69.575,145 C84.575,145 84.575,253 99.575,253 L109.575,253" fill="none" style="stroke:#181818;stroke-width:1;"/>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+---
+output: svg, utxt, atxt
+expected-description: Work Breakdown Structure
+---
+@startwbs
+* Project
+**:Phase 1
+Planning and design;
+*** Task A
+***:Task B
+on two lines;
+**:Phase 2
+Build, test
+and deploy;
+*** Task C
+@endwbs

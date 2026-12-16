@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="MINDMAP" height="217px" preserveAspectRatio="none" style="width:574px;height:217px;background:#FFFFFF;" version="1.1" viewBox="0 0 574 217" width="574px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <rect fill="#F1F1F1" height="34" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="134.45" x="219.475" y="91"/>
+    <text fill="#000" font-size="14" textLength="114.45" x="229.475" y="111.889">Creole on Mindmap</text>
+    <rect fill="#F1F1F1" height="174" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="150.025" x="403.925" y="21"/>
+    <text fill="#000" font-size="14" x="413.925" y="41.889"> </text>
+    <text fill="#000" font-size="14" font-weight="700" textLength="79.45" x="413.925" y="41.889">HTML Creole</text>
+    <text fill="#000" font-size="14" textLength="36.663" x="413.925" y="55.889">This is</text>
+    <text fill="#000" font-size="14" font-weight="700" textLength="26.513" x="450.588" y="55.889">bold</text>
+    <text fill="#000" font-size="14" textLength="36.663" x="413.925" y="69.889">This is</text>
+    <text fill="#000" font-size="14" font-style="italic" textLength="35.088" x="450.588" y="69.889">italics</text>
+    <text fill="#000" font-size="14" textLength="36.663" x="413.925" y="83.889">This is</text>
+    <text fill="#000" font-family="monospace" font-size="14" textLength="80.15" x="450.588" y="83.889">monospaced</text>
+    <text fill="#000" font-size="14" textLength="36.663" x="413.925" y="97.889">This is</text>
+    <text fill="#000" font-size="14" text-decoration="line-through" textLength="45.85" x="450.588" y="97.889">stroked</text>
+    <text fill="#000" font-size="14" textLength="36.663" x="413.925" y="111.889">This is</text>
+    <text fill="#000" font-size="14" text-decoration="underline" textLength="65.45" x="450.588" y="111.889">underlined</text>
+    <text fill="#000" font-size="14" textLength="36.663" x="413.925" y="125.889">This is</text>
+    <text fill="#000" font-size="14" text-decoration="wavy underline" textLength="40.512" x="450.588" y="125.889">waved</text>
+    <line style="stroke:#181818;stroke-width:1;" x1="403.925" x2="413.925" y1="136" y2="136"/>
+    <text fill="#000" font-size="14" textLength="130.025" x="413.925" y="139.389">test Unicode and icons</text>
+    <line style="stroke:#181818;stroke-width:1;" x1="543.95" x2="553.95" y1="136" y2="136"/>
+    <text fill="#000" font-size="14" textLength="73.15" x="413.925" y="153.889">This is ∞ long</text>
+    <text fill="#000" font-size="14" textLength="44.45" x="413.925" y="167.889">This is a</text>
+    <path d="M465.208,159.333 L461.708,166.333 L462.875,166.333 L466.375,159.333 L465.208,159.333 M460.542,160.5 L459.375,162.833 L460.542,165.167 L461.708,165.167 L460.542,162.833 L461.708,160.5 L460.542,160.5 M466.375,160.5 L467.542,162.833 L466.375,165.167 L467.542,165.167 L468.708,162.833 L467.542,160.5 L466.375,160.5" fill="#000"/>
+    <text fill="#000" font-size="14" textLength="25.725" x="469.708" y="167.889">icon</text>
+    <text fill="#000" font-size="14" x="413.925" y="181.889"> </text>
+    <path d="M353.925,108 L363.925,108 C378.925,108 378.925,108 393.925,108 L403.925,108" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#F1F1F1" height="176" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:1.5;" width="159.475" x="10" y="20"/>
+    <text fill="#000" font-size="16" font-weight="700" textLength="47.2" x="20" y="42.444">Creole</text>
+    <text fill="#000" font-size="14" textLength="36.663" x="20" y="56.889">This is</text>
+    <text fill="#000" font-size="14" font-weight="700" textLength="26.513" x="56.663" y="56.889">bold</text>
+    <text fill="#000" font-size="14" textLength="36.663" x="20" y="70.889">This is</text>
+    <text fill="#000" font-size="14" font-style="italic" textLength="35.088" x="56.663" y="70.889">italics</text>
+    <text fill="#000" font-size="14" textLength="36.663" x="20" y="84.889">This is</text>
+    <text fill="#000" font-family="monospace" font-size="14" textLength="80.15" x="56.663" y="84.889">monospaced</text>
+    <text fill="#000" font-size="14" textLength="36.663" x="20" y="98.889">This is</text>
+    <text fill="#000" font-size="14" text-decoration="line-through" textLength="72.275" x="56.663" y="98.889">stricken-out</text>
+    <text fill="#000" font-size="14" textLength="36.663" x="20" y="112.889">This is</text>
+    <text fill="#000" font-size="14" text-decoration="underline" textLength="65.45" x="56.663" y="112.889">underlined</text>
+    <text fill="#000" font-size="14" textLength="36.663" x="20" y="126.889">This is</text>
+    <text fill="#000" font-size="14" text-decoration="wavy underline" textLength="102.813" x="56.663" y="126.889">wave-underlined</text>
+    <line style="stroke:#181818;stroke-width:1;" x1="10" x2="24.725" y1="137" y2="137"/>
+    <text fill="#000" font-size="14" textLength="130.025" x="24.725" y="140.389">test Unicode and icons</text>
+    <line style="stroke:#181818;stroke-width:1;" x1="154.75" x2="169.475" y1="137" y2="137"/>
+    <text fill="#000" font-size="14" textLength="73.15" x="20" y="154.889">This is ∞ long</text>
+    <text fill="#000" font-size="14" textLength="44.45" x="20" y="168.889">This is a</text>
+    <path d="M71.283,160.333 L67.783,167.333 L68.95,167.333 L72.45,160.333 L71.283,160.333 M66.617,161.5 L65.45,163.833 L66.617,166.167 L67.783,166.167 L66.617,163.833 L67.783,161.5 L66.617,161.5 M72.45,161.5 L73.617,163.833 L72.45,166.167 L73.617,166.167 L74.783,163.833 L73.617,161.5 L72.45,161.5" fill="#000"/>
+    <text fill="#000" font-size="14" textLength="25.725" x="75.783" y="168.889">icon</text>
+    <text fill="#000" font-size="14" x="20" y="182.889"> </text>
+    <path d="M219.475,108 L209.475,108 C194.475,108 194.475,108 179.475,108 L169.475,108" fill="none" style="stroke:#181818;stroke-width:1;"/>
+  </g>
+</svg>

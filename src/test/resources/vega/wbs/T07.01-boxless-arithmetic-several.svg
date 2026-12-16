@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="WBS" height="239px" preserveAspectRatio="none" style="width:237px;height:239px;background:#FFFFFF;" version="1.1" viewBox="0 0 237 239" width="237px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <line style="stroke:#181818;stroke-width:1.5;" x1="34.013" x2="34.013" y1="72" y2="92"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:1.5;" width="28.025" x="20" y="92"/>
+    <text fill="#000" font-size="12" x="30" y="111.333">B</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="34.013" x2="44.013" y1="155" y2="155"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:1.5;" width="34.7" x="44.013" y="139"/>
+    <text fill="#000" font-size="12" textLength="14.7" x="54.013" y="158.333">Ba</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="34.013" x2="44.013" y1="202" y2="202"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:1.5;" width="34.7" x="44.013" y="186"/>
+    <text fill="#000" font-size="12" textLength="14.7" x="54.013" y="205.333">Bb</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="34.013" x2="34.013" y1="124" y2="202"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="108.713" x2="108.713" y1="72" y2="92"/>
+    <text fill="#000" font-size="12" x="102.863" y="102.333">D</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="108.713" x2="118.713" y1="128" y2="128"/>
+    <text fill="#000" font-size="12" textLength="15.375" x="118.713" y="131.333">Da</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="108.713" x2="118.713" y1="157" y2="157"/>
+    <text fill="#000" font-size="12" textLength="15.375" x="118.713" y="160.333">Db</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="108.713" x2="108.713" y1="106" y2="157"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="171.438" x2="171.438" y1="72" y2="92"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:1.5;" width="28.7" x="157.088" y="92"/>
+    <text fill="#000" font-size="12" x="167.088" y="111.333">C</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="171.438" x2="181.438" y1="155" y2="155"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:1.5;" width="35.375" x="181.438" y="139"/>
+    <text fill="#000" font-size="12" textLength="15.375" x="191.438" y="158.333">Ca</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="171.438" x2="171.438" y1="124" y2="155"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="34.013" x2="171.438" y1="72" y2="72"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:1.5;" width="46.025" x="79.713" y="20"/>
+    <text fill="#000" font-size="12" textLength="26.025" x="89.713" y="39.333">main</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="102.725" x2="102.725" y1="52" y2="72"/>
+  </g>
+</svg>

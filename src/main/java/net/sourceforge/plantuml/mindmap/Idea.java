@@ -50,7 +50,7 @@ import net.sourceforge.plantuml.style.StyleQueries;
 import net.sourceforge.plantuml.style.StyleQuery;
 import net.sourceforge.plantuml.utils.MyCollections;
 
-class Idea {
+public class Idea {
 
 	private final Display label;
 	private final int level;
