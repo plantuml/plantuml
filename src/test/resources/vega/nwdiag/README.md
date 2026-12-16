@@ -71,15 +71,26 @@ File names follow `Tnn.xx-<group>-<slug>.puml`; all files are flat in this direc
 |  | T12.06 | `T12.06-width-three-full-all.puml` | All three full width |
 |  | T12.07 | `T12.07-width-three-full-first.puml` | First network stretched |
 |  | T12.08 | `T12.08-width-three-full-middle.puml` | Middle network stretched |
+|  | T12.09 | `T12.09-width-base-none.puml` | `dev_B` on three networks, no `width = full` |
+|  | T12.10 | `T12.10-width-base-full-first.puml` | Same, first network full width |
+|  | T12.11 | `T12.11-width-base-full-two.puml` | Same, first two networks full width |
+|  | T12.12 | `T12.12-width-base-full-all.puml` | Same, all three full width |
+|  | T12.13 | `T12.13-width-e1-none.puml` | `e1` named before the networks, `e2` from `n1` down to `n3`: the diagram of the issue, with two nodes less on `n3` | [#2038](https://github.com/plantuml/plantuml/issues/2038) |
+|  | T12.14 | `T12.14-width-e1-full-first.puml` | Same, `n1` full width |
+|  | T12.15 | `T12.15-width-e1-full-two.puml` | Same, `n1` and `n2` full width |
+|  | T12.16 | `T12.16-width-e1-full-all.puml` | Same, all three full width |
 | T13 — Internal networks | T13.01 | `T13.01-internal-network-plain.puml` | Peer chain `switch -- equip -- printer` below a network |
 |  | T13.02 | `T13.02-internal-network-addresses.puml` | Same chain, each element with an address |
 | T14 — Style | T14.01 | `T14.01-style-default.puml` | Default style, with a group description |
 |  | T14.02 | `T14.02-style-global.puml` | `network`, `server`, `arrow` and `group` styled |
+|  | T14.03 | `T14.03-style-global-colors.puml` | The same style with the colors of today's page (background of `network`, `server` and `group`) |
 | T15 — Shapes | T15.01 | `T15.01-shapes-actor-to-component.puml` | actor, agent, artifact, boundary, card, cloud, collections, component |
 |  | T15.02 | `T15.02-shapes-control-to-interface.puml` | control, database, entity, file, folder, frame, hexagon, interface |
 |  | T15.03 | `T15.03-shapes-label-to-usecase.puml` | label, node, package, person, queue, stack, rectangle, storage, usecase |
 |  | T15.04 | `T15.04-shapes-folder-alone.puml` | A folder alone (marked FIXME in the documentation) |
 |  | T15.05 | `T15.05-shapes-hexagon-alone.puml` | A hexagon alone: today only its label is drawn (marked FIXME in the documentation) |
+|  | T15.06 | `T15.06-shapes-folder-hexagon.puml` | A folder and a hexagon on one network |
+|  | T15.07 | `T15.07-shapes-folder-hexagon-long-label.puml` | The same, with a two-line description holding a comma |
 | T16 — Closed issues | T16.01 | `T16.01-issue195-node-on-three-networks.puml` | `router` linked to `dg` and `external`, across `telekom` | [#195](https://github.com/plantuml/plantuml/issues/195) |
 |  | T16.02 | `T16.02-issue408-group-before-networks.puml` | Group declared before the networks keeps the structure | [#408](https://github.com/plantuml/plantuml/issues/408) |
 |  | T16.03 | `T16.03-issue532-groups-without-overlap.puml` | Two groups that share no network: no exception | [#532](https://github.com/plantuml/plantuml/issues/532) |
@@ -96,6 +107,10 @@ File names follow `Tnn.xx-<group>-<slug>.puml`; all files are flat in this direc
 
 ## Notes
 
+> - T12.09 to T12.16, T14.03, T15.06 and T15.07 were added when the page was read again: its section "Change
+>   width of the networks" had new examples, T12.01 to T12.08 keep the former ones. The page also dropped the
+>   `nwdiag { }` wrapper of its first examples and the title of its default style example: the same diagrams, so
+>   T01.03 to T03.04 and T14.01 were left as they are.
 > - The examples of T01 to T15 are those of the documentation page, under `@startnwdiag`: since
 >  [#2547](https://github.com/plantuml/plantuml/pull/2547) a network diagram under `@startuml` is an error (T17.01).
 > - The open issues ([#1221](https://github.com/plantuml/plantuml/issues/1221) nested groups,
