@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NwModelBuilder.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.nwdiag.model</a> &gt; <span class="el_source">NwModelBuilder.java</span></div><h1>NwModelBuilder.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.nwdiag.model;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+
+import net.sourceforge.plantuml.StringUtils;
+
+/**
+ * Builds the {@link NwModel} from the statements of the diagram. It keeps the
+ * blocks that are open ({@code network ... {}}, {@code group ... {}}) only to know
+ * which network a node is attached to and which group it is named in: a statement
+ * records facts, it never builds a layout structure.
+ * &lt;p&gt;
+ * The methods that read attributes return the lines of a warning, or null when
+ * every attribute is known.
+ */
+<span class="fc" id="L53">public final class NwModelBuilder {</span>
+
+<span class="fc" id="L55">	private final NwModel model = new NwModel();</span>
+	// The open blocks, the innermost last: NwNetwork or NwGroup
+<span class="fc" id="L57">	private final List&lt;Object&gt; open = new ArrayList&lt;&gt;();</span>
+
+	public NwModel getModel() {
+<span class="fc" id="L60">		return model;</span>
+	}
+
+	public void openNetwork(String name) {
+<span class="fc" id="L64">		open.add(model.addNetwork(name));</span>
+<span class="fc" id="L65">	}</span>
+
+	public void openGroup(String name) {
+<span class="fc" id="L68">		open.add(model.addGroup(name, innermostGroup()));</span>
+<span class="fc" id="L69">	}</span>
+
+	public void close() {
+<span class="fc bfc" id="L72" title="All 2 branches covered.">		if (open.size() &gt; 0)</span>
+<span class="fc" id="L73">			open.remove(open.size() - 1);</span>
+<span class="fc" id="L74">	}</span>
+
+	/**
+	 * A node, named alone or with attributes: {@code web01 [address = &quot;x&quot;]}. In a
+	 * network, the node is attached to it and the address goes on that link; in a
+	 * group, the node is a member of it.
+	 *
+	 * @param line the line of the statement, counted from 1, for the warning
+	 */
+	public String[] node(String name, Map&lt;String, String&gt; attributes, int line) {
+<span class="fc" id="L84">		final NwNode node = model.getOrCreateNode(name);</span>
+<span class="fc" id="L85">		final NwNetwork network = innermostNetwork();</span>
+<span class="fc" id="L86">		final NwGroup group = innermostGroup();</span>
+<span class="fc bfc" id="L87" title="All 2 branches covered.">		for (Map.Entry&lt;String, String&gt; ent : attributes.entrySet())</span>
+<span class="fc bfc" id="L88" title="All 4 branches covered.">			if (network == null || &quot;address&quot;.equals(ent.getKey()) == false)</span>
+<span class="fc" id="L89">				node.setAttribute(ent.getKey(), ent.getValue());</span>
+
+<span class="fc bfc" id="L91" title="All 2 branches covered.">		if (group != null)</span>
+<span class="fc" id="L92">			group.add(node);</span>
+<span class="fc bfc" id="L93" title="All 2 branches covered.">		if (network != null)</span>
+<span class="fc" id="L94">			network.attach(node, attributes.get(&quot;address&quot;));</span>
+
+<span class="fc" id="L96">		final List&lt;String&gt; unknown = NwAttributes.NODE.unknownOf(attributes.keySet());</span>
+<span class="fc bfc" id="L97" title="All 2 branches covered.">		if (unknown.isEmpty())</span>
+<span class="fc" id="L98">			return null;</span>
+<span class="fc" id="L99">		return NwAttributes.NODE.unknownWarning(unknown, line);</span>
+	}
+
+	/**
+	 * A peer link {@code upper -- lower}, wherever it is written.
+	 */
+	public void peerLink(String upper, String lower) {
+<span class="fc" id="L106">		model.addPeerLink(model.getOrCreateNode(upper), model.getOrCreateNode(lower));</span>
+<span class="fc" id="L107">	}</span>
+
+	/**
+	 * A {@code key = value} line: an attribute of the innermost open block, a
+	 * network or a group. The key is not case sensitive.
+	 *
+	 * @param line the line of the statement, counted from 1, for the warning
+	 */
+	public String[] attribute(String key, String value, int line) {
+<span class="fc" id="L116">		key = StringUtils.goLowerCase(key);</span>
+<span class="fc bfc" id="L117" title="All 2 branches covered.">		if (open.isEmpty())</span>
+<span class="fc" id="L118">			return new String[] {</span>
+					&quot;Line &quot; + line + &quot;: \&quot;&quot; + key + &quot;\&quot; is outside any network or group, it is ignored.&quot; };
+
+<span class="fc" id="L121">		final Object block = open.get(open.size() - 1);</span>
+		final NwAttributes kind;
+<span class="fc bfc" id="L123" title="All 2 branches covered.">		if (block instanceof NwGroup) {</span>
+<span class="fc" id="L124">			kind = NwAttributes.GROUP;</span>
+<span class="fc" id="L125">			((NwGroup) block).setAttribute(key, value);</span>
+		} else {
+<span class="fc" id="L127">			kind = NwAttributes.NETWORK;</span>
+<span class="fc" id="L128">			((NwNetwork) block).setAttribute(key, value);</span>
+		}
+<span class="fc bfc" id="L130" title="All 2 branches covered.">		if (kind.isKnown(key))</span>
+<span class="fc" id="L131">			return null;</span>
+<span class="fc" id="L132">		return kind.unknownWarning(Collections.singletonList(key), line);</span>
+	}
+
+	private NwNetwork innermostNetwork() {
+<span class="fc bfc" id="L136" title="All 2 branches covered.">		for (int i = open.size() - 1; i &gt;= 0; i--)</span>
+<span class="fc bfc" id="L137" title="All 2 branches covered.">			if (open.get(i) instanceof NwNetwork)</span>
+<span class="fc" id="L138">				return (NwNetwork) open.get(i);</span>
+
+<span class="fc" id="L140">		return null;</span>
+	}
+
+	private NwGroup innermostGroup() {
+<span class="fc bfc" id="L144" title="All 2 branches covered.">		for (int i = open.size() - 1; i &gt;= 0; i--)</span>
+<span class="fc bfc" id="L145" title="All 2 branches covered.">			if (open.get(i) instanceof NwGroup)</span>
+<span class="fc" id="L146">				return (NwGroup) open.get(i);</span>
+
+<span class="fc" id="L148">		return null;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

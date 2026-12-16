@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NwColumns.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.nwdiag.layout</a> &gt; <span class="el_source">NwColumns.java</span></div><h1>NwColumns.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.nwdiag.layout;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import net.sourceforge.plantuml.nwdiag.model.NwGroup;
+import net.sourceforge.plantuml.nwdiag.model.NwModel;
+import net.sourceforge.plantuml.nwdiag.model.NwNode;
+import net.sourceforge.plantuml.nwdiag.model.NwPeerLink;
+import net.sourceforge.plantuml.nwdiag.model.NwSlot;
+
+/**
+ * Gives every node a column (NWDIAG.md, 4.2).
+ * &lt;p&gt;
+ * A node occupies its column over its line, from its own level to the lowest bus it
+ * joins. A group is a block: its members are packed inside it (they may stack in one
+ * column), and no other node may enter the rectangle of the block.
+ * &lt;p&gt;
+ * Two orders are known. {@link #firstFit} takes the blocks in declaration order and
+ * puts each one at the first free column, as the former {@code NTetris} did, so the
+ * usual diagrams keep their picture. {@link #crossingPass} takes them level by level,
+ * those whose lines go down the deepest first, each one at the first free column
+ * from the bus it hangs from, rightwards: a line that goes down far is placed before
+ * the nodes that would push it under a bus it does not join.
+ */
+final class NwColumns {
+
+	// A group, or a single node
+	private static final class Block {
+
+		private final List&lt;NwNode&gt; members;
+		private final boolean group;
+
+<span class="fc" id="L75">		Block(List&lt;NwNode&gt; members, boolean group) {</span>
+<span class="fc" id="L76">			this.members = members;</span>
+<span class="fc" id="L77">			this.group = group;</span>
+<span class="fc" id="L78">		}</span>
+	}
+
+	private final NwLevels levels;
+	private final NwModel model;
+	private final NwOccupancy occupancy;
+<span class="fc" id="L84">	private final Map&lt;NwNode, Integer&gt; columns = new HashMap&lt;&gt;();</span>
+
+<span class="fc" id="L86">	private NwColumns(NwLevels levels) {</span>
+<span class="fc" id="L87">		this.levels = levels;</span>
+<span class="fc" id="L88">		this.model = levels.getModel();</span>
+<span class="fc" id="L89">		this.occupancy = new NwOccupancy(levels);</span>
+<span class="fc" id="L90">	}</span>
+
+	static Map&lt;NwNode, Integer&gt; firstFit(NwLevels levels) {
+<span class="fc" id="L93">		final NwColumns result = new NwColumns(levels);</span>
+<span class="fc bfc" id="L94" title="All 2 branches covered.">		for (Block block : result.blocks())</span>
+<span class="fc" id="L95">			result.place(block, 0);</span>
+<span class="fc" id="L96">		return result.columns;</span>
+	}
+
+	static Map&lt;NwNode, Integer&gt; crossingPass(NwLevels levels) {
+<span class="fc" id="L100">		final NwColumns result = new NwColumns(levels);</span>
+<span class="fc" id="L101">		final List&lt;Block&gt; blocks = result.blocks();</span>
+		// A stable sort: the declaration order stays between equal blocks
+<span class="fc" id="L103">		Collections.sort(blocks, new Comparator&lt;Block&gt;() {</span>
+			public int compare(Block b1, Block b2) {
+<span class="fc" id="L105">				final int cmp = Integer.compare(result.firstLevel(b1), result.firstLevel(b2));</span>
+<span class="fc bfc" id="L106" title="All 2 branches covered.">				if (cmp != 0)</span>
+<span class="fc" id="L107">					return cmp;</span>
+<span class="fc" id="L108">				return Integer.compare(result.depth(b2), result.depth(b1));</span>
+			}
+		});
+<span class="fc bfc" id="L111" title="All 2 branches covered.">		for (Block block : blocks)</span>
+<span class="fc" id="L112">			result.place(block, result.anchor(block));</span>
+<span class="fc" id="L113">		return result.columns;</span>
+	}
+
+	// The blocks, in the order of the first attachment of their first member: the
+	// slots in order, then the nodes on no slot
+	private List&lt;Block&gt; blocks() {
+<span class="fc" id="L119">		final Set&lt;NwNode&gt; order = new LinkedHashSet&lt;&gt;();</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">		for (NwSlot slot : model.getSlots())</span>
+<span class="fc" id="L121">			order.addAll(slot.getMembers());</span>
+<span class="fc" id="L122">		order.addAll(model.getNodes());</span>
+
+<span class="fc" id="L124">		final List&lt;Block&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L125">		final Set&lt;NwNode&gt; seen = new HashSet&lt;&gt;();</span>
+<span class="fc bfc" id="L126" title="All 2 branches covered.">		for (NwNode node : order) {</span>
+<span class="fc bfc" id="L127" title="All 2 branches covered.">			if (seen.contains(node))</span>
+<span class="fc" id="L128">				continue;</span>
+<span class="fc" id="L129">			final NwGroup group = model.getGroupOf(node);</span>
+<span class="fc bfc" id="L130" title="All 2 branches covered.">			final List&lt;NwNode&gt; members = group == null ? Collections.singletonList(node) : group.getMembers();</span>
+<span class="fc bfc" id="L131" title="All 2 branches covered.">			result.add(new Block(members, group != null));</span>
+<span class="fc" id="L132">			seen.addAll(members);</span>
+<span class="fc" id="L133">		}</span>
+<span class="fc" id="L134">		return result;</span>
+	}
+
+	private int firstLevel(Block block) {
+<span class="fc" id="L138">		int result = Integer.MAX_VALUE;</span>
+<span class="fc bfc" id="L139" title="All 2 branches covered.">		for (NwNode node : block.members)</span>
+<span class="fc" id="L140">			result = Math.min(result, levels.of(node));</span>
+<span class="fc" id="L141">		return result;</span>
+	}
+
+	// The lowest bus a member joins
+	private int depth(Block block) {
+<span class="fc" id="L146">		int result = 0;</span>
+<span class="fc bfc" id="L147" title="All 2 branches covered.">		for (NwNode node : block.members)</span>
+<span class="fc bfc" id="L148" title="All 2 branches covered.">			for (NwSlot slot : model.getSlotsOf(node))</span>
+<span class="fc" id="L149">				result = Math.max(result, levels.of(slot));</span>
+<span class="fc" id="L150">		return result;</span>
+	}
+
+	// The column of the bus the block hangs from: the upper end of its peer link, or
+	// the leftmost node already placed on its network
+	private int anchor(Block block) {
+<span class="fc" id="L156">		int result = Integer.MAX_VALUE;</span>
+<span class="fc bfc" id="L157" title="All 2 branches covered.">		for (NwNode node : block.members) {</span>
+<span class="fc" id="L158">			final NwSlot slot = levels.getHanging(node);</span>
+<span class="pc bpc" id="L159" title="1 of 2 branches missed.">			if (slot == null)</span>
+<span class="nc" id="L160">				continue;</span>
+<span class="pc bpc" id="L161" title="1 of 2 branches missed.">			if (slot instanceof NwPeerLink) {</span>
+<span class="nc" id="L162">				final Integer upper = columns.get(((NwPeerLink) slot).getUpper());</span>
+<span class="nc bnc" id="L163" title="All 2 branches missed.">				if (upper != null)</span>
+<span class="nc" id="L164">					return upper;</span>
+			}
+<span class="fc bfc" id="L166" title="All 2 branches covered.">			for (NwNode member : slot.getMembers()) {</span>
+<span class="fc" id="L167">				final Integer column = columns.get(member);</span>
+<span class="fc bfc" id="L168" title="All 2 branches covered.">				if (column != null)</span>
+<span class="fc" id="L169">					result = Math.min(result, column);</span>
+<span class="fc" id="L170">			}</span>
+<span class="fc" id="L171">		}</span>
+<span class="fc bfc" id="L172" title="All 2 branches covered.">		return result == Integer.MAX_VALUE ? 0 : result;</span>
+	}
+
+	// The block at the first free column from start, rightwards
+	private void place(Block block, int start) {
+		// Inside the block, the members are packed by a local first-fit
+<span class="fc" id="L178">		final NwOccupancy local = new NwOccupancy(levels);</span>
+<span class="fc" id="L179">		final int[] offsets = new int[block.members.size()];</span>
+<span class="fc" id="L180">		int width = 0;</span>
+<span class="fc" id="L181">		int top = Integer.MAX_VALUE;</span>
+<span class="fc" id="L182">		int bottom = Integer.MIN_VALUE;</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">		for (int i = 0; i &lt; offsets.length; i++) {</span>
+<span class="fc" id="L184">			final NwNode node = block.members.get(i);</span>
+<span class="fc" id="L185">			int c = 0;</span>
+<span class="fc bfc" id="L186" title="All 2 branches covered.">			while (local.isFree(c, levels.top(node), levels.bottom(node)) == false)</span>
+<span class="fc" id="L187">				c++;</span>
+<span class="fc" id="L188">			local.take(c, levels.top(node), levels.bottom(node));</span>
+<span class="fc" id="L189">			offsets[i] = c;</span>
+<span class="fc" id="L190">			width = Math.max(width, c + 1);</span>
+<span class="fc" id="L191">			top = Math.min(top, levels.top(node));</span>
+<span class="fc" id="L192">			bottom = Math.max(bottom, levels.bottom(node));</span>
+		}
+
+<span class="fc" id="L195">		for (int x = start;; x++)</span>
+<span class="fc bfc" id="L196" title="All 2 branches covered.">			if (fits(block, offsets, width, top, bottom, x)) {</span>
+<span class="fc bfc" id="L197" title="All 2 branches covered.">				for (int i = 0; i &lt; offsets.length; i++) {</span>
+<span class="fc" id="L198">					final NwNode node = block.members.get(i);</span>
+<span class="fc" id="L199">					columns.put(node, x + offsets[i]);</span>
+<span class="fc bfc" id="L200" title="All 2 branches covered.">					if (block.group == false)</span>
+<span class="fc" id="L201">						occupancy.take(x + offsets[i], levels.top(node), levels.bottom(node));</span>
+				}
+				// A group is a rectangle: no other node may enter it
+<span class="fc bfc" id="L204" title="All 2 branches covered.">				if (block.group)</span>
+<span class="fc bfc" id="L205" title="All 2 branches covered.">					for (int k = 0; k &lt; width; k++)</span>
+<span class="fc" id="L206">						occupancy.take(x + k, top, bottom);</span>
+<span class="fc" id="L207">				return;</span>
+			}
+	}
+
+	private boolean fits(Block block, int[] offsets, int width, int top, int bottom, int x) {
+<span class="fc bfc" id="L212" title="All 2 branches covered.">		if (block.group)</span>
+<span class="fc bfc" id="L213" title="All 2 branches covered.">			for (int k = 0; k &lt; width; k++)</span>
+<span class="fc bfc" id="L214" title="All 2 branches covered.">				if (occupancy.isFree(x + k, top, bottom) == false)</span>
+<span class="fc" id="L215">					return false;</span>
+
+<span class="fc bfc" id="L217" title="All 2 branches covered.">		for (int i = 0; i &lt; offsets.length; i++) {</span>
+<span class="fc" id="L218">			final NwNode node = block.members.get(i);</span>
+<span class="fc bfc" id="L219" title="All 2 branches covered.">			if (occupancy.isFree(x + offsets[i], levels.top(node), levels.bottom(node)) == false)</span>
+<span class="fc" id="L220">				return false;</span>
+		}
+<span class="fc" id="L222">		return true;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

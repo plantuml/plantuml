@@ -89,18 +89,18 @@ public class USymbolFolder extends USymbol {
 <span class="fc" id="L89">		final double htitle = getHTitle(dimName);</span>
 
 		final Shadowable shape;
-<span class="pc bpc" id="L92" title="1 of 2 branches missed.">		if (roundCorner == 0) {</span>
-<span class="nc" id="L93">			final UPolygon poly = new UPolygon();</span>
-<span class="nc" id="L94">			poly.addPoint(0, 0);</span>
-<span class="nc" id="L95">			poly.addPoint(wtitle, 0);</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">		if (roundCorner == 0) {</span>
+<span class="fc" id="L93">			final UPolygon poly = new UPolygon();</span>
+<span class="fc" id="L94">			poly.addPoint(0, 0);</span>
+<span class="fc" id="L95">			poly.addPoint(wtitle, 0);</span>
 
-<span class="nc" id="L97">			poly.addPoint(wtitle + marginTitleX3, htitle);</span>
-<span class="nc" id="L98">			poly.addPoint(width, htitle);</span>
-<span class="nc" id="L99">			poly.addPoint(width, height);</span>
-<span class="nc" id="L100">			poly.addPoint(0, height);</span>
-<span class="nc" id="L101">			poly.addPoint(0, 0);</span>
-<span class="nc" id="L102">			shape = poly;</span>
-<span class="nc" id="L103">		} else {</span>
+<span class="fc" id="L97">			poly.addPoint(wtitle + marginTitleX3, htitle);</span>
+<span class="fc" id="L98">			poly.addPoint(width, htitle);</span>
+<span class="fc" id="L99">			poly.addPoint(width, height);</span>
+<span class="fc" id="L100">			poly.addPoint(0, height);</span>
+<span class="fc" id="L101">			poly.addPoint(0, 0);</span>
+<span class="fc" id="L102">			shape = poly;</span>
+<span class="fc" id="L103">		} else {</span>
 <span class="fc" id="L104">			final UPath path = UPath.none();</span>
 <span class="fc" id="L105">			path.moveTo(roundCorner / 2, 0);</span>
 <span class="fc" id="L106">			path.lineTo(wtitle - roundCorner / 2, 0);</span>

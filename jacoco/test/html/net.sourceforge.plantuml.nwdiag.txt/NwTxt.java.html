@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NwTxt.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.nwdiag.txt</a> &gt; <span class="el_source">NwTxt.java</span></div><h1>NwTxt.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.nwdiag.txt;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import net.sourceforge.plantuml.StringUtils;
+import net.sourceforge.plantuml.asciiverse.ADimension2D;
+import net.sourceforge.plantuml.asciiverse.AsciiBlock;
+import net.sourceforge.plantuml.asciiverse.InfinitePlan;
+import net.sourceforge.plantuml.nwdiag.geometry.NwGeometry;
+import net.sourceforge.plantuml.nwdiag.layout.NwLayout;
+import net.sourceforge.plantuml.nwdiag.model.NwGroup;
+import net.sourceforge.plantuml.nwdiag.model.NwModel;
+import net.sourceforge.plantuml.nwdiag.model.NwNetwork;
+import net.sourceforge.plantuml.nwdiag.model.NwNode;
+import net.sourceforge.plantuml.nwdiag.model.NwPeerLink;
+import net.sourceforge.plantuml.nwdiag.model.NwSlot;
+import net.sourceforge.plantuml.skin.Pragma;
+
+/**
+ * A network diagram drawn as text, UTXT or ATXT (NWDIAG.md, 4.4): the geometry of
+ * the characters, drawn through an {@link NwCharset}. Sprites, OpenIconic and colors
+ * are left out.
+ * &lt;p&gt;
+ * The drawing order makes the overlaps right: the groups first, then the buses,
+ * then the lines (a line goes behind a bus it does not join), the labels of the
+ * groups between the lines, and the boxes last.
+ */
+public final class NwTxt implements AsciiBlock {
+
+<span class="fc" id="L68">	private static final Set&lt;String&gt; ROUNDED = new HashSet&lt;&gt;(</span>
+<span class="fc" id="L69">			Arrays.asList(&quot;cloud&quot;, &quot;database&quot;, &quot;storage&quot;, &quot;usecase&quot;, &quot;person&quot;, &quot;actor&quot;));</span>
+
+	private final NwLayout layout;
+	private final NwModel model;
+	private final NwMetricsTxt metrics;
+	private final NwGeometry geometry;
+	private final NwCharset charset;
+<span class="fc" id="L76">	private final NwTxtCanvas canvas = new NwTxtCanvas();</span>
+
+<span class="fc" id="L78">	public NwTxt(NwLayout layout, Pragma pragma, boolean unicode) {</span>
+<span class="fc" id="L79">		this.layout = layout;</span>
+<span class="fc" id="L80">		this.model = layout.getModel();</span>
+<span class="fc" id="L81">		this.metrics = new NwMetricsTxt(pragma);</span>
+<span class="fc" id="L82">		this.geometry = new NwGeometry(layout, metrics);</span>
+<span class="fc" id="L83">		this.charset = new NwCharset(unicode);</span>
+<span class="fc" id="L84">		drawGroups();</span>
+<span class="fc" id="L85">		drawBuses();</span>
+<span class="fc bfc" id="L86" title="All 2 branches covered.">		for (NwNode node : model.getNodes())</span>
+<span class="fc" id="L87">			drawLine(node);</span>
+<span class="fc bfc" id="L88" title="All 2 branches covered.">		for (NwSlot slot : model.getSlots())</span>
+<span class="fc bfc" id="L89" title="All 2 branches covered.">			if (geometry.isElbow(slot))</span>
+<span class="fc" id="L90">				drawElbow((NwPeerLink) slot);</span>
+<span class="fc" id="L91">		drawGroupLabels();</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">		for (NwNode node : model.getNodes())</span>
+<span class="fc" id="L93">			drawBox(node);</span>
+<span class="fc" id="L94">	}</span>
+
+	@Override
+	public ADimension2D asciiDimension() {
+<span class="fc" id="L98">		return canvas.getDimension();</span>
+	}
+
+	@Override
+	public void asciiDraw(InfinitePlan plan) {
+<span class="fc" id="L103">		canvas.drawOn(plan);</span>
+<span class="fc" id="L104">	}</span>
+
+	private static int cell(double value) {
+<span class="fc" id="L107">		return (int) Math.round(value);</span>
+	}
+
+	private void drawGroups() {
+<span class="fc bfc" id="L111" title="All 2 branches covered.">		for (NwGroup group : model.getGroups()) {</span>
+<span class="fc" id="L112">			final double[] border = geometry.getGroupBorder(group);</span>
+<span class="pc bpc" id="L113" title="1 of 2 branches missed.">			if (border == null)</span>
+<span class="nc" id="L114">				continue;</span>
+<span class="fc" id="L115">			final int x0 = cell(border[0]);</span>
+<span class="fc" id="L116">			final int y0 = cell(border[1]);</span>
+<span class="fc" id="L117">			final int x1 = cell(border[2]);</span>
+<span class="fc" id="L118">			final int y1 = cell(border[3]);</span>
+<span class="fc bfc" id="L119" title="All 2 branches covered.">			for (int x = x0; x &lt;= x1; x++) {</span>
+<span class="fc" id="L120">				canvas.put(x, y0, charset.groupH());</span>
+<span class="fc" id="L121">				canvas.put(x, y1, charset.groupH());</span>
+			}
+<span class="fc bfc" id="L123" title="All 2 branches covered.">			for (int y = y0; y &lt;= y1; y++) {</span>
+<span class="fc" id="L124">				canvas.put(x0, y, charset.groupV());</span>
+<span class="fc" id="L125">				canvas.put(x1, y, charset.groupV());</span>
+			}
+<span class="fc" id="L127">			canvas.put(x0, y0, charset.groupCorner(0));</span>
+<span class="fc" id="L128">			canvas.put(x1, y0, charset.groupCorner(1));</span>
+<span class="fc" id="L129">			canvas.put(x1, y1, charset.groupCorner(2));</span>
+<span class="fc" id="L130">			canvas.put(x0, y1, charset.groupCorner(3));</span>
+<span class="fc" id="L131">		}</span>
+<span class="fc" id="L132">	}</span>
+
+	private void drawBuses() {
+<span class="fc" id="L135">		final int gutter = cell(geometry.getGutter());</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">		for (NwNetwork network : model.getNetworks()) {</span>
+<span class="fc" id="L137">			final int y = cell(geometry.getBusY(network));</span>
+<span class="fc bfc" id="L138" title="All 2 branches covered.">			for (int x = cell(geometry.getBusStart(network)); x &lt;= cell(geometry.getBusEnd(network)); x++)</span>
+<span class="fc" id="L139">				canvas.put(x, y, charset.bus());</span>
+<span class="fc" id="L140">			final List&lt;String&gt; labels = metrics.getNetworkLines(network);</span>
+<span class="fc bfc" id="L141" title="All 2 branches covered.">			for (int k = 0; k &lt; labels.size(); k++)</span>
+<span class="fc" id="L142">				canvas.text(gutter - labels.get(k).length(), y + k, labels.get(k));</span>
+<span class="fc" id="L143">		}</span>
+<span class="fc" id="L144">	}</span>
+
+	// The line of the node: up to the bus or the peer it hangs from, and down through
+	// every lower bus it joins
+	private void drawLine(NwNode node) {
+<span class="fc" id="L149">		final int x = cell(geometry.getLineX(node));</span>
+<span class="fc" id="L150">		final int top = cell(geometry.getBoxY(node));</span>
+<span class="fc" id="L151">		final int bottom = top + cell(geometry.getBoxSize(node).getHeight()) - 1;</span>
+<span class="fc" id="L152">		final int level = layout.getLevel(node);</span>
+
+<span class="fc" id="L154">		final NwSlot hanging = layout.getHangingSlot(node);</span>
+<span class="fc bfc" id="L155" title="All 4 branches covered.">		if (hanging != null &amp;&amp; layout.getLevel(hanging) &lt; level) {</span>
+<span class="fc" id="L156">			final int bus = cell(geometry.getBusY(hanging));</span>
+<span class="fc bfc" id="L157" title="All 2 branches covered.">			if (hanging.isVisible()) {</span>
+<span class="fc" id="L158">				vline(x, bus + 1, top - 1);</span>
+<span class="fc" id="L159">				junction(x, bus, false, true);</span>
+<span class="fc bfc" id="L160" title="All 2 branches covered.">			} else if (geometry.isElbow(hanging)) {</span>
+<span class="fc" id="L161">				vline(x, bus + 1, top - 1);</span>
+			} else {
+<span class="fc" id="L163">				vline(x, bus, top - 1);</span>
+			}
+<span class="fc" id="L165">			drawAddress(node, hanging);</span>
+		}
+
+<span class="fc" id="L168">		final List&lt;NwSlot&gt; lowers = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L169" title="All 2 branches covered.">		for (NwSlot slot : model.getSlotsOf(node))</span>
+<span class="fc bfc" id="L170" title="All 2 branches covered.">			if (layout.getLevel(slot) &gt; level)</span>
+<span class="fc" id="L171">				lowers.add(slot);</span>
+<span class="fc bfc" id="L172" title="All 2 branches covered.">		if (lowers.isEmpty())</span>
+<span class="fc" id="L173">			return;</span>
+
+<span class="fc" id="L175">		NwSlot deepest = lowers.get(0);</span>
+<span class="fc bfc" id="L176" title="All 2 branches covered.">		for (NwSlot slot : lowers)</span>
+<span class="fc bfc" id="L177" title="All 2 branches covered.">			if (layout.getLevel(slot) &gt; layout.getLevel(deepest))</span>
+<span class="fc" id="L178">				deepest = slot;</span>
+<span class="fc" id="L179">		final int end = cell(geometry.getBusY(deepest));</span>
+<span class="fc bfc" id="L180" title="All 4 branches covered.">		if (deepest.isVisible() || geometry.isElbow(deepest))</span>
+<span class="fc" id="L181">			vline(x, bottom + 1, end - 1);</span>
+		else
+<span class="fc" id="L183">			vline(x, bottom + 1, end);</span>
+<span class="fc bfc" id="L184" title="All 2 branches covered.">		for (NwSlot slot : lowers) {</span>
+<span class="fc" id="L185">			final int bus = cell(geometry.getBusY(slot));</span>
+<span class="fc bfc" id="L186" title="All 2 branches covered.">			junction(x, bus, true, bus &lt; end);</span>
+<span class="fc" id="L187">			drawAddress(node, slot);</span>
+<span class="fc" id="L188">		}</span>
+<span class="fc" id="L189">	}</span>
+
+	// A line goes behind a bus it does not join: the bus is left as it is
+	private void vline(int x, int y1, int y2) {
+<span class="fc bfc" id="L193" title="All 2 branches covered.">		for (int y = y1; y &lt;= y2; y++)</span>
+<span class="fc bfc" id="L194" title="All 2 branches covered.">			if (charset.isBus(canvas.get(x, y)) == false)</span>
+<span class="fc" id="L195">				canvas.put(x, y, charset.line());</span>
+<span class="fc" id="L196">	}</span>
+
+	private void junction(int x, int y, boolean fromAbove, boolean fromBelow) {
+<span class="fc" id="L199">		final char c = canvas.get(x, y);</span>
+<span class="fc bfc" id="L200" title="All 2 branches covered.">		if (charset.isBus(c) == false)</span>
+<span class="fc" id="L201">			return;</span>
+<span class="pc bpc" id="L202" title="1 of 6 branches missed.">		final boolean up = fromAbove || c == charset.busUp() || c == charset.busBoth();</span>
+<span class="pc bpc" id="L203" title="1 of 6 branches missed.">		final boolean down = fromBelow || c == charset.busDown() || c == charset.busBoth();</span>
+<span class="fc bfc" id="L204" title="All 4 branches covered.">		if (up &amp;&amp; down)</span>
+<span class="fc" id="L205">			canvas.put(x, y, charset.busBoth());</span>
+<span class="fc bfc" id="L206" title="All 2 branches covered.">		else if (up)</span>
+<span class="fc" id="L207">			canvas.put(x, y, charset.busUp());</span>
+		else
+<span class="fc" id="L209">			canvas.put(x, y, charset.busDown());</span>
+<span class="fc" id="L210">	}</span>
+
+	private void drawAddress(NwNode node, NwSlot slot) {
+<span class="fc" id="L213">		final List&lt;String&gt; lines = metrics.getAddressLines(geometry.getAddress(node, slot));</span>
+<span class="fc" id="L214">		final int x = cell(geometry.getAddressX(node));</span>
+<span class="fc" id="L215">		final int y = cell(geometry.getAddressY(node, slot));</span>
+<span class="fc bfc" id="L216" title="All 2 branches covered.">		for (int k = 0; k &lt; lines.size(); k++)</span>
+<span class="fc" id="L217">			canvas.text(x, y + k, lines.get(k));</span>
+<span class="fc" id="L218">	}</span>
+
+	// The two ends of a peer link that are not in the same column, joined on the row
+	// of its hidden bus
+	private void drawElbow(NwPeerLink link) {
+<span class="fc" id="L223">		final int y = cell(geometry.getBusY(link));</span>
+<span class="fc" id="L224">		final int x1 = cell(geometry.getBusStart(link));</span>
+<span class="fc" id="L225">		final int x2 = cell(geometry.getBusEnd(link));</span>
+<span class="fc bfc" id="L226" title="All 2 branches covered.">		for (int x = x1 + 1; x &lt; x2; x++)</span>
+<span class="pc bpc" id="L227" title="1 of 2 branches missed.">			if (canvas.get(x, y) == ' ')</span>
+<span class="fc" id="L228">				canvas.put(x, y, charset.elbow());</span>
+<span class="fc bfc" id="L229" title="All 2 branches covered.">		for (NwNode end : link.getMembers()) {</span>
+<span class="fc" id="L230">			final int x = cell(geometry.getLineX(end));</span>
+<span class="fc bfc" id="L231" title="All 2 branches covered.">			final boolean up = layout.getLevel(end) &lt; layout.getLevel(link);</span>
+<span class="fc bfc" id="L232" title="All 2 branches covered.">			canvas.put(x, y, charset.elbowCorner(up, x == x1));</span>
+<span class="fc" id="L233">		}</span>
+<span class="fc" id="L234">	}</span>
+
+	// On the top border, between the lines when there is room
+	private void drawGroupLabels() {
+<span class="fc bfc" id="L238" title="All 2 branches covered.">		for (NwGroup group : model.getGroups()) {</span>
+<span class="fc" id="L239">			final String label = metrics.getGroupLabel(group);</span>
+<span class="fc" id="L240">			final double[] border = geometry.getGroupBorder(group);</span>
+<span class="pc bpc" id="L241" title="1 of 4 branches missed.">			if (label == null || border == null)</span>
+<span class="nc" id="L242">				continue;</span>
+<span class="fc" id="L243">			final String text = &quot; &quot; + label + &quot; &quot;;</span>
+<span class="fc" id="L244">			final int x0 = cell(border[0]);</span>
+<span class="fc" id="L245">			final int y0 = cell(border[1]);</span>
+<span class="fc" id="L246">			final int x1 = cell(border[2]);</span>
+<span class="fc" id="L247">			int start = x0 + 2;</span>
+<span class="pc bpc" id="L248" title="1 of 2 branches missed.">			for (int x = x0 + 2; x &lt; x1 - text.length(); x++)</span>
+<span class="fc bfc" id="L249" title="All 2 branches covered.">				if (isFreeOfLines(x, y0, text.length())) {</span>
+<span class="fc" id="L250">					start = x;</span>
+<span class="fc" id="L251">					break;</span>
+				}
+<span class="fc" id="L253">			canvas.text(start, y0, text);</span>
+<span class="fc" id="L254">		}</span>
+<span class="fc" id="L255">	}</span>
+
+	private boolean isFreeOfLines(int x, int y, int length) {
+<span class="fc bfc" id="L258" title="All 2 branches covered.">		for (int k = 0; k &lt; length; k++)</span>
+<span class="fc bfc" id="L259" title="All 2 branches covered.">			if (canvas.get(x + k, y) == charset.line())</span>
+<span class="fc" id="L260">				return false;</span>
+<span class="fc" id="L261">		return true;</span>
+	}
+
+	// The box hides what is behind it; the line of the node meets its border
+	private void drawBox(NwNode node) {
+<span class="fc" id="L266">		final List&lt;String&gt; lines = metrics.getNodeLines(node);</span>
+<span class="fc" id="L267">		final int x0 = cell(geometry.getBoxX(node));</span>
+<span class="fc" id="L268">		final int y0 = cell(geometry.getBoxY(node));</span>
+<span class="fc" id="L269">		final int width = cell(geometry.getBoxSize(node).getWidth());</span>
+<span class="fc" id="L270">		final int y1 = y0 + lines.size() + 1;</span>
+<span class="fc bfc" id="L271" title="All 2 branches covered.">		final boolean rounded = node.getShape() != null</span>
+<span class="fc bfc" id="L272" title="All 2 branches covered.">				&amp;&amp; ROUNDED.contains(StringUtils.goLowerCase(node.getShape()));</span>
+
+<span class="fc bfc" id="L274" title="All 2 branches covered.">		for (int x = x0; x &lt; x0 + width; x++) {</span>
+<span class="fc" id="L275">			canvas.put(x, y0, charset.boxH());</span>
+<span class="fc" id="L276">			canvas.put(x, y1, charset.boxH());</span>
+		}
+<span class="fc" id="L278">		canvas.put(x0, y0, charset.boxCorner(0, rounded));</span>
+<span class="fc" id="L279">		canvas.put(x0 + width - 1, y0, charset.boxCorner(1, rounded));</span>
+<span class="fc" id="L280">		canvas.put(x0 + width - 1, y1, charset.boxCorner(2, rounded));</span>
+<span class="fc" id="L281">		canvas.put(x0, y1, charset.boxCorner(3, rounded));</span>
+<span class="fc bfc" id="L282" title="All 2 branches covered.">		for (int k = 0; k &lt; lines.size(); k++) {</span>
+<span class="fc" id="L283">			final String line = lines.get(k);</span>
+<span class="fc" id="L284">			final int pad = width - 2 - line.length();</span>
+<span class="fc" id="L285">			canvas.put(x0, y0 + 1 + k, charset.boxV());</span>
+<span class="fc bfc" id="L286" title="All 2 branches covered.">			for (int x = x0 + 1; x &lt; x0 + width - 1; x++)</span>
+<span class="fc" id="L287">				canvas.put(x, y0 + 1 + k, ' ');</span>
+<span class="fc" id="L288">			canvas.text(x0 + 1 + pad / 2, y0 + 1 + k, line);</span>
+<span class="fc" id="L289">			canvas.put(x0 + width - 1, y0 + 1 + k, charset.boxV());</span>
+		}
+
+<span class="fc" id="L292">		final int x = cell(geometry.getLineX(node));</span>
+<span class="fc" id="L293">		final NwSlot hanging = layout.getHangingSlot(node);</span>
+<span class="fc bfc" id="L294" title="All 4 branches covered.">		if (hanging != null &amp;&amp; layout.getLevel(hanging) &lt; layout.getLevel(node))</span>
+<span class="fc" id="L295">			canvas.put(x, y0, charset.boxTop());</span>
+<span class="fc bfc" id="L296" title="All 2 branches covered.">		for (NwSlot slot : model.getSlotsOf(node))</span>
+<span class="fc bfc" id="L297" title="All 2 branches covered.">			if (layout.getLevel(slot) &gt; layout.getLevel(node))</span>
+<span class="fc" id="L298">				canvas.put(x, y1, charset.boxBottom());</span>
+<span class="fc" id="L299">	}</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

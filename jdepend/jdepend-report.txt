@@ -2677,12 +2677,12 @@ Stats:
     Concrete Classes: 10
     Abstract Classes: 1
 
-    Ca: 5
+    Ca: 6
     Ce: 11
 
     A: 0.09
-    I: 0.69
-    D: 0.22
+    I: 0.65
+    D: 0.26
 
 Abstract Classes:
     net.sourceforge.plantuml.asciiverse.AsciiBlock
@@ -2714,6 +2714,7 @@ Depends Upon:
 
 Used By:
     net.sourceforge.plantuml.gantt
+    net.sourceforge.plantuml.nwdiag.txt
     net.sourceforge.plantuml.sequencediagram.graphic
     net.sourceforge.plantuml.sequencediagram.teoz
     net.sourceforge.plantuml.wbs
@@ -6697,7 +6698,7 @@ Stats:
     Concrete Classes: 15
     Abstract Classes: 4
 
-    Ca: 67
+    Ca: 68
     Ce: 14
 
     A: 0.21
@@ -6789,6 +6790,7 @@ Used By:
     net.sourceforge.plantuml.klimt.sprite
     net.sourceforge.plantuml.mindmap
     net.sourceforge.plantuml.nwdiag.core
+    net.sourceforge.plantuml.nwdiag.txt
     net.sourceforge.plantuml.objectdiagram
     net.sourceforge.plantuml.salt
     net.sourceforge.plantuml.salt.element
@@ -7791,11 +7793,11 @@ Stats:
     Concrete Classes: 29
     Abstract Classes: 6
 
-    Ca: 96
+    Ca: 98
     Ce: 9
 
     A: 0.17
-    I: 0.09
+    I: 0.08
     D: 0.74
 
 Abstract Classes:
@@ -7915,7 +7917,9 @@ Used By:
     net.sourceforge.plantuml.ngdot.layout
     net.sourceforge.plantuml.nwdiag
     net.sourceforge.plantuml.nwdiag.core
+    net.sourceforge.plantuml.nwdiag.geometry
     net.sourceforge.plantuml.nwdiag.next
+    net.sourceforge.plantuml.nwdiag.txt
     net.sourceforge.plantuml.openiconic
     net.sourceforge.plantuml.openpdf
     net.sourceforge.plantuml.packetdiag
@@ -8925,6 +8929,104 @@ Used By:
     net.sourceforge.plantuml.nwdiag.next
 
 --------------------------------------------------
+- Package: net.sourceforge.plantuml.nwdiag.geometry
+--------------------------------------------------
+
+Stats:
+    Total Classes: 2
+    Concrete Classes: 1
+    Abstract Classes: 1
+
+    Ca: 1
+    Ce: 5
+
+    A: 0.5
+    I: 0.83
+    D: 0.33
+
+Abstract Classes:
+    net.sourceforge.plantuml.nwdiag.geometry.NwMetrics
+
+Concrete Classes:
+    net.sourceforge.plantuml.nwdiag.geometry.NwGeometry
+
+Depends Upon:
+    java.lang
+    java.util
+    net.sourceforge.plantuml.klimt.geom
+    net.sourceforge.plantuml.nwdiag.layout
+    net.sourceforge.plantuml.nwdiag.model
+
+Used By:
+    net.sourceforge.plantuml.nwdiag.txt
+
+--------------------------------------------------
+- Package: net.sourceforge.plantuml.nwdiag.layout
+--------------------------------------------------
+
+Stats:
+    Total Classes: 5
+    Concrete Classes: 5
+    Abstract Classes: 0
+
+    Ca: 1
+    Ce: 3
+
+    A: 0
+    I: 0.75
+    D: 0.25
+
+Abstract Classes:
+
+Concrete Classes:
+    net.sourceforge.plantuml.nwdiag.layout.NwColumns
+    net.sourceforge.plantuml.nwdiag.layout.NwColumns$1
+    net.sourceforge.plantuml.nwdiag.layout.NwColumns$Block
+    net.sourceforge.plantuml.nwdiag.layout.NwLevels
+    net.sourceforge.plantuml.nwdiag.layout.NwOccupancy
+
+Depends Upon:
+    java.lang
+    java.util
+    net.sourceforge.plantuml.nwdiag.model
+
+Used By:
+    net.sourceforge.plantuml.nwdiag.geometry
+
+--------------------------------------------------
+- Package: net.sourceforge.plantuml.nwdiag.model
+--------------------------------------------------
+
+Stats:
+    Total Classes: 4
+    Concrete Classes: 3
+    Abstract Classes: 1
+
+    Ca: 3
+    Ce: 2
+
+    A: 0.25
+    I: 0.4
+    D: 0.35
+
+Abstract Classes:
+    net.sourceforge.plantuml.nwdiag.model.NwSlot
+
+Concrete Classes:
+    net.sourceforge.plantuml.nwdiag.model.NwAttachment
+    net.sourceforge.plantuml.nwdiag.model.NwModel
+    net.sourceforge.plantuml.nwdiag.model.NwNode
+
+Depends Upon:
+    java.lang
+    java.util
+
+Used By:
+    net.sourceforge.plantuml.nwdiag.geometry
+    net.sourceforge.plantuml.nwdiag.layout
+    net.sourceforge.plantuml.nwdiag.txt
+
+--------------------------------------------------
 - Package: net.sourceforge.plantuml.nwdiag.next
 --------------------------------------------------
 
@@ -8966,6 +9068,42 @@ Depends Upon:
 
 Used By:
     net.sourceforge.plantuml.nwdiag.core
+
+--------------------------------------------------
+- Package: net.sourceforge.plantuml.nwdiag.txt
+--------------------------------------------------
+
+Stats:
+    Total Classes: 3
+    Concrete Classes: 3
+    Abstract Classes: 0
+
+    Ca: 0
+    Ce: 8
+
+    A: 0
+    I: 1
+    D: 0
+
+Abstract Classes:
+
+Concrete Classes:
+    net.sourceforge.plantuml.nwdiag.txt.NwCharset
+    net.sourceforge.plantuml.nwdiag.txt.NwMetricsTxt
+    net.sourceforge.plantuml.nwdiag.txt.NwTxtCanvas
+
+Depends Upon:
+    java.lang
+    java.util
+    net.sourceforge.plantuml.asciiverse
+    net.sourceforge.plantuml.klimt.creole
+    net.sourceforge.plantuml.klimt.geom
+    net.sourceforge.plantuml.nwdiag.geometry
+    net.sourceforge.plantuml.nwdiag.model
+    net.sourceforge.plantuml.skin
+
+Used By:
+    Not used by any packages.
 
 --------------------------------------------------
 - Package: net.sourceforge.plantuml.objectdiagram
@@ -10565,12 +10703,12 @@ Stats:
     Concrete Classes: 30
     Abstract Classes: 5
 
-    Ca: 38
+    Ca: 39
     Ce: 27
 
     A: 0.14
-    I: 0.42
-    D: 0.44
+    I: 0.41
+    D: 0.45
 
 Abstract Classes:
     net.sourceforge.plantuml.skin.AbstractComponent
@@ -10666,6 +10804,7 @@ Used By:
     net.sourceforge.plantuml.klimt.sprite
     net.sourceforge.plantuml.mindmap
     net.sourceforge.plantuml.nwdiag.core
+    net.sourceforge.plantuml.nwdiag.txt
     net.sourceforge.plantuml.salt
     net.sourceforge.plantuml.salt.element
     net.sourceforge.plantuml.sequencediagram
@@ -14700,20 +14839,18 @@ Used By:
 
 com.plantuml.ubrex
     |
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 com.plantuml.ubrex.builder
     |
     |   com.plantuml.ubrex
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 gen.lib.cdt
     |
@@ -14770,120 +14907,134 @@ h
 
 net.atmp
     |
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.abel
     |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml
     |
-    |   net.sourceforge.plantuml.klimt.sprite
-    |   net.sourceforge.plantuml.utils
+    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.abel
     |
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
     |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.activitydiagram
     |
-    |   net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.activitydiagram.command
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.activitydiagram3
     |
     |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.activitydiagram3.command
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.activitydiagram3.ftile
     |
-    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.activitydiagram3.ftile.vcompact
     |
-    |-> net.sourceforge.plantuml.style
-    |   net.sourceforge.plantuml.style.parser
-    |-> net.sourceforge.plantuml.style
+    |   net.sourceforge.plantuml.decoration
+    |   net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.activitydiagram3.ftile.vcompact.cond
     |
-    |   net.sourceforge.plantuml.url
-    |   com.plantuml.ubrex
-    |   net.sourceforge.plantuml.utils
+    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.activitydiagram3.ftile.vertical
     |
     |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.activitydiagram3.gtile
     |
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.ant
     |
     |   net.sourceforge.plantuml
-    |   net.sourceforge.plantuml.klimt.sprite
-    |   net.sourceforge.plantuml.utils
+    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.api
     |
     |   net.sourceforge.plantuml.url
-    |   com.plantuml.ubrex
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |   net.sourceforge.plantuml.klimt.font
+    |-> net.sourceforge.plantuml.klimt.geom
 
 net.sourceforge.plantuml.api.mda.option2
     |
     |   net.sourceforge.plantuml.mda
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.abel
     |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.api.v2
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.preproc
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.argon2
     |
@@ -14903,14 +15054,17 @@ net.sourceforge.plantuml.argon2.model
 
 net.sourceforge.plantuml.asciiart
     |
-    |-> net.sourceforge.plantuml.style
-    |   net.sourceforge.plantuml.style.parser
-    |-> net.sourceforge.plantuml.style
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.asciiverse
     |
+    |   net.sourceforge.plantuml.asciiart
     |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.board
@@ -14921,640 +15075,764 @@ net.sourceforge.plantuml.board
 
 net.sourceforge.plantuml.bpm
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.braille
     |
-    |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
-    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.chart
     |
     |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.chart.command
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.chart.txt
     |
     |   net.sourceforge.plantuml.abel
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
     |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.cheneer
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.cheneer.command
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |-> net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |   net.sourceforge.plantuml.utils
+    |-> net.sourceforge.plantuml.regex
 
 net.sourceforge.plantuml.classdiagram
     |
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.classdiagram.command
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.cli
     |
     |   net.sourceforge.plantuml.teavm.c
-    |   net.sourceforge.plantuml.salt
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.drawing.raster
+    |   net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.code
     |
     |   net.sourceforge.plantuml
-    |   net.sourceforge.plantuml.klimt.sprite
-    |   net.sourceforge.plantuml.utils
+    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.command
     |
-    |   net.sourceforge.plantuml.url
-    |   com.plantuml.ubrex
-    |   net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.command.note
     |
-    |   net.sourceforge.plantuml.url
-    |   com.plantuml.ubrex
-    |   net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.command
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.command.note.sequence
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.core
     |
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.crash
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.cruise
     |
-    |   net.sourceforge.plantuml.abel
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.svek
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.cucadiagram
-    |
-    |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
-    |-> net.sourceforge.plantuml.klimt.font
-
-net.sourceforge.plantuml.decoration
-    |
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
-
-net.sourceforge.plantuml.decoration.symbol
     |
     |-> net.sourceforge.plantuml.style
     |   net.sourceforge.plantuml.style.parser
     |-> net.sourceforge.plantuml.style
 
+net.sourceforge.plantuml.decoration
+    |
+    |   net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
+
+net.sourceforge.plantuml.decoration.symbol
+    |
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
+
 net.sourceforge.plantuml.dedication
     |
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.definition
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.sprite
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.descdiagram
     |
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.descdiagram.command
     |
-    |   net.sourceforge.plantuml.skin
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.directdot
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.ditaa
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.donors
     |
     |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.dot
     |
-    |   net.sourceforge.plantuml
-    |   net.sourceforge.plantuml.klimt.sprite
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.cli
+    |   net.sourceforge.plantuml.teavm.c
+    |   net.sourceforge.plantuml.klimt.drawing.raster
     |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.ebnf
     |
     |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.eggs
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.elk
     |
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.emoji
     |
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |   net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.error
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.error.messages
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.explain
     |
-    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.filesdiagram
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.flowdiagram
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.golem
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.font
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.gantt
     |
     |   net.sourceforge.plantuml.gantt.core
-    |   net.sourceforge.plantuml.url
-    |   com.plantuml.ubrex
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.style
+    |   net.sourceforge.plantuml.style.parser
+    |-> net.sourceforge.plantuml.style
 
 net.sourceforge.plantuml.gantt.command
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.gantt.core
     |
-    |   net.sourceforge.plantuml.url
-    |   com.plantuml.ubrex
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.style
+    |   net.sourceforge.plantuml.style.parser
+    |-> net.sourceforge.plantuml.style
 
 net.sourceforge.plantuml.gantt.data
     |
-    |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
-    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.gantt.core
+    |-> net.sourceforge.plantuml.style
+    |   net.sourceforge.plantuml.style.parser
+    |-> net.sourceforge.plantuml.style
 
 net.sourceforge.plantuml.gantt.draw
     |
-    |   net.sourceforge.plantuml.gantt.core
-    |   net.sourceforge.plantuml.url
-    |   com.plantuml.ubrex
-    |   net.sourceforge.plantuml.utils
+    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.gantt.draw.header
     |
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.gantt.lang
     |
-    |   net.sourceforge.plantuml.command
-    |   net.sourceforge.plantuml.url
-    |   com.plantuml.ubrex
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.gantt.core
+    |-> net.sourceforge.plantuml.style
+    |   net.sourceforge.plantuml.style.parser
+    |-> net.sourceforge.plantuml.style
 
 net.sourceforge.plantuml.gantt.ngm
     |
     |   net.sourceforge.plantuml.gantt.ngm.math
     |   net.sourceforge.plantuml.gantt.core
-    |   net.sourceforge.plantuml.url
-    |   com.plantuml.ubrex
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.style
+    |   net.sourceforge.plantuml.style.parser
+    |-> net.sourceforge.plantuml.style
 
 net.sourceforge.plantuml.gantt.ngm.math
     |
     |   net.sourceforge.plantuml.gantt.core
-    |   net.sourceforge.plantuml.url
-    |   com.plantuml.ubrex
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.style
+    |   net.sourceforge.plantuml.style.parser
+    |-> net.sourceforge.plantuml.style
 
 net.sourceforge.plantuml.gantt.solver
     |
     |   net.sourceforge.plantuml.gantt.core
-    |   net.sourceforge.plantuml.url
-    |   com.plantuml.ubrex
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.style
+    |   net.sourceforge.plantuml.style.parser
+    |-> net.sourceforge.plantuml.style
 
 net.sourceforge.plantuml.gantt.timescale
     |
+    |   net.sourceforge.plantuml.gantt
     |   net.sourceforge.plantuml.gantt.core
-    |   net.sourceforge.plantuml.url
-    |   com.plantuml.ubrex
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.style
+    |   net.sourceforge.plantuml.style.parser
+    |-> net.sourceforge.plantuml.style
 
 net.sourceforge.plantuml.gitlog
     |
-    |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
-    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.golem
     |
     |   net.sourceforge.plantuml
-    |   net.sourceforge.plantuml.klimt.sprite
-    |   net.sourceforge.plantuml.utils
+    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.graphml
     |
     |   net.sourceforge.plantuml.descdiagram
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.hcl
     |
-    |   net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.help
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.jaws
     |
     |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.regex
+    |-> net.sourceforge.plantuml.jaws
 
 net.sourceforge.plantuml.jcckit
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.json
     |
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.jsondiagram
     |
-    |-> net.sourceforge.plantuml.klimt.color
     |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |   net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.klimt
     |
     |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.klimt.color
     |
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.klimt.compress
     |
     |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.klimt.creole
     |
     |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.klimt.creole.atom
     |
     |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.klimt.creole.command
     |
     |   net.sourceforge.plantuml.klimt.creole.legacy
     |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.klimt.creole.legacy
     |
     |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.klimt.drawing
     |
-    |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
-    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.klimt.drawing.debug
     |
     |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.klimt.drawing.eps
     |
-    |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
-    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.klimt.drawing.font
     |
     |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.klimt.drawing.g2d
     |
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |   net.sourceforge.plantuml.klimt.font
+    |-> net.sourceforge.plantuml.klimt.geom
 
 net.sourceforge.plantuml.klimt.drawing.hand
     |
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt
     |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.klimt.drawing.html5
     |
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.klimt.drawing.raster
     |
-    |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
-    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.klimt.drawing.svg
     |
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |   net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.klimt.drawing.tikz
     |
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |   net.sourceforge.plantuml.klimt.creole.legacy
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.klimt.drawing.txt
     |
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt
     |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.klimt.drawing.visio
     |
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |   net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.klimt.font
     |
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.klimt.geom
     |
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.shape
+    |   net.sourceforge.plantuml.klimt.font
+    |-> net.sourceforge.plantuml.klimt.geom
 
 net.sourceforge.plantuml.klimt.shape
     |
-    |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
-    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |-> net.sourceforge.plantuml.klimt.shape
 
 net.sourceforge.plantuml.klimt.sprite
     |
-    |   net.sourceforge.plantuml.utils
+    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.math
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.mcp
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.mda
     |
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.abel
     |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.mindmap
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.preproc
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.ngdot
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.ngdot.attr
     |
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt
     |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.ngdot.draw
     |
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |   net.sourceforge.plantuml.ngdot.layout
+    |-> net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |   net.sourceforge.plantuml.klimt.font
+    |-> net.sourceforge.plantuml.klimt.geom
 
 net.sourceforge.plantuml.ngdot.html
     |
     |   net.sourceforge.plantuml.ngdot.attr
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt
     |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.ngdot.layout
     |
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |   net.sourceforge.plantuml.klimt.font
+    |-> net.sourceforge.plantuml.klimt.geom
 
 net.sourceforge.plantuml.nwdiag
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.nwdiag.core
     |
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.jaws
+    |   net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |-> net.sourceforge.plantuml.jaws
+
+net.sourceforge.plantuml.nwdiag.geometry
+    |
+    |-> net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |   net.sourceforge.plantuml.klimt.font
+    |-> net.sourceforge.plantuml.klimt.geom
 
 net.sourceforge.plantuml.nwdiag.next
     |
     |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
+
+net.sourceforge.plantuml.nwdiag.txt
+    |
+    |   net.sourceforge.plantuml.skin
+    |   net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.objectdiagram
     |
@@ -15564,209 +15842,224 @@ net.sourceforge.plantuml.objectdiagram
 
 net.sourceforge.plantuml.openiconic
     |
+    |   net.sourceforge.plantuml.core
     |   net.sourceforge.plantuml
-    |   net.sourceforge.plantuml.klimt.sprite
-    |   net.sourceforge.plantuml.utils
+    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.openpdf
     |
-    |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
-    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.packetdiag
     |
-    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.packetdiag.command
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.picoweb
     |
     |   net.sourceforge.plantuml.json
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.plasma
     |
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.png
     |
-    |   net.sourceforge.plantuml.security
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt
     |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.posimo
     |
-    |   net.sourceforge.plantuml.klimt.drawing
     |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.preproc
     |
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.preproc2
     |
     |   net.sourceforge.plantuml.preproc
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.regex
     |
-    |   net.sourceforge.plantuml.text
     |   net.sourceforge.plantuml.jaws
     |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.regex
 
 net.sourceforge.plantuml.regexdiagram
     |
-    |   net.sourceforge.plantuml.utils
+    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.salt
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.salt.element
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.salt.element
     |
     |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.salt.factory
     |
     |   net.sourceforge.plantuml.salt
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.salt.element
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.sdot
     |
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> h
+    |   smetana.core
+    |-> h
 
 net.sourceforge.plantuml.security
     |
-    |   net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.security.authentication.oauth
     |
     |   net.sourceforge.plantuml.security
-    |   net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.sequencediagram
     |
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
     |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.sequencediagram.command
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.sequencediagram
+    |   net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.sequencediagram.graphic
     |
-    |   net.sourceforge.plantuml.sequencediagram
-    |   net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.asciiverse
+    |   net.sourceforge.plantuml.asciiart
+    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.sequencediagram.teoz
     |
-    |   net.sourceforge.plantuml.klimt.drawing
-    |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
-    |-> net.sourceforge.plantuml.klimt.font
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.skin
     |
-    |-> net.sourceforge.plantuml.klimt.color
     |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |   net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.skin.rose
     |
     |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.statediagram
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.statediagram.command
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.descdiagram.command
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.stats
     |
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.stereo
     |
-    |   com.plantuml.ubrex.builder
-    |   com.plantuml.ubrex
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.style
     |
@@ -15781,238 +16074,251 @@ net.sourceforge.plantuml.style.parser
 net.sourceforge.plantuml.style.value
     |
     |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.sudoku
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.svek
     |
-    |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
-    |-> net.sourceforge.plantuml.klimt.font
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.svek.extremity
     |
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |   net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.svek.image
     |
-    |   net.sourceforge.plantuml.url
-    |   com.plantuml.ubrex
-    |   net.sourceforge.plantuml.utils
+    |-> net.sourceforge.plantuml.klimt.font
     |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.svg.parser
     |
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.swing
     |
-    |   net.sourceforge.plantuml.preproc
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |   net.sourceforge.plantuml.cli
+    |   net.sourceforge.plantuml.teavm.c
+    |   net.sourceforge.plantuml.klimt.drawing.raster
+    |   net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.syntax
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.teavm.c
     |
-    |   net.sourceforge.plantuml.salt
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.drawing.raster
+    |   net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.teavm.js
     |
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.teavm.js.browser
     |
     |   net.sourceforge.plantuml.teavm.js
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.teavm.js.headless
     |
     |   net.sourceforge.plantuml.teavm.js.browser
     |   net.sourceforge.plantuml.teavm.js
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.text
     |
+    |-> net.sourceforge.plantuml.regex
     |   net.sourceforge.plantuml.jaws
     |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.regex
 
 net.sourceforge.plantuml.theme
     |
     |   net.sourceforge.plantuml.preproc
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.tim
     |
     |   net.sourceforge.plantuml.text
+    |-> net.sourceforge.plantuml.regex
     |   net.sourceforge.plantuml.jaws
     |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.regex
 
 net.sourceforge.plantuml.tim.builtin
     |
     |   net.sourceforge.plantuml.text
+    |-> net.sourceforge.plantuml.regex
     |   net.sourceforge.plantuml.jaws
     |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.regex
 
 net.sourceforge.plantuml.tim.expression
     |
     |   net.sourceforge.plantuml.tim
     |   net.sourceforge.plantuml.text
+    |-> net.sourceforge.plantuml.regex
     |   net.sourceforge.plantuml.jaws
     |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.regex
 
 net.sourceforge.plantuml.tim.iterator
     |
     |   net.sourceforge.plantuml.text
+    |-> net.sourceforge.plantuml.regex
     |   net.sourceforge.plantuml.jaws
     |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.regex
 
 net.sourceforge.plantuml.timingdiagram
     |
-    |-> net.sourceforge.plantuml.style
-    |   net.sourceforge.plantuml.style.parser
-    |-> net.sourceforge.plantuml.style
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.timingdiagram.command
     |
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.timingdiagram.graphic
     |
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.url
     |
-    |   com.plantuml.ubrex
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |   net.sourceforge.plantuml.klimt.font
+    |-> net.sourceforge.plantuml.klimt.geom
 
 net.sourceforge.plantuml.utils
     |
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.version
     |
     |   net.sourceforge.plantuml.text
+    |-> net.sourceforge.plantuml.regex
     |   net.sourceforge.plantuml.jaws
     |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.regex
 
 net.sourceforge.plantuml.vizjs
     |
     |   net.sourceforge.plantuml.dot
-    |   net.sourceforge.plantuml
-    |   net.sourceforge.plantuml.klimt.sprite
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
+    |   net.sourceforge.plantuml.cli
+    |   net.sourceforge.plantuml.teavm.c
+    |   net.sourceforge.plantuml.klimt.drawing.raster
     |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.wbs
     |
     |-> net.sourceforge.plantuml.klimt.font
-    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
     |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.wire
     |
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.xmi
     |
-    |   net.sourceforge.plantuml.statediagram
-    |-> net.sourceforge.plantuml.core
-    |   net.sourceforge.plantuml.klimt.font
-    |-> net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml.descdiagram
+    |   net.sourceforge.plantuml.core
+    |   net.sourceforge.plantuml
+    |-> net.sourceforge.plantuml.klimt.font
+    |   net.sourceforge.plantuml.klimt.geom
+    |   net.sourceforge.plantuml.klimt.shape
+    |-> net.sourceforge.plantuml.klimt.font
 
 net.sourceforge.plantuml.xmlsc
     |
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.yaml
     |
-    |   net.sourceforge.plantuml.preproc
-    |-> net.sourceforge.plantuml.klimt.color
-    |   net.sourceforge.plantuml.klimt
-    |-> net.sourceforge.plantuml.klimt.color
+    |   net.sourceforge.plantuml.stereo
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 net.sourceforge.plantuml.yaml.parser
     |
     |   net.sourceforge.plantuml.json
-    |   net.sourceforge.plantuml.utils
-    |   net.sourceforge.plantuml.klimt.geom
-    |-> net.sourceforge.plantuml.klimt
-    |   net.sourceforge.plantuml.klimt.color
-    |-> net.sourceforge.plantuml.klimt
+    |-> net.sourceforge.plantuml.utils
+    |   net.sourceforge.plantuml.regex
+    |   net.sourceforge.plantuml.jaws
+    |-> net.sourceforge.plantuml.utils
 
 org.openpdf.text
     |
@@ -16032,25 +16338,25 @@ org.openpdf.text.pdf.internal
 
 org.scilab.forge.jlatexmath
     |
-    |   org.scilab.forge.jlatexmath.dynamic
+    |   org.scilab.forge.jlatexmath.greek
     |-> org.scilab.forge.jlatexmath
 
 org.scilab.forge.jlatexmath.cyrillic
     |
     |-> org.scilab.forge.jlatexmath
-    |   org.scilab.forge.jlatexmath.dynamic
+    |   org.scilab.forge.jlatexmath.greek
     |-> org.scilab.forge.jlatexmath
 
 org.scilab.forge.jlatexmath.dynamic
     |
-    |   org.scilab.forge.jlatexmath
-    |-> org.scilab.forge.jlatexmath.dynamic
+    |-> org.scilab.forge.jlatexmath
+    |   org.scilab.forge.jlatexmath.greek
+    |-> org.scilab.forge.jlatexmath
 
 org.scilab.forge.jlatexmath.greek
     |
-    |-> org.scilab.forge.jlatexmath
-    |   org.scilab.forge.jlatexmath.dynamic
-    |-> org.scilab.forge.jlatexmath
+    |   org.scilab.forge.jlatexmath
+    |-> org.scilab.forge.jlatexmath.greek
 
 org.stathissideris.ascii2image.core
     |
@@ -16091,16 +16397,16 @@ zext.plantuml.com.google.zxing.datamatrix.decoder
 
 zext.plantuml.com.google.zxing.qrcode.decoder
     |
-    |-> zext.plantuml.com.google.zxing.common
-    |   zext.plantuml.com.google.zxing
-    |-> zext.plantuml.com.google.zxing.common
+    |-> zext.plantuml.com.google.zxing
+    |   zext.plantuml.com.google.zxing.common
+    |-> zext.plantuml.com.google.zxing
 
 zext.plantuml.com.google.zxing.qrcode.encoder
     |
     |   zext.plantuml.com.google.zxing.qrcode.decoder
-    |-> zext.plantuml.com.google.zxing.common
-    |   zext.plantuml.com.google.zxing
-    |-> zext.plantuml.com.google.zxing.common
+    |-> zext.plantuml.com.google.zxing
+    |   zext.plantuml.com.google.zxing.common
+    |-> zext.plantuml.com.google.zxing
 
 
 --------------------------------------------------
@@ -16129,7 +16435,7 @@ java.awt.font,0,0,3,0,0,0,1,1
 java.awt.geom,0,0,6,0,0,0,1,1
 java.awt.image,0,0,13,0,0,0,1,1
 java.io,0,0,85,0,0,0,1,1
-java.lang,0,0,248,0,0,0,1,1
+java.lang,0,0,252,0,0,0,1,1
 java.lang.annotation,0,0,5,0,0,0,1,1
 java.lang.reflect,0,0,2,0,0,0,1,1
 java.math,0,0,6,0,0,0,1,1
@@ -16142,7 +16448,7 @@ java.security.spec,0,0,2,0,0,0,1,1
 java.text,0,0,5,0,0,0,1,1
 java.time,0,0,12,0,0,0,1,1
 java.time.temporal,0,0,2,0,0,0,1,1
-java.util,0,0,198,0,0,0,1,1
+java.util,0,0,202,0,0,0,1,1
 java.util.concurrent,0,0,8,0,0,0,1,1
 java.util.concurrent.atomic,0,0,5,0,0,0,1,1
 java.util.function,0,0,3,0,0,0,1,1
@@ -16191,7 +16497,7 @@ net.sourceforge.plantuml.argon2.blake2,13,5,1,5,0.38,0.83,0.22,1
 net.sourceforge.plantuml.argon2.exception,2,0,1,1,0,0.5,0.5,1
 net.sourceforge.plantuml.argon2.model,4,0,3,3,0,0.5,0.5,1
 net.sourceforge.plantuml.asciiart,23,3,3,15,0.13,0.83,0.04,1
-net.sourceforge.plantuml.asciiverse,11,1,5,11,0.09,0.69,0.22,1
+net.sourceforge.plantuml.asciiverse,11,1,6,11,0.09,0.65,0.26,1
 net.sourceforge.plantuml.board,7,0,0,18,0,1,0,1
 net.sourceforge.plantuml.bpm,32,7,0,18,0.22,1,0.22,1
 net.sourceforge.plantuml.braille,11,0,1,12,0,0.92,0.08,1
@@ -16263,7 +16569,7 @@ net.sourceforge.plantuml.klimt,21,10,86,19,0.48,0.18,0.34,1
 net.sourceforge.plantuml.klimt.awt,5,1,29,7,0.2,0.19,0.61,1
 net.sourceforge.plantuml.klimt.color,31,1,97,11,0.03,0.1,0.87,1
 net.sourceforge.plantuml.klimt.compress,11,2,3,9,0.18,0.75,0.07,1
-net.sourceforge.plantuml.klimt.creole,19,4,67,14,0.21,0.17,0.62,1
+net.sourceforge.plantuml.klimt.creole,19,4,68,14,0.21,0.17,0.62,1
 net.sourceforge.plantuml.klimt.creole.atom,14,2,3,16,0.14,0.84,0.02,1
 net.sourceforge.plantuml.klimt.creole.command,19,2,1,14,0.11,0.93,0.04,1
 net.sourceforge.plantuml.klimt.creole.legacy,15,2,9,24,0.13,0.73,0.14,1
@@ -16280,7 +16586,7 @@ net.sourceforge.plantuml.klimt.drawing.tikz,11,0,0,13,0,1,0,1
 net.sourceforge.plantuml.klimt.drawing.txt,1,0,2,13,0,0.87,0.13,1
 net.sourceforge.plantuml.klimt.drawing.visio,8,1,0,10,0.12,1,0.12,1
 net.sourceforge.plantuml.klimt.font,11,2,92,6,0.18,0.06,0.76,1
-net.sourceforge.plantuml.klimt.geom,35,6,96,9,0.17,0.09,0.74,1
+net.sourceforge.plantuml.klimt.geom,35,6,98,9,0.17,0.08,0.74,1
 net.sourceforge.plantuml.klimt.shape,41,3,89,16,0.07,0.15,0.77,1
 net.sourceforge.plantuml.klimt.sprite,18,2,13,25,0.11,0.66,0.23,1
 net.sourceforge.plantuml.licensing,7,0,0,5,0,1,0,1
@@ -16299,7 +16605,11 @@ net.sourceforge.plantuml.ngdot.parser,5,0,0,3,0,1,0,1
 net.sourceforge.plantuml.nio,6,2,41,5,0.33,0.11,0.56,1
 net.sourceforge.plantuml.nwdiag,12,0,2,16,0,0.89,0.11,1
 net.sourceforge.plantuml.nwdiag.core,2,1,1,14,0.5,0.93,0.43,1
+net.sourceforge.plantuml.nwdiag.geometry,2,1,1,5,0.5,0.83,0.33,1
+net.sourceforge.plantuml.nwdiag.layout,5,0,1,3,0,0.75,0.25,1
+net.sourceforge.plantuml.nwdiag.model,4,1,3,2,0.25,0.4,0.35,1
 net.sourceforge.plantuml.nwdiag.next,6,1,1,12,0.17,0.92,0.09,1
+net.sourceforge.plantuml.nwdiag.txt,3,0,0,8,0,1,0,1
 net.sourceforge.plantuml.objectdiagram,2,1,0,14,0.5,1,0.5,1
 net.sourceforge.plantuml.objectdiagram.command,0,0,3,0,0,0,1,1
 net.sourceforge.plantuml.openiconic,7,1,2,14,0.14,0.88,0.02,1
@@ -16331,7 +16641,7 @@ net.sourceforge.plantuml.sequencediagram.command,28,1,3,18,0.04,0.86,0.11,1
 net.sourceforge.plantuml.sequencediagram.graphic,39,8,3,20,0.21,0.87,0.07,1
 net.sourceforge.plantuml.sequencediagram.puma,6,0,0,3,0,1,0,1
 net.sourceforge.plantuml.sequencediagram.teoz,42,6,0,21,0.14,1,0.14,1
-net.sourceforge.plantuml.skin,35,5,38,27,0.14,0.42,0.44,1
+net.sourceforge.plantuml.skin,35,5,39,27,0.14,0.41,0.45,1
 net.sourceforge.plantuml.skin.rose,23,1,11,13,0.04,0.54,0.41,1
 net.sourceforge.plantuml.statediagram,1,0,4,11,0,0.73,0.27,1
 net.sourceforge.plantuml.statediagram.command,6,0,2,17,0,0.89,0.11,1

@@ -86,12 +86,12 @@ import net.sourceforge.plantuml.text.StringLocated;
 <span class="nc" id="L86">				return PSystemErrorUtils.buildV2(umlSource, error, Collections.&lt;String&gt;emptyList(), source,</span>
 						preprocessing);
 
-<span class="pc bpc" id="L89" title="1 of 2 branches missed.">			} else if (secondLine.trim().equals(&quot;nwdiag {&quot;)) {</span>
-<span class="nc" id="L90">				final ErrorUml error = new ErrorUml(ErrorUmlType.EXECUTION_ERROR,</span>
+<span class="fc bfc" id="L89" title="All 2 branches covered.">			} else if (secondLine.trim().equals(&quot;nwdiag {&quot;)) {</span>
+<span class="fc" id="L90">				final ErrorUml error = new ErrorUml(ErrorUmlType.EXECUTION_ERROR,</span>
 						&quot;This looks like a network diagram. Please use @startnwdiag instead of @startuml.&quot;, 100,
-<span class="nc" id="L92">						source.get(1), DiagramType.SEQUENCE);</span>
+<span class="fc" id="L92">						source.get(1), DiagramType.SEQUENCE);</span>
 
-<span class="nc" id="L94">				return PSystemErrorUtils.buildV2(umlSource, error, Collections.&lt;String&gt;emptyList(), source,</span>
+<span class="fc" id="L94">				return PSystemErrorUtils.buildV2(umlSource, error, Collections.&lt;String&gt;emptyList(), source,</span>
 						preprocessing);
 			}
 		}

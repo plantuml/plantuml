@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NwPeerLink.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.nwdiag.model</a> &gt; <span class="el_source">NwPeerLink.java</span></div><h1>NwPeerLink.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.nwdiag.model;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * A peer link {@code a -- b}: a first-class object, no longer a network. It has a
+ * hidden bus, which takes a slot: {@code a} is its upper end, {@code b} its lower
+ * end.
+ */
+public final class NwPeerLink extends NwSlot {
+
+	private final NwNode upper;
+	private final NwNode lower;
+
+	NwPeerLink(int index, NwNode upper, NwNode lower) {
+<span class="fc" id="L52">		super(index);</span>
+<span class="fc" id="L53">		this.upper = upper;</span>
+<span class="fc" id="L54">		this.lower = lower;</span>
+<span class="fc" id="L55">	}</span>
+
+	@Override
+	public boolean isVisible() {
+<span class="fc" id="L59">		return false;</span>
+	}
+
+	@Override
+	public List&lt;NwNode&gt; getMembers() {
+<span class="fc" id="L64">		return Collections.unmodifiableList(Arrays.asList(upper, lower));</span>
+	}
+
+	public NwNode getUpper() {
+<span class="fc" id="L68">		return upper;</span>
+	}
+
+	public NwNode getLower() {
+<span class="fc" id="L72">		return lower;</span>
+	}
+
+	@Override
+	public String toString() {
+<span class="fc" id="L77">		return upper + &quot; -- &quot; + lower;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

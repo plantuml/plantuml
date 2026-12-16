@@ -50,7 +50,7 @@ import net.sourceforge.plantuml.utils.LineLocation;
 public class CommandProperty extends SingleLineCommand2&lt;NwDiagram&gt; {
 
 <span class="fc" id="L52">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList( //</span>
-			&quot;address&quot;, &quot;color&quot;, &quot;description&quot;, &quot;width&quot;);
+			&quot;address&quot;, &quot;arrangement&quot;, &quot;color&quot;, &quot;description&quot;, &quot;width&quot;);
 
 	public CommandProperty() {
 <span class="fc" id="L56">		super(getRegexConcat());</span>
@@ -59,7 +59,7 @@ public class CommandProperty extends SingleLineCommand2&lt;NwDiagram&gt; {
 	static IRegex getRegexConcat() {
 <span class="fc" id="L60">		return RegexConcat.build(CommandProperty.class.getName(), RegexLeaf.start(), //</span>
 <span class="fc" id="L61">				RegexLeaf.spaceZeroOrMore(), //</span>
-				new RegexLeaf(1, &quot;NAME&quot;, &quot;(address|color|width|description)&quot;), //
+				new RegexLeaf(1, &quot;NAME&quot;, &quot;(address|arrangement|color|width|description)&quot;), //
 <span class="fc" id="L63">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexLeaf(&quot;=&quot;), //
 <span class="fc" id="L65">				RegexLeaf.spaceZeroOrMore(), //</span>
@@ -73,7 +73,7 @@ public class CommandProperty extends SingleLineCommand2&lt;NwDiagram&gt; {
 
 	@Override
 	protected CommandExecutionResult executeArg(NwDiagram diagram, LineLocation location, RegexResult arg, ParserPass currentPass) {
-<span class="fc" id="L76">		return diagram.setProperty(arg.get(&quot;NAME&quot;, 0), arg.get(&quot;VALUE&quot;, 0));</span>
+<span class="fc" id="L76">		return diagram.setProperty(arg.get(&quot;NAME&quot;, 0), arg.get(&quot;VALUE&quot;, 0), location);</span>
 	}
 
 	@Override

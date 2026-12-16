@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NwAttributes.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.nwdiag.model</a> &gt; <span class="el_source">NwAttributes.java</span></div><h1>NwAttributes.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.nwdiag.model;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/**
+ * The attributes a network diagram knows, for each kind of object, and the parsing
+ * of the attribute list of an element ({@code web01 [address = &quot;x&quot;, shape = cloud]}).
+ * &lt;p&gt;
+ * An attribute that is not in this table is reported, with its line and the list
+ * of the known ones (#1223), instead of being silently dropped.
+ */
+<span class="fc" id="L54">public enum NwAttributes {</span>
+
+<span class="fc" id="L56">	NETWORK(&quot;a network&quot;, &quot;address&quot;, &quot;arrangement&quot;, &quot;color&quot;, &quot;description&quot;, &quot;width&quot;), //</span>
+<span class="fc" id="L57">	NODE(&quot;a node&quot;, &quot;address&quot;, &quot;color&quot;, &quot;description&quot;, &quot;shape&quot;), //</span>
+<span class="fc" id="L58">	GROUP(&quot;a group&quot;, &quot;color&quot;, &quot;description&quot;), //</span>
+	// Nothing yet: the address and the label of a peer link come later (#1752, #2218)
+<span class="fc" id="L60">	PEER_LINK(&quot;a peer link&quot;);</span>
+
+<span class="fc" id="L62">	private static final Pattern ATTRIBUTE = Pattern.compile(&quot;\\s*(\\w+)\\s*=\\s*(\&quot;([^\&quot;]*)\&quot;|[^\\s,]+)&quot;);</span>
+
+	private final String what;
+	private final List&lt;String&gt; names;
+
+<span class="fc" id="L67">	private NwAttributes(String what, String... names) {</span>
+<span class="fc" id="L68">		this.what = what;</span>
+<span class="fc" id="L69">		this.names = Collections.unmodifiableList(Arrays.asList(names));</span>
+<span class="fc" id="L70">	}</span>
+
+	public List&lt;String&gt; getNames() {
+<span class="nc" id="L73">		return names;</span>
+	}
+
+	public boolean isKnown(String name) {
+<span class="fc" id="L77">		return names.contains(name);</span>
+	}
+
+	/**
+	 * The names of the given list that are not attributes of this kind, in their
+	 * order.
+	 */
+	public List&lt;String&gt; unknownOf(Collection&lt;String&gt; given) {
+<span class="fc" id="L85">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L86" title="All 2 branches covered.">		for (String name : given)</span>
+<span class="fc bfc" id="L87" title="All 2 branches covered.">			if (isKnown(name) == false)</span>
+<span class="fc" id="L88">				result.add(name);</span>
+
+<span class="fc" id="L90">		return result;</span>
+	}
+
+	/**
+	 * The lines of the warning about unknown attributes of this kind.
+	 *
+	 * @param unknown the unknown names, not empty
+	 * @param line    the line of the statement, counted from 1
+	 */
+	public String[] unknownWarning(List&lt;String&gt; unknown, int line) {
+<span class="fc" id="L100">		final StringBuilder sb = new StringBuilder();</span>
+<span class="fc bfc" id="L101" title="All 2 branches covered.">		for (String name : unknown) {</span>
+<span class="pc bpc" id="L102" title="1 of 2 branches missed.">			if (sb.length() &gt; 0)</span>
+<span class="nc" id="L103">				sb.append(&quot;, &quot;);</span>
+<span class="fc" id="L104">			sb.append('&quot;').append(name).append('&quot;');</span>
+<span class="fc" id="L105">		}</span>
+<span class="pc bpc" id="L106" title="1 of 2 branches missed.">		final String first = &quot;Line &quot; + line + &quot;: unknown attribute&quot; + (unknown.size() &gt; 1 ? &quot;s &quot; : &quot; &quot;) + sb</span>
+				+ &quot; for &quot; + what + &quot;.&quot;;
+<span class="pc bpc" id="L108" title="1 of 2 branches missed.">		if (names.isEmpty())</span>
+<span class="nc" id="L109">			return new String[] { first, &quot;There is no attribute for &quot; + what + &quot;.&quot; };</span>
+<span class="fc" id="L110">		return new String[] { first, &quot;Known attributes for &quot; + what + &quot;: &quot; + String.join(&quot;, &quot;, names) + &quot;.&quot; };</span>
+	}
+
+	/**
+	 * Parses the inside of the brackets of an element: {@code key = value} pairs,
+	 * the value in double quotes or up to the next space or comma. The last value of
+	 * a key wins; the keys keep their order.
+	 */
+	public static Map&lt;String, String&gt; parse(String definition) {
+<span class="fc" id="L119">		final Map&lt;String, String&gt; result = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">		if (definition == null)</span>
+<span class="fc" id="L121">			return result;</span>
+
+<span class="fc" id="L123">		final Matcher m = ATTRIBUTE.matcher(definition);</span>
+<span class="fc bfc" id="L124" title="All 2 branches covered.">		while (m.find()) {</span>
+<span class="fc" id="L125">			final String name = m.group(1);</span>
+<span class="fc bfc" id="L126" title="All 2 branches covered.">			final String value = m.group(3) == null ? m.group(2) : m.group(3);</span>
+<span class="fc" id="L127">			result.put(name, value);</span>
+<span class="fc" id="L128">		}</span>
+<span class="fc" id="L129">		return result;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

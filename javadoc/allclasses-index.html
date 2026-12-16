@@ -5147,12 +5147,75 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/sourceforge/plantuml/nwdiag/next/NwArray.html" title="class in net.sourceforge.plantuml.nwdiag.next">NwArray</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/sourceforge/plantuml/nwdiag/model/NwAttachment.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwAttachment</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A node on a network, with the address written on its link.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="net/sourceforge/plantuml/nwdiag/model/NwAttributes.html" title="enum class in net.sourceforge.plantuml.nwdiag.model">NwAttributes</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="block">The attributes a network diagram knows, for each kind of object, and the parsing
+ of the attribute list of an element (<code>web01 [address = "x", shape = cloud]</code>).</div>
+</div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/sourceforge/plantuml/nwdiag/NwDiagram.html" title="class in net.sourceforge.plantuml.nwdiag">NwDiagram</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/sourceforge/plantuml/nwdiag/NwDiagramFactory.html" title="class in net.sourceforge.plantuml.nwdiag">NwDiagramFactory</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/sourceforge/plantuml/nwdiag/core/NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.core">NwGroup</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/sourceforge/plantuml/nwdiag/geometry/NwGeometry.html" title="class in net.sourceforge.plantuml.nwdiag.geometry">NwGeometry</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">The positions of everything a renderer draws, computed once from the layout and
+ the metrics of one medium (NWDIAG.md, 4.3).</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/sourceforge/plantuml/nwdiag/core/NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.core">NwGroup</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/sourceforge/plantuml/nwdiag/model/NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A group of nodes, drawn as a box around them.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/sourceforge/plantuml/nwdiag/layout/NwLayout.html" title="class in net.sourceforge.plantuml.nwdiag.layout">NwLayout</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Where everything is, without any unit (NWDIAG.md, 4.2): a level for every bus and
+ every node, a column for every node, the columns every bus spans, and the line of
+ every node with the buses it goes through.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/sourceforge/plantuml/nwdiag/geometry/NwMetrics.html" title="interface in net.sourceforge.plantuml.nwdiag.geometry">NwMetrics</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">The questions of the geometry that need a unit (NWDIAG.md, 4.3): the size of the
+ things to draw, and the gaps between them.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/sourceforge/plantuml/nwdiag/txt/NwMetricsTxt.html" title="class in net.sourceforge.plantuml.nwdiag.txt">NwMetricsTxt</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">The metrics of the text output: one cell per character (NWDIAG.md, 4.3).</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/sourceforge/plantuml/nwdiag/model/NwModel.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwModel</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">What a network diagram says, as facts: its nodes, its slots (networks and peer
+ links, in declaration order) and its groups.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/sourceforge/plantuml/nwdiag/model/NwModelBuilder.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwModelBuilder</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Builds the <a href="net/sourceforge/plantuml/nwdiag/model/NwModel.html" title="class in net.sourceforge.plantuml.nwdiag.model"><code>NwModel</code></a> from the statements of the diagram.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/sourceforge/plantuml/nwdiag/model/NwNetwork.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwNetwork</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A network: a visible bus, and its attachments in declaration order.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/sourceforge/plantuml/nwdiag/model/NwNode.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwNode</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">An element of a network diagram (a server, a router...).</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/sourceforge/plantuml/nwdiag/model/NwPeerLink.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwPeerLink</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A peer link <code>a -- b</code>: a first-class object, no longer a network.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/sourceforge/plantuml/nwdiag/model/NwSlot.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwSlot</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A bus of the diagram: a network, visible, or the hidden bus of a peer link.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/sourceforge/plantuml/nwdiag/txt/NwTxt.html" title="class in net.sourceforge.plantuml.nwdiag.txt">NwTxt</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A network diagram drawn as text, UTXT or ATXT (NWDIAG.md, 4.4): the geometry of
+ the characters, drawn through an <code>NwCharset</code>.</div>
+</div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/sourceforge/plantuml/security/authentication/oauth/OAuth2AccessInterceptor.html" title="class in net.sourceforge.plantuml.security.authentication.oauth">OAuth2AccessInterceptor</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Applies from <a href="net/sourceforge/plantuml/security/authentication/SecurityAuthentication.html" title="class in net.sourceforge.plantuml.security.authentication"><code>SecurityAuthentication</code></a> data an OAuth2 Authorization

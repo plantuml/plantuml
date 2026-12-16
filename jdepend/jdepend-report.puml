@@ -733,7 +733,7 @@ Total Classes: 23
 "net.sourceforge.plantuml.asciiart" --> "net.sourceforge.plantuml.style"
 "net.sourceforge.plantuml.asciiart" --> "net.sourceforge.plantuml.utils"
 
-class "net.sourceforge.plantuml.asciiverse" %lighten("red", 78) {
+class "net.sourceforge.plantuml.asciiverse" %lighten("red", 74) {
 Total Classes: 11
 }
 "net.sourceforge.plantuml.asciiverse" --> "java.io"
@@ -2544,6 +2544,28 @@ Total Classes: 2
 "net.sourceforge.plantuml.nwdiag.core" --> "net.sourceforge.plantuml.style"
 "net.sourceforge.plantuml.nwdiag.core" --> "net.sourceforge.plantuml.svek"
 
+class "net.sourceforge.plantuml.nwdiag.geometry" %lighten("red", 67) {
+Total Classes: 2
+}
+"net.sourceforge.plantuml.nwdiag.geometry" --> "java.lang"
+"net.sourceforge.plantuml.nwdiag.geometry" --> "java.util"
+"net.sourceforge.plantuml.nwdiag.geometry" --> "net.sourceforge.plantuml.klimt.geom"
+"net.sourceforge.plantuml.nwdiag.geometry" --> "net.sourceforge.plantuml.nwdiag.layout"
+"net.sourceforge.plantuml.nwdiag.geometry" --> "net.sourceforge.plantuml.nwdiag.model"
+
+class "net.sourceforge.plantuml.nwdiag.layout" %lighten("red", 75) {
+Total Classes: 5
+}
+"net.sourceforge.plantuml.nwdiag.layout" --> "java.lang"
+"net.sourceforge.plantuml.nwdiag.layout" --> "java.util"
+"net.sourceforge.plantuml.nwdiag.layout" --> "net.sourceforge.plantuml.nwdiag.model"
+
+class "net.sourceforge.plantuml.nwdiag.model" %lighten("red", 65) {
+Total Classes: 4
+}
+"net.sourceforge.plantuml.nwdiag.model" --> "java.lang"
+"net.sourceforge.plantuml.nwdiag.model" --> "java.util"
+
 class "net.sourceforge.plantuml.nwdiag.next" %lighten("red", 91) {
 Total Classes: 6
 }
@@ -2559,6 +2581,18 @@ Total Classes: 6
 "net.sourceforge.plantuml.nwdiag.next" --> "net.sourceforge.plantuml.style"
 "net.sourceforge.plantuml.nwdiag.next" --> "net.sourceforge.plantuml.style.value"
 "net.sourceforge.plantuml.nwdiag.next" --> "net.sourceforge.plantuml.utils"
+
+class "net.sourceforge.plantuml.nwdiag.txt" %lighten("red", 100) {
+Total Classes: 3
+}
+"net.sourceforge.plantuml.nwdiag.txt" --> "java.lang"
+"net.sourceforge.plantuml.nwdiag.txt" --> "java.util"
+"net.sourceforge.plantuml.nwdiag.txt" --> "net.sourceforge.plantuml.asciiverse"
+"net.sourceforge.plantuml.nwdiag.txt" --> "net.sourceforge.plantuml.klimt.creole"
+"net.sourceforge.plantuml.nwdiag.txt" --> "net.sourceforge.plantuml.klimt.geom"
+"net.sourceforge.plantuml.nwdiag.txt" --> "net.sourceforge.plantuml.nwdiag.geometry"
+"net.sourceforge.plantuml.nwdiag.txt" --> "net.sourceforge.plantuml.nwdiag.model"
+"net.sourceforge.plantuml.nwdiag.txt" --> "net.sourceforge.plantuml.skin"
 
 class "net.sourceforge.plantuml.objectdiagram" %lighten("red", 50) {
 Total Classes: 2
@@ -3016,7 +3050,7 @@ Total Classes: 42
 "net.sourceforge.plantuml.sequencediagram.teoz" --> "net.sourceforge.plantuml.teavm"
 "net.sourceforge.plantuml.sequencediagram.teoz" --> "net.sourceforge.plantuml.utils"
 
-class "net.sourceforge.plantuml.skin" %lighten("red", 56) {
+class "net.sourceforge.plantuml.skin" %lighten("red", 55) {
 Total Classes: 35
 }
 "net.sourceforge.plantuml.skin" --> "java.io"

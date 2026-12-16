@@ -72,9 +72,9 @@ public class CommandLink extends SingleLineCommand2&lt;NwDiagram&gt; {
 
 	@Override
 	protected CommandExecutionResult executeArg(NwDiagram diagram, LineLocation location, RegexResult arg, ParserPass currentPass) {
-<span class="nc" id="L75">		final String name1 = arg.get(&quot;NAME1&quot;, 0);</span>
-<span class="nc" id="L76">		final String name2 = arg.get(&quot;NAME2&quot;, 0);</span>
-<span class="nc" id="L77">		return diagram.link(name1, name2);</span>
+<span class="fc" id="L75">		final String name1 = arg.get(&quot;NAME1&quot;, 0);</span>
+<span class="fc" id="L76">		final String name2 = arg.get(&quot;NAME2&quot;, 0);</span>
+<span class="fc" id="L77">		return diagram.link(name1, name2);</span>
 	}
 
 }

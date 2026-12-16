@@ -131,13 +131,13 @@ public class NServerDraw {
 <span class="fc bfc" id="L131" title="All 4 branches covered.">			if (xstart + xMiddle &gt; n.getXmin() &amp;&amp; xstart + xMiddle &lt; n.getXmax())</span>
 <span class="fc" id="L132">				skip.add(n.getY());</span>
 
-<span class="pc bpc" id="L134" title="1 of 2 branches missed.">		if (server.printFirstLink())</span>
-<span class="pc bpc" id="L135" title="1 of 2 branches missed.">			if (network.isVisible())</span>
+<span class="fc bfc" id="L134" title="All 2 branches covered.">		if (server.printFirstLink())</span>
+<span class="fc bfc" id="L135" title="All 2 branches covered.">			if (network.isVisible())</span>
 <span class="fc" id="L136">				new VerticalLine(ynet1 + GridTextBlockDecorated.NETWORK_THIN, ynet1 + alpha, skip)</span>
 <span class="fc" id="L137">						.drawU(ug.apply(UTranslate.dx(xLinkPos + network.magicDelta())));</span>
 			else
-<span class="nc" id="L139">				new VerticalLine(ynet1, ynet1 + alpha, Collections.&lt;Double&gt;emptySet())</span>
-<span class="nc" id="L140">						.drawU(ug.apply(UTranslate.dx(xLinkPos + network.magicDelta())));</span>
+<span class="fc" id="L139">				new VerticalLine(ynet1, ynet1 + alpha, Collections.&lt;Double&gt;emptySet())</span>
+<span class="fc" id="L140">						.drawU(ug.apply(UTranslate.dx(xLinkPos + network.magicDelta())));</span>
 
 <span class="fc" id="L142">		final TextBlock link = getTextBlockLink1();</span>
 <span class="fc" id="L143">		drawCenter(ug, link, xMiddle + network.magicDelta(), ynet1 + posLink1);</span>

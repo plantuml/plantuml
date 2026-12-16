@@ -155,13 +155,13 @@ public class GridTextBlockDecorated extends GridTextBlockSimple {
 <span class="fc" id="L155">			ug2 = ug2.apply(style.value(PName.BackGroundColor).asColor(getSkinParam().getIHtmlColorSet()).bg());</span>
 
 <span class="fc" id="L157">			rect.setDeltaShadow(deltaShadow);</span>
-<span class="pc bpc" id="L158" title="2 of 4 branches missed.">			if (network != null &amp;&amp; network.getColor() != null)</span>
+<span class="pc bpc" id="L158" title="1 of 4 branches missed.">			if (network != null &amp;&amp; network.getColor() != null)</span>
 <span class="fc" id="L159">				ug2 = ug2.apply(network.getColor().bg());</span>
 
 <span class="pc bpc" id="L161" title="1 of 2 branches missed.">			if (network != null)</span>
 <span class="fc" id="L162">				network.setY(y);</span>
 
-<span class="pc bpc" id="L164" title="1 of 2 branches missed.">			if (network.isVisible())</span>
+<span class="fc bfc" id="L164" title="All 2 branches covered.">			if (network.isVisible())</span>
 <span class="fc" id="L165">				ug2.draw(rect);</span>
 
 <span class="fc" id="L167">			y += lineHeight(stringBounder, i);</span>
@@ -170,7 +170,7 @@ public class GridTextBlockDecorated extends GridTextBlockSimple {
 
 	private void computeMixMax(NServerDraw line[], StringBounder stringBounder, Network network) {
 <span class="fc" id="L172">		double x = 0;</span>
-<span class="pc bpc" id="L173" title="1 of 2 branches missed.">		double xmin = network.isFullWidth() ? 0 : -1;</span>
+<span class="fc bfc" id="L173" title="All 2 branches covered.">		double xmin = network.isFullWidth() ? 0 : -1;</span>
 <span class="fc" id="L174">		double xmax = 0;</span>
 <span class="fc bfc" id="L175" title="All 2 branches covered.">		for (int j = 0; j &lt; line.length; j++) {</span>
 <span class="fc" id="L176">			final boolean hline = isThereALink(j, network);</span>
@@ -178,7 +178,7 @@ public class GridTextBlockDecorated extends GridTextBlockSimple {
 <span class="fc" id="L178">				xmin = x;</span>
 
 <span class="fc" id="L180">			x += colWidth(stringBounder, j);</span>
-<span class="pc bpc" id="L181" title="1 of 4 branches missed.">			if (hline || network.isFullWidth())</span>
+<span class="fc bfc" id="L181" title="All 4 branches covered.">			if (hline || network.isFullWidth())</span>
 <span class="fc" id="L182">				xmax = x;</span>
 
 		}

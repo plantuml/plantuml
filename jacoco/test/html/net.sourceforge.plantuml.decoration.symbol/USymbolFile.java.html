@@ -63,16 +63,16 @@ import net.sourceforge.plantuml.style.SName;
 	private void drawFile(UGraphic ug, double width, double height, double shadowing, double roundCorner) {
 <span class="fc" id="L64">		final int cornersize = 10;</span>
 		final Shadowable out;
-<span class="pc bpc" id="L66" title="1 of 2 branches missed.">		if (roundCorner == 0) {</span>
-<span class="nc" id="L67">			final UPolygon polygon = new UPolygon();</span>
-<span class="nc" id="L68">			polygon.addPoint(0, 0);</span>
-<span class="nc" id="L69">			polygon.addPoint(0, height);</span>
-<span class="nc" id="L70">			polygon.addPoint(width, height);</span>
-<span class="nc" id="L71">			polygon.addPoint(width, cornersize);</span>
-<span class="nc" id="L72">			polygon.addPoint(width - cornersize, 0);</span>
-<span class="nc" id="L73">			polygon.addPoint(0, 0);</span>
-<span class="nc" id="L74">			out = polygon;</span>
-<span class="nc" id="L75">		} else {</span>
+<span class="fc bfc" id="L66" title="All 2 branches covered.">		if (roundCorner == 0) {</span>
+<span class="fc" id="L67">			final UPolygon polygon = new UPolygon();</span>
+<span class="fc" id="L68">			polygon.addPoint(0, 0);</span>
+<span class="fc" id="L69">			polygon.addPoint(0, height);</span>
+<span class="fc" id="L70">			polygon.addPoint(width, height);</span>
+<span class="fc" id="L71">			polygon.addPoint(width, cornersize);</span>
+<span class="fc" id="L72">			polygon.addPoint(width - cornersize, 0);</span>
+<span class="fc" id="L73">			polygon.addPoint(0, 0);</span>
+<span class="fc" id="L74">			out = polygon;</span>
+<span class="fc" id="L75">		} else {</span>
 <span class="fc" id="L76">			final UPath path = UPath.none();</span>
 <span class="fc" id="L77">			path.moveTo(0, roundCorner / 2);</span>
 <span class="fc" id="L78">			path.lineTo(0, height - roundCorner / 2);</span>
@@ -91,8 +91,8 @@ import net.sourceforge.plantuml.style.SName;
 
 <span class="fc" id="L92">		final UPath path = UPath.none();</span>
 <span class="fc" id="L93">		path.moveTo(width - cornersize, 0);</span>
-<span class="pc bpc" id="L94" title="1 of 2 branches missed.">		if (roundCorner == 0) {</span>
-<span class="nc" id="L95">			path.lineTo(width - cornersize, cornersize);</span>
+<span class="fc bfc" id="L94" title="All 2 branches covered.">		if (roundCorner == 0) {</span>
+<span class="fc" id="L95">			path.lineTo(width - cornersize, cornersize);</span>
 		} else {
 <span class="fc" id="L97">			path.lineTo(width - cornersize, cornersize - roundCorner / 2);</span>
 <span class="fc" id="L98">			path.arcTo(new XPoint2D(width - cornersize + roundCorner / 2, cornersize), roundCorner / 2, 0, 0);</span>

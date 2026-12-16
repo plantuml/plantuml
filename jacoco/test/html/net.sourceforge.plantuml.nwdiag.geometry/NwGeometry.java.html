@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NwGeometry.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.nwdiag.geometry</a> &gt; <span class="el_source">NwGeometry.java</span></div><h1>NwGeometry.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.nwdiag.geometry;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import net.sourceforge.plantuml.klimt.geom.XDimension2D;
+import net.sourceforge.plantuml.nwdiag.layout.NwLayout;
+import net.sourceforge.plantuml.nwdiag.model.NwGroup;
+import net.sourceforge.plantuml.nwdiag.model.NwModel;
+import net.sourceforge.plantuml.nwdiag.model.NwNetwork;
+import net.sourceforge.plantuml.nwdiag.model.NwNode;
+import net.sourceforge.plantuml.nwdiag.model.NwPeerLink;
+import net.sourceforge.plantuml.nwdiag.model.NwSlot;
+
+/**
+ * The positions of everything a renderer draws, computed once from the layout and
+ * the metrics of one medium (NWDIAG.md, 4.3). Nothing is computed while drawing.
+ * &lt;p&gt;
+ * Horizontally: the network labels end at the gutter; each column has some room
+ * left of its line (half the widest box) and right of it (the other half, or the
+ * widest address, written beside the line, never across it). A group is at least as
+ * wide as its label.
+ * &lt;p&gt;
+ * Vertically: a bus is one row; a hidden bus takes no row, unless the peer link
+ * makes an elbow on it. A level of nodes holds, from top to bottom, the addresses
+ * of the links coming from the bus above, the header of a group, the boxes, then
+ * the addresses of the links going down to the next bus.
+ */
+public final class NwGeometry {
+
+	private final NwLayout layout;
+	private final NwModel model;
+	private final NwMetrics metrics;
+
+	private final double gutter;
+	private final double[] columnX;
+	private final double[] left;
+	private final double[] right;
+
+	private final double[] levelY;
+	private final double[] above;
+	// Rows above a bus that follows another bus, for the addresses of the lines that
+	// arrive on it
+	private final double[] busRoom;
+<span class="fc" id="L82">	private final Map&lt;NwGroup, double[]&gt; groups = new HashMap&lt;&gt;();</span>
+
+<span class="fc" id="L84">	public NwGeometry(NwLayout layout, NwMetrics metrics) {</span>
+<span class="fc" id="L85">		this.layout = layout;</span>
+<span class="fc" id="L86">		this.model = layout.getModel();</span>
+<span class="fc" id="L87">		this.metrics = metrics;</span>
+
+		// Columns
+<span class="fc" id="L90">		final int columns = layout.getColumnCount();</span>
+<span class="fc" id="L91">		this.left = new double[columns];</span>
+<span class="fc" id="L92">		this.right = new double[columns];</span>
+<span class="fc bfc" id="L93" title="All 2 branches covered.">		for (int c = 0; c &lt; columns; c++) {</span>
+<span class="fc" id="L94">			left[c] = metrics.getMinimalHalfColumn();</span>
+<span class="fc" id="L95">			right[c] = metrics.getMinimalHalfColumn();</span>
+		}
+<span class="fc bfc" id="L97" title="All 2 branches covered.">		for (NwNode node : model.getNodes()) {</span>
+<span class="fc" id="L98">			final int c = layout.getColumn(node);</span>
+<span class="fc" id="L99">			final double width = metrics.getNodeSize(node).getWidth();</span>
+<span class="fc" id="L100">			final double offset = metrics.getLineOffset(node);</span>
+<span class="fc" id="L101">			double address = 0;</span>
+<span class="fc bfc" id="L102" title="All 2 branches covered.">			for (NwSlot slot : model.getSlotsOf(node))</span>
+<span class="fc" id="L103">				address = Math.max(address, metrics.getAddressSize(getAddress(node, slot)).getWidth());</span>
+<span class="fc" id="L104">			left[c] = Math.max(left[c], offset);</span>
+<span class="fc" id="L105">			right[c] = Math.max(right[c], Math.max(width - offset, address + metrics.getAddressMargin()));</span>
+<span class="fc" id="L106">		}</span>
+
+<span class="fc" id="L108">		double labels = 0;</span>
+<span class="fc bfc" id="L109" title="All 2 branches covered.">		for (NwNetwork network : model.getNetworks()) {</span>
+<span class="fc" id="L110">			final double width = metrics.getNetworkLabelWidth(network);</span>
+<span class="fc bfc" id="L111" title="All 2 branches covered.">			if (width &gt; 0)</span>
+<span class="fc" id="L112">				labels = Math.max(labels, width + metrics.getLabelGap());</span>
+<span class="fc" id="L113">		}</span>
+<span class="fc" id="L114">		this.gutter = labels;</span>
+
+		// A group is at least as wide as its label
+<span class="fc bfc" id="L117" title="All 2 branches covered.">		for (NwGroup group : model.getGroups()) {</span>
+<span class="fc" id="L118">			final double label = metrics.getGroupLabelWidth(group);</span>
+<span class="pc bpc" id="L119" title="1 of 4 branches missed.">			if (label == 0 || group.getMembers().isEmpty())</span>
+<span class="nc" id="L120">				continue;</span>
+<span class="fc" id="L121">			final int c0 = firstColumn(group);</span>
+<span class="fc" id="L122">			final int c1 = lastColumn(group);</span>
+<span class="fc" id="L123">			double have = 2 * metrics.getGroupPadding() - 1 + metrics.getColumnGap() * (c1 - c0);</span>
+<span class="fc bfc" id="L124" title="All 2 branches covered.">			for (int c = c0; c &lt;= c1; c++)</span>
+<span class="fc" id="L125">				have += left[c] + right[c];</span>
+<span class="fc bfc" id="L126" title="All 2 branches covered.">			if (have &lt; label + metrics.getGroupLabelMargin())</span>
+<span class="fc" id="L127">				right[c1] += label + metrics.getGroupLabelMargin() - have;</span>
+<span class="fc" id="L128">		}</span>
+
+<span class="fc" id="L130">		this.columnX = new double[columns];</span>
+<span class="fc" id="L131">		placeColumns();</span>
+		// The label of a group never hides a line: the group widens where it costs
+		// the least, between two lines or beside them
+<span class="fc bfc" id="L134" title="All 2 branches covered.">		for (NwGroup group : model.getGroups())</span>
+<span class="pc bpc" id="L135" title="1 of 4 branches missed.">			if (group.getMembers().isEmpty() == false &amp;&amp; widenForLabel(group))</span>
+<span class="fc" id="L136">				placeColumns();</span>
+
+		// Levels
+<span class="fc" id="L139">		final int levels = layout.getLevelCount();</span>
+<span class="fc" id="L140">		this.above = new double[levels];</span>
+<span class="fc" id="L141">		this.busRoom = new double[levels];</span>
+<span class="fc" id="L142">		final double[] below = new double[levels];</span>
+<span class="fc" id="L143">		final double[] boxes = new double[levels];</span>
+<span class="fc" id="L144">		final boolean[] grouped = new boolean[levels];</span>
+<span class="fc bfc" id="L145" title="All 2 branches covered.">		for (NwNode node : model.getNodes()) {</span>
+<span class="fc" id="L146">			final int level = layout.getLevel(node);</span>
+<span class="fc" id="L147">			boxes[level] = Math.max(boxes[level], metrics.getNodeSize(node).getHeight());</span>
+<span class="fc bfc" id="L148" title="All 2 branches covered.">			if (model.getGroupOf(node) != null)</span>
+<span class="fc" id="L149">				grouped[level] = true;</span>
+<span class="fc bfc" id="L150" title="All 2 branches covered.">			for (NwSlot slot : model.getSlotsOf(node)) {</span>
+<span class="fc" id="L151">				final double height = metrics.getAddressSize(getAddress(node, slot)).getHeight();</span>
+<span class="fc" id="L152">				final int bus = layout.getLevel(slot);</span>
+<span class="fc bfc" id="L153" title="All 2 branches covered.">				if (bus &lt; level)</span>
+<span class="fc" id="L154">					above[level] = Math.max(above[level], height);</span>
+<span class="pc bpc" id="L155" title="2 of 4 branches missed.">				else if (bus &gt; 0 &amp;&amp; layout.getSlotAt(bus - 1) == null)</span>
+<span class="fc" id="L156">					below[bus - 1] = Math.max(below[bus - 1], height);</span>
+				else
+<span class="nc" id="L158">					busRoom[bus] = Math.max(busRoom[bus], height);</span>
+<span class="fc" id="L159">			}</span>
+<span class="fc" id="L160">		}</span>
+
+<span class="fc" id="L162">		this.levelY = new double[levels];</span>
+<span class="fc" id="L163">		double y = 0;</span>
+<span class="fc bfc" id="L164" title="All 2 branches covered.">		for (int level = 0; level &lt; levels; level++) {</span>
+<span class="fc" id="L165">			levelY[level] = y;</span>
+<span class="fc" id="L166">			final NwSlot slot = layout.getSlotAt(level);</span>
+<span class="fc bfc" id="L167" title="All 2 branches covered.">			if (slot != null) {</span>
+<span class="fc" id="L168">				y += busRoom[level] + busHeight(slot);</span>
+			} else {
+<span class="fc bfc" id="L170" title="All 2 branches covered.">				final double header = grouped[level] ? metrics.getGroupHeader() : 0;</span>
+<span class="fc" id="L171">				above[level] = Math.max(metrics.getMinimalRoom(), above[level]) + header;</span>
+<span class="fc" id="L172">				y += above[level] + boxes[level] + Math.max(metrics.getMinimalRoom(), below[level]) + header;</span>
+			}
+		}
+
+		// Groups: x0, y0, x1, y1, the cells of the border
+<span class="fc bfc" id="L177" title="All 2 branches covered.">		for (NwGroup group : model.getGroups()) {</span>
+<span class="pc bpc" id="L178" title="1 of 2 branches missed.">			if (group.getMembers().isEmpty())</span>
+<span class="nc" id="L179">				continue;</span>
+<span class="fc" id="L180">			final int c1 = lastColumn(group);</span>
+<span class="fc" id="L181">			double y0 = Double.MAX_VALUE;</span>
+<span class="fc" id="L182">			double y1 = -Double.MAX_VALUE;</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">			for (NwNode node : group.getMembers()) {</span>
+<span class="fc" id="L184">				y0 = Math.min(y0, getBoxY(node) - metrics.getGroupHeader());</span>
+<span class="fc" id="L185">				y1 = Math.max(y1, getBoxY(node) + metrics.getNodeSize(node).getHeight());</span>
+<span class="fc" id="L186">			}</span>
+<span class="fc" id="L187">			groups.put(group, new double[] { columnX[firstColumn(group)] - metrics.getGroupPadding(), y0,</span>
+<span class="fc" id="L188">					columnX[c1] + left[c1] + right[c1] + metrics.getGroupPadding() - 1, y1 });</span>
+<span class="fc" id="L189">		}</span>
+<span class="fc" id="L190">	}</span>
+
+	private void placeColumns() {
+<span class="fc" id="L193">		double x = gutter + metrics.getLabelGap() + 1;</span>
+<span class="fc bfc" id="L194" title="All 2 branches covered.">		if (model.getGroups().isEmpty() == false)</span>
+<span class="fc" id="L195">			x += metrics.getGroupPadding();</span>
+<span class="fc bfc" id="L196" title="All 2 branches covered.">		for (int c = 0; c &lt; columnX.length; c++) {</span>
+<span class="fc" id="L197">			columnX[c] = x;</span>
+<span class="fc" id="L198">			final NwGroup g1 = groupOfColumn(c);</span>
+<span class="fc" id="L199">			final NwGroup g2 = groupOfColumn(c + 1);</span>
+<span class="pc bpc" id="L200" title="1 of 6 branches missed.">			final boolean border = g1 != g2 &amp;&amp; (g1 != null || g2 != null);</span>
+<span class="fc bfc" id="L201" title="All 2 branches covered.">			x += left[c] + right[c] + (border ? metrics.getGroupGap() : metrics.getColumnGap());</span>
+		}
+<span class="fc" id="L203">	}</span>
+
+	/**
+	 * Makes room for the label of the group on its top border, between the lines
+	 * that cross it. Returns true when a column was widened.
+	 */
+	private boolean widenForLabel(NwGroup group) {
+<span class="fc" id="L210">		final double label = metrics.getGroupLabelWidth(group);</span>
+<span class="fc bfc" id="L211" title="All 2 branches covered.">		if (label == 0)</span>
+<span class="fc" id="L212">			return false;</span>
+		// The label is written with a space on each side, from the second cell after
+		// the corner to the second cell before the other one
+<span class="fc" id="L215">		final double need = label + 2;</span>
+<span class="fc" id="L216">		final int c0 = firstColumn(group);</span>
+<span class="fc" id="L217">		final int c1 = lastColumn(group);</span>
+<span class="fc" id="L218">		final int top = topLevel(group);</span>
+<span class="fc" id="L219">		final List&lt;Integer&gt; crossing = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L220" title="All 2 branches covered.">		for (int c = c0; c &lt;= c1; c++)</span>
+<span class="fc bfc" id="L221" title="All 2 branches covered.">			for (NwNode node : model.getNodes())</span>
+<span class="pc bpc" id="L222" title="1 of 6 branches missed.">				if (layout.getColumn(node) == c &amp;&amp; crossesLevel(node, top) &amp;&amp; crossing.contains(c) == false)</span>
+<span class="fc" id="L223">					crossing.add(c);</span>
+
+<span class="fc" id="L225">		final double x0 = columnX[c0] - metrics.getGroupPadding();</span>
+<span class="fc" id="L226">		final double x1 = columnX[c1] + left[c1] + right[c1] + metrics.getGroupPadding() - 1;</span>
+<span class="fc bfc" id="L227" title="All 2 branches covered.">		if (crossing.isEmpty())</span>
+<span class="fc" id="L228">			return widen(right, c1, need - (x1 - x0 - 3));</span>
+
+		// The stretches of free border: before the first line, between two lines,
+		// after the last one. The one that misses the least is widened.
+<span class="fc" id="L232">		double best = Double.MAX_VALUE;</span>
+<span class="fc" id="L233">		double[] side = null;</span>
+<span class="fc" id="L234">		int column = 0;</span>
+<span class="fc" id="L235">		final int first = crossing.get(0);</span>
+<span class="fc" id="L236">		final int last = crossing.get(crossing.size() - 1);</span>
+<span class="fc" id="L237">		double missing = need - (lineX(first) - x0 - 2);</span>
+<span class="pc bpc" id="L238" title="1 of 2 branches missed.">		if (missing &lt; best) {</span>
+<span class="fc" id="L239">			best = missing;</span>
+<span class="fc" id="L240">			side = left;</span>
+<span class="fc" id="L241">			column = first;</span>
+		}
+<span class="fc bfc" id="L243" title="All 2 branches covered.">		for (int k = 0; k + 1 &lt; crossing.size(); k++) {</span>
+<span class="fc" id="L244">			missing = need - (lineX(crossing.get(k + 1)) - lineX(crossing.get(k)) - 1);</span>
+<span class="pc bpc" id="L245" title="1 of 2 branches missed.">			if (missing &lt; best) {</span>
+<span class="fc" id="L246">				best = missing;</span>
+<span class="fc" id="L247">				side = right;</span>
+<span class="fc" id="L248">				column = crossing.get(k);</span>
+			}
+		}
+<span class="fc" id="L251">		missing = need - (x1 - lineX(last) - 2);</span>
+<span class="fc bfc" id="L252" title="All 2 branches covered.">		if (missing &lt; best) {</span>
+<span class="fc" id="L253">			best = missing;</span>
+<span class="fc" id="L254">			side = right;</span>
+<span class="fc" id="L255">			column = last;</span>
+		}
+<span class="fc" id="L257">		return widen(side, column, best);</span>
+	}
+
+	private static boolean widen(double[] side, int column, double missing) {
+<span class="fc bfc" id="L261" title="All 2 branches covered.">		if (missing &lt;= 0)</span>
+<span class="fc" id="L262">			return false;</span>
+<span class="fc" id="L263">		side[column] += missing;</span>
+<span class="fc" id="L264">		return true;</span>
+	}
+
+	private double lineX(int column) {
+<span class="fc" id="L268">		return columnX[column] + left[column];</span>
+	}
+
+	// The level of the highest member: the top border of the group is on it
+	private int topLevel(NwGroup group) {
+<span class="fc" id="L273">		int result = Integer.MAX_VALUE;</span>
+<span class="fc bfc" id="L274" title="All 2 branches covered.">		for (NwNode node : group.getMembers())</span>
+<span class="fc" id="L275">			result = Math.min(result, layout.getLevel(node));</span>
+<span class="fc" id="L276">		return result;</span>
+	}
+
+	// True when the line of the node goes through the room above the boxes of that
+	// level of nodes
+	private boolean crossesLevel(NwNode node, int level) {
+<span class="fc" id="L282">		final int own = layout.getLevel(node);</span>
+<span class="fc" id="L283">		final NwSlot hanging = layout.getHangingSlot(node);</span>
+<span class="fc bfc" id="L284" title="All 6 branches covered.">		if (hanging != null &amp;&amp; layout.getLevel(hanging) &lt; level &amp;&amp; level &lt;= own)</span>
+<span class="fc" id="L285">			return true;</span>
+<span class="fc" id="L286">		int lowest = own;</span>
+<span class="fc bfc" id="L287" title="All 2 branches covered.">		for (NwSlot slot : model.getSlotsOf(node))</span>
+<span class="fc" id="L288">			lowest = Math.max(lowest, layout.getLevel(slot));</span>
+<span class="pc bpc" id="L289" title="1 of 4 branches missed.">		return own &lt; level &amp;&amp; level &lt; lowest;</span>
+	}
+
+	private int firstColumn(NwGroup group) {
+<span class="fc" id="L293">		int result = Integer.MAX_VALUE;</span>
+<span class="fc bfc" id="L294" title="All 2 branches covered.">		for (NwNode node : group.getMembers())</span>
+<span class="fc" id="L295">			result = Math.min(result, layout.getColumn(node));</span>
+<span class="fc" id="L296">		return result;</span>
+	}
+
+	private int lastColumn(NwGroup group) {
+<span class="fc" id="L300">		int result = Integer.MIN_VALUE;</span>
+<span class="fc bfc" id="L301" title="All 2 branches covered.">		for (NwNode node : group.getMembers())</span>
+<span class="fc" id="L302">			result = Math.max(result, layout.getColumn(node));</span>
+<span class="fc" id="L303">		return result;</span>
+	}
+
+	// The last group declared with a node in that column
+	private NwGroup groupOfColumn(int column) {
+<span class="fc" id="L308">		NwGroup result = null;</span>
+<span class="fc bfc" id="L309" title="All 2 branches covered.">		for (NwGroup group : model.getGroups())</span>
+<span class="fc bfc" id="L310" title="All 2 branches covered.">			for (NwNode node : group.getMembers())</span>
+<span class="fc bfc" id="L311" title="All 2 branches covered.">				if (layout.getColumn(node) == column)</span>
+<span class="fc" id="L312">					result = group;</span>
+<span class="fc" id="L313">		return result;</span>
+	}
+
+	private double busHeight(NwSlot slot) {
+<span class="fc bfc" id="L317" title="All 4 branches covered.">		if (slot.isVisible() || isElbow(slot))</span>
+<span class="fc" id="L318">			return metrics.getBusHeight();</span>
+<span class="fc" id="L319">		return 0;</span>
+	}
+
+	public NwLayout getLayout() {
+<span class="nc" id="L323">		return layout;</span>
+	}
+
+	/**
+	 * True for the hidden bus of a peer link whose two ends are not in the same
+	 * column: the link turns on it.
+	 */
+	public boolean isElbow(NwSlot slot) {
+<span class="fc bfc" id="L331" title="All 4 branches covered.">		return slot instanceof NwPeerLink &amp;&amp; layout.getFirstColumn(slot) != layout.getLastColumn(slot);</span>
+	}
+
+	/**
+	 * The address written on the link of the node to that slot: the one given in the
+	 * network, or else, on the link the node hangs from, the one given to the node
+	 * itself. Null when there is none.
+	 */
+	public String getAddress(NwNode node, NwSlot slot) {
+<span class="fc bfc" id="L340" title="All 2 branches covered.">		if (slot instanceof NwNetwork) {</span>
+<span class="fc" id="L341">			final String address = ((NwNetwork) slot).getAddressOf(node);</span>
+<span class="fc bfc" id="L342" title="All 2 branches covered.">			if (address != null)</span>
+<span class="fc" id="L343">				return address;</span>
+		}
+<span class="fc bfc" id="L345" title="All 2 branches covered.">		if (layout.getHangingSlot(node) == slot)</span>
+<span class="fc" id="L346">			return node.getAddress();</span>
+<span class="fc" id="L347">		return null;</span>
+	}
+
+	/**
+	 * The network labels end just before this x.
+	 */
+	public double getGutter() {
+<span class="fc" id="L354">		return gutter;</span>
+	}
+
+	public double getLineX(NwNode node) {
+<span class="fc" id="L358">		final int c = layout.getColumn(node);</span>
+<span class="fc" id="L359">		return columnX[c] + left[c];</span>
+	}
+
+	public double getBoxX(NwNode node) {
+<span class="fc" id="L363">		return getLineX(node) - metrics.getLineOffset(node);</span>
+	}
+
+	public double getBoxY(NwNode node) {
+<span class="fc" id="L367">		final int level = layout.getLevel(node);</span>
+<span class="fc" id="L368">		return levelY[level] + above[level];</span>
+	}
+
+	public XDimension2D getBoxSize(NwNode node) {
+<span class="fc" id="L372">		return metrics.getNodeSize(node);</span>
+	}
+
+	public double getBusY(NwSlot slot) {
+<span class="fc" id="L376">		final int level = layout.getLevel(slot);</span>
+<span class="fc" id="L377">		return levelY[level] + busRoom[level];</span>
+	}
+
+	/**
+	 * The first cell of the bus. A network spans its columns, from just before the
+	 * first one to just after the last one.
+	 */
+	public double getBusStart(NwSlot slot) {
+<span class="fc bfc" id="L385" title="All 2 branches covered.">		if (columnX.length == 0)</span>
+<span class="fc" id="L386">			return gutter + metrics.getLabelGap();</span>
+<span class="fc bfc" id="L387" title="All 2 branches covered.">		if (slot instanceof NwPeerLink)</span>
+<span class="fc" id="L388">			return Math.min(getLineX(((NwPeerLink) slot).getUpper()), getLineX(((NwPeerLink) slot).getLower()));</span>
+<span class="fc" id="L389">		return columnX[layout.getFirstColumn(slot)] - 1;</span>
+	}
+
+	/**
+	 * The last cell of the bus.
+	 */
+	public double getBusEnd(NwSlot slot) {
+<span class="fc bfc" id="L396" title="All 2 branches covered.">		if (columnX.length == 0)</span>
+<span class="fc" id="L397">			return gutter + metrics.getLabelGap() + metrics.getEmptyBusWidth() - 1;</span>
+<span class="fc bfc" id="L398" title="All 2 branches covered.">		if (slot instanceof NwPeerLink)</span>
+<span class="fc" id="L399">			return Math.max(getLineX(((NwPeerLink) slot).getUpper()), getLineX(((NwPeerLink) slot).getLower()));</span>
+<span class="fc" id="L400">		final int c = layout.getLastColumn(slot);</span>
+<span class="fc" id="L401">		return columnX[c] + left[c] + right[c];</span>
+	}
+
+	public double getAddressX(NwNode node) {
+<span class="fc" id="L405">		return getLineX(node) + metrics.getAddressGap();</span>
+	}
+
+	/**
+	 * The top of the address of the link of the node to that slot: just under the
+	 * bus (or the hidden bus of a peer link) for a link coming from above, just over
+	 * the bus for a link going down to it. Either way it is out of the border of a
+	 * group.
+	 */
+	public double getAddressY(NwNode node, NwSlot slot) {
+<span class="fc bfc" id="L415" title="All 2 branches covered.">		if (layout.getLevel(slot) &gt; layout.getLevel(node))</span>
+<span class="fc" id="L416">			return getBusY(slot) - metrics.getAddressSize(getAddress(node, slot)).getHeight();</span>
+<span class="fc" id="L417">		return getBusY(slot) + busHeight(slot);</span>
+	}
+
+	/**
+	 * The border of the group: the cells x0, y0, x1, y1 of its corners.
+	 */
+	public double[] getGroupBorder(NwGroup group) {
+<span class="fc" id="L424">		final double[] border = groups.get(group);</span>
+<span class="pc bpc" id="L425" title="1 of 2 branches missed.">		return border == null ? null : border.clone();</span>
+	}
+
+	public List&lt;NwGroup&gt; getGroups() {
+<span class="nc" id="L429">		return Collections.unmodifiableList(model.getGroups());</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

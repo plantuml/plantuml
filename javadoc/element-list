@@ -152,7 +152,11 @@ net.sourceforge.plantuml.ngdot.parser
 net.sourceforge.plantuml.nio
 net.sourceforge.plantuml.nwdiag
 net.sourceforge.plantuml.nwdiag.core
+net.sourceforge.plantuml.nwdiag.geometry
+net.sourceforge.plantuml.nwdiag.layout
+net.sourceforge.plantuml.nwdiag.model
 net.sourceforge.plantuml.nwdiag.next
+net.sourceforge.plantuml.nwdiag.txt
 net.sourceforge.plantuml.objectdiagram
 net.sourceforge.plantuml.objectdiagram.command
 net.sourceforge.plantuml.openiconic
