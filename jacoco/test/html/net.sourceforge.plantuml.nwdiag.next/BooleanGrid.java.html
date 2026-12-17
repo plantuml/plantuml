@@ -67,8 +67,8 @@ import java.util.Set;
 <span class="fc" id="L67">		check(x1, y1, x2, y2);</span>
 <span class="fc bfc" id="L68" title="All 2 branches covered.">		for (int x = x1; x &lt;= x2; x++)</span>
 <span class="fc bfc" id="L69" title="All 2 branches covered.">			for (int y = y1; y &lt;= y2; y++)</span>
-<span class="fc bfc" id="L70" title="All 2 branches covered.">				if (isBurned(x, y))</span>
-<span class="fc" id="L71">					return true;</span>
+<span class="pc bpc" id="L70" title="1 of 2 branches missed.">				if (isBurned(x, y))</span>
+<span class="nc" id="L71">					return true;</span>
 <span class="fc" id="L72">		return false;</span>
 	}
 
@@ -87,8 +87,8 @@ import java.util.Set;
 	// -----------------
 
 	public boolean isSpaceAvailable(Staged element, int x) {
-<span class="fc bfc" id="L90" title="All 2 branches covered.">		if (isBurnRect(x, element.getStart().getNumber(), x + element.getNWidth() - 1, element.getEnd().getNumber()))</span>
-<span class="fc" id="L91">			return false;</span>
+<span class="pc bpc" id="L90" title="1 of 2 branches missed.">		if (isBurnRect(x, element.getStart().getNumber(), x + element.getNWidth() - 1, element.getEnd().getNumber()))</span>
+<span class="nc" id="L91">			return false;</span>
 
 <span class="fc" id="L93">		return true;</span>
 	}

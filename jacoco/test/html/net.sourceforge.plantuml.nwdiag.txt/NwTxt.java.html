@@ -233,70 +233,53 @@ public final class NwTxt implements AsciiBlock {
 <span class="fc" id="L233">		}</span>
 <span class="fc" id="L234">	}</span>
 
-	// On the top border, between the lines when there is room
+	// On the top border, between the lines that cross it
 	private void drawGroupLabels() {
 <span class="fc bfc" id="L238" title="All 2 branches covered.">		for (NwGroup group : model.getGroups()) {</span>
 <span class="fc" id="L239">			final String label = metrics.getGroupLabel(group);</span>
-<span class="fc" id="L240">			final double[] border = geometry.getGroupBorder(group);</span>
-<span class="pc bpc" id="L241" title="1 of 4 branches missed.">			if (label == null || border == null)</span>
-<span class="nc" id="L242">				continue;</span>
-<span class="fc" id="L243">			final String text = &quot; &quot; + label + &quot; &quot;;</span>
-<span class="fc" id="L244">			final int x0 = cell(border[0]);</span>
-<span class="fc" id="L245">			final int y0 = cell(border[1]);</span>
-<span class="fc" id="L246">			final int x1 = cell(border[2]);</span>
-<span class="fc" id="L247">			int start = x0 + 2;</span>
-<span class="pc bpc" id="L248" title="1 of 2 branches missed.">			for (int x = x0 + 2; x &lt; x1 - text.length(); x++)</span>
-<span class="fc bfc" id="L249" title="All 2 branches covered.">				if (isFreeOfLines(x, y0, text.length())) {</span>
-<span class="fc" id="L250">					start = x;</span>
-<span class="fc" id="L251">					break;</span>
-				}
-<span class="fc" id="L253">			canvas.text(start, y0, text);</span>
-<span class="fc" id="L254">		}</span>
-<span class="fc" id="L255">	}</span>
-
-	private boolean isFreeOfLines(int x, int y, int length) {
-<span class="fc bfc" id="L258" title="All 2 branches covered.">		for (int k = 0; k &lt; length; k++)</span>
-<span class="fc bfc" id="L259" title="All 2 branches covered.">			if (canvas.get(x + k, y) == charset.line())</span>
-<span class="fc" id="L260">				return false;</span>
-<span class="fc" id="L261">		return true;</span>
-	}
+<span class="pc bpc" id="L240" title="1 of 4 branches missed.">			if (label == null || geometry.getGroupBorder(group) == null)</span>
+<span class="nc" id="L241">				continue;</span>
+<span class="fc" id="L242">			final int x = cell(geometry.getGroupLabelX(group));</span>
+<span class="fc" id="L243">			canvas.text(x - 1, cell(geometry.getGroupLabelY(group)), &quot; &quot; + label + &quot; &quot;);</span>
+<span class="fc" id="L244">		}</span>
+<span class="fc" id="L245">	}</span>
 
 	// The box hides what is behind it; the line of the node meets its border
 	private void drawBox(NwNode node) {
-<span class="fc" id="L266">		final List&lt;String&gt; lines = metrics.getNodeLines(node);</span>
-<span class="fc" id="L267">		final int x0 = cell(geometry.getBoxX(node));</span>
-<span class="fc" id="L268">		final int y0 = cell(geometry.getBoxY(node));</span>
-<span class="fc" id="L269">		final int width = cell(geometry.getBoxSize(node).getWidth());</span>
-<span class="fc" id="L270">		final int y1 = y0 + lines.size() + 1;</span>
-<span class="fc bfc" id="L271" title="All 2 branches covered.">		final boolean rounded = node.getShape() != null</span>
-<span class="fc bfc" id="L272" title="All 2 branches covered.">				&amp;&amp; ROUNDED.contains(StringUtils.goLowerCase(node.getShape()));</span>
+<span class="fc" id="L249">		final List&lt;String&gt; lines = metrics.getNodeLines(node);</span>
+<span class="fc" id="L250">		final int x0 = cell(geometry.getBoxX(node));</span>
+<span class="fc" id="L251">		final int y0 = cell(geometry.getBoxY(node));</span>
+<span class="fc" id="L252">		final int width = cell(geometry.getBoxSize(node).getWidth());</span>
+<span class="fc" id="L253">		final int y1 = y0 + lines.size() + 1;</span>
+<span class="fc bfc" id="L254" title="All 2 branches covered.">		final boolean rounded = node.getShape() != null</span>
+<span class="fc bfc" id="L255" title="All 2 branches covered.">				&amp;&amp; ROUNDED.contains(StringUtils.goLowerCase(node.getShape()));</span>
 
-<span class="fc bfc" id="L274" title="All 2 branches covered.">		for (int x = x0; x &lt; x0 + width; x++) {</span>
-<span class="fc" id="L275">			canvas.put(x, y0, charset.boxH());</span>
-<span class="fc" id="L276">			canvas.put(x, y1, charset.boxH());</span>
+<span class="fc bfc" id="L257" title="All 2 branches covered.">		for (int x = x0; x &lt; x0 + width; x++) {</span>
+<span class="fc" id="L258">			canvas.put(x, y0, charset.boxH());</span>
+<span class="fc" id="L259">			canvas.put(x, y1, charset.boxH());</span>
 		}
-<span class="fc" id="L278">		canvas.put(x0, y0, charset.boxCorner(0, rounded));</span>
-<span class="fc" id="L279">		canvas.put(x0 + width - 1, y0, charset.boxCorner(1, rounded));</span>
-<span class="fc" id="L280">		canvas.put(x0 + width - 1, y1, charset.boxCorner(2, rounded));</span>
-<span class="fc" id="L281">		canvas.put(x0, y1, charset.boxCorner(3, rounded));</span>
-<span class="fc bfc" id="L282" title="All 2 branches covered.">		for (int k = 0; k &lt; lines.size(); k++) {</span>
-<span class="fc" id="L283">			final String line = lines.get(k);</span>
-<span class="fc" id="L284">			final int pad = width - 2 - line.length();</span>
-<span class="fc" id="L285">			canvas.put(x0, y0 + 1 + k, charset.boxV());</span>
-<span class="fc bfc" id="L286" title="All 2 branches covered.">			for (int x = x0 + 1; x &lt; x0 + width - 1; x++)</span>
-<span class="fc" id="L287">				canvas.put(x, y0 + 1 + k, ' ');</span>
-<span class="fc" id="L288">			canvas.text(x0 + 1 + pad / 2, y0 + 1 + k, line);</span>
-<span class="fc" id="L289">			canvas.put(x0 + width - 1, y0 + 1 + k, charset.boxV());</span>
+<span class="fc" id="L261">		canvas.put(x0, y0, charset.boxCorner(0, rounded));</span>
+<span class="fc" id="L262">		canvas.put(x0 + width - 1, y0, charset.boxCorner(1, rounded));</span>
+<span class="fc" id="L263">		canvas.put(x0 + width - 1, y1, charset.boxCorner(2, rounded));</span>
+<span class="fc" id="L264">		canvas.put(x0, y1, charset.boxCorner(3, rounded));</span>
+<span class="fc bfc" id="L265" title="All 2 branches covered.">		for (int k = 0; k &lt; lines.size(); k++) {</span>
+<span class="fc" id="L266">			final String line = lines.get(k);</span>
+<span class="fc" id="L267">			final int pad = width - 2 - line.length();</span>
+<span class="fc" id="L268">			canvas.put(x0, y0 + 1 + k, charset.boxV());</span>
+<span class="fc bfc" id="L269" title="All 2 branches covered.">			for (int x = x0 + 1; x &lt; x0 + width - 1; x++)</span>
+<span class="fc" id="L270">				canvas.put(x, y0 + 1 + k, ' ');</span>
+<span class="fc" id="L271">			canvas.text(x0 + 1 + pad / 2, y0 + 1 + k, line);</span>
+<span class="fc" id="L272">			canvas.put(x0 + width - 1, y0 + 1 + k, charset.boxV());</span>
 		}
 
-<span class="fc" id="L292">		final int x = cell(geometry.getLineX(node));</span>
-<span class="fc" id="L293">		final NwSlot hanging = layout.getHangingSlot(node);</span>
-<span class="fc bfc" id="L294" title="All 4 branches covered.">		if (hanging != null &amp;&amp; layout.getLevel(hanging) &lt; layout.getLevel(node))</span>
-<span class="fc" id="L295">			canvas.put(x, y0, charset.boxTop());</span>
-<span class="fc bfc" id="L296" title="All 2 branches covered.">		for (NwSlot slot : model.getSlotsOf(node))</span>
-<span class="fc bfc" id="L297" title="All 2 branches covered.">			if (layout.getLevel(slot) &gt; layout.getLevel(node))</span>
-<span class="fc" id="L298">				canvas.put(x, y1, charset.boxBottom());</span>
-<span class="fc" id="L299">	}</span>
+<span class="fc" id="L275">		final int x = cell(geometry.getLineX(node));</span>
+<span class="fc" id="L276">		final NwSlot hanging = layout.getHangingSlot(node);</span>
+<span class="fc bfc" id="L277" title="All 4 branches covered.">		if (hanging != null &amp;&amp; layout.getLevel(hanging) &lt; layout.getLevel(node))</span>
+<span class="fc" id="L278">			canvas.put(x, y0, charset.boxTop());</span>
+<span class="fc bfc" id="L279" title="All 2 branches covered.">		for (NwSlot slot : model.getSlotsOf(node))</span>
+<span class="fc bfc" id="L280" title="All 2 branches covered.">			if (layout.getLevel(slot) &gt; layout.getLevel(node))</span>
+<span class="fc" id="L281">				canvas.put(x, y1, charset.boxBottom());</span>
+<span class="fc" id="L282">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -89,7 +89,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <dl class="notes">
 <dt>All Known Implementing Classes:</dt>
-<dd><code><a href="../txt/NwMetricsTxt.html" title="class in net.sourceforge.plantuml.nwdiag.txt">NwMetricsTxt</a></code></dd>
+<dd><code><a href="../pixel/NwMetricsPixel.html" title="class in net.sourceforge.plantuml.nwdiag.pixel">NwMetricsPixel</a></code>, <code><a href="../txt/NwMetricsTxt.html" title="class in net.sourceforge.plantuml.nwdiag.txt">NwMetricsTxt</a></code></dd>
 </dl>
 <hr>
 <div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">NwMetrics</span></div>
@@ -97,8 +97,9 @@ loadScripts(document, 'script');</script>
  things to draw, and the gaps between them. Implemented once per medium:
  characters for the text output, pixels for the image formats.
  <p>
- A position is the index of a cell in characters: a gap of 1 is one character, the
- right border of a group is the cell it is drawn on.</div>
+ In characters, a position is the index of a cell and a line takes a cell of its
+ own (the right border of a group is the cell it is drawn on); in pixels, a line
+ has no width. <a href="#getLineWidth()"><code>getLineWidth()</code></a> tells them apart.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -134,14 +135,25 @@ loadScripts(document, 'script');</script>
 <div class="block">The height of a bus, and of the elbow of a peer link.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getColumnGap()" class="member-name-link">getColumnGap</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getBusOverhang()" class="member-name-link">getBusOverhang</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Between two columns.</div>
+<div class="block">How far a bus goes beyond the outer columns it joins.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getEmptyBusWidth()" class="member-name-link">getEmptyBusWidth</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getColumnGap()" class="member-name-link">getColumnGap</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Between two columns.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getEmptyBusWidth()" class="member-name-link">getEmptyBusWidth</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">The width of a network that has no node in a diagram that has no column.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getGroupFooter()" class="member-name-link">getGroupFooter</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">The room between the boxes of a group and its bottom border, and above the
+ boxes of its other levels.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getGroupGap()" class="member-name-link">getGroupGap</a>()</code></div>
@@ -150,35 +162,56 @@ loadScripts(document, 'script');</script>
  in the same group.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getGroupHeader()" class="member-name-link">getGroupHeader</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getGroupHeader(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupHeader</a><wbr>(<a href="../model/NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">The header of a level that holds a group member, and its footer: the room of
- the borders of the group.</div>
+<div class="block">The room between the top of the group and the boxes of its highest level: its
+ border and its label.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getGroupLabelMargin()" class="member-name-link">getGroupLabelMargin</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getGroupLabelInset()" class="member-name-link">getGroupLabelInset</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Between a side of a group and the place its label may start or end.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getGroupLabelMargin()" class="member-name-link">getGroupLabelMargin</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">The room a group gives its label, more than its width.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getGroupLabelPadding()" class="member-name-link">getGroupLabelPadding</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">The room kept free on each side of the label of a group, between it and the
+ lines.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getGroupLabelWidth(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupLabelWidth</a><wbr>(<a href="../model/NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getGroupLabelTop()" class="member-name-link">getGroupLabelTop</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">The label of the group, written on its top border.</div>
+<div class="block">The top of the label of a group, from the top of the group.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getGroupPadding()" class="member-name-link">getGroupPadding</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getGroupLabelWidth(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupLabelWidth</a><wbr>(<a href="../model/NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">The label of the group, written in its header.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getGroupPadding()" class="member-name-link">getGroupPadding</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Between the columns of a group and its border.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getLabelGap()" class="member-name-link">getLabelGap</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Between the network labels and the first bus.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getLabelGap()" class="member-name-link">getLabelGap</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getLineOffset(net.sourceforge.plantuml.nwdiag.model.NwNode)" class="member-name-link">getLineOffset</a><wbr>(<a href="../model/NwNode.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwNode</a>&nbsp;node)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Between the network labels and the first column.</div>
+<div class="block">Where the line of the node meets its box, from the left of the box.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getLineOffset(net.sourceforge.plantuml.nwdiag.model.NwNode)" class="member-name-link">getLineOffset</a><wbr>(<a href="../model/NwNode.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwNode</a>&nbsp;node)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getLineWidth()" class="member-name-link">getLineWidth</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Where the line of the node meets its box, from the left of the box.</div>
+<div class="block">The width of a line: one cell in characters, none in pixels.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getMinimalHalfColumn()" class="member-name-link">getMinimalHalfColumn</a>()</code></div>
@@ -190,11 +223,21 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">The least room between a bus and a box.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getNetworkLabelWidth(net.sourceforge.plantuml.nwdiag.model.NwNetwork)" class="member-name-link">getNetworkLabelWidth</a><wbr>(<a href="../model/NwNetwork.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwNetwork</a>&nbsp;network)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="../../klimt/geom/XDimension2D.html" title="class in net.sourceforge.plantuml.klimt.geom">XDimension2D</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getNetworkLabelSize(net.sourceforge.plantuml.nwdiag.model.NwNetwork)" class="member-name-link">getNetworkLabelSize</a><wbr>(<a href="../model/NwNetwork.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwNetwork</a>&nbsp;network)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">The label of the network, written left of its bus, with its own address under
  it.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getNetworkLabelSpacing()" class="member-name-link">getNetworkLabelSpacing</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">The least room between the labels of two networks, one above the other.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getNetworkLabelTop(net.sourceforge.plantuml.nwdiag.model.NwNetwork)" class="member-name-link">getNetworkLabelTop</a><wbr>(<a href="../model/NwNetwork.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwNetwork</a>&nbsp;network)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">The top of the label of the network, from the top of its bus.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="../../klimt/geom/XDimension2D.html" title="class in net.sourceforge.plantuml.klimt.geom">XDimension2D</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getNodeSize(net.sourceforge.plantuml.nwdiag.model.NwNode)" class="member-name-link">getNodeSize</a><wbr>(<a href="../model/NwNode.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwNode</a>&nbsp;node)</code></div>
@@ -238,18 +281,32 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="getNetworkLabelWidth(net.sourceforge.plantuml.nwdiag.model.NwNetwork)">
-<h3>getNetworkLabelWidth</h3>
-<div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">getNetworkLabelWidth</span><wbr><span class="parameters">(<a href="../model/NwNetwork.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwNetwork</a>&nbsp;network)</span></div>
+<section class="detail" id="getNetworkLabelSize(net.sourceforge.plantuml.nwdiag.model.NwNetwork)">
+<h3>getNetworkLabelSize</h3>
+<div class="member-signature"><span class="return-type"><a href="../../klimt/geom/XDimension2D.html" title="class in net.sourceforge.plantuml.klimt.geom">XDimension2D</a></span>&nbsp;<span class="element-name">getNetworkLabelSize</span><wbr><span class="parameters">(<a href="../model/NwNetwork.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwNetwork</a>&nbsp;network)</span></div>
 <div class="block">The label of the network, written left of its bus, with its own address under
  it. Zero when the network has neither name nor address.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getNetworkLabelTop(net.sourceforge.plantuml.nwdiag.model.NwNetwork)">
+<h3>getNetworkLabelTop</h3>
+<div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">getNetworkLabelTop</span><wbr><span class="parameters">(<a href="../model/NwNetwork.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwNetwork</a>&nbsp;network)</span></div>
+<div class="block">The top of the label of the network, from the top of its bus.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getNetworkLabelSpacing()">
+<h3>getNetworkLabelSpacing</h3>
+<div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">getNetworkLabelSpacing</span>()</div>
+<div class="block">The least room between the labels of two networks, one above the other.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="getGroupLabelWidth(net.sourceforge.plantuml.nwdiag.model.NwGroup)">
 <h3>getGroupLabelWidth</h3>
 <div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">getGroupLabelWidth</span><wbr><span class="parameters">(<a href="../model/NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</span></div>
-<div class="block">The label of the group, written on its top border. Zero when it has none.</div>
+<div class="block">The label of the group, written in its header. Zero when it has none.</div>
 </section>
 </li>
 <li>
@@ -277,7 +334,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getLabelGap()">
 <h3>getLabelGap</h3>
 <div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">getLabelGap</span>()</div>
-<div class="block">Between the network labels and the first column.</div>
+<div class="block">Between the network labels and the first bus.</div>
 </section>
 </li>
 <li>
@@ -310,11 +367,41 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="getGroupHeader()">
+<section class="detail" id="getGroupLabelInset()">
+<h3>getGroupLabelInset</h3>
+<div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">getGroupLabelInset</span>()</div>
+<div class="block">Between a side of a group and the place its label may start or end.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getGroupLabelPadding()">
+<h3>getGroupLabelPadding</h3>
+<div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">getGroupLabelPadding</span>()</div>
+<div class="block">The room kept free on each side of the label of a group, between it and the
+ lines.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getGroupHeader(net.sourceforge.plantuml.nwdiag.model.NwGroup)">
 <h3>getGroupHeader</h3>
-<div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">getGroupHeader</span>()</div>
-<div class="block">The header of a level that holds a group member, and its footer: the room of
- the borders of the group.</div>
+<div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">getGroupHeader</span><wbr><span class="parameters">(<a href="../model/NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</span></div>
+<div class="block">The room between the top of the group and the boxes of its highest level: its
+ border and its label.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getGroupFooter()">
+<h3>getGroupFooter</h3>
+<div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">getGroupFooter</span>()</div>
+<div class="block">The room between the boxes of a group and its bottom border, and above the
+ boxes of its other levels.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getGroupLabelTop()">
+<h3>getGroupLabelTop</h3>
+<div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">getGroupLabelTop</span>()</div>
+<div class="block">The top of the label of a group, from the top of the group.</div>
 </section>
 </li>
 <li>
@@ -332,10 +419,24 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="getBusOverhang()">
+<h3>getBusOverhang</h3>
+<div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">getBusOverhang</span>()</div>
+<div class="block">How far a bus goes beyond the outer columns it joins.</div>
+</section>
+</li>
+<li>
 <section class="detail" id="getEmptyBusWidth()">
 <h3>getEmptyBusWidth</h3>
 <div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">getEmptyBusWidth</span>()</div>
 <div class="block">The width of a network that has no node in a diagram that has no column.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getLineWidth()">
+<h3>getLineWidth</h3>
+<div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">getLineWidth</span>()</div>
+<div class="block">The width of a line: one cell in characters, none in pixels.</div>
 </section>
 </li>
 </ul>

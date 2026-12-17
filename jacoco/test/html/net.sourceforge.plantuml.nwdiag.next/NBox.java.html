@@ -53,29 +53,29 @@ import java.util.Map;
 
 	@Override
 	public NStage getStart() {
-<span class="fc" id="L56">		NStage result = bars.get(0).getStart();</span>
-<span class="fc bfc" id="L57" title="All 2 branches covered.">		for (int i = 1; i &lt; bars.size(); i++)</span>
-<span class="fc" id="L58">			result = NStage.getMin(result, bars.get(i).getStart());</span>
+<span class="nc" id="L56">		NStage result = bars.get(0).getStart();</span>
+<span class="nc bnc" id="L57" title="All 2 branches missed.">		for (int i = 1; i &lt; bars.size(); i++)</span>
+<span class="nc" id="L58">			result = NStage.getMin(result, bars.get(i).getStart());</span>
 
-<span class="fc" id="L60">		return result;</span>
+<span class="nc" id="L60">		return result;</span>
 	}
 
 	@Override
 	public NStage getEnd() {
-<span class="fc" id="L65">		NStage result = bars.get(0).getEnd();</span>
-<span class="fc bfc" id="L66" title="All 2 branches covered.">		for (int i = 1; i &lt; bars.size(); i++)</span>
-<span class="fc" id="L67">			result = NStage.getMax(result, bars.get(i).getEnd());</span>
+<span class="nc" id="L65">		NStage result = bars.get(0).getEnd();</span>
+<span class="nc bnc" id="L66" title="All 2 branches missed.">		for (int i = 1; i &lt; bars.size(); i++)</span>
+<span class="nc" id="L67">			result = NStage.getMax(result, bars.get(i).getEnd());</span>
 
-<span class="fc" id="L69">		return result;</span>
+<span class="nc" id="L69">		return result;</span>
 	}
 
 	@Override
 	public int getNWidth() {
-<span class="fc" id="L74">		return tetris.getNWidth();</span>
+<span class="nc" id="L74">		return tetris.getNWidth();</span>
 	}
 
 	public Map&lt;NBar, Integer&gt; getPositions() {
-<span class="fc" id="L78">		return tetris.getPositions();</span>
+<span class="nc" id="L78">		return tetris.getPositions();</span>
 	}
 
 	@Override

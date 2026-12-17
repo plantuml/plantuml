@@ -157,6 +157,7 @@ net.sourceforge.plantuml.nwdiag.geometry
 net.sourceforge.plantuml.nwdiag.layout
 net.sourceforge.plantuml.nwdiag.model
 net.sourceforge.plantuml.nwdiag.next
+net.sourceforge.plantuml.nwdiag.pixel
 net.sourceforge.plantuml.nwdiag.txt
 net.sourceforge.plantuml.objectdiagram
 net.sourceforge.plantuml.objectdiagram.command

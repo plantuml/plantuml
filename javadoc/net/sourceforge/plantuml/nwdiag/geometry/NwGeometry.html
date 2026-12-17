@@ -94,17 +94,20 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">NwGeometry</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The positions of everything a renderer draws, computed once from the layout and
- the metrics of one medium (NWDIAG.md, 4.3). Nothing is computed while drawing.
+ the metrics of one medium (NWDIAG.md, 4.3). Nothing is computed while drawing,
+ and the same code places the characters of the text output and the pixels of the
+ images.
  <p>
  Horizontally: the network labels end at the gutter; each column has some room
  left of its line (half the widest box) and right of it (the other half, or the
  widest address, written beside the line, never across it). A group is at least as
- wide as its label.
+ wide as its label, and its label never hides a line.
  <p>
- Vertically: a bus is one row; a hidden bus takes no row, unless the peer link
- makes an elbow on it. A level of nodes holds, from top to bottom, the addresses
- of the links coming from the bus above, the header of a group, the boxes, then
- the addresses of the links going down to the next bus.</div>
+ Vertically: a bus has a height; a hidden bus has none, unless the peer link makes
+ an elbow on it. A level of nodes holds, from top to bottom, the addresses of the
+ links coming from the bus above, the header of a group, the boxes, then the
+ addresses of the links going down to the next bus. The label of a network, with
+ its address under it, ends before the label of the next one.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -164,38 +167,62 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBusEnd(net.sourceforge.plantuml.nwdiag.model.NwSlot)" class="member-name-link">getBusEnd</a><wbr>(<a href="../model/NwSlot.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwSlot</a>&nbsp;slot)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">The last cell of the bus.</div>
+<div class="block">The end of the bus: its last cell in characters.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBusStart(net.sourceforge.plantuml.nwdiag.model.NwSlot)" class="member-name-link">getBusStart</a><wbr>(<a href="../model/NwSlot.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwSlot</a>&nbsp;slot)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBusHeight(net.sourceforge.plantuml.nwdiag.model.NwSlot)" class="member-name-link">getBusHeight</a><wbr>(<a href="../model/NwSlot.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwSlot</a>&nbsp;slot)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">The first cell of the bus.</div>
+<div class="block">The height of the bus of the slot: none for a hidden one, unless the peer link
+ makes an elbow on it.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBusY(net.sourceforge.plantuml.nwdiag.model.NwSlot)" class="member-name-link">getBusY</a><wbr>(<a href="../model/NwSlot.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwSlot</a>&nbsp;slot)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double[]</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGroupBorder(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupBorder</a><wbr>(<a href="../model/NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">The border of the group: the cells x0, y0, x1, y1 of its corners.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../model/NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGroups()" class="member-name-link">getGroups</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGutter()" class="member-name-link">getGutter</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">The network labels end just before this x.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../layout/NwLayout.html" title="class in net.sourceforge.plantuml.nwdiag.layout">NwLayout</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLayout()" class="member-name-link">getLayout</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLineX(net.sourceforge.plantuml.nwdiag.model.NwNode)" class="member-name-link">getLineX</a><wbr>(<a href="../model/NwNode.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwNode</a>&nbsp;node)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isElbow(net.sourceforge.plantuml.nwdiag.model.NwSlot)" class="member-name-link">isElbow</a><wbr>(<a href="../model/NwSlot.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwSlot</a>&nbsp;slot)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBusStart(net.sourceforge.plantuml.nwdiag.model.NwSlot)" class="member-name-link">getBusStart</a><wbr>(<a href="../model/NwSlot.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwSlot</a>&nbsp;slot)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The start of the bus.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBusY(net.sourceforge.plantuml.nwdiag.model.NwSlot)" class="member-name-link">getBusY</a><wbr>(<a href="../model/NwSlot.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwSlot</a>&nbsp;slot)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double[]</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGroupBorder(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupBorder</a><wbr>(<a href="../model/NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The border of the group: x0, y0, x1, y1, its corners (the cells of the corners
+ in characters).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGroupLabelX(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupLabelX</a><wbr>(<a href="../model/NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The left of the label of the group, between the lines that go through its
+ header.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGroupLabelY(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupLabelY</a><wbr>(<a href="../model/NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../model/NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGroups()" class="member-name-link">getGroups</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGutter()" class="member-name-link">getGutter</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The network labels end at this x.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../layout/NwLayout.html" title="class in net.sourceforge.plantuml.nwdiag.layout">NwLayout</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLayout()" class="member-name-link">getLayout</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLineX(net.sourceforge.plantuml.nwdiag.model.NwNode)" class="member-name-link">getLineX</a><wbr>(<a href="../model/NwNode.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwNode</a>&nbsp;node)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNetworkLabelX(net.sourceforge.plantuml.nwdiag.model.NwNetwork)" class="member-name-link">getNetworkLabelX</a><wbr>(<a href="../model/NwNetwork.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwNetwork</a>&nbsp;network)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The left of the label of the network: it ends at the gutter.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNetworkLabelY(net.sourceforge.plantuml.nwdiag.model.NwNetwork)" class="member-name-link">getNetworkLabelY</a><wbr>(<a href="../model/NwNetwork.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwNetwork</a>&nbsp;network)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isElbow(net.sourceforge.plantuml.nwdiag.model.NwSlot)" class="member-name-link">isElbow</a><wbr>(<a href="../model/NwSlot.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwSlot</a>&nbsp;slot)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">True for the hidden bus of a peer link whose two ends are not in the same
  column: the link turns on it.</div>
 </div>
@@ -232,6 +259,14 @@ loadScripts(document, 'script');</script>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="getBusHeight(net.sourceforge.plantuml.nwdiag.model.NwSlot)">
+<h3>getBusHeight</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getBusHeight</span><wbr><span class="parameters">(<a href="../model/NwSlot.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwSlot</a>&nbsp;slot)</span></div>
+<div class="block">The height of the bus of the slot: none for a hidden one, unless the peer link
+ makes an elbow on it.</div>
+</section>
+</li>
+<li>
 <section class="detail" id="getLayout()">
 <h3>getLayout</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../layout/NwLayout.html" title="class in net.sourceforge.plantuml.nwdiag.layout">NwLayout</a></span>&nbsp;<span class="element-name">getLayout</span>()</div>
@@ -259,7 +294,20 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getGutter()">
 <h3>getGutter</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getGutter</span>()</div>
-<div class="block">The network labels end just before this x.</div>
+<div class="block">The network labels end at this x.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getNetworkLabelX(net.sourceforge.plantuml.nwdiag.model.NwNetwork)">
+<h3>getNetworkLabelX</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getNetworkLabelX</span><wbr><span class="parameters">(<a href="../model/NwNetwork.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwNetwork</a>&nbsp;network)</span></div>
+<div class="block">The left of the label of the network: it ends at the gutter.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getNetworkLabelY(net.sourceforge.plantuml.nwdiag.model.NwNetwork)">
+<h3>getNetworkLabelY</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getNetworkLabelY</span><wbr><span class="parameters">(<a href="../model/NwNetwork.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwNetwork</a>&nbsp;network)</span></div>
 </section>
 </li>
 <li>
@@ -296,15 +344,15 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getBusStart(net.sourceforge.plantuml.nwdiag.model.NwSlot)">
 <h3>getBusStart</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getBusStart</span><wbr><span class="parameters">(<a href="../model/NwSlot.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwSlot</a>&nbsp;slot)</span></div>
-<div class="block">The first cell of the bus. A network spans its columns, from just before the
- first one to just after the last one.</div>
+<div class="block">The start of the bus. A network spans its columns, a little more on each
+ side; a peer link goes from one line to the other.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="getBusEnd(net.sourceforge.plantuml.nwdiag.model.NwSlot)">
 <h3>getBusEnd</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getBusEnd</span><wbr><span class="parameters">(<a href="../model/NwSlot.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwSlot</a>&nbsp;slot)</span></div>
-<div class="block">The last cell of the bus.</div>
+<div class="block">The end of the bus: its last cell in characters.</div>
 </section>
 </li>
 <li>
@@ -328,7 +376,22 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getGroupBorder(net.sourceforge.plantuml.nwdiag.model.NwGroup)">
 <h3>getGroupBorder</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double[]</span>&nbsp;<span class="element-name">getGroupBorder</span><wbr><span class="parameters">(<a href="../model/NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</span></div>
-<div class="block">The border of the group: the cells x0, y0, x1, y1 of its corners.</div>
+<div class="block">The border of the group: x0, y0, x1, y1, its corners (the cells of the corners
+ in characters).</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getGroupLabelX(net.sourceforge.plantuml.nwdiag.model.NwGroup)">
+<h3>getGroupLabelX</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getGroupLabelX</span><wbr><span class="parameters">(<a href="../model/NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</span></div>
+<div class="block">The left of the label of the group, between the lines that go through its
+ header.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getGroupLabelY(net.sourceforge.plantuml.nwdiag.model.NwGroup)">
+<h3>getGroupLabelY</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">getGroupLabelY</span><wbr><span class="parameters">(<a href="../model/NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</span></div>
 </section>
 </li>
 <li>

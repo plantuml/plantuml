@@ -67,10 +67,10 @@ public class NwGroup implements NStackable {
 	private NBox nbox;
 
 	public NBox getNboxInternal() {
-<span class="fc bfc" id="L70" title="All 2 branches covered.">		if (nbox == null)</span>
-<span class="fc" id="L71">			nbox = new NBox();</span>
+<span class="nc bnc" id="L70" title="All 2 branches missed.">		if (nbox == null)</span>
+<span class="nc" id="L71">			nbox = new NBox();</span>
 
-<span class="fc" id="L73">		return nbox;</span>
+<span class="nc" id="L73">		return nbox;</span>
 	}
 
 	public final NBox getNbox(Map&lt;String, ? extends NServer&gt; servers) {
@@ -102,7 +102,7 @@ public class NwGroup implements NStackable {
 	}
 
 	public final HColor getColor() {
-<span class="fc" id="L105">		return color;</span>
+<span class="nc" id="L105">		return color;</span>
 	}
 
 	@Override
@@ -116,7 +116,7 @@ public class NwGroup implements NStackable {
 <span class="fc" id="L116">	}</span>
 
 	protected final String getDescription() {
-<span class="fc" id="L119">		return description;</span>
+<span class="nc" id="L119">		return description;</span>
 	}
 
 	public final Set&lt;String&gt; names() {
@@ -124,52 +124,52 @@ public class NwGroup implements NStackable {
 	}
 
 	public boolean contains(NServer server) {
-<span class="fc" id="L127">		return names.contains(server.getName());</span>
+<span class="nc" id="L127">		return names.contains(server.getName());</span>
 	}
 
 	public double getTopHeaderHeight(StringBounder stringBounder, ISkinParam skinParam) {
-<span class="fc" id="L131">		final TextBlock block = buildHeaderName(skinParam);</span>
-<span class="fc bfc" id="L132" title="All 2 branches covered.">		if (block == null)</span>
-<span class="fc" id="L133">			return 0;</span>
+<span class="nc" id="L131">		final TextBlock block = buildHeaderName(skinParam);</span>
+<span class="nc bnc" id="L132" title="All 2 branches missed.">		if (block == null)</span>
+<span class="nc" id="L133">			return 0;</span>
 
-<span class="fc" id="L135">		final XDimension2D blockDim = block.calculateDimension(stringBounder);</span>
-<span class="fc" id="L136">		return blockDim.getHeight();</span>
+<span class="nc" id="L135">		final XDimension2D blockDim = block.calculateDimension(stringBounder);</span>
+<span class="nc" id="L136">		return blockDim.getHeight();</span>
 	}
 
 	private StyleQuery getStyleDefinition() {
-<span class="fc" id="L140">		return StyleQueries.NWDIAG_GROUP;</span>
+<span class="nc" id="L140">		return StyleQueries.NWDIAG_GROUP;</span>
 	}
 
 	public void drawGroup(UGraphic ug, MinMax size, ISkinParam skinParam) {
-<span class="fc" id="L144">		final StyleBuilder styleBuilder = skinParam.getCurrentStyleBuilder();</span>
-<span class="fc" id="L145">		final Style style = styleBuilder.getMergedStyle(getStyleDefinition());</span>
-<span class="fc" id="L146">		final TextBlock block = buildHeaderName(skinParam);</span>
-<span class="fc bfc" id="L147" title="All 2 branches covered.">		if (block != null) {</span>
-<span class="fc" id="L148">			final XDimension2D blockDim = block.calculateDimension(ug.getStringBounder());</span>
-<span class="fc" id="L149">			final double dy = size.getMinY() - blockDim.getHeight();</span>
-<span class="fc" id="L150">			size = size.addPoint(size.getMinX(), dy);</span>
+<span class="nc" id="L144">		final StyleBuilder styleBuilder = skinParam.getCurrentStyleBuilder();</span>
+<span class="nc" id="L145">		final Style style = styleBuilder.getMergedStyle(getStyleDefinition());</span>
+<span class="nc" id="L146">		final TextBlock block = buildHeaderName(skinParam);</span>
+<span class="nc bnc" id="L147" title="All 2 branches missed.">		if (block != null) {</span>
+<span class="nc" id="L148">			final XDimension2D blockDim = block.calculateDimension(ug.getStringBounder());</span>
+<span class="nc" id="L149">			final double dy = size.getMinY() - blockDim.getHeight();</span>
+<span class="nc" id="L150">			size = size.addPoint(size.getMinX(), dy);</span>
 		}
-<span class="fc" id="L152">		HColor backgroundColor = getColor();</span>
-<span class="fc bfc" id="L153" title="All 2 branches covered.">		if (backgroundColor == null)</span>
-<span class="fc" id="L154">			backgroundColor = style.value(PName.BackGroundColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="nc" id="L152">		HColor backgroundColor = getColor();</span>
+<span class="nc bnc" id="L153" title="All 2 branches missed.">		if (backgroundColor == null)</span>
+<span class="nc" id="L154">			backgroundColor = style.value(PName.BackGroundColor).asColor(skinParam.getIHtmlColorSet());</span>
 
-<span class="fc" id="L156">		final HColor lineColor = style.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="nc" id="L156">		final HColor lineColor = style.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());</span>
 
-<span class="fc" id="L158">		size.draw(ug, lineColor, backgroundColor);</span>
+<span class="nc" id="L158">		size.draw(ug, lineColor, backgroundColor);</span>
 
-<span class="fc bfc" id="L160" title="All 2 branches covered.">		if (block != null)</span>
-<span class="fc" id="L161">			block.drawU(ug.apply(new UTranslate(size.getMinX() + 5, size.getMinY())));</span>
+<span class="nc bnc" id="L160" title="All 2 branches missed.">		if (block != null)</span>
+<span class="nc" id="L161">			block.drawU(ug.apply(new UTranslate(size.getMinX() + 5, size.getMinY())));</span>
 
-<span class="fc" id="L163">	}</span>
+<span class="nc" id="L163">	}</span>
 
 	private TextBlock buildHeaderName(ISkinParam skinParam) {
-<span class="fc bfc" id="L166" title="All 2 branches covered.">		if (getDescription() == null)</span>
-<span class="fc" id="L167">			return null;</span>
+<span class="nc bnc" id="L166" title="All 2 branches missed.">		if (getDescription() == null)</span>
+<span class="nc" id="L167">			return null;</span>
 
-<span class="fc" id="L169">		final StyleBuilder styleBuilder = skinParam.getCurrentStyleBuilder();</span>
-<span class="fc" id="L170">		final Style style = styleBuilder.getMergedStyle(getStyleDefinition());</span>
-<span class="fc" id="L171">		return Display.getWithNewlines(skinParam.getPragma(), getDescription())</span>
-<span class="fc" id="L172">				.create(style.getFontConfiguration(skinParam.getIHtmlColorSet()), HorizontalAlignment.LEFT, skinParam);</span>
+<span class="nc" id="L169">		final StyleBuilder styleBuilder = skinParam.getCurrentStyleBuilder();</span>
+<span class="nc" id="L170">		final Style style = styleBuilder.getMergedStyle(getStyleDefinition());</span>
+<span class="nc" id="L171">		return Display.getWithNewlines(skinParam.getPragma(), getDescription())</span>
+<span class="nc" id="L172">				.create(style.getFontConfiguration(skinParam.getIHtmlColorSet()), HorizontalAlignment.LEFT, skinParam);</span>
 	}
 
 }

@@ -127,7 +127,7 @@ public class NServer {
 <span class="fc" id="L127">	}</span>
 
 	public final boolean printFirstLink() {
-<span class="fc" id="L130">		return printFirstLink;</span>
+<span class="nc" id="L130">		return printFirstLink;</span>
 	}
 
 	public Network getMainNetworkNext() {
@@ -135,48 +135,48 @@ public class NServer {
 	}
 
 	public String getAdress(Network network) {
-<span class="fc" id="L138">		return connections.get(network);</span>
+<span class="nc" id="L138">		return connections.get(network);</span>
 	}
 
 	@JawsStrange
 	public TextBlock toTextBlock(SName sname, String s) {
-<span class="fc bfc" id="L143" title="All 2 branches covered.">		if (s == null)</span>
-<span class="fc" id="L144">			return null;</span>
+<span class="nc bnc" id="L143" title="All 2 branches missed.">		if (s == null)</span>
+<span class="nc" id="L144">			return null;</span>
 
-<span class="fc bfc" id="L146" title="All 2 branches covered.">		if (s.length() == 0)</span>
-<span class="fc" id="L147">			return TextBlockUtils.empty(0, 0);</span>
+<span class="nc bnc" id="L146" title="All 2 branches missed.">		if (s.length() == 0)</span>
+<span class="nc" id="L147">			return TextBlockUtils.empty(0, 0);</span>
 
-<span class="fc" id="L149">		s = s.replace(&quot;, &quot;, &quot;&quot; + Jaws.BLOCK_E1_NEWLINE);</span>
-<span class="fc" id="L150">		return Display.getWithNewlines(skinParam.getPragma(), s).create(getFontConfiguration(sname),</span>
+<span class="nc" id="L149">		s = s.replace(&quot;, &quot;, &quot;&quot; + Jaws.BLOCK_E1_NEWLINE);</span>
+<span class="nc" id="L150">		return Display.getWithNewlines(skinParam.getPragma(), s).create(getFontConfiguration(sname),</span>
 				HorizontalAlignment.LEFT, skinParam);
 	}
 
 	private StyleQuery getStyleDefinition(SName sname) {
-<span class="fc" id="L155">		return StyleQueries.NWDIAG.add(sname);</span>
+<span class="nc" id="L155">		return StyleQueries.NWDIAG.add(sname);</span>
 	}
 
 	private FontConfiguration getFontConfiguration(SName sname) {
-<span class="fc" id="L159">		final StyleBuilder styleBuilder = skinParam.getCurrentStyleBuilder();</span>
-<span class="fc" id="L160">		final Style style = styleBuilder.getMergedStyle(getStyleDefinition(sname));</span>
-<span class="fc" id="L161">		return style.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
+<span class="nc" id="L159">		final StyleBuilder styleBuilder = skinParam.getCurrentStyleBuilder();</span>
+<span class="nc" id="L160">		final Style style = styleBuilder.getMergedStyle(getStyleDefinition(sname));</span>
+<span class="nc" id="L161">		return style.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
 	}
 
 	public NServerDraw getDraw(double topMargin, Map&lt;Network, String&gt; conns, List&lt;Network&gt; networks,
 			ISkinParam skinParam) {
-<span class="fc" id="L166">		final StyleBuilder styleBuilder = skinParam.getCurrentStyleBuilder();</span>
-<span class="fc" id="L167">		Fashion symbolContext = styleBuilder.getMergedStyle(getStyleDefinition(SName.server))</span>
-<span class="fc" id="L168">				.getSymbolContext(skinParam.getIHtmlColorSet());</span>
-<span class="fc bfc" id="L169" title="All 2 branches covered.">		if (backcolor != null)</span>
+<span class="nc" id="L166">		final StyleBuilder styleBuilder = skinParam.getCurrentStyleBuilder();</span>
+<span class="nc" id="L167">		Fashion symbolContext = styleBuilder.getMergedStyle(getStyleDefinition(SName.server))</span>
+<span class="nc" id="L168">				.getSymbolContext(skinParam.getIHtmlColorSet());</span>
+<span class="nc bnc" id="L169" title="All 2 branches missed.">		if (backcolor != null)</span>
 			try {
-<span class="fc" id="L171">				final HColor back = skinParam.getIHtmlColorSet().getColor(backcolor);</span>
-<span class="fc" id="L172">				symbolContext = symbolContext.withBackColor(back);</span>
+<span class="nc" id="L171">				final HColor back = skinParam.getIHtmlColorSet().getColor(backcolor);</span>
+<span class="nc" id="L172">				symbolContext = symbolContext.withBackColor(back);</span>
 <span class="nc" id="L173">			} catch (NoSuchColorException e) {</span>
-<span class="fc" id="L174">			}</span>
+<span class="nc" id="L174">			}</span>
 
-<span class="fc" id="L176">		final TextBlock desc = toTextBlock(SName.server, getDescription());</span>
-<span class="fc" id="L177">		final TextBlock box = getShape().asSmall(TextBlockUtils.empty(0, 0), desc, TextBlockUtils.empty(0, 0),</span>
+<span class="nc" id="L176">		final TextBlock desc = toTextBlock(SName.server, getDescription());</span>
+<span class="nc" id="L177">		final TextBlock box = getShape().asSmall(TextBlockUtils.empty(0, 0), desc, TextBlockUtils.empty(0, 0),</span>
 				symbolContext, HorizontalAlignment.CENTER);
-<span class="fc" id="L179">		return new NServerDraw(this, box, conns, networks, topMargin);</span>
+<span class="nc" id="L179">		return new NServerDraw(this, box, conns, networks, topMargin);</span>
 	}
 
 	public void connectTo(Network network, String address) {
@@ -231,15 +231,15 @@ public class NServer {
 <span class="fc" id="L231">	}</span>
 
 	public final String getDescription() {
-<span class="fc" id="L234">		return description;</span>
+<span class="nc" id="L234">		return description;</span>
 	}
 
 	public final String getName() {
-<span class="fc" id="L238">		return name;</span>
+<span class="nc" id="L238">		return name;</span>
 	}
 
 	public final USymbol getShape() {
-<span class="fc" id="L242">		return shape;</span>
+<span class="nc" id="L242">		return shape;</span>
 	}
 
 	public final NBar getBar() {

@@ -55,16 +55,16 @@ public class Network implements NStackable {
 	}
 
 	private boolean isEven() {
-<span class="fc bfc" id="L58" title="All 2 branches covered.">		return nstage.getNumber() % 2 == 0;</span>
+<span class="nc bnc" id="L58" title="All 2 branches missed.">		return nstage.getNumber() % 2 == 0;</span>
 	}
 
 	public double magicDelta() {
-<span class="fc bfc" id="L62" title="All 2 branches covered.">		if (isVisible() == false)</span>
-<span class="fc" id="L63">			return 0;</span>
-<span class="fc bfc" id="L64" title="All 2 branches covered.">		if (isEven())</span>
-<span class="fc" id="L65">			return 2;</span>
+<span class="nc bnc" id="L62" title="All 2 branches missed.">		if (isVisible() == false)</span>
+<span class="nc" id="L63">			return 0;</span>
+<span class="nc bnc" id="L64" title="All 2 branches missed.">		if (isEven())</span>
+<span class="nc" id="L65">			return 2;</span>
 		else
-<span class="fc" id="L67">			return -2;</span>
+<span class="nc" id="L67">			return -2;</span>
 	}
 
 	public NStage getUp() {
@@ -78,7 +78,7 @@ public class Network implements NStackable {
 <span class="fc" id="L78">	}</span>
 
 	public final String getOwnAdress() {
-<span class="fc" id="L81">		return ownAdress;</span>
+<span class="nc" id="L81">		return ownAdress;</span>
 	}
 
 	public final void setOwnAdress(String ownAdress) {
@@ -86,8 +86,8 @@ public class Network implements NStackable {
 <span class="fc" id="L86">	}</span>
 
 	public final String getDisplayName() {
-<span class="pc bpc" id="L89" title="1 of 2 branches missed.">		if (this.description == null)</span>
-<span class="fc" id="L90">			return name;</span>
+<span class="nc bnc" id="L89" title="All 2 branches missed.">		if (this.description == null)</span>
+<span class="nc" id="L90">			return name;</span>
 
 <span class="nc" id="L92">		return this.description;</span>
 	}
@@ -98,7 +98,7 @@ public class Network implements NStackable {
 <span class="nc" id="L98">	}</span>
 
 	public final HColor getColor() {
-<span class="fc" id="L101">		return color;</span>
+<span class="nc" id="L101">		return color;</span>
 	}
 
 	@Override
@@ -115,19 +115,19 @@ public class Network implements NStackable {
 	}
 
 	public final double getY() {
-<span class="fc" id="L118">		return y;</span>
+<span class="nc" id="L118">		return y;</span>
 	}
 
 	public final void setY(double y) {
-<span class="fc" id="L122">		this.y = y;</span>
-<span class="fc" id="L123">	}</span>
+<span class="nc" id="L122">		this.y = y;</span>
+<span class="nc" id="L123">	}</span>
 
 	public void setFullWidth(boolean fullWidth) {
 <span class="fc" id="L126">		this.fullWidth = fullWidth;</span>
 <span class="fc" id="L127">	}</span>
 
 	public final boolean isFullWidth() {
-<span class="fc" id="L130">		return fullWidth;</span>
+<span class="nc" id="L130">		return fullWidth;</span>
 	}
 
 	public final NStage getNstage() {
@@ -138,16 +138,16 @@ public class Network implements NStackable {
 	private double xmax;
 
 	public void setMinMax(double xmin, double xmax) {
-<span class="fc" id="L141">		this.xmin = xmin;</span>
-<span class="fc" id="L142">		this.xmax = xmax;</span>
-<span class="fc" id="L143">	}</span>
+<span class="nc" id="L141">		this.xmin = xmin;</span>
+<span class="nc" id="L142">		this.xmax = xmax;</span>
+<span class="nc" id="L143">	}</span>
 
 	public final double getXmin() {
-<span class="fc" id="L146">		return xmin;</span>
+<span class="nc" id="L146">		return xmin;</span>
 	}
 
 	public final double getXmax() {
-<span class="fc" id="L150">		return xmax;</span>
+<span class="nc" id="L150">		return xmax;</span>
 	}
 
 }

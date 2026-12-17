@@ -59,8 +59,10 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><a href="#net.sourceforge.plantuml.nwdiag.model">net.sourceforge.plantuml.nwdiag.model</a></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><a href="#net.sourceforge.plantuml.nwdiag.txt">net.sourceforge.plantuml.nwdiag.txt</a></div>
+<div class="col-first even-row-color"><a href="#net.sourceforge.plantuml.nwdiag.pixel">net.sourceforge.plantuml.nwdiag.pixel</a></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><a href="#net.sourceforge.plantuml.nwdiag.txt">net.sourceforge.plantuml.nwdiag.txt</a></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 <section class="class-uses">
 <ul class="block-list">
@@ -84,13 +86,29 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>double[]</code></div>
 <div class="col-second even-row-color"><span class="type-name-label">NwGeometry.</span><code><a href="../../geometry/NwGeometry.html#getGroupBorder(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupBorder</a><wbr>(<a href="../NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
 <div class="col-last even-row-color">
-<div class="block">The border of the group: the cells x0, y0, x1, y1 of its corners.</div>
+<div class="block">The border of the group: x0, y0, x1, y1, its corners (the cells of the corners
+ in characters).</div>
 </div>
 <div class="col-first odd-row-color"><code>double</code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">NwMetrics.</span><code><a href="../../geometry/NwMetrics.html#getGroupLabelWidth(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupLabelWidth</a><wbr>(<a href="../NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">NwMetrics.</span><code><a href="../../geometry/NwMetrics.html#getGroupHeader(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupHeader</a><wbr>(<a href="../NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
 <div class="col-last odd-row-color">
-<div class="block">The label of the group, written on its top border.</div>
+<div class="block">The room between the top of the group and the boxes of its highest level: its
+ border and its label.</div>
 </div>
+<div class="col-first even-row-color"><code>double</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">NwMetrics.</span><code><a href="../../geometry/NwMetrics.html#getGroupLabelWidth(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupLabelWidth</a><wbr>(<a href="../NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
+<div class="col-last even-row-color">
+<div class="block">The label of the group, written in its header.</div>
+</div>
+<div class="col-first odd-row-color"><code>double</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">NwGeometry.</span><code><a href="../../geometry/NwGeometry.html#getGroupLabelX(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupLabelX</a><wbr>(<a href="../NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">The left of the label of the group, between the lines that go through its
+ header.</div>
+</div>
+<div class="col-first even-row-color"><code>double</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">NwGeometry.</span><code><a href="../../geometry/NwGeometry.html#getGroupLabelY(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupLabelY</a><wbr>(<a href="../NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -135,6 +153,23 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="net.sourceforge.plantuml.nwdiag.pixel">
+<h2>Uses of <a href="../NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a> in <a href="../../pixel/package-summary.html">net.sourceforge.plantuml.nwdiag.pixel</a></h2>
+<div class="caption"><span>Methods in <a href="../../pixel/package-summary.html">net.sourceforge.plantuml.nwdiag.pixel</a> with parameters of type <a href="../NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a></span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>double</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">NwMetricsPixel.</span><code><a href="../../pixel/NwMetricsPixel.html#getGroupHeader(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupHeader</a><wbr>(<a href="../NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>double</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">NwMetricsPixel.</span><code><a href="../../pixel/NwMetricsPixel.html#getGroupLabelWidth(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupLabelWidth</a><wbr>(<a href="../NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="net.sourceforge.plantuml.nwdiag.txt">
 <h2>Uses of <a href="../NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a> in <a href="../../txt/package-summary.html">net.sourceforge.plantuml.nwdiag.txt</a></h2>
 <div class="caption"><span>Methods in <a href="../../txt/package-summary.html">net.sourceforge.plantuml.nwdiag.txt</a> with parameters of type <a href="../NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a></span></div>
@@ -142,14 +177,17 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">NwMetricsTxt.</span><code><a href="../../txt/NwMetricsTxt.html#getGroupLabel(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupLabel</a><wbr>(<a href="../NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
-<div class="col-last even-row-color">
+<div class="col-first even-row-color"><code>double</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">NwMetricsTxt.</span><code><a href="../../txt/NwMetricsTxt.html#getGroupHeader(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupHeader</a><wbr>(<a href="../NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">NwMetricsTxt.</span><code><a href="../../txt/NwMetricsTxt.html#getGroupLabel(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupLabel</a><wbr>(<a href="../NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">The label of the group on one line, or null.</div>
 </div>
-<div class="col-first odd-row-color"><code>double</code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">NwMetricsTxt.</span><code><a href="../../txt/NwMetricsTxt.html#getGroupLabelWidth(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupLabelWidth</a><wbr>(<a href="../NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>double</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">NwMetricsTxt.</span><code><a href="../../txt/NwMetricsTxt.html#getGroupLabelWidth(net.sourceforge.plantuml.nwdiag.model.NwGroup)" class="member-name-link">getGroupLabelWidth</a><wbr>(<a href="../NwGroup.html" title="class in net.sourceforge.plantuml.nwdiag.model">NwGroup</a>&nbsp;group)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
 </li>

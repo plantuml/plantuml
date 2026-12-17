@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NwMetricsPixel.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.nwdiag.pixel</a> &gt; <span class="el_source">NwMetricsPixel.java</span></div><h1>NwMetricsPixel.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.nwdiag.pixel;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import net.sourceforge.plantuml.decoration.symbol.USymbol;
+import net.sourceforge.plantuml.decoration.symbol.USymbols;
+import net.sourceforge.plantuml.klimt.Fashion;
+import net.sourceforge.plantuml.klimt.color.HColor;
+import net.sourceforge.plantuml.klimt.color.HColorSet;
+import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
+import net.sourceforge.plantuml.klimt.creole.Display;
+import net.sourceforge.plantuml.klimt.font.StringBounder;
+import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
+import net.sourceforge.plantuml.klimt.geom.XDimension2D;
+import net.sourceforge.plantuml.klimt.shape.TextBlock;
+import net.sourceforge.plantuml.klimt.shape.TextBlockUtils;
+import net.sourceforge.plantuml.nwdiag.geometry.NwMetrics;
+import net.sourceforge.plantuml.nwdiag.model.NwGroup;
+import net.sourceforge.plantuml.nwdiag.model.NwNetwork;
+import net.sourceforge.plantuml.nwdiag.model.NwNode;
+import net.sourceforge.plantuml.skin.ActorStyle;
+import net.sourceforge.plantuml.skin.ComponentStyle;
+import net.sourceforge.plantuml.style.ISkinParam;
+import net.sourceforge.plantuml.style.SName;
+import net.sourceforge.plantuml.style.Style;
+import net.sourceforge.plantuml.style.StyleQueries;
+import net.sourceforge.plantuml.svek.PackageStyle;
+
+/**
+ * The metrics of the image formats, in pixels (NWDIAG.md, 4.3): the boxes are the
+ * {@link USymbol}s of the nodes, the texts are measured by the
+ * {@link StringBounder}, their fonts and alignments come from the style
+ * ({@code nwdiagDiagram}: {@code network}, {@code server}, {@code arrow},
+ * {@code group}).
+ * &lt;p&gt;
+ * It also builds the text blocks the renderer draws, so that what is drawn is what
+ * was measured.
+ */
+public final class NwMetricsPixel implements NwMetrics {
+
+	// The room above and below the text of an address, beside its line
+	static final double ADDRESS_PADDING = 2;
+
+	private final StringBounder stringBounder;
+	private final ISkinParam skinParam;
+<span class="fc" id="L83">	private final Map&lt;NwNode, TextBlock&gt; boxes = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L84">	private final Map&lt;String, TextBlock&gt; addresses = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L85">	private final Map&lt;NwNetwork, TextBlock&gt; networkLabels = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L86">	private final Map&lt;NwGroup, TextBlock&gt; groupLabels = new HashMap&lt;&gt;();</span>
+
+<span class="fc" id="L88">	public NwMetricsPixel(StringBounder stringBounder, ISkinParam skinParam) {</span>
+<span class="fc" id="L89">		this.stringBounder = stringBounder;</span>
+<span class="fc" id="L90">		this.skinParam = skinParam;</span>
+<span class="fc" id="L91">	}</span>
+
+	Style getStyle(SName name) {
+<span class="fc bfc" id="L94" title="All 2 branches covered.">		if (name == SName.group)</span>
+<span class="fc" id="L95">			return skinParam.getCurrentStyleBuilder().getMergedStyle(StyleQueries.NWDIAG_GROUP);</span>
+<span class="fc" id="L96">		return skinParam.getCurrentStyleBuilder().getMergedStyle(StyleQueries.NWDIAG.add(name));</span>
+	}
+
+	HColorSet getColorSet() {
+<span class="fc" id="L100">		return skinParam.getIHtmlColorSet();</span>
+	}
+
+	/**
+	 * The color given by an attribute, or null when there is none or it is not a
+	 * color.
+	 */
+	HColor getColor(String color) {
+<span class="fc bfc" id="L108" title="All 2 branches covered.">		if (color == null)</span>
+<span class="fc" id="L109">			return null;</span>
+		try {
+<span class="fc" id="L111">			return getColorSet().getColor(color);</span>
+<span class="nc" id="L112">		} catch (NoSuchColorException e) {</span>
+<span class="nc" id="L113">			return null;</span>
+		}
+	}
+
+	private TextBlock text(Display display, SName name, HorizontalAlignment alignment) {
+<span class="fc" id="L118">		final Style style = getStyle(name);</span>
+<span class="fc" id="L119">		return display.create(style.getFontConfiguration(getColorSet()), alignment, skinParam);</span>
+	}
+
+	private TextBlock text(Display display, SName name) {
+<span class="fc" id="L123">		return text(display, name, getStyle(name).getHorizontalAlignment());</span>
+	}
+
+	private static List&lt;String&gt; addressLines(String address) {
+<span class="fc" id="L127">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L128" title="All 2 branches covered.">		if (address == null)</span>
+<span class="fc" id="L129">			return result;</span>
+<span class="fc bfc" id="L130" title="All 2 branches covered.">		for (String part : address.split(&quot;,&quot;))</span>
+<span class="pc bpc" id="L131" title="1 of 2 branches missed.">			if (part.trim().length() &gt; 0)</span>
+<span class="fc" id="L132">				result.add(part.trim());</span>
+<span class="fc" id="L133">		return result;</span>
+	}
+
+	/**
+	 * The box of the node: its shape, its label inside, its color.
+	 */
+	TextBlock getBox(NwNode node) {
+<span class="fc" id="L140">		TextBlock result = boxes.get(node);</span>
+<span class="fc bfc" id="L141" title="All 2 branches covered.">		if (result == null) {</span>
+<span class="fc" id="L142">			result = createBox(node);</span>
+<span class="fc" id="L143">			boxes.put(node, result);</span>
+		}
+<span class="fc" id="L145">		return result;</span>
+	}
+
+	private TextBlock createBox(NwNode node) {
+<span class="fc" id="L149">		Fashion fashion = getStyle(SName.server).getSymbolContext(getColorSet());</span>
+<span class="fc" id="L150">		final HColor color = getColor(node.getColor());</span>
+<span class="fc bfc" id="L151" title="All 2 branches covered.">		if (color != null)</span>
+<span class="fc" id="L152">			fashion = fashion.withBackColor(color);</span>
+<span class="fc" id="L153">		final TextBlock label = text(Display.getWithNewlines(skinParam.getPragma(), node.getLabel()), SName.server);</span>
+<span class="fc" id="L154">		final USymbol shape = getShape(node);</span>
+<span class="fc" id="L155">		final TextBlock empty = TextBlockUtils.empty(0, 0);</span>
+<span class="fc" id="L156">		final TextBlock box = shape.asSmall(empty, label, empty, fashion, HorizontalAlignment.CENTER);</span>
+<span class="fc bfc" id="L157" title="All 2 branches covered.">		if (shape == USymbols.HEXAGON)</span>
+<span class="fc" id="L158">			return new NwHexagon(box, fashion);</span>
+<span class="fc" id="L159">		return box;</span>
+	}
+
+	private static USymbol getShape(NwNode node) {
+<span class="fc bfc" id="L163" title="All 2 branches covered.">		if (node.getShape() == null)</span>
+<span class="fc" id="L164">			return USymbols.RECTANGLE;</span>
+<span class="fc" id="L165">		final USymbol result = USymbols.fromString(node.getShape(), ActorStyle.STICKMAN, ComponentStyle.RECTANGLE,</span>
+				PackageStyle.RECTANGLE);
+<span class="pc bpc" id="L167" title="1 of 2 branches missed.">		return result == null ? USymbols.RECTANGLE : result;</span>
+	}
+
+	/**
+	 * The addresses, one per line: a comma separates them. Null when there is none.
+	 */
+	TextBlock getAddress(String address) {
+<span class="fc" id="L174">		final List&lt;String&gt; lines = addressLines(address);</span>
+<span class="fc bfc" id="L175" title="All 2 branches covered.">		if (lines.isEmpty())</span>
+<span class="fc" id="L176">			return null;</span>
+<span class="fc" id="L177">		final String key = String.join(&quot;,&quot;, lines);</span>
+<span class="fc" id="L178">		TextBlock result = addresses.get(key);</span>
+<span class="fc bfc" id="L179" title="All 2 branches covered.">		if (result == null) {</span>
+<span class="fc" id="L180">			result = text(Display.create(lines), SName.arrow);</span>
+<span class="fc" id="L181">			addresses.put(key, result);</span>
+		}
+<span class="fc" id="L183">		return result;</span>
+	}
+
+	/**
+	 * The label of the network, then its own address. Null when it has neither.
+	 */
+	TextBlock getNetworkLabel(NwNetwork network) {
+<span class="fc bfc" id="L190" title="All 2 branches covered.">		if (networkLabels.containsKey(network) == false)</span>
+<span class="fc" id="L191">			networkLabels.put(network, createNetworkLabel(network));</span>
+<span class="fc" id="L192">		return networkLabels.get(network);</span>
+	}
+
+	private Display networkLines(NwNetwork network) {
+<span class="fc" id="L196">		Display result = Display.empty();</span>
+<span class="pc bpc" id="L197" title="1 of 4 branches missed.">		if (network.getLabel() != null &amp;&amp; network.getLabel().length() &gt; 0)</span>
+<span class="fc" id="L198">			result = Display.getWithNewlines(skinParam.getPragma(), network.getLabel());</span>
+<span class="fc" id="L199">		return result.addAll(Display.create(addressLines(network.getAddress())));</span>
+	}
+
+	private TextBlock createNetworkLabel(NwNetwork network) {
+<span class="fc" id="L203">		final Display lines = networkLines(network);</span>
+<span class="fc bfc" id="L204" title="All 2 branches covered.">		if (lines.size() == 0)</span>
+<span class="fc" id="L205">			return null;</span>
+<span class="fc" id="L206">		return text(lines, SName.network);</span>
+	}
+
+	/**
+	 * The label of the group, or null.
+	 */
+	TextBlock getGroupLabel(NwGroup group) {
+<span class="fc bfc" id="L213" title="All 2 branches covered.">		if (groupLabels.containsKey(group) == false) {</span>
+<span class="fc" id="L214">			final String description = group.getDescription();</span>
+<span class="fc bfc" id="L215" title="All 2 branches covered.">			groupLabels.put(group, description == null ? null</span>
+<span class="fc" id="L216">					: text(Display.getWithNewlines(skinParam.getPragma(), description), SName.group));</span>
+		}
+<span class="fc" id="L218">		return groupLabels.get(group);</span>
+	}
+
+	private XDimension2D size(TextBlock block) {
+<span class="fc bfc" id="L222" title="All 2 branches covered.">		if (block == null)</span>
+<span class="fc" id="L223">			return new XDimension2D(0, 0);</span>
+<span class="fc" id="L224">		return block.calculateDimension(stringBounder);</span>
+	}
+
+	@Override
+	public XDimension2D getNodeSize(NwNode node) {
+<span class="fc" id="L229">		return size(getBox(node));</span>
+	}
+
+	@Override
+	public double getLineOffset(NwNode node) {
+<span class="fc" id="L234">		return getNodeSize(node).getWidth() / 2;</span>
+	}
+
+	@Override
+	public XDimension2D getAddressSize(String address) {
+<span class="fc" id="L239">		final TextBlock block = getAddress(address);</span>
+<span class="fc bfc" id="L240" title="All 2 branches covered.">		if (block == null)</span>
+<span class="fc" id="L241">			return new XDimension2D(0, 0);</span>
+<span class="fc" id="L242">		return size(block).delta(0, 2 * ADDRESS_PADDING);</span>
+	}
+
+	@Override
+	public XDimension2D getNetworkLabelSize(NwNetwork network) {
+<span class="fc" id="L247">		return size(getNetworkLabel(network));</span>
+	}
+
+	// The first line of the label is centered on the bus
+	@Override
+	public double getNetworkLabelTop(NwNetwork network) {
+<span class="fc" id="L253">		final Display lines = networkLines(network);</span>
+<span class="fc bfc" id="L254" title="All 2 branches covered.">		if (lines.size() == 0)</span>
+<span class="fc" id="L255">			return 0;</span>
+<span class="fc" id="L256">		final double first = size(text(Display.create(lines.get(0)), SName.network)).getHeight();</span>
+<span class="fc" id="L257">		return (getBusHeight() - first) / 2;</span>
+	}
+
+	@Override
+	public double getNetworkLabelSpacing() {
+<span class="fc" id="L262">		return 4;</span>
+	}
+
+	@Override
+	public double getGroupLabelWidth(NwGroup group) {
+<span class="fc" id="L267">		return size(getGroupLabel(group)).getWidth();</span>
+	}
+
+	@Override
+	public double getMinimalHalfColumn() {
+<span class="fc" id="L272">		return 20;</span>
+	}
+
+	@Override
+	public double getAddressMargin() {
+<span class="fc" id="L277">		return getAddressGap() + 8;</span>
+	}
+
+	@Override
+	public double getAddressGap() {
+<span class="fc" id="L282">		return 4;</span>
+	}
+
+	@Override
+	public double getLabelGap() {
+<span class="fc" id="L287">		return 8;</span>
+	}
+
+	@Override
+	public double getColumnGap() {
+<span class="fc" id="L292">		return 20;</span>
+	}
+
+	@Override
+	public double getGroupGap() {
+<span class="fc" id="L297">		return 30;</span>
+	}
+
+	@Override
+	public double getGroupPadding() {
+<span class="fc" id="L302">		return 10;</span>
+	}
+
+	@Override
+	public double getGroupLabelMargin() {
+<span class="fc" id="L307">		return 2 * (getGroupLabelInset() + getGroupLabelPadding());</span>
+	}
+
+	@Override
+	public double getGroupLabelInset() {
+<span class="fc" id="L312">		return 4;</span>
+	}
+
+	@Override
+	public double getGroupLabelPadding() {
+<span class="fc" id="L317">		return 4;</span>
+	}
+
+	// The label is written inside the group, above the boxes
+	@Override
+	public double getGroupHeader(NwGroup group) {
+<span class="fc" id="L323">		final double label = size(getGroupLabel(group)).getHeight();</span>
+<span class="fc bfc" id="L324" title="All 2 branches covered.">		if (label == 0)</span>
+<span class="fc" id="L325">			return getGroupFooter();</span>
+<span class="fc" id="L326">		return getGroupLabelTop() + label + getGroupLabelTop();</span>
+	}
+
+	@Override
+	public double getGroupFooter() {
+<span class="fc" id="L331">		return getGroupPadding();</span>
+	}
+
+	@Override
+	public double getGroupLabelTop() {
+<span class="fc" id="L336">		return 4;</span>
+	}
+
+	@Override
+	public double getMinimalRoom() {
+<span class="fc" id="L341">		return 24;</span>
+	}
+
+	@Override
+	public double getBusHeight() {
+<span class="fc" id="L346">		return 5;</span>
+	}
+
+	@Override
+	public double getBusOverhang() {
+<span class="fc" id="L351">		return 10;</span>
+	}
+
+	@Override
+	public double getEmptyBusWidth() {
+<span class="fc" id="L356">		return 70;</span>
+	}
+
+	@Override
+	public double getLineWidth() {
+<span class="fc" id="L361">		return 0;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

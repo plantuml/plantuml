@@ -140,74 +140,116 @@ public final class NwMetricsTxt implements NwMetrics {
 	}
 
 	@Override
-	public double getNetworkLabelWidth(NwNetwork network) {
-<span class="fc" id="L144">		return width(getNetworkLines(network));</span>
+	public XDimension2D getNetworkLabelSize(NwNetwork network) {
+<span class="fc" id="L144">		final List&lt;String&gt; lines = getNetworkLines(network);</span>
+<span class="fc" id="L145">		return new XDimension2D(width(lines), lines.size());</span>
+	}
+
+	@Override
+	public double getNetworkLabelTop(NwNetwork network) {
+<span class="fc" id="L150">		return 0;</span>
+	}
+
+	@Override
+	public double getNetworkLabelSpacing() {
+<span class="fc" id="L155">		return 0;</span>
 	}
 
 	@Override
 	public double getGroupLabelWidth(NwGroup group) {
-<span class="fc" id="L149">		final String label = getGroupLabel(group);</span>
-<span class="fc bfc" id="L150" title="All 2 branches covered.">		return label == null ? 0 : label.length();</span>
+<span class="fc" id="L160">		final String label = getGroupLabel(group);</span>
+<span class="fc bfc" id="L161" title="All 2 branches covered.">		return label == null ? 0 : label.length();</span>
 	}
 
 	@Override
 	public double getMinimalHalfColumn() {
-<span class="fc" id="L155">		return 1;</span>
+<span class="fc" id="L166">		return 1;</span>
 	}
 
 	@Override
 	public double getAddressMargin() {
-<span class="fc" id="L160">		return 2;</span>
+<span class="fc" id="L171">		return 2;</span>
 	}
 
 	@Override
 	public double getAddressGap() {
-<span class="fc" id="L165">		return 1;</span>
+<span class="fc" id="L176">		return 1;</span>
 	}
 
 	@Override
 	public double getLabelGap() {
-<span class="fc" id="L170">		return 1;</span>
+<span class="fc" id="L181">		return 1;</span>
 	}
 
 	@Override
 	public double getColumnGap() {
-<span class="fc" id="L175">		return 3;</span>
+<span class="fc" id="L186">		return 3;</span>
 	}
 
 	@Override
 	public double getGroupGap() {
-<span class="fc" id="L180">		return 6;</span>
+<span class="fc" id="L191">		return 6;</span>
 	}
 
 	@Override
 	public double getGroupPadding() {
-<span class="fc" id="L185">		return 2;</span>
+<span class="fc" id="L196">		return 2;</span>
 	}
 
 	@Override
 	public double getGroupLabelMargin() {
-<span class="fc" id="L190">		return 6;</span>
+<span class="fc" id="L201">		return 6;</span>
 	}
 
 	@Override
-	public double getGroupHeader() {
-<span class="fc" id="L195">		return 1;</span>
+	public double getGroupLabelInset() {
+<span class="fc" id="L206">		return 2;</span>
+	}
+
+	@Override
+	public double getGroupLabelPadding() {
+<span class="fc" id="L211">		return 1;</span>
+	}
+
+	// The label is written on the top border
+	@Override
+	public double getGroupHeader(NwGroup group) {
+<span class="fc" id="L217">		return 1;</span>
+	}
+
+	@Override
+	public double getGroupFooter() {
+<span class="fc" id="L222">		return 1;</span>
+	}
+
+	@Override
+	public double getGroupLabelTop() {
+<span class="fc" id="L227">		return 0;</span>
 	}
 
 	@Override
 	public double getMinimalRoom() {
-<span class="fc" id="L200">		return 1;</span>
+<span class="fc" id="L232">		return 1;</span>
 	}
 
 	@Override
 	public double getBusHeight() {
-<span class="fc" id="L205">		return 1;</span>
+<span class="fc" id="L237">		return 1;</span>
+	}
+
+	@Override
+	public double getBusOverhang() {
+<span class="fc" id="L242">		return 1;</span>
 	}
 
 	@Override
 	public double getEmptyBusWidth() {
-<span class="fc" id="L210">		return 12;</span>
+<span class="fc" id="L247">		return 12;</span>
+	}
+
+	@Override
+	public double getLineWidth() {
+<span class="fc" id="L252">		return 1;</span>
 	}
 
 }

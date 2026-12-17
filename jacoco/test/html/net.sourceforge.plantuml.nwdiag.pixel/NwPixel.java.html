@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NwPixel.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.nwdiag.pixel</a> &gt; <span class="el_source">NwPixel.java</span></div><h1>NwPixel.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.nwdiag.pixel;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+import net.sourceforge.plantuml.klimt.UPath;
+import net.sourceforge.plantuml.klimt.UTranslate;
+import net.sourceforge.plantuml.klimt.color.HColor;
+import net.sourceforge.plantuml.klimt.color.HColors;
+import net.sourceforge.plantuml.klimt.drawing.UGraphic;
+import net.sourceforge.plantuml.klimt.font.StringBounder;
+import net.sourceforge.plantuml.klimt.geom.MinMax;
+import net.sourceforge.plantuml.klimt.geom.XPoint2D;
+import net.sourceforge.plantuml.klimt.geom.XDimension2D;
+import net.sourceforge.plantuml.klimt.shape.TextBlock;
+import net.sourceforge.plantuml.klimt.shape.TextBlockUtils;
+import net.sourceforge.plantuml.klimt.shape.UDrawable;
+import net.sourceforge.plantuml.klimt.shape.URectangle;
+import net.sourceforge.plantuml.nwdiag.geometry.NwGeometry;
+import net.sourceforge.plantuml.nwdiag.layout.NwLayout;
+import net.sourceforge.plantuml.nwdiag.model.NwGroup;
+import net.sourceforge.plantuml.nwdiag.model.NwModel;
+import net.sourceforge.plantuml.nwdiag.model.NwNetwork;
+import net.sourceforge.plantuml.nwdiag.model.NwNode;
+import net.sourceforge.plantuml.nwdiag.model.NwPeerLink;
+import net.sourceforge.plantuml.nwdiag.model.NwSlot;
+import net.sourceforge.plantuml.style.ISkinParam;
+import net.sourceforge.plantuml.style.PName;
+import net.sourceforge.plantuml.style.SName;
+import net.sourceforge.plantuml.style.Style;
+
+/**
+ * A network diagram drawn in pixels (NWDIAG.md, 4.4): the geometry computed with
+ * {@link NwMetricsPixel}, drawn with a {@link UGraphic}. The same layout and the
+ * same geometry as the text output, only the unit changes.
+ * &lt;p&gt;
+ * The drawing order makes the overlaps right: the groups first, the buses, the
+ * lines (a line jumps over a bus it does not join), the addresses, the labels of
+ * the groups, the boxes, and the labels of the networks.
+ */
+public final class NwPixel implements TextBlock {
+
+	private static final double MARGIN = 5;
+
+	private final NwLayout layout;
+	private final ISkinParam skinParam;
+
+<span class="fc" id="L83">	public NwPixel(NwLayout layout, ISkinParam skinParam) {</span>
+<span class="fc" id="L84">		this.layout = layout;</span>
+<span class="fc" id="L85">		this.skinParam = skinParam;</span>
+<span class="fc" id="L86">	}</span>
+
+	@Override
+	public XDimension2D calculateDimension(StringBounder stringBounder) {
+<span class="fc" id="L90">		final MinMax minMax = getMinMax(stringBounder);</span>
+<span class="fc" id="L91">		return new XDimension2D(minMax.getWidth() + 2 * MARGIN, minMax.getHeight() + 2 * MARGIN);</span>
+	}
+
+	@Override
+	public void drawU(UGraphic ug) {
+<span class="fc" id="L96">		final MinMax minMax = getMinMax(ug.getStringBounder());</span>
+<span class="fc" id="L97">		new Painter(ug.getStringBounder())</span>
+<span class="fc" id="L98">				.drawU(ug.apply(new UTranslate(MARGIN - minMax.getMinX(), MARGIN - minMax.getMinY())));</span>
+<span class="fc" id="L99">	}</span>
+
+	@Override
+	public MinMax getMinMax(StringBounder stringBounder) {
+<span class="fc" id="L103">		final MinMax result = TextBlockUtils.getMinMax(new Painter(stringBounder), stringBounder, false);</span>
+<span class="pc bpc" id="L104" title="1 of 2 branches missed.">		if (result.getMinX() &gt; result.getMaxX())</span>
+<span class="nc" id="L105">			return MinMax.getEmpty(true);</span>
+<span class="fc" id="L106">		return result;</span>
+	}
+
+	private final class Painter implements UDrawable {
+
+<span class="fc" id="L111">		private final NwModel model = layout.getModel();</span>
+		private final StringBounder stringBounder;
+		private final NwMetricsPixel metrics;
+		private final NwGeometry geometry;
+
+<span class="fc" id="L116">		Painter(StringBounder stringBounder) {</span>
+<span class="fc" id="L117">			this.stringBounder = stringBounder;</span>
+<span class="fc" id="L118">			this.metrics = new NwMetricsPixel(stringBounder, skinParam);</span>
+<span class="fc" id="L119">			this.geometry = new NwGeometry(layout, metrics);</span>
+<span class="fc" id="L120">		}</span>
+
+		@Override
+		public void drawU(UGraphic ug) {
+<span class="fc bfc" id="L124" title="All 2 branches covered.">			for (NwGroup group : model.getGroups())</span>
+<span class="fc" id="L125">				drawGroup(ug, group);</span>
+<span class="fc bfc" id="L126" title="All 2 branches covered.">			for (NwNetwork network : model.getNetworks())</span>
+<span class="fc" id="L127">				drawBus(ug, network);</span>
+
+<span class="fc" id="L129">			final UGraphic lines = applyLine(ug, metrics.getStyle(SName.arrow));</span>
+<span class="fc bfc" id="L130" title="All 2 branches covered.">			for (NwNode node : model.getNodes())</span>
+<span class="fc" id="L131">				drawLine(lines, node);</span>
+<span class="fc bfc" id="L132" title="All 2 branches covered.">			for (NwSlot slot : model.getSlots())</span>
+<span class="fc bfc" id="L133" title="All 2 branches covered.">				if (geometry.isElbow(slot))</span>
+<span class="fc" id="L134">					drawElbow(lines, (NwPeerLink) slot);</span>
+
+<span class="fc bfc" id="L136" title="All 2 branches covered.">			for (NwNode node : model.getNodes())</span>
+<span class="fc" id="L137">				drawAddresses(ug, node);</span>
+<span class="fc bfc" id="L138" title="All 2 branches covered.">			for (NwGroup group : model.getGroups())</span>
+<span class="fc" id="L139">				drawGroupLabel(ug, group);</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">			for (NwNode node : model.getNodes())</span>
+<span class="fc" id="L141">				metrics.getBox(node).drawU(ug.apply(new UTranslate(geometry.getBoxX(node), geometry.getBoxY(node))));</span>
+<span class="fc bfc" id="L142" title="All 2 branches covered.">			for (NwNetwork network : model.getNetworks())</span>
+<span class="fc" id="L143">				draw(ug, metrics.getNetworkLabel(network), geometry.getNetworkLabelX(network),</span>
+<span class="fc" id="L144">						geometry.getNetworkLabelY(network));</span>
+<span class="fc" id="L145">		}</span>
+
+		private UGraphic applyLine(UGraphic ug, Style style) {
+<span class="fc" id="L148">			final HColor color = style.value(PName.LineColor).asColor(metrics.getColorSet());</span>
+<span class="fc" id="L149">			return ug.apply(color).apply(style.getStroke());</span>
+		}
+
+		private HColor background(Style style, String color) {
+<span class="fc" id="L153">			final HColor result = metrics.getColor(color);</span>
+<span class="fc bfc" id="L154" title="All 2 branches covered.">			if (result != null)</span>
+<span class="fc" id="L155">				return result;</span>
+<span class="fc" id="L156">			return style.value(PName.BackGroundColor).asColor(metrics.getColorSet());</span>
+		}
+
+		private void draw(UGraphic ug, TextBlock block, double x, double y) {
+<span class="fc bfc" id="L160" title="All 2 branches covered.">			if (block != null)</span>
+<span class="fc" id="L161">				block.drawU(ug.apply(new UTranslate(x, y)));</span>
+<span class="fc" id="L162">		}</span>
+
+		private void drawGroup(UGraphic ug, NwGroup group) {
+<span class="fc" id="L165">			final double[] border = geometry.getGroupBorder(group);</span>
+<span class="pc bpc" id="L166" title="1 of 2 branches missed.">			if (border == null)</span>
+<span class="nc" id="L167">				return;</span>
+<span class="fc" id="L168">			final Style style = metrics.getStyle(SName.group);</span>
+<span class="fc" id="L169">			final URectangle rect = URectangle.build(border[2] - border[0], border[3] - border[1]);</span>
+<span class="fc" id="L170">			rect.setDeltaShadow(style.getShadowing());</span>
+<span class="fc" id="L171">			applyLine(ug, style).apply(background(style, group.getColor()).bg())</span>
+<span class="fc" id="L172">					.apply(new UTranslate(border[0], border[1])).draw(rect);</span>
+<span class="fc" id="L173">		}</span>
+
+		private void drawGroupLabel(UGraphic ug, NwGroup group) {
+<span class="pc bpc" id="L176" title="1 of 2 branches missed.">			if (geometry.getGroupBorder(group) != null)</span>
+<span class="fc" id="L177">				draw(ug, metrics.getGroupLabel(group), geometry.getGroupLabelX(group), geometry.getGroupLabelY(group));</span>
+<span class="fc" id="L178">		}</span>
+
+		private void drawBus(UGraphic ug, NwNetwork network) {
+<span class="fc" id="L181">			final Style style = metrics.getStyle(SName.network);</span>
+<span class="fc" id="L182">			final double x = geometry.getBusStart(network);</span>
+<span class="fc" id="L183">			final URectangle rect = URectangle.build(geometry.getBusEnd(network) - x, geometry.getBusHeight(network));</span>
+<span class="fc" id="L184">			rect.setDeltaShadow(style.getShadowing());</span>
+<span class="fc" id="L185">			applyLine(ug, style).apply(background(style, network.getColor()).bg())</span>
+<span class="fc" id="L186">					.apply(new UTranslate(x, geometry.getBusY(network))).draw(rect);</span>
+<span class="fc" id="L187">		}</span>
+
+		// Where a line meets the bus of a slot coming from above (top) or from below
+		private double busTop(NwSlot slot) {
+<span class="fc bfc" id="L191" title="All 2 branches covered.">			if (geometry.isElbow(slot))</span>
+<span class="fc" id="L192">				return geometry.getBusY(slot) + geometry.getBusHeight(slot) / 2;</span>
+<span class="fc" id="L193">			return geometry.getBusY(slot);</span>
+		}
+
+		private double busBottom(NwSlot slot) {
+<span class="fc bfc" id="L197" title="All 2 branches covered.">			if (geometry.isElbow(slot))</span>
+<span class="fc" id="L198">				return busTop(slot);</span>
+<span class="fc" id="L199">			return geometry.getBusY(slot) + geometry.getBusHeight(slot);</span>
+		}
+
+		// The line of the node: up to the bus or the peer it hangs from, and down to
+		// the lowest bus it joins, through the others
+		private void drawLine(UGraphic ug, NwNode node) {
+<span class="fc" id="L205">			final double x = geometry.getLineX(node);</span>
+<span class="fc" id="L206">			final double top = geometry.getBoxY(node) + border(node, 0);</span>
+<span class="fc" id="L207">			final double height = geometry.getBoxSize(node).getHeight();</span>
+<span class="fc" id="L208">			final double bottom = geometry.getBoxY(node) + height + border(node, height);</span>
+<span class="fc" id="L209">			final int level = layout.getLevel(node);</span>
+<span class="fc" id="L210">			final List&lt;Double&gt; jumps = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L211" title="All 2 branches covered.">			for (NwNetwork network : layout.getCrossings(node))</span>
+<span class="fc" id="L212">				jumps.add(geometry.getBusY(network));</span>
+<span class="fc" id="L213">			Collections.sort(jumps);</span>
+
+<span class="fc" id="L215">			final NwSlot hanging = layout.getHangingSlot(node);</span>
+<span class="fc bfc" id="L216" title="All 4 branches covered.">			if (hanging != null &amp;&amp; layout.getLevel(hanging) &lt; level)</span>
+<span class="fc" id="L217">				vline(ug, x, busBottom(hanging), top, jumps);</span>
+
+<span class="fc" id="L219">			NwSlot deepest = null;</span>
+<span class="fc bfc" id="L220" title="All 2 branches covered.">			for (NwSlot slot : model.getSlotsOf(node))</span>
+<span class="pc bpc" id="L221" title="1 of 6 branches missed.">				if (layout.getLevel(slot) &gt; level &amp;&amp; (deepest == null || layout.getLevel(slot) &gt; layout.getLevel(deepest)))</span>
+<span class="fc" id="L222">					deepest = slot;</span>
+<span class="fc bfc" id="L223" title="All 2 branches covered.">			if (deepest != null)</span>
+<span class="fc" id="L224">				vline(ug, x, bottom, busTop(deepest), jumps);</span>
+<span class="fc" id="L225">		}</span>
+
+		// How far the outline of the shape is from its box where the line meets it:
+		// the line goes down to the body of a folder, not to the top of its tab
+		private double border(NwNode node, double y) {
+<span class="fc" id="L230">			final XPoint2D point = new XPoint2D(geometry.getLineX(node) - geometry.getBoxX(node), y);</span>
+<span class="fc" id="L231">			return metrics.getBox(node).getMagneticBorder().getForceAt(stringBounder, point).getDy();</span>
+		}
+
+		// A vertical line from y1 down to y2, jumping over the buses at the given y
+		private void vline(UGraphic ug, double x, double y1, double y2, List&lt;Double&gt; jumps) {
+<span class="fc" id="L236">			final double height = metrics.getBusHeight();</span>
+<span class="fc" id="L237">			final UPath path = UPath.none();</span>
+<span class="fc" id="L238">			path.moveTo(x, y1);</span>
+<span class="fc bfc" id="L239" title="All 2 branches covered.">			for (double bus : jumps)</span>
+<span class="pc bpc" id="L240" title="1 of 4 branches missed.">				if (bus &gt; y1 &amp;&amp; bus &lt; y2) {</span>
+<span class="fc" id="L241">					path.lineTo(x, bus - 3);</span>
+<span class="fc" id="L242">					path.arcTo(4, 4, 0, 0, 1, x, bus + height + 4);</span>
+				}
+<span class="fc" id="L244">			path.lineTo(x, y2);</span>
+<span class="fc" id="L245">			ug.apply(HColors.none().bg()).draw(path);</span>
+<span class="fc" id="L246">		}</span>
+
+		// The two ends of a peer link that are not in the same column, joined on its
+		// hidden bus
+		private void drawElbow(UGraphic ug, NwPeerLink link) {
+<span class="fc" id="L251">			final double y = busTop(link);</span>
+<span class="fc" id="L252">			final double x1 = geometry.getBusStart(link);</span>
+<span class="fc" id="L253">			final double x2 = geometry.getBusEnd(link);</span>
+<span class="fc" id="L254">			final UPath path = UPath.none();</span>
+<span class="fc" id="L255">			path.moveTo(x1, y);</span>
+<span class="fc" id="L256">			path.lineTo(x2, y);</span>
+<span class="fc" id="L257">			ug.apply(HColors.none().bg()).draw(path);</span>
+<span class="fc" id="L258">		}</span>
+
+		private void drawAddresses(UGraphic ug, NwNode node) {
+<span class="fc" id="L261">			final int level = layout.getLevel(node);</span>
+<span class="fc" id="L262">			final double x = geometry.getAddressX(node);</span>
+<span class="fc bfc" id="L263" title="All 2 branches covered.">			for (NwSlot slot : model.getSlotsOf(node)) {</span>
+<span class="pc bpc" id="L264" title="1 of 4 branches missed.">				final boolean drawn = layout.getLevel(slot) &gt; level || slot == layout.getHangingSlot(node);</span>
+<span class="pc bpc" id="L265" title="1 of 2 branches missed.">				if (drawn)</span>
+<span class="fc" id="L266">					draw(ug, metrics.getAddress(geometry.getAddress(node, slot)), x,</span>
+<span class="fc" id="L267">							geometry.getAddressY(node, slot) + NwMetricsPixel.ADDRESS_PADDING);</span>
+<span class="fc" id="L268">			}</span>
+<span class="fc" id="L269">		}</span>
+
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
