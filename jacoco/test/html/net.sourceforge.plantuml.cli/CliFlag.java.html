@@ -113,7 +113,7 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 	@CliDefaultValue(&quot;0&quot;)
 <span class="fc" id="L114">	PIPE_IMAGE_INDEX(&quot;--pipe-image-index&quot;, aliases(DEPRECATED(&quot;-pipeimageindex&quot;)), Arity.BINARY_NEXT_ARGUMENT_VALUE),</span>
 
-<span class="fc" id="L116">	@CliFlagDoc(value = &quot;Define a preprocessing variable (equivalent to '!define &lt;var&gt; &lt;value&gt;')&quot;, usage = &quot;-d, --define &lt;VAR&gt;=&lt;value&gt;&quot;, level = 0)</span>
+<span class="fc" id="L116">	@CliFlagDoc(value = &quot;Define a preprocessing variable (equivalent to '!define &lt;var&gt; &lt;value&gt;')&quot;, usage = &quot;-D, --define &lt;VAR&gt;=&lt;value&gt;&quot;, level = 0)</span>
 	DEFINE(&quot;-D&quot;, Arity.UNARY_INLINE_KEY_OR_KEY_VALUE), //
 <span class="fc" id="L118">	DEFINE_LONG(&quot;--define&quot;, Arity.BINARY_NEXT_ARGUMENT_VALUE), //</span>
 
