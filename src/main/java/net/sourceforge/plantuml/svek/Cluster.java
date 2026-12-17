@@ -292,6 +292,21 @@ public class Cluster implements Moveable {
 		return rectangleArea;
 	}
 
+	/**
+	 * The frame without its header: where a link from a node inside the cluster to
+	 * the cluster itself stops, so that its arrow does not run over the title.
+	 */
+	public RectangleArea getBodyArea(StringBounder stringBounder) {
+		if (rectangleArea == null)
+			return null;
+
+		final double header = getHeaderHeight(stringBounder);
+		if (header <= 0 || header >= rectangleArea.getHeight())
+			return rectangleArea;
+
+		return rectangleArea.addMinY(header);
+	}
+
 	public void setTitlePosition(XPoint2D pos) {
 		this.xyTitle = pos;
 	}

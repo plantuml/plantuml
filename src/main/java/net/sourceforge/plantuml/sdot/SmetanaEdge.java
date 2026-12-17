@@ -221,6 +221,16 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 		}
 
 		dotPath = dotPath.simulateCompound(rectangleArea2, rectangleArea1);
+		// A link from a node to the cluster that holds it: carry it up to the border.
+		// At the start, only when an arrowhead is drawn there: "A -left-> B" is
+		// stored from B to A, while the start of a plain link from a cluster to a
+		// node it holds stays where it was.
+		if (rectangleArea2 != null)
+			dotPath = dotPath
+					.extendEndToBorder(bibliotekon.getCluster(link.getEntity2()).getBodyArea(stringBounder));
+		if (rectangleArea1 != null && link.getType().getDecor2() != LinkDecor.NONE)
+			dotPath = dotPath
+					.extendStartToBorder(bibliotekon.getCluster(link.getEntity1()).getBodyArea(stringBounder));
 
 		// Attach the clipped path and its arrowheads to the visible symbol border.
 		// A package folder, for example, has a title tab above the body border.

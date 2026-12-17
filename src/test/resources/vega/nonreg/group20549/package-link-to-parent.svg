@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="210px" preserveAspectRatio="none" style="width:156px;height:210px;background:#FFFFFF;" version="1.1" viewBox="0 0 156 210" width="156px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--cluster P-->
+    <g class="cluster" data-qualified-name="P" data-source-line="1" id="ent0001">
+      <path d="M16.5,4 L26.862,4 A3.75,3.75 0 0 1 29.362,6.5 L36.363,24 L145.5,24 A2.5,2.5 0 0 1 148,26.5 L148,183.5 A2.5,2.5 0 0 1 145.5,186 L16.5,186 A2.5,2.5 0 0 1 14,183.5 L14,6.5 A2.5,2.5 0 0 1 16.5,4" fill="none" style="stroke:#000;stroke-width:1.5;"/>
+      <line style="stroke:#000;stroke-width:1.5;" x1="14" x2="36.363" y1="24" y2="24"/>
+      <text fill="#000" font-size="14" font-weight="700" x="18" y="16.889">P</text>
+    </g>
+    <!--class C-->
+    <g class="entity" data-qualified-name="P.C" data-source-line="2" id="ent0002">
+      <rect fill="#F1F1F1" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="42.15" x="90" y="45"/>
+      <ellipse cx="105" cy="61" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="100" y="66">C</text>
+      <text fill="#000" font-size="14" x="119" y="64.889">C</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="91" x2="131.15" y1="77" y2="77"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="91" x2="131.15" y1="85" y2="85"/>
+    </g>
+    <!--class D-->
+    <g class="entity" data-qualified-name="P.D" data-source-line="3" id="ent0003">
+      <rect fill="#F1F1F1" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="42.15" x="30" y="45"/>
+      <ellipse cx="45" cy="61" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/>
+      <text fill="#000" font-family="monospace" font-size="14" x="40" y="66">C</text>
+      <text fill="#000" font-size="14" x="59" y="64.889">D</text>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="31" x2="71.15" y1="77" y2="77"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="31" x2="71.15" y1="85" y2="85"/>
+    </g>
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" data-source-line="5" id="lnk4">
+      <polygon fill="#181818" points="69.911,186,76.877,179.038,71.707,181.334,69.411,176.164,69.911,186" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M103.661,93.226 C100.231,103.863 96.023,116.61 92,128 C89.92,133.89 87.466,140.396 85.405,145.751 C80.24,159.167 76.872,167.918 71.707,181.334" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    </g>
+    <g class="link" data-entity-1="ent0003" data-entity-2="ent0001" data-link-type="dependency" data-source-line="6" id="lnk5">
+      <polygon fill="#181818" points="109.579,186,105.987,176.829,106.022,182.486,100.365,182.521,109.579,186" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <path d="M50.333,93.069 C50.771,104.025 52.418,117.078 57,128 C60.539,136.437 67.385,144.319 72.863,149.73 C85.101,161.82 93.783,170.396 106.022,182.486" fill="none" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;"/>
+      <text fill="#000" font-size="13" textLength="27.463" x="59" y="123.111">uses</text>
+    </g>
+  </g>
+</svg>

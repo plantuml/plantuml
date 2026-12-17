@@ -1,0 +1,18 @@
+---
+output: svg
+expected-description: (6 entities)
+---
+@startuml
+state A {
+  [*] -> D
+  state E
+}
+state B {
+  [*] -> F
+  state G
+}
+ D -> A : event1
+ E -> A : event2
+ F -left-> B : event3
+ G --> B : event4
+@enduml

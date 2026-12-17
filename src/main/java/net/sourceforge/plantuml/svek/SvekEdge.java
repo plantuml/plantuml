@@ -722,6 +722,9 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 		}
 		dotPath = dotPath.simulateCompound(lhead == null ? null : lhead.getRectangleArea(),
 				ltail == null ? null : ltail.getRectangleArea());
+		// A link from a node to the cluster that holds it: carry it up to the border
+		if (lhead != null)
+			dotPath = dotPath.extendEndToBorder(lhead.getBodyArea(stringBounder));
 
 		final SvgResult lineSvg = fullSvg.substring(end);
 		PointListIterator pointListIterator = null;

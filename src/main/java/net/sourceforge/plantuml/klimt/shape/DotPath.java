@@ -493,6 +493,89 @@ public class DotPath implements UShape, Moveable {
 		return me;
 	}
 
+	/**
+	 * A link from a node to the cluster that holds it never crosses the border of
+	 * that cluster: simulateCompound clips nothing, and the path ends on the
+	 * invisible point that stands for the cluster, somewhere inside it. When the
+	 * whole path lies inside the area, the end is carried on along its tangent, as
+	 * a straight line, up to the border of the area.
+	 */
+	public DotPath extendEndToBorder(RectangleArea area) {
+		if (area == null || isInside(area) == false)
+			return this;
+
+		final XLine2D tan = getEndTangeante();
+		final XPoint2D end = getEndPoint();
+		final XPoint2D border = exitPoint(area, end, tan.getX2() - tan.getX1(), tan.getY2() - tan.getY1());
+		if (border == null)
+			return this;
+
+		return addAfter(straight(end, border));
+	}
+
+	/**
+	 * The same as extendEndToBorder for the start of the path, carried back along
+	 * its tangent: an arrow written from left to right, "A -left-> B", is stored
+	 * from B to A, so its head is at the start of the path.
+	 */
+	public DotPath extendStartToBorder(RectangleArea area) {
+		if (area == null || isInside(area) == false)
+			return this;
+
+		final XLine2D tan = getStartTangeante();
+		final XPoint2D start = getStartPoint();
+		final XPoint2D border = exitPoint(area, start, tan.getX1() - tan.getX2(), tan.getY1() - tan.getY2());
+		if (border == null)
+			return this;
+
+		return addBefore(straight(border, start));
+	}
+
+	// Every point the path goes through is inside the area: a path that leaves it
+	// and comes back, over the header for example, is not carried on.
+	private boolean isInside(RectangleArea area) {
+		if (beziers.size() == 0)
+			return false;
+
+		for (XCubicCurve2D bez : beziers) {
+			if (area.contains(bez.getP1()) == false || area.contains(bez.getP2()) == false)
+				return false;
+
+			final XCubicCurve2D part1 = XCubicCurve2D.none();
+			final XCubicCurve2D part2 = XCubicCurve2D.none();
+			bez.subdivide(part1, part2);
+			if (area.contains(part1.getP2()) == false)
+				return false;
+		}
+		return true;
+	}
+
+	private static XCubicCurve2D straight(XPoint2D from, XPoint2D to) {
+		final double dx = to.getX() - from.getX();
+		final double dy = to.getY() - from.getY();
+		return new XCubicCurve2D(from.getX(), from.getY(), from.getX() + dx / 3, from.getY() + dy / 3,
+				from.getX() + 2 * dx / 3, from.getY() + 2 * dy / 3, to.getX(), to.getY());
+	}
+
+	// Where the half-line from pt in the direction (dx, dy) leaves the area
+	private static XPoint2D exitPoint(RectangleArea area, XPoint2D pt, double dx, double dy) {
+		double t = Double.MAX_VALUE;
+		if (dx > 0)
+			t = Math.min(t, (area.getMaxX() - pt.getX()) / dx);
+		else if (dx < 0)
+			t = Math.min(t, (area.getMinX() - pt.getX()) / dx);
+
+		if (dy > 0)
+			t = Math.min(t, (area.getMaxY() - pt.getY()) / dy);
+		else if (dy < 0)
+			t = Math.min(t, (area.getMinY() - pt.getY()) / dy);
+
+		if (t == Double.MAX_VALUE || t <= 0)
+			return null;
+
+		return new XPoint2D(pt.getX() + t * dx, pt.getY() + t * dy);
+	}
+
 	public boolean isLine() {
 		for (XCubicCurve2D curve : beziers)
 			if (curve.getFlatnessSq() > 0.001)
