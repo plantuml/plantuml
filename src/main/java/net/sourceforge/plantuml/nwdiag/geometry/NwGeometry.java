@@ -72,6 +72,10 @@ public final class NwGeometry {
 	// error must not send the label back across a line
 	private static final double EPSILON = 0.001;
 
+	// The sums below are written left to right, x = x + a + b, never x += a + b: the
+	// JavaScript that TeaVM generates drops the parentheses of x + (a + b), so the two
+	// forms would round differently on the JVM and in the browser (T15.01, T18.01).
+
 	private final NwLayout layout;
 	private final NwModel model;
 	private final NwMetrics metrics;
@@ -130,9 +134,9 @@ public final class NwGeometry {
 			final int c1 = lastColumn(group);
 			double have = 2 * metrics.getGroupPadding() - metrics.getLineWidth() + metrics.getColumnGap() * (c1 - c0);
 			for (int c = c0; c <= c1; c++)
-				have += left[c] + right[c];
+				have = have + left[c] + right[c];
 			if (have < label + metrics.getGroupLabelMargin())
-				right[c1] += label + metrics.getGroupLabelMargin() - have;
+				right[c1] = right[c1] + label + metrics.getGroupLabelMargin() - have;
 		}
 
 		this.columnX = new double[columns];
@@ -196,10 +200,10 @@ public final class NwGeometry {
 				}
 			}
 			if (slot != null) {
-				y += busRoom[level] + busHeight(slot);
+				y = y + busRoom[level] + busHeight(slot);
 			} else {
 				above[level] = Math.max(metrics.getMinimalRoom(), above[level]) + header[level];
-				y += above[level] + boxes[level] + Math.max(metrics.getMinimalRoom(), below[level]) + footer[level];
+				y = y + above[level] + boxes[level] + Math.max(metrics.getMinimalRoom(), below[level]) + footer[level];
 			}
 		}
 
@@ -231,7 +235,7 @@ public final class NwGeometry {
 			final NwGroup g1 = groupOfColumn(c);
 			final NwGroup g2 = groupOfColumn(c + 1);
 			final boolean border = g1 != g2 && (g1 != null || g2 != null);
-			x += left[c] + right[c] + (border ? metrics.getGroupGap() : metrics.getColumnGap());
+			x = x + left[c] + right[c] + (border ? metrics.getGroupGap() : metrics.getColumnGap());
 		}
 	}
 

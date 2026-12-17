@@ -519,7 +519,10 @@ as well; each step is one commit, checked against the whole Vega suite.
    references of T01 to T17 were regenerated and reviewed one by one, with the two
    stdlib tests that are network diagrams (`stdlib/office/T21.04`,
    `stdlib2/office/T19.04`); T18 is drawn in SVG too, and its files were renamed
-   from `text` to `layout`. Two things differ from what this step announced:
+   from `text` to `layout`. The sums of `NwGeometry` are written from left to
+   right, `x = x + a + b`: the JavaScript that TeaVM generates drops the
+   parentheses of `x + (a + b)`, and T15.01 and T18.01 differed by 0.001 under
+   `gradle vegaJs`. Two things differ from what this step announced:
    - **The label of a network stays in the left gutter**, as before (T16.01
      `telekom`, T12.13 `n2`). Next to its bus, it would sit between the bus and the
      line of the column before, with the addresses that line may carry: it needs a
