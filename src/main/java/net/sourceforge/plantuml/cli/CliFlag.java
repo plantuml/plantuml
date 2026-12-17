@@ -113,7 +113,7 @@ public enum CliFlag {
 	@CliDefaultValue("0")
 	PIPE_IMAGE_INDEX("--pipe-image-index", aliases(DEPRECATED("-pipeimageindex")), Arity.BINARY_NEXT_ARGUMENT_VALUE),
 
-	@CliFlagDoc(value = "Define a preprocessing variable (equivalent to '!define <var> <value>')", usage = "-d, --define <VAR>=<value>", level = 0)
+	@CliFlagDoc(value = "Define a preprocessing variable (equivalent to '!define <var> <value>')", usage = "-D, --define <VAR>=<value>", level = 0)
 	DEFINE("-D", Arity.UNARY_INLINE_KEY_OR_KEY_VALUE), //
 	DEFINE_LONG("--define", Arity.BINARY_NEXT_ARGUMENT_VALUE), //
 

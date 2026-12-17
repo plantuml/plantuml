@@ -226,7 +226,7 @@ final class CliFlagDocTable {
 		case EXCLUDE:
 			return "--exclude <pattern>";
 		case DEFINE:
-			return "-d, --define <VAR>=<value>";
+			return "-D, --define <VAR>=<value>";
 		case INCLUDE:
 			return "-I, --include <file>";
 		case PRAGMA:
