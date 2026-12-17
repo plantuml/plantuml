@@ -133,7 +133,7 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 <span class="fc bfc" id="L133" title="All 2 branches covered.">		if (link.isHidden())</span>
 <span class="fc" id="L134">			return;</span>
 
-<span class="fc" id="L136">		final UGroup group = new UGroup();</span>
+<span class="fc" id="L136">		final UGroup group = new UGroup(link.getLocation());</span>
 <span class="fc" id="L137">		group.put(UGroupType.CLASS, &quot;link&quot;);</span>
 <span class="fc" id="L138">		group.put(UGroupType.ID, &quot;link_&quot; + link.getEntity1().getName() + &quot;_&quot; + link.getEntity2().getName());</span>
 <span class="fc" id="L139">		group.put(UGroupType.DATA_UID, link.getUid());</span>
