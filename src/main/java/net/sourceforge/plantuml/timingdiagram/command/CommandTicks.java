@@ -96,7 +96,11 @@ public class CommandTicks extends SingleLineCommand2<TimingDiagram> {
 			return CommandExecutionResult.error("No such participant " + code);
 		}
 		if (player instanceof AbstractNumericPlayer) {
-			((AbstractNumericPlayer) player).setTicks(Integer.parseInt(arg.get("NUM", 0)));
+			final int ticks = Integer.parseInt(arg.get("NUM", 0));
+			// The ticks are the multiples of this number, so 0 crashed with a division by zero
+			if (ticks == 0)
+				return CommandExecutionResult.error("The tick interval must be greater than 0");
+			((AbstractNumericPlayer) player).setTicks(ticks);
 		}
 		return CommandExecutionResult.ok();
 	}

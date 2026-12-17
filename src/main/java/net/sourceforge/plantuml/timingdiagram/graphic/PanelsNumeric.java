@@ -89,8 +89,11 @@ public abstract class PanelsNumeric extends Panels {
 	}
 
 	private double getYpos(StringBounder stringBounder, double value) {
-		final double y = (value - timeSeries.getMin()) * (suggestedHeight - 2 * MARGIN_Y)
-				/ (timeSeries.getMax() - timeSeries.getMin());
+		final double range = timeSeries.getMax() - timeSeries.getMin();
+		// With "between 5 and 5" the range is empty: draw the values half way up rather
+		// than at NaN, which crashed
+		final double y = range == 0 ? (suggestedHeight - 2 * MARGIN_Y) / 2
+				: (value - timeSeries.getMin()) * (suggestedHeight - 2 * MARGIN_Y) / range;
 		return getHeightForConstraints(stringBounder) + suggestedHeight - MARGIN_Y - y;
 	}
 

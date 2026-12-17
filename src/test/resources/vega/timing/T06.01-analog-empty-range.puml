@@ -1,0 +1,13 @@
+---
+output: svg
+expected-description: (Timing Diagram)
+---
+@startuml
+analog "Constant" between 5 and 5 as A
+
+@0
+A is 5
+
+@10
+A is 5
+@enduml
