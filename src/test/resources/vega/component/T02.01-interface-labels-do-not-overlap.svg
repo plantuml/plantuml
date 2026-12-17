@@ -25,7 +25,7 @@
       <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="76.213" y="121"/>
       <text fill="#000" font-size="14" textLength="41.213" x="32" y="140.889">Server</text>
     </g>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0004" data-link-type="association" id="lnk6">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0004" data-link-type="association" data-source-line="8" id="lnk6">
       <path d="M57.371,52 C57.371,63.662 57.5,99.134 57.5,109.756" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
   </g>

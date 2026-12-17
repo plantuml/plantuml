@@ -27,7 +27,7 @@
           <line style="stroke:#181818;stroke-width:0.5;" x1="91" x2="141" y1="198" y2="198"/>
           <text fill="#000" font-size="14" textLength="17.15" x="107.425" y="189.889">B2</text>
         </g>
-        <g class="link" data-entity-1="ent0005" data-entity-2="ent0006" data-link-type="dependency" id="lnk7">
+        <g class="link" data-entity-1="ent0005" data-entity-2="ent0006" data-link-type="dependency" data-source-line="8" id="lnk7">
           <polygon fill="#181818" points="116,173.758,120,164.758,116,168.758,112,164.758,116,173.758" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
           <path d="M116,138.296 C116,149.441 116,157.621 116,168.758" fill="none" style="stroke:#181818;stroke-width:1;"/>
         </g>

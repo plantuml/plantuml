@@ -13,11 +13,11 @@
       <polygon fill="#F1F1F1" points="155,40.165,211.33,12,267.661,40.165,211.33,68.33" style="stroke:#181818;stroke-width:0.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <text fill="#000" font-size="14" textLength="62.3" x="180.18" y="44.054">Birthplace</text>
     </g>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0003" data-link-type="association" id="lnk4">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0003" data-link-type="association" data-source-line="10" id="lnk4">
       <path d="M70.057,40 C93.61,40 126.61,40 154.704,40" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="11" x="109" y="35.556">N</text>
     </g>
-    <g class="link" data-entity-1="ent0003" data-entity-2="ent0002" data-link-type="association" id="lnk5">
+    <g class="link" data-entity-1="ent0003" data-entity-2="ent0002" data-link-type="association" data-source-line="11" id="lnk5">
       <path d="M268.352,40 C295.76,40 327.956,40 351.966,40" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="11" x="307" y="35.556">1</text>
     </g>

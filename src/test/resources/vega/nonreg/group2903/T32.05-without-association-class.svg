@@ -19,7 +19,7 @@
       <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="46.363" y1="128" y2="128"/>
       <line style="stroke:#181818;stroke-width:0.5;" x1="7" x2="46.363" y1="136" y2="136"/>
     </g>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="association" id="lnk3">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="association" data-source-line="4" id="lnk3">
       <path d="M26.5,60.279 C26.5,71.453 26.5,84.802 26.5,95.947" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
   </g>

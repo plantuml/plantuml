@@ -47,7 +47,7 @@
       <line style="stroke:#181818;stroke-width:0.5;" x1="31.5" x2="70.863" y1="178" y2="178"/>
       <line style="stroke:#181818;stroke-width:0.5;" x1="31.5" x2="70.863" y1="186" y2="186"/>
     </g>
-    <g class="link" data-entity-1="fig1-ent0002" data-entity-2="fig1-ent0003" data-link-type="dependency" id="fig1-lnk4">
+    <g class="link" data-entity-1="fig1-ent0002" data-entity-2="fig1-ent0003" data-link-type="dependency" data-source-line="8" id="fig1-lnk4">
       <polygon fill="#181818" points="51.699,145.934,55.97,137.06,51.85,140.937,47.973,136.817,51.699,145.934" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M53.297,93.211 C52.815,109.099 52.331,125.08 51.85,140.937" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" textLength="27.463" x="54" y="123.111">uses</text>

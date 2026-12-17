@@ -19,7 +19,7 @@
       <line style="stroke:#181818;stroke-width:0.5;" x1="357" x2="431.363" y1="44" y2="44"/>
       <line style="stroke:#181818;stroke-width:0.5;" x1="357" x2="431.363" y1="52" y2="52"/>
     </g>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="aggregation" id="lnk3">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="aggregation" data-source-line="5" id="lnk3">
       <polygon fill="none" points="98.107,36,104.107,40,110.107,36,104.107,32,98.107,36" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M110.107,36 C132.096,36 146.929,36 171,36 C171,36 171,36 283,36 C307.253,36 334.515,36 355.831,36" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" textLength="19.419" x="335.831" y="47.111">0..*</text>

@@ -22,7 +22,7 @@
       <line style="stroke:#181818;stroke-width:0.5;" x1="79.5" x2="138.288" y1="79" y2="79"/>
       <line style="stroke:#181818;stroke-width:0.5;" x1="79.5" x2="138.288" y1="87" y2="87"/>
     </g>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="not_navigable" id="lnk3">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="not_navigable" data-source-line="16" id="lnk3">
       <path d="M65.016,75 L73.016,67 M65.016,67 L73.016,75" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <path d="M68.016,71 C74.139,71 72.262,71 78.385,71" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>

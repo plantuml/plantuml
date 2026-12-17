@@ -28,7 +28,7 @@
       <line style="stroke:#181818;stroke-width:0.5;" x1="25.5" x2="78.075" y1="230" y2="230"/>
       <line style="stroke:#181818;stroke-width:0.5;" x1="25.5" x2="78.075" y1="238" y2="238"/>
     </g>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="aggregation" id="lnk4">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="aggregation" data-source-line="5" id="lnk4">
       <polygon fill="none" points="52,60.12,48,66.12,52,72.12,56,66.12,52,60.12" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M52,72.12 C52,83.536 52,85.278 52,96.716" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" textLength="19.419" x="32" y="92.827">0..*</text>
@@ -42,7 +42,7 @@
       </g>
       <text fill="#000" font-size="13" textLength="62.888" x="67" y="92.827">employees</text>
     </g>
-    <g class="link" data-entity-1="ent0002" data-entity-2="ent0003" data-link-type="dependency" id="lnk5">
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0003" data-link-type="dependency" data-source-line="6" id="lnk5">
       <polygon fill="#181818" points="52,197.934,56,188.934,52,192.934,48,188.934,52,197.934" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M52,145.211 C52,161.099 52,177.077 52,192.934" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" textLength="34.694" x="54" y="175.111">drives</text>

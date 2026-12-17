@@ -25,14 +25,14 @@
     </g>
     <rect fill="none" height="21" rx="2.5" ry="2.5" style="stroke:none;" width="80.15" x="6.5" y="93"/>
     <text fill="#000" font-size="13" textLength="72.15" x="10.5" y="107.111">request / auth</text>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0005" data-link-type="association" id="lnk6">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0005" data-link-type="association" data-source-line="6" id="lnk6">
       <path d="M46.5,56.077 C46.5,68.125 46.5,82.761 46.5,92.664" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
-    <g class="link" data-entity-1="ent0005" data-entity-2="ent0002" data-link-type="dependency" id="lnk7">
+    <g class="link" data-entity-1="ent0005" data-entity-2="ent0002" data-link-type="dependency" data-source-line="6" id="lnk7">
       <polygon fill="#181818" points="46.5,153.92,50.5,144.92,46.5,148.92,42.5,144.92,46.5,153.92" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M46.5,117.086 C46.5,126.991 46.5,136.77 46.5,148.92" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
-    <g class="link" data-entity-1="ent0002" data-entity-2="ent0003" data-link-type="dependency" id="lnk8">
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0003" data-link-type="dependency" data-source-line="7" id="lnk8">
       <polygon fill="#181818" points="46.5,250.791,50.5,241.791,46.5,245.791,42.5,241.791,46.5,250.791" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M46.5,198.444 C46.5,214.127 46.5,230.282 46.5,245.791" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" textLength="32.5" x="48.5" y="228.111">query</text>

@@ -13,11 +13,11 @@
       <ellipse cx="31" cy="169" fill="none" rx="11" ry="11" style="stroke:#222;stroke-width:1;"/>
       <ellipse cx="31" cy="169" fill="#222" rx="6" ry="6" style="stroke:#222;stroke-width:1;"/>
     </g>
-    <g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" id="lnk3">
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" data-source-line="2" id="lnk3">
       <polygon fill="#181818" points="31,71.764,35,62.764,31,66.764,27,62.764,31,71.764" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M31,36.094 C31,45.61 31,54.662 31,66.764" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0004" data-link-type="dependency" id="lnk5">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0004" data-link-type="dependency" data-source-line="3" id="lnk5">
       <polygon fill="#181818" points="31,157.72,35,148.72,31,152.72,27,148.72,31,157.72" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M31,122.037 C31,134.106 31,143.155 31,152.72" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>

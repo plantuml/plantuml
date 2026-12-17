@@ -61,46 +61,46 @@
       <rect fill="#DB73FF" height="34" style="stroke:#FFF;stroke-width:2;" width="68.212" x="104.5" y="251"/>
       <text fill="#101010" font-size="14" textLength="48.212" x="114.5" y="271.889">Product</text>
     </g>
-    <g class="link" data-entity-1="ent0007" data-entity-2="ent0003" data-link-type="dependency" id="lnk10">
+    <g class="link" data-entity-1="ent0007" data-entity-2="ent0003" data-link-type="dependency" data-source-line="247" id="lnk10">
       <polygon fill="#181818" points="412.099,135.01,402.886,138.49,408.543,138.524,408.508,144.181,412.099,135.01" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M295.131,250.569 C322.378,223.65 373.443,173.201 408.543,138.524" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" textLength="106.113" x="392.5" y="165.111">represents/evokes</text>
     </g>
-    <g class="link" data-entity-1="ent0007" data-entity-2="ent0001" data-link-type="dependency" id="lnk11">
+    <g class="link" data-entity-1="ent0007" data-entity-2="ent0001" data-link-type="dependency" data-source-line="247" id="lnk11">
       <polygon fill="#181818" points="238.544,343.843,247.287,339.31,241.665,339.937,241.038,334.315,238.544,343.843" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M272.202,285.058 C267.286,296.807 259.897,312.914 251.5,326 C247.643,332.011 246.262,334.185 241.665,339.937" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" textLength="112.694" x="263.5" y="321.111">Supports/appears in</text>
     </g>
-    <g class="link" data-entity-1="ent0003" data-entity-2="ent0005" data-link-type="dependency" id="lnk13">
+    <g class="link" data-entity-1="ent0003" data-entity-2="ent0005" data-link-type="dependency" data-source-line="256" id="lnk13">
       <polygon fill="#181818" points="411.811,102,402.811,98,406.811,102,402.811,106,411.811,102" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M406.811,102 C375.592,102 333.116,102 297.211,102" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" textLength="93.113" x="308" y="94.111">pursues/authors</text>
     </g>
-    <g class="link" data-entity-1="ent0005" data-entity-2="ent0002" data-link-type="dependency" id="lnk14">
+    <g class="link" data-entity-1="ent0005" data-entity-2="ent0002" data-link-type="dependency" data-source-line="259" id="lnk14">
       <polygon fill="#181818" points="101.455,102,110.455,106,106.455,102,110.455,98,101.455,102" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M197.731,102 C168.12,102 135.741,102 106.455,102" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" textLength="75.725" x="112" y="94.111">has/performs</text>
     </g>
-    <g class="link" data-entity-1="ent0009" data-entity-2="ent0001" data-link-type="dependency" id="lnk15">
+    <g class="link" data-entity-1="ent0009" data-entity-2="ent0001" data-link-type="dependency" data-source-line="247" id="lnk15">
       <polygon fill="#181818" points="164.287,348.211,160.152,339.272,160.526,344.916,154.881,345.289,164.287,348.211" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M137.287,285.009 C137.099,297.031 138.43,313.504 145.5,326 C150.222,334.345 153.189,338.49 160.526,344.916" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" textLength="98.881" x="147.5" y="321.111">serves/features in</text>
     </g>
-    <g class="link" data-entity-1="ent0002" data-entity-2="ent0009" data-link-type="association" id="lnk17">
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0009" data-link-type="association" data-source-line="235" id="lnk17">
       <path d="M65.88,135.094 C70.468,146.287 75.919,158.836 81.5,170 C96.173,199.352 116.135,231.954 128.126,250.899" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" textLength="93.113" x="83.5" y="165.111">requires/creates</text>
     </g>
-    <g class="link" data-entity-1="ent0005" data-entity-2="ent0007" data-link-type="dependency" id="lnk18">
+    <g class="link" data-entity-1="ent0005" data-entity-2="ent0007" data-link-type="dependency" data-source-line="247" id="lnk18">
       <polygon fill="#181818" points="275.413,250.668,277.672,241.082,274.484,245.755,269.811,242.568,275.413,250.668" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M250.529,119.024 C256.44,150.296 268.527,214.238 274.484,245.755" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" textLength="34.044" x="261.5" y="165.111">builds</text>
     </g>
-    <g class="link" data-entity-1="ent0005" data-entity-2="ent0009" data-link-type="dependency" id="lnk19">
+    <g class="link" data-entity-1="ent0005" data-entity-2="ent0009" data-link-type="dependency" data-source-line="247" id="lnk19">
       <polygon fill="#181818" points="148.861,250.647,157.067,245.201,151.545,246.429,150.317,240.907,148.861,250.647" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M236.007,119.114 C229.106,128.864 220.201,141.579 212.5,153 C189.283,187.433 165.697,224.185 151.545,246.429" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" textLength="38.269" x="214.5" y="165.111">makes</text>
     </g>
-    <g class="link" data-entity-1="ent0007" data-entity-2="ent0009" data-link-type="dependency" id="lnk21">
+    <g class="link" data-entity-1="ent0007" data-entity-2="ent0009" data-link-type="dependency" data-source-line="256" id="lnk21">
       <polygon fill="#181818" points="249.797,268,240.797,264,244.797,268,240.797,272,249.797,268" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M244.797,268 C222.458,268 196.385,268 172.748,268" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" textLength="56.388" x="183.25" y="260.111">embodies</text>

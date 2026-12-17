@@ -24,7 +24,7 @@
       <text fill="#343A40" font-family="'Verdana'" font-size="11.458" textLength="36.309" x="21.875" y="148.495">first line</text>
       <text fill="#343A40" font-family="'Verdana'" font-size="11.458" textLength="54.857" x="21.875" y="159.954">second line</text>
     </g>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" id="lnk3">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" data-source-line="7" id="lnk3">
       <polygon fill="#2FA4E7" points="54.688,112.473,58.854,103.098,54.688,107.264,50.521,103.098,54.688,112.473" style="stroke:#2FA4E7;stroke-width:3.125;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M54.688,75.284 C54.688,86.906 54.688,95.486 54.688,107.264" fill="none" style="stroke:#2FA4E7;stroke-width:3.125;"/>
     </g>

@@ -29,13 +29,13 @@
       <line style="stroke:#181818;stroke-width:0.5;" x1="84" x2="124.15" y1="96" y2="96"/>
     </g>
     <ellipse cx="104" cy="36" fill="#181818" rx="2" ry="2" style="stroke:#181818;stroke-width:1;"/>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0006" data-link-type="association" id="lnk7">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0006" data-link-type="association" data-source-line="7" id="lnk7">
       <path d="M47.337,36 C66.91,36 94.847,36 101.526,36" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
-    <g class="link" data-entity-1="ent0006" data-entity-2="ent0002" data-link-type="association" id="lnk8">
+    <g class="link" data-entity-1="ent0006" data-entity-2="ent0002" data-link-type="association" data-source-line="7" id="lnk8">
       <path d="M106.067,36 C111.946,36 140.84,36 160.848,36" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
-    <g class="link" data-entity-1="ent0006" data-entity-2="ent0003" data-link-type="association" id="lnk9">
+    <g class="link" data-entity-1="ent0006" data-entity-2="ent0003" data-link-type="association" data-source-line="7" id="lnk9">
       <path d="M104,38.181 C104,44.1 104,50.019 104,55.938" fill="none" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;"/>
     </g>
   </g>

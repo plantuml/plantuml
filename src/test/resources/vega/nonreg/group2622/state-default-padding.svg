@@ -28,15 +28,15 @@
       <text fill="#000" font-size="14" textLength="94.15" x="16" y="305.889">Long name here</text>
       <text fill="#000" font-size="14" textLength="29.575" x="11" y="329.889">desc</text>
     </g>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" id="lnk5">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" data-source-line="12" id="lnk5">
       <polygon fill="#181818" points="63,97.689,67,88.689,63,92.689,59,88.689,63,97.689" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M63,62.118 C63,73.053 63,81.101 63,92.689" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
-    <g class="link" data-entity-1="ent0002" data-entity-2="ent0003" data-link-type="dependency" id="lnk6">
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0003" data-link-type="dependency" data-source-line="13" id="lnk6">
       <polygon fill="#181818" points="63,195.881,67,186.881,63,190.881,59,186.881,63,195.881" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M63,160.001 C63,171.499 63,179.566 63,190.881" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
-    <g class="link" data-entity-1="ent0003" data-entity-2="ent0004" data-link-type="dependency" id="lnk7">
+    <g class="link" data-entity-1="ent0003" data-entity-2="ent0004" data-link-type="dependency" data-source-line="14" id="lnk7">
       <polygon fill="#181818" points="63,289.863,67,280.863,63,284.863,59,280.863,63,289.863" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M63,254.328 C63,265.784 63,273.87 63,284.863" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>

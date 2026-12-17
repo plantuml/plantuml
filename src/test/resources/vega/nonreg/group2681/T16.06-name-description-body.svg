@@ -16,7 +16,7 @@
     <text fill="#00F" font-size="12" textLength="12.675" x="118.663" y="27.333">s0</text>
     <rect fill="#F0F8FF" height="40" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="50" x="100" y="110"/>
     <text fill="#00F" font-size="12" textLength="12.675" x="118.663" y="133.333">s2</text>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0003" data-link-type="dependency" id="lnk4">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0003" data-link-type="dependency" data-source-line="29" id="lnk4">
       <polygon fill="#181818" points="125,109.694,129,100.694,125,104.694,121,100.694,125,109.694" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M125,44.075 C125,62.723 125,85.967 125,104.694" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>

@@ -23,14 +23,14 @@
       <text fill="#000" font-size="14" textLength="44.363" x="35" y="31.889">chases</text>
     </g>
     <ellipse cx="102" cy="28" fill="#181818" rx="2" ry="2" style="stroke:#181818;stroke-width:1;"/>
-    <g class="link" data-entity-1="ent0003" data-entity-2="ent0006" data-link-type="association" id="lnk7">
+    <g class="link" data-entity-1="ent0003" data-entity-2="ent0006" data-link-type="association" data-source-line="9" id="lnk7">
       <path d="M82.063,28 C87.981,28 93.9,28 99.819,28" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
-    <g class="link" data-entity-1="ent0006" data-entity-2="ent0002" data-link-type="dependency" id="lnk8">
+    <g class="link" data-entity-1="ent0006" data-entity-2="ent0002" data-link-type="dependency" data-source-line="9" id="lnk8">
       <polygon fill="#181818" points="122.479,28,113.479,24,117.479,28,113.479,32,122.479,28" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M104.25,28 C110.326,28 111.402,28 117.479,28" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
-    <g class="link" data-entity-1="ent0006" data-entity-2="ent0001" data-link-type="association" id="lnk9">
+    <g class="link" data-entity-1="ent0006" data-entity-2="ent0001" data-link-type="association" data-source-line="9" id="lnk9">
       <path d="M102,30.146 C102,35.965 102,62.655 102,79.931" fill="none" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;"/>
     </g>
   </g>

@@ -13,7 +13,7 @@
       <text fill="#000" font-size="14" textLength="44.363" x="36" y="151.889">first line</text>
       <text fill="#000" font-size="14" textLength="67.025" x="36" y="165.889">second line</text>
     </g>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" id="lnk3">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" data-source-line="13" id="lnk3">
       <polygon fill="#181818" points="69.5,101.765,73.5,92.765,69.5,96.765,65.5,92.765,69.5,101.765" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M69.5,66.003 C69.5,76.863 69.5,84.733 69.5,96.765" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>

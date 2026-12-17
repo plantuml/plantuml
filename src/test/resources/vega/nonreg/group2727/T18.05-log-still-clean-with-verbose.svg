@@ -9,7 +9,7 @@
       <line style="stroke:#181818;stroke-width:0.5;" x1="44" x2="94" y1="36" y2="36"/>
       <text fill="#000" font-size="14" textLength="22.488" x="57.756" y="27.889">test</text>
     </g>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" id="lnk3">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" data-source-line="2" id="lnk3">
       <polygon fill="#181818" points="43.677,37,34.677,33,38.677,37,34.677,41,43.677,37" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M26.352,37 C32.127,37 32.902,37 38.677,37" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>

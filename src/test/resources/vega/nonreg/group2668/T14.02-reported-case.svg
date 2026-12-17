@@ -28,11 +28,11 @@
       <text fill="#000" font-family="monospace" font-size="14" x="47" y="74">C</text>
       <text fill="#000" font-size="14" textLength="26.425" x="66" y="72.889">type</text>
     </g>
-    <g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="extension" id="lnk3">
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="extension" data-source-line="6" id="lnk3">
       <polygon fill="none" points="66,153.308,60,171.308,72,171.308,66,153.308" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M66,171.308 C66,181.97 66,178.131 66,188.775" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
-    <g class="link" data-entity-1="ent0004" data-entity-2="ent0002" data-link-type="extension" id="lnk6">
+    <g class="link" data-entity-1="ent0004" data-entity-2="ent0002" data-link-type="extension" data-source-line="10" id="lnk6">
       <polygon fill="none" points="66,85.308,60,103.308,72,103.308,66,85.308" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M66,103.308 C66,113.97 66,110.131 66,120.775" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
