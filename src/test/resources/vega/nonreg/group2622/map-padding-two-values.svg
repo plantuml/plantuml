@@ -24,11 +24,11 @@
       <line style="stroke:#181818;stroke-width:1;" x1="6" x2="286.938" y1="78" y2="78"/>
       <text fill="#F00" font-size="14" textLength="36.663" x="128.138" y="90.889">linked</text>
     </g>
-    <g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" id="lnk3">
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" data-source-line="14" id="lnk3">
       <polygon fill="#181818" points="380.574,72.017,370.815,70.694,375.774,73.416,373.052,78.375,380.574,72.017" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M287.171,85.499 C318.305,85.58 344.639,82.485 375.774,73.416" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
-    <g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" id="lnk4">
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" data-source-line="18" id="lnk4">
       <polygon fill="#181818" points="380.574,35.983,373.052,29.625,375.774,34.584,370.815,37.306,380.574,35.983" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M287.171,22.501 C318.305,22.42 344.639,25.515 375.774,34.584" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>

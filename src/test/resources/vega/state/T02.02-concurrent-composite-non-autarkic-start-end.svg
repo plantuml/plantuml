@@ -25,11 +25,11 @@
       <ellipse cx="53.5" cy="309" fill="none" rx="11" ry="11" style="stroke:#222;stroke-width:1;"/>
       <ellipse cx="53.5" cy="309" fill="#222" rx="6" ry="6" style="stroke:#222;stroke-width:1;"/>
     </g>
-    <g class="link" data-entity-1="ent0005" data-entity-2="ent0001" data-link-type="dependency" id="lnk6">
+    <g class="link" data-entity-1="ent0005" data-entity-2="ent0001" data-link-type="dependency" data-source-line="2" id="lnk6">
       <polygon fill="#181818" points="53.5,71.682,57.5,62.682,53.5,66.682,49.5,62.682,53.5,71.682" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M53.5,36.064 C53.5,44.634 53.5,52.421 53.5,66.682" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0007" data-link-type="dependency" id="lnk8">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0007" data-link-type="dependency" data-source-line="3" id="lnk8">
       <polygon fill="#181818" points="53.5,297.896,57.5,288.896,53.5,292.896,49.5,288.896,53.5,297.896" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M53.5,262.049 C53.5,276.396 53.5,284.272 53.5,292.896" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>

@@ -32,7 +32,7 @@ svg .entity{cursor:pointer}svg.mouseover-active&gt;g&gt;*{opacity:0.2 !important
       <text fill="#000" font-size="14" textLength="15.575" x="37" y="156.889">p2</text>
       <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="38.788" y="134"/>
     </g>
-    <g class="link" data-entity-1="ent0002" data-entity-2="ent0004" data-link-type="dependency" id="lnk5">
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0004" data-link-type="dependency" data-source-line="11" id="lnk5">
       <polygon fill="#181818" points="45,133.796,49,124.796,45,128.796,41,124.796,45,133.796" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M45,69.019 C45,85.662 45,112.044 45,128.796" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>

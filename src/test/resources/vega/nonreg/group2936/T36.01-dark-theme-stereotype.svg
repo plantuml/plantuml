@@ -25,7 +25,7 @@
       <line style="stroke:#FFF;stroke-width:0.5;" x1="36.5" x2="159.25" y1="48" y2="48"/>
       <line style="stroke:#FFF;stroke-width:0.5;" x1="36.5" x2="159.25" y1="56" y2="56"/>
     </g>
-    <g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" id="lnk3">
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" data-source-line="12" id="lnk3">
       <polygon fill="#FFF" points="98,116.771,102,107.771,98,111.771,94,107.771,98,116.771" style="stroke:#FFF;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M98,64.236 C98,79.84 98,95.017 98,111.771" fill="none" style="stroke:#FFF;stroke-width:1;"/>
       <text fill="#FFF" font-size="13" textLength="27.463" x="100" y="94.111">uses</text>

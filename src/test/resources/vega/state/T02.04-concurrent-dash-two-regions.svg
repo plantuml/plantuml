@@ -11,7 +11,7 @@
         <line style="stroke:#181818;stroke-width:0.5;" x1="18" x2="68" y1="77" y2="77"/>
         <text fill="#000" font-size="14" x="38.319" y="68.889">A</text>
       </g>
-      <g class="link" data-entity-1="ent0002" data-entity-2="ent0002" data-link-type="dependency" id="lnk5">
+      <g class="link" data-entity-1="ent0002" data-entity-2="ent0002" data-link-type="dependency" data-source-line="4" id="lnk5">
         <polygon fill="#181818" points="68.176,87.338,76.997,91.718,73.171,87.551,77.338,83.725,68.176,87.338" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
         <path d="M68.176,68.662 C77.91,68.247 86,71.359 86,78 C86,84.641 82.905,87.966 73.171,87.551" fill="none" style="stroke:#181818;stroke-width:1;"/>
         <text fill="#000" font-size="13" textLength="24.537" x="88" y="81.611">evt1</text>
@@ -22,7 +22,7 @@
         <line style="stroke:#181818;stroke-width:0.5;" x1="18" x2="68" y1="155" y2="155"/>
         <text fill="#000" font-size="14" x="38.319" y="146.889">B</text>
       </g>
-      <g class="link" data-entity-1="ent0004" data-entity-2="ent0004" data-link-type="dependency" id="lnk6">
+      <g class="link" data-entity-1="ent0004" data-entity-2="ent0004" data-link-type="dependency" data-source-line="7" id="lnk6">
         <polygon fill="#181818" points="68.176,165.338,76.997,169.718,73.171,165.551,77.338,161.725,68.176,165.338" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
         <path d="M68.176,146.662 C77.91,146.247 86,149.359 86,156 C86,162.641 82.905,165.966 73.171,165.551" fill="none" style="stroke:#181818;stroke-width:1;"/>
         <text fill="#000" font-size="13" textLength="24.537" x="88" y="159.611">evt2</text>

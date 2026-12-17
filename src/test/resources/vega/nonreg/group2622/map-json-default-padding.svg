@@ -46,7 +46,7 @@
       <text fill="#000" font-size="14" textLength="39.725" x="215" y="144.889">Scalar</text>
       <text fill="#000" font-size="14" x="213" y="162.889">1</text>
     </g>
-    <g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" id="lnk3">
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" data-source-line="13" id="lnk3">
       <polygon fill="#181818" points="120.306,54,111.306,50,115.306,54,111.306,58,120.306,54" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M102.133,54 C108.191,54 109.248,54 115.306,54" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>

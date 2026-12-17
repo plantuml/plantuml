@@ -51,7 +51,7 @@
       </g>
       <text fill="#000" font-size="14" textLength="157.938" x="82" y="308.889">getHelloMessage(): String</text>
     </g>
-    <g class="link" data-entity-1="ent0005" data-entity-2="ent0003" data-link-type="dependency" id="lnk6">
+    <g class="link" data-entity-1="ent0005" data-entity-2="ent0003" data-link-type="dependency" data-source-line="11" id="lnk6">
       <polygon fill="#181818" points="154,249.949,158,240.949,154,244.949,150,240.949,154,249.949" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M154,166.113 C154,192.031 154,220.613 154,244.949" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" textLength="27.463" x="156" y="196.111">uses</text>

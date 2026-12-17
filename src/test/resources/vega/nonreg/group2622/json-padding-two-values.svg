@@ -29,7 +29,7 @@
       <text fill="#F00" font-size="14" x="453.5" y="66.889">B</text>
       <text fill="#F00" font-size="14" x="448.5" y="84.889">2</text>
     </g>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" id="lnk3">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" data-source-line="16" id="lnk3">
       <polygon fill="#181818" points="398.361,72,389.361,68,393.361,72,389.361,76,398.361,72" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M380.104,72 C386.19,72 387.276,72 393.361,72" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>

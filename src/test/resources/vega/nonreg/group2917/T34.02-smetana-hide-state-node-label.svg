@@ -13,10 +13,10 @@
     </g>
     <rect fill="none" height="21" rx="2.5" ry="2.5" style="stroke:none;" width="33.188" x="28" y="98"/>
     <text fill="#000" font-size="13" textLength="25.188" x="32" y="112.111">start</text>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0004" data-link-type="association" id="lnk5">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0004" data-link-type="association" data-source-line="8" id="lnk5">
       <path d="M44.5,62.037 C44.5,74.106 44.5,88.155 44.5,97.72" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
-    <g class="link" data-entity-1="ent0004" data-entity-2="ent0002" data-link-type="dependency" id="lnk6">
+    <g class="link" data-entity-1="ent0004" data-entity-2="ent0002" data-link-type="dependency" data-source-line="8" id="lnk6">
       <polygon fill="#181818" points="44.5,157.764,48.5,148.764,44.5,152.764,40.5,148.764,44.5,157.764" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M44.5,122.094 C44.5,131.61 44.5,140.662 44.5,152.764" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>

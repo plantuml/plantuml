@@ -31,7 +31,7 @@ svg .entity{cursor:pointer}svg.mouseover-active&gt;g&gt;*{opacity:0.2 !important
       <line style="stroke:#181818;stroke-width:0.5;" x1="47.5" x2="702.512" y1="138" y2="138"/>
       <line style="stroke:#181818;stroke-width:0.5;" x1="47.5" x2="702.512" y1="146" y2="146"/>
     </g>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0001" data-link-type="dependency" id="lnk4">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0001" data-link-type="dependency" data-source-line="5" id="lnk4">
       <polygon fill="#181818" points="703.59,127.128,713.125,129.596,708.522,126.307,711.811,121.704,703.59,127.128" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M703.59,112.872 C714.983,114.769 721.5,117.145 721.5,120 C721.5,122.855 719.915,124.41 708.522,126.307" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" textLength="29.738" x="723.5" y="123.611">Hello</text>

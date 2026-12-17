@@ -42,15 +42,15 @@
         <text fill="#000" font-size="14" textLength="19.425" x="113.788" y="127.997">foo</text>
       </g>
     </g>
-    <g class="link" data-entity-1="ent0007" data-entity-2="ent0001" data-link-type="dependency" id="lnk8">
+    <g class="link" data-entity-1="ent0007" data-entity-2="ent0001" data-link-type="dependency" data-source-line="5" id="lnk8">
       <polygon fill="#181818" points="209.327,101.79,212.184,92.365,208.709,96.829,204.245,93.354,209.327,101.79" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M14.883,114.927 C13.461,90.964 14.365,38.278 47,18.109 C69.873,3.972 145.127,3.972 168,18.109 C196.38,35.648 205.427,70.487 208.709,96.829" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
-    <g class="link" data-entity-1="ent0002" data-entity-2="ent0006" data-link-type="dependency" id="lnk9">
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0006" data-link-type="dependency" data-source-line="6" id="lnk9">
       <polygon fill="#181818" points="291.836,76.998,292.14,67.154,289.947,72.368,284.733,70.175,291.836,76.998" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M74.928,36.008 C75.072,35.76 75.219,35.514 75.367,35.269 C75.959,34.289 76.577,33.327 77.223,32.387 C78.514,30.505 79.914,28.707 81.431,27.008 C84.465,23.608 87.966,20.602 92,18.109 C121.3,0 217.41,0.478 247,18.109 C268.628,30.995 280.922,50.24 289.947,72.368" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
-    <g class="link" data-entity-1="ent0004" data-entity-2="ent0010" data-link-type="dependency" id="lnk11">
+    <g class="link" data-entity-1="ent0004" data-entity-2="ent0010" data-link-type="dependency" data-source-line="7" id="lnk11">
       <polygon fill="#181818" points="130,213.043,134,204.043,130,208.043,126,204.043,130,213.043" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M130,177.233 C130,190.704 130,199.056 130,208.043" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>

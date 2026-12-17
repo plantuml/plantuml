@@ -75,10 +75,10 @@
       <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="843.225" y="208"/>
       <text fill="#000" font-size="14" textLength="172.725" x="667.5" y="227.889">qnx_dispatch_client_factory</text>
     </g>
-    <g class="link" data-entity-1="ent0013" data-entity-2="ent0006" data-link-type="association" id="lnk15">
+    <g class="link" data-entity-1="ent0013" data-entity-2="ent0006" data-link-type="association" data-source-line="22" id="lnk15">
       <path d="M759.129,44 C759.129,80.952 759,164.773 759,196.995" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
-    <g class="link" data-entity-1="ent0016" data-entity-2="ent0004" id="lnk18">
+    <g class="link" data-entity-1="ent0016" data-entity-2="ent0004" data-source-line="23" id="lnk18">
       <path d="M323.432,47.078 A9,9 0 0 0 340.346 47.078" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
       <path d="M331.889,54 C331.889,90.952 332,164.773 332,196.995" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>

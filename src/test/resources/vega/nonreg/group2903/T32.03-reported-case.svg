@@ -26,15 +26,15 @@
       <text fill="#000" font-size="14" textLength="121.275" x="74" y="148.889">getOpcion(): Opcion</text>
     </g>
     <ellipse cx="47.5" cy="129" fill="#181818" rx="2" ry="2" style="stroke:#181818;stroke-width:1;"/>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0006" data-link-type="association" id="lnk7">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0006" data-link-type="association" data-source-line="15" id="lnk7">
       <path d="M47.5,66.403 C47.5,89.084 47.5,119.233 47.5,126.416" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" x="41.5" y="77.514">*</text>
     </g>
-    <g class="link" data-entity-1="ent0006" data-entity-2="ent0002" data-link-type="association" id="lnk8">
+    <g class="link" data-entity-1="ent0006" data-entity-2="ent0002" data-link-type="association" data-source-line="15" id="lnk8">
       <path d="M47.5,131.244 C47.5,137.762 47.5,168.552 47.5,191.612" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" x="41.5" y="187.723">*</text>
     </g>
-    <g class="link" data-entity-1="ent0006" data-entity-2="ent0003" data-link-type="association" id="lnk9">
+    <g class="link" data-entity-1="ent0006" data-entity-2="ent0003" data-link-type="association" data-source-line="15" id="lnk9">
       <path d="M49.539,129 C55.624,129 61.708,129 67.792,129" fill="none" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;"/>
     </g>
   </g>

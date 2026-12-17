@@ -174,25 +174,25 @@
       <text fill="#FFF" font-size="14" x="885.225" y="422.081"> </text>
       <text fill="#FFF" font-size="14" textLength="22.488" x="885.225" y="422.081">etc.</text>
     </g>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0007" data-link-type="dependency" id="lnk10">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0007" data-link-type="dependency" data-source-line="1803" id="lnk10">
       <polygon fill="#666" points="338.765,409.054,330.266,409.928,332.937,415.301,338.765,409.054" style="stroke:#666;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M197.691,479.168 C240.984,457.652 286.281,435.139 331.601,412.614" fill="none" style="stroke:#666;stroke-width:1;"/>
       <text fill="#666" font-size="12" font-weight="700" textLength="27.375" x="258.338" y="408.333">Uses</text>
       <text fill="#666" font-size="12" font-style="italic" textLength="46.05" x="249" y="420.333">[HTTPS]</text>
     </g>
-    <g class="link" data-entity-1="ent0002" data-entity-2="ent0007" data-link-type="dependency" id="lnk11">
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0007" data-link-type="dependency" data-source-line="1803" id="lnk11">
       <polygon fill="#666" points="338.789,357.941,330.763,355.012,330.817,361.012,338.789,357.941" style="stroke:#666;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M184.04,359.33 C229.606,358.921 280.582,358.463 330.79,358.012" fill="none" style="stroke:#666;stroke-width:1;"/>
       <text fill="#666" font-size="12" font-weight="700" textLength="27.375" x="258.338" y="342.333">Uses</text>
       <text fill="#666" font-size="12" font-style="italic" textLength="46.05" x="249" y="354.333">[HTTPS]</text>
     </g>
-    <g class="link" data-entity-1="ent0003" data-entity-2="ent0007" data-link-type="dependency" id="lnk12">
+    <g class="link" data-entity-1="ent0003" data-entity-2="ent0007" data-link-type="dependency" data-source-line="1803" id="lnk12">
       <polygon fill="#666" points="338.947,312.236,332.773,306.33,330.412,311.845,338.947,312.236" style="stroke:#666;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M211.071,257.487 C251.567,274.825 290.806,291.625 331.592,309.087" fill="none" style="stroke:#666;stroke-width:1;"/>
       <text fill="#666" font-size="12" font-weight="700" textLength="27.375" x="258.338" y="252.333">Uses</text>
       <text fill="#666" font-size="12" font-style="italic" textLength="46.05" x="249" y="264.333">[HTTPS]</text>
     </g>
-    <g class="link" data-entity-1="ent0007" data-entity-2="ent0009" data-link-type="dependency" id="lnk13">
+    <g class="link" data-entity-1="ent0007" data-entity-2="ent0009" data-link-type="dependency" data-source-line="1803" id="lnk13">
       <polygon fill="#666" points="730.373,345.681,722.26,343.001,722.498,348.996,730.373,345.681" style="stroke:#666;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M550.153,352.842 C606.668,350.596 667.831,348.166 722.379,345.998" fill="none" style="stroke:#666;stroke-width:1;"/>
       <text fill="#666" font-size="12" font-weight="700" textLength="34.725" x="574.5" y="331.333">Reads</text>
@@ -208,7 +208,7 @@
       <text fill="#666" font-size="12" font-style="italic" x="632.775" y="343.333"> </text>
       <text fill="#666" font-size="12" font-style="italic" textLength="34.725" x="632.775" y="343.333">JDBC]</text>
     </g>
-    <g class="link" data-entity-1="ent0004" data-entity-2="ent0007" data-link-type="dependency" id="lnk15">
+    <g class="link" data-entity-1="ent0004" data-entity-2="ent0007" data-link-type="dependency" data-source-line="1855" id="lnk15">
       <polygon fill="#666" points="444.5,476.223,447.5,468.223,441.5,468.223,444.5,476.223" style="stroke:#666;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M444.5,468.223 C444.5,453.641 444.5,445.83 444.5,430.636" fill="none" style="stroke:#666;stroke-width:1;"/>
       <text fill="#666" font-size="12" font-weight="700" textLength="34.05" x="377" y="450.833">Sends</text>
@@ -218,7 +218,7 @@
       <text fill="#666" font-size="12" font-weight="700" textLength="28.725" x="449.75" y="450.833">using</text>
       <text fill="#666" font-size="12" font-style="italic" textLength="39.975" x="407.75" y="462.833">[SMTP]</text>
     </g>
-    <g class="link" data-entity-1="ent0007" data-entity-2="ent0008" data-link-type="dependency" id="lnk16">
+    <g class="link" data-entity-1="ent0007" data-entity-2="ent0008" data-link-type="dependency" data-source-line="1869" id="lnk16">
       <polygon fill="#666" points="444.5,238.007,441.5,246.007,447.5,246.007,444.5,238.007" style="stroke:#666;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M444.5,283.386 C444.5,268.461 444.5,260.804 444.5,246.007" fill="none" style="stroke:#666;stroke-width:1;"/>
       <text fill="#666" font-size="12" font-weight="700" textLength="22.05" x="385" y="258.083">Run</text>
@@ -226,13 +226,13 @@
       <text fill="#666" font-size="12" font-weight="700" textLength="63.45" x="407.05" y="258.083">applications</text>
       <text fill="#666" font-size="12" font-style="italic" textLength="41.25" x="407.125" y="270.083">[socket]</text>
     </g>
-    <g class="link" data-entity-1="ent0007" data-entity-2="ent0005" data-link-type="dependency" id="lnk17">
+    <g class="link" data-entity-1="ent0007" data-entity-2="ent0005" data-link-type="dependency" data-source-line="1803" id="lnk17">
       <polygon fill="#666" points="714.193,482.983,708.223,476.871,705.676,482.303,714.193,482.983" style="stroke:#666;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M550.153,406.069 C601.213,430.01 655.349,455.393 706.95,479.587" fill="none" style="stroke:#666;stroke-width:1;"/>
       <text fill="#666" font-size="12" font-weight="700" textLength="27.375" x="620.838" y="402.333">Uses</text>
       <text fill="#666" font-size="12" font-style="italic" textLength="46.05" x="611.5" y="414.333">[LDAPS]</text>
     </g>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0004" data-link-type="dependency" id="lnk19">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0004" data-link-type="dependency" data-source-line="1841" id="lnk19">
       <polygon fill="#666" points="197.691,526.169,205.579,529.454,205.794,523.458,197.691,526.169" style="stroke:#666;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M205.686,526.456 C247.626,527.963 290.175,529.491 334.496,531.084" fill="none" style="stroke:#666;stroke-width:1;"/>
       <text fill="#666" font-size="12" font-weight="700" textLength="34.05" x="231" y="522.333">Sends</text>

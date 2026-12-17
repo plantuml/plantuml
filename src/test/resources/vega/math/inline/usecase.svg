@@ -19,11 +19,11 @@
       <path d="M121.8,28.5 L121.8,55.5 M108.8,36.5 L134.8,36.5 M121.8,55.5 L108.8,70.5 M121.8,55.5 L134.8,70.5" fill="none" style="stroke:#181818;stroke-width:0.5;"/>
       <text fill="#000" font-size="14" textLength="29.6" x="107" y="82.9">User</text>
     </g>
-    <g class="link" data-entity-1="ent0003" data-entity-2="ent0001" data-link-type="dependency" id="lnk4">
+    <g class="link" data-entity-1="ent0003" data-entity-2="ent0001" data-link-type="dependency" data-source-line="4" id="lnk4">
       <polygon fill="#181818" points="70.6,121.9,79,116.9,73.5,117.8,72.5,112.2,70.6,121.9" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M106.7,71.3 C95.6,86.9 83.6,103.6 73.5,117.8" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>
-    <g class="link" data-entity-1="ent0003" data-entity-2="ent0002" data-link-type="dependency" id="lnk5">
+    <g class="link" data-entity-1="ent0003" data-entity-2="ent0002" data-link-type="dependency" data-source-line="5" id="lnk5">
       <polygon fill="#181818" points="176.1,124.4,174.1,114.8,173.2,120.4,167.6,119.5,176.1,124.4" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M137.2,70.9 C149.2,87.4 162.8,106.1 173.2,120.4" fill="none" style="stroke:#181818;stroke-width:1;"/>
     </g>

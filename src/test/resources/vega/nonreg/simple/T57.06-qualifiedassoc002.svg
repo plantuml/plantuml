@@ -41,17 +41,17 @@
       <line style="stroke:#181818;stroke-width:0.5;" x1="203.5" x2="294.138" y1="212" y2="212"/>
       <line style="stroke:#181818;stroke-width:0.5;" x1="203.5" x2="294.138" y1="220" y2="220"/>
     </g>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="extension" id="lnk3">
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="extension" data-source-line="4" id="lnk3">
       <polygon fill="none" points="95,144.279,89,162.279,101,162.279,95,144.279" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M95,162.279 C95,173.453 95,168.802 95,179.947" fill="none" style="stroke:#181818;stroke-width:1;stroke-dasharray:7,7;"/>
     </g>
-    <g class="link" data-entity-1="ent0004" data-entity-2="ent0005" data-link-type="dependency" id="lnk6">
+    <g class="link" data-entity-1="ent0004" data-entity-2="ent0005" data-link-type="dependency" data-source-line="5" id="lnk6">
       <polygon fill="#181818" points="249,179.847,253,170.847,249,174.847,245,170.847,249,179.847" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M249,60.082 C249,91.707 249,143.185 249,174.847" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" textLength="53.381" x="195" y="162.959">customer</text>
       <text fill="#000" font-size="13" x="218.075" y="175.959">1</text>
     </g>
-    <g class="link" data-entity-1="ent0002" data-entity-2="ent0005" data-link-type="dependency" id="lnk7">
+    <g class="link" data-entity-1="ent0002" data-entity-2="ent0005" data-link-type="dependency" data-source-line="6" id="lnk7">
       <polygon fill="#181818" points="202.304,204,193.304,200,197.304,204,193.304,208,202.304,204" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <path d="M184.031,204 C190.122,204 191.213,204 197.304,204" fill="none" style="stroke:#181818;stroke-width:1;"/>
       <text fill="#000" font-size="13" textLength="31.119" x="170.304" y="200.111">value</text>

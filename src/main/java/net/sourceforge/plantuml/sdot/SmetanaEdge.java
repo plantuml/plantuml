@@ -133,7 +133,7 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 		if (link.isHidden())
 			return;
 
-		final UGroup group = new UGroup();
+		final UGroup group = new UGroup(link.getLocation());
 		group.put(UGroupType.CLASS, "link");
 		group.put(UGroupType.ID, "link_" + link.getEntity1().getName() + "_" + link.getEntity2().getName());
 		group.put(UGroupType.DATA_UID, link.getUid());
