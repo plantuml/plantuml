@@ -679,12 +679,12 @@ public class ChartDiagram extends TitledDiagram {
 	// An automatic range is fitted to the values (see ChartAxis.withNiceRange). Values
 	// near the limits of a double can make it infinite, a stack of 1e308 + 1e308 or a
 	// spread from -1.7e308 to 1.7e308, and every renderer would then place its values at
-	// NaN. Such a chart is refused here, once every value is known. A range written on
+	// NaN. The same goes for the total of a pie. Such a chart is refused here, once every value is known. A range written on
 	// the axis line is checked there (see checkRange), but a stack can still overflow
 	// against it: StackLayout gives the renderers an infinite top, which crashed
 	private String checkAutomaticRanges() {
 		if (kind == Kind.PIE)
-			return null;
+			return hasFinitePieTotals() ? null : TOO_LARGE;
 		if (kind == Kind.RADAR)
 			return resolveRadar().getAxis().isDrawable() ? null : TOO_LARGE;
 		if (hasFiniteStacks(false) == false || hasFiniteStacks(true) == false)
@@ -695,6 +695,22 @@ public class ChartDiagram extends TitledDiagram {
 		if (chart.getValueAxis2() != null && chart.getValueAxis2().isDrawable() == false)
 			return TOO_LARGE;
 		return null;
+	}
+
+	// Whether the values of each pie add up to a finite total. Every slice is drawn as its
+	// share of the total, so with 1e308 + 1e308 a pie crashed on NaN angles and a square
+	// gave all its cells to the first slice
+	private boolean hasFinitePieTotals() {
+		for (ChartSeries s : series)
+			if (s.getType() == ChartSeries.SeriesType.PIE) {
+				double total = 0;
+				for (Double value : s.getValues())
+					if (value != null && value > 0)
+						total += value;
+				if (Double.isInfinite(total))
+					return false;
+			}
+		return true;
 	}
 
 	// Whether every stack drawn against the primary (or secondary) value axis has a finite
