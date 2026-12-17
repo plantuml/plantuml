@@ -96,9 +96,13 @@ public class CommandTicks extends SingleLineCommand2&lt;TimingDiagram&gt; {
 <span class="nc" id="L96">			return CommandExecutionResult.error(&quot;No such participant &quot; + code);</span>
 		}
 <span class="pc bpc" id="L98" title="1 of 2 branches missed.">		if (player instanceof AbstractNumericPlayer) {</span>
-<span class="fc" id="L99">			((AbstractNumericPlayer) player).setTicks(Integer.parseInt(arg.get(&quot;NUM&quot;, 0)));</span>
+<span class="fc" id="L99">			final int ticks = Integer.parseInt(arg.get(&quot;NUM&quot;, 0));</span>
+			// The ticks are the multiples of this number, so 0 crashed with a division by zero
+<span class="fc bfc" id="L101" title="All 2 branches covered.">			if (ticks == 0)</span>
+<span class="fc" id="L102">				return CommandExecutionResult.error(&quot;The tick interval must be greater than 0&quot;);</span>
+<span class="fc" id="L103">			((AbstractNumericPlayer) player).setTicks(ticks);</span>
 		}
-<span class="fc" id="L101">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L105">		return CommandExecutionResult.ok();</span>
 	}
 
 }
