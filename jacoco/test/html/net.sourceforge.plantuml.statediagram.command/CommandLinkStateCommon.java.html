@@ -174,8 +174,8 @@ abstract class CommandLinkStateCommon extends SingleLineCommand2&lt;StateDiagram
 <span class="fc" id="L174">		String queue = arg.get(&quot;ARROW_BODY1&quot;, 0) + arg.get(&quot;ARROW_BODY2&quot;, 0);</span>
 <span class="fc" id="L175">		final Direction dir = getDirection(arg);</span>
 
-<span class="pc bpc" id="L177" title="2 of 4 branches missed.">		if (dir == Direction.LEFT || dir == Direction.RIGHT)</span>
-<span class="nc" id="L178">			queue = &quot;-&quot;;</span>
+<span class="pc bpc" id="L177" title="1 of 4 branches missed.">		if (dir == Direction.LEFT || dir == Direction.RIGHT)</span>
+<span class="fc" id="L178">			queue = &quot;-&quot;;</span>
 
 <span class="fc" id="L180">		final int length = queue.length();</span>
 
@@ -200,8 +200,8 @@ abstract class CommandLinkStateCommon extends SingleLineCommand2&lt;StateDiagram
 <span class="pc bpc" id="L200" title="1 of 2 branches missed.">			final LinkArg linkArg = LinkArg.build(label, length, diagram.getSkinParam().classAttributeIconSize() &gt; 0);</span>
 <span class="fc" id="L201">			Link link = new Link(location, diagram, diagram.getSkinParam().getCurrentStyleBuilder(), cl1, cl2, linkType,</span>
 					linkArg);
-<span class="pc bpc" id="L203" title="2 of 4 branches missed.">			if (dir == Direction.LEFT || dir == Direction.UP)</span>
-<span class="nc" id="L204">				link = link.getInv();</span>
+<span class="pc bpc" id="L203" title="1 of 4 branches missed.">			if (dir == Direction.LEFT || dir == Direction.UP)</span>
+<span class="fc" id="L204">				link = link.getInv();</span>
 
 <span class="fc" id="L206">			link.applyStyle(arg.getLazzy(&quot;ARROW_STYLE&quot;, 0));</span>
 <span class="pc bpc" id="L207" title="1 of 2 branches missed.">			if (arg.get(&quot;STEREOTYPE&quot;, 0) != null) {</span>
@@ -216,8 +216,8 @@ abstract class CommandLinkStateCommon extends SingleLineCommand2&lt;StateDiagram
 
 	private Direction getDirection(RegexResult arg) {
 <span class="fc" id="L218">		final String arrowDirection = arg.get(&quot;ARROW_DIRECTION&quot;, 0);</span>
-<span class="pc bpc" id="L219" title="1 of 2 branches missed.">		if (arrowDirection != null)</span>
-<span class="nc" id="L220">			return StringUtils.getQueueDirection(arrowDirection);</span>
+<span class="fc bfc" id="L219" title="All 2 branches covered.">		if (arrowDirection != null)</span>
+<span class="fc" id="L220">			return StringUtils.getQueueDirection(arrowDirection);</span>
 
 <span class="fc" id="L222">		return getDefaultDirection();</span>
 	}

@@ -1557,7 +1557,7 @@ try {
 <span class="fc bfc" id="L1557" title="All 2 branches covered.">    if (ND_flat_out(v).size &gt; 0) {</span>
 <span class="fc bfc" id="L1558" title="All 2 branches covered.">	for (i = 0; (e = (ST_Agedge_s) ND_flat_out(v).list.get_(i))!=null; i++) {</span>
 <span class="fc bfc" id="L1559" title="All 2 branches covered.">	    if (!constraining_flat_edge(zz, g,v,e)) continue;</span>
-<span class="pc bpc" id="L1560" title="1 of 2 branches missed.">	    if ((ND_mark(aghead(e))) == 0)</span>
+<span class="fc bfc" id="L1560" title="All 2 branches covered.">	    if ((ND_mark(aghead(e))) == 0)</span>
 <span class="fc" id="L1561">		cnt += postorder(zz, g, aghead(e), list.plus_(cnt), r);</span>
 	}
     }

@@ -168,6 +168,20 @@ implements <a href="../UShape.html" title="interface in net.sourceforge.plantuml
  double&nbsp;x,
  double&nbsp;y)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DotPath.html" title="class in net.sourceforge.plantuml.klimt.shape">DotPath</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#extendEndToBorder(net.sourceforge.plantuml.klimt.geom.RectangleArea)" class="member-name-link">extendEndToBorder</a><wbr>(<a href="../geom/RectangleArea.html" title="class in net.sourceforge.plantuml.klimt.geom">RectangleArea</a>&nbsp;area)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">A link from a node to the cluster that holds it never crosses the border of
+ that cluster: simulateCompound clips nothing, and the path ends on the
+ invisible point that stands for the cluster, somewhere inside it.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DotPath.html" title="class in net.sourceforge.plantuml.klimt.shape">DotPath</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#extendStartToBorder(net.sourceforge.plantuml.klimt.geom.RectangleArea)" class="member-name-link">extendStartToBorder</a><wbr>(<a href="../geom/RectangleArea.html" title="class in net.sourceforge.plantuml.klimt.geom">RectangleArea</a>&nbsp;area)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The same as extendEndToBorder for the start of the path, carried back along
+ its tangent: an arrow written from left to right, "A -left-&gt; B", is stored
+ from B to A, so its head is at the start of the path.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="DotPath.html" title="class in net.sourceforge.plantuml.klimt.shape">DotPath</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fromBeziers(java.util.List)" class="member-name-link">fromBeziers</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../geom/XCubicCurve2D.html" title="class in net.sourceforge.plantuml.klimt.geom">XCubicCurve2D</a>&gt;&nbsp;beziers)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
@@ -493,6 +507,26 @@ implements <a href="../UShape.html" title="interface in net.sourceforge.plantuml
 <h3>simulateCompound</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DotPath.html" title="class in net.sourceforge.plantuml.klimt.shape">DotPath</a></span>&nbsp;<span class="element-name">simulateCompound</span><wbr><span class="parameters">(<a href="../geom/RectangleArea.html" title="class in net.sourceforge.plantuml.klimt.geom">RectangleArea</a>&nbsp;head,
  <a href="../geom/RectangleArea.html" title="class in net.sourceforge.plantuml.klimt.geom">RectangleArea</a>&nbsp;tail)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="extendEndToBorder(net.sourceforge.plantuml.klimt.geom.RectangleArea)">
+<h3>extendEndToBorder</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DotPath.html" title="class in net.sourceforge.plantuml.klimt.shape">DotPath</a></span>&nbsp;<span class="element-name">extendEndToBorder</span><wbr><span class="parameters">(<a href="../geom/RectangleArea.html" title="class in net.sourceforge.plantuml.klimt.geom">RectangleArea</a>&nbsp;area)</span></div>
+<div class="block">A link from a node to the cluster that holds it never crosses the border of
+ that cluster: simulateCompound clips nothing, and the path ends on the
+ invisible point that stands for the cluster, somewhere inside it. When the
+ whole path lies inside the area, the end is carried on along its tangent, as
+ a straight line, up to the border of the area.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="extendStartToBorder(net.sourceforge.plantuml.klimt.geom.RectangleArea)">
+<h3>extendStartToBorder</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DotPath.html" title="class in net.sourceforge.plantuml.klimt.shape">DotPath</a></span>&nbsp;<span class="element-name">extendStartToBorder</span><wbr><span class="parameters">(<a href="../geom/RectangleArea.html" title="class in net.sourceforge.plantuml.klimt.geom">RectangleArea</a>&nbsp;area)</span></div>
+<div class="block">The same as extendEndToBorder for the start of the path, carried back along
+ its tangent: an arrow written from left to right, "A -left-&gt; B", is stored
+ from B to A, so its head is at the start of the path.</div>
 </section>
 </li>
 <li>

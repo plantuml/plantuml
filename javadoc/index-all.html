@@ -20031,8 +20031,20 @@ loadScripts(document, 'script');</script>
  constructed from straight lines, quadratic and cubic (Bezier) curves and
  elliptical arcs.</div>
 </dd>
+<dt><a href="net/sourceforge/plantuml/klimt/shape/DotPath.html#extendEndToBorder(net.sourceforge.plantuml.klimt.geom.RectangleArea)" class="member-name-link">extendEndToBorder(RectangleArea)</a> - Method in class net.sourceforge.plantuml.klimt.shape.<a href="net/sourceforge/plantuml/klimt/shape/DotPath.html" title="class in net.sourceforge.plantuml.klimt.shape">DotPath</a></dt>
+<dd>
+<div class="block">A link from a node to the cluster that holds it never crosses the border of
+ that cluster: simulateCompound clips nothing, and the path ends on the
+ invisible point that stands for the cluster, somewhere inside it.</div>
+</dd>
 <dt><a href="net/sourceforge/plantuml/decoration/LinkDecor.html#EXTENDS" class="member-name-link">EXTENDS</a> - Enum constant in enum class net.sourceforge.plantuml.decoration.<a href="net/sourceforge/plantuml/decoration/LinkDecor.html" title="enum class in net.sourceforge.plantuml.decoration">LinkDecor</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/klimt/shape/DotPath.html#extendStartToBorder(net.sourceforge.plantuml.klimt.geom.RectangleArea)" class="member-name-link">extendStartToBorder(RectangleArea)</a> - Method in class net.sourceforge.plantuml.klimt.shape.<a href="net/sourceforge/plantuml/klimt/shape/DotPath.html" title="class in net.sourceforge.plantuml.klimt.shape">DotPath</a></dt>
+<dd>
+<div class="block">The same as extendEndToBorder for the start of the path, carried back along
+ its tangent: an arrow written from left to right, "A -left-&gt; B", is stored
+ from B to A, so its head is at the start of the path.</div>
+</dd>
 <dt><a href="org/scilab/forge/jlatexmath/Extension.html" class="type-name-link" title="class in org.scilab.forge.jlatexmath">Extension</a> - Class in <a href="org/scilab/forge/jlatexmath/package-summary.html">org.scilab.forge.jlatexmath</a></dt>
 <dd>
 <div class="block">Represents an extension character that is defined by Char-objects of it's 4
@@ -23293,6 +23305,11 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/cucadiagram/BodierSimple.html#getBody(net.sourceforge.plantuml.style.ISkinParam,boolean,boolean,net.sourceforge.plantuml.stereo.Stereotype,net.sourceforge.plantuml.style.Style,net.sourceforge.plantuml.klimt.font.FontConfiguration)" class="member-name-link">getBody(ISkinParam, boolean, boolean, Stereotype, Style, FontConfiguration)</a> - Method in class net.sourceforge.plantuml.cucadiagram.<a href="net/sourceforge/plantuml/cucadiagram/BodierSimple.html" title="class in net.sourceforge.plantuml.cucadiagram">BodierSimple</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/svek/Cluster.html#getBodyArea(net.sourceforge.plantuml.klimt.font.StringBounder)" class="member-name-link">getBodyArea(StringBounder)</a> - Method in class net.sourceforge.plantuml.svek.<a href="net/sourceforge/plantuml/svek/Cluster.html" title="class in net.sourceforge.plantuml.svek">Cluster</a></dt>
+<dd>
+<div class="block">The frame without its header: where a link from a node inside the cluster to
+ the cluster itself stops, so that its arrow does not run over the title.</div>
+</dd>
 <dt><a href="net/sourceforge/plantuml/sequencediagram/graphic/Page.html#getBodyHeight()" class="member-name-link">getBodyHeight()</a> - Method in class net.sourceforge.plantuml.sequencediagram.graphic.<a href="net/sourceforge/plantuml/sequencediagram/graphic/Page.html" title="class in net.sourceforge.plantuml.sequencediagram.graphic">Page</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/sequencediagram/graphic/Page.html#getBodyRelativePosition()" class="member-name-link">getBodyRelativePosition()</a> - Method in class net.sourceforge.plantuml.sequencediagram.graphic.<a href="net/sourceforge/plantuml/sequencediagram/graphic/Page.html" title="class in net.sourceforge.plantuml.sequencediagram.graphic">Page</a></dt>

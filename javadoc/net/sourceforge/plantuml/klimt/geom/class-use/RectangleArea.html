@@ -139,6 +139,20 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code><a href="../../shape/DotPath.html" title="class in net.sourceforge.plantuml.klimt.shape">DotPath</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">DotPath.</span><code><a href="../../shape/DotPath.html#extendEndToBorder(net.sourceforge.plantuml.klimt.geom.RectangleArea)" class="member-name-link">extendEndToBorder</a><wbr>(<a href="../RectangleArea.html" title="class in net.sourceforge.plantuml.klimt.geom">RectangleArea</a>&nbsp;area)</code></div>
+<div class="col-last even-row-color">
+<div class="block">A link from a node to the cluster that holds it never crosses the border of
+ that cluster: simulateCompound clips nothing, and the path ends on the
+ invisible point that stands for the cluster, somewhere inside it.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../../shape/DotPath.html" title="class in net.sourceforge.plantuml.klimt.shape">DotPath</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">DotPath.</span><code><a href="../../shape/DotPath.html#extendStartToBorder(net.sourceforge.plantuml.klimt.geom.RectangleArea)" class="member-name-link">extendStartToBorder</a><wbr>(<a href="../RectangleArea.html" title="class in net.sourceforge.plantuml.klimt.geom">RectangleArea</a>&nbsp;area)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">The same as extendEndToBorder for the start of the path, carried back along
+ its tangent: an arrow written from left to right, "A -left-&gt; B", is stored
+ from B to A, so its head is at the start of the path.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="../../shape/DotPath.html" title="class in net.sourceforge.plantuml.klimt.shape">DotPath</a></code></div>
 <div class="col-second even-row-color"><span class="type-name-label">DotPath.</span><code><a href="../../shape/DotPath.html#simulateCompound(net.sourceforge.plantuml.klimt.geom.RectangleArea,net.sourceforge.plantuml.klimt.geom.RectangleArea)" class="member-name-link">simulateCompound</a><wbr>(<a href="../RectangleArea.html" title="class in net.sourceforge.plantuml.klimt.geom">RectangleArea</a>&nbsp;head,
  <a href="../RectangleArea.html" title="class in net.sourceforge.plantuml.klimt.geom">RectangleArea</a>&nbsp;tail)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
@@ -160,14 +174,20 @@ loadScripts(document, 'script');</script>
  content on each side whose padding is smaller than what the layout reserved.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="../RectangleArea.html" title="class in net.sourceforge.plantuml.klimt.geom">RectangleArea</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">Cluster.</span><code><a href="../../../svek/Cluster.html#getRectangleArea()" class="member-name-link">getRectangleArea</a>()</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-second odd-row-color"><span class="type-name-label">Cluster.</span><code><a href="../../../svek/Cluster.html#getBodyArea(net.sourceforge.plantuml.klimt.font.StringBounder)" class="member-name-link">getBodyArea</a><wbr>(<a href="../../font/StringBounder.html" title="interface in net.sourceforge.plantuml.klimt.font">StringBounder</a>&nbsp;stringBounder)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">The frame without its header: where a link from a node inside the cluster to
+ the cluster itself stops, so that its arrow does not run over the title.</div>
+</div>
 <div class="col-first even-row-color"><code><a href="../RectangleArea.html" title="class in net.sourceforge.plantuml.klimt.geom">RectangleArea</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">SvekNode.</span><code><a href="../../../svek/SvekNode.html#getRectangleArea()" class="member-name-link">getRectangleArea</a>()</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Cluster.</span><code><a href="../../../svek/Cluster.html#getRectangleArea()" class="member-name-link">getRectangleArea</a>()</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code><a href="../RectangleArea.html" title="class in net.sourceforge.plantuml.klimt.geom">RectangleArea</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">FrontierCalculator.</span><code><a href="../../../svek/FrontierCalculator.html#getSuggestedPosition()" class="member-name-link">getSuggestedPosition</a>()</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">SvekNode.</span><code><a href="../../../svek/SvekNode.html#getRectangleArea()" class="member-name-link">getRectangleArea</a>()</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="../RectangleArea.html" title="class in net.sourceforge.plantuml.klimt.geom">RectangleArea</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">FrontierCalculator.</span><code><a href="../../../svek/FrontierCalculator.html#getSuggestedPosition()" class="member-name-link">getSuggestedPosition</a>()</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
 </div>
 <div class="caption"><span>Methods in <a href="../../../svek/package-summary.html">net.sourceforge.plantuml.svek</a> that return types with arguments of type <a href="../RectangleArea.html" title="class in net.sourceforge.plantuml.klimt.geom">RectangleArea</a></span></div>
 <div class="summary-table three-column-summary">

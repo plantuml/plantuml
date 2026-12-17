@@ -221,92 +221,102 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 		}
 
 <span class="fc" id="L223">		dotPath = dotPath.simulateCompound(rectangleArea2, rectangleArea1);</span>
+		// A link from a node to the cluster that holds it: carry it up to the border.
+		// At the start, only when an arrowhead is drawn there: &quot;A -left-&gt; B&quot; is
+		// stored from B to A, while the start of a plain link from a cluster to a
+		// node it holds stays where it was.
+<span class="fc bfc" id="L228" title="All 2 branches covered.">		if (rectangleArea2 != null)</span>
+<span class="fc" id="L229">			dotPath = dotPath</span>
+<span class="fc" id="L230">					.extendEndToBorder(bibliotekon.getCluster(link.getEntity2()).getBodyArea(stringBounder));</span>
+<span class="fc bfc" id="L231" title="All 4 branches covered.">		if (rectangleArea1 != null &amp;&amp; link.getType().getDecor2() != LinkDecor.NONE)</span>
+<span class="fc" id="L232">			dotPath = dotPath</span>
+<span class="fc" id="L233">					.extendStartToBorder(bibliotekon.getCluster(link.getEntity1()).getBodyArea(stringBounder));</span>
 
 		// Attach the clipped path and its arrowheads to the visible symbol border.
 		// A package folder, for example, has a title tab above the body border.
 		// SvekEdge uses the same magnetic border for Graphviz.
-<span class="fc bfc" id="L228" title="All 2 branches covered.">		if (rectangleArea1 != null) {</span>
-<span class="fc" id="L229">			final Cluster cluster1 = bibliotekon.getCluster(link.getEntity1());</span>
-<span class="fc" id="L230">			final UTranslate force = cluster1.getMagneticBorder().getForceAt(stringBounder,</span>
-<span class="fc" id="L231">					dotPath.getStartPoint());</span>
-<span class="fc" id="L232">			dotPath.moveStartPoint(force);</span>
+<span class="fc bfc" id="L238" title="All 2 branches covered.">		if (rectangleArea1 != null) {</span>
+<span class="fc" id="L239">			final Cluster cluster1 = bibliotekon.getCluster(link.getEntity1());</span>
+<span class="fc" id="L240">			final UTranslate force = cluster1.getMagneticBorder().getForceAt(stringBounder,</span>
+<span class="fc" id="L241">					dotPath.getStartPoint());</span>
+<span class="fc" id="L242">			dotPath.moveStartPoint(force);</span>
 		}
-<span class="fc bfc" id="L234" title="All 2 branches covered.">		if (rectangleArea2 != null) {</span>
-<span class="fc" id="L235">			final Cluster cluster2 = bibliotekon.getCluster(link.getEntity2());</span>
-<span class="fc" id="L236">			final UTranslate force = cluster2.getMagneticBorder().getForceAt(stringBounder,</span>
-<span class="fc" id="L237">					dotPath.getEndPoint());</span>
-<span class="fc" id="L238">			dotPath.moveEndPoint(force);</span>
+<span class="fc bfc" id="L244" title="All 2 branches covered.">		if (rectangleArea2 != null) {</span>
+<span class="fc" id="L245">			final Cluster cluster2 = bibliotekon.getCluster(link.getEntity2());</span>
+<span class="fc" id="L246">			final UTranslate force = cluster2.getMagneticBorder().getForceAt(stringBounder,</span>
+<span class="fc" id="L247">					dotPath.getEndPoint());</span>
+<span class="fc" id="L248">			dotPath.moveEndPoint(force);</span>
 		}
 
 		// A node box can be larger than its image, to leave room for its label, and
 		// graphviz clips the edge at that box: bring the end back onto the image.
-<span class="fc" id="L243">		final XPoint2D start = dotPath.getStartPoint();</span>
-<span class="fc" id="L244">		final XPoint2D end = dotPath.getEndPoint();</span>
-<span class="fc" id="L245">		final UTranslate startMove = towardImage(link.getEntity1(), start);</span>
-<span class="fc" id="L246">		final UTranslate endMove = towardImage(link.getEntity2(), end);</span>
-<span class="fc bfc" id="L247" title="All 2 branches covered.">		if (link.getEntity1() != link.getEntity2()) {</span>
-<span class="fc" id="L248">			dotPath.moveStartPoint(startMove);</span>
-<span class="fc" id="L249">			dotPath.moveEndPoint(endMove);</span>
-<span class="fc" id="L250">			return dotPath;</span>
+<span class="fc" id="L253">		final XPoint2D start = dotPath.getStartPoint();</span>
+<span class="fc" id="L254">		final XPoint2D end = dotPath.getEndPoint();</span>
+<span class="fc" id="L255">		final UTranslate startMove = towardImage(link.getEntity1(), start);</span>
+<span class="fc" id="L256">		final UTranslate endMove = towardImage(link.getEntity2(), end);</span>
+<span class="fc bfc" id="L257" title="All 2 branches covered.">		if (link.getEntity1() != link.getEntity2()) {</span>
+<span class="fc" id="L258">			dotPath.moveStartPoint(startMove);</span>
+<span class="fc" id="L259">			dotPath.moveEndPoint(endMove);</span>
+<span class="fc" id="L260">			return dotPath;</span>
 		}
 		// Moving the ends of a loop by that much would fold it up: the loop keeps its
 		// shape, next to its label, and straight lines join it to the image.
-<span class="fc bfc" id="L254" title="All 2 branches covered.">		if (startMove.isAlmostSame(UTranslate.none()) == false)</span>
-<span class="fc" id="L255">			dotPath = dotPath.addBefore(line(startMove.getTranslated(start), start));</span>
-<span class="fc bfc" id="L256" title="All 2 branches covered.">		if (endMove.isAlmostSame(UTranslate.none()) == false)</span>
-<span class="fc" id="L257">			dotPath = dotPath.addAfter(line(end, endMove.getTranslated(end)));</span>
-<span class="fc" id="L258">		return dotPath;</span>
+<span class="fc bfc" id="L264" title="All 2 branches covered.">		if (startMove.isAlmostSame(UTranslate.none()) == false)</span>
+<span class="fc" id="L265">			dotPath = dotPath.addBefore(line(startMove.getTranslated(start), start));</span>
+<span class="fc bfc" id="L266" title="All 2 branches covered.">		if (endMove.isAlmostSame(UTranslate.none()) == false)</span>
+<span class="fc" id="L267">			dotPath = dotPath.addAfter(line(end, endMove.getTranslated(end)));</span>
+<span class="fc" id="L268">		return dotPath;</span>
 	}
 
 	private static XCubicCurve2D line(XPoint2D from, XPoint2D to) {
-<span class="fc" id="L262">		return new XCubicCurve2D(from.getX(), from.getY(), from.getX(), from.getY(), to.getX(), to.getY(), to.getX(),</span>
-<span class="fc" id="L263">				to.getY());</span>
+<span class="fc" id="L272">		return new XCubicCurve2D(from.getX(), from.getY(), from.getX(), from.getY(), to.getX(), to.getY(), to.getX(),</span>
+<span class="fc" id="L273">				to.getY());</span>
 	}
 
 	private UTranslate towardImage(Entity entity, XPoint2D point) {
-<span class="fc bfc" id="L267" title="All 2 branches covered.">		if (entity.isGroup())</span>
-<span class="fc" id="L268">			return UTranslate.none();</span>
+<span class="fc bfc" id="L277" title="All 2 branches covered.">		if (entity.isGroup())</span>
+<span class="fc" id="L278">			return UTranslate.none();</span>
 
-<span class="fc" id="L270">		final SvekNode node = bibliotekon.getNode(entity);</span>
-<span class="pc bpc" id="L271" title="1 of 2 branches missed.">		if (node == null)</span>
-<span class="nc" id="L272">			return UTranslate.none();</span>
+<span class="fc" id="L280">		final SvekNode node = bibliotekon.getNode(entity);</span>
+<span class="pc bpc" id="L281" title="1 of 2 branches missed.">		if (node == null)</span>
+<span class="nc" id="L282">			return UTranslate.none();</span>
 
-<span class="fc" id="L274">		final Margins margins = node.getLayoutMargins();</span>
-<span class="pc bpc" id="L275" title="1 of 4 branches missed.">		if (margins.getTotalWidth() == 0 &amp;&amp; margins.getTotalHeight() == 0)</span>
-<span class="fc" id="L276">			return UTranslate.none();</span>
+<span class="fc" id="L284">		final Margins margins = node.getLayoutMargins();</span>
+<span class="pc bpc" id="L285" title="1 of 4 branches missed.">		if (margins.getTotalWidth() == 0 &amp;&amp; margins.getTotalHeight() == 0)</span>
+<span class="fc" id="L286">			return UTranslate.none();</span>
 
-<span class="fc" id="L278">		final RectangleArea image = node.getRectangleArea();</span>
+<span class="fc" id="L288">		final RectangleArea image = node.getRectangleArea();</span>
 		// The name of a port is drawn above or below its marker, and its edge starts
 		// beyond the name, as with the dot pipeline: it only comes sideways onto the
 		// marker.
-<span class="fc bfc" id="L282" title="All 2 branches covered.">		if (node.getImage() instanceof EntityImagePort)</span>
-<span class="fc" id="L283">			return UTranslate.dx(Math.max(image.getMinX(), Math.min(image.getMaxX(), point.getX())) - point.getX());</span>
+<span class="fc bfc" id="L292" title="All 2 branches covered.">		if (node.getImage() instanceof EntityImagePort)</span>
+<span class="fc" id="L293">			return UTranslate.dx(Math.max(image.getMinX(), Math.min(image.getMaxX(), point.getX())) - point.getX());</span>
 
 		// Otherwise along the line to the centre of the image, so that edges from
 		// different directions keep apart instead of meeting in a corner of it. An
 		// interface circle is reached at its rim, a box at its border.
-<span class="fc" id="L288">		final double centerX = (image.getMinX() + image.getMaxX()) / 2;</span>
-<span class="fc" id="L289">		final double centerY = (image.getMinY() + image.getMaxY()) / 2;</span>
-<span class="fc" id="L290">		final double dx = point.getX() - centerX;</span>
-<span class="fc" id="L291">		final double dy = point.getY() - centerY;</span>
-<span class="fc" id="L292">		double scale = 1;</span>
-<span class="pc bpc" id="L293" title="1 of 2 branches missed.">		if (isCircle(node)) {</span>
-<span class="fc" id="L294">			final double radius = Math.min(image.getWidth(), image.getHeight()) / 2;</span>
-<span class="fc" id="L295">			final double distance = Math.hypot(dx, dy);</span>
-<span class="pc bpc" id="L296" title="1 of 2 branches missed.">			if (distance &gt; radius)</span>
-<span class="fc" id="L297">				scale = radius / distance;</span>
-<span class="fc" id="L298">		} else {</span>
-<span class="nc bnc" id="L299" title="All 2 branches missed.">			if (dx != 0)</span>
-<span class="nc" id="L300">				scale = Math.min(scale, image.getWidth() / 2 / Math.abs(dx));</span>
-<span class="nc bnc" id="L301" title="All 2 branches missed.">			if (dy != 0)</span>
-<span class="nc" id="L302">				scale = Math.min(scale, image.getHeight() / 2 / Math.abs(dy));</span>
+<span class="fc" id="L298">		final double centerX = (image.getMinX() + image.getMaxX()) / 2;</span>
+<span class="fc" id="L299">		final double centerY = (image.getMinY() + image.getMaxY()) / 2;</span>
+<span class="fc" id="L300">		final double dx = point.getX() - centerX;</span>
+<span class="fc" id="L301">		final double dy = point.getY() - centerY;</span>
+<span class="fc" id="L302">		double scale = 1;</span>
+<span class="pc bpc" id="L303" title="1 of 2 branches missed.">		if (isCircle(node)) {</span>
+<span class="fc" id="L304">			final double radius = Math.min(image.getWidth(), image.getHeight()) / 2;</span>
+<span class="fc" id="L305">			final double distance = Math.hypot(dx, dy);</span>
+<span class="pc bpc" id="L306" title="1 of 2 branches missed.">			if (distance &gt; radius)</span>
+<span class="fc" id="L307">				scale = radius / distance;</span>
+<span class="fc" id="L308">		} else {</span>
+<span class="nc bnc" id="L309" title="All 2 branches missed.">			if (dx != 0)</span>
+<span class="nc" id="L310">				scale = Math.min(scale, image.getWidth() / 2 / Math.abs(dx));</span>
+<span class="nc bnc" id="L311" title="All 2 branches missed.">			if (dy != 0)</span>
+<span class="nc" id="L312">				scale = Math.min(scale, image.getHeight() / 2 / Math.abs(dy));</span>
 		}
-<span class="fc" id="L304">		return new UTranslate(centerX + scale * dx - point.getX(), centerY + scale * dy - point.getY());</span>
+<span class="fc" id="L314">		return new UTranslate(centerX + scale * dx - point.getX(), centerY + scale * dy - point.getY());</span>
 	}
 
 	private static boolean isCircle(SvekNode node) {
-<span class="pc bpc" id="L308" title="1 of 2 branches missed.">		return node.getImage() instanceof EntityImageDescription</span>
-<span class="pc bpc" id="L309" title="1 of 2 branches missed.">				&amp;&amp; ((EntityImageDescription) node.getImage()).isCircle();</span>
+<span class="pc bpc" id="L318" title="1 of 2 branches missed.">		return node.getImage() instanceof EntityImageDescription</span>
+<span class="pc bpc" id="L319" title="1 of 2 branches missed.">				&amp;&amp; ((EntityImageDescription) node.getImage()).isCircle();</span>
 	}
 
 	/**
@@ -316,14 +326,14 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 	 */
 	OrthogonalPorts.Attachment attach(StringBounder stringBounder, Map&lt;Entity, RectangleArea&gt; nodeAreas,
 			OrthogonalPorts ports) {
-<span class="fc" id="L319">		final DotPath spline = getDisplayedPath(stringBounder);</span>
-<span class="pc bpc" id="L320" title="1 of 2 branches missed.">		if (spline == null)</span>
-<span class="nc" id="L321">			return null;</span>
-<span class="fc" id="L322">		final Entity source = link.getEntity1();</span>
-<span class="fc" id="L323">		final Entity target = link.getEntity2();</span>
-<span class="fc" id="L324">		tail = endpoint(source, nodeAreas.get(source), link.getType().getDecor2(), stringBounder);</span>
-<span class="fc" id="L325">		head = endpoint(target, nodeAreas.get(target), link.getType().getDecor1(), stringBounder);</span>
-<span class="fc" id="L326">		return ports.add(spline, tail, head);</span>
+<span class="fc" id="L329">		final DotPath spline = getDisplayedPath(stringBounder);</span>
+<span class="pc bpc" id="L330" title="1 of 2 branches missed.">		if (spline == null)</span>
+<span class="nc" id="L331">			return null;</span>
+<span class="fc" id="L332">		final Entity source = link.getEntity1();</span>
+<span class="fc" id="L333">		final Entity target = link.getEntity2();</span>
+<span class="fc" id="L334">		tail = endpoint(source, nodeAreas.get(source), link.getType().getDecor2(), stringBounder);</span>
+<span class="fc" id="L335">		head = endpoint(target, nodeAreas.get(target), link.getType().getDecor1(), stringBounder);</span>
+<span class="fc" id="L336">		return ports.add(spline, tail, head);</span>
 	}
 
 	/**
@@ -333,92 +343,92 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 	DotPath routeOrthogonally(StringBounder stringBounder, OrthogonalPorts.Attachment attachment,
 			List&lt;RectangleArea&gt; nodes, List&lt;RectangleArea&gt; clusters, List&lt;RectangleArea&gt; usedTracks,
 			OrthogonalPath.SearchBudget budget) {
-<span class="fc" id="L336">		final DotPath spline = getDisplayedPath(stringBounder);</span>
-<span class="pc bpc" id="L337" title="1 of 2 branches missed.">		if (budget.isSpent()) {</span>
-<span class="nc" id="L338">			keepsLayoutLabel = true;</span>
-<span class="nc" id="L339">			return spline;</span>
+<span class="fc" id="L346">		final DotPath spline = getDisplayedPath(stringBounder);</span>
+<span class="pc bpc" id="L347" title="1 of 2 branches missed.">		if (budget.isSpent()) {</span>
+<span class="nc" id="L348">			keepsLayoutLabel = true;</span>
+<span class="nc" id="L349">			return spline;</span>
 		}
 		// The edge enters the clusters around its ends. Any other cluster is as solid as a node.
-<span class="fc" id="L342">		final List&lt;RectangleArea&gt; obstacles = new ArrayList&lt;&gt;(nodes);</span>
-<span class="fc bfc" id="L343" title="All 2 branches covered.">		for (RectangleArea cluster : clusters)</span>
-<span class="fc bfc" id="L344" title="All 4 branches covered.">			if (cluster.contains(spline.getStartPoint()) == false &amp;&amp; cluster.contains(spline.getEndPoint()) == false)</span>
-<span class="fc" id="L345">				obstacles.add(cluster);</span>
-<span class="fc" id="L346">		orthogonalPath = OrthogonalPath.route(spline, attachment, tail, head, obstacles, usedTracks, budget);</span>
-<span class="pc bpc" id="L347" title="1 of 2 branches missed.">		if (orthogonalPath == null)</span>
-<span class="nc" id="L348">			return spline;</span>
-<span class="fc bfc" id="L349" title="All 2 branches covered.">		for (XCubicCurve2D segment : orthogonalPath.getBeziers())</span>
-<span class="fc" id="L350">			usedTracks.add(RectangleArea.build(segment.getP1(), segment.getP2()));</span>
-<span class="fc" id="L351">		return orthogonalPath;</span>
+<span class="fc" id="L352">		final List&lt;RectangleArea&gt; obstacles = new ArrayList&lt;&gt;(nodes);</span>
+<span class="fc bfc" id="L353" title="All 2 branches covered.">		for (RectangleArea cluster : clusters)</span>
+<span class="fc bfc" id="L354" title="All 4 branches covered.">			if (cluster.contains(spline.getStartPoint()) == false &amp;&amp; cluster.contains(spline.getEndPoint()) == false)</span>
+<span class="fc" id="L355">				obstacles.add(cluster);</span>
+<span class="fc" id="L356">		orthogonalPath = OrthogonalPath.route(spline, attachment, tail, head, obstacles, usedTracks, budget);</span>
+<span class="pc bpc" id="L357" title="1 of 2 branches missed.">		if (orthogonalPath == null)</span>
+<span class="nc" id="L358">			return spline;</span>
+<span class="fc bfc" id="L359" title="All 2 branches covered.">		for (XCubicCurve2D segment : orthogonalPath.getBeziers())</span>
+<span class="fc" id="L360">			usedTracks.add(RectangleArea.build(segment.getP1(), segment.getP2()));</span>
+<span class="fc" id="L361">		return orthogonalPath;</span>
 	}
 
 	private OrthogonalPath.Endpoint endpoint(Entity entity, RectangleArea area, LinkDecor decor,
 			StringBounder stringBounder) {
-<span class="fc" id="L356">		final EntityPosition position = entity.getEntityPosition();</span>
-<span class="fc" id="L357">		final double decoration = decorationExtent(decor, stringBounder);</span>
-<span class="fc bfc" id="L358" title="All 2 branches covered.">		if (position.isPort())</span>
-<span class="fc" id="L359">			return new OrthogonalPath.Endpoint(area, OrthogonalPath.Endpoint.Shape.BOX, decoration);</span>
-<span class="fc bfc" id="L360" title="All 2 branches covered.">		if (position.usePortP())</span>
-<span class="fc" id="L361">			return new OrthogonalPath.Endpoint(area, OrthogonalPath.Endpoint.Shape.CIRCLE, decoration);</span>
-<span class="fc" id="L362">		final double inset = straightBorderInset(entity);</span>
-<span class="fc bfc" id="L363" title="All 2 branches covered.">		if (inset &gt;= 0)</span>
-<span class="fc" id="L364">			return OrthogonalPath.Endpoint.side(area, decoration, decorationHalfWidth(decor, stringBounder), inset);</span>
-<span class="fc" id="L365">		return new OrthogonalPath.Endpoint(area, OrthogonalPath.Endpoint.Shape.FIXED, decoration);</span>
+<span class="fc" id="L366">		final EntityPosition position = entity.getEntityPosition();</span>
+<span class="fc" id="L367">		final double decoration = decorationExtent(decor, stringBounder);</span>
+<span class="fc bfc" id="L368" title="All 2 branches covered.">		if (position.isPort())</span>
+<span class="fc" id="L369">			return new OrthogonalPath.Endpoint(area, OrthogonalPath.Endpoint.Shape.BOX, decoration);</span>
+<span class="fc bfc" id="L370" title="All 2 branches covered.">		if (position.usePortP())</span>
+<span class="fc" id="L371">			return new OrthogonalPath.Endpoint(area, OrthogonalPath.Endpoint.Shape.CIRCLE, decoration);</span>
+<span class="fc" id="L372">		final double inset = straightBorderInset(entity);</span>
+<span class="fc bfc" id="L373" title="All 2 branches covered.">		if (inset &gt;= 0)</span>
+<span class="fc" id="L374">			return OrthogonalPath.Endpoint.side(area, decoration, decorationHalfWidth(decor, stringBounder), inset);</span>
+<span class="fc" id="L375">		return new OrthogonalPath.Endpoint(area, OrthogonalPath.Endpoint.Shape.FIXED, decoration);</span>
 	}
 
 	// Where the painted border of a node runs straight, so that an attachment
 	// can move along it. Negative for a node that does not paint its box.
 	private double straightBorderInset(Entity entity) {
-<span class="fc bfc" id="L371" title="All 2 branches covered.">		if (entity.isGroup())</span>
-<span class="fc" id="L372">			return -1;</span>
-<span class="fc" id="L373">		final SvekNode node = bibliotekon.getNode(entity);</span>
-<span class="pc bpc" id="L374" title="1 of 2 branches missed.">		return node == null ? -1 : node.getImage().getStraightBorderInset();</span>
+<span class="fc bfc" id="L381" title="All 2 branches covered.">		if (entity.isGroup())</span>
+<span class="fc" id="L382">			return -1;</span>
+<span class="fc" id="L383">		final SvekNode node = bibliotekon.getNode(entity);</span>
+<span class="pc bpc" id="L384" title="1 of 2 branches missed.">		return node == null ? -1 : node.getImage().getStraightBorderInset();</span>
 	}
 
 	private double decorationExtent(LinkDecor decor, StringBounder stringBounder) {
 		// The outline above a downward-facing attachment.
-<span class="fc" id="L379">		return -measureDecoration(decor, Math.PI / 2, stringBounder).getMinY();</span>
+<span class="fc" id="L389">		return -measureDecoration(decor, Math.PI / 2, stringBounder).getMinY();</span>
 	}
 
 	private double decorationHalfWidth(LinkDecor decor, StringBounder stringBounder) {
 		// The outline on either side of a rightward-facing attachment.
-<span class="fc" id="L384">		final MinMax bounds = measureDecoration(decor, 0, stringBounder);</span>
-<span class="fc" id="L385">		return Math.max(-bounds.getMinY(), bounds.getMaxY());</span>
+<span class="fc" id="L394">		final MinMax bounds = measureDecoration(decor, 0, stringBounder);</span>
+<span class="fc" id="L395">		return Math.max(-bounds.getMinY(), bounds.getMaxY());</span>
 	}
 
 	private MinMax measureDecoration(LinkDecor decor, double angle, StringBounder stringBounder) {
-<span class="fc" id="L389">		final ExtremityFactory factory = decor.getExtremityFactoryComplete(skinParam.getBackgroundColor());</span>
-<span class="fc bfc" id="L390" title="All 2 branches covered.">		if (factory == null)</span>
-<span class="fc" id="L391">			return MinMax.getEmpty(true);</span>
+<span class="fc" id="L399">		final ExtremityFactory factory = decor.getExtremityFactoryComplete(skinParam.getBackgroundColor());</span>
+<span class="fc bfc" id="L400" title="All 2 branches covered.">		if (factory == null)</span>
+<span class="fc" id="L401">			return MinMax.getEmpty(true);</span>
 		// LimitFinder pads polygons horizontally, so only the vertical extent is exact.
 		try {
-<span class="fc" id="L394">			final UDrawable decoration = factory.createUDrawable(new XPoint2D(0, 0), angle, null);</span>
-<span class="pc bpc" id="L395" title="1 of 2 branches missed.">			if (decoration != null)</span>
-<span class="fc" id="L396">				return TextBlockUtils.getMinMax(decoration, stringBounder, true);</span>
-<span class="nc" id="L397">		} catch (UnsupportedOperationException e) {</span>
+<span class="fc" id="L404">			final UDrawable decoration = factory.createUDrawable(new XPoint2D(0, 0), angle, null);</span>
+<span class="pc bpc" id="L405" title="1 of 2 branches missed.">			if (decoration != null)</span>
+<span class="fc" id="L406">				return TextBlockUtils.getMinMax(decoration, stringBounder, true);</span>
+<span class="nc" id="L407">		} catch (UnsupportedOperationException e) {</span>
 			// The normal drawing path also handles unsupported decorations.
-<span class="nc" id="L399">		}</span>
-<span class="nc" id="L400">		return MinMax.getEmpty(true);</span>
+<span class="nc" id="L409">		}</span>
+<span class="nc" id="L410">		return MinMax.getEmpty(true);</span>
 	}
 
 	void reserveConnector(OrthogonalLabelPlacement placement, DotPath path, StringBounder stringBounder) {
-<span class="fc" id="L404">		placement.addPath(path, getLineStroke(getStyle()).getThickness());</span>
-<span class="fc" id="L405">		reserveDecoration(placement, link.getType().getDecor2(), path.getStartPoint(), path.getStartAngle() + Math.PI,</span>
+<span class="fc" id="L414">		placement.addPath(path, getLineStroke(getStyle()).getThickness());</span>
+<span class="fc" id="L415">		reserveDecoration(placement, link.getType().getDecor2(), path.getStartPoint(), path.getStartAngle() + Math.PI,</span>
 				stringBounder);
-<span class="fc" id="L407">		reserveDecoration(placement, link.getType().getDecor1(), path.getEndPoint(), path.getEndAngle(), stringBounder);</span>
-<span class="fc" id="L408">	}</span>
+<span class="fc" id="L417">		reserveDecoration(placement, link.getType().getDecor1(), path.getEndPoint(), path.getEndAngle(), stringBounder);</span>
+<span class="fc" id="L418">	}</span>
 
 	private void reserveDecoration(OrthogonalLabelPlacement placement, LinkDecor decor, XPoint2D tip, double angle,
 			StringBounder stringBounder) {
-<span class="fc" id="L412">		final double length = decorationExtent(decor, stringBounder);</span>
-<span class="fc bfc" id="L413" title="All 2 branches covered.">		if (length == 0)</span>
-<span class="fc" id="L414">			return;</span>
-<span class="fc" id="L415">		final double halfWidth = decorationHalfWidth(decor, stringBounder);</span>
-<span class="fc" id="L416">		final XPoint2D base = new XPoint2D(tip.x - length * Math.cos(angle), tip.y - length * Math.sin(angle));</span>
-<span class="fc" id="L417">		final double marginX = halfWidth * Math.abs(Math.sin(angle));</span>
-<span class="fc" id="L418">		final double marginY = halfWidth * Math.abs(Math.cos(angle));</span>
-<span class="fc" id="L419">		placement.addDecoration(new RectangleArea(Math.min(tip.x, base.x) - marginX, Math.min(tip.y, base.y) - marginY,</span>
-<span class="fc" id="L420">				Math.max(tip.x, base.x) + marginX, Math.max(tip.y, base.y) + marginY));</span>
-<span class="fc" id="L421">	}</span>
+<span class="fc" id="L422">		final double length = decorationExtent(decor, stringBounder);</span>
+<span class="fc bfc" id="L423" title="All 2 branches covered.">		if (length == 0)</span>
+<span class="fc" id="L424">			return;</span>
+<span class="fc" id="L425">		final double halfWidth = decorationHalfWidth(decor, stringBounder);</span>
+<span class="fc" id="L426">		final XPoint2D base = new XPoint2D(tip.x - length * Math.cos(angle), tip.y - length * Math.sin(angle));</span>
+<span class="fc" id="L427">		final double marginX = halfWidth * Math.abs(Math.sin(angle));</span>
+<span class="fc" id="L428">		final double marginY = halfWidth * Math.abs(Math.cos(angle));</span>
+<span class="fc" id="L429">		placement.addDecoration(new RectangleArea(Math.min(tip.x, base.x) - marginX, Math.min(tip.y, base.y) - marginY,</span>
+<span class="fc" id="L430">				Math.max(tip.x, base.x) + marginX, Math.max(tip.y, base.y) + marginY));</span>
+<span class="fc" id="L431">	}</span>
 
 	/**
 	 * Same rule as SvekEdge: a note draws the connector of its link as part of
@@ -426,222 +436,222 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 	 * longer route, around other nodes, stays an ordinary link.
 	 */
 	boolean isOpalisable() {
-<span class="fc" id="L429">		final DotPath dotPath = getDotPathInternal();</span>
-<span class="pc bpc" id="L430" title="1 of 4 branches missed.">		return dotPath != null &amp;&amp; dotPath.getBeziers().size() &lt;= 1;</span>
+<span class="fc" id="L439">		final DotPath dotPath = getDotPathInternal();</span>
+<span class="pc bpc" id="L440" title="1 of 4 branches missed.">		return dotPath != null &amp;&amp; dotPath.getBeziers().size() &lt;= 1;</span>
 	}
 
 	/** A note draws the connector of its link itself, straight between both ends. */
 	void reserveNoteConnector(OrthogonalLabelPlacement placement) {
-<span class="fc" id="L435">		final XPoint2D start = getStartPoint();</span>
-<span class="fc" id="L436">		final XPoint2D end = getEndPoint();</span>
-<span class="fc" id="L437">		placement.addPath(new DotPath().addCurve(start, start, end, end), UStroke.simple().getThickness());</span>
-<span class="fc" id="L438">	}</span>
+<span class="fc" id="L445">		final XPoint2D start = getStartPoint();</span>
+<span class="fc" id="L446">		final XPoint2D end = getEndPoint();</span>
+<span class="fc" id="L447">		placement.addPath(new DotPath().addCurve(start, start, end, end), UStroke.simple().getThickness());</span>
+<span class="fc" id="L448">	}</span>
 
 	void placeEndpointLabels(OrthogonalLabelPlacement placement, DotPath path, StringBounder stringBounder) {
-<span class="fc" id="L441">		final XPoint2D start = path.getStartPoint();</span>
-<span class="fc" id="L442">		final XPoint2D end = path.getEndPoint();</span>
-<span class="fc bfc" id="L443" title="All 2 branches covered.">		if (isBlank(link.getQuantifier2(), link.getRole2()) == false)</span>
-<span class="fc" id="L444">			headLabelPosition = headLabel.place(placement, orthogonalPath, true, end, start, stringBounder);</span>
-<span class="fc bfc" id="L445" title="All 2 branches covered.">		if (isBlank(link.getQuantifier1(), link.getRole1()) == false)</span>
-<span class="fc" id="L446">			tailLabelPosition = tailLabel.place(placement, orthogonalPath, false, start, end, stringBounder);</span>
-<span class="fc" id="L447">	}</span>
+<span class="fc" id="L451">		final XPoint2D start = path.getStartPoint();</span>
+<span class="fc" id="L452">		final XPoint2D end = path.getEndPoint();</span>
+<span class="fc bfc" id="L453" title="All 2 branches covered.">		if (isBlank(link.getQuantifier2(), link.getRole2()) == false)</span>
+<span class="fc" id="L454">			headLabelPosition = headLabel.place(placement, orthogonalPath, true, end, start, stringBounder);</span>
+<span class="fc bfc" id="L455" title="All 2 branches covered.">		if (isBlank(link.getQuantifier1(), link.getRole1()) == false)</span>
+<span class="fc" id="L456">			tailLabelPosition = tailLabel.place(placement, orthogonalPath, false, start, end, stringBounder);</span>
+<span class="fc" id="L457">	}</span>
 
 	void placeMiddleLabel(OrthogonalLabelPlacement placement, DotPath path, StringBounder stringBounder) {
-<span class="fc" id="L450">		final UTranslate original = getLabelRectangleTranslate(&quot;label&quot;);</span>
-<span class="pc bpc" id="L451" title="2 of 6 branches missed.">		if (original == null || (link.getNote() == null &amp;&amp; link.getLabel().isWhite()))</span>
-<span class="fc" id="L452">			return;</span>
-<span class="fc" id="L453">		final XDimension2D dimension = label.calculateDimension(stringBounder);</span>
-<span class="pc bpc" id="L454" title="1 of 2 branches missed.">		if (keepsLayoutLabel)</span>
-<span class="nc" id="L455">			labelPosition = placement.keepLabel(original, dimension);</span>
-<span class="pc bpc" id="L456" title="1 of 2 branches missed.">		else if (orthogonalPath == null)</span>
-<span class="nc" id="L457">			labelPosition = placement.placeSplineLabel(path, original, dimension);</span>
+<span class="fc" id="L460">		final UTranslate original = getLabelRectangleTranslate(&quot;label&quot;);</span>
+<span class="pc bpc" id="L461" title="2 of 6 branches missed.">		if (original == null || (link.getNote() == null &amp;&amp; link.getLabel().isWhite()))</span>
+<span class="fc" id="L462">			return;</span>
+<span class="fc" id="L463">		final XDimension2D dimension = label.calculateDimension(stringBounder);</span>
+<span class="pc bpc" id="L464" title="1 of 2 branches missed.">		if (keepsLayoutLabel)</span>
+<span class="nc" id="L465">			labelPosition = placement.keepLabel(original, dimension);</span>
+<span class="pc bpc" id="L466" title="1 of 2 branches missed.">		else if (orthogonalPath == null)</span>
+<span class="nc" id="L467">			labelPosition = placement.placeSplineLabel(path, original, dimension);</span>
 		else
-<span class="fc" id="L459">			labelPosition = placement.placeMidpoint(orthogonalPath, dimension);</span>
-<span class="fc" id="L460">	}</span>
+<span class="fc" id="L469">			labelPosition = placement.placeMidpoint(orthogonalPath, dimension);</span>
+<span class="fc" id="L470">	}</span>
 
 	// Blank labels keep the position from the layout and leave their room to visible ones.
 	private static boolean isBlank(String... texts) {
-<span class="fc bfc" id="L464" title="All 2 branches covered.">		for (String text : texts)</span>
-<span class="fc bfc" id="L465" title="All 4 branches covered.">			if (text != null &amp;&amp; text.trim().isEmpty() == false)</span>
-<span class="fc" id="L466">				return false;</span>
-<span class="fc" id="L467">		return true;</span>
+<span class="fc bfc" id="L474" title="All 2 branches covered.">		for (String text : texts)</span>
+<span class="fc bfc" id="L475" title="All 4 branches covered.">			if (text != null &amp;&amp; text.trim().isEmpty() == false)</span>
+<span class="fc" id="L476">				return false;</span>
+<span class="fc" id="L477">		return true;</span>
 	}
 
 	private void drawLabel(UGraphic ug, TextBlock text, UTranslate routedPosition, String fieldName) {
-<span class="fc bfc" id="L471" title="All 2 branches covered.">		final UTranslate position = routedPosition == null ? getLabelRectangleTranslate(fieldName) : routedPosition;</span>
-<span class="fc bfc" id="L472" title="All 2 branches covered.">		if (position != null)</span>
-<span class="fc" id="L473">			text.drawU(ug.apply(position));</span>
-<span class="fc" id="L474">	}</span>
+<span class="fc bfc" id="L481" title="All 2 branches covered.">		final UTranslate position = routedPosition == null ? getLabelRectangleTranslate(fieldName) : routedPosition;</span>
+<span class="fc bfc" id="L482" title="All 2 branches covered.">		if (position != null)</span>
+<span class="fc" id="L483">			text.drawU(ug.apply(position));</span>
+<span class="fc" id="L484">	}</span>
 
 	private void drawSplineRole(UGraphic ug, EndpointLabel label, String fieldName, DotPath path, boolean tail) {
-<span class="fc bfc" id="L477" title="All 2 branches covered.">		if (label.hasPair() == false)</span>
-<span class="fc" id="L478">			return;</span>
-<span class="fc" id="L479">		final UTranslate position = getLabelRectangleTranslate(fieldName);</span>
-<span class="pc bpc" id="L480" title="1 of 2 branches missed.">		if (position != null)</span>
-<span class="fc" id="L481">			drawRoleLabel(ug, label.role, label.quantifier, new XPoint2D(position.getDx(), position.getDy()),</span>
-<span class="fc bfc" id="L482" title="All 2 branches covered.">					tail ? path.getStartPoint() : path.getEndPoint(),</span>
-<span class="fc bfc" id="L483" title="All 2 branches covered.">					tail ? path.getEndPoint() : path.getStartPoint(), path.sample());</span>
-<span class="fc" id="L484">	}</span>
+<span class="fc bfc" id="L487" title="All 2 branches covered.">		if (label.hasPair() == false)</span>
+<span class="fc" id="L488">			return;</span>
+<span class="fc" id="L489">		final UTranslate position = getLabelRectangleTranslate(fieldName);</span>
+<span class="pc bpc" id="L490" title="1 of 2 branches missed.">		if (position != null)</span>
+<span class="fc" id="L491">			drawRoleLabel(ug, label.role, label.quantifier, new XPoint2D(position.getDx(), position.getDy()),</span>
+<span class="fc bfc" id="L492" title="All 2 branches covered.">					tail ? path.getStartPoint() : path.getEndPoint(),</span>
+<span class="fc bfc" id="L493" title="All 2 branches covered.">					tail ? path.getEndPoint() : path.getStartPoint(), path.sample());</span>
+<span class="fc" id="L494">	}</span>
 
 	private static final class EndpointLabel {
 		private final TextBlock quantifier;
 		private final TextBlock role;
 		private final TextBlock text;
 
-<span class="fc" id="L491">		EndpointLabel(TextBlock quantifier, TextBlock role, boolean orthogonal) {</span>
-<span class="fc" id="L492">			this.quantifier = quantifier;</span>
-<span class="fc" id="L493">			this.role = role;</span>
-<span class="fc bfc" id="L494" title="All 4 branches covered.">			if (orthogonal &amp;&amp; hasPair())</span>
-<span class="fc" id="L495">				this.text = TextBlockUtils.mergeTB(quantifier, role, HorizontalAlignment.CENTER);</span>
+<span class="fc" id="L501">		EndpointLabel(TextBlock quantifier, TextBlock role, boolean orthogonal) {</span>
+<span class="fc" id="L502">			this.quantifier = quantifier;</span>
+<span class="fc" id="L503">			this.role = role;</span>
+<span class="fc bfc" id="L504" title="All 4 branches covered.">			if (orthogonal &amp;&amp; hasPair())</span>
+<span class="fc" id="L505">				this.text = TextBlockUtils.mergeTB(quantifier, role, HorizontalAlignment.CENTER);</span>
 			else
-<span class="fc bfc" id="L497" title="All 2 branches covered.">				this.text = quantifier != null ? quantifier : role;</span>
-<span class="fc" id="L498">		}</span>
+<span class="fc bfc" id="L507" title="All 2 branches covered.">				this.text = quantifier != null ? quantifier : role;</span>
+<span class="fc" id="L508">		}</span>
 
 		boolean hasPair() {
-<span class="fc bfc" id="L501" title="All 4 branches covered.">			return quantifier != null &amp;&amp; role != null;</span>
+<span class="fc bfc" id="L511" title="All 4 branches covered.">			return quantifier != null &amp;&amp; role != null;</span>
 		}
 
 		// A route is the orthogonal one, null for an edge that keeps its spline.
 		UTranslate place(OrthogonalLabelPlacement placement, DotPath route, boolean head, XPoint2D end,
 				XPoint2D other, StringBounder stringBounder) {
-<span class="pc bpc" id="L507" title="1 of 2 branches missed.">			if (text == null)</span>
-<span class="nc" id="L508">				return null;</span>
+<span class="pc bpc" id="L517" title="1 of 2 branches missed.">			if (text == null)</span>
+<span class="nc" id="L518">				return null;</span>
 
-<span class="fc" id="L510">			double rowOffset = 0;</span>
-<span class="fc bfc" id="L511" title="All 2 branches covered.">			if (hasPair()) {</span>
+<span class="fc" id="L520">			double rowOffset = 0;</span>
+<span class="fc bfc" id="L521" title="All 2 branches covered.">			if (hasPair()) {</span>
 				// Each row's center is offset from the block's center by
 				// half the height of the other row.
-<span class="fc bfc" id="L514" title="All 2 branches covered.">				final TextBlock adjacentRow = other.y &gt; end.y ? quantifier : role;</span>
-<span class="fc" id="L515">				rowOffset = adjacentRow.calculateDimension(stringBounder).getHeight() / 2;</span>
+<span class="fc bfc" id="L524" title="All 2 branches covered.">				final TextBlock adjacentRow = other.y &gt; end.y ? quantifier : role;</span>
+<span class="fc" id="L525">				rowOffset = adjacentRow.calculateDimension(stringBounder).getHeight() / 2;</span>
 			}
-<span class="fc" id="L517">			final XDimension2D dimension = text.calculateDimension(stringBounder);</span>
-<span class="pc bpc" id="L518" title="1 of 2 branches missed.">			if (route != null)</span>
-<span class="fc" id="L519">				return placement.placeEndpoint(route, head, dimension, rowOffset);</span>
-<span class="nc" id="L520">			return placement.placeEndpoint(end, other, dimension, rowOffset);</span>
+<span class="fc" id="L527">			final XDimension2D dimension = text.calculateDimension(stringBounder);</span>
+<span class="pc bpc" id="L528" title="1 of 2 branches missed.">			if (route != null)</span>
+<span class="fc" id="L529">				return placement.placeEndpoint(route, head, dimension, rowOffset);</span>
+<span class="nc" id="L530">			return placement.placeEndpoint(end, other, dimension, rowOffset);</span>
 		}
 	}
 
 	private Style getStyle() {
-<span class="fc" id="L525">		final StyleQuery query = StyleQueries.ARROW.add(diagramType().getStyleName())</span>
-<span class="fc" id="L526">				.withStereotype(link.getStereotype());</span>
-<span class="fc" id="L527">		return skinParam.getCurrentStyleBuilder().getMergedStyle(query);</span>
+<span class="fc" id="L535">		final StyleQuery query = StyleQueries.ARROW.add(diagramType().getStyleName())</span>
+<span class="fc" id="L536">				.withStereotype(link.getStereotype());</span>
+<span class="fc" id="L537">		return skinParam.getCurrentStyleBuilder().getMergedStyle(query);</span>
 	}
 
 	private UStroke getLineStroke(Style style) {
-<span class="pc bpc" id="L531" title="2 of 4 branches missed.">		if (link.getColors() != null &amp;&amp; link.getColors().getSpecificLineStroke() != null)</span>
-<span class="nc" id="L532">			return link.getColors().getSpecificLineStroke();</span>
+<span class="pc bpc" id="L541" title="2 of 4 branches missed.">		if (link.getColors() != null &amp;&amp; link.getColors().getSpecificLineStroke() != null)</span>
+<span class="nc" id="L542">			return link.getColors().getSpecificLineStroke();</span>
 
-<span class="fc" id="L534">		final LinkType type = link.getType();</span>
-<span class="fc" id="L535">		final UStroke suggested = style.getStroke();</span>
-<span class="pc bpc" id="L536" title="1 of 4 branches missed.">		if (suggested != null &amp;&amp; type.getStyle().isNormal())</span>
-<span class="fc" id="L537">			return type.getStroke3(suggested);</span>
+<span class="fc" id="L544">		final LinkType type = link.getType();</span>
+<span class="fc" id="L545">		final UStroke suggested = style.getStroke();</span>
+<span class="pc bpc" id="L546" title="1 of 4 branches missed.">		if (suggested != null &amp;&amp; type.getStyle().isNormal())</span>
+<span class="fc" id="L547">			return type.getStroke3(suggested);</span>
 
-<span class="fc" id="L539">		return type.getStroke3(skinParam.getThickness(LineParam.arrow, null));</span>
+<span class="fc" id="L549">		return type.getStroke3(skinParam.getThickness(LineParam.arrow, null));</span>
 	}
 
 	// The ends of the edge on the images, as getDisplayedPath draws them.
 	public XPoint2D getStartPoint() {
-<span class="fc" id="L544">		final XPoint2D pt = getLayoutStartPoint();</span>
-<span class="fc" id="L545">		return towardImage(link.getEntity1(), pt).getTranslated(pt);</span>
+<span class="fc" id="L554">		final XPoint2D pt = getLayoutStartPoint();</span>
+<span class="fc" id="L555">		return towardImage(link.getEntity1(), pt).getTranslated(pt);</span>
 	}
 
 	public XPoint2D getEndPoint() {
-<span class="fc" id="L549">		final XPoint2D pt = getLayoutEndPoint();</span>
-<span class="fc" id="L550">		return towardImage(link.getEntity2(), pt).getTranslated(pt);</span>
+<span class="fc" id="L559">		final XPoint2D pt = getLayoutEndPoint();</span>
+<span class="fc" id="L560">		return towardImage(link.getEntity2(), pt).getTranslated(pt);</span>
 	}
 
 	private XPoint2D getLayoutStartPoint() {
-<span class="fc" id="L554">		final XPoint2D pt = getDotPathInternal().getStartPoint();</span>
-<span class="pc bpc" id="L555" title="1 of 2 branches missed.">		return ymirror == null ? pt : ymirror.getMirrored(pt);</span>
+<span class="fc" id="L564">		final XPoint2D pt = getDotPathInternal().getStartPoint();</span>
+<span class="pc bpc" id="L565" title="1 of 2 branches missed.">		return ymirror == null ? pt : ymirror.getMirrored(pt);</span>
 	}
 
 	private XPoint2D getLayoutEndPoint() {
-<span class="fc" id="L559">		final XPoint2D pt = getDotPathInternal().getEndPoint();</span>
-<span class="pc bpc" id="L560" title="1 of 2 branches missed.">		return ymirror == null ? pt : ymirror.getMirrored(pt);</span>
+<span class="fc" id="L569">		final XPoint2D pt = getDotPathInternal().getEndPoint();</span>
+<span class="pc bpc" id="L570" title="1 of 2 branches missed.">		return ymirror == null ? pt : ymirror.getMirrored(pt);</span>
 	}
 
 	// Same rules as SvekEdge. The style of the arrow can give the decorations
 	// their own color, and a transparent one leaves only the line of an arrow.
 	private void drawExtremity(UGraphic ug, Extremity extremity, LinkDecor decor, UStroke stroke, HColor color,
 			HColor headColor) {
-<span class="fc bfc" id="L567" title="All 2 branches covered.">		if (headColor.isTransparent()) {</span>
+<span class="fc bfc" id="L577" title="All 2 branches covered.">		if (headColor.isTransparent()) {</span>
 			// Only arrows get here, see isHidden().
-<span class="fc" id="L569">			((ExtremityArrow) extremity).drawLineIfTransparent(ug.apply(color).apply(stroke.onlyThickness()));</span>
-<span class="fc" id="L570">			return;</span>
+<span class="fc" id="L579">			((ExtremityArrow) extremity).drawLineIfTransparent(ug.apply(color).apply(stroke.onlyThickness()));</span>
+<span class="fc" id="L580">			return;</span>
 		}
 		// Filled decorations take the connector color as their fill.
 		// Hollow ones keep the transparent background of the connector.
-<span class="fc" id="L574">		UGraphic ugHead = ug.apply(headColor).apply(stroke.onlyThickness());</span>
-<span class="fc bfc" id="L575" title="All 2 branches covered.">		if (decor.isFill())</span>
-<span class="fc" id="L576">			ugHead = ugHead.apply(color.bg());</span>
-<span class="fc" id="L577">		extremity.drawU(ugHead);</span>
-<span class="fc" id="L578">	}</span>
+<span class="fc" id="L584">		UGraphic ugHead = ug.apply(headColor).apply(stroke.onlyThickness());</span>
+<span class="fc bfc" id="L585" title="All 2 branches covered.">		if (decor.isFill())</span>
+<span class="fc" id="L586">			ugHead = ugHead.apply(color.bg());</span>
+<span class="fc" id="L587">		extremity.drawU(ugHead);</span>
+<span class="fc" id="L588">	}</span>
 
 	// A transparent decoration other than an arrow paints nothing, so the
 	// connector keeps its full length instead of making room for it.
 	private boolean isHidden(Extremity extremity, HColor headColor) {
-<span class="fc bfc" id="L583" title="All 4 branches covered.">		return headColor.isTransparent() &amp;&amp; extremity instanceof ExtremityArrow == false;</span>
+<span class="fc bfc" id="L593" title="All 4 branches covered.">		return headColor.isTransparent() &amp;&amp; extremity instanceof ExtremityArrow == false;</span>
 	}
 
 	private void printExtremityAtStart(DotPath dotPath, UGraphic ug, UStroke stroke, HColor color,
 			HColor headColor) {
-<span class="fc" id="L588">		final ExtremityFactory extremityFactory2 = link.getType().getDecor2()</span>
-<span class="fc" id="L589">				.getExtremityFactoryComplete(skinParam.getBackgroundColor());</span>
-<span class="fc bfc" id="L590" title="All 2 branches covered.">		if (extremityFactory2 == null)</span>
-<span class="fc" id="L591">			return;</span>
+<span class="fc" id="L598">		final ExtremityFactory extremityFactory2 = link.getType().getDecor2()</span>
+<span class="fc" id="L599">				.getExtremityFactoryComplete(skinParam.getBackgroundColor());</span>
+<span class="fc bfc" id="L600" title="All 2 branches covered.">		if (extremityFactory2 == null)</span>
+<span class="fc" id="L601">			return;</span>
 
-<span class="fc" id="L593">		final XPoint2D p0 = dotPath.getStartPoint();</span>
-<span class="fc" id="L594">		final double startAngle = dotPath.getStartAngle() + Math.PI;</span>
+<span class="fc" id="L603">		final XPoint2D p0 = dotPath.getStartPoint();</span>
+<span class="fc" id="L604">		final double startAngle = dotPath.getStartAngle() + Math.PI;</span>
 
 		try {
-<span class="fc" id="L597">			final Extremity extremity2 = (Extremity) extremityFactory2.createUDrawable(p0, startAngle, null);</span>
-<span class="pc bpc" id="L598" title="1 of 4 branches missed.">			if (extremity2 != null &amp;&amp; isHidden(extremity2, headColor) == false) {</span>
-<span class="pc bpc" id="L599" title="1 of 2 branches missed.">				if (getLinkStrategy() == LinkStrategy.SIMPLEST) {</span>
-<span class="fc" id="L600">					final double decorationLength = decorationLength(dotPath, extremity2, 0);</span>
-<span class="fc" id="L601">					dotPath.moveStartPoint(new UTranslate(decorationLength, 0).rotate(startAngle - Math.PI));</span>
+<span class="fc" id="L607">			final Extremity extremity2 = (Extremity) extremityFactory2.createUDrawable(p0, startAngle, null);</span>
+<span class="pc bpc" id="L608" title="1 of 4 branches missed.">			if (extremity2 != null &amp;&amp; isHidden(extremity2, headColor) == false) {</span>
+<span class="pc bpc" id="L609" title="1 of 2 branches missed.">				if (getLinkStrategy() == LinkStrategy.SIMPLEST) {</span>
+<span class="fc" id="L610">					final double decorationLength = decorationLength(dotPath, extremity2, 0);</span>
+<span class="fc" id="L611">					dotPath.moveStartPoint(new UTranslate(decorationLength, 0).rotate(startAngle - Math.PI));</span>
 				}
-<span class="fc" id="L603">				drawExtremity(ug, extremity2, link.getType().getDecor2(), stroke, color, headColor);</span>
+<span class="fc" id="L613">				drawExtremity(ug, extremity2, link.getType().getDecor2(), stroke, color, headColor);</span>
 			}
 
-<span class="nc" id="L606">		} catch (UnsupportedOperationException e) {</span>
-<span class="nc" id="L607">			e.printStackTrace();</span>
-<span class="nc" id="L608">			System.err.println(&quot;CANNOT DRAW printExtremityAtStart&quot;);</span>
-<span class="fc" id="L609">		}</span>
-<span class="fc" id="L610">	}</span>
+<span class="nc" id="L616">		} catch (UnsupportedOperationException e) {</span>
+<span class="nc" id="L617">			e.printStackTrace();</span>
+<span class="nc" id="L618">			System.err.println(&quot;CANNOT DRAW printExtremityAtStart&quot;);</span>
+<span class="fc" id="L619">		}</span>
+<span class="fc" id="L620">	}</span>
 
 	private void printExtremityAtEnd(DotPath dotPath, UGraphic ug, UStroke stroke, HColor color, HColor headColor) {
-<span class="fc" id="L613">		final ExtremityFactory extremityFactory1 = link.getType().getDecor1()</span>
-<span class="fc" id="L614">				.getExtremityFactoryComplete(skinParam.getBackgroundColor());</span>
-<span class="fc bfc" id="L615" title="All 2 branches covered.">		if (extremityFactory1 == null)</span>
-<span class="fc" id="L616">			return;</span>
+<span class="fc" id="L623">		final ExtremityFactory extremityFactory1 = link.getType().getDecor1()</span>
+<span class="fc" id="L624">				.getExtremityFactoryComplete(skinParam.getBackgroundColor());</span>
+<span class="fc bfc" id="L625" title="All 2 branches covered.">		if (extremityFactory1 == null)</span>
+<span class="fc" id="L626">			return;</span>
 
-<span class="fc" id="L618">		final XPoint2D p0 = dotPath.getEndPoint();</span>
-<span class="fc" id="L619">		final double endAngle = dotPath.getEndAngle();</span>
+<span class="fc" id="L628">		final XPoint2D p0 = dotPath.getEndPoint();</span>
+<span class="fc" id="L629">		final double endAngle = dotPath.getEndAngle();</span>
 
 		try {
-<span class="fc" id="L622">			final Extremity extremity1 = (Extremity) extremityFactory1.createUDrawable(p0, endAngle, null);</span>
-<span class="pc bpc" id="L623" title="1 of 4 branches missed.">			if (extremity1 != null &amp;&amp; isHidden(extremity1, headColor) == false) {</span>
-<span class="pc bpc" id="L624" title="1 of 2 branches missed.">				if (getLinkStrategy() == LinkStrategy.SIMPLEST) {</span>
-<span class="fc" id="L625">					final double decorationLength = decorationLength(dotPath, extremity1, dotPath.getBeziers().size() - 1);</span>
-<span class="fc" id="L626">					dotPath.moveEndPoint(new UTranslate(decorationLength, 0).rotate(endAngle - Math.PI));</span>
+<span class="fc" id="L632">			final Extremity extremity1 = (Extremity) extremityFactory1.createUDrawable(p0, endAngle, null);</span>
+<span class="pc bpc" id="L633" title="1 of 4 branches missed.">			if (extremity1 != null &amp;&amp; isHidden(extremity1, headColor) == false) {</span>
+<span class="pc bpc" id="L634" title="1 of 2 branches missed.">				if (getLinkStrategy() == LinkStrategy.SIMPLEST) {</span>
+<span class="fc" id="L635">					final double decorationLength = decorationLength(dotPath, extremity1, dotPath.getBeziers().size() - 1);</span>
+<span class="fc" id="L636">					dotPath.moveEndPoint(new UTranslate(decorationLength, 0).rotate(endAngle - Math.PI));</span>
 				}
-<span class="fc" id="L628">				drawExtremity(ug, extremity1, link.getType().getDecor1(), stroke, color, headColor);</span>
+<span class="fc" id="L638">				drawExtremity(ug, extremity1, link.getType().getDecor1(), stroke, color, headColor);</span>
 			}
 
-<span class="nc" id="L631">		} catch (UnsupportedOperationException e) {</span>
-<span class="nc" id="L632">			e.printStackTrace();</span>
-<span class="nc" id="L633">			System.err.println(&quot;CANNOT DRAW printExtremityAtEnd&quot;);</span>
-<span class="fc" id="L634">		}</span>
-<span class="fc" id="L635">	}</span>
+<span class="nc" id="L641">		} catch (UnsupportedOperationException e) {</span>
+<span class="nc" id="L642">			e.printStackTrace();</span>
+<span class="nc" id="L643">			System.err.println(&quot;CANNOT DRAW printExtremityAtEnd&quot;);</span>
+<span class="fc" id="L644">		}</span>
+<span class="fc" id="L645">	}</span>
 
 	private double decorationLength(DotPath path, Extremity extremity, int segment) {
-<span class="fc" id="L638">		final double length = extremity.getDecorationLength();</span>
-<span class="fc bfc" id="L639" title="All 2 branches covered.">		if (orthogonalPath == null)</span>
-<span class="fc" id="L640">			return length;</span>
+<span class="fc" id="L648">		final double length = extremity.getDecorationLength();</span>
+<span class="fc bfc" id="L649" title="All 2 branches covered.">		if (orthogonalPath == null)</span>
+<span class="fc" id="L650">			return length;</span>
 		// A decoration can consume the whole last run. Keep the shortened edge on
 		// its original axis instead of moving the endpoint past its nearest bend.
-<span class="fc" id="L643">		final XCubicCurve2D line = path.getBeziers().get(segment);</span>
-<span class="fc" id="L644">		return Math.min(length, Math.max(0, line.getP1().distance(line.getP2()) - 0.01));</span>
+<span class="fc" id="L653">		final XCubicCurve2D line = path.getBeziers().get(segment);</span>
+<span class="fc" id="L654">		return Math.min(length, Math.max(0, line.getP1().distance(line.getP2()) - 0.01));</span>
 	}
 
 //	private void printDebug(UGraphic ug) {
@@ -663,44 +673,44 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 //	}
 
 	private URectangle getLabelURectangle() {
-<span class="nc" id="L666">		final ST_Agedgeinfo_t data = (ST_Agedgeinfo_t) edge.data.castTo(ST_Agedgeinfo_t.class);</span>
-<span class="nc" id="L667">		ST_textlabel_t label = (ST_textlabel_t) data.label;</span>
-<span class="nc bnc" id="L668" title="All 2 branches missed.">		if (label == null)</span>
-<span class="nc" id="L669">			return null;</span>
+<span class="nc" id="L676">		final ST_Agedgeinfo_t data = (ST_Agedgeinfo_t) edge.data.castTo(ST_Agedgeinfo_t.class);</span>
+<span class="nc" id="L677">		ST_textlabel_t label = (ST_textlabel_t) data.label;</span>
+<span class="nc bnc" id="L678" title="All 2 branches missed.">		if (label == null)</span>
+<span class="nc" id="L679">			return null;</span>
 
-<span class="nc" id="L671">		final BoxInfo boxInfo = BoxInfo.fromTextlabel(label);</span>
-<span class="nc" id="L672">		return URectangle.build(boxInfo.getDimension());</span>
+<span class="nc" id="L681">		final BoxInfo boxInfo = BoxInfo.fromTextlabel(label);</span>
+<span class="nc" id="L682">		return URectangle.build(boxInfo.getDimension());</span>
 	}
 
 	private UTranslate getLabelRectangleTranslate(String fieldName) {
 		// final String fieldName = &quot;label&quot;;
-<span class="fc" id="L677">		final ST_Agedgeinfo_t data = (ST_Agedgeinfo_t) edge.data;</span>
-<span class="fc" id="L678">		ST_textlabel_t label = null;</span>
-<span class="fc bfc" id="L679" title="All 2 branches covered.">		if (fieldName.equals(&quot;label&quot;))</span>
-<span class="fc" id="L680">			label = data.label;</span>
-<span class="fc bfc" id="L681" title="All 2 branches covered.">		else if (fieldName.equals(&quot;head_label&quot;))</span>
-<span class="fc" id="L682">			label = data.head_label;</span>
-<span class="pc bpc" id="L683" title="1 of 2 branches missed.">		else if (fieldName.equals(&quot;tail_label&quot;))</span>
-<span class="fc" id="L684">			label = data.tail_label;</span>
+<span class="fc" id="L687">		final ST_Agedgeinfo_t data = (ST_Agedgeinfo_t) edge.data;</span>
+<span class="fc" id="L688">		ST_textlabel_t label = null;</span>
+<span class="fc bfc" id="L689" title="All 2 branches covered.">		if (fieldName.equals(&quot;label&quot;))</span>
+<span class="fc" id="L690">			label = data.label;</span>
+<span class="fc bfc" id="L691" title="All 2 branches covered.">		else if (fieldName.equals(&quot;head_label&quot;))</span>
+<span class="fc" id="L692">			label = data.head_label;</span>
+<span class="pc bpc" id="L693" title="1 of 2 branches missed.">		else if (fieldName.equals(&quot;tail_label&quot;))</span>
+<span class="fc" id="L694">			label = data.tail_label;</span>
 
-<span class="fc bfc" id="L686" title="All 2 branches covered.">		if (label == null)</span>
-<span class="fc" id="L687">			return null;</span>
+<span class="fc bfc" id="L696" title="All 2 branches covered.">		if (label == null)</span>
+<span class="fc" id="L697">			return null;</span>
 
-<span class="fc" id="L689">		final BoxInfo boxInfo = BoxInfo.fromTextlabel(label);</span>
+<span class="fc" id="L699">		final BoxInfo boxInfo = BoxInfo.fromTextlabel(label);</span>
 
 		final UTranslate position;
-<span class="pc bpc" id="L692" title="1 of 2 branches missed.">		if (ymirror == null)</span>
-<span class="nc" id="L693">			position = new UTranslate(boxInfo.getLowerLeft().getX(), boxInfo.getUpperRight().getY());</span>
+<span class="pc bpc" id="L702" title="1 of 2 branches missed.">		if (ymirror == null)</span>
+<span class="nc" id="L703">			position = new UTranslate(boxInfo.getLowerLeft().getX(), boxInfo.getUpperRight().getY());</span>
 		else
-<span class="fc" id="L695">			position = ymirror.getMirrored(UTranslate.point(boxInfo.getLowerLeft()));</span>
+<span class="fc" id="L705">			position = ymirror.getMirrored(UTranslate.point(boxInfo.getLowerLeft()));</span>
 
 		// The layout puts a label at an end of the edge next to the box of the node.
 		// It follows the end where the box is larger than the image.
-<span class="fc bfc" id="L699" title="All 2 branches covered.">		if (label == data.head_label)</span>
-<span class="fc" id="L700">			return position.compose(towardImage(link.getEntity2(), getLayoutEndPoint()));</span>
-<span class="fc bfc" id="L701" title="All 2 branches covered.">		if (label == data.tail_label)</span>
-<span class="fc" id="L702">			return position.compose(towardImage(link.getEntity1(), getLayoutStartPoint()));</span>
-<span class="fc" id="L703">		return position;</span>
+<span class="fc bfc" id="L709" title="All 2 branches covered.">		if (label == data.head_label)</span>
+<span class="fc" id="L710">			return position.compose(towardImage(link.getEntity2(), getLayoutEndPoint()));</span>
+<span class="fc bfc" id="L711" title="All 2 branches covered.">		if (label == data.tail_label)</span>
+<span class="fc" id="L712">			return position.compose(towardImage(link.getEntity1(), getLayoutStartPoint()));</span>
+<span class="fc" id="L713">		return position;</span>
 	}
 
 	// private DotPath dotPath;
@@ -709,78 +719,78 @@ public class SmetanaEdge extends XAbstractEdge implements XEdge, UDrawable {
 //		if (dotPath != null)
 //			return dotPath;
 
-<span class="fc" id="L712">		final ST_Agedgeinfo_t data = (ST_Agedgeinfo_t) edge.data;</span>
-<span class="fc" id="L713">		final ST_splines splines = data.spl;</span>
+<span class="fc" id="L722">		final ST_Agedgeinfo_t data = (ST_Agedgeinfo_t) edge.data;</span>
+<span class="fc" id="L723">		final ST_splines splines = data.spl;</span>
 		// Like Graphviz, the layout can leave an edge without any spline (after
 		// &quot;trouble in init_rank&quot; on graphs with nested clusters): it is not drawn.
-<span class="pc bpc" id="L716" title="2 of 4 branches missed.">		if (splines == null || splines.size == 0)</span>
-<span class="nc" id="L717">			return null;</span>
+<span class="pc bpc" id="L726" title="2 of 4 branches missed.">		if (splines == null || splines.size == 0)</span>
+<span class="nc" id="L727">			return null;</span>
 
-<span class="fc" id="L719">		DotPath dotPath = new DotPath();</span>
-<span class="fc" id="L720">		final ST_bezier beziers = (ST_bezier) splines.list.get__(0);</span>
-<span class="fc" id="L721">		final XPoint2D pt1 = getPoint(splines, 0);</span>
-<span class="fc" id="L722">		final XPoint2D pt2 = getPoint(splines, 1);</span>
-<span class="fc" id="L723">		final XPoint2D pt3 = getPoint(splines, 2);</span>
-<span class="fc" id="L724">		final XPoint2D pt4 = getPoint(splines, 3);</span>
-<span class="fc" id="L725">		dotPath = dotPath.addCurve(pt1, pt2, pt3, pt4);</span>
-<span class="fc" id="L726">		final int n = beziers.size;</span>
-<span class="fc bfc" id="L727" title="All 2 branches covered.">		for (int i = 4; i &lt; n; i += 3) {</span>
-<span class="fc" id="L728">			final XPoint2D ppt2 = getPoint(splines, i);</span>
-<span class="fc" id="L729">			final XPoint2D ppt3 = getPoint(splines, i + 1);</span>
-<span class="fc" id="L730">			final XPoint2D ppt4 = getPoint(splines, i + 2);</span>
-<span class="fc" id="L731">			dotPath = dotPath.addCurve(ppt2, ppt3, ppt4);</span>
+<span class="fc" id="L729">		DotPath dotPath = new DotPath();</span>
+<span class="fc" id="L730">		final ST_bezier beziers = (ST_bezier) splines.list.get__(0);</span>
+<span class="fc" id="L731">		final XPoint2D pt1 = getPoint(splines, 0);</span>
+<span class="fc" id="L732">		final XPoint2D pt2 = getPoint(splines, 1);</span>
+<span class="fc" id="L733">		final XPoint2D pt3 = getPoint(splines, 2);</span>
+<span class="fc" id="L734">		final XPoint2D pt4 = getPoint(splines, 3);</span>
+<span class="fc" id="L735">		dotPath = dotPath.addCurve(pt1, pt2, pt3, pt4);</span>
+<span class="fc" id="L736">		final int n = beziers.size;</span>
+<span class="fc bfc" id="L737" title="All 2 branches covered.">		for (int i = 4; i &lt; n; i += 3) {</span>
+<span class="fc" id="L738">			final XPoint2D ppt2 = getPoint(splines, i);</span>
+<span class="fc" id="L739">			final XPoint2D ppt3 = getPoint(splines, i + 1);</span>
+<span class="fc" id="L740">			final XPoint2D ppt4 = getPoint(splines, i + 2);</span>
+<span class="fc" id="L741">			dotPath = dotPath.addCurve(ppt2, ppt3, ppt4);</span>
 		}
 
-<span class="fc" id="L734">		return dotPath;</span>
+<span class="fc" id="L744">		return dotPath;</span>
 	}
 
 	private XPoint2D getPoint(ST_splines splines, int i) {
-<span class="fc" id="L738">		final ST_bezier beziers = (ST_bezier) splines.list.get__(0);</span>
-<span class="fc" id="L739">		final ST_pointf pt = beziers.list.get__(i);</span>
-<span class="fc" id="L740">		return new XPoint2D(pt.x, pt.y);</span>
+<span class="fc" id="L748">		final ST_bezier beziers = (ST_bezier) splines.list.get__(0);</span>
+<span class="fc" id="L749">		final ST_pointf pt = beziers.list.get__(i);</span>
+<span class="fc" id="L750">		return new XPoint2D(pt.x, pt.y);</span>
 	}
 
 	/**
 	 * The areas of the two nodes of the link, when they are already placed.
 	 */
 	private List&lt;RectangleArea&gt; getNodeAreas() {
-<span class="fc" id="L747">		final List&lt;RectangleArea&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L748" title="All 2 branches covered.">		for (Entity entity : new Entity[] { link.getEntity1(), link.getEntity2() }) {</span>
-<span class="fc" id="L749">			final SvekNode node = bibliotekon.getNode(entity);</span>
-<span class="pc bpc" id="L750" title="1 of 2 branches missed.">			if (node != null)</span>
-<span class="fc" id="L751">				result.add(node.getRectangleArea());</span>
+<span class="fc" id="L757">		final List&lt;RectangleArea&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L758" title="All 2 branches covered.">		for (Entity entity : new Entity[] { link.getEntity1(), link.getEntity2() }) {</span>
+<span class="fc" id="L759">			final SvekNode node = bibliotekon.getNode(entity);</span>
+<span class="pc bpc" id="L760" title="1 of 2 branches missed.">			if (node != null)</span>
+<span class="fc" id="L761">				result.add(node.getRectangleArea());</span>
 		}
-<span class="fc" id="L753">		return result;</span>
+<span class="fc" id="L763">		return result;</span>
 	}
 
 	private void drawRoleLabel(UGraphic ug, TextBlock role, TextBlock quantifier,
 			XPoint2D quantifierPos, XPoint2D thisEndpoint, XPoint2D otherEndpoint, Set&lt;XPoint2D&gt; pathSamples) {
-<span class="fc" id="L758">		final StringBounder stringBounder = ug.getStringBounder();</span>
-<span class="fc" id="L759">		final XPoint2D pos = RoleLabels.getPosition(quantifier.calculateDimension(stringBounder),</span>
-<span class="fc" id="L760">				role.calculateDimension(stringBounder), quantifierPos, thisEndpoint, otherEndpoint, pathSamples,</span>
-<span class="fc" id="L761">				getNodeAreas());</span>
-<span class="fc" id="L762">		role.drawU(ug.apply(new UTranslate(pos.getX(), pos.getY())));</span>
-<span class="fc" id="L763">	}</span>
+<span class="fc" id="L768">		final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L769">		final XPoint2D pos = RoleLabels.getPosition(quantifier.calculateDimension(stringBounder),</span>
+<span class="fc" id="L770">				role.calculateDimension(stringBounder), quantifierPos, thisEndpoint, otherEndpoint, pathSamples,</span>
+<span class="fc" id="L771">				getNodeAreas());</span>
+<span class="fc" id="L772">		role.drawU(ug.apply(new UTranslate(pos.getX(), pos.getY())));</span>
+<span class="fc" id="L773">	}</span>
 
 	@Override
 	public void moveDelta(double deltaX, double deltaY) {
-<span class="nc" id="L767">		throw new UnsupportedOperationException(&quot;refactor in progress&quot;);</span>
+<span class="nc" id="L777">		throw new UnsupportedOperationException(&quot;refactor in progress&quot;);</span>
 		
 	}
 
 	@Override
 	public boolean isHidden() {
-<span class="nc" id="L773">		throw new UnsupportedOperationException(&quot;refactor in progress&quot;);</span>
+<span class="nc" id="L783">		throw new UnsupportedOperationException(&quot;refactor in progress&quot;);</span>
 	}
 
 	@Override
 	public Direction getArrowDirection() {
-<span class="nc" id="L778">		throw new UnsupportedOperationException(&quot;refactor in progress&quot;);</span>
+<span class="nc" id="L788">		throw new UnsupportedOperationException(&quot;refactor in progress&quot;);</span>
 	}
 
 	@Override
 	public double getArrowDirectionInRadian() {
-<span class="nc" id="L783">		throw new UnsupportedOperationException(&quot;refactor in progress&quot;);</span>
+<span class="nc" id="L793">		throw new UnsupportedOperationException(&quot;refactor in progress&quot;);</span>
 	}
 
 }

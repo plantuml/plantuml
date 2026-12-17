@@ -292,71 +292,86 @@ public class Cluster implements Moveable {
 <span class="fc" id="L292">		return rectangleArea;</span>
 	}
 
+	/**
+	 * The frame without its header: where a link from a node inside the cluster to
+	 * the cluster itself stops, so that its arrow does not run over the title.
+	 */
+	public RectangleArea getBodyArea(StringBounder stringBounder) {
+<span class="pc bpc" id="L300" title="1 of 2 branches missed.">		if (rectangleArea == null)</span>
+<span class="nc" id="L301">			return null;</span>
+
+<span class="fc" id="L303">		final double header = getHeaderHeight(stringBounder);</span>
+<span class="pc bpc" id="L304" title="2 of 4 branches missed.">		if (header &lt;= 0 || header &gt;= rectangleArea.getHeight())</span>
+<span class="nc" id="L305">			return rectangleArea;</span>
+
+<span class="fc" id="L307">		return rectangleArea.addMinY(header);</span>
+	}
+
 	public void setTitlePosition(XPoint2D pos) {
-<span class="fc" id="L296">		this.xyTitle = pos;</span>
-<span class="fc" id="L297">	}</span>
+<span class="fc" id="L311">		this.xyTitle = pos;</span>
+<span class="fc" id="L312">	}</span>
 
 	public void setNoteTopPosition(XPoint2D pos) {
-<span class="nc" id="L300">		this.xyNoteTop = pos;</span>
-<span class="nc" id="L301">	}</span>
+<span class="nc" id="L315">		this.xyNoteTop = pos;</span>
+<span class="nc" id="L316">	}</span>
 
 	public void setNoteBottomPosition(XPoint2D pos) {
-<span class="nc" id="L304">		this.xyNoteBottom = pos;</span>
-<span class="nc" id="L305">	}</span>
+<span class="nc" id="L319">		this.xyNoteBottom = pos;</span>
+<span class="nc" id="L320">	}</span>
 
 	static public StyleQuery getDefaultStyleDefinition(SName diagramStyleName, USymbol symbol,
 			GroupType groupType) {
-<span class="fc bfc" id="L309" title="All 2 branches covered.">		if (diagramStyleName == SName.stateDiagram)</span>
-<span class="fc" id="L310">			return StyleQueries.STATEDIAG_STATE_GROUP;</span>
-<span class="fc bfc" id="L311" title="All 2 branches covered.">		if (symbol != null)</span>
-<span class="fc" id="L312">			return StyleQueries.GROUP.add(diagramStyleName).addSNames(symbol.getSNames());</span>
-<span class="pc bpc" id="L313" title="1 of 2 branches missed.">		if (groupType == GroupType.PACKAGE)</span>
-<span class="fc" id="L314">			return StyleQueries.PACKAGE_GROUP.add(diagramStyleName);</span>
+<span class="fc bfc" id="L324" title="All 2 branches covered.">		if (diagramStyleName == SName.stateDiagram)</span>
+<span class="fc" id="L325">			return StyleQueries.STATEDIAG_STATE_GROUP;</span>
+<span class="fc bfc" id="L326" title="All 2 branches covered.">		if (symbol != null)</span>
+<span class="fc" id="L327">			return StyleQueries.GROUP.add(diagramStyleName).addSNames(symbol.getSNames());</span>
+<span class="pc bpc" id="L328" title="1 of 2 branches missed.">		if (groupType == GroupType.PACKAGE)</span>
+<span class="fc" id="L329">			return StyleQueries.PACKAGE_GROUP.add(diagramStyleName);</span>
 
-<span class="nc" id="L316">		return StyleQueries.GROUP.add(diagramStyleName);</span>
+<span class="nc" id="L331">		return StyleQueries.GROUP.add(diagramStyleName);</span>
 	}
 
 	public void drawU(UGraphic ug) {
-<span class="fc bfc" id="L320" title="All 2 branches covered.">		if (group.isHidden())</span>
-<span class="fc" id="L321">			return;</span>
+<span class="fc bfc" id="L335" title="All 2 branches covered.">		if (group.isHidden())</span>
+<span class="fc" id="L336">			return;</span>
 
-<span class="pc bpc" id="L323" title="1 of 2 branches missed.">		if (diagram.getPragma().isTrue(PragmaKey.KERMOR)) {</span>
-<span class="nc bnc" id="L324" title="All 2 branches missed.">			if (xyNoteTop != null)</span>
-<span class="nc" id="L325">				getCucaNote(Position.TOP).drawU(ug.apply(UTranslate.point(xyNoteTop)));</span>
-<span class="nc bnc" id="L326" title="All 2 branches missed.">			if (xyNoteBottom != null)</span>
-<span class="nc" id="L327">				getCucaNote(Position.BOTTOM).drawU(ug.apply(UTranslate.point(xyNoteBottom)));</span>
+<span class="pc bpc" id="L338" title="1 of 2 branches missed.">		if (diagram.getPragma().isTrue(PragmaKey.KERMOR)) {</span>
+<span class="nc bnc" id="L339" title="All 2 branches missed.">			if (xyNoteTop != null)</span>
+<span class="nc" id="L340">				getCucaNote(Position.TOP).drawU(ug.apply(UTranslate.point(xyNoteTop)));</span>
+<span class="nc bnc" id="L341" title="All 2 branches missed.">			if (xyNoteBottom != null)</span>
+<span class="nc" id="L342">				getCucaNote(Position.BOTTOM).drawU(ug.apply(UTranslate.point(xyNoteBottom)));</span>
 		}
 
-<span class="fc" id="L330">		final String fullName = group.getName();</span>
-<span class="pc bpc" id="L331" title="1 of 2 branches missed.">		if (fullName.startsWith(&quot;##&quot;) == false)</span>
-<span class="fc" id="L332">			ug.draw(new UComment(&quot;cluster &quot; + fullName));</span>
+<span class="fc" id="L345">		final String fullName = group.getName();</span>
+<span class="pc bpc" id="L346" title="1 of 2 branches missed.">		if (fullName.startsWith(&quot;##&quot;) == false)</span>
+<span class="fc" id="L347">			ug.draw(new UComment(&quot;cluster &quot; + fullName));</span>
 
 		// ug.startGroup(Collections.singletonMap(UGroupType.ID, &quot;cluster_&quot; +
 		// fullName));
 
-<span class="fc" id="L337">		final UGroup uGroup = new UGroup(group.getLocation());</span>
-<span class="fc" id="L338">		uGroup.put(UGroupType.CLASS, &quot;cluster&quot;);</span>
-<span class="fc" id="L339">		uGroup.put(UGroupType.ID, &quot;cluster_&quot; + fullName);</span>
-<span class="fc" id="L340">		uGroup.put(UGroupType.DATA_ENTITY, group.getName());</span>
-<span class="fc" id="L341">		uGroup.put(UGroupType.DATA_UID, group.getUid());</span>
-<span class="fc" id="L342">		uGroup.put(UGroupType.DATA_QUALIFIED_NAME, group.getQuark().getQualifiedName());</span>
-<span class="fc" id="L343">		ug.startGroup(uGroup);</span>
+<span class="fc" id="L352">		final UGroup uGroup = new UGroup(group.getLocation());</span>
+<span class="fc" id="L353">		uGroup.put(UGroupType.CLASS, &quot;cluster&quot;);</span>
+<span class="fc" id="L354">		uGroup.put(UGroupType.ID, &quot;cluster_&quot; + fullName);</span>
+<span class="fc" id="L355">		uGroup.put(UGroupType.DATA_ENTITY, group.getName());</span>
+<span class="fc" id="L356">		uGroup.put(UGroupType.DATA_UID, group.getUid());</span>
+<span class="fc" id="L357">		uGroup.put(UGroupType.DATA_QUALIFIED_NAME, group.getQuark().getQualifiedName());</span>
+<span class="fc" id="L358">		ug.startGroup(uGroup);</span>
 
-<span class="fc" id="L345">		final Url url = group.getUrl99();</span>
-<span class="pc bpc" id="L346" title="1 of 2 branches missed.">		if (url != null)</span>
-<span class="nc" id="L347">			ug.startUrl(url);</span>
+<span class="fc" id="L360">		final Url url = group.getUrl99();</span>
+<span class="pc bpc" id="L361" title="1 of 2 branches missed.">		if (url != null)</span>
+<span class="nc" id="L362">			ug.startUrl(url);</span>
 
 		try {
-<span class="fc" id="L350">			fitToEntryExitPoints(ug.getStringBounder());</span>
-<span class="fc" id="L351">			drawFrameAndHeader(ug, UnaryOperator.identity());</span>
-<span class="nc" id="L352">		} catch (Exception e) {</span>
-<span class="nc" id="L353">			e.printStackTrace();</span>
+<span class="fc" id="L365">			fitToEntryExitPoints(ug.getStringBounder());</span>
+<span class="fc" id="L366">			drawFrameAndHeader(ug, UnaryOperator.identity());</span>
+<span class="nc" id="L367">		} catch (Exception e) {</span>
+<span class="nc" id="L368">			e.printStackTrace();</span>
 		} finally {
-<span class="pc bpc" id="L355" title="1 of 2 branches missed.">			if (url != null)</span>
-<span class="nc" id="L356">				ug.closeUrl();</span>
-<span class="fc" id="L357">			ug.closeGroup();</span>
+<span class="pc bpc" id="L370" title="1 of 2 branches missed.">			if (url != null)</span>
+<span class="nc" id="L371">				ug.closeUrl();</span>
+<span class="fc" id="L372">			ug.closeGroup();</span>
 		}
-<span class="fc" id="L359">	}</span>
+<span class="fc" id="L374">	}</span>
 
 	/**
 	 * Draws the frame and the header of the cluster. This is the only place that
@@ -366,75 +381,75 @@ public class Cluster implements Moveable {
 	 * getHeaderAreas() measure exactly what drawU() paints.
 	 */
 	private void drawFrameAndHeader(UGraphic ug, UnaryOperator&lt;TextBlock&gt; header) {
-<span class="fc" id="L369">		final DiagramType diagramType = diagram.getDiagramType();</span>
-<span class="fc" id="L370">		final Style style = getStyle();</span>
-<span class="fc" id="L371">		final double shadowing = style.getShadowing();</span>
+<span class="fc" id="L384">		final DiagramType diagramType = diagram.getDiagramType();</span>
+<span class="fc" id="L385">		final Style style = getStyle();</span>
+<span class="fc" id="L386">		final double shadowing = style.getShadowing();</span>
 		HColor borderColor;
-<span class="fc bfc" id="L373" title="All 2 branches covered.">		if (group.getColors().getColor(ColorType.LINE) != null)</span>
-<span class="fc" id="L374">			borderColor = group.getColors().getColor(ColorType.LINE);</span>
+<span class="fc bfc" id="L388" title="All 2 branches covered.">		if (group.getColors().getColor(ColorType.LINE) != null)</span>
+<span class="fc" id="L389">			borderColor = group.getColors().getColor(ColorType.LINE);</span>
 		else
-<span class="fc" id="L376">			borderColor = style.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());</span>
-<span class="fc" id="L377">		double rounded = style.value(PName.RoundCorner).asDouble();</span>
+<span class="fc" id="L391">			borderColor = style.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L392">		double rounded = style.value(PName.RoundCorner).asDouble();</span>
 
-<span class="pc bpc" id="L379" title="1 of 2 branches missed.">		if (skinParam.strictUmlStyle())</span>
-<span class="nc" id="L380">			rounded = 0;</span>
+<span class="pc bpc" id="L394" title="1 of 2 branches missed.">		if (skinParam.strictUmlStyle())</span>
+<span class="nc" id="L395">			rounded = 0;</span>
 
-<span class="fc" id="L382">		final double diagonalCorner = style.value(PName.DiagonalCorner).asDouble();</span>
+<span class="fc" id="L397">		final double diagonalCorner = style.value(PName.DiagonalCorner).asDouble();</span>
 
-<span class="fc" id="L384">		final TextBlock title = header.apply(clusterHeader.getTitle());</span>
-<span class="pc bpc" id="L385" title="1 of 2 branches missed.">		if (skinParam.useSwimlanes(diagramType)) {</span>
-<span class="nc" id="L386">			drawSwinLinesState(ug, borderColor, title);</span>
-<span class="nc" id="L387">			return;</span>
+<span class="fc" id="L399">		final TextBlock title = header.apply(clusterHeader.getTitle());</span>
+<span class="pc bpc" id="L400" title="1 of 2 branches missed.">		if (skinParam.useSwimlanes(diagramType)) {</span>
+<span class="nc" id="L401">			drawSwinLinesState(ug, borderColor, title);</span>
+<span class="nc" id="L402">			return;</span>
 		}
-<span class="fc bfc" id="L389" title="All 2 branches covered.">		final boolean isState = diagramType == DiagramType.STATE;</span>
+<span class="fc bfc" id="L404" title="All 2 branches covered.">		final boolean isState = diagramType == DiagramType.STATE;</span>
 
-<span class="pc bpc" id="L391" title="1 of 4 branches missed.">		if (isState &amp;&amp; group.getUSymbol() == null) {</span>
-<span class="fc" id="L392">			drawUState(ug, rounded, shadowing, title, header.apply(group.getStateDescription(skinParam)));</span>
-<span class="fc" id="L393">			return;</span>
+<span class="pc bpc" id="L406" title="1 of 4 branches missed.">		if (isState &amp;&amp; group.getUSymbol() == null) {</span>
+<span class="fc" id="L407">			drawUState(ug, rounded, shadowing, title, header.apply(group.getStateDescription(skinParam)));</span>
+<span class="fc" id="L408">			return;</span>
 		}
-<span class="fc" id="L395">		PackageStyle packageStyle = group.getPackageStyle();</span>
-<span class="pc bpc" id="L396" title="1 of 2 branches missed.">		if (packageStyle == null)</span>
-<span class="fc" id="L397">			packageStyle = skinParam.packageStyle();</span>
+<span class="fc" id="L410">		PackageStyle packageStyle = group.getPackageStyle();</span>
+<span class="pc bpc" id="L411" title="1 of 2 branches missed.">		if (packageStyle == null)</span>
+<span class="fc" id="L412">			packageStyle = skinParam.packageStyle();</span>
 
-<span class="fc" id="L399">		final UStroke stroke = getStrokeInternal(group, style);</span>
+<span class="fc" id="L414">		final UStroke stroke = getStrokeInternal(group, style);</span>
 
-<span class="fc" id="L401">		HColor backColor = getBackColor(style);</span>
-<span class="fc" id="L402">		backColor = getBackColor(backColor, group.getStereotype(), diagramType.getStyleName(), group.getUSymbol(),</span>
-<span class="fc" id="L403">				skinParam.getCurrentStyleBuilder(), skinParam.getIHtmlColorSet(), group.getGroupType());</span>
+<span class="fc" id="L416">		HColor backColor = getBackColor(style);</span>
+<span class="fc" id="L417">		backColor = getBackColor(backColor, group.getStereotype(), diagramType.getStyleName(), group.getUSymbol(),</span>
+<span class="fc" id="L418">				skinParam.getCurrentStyleBuilder(), skinParam.getIHtmlColorSet(), group.getGroupType());</span>
 
-<span class="fc" id="L405">		final ClusterDecoration decoration = new ClusterDecoration(packageStyle, group.getUSymbol(), title,</span>
-<span class="fc" id="L406">				header.apply(clusterHeader.getStereo()), rectangleArea, stroke);</span>
+<span class="fc" id="L420">		final ClusterDecoration decoration = new ClusterDecoration(packageStyle, group.getUSymbol(), title,</span>
+<span class="fc" id="L421">				header.apply(clusterHeader.getStereo()), rectangleArea, stroke);</span>
 //		final HorizontalAlignment horizontalAlignment = skinParam
 //		.getHorizontalAlignment(AlignmentParam.packageTitleAlignment, null, false, null);
-<span class="fc" id="L409">		final HorizontalAlignment horizontalAlignment = clusterHeader.getTitleHorizontalAlignment();</span>
+<span class="fc" id="L424">		final HorizontalAlignment horizontalAlignment = clusterHeader.getTitleHorizontalAlignment();</span>
 
-<span class="fc" id="L411">		decoration.drawU(ug, backColor, borderColor, shadowing, rounded, horizontalAlignment,</span>
-<span class="fc" id="L412">				skinParam.getStereotypeAlignment(), diagonalCorner);</span>
-<span class="fc" id="L413">	}</span>
+<span class="fc" id="L426">		decoration.drawU(ug, backColor, borderColor, shadowing, rounded, horizontalAlignment,</span>
+<span class="fc" id="L427">				skinParam.getStereotypeAlignment(), diagonalCorner);</span>
+<span class="fc" id="L428">	}</span>
 
 	private Style getStyle() {
-<span class="fc" id="L416">		final DiagramType diagramType = diagram.getDiagramType();</span>
-<span class="fc bfc" id="L417" title="All 2 branches covered.">		final USymbol uSymbol = group.getUSymbol() == null ? USymbols.PACKAGE : group.getUSymbol();</span>
-<span class="fc" id="L418">		final Style style = skinParam.getCurrentStyleBuilder().getMergedStyle(getDefaultStyleDefinition(</span>
-<span class="fc" id="L419">				diagramType.getStyleName(), uSymbol, group.getGroupType()).withStereotype(group.getStereotype()));</span>
-<span class="fc" id="L420">		return style;</span>
+<span class="fc" id="L431">		final DiagramType diagramType = diagram.getDiagramType();</span>
+<span class="fc bfc" id="L432" title="All 2 branches covered.">		final USymbol uSymbol = group.getUSymbol() == null ? USymbols.PACKAGE : group.getUSymbol();</span>
+<span class="fc" id="L433">		final Style style = skinParam.getCurrentStyleBuilder().getMergedStyle(getDefaultStyleDefinition(</span>
+<span class="fc" id="L434">				diagramType.getStyleName(), uSymbol, group.getGroupType()).withStereotype(group.getStereotype()));</span>
+<span class="fc" id="L435">		return style;</span>
 	}
 
 	EntityImageNoteLink getCucaNote(Position position) {
-<span class="nc" id="L424">		final List&lt;CucaNote&gt; notes = getGroup().getNotes(position);</span>
-<span class="nc bnc" id="L425" title="All 2 branches missed.">		if (notes.size() == 0)</span>
-<span class="nc" id="L426">			return null;</span>
-<span class="nc" id="L427">		final CucaNote note = notes.get(0);</span>
-<span class="nc" id="L428">		return new EntityImageNoteLink(note.getDisplay(), note.getColors(), skinParam,</span>
-<span class="nc" id="L429">				skinParam.getCurrentStyleBuilder());</span>
+<span class="nc" id="L439">		final List&lt;CucaNote&gt; notes = getGroup().getNotes(position);</span>
+<span class="nc bnc" id="L440" title="All 2 branches missed.">		if (notes.size() == 0)</span>
+<span class="nc" id="L441">			return null;</span>
+<span class="nc" id="L442">		final CucaNote note = notes.get(0);</span>
+<span class="nc" id="L443">		return new EntityImageNoteLink(note.getDisplay(), note.getColors(), skinParam,</span>
+<span class="nc" id="L444">				skinParam.getCurrentStyleBuilder());</span>
 	}
 
 	static public UStroke getStrokeInternal(Entity group, Style style) {
-<span class="fc" id="L433">		final Colors colors = group.getColors();</span>
-<span class="fc bfc" id="L434" title="All 2 branches covered.">		if (colors.getSpecificLineStroke() != null)</span>
-<span class="fc" id="L435">			return colors.getSpecificLineStroke();</span>
+<span class="fc" id="L448">		final Colors colors = group.getColors();</span>
+<span class="fc bfc" id="L449" title="All 2 branches covered.">		if (colors.getSpecificLineStroke() != null)</span>
+<span class="fc" id="L450">			return colors.getSpecificLineStroke();</span>
 
-<span class="fc" id="L437">		return style.getStroke();</span>
+<span class="fc" id="L452">		return style.getStroke();</span>
 	}
 
 	/**
@@ -443,128 +458,128 @@ public class Cluster implements Moveable {
 	 * anything is drawn can ask for it here.
 	 */
 	public void fitToEntryExitPoints(StringBounder stringBounder) {
-<span class="fc bfc" id="L446" title="All 2 branches covered.">		if (entityPositionsExceptNormal().size() &gt; 0)</span>
-<span class="fc" id="L447">			manageEntryExitPoint(stringBounder);</span>
-<span class="fc" id="L448">	}</span>
+<span class="fc bfc" id="L461" title="All 2 branches covered.">		if (entityPositionsExceptNormal().size() &gt; 0)</span>
+<span class="fc" id="L462">			manageEntryExitPoint(stringBounder);</span>
+<span class="fc" id="L463">	}</span>
 
 	void manageEntryExitPoint(StringBounder stringBounder) {
-<span class="fc" id="L451">		final Collection&lt;RectangleArea&gt; insides = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L452">		final List&lt;XPoint2D&gt; points = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L453" title="All 2 branches covered.">		for (SvekNode sh : nodes)</span>
-<span class="fc bfc" id="L454" title="All 2 branches covered.">			if (isNormalPosition(sh))</span>
-<span class="fc" id="L455">				insides.add(sh.getRectangleArea());</span>
+<span class="fc" id="L466">		final Collection&lt;RectangleArea&gt; insides = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L467">		final List&lt;XPoint2D&gt; points = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L468" title="All 2 branches covered.">		for (SvekNode sh : nodes)</span>
+<span class="fc bfc" id="L469" title="All 2 branches covered.">			if (isNormalPosition(sh))</span>
+<span class="fc" id="L470">				insides.add(sh.getRectangleArea());</span>
 			else
-<span class="fc" id="L457">				points.add(sh.getRectangleArea().getPointCenter());</span>
+<span class="fc" id="L472">				points.add(sh.getRectangleArea().getPointCenter());</span>
 
-<span class="fc bfc" id="L459" title="All 2 branches covered.">		for (Cluster in : children)</span>
-<span class="fc bfc" id="L460" title="All 2 branches covered.">			if (in.getRectangleArea() == null)</span>
-<span class="fc" id="L461">				System.err.println(&quot;Frontier null for &quot; + in);</span>
+<span class="fc bfc" id="L474" title="All 2 branches covered.">		for (Cluster in : children)</span>
+<span class="fc bfc" id="L475" title="All 2 branches covered.">			if (in.getRectangleArea() == null)</span>
+<span class="fc" id="L476">				System.err.println(&quot;Frontier null for &quot; + in);</span>
 			else
-<span class="fc" id="L463">				insides.add(in.getRectangleArea());</span>
+<span class="fc" id="L478">				insides.add(in.getRectangleArea());</span>
 
-<span class="fc" id="L465">		final FrontierCalculator frontierCalculator = new FrontierCalculator(getRectangleArea(), insides, points,</span>
-<span class="fc" id="L466">				skinParam.getRankdir());</span>
-<span class="pc bpc" id="L467" title="2 of 4 branches missed.">		if (getTitleAndAttributeWidth() &gt; 0 &amp;&amp; getTitleAndAttributeHeight() &gt; 0) {</span>
-<span class="fc" id="L468">			final CompositeStatePadding padding = CompositeStatePadding.ofCluster(group);</span>
-<span class="pc bpc" id="L469" title="1 of 2 branches missed.">			if (padding.isPadded())</span>
-<span class="nc" id="L470">				frontierCalculator.ensureMinWidth(padding.getClusterWidth(getTitleAndAttributeWidth()));</span>
+<span class="fc" id="L480">		final FrontierCalculator frontierCalculator = new FrontierCalculator(getRectangleArea(), insides, points,</span>
+<span class="fc" id="L481">				skinParam.getRankdir());</span>
+<span class="pc bpc" id="L482" title="2 of 4 branches missed.">		if (getTitleAndAttributeWidth() &gt; 0 &amp;&amp; getTitleAndAttributeHeight() &gt; 0) {</span>
+<span class="fc" id="L483">			final CompositeStatePadding padding = CompositeStatePadding.ofCluster(group);</span>
+<span class="pc bpc" id="L484" title="1 of 2 branches missed.">			if (padding.isPadded())</span>
+<span class="nc" id="L485">				frontierCalculator.ensureMinWidth(padding.getClusterWidth(getTitleAndAttributeWidth()));</span>
 			else
-<span class="fc" id="L472">				frontierCalculator.ensureMinWidth(getTitleAndAttributeWidth() + 10);</span>
+<span class="fc" id="L487">				frontierCalculator.ensureMinWidth(getTitleAndAttributeWidth() + 10);</span>
 		}
 
-<span class="fc" id="L475">		this.rectangleArea = frontierCalculator.getSuggestedPosition();</span>
+<span class="fc" id="L490">		this.rectangleArea = frontierCalculator.getSuggestedPosition();</span>
 
-<span class="fc" id="L477">		final double widthTitle = clusterHeader.getTitle().calculateDimension(stringBounder).getWidth();</span>
-<span class="fc" id="L478">		final double minX = rectangleArea.getMinX();</span>
-<span class="fc" id="L479">		final double minY = rectangleArea.getMinY();</span>
-<span class="fc" id="L480">		this.xyTitle = new XPoint2D(minX + ((rectangleArea.getWidth() - widthTitle) / 2), minY + IEntityImage.MARGIN);</span>
-<span class="fc" id="L481">	}</span>
+<span class="fc" id="L492">		final double widthTitle = clusterHeader.getTitle().calculateDimension(stringBounder).getWidth();</span>
+<span class="fc" id="L493">		final double minX = rectangleArea.getMinX();</span>
+<span class="fc" id="L494">		final double minY = rectangleArea.getMinY();</span>
+<span class="fc" id="L495">		this.xyTitle = new XPoint2D(minX + ((rectangleArea.getWidth() - widthTitle) / 2), minY + IEntityImage.MARGIN);</span>
+<span class="fc" id="L496">	}</span>
 
 	private void drawSwinLinesState(UGraphic ug, HColor borderColor, TextBlock title) {
-<span class="nc bnc" id="L484" title="All 2 branches missed.">		if (xyTitle != null)</span>
-<span class="nc" id="L485">			title.drawU(ug.apply(UTranslate.dx(xyTitle.x)));</span>
+<span class="nc bnc" id="L499" title="All 2 branches missed.">		if (xyTitle != null)</span>
+<span class="nc" id="L500">			title.drawU(ug.apply(UTranslate.dx(xyTitle.x)));</span>
 
-<span class="nc" id="L487">		final ULine line = ULine.vline(rectangleArea.getHeight());</span>
-<span class="nc" id="L488">		ug = ug.apply(borderColor);</span>
-<span class="nc" id="L489">		ug.apply(UTranslate.dx(rectangleArea.getMinX())).draw(line);</span>
-<span class="nc" id="L490">		ug.apply(UTranslate.dx(rectangleArea.getMaxX())).draw(line);</span>
+<span class="nc" id="L502">		final ULine line = ULine.vline(rectangleArea.getHeight());</span>
+<span class="nc" id="L503">		ug = ug.apply(borderColor);</span>
+<span class="nc" id="L504">		ug.apply(UTranslate.dx(rectangleArea.getMinX())).draw(line);</span>
+<span class="nc" id="L505">		ug.apply(UTranslate.dx(rectangleArea.getMaxX())).draw(line);</span>
 
-<span class="nc" id="L492">	}</span>
+<span class="nc" id="L507">	}</span>
 
 	// GroupPngMakerState
 
 	private void drawUState(UGraphic ug, double rounded, double shadowing, TextBlock title, TextBlock attribute) {
 
-<span class="fc" id="L498">		HColor borderColor = group.getColors().getColor(ColorType.LINE);</span>
-<span class="fc" id="L499">		final StyleBuilder styleBuilder = skinParam.getCurrentStyleBuilder();</span>
-<span class="fc" id="L500">		final HColorSet colorSet = skinParam.getIHtmlColorSet();</span>
-<span class="fc bfc" id="L501" title="All 2 branches covered.">		if (borderColor == null) {</span>
-<span class="fc" id="L502">			borderColor = EntityImageStateCommon.getStyleState(group.getStereotype(), styleBuilder)</span>
-<span class="fc" id="L503">					.value(PName.LineColor).asColor(colorSet);</span>
+<span class="fc" id="L513">		HColor borderColor = group.getColors().getColor(ColorType.LINE);</span>
+<span class="fc" id="L514">		final StyleBuilder styleBuilder = skinParam.getCurrentStyleBuilder();</span>
+<span class="fc" id="L515">		final HColorSet colorSet = skinParam.getIHtmlColorSet();</span>
+<span class="fc bfc" id="L516" title="All 2 branches covered.">		if (borderColor == null) {</span>
+<span class="fc" id="L517">			borderColor = EntityImageStateCommon.getStyleState(group.getStereotype(), styleBuilder)</span>
+<span class="fc" id="L518">					.value(PName.LineColor).asColor(colorSet);</span>
 		}
 
-<span class="fc" id="L506">		HColor northBackcolor = group.getColors().getColor(ColorType.BACK);</span>
-<span class="fc" id="L507">		HColor centerBackColor = northBackcolor;</span>
-<span class="fc" id="L508">		HColor southBackcolor = northBackcolor;</span>
-<span class="fc bfc" id="L509" title="All 2 branches covered.">		if (northBackcolor == null) {</span>
-<span class="fc" id="L510">			northBackcolor = styleBuilder</span>
-<span class="fc" id="L511">					.getMergedStyle(</span>
-<span class="fc" id="L512">							EntityImageStateCommon.STYLE.add(SName.name).withStereotype(group.getStereotype()))</span>
-<span class="fc" id="L513">					.value(PName.BackGroundColor).asColor(colorSet);</span>
-<span class="fc" id="L514">			centerBackColor = styleBuilder.getMergedStyle(EntityImageStateCommon.STYLE.add(SName.description)</span>
-<span class="fc" id="L515">					.withStereotype(group.getStereotype())).value(PName.BackGroundColor).asColor(colorSet);</span>
-<span class="fc" id="L516">			southBackcolor = styleBuilder</span>
-<span class="fc" id="L517">					.getMergedStyle(</span>
-<span class="fc" id="L518">							EntityImageStateCommon.STYLE.add(SName.body).withStereotype(group.getStereotype()))</span>
-<span class="fc" id="L519">					.value(PName.BackGroundColor).asColor(colorSet);</span>
+<span class="fc" id="L521">		HColor northBackcolor = group.getColors().getColor(ColorType.BACK);</span>
+<span class="fc" id="L522">		HColor centerBackColor = northBackcolor;</span>
+<span class="fc" id="L523">		HColor southBackcolor = northBackcolor;</span>
+<span class="fc bfc" id="L524" title="All 2 branches covered.">		if (northBackcolor == null) {</span>
+<span class="fc" id="L525">			northBackcolor = styleBuilder</span>
+<span class="fc" id="L526">					.getMergedStyle(</span>
+<span class="fc" id="L527">							EntityImageStateCommon.STYLE.add(SName.name).withStereotype(group.getStereotype()))</span>
+<span class="fc" id="L528">					.value(PName.BackGroundColor).asColor(colorSet);</span>
+<span class="fc" id="L529">			centerBackColor = styleBuilder.getMergedStyle(EntityImageStateCommon.STYLE.add(SName.description)</span>
+<span class="fc" id="L530">					.withStereotype(group.getStereotype())).value(PName.BackGroundColor).asColor(colorSet);</span>
+<span class="fc" id="L531">			southBackcolor = styleBuilder</span>
+<span class="fc" id="L532">					.getMergedStyle(</span>
+<span class="fc" id="L533">							EntityImageStateCommon.STYLE.add(SName.body).withStereotype(group.getStereotype()))</span>
+<span class="fc" id="L534">					.value(PName.BackGroundColor).asColor(colorSet);</span>
 		}
 
-<span class="fc" id="L522">		final double attributeHeight = attribute.calculateDimension(ug.getStringBounder()).getHeight();</span>
-<span class="pc bpc" id="L523" title="1 of 2 branches missed.">		if (rectangleArea.getDimension().getWidth() == 0) {</span>
-<span class="nc" id="L524">			System.err.println(&quot;Cluster::drawUState issue&quot;);</span>
-<span class="nc" id="L525">			return;</span>
+<span class="fc" id="L537">		final double attributeHeight = attribute.calculateDimension(ug.getStringBounder()).getHeight();</span>
+<span class="pc bpc" id="L538" title="1 of 2 branches missed.">		if (rectangleArea.getDimension().getWidth() == 0) {</span>
+<span class="nc" id="L539">			System.err.println(&quot;Cluster::drawUState issue&quot;);</span>
+<span class="nc" id="L540">			return;</span>
 		}
 
-<span class="fc" id="L528">		UStroke stroke = group.getColors().getSpecificLineStroke();</span>
-<span class="fc bfc" id="L529" title="All 2 branches covered.">		if (stroke == null) {</span>
-<span class="fc" id="L530">			final StyleBuilder styleBuilder4 = skinParam.getCurrentStyleBuilder();</span>
-<span class="fc" id="L531">			stroke = EntityImageStateCommon.getStyleState(group.getStereotype(), styleBuilder4).getStroke();</span>
+<span class="fc" id="L543">		UStroke stroke = group.getColors().getSpecificLineStroke();</span>
+<span class="fc bfc" id="L544" title="All 2 branches covered.">		if (stroke == null) {</span>
+<span class="fc" id="L545">			final StyleBuilder styleBuilder4 = skinParam.getCurrentStyleBuilder();</span>
+<span class="fc" id="L546">			stroke = EntityImageStateCommon.getStyleState(group.getStereotype(), styleBuilder4).getStroke();</span>
 		}
 
-<span class="fc" id="L534">		final CompositeStatePadding padding = CompositeStatePadding.ofCluster(group);</span>
-<span class="fc bfc" id="L535" title="All 2 branches covered.">		if (padding.isPadded()) {</span>
-<span class="fc" id="L536">			drawUStatePadded(ug, rounded, shadowing, title, attribute, padding, borderColor, northBackcolor,</span>
+<span class="fc" id="L549">		final CompositeStatePadding padding = CompositeStatePadding.ofCluster(group);</span>
+<span class="fc bfc" id="L550" title="All 2 branches covered.">		if (padding.isPadded()) {</span>
+<span class="fc" id="L551">			drawUStatePadded(ug, rounded, shadowing, title, attribute, padding, borderColor, northBackcolor,</span>
 					centerBackColor, southBackcolor, stroke);
-<span class="fc" id="L538">			return;</span>
+<span class="fc" id="L553">			return;</span>
 		}
 
-<span class="fc bfc" id="L541" title="All 2 branches covered.">		final double descriptionHeight = attributeHeight + (attributeHeight &gt; 0 ? IEntityImage.MARGIN : 0);</span>
+<span class="fc bfc" id="L556" title="All 2 branches covered.">		final double descriptionHeight = attributeHeight + (attributeHeight &gt; 0 ? IEntityImage.MARGIN : 0);</span>
 
-<span class="fc" id="L543">		final double nameHeight = title.calculateDimension(ug.getStringBounder()).getHeight() + IEntityImage.MARGIN;</span>
+<span class="fc" id="L558">		final double nameHeight = title.calculateDimension(ug.getStringBounder()).getHeight() + IEntityImage.MARGIN;</span>
 
-<span class="fc" id="L545">		final RoundedContainer r = new RoundedContainer(borderColor, rectangleArea.getDimension(), nameHeight,</span>
+<span class="fc" id="L560">		final RoundedContainer r = new RoundedContainer(borderColor, rectangleArea.getDimension(), nameHeight,</span>
 				descriptionHeight, northBackcolor, centerBackColor, southBackcolor, stroke, rounded, shadowing);
 
-<span class="fc" id="L548">		r.drawU(ug.apply(rectangleArea.getPosition()));</span>
+<span class="fc" id="L563">		r.drawU(ug.apply(rectangleArea.getPosition()));</span>
 
-<span class="pc bpc" id="L550" title="1 of 2 branches missed.">		if (xyTitle != null)</span>
-<span class="fc" id="L551">			clusterHeader.getTitleHorizontalAlignment().draw(</span>
-<span class="fc" id="L552">					ug.apply(new UTranslate(rectangleArea.getMinX(), xyTitle.getY())), title,</span>
-<span class="fc" id="L553">					IEntityImage.MARGIN, 0, rectangleArea.getWidth());</span>
+<span class="pc bpc" id="L565" title="1 of 2 branches missed.">		if (xyTitle != null)</span>
+<span class="fc" id="L566">			clusterHeader.getTitleHorizontalAlignment().draw(</span>
+<span class="fc" id="L567">					ug.apply(new UTranslate(rectangleArea.getMinX(), xyTitle.getY())), title,</span>
+<span class="fc" id="L568">					IEntityImage.MARGIN, 0, rectangleArea.getWidth());</span>
 
-<span class="fc bfc" id="L555" title="All 2 branches covered.">		if (attributeHeight &gt; 0)</span>
-<span class="fc" id="L556">			attribute.drawU(ug.apply(new UTranslate(rectangleArea.getMinX() + IEntityImage.MARGIN,</span>
-<span class="fc" id="L557">					rectangleArea.getMinY() + nameHeight + IEntityImage.MARGIN / 2.0)));</span>
+<span class="fc bfc" id="L570" title="All 2 branches covered.">		if (attributeHeight &gt; 0)</span>
+<span class="fc" id="L571">			attribute.drawU(ug.apply(new UTranslate(rectangleArea.getMinX() + IEntityImage.MARGIN,</span>
+<span class="fc" id="L572">					rectangleArea.getMinY() + nameHeight + IEntityImage.MARGIN / 2.0)));</span>
 
-<span class="fc" id="L559">		drawStateSymbol(ug, borderColor);</span>
-<span class="fc" id="L560">	}</span>
+<span class="fc" id="L574">		drawStateSymbol(ug, borderColor);</span>
+<span class="fc" id="L575">	}</span>
 
 	private void drawStateSymbol(UGraphic ug, HColor borderColor) {
-<span class="fc" id="L563">		final Stereotype stereotype = group.getStereotype();</span>
-<span class="fc bfc" id="L564" title="All 4 branches covered.">		final boolean withSymbol = stereotype != null &amp;&amp; stereotype.isWithOOSymbol();</span>
-<span class="fc bfc" id="L565" title="All 2 branches covered.">		if (withSymbol)</span>
-<span class="fc" id="L566">			EntityImageState.drawSymbol(ug.apply(borderColor), rectangleArea.getMaxX(), rectangleArea.getMaxY());</span>
-<span class="fc" id="L567">	}</span>
+<span class="fc" id="L578">		final Stereotype stereotype = group.getStereotype();</span>
+<span class="fc bfc" id="L579" title="All 4 branches covered.">		final boolean withSymbol = stereotype != null &amp;&amp; stereotype.isWithOOSymbol();</span>
+<span class="fc bfc" id="L580" title="All 2 branches covered.">		if (withSymbol)</span>
+<span class="fc" id="L581">			EntityImageState.drawSymbol(ug.apply(borderColor), rectangleArea.getMaxX(), rectangleArea.getMaxY());</span>
+<span class="fc" id="L582">	}</span>
 
 	/**
 	 * A composite state whose style declares a Padding: its name and its description
@@ -574,31 +589,31 @@ public class Cluster implements Moveable {
 	private void drawUStatePadded(UGraphic ug, double rounded, double shadowing, TextBlock title,
 			TextBlock attribute, CompositeStatePadding padding, HColor borderColor, HColor northBackcolor,
 			HColor centerBackColor, HColor southBackcolor, UStroke stroke) {
-<span class="fc" id="L577">		final StringBounder stringBounder = ug.getStringBounder();</span>
-<span class="fc" id="L578">		final XDimension2D dimTitle = title.calculateDimension(stringBounder);</span>
-<span class="fc" id="L579">		final XDimension2D dimAttribute = attribute.calculateDimension(stringBounder);</span>
-<span class="fc" id="L580">		final double nameHeight = padding.getNameZone(dimTitle).getHeight();</span>
-<span class="fc" id="L581">		final double descriptionHeight = padding.getDescriptionZone(dimAttribute).getHeight();</span>
+<span class="fc" id="L592">		final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L593">		final XDimension2D dimTitle = title.calculateDimension(stringBounder);</span>
+<span class="fc" id="L594">		final XDimension2D dimAttribute = attribute.calculateDimension(stringBounder);</span>
+<span class="fc" id="L595">		final double nameHeight = padding.getNameZone(dimTitle).getHeight();</span>
+<span class="fc" id="L596">		final double descriptionHeight = padding.getDescriptionZone(dimAttribute).getHeight();</span>
 
-<span class="fc" id="L583">		final RoundedContainer r = new RoundedContainer(borderColor, rectangleArea.getDimension(), nameHeight,</span>
+<span class="fc" id="L598">		final RoundedContainer r = new RoundedContainer(borderColor, rectangleArea.getDimension(), nameHeight,</span>
 				descriptionHeight, northBackcolor, centerBackColor, southBackcolor, stroke, rounded, shadowing);
-<span class="fc" id="L585">		final UGraphic ugState = ug.apply(rectangleArea.getPosition());</span>
-<span class="fc" id="L586">		r.drawU(ugState);</span>
+<span class="fc" id="L600">		final UGraphic ugState = ug.apply(rectangleArea.getPosition());</span>
+<span class="fc" id="L601">		r.drawU(ugState);</span>
 
-<span class="fc" id="L588">		final double width = rectangleArea.getWidth();</span>
-<span class="fc" id="L589">		padding.drawName(ugState, title, dimTitle, width);</span>
-<span class="fc" id="L590">		final HorizontalAlignment alignment = EntityImageStateCommon</span>
-<span class="fc" id="L591">				.getStyleStateDescription(group.getStereotype(), skinParam.getCurrentStyleBuilder())</span>
-<span class="fc" id="L592">				.getHorizontalAlignment();</span>
-<span class="fc" id="L593">		padding.drawDescription(ugState.apply(UTranslate.dy(nameHeight)), attribute, dimAttribute, alignment, width);</span>
+<span class="fc" id="L603">		final double width = rectangleArea.getWidth();</span>
+<span class="fc" id="L604">		padding.drawName(ugState, title, dimTitle, width);</span>
+<span class="fc" id="L605">		final HorizontalAlignment alignment = EntityImageStateCommon</span>
+<span class="fc" id="L606">				.getStyleStateDescription(group.getStereotype(), skinParam.getCurrentStyleBuilder())</span>
+<span class="fc" id="L607">				.getHorizontalAlignment();</span>
+<span class="fc" id="L608">		padding.drawDescription(ugState.apply(UTranslate.dy(nameHeight)), attribute, dimAttribute, alignment, width);</span>
 
-<span class="fc" id="L595">		drawStateSymbol(ug, borderColor);</span>
-<span class="fc" id="L596">	}</span>
+<span class="fc" id="L610">		drawStateSymbol(ug, borderColor);</span>
+<span class="fc" id="L611">	}</span>
 
 	public void setPosition(XPoint2D min, XPoint2D max) {
-<span class="fc" id="L599">		final RectangleArea layout = RectangleArea.build(min, max);</span>
-<span class="fc bfc" id="L600" title="All 2 branches covered.">		this.rectangleArea = padding == null ? layout : padding.fit(layout);</span>
-<span class="fc" id="L601">	}</span>
+<span class="fc" id="L614">		final RectangleArea layout = RectangleArea.build(min, max);</span>
+<span class="fc bfc" id="L615" title="All 2 branches covered.">		this.rectangleArea = padding == null ? layout : padding.fit(layout);</span>
+<span class="fc" id="L616">	}</span>
 
 	/**
 	 * The style Padding of this cluster (issue #2622), or null to leave the room
@@ -607,16 +622,16 @@ public class Cluster implements Moveable {
 	 * too. A composite state takes the Padding of its body.
 	 */
 	public ClockwiseTopRightBottomLeft getStylePadding() {
-<span class="fc" id="L610">		final DiagramType diagramType = diagram.getDiagramType();</span>
-<span class="pc bpc" id="L611" title="3 of 6 branches missed.">		if (skinParam.useSwimlanes(diagramType) || group.isPacked() || diagram.getPragma().isTrue(PragmaKey.KERMOR)</span>
-<span class="fc bfc" id="L612" title="All 2 branches covered.">				|| entityPositionsExceptNormal().size() &gt; 0)</span>
-<span class="fc" id="L613">			return null;</span>
+<span class="fc" id="L625">		final DiagramType diagramType = diagram.getDiagramType();</span>
+<span class="pc bpc" id="L626" title="3 of 6 branches missed.">		if (skinParam.useSwimlanes(diagramType) || group.isPacked() || diagram.getPragma().isTrue(PragmaKey.KERMOR)</span>
+<span class="fc bfc" id="L627" title="All 2 branches covered.">				|| entityPositionsExceptNormal().size() &gt; 0)</span>
+<span class="fc" id="L628">			return null;</span>
 
-<span class="pc bpc" id="L615" title="1 of 4 branches missed.">		if (diagramType == DiagramType.STATE &amp;&amp; group.getUSymbol() == null) {</span>
-<span class="fc" id="L616">			final CompositeStatePadding state = CompositeStatePadding.ofCluster(group);</span>
-<span class="fc bfc" id="L617" title="All 2 branches covered.">			return state.hasBodyPadding() ? state.getBody() : null;</span>
+<span class="pc bpc" id="L630" title="1 of 4 branches missed.">		if (diagramType == DiagramType.STATE &amp;&amp; group.getUSymbol() == null) {</span>
+<span class="fc" id="L631">			final CompositeStatePadding state = CompositeStatePadding.ofCluster(group);</span>
+<span class="fc bfc" id="L632" title="All 2 branches covered.">			return state.hasBodyPadding() ? state.getBody() : null;</span>
 		}
-<span class="fc" id="L619">		return getStyle().getPaddingNotFromRoot(skinParam.getCurrentStyleBuilder());</span>
+<span class="fc" id="L634">		return getStyle().getPaddingNotFromRoot(skinParam.getCurrentStyleBuilder());</span>
 	}
 
 	/**
@@ -626,31 +641,31 @@ public class Cluster implements Moveable {
 	 * lays them out (a cloud starts them lower than a rectangle, for example).
 	 */
 	public double getHeaderHeight(StringBounder stringBounder) {
-<span class="pc bpc" id="L629" title="1 of 2 branches missed.">		if (isLabel() == false)</span>
-<span class="nc" id="L630">			return 0;</span>
-<span class="pc bpc" id="L631" title="1 of 4 branches missed.">		if (diagram.getDiagramType() == DiagramType.STATE &amp;&amp; group.getUSymbol() == null)</span>
-<span class="fc" id="L632">			return clusterHeader.getHeaderHeight();</span>
+<span class="pc bpc" id="L644" title="1 of 2 branches missed.">		if (isLabel() == false)</span>
+<span class="nc" id="L645">			return 0;</span>
+<span class="pc bpc" id="L646" title="1 of 4 branches missed.">		if (diagram.getDiagramType() == DiagramType.STATE &amp;&amp; group.getUSymbol() == null)</span>
+<span class="fc" id="L647">			return clusterHeader.getHeaderHeight();</span>
 
 		// Where the header is drawn does not depend on the size of the frame: replay
 		// the drawing in a frame that only holds it
-<span class="fc" id="L636">		final double width = getTitleAndAttributeWidth() + ClusterPadding.LABEL_TO_CLUSTER_WIDTH;</span>
-<span class="fc" id="L637">		final double height = clusterHeader.getHeaderHeight() + 2 * ClusterPadding.LABEL_TO_CLUSTER_WIDTH;</span>
-<span class="fc" id="L638">		final double[] bottom = new double[1];</span>
-<span class="fc" id="L639">		final HeaderFinder finder = new HeaderFinder(stringBounder, UTranslate.none(), new ArrayList&lt;RectangleArea&gt;(),</span>
+<span class="fc" id="L651">		final double width = getTitleAndAttributeWidth() + ClusterPadding.LABEL_TO_CLUSTER_WIDTH;</span>
+<span class="fc" id="L652">		final double height = clusterHeader.getHeaderHeight() + 2 * ClusterPadding.LABEL_TO_CLUSTER_WIDTH;</span>
+<span class="fc" id="L653">		final double[] bottom = new double[1];</span>
+<span class="fc" id="L654">		final HeaderFinder finder = new HeaderFinder(stringBounder, UTranslate.none(), new ArrayList&lt;RectangleArea&gt;(),</span>
 				new AtomicReference&lt;LimitFinder&gt;());
-<span class="fc" id="L641">		final RectangleArea layout = rectangleArea;</span>
-<span class="fc" id="L642">		this.rectangleArea = new RectangleArea(0, 0, width, height);</span>
+<span class="fc" id="L656">		final RectangleArea layout = rectangleArea;</span>
+<span class="fc" id="L657">		this.rectangleArea = new RectangleArea(0, 0, width, height);</span>
 		try {
-<span class="fc" id="L644">			drawFrameAndHeader(finder, block -&gt; finder.bottomOf(block, bottom));</span>
-<span class="nc" id="L645">		} catch (UnsupportedOperationException e) {</span>
+<span class="fc" id="L659">			drawFrameAndHeader(finder, block -&gt; finder.bottomOf(block, bottom));</span>
+<span class="nc" id="L660">		} catch (UnsupportedOperationException e) {</span>
 			// A package style without a symbol draws no frame and no header either.
 		} finally {
-<span class="fc" id="L648">			this.rectangleArea = layout;</span>
+<span class="fc" id="L663">			this.rectangleArea = layout;</span>
 		}
-<span class="pc bpc" id="L650" title="1 of 2 branches missed.">		if (bottom[0] &lt;= 0)</span>
-<span class="nc" id="L651">			return clusterHeader.getHeaderHeight();</span>
+<span class="pc bpc" id="L665" title="1 of 2 branches missed.">		if (bottom[0] &lt;= 0)</span>
+<span class="nc" id="L666">			return clusterHeader.getHeaderHeight();</span>
 
-<span class="fc" id="L653">		return bottom[0] + HEADER_GAP;</span>
+<span class="fc" id="L668">		return bottom[0] + HEADER_GAP;</span>
 	}
 
 	/**
@@ -658,241 +673,241 @@ public class Cluster implements Moveable {
 	 * can be drawn where the Padding puts it; null when it was not.
 	 */
 	public void setPadding(ClusterPadding padding) {
-<span class="fc" id="L661">		this.padding = padding;</span>
-<span class="fc" id="L662">	}</span>
+<span class="fc" id="L676">		this.padding = padding;</span>
+<span class="fc" id="L677">	}</span>
 
 	public boolean printCluster1(StringBuilder sb, Collection&lt;SvekEdge&gt; lines, StringBounder stringBounder) {
-<span class="fc" id="L665">		final List&lt;SvekNode&gt; tmp = getNodesOrderedTop(lines);</span>
-<span class="fc bfc" id="L666" title="All 2 branches covered.">		if (tmp.size() == 0)</span>
-<span class="fc" id="L667">			return false;</span>
+<span class="fc" id="L680">		final List&lt;SvekNode&gt; tmp = getNodesOrderedTop(lines);</span>
+<span class="fc bfc" id="L681" title="All 2 branches covered.">		if (tmp.size() == 0)</span>
+<span class="fc" id="L682">			return false;</span>
 		// A node wrapped for a horizontal link is declared by printCluster2.
-<span class="fc" id="L669">		final HorizontalLinkOrder horizontalLinkOrder = HorizontalLinkOrder.of(this, lines, skinParam.getRankdir());</span>
-<span class="fc bfc" id="L670" title="All 2 branches covered.">		for (SvekNode node : tmp)</span>
-<span class="pc bpc" id="L671" title="1 of 2 branches missed.">			if (horizontalLinkOrder.isWrapped(node) == false)</span>
-<span class="nc" id="L672">				node.appendShape(sb, stringBounder);</span>
+<span class="fc" id="L684">		final HorizontalLinkOrder horizontalLinkOrder = HorizontalLinkOrder.of(this, lines, skinParam.getRankdir());</span>
+<span class="fc bfc" id="L685" title="All 2 branches covered.">		for (SvekNode node : tmp)</span>
+<span class="pc bpc" id="L686" title="1 of 2 branches missed.">			if (horizontalLinkOrder.isWrapped(node) == false)</span>
+<span class="nc" id="L687">				node.appendShape(sb, stringBounder);</span>
 
-<span class="fc" id="L674">		return true;</span>
+<span class="fc" id="L689">		return true;</span>
 
 	}
 
-<span class="fc" id="L678">	private int togetherCounter = 0;</span>
+<span class="fc" id="L693">	private int togetherCounter = 0;</span>
 
 	private void printTogether(Together together, Collection&lt;Together&gt; otherTogethers, StringBuilder sb,
 			List&lt;SvekNode&gt; nodesOrderedWithoutTop, StringBounder stringBounder, Collection&lt;SvekEdge&gt; lines,
 			DotMode dotMode, GraphvizVersion graphvizVersion, DiagramType type) {
-<span class="nc" id="L683">		sb.append(&quot;subgraph &quot; + getClusterId() + &quot;t&quot; + togetherCounter + &quot; {\n&quot;);</span>
-<span class="nc bnc" id="L684" title="All 2 branches missed.">		for (SvekNode node : nodesOrderedWithoutTop)</span>
-<span class="nc bnc" id="L685" title="All 2 branches missed.">			if (node.getTogether() == together)</span>
-<span class="nc" id="L686">				node.appendShape(sb, stringBounder);</span>
+<span class="nc" id="L698">		sb.append(&quot;subgraph &quot; + getClusterId() + &quot;t&quot; + togetherCounter + &quot; {\n&quot;);</span>
+<span class="nc bnc" id="L699" title="All 2 branches missed.">		for (SvekNode node : nodesOrderedWithoutTop)</span>
+<span class="nc bnc" id="L700" title="All 2 branches missed.">			if (node.getTogether() == together)</span>
+<span class="nc" id="L701">				node.appendShape(sb, stringBounder);</span>
 
-<span class="nc bnc" id="L688" title="All 2 branches missed.">		for (Cluster child : children)</span>
-<span class="nc bnc" id="L689" title="All 2 branches missed.">			if (child.group.getTogether() == together)</span>
-<span class="nc" id="L690">				child.printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
+<span class="nc bnc" id="L703" title="All 2 branches missed.">		for (Cluster child : children)</span>
+<span class="nc bnc" id="L704" title="All 2 branches missed.">			if (child.group.getTogether() == together)</span>
+<span class="nc" id="L705">				child.printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
 
-<span class="nc bnc" id="L692" title="All 2 branches missed.">		for (Together otherTogether : otherTogethers)</span>
-<span class="nc bnc" id="L693" title="All 2 branches missed.">			if (otherTogether.getParent() == together)</span>
-<span class="nc" id="L694">				printTogether(otherTogether, otherTogethers, sb, nodesOrderedWithoutTop, stringBounder, lines, dotMode,</span>
+<span class="nc bnc" id="L707" title="All 2 branches missed.">		for (Together otherTogether : otherTogethers)</span>
+<span class="nc bnc" id="L708" title="All 2 branches missed.">			if (otherTogether.getParent() == together)</span>
+<span class="nc" id="L709">				printTogether(otherTogether, otherTogethers, sb, nodesOrderedWithoutTop, stringBounder, lines, dotMode,</span>
 						graphvizVersion, type);
 
-<span class="nc" id="L697">		sb.append(&quot;}\n&quot;);</span>
-<span class="nc" id="L698">		togetherCounter++;</span>
+<span class="nc" id="L712">		sb.append(&quot;}\n&quot;);</span>
+<span class="nc" id="L713">		togetherCounter++;</span>
 
-<span class="nc" id="L700">	}</span>
+<span class="nc" id="L715">	}</span>
 
 	public SvekNode printCluster2(StringBuilder sb, Collection&lt;SvekEdge&gt; lines, StringBounder stringBounder,
 			DotMode dotMode, GraphvizVersion graphvizVersion, DiagramType type) {
 
-<span class="fc" id="L705">		SvekNode added = null;</span>
-<span class="fc" id="L706">		final Collection&lt;Together&gt; togethers = new LinkedHashSet&lt;&gt;();</span>
-<span class="fc" id="L707">		final List&lt;SvekNode&gt; nodesOrderedWithoutTop = getNodesOrderedWithoutTop(lines);</span>
-<span class="fc" id="L708">		final HorizontalLinkOrder horizontalLinkOrder = HorizontalLinkOrder.of(this, lines, skinParam.getRankdir());</span>
-<span class="fc bfc" id="L709" title="All 2 branches covered.">		for (SvekNode node : nodesOrderedWithoutTop) {</span>
-<span class="fc" id="L710">			final Together together = node.getTogether();</span>
-<span class="pc bpc" id="L711" title="1 of 2 branches missed.">			if (together != null)</span>
-<span class="nc" id="L712">				addTogetherWithParents(togethers, together);</span>
-<span class="fc bfc" id="L713" title="All 2 branches covered.">			else if (horizontalLinkOrder.isWrapped(node) == false)</span>
-<span class="fc" id="L714">				node.appendShape(sb, stringBounder);</span>
+<span class="fc" id="L720">		SvekNode added = null;</span>
+<span class="fc" id="L721">		final Collection&lt;Together&gt; togethers = new LinkedHashSet&lt;&gt;();</span>
+<span class="fc" id="L722">		final List&lt;SvekNode&gt; nodesOrderedWithoutTop = getNodesOrderedWithoutTop(lines);</span>
+<span class="fc" id="L723">		final HorizontalLinkOrder horizontalLinkOrder = HorizontalLinkOrder.of(this, lines, skinParam.getRankdir());</span>
+<span class="fc bfc" id="L724" title="All 2 branches covered.">		for (SvekNode node : nodesOrderedWithoutTop) {</span>
+<span class="fc" id="L725">			final Together together = node.getTogether();</span>
+<span class="pc bpc" id="L726" title="1 of 2 branches missed.">			if (together != null)</span>
+<span class="nc" id="L727">				addTogetherWithParents(togethers, together);</span>
+<span class="fc bfc" id="L728" title="All 2 branches covered.">			else if (horizontalLinkOrder.isWrapped(node) == false)</span>
+<span class="fc" id="L729">				node.appendShape(sb, stringBounder);</span>
 
-<span class="fc" id="L716">			added = node;</span>
-<span class="fc" id="L717">		}</span>
-<span class="fc bfc" id="L718" title="All 2 branches covered.">		for (Cluster child : children)</span>
-<span class="pc bpc" id="L719" title="1 of 2 branches missed.">			if (child.group.getTogether() != null)</span>
-<span class="nc" id="L720">				addTogetherWithParents(togethers, child.group.getTogether());</span>
+<span class="fc" id="L731">			added = node;</span>
+<span class="fc" id="L732">		}</span>
+<span class="fc bfc" id="L733" title="All 2 branches covered.">		for (Cluster child : children)</span>
+<span class="pc bpc" id="L734" title="1 of 2 branches missed.">			if (child.group.getTogether() != null)</span>
+<span class="nc" id="L735">				addTogetherWithParents(togethers, child.group.getTogether());</span>
 
-<span class="pc bpc" id="L722" title="1 of 2 branches missed.">		for (Together together : togethers)</span>
-<span class="nc bnc" id="L723" title="All 2 branches missed.">			if (together.getParent() == null)</span>
-<span class="nc" id="L724">				printTogether(together, togethers, sb, nodesOrderedWithoutTop, stringBounder, lines, dotMode,</span>
+<span class="pc bpc" id="L737" title="1 of 2 branches missed.">		for (Together together : togethers)</span>
+<span class="nc bnc" id="L738" title="All 2 branches missed.">			if (together.getParent() == null)</span>
+<span class="nc" id="L739">				printTogether(together, togethers, sb, nodesOrderedWithoutTop, stringBounder, lines, dotMode,</span>
 						graphvizVersion, type);
 
-<span class="pc bpc" id="L727" title="3 of 4 branches missed.">		if (skinParam.useRankSame() &amp;&amp; dotMode != DotMode.NO_LEFT_RIGHT_AND_XLABEL</span>
-<span class="nc bnc" id="L728" title="All 2 branches missed.">				&amp;&amp; graphvizVersion.ignoreHorizontalLinks() == false)</span>
-<span class="nc" id="L729">			appendRankSame(sb, lines);</span>
+<span class="pc bpc" id="L742" title="3 of 4 branches missed.">		if (skinParam.useRankSame() &amp;&amp; dotMode != DotMode.NO_LEFT_RIGHT_AND_XLABEL</span>
+<span class="nc bnc" id="L743" title="All 2 branches missed.">				&amp;&amp; graphvizVersion.ignoreHorizontalLinks() == false)</span>
+<span class="nc" id="L744">			appendRankSame(sb, lines);</span>
 
-<span class="fc bfc" id="L731" title="All 2 branches covered.">		if (horizontalLinkOrder.isEmpty()) {</span>
-<span class="fc bfc" id="L732" title="All 2 branches covered.">			for (Cluster child : children)</span>
-<span class="pc bpc" id="L733" title="1 of 2 branches missed.">				if (child.group.getTogether() == null)</span>
-<span class="fc" id="L734">					child.printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
+<span class="fc bfc" id="L746" title="All 2 branches covered.">		if (horizontalLinkOrder.isEmpty()) {</span>
+<span class="fc bfc" id="L747" title="All 2 branches covered.">			for (Cluster child : children)</span>
+<span class="pc bpc" id="L748" title="1 of 2 branches missed.">				if (child.group.getTogether() == null)</span>
+<span class="fc" id="L749">					child.printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
 		} else {
-<span class="fc" id="L736">			printInHorizontalLinkOrder(sb, horizontalLinkOrder, lines, stringBounder, dotMode, graphvizVersion,</span>
+<span class="fc" id="L751">			printInHorizontalLinkOrder(sb, horizontalLinkOrder, lines, stringBounder, dotMode, graphvizVersion,</span>
 					type);
 		}
 
-<span class="fc" id="L740">		return added;</span>
+<span class="fc" id="L755">		return added;</span>
 	}
 
-<span class="fc" id="L743">	private int horizontalCounter = 0;</span>
+<span class="fc" id="L758">	private int horizontalCounter = 0;</span>
 
 	private void printInHorizontalLinkOrder(StringBuilder sb, HorizontalLinkOrder horizontalLinkOrder,
 			Collection&lt;SvekEdge&gt; lines, StringBounder stringBounder, DotMode dotMode, GraphvizVersion graphvizVersion,
 			DiagramType type) {
-<span class="fc bfc" id="L748" title="All 2 branches covered.">		for (Object item : horizontalLinkOrder.getSequence())</span>
-<span class="fc bfc" id="L749" title="All 2 branches covered.">			if (item instanceof Cluster) {</span>
-<span class="fc" id="L750">				((Cluster) item).printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
+<span class="fc bfc" id="L763" title="All 2 branches covered.">		for (Object item : horizontalLinkOrder.getSequence())</span>
+<span class="fc bfc" id="L764" title="All 2 branches covered.">			if (item instanceof Cluster) {</span>
+<span class="fc" id="L765">				((Cluster) item).printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
 			} else {
-<span class="fc" id="L752">				sb.append(&quot;subgraph &quot; + getClusterId() + &quot;h&quot; + horizontalCounter + &quot; {label=\&quot;\&quot;;\n&quot;);</span>
-<span class="fc" id="L753">				((SvekNode) item).appendShape(sb, stringBounder);</span>
-<span class="fc" id="L754">				sb.append(&quot;}\n&quot;);</span>
-<span class="fc" id="L755">				horizontalCounter++;</span>
+<span class="fc" id="L767">				sb.append(&quot;subgraph &quot; + getClusterId() + &quot;h&quot; + horizontalCounter + &quot; {label=\&quot;\&quot;;\n&quot;);</span>
+<span class="fc" id="L768">				((SvekNode) item).appendShape(sb, stringBounder);</span>
+<span class="fc" id="L769">				sb.append(&quot;}\n&quot;);</span>
+<span class="fc" id="L770">				horizontalCounter++;</span>
 			}
-<span class="fc" id="L757">	}</span>
+<span class="fc" id="L772">	}</span>
 
 	private static void addTogetherWithParents(Collection&lt;Together&gt; collection, Together together) {
-<span class="nc" id="L760">		Together t = together;</span>
-<span class="nc bnc" id="L761" title="All 2 branches missed.">		while (t != null) {</span>
-<span class="nc" id="L762">			collection.add(t);</span>
-<span class="nc" id="L763">			t = t.getParent();</span>
+<span class="nc" id="L775">		Together t = together;</span>
+<span class="nc bnc" id="L776" title="All 2 branches missed.">		while (t != null) {</span>
+<span class="nc" id="L777">			collection.add(t);</span>
+<span class="nc" id="L778">			t = t.getParent();</span>
 		}
-<span class="nc" id="L765">	}</span>
+<span class="nc" id="L780">	}</span>
 
 	public void printCluster3_forKermor(StringBuilder sb, Collection&lt;SvekEdge&gt; lines, StringBounder stringBounder,
 			DotMode dotMode, GraphvizVersion graphvizVersion, DiagramType type) {
-<span class="nc" id="L769">		final List&lt;SvekNode&gt; tmp = getNodes(EntityPosition.getNormals());</span>
+<span class="nc" id="L784">		final List&lt;SvekNode&gt; tmp = getNodes(EntityPosition.getNormals());</span>
 
-<span class="nc bnc" id="L771" title="All 2 branches missed.">		if (tmp.size() == 0) {</span>
-<span class="nc" id="L772">			sb.append(getClusterId() + &quot;empty [shape=point,label=\&quot;\&quot;];&quot;);</span>
-<span class="nc" id="L773">			SvekUtils.println(sb);</span>
+<span class="nc bnc" id="L786" title="All 2 branches missed.">		if (tmp.size() == 0) {</span>
+<span class="nc" id="L787">			sb.append(getClusterId() + &quot;empty [shape=point,label=\&quot;\&quot;];&quot;);</span>
+<span class="nc" id="L788">			SvekUtils.println(sb);</span>
 		} else {
-<span class="nc bnc" id="L775" title="All 2 branches missed.">			for (SvekNode node : tmp)</span>
-<span class="nc" id="L776">				node.appendShape(sb, stringBounder);</span>
+<span class="nc bnc" id="L790" title="All 2 branches missed.">			for (SvekNode node : tmp)</span>
+<span class="nc" id="L791">				node.appendShape(sb, stringBounder);</span>
 		}
 
-<span class="nc bnc" id="L779" title="All 2 branches missed.">		for (Cluster child : getChildren())</span>
-<span class="nc" id="L780">			child.printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
-<span class="nc" id="L781">	}</span>
+<span class="nc bnc" id="L794" title="All 2 branches missed.">		for (Cluster child : getChildren())</span>
+<span class="nc" id="L795">			child.printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
+<span class="nc" id="L796">	}</span>
 
 	private void printInternal(StringBuilder sb, Collection&lt;SvekEdge&gt; lines, StringBounder stringBounder,
 			DotMode dotMode, GraphvizVersion graphvizVersion, DiagramType type) {
-<span class="fc" id="L785">		new ClusterDotString(this, skinParam).printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
-<span class="fc" id="L786">	}</span>
+<span class="fc" id="L800">		new ClusterDotString(this, skinParam).printInternal(sb, lines, stringBounder, dotMode, graphvizVersion, type);</span>
+<span class="fc" id="L801">	}</span>
 
 	private void appendRankSame(StringBuilder sb, Collection&lt;SvekEdge&gt; lines) {
-<span class="nc bnc" id="L789" title="All 2 branches missed.">		for (String same : getRankSame(lines)) {</span>
-<span class="nc" id="L790">			sb.append(same);</span>
-<span class="nc" id="L791">			SvekUtils.println(sb);</span>
-<span class="nc" id="L792">		}</span>
-<span class="nc" id="L793">	}</span>
+<span class="nc bnc" id="L804" title="All 2 branches missed.">		for (String same : getRankSame(lines)) {</span>
+<span class="nc" id="L805">			sb.append(same);</span>
+<span class="nc" id="L806">			SvekUtils.println(sb);</span>
+<span class="nc" id="L807">		}</span>
+<span class="nc" id="L808">	}</span>
 
 	private Set&lt;String&gt; getRankSame(Collection&lt;SvekEdge&gt; lines) {
-<span class="nc" id="L796">		final Set&lt;String&gt; rankSame = new HashSet&lt;&gt;();</span>
-<span class="nc bnc" id="L797" title="All 2 branches missed.">		for (SvekEdge l : lines) {</span>
-<span class="nc bnc" id="L798" title="All 2 branches missed.">			if (l.hasEntryPoint())</span>
-<span class="nc" id="L799">				continue;</span>
+<span class="nc" id="L811">		final Set&lt;String&gt; rankSame = new HashSet&lt;&gt;();</span>
+<span class="nc bnc" id="L812" title="All 2 branches missed.">		for (SvekEdge l : lines) {</span>
+<span class="nc bnc" id="L813" title="All 2 branches missed.">			if (l.hasEntryPoint())</span>
+<span class="nc" id="L814">				continue;</span>
 
-<span class="nc" id="L801">			final String startUid = l.getStartUidPrefix();</span>
-<span class="nc" id="L802">			final String endUid = l.getEndUidPrefix();</span>
-<span class="nc bnc" id="L803" title="All 4 branches missed.">			if (isInCluster(startUid) &amp;&amp; isInCluster(endUid)) {</span>
-<span class="nc" id="L804">				final String same = l.rankSame();</span>
-<span class="nc bnc" id="L805" title="All 2 branches missed.">				if (same != null)</span>
-<span class="nc" id="L806">					rankSame.add(same);</span>
+<span class="nc" id="L816">			final String startUid = l.getStartUidPrefix();</span>
+<span class="nc" id="L817">			final String endUid = l.getEndUidPrefix();</span>
+<span class="nc bnc" id="L818" title="All 4 branches missed.">			if (isInCluster(startUid) &amp;&amp; isInCluster(endUid)) {</span>
+<span class="nc" id="L819">				final String same = l.rankSame();</span>
+<span class="nc bnc" id="L820" title="All 2 branches missed.">				if (same != null)</span>
+<span class="nc" id="L821">					rankSame.add(same);</span>
 
 			}
-<span class="nc" id="L809">		}</span>
-<span class="nc" id="L810">		return rankSame;</span>
+<span class="nc" id="L824">		}</span>
+<span class="nc" id="L825">		return rankSame;</span>
 	}
 
 	private boolean isInCluster(String uid) {
-<span class="nc bnc" id="L814" title="All 2 branches missed.">		for (SvekNode node : nodes)</span>
-<span class="nc bnc" id="L815" title="All 2 branches missed.">			if (node.getUid().equals(uid))</span>
-<span class="nc" id="L816">				return true;</span>
+<span class="nc bnc" id="L829" title="All 2 branches missed.">		for (SvekNode node : nodes)</span>
+<span class="nc bnc" id="L830" title="All 2 branches missed.">			if (node.getUid().equals(uid))</span>
+<span class="nc" id="L831">				return true;</span>
 
-<span class="nc" id="L818">		return false;</span>
+<span class="nc" id="L833">		return false;</span>
 	}
 
 	public String getClusterId() {
-<span class="fc" id="L822">		return &quot;cluster&quot; + color;</span>
+<span class="fc" id="L837">		return &quot;cluster&quot; + color;</span>
 	}
 
 	static String getSpecialPointId(Entity group) {
-<span class="fc" id="L826">		return CENTER_ID + group.getUid();</span>
+<span class="fc" id="L841">		return CENTER_ID + group.getUid();</span>
 	}
 
 	String getMinPoint(DiagramType type) {
-<span class="pc bpc" id="L830" title="1 of 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
-<span class="nc" id="L831">			return &quot;minPoint&quot; + color;</span>
+<span class="pc bpc" id="L845" title="1 of 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
+<span class="nc" id="L846">			return &quot;minPoint&quot; + color;</span>
 
-<span class="fc" id="L833">		return null;</span>
+<span class="fc" id="L848">		return null;</span>
 	}
 
 	String getMaxPoint(DiagramType type) {
-<span class="pc bpc" id="L837" title="1 of 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
-<span class="nc" id="L838">			return &quot;maxPoint&quot; + color;</span>
+<span class="pc bpc" id="L852" title="1 of 2 branches missed.">		if (skinParam.useSwimlanes(type))</span>
+<span class="nc" id="L853">			return &quot;maxPoint&quot; + color;</span>
 
-<span class="fc" id="L840">		return null;</span>
+<span class="fc" id="L855">		return null;</span>
 	}
 
 	public boolean isLabel() {
-<span class="pc bpc" id="L844" title="3 of 4 branches missed.">		return getTitleAndAttributeHeight() &gt; 0 || getTitleAndAttributeWidth() &gt; 0;</span>
+<span class="pc bpc" id="L859" title="3 of 4 branches missed.">		return getTitleAndAttributeHeight() &gt; 0 || getTitleAndAttributeWidth() &gt; 0;</span>
 	}
 
 	int getColor() {
-<span class="fc" id="L848">		return color;</span>
+<span class="fc" id="L863">		return color;</span>
 	}
 
 	int getTitleColor() {
-<span class="fc" id="L852">		return colorTitle;</span>
+<span class="fc" id="L867">		return colorTitle;</span>
 	}
 
 	private final HColor getBackColor(Style style) {
-<span class="pc bpc" id="L856" title="1 of 2 branches missed.">		if (group.isRoot())</span>
-<span class="nc" id="L857">			return null;</span>
+<span class="pc bpc" id="L871" title="1 of 2 branches missed.">		if (group.isRoot())</span>
+<span class="nc" id="L872">			return null;</span>
 
-<span class="fc" id="L859">		final HColor result = group.getColors().getColor(ColorType.BACK);</span>
-<span class="fc bfc" id="L860" title="All 2 branches covered.">		if (result != null)</span>
-<span class="fc" id="L861">			return result;</span>
+<span class="fc" id="L874">		final HColor result = group.getColors().getColor(ColorType.BACK);</span>
+<span class="fc bfc" id="L875" title="All 2 branches covered.">		if (result != null)</span>
+<span class="fc" id="L876">			return result;</span>
 
-<span class="fc" id="L863">		return style.value(PName.BackGroundColor).asColor(skinParam.getIHtmlColorSet());</span>
+<span class="fc" id="L878">		return style.value(PName.BackGroundColor).asColor(skinParam.getIHtmlColorSet());</span>
 	}
 
 	boolean isClusterOf(Entity ent) {
-<span class="nc bnc" id="L867" title="All 2 branches missed.">		if (ent.isGroup() == false)</span>
-<span class="nc" id="L868">			return false;</span>
+<span class="nc bnc" id="L882" title="All 2 branches missed.">		if (ent.isGroup() == false)</span>
+<span class="nc" id="L883">			return false;</span>
 
-<span class="nc bnc" id="L870" title="All 2 branches missed.">		return group == ent;</span>
+<span class="nc bnc" id="L885" title="All 2 branches missed.">		return group == ent;</span>
 	}
 
 	public static HColor getBackColor(HColor backColor, Stereotype stereotype, SName styleName, USymbol symbol,
 			StyleBuilder styleBuilder, HColorSet colorSet, GroupType groupType) {
 
-<span class="fc" id="L876">		final Style style = styleBuilder.getMergedStyle(getDefaultStyleDefinition(styleName, symbol, groupType));</span>
-<span class="fc bfc" id="L877" title="All 2 branches covered.">		if (backColor == null)</span>
-<span class="fc" id="L878">			backColor = style.value(PName.BackGroundColor).asColor(colorSet);</span>
+<span class="fc" id="L891">		final Style style = styleBuilder.getMergedStyle(getDefaultStyleDefinition(styleName, symbol, groupType));</span>
+<span class="fc bfc" id="L892" title="All 2 branches covered.">		if (backColor == null)</span>
+<span class="fc" id="L893">			backColor = style.value(PName.BackGroundColor).asColor(colorSet);</span>
 
-<span class="pc bpc" id="L880" title="1 of 4 branches missed.">		if (backColor == null || backColor.equals(HColors.transparent()))</span>
-<span class="fc" id="L881">			backColor = HColors.transparent();</span>
+<span class="pc bpc" id="L895" title="1 of 4 branches missed.">		if (backColor == null || backColor.equals(HColors.transparent()))</span>
+<span class="fc" id="L896">			backColor = HColors.transparent();</span>
 
-<span class="fc" id="L883">		return backColor;</span>
+<span class="fc" id="L898">		return backColor;</span>
 	}
 
 	public final int getColorNoteTop() {
-<span class="nc" id="L887">		return colorNoteTop;</span>
+<span class="nc" id="L902">		return colorNoteTop;</span>
 	}
 
 	public final int getColorNoteBottom() {
-<span class="nc" id="L891">		return colorNoteBottom;</span>
+<span class="nc" id="L906">		return colorNoteBottom;</span>
 	}
 
 	public XDimension2D getTitleDimension(StringBounder stringBounder) {
-<span class="fc" id="L895">		return clusterHeader.getTitle().calculateDimension(stringBounder);</span>
+<span class="fc" id="L910">		return clusterHeader.getTitle().calculateDimension(stringBounder);</span>
 	}
 
 	/**
@@ -900,19 +915,19 @@ public class Cluster implements Moveable {
 	 * those that paint something. The frame itself is not part of them.
 	 */
 	public List&lt;RectangleArea&gt; getHeaderAreas(StringBounder stringBounder) {
-<span class="fc" id="L903">		final List&lt;RectangleArea&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="pc bpc" id="L904" title="1 of 2 branches missed.">		if (rectangleArea == null)</span>
-<span class="nc" id="L905">			return result;</span>
+<span class="fc" id="L918">		final List&lt;RectangleArea&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="pc bpc" id="L919" title="1 of 2 branches missed.">		if (rectangleArea == null)</span>
+<span class="nc" id="L920">			return result;</span>
 
-<span class="fc" id="L907">		final HeaderFinder finder = new HeaderFinder(stringBounder, UTranslate.none(), result,</span>
+<span class="fc" id="L922">		final HeaderFinder finder = new HeaderFinder(stringBounder, UTranslate.none(), result,</span>
 				new AtomicReference&lt;LimitFinder&gt;());
 		// The frame is already fitted to its entry and exit points: only replay the drawing.
 		try {
-<span class="fc" id="L911">			drawFrameAndHeader(finder, finder::probe);</span>
-<span class="nc" id="L912">		} catch (UnsupportedOperationException e) {</span>
+<span class="fc" id="L926">			drawFrameAndHeader(finder, finder::probe);</span>
+<span class="nc" id="L927">		} catch (UnsupportedOperationException e) {</span>
 			// A package style without a symbol draws no frame and no header either.
-<span class="fc" id="L914">		}</span>
-<span class="fc" id="L915">		return result;</span>
+<span class="fc" id="L929">		}</span>
+<span class="fc" id="L930">		return result;</span>
 	}
 
 	// Follows the UTranslate of a drawing to learn where the blocks it has
@@ -925,129 +940,129 @@ public class Cluster implements Moveable {
 
 		HeaderFinder(StringBounder stringBounder, UTranslate translate, List&lt;RectangleArea&gt; areas,
 				AtomicReference&lt;LimitFinder&gt; probing) {
-<span class="fc" id="L928">			super(stringBounder, translate);</span>
-<span class="fc" id="L929">			this.areas = areas;</span>
-<span class="fc" id="L930">			this.probing = probing;</span>
-<span class="fc" id="L931">		}</span>
+<span class="fc" id="L943">			super(stringBounder, translate);</span>
+<span class="fc" id="L944">			this.areas = areas;</span>
+<span class="fc" id="L945">			this.probing = probing;</span>
+<span class="fc" id="L946">		}</span>
 
 		@Override
 		public UGraphic apply(UChange change) {
-<span class="fc bfc" id="L935" title="All 2 branches covered.">			if (change instanceof UTranslate)</span>
-<span class="fc" id="L936">				return new HeaderFinder(getStringBounder(), getTranslate().compose((UTranslate) change), areas, probing);</span>
-<span class="fc" id="L937">			return this;</span>
+<span class="fc bfc" id="L950" title="All 2 branches covered.">			if (change instanceof UTranslate)</span>
+<span class="fc" id="L951">				return new HeaderFinder(getStringBounder(), getTranslate().compose((UTranslate) change), areas, probing);</span>
+<span class="fc" id="L952">			return this;</span>
 		}
 
 		// A raster sprite asks for it before it draws its image.
 		@Override
 		public ColorMapper getColorMapper() {
-<span class="fc" id="L943">			return ColorMapper.IDENTITY;</span>
+<span class="fc" id="L958">			return ColorMapper.IDENTITY;</span>
 		}
 
 		// An embedded diagram asks whether it is drawn as SVG.
 		@Override
 		public boolean matchesProperty(String propertyName) {
-<span class="fc" id="L949">			return getStringBounder().matchesProperty(propertyName);</span>
+<span class="fc" id="L964">			return getStringBounder().matchesProperty(propertyName);</span>
 		}
 
 		// Blank lines and hidden blocks have a size, but they paint nothing.
 		@Override
 		public void draw(UShape shape) {
-<span class="fc" id="L955">			final LimitFinder limits = probing.get();</span>
-<span class="pc bpc" id="L956" title="2 of 8 branches missed.">			if (limits == null || shape instanceof UEmpty || shape instanceof UComment</span>
-<span class="fc bfc" id="L957" title="All 2 branches covered.">					|| (shape instanceof UText &amp;&amp; ((UText) shape).getText().trim().isEmpty()))</span>
-<span class="fc" id="L958">				return;</span>
+<span class="fc" id="L970">			final LimitFinder limits = probing.get();</span>
+<span class="pc bpc" id="L971" title="2 of 8 branches missed.">			if (limits == null || shape instanceof UEmpty || shape instanceof UComment</span>
+<span class="fc bfc" id="L972" title="All 2 branches covered.">					|| (shape instanceof UText &amp;&amp; ((UText) shape).getText().trim().isEmpty()))</span>
+<span class="fc" id="L973">				return;</span>
 
-<span class="fc" id="L960">			final UGraphic at = limits.apply(getTranslate());</span>
-<span class="fc bfc" id="L961" title="All 2 branches covered.">			if (shape instanceof UImage) {</span>
+<span class="fc" id="L975">			final UGraphic at = limits.apply(getTranslate());</span>
+<span class="fc bfc" id="L976" title="All 2 branches covered.">			if (shape instanceof UImage) {</span>
 				// The dimensions of a UImage are its last pixel coordinates.
-<span class="fc" id="L963">				final UImage image = (UImage) shape;</span>
-<span class="fc" id="L964">				at.draw(new UEmpty(image.getWidth() + 1, image.getHeight() + 1));</span>
-<span class="fc bfc" id="L965" title="All 2 branches covered.">			} else if (shape instanceof UImageSvg) {</span>
-<span class="fc" id="L966">				final UImageSvg image = (UImageSvg) shape;</span>
-<span class="pc bpc" id="L967" title="2 of 4 branches missed.">				if (image.getWidth() &gt; 0 &amp;&amp; image.getHeight() &gt; 0)</span>
-<span class="fc" id="L968">					at.draw(new UEmpty(image.getWidth(), image.getHeight()));</span>
-<span class="fc" id="L969">			} else {</span>
+<span class="fc" id="L978">				final UImage image = (UImage) shape;</span>
+<span class="fc" id="L979">				at.draw(new UEmpty(image.getWidth() + 1, image.getHeight() + 1));</span>
+<span class="fc bfc" id="L980" title="All 2 branches covered.">			} else if (shape instanceof UImageSvg) {</span>
+<span class="fc" id="L981">				final UImageSvg image = (UImageSvg) shape;</span>
+<span class="pc bpc" id="L982" title="2 of 4 branches missed.">				if (image.getWidth() &gt; 0 &amp;&amp; image.getHeight() &gt; 0)</span>
+<span class="fc" id="L983">					at.draw(new UEmpty(image.getWidth(), image.getHeight()));</span>
+<span class="fc" id="L984">			} else {</span>
 				try {
-<span class="fc" id="L971">					at.draw(shape);</span>
-<span class="nc" id="L972">				} catch (UnsupportedOperationException e) {</span>
+<span class="fc" id="L986">					at.draw(shape);</span>
+<span class="nc" id="L987">				} catch (UnsupportedOperationException e) {</span>
 					// A shape without known bounds cannot be routed around.
-<span class="fc" id="L974">				}</span>
+<span class="fc" id="L989">				}</span>
 			}
-<span class="fc" id="L976">		}</span>
+<span class="fc" id="L991">		}</span>
 
 		// Records where the block ends as it is laid out, rather than where its
 		// letters end: the line a symbol draws under its title follows the former.
 		TextBlock bottomOf(final TextBlock block, final double[] bottom) {
-<span class="fc" id="L981">			return new TextBlock() {</span>
+<span class="fc" id="L996">			return new TextBlock() {</span>
 				@Override
 				public XDimension2D calculateDimension(StringBounder stringBounder) {
-<span class="fc" id="L984">					return block.calculateDimension(stringBounder);</span>
+<span class="fc" id="L999">					return block.calculateDimension(stringBounder);</span>
 				}
 
 				@Override
 				public void drawU(UGraphic ug) {
-<span class="fc" id="L989">					final XDimension2D dim = block.calculateDimension(ug.getStringBounder());</span>
-<span class="pc bpc" id="L990" title="2 of 6 branches missed.">					if (ug instanceof HeaderFinder &amp;&amp; dim.getWidth() &gt; 0 &amp;&amp; dim.getHeight() &gt; 0)</span>
-<span class="fc" id="L991">						bottom[0] = Math.max(bottom[0], ((HeaderFinder) ug).getTranslate().getDy() + dim.getHeight());</span>
-<span class="fc" id="L992">				}</span>
+<span class="fc" id="L1004">					final XDimension2D dim = block.calculateDimension(ug.getStringBounder());</span>
+<span class="pc bpc" id="L1005" title="2 of 6 branches missed.">					if (ug instanceof HeaderFinder &amp;&amp; dim.getWidth() &gt; 0 &amp;&amp; dim.getHeight() &gt; 0)</span>
+<span class="fc" id="L1006">						bottom[0] = Math.max(bottom[0], ((HeaderFinder) ug).getTranslate().getDy() + dim.getHeight());</span>
+<span class="fc" id="L1007">				}</span>
 			};
 		}
 
 		TextBlock probe(final TextBlock block) {
-<span class="fc" id="L997">			return new TextBlock() {</span>
+<span class="fc" id="L1012">			return new TextBlock() {</span>
 				@Override
 				public XDimension2D calculateDimension(StringBounder stringBounder) {
-<span class="fc" id="L1000">					return block.calculateDimension(stringBounder);</span>
+<span class="fc" id="L1015">					return block.calculateDimension(stringBounder);</span>
 				}
 
 				@Override
 				public void drawU(UGraphic ug) {
-<span class="fc" id="L1005">					final LimitFinder limits = LimitFinder.create(ug.getStringBounder(), false);</span>
-<span class="fc" id="L1006">					probing.set(limits);</span>
+<span class="fc" id="L1020">					final LimitFinder limits = LimitFinder.create(ug.getStringBounder(), false);</span>
+<span class="fc" id="L1021">					probing.set(limits);</span>
 					try {
-<span class="fc" id="L1008">						block.drawU(ug);</span>
+<span class="fc" id="L1023">						block.drawU(ug);</span>
 					} finally {
-<span class="fc" id="L1010">						probing.set(null);</span>
+<span class="fc" id="L1025">						probing.set(null);</span>
 					}
 					// The raw limits tell a block that painted nothing from a point at the origin.
-<span class="pc bpc" id="L1013" title="1 of 4 branches missed.">					if (limits.getMinX() &lt;= limits.getMaxX() &amp;&amp; limits.getMinY() &lt;= limits.getMaxY())</span>
-<span class="fc" id="L1014">						areas.add(new RectangleArea(limits.getMinX(), limits.getMinY(), limits.getMaxX(),</span>
-<span class="fc" id="L1015">								limits.getMaxY()));</span>
-<span class="fc" id="L1016">				}</span>
+<span class="pc bpc" id="L1028" title="1 of 4 branches missed.">					if (limits.getMinX() &lt;= limits.getMaxX() &amp;&amp; limits.getMinY() &lt;= limits.getMaxY())</span>
+<span class="fc" id="L1029">						areas.add(new RectangleArea(limits.getMinX(), limits.getMinY(), limits.getMaxX(),</span>
+<span class="fc" id="L1030">								limits.getMaxY()));</span>
+<span class="fc" id="L1031">				}</span>
 			};
 		}
 	}
 
 	public MagneticBorder getMagneticBorder() {
 
-<span class="fc bfc" id="L1023" title="All 4 branches covered.">		if (group.getUSymbol() == null &amp;&amp; group.getGroupType() != GroupType.PACKAGE)</span>
-<span class="fc" id="L1024">			return new MagneticBorderNone();</span>
+<span class="fc bfc" id="L1038" title="All 4 branches covered.">		if (group.getUSymbol() == null &amp;&amp; group.getGroupType() != GroupType.PACKAGE)</span>
+<span class="fc" id="L1039">			return new MagneticBorderNone();</span>
 
-<span class="fc" id="L1026">		final USymbol uSymbol = group.getUSymbol();</span>
-<span class="fc" id="L1027">		PackageStyle packageStyle = group.getPackageStyle();</span>
-<span class="pc bpc" id="L1028" title="1 of 2 branches missed.">		if (packageStyle == null)</span>
-<span class="fc" id="L1029">			packageStyle = skinParam.packageStyle();</span>
+<span class="fc" id="L1041">		final USymbol uSymbol = group.getUSymbol();</span>
+<span class="fc" id="L1042">		PackageStyle packageStyle = group.getPackageStyle();</span>
+<span class="pc bpc" id="L1043" title="1 of 2 branches missed.">		if (packageStyle == null)</span>
+<span class="fc" id="L1044">			packageStyle = skinParam.packageStyle();</span>
 
-<span class="fc" id="L1031">		final DiagramType diagramType = DiagramType.CLASS;</span>
+<span class="fc" id="L1046">		final DiagramType diagramType = DiagramType.CLASS;</span>
 
-<span class="fc" id="L1033">		final Style style = skinParam.getCurrentStyleBuilder().getMergedStyle(getDefaultStyleDefinition(</span>
-<span class="fc" id="L1034">				diagramType.getStyleName(), uSymbol, group.getGroupType()).withStereotype(group.getStereotype()));</span>
+<span class="fc" id="L1048">		final Style style = skinParam.getCurrentStyleBuilder().getMergedStyle(getDefaultStyleDefinition(</span>
+<span class="fc" id="L1049">				diagramType.getStyleName(), uSymbol, group.getGroupType()).withStereotype(group.getStereotype()));</span>
 
-<span class="fc" id="L1036">		final UStroke stroke = getStrokeInternal(group, style);</span>
+<span class="fc" id="L1051">		final UStroke stroke = getStrokeInternal(group, style);</span>
 
-<span class="fc" id="L1038">		final ClusterDecoration decoration = new ClusterDecoration(packageStyle, group.getUSymbol(),</span>
-<span class="fc" id="L1039">				clusterHeader.getTitle(), clusterHeader.getStereo(), rectangleArea, stroke);</span>
+<span class="fc" id="L1053">		final ClusterDecoration decoration = new ClusterDecoration(packageStyle, group.getUSymbol(),</span>
+<span class="fc" id="L1054">				clusterHeader.getTitle(), clusterHeader.getStereo(), rectangleArea, stroke);</span>
 
-<span class="fc" id="L1041">		final TextBlock textBlock = decoration.getTextBlock(HColors.BLACK, HColors.BLACK, 0, 0,</span>
-<span class="fc" id="L1042">				skinParam.getHorizontalAlignment(AlignmentParam.packageTitleAlignment, null, false, null),</span>
-<span class="fc" id="L1043">				skinParam.getStereotypeAlignment(), 0);</span>
+<span class="fc" id="L1056">		final TextBlock textBlock = decoration.getTextBlock(HColors.BLACK, HColors.BLACK, 0, 0,</span>
+<span class="fc" id="L1057">				skinParam.getHorizontalAlignment(AlignmentParam.packageTitleAlignment, null, false, null),</span>
+<span class="fc" id="L1058">				skinParam.getStereotypeAlignment(), 0);</span>
 
-<span class="fc" id="L1045">		final MagneticBorder orig = textBlock.getMagneticBorder();</span>
+<span class="fc" id="L1060">		final MagneticBorder orig = textBlock.getMagneticBorder();</span>
 
-<span class="fc" id="L1047">		return new MagneticBorder() {</span>
+<span class="fc" id="L1062">		return new MagneticBorder() {</span>
 			public UTranslate getForceAt(StringBounder stringBounder, XPoint2D position) {
-<span class="fc" id="L1049">				return orig.getForceAt(stringBounder,</span>
-<span class="fc" id="L1050">						position.move(-rectangleArea.getMinX(), -rectangleArea.getMinY()));</span>
+<span class="fc" id="L1064">				return orig.getForceAt(stringBounder,</span>
+<span class="fc" id="L1065">						position.move(-rectangleArea.getMinX(), -rectangleArea.getMinY()));</span>
 			}
 		};
 	}
