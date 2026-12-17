@@ -140,8 +140,19 @@ public final class NwMetricsTxt implements NwMetrics {
 	}
 
 	@Override
-	public double getNetworkLabelWidth(NwNetwork network) {
-		return width(getNetworkLines(network));
+	public XDimension2D getNetworkLabelSize(NwNetwork network) {
+		final List<String> lines = getNetworkLines(network);
+		return new XDimension2D(width(lines), lines.size());
+	}
+
+	@Override
+	public double getNetworkLabelTop(NwNetwork network) {
+		return 0;
+	}
+
+	@Override
+	public double getNetworkLabelSpacing() {
+		return 0;
 	}
 
 	@Override
@@ -191,8 +202,29 @@ public final class NwMetricsTxt implements NwMetrics {
 	}
 
 	@Override
-	public double getGroupHeader() {
+	public double getGroupLabelInset() {
+		return 2;
+	}
+
+	@Override
+	public double getGroupLabelPadding() {
 		return 1;
+	}
+
+	// The label is written on the top border
+	@Override
+	public double getGroupHeader(NwGroup group) {
+		return 1;
+	}
+
+	@Override
+	public double getGroupFooter() {
+		return 1;
+	}
+
+	@Override
+	public double getGroupLabelTop() {
+		return 0;
 	}
 
 	@Override
@@ -206,8 +238,18 @@ public final class NwMetricsTxt implements NwMetrics {
 	}
 
 	@Override
+	public double getBusOverhang() {
+		return 1;
+	}
+
+	@Override
 	public double getEmptyBusWidth() {
 		return 12;
+	}
+
+	@Override
+	public double getLineWidth() {
+		return 1;
 	}
 
 }

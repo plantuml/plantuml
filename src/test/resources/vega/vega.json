@@ -225,6 +225,13 @@
       "diagram_class": "SequenceDiagram"
     },
     {
+      "file": "asciiverse/T12.02-self-002.puml",
+      "folder": "asciiverse",
+      "status": "pass",
+      "description": "(2 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
       "file": "asciiverse/T13.01-selfnote-001.puml",
       "folder": "asciiverse",
       "status": "pass",
@@ -1896,6 +1903,153 @@
       "diagram_class": "PSystemErrorV2"
     },
     {
+      "file": "chart/T24.01-square-keyed.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "Chart Diagram",
+      "diagram_class": "ChartDiagram"
+    },
+    {
+      "file": "chart/T24.02-square-rounding-ties.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "Chart Diagram",
+      "diagram_class": "ChartDiagram"
+    },
+    {
+      "file": "chart/T24.03-square-slice-without-cell.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "Chart Diagram",
+      "diagram_class": "ChartDiagram"
+    },
+    {
+      "file": "chart/T24.04-square-labels-percent.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "Chart Diagram",
+      "diagram_class": "ChartDiagram"
+    },
+    {
+      "file": "chart/T24.05-square-list-items.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "Chart Diagram",
+      "diagram_class": "ChartDiagram"
+    },
+    {
+      "file": "chart/T24.06-square-style-pie-fallback.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "Chart Diagram",
+      "diagram_class": "ChartDiagram"
+    },
+    {
+      "file": "chart/T24.07-txt-square-table.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "Chart Diagram",
+      "diagram_class": "ChartDiagram"
+    },
+    {
+      "file": "chart/T24.08-square-error-empty.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "chart/T24.09-square-error-negative.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "chart/T24.10-square-error-with-bar.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "chart/T24.11-square-error-donut.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "chart/T24.12-square-style-nested-in-pie.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "Chart Diagram",
+      "diagram_class": "ChartDiagram"
+    },
+    {
+      "file": "chart/T24.13-square-error-negative-item.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "chart/T24.14-square-error-two-squares.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "chart/T24.15-txt-square-slices-without-cells.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "Chart Diagram",
+      "diagram_class": "ChartDiagram"
+    },
+    {
+      "file": "chart/T24.16-txt-square-many-slices.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "Chart Diagram",
+      "diagram_class": "ChartDiagram"
+    },
+    {
+      "file": "chart/T24.17-square-error-total-too-large.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "chart/T24.18-pie-error-total-too-large.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "chart/T24.19-donut-error-total-too-large.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "chart/axis-range-nbsp.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "Chart Diagram",
+      "diagram_class": "ChartDiagram"
+    },
+    {
+      "file": "chart/pie-options-nbsp.puml",
+      "folder": "chart",
+      "status": "pass",
+      "description": "Chart Diagram",
+      "diagram_class": "ChartDiagram"
+    },
+    {
       "file": "component/T01.01-node-style-edge-label-decorations.puml",
       "folder": "component",
       "status": "pass",
@@ -1914,6 +2068,20 @@
       "folder": "component",
       "status": "pass",
       "description": "(4 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "component/T02.01-interface-labels-do-not-overlap.puml",
+      "folder": "component",
+      "status": "pass",
+      "description": "(4 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "component/T02.02-interface-links-end-on-circle.puml",
+      "folder": "component",
+      "status": "pass",
+      "description": "(9 entities)",
       "diagram_class": "DescriptionDiagram"
     },
     {
@@ -1985,6 +2153,20 @@
         "test.vega.VegaInputFile.doRunSingleFile(VegaInputFile.java)",
         "test.vega.VegaInputFile.lambda$(VegaInputFile.java)"
       ]
+    },
+    {
+      "file": "crash/T02.01-regex-empty-group.puml",
+      "folder": "crash",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "crash/T02.02-regex-empty-negated-class.puml",
+      "folder": "crash",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
     },
     {
       "file": "ebnf/T01.01-minimal-binary.puml",
@@ -2161,6 +2343,20 @@
       "status": "pass",
       "description": "(Error)",
       "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "error-text/E10-preprocessor-divide-by-zero.puml",
+      "folder": "error-text",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorPreprocessor"
+    },
+    {
+      "file": "error-text/E11-preprocessor-divide-by-zero-in-function.puml",
+      "folder": "error-text",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorPreprocessor"
     },
     {
       "file": "error-text/R01-sequence-syntax-error.puml",
@@ -3808,6 +4004,13 @@
       "diagram_class": "PSystemLatex"
     },
     {
+      "file": "math/options/latex-indented-options.puml",
+      "folder": "math/options",
+      "status": "pass",
+      "description": "(Latex)",
+      "diagram_class": "PSystemLatex"
+    },
+    {
       "file": "math/options/latex-invalid-scale.puml",
       "folder": "math/options",
       "status": "pass",
@@ -3851,6 +4054,13 @@
     },
     {
       "file": "math/options/math-dpi.puml",
+      "folder": "math/options",
+      "status": "pass",
+      "description": "(Math)",
+      "diagram_class": "PSystemMath"
+    },
+    {
+      "file": "math/options/math-indented-options.puml",
       "folder": "math/options",
       "status": "pass",
       "description": "(Math)",
@@ -3925,6 +4135,188 @@
       "status": "pass",
       "description": "(4 entities)",
       "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "mindmap/T01.01-orgmode-syntax.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T02.01-markdown-header.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T02.02-markdown-indented-list.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T03.01-arithmetic-notation.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T04.01-multilines-code.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T04.02-multilines-both-sides.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T05.01-multiroot.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T06.01-colors-inline-orgmode.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T06.02-colors-inline-arithmetic.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T06.03-colors-style-orgmode.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T06.04-colors-style-branch.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T07.01-boxless-some.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T07.02-boxless-all.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T07.03-boxless-arithmetic-both-sides.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T08.01-left-side.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T09.01-orientation-left-to-right.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T09.02-orientation-top-to-bottom.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T09.03-orientation-right-to-left.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T09.04-orientation-bottom-to-top.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T10.01-complete-example.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T11.01-style-node-depth.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T11.02-style-boxless.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T12.01-word-wrap.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T13.01-creole.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T14.01-text-packing.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "mindmap/T14.02-text-top-to-bottom-both-sides.puml",
+      "folder": "mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
     },
     {
       "file": "mvp/T01.01-hello-both.puml",
@@ -4478,6 +4870,153 @@
       "diagram_class": "ActivityDiagram3"
     },
     {
+      "file": "nonreg/activity/activity-end-group-tab.puml",
+      "folder": "nonreg/activity",
+      "status": "pass",
+      "description": "activity3",
+      "diagram_class": "ActivityDiagram3"
+    },
+    {
+      "file": "nonreg/activity/activity-floating-note-blanks.puml",
+      "folder": "nonreg/activity",
+      "status": "pass",
+      "description": "activity3",
+      "diagram_class": "ActivityDiagram3"
+    },
+    {
+      "file": "nonreg/activity/activity-warning-quoting-a-tab.puml",
+      "folder": "nonreg/activity",
+      "status": "pass",
+      "description": "activity3",
+      "diagram_class": "ActivityDiagram3"
+    },
+    {
+      "file": "nonreg/automatic-color/activity_automatic_with_automatic_font.puml",
+      "folder": "nonreg/automatic-color",
+      "status": "pass",
+      "description": "activity3",
+      "diagram_class": "ActivityDiagram3"
+    },
+    {
+      "file": "nonreg/automatic-color/activity_stereotype_automatic.puml",
+      "folder": "nonreg/automatic-color",
+      "status": "pass",
+      "description": "activity3",
+      "diagram_class": "ActivityDiagram3"
+    },
+    {
+      "file": "nonreg/automatic-color/class_back_automatic.puml",
+      "folder": "nonreg/automatic-color",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/automatic-color/dark_activity_automatic_with_automatic_font.puml",
+      "folder": "nonreg/automatic-color",
+      "status": "pass",
+      "description": "activity3",
+      "diagram_class": "ActivityDiagram3"
+    },
+    {
+      "file": "nonreg/automatic-color/dark_background_scheme_and_automatic.puml",
+      "folder": "nonreg/automatic-color",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/automatic-color/dark_class_back_automatic.puml",
+      "folder": "nonreg/automatic-color",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/automatic-color/dark_class_background_scheme.puml",
+      "folder": "nonreg/automatic-color",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/automatic-color/dark_font_automatic.puml",
+      "folder": "nonreg/automatic-color",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/automatic-color/dark_font_automatic_on_explicit_back.puml",
+      "folder": "nonreg/automatic-color",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/automatic-color/dark_font_scheme.puml",
+      "folder": "nonreg/automatic-color",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/automatic-color/font_automatic_on_dark_back.puml",
+      "folder": "nonreg/automatic-color",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/automatic-color/participant_back_automatic.puml",
+      "folder": "nonreg/automatic-color",
+      "status": "pass",
+      "description": "(1 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/automatic-color/skinparam_arrow_automatic.puml",
+      "folder": "nonreg/automatic-color",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/automatic-color/skinparam_background_automatic.puml",
+      "folder": "nonreg/automatic-color",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/automatic-color/skinparam_class_background_automatic.puml",
+      "folder": "nonreg/automatic-color",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/automatic-color/skinparam_class_background_scheme.puml",
+      "folder": "nonreg/automatic-color",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/automatic-color/style_background_automatic.puml",
+      "folder": "nonreg/automatic-color",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/board/board-indented-lines.puml",
+      "folder": "nonreg/board",
+      "status": "pass",
+      "description": "Board",
+      "diagram_class": "BoardDiagram"
+    },
+    {
       "file": "nonreg/embedded-svg-size/T04.01-activity-box.puml",
       "folder": "nonreg/embedded-svg-size",
       "status": "pass",
@@ -4513,6 +5052,20 @@
       "diagram_class": "ClassDiagram"
     },
     {
+      "file": "nonreg/git/git-tabs.puml",
+      "folder": "nonreg/git",
+      "status": "pass",
+      "description": "(Git)",
+      "diagram_class": "GitDiagram"
+    },
+    {
+      "file": "nonreg/git/git-utxt.puml",
+      "folder": "nonreg/git",
+      "status": "pass",
+      "description": "(Git)",
+      "diagram_class": "GitDiagram"
+    },
+    {
       "file": "nonreg/group1068/T05.01-port-labels-do-not-overlap.puml",
       "folder": "nonreg/group1068",
       "status": "pass",
@@ -4532,6 +5085,13 @@
       "status": "pass",
       "description": "(8 entities)",
       "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group1889/issue_example.puml",
+      "folder": "nonreg/group1889",
+      "status": "pass",
+      "description": "activity3",
+      "diagram_class": "ActivityDiagram3"
     },
     {
       "file": "nonreg/group2032/T07.01-left-to-right-portouts.puml",
@@ -4667,6 +5227,20 @@
       "diagram_class": "GanttDiagram"
     },
     {
+      "file": "nonreg/group20549/package-link-to-parent.puml",
+      "folder": "nonreg/group20549",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group20549/state-event-to-parent.puml",
+      "folder": "nonreg/group20549",
+      "status": "pass",
+      "description": "(6 entities)",
+      "diagram_class": "StateDiagram"
+    },
+    {
       "file": "nonreg/group2457/T11.01-mixing-portin-portout.puml",
       "folder": "nonreg/group2457",
       "status": "pass",
@@ -4679,6 +5253,538 @@
       "status": "pass",
       "description": "(11 entities)",
       "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group2592/all_types.puml",
+      "folder": "nonreg/group2592",
+      "status": "pass",
+      "description": "(13 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2592/issue_example.puml",
+      "folder": "nonreg/group2592",
+      "status": "pass",
+      "description": "(6 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2592/issue_working_example.puml",
+      "folder": "nonreg/group2592",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2592/nested_header_stereotype_generic.puml",
+      "folder": "nonreg/group2592",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2592/order_and_precedence.puml",
+      "folder": "nonreg/group2592",
+      "status": "pass",
+      "description": "(5 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2592/record_word_is_a_type.puml",
+      "folder": "nonreg/group2592",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2592/skin_rose_entity.puml",
+      "folder": "nonreg/group2592",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2592/theme_materia.puml",
+      "folder": "nonreg/group2592",
+      "status": "pass",
+      "description": "(4 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2592/unscoped_and_skinparam_ignored.puml",
+      "folder": "nonreg/group2592",
+      "status": "pass",
+      "description": "(4 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2621/class_stereotype.puml",
+      "folder": "nonreg/group2621",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2621/classdiagram_stereotype.puml",
+      "folder": "nonreg/group2621",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2621/element_stereotype.puml",
+      "folder": "nonreg/group2621",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2621/issue_example.puml",
+      "folder": "nonreg/group2621",
+      "status": "pass",
+      "description": "(4 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/class-default-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(7 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/class-header-only-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/class-padding-fields-methods.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/class-padding-four-values.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(4 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/class-padding-issue.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/class-padding-separators.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/class-padding-stereotype.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/class-padding-zero.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/cluster-default-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(6 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/cluster-padding-four-values.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/cluster-padding-nested.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(4 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/cluster-padding-shapes.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(7 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group2622/cluster-padding-two-values.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/cluster-padding-zero.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/composite-state-body-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(5 entities)",
+      "diagram_class": "StateDiagram"
+    },
+    {
+      "file": "nonreg/group2622/composite-state-cluster-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(4 entities)",
+      "diagram_class": "StateDiagram"
+    },
+    {
+      "file": "nonreg/group2622/composite-state-default-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(13 entities)",
+      "diagram_class": "StateDiagram"
+    },
+    {
+      "file": "nonreg/group2622/composite-state-name-description-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(4 entities)",
+      "diagram_class": "StateDiagram"
+    },
+    {
+      "file": "nonreg/group2622/composite-state-padding-two-values.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(9 entities)",
+      "diagram_class": "StateDiagram"
+    },
+    {
+      "file": "nonreg/group2622/gantt-note-padding-two-values.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(Gantt)",
+      "diagram_class": "GanttDiagram"
+    },
+    {
+      "file": "nonreg/group2622/json-padding-four-values.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/json-padding-two-values.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/map-header-only-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/map-json-default-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(5 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/map-padding-two-values.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/mindmap-padding-four-values.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "nonreg/group2622/mindmap-padding-two-values.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "nonreg/group2622/mindmap-padding-uniform.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "nonreg/group2622/object-default-padding-rose.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/object-default-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/object-fields-padding-separators.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/object-fields-padding-zero.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/object-fields-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/object-header-only-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/object-header-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/root-padding-ignored.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/sequence-box-default-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(5 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/group2622/sequence-box-margin.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(5 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/group2622/sequence-box-padding-four-values.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(5 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/group2622/sequence-box-padding-margin.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(5 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/group2622/sequence-box-padding-nested.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(4 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/group2622/sequence-box-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(5 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/group2622/sequence-element-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/group2622/sequence-participant-padding-margin.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/group2622/shape-default-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(21 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group2622/shape-padding-component-node.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group2622/shape-padding-component-uml1.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group2622/shape-padding-four-values.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(6 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group2622/shape-padding-other-shapes.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(7 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group2622/shape-padding-stereotype.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(4 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group2622/shape-padding-zero.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(7 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group2622/state-default-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(4 entities)",
+      "diagram_class": "StateDiagram"
+    },
+    {
+      "file": "nonreg/group2622/state-description-only-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "StateDiagram"
+    },
+    {
+      "file": "nonreg/group2622/state-hide-empty-description-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "StateDiagram"
+    },
+    {
+      "file": "nonreg/group2622/state-name-only-padding.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "StateDiagram"
+    },
+    {
+      "file": "nonreg/group2622/state-padding-element.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "StateDiagram"
+    },
+    {
+      "file": "nonreg/group2622/state-padding-four-values.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "StateDiagram"
+    },
+    {
+      "file": "nonreg/group2622/state-padding-two-values.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "StateDiagram"
+    },
+    {
+      "file": "nonreg/group2622/state-padding-zero-right-aligned.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "StateDiagram"
+    },
+    {
+      "file": "nonreg/group2622/state-theme-root-padding-ignored.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "StateDiagram"
+    },
+    {
+      "file": "nonreg/group2622/theme-root-padding-ignored.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "(4 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2622/wbs-padding-left-aligned-multiline.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "nonreg/group2622/wbs-padding-two-values.puml",
+      "folder": "nonreg/group2622",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
     },
     {
       "file": "nonreg/group2628/T12.01-note-under-folder.puml",
@@ -6144,6 +7250,69 @@
       "diagram_class": "TimingDiagram"
     },
     {
+      "file": "nonreg/group2994/alias-empty-braces.puml",
+      "folder": "nonreg/group2994",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group2994/alias-empty.puml",
+      "folder": "nonreg/group2994",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group2994/alias-with-content.puml",
+      "folder": "nonreg/group2994",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group2994/bareword-no-alias.puml",
+      "folder": "nonreg/group2994",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group2994/code-then-display.puml",
+      "folder": "nonreg/group2994",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group2994/folder-alias.puml",
+      "folder": "nonreg/group2994",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group2994/issue-overview.puml",
+      "folder": "nonreg/group2994",
+      "status": "pass",
+      "description": "(4 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group2994/quoted-no-alias.puml",
+      "folder": "nonreg/group2994",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/group2994/style-rectangle-alias.puml",
+      "folder": "nonreg/group2994",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
       "file": "nonreg/group2995/T44.01-empty-package-maximum-width.puml",
       "folder": "nonreg/group2995",
       "status": "pass",
@@ -6331,6 +7500,34 @@
       "status": "pass",
       "description": "MindMap",
       "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "nonreg/group2999/default_thickness.puml",
+      "folder": "nonreg/group2999",
+      "status": "pass",
+      "description": "(Timing Diagram)",
+      "diagram_class": "TimingDiagram"
+    },
+    {
+      "file": "nonreg/group2999/default_thickness_compact.puml",
+      "folder": "nonreg/group2999",
+      "status": "pass",
+      "description": "(Timing Diagram)",
+      "diagram_class": "TimingDiagram"
+    },
+    {
+      "file": "nonreg/group2999/mixed_compact_signals.puml",
+      "folder": "nonreg/group2999",
+      "status": "pass",
+      "description": "(Timing Diagram)",
+      "diagram_class": "TimingDiagram"
+    },
+    {
+      "file": "nonreg/group2999/style_override_global_compact.puml",
+      "folder": "nonreg/group2999",
+      "status": "pass",
+      "description": "(Timing Diagram)",
+      "diagram_class": "TimingDiagram"
     },
     {
       "file": "nonreg/group3015/T46.01-mono-line-arrow-plain.puml",
@@ -6613,6 +7810,13 @@
       "diagram_class": "ChartDiagram"
     },
     {
+      "file": "nonreg/group3030/small_values.puml",
+      "folder": "nonreg/group3030",
+      "status": "pass",
+      "description": "Chart Diagram",
+      "diagram_class": "ChartDiagram"
+    },
+    {
       "file": "nonreg/group3031/T51.01-empty-h-axis-horizontal.puml",
       "folder": "nonreg/group3031",
       "status": "pass",
@@ -6676,6 +7880,83 @@
       "diagram_class": "ChartDiagram"
     },
     {
+      "file": "nonreg/group3046/class_literal.puml",
+      "folder": "nonreg/group3046",
+      "status": "pass",
+      "description": "(3 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group3046/invalid_characters.puml",
+      "folder": "nonreg/group3046",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group3046/no_option.puml",
+      "folder": "nonreg/group3046",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group3046/sequence_auto.puml",
+      "folder": "nonreg/group3046",
+      "status": "pass",
+      "description": "(2 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/group3046/sequence_expression.puml",
+      "folder": "nonreg/group3046",
+      "status": "pass",
+      "description": "(2 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/group3109/color_around_link_default.puml",
+      "folder": "nonreg/group3109",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group3109/color_around_link_with_hyperlinkcolor.puml",
+      "folder": "nonreg/group3109",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group3109/underline_default.puml",
+      "folder": "nonreg/group3109",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group3109/underline_false_document_parts.puml",
+      "folder": "nonreg/group3109",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group3109/underline_style_root_zero.puml",
+      "folder": "nonreg/group3109",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/group355/issue_example.puml",
+      "folder": "nonreg/group355",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
       "file": "nonreg/group712/T52.01-empty-list-item.puml",
       "folder": "nonreg/group712",
       "status": "pass",
@@ -6691,6 +7972,13 @@
     },
     {
       "file": "nonreg/json/T53.01-style-highlight-with-style-tags.puml",
+      "folder": "nonreg/json",
+      "status": "pass",
+      "description": "(Json)",
+      "diagram_class": "JsonDiagram"
+    },
+    {
+      "file": "nonreg/json/json-keywords-tab.puml",
       "folder": "nonreg/json",
       "status": "pass",
       "description": "(Json)",
@@ -6719,6 +8007,41 @@
     },
     {
       "file": "nonreg/mindmap/T54.04-mindmap-tab-indented-items.puml",
+      "folder": "nonreg/mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "nonreg/mindmap/T54.05-mindmap-multiline-root-indented-items.puml",
+      "folder": "nonreg/mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "nonreg/mindmap/T54.06-mindmap-indented-multiline-item.puml",
+      "folder": "nonreg/mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "nonreg/mindmap/T54.07-mindmap-multiline-root-orgmode-items.puml",
+      "folder": "nonreg/mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "nonreg/mindmap/mindmap-nbsp-indented-items.puml",
+      "folder": "nonreg/mindmap",
+      "status": "pass",
+      "description": "MindMap",
+      "diagram_class": "MindMapDiagram"
+    },
+    {
+      "file": "nonreg/mindmap/mindmap-stereotype-trailing-nbsp.puml",
       "folder": "nonreg/mindmap",
       "status": "pass",
       "description": "MindMap",
@@ -6772,6 +8095,83 @@
       "status": "pass",
       "description": "(3 entities)",
       "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/openiconic/listopeniconic-with-suffix.puml",
+      "folder": "nonreg/openiconic",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "nonreg/openiconic/openiconic-double-space.puml",
+      "folder": "nonreg/openiconic",
+      "status": "pass",
+      "description": "(Open iconic)",
+      "diagram_class": "PSystemOpenIconic"
+    },
+    {
+      "file": "nonreg/openiconic/openiconic-tab-after-skinparam-tab.puml",
+      "folder": "nonreg/openiconic",
+      "status": "pass",
+      "description": "(Open iconic)",
+      "diagram_class": "PSystemOpenIconic"
+    },
+    {
+      "file": "nonreg/openiconic/openiconic-unknown-icon.puml",
+      "folder": "nonreg/openiconic",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "nonreg/salt/salt-hide-stereotype-spaces.puml",
+      "folder": "nonreg/salt",
+      "status": "pass",
+      "description": "(Salt)",
+      "diagram_class": "PSystemSalt"
+    },
+    {
+      "file": "nonreg/salt/salt-hide-stereotype-tab.puml",
+      "folder": "nonreg/salt",
+      "status": "pass",
+      "description": "(Salt)",
+      "diagram_class": "PSystemSalt"
+    },
+    {
+      "file": "nonreg/salt/salt-stray-line.puml",
+      "folder": "nonreg/salt",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "nonreg/salt/salt-unclosed-bracket.puml",
+      "folder": "nonreg/salt",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "nonreg/simple/A0002.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "activity3",
+      "diagram_class": "ActivityDiagram3"
+    },
+    {
+      "file": "nonreg/simple/SequenceArrows_0001.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(4 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/simple/SequenceArrows_0002.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(4 participants)",
+      "diagram_class": "SequenceDiagram"
     },
     {
       "file": "nonreg/simple/T57.01-a0004.puml",
@@ -6914,6 +8314,132 @@
       "diagram_class": "ClassDiagram"
     },
     {
+      "file": "nonreg/simple/T57.21-smetana-flat-edge-in-first-component.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(13 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/simple/T57.22-smetananote001.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(4 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/simple/T57.23-smetananote002.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(4 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/simple/T57.26-smetana-ortho-end-label-at-its-end.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(4 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/simple/TeozTimelineIssues_0002.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(6 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/simple/TeozTimelineIssues_0003.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(2 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/simple/TeozTimelineIssues_0004.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(2 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/simple/TeozTimelineIssues_0005.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(4 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/simple/TeozTimelineIssues_0006.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(4 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/simple/TeozTimelineIssues_0007.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(3 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/simple/TeozTimelineIssues_0008.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(4 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "nonreg/simple/TimingMessageArrowFont_0001.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(Timing Diagram)",
+      "diagram_class": "TimingDiagram"
+    },
+    {
+      "file": "nonreg/simple/TimingMessageArrowFont_0002.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(Timing Diagram)",
+      "diagram_class": "TimingDiagram"
+    },
+    {
+      "file": "nonreg/simple/emoji-indented-tab.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(List Emoji)",
+      "diagram_class": "PSystemListEmoji"
+    },
+    {
+      "file": "nonreg/simple/eps_class_circle.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(4 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/simple/listsprite-with-suffix.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "nonreg/simple/pragma-without-value.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "nonreg/simple/sudoku-indented-tab.puml",
+      "folder": "nonreg/simple",
+      "status": "pass",
+      "description": "(Sudoku)",
+      "diagram_class": "PSystemSudoku"
+    },
+    {
       "file": "nonreg/smetana-input-order/T58.01-empty-package-after-leaves-in-cluster.puml",
       "folder": "nonreg/smetana-input-order",
       "status": "pass",
@@ -6996,6 +8522,20 @@
       "status": "pass",
       "description": "(3 entities)",
       "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/svg-comment-dashes/dash_line_in_name.puml",
+      "folder": "nonreg/svg-comment-dashes",
+      "status": "pass",
+      "description": "(1 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "nonreg/svg-comment-dashes/name_closes_comment.puml",
+      "folder": "nonreg/svg-comment-dashes",
+      "status": "pass",
+      "description": "(2 entities)",
+      "diagram_class": "ClassDiagram"
     },
     {
       "file": "nonreg/svg/T61.01-svg0001.puml",
@@ -7152,11 +8692,536 @@
       "diagram_class": "WBSDiagram"
     },
     {
+      "file": "nonreg/wbs/wbs-nbsp-indented-items.puml",
+      "folder": "nonreg/wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "nonreg/wbs/wbs-stereotype-trailing-nbsp.puml",
+      "folder": "nonreg/wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "nonreg/wbs/wbs-uneven-indentation.puml",
+      "folder": "nonreg/wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "nonreg/wire/wire-indent-too-deep.puml",
+      "folder": "nonreg/wire",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "nonreg/wire/wire-nbsp-indent.puml",
+      "folder": "nonreg/wire",
+      "status": "pass",
+      "description": "Wire Diagram",
+      "diagram_class": "WireDiagram"
+    },
+    {
+      "file": "nonreg/wire/wire-tab-indent.puml",
+      "folder": "nonreg/wire",
+      "status": "pass",
+      "description": "Wire Diagram",
+      "diagram_class": "WireDiagram"
+    },
+    {
       "file": "nonreg/yaml/T64.01-theme-with-empty-style-block.puml",
       "folder": "nonreg/yaml",
       "status": "pass",
       "description": "(Yaml)",
       "diagram_class": "JsonDiagram"
+    },
+    {
+      "file": "nonreg/yaml/yaml-keywords-tab.puml",
+      "folder": "nonreg/yaml",
+      "status": "pass",
+      "description": "(Yaml)",
+      "diagram_class": "JsonDiagram"
+    },
+    {
+      "file": "nwdiag/T01.01-simple-network-wrapped.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T01.02-simple-network-unwrapped.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T01.03-simple-elements.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T01.04-simple-two-networks.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T02.01-addresses-multiple.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T03.01-group-inside-network.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T03.02-group-outside-network.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T03.03-group-two-groups.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T03.04-group-three-groups.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T04.01-extended-network.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T04.02-extended-group.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T05.01-sprites-stdlib.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T06.01-openiconic.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T07.01-same-node-three-networks.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T08.01-peer-network.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T09.01-peer-group-none.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T09.02-peer-group-first.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T09.03-peer-group-second.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T09.04-peer-group-third.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T10.01-title-caption-header-footer-legend.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T11.01-shadow-default.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T11.02-shadow-none.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T12.01-width-two-none.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T12.02-width-two-full-all.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T12.03-width-two-full-first.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T12.04-width-two-full-second.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T12.05-width-three-none.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T12.06-width-three-full-all.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T12.07-width-three-full-first.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T12.08-width-three-full-middle.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T12.09-width-base-none.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T12.10-width-base-full-first.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T12.11-width-base-full-two.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T12.12-width-base-full-all.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T12.13-width-e1-none.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T12.14-width-e1-full-first.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T12.15-width-e1-full-two.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T12.16-width-e1-full-all.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T13.01-internal-network-plain.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T13.02-internal-network-addresses.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T14.01-style-default.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T14.02-style-global.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T14.03-style-global-colors.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T15.01-shapes-actor-to-component.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T15.02-shapes-control-to-interface.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T15.03-shapes-label-to-usecase.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T15.04-shapes-folder-alone.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T15.05-shapes-hexagon-alone.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T15.06-shapes-folder-hexagon.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T15.07-shapes-folder-hexagon-long-label.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T16.01-issue195-node-on-three-networks.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T16.02-issue408-group-before-networks.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T16.03-issue532-groups-without-overlap.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T16.04-issue800-hide-footbox.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T16.05-issue827-hostname-hyphen-dot.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T16.06-issue1222-shape-in-group.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T16.07-issue1224-node-color.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T16.08-issue1226-group-border-style.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T16.09-issue1301-group-wrong-network.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T16.10-issue1754-material-sprite.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T17.01-error-startuml.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "nwdiag/T17.02-error-network-in-group.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "nwdiag/T17.03-error-nested-network.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "nwdiag/T17.04-warning-unknown-attribute.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T17.05-warning-attribute-outside.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T18.01-layout-alternate-arrangement.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T18.02-layout-peer-link-elbow.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
+    },
+    {
+      "file": "nwdiag/T18.03-layout-consecutive-networks.puml",
+      "folder": "nwdiag",
+      "status": "pass",
+      "description": "(Nwdiag)",
+      "diagram_class": "NwDiagram"
     },
     {
       "file": "packet/T01.01-simple.puml",
@@ -7795,6 +9860,13 @@
       ]
     },
     {
+      "file": "packet/desc-attribute-blanks.puml",
+      "folder": "packet",
+      "status": "pass",
+      "description": "Packet Diagram",
+      "diagram_class": "PacketDiagram"
+    },
+    {
       "file": "pdf/T01.01-class.puml",
       "folder": "pdf",
       "status": "pass",
@@ -7886,6 +9958,13 @@
       "diagram_class": "SequenceDiagram"
     },
     {
+      "file": "preproc/unquoted-procedure-nbsp.puml",
+      "folder": "preproc",
+      "status": "pass",
+      "description": "PREPROC",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
       "file": "python/basic/T01.01-python-basic.puml",
       "folder": "python/basic",
       "status": "pass",
@@ -7932,6 +10011,13 @@
       "folder": "python/basic",
       "status": "pass",
       "description": "(1 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "python/basic/python_tab_indented_block.puml",
+      "folder": "python/basic",
+      "status": "pass",
+      "description": "(3 participants)",
       "diagram_class": "SequenceDiagram"
     },
     {
@@ -9181,6 +11267,48 @@
       "diagram_class": "SequenceDiagram"
     },
     {
+      "file": "python/legacy/T11.25-let-without-python.puml",
+      "folder": "python/legacy",
+      "status": "pass",
+      "description": "(0 entities)",
+      "diagram_class": "ClassDiagram"
+    },
+    {
+      "file": "python/legacy/T11.26-let-question-equal.puml",
+      "folder": "python/legacy",
+      "status": "pass",
+      "description": "PREPROC",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "python/legacy/T11.27-let-and-dollar-are-one-variable.puml",
+      "folder": "python/legacy",
+      "status": "pass",
+      "description": "PREPROC",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "python/legacy/T11.28-let-beside-python.puml",
+      "folder": "python/legacy",
+      "status": "pass",
+      "description": "(2 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "python/legacy/T11.29-let-alone-is-a-python-name.puml",
+      "folder": "python/legacy",
+      "status": "pass",
+      "description": "PREPROC",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "python/legacy/T11.30-let-in-procedure.puml",
+      "folder": "python/legacy",
+      "status": "pass",
+      "description": "PREPROC",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
       "file": "python/macro/T12.01-arguments-are-strings.puml",
       "folder": "python/macro",
       "status": "pass",
@@ -9951,6 +12079,34 @@
       "diagram_class": "SequenceDiagram"
     },
     {
+      "file": "sequence/creole-tags-nbsp.puml",
+      "folder": "sequence",
+      "status": "pass",
+      "description": "(2 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "sequence/creole-text-event-handler.puml",
+      "folder": "sequence",
+      "status": "pass",
+      "description": "(2 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "sequence/creole-text-hyphenated-attributes.puml",
+      "folder": "sequence",
+      "status": "pass",
+      "description": "(2 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
+      "file": "sequence/multicast-nbsp.puml",
+      "folder": "sequence",
+      "status": "pass",
+      "description": "(3 participants)",
+      "diagram_class": "SequenceDiagram"
+    },
+    {
       "file": "state/T01.01-composite-autarkic-simple.puml",
       "folder": "state",
       "status": "pass",
@@ -10075,6 +12231,20 @@
       "status": "pass",
       "description": "(6 entities)",
       "diagram_class": "StateDiagram"
+    },
+    {
+      "file": "state/T02.13-concurrent-link-to-nested-state-same-region.puml",
+      "folder": "state",
+      "status": "pass",
+      "description": "(6 entities)",
+      "diagram_class": "StateDiagram"
+    },
+    {
+      "file": "state/T02.14-concurrent-link-to-nested-state-other-region.puml",
+      "folder": "state",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
     },
     {
       "file": "state/T03.01-junction-pseudostate.puml",
@@ -10270,6 +12440,13 @@
       "folder": "stdlib/c4",
       "status": "pass",
       "description": "(7 entities)",
+      "diagram_class": "DescriptionDiagram"
+    },
+    {
+      "file": "stdlib/c4/T08.07-let-rounded-style.puml",
+      "folder": "stdlib/c4",
+      "status": "pass",
+      "description": "(2 entities)",
       "diagram_class": "DescriptionDiagram"
     },
     {
@@ -11421,6 +13598,62 @@
       "diagram_class": "TimingDiagram"
     },
     {
+      "file": "timing/T05.01-unknown-time-label-break.puml",
+      "folder": "timing",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "timing/T05.02-time-label-offset.puml",
+      "folder": "timing",
+      "status": "pass",
+      "description": "(Timing Diagram)",
+      "diagram_class": "TimingDiagram"
+    },
+    {
+      "file": "timing/T05.03-unknown-time-label-message.puml",
+      "folder": "timing",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "timing/T05.04-unknown-time-label-state.puml",
+      "folder": "timing",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "timing/T06.01-analog-empty-range.puml",
+      "folder": "timing",
+      "status": "pass",
+      "description": "(Timing Diagram)",
+      "diagram_class": "TimingDiagram"
+    },
+    {
+      "file": "timing/T06.02-error-ticks-num-on-multiple-zero.puml",
+      "folder": "timing",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "timing/T06.03-error-ticks-every-zero.puml",
+      "folder": "timing",
+      "status": "pass",
+      "description": "(Error)",
+      "diagram_class": "PSystemErrorV2"
+    },
+    {
+      "file": "timing/time-axis-unit-tab.puml",
+      "folder": "timing",
+      "status": "pass",
+      "description": "(Timing Diagram)",
+      "diagram_class": "TimingDiagram"
+    },
+    {
       "file": "wbs/T01.01-autowidth.puml",
       "folder": "wbs",
       "status": "pass",
@@ -11436,6 +13669,139 @@
     },
     {
       "file": "wbs/T02.02-pseudo-node.puml",
+      "folder": "wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "wbs/T03.01-orgmode-syntax.puml",
+      "folder": "wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "wbs/T04.01-direction-left-right.puml",
+      "folder": "wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "wbs/T05.01-arithmetic-notation.puml",
+      "folder": "wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "wbs/T06.01-multilines.puml",
+      "folder": "wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "wbs/T07.01-boxless-arithmetic-several.puml",
+      "folder": "wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "wbs/T07.02-boxless-arithmetic-all.puml",
+      "folder": "wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "wbs/T07.03-boxless-orgmode-several.puml",
+      "folder": "wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "wbs/T07.04-boxless-orgmode-all.puml",
+      "folder": "wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "wbs/T09.01-colors-inline-orgmode.puml",
+      "folder": "wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "wbs/T09.02-colors-inline-arithmetic.puml",
+      "folder": "wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "wbs/T09.03-colors-style-orgmode.puml",
+      "folder": "wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "wbs/T09.04-colors-style-arithmetic.puml",
+      "folder": "wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "wbs/T10.01-style-depth-arrow-boxless.puml",
+      "folder": "wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "wbs/T11.01-word-wrap.puml",
+      "folder": "wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "wbs/T12.01-arrows-alias-as.puml",
+      "folder": "wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "wbs/T12.02-arrows-alias-parentheses.puml",
+      "folder": "wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "wbs/T13.01-creole.puml",
+      "folder": "wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "wbs/T14.01-text-title-single-child.puml",
+      "folder": "wbs",
+      "status": "pass",
+      "description": "Work Breakdown Structure",
+      "diagram_class": "WBSDiagram"
+    },
+    {
+      "file": "wbs/T14.02-text-boxless-root-left-children.puml",
       "folder": "wbs",
       "status": "pass",
       "description": "Work Breakdown Structure",
@@ -11555,6 +13921,13 @@
       "diagram_class": "GanttDiagram"
     },
     {
+      "file": "xgantt/printscale-week-numbering-blanks.puml",
+      "folder": "xgantt",
+      "status": "pass",
+      "description": "(Gantt)",
+      "diagram_class": "GanttDiagram"
+    },
+    {
       "file": "xmi/T03.01-xmi0000.puml",
       "folder": "xmi",
       "status": "pass",
@@ -11598,8 +13971,8 @@
     }
   ],
   "summary": {
-    "total": 1616,
-    "passed": 1611,
+    "total": 1955,
+    "passed": 1950,
     "failed": 0,
     "skipped": 5
   }

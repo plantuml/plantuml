@@ -9,10 +9,10 @@ GitHub that have been fixed.
 See the [Vega README](../README.md) for the test harness and execution notes.
 
 T01 to T15 follow the sections of the documentation page, in order. T16 keeps the diagrams of closed issues, T17 the
-error messages and the warnings, T18 what only the text output draws for now. T01 to T16 are rendered as SVG, UTXT and
-ATXT: the text output is the new renderer of [NWDIAG.md](../../../../../NWDIAG.md) (model, unit-free layout,
-geometry in characters), the SVG is still the former one until step 4 of its migration plan. T17 is SVG only, T18
-text only.
+error messages and the warnings, T18 what the new layout draws and the former renderer could not. T01 to T16 and T18
+are rendered as SVG, UTXT and ATXT, by the renderer of [NWDIAG.md](../../../../../docs/NWDIAG.md): one model, one
+unit-free layout, then one geometry in pixels for the SVG and one in characters for the text, so both outputs are the
+same diagram. T17 is SVG only.
 
 ## Test requirement groups
 
@@ -35,7 +35,7 @@ text only.
 | T15 | Every shape |
 | T16 | Closed issues |
 | T17 | Errors and warnings |
-| T18 | Text output only: what the SVG renderer does not draw yet |
+| T18 | New layout: what the former renderer did not draw |
 
 File names follow `Tnn.xx-<group>-<slug>.puml`; all files are flat in this directory.
 
@@ -89,8 +89,8 @@ File names follow `Tnn.xx-<group>-<slug>.puml`; all files are flat in this direc
 | T15 — Shapes | T15.01 | `T15.01-shapes-actor-to-component.puml` | actor, agent, artifact, boundary, card, cloud, collections, component |
 |  | T15.02 | `T15.02-shapes-control-to-interface.puml` | control, database, entity, file, folder, frame, hexagon, interface |
 |  | T15.03 | `T15.03-shapes-label-to-usecase.puml` | label, node, package, person, queue, stack, rectangle, storage, usecase |
-|  | T15.04 | `T15.04-shapes-folder-alone.puml` | A folder alone (marked FIXME in the documentation) |
-|  | T15.05 | `T15.05-shapes-hexagon-alone.puml` | A hexagon alone: today only its label is drawn (marked FIXME in the documentation) |
+|  | T15.04 | `T15.04-shapes-folder-alone.puml` | A folder alone: the line reaches its body, not the top of its tab (marked FIXME in the documentation) |
+|  | T15.05 | `T15.05-shapes-hexagon-alone.puml` | A hexagon alone: the shape is drawn, the former renderer drew only its label (marked FIXME in the documentation) |
 |  | T15.06 | `T15.06-shapes-folder-hexagon.puml` | A folder and a hexagon on one network |
 |  | T15.07 | `T15.07-shapes-folder-hexagon-long-label.puml` | The same, with a two-line description holding a comma |
 | T16 — Closed issues | T16.01 | `T16.01-issue195-node-on-three-networks.puml` | `router` linked to `dg` and `external`, across `telekom` | [#195](https://github.com/plantuml/plantuml/issues/195) |
@@ -108,9 +108,9 @@ File names follow `Tnn.xx-<group>-<slug>.puml`; all files are flat in this direc
 |  | T17.03 | `T17.03-error-nested-network.puml` | A network cannot be nested |
 |  | T17.04 | `T17.04-warning-unknown-attribute.puml` | Unknown attributes of a node and of a group: a warning with the line and the known attributes, the diagram is drawn | [#1223](https://github.com/plantuml/plantuml/issues/1223) |
 |  | T17.05 | `T17.05-warning-attribute-outside.puml` | An attribute outside any network or group: a warning (it used to throw a `NullPointerException`) |
-| T18 — Text output | T18.01 | `T18.01-text-alternate-arrangement.puml` | `arrangement = alternate`: every other node above the bus, half the width | [#2038](https://github.com/plantuml/plantuml/issues/2038) |
-|  | T18.02 | `T18.02-text-peer-link-elbow.puml` | A peer link whose ends are not in the same column turns on its hidden bus |
-|  | T18.03 | `T18.03-text-consecutive-networks.puml` | Two networks one right after the other: the addresses of the links between them get their own rows |
+| T18 — New layout | T18.01 | `T18.01-layout-alternate-arrangement.puml` | `arrangement = alternate`: every other node above the bus, half the width | [#2038](https://github.com/plantuml/plantuml/issues/2038) |
+|  | T18.02 | `T18.02-layout-peer-link-elbow.puml` | A peer link whose ends are not in the same column turns on its hidden bus |
+|  | T18.03 | `T18.03-layout-consecutive-networks.puml` | Two networks one right after the other: the addresses of the links between them get their own rows |
 
 ## Notes
 

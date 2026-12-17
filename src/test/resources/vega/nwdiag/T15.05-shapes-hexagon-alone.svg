@@ -1,9 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="107px" preserveAspectRatio="none" style="width:187px;height:107px;background:#FFFFFF;" version="1.1" viewBox="0 0 187 107" width="187px" zoomAndPan="magnify">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="66px" preserveAspectRatio="none" style="width:178px;height:66px;background:#FFFFFF;" version="1.1" viewBox="0 0 178 66" width="178px" zoomAndPan="magnify">
   <defs/>
   <g font-family="sans-serif" lengthAdjust="spacing">
-    <text fill="#000" font-size="12" textLength="44.025" x="5" y="14.333">Network</text>
-    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="126.15" x="54.025" y="8.5"/>
-    <path d="M119.1,13.5 L119.1,43.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <text fill="#000" font-size="12" textLength="48.075" x="93.063" y="57.833">Hexagon</text>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:0.5;" width="116.15" x="57.025" y="9.667"/>
+    <path d="M115.1,14.667 L115.1,38.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M67.025,49.667 L91.063,38.667 L139.138,38.667 L163.175,49.667 L139.138,60.667 L91.063,60.667 L67.025,49.667" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="12" textLength="48.075" x="91.063" y="53">Hexagon</text>
+    <text fill="#000" font-size="12" textLength="44.025" x="5" y="15.5">Network</text>
   </g>
 </svg>

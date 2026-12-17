@@ -1,25 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="433px" preserveAspectRatio="none" style="width:152px;height:433px;background:#FFFFFF;" version="1.1" viewBox="0 0 152 433" width="152px" zoomAndPan="magnify">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="304px" preserveAspectRatio="none" style="width:143px;height:304px;background:#FFFFFF;" version="1.1" viewBox="0 0 143 304" width="143px" zoomAndPan="magnify">
   <defs/>
   <g font-family="sans-serif" lengthAdjust="spacing">
-    <text fill="#000" font-size="12" x="41" y="14.333"> </text>
-    <text fill="#000" font-size="12" x="41" y="126.333"> </text>
-    <text fill="#000" font-size="12" textLength="29.325" x="11.675" y="228.333">proxy</text>
-    <text fill="#000" font-size="12" textLength="36" x="5" y="330.333">default</text>
-    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="99.975" x="46" y="222.5"/>
-    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="99.975" x="46" y="324.5"/>
-    <path d="M95.988,85.5 L95.988,120.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <path d="M95.988,120.5 L95.988,155.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <path d="M93.988,187.5 L93.988,222.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <path d="M97.988,227.5 L97.988,257.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <path d="M97.988,289.5 L97.988,324.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <path d="M93.988,329.5 L93.988,359.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <path d="M70.595,52.263 C73.674,45.419 77.705,44.443 82.862,50.247 C84.565,41.838 91.072,41.308 96.49,46.533 C101.913,41.83 107.115,43.552 109.725,49.901 C114.712,44.685 120.09,45.423 123.158,52.073 C131.528,54.122 132.918,58.22 128.118,65.232 C133.647,71.778 131.055,75.173 124.185,77.856 C122.117,87.002 117.856,88.254 110.454,82.91 C107.688,90.986 102.829,93.226 95.993,87.035 C90.961,91.406 84.831,89.709 83.375,82.972 C77.153,87.91 71.114,87.112 69.254,78.445 C61.141,78.437 58.15,73.514 61.234,66.182 C56.499,57.812 61.381,51.251 70.595,52.263" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="12" textLength="39.975" x="76" y="67.833">internet</text>
-    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="51.275" x="70.35" y="155.5"/>
-    <text fill="#000" font-size="12" textLength="31.275" x="80.35" y="174.833">router</text>
-    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="40.025" x="75.975" y="257.5"/>
-    <text fill="#000" font-size="12" textLength="20.025" x="85.975" y="276.833">app</text>
-    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="33.35" x="79.313" y="359.5"/>
-    <text fill="#000" font-size="12" textLength="13.35" x="89.313" y="378.833">db</text>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:0.5;" width="89.975" x="49" y="153.192"/>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:0.5;" width="89.975" x="49" y="238.192"/>
+    <path d="M93.988,49.192 L93.988,73.192" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M93.988,73.192 L93.988,97.192" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M93.988,129.192 L93.988,153.192" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M93.988,158.192 L93.988,182.192" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M93.988,214.192 L93.988,238.192" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M93.988,243.192 L93.988,267.192" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M68.595,15.954 C71.674,9.111 75.705,8.134 80.862,13.939 C82.565,5.53 89.072,5 94.49,10.225 C99.913,5.522 105.115,7.244 107.725,13.592 C112.712,8.377 118.09,9.115 121.158,15.765 C129.528,17.813 130.918,21.911 126.118,28.924 C131.647,35.47 129.055,38.865 122.185,41.548 C120.117,50.694 115.856,51.946 108.454,46.602 C105.688,54.678 100.829,56.918 93.993,50.726 C88.961,55.098 82.831,53.401 81.375,46.664 C75.153,51.602 69.114,50.803 67.254,42.137 C59.141,42.129 56.15,37.205 59.234,29.874 C54.499,21.504 59.381,14.943 68.595,15.954" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="12" textLength="39.975" x="74" y="31.525">internet</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="51.275" x="68.35" y="97.192"/>
+    <text fill="#000" font-size="12" textLength="31.275" x="78.35" y="116.525">router</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="40.025" x="73.975" y="182.192"/>
+    <text fill="#000" font-size="12" textLength="20.025" x="83.975" y="201.525">app</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="33.35" x="77.313" y="267.192"/>
+    <text fill="#000" font-size="12" textLength="13.35" x="87.313" y="286.525">db</text>
+    <text fill="#000" font-size="12" textLength="29.325" x="11.675" y="159.025">proxy</text>
+    <text fill="#000" font-size="12" textLength="36" x="5" y="244.025">default</text>
   </g>
 </svg>

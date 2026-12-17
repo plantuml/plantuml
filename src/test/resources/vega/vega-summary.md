@@ -2,8 +2,8 @@
 
 | Metric | Icon | Count |
 |---|:---:|---:|
-| Total   | = | 1616 |
-| Passed  | :white_check_mark: | 1611 |
+| Total   | = | 1955 |
+| Passed  | :white_check_mark: | 1950 |
 | Failed  | :x: | 0 |
 | Skipped | :fast_forward: | 5 |
 

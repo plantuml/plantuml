@@ -578,9 +578,11 @@ nwdiagDiagram {
 	network {
 	    BackgroundColor: var(--grey-blue);
 		FontSize 12
+		HorizontalAlignment right
 	}
 	server {
 		FontSize 12
+		HorizontalAlignment center
 	}
 	group {
 		FontSize 12

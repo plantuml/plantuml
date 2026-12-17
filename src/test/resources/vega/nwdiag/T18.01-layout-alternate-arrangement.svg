@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="179px" preserveAspectRatio="none" style="width:404px;height:179px;background:#FFFFFF;" version="1.1" viewBox="0 0 404 179" width="404px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:0.5;" width="342.075" x="57.025" y="74"/>
+    <path d="M92.7,79 L92.7,103" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M92.7,38 L92.7,74" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M172.013,79 L172.013,103" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M172.013,50 L172.013,74" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M256.363,79 L256.363,103" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M256.363,48 L256.363,74" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M348.088,79 L348.088,103" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M348.088,38 L348.088,74" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <ellipse cx="92.7" cy="111.5" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/>
+    <path d="M92.7,119.5 L92.7,146.5 M79.7,127.5 L105.7,127.5 M92.7,146.5 L79.7,161.5 M92.7,146.5 L105.7,161.5" fill="none" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="12" textLength="27.975" x="78.713" y="172.333">Actor</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="51.35" x="67.025" y="6"/>
+    <text fill="#000" font-size="12" textLength="31.35" x="77.025" y="25.333">Agent</text>
+    <rect fill="#F1F1F1" height="35" style="stroke:#181818;stroke-width:0.5;" width="67.275" x="138.375" y="103"/>
+    <polygon fill="#F1F1F1" points="188.65,108,188.65,122,200.65,122,200.65,114,194.65,108,188.65,108" style="stroke:#181818;stroke-width:0.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="194.65" x2="194.65" y1="108" y2="114"/>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="200.65" x2="194.65" y1="114" y2="114"/>
+    <text fill="#000" font-size="12" textLength="37.275" x="148.375" y="125.333">Artifact</text>
+    <path d="M151.513,10 L151.513,34 M151.513,22 L168.513,22" fill="none" style="stroke:#181818;stroke-width:0.5;"/>
+    <ellipse cx="180.513" cy="22" fill="#F1F1F1" rx="12" ry="12" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="12" textLength="51.375" x="146.325" y="47.333">Boundary</text>
+    <rect fill="#F1F1F1" height="18" style="stroke:#181818;stroke-width:0.5;" width="46.025" x="233.35" y="103"/>
+    <text fill="#000" font-size="12" textLength="26.025" x="243.35" y="115.333">Card</text>
+    <path d="M234.461,15.725 C236.494,8.558 242.044,7.311 247.006,12.828 C248.949,6.452 253.523,5.855 258.222,9.845 C263.589,5.338 267.153,6.752 268.754,13.4 C272.637,8.401 277.126,9.714 279.307,15.126 C287.283,16.235 288.747,22.218 284.116,28.027 C290.27,34.196 287.669,40.575 279.298,41.581 C277.247,46.955 271.853,47.633 268.135,43.547 C265.138,49.034 261.248,50.089 256.572,45.467 C251.853,49.553 249.065,48.318 246.89,42.881 C242.211,47.709 237.144,46.303 235.195,40.01 C227.296,39.469 225.5,34.672 229.49,28.326 C225.073,22.368 227.354,17.137 234.461,15.725" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="12" textLength="31.425" x="240.65" y="30.333">Cloud</text>
+    <rect fill="#F1F1F1" height="28" style="stroke:#181818;stroke-width:0.5;" width="74.8" x="312.688" y="107"/>
+    <rect fill="#F1F1F1" height="28" style="stroke:#181818;stroke-width:0.5;" width="74.8" x="308.688" y="103"/>
+    <text fill="#000" font-size="12" textLength="58.8" x="316.688" y="120.333">Collections</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="82.025" x="307.075" y="6"/>
+    <text fill="#000" font-size="12" textLength="62.025" x="317.075" y="25.333">Component</text>
+    <text fill="#000" font-size="12" textLength="44.025" x="5" y="79.833">Network</text>
+  </g>
+</svg>

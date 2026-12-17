@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="219px" preserveAspectRatio="none" style="width:129px;height:219px;background:#FFFFFF;" version="1.1" viewBox="0 0 129 219" width="129px" zoomAndPan="magnify">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="180px" preserveAspectRatio="none" style="width:130px;height:180px;background:#FFFFFF;" version="1.1" viewBox="0 0 130 180" width="130px" zoomAndPan="magnify">
   <defs/>
   <g font-family="sans-serif" lengthAdjust="spacing">
-    <text fill="#000" font-size="12" textLength="23.325" x="5" y="14.333">net1</text>
-    <text fill="#000" font-size="12" textLength="23.325" x="5" y="116.333">net2</text>
-    <rect fill="#E7E7E7" height="42" style="stroke:#E7E7E7;stroke-width:1;" width="69.375" x="43.325" y="38.5"/>
-    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="89.375" x="33.325" y="8.5"/>
-    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="89.375" x="33.325" y="110.5"/>
-    <path d="M80.013,13.5 L80.013,43.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <path d="M76.013,115.5 L76.013,145.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="59.375" x="48.325" y="43.5"/>
-    <text fill="#000" font-size="12" textLength="39.375" x="58.325" y="62.833">thing_1</text>
-    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="59.375" x="48.325" y="145.5"/>
-    <text fill="#000" font-size="12" textLength="39.375" x="58.325" y="164.833">thing_2</text>
+    <rect fill="#E7E7E7" height="52" style="stroke:#E7E7E7;stroke-width:1;" width="79.375" x="46.325" y="38.667"/>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:0.5;" width="79.375" x="46.325" y="9.667"/>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:0.5;" width="79.375" x="46.325" y="114.667"/>
+    <path d="M86.013,14.667 L86.013,48.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M86.013,119.667 L86.013,143.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="59.375" x="56.325" y="48.667"/>
+    <text fill="#000" font-size="12" textLength="39.375" x="66.325" y="68">thing_1</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="59.375" x="56.325" y="143.667"/>
+    <text fill="#000" font-size="12" textLength="39.375" x="66.325" y="163">thing_2</text>
+    <text fill="#000" font-size="12" textLength="23.325" x="5" y="15.5">net1</text>
+    <text fill="#000" font-size="12" textLength="23.325" x="5" y="120.5">net2</text>
   </g>
 </svg>

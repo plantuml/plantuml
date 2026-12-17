@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="240px" preserveAspectRatio="none" style="width:316px;height:240px;background:#FFFFFF;" version="1.1" viewBox="0 0 316 240" width="316px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:0.5;" width="275.788" x="35.65" y="9.667"/>
+    <path d="M73.35,14.667 L73.35,38.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M73.35,70.667 L73.35,179.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M174.369,14.667 L174.369,38.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M273.738,14.667 L273.738,38.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M273.738,70.667 L273.738,97.167" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M174.369,97.167 L174.369,123.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M73.35,179.667 L73.35,203.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M174.369,97.167 L273.738,97.167" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <text fill="#000" font-size="11" textLength="39.669" x="77.35" y="25.222">10.0.0.1</text>
+    <text fill="#000" font-size="11" textLength="39.669" x="178.369" y="110.222">10.0.9.9</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="55.4" x="45.65" y="38.667"/>
+    <text fill="#000" font-size="12" textLength="35.4" x="55.65" y="58">web01</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="55.4" x="146.669" y="38.667"/>
+    <text fill="#000" font-size="12" textLength="35.4" x="156.669" y="58">web02</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="55.4" x="246.038" y="38.667"/>
+    <text fill="#000" font-size="12" textLength="35.4" x="256.038" y="58">web03</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="58.7" x="145.019" y="123.667"/>
+    <text fill="#000" font-size="12" textLength="38.7" x="155.019" y="143">backup</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="33.35" x="56.675" y="203.667"/>
+    <text fill="#000" font-size="12" textLength="13.35" x="66.675" y="223">db</text>
+    <text fill="#000" font-size="12" textLength="22.65" x="5" y="15.5">dmz</text>
+  </g>
+</svg>

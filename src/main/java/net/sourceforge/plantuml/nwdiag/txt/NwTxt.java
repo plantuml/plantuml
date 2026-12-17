@@ -233,32 +233,15 @@ public final class NwTxt implements AsciiBlock {
 		}
 	}
 
-	// On the top border, between the lines when there is room
+	// On the top border, between the lines that cross it
 	private void drawGroupLabels() {
 		for (NwGroup group : model.getGroups()) {
 			final String label = metrics.getGroupLabel(group);
-			final double[] border = geometry.getGroupBorder(group);
-			if (label == null || border == null)
+			if (label == null || geometry.getGroupBorder(group) == null)
 				continue;
-			final String text = " " + label + " ";
-			final int x0 = cell(border[0]);
-			final int y0 = cell(border[1]);
-			final int x1 = cell(border[2]);
-			int start = x0 + 2;
-			for (int x = x0 + 2; x < x1 - text.length(); x++)
-				if (isFreeOfLines(x, y0, text.length())) {
-					start = x;
-					break;
-				}
-			canvas.text(start, y0, text);
+			final int x = cell(geometry.getGroupLabelX(group));
+			canvas.text(x - 1, cell(geometry.getGroupLabelY(group)), " " + label + " ");
 		}
-	}
-
-	private boolean isFreeOfLines(int x, int y, int length) {
-		for (int k = 0; k < length; k++)
-			if (canvas.get(x + k, y) == charset.line())
-				return false;
-		return true;
 	}
 
 	// The box hides what is behind it; the line of the node meets its border

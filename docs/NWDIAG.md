@@ -7,8 +7,9 @@ layout.
 
 The regression net is in `src/test/resources/vega/nwdiag/` (see its README): one
 test per example of <https://plantuml.com/nwdiag> (T01 to T15), the diagrams of the
-closed issues (T16), the error messages and the warnings (T17), and what only the
-text output draws for now (T18). Every step below is checked against it.
+closed issues (T16), the error messages and the warnings (T17), and what the new
+layout draws and the former renderer could not (T18). Every step below is checked
+against it.
 
 ---
 
@@ -23,7 +24,8 @@ text output draws for now (T18). Every step below is checked against it.
 - Positions are computed while drawing: `drawNetworkTube()` stores `y`, `xmin` and
   `xmax` in each `Network`, which `NServerDraw.drawLinks()` reads afterwards.
 - There was no text rendering: `-tutxt` fell back to the generic output, which only
-  places the labels. Since step 3 of section 5, the text output is the new renderer.
+  places the labels. Since step 3 of section 5, the text output is the new renderer,
+  and since step 4 the pixel output too.
 
 The proposal is the pipeline that `chart` already uses (resolve once, then one
 renderer per medium), with one more stage because a network diagram has a real
@@ -41,6 +43,10 @@ the pixel renderings are the same diagram.
 ---
 
 ## 2. Where we are
+
+This section describes the code as it was before the migration. Since step 4 of
+section 5, both outputs come from the new pipeline; the old classes are still built
+from the commands, unused, until step 5 removes them.
 
 ### 2.1 Code map (about 3100 lines)
 
@@ -119,7 +125,7 @@ Open, and where they land in the plan of section 5:
 | [#1221](https://github.com/plantuml/plantuml/issues/1221) | Nested groups | 6 |
 | [#2220](https://github.com/plantuml/plantuml/issues/2220) | A node in two groups | 6 (nested: yes; crossing groups: laid out when possible, else a clear error) |
 | [#1964](https://github.com/plantuml/plantuml/issues/1964) | Line color per network | 6 (stereotypes) |
-| [#1640](https://github.com/plantuml/plantuml/issues/1640), [#2033](https://github.com/plantuml/plantuml/issues/2033) | `HorizontalAlignment` from the style | 4 |
+| [#1640](https://github.com/plantuml/plantuml/issues/1640), [#2033](https://github.com/plantuml/plantuml/issues/2033) | `HorizontalAlignment` from the style | 4 (done) |
 | [#1749](https://github.com/plantuml/plantuml/issues/1749) | Peer link to the left or right | later |
 | [#1750](https://github.com/plantuml/plantuml/issues/1750) | `route { a -> b }` | later |
 | [#1745](https://github.com/plantuml/plantuml/issues/1745) | `shape = router`, `shape = firewall` | later |
@@ -269,7 +275,9 @@ twice:
 |----------|--------|------------|
 | Size of a node | `USymbol.asSmall(...).calculateDimension()` | label width + 2, lines + 2 |
 | Size of a text (address, names) | `TextBlock` + `StringBounder` | `TextStringBounder` (one per character) |
-| Gaps (column, row, group padding) | px, from the style (`Padding`, `Margin`) | 3, 1, 2 |
+| Gaps (column, row, group padding) | px, constants of `NwMetricsPixel` for now (20, 24, 10); the style's `Padding` and `Margin` later | 3, 1, 2 |
+| Bus height, overhang of a bus past its first and last line, width of a line | 5, 10, 0 | 1, 1, 1 |
+| Header of a group | a band above the boxes, as high as the label | the top border, the label written on it |
 
 From them, `NwGeometry` computes, for each column, the room left and right of its
 line (the box is centered on the line, the addresses are written **beside** it, on
@@ -287,7 +295,12 @@ just over the bus it goes down to: never on the border of a group.
 
 The pixel renderer draws the geometry with `UGraphic`: tubes, lines (the jump of
 `VerticalLine` is kept for the crossings), addresses, nodes, groups. For the
-hexagon it draws the shape itself instead of relying on `asSmall()`.
+hexagon it draws the shape itself instead of relying on `asSmall()`. A line stops on
+the outline of its node as the node's `TextBlock` gives it (`getMagneticBorder()`):
+on the body of a folder, not on the top of its tab. Fonts, colors, strokes, shadows
+and `HorizontalAlignment` come from the style (`network`, `server`, `arrow` and the
+group style); the skin gives `right` to the network names and `center` to the node
+labels, the former hard-coded values.
 
 The text renderer draws the same geometry on an `InfinitePlan`, through an
 `NwCharset`:
@@ -449,8 +462,6 @@ does not close a door.
   can be made contiguous, and get an error that says so otherwise.
 - Stereotypes on networks, nodes and groups, for the style:
   `network dmz <<public>> {` then `.public { LineColor ... }` (#1964, #1224).
-- `HorizontalAlignment` read from the style for network names, addresses and node
-  labels (#1640, #2033).
 
 ---
 
@@ -494,14 +505,35 @@ as well; each step is one commit, checked against the whole Vega suite.
    on its hidden bus, and the addresses of the links between two networks that
    follow each other get rows of their own instead of being written over the upper
    network.
-4. **Pixel renderer** on the same geometry: addresses beside the line, labels next
-   to their bus, groups as wide as their label, the hexagon drawn. No pragma (section
-   7): it replaces the old renderer at once, and the SVG references of T01 to T17
-   are regenerated and reviewed one by one in the same commit.
+4. **Pixel renderer** (done). `nwdiag.pixel`: `NwMetricsPixel` (sizes from the
+   `StringBounder` and the style), `NwHexagon` (the hexagon around the label of
+   `asSmall()`) and `NwPixel`, the `TextBlock` that draws the geometry;
+   `NwDiagram.getTextBlock()` returns it, with no pragma (section 7), and the old
+   drawing code of `NwDiagram` is gone. Addresses are beside the line, groups as wide
+   as their label and the label never hides a line, the hexagon is drawn, the
+   alignment comes from the style (#1640, #2033), the border of a group takes its
+   `LineColor` and `LineThickness` (T16.08). `NwGeometry` serves both media: the
+   height of a bus, its overhang and the width of a line come from `NwMetrics`, and
+   so do the header of a group (a band that holds the label, in pixels) and the room
+   between the labels of two networks. The text output did not move. The SVG
+   references of T01 to T17 were regenerated and reviewed one by one, with the two
+   stdlib tests that are network diagrams (`stdlib/office/T21.04`,
+   `stdlib2/office/T19.04`); T18 is drawn in SVG too, and its files were renamed
+   from `text` to `layout`. Two things differ from what this step announced:
+   - **The label of a network stays in the left gutter**, as before (T16.01
+     `telekom`, T12.13 `n2`). Next to its bus, it would sit between the bus and the
+     line of the column before, with the addresses that line may carry: it needs a
+     room of its own in the width of the columns, and in the text as well, since both
+     media share the geometry. That is a change of layout for both outputs,
+     proposed for step 6.
+   - **The gaps are constants** of `NwMetricsPixel`, not the `Padding` and `Margin`
+     of the style: the skin defines none for nwdiag today, and reading them belongs
+     with the stereotypes of step 6.
 5. **Clean-up.** The old classes go (`next/*`, `VerticalLine`, most of `NwDiagram`,
    `NServer`), and the commands only feed the model.
-6. **Features**: peer link attributes and labels, nested groups, stereotypes,
-   alignment, then sideways peer links and routes.
+6. **Features**: peer link attributes and labels, nested groups, stereotypes (with
+   the gaps from the style), the label of a network next to its bus, then sideways
+   peer links and routes.
 
 ## 6. Prototype
 

@@ -53,20 +53,8 @@ import net.sourceforge.plantuml.core.DiagramDescription;
 import net.sourceforge.plantuml.core.DiagramType;
 import net.sourceforge.plantuml.core.ImageData;
 import net.sourceforge.plantuml.core.UmlSource;
-import net.sourceforge.plantuml.jaws.Jaws;
-import net.sourceforge.plantuml.klimt.UTranslate;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.creole.Display;
-import net.sourceforge.plantuml.klimt.drawing.UGraphic;
-import net.sourceforge.plantuml.klimt.font.FontConfiguration;
-import net.sourceforge.plantuml.klimt.font.StringBounder;
-import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
-import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
-import net.sourceforge.plantuml.klimt.shape.TextBlockUtils;
-import net.sourceforge.plantuml.klimt.shape.UDrawable;
-import net.sourceforge.plantuml.klimt.shape.UEmpty;
-import net.sourceforge.plantuml.klimt.sprite.SpriteContainerEmpty;
 import net.sourceforge.plantuml.nwdiag.core.NServer;
 import net.sourceforge.plantuml.nwdiag.core.NStackable;
 import net.sourceforge.plantuml.nwdiag.core.Network;
@@ -75,18 +63,11 @@ import net.sourceforge.plantuml.nwdiag.layout.NwLayout;
 import net.sourceforge.plantuml.nwdiag.model.NwAttributes;
 import net.sourceforge.plantuml.nwdiag.model.NwModel;
 import net.sourceforge.plantuml.nwdiag.model.NwModelBuilder;
-import net.sourceforge.plantuml.nwdiag.next.GridTextBlockDecorated;
-import net.sourceforge.plantuml.nwdiag.next.NBar;
 import net.sourceforge.plantuml.nwdiag.next.NPlayField;
-import net.sourceforge.plantuml.nwdiag.next.NServerDraw;
+import net.sourceforge.plantuml.nwdiag.pixel.NwPixel;
 import net.sourceforge.plantuml.nwdiag.txt.NwTxt;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
-import net.sourceforge.plantuml.style.SName;
-import net.sourceforge.plantuml.style.Style;
-import net.sourceforge.plantuml.style.StyleBuilder;
-import net.sourceforge.plantuml.style.StyleQueries;
-import net.sourceforge.plantuml.style.StyleQuery;
 import net.sourceforge.plantuml.utils.LineLocation;
 import net.sourceforge.plantuml.warning.Warning;
 
@@ -355,131 +336,13 @@ public class NwDiagram extends TitledDiagram {
 		return NwAttributes.parse(definition);
 	}
 
+	/**
+	 * The image formats: the new model, laid out without unit, drawn in pixels on
+	 * the same geometry as the text (NWDIAG.md, 4.4).
+	 */
 	@Override
 	public TextBlock getTextBlock(int num, FileFormatOption fileFormatOption) {
-		return new TextBlock() {
-			public void drawU(UGraphic ug) {
-				drawMe(ug);
-			}
-
-			public XDimension2D calculateDimension(StringBounder stringBounder) {
-				return getTotalDimension(stringBounder);
-			}
-
-		};
-	}
-
-	private StyleQuery getStyleDefinitionNetwork(SName sname) {
-		return StyleQueries.NWDIAG.add(sname);
-	}
-
-	private TextBlock toTextBlockForNetworkName(String name, String s) {
-		if (s != null)
-			name += "" + Jaws.BLOCK_E1_NEWLINE + s;
-
-		final StyleBuilder styleBuilder = getSkinParam().getCurrentStyleBuilder();
-		final Style style = styleBuilder.getMergedStyle(getStyleDefinitionNetwork(SName.network));
-		final FontConfiguration fontConfiguration = style.getFontConfiguration(getSkinParam().getIHtmlColorSet());
-		return Display.getWithNewlines(getPragma(), name).create(fontConfiguration, HorizontalAlignment.RIGHT,
-				new SpriteContainerEmpty());
-	}
-
-	private XDimension2D getTotalDimension(StringBounder stringBounder) {
-		return TextBlockUtils.getMinMax(new UDrawable() {
-			public void drawU(UGraphic ug) {
-				drawMe(ug);
-			}
-		}, stringBounder, true).getDimension();
-	}
-
-	private final double margin = 5;
-
-	private void drawMe(UGraphic ug) {
-		ug = ug.apply(new UTranslate(margin, margin));
-
-		final StringBounder stringBounder = ug.getStringBounder();
-
-		double deltaX = 0;
-		double deltaY = 0;
-
-		final GridTextBlockDecorated grid = buildGrid(stringBounder);
-
-		for (int i = 0; i < networks.size(); i++) {
-			final Network current = networks.get(i);
-			final String address = current.getOwnAdress();
-			final TextBlock desc = toTextBlockForNetworkName(current.getDisplayName(), address);
-			final XDimension2D dim = desc.calculateDimension(stringBounder);
-			if (i == 0)
-				deltaY = (dim.getHeight() - GridTextBlockDecorated.NETWORK_THIN) / 2;
-
-			deltaX = Math.max(deltaX, dim.getWidth());
-		}
-		double y = 0;
-		for (int i = 0; i < networks.size(); i++) {
-			final Network current = networks.get(i);
-			final String address = current.getOwnAdress();
-			final TextBlock desc = toTextBlockForNetworkName(current.getDisplayName(), address);
-			final XDimension2D dim = desc.calculateDimension(stringBounder);
-			desc.drawU(ug.apply(new UTranslate(deltaX - dim.getWidth(), y)));
-
-			y += grid.lineHeight(stringBounder, i);
-		}
-		deltaX += 5;
-
-		grid.drawU(ug.apply(new UTranslate(deltaX, deltaY)));
-		final XDimension2D dimGrid = grid.calculateDimension(stringBounder);
-
-		ug.apply(new UTranslate(dimGrid.getWidth() + deltaX + margin, dimGrid.getHeight() + deltaY + margin))
-				.draw(new UEmpty(1, 1));
-
-	}
-
-	private Map<Network, String> getLinks(NServer element) {
-		final Map<Network, String> result = new LinkedHashMap<>();
-		for (Network network : networks) {
-			final String s = element.getAdress(network);
-			if (s != null)
-				result.put(network, s);
-
-		}
-		return result;
-	}
-
-	private GridTextBlockDecorated buildGrid(StringBounder stringBounder) {
-
-		playField.fixGroups(groups, servers.values());
-
-		final GridTextBlockDecorated grid = new GridTextBlockDecorated(networks.size(), servers.size(), groups,
-				networks, getSkinParam());
-
-		final Map<NBar, Integer> layout = playField.doLayout();
-		for (int i = 0; i < networks.size(); i++) {
-			final Network current = networks.get(i);
-			for (Map.Entry<String, NServer> ent : servers.entrySet()) {
-				final NServer server = ent.getValue();
-				if (server.getMainNetworkNext() == current) {
-					final Map<Network, String> conns = getLinks(server);
-					final Integer col = layout.get(server.getBar());
-					if (col == null)
-						continue;
-					double topMargin = NServerDraw.MAGIC;
-					NwGroup group = getGroupOf(server);
-					if (group != null)
-						topMargin += group.getTopHeaderHeight(stringBounder, getSkinParam());
-					grid.add(i, col, server.getDraw(topMargin, conns, networks, getSkinParam()));
-				}
-			}
-		}
-
-		return grid;
-	}
-
-	private NwGroup getGroupOf(NServer server) {
-		for (NwGroup group : groups)
-			if (group.contains(server))
-				return group;
-
-		return null;
+		return new NwPixel(NwLayout.create(getModel()), getSkinParam());
 	}
 
 	public CommandExecutionResult setProperty(String property, String value, LineLocation location) {

@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="126px" preserveAspectRatio="none" style="width:380px;height:126px;background:#FFFFFF;" version="1.1" viewBox="0 0 380 126" width="380px" zoomAndPan="magnify">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="105px" preserveAspectRatio="none" style="width:361px;height:105px;background:#FFFFFF;" version="1.1" viewBox="0 0 361 105" width="361px" zoomAndPan="magnify">
   <defs/>
   <g font-family="sans-serif" lengthAdjust="spacing">
-    <text fill="#000" font-size="12" textLength="39.375" x="5" y="14.333">internal</text>
-    <rect fill="#E7E7E7" height="51" style="stroke:#E7E7E7;stroke-width:1;" width="133.4" x="230.175" y="38.5"/>
-    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="324.2" x="49.375" y="8.5"/>
-    <path d="M94.075,13.5 L94.075,48" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <path d="M179.475,13.5 L179.475,48" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <path d="M260.525,13.5 L260.525,43.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <path d="M337.225,13.5 L337.225,48" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="55.4" x="64.375" y="48"/>
-    <text fill="#000" font-size="12" textLength="35.4" x="74.375" y="67.333">web01</text>
-    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="55.4" x="149.775" y="48"/>
-    <text fill="#000" font-size="12" textLength="35.4" x="159.775" y="67.333">web02</text>
-    <path d="M235.175,53.5 C235.175,43.5 258.525,43.5 258.525,43.5 C258.525,43.5 281.875,43.5 281.875,53.5 L281.875,74.5 C281.875,84.5 258.525,84.5 258.525,84.5 C258.525,84.5 235.175,84.5 235.175,74.5 L235.175,53.5" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
-    <path d="M235.175,53.5 C235.175,63.5 258.525,63.5 258.525,63.5 C258.525,63.5 281.875,63.5 281.875,53.5" fill="none" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="12" textLength="26.7" x="245.175" y="76.833">db01</text>
-    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="46.7" x="311.875" y="48"/>
-    <text fill="#000" font-size="12" textLength="26.7" x="321.875" y="67.333">db02</text>
+    <rect fill="#E7E7E7" height="61" style="stroke:#E7E7E7;stroke-width:1;" width="133.4" x="223.175" y="38.667"/>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:0.5;" width="294.2" x="62.375" y="9.667"/>
+    <path d="M256.525,14.667 L256.525,48.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M323.225,14.667 L323.225,48.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M100.075,14.667 L100.075,48.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M175.475,14.667 L175.475,48.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M233.175,58.667 C233.175,48.667 256.525,48.667 256.525,48.667 C256.525,48.667 279.875,48.667 279.875,58.667 L279.875,79.667 C279.875,89.667 256.525,89.667 256.525,89.667 C256.525,89.667 233.175,89.667 233.175,79.667 L233.175,58.667" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+    <path d="M233.175,58.667 C233.175,68.667 256.525,68.667 256.525,68.667 C256.525,68.667 279.875,68.667 279.875,58.667" fill="none" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="12" textLength="26.7" x="243.175" y="82">db01</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="46.7" x="299.875" y="48.667"/>
+    <text fill="#000" font-size="12" textLength="26.7" x="309.875" y="68">db02</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="55.4" x="72.375" y="48.667"/>
+    <text fill="#000" font-size="12" textLength="35.4" x="82.375" y="68">web01</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="55.4" x="147.775" y="48.667"/>
+    <text fill="#000" font-size="12" textLength="35.4" x="157.775" y="68">web02</text>
+    <text fill="#000" font-size="12" textLength="39.375" x="5" y="15.5">internal</text>
   </g>
 </svg>

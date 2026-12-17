@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="207px" preserveAspectRatio="none" style="width:175px;height:207px;background:#FFFFFF;" version="1.1" viewBox="0 0 175 207" width="175px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:0.5;" width="99.369" x="70.9" y="9.667"/>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:0.5;" width="99.369" x="70.9" y="96.667"/>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:0.5;" width="99.369" x="70.9" y="181.667"/>
+    <path d="M108.6,14.667 L108.6,40.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M108.6,72.667 L108.6,96.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M108.6,101.667 L108.6,125.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M108.6,157.667 L108.6,181.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <text fill="#000" font-size="11" textLength="39.669" x="112.6" y="25.222">10.0.0.1</text>
+    <text fill="#000" font-size="11" textLength="39.669" x="112.6" y="36.222">10.0.0.2</text>
+    <text fill="#000" font-size="11" textLength="39.669" x="112.6" y="92.222">20.0.0.1</text>
+    <text fill="#000" font-size="11" textLength="39.669" x="112.6" y="112.222">20.0.0.2</text>
+    <text fill="#000" font-size="11" textLength="39.669" x="112.6" y="177.222">30.0.0.2</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="55.4" x="80.9" y="40.667"/>
+    <text fill="#000" font-size="12" textLength="35.4" x="90.9" y="60">web01</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="55.4" x="80.9" y="125.667"/>
+    <text fill="#000" font-size="12" textLength="35.4" x="90.9" y="145">web02</text>
+    <text fill="#000" font-size="12" x="56.225" y="15.5">a</text>
+    <text fill="#000" font-size="12" x="56.225" y="102.5">b</text>
+    <text fill="#000" font-size="12" x="56.9" y="187.5">c</text>
+    <text fill="#000" font-size="12" textLength="57.9" x="5" y="199.5">30.x.x.x/24</text>
+  </g>
+</svg>

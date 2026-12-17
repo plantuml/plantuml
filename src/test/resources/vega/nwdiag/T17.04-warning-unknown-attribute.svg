@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="234px" preserveAspectRatio="none" style="width:278px;height:234px;background:#FFFFFF;" version="1.1" viewBox="0 0 278 234" width="278px" zoomAndPan="magnify">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="195px" preserveAspectRatio="none" style="width:278px;height:195px;background:#FFFFFF;" version="1.1" viewBox="0 0 278 195" width="278px" zoomAndPan="magnify">
   <defs/>
   <g font-family="sans-serif" lengthAdjust="spacing">
     <rect fill="#FFC" height="85" rx="2.5" ry="2.5" style="stroke:#FD8;stroke-width:3;" width="267.75" x="3" y="3"/>
@@ -8,16 +8,16 @@
     <text fill="#000" font-family="monospace" font-size="10" textLength="257.75" x="10" y="52">Known attributes for a node: address, color, description, shape.</text>
     <text fill="#000" font-family="monospace" font-size="10" textLength="179.375" x="10" y="72">Line 9: unknown attribute "width" for a group.</text>
     <text fill="#000" font-family="monospace" font-size="10" textLength="192.75" x="10" y="82">Known attributes for a group: color, description.</text>
-    <text fill="#000" font-size="12" textLength="22.65" x="46.925" y="104.333">dmz</text>
-    <text fill="#000" font-size="12" textLength="64.575" x="5" y="116.333">210.x.x.x/24</text>
-    <rect fill="#E7E7E7" height="52" style="stroke:#E7E7E7;stroke-width:1;" width="160.8" x="84.575" y="140"/>
-    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="180.8" x="74.575" y="104.5"/>
-    <path d="M119.275,109.5 L119.275,150" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <path d="M209.675,109.5 L209.675,145" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <text fill="#000" font-size="11" textLength="44.55" x="187.4" y="127.806">210.x.x.2</text>
-    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="55.4" x="89.575" y="150"/>
-    <text fill="#000" font-size="12" textLength="35.4" x="99.575" y="169.333">web01</text>
-    <path d="M183.078,153.144 C185.183,147.212 191.164,145.878 195.409,150.688 C198.689,143.428 204.471,143.858 208.856,149.539 C213.079,145.092 217.541,144.949 220.664,150.801 C226.344,146.591 230.854,145.888 233.683,153.85 C240.056,156.096 241.904,162.18 236.367,166.88 C242.061,172.746 239.84,178.075 233.091,181.068 C230.316,186.896 225.788,189.422 220.72,183.479 C218.419,190.597 213.995,190.396 208.883,186.501 C203.262,191.764 197.881,191.281 195.607,183.177 C189.628,188.239 186.313,185.646 183.875,179.478 C176.638,179.045 172.609,172.946 177.012,166.404 C172.491,159.157 173.897,154.123 183.078,153.144" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
-    <text fill="#000" font-size="12" textLength="35.4" x="189.975" y="169.333">web02</text>
+    <rect fill="#E7E7E7" height="62" style="stroke:#E7E7E7;stroke-width:1;" width="184.65" x="87.575" y="128.667"/>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:0.5;" width="184.65" x="87.575" y="99.667"/>
+    <path d="M125.275,104.667 L125.275,138.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M205.675,104.667 L205.675,138.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <text fill="#000" font-size="11" textLength="44.55" x="209.675" y="115.222">210.x.x.2</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="55.4" x="97.575" y="138.667"/>
+    <text fill="#000" font-size="12" textLength="35.4" x="107.575" y="158">web01</text>
+    <path d="M181.078,146.811 C183.183,140.879 189.164,139.545 193.409,144.354 C196.689,137.095 202.471,137.525 206.856,143.206 C211.079,138.759 215.541,138.616 218.664,144.467 C224.344,140.257 228.854,139.555 231.683,147.516 C238.056,149.762 239.904,155.846 234.367,160.546 C240.061,166.412 237.84,171.742 231.091,174.735 C228.316,180.563 223.788,183.089 218.72,177.145 C216.419,184.264 211.995,184.063 206.883,180.167 C201.262,185.431 195.881,184.948 193.607,176.843 C187.628,181.906 184.313,179.313 181.875,173.144 C174.638,172.712 170.609,166.613 175.012,160.071 C170.491,152.823 171.897,147.79 181.078,146.811" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;"/>
+    <text fill="#000" font-size="12" textLength="35.4" x="187.975" y="163">web02</text>
+    <text fill="#000" font-size="12" textLength="22.65" x="46.925" y="105.5">dmz</text>
+    <text fill="#000" font-size="12" textLength="64.575" x="5" y="117.5">210.x.x.x/24</text>
   </g>
 </svg>

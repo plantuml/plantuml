@@ -51,19 +51,26 @@ import net.sourceforge.plantuml.nwdiag.model.NwSlot;
 
 /**
  * The positions of everything a renderer draws, computed once from the layout and
- * the metrics of one medium (NWDIAG.md, 4.3). Nothing is computed while drawing.
+ * the metrics of one medium (NWDIAG.md, 4.3). Nothing is computed while drawing,
+ * and the same code places the characters of the text output and the pixels of the
+ * images.
  * <p>
  * Horizontally: the network labels end at the gutter; each column has some room
  * left of its line (half the widest box) and right of it (the other half, or the
  * widest address, written beside the line, never across it). A group is at least as
- * wide as its label.
+ * wide as its label, and its label never hides a line.
  * <p>
- * Vertically: a bus is one row; a hidden bus takes no row, unless the peer link
- * makes an elbow on it. A level of nodes holds, from top to bottom, the addresses
- * of the links coming from the bus above, the header of a group, the boxes, then
- * the addresses of the links going down to the next bus.
+ * Vertically: a bus has a height; a hidden bus has none, unless the peer link makes
+ * an elbow on it. A level of nodes holds, from top to bottom, the addresses of the
+ * links coming from the bus above, the header of a group, the boxes, then the
+ * addresses of the links going down to the next bus. The label of a network, with
+ * its address under it, ends before the label of the next one.
  */
 public final class NwGeometry {
+
+	// The widening of a group gives its label exactly the room it lacks: a rounding
+	// error must not send the label back across a line
+	private static final double EPSILON = 0.001;
 
 	private final NwLayout layout;
 	private final NwModel model;
@@ -76,10 +83,11 @@ public final class NwGeometry {
 
 	private final double[] levelY;
 	private final double[] above;
-	// Rows above a bus that follows another bus, for the addresses of the lines that
-	// arrive on it
+	// Room above a bus that follows another bus, for the addresses of the lines that
+	// arrive on it, or for the label of the network above it
 	private final double[] busRoom;
 	private final Map<NwGroup, double[]> groups = new HashMap<>();
+	private final Map<NwGroup, Double> groupLabels = new HashMap<>();
 
 	public NwGeometry(NwLayout layout, NwMetrics metrics) {
 		this.layout = layout;
@@ -107,7 +115,7 @@ public final class NwGeometry {
 
 		double labels = 0;
 		for (NwNetwork network : model.getNetworks()) {
-			final double width = metrics.getNetworkLabelWidth(network);
+			final double width = metrics.getNetworkLabelSize(network).getWidth();
 			if (width > 0)
 				labels = Math.max(labels, width + metrics.getLabelGap());
 		}
@@ -120,7 +128,7 @@ public final class NwGeometry {
 				continue;
 			final int c0 = firstColumn(group);
 			final int c1 = lastColumn(group);
-			double have = 2 * metrics.getGroupPadding() - 1 + metrics.getColumnGap() * (c1 - c0);
+			double have = 2 * metrics.getGroupPadding() - metrics.getLineWidth() + metrics.getColumnGap() * (c1 - c0);
 			for (int c = c0; c <= c1; c++)
 				have += left[c] + right[c];
 			if (have < label + metrics.getGroupLabelMargin())
@@ -141,12 +149,11 @@ public final class NwGeometry {
 		this.busRoom = new double[levels];
 		final double[] below = new double[levels];
 		final double[] boxes = new double[levels];
-		final boolean[] grouped = new boolean[levels];
+		final double[] header = new double[levels];
+		final double[] footer = new double[levels];
 		for (NwNode node : model.getNodes()) {
 			final int level = layout.getLevel(node);
 			boxes[level] = Math.max(boxes[level], metrics.getNodeSize(node).getHeight());
-			if (model.getGroupOf(node) != null)
-				grouped[level] = true;
 			for (NwSlot slot : model.getSlotsOf(node)) {
 				final double height = metrics.getAddressSize(getAddress(node, slot)).getHeight();
 				final int bus = layout.getLevel(slot);
@@ -158,22 +165,45 @@ public final class NwGeometry {
 					busRoom[bus] = Math.max(busRoom[bus], height);
 			}
 		}
-
-		this.levelY = new double[levels];
-		double y = 0;
-		for (int level = 0; level < levels; level++) {
-			levelY[level] = y;
-			final NwSlot slot = layout.getSlotAt(level);
-			if (slot != null) {
-				y += busRoom[level] + busHeight(slot);
-			} else {
-				final double header = grouped[level] ? metrics.getGroupHeader() : 0;
-				above[level] = Math.max(metrics.getMinimalRoom(), above[level]) + header;
-				y += above[level] + boxes[level] + Math.max(metrics.getMinimalRoom(), below[level]) + header;
+		for (NwGroup group : model.getGroups()) {
+			if (group.getMembers().isEmpty())
+				continue;
+			final int top = topLevel(group);
+			for (NwNode node : group.getMembers()) {
+				final int level = layout.getLevel(node);
+				final double room = level == top ? metrics.getGroupHeader(group) : metrics.getGroupFooter();
+				header[level] = Math.max(header[level], room);
+				footer[level] = metrics.getGroupFooter();
 			}
 		}
 
-		// Groups: x0, y0, x1, y1, the cells of the border
+		this.levelY = new double[levels];
+		double y = 0;
+		// The bottom of the label of the last network, and its level
+		double labelBottom = -Double.MAX_VALUE;
+		for (int level = 0; level < levels; level++) {
+			levelY[level] = y;
+			final NwSlot slot = layout.getSlotAt(level);
+			if (slot instanceof NwNetwork) {
+				final NwNetwork network = (NwNetwork) slot;
+				final double height = metrics.getNetworkLabelSize(network).getHeight();
+				if (height > 0) {
+					final double top = y + busRoom[level] + metrics.getNetworkLabelTop(network);
+					final double missing = labelBottom + metrics.getNetworkLabelSpacing() - top;
+					if (missing > 0)
+						busRoom[level] += missing;
+					labelBottom = y + busRoom[level] + metrics.getNetworkLabelTop(network) + height;
+				}
+			}
+			if (slot != null) {
+				y += busRoom[level] + busHeight(slot);
+			} else {
+				above[level] = Math.max(metrics.getMinimalRoom(), above[level]) + header[level];
+				y += above[level] + boxes[level] + Math.max(metrics.getMinimalRoom(), below[level]) + footer[level];
+			}
+		}
+
+		// Groups: x0, y0, x1, y1, their borders
 		for (NwGroup group : model.getGroups()) {
 			if (group.getMembers().isEmpty())
 				continue;
@@ -181,16 +211,19 @@ public final class NwGeometry {
 			double y0 = Double.MAX_VALUE;
 			double y1 = -Double.MAX_VALUE;
 			for (NwNode node : group.getMembers()) {
-				y0 = Math.min(y0, getBoxY(node) - metrics.getGroupHeader());
+				y0 = Math.min(y0, getBoxY(node) - metrics.getGroupHeader(group));
 				y1 = Math.max(y1, getBoxY(node) + metrics.getNodeSize(node).getHeight());
 			}
-			groups.put(group, new double[] { columnX[firstColumn(group)] - metrics.getGroupPadding(), y0,
-					columnX[c1] + left[c1] + right[c1] + metrics.getGroupPadding() - 1, y1 });
+			groups.put(group,
+					new double[] { columnX[firstColumn(group)] - metrics.getGroupPadding(), y0,
+							columnX[c1] + left[c1] + right[c1] + metrics.getGroupPadding() - metrics.getLineWidth(),
+							y1 + metrics.getGroupFooter() - metrics.getLineWidth() });
+			groupLabels.put(group, placeLabel(group));
 		}
 	}
 
 	private void placeColumns() {
-		double x = gutter + metrics.getLabelGap() + 1;
+		double x = gutter + metrics.getLabelGap() + metrics.getBusOverhang();
 		if (model.getGroups().isEmpty() == false)
 			x += metrics.getGroupPadding();
 		for (int c = 0; c < columnX.length; c++) {
@@ -203,65 +236,80 @@ public final class NwGeometry {
 	}
 
 	/**
-	 * Makes room for the label of the group on its top border, between the lines
-	 * that cross it. Returns true when a column was widened.
+	 * The stretches of the header of the group where its label may go: between the
+	 * insets, cut by the lines that go through the header. Pairs of start and end.
 	 */
-	private boolean widenForLabel(NwGroup group) {
-		final double label = metrics.getGroupLabelWidth(group);
-		if (label == 0)
-			return false;
-		// The label is written with a space on each side, from the second cell after
-		// the corner to the second cell before the other one
-		final double need = label + 2;
+	private List<double[]> stretches(NwGroup group) {
 		final int c0 = firstColumn(group);
 		final int c1 = lastColumn(group);
-		final int top = topLevel(group);
-		final List<Integer> crossing = new ArrayList<>();
-		for (int c = c0; c <= c1; c++)
-			for (NwNode node : model.getNodes())
-				if (layout.getColumn(node) == c && crossesLevel(node, top) && crossing.contains(c) == false)
-					crossing.add(c);
-
+		final double lw = metrics.getLineWidth();
 		final double x0 = columnX[c0] - metrics.getGroupPadding();
-		final double x1 = columnX[c1] + left[c1] + right[c1] + metrics.getGroupPadding() - 1;
-		if (crossing.isEmpty())
-			return widen(right, c1, need - (x1 - x0 - 3));
-
-		// The stretches of free border: before the first line, between two lines,
-		// after the last one. The one that misses the least is widened.
-		double best = Double.MAX_VALUE;
-		double[] side = null;
-		int column = 0;
-		final int first = crossing.get(0);
-		final int last = crossing.get(crossing.size() - 1);
-		double missing = need - (lineX(first) - x0 - 2);
-		if (missing < best) {
-			best = missing;
-			side = left;
-			column = first;
+		final double x1 = columnX[c1] + left[c1] + right[c1] + metrics.getGroupPadding() - lw;
+		final List<double[]> result = new ArrayList<>();
+		double start = x0 + metrics.getGroupLabelInset();
+		for (int c : crossingColumns(group)) {
+			result.add(new double[] { start, lineX(c) });
+			start = lineX(c) + lw;
 		}
-		for (int k = 0; k + 1 < crossing.size(); k++) {
-			missing = need - (lineX(crossing.get(k + 1)) - lineX(crossing.get(k)) - 1);
-			if (missing < best) {
-				best = missing;
-				side = right;
-				column = crossing.get(k);
-			}
-		}
-		missing = need - (x1 - lineX(last) - 2);
-		if (missing < best) {
-			best = missing;
-			side = right;
-			column = last;
-		}
-		return widen(side, column, best);
+		result.add(new double[] { start, x1 - metrics.getGroupLabelInset() + lw });
+		return result;
 	}
 
-	private static boolean widen(double[] side, int column, double missing) {
-		if (missing <= 0)
+	// The columns, left to right, whose line goes through the header of the group
+	private List<Integer> crossingColumns(NwGroup group) {
+		final int top = topLevel(group);
+		final List<Integer> result = new ArrayList<>();
+		for (int c = firstColumn(group); c <= lastColumn(group); c++)
+			for (NwNode node : model.getNodes())
+				if (layout.getColumn(node) == c && crossesLevel(node, top) && result.contains(c) == false)
+					result.add(c);
+		return result;
+	}
+
+	private double labelRoom(NwGroup group) {
+		return metrics.getGroupLabelWidth(group) + 2 * metrics.getGroupLabelPadding();
+	}
+
+	/**
+	 * Makes room for the label of the group between the lines that go through its
+	 * header. Returns true when a column was widened.
+	 */
+	private boolean widenForLabel(NwGroup group) {
+		if (metrics.getGroupLabelWidth(group) == 0)
 			return false;
-		side[column] += missing;
+		final List<double[]> stretches = stretches(group);
+		final List<Integer> crossing = crossingColumns(group);
+
+		// The stretch that misses the least is widened: the one before the first
+		// line widens the left of its column, the others the right of the column of
+		// the line before them
+		double best = Double.MAX_VALUE;
+		int index = 0;
+		for (int k = 0; k < stretches.size(); k++) {
+			final double missing = labelRoom(group) - (stretches.get(k)[1] - stretches.get(k)[0]);
+			if (missing < best) {
+				best = missing;
+				index = k;
+			}
+		}
+		if (best <= EPSILON)
+			return false;
+		if (crossing.isEmpty())
+			right[lastColumn(group)] += best;
+		else if (index == 0)
+			left[crossing.get(0)] += best;
+		else
+			right[crossing.get(index - 1)] += best;
 		return true;
+	}
+
+	// The first stretch of the header where the label fits
+	private double placeLabel(NwGroup group) {
+		final List<double[]> stretches = stretches(group);
+		for (double[] stretch : stretches)
+			if (stretch[1] - stretch[0] >= labelRoom(group) - EPSILON)
+				return stretch[0] + metrics.getGroupLabelPadding();
+		return stretches.get(0)[0] + metrics.getGroupLabelPadding();
 	}
 
 	private double lineX(int column) {
@@ -313,6 +361,14 @@ public final class NwGeometry {
 		return result;
 	}
 
+	/**
+	 * The height of the bus of the slot: none for a hidden one, unless the peer link
+	 * makes an elbow on it.
+	 */
+	public double getBusHeight(NwSlot slot) {
+		return busHeight(slot);
+	}
+
 	private double busHeight(NwSlot slot) {
 		if (slot.isVisible() || isElbow(slot))
 			return metrics.getBusHeight();
@@ -348,10 +404,21 @@ public final class NwGeometry {
 	}
 
 	/**
-	 * The network labels end just before this x.
+	 * The network labels end at this x.
 	 */
 	public double getGutter() {
 		return gutter;
+	}
+
+	/**
+	 * The left of the label of the network: it ends at the gutter.
+	 */
+	public double getNetworkLabelX(NwNetwork network) {
+		return gutter - metrics.getNetworkLabelSize(network).getWidth();
+	}
+
+	public double getNetworkLabelY(NwNetwork network) {
+		return getBusY(network) + metrics.getNetworkLabelTop(network);
 	}
 
 	public double getLineX(NwNode node) {
@@ -378,27 +445,27 @@ public final class NwGeometry {
 	}
 
 	/**
-	 * The first cell of the bus. A network spans its columns, from just before the
-	 * first one to just after the last one.
+	 * The start of the bus. A network spans its columns, a little more on each
+	 * side; a peer link goes from one line to the other.
 	 */
 	public double getBusStart(NwSlot slot) {
 		if (columnX.length == 0)
 			return gutter + metrics.getLabelGap();
 		if (slot instanceof NwPeerLink)
 			return Math.min(getLineX(((NwPeerLink) slot).getUpper()), getLineX(((NwPeerLink) slot).getLower()));
-		return columnX[layout.getFirstColumn(slot)] - 1;
+		return columnX[layout.getFirstColumn(slot)] - metrics.getBusOverhang();
 	}
 
 	/**
-	 * The last cell of the bus.
+	 * The end of the bus: its last cell in characters.
 	 */
 	public double getBusEnd(NwSlot slot) {
 		if (columnX.length == 0)
-			return gutter + metrics.getLabelGap() + metrics.getEmptyBusWidth() - 1;
+			return gutter + metrics.getLabelGap() + metrics.getEmptyBusWidth() - metrics.getLineWidth();
 		if (slot instanceof NwPeerLink)
 			return Math.max(getLineX(((NwPeerLink) slot).getUpper()), getLineX(((NwPeerLink) slot).getLower()));
 		final int c = layout.getLastColumn(slot);
-		return columnX[c] + left[c] + right[c];
+		return columnX[c] + left[c] + right[c] + metrics.getBusOverhang() - metrics.getLineWidth();
 	}
 
 	public double getAddressX(NwNode node) {
@@ -418,11 +485,24 @@ public final class NwGeometry {
 	}
 
 	/**
-	 * The border of the group: the cells x0, y0, x1, y1 of its corners.
+	 * The border of the group: x0, y0, x1, y1, its corners (the cells of the corners
+	 * in characters).
 	 */
 	public double[] getGroupBorder(NwGroup group) {
 		final double[] border = groups.get(group);
 		return border == null ? null : border.clone();
+	}
+
+	/**
+	 * The left of the label of the group, between the lines that go through its
+	 * header.
+	 */
+	public double getGroupLabelX(NwGroup group) {
+		return groupLabels.get(group);
+	}
+
+	public double getGroupLabelY(NwGroup group) {
+		return groups.get(group)[1] + metrics.getGroupLabelTop();
 	}
 
 	public List<NwGroup> getGroups() {

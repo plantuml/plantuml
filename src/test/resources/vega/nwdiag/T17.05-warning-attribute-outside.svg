@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="137px" preserveAspectRatio="none" style="width:279px;height:137px;background:#FFFFFF;" version="1.1" viewBox="0 0 279 137" width="279px" zoomAndPan="magnify">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="95px" preserveAspectRatio="none" style="width:279px;height:95px;background:#FFFFFF;" version="1.1" viewBox="0 0 279 95" width="279px" zoomAndPan="magnify">
   <defs/>
   <g font-family="sans-serif" lengthAdjust="spacing">
     <rect fill="#FFC" height="15" rx="2.5" ry="2.5" style="stroke:#FD8;stroke-width:3;" width="268.937" x="3" y="3"/>
     <text fill="#000" font-family="monospace" font-size="10" textLength="258.937" x="10" y="12">Line 3: "description" is outside any network or group, it is ignored.</text>
-    <text fill="#000" font-size="12" textLength="22.65" x="5" y="34.333">dmz</text>
-    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="85.4" x="32.65" y="28.5"/>
-    <path d="M77.35,33.5 L77.35,63.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="55.4" x="47.65" y="63.5"/>
-    <text fill="#000" font-size="12" textLength="35.4" x="57.65" y="82.833">web01</text>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:0.5;" width="75.4" x="35.65" y="29.667"/>
+    <path d="M73.35,34.667 L73.35,58.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="55.4" x="45.65" y="58.667"/>
+    <text fill="#000" font-size="12" textLength="35.4" x="55.65" y="78">web01</text>
+    <text fill="#000" font-size="12" textLength="22.65" x="5" y="35.5">dmz</text>
   </g>
 </svg>

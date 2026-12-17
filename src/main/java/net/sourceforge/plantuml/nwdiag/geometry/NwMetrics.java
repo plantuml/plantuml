@@ -44,8 +44,9 @@ import net.sourceforge.plantuml.nwdiag.model.NwNode;
  * things to draw, and the gaps between them. Implemented once per medium:
  * characters for the text output, pixels for the image formats.
  * <p>
- * A position is the index of a cell in characters: a gap of 1 is one character, the
- * right border of a group is the cell it is drawn on.
+ * In characters, a position is the index of a cell and a line takes a cell of its
+ * own (the right border of a group is the cell it is drawn on); in pixels, a line
+ * has no width. {@link #getLineWidth()} tells them apart.
  */
 public interface NwMetrics {
 
@@ -69,10 +70,20 @@ public interface NwMetrics {
 	 * The label of the network, written left of its bus, with its own address under
 	 * it. Zero when the network has neither name nor address.
 	 */
-	double getNetworkLabelWidth(NwNetwork network);
+	XDimension2D getNetworkLabelSize(NwNetwork network);
 
 	/**
-	 * The label of the group, written on its top border. Zero when it has none.
+	 * The top of the label of the network, from the top of its bus.
+	 */
+	double getNetworkLabelTop(NwNetwork network);
+
+	/**
+	 * The least room between the labels of two networks, one above the other.
+	 */
+	double getNetworkLabelSpacing();
+
+	/**
+	 * The label of the group, written in its header. Zero when it has none.
 	 */
 	double getGroupLabelWidth(NwGroup group);
 
@@ -92,7 +103,7 @@ public interface NwMetrics {
 	double getAddressGap();
 
 	/**
-	 * Between the network labels and the first column.
+	 * Between the network labels and the first bus.
 	 */
 	double getLabelGap();
 
@@ -118,10 +129,32 @@ public interface NwMetrics {
 	double getGroupLabelMargin();
 
 	/**
-	 * The header of a level that holds a group member, and its footer: the room of
-	 * the borders of the group.
+	 * Between a side of a group and the place its label may start or end.
 	 */
-	double getGroupHeader();
+	double getGroupLabelInset();
+
+	/**
+	 * The room kept free on each side of the label of a group, between it and the
+	 * lines.
+	 */
+	double getGroupLabelPadding();
+
+	/**
+	 * The room between the top of the group and the boxes of its highest level: its
+	 * border and its label.
+	 */
+	double getGroupHeader(NwGroup group);
+
+	/**
+	 * The room between the boxes of a group and its bottom border, and above the
+	 * boxes of its other levels.
+	 */
+	double getGroupFooter();
+
+	/**
+	 * The top of the label of a group, from the top of the group.
+	 */
+	double getGroupLabelTop();
 
 	/**
 	 * The least room between a bus and a box.
@@ -134,8 +167,18 @@ public interface NwMetrics {
 	double getBusHeight();
 
 	/**
+	 * How far a bus goes beyond the outer columns it joins.
+	 */
+	double getBusOverhang();
+
+	/**
 	 * The width of a network that has no node in a diagram that has no column.
 	 */
 	double getEmptyBusWidth();
+
+	/**
+	 * The width of a line: one cell in characters, none in pixels.
+	 */
+	double getLineWidth();
 
 }

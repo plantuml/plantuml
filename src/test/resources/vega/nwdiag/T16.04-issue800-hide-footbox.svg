@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="117px" preserveAspectRatio="none" style="width:210px;height:117px;background:#FFFFFF;" version="1.1" viewBox="0 0 210 117" width="210px" zoomAndPan="magnify">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="75px" preserveAspectRatio="none" style="width:191px;height:75px;background:#FFFFFF;" version="1.1" viewBox="0 0 191 75" width="191px" zoomAndPan="magnify">
   <defs/>
   <g font-family="sans-serif" lengthAdjust="spacing">
-    <text fill="#000" font-size="12" textLength="22.65" x="5" y="14.333">dmz</text>
-    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="170.8" x="32.65" y="8.5"/>
-    <path d="M77.35,13.5 L77.35,43.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <path d="M162.75,13.5 L162.75,43.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="55.4" x="47.65" y="43.5"/>
-    <text fill="#000" font-size="12" textLength="35.4" x="57.65" y="62.833">web01</text>
-    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="55.4" x="133.05" y="43.5"/>
-    <text fill="#000" font-size="12" textLength="35.4" x="143.05" y="62.833">web02</text>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:0.5;" width="150.8" x="35.65" y="9.667"/>
+    <path d="M73.35,14.667 L73.35,38.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M148.75,14.667 L148.75,38.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="55.4" x="45.65" y="38.667"/>
+    <text fill="#000" font-size="12" textLength="35.4" x="55.65" y="58">web01</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="55.4" x="121.05" y="38.667"/>
+    <text fill="#000" font-size="12" textLength="35.4" x="131.05" y="58">web02</text>
+    <text fill="#000" font-size="12" textLength="22.65" x="5" y="15.5">dmz</text>
   </g>
 </svg>

@@ -1,22 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="321px" preserveAspectRatio="none" style="width:236px;height:321px;background:#FFFFFF;" version="1.1" viewBox="0 0 236 321" width="236px" zoomAndPan="magnify">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="NWDIAG" height="245px" preserveAspectRatio="none" style="width:217px;height:245px;background:#FFFFFF;" version="1.1" viewBox="0 0 217 245" width="217px" zoomAndPan="magnify">
   <defs/>
   <g font-family="sans-serif" lengthAdjust="spacing">
-    <text fill="#000" font-size="12" textLength="13.35" x="34.325" y="14.333">dg</text>
-    <text fill="#000" font-size="12" textLength="42" x="5.675" y="116.333">telekom</text>
-    <text fill="#000" font-size="12" textLength="42.675" x="5" y="218.333">external</text>
-    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="87.425" x="52.675" y="8.5"/>
-    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="89.3" x="140.1" y="110.5"/>
-    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:1;" width="176.725" x="52.675" y="212.5"/>
-    <path d="M98.388,13.5 L98.388,43.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <path d="M94.388,75.5 L94.388,212.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <path d="M182.75,115.5 L182.75,145.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <path d="M182.75,177.5 L182.75,212.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <path d="M98.388,217.5 L98.388,247.5" fill="none" style="stroke:#181818;stroke-width:1;"/>
-    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="51.275" x="70.75" y="43.5"/>
-    <text fill="#000" font-size="12" textLength="31.275" x="80.75" y="62.833">router</text>
-    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="59.3" x="155.1" y="145.5"/>
-    <text fill="#000" font-size="12" textLength="39.3" x="165.1" y="164.833">draytek</text>
-    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="57.425" x="67.675" y="247.5"/>
-    <text fill="#000" font-size="12" textLength="37.425" x="77.675" y="266.833">firewall</text>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:0.5;" width="77.425" x="55.675" y="9.667"/>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:0.5;" width="79.3" x="133.1" y="94.667"/>
+    <rect fill="#E2E2F0" height="5" style="stroke:#181818;stroke-width:0.5;" width="156.725" x="55.675" y="179.667"/>
+    <path d="M94.388,14.667 L94.388,38.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M94.388,70.667 L94.388,179.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M172.75,99.667 L172.75,123.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M172.75,155.667 L172.75,179.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <path d="M94.388,184.667 L94.388,208.667" fill="none" style="stroke:#181818;stroke-width:1;"/>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="51.275" x="68.75" y="38.667"/>
+    <text fill="#000" font-size="12" textLength="31.275" x="78.75" y="58">router</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="59.3" x="143.1" y="123.667"/>
+    <text fill="#000" font-size="12" textLength="39.3" x="153.1" y="143">draytek</text>
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:0.5;" width="57.425" x="65.675" y="208.667"/>
+    <text fill="#000" font-size="12" textLength="37.425" x="75.675" y="228">firewall</text>
+    <text fill="#000" font-size="12" textLength="13.35" x="34.325" y="15.5">dg</text>
+    <text fill="#000" font-size="12" textLength="42" x="5.675" y="100.5">telekom</text>
+    <text fill="#000" font-size="12" textLength="42.675" x="5" y="185.5">external</text>
   </g>
 </svg>
