@@ -638,7 +638,7 @@ Total Classes: 1
 "net.sourceforge.plantuml.ant" --> "java.util.concurrent"
 "net.sourceforge.plantuml.ant" --> "net.sourceforge.plantuml"
 
-class "net.sourceforge.plantuml.api" %lighten("red", 91) {
+class "net.sourceforge.plantuml.api" %lighten("red", 89) {
 Total Classes: 10
 }
 "net.sourceforge.plantuml.api" --> "java.lang"
@@ -733,19 +733,21 @@ Total Classes: 23
 "net.sourceforge.plantuml.asciiart" --> "net.sourceforge.plantuml.style"
 "net.sourceforge.plantuml.asciiart" --> "net.sourceforge.plantuml.utils"
 
-class "net.sourceforge.plantuml.asciiverse" %lighten("red", 74) {
-Total Classes: 11
+class "net.sourceforge.plantuml.asciiverse" %lighten("red", 69) {
+Total Classes: 14
 }
 "net.sourceforge.plantuml.asciiverse" --> "java.io"
 "net.sourceforge.plantuml.asciiverse" --> "java.lang"
 "net.sourceforge.plantuml.asciiverse" --> "java.nio.charset"
 "net.sourceforge.plantuml.asciiverse" --> "java.util"
+"net.sourceforge.plantuml.asciiverse" --> "java.util.regex"
 "net.sourceforge.plantuml.asciiverse" --> "net.sourceforge.plantuml"
 "net.sourceforge.plantuml.asciiverse" --> "net.sourceforge.plantuml.asciiart"
 "net.sourceforge.plantuml.asciiverse" --> "net.sourceforge.plantuml.klimt"
 "net.sourceforge.plantuml.asciiverse" --> "net.sourceforge.plantuml.klimt.creole"
 "net.sourceforge.plantuml.asciiverse" --> "net.sourceforge.plantuml.klimt.drawing"
 "net.sourceforge.plantuml.asciiverse" --> "net.sourceforge.plantuml.klimt.font"
+"net.sourceforge.plantuml.asciiverse" --> "net.sourceforge.plantuml.klimt.geom"
 "net.sourceforge.plantuml.asciiverse" --> "net.sourceforge.plantuml.security"
 
 class "net.sourceforge.plantuml.board" %lighten("red", 100) {
@@ -2275,7 +2277,7 @@ Total Classes: 11
 "net.sourceforge.plantuml.klimt.font" --> "net.sourceforge.plantuml.klimt.geom"
 "net.sourceforge.plantuml.klimt.font" --> "net.sourceforge.plantuml.style"
 
-class "net.sourceforge.plantuml.klimt.geom" %lighten("red", 26) {
+class "net.sourceforge.plantuml.klimt.geom" %lighten("red", 25) {
 Total Classes: 35
 }
 "net.sourceforge.plantuml.klimt.geom" --> "java.awt.geom"
@@ -2400,13 +2402,16 @@ Total Classes: 2
 "net.sourceforge.plantuml.mda" --> "net.sourceforge.plantuml.api.mda.option2"
 "net.sourceforge.plantuml.mda" --> "net.sourceforge.plantuml.utils"
 
-class "net.sourceforge.plantuml.mindmap" %lighten("red", 100) {
+class "net.sourceforge.plantuml.mindmap" %lighten("red", 95) {
 Total Classes: 12
 }
+"net.sourceforge.plantuml.mindmap" --> "java.io"
 "net.sourceforge.plantuml.mindmap" --> "java.lang"
 "net.sourceforge.plantuml.mindmap" --> "java.util"
 "net.sourceforge.plantuml.mindmap" --> "net.sourceforge.plantuml"
 "net.sourceforge.plantuml.mindmap" --> "net.sourceforge.plantuml.activitydiagram3.ftile.vertical"
+"net.sourceforge.plantuml.mindmap" --> "net.sourceforge.plantuml.api"
+"net.sourceforge.plantuml.mindmap" --> "net.sourceforge.plantuml.asciiverse"
 "net.sourceforge.plantuml.mindmap" --> "net.sourceforge.plantuml.command"
 "net.sourceforge.plantuml.mindmap" --> "net.sourceforge.plantuml.core"
 "net.sourceforge.plantuml.mindmap" --> "net.sourceforge.plantuml.klimt"
@@ -2416,6 +2421,7 @@ Total Classes: 12
 "net.sourceforge.plantuml.mindmap" --> "net.sourceforge.plantuml.klimt.font"
 "net.sourceforge.plantuml.mindmap" --> "net.sourceforge.plantuml.klimt.geom"
 "net.sourceforge.plantuml.mindmap" --> "net.sourceforge.plantuml.klimt.shape"
+"net.sourceforge.plantuml.mindmap" --> "net.sourceforge.plantuml.mindmap.txt"
 "net.sourceforge.plantuml.mindmap" --> "net.sourceforge.plantuml.nio"
 "net.sourceforge.plantuml.mindmap" --> "net.sourceforge.plantuml.preproc"
 "net.sourceforge.plantuml.mindmap" --> "net.sourceforge.plantuml.regex"
@@ -2425,6 +2431,17 @@ Total Classes: 12
 "net.sourceforge.plantuml.mindmap" --> "net.sourceforge.plantuml.style.value"
 "net.sourceforge.plantuml.mindmap" --> "net.sourceforge.plantuml.teavm"
 "net.sourceforge.plantuml.mindmap" --> "net.sourceforge.plantuml.utils"
+
+class "net.sourceforge.plantuml.mindmap.txt" %lighten("red", 88) {
+Total Classes: 3
+}
+"net.sourceforge.plantuml.mindmap.txt" --> "java.lang"
+"net.sourceforge.plantuml.mindmap.txt" --> "java.util"
+"net.sourceforge.plantuml.mindmap.txt" --> "net.sourceforge.plantuml.asciiverse"
+"net.sourceforge.plantuml.mindmap.txt" --> "net.sourceforge.plantuml.klimt.creole"
+"net.sourceforge.plantuml.mindmap.txt" --> "net.sourceforge.plantuml.mindmap"
+"net.sourceforge.plantuml.mindmap.txt" --> "net.sourceforge.plantuml.style"
+"net.sourceforge.plantuml.mindmap.txt" --> "net.sourceforge.plantuml.style.value"
 
 class "net.sourceforge.plantuml.ngdot" %lighten("red", 67) {
 Total Classes: 1
@@ -3165,7 +3182,7 @@ Total Classes: 2
 "net.sourceforge.plantuml.stereo" --> "net.sourceforge.plantuml.regex"
 "net.sourceforge.plantuml.stereo" --> "net.sourceforge.plantuml.utils"
 
-class "net.sourceforge.plantuml.style" %lighten("red", 46) {
+class "net.sourceforge.plantuml.style" %lighten("red", 44.99999999999999) {
 Total Classes: 22
 }
 "net.sourceforge.plantuml.style" --> "java.lang"
@@ -3197,7 +3214,7 @@ Total Classes: 6
 "net.sourceforge.plantuml.style.parser" --> "java.util"
 "net.sourceforge.plantuml.style.parser" --> "net.sourceforge.plantuml.style"
 
-class "net.sourceforge.plantuml.style.value" %lighten("red", 43.99999999999999) {
+class "net.sourceforge.plantuml.style.value" %lighten("red", 43.00000000000001) {
 Total Classes: 4
 }
 "net.sourceforge.plantuml.style.value" --> "java.lang"
@@ -3612,7 +3629,7 @@ Total Classes: 4
 "net.sourceforge.plantuml.url" --> "java.util"
 "net.sourceforge.plantuml.url" --> "net.sourceforge.plantuml.klimt.geom"
 
-class "net.sourceforge.plantuml.utils" %lighten("red", 43.00000000000001) {
+class "net.sourceforge.plantuml.utils" %lighten("red", 42.00000000000001) {
 Total Classes: 21
 }
 "net.sourceforge.plantuml.utils" --> "java.io"
@@ -3673,14 +3690,13 @@ Total Classes: 2
 "net.sourceforge.plantuml.warning" --> "java.lang"
 "net.sourceforge.plantuml.warning" --> "java.util"
 
-class "net.sourceforge.plantuml.wbs" %lighten("red", 82) {
+class "net.sourceforge.plantuml.wbs" %lighten("red", 85) {
 Total Classes: 9
 }
 "net.sourceforge.plantuml.wbs" --> "java.lang"
 "net.sourceforge.plantuml.wbs" --> "java.util"
 "net.sourceforge.plantuml.wbs" --> "net.sourceforge.plantuml"
 "net.sourceforge.plantuml.wbs" --> "net.sourceforge.plantuml.activitydiagram3.ftile.vertical"
-"net.sourceforge.plantuml.wbs" --> "net.sourceforge.plantuml.asciiverse"
 "net.sourceforge.plantuml.wbs" --> "net.sourceforge.plantuml.command"
 "net.sourceforge.plantuml.wbs" --> "net.sourceforge.plantuml.core"
 "net.sourceforge.plantuml.wbs" --> "net.sourceforge.plantuml.klimt"
@@ -3701,6 +3717,19 @@ Total Classes: 9
 "net.sourceforge.plantuml.wbs" --> "net.sourceforge.plantuml.svek.extremity"
 "net.sourceforge.plantuml.wbs" --> "net.sourceforge.plantuml.teavm"
 "net.sourceforge.plantuml.wbs" --> "net.sourceforge.plantuml.utils"
+
+class "net.sourceforge.plantuml.wbs.txt" %lighten("red", 100) {
+Total Classes: 2
+}
+"net.sourceforge.plantuml.wbs.txt" --> "java.lang"
+"net.sourceforge.plantuml.wbs.txt" --> "java.util"
+"net.sourceforge.plantuml.wbs.txt" --> "net.sourceforge.plantuml.asciiverse"
+"net.sourceforge.plantuml.wbs.txt" --> "net.sourceforge.plantuml.klimt.creole"
+"net.sourceforge.plantuml.wbs.txt" --> "net.sourceforge.plantuml.mindmap"
+"net.sourceforge.plantuml.wbs.txt" --> "net.sourceforge.plantuml.style"
+"net.sourceforge.plantuml.wbs.txt" --> "net.sourceforge.plantuml.style.value"
+"net.sourceforge.plantuml.wbs.txt" --> "net.sourceforge.plantuml.utils"
+"net.sourceforge.plantuml.wbs.txt" --> "net.sourceforge.plantuml.wbs"
 
 class "net.sourceforge.plantuml.webp" %lighten("red", 100) {
 Total Classes: 8

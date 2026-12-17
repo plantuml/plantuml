@@ -139,7 +139,7 @@ public class XLine2D implements UDrawable {
 <span class="fc" id="L139">		final double s = (-s1y * (this.x1 - line2.x1) + s1x * (this.y1 - line2.y1)) / (-s2x * s1y + s1x * s2y);</span>
 <span class="fc" id="L140">		final double t = (s2x * (this.y1 - line2.y1) - s2y * (this.x1 - line2.x1)) / (-s2x * s1y + s1x * s2y);</span>
 
-<span class="pc bpc" id="L142" title="1 of 8 branches missed.">		if (s &gt;= 0 &amp;&amp; s &lt;= 1 &amp;&amp; t &gt;= 0 &amp;&amp; t &lt;= 1)</span>
+<span class="fc bfc" id="L142" title="All 8 branches covered.">		if (s &gt;= 0 &amp;&amp; s &lt;= 1 &amp;&amp; t &gt;= 0 &amp;&amp; t &lt;= 1)</span>
 <span class="fc" id="L143">			return new XPoint2D(this.x1 + (t * s1x), this.y1 + (t * s1y));</span>
 
 <span class="fc" id="L145">		return null;</span>

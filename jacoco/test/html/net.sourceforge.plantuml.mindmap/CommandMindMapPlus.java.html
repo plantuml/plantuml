@@ -100,10 +100,10 @@ public class CommandMindMapPlus extends SingleLineCommand2&lt;MindMapDiagram&gt;
 <span class="fc" id="L100">		final String label = arg.get(&quot;LABEL&quot;, 0);</span>
 <span class="fc" id="L101">		final String stringColor = arg.get(&quot;BACKCOLOR&quot;, 0);</span>
 <span class="fc" id="L102">		HColor backColor = null;</span>
-<span class="pc bpc" id="L103" title="1 of 2 branches missed.">		if (stringColor != null) {</span>
-<span class="nc" id="L104">			backColor = diagram.getSkinParam().getIHtmlColorSet().getColor(stringColor);</span>
+<span class="fc bfc" id="L103" title="All 2 branches covered.">		if (stringColor != null) {</span>
+<span class="fc" id="L104">			backColor = diagram.getSkinParam().getIHtmlColorSet().getColor(stringColor);</span>
 		}
-<span class="pc bpc" id="L106" title="1 of 2 branches missed.">		final boolean direction = type.contains(&quot;-&quot;) ? false : true;</span>
+<span class="fc bfc" id="L106" title="All 2 branches covered.">		final boolean direction = type.contains(&quot;-&quot;) ? false : true;</span>
 <span class="fc" id="L107">		return diagram.addIdea(backColor, type.length() - 1, Display.getWithNewlines(diagram.getPragma(), label),</span>
 <span class="fc" id="L108">				IdeaShape.fromDesc(arg.get(&quot;SHAPE&quot;, 0)), direction);</span>
 	}

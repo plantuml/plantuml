@@ -66,7 +66,7 @@ public class CommandWBSItemMultilineNew extends CommandMultilines2&lt;WBSDiagram
 
 <span class="fc" id="L67">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;*&quot;, &quot;+&quot;, &quot;-&quot;);</span>
 
-<span class="pc" id="L69">	private final static Lazy&lt;Pattern2&gt; END = new Lazy&lt;&gt;(() -&gt; Pattern2.cmpile(&quot;^(.*);\\s*(\\&lt;\\&lt;(.+)\\&gt;\\&gt;)?$&quot;));</span>
+<span class="fc" id="L69">	private final static Lazy&lt;Pattern2&gt; END = new Lazy&lt;&gt;(() -&gt; Pattern2.cmpile(&quot;^(.*);\\s*(\\&lt;\\&lt;(.+)\\&gt;\\&gt;)?$&quot;));</span>
 
 	public CommandWBSItemMultilineNew() {
 <span class="fc" id="L72">		super(getRegexConcat(), MultilinesStrategy.REMOVE_STARTING_QUOTE, Trim.BOTH, END);</span>
@@ -103,26 +103,26 @@ public class CommandWBSItemMultilineNew extends CommandMultilines2&lt;WBSDiagram
 	@Override
 	protected CommandExecutionResult executeNow(WBSDiagram diagram, BlocLines lines, ParserPass currentPass)
 			throws NoSuchColorException {
-<span class="nc" id="L106">		final RegexResult line0 = getStartingPattern().matcher(lines.getFirst().getTrimmed().getString());</span>
+<span class="fc" id="L106">		final RegexResult line0 = getStartingPattern().matcher(lines.getFirst().getTrimmed().getString());</span>
 
-<span class="nc" id="L108">		final List&lt;String&gt; lineLast = StringUtils.getSplit(getEndPattern(), lines.getLast().getString());</span>
-<span class="nc" id="L109">		lines = lines.removeStartingAndEnding(line0.get(&quot;DATA&quot;, 0), 1);</span>
+<span class="fc" id="L108">		final List&lt;String&gt; lineLast = StringUtils.getSplit(getEndPattern(), lines.getLast().getString());</span>
+<span class="fc" id="L109">		lines = lines.removeStartingAndEnding(line0.get(&quot;DATA&quot;, 0), 1);</span>
 
-<span class="nc" id="L111">		final String stereotype = lineLast.get(1);</span>
-<span class="nc bnc" id="L112" title="All 2 branches missed.">		if (stereotype != null)</span>
+<span class="fc" id="L111">		final String stereotype = lineLast.get(1);</span>
+<span class="pc bpc" id="L112" title="1 of 2 branches missed.">		if (stereotype != null)</span>
 <span class="nc" id="L113">			lines = lines.overrideLastLine(lineLast.get(0));</span>
 
-<span class="nc" id="L115">		final String type = line0.get(Constant.WBS_TYPE, 0);</span>
-<span class="nc" id="L116">		final String stringColor = line0.getLazzy(&quot;BACKCOLOR&quot;, 0);</span>
-<span class="nc" id="L117">		HColor backColor = null;</span>
-<span class="nc bnc" id="L118" title="All 2 branches missed.">		if (stringColor != null)</span>
+<span class="fc" id="L115">		final String type = line0.get(Constant.WBS_TYPE, 0);</span>
+<span class="fc" id="L116">		final String stringColor = line0.getLazzy(&quot;BACKCOLOR&quot;, 0);</span>
+<span class="fc" id="L117">		HColor backColor = null;</span>
+<span class="pc bpc" id="L118" title="1 of 2 branches missed.">		if (stringColor != null)</span>
 <span class="nc" id="L119">			backColor = diagram.getSkinParam().getIHtmlColorSet().getColor(stringColor);</span>
 
-<span class="nc" id="L121">		final String code = line0.getLazzy(&quot;CODE&quot;, 0);</span>
-<span class="nc" id="L122">		final Direction dir = Direction.getWBSDirection(line0);</span>
+<span class="fc" id="L121">		final String code = line0.getLazzy(&quot;CODE&quot;, 0);</span>
+<span class="fc" id="L122">		final Direction dir = Direction.getWBSDirection(line0);</span>
 
-<span class="nc" id="L124">		return diagram.addIdea(code, backColor, diagram.getSmartLevel(type), lines.toDisplay(),</span>
-<span class="nc" id="L125">				Stereotype.build(stereotype), dir, IdeaShape.fromDesc(line0.getLazzy(&quot;SHAPE&quot;, 0)));</span>
+<span class="fc" id="L124">		return diagram.addIdea(code, backColor, diagram.getSmartLevel(type), lines.toDisplay(),</span>
+<span class="fc" id="L125">				Stereotype.build(stereotype), dir, IdeaShape.fromDesc(line0.getLazzy(&quot;SHAPE&quot;, 0)));</span>
 
 	}
 

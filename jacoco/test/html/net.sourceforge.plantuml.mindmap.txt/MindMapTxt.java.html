@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MindMapTxt.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.mindmap.txt</a> &gt; <span class="el_source">MindMapTxt.java</span></div><h1>MindMapTxt.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.mindmap.txt;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.sourceforge.plantuml.asciiverse.ACanvas;
+import net.sourceforge.plantuml.asciiverse.ADimension2D;
+import net.sourceforge.plantuml.asciiverse.ALabelBox;
+import net.sourceforge.plantuml.asciiverse.AsciiBlock;
+import net.sourceforge.plantuml.asciiverse.InfinitePlan;
+import net.sourceforge.plantuml.mindmap.Idea;
+import net.sourceforge.plantuml.mindmap.IdeaShape;
+import net.sourceforge.plantuml.mindmap.MindMap;
+import net.sourceforge.plantuml.style.PName;
+import net.sourceforge.plantuml.style.Style;
+
+/**
+ * A MindMap diagram drawn as text, UTXT or ATXT, laid out as the pixel rendering
+ * ({@code FingerImpl}, {@code Tetris}) but in characters.
+ * &lt;p&gt;
+ * The root is in the middle, the ideas of the regular side on its right (below it,
+ * top to bottom), the ones of the reverse side on its left (above it). The
+ * children of an idea are packed against each other the way {@code Tetris} does:
+ * a child goes as close to the previous ones as its box and the box of its own
+ * children allow. The curves of the pixel rendering become a bus: a line leaves
+ * the box, and splits towards every child.
+ * &lt;p&gt;
+ * The several mindmaps of one diagram are drawn one below the other. Colors,
+ * sprites and OpenIconic are left out. ATXT is airier than UTXT: a space between
+ * the text and the border of its box, and a blank row between two siblings left
+ * to right.
+ */
+public final class MindMapTxt implements AsciiBlock {
+
+	// Along the branches: from the border of a box to the bus that joins its
+	// children, then to their boxes; in columns (left to right) or in rows (top to
+	// bottom)
+	private static final int GAP_LR = 6;
+	private static final int GAP_TB = 4;
+	// Across the branches: between two siblings, in rows (left to right, UTXT and
+	// ATXT) or in columns (top to bottom)
+	private static final int SIBLINGS_LR_UTXT = 0;
+	private static final int SIBLINGS_LR_ATXT = 1;
+	private static final int SIBLINGS_TB = 2;
+	// Rows between two mindmaps of the same diagram
+	private static final int BETWEEN_MINDMAPS = 1;
+
+	// Without the box-drawing characters, a drawing as tight as the UTXT one cannot
+	// be read: in ATXT, the columns between the text and the border of its box, and
+	// the rows between two siblings left to right
+	private final int padding;
+	private final int siblingsLR;
+
+<span class="fc" id="L88">	private final List&lt;ACanvas&gt; canvases = new ArrayList&lt;&gt;();</span>
+
+<span class="fc" id="L90">	public MindMapTxt(List&lt;MindMap&gt; mindmaps, boolean topToBottom, boolean unicode) {</span>
+<span class="fc bfc" id="L91" title="All 2 branches covered.">		this.padding = unicode ? 0 : 1;</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">		this.siblingsLR = unicode ? SIBLINGS_LR_UTXT : SIBLINGS_LR_ATXT;</span>
+<span class="fc bfc" id="L93" title="All 2 branches covered.">		for (MindMap mindmap : mindmaps) {</span>
+<span class="fc" id="L94">			final Idea regular = mindmap.getRegularRoot();</span>
+<span class="pc bpc" id="L95" title="1 of 2 branches missed.">			if (regular == null)</span>
+<span class="nc" id="L96">				continue;</span>
+<span class="fc" id="L97">			final ACanvas canvas = new ACanvas(unicode, true);</span>
+<span class="fc" id="L98">			drawMindMap(canvas, regular, mindmap.getReverseRoot(), topToBottom);</span>
+<span class="fc" id="L99">			canvases.add(canvas);</span>
+<span class="fc" id="L100">		}</span>
+<span class="fc" id="L101">	}</span>
+
+	@Override
+	public ADimension2D asciiDimension() {
+<span class="fc" id="L105">		int width = 0;</span>
+<span class="fc" id="L106">		int height = 0;</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">		for (ACanvas canvas : canvases) {</span>
+<span class="fc" id="L108">			final ADimension2D dim = canvas.asciiDimension();</span>
+<span class="fc" id="L109">			width = Math.max(width, dim.getWidth());</span>
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">			if (height &gt; 0)</span>
+<span class="nc" id="L111">				height += BETWEEN_MINDMAPS;</span>
+<span class="fc" id="L112">			height += dim.getHeight();</span>
+<span class="fc" id="L113">		}</span>
+<span class="fc" id="L114">		return new ADimension2D(width, height);</span>
+	}
+
+	@Override
+	public void asciiDraw(InfinitePlan plan) {
+<span class="fc" id="L119">		int y = 0;</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">		for (ACanvas canvas : canvases) {</span>
+<span class="fc" id="L121">			canvas.asciiDraw(plan.move(0, y));</span>
+<span class="fc" id="L122">			y += canvas.asciiDimension().getHeight() + BETWEEN_MINDMAPS;</span>
+<span class="fc" id="L123">		}</span>
+<span class="fc" id="L124">	}</span>
+
+	private ALabelBox createLabel(Idea idea) {
+<span class="fc" id="L127">		final Style style = idea.getStyle();</span>
+<span class="fc bfc" id="L128" title="All 2 branches covered.">		final boolean rounded = style.value(PName.RoundCorner).asDouble() &gt; 0;</span>
+<span class="fc bfc" id="L129" title="All 2 branches covered.">		return ALabelBox.create(idea.getLabel(), idea.getShape() != IdeaShape.NONE, rounded,</span>
+<span class="fc" id="L130">				style.getHorizontalAlignment(), padding);</span>
+	}
+
+	// The root box at (0, 0), then each side from the border of the root it leaves
+	private void drawMindMap(ACanvas canvas, Idea regular, Idea reverse, boolean topToBottom) {
+<span class="fc" id="L135">		final ALabelBox root = createLabel(regular);</span>
+<span class="fc" id="L136">		root.draw(canvas, 0, 0);</span>
+<span class="fc" id="L137">		final int width = root.getWidth();</span>
+<span class="fc" id="L138">		final int height = root.getHeight();</span>
+		final Frame right;
+		final Frame left;
+<span class="fc bfc" id="L141" title="All 2 branches covered.">		if (topToBottom) {</span>
+<span class="fc" id="L142">			right = new Frame(width / 2, height - 1, 1, true);</span>
+<span class="fc" id="L143">			left = new Frame(width / 2, 0, -1, true);</span>
+		} else {
+<span class="fc" id="L145">			right = new Frame(width - 1, root.getMiddle(), 1, false);</span>
+<span class="fc" id="L146">			left = new Frame(0, root.getMiddle(), -1, false);</span>
+		}
+<span class="fc" id="L148">		drawSide(canvas, regular, right);</span>
+<span class="pc bpc" id="L149" title="1 of 2 branches missed.">		if (reverse != null)</span>
+<span class="fc" id="L150">			drawSide(canvas, reverse, left);</span>
+<span class="fc" id="L151">	}</span>
+
+	private void drawSide(ACanvas canvas, Idea root, Frame frame) {
+<span class="fc bfc" id="L154" title="All 2 branches covered.">		if (root.hasChildren() == false)</span>
+<span class="fc" id="L155">			return;</span>
+<span class="fc" id="L156">		final Finger stub = new Finger(root, frame.topToBottom);</span>
+<span class="fc bfc" id="L157" title="All 2 branches covered.">		stub.layout(frame.gap(), frame.topToBottom ? SIBLINGS_TB : siblingsLR);</span>
+<span class="fc" id="L158">		stub.draw(canvas, frame, 0, 0);</span>
+<span class="fc" id="L159">	}</span>
+
+	/**
+	 * Where a side of the mindmap starts, and which way it goes. The layout is done
+	 * along the branches (elongation) and across them (thickness): left to right,
+	 * the elongation is the x and the thickness the y; top to bottom, the other way
+	 * round.
+	 */
+	private static final class Frame {
+
+		private final int x0;
+		private final int y0;
+		private final int direction;
+		private final boolean topToBottom;
+
+<span class="fc" id="L174">		Frame(int x0, int y0, int direction, boolean topToBottom) {</span>
+<span class="fc" id="L175">			this.x0 = x0;</span>
+<span class="fc" id="L176">			this.y0 = y0;</span>
+<span class="fc" id="L177">			this.direction = direction;</span>
+<span class="fc" id="L178">			this.topToBottom = topToBottom;</span>
+<span class="fc" id="L179">		}</span>
+
+		int gap() {
+<span class="fc bfc" id="L182" title="All 2 branches covered.">			return topToBottom ? GAP_TB : GAP_LR;</span>
+		}
+
+		private int x(int e, int t) {
+<span class="fc bfc" id="L186" title="All 2 branches covered.">			return topToBottom ? x0 + t : x0 + direction * e;</span>
+		}
+
+		private int y(int e, int t) {
+<span class="fc bfc" id="L190" title="All 2 branches covered.">			return topToBottom ? y0 + direction * e : y0 + t;</span>
+		}
+
+		void line(ACanvas canvas, int e1, int t1, int e2, int t2) {
+<span class="fc" id="L194">			final int xa = x(e1, t1);</span>
+<span class="fc" id="L195">			final int ya = y(e1, t1);</span>
+<span class="fc" id="L196">			final int xb = x(e2, t2);</span>
+<span class="fc" id="L197">			final int yb = y(e2, t2);</span>
+<span class="fc bfc" id="L198" title="All 2 branches covered.">			if (ya == yb)</span>
+<span class="fc" id="L199">				canvas.hline(xa, xb, ya);</span>
+			else
+<span class="fc" id="L201">				canvas.vline(xa, ya, yb);</span>
+<span class="fc" id="L202">		}</span>
+
+		// The box whose corners are (e, t) and (e + elongation - 1, t + thickness - 1)
+		void box(ACanvas canvas, ALabelBox box, int e, int t, int elongation, int thickness) {
+<span class="fc" id="L206">			final int xa = x(e, t);</span>
+<span class="fc" id="L207">			final int ya = y(e, t);</span>
+<span class="fc" id="L208">			final int xb = x(e + elongation - 1, t + thickness - 1);</span>
+<span class="fc" id="L209">			final int yb = y(e + elongation - 1, t + thickness - 1);</span>
+<span class="fc" id="L210">			box.draw(canvas, Math.min(xa, xb), Math.min(ya, yb));</span>
+<span class="fc" id="L211">		}</span>
+
+	}
+
+	// The lowest across extent of the segments (along: from, to excluded) that
+	// overlap [from, to); null when there is none
+	private static Integer contact(List&lt;int[]&gt; frontier, int from, int to) {
+<span class="fc" id="L218">		Integer result = null;</span>
+<span class="fc bfc" id="L219" title="All 2 branches covered.">		for (int[] segment : frontier)</span>
+<span class="fc bfc" id="L220" title="All 8 branches covered.">			if (segment[0] &lt; to &amp;&amp; from &lt; segment[1] &amp;&amp; (result == null || segment[2] &gt; result))</span>
+<span class="fc" id="L221">				result = segment[2];</span>
+<span class="fc" id="L222">		return result;</span>
+	}
+
+	/**
+	 * An idea and its children (its nail, as {@code FingerImpl} says), in the
+	 * coordinates of its side: the elongation from where the line arrives in its box,
+	 * the thickness from that line.
+	 */
+	private final class Finger {
+
+		// Null for the root of a side: the root box is drawn apart, and the lines
+		// leave from its border, an elongation of 1
+		private final ALabelBox box;
+		private final int elongation;
+		private final int thickness;
+		// Across, where the line meets the box
+		private final int middle;
+<span class="fc" id="L239">		private final List&lt;Finger&gt; nail = new ArrayList&lt;&gt;();</span>
+
+		// Set by layout(): across, the line of each child and the extent of all the
+		// children, from the line of this idea; along, the extent of the whole finger
+		private int[] centers;
+		private int nailMin;
+		private int nailMax;
+		private int fullElongation;
+
+		// The root of a side
+<span class="fc" id="L249">		Finger(Idea root, boolean topToBottom) {</span>
+<span class="fc" id="L250">			this.box = null;</span>
+<span class="fc" id="L251">			this.elongation = 1;</span>
+<span class="fc" id="L252">			this.thickness = 1;</span>
+<span class="fc" id="L253">			this.middle = 0;</span>
+<span class="fc bfc" id="L254" title="All 2 branches covered.">			for (Idea child : root.getChildren())</span>
+<span class="fc" id="L255">				nail.add(new Finger(createLabel(child), child, topToBottom));</span>
+<span class="fc" id="L256">		}</span>
+
+<span class="fc" id="L258">		private Finger(ALabelBox box, Idea idea, boolean topToBottom) {</span>
+<span class="fc" id="L259">			this.box = box;</span>
+<span class="fc bfc" id="L260" title="All 2 branches covered.">			this.elongation = topToBottom ? box.getHeight() : box.getWidth();</span>
+<span class="fc bfc" id="L261" title="All 2 branches covered.">			this.thickness = topToBottom ? box.getWidth() : box.getHeight();</span>
+<span class="fc bfc" id="L262" title="All 2 branches covered.">			this.middle = topToBottom ? box.getWidth() / 2 : box.getMiddle();</span>
+<span class="fc bfc" id="L263" title="All 2 branches covered.">			for (Idea child : idea.getChildren())</span>
+<span class="fc" id="L264">				nail.add(new Finger(createLabel(child), child, topToBottom));</span>
+<span class="fc" id="L265">		}</span>
+
+		/**
+		 * The children are placed one after the other, each one as close to the
+		 * previous ones as possible: its box against their extent along the box, and
+		 * the extent of its own children against their extent further along, as
+		 * {@code Tetris} does with its {@code SymetricalTee}. Then the line of this
+		 * idea goes in the middle of the lines of the first and of the last children.
+		 */
+		void layout(int gap, int siblings) {
+<span class="fc" id="L275">			fullElongation = elongation;</span>
+<span class="fc bfc" id="L276" title="All 2 branches covered.">			if (nail.isEmpty())</span>
+<span class="fc" id="L277">				return;</span>
+<span class="fc" id="L278">			centers = new int[nail.size()];</span>
+<span class="fc" id="L279">			final List&lt;int[]&gt; frontier = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L280">			int min = Integer.MAX_VALUE;</span>
+<span class="fc" id="L281">			int max = Integer.MIN_VALUE;</span>
+<span class="fc bfc" id="L282" title="All 2 branches covered.">			for (int i = 0; i &lt; nail.size(); i++) {</span>
+<span class="fc" id="L283">				final Finger child = nail.get(i);</span>
+<span class="fc" id="L284">				child.layout(gap, siblings);</span>
+				// The box of the child, then its children and the lines to them
+<span class="fc" id="L286">				final int boxEnd = child.elongation;</span>
+<span class="fc" id="L287">				final int boxMin = -child.middle;</span>
+<span class="fc" id="L288">				final int boxMax = child.thickness - 1 - child.middle;</span>
+<span class="fc bfc" id="L289" title="All 2 branches covered.">				final boolean hasNail = child.nail.isEmpty() == false;</span>
+<span class="fc" id="L290">				final int nailEnd = child.fullElongation;</span>
+<span class="fc bfc" id="L291" title="All 2 branches covered.">				final int nailMin = hasNail ? Math.min(child.nailMin, 0) : 0;</span>
+<span class="fc bfc" id="L292" title="All 2 branches covered.">				final int nailMax = hasNail ? Math.max(child.nailMax, 0) : 0;</span>
+
+<span class="fc" id="L294">				int center = 0;</span>
+<span class="fc bfc" id="L295" title="All 2 branches covered.">				if (i &gt; 0) {</span>
+<span class="fc" id="L296">					center = Integer.MIN_VALUE;</span>
+<span class="fc" id="L297">					final Integer contactBox = contact(frontier, 0, boxEnd);</span>
+<span class="pc bpc" id="L298" title="1 of 2 branches missed.">					if (contactBox != null)</span>
+<span class="fc" id="L299">						center = Math.max(center, contactBox + 1 + siblings - boxMin);</span>
+<span class="fc bfc" id="L300" title="All 2 branches covered.">					if (hasNail) {</span>
+<span class="fc" id="L301">						final Integer contactNail = contact(frontier, boxEnd, nailEnd);</span>
+<span class="fc bfc" id="L302" title="All 2 branches covered.">						if (contactNail != null)</span>
+<span class="fc" id="L303">							center = Math.max(center, contactNail + 1 + siblings - nailMin);</span>
+					}
+				}
+<span class="fc" id="L306">				centers[i] = center;</span>
+<span class="fc" id="L307">				frontier.add(new int[] { 0, boxEnd, center + boxMax });</span>
+<span class="fc" id="L308">				min = Math.min(min, center + boxMin);</span>
+<span class="fc" id="L309">				max = Math.max(max, center + boxMax);</span>
+<span class="fc bfc" id="L310" title="All 2 branches covered.">				if (hasNail) {</span>
+<span class="fc" id="L311">					frontier.add(new int[] { boxEnd, nailEnd, center + nailMax });</span>
+<span class="fc" id="L312">					min = Math.min(min, center + nailMin);</span>
+<span class="fc" id="L313">					max = Math.max(max, center + nailMax);</span>
+				}
+<span class="fc" id="L315">				fullElongation = Math.max(fullElongation, elongation - 1 + gap + child.fullElongation);</span>
+			}
+<span class="fc" id="L317">			final int shift = -Math.floorDiv(centers[0] + centers[centers.length - 1], 2);</span>
+<span class="fc bfc" id="L318" title="All 2 branches covered.">			for (int i = 0; i &lt; centers.length; i++)</span>
+<span class="fc" id="L319">				centers[i] += shift;</span>
+<span class="fc" id="L320">			this.nailMin = min + shift;</span>
+<span class="fc" id="L321">			this.nailMax = max + shift;</span>
+<span class="fc" id="L322">		}</span>
+
+		/**
+		 * Draws the finger: along, its box starts at e; across, its line is at t.
+		 */
+		void draw(ACanvas canvas, Frame frame, int e, int t) {
+<span class="fc bfc" id="L328" title="All 2 branches covered.">			if (box != null)</span>
+<span class="fc" id="L329">				frame.box(canvas, box, e, t - middle, elongation, thickness);</span>
+<span class="fc bfc" id="L330" title="All 2 branches covered.">			if (nail.isEmpty())</span>
+<span class="fc" id="L331">				return;</span>
+<span class="fc" id="L332">			final int out = e + elongation - 1;</span>
+<span class="fc" id="L333">			final int bus = out + frame.gap() / 2;</span>
+<span class="fc" id="L334">			final int in = out + frame.gap();</span>
+<span class="fc" id="L335">			frame.line(canvas, out, t, bus, t);</span>
+<span class="fc" id="L336">			int busMin = t;</span>
+<span class="fc" id="L337">			int busMax = t;</span>
+<span class="fc bfc" id="L338" title="All 2 branches covered.">			for (int i = 0; i &lt; nail.size(); i++) {</span>
+<span class="fc" id="L339">				final int center = t + centers[i];</span>
+<span class="fc" id="L340">				busMin = Math.min(busMin, center);</span>
+<span class="fc" id="L341">				busMax = Math.max(busMax, center);</span>
+<span class="fc" id="L342">				frame.line(canvas, bus, center, in, center);</span>
+<span class="fc" id="L343">				nail.get(i).draw(canvas, frame, in, center);</span>
+			}
+<span class="fc" id="L345">			frame.line(canvas, bus, busMin, bus, busMax);</span>
+<span class="fc" id="L346">		}</span>
+
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

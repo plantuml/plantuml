@@ -142,6 +142,7 @@ net.sourceforge.plantuml.math
 net.sourceforge.plantuml.mcp
 net.sourceforge.plantuml.mda
 net.sourceforge.plantuml.mindmap
+net.sourceforge.plantuml.mindmap.txt
 net.sourceforge.plantuml.ngdot
 net.sourceforge.plantuml.ngdot.attr
 net.sourceforge.plantuml.ngdot.draw
@@ -229,6 +230,7 @@ net.sourceforge.plantuml.version
 net.sourceforge.plantuml.vizjs
 net.sourceforge.plantuml.warning
 net.sourceforge.plantuml.wbs
+net.sourceforge.plantuml.wbs.txt
 net.sourceforge.plantuml.webp
 net.sourceforge.plantuml.windowsdot
 net.sourceforge.plantuml.wire

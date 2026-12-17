@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>WbsTxt.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.wbs.txt</a> &gt; <span class="el_source">WbsTxt.java</span></div><h1>WbsTxt.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.wbs.txt;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import net.sourceforge.plantuml.asciiverse.ACanvas;
+import net.sourceforge.plantuml.asciiverse.ADimension2D;
+import net.sourceforge.plantuml.asciiverse.ALabelBox;
+import net.sourceforge.plantuml.asciiverse.AsciiBlock;
+import net.sourceforge.plantuml.asciiverse.InfinitePlan;
+import net.sourceforge.plantuml.mindmap.IdeaShape;
+import net.sourceforge.plantuml.style.PName;
+import net.sourceforge.plantuml.style.Style;
+import net.sourceforge.plantuml.utils.Direction;
+import net.sourceforge.plantuml.wbs.WElement;
+
+/**
+ * A WBS diagram drawn as text, UTXT or ATXT, laid out as the pixel rendering
+ * ({@code Fork}, {@code ITFComposed}, {@code ITFLeaf}) but in characters.
+ * &lt;p&gt;
+ * The root sits above a bus from which hang the subtrees of its children, side by
+ * side. Below every other node, a vertical line from the middle of its box joins
+ * its children, stacked: the left ones on its left, the right ones on its right.
+ * &lt;p&gt;
+ * Colors, sprites, OpenIconic and the arrows between nodes ({@code A -&gt; B}) are
+ * left out. ATXT is airier than UTXT: a space between the text and the border of
+ * its box, and a blank row between two stacked siblings, as between a box and its
+ * first children.
+ */
+public final class WbsTxt implements AsciiBlock {
+
+	// Columns between two subtrees hanging from the root
+	private static final int FORK_GAP = 3;
+	// Columns from the line of a node to the boxes of its children: two for the
+	// line, the third one is the border of the box
+	private static final int INDENT = 3;
+
+	// Without the box-drawing characters, a drawing as tight as the UTXT one cannot
+	// be read: in ATXT, the columns between the text and the border of its box, and
+	// the rows between two stacked siblings, as between a box and its first children
+	private final int padding;
+	private final int siblings;
+
+	private final ACanvas canvas;
+
+<span class="fc" id="L80">	public WbsTxt(WElement root, boolean unicode) {</span>
+<span class="fc bfc" id="L81" title="All 2 branches covered.">		this.padding = unicode ? 0 : 1;</span>
+<span class="fc bfc" id="L82" title="All 2 branches covered.">		this.siblings = unicode ? 0 : 1;</span>
+<span class="fc" id="L83">		this.canvas = new ACanvas(unicode, false);</span>
+<span class="pc bpc" id="L84" title="1 of 2 branches missed.">		if (root != null)</span>
+<span class="fc" id="L85">			drawFork(root);</span>
+<span class="fc" id="L86">	}</span>
+
+	@Override
+	public ADimension2D asciiDimension() {
+<span class="fc" id="L90">		return canvas.asciiDimension();</span>
+	}
+
+	@Override
+	public void asciiDraw(InfinitePlan plan) {
+<span class="fc" id="L95">		canvas.asciiDraw(plan);</span>
+<span class="fc" id="L96">	}</span>
+
+	private static boolean isAutoWidth(WElement idea) {
+<span class="fc" id="L99">		return &quot;auto&quot;.equalsIgnoreCase(idea.getStyle().value(PName.Width).asString());</span>
+	}
+
+	private ALabelBox createLabel(WElement idea) {
+<span class="fc bfc" id="L103" title="All 2 branches covered.">		if (idea.getShape() == IdeaShape.PSEUDO)</span>
+<span class="fc" id="L104">			return null;</span>
+<span class="fc" id="L105">		final Style style = idea.getStyle();</span>
+<span class="fc bfc" id="L106" title="All 2 branches covered.">		final boolean rounded = style.value(PName.RoundCorner).asDouble() &gt; 0;</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">		return ALabelBox.create(idea.getLabel(), idea.getShape() != IdeaShape.NONE, rounded,</span>
+<span class="fc" id="L108">				style.getHorizontalAlignment(), padding);</span>
+	}
+
+	// The same width for the boxes of all the children, as the pixel rendering
+	private static void applyAutoWidth(WElement parent, List&lt;Tree&gt; children) {
+<span class="fc bfc" id="L113" title="All 2 branches covered.">		if (isAutoWidth(parent) == false)</span>
+<span class="fc" id="L114">			return;</span>
+<span class="fc" id="L115">		int width = 0;</span>
+<span class="fc bfc" id="L116" title="All 2 branches covered.">		for (Tree child : children)</span>
+<span class="fc" id="L117">			width = Math.max(width, child.getBoxWidth());</span>
+<span class="fc bfc" id="L118" title="All 2 branches covered.">		for (Tree child : children)</span>
+<span class="fc" id="L119">			child.setMinBoxWidth(width);</span>
+<span class="fc" id="L120">	}</span>
+
+	private void drawFork(WElement root) {
+<span class="fc" id="L123">		final ALabelBox main = createLabel(root);</span>
+<span class="fc" id="L124">		final List&lt;Tree&gt; children = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L125" title="All 2 branches covered.">		for (WElement child : root.getChildren(Direction.RIGHT))</span>
+<span class="fc" id="L126">			children.add(new Tree(child));</span>
+<span class="fc" id="L127">		applyAutoWidth(root, children);</span>
+
+<span class="pc bpc" id="L129" title="1 of 2 branches missed.">		final int mainWidth = main == null ? 0 : main.getWidth();</span>
+<span class="pc bpc" id="L130" title="1 of 2 branches missed.">		final int mainHeight = main == null ? 0 : main.getHeight();</span>
+<span class="pc bpc" id="L131" title="1 of 2 branches missed.">		if (children.isEmpty()) {</span>
+<span class="nc bnc" id="L132" title="All 2 branches missed.">			if (main != null)</span>
+<span class="nc" id="L133">				main.draw(canvas, 0, 0);</span>
+<span class="nc" id="L134">			return;</span>
+		}
+
+<span class="fc" id="L137">		final int[] xs = new int[children.size()];</span>
+<span class="fc" id="L138">		int x = 0;</span>
+<span class="fc bfc" id="L139" title="All 2 branches covered.">		for (int i = 0; i &lt; children.size(); i++) {</span>
+<span class="fc" id="L140">			final Tree child = children.get(i);</span>
+<span class="fc" id="L141">			child.layout();</span>
+<span class="fc" id="L142">			xs[i] = x;</span>
+<span class="fc" id="L143">			x += child.width + FORK_GAP;</span>
+		}
+<span class="fc" id="L145">		final int firstX = xs[0] + children.get(0).lineX;</span>
+<span class="fc" id="L146">		final int lastX = xs[xs.length - 1] + children.get(children.size() - 1).lineX;</span>
+
+		// The root is centered above the lines of its first and last children
+<span class="fc" id="L149">		final int stem = (firstX + lastX) / 2;</span>
+<span class="pc bpc" id="L150" title="1 of 2 branches missed.">		if (main != null)</span>
+<span class="fc" id="L151">			main.draw(canvas, stem - mainWidth / 2, 0);</span>
+
+		// A row for the stem, the bus, a row for the lines down to the children
+<span class="fc" id="L154">		final int busY = mainHeight + 1;</span>
+<span class="fc" id="L155">		final int top = mainHeight + 3;</span>
+<span class="fc" id="L156">		canvas.vline(stem, Math.max(mainHeight - 1, 0), busY);</span>
+<span class="fc" id="L157">		canvas.hline(firstX, lastX, busY);</span>
+<span class="fc bfc" id="L158" title="All 2 branches covered.">		for (int i = 0; i &lt; children.size(); i++) {</span>
+<span class="fc" id="L159">			final Tree child = children.get(i);</span>
+<span class="fc" id="L160">			canvas.vline(xs[i] + child.lineX, busY, top);</span>
+<span class="fc" id="L161">			child.draw(canvas, xs[i], top);</span>
+		}
+<span class="fc" id="L163">	}</span>
+
+	// The height of subtrees stacked one below the other
+	private int stackHeight(List&lt;Tree&gt; trees) {
+<span class="fc" id="L167">		int result = 0;</span>
+<span class="fc bfc" id="L168" title="All 2 branches covered.">		for (int i = 0; i &lt; trees.size(); i++) {</span>
+<span class="fc bfc" id="L169" title="All 2 branches covered.">			if (i &gt; 0)</span>
+<span class="fc" id="L170">				result += siblings;</span>
+<span class="fc" id="L171">			result += trees.get(i).height;</span>
+		}
+<span class="fc" id="L173">		return result;</span>
+	}
+
+	/**
+	 * A node below the root and its subtree, at (0, 0) until drawn.
+	 */
+	private final class Tree {
+
+		private final ALabelBox box0;
+		private ALabelBox box;
+<span class="fc" id="L183">		private final List&lt;Tree&gt; left = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L184">		private final List&lt;Tree&gt; right = new ArrayList&lt;&gt;();</span>
+
+		// Set by layout(): the column of the vertical line of the node (the middle
+		// of its box), the left of its box, the size of the subtree
+		private int lineX;
+		private int boxX;
+		private int width;
+		private int height;
+
+<span class="fc" id="L193">		Tree(WElement idea) {</span>
+<span class="fc" id="L194">			this.box0 = createLabel(idea);</span>
+<span class="fc" id="L195">			this.box = box0;</span>
+<span class="fc bfc" id="L196" title="All 2 branches covered.">			for (WElement child : idea.getChildren(Direction.LEFT))</span>
+<span class="fc" id="L197">				left.add(new Tree(child));</span>
+<span class="fc bfc" id="L198" title="All 2 branches covered.">			for (WElement child : idea.getChildren(Direction.RIGHT))</span>
+<span class="fc" id="L199">				right.add(new Tree(child));</span>
+<span class="fc" id="L200">			final List&lt;Tree&gt; all = new ArrayList&lt;&gt;(left);</span>
+<span class="fc" id="L201">			all.addAll(right);</span>
+<span class="fc" id="L202">			applyAutoWidth(idea, all);</span>
+<span class="fc" id="L203">		}</span>
+
+		// The natural width of the box, whatever the width auto of the siblings
+		int getBoxWidth() {
+<span class="pc bpc" id="L207" title="1 of 2 branches missed.">			return box0 == null ? 0 : box0.getWidth();</span>
+		}
+
+		void setMinBoxWidth(int minWidth) {
+<span class="pc bpc" id="L211" title="1 of 2 branches missed.">			if (box0 != null)</span>
+<span class="fc" id="L212">				box = box0.withMinWidth(minWidth);</span>
+<span class="fc" id="L213">		}</span>
+
+		private int boxWidth() {
+<span class="fc bfc" id="L216" title="All 2 branches covered.">			return box == null ? 0 : box.getWidth();</span>
+		}
+
+		private int boxHeight() {
+<span class="fc bfc" id="L220" title="All 2 branches covered.">			return box == null ? 0 : box.getHeight();</span>
+		}
+
+		private int middle() {
+<span class="pc bpc" id="L224" title="1 of 2 branches missed.">			return box == null ? 0 : box.getMiddle();</span>
+		}
+
+		// The columns where a line arriving from the left or from the right meets
+		// the node: the borders of its box, or its own line when it has none
+		private int entryLeft() {
+<span class="pc bpc" id="L230" title="1 of 2 branches missed.">			return box == null ? lineX : boxX;</span>
+		}
+
+		private int entryRight() {
+<span class="pc bpc" id="L234" title="1 of 2 branches missed.">			return box == null ? lineX : boxX + boxWidth() - 1;</span>
+		}
+
+		// The rows from the top of the node to its first children, below its box; a
+		// pseudo node has none, its line goes straight on to them
+		private int childrenTop() {
+<span class="fc bfc" id="L240" title="All 2 branches covered.">			if (box == null)</span>
+<span class="fc" id="L241">				return 0;</span>
+<span class="fc" id="L242">			return box.getHeight() + siblings;</span>
+		}
+
+		private boolean isLeaf() {
+<span class="fc bfc" id="L246" title="All 4 branches covered.">			return left.isEmpty() &amp;&amp; right.isEmpty();</span>
+		}
+
+		void layout() {
+<span class="fc" id="L250">			final int w = boxWidth();</span>
+<span class="fc" id="L251">			int leftWidth = 0;</span>
+<span class="fc bfc" id="L252" title="All 2 branches covered.">			for (Tree child : left) {</span>
+<span class="fc" id="L253">				child.layout();</span>
+<span class="fc" id="L254">				leftWidth = Math.max(leftWidth, child.width);</span>
+<span class="fc" id="L255">			}</span>
+<span class="fc" id="L256">			int rightWidth = 0;</span>
+<span class="fc bfc" id="L257" title="All 2 branches covered.">			for (Tree child : right) {</span>
+<span class="fc" id="L258">				child.layout();</span>
+<span class="fc" id="L259">				rightWidth = Math.max(rightWidth, child.width);</span>
+<span class="fc" id="L260">			}</span>
+<span class="fc" id="L261">			lineX = w / 2;</span>
+<span class="fc bfc" id="L262" title="All 2 branches covered.">			if (left.isEmpty() == false)</span>
+<span class="fc" id="L263">				lineX = Math.max(lineX, INDENT + leftWidth - 1);</span>
+<span class="fc" id="L264">			boxX = lineX - w / 2;</span>
+<span class="fc" id="L265">			width = Math.max(boxX + w, lineX + 1);</span>
+<span class="fc bfc" id="L266" title="All 2 branches covered.">			if (right.isEmpty() == false)</span>
+<span class="fc" id="L267">				width = Math.max(width, lineX + INDENT + rightWidth);</span>
+<span class="fc bfc" id="L268" title="All 2 branches covered.">			if (isLeaf())</span>
+<span class="fc" id="L269">				height = boxHeight();</span>
+			else
+<span class="fc" id="L271">				height = childrenTop() + Math.max(stackHeight(left), stackHeight(right));</span>
+<span class="fc" id="L272">		}</span>
+
+		void draw(ACanvas canvas, int x, int y) {
+<span class="fc bfc" id="L275" title="All 2 branches covered.">			if (box != null)</span>
+<span class="fc" id="L276">				box.draw(canvas, x + boxX, y);</span>
+<span class="fc bfc" id="L277" title="All 2 branches covered.">			if (isLeaf())</span>
+<span class="fc" id="L278">				return;</span>
+
+<span class="fc" id="L280">			final int line = x + lineX;</span>
+<span class="fc" id="L281">			final int start = y + Math.max(boxHeight() - 1, 0);</span>
+<span class="fc" id="L282">			int end = start;</span>
+
+<span class="fc" id="L284">			int childY = y + childrenTop();</span>
+<span class="fc bfc" id="L285" title="All 2 branches covered.">			for (Tree child : left) {</span>
+<span class="fc" id="L286">				final int childX = line - INDENT - child.width + 1;</span>
+<span class="fc" id="L287">				final int mid = childY + child.middle();</span>
+<span class="fc" id="L288">				child.draw(canvas, childX, childY);</span>
+<span class="fc" id="L289">				canvas.hline(childX + child.entryRight(), line, mid);</span>
+<span class="fc" id="L290">				end = Math.max(end, mid);</span>
+<span class="fc" id="L291">				childY += child.height + siblings;</span>
+<span class="fc" id="L292">			}</span>
+<span class="fc" id="L293">			childY = y + childrenTop();</span>
+<span class="fc bfc" id="L294" title="All 2 branches covered.">			for (Tree child : right) {</span>
+<span class="fc" id="L295">				final int childX = line + INDENT;</span>
+<span class="fc" id="L296">				final int mid = childY + child.middle();</span>
+<span class="fc" id="L297">				child.draw(canvas, childX, childY);</span>
+<span class="fc" id="L298">				canvas.hline(line, childX + child.entryLeft(), mid);</span>
+<span class="fc" id="L299">				end = Math.max(end, mid);</span>
+<span class="fc" id="L300">				childY += child.height + siblings;</span>
+<span class="fc" id="L301">			}</span>
+<span class="fc" id="L302">			canvas.vline(line, start, end);</span>
+<span class="fc" id="L303">		}</span>
+
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

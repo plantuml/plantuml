@@ -90,23 +90,23 @@ public class CommandMultilinesHeader extends CommandMultilines&lt;TitledDiagram&
 
 	public CommandExecutionResult execute(final TitledDiagram diagram, BlocLines lines, ParserPass currentPass)
 			throws NoSuchColorException {
-<span class="nc" id="L93">		final LineLocation location = lines.getLocation();</span>
-<span class="nc" id="L94">		lines = lines.trim();</span>
-<span class="nc" id="L95">		final Matcher2 m = getStartingPattern().matcher(lines.getFirst().getTrimmed().getString(), 0);</span>
-<span class="nc bnc" id="L96" title="All 2 branches missed.">		if (m.find() == false) {</span>
+<span class="fc" id="L93">		final LineLocation location = lines.getLocation();</span>
+<span class="fc" id="L94">		lines = lines.trim();</span>
+<span class="fc" id="L95">		final Matcher2 m = getStartingPattern().matcher(lines.getFirst().getTrimmed().getString(), 0);</span>
+<span class="pc bpc" id="L96" title="1 of 2 branches missed.">		if (m.find() == false) {</span>
 <span class="nc" id="L97">			throw new IllegalStateException();</span>
 		}
-<span class="nc" id="L99">		final String align = m.group(1);</span>
-<span class="nc" id="L100">		lines = lines.subExtract(1, 1);</span>
-<span class="nc" id="L101">		final Display strings = lines.toDisplay();</span>
-<span class="nc bnc" id="L102" title="All 2 branches missed.">		if (strings.size() &gt; 0) {</span>
-<span class="nc" id="L103">			HorizontalAlignment ha = HorizontalAlignment.fromString(align, HorizontalAlignment.RIGHT);</span>
-<span class="nc bnc" id="L104" title="All 2 branches missed.">			if (align == null)</span>
-<span class="nc" id="L105">				ha = diagram.getSkinParam().getCurrentStyleBuilder()</span>
-<span class="nc" id="L106">						.getMergedStyle(FontParam.HEADER.getStyleDefinition(null)).getHorizontalAlignment();</span>
+<span class="fc" id="L99">		final String align = m.group(1);</span>
+<span class="fc" id="L100">		lines = lines.subExtract(1, 1);</span>
+<span class="fc" id="L101">		final Display strings = lines.toDisplay();</span>
+<span class="pc bpc" id="L102" title="1 of 2 branches missed.">		if (strings.size() &gt; 0) {</span>
+<span class="fc" id="L103">			HorizontalAlignment ha = HorizontalAlignment.fromString(align, HorizontalAlignment.RIGHT);</span>
+<span class="pc bpc" id="L104" title="1 of 2 branches missed.">			if (align == null)</span>
+<span class="fc" id="L105">				ha = diagram.getSkinParam().getCurrentStyleBuilder()</span>
+<span class="fc" id="L106">						.getMergedStyle(FontParam.HEADER.getStyleDefinition(null)).getHorizontalAlignment();</span>
 
-<span class="nc" id="L108">			diagram.updateHeader(location, strings, ha);</span>
-<span class="nc" id="L109">			return CommandExecutionResult.ok();</span>
+<span class="fc" id="L108">			diagram.updateHeader(location, strings, ha);</span>
+<span class="fc" id="L109">			return CommandExecutionResult.ok();</span>
 		}
 <span class="nc" id="L111">		return CommandExecutionResult.error(&quot;Empty header&quot;);</span>
 	}

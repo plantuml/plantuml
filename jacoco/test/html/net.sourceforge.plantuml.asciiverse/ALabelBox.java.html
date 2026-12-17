@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ALabelBox.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.asciiverse</a> &gt; <span class="el_source">ALabelBox.java</span></div><h1>ALabelBox.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.asciiverse;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import net.sourceforge.plantuml.klimt.creole.Display;
+import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
+
+/**
+ * The label of a node drawn on an {@link ACanvas}: its lines of text, in a box or
+ * without one.
+ * &lt;p&gt;
+ * A box is its text plus a border all around, with a padding between the two on
+ * each side (ATXT keeps the text off the border, UTXT does not). A label without
+ * a box has no padding: it keeps a cell on each side of its text, where a line
+ * arriving from the side ends, but no row above nor below: a line arriving from above or below stops right against the
+ * text. Either way {@link #getMiddle()} is the row where a line arriving from the
+ * side meets the label, and {@code getWidth() / 2} the column where a line
+ * arriving from above or below does.
+ * &lt;p&gt;
+ * Sprites ({@code &lt;$sprite&gt;}) and OpenIconic ({@code &lt;&amp;icon&gt;}) have no text: they
+ * are left out.
+ */
+public final class ALabelBox {
+
+	private final List&lt;String&gt; lines;
+	private final boolean framed;
+	private final boolean rounded;
+	private final HorizontalAlignment alignment;
+	private final int padding;
+	private final int width;
+
+	private ALabelBox(List&lt;String&gt; lines, boolean framed, boolean rounded, HorizontalAlignment alignment,
+<span class="fc" id="L71">			int padding, int width) {</span>
+<span class="fc" id="L72">		this.lines = lines;</span>
+<span class="fc" id="L73">		this.framed = framed;</span>
+<span class="fc" id="L74">		this.rounded = rounded;</span>
+<span class="fc" id="L75">		this.alignment = alignment;</span>
+<span class="fc" id="L76">		this.padding = padding;</span>
+<span class="fc" id="L77">		this.width = width;</span>
+<span class="fc" id="L78">	}</span>
+
+	/**
+	 * @param display   the label
+	 * @param framed    in a box, or only the text
+	 * @param rounded   the box has rounded corners (UTXT only)
+	 * @param alignment of the lines in the box, when they are not as wide as it
+	 * @param padding   the columns between the text and each side of the box (none
+	 *                  without a box)
+	 */
+	public static ALabelBox create(Display display, boolean framed, boolean rounded,
+			HorizontalAlignment alignment, int padding) {
+<span class="fc" id="L90">		final List&lt;String&gt; lines = getLines(display);</span>
+<span class="fc" id="L91">		int textWidth = 1;</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">		for (String line : lines)</span>
+<span class="fc" id="L93">			textWidth = Math.max(textWidth, line.length());</span>
+<span class="fc bfc" id="L94" title="All 2 branches covered.">		final int pad = framed ? padding : 0;</span>
+<span class="fc" id="L95">		return new ALabelBox(lines, framed, rounded, alignment, pad, textWidth + 2 + 2 * pad);</span>
+	}
+
+	/**
+	 * The lines of the label, without the sprites and the icons (and the blanks
+	 * before them), the {@code &lt;U+221E&gt;} written as the character they stand for;
+	 * at least one line, maybe empty.
+	 */
+	public static List&lt;String&gt; getLines(Display display) {
+<span class="fc" id="L104">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="pc bpc" id="L105" title="1 of 2 branches missed.">		if (display != null)</span>
+<span class="fc bfc" id="L106" title="All 2 branches covered.">			for (CharSequence line : display)</span>
+<span class="fc" id="L107">				result.add(decodeUnicode(line.toString().replaceAll(&quot;[ \\t]*&lt;[$&amp;][^&gt;]*&gt;&quot;, &quot;&quot;)).trim());</span>
+<span class="pc bpc" id="L108" title="1 of 4 branches missed.">		while (result.size() &gt; 0 &amp;&amp; result.get(result.size() - 1).length() == 0)</span>
+<span class="fc" id="L109">			result.remove(result.size() - 1);</span>
+<span class="pc bpc" id="L110" title="2 of 4 branches missed.">		while (result.size() &gt; 0 &amp;&amp; result.get(0).length() == 0)</span>
+<span class="nc" id="L111">			result.remove(0);</span>
+<span class="pc bpc" id="L112" title="1 of 2 branches missed.">		if (result.isEmpty())</span>
+<span class="nc" id="L113">			return Collections.singletonList(&quot;&quot;);</span>
+<span class="fc" id="L114">		return Collections.unmodifiableList(result);</span>
+	}
+
+<span class="fc" id="L117">	private static final Pattern UNICODE = Pattern.compile(&quot;&lt;U\\+([0-9A-Fa-f]{4,6})&gt;&quot;);</span>
+
+	private static String decodeUnicode(String s) {
+<span class="fc bfc" id="L120" title="All 2 branches covered.">		if (s.indexOf(&quot;&lt;U+&quot;) == -1)</span>
+<span class="fc" id="L121">			return s;</span>
+<span class="fc" id="L122">		final Matcher m = UNICODE.matcher(s);</span>
+<span class="fc" id="L123">		final StringBuffer sb = new StringBuffer();</span>
+<span class="fc bfc" id="L124" title="All 2 branches covered.">		while (m.find()) {</span>
+<span class="fc" id="L125">			final int codePoint = Integer.parseInt(m.group(1), 16);</span>
+<span class="pc bpc" id="L126" title="1 of 2 branches missed.">			final String replacement = Character.isValidCodePoint(codePoint)</span>
+<span class="fc" id="L127">					? new String(Character.toChars(codePoint))</span>
+<span class="pc" id="L128">					: m.group();</span>
+<span class="fc" id="L129">			m.appendReplacement(sb, Matcher.quoteReplacement(replacement));</span>
+<span class="fc" id="L130">		}</span>
+<span class="fc" id="L131">		m.appendTail(sb);</span>
+<span class="fc" id="L132">		return sb.toString();</span>
+	}
+
+	/**
+	 * The same label, at least this wide (the WBS {@code width auto} style).
+	 */
+	public ALabelBox withMinWidth(int minWidth) {
+<span class="fc bfc" id="L139" title="All 2 branches covered.">		if (minWidth &lt;= width)</span>
+<span class="fc" id="L140">			return this;</span>
+<span class="fc" id="L141">		return new ALabelBox(lines, framed, rounded, alignment, padding, minWidth);</span>
+	}
+
+	public int getWidth() {
+<span class="fc" id="L145">		return width;</span>
+	}
+
+	public int getHeight() {
+<span class="fc bfc" id="L149" title="All 2 branches covered.">		return framed ? lines.size() + 2 : lines.size();</span>
+	}
+
+	public int getMiddle() {
+<span class="fc" id="L153">		return getHeight() / 2;</span>
+	}
+
+	public boolean isFramed() {
+<span class="nc" id="L157">		return framed;</span>
+	}
+
+	/**
+	 * Draws the label, its top left corner at (x, y).
+	 */
+	public void draw(ACanvas canvas, int x, int y) {
+<span class="fc bfc" id="L164" title="All 2 branches covered.">		if (framed)</span>
+<span class="fc" id="L165">			canvas.box(x, y, width, getHeight(), rounded);</span>
+<span class="fc bfc" id="L166" title="All 2 branches covered.">		final int top = framed ? y + 1 : y;</span>
+<span class="fc" id="L167">		final int inner = width - 2 - 2 * padding;</span>
+<span class="fc bfc" id="L168" title="All 2 branches covered.">		for (int k = 0; k &lt; lines.size(); k++) {</span>
+<span class="fc" id="L169">			final String line = lines.get(k);</span>
+<span class="fc" id="L170">			final int room = inner - line.length();</span>
+			final int left;
+<span class="pc bpc" id="L172" title="1 of 2 branches missed.">			if (alignment == HorizontalAlignment.RIGHT)</span>
+<span class="nc" id="L173">				left = room;</span>
+<span class="fc bfc" id="L174" title="All 2 branches covered.">			else if (alignment == HorizontalAlignment.CENTER)</span>
+<span class="fc" id="L175">				left = room / 2;</span>
+			else
+<span class="fc" id="L177">				left = 0;</span>
+			// Padded with spaces: the whole text area is opaque
+<span class="fc" id="L179">			final StringBuilder sb = new StringBuilder();</span>
+<span class="fc bfc" id="L180" title="All 2 branches covered.">			for (int i = 0; i &lt; left; i++)</span>
+<span class="fc" id="L181">				sb.append(' ');</span>
+<span class="fc" id="L182">			sb.append(line);</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">			while (sb.length() &lt; inner)</span>
+<span class="fc" id="L184">				sb.append(' ');</span>
+<span class="fc" id="L185">			canvas.text(x + 1 + padding, top + k, sb.toString());</span>
+		}
+<span class="fc" id="L187">	}</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

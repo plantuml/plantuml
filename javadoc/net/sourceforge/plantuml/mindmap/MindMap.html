@@ -132,6 +132,18 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#drawU(net.sourceforge.plantuml.klimt.drawing.UGraphic)" class="member-name-link">drawU</a><wbr>(<a href="../klimt/drawing/UGraphic.html" title="interface in net.sourceforge.plantuml.klimt.drawing">UGraphic</a>&nbsp;ug)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Idea.html" title="class in net.sourceforge.plantuml.mindmap">Idea</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRegularRoot()" class="member-name-link">getRegularRoot</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The root and the ideas on its right (below it, top to bottom); null when
+ there is no root.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Idea.html" title="class in net.sourceforge.plantuml.mindmap">Idea</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getReverseRoot()" class="member-name-link">getReverseRoot</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The root and the ideas on its left (above it, top to bottom); null when there
+ is no root.</div>
+</div>
 </div>
 </div>
 </div>
@@ -186,6 +198,23 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="drawU(net.sourceforge.plantuml.klimt.drawing.UGraphic)">
 <h3>drawU</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">drawU</span><wbr><span class="parameters">(<a href="../klimt/drawing/UGraphic.html" title="interface in net.sourceforge.plantuml.klimt.drawing">UGraphic</a>&nbsp;ug)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="getRegularRoot()">
+<h3>getRegularRoot</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Idea.html" title="class in net.sourceforge.plantuml.mindmap">Idea</a></span>&nbsp;<span class="element-name">getRegularRoot</span>()</div>
+<div class="block">The root and the ideas on its right (below it, top to bottom); null when
+ there is no root. It is not the same object as <a href="#getReverseRoot()"><code>getReverseRoot()</code></a>,
+ but they have the same label.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getReverseRoot()">
+<h3>getReverseRoot</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Idea.html" title="class in net.sourceforge.plantuml.mindmap">Idea</a></span>&nbsp;<span class="element-name">getReverseRoot</span>()</div>
+<div class="block">The root and the ideas on its left (above it, top to bottom); null when there
+ is no root.</div>
 </section>
 </li>
 </ul>

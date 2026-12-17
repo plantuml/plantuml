@@ -80,8 +80,8 @@ public class CreoleParser implements SheetBuilder {
 			FontConfiguration fontConfiguration) {
 <span class="fc bfc" id="L81" title="All 2 branches covered.">		if (lastStripe instanceof StripeRaw) {</span>
 <span class="fc" id="L82">			final StripeRaw code = (StripeRaw) lastStripe;</span>
-<span class="pc bpc" id="L83" title="1 of 2 branches missed.">			if (code.isTerminated()) {</span>
-<span class="nc" id="L84">				lastStripe = null;</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">			if (code.isTerminated()) {</span>
+<span class="fc" id="L84">				lastStripe = null;</span>
 			} else {
 <span class="fc" id="L86">				final boolean terminated = code.addAndCheckTermination(line);</span>
 <span class="fc" id="L87">				return null;</span>

@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ACanvas.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.asciiverse</a> &gt; <span class="el_source">ACanvas.java</span></div><h1>ACanvas.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ *
+ * If you like this project or if you find it useful, you can support us at:
+ *
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ *
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ */
+package net.sourceforge.plantuml.asciiverse;
+
+import java.util.Map;
+import java.util.TreeMap;
+
+/**
+ * A sparse grid of characters for the diagrams drawn as boxes joined by lines
+ * (WBS, MindMap). The drawing may start anywhere, negative coordinates included:
+ * its size is known once everything is drawn, before it is copied to the
+ * {@link InfinitePlan}.
+ * &lt;p&gt;
+ * A line is not stored as a character but as the directions it leaves each cell
+ * in, so that where lines and box borders meet the cell gets the right junction
+ * ({@code ┬}, {@code ├}, {@code ┼}...), whatever the drawing order. Text is
+ * opaque: it hides the lines under it. The characters are Unicode box drawing for
+ * UTXT, plain ASCII for ATXT; the callers never write a drawing character
+ * themselves.
+ * &lt;p&gt;
+ * The ASCII is the one of the sequence diagrams: {@code , . ` '} for every
+ * corner, of a box as of a line, and {@code +} wherever a line meets another one
+ * or a border.
+ */
+public final class ACanvas implements AsciiBlock {
+
+	private static final int UP = 1;
+	private static final int DOWN = 2;
+	private static final int LEFT = 4;
+	private static final int RIGHT = 8;
+	private static final int DIRECTIONS = UP | DOWN | LEFT | RIGHT;
+
+	// The cell is the corner of a box, possibly rounded: in Unicode, a corner of a
+	// line (an elbow) is rounded or not for the whole canvas
+	private static final int BOX_CORNER = 16;
+	private static final int ROUNDED = 32;
+
+	private static final class Cell {
+		private int lines;
+		private char text;
+		private boolean hasText;
+	}
+
+	private final boolean unicode;
+	private final boolean roundedElbows;
+<span class="fc" id="L78">	private final TreeMap&lt;Integer, TreeMap&lt;Integer, Cell&gt;&gt; rows = new TreeMap&lt;&gt;();</span>
+
+	/**
+	 * @param unicode       box drawing characters (UTXT) rather than ASCII (ATXT)
+	 * @param roundedElbows in Unicode, the corners of the lines are rounded
+	 *                      ({@code ╭}) rather than square ({@code ┌})
+	 */
+<span class="fc" id="L85">	public ACanvas(boolean unicode, boolean roundedElbows) {</span>
+<span class="fc" id="L86">		this.unicode = unicode;</span>
+<span class="fc" id="L87">		this.roundedElbows = roundedElbows;</span>
+<span class="fc" id="L88">	}</span>
+
+	private Cell cell(int x, int y) {
+<span class="fc" id="L91">		TreeMap&lt;Integer, Cell&gt; row = rows.get(y);</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">		if (row == null) {</span>
+<span class="fc" id="L93">			row = new TreeMap&lt;&gt;();</span>
+<span class="fc" id="L94">			rows.put(y, row);</span>
+		}
+<span class="fc" id="L96">		Cell result = row.get(x);</span>
+<span class="fc bfc" id="L97" title="All 2 branches covered.">		if (result == null) {</span>
+<span class="fc" id="L98">			result = new Cell();</span>
+<span class="fc" id="L99">			row.put(x, result);</span>
+		}
+<span class="fc" id="L101">		return result;</span>
+	}
+
+	/**
+	 * A horizontal line from x1 to x2, both included: each end only leaves its
+	 * cell towards the other one. Nothing is drawn when both ends are the same.
+	 */
+	public void hline(int x1, int x2, int y) {
+<span class="fc" id="L109">		final int from = Math.min(x1, x2);</span>
+<span class="fc" id="L110">		final int to = Math.max(x1, x2);</span>
+<span class="fc bfc" id="L111" title="All 4 branches covered.">		for (int x = from; x &lt;= to &amp;&amp; from &lt; to; x++) {</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">			if (x &gt; from)</span>
+<span class="fc" id="L113">				cell(x, y).lines |= LEFT;</span>
+<span class="fc bfc" id="L114" title="All 2 branches covered.">			if (x &lt; to)</span>
+<span class="fc" id="L115">				cell(x, y).lines |= RIGHT;</span>
+		}
+<span class="fc" id="L117">	}</span>
+
+	/**
+	 * A vertical line from y1 to y2, both included, as {@link #hline}.
+	 */
+	public void vline(int x, int y1, int y2) {
+<span class="fc" id="L123">		final int from = Math.min(y1, y2);</span>
+<span class="fc" id="L124">		final int to = Math.max(y1, y2);</span>
+<span class="pc bpc" id="L125" title="1 of 4 branches missed.">		for (int y = from; y &lt;= to &amp;&amp; from &lt; to; y++) {</span>
+<span class="fc bfc" id="L126" title="All 2 branches covered.">			if (y &gt; from)</span>
+<span class="fc" id="L127">				cell(x, y).lines |= UP;</span>
+<span class="fc bfc" id="L128" title="All 2 branches covered.">			if (y &lt; to)</span>
+<span class="fc" id="L129">				cell(x, y).lines |= DOWN;</span>
+		}
+<span class="fc" id="L131">	}</span>
+
+	/**
+	 * Text, written over whatever was there: the lines under it are hidden.
+	 */
+	public void text(int x, int y, String s) {
+<span class="fc bfc" id="L137" title="All 2 branches covered.">		for (int i = 0; i &lt; s.length(); i++) {</span>
+<span class="fc" id="L138">			final Cell cell = cell(x + i, y);</span>
+<span class="fc" id="L139">			cell.text = s.charAt(i);</span>
+<span class="fc" id="L140">			cell.hasText = true;</span>
+		}
+<span class="fc" id="L142">	}</span>
+
+	/**
+	 * The border of a box, its top left corner at (x, y); the inside is blanked, so
+	 * that it hides the lines behind it. A line ending on the border makes a
+	 * junction with it.
+	 */
+	public void box(int x, int y, int width, int height, boolean rounded) {
+<span class="pc bpc" id="L150" title="2 of 4 branches missed.">		if (width &lt; 2 || height &lt; 2)</span>
+<span class="nc" id="L151">			throw new IllegalArgumentException();</span>
+<span class="fc" id="L152">		final int x2 = x + width - 1;</span>
+<span class="fc" id="L153">		final int y2 = y + height - 1;</span>
+<span class="fc" id="L154">		hline(x, x2, y);</span>
+<span class="fc" id="L155">		hline(x, x2, y2);</span>
+<span class="fc" id="L156">		vline(x, y, y2);</span>
+<span class="fc" id="L157">		vline(x2, y, y2);</span>
+<span class="fc bfc" id="L158" title="All 2 branches covered.">		final int corner = BOX_CORNER | (rounded ? ROUNDED : 0);</span>
+<span class="fc" id="L159">		cell(x, y).lines |= corner;</span>
+<span class="fc" id="L160">		cell(x2, y).lines |= corner;</span>
+<span class="fc" id="L161">		cell(x2, y2).lines |= corner;</span>
+<span class="fc" id="L162">		cell(x, y2).lines |= corner;</span>
+<span class="fc" id="L163">		final StringBuilder blank = new StringBuilder();</span>
+<span class="fc bfc" id="L164" title="All 2 branches covered.">		for (int i = 0; i &lt; width - 2; i++)</span>
+<span class="fc" id="L165">			blank.append(' ');</span>
+<span class="fc bfc" id="L166" title="All 2 branches covered.">		for (int j = y + 1; j &lt; y2; j++)</span>
+<span class="fc" id="L167">			text(x + 1, j, blank.toString());</span>
+<span class="fc" id="L168">	}</span>
+
+	private char charOf(Cell cell) {
+<span class="fc bfc" id="L171" title="All 2 branches covered.">		if (cell.hasText)</span>
+<span class="fc" id="L172">			return cell.text;</span>
+<span class="fc" id="L173">		final int lines = cell.lines &amp; DIRECTIONS;</span>
+<span class="pc bpc" id="L174" title="1 of 2 branches missed.">		if (lines == 0)</span>
+<span class="nc" id="L175">			return ' ';</span>
+<span class="fc bfc" id="L176" title="All 2 branches covered.">		if ((lines &amp; (LEFT | RIGHT)) == 0)</span>
+<span class="fc bfc" id="L177" title="All 2 branches covered.">			return unicode ? '│' : '|';</span>
+<span class="fc bfc" id="L178" title="All 2 branches covered.">		if ((lines &amp; (UP | DOWN)) == 0)</span>
+<span class="fc bfc" id="L179" title="All 2 branches covered.">			return unicode ? '─' : '-';</span>
+<span class="fc" id="L180">		final int corner = cornerIndex(lines);</span>
+<span class="fc bfc" id="L181" title="All 2 branches covered.">		if (corner &gt;= 0) {</span>
+<span class="fc bfc" id="L182" title="All 2 branches covered.">			if (unicode == false)</span>
+<span class="fc" id="L183">				return &quot;,.'`&quot;.charAt(corner);</span>
+			final boolean rounded;
+<span class="fc bfc" id="L185" title="All 2 branches covered.">			if ((cell.lines &amp; BOX_CORNER) != 0)</span>
+<span class="fc bfc" id="L186" title="All 2 branches covered.">				rounded = (cell.lines &amp; ROUNDED) != 0;</span>
+			else
+<span class="fc" id="L188">				rounded = roundedElbows;</span>
+<span class="fc bfc" id="L189" title="All 2 branches covered.">			return (rounded ? &quot;╭╮╯╰&quot; : &quot;┌┐┘└&quot;).charAt(corner);</span>
+		}
+<span class="fc bfc" id="L191" title="All 2 branches covered.">		if (unicode == false)</span>
+<span class="fc" id="L192">			return '+';</span>
+<span class="fc bfc" id="L193" title="All 2 branches covered.">		if (lines == DIRECTIONS)</span>
+<span class="fc" id="L194">			return '┼';</span>
+<span class="fc bfc" id="L195" title="All 2 branches covered.">		if ((lines &amp; LEFT) == 0)</span>
+<span class="fc" id="L196">			return '├';</span>
+<span class="fc bfc" id="L197" title="All 2 branches covered.">		if ((lines &amp; RIGHT) == 0)</span>
+<span class="fc" id="L198">			return '┤';</span>
+<span class="fc bfc" id="L199" title="All 2 branches covered.">		if ((lines &amp; UP) == 0)</span>
+<span class="fc" id="L200">			return '┬';</span>
+<span class="fc" id="L201">		return '┴';</span>
+	}
+
+	// The corners, clockwise from the top left one; -1 when the lines are not a
+	// corner
+	private static int cornerIndex(int lines) {
+<span class="fc bfc" id="L207" title="All 2 branches covered.">		if (lines == (DOWN | RIGHT))</span>
+<span class="fc" id="L208">			return 0;</span>
+<span class="fc bfc" id="L209" title="All 2 branches covered.">		if (lines == (DOWN | LEFT))</span>
+<span class="fc" id="L210">			return 1;</span>
+<span class="fc bfc" id="L211" title="All 2 branches covered.">		if (lines == (UP | LEFT))</span>
+<span class="fc" id="L212">			return 2;</span>
+<span class="fc bfc" id="L213" title="All 2 branches covered.">		if (lines == (UP | RIGHT))</span>
+<span class="fc" id="L214">			return 3;</span>
+<span class="fc" id="L215">		return -1;</span>
+	}
+
+	private int minX() {
+<span class="fc" id="L219">		int result = Integer.MAX_VALUE;</span>
+<span class="fc bfc" id="L220" title="All 2 branches covered.">		for (TreeMap&lt;Integer, Cell&gt; row : rows.values())</span>
+<span class="fc" id="L221">			result = Math.min(result, row.firstKey());</span>
+<span class="fc" id="L222">		return result;</span>
+	}
+
+	private int maxX() {
+<span class="fc" id="L226">		int result = Integer.MIN_VALUE;</span>
+<span class="fc bfc" id="L227" title="All 2 branches covered.">		for (TreeMap&lt;Integer, Cell&gt; row : rows.values())</span>
+<span class="fc" id="L228">			result = Math.max(result, row.lastKey());</span>
+<span class="fc" id="L229">		return result;</span>
+	}
+
+	@Override
+	public ADimension2D asciiDimension() {
+<span class="pc bpc" id="L234" title="1 of 2 branches missed.">		if (rows.isEmpty())</span>
+<span class="nc" id="L235">			return new ADimension2D(0, 0);</span>
+<span class="fc" id="L236">		return new ADimension2D(maxX() - minX() + 1, rows.lastKey() - rows.firstKey() + 1);</span>
+	}
+
+	/**
+	 * Copies the drawing to the plan, its top left corner on the current position
+	 * of the plan. The spaces are not copied: nothing is under them.
+	 */
+	@Override
+	public void asciiDraw(InfinitePlan plan) {
+<span class="pc bpc" id="L245" title="1 of 2 branches missed.">		if (rows.isEmpty())</span>
+<span class="nc" id="L246">			return;</span>
+<span class="fc" id="L247">		final int x0 = minX();</span>
+<span class="fc" id="L248">		final int y0 = rows.firstKey();</span>
+<span class="fc bfc" id="L249" title="All 2 branches covered.">		for (Map.Entry&lt;Integer, TreeMap&lt;Integer, Cell&gt;&gt; row : rows.entrySet())</span>
+<span class="fc bfc" id="L250" title="All 2 branches covered.">			for (Map.Entry&lt;Integer, Cell&gt; cell : row.getValue().entrySet()) {</span>
+<span class="fc" id="L251">				final char c = charOf(cell.getValue());</span>
+<span class="fc bfc" id="L252" title="All 2 branches covered.">				if (c != ' ')</span>
+<span class="fc" id="L253">					plan.move(cell.getKey() - x0, row.getKey() - y0).drawChar(c);</span>
+<span class="fc" id="L254">			}</span>
+<span class="fc" id="L255">	}</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -80,7 +80,7 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 	}
 
 	private boolean isTopToBottom() {
-<span class="pc bpc" id="L83" title="1 of 2 branches missed.">		return skinParam.getRankdir() == Rankdir.TOP_TO_BOTTOM;</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">		return skinParam.getRankdir() == Rankdir.TOP_TO_BOTTOM;</span>
 	}
 
 	public void addInNail(FingerImpl child) {
@@ -104,9 +104,9 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 <span class="fc bfc" id="L104" title="All 2 branches covered.">		if (drawPhalanx) {</span>
 			final double posX;
 			final double posY;
-<span class="pc bpc" id="L107" title="1 of 2 branches missed.">			if (isTopToBottom()) {</span>
-<span class="nc" id="L108">				posX = -getPhalanxThickness(stringBounder) / 2;</span>
-<span class="nc bnc" id="L109" title="All 2 branches missed.">				posY = direction == 1 ? 0 : -dimPhalanx.getHeight();</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">			if (isTopToBottom()) {</span>
+<span class="fc" id="L108">				posX = -getPhalanxThickness(stringBounder) / 2;</span>
+<span class="fc bfc" id="L109" title="All 2 branches covered.">				posY = direction == 1 ? 0 : -dimPhalanx.getHeight();</span>
 			} else {
 <span class="fc bfc" id="L111" title="All 2 branches covered.">				posX = direction == 1 ? 0 : -dimPhalanx.getWidth();</span>
 <span class="fc" id="L112">				posY = -getPhalanxThickness(stringBounder) / 2;</span>
@@ -114,8 +114,8 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 <span class="fc" id="L114">			phalanx.drawU(ug.apply(new UTranslate(posX, posY)));</span>
 		}
 		final XPoint2D p1;
-<span class="pc bpc" id="L117" title="1 of 2 branches missed.">		if (isTopToBottom())</span>
-<span class="nc" id="L118">			p1 = new XPoint2D(0, direction * dimPhalanx.getHeight());</span>
+<span class="fc bfc" id="L117" title="All 2 branches covered.">		if (isTopToBottom())</span>
+<span class="fc" id="L118">			p1 = new XPoint2D(0, direction * dimPhalanx.getHeight());</span>
 		else
 <span class="fc" id="L120">			p1 = new XPoint2D(direction * dimPhalanx.getWidth(), 0);</span>
 
@@ -123,8 +123,8 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 <span class="fc" id="L123">			final FingerImpl child = nail.get(i);</span>
 <span class="fc" id="L124">			final SymetricalTeePositioned stp = getTetris(stringBounder).getElements().get(i);</span>
 			final XPoint2D p2;
-<span class="pc bpc" id="L126" title="1 of 2 branches missed.">			if (isTopToBottom())</span>
-<span class="nc" id="L127">				p2 = new XPoint2D(stp.getY(), direction * (dimPhalanx.getHeight() + getX12()));</span>
+<span class="fc bfc" id="L126" title="All 2 branches covered.">			if (isTopToBottom())</span>
+<span class="fc" id="L127">				p2 = new XPoint2D(stp.getY(), direction * (dimPhalanx.getHeight() + getX12()));</span>
 			else
 <span class="fc" id="L129">				p2 = new XPoint2D(direction * (dimPhalanx.getWidth() + getX12()), stp.getY());</span>
 
@@ -149,12 +149,12 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 	private void drawLine(UGraphic ug, XPoint2D p1, XPoint2D p2) {
 <span class="fc" id="L150">		final UPath path = UPath.none();</span>
 <span class="fc" id="L151">		path.moveTo(p1);</span>
-<span class="pc bpc" id="L152" title="1 of 2 branches missed.">		if (isTopToBottom()) {</span>
-<span class="nc" id="L153">			final double delta1 = direction * 3;</span>
-<span class="nc" id="L154">			final double delta2 = direction * 10;</span>
-<span class="nc" id="L155">			path.lineTo(p1.getX(), p1.getY() + delta1);</span>
-<span class="nc" id="L156">			path.cubicTo(p1.getX(), p1.getY() + delta2, p2.getX(), p2.getY() - delta2, p2.getX(), p2.getY() - delta1);</span>
-<span class="nc" id="L157">		} else {</span>
+<span class="fc bfc" id="L152" title="All 2 branches covered.">		if (isTopToBottom()) {</span>
+<span class="fc" id="L153">			final double delta1 = direction * 3;</span>
+<span class="fc" id="L154">			final double delta2 = direction * 10;</span>
+<span class="fc" id="L155">			path.lineTo(p1.getX(), p1.getY() + delta1);</span>
+<span class="fc" id="L156">			path.cubicTo(p1.getX(), p1.getY() + delta2, p2.getX(), p2.getY() - delta2, p2.getX(), p2.getY() - delta1);</span>
+<span class="fc" id="L157">		} else {</span>
 <span class="fc" id="L158">			final double delta1 = direction * 10;</span>
 <span class="fc" id="L159">			final double delta2 = direction * 25;</span>
 <span class="fc" id="L160">			path.lineTo(p1.getX() + delta1, p1.getY());</span>
@@ -187,15 +187,15 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 	}
 
 	private double getX1() {
-<span class="pc bpc" id="L190" title="1 of 2 branches missed.">		if (isTopToBottom())</span>
-<span class="nc" id="L191">			return getMargin().getTop();</span>
+<span class="fc bfc" id="L190" title="All 2 branches covered.">		if (isTopToBottom())</span>
+<span class="fc" id="L191">			return getMargin().getTop();</span>
 		else
 <span class="fc" id="L193">			return getMargin().getLeft();</span>
 	}
 
 	private double getX2() {
-<span class="pc bpc" id="L197" title="1 of 2 branches missed.">		if (isTopToBottom())</span>
-<span class="nc" id="L198">			return getMargin().getBottom() + 5;</span>
+<span class="fc bfc" id="L197" title="All 2 branches covered.">		if (isTopToBottom())</span>
+<span class="fc" id="L198">			return getMargin().getBottom() + 5;</span>
 		else
 <span class="fc" id="L200">			return getMargin().getRight() + 30;</span>
 	}
@@ -205,14 +205,14 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 	}
 
 	public double getPhalanxThickness(StringBounder stringBounder) {
-<span class="pc bpc" id="L208" title="1 of 2 branches missed.">		if (isTopToBottom())</span>
-<span class="nc" id="L209">			return getPhalanx().calculateDimension(stringBounder).getWidth();</span>
+<span class="fc bfc" id="L208" title="All 2 branches covered.">		if (isTopToBottom())</span>
+<span class="fc" id="L209">			return getPhalanx().calculateDimension(stringBounder).getWidth();</span>
 <span class="fc" id="L210">		return getPhalanx().calculateDimension(stringBounder).getHeight();</span>
 	}
 
 	public double getPhalanxElongation(StringBounder stringBounder) {
-<span class="pc bpc" id="L214" title="1 of 2 branches missed.">		if (isTopToBottom())</span>
-<span class="nc" id="L215">			return getPhalanx().calculateDimension(stringBounder).getHeight();</span>
+<span class="fc bfc" id="L214" title="All 2 branches covered.">		if (isTopToBottom())</span>
+<span class="fc" id="L215">			return getPhalanx().calculateDimension(stringBounder).getHeight();</span>
 <span class="fc" id="L216">		return getPhalanx().calculateDimension(stringBounder).getWidth();</span>
 	}
 
@@ -227,8 +227,8 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 <span class="fc" id="L227">					Colors.empty().add(ColorType.BACK, idea.getBackColor()));</span>
 <span class="fc" id="L228">			final TextBlock box = FtileBoxOld.createMindMap(style, foo, idea.getLabel());</span>
 <span class="fc" id="L229">			final ClockwiseTopRightBottomLeft margin = getMargin();</span>
-<span class="pc bpc" id="L230" title="1 of 2 branches missed.">			if (isTopToBottom())</span>
-<span class="nc" id="L231">				return TextBlockUtils.withMargin(box, margin.getLeft(), margin.getRight(), 0, 0);</span>
+<span class="fc bfc" id="L230" title="All 2 branches covered.">			if (isTopToBottom())</span>
+<span class="fc" id="L231">				return TextBlockUtils.withMargin(box, margin.getLeft(), margin.getRight(), 0, 0);</span>
 			else
 <span class="fc" id="L233">				return TextBlockUtils.withMargin(box, 0, 0, margin.getTop(), margin.getBottom());</span>
 		}
