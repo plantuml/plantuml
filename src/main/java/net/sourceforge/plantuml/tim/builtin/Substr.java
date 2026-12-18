@@ -63,12 +63,16 @@ public class Substr extends SimpleReturnFunction {
 			Map<String, TValue> named) throws EaterException {
 		final String full = values.get(0).toString();
 		final int pos = values.get(1).toInt();
+		if (pos < 0)
+			throw new EaterException("%substr: the position cannot be negative", location);
 		if (pos >= full.length())
 			return TValue.fromString("");
 
 		String result = full.substring(pos);
 		if (values.size() == 3) {
 			final int len = values.get(2).toInt();
+			if (len < 0)
+				throw new EaterException("%substr: the length cannot be negative", location);
 			if (len < result.length())
 				result = result.substring(0, len);
 

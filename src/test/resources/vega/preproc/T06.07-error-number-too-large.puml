@@ -1,0 +1,10 @@
+---
+output: svg
+expected-description: (Error)
+expected-status: 400
+expected-error-message: 'Number too large: 99999999999'
+---
+@startuml
+Alice -> Bob : hello
+!$a = 99999999999
+@enduml

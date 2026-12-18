@@ -1,0 +1,10 @@
+---
+output: svg
+expected-description: (Error)
+expected-status: 400
+expected-error-message: '%random: the maximum must be greater than the minimum'
+---
+@startuml
+Alice -> Bob : hello
+Alice -> Bob : %random(5, 5)
+@enduml

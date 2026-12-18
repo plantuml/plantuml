@@ -1,0 +1,10 @@
+---
+output: svg
+expected-description: (Error)
+expected-status: 400
+expected-error-message: '%random: the range is too large'
+---
+@startuml
+Alice -> Bob : hello
+Alice -> Bob : %random(-2000000000, 2000000000)
+@enduml
