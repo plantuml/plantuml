@@ -6,7 +6,7 @@ author: KingPlus-lang
 release: 
 license: MIT
 version: Adapted by KingPlus-lang from `spacelab` theme of Brett Schwarz
-source: https://github.com/bschwarz/puml-themes
+source: https://github.com/plantuml/plantuml/tree/master/src/main/resources/themes
 inspiration: https://bootswatch.com/spacelab/
 ---
 

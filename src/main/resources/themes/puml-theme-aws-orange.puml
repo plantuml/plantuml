@@ -6,7 +6,7 @@ author: Brett Schwarz
 release: 
 license: MIT
 version: 
-source: https://github.com/bschwarz/puml-themes
+source: https://github.com/plantuml/plantuml/tree/master/src/main/resources/themes
 inspiration: 
 ---
 
