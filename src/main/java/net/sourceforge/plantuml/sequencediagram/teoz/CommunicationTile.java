@@ -180,6 +180,13 @@ public class CommunicationTile extends AbstractCommunicationTile {
 		return getComponent(getStringBounder()).getYPoint(getStringBounder());
 	}
 
+	@Override
+	public double getContactPointLowestRelative() {
+		// The drawn arrow line is slanted by `inclination2` down on
+		// participant2's side, so that end is the arrow's lowest point
+		return getContactPointRelative() + message.getArrowConfiguration().getInclination2();
+	}
+
 	public static final double LIVE_DELTA_SIZE = 5;
 
 	@Override
