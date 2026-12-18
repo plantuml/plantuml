@@ -131,12 +131,16 @@ public class ComponentRoseArrow extends AbstractComponentRoseArrow {
 			len -= getArrowDeltaX() / 2;
 		}
 
+		// On a slant the cross is centred on the lifeline; a straight message keeps the
+		// original place, so that nothing moves for the diagrams already drawn.
+		final boolean slanted = inclination1 != 0 || inclination2 != 0;
+
 		if (dressing2.getHead() == ArrowHead.CROSSX)
-			len -= 2 * spaceCrossX;
+			len -= slanted ? getArrowDeltaX() / 2 : 2 * spaceCrossX;
 
 		if (dressing1.getHead() == ArrowHead.CROSSX) {
-			start += 2 * spaceCrossX;
-			len -= 2 * spaceCrossX;
+			start += slanted ? getArrowDeltaX() / 2 : 2 * spaceCrossX;
+			len -= slanted ? getArrowDeltaX() / 2 : 2 * spaceCrossX;
 		}
 
 		final double posArrow;
@@ -149,17 +153,47 @@ public class ComponentRoseArrow extends AbstractComponentRoseArrow {
 			yText = 0;
 		}
 
-		drawDressing1(ug.apply(new UTranslate(pos1, posArrow + inclination1)), dressing1,
-				arrowConfiguration.getDecoration1(), lenFull);
-		drawDressing2(ug.apply(new UTranslate(pos2, posArrow + inclination2)), dressing2,
-				arrowConfiguration.getDecoration2(), lenFull);
+		// The line as it is really drawn: lenFull is the distance between the two
+		// participants, while a circle or a cross shortens the line.
+		final double drawnLen = Math.abs(pos2 - start);
+		// The line as it is really drawn; the corrections below follow it, not the box.
+		final double lineX1;
+		final double lineY1;
+		final double lineX2;
+		final double lineY2;
+		if (inclination1 == 0 && inclination2 == 0) {
+			lineX1 = start;
+			lineY1 = posArrow;
+			lineX2 = start + len;
+			lineY2 = posArrow;
+		} else if (inclination1 != 0) {
+			lineX1 = start + len;
+			lineY1 = posArrow;
+			lineX2 = 0;
+			lineY2 = posArrow + inclination1;
+		} else {
+			lineX1 = start;
+			lineY1 = posArrow;
+			lineX2 = pos2;
+			lineY2 = posArrow + inclination2;
+		}
+		final double circleShift = diamCircle / 2 + thinCircle;
+		// Where the line is at the x the head is actually drawn at: a circle pushes the
+		// head aside, and the line does not start where pos1 sits.
+		final boolean shifted1 = arrowConfiguration.getDecoration1() == ArrowDecoration.CIRCLE
+				&& dressing1.getHead() != ArrowHead.CROSSX;
+		final boolean shifted2 = arrowConfiguration.getDecoration2() == ArrowDecoration.CIRCLE;
+		final double corr1 = lineYAt(lineX1, lineY1, lineX2, lineY2, pos1 + (shifted1 ? circleShift : 0))
+				- (posArrow + inclination1);
+		final double corr2 = lineYAt(lineX1, lineY1, lineX2, lineY2, pos2 - (shifted2 ? circleShift : 0))
+				- (posArrow + inclination2);
 
-		if (inclination1 == 0 && inclination2 == 0)
-			arrowConfiguration.applyStroke(ug, getStyle()).apply(new UTranslate(start, posArrow)).draw(new ULine(len, 0));
-		else if (inclination1 != 0)
-			drawLine(arrowConfiguration.applyStroke(ug, getStyle()), start + len, posArrow, 0, posArrow + inclination1);
-		else if (inclination2 != 0)
-			drawLine(arrowConfiguration.applyStroke(ug, getStyle()), start, posArrow, pos2, posArrow + inclination2);
+		drawDressing1(ug.apply(new UTranslate(pos1, posArrow + inclination1)), dressing1,
+				arrowConfiguration.getDecoration1(), drawnLen, corr1);
+		drawDressing2(ug.apply(new UTranslate(pos2, posArrow + inclination2)), dressing2,
+				arrowConfiguration.getDecoration2(), drawnLen, corr2);
+
+		drawLine(arrowConfiguration.applyStroke(ug, getStyle()), lineX1, lineY1, lineX2, lineY2);
 
 		final ArrowDirection direction2 = getDirection2();
 		final double textPos;
@@ -196,7 +230,18 @@ public class ComponentRoseArrow extends AbstractComponentRoseArrow {
 		return belowForResponse && getArrowConfiguration().isReverseDefine();
 	}
 
-	private void drawDressing1(UGraphic ug, ArrowDressing dressing, ArrowDecoration decoration, double lenFull) {
+	private boolean isSlanted() {
+		return inclination1 != 0 || inclination2 != 0;
+	}
+
+	private static double lineYAt(double x1, double y1, double x2, double y2, double x) {
+		if (x2 == x1)
+			return y1;
+		return y1 + (x - x1) * (y2 - y1) / (x2 - x1);
+	}
+
+	private void drawDressing1(UGraphic ug, ArrowDressing dressing, ArrowDecoration decoration, double lenFull,
+			double circleCorrection) {
 
 		if (decoration == ArrowDecoration.CIRCLE) {
 			final UEllipse circle = UEllipse.build(diamCircle, diamCircle);
@@ -205,34 +250,50 @@ public class ComponentRoseArrow extends AbstractComponentRoseArrow {
 			if (dressing.getHead() != ArrowHead.CROSSX)
 				ug = ug.apply(UTranslate.dx(diamCircle / 2 + thinCircle));
 		}
+		// On the line, at the x the head is drawn at.
+		ug = ug.apply(UTranslate.dy(circleCorrection));
 
 		if (dressing.getHead() == ArrowHead.ASYNC) {
+			final double angle = inclination1 != 0 ? Math.atan2(-inclination1, lenFull)
+					: (inclination2 != 0 ? Math.atan2(inclination2, lenFull) : 0);
 			if (dressing.getPart() != ArrowPart.BOTTOM_PART)
 				getArrowConfiguration().applyThicknessOnly(ug).draw(
-						new ULine(getArrowDeltaX(), -getArrowDeltaY()).rotate(Math.atan2(-inclination1, lenFull)));
+						new ULine(getArrowDeltaX(), -getArrowDeltaY()).rotate(angle));
 
 			if (dressing.getPart() != ArrowPart.TOP_PART)
 				getArrowConfiguration().applyThicknessOnly(ug)
-						.draw(new ULine(getArrowDeltaX(), getArrowDeltaY()).rotate(Math.atan2(-inclination1, lenFull)));
+						.draw(new ULine(getArrowDeltaX(), getArrowDeltaY()).rotate(angle));
 
 		} else if (dressing.getHead() == ArrowHead.CROSSX) {
 			ug = ug.apply(UStroke.withThickness(2));
-			ug.apply(new UTranslate(spaceCrossX, -getArrowDeltaX() / 2))
-					.draw(new ULine(getArrowDeltaX(), getArrowDeltaX()));
-			ug.apply(new UTranslate(spaceCrossX, getArrowDeltaX() / 2))
-					.draw(new ULine(getArrowDeltaX(), -getArrowDeltaX()));
+			if (isSlanted()) {
+				ug.apply(new UTranslate(-getArrowDeltaX() / 2, -getArrowDeltaX() / 2))
+						.draw(new ULine(getArrowDeltaX(), getArrowDeltaX()));
+				ug.apply(new UTranslate(-getArrowDeltaX() / 2, getArrowDeltaX() / 2))
+						.draw(new ULine(getArrowDeltaX(), -getArrowDeltaX()));
+			} else {
+				ug.apply(new UTranslate(spaceCrossX, -getArrowDeltaX() / 2))
+						.draw(new ULine(getArrowDeltaX(), getArrowDeltaX()));
+				ug.apply(new UTranslate(spaceCrossX, getArrowDeltaX() / 2))
+						.draw(new ULine(getArrowDeltaX(), -getArrowDeltaX()));
+			}
 		} else if (dressing.getHead() == ArrowHead.NORMAL) {
 			final UPolygon polygon = getPolygonReverse(dressing.getPart());
 
-			if (inclination1 != 0)
-				polygon.rotate(Math.atan2(-inclination1, lenFull));
+			// The head follows the slant even when this end carries no inclination of
+			// its own.
+			final double angle = inclination1 != 0 ? Math.atan2(-inclination1, lenFull)
+					: (inclination2 != 0 ? Math.atan2(inclination2, lenFull) : 0);
+			if (angle != 0)
+				polygon.rotate(angle);
 
 			ug.apply(getForegroundColor().bg()).draw(polygon);
 		}
 
 	}
 
-	private void drawDressing2(UGraphic ug, ArrowDressing dressing, ArrowDecoration decoration, double lenFull) {
+	private void drawDressing2(UGraphic ug, ArrowDressing dressing, ArrowDecoration decoration, double lenFull,
+			double circleCorrection) {
 
 		if (decoration == ArrowDecoration.CIRCLE) {
 			ug = ug.apply(UStroke.withThickness(thinCircle)).apply(getForegroundColor())
@@ -242,6 +303,8 @@ public class ComponentRoseArrow extends AbstractComponentRoseArrow {
 			ug = ug.apply(UStroke.simple());
 			ug = ug.apply(UTranslate.dx(-diamCircle / 2 - thinCircle));
 		}
+		// On the line, at the x the head is drawn at.
+		ug = ug.apply(UTranslate.dy(circleCorrection));
 
 		if (dressing.getHead() == ArrowHead.ASYNC) {
 			if (dressing.getPart() != ArrowPart.BOTTOM_PART)
@@ -254,10 +317,17 @@ public class ComponentRoseArrow extends AbstractComponentRoseArrow {
 
 		} else if (dressing.getHead() == ArrowHead.CROSSX) {
 			ug = ug.apply(UStroke.withThickness(2));
-			ug.apply(new UTranslate(-spaceCrossX - getArrowDeltaX(), -getArrowDeltaX() / 2))
-					.draw(new ULine(getArrowDeltaX(), getArrowDeltaX()));
-			ug.apply(new UTranslate(-spaceCrossX - getArrowDeltaX(), getArrowDeltaX() / 2))
-					.draw(new ULine(getArrowDeltaX(), -getArrowDeltaX()));
+			if (isSlanted()) {
+				ug.apply(new UTranslate(-getArrowDeltaX() / 2, -getArrowDeltaX() / 2))
+						.draw(new ULine(getArrowDeltaX(), getArrowDeltaX()));
+				ug.apply(new UTranslate(-getArrowDeltaX() / 2, getArrowDeltaX() / 2))
+						.draw(new ULine(getArrowDeltaX(), -getArrowDeltaX()));
+			} else {
+				ug.apply(new UTranslate(-spaceCrossX - getArrowDeltaX(), -getArrowDeltaX() / 2))
+						.draw(new ULine(getArrowDeltaX(), getArrowDeltaX()));
+				ug.apply(new UTranslate(-spaceCrossX - getArrowDeltaX(), getArrowDeltaX() / 2))
+						.draw(new ULine(getArrowDeltaX(), -getArrowDeltaX()));
+			}
 		} else if (dressing.getHead() == ArrowHead.NORMAL) {
 			final UPolygon polygon = getPolygonNormal(dressing.getPart());
 
