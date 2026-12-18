@@ -17,6 +17,8 @@ dependencies {
 	implementation(libs.elk.core)
 	implementation(libs.elk.alg.layered)
 	implementation(libs.elk.alg.mrtree)
+	// The layered algorithm needs Xbase at runtime, but ELK does not declare it (eclipse-elk/elk#1176)
+	implementation(libs.xtext.xbase.lib)
 }
 
 // Only the main jar: sources and javadoc jars must not contain the dependencies
