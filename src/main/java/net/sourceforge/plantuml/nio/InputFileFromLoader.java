@@ -51,9 +51,16 @@ import java.nio.file.Path;
 final class InputFileFromLoader implements InputFile {
 
 	private final LoadedFile file;
+	private final NFolder fileSystemFolder;
 
-	InputFileFromLoader(LoadedFile file) {
+	/**
+	 * @param fileSystemFolder the folder of the file system in which the engine
+	 *                         reads what the loader leaves to it, such as the
+	 *                         archives given to <code>!import</code>
+	 */
+	InputFileFromLoader(LoadedFile file, NFolder fileSystemFolder) {
 		this.file = file;
+		this.fileSystemFolder = fileSystemFolder;
 	}
 
 	String getId() {
@@ -73,23 +80,30 @@ final class InputFileFromLoader implements InputFile {
 
 	@Override
 	public NFolder getParentFolder() {
-		return new Folder(file.getId());
+		return new Folder(file.getId(), fileSystemFolder);
 	}
 
 	/**
 	 * Where the names written in a delivered file are resolved: by the loader,
-	 * with the file's identifier as <code>from</code>.
+	 * with the file's identifier as <code>from</code>. What the loader leaves to
+	 * the engine is read in the folder of the file system the diagram has.
 	 */
 	static final class Folder implements NFolder {
 
 		private final String from;
+		private final NFolder fileSystemFolder;
 
-		private Folder(String from) {
+		private Folder(String from, NFolder fileSystemFolder) {
 			this.from = from;
+			this.fileSystemFolder = fileSystemFolder;
 		}
 
 		String getFrom() {
 			return from;
+		}
+
+		NFolder getFileSystemFolder() {
+			return fileSystemFolder;
 		}
 
 		@Override

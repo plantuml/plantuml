@@ -486,13 +486,17 @@ public class PathSystem {
 	/**
 	 * A file of the file system, looked up as {@link #getInputFile(String)} does
 	 * without a {@link FileLoader}: what <code>!import</code> reads, as an archive
-	 * is binary and a loader delivers text. <code>null</code> while the engine
-	 * reads a file the loader delivered, which has no folder on the file system.
+	 * is binary and a loader delivers text. In a file the loader delivered, which
+	 * has no folder on the file system, it is looked up as in the diagram.
 	 */
 	public InputFile getInputFileOfFileSystem(String path) throws IOException {
+		return new PathSystem(fileSystemFolder(), importedFolders, hostFiles, null).getInputFile(path);
+	}
+
+	private NFolder fileSystemFolder() {
 		if (currentFolder instanceof InputFileFromLoader.Folder)
-			return null;
-		return withFileLoader(null).getInputFile(path);
+			return ((InputFileFromLoader.Folder) currentFolder).getFileSystemFolder();
+		return currentFolder;
 	}
 
 	/**
@@ -514,7 +518,7 @@ public class PathSystem {
 				: null;
 		final LoadedFile loaded = loadFromFileLoader(path, from, kind);
 		if (loaded != null)
-			return new InputFileFromLoader(loaded);
+			return new InputFileFromLoader(loaded, fileSystemFolder());
 
 		for (NFolderZip imported : importedFolders)
 			if (imported.contains(Paths.get(path)))

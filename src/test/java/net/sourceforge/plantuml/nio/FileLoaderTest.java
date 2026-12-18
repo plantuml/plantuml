@@ -245,6 +245,24 @@ class FileLoaderTest {
 	}
 
 	@Test
+	void an_archive_to_import_named_in_a_delivered_file_is_read_from_the_folder_of_the_diagram(@TempDir Path folder)
+			throws IOException {
+		try (ZipOutputStream zip = new ZipOutputStream(Files.newOutputStream(folder.resolve("lib.zip")))) {
+			zip.putNextEntry(new ZipEntry("inner.puml"));
+			zip.write("Alice -> Bob : from archive".getBytes(StandardCharsets.UTF_8));
+			zip.closeEntry();
+		}
+		final MemoryLoader loader = new MemoryLoader() //
+				.with("/lib/part.puml", "!import lib.zip", "!include inner.puml");
+
+		final String svg = svg("@startuml\n!include lib/part.puml\n@enduml\n", SFile.fromFile(folder.toFile()), loader);
+
+		assertEquals(Arrays.asList("lib/part.puml | null | include", "inner.puml | /lib/part.puml | include"),
+				loader.requests);
+		assertTrue(svg.contains("from archive"), svg);
+	}
+
+	@Test
 	void without_a_loader_the_file_system_is_read(@TempDir Path folder) throws IOException {
 		Files.write(folder.resolve("real.puml"), "Alice -> Bob : from disk".getBytes(StandardCharsets.UTF_8));
 

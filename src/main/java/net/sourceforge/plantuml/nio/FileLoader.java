@@ -55,7 +55,8 @@ import java.io.IOException;
  * standard-library path (<code>&lt;...&gt;</code>) keep their own routes, and
  * so do the archives given to <code>!import</code>,
  * <code>%load_json()</code>, <code>%file_exists()</code> and images: these
- * still read the file system, under the security profile.
+ * still read the file system, under the security profile. An archive named in
+ * a delivered file is looked up as if it were named in the diagram.
  * A file of the standard library includes from the standard library, while the
  * names written in a file included by URL are resolved as those of the file
  * that includes it. <code>%filename()</code>
