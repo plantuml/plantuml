@@ -149,7 +149,7 @@ public class CommandStyleImport extends SingleLineCommand2<TitledDiagram> {
 	// handed over as it is written, against the diagram: a style file has never
 	// been looked up in the standard library or in an archive given to !import.
 	private static Reader openFromHost(PathSystem pathSystem, String path) throws IOException {
-		final LoadedFile file = pathSystem.getFileLoader().load(path, null, PathSystem.KIND_STYLE);
+		final LoadedFile file = pathSystem.loadFromFileLoader(path, null, PathSystem.KIND_STYLE);
 		return file == null ? null : new StringReader(file.getText());
 	}
 

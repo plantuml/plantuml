@@ -103,7 +103,8 @@ public interface FileLoader {
 	 *         internal skins; failing that, the directive reports an error, in
 	 *         its own words.
 	 * @throws IOException when the file cannot be read, which the directive
-	 *                     reports as an error as well
+	 *                     reports as an error as well, as it does an unchecked
+	 *                     exception of the loader
 	 */
 	LoadedFile load(String path, String from, String kind) throws IOException;
 

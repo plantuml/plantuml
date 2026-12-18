@@ -291,6 +291,19 @@ class FileLoaderTest {
 	}
 
 	@Test
+	void an_unchecked_exception_of_the_loader_is_reported_as_an_error() throws IOException {
+		final FileLoader loader = (path, from, kind) -> {
+			throw new IllegalStateException("loader bug");
+		};
+
+		final String include = svg("@startuml\n!include broken.puml\n@enduml\n", loader);
+		final String style = svg("@startuml\n<style file=broken.css>\nAlice -> Bob\n@enduml\n", loader);
+
+		assertTrue(include.contains("loader bug"), include);
+		assertTrue(style.contains("Cannot read: broken.css"), style);
+	}
+
+	@Test
 	void the_security_profile_does_not_restrict_what_the_loader_delivers() throws IOException {
 		final MemoryLoader loader = new MemoryLoader() //
 				.with("/part.puml", "Alice -> Bob : from part");

@@ -495,11 +495,24 @@ public class PathSystem {
 		return withFileLoader(null).getInputFile(path);
 	}
 
+	/**
+	 * Asks the {@link FileLoader} for a file. An unchecked exception of the
+	 * loader is reported as an {@link IOException}, so that the directive reports
+	 * it as an error, as it does when a file cannot be read.
+	 */
+	public LoadedFile loadFromFileLoader(String path, String from, String kind) throws IOException {
+		try {
+			return fileLoader.load(path, from, kind);
+		} catch (RuntimeException e) {
+			throw new IOException(e);
+		}
+	}
+
 	private InputFile getInputFileFromLoader(String path, String kind) throws IOException {
 		final String from = currentFolder instanceof InputFileFromLoader.Folder
 				? ((InputFileFromLoader.Folder) currentFolder).getFrom()
 				: null;
-		final LoadedFile loaded = fileLoader.load(path, from, kind);
+		final LoadedFile loaded = loadFromFileLoader(path, from, kind);
 		if (loaded != null)
 			return new InputFileFromLoader(loaded);
 
