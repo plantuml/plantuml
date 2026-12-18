@@ -37,7 +37,9 @@ package net.sourceforge.plantuml.command;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.Reader;
 import java.net.MalformedURLException;
+import java.nio.charset.Charset;
 import java.util.Arrays;
 import java.util.Collection;
 
@@ -113,10 +115,10 @@ public class CommandStyleImport extends SingleLineCommand2<TitledDiagram> {
 				}
 			} else {
 				final PathSystem pathSystem = diagram.getSkinParam().getPathSystem();
-				final InputStream hostIs = pathSystem.hasFileLoader() ? openFromHost(pathSystem, path) : null;
+				final Reader hostReader = pathSystem.hasFileLoader() ? openFromHost(pathSystem, path) : null;
 				final SFile styleFile = pathSystem.hasFileLoader() ? null : FileSystem.getInstance().getFile(path);
-				if (hostIs != null) {
-					lines = BlocLines.load(hostIs, location);
+				if (hostReader != null) {
+					lines = BlocLines.load(hostReader, location);
 				} else if (styleFile != null && styleFile.exists()) {
 					lines = BlocLines.load(styleFile, location);
 				} else {
@@ -144,9 +146,9 @@ public class CommandStyleImport extends SingleLineCommand2<TitledDiagram> {
 
 	// A host that delivers the local files of the diagram is asked first, as for
 	// an include; the internal '/skin/' resources stay the fallback.
-	private static InputStream openFromHost(PathSystem pathSystem, String path) throws IOException {
+	private static Reader openFromHost(PathSystem pathSystem, String path) throws IOException {
 		final InputFile file = pathSystem.getInputFile(path, PathSystem.KIND_STYLE);
-		return file == null ? null : file.newInputStream();
+		return file == null ? null : file.getReader(Charset.defaultCharset());
 	}
 
 	@Override

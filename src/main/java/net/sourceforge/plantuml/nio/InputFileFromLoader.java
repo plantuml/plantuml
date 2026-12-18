@@ -41,10 +41,12 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 
 /**
- * The engine's {@link InputFile} for a {@link LoadedFile}, the value a
- * {@link FileLoader} returns. Its folder is no directory, only the file's
- * identifier: the names written in the file are handed to the loader with it
- * as <code>from</code>.
+ * Adapts a {@link LoadedFile}, the value a {@link FileLoader} returns, to the
+ * engine's {@link InputFile}. The delivered text is never decoded with the
+ * charset of the diagram: a reader hands it over as it is, and the stream an
+ * include reads holds it in UTF-8, which the include reads back as UTF-8. Its
+ * folder is no directory, only the file's identifier: the names written in the
+ * file are handed to the loader with it as <code>from</code>.
  */
 final class InputFileFromLoader implements InputFile {
 

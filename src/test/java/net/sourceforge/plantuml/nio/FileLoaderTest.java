@@ -154,6 +154,19 @@ class FileLoaderTest {
 	}
 
 	@Test
+	void delivered_text_is_not_decoded_again() throws IOException {
+		final MemoryLoader loader = new MemoryLoader() //
+				.with("/themes/puml-theme-mine.puml", "title Grüße aus Köln ☃") //
+				.with("/our.css", "participant { FontName Ünïcödé }");
+
+		final String svg = svg("@startuml\n!theme mine from themes\n<style file=our.css>\nparticipant Alice\n@enduml\n",
+				loader);
+
+		assertTrue(svg.contains("Grüße aus Köln ☃"), svg);
+		assertTrue(svg.contains("Ünïcödé"), svg);
+	}
+
+	@Test
 	void a_file_is_included_once_by_the_identifier_the_loader_gives_it() throws IOException {
 		final MemoryLoader loader = new MemoryLoader() //
 				.with("/lib/once.puml", "Alice -> Bob : only once") //
