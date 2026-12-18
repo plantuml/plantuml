@@ -79,12 +79,25 @@ class FtileIfLongVertical extends AbstractFtile {
 
 	private final double marginy1 = 30;
 
+	/**
+	 * Keeps the else part below the rails the branches leave on: the two used to
+	 * land within five pixels of each other, and the coordinate compression of the
+	 * activity diagram then drew them on a single slot (issue #1636).
+	 */
+	private final double elseSeparation = 30;
+
 	private final List<Ftile> tiles;
 	private final Ftile tile2;
 	private final List<Ftile> diamonds;
 	private final Ftile lastDiamond;
 
 	private final Rainbow arrowColor;
+
+	// Geometry computed once by ConnectionThenOut: the other branches only draw
+	// their own exit, and measuring the end of the if from them changes the
+	// layout (issue #1636).
+	private XPoint2D gutterEnd;
+	private boolean gutterDrawn;
 
 	@Override
 	public Collection<Ftile> getMyChildren() {
@@ -312,7 +325,11 @@ class FtileIfLongVertical extends AbstractFtile {
 			final StringBounder stringBounder = ug.getStringBounder();
 			final UTranslate tr1 = getTranslateDiamond(getFtile1(), stringBounder);
 			final FtileGeometry dimDiamond = getFtile1().calculateDimension(stringBounder);
-			final XPoint2D p1 = tr1.getTranslated(dimDiamond.getPointOut());
+			// Leave the last diamond from its left vertex and enter the else part
+			// horizontally: the bottom vertex sent the route straight down a rail the
+			// branches already leave on, and the detour at p2.getY() - 15 landed on
+			// that very rail (issue #1636).
+			final XPoint2D p1 = tr1.getTranslated(dimDiamond.getPointD());
 
 			final XPoint2D p2 = getTranslate2(stringBounder)
 					.getTranslated(getFtile2().calculateDimension(stringBounder).getPointIn());
@@ -320,8 +337,7 @@ class FtileIfLongVertical extends AbstractFtile {
 			final Snake snake = Snake.create(skinParam(), arrowColor, skinParam().arrows().asToDown()).withLabel(label,
 					VerticalAlignment.CENTER);
 			snake.addPoint(p1);
-			snake.addPoint(p1.getX(), p2.getY() - 15);
-			snake.addPoint(p2.getX(), p2.getY() - 15);
+			snake.addPoint(p1.getX(), p2.getY());
 			snake.addPoint(p2);
 			ug.draw(snake);
 		}
@@ -369,17 +385,18 @@ class FtileIfLongVertical extends AbstractFtile {
 		public void drawU(UGraphic ug) {
 			final StringBounder stringBounder = ug.getStringBounder();
 			final FtileGeometry dim1 = getFtile1().calculateDimension(stringBounder);
-			if (dim1.hasPointOut() == false)
-				return;
-
-			final XPoint2D p1 = getTranslate1(getFtile1(), stringBounder).getTranslated(dim1.getPointOut());
 
 			final FtileGeometry dimLastDiamond = getFtile2().calculateDimension(stringBounder);
 			XPoint2D p2 = getTranslateLastDiamond(stringBounder)
 					.getTranslated(getFtile2().calculateDimension(stringBounder).getPointIn());
 			p2 = new UTranslate(dimLastDiamond.getWidth() / 2, dimLastDiamond.getHeight() / 2).getTranslated(p2);
-
+			gutterEnd = p2;
 			final XDimension2D dimTotal = calculateDimensionInternal(stringBounder);
+
+			if (dim1.hasPointOut() == false)
+				return;
+
+			final XPoint2D p1 = getTranslate1(getFtile1(), stringBounder).getTranslated(dim1.getPointOut());
 
 			final Snake snake = Snake.create(skinParam(), arrowColor, skinParam().arrows().asToLeft());
 			snake.addPoint(p1);
@@ -387,6 +404,7 @@ class FtileIfLongVertical extends AbstractFtile {
 			snake.addPoint(dimTotal.getWidth(), p1.getY() + 15);
 			snake.addPoint(dimTotal.getWidth(), p2.getY());
 			snake.addPoint(p2);
+			gutterDrawn = true;
 			ug.draw(snake);
 		}
 	}
@@ -416,6 +434,15 @@ class FtileIfLongVertical extends AbstractFtile {
 			snake.addPoint(p1);
 			snake.addPoint(p1.getX(), p2.getY());
 			snake.addPoint(p2);
+			// The descent down to the end of the if is normally drawn by the first
+			// branch (ConnectionThenOut). When that branch ends with kill it draws
+			// nothing, and this branch then dead-ends against the gutter, with
+			// nothing linking it to what follows the if (issue #1636). It is added
+			// to this very snake: drawing a second one here perturbs the layout.
+			if (gutterDrawn == false && gutterEnd != null) {
+				snake.addPoint(p2.getX(), gutterEnd.getY());
+				snake.addPoint(gutterEnd);
+			}
 			ug.draw(snake);
 		}
 
@@ -482,7 +509,7 @@ class FtileIfLongVertical extends AbstractFtile {
 	}
 
 	private UTranslate getTranslate2(StringBounder stringBounder) {
-		final double y1 = getTranslateDy(tiles.size(), stringBounder);
+		final double y1 = getTranslateDy(tiles.size(), stringBounder) + elseSeparation;
 		final FtileGeometry dim2 = tile2.calculateDimension(stringBounder);
 		final FtileGeometry dimTotal = calculateDimensionInternal(stringBounder);
 		final double x = (dimTotal.getWidth() - dim2.getWidth()) / 2;
@@ -519,7 +546,14 @@ class FtileIfLongVertical extends AbstractFtile {
 		final FtileGeometry dimTile2 = tile2.calculateDimension(stringBounder);
 		result = result.appendBottom(dimTile2);
 		final FtileGeometry dimLastDiamond = lastDiamond.calculateDimension(stringBounder);
-		final double lastElseArrowHeight = 40;
+		// The else part is drawn `elseSeparation` lower, so the band left between its
+		// bottom and the last diamond is (this height - elseSeparation). The coordinate
+		// compressor re-slots that band: below 14px it squeezes it and the line leaving
+		// the else part is then drawn inside its box (4.5 and 7.7px through the frame on
+		// the #893 repro); above 14.5px the gutter lands on the same slot as the else
+		// top and the two rails merge back into a 40px overlap (the #1636 repro). Both
+		// ends were measured, the window is 14.0 .. 14.5, so the band is pinned in it.
+		final double lastElseArrowHeight = elseSeparation + 14.25;
 		result = result.addDim(0, ySeparation * tiles.size() + lastElseArrowHeight + dimLastDiamond.getHeight());
 
 		return new FtileGeometry(result, result.getWidth() / 2, 0);
