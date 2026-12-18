@@ -1,0 +1,42 @@
+---
+output: svg
+issue: 1614
+---
+@startuml
+
+component one {
+	portin one.in
+	portout one.out
+	component two {
+		portin two.in
+		portout two.out
+	}
+	[four] --> two.in
+	component three {
+		portin three.in1
+		portin three.in2
+		portout three.out
+	}
+	one.in --> three.in1
+	two.out --> three.in2
+	three.out --> one.out
+}
+
+component one2 {
+	portin one2.in
+	portout one2.out
+	component two2 {
+		' portin two2.in
+		portout two2.out
+	}
+	' [four2] --> two2.in
+	component three2 {
+		portin three2.in1
+		portin three2.in2
+		portout three2.out
+	}
+	one2.in --> three2.in1
+	two2.out --> three2.in2
+	three2.out --> one2.out
+}
+@enduml

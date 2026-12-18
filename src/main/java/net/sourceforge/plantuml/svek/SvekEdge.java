@@ -42,6 +42,7 @@ import java.util.Set;
 
 import net.sourceforge.plantuml.abel.CucaNote;
 import net.sourceforge.plantuml.abel.Entity;
+import net.sourceforge.plantuml.abel.EntityPosition;
 import net.sourceforge.plantuml.abel.LeafType;
 import net.sourceforge.plantuml.abel.Link;
 import net.sourceforge.plantuml.abel.LinkArrow;
@@ -414,6 +415,32 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 		return link.getLinkArrow();
 	}
 
+	// See appendLine(): an input port of a nested container keeps the rank the
+	// {rank=source} group gives it, so this link must not constrain it.
+	private boolean isHeadNestedInput() {
+		final Entity head = link.getEntity2();
+		if (head == null)
+			return false;
+
+		if (EntityPosition.getInputs().contains(head.getEntityPosition()) == false)
+			return false;
+
+		// An output port keeps its ranking: routing that link freely sends it
+		// straight across the neighbouring component (measured on #1614), and the
+		// horizontal port to port lines of PortLinkAlignmentTest rely on it too.
+		if (EntityPosition.getOutputs().contains(link.getEntity1().getEntityPosition()))
+			return false;
+
+		final Entity container = head.getParentContainer();
+		if (container == null)
+			return false;
+
+		// getParentContainer() also answers for a top level entity (the root), so
+		// the container is nested only when it has a grand parent of its own.
+		final Entity grand = container.getParentContainer();
+		return grand != null && grand.isRoot() == false;
+	}
+
 	public void appendLine(GraphvizVersion graphvizVersion, StringBuilder sb, DotMode dotMode, DotSplines dotSplines) {
 		// Log.println("inverted=" + isInverted());
 		// if (isInverted()) {
@@ -426,6 +453,12 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 		sb.append(endUid.getFullString());
 		// }
 		sb.append("[");
+		// graphviz applies {rank=source} to the whole graph, so a link pulling the
+		// input of a nested container below it fights that rank and graphviz answers
+		// with a band of empty ranks under the title (issue #1614). Let the port
+		// keep its rank instead of stretching the layout around it.
+		if (isHeadNestedInput())
+			sb.append("constraint=false,");
 		final LinkType linkType = link.getTypePatchCluster();
 		String decoration = linkType.getSpecificDecorationSvek(getLinkStrategy());
 		if (decoration.length() > 0 && decoration.endsWith(",") == false)
