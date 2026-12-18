@@ -16,6 +16,8 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -194,6 +196,24 @@ class FileLoaderTest {
 
 		// The embedded diagram is drawn as an image: its text cannot be searched
 		assertEquals(Arrays.asList("inner.puml | null | include"), loader.requests);
+	}
+
+	@Test
+	void an_archive_to_import_is_read_from_the_folder_of_the_diagram(@TempDir Path folder) throws IOException {
+		try (ZipOutputStream zip = new ZipOutputStream(Files.newOutputStream(folder.resolve("lib.zip")))) {
+			zip.putNextEntry(new ZipEntry("inner.puml"));
+			zip.write("Alice -> Bob : from archive".getBytes(StandardCharsets.UTF_8));
+			zip.closeEntry();
+		}
+		final MemoryLoader loader = new MemoryLoader();
+
+		final String svg = svg("@startuml\n!import lib.zip\n!include inner.puml\n@enduml\n",
+				SFile.fromFile(folder.toFile()), loader);
+
+		// An archive is binary: it is never asked for, but a name the loader does
+		// not deliver is still looked up in it
+		assertEquals(Arrays.asList("inner.puml | null | include"), loader.requests);
+		assertTrue(svg.contains("from archive"), svg);
 	}
 
 	@Test

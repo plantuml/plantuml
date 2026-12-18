@@ -796,8 +796,9 @@ public class TContext {
 						new StringLocated(_import.getWhat(), s.getLocation()));
 				// Same lookup as !include (relative to the directory of the current diagram)
 				// and only then the historical one, based on the global current directory.
+				// A file loader is not asked: it delivers text, and an archive is binary.
 				final boolean special = what.startsWith("<") || what.startsWith("http://") || what.startsWith("https://");
-				final InputFile found = special ? null : pathSystem.getInputFile(what);
+				final InputFile found = special ? null : pathSystem.getInputFileOfFileSystem(what);
 				final SFile file = found instanceof SFile ? (SFile) found : FileSystem.getInstance().getFile(what);
 				if (file.exists() && file.isDirectory() == false) {
 					pathSystem.addImportFile(file);

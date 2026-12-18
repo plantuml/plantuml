@@ -53,7 +53,7 @@ import java.io.IOException;
  * profile, the host decides which files may be read, and the engine does not
  * check what it delivers. A loader is no sandbox, though. A URL and a
  * standard-library path (<code>&lt;...&gt;</code>) keep their own routes, and
- * so do
+ * so do the archives given to <code>!import</code>,
  * <code>%load_json()</code>, <code>%file_exists()</code> and images: these
  * still read the file system, under the security profile.
  * A file of the standard library includes from the standard library, while the

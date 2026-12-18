@@ -483,6 +483,18 @@ public class PathSystem {
 		return folder instanceof NFolderRegular || folder instanceof InputFileFromLoader.Folder;
 	}
 
+	/**
+	 * A file of the file system, looked up as {@link #getInputFile(String)} does
+	 * without a {@link FileLoader}: what <code>!import</code> reads, as an archive
+	 * is binary and a loader delivers text. <code>null</code> while the engine
+	 * reads a file the loader delivered, which has no folder on the file system.
+	 */
+	public InputFile getInputFileOfFileSystem(String path) throws IOException {
+		if (currentFolder instanceof InputFileFromLoader.Folder)
+			return null;
+		return withFileLoader(null).getInputFile(path);
+	}
+
 	private InputFile getInputFileFromLoader(String path, String kind) throws IOException {
 		final String from = currentFolder instanceof InputFileFromLoader.Folder
 				? ((InputFileFromLoader.Folder) currentFolder).getFrom()
