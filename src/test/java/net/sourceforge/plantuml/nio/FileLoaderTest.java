@@ -167,6 +167,21 @@ class FileLoaderTest {
 	}
 
 	@Test
+	void a_style_file_is_asked_for_as_it_is_written() throws IOException {
+		final List<String> requests = new ArrayList<>();
+		final FileLoader loader = (path, from, kind) -> {
+			requests.add(path + " | " + from + " | " + kind);
+			return new LoadedFile("odd", "participant { BackgroundColor #ABCDEF }");
+		};
+
+		final String svg = svg("@startuml\n<style file=<odd>>\nparticipant Alice\n@enduml\n", loader);
+
+		// Not taken for a standard-library path, which an include would be
+		assertEquals(Arrays.asList("<odd> | null | style"), requests);
+		assertTrue(svg.contains("#ABCDEF"), svg);
+	}
+
+	@Test
 	void a_file_is_included_once_by_the_identifier_the_loader_gives_it() throws IOException {
 		final MemoryLoader loader = new MemoryLoader() //
 				.with("/lib/once.puml", "Alice -> Bob : only once") //

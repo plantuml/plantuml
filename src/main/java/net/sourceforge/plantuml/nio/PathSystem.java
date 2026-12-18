@@ -391,15 +391,15 @@ public class PathSystem {
 
 	/**
 	 * Reads a file, telling the host whether it is requested by an include, an
-	 * includesub, a theme or a style. The kind is informational: the host returns
+	 * includesub or a theme. The kind is informational: the host returns
 	 * the whole file and the engine applies the directive to it.
 	 * <p>
 	 * On the JVM, the host is the {@link FileLoader} given to
 	 * {@link #withFileLoader(FileLoader)}. Without one, there is no host to tell,
 	 * so the kind is ignored.
 	 *
-	 * @param kind {@link #KIND_INCLUDE}, {@link #KIND_INCLUDESUB},
-	 *             {@link #KIND_THEME} or {@link #KIND_STYLE}
+	 * @param kind {@link #KIND_INCLUDE}, {@link #KIND_INCLUDESUB} or
+	 *             {@link #KIND_THEME}; a style file asks the loader directly
 	 */
 	public InputFile getInputFile(String path, String kind) throws IOException {
 		// ::comment when JAVA8

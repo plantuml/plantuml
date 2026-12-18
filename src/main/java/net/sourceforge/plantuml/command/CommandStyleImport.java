@@ -38,15 +38,15 @@ package net.sourceforge.plantuml.command;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.Reader;
+import java.io.StringReader;
 import java.net.MalformedURLException;
-import java.nio.charset.Charset;
 import java.util.Arrays;
 import java.util.Collection;
 
 import net.sourceforge.plantuml.FileSystem;
 import net.sourceforge.plantuml.TitledDiagram;
 import net.sourceforge.plantuml.annotation.Explain;
-import net.sourceforge.plantuml.nio.InputFile;
+import net.sourceforge.plantuml.nio.LoadedFile;
 import net.sourceforge.plantuml.nio.PathSystem;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
@@ -145,10 +145,12 @@ public class CommandStyleImport extends SingleLineCommand2<TitledDiagram> {
 	}
 
 	// A host that delivers the local files of the diagram is asked first, as for
-	// an include; the internal '/skin/' resources stay the fallback.
+	// an include; the internal '/skin/' resources stay the fallback. The name is
+	// handed over as it is written, against the diagram: a style file has never
+	// been looked up in the standard library or in an archive given to !import.
 	private static Reader openFromHost(PathSystem pathSystem, String path) throws IOException {
-		final InputFile file = pathSystem.getInputFile(path, PathSystem.KIND_STYLE);
-		return file == null ? null : file.getReader(Charset.defaultCharset());
+		final LoadedFile file = pathSystem.getFileLoader().load(path, null, PathSystem.KIND_STYLE);
+		return file == null ? null : new StringReader(file.getText());
 	}
 
 	@Override
