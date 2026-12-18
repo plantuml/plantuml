@@ -46,6 +46,7 @@ import java.util.regex.Pattern;
 import net.sourceforge.plantuml.StringUtils;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.creole.atom.AtomImg;
+import net.sourceforge.plantuml.nio.FileLoader;
 import net.sourceforge.plantuml.nio.PathSystem;
 import net.sourceforge.plantuml.regex.Matcher2;
 import net.sourceforge.plantuml.regex.Pattern2;
@@ -69,7 +70,7 @@ final public class UmlSource {
 
 	final private List<StringLocated> source;
 	final private List<StringLocated> rawSource;
-	final private PathSystem pathSystem = PathSystem.fetch();
+	final private PathSystem pathSystem;
 	final private Map<String, String> md5map = new HashMap<>();
 
 	private long seedCache;
@@ -88,7 +89,7 @@ final public class UmlSource {
 		trimmed.add(source.get(0));
 		trimmed.addAll(source.subList(cut, size));
 
-		return new UmlSource(trimmed, rawSource);
+		return new UmlSource(trimmed, rawSource, pathSystem);
 	}
 
 	// The keyword may be indented and followed by a tab or a non-breaking space, as the
@@ -111,9 +112,10 @@ final public class UmlSource {
 		return false;
 	}
 
-	private UmlSource(List<StringLocated> source, List<StringLocated> rawSource) {
+	private UmlSource(List<StringLocated> source, List<StringLocated> rawSource, PathSystem pathSystem) {
 		this.source = source;
 		this.rawSource = rawSource;
+		this.pathSystem = pathSystem;
 	}
 
 	public static UmlSource create(List<StringLocated> source, boolean checkEndingBackslash) {
@@ -131,7 +133,21 @@ final public class UmlSource {
 	 */
 	public static UmlSource createWithRaw(List<StringLocated> source, boolean checkEndingBackslash,
 			List<StringLocated> rawSource) {
-		final UmlSource result = new UmlSource(new ArrayList<>(), rawSource);
+		return createWithRaw(source, checkEndingBackslash, rawSource, null);
+	}
+
+	/**
+	 * Build the source from a text, with the local files its styles name read by
+	 * a loader.
+	 *
+	 * @param fileLoader the host's loader for local files, or <code>null</code> to
+	 *                   read them from the file system
+	 * @see #createWithRaw(List, boolean, List)
+	 */
+	public static UmlSource createWithRaw(List<StringLocated> source, boolean checkEndingBackslash,
+			List<StringLocated> rawSource, FileLoader fileLoader) {
+		final UmlSource result = new UmlSource(new ArrayList<>(), rawSource,
+				PathSystem.fetch().withFileLoader(fileLoader));
 		result.loadInternal(source, checkEndingBackslash);
 		return result;
 	}

@@ -39,6 +39,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.Reader;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -98,6 +99,10 @@ public class BlocLines implements Iterable<StringLocated> {
 	public static BlocLines load(InputStream is, LineLocation location) throws IOException {
 		final BufferedReader br = new BufferedReader(new InputStreamReader(is));
 		return loadInternal(br, location);
+	}
+
+	public static BlocLines load(Reader reader, LineLocation location) throws IOException {
+		return loadInternal(new BufferedReader(reader), location);
 	}
 
 	public static BlocLines from(List<StringLocated> lines) {
