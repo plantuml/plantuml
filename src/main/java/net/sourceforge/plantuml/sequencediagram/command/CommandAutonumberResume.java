@@ -115,7 +115,11 @@ public class CommandAutonumberResume extends SingleLineCommand2<SequenceDiagram>
 		if (inc == null) {
 			diagram.getAutoNumber().resume(decimalFormat);
 		} else {
-			diagram.getAutoNumber().resume(Integer.parseInt(inc), decimalFormat);
+			try {
+				diagram.getAutoNumber().resume(Integer.parseInt(inc), decimalFormat);
+			} catch (NumberFormatException e) {
+				return CommandExecutionResult.error("Number too large: " + inc);
+			}
 		}
 		return CommandExecutionResult.ok();
 	}

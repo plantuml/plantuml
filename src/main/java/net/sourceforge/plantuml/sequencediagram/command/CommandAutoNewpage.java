@@ -78,7 +78,12 @@ public class CommandAutoNewpage extends SingleLineCommand2<SequenceDiagram> {
 	@Override
 	protected CommandExecutionResult executeArg(SequenceDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
-		diagram.setAutonewpage(Integer.parseInt(arg.get("VALUE", 0)));
+		final String value = arg.get("VALUE", 0);
+		try {
+			diagram.setAutonewpage(Integer.parseInt(value));
+		} catch (NumberFormatException e) {
+			return CommandExecutionResult.error("Number too large: " + value);
+		}
 		return CommandExecutionResult.ok();
 	}
 

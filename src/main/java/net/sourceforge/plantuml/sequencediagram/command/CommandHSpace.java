@@ -86,7 +86,11 @@ public class CommandHSpace extends SingleLineCommand2<SequenceDiagram> {
 			ParserPass currentPass) {
 		final String size = arg.get("VALUE", 0);
 		if (StringUtils.isNotEmpty(size)) {
-			diagram.hspace(Integer.parseInt(size));
+			try {
+				diagram.hspace(Integer.parseInt(size));
+			} catch (NumberFormatException e) {
+				return CommandExecutionResult.error("Number too large: " + size);
+			}
 		} else {
 			diagram.hspace();
 		}
