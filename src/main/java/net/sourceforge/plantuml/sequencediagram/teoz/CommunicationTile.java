@@ -192,8 +192,17 @@ public class CommunicationTile extends AbstractCommunicationTile {
 		final XDimension2D dim = comp.getPreferredDimension(getStringBounder());
 
 		final double arrowY = comp.getStartPoint(getStringBounder(), dim).getY();
-
-		livingSpace1.addStepForLivebox(getEvent(), y + arrowY);
+		// getStartPoint() returns the RECEIVING end of the arrow: the drawn line
+		// is slanted by `inclination2` on participant2's side and `inclination1`
+		// on participant1's side. An activate/deactivate following this message
+		// takes its livebox position from the step recorded HERE, so each
+		// lifeline must be stepped at its own drawn height -- stepping the
+		// emitter at the receiving height made its activation box extend one
+		// slant below the point where the arrow leaves it
+		// https://github.com/plantuml/plantuml/issues/2360
+		final ArrowConfiguration arrowConfiguration = message.getArrowConfiguration();
+		livingSpace1.addStepForLivebox(getEvent(), y + arrowY - arrowConfiguration.getInclination2()
+				+ arrowConfiguration.getInclination1());
 		livingSpace2.addStepForLivebox(getEvent(), y + arrowY);
 	}
 
