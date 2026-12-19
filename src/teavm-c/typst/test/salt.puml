@@ -1,0 +1,7 @@
+@startsalt
+{
+  Format | ^SVG^
+  Width  | "60%"
+  [Render] | [Cancel]
+}
+@endsalt

@@ -1,0 +1,7 @@
+@startgantt
+[Generate C] requires 3 days
+[Compile to wasm32] requires 2 days
+[Compile to wasm32] starts at [Generate C]'s end
+[Test in Typst] requires 1 day
+[Test in Typst] starts at [Compile to wasm32]'s end
+@endgantt

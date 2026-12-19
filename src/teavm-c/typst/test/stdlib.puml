@@ -1,0 +1,8 @@
+@startuml
+!include <C4/C4_Container>
+Person(user, "User")
+System_Boundary(b, "Typst") {
+  Container(plugin, "plantuml.wasm", "WebAssembly")
+}
+Rel(user, plugin, "renders")
+@enduml

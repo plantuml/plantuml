@@ -471,8 +471,9 @@ public abstract class CucaDiagram extends TitledDiagram implements GroupHierarch
 		// The platform markers must stay in this condition: TeaVM then drops ELK (and
 		// EMF) from the JavaScript and Wasm GC output.
 		// Without ELK (Java 8 build, non-EPL variants), "!pragma layout elk" is ignored.
+		// The Typst plugin (TeaVM.isTypst()) has no ELK either: Smetana computes every layout there
 		// ::comment when JAVA8 or __MIT__ or __BSD__ or __ASL__ or __LGPL__ or __GPLV2__
-		if ((TeaVM.isTeaVM() == false || TeaVM.isC()) && this.isUseElk())
+		if ((TeaVM.isTeaVM() == false || TeaVM.isC()) && TeaVM.isTypst() == false && this.isUseElk())
 			maker = new CucaDiagramFileMakerElk(this);
 		else
 		// ::done

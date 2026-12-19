@@ -1,0 +1,7 @@
+@startjson
+{
+  "plugin": "plantuml.wasm",
+  "imports": ["wasm_minimal_protocol_write_args_to_buffer", "wasm_minimal_protocol_send_result_to_host"],
+  "exceptions": false
+}
+@endjson

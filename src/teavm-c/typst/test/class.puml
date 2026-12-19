@@ -1,0 +1,15 @@
+@startuml
+abstract class Shape {
+  +area() : double
+}
+class Circle {
+  -radius : double
+}
+class Rectangle {
+  -width : double
+  -height : double
+}
+Shape <|-- Circle
+Shape <|-- Rectangle
+Rectangle "1" *-- "4" Corner
+@enduml

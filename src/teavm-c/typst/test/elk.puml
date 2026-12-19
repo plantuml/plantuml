@@ -1,0 +1,14 @@
+@startuml
+!pragma layout elk
+class Car
+class Driver
+class Wheel
+class Engine
+package Garage {
+  class Mechanic
+}
+Driver - Car : drives >
+Car *-- "4" Wheel
+Car *-- Engine
+Mechanic ..> Car : repairs
+@enduml

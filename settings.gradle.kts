@@ -72,3 +72,11 @@ if (javaVersion.isCompatibleWith(JavaVersion.VERSION_11) && !isGPLOnly) {
 } else {
     println("Skipping plantuml-mcp-js (as it requires Java 11 or higher)")
 }
+
+// Experimental TeaVM C build of a future Typst plugin (plantuml-typst): the root sources,
+// compiled with the TeaVM property plantuml.typst=true. Like the other TeaVM tooling, Java 11+.
+if (javaVersion.isCompatibleWith(JavaVersion.VERSION_11) && !isGPLOnly) {
+    include("plantuml-typst")
+} else {
+    println("Skipping plantuml-typst (as it requires Java 11 or higher)")
+}

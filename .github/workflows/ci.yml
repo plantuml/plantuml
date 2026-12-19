@@ -1,20 +1,9 @@
 name: CI
 
 on:
-  # Note: the `create` event does not support filters (it fires for every
-  # branch or tag creation); .github/scripts/workflow-config.sh checks ref_type.
-  create:
-  pull_request:
-    types: [ opened, synchronize, reopened ]
-    branches: [ master ]
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
-  push:
-    branches: [ master ]
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
+  # Typst test branch: only "CI (other branch)" runs, and it only builds the
+  # Typst plugin (see src/teavm-c/typst/README.md). This workflow can still be
+  # started by hand.
   workflow_dispatch:
 
 # Read-only by default, the jobs that write say so below

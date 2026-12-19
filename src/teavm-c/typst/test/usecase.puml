@@ -1,0 +1,9 @@
+@startuml
+left to right direction
+actor Author
+rectangle Document {
+  Author -- (write text)
+  Author -- (draw a diagram)
+  (draw a diagram) .> (render with PlantUML) : include
+}
+@enduml
