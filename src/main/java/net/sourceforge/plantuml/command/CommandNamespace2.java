@@ -44,6 +44,7 @@ import net.sourceforge.plantuml.annotation.Explain;
 import net.sourceforge.plantuml.classdiagram.ClassDiagram;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
+import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.plasma.Quark;
@@ -136,8 +137,12 @@ public class CommandNamespace2 extends SingleLineCommand2<ClassDiagram> {
 		}
 
 		final String color = arg.get("COLOR", 0);
-		if (color != null)
-			p.setSpecificColorTOBEREMOVED(ColorType.BACK, diagram.getSkinParam().getIHtmlColorSet().getColor(color));
+		if (color != null) {
+			final HColor backColor = diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(color);
+			if (backColor == null)
+				return CommandExecutionResult.badColor();
+			p.setSpecificColorTOBEREMOVED(ColorType.BACK, backColor);
+		}
 
 		return CommandExecutionResult.ok();
 	}

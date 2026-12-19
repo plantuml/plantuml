@@ -120,9 +120,13 @@ public class CommandActivate extends SingleLineCommand2<SequenceDiagram> {
 		final Participant p = diagram.getOrCreateParticipant(location,
 				StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(arg.get("WHO", 0)));
 		final String back = arg.get("BACK", 0);
-		final HColor backColor = back == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColor(back);
+		final HColor backColor = back == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(back);
+		if (back != null && backColor == null)
+			return CommandExecutionResult.badColor();
 		final String line = arg.get("LINE", 0);
-		final HColor lineColor = line == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColor(line);
+		final HColor lineColor = line == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(line);
+		if (line != null && lineColor == null)
+			return CommandExecutionResult.badColor();
 		final String error = diagram.activate(p, type, backColor, lineColor);
 		if (error == null) {
 			return CommandExecutionResult.ok();

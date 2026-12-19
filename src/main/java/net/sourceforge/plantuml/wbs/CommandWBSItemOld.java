@@ -123,8 +123,11 @@ public class CommandWBSItemOld extends SingleLineCommand2<WBSDiagram> {
 		final String code = arg.getLazzy("CODE", 0);
 		final String stringColor = arg.getLazzy("BACKCOLOR", 0);
 		HColor backColor = null;
-		if (stringColor != null)
-			backColor = diagram.getSkinParam().getIHtmlColorSet().getColor(stringColor);
+		if (stringColor != null) {
+			backColor = diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(stringColor);
+			if (backColor == null)
+				return CommandExecutionResult.badColor();
+		}
 
 		final Direction dir = Direction.getWBSDirection(arg);
 		IdeaShape shape = IdeaShape.fromDesc(arg.getLazzy("SHAPE", 0));

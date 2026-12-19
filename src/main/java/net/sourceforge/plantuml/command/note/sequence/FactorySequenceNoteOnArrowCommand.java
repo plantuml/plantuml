@@ -51,6 +51,7 @@ import net.sourceforge.plantuml.command.Trim;
 import net.sourceforge.plantuml.command.note.SingleMultiFactoryCommand;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
+import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.Colors;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
 import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
@@ -239,8 +240,10 @@ public final class FactorySequenceNoteOnArrowCommand implements SingleMultiFacto
 
 		final NoteStyle style = NoteStyle.getNoteStyle(line0.get("STYLE", 0));
 		final String backcolor0 = line0.get("COLOR", 0);
-		Colors colors = Colors.empty().add(ColorType.BACK,
-				backcolor0 == null ? null : HColorSet.instance().getColor(backcolor0));
+		final HColor backColor = backcolor0 == null ? null : HColorSet.instance().getColorOrNull(backcolor0);
+		if (backcolor0 != null && backColor == null)
+			return CommandExecutionResult.badColor();
+		Colors colors = Colors.empty().add(ColorType.BACK, backColor);
 		final Note note = new Note(display, position, style, diagram.getSkinParam().getCurrentStyleBuilder());
 		final String stereotypeString = line0.getLazzy("STEREO", 0);
 		if (stereotypeString != null) {

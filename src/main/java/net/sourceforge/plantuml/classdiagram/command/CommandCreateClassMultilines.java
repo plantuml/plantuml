@@ -286,7 +286,9 @@ public class CommandCreateClassMultilines extends CommandMultilines2<ClassDiagra
 			return CommandExecutionResult.badColor();
 		final String s1 = line0.get("LINECOLOR", 1);
 
-		final HColor lineColor = s1 == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColor(s1);
+		final HColor lineColor = s1 == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s1);
+		if (s1 != null && lineColor == null)
+			return CommandExecutionResult.badColor();
 		if (lineColor != null)
 			colors = colors.add(ColorType.LINE, lineColor);
 

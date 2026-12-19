@@ -53,6 +53,7 @@ import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.command.Trim;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
+import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.plasma.Quark;
@@ -213,8 +214,10 @@ public final class CommandFactoryNote implements SingleMultiFactoryCommand<Abstr
 
 		if (TeaVM.a()) assert entity != null;
 		final String s = arg.get("COLOR", 0);
-		entity.setSpecificColorTOBEREMOVED(ColorType.BACK,
-				s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColor(s));
+		final HColor backColor = s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s);
+		if (s != null && backColor == null)
+			return CommandExecutionResult.badColor();
+		entity.setSpecificColorTOBEREMOVED(ColorType.BACK, backColor);
 		final String stereotypeString = arg.get("STEREO", 0);
 		Stereotype stereotype = null;
 		if (stereotypeString != null) {

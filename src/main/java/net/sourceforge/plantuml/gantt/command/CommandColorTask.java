@@ -81,8 +81,12 @@ public class CommandColorTask extends SingleLineCommand2<GanttDiagram> {
 
 		final String color1 = arg.get("COLORS", 0);
 		final String color2 = arg.get("COLORS", 1);
-		final HColor col1 = color1 == null ? null : diagram.getIHtmlColorSet().getColor(color1);
-		final HColor col2 = color2 == null ? null : diagram.getIHtmlColorSet().getColor(color2);
+		final HColor col1 = color1 == null ? null : diagram.getIHtmlColorSet().getColorOrNull(color1);
+		if (color1 != null && col1 == null)
+			return CommandExecutionResult.badColor();
+		final HColor col2 = color2 == null ? null : diagram.getIHtmlColorSet().getColorOrNull(color2);
+		if (color2 != null && col2 == null)
+			return CommandExecutionResult.badColor();
 		task.setColors(new CenterBorderColor(col1, col2));
 
 		return CommandExecutionResult.ok();

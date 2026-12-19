@@ -115,8 +115,11 @@ public class CommandWBSItemMultilineOld extends CommandMultilines2<WBSDiagram> {
 		final String type = line0.get(Constant.WBS_TYPE, 0);
 		final String stringColor = line0.getLazzy("BACKCOLOR", 0);
 		HColor backColor = null;
-		if (stringColor != null)
-			backColor = diagram.getSkinParam().getIHtmlColorSet().getColor(stringColor);
+		if (stringColor != null) {
+			backColor = diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(stringColor);
+			if (backColor == null)
+				return CommandExecutionResult.badColor();
+		}
 
 		final String code = line0.getLazzy("CODE", 0);
 		final Direction dir = Direction.getWBSDirection(line0);

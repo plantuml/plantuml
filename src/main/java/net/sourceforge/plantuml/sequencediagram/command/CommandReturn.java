@@ -42,6 +42,7 @@ import net.sourceforge.plantuml.annotation.Explain;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
+import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
 import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
@@ -124,8 +125,12 @@ public class CommandReturn extends SingleLineCommand2<SequenceDiagram> {
 
 		ArrowConfiguration arrow = message1.getArrowConfiguration().withBody(ArrowBody.DOTTED);
 		final String color = arg.get("COLOR", 0);
-		if (color != null)
-			arrow = arrow.withColor(HColorSet.instance().getColor(color));
+		if (color != null) {
+			final HColor arrowColor = HColorSet.instance().getColorOrNull(color);
+			if (arrowColor == null)
+				return CommandExecutionResult.badColor();
+			arrow = arrow.withColor(arrowColor);
+		}
 
 		final Display display = Display.getWithNewlines(diagram.getPragma(), arg.get("MESSAGE", 0));
 		final AbstractMessage message2;

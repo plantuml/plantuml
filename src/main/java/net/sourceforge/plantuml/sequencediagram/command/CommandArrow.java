@@ -400,6 +400,8 @@ public class CommandArrow extends SingleLineCommand2<SequenceDiagram> {
 			config = config.reverseDefine();
 
 		config = applyStyle(arg.getLazzy("ARROW_STYLE", 0), config);
+		if (config == null)
+			return CommandExecutionResult.badColor();
 
 		config = config.withInclination(inclination1 + inclination2);
 
@@ -438,7 +440,9 @@ public class CommandArrow extends SingleLineCommand2<SequenceDiagram> {
 
 		final String s = arg.get("LIFECOLOR", 0);
 
-		final HColor activationColor = s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColor(s);
+		final HColor activationColor = s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s);
+		if (s != null && activationColor == null)
+			return CommandExecutionResult.badColor();
 
 		if (activationSpec != null)
 			return manageActivations(activationSpec, diagram, p1, p2, activationColor);
@@ -490,8 +494,11 @@ public class CommandArrow extends SingleLineCommand2<SequenceDiagram> {
 		return sa.length() + sb.length();
 	}
 
-	public static ArrowConfiguration applyStyle(String arrowStyle, ArrowConfiguration config)
-			throws NoSuchColorException {
+	/**
+	 * @return the configuration with the style, or <code>null</code> when the style
+	 *         names an unknown color
+	 */
+	public static ArrowConfiguration applyStyle(String arrowStyle, ArrowConfiguration config) {
 		if (arrowStyle == null)
 			return config;
 
@@ -506,7 +513,10 @@ public class CommandArrow extends SingleLineCommand2<SequenceDiagram> {
 			} else if (s.equalsIgnoreCase("hidden")) {
 				config = config.withBody(ArrowBody.HIDDEN);
 			} else {
-				config = config.withColor(HColorSet.instance().getColor(s));
+				final HColor color = HColorSet.instance().getColorOrNull(s);
+				if (color == null)
+					return null;
+				config = config.withColor(color);
 			}
 		}
 		return config;

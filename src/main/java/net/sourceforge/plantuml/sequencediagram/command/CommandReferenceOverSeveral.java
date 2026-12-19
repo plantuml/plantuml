@@ -120,7 +120,9 @@ public class CommandReferenceOverSeveral extends SingleLineCommand2<SequenceDiag
 	protected CommandExecutionResult executeArg(SequenceDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) throws NoSuchColorException {
 		final String s1 = arg.get("REF", 0);
-		final HColor backColorElement = s1 == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColor(s1);
+		final HColor backColorElement = s1 == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s1);
+		if (s1 != null && backColorElement == null)
+			return CommandExecutionResult.badColor();
 		// final HtmlColor backColorGeneral =
 		// HtmlColorSetSimple.instance().getColorIfValid(arg.get("REF").get(1));
 

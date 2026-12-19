@@ -99,6 +99,8 @@ abstract class CommandExoArrowAny extends SingleLineCommand2<SequenceDiagram> {
 
 		config = config.withPart(getArrowPart(dressing, messageExoType));
 		config = CommandArrow.applyStyle(arg.getLazzy("ARROW_STYLE", 0), config);
+		if (config == null)
+			return CommandExecutionResult.badColor();
 
 		final String activationSpec = arg.get("ACTIVATION", 0);
 
@@ -155,7 +157,9 @@ abstract class CommandExoArrowAny extends SingleLineCommand2<SequenceDiagram> {
 
 		final String s = arg.get("LIFECOLOR", 0);
 
-		final HColor activationColor = s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColor(s);
+		final HColor activationColor = s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s);
+		if (s != null && activationColor == null)
+			return CommandExecutionResult.badColor();
 
 		if (activationSpec != null) {
 			switch (activationSpec.charAt(0)) {

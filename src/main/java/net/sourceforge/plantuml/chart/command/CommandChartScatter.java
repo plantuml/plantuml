@@ -125,7 +125,9 @@ public class CommandChartScatter extends SingleLineCommand2<ChartDiagram> {
 		}
 
 		if (colorStr != null) {
-			final HColor color = diagram.getSkinParam().getIHtmlColorSet().getColor("#" + colorStr);
+			final HColor color = diagram.getSkinParam().getIHtmlColorSet().getColorOrNull("#" + colorStr);
+			if (color == null)
+				return CommandExecutionResult.badColor();
 			series.setColor(color);
 		}
 

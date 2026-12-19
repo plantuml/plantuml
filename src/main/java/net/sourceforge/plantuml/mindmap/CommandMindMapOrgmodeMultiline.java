@@ -123,8 +123,11 @@ public class CommandMindMapOrgmodeMultiline extends CommandMultilines2<MindMapDi
 		final String type = line0.get("TYPE", 0);
 		final String stringColor = line0.get("BACKCOLOR", 0);
 		HColor backColor = null;
-		if (stringColor != null)
-			backColor = diagram.getSkinParam().getIHtmlColorSet().getColor(stringColor);
+		if (stringColor != null) {
+			backColor = diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(stringColor);
+			if (backColor == null)
+				return CommandExecutionResult.badColor();
+		}
 
 		// The indentation before the markers is part of the type, as in CommandMindMapOrgmode
 		final int level = diagram.getSmartLevel(firstLine.substring(0, firstLine.indexOf(type)) + type);

@@ -43,6 +43,7 @@ import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.klimt.color.ColorType;
+import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.FontParam;
@@ -186,8 +187,10 @@ public abstract class CommandParticipant extends SingleLineCommand2<SequenceDiag
 			participant.setStereotype(newStereotype, stereotypePositionTop);
 		}
 		final String s = arg.get("COLOR", 0);
-		participant.setSpecificColorTOBEREMOVED(ColorType.BACK,
-				s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColor(s));
+		final HColor backColor = s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s);
+		if (s != null && backColor == null)
+			return CommandExecutionResult.badColor();
+		participant.setSpecificColorTOBEREMOVED(ColorType.BACK, backColor);
 
 		final String urlString = arg.get(UrlBuilder.URL_KEY, 0);
 		if (urlString != null) {

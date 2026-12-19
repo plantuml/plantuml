@@ -222,7 +222,9 @@ public class CommandCreateState extends SingleLineCommand2<StateDiagram> {
 				return CommandExecutionResult.badColor();
 			final String s = arg.get("LINECOLOR", 1);
 
-			final HColor lineColor = s == null ? null : colorSet.getColor(s);
+			final HColor lineColor = s == null ? null : colorSet.getColorOrNull(s);
+			if (s != null && lineColor == null)
+				return CommandExecutionResult.badColor();
 			if (lineColor != null)
 				colors = colors.add(ColorType.LINE, lineColor);
 
