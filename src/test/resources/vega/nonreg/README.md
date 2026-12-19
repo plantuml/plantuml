@@ -74,3 +74,4 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 | T62 | Warnings |
 | T63 | WBS |
 | T64 | YAML |
+| T65 | Unknown Color |

@@ -1,0 +1,8 @@
+---
+output: utxt
+expected-status: 400
+---
+@startuml
+participant Alice #nimportequoi
+Alice -> Bob
+@enduml

@@ -1,0 +1,7 @@
+---
+output: svg
+---
+@startuml
+Alice -> Bob : <#nimportequoi:1f600:> hi
+Alice -> Bob : <#red:1f600:> hi
+@enduml

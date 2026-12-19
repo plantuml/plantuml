@@ -1,0 +1,7 @@
+[From string (line 3) ]
+
+@startuml
+class A
+class B #pink ##nimportequoi
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ No such color (Assumed diagram type: class)

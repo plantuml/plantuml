@@ -1,0 +1,8 @@
+[From string (line 4) ]
+
+@startuml
+start
+:a;
+-[#nimportequoi]->
+^^^^^^^^^^^^^^^^^^
+ No such color (Assumed diagram type: activity)

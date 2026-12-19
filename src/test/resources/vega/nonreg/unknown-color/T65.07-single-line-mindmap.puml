@@ -1,0 +1,8 @@
+---
+output: utxt
+expected-status: 400
+---
+@startmindmap
+* a
+**[#nimportequoi] b
+@endmindmap

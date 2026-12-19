@@ -1,0 +1,10 @@
+---
+output: utxt
+expected-status: 400
+---
+@startuml
+Alice -> Bob
+note left of Alice #nimportequoi
+hello
+end note
+@enduml

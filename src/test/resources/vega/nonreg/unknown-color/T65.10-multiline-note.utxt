@@ -1,0 +1,9 @@
+[From string (line 5) ]
+
+@startuml
+Alice -> Bob
+note left of Alice #nimportequoi
+hello
+end note
+^^^^^^^^
+ No such color (Assumed diagram type: sequence)

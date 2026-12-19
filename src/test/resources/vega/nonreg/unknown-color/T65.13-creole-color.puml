@@ -1,0 +1,7 @@
+---
+output: svg
+---
+@startuml
+Alice -> Bob : <color:nimportequoi>hello</color> world
+Alice -> Bob : <color:red>red</color> <color:nimportequoi>default</color>
+@enduml

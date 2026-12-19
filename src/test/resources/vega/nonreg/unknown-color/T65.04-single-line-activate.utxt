@@ -1,0 +1,7 @@
+[From string (line 3) ]
+
+@startuml
+Alice -> Bob
+activate Bob #nimportequoi
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+ No such color (Assumed diagram type: sequence)
