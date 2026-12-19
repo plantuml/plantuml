@@ -55,7 +55,6 @@ import net.sourceforge.plantuml.descdiagram.command.CommandLinkElement;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.plasma.Quark;
 import net.sourceforge.plantuml.regex.FirstTokens;
@@ -253,7 +252,7 @@ public class CommandLinkActivity extends SingleLineCommand2<ActivityDiagram> {
 
 	@Override
 	protected CommandExecutionResult executeArg(ActivityDiagram diagram, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
+			ParserPass currentPass) {
 		final Entity entity1 = getEntity(location, diagram, arg, true);
 
 		if (entity1 == null)

@@ -52,7 +52,6 @@ import net.sourceforge.plantuml.command.note.SingleMultiFactoryCommand;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
 import net.sourceforge.plantuml.klimt.color.Colors;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.Pattern2;
@@ -143,7 +142,7 @@ public final class FactorySequenceNoteOverSeveralCommand implements SingleMultiF
 
 			@Override
 			protected CommandExecutionResult executeArg(final SequenceDiagram diagram, LineLocation location,
-					RegexResult arg, ParserPass currentPass) throws NoSuchColorException {
+					RegexResult arg, ParserPass currentPass) {
 				final Display display = Display.getWithNewlines(diagram.getPragma(), arg.get("NOTE", 0));
 				return executeInternal(location, diagram, arg, diagram.manageVariable(display));
 			}
@@ -230,7 +229,7 @@ public final class FactorySequenceNoteOverSeveralCommand implements SingleMultiF
 
 			@Override
 			protected CommandExecutionResult executeNow(final SequenceDiagram diagram, BlocLines lines,
-					ParserPass currentPass) throws NoSuchColorException {
+					ParserPass currentPass) {
 				final RegexResult line0 = getStartingPattern().matcher(lines.getFirst().getTrimmed().getString());
 				lines = lines.subExtract(1, 1).expandsNewline(false);
 				lines = lines.removeEmptyColumns();
@@ -242,7 +241,7 @@ public final class FactorySequenceNoteOverSeveralCommand implements SingleMultiF
 	}
 
 	private CommandExecutionResult executeInternal(LineLocation location, SequenceDiagram diagram,
-			final RegexResult line0, Display display) throws NoSuchColorException {
+			final RegexResult line0, Display display) {
 		final Participant p1 = diagram.getOrCreateParticipant(location,
 				StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(line0.get("P1", 0)));
 		final Participant p2 = diagram.getOrCreateParticipant(location,

@@ -38,7 +38,6 @@ package net.sourceforge.plantuml.command;
 import java.util.Collection;
 
 import net.sourceforge.plantuml.core.Diagram;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.regex.FirstTokens;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.teavm.TeaVM;
@@ -96,8 +95,7 @@ public abstract class CommandMultilines3<S extends Diagram> implements Command<S
 		return finalVerification();
 	}
 
-	public final CommandExecutionResult execute(S system, BlocLines lines, ParserPass currentPass)
-			throws NoSuchColorException {
+	public final CommandExecutionResult execute(S system, BlocLines lines, ParserPass currentPass) {
 		lines = lines.cleanList(strategy);
 		return executeNow(system, lines);
 	}
@@ -110,7 +108,7 @@ public abstract class CommandMultilines3<S extends Diagram> implements Command<S
 
 	protected abstract String explainNow(BlocLines lines);
 
-	protected abstract CommandExecutionResult executeNow(S system, BlocLines lines) throws NoSuchColorException;
+	protected abstract CommandExecutionResult executeNow(S system, BlocLines lines);
 
 	protected CommandControl finalVerification() {
 		return CommandControl.OK;

@@ -46,7 +46,6 @@ import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
@@ -118,9 +117,10 @@ public class CommandReferenceOverSeveral extends SingleLineCommand2<SequenceDiag
 
 	@Override
 	protected CommandExecutionResult executeArg(SequenceDiagram diagram, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
+			ParserPass currentPass) {
 		final String s1 = arg.get("REF", 0);
-		final HColor backColorElement = s1 == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s1);
+		final HColor backColorElement = s1 == null ? null
+				: diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s1);
 		if (s1 != null && backColorElement == null)
 			return CommandExecutionResult.badColor();
 		// final HtmlColor backColorGeneral =

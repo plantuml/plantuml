@@ -52,7 +52,6 @@ import net.sourceforge.plantuml.activitydiagram3.gtile.GtileBox;
 import net.sourceforge.plantuml.activitydiagram3.gtile.GtileRepeat;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.klimt.color.Colors;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.VerticalAlignment;
@@ -160,7 +159,7 @@ public class InstructionRepeat extends AbstractInstruction implements Instructio
 		return result;
 	}
 
-	public Ftile createFtile(FtileFactory factory) throws NoSuchColorException {
+	public Ftile createFtile(FtileFactory factory) {
 		final Ftile back = getFtileBackward(factory);
 		Ftile tmp = repeatList.createFtile(factory);
 		tmp = factory.decorateOut(tmp, endRepeatLinkRendering);

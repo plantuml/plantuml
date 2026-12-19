@@ -14,7 +14,6 @@ import net.sourceforge.plantuml.command.Command;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.core.UmlSource;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexResult;
@@ -35,7 +34,7 @@ public class CommandEndGroupTest {
 	}
 
 	@Test
-	void test_execute() throws NoSuchColorException {
+	void test_execute() {
 		diagram.pushOwner(null);
 
 		BlocLines lines = BlocLines.singleString("}");

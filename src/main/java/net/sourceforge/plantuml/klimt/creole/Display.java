@@ -56,7 +56,6 @@ import net.sourceforge.plantuml.jaws.JawsStrange;
 import net.sourceforge.plantuml.klimt.LineBreakStrategy;
 import net.sourceforge.plantuml.klimt.UStroke;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.klimt.font.UFont;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
@@ -183,7 +182,7 @@ public class Display implements Iterable<CharSequence>, AsciiBlock {
 		return create(Arrays.asList(s));
 	}
 
-	public static Display createFoo(List<StringLocated> data) throws NoSuchColorException {
+	public static Display createFoo(List<StringLocated> data) {
 		final List<CharSequence> tmp = new ArrayList<>();
 		for (StringLocated s : data)
 			tmp.add(s.getString());
@@ -194,7 +193,6 @@ public class Display implements Iterable<CharSequence>, AsciiBlock {
 				tmp.remove(tmp.size() - 1);
 
 		final Display result = create(tmp);
-		// CreoleParser.checkColor(result);
 		return result;
 	}
 
@@ -225,9 +223,8 @@ public class Display implements Iterable<CharSequence>, AsciiBlock {
 		return getWithNewlines(Pragma.createEmpty(), s.getName());
 	}
 
-	public static Display getWithNewlines2(Pragma pragma, String s) throws NoSuchColorException {
+	public static Display getWithNewlines2(Pragma pragma, String s) {
 		final Display result = getWithNewlines(pragma, s);
-		// CreoleParser.checkColor(result);
 		return result;
 	}
 

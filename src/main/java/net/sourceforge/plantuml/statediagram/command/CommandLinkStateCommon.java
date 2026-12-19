@@ -47,7 +47,6 @@ import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.decoration.LinkDecor;
 import net.sourceforge.plantuml.decoration.LinkType;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.plasma.Quark;
 import net.sourceforge.plantuml.regex.IRegex;
@@ -157,7 +156,7 @@ abstract class CommandLinkStateCommon extends SingleLineCommand2<StateDiagram> {
 
 	@Override
 	protected CommandExecutionResult executeArg(StateDiagram diagram, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
+			ParserPass currentPass) {
 		final String ent1 = arg.get("ENT1", 0);
 		final String ent2 = arg.get("ENT2", 0);
 
@@ -324,8 +323,8 @@ abstract class CommandLinkStateCommon extends SingleLineCommand2<StateDiagram> {
 	}
 
 	private CommandExecutionResult createTransitionWithIntermediateNode(StateDiagram diagram, LineLocation location,
-			Entity source, Entity target, Display label, LinkType linkType, int length, Direction dir, RegexResult arg)
-			throws NoSuchColorException {
+			Entity source, Entity target, Display label, LinkType linkType, int length, Direction dir,
+					RegexResult arg) {
 
 		// Generate unique ID for the transition node
 		final String transitionNodeId = generateTransitionNodeId(source, target, label);

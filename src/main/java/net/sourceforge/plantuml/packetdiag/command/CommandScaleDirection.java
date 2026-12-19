@@ -42,7 +42,6 @@ import java.util.Optional;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.packetdiag.PacketDiagram;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
@@ -76,7 +75,8 @@ public class CommandScaleDirection extends SingleLineCommand2<PacketDiagram> {
 	}
 
 	@Override
-	protected CommandExecutionResult executeArg(PacketDiagram system, LineLocation location, RegexResult arg, ParserPass currentPass) throws NoSuchColorException {
+	protected CommandExecutionResult executeArg(PacketDiagram system, LineLocation location, RegexResult arg,
+			ParserPass currentPass) {
 		final String dir = Optional.ofNullable(arg.get("DIR", 0))
 				.map(String::toUpperCase)
 				.orElse("LTR");

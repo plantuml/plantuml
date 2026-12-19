@@ -16,7 +16,6 @@ import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.core.UmlSource;
 import net.sourceforge.plantuml.decoration.LinkMiddleDecor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexResult;
@@ -77,7 +76,7 @@ public class CommandMultiSubclassTest {
 	}
 
 	@Test
-	void test_executeOverlappingSubclasses() throws NoSuchColorException {
+	void test_executeOverlappingSubclasses() {
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E1 {"), ParserPass.ONE);
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E2 {"), ParserPass.ONE);
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E3 {"), ParserPass.ONE);
@@ -112,7 +111,7 @@ public class CommandMultiSubclassTest {
 	}
 
 	@Test
-	void test_executeOverlappingSubclassesWithCompulsaryParticipation() throws NoSuchColorException {
+	void test_executeOverlappingSubclassesWithCompulsaryParticipation() {
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E1 {"), ParserPass.ONE);
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E2 {"), ParserPass.ONE);
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E3 {"), ParserPass.ONE);
@@ -147,7 +146,7 @@ public class CommandMultiSubclassTest {
 	}
 
 	@Test
-	void test_executeCategories() throws NoSuchColorException {
+	void test_executeCategories() {
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E1 {"), ParserPass.ONE);
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E2 {"), ParserPass.ONE);
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E3 {"), ParserPass.ONE);
@@ -182,7 +181,7 @@ public class CommandMultiSubclassTest {
 	}
 
 	@Test
-	void test_executeSymbolInOtherCase() throws NoSuchColorException {
+	void test_executeSymbolInOtherCase() {
 		for (String name : new String[] { "E1", "E2", "E3", "E4", "E5" })
 			new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity " + name + " {"), ParserPass.ONE);
 
@@ -205,7 +204,7 @@ public class CommandMultiSubclassTest {
 	}
 
 	@Test
-	void test_executeCategoriesWithCompulsaryParticipation() throws NoSuchColorException {
+	void test_executeCategoriesWithCompulsaryParticipation() {
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E1 {"), ParserPass.ONE);
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E2 {"), ParserPass.ONE);
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E3 {"), ParserPass.ONE);

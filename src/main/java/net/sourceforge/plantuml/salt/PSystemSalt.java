@@ -53,7 +53,6 @@ import net.sourceforge.plantuml.core.DiagramType;
 import net.sourceforge.plantuml.core.UmlSource;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColors;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.MinMax;
@@ -224,10 +223,7 @@ public class PSystemSalt extends TitledDiagram {
 					s = it.next();
 					block = block.addString(s);
 				} while (s.equals("}") == false);
-				try {
-					final CommandExecutionResult cmdResult = cmd.execute(this, block, ParserPass.ONE);
-				} catch (NoSuchColorException e) {
-				}
+				final CommandExecutionResult cmdResult = cmd.execute(this, block, ParserPass.ONE);
 			} else {
 				result.add(s);
 			}

@@ -45,7 +45,6 @@ import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
 import net.sourceforge.plantuml.klimt.color.Colors;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
@@ -128,7 +127,7 @@ public abstract class CommandStatePlayer extends SingleLineCommand2<TimingDiagra
 
 	@Override
 	final protected CommandExecutionResult executeArg(TimingDiagram diagram, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
+			ParserPass currentPass) {
 		final String full = arg.get("FULL", 0);
 		final String stereotype = arg.getLazzy("STEREOTYPE", 0);
 		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());

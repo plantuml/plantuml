@@ -48,7 +48,6 @@ import net.sourceforge.plantuml.core.TextBlockExporter;
 import net.sourceforge.plantuml.core.UmlSource;
 import net.sourceforge.plantuml.klimt.color.ColorMapper;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.TextBlockUtils;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
@@ -84,26 +83,22 @@ public class NewpagedDiagram extends UgDiagram {
 	@Override
 	public CommandExecutionResult executeCommand(Command cmd, BlocLines lines, ParserPass currentPass) {
 		final int nb = diagrams.size();
-		try {
-			final CommandExecutionResult tmp = cmd.execute(diagrams.get(nb - 1), lines, currentPass);
-			if (tmp.getNewDiagram() instanceof NewpagedDiagram) {
-				final NewpagedDiagram new1 = (NewpagedDiagram) tmp.getNewDiagram();
-				// System.err.println("this=" + this);
-				// System.err.println("new1=" + new1);
-				if (new1.size() != 2)
-					throw new IllegalStateException();
+		final CommandExecutionResult tmp = cmd.execute(diagrams.get(nb - 1), lines, currentPass);
+		if (tmp.getNewDiagram() instanceof NewpagedDiagram) {
+			final NewpagedDiagram new1 = (NewpagedDiagram) tmp.getNewDiagram();
+			// System.err.println("this=" + this);
+			// System.err.println("new1=" + new1);
+			if (new1.size() != 2)
+				throw new IllegalStateException();
 
-				if (new1.diagrams.get(0) != this.diagrams.get(nb - 1))
-					throw new IllegalStateException();
+			if (new1.diagrams.get(0) != this.diagrams.get(nb - 1))
+				throw new IllegalStateException();
 
-				this.diagrams.add(new1.diagrams.get(1));
-				return tmp.withDiagram(this);
+			this.diagrams.add(new1.diagrams.get(1));
+			return tmp.withDiagram(this);
 
-			}
-			return tmp;
-		} catch (NoSuchColorException e) {
-			return CommandExecutionResult.badColor();
 		}
+		return tmp;
 	}
 
 	private int size() {

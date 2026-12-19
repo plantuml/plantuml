@@ -16,7 +16,6 @@ import net.sourceforge.plantuml.command.Command;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.core.UmlSource;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexResult;
@@ -77,7 +76,7 @@ public class CommandAssociateTest {
 	}
 
 	@Test
-	void test_execute() throws NoSuchColorException {
+	void test_execute() {
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E1 {"), ParserPass.ONE);
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E2 {"), ParserPass.ONE);
 
@@ -95,7 +94,7 @@ public class CommandAssociateTest {
 	}
 
 	@Test
-	void test_executeWithCompulsoryParticipation() throws NoSuchColorException {
+	void test_executeWithCompulsoryParticipation() {
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E1 {"), ParserPass.ONE);
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E2 {"), ParserPass.ONE);
 
@@ -113,7 +112,7 @@ public class CommandAssociateTest {
 	}
 
 	@Test
-	void test_executeWithCardinality() throws NoSuchColorException {
+	void test_executeWithCardinality() {
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E1 {"), ParserPass.ONE);
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E2 {"), ParserPass.ONE);
 

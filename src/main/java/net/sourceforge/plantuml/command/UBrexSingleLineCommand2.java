@@ -43,7 +43,6 @@ import com.plantuml.ubrex.UnicodeBracketedExpression;
 import net.sourceforge.plantuml.annotation.Explain;
 import net.sourceforge.plantuml.core.Diagram;
 import net.sourceforge.plantuml.error.PSystemError;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.text.StringLocated;
@@ -174,11 +173,7 @@ public abstract class UBrexSingleLineCommand2<S extends Diagram> implements Comm
 		if (system instanceof PSystemError)
 			return CommandExecutionResult.error("PSystemError cannot be cast");
 
-		try {
-			return executeArg(system, first.getLocation(), new RegexResult(result), currentPass);
-		} catch (NoSuchColorException e) {
-			return CommandExecutionResult.badColor();
-		}
+		return executeArg(system, first.getLocation(), new RegexResult(result), currentPass);
 	}
 
 	protected boolean isForbidden(CharSequence line) {
@@ -186,7 +181,7 @@ public abstract class UBrexSingleLineCommand2<S extends Diagram> implements Comm
 	}
 
 	protected abstract CommandExecutionResult executeArg(S system, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException;
+			ParserPass currentPass);
 
 	@Override
 	public boolean isEligibleFor(ParserPass pass) {

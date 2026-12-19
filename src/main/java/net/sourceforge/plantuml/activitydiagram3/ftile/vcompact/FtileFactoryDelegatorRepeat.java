@@ -58,7 +58,6 @@ import net.sourceforge.plantuml.klimt.color.ColorType;
 import net.sourceforge.plantuml.klimt.color.Colors;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
@@ -80,7 +79,7 @@ public class FtileFactoryDelegatorRepeat extends FtileFactoryDelegator {
 	public Ftile repeat(Stereogroup stereogroup1, Stereogroup stereogroup2, BoxStyle boxStyleIn, Swimlane swimlane,
 			Swimlane swimlaneOut, Display startLabel, final Ftile repeat, Display test, Display yes, Display out,
 			Ftile backward, boolean noOut, LinkRendering incoming1, LinkRendering incoming2,
-			StyleBuilder currentStyleBuilder) throws NoSuchColorException {
+			StyleBuilder currentStyleBuilder) {
 
 		if (stereogroup1 == null)
 			throw new IllegalStateException();

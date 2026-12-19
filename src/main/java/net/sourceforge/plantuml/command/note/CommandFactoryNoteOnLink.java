@@ -54,7 +54,6 @@ import net.sourceforge.plantuml.command.Trim;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
 import net.sourceforge.plantuml.klimt.color.Colors;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.Pattern2;
@@ -143,7 +142,7 @@ public final class CommandFactoryNoteOnLink implements SingleMultiFactoryCommand
 
 			@Override
 			protected CommandExecutionResult executeNow(final CucaDiagram system, BlocLines lines,
-					ParserPass currentPass) throws NoSuchColorException {
+					ParserPass currentPass) {
 				final String line0 = lines.getFirst().getTrimmed().getString();
 				lines = lines.subExtract(1, 1).expandsNewline(false);
 				lines = lines.removeEmptyColumns();
@@ -179,7 +178,7 @@ public final class CommandFactoryNoteOnLink implements SingleMultiFactoryCommand
 
 			@Override
 			protected CommandExecutionResult executeArg(final CucaDiagram diagram, LineLocation location,
-					RegexResult arg, ParserPass currentPass) throws NoSuchColorException {
+					RegexResult arg, ParserPass currentPass) {
 				final Display display = Display.getWithNewlines(diagram.getPragma(), arg.get("NOTE", 0));
 				return executeInternal(diagram, arg, display);
 			}
@@ -214,8 +213,7 @@ public final class CommandFactoryNoteOnLink implements SingleMultiFactoryCommand
 		return sb.toString();
 	}
 
-	private CommandExecutionResult executeInternal(CucaDiagram diagram, final RegexResult arg, Display display)
-			throws NoSuchColorException {
+	private CommandExecutionResult executeInternal(CucaDiagram diagram, final RegexResult arg, Display display) {
 		final Link link = diagram.getLastLink();
 		if (link == null)
 			return CommandExecutionResult.error("No link defined");

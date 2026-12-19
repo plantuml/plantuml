@@ -58,7 +58,6 @@ import net.sourceforge.plantuml.decoration.LinkType;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.plasma.Quark;
 import net.sourceforge.plantuml.regex.IRegex;
@@ -127,7 +126,7 @@ public final class CommandFactoryNoteActivity implements SingleMultiFactoryComma
 
 			@Override
 			public final CommandExecutionResult executeNow(final ActivityDiagram diagram, BlocLines lines,
-					ParserPass currentPass) throws NoSuchColorException {
+					ParserPass currentPass) {
 				// StringUtils.trim(lines, true);
 				final RegexResult arg = getStartingPattern().matcher(lines.getFirst().getTrimmed().getString());
 				lines = lines.subExtract(1, 1).expandsNewline(false);
@@ -173,7 +172,7 @@ public final class CommandFactoryNoteActivity implements SingleMultiFactoryComma
 
 			@Override
 			protected CommandExecutionResult executeArg(final ActivityDiagram diagram, LineLocation location,
-					RegexResult arg, ParserPass currentPass) throws NoSuchColorException {
+					RegexResult arg, ParserPass currentPass) {
 				final String tmp = diagram.getUniqueSequence("GN");
 				final Quark<Entity> quark = diagram.quarkInContext(true, diagram.cleanId(tmp));
 
@@ -203,7 +202,7 @@ public final class CommandFactoryNoteActivity implements SingleMultiFactoryComma
 	}
 
 	private CommandExecutionResult executeInternal(LineLocation location, ActivityDiagram diagram, RegexResult arg,
-			Entity note) throws NoSuchColorException {
+			Entity note) {
 
 		final String s = arg.get("COLOR", 0);
 		final HColor backColor = s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s);

@@ -41,7 +41,6 @@ import java.util.Collection;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.packetdiag.PacketDiagram;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
@@ -76,7 +75,7 @@ public class CommandSameHeight extends SingleLineCommand2<PacketDiagram> {
 
 	@Override
 	protected CommandExecutionResult executeArg(PacketDiagram system, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
+			ParserPass currentPass) {
 		final String value = arg.get("VALUE", 0);
 		system.setSameHeight("true".equalsIgnoreCase(value));
 		return CommandExecutionResult.ok();

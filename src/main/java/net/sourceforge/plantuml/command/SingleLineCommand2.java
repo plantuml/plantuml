@@ -41,7 +41,6 @@ import java.util.Objects;
 import net.sourceforge.plantuml.annotation.Explain;
 import net.sourceforge.plantuml.core.Diagram;
 import net.sourceforge.plantuml.error.PSystemError;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.regex.FirstTokens;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexResult;
@@ -173,11 +172,7 @@ public abstract class SingleLineCommand2<S extends Diagram> implements Command<S
 		if (system instanceof PSystemError)
 			return CommandExecutionResult.error("PSystemError cannot be cast");
 
-		try {
-			return executeArg(system, first.getLocation(), arg, currentPass);
-		} catch (NoSuchColorException e) {
-			return CommandExecutionResult.badColor();
-		}
+		return executeArg(system, first.getLocation(), arg, currentPass);
 	}
 
 	protected boolean isForbidden(CharSequence line) {
@@ -185,7 +180,7 @@ public abstract class SingleLineCommand2<S extends Diagram> implements Command<S
 	}
 
 	protected abstract CommandExecutionResult executeArg(S system, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException;
+			ParserPass currentPass);
 
 	@Override
 	public boolean isEligibleFor(ParserPass pass) {

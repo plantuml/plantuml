@@ -38,14 +38,13 @@ package net.sourceforge.plantuml.command;
 import java.util.Collection;
 
 import net.sourceforge.plantuml.core.Diagram;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.regex.FirstTokens;
 import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.utils.BlocLines;
 
 public interface Command<D extends Diagram> {
 
-	CommandExecutionResult execute(D diagram, BlocLines lines, ParserPass currentPass) throws NoSuchColorException;
+	CommandExecutionResult execute(D diagram, BlocLines lines, ParserPass currentPass);
 
 	default String explain(BlocLines lines) {
 		return null;

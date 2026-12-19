@@ -35,7 +35,6 @@
  */
 package net.sourceforge.plantuml.cucadiagram;
 
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
@@ -58,7 +57,7 @@ public class BodierSimple extends BodierAbstract {
 	}
 
 	@Override
-	public boolean addFieldOrMethod(String s) throws NoSuchColorException {
+	public boolean addFieldOrMethod(String s) {
 		final Display display = Display
 				.getWithNewlines2(skinParam.getPragma(), s);
 		rawBody.addAll(display.asList());

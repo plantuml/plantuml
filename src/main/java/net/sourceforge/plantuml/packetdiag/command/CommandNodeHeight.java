@@ -41,7 +41,6 @@ import java.util.Collection;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.packetdiag.PacketDiagram;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
@@ -75,7 +74,8 @@ public class CommandNodeHeight extends SingleLineCommand2<PacketDiagram> {
 	}
 
 	@Override
-	protected CommandExecutionResult executeArg(PacketDiagram system, LineLocation location, RegexResult arg, ParserPass currentPass) throws NoSuchColorException {
+	protected CommandExecutionResult executeArg(PacketDiagram system, LineLocation location, RegexResult arg,
+			ParserPass currentPass) {
 		try {
 			// The original python implementation takes int, but it really should be a float number
 			system.updateNodeHeight(Integer.parseInt(arg.get("HEIGHT", 0)));

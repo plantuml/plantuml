@@ -39,7 +39,6 @@ import java.util.List;
 
 import net.sourceforge.plantuml.abel.Entity;
 import net.sourceforge.plantuml.json.JsonValue;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
@@ -93,7 +92,7 @@ public class BodierJSon implements Bodier {
 	}
 
 	@Override
-	public boolean addFieldOrMethod(String s) throws NoSuchColorException {
+	public boolean addFieldOrMethod(String s) {
 		throw new UnsupportedOperationException();
 	}
 

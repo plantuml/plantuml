@@ -52,7 +52,6 @@ import net.sourceforge.plantuml.json.JsonValue;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.CreoleMode;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.FontParam;
@@ -135,7 +134,7 @@ public class CommandCreateJsonSingleLine extends SingleLineCommand2<AbstractEnti
 
 	@Override
 	protected CommandExecutionResult executeArg(AbstractEntityDiagram diagram, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
+			ParserPass currentPass) {
 		final Entity entity1 = executeArg0(location, diagram, arg);
 		if (entity1 == null)
 			return CommandExecutionResult.error("JSON already exists: " + arg.get("NAME", 1));
@@ -178,7 +177,7 @@ public class CommandCreateJsonSingleLine extends SingleLineCommand2<AbstractEnti
 		}
 	}
 
-	private Entity executeArg0(LineLocation location, AbstractEntityDiagram diagram, RegexResult line0) throws NoSuchColorException {
+	private Entity executeArg0(LineLocation location, AbstractEntityDiagram diagram, RegexResult line0) {
 		final String name = line0.get("NAME", 1);
 
 		final Quark<Entity> quark = diagram.quarkInContext(false, diagram.cleanId(name));

@@ -66,15 +66,6 @@ public class HColorSet {
 		return parseColor(s);
 	}
 
-	public HColor getColor(String s) throws NoSuchColorException {
-		final HColor result = parseColor(s);
-
-		if (result == null)
-			throw new NoSuchColorException();
-
-		return result;
-	}
-
 	private HColor parseColor(String s) {
 		if (s.startsWith("#"))
 			s = s.substring(1);

@@ -18,7 +18,6 @@ import net.sourceforge.plantuml.command.Command;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.core.UmlSource;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexResult;
@@ -87,7 +86,7 @@ public class CommandCreateEntityTest {
 	}
 
 	@Test
-	void test_executeWithEntity() throws NoSuchColorException {
+	void test_executeWithEntity() {
 		BlocLines lines = BlocLines.singleString("entity \"display\" as code <<stereo>> {");
 		CommandExecutionResult result = command.execute(diagram, lines, ParserPass.ONE);
 
@@ -103,7 +102,7 @@ public class CommandCreateEntityTest {
 	}
 
 	@Test
-	void test_executeWithRelationship() throws NoSuchColorException {
+	void test_executeWithRelationship() {
 		BlocLines lines = BlocLines.singleString("relationship \"display\" as code <<stereo>> {");
 		CommandExecutionResult result = command.execute(diagram, lines, ParserPass.ONE);
 
@@ -119,7 +118,7 @@ public class CommandCreateEntityTest {
 	}
 
 	@Test
-	void test_executeWithUppercaseKeyword() throws NoSuchColorException {
+	void test_executeWithUppercaseKeyword() {
 		// The command regex is case-insensitive, so the keyword can arrive in any case
 		CommandExecutionResult result = command.execute(diagram, BlocLines.singleString("ENTITY Person {"),
 				ParserPass.ONE);
@@ -132,7 +131,7 @@ public class CommandCreateEntityTest {
 	}
 
 	@Test
-	void test_executeWithEntityWhenAlreadyExists() throws NoSuchColorException {
+	void test_executeWithEntityWhenAlreadyExists() {
 		BlocLines lines = BlocLines.singleString("entity \"display\" as code <<stereo>> {");
 		command.execute(diagram, lines, ParserPass.ONE);
 

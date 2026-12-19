@@ -42,7 +42,6 @@ import net.sourceforge.plantuml.annotation.Explain;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.regex.FirstTokens;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
@@ -79,8 +78,8 @@ public class CommandRegexfSingleLine extends SingleLineCommand2<PSystemRegex> {
 	}
 
 	@Override
-	protected CommandExecutionResult executeArg(PSystemRegex diagram, LineLocation location, RegexResult arg, ParserPass currentPass)
-			throws NoSuchColorException {
+	protected CommandExecutionResult executeArg(PSystemRegex diagram, LineLocation location, RegexResult arg,
+			ParserPass currentPass) {
 		final String line = arg.get("LINE", 0);
 
 		final StringLocated string = new StringLocated(line, location);

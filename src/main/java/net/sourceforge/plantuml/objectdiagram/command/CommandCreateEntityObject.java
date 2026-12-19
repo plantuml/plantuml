@@ -49,7 +49,6 @@ import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.CreoleMode;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.FontParam;
@@ -117,7 +116,7 @@ public class CommandCreateEntityObject extends SingleLineCommand2<AbstractClassO
 
 	@Override
 	protected CommandExecutionResult executeArg(AbstractClassOrObjectDiagram diagram, LineLocation location,
-			RegexResult arg, ParserPass currentPass) throws NoSuchColorException {
+			RegexResult arg, ParserPass currentPass) {
 		final String idShort = diagram.cleanId(arg.getLazzy("CODE", 0));
 
 		final Quark<Entity> quark = diagram.quarkInContext(true, diagram.cleanId(idShort));

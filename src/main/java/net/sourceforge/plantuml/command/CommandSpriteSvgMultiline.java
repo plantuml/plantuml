@@ -43,7 +43,6 @@ import java.util.List;
 import net.sourceforge.plantuml.Lazy;
 import net.sourceforge.plantuml.TitledDiagram;
 import net.sourceforge.plantuml.annotation.Explain;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.Pattern2;
 import net.sourceforge.plantuml.regex.RegexConcat;
@@ -92,8 +91,7 @@ public class CommandSpriteSvgMultiline extends CommandMultilines2<TitledDiagram>
 	}
 
 	@Override
-	protected CommandExecutionResult executeNow(TitledDiagram system, BlocLines lines, ParserPass currentPass)
-			throws NoSuchColorException {
+	protected CommandExecutionResult executeNow(TitledDiagram system, BlocLines lines, ParserPass currentPass) {
 
 		final RegexResult line0 = getStartingPattern().matcher(lines.getFirst().getTrimmed().getString());
 		final String svgStart = line0.get("SVGSTART", 0);

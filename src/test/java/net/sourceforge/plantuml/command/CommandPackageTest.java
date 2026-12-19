@@ -49,7 +49,6 @@ import org.junit.jupiter.api.Test;
 
 import net.sourceforge.plantuml.abel.Entity;
 import net.sourceforge.plantuml.core.UmlSource;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexResult;
@@ -147,7 +146,7 @@ public class CommandPackageTest {
 	// ---- Execution-level tests ----------------------------------------------
 
 	@Test
-	void test_executeCodeAsDisplay() throws NoSuchColorException {
+	void test_executeCodeAsDisplay() {
 		final AbstractEntityDiagram diagram = newDiagram();
 		final BlocLines lines = BlocLines.singleString("package uid as \"Hello\" {");
 
@@ -160,7 +159,7 @@ public class CommandPackageTest {
 	}
 
 	@Test
-	void test_executeDisplayAsCode() throws NoSuchColorException {
+	void test_executeDisplayAsCode() {
 		final AbstractEntityDiagram diagram = newDiagram();
 		final BlocLines lines = BlocLines.singleString("package \"Hello\" as uid {");
 
@@ -173,7 +172,7 @@ public class CommandPackageTest {
 	}
 
 	@Test
-	void test_executeCodeAsDisplayWithVisibility() throws NoSuchColorException {
+	void test_executeCodeAsDisplayWithVisibility() {
 		final AbstractEntityDiagram diagram = newDiagram();
 		final BlocLines lines = BlocLines.singleString("+package uid as \"Hello\" {");
 
@@ -188,7 +187,7 @@ public class CommandPackageTest {
 	}
 
 	@Test
-	void test_executeDisplayAsCodeWithVisibility() throws NoSuchColorException {
+	void test_executeDisplayAsCodeWithVisibility() {
 		final AbstractEntityDiagram diagram = newDiagram();
 		final BlocLines lines = BlocLines.singleString("+package \"Hello\" as uid {");
 
@@ -208,7 +207,7 @@ public class CommandPackageTest {
 	 * both individually parseable.
 	 */
 	@Test
-	void test_bothOrderingsWithVisibilityProduceEquivalentEntities() throws NoSuchColorException {
+	void test_bothOrderingsWithVisibilityProduceEquivalentEntities() {
 		final AbstractEntityDiagram diagramA = newDiagram();
 		command.execute(diagramA, BlocLines.singleString("+package uid as \"Hello\" {"), ParserPass.ONE);
 		final Entity a = diagramA.getCurrentGroup();
@@ -225,7 +224,7 @@ public class CommandPackageTest {
 	}
 
 	@Test
-	void test_executeCodeOnlyNoDisplay() throws NoSuchColorException {
+	void test_executeCodeOnlyNoDisplay() {
 		final AbstractEntityDiagram diagram = newDiagram();
 		final BlocLines lines = BlocLines.singleString("package uid {");
 

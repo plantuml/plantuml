@@ -41,7 +41,6 @@ import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
 import net.sourceforge.plantuml.klimt.color.Colors;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexOr;
@@ -63,7 +62,7 @@ abstract class CommandChangeState extends SingleLineCommand2<TimingDiagram> {
 	}
 
 	protected CommandExecutionResult addState(TimingDiagram diagram, RegexResult arg, final Player player,
-			final TimeTick now) throws NoSuchColorException {
+			final TimeTick now) {
 		final String stateError = player.cannotSetState();
 		if (stateError != null)
 			return CommandExecutionResult.error(stateError);

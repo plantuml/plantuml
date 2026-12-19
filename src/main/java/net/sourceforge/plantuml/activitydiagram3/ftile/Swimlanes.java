@@ -64,7 +64,6 @@ import net.sourceforge.plantuml.klimt.UShape;
 import net.sourceforge.plantuml.klimt.UTranslate;
 import net.sourceforge.plantuml.klimt.color.ColorType;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.compress.CompressionMode;
 import net.sourceforge.plantuml.klimt.compress.SlotFinder;
 import net.sourceforge.plantuml.klimt.creole.Display;
@@ -224,43 +223,35 @@ public class Swimlanes implements TextBlock, Styleable {
 		if (sizeComputed == false) {
 			sizeComputed = true;
 			if (swimlanes().size() > 1) {
-				try {
-					final SlotFinder ug = SlotFinder.create(CompressionMode.ON_Y, stringBounder);
-					final TextBlock full = root.createFtile(getFtileFactory(stringBounder));
-					computeSizeInternal(ug, full);
-				} catch (NoSuchColorException e) {
-					e.printStackTrace();
-				}
+				final SlotFinder ug = SlotFinder.create(CompressionMode.ON_Y, stringBounder);
+				final TextBlock full = root.createFtile(getFtileFactory(stringBounder));
+				computeSizeInternal(ug, full);
 			}
 		}
 	}
 
 	public final void drawU(UGraphic ug) {
-		try {
-			ensureSizeComputed(ug.getStringBounder());
+		ensureSizeComputed(ug.getStringBounder());
 
-			if (Gtile.USE_GTILE) {
-				drawGtile(ug);
-				return;
-			}
+		if (Gtile.USE_GTILE) {
+			drawGtile(ug);
+			return;
+		}
 
-			TextBlock full = root.createFtile(getFtileFactory(ug.getStringBounder()));
-			final Style style = skinParam.getCurrentStyleBuilder().getMergedStyle(
-					StyleQueries.ACTIVITYDIAG_GOTO);
-			final HColor gotoColor = style.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());
-			final boolean isDebug = Boolean.parseBoolean(skinParam.options().getValue(OptionKey.DEBUG));
+		TextBlock full = root.createFtile(getFtileFactory(ug.getStringBounder()));
+		final Style style = skinParam.getCurrentStyleBuilder().getMergedStyle(
+				StyleQueries.ACTIVITYDIAG_GOTO);
+		final HColor gotoColor = style.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());
+		final boolean isDebug = Boolean.parseBoolean(skinParam.options().getValue(OptionKey.DEBUG));
 
-			ug = new UGraphicForSnake(ug);
-			if (swimlanes().size() > 1) {
-				drawWhenSwimlanes(ug, full);
-			} else {
-				// BUG42
-				full = new TextBlockInterceptorUDrawable(full, gotoColor, isDebug);
-				full.drawU(ug);
-				ug.flushUg();
-			}
-		} catch (NoSuchColorException e) {
-			e.printStackTrace();
+		ug = new UGraphicForSnake(ug);
+		if (swimlanes().size() > 1) {
+			drawWhenSwimlanes(ug, full);
+		} else {
+			// BUG42
+			full = new TextBlockInterceptorUDrawable(full, gotoColor, isDebug);
+			full.drawU(ug);
+			ug.flushUg();
 		}
 	}
 

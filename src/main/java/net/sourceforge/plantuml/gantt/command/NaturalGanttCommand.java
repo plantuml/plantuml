@@ -53,7 +53,6 @@ import net.sourceforge.plantuml.gantt.GanttDiagram;
 import net.sourceforge.plantuml.gantt.lang.Subject;
 import net.sourceforge.plantuml.gantt.ulang.VerbPhraseAction;
 import net.sourceforge.plantuml.gantt.ulang.VerbPhraseMatcher;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.regex.FirstTokens;
 import net.sourceforge.plantuml.utils.BlocLines;
 
@@ -72,8 +71,7 @@ public class NaturalGanttCommand implements Command<GanttDiagram> {
 	}
 
 	@Override
-	public CommandExecutionResult execute(GanttDiagram diagram, BlocLines lines, ParserPass currentPass)
-			throws NoSuchColorException {
+	public CommandExecutionResult execute(GanttDiagram diagram, BlocLines lines, ParserPass currentPass) {
 
 		final TextNavigator tn = TextNavigator.build(lines.getFirst().getString());
 		VerbPhraseAction.skipSpaces(tn);

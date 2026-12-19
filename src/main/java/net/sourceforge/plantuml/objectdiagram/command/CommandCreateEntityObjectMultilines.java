@@ -52,7 +52,6 @@ import net.sourceforge.plantuml.command.Trim;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.CreoleMode;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.FontParam;
@@ -137,7 +136,7 @@ public class CommandCreateEntityObjectMultilines extends CommandMultilines2<Abst
 
 	@Override
 	protected CommandExecutionResult executeNow(AbstractClassOrObjectDiagram diagram, BlocLines lines,
-			ParserPass currentPass) throws NoSuchColorException {
+			ParserPass currentPass) {
 		lines = lines.trim().removeEmptyLines();
 		final RegexResult line0 = getStartingPattern().matcher(lines.getFirst().getTrimmed().getString());
 		final Entity entity = executeArg0(lines.getLocation(), diagram, line0);
@@ -172,8 +171,7 @@ public class CommandCreateEntityObjectMultilines extends CommandMultilines2<Abst
 		return CommandExecutionResult.ok();
 	}
 
-	private Entity executeArg0(LineLocation location, AbstractClassOrObjectDiagram diagram, RegexResult line0)
-			throws NoSuchColorException {
+	private Entity executeArg0(LineLocation location, AbstractClassOrObjectDiagram diagram, RegexResult line0) {
 		final String idShort = diagram.cleanId(line0.getLazzy("CODE", 0));
 		final Quark<Entity> quark = diagram.quarkInContext(true, idShort);
 

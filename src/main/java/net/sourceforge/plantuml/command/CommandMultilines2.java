@@ -39,7 +39,6 @@ import java.util.Collection;
 
 import net.sourceforge.plantuml.Lazy;
 import net.sourceforge.plantuml.core.Diagram;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.regex.FirstTokens;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.Matcher2;
@@ -116,11 +115,7 @@ public abstract class CommandMultilines2<S extends Diagram> implements Command<S
 		if (syntaxWithFinalBracket())
 			lines = lines.eventuallyMoveBracket();
 
-		try {
-			return executeNow(system, lines, currentPass);
-		} catch (NoSuchColorException e) {
-			return CommandExecutionResult.badColor();
-		}
+		return executeNow(system, lines, currentPass);
 	}
 
 	@Override
@@ -134,8 +129,7 @@ public abstract class CommandMultilines2<S extends Diagram> implements Command<S
 
 	abstract protected String explainNow(BlocLines lines);
 
-	protected abstract CommandExecutionResult executeNow(S system, BlocLines lines, ParserPass currentPass)
-			throws NoSuchColorException;
+	protected abstract CommandExecutionResult executeNow(S system, BlocLines lines, ParserPass currentPass);
 
 	protected CommandControl finalVerification(BlocLines lines) {
 		return CommandControl.OK;

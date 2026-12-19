@@ -42,7 +42,6 @@ import net.sourceforge.plantuml.activitydiagram3.ftile.Swimlane;
 import net.sourceforge.plantuml.activitydiagram3.gtile.Gtile;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.klimt.color.Colors;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.sequencediagram.NotePosition;
@@ -52,7 +51,7 @@ import net.sourceforge.plantuml.style.ISkinParam;
 
 public interface Instruction extends Swimable {
 
-	public Ftile createFtile(FtileFactory factory) throws NoSuchColorException;
+	public Ftile createFtile(FtileFactory factory);
 
 	public Gtile createGtile(ISkinParam skinParam, StringBounder stringBounder);
 

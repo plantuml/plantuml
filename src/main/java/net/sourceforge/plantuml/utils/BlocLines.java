@@ -46,7 +46,6 @@ import java.util.List;
 import net.sourceforge.plantuml.command.MultilinesStrategy;
 import net.sourceforge.plantuml.jaws.Jaws;
 import net.sourceforge.plantuml.jaws.JawsStrange;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.security.SFile;
 import net.sourceforge.plantuml.text.BackSlash;
@@ -120,7 +119,7 @@ public class BlocLines implements Iterable<StringLocated> {
 		this.lines = MyCollections.unmodifiableList(lines);
 	}
 
-	public Display toDisplay() throws NoSuchColorException {
+	public Display toDisplay() {
 		if (Jaws.TRACE)
 			System.err.println("BlocLines::toDisplay " + lines);
 		return Display.createFoo(lines);

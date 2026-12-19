@@ -50,7 +50,6 @@ import net.sourceforge.plantuml.decoration.LinkType;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
 import net.sourceforge.plantuml.klimt.color.Colors;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.plasma.Quark;
 import net.sourceforge.plantuml.regex.FirstTokens;
@@ -97,8 +96,8 @@ public class CommandSimpleSubclass extends SingleLineCommand2<ChenEerDiagram> {
 
 
 	@Override
-	protected CommandExecutionResult executeArg(ChenEerDiagram diagram, LineLocation location, RegexResult arg, ParserPass currentPass)
-			throws NoSuchColorException {
+	protected CommandExecutionResult executeArg(ChenEerDiagram diagram, LineLocation location, RegexResult arg,
+			ParserPass currentPass) {
 		String name1 = diagram.cleanId(arg.get("NAME1", 0));
 		String name2 = diagram.cleanId(arg.get("NAME2", 0));
 		final boolean isDouble = arg.get("PARTICIPATION", 0).equals("=");

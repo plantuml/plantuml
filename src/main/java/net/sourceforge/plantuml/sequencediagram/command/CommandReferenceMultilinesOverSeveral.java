@@ -45,7 +45,6 @@ import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.CommandMultilines;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.regex.Pattern2;
 import net.sourceforge.plantuml.regex.RegexConcat;
@@ -124,15 +123,15 @@ public class CommandReferenceMultilinesOverSeveral extends CommandMultilines<Seq
 		return sb.toString();
 	}
 
-	public CommandExecutionResult execute(final SequenceDiagram diagram, BlocLines lines, ParserPass currentPass)
-			throws NoSuchColorException {
+	public CommandExecutionResult execute(final SequenceDiagram diagram, BlocLines lines, ParserPass currentPass) {
 		final String firstLine = lines.getFirst().getTrimmed().getString();
 		final RegexResult arg = REGEX_CONCAT.matcher(firstLine);
 		if (arg == null)
 			return CommandExecutionResult.error("Cannot parse line " + firstLine);
 
 		final String s1 = arg.get("REF", 0);
-		final HColor backColorElement = s1 == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s1);
+		final HColor backColorElement = s1 == null ? null
+				: diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s1);
 		if (s1 != null && backColorElement == null)
 			return CommandExecutionResult.badColor();
 		// final HtmlColor backColorGeneral =

@@ -52,7 +52,6 @@ import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.ProtectedCommand;
 import net.sourceforge.plantuml.klimt.color.ColorMapper;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
 import net.sourceforge.plantuml.klimt.geom.VerticalAlignment;
@@ -172,11 +171,7 @@ public abstract class AbstractDiagram implements Diagram {
 
 	public CommandExecutionResult executeCommand(Command cmd, BlocLines lines, ParserPass currentPass) {
 		cmd = new ProtectedCommand(cmd);
-		try {
-			return cmd.execute(this, lines, currentPass);
-		} catch (NoSuchColorException e) {
-			return CommandExecutionResult.badColor();
-		}
+		return cmd.execute(this, lines, currentPass);
 	}
 
 	public String explain(Command cmd, BlocLines lines) {

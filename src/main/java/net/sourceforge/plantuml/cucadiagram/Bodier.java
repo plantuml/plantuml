@@ -38,7 +38,6 @@ package net.sourceforge.plantuml.cucadiagram;
 import java.util.List;
 
 import net.sourceforge.plantuml.abel.Entity;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
@@ -54,7 +53,7 @@ public interface Bodier {
 
 	public Display getMethodsToDisplay();
 
-	public boolean addFieldOrMethod(String s) throws NoSuchColorException;
+	public boolean addFieldOrMethod(String s);
 
 	public TextBlock getBody(ISkinParam skinParam, boolean showMethods, boolean showFields, Stereotype stereotype,
 			Style style, FontConfiguration fontConfiguration);

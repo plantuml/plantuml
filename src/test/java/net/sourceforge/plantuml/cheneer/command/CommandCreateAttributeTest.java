@@ -18,7 +18,6 @@ import net.sourceforge.plantuml.command.Command;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.core.UmlSource;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexResult;
@@ -91,7 +90,7 @@ public class CommandCreateAttributeTest {
 	}
 
 	@Test
-	void test_execute() throws NoSuchColorException {
+	void test_execute() {
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E {"), ParserPass.ONE);
 
 		BlocLines lines = BlocLines.singleString("\"Attribute\" as attr<<stereo>>");
@@ -115,7 +114,7 @@ public class CommandCreateAttributeTest {
 	}
 
 	@Test
-	void test_executeNested() throws NoSuchColorException {
+	void test_executeNested() {
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E {"), ParserPass.ONE);
 
 		CommandExecutionResult result1 = command.execute(diagram, BlocLines.singleString("attr1{"), ParserPass.ONE);
@@ -147,7 +146,7 @@ public class CommandCreateAttributeTest {
 	}
 
 	@Test
-	void test_executeNonNested() throws NoSuchColorException {
+	void test_executeNonNested() {
 		new CommandCreateEntity().execute(diagram, BlocLines.singleString("entity E {"), ParserPass.ONE);
 
 		CommandExecutionResult result1 = command.execute(diagram, BlocLines.singleString("attr1"), ParserPass.ONE);

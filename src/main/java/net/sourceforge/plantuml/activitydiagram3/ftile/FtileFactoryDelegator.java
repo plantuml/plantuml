@@ -48,7 +48,6 @@ import net.sourceforge.plantuml.decoration.Rainbow;
 import net.sourceforge.plantuml.decoration.symbol.USymbol;
 import net.sourceforge.plantuml.klimt.color.Colors;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.CreoleMode;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
@@ -179,7 +178,7 @@ public class FtileFactoryDelegator implements FtileFactory {
 	public Ftile repeat(Stereogroup stereotype, Stereogroup stereotype2, BoxStyle boxStyleIn, Swimlane swimlane,
 			Swimlane swimlaneOut, Display startLabel, Ftile repeat, Display test, Display yes, Display out,
 			Ftile backward, boolean noOut, LinkRendering incoming1, LinkRendering incoming2,
-			StyleBuilder currentStyleBuilder) throws NoSuchColorException {
+			StyleBuilder currentStyleBuilder) {
 		return factory.repeat(stereotype, stereotype2, boxStyleIn, swimlane, swimlaneOut, startLabel, repeat, test, yes,
 				out, backward, noOut, incoming1, incoming2, currentStyleBuilder);
 	}
@@ -187,7 +186,7 @@ public class FtileFactoryDelegator implements FtileFactory {
 	@Override
 	public Ftile createWhile(LinkRendering outColor, Swimlane swimlane, Ftile whileBlock, Display test, Display yes,
 			HColor color, Instruction specialOut, Ftile back, LinkRendering incoming1, LinkRendering incoming2,
-			StyleBuilder styleBuilder) throws NoSuchColorException {
+			StyleBuilder styleBuilder) {
 		return factory.createWhile(outColor, swimlane, whileBlock, test, yes, color, specialOut, back, incoming1,
 				incoming2, styleBuilder);
 	}

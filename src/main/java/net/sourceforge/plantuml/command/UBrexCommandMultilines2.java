@@ -40,7 +40,6 @@ import com.plantuml.ubrex.UnicodeBracketedExpression;
 
 import net.sourceforge.plantuml.Lazy;
 import net.sourceforge.plantuml.core.Diagram;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.text.StringLocated;
 import net.sourceforge.plantuml.utils.BlocLines;
@@ -122,15 +121,10 @@ public abstract class UBrexCommandMultilines2<S extends Diagram> implements Comm
 		if (syntaxWithFinalBracket())
 			lines = lines.eventuallyMoveBracket();
 
-		try {
-			return executeNow(system, lines, currentPass);
-		} catch (NoSuchColorException e) {
-			return CommandExecutionResult.badColor();
-		}
+		return executeNow(system, lines, currentPass);
 	}
 
-	protected abstract CommandExecutionResult executeNow(S system, BlocLines lines, ParserPass currentPass)
-			throws NoSuchColorException;
+	protected abstract CommandExecutionResult executeNow(S system, BlocLines lines, ParserPass currentPass);
 
 	protected CommandControl finalVerification(BlocLines lines) {
 		return CommandControl.OK;

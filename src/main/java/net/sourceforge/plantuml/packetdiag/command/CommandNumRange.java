@@ -43,7 +43,6 @@ import java.util.Optional;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.nwdiag.NwDiagram;
 import net.sourceforge.plantuml.packetdiag.PacketDiagram;
 import net.sourceforge.plantuml.regex.IRegex;
@@ -115,7 +114,8 @@ public class CommandNumRange extends SingleLineCommand2<PacketDiagram> {
 	}
 
 	@Override
-	protected CommandExecutionResult executeArg(PacketDiagram system, LineLocation location, RegexResult arg, ParserPass currentPass) throws NoSuchColorException {
+	protected CommandExecutionResult executeArg(PacketDiagram system, LineLocation location, RegexResult arg,
+			ParserPass currentPass) {
 		String r1 = arg.get("RANGE_UNIT", 0);
 		String r2 = arg.get("RANGE", 0);
 		String r3 = arg.get("RANGE", 1);

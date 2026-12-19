@@ -58,7 +58,6 @@ import net.sourceforge.plantuml.decoration.LinkType;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
 import net.sourceforge.plantuml.klimt.color.Colors;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.plasma.Quark;
 import net.sourceforge.plantuml.regex.Pattern2;
@@ -186,7 +185,7 @@ public final class CommandFactoryTipOnEntity implements SingleMultiFactoryComman
 
 			@Override
 			protected CommandExecutionResult executeNow(final AbstractEntityDiagram system, BlocLines lines,
-					ParserPass currentPass) throws NoSuchColorException {
+					ParserPass currentPass) {
 				// StringUtils.trim(lines, false);
 				final RegexResult line0 = getStartingPattern().matcher(lines.getFirst().getTrimmed().getString());
 				lines = lines.subExtract(1, 1).expandsNewline(false);
@@ -206,7 +205,7 @@ public final class CommandFactoryTipOnEntity implements SingleMultiFactoryComman
 	}
 
 	private CommandExecutionResult executeInternal(LineLocation location, RegexResult line0,
-			AbstractEntityDiagram diagram, Url url, Display display) throws NoSuchColorException {
+			AbstractEntityDiagram diagram, Url url, Display display) {
 
 		final String pos = line0.get("POSITION", 0);
 

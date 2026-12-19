@@ -39,7 +39,6 @@ import java.util.Arrays;
 import java.util.Collection;
 
 import net.sourceforge.plantuml.TitledDiagram;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.FontParam;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
@@ -88,8 +87,7 @@ public class CommandMultilinesHeader extends CommandMultilines<TitledDiagram> {
 		return sb.toString();
 	}
 
-	public CommandExecutionResult execute(final TitledDiagram diagram, BlocLines lines, ParserPass currentPass)
-			throws NoSuchColorException {
+	public CommandExecutionResult execute(final TitledDiagram diagram, BlocLines lines, ParserPass currentPass) {
 		final LineLocation location = lines.getLocation();
 		lines = lines.trim();
 		final Matcher2 m = getStartingPattern().matcher(lines.getFirst().getTrimmed().getString(), 0);
