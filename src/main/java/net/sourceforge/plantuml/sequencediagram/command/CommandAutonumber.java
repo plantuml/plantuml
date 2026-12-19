@@ -111,13 +111,21 @@ public class CommandAutonumber extends SingleLineCommand2<SequenceDiagram> {
 		final String arg0 = arg.get("START", 0);
 		// System.err.println("arg0=" + arg0);
 		if (arg0 != null) {
-			start = DottedNumber.create(arg0);
+			try {
+				start = DottedNumber.create(arg0);
+			} catch (NumberFormatException e) {
+				return CommandExecutionResult.error("Number too large: " + arg0);
+			}
 		}
 		// System.err.println("start=" + start);
 		int inc = 1;
 		final String arg1 = arg.get("STEP", 0);
 		if (arg1 != null) {
-			inc = Integer.parseInt(arg1);
+			try {
+				inc = Integer.parseInt(arg1);
+			} catch (NumberFormatException e) {
+				return CommandExecutionResult.error("Number too large: " + arg1);
+			}
 		}
 
 		final String arg2 = arg.get("FORMAT", 0);

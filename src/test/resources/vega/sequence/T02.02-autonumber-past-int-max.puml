@@ -1,0 +1,11 @@
+---
+output: debug
+expected-debug:
+  contains: 2147483648
+  not-contains: -2147483648
+---
+@startuml
+autonumber 2147483647
+Alice -> Bob : first
+Bob -> Alice : second
+@enduml
