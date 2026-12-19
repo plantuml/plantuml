@@ -40,7 +40,6 @@ import java.util.Collections;
 
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.color.NoSuchColorRuntimeException;
 import net.sourceforge.plantuml.klimt.creole.legacy.StripeSimple;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
@@ -96,20 +95,18 @@ public class CommandCreoleColorAndSizeChange implements Command {
 		if (m.group(2) != null)
 			fc2 = fc2.changeSize(Integer.parseInt(m.group(2)));
 
-		try {
-			if (m.group(3) != null) {
-				final String s = m.group(3);
-				final HColor color = HColorSet.instance().getColor(s);
-				fc2 = fc2.changeColorIncludingHyperlink(color);
-			}
-
-			stripe.setActualFontConfiguration(fc2);
-			stripe.analyzeAndAdd(m.group(4));
-			stripe.setActualFontConfiguration(fc1);
-			return m.group(1).length();
-		} catch (NoSuchColorException e) {
-			throw new NoSuchColorRuntimeException();
+		if (m.group(3) != null) {
+			final String s = m.group(3);
+			final HColor color = HColorSet.instance().getColorOrNull(s);
+			if (color == null)
+				throw new NoSuchColorRuntimeException();
+			fc2 = fc2.changeColorIncludingHyperlink(color);
 		}
+
+		stripe.setActualFontConfiguration(fc2);
+		stripe.analyzeAndAdd(m.group(4));
+		stripe.setActualFontConfiguration(fc1);
+		return m.group(1).length();
 	}
 
 }

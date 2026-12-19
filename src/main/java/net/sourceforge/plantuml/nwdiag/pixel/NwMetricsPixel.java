@@ -44,7 +44,6 @@ import net.sourceforge.plantuml.decoration.symbol.USymbols;
 import net.sourceforge.plantuml.klimt.Fashion;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
@@ -107,11 +106,7 @@ public final class NwMetricsPixel implements NwMetrics {
 	HColor getColor(String color) {
 		if (color == null)
 			return null;
-		try {
-			return getColorSet().getColor(color);
-		} catch (NoSuchColorException e) {
-			return null;
-		}
+		return getColorSet().getColorOrNull(color);
 	}
 
 	private TextBlock text(Display display, SName name, HorizontalAlignment alignment) {

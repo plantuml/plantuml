@@ -40,7 +40,6 @@ import java.util.Set;
 
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.text.StringLocated;
 import net.sourceforge.plantuml.tim.EaterException;
 import net.sourceforge.plantuml.tim.TContext;
@@ -66,11 +65,10 @@ public class IsLight extends SimpleReturnFunction {
 	public TValue executeReturnFunction(TContext context, TMemory memory, StringLocated location, List<TValue> values,
 			Map<String, TValue> named) throws EaterException {
 		final String colorString = values.get(0).toString();
-		try {
-			final HColor color = HColorSet.instance().getColor(colorString);
-			return TValue.fromBoolean(!color.isDark());
-		} catch (NoSuchColorException e) {
+		final HColor color = HColorSet.instance().getColorOrNull(colorString);
+		if (color == null)
 			throw new EaterException("No such color", location);
-		}
+
+		return TValue.fromBoolean(!color.isDark());
 	}
 }

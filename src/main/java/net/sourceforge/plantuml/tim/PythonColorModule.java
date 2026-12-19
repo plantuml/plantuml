@@ -39,7 +39,6 @@ import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
 import net.sourceforge.plantuml.klimt.color.HColors;
 import net.sourceforge.plantuml.klimt.color.HSLColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import sanskrit.Builtin;
 import sanskrit.PyModule;
 
@@ -107,11 +106,10 @@ final class PythonColorModule {
 	private static HColor color(String function, Object value) {
 		if (value instanceof String == false)
 			throw Builtin.typeError(function + "() colour must be str");
-		try {
-			return HColorSet.instance().getColor((String) value);
-		} catch (NoSuchColorException e) {
+		final HColor result = HColorSet.instance().getColorOrNull((String) value);
+		if (result == null)
 			throw Builtin.valueError("No such color");
-		}
+		return result;
 	}
 
 	private static int integer(String function, Object value) {

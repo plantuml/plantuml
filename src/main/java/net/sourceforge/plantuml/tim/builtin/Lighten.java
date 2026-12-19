@@ -40,7 +40,6 @@ import java.util.Set;
 
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.text.StringLocated;
 import net.sourceforge.plantuml.tim.EaterException;
 import net.sourceforge.plantuml.tim.TContext;
@@ -67,12 +66,11 @@ public class Lighten extends SimpleReturnFunction {
 			Map<String, TValue> named) throws EaterException {
 		final String colorString = values.get(0).toString();
 		final int ratio = values.get(1).toInt();
-		try {
-			HColor color = HColorSet.instance().getColor(colorString);
-			color = color.lighten(ratio);
-			return TValue.fromString(color.asString());
-		} catch (NoSuchColorException e) {
+		HColor color = HColorSet.instance().getColorOrNull(colorString);
+		if (color == null)
 			throw new EaterException("No such color", location);
-		}
+
+		color = color.lighten(ratio);
+		return TValue.fromString(color.asString());
 	}
 }

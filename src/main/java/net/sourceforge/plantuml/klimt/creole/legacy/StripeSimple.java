@@ -43,7 +43,6 @@ import net.sourceforge.plantuml.emoji.Emoji;
 import net.sourceforge.plantuml.jaws.Jaws;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColors;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.CreoleContext;
 import net.sourceforge.plantuml.klimt.creole.CreoleHorizontalLine;
 import net.sourceforge.plantuml.klimt.creole.CreoleMode;
@@ -254,11 +253,7 @@ public class StripeSimple implements Stripe {
 		else if (forcedColor.equals("#0") || forcedColor.equals("#000") || forcedColor.equals("#black"))
 			col = fontConfiguration.getColor();
 		else
-			try {
-				col = skinParam.getIHtmlColorSet().getColor(forcedColor);
-			} catch (NoSuchColorException e) {
-				col = null;
-			}
+			col = skinParam.getIHtmlColorSet().getColorOrNull(forcedColor);
 
 		atoms.add(new AtomEmoji(emoji, scale, fontConfiguration.getSize2D(), col));
 	}

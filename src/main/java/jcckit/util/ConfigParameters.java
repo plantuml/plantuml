@@ -23,7 +23,6 @@ import java.util.StringTokenizer;
 
 import net.sourceforge.plantuml.klimt.color.ColorMapper;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 
 
 /**
@@ -304,11 +303,7 @@ public class ConfigParameters {
 static private HColorSet colors = HColorSet.instance();
 private Color decodeInternal(String value) {
 	if (value!=null) {
-		  try {
-			return colors.getColor(value).toColor(ColorMapper.IDENTITY).toAwtColor();
-		} catch (NoSuchColorException e) {
-			return Color.WHITE;
-		}
+		return colors.getColorOrWhite(value).toColor(ColorMapper.IDENTITY).toAwtColor();
 	}
 	return Color.decode(value);
 }

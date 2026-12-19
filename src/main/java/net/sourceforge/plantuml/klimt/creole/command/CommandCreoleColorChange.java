@@ -40,8 +40,6 @@ import java.util.Collections;
 
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorRuntimeException;
 import net.sourceforge.plantuml.klimt.creole.legacy.StripeSimple;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.regex.Matcher2;
@@ -83,22 +81,18 @@ public class CommandCreoleColorChange implements Command {
 	}
 
 	@Override
-	public int executeAndAdvance(ISkinSimple skinSimple, String line, int pos, StripeSimple stripe)
-			throws NoSuchColorRuntimeException {
+	public int executeAndAdvance(ISkinSimple skinSimple, String line, int pos, StripeSimple stripe) {
 		final Matcher2 m = mypattern.matcher(line, pos);
 		if (m.find() == false)
 			throw new IllegalStateException();
 
 		final FontConfiguration fc1 = stripe.getActualFontConfiguration();
 		final String s = m.group(2);
-		try {
-			final HColor color = HColorSet.instance().getColor(s);
-			final FontConfiguration fc2 = fc1.changeColorIncludingHyperlink(color);
-			stripe.setActualFontConfiguration(fc2);
-		} catch (NoSuchColorException e) {
-			// Too late for parsing error
-			// So we just ignore
-		}
+		final HColor color = HColorSet.instance().getColorOrNull(s);
+		// An unknown color is found too late to be a parsing error: it is just ignored
+		if (color != null)
+			stripe.setActualFontConfiguration(fc1.changeColorIncludingHyperlink(color));
+
 		stripe.analyzeAndAdd(m.group(3));
 		stripe.setActualFontConfiguration(fc1);
 		return m.group(1).length();

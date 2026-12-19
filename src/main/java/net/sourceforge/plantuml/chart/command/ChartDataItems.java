@@ -40,7 +40,6 @@ import java.util.List;
 import net.sourceforge.plantuml.chart.ChartSeries;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 
 /**
  * The data of a pie or a radar, written between brackets.
@@ -141,11 +140,9 @@ final class ChartDataItems {
 		if (sharp >= 0) {
 			final String colorName = item.substring(sharp).trim();
 			item = item.substring(0, sharp).trim();
-			try {
-				color = colorSet.getColor(colorName);
-			} catch (NoSuchColorException e) {
+			color = colorSet.getColorOrNull(colorName);
+			if (color == null)
 				return "Unknown color " + colorName;
-			}
 			hasColor = true;
 		}
 

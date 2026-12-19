@@ -217,7 +217,7 @@ public class LineRenderer {
 	private void drawLabel(UGraphic ug, double value, double x, double y) {
 		try {
 			final UFont font = UFontFactory.sansSerif(10).withFontFace(UFontFace.bold());
-			final HColor labelColor = skinParam.getIHtmlColorSet().getColor("#000000");
+			final HColor labelColor = skinParam.getIHtmlColorSet().getColorOrNull("#000000");
 			final FontConfiguration fontConfig = FontConfiguration.create(font, labelColor, labelColor, null);
 			final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), formatValue(value))
 					.create(fontConfig, HorizontalAlignment.CENTER, skinParam);

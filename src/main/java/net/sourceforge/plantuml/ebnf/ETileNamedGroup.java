@@ -38,7 +38,6 @@ package net.sourceforge.plantuml.ebnf;
 import net.sourceforge.plantuml.klimt.UTranslate;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
@@ -92,16 +91,12 @@ public class ETileNamedGroup extends ETile {
 		final StringBounder stringBounder = ug.getStringBounder();
 		final XDimension2D dim = calculateDimension(stringBounder);
 
-		try {
-			final HColor background = colorSet.getColor("#E8E8FF");
-			final UGraphic ugBack = ug.apply(background).apply(background.bg());
-			ugBack.draw(URectangle.build(dim));
-			final XDimension2D dimText = stringBounder.calculateDimension(fc.getFont(), groupName.getText());
-			ugBack.apply(UTranslate.dy(-dimText.getHeight())).draw(URectangle.build(dimText.delta(10, 0)));
+		final HColor background = colorSet.getColorOrNull("#E8E8FF");
+		final UGraphic ugBack = ug.apply(background).apply(background.bg());
+		ugBack.draw(URectangle.build(dim));
+		final XDimension2D dimText = stringBounder.calculateDimension(fc.getFont(), groupName.getText());
+		ugBack.apply(UTranslate.dy(-dimText.getHeight())).draw(URectangle.build(dimText.delta(10, 0)));
 
-		} catch (NoSuchColorException e) {
-			e.printStackTrace();
-		}
 		final double linePos = getH1(stringBounder);
 		drawHline(ug, linePos, 0, deltax);
 		drawHline(ug, linePos, dim.getWidth() - deltax, dim.getWidth());

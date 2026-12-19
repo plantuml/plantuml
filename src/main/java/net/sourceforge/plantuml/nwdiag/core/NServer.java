@@ -45,7 +45,6 @@ import net.sourceforge.plantuml.jaws.Jaws;
 import net.sourceforge.plantuml.jaws.JawsStrange;
 import net.sourceforge.plantuml.klimt.Fashion;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
@@ -166,12 +165,11 @@ public class NServer {
 		final StyleBuilder styleBuilder = skinParam.getCurrentStyleBuilder();
 		Fashion symbolContext = styleBuilder.getMergedStyle(getStyleDefinition(SName.server))
 				.getSymbolContext(skinParam.getIHtmlColorSet());
-		if (backcolor != null)
-			try {
-				final HColor back = skinParam.getIHtmlColorSet().getColor(backcolor);
+		if (backcolor != null) {
+			final HColor back = skinParam.getIHtmlColorSet().getColorOrNull(backcolor);
+			if (back != null)
 				symbolContext = symbolContext.withBackColor(back);
-			} catch (NoSuchColorException e) {
-			}
+		}
 
 		final TextBlock desc = toTextBlock(SName.server, getDescription());
 		final TextBlock box = getShape().asSmall(TextBlockUtils.empty(0, 0), desc, TextBlockUtils.empty(0, 0),

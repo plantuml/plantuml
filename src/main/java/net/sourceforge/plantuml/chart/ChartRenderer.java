@@ -40,7 +40,6 @@ import java.util.Locale;
 import net.sourceforge.plantuml.klimt.UStroke;
 import net.sourceforge.plantuml.klimt.UTranslate;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.HColors;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
@@ -476,12 +475,7 @@ public class ChartRenderer {
 		final FontConfiguration fontConfig = FontConfiguration.create(font, fontColor, fontColor, null);
 
 		// Calculate grid line color (lighter than axis color)
-		HColor gridColor = lineColor;
-		try {
-			gridColor = skinParam.getIHtmlColorSet().getColor("#D0D0D0");
-		} catch (Exception e) {
-			// Use default line color
-		}
+		final HColor gridColor = skinParam.getIHtmlColorSet().getColorOrNull("#D0D0D0");
 
 		// Use automatic ticks (similar to vertical Y-axis logic)
 		for (ChartTicks.Tick tick : ChartTicks.horizontalValueTicks(axis)) {
@@ -528,13 +522,8 @@ public class ChartRenderer {
 		// Extract grid properties
 		HColor gridColor = gridStyle.value(PName.LineColor)
 			.asColor(skinParam.getIHtmlColorSet());
-		if (gridColor == null) {
-			try {
-				gridColor = skinParam.getIHtmlColorSet().getColor("#D0D0D0");
-			} catch (Exception e) {
-				gridColor = lineColor;
-			}
-		}
+		if (gridColor == null)
+			gridColor = skinParam.getIHtmlColorSet().getColorOrNull("#D0D0D0");
 		final double gridThickness = gridStyle.value(PName.LineThickness).asDouble();
 		final UStroke gridStroke = UStroke.withThickness(gridThickness);
 
@@ -758,11 +747,7 @@ public class ChartRenderer {
 	static HColor getDefaultColor(ISkinParam skinParam, int index) {
 		final String[] defaultColors = { "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b",
 				"#e377c2", "#7f7f7f", "#bcbd22", "#17becf" };
-		try {
-			return skinParam.getIHtmlColorSet().getColor(defaultColors[index % defaultColors.length]);
-		} catch (Exception e) {
-			return null;
-		}
+		return skinParam.getIHtmlColorSet().getColorOrNull(defaultColors[index % defaultColors.length]);
 	}
 
 	// The style of a series: its element style, overridden by the style of its stereotype
@@ -1105,12 +1090,7 @@ public class ChartRenderer {
 			.asColor(skinParam.getIHtmlColorSet());
 		if (arrowColor == null) {
 			// Fallback to black
-			arrowColor = HColors.BLACK;
-			try {
-				arrowColor = skinParam.getIHtmlColorSet().getColor("#000000");
-			} catch (Exception e) {
-				arrowColor = lineColor;
-			}
+			arrowColor = skinParam.getIHtmlColorSet().getColorOrNull("#000000");
 		}
 
 		// Extract arrow line thickness
