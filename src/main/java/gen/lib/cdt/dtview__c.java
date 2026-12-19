@@ -61,7 +61,6 @@ import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.Macro._DTCMP;
 import static smetana.core.Macro._DTKEY;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -88,7 +87,6 @@ public static CFunction dtvsearch = new CFunctionAbstract("dtvsearch") {
 @Original(version="2.38.0", path="lib/cdt/dtview.c", name="dtvsearch", key="6spidg45w8teb64726drdswaa", definition="static void* dtvsearch(Dt_t* dt, register void* obj, register int type)")
 public static __ptr__ dtvsearch(Globals zz, ST_dt_s dt, __ptr__ obj, int type) {
 ENTERING("6spidg45w8teb64726drdswaa","dtvsearch");
-try {
 	ST_dt_s		d, p;
 	__ptr__		o=null, n, ok, nk;
 	int		cmp, sz; FieldOffset lk, ky;
@@ -176,9 +174,6 @@ UNSUPPORTED("flupwh3kosf3fkhkxllllt1"); // 	}
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("6spidg45w8teb64726drdswaa","dtvsearch");
-}
 }
 
 
@@ -189,7 +184,6 @@ LEAVING("6spidg45w8teb64726drdswaa","dtvsearch");
 @Original(version="2.38.0", path="lib/cdt/dtview.c", name="dtview", key="dfryioch2xz35w8nq6lxbk5kh", definition="Dt_t* dtview(register Dt_t* dt, register Dt_t* view)")
 public static ST_dt_s dtview(ST_dt_s dt, ST_dt_s view) {
 ENTERING("dfryioch2xz35w8nq6lxbk5kh","dtview");
-try {
 	ST_dt_s	d;
 	
 	UNFLATTEN(dt);
@@ -223,9 +217,6 @@ try {
 	
 	
 	return view;
-} finally {
-LEAVING("dfryioch2xz35w8nq6lxbk5kh","dtview");
-}
 }
 
 

@@ -51,7 +51,6 @@ import static smetana.core.Macro.DT_OSET;
 import static smetana.core.Macro.DT_SET;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -71,7 +70,6 @@ public class dtrestore__c {
 @Original(version="2.38.0", path="lib/cdt/dtrestore.c", name="dtrestore", key="8dfut8799tvg4tjvn2yz48d7h", definition="int dtrestore(register Dt_t* dt, register Dtlink_t* list)")
 public static int dtrestore(ST_dt_s dt, ST_dtlink_s list) {
 ENTERING("8dfut8799tvg4tjvn2yz48d7h","dtrestore");
-try {
 	ST_dtlink_s	t;
 	//Dtlink_t	**s, **ends;
 	int		type;
@@ -123,9 +121,6 @@ UNSUPPORTED("c8q10nh3f6o4rjxtacmbgjxqj"); // 			dt->data->hh._head = list;
 	}
 	
 	return 0;
-} finally {
-LEAVING("8dfut8799tvg4tjvn2yz48d7h","dtrestore");
-}
 }
 
 

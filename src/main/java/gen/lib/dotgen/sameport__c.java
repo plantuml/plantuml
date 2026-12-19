@@ -48,7 +48,6 @@ import static gen.lib.cgraph.attr__c.agattr;
 import static smetana.core.Macro.AGEDGE;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -69,7 +68,6 @@ public class sameport__c {
 @Original(version="2.38.0", path="lib/dotgen/sameport.c", name="dot_sameports", key="eu2yvovb9xx4rzic3gllij2bv", definition="void dot_sameports(graph_t * g)")
 public static void dot_sameports(Globals zz, ST_Agraph_s g) {
 ENTERING("eu2yvovb9xx4rzic3gllij2bv","dot_sameports");
-try {
     ST_Agnode_s n;
     ST_Agedge_s e;
     CString id;
@@ -109,9 +107,6 @@ UNSUPPORTED("dvgyxsnyeqqnyzq696k3vskib"); //     }
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("eu2yvovb9xx4rzic3gllij2bv","dot_sameports");
-}
 }
 
 

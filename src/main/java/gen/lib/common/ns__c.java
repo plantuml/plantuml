@@ -79,7 +79,6 @@ import static smetana.core.Macro.TREE_EDGE;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.Macro.free_list;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 import static smetana.core.debug.SmetanaDebug.LOG;
 import static smetana.core.debug.SmetanaDebug.SMETANA_TRACE;
 import static smetana.core.debug.SmetanaDebug.safeName;
@@ -118,7 +117,6 @@ private static jmp_buf jbuf = new jmp_buf();
 @Original(version="2.38.0", path="lib/common/ns.c", name="add_tree_edge", key="6au5htcaxhw0blmx5c48v03u0", definition="static void add_tree_edge(edge_t * e)")
 public static void add_tree_edge(Globals zz, ST_Agedge_s e) {
 ENTERING("6au5htcaxhw0blmx5c48v03u0","add_tree_edge");
-try {
     ST_Agnode_s n;
     if (TREE_EDGE(e)) {
 	UNSUPPORTED("cq4nqjjxvb0dtdfy4c7pwpqai"); // 	agerr(AGERR, "add_tree_edge: missing tree edge\n");
@@ -151,9 +149,6 @@ UNSUPPORTED("6fzmgjpkhmnx0a2cnt0q0rceg"); // 	longjmp (jbuf, 1);
 UNSUPPORTED("f0uri98pv606g2qjpy9k385cy"); // 	agerr(AGERR, "add_tree_edge: empty inedge list\n");
 UNSUPPORTED("6fzmgjpkhmnx0a2cnt0q0rceg"); // 	longjmp (jbuf, 1);
     }
-} finally {
-LEAVING("6au5htcaxhw0blmx5c48v03u0","add_tree_edge");
-}
 }
 
 
@@ -165,7 +160,6 @@ LEAVING("6au5htcaxhw0blmx5c48v03u0","add_tree_edge");
 @Original(version="2.38.0", path="lib/common/ns.c", name="exchange_tree_edges", key="9b7b78pmafynmvffztrqnlxtn", definition="static void exchange_tree_edges(edge_t * e, edge_t * f)")
 public static void exchange_tree_edges(Globals zz, ST_Agedge_s e, ST_Agedge_s f) {
 ENTERING("9b7b78pmafynmvffztrqnlxtn","exchange_tree_edges");
-try {
     int i, j;
     ST_Agnode_s n;
     ED_tree_index(f, ED_tree_index(e));
@@ -195,9 +189,6 @@ try {
     ND_tree_in(n).list.set_(ND_tree_in(n).size, f);
     ND_tree_in(n).size = ND_tree_in(n).size +1;
     ND_tree_in(n).list.set_(ND_tree_in(n).size, null);
-} finally {
-LEAVING("9b7b78pmafynmvffztrqnlxtn","exchange_tree_edges");
-}
 }
 
 
@@ -210,7 +201,6 @@ LEAVING("9b7b78pmafynmvffztrqnlxtn","exchange_tree_edges");
 @Original(version="2.38.0", path="lib/common/ns.c", name="init_rank", key="dbxco6m0mabzhsqfo3pb8nctk", definition="static void init_rank(void)")
 public static void init_rank(Globals zz) {
 ENTERING("dbxco6m0mabzhsqfo3pb8nctk","init_rank");
-try {
     int i, ctr;
     ST_nodequeue Q;
     ST_Agnode_s v;
@@ -249,9 +239,6 @@ try {
 		if (false) SMETANA_TRACE("ns__c", "ns.init_rank: unranked node " + safeName(zz, v) + " priority=" + ND_priority(v) + " stale rank=" + ND_rank(v));
     }
     free_queue(Q);
-} finally {
-LEAVING("dbxco6m0mabzhsqfo3pb8nctk","init_rank");
-}
 }
 
 
@@ -263,7 +250,6 @@ LEAVING("dbxco6m0mabzhsqfo3pb8nctk","init_rank");
 @Original(version="2.38.0", path="lib/common/ns.c", name="", key="bj7ux5kz8ls2lnfh0ix6i00b9", definition="static node_t *incident(edge_t * e)")
 public static ST_Agnode_s incident(ST_Agedge_s e) {
 ENTERING("bj7ux5kz8ls2lnfh0ix6i00b9","incident");
-try {
     if (ND_mark(agtail(e))!=0) {
 	if (ND_mark(aghead(e)) == 0)
 	    return agtail(e);
@@ -272,9 +258,6 @@ try {
 	    return aghead(e);
     }
     return null;
-} finally {
-LEAVING("bj7ux5kz8ls2lnfh0ix6i00b9","incident");
-}
 }
 
 
@@ -285,7 +268,6 @@ LEAVING("bj7ux5kz8ls2lnfh0ix6i00b9","incident");
 @Original(version="2.38.0", path="lib/common/ns.c", name="", key="4i9tcvid2iql874c6k70s9aqm", definition="static edge_t *leave_edge(void)")
 public static ST_Agedge_s leave_edge(Globals zz) {
 ENTERING("4i9tcvid2iql874c6k70s9aqm","leave_edge");
-try {
     ST_Agedge_s f, rv = null;
     int j, cnt = 0;
     
@@ -318,9 +300,6 @@ try {
 	}
     }
     return rv;
-} finally {
-LEAVING("4i9tcvid2iql874c6k70s9aqm","leave_edge");
-}
 }
 
 
@@ -340,7 +319,6 @@ LEAVING("4i9tcvid2iql874c6k70s9aqm","leave_edge");
 @Original(version="2.38.0", path="lib/common/ns.c", name="dfs_enter_outedge", key="10lkpr4y40luvy2idlozfiva3", definition="static void dfs_enter_outedge(node_t * v)")
 public static void dfs_enter_outedge(Globals zz, ST_Agnode_s v) {
 ENTERING("10lkpr4y40luvy2idlozfiva3","dfs_enter_outedge");
-try {
     int i, slack;
     ST_Agedge_s e;
     for (i = 0; (e = (ST_Agedge_s) ND_out(v).list.get_(i))!=null; i++) {
@@ -358,9 +336,6 @@ try {
     for (i = 0; (e = (ST_Agedge_s) ND_tree_in(v).list.get_(i))!=null && (zz.Slack > 0); i++)
 	if (ND_lim(agtail(e)) < ND_lim(v))
 	    dfs_enter_outedge(zz, agtail(e));
-} finally {
-LEAVING("10lkpr4y40luvy2idlozfiva3","dfs_enter_outedge");
-}
 }
 
 
@@ -372,7 +347,6 @@ LEAVING("10lkpr4y40luvy2idlozfiva3","dfs_enter_outedge");
 @Original(version="2.38.0", path="lib/common/ns.c", name="dfs_enter_inedge", key="2z9nii6380p8qlql8nznzgvof", definition="static void dfs_enter_inedge(node_t * v)")
 public static void dfs_enter_inedge(Globals zz, ST_Agnode_s v) {
 ENTERING("2z9nii6380p8qlql8nznzgvof","dfs_enter_inedge");
-try {
     int i, slack;
     ST_Agedge_s e;
     for (i = 0; (e = (ST_Agedge_s) ND_in(v).list.get_(i))!=null; i++) {
@@ -390,9 +364,6 @@ try {
     for (i = 0; (e = (ST_Agedge_s) ND_tree_out(v).list.get_(i))!=null && (zz.Slack > 0); i++)
 	if (ND_lim(aghead(e)) < ND_lim(v))
 	    dfs_enter_inedge(zz, aghead(e));
-} finally {
-LEAVING("2z9nii6380p8qlql8nznzgvof","dfs_enter_inedge");
-}
 }
 
 
@@ -404,7 +375,6 @@ LEAVING("2z9nii6380p8qlql8nznzgvof","dfs_enter_inedge");
 @Original(version="2.38.0", path="lib/common/ns.c", name="", key="aeu2po1o1rvibmafk0k8dw0fh", definition="static edge_t *enter_edge(edge_t * e)")
 public static ST_Agedge_s enter_edge(Globals zz, ST_Agedge_s e) {
 ENTERING("aeu2po1o1rvibmafk0k8dw0fh","enter_edge");
-try {
     ST_Agnode_s v;
     int outsearch;
     /* v is the down node */
@@ -424,9 +394,6 @@ try {
     else
 	dfs_enter_inedge(zz, v);
     return zz.Enter;
-} finally {
-LEAVING("aeu2po1o1rvibmafk0k8dw0fh","enter_edge");
-}
 }
 
 
@@ -436,7 +403,6 @@ LEAVING("aeu2po1o1rvibmafk0k8dw0fh","enter_edge");
 @Original(version="2.38.0", path="lib/common/ns.c", name="treesearch", key="1gvyafmercq92v3lg6gb33cbt", definition="static int treesearch(node_t * v)")
 public static boolean treesearch(Globals zz, ST_Agnode_s v) {
 ENTERING("1gvyafmercq92v3lg6gb33cbt","treesearch");
-try {
     int i;
     ST_Agedge_s e;
     
@@ -455,9 +421,6 @@ try {
 	}
     }
     return false;
-} finally {
-LEAVING("1gvyafmercq92v3lg6gb33cbt","treesearch");
-}
 }
 
 
@@ -467,7 +430,6 @@ LEAVING("1gvyafmercq92v3lg6gb33cbt","treesearch");
 @Original(version="2.38.0", path="lib/common/ns.c", name="tight_tree", key="c98bj1u8j43cdezeczn33mec0", definition="static int tight_tree(void)")
 public static int tight_tree(Globals zz) {
 ENTERING("c98bj1u8j43cdezeczn33mec0","tight_tree");
-try {
     int i;
     ST_Agnode_s n;
     
@@ -484,9 +446,6 @@ try {
     for (n = GD_nlist(zz.G_ns); n!=null && (zz.Tree_edge.size == 0); n = ND_next(n))
 	treesearch(zz, n);
     return zz.Tree_node.size;
-} finally {
-LEAVING("c98bj1u8j43cdezeczn33mec0","tight_tree");
-}
 }
 
 
@@ -496,12 +455,8 @@ LEAVING("c98bj1u8j43cdezeczn33mec0","tight_tree");
 @Original(version="2.38.0", path="lib/common/ns.c", name="init_cutvalues", key="10o7oe8d097fx7swmpqd4tf0h", definition="static void init_cutvalues(void)")
 public static void init_cutvalues(Globals zz) {
 ENTERING("10o7oe8d097fx7swmpqd4tf0h","init_cutvalues");
-try {
     dfs_range(GD_nlist(zz.G_ns), null, 1);
     dfs_cutval(GD_nlist(zz.G_ns), null);
-} finally {
-LEAVING("10o7oe8d097fx7swmpqd4tf0h","init_cutvalues");
-}
 }
 
 
@@ -512,7 +467,6 @@ LEAVING("10o7oe8d097fx7swmpqd4tf0h","init_cutvalues");
 @Original(version="2.38.0", path="lib/common/ns.c", name="feasible_tree", key="756raqohoxdeiddqbyr37h7ig", definition="static int feasible_tree(void)")
 public static int feasible_tree(Globals zz) {
 ENTERING("756raqohoxdeiddqbyr37h7ig","feasible_tree");
-try {
     int i, delta;
     ST_Agnode_s n;
     ST_Agedge_s e, f;
@@ -547,9 +501,6 @@ try {
     }
     init_cutvalues(zz);
     return 0;
-} finally {
-LEAVING("756raqohoxdeiddqbyr37h7ig","feasible_tree");
-}
 }
 
 
@@ -561,7 +512,6 @@ LEAVING("756raqohoxdeiddqbyr37h7ig","feasible_tree");
 @Original(version="2.38.0", path="lib/common/ns.c", name="", key="49un8m43odrf89cedvin3wz3r", definition="static node_t *treeupdate(node_t * v, node_t * w, int cutvalue, int dir)")
 public static ST_Agnode_s treeupdate(ST_Agnode_s v, ST_Agnode_s w, int cutvalue, boolean dir) {
 ENTERING("49un8m43odrf89cedvin3wz3r","treeupdate");
-try {
     ST_Agedge_s e;
     boolean d;
     while (!SEQ(ND_low(v), ND_lim(w), ND_lim(v))) {
@@ -580,9 +530,6 @@ try {
 	    v = aghead(e);
     }
     return v;
-} finally {
-LEAVING("49un8m43odrf89cedvin3wz3r","treeupdate");
-}
 }
 
 
@@ -595,7 +542,6 @@ LEAVING("49un8m43odrf89cedvin3wz3r","treeupdate");
 @Original(version="2.38.0", path="lib/common/ns.c", name="rerank", key="e66n8gern1fejjsn8nefypo0g", definition="static void rerank(node_t * v, int delta)")
 public static void rerank(ST_Agnode_s v, int delta) {
 ENTERING("e66n8gern1fejjsn8nefypo0g","rerank");
-try {
     int i;
     ST_Agedge_s e;
     ND_rank(v, ND_rank(v) - delta);
@@ -605,9 +551,6 @@ try {
     for (i = 0; (e = (ST_Agedge_s) ND_tree_in(v).list.get_(i))!=null; i++)
 	if (e != ND_par(v))
 	    rerank(agtail(e), delta);
-} finally {
-LEAVING("e66n8gern1fejjsn8nefypo0g","rerank");
-}
 }
 
 
@@ -619,7 +562,6 @@ LEAVING("e66n8gern1fejjsn8nefypo0g","rerank");
 @Original(version="2.38.0", path="lib/common/ns.c", name="update", key="xww1p8bentf1qk7mgfhi1q6m", definition="static void  update(edge_t * e, edge_t * f)")
 public static void update(Globals zz, ST_Agedge_s e, ST_Agedge_s f) {
 ENTERING("xww1p8bentf1qk7mgfhi1q6m","update");
-try {
     int cutvalue, delta;
     ST_Agnode_s lca;
     delta = SLACK(f);
@@ -651,9 +593,6 @@ UNSUPPORTED("6fzmgjpkhmnx0a2cnt0q0rceg"); // 	longjmp (jbuf, 1);
     ED_cutvalue(e, 0);
     exchange_tree_edges(zz, e, f);
     dfs_range(lca, ND_par(lca), ND_low(lca));
-} finally {
-LEAVING("xww1p8bentf1qk7mgfhi1q6m","update");
-}
 }
 
 
@@ -664,7 +603,6 @@ LEAVING("xww1p8bentf1qk7mgfhi1q6m","update");
 @Original(version="2.38.0", path="lib/common/ns.c", name="scan_and_normalize", key="3yw7w42hz7af67d6qse3b2172", definition="static void scan_and_normalize(void)")
 public static void scan_and_normalize(Globals zz) {
 ENTERING("3yw7w42hz7af67d6qse3b2172","scan_and_normalize");
-try {
     ST_Agnode_s n;
     
     zz.Minrank = Integer.MAX_VALUE;
@@ -681,9 +619,6 @@ try {
 	zz.Maxrank -= zz.Minrank;
 	zz.Minrank = 0;
     }
-} finally {
-LEAVING("3yw7w42hz7af67d6qse3b2172","scan_and_normalize");
-}
 }
 
 
@@ -693,16 +628,12 @@ LEAVING("3yw7w42hz7af67d6qse3b2172","scan_and_normalize");
 @Original(version="2.38.0", path="lib/common/ns.c", name="freeTreeList", key="7eg6zti36nbg4tqyo8yunh86r", definition="static void freeTreeList (graph_t* g)")
 public static void freeTreeList(Globals zz, ST_Agraph_s g) {
 ENTERING("7eg6zti36nbg4tqyo8yunh86r","freeTreeList");
-try {
     ST_Agnode_s n;
     for (n = GD_nlist(zz.G_ns); n!=null; n = ND_next(n)) {
 	free_list(ND_tree_in(n));
 	free_list(ND_tree_out(n));
 	ND_mark(n, 0);
     }
-} finally {
-LEAVING("7eg6zti36nbg4tqyo8yunh86r","freeTreeList");
-}
 }
 
 
@@ -714,7 +645,6 @@ LEAVING("7eg6zti36nbg4tqyo8yunh86r","freeTreeList");
 @Original(version="2.38.0", path="lib/common/ns.c", name="LR_balance", key="9gx8p7md3v3mzp640xdjj814a", definition="static void LR_balance(void)")
 public static void LR_balance(Globals zz) {
 ENTERING("9gx8p7md3v3mzp640xdjj814a","LR_balance");
-try {
     int i, delta;
     ST_Agedge_s e, f;
     for (i = 0; i < zz.Tree_edge.size; i++) {
@@ -733,9 +663,6 @@ try {
 	}
     }
     freeTreeList (zz, zz.G_ns);
-} finally {
-LEAVING("9gx8p7md3v3mzp640xdjj814a","LR_balance");
-}
 }
 
 
@@ -746,7 +673,6 @@ LEAVING("9gx8p7md3v3mzp640xdjj814a","LR_balance");
 @Original(version="2.38.0", path="lib/common/ns.c", name="TB_balance", key="5c01jnao2ubmy4l0vi5jol0jz", definition="static void TB_balance(void)")
 public static void TB_balance(Globals zz) {
 ENTERING("5c01jnao2ubmy4l0vi5jol0jz","TB_balance");
-try {
     ST_Agnode_s n;
     ST_Agedge_s e;
     int i, low, high, choice;
@@ -792,9 +718,6 @@ try {
 	ND_mark(n, 0);
     }
     Memory.free(nrank);
-} finally {
-LEAVING("5c01jnao2ubmy4l0vi5jol0jz","TB_balance");
-}
 }
 
 
@@ -808,7 +731,6 @@ LEAVING("5c01jnao2ubmy4l0vi5jol0jz","TB_balance");
 @Original(version="2.38.0", path="lib/common/ns.c", name="init_graph", key="37hg5w7ywmyljdiebgp5ltl22", definition="static int init_graph(graph_t * g)")
 public static int init_graph(Globals zz, ST_Agraph_s g) {
 ENTERING("37hg5w7ywmyljdiebgp5ltl22","init_graph");
-try {
     int i, feasible;
     ST_Agnode_s n;
     ST_Agedge_s e;
@@ -848,9 +770,6 @@ try {
 	ND_tree_out(n).size = 0;
     }
     return feasible;
-} finally {
-LEAVING("37hg5w7ywmyljdiebgp5ltl22","init_graph");
-}
 }
 
 
@@ -874,7 +793,6 @@ LEAVING("37hg5w7ywmyljdiebgp5ltl22","init_graph");
 @Original(version="2.38.0", path="lib/common/ns.c", name="rank2", key="5n0ipwzhr8urlx0fsdzr02gwq", definition="int rank2(graph_t * g, int balance, int maxiter, int search_size)")
 public static int rank2(Globals zz, ST_Agraph_s g, int balance, int maxiter, int search_size) {
 ENTERING("5n0ipwzhr8urlx0fsdzr02gwq","rank2");
-try {
     int iter = 0, feasible;
     CString ns = new CString("network simplex: ");
     ST_Agedge_s e, f;
@@ -961,9 +879,6 @@ try {
 		ns, N_nodes, N_edges, iter, elapsed_sec());
     }*/
     return 0;
-} finally {
-LEAVING("5n0ipwzhr8urlx0fsdzr02gwq","rank2");
-}
 }
 
 
@@ -973,7 +888,6 @@ LEAVING("5n0ipwzhr8urlx0fsdzr02gwq","rank2");
 @Original(version="2.38.0", path="lib/common/ns.c", name="rank", key="aqly8eniwjr5bmh4hzwc7ftdr", definition="int rank(graph_t * g, int balance, int maxiter)")
 public static int rank(Globals zz, ST_Agraph_s g, int balance, int maxiter) {
 ENTERING("aqly8eniwjr5bmh4hzwc7ftdr","rank");
-try {
     CString s;
     int search_size;
     
@@ -983,9 +897,6 @@ try {
 	search_size = SEARCHSIZE;
     
     return rank2 (zz, g, balance, maxiter, search_size);
-} finally {
-LEAVING("aqly8eniwjr5bmh4hzwc7ftdr","rank");
-}
 }
 
 
@@ -996,7 +907,6 @@ LEAVING("aqly8eniwjr5bmh4hzwc7ftdr","rank");
 @Original(version="2.38.0", path="lib/common/ns.c", name="x_cutval", key="2q59mz8qtn0biifbezb8uxz17", definition="static void x_cutval(edge_t * f)")
 public static void x_cutval(ST_Agedge_s f) {
 ENTERING("2q59mz8qtn0biifbezb8uxz17","x_cutval");
-try {
     ST_Agnode_s v=null;
     ST_Agedge_s e;
     int i, sum, dir=0;
@@ -1016,9 +926,6 @@ try {
     for (i = 0; (e = (ST_Agedge_s) ND_in(v).list.get_(i))!=null; i++)
 	sum += x_val(e, v, dir);
     ED_cutvalue(f, sum);
-} finally {
-LEAVING("2q59mz8qtn0biifbezb8uxz17","x_cutval");
-}
 }
 
 
@@ -1028,7 +935,6 @@ LEAVING("2q59mz8qtn0biifbezb8uxz17","x_cutval");
 @Original(version="2.38.0", path="lib/common/ns.c", name="x_val", key="bfeafmsmmnblgizs37qj03dy4", definition="static int x_val(edge_t * e, node_t * v, int dir)")
 public static int x_val(ST_Agedge_s e, ST_Agnode_s v, int dir) {
 ENTERING("bfeafmsmmnblgizs37qj03dy4","x_val");
-try {
     ST_Agnode_s other;
     int d=0, rv=0, f=0;
     
@@ -1063,9 +969,6 @@ try {
     if (d < 0)
 	rv = -rv;
     return rv;
-} finally {
-LEAVING("bfeafmsmmnblgizs37qj03dy4","x_val");
-}
 }
 
 
@@ -1075,7 +978,6 @@ LEAVING("bfeafmsmmnblgizs37qj03dy4","x_val");
 @Original(version="2.38.0", path="lib/common/ns.c", name="dfs_cutval", key="ah65iqmwa5j0qwotm6amhijlg", definition="static void dfs_cutval(node_t * v, edge_t * par)")
 public static void dfs_cutval(ST_Agnode_s v, ST_Agedge_s par) {
 ENTERING("ah65iqmwa5j0qwotm6amhijlg","dfs_cutval");
-try {
     int i;
     ST_Agedge_s e;
     
@@ -1087,9 +989,6 @@ try {
 	    dfs_cutval(agtail(e), e);
     if (par!=null)
 	x_cutval(par);
-} finally {
-LEAVING("ah65iqmwa5j0qwotm6amhijlg","dfs_cutval");
-}
 }
 
 
@@ -1099,7 +998,6 @@ LEAVING("ah65iqmwa5j0qwotm6amhijlg","dfs_cutval");
 @Original(version="2.38.0", path="lib/common/ns.c", name="dfs_range", key="cgqr48qol9p8bsqjnryo5z5x9", definition="static int dfs_range(node_t * v, edge_t * par, int low)")
 public static int dfs_range(ST_Agnode_s v, ST_Agedge_s par, int low) {
 ENTERING("cgqr48qol9p8bsqjnryo5z5x9","dfs_range");
-try {
     ST_Agedge_s e;
     int i, lim;
     
@@ -1114,9 +1012,6 @@ try {
 	    lim = dfs_range(agtail(e), e, lim);
     ND_lim(v, lim);
     return lim + 1;
-} finally {
-LEAVING("cgqr48qol9p8bsqjnryo5z5x9","dfs_range");
-}
 }
 
 

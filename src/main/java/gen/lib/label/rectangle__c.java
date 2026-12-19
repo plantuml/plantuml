@@ -46,7 +46,6 @@
 package gen.lib.label;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -157,13 +156,9 @@ public class rectangle__c {
 @Original(version="2.38.0", path="lib/label/rectangle.c", name="InitRect", key="1wtvfzwbzj03e6w5rw4k7qdax", definition="void InitRect(Rect_t * r)")
 public static void InitRect(ST_Rect_t r) {
 ENTERING("1wtvfzwbzj03e6w5rw4k7qdax","InitRect");
-try {
      int i;
      for (i = 0; i < 2*2; i++)
     	 r.boundary[i]=0;
-} finally {
-LEAVING("1wtvfzwbzj03e6w5rw4k7qdax","InitRect");
-}
 }
 
 
@@ -175,7 +170,6 @@ LEAVING("1wtvfzwbzj03e6w5rw4k7qdax","InitRect");
 @Original(version="2.38.0", path="lib/label/rectangle.c", name="NullRect", key="bvazxgli5q4yxvzl5kn1vjqpm", definition="Rect_t NullRect()")
 public static ST_Rect_t NullRect() {
 ENTERING("bvazxgli5q4yxvzl5kn1vjqpm","NullRect");
-try {
      ST_Rect_t r = new ST_Rect_t();
      int i;
      r.boundary[0]=1;
@@ -185,9 +179,6 @@ try {
          r.boundary[i+2]=0;
      }
      return r;
-} finally {
-LEAVING("bvazxgli5q4yxvzl5kn1vjqpm","NullRect");
-}
 }
 
 
@@ -199,7 +190,6 @@ LEAVING("bvazxgli5q4yxvzl5kn1vjqpm","NullRect");
 @Original(version="2.38.0", path="lib/label/rectangle.c", name="RectArea", key="1ijarur71gcahchxz8vqf69na", definition="unsigned int RectArea(Rect_t * r)")
 public static int RectArea(ST_Rect_t r) {
 ENTERING("1ijarur71gcahchxz8vqf69na","RectArea");
-try {
    int i;
    int area=1, a=1;
 //   assert(r);
@@ -218,9 +208,6 @@ UNSUPPORTED("awx87c59fwl0w8r64jfd86jrd"); // 	return UINT_MAX;
        area = a;
      }
      return area;
-} finally {
-LEAVING("1ijarur71gcahchxz8vqf69na","RectArea");
-}
 }
 
 
@@ -232,7 +219,6 @@ LEAVING("1ijarur71gcahchxz8vqf69na","RectArea");
 @Original(version="2.38.0", path="lib/label/rectangle.c", name="CombineRect", key="tgmhi1wshyhqky2pappb6w6w", definition="Rect_t CombineRect(Rect_t * r, Rect_t * rr)")
 public static ST_Rect_t CombineRect(ST_Rect_t r, ST_Rect_t rr) {
 ENTERING("tgmhi1wshyhqky2pappb6w6w","CombineRect");
-try {
      int i, j;
      ST_Rect_t new_ = new ST_Rect_t();
      //     assert(r && rr);
@@ -246,9 +232,6 @@ try {
  	new_.boundary[j] = Math.max(r.boundary[j], rr.boundary[j]);
      }
      return new_;
-} finally {
-LEAVING("tgmhi1wshyhqky2pappb6w6w","CombineRect");
-}
 }
 
 
@@ -260,7 +243,6 @@ LEAVING("tgmhi1wshyhqky2pappb6w6w","CombineRect");
 @Original(version="2.38.0", path="lib/label/rectangle.c", name="Overlap", key="9glce34jzknoqj98agg96k03o", definition="int Overlap(Rect_t * r, Rect_t * s)")
 public static boolean Overlap(ST_Rect_t r, ST_Rect_t s) {
 ENTERING("9glce34jzknoqj98agg96k03o","Overlap");
-try {
      int i, j;
 //     assert(r && s);
      for (i = 0; i < 2; i++) {
@@ -270,9 +252,6 @@ try {
  	    return false;
      }
      return (true);
-} finally {
-LEAVING("9glce34jzknoqj98agg96k03o","Overlap");
-}
 }
 
 

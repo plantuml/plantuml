@@ -87,7 +87,6 @@ import static smetana.core.Macro.SELFEDGE;
 import static smetana.core.Macro.TOP;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 import static smetana.core.debug.SmetanaDebug.SMETANA_TRACE;
 
 import gen.annotation.Comment;
@@ -123,7 +122,6 @@ public class splines__c {
 @Original(version="2.38.0", path="lib/common/splines.c", name="arrow_clip", key="6izm0fbkejw7odmiw4zaw1ycp", definition="static void arrow_clip(edge_t * fe, node_t * hn, 	   pointf * ps, int *startp, int *endp, 	   bezier * spl, splineInfo * info)")
 public static void arrow_clip(Globals zz, ST_Agedge_s fe, ST_Agnode_s hn, CArray<ST_pointf> ps, int startp[], int endp[], ST_bezier spl, ST_splineInfo info) {
 ENTERING("6izm0fbkejw7odmiw4zaw1ycp","arrow_clip");
-try {
     ST_Agedge_s e;
     int i;
     boolean j;
@@ -157,9 +155,6 @@ UNSUPPORTED("dzbrwr2ulubtjkbd8j2o4yyov"); // 	    arrowOrthoClip(e, ps, *startp,
 	    endp[0] =
 		arrowEndClip(zz, e, ps, startp[0], endp[0], spl, eflag[0]);
     }
-} finally {
-LEAVING("6izm0fbkejw7odmiw4zaw1ycp","arrow_clip");
-}
 }
 
 
@@ -179,7 +174,6 @@ LEAVING("6izm0fbkejw7odmiw4zaw1ycp","arrow_clip");
 @Original(version="2.38.0", path="lib/common/splines.c", name="bezier_clip", key="q4t1ywnk3wm1vyh5seoj7xye", definition="void bezier_clip(inside_t * inside_context, 		 boolean(*inside) (inside_t * inside_context, pointf p), 		 pointf * sp, boolean left_inside)")
 public static void bezier_clip(Globals zz, __ptr__ inside_context, __ptr__ inside, CArray<ST_pointf> sp, boolean left_inside) {
 ENTERING("q4t1ywnk3wm1vyh5seoj7xye","bezier_clip");
-try {
     final CArray<ST_pointf> seg = CArray.<ST_pointf>ALLOC__(4, ZType.ST_pointf);
     final CArray<ST_pointf> best = CArray.<ST_pointf>ALLOC__(4, ZType.ST_pointf);
     final ST_pointf pt = new ST_pointf(), opt = new ST_pointf();
@@ -226,9 +220,6 @@ try {
     else
 	for (i = 0; i < 4; i++)
 	    sp.get__(i).___(seg.get__(i));
-} finally {
-LEAVING("q4t1ywnk3wm1vyh5seoj7xye","bezier_clip");
-}
 }
 
 
@@ -247,7 +238,6 @@ LEAVING("q4t1ywnk3wm1vyh5seoj7xye","bezier_clip");
 @Original(version="2.38.0", path="lib/common/splines.c", name="shape_clip0", key="1fjkj1ydhtlf13pqj5r041orq", definition="static void shape_clip0(inside_t * inside_context, node_t * n, pointf curve[4], 	    boolean left_inside)")
 public static void shape_clip0(Globals zz, __ptr__ inside_context, ST_Agnode_s n, CArray<ST_pointf> curve, boolean left_inside) {
 ENTERING("1fjkj1ydhtlf13pqj5r041orq","shape_clip0");
-try {
     int i;
     double save_real_size;
     final CArray<ST_pointf> c = CArray.<ST_pointf>ALLOC__(4, ZType.ST_pointf);
@@ -266,9 +256,6 @@ try {
 	curve.get__(i).y = c.get__(i).y + ND_coord(n).y;
     }
     ND_rw(n, save_real_size);
-} finally {
-LEAVING("1fjkj1ydhtlf13pqj5r041orq","shape_clip0");
-}
 }
 
 
@@ -281,7 +268,6 @@ LEAVING("1fjkj1ydhtlf13pqj5r041orq","shape_clip0");
 @Original(version="2.38.0", path="lib/common/splines.c", name="", key="bdirexg1qdtophlh0ofjvsmj7", definition="bezier *new_spline(edge_t * e, int sz)")
 public static ST_bezier new_spline(ST_Agedge_s e, int sz) {
 ENTERING("bdirexg1qdtophlh0ofjvsmj7","new_spline");
-try {
     ST_bezier rv;
     // [DEBUG-Test_8] Investigation (SMETANA.md): this is the real ED_spl
     // attachment point. Log the incoming edge identity and edge_type BEFORE
@@ -305,9 +291,6 @@ try {
     rv.ep.x = 0;
     rv.ep.y = 0;
     return rv;
-} finally {
-LEAVING("bdirexg1qdtophlh0ofjvsmj7","new_spline");
-}
 }
 
 
@@ -325,7 +308,6 @@ LEAVING("bdirexg1qdtophlh0ofjvsmj7","new_spline");
 @Original(version="2.38.0", path="lib/common/splines.c", name="clip_and_install", key="duednxyuvf6xrff752uuv620f", definition="void clip_and_install(edge_t * fe, node_t * hn, pointf * ps, int pn, 		 splineInfo * info)")
 public static void clip_and_install(Globals zz, ST_Agedge_s fe, ST_Agnode_s hn, CArray<ST_pointf> ps, int pn, ST_splineInfo info) {
 ENTERING("duednxyuvf6xrff752uuv620f","clip_and_install");
-try {
     final ST_pointf p2 = new ST_pointf();
     ST_bezier newspl;
     ST_Agnode_s tn;
@@ -418,9 +400,6 @@ try {
 	update_bb_bz(GD_bb(g), cp);
     }
     newspl.size = end[0] - start[0] + 4;
-} finally {
-LEAVING("duednxyuvf6xrff752uuv620f","clip_and_install");
-}
 }
 
 
@@ -432,7 +411,6 @@ LEAVING("duednxyuvf6xrff752uuv620f","clip_and_install");
 @Original(version="2.38.0", path="lib/common/splines.c", name="conc_slope", key="25ndy15kghfrogsv0b0o0xkgv", definition="static double  conc_slope(node_t* n)")
 public static double conc_slope(ST_Agnode_s n) {
 ENTERING("25ndy15kghfrogsv0b0o0xkgv","conc_slope");
-try {
  UNSUPPORTED("e388y3vtrp8f6spgh9q4wx37w"); // static double 
 UNSUPPORTED("4yxpid2dxvb387487trn1umlw"); // conc_slope(node_t* n)
 UNSUPPORTED("erg9i1970wdri39osu8hx2a6e"); // {
@@ -455,9 +433,6 @@ UNSUPPORTED("ej1ftaglexa47x955elb88yh2"); //     return ((m_in + m_out) / 2.0);
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("25ndy15kghfrogsv0b0o0xkgv","conc_slope");
-}
 }
 
 
@@ -473,15 +448,11 @@ add_box_w_(P, b.copy());
 }
 private static void add_box_w_(ST_path P, final ST_boxf b) {
 ENTERING("egq4f4tmy1dhyj6jpj92r7xhu","add_box");
-try {
     if (b.LL.x < b.UR.x && b.LL.y < b.UR.y)
     {
 	P.boxes[P.nbox].___(b);
 	P.nbox = P.nbox+1;
 	}
-} finally {
-LEAVING("egq4f4tmy1dhyj6jpj92r7xhu","add_box");
-}
 }
 
 
@@ -526,7 +497,6 @@ LEAVING("egq4f4tmy1dhyj6jpj92r7xhu","add_box");
 @Original(version="2.38.0", path="lib/common/splines.c", name="beginpath", key="7pc43ifcw5g56449d101qf590", definition="void beginpath(path * P, edge_t * e, int et, pathend_t * endp, boolean merge)")
 public static void beginpath(Globals zz, ST_path P, ST_Agedge_s e, int et, final ST_pathend_t endp, boolean merge) {
 ENTERING("7pc43ifcw5g56449d101qf590","beginpath");
-try {
     int side, mask;
     ST_Agnode_s n;
     CFunction pboxfn;
@@ -717,9 +687,6 @@ try {
 	    break;
 	}    
     }    
-} finally {
-LEAVING("7pc43ifcw5g56449d101qf590","beginpath");
-}
 }
 
 
@@ -739,7 +706,6 @@ private static double HT2(ST_Agnode_s n) {
 @Original(version="2.38.0", path="lib/common/splines.c", name="endpath", key="79dr5om55xs3n5lgai1sf58vu", definition="void endpath(path * P, edge_t * e, int et, pathend_t * endp, boolean merge)")
 public static void endpath(Globals zz, ST_path P, ST_Agedge_s e, int et, final ST_pathend_t endp, boolean merge) {
 ENTERING("79dr5om55xs3n5lgai1sf58vu","endpath");
-try {
     int side, mask;
     ST_Agnode_s n;
     CFunction pboxfn;
@@ -931,9 +897,6 @@ try {
 	    break;
 	}
     }
-} finally {
-LEAVING("79dr5om55xs3n5lgai1sf58vu","endpath");
-}
 }
 
 
@@ -957,7 +920,6 @@ int pair_a[][] = new int[][] {	    //array of possible node point pairs
 {71,72,73,74,75,76,77,78},
 {81,82,83,84,85,86,87,88}
 };
-try {
  tail_i = head_i = -1;
 	for(i=0;i< 8; i++){
 		if(head_side == vertices[i]){
@@ -975,9 +937,6 @@ if( tail_i < 0 || head_i < 0)
   return 0;
 else
   return pair_a[tail_i][head_i];
-} finally {
-LEAVING("3g7alj6eirl5b2hlhluiqvaax","convert_sides_to_points");
-}
 }
 
 
@@ -1175,7 +1134,6 @@ throw new UnsupportedOperationException();
 @Original(version="2.38.0", path="lib/common/splines.c", name="selfRight", key="3sr8gvj4141qql0v12lb89cyt", definition="static void selfRight (edge_t* edges[], int ind, int cnt, double stepx, double sizey,            splineInfo* sinfo)")
 public static void selfRight(Globals zz, CArrayOfStar<ST_Agedge_s> edges, int ind, int cnt, double stepx, double sizey, ST_splineInfo sinfo) {
 ENTERING("3sr8gvj4141qql0v12lb89cyt","selfRight");
-try {
     int i, sgn, point_pair;
     double hx, tx, stepy, dx, dy, width, height; 
     final ST_pointf tp = new ST_pointf(), hp = new ST_pointf(), np = new ST_pointf();
@@ -1246,9 +1204,6 @@ try {
 		+ " ED_spl AFTER clip_and_install=" + (ED_spl(e) == null ? "null" : "present"));
     }
     return;
-} finally {
-LEAVING("3sr8gvj4141qql0v12lb89cyt","selfRight");
-}
 }
 
 
@@ -1340,7 +1295,6 @@ throw new UnsupportedOperationException();
 @Original(version="2.38.0", path="lib/common/splines.c", name="selfRightSpace", key="678whq05s481ertx02jloteu3", definition="int selfRightSpace (edge_t* e)")
 public static int selfRightSpace(ST_Agedge_s e) {
 ENTERING("678whq05s481ertx02jloteu3","selfRightSpace");
-try {
     int sw=0;
     double label_width;
     ST_textlabel_t l = ED_label(e);
@@ -1359,9 +1313,6 @@ try {
     }
     else sw = 0;
     return sw;
-} finally {
-LEAVING("678whq05s481ertx02jloteu3","selfRightSpace");
-}
 }
 
 
@@ -1373,7 +1324,6 @@ LEAVING("678whq05s481ertx02jloteu3","selfRightSpace");
 @Original(version="2.38.0", path="lib/common/splines.c", name="makeSelfEdge", key="bt3fwgprixbc5rceeewozdqr9", definition="void makeSelfEdge(path * P, edge_t * edges[], int ind, int cnt, double sizex, 	     double sizey, splineInfo * sinfo)")
 public static void makeSelfEdge(Globals zz, ST_path P, CArrayOfStar<ST_Agedge_s> edges, int ind, int cnt, double sizex, double sizey, ST_splineInfo sinfo) {
 ENTERING("bt3fwgprixbc5rceeewozdqr9","makeSelfEdge");
-try {
     ST_Agedge_s e;
     e = edges.get_(ind);
     // [DEBUG-Test_8] Investigation (SMETANA.md): confirm which branch makeSelfEdge
@@ -1420,9 +1370,6 @@ try {
 	selfBottom(edges, ind, cnt, sizex, sizey, sinfo);
     }
     else assert(false);
-} finally {
-LEAVING("bt3fwgprixbc5rceeewozdqr9","makeSelfEdge");
-}
 }
 
 
@@ -1436,7 +1383,6 @@ LEAVING("bt3fwgprixbc5rceeewozdqr9","makeSelfEdge");
 @Original(version="2.38.0", path="lib/common/splines.c", name="endPoints", key="7wyn51o9k6u7joaq9k18boffh", definition="static void endPoints(splines * spl, pointf * p, pointf * q)")
 public static void endPoints(ST_splines spl, ST_pointf p, ST_pointf q) {
 ENTERING("7wyn51o9k6u7joaq9k18boffh","endPoints");
-try {
      final ST_bezier bz = new ST_bezier();
      
      bz.___(spl.list.get__(0));
@@ -1453,9 +1399,6 @@ UNSUPPORTED("78u9nvs8u7rxturidz5nf8hn4"); // 	*q = bz.ep;
      else {
 		q.___(bz.list.get__(bz.size-1));
      }
-} finally {
-LEAVING("7wyn51o9k6u7joaq9k18boffh","endPoints");
-}
 }
 
 
@@ -1465,11 +1408,7 @@ LEAVING("7wyn51o9k6u7joaq9k18boffh","endPoints");
 @Original(version="2.38.0", path="lib/common/splines.c", name="edgeMidpoint", key="8hpmwzlqbj1nii32zubbe9hru", definition="pointf edgeMidpoint (graph_t* g, edge_t * e)")
 public static ST_pointf edgeMidpoint(ST_Agraph_s g, ST_Agedge_s e) {
 ENTERING("8hpmwzlqbj1nii32zubbe9hru","edgeMidpoint");
-try {
 	return edgeMidpoint_(g, e).copy();
-} finally {
-LEAVING("8hpmwzlqbj1nii32zubbe9hru","edgeMidpoint");
-}
 }
 	
 	
@@ -1504,7 +1443,6 @@ UNSUPPORTED("6he3hi05vusuthrchn4enk7o6"); // 	spf = polylineMidpoint (ED_spl(e),
 @Original(version="2.38.0", path="lib/common/splines.c", name="", key="2tbz9tbkzx8os72qiyhgnby67", definition="splines *getsplinepoints(edge_t * e)")
 public static ST_splines getsplinepoints(ST_Agedge_s e) {
 ENTERING("2tbz9tbkzx8os72qiyhgnby67","getsplinepoints");
-try {
     ST_Agedge_s le;
     ST_splines sp;
     for (le = e; (sp = ED_spl(le)) == null && ED_edge_type(le) != 0;
@@ -1513,9 +1451,6 @@ try {
 UNSUPPORTED("8oq6gemxrb07hmmw0gtux7os5"); // 	agerr (AGERR, "getsplinepoints: no spline points available for edge (%s,%s)\n",
 // UNSUPPORTED("bw49w8tpkv5eblsevof4kelef"); // 	    agnameof(agtail(e)), agnameof(aghead(e)));
     return sp;
-} finally {
-LEAVING("2tbz9tbkzx8os72qiyhgnby67","getsplinepoints");
-}
 }
 
 

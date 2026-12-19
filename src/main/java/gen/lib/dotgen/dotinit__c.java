@@ -115,7 +115,6 @@ import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.Macro.agfindgraphattr;
 import static smetana.core.Macro.alloc_elist;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 import static smetana.core.debug.SmetanaDebug.SMETANA_TRACE;
 import static smetana.core.debug.SmetanaDebug.safeName;
 
@@ -145,7 +144,6 @@ public class dotinit__c {
 @Original(version="2.38.0", path="lib/dotgen/dotinit.c", name="dot_init_subg", key="cmr94z4p2bdeiply1d4wrqwes", definition="static void dot_init_subg(graph_t * g, graph_t* droot)")
 public static void dot_init_subg(Globals zz, ST_Agraph_s g, ST_Agraph_s droot) {
 ENTERING("cmr94z4p2bdeiply1d4wrqwes","dot_init_subg");
-try {
     ST_Agraph_s subg;
     
     if ((g != agroot(g)))
@@ -156,9 +154,6 @@ try {
     for (subg = agfstsubg(zz, g); subg!=null; subg = agnxtsubg(zz, subg)) {
 	dot_init_subg(zz, subg, droot);
     }
-} finally {
-LEAVING("cmr94z4p2bdeiply1d4wrqwes","dot_init_subg");
-}
 }
 
 
@@ -168,7 +163,6 @@ LEAVING("cmr94z4p2bdeiply1d4wrqwes","dot_init_subg");
 @Original(version="2.38.0", path="lib/dotgen/dotinit.c", name="dot_init_node", key="3hk92jbrfjmn6no3svn9jvje9", definition="static void  dot_init_node(node_t * n)")
 public static void dot_init_node(Globals zz, ST_Agnode_s n) {
 ENTERING("3hk92jbrfjmn6no3svn9jvje9","dot_init_node");
-try {
     agbindrec(zz, n, new CString("Agnodeinfo_t"), new size_t(ZType.ST_Agnodeinfo_t), true);	//graph custom data
     common_init_node(zz, n);
     gv_nodesize(n, GD_flip(agraphof(n)));
@@ -178,9 +172,6 @@ try {
     alloc_elist(2, ND_flat_out(n));
     alloc_elist(2, ND_other(n));
     ND_UF_size(n, 1);
-} finally {
-LEAVING("3hk92jbrfjmn6no3svn9jvje9","dot_init_node");
-}
 }
 
 
@@ -189,7 +180,6 @@ LEAVING("3hk92jbrfjmn6no3svn9jvje9","dot_init_node");
 @Original(version="2.38.0", path="lib/dotgen/dotinit.c", name="dot_init_edge", key="zbvhnhd78bppq8wb872847bj", definition="static void  dot_init_edge(edge_t * e)")
 public static void dot_init_edge(Globals zz, ST_Agedge_s e) {
 ENTERING("zbvhnhd78bppq8wb872847bj","dot_init_edge");
-try {
     CString tailgroup, headgroup;
     agbindrec(zz, e, new CString("Agedgeinfo_t"), new size_t(ZType.ST_Agedgeinfo_t), true);	//graph custom data
     common_init_edge(zz, e);
@@ -212,9 +202,6 @@ try {
     
     ED_showboxes(e, late_int(e, zz.E_showboxes, 0, 0));
     ED_minlen(e, late_int(e, zz.E_minlen, 1, 0));
-} finally {
-LEAVING("zbvhnhd78bppq8wb872847bj","dot_init_edge");
-}
 }
 
 
@@ -224,7 +211,6 @@ LEAVING("zbvhnhd78bppq8wb872847bj","dot_init_edge");
 @Original(version="2.38.0", path="lib/dotgen/dotinit.c", name="dot_init_node_edge", key="2ylyhz7macit0ts1hap2tg3wy", definition="void  dot_init_node_edge(graph_t * g)")
 public static void dot_init_node_edge(Globals zz, ST_Agraph_s g) {
 ENTERING("2ylyhz7macit0ts1hap2tg3wy","dot_init_node_edge");
-try {
 	ST_Agnode_s n;
 	ST_Agedge_s e;
     for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n))
@@ -233,9 +219,6 @@ try {
 	for (e = agfstout(zz, g, n); e!=null; e = agnxtout(zz, g, e))
 	    dot_init_edge(zz, e);
     }
-} finally {
-LEAVING("2ylyhz7macit0ts1hap2tg3wy","dot_init_node_edge");
-}
 }
 
 
@@ -359,7 +342,6 @@ throw new UnsupportedOperationException();
 @Original(version="2.38.0", path="lib/dotgen/dotinit.c", name="dotLayout", key="7t18nggek2s9vvb5opwqa8rwr", definition="static void dotLayout(Agraph_t * g)")
 public static void dotLayout(Globals zz, ST_Agraph_s g) {
 ENTERING("7t18nggek2s9vvb5opwqa8rwr","dotLayout");
-try {
 	ST_aspect_t aspect = new ST_aspect_t();
 	ST_aspect_t asp;
     int maxphase = late_int(g, agfindgraphattr(zz, g,"phase"), -1, 1);
@@ -402,9 +384,6 @@ UNSUPPORTED("28kbszyxsjoj03gb134ov4hag"); // 	    aspect.nextIter = 0;
     dot_splines(zz, g);
     if (mapbool(agget(zz, g, new CString("compound"))))
 	dot_compoundEdges(g);
-} finally {
-LEAVING("7t18nggek2s9vvb5opwqa8rwr","dotLayout");
-}
 }
 
 
@@ -493,7 +472,6 @@ throw new UnsupportedOperationException();
 @Original(version="2.38.0", path="lib/dotgen/dotinit.c", name="doDot", key="nedairhdof6qkmjjoh4h68zy", definition="static void doDot (Agraph_t* g)")
 public static void doDot(Globals zz, ST_Agraph_s g) {
 ENTERING("nedairhdof6qkmjjoh4h68zy","doDot");
-try {
     ST_Agraph_s ccs[];
     ST_Agraph_s sg;
     int ncc;
@@ -543,9 +521,6 @@ UNSUPPORTED("6lefivq8plsiwa47ucvy1ze1a"); // 	    agdelete(g, ccs[i]);
 UNSUPPORTED("flupwh3kosf3fkhkxllllt1"); // 	}
 UNSUPPORTED("5eru5cerydhchm7ojmgdlkv9y"); // 	free(ccs);
     }
-} finally {
-LEAVING("nedairhdof6qkmjjoh4h68zy","doDot");
-}
 }
 
 
@@ -560,12 +535,8 @@ public static CFunction dot_layout = new CFunctionAbstract("dot_layout") {
 @Original(version="2.38.0", path="lib/dotgen/dotinit.c", name="dot_layout", key="euvc3uoksq3e24augkwebfkcv", definition="void dot_layout(Agraph_t * g)")
 public static void dot_layout(Globals zz, ST_Agraph_s g) {
 ENTERING("euvc3uoksq3e24augkwebfkcv","dot_layout");
-try {
     if (agnnodes(g)!=0) doDot (zz, g);
     dotneato_postprocess(zz, g);
-} finally {
-LEAVING("euvc3uoksq3e24augkwebfkcv","dot_layout");
-}
 }
 
 
@@ -575,11 +546,7 @@ LEAVING("euvc3uoksq3e24augkwebfkcv","dot_layout");
 @Original(version="2.38.0", path="lib/dotgen/dotinit.c", name="dot_root", key="ca52dadcp7m8x0bqhaw4tvtaw", definition="Agraph_t * dot_root (void* p)")
 public static ST_Agraph_s dot_root(ST_Agobj_s p) {
 ENTERING("ca52dadcp7m8x0bqhaw4tvtaw","dot_root");
-try {
     return GD_dotroot(agroot(p));
-} finally {
-LEAVING("ca52dadcp7m8x0bqhaw4tvtaw","dot_root");
-}
 }
 
 

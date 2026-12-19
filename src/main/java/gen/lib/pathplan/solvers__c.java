@@ -45,7 +45,6 @@
  */
 package gen.lib.pathplan;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -59,7 +58,6 @@ public class solvers__c {
 @Original(version="2.38.0", path="lib/pathplan/solvers.c", name="solve3", key="2rap7a11ad4ugnphkh9gbn4xl", definition="int solve3(double *coeff, double *roots)")
 public static int solve3(double coeff[], double roots[]) {
 ENTERING("2rap7a11ad4ugnphkh9gbn4xl","solve3");
-try {
     double a, b, c, d;
     int rootn, i;
     double p, q, disc, b_over_3a, c_over_a, d_over_a;
@@ -94,9 +92,6 @@ try {
     for (i = 0; i < rootn; i++)
 	roots[i] -= b_over_3a;
     return rootn;
-} finally {
-LEAVING("2rap7a11ad4ugnphkh9gbn4xl","solve3");
-}
 }
 
 
@@ -108,7 +103,6 @@ LEAVING("2rap7a11ad4ugnphkh9gbn4xl","solve3");
 @Original(version="2.38.0", path="lib/pathplan/solvers.c", name="solve2", key="9b5238tdddphds1x726z0osdm", definition="int solve2(double *coeff, double *roots)")
 public static int solve2(double coeff[], double roots[]) {
 ENTERING("9b5238tdddphds1x726z0osdm","solve2");
-try {
     double a, b, c;
     double disc, b_over_2a, c_over_a;
     a = coeff[2]; b = coeff[1]; c = coeff[0];
@@ -127,9 +121,6 @@ try {
 	roots[1] = -2 * b_over_2a - roots[0];
 	return 2;
     }
-} finally {
-LEAVING("9b5238tdddphds1x726z0osdm","solve2");
-}
 }
 
 
@@ -141,7 +132,6 @@ LEAVING("9b5238tdddphds1x726z0osdm","solve2");
 @Original(version="2.38.0", path="lib/pathplan/solvers.c", name="solve1", key="8xtqt7j6wyxc1b6tj0qtcu1rd", definition="int solve1(double *coeff, double *roots)")
 public static int solve1(double coeff[], double roots[]) {
 ENTERING("8xtqt7j6wyxc1b6tj0qtcu1rd","solve1");
-try {
     double a, b;
     a = coeff[1]; b = coeff[0];
     if ((((a) < 1E-7) && ((a) > -1E-7))) {
@@ -152,9 +142,6 @@ try {
     }
     roots[0] = -b / a;
     return 1;
-} finally {
-LEAVING("8xtqt7j6wyxc1b6tj0qtcu1rd","solve1");
-}
 }
 
 

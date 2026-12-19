@@ -55,7 +55,6 @@ import static smetana.core.Macro.INT_MAX;
 import static smetana.core.Macro.INT_MIN;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -84,7 +83,6 @@ return simpleSplineRoute_w_(zz, tp.copy(), hp.copy(), (ST_Ppoly_t) poly.copy(), 
 }
 private static CArray<ST_pointf> simpleSplineRoute_w_(Globals zz, final ST_pointf tp, final ST_pointf hp, final ST_Ppoly_t poly, int[] n_spl_pts, boolean polyline) {
 ENTERING("7ebl6qohcfpf1b9ucih5r9qgp","simpleSplineRoute");
-try {
     final ST_Ppoly_t pl = new ST_Ppoly_t(), spl = new ST_Ppoly_t();
     final CArray<ST_pointf> eps = CArray.<ST_pointf>ALLOC__(2, ZType.ST_pointf);
     final CArray<ST_pointf> evs = CArray.<ST_pointf>ALLOC__(2, ZType.ST_pointf);
@@ -120,9 +118,6 @@ try {
     }
     n_spl_pts[0] = spl.pn;
     return zz.ps;
-} finally {
-LEAVING("7ebl6qohcfpf1b9ucih5r9qgp","simpleSplineRoute");
-}
 }
 
 
@@ -138,7 +133,6 @@ LEAVING("7ebl6qohcfpf1b9ucih5r9qgp","simpleSplineRoute");
 @Original(version="2.38.0", path="lib/common/routespl.c", name="routesplinesinit", key="bfsrazjf3vkf12stnke48vc8t", definition="int routesplinesinit()")
 public static int routesplinesinit(Globals zz) {
 ENTERING("bfsrazjf3vkf12stnke48vc8t","routesplinesinit");
-try {
     if (++zz.routeinit > 1) return 0;
     if ((zz.ps = CArray.<ST_pointf>ALLOC__(300, ZType.ST_pointf)) == null) {
 UNSUPPORTED("2qoo3na2ur9oh7hmvt6xv1txd"); // 	agerr(AGERR, "routesplinesinit: cannot allocate ps\n");
@@ -150,9 +144,6 @@ UNSUPPORTED("eleqpc2p2r3hvma6tipoy7tr"); // 	return 1;
     /*if (Verbose)
 	start_timer();*/
     return 0;
-} finally {
-LEAVING("bfsrazjf3vkf12stnke48vc8t","routesplinesinit");
-}
 }
 
 
@@ -164,16 +155,12 @@ LEAVING("bfsrazjf3vkf12stnke48vc8t","routesplinesinit");
 @Original(version="2.38.0", path="lib/common/routespl.c", name="routesplinesterm", key="55j3tny5cxemrsvrt3m21jxg8", definition="void routesplinesterm()")
 public static void routesplinesterm(Globals zz) {
 ENTERING("55j3tny5cxemrsvrt3m21jxg8","routesplinesterm");
-try {
     if (--zz.routeinit > 0) return;
     Memory.free(zz.ps);
     /*if (Verbose)
 	fprintf(stderr,
 		"routesplines: %d edges, %d boxes %.2f sec\n",
 		nedges, nboxes, elapsed_sec());*/
-} finally {
-LEAVING("55j3tny5cxemrsvrt3m21jxg8","routesplinesterm");
-}
 }
 
 
@@ -185,7 +172,6 @@ LEAVING("55j3tny5cxemrsvrt3m21jxg8","routesplinesterm");
 @Original(version="2.38.0", path="lib/common/routespl.c", name="limitBoxes", key="cu8ssjizw7ileqe9u7tcclq7k", definition="static void limitBoxes (boxf* boxes, int boxn, pointf *pps, int pn, int delta)")
 public static void limitBoxes(ST_boxf boxes[], int boxn, CArray<ST_pointf> pps, int pn, int delta) {
 ENTERING("cu8ssjizw7ileqe9u7tcclq7k","limitBoxes");
-try {
     int bi, si, splinepi;
     double t;
     final CArray<ST_pointf> sp = CArray.<ST_pointf>ALLOC__(4, ZType.ST_pointf);
@@ -224,9 +210,6 @@ try {
 	    }
 	}
     }
-} finally {
-LEAVING("cu8ssjizw7ileqe9u7tcclq7k","limitBoxes");
-}
 }
 
 
@@ -238,7 +221,6 @@ LEAVING("cu8ssjizw7ileqe9u7tcclq7k","limitBoxes");
 @Original(version="2.38.0", path="lib/common/routespl.c", name="", key="3mcnemqisisnqtd4mr72ej76y", definition="static pointf *_routesplines(path * pp, int *npoints, int polyline)")
 public static CArray<ST_pointf> _routesplines(Globals zz, ST_path pp, int npoints[], int polyline) {
 ENTERING("3mcnemqisisnqtd4mr72ej76y","_routesplines");
-try {
     final ST_Ppoly_t poly = new ST_Ppoly_t();
     final ST_Ppoly_t pl  = new ST_Ppoly_t(), spl = new ST_Ppoly_t();
     int splinepi;
@@ -474,9 +456,6 @@ UNSUPPORTED("7x5kpcbvg4va887hky7ufm45y"); // 	return NULL;  /* Bailout if no mem
     
     npoints[0] = spl.pn;
     return zz.ps;
-} finally {
-LEAVING("3mcnemqisisnqtd4mr72ej76y","_routesplines");
-}
 }
 
 
@@ -488,11 +467,7 @@ LEAVING("3mcnemqisisnqtd4mr72ej76y","_routesplines");
 @Original(version="2.38.0", path="lib/common/routespl.c", name="", key="axqoytp2rpr8crajhkuvns6q9", definition="pointf *routesplines(path * pp, int *npoints)")
 public static CArray<ST_pointf> routesplines(Globals zz, ST_path pp, int npoints[]) {
 ENTERING("axqoytp2rpr8crajhkuvns6q9","routesplines");
-try {
     return _routesplines (zz, pp, npoints, 0);
-} finally {
-LEAVING("axqoytp2rpr8crajhkuvns6q9","routesplines");
-}
 }
 
 
@@ -504,11 +479,7 @@ LEAVING("axqoytp2rpr8crajhkuvns6q9","routesplines");
 @Original(version="2.38.0", path="lib/common/routespl.c", name="", key="2v22s41xitwnnsljk9n01nrcy", definition="pointf *routepolylines(path * pp, int *npoints)")
 public static CArray<ST_pointf> routepolylines(Globals zz,ST_path pp, int npoints[]) {
 ENTERING("2v22s41xitwnnsljk9n01nrcy","routepolylines");
-try {
     return _routesplines (zz, pp, npoints, 1);
-} finally {
-LEAVING("2v22s41xitwnnsljk9n01nrcy","routepolylines");
-}
 }
 
 
@@ -523,7 +494,6 @@ public static int overlap(double i0, double i1, double j0, double j1) {return ov
 @Original(version="2.38.0", path="lib/common/routespl.c", name="", key="", definition="")
 public static int overlap(int i0, int i1, int j0, int j1) {
 ENTERING("65qv6x7ghwyt6hey5qd8cgizn","overlap");
-try {
     /* i'll bet there's an elegant way to do this */
     if (i1 <= j0)
 	return 0;
@@ -534,9 +504,6 @@ try {
     if ((j0 <= i1) && (i1 <= j1))
 	return (i1 - j0);
     return Math.min(i1 - i0, j1 - j0);
-} finally {
-LEAVING("65qv6x7ghwyt6hey5qd8cgizn","overlap");
-}
 }
 
 
@@ -548,7 +515,6 @@ LEAVING("65qv6x7ghwyt6hey5qd8cgizn","overlap");
 @Original(version="2.38.0", path="lib/common/routespl.c", name="checkpath", key="dxqjhiid5f58b9gjxp0v3j97b", definition="static int checkpath(int boxn, boxf* boxes, path* thepath)")
 public static int checkpath(int boxn, ST_boxf[] boxes, ST_path thepath) {
 ENTERING("dxqjhiid5f58b9gjxp0v3j97b","checkpath");
-try {
 	ST_boxf ba, bb;
     int bi, i, errs, l, r, d, u;
     int xoverlap, yoverlap;
@@ -727,9 +693,6 @@ UNSUPPORTED("btmwubugs9vkexo4yb7a5nqel"); // 	    return 1;
 	    thepath.end.p.y = (((ST_boxf)boxes[boxn - 1]).UR.y);
     }
     return 0;
-} finally {
-LEAVING("dxqjhiid5f58b9gjxp0v3j97b","checkpath");
-}
 }
 
 
@@ -741,7 +704,6 @@ LEAVING("dxqjhiid5f58b9gjxp0v3j97b","checkpath");
 @Original(version="2.38.0", path="lib/common/routespl.c", name="mkspacep", key="de6jvvw786rx88318tuuqywgq", definition="static int mkspacep(int size)")
 public static boolean mkspacep(Globals zz, int size) {
 ENTERING("de6jvvw786rx88318tuuqywgq","mkspacep");
-try {
     if (size > zz.maxpn) {
 	int newmax = zz.maxpn + (size / 300 + 1) * 300;
 	zz.ps = CArray.<ST_pointf>REALLOC__(newmax, zz.ps, ZType.ST_pointf);
@@ -752,9 +714,6 @@ UNSUPPORTED("btmwubugs9vkexo4yb7a5nqel"); // 	    return 1;
 	zz.maxpn = newmax;
     }
     return false;
-} finally {
-LEAVING("de6jvvw786rx88318tuuqywgq","mkspacep");
-}
 }
 
 

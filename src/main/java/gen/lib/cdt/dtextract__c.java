@@ -51,7 +51,6 @@ import static smetana.core.Macro.DT_OSET;
 import static smetana.core.Macro.DT_SET;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -70,7 +69,6 @@ public class dtextract__c {
 @Original(version="2.38.0", path="lib/cdt/dtextract.c", name="dtextract", key="ar89jjwhuitmbhut1o3ft3zpb", definition="Dtlink_t* dtextract(register Dt_t* dt)")
 public static ST_dtlink_s dtextract(ST_dt_s dt) {
 ENTERING("ar89jjwhuitmbhut1o3ft3zpb","dtextract");
-try {
 	ST_dtlink_s	list = null;
 	ST_dtlink_s	s[], ends[];
 	if((dt.data.type&(DT_OSET|DT_OBAG) )!=0)
@@ -89,9 +87,6 @@ UNSUPPORTED("4sml4zdr938yth6x815jt1dlm"); // 			*s = ((Dtlink_t*)0);
 	dt.data.size = 0;
 	dt.data.here = null;
 	return list;
-} finally {
-LEAVING("ar89jjwhuitmbhut1o3ft3zpb","dtextract");
-}
 }
 
 

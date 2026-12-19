@@ -57,7 +57,6 @@ import static smetana.core.Macro.ND_next;
 import static smetana.core.Macro.ND_onstack;
 import static smetana.core.Macro.ND_out;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -75,16 +74,12 @@ public class acyclic__c {
 @Original(version="2.38.0", path="lib/dotgen/acyclic.c", name="reverse_edge", key="9hm902ya6q6bq246ewuh67h38", definition="void reverse_edge(edge_t * e)")
 public static void reverse_edge(ST_Agedge_s e) {
 ENTERING("9hm902ya6q6bq246ewuh67h38","reverse_edge");
-try {
     ST_Agedge_s f;
     delete_fast_edge(e);
     if ((f = find_fast_edge(aghead(e), agtail(e)))!=null)
 	merge_oneway(e, f);
     else
 	virtual_edge(aghead(e), agtail(e), e);
-} finally {
-LEAVING("9hm902ya6q6bq246ewuh67h38","reverse_edge");
-}
 }
 
 
@@ -94,7 +89,6 @@ LEAVING("9hm902ya6q6bq246ewuh67h38","reverse_edge");
 @Original(version="2.38.0", path="lib/dotgen/acyclic.c", name="dfs", key="e9h7n52fs8rucrug9tr0zebe2", definition="static void  dfs(node_t * n)")
 public static void dfs(ST_Agnode_s n) {
 ENTERING("e9h7n52fs8rucrug9tr0zebe2","dfs");
-try {
     int i;
     ST_Agedge_s e;
     ST_Agnode_s w;
@@ -114,9 +108,6 @@ try {
 	}
     }
     ND_onstack(n, 0);
-} finally {
-LEAVING("e9h7n52fs8rucrug9tr0zebe2","dfs");
-}
 }
 
 
@@ -126,7 +117,6 @@ LEAVING("e9h7n52fs8rucrug9tr0zebe2","dfs");
 @Original(version="2.38.0", path="lib/dotgen/acyclic.c", name="acyclic", key="1ejgnwd7ek344caegjwg46n6h", definition="void acyclic(graph_t * g)")
 public static void acyclic_(ST_Agraph_s g) {
 ENTERING("1ejgnwd7ek344caegjwg46n6h","acyclic_");
-try {
     int c;
     ST_Agnode_s n;
     
@@ -137,9 +127,6 @@ try {
 	for (n = GD_nlist(g); n!=null; n = ND_next(n))
 	    dfs(n);
     }
-} finally {
-LEAVING("1ejgnwd7ek344caegjwg46n6h","acyclic_");
-}
 }
 
 

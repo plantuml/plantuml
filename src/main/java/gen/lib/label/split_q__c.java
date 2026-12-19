@@ -53,7 +53,6 @@ import static gen.lib.label.rectangle__c.RectArea;
 import static smetana.core.Macro.NODECARD;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -75,7 +74,6 @@ public class split_q__c {
 @Original(version="2.38.0", path="lib/label/split_q.c", name="SplitNode", key="6vl3snxd6k95gamfkwfsfdguc", definition="void SplitNode(RTree_t * rtp, Node_t * n, Branch_t * b, Node_t ** nn)")
 public static void SplitNode(ST_RTree rtp, ST_Node_t___ n, ST_Branch_t b, ST_Node_t___ nn[]) {
 ENTERING("6vl3snxd6k95gamfkwfsfdguc","SplitNode");
-try {
      ST_PartitionVars p;
      int level;
      int area;
@@ -103,9 +101,6 @@ UNSUPPORTED("z7xk6s3hzi3qcoiq2exj9hpv"); // 	rtp->SplitMeritSum += (float) rtp->
      nn[0].level = level;
      LoadNodes(rtp, n, nn[0], p);
 //     assert(n->count + (*nn)->count == 64 + 1);
-} finally {
-LEAVING("6vl3snxd6k95gamfkwfsfdguc","SplitNode");
-}
 }
 
 
@@ -117,7 +112,6 @@ LEAVING("6vl3snxd6k95gamfkwfsfdguc","SplitNode");
 @Original(version="2.38.0", path="lib/label/split_q.c", name="GetBranches", key="al7lyin008m7kvrvuxhcuvn61", definition="static void GetBranches(RTree_t * rtp, Node_t * n, Branch_t * b)")
 public static void GetBranches(ST_RTree rtp, ST_Node_t___ n, ST_Branch_t b) {
 ENTERING("al7lyin008m7kvrvuxhcuvn61","GetBranches");
-try {
      int i;
 //     assert(n);
 //     assert(b);
@@ -136,9 +130,6 @@ try {
      }
      rtp.split.CoverSplitArea = RectArea((ST_Rect_t)rtp.split.CoverSplit);
      InitNode(n);
-} finally {
-LEAVING("al7lyin008m7kvrvuxhcuvn61","GetBranches");
-}
 }
 
 
@@ -150,7 +141,6 @@ LEAVING("al7lyin008m7kvrvuxhcuvn61","GetBranches");
 @Original(version="2.38.0", path="lib/label/split_q.c", name="MethodZero", key="4woz5xy4gjlahoj7no3ljxmex", definition="static void MethodZero(RTree_t * rtp)")
 public static void MethodZero(ST_RTree rtp) {
 ENTERING("4woz5xy4gjlahoj7no3ljxmex","MethodZero");
-try {
      ST_Rect_t r;
      int i, growth0, growth1, diff, biggestDiff;
      int group, chosen=0, betterGroup=0;
@@ -217,9 +207,6 @@ UNSUPPORTED("flupwh3kosf3fkhkxllllt1"); // 	}
  // 	   rtp->split.Partitions[0].count[1] == 64 + 1);
  //     assert(rtp->split.Partitions[0].count[0] >= rtp->MinFill
  // 	   && rtp->split.Partitions[0].count[1] >= rtp->MinFill);
-} finally {
-LEAVING("4woz5xy4gjlahoj7no3ljxmex","MethodZero");
-}
 }
 
 
@@ -231,7 +218,6 @@ LEAVING("4woz5xy4gjlahoj7no3ljxmex","MethodZero");
 @Original(version="2.38.0", path="lib/label/split_q.c", name="PickSeeds", key="8rui4cun4tvq5xy6ke6r3p55e", definition="static void PickSeeds(RTree_t * rtp)")
 public static void PickSeeds(ST_RTree rtp) {
 ENTERING("8rui4cun4tvq5xy6ke6r3p55e","PickSeeds");
-try {
    int i, j;
    int waste, worst;
    int seed0=0, seed1=0;
@@ -259,9 +245,6 @@ try {
      }
      Classify(rtp, seed0, 0);
      Classify(rtp, seed1, 1);
-} finally {
-LEAVING("8rui4cun4tvq5xy6ke6r3p55e","PickSeeds");
-}
 }
 
 
@@ -273,7 +256,6 @@ LEAVING("8rui4cun4tvq5xy6ke6r3p55e","PickSeeds");
 @Original(version="2.38.0", path="lib/label/split_q.c", name="Classify", key="4qyy2dpbkziuubssvfwb8u1sh", definition="static void Classify(RTree_t * rtp, int i, int group)")
 public static void Classify(ST_RTree rtp, int i, int group) {
 ENTERING("4qyy2dpbkziuubssvfwb8u1sh","Classify");
-try {
 //     assert(!rtp->split.Partitions[0].taken[i]);
 	rtp.split.Partitions[0].partition[i]=group;
 	rtp.split.Partitions[0].taken[i]=1;
@@ -289,9 +271,6 @@ try {
 
 	rtp.split.Partitions[0].count[group]=
 	rtp.split.Partitions[0].count[group]+1;
-} finally {
-LEAVING("4qyy2dpbkziuubssvfwb8u1sh","Classify");
-}
 }
 
 
@@ -304,7 +283,6 @@ LEAVING("4qyy2dpbkziuubssvfwb8u1sh","Classify");
 @Original(version="2.38.0", path="lib/label/split_q.c", name="LoadNodes", key="ay7l4setwyl3hbx4o2jpa7vyz", definition="static void LoadNodes(RTree_t * rtp, Node_t * n, Node_t * q, 		      struct PartitionVars *p)")
 public static void LoadNodes(ST_RTree rtp, ST_Node_t___ n, ST_Node_t___ q, ST_PartitionVars p) {
 ENTERING("ay7l4setwyl3hbx4o2jpa7vyz","LoadNodes");
-try {
      int i;
      assert(n!=null);
      assert(q!=null);
@@ -318,9 +296,6 @@ try {
  	else if (rtp.split.Partitions[0].partition[i] == 1)
  	    AddBranch(rtp, rtp.split.BranchBuf[i], q, null);
      }
-} finally {
-LEAVING("ay7l4setwyl3hbx4o2jpa7vyz","LoadNodes");
-}
 }
 
 
@@ -343,10 +318,6 @@ ENTERING("dvgjc83sogjhzf5kxpir405rh","InitPVars");
          rtp.split.Partitions[0].taken[i]=0;
          rtp.split.Partitions[0].partition[i]=-1;
      }
-try {
-} finally {
-LEAVING("dvgjc83sogjhzf5kxpir405rh","InitPVars");
-}
 }
 
 

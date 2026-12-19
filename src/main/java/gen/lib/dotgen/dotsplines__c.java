@@ -126,7 +126,6 @@ import static smetana.core.Macro.ROUND;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.Macro.VIRTUAL;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 import static smetana.core.debug.SmetanaDebug.SMETANA_TRACE;
 
 import gen.annotation.Difficult;
@@ -172,16 +171,12 @@ return boxfof_w_(llx, lly, urx, ury).copy();
 }
 private static ST_boxf boxfof_w_(double llx, double lly, double urx, double ury) {
 ENTERING("1vvsta5i8of59frav6uymguav","boxfof");
-try {
     final ST_boxf b = new ST_boxf();
     b.LL.x = llx;
     b.LL.y = lly;
     b.UR.x = urx;
     b.UR.y = ury;
     return b;
-} finally {
-LEAVING("1vvsta5i8of59frav6uymguav","boxfof");
-}
 }
 
 
@@ -192,16 +187,12 @@ LEAVING("1vvsta5i8of59frav6uymguav","boxfof");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="getmainedge", key="dobhmc46zwtvv8rg3ywntl91j", definition="static edge_t* getmainedge(edge_t * e)")
 public static ST_Agedge_s getmainedge(ST_Agedge_s e) {
 ENTERING("dobhmc46zwtvv8rg3ywntl91j","getmainedge");
-try {
     ST_Agedge_s le = e;
     while (ED_to_virt(le)!=null)
 	le = ED_to_virt(le);
     while (ED_to_orig(le)!=null)
 	le = ED_to_orig(le);
     return le;
-} finally {
-LEAVING("dobhmc46zwtvv8rg3ywntl91j","getmainedge");
-}
 }
 
 
@@ -216,12 +207,8 @@ public static CFunction spline_merge = new CFunctionAbstract("spline_merge") {
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="spline_merge", key="ddeny5ht7w8b16ztj5zt840ld", definition="static boolean spline_merge(node_t * n)")
 public static boolean spline_merge(ST_Agnode_s n) {
 ENTERING("ddeny5ht7w8b16ztj5zt840ld","spline_merge");
-try {
     return ((ND_node_type(n) == 1)
 	    && ((ND_in(n).size > 1) || (ND_out(n).size > 1)));
-} finally {
-LEAVING("ddeny5ht7w8b16ztj5zt840ld","spline_merge");
-}
 }
 
 
@@ -236,7 +223,6 @@ public static CFunction swap_ends_p = new CFunctionAbstract("swap_ends_p") {
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="swap_ends_p", key="36ofw2qfqlh5ci8gc8cfkqgg3", definition="static boolean swap_ends_p(edge_t * e)")
 public static boolean swap_ends_p(ST_Agedge_s e) {
 ENTERING("36ofw2qfqlh5ci8gc8cfkqgg3","swap_ends_p");
-try {
     while (ED_to_orig(e)!=null)
 	e = ED_to_orig(e);
     if (ND_rank(aghead(e)) > ND_rank(agtail(e)))
@@ -246,9 +232,6 @@ try {
     if (ND_order(aghead(e)) >= ND_order(agtail(e)))
 	return false;
     return true;
-} finally {
-LEAVING("36ofw2qfqlh5ci8gc8cfkqgg3","swap_ends_p");
-}
 }
 
 
@@ -265,7 +248,6 @@ return portcmp_w_(p0.copy(), p1.copy());
 }
 private static int portcmp_w_(final ST_port p0, final ST_port p1) {
 ENTERING("3krohso3quojiv4fveh1en7o6","portcmp");
-try {
     int rv;
     if (p1.defined == false)
 	return (p0.defined ? 1 : 0);
@@ -275,9 +257,6 @@ try {
     if (rv == 0)
 	rv = (int) (p0.p.y - p1.p.y);
     return rv;
-} finally {
-LEAVING("3krohso3quojiv4fveh1en7o6","portcmp");
-}
 }
 
 
@@ -291,7 +270,6 @@ LEAVING("3krohso3quojiv4fveh1en7o6","portcmp");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="swap_bezier", key="10wbtt4gwnxgqutinpj4ymjpk", definition="static void swap_bezier(bezier * old, bezier * new)")
 public static void swap_bezier(CArray<ST_bezier> old, CArray<ST_bezier> new_) {
 ENTERING("10wbtt4gwnxgqutinpj4ymjpk","swap_bezier");
-try {
 	CArray<ST_pointf> list;
 	CArray<ST_pointf> lp;
 	CArray<ST_pointf> olp;
@@ -313,9 +291,6 @@ try {
     new_.get__(0).eflag = old.get__(0).sflag;
     new_.get__(0).sp.___(old.get__(0).ep);
     new_.get__(0).ep.___(old.get__(0).sp);
-} finally {
-LEAVING("10wbtt4gwnxgqutinpj4ymjpk","swap_bezier");
-}
 }
 
 
@@ -327,7 +302,6 @@ LEAVING("10wbtt4gwnxgqutinpj4ymjpk","swap_bezier");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="swap_spline", key="3256l3e2huarsy29dd97vqj85", definition="static void swap_spline(splines * s)")
 public static void swap_spline(ST_splines s) {
 ENTERING("3256l3e2huarsy29dd97vqj85","swap_spline");
-try {
 	CArray<ST_bezier> list;
 	CArray<ST_bezier> lp;
 	CArray<ST_bezier> olp;
@@ -347,9 +321,6 @@ try {
 	Memory.free(s.list.get__(i).list);
     Memory.free(s.list);
     s.list = list;
-} finally {
-LEAVING("3256l3e2huarsy29dd97vqj85","swap_spline");
-}
 }
 
 
@@ -361,7 +332,6 @@ LEAVING("3256l3e2huarsy29dd97vqj85","swap_spline");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="edge_normalize", key="dgkssqjj566ifra0xy7m46qsb", definition="static void edge_normalize(graph_t * g)")
 public static void edge_normalize(Globals zz, ST_Agraph_s g) {
 ENTERING("dgkssqjj566ifra0xy7m46qsb","edge_normalize");
-try {
     ST_Agedge_s e;
     ST_Agnode_s n;
     for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) {
@@ -370,9 +340,6 @@ try {
 		swap_spline(ED_spl(e));
 	}
     }
-} finally {
-LEAVING("dgkssqjj566ifra0xy7m46qsb","edge_normalize");
-}
 }
 
 
@@ -428,7 +395,6 @@ private final static int AUXGRAPH = 128;
 static void _dot_splines(Globals zz, ST_Agraph_s g, int normalize)
 {
 ENTERING("6agx6m2qof9lg57co232lwakj","_dot_splines");
-try {
     int i, j, k, n_nodes, n_edges, ind, cnt;
     ST_Agnode_s n;
     final ST_Agedgeinfo_t fwdedgeai = new ST_Agedgeinfo_t(), fwdedgebi = new ST_Agedgeinfo_t();
@@ -694,9 +660,6 @@ UNSUPPORTED("flupwh3kosf3fkhkxllllt1"); // 	}
     } 
     zz.State = GVSPLINES;
     zz.EdgeLabelsDone = 1;
-} finally {
-LEAVING("6agx6m2qof9lg57co232lwakj","_dot_splines");
-}
 }
 
 
@@ -708,11 +671,7 @@ LEAVING("6agx6m2qof9lg57co232lwakj","_dot_splines");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="dot_splines", key="5n306wbdfjbfnimdo9lg6jjaa", definition="void dot_splines(graph_t * g)")
 public static void dot_splines(Globals zz, ST_Agraph_s g) {
 ENTERING("5n306wbdfjbfnimdo9lg6jjaa","dot_splines");
-try {
     _dot_splines (zz, g, 1);
-} finally {
-LEAVING("5n306wbdfjbfnimdo9lg6jjaa","dot_splines");
-}
 }
 
 
@@ -724,7 +683,6 @@ LEAVING("5n306wbdfjbfnimdo9lg6jjaa","dot_splines");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="place_vnlabel", key="8jja9ukzsq8tlb9yy7uzavg91", definition="static void  place_vnlabel(node_t * n)")
 public static void place_vnlabel(ST_Agnode_s n) {
 ENTERING("8jja9ukzsq8tlb9yy7uzavg91","place_vnlabel");
-try {
     final ST_pointf dimen = new ST_pointf();
     double width;
     ST_Agedge_s e;
@@ -737,9 +695,6 @@ try {
     ED_label(e).pos.x = ND_coord(n).x + width / 2.0;
     ED_label(e).pos.y = ND_coord(n).y;
     ED_label(e).set= false ? 0 : 1;
-} finally {
-LEAVING("8jja9ukzsq8tlb9yy7uzavg91","place_vnlabel");
-}
 }
 
 
@@ -751,7 +706,6 @@ LEAVING("8jja9ukzsq8tlb9yy7uzavg91","place_vnlabel");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="setflags", key="598jn37hjkm7j0kcg2nmdvlwq", definition="static void  setflags(edge_t *e, int hint1, int hint2, int f3)")
 public static void setflags(ST_Agedge_s e, int hint1, int hint2, int f3) {
 ENTERING("598jn37hjkm7j0kcg2nmdvlwq","setflags");
-try {
     int f1, f2;
     if (hint1 != 0)
 	f1 = hint1;
@@ -777,9 +731,6 @@ try {
 	    f2 = 16;
     }
     ED_tree_index(e, (f1 | f2 | f3));
-} finally {
-LEAVING("598jn37hjkm7j0kcg2nmdvlwq","setflags");
-}
 }
 
 
@@ -806,7 +757,6 @@ public static CFunction edgecmp = new CFunctionAbstract("edgecmp") {
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="edgecmp", key="1nf1s6wkn35ptjn884ii56fh", definition="static int edgecmp(edge_t** ptr0, edge_t** ptr1)")
 public static int edgecmp(CArrayOfStar<ST_Agedge_s> ptr0, CArrayOfStar<ST_Agedge_s> ptr1) {
 ENTERING("1nf1s6wkn35ptjn884ii56fh","edgecmp");
-try {
     ST_Agedge_s e0, e1, ea, eb, le0, le1;
     int et0, et1, v0, v1, rv;
     double t0, t1;
@@ -859,9 +809,6 @@ try {
     if (et0 == 2 && (ED_label(e0) != ED_label(e1)))
 	 UNSUPPORTED("return (int) (ED_label(e0) - ED_label(e1))");
     return (e0.tag.seq - e1.tag.seq);
-} finally {
-LEAVING("1nf1s6wkn35ptjn884ii56fh","edgecmp");
-}
 }
 
 
@@ -876,7 +823,6 @@ public static CFunction edgelblcmpfn = new CFunctionAbstract("edgelblcmpfn") {
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="edgelblcmpfn", key="bmsa24i3avg14po4sp17yh89k", definition="static int edgelblcmpfn(edge_t** ptr0, edge_t** ptr1)")
 public static int edgelblcmpfn(CArrayOfStar<ST_Agedge_s> ptr0, CArrayOfStar<ST_Agedge_s> ptr1) {
 ENTERING("bmsa24i3avg14po4sp17yh89k","edgelblcmpfn");
-try {
     ST_Agedge_s e0, e1;
     final ST_pointf sz0 = new ST_pointf(), sz1 = new ST_pointf();
     e0 = ptr0.get_(0);
@@ -899,9 +845,6 @@ try {
     }
     else
  	return 0;
-} finally {
-LEAVING("bmsa24i3avg14po4sp17yh89k","edgelblcmpfn");
-}
 }
 
 
@@ -918,7 +861,6 @@ LEAVING("bmsa24i3avg14po4sp17yh89k","edgelblcmpfn");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="makeSimpleFlatLabels", key="3xmylrnypvoqrj2yrxnomsj5k", definition="static void makeSimpleFlatLabels (node_t* tn, node_t* hn, edge_t** edges, int ind, int cnt, int et, int n_lbls)")
 public static void makeSimpleFlatLabels(Globals zz, ST_Agnode_s tn, ST_Agnode_s hn, CArrayOfStar<ST_Agedge_s> edges, int ind, int cnt, int et, int n_lbls) {
 ENTERING("3xmylrnypvoqrj2yrxnomsj5k","makeSimpleFlatLabels");
-try {
 	CArray<ST_pointf> ps;
     final ST_Ppoly_t poly = new ST_Ppoly_t();
     int pn[] = new int[1];
@@ -1066,9 +1008,6 @@ try {
     }
     
     Memory.free (earray);
-} finally {
-LEAVING("3xmylrnypvoqrj2yrxnomsj5k","makeSimpleFlatLabels");
-}
 }
 
 
@@ -1082,7 +1021,6 @@ LEAVING("3xmylrnypvoqrj2yrxnomsj5k","makeSimpleFlatLabels");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="makeSimpleFlat", key="8kqyzk43ovc2sq6jegua6ytp", definition="static void makeSimpleFlat (node_t* tn, node_t* hn, edge_t** edges, int ind, int cnt, int et)")
 public static void makeSimpleFlat(Globals zz, ST_Agnode_s tn, ST_Agnode_s hn, CArrayOfStar<ST_Agedge_s> edges, int ind, int cnt, int et) {
 ENTERING("8kqyzk43ovc2sq6jegua6ytp","makeSimpleFlat");
-try {
     ST_Agedge_s e = edges.get_(ind);
     final CArray<ST_pointf> points = CArray.<ST_pointf>ALLOC__(10, ZType.ST_pointf);
     final ST_pointf tp = new ST_pointf(), hp = new ST_pointf();
@@ -1120,9 +1058,6 @@ UNSUPPORTED("59cwjy3j5e0igp278migykzi"); // 	    points[pointn++] = hp;
 	dy += stepy;
 	clip_and_install(zz, e, aghead(e), points, pointn, zz.sinfo);
     }
-} finally {
-LEAVING("8kqyzk43ovc2sq6jegua6ytp","makeSimpleFlat");
-}
 }
 
 
@@ -1134,7 +1069,6 @@ LEAVING("8kqyzk43ovc2sq6jegua6ytp","makeSimpleFlat");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="make_flat_adj_edges", key="bhnjospwghq4plid12757c928", definition="static void make_flat_adj_edges(graph_t* g, path* P, edge_t** edges, int ind, int cnt, edge_t* e0,                     int et)")
 public static void make_flat_adj_edges(Globals zz, ST_Agraph_s g, ST_path P, CArrayOfStar<ST_Agedge_s> edges, int ind, int cnt, ST_Agedge_s e0, int et) {
 ENTERING("bhnjospwghq4plid12757c928","make_flat_adj_edges");
-try {
     ST_Agnode_s n;
     ST_Agnode_s tn, hn;
     ST_Agedge_s e;
@@ -1268,9 +1202,6 @@ UNSUPPORTED("22prbnbyxmapn1fcer1sktez7"); //     cleanupCloneGraph (auxg, attrs)
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("bhnjospwghq4plid12757c928","make_flat_adj_edges");
-}
 }
 
 
@@ -1282,7 +1213,6 @@ LEAVING("bhnjospwghq4plid12757c928","make_flat_adj_edges");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="makeFlatEnd", key="fybar4mljnmkh3kure5k1eod", definition="static void makeFlatEnd (graph_t* g, spline_info_t* sp, path* P, node_t* n, edge_t* e, pathend_t* endp,              boolean isBegin)")
 public static void makeFlatEnd(Globals zz, ST_Agraph_s g, ST_spline_info_t sp, ST_path P, ST_Agnode_s n, ST_Agedge_s e, ST_pathend_t endp, boolean isBegin) {
 ENTERING("fybar4mljnmkh3kure5k1eod","makeFlatEnd");
-try {
     final ST_boxf b = new ST_boxf();
     b.___(maximal_bbox(g, sp, n, null, e));
     endp.nb.___(b);
@@ -1294,9 +1224,6 @@ try {
     b.___(makeregularend((ST_boxf) b, (1<<2), ND_coord(n).y + GD_rank(g).get__(ND_rank(n)).ht2));
     if (b.LL.x < b.UR.x && b.LL.y < b.UR.y)
 UNSUPPORTED("cmjm4y40vf7wklmgz0ae4k36v"); // 	endp->boxes[endp->boxn++] = b;
-} finally {
-LEAVING("fybar4mljnmkh3kure5k1eod","makeFlatEnd");
-}
 }
 
 
@@ -1339,7 +1266,6 @@ private static ST_Agnode_s findLabelVnodeByAlg(ST_Agraph_s g, ST_Agedge_s e) {
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="make_flat_labeled_edge", key="w8ptjibydq995d2lexg85mku", definition="static void make_flat_labeled_edge(graph_t* g, spline_info_t* sp, path* P, edge_t* e, int et)")
 public static void make_flat_labeled_edge(Globals zz, ST_Agraph_s g, ST_spline_info_t sp, ST_path P, ST_Agedge_s e, int et) {
 ENTERING("w8ptjibydq995d2lexg85mku","make_flat_labeled_edge");
-try {
     ST_Agnode_s tn, hn, ln;
     CArray<ST_pointf> ps = null;
     final ST_pathend_t tend = new ST_pathend_t(), hend = new ST_pathend_t();
@@ -1429,9 +1355,6 @@ UNSUPPORTED("1uunj4jbr2uhiqxwor6rzmr3j"); // 	pn = 7;
 	if (pn[0] == 0) return;
     }
     clip_and_install(zz, e, aghead(e), ps, pn[0], zz.sinfo);
-} finally {
-LEAVING("w8ptjibydq995d2lexg85mku","make_flat_labeled_edge");
-}
 }
 
 
@@ -1523,7 +1446,6 @@ throw new UnsupportedOperationException();
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="make_flat_edge", key="6yr3jfkljl5w0z6dv354ryx63", definition="static void make_flat_edge(graph_t* g, spline_info_t* sp, path * P, edge_t ** edges, int ind, int cnt, int et)")
 public static void make_flat_edge(Globals zz, ST_Agraph_s g, ST_spline_info_t sp, ST_path P, CArrayOfStar<ST_Agedge_s> edges, int ind, int cnt, int et) {
 ENTERING("6yr3jfkljl5w0z6dv354ryx63","make_flat_edge");
-try {
     ST_Agnode_s tn, hn;
     final ST_Agedgeinfo_t fwdedgei = new ST_Agedgeinfo_t();
     final ST_Agedgepair_s fwdedge = new ST_Agedgepair_s();
@@ -1635,9 +1557,6 @@ try {
 	clip_and_install(zz, e, aghead(e), ps, pn[0], zz.sinfo);
 	P.nbox = 0;
     }
-} finally {
-LEAVING("6yr3jfkljl5w0z6dv354ryx63","make_flat_edge");
-}
 }
 
 
@@ -1648,7 +1567,6 @@ LEAVING("6yr3jfkljl5w0z6dv354ryx63","make_flat_edge");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="makeLineEdge", key="2n9bpvx34fnukqu1f9u4v7v6n", definition="static int  makeLineEdge(graph_t* g, edge_t* fe, pointf* points, node_t** hp)")
 public static int makeLineEdge(ST_Agraph_s g, ST_Agedge_s fe, __ptr__ points, __ptr__ hp) {
 ENTERING("2n9bpvx34fnukqu1f9u4v7v6n","makeLineEdge");
-try {
  UNSUPPORTED("d9cz56vtrl0ri6hz88cumukuf"); // static int 
 UNSUPPORTED("1act0rov08v6lg5ydqldks7d1"); // makeLineEdge(graph_t* g, edge_t* fe, pointf* points, node_t** hp)
 UNSUPPORTED("erg9i1970wdri39osu8hx2a6e"); // {
@@ -1709,9 +1627,6 @@ UNSUPPORTED("abnopd2ggrpdb538wf7zsmrhq"); //     return pn;
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("2n9bpvx34fnukqu1f9u4v7v6n","makeLineEdge");
-}
 }
 
 
@@ -1723,7 +1638,6 @@ private static final int NUMPTS = 2000;
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="make_regular_edge", key="30wfq1dby4t07hft9io52nq6z", definition="static void make_regular_edge(graph_t* g, spline_info_t* sp, path * P, edge_t ** edges, int ind, int cnt, int et)")
 public static void make_regular_edge(Globals zz, ST_Agraph_s g, ST_spline_info_t sp, ST_path P, CArrayOfStar<ST_Agedge_s> edges, int ind, int cnt, int et) {
 ENTERING("30wfq1dby4t07hft9io52nq6z","make_regular_edge");
-try {
     ST_Agnode_s tn, hn = null;
     final ST_Agedgeinfo_t fwdedgeai = new ST_Agedgeinfo_t(), fwdedgebi = new ST_Agedgeinfo_t(), fwdedgei = new ST_Agedgeinfo_t();
     final ST_Agedgepair_s fwdedgea = new ST_Agedgepair_s(), fwdedgeb = new ST_Agedgepair_s(), fwdedge = new ST_Agedgepair_s();
@@ -1932,9 +1846,6 @@ UNSUPPORTED("8qwp7ddy5ztgam63fzfjmu890"); // 	pointfs2 = RALLOC(numpts2, pointfs
 	    zz.pointfs2.get__(i).___(zz.pointfs.get__(i));
 	clip_and_install(zz, e, aghead(e), zz.pointfs2, pointn[0], zz.sinfo);
     }
-} finally {
-LEAVING("30wfq1dby4t07hft9io52nq6z","make_regular_edge");
-}
 }
 
 
@@ -1946,7 +1857,6 @@ LEAVING("30wfq1dby4t07hft9io52nq6z","make_regular_edge");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="completeregularpath", key="va61hggynvb6z6j34w7otmab", definition="static void completeregularpath(path * P, edge_t * first, edge_t * last, 		    pathend_t * tendp, pathend_t * hendp, boxf * boxes, 		    int boxn, int flag)")
 public static void completeregularpath(ST_path P, ST_Agedge_s first, ST_Agedge_s last, ST_pathend_t tendp, ST_pathend_t hendp, ST_boxf[] boxes, int boxn, int flag) {
 ENTERING("va61hggynvb6z6j34w7otmab","completeregularpath");
-try {
     ST_Agedge_s uleft, uright, lleft, lright;
     int i, fb, lb;
     ST_splines spl;
@@ -1989,9 +1899,6 @@ try {
     for (i = hendp.boxn[0] - 1; i >= 0; i--)
 	add_box(P, (hendp).boxes[i]);
     adjustregularpath(P, fb, lb);
-} finally {
-LEAVING("va61hggynvb6z6j34w7otmab","completeregularpath");
-}
 }
 
 
@@ -2007,7 +1914,6 @@ return makeregularend_w_(b.copy(), side, y).copy();
 }
 private static ST_boxf makeregularend_w_(final ST_boxf b, int side, double y) {
 ENTERING("3wwhczhpkcnflwr1l9wcga7tq","makeregularend");
-try {
     final ST_boxf newb = new ST_boxf();
     switch (side) {
     case (1<<0):
@@ -2018,9 +1924,6 @@ try {
 	break;
     }
     return newb;
-} finally {
-LEAVING("3wwhczhpkcnflwr1l9wcga7tq","makeregularend");
-}
 }
 
 
@@ -2032,7 +1935,6 @@ LEAVING("3wwhczhpkcnflwr1l9wcga7tq","makeregularend");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="adjustregularpath", key="88xrlzjovkxcnay9b2y5zyiid", definition="static void adjustregularpath(path * P, int fb, int lb)")
 public static void adjustregularpath(ST_path P, int fb, int lb) {
 ENTERING("88xrlzjovkxcnay9b2y5zyiid","adjustregularpath");
-try {
 	ST_boxf bp1, bp2;
     int i, x;
     for (i = fb-1; i < lb+1; i++) {
@@ -2066,9 +1968,6 @@ try {
 		bp1.UR.x = bp2.LL.x + 16;
 	} 
     }
-} finally {
-LEAVING("88xrlzjovkxcnay9b2y5zyiid","adjustregularpath");
-}
 }
 
 
@@ -2084,7 +1983,6 @@ return rank_box_w_(sp, g, r).copy();
 }
 private static ST_boxf rank_box_w_(ST_spline_info_t sp, ST_Agraph_s g, int r) {
 ENTERING("bajn5vx0isu427n6dh131b985","rank_box");
-try {
     final ST_boxf b = new ST_boxf();
     ST_Agnode_s /* *right0, *right1, */  left0, left1;
     b.___(sp.Rank_box[r]);
@@ -2100,9 +1998,6 @@ try {
 	sp.Rank_box[r].___(b);
     }
     return b;
-} finally {
-LEAVING("bajn5vx0isu427n6dh131b985","rank_box");
-}
 }
 
 
@@ -2114,7 +2009,6 @@ LEAVING("bajn5vx0isu427n6dh131b985","rank_box");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="straight_len", key="6qwcnugx2ytjrvi5rgxzyzg5i", definition="static int straight_len(node_t * n)")
 public static int straight_len(ST_Agnode_s n) {
 ENTERING("6qwcnugx2ytjrvi5rgxzyzg5i","straight_len");
-try {
     int cnt = 0;
     ST_Agnode_s v;
     v = n;
@@ -2129,9 +2023,6 @@ try {
 	cnt++;
     }
     return cnt;
-} finally {
-LEAVING("6qwcnugx2ytjrvi5rgxzyzg5i","straight_len");
-}
 }
 
 
@@ -2143,7 +2034,6 @@ LEAVING("6qwcnugx2ytjrvi5rgxzyzg5i","straight_len");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="", key="15pgjjuil2c1rjldu29j07gbz", definition="static edge_t *straight_path(edge_t * e, int cnt, pointf * plist, int *np)")
 public static ST_Agedge_s straight_path(ST_Agedge_s e, int cnt, CArray<ST_pointf> plist, int np[]) {
 ENTERING("15pgjjuil2c1rjldu29j07gbz","straight_path");
-try {
     int n = np[0];
     ST_Agedge_s f = e;
     while ((cnt--)!=0)
@@ -2152,9 +2042,6 @@ try {
     plist.get__(np[0]++).___(plist.get__(n - 1));
     plist.get__(np[0]).___(ND_coord(agtail(f)));  /* will be overwritten by next spline */
     return f;
-} finally {
-LEAVING("15pgjjuil2c1rjldu29j07gbz","straight_path");
-}
 }
 
 
@@ -2166,7 +2053,6 @@ LEAVING("15pgjjuil2c1rjldu29j07gbz","straight_path");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="recover_slack", key="4ilkzqtegd5uffawb4qcjthu1", definition="static void recover_slack(edge_t * e, path * p)")
 public static void recover_slack(Globals zz, ST_Agedge_s e, ST_path p) {
 ENTERING("4ilkzqtegd5uffawb4qcjthu1","recover_slack");
-try {
     int b;
     ST_Agnode_s vn;
     b = 0;			/* skip first rank box */
@@ -2187,9 +2073,6 @@ try {
 					     p.boxes[b].UR.x) / 2),
 		      (int)p.boxes[b].UR.x);
     }
-} finally {
-LEAVING("4ilkzqtegd5uffawb4qcjthu1","recover_slack");
-}
 }
 
 
@@ -2201,13 +2084,9 @@ LEAVING("4ilkzqtegd5uffawb4qcjthu1","recover_slack");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="resize_vn", key="3vmg1q1r0eb14etvjdk4cukpd", definition="static void resize_vn(vn, lx, cx, rx) node_t *vn")
 public static void resize_vn(ST_Agnode_s vn, int lx, int cx, int rx) {
 ENTERING("3vmg1q1r0eb14etvjdk4cukpd","resize_vn");
-try {
     ND_coord(vn).x = cx;
     ND_lw(vn, cx - lx);
     ND_rw(vn, rx - cx);
-} finally {
-LEAVING("3vmg1q1r0eb14etvjdk4cukpd","resize_vn");
-}
 }
 
 
@@ -2219,7 +2098,6 @@ LEAVING("3vmg1q1r0eb14etvjdk4cukpd","resize_vn");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="", key="9t0v5wicmjuc3ij9hko6iawle", definition="static edge_t *top_bound(edge_t * e, int side)")
 public static ST_Agedge_s top_bound(ST_Agedge_s e, int side) {
 ENTERING("9t0v5wicmjuc3ij9hko6iawle","top_bound");
-try {
     ST_Agedge_s f, ans = null;
     int i;
     for (i = 0; (f = (ST_Agedge_s) ND_out(agtail(e)).list.get_(i))!=null; i++) {
@@ -2233,9 +2111,6 @@ try {
 	    ans = f;
     }
     return ans;
-} finally {
-LEAVING("9t0v5wicmjuc3ij9hko6iawle","top_bound");
-}
 }
 
 
@@ -2247,7 +2122,6 @@ LEAVING("9t0v5wicmjuc3ij9hko6iawle","top_bound");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="", key="9fsg0uiyhtrayd4mimmc0i25e", definition="static edge_t *bot_bound(edge_t * e, int side)")
 public static ST_Agedge_s bot_bound(ST_Agedge_s e, int side) {
 ENTERING("9fsg0uiyhtrayd4mimmc0i25e","bot_bound");
-try {
     ST_Agedge_s f, ans = null;
     int i;
     for (i = 0; (f = (ST_Agedge_s) ND_in(aghead(e)).list.get_(i))!=null; i++) {
@@ -2261,9 +2135,6 @@ try {
 	    ans = f;
     }
     return ans;
-} finally {
-LEAVING("9fsg0uiyhtrayd4mimmc0i25e","bot_bound");
-}
 }
 
 
@@ -2275,12 +2146,8 @@ LEAVING("9fsg0uiyhtrayd4mimmc0i25e","bot_bound");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="cl_vninside", key="65uvkv1mextaah5m997ibe3qs", definition="static int cl_vninside(graph_t * cl, node_t * n)")
 public static boolean cl_vninside(ST_Agraph_s cl, ST_Agnode_s n) {
 ENTERING("65uvkv1mextaah5m997ibe3qs","cl_vninside");
-try {
     return (BETWEEN(GD_bb(cl).LL.x, (double)(ND_coord(n).x), GD_bb(cl).UR.x) &&
 	    BETWEEN(GD_bb(cl).LL.y, (double)(ND_coord(n).y), GD_bb(cl).UR.y));
-} finally {
-LEAVING("65uvkv1mextaah5m997ibe3qs","cl_vninside");
-}
 }
 
 
@@ -2292,7 +2159,6 @@ LEAVING("65uvkv1mextaah5m997ibe3qs","cl_vninside");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="", key="dzvvmxkya868w5x78lkvchigk", definition="static Agraph_t *cl_bound(graph_t* g,  node_t *n, node_t *adj)")
 public static ST_Agraph_s cl_bound(ST_Agraph_s g,  ST_Agnode_s n, ST_Agnode_s adj) {
 ENTERING("dzvvmxkya868w5x78lkvchigk","cl_bound");
-try {
     ST_Agraph_s rv, cl, tcl, hcl;
     ST_Agedge_s orig;
     rv = null;
@@ -2319,9 +2185,6 @@ try {
 	}
     }
     return rv;
-} finally {
-LEAVING("dzvvmxkya868w5x78lkvchigk","cl_bound");
-}
 }
 
 
@@ -2337,7 +2200,6 @@ return maximal_bbox_w_(g, sp, vn, ie, oe).copy();
 }
 private static ST_boxf maximal_bbox_w_(ST_Agraph_s g, ST_spline_info_t sp, ST_Agnode_s vn, ST_Agedge_s ie, ST_Agedge_s oe) {
 ENTERING("6qwgl36ugfnduc5x59ohuewv1","maximal_bbox");
-try {
     double b, nb;
     ST_Agraph_s left_cl, right_cl;
     ST_Agnode_s left, right;
@@ -2392,9 +2254,6 @@ try {
     rv.LL.y = ND_coord(vn).y - GD_rank(g).get__(ND_rank(vn)).ht1;
     rv.UR.y = ND_coord(vn).y + GD_rank(g).get__(ND_rank(vn)).ht2;
     return rv;
-} finally {
-LEAVING("6qwgl36ugfnduc5x59ohuewv1","maximal_bbox");
-}
 }
 
 
@@ -2406,7 +2265,6 @@ LEAVING("6qwgl36ugfnduc5x59ohuewv1","maximal_bbox");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="neighbor", key="18pm6r3xcy90f0xi5hpm9jdhk", definition="static node_t * neighbor(graph_t* g, node_t *vn, edge_t *ie, edge_t *oe, int dir)")
 public static ST_Agnode_s neighbor(ST_Agraph_s g, ST_Agnode_s vn, ST_Agedge_s ie, ST_Agedge_s oe, int dir) {
 ENTERING("18pm6r3xcy90f0xi5hpm9jdhk","neighbor");
-try {
     int i;
     ST_Agnode_s n, rv = null;
     CArray<ST_rank_t> rank = GD_rank(g).plus_(ND_rank(vn));
@@ -2426,9 +2284,6 @@ try {
 	}
     }
     return rv;
-} finally {
-LEAVING("18pm6r3xcy90f0xi5hpm9jdhk","neighbor");
-}
 }
 
 
@@ -2440,7 +2295,6 @@ LEAVING("18pm6r3xcy90f0xi5hpm9jdhk","neighbor");
 @Original(version="2.38.0", path="lib/dotgen/dotsplines.c", name="pathscross", key="f4q0oqe165s9pl5k0th5noeyv", definition="static boolean pathscross(n0, n1, ie1, oe1) node_t *n0, *n1")
 public static boolean pathscross(ST_Agnode_s n0, ST_Agnode_s n1, ST_Agedge_s ie1, ST_Agedge_s oe1) {
 ENTERING("f4q0oqe165s9pl5k0th5noeyv","pathscross");
-try {
     ST_Agedge_s e0, e1;
     ST_Agnode_s na, nb;
     boolean order;
@@ -2481,9 +2335,6 @@ try {
 	}
     }
     return false;
-} finally {
-LEAVING("f4q0oqe165s9pl5k0th5noeyv","pathscross");
-}
 }
 
 

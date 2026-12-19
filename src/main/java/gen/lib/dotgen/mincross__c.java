@@ -131,7 +131,6 @@ import static smetana.core.Macro.VIRTUAL;
 import static smetana.core.Macro.elist_append;
 import static smetana.core.Macro.flatindex;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 import static smetana.core.debug.SmetanaDebug.SMETANA_TRACE;
 
 import gen.annotation.Difficult;
@@ -174,7 +173,6 @@ public class mincross__c {
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="dot_mincross", key="e876vp4hgkzshluz6qk77cjwk", definition="void dot_mincross(graph_t * g, int doBalance)")
 public static void dot_mincross(Globals zz, ST_Agraph_s g, boolean doBalance) {
 ENTERING("e876vp4hgkzshluz6qk77cjwk","dot_mincross");
-try {
     int c, nc;
     CString s;
     
@@ -208,9 +206,6 @@ try {
 	dumpSkeletonOrder(zz, g, "after ReMincross");
     }
     cleanup2(zz, g, nc);
-} finally {
-LEAVING("e876vp4hgkzshluz6qk77cjwk","dot_mincross");
-}
 }
 
 
@@ -220,15 +215,11 @@ LEAVING("e876vp4hgkzshluz6qk77cjwk","dot_mincross");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="", key="756bre1tpxb1tq68p7xhkrxkc", definition="static adjmatrix_t *new_matrix(int i, int j)")
 public static ST_adjmatrix_t new_matrix(int i, int j) {
 ENTERING("756bre1tpxb1tq68p7xhkrxkc","new_matrix");
-try {
 	ST_adjmatrix_t rv = new ST_adjmatrix_t();
     rv.nrows = i;
     rv.ncols = j;
     rv.data = new int[i][j];
     return rv;
-} finally {
-LEAVING("756bre1tpxb1tq68p7xhkrxkc","new_matrix");
-}
 }
 
 
@@ -275,14 +266,10 @@ public static void matrix_set(ST_adjmatrix_t me, int row, int col) {
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="free_matrix", key="1n1e0k0wtlbugwm3cb4na6av6", definition="static void free_matrix(adjmatrix_t * p)")
 public static void free_matrix(ST_adjmatrix_t p) {
 ENTERING("1n1e0k0wtlbugwm3cb4na6av6","free_matrix");
-try {
     if (p!=null) {
 	Memory.free(p.data);
 	Memory.free(p);
     }
-} finally {
-LEAVING("1n1e0k0wtlbugwm3cb4na6av6","free_matrix");
-}
 }
 
 
@@ -293,7 +280,6 @@ LEAVING("1n1e0k0wtlbugwm3cb4na6av6","free_matrix");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="init_mccomp", key="49vw7fkn99wbojtfksugvuruh", definition="static void init_mccomp(graph_t * g, int c)")
 public static void init_mccomp(ST_Agraph_s g, int c) {
 ENTERING("49vw7fkn99wbojtfksugvuruh","init_mccomp");
-try {
     int r;
     
     GD_nlist(g, GD_comp(g).list.get_(c));
@@ -303,9 +289,6 @@ try {
 	    GD_rank(g).get__(r).n = 0;
 	}
     }
-} finally {
-LEAVING("49vw7fkn99wbojtfksugvuruh","init_mccomp");
-}
 }
 
 
@@ -322,7 +305,6 @@ LEAVING("49vw7fkn99wbojtfksugvuruh","init_mccomp");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="ordered_edges", key="hzoz2czb672i0nbjvjhbc3na", definition="static void ordered_edges(graph_t * g)")
 public static void ordered_edges(Globals zz, ST_Agraph_s g) {
 ENTERING("hzoz2czb672i0nbjvjhbc3na","ordered_edges");
-try {
     CString ordering;
     if ((zz.G_ordering) == null && (zz.N_ordering) == null)
 	return;
@@ -347,9 +329,6 @@ UNSUPPORTED("dvgyxsnyeqqnyzq696k3vskib"); //     }
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("hzoz2czb672i0nbjvjhbc3na","ordered_edges");
-}
 }
 
 
@@ -359,7 +338,6 @@ LEAVING("hzoz2czb672i0nbjvjhbc3na","ordered_edges");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="mincross_clust", key="crwc5qe7fmrpgcqh1a80toyvo", definition="static int mincross_clust(graph_t * par, graph_t * g, int doBalance)")
 public static int mincross_clust(Globals zz, ST_Agraph_s par, ST_Agraph_s g, boolean doBalance) {
 ENTERING("crwc5qe7fmrpgcqh1a80toyvo","mincross_clust");
-try {
     int c, nc;
     
     expand_cluster(zz, g);
@@ -379,9 +357,6 @@ try {
     
     save_vlist(g);
     return nc;
-} finally {
-LEAVING("crwc5qe7fmrpgcqh1a80toyvo","mincross_clust");
-}
 }
 
 
@@ -393,7 +368,6 @@ LEAVING("crwc5qe7fmrpgcqh1a80toyvo","mincross_clust");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="left2right", key="657v773m21j5w3g3v94o7464t", definition="static int left2right(graph_t * g, node_t * v, node_t * w)")
 public static boolean left2right(Globals zz, ST_Agraph_s g, ST_Agnode_s v, ST_Agnode_s w) {
 ENTERING("657v773m21j5w3g3v94o7464t","left2right");
-try {
 	ST_adjmatrix_t M;
     boolean rv=false;
     /* CLUSTER indicates orig nodes of clusters, and vnodes of skeletons */
@@ -425,9 +399,6 @@ try {
 	rv = matrix_get(M, ND_low(v), ND_low(w));
     }
     return rv;
-} finally {
-LEAVING("657v773m21j5w3g3v94o7464t","left2right");
-}
 }
 
 
@@ -439,7 +410,6 @@ LEAVING("657v773m21j5w3g3v94o7464t","left2right");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="in_cross", key="daknncpjy7g5peiicolbmh55i", definition="static int in_cross(node_t * v, node_t * w)")
 public static int in_cross(ST_Agnode_s v, ST_Agnode_s w) {
 ENTERING("daknncpjy7g5peiicolbmh55i","in_cross");
-try {
     // Hoisted: get_ is a pure read the JIT cannot common up across calls.
     CArrayOfStar<ST_Agedge_s> e2_ = ND_in(w).list;
     final CArrayOfStar<ST_Agedge_s> e1_ = ND_in(v).list;
@@ -458,9 +428,6 @@ try {
 	}
     }
     return cross;
-} finally {
-LEAVING("daknncpjy7g5peiicolbmh55i","in_cross");
-}
 }
 
 
@@ -472,7 +439,6 @@ LEAVING("daknncpjy7g5peiicolbmh55i","in_cross");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="out_cross", key="b7mf74np8ewrgzwd5u0o8fqod", definition="static int out_cross(node_t * v, node_t * w)")
 public static int out_cross(ST_Agnode_s v, ST_Agnode_s w) {
 ENTERING("b7mf74np8ewrgzwd5u0o8fqod","out_cross");
-try {
  	// Hoisted: get_ is a pure read the JIT cannot common up across calls.
  	CArrayOfStar<ST_Agedge_s> e2_ = ND_out(w).list;
     final CArrayOfStar<ST_Agedge_s> e1_ = ND_out(v).list;
@@ -491,9 +457,6 @@ try {
 	}
     }
     return cross;
-} finally {
-LEAVING("b7mf74np8ewrgzwd5u0o8fqod","out_cross");
-}
 }
 
 
@@ -505,7 +468,6 @@ LEAVING("b7mf74np8ewrgzwd5u0o8fqod","out_cross");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="exchange", key="ba4tbr57wips1dzpgxzx3b6ja", definition="static void exchange(node_t * v, node_t * w)")
 public static void exchange(Globals zz, ST_Agnode_s v, ST_Agnode_s w) {
 ENTERING("ba4tbr57wips1dzpgxzx3b6ja","exchange");
-try {
     int vi, wi, r;
     
     r = ND_rank(v);
@@ -515,9 +477,6 @@ try {
     GD_rank(zz.Root).get__(r).v.set_(wi, v);
     ND_order(w, vi);
     GD_rank(zz.Root).get__(r).v.set_(vi, w);
-} finally {
-LEAVING("ba4tbr57wips1dzpgxzx3b6ja","exchange");
-}
 }
 
 
@@ -572,7 +531,6 @@ throw new UnsupportedOperationException();
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="transpose_step", key="bxwzx4m9ejausu58u7abr6fm0", definition="static int transpose_step(graph_t * g, int r, int reverse)")
 public static int transpose_step(Globals zz, ST_Agraph_s g, int r, boolean reverse) {
 ENTERING("bxwzx4m9ejausu58u7abr6fm0","transpose_step");
-try {
     int i, c0, c1, rv;
     ST_Agnode_s v, w;
     rv = 0;
@@ -616,9 +574,6 @@ try {
 	}
     }
     return rv;
-} finally {
-LEAVING("bxwzx4m9ejausu58u7abr6fm0","transpose_step");
-}
 }
 
 
@@ -630,7 +585,6 @@ LEAVING("bxwzx4m9ejausu58u7abr6fm0","transpose_step");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="transpose", key="2i22bxgg5y7v5c5d40k5zppky", definition="static void transpose(graph_t * g, int reverse)")
 public static void transpose(Globals zz, ST_Agraph_s g, boolean reverse) {
 ENTERING("2i22bxgg5y7v5c5d40k5zppky","transpose");
-try {
     int r, delta;
     for (r = GD_minrank(g); r <= GD_maxrank(g); r++)
 	GD_rank(g).get__(r).candidate= true;
@@ -643,9 +597,6 @@ try {
 	}
 	/*} while (delta > ncross(g)*(1.0 - Convergence)); */
     } while (delta >= 1);
-} finally {
-LEAVING("2i22bxgg5y7v5c5d40k5zppky","transpose");
-}
 }
 
 
@@ -655,7 +606,6 @@ LEAVING("2i22bxgg5y7v5c5d40k5zppky","transpose");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="mincross", key="7lrk2rxqnwwdau8cx85oqkpmv", definition="static int mincross(graph_t * g, int startpass, int endpass, int doBalance)")
 public static int mincross_(Globals zz, ST_Agraph_s g, int startpass, int endpass, boolean doBalance) {
 ENTERING("7lrk2rxqnwwdau8cx85oqkpmv","mincross_");
-try {
     int maxthispass=0, iter, trying, pass;
     int cur_cross, best_cross;
     
@@ -741,9 +691,6 @@ try {
     }
     
     return best_cross;
-} finally {
-LEAVING("7lrk2rxqnwwdau8cx85oqkpmv","mincross_");
-}
 }
 
 
@@ -753,7 +700,6 @@ LEAVING("7lrk2rxqnwwdau8cx85oqkpmv","mincross_");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="restore_best", key="520049zkz9mafaeklgvm6s8e5", definition="static void restore_best(graph_t * g)")
 public static void restore_best(Globals zz, ST_Agraph_s g) {
 ENTERING("520049zkz9mafaeklgvm6s8e5","restore_best");
-try {
     int r, i;
     
     // Arnaud/Claude 2026-07-08 (SMETANA.md, Test_7 root cause): deliberately
@@ -790,9 +736,6 @@ try {
     if (false) SMETANA_TRACE("mincross__c", "restore_best(" + smetana.core.debug.SmetanaDebug.safeName(zz, g) + "): order AFTER restore:");
     if (smetana.core.debug.SmetanaDebug.TRACE_ON)
         dumpSkeletonOrder(zz, g, "after restore_best(" + smetana.core.debug.SmetanaDebug.safeName(zz, g) + ")");
-} finally {
-LEAVING("520049zkz9mafaeklgvm6s8e5","restore_best");
-}
 }
 
 
@@ -802,7 +745,6 @@ LEAVING("520049zkz9mafaeklgvm6s8e5","restore_best");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="save_best", key="8uyqc48j0oul206l3np85wj9p", definition="static void save_best(graph_t * g)")
 public static void save_best(Globals zz, ST_Agraph_s g) {
 ENTERING("8uyqc48j0oul206l3np85wj9p","save_best");
-try {
     // Arnaud/Claude 2026-07-08 (SMETANA.md, Test_7 root cause): see the note
     // in restore_best() -- walking GD_rank(g)[r].v[] instead of GD_nlist(g),
     // for the same reason (GD_nlist(g) is empty for an already-expanded
@@ -822,9 +764,6 @@ try {
     if (false) SMETANA_TRACE("mincross__c", "save_best(" + smetana.core.debug.SmetanaDebug.safeName(zz, g) + "): snapshot taken");
     if (smetana.core.debug.SmetanaDebug.TRACE_ON)
         dumpSkeletonOrder(zz, g, "inside save_best(" + smetana.core.debug.SmetanaDebug.safeName(zz, g) + ")");
-} finally {
-LEAVING("8uyqc48j0oul206l3np85wj9p","save_best");
-}
 }
 
 
@@ -835,7 +774,6 @@ LEAVING("8uyqc48j0oul206l3np85wj9p","save_best");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="merge_components", key="6d08fwi4dsk6ikk5d0gy6rq2h", definition="static void merge_components(graph_t * g)")
 public static void merge_components(Globals zz, ST_Agraph_s g) {
 ENTERING("6d08fwi4dsk6ikk5d0gy6rq2h","merge_components");
-try {
     int c;
     ST_Agnode_s u, v;
     
@@ -856,9 +794,6 @@ try {
     GD_nlist(g, GD_comp(g).list.get_(0));
     GD_minrank(g, zz.GlobalMinRank);
     GD_maxrank(g, zz.GlobalMaxRank);
-} finally {
-LEAVING("6d08fwi4dsk6ikk5d0gy6rq2h","merge_components");
-}
 }
 
 
@@ -869,7 +804,6 @@ LEAVING("6d08fwi4dsk6ikk5d0gy6rq2h","merge_components");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="merge2", key="91vebcdl3q3y0uyxef0iw71n9", definition="static void merge2(graph_t * g)")
 public static void merge2(Globals zz, ST_Agraph_s g) {
 ENTERING("91vebcdl3q3y0uyxef0iw71n9","merge2");
-try {
     int i, r;
     ST_Agnode_s v;
     
@@ -893,9 +827,6 @@ try {
 	    ND_order(v, i);
 	}
     }
-} finally {
-LEAVING("91vebcdl3q3y0uyxef0iw71n9","merge2");
-}
 }
 
 
@@ -905,7 +836,6 @@ LEAVING("91vebcdl3q3y0uyxef0iw71n9","merge2");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="cleanup2", key="3cwiyyk1d1jkoo9iqwb5bge4x", definition="static void cleanup2(graph_t * g, int nc)")
 public static void cleanup2(Globals zz, ST_Agraph_s g, int nc) {
 ENTERING("3cwiyyk1d1jkoo9iqwb5bge4x","cleanup2");
-try {
     int i, j, r, c;
     ST_Agnode_s v;
     ST_Agedge_s e;
@@ -942,9 +872,6 @@ try {
     /*if (Verbose)
 	fprintf(stderr, "mincross %s: %d crossings, %.2f secs.\n",
 		agnameof(g), nc, elapsed_sec());*/
-} finally {
-LEAVING("3cwiyyk1d1jkoo9iqwb5bge4x","cleanup2");
-}
 }
 
 
@@ -954,7 +881,6 @@ LEAVING("3cwiyyk1d1jkoo9iqwb5bge4x","cleanup2");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="", key="arax68kzcf86dr2xu0gp962gq", definition="static node_t *neighbor(node_t * v, int dir)")
 public static ST_Agnode_s neighbor(Globals zz, ST_Agnode_s v, int dir) {
 ENTERING("arax68kzcf86dr2xu0gp962gq","neighbor");
-try {
     ST_Agnode_s rv;
     
     rv = null;
@@ -966,9 +892,6 @@ assert(v!=null);
 	rv = GD_rank(zz.Root).get__(ND_rank(v)).v.get_(ND_order(v) + 1);
 assert((rv == null) || (ND_order(rv)-ND_order(v))*dir > 0);
     return rv;
-} finally {
-LEAVING("arax68kzcf86dr2xu0gp962gq","neighbor");
-}
 }
 
 
@@ -978,11 +901,7 @@ LEAVING("arax68kzcf86dr2xu0gp962gq","neighbor");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="is_a_normal_node_of", key="1waqm8z71hi389dt1wqh0bmhr", definition="static int is_a_normal_node_of(graph_t * g, node_t * v)")
 public static boolean is_a_normal_node_of(Globals zz, ST_Agraph_s g, ST_Agnode_s v) {
 ENTERING("1waqm8z71hi389dt1wqh0bmhr","is_a_normal_node_of");
-try {
     return ((ND_node_type(v) == NORMAL) && agcontains(zz, g, v));
-} finally {
-LEAVING("1waqm8z71hi389dt1wqh0bmhr","is_a_normal_node_of");
-}
 }
 
 
@@ -992,7 +911,6 @@ LEAVING("1waqm8z71hi389dt1wqh0bmhr","is_a_normal_node_of");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="is_a_vnode_of_an_edge_of", key="9f8atyi1unmleplge3rijdt4s", definition="static int is_a_vnode_of_an_edge_of(graph_t * g, node_t * v)")
 public static boolean is_a_vnode_of_an_edge_of(Globals zz, ST_Agraph_s g, ST_Agnode_s v) {
 ENTERING("9f8atyi1unmleplge3rijdt4s","is_a_vnode_of_an_edge_of");
-try {
     if ((ND_node_type(v) == VIRTUAL)
 	&& (ND_in(v).size == 1) && (ND_out(v).size == 1)) {
 	ST_Agedge_s e = (ST_Agedge_s) ND_out(v).list.get_(0);
@@ -1002,9 +920,6 @@ try {
 	    return true;
     }
     return false;
-} finally {
-LEAVING("9f8atyi1unmleplge3rijdt4s","is_a_vnode_of_an_edge_of");
-}
 }
 
 
@@ -1014,11 +929,7 @@ LEAVING("9f8atyi1unmleplge3rijdt4s","is_a_vnode_of_an_edge_of");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="inside_cluster", key="eo7ulc8vwmoaig0j479yapve2", definition="static int inside_cluster(graph_t * g, node_t * v)")
 public static boolean inside_cluster(Globals zz, ST_Agraph_s g, ST_Agnode_s v) {
 ENTERING("eo7ulc8vwmoaig0j479yapve2","inside_cluster");
-try {
     return (is_a_normal_node_of(zz, g, v) | is_a_vnode_of_an_edge_of(zz, g, v));
-} finally {
-LEAVING("eo7ulc8vwmoaig0j479yapve2","inside_cluster");
-}
 }
 
 
@@ -1028,7 +939,6 @@ LEAVING("eo7ulc8vwmoaig0j479yapve2","inside_cluster");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="", key="8xkmkt4r6gfqj8gk0mokszoz0", definition="static node_t *furthestnode(graph_t * g, node_t * v, int dir)")
 public static ST_Agnode_s furthestnode(Globals zz, ST_Agraph_s g, ST_Agnode_s v, int dir) {
 ENTERING("8xkmkt4r6gfqj8gk0mokszoz0","furthestnode");
-try {
     ST_Agnode_s u, rv;
     
     rv = u = v;
@@ -1039,9 +949,6 @@ try {
 	    rv = u;
     }
     return rv;
-} finally {
-LEAVING("8xkmkt4r6gfqj8gk0mokszoz0","furthestnode");
-}
 }
 
 
@@ -1051,16 +958,12 @@ LEAVING("8xkmkt4r6gfqj8gk0mokszoz0","furthestnode");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="save_vlist", key="bwmu2hkwud40601oq5vgo2f1h", definition="void save_vlist(graph_t * g)")
 public static void save_vlist(ST_Agraph_s g) {
 ENTERING("bwmu2hkwud40601oq5vgo2f1h","save_vlist");
-try {
     int r;
     
     if (GD_rankleader(g)!=null)
 	for (r = GD_minrank(g); r <= GD_maxrank(g); r++) {
 	    GD_rankleader(g).set_(r, GD_rank(g).get__(r).v.get_(0));
 	}
-} finally {
-LEAVING("bwmu2hkwud40601oq5vgo2f1h","save_vlist");
-}
 }
 
 
@@ -1070,15 +973,11 @@ LEAVING("bwmu2hkwud40601oq5vgo2f1h","save_vlist");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="rec_save_vlists", key="hwdxg97sefkuyd25x2q4pgzg", definition="void rec_save_vlists(graph_t * g)")
 public static void rec_save_vlists(ST_Agraph_s g) {
 ENTERING("hwdxg97sefkuyd25x2q4pgzg","rec_save_vlists");
-try {
     int c;
     
     save_vlist(g);
     for (c = 1; c <= GD_n_cluster(g); c++)
 	rec_save_vlists(GD_clust(g).get_(c));
-} finally {
-LEAVING("hwdxg97sefkuyd25x2q4pgzg","rec_save_vlists");
-}
 }
 
 
@@ -1088,7 +987,6 @@ LEAVING("hwdxg97sefkuyd25x2q4pgzg","rec_save_vlists");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="rec_reset_vlists", key="f3b4wat4uxn5oil720i5mwq4v", definition="void rec_reset_vlists(graph_t * g)")
 public static void rec_reset_vlists(Globals zz, ST_Agraph_s g) {
 ENTERING("f3b4wat4uxn5oil720i5mwq4v","rec_reset_vlists");
-try {
     int r, c;
     ST_Agnode_s u, v, w;
     
@@ -1105,9 +1003,6 @@ try {
 	    GD_rank(g).get__(r).v = GD_rank(dot_root(g)).get__(r).v.plus_(ND_order(u));
 	    GD_rank(g).get__(r).n = ND_order(w) - ND_order(u) + 1;
 	}
-} finally {
-LEAVING("f3b4wat4uxn5oil720i5mwq4v","rec_reset_vlists");
-}
 }
 
 
@@ -1119,7 +1014,6 @@ LEAVING("f3b4wat4uxn5oil720i5mwq4v","rec_reset_vlists");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="realFillRanks", key="pv0rbbdopo4hmkbl5916qys1", definition="static Agraph_t* realFillRanks (Agraph_t* g, int rnks[], int rnks_sz, Agraph_t* sg)")
 public static ST_Agraph_s realFillRanks(Globals zz, ST_Agraph_s g, int[] rnks, int rnks_sz, ST_Agraph_s sg) {
 ENTERING("pv0rbbdopo4hmkbl5916qys1","realFillRanks");
-try {
     int i, c; //     int i, c;
     ST_Agedge_s e; //     Agedge_t* e;
     ST_Agnode_s n; //     Agnode_t* n;
@@ -1153,9 +1047,6 @@ try {
 	} // 	}
     } //     }
     return sg; //     return sg;
-} finally {
-LEAVING("pv0rbbdopo4hmkbl5916qys1","realFillRanks");
-}
 }
 
 
@@ -1167,15 +1058,11 @@ LEAVING("pv0rbbdopo4hmkbl5916qys1","realFillRanks");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="fillRanks", key="1qy9bupreg1pax62owznr98k", definition="static void fillRanks (Agraph_t* g)")
 public static void fillRanks(Globals zz, ST_Agraph_s g) {
 ENTERING("1qy9bupreg1pax62owznr98k","fillRanks");
-try {
     ST_Agraph_s sg;
     int rnks_sz = GD_maxrank(g) + 2;
     int[] rnks = new int[rnks_sz];
     sg = realFillRanks (zz, g, rnks, rnks_sz, null);
     Memory.free (rnks);
-} finally {
-LEAVING("1qy9bupreg1pax62owznr98k","fillRanks");
-}
 }
 
 
@@ -1186,7 +1073,6 @@ LEAVING("1qy9bupreg1pax62owznr98k","fillRanks");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="init_mincross", key="7fy4chyk12o7bgp1rv3h27yl3", definition="static void init_mincross(graph_t * g)")
 public static void init_mincross(Globals zz, ST_Agraph_s g) {
 ENTERING("7fy4chyk12o7bgp1rv3h27yl3","init_mincross");
-try {
     int size;
     //if (Verbose)
 	//start_timer();
@@ -1208,9 +1094,6 @@ try {
     ordered_edges(zz, g);
     zz.GlobalMinRank = GD_minrank(g);
     zz.GlobalMaxRank = GD_maxrank(g);
-} finally {
-LEAVING("7fy4chyk12o7bgp1rv3h27yl3","init_mincross");
-}
 }
 
 
@@ -1222,7 +1105,6 @@ LEAVING("7fy4chyk12o7bgp1rv3h27yl3","init_mincross");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="flat_rev", key="6fprrp93vmz0jn3l4ro0iropp", definition="void flat_rev(Agraph_t * g, Agedge_t * e)")
 public static void flat_rev(ST_Agraph_s g, ST_Agedge_s e) {
 ENTERING("6fprrp93vmz0jn3l4ro0iropp","flat_rev");
-try {
     int j;
     ST_Agedge_s rev;
     if (((ND_flat_out(aghead(e)).list))==null)
@@ -1248,9 +1130,6 @@ try {
 	ED_label(rev, ED_label(e));
 	flat_edge(g, rev);
     }
-} finally {
-LEAVING("6fprrp93vmz0jn3l4ro0iropp","flat_rev");
-}
 }
 
 
@@ -1261,7 +1140,6 @@ LEAVING("6fprrp93vmz0jn3l4ro0iropp","flat_rev");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="flat_search", key="63ol0ch6cgln1nvl5oiz6n1v0", definition="static void flat_search(graph_t * g, node_t * v)")
 public static void flat_search(Globals zz, ST_Agraph_s g, ST_Agnode_s v) {
 ENTERING("63ol0ch6cgln1nvl5oiz6n1v0","flat_search");
-try {
     int i;
     boolean hascl;
     ST_Agedge_s e;
@@ -1291,9 +1169,6 @@ try {
 	    }
 	}
     ND_onstack(v, 0);
-} finally {
-LEAVING("63ol0ch6cgln1nvl5oiz6n1v0","flat_search");
-}
 }
 
 
@@ -1304,7 +1179,6 @@ LEAVING("63ol0ch6cgln1nvl5oiz6n1v0","flat_search");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="flat_breakcycles", key="3v5h7z4vqivibvpt913lg8at0", definition="static void flat_breakcycles(graph_t * g)")
 public static void flat_breakcycles(Globals zz, ST_Agraph_s g) {
 ENTERING("3v5h7z4vqivibvpt913lg8at0","flat_breakcycles");
-try {
     int i, r, flat;
     ST_Agnode_s v;
     
@@ -1328,9 +1202,6 @@ try {
 	    }
 	}
     }
-} finally {
-LEAVING("3v5h7z4vqivibvpt913lg8at0","flat_breakcycles");
-}
 }
 
 
@@ -1344,7 +1215,6 @@ LEAVING("3v5h7z4vqivibvpt913lg8at0","flat_breakcycles");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="allocate_ranks", key="d5vb6jiw8mhkaa8gjwn4eqfyn", definition="void allocate_ranks(graph_t * g)")
 public static void allocate_ranks(Globals zz, ST_Agraph_s g) {
 ENTERING("d5vb6jiw8mhkaa8gjwn4eqfyn","allocate_ranks");
-try {
     int r, low, high;
     int cn[];
     ST_Agnode_s n;
@@ -1375,9 +1245,6 @@ try {
 	GD_rank(g).get__(r).av = tmp;
     }
     Memory.free(cn);
-} finally {
-LEAVING("d5vb6jiw8mhkaa8gjwn4eqfyn","allocate_ranks");
-}
 }
 
 
@@ -1388,7 +1255,6 @@ LEAVING("d5vb6jiw8mhkaa8gjwn4eqfyn","allocate_ranks");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="install_in_rank", key="3lxoqxhiri9fgt20zc5jz3aa5", definition="void install_in_rank(graph_t * g, node_t * n)")
 public static void install_in_rank(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
 ENTERING("3lxoqxhiri9fgt20zc5jz3aa5","install_in_rank");
-try {
     int i, r;
     
     r = ND_rank(n);
@@ -1419,9 +1285,6 @@ try {
 	UNSUPPORTED("3qe3qpw5h6vse39xs1ca9sjmo"); // 	      1062, r, agnameof(n),GD_rank(g)[r].v + ND_order(n), r, r, GD_rank(g)[r].av+GD_rank(Root)[r].an);
 	return;
     }
-} finally {
-LEAVING("3lxoqxhiri9fgt20zc5jz3aa5","install_in_rank");
-}
 }
 
 
@@ -1436,7 +1299,6 @@ LEAVING("3lxoqxhiri9fgt20zc5jz3aa5","install_in_rank");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="build_ranks", key="7t49bz6lfcbd9v63ds2x3518z", definition="void build_ranks(graph_t * g, int pass)")
 public static void build_ranks(Globals zz, ST_Agraph_s g, int pass) {
 ENTERING("7t49bz6lfcbd9v63ds2x3518z","build_ranks");
-try {
     int i, j;
     ST_Agnode_s n, n0 = null;
     CArrayOfStar<ST_Agedge_s> otheredges;
@@ -1484,9 +1346,6 @@ try {
     if (g == dot_root(g) && ncross(zz, g) > 0)
 	transpose(zz, g, false);
     free_queue(q);
-} finally {
-LEAVING("7t49bz6lfcbd9v63ds2x3518z","build_ranks");
-}
 }
 
 
@@ -1496,7 +1355,6 @@ LEAVING("7t49bz6lfcbd9v63ds2x3518z","build_ranks");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="enqueue_neighbors", key="bmjlneqxex6a9silzkkidkx6s", definition="void enqueue_neighbors(nodequeue * q, node_t * n0, int pass)")
 public static void enqueue_neighbors(ST_nodequeue q, ST_Agnode_s n0, int pass) {
 ENTERING("bmjlneqxex6a9silzkkidkx6s","enqueue_neighbors");
-try {
     int i;
     ST_Agedge_s e;
     
@@ -1517,9 +1375,6 @@ try {
 	    }
 	}
     }
-} finally {
-LEAVING("bmjlneqxex6a9silzkkidkx6s","enqueue_neighbors");
-}
 }
 
 
@@ -1529,14 +1384,10 @@ LEAVING("bmjlneqxex6a9silzkkidkx6s","enqueue_neighbors");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="constraining_flat_edge", key="c8nqj0v20api63pikohsbx92u", definition="static int constraining_flat_edge(Agraph_t *g, Agnode_t *v, Agedge_t *e)")
 public static boolean constraining_flat_edge(Globals zz, ST_Agraph_s g, ST_Agnode_s v, ST_Agedge_s e) {
 ENTERING("c8nqj0v20api63pikohsbx92u","constraining_flat_edge");
-try {
 	if (ED_weight(e) == 0) return false;
 	if (!inside_cluster(zz, g,agtail(e))) return false;
 	if (!inside_cluster(zz, g,aghead(e))) return false;
 	return true;
-} finally {
-LEAVING("c8nqj0v20api63pikohsbx92u","constraining_flat_edge");
-}
 }
 
 
@@ -1549,7 +1400,6 @@ LEAVING("c8nqj0v20api63pikohsbx92u","constraining_flat_edge");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="postorder", key="46to0pkk188af2dlkik2ab7e3", definition="static int postorder(graph_t * g, node_t * v, node_t ** list, int r)")
 public static int postorder(Globals zz, ST_Agraph_s g, ST_Agnode_s v, CArrayOfStar<ST_Agnode_s> list, int r) {
 ENTERING("46to0pkk188af2dlkik2ab7e3","postorder");
-try {
     ST_Agedge_s e;
     int i, cnt = 0;
     
@@ -1564,9 +1414,6 @@ try {
     assert(ND_rank(v) == r);
     list.set_(cnt++, v);
     return cnt;
-} finally {
-LEAVING("46to0pkk188af2dlkik2ab7e3","postorder");
-}
 }
 
 
@@ -1577,7 +1424,6 @@ LEAVING("46to0pkk188af2dlkik2ab7e3","postorder");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="flat_reorder", key="zuxoswju917kyl08a5f0gtp6", definition="static void flat_reorder(graph_t * g)")
 public static void flat_reorder(Globals zz, ST_Agraph_s g) {
 ENTERING("zuxoswju917kyl08a5f0gtp6","flat_reorder");
-try {
     int i, j, r, pos, n_search, local_in_cnt, local_out_cnt, base_order;
     ST_Agnode_s v, t;
     CArrayOfStar<ST_Agnode_s> left, right;
@@ -1659,9 +1505,6 @@ try {
     }
     if (temprank!=null)
 	Memory.free(temprank);
-} finally {
-LEAVING("zuxoswju917kyl08a5f0gtp6","flat_reorder");
-}
 }
 
 
@@ -1671,7 +1514,6 @@ LEAVING("zuxoswju917kyl08a5f0gtp6","flat_reorder");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="reorder", key="inv6wazjcnh4xkzzphsdcmg4", definition="static void reorder(graph_t * g, int r, int reverse, int hasfixed)")
 public static void reorder(Globals zz, ST_Agraph_s g, int r, boolean reverse, boolean hasfixed) {
 ENTERING("inv6wazjcnh4xkzzphsdcmg4","reorder");
-try {
     boolean changed = false;
     int nelt;
     boolean muststay, sawclust;
@@ -1722,9 +1564,6 @@ try {
 	if (r > 0)
 	    GD_rank(zz.Root).get__(r - 1).valid= 0;
     }
-} finally {
-LEAVING("inv6wazjcnh4xkzzphsdcmg4","reorder");
-}
 }
 
 
@@ -1736,7 +1575,6 @@ LEAVING("inv6wazjcnh4xkzzphsdcmg4","reorder");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="mincross_step", key="14t80owwvm7io4ou6czb9ba9", definition="static void mincross_step(graph_t * g, int pass)")
 public static void mincross_step(Globals zz, ST_Agraph_s g, int pass) {
 ENTERING("14t80owwvm7io4ou6czb9ba9","mincross_step");
-try {
     int r, other, first, last, dir;
     boolean hasfixed, reverse;
     if ((pass % 4) < 2)
@@ -1770,9 +1608,6 @@ try {
 	reorder(zz, g, r, reverse, hasfixed);
     }
     transpose(zz, g, !reverse);
-} finally {
-LEAVING("14t80owwvm7io4ou6czb9ba9","mincross_step");
-}
 }
 
 
@@ -1787,7 +1622,6 @@ return local_cross_w_(l.copy(), dir);
 }
 private static int local_cross_w_(final ST_elist l, int dir) {
 ENTERING("aq18oa4k4grixvfjx7r2qnl6r","local_cross");
-try {
     int i, j;
     boolean is_out = false;
     int cross = 0;
@@ -1810,9 +1644,6 @@ try {
 	    }
     }
     return cross;
-} finally {
-LEAVING("aq18oa4k4grixvfjx7r2qnl6r","local_cross");
-}
 }
 
 
@@ -1826,7 +1657,6 @@ LEAVING("aq18oa4k4grixvfjx7r2qnl6r","local_cross");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="rcross", key="bk5nklhfqgg0uwkv7tv6dn8r2", definition="static int rcross(graph_t * g, int r)")
 public static int rcross(Globals zz, ST_Agraph_s g, int r) {
 ENTERING("bk5nklhfqgg0uwkv7tv6dn8r2","rcross");
-try {
     int top, bot, cross, max, i, k;
     ST_Agnode_s v;
     CArrayOfStar<ST_Agnode_s> rtop;
@@ -1871,9 +1701,6 @@ try {
 	    cross += local_cross(ND_in(v), -1);
     }
     return cross;
-} finally {
-LEAVING("bk5nklhfqgg0uwkv7tv6dn8r2","rcross");
-}
 }
 
 
@@ -1883,7 +1710,6 @@ LEAVING("bk5nklhfqgg0uwkv7tv6dn8r2","rcross");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="ncross", key="dbjmz2tnii2pn9sxg26ap6w5r", definition="int ncross(graph_t * g)")
 public static int ncross(Globals zz, ST_Agraph_s g) {
 ENTERING("dbjmz2tnii2pn9sxg26ap6w5r","ncross");
-try {
     int r, count, nc;
     
     g = zz.Root;
@@ -1899,9 +1725,6 @@ try {
 	}
     }
     return count;
-} finally {
-LEAVING("dbjmz2tnii2pn9sxg26ap6w5r","ncross");
-}
 }
 
 
@@ -1917,11 +1740,7 @@ public static CFunction ordercmpf = new CFunctionAbstract("ordercmpf") {
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="ordercmpf", key="8wrsq8a2vooekcm3cdtv5x3ke", definition="static int ordercmpf(int *i0, int *i1)")
 public static int ordercmpf(Integer i0, Integer i1) {
 ENTERING("8wrsq8a2vooekcm3cdtv5x3ke","ordercmpf");
-try {
     return (i0) - (i1);
-} finally {
-LEAVING("8wrsq8a2vooekcm3cdtv5x3ke","ordercmpf");
-}
 }
 
 
@@ -1933,7 +1752,6 @@ LEAVING("8wrsq8a2vooekcm3cdtv5x3ke","ordercmpf");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="flat_mval", key="7397kynkpqf2m1jkpmi8pgf0n", definition="static int flat_mval(node_t * n)")
 public static boolean flat_mval(ST_Agnode_s n) {
 ENTERING("7397kynkpqf2m1jkpmi8pgf0n","flat_mval");
-try {
     int i;
     ST_Agedge_s e;
     CArrayOfStar<ST_Agedge_s> fl;
@@ -1960,9 +1778,6 @@ try {
 	}
     }
     return true;
-} finally {
-LEAVING("7397kynkpqf2m1jkpmi8pgf0n","flat_mval");
-}
 }
 
 
@@ -1974,7 +1789,6 @@ LEAVING("7397kynkpqf2m1jkpmi8pgf0n","flat_mval");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="medians", key="azvdpixwwxspl31wp7f4k4fmh", definition="static boolean medians(graph_t * g, int r0, int r1)")
 public static boolean medians(Globals zz, ST_Agraph_s g, int r0, int r1) {
 ENTERING("azvdpixwwxspl31wp7f4k4fmh","medians");
-try {
     int i, j, j0, lm, rm, lspan, rspan;
     int[] list;
     ST_Agnode_s n;
@@ -2032,9 +1846,6 @@ try {
 	    hasfixed |= flat_mval(n);
     }
     return hasfixed;
-} finally {
-LEAVING("azvdpixwwxspl31wp7f4k4fmh","medians");
-}
 }
 
 
@@ -2050,11 +1861,7 @@ public static CFunction nodeposcmpf = new CFunctionAbstract("nodeposcmpf") {
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="nodeposcmpf", key="2vdhpcykq508ma83aif8sxcbd", definition="static int nodeposcmpf(node_t ** n0, node_t ** n1)")
 public static Object nodeposcmpf(CArrayOfStar<ST_Agnode_s> n0, CArrayOfStar<ST_Agnode_s> n1) {
 ENTERING("2vdhpcykq508ma83aif8sxcbd","nodeposcmpf");
-try {
     return (ND_order(n0.get_(0)) - ND_order(n1.get_(0)));
-} finally {
-LEAVING("2vdhpcykq508ma83aif8sxcbd","nodeposcmpf");
-}
 }
 
 
@@ -2075,15 +1882,11 @@ private static int table[][] = new int[][]{
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="endpoint_class", key="7j638prioxd97f74v1v4adbsf", definition="static int endpoint_class(node_t * n)")
 public static int endpoint_class(ST_Agnode_s n) {
 ENTERING("7j638prioxd97f74v1v4adbsf","endpoint_class");
-try {
     if (ND_node_type(n) == 1)
 	return 2;
     if (ND_weight_class(n) <= 1)
 	return 1;
     return 0;
-} finally {
-LEAVING("7j638prioxd97f74v1v4adbsf","endpoint_class");
-}
 }
 
 
@@ -2095,13 +1898,9 @@ LEAVING("7j638prioxd97f74v1v4adbsf","endpoint_class");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="virtual_weight", key="es57bn7ga4wc9tqtcixpn0451", definition="void virtual_weight(edge_t * e)")
 public static void virtual_weight(ST_Agedge_s e) {
 ENTERING("es57bn7ga4wc9tqtcixpn0451","virtual_weight");
-try {
     int t;
     t = table[endpoint_class(agtail(e))][endpoint_class(aghead(e))];
     ED_weight(e, ED_weight(e) * t);
-} finally {
-LEAVING("es57bn7ga4wc9tqtcixpn0451","virtual_weight");
-}
 }
 
 
@@ -2111,7 +1910,6 @@ LEAVING("es57bn7ga4wc9tqtcixpn0451","virtual_weight");
 @Original(version="2.38.0", path="lib/dotgen/mincross.c", name="mincross_options", key="7ru09oqbudpeofsthzveig2m2", definition="static void mincross_options(graph_t * g)")
 public static void mincross_options(Globals zz, ST_Agraph_s g) {
 ENTERING("7ru09oqbudpeofsthzveig2m2","mincross_options");
-try {
     CString p;
     double f;
     
@@ -2125,9 +1923,6 @@ try {
 UNSUPPORTED("4iu53eiz077u6joqgwawca8ya"); // 	MinQuit = ((1)>(MinQuit * f)?(1):(MinQuit * f));
 UNSUPPORTED("38po81l36cibw6jc3qlsscpcu"); // 	MaxIter = ((1)>(MaxIter * f)?(1):(MaxIter * f));
     }   
-} finally {
-LEAVING("7ru09oqbudpeofsthzveig2m2","mincross_options");
-}
 }
 
 

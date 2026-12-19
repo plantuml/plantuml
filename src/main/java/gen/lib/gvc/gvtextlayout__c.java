@@ -47,7 +47,6 @@ package gen.lib.gvc;
 import static gen.lib.gvc.gvplugin__c.gvplugin_load;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -166,7 +165,6 @@ public class gvtextlayout__c {
 @Original(version="2.38.0", path="lib/gvc/gvtextlayout.c", name="gvtextlayout_select", key="f1oiyeonoigwygyq8c88wl8tz", definition="int gvtextlayout_select(GVC_t * gvc)")
 public static int gvtextlayout_select(ST_GVC_s gvc) {
 ENTERING("f1oiyeonoigwygyq8c88wl8tz","gvtextlayout_select");
-try {
 	ST_gvplugin_available_s plugin;
     ST_gvplugin_installed_t typeptr;
     plugin = gvplugin_load(gvc, EN_api_t.API_textlayout, new CString("textlayout"));
@@ -176,9 +174,6 @@ UNSUPPORTED("cihmstdaldbultct48d4klpzn"); // 	gvc->textlayout.engine = (gvtextla
 UNSUPPORTED("47nsfms3a4gr280vabzgt5x3f"); // 	return 300;  /* FIXME - need more suitable success code */
     }
     return 999;
-} finally {
-LEAVING("f1oiyeonoigwygyq8c88wl8tz","gvtextlayout_select");
-}
 }
 
 

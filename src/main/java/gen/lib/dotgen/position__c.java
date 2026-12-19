@@ -130,7 +130,6 @@ import static smetana.core.Macro.UNSURE_ABOUT;
 import static smetana.core.Macro.alloc_elist;
 import static smetana.core.Macro.free_list;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 import static smetana.core.debug.SmetanaDebug.SMETANA_TRACE;
 import static smetana.core.debug.SmetanaDebug.safeName;
 
@@ -562,7 +561,6 @@ public class position__c {
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="largeMinlen", key="6knxbdrmgk6294aw61s2lpvvf", definition="static double largeMinlen (double l)")
 public static double largeMinlen(double l) {
 ENTERING("6knxbdrmgk6294aw61s2lpvvf","largeMinlen");
-try {
  UNSUPPORTED("lt6cippjix5bbvyhkcpl8g7g"); // static double
 UNSUPPORTED("e2f0xhw6om2fpgt48xyjjg3i"); // largeMinlen (double l)
 UNSUPPORTED("erg9i1970wdri39osu8hx2a6e"); // {
@@ -571,9 +569,6 @@ UNSUPPORTED("dlasv24dnuygpwagcamhyg15w"); //     return (double)USHRT_MAX;
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("6knxbdrmgk6294aw61s2lpvvf","largeMinlen");
-}
 }
 
 
@@ -586,7 +581,6 @@ LEAVING("6knxbdrmgk6294aw61s2lpvvf","largeMinlen");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="connectGraph", key="ccowbxkwmrj75tojopmhcmubx", definition="static void connectGraph (graph_t* g)")
 public static void connectGraph(ST_Agraph_s g) {
 ENTERING("ccowbxkwmrj75tojopmhcmubx","connectGraph");
-try {
     int i, j, r, found;
     ST_Agnode_s tp;
     ST_Agnode_s hp;
@@ -630,9 +624,6 @@ try {
 	make_aux_edge(sn, hp, 0, 0);
 	ND_rank(sn, Math.min(ND_rank(tp), ND_rank(hp)));
     }
-} finally {
-LEAVING("ccowbxkwmrj75tojopmhcmubx","connectGraph");
-}
 }
 
 
@@ -642,7 +633,6 @@ LEAVING("ccowbxkwmrj75tojopmhcmubx","connectGraph");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="dot_position", key="33snzyd9z0loienur06dnily9", definition="void dot_position(graph_t * g, aspect_t* asp)")
 public static void dot_position(Globals zz, ST_Agraph_s g, ST_aspect_t asp) {
 ENTERING("33snzyd9z0loienur06dnily9","dot_position");
-try {
     if (GD_nlist(g) == null)
 	return;			/* ignore empty graph */
     // [DEBUG-flat-label] Temporary trace, Test_5 (SMETANA.md): phase ordering check
@@ -694,9 +684,6 @@ try {
     remove_aux_edges(g);	/* must come after set_aspect since we now
 				 * use GD_ln and GD_rn for bbox width.
 				 */
-} finally {
-LEAVING("33snzyd9z0loienur06dnily9","dot_position");
-}
 }
 
 
@@ -708,15 +695,11 @@ LEAVING("33snzyd9z0loienur06dnily9","dot_position");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="nsiter2", key="90vn63m6v0w9fn9a2dgfxxx3h", definition="static int nsiter2(graph_t * g)")
 public static int nsiter2(Globals zz, ST_Agraph_s g) {
 ENTERING("90vn63m6v0w9fn9a2dgfxxx3h","nsiter2");
-try {
     int maxiter = INT_MAX;
     CString s;
     if ((s = agget(zz, g, new CString("nslimit")))!=null)
 	maxiter = (int)(atof(s) * agnnodes(g));
     return maxiter;
-} finally {
-LEAVING("90vn63m6v0w9fn9a2dgfxxx3h","nsiter2");
-}
 }
 
 
@@ -728,7 +711,6 @@ LEAVING("90vn63m6v0w9fn9a2dgfxxx3h","nsiter2");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="go", key="5bax8ut6nnk4pr7yxdumk9chl", definition="static int go(node_t * u, node_t * v)")
 public static boolean go(ST_Agnode_s u, ST_Agnode_s v) {
 ENTERING("5bax8ut6nnk4pr7yxdumk9chl","go");
-try {
     int i;
     ST_Agedge_s e;
     if (u == v)
@@ -738,9 +720,6 @@ try {
 	    return true;
     }
     return false;
-} finally {
-LEAVING("5bax8ut6nnk4pr7yxdumk9chl","go");
-}
 }
 
 
@@ -752,11 +731,7 @@ LEAVING("5bax8ut6nnk4pr7yxdumk9chl","go");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="canreach", key="9xz8numztzj4qsq85pziahv1k", definition="static int canreach(node_t * u, node_t * v)")
 public static boolean canreach(ST_Agnode_s u, ST_Agnode_s v) {
 ENTERING("9xz8numztzj4qsq85pziahv1k","canreach");
-try {
     return go(u, v);
-} finally {
-LEAVING("9xz8numztzj4qsq85pziahv1k","canreach");
-}
 }
 
 
@@ -768,7 +743,6 @@ LEAVING("9xz8numztzj4qsq85pziahv1k","canreach");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="", key="4cvgiatny97ou6mhqoq6aqwek", definition="edge_t *make_aux_edge(node_t * u, node_t * v, double len, int wt)")
 public static ST_Agedge_s make_aux_edge(ST_Agnode_s u, ST_Agnode_s v, double len, int wt) {
 ENTERING("4cvgiatny97ou6mhqoq6aqwek","make_aux_edge");
-try {
     ST_Agedge_s e;
     ST_Agedgepair_s e2 = new ST_Agedgepair_s();
     AGTYPE(e2.in, AGINEDGE);
@@ -783,9 +757,6 @@ try {
     ED_weight(e, wt);
     fast_edge(e);
     return e;
-} finally {
-LEAVING("4cvgiatny97ou6mhqoq6aqwek","make_aux_edge");
-}
 }
 
 
@@ -797,7 +768,6 @@ LEAVING("4cvgiatny97ou6mhqoq6aqwek","make_aux_edge");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="allocate_aux_edges", key="53fvij7oun7aezlb7x66vzuyb", definition="static void allocate_aux_edges(graph_t * g)")
 public static void allocate_aux_edges(ST_Agraph_s g) {
 ENTERING("53fvij7oun7aezlb7x66vzuyb","allocate_aux_edges");
-try {
     int i, j, n_in;
     ST_Agnode_s n;
     /* allocate space for aux edge lists */
@@ -810,9 +780,6 @@ try {
 	alloc_elist(n_in + 3, ND_in(n));
 	alloc_elist(3, ND_out(n));
     }
-} finally {
-LEAVING("53fvij7oun7aezlb7x66vzuyb","allocate_aux_edges");
-}
 }
 
 
@@ -825,7 +792,6 @@ LEAVING("53fvij7oun7aezlb7x66vzuyb","allocate_aux_edges");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="make_LR_constraints", key="ah28nr6mxpjeosr85bhmzd3si", definition="static void  make_LR_constraints(graph_t * g)")
 public static void make_LR_constraints(Globals zz, ST_Agraph_s g) {
 ENTERING("ah28nr6mxpjeosr85bhmzd3si","make_LR_constraints");
-try {
     int i, j, k;
     int sw;			/* self width */
     int m0, m1;
@@ -980,9 +946,6 @@ try {
 		    + " -> " + safeName(zz, aghead(e1)) + " (would close a cycle in the X aux graph)");
 	}
     }
-} finally {
-LEAVING("ah28nr6mxpjeosr85bhmzd3si","make_LR_constraints");
-}
 }
 
 
@@ -1088,7 +1051,6 @@ private static void logReachPath(Globals zz, ST_Agnode_s from, ST_Agnode_s to,
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="make_edge_pairs", key="6uruo8mutxgcni9fm8jcrw4cr", definition="static void make_edge_pairs(graph_t * g)")
 public static void make_edge_pairs(ST_Agraph_s g) {
 ENTERING("6uruo8mutxgcni9fm8jcrw4cr","make_edge_pairs");
-try {
     int i, m0, m1;
     ST_Agnode_s n, sn;
     ST_Agedge_s e;
@@ -1111,9 +1073,6 @@ try {
 			ND_rank(aghead(e)) - m1 - 1));
 	    }
     }
-} finally {
-LEAVING("6uruo8mutxgcni9fm8jcrw4cr","make_edge_pairs");
-}
 }
 
 
@@ -1125,7 +1084,6 @@ LEAVING("6uruo8mutxgcni9fm8jcrw4cr","make_edge_pairs");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="contain_clustnodes", key="79v3omwzni0nm3h05l3onjsbz", definition="static void contain_clustnodes(graph_t * g)")
 public static void contain_clustnodes(Globals zz, ST_Agraph_s g) {
 ENTERING("79v3omwzni0nm3h05l3onjsbz","contain_clustnodes");
-try {
     int c;
     ST_Agedge_s e;
     if ((g != dot_root(g))) {
@@ -1137,9 +1095,6 @@ try {
     }
     for (c = 1; c <= GD_n_cluster(g); c++)
 	contain_clustnodes(zz, (ST_Agraph_s) GD_clust(g).get_(c));
-} finally {
-LEAVING("79v3omwzni0nm3h05l3onjsbz","contain_clustnodes");
-}
 }
 
 
@@ -1151,7 +1106,6 @@ LEAVING("79v3omwzni0nm3h05l3onjsbz","contain_clustnodes");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="vnode_not_related_to", key="24yfgklubun581fbfyx62lzsm", definition="static int vnode_not_related_to(graph_t * g, node_t * v)")
 public static boolean vnode_not_related_to(Globals zz, ST_Agraph_s g, ST_Agnode_s v) {
 ENTERING("24yfgklubun581fbfyx62lzsm","vnode_not_related_to");
-try {
     ST_Agedge_s e;
     if (ND_node_type(v) != 1)
 	return false;
@@ -1161,9 +1115,6 @@ try {
     if (agcontains(zz, g, aghead(e)))
 	return false;
     return true;
-} finally {
-LEAVING("24yfgklubun581fbfyx62lzsm","vnode_not_related_to");
-}
 }
 
 
@@ -1175,7 +1126,6 @@ LEAVING("24yfgklubun581fbfyx62lzsm","vnode_not_related_to");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="keepout_othernodes", key="73cdgjl47ohty2va766evbo4", definition="static void keepout_othernodes(graph_t * g)")
 public static void keepout_othernodes(Globals zz, ST_Agraph_s g) {
 ENTERING("73cdgjl47ohty2va766evbo4","keepout_othernodes");
-try {
     int i, c, r, margin;
     ST_Agnode_s u, v;
     margin = late_int (g, zz.G_margin, 8, 0);
@@ -1204,9 +1154,6 @@ try {
     }
     for (c = 1; c <= GD_n_cluster(g); c++)
 	keepout_othernodes(zz, (ST_Agraph_s) GD_clust(g).get_(c));
-} finally {
-LEAVING("73cdgjl47ohty2va766evbo4","keepout_othernodes");
-}
 }
 
 
@@ -1218,7 +1165,6 @@ LEAVING("73cdgjl47ohty2va766evbo4","keepout_othernodes");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="contain_subclust", key="c734mx1638sfqtl7vh7itaxyx", definition="static void contain_subclust(graph_t * g)")
 public static void contain_subclust(Globals zz, ST_Agraph_s g) {
 ENTERING("c734mx1638sfqtl7vh7itaxyx","contain_subclust");
-try {
     int margin, c;
     ST_Agraph_s subg;
     margin = late_int (g, zz.G_margin, 8, 0);
@@ -1232,9 +1178,6 @@ try {
 		      margin + GD_border(g)[1].x, 0);
 	contain_subclust(zz, subg);
     }
-} finally {
-LEAVING("c734mx1638sfqtl7vh7itaxyx","contain_subclust");
-}
 }
 
 
@@ -1246,7 +1189,6 @@ LEAVING("c734mx1638sfqtl7vh7itaxyx","contain_subclust");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="separate_subclust", key="6oruu1p1b7kxr5moh3kmcmvr3", definition="static void separate_subclust(graph_t * g)")
 public static void separate_subclust(Globals zz, ST_Agraph_s g) {
 ENTERING("6oruu1p1b7kxr5moh3kmcmvr3","separate_subclust");
-try {
     int i, j, margin;
     ST_Agraph_s low, high;
     ST_Agraph_s left, right;
@@ -1276,9 +1218,6 @@ try {
 	}
 	separate_subclust(zz, GD_clust(g).get_(i));
     }
-} finally {
-LEAVING("6oruu1p1b7kxr5moh3kmcmvr3","separate_subclust");
-}
 }
 
 
@@ -1290,16 +1229,12 @@ LEAVING("6oruu1p1b7kxr5moh3kmcmvr3","separate_subclust");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="pos_clusters", key="8f8gs2zivo4pnd3hmtb9g23x4", definition="static void pos_clusters(graph_t * g)")
 public static void pos_clusters(Globals zz, ST_Agraph_s g) {
 ENTERING("8f8gs2zivo4pnd3hmtb9g23x4","pos_clusters");
-try {
     if (GD_n_cluster(g) > 0) {
 	contain_clustnodes(zz, g);
 	keepout_othernodes(zz, g);
 	contain_subclust(zz, g);
 	separate_subclust(zz, g);
     }
-} finally {
-LEAVING("8f8gs2zivo4pnd3hmtb9g23x4","pos_clusters");
-}
 }
 
 
@@ -1311,7 +1246,6 @@ LEAVING("8f8gs2zivo4pnd3hmtb9g23x4","pos_clusters");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="compress_graph", key="fywsxto7yvl5wa2dfu7u7jj1", definition="static void compress_graph(graph_t * g)")
 public static void compress_graph(ST_Agraph_s g) {
 ENTERING("fywsxto7yvl5wa2dfu7u7jj1","compress_graph");
-try {
     double x;
     ST_pointf p = new ST_pointf();
     if (GD_drawing(g).ratio_kind != EN_ratio_t.R_COMPRESS)
@@ -1333,9 +1267,6 @@ UNSUPPORTED("5es2j3xrdatvha5uea2wlqcxp"); //     make_aux_edge(GD_ln(g), GD_rn(g
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("fywsxto7yvl5wa2dfu7u7jj1","compress_graph");
-}
 }
 
 
@@ -1347,7 +1278,6 @@ LEAVING("fywsxto7yvl5wa2dfu7u7jj1","compress_graph");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="create_aux_edges", key="b7y0htx4svbhaqb1a12dihlue", definition="static void create_aux_edges(graph_t * g)")
 public static void create_aux_edges(Globals zz, ST_Agraph_s g) {
 ENTERING("b7y0htx4svbhaqb1a12dihlue","create_aux_edges");
-try {
     allocate_aux_edges(g);
     if (false) SMETANA_TRACE("position__c", "create_aux_edges: minrank=" + GD_minrank(g) + " after allocate_aux_edges");
     make_LR_constraints(zz, g);
@@ -1358,9 +1288,6 @@ try {
     if (false) SMETANA_TRACE("position__c", "create_aux_edges: minrank=" + GD_minrank(g) + " after pos_clusters");
     compress_graph(g);
     if (false) SMETANA_TRACE("position__c", "create_aux_edges: minrank=" + GD_minrank(g) + " after compress_graph");
-} finally {
-LEAVING("b7y0htx4svbhaqb1a12dihlue","create_aux_edges");
-}
 }
 
 
@@ -1372,7 +1299,6 @@ LEAVING("b7y0htx4svbhaqb1a12dihlue","create_aux_edges");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="remove_aux_edges", key="euzeilq92ry8a4tcrij5s52t5", definition="static void remove_aux_edges(graph_t * g)")
 public static void remove_aux_edges(ST_Agraph_s g) {
 ENTERING("euzeilq92ry8a4tcrij5s52t5","remove_aux_edges");
-try {
     int i;
     ST_Agnode_s n, nnext, nprev;
     ST_Agedge_s e;
@@ -1401,9 +1327,6 @@ try {
 	    nprev = n;
     }
     ND_prev(GD_nlist(g), null);
-} finally {
-LEAVING("euzeilq92ry8a4tcrij5s52t5","remove_aux_edges");
-}
 }
 
 
@@ -1416,7 +1339,6 @@ LEAVING("euzeilq92ry8a4tcrij5s52t5","remove_aux_edges");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="set_xcoords", key="1oobmglea9t819y95xeel37h8", definition="static void  set_xcoords(graph_t * g)")
 public static void set_xcoords(ST_Agraph_s g) {
 ENTERING("1oobmglea9t819y95xeel37h8","set_xcoords");
-try {
     int i, j;
     ST_Agnode_s v;
     CArray<ST_rank_t> rank = GD_rank(g);
@@ -1433,9 +1355,6 @@ try {
 	    ND_rank(v, i);
 	}
     }
-} finally {
-LEAVING("1oobmglea9t819y95xeel37h8","set_xcoords");
-}
 }
 
 /*
@@ -1495,7 +1414,6 @@ private static void clampSkippedLabelVnodes(Globals zz, ST_Agraph_s g) {
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="adjustSimple", key="6mip7s1k9xt9tp6x6nnsbt34p", definition="static void adjustSimple(graph_t * g, int delta, int margin_total)")
 public static void adjustSimple(ST_Agraph_s g, int delta, int margin_total) {
 	ENTERING("6b5zs45snahyh3bzod53vasjx", "adjustSimple");
-	try {
 	    int r, bottom, deltop, delbottom;
 	    ST_Agraph_s root = dot_root(g);
 	    CArray<ST_rank_t> rank = GD_rank(root);
@@ -1523,10 +1441,7 @@ public static void adjustSimple(ST_Agraph_s g, int delta, int margin_total) {
 	        GD_ht2(g, GD_ht2(g) + (delta - bottom));
 	        GD_ht1(g, GD_ht1(g) + bottom);
 
-	} finally {
-		LEAVING("47ywar141vmwjartmboxs38cz", "adjustRanks");
 	}
-}
 
 
 
@@ -1544,7 +1459,6 @@ public static void adjustSimple(ST_Agraph_s g, int delta, int margin_total) {
 @Original(version = "2.38.0", path = "lib/dotgen/position.c", name = "adjustRanks", key = "9sv968rni5moio662r9kjzai3", definition = "static void adjustRanks(graph_t * g, int margin_total)")
 public static void adjustRanks(Globals zz, ST_Agraph_s g, int margin_total) {
 	ENTERING("47ywar141vmwjartmboxs38cz", "adjustRanks");
-	try {
 	    double lht;			/* label height */
 	    double rht;			/* height between top and bottom ranks */
 	    int maxr, minr, margin;
@@ -1589,10 +1503,7 @@ public static void adjustRanks(Globals zz, ST_Agraph_s g, int margin_total) {
 	    	rank.get__(GD_maxrank(g)).ht1 = Math.max(rank.get__(GD_maxrank(g)).ht1, GD_ht1(g));
 	        }
 
-	} finally {
-		LEAVING("47ywar141vmwjartmboxs38cz", "adjustRanks");
 	}
-}
 
 
 
@@ -1609,7 +1520,6 @@ public static void adjustRanks(Globals zz, ST_Agraph_s g, int margin_total) {
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="clust_ht", key="emtrqv582hdma5aajqtjd76m1", definition="static int clust_ht(Agraph_t * g)")
 public static int clust_ht(Globals zz, ST_Agraph_s g) {
 ENTERING("emtrqv582hdma5aajqtjd76m1","clust_ht");
-try {
     int c;
     double ht1, ht2;
     ST_Agraph_s subg;
@@ -1652,9 +1562,6 @@ try {
 	rank.get__(GD_maxrank(g)).ht1 = Math.max(rank.get__(GD_maxrank(g)).ht1, ht1);
     }
     return haveClustLabel;
-} finally {
-LEAVING("emtrqv582hdma5aajqtjd76m1","clust_ht");
-}
 }
 
 
@@ -1665,7 +1572,6 @@ LEAVING("emtrqv582hdma5aajqtjd76m1","clust_ht");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="set_ycoords", key="bp8vmol4ncadervcfossysdtd", definition="static void set_ycoords(graph_t * g)")
 public static void set_ycoords(Globals zz, ST_Agraph_s g) {
 ENTERING("bp8vmol4ncadervcfossysdtd","set_ycoords");
-try {
     int i, j, r;
     double ht2, maxht, delta, d0, d1;
     ST_Agnode_s n;
@@ -1762,9 +1668,6 @@ UNSUPPORTED("e6dfx5uesysjaefb0djyfp7f"); // 		    (ND_coord(rank[r + 1].v[0])).y
     /* copy ycoord assignment from leftmost nodes to others */
     for (n = GD_nlist(g); n!=null; n = ND_next(n))
     ND_coord(n).y = ND_coord(rank.get__(ND_rank(n)).v.get_(0)).y;
-} finally {
-LEAVING("bp8vmol4ncadervcfossysdtd","set_ycoords");
-}
 }
 
 
@@ -1784,7 +1687,6 @@ LEAVING("bp8vmol4ncadervcfossysdtd","set_ycoords");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="dot_compute_bb", key="9ay2xnnmh407i32pfokujfda5", definition="tatic void dot_compute_bb(graph_t * g, graph_t * root)")
 public static void dot_compute_bb(ST_Agraph_s g, ST_Agraph_s root) {
 ENTERING("9ay2xnnmh407i32pfokujfda5","dot_compute_bb");
-try {
  int r, c;
  double x, offset;
  ST_Agnode_s v;
@@ -1828,9 +1730,6 @@ try {
  UR.y = ND_coord(GD_rank(root).get__(GD_minrank(g)).v.get_(0)).y + GD_ht2(g);
  GD_bb(g).LL.___(LL);
  GD_bb(g).UR.___(UR);
-} finally {
-LEAVING("9ay2xnnmh407i32pfokujfda5","dot_compute_bb");
-}
 }
 
 
@@ -1843,14 +1742,10 @@ LEAVING("9ay2xnnmh407i32pfokujfda5","dot_compute_bb");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="rec_bb", key="dlbpiimh9g9ff9w7wjoabf817", definition="static void rec_bb(graph_t * g, graph_t * root)")
 public static void rec_bb(ST_Agraph_s g, ST_Agraph_s root) {
 ENTERING("dlbpiimh9g9ff9w7wjoabf817","rec_bb");
-try {
     int c;
     for (c = 1; c <= GD_n_cluster(g); c++)
 	rec_bb((ST_Agraph_s) GD_clust(g).get_(c), root);
     dot_compute_bb(g, root);
-} finally {
-LEAVING("dlbpiimh9g9ff9w7wjoabf817","rec_bb");
-}
 }
 
 
@@ -1897,7 +1792,6 @@ throw new UnsupportedOperationException();
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="set_aspect", key="7effq6z6ur101wrch6ttozr26", definition="static void set_aspect(graph_t * g, aspect_t* asp)")
 public static void set_aspect(ST_Agraph_s g, ST_aspect_t asp) {
 ENTERING("7effq6z6ur101wrch6ttozr26","set_aspect");
-try {
     double xf = 0.0, yf = 0.0, actual, desired;
     ST_Agnode_s n;
     boolean scale_it, filled;
@@ -1973,9 +1867,6 @@ UNSUPPORTED("8f0d3etdet1pk8ikvltmz5h2s"); // 	    scale_bb(g, g, xf, yf);
 UNSUPPORTED("flupwh3kosf3fkhkxllllt1"); // 	}
     }
     if (asp!=null) adjustAspectRatio (g, asp);
-} finally {
-LEAVING("7effq6z6ur101wrch6ttozr26","set_aspect");
-}
 }
 
 
@@ -1987,7 +1878,6 @@ LEAVING("7effq6z6ur101wrch6ttozr26","set_aspect");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="make_leafslots", key="1lejhh3evsa10auyj7cgqj8ub", definition="static void make_leafslots(graph_t * g)")
 public static void make_leafslots(ST_Agraph_s g) {
 ENTERING("1lejhh3evsa10auyj7cgqj8ub","make_leafslots");
-try {
     int i, j, r;
     ST_Agnode_s v;
     
@@ -2011,9 +1901,6 @@ try {
 	GD_rank(g).get__(r).n = j;
 	GD_rank(g).get__(r).v.set_(j, null);
     }
-} finally {
-LEAVING("1lejhh3evsa10auyj7cgqj8ub","make_leafslots");
-}
 }
 
 
@@ -2071,7 +1958,6 @@ throw new UnsupportedOperationException();
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="ports_eq", key="alpljm8o6nsam95ly6leelnbp", definition="int ports_eq(edge_t * e, edge_t * f)")
 public static boolean ports_eq(ST_Agedge_s e, ST_Agedge_s f) {
 ENTERING("alpljm8o6nsam95ly6leelnbp","ports_eq");
-try {
     return ((ED_head_port(e).defined == ED_head_port(f).defined)
 	    && (((ED_head_port(e).p.x == ED_head_port(f).p.x) &&
 		 (ED_head_port(e).p.y == ED_head_port(f).p.y))
@@ -2080,9 +1966,6 @@ try {
 		 (ED_tail_port(e).p.y == ED_tail_port(f).p.y))
 		|| (ED_tail_port(e).defined == false))
 	);
-} finally {
-LEAVING("alpljm8o6nsam95ly6leelnbp","ports_eq");
-}
 }
 
 
@@ -2094,7 +1977,6 @@ LEAVING("alpljm8o6nsam95ly6leelnbp","ports_eq");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="expand_leaves", key="cfotmdif5xv7n6oauyvzv0qwa", definition="static void expand_leaves(graph_t * g)")
 public static void expand_leaves(ST_Agraph_s g) {
 ENTERING("cfotmdif5xv7n6oauyvzv0qwa","expand_leaves");
-try {
     int i, d;
     ST_Agnode_s n;
     ST_Agedge_s e, f;
@@ -2120,9 +2002,6 @@ try {
 		}
 	    }
     }
-} finally {
-LEAVING("cfotmdif5xv7n6oauyvzv0qwa","expand_leaves");
-}
 }
 
 
@@ -2134,7 +2013,6 @@ LEAVING("cfotmdif5xv7n6oauyvzv0qwa","expand_leaves");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="make_lrvn", key="d4b57ugpwxy567pfmxn14ed8d", definition="static void make_lrvn(graph_t * g)")
 public static void make_lrvn(ST_Agraph_s g) {
 ENTERING("d4b57ugpwxy567pfmxn14ed8d","make_lrvn");
-try {
     ST_Agnode_s ln, rn;
     if (GD_ln(g)!=null)
 	return;
@@ -2148,9 +2026,6 @@ try {
     }
     GD_ln(g, ln);
     GD_rn(g, rn);
-} finally {
-LEAVING("d4b57ugpwxy567pfmxn14ed8d","make_lrvn");
-}
 }
 
 
@@ -2162,7 +2037,6 @@ LEAVING("d4b57ugpwxy567pfmxn14ed8d","make_lrvn");
 @Original(version="2.38.0", path="lib/dotgen/position.c", name="contain_nodes", key="daz786541idcxnywckcbncazb", definition="static void contain_nodes(graph_t * g)")
 public static void contain_nodes(Globals zz, ST_Agraph_s  g) {
 ENTERING("daz786541idcxnywckcbncazb","contain_nodes");
-try {
     int margin, r;
     ST_Agnode_s ln, rn, v;
     margin = late_int (g, zz.G_margin, 8, 0);
@@ -2184,9 +2058,6 @@ UNSUPPORTED("6hqli9m8yickz1ox1qfgtdbnd"); // 	    continue;
 	make_aux_edge(v, rn,
 		      ND_rw(v) + margin + GD_border(g)[1].x, 0);
     }
-} finally {
-LEAVING("daz786541idcxnywckcbncazb","contain_nodes");
-}
 }
 
 

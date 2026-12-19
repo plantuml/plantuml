@@ -47,7 +47,6 @@ package gen.lib.cdt;
 import static gen.lib.cdt.dtsize__c.dtsize_;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -129,7 +128,6 @@ public class dtclose__c {
 @Original(version="2.38.0", path="lib/cdt/dtclose.c", name="dtclose", key="7ggbhlblmrfr1wq1k20npwyxb", definition="int dtclose(register Dt_t* dt)")
 public static int dtclose(Globals zz, ST_dt_s dt) {
 ENTERING("7ggbhlblmrfr1wq1k20npwyxb","dtclose");
-	try {
  	ST_dtdisc_s	disc;
  	int		ev = 0;
  	if((dt) == null || dt.nview > 0 ) /* can't close if being viewed */
@@ -156,9 +154,6 @@ UNSUPPORTED("6wqxv1f7tzvjk0lwmqdrcq8la"); // 		(*dt->memoryf)(dt, (void*)dt, 0, 
  	if(disc.eventf!=null)
 UNSUPPORTED("8bce06bdd64ypwb17ddloqzu8"); // 		(void)(*disc->eventf)(dt, 6, ((void*)0), disc);
  	return 0;
-} finally {
-LEAVING("7ggbhlblmrfr1wq1k20npwyxb","dtclose");
-}
 }
 
 

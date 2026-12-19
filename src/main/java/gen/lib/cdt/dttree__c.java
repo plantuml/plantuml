@@ -68,7 +68,6 @@ import static smetana.core.Macro.lrotate;
 import static smetana.core.Macro.rlink____warning;
 import static smetana.core.Macro.rrotate;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -113,7 +112,6 @@ public static CFunction dttree = new CFunctionAbstract("dttree") {
 @Original(version="2.38.0", path="lib/cdt/dttree.c", name="dttree", key="abqfzg1d1vkzk51225tcdlik5", definition="static void* dttree(Dt_t* dt, void* obj, int type)")
 public static Object dttree(Globals zz, ST_dt_s dt, __ptr__ obj, int type) {
 ENTERING("abqfzg1d1vkzk51225tcdlik5","dttree");
-try {
 	ST_dtlink_s	root, t;
 	int		cmp, sz; FieldOffset lk, ky;
 	ST_dtlink_s	l, r, me=null;
@@ -513,9 +511,6 @@ try {
 			return (type&DT_DELETE)!=0 ? obj : null;
 	}
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("abqfzg1d1vkzk51225tcdlik5","dttree");
-}
 }
 
 

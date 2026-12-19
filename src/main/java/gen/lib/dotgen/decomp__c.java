@@ -63,7 +63,6 @@ import static smetana.core.Macro.ND_out;
 import static smetana.core.Macro.ND_prev;
 import static smetana.core.Macro.ND_rank;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Difficult;
 import gen.annotation.Original;
@@ -84,12 +83,8 @@ public class decomp__c {
 @Original(version="2.38.0", path="lib/dotgen/decomp.c", name="begin_component", key="7ggrwt0f912kp1marrxdjq155", definition="static void  begin_component(void)")
 public static void begin_component(Globals zz) {
 ENTERING("7ggrwt0f912kp1marrxdjq155","begin_component");
-try {
     GD_nlist(zz.G_decomp, null);
     zz.Last_node_decomp = null;
-} finally {
-LEAVING("7ggrwt0f912kp1marrxdjq155","begin_component");
-}
 }
 
 
@@ -99,7 +94,6 @@ LEAVING("7ggrwt0f912kp1marrxdjq155","begin_component");
 @Original(version="2.38.0", path="lib/dotgen/decomp.c", name="add_to_component", key="7icc6b2pvnj6te1yndbel47gg", definition="static void  add_to_component(node_t * n)")
 public static void add_to_component(Globals zz, ST_Agnode_s n) {
 ENTERING("7icc6b2pvnj6te1yndbel47gg","add_to_component");
-try {
     GD_n_nodes(zz.G_decomp, GD_n_nodes(zz.G_decomp)+1);
     ND_mark(n, zz.Cmark);
     if (zz.Last_node_decomp!=null) {
@@ -111,9 +105,6 @@ try {
     }
     zz.Last_node_decomp = n;
     ND_next(n, null);
-} finally {
-LEAVING("7icc6b2pvnj6te1yndbel47gg","add_to_component");
-}
 }
 
 
@@ -123,15 +114,11 @@ LEAVING("7icc6b2pvnj6te1yndbel47gg","add_to_component");
 @Original(version="2.38.0", path="lib/dotgen/decomp.c", name="end_component", key="5o8hxpr6ppi15pinuy79m7u04", definition="static void  end_component(void)")
 public static void end_component(Globals zz) {
 ENTERING("5o8hxpr6ppi15pinuy79m7u04","end_component");
-try {
     int i;
     
     i = GD_comp(zz.G_decomp).size++;    
     GD_comp(zz.G_decomp).list = CArrayOfStar.<ST_Agnode_s>REALLOC(GD_comp(zz.G_decomp).size, GD_comp(zz.G_decomp).list, ZType.ST_Agnode_s);
     GD_comp(zz.G_decomp).list.set_(i, GD_nlist(zz.G_decomp));
-} finally {
-LEAVING("5o8hxpr6ppi15pinuy79m7u04","end_component");
-}
 }
 
 
@@ -141,7 +128,6 @@ LEAVING("5o8hxpr6ppi15pinuy79m7u04","end_component");
 @Original(version="2.38.0", path="lib/dotgen/decomp.c", name="search_component", key="c5u5lnfbu0pmlk6vsvyrdj8ep", definition="static void search_component(graph_t * g, node_t * n)")
 public static void search_component(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
 ENTERING("c5u5lnfbu0pmlk6vsvyrdj8ep","search_component");
-try {
     int c, i;
     final ST_elist vec[] = new ST_elist[] {new ST_elist(),new ST_elist(),new ST_elist(),new ST_elist()};
     ST_Agnode_s other;
@@ -162,9 +148,6 @@ try {
 		    search_component(zz, g, other);
 	    }
     }
-} finally {
-LEAVING("c5u5lnfbu0pmlk6vsvyrdj8ep","search_component");
-}
 }
 
 
@@ -174,7 +157,6 @@ LEAVING("c5u5lnfbu0pmlk6vsvyrdj8ep","search_component");
 @Original(version="2.38.0", path="lib/dotgen/decomp.c", name="decompose", key="2t7r964kqtl5qrl7i57i22tqy", definition="void decompose(graph_t * g, int pass)")
 public static void decompose(Globals zz, ST_Agraph_s g, int pass) {
 ENTERING("2t7r964kqtl5qrl7i57i22tqy","decompose");
-try {
     ST_Agraph_s subg;
     ST_Agnode_s n, v;
     
@@ -196,9 +178,6 @@ try {
 	    end_component(zz);
 	}
     }
-} finally {
-LEAVING("2t7r964kqtl5qrl7i57i22tqy","decompose");
-}
 }
 
 

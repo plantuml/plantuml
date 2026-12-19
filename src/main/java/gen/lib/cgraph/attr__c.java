@@ -73,7 +73,6 @@ import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.Macro.dtinsert;
 import static smetana.core.Macro.dtsearch;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import java.util.ArrayList;
 
@@ -116,7 +115,6 @@ public final static CString DataDictName = new CString("_AG_datadict");
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="agdatadict", key="4bm10isw1qq1eqcse8afbxee3", definition="Agdatadict_t *agdatadict(Agraph_t * g, int cflag)")
 public static ST_Agdatadict_s agdatadict(ST_Agraph_s g, boolean cflag) {
 ENTERING("4bm10isw1qq1eqcse8afbxee3","agdatadict");
-try {
     ST_Agdatadict_s rv;
     rv = (ST_Agdatadict_s) aggetrec(g, DataDictName, false);
     if (rv!=null || !cflag)
@@ -124,9 +122,6 @@ try {
     init_all_attrs(g);
     rv = (ST_Agdatadict_s) aggetrec(g, DataDictName, false);
     return rv;
-} finally {
-LEAVING("4bm10isw1qq1eqcse8afbxee3","agdatadict");
-}
 }
 
 
@@ -135,7 +130,6 @@ LEAVING("4bm10isw1qq1eqcse8afbxee3","agdatadict");
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="agdictof", key="2b2cg0am9e1lwc0nqikl2wczb", definition="Dict_t *agdictof(Agraph_t * g, int kind)")
 public static ST_dt_s agdictof(ST_Agraph_s g, int kind) {
 ENTERING("2b2cg0am9e1lwc0nqikl2wczb","agdictof");
-try {
     ST_Agdatadict_s dd;
     ST_dt_s dict;
     dd = agdatadict(g, false);
@@ -158,9 +152,6 @@ try {
     } else
 	dict = null;
     return dict;
-} finally {
-LEAVING("2b2cg0am9e1lwc0nqikl2wczb","agdictof");
-}
 }
 
 
@@ -170,7 +161,6 @@ LEAVING("2b2cg0am9e1lwc0nqikl2wczb","agdictof");
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="agnewsym", key="dbhw2q2jfsz9qwawchy0hxj4i", definition="Agsym_t *agnewsym(Agraph_t * g, char *name, char *value, int id, int kind)")
 public static ST_Agsym_s agnewsym(Globals zz, ST_Agraph_s g, CString name, CString value, int id, int kind) {
 ENTERING("dbhw2q2jfsz9qwawchy0hxj4i","agnewsym");
-try {
     ST_Agsym_s sym;
     sym = (ST_Agsym_s) agalloc(g, new size_t(ZType.ST_Agsym_s));
     sym.kind = kind;
@@ -178,9 +168,6 @@ try {
     sym.defval = agstrdup(zz, g, value);
     sym.id = id;
     return sym;
-} finally {
-LEAVING("dbhw2q2jfsz9qwawchy0hxj4i","agnewsym");
-}
 }
 
 
@@ -208,7 +195,6 @@ public static void agcopydict(Globals zz, ST_dt_s src, ST_dt_s dest, ST_Agraph_s
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="agmakedatadict", key="alb1d5x6huba3q44ms1wt0rr5", definition="static Agdatadict_t *agmakedatadict(Agraph_t * g)")
 public static ST_Agdatadict_s agmakedatadict(Globals zz, ST_Agraph_s g) {
 ENTERING("alb1d5x6huba3q44ms1wt0rr5","agmakedatadict");
-try {
     ST_Agraph_s par;
     ST_Agdatadict_s parent_dd, dd;
     dd = (ST_Agdatadict_s) agbindrec(zz, g, DataDictName, new size_t(ZType.ST_Agdatadict_s),
@@ -232,9 +218,6 @@ try {
 	}
     }
     return dd;
-} finally {
-LEAVING("alb1d5x6huba3q44ms1wt0rr5","agmakedatadict");
-}
 }
 
 
@@ -244,13 +227,9 @@ LEAVING("alb1d5x6huba3q44ms1wt0rr5","agmakedatadict");
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="agdictsym", key="50wfzq5wy8wc7vuyvs3mrx5ct", definition="Agsym_t *agdictsym(Dict_t * dict, char *name)")
 public static ST_Agsym_s agdictsym(Globals zz, ST_dt_s dict, CString name) {
 ENTERING("50wfzq5wy8wc7vuyvs3mrx5ct","agdictsym");
-try {
     final ST_Agsym_s key = new ST_Agsym_s();
     key.name = name;
     return  (ST_Agsym_s) dtsearch(zz, dict, key);
-} finally {
-LEAVING("50wfzq5wy8wc7vuyvs3mrx5ct","agdictsym");
-}
 }
 
 
@@ -259,16 +238,12 @@ LEAVING("50wfzq5wy8wc7vuyvs3mrx5ct","agdictsym");
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="aglocaldictsym", key="4wy4ggu70d7harhix8xnh5w4l", definition="Agsym_t *aglocaldictsym(Dict_t * dict, char *name)")
 public static ST_Agsym_s aglocaldictsym(Globals zz, ST_dt_s dict, CString name) {
 ENTERING("4wy4ggu70d7harhix8xnh5w4l","aglocaldictsym");
-try {
     ST_Agsym_s rv;
     ST_dt_s view;
     view = dtview(dict, null);
     rv = agdictsym(zz, dict, name);
     dtview(dict, view);
     return rv;
-} finally {
-LEAVING("4wy4ggu70d7harhix8xnh5w4l","aglocaldictsym");
-}
 }
 
 
@@ -277,7 +252,6 @@ LEAVING("4wy4ggu70d7harhix8xnh5w4l","aglocaldictsym");
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="agattrsym", key="8hy9sl3zmwobwm960jz466ufe", definition="Agsym_t *agattrsym(void *obj, char *name)")
 public static ST_Agsym_s agattrsym(Globals zz, __ptr__ obj, CString name) {
 ENTERING("8hy9sl3zmwobwm960jz466ufe","agattrsym");
-try {
 	ST_Agattr_s data;
     ST_Agsym_s rv;
     CString arg = name;
@@ -288,9 +262,6 @@ try {
     else
 	rv = null;
     return rv;
-} finally {
-LEAVING("8hy9sl3zmwobwm960jz466ufe","agattrsym");
-}
 }
 
 
@@ -303,13 +274,9 @@ public final static CString AgDataRecName = new CString("_AG_strdata");
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="topdictsize", key="6az8xu0sgu1d6abu0xfpd89hi", definition="static int topdictsize(Agobj_t * obj)")
 public static int topdictsize(ST_Agobj_s obj) {
 ENTERING("6az8xu0sgu1d6abu0xfpd89hi","topdictsize");
-try {
     ST_dt_s d;
     d = agdictof(agroot(agraphof(obj)), obj.tag.objtype);
     return d!=null ? dtsize_(d) : 0;
-} finally {
-LEAVING("6az8xu0sgu1d6abu0xfpd89hi","topdictsize");
-}
 }
 
 
@@ -318,7 +285,6 @@ LEAVING("6az8xu0sgu1d6abu0xfpd89hi","topdictsize");
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="agmakeattrs", key="3wjrlyjdlz8k9nfxenxsfiqmj", definition="static Agrec_t *agmakeattrs(Agraph_t * context, void *obj)")
 public static ST_Agrec_s agmakeattrs(Globals zz, ST_Agraph_s context, ST_Agobj_s obj) {
 ENTERING("3wjrlyjdlz8k9nfxenxsfiqmj","agmakeattrs");
-try {
     int sz;
     ST_Agattr_s rec;
     ST_Agsym_s sym;
@@ -341,9 +307,6 @@ try {
     } else {
     }
     return (ST_Agrec_s) rec;
-} finally {
-LEAVING("3wjrlyjdlz8k9nfxenxsfiqmj","agmakeattrs");
-}
 }
 
 
@@ -359,7 +322,6 @@ public static CFunction freesym = new CFunctionAbstract("freesym") {
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="freesym", key="6b3c2syvj23lbf7kz0aal8vmc", definition="static void freesym(Dict_t * d, void * obj, Dtdisc_t * disc)")
 public static void freesym(ST_dt_s d, Object obj, ST_dtdisc_s disc) {
 ENTERING("6b3c2syvj23lbf7kz0aal8vmc","freesym");
-try {
 UNSUPPORTED("bf9av4xbx61835st3og3wfqr8"); // static void freesym(Dict_t * d, void * obj, Dtdisc_t * disc)
 UNSUPPORTED("erg9i1970wdri39osu8hx2a6e"); // {
 UNSUPPORTED("av59ae8c4mws46sf5dumz1k0s"); //     Agsym_t *sym;
@@ -372,9 +334,6 @@ UNSUPPORTED("2ttw1xr5hp7fxq8w5bofu7cg9"); //     agfree(Ag_G_global, sym);
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("6b3c2syvj23lbf7kz0aal8vmc","freesym");
-}
 }
 
 
@@ -384,11 +343,7 @@ LEAVING("6b3c2syvj23lbf7kz0aal8vmc","freesym");
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="agattrrec", key="13sfx74lme08ur04vkrqta25j", definition="Agattr_t *agattrrec(void *obj)")
 public static ST_Agattr_s agattrrec(__ptr__ obj) {
 ENTERING("13sfx74lme08ur04vkrqta25j","agattrrec");
-try {
     return (ST_Agattr_s) aggetrec(obj, AgDataRecName, false);
-} finally {
-LEAVING("13sfx74lme08ur04vkrqta25j","agattrrec");
-}
 }
 
 public static CFunction addattr = new CFunctionAbstract("addattr") {
@@ -402,7 +357,6 @@ public static CFunction addattr = new CFunctionAbstract("addattr") {
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="addattr", key="2io7b26wq70e7kwdlzsh6bw7f", definition="static void addattr(Agraph_t * g, Agobj_t * obj, Agsym_t * sym)")
 public static void addattr(Globals zz, ST_Agraph_s g, ST_Agobj_s obj, ST_Agsym_s sym) {
 ENTERING("2io7b26wq70e7kwdlzsh6bw7f","addattr");
-try {
 	ST_Agattr_s attr;
     attr = (ST_Agattr_s) agattrrec(obj);
 
@@ -414,9 +368,6 @@ try {
     attr.str.add(null);
 	attr.str.set(sym.id, agstrdup(zz, g, sym.defval));
     /* agmethod_upd(g,obj,sym);  JCE and GN didn't like this. */
-} finally {
-LEAVING("2io7b26wq70e7kwdlzsh6bw7f","addattr");
-}
 }
 
 
@@ -425,7 +376,6 @@ LEAVING("2io7b26wq70e7kwdlzsh6bw7f","addattr");
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="setattr", key="a3qr8ug1rkxp6ocieyp41ly3o", definition="static Agsym_t *setattr(Agraph_t * g, int kind, char *name, char *value)")
 public static ST_Agsym_s setattr(Globals zz, ST_Agraph_s g, int kind, CString name, CString value) {
 ENTERING("a3qr8ug1rkxp6ocieyp41ly3o","setattr");
-try {
     ST_Agdatadict_s dd;
     ST_dt_s ldict, rdict;
     ST_Agsym_s lsym, psym, rsym, rv;
@@ -474,9 +424,6 @@ try {
 	agxset(zz, g, rv, value);
     agmethod_upd(g, g, rv);	/* JCE and GN wanted this */
     return rv;
-} finally {
-LEAVING("a3qr8ug1rkxp6ocieyp41ly3o","setattr");
-}
 }
 
 
@@ -486,16 +433,12 @@ LEAVING("a3qr8ug1rkxp6ocieyp41ly3o","setattr");
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="getattr", key="8f80aahwb8cqc2t9592v47ttd", definition="static Agsym_t *getattr(Agraph_t * g, int kind, char *name)")
 public static ST_Agsym_s getattr(Globals zz, ST_Agraph_s g, int kind, CString name) {
 ENTERING("8f80aahwb8cqc2t9592v47ttd","getattr");
-try {
     ST_Agsym_s rv = null;
     ST_dt_s dict;
     dict = agdictof(g, kind);
     if (dict!=null)
 	rv = agdictsym(zz, dict, name);	/* viewpath up to root */
     return rv;
-} finally {
-LEAVING("8f80aahwb8cqc2t9592v47ttd","getattr");
-}
 }
 
 
@@ -504,7 +447,6 @@ LEAVING("8f80aahwb8cqc2t9592v47ttd","getattr");
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="agattr", key="blr3drm2hxuzwd6gpeeb84yyg", definition="Agsym_t *agattr(Agraph_t * g, int kind, char *name, char *value)")
 public static ST_Agsym_s agattr(Globals zz, ST_Agraph_s g, int kind, CString name, CString value) {
 ENTERING("blr3drm2hxuzwd6gpeeb84yyg","agattr");
-try {
     ST_Agsym_s rv;
     if (g == null) {
 	if (zz.ProtoGraph == null)
@@ -516,9 +458,6 @@ try {
     else
 	rv = getattr(zz, g, kind, name);
     return rv;
-} finally {
-LEAVING("blr3drm2hxuzwd6gpeeb84yyg","agattr");
-}
 }
 
 
@@ -526,7 +465,6 @@ LEAVING("blr3drm2hxuzwd6gpeeb84yyg","agattr");
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="agraphattr_init", key="ex2qtmuwz0o2e5svkujdbux78", definition="void agraphattr_init(Agraph_t * g)")
 public static void agraphattr_init(Globals zz, ST_Agraph_s g) {
 ENTERING("ex2qtmuwz0o2e5svkujdbux78","agraphattr_init");
-try {
     /* Agdatadict_t *dd; */
     /* Agrec_t                      *attr; */
     ST_Agraph_s context;
@@ -535,9 +473,6 @@ try {
     if ((context = agparent(g)) == null)
 	context = g;
     /* attr = */ agmakeattrs(zz, context, g);
-} finally {
-LEAVING("ex2qtmuwz0o2e5svkujdbux78","agraphattr_init");
-}
 }
 
 
@@ -546,14 +481,10 @@ LEAVING("ex2qtmuwz0o2e5svkujdbux78","agraphattr_init");
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="agnodeattr_init", key="2pp4ot3pqy71jpfvu3g398y4y", definition="void agnodeattr_init(Agraph_t * g, Agnode_t * n)")
 public static void agnodeattr_init(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
 ENTERING("2pp4ot3pqy71jpfvu3g398y4y","agnodeattr_init");
-try {
 	ST_Agattr_s data;
     data = (ST_Agattr_s) agattrrec(n);
     if (((data) == null) || ((data.dict) == null))
 	agmakeattrs(zz, g, n);
-} finally {
-LEAVING("2pp4ot3pqy71jpfvu3g398y4y","agnodeattr_init");
-}
 }
 
 
@@ -563,14 +494,10 @@ LEAVING("2pp4ot3pqy71jpfvu3g398y4y","agnodeattr_init");
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="agedgeattr_init", key="ckfzmnxfi0jiiayxmq38giw0r", definition="void agedgeattr_init(Agraph_t * g, Agedge_t * e)")
 public static void agedgeattr_init(Globals zz, ST_Agraph_s g, ST_Agedge_s e) {
 ENTERING("ckfzmnxfi0jiiayxmq38giw0r","agedgeattr_init");
-try {
 	ST_Agattr_s data;
     data = agattrrec(e);
     if (((data) == null) || ((data.dict) == null))
 	agmakeattrs(zz, g, e);
-} finally {
-LEAVING("ckfzmnxfi0jiiayxmq38giw0r","agedgeattr_init");
-}
 }
 
 
@@ -579,7 +506,6 @@ LEAVING("ckfzmnxfi0jiiayxmq38giw0r","agedgeattr_init");
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="agget", key="eydjyhexv5jr6vi7uhk0cgphv", definition="char *agget(void *obj, char *name)")
 public static CString agget(Globals zz, __ptr__ obj, CString name) {
 ENTERING("eydjyhexv5jr6vi7uhk0cgphv","agget");
-try {
     ST_Agsym_s sym;
     ST_Agattr_s data;
     CString rv = null;
@@ -592,9 +518,6 @@ try {
 	rv = data.str.get(sym.id);
     }
     return rv;
-} finally {
-LEAVING("eydjyhexv5jr6vi7uhk0cgphv","agget");
-}
 }
 
 
@@ -603,16 +526,12 @@ LEAVING("eydjyhexv5jr6vi7uhk0cgphv","agget");
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="agxget", key="9h5oymhfkp6k34zl0fonn10k9", definition="char *agxget(void *obj, Agsym_t * sym)")
 public static CString agxget(__ptr__ obj,  ST_Agsym_s sym) {
 ENTERING("9h5oymhfkp6k34zl0fonn10k9","agxget");
-try {
 	ST_Agattr_s data;
     CString rv;
     data = agattrrec(obj);
 
     rv = data.str.get(sym.id);
     return rv;
-} finally {
-LEAVING("9h5oymhfkp6k34zl0fonn10k9","agxget");
-}
 }
 
 
@@ -621,7 +540,6 @@ LEAVING("9h5oymhfkp6k34zl0fonn10k9","agxget");
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="agxset", key="4q8xvstvl6fbijhucfd1endxc", definition="int agxset(void *obj, Agsym_t * sym, char *value)")
 public static int agxset(Globals zz, ST_Agobj_s obj, ST_Agsym_s sym, CString value) {
 ENTERING("4q8xvstvl6fbijhucfd1endxc","agxset");
-try {
     ST_Agraph_s g;
     ST_Agobj_s hdr;
     ST_Agattr_s data;
@@ -646,9 +564,6 @@ try {
     }
     agmethod_upd(g, obj, sym);
     return 0;
-} finally {
-LEAVING("4q8xvstvl6fbijhucfd1endxc","agxset");
-}
 }
 
 
@@ -657,15 +572,11 @@ LEAVING("4q8xvstvl6fbijhucfd1endxc","agxset");
 @Original(version="2.38.0", path="lib/cgraph/attr.c", name="agsafeset", key="9b7vn95cin8o7mb2f21exh1qr", definition="int agsafeset(void *obj, char *name, char *value, char *def)")
 public static int agsafeset(Globals zz, ST_Agobj_s obj, CString name, CString value, CString def) {
 ENTERING("9b7vn95cin8o7mb2f21exh1qr","agsafeset");
-try {
     ST_Agsym_s a;
     a = agattr(zz, agraphof(obj), obj.tag.objtype, name, null);
     if ((a) == null)
 	a = agattr(zz, agraphof(obj), obj.tag.objtype, name, def);
     return agxset(zz, obj, a, value);
-} finally {
-LEAVING("9b7vn95cin8o7mb2f21exh1qr","agsafeset");
-}
 }
 
 

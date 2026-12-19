@@ -50,7 +50,6 @@ import static smetana.core.JUtils.EQ_CSTRING;
 import static smetana.core.Macro.dtinsert;
 import static smetana.core.Macro.dtsearch;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -70,7 +69,6 @@ public class refstr__c {
 @Reviewed(when = "10/11/2020")
 private static ST_dt_s refdict(final Globals zz, final ST_Agraph_s g) {
 ENTERING("f1nwss2xoaub1hyord232ugoj","refdict");
-try {
 		final CStarStar<ST_dt_s> dictref;
 		if (g != null)
 			dictref = CStarStar.<ST_dt_s> BUILD(new ACCESS<ST_dt_s>() {
@@ -96,9 +94,6 @@ try {
 	zz.CNT_BITS = ~zz.HTML_BIT;
 	}
     return dictref.star();
-} finally {
-LEAVING("f1nwss2xoaub1hyord232ugoj","refdict");
-}
 }
 
 
@@ -110,16 +105,12 @@ LEAVING("f1nwss2xoaub1hyord232ugoj","refdict");
 @Reviewed(when = "10/11/2020")
 private static ST_refstr_t refsymbind(Globals zz, ST_dt_s strdict, CString s) {
 ENTERING("9ts4wqhw2xafdv3tlcilneewq","refsymbind");
-try {
     final ST_refstr_t key = new ST_refstr_t();
     ST_refstr_t r;
     // key.s = s.duplicate());
     key.setString(s);
     r = (ST_refstr_t) dtsearch(zz, strdict, key);
     return r;
-} finally {
-LEAVING("9ts4wqhw2xafdv3tlcilneewq","refsymbind");
-}
 }
 
 
@@ -129,16 +120,12 @@ LEAVING("9ts4wqhw2xafdv3tlcilneewq","refsymbind");
 @Original(version="2.38.0", path="lib/cgraph/refstr.c", name="refstrbind", key="1scntgo71z7c2v15zapiyw59w", definition = "static char *refstrbind(Dict_t * strdict, char *s)")
 private static CString refstrbind(Globals zz, ST_dt_s strdict, CString s) {
 ENTERING("1scntgo71z7c2v15zapiyw59w","refstrbind");
-try {
     ST_refstr_t r;
     r = refsymbind(zz, strdict, s);
     if (r!=null)
 	return r.s;
     else
 	return null;
-} finally {
-LEAVING("1scntgo71z7c2v15zapiyw59w","refstrbind");
-}
 }
 
 
@@ -147,11 +134,7 @@ LEAVING("1scntgo71z7c2v15zapiyw59w","refstrbind");
 @Original(version="2.38.0", path="lib/cgraph/refstr.c", name="agstrbind", key="bb8aqjshw3ecae2lsmhigd0mc", definition = "char *agstrbind(Agraph_t * g, char *s)")
 public static CString agstrbind(Globals zz, ST_Agraph_s g, CString s) {
 ENTERING("bb8aqjshw3ecae2lsmhigd0mc","agstrbind");
-try {
     return refstrbind(zz, refdict(zz, g), s);
-} finally {
-LEAVING("bb8aqjshw3ecae2lsmhigd0mc","agstrbind");
-}
 }
 
 
@@ -161,7 +144,6 @@ LEAVING("bb8aqjshw3ecae2lsmhigd0mc","agstrbind");
 @Reviewed(when = "10/11/2020")
 public static CString agstrdup(Globals zz, ST_Agraph_s g, CString s) {
 ENTERING("86oznromwhn9qeym0k7pih73q","agstrdup");
-try {
 	ST_refstr_t r;
     ST_dt_s strdict;
     // size_t sz;
@@ -185,9 +167,6 @@ try {
 	dtinsert(zz, strdict, r);
     }
 	return r.s;
-} finally {
-LEAVING("86oznromwhn9qeym0k7pih73q","agstrdup");
-}
 }
 
 
@@ -195,7 +174,6 @@ LEAVING("86oznromwhn9qeym0k7pih73q","agstrdup");
 @Original(version="2.38.0", path="lib/cgraph/refstr.c", name="agstrfree", key="enhn1ajfo86a19dgm4b8lduz7", definition = "int agstrfree(Agraph_t * g, char *s)")
 public static int agstrfree(Globals zz, ST_Agraph_s g, CString s) {
 ENTERING("enhn1ajfo86a19dgm4b8lduz7","agstrfree");
-try {
     ST_refstr_t r;
     ST_dt_s strdict;
     if (s == null)
@@ -215,9 +193,6 @@ try {
     if (r == null)
 	return -1;
     return 0;
-} finally {
-LEAVING("enhn1ajfo86a19dgm4b8lduz7","agstrfree");
-}
 }
 
 
@@ -226,15 +201,11 @@ LEAVING("enhn1ajfo86a19dgm4b8lduz7","agstrfree");
 @Original(version="2.38.0", path="lib/cgraph/refstr.c", name="aghtmlstr", key="3em4wzjnpajd5d3igb90l3rml", definition = "int aghtmlstr(char *s)")
 public static int aghtmlstr(Globals zz, CString s) {
 ENTERING("3em4wzjnpajd5d3igb90l3rml","aghtmlstr");
-try {
     ST_refstr_t key;
     if (s == null)
 	return 0;
 	key = (ST_refstr_t) s.getParent();
     return (key.refcnt & zz.HTML_BIT);
-} finally {
-LEAVING("3em4wzjnpajd5d3igb90l3rml","aghtmlstr");
-}
 }
 
 

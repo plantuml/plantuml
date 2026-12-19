@@ -55,7 +55,6 @@ import static smetana.core.Macro.AGOUTEDGE;
 import static smetana.core.Macro.AGRAPH;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -106,11 +105,7 @@ public static CFunction subgraph_search = new CFunctionAbstract("subgraph_search
 @Original(version="2.38.0", path="lib/cgraph/apply.c", name="", key="95y4aknoddh42lieikrb72vxw", definition="static Agobj_t *subgraph_search(Agraph_t * sub, Agobj_t * g)")
 public static ST_Agobj_s subgraph_search(ST_Agraph_s sub, ST_Agobj_s g) {
 ENTERING("95y4aknoddh42lieikrb72vxw","subgraph_search");
-try {
     return (ST_Agobj_s) sub.base;
-} finally {
-LEAVING("95y4aknoddh42lieikrb72vxw","subgraph_search");
-}
 }
 
 
@@ -122,7 +117,6 @@ LEAVING("95y4aknoddh42lieikrb72vxw","subgraph_search");
 @Original(version="2.38.0", path="lib/cgraph/apply.c", name="rec_apply", key="8s9l15wqucf1glmbeb6fmya8e", definition="static void rec_apply(Agraph_t * g, Agobj_t * obj, agobjfn_t fn, void *arg, 		      agobjsearchfn_t objsearch, int preorder)")
 public static void rec_apply(Globals zz, ST_Agraph_s g, ST_Agobj_s obj, CFunction fn, __ptr__ arg, CFunction objsearch, boolean preorder) {
 ENTERING("8s9l15wqucf1glmbeb6fmya8e","rec_apply");
-try {
     ST_Agraph_s sub;
     ST_Agobj_s subobj;
     if (preorder)
@@ -133,9 +127,6 @@ try {
     }
     if (!preorder)
 	fn.exe(zz, g, obj, arg);
-} finally {
-LEAVING("8s9l15wqucf1glmbeb6fmya8e","rec_apply");
-}
 }
 
 
@@ -147,7 +138,6 @@ LEAVING("8s9l15wqucf1glmbeb6fmya8e","rec_apply");
 @Original(version="2.38.0", path="lib/cgraph/apply.c", name="agapply", key="9hqql178zpl8iudlf6sgnv7aj", definition="int agapply(Agraph_t * g, Agobj_t * obj, agobjfn_t fn, void *arg, 	    int preorder)")
 public static int agapply(Globals zz, ST_Agraph_s g, ST_Agobj_s obj, CFunction fn, __ptr__ arg, boolean preorder) {
 ENTERING("9hqql178zpl8iudlf6sgnv7aj","agapply");
-try {
 	ST_Agobj_s subobj;
     CFunction objsearch=null;
     switch (obj.tag.objtype) {
@@ -174,9 +164,6 @@ UNSUPPORTED("8d9xfgejx5vgd6shva5wk5k06"); // 	return -1;
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("9hqql178zpl8iudlf6sgnv7aj","agapply");
-}
 }
 
 

@@ -47,7 +47,6 @@ package gen.lib.dotgen;
 import static gen.lib.cgraph.attr__c.agget;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -83,7 +82,6 @@ throw new UnsupportedOperationException();
 @Original(version="2.38.0", path="lib/dotgen/aspect.c", name="setAspect", key="5srsfxqlego6qiyj5mm8m4ql2", definition="aspect_t* setAspect (Agraph_t * g, aspect_t* adata)")
 public static ST_aspect_t setAspect(Globals zz, ST_Agraph_s g, ST_aspect_t adata) {
 ENTERING("5srsfxqlego6qiyj5mm8m4ql2","setAspect");
-try {
     double rv;
     CString p;
     int r, passes = DEF_PASSES;
@@ -109,9 +107,6 @@ UNSUPPORTED("b1cn763x4de1h91cdv3d4o3lb"); //     return adata;
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("5srsfxqlego6qiyj5mm8m4ql2","setAspect");
-}
 }
 
 

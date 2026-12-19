@@ -48,7 +48,6 @@ import static smetana.core.Macro.AGEDGE;
 import static smetana.core.Macro.AGINEDGE;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -67,7 +66,6 @@ public class imap__c {
 @Original(version="2.38.0", path="lib/cgraph/imap.c", name="aginternalmaplookup", key="mx2krtbgfhcihopw9rw8kcv3", definition="int aginternalmaplookup(Agraph_t * g, int objtype, char *str, 			unsigned long *result)")
 public static int aginternalmaplookup(ST_Agraph_s g, int objtype, CString str, int result[]) {
 ENTERING("mx2krtbgfhcihopw9rw8kcv3","aginternalmaplookup");
-try {
  UNSUPPORTED("9xuzgjxqveawe6v2n4x48r93l"); // int aginternalmaplookup(Agraph_t * g, int objtype, char *str,
 UNSUPPORTED("a9jw0mphzrt0q739cxcgk2hxw"); // 			unsigned long *result)
 UNSUPPORTED("erg9i1970wdri39osu8hx2a6e"); // {
@@ -90,9 +88,6 @@ UNSUPPORTED("297p5iu8oro94tdg9v29bbgiw"); //     return (0);
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("mx2krtbgfhcihopw9rw8kcv3","aginternalmaplookup");
-}
 }
 
 
@@ -114,7 +109,6 @@ throw new UnsupportedOperationException();
 @Original(version="2.38.0", path="lib/cgraph/imap.c", name="", key="3r16pkjiksv8i7o961ltxyge6", definition="static IMapEntry_t *find_isym(Agraph_t * g, int objtype, unsigned long id)")
 public static ST_IMapEntry_t find_isym(ST_Agraph_s g, int objtype, int id) {
 ENTERING("3r16pkjiksv8i7o961ltxyge6","find_isym");
-try {
     ST_dt_s d;
     ST_IMapEntry_t isym, itemplate = new ST_IMapEntry_t();
     if (objtype == AGINEDGE)
@@ -125,9 +119,6 @@ try {
     } else
 	isym = null;
     return isym;
-} finally {
-LEAVING("3r16pkjiksv8i7o961ltxyge6","find_isym");
-}
 }
 
 
@@ -137,14 +128,10 @@ LEAVING("3r16pkjiksv8i7o961ltxyge6","find_isym");
 @Original(version="2.38.0", path="lib/cgraph/imap.c", name="", key="foe6bvtujfevsc0f3m8aqln8", definition="char *aginternalmapprint(Agraph_t * g, int objtype, unsigned long id)")
 public static CString aginternalmapprint(ST_Agraph_s g, int objtype, int id) {
 ENTERING("foe6bvtujfevsc0f3m8aqln8","aginternalmapprint");
-try {
 	ST_IMapEntry_t isym;
     if ((isym = find_isym(g, objtype, id))!=null)
 	return isym.str;
     return null;
-} finally {
-LEAVING("foe6bvtujfevsc0f3m8aqln8","aginternalmapprint");
-}
 }
 
 

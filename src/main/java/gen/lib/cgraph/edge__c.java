@@ -80,7 +80,6 @@ import static smetana.core.Macro.dtinsert;
 import static smetana.core.Macro.dtnext;
 import static smetana.core.Macro.dtsearch;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -110,7 +109,6 @@ public class edge__c {
 @Original(version="2.38.0", path="lib/cgraph/edge.c", name="", key="9vamtktowqtk4955i546z9obw", definition="Agedge_t *agfstout(Agraph_t * g, Agnode_t * n)")
 public static ST_Agedge_s agfstout(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
 ENTERING("9vamtktowqtk4955i546z9obw","agfstout");
-try {
 	ST_Agsubnode_s sn;
 	ST_Agedge_s e = null;
 	
@@ -121,9 +119,6 @@ try {
 		sn.out_seq = dtextract(g.e_seq);
 	}
     return e;
-} finally {
-LEAVING("9vamtktowqtk4955i546z9obw","agfstout");
-}
 }
 
 
@@ -134,7 +129,6 @@ LEAVING("9vamtktowqtk4955i546z9obw","agfstout");
 @Original(version="2.38.0", path="lib/cgraph/edge.c", name="", key="1qh7mgqwomkdqvczauv4ex1lu", definition="Agedge_t *agnxtout(Agraph_t * g, Agedge_t * e)")
 public static ST_Agedge_s agnxtout(Globals zz, ST_Agraph_s g, ST_Agedge_s e) {
 ENTERING("1qh7mgqwomkdqvczauv4ex1lu","agnxtout");
-try {
     ST_Agnode_s n;
     ST_Agsubnode_s sn;
     ST_Agedge_s f = null;
@@ -147,9 +141,6 @@ try {
 		sn.out_seq = dtextract(g.e_seq);
 	}
     return f;
-} finally {
-LEAVING("1qh7mgqwomkdqvczauv4ex1lu","agnxtout");
-}
 }
 
 
@@ -159,7 +150,6 @@ LEAVING("1qh7mgqwomkdqvczauv4ex1lu","agnxtout");
 @Original(version="2.38.0", path="lib/cgraph/edge.c", name="", key="c60qt3ycq0xweabgtqt16xe93", definition="Agedge_t *agfstin(Agraph_t * g, Agnode_t * n)")
 public static ST_Agedge_s agfstin(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
 ENTERING("c60qt3ycq0xweabgtqt16xe93","agfstin");
-try {
 	ST_Agsubnode_s sn;
 	ST_Agedge_s e = null;
 	
@@ -170,9 +160,6 @@ try {
 		sn.in_seq = dtextract(g.e_seq);
 	}
     return e;
-} finally {
-LEAVING("c60qt3ycq0xweabgtqt16xe93","agfstin");
-}
 }
 
 
@@ -182,7 +169,6 @@ LEAVING("c60qt3ycq0xweabgtqt16xe93","agfstin");
 @Original(version="2.38.0", path="lib/cgraph/edge.c", name="", key="f2af4x97mqn16npd6alsw7avs", definition="Agedge_t *agnxtin(Agraph_t * g, Agedge_t * e)")
 public static ST_Agedge_s agnxtin(Globals zz, ST_Agraph_s g, ST_Agedge_s e) {
 ENTERING("f2af4x97mqn16npd6alsw7avs","agnxtin");
-try {
     ST_Agnode_s n;
     ST_Agsubnode_s sn;
     ST_Agedge_s f = null;
@@ -195,9 +181,6 @@ try {
 		sn.in_seq = dtextract(g.e_seq);
 	}
 	return f;
-} finally {
-LEAVING("f2af4x97mqn16npd6alsw7avs","agnxtin");
-}
 }
 
 
@@ -207,15 +190,11 @@ LEAVING("f2af4x97mqn16npd6alsw7avs","agnxtin");
 @Original(version="2.38.0", path="lib/cgraph/edge.c", name="", key="6nwyo5bklramr0d093aa1h25o", definition="Agedge_t *agfstedge(Agraph_t * g, Agnode_t * n)")
 public static ST_Agedge_s agfstedge(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
 ENTERING("6nwyo5bklramr0d093aa1h25o","agfstedge");
-try {
     ST_Agedge_s rv;
     rv = agfstout(zz, g, n);
     if (rv == null)
 	rv = agfstin(zz, g, n);
     return rv;
-} finally {
-LEAVING("6nwyo5bklramr0d093aa1h25o","agfstedge");
-}
 }
 
 
@@ -225,7 +204,6 @@ LEAVING("6nwyo5bklramr0d093aa1h25o","agfstedge");
 @Original(version="2.38.0", path="lib/cgraph/edge.c", name="", key="8zy2u6gsi2xzv2ffv8o4v4uvf", definition="Agedge_t *agnxtedge(Agraph_t * g, Agedge_t * e, Agnode_t * n)")
 public static ST_Agedge_s agnxtedge(Globals zz, ST_Agraph_s g, ST_Agedge_s e, ST_Agnode_s n) {
 ENTERING("8zy2u6gsi2xzv2ffv8o4v4uvf","agnxtedge");
-try {
     ST_Agedge_s rv;
     
     if (e.tag.objtype == AGOUTEDGE) {
@@ -242,9 +220,6 @@ try {
 	} while (rv!=null && rv.node == n);	/* ignore loops as in-edges */
     }
     return rv;
-} finally {
-LEAVING("8zy2u6gsi2xzv2ffv8o4v4uvf","agnxtedge");
-}
 }
 
 
@@ -259,7 +234,6 @@ return agfindedge_by_key_w_(zz, g, t, h, key.copy());
 }
 private static ST_Agedge_s agfindedge_by_key_w_(Globals zz, ST_Agraph_s g, ST_Agnode_s t, ST_Agnode_s h,  final ST_Agtag_s key) {
 ENTERING("c175o6j61jqmfnl4o1g1h1mie","agfindedge_by_key");
-try {
 	ST_Agedge_s e;
     final ST_Agedge_s template = new ST_Agedge_s();
     ST_Agsubnode_s sn;
@@ -276,9 +250,6 @@ try {
 	    sn.in_id = dtextract(g.e_id);
     }
     return e;
-} finally {
-LEAVING("c175o6j61jqmfnl4o1g1h1mie","agfindedge_by_key");
-}
 }
 
 
@@ -287,7 +258,6 @@ LEAVING("c175o6j61jqmfnl4o1g1h1mie","agfindedge_by_key");
 @Original(version="2.38.0", path="lib/cgraph/edge.c", name="agsubrep", key="b32ssm6ex1pdz1b3nt4fwlhul", definition="Agsubnode_t *agsubrep(Agraph_t * g, Agnode_t * n)")
 public static ST_Agsubnode_s agsubrep(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
 ENTERING("b32ssm6ex1pdz1b3nt4fwlhul","agsubrep");
-try {
 	ST_Agsubnode_s sn;
 	if (g == n.root) sn = n.mainsub;
 	else {
@@ -299,9 +269,6 @@ try {
 			template.node = null;
 	}
     return sn;
-} finally {
-LEAVING("b32ssm6ex1pdz1b3nt4fwlhul","agsubrep");
-}
 }
 
 
@@ -310,13 +277,9 @@ LEAVING("b32ssm6ex1pdz1b3nt4fwlhul","agsubrep");
 @Original(version="2.38.0", path="lib/cgraph/edge.c", name="ins", key="6u0niow33w9gva780waluva4n", definition="static void ins(Dict_t * d, Dtlink_t ** set, Agedge_t * e)")
 public static void ins(Globals zz, ST_dt_s d, CStarStar<ST_dtlink_s> set, ST_Agedge_s e) {
 ENTERING("6u0niow33w9gva780waluva4n","ins");
-try {
     dtrestore(d, set.star());
     dtinsert(zz, d, e);
     set.star(dtextract(d));
-} finally {
-LEAVING("6u0niow33w9gva780waluva4n","ins");
-}
 }
 
 
@@ -327,7 +290,6 @@ LEAVING("6u0niow33w9gva780waluva4n","ins");
 @Original(version="2.38.0", path="lib/cgraph/edge.c", name="installedge", key="8kizmg7gziussfgx8zs3qvkfw", definition="static void installedge(Agraph_t * g, Agedge_t * e)")
 public static void installedge(Globals zz, ST_Agraph_s g, ST_Agedge_s e) {
 ENTERING("8kizmg7gziussfgx8zs3qvkfw","installedge");
-try {
     ST_Agnode_s t, h;
     ST_Agedge_s out, in;
     ST_Agsubnode_s sn;
@@ -347,9 +309,6 @@ try {
 	ins(zz, g.e_id, sn.in_id_AMP(), in);
 	g = agparent(g);
     }
-} finally {
-LEAVING("8kizmg7gziussfgx8zs3qvkfw","installedge");
-}
 }
 
 
@@ -378,7 +337,6 @@ throw new UnsupportedOperationException();
 @Original(version="2.38.0", path="lib/cgraph/edge.c", name="", key="4rzjui6oo0k009o64bxwgjmvq", definition="static Agedge_t *newedge(Agraph_t * g, Agnode_t * t, Agnode_t * h, 			 unsigned long id)")
 public static ST_Agedge_s newedge(Globals zz, ST_Agraph_s g, ST_Agnode_s t, ST_Agnode_s h, int id) {
 ENTERING("4rzjui6oo0k009o64bxwgjmvq","newedge");
-try {
 	ST_Agedgepair_s e2;
     ST_Agedge_s in, out;
     int seq;
@@ -403,9 +361,6 @@ try {
     }
     agmethod_init(g, out);
     return out;
-} finally {
-LEAVING("4rzjui6oo0k009o64bxwgjmvq","newedge");
-}
 }
 
 
@@ -417,7 +372,6 @@ LEAVING("4rzjui6oo0k009o64bxwgjmvq","newedge");
 @Original(version="2.38.0", path="lib/cgraph/edge.c", name="ok_to_make_edge", key="1ufxhg5xnmll1pe5339477823", definition="static int ok_to_make_edge(Agraph_t * g, Agnode_t * t, Agnode_t * h)")
 public static boolean ok_to_make_edge(Globals zz, ST_Agraph_s g, ST_Agnode_s t, ST_Agnode_s h) {
 ENTERING("1ufxhg5xnmll1pe5339477823","ok_to_make_edge");
-try {
     final ST_Agtag_s key = new ST_Agtag_s();
     /* protect against self, multi-edges in strict graphs */
     if (agisstrict(g)) {
@@ -429,9 +383,6 @@ try {
 	    return false;
     }
     return (true);
-} finally {
-LEAVING("1ufxhg5xnmll1pe5339477823","ok_to_make_edge");
-}
 }
 
 
@@ -444,7 +395,6 @@ LEAVING("1ufxhg5xnmll1pe5339477823","ok_to_make_edge");
 @Original(version="2.38.0", path="lib/cgraph/edge.c", name="", key="4361pvzr3ozft2ov0fgx6t8bo", definition="Agedge_t *agedge(Agraph_t * g, Agnode_t * t, Agnode_t * h, char *name, 		 int cflag)")
 public static ST_Agedge_s agedge(Globals zz, ST_Agraph_s g, ST_Agnode_s t, ST_Agnode_s h, CString name, boolean cflag) {
 ENTERING("4361pvzr3ozft2ov0fgx6t8bo","agedge");
-try {
     ST_Agedge_s e;
     int id[] = new int[1];
     int have_id;
@@ -484,9 +434,6 @@ try {
     else
 	e = null;
     return e;
-} finally {
-LEAVING("4361pvzr3ozft2ov0fgx6t8bo","agedge");
-}
 }
 
 
@@ -496,7 +443,6 @@ LEAVING("4361pvzr3ozft2ov0fgx6t8bo","agedge");
 @Original(version="2.38.0", path="lib/cgraph/edge.c", name="", key="30v8z3tlda81fbqbkzx6m9fkn", definition="Agedge_t *agsubedge(Agraph_t * g, Agedge_t * e, int cflag)")
 public static ST_Agedge_s agsubedge(Globals zz, ST_Agraph_s g, ST_Agedge_s e, boolean cflag) {
 ENTERING("30v8z3tlda81fbqbkzx6m9fkn","agsubedge");
-try {
     ST_Agnode_s t, h;
     ST_Agedge_s rv;
     
@@ -513,9 +459,6 @@ try {
 	    rv = AGOPP(rv);
     }
     return rv;
-} finally {
-LEAVING("30v8z3tlda81fbqbkzx6m9fkn","agsubedge");
-}
 }
 
 
@@ -536,7 +479,6 @@ public static CFunction agedgeidcmpf = new CFunctionAbstract("agedgeidcmpf") {
 @Original(version="2.38.0", path="lib/cgraph/edge.c", name="agedgeidcmpf", key="avk47eh26r45qk2dtoipwiqvz", definition="int agedgeidcmpf(Dict_t * d, void *arg_e0, void *arg_e1, Dtdisc_t * disc)")
 public static int agedgeidcmpf(ST_dt_s d, ST_Agedge_s arg_e0, ST_Agedge_s arg_e1, ST_dtdisc_s disc) {
 ENTERING("avk47eh26r45qk2dtoipwiqvz","agedgeidcmpf");
-try {
     int v;
     ST_Agedge_s e0, e1;
     e0 = (ST_Agedge_s) arg_e0;
@@ -549,9 +491,6 @@ try {
 	    v = e0.tag.id - e1.tag.id;
     }
     return ((v==0)?0:(v<0?-1:1));
-} finally {
-LEAVING("avk47eh26r45qk2dtoipwiqvz","agedgeidcmpf");
-}
 }
 
 
@@ -572,7 +511,6 @@ public static CFunction agedgeseqcmpf = new CFunctionAbstract("agedgeseqcmpf") {
 @Original(version="2.38.0", path="lib/cgraph/edge.c", name="agedgeseqcmpf", key="b6jhzc16xvrknu4e7jp6zx0ue", definition="int agedgeseqcmpf(Dict_t * d, void *arg_e0, void *arg_e1, Dtdisc_t * disc)")
 public static int agedgeseqcmpf(ST_dt_s d, ST_Agedge_s arg_e0, ST_Agedge_s arg_e1, ST_dtdisc_s disc) {
 ENTERING("b6jhzc16xvrknu4e7jp6zx0ue","agedgeseqcmpf");
-try {
     int v;
     ST_Agedge_s e0, e1;
     e0 = (ST_Agedge_s) arg_e0;
@@ -580,9 +518,6 @@ try {
 	if (e0.node != e1.node) v = e0.node.tag.seq - e1.node.tag.seq;
 	else v = (e0.tag.seq - e1.tag.seq);
     return ((v==0)?0:(v<0?-1:1));
-} finally {
-LEAVING("b6jhzc16xvrknu4e7jp6zx0ue","agedgeseqcmpf");
-}
 }
 
 
@@ -590,11 +525,7 @@ LEAVING("b6jhzc16xvrknu4e7jp6zx0ue","agedgeseqcmpf");
 @Original(version="2.38.0", path="lib/cgraph/edge.c", name="", key="ceexs6t1q4jxwz6h0g8fszxp4", definition="Agnode_t *agtail(Agedge_t * e)")
 public static ST_Agnode_s agtail(ST_Agedge_s e) {
 ENTERING("ceexs6t1q4jxwz6h0g8fszxp4","agtail");
-try {
     return AGTAIL(e);
-} finally {
-LEAVING("ceexs6t1q4jxwz6h0g8fszxp4","agtail");
-}
 }
 
 
@@ -604,11 +535,7 @@ LEAVING("ceexs6t1q4jxwz6h0g8fszxp4","agtail");
 @Original(version="2.38.0", path="lib/cgraph/edge.c", name="", key="3tj9gj3dvrpox6grrdd3rftd8", definition="Agnode_t *aghead(Agedge_t * e)")
 public static ST_Agnode_s aghead(__ptr__ e) {
 ENTERING("3tj9gj3dvrpox6grrdd3rftd8","aghead");
-try {
     return AGHEAD((ST_Agedge_s) e);
-} finally {
-LEAVING("3tj9gj3dvrpox6grrdd3rftd8","aghead");
-}
 }
 
 
@@ -618,11 +545,7 @@ LEAVING("3tj9gj3dvrpox6grrdd3rftd8","aghead");
 @Original(version="2.38.0", path="lib/cgraph/edge.c", name="", key="15e6s5bh5hey2u79yoebir59w", definition="Agedge_t *agopp(Agedge_t * e)")
 public static ST_Agedge_s agopp(__ptr__ e) {
 ENTERING("15e6s5bh5hey2u79yoebir59w","agopp");
-try {
     return AGOPP((ST_Agedge_s) e);
-} finally {
-LEAVING("15e6s5bh5hey2u79yoebir59w","agopp");
-}
 }
 
 

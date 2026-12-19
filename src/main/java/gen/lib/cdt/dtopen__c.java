@@ -46,7 +46,6 @@
 package gen.lib.cdt;
 import static gen.lib.cdt.dtdisc__c.dtdisc;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -136,7 +135,6 @@ public class dtopen__c {
 @Original(version="2.38.0", path="lib/cdt/dtopen.c", name="dtopen", key="34nbfbdgwe34hb4vmfr5p6kbh", definition="Dt_t* dtopen(Dtdisc_t* disc, Dtmethod_t* meth)")
 public static ST_dt_s dtopen(Globals zz, ST_dtdisc_s disc, ST_dtmethod_s meth) {
 ENTERING("34nbfbdgwe34hb4vmfr5p6kbh","dtopen");
-try {
 	ST_dt_s		dt = null;
 	int		e;
 	ST_dtdata_s	data;
@@ -202,9 +200,6 @@ try {
 		throw new UnsupportedOperationException();
 //		(*disc->eventf)(dt, 5, (void*)dt, disc);
 	return dt;
-} finally {
-LEAVING("34nbfbdgwe34hb4vmfr5p6kbh","dtopen");
-}
 }
 
 

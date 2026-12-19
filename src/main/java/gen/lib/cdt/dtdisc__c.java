@@ -48,7 +48,6 @@ import static gen.lib.cdt.dtflatten__c.dtflatten;
 import static gen.lib.cdt.dtrestore__c.dtrestore;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -74,7 +73,6 @@ public static CFunction dtmemory = new CFunctionAbstract("dtmemory") {
 @Original(version="2.38.0", path="lib/cdt/dtdisc.c", name="dtmemory", key="507t9jcy6v9twvl30rs9i2nwi", definition="static void* dtmemory(Dt_t* dt,void* addr,size_t size,Dtdisc_t* disc)")
 public static Object dtmemory(ST_dt_s dt, Object addr, size_t size, ST_dtdisc_s disc) {
 ENTERING("507t9jcy6v9twvl30rs9i2nwi","dtmemory");
-try {
 if(addr!=null) {
  		if(size == null) {
 	Memory.free(addr);
@@ -84,9 +82,6 @@ UNSUPPORTED("9ed8imo9cbvwtwe92qmavoqko"); // 		else	return realloc(addr,size);
 }
 else	return size.isStrictPositive() ? size.malloc() : null;
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("507t9jcy6v9twvl30rs9i2nwi","dtmemory");
-}
 }
 
 
@@ -98,7 +93,6 @@ LEAVING("507t9jcy6v9twvl30rs9i2nwi","dtmemory");
 @Original(version="2.38.0", path="lib/cdt/dtdisc.c", name="dtdisc", key="axpvuswclmi9bx3qtlh4quyah", definition="Dtdisc_t* dtdisc(Dt_t* dt, Dtdisc_t* disc, int type)")
 public static ST_dtdisc_s dtdisc(Globals zz, ST_dt_s dt, ST_dtdisc_s disc, int type) {
 ENTERING("axpvuswclmi9bx3qtlh4quyah","dtdisc");
-try {
 	CFunction	searchf;
 	ST_dtlink_s	r, t;
 	CString	k;
@@ -161,9 +155,6 @@ UNSUPPORTED("bi0p581nen18ypj0ey48s6ete"); // 	return old;
  }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("axpvuswclmi9bx3qtlh4quyah","dtdisc");
-}
 }
 
 

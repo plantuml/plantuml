@@ -49,7 +49,6 @@ import static gen.lib.common.geom__c.ptToLine2;
 import static gen.lib.common.utils__c.Bezier;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -72,7 +71,6 @@ public class emit__c {
 @Original(version="2.38.0", path="lib/common/emit.c", name="init_xdot", key="7udip7yo3ddkp9ocjftokpm9y", definition="void* init_xdot (Agraph_t* g)")
 public static __ptr__ init_xdot(Globals zz, ST_Agraph_s g) {
 ENTERING("7udip7yo3ddkp9ocjftokpm9y","init_xdot");
-try {
     CString p;
     __ptr__ xd = null;
 	if (!((p = agget(zz, g, new CString("_background")))!=null && p.charAt(0)!='\0')) {
@@ -89,9 +87,6 @@ UNSUPPORTED("jujeh27uxxeyas8n09tnlnbu"); //     return xd;
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("7udip7yo3ddkp9ocjftokpm9y","init_xdot");
-}
 }
 
 
@@ -108,16 +103,12 @@ LEAVING("7udip7yo3ddkp9ocjftokpm9y","init_xdot");
 @Original(version="2.38.0", path="lib/common/emit.c", name="check_control_points", key="7nqmdkcnal35ollpstkk707t8", definition="static int check_control_points(pointf *cp)")
 public static boolean check_control_points(CArray<ST_pointf> cp) {
 ENTERING("7nqmdkcnal35ollpstkk707t8","check_control_points");
-try {
     double dis1 = ptToLine2 (cp.get__(0), cp.get__(3), cp.get__(1));
     double dis2 = ptToLine2 (cp.get__(0), cp.get__(3), cp.get__(2));
     if (dis1 < 2.0*2.0 && dis2 < 2.0*2.0)
         return true;
     else
         return false;
-} finally {
-LEAVING("7nqmdkcnal35ollpstkk707t8","check_control_points");
-}
 }
 
 
@@ -130,7 +121,6 @@ LEAVING("7nqmdkcnal35ollpstkk707t8","check_control_points");
 @Original(version="2.38.0", path="lib/common/emit.c", name="update_bb_bz", key="5wldemr88fdxl6101ugewclw9", definition="void update_bb_bz(boxf *bb, pointf *cp)")
 public static void update_bb_bz(ST_boxf bb, CArray<ST_pointf> cp) {
 ENTERING("5wldemr88fdxl6101ugewclw9","update_bb_bz");
-try {
     /* if any control point of the segment is outside the bounding box */
     if (cp.get__(0).x > bb.UR.x || cp.get__(0).x < bb.LL.x ||
         cp.get__(0).y > bb.UR.y || cp.get__(0).y < bb.LL.y ||
@@ -164,9 +154,6 @@ try {
             update_bb_bz(bb, right);
         }
     }
-} finally {
-LEAVING("5wldemr88fdxl6101ugewclw9","update_bb_bz");
-}
 }
 
 
@@ -176,11 +163,7 @@ LEAVING("5wldemr88fdxl6101ugewclw9","update_bb_bz");
 @Original(version="2.38.0", path="lib/common/emit.c", name="gv_fixLocale", key="31vgctm6ydke1b6e0s06x85og", definition="void gv_fixLocale (int set)")
 public static void gv_fixLocale(int set) {
 ENTERING("31vgctm6ydke1b6e0s06x85og","gv_fixLocale");
-try {
 	// System.out.println("SKIPPING gv_fixLocale");
-} finally {
-LEAVING("31vgctm6ydke1b6e0s06x85og","gv_fixLocale");
-}
 }
 
 

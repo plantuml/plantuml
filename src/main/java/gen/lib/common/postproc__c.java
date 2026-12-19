@@ -104,7 +104,6 @@ import static smetana.core.Macro.RIGHT_IX;
 import static smetana.core.Macro.TAIL_LABEL;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -140,14 +139,10 @@ return map_point_w_(zz, p.copy()).copy();
 }
 private static ST_pointf map_point_w_(Globals zz, final ST_pointf p) {
 ENTERING("dajapw16wus3rwimkrk5ihi2b","map_point");
-try {
     p.___(ccwrotatepf(p, zz.Rankdir * 90));
     p.x -= zz.Offset.x;
     p.y -= zz.Offset.y;
     return p;
-} finally {
-LEAVING("dajapw16wus3rwimkrk5ihi2b","map_point");
-}
 }
 
 
@@ -159,7 +154,6 @@ LEAVING("dajapw16wus3rwimkrk5ihi2b","map_point");
 @Original(version="2.38.0", path="lib/common/postproc.c", name="map_edge", key="bvq3vvonvotn47mfe5zsvchie", definition="static void map_edge(edge_t * e)")
 public static void map_edge(Globals zz, ST_Agedge_s e) {
 ENTERING("bvq3vvonvotn47mfe5zsvchie","map_edge");
-try {
     int j, k;
     final ST_bezier bz = new ST_bezier();
     
@@ -189,9 +183,6 @@ UNSUPPORTED("al3tnq9zjjqeq1ll7qdxyu3ja"); // 	ED_xlabel(e)->pos = map_point(ED_x
     	ED_head_label(e).pos.___(map_point(zz, ED_head_label(e).pos));
     if (ED_tail_label(e)!=null)
     	ED_tail_label(e).pos.___(map_point(zz, ED_tail_label(e).pos));
-} finally {
-LEAVING("bvq3vvonvotn47mfe5zsvchie","map_edge");
-}
 }
 
 
@@ -203,7 +194,6 @@ LEAVING("bvq3vvonvotn47mfe5zsvchie","map_edge");
 @Original(version="2.38.0", path="lib/common/postproc.c", name="translate_bb", key="a3hf82rxsojxbunj6p8a6bkse", definition="void translate_bb(graph_t * g, int rankdir)")
 public static void translate_bb(Globals zz, ST_Agraph_s g, int rankdir) {
 ENTERING("a3hf82rxsojxbunj6p8a6bkse","translate_bb");
-try {
     int c;
     final ST_boxf bb = new ST_boxf(), new_bb = new ST_boxf();
     bb.___(GD_bb(g));
@@ -220,9 +210,6 @@ try {
     }
     for (c = 1; c <= GD_n_cluster(g); c++)
 	translate_bb(zz, (ST_Agraph_s) GD_clust(g).get_(c), rankdir);
-} finally {
-LEAVING("a3hf82rxsojxbunj6p8a6bkse","translate_bb");
-}
 }
 
 
@@ -234,7 +221,6 @@ LEAVING("a3hf82rxsojxbunj6p8a6bkse","translate_bb");
 @Original(version="2.38.0", path="lib/common/postproc.c", name="translate_drawing", key="h4i5qxnd7hlrew919abswd13", definition="static void translate_drawing(graph_t * g)")
 public static void translate_drawing(Globals zz, ST_Agraph_s g) {
 ENTERING("h4i5qxnd7hlrew919abswd13","translate_drawing");
-try {
     ST_Agnode_s v;
     ST_Agedge_s e;
     boolean shift = (zz.Offset.x!=0.0 || zz.Offset.y!=0.0);
@@ -251,9 +237,6 @@ UNSUPPORTED("3fy0l7w2v24hzrvlpstpknwl7"); // 	    ND_xlabel(v)->pos = map_point(
 		map_edge(zz, e);
     }
     translate_bb(zz, g, GD_rankdir(g));
-} finally {
-LEAVING("h4i5qxnd7hlrew919abswd13","translate_drawing");
-}
 }
 
 
@@ -271,15 +254,11 @@ LEAVING("h4i5qxnd7hlrew919abswd13","translate_drawing");
 @Original(version="2.38.0", path="lib/common/postproc.c", name="centerPt", key="2i713kmewjct2igf3lwm80462", definition="static pointf centerPt (xlabel_t* xlp)")
 public static ST_pointf centerPt(CArray<ST_xlabel_t> xlp) {
 ENTERING("2i713kmewjct2igf3lwm80462","centerPt");
-try {
    final ST_pointf p = new ST_pointf();
    p.___(xlp.get__(0).pos);
    p.x += (xlp.get__(0).sz.x)/2.0;
    p.y += (xlp.get__(0).sz.y)/2.0;
    return p;
-} finally {
-LEAVING("2i713kmewjct2igf3lwm80462","centerPt");
-}
 }
 
 
@@ -290,11 +269,7 @@ LEAVING("2i713kmewjct2igf3lwm80462","centerPt");
 @Original(version="2.38.0", path="lib/common/postproc.c", name="edgeTailpoint", key="95pnpuiq4khinrz2bqkci9nfg", definition="static pointf edgeTailpoint (Agedge_t* e)")
 public static ST_pointf edgeTailpoint(ST_Agedge_s e) {
 ENTERING("95pnpuiq4khinrz2bqkci9nfg","edgeTailpoint");
-try {
 	return edgeTailpoint_(e).copy();
-} finally {
-LEAVING("95pnpuiq4khinrz2bqkci9nfg","edgeTailpoint");
-}
 }
 private static ST_pointf edgeTailpoint_(ST_Agedge_s e) {
 	ST_splines spl;
@@ -325,11 +300,7 @@ if (bez.sflag!=0) {
 @Original(version="2.38.0", path="lib/common/postproc.c", name="edgeHeadpoint", key="av67wf2xi70ncgl90j1ttrjjs", definition="static pointf edgeHeadpoint (Agedge_t* e)")
 public static ST_pointf edgeHeadpoint(ST_Agedge_s e) {
 ENTERING("av67wf2xi70ncgl90j1ttrjjs","edgeHeadpoint");
-try {
 	return edgeHeadpoint_(e).copy();
-} finally {
-LEAVING("av67wf2xi70ncgl90j1ttrjjs","edgeHeadpoint");
-}
 }
 private static ST_pointf edgeHeadpoint_(ST_Agedge_s e) {
 	ST_splines spl;
@@ -359,11 +330,7 @@ if (bez.eflag!=0) {
 @Original(version="2.38.0", path="lib/common/postproc.c", name="adjustBB", key="1ca6fh8ns5bgzfzcz8al4eh4k", definition="static boxf adjustBB (object_t* objp, boxf bb)")
 public static ST_boxf adjustBB(CArray<ST_object_t> objp, ST_boxf bb) {
 ENTERING("1ca6fh8ns5bgzfzcz8al4eh4k","adjustBB");
-try {
 	return adjustBB_(objp, bb.copy()).copy();
-} finally {
-LEAVING("1ca6fh8ns5bgzfzcz8al4eh4k","adjustBB");
-}
 }
 private static ST_boxf adjustBB_(CArray<ST_object_t> objp, ST_boxf bb) {
 	final ST_pointf ur = new ST_pointf();
@@ -390,11 +357,7 @@ private static ST_boxf adjustBB_(CArray<ST_object_t> objp, ST_boxf bb) {
 @Original(version="2.38.0", path="lib/common/postproc.c", name="addXLabel", key="3mefe722uemyoa0czmkkw6hjb", definition="static void addXLabel (textlabel_t* lp, object_t* objp, xlabel_t* xlp, int initObj, pointf pos)")
 public static void addXLabel(Globals zz, ST_textlabel_t lp, CArray<ST_object_t> objp, CArray<ST_xlabel_t> xlp, int initObj, ST_pointf pos) {
 ENTERING("3mefe722uemyoa0czmkkw6hjb","addXLabel");
-try {
 	addXLabel_(zz, lp, objp, xlp, initObj, pos.copy());
-} finally {
-LEAVING("3mefe722uemyoa0czmkkw6hjb","addXLabel");
-}
 }
 private static void addXLabel_(Globals zz, ST_textlabel_t lp, CArray<ST_object_t> objp, CArray<ST_xlabel_t> xlp, int initObj, ST_pointf pos) {
 	if (initObj!=0) {
@@ -434,7 +397,6 @@ public static ST_boxf addLabelObj(Globals zz, ST_textlabel_t lp, CArray<ST_objec
 }
 private static ST_boxf addLabelObj_(Globals zz, ST_textlabel_t lp, CArray<ST_object_t> objp, final ST_boxf bb) {
 ENTERING("dwxd5kvlanbcxqfuncjg0ea54","addLabelObj");
-try {
 	if (zz.Flip) {
 	objp.get__(0).sz.x = lp.dimen.y; 
 	objp.get__(0).sz.y = lp.dimen.x;
@@ -448,9 +410,6 @@ try {
 	objp.get__(0).pos.y -= (objp.get__(0).sz.y) / 2.0;
 
 	return adjustBB(objp, bb);
-} finally {
-	LEAVING("dwxd5kvlanbcxqfuncjg0ea54","addLabelObj");
-}
 }
 
 
@@ -468,7 +427,6 @@ public static ST_boxf addNodeObj(Globals zz, ST_Agnode_s np, CArray<ST_object_t>
 @Original(version="2.38.0", path="lib/common/postproc.c", name="", key="", definition="")
 public static ST_boxf addNodeObj_(Globals zz, ST_Agnode_s np, CArray<ST_object_t> objp, final ST_boxf bb) {
 ENTERING("b8tjygxnwny5qoiir1mha1d62","addNodeObj");
-try {
 	if (zz.Flip) {
 		objp.get__(0).sz.x = INCH2PS(ND_height(np));
 		objp.get__(0).sz.y = INCH2PS(ND_width(np));
@@ -482,9 +440,6 @@ try {
 	objp.get__(0).pos.y -= (objp.get__(0).sz.y) / 2.0;
 
 	return adjustBB(objp, bb);
-} finally {
-	LEAVING("b8tjygxnwny5qoiir1mha1d62","addNodeObj");
-}
 }
 
 
@@ -496,11 +451,7 @@ try {
 @Original(version="2.38.0", path="lib/common/postproc.c", name="addClusterObj", key="6kx3lin2ig9o2otk2bqzdvd4t", definition="static cinfo_t addClusterObj (Agraph_t* g, cinfo_t info)")
 public static ST_cinfo_t addClusterObj(Globals zz, ST_Agraph_s g, ST_cinfo_t info) {
 ENTERING("6kx3lin2ig9o2otk2bqzdvd4t","addClusterObj");
-try {
 	return addClusterObj_(zz, g, info.copy()).copy();
-} finally {
-LEAVING("6kx3lin2ig9o2otk2bqzdvd4t","addClusterObj");
-}
 }
 private static ST_cinfo_t addClusterObj_(Globals zz, ST_Agraph_s g, ST_cinfo_t info) {
      int c;
@@ -524,16 +475,12 @@ private static ST_cinfo_t addClusterObj_(Globals zz, ST_Agraph_s g, ST_cinfo_t i
 @Original(version="2.38.0", path="lib/common/postproc.c", name="countClusterLabels", key="2tdbzvdtkwxp75kj0iufsynm5", definition="static int countClusterLabels (Agraph_t* g)")
 public static int countClusterLabels(ST_Agraph_s g) {
 ENTERING("2tdbzvdtkwxp75kj0iufsynm5","countClusterLabels");
-try {
 	int c, i = 0;
 	if ((g != agroot(g)) && GD_label(g)!=null && GD_label(g).set!=0)
 	i++;
 	for (c = 1; c <= GD_n_cluster(g); c++)
 	i += countClusterLabels(GD_clust(g).get_(c));
 	return i;
-} finally {
-LEAVING("2tdbzvdtkwxp75kj0iufsynm5","countClusterLabels");
-}
 
 }
 
@@ -549,7 +496,6 @@ private static boolean HAVE_EDGE(ST_Agedge_s ep, int et) {
 @Original(version="2.38.0", path="lib/common/postproc.c", name="addXLabels", key="d4215jd9wukfn6t0iknwzjcof", definition="static void addXLabels(Agraph_t * gp)")
 public static void addXLabels(Globals zz, ST_Agraph_s gp) {
 ENTERING("d4215jd9wukfn6t0iknwzjcof","addXLabels");
-try {
     ST_Agnode_s np;
     ST_Agedge_s ep;
     int cnt, i, n_objs, n_lbls;
@@ -736,9 +682,6 @@ if (cnt != n_lbls)
 UNSUPPORTED("9hqu9h8q1a2xl4ty48ct0fdyp"); // 	agerr(AGWARN, "%d out of %d exterior labels positioned.\n", cnt, n_lbls);
 	 Memory.free(objs);
      Memory.free(lbls);
-} finally {
-LEAVING("d4215jd9wukfn6t0iknwzjcof","addXLabels");
-}
 }
 
 
@@ -752,7 +695,6 @@ LEAVING("d4215jd9wukfn6t0iknwzjcof","addXLabels");
 @Original(version="2.38.0", path="lib/common/postproc.c", name="gv_postprocess", key="8fc0zxg8y7hec3n4evx3jw6cq", definition="void gv_postprocess(Agraph_t * g, int allowTranslation)")
 public static void gv_postprocess(Globals zz, ST_Agraph_s g, int allowTranslation) {
 ENTERING("8fc0zxg8y7hec3n4evx3jw6cq","gv_postprocess");
-try {
     double diff;
     final ST_pointf dimen = new ST_pointf();
     zz.Rankdir = GD_rankdir(g);
@@ -830,9 +772,6 @@ UNSUPPORTED("79tu9xkxv4v48uko4cxz7v04t"); // 	    sprintf(buf, "/pathbox {\n    
 UNSUPPORTED("aow79vde4xjqtwexymr5ocjl6"); // 		    -Offset.x, -Offset.y);
 UNSUPPORTED("6g3g36v7l0tyfootyy8mzv3t8"); // 	Show_boxes[0] = strdup(buf);
     }
-} finally {
-LEAVING("8fc0zxg8y7hec3n4evx3jw6cq","gv_postprocess");
-}
 }
 
 
@@ -844,11 +783,7 @@ LEAVING("8fc0zxg8y7hec3n4evx3jw6cq","gv_postprocess");
 @Original(version="2.38.0", path="lib/common/postproc.c", name="dotneato_postprocess", key="3qbbvlnq1b06ylgr0yj2slbhm", definition="void dotneato_postprocess(Agraph_t * g)")
 public static void dotneato_postprocess(Globals zz, ST_Agraph_s g) {
 ENTERING("3qbbvlnq1b06ylgr0yj2slbhm","dotneato_postprocess");
-try {
     gv_postprocess(zz, g, 1);
-} finally {
-LEAVING("3qbbvlnq1b06ylgr0yj2slbhm","dotneato_postprocess");
-}
 }
 
 
@@ -863,7 +798,6 @@ LEAVING("3qbbvlnq1b06ylgr0yj2slbhm","dotneato_postprocess");
 @Original(version="2.38.0", path="lib/common/postproc.c", name="place_flip_graph_label", key="ehe7n8wkl4thn86tisjzdotpq", definition="static void place_flip_graph_label(graph_t * g)")
 public static void place_flip_graph_label(ST_Agraph_s g) {
 	ENTERING("3zsjtcmcfxhkmaagi0on4dy20","place_flip_graph_label");
-	try {
 	    int c;
 	    final ST_pointf p = new ST_pointf(), d = new ST_pointf();
 
@@ -889,10 +823,7 @@ public static void place_flip_graph_label(ST_Agraph_s g) {
 	    
 	    for (c = 1; c <= GD_n_cluster(g); c++)
 	    	place_flip_graph_label(GD_clust(g).get_(c));
-	} finally {
-		LEAVING("72zw1alhd5vd0g6mhum507rvx", "place_graph_label");
 	}
-}
 
 
 
@@ -905,7 +836,6 @@ public static void place_flip_graph_label(ST_Agraph_s g) {
 @Original(version="2.38.0", path="lib/common/postproc.c", name="place_graph_label", key="72zw1alhd5vd0g6mhum507rvx", definition="void place_graph_label(graph_t * g)")
 public static void place_graph_label(ST_Agraph_s g) {
 ENTERING("72zw1alhd5vd0g6mhum507rvx","place_graph_label");
-try {
     int c;
     final ST_pointf p = new ST_pointf(), d = new ST_pointf();
     if ((g != agroot(g)) && (GD_label(g)!=null) && GD_label(g).set == 0) {
@@ -928,9 +858,6 @@ UNSUPPORTED("7ictv9eqmjvxjii5lqlyw8nu"); // 	    p.x = GD_bb(g).LL.x + d.x / 2;
     }
     for (c = 1; c <= GD_n_cluster(g); c++)
 	place_graph_label((ST_Agraph_s) GD_clust(g).get_(c));
-} finally {
-LEAVING("72zw1alhd5vd0g6mhum507rvx","place_graph_label");
-}
 }
 
 

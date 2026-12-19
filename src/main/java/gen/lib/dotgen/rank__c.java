@@ -142,7 +142,6 @@ import static smetana.core.Macro.SINKRANK;
 import static smetana.core.Macro.SOURCERANK;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Difficult;
 import gen.annotation.HasND_Rank;
@@ -172,14 +171,10 @@ public class rank__c {
 @Original(version="2.38.0", path="lib/dotgen/rank.c", name="renewlist", key="3f1re3nfkhxwjjb90kppwuupr", definition="static void  renewlist(elist * L)")
 public static void renewlist(ST_elist L) {
 ENTERING("3f1re3nfkhxwjjb90kppwuupr","renewlist");
-try {
     int i;
     for (i = L.size; i >= 0; i--)
 	L.list.set_(i, null);
     L.size = 0;
-} finally {
-LEAVING("3f1re3nfkhxwjjb90kppwuupr","renewlist");
-}
 }
 
 
@@ -191,7 +186,6 @@ LEAVING("3f1re3nfkhxwjjb90kppwuupr","renewlist");
 @Original(version="2.38.0", path="lib/dotgen/rank.c", name="cleanup1", key="1xov2qhuxj1f9nbzu3xsa6679", definition="static void  cleanup1(graph_t * g)")
 public static void cleanup1(Globals zz, ST_Agraph_s g) {
 ENTERING("1xov2qhuxj1f9nbzu3xsa6679","cleanup1");
-try {
     ST_Agnode_s n;
     ST_Agedge_s e, f;
     int c;
@@ -233,9 +227,6 @@ try {
     Memory.free(GD_comp(g).list);
     GD_comp(g).list = null;
     GD_comp(g).size = 0;
-} finally {
-LEAVING("1xov2qhuxj1f9nbzu3xsa6679","cleanup1");
-}
 }
 
 
@@ -248,7 +239,6 @@ LEAVING("1xov2qhuxj1f9nbzu3xsa6679","cleanup1");
 @Original(version="2.38.0", path="lib/dotgen/rank.c", name="edgelabel_ranks", key="bxjf5g7g953ii1hfodl1j0y4u", definition="static void  edgelabel_ranks(graph_t * g)")
 public static void edgelabel_ranks(Globals zz, ST_Agraph_s g) {
 ENTERING("bxjf5g7g953ii1hfodl1j0y4u","edgelabel_ranks");
-try {
     ST_Agnode_s n;
     ST_Agedge_s e;
     
@@ -258,9 +248,6 @@ try {
 		ED_minlen(e, ED_minlen(e) * 2);
 	GD_ranksep(g, (GD_ranksep(g) + 1) / 2);
     }
-} finally {
-LEAVING("bxjf5g7g953ii1hfodl1j0y4u","edgelabel_ranks");
-}
 }
 
 
@@ -272,7 +259,6 @@ LEAVING("bxjf5g7g953ii1hfodl1j0y4u","edgelabel_ranks");
 @Original(version="2.38.0", path="lib/dotgen/rank.c", name="collapse_rankset", key="9kjpoxcxoy3nhqd9rflwclo7c", definition="static void  collapse_rankset(graph_t * g, graph_t * subg, int kind)")
 public static void collapse_rankset(Globals zz, ST_Agraph_s g, ST_Agraph_s subg, int kind) {
 ENTERING("9kjpoxcxoy3nhqd9rflwclo7c","collapse_rankset");
-try {
     ST_Agnode_s u, v; //     node_t *u, *v;
     u = v = agfstnode(zz, subg); //     u = v = agfstnode(subg);
     if (u!=null) { //     if (u) {
@@ -306,9 +292,6 @@ try {
 	    break; // 	    break;
 	} // 	}
     } //     }
-} finally {
-LEAVING("9kjpoxcxoy3nhqd9rflwclo7c","collapse_rankset");
-}
 }
 
 
@@ -318,7 +301,6 @@ LEAVING("9kjpoxcxoy3nhqd9rflwclo7c","collapse_rankset");
 @Original(version="2.38.0", path="lib/dotgen/rank.c", name="rank_set_class", key="65qi5f0bxp6d6vahhlcolpk88", definition="static int  rank_set_class(graph_t * g)")
 public static int rank_set_class(Globals zz, ST_Agraph_s g) {
 ENTERING("65qi5f0bxp6d6vahhlcolpk88","rank_set_class");
-try {
     CString name[] = new CString[] { new CString("same"), new CString("min"), new CString("source"), new CString("max"), new CString("sink"), null };
     int class_[] = new int[] 
     { SAMERANK, MINRANK, SOURCERANK, MAXRANK, SINKRANK, 0 };
@@ -329,9 +311,6 @@ try {
     val = maptoken(agget(zz, g, new CString("rank")), name, class_);
     GD_set_type(g, val);
     return val;
-} finally {
-LEAVING("65qi5f0bxp6d6vahhlcolpk88","rank_set_class");
-}
 }
 
 
@@ -341,7 +320,6 @@ LEAVING("65qi5f0bxp6d6vahhlcolpk88","rank_set_class");
 @Original(version="2.38.0", path="lib/dotgen/rank.c", name="make_new_cluster", key="5189iviqj57iztftckz86y6jj", definition="static int  make_new_cluster(graph_t * g, graph_t * subg)")
 public static int make_new_cluster(Globals zz, ST_Agraph_s g, ST_Agraph_s subg) {
 ENTERING("5189iviqj57iztftckz86y6jj","make_new_cluster");
-try {
     int cno;
     GD_n_cluster(g, GD_n_cluster(g)+1);
     cno = GD_n_cluster(g);
@@ -349,9 +327,6 @@ try {
     GD_clust(g).set_(cno, subg);
     do_graph_label(zz, subg);
     return cno;
-} finally {
-LEAVING("5189iviqj57iztftckz86y6jj","make_new_cluster");
-}
 }
 
 
@@ -360,7 +335,6 @@ LEAVING("5189iviqj57iztftckz86y6jj","make_new_cluster");
 @Original(version="2.38.0", path="lib/dotgen/rank.c", name="node_induce", key="9lvm2ufqjzl2bsbpo0zg9go58", definition="static void  node_induce(graph_t * par, graph_t * g)")
 public static void node_induce(Globals zz, ST_Agraph_s par, ST_Agraph_s g) {
 ENTERING("9lvm2ufqjzl2bsbpo0zg9go58","node_induce");
-try {
     ST_Agnode_s n, nn;
     ST_Agedge_s e;
     int i;
@@ -386,9 +360,6 @@ try {
 		agsubedge(zz, g,e,true);
 	}
     }
-} finally {
-LEAVING("9lvm2ufqjzl2bsbpo0zg9go58","node_induce");
-}
 }
 
 
@@ -398,7 +369,6 @@ LEAVING("9lvm2ufqjzl2bsbpo0zg9go58","node_induce");
 @Original(version="2.38.0", path="lib/dotgen/rank.c", name="cluster_leader", key="2rbs5deyvlh5s7lkhv6zouqbe", definition="static void cluster_leader(graph_t * clust)")
 public static void cluster_leader(Globals zz, ST_Agraph_s clust) {
 ENTERING("2rbs5deyvlh5s7lkhv6zouqbe","cluster_leader");
-try {
     ST_Agnode_s leader, n;
     int maxrank = 0;
     
@@ -418,9 +388,6 @@ try {
 	UF_union(n, leader);
 	ND_ranktype(n, CLUSTER);
     }
-} finally {
-LEAVING("2rbs5deyvlh5s7lkhv6zouqbe","cluster_leader");
-}
 }
 
 
@@ -436,7 +403,6 @@ LEAVING("2rbs5deyvlh5s7lkhv6zouqbe","cluster_leader");
 @Original(version="2.38.0", path="lib/dotgen/rank.c", name="collapse_cluster", key="f3sl627dqmre3kru883bpdxc3", definition="static void  collapse_cluster(graph_t * g, graph_t * subg)")
 public static void collapse_cluster(Globals zz, ST_Agraph_s g, ST_Agraph_s subg) {
 ENTERING("f3sl627dqmre3kru883bpdxc3","collapse_cluster");
-try {
     if (GD_parent(subg)!=null) {
 	return;
     }
@@ -452,9 +418,6 @@ try {
     UNSUPPORTED("1os84mtyrb110i4sd8bdjrwk"); // 	dot_scan_ranks(subg);
     
     
-} finally {
-LEAVING("f3sl627dqmre3kru883bpdxc3","collapse_cluster");
-}
 }
 
 
@@ -464,7 +427,6 @@ LEAVING("f3sl627dqmre3kru883bpdxc3","collapse_cluster");
 @Original(version="2.38.0", path="lib/dotgen/rank.c", name="collapse_sets", key="din4qnipewrwnelaimzvlplft", definition="static void  collapse_sets(graph_t *rg, graph_t *g)")
 public static void collapse_sets(Globals zz, ST_Agraph_s rg, ST_Agraph_s g) {
 ENTERING("din4qnipewrwnelaimzvlplft","collapse_sets");
-try {
     int c;
     ST_Agraph_s  subg;
     
@@ -481,9 +443,6 @@ try {
 	
 	
     }
-} finally {
-LEAVING("din4qnipewrwnelaimzvlplft","collapse_sets");
-}
 }
 
 
@@ -514,16 +473,12 @@ throw new UnsupportedOperationException();
 @Original(version="2.38.0", path="lib/dotgen/rank.c", name="set_minmax", key="12fw0esv4unfin6waf9mknc1o", definition="static void  set_minmax(graph_t * g)")
 public static void set_minmax(ST_Agraph_s g) {
 ENTERING("12fw0esv4unfin6waf9mknc1o","set_minmax");
-try {
     int c;
     
     GD_minrank(g, GD_minrank(g) + ND_rank(GD_leader(g)));
     GD_maxrank(g, GD_maxrank(g) + ND_rank(GD_leader(g)));
     for (c = 1; c <= GD_n_cluster(g); c++)
 	set_minmax(GD_clust(g).get_(c));
-} finally {
-LEAVING("12fw0esv4unfin6waf9mknc1o","set_minmax");
-}
 }
 
 
@@ -539,7 +494,6 @@ return (ST_point) minmax_edges_w_(g).copy();
 }
 private static ST_point minmax_edges_w_(ST_Agraph_s g) {
 ENTERING("3bcr1748gqnu8ogb73jeja7ly","minmax_edges");
-try {
     ST_Agnode_s n;
     ST_Agedge_s e;
     final ST_point slen = new ST_point();
@@ -569,9 +523,6 @@ try {
 	} // 	}
     } //     }
     return slen; //     return slen;
-} finally {
-LEAVING("3bcr1748gqnu8ogb73jeja7ly","minmax_edges");
-}
 }
 
 
@@ -585,7 +536,6 @@ return minmax_edges2_w_(zz, g, (ST_point) slen.copy());
 }
 private static boolean minmax_edges2_w_(Globals zz, ST_Agraph_s g, final ST_point slen) {
 ENTERING("1rmlm1wo3t94wyet9rlwrmith","minmax_edges2");
-try {
     ST_Agnode_s n;
     ST_Agedge_s e = null;
     if ((GD_maxset(g)!=null) || (GD_minset(g)!=null)) {
@@ -605,9 +555,6 @@ try {
 	} // 	}
     }
     return (e != null);
-} finally {
-LEAVING("1rmlm1wo3t94wyet9rlwrmith","minmax_edges2");
-}
 }
 
 
@@ -617,7 +564,6 @@ LEAVING("1rmlm1wo3t94wyet9rlwrmith","minmax_edges2");
 @Original(version="2.38.0", path="lib/dotgen/rank.c", name="rank1", key="3vpthwso788idvycelpnqijys", definition="void rank1(graph_t * g)")
 public static void rank1(Globals zz, ST_Agraph_s g) {
 ENTERING("3vpthwso788idvycelpnqijys","rank1");
-try {
     int maxiter = Integer.MAX_VALUE;
     int c;
     CString s;
@@ -628,9 +574,6 @@ try {
 	GD_nlist(g, GD_comp(g).list.get_(c));
 	rank(zz, g, (GD_n_cluster(g) == 0 ? 1 : 0), maxiter);	/* TB balance */
     }
-} finally {
-LEAVING("3vpthwso788idvycelpnqijys","rank1");
-}
 }
 
 
@@ -647,7 +590,6 @@ LEAVING("3vpthwso788idvycelpnqijys","rank1");
 @Original(version="2.38.0", path="lib/dotgen/rank.c", name="expand_ranksets", key="cdh8wnb99v90dy6efpbzmrjix", definition="static void expand_ranksets(graph_t * g, aspect_t* asp)")
 public static void expand_ranksets(Globals zz, ST_Agraph_s g, ST_aspect_t asp) {
 ENTERING("cdh8wnb99v90dy6efpbzmrjix","expand_ranksets");
-try {
     int c;
     ST_Agnode_s n, leader;
     
@@ -683,9 +625,6 @@ try {
 	GD_maxrank(g, 0);
 	GD_minrank(g, 0);
     }
-} finally {
-LEAVING("cdh8wnb99v90dy6efpbzmrjix","expand_ranksets");
-}
 }
 
 
@@ -697,7 +636,6 @@ LEAVING("cdh8wnb99v90dy6efpbzmrjix","expand_ranksets");
 @Original(version="2.38.0", path="lib/dotgen/rank.c", name="dot1_rank", key="2o4rmb4o6f6zh46ak3se91rwr", definition="static void dot1_rank(graph_t * g, aspect_t* asp)")
 public static void dot1_rank(Globals zz, ST_Agraph_s g, ST_aspect_t asp) {
 ENTERING("2o4rmb4o6f6zh46ak3se91rwr","dot1_rank");
-try {
     final ST_point p = new ST_point();
     
     edgelabel_ranks(zz, g);
@@ -727,9 +665,6 @@ try {
     
     expand_ranksets(zz, g, asp);
     cleanup1(zz, g);
-} finally {
-LEAVING("2o4rmb4o6f6zh46ak3se91rwr","dot1_rank");
-}
 }
 
 
@@ -739,7 +674,6 @@ LEAVING("2o4rmb4o6f6zh46ak3se91rwr","dot1_rank");
 @Original(version="2.38.0", path="lib/dotgen/rank.c", name="dot_rank", key="asyfujgwqa407ffvqn5psbtsc", definition="void dot_rank(graph_t * g, aspect_t* asp)")
 public static void dot_rank(Globals zz, ST_Agraph_s g, ST_aspect_t asp) {
 ENTERING("asyfujgwqa407ffvqn5psbtsc","dot_rank");
-try {
     if (agget (zz, g, new CString("newrank"))!=null) {
 	GD_flags(g, GD_flags(g) | NEW_RANK);
 	dot2_rank (zz, g, asp);
@@ -748,9 +682,6 @@ try {
 	dot1_rank (zz, g, asp);
     //if (Verbose)
 	//fprintf (stderr, "Maxrank = %d, minrank = %d\n", (((Agraphinfo_t*)(((Agobj_t*)(g))->data))->maxrank), (((Agraphinfo_t*)(((Agobj_t*)(g))->data))->minrank));
-} finally {
-LEAVING("asyfujgwqa407ffvqn5psbtsc","dot_rank");
-}
 }
 
 
@@ -760,11 +691,7 @@ LEAVING("asyfujgwqa407ffvqn5psbtsc","dot_rank");
 @Original(version="2.38.0", path="lib/dotgen/rank.c", name="is_cluster", key="cdncou6d2ng5i48rd1mk2cpnw", definition="int is_cluster(graph_t * g)")
 public static boolean is_cluster(Globals zz, ST_Agraph_s g) {
 ENTERING("cdncou6d2ng5i48rd1mk2cpnw","is_cluster");
-try {
     return (strncmp(agnameof(zz, g), new CString("cluster"), 7) == 0);
-} finally {
-LEAVING("cdncou6d2ng5i48rd1mk2cpnw","is_cluster");
-}
 }
 
 
@@ -1301,7 +1228,6 @@ private static void add_fast_edges(Globals zz, ST_Agraph_s g) {
 @Original(version="2.38.0", path="lib/dotgen/rank.c", name="dot2_rank", key="590k5zi3mrpwbc3lib0w3rmr2", definition="void dot2_rank(graph_t * g, aspect_t* asp)")
 public static void dot2_rank(Globals zz, ST_Agraph_s g, ST_aspect_t asp) {
 ENTERING("590k5zi3mrpwbc3lib0w3rmr2","dot2_rank");
-try {
     int ssize; //     int ssize;
     int ncc, maxiter = Integer.MAX_VALUE; //     int ncc, maxiter = INT_MAX;
     CString s; //     char *s;
@@ -1336,9 +1262,6 @@ UNSUPPORTED("9503vlimf1i2zv76ua88ooepc"); // 	initEdgeTypes(Xg);
     readout_levels(zz, g, Xg, ncc); //     readout_levels(g, Xg, ncc);
     //     agclose(Xg);
     // (Xg is left to the garbage collector)
-} finally {
-LEAVING("590k5zi3mrpwbc3lib0w3rmr2","dot2_rank");
-}
 }
 
 

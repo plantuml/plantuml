@@ -46,7 +46,6 @@
 package gen.lib.common;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -63,7 +62,6 @@ public class htmltable__c {
 @Original(version="2.38.0", path="lib/common/htmltable.c", name="html_port", key="9uxvepjmnfsmf2vy6czz4hgkq", definition="boxf *html_port(node_t * n, char *pname, int *sides)")
 public static ST_boxf html_port(ST_Agnode_s n, CString pname, int sides[]) {
 ENTERING("9uxvepjmnfsmf2vy6czz4hgkq","html_port");
-try {
 UNSUPPORTED("7w3zjklk3hfz7iikzn0ljroxx"); //     htmllabel_t *lbl = ND_label(n)->u.html;
 UNSUPPORTED("aydqqzhyziv7lgf18ih236m1d"); //     boxf *rv = NULL;
 UNSUPPORTED("bxxfl0a5dpbgktosi79rwsvee"); //     if (lbl->kind == 2)
@@ -77,9 +75,6 @@ UNSUPPORTED("v7vqc9l7ge2bfdwnw11z7rzi"); //     return rv;
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("9uxvepjmnfsmf2vy6czz4hgkq","html_port");
-}
 }
 
 //3 39z2hrj2uwkezxobreqxpgb10
@@ -88,13 +83,9 @@ LEAVING("9uxvepjmnfsmf2vy6czz4hgkq","html_port");
 @Original(version="2.38.0", path="lib/common/htmltable.c", name="make_html_label", key="39z2hrj2uwkezxobreqxpgb10", definition="int make_html_label(void *obj, textlabel_t * lp)")
 public static int make_html_label(__ptr__ obj, ST_textlabel_t lp) {
 ENTERING("39z2hrj2uwkezxobreqxpgb10","make_html_label");
-try {
 	UNSUPPORTED("3s2xr5n4swgcjctfsv6qg00p1"); // int make_html_label(void *obj, textlabel_t * lp)
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("39z2hrj2uwkezxobreqxpgb10","make_html_label");
-}
 }
 
 

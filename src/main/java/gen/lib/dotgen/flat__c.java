@@ -84,7 +84,6 @@ import static smetana.core.Macro.ND_rw;
 import static smetana.core.Macro.NORMAL;
 import static smetana.core.Macro.VIRTUAL;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 import static smetana.core.debug.SmetanaDebug.SMETANA_TRACE;
 import static smetana.core.debug.SmetanaDebug.safeName;
 
@@ -118,7 +117,6 @@ public class flat__c {
 @Original(version="2.38.0", path="lib/dotgen/flat.c", name="", key="e0gtvsxlvztmwu8yy44wfvf97", definition="static node_t *make_vn_slot(graph_t * g, int r, int pos)")
 public static ST_Agnode_s make_vn_slot(ST_Agraph_s g, int r, int pos) {
 ENTERING("e0gtvsxlvztmwu8yy44wfvf97","make_vn_slot");
-try {
     int i;
     CArrayOfStar<ST_Agnode_s> v;
     
@@ -135,9 +133,6 @@ try {
     ND_rank(n, r);
     v.set_(++GD_rank(g).get__(r).n, null);
     return v.get_(pos);
-} finally {
-LEAVING("e0gtvsxlvztmwu8yy44wfvf97","make_vn_slot");
-}
 }
 
 
@@ -149,7 +144,6 @@ LEAVING("e0gtvsxlvztmwu8yy44wfvf97","make_vn_slot");
 @Original(version="2.38.0", path="lib/dotgen/flat.c", name="findlr", key="d64wt9oqphauv3hp4axbg2ep3", definition="static void findlr(node_t * u, node_t * v, int *lp, int *rp)")
 public static void findlr(ST_Agnode_s u, ST_Agnode_s v, int lp[], int rp[]) {
 ENTERING("d64wt9oqphauv3hp4axbg2ep3","findlr");
-try {
     int l, r;
     l = ND_order(u);
     r = ND_order(v);
@@ -160,9 +154,6 @@ try {
     }
     lp[0] = l;
     rp[0] = r;
-} finally {
-LEAVING("d64wt9oqphauv3hp4axbg2ep3","findlr");
-}
 }
 
 
@@ -174,7 +165,6 @@ LEAVING("d64wt9oqphauv3hp4axbg2ep3","findlr");
 @Original(version="2.38.0", path="lib/dotgen/flat.c", name="setbounds", key="bwjjmaydx5a2fnpeoligkha0r", definition="static void setbounds(node_t * v, int *bounds, int lpos, int rpos)")
 public static void setbounds(ST_Agnode_s v, int bounds[], int lpos[], int rpos[]) {
 ENTERING("bwjjmaydx5a2fnpeoligkha0r","setbounds");
-try {
     int i, ord;
     int[] l = new int[1], r = new int[1];
     ST_Agedge_s f;
@@ -229,9 +219,6 @@ try {
 		bounds[1] = ord - 1;
 	}
     }
-} finally {
-LEAVING("bwjjmaydx5a2fnpeoligkha0r","setbounds");
-}
 }
 
 
@@ -245,7 +232,6 @@ private static final int SRB = 3;	/* soft right bound */
 @Original(version="2.38.0", path="lib/dotgen/flat.c", name="flat_limits", key="3bc4otcsxj1dujj49ydbb19oa", definition="static int flat_limits(graph_t * g, edge_t * e)")
 public static int flat_limits(ST_Agraph_s g, ST_Agedge_s e) {
 ENTERING("3bc4otcsxj1dujj49ydbb19oa","flat_limits");
-try {
     int lnode, rnode, r, pos;
     int[] lpos = new int[1], rpos = new int[1];
     int bounds[] = new int[4];
@@ -287,9 +273,6 @@ try {
 		+ " bounds(HLB,HRB,SLB,SRB)=[" + bounds[HLB] + "," + bounds[HRB] + "," + bounds[SLB] + "," + bounds[SRB] + "]"
 		+ " usedSoftBounds=" + (bounds[HLB] > bounds[HRB]) + " -> pos=" + pos);
     return pos;
-} finally {
-LEAVING("3bc4otcsxj1dujj49ydbb19oa","flat_limits");
-}
 }
 
 
@@ -306,7 +289,6 @@ LEAVING("3bc4otcsxj1dujj49ydbb19oa","flat_limits");
 @Original(version="2.38.0", path="lib/dotgen/flat.c", name="flat_node", key="4cw9yo9ap8ze1r873v6jat4yc", definition="static void  flat_node(edge_t * e)")
 public static void flat_node(ST_Agedge_s e) {
 ENTERING("4cw9yo9ap8ze1r873v6jat4yc","flat_node");
-try {
     int r, place, ypos, h2;
     ST_Agraph_s g;
     ST_Agnode_s n, vn;
@@ -366,9 +348,6 @@ try {
     // layout investigation ("Root cause CONFIRMED" case study).
     if (false) SMETANA_TRACE("flat__c", "flat_node: labelNodeIdentityHash=" + System.identityHashCode(vn)
 		+ " origEdgeIdentityHash=" + System.identityHashCode(e));
-} finally {
-LEAVING("4cw9yo9ap8ze1r873v6jat4yc","flat_node");
-}
 }
 
 
@@ -380,7 +359,6 @@ LEAVING("4cw9yo9ap8ze1r873v6jat4yc","flat_node");
 @Original(version="2.38.0", path="lib/dotgen/flat.c", name="abomination", key="1lopavodoru6ee52snd5l6swd", definition="static void abomination(graph_t * g)")
 public static void abomination(ST_Agraph_s g) {
 ENTERING("1lopavodoru6ee52snd5l6swd","abomination");
-try {
     int r;
     CArray<ST_rank_t> rptr;
     
@@ -406,9 +384,6 @@ try {
     GD_rank(g).get__(r).pht1 = 1;
     GD_rank(g).get__(r).pht2 = 1;
     GD_minrank(g, GD_minrank(g)-1);
-} finally {
-LEAVING("1lopavodoru6ee52snd5l6swd","abomination");
-}
 }
 
 
@@ -424,7 +399,6 @@ LEAVING("1lopavodoru6ee52snd5l6swd","abomination");
 @Original(version="2.38.0", path="lib/dotgen/flat.c", name="checkFlatAdjacent", key="ctujx6e8k3rzv08h6gswdcaqs", definition="static void checkFlatAdjacent (edge_t* e)")
 public static void checkFlatAdjacent(ST_Agedge_s e) {
 ENTERING("ctujx6e8k3rzv08h6gswdcaqs","checkFlatAdjacent");
-try {
 	SmetanaDebug.LOG("checkFlatAdjacent "+e.NAME);
     ST_Agnode_s tn = agtail(e);
     ST_Agnode_s hn = aghead(e);
@@ -453,9 +427,6 @@ try {
 	    e = ED_to_virt(e);
 	} while (e!=null); 
     }
-} finally {
-LEAVING("ctujx6e8k3rzv08h6gswdcaqs","checkFlatAdjacent");
-}
 }
 
 
@@ -482,7 +453,6 @@ LEAVING("ctujx6e8k3rzv08h6gswdcaqs","checkFlatAdjacent");
 @Original(version="2.38.0", path="lib/dotgen/flat.c", name="flat_edges", key="bjwwj6ftkm0gv04cf1edqeaw6", definition="int  flat_edges(graph_t * g)")
 public static boolean flat_edges(Globals zz, ST_Agraph_s g) {
 ENTERING("bjwwj6ftkm0gv04cf1edqeaw6","flat_edges");
-try {
     int i, j; boolean reset = false;
     ST_Agnode_s n;
     ST_Agedge_s e;
@@ -630,9 +600,6 @@ try {
     if (reset)
 	rec_reset_vlists(zz, g);
     return reset;
-} finally {
-LEAVING("bjwwj6ftkm0gv04cf1edqeaw6","flat_edges");
-}
 }
 
 

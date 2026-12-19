@@ -69,7 +69,6 @@ import static smetana.core.Macro.ND_label;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.Macro.hackInitDimensionFromLabel;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Difficult;
 import gen.annotation.Doc;
@@ -104,7 +103,6 @@ public class labels__c {
 @Original(version="2.38.0", path="lib/common/labels.c", name="storeline", key="4wkeqik2dt7ecr64ej6ltbnvb", definition="static void storeline(GVC_t *gvc, textlabel_t *lp, char *line, char terminator)")
 public static void storeline(Globals zz, ST_GVC_s gvc, ST_textlabel_t lp, CString line, char terminator) {
 ENTERING("4wkeqik2dt7ecr64ej6ltbnvb","storeline");
-try {
     final ST_pointf size = new ST_pointf();
     ST_textspan_t span = null;
     int oldsz = lp.nspans + 1;
@@ -129,9 +127,6 @@ try {
     /* accumulate height */
     lp.dimen.y = lp.dimen.y + size.y;
     SmetanaDebug.LOG("storeline "+lp);
-} finally {
-LEAVING("4wkeqik2dt7ecr64ej6ltbnvb","storeline");
-}
 }
 
 
@@ -142,7 +137,6 @@ LEAVING("4wkeqik2dt7ecr64ej6ltbnvb","storeline");
 @Original(version="2.38.0", path="lib/common/labels.c", name="make_simple_label", key="22ar72ye93a8ntj8pagnt5b5k", definition="void make_simple_label(GVC_t * gvc, textlabel_t * lp)")
 public static void make_simple_label(Globals zz, ST_GVC_s gvc, ST_textlabel_t lp) {
 ENTERING("22ar72ye93a8ntj8pagnt5b5k","make_simple_label");
-try {
     char c;
     CString p, line, lineptr, str = lp.text;
     char bytee = 0x00;
@@ -207,9 +201,6 @@ UNSUPPORTED("9ekmvj13iaml5ndszqyxa8eq"); // 		break;
     }
     
     lp.space.___(lp.dimen);
-} finally {
-LEAVING("22ar72ye93a8ntj8pagnt5b5k","make_simple_label");
-}
 }
 
 
@@ -219,7 +210,6 @@ LEAVING("22ar72ye93a8ntj8pagnt5b5k","make_simple_label");
 @Original(version="2.38.0", path="lib/common/labels.c", name="", key="ecq5lydlrjrlaz8o6vm6svc8i", definition="textlabel_t *make_label(void *obj, char *str, int kind, double fontsize, char *fontname, char *fontcolor)")
 public static ST_textlabel_t make_label(Globals zz, ST_Agobj_s obj, CString str, int kind, double fontsize, CString fontname, CString fontcolor) {
 ENTERING("ecq5lydlrjrlaz8o6vm6svc8i","make_label");
-try {
 	ST_textlabel_t rv = new ST_textlabel_t();
     ST_Agraph_s g = null, sg = null;
     ST_Agnode_s n = null;
@@ -288,9 +278,6 @@ try {
 	make_simple_label(zz, GD_gvc(g), rv);
     }
     return rv;
-} finally {
-LEAVING("ecq5lydlrjrlaz8o6vm6svc8i","make_label");
-}
 }
 
 
@@ -307,7 +294,6 @@ LEAVING("ecq5lydlrjrlaz8o6vm6svc8i","make_label");
 @Original(version="2.38.0", path="lib/common/labels.c", name="", key="ajohywvjbrvkc7zca2uew6ghm", definition="static char *strdup_and_subst_obj0 (char *str, void *obj, int escBackslash)")
 public static CString strdup_and_subst_obj0(Globals zz, CString str, ST_Agobj_s obj, int escBackslash) {
 ENTERING("ajohywvjbrvkc7zca2uew6ghm","strdup_and_subst_obj0");
-try {
     char c; CString s, p, t, newstr;
     CString tp_str = new CString(""), hp_str = new CString("");
     CString g_str = new CString("\\G"), n_str = new CString("\\N"), e_str = new CString("\\E"),
@@ -484,9 +470,6 @@ try {
     p.setCharAt(0, '\0');
     p = p.plus_(1);
     return newstr;
-} finally {
-LEAVING("ajohywvjbrvkc7zca2uew6ghm","strdup_and_subst_obj0");
-}
 }
 
 
@@ -498,16 +481,12 @@ LEAVING("ajohywvjbrvkc7zca2uew6ghm","strdup_and_subst_obj0");
 @Original(version="2.38.0", path="lib/common/labels.c", name="", key="af2a0cdl8ld7bbq0qu0rt1d8z", definition="char *strdup_and_subst_obj(char *str, void *obj)")
 public static CString strdup_and_subst_obj(CString str, __ptr__ obj) {
 ENTERING("af2a0cdl8ld7bbq0qu0rt1d8z","strdup_and_subst_obj");
-try {
  UNSUPPORTED("7eeocxzl6qhtvcv7gnh73o7d1"); // char *strdup_and_subst_obj(char *str, void *obj)
 UNSUPPORTED("erg9i1970wdri39osu8hx2a6e"); // {
 UNSUPPORTED("67419rdrhawe7vudn882sohkd"); //     return strdup_and_subst_obj0 (str, obj, 1);
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("af2a0cdl8ld7bbq0qu0rt1d8z","strdup_and_subst_obj");
-}
 }
 
 

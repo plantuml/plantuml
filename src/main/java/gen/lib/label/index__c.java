@@ -53,7 +53,6 @@ import static gen.lib.label.rectangle__c.CombineRect;
 import static gen.lib.label.rectangle__c.Overlap;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -74,7 +73,6 @@ public class index__c {
 @Original(version="2.38.0", path="lib/label/index.c", name="", key="1rfaqe5urty5uyp5xb2r0idce", definition="LeafList_t *RTreeNewLeafList(Leaf_t * lp)")
 public static ST_LeafList_t RTreeNewLeafList(ST_Branch_t lp) {
 ENTERING("1rfaqe5urty5uyp5xb2r0idce","RTreeNewLeafList");
-try {
      ST_LeafList_t llp;
      llp = new ST_LeafList_t();
      llp.leaf = lp;
@@ -88,9 +86,6 @@ try {
 //UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 //
 //throw new UnsupportedOperationException();
-} finally {
-LEAVING("1rfaqe5urty5uyp5xb2r0idce","RTreeNewLeafList");
-}
 }
 
 
@@ -102,16 +97,12 @@ LEAVING("1rfaqe5urty5uyp5xb2r0idce","RTreeNewLeafList");
 @Original(version="2.38.0", path="lib/label/index.c", name="", key="6pvstz7axi8a7saeqe3nrrmg5", definition="LeafList_t *RTreeLeafListAdd(LeafList_t * llp, Leaf_t * lp)")
 public static ST_LeafList_t RTreeLeafListAdd(ST_LeafList_t llp, ST_Branch_t lp) {
 ENTERING("6pvstz7axi8a7saeqe3nrrmg5","RTreeLeafListAdd");
-try {
      ST_LeafList_t nlp;
      if ((lp) == null)
  	return llp;
      nlp = RTreeNewLeafList(lp);
      nlp.next = llp;
      return nlp;
-} finally {
-LEAVING("6pvstz7axi8a7saeqe3nrrmg5","RTreeLeafListAdd");
-}
 }
 
 
@@ -123,7 +114,6 @@ LEAVING("6pvstz7axi8a7saeqe3nrrmg5","RTreeLeafListAdd");
 @Original(version="2.38.0", path="lib/label/index.c", name="RTreeLeafListFree", key="6zraor7x44vrnm19d2igkvow2", definition="void RTreeLeafListFree(LeafList_t * llp)")
 public static void RTreeLeafListFree(ST_LeafList_t llp) {
 ENTERING("6zraor7x44vrnm19d2igkvow2","RTreeLeafListFree");
-try {
      ST_LeafList_t tlp;
      while (llp.next!=null) {
  	tlp = (ST_LeafList_t) llp.next;
@@ -131,9 +121,6 @@ try {
  	llp = tlp;
      }
      Memory.free(llp);
-} finally {
-LEAVING("6zraor7x44vrnm19d2igkvow2","RTreeLeafListFree");
-}
 }
 
 ///* Allocate space for a node in the list used in DeletRect to
@@ -167,15 +154,11 @@ LEAVING("6zraor7x44vrnm19d2igkvow2","RTreeLeafListFree");
 @Original(version="2.38.0", path="lib/label/index.c", name="", key="aa29m7d7qc06m8id896e60lkg", definition="Tree_t *RTreeOpen()")
 public static ST_RTree RTreeOpen() {
 ENTERING("aa29m7d7qc06m8id896e60lkg","RTreeOpen");
-try {
 	ST_RTree rtp;
     rtp = new ST_RTree();
     if (rtp!=null)
     	rtp.root = RTreeNewIndex(rtp);
     return rtp;
-} finally {
-LEAVING("aa29m7d7qc06m8id896e60lkg","RTreeOpen");
-}
 }
 
 /* Make a new index, empty.  Consists of a single node. */
@@ -185,15 +168,11 @@ LEAVING("aa29m7d7qc06m8id896e60lkg","RTreeOpen");
 @Original(version="2.38.0", path="lib/label/index.c", name="", key="aa39m7d7qc06m8id896e60lkg", definition="ode_t *RTreeNewIndex(RTree_t * rtp)")
 public static ST_Node_t___ RTreeNewIndex(ST_RTree rtp) {
 ENTERING("aa39m7d7qc06m8id896e60lkg","RTreeNewIndex");
-try {
 	ST_Node_t___ x;
 	x = RTreeNewNode(rtp);
 	x.level = 0; /* leaf */
 	rtp.LeafCount = rtp.LeafCount+1;
 	return x;
-} finally {
-LEAVING("aa39m7d7qc06m8id896e60lkg","RTreeNewIndex");
-}
 }
 
 //3 aa49m7d7qc06m8id896e60lkg
@@ -202,7 +181,6 @@ LEAVING("aa39m7d7qc06m8id896e60lkg","RTreeNewIndex");
 @Original(version="2.38.0", path="lib/label/index.c", name="RTreeClose2", key="aa49m7d7qc06m8id896e60lkg", definition="tatic int RTreeClose2(RTree_t * rtp, Node_t * n)")
 public static int RTreeClose2(ST_RTree rtp, ST_Node_t___ n) {
 ENTERING("aa49m7d7qc06m8id896e60lkg","RTreeClose2");
-try {
     int i;
 
     if (n.level > 0) {
@@ -230,9 +208,6 @@ try {
 	//free(n);
     }
     return 0;
-} finally {
-LEAVING("aa49m7d7qc06m8id896e60lkg","RTreeClose2");
-}
 }
 
 //3 aa59m7d7qc06m8id896e60lkg
@@ -241,14 +216,10 @@ LEAVING("aa49m7d7qc06m8id896e60lkg","RTreeClose2");
 @Original(version="2.38.0", path="lib/label/index.c", name="RTreeClose", key="aa59m7d7qc06m8id896e60lkg", definition="nt RTreeClose(RTree_t * rtp)")
 public static int RTreeClose(ST_RTree rtp) {
 ENTERING("aa59m7d7qc06m8id896e60lkg","RTreeClose");
-try {
     RTreeClose2(rtp, (ST_Node_t___) rtp.root);
     Memory.free(rtp.root);
     Memory.free(rtp);
     return 0;
-} finally {
-LEAVING("aa59m7d7qc06m8id896e60lkg","RTreeClose");
-}
 }
 
 
@@ -263,7 +234,6 @@ LEAVING("aa59m7d7qc06m8id896e60lkg","RTreeClose");
 @Original(version="2.38.0", path="lib/label/index.c", name="", key="aa69m7d7qc06m8id896e60lkg", definition="eafList_t *RTreeSearch(RTree_t * rtp, Node_t * n, Rect_t * r)")
 public static ST_LeafList_t RTreeSearch(ST_RTree rtp, ST_Node_t___ n, ST_Rect_t r) {
 ENTERING("aa69m7d7qc06m8id896e60lkg","RTreeSearch");
-try {
 	int i;
     ST_LeafList_t llp = null;
 
@@ -294,9 +264,6 @@ try {
 	}
     }
     return llp;
-} finally {
-LEAVING("aa69m7d7qc06m8id896e60lkg","RTreeSearch");
-}
 }
 
 //}
@@ -320,7 +287,6 @@ LEAVING("aa69m7d7qc06m8id896e60lkg","RTreeSearch");
 @Original(version="2.38.0", path="lib/label/index.c", name="RTreeInsert", key="3wss9r0zgt5k06j8ovjv7hq0d", definition="int RTreeInsert(RTree_t * rtp, Rect_t * r, void *data, Node_t ** n, int level)")
 public static int RTreeInsert(ST_RTree rtp, ST_Rect_t r, __ptr__ data, ST_Node_t___ n[], int level) {
 ENTERING("3wss9r0zgt5k06j8ovjv7hq0d","RTreeInsert");
-try {
      int i;
      ST_Node_t___ newroot;
      ST_Node_t___ newnode[] = new ST_Node_t___[1];
@@ -360,9 +326,6 @@ UNSUPPORTED("2u8wpa4w1q7rg14t07bny6p8i"); // 		rtp->InTouchCount++;
  	result = 1;
      }
      return result;
-} finally {
-LEAVING("3wss9r0zgt5k06j8ovjv7hq0d","RTreeInsert");
-}
 }
 
 
@@ -375,7 +338,6 @@ LEAVING("3wss9r0zgt5k06j8ovjv7hq0d","RTreeInsert");
 @Original(version="2.38.0", path="lib/label/index.c", name="RTreeInsert2", key="bsc9m7d7qc06m8id896e60lkg", definition="static int RTreeInsert2(RTree_t * rtp, Rect_t * r, void *data, 	     Node_t * n, Node_t ** new, int level)")
 public static int RTreeInsert2(ST_RTree rtp, ST_Rect_t r, __ptr__ data, ST_Node_t___ n, ST_Node_t___ new_[], int level) {
 ENTERING("bsc9m7d7qc06m8id896e60lkg","RTreeInsert2");
-try {
      /*static int */
      /* RTreeInsert2(RTree_t*rtp, Rect_t*r,
         int data, Node_t*n, Node_t**new, int level) {
@@ -419,9 +381,6 @@ UNSUPPORTED("22oqraxnqrjall7fj6pooexmi"); // 	assert((0));
 UNSUPPORTED("c9ckhc8veujmwcw0ar3u3zld4"); // 	return 0;
      }
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("bsc9m7d7qc06m8id896e60lkg","RTreeInsert2");
-}
 }
 
 

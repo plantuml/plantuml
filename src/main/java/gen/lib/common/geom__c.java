@@ -46,7 +46,6 @@
 package gen.lib.common;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -67,7 +66,6 @@ return rotatepf_w_(p.copy(), cwrot).copy();
 }
 private static ST_pointf rotatepf_w_(final ST_pointf p, int cwrot) {
 ENTERING("3aiyj7urv33rvps5ds204tciu","rotatepf");
-try {
  UNSUPPORTED("adzi0wztceimu4ni3aonznmq7"); // static pointf rotatepf(pointf p, int cwrot)
 UNSUPPORTED("erg9i1970wdri39osu8hx2a6e"); // {
 UNSUPPORTED("bvmbf4zjo22hbkaarrfpdlocf"); //     static double sina, cosa;
@@ -85,9 +83,6 @@ UNSUPPORTED("57gdhsck3pq8wsbtv00wvc7ca"); //     return P;
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("3aiyj7urv33rvps5ds204tciu","rotatepf");
-}
 }
 
 
@@ -101,7 +96,6 @@ return cwrotatepf_w_(p.copy(), cwrot).copy();
 }
 private static ST_pointf cwrotatepf_w_(final ST_pointf p, int cwrot) {
 ENTERING("5q8h2tm3jifiasn423wrm0y60","cwrotatepf");
-try {
     double x = p.x, y = p.y;
     switch (cwrot) {
     case 0:
@@ -126,9 +120,6 @@ try {
 	return rotatepf(p, cwrot);
     }
     return p;
-} finally {
-LEAVING("5q8h2tm3jifiasn423wrm0y60","cwrotatepf");
-}
 }
 
 
@@ -146,7 +137,6 @@ return ccwrotatepf_w_(p.copy(), ccwrot).copy();
 }
 private static ST_pointf ccwrotatepf_w_(final ST_pointf p, int ccwrot) {
 ENTERING("6np74e9pfmv8uek8irqru2tma","ccwrotatepf");
-try {
     double x = p.x, y = p.y;
     switch (ccwrot) {
     case 0:
@@ -171,9 +161,6 @@ try {
 	return rotatepf(p, 360-ccwrot);
     }
     return p;
-} finally {
-LEAVING("6np74e9pfmv8uek8irqru2tma","ccwrotatepf");
-}
 }
 
 
@@ -190,16 +177,12 @@ return ptToLine2_w_(a.copy(), b.copy(), p.copy());
 }
 private static double ptToLine2_w_(final ST_pointf a, final ST_pointf b, final ST_pointf p) {
 ENTERING("90k9l4o3khu3dw0fzkrcd97nk","ptToLine2");
-try {
   double dx = b.x-a.x;
   double dy = b.y-a.y;
   double a2 = (p.y-a.y)*dx - (p.x-a.x)*dy;
   a2 *= a2;   /* square - ensures that it is positive */
   if (a2 < 0.0000000001) return 0.;  /* avoid 0/0 problems */
   return a2 / (dx*dx + dy*dy);
-} finally {
-LEAVING("90k9l4o3khu3dw0fzkrcd97nk","ptToLine2");
-}
 }
 
 

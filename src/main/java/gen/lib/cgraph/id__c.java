@@ -55,7 +55,6 @@ import static smetana.core.Macro.AGDISC_id;
 import static smetana.core.Macro.AGEDGE;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Difficult;
 import gen.annotation.Original;
@@ -106,7 +105,6 @@ public static CFunction idmap = new CFunctionAbstract("idmap") {
 @Original(version="2.38.0", path="lib/cgraph/id.c", name="", key="", definition="")
 public static int idmap(Globals zz, Object state, int objtype, CString str, int id[], boolean createflag) {
 ENTERING("lsl0c1gejls1wv04ga6xy2cf","idmap");
-try {
     CString s;
     if (str!=null) {
 	ST_Agraph_s g;
@@ -121,9 +119,6 @@ try {
 	zz.ctr += 2;
     }
     return true ? 1 : 0;
-} finally {
-LEAVING("lsl0c1gejls1wv04ga6xy2cf","idmap");
-}
 }
 
 
@@ -186,14 +181,10 @@ public static CFunction idprint = new CFunctionAbstract("idprint") {
 @Original(version="2.38.0", path="lib/cgraph/id.c", name="", key="8143j507ej7uqqjzw5i32xej5", definition="static char *idprint(void *state, int objtype, unsigned long id)")
 public static CString idprint(Globals zz, __ptr__ state, int objtype, int id) {
 ENTERING("8143j507ej7uqqjzw5i32xej5","idprint");
-try {
     if (id % 2 == 0)
 	return (CString) Memory.fromIdentityHashCode(zz, id);
     else
 	return null;
-} finally {
-LEAVING("8143j507ej7uqqjzw5i32xej5","idprint");
-}
 }
 
 
@@ -232,11 +223,7 @@ public static CFunction idregister = new CFunctionAbstract("idregister") {
 @Original(version="2.38.0", path="lib/cgraph/id.c", name="idregister", key="5bjqo0ihl0x25vaspoiehmwzk", definition="static void idregister(void *state, int objtype, void *obj)")
 public static void idregister(Object state, int objtype, Object obj) {
 ENTERING("5bjqo0ihl0x25vaspoiehmwzk","idregister");
-try {
  
-} finally {
-LEAVING("5bjqo0ihl0x25vaspoiehmwzk","idregister");
-}
 }
 
 
@@ -247,7 +234,6 @@ LEAVING("5bjqo0ihl0x25vaspoiehmwzk","idregister");
 @Original(version="2.38.0", path="lib/cgraph/id.c", name="agmapnametoid", key="aq30wwcj4ugatsgx0zdtdmeed", definition="int agmapnametoid(Agraph_t * g, int objtype, char *str, 		  unsigned long *result, int createflag)")
 public static int agmapnametoid(Globals zz, ST_Agraph_s g, int objtype, CString str, final int result[], boolean createflag) {
 ENTERING("aq30wwcj4ugatsgx0zdtdmeed","agmapnametoid");
-try {
     int rv;
     if (str!=null && (str.charAt(0) != '%')) {
     	rv = (Integer) AGDISC_id(g).map.exe(zz, AGCLOS_id(g), objtype, str, result, createflag);
@@ -269,9 +255,6 @@ try {
 	    aginternalmapinsert(g, objtype, str, result[0]);
     }
     return rv;
-} finally {
-LEAVING("aq30wwcj4ugatsgx0zdtdmeed","agmapnametoid");
-}
 }
 
 
@@ -290,7 +273,6 @@ LEAVING("aq30wwcj4ugatsgx0zdtdmeed","agmapnametoid");
 @Original(version="2.38.0", path="lib/cgraph/id.c", name="agnameof", key="cctsybrl54fy799aynfej4iiy", definition="char *agnameof(void *obj)")
 public static CString agnameof(Globals zz, ST_Agobj_s obj) {
 ENTERING("cctsybrl54fy799aynfej4iiy","agnameof");
-try {
     ST_Agraph_s g;
     CString rv;
     /* perform internal lookup first */
@@ -308,9 +290,6 @@ try {
     else
 	rv = null;
     return rv;
-} finally {
-LEAVING("cctsybrl54fy799aynfej4iiy","agnameof");
-}
 }
 
 
@@ -324,11 +303,7 @@ LEAVING("cctsybrl54fy799aynfej4iiy","agnameof");
 @Original(version="2.38.0", path="lib/cgraph/id.c", name="agregister", key="emt63ldde99jnwe2vvjal9kt9", definition="void agregister(Agraph_t * g, int objtype, void *obj)")
 public static void agregister(Globals zz, ST_Agraph_s g, int objtype, Object obj) {
 ENTERING("emt63ldde99jnwe2vvjal9kt9","agregister");
-try {
 	AGDISC_id(g).idregister.exe(zz, AGCLOS_id(g), objtype, obj);
-} finally {
-LEAVING("emt63ldde99jnwe2vvjal9kt9","agregister");
-}
 }
 
 

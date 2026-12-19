@@ -45,7 +45,6 @@
  */
 package gen.lib.gvc;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -61,7 +60,6 @@ public class gvcontext__c {
 @Original(version="2.38.0", path="lib/gvc/gvcontext.c", name="", key="8jwauh4lo3kcvxhomy40s94b", definition="GVC_t *gvNEWcontext(const lt_symlist_t *builtins, int demand_loading)")
 public static ST_GVC_s gvNEWcontext(__ptr__ builtins, boolean demand_loading) {
 ENTERING("8jwauh4lo3kcvxhomy40s94b","gvNEWcontext");
-try {
 	ST_GVC_s gvc = new ST_GVC_s();
     if (gvc!=null) {
 	gvc.common.info = null;
@@ -70,9 +68,6 @@ try {
 	gvc.common.demand_loading = demand_loading;
     }
     return gvc;
-} finally {
-LEAVING("8jwauh4lo3kcvxhomy40s94b","gvNEWcontext");
-}
 }
 
 

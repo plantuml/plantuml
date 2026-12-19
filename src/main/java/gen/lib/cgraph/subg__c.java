@@ -55,7 +55,6 @@ import static smetana.core.Macro.AGRAPH;
 import static smetana.core.Macro.dtfirst;
 import static smetana.core.Macro.dtnext;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -77,14 +76,10 @@ public class subg__c {
 @Original(version="2.38.0", path="lib/cgraph/subg.c", name="", key="11ezyrsjsotjz9b3cyvb4ie8p", definition="static Agraph_t *agfindsubg_by_id(Agraph_t * g, unsigned long id)")
 public static ST_Agraph_s agfindsubg_by_id(Globals zz, ST_Agraph_s g, int id) {
 ENTERING("11ezyrsjsotjz9b3cyvb4ie8p","agfindsubg_by_id");
-try {
     final ST_Agraph_s template = new ST_Agraph_s();
     agdtdisc(zz, g, (ST_dt_s) g.g_dict, zz.Ag_subgraph_id_disc);
     AGID(template, id);
     return (ST_Agraph_s) g.g_dict.searchf.exeSearch(zz, g.g_dict, template, 0000004);
-} finally {
-LEAVING("11ezyrsjsotjz9b3cyvb4ie8p","agfindsubg_by_id");
-}
 }
 
 
@@ -96,7 +91,6 @@ LEAVING("11ezyrsjsotjz9b3cyvb4ie8p","agfindsubg_by_id");
 @Original(version="2.38.0", path="lib/cgraph/subg.c", name="", key="44saycxbfbr9lou0itlyewkb4", definition="static Agraph_t *localsubg(Agraph_t * g, unsigned long id)")
 public static ST_Agraph_s localsubg(Globals zz, ST_Agraph_s g, int id) {
 ENTERING("44saycxbfbr9lou0itlyewkb4","localsubg");
-try {
     ST_Agraph_s subg;
     subg = agfindsubg_by_id(zz, g, id);
     if (subg!=null)
@@ -109,9 +103,6 @@ try {
     subg.root = g.root;
     AGID(subg, id);
     return agopen1(zz, subg);
-} finally {
-LEAVING("44saycxbfbr9lou0itlyewkb4","localsubg");
-}
 }
 
 
@@ -123,7 +114,6 @@ LEAVING("44saycxbfbr9lou0itlyewkb4","localsubg");
 @Original(version="2.38.0", path="lib/cgraph/subg.c", name="", key="a24jd4r2sdyb4lb2hyababrda", definition="Agraph_t *agsubg(Agraph_t * g, char *name, int cflag)")
 public static ST_Agraph_s agsubg(Globals zz, ST_Agraph_s g, CString name, boolean cflag) {
 ENTERING("a24jd4r2sdyb4lb2hyababrda","agsubg");
-try {
     final int id[] = new int[]{0};
     SmetanaDebug.LOG("agsubg g=" + g + " name=" + name);
     ST_Agraph_s subg;
@@ -142,9 +132,6 @@ try {
     }
     SmetanaDebug.LOG("return null");
     return null;
-} finally {
-LEAVING("a24jd4r2sdyb4lb2hyababrda","agsubg");
-}
 }
 
 
@@ -154,11 +141,7 @@ LEAVING("a24jd4r2sdyb4lb2hyababrda","agsubg");
 @Original(version="2.38.0", path="lib/cgraph/subg.c", name="", key="51eksrs0lhkgohunejlpwyc4k", definition="Agraph_t *agfstsubg(Agraph_t * g)")
 public static ST_Agraph_s agfstsubg(Globals zz, ST_Agraph_s g) {
 ENTERING("51eksrs0lhkgohunejlpwyc4k","agfstsubg");
-try {
 	return (ST_Agraph_s) dtfirst(zz, g.g_dict);
-} finally {
-LEAVING("51eksrs0lhkgohunejlpwyc4k","agfstsubg");
-}
 }
 
 
@@ -168,14 +151,10 @@ LEAVING("51eksrs0lhkgohunejlpwyc4k","agfstsubg");
 @Original(version="2.38.0", path="lib/cgraph/subg.c", name="", key="85c1qisrein0tzm2regoe61t", definition="Agraph_t *agnxtsubg(Agraph_t * subg)")
 public static ST_Agraph_s agnxtsubg(Globals zz, ST_Agraph_s subg) {
 ENTERING("85c1qisrein0tzm2regoe61t","agnxtsubg");
-try {
     ST_Agraph_s g;
     
     g = agparent(subg);
     return g!=null? (ST_Agraph_s) dtnext(zz, g.g_dict, subg) : null;
-} finally {
-LEAVING("85c1qisrein0tzm2regoe61t","agnxtsubg");
-}
 }
 
 
@@ -185,11 +164,7 @@ LEAVING("85c1qisrein0tzm2regoe61t","agnxtsubg");
 @Original(version="2.38.0", path="lib/cgraph/subg.c", name="", key="7kbp6j03hd7u6nnlivi0vt3ja", definition="Agraph_t *agparent(Agraph_t * g)")
 public static ST_Agraph_s agparent(ST_Agraph_s g) {
 ENTERING("7kbp6j03hd7u6nnlivi0vt3ja","agparent");
-try {
 	return g.parent;
-} finally {
-LEAVING("7kbp6j03hd7u6nnlivi0vt3ja","agparent");
-}
 }
 
 

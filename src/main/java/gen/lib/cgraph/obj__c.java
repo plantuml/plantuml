@@ -54,7 +54,6 @@ import static smetana.core.Macro.AGRAPH;
 import static smetana.core.Macro.CB_UPDATE;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -85,14 +84,10 @@ throw new UnsupportedOperationException();
 @Original(version="2.38.0", path="lib/cgraph/obj.c", name="agmethod_init", key="c4ft3rxx9au29a2ns2nhod4dn", definition = "void agmethod_init(Agraph_t * g, void *obj)")
 public static void agmethod_init(ST_Agraph_s g, __ptr__ obj) {
 ENTERING("c4ft3rxx9au29a2ns2nhod4dn","agmethod_init");
-try {
     if (g.clos.callbacks_enabled)
 	aginitcb(g, obj, g.clos.cb);
     else
 	agrecord_callback(g, obj, 100, null);
-} finally {
-LEAVING("c4ft3rxx9au29a2ns2nhod4dn","agmethod_init");
-}
 }
 
 
@@ -101,7 +96,6 @@ LEAVING("c4ft3rxx9au29a2ns2nhod4dn","agmethod_init");
 @Original(version="2.38.0", path="lib/cgraph/obj.c", name="aginitcb", key="eobcsheti70b9gzoi3z968zev", definition = "void aginitcb(Agraph_t * g, void *obj, Agcbstack_t * cbstack)")
 public static void aginitcb(ST_Agraph_s g, __ptr__ obj, ST_Agcbstack_s cbstack) {
 ENTERING("eobcsheti70b9gzoi3z968zev","aginitcb");
-try {
     __ptr__ fn;
     if (cbstack == null)
 	return;
@@ -123,9 +117,6 @@ UNSUPPORTED("d6swsvu9o2h2ajgawq3fidg54"); // 	fn(g, obj, cbstack->state);
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("eobcsheti70b9gzoi3z968zev","aginitcb");
-}
 }
 
 
@@ -133,14 +124,10 @@ LEAVING("eobcsheti70b9gzoi3z968zev","aginitcb");
 @Original(version="2.38.0", path="lib/cgraph/obj.c", name="agmethod_upd", key="29p743rx2pw81slkoaayfeael", definition = "void agmethod_upd(Agraph_t * g, void *obj, Agsym_t * sym)")
 public static void agmethod_upd(ST_Agraph_s g, __ptr__ obj, ST_Agsym_s sym) {
 ENTERING("29p743rx2pw81slkoaayfeael","agmethod_upd");
-try {
     if (g.clos.callbacks_enabled)
 	agupdcb(g, obj, sym, g.clos.cb);
     else
 	agrecord_callback(g, obj, CB_UPDATE, sym);
-} finally {
-LEAVING("29p743rx2pw81slkoaayfeael","agmethod_upd");
-}
 }
 
 
@@ -149,7 +136,6 @@ LEAVING("29p743rx2pw81slkoaayfeael","agmethod_upd");
 @Original(version="2.38.0", path="lib/cgraph/obj.c", name="agupdcb", key="8t9rkcpdvmxph6krjvfmz3s51", definition="void agupdcb(Agraph_t * g, void *obj, Agsym_t * sym, Agcbstack_t * cbstack)")
 public static void agupdcb(ST_Agraph_s g, __ptr__ obj, ST_Agsym_s sym, ST_Agcbstack_s cbstack) {
 ENTERING("8t9rkcpdvmxph6krjvfmz3s51","agupdcb");
-try {
     __ptr__ fn;
     if (cbstack == null)
 	return;
@@ -171,9 +157,6 @@ UNSUPPORTED("ecckhw6badvki2tacvj1ch4bu"); // 	fn(g, obj, cbstack->state, sym);
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("8t9rkcpdvmxph6krjvfmz3s51","agupdcb");
-}
 }
 
 
@@ -184,7 +167,6 @@ LEAVING("8t9rkcpdvmxph6krjvfmz3s51","agupdcb");
 @Original(version="2.38.0", path="lib/cgraph/obj.c", name="agroot", key="53858x47ifwq7ldf9ukvpdc5r", definition = "Agraph_t *agroot(void* obj)")
 public static ST_Agraph_s agroot(ST_Agobj_s obj) {
 ENTERING("53858x47ifwq7ldf9ukvpdc5r","agroot");
-try {
     switch (obj.tag.objtype) {
     case AGINEDGE:
     case AGOUTEDGE:
@@ -196,9 +178,6 @@ try {
     default:			/* actually can't occur if only 2 bit tags */
 	throw new UnsupportedOperationException("agroot of a bad object");
     }
-} finally {
-LEAVING("53858x47ifwq7ldf9ukvpdc5r","agroot");
-}
 }
 
 
@@ -208,7 +187,6 @@ LEAVING("53858x47ifwq7ldf9ukvpdc5r","agroot");
 @Reviewed(when = "10/11/2020")
 public static ST_Agraph_s agraphof(ST_Agobj_s obj) {
 ENTERING("brxx6qho8cw09dg7o27lc7c6z","agraphof");
-try {
     switch (obj.tag.objtype) {
     case AGINEDGE:
     case AGOUTEDGE:
@@ -221,9 +199,6 @@ try {
 	System.err.println("agraphof a bad object");
 	return null;
     }
-} finally {
-LEAVING("brxx6qho8cw09dg7o27lc7c6z","agraphof");
-}
 }
 
 
@@ -233,7 +208,6 @@ LEAVING("brxx6qho8cw09dg7o27lc7c6z","agraphof");
 @Original(version="2.38.0", path="lib/cgraph/obj.c", name="agcontains", key="91ej8cxcc0kzgkg2yk3pdiifs", definition = "int agcontains(Agraph_t* g, void* obj)")
 public static boolean agcontains(Globals zz, ST_Agraph_s g, ST_Agobj_s obj) {
 ENTERING("91ej8cxcc0kzgkg2yk3pdiifs","agcontains");
-try {
     ST_Agraph_s subg;
     if ((agroot(g) != agroot(obj))) return false;
     switch (obj.tag.objtype) {
@@ -248,9 +222,6 @@ UNSUPPORTED("c9ckhc8veujmwcw0ar3u3zld4"); // 	return 0;
     default:
         return (agsubedge(zz, g, (ST_Agedge_s) obj, false) != null);
     }
-} finally {
-LEAVING("91ej8cxcc0kzgkg2yk3pdiifs","agcontains");
-}
 }
 
 
@@ -259,11 +230,7 @@ LEAVING("91ej8cxcc0kzgkg2yk3pdiifs","agcontains");
 @Original(version="2.38.0", path="lib/cgraph/obj.c", name="agobjkind", key="bbe1e9wqmcr8dz9pswpxff0fr", definition = "int agobjkind(void *arg)")
 public static int agobjkind(ST_Agobj_s arg) {
 ENTERING("bbe1e9wqmcr8dz9pswpxff0fr","agobjkind");
-try {
 	return arg.tag.objtype;
-} finally {
-LEAVING("bbe1e9wqmcr8dz9pswpxff0fr","agobjkind");
-}
 }
 
 

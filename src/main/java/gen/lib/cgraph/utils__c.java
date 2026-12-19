@@ -49,7 +49,6 @@ import static gen.lib.cdt.dtopen__c.dtopen;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.Macro.dtdelete;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -76,7 +75,6 @@ public static CFunction agdictobjmem = new CFunctionAbstract("agdictobjmem") {
 @Original(version="2.38.0", path="lib/cgraph/utils.c", name="agdictobjmem", key="7dkudp41c9byhicatk2sxtxqk", definition="void *agdictobjmem(Dict_t * dict, void * p, size_t size, Dtdisc_t * disc)")
 public static Object agdictobjmem(ST_dt_s dict, Object p, size_t size, ST_dtdisc_s disc) {
 ENTERING("7dkudp41c9byhicatk2sxtxqk","agdictobjmem");
-try {
 	return size.malloc();
 //	ST_Agraph_s g;
 //    g = Z.z().Ag_dictop_G;
@@ -92,9 +90,6 @@ try {
 //	    return size.malloc();
 //    }
 //    return null;
-} finally {
-LEAVING("7dkudp41c9byhicatk2sxtxqk","agdictobjmem");
-}
 }
 
 
@@ -129,7 +124,6 @@ throw new UnsupportedOperationException();
 @Original(version="2.38.0", path="lib/cgraph/utils.c", name="agdtopen", key="48ox0bg1qmasrer8np51uwsyk", definition="Dict_t *agdtopen(Agraph_t * g, Dtdisc_t * disc, Dtmethod_t * method)")
 public static ST_dt_s agdtopen(Globals zz, ST_Agraph_s g, ST_dtdisc_s disc, ST_dtmethod_s method) {
 ENTERING("48ox0bg1qmasrer8np51uwsyk","agdtopen");
-try {
 	CFunction memf;
     ST_dt_s d;
     memf = disc.memoryf;
@@ -139,9 +133,6 @@ try {
     disc.memoryf = (CFunction) memf;
     zz.Ag_dictop_G = null;
     return d;
-} finally {
-LEAVING("48ox0bg1qmasrer8np51uwsyk","agdtopen");
-}
 }
 
 
@@ -151,12 +142,8 @@ LEAVING("48ox0bg1qmasrer8np51uwsyk","agdtopen");
 @Original(version="2.38.0", path="lib/cgraph/utils.c", name="agdtdelete", key="6pbz2fsmebq8iy7if4way3ct2", definition="long agdtdelete(Agraph_t * g, Dict_t * dict, void *obj)")
 public static __ptr__ agdtdelete(Globals zz, ST_Agraph_s g, ST_dt_s dict, __ptr__ obj) {
 ENTERING("6pbz2fsmebq8iy7if4way3ct2","agdtdelete");
-try {
 	zz.Ag_dictop_G = g;
 	return (__ptr__) dtdelete(zz, dict, obj);
-} finally {
-LEAVING("6pbz2fsmebq8iy7if4way3ct2","agdtdelete");
-}
 }
 
 
@@ -165,14 +152,10 @@ LEAVING("6pbz2fsmebq8iy7if4way3ct2","agdtdelete");
 @Original(version="2.38.0", path="lib/cgraph/utils.c", name="agdtdisc", key="cym72wvu6zffc0vzoa93zha8", definition="void agdtdisc(Agraph_t * g, Dict_t * dict, Dtdisc_t * disc)")
 public static void agdtdisc(Globals zz, ST_Agraph_s g, ST_dt_s dict, ST_dtdisc_s disc) {
 ENTERING("cym72wvu6zffc0vzoa93zha8","agdtdisc");
-try {
     if (disc!=null && (dtdisc(zz, dict, null, 0) != disc)) {
 	dtdisc(zz, dict, disc, 0);
     }
     /* else unchanged, disc is same as old disc */
-} finally {
-LEAVING("cym72wvu6zffc0vzoa93zha8","agdtdisc");
-}
 }
 
 

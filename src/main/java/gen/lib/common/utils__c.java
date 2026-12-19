@@ -106,7 +106,6 @@ import static smetana.core.Macro.TAIL_ID;
 import static smetana.core.Macro.TAIL_LABEL;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Doc;
 import gen.annotation.Original;
@@ -148,7 +147,6 @@ public class utils__c {
 @Original(version="2.38.0", path="lib/common/utils.c", name="", key="c7cptalfn8k75wyfirbnptnav", definition="nodequeue *new_queue(int sz)")
 public static ST_nodequeue new_queue(int sz) {
 ENTERING("c7cptalfn8k75wyfirbnptnav","new_queue");
-try {
     ST_nodequeue q = new ST_nodequeue();
     
     if (sz <= 1)
@@ -156,9 +154,6 @@ try {
     q.head = q.tail = q.store = CArrayOfStar.<ST_Agnode_s>ALLOC(sz, ZType.ST_Agnode_s);
 	q.limit = q.store.plus_(sz);
     return q;
-} finally {
-LEAVING("c7cptalfn8k75wyfirbnptnav","new_queue");
-}
 }
 
 
@@ -168,12 +163,8 @@ LEAVING("c7cptalfn8k75wyfirbnptnav","new_queue");
 @Original(version="2.38.0", path="lib/common/utils.c", name="free_queue", key="1uj5nmdvwmuklnpd3v5py547f", definition="void free_queue(nodequeue * q)")
 public static void free_queue(ST_nodequeue q) {
 ENTERING("1uj5nmdvwmuklnpd3v5py547f","free_queue");
-try {
     Memory.free(q.store);
     Memory.free(q);
-} finally {
-LEAVING("1uj5nmdvwmuklnpd3v5py547f","free_queue");
-}
 }
 
 
@@ -183,14 +174,10 @@ LEAVING("1uj5nmdvwmuklnpd3v5py547f","free_queue");
 @Original(version="2.38.0", path="lib/common/utils.c", name="enqueue", key="20pwd6i141q3o25lfvrdqytot", definition="void enqueue(nodequeue * q, node_t * n)")
 public static void enqueue(ST_nodequeue q, ST_Agnode_s n) {
 ENTERING("20pwd6i141q3o25lfvrdqytot","enqueue");
-try {
     q.tail.set_(0, n);
     q.tail =q.tail.plus_(1);
     if (q.tail.comparePointer_(q.limit) >= 0)
 	q.tail = q.store;
-} finally {
-LEAVING("20pwd6i141q3o25lfvrdqytot","enqueue");
-}
 }
 
 
@@ -200,7 +187,6 @@ LEAVING("20pwd6i141q3o25lfvrdqytot","enqueue");
 @Original(version="2.38.0", path="lib/common/utils.c", name="", key="b612nmtf16au96ztbs8pike9r", definition="node_t *dequeue(nodequeue * q)")
 public static ST_Agnode_s dequeue(ST_nodequeue q) {
 ENTERING("b612nmtf16au96ztbs8pike9r","dequeue");
-try {
     ST_Agnode_s n;
     if (EQ_ARRAY(q.head, q.tail))
 	n = null;
@@ -211,9 +197,6 @@ try {
 	    q.head = q.store;
     }
     return n;
-} finally {
-LEAVING("b612nmtf16au96ztbs8pike9r","dequeue");
-}
 }
 
 
@@ -224,7 +207,6 @@ LEAVING("b612nmtf16au96ztbs8pike9r","dequeue");
 @Original(version="2.38.0", path="lib/common/utils.c", name="late_int", key="6nydxv4f2m7jcfh8ljs0neu0x", definition="int late_int(void *obj, attrsym_t * attr, int def, int low)")
 public static int late_int(__ptr__ obj, ST_Agsym_s attr, int def, int low) {
 ENTERING("6nydxv4f2m7jcfh8ljs0neu0x","late_int");
-try {
     CString p;
     CString endp[] = new CString[1];
     int rv;
@@ -237,9 +219,6 @@ try {
     if (EQ_CSTRING(p, endp[0])) return def;  /* invalid int format */
     if (rv < low) return low;
     else return rv;
-} finally {
-LEAVING("6nydxv4f2m7jcfh8ljs0neu0x","late_int");
-}
 }
 
 
@@ -249,7 +228,6 @@ LEAVING("6nydxv4f2m7jcfh8ljs0neu0x","late_int");
 @Original(version="2.38.0", path="lib/common/utils.c", name="late_double", key="d68314e4f20r79tt0cnmxugme", definition="double late_double(void *obj, attrsym_t * attr, double def, double low)")
 public static double late_double(__ptr__ obj, ST_Agsym_s attr, double def, double low) {
 ENTERING("d68314e4f20r79tt0cnmxugme","late_double");
-try {
     CString p;
     CString endp[] = new CString[1];
     double rv;
@@ -263,9 +241,6 @@ try {
     if (p == endp[0]) return def;  /* invalid double format */
     if (rv < low) return low;
     else return rv;
-} finally {
-LEAVING("d68314e4f20r79tt0cnmxugme","late_double");
-}
 }
 
 
@@ -275,13 +250,9 @@ LEAVING("d68314e4f20r79tt0cnmxugme","late_double");
 @Original(version="2.38.0", path="lib/common/utils.c", name="late_string", key="83xm6yc9q5h1bzufhsnv0v2up", definition="char *late_string(void *obj, attrsym_t * attr, char *def)")
 public static CString late_string(__ptr__ obj, ST_Agsym_s attr, CString def) {
 ENTERING("83xm6yc9q5h1bzufhsnv0v2up","late_string");
-try {
     if ((attr) == null || (obj) == null)
 	return def;
     return agxget(obj, attr);
-} finally {
-LEAVING("83xm6yc9q5h1bzufhsnv0v2up","late_string");
-}
 }
 
 
@@ -290,14 +261,10 @@ LEAVING("83xm6yc9q5h1bzufhsnv0v2up","late_string");
 @Original(version="2.38.0", path="lib/common/utils.c", name="", key="8oon4q1mrublaru177xfntqgd", definition="char *late_nnstring(void *obj, attrsym_t * attr, char *def)")
 public static CString late_nnstring(__ptr__ obj, ST_Agsym_s attr, CString def) {
 ENTERING("8oon4q1mrublaru177xfntqgd","late_nnstring");
-try {
     CString rv = late_string(obj, attr, def);
     if ((rv) == null || (rv.charAt(0) == '\0'))
 	rv = def;
     return rv;
-} finally {
-LEAVING("8oon4q1mrublaru177xfntqgd","late_nnstring");
-}
 }
 
 
@@ -307,16 +274,12 @@ LEAVING("8oon4q1mrublaru177xfntqgd","late_nnstring");
 @Original(version="2.38.0", path="lib/common/utils.c", name="late_bool", key="87ifze04q7qzigjj1fb9y9by2", definition="boolean late_bool(void *obj, attrsym_t * attr, int def)")
 public static boolean late_bool(__ptr__ obj, ST_Agsym_s attr, int def) {
 ENTERING("87ifze04q7qzigjj1fb9y9by2","late_bool");
-try {
 if (attr == null)
 	return def!=0;
 UNSUPPORTED("a0kh1y5n8u59z0xo7mag3zmt6"); //     return mapbool(agxget(obj, attr));
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("87ifze04q7qzigjj1fb9y9by2","late_bool");
-}
 }
 
 
@@ -327,16 +290,12 @@ LEAVING("87ifze04q7qzigjj1fb9y9by2","late_bool");
 @Original(version="2.38.0", path="lib/common/utils.c", name="", key="aeq0acpkhfv3gd5jx8op4jf18", definition="node_t *UF_find(node_t * n)")
 public static ST_Agnode_s UF_find(ST_Agnode_s n) {
 ENTERING("aeq0acpkhfv3gd5jx8op4jf18","UF_find");
-try {
     while (ND_UF_parent(n)!=null && (ND_UF_parent(n) != n)) {
 	if (ND_UF_parent(ND_UF_parent(n))!=null)
 	    ND_UF_parent(n, ND_UF_parent(ND_UF_parent(n)));
 	n = ND_UF_parent(n);
     }
     return n;
-} finally {
-LEAVING("aeq0acpkhfv3gd5jx8op4jf18","UF_find");
-}
 }
 
 
@@ -346,7 +305,6 @@ LEAVING("aeq0acpkhfv3gd5jx8op4jf18","UF_find");
 @Original(version="2.38.0", path="lib/common/utils.c", name="", key="9ldxwfr4vvijrvfcvs1hvdzrt", definition="node_t *UF_union(node_t * u, node_t * v)")
 public static ST_Agnode_s UF_union(ST_Agnode_s u, ST_Agnode_s v) {
 ENTERING("9ldxwfr4vvijrvfcvs1hvdzrt","UF_union");
-try {
     if (u == v)
 	return u;
     if (ND_UF_parent(u) == null) {
@@ -368,9 +326,6 @@ try {
 	v = u;
     }
     return v;
-} finally {
-LEAVING("9ldxwfr4vvijrvfcvs1hvdzrt","UF_union");
-}
 }
 
 
@@ -380,13 +335,9 @@ LEAVING("9ldxwfr4vvijrvfcvs1hvdzrt","UF_union");
 @Original(version="2.38.0", path="lib/common/utils.c", name="UF_singleton", key="22k0u1imxyw06k9rizqlfz153", definition="void UF_singleton(node_t * u)")
 public static void UF_singleton(ST_Agnode_s u) {
 ENTERING("22k0u1imxyw06k9rizqlfz153","UF_singleton");
-try {
     ND_UF_size(u, 1);
     ND_UF_parent(u, null);
     ND_ranktype(u, NORMAL);
-} finally {
-LEAVING("22k0u1imxyw06k9rizqlfz153","UF_singleton");
-}
 }
 
 
@@ -396,13 +347,9 @@ LEAVING("22k0u1imxyw06k9rizqlfz153","UF_singleton");
 @Original(version="2.38.0", path="lib/common/utils.c", name="UF_setname", key="e0fn8xuzkdt0q8xoofl6j1txb", definition="void UF_setname(node_t * u, node_t * v)")
 public static void UF_setname(ST_Agnode_s u, ST_Agnode_s v) {
 ENTERING("e0fn8xuzkdt0q8xoofl6j1txb","UF_setname");
-try {
     assert(u == UF_find(u));
     ND_UF_parent(u, v);
     ND_UF_size(v, ND_UF_size(v) + ND_UF_size(u));
-} finally {
-LEAVING("e0fn8xuzkdt0q8xoofl6j1txb","UF_setname");
-}
 }
 
 
@@ -426,7 +373,6 @@ return Bezier_w_(V, degree, t, Left, Right).copy();
 }
 private static ST_pointf Bezier_w_(CArray<ST_pointf> V, int degree, double t, CArray<ST_pointf> Left, CArray<ST_pointf> Right) {
 ENTERING("6p0ey2c2ujk2o7h221p0b4xon","Bezier");
-try {
     int i, j;			/* Index variables      */
     // Flat primitive triangles instead of six ST_pointf arrays per call; the
     // arithmetic and its order are unchanged. Row i lives at offset i*(W_DEGREE+1).
@@ -466,9 +412,6 @@ try {
     result.x = tx[degree * W];
     result.y = ty[degree * W];
     return result;
-} finally {
-LEAVING("6p0ey2c2ujk2o7h221p0b4xon","Bezier");
-}
 }
 
 
@@ -478,11 +421,7 @@ LEAVING("6p0ey2c2ujk2o7h221p0b4xon","Bezier");
 @Original(version="2.38.0", path="lib/common/utils.c", name="", key="3xll2b0v9nthwvx9dafq49t8s", definition="const char *safefile(const char *filename)")
 public static CString safefile(CString filename) {
 ENTERING("3xll2b0v9nthwvx9dafq49t8s","safefile");
-try {
 	return null;
-} finally {
-LEAVING("3xll2b0v9nthwvx9dafq49t8s","safefile");
-}
 }
 
 
@@ -492,16 +431,12 @@ LEAVING("3xll2b0v9nthwvx9dafq49t8s","safefile");
 @Original(version="2.38.0", path="lib/common/utils.c", name="maptoken", key="2ihv17oajyaaaycirwsbgz1m7", definition="int maptoken(char *p, char **name, int *val)")
 public static int maptoken(CString p, CString name[], int val[]) {
 ENTERING("2ihv17oajyaaaycirwsbgz1m7","maptoken");
-try {
     int i;
     CString q;
     for (i = 0; (q = name[i]) != null; i++)
 	if (p!=null && (strcmp(p,q) == 0))
 	    break;
     return val[i];
-} finally {
-LEAVING("2ihv17oajyaaaycirwsbgz1m7","maptoken");
-}
 }
 
 
@@ -511,7 +446,6 @@ LEAVING("2ihv17oajyaaaycirwsbgz1m7","maptoken");
 @Original(version="2.38.0", path="lib/common/utils.c", name="mapBool", key="4esyuq2yqdaqoddgfqs24m5m3", definition="boolean mapBool(char *p, boolean dflt)")
 public static boolean mapBool(CString p, boolean dflt) {
 ENTERING("4esyuq2yqdaqoddgfqs24m5m3","mapBool");
-try {
     if ((p) == null || (p.charAt(0) == '\0'))
 	return dflt;
     if (strcasecmp(p, new CString("false")) == 0)
@@ -526,9 +460,6 @@ try {
 	return atoi(p)!=0;
     else
 	return dflt;
-} finally {
-LEAVING("4esyuq2yqdaqoddgfqs24m5m3","mapBool");
-}
 }
 
 
@@ -538,11 +469,7 @@ LEAVING("4esyuq2yqdaqoddgfqs24m5m3","mapBool");
 @Original(version="2.38.0", path="lib/common/utils.c", name="mapbool", key="ehkvqh6bwf4jw3mj1w5p7a8m8", definition="boolean mapbool(char *p)")
 public static boolean mapbool(CString p) {
 ENTERING("ehkvqh6bwf4jw3mj1w5p7a8m8","mapbool");
-try {
     return mapBool (p, false);
-} finally {
-LEAVING("ehkvqh6bwf4jw3mj1w5p7a8m8","mapbool");
-}
 }
 
 
@@ -554,11 +481,7 @@ LEAVING("ehkvqh6bwf4jw3mj1w5p7a8m8","mapbool");
 @Original(version="2.38.0", path="lib/common/utils.c", name="dotneato_closest", key="37hgj44s94wf9bmz16he85pgq", definition="pointf dotneato_closest(splines * spl, pointf pt)")
 public static ST_pointf dotneato_closest(ST_splines spl, final ST_pointf pt) {
 ENTERING("37hgj44s94wf9bmz16he85pgq","dotneato_closest");
-try {
     return dotneato_closest_ (spl, pt.copy()).copy();
-} finally {
-LEAVING("37hgj44s94wf9bmz16he85pgq","dotneato_closest");
-}	
 }
 private static ST_pointf dotneato_closest_(ST_splines spl, final ST_pointf pt) {
      int i, j, k, besti, bestj;
@@ -627,7 +550,6 @@ UNSUPPORTED("flupwh3kosf3fkhkxllllt1"); // 	}
 @Original(version="2.38.0", path="lib/common/utils.c", name="common_init_node", key="cr81drt18h5feqzxyh3jb0u49", definition="void common_init_node(node_t * n)")
 public static void common_init_node(Globals zz, ST_Agnode_s n) {
 ENTERING("cr81drt18h5feqzxyh3jb0u49","common_init_node");
-try {
 	ST_fontinfo fi = new ST_fontinfo();
     CString str;
     ND_width(n,
@@ -651,9 +573,6 @@ UNSUPPORTED("ail0d4qmxj2aqh2q721inwgqu"); // 	GD_has_labels(agraphof(n)) |= (1 <
     
     ND_showboxes(n, late_int(n, zz.N_showboxes, 0, 0));
     ND_shape(n).fns.initfn.exe(zz, n);
-} finally {
-LEAVING("cr81drt18h5feqzxyh3jb0u49","common_init_node");
-}
 }
 
 
@@ -663,13 +582,9 @@ LEAVING("cr81drt18h5feqzxyh3jb0u49","common_init_node");
 @Original(version="2.38.0", path="lib/common/utils.c", name="initFontEdgeAttr", key="d2v8l80y27ue2fag5c0qplah8", definition="static void initFontEdgeAttr(edge_t * e, struct fontinfo *fi)")
 public static void initFontEdgeAttr(Globals zz, ST_Agedge_s e, ST_fontinfo fi) {
 ENTERING("d2v8l80y27ue2fag5c0qplah8","initFontEdgeAttr");
-try {
     fi.fontsize = late_double(e, zz.E_fontsize, DEFAULT_FONTSIZE, MIN_FONTSIZE);
     fi.fontname = late_nnstring(e, zz.E_fontname, new CString("Times-Roman"));
     fi.fontcolor = late_nnstring(e, zz.E_fontcolor, new CString("black"));
-} finally {
-LEAVING("d2v8l80y27ue2fag5c0qplah8","initFontEdgeAttr");
-}
 }
 
 
@@ -679,14 +594,10 @@ LEAVING("d2v8l80y27ue2fag5c0qplah8","initFontEdgeAttr");
 @Original(version="2.38.0", path="lib/common/utils.c", name="initFontLabelEdgeAttr", key="ak3pxrdrq900wymudwnjmbito", definition="static void initFontLabelEdgeAttr(edge_t * e, struct fontinfo *fi, 		      struct fontinfo *lfi)")
 public static void initFontLabelEdgeAttr(Globals zz, ST_Agedge_s e, ST_fontinfo fi, ST_fontinfo lfi) {
 ENTERING("ak3pxrdrq900wymudwnjmbito","initFontLabelEdgeAttr");
-try {
 	if ((fi.fontname) == null) initFontEdgeAttr(zz, e, fi);
     lfi.fontsize = late_double(e, zz.E_labelfontsize, fi.fontsize, MIN_FONTSIZE);
     lfi.fontname = late_nnstring(e, zz.E_labelfontname, fi.fontname);
     lfi.fontcolor = late_nnstring(e, zz.E_labelfontcolor, fi.fontcolor);
-} finally {
-LEAVING("ak3pxrdrq900wymudwnjmbito","initFontLabelEdgeAttr");
-}
 }
 
 
@@ -700,7 +611,6 @@ LEAVING("ak3pxrdrq900wymudwnjmbito","initFontLabelEdgeAttr");
 @Original(version="2.38.0", path="lib/common/utils.c", name="noClip", key="bgnk1zwht9rwx6thmly98iofb", definition="static boolean  noClip(edge_t *e, attrsym_t* sym)")
 public static boolean noClip(ST_Agedge_s e, ST_Agsym_s sym) {
 ENTERING("bgnk1zwht9rwx6thmly98iofb","noClip");
-try {
     CString str;
     boolean		rv = false;
     
@@ -710,9 +620,6 @@ try {
 	else rv = false;
     }
     return rv;
-} finally {
-LEAVING("bgnk1zwht9rwx6thmly98iofb","noClip");
-}
 }
 
 
@@ -726,7 +633,6 @@ return chkPort_w_(zz, pf, n, s).copy();
 }
 private static ST_port chkPort_w_(Globals zz, CFunction pf, ST_Agnode_s n, CString s) {
 ENTERING("9vnr1bc7p533acazoxbhbfmx3","chkPort");
-try {
     final ST_port pt = new ST_port();
 	CString cp=null;
 	if(s!=null)
@@ -741,9 +647,6 @@ try {
 	pt.___((ST_port) pf.exe(zz, n, s, null));
 	pt.name = s;
     return pt;
-} finally {
-LEAVING("9vnr1bc7p533acazoxbhbfmx3","chkPort");
-}
 }
 
 
@@ -752,7 +655,6 @@ LEAVING("9vnr1bc7p533acazoxbhbfmx3","chkPort");
 @Original(version="2.38.0", path="lib/common/utils.c", name="common_init_edge", key="3aqh64lxwv4da2snfe7fvr45b", definition="int common_init_edge(edge_t * e)")
 public static int common_init_edge(Globals zz, ST_Agedge_s e) {
 ENTERING("3aqh64lxwv4da2snfe7fvr45b","common_init_edge");
-try {
     CString str;
     int r = 0;
     final ST_fontinfo fi = new ST_fontinfo();
@@ -818,9 +720,6 @@ UNSUPPORTED("c078bypfszv0nsvp1nc0x28wx"); // 	(((Agraphinfo_t*)(((Agobj_t*)(sg))
     if (noClip(e, zz.E_headclip))
     ED_head_port(e).clip = false; // 	ED_head_port(e).clip = FALSE;
     return r;
-} finally {
-LEAVING("3aqh64lxwv4da2snfe7fvr45b","common_init_edge");
-}
 }
 
 
@@ -836,7 +735,6 @@ return addLabelBB_w_(bb.copy(), lp, flipxy).copy();
 }
 private static ST_boxf addLabelBB_w_(final ST_boxf bb, ST_textlabel_t lp, boolean flipxy) {
 ENTERING("3mkqvtbyq9j8ktzil6t7vakg5","addLabelBB");
-try {
     double width, height;
     final ST_pointf p = new ST_pointf();
     p.___(lp.pos);
@@ -862,9 +760,6 @@ try {
     if (max > bb.UR.y)
 	bb.UR.y = max;
     return bb;
-} finally {
-LEAVING("3mkqvtbyq9j8ktzil6t7vakg5","addLabelBB");
-}
 }
 
 
@@ -876,11 +771,7 @@ LEAVING("3mkqvtbyq9j8ktzil6t7vakg5","addLabelBB");
 @Original(version="2.38.0", path="lib/common/utils.c", name="updateBB", key="bz7kjecium6a7xa39qfobwwnc", definition="void updateBB(graph_t * g, textlabel_t * lp)")
 public static void updateBB(ST_Agraph_s g, ST_textlabel_t lp) {
 ENTERING("bz7kjecium6a7xa39qfobwwnc","updateBB");
-try {
     GD_bb(g).___(addLabelBB(GD_bb(g), lp, GD_flip(g)));
-} finally {
-LEAVING("bz7kjecium6a7xa39qfobwwnc","updateBB");
-}
 }
 
 
@@ -899,7 +790,6 @@ LEAVING("bz7kjecium6a7xa39qfobwwnc","updateBB");
 @Original(version="2.38.0", path="lib/common/utils.c", name="htmlEntityUTF8", key="9yungx7uxqkmzfh2ub6gs9l48", definition="char* htmlEntityUTF8 (char* s, graph_t* g)")
 public static CString htmlEntityUTF8(CString s, ST_Agraph_s g) {
 ENTERING("9yungx7uxqkmzfh2ub6gs9l48","htmlEntityUTF8");
-try {
 if (s!=null) return s.duplicate();
 UNSUPPORTED("1xtgr84lklglr4gz1i1m3t30"); // char* htmlEntityUTF8 (char* s, graph_t* g)
 UNSUPPORTED("erg9i1970wdri39osu8hx2a6e"); // {
@@ -982,9 +872,6 @@ UNSUPPORTED("98aa6ybsfiu5u7r3j6fsv3snz"); //     return ns;
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("9yungx7uxqkmzfh2ub6gs9l48","htmlEntityUTF8");
-}
 }
 
 
@@ -996,7 +883,6 @@ LEAVING("9yungx7uxqkmzfh2ub6gs9l48","htmlEntityUTF8");
 @Original(version="2.38.0", path="lib/common/utils.c", name="edgeType", key="ckavkcnz5rcrqs17lleds1uxu", definition="int edgeType (char* s, int dflt)")
 public static int edgeType(CString s, int dflt) {
 ENTERING("ckavkcnz5rcrqs17lleds1uxu","edgeType");
-try {
 	UNSUPPORTED("h9kzapvoxea4esxgom157wc0"); // int edgeType (char* s, int dflt)
 UNSUPPORTED("erg9i1970wdri39osu8hx2a6e"); // {
 UNSUPPORTED("26e08yupzx95a4pzp1af0t6og"); //     int et;
@@ -1073,9 +959,6 @@ UNSUPPORTED("68yadra75shcc0tia9wr9acr4"); //     return et;
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("ckavkcnz5rcrqs17lleds1uxu","edgeType");
-}
 }
 
 
@@ -1098,7 +981,6 @@ LEAVING("ckavkcnz5rcrqs17lleds1uxu","edgeType");
 @Original(version="2.38.0", path="lib/common/utils.c", name="setEdgeType", key="13cpqbf2ztcjdfz4a6v7nv00u", definition="void setEdgeType (graph_t* g, int dflt)")
 public static void setEdgeType(Globals zz, ST_Agraph_s g, int dflt) {
 ENTERING("13cpqbf2ztcjdfz4a6v7nv00u","setEdgeType");
-try {
     CString s = agget(zz, g, new CString("splines"));
     int et;
     
@@ -1110,9 +992,6 @@ try {
     }
     else et = edgeType (s, dflt);
     GD_flags(g, GD_flags(g) | et);
-} finally {
-LEAVING("13cpqbf2ztcjdfz4a6v7nv00u","setEdgeType");
-}
 }
 
 
@@ -1124,7 +1003,6 @@ LEAVING("13cpqbf2ztcjdfz4a6v7nv00u","setEdgeType");
 @Original(version="2.38.0", path="lib/common/utils.c", name="gv_nodesize", key="80q488y0eqojtsm7osnfydmo5", definition="void gv_nodesize(node_t * n, boolean flip)")
 public static void gv_nodesize(ST_Agnode_s n, boolean flip) {
 ENTERING("80q488y0eqojtsm7osnfydmo5","gv_nodesize");
-try {
     double w;
     
     if (flip) {
@@ -1139,9 +1017,6 @@ try {
         ND_lw(n, w / 2);
         ND_ht(n, INCH2PS(ND_height(n)));
     }
-} finally {
-LEAVING("80q488y0eqojtsm7osnfydmo5","gv_nodesize");
-}
 }
 
 

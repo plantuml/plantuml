@@ -53,7 +53,6 @@ import static gen.lib.label.index__c.RTreeOpen;
 import static gen.lib.label.index__c.RTreeSearch;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -92,13 +91,9 @@ public static CFunction icompare = new CFunctionAbstract("icompare") {
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="icompare", key="5p3ac8qk4gnne5hj1dc21ysi", definition="static int icompare(Dt_t * dt, void * v1, void * v2, Dtdisc_t * disc)")
 public static int icompare(ST_dt_s dt, Object v1, Object v2, ST_dtdisc_s disc) {
 ENTERING("5p3ac8qk4gnne5hj1dc21ysi","icompare");
-try {
 	Integer k1 = (Integer) v1;
 	Integer k2 = (Integer) v2;
     return k1 - k2;
-} finally {
-LEAVING("5p3ac8qk4gnne5hj1dc21ysi","icompare");
-}
 }
 
 
@@ -110,7 +105,6 @@ LEAVING("5p3ac8qk4gnne5hj1dc21ysi","icompare");
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="", key="88mbfm305igsr7cew5qx6yldp", definition="static XLabels_t *xlnew(object_t * objs, int n_objs, 			xlabel_t * lbls, int n_lbls, 			label_params_t * params)")
 public static ST_XLabels_t xlnew(Globals zz, CArray<ST_object_t> objs, int n_objs, CArray<ST_xlabel_t> lbls, int n_lbls, ST_label_params_t params) {
 ENTERING("88mbfm305igsr7cew5qx6yldp","xlnew");
-try {
 ST_XLabels_t xlp;
 xlp = new ST_XLabels_t();
 /* used to load the rtree in hilbert space filling curve order */
@@ -132,9 +126,6 @@ xlp.lbls = lbls;
 xlp.n_lbls = n_lbls;
 xlp.params = params;
 return (ST_XLabels_t) xlp;
-} finally {
-LEAVING("88mbfm305igsr7cew5qx6yldp","xlnew");
-}
 //UNSUPPORTED("98zx7s9vt8t1s5x9l35evcxnz"); //   bad:
 //UNSUPPORTED("66s40csd2ivd8rx4h2ut8oai5"); //     if (xlp->hdx)
 //UNSUPPORTED("8mg8tqxa78f1nfk4jh9drw2n0"); // 	dtclose(xlp->hdx);
@@ -154,12 +145,8 @@ LEAVING("88mbfm305igsr7cew5qx6yldp","xlnew");
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="xlfree", key="apvhod2s1yjb8717rb7gie2kb", definition="static void xlfree(XLabels_t * xlp)")
 public static void xlfree(ST_XLabels_t xlp) {
 ENTERING("apvhod2s1yjb8717rb7gie2kb","xlfree");
-try {
      RTreeClose((ST_RTree) xlp.spdx);
      Memory.free(xlp);
-} finally {
-LEAVING("apvhod2s1yjb8717rb7gie2kb","xlfree");
-}
 }
 
 
@@ -171,7 +158,6 @@ LEAVING("apvhod2s1yjb8717rb7gie2kb","xlfree");
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="floorLog2", key="6lz36gkh8fla3z6f0lxniy368", definition="static int floorLog2(unsigned int n)")
 public static int floorLog2(int n) {
 ENTERING("6lz36gkh8fla3z6f0lxniy368","floorLog2");
-try {
     int pos = 0;
     if (n == 0)
 	return -1;
@@ -195,9 +181,6 @@ try {
 	pos += 1;
     }
     return pos;
-} finally {
-LEAVING("6lz36gkh8fla3z6f0lxniy368","floorLog2");
-}
 }
 
 
@@ -209,13 +192,9 @@ LEAVING("6lz36gkh8fla3z6f0lxniy368","floorLog2");
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="xlhorder", key="uvnzthcpf4xiih05gxie2rx1", definition="unsigned int xlhorder(XLabels_t * xlp)")
 public static int xlhorder(ST_XLabels_t xlp) {
 ENTERING("uvnzthcpf4xiih05gxie2rx1","xlhorder");
-try {
     double maxx = xlp.params.bb.UR.x;
     double maxy = xlp.params.bb.UR.y;
     return floorLog2(maxx > maxy ? (int)maxx : (int)maxy) + 1;
-} finally {
-LEAVING("uvnzthcpf4xiih05gxie2rx1","xlhorder");
-}
 }
 
 
@@ -227,11 +206,7 @@ LEAVING("uvnzthcpf4xiih05gxie2rx1","xlhorder");
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="hd_hil_s_from_xy", key="9lkyvq87bawe3yon7bdwvcjzq", definition="static unsigned int hd_hil_s_from_xy(point p, int n)")
 public static int hd_hil_s_from_xy(ST_point p, int n) {
 ENTERING("9lkyvq87bawe3yon7bdwvcjzq","hd_hil_s_from_xy");
-try {
 	return hd_hil_s_from_xy_((ST_point) p.copy(), n);
-} finally {
-LEAVING("9lkyvq87bawe3yon7bdwvcjzq","hd_hil_s_from_xy");
-}
 }
 private static int hd_hil_s_from_xy_(ST_point p, int n) {
      int i, x = p.x, y = p.y, xi, yi;
@@ -259,7 +234,6 @@ private static int hd_hil_s_from_xy_(ST_point p, int n) {
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="aabbaabb", key="bpkzwylrchx5wta1qhytfgbtr", definition="static double aabbaabb(Rect_t * r, Rect_t * s)")
 public static double aabbaabb(ST_Rect_t r, ST_Rect_t s) {
 ENTERING("bpkzwylrchx5wta1qhytfgbtr","aabbaabb");
-try {
      /* per dimension if( max < omin || min > omax) */
      double iminx, iminy, imaxx, imaxy;
      if (r.boundary[2] < s.boundary[0] || r.boundary[0] > s.boundary[2])
@@ -280,9 +254,6 @@ try {
      imaxy =
  	r.boundary[3] < s.boundary[3] ? r.boundary[3] : s.boundary[3];
      return (imaxx - iminx) * (imaxy - iminy);
-} finally {
-LEAVING("bpkzwylrchx5wta1qhytfgbtr","aabbaabb");
-}
 }
 
 
@@ -294,7 +265,6 @@ LEAVING("bpkzwylrchx5wta1qhytfgbtr","aabbaabb");
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="lblenclosing", key="2g71cq6f8w5jbmbnn2x9y5qfq", definition="static int lblenclosing(object_t * objp, object_t * objp1)")
 public static boolean lblenclosing(ST_object_t objp, ST_object_t objp1) {
 ENTERING("2g71cq6f8w5jbmbnn2x9y5qfq","lblenclosing");
-try {
 	CArray<ST_xlabel_t> xlp = objp.lbl;
 //   assert(objp1->sz.x == 0 && objp1->sz.y == 0);
    if((xlp) == null) return false;
@@ -307,9 +277,6 @@ try {
 //   UNSUPPORTED("epx7s3oiw75fuioasz208w1k1"); // 	 objp1->pos.y > xlp->pos.y &&
 //   UNSUPPORTED("29g3tye8vebllnv9b91xyntzi"); // 	 objp1->pos.y < (xlp->pos.y + xlp->sz.y);
 //   UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
-} finally {
-LEAVING("2g71cq6f8w5jbmbnn2x9y5qfq","lblenclosing");
-}
 }
 
 
@@ -322,14 +289,10 @@ LEAVING("2g71cq6f8w5jbmbnn2x9y5qfq","lblenclosing");
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="objp2rect", key="dq1wkb4oxshdggv6cwtgas6m", definition="static void objp2rect(object_t * op, Rect_t * r)")
 public static void objp2rect(ST_object_t op, ST_Rect_t r) {
 ENTERING("dq1wkb4oxshdggv6cwtgas6m","objp2rect");
-try {
 	r.boundary[0]=((int)op.pos.x);
 	r.boundary[1]=((int)op.pos.y);
 	r.boundary[2]=((int)(op.pos.x+op.sz.x));
 	r.boundary[3]=((int)(op.pos.y+op.sz.y));
-} finally {
-LEAVING("dq1wkb4oxshdggv6cwtgas6m","objp2rect");
-}
 }
 
 
@@ -341,15 +304,11 @@ LEAVING("dq1wkb4oxshdggv6cwtgas6m","objp2rect");
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="objplp2rect", key="71b5ttp3xs7lo9fqgb7ypyqgx", definition="static void objplp2rect(object_t * objp, Rect_t * r)")
 public static void objplp2rect(ST_object_t objp, ST_Rect_t r) {
 ENTERING("71b5ttp3xs7lo9fqgb7ypyqgx","objplp2rect");
-try {
 	CArray<ST_xlabel_t> lp = objp.lbl;
     r.boundary[0]=((int)lp.get__(0).pos.x);
     r.boundary[1]=((int)lp.get__(0).pos.y);
     r.boundary[2]=((int)(lp.get__(0).pos.x+lp.get__(0).sz.x));
     r.boundary[3]=((int)(lp.get__(0).pos.y+lp.get__(0).sz.y));
-} finally {
-LEAVING("71b5ttp3xs7lo9fqgb7ypyqgx","objplp2rect");
-}
 }
 
 
@@ -361,7 +320,6 @@ LEAVING("71b5ttp3xs7lo9fqgb7ypyqgx","objplp2rect");
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="objplpmks", key="ksqjbiie0e6vvaeawdxriie5", definition="static Rect_t objplpmks(XLabels_t * xlp, object_t * objp)")
 public static ST_Rect_t objplpmks(ST_XLabels_t xlp, ST_object_t objp) {
 ENTERING("ksqjbiie0e6vvaeawdxriie5","objplpmks");
-try {
      final ST_Rect_t rect = new ST_Rect_t();
      final ST_pointf p = new ST_pointf();
      p.x = 0;
@@ -375,9 +333,6 @@ try {
      rect.boundary[3]=((int) Math.ceil(objp.pos.y + objp.sz.y + p.y));
      //     assert(rect.boundary[3] < INT_MAX);
      return rect;
-} finally {
-LEAVING("ksqjbiie0e6vvaeawdxriie5","objplpmks");
-}
 }
 
 
@@ -389,7 +344,6 @@ LEAVING("ksqjbiie0e6vvaeawdxriie5","objplpmks");
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="getintrsxi", key="calnhom3s9dqvvi6crrz3h2wp", definition="static int getintrsxi(XLabels_t * xlp, object_t * op, object_t * cp)")
 public static int getintrsxi(ST_XLabels_t xlp, ST_object_t  op, ST_object_t cp) {
 ENTERING("calnhom3s9dqvvi6crrz3h2wp","getintrsxi");
-try {
      int i = -1;
      CArray<ST_xlabel_t> lp = op.lbl, clp = cp.lbl;
      assert(lp != clp);
@@ -420,9 +374,6 @@ UNSUPPORTED("ahwo5hst5k1gyq20ve63ahe81"); //     return i;
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("calnhom3s9dqvvi6crrz3h2wp","getintrsxi");
-}
 }
 
 
@@ -434,7 +385,6 @@ LEAVING("calnhom3s9dqvvi6crrz3h2wp","getintrsxi");
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="recordointrsx", key="52awwxu810dg9a2pjq45aomam", definition="static double recordointrsx(XLabels_t * xlp, object_t * op, object_t * cp, Rect_t * rp, 	      double a, object_t * intrsx[9])")
 public static double recordointrsx(ST_XLabels_t xlp, ST_object_t op, ST_object_t cp, ST_Rect_t rp, double a, ST_object_t[] intrsx) {
 ENTERING("52awwxu810dg9a2pjq45aomam","recordointrsx");
-try {
      int i = getintrsxi(xlp, op, cp);
      if (i < 0)
  	i = 5;
@@ -461,9 +411,6 @@ try {
      }
      intrsx[i] = cp;
      return a;
-} finally {
-LEAVING("52awwxu810dg9a2pjq45aomam","recordointrsx");
-}
 }
 
 
@@ -475,7 +422,6 @@ LEAVING("52awwxu810dg9a2pjq45aomam","recordointrsx");
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="recordlintrsx", key="2umrncgkunxoyeuc8i9hd5pwa", definition="static double recordlintrsx(XLabels_t * xlp, object_t * op, object_t * cp, Rect_t * rp, 	      double a, object_t * intrsx[9])")
 public static double recordlintrsx(ST_XLabels_t xlp, ST_object_t op, ST_object_t cp, ST_Rect_t rp, double a, ST_object_t intrsx[]) {
 ENTERING("2umrncgkunxoyeuc8i9hd5pwa","recordlintrsx");
-try {
      int i = getintrsxi(xlp, op, cp);
      if (i < 0)
  	i = 5;
@@ -502,9 +448,6 @@ try {
      }
   	intrsx[i] = cp;
   	return a;
-} finally {
-LEAVING("2umrncgkunxoyeuc8i9hd5pwa","recordlintrsx");
-}
 }
 
 
@@ -517,11 +460,7 @@ LEAVING("2umrncgkunxoyeuc8i9hd5pwa","recordlintrsx");
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="xlintersections", key="2td62i5hus8obwt8j1lo3ddj9", definition="static BestPos_t xlintersections(XLabels_t * xlp, object_t * objp, object_t * intrsx[9])")
 public static ST_BestPos_t xlintersections(ST_XLabels_t xlp, ST_object_t objp, ST_object_t intrsx[]) {
 ENTERING("2td62i5hus8obwt8j1lo3ddj9","xlintersections");
-try {
 	return (ST_BestPos_t) xlintersections_(xlp, objp, intrsx).copy();
-} finally {
-LEAVING("2td62i5hus8obwt8j1lo3ddj9","xlintersections");
-}
 }
 
 private static ST_BestPos_t xlintersections_(ST_XLabels_t xlp, ST_object_t objp, ST_object_t intrsx[]) {
@@ -592,11 +531,7 @@ private static ST_BestPos_t xlintersections_(ST_XLabels_t xlp, ST_object_t objp,
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="xladjust", key="8rxvucqsqnqej6h8p1osfnk4b", definition="static BestPos_t xladjust(XLabels_t * xlp, object_t * objp)")
 public static ST_BestPos_t xladjust(ST_XLabels_t xlp, ST_object_t objp) {
 ENTERING("8rxvucqsqnqej6h8p1osfnk4b","xladjust");
-try {
 	return (ST_BestPos_t) xladjust_(xlp, objp).copy();	
-} finally {
-LEAVING("8rxvucqsqnqej6h8p1osfnk4b","xladjust");
-}
 }
 private static ST_BestPos_t xladjust_(ST_XLabels_t xlp, ST_object_t objp) {
 	CArray<ST_xlabel_t> lp = objp.lbl; // ST_xlabel_t
@@ -739,7 +674,6 @@ UNSUPPORTED("6t98dcecgbvbvtpycwiq2ynnj"); // 	    }
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="xlhdxload", key="e29g2hwlogx0zchsnvi464c7t", definition="static int xlhdxload(XLabels_t * xlp)")
 public static int xlhdxload(Globals zz, ST_XLabels_t xlp) {
 ENTERING("e29g2hwlogx0zchsnvi464c7t","xlhdxload");
-try {
      int i;
      int order = xlhorder(xlp);
       for (i = 0; i < xlp.n_objs; i++) {
@@ -760,9 +694,6 @@ try {
  	    return -1;
      }
      return 0;
-} finally {
-LEAVING("e29g2hwlogx0zchsnvi464c7t","xlhdxload");
-}
 }
 
 
@@ -774,7 +705,6 @@ LEAVING("e29g2hwlogx0zchsnvi464c7t","xlhdxload");
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="xlhdxunload", key="26qpvnyd6tmdut8i2wo4itza3", definition="static void xlhdxunload(XLabels_t * xlp)")
 public static void xlhdxunload(ST_XLabels_t xlp) {
 ENTERING("26qpvnyd6tmdut8i2wo4itza3","xlhdxunload");
-try {
 //UNSUPPORTED("4bsnj74f63qe288s6be1xmrzw"); // static void xlhdxunload(XLabels_t * xlp)
 //UNSUPPORTED("erg9i1970wdri39osu8hx2a6e"); // {
 //UNSUPPORTED("9sqtid8yyo2ws8avf33utdebf"); //   int size=dtsize(xlp->hdx), freed=0;
@@ -789,9 +719,6 @@ try {
 //UNSUPPORTED("7ijd6pszsxnoopppf6xwo8wdl"); //   }
 //UNSUPPORTED("bifp41eoqo8l51crrab087z21"); //   assert(size==freed);
 //UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
-} finally {
-LEAVING("26qpvnyd6tmdut8i2wo4itza3","xlhdxunload");
-}
 }
 
 
@@ -803,7 +730,6 @@ LEAVING("26qpvnyd6tmdut8i2wo4itza3","xlhdxunload");
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="xlspdxload", key="3wrxwwd3y5ts0ekr32o8vhuvv", definition="static int xlspdxload(XLabels_t * xlp)")
 public static int xlspdxload(Globals zz, ST_XLabels_t xlp) {
 ENTERING("3wrxwwd3y5ts0ekr32o8vhuvv","xlspdxload");
-try {
      ST_HDict_t op=null;
      for (op = (ST_HDict_t) xlp.hdx.searchf.exeSearch(zz, xlp.hdx, null, 0000200); op!=null;
     		 op = (ST_HDict_t) xlp.hdx.searchf.exeSearch(zz, xlp.hdx, op, 0000010)) {
@@ -817,9 +743,6 @@ try {
 		xlp.spdx.root = tmp[0];
      }
      return 0;
-} finally {
-LEAVING("3wrxwwd3y5ts0ekr32o8vhuvv","xlspdxload");
-}
 }
 
 
@@ -831,7 +754,6 @@ LEAVING("3wrxwwd3y5ts0ekr32o8vhuvv","xlspdxload");
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="xlinitialize", key="6d3fqrllm55toeo3wscwvv4ty", definition="static int xlinitialize(XLabels_t * xlp)")
 public static int xlinitialize(Globals zz, ST_XLabels_t xlp) {
 ENTERING("6d3fqrllm55toeo3wscwvv4ty","xlinitialize");
-try {
      int r=0;
      if ((r = xlhdxload(zz, xlp)) < 0)
  	return r;
@@ -839,9 +761,6 @@ try {
  	return r;
      xlhdxunload(xlp);
      return dtclose(zz, (ST_dt_s) xlp.hdx);
-} finally {
-LEAVING("6d3fqrllm55toeo3wscwvv4ty","xlinitialize");
-}
 }
 
 
@@ -853,7 +772,6 @@ LEAVING("6d3fqrllm55toeo3wscwvv4ty","xlinitialize");
 @Original(version="2.38.0", path="lib/label/xlabels.c", name="placeLabels", key="brqgbskh3z4ah8infjompibvu", definition="int placeLabels(object_t * objs, int n_objs, 	    xlabel_t * lbls, int n_lbls, label_params_t * params)")
 public static int placeLabels(Globals zz, CArray<ST_object_t> objs, int n_objs, CArray<ST_xlabel_t> lbls, int n_lbls, ST_label_params_t params) {
 ENTERING("brqgbskh3z4ah8infjompibvu","placeLabels");
-try {
 int r, i;
 final ST_BestPos_t bp = new ST_BestPos_t();
 ST_XLabels_t xlp = xlnew(zz, objs, n_objs, lbls, n_lbls, params);
@@ -895,9 +813,6 @@ ST_XLabels_t xlp = xlnew(zz, objs, n_objs, lbls, n_lbls, params);
      }
      xlfree(xlp);
      return r;
-} finally {
-LEAVING("brqgbskh3z4ah8infjompibvu","placeLabels");
-}
 }
 
 

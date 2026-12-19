@@ -109,7 +109,6 @@ import static smetana.core.Macro.NORMAL;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.Macro.VIRTUAL;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.HasND_Rank;
 import gen.annotation.Original;
@@ -133,16 +132,12 @@ public class cluster__c {
 @Original(version="2.38.0", path="lib/dotgen/cluster.c", name="map_interclust_node", key="8bd317q0mykfu6wpr3e4cxmh2", definition="static node_t* map_interclust_node(node_t * n)")
 public static ST_Agnode_s map_interclust_node(ST_Agnode_s n) {
 ENTERING("8bd317q0mykfu6wpr3e4cxmh2","map_interclust_node");
-try {
     ST_Agnode_s rv;
     if ((ND_clust(n) == null) || (  GD_expanded(ND_clust(n))) )
 	rv = n;
     else
 	rv = GD_rankleader(ND_clust(n)).get_(ND_rank(n));
     return rv;
-} finally {
-LEAVING("8bd317q0mykfu6wpr3e4cxmh2","map_interclust_node");
-}
 }
 
 
@@ -153,7 +148,6 @@ LEAVING("8bd317q0mykfu6wpr3e4cxmh2","map_interclust_node");
 @Original(version="2.38.0", path="lib/dotgen/cluster.c", name="make_slots", key="5ib4nnt2ah5fdd22zs0xds29r", definition="static void  make_slots(graph_t * root, int r, int pos, int d)")
 public static void make_slots(ST_Agraph_s root, int r, int pos, int d) {
 ENTERING("5ib4nnt2ah5fdd22zs0xds29r","make_slots");
-try {
     int i;
     ST_Agnode_s v;
     CArrayOfStar<ST_Agnode_s> vlist;
@@ -177,9 +171,6 @@ try {
 	    vlist.set_(i, null);
     }
     GD_rank(root).get__(r).n = GD_rank(root).get__(r).n + d - 1;
-} finally {
-LEAVING("5ib4nnt2ah5fdd22zs0xds29r","make_slots");
-}
 }
 
 
@@ -192,7 +183,6 @@ LEAVING("5ib4nnt2ah5fdd22zs0xds29r","make_slots");
 @Original(version="2.38.0", path="lib/dotgen/cluster.c", name="clone_vn", key="d4mwxesl56uh9dyttg9cjlq70", definition="static node_t*  clone_vn(graph_t * g, node_t * vn)")
 public static ST_Agnode_s clone_vn(ST_Agraph_s g, ST_Agnode_s vn) {
 ENTERING("d4mwxesl56uh9dyttg9cjlq70","clone_vn");
-try {
     ST_Agnode_s rv;
     int r;
     r = ND_rank(vn);
@@ -206,9 +196,6 @@ UNSUPPORTED("v7vqc9l7ge2bfdwnw11z7rzi"); //     return rv;
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("d4mwxesl56uh9dyttg9cjlq70","clone_vn");
-}
 }
 
 
@@ -220,7 +207,6 @@ LEAVING("d4mwxesl56uh9dyttg9cjlq70","clone_vn");
 @Original(version="2.38.0", path="lib/dotgen/cluster.c", name="map_path", key="6o86r59v2ujlxqcw7761y6o5b", definition="static void  map_path(node_t * from, node_t * to, edge_t * orig, edge_t * ve, int type)")
 public static void map_path(ST_Agnode_s from, ST_Agnode_s to, ST_Agedge_s orig, ST_Agedge_s ve, int type) {
 ENTERING("6o86r59v2ujlxqcw7761y6o5b","map_path");
-try {
     int r;
     ST_Agnode_s u, v;
     ST_Agedge_s e;
@@ -285,9 +271,6 @@ try {
 	    }
 	}
     }
-} finally {
-LEAVING("6o86r59v2ujlxqcw7761y6o5b","map_path");
-}
 }
 
 
@@ -299,7 +282,6 @@ LEAVING("6o86r59v2ujlxqcw7761y6o5b","map_path");
 @Original(version="2.38.0", path="lib/dotgen/cluster.c", name="make_interclust_chain", key="69xbflgja0gvrsl5xcv7o7dia", definition="static void  make_interclust_chain(graph_t * g, node_t * from, node_t * to, edge_t * orig)")
 public static void make_interclust_chain(ST_Agraph_s g, ST_Agnode_s from, ST_Agnode_s to, ST_Agedge_s orig) {
 ENTERING("69xbflgja0gvrsl5xcv7o7dia","make_interclust_chain");
-try {
     int newtype;
     ST_Agnode_s u, v;
     u = map_interclust_node(from);
@@ -309,9 +291,6 @@ try {
     else
 	newtype = 5;
     map_path(u, v, orig, ED_to_virt(orig), newtype);
-} finally {
-LEAVING("69xbflgja0gvrsl5xcv7o7dia","make_interclust_chain");
-}
 }
 
 
@@ -326,7 +305,6 @@ LEAVING("69xbflgja0gvrsl5xcv7o7dia","make_interclust_chain");
 @Original(version="2.38.0", path="lib/dotgen/cluster.c", name="interclexp", key="6g2m2y44x66lajznvnon2gubv", definition="void interclexp(graph_t * subg)")
 public static void interclexp(Globals zz, ST_Agraph_s subg) {
 ENTERING("6g2m2y44x66lajznvnon2gubv","interclexp");
-try {
     ST_Agraph_s g;
     ST_Agnode_s n;
     ST_Agedge_s e, prev, next;
@@ -388,9 +366,6 @@ I think that make_interclust_chain should create call other_edge(e) anyway
 	    }
 	}
     }
-} finally {
-LEAVING("6g2m2y44x66lajznvnon2gubv","interclexp");
-}
 }
 
 
@@ -401,7 +376,6 @@ LEAVING("6g2m2y44x66lajznvnon2gubv","interclexp");
 @Original(version="2.38.0", path="lib/dotgen/cluster.c", name="merge_ranks", key="85nhs7tnmwunw0fsjj1kxao7l", definition="static void  merge_ranks(graph_t * subg)")
 public static void merge_ranks(ST_Agraph_s subg) {
 ENTERING("85nhs7tnmwunw0fsjj1kxao7l","merge_ranks");
-try {
     int i, d, r, pos, ipos;
     ST_Agnode_s v;
     ST_Agraph_s root;
@@ -430,9 +404,6 @@ try {
     if (r < GD_maxrank(root))
 	GD_rank(root).get__(r).valid = 0;
     GD_expanded(subg, true);
-} finally {
-LEAVING("85nhs7tnmwunw0fsjj1kxao7l","merge_ranks");
-}
 }
 
 
@@ -442,7 +413,6 @@ LEAVING("85nhs7tnmwunw0fsjj1kxao7l","merge_ranks");
 @Original(version="2.38.0", path="lib/dotgen/cluster.c", name="remove_rankleaders", key="c9p7dm16i13qktnh95os0sv58", definition="static void  remove_rankleaders(graph_t * g)")
 public static void remove_rankleaders(ST_Agraph_s g) {
 ENTERING("c9p7dm16i13qktnh95os0sv58","remove_rankleaders");
-try {
     int r;
     ST_Agnode_s v;
     ST_Agedge_s e;
@@ -458,9 +428,6 @@ try {
 	delete_fast_node(dot_root(g), v);
 	GD_rankleader(g).set_(r, null);
     }
-} finally {
-LEAVING("c9p7dm16i13qktnh95os0sv58","remove_rankleaders");
-}
 }
 
 
@@ -471,7 +438,6 @@ LEAVING("c9p7dm16i13qktnh95os0sv58","remove_rankleaders");
 @Original(version="2.38.0", path="lib/dotgen/cluster.c", name="expand_cluster", key="ecrplg8hsyl484f9kxc5xp0go", definition="void expand_cluster(graph_t * subg)")
 public static void expand_cluster(Globals zz, ST_Agraph_s subg) {
 ENTERING("ecrplg8hsyl484f9kxc5xp0go","expand_cluster");
-try {
     /* build internal structure of the cluster */
     class2(zz, subg);
     GD_comp(subg).size = 1;
@@ -483,9 +449,6 @@ try {
     /* build external structure of the cluster */
     interclexp(zz, subg);
     remove_rankleaders(subg);
-} finally {
-LEAVING("ecrplg8hsyl484f9kxc5xp0go","expand_cluster");
-}
 }
 
 
@@ -495,7 +458,6 @@ LEAVING("ecrplg8hsyl484f9kxc5xp0go","expand_cluster");
 @Original(version="2.38.0", path="lib/dotgen/cluster.c", name="mark_clusters", key="cxuirggihlap2iv2khmb1w5l5", definition="void mark_clusters(graph_t * g)")
 public static void mark_clusters(Globals zz, ST_Agraph_s g) {
 ENTERING("cxuirggihlap2iv2khmb1w5l5","mark_clusters");
-try {
     int c;
     ST_Agnode_s n, nn=null, vn;
     ST_Agedge_s orig, e;
@@ -539,9 +501,6 @@ try {
 	    }
 	}
     }
-} finally {
-LEAVING("cxuirggihlap2iv2khmb1w5l5","mark_clusters");
-}
 }
 
 
@@ -552,7 +511,6 @@ LEAVING("cxuirggihlap2iv2khmb1w5l5","mark_clusters");
 @Original(version="2.38.0", path="lib/dotgen/cluster.c", name="build_skeleton", key="bwrw5u0gi2rgah1cn9h0glpse", definition="void build_skeleton(graph_t * g, graph_t * subg)")
 public static void build_skeleton(Globals zz, ST_Agraph_s g, ST_Agraph_s subg) {
 ENTERING("bwrw5u0gi2rgah1cn9h0glpse","build_skeleton");
-try {
     int r;
     ST_Agnode_s v, prev, rl;
     ST_Agedge_s e;
@@ -588,9 +546,6 @@ try {
 	if (ND_UF_size(rl) > 1)
 	    ND_UF_size(rl, ND_UF_size(rl)-1);
     }
-} finally {
-LEAVING("bwrw5u0gi2rgah1cn9h0glpse","build_skeleton");
-}
 }
 
 
@@ -600,7 +555,6 @@ LEAVING("bwrw5u0gi2rgah1cn9h0glpse","build_skeleton");
 @Original(version="2.38.0", path="lib/dotgen/cluster.c", name="install_cluster", key="75yt3xwcwnxipi827t1r8zcmn", definition="void install_cluster(graph_t * g, node_t * n, int pass, nodequeue * q)")
 public static void install_cluster(Globals zz, ST_Agraph_s g, ST_Agnode_s n, int pass, ST_nodequeue q) {
 ENTERING("75yt3xwcwnxipi827t1r8zcmn","install_cluster");
-try {
     int r;
     ST_Agraph_s clust;
     clust = ND_clust(n);
@@ -612,9 +566,6 @@ try {
 	    enqueue_neighbors(q, GD_rankleader(clust).get_(r), pass);
 	GD_installed(clust, pass + 1);
     }
-} finally {
-LEAVING("75yt3xwcwnxipi827t1r8zcmn","install_cluster");
-}
 }
 
 
@@ -624,7 +575,6 @@ LEAVING("75yt3xwcwnxipi827t1r8zcmn","install_cluster");
 @Original(version="2.38.0", path="lib/dotgen/cluster.c", name="mark_lowclusters", key="4muksvb3ec03mt6cvaqpb5c7a", definition="void mark_lowclusters(Agraph_t * root)")
 public static void mark_lowclusters(Globals zz, ST_Agraph_s root) {
 ENTERING("4muksvb3ec03mt6cvaqpb5c7a","mark_lowclusters");
-try {
     ST_Agnode_s n, vn;
     ST_Agedge_s orig, e;
     
@@ -644,9 +594,6 @@ try {
     
     /* do the recursion */
     mark_lowcluster_basic(zz, root);
-} finally {
-LEAVING("4muksvb3ec03mt6cvaqpb5c7a","mark_lowclusters");
-}
 }
 
 
@@ -656,7 +603,6 @@ LEAVING("4muksvb3ec03mt6cvaqpb5c7a","mark_lowclusters");
 @Original(version="2.38.0", path="lib/dotgen/cluster.c", name="mark_lowcluster_basic", key="48j6fdymvkcgeh4wde060ctac", definition="static void mark_lowcluster_basic(Agraph_t * g)")
 public static void mark_lowcluster_basic(Globals zz, ST_Agraph_s g) {
 ENTERING("48j6fdymvkcgeh4wde060ctac","mark_lowcluster_basic");
-try {
     ST_Agraph_s clust;
     ST_Agnode_s n, vn;
     ST_Agedge_s orig, e;
@@ -680,9 +626,6 @@ try {
 	    }
 	}
     }
-} finally {
-LEAVING("48j6fdymvkcgeh4wde060ctac","mark_lowcluster_basic");
-}
 }
 
 

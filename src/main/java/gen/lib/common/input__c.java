@@ -103,7 +103,6 @@ import static smetana.core.Macro.agfindgraphattr;
 import static smetana.core.Macro.agfindnodeattr;
 import static smetana.core.Macro.streq;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -127,7 +126,6 @@ public class input__c {
 @Original(version="2.38.0", path="lib/common/input.c", name="getdoubles2ptf", key="72no6ayfvjinlnupyn5jlmayg", definition="static boolean getdoubles2ptf(graph_t * g, char *name, pointf * result)")
 public static boolean getdoubles2ptf(Globals zz, ST_Agraph_s g, CString name, ST_pointf result) {
 ENTERING("72no6ayfvjinlnupyn5jlmayg","getdoubles2ptf");
-try {
     CString p;
     int i;
     double xf, yf;
@@ -151,9 +149,6 @@ UNSUPPORTED("6t98dcecgbvbvtpycwiq2ynnj"); // 	    }
 UNSUPPORTED("flupwh3kosf3fkhkxllllt1"); // 	}
     }
     return rv;
-} finally {
-LEAVING("72no6ayfvjinlnupyn5jlmayg","getdoubles2ptf");
-}
 }
 
 
@@ -163,11 +158,7 @@ LEAVING("72no6ayfvjinlnupyn5jlmayg","getdoubles2ptf");
 @Original(version="2.38.0", path="lib/common/input.c", name="findCharset", key="9t08dr2ks9qz1pyfz99awla6x", definition="static int findCharset (graph_t * g)")
 public static int findCharset(ST_Agraph_s g) {
 ENTERING("9t08dr2ks9qz1pyfz99awla6x","findCharset");
-try {
 	return 0;
-} finally {
-LEAVING("9t08dr2ks9qz1pyfz99awla6x","findCharset");
-}
 }
 
 
@@ -179,7 +170,6 @@ LEAVING("9t08dr2ks9qz1pyfz99awla6x","findCharset");
 @Original(version="2.38.0", path="lib/common/input.c", name="setRatio", key="3bnmjpvynh1j9oh2p2vi0vh2m", definition="static void setRatio(graph_t * g)")
 public static void setRatio(Globals zz, ST_Agraph_s g) {
 ENTERING("3bnmjpvynh1j9oh2p2vi0vh2m","setRatio");
-try {
     CString p;
     char c;
     double ratio;
@@ -211,9 +201,6 @@ UNSUPPORTED("ai3czg6gaaxspsmndknpyvuiu"); // 	    break;
 UNSUPPORTED("flupwh3kosf3fkhkxllllt1"); // 	}
 UNSUPPORTED("dvgyxsnyeqqnyzq696k3vskib"); //     }
     }
-} finally {
-LEAVING("3bnmjpvynh1j9oh2p2vi0vh2m","setRatio");
-}
 }
 
 
@@ -228,7 +215,6 @@ static int fontnamecodes[] = {EN_fontname_kind.NATIVEFONTS.ordinal(), EN_fontnam
 @Original(version="2.38.0", path="lib/common/input.c", name="graph_init", key="8gzdr3oil2d0e2o7m84wsszfg", definition="void graph_init(graph_t * g, boolean use_rankdir)")
 public static void graph_init(Globals zz, ST_Agraph_s g, boolean use_rankdir) {
 ENTERING("8gzdr3oil2d0e2o7m84wsszfg","graph_init");
-try {
     CString p;
     double xf;
     int rankdir;
@@ -413,9 +399,6 @@ UNSUPPORTED("abkxekvux4nramryfw2e8vcru"); // 	putenv(buf);
     
     if ((p = agget(zz, g, new CString("id")))!=null && p.charAt(0)!='\0')
 	GD_drawing(g).id = strdup_and_subst_obj(p, g);
-} finally {
-LEAVING("8gzdr3oil2d0e2o7m84wsszfg","graph_init");
-}
 }
 
 
@@ -432,7 +415,6 @@ LEAVING("8gzdr3oil2d0e2o7m84wsszfg","graph_init");
 @Original(version="2.38.0", path="lib/common/input.c", name="do_graph_label", key="5vks1zdadu5vjinaivs0j2bkb", definition="void do_graph_label(graph_t * sg)")
 public static void do_graph_label(Globals zz, ST_Agraph_s  sg) {
 ENTERING("5vks1zdadu5vjinaivs0j2bkb","do_graph_label");
-try {
     CString str, pos, just;
     int pos_ix;
     
@@ -498,9 +480,6 @@ UNSUPPORTED("evu9w6pw3kkh7z8w7t4rx4qxc"); // 		pos_flag |= 4;
 	    GD_border(sg)[pos_ix].x = dimen.y;
 	    GD_border(sg)[pos_ix].y = dimen.x;	}
     }
-} finally {
-LEAVING("5vks1zdadu5vjinaivs0j2bkb","do_graph_label");
-}
 }
 
 

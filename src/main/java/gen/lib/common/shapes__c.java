@@ -94,7 +94,6 @@ import static smetana.core.Macro.TOP;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.Macro.hypot;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Difficult;
 import gen.annotation.Doc;
@@ -137,7 +136,6 @@ return same_side_w_(p0.copy(), p1.copy(), L0.copy(), L1.copy());
 }
 private static boolean same_side_w_(final ST_pointf p0, final ST_pointf p1, final ST_pointf L0, final ST_pointf L1) {
 ENTERING("eb4jyrh981apg1fy13fczexdl","same_side");
-try {
     boolean s0, s1;
     double a, b, c;
     /* a x + b y = c */
@@ -147,9 +145,6 @@ try {
     s0 = a * p0.x + b * p0.y - c >= 0;
     s1 = a * p1.x + b * p1.y - c >= 0;
     return (s0 == s1);
-} finally {
-LEAVING("eb4jyrh981apg1fy13fczexdl","same_side");
-}
 }
 
 
@@ -158,7 +153,6 @@ LEAVING("eb4jyrh981apg1fy13fczexdl","same_side");
 @Original(version="2.38.0", path="lib/common/shapes.c", name="shapeOf", key="5gahokttzv65lspm84ao1le37", definition="shape_kind shapeOf(node_t * n)")
 public static EN_shape_kind shapeOf(ST_Agnode_s n) {
 ENTERING("5gahokttzv65lspm84ao1le37","shapeOf");
-try {
 	ST_shape_desc sh = (ST_shape_desc) ND_shape(n);
     CFunction ifn; //void (*ifn) (node_t *);
     
@@ -178,9 +172,6 @@ UNSUPPORTED("7if5cqgy6h2m78kwe6gagv7p"); // 	return SH_UNSET;
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("5gahokttzv65lspm84ao1le37","shapeOf");
-}
 }
 
 
@@ -211,7 +202,6 @@ public static CFunction poly_init = new CFunctionAbstract("poly_init") {
 @Original(version="2.38.0", path="lib/common/shapes.c", name="poly_init", key="a11xv6duihbr3d6gkgo2ye2j5", definition="static void poly_init(node_t * n)")
 public static void poly_init(Globals zz, ST_Agnode_s n) {
 ENTERING("a11xv6duihbr3d6gkgo2ye2j5","poly_init");
-try {
     final ST_pointf dimen = new ST_pointf(), min_bb = new ST_pointf(), bb = new ST_pointf();
     final ST_point imagesize = new ST_point();
     final ST_pointf P = new ST_pointf(), Q = new ST_pointf(), R = new ST_pointf();
@@ -623,9 +613,6 @@ UNSUPPORTED("8oouzms2x039fhfcfxm7yc4su"); // 	(((Agnodeinfo_t*)(((Agobj_t*)(n))-
 	ND_height(n, PS2INCH(bb.y));
     }
     ND_shape_info(n, poly);
-} finally {
-LEAVING("a11xv6duihbr3d6gkgo2ye2j5","poly_init");
-}
 }
 
 
@@ -669,7 +656,6 @@ return poly_inside_w_(zz, inside_context, p.copy());
 }
 private static boolean poly_inside_w_(Globals zz, ST_inside_t inside_context, final ST_pointf p) {
 ENTERING("570t4xovyyfqipaikkf63crmk","poly_inside");
-try {
     int i, i1, j;
     boolean s;
     final ST_pointf P = new ST_pointf(), Q = new ST_pointf(), R = new ST_pointf();
@@ -763,9 +749,6 @@ UNSUPPORTED("6t98dcecgbvbvtpycwiq2ynnj"); // 	    }
     /* inside all segments' faces */
     zz.last = i;			/* in case next edge is to same side */
     return true;
-} finally {
-LEAVING("570t4xovyyfqipaikkf63crmk","poly_inside");
-}
 }
 
 
@@ -781,15 +764,11 @@ public static CFunction poly_path = new CFunctionAbstract("poly_path") {
 @Original(version="2.38.0", path="lib/common/shapes.c", name="poly_path", key="5mmuhvq40xadw0g9mzlauyztq", definition="static int poly_path(node_t * n, port * p, int side, boxf rv[], int *kptr)")
 public static int poly_path(ST_Agnode_s n, ST_port p, int side, Object rv, Object kptr) {
 ENTERING("5mmuhvq40xadw0g9mzlauyztq","poly_path");
-try {
     side = 0;
     if (ND_label(n).html && ND_has_port(n)) {
 UNSUPPORTED("67g7bthntnw8syb6zd03ueg84"); // 	side = html_path(n, p, side, rv, kptr);
     }
     return side;
-} finally {
-LEAVING("5mmuhvq40xadw0g9mzlauyztq","poly_path");
-}
 }
 
 
@@ -903,7 +882,6 @@ public static double invflip_angle(double angle, int rankdir) {
 @Original(version="2.38.0", path="lib/common/shapes.c", name="compassPoint", key="54t5x4hsq6ie4hn83dix0fi3g", definition="static pointf compassPoint(inside_t * ictxt, double y, double x)")
 public static ST_pointf compassPoint(Globals zz, ST_inside_t ictxt, double y, double x) {
 ENTERING("54t5x4hsq6ie4hn83dix0fi3g","compassPoint");
-try {
     final CArray<ST_pointf> curve = CArray.<ST_pointf>ALLOC__(4, ZType.ST_pointf); //     pointf curve[4];		/* bezier control points for a straight line */
     ST_Agnode_s n = ictxt.s_n; //     node_t *n = ictxt->s.n;
     ST_Agraph_s g = agraphof(n); //     graph_t* g = agraphof(n);
@@ -921,9 +899,6 @@ try {
     if (rd!=0) //     if (rd)
 	curve.get__(0).___(ccwrotatepf(curve.get__(0), 90 * rd)); // 	curve[0] = ccwrotatepf(curve[0], 90 * rd);
     return curve.get__(0).copy(); //     return curve[0];
-} finally {
-LEAVING("54t5x4hsq6ie4hn83dix0fi3g","compassPoint");
-}
 }
 
 
@@ -1121,12 +1096,7 @@ public static boolean compassPort(Globals zz, ST_Agnode_s n, ST_boxf bp, ST_port
 @Original(version="2.38.0", path="lib/common/shapes.c", name="unrecognized", key="a7copj498to9ai2kxtg728mex", definition="static void unrecognized(node_t * n, char *p)")
 public static void unrecognized(ST_Agnode_s n, CString p) {
 ENTERING("a7copj498to9ai2kxtg728mex","unrecognized");
-try {
 System.err.println("node %s, port %s unrecognized "+p);
-}
-finally {
-LEAVING("a7copj498to9ai2kxtg728mex","unrecognized");
-}
 }
 
 public static CFunction poly_port = new CFunctionAbstract("poly_port") {
@@ -1142,7 +1112,6 @@ return poly_port_w_(zz, n, portname, compass).copy();
 }
 private static ST_port poly_port_w_(Globals zz, ST_Agnode_s n, CString portname, CString compass) {
 ENTERING("5k2b9gfpwm2tj3zmzniuz9azt","poly_port");
-try {
     final ST_port rv= new ST_port();
     ST_boxf bp;
     int sides[] = new int[1];			/* bitmap of which sides the port lies along */
@@ -1175,9 +1144,6 @@ UNSUPPORTED("flupwh3kosf3fkhkxllllt1"); // 	}
     }
 
 return rv;
-} finally {
-LEAVING("5k2b9gfpwm2tj3zmzniuz9azt","poly_port");
-}
 }
 
 
@@ -1441,7 +1407,6 @@ private final static int INPORT = 16;
 @Original(version="2.38.0", path="lib/common/shapes.c", name="", key="7zxlp1fmrq3zt4fprrtesdbg3", definition="static field_t *parse_reclbl(node_t * n, int LR, int flag, char *text)")
 public static ST_field_t parse_reclbl(Globals zz, ST_Agnode_s n, boolean LR, boolean flag, CString text) {
 ENTERING("7zxlp1fmrq3zt4fprrtesdbg3","parse_reclbl");
-try {
     ST_field_t fp;
     ST_field_t rv = new ST_field_t();
     CString tsp, psp=null, hstsp, hspsp=null, sp;
@@ -1598,9 +1563,6 @@ UNSUPPORTED("86nc3qdu6nuyt7u67d0kblb9w"); // 		*tsp++ = *reclblp++;
     rv.n_flds = fi;
     return rv;
 //UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
-} finally {
-LEAVING("7zxlp1fmrq3zt4fprrtesdbg3","poly_init");
-}
 }
 
 
@@ -1617,7 +1579,6 @@ public static ST_pointf size_reclbl(Globals zz, ST_Agnode_s n, ST_field_t f) {
 }
 private static ST_pointf size_reclbl_(Globals zz, ST_Agnode_s n, ST_field_t f) {
 	ENTERING("dwk0rh74bwfd7mky5hg9t1epj","size_reclbl_");
-	try {
     int i;
     CString p;
     double marginx, marginy;
@@ -1664,9 +1625,6 @@ UNSUPPORTED("b12tl2a8tebl71ewuz3jms9jv"); // 		    {((dimen).x += 4*4); ((dimen)
     }
     f.size.___(d);
     return d;
-} finally {
-LEAVING("dwk0rh74bwfd7mky5hg9t1epj","size_reclbl");
-}
 }
 
 
@@ -1682,7 +1640,6 @@ public static void resize_reclbl(ST_field_t f, final ST_pointf sz, boolean nojus
 }
 private static void resize_reclbl_(ST_field_t f, final ST_pointf sz, boolean nojustify_p) {
 ENTERING("blo8etwhtlcsld8ox0vryznfw","resize_reclbl");
-try {
     int i, amt;
     double inc = 0;
     final ST_pointf d = new ST_pointf();
@@ -1713,10 +1670,7 @@ try {
 	    resize_reclbl(sf, newsz, nojustify_p);
 	}
     }
-	} finally {
-		LEAVING("blo8etwhtlcsld8ox0vryznfw","resize_reclbl");
 	}
-}
 
 
 
@@ -1783,7 +1737,6 @@ public static CFunction record_init = new CFunctionAbstract("record_init") {
 @Original(version="2.38.0", path="lib/common/shapes.c", name="record_init", key="h2lcuthzwljbcjwdeidw1jiv", definition="static void record_init(node_t * n)")
 public static void record_init(Globals zz, ST_Agnode_s n) {
 ENTERING("h2lcuthzwljbcjwdeidw1jiv","record_init");
-try {
 	ST_field_t info;
 	final ST_pointf ul = new ST_pointf(), sz = new ST_pointf();
     boolean flip;
@@ -1826,9 +1779,6 @@ UNSUPPORTED("flupwh3kosf3fkhkxllllt1"); // 	}
     ND_height(n, PS2INCH(info.size.y + 1));	/* Kluge!!  +1 to fix rounding diff between layout and rendering 
 						   otherwise we can get -1 coords in output */
     ND_shape_info(n, info);
-} finally {
-LEAVING("h2lcuthzwljbcjwdeidw1jiv","poly_init");
-}
 }
 
 
@@ -1922,7 +1872,6 @@ public static boolean record_inside(ST_inside_t inside_context, ST_pointf p) {
 }
 private static boolean record_inside_(ST_inside_t inside_context, final ST_pointf p) {
 ENTERING("1f7b6eq3csywqv96raw75jqxr","record_inside_");
-try {
     ST_field_t fld0;
     ST_boxf bp = inside_context.s_bp;
     ST_Agnode_s n = inside_context.s_n;
@@ -1935,9 +1884,6 @@ try {
     } else
 	bbox.___(bp);
     return INSIDE(p, bbox);
-} finally {
-LEAVING("1f7b6eq3csywqv96raw75jqxr","record_inside_");
-}
 }
 
 
@@ -2119,7 +2065,6 @@ throw new UnsupportedOperationException();
 @Original(version="2.38.0", path="lib/common/shapes.c", name="", key="bmt148wdf0a7gslm7hmp043jy", definition="shape_desc *bind_shape(char *name, node_t * np)")
 public static ST_shape_desc bind_shape(Globals zz, CString name, ST_Agnode_s np) {
 ENTERING("bmt148wdf0a7gslm7hmp043jy","bind_shape");
-try {
 	ST_shape_desc rv = null;
     CString str;
     
@@ -2138,9 +2083,6 @@ try {
     if (rv == null)
 UNSUPPORTED("7funuix8h6nhe6fqrjsec3kvk"); // 	rv = user_shape(name);
     return rv;
-} finally {
-LEAVING("bmt148wdf0a7gslm7hmp043jy","bind_shape");
-}
 }
 
 
@@ -2438,7 +2380,6 @@ return resolvePort_w_(n, other, oldport).copy();
 }
 private static ST_port resolvePort_w_(ST_Agnode_s n, ST_Agnode_s other, ST_port oldport) {
 ENTERING("ckbg1dyu9jzx7g0c9dbriez7r","resolvePort");
-try {
     final ST_port rv = new ST_port();
     CString compass = closestSide(n, other, oldport);
     /* transfer name pointer; all other necessary fields will be regenerated */
@@ -2446,9 +2387,6 @@ try {
     // No inside context: compassPort does not reach compassPoint, Globals is not needed
     compassPort(null, n, oldport.bp, rv, compass, oldport.side, null);
     return rv;
-} finally {
-LEAVING("ckbg1dyu9jzx7g0c9dbriez7r","resolvePort");
-}
 }
 
 

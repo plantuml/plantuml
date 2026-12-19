@@ -56,7 +56,6 @@ import static smetana.core.Macro.GVRENDER_PLUGIN;
 import static smetana.core.Macro.LAYOUT_USES_RANKDIR;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -88,7 +87,6 @@ static {
 @Original(version="2.38.0", path="lib/gvc/gvlayout.c", name="gvlayout_select", key="2g20jitdi8afuoei8p1mcfg9l", definition="int gvlayout_select(GVC_t * gvc, const char *layout)")
 public static int gvlayout_select(ST_GVC_s gvc, CString layout) {
 ENTERING("2g20jitdi8afuoei8p1mcfg9l","gvlayout_select");
-try {
 	ST_gvplugin_installed_t gvlayout_dot_layout = new ST_gvplugin_installed_t();
 	gvlayout_dot_layout.id = EN_layout_type.LAYOUT_DOT;
 	gvlayout_dot_layout.type = new CString("dot");
@@ -108,9 +106,6 @@ try {
 	return GVRENDER_PLUGIN;  /* FIXME - need better return code */
 //    }
 //    return 999;
-} finally {
-LEAVING("2g20jitdi8afuoei8p1mcfg9l","gvlayout_select");
-}
 }
 
 
@@ -120,7 +115,6 @@ LEAVING("2g20jitdi8afuoei8p1mcfg9l","gvlayout_select");
 @Original(version="2.38.0", path="lib/gvc/gvlayout.c", name="gvLayoutJobs", key="991b7t7n0x8ifkp49zotjs78x", definition="int gvLayoutJobs(GVC_t * gvc, Agraph_t * g)")
 public static int gvLayoutJobs(Globals zz, ST_GVC_s gvc, ST_Agraph_s g) {
 ENTERING("991b7t7n0x8ifkp49zotjs78x","gvLayoutJobs");
-try {
 	ST_gvlayout_engine_s gvle;
     CString p = null;
     int rc;
@@ -160,9 +154,6 @@ UNSUPPORTED("flupwh3kosf3fkhkxllllt1"); // 	}
     }
     gv_fixLocale (0);
     return 0;
-} finally {
-LEAVING("991b7t7n0x8ifkp49zotjs78x","gvLayoutJobs");
-}
 }
 
 

@@ -51,7 +51,6 @@ import static smetana.core.Macro.DT_QUEUE;
 import static smetana.core.Macro.DT_STACK;
 import static smetana.core.Macro.UNFLATTEN;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -68,11 +67,7 @@ public class dtsize__c {
 @Original(version="2.38.0", path="lib/cdt/dtsize.c", name="treecount", key="6j49zum5hqto1t7fyrz8qjv1u", definition="static int treecount(register Dtlink_t* e)")
 public static int treecount(ST_dtlink_s e) {
 ENTERING("6j49zum5hqto1t7fyrz8qjv1u","treecount");
-try {
 	return e!=null ? treecount(e._left) + treecount(e.right) + 1 : 0;
-} finally {
-LEAVING("6j49zum5hqto1t7fyrz8qjv1u","treecount");
-}
 }
 
 
@@ -82,7 +77,6 @@ LEAVING("6j49zum5hqto1t7fyrz8qjv1u","treecount");
 @Original(version="2.38.0", path="lib/cdt/dtsize.c", name="dtsize", key="bci0ea1fa7egf4aads6gdgvsq", definition="int dtsize(Dt_t* dt)")
 public static int dtsize_(ST_dt_s dt) {
 ENTERING("bci0ea1fa7egf4aads6gdgvsq","dtsize_");
-try {
 	ST_dtlink_s	t;
 	int		size;
 
@@ -100,9 +94,6 @@ try {
 	}
 	return dt.data.size;
 
-} finally {
-LEAVING("bci0ea1fa7egf4aads6gdgvsq","dtsize_");
-}
 }
 
 

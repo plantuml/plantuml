@@ -62,7 +62,6 @@ import static smetana.core.Macro.AGRAPH;
 import static smetana.core.Macro.AGSEQ;
 import static smetana.core.Macro.AGTYPE;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Difficult;
 import gen.annotation.Original;
@@ -96,7 +95,6 @@ public class graph__c {
 @Original(version="2.38.0", path="lib/cgraph/graph.c", name="", key="bb2bu9iyqx0u6xx44l282vmch", definition="static Agclos_t *agclos(Agdisc_t * proto)")
 public static ST_Agclos_s agclos(Globals zz, ST_Agdisc_s proto) {
 ENTERING("bb2bu9iyqx0u6xx44l282vmch","agclos");
-try {
 	ST_Agmemdisc_s memdisc;
 		__ptr__  memclosure;
 		ST_Agclos_s rv;
@@ -111,9 +109,6 @@ try {
 		// rv.disc.io = ((proto != null && proto.getPtr("io") != null) ? proto.getPtr("io") : Z.z().AgIoDisc));
 		rv.callbacks_enabled = (true);
 		return rv;
-} finally {
-LEAVING("bb2bu9iyqx0u6xx44l282vmch","agclos");
-}
 }
 
 
@@ -129,7 +124,6 @@ return agopen_w_(zz, name, (ST_Agdesc_s) desc.copy(), arg_disc);
 }
 private static ST_Agraph_s agopen_w_(Globals zz, CString name, final ST_Agdesc_s desc, ST_Agdisc_s arg_disc) {
 ENTERING("d5yqn56yii8cdoahswt4n6bug","agopen");
-try {
 		ST_Agraph_s g;
 		ST_Agclos_s clos;
 		int gid[] = new int[1];
@@ -147,9 +141,6 @@ try {
 		g = agopen1(zz, g);
 		agregister(zz, g, AGRAPH, g);
 		return g;
-} finally {
-LEAVING("d5yqn56yii8cdoahswt4n6bug","agopen");
-}
 }
 
 
@@ -161,7 +152,6 @@ LEAVING("d5yqn56yii8cdoahswt4n6bug","agopen");
 @Original(version="2.38.0", path="lib/cgraph/graph.c", name="", key="8jyhwfdfm0a877qfz8cjlb8rk", definition="Agraph_t *agopen1(Agraph_t * g)")
 public static ST_Agraph_s agopen1(Globals zz, ST_Agraph_s g) {
 ENTERING("8jyhwfdfm0a877qfz8cjlb8rk","agopen1");
-try {
     ST_Agraph_s par;
     g.n_seq = agdtopen(zz, g, zz.Ag_subnode_seq_disc, zz.Dttree);
     g.n_id = agdtopen(zz, g, zz.Ag_subnode_id_disc, zz.Dttree);
@@ -177,9 +167,6 @@ try {
 	agraphattr_init(zz, g);
     agmethod_init(g, g);
     return g;
-} finally {
-LEAVING("8jyhwfdfm0a877qfz8cjlb8rk","agopen1");
-}
 }
 
 
@@ -191,14 +178,10 @@ LEAVING("8jyhwfdfm0a877qfz8cjlb8rk","agopen1");
 @Original(version="2.38.0", path="lib/cgraph/graph.c", name="agnextseq", key="axmdmml95l55vlp1vqmh0v5sn", definition="unsigned long agnextseq(Agraph_t * g, int objtype)")
 public static int agnextseq(ST_Agraph_s g, int objtype) {
 ENTERING("axmdmml95l55vlp1vqmh0v5sn","agnextseq");
-try {
 	int tmp = g.clos.seq[objtype];
 	tmp++;
 	g.clos.seq[objtype]=tmp;
 	return tmp;
-} finally {
-LEAVING("axmdmml95l55vlp1vqmh0v5sn","agnextseq");
-}
 }
 
 
@@ -208,11 +191,7 @@ LEAVING("axmdmml95l55vlp1vqmh0v5sn","agnextseq");
 @Original(version="2.38.0", path="lib/cgraph/graph.c", name="agnnodes", key="688euygrkbl10cveflgwalo2n", definition="int agnnodes(Agraph_t * g)")
 public static int agnnodes(ST_Agraph_s g) {
 ENTERING("688euygrkbl10cveflgwalo2n","agnnodes");
-try {
     return dtsize_((ST_dt_s)g.n_id);
-} finally {
-LEAVING("688euygrkbl10cveflgwalo2n","agnnodes");
-}
 }
 
 
@@ -222,16 +201,12 @@ LEAVING("688euygrkbl10cveflgwalo2n","agnnodes");
 @Original(version="2.38.0", path="lib/cgraph/graph.c", name="agnedges", key="8zjne7uv8rfpmbv5t96zhnr4u", definition="int agnedges(Agraph_t * g)")
 public static int agnedges(Globals zz, ST_Agraph_s g) {
 ENTERING("8zjne7uv8rfpmbv5t96zhnr4u","agnedges");
-try {
     ST_Agnode_s n;
     int rv = 0;
     
     for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n))
 	rv += agdegree(zz, g, n, false, true);	/* must use OUT to get self-arcs */
     return rv;
-} finally {
-LEAVING("8zjne7uv8rfpmbv5t96zhnr4u","agnedges");
-}
 }
 
 
@@ -241,11 +216,7 @@ LEAVING("8zjne7uv8rfpmbv5t96zhnr4u","agnedges");
 @Original(version="2.38.0", path="lib/cgraph/graph.c", name="agisdirected", key="blvn1w3v0icnucu5m5xvbrba1", definition="int agisdirected(Agraph_t * g)")
 public static boolean agisdirected(ST_Agraph_s g) {
 ENTERING("blvn1w3v0icnucu5m5xvbrba1","agisdirected");
-try {
     return g.desc.directed!=0;
-} finally {
-LEAVING("blvn1w3v0icnucu5m5xvbrba1","agisdirected");
-}
 }
 
 
@@ -255,11 +226,7 @@ LEAVING("blvn1w3v0icnucu5m5xvbrba1","agisdirected");
 @Original(version="2.38.0", path="lib/cgraph/graph.c", name="agisundirected", key="8thgds4eioot64flko26m8ns0", definition="int agisundirected(Agraph_t * g)")
 public static boolean agisundirected(ST_Agraph_s g) {
 ENTERING("8thgds4eioot64flko26m8ns0","agisundirected");
-try {
     return !agisdirected(g);
-} finally {
-LEAVING("8thgds4eioot64flko26m8ns0","agisundirected");
-}
 }
 
 
@@ -269,11 +236,7 @@ LEAVING("8thgds4eioot64flko26m8ns0","agisundirected");
 @Original(version="2.38.0", path="lib/cgraph/graph.c", name="agisstrict", key="9qgdebmdfrcfjm394bg59a7y5", definition="int agisstrict(Agraph_t * g)")
 public static boolean agisstrict(ST_Agraph_s g) {
 ENTERING("9qgdebmdfrcfjm394bg59a7y5","agisstrict");
-try {
     return g.desc.strict!=0;
-} finally {
-LEAVING("9qgdebmdfrcfjm394bg59a7y5","agisstrict");
-}
 }
 
 
@@ -283,15 +246,11 @@ LEAVING("9qgdebmdfrcfjm394bg59a7y5","agisstrict");
 @Original(version="2.38.0", path="lib/cgraph/graph.c", name="cnt", key="abaldeo2ie6zi60cazxp7rv47", definition="static int cnt(Dict_t * d, Dtlink_t ** set)")
 public static int cnt(ST_dt_s d, CStarStar<ST_dtlink_s> set) {
 ENTERING("abaldeo2ie6zi60cazxp7rv47","cnt");
-try {
 	int rv;
     dtrestore(d, set.star());
     rv = dtsize_(d);
     set.star(dtextract(d));
 	return rv;
-} finally {
-LEAVING("abaldeo2ie6zi60cazxp7rv47","cnt");
-}
 }
 
 
@@ -301,7 +260,6 @@ LEAVING("abaldeo2ie6zi60cazxp7rv47","cnt");
 @Original(version="2.38.0", path="lib/cgraph/graph.c", name="agdegree", key="2bz40qf0qo7pd6er1ut25gthp", definition="int agdegree(Agraph_t * g, Agnode_t * n, int want_in, int want_out)")
 public static int agdegree(Globals zz, ST_Agraph_s g, ST_Agnode_s n, boolean want_in, boolean want_out) {
 ENTERING("2bz40qf0qo7pd6er1ut25gthp","agdegree");
-try {
 	ST_Agsubnode_s sn;
     int rv = 0;
     
@@ -311,9 +269,6 @@ try {
 	if (want_in) rv += cnt(g.e_seq, sn.in_seq_AMP());
     }
 	return rv;
-} finally {
-LEAVING("2bz40qf0qo7pd6er1ut25gthp","agdegree");
-}
 }
 
 
@@ -335,16 +290,12 @@ public static CFunction agraphidcmpf = new CFunctionAbstract("agraphidcmpf") {
 @Original(version="2.38.0", path="lib/cgraph/graph.c", name="agraphidcmpf", key="dhbtfzzp8n5yygqmhmluo9bxl", definition="int agraphidcmpf(Dict_t * d, void *arg0, void *arg1, Dtdisc_t * disc)")
 public static int agraphidcmpf(ST_dt_s d, ST_Agraph_s arg0, ST_Agraph_s arg1, ST_dtdisc_s disc) {
 ENTERING("dhbtfzzp8n5yygqmhmluo9bxl","agraphidcmpf");
-try {
     int v;
     ST_Agraph_s sg0, sg1;
     sg0 = (ST_Agraph_s) arg0;
     sg1 = (ST_Agraph_s) arg1;
     v = (sg0.tag.id - sg1.tag.id);
     return ((v==0)?0:(v<0?-1:1));
-} finally {
-LEAVING("dhbtfzzp8n5yygqmhmluo9bxl","agraphidcmpf");
-}
 }
 
 

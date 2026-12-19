@@ -60,7 +60,6 @@ import static smetana.core.Macro.DIST2;
 import static smetana.core.Macro.ED_conc_opp_flag;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Doc;
 import gen.annotation.Original;
@@ -87,7 +86,6 @@ public class arrows__c {
 @Original(version="2.38.0", path="lib/common/arrows.c", name="", key="3apnay8wumntfkvud64ov7fcf", definition="static char *arrow_match_name_frag(char *name, arrowname_t * arrownames, int *flag)")
 public static CString arrow_match_name_frag(CString name, ST_arrowname_t[] arrownames, int flag[]) {
 ENTERING("3apnay8wumntfkvud64ov7fcf","arrow_match_name_frag");
-try {
     int arrowname;
     int namelen = 0;
     CString rest = name;
@@ -101,9 +99,6 @@ try {
 	}
     }
     return rest;
-} finally {
-LEAVING("3apnay8wumntfkvud64ov7fcf","arrow_match_name_frag");
-}
 }
 
 
@@ -115,7 +110,6 @@ LEAVING("3apnay8wumntfkvud64ov7fcf","arrow_match_name_frag");
 @Original(version="2.38.0", path="lib/common/arrows.c", name="", key="b669zec8aznq4obnil98j5lby", definition="static char *arrow_match_shape(char *name, int *flag)")
 public static CString arrow_match_shape(Globals zz, CString name, int flag[]) {
 ENTERING("b669zec8aznq4obnil98j5lby","arrow_match_shape");
-try {
     CString next=null, rest=null;
     int f[] = new int[] {0};
     rest = arrow_match_name_frag(name, zz.Arrowsynonyms, f);
@@ -130,9 +124,6 @@ try {
 UNSUPPORTED("2mly07gipiope02mgflzcie3e"); // 	f |= 1;
     flag[0] |= f[0];
     return rest;
-} finally {
-LEAVING("b669zec8aznq4obnil98j5lby","arrow_match_shape");
-}
 }
 
 
@@ -148,7 +139,6 @@ private static final int NUMB_OF_ARROW_HEADS = 4;
 @Original(version="2.38.0", path="lib/common/arrows.c", name="arrow_match_name", key="2pveqb5qcgfxcqp410ub942eg", definition="static void arrow_match_name(char *name, int *flag)")
 public static void arrow_match_name(Globals zz, CString name, int flag[]) {
 ENTERING("2pveqb5qcgfxcqp410ub942eg","arrow_match_name");
-try {
     CString rest = name;
     CString next;
     int i; int f[] = new int[] {0};
@@ -169,9 +159,6 @@ try {
 	    flag[0] |= (f[0]);
         // flag[0] |= (f[0] << (i++ * BITS_PER_ARROW));
     }
-} finally {
-LEAVING("2pveqb5qcgfxcqp410ub942eg","arrow_match_name");
-}
 }
 
 
@@ -185,7 +172,6 @@ LEAVING("2pveqb5qcgfxcqp410ub942eg","arrow_match_name");
 @Original(version="2.38.0", path="lib/common/arrows.c", name="arrow_flags", key="2szgwtfieaw58pea2ohjyu8ea", definition="void arrow_flags(Agedge_t * e, int *sflag, int *eflag)")
 public static void arrow_flags(Globals zz, ST_Agedge_s e, int sflag[], int eflag[]) {
 ENTERING("2szgwtfieaw58pea2ohjyu8ea","arrow_flags");
-try {
     CString attr;
     ST_arrowdir_t arrowdir;
     sflag[0] = ARR_TYPE_NONE;
@@ -216,9 +202,6 @@ UNSUPPORTED("9u6scg3h7baww90tcykvjhajo"); // 	arrow_flags(f, &s0, &e0);
 UNSUPPORTED("157il4mnbenpon7knxfdb4fwb"); // 	*eflag = *eflag | s0;
 UNSUPPORTED("7wucod5xwp24vblpcbjbmmcq1"); // 	*sflag = *sflag | e0;
     }
-} finally {
-LEAVING("2szgwtfieaw58pea2ohjyu8ea","arrow_flags");
-}
 }
 
 
@@ -230,7 +213,6 @@ LEAVING("2szgwtfieaw58pea2ohjyu8ea","arrow_flags");
 @Original(version="2.38.0", path="lib/common/arrows.c", name="arrow_length", key="1yk5wl46i7rlzcern0tefd24s", definition="double arrow_length(edge_t * e, int flag)")
 public static double arrow_length(Globals zz, ST_Agedge_s e, int flag) {
 ENTERING("1yk5wl46i7rlzcern0tefd24s","arrow_length");
-try {
     double lenfact = 0.0;
     int f, i;
     for (i = 0; i < NUMB_OF_ARROW_HEADS; i++) {
@@ -246,9 +228,6 @@ try {
     /* The original was missing the factor E_arrowsz, but I believe it
        should be here for correct arrow clipping */
     return 10. * lenfact * late_double(e, zz.E_arrowsz, 1.0, 0.0);
-} finally {
-LEAVING("1yk5wl46i7rlzcern0tefd24s","arrow_length");
-}
 }
 
 
@@ -268,11 +247,7 @@ return inside_w_(inside_context, p.copy());
 }
 private static boolean inside_w_(ST_inside_t inside_context, final ST_pointf p) {
 ENTERING("7ymcsnwqkr1crisrga0kezh1f","inside");
-try {
     return DIST2(p, inside_context.a_p.get__(0)) <= inside_context.a_r[0];
-} finally {
-LEAVING("7ymcsnwqkr1crisrga0kezh1f","inside");
-}
 }
 
 
@@ -284,7 +259,6 @@ LEAVING("7ymcsnwqkr1crisrga0kezh1f","inside");
 @Original(version="2.38.0", path="lib/common/arrows.c", name="arrowEndClip", key="9eellwhg4gsa2pdszpeqihs2d", definition="int arrowEndClip(edge_t* e, pointf * ps, int startp, 		 int endp, bezier * spl, int eflag)")
 public static int arrowEndClip(Globals zz, ST_Agedge_s e, CArray<ST_pointf> ps, int startp, int endp, ST_bezier spl, int eflag) {
 ENTERING("9eellwhg4gsa2pdszpeqihs2d","arrowEndClip");
-try {
     final ST_inside_t inside_context = new ST_inside_t();
     final CArray<ST_pointf> sp = CArray.<ST_pointf>ALLOC__(4, ZType.ST_pointf);
     double elen;
@@ -311,9 +285,6 @@ try {
     ps.get__(endp+2).___(sp.get__(1));
     ps.get__(endp+3).___(sp.get__(0));
     return endp;
-} finally {
-LEAVING("9eellwhg4gsa2pdszpeqihs2d","arrowEndClip");
-}
 }
 
 
@@ -325,7 +296,6 @@ LEAVING("9eellwhg4gsa2pdszpeqihs2d","arrowEndClip");
 @Original(version="2.38.0", path="lib/common/arrows.c", name="arrowStartClip", key="q7y4oxn0paexbgynmtg2zmiv", definition="int arrowStartClip(edge_t* e, pointf * ps, int startp, 		   int endp, bezier * spl, int sflag)")
 public static int arrowStartClip(Globals zz, ST_Agedge_s e, CArray<ST_pointf> ps, int startp, int endp, ST_bezier spl, int sflag) {
 ENTERING("q7y4oxn0paexbgynmtg2zmiv","arrowStartClip");
-try {
     final ST_inside_t inside_context = new ST_inside_t();
     final CArray<ST_pointf> sp = CArray.<ST_pointf>ALLOC__(4, ZType.ST_pointf);
     double slen;
@@ -352,9 +322,6 @@ try {
     ps.get__(startp+2).___(sp.get__(1));
     ps.get__(startp+3).___(sp.get__(0));
     return startp;
-} finally {
-LEAVING("9eellwhg4gsa2pdszpeqihs2d","arrowEndClip");
-}
 }
 
 

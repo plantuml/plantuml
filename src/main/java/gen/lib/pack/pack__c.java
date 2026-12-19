@@ -47,7 +47,6 @@ package gen.lib.pack;
 import static gen.lib.cgraph.attr__c.agget;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -68,7 +67,6 @@ public class pack__c {
 @Original(version="2.38.0", path="lib/pack/pack.c", name="parsePackModeInfo", key="dyb1n3lhbi0wnr9kvmu6onux9", definition="pack_mode  parsePackModeInfo(char* p, pack_mode dflt, pack_info* pinfo)")
 public static EN_pack_mode parsePackModeInfo(CString p, EN_pack_mode dflt, ST_pack_info pinfo) {
 ENTERING("dyb1n3lhbi0wnr9kvmu6onux9","parsePackModeInfo");
-try {
     float v;
     int i;
     //assert (pinfo);
@@ -117,9 +115,6 @@ UNSUPPORTED("flupwh3kosf3fkhkxllllt1"); // 	}
 	//fprintf (stderr, "  flags  %d\n", pinfo->flags);
     //}
     return pinfo.mode;
-} finally {
-LEAVING("dyb1n3lhbi0wnr9kvmu6onux9","parsePackModeInfo");
-}
 }
 
 
@@ -133,11 +128,7 @@ LEAVING("dyb1n3lhbi0wnr9kvmu6onux9","parsePackModeInfo");
 @Original(version="2.38.0", path="lib/pack/pack.c", name="getPackModeInfo", key="bnxqpsmvz6tyekstfjte4pzwj", definition="pack_mode  getPackModeInfo(Agraph_t * g, pack_mode dflt, pack_info* pinfo)")
 public static EN_pack_mode getPackModeInfo(Globals zz, ST_Agraph_s g, EN_pack_mode dflt, ST_pack_info pinfo) {
 ENTERING("bnxqpsmvz6tyekstfjte4pzwj","getPackModeInfo");
-try {
     return parsePackModeInfo (agget(zz, g, new CString("packmode")), dflt, pinfo);
-} finally {
-LEAVING("bnxqpsmvz6tyekstfjte4pzwj","getPackModeInfo");
-}
 }
 
 
@@ -153,7 +144,6 @@ LEAVING("bnxqpsmvz6tyekstfjte4pzwj","getPackModeInfo");
 @Original(version="2.38.0", path="lib/pack/pack.c", name="getPack", key="ata97fmix5q1oikrmk5pezvrf", definition="int getPack(Agraph_t * g, int not_def, int dflt)")
 public static int getPack(Globals zz, ST_Agraph_s g, int not_def, int dflt) {
 ENTERING("ata97fmix5q1oikrmk5pezvrf","getPack");
-try {
     CString p;
     int i;
     int v = not_def;
@@ -164,9 +154,6 @@ UNSUPPORTED("65w8fxtw319slbg2c6nvtmow8"); // 	else if ((*p == 't') || (*p == 'T'
 UNSUPPORTED("5lifdir9mxnvpi8ur34qo0jej"); // 	    v = dflt;
     }
     return v;
-} finally {
-LEAVING("ata97fmix5q1oikrmk5pezvrf","getPack");
-}
 }
 
 
@@ -176,7 +163,6 @@ LEAVING("ata97fmix5q1oikrmk5pezvrf","getPack");
 @Original(version="2.38.0", path="lib/pack/pack.c", name="getPackInfo", key="ce4a70w8ddkj4l9efi74h61s6", definition="pack_mode  getPackInfo(Agraph_t * g, pack_mode dflt, int dfltMargin, pack_info* pinfo)")
 public static EN_pack_mode getPackInfo(Globals zz, ST_Agraph_s g, EN_pack_mode dflt, int dfltMargin, ST_pack_info pinfo) {
 ENTERING("ce4a70w8ddkj4l9efi74h61s6","getPackInfo");
-try {
     pinfo.margin = getPack(zz, g, dfltMargin, dfltMargin);
     //if (Verbose) {
 	//fprintf (stderr, "  margin %d\n", pinfo->margin);
@@ -185,9 +171,6 @@ try {
     pinfo.fixed = null;
     getPackModeInfo(zz, g, dflt, pinfo);
     return pinfo.mode;
-} finally {
-LEAVING("ce4a70w8ddkj4l9efi74h61s6","getPackInfo");
-}
 }
 
 

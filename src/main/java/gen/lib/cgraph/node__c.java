@@ -72,7 +72,6 @@ import static smetana.core.Macro.dtfirst;
 import static smetana.core.Macro.dtnext;
 import static smetana.core.Macro.dtsearch;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -99,7 +98,6 @@ public class node__c {
 @Original(version="2.38.0", path="lib/cgraph/node.c", name="", key="4w89du6uel405pm3vxsr3ayxt", definition="Agnode_t *agfindnode_by_id(Agraph_t * g, unsigned long id)")
 public static ST_Agnode_s agfindnode_by_id(Globals zz, ST_Agraph_s g, int id) {
 ENTERING("4w89du6uel405pm3vxsr3ayxt","agfindnode_by_id");
-try {
     ST_Agsubnode_s sn;
     
     
@@ -107,9 +105,6 @@ try {
     zz.template.node = zz.dummy;
     sn = (ST_Agsubnode_s) dtsearch(zz, g.n_id, zz.template);
     return sn!=null ? sn.node : null;
-} finally {
-LEAVING("4w89du6uel405pm3vxsr3ayxt","agfindnode_by_id");
-}
 }
 
 
@@ -118,13 +113,9 @@ LEAVING("4w89du6uel405pm3vxsr3ayxt","agfindnode_by_id");
 @Original(version="2.38.0", path="lib/cgraph/node.c", name="agfstnode", key="55wopi2gd93zpmycxoywlxm0y", definition="Agnode_t *agfstnode(Agraph_t * g)")
 public static ST_Agnode_s agfstnode(Globals zz, ST_Agraph_s g) {
 ENTERING("55wopi2gd93zpmycxoywlxm0y","agfstnode");
-try {
 	ST_Agsubnode_s sn;
     sn = (ST_Agsubnode_s) dtfirst(zz, g.n_seq);
     return sn!=null ? sn.node : null;
-} finally {
-LEAVING("55wopi2gd93zpmycxoywlxm0y","agfstnode");
-}
 }
 
 
@@ -136,14 +127,10 @@ LEAVING("55wopi2gd93zpmycxoywlxm0y","agfstnode");
 @Original(version="2.38.0", path="lib/cgraph/node.c", name="agnxtnode", key="bek79ccvjys1j9q404i3y6oh8", definition="Agnode_t *agnxtnode(Agraph_t * g, Agnode_t * n)")
 public static ST_Agnode_s agnxtnode(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
 ENTERING("bek79ccvjys1j9q404i3y6oh8","agnxtnode");
-try {
     ST_Agsubnode_s sn;
     sn = agsubrep(zz, g, n);
     if (sn!=null) sn = (ST_Agsubnode_s) dtnext(zz, g.n_seq, sn);
     return sn!=null ? sn.node : null;
-} finally {
-LEAVING("bek79ccvjys1j9q404i3y6oh8","agnxtnode");
-}
 }
 
 
@@ -154,7 +141,6 @@ LEAVING("bek79ccvjys1j9q404i3y6oh8","agnxtnode");
 @Original(version="2.38.0", path="lib/cgraph/node.c", name="", key="dzb7m0p5xsngvtyr8zs912og4", definition="static Agnode_t *newnode(Agraph_t * g, unsigned long id, unsigned long seq)")
 public static ST_Agnode_s newnode(Globals zz, ST_Agraph_s g, int id, int seq) {
 ENTERING("dzb7m0p5xsngvtyr8zs912og4","newnode");
-try {
     ST_Agnode_s n;
     n = (ST_Agnode_s) ((__ptr__)agalloc(g, new size_t(ZType.ST_Agnode_s)));
     AGTYPE(n, AGNODE);
@@ -167,9 +153,6 @@ try {
      * subgraph where the node was actually created, but first it has
      * to be installed in all the (sub)graphs up to root. */
     return n;
-} finally {
-LEAVING("dzb7m0p5xsngvtyr8zs912og4","newnode");
-}
 }
 
 
@@ -181,7 +164,6 @@ LEAVING("dzb7m0p5xsngvtyr8zs912og4","newnode");
 @Original(version="2.38.0", path="lib/cgraph/node.c", name="installnode", key="4m26dpgaiw44hcleugjy71eus", definition="static void installnode(Agraph_t * g, Agnode_t * n)")
 public static void installnode(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
 ENTERING("4m26dpgaiw44hcleugjy71eus","installnode");
-try {
 	ST_Agsubnode_s sn;
     int osize;
     osize = dtsize_((ST_dt_s)g.n_id);
@@ -190,9 +172,6 @@ try {
     sn.node = n;
     g.n_id.searchf.exeSearch(zz, g.n_id,sn,0000001);
     g.n_seq.searchf.exeSearch(zz, g.n_seq,sn,0000001);
-} finally {
-LEAVING("4m26dpgaiw44hcleugjy71eus","installnode");
-}
 }
 
 
@@ -204,14 +183,10 @@ LEAVING("4m26dpgaiw44hcleugjy71eus","installnode");
 @Original(version="2.38.0", path="lib/cgraph/node.c", name="installnodetoroot", key="3mfxjcaeepn8nitirs3yoqaed", definition="static void installnodetoroot(Agraph_t * g, Agnode_t * n)")
 public static void installnodetoroot(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
 ENTERING("3mfxjcaeepn8nitirs3yoqaed","installnodetoroot");
-try {
     ST_Agraph_s par;
     installnode(zz, g, n);
     if ((par = agparent(g))!=null)
 	installnodetoroot(zz, par, n);
-} finally {
-LEAVING("3mfxjcaeepn8nitirs3yoqaed","installnodetoroot");
-}
 }
 
 
@@ -223,13 +198,9 @@ LEAVING("3mfxjcaeepn8nitirs3yoqaed","installnodetoroot");
 @Original(version="2.38.0", path="lib/cgraph/node.c", name="initnode", key="85bb9mezhsgtzar3kqz95mq1", definition="static void initnode(Agraph_t * g, Agnode_t * n)")
 public static void initnode(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
 ENTERING("85bb9mezhsgtzar3kqz95mq1","initnode");
-try {
     if (((ST_Agdesc_s)agroot(g).desc).has_attrs!=0)
 	agnodeattr_init(zz, g,n);
     agmethod_init(g, n);
-} finally {
-LEAVING("85bb9mezhsgtzar3kqz95mq1","initnode");
-}
 }
 
 
@@ -240,7 +211,6 @@ LEAVING("85bb9mezhsgtzar3kqz95mq1","initnode");
 @Original(version="2.38.0", path="lib/cgraph/node.c", name="", key="1m6sl9df2yaolmufyq5i577a3", definition="Agnode_t *agidnode(Agraph_t * g, unsigned long id, int cflag)")
 public static ST_Agnode_s agidnode(Globals zz, ST_Agraph_s g, int id, int cflag) {
 ENTERING("1m6sl9df2yaolmufyq5i577a3","agidnode");
-try {
     ST_Agraph_s root;
     ST_Agnode_s n;
     
@@ -260,9 +230,6 @@ UNSUPPORTED("flupwh3kosf3fkhkxllllt1"); // 	}
     }
     /* else return probe result */
     return n;
-} finally {
-LEAVING("1m6sl9df2yaolmufyq5i577a3","agidnode");
-}
 }
 
 
@@ -274,7 +241,6 @@ LEAVING("1m6sl9df2yaolmufyq5i577a3","agidnode");
 @Original(version="2.38.0", path="lib/cgraph/node.c", name="", key="4yh1h1cwoitzb1t8869b79e3g", definition="Agnode_t *agnode(Agraph_t * g, char *name, int cflag)")
 public static ST_Agnode_s agnode(Globals zz, ST_Agraph_s g, CString name, boolean cflag) {
 ENTERING("4yh1h1cwoitzb1t8869b79e3g","agnode");
-try {
     ST_Agraph_s root;
     ST_Agnode_s n;
     int id[] = new int[1];
@@ -297,9 +263,6 @@ try {
 	return n;
     }
     return null;
-} finally {
-LEAVING("4yh1h1cwoitzb1t8869b79e3g","agnode");
-}
 }
 
 
@@ -309,7 +272,6 @@ LEAVING("4yh1h1cwoitzb1t8869b79e3g","agnode");
 @Original(version="2.38.0", path="lib/cgraph/node.c", name="", key="d5farp22buvesyi4pydjam4g2", definition="Agnode_t *agsubnode(Agraph_t * g, Agnode_t * n0, int cflag)")
 public static ST_Agnode_s agsubnode(Globals zz, ST_Agraph_s g, ST_Agnode_s n0, boolean cflag) {
 ENTERING("d5farp22buvesyi4pydjam4g2","agsubnode");
-try {
     ST_Agraph_s par;
     ST_Agnode_s n;
     
@@ -326,9 +288,6 @@ try {
     }
     /* else lookup succeeded */
     return n;
-} finally {
-LEAVING("d5farp22buvesyi4pydjam4g2","agsubnode");
-}
 }
 
 
@@ -347,16 +306,12 @@ public static CFunction agsubnodeidcmpf = new CFunctionAbstract("agsubnodeidcmpf
 @Original(version="2.38.0", path="lib/cgraph/node.c", name="agsubnodeidcmpf", key="awwiazixy9c76hvyxlkvvb3vo", definition="int agsubnodeidcmpf(Dict_t * d, void *arg0, void *arg1, Dtdisc_t * disc)")
 public static int agsubnodeidcmpf(ST_dt_s d, __ptr__ arg0, __ptr__ arg1, ST_dtdisc_s disc) {
 ENTERING("awwiazixy9c76hvyxlkvvb3vo","agsubnodeidcmpf");
-try {
     int	v;
     ST_Agsubnode_s sn0, sn1;
     sn0 = (ST_Agsubnode_s) arg0.castTo(ST_Agsubnode_s.class);
     sn1 = (ST_Agsubnode_s) arg1.castTo(ST_Agsubnode_s.class);
     v = (sn0.node.tag.id - sn1.node.tag.id);
     return ((v==0)?0:(v<0?-1:1));
-} finally {
-LEAVING("awwiazixy9c76hvyxlkvvb3vo","agsubnodeidcmpf");
-}
 }
 
 
@@ -376,16 +331,12 @@ public static CFunction agsubnodeseqcmpf = new CFunctionAbstract("agsubnodeseqcm
 @Original(version="2.38.0", path="lib/cgraph/node.c", name="agsubnodeseqcmpf", key="41fjseux0nxzpr0aq7igym9ux", definition="int agsubnodeseqcmpf(Dict_t * d, void *arg0, void *arg1, Dtdisc_t * disc)")
 public static int agsubnodeseqcmpf(ST_dt_s d, __ptr__ arg0, __ptr__ arg1, ST_dtdisc_s disc) {
 ENTERING("41fjseux0nxzpr0aq7igym9ux","agsubnodeseqcmpf");
-try {
 	ST_Agsubnode_s sn0, sn1;
     int	v;
     sn0 = (ST_Agsubnode_s) arg0.castTo(ST_Agsubnode_s.class);
     sn1 = (ST_Agsubnode_s) arg1.castTo(ST_Agsubnode_s.class);
     v = (sn0.node.tag.seq - sn1.node.tag.seq);
     return ((v==0)?0:(v<0?-1:1));
-} finally {
-LEAVING("41fjseux0nxzpr0aq7igym9ux","agsubnodeseqcmpf");
-}
 }
 
 

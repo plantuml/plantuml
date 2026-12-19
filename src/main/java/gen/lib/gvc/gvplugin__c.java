@@ -48,7 +48,6 @@ import static smetana.core.JUtils.strchr;
 import static smetana.core.JUtils.strncpy;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -82,7 +81,6 @@ throw new UnsupportedOperationException();
 @Original(version="2.38.0", path="lib/gvc/gvplugin.c", name="", key="dh7wri9ra8xvm9ur14gd95xjj", definition="gvplugin_available_t *gvplugin_load(GVC_t * gvc, api_t api, const char *str)")
 public static ST_gvplugin_available_s gvplugin_load(ST_GVC_s gvc, EN_api_t api, CString str) {
 ENTERING("dh7wri9ra8xvm9ur14gd95xjj","gvplugin_load");
-try {
     //gvplugin_available_s **pnext;
     //gvplugin_available_s rv;
     __ptr__ library;
@@ -151,9 +149,6 @@ UNSUPPORTED("v7vqc9l7ge2bfdwnw11z7rzi"); //     return rv;
 UNSUPPORTED("c24nfmv9i7o5eoqaymbibp7m7"); // }
 
 throw new UnsupportedOperationException();
-} finally {
-LEAVING("dh7wri9ra8xvm9ur14gd95xjj","gvplugin_load");
-}
 }
 
 

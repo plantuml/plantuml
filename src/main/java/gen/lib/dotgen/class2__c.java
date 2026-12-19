@@ -94,7 +94,6 @@ import static smetana.core.Macro.ND_rw;
 import static smetana.core.Macro.ND_weight_class;
 import static smetana.core.Macro.agfindedge;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Difficult;
 import gen.annotation.HasND_Rank;
@@ -119,7 +118,6 @@ public class class2__c {
 @Original(version="2.38.0", path="lib/dotgen/class2.c", name="label_vnode", key="2zn7c6ulmwwzaibdxo127jf04", definition="static node_t* label_vnode(graph_t * g, edge_t * orig)")
 public static ST_Agnode_s label_vnode(ST_Agraph_s g, ST_Agedge_s orig) {
 ENTERING("2zn7c6ulmwwzaibdxo127jf04","label_vnode");
-try {
     ST_Agnode_s v;
     final ST_pointf dimen = new ST_pointf();
     dimen.___(ED_label(orig).dimen);
@@ -136,9 +134,6 @@ try {
 	}
     }
     return v;
-} finally {
-LEAVING("2zn7c6ulmwwzaibdxo127jf04","label_vnode");
-}
 }
 
 
@@ -150,13 +145,9 @@ LEAVING("2zn7c6ulmwwzaibdxo127jf04","label_vnode");
 @Original(version="2.38.0", path="lib/dotgen/class2.c", name="incr_width", key="49tji49jdm9uges7v8lf2j2rn", definition="static void  incr_width(graph_t * g, node_t * v)")
 public static void incr_width(ST_Agraph_s g, ST_Agnode_s v) {
 ENTERING("49tji49jdm9uges7v8lf2j2rn","incr_width");
-try {
     int width = GD_nodesep(g) / 2;
     ND_lw(v, ND_lw(v) + width);
     ND_rw(v, ND_rw(v) + width);
-} finally {
-LEAVING("49tji49jdm9uges7v8lf2j2rn","incr_width");
-}
 }
 
 
@@ -168,15 +159,11 @@ LEAVING("49tji49jdm9uges7v8lf2j2rn","incr_width");
 @Original(version="2.38.0", path="lib/dotgen/class2.c", name="plain_vnode", key="xujihq6vep3ez275shtrbilo", definition="static node_t* plain_vnode(graph_t * g, edge_t * orig)")
 public static ST_Agnode_s plain_vnode(ST_Agraph_s g, ST_Agedge_s orig) {
 ENTERING("xujihq6vep3ez275shtrbilo","plain_vnode");
-try {
     ST_Agnode_s v;
     orig = orig;
     v = virtual_node(g);
     incr_width(g, v);
     return v;
-} finally {
-LEAVING("xujihq6vep3ez275shtrbilo","plain_vnode");
-}
 }
 
 
@@ -186,7 +173,6 @@ LEAVING("xujihq6vep3ez275shtrbilo","plain_vnode");
 @Original(version="2.38.0", path="lib/dotgen/class2.c", name="leader_of", key="9fmfj1b2jik7skv6ms0657t8r", definition="static node_t* leader_of(graph_t * g, node_t * v)")
 public static ST_Agnode_s leader_of(ST_Agraph_s g, ST_Agnode_s v) {
 ENTERING("9fmfj1b2jik7skv6ms0657t8r","leader_of");
-try {
     ST_Agraph_s clust;
     ST_Agnode_s rv;
     
@@ -198,9 +184,6 @@ try {
 	rv = GD_rankleader(clust).get_(ND_rank(v));
     }
     return rv;
-} finally {
-LEAVING("9fmfj1b2jik7skv6ms0657t8r","leader_of");
-}
 }
 
 
@@ -213,7 +196,6 @@ LEAVING("9fmfj1b2jik7skv6ms0657t8r","leader_of");
 @Original(version="2.38.0", path="lib/dotgen/class2.c", name="make_chain", key="6sbvlvurvkodunw2qt1ug70c2", definition="static void  make_chain(graph_t * g, node_t * from, node_t * to, edge_t * orig)")
 public static void make_chain(ST_Agraph_s g, ST_Agnode_s from, ST_Agnode_s to, ST_Agedge_s orig) {
 ENTERING("6sbvlvurvkodunw2qt1ug70c2","make_chain");
-try {
     int r, label_rank;
     ST_Agnode_s u, v=null;
     ST_Agedge_s e;
@@ -237,9 +219,6 @@ try {
 	u = v;
     }
     // assert(ED_to_virt(orig) != NULL);
-} finally {
-LEAVING("6sbvlvurvkodunw2qt1ug70c2","make_chain");
-}
 }
 
 
@@ -249,7 +228,6 @@ LEAVING("6sbvlvurvkodunw2qt1ug70c2","make_chain");
 @Original(version="2.38.0", path="lib/dotgen/class2.c", name="interclrep", key="659ld5tcseo3l0hopxb3pf0vv", definition="static void  interclrep(graph_t * g, edge_t * e)")
 public static void interclrep(ST_Agraph_s g, ST_Agedge_s e) {
 ENTERING("659ld5tcseo3l0hopxb3pf0vv","interclrep");
-try {
     ST_Agnode_s t, h;
     ST_Agedge_s ve;
     
@@ -275,9 +253,6 @@ try {
 	    ED_edge_type(ve, CLUSTER_EDGE);
     }
     /* else ignore intra-cluster edges at this point */
-} finally {
-LEAVING("659ld5tcseo3l0hopxb3pf0vv","interclrep");
-}
 }
 
 
@@ -287,12 +262,8 @@ LEAVING("659ld5tcseo3l0hopxb3pf0vv","interclrep");
 @Original(version="2.38.0", path="lib/dotgen/class2.c", name="is_cluster_edge", key="c0cx00ki1i1kx0bp84e7xjg8d", definition="static int  is_cluster_edge(edge_t * e)")
 public static boolean is_cluster_edge(ST_Agedge_s e) {
 ENTERING("c0cx00ki1i1kx0bp84e7xjg8d","is_cluster_edge");
-try {
     return ((ND_ranktype(agtail(e)) == CLUSTER)
 	    || (ND_ranktype(aghead(e)) == CLUSTER));
-} finally {
-LEAVING("c0cx00ki1i1kx0bp84e7xjg8d","is_cluster_edge");
-}
 }
 
 
@@ -304,7 +275,6 @@ LEAVING("c0cx00ki1i1kx0bp84e7xjg8d","is_cluster_edge");
 @Original(version="2.38.0", path="lib/dotgen/class2.c", name="merge_chain", key="c45973dtaighb3u0auuekcs1y", definition="void merge_chain(graph_t * g, edge_t * e, edge_t * f, int flag)")
 public static void merge_chain(ST_Agraph_s g, ST_Agedge_s e, ST_Agedge_s f, boolean flag) {
 ENTERING("c45973dtaighb3u0auuekcs1y","merge_chain");
-try {
     ST_Agedge_s rep;
     int lastrank = Math.max(ND_rank(agtail(e)), ND_rank(aghead(e)));
     //assert(ED_to_virt(e) == NULL);
@@ -321,9 +291,6 @@ try {
 	incr_width(g, aghead(rep));
 	rep = (ST_Agedge_s) ND_out(aghead(rep)).list.get_(0);
     } while (rep!=null);
-} finally {
-LEAVING("c45973dtaighb3u0auuekcs1y","merge_chain");
-}
 }
 
 
@@ -334,14 +301,10 @@ LEAVING("c45973dtaighb3u0auuekcs1y","merge_chain");
 @Original(version="2.38.0", path="lib/dotgen/class2.c", name="mergeable", key="bg5r9wlego0d8pv0hr96zt45c", definition="int mergeable(edge_t * e, edge_t * f)")
 public static boolean mergeable(ST_Agedge_s e, ST_Agedge_s f) {
 ENTERING("bg5r9wlego0d8pv0hr96zt45c","mergeable");
-try {
     if (e!=null && f!=null && agtail(e) == agtail(f) && aghead(e) == aghead(f) &&
 	ED_label(e) == ED_label(f) && ports_eq(e, f))
 	return true;
     return false;
-} finally {
-LEAVING("bg5r9wlego0d8pv0hr96zt45c","mergeable");
-}
 }
 
 
@@ -353,7 +316,6 @@ LEAVING("bg5r9wlego0d8pv0hr96zt45c","mergeable");
 @Original(version="2.38.0", path="lib/dotgen/class2.c", name="class2", key="d0bxlkysxucmww7t74u9krrgz", definition="void class2(graph_t * g)")
 public static void class2(Globals zz, ST_Agraph_s g) {
 ENTERING("d0bxlkysxucmww7t74u9krrgz","class2");
-try {
     int c;
     ST_Agnode_s n, t, h;
     ST_Agedge_s e, prev, opp;
@@ -487,9 +449,6 @@ try {
     GD_comp(g).list = CArrayOfStar.<ST_Agnode_s>REALLOC(1, GD_comp(g).list, ZType.ST_Agnode_s);
 	GD_comp(g).list.set_(0, GD_nlist(g));
     }
-} finally {
-LEAVING("d0bxlkysxucmww7t74u9krrgz","class2");
-}
 }
 
 

@@ -54,7 +54,6 @@ import static smetana.core.Macro.AGNODE;
 import static smetana.core.Macro.AGOUTEDGE;
 import static smetana.core.Macro.AGRAPH;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -75,7 +74,6 @@ public class rec__c {
 @Reviewed(when = "10/11/2020")
 public static void set_data(ST_Agobj_s obj, ST_Agrec_s data, int mtflock) {
 ENTERING("62z9z5vraa2as0c9t108j9xaf","set_data");
-try {
     ST_Agedge_s e;
     obj.data = data;
     (obj.tag).mtflock = mtflock;
@@ -84,9 +82,6 @@ try {
 	AGDATA(e, data);
 	(e.base.tag).mtflock = mtflock;
     }
-} finally {
-LEAVING("62z9z5vraa2as0c9t108j9xaf","set_data");
-}
 }
 
 
@@ -96,7 +91,6 @@ LEAVING("62z9z5vraa2as0c9t108j9xaf","set_data");
 @Reviewed(when = "10/11/2020")
 public static ST_Agrec_s aggetrec(__ptr__ obj, CString name, boolean mtf) {
 ENTERING("7p2ne3oknmyclvsw4lh3axtd8","aggetrec");
-try {
     ST_Agobj_s hdr;
     ST_Agrec_s d, first;
     hdr = (ST_Agobj_s) obj;
@@ -120,9 +114,6 @@ try {
 	}
     }
     return d;
-} finally {
-LEAVING("7p2ne3oknmyclvsw4lh3axtd8","aggetrec");
-}
 }
 
 
@@ -132,7 +123,6 @@ LEAVING("7p2ne3oknmyclvsw4lh3axtd8","aggetrec");
 @Reviewed(when = "10/11/2020")
 private static void objputrec(ST_Agraph_s g, ST_Agobj_s obj, ST_Agrec_s arg) {
 ENTERING("7sk4k5ipm2jnd244556g1kr6","objputrec");
-try {
 	ST_Agrec_s firstrec, newrec;
     newrec = arg;
     firstrec = obj.data;
@@ -149,9 +139,6 @@ try {
     }
     if (((ST_Agtag_s)obj.tag).mtflock == 0)
 	set_data(obj, newrec, (0));
-} finally {
-LEAVING("7sk4k5ipm2jnd244556g1kr6","objputrec");
-}
 }
 
 
@@ -161,7 +148,6 @@ LEAVING("7sk4k5ipm2jnd244556g1kr6","objputrec");
 @Reviewed(when = "10/11/2020")
 public static __ptr__ agbindrec(Globals zz, __ptr__ arg_obj, CString recname, size_t recsize, boolean mtf) {
 ENTERING("dmh5i83l15mnn1pnu6f5dfv8l","agbindrec");
-try {
     ST_Agraph_s g;
     ST_Agobj_s obj;
     ST_Agrec_s rec;
@@ -189,9 +175,6 @@ try {
     if (mtf)
 	aggetrec(arg_obj, recname, (true));
     return rec;
-} finally {
-LEAVING("dmh5i83l15mnn1pnu6f5dfv8l","agbindrec");
-}
 }
 
 

@@ -49,7 +49,6 @@ import static smetana.core.JUtils.setjmp;
 import static smetana.core.Macro.DISTSQ;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -97,7 +96,6 @@ return Proutespline_w_(zz, edges, edgen, (ST_Ppoly_t) input.copy(), evs, output)
 }
 private static int Proutespline_w_(Globals zz, CArray<ST_Pedge_t> edges, int edgen, final ST_Ppoly_t input, CArray<ST_pointf> evs, ST_Ppoly_t output) {
 ENTERING("9stmrdqlmufyk2wutp3totr5j","Proutespline");
-try {
 	CArray<ST_pointf> inps;
     int inpn;
     /* unpack into previous format rather than modify legacy code */
@@ -117,9 +115,6 @@ UNSUPPORTED("8d9xfgejx5vgd6shva5wk5k06"); // 	return -1;
     output.pn = zz.opl;
     output.ps = zz.ops_route;
     return 0;
-} finally {
-LEAVING("9stmrdqlmufyk2wutp3totr5j","Proutespline");
-}
 }
 
 
@@ -137,7 +132,6 @@ return reallyroutespline_w_(zz, edges, edgen, inps, inpn, ev0.copy(), ev1.copy()
 }
 private static int reallyroutespline_w_(Globals zz, CArray<ST_Pedge_t> edges, int edgen, CArray<ST_pointf> inps, int inpn, final ST_pointf ev0, final ST_pointf ev1) {
 ENTERING("13dxqzbgtpl4ubnnvw6ehzzi9","reallyroutespline");
-try {
     final ST_pointf p1 = new ST_pointf(), p2 = new ST_pointf(), cp1 = new ST_pointf(), cp2 = new ST_pointf(), p = new ST_pointf();
     final ST_pointf v1 = new ST_pointf(), v2 = new ST_pointf(), splitv = new ST_pointf(), splitv1 = new ST_pointf(), splitv2 = new ST_pointf();
     double maxd, d, t;
@@ -182,9 +176,6 @@ try {
     reallyroutespline(zz, edges, edgen, inps.plus_(spliti), inpn - spliti, splitv,
 		      ev1);
     return 0;
-} finally {
-LEAVING("13dxqzbgtpl4ubnnvw6ehzzi9","reallyroutespline");
-}
 }
 
 
@@ -200,7 +191,6 @@ return mkspline_w_(inps, inpn, tnas, ev0.copy(), ev1.copy(), sp0, sv0, sp1, sv1)
 }
 private static int mkspline_w_(CArray<ST_pointf> inps, int inpn, CArray<ST_tna_t> tnas, final ST_pointf ev0, final ST_pointf ev1, ST_pointf sp0, ST_pointf sv0, ST_pointf sp1, ST_pointf sv1) {
 ENTERING("29sok6jkfyobf83q130snkhmh","mkspline");
-try {
     final ST_pointf tmp = new ST_pointf();
     double c[][] = new double[2][2];
     double x[] = new double[2];
@@ -237,9 +227,6 @@ try {
     sp1.___(inps.get__(inpn - 1));
     sv1.___(scale(ev1, scale3));
     return 0;
-} finally {
-LEAVING("29sok6jkfyobf83q130snkhmh","mkspline");
-}
 }
 
 
@@ -251,7 +238,6 @@ LEAVING("29sok6jkfyobf83q130snkhmh","mkspline");
 @Original(version="2.38.0", path="lib/pathplan/route.c", name="dist_n", key="ea6jsc0rwfyjtmmuxax6r5ngk", definition="static double dist_n(Ppoint_t * p, int n)")
 public static double dist_n(CArray<ST_pointf> p, int n) {
 ENTERING("ea6jsc0rwfyjtmmuxax6r5ngk","dist_n");
-try {
     int i;
     double rv;
     rv = 0.0;
@@ -261,9 +247,6 @@ try {
 		 (p.get__(i).y - p.get__(i - 1).y) * (p.get__(i).y - p.get__(i - 1).y));
     }
     return rv;
-} finally {
-LEAVING("ea6jsc0rwfyjtmmuxax6r5ngk","dist_n");
-}
 }
 
 
@@ -279,7 +262,6 @@ return splinefits_w_(zz, edges, edgen, pa.copy(), va.copy(), pb.copy(), vb.copy(
 }
 private static int splinefits_w_(Globals zz, CArray<ST_Pedge_t> edges, int edgen, final ST_pointf pa, final ST_pointf va, final ST_pointf pb, final ST_pointf vb, CArray<ST_pointf> inps, int inpn) {
 ENTERING("987ednrgu5qo9dzhpiox47mhb","splinefits");
-try {
     final CArray<ST_pointf> sps = CArray.<ST_pointf>ALLOC__(4, ZType.ST_pointf);
     double a, b;
     int pi;
@@ -342,9 +324,6 @@ try {
 	    a = b = 0;
     }
     return 0;
-} finally {
-LEAVING("987ednrgu5qo9dzhpiox47mhb","splinefits");
-}
 }
 
 
@@ -356,7 +335,6 @@ LEAVING("987ednrgu5qo9dzhpiox47mhb","splinefits");
 @Original(version="2.38.0", path="lib/pathplan/route.c", name="splineisinside", key="b6eghkeu16aum3l778ig52ht1", definition="static int splineisinside(Pedge_t * edges, int edgen, Ppoint_t * sps)")
 public static boolean splineisinside(CArray<ST_Pedge_t> edges, int edgen, CArray<ST_pointf> sps) {
 ENTERING("b6eghkeu16aum3l778ig52ht1","splineisinside");
-try {
     final double roots[] = new double[4];
     int rooti, rootn;
     int ei;
@@ -390,9 +368,6 @@ try {
 	}
     }
     return true;
-} finally {
-LEAVING("b6eghkeu16aum3l778ig52ht1","splineisinside");
-}
 }
 
 
@@ -404,7 +379,6 @@ LEAVING("b6eghkeu16aum3l778ig52ht1","splineisinside");
 @Original(version="2.38.0", path="lib/pathplan/route.c", name="splineintersectsline", key="32nc8itszi77u36la8npt2870", definition="static int splineintersectsline(Ppoint_t * sps, Ppoint_t * lps, 				double *roots)")
 public static int splineintersectsline(CArray<ST_pointf> sps, CArray<ST_pointf> lps, double roots[]) {
 ENTERING("32nc8itszi77u36la8npt2870","splineintersectsline");
-try {
     final double scoeff[] = new double[4];
     final double xcoeff[] = new double[2];
     final double ycoeff[] = new double[2];
@@ -485,9 +459,6 @@ try {
 	}
 	return rootn[0];
 	}
-} finally {
-LEAVING("32nc8itszi77u36la8npt2870","splineintersectsline");
-}
 }
 
 
@@ -499,14 +470,10 @@ LEAVING("32nc8itszi77u36la8npt2870","splineintersectsline");
 @Original(version="2.38.0", path="lib/pathplan/route.c", name="points2coeff", key="9011b45d42bhwfxzhgxqnlfhp", definition="static void points2coeff(double v0, double v1, double v2, double v3, 			 double *coeff)")
 public static void points2coeff(double v0, double v1, double v2, double v3, double coeff[]) {
 ENTERING("9011b45d42bhwfxzhgxqnlfhp","points2coeff");
-try {
     coeff[3] = v3 + 3 * v1 - (v0 + 3 * v2);
     coeff[2] = 3 * v0 + 3 * v2 - 6 * v1;
     coeff[1] = 3 * (v1 - v0);
     coeff[0] = v0;
-} finally {
-LEAVING("9011b45d42bhwfxzhgxqnlfhp","points2coeff");
-}
 }
 
 
@@ -517,14 +484,10 @@ LEAVING("9011b45d42bhwfxzhgxqnlfhp","points2coeff");
 @Original(version="2.38.0", path="lib/pathplan/route.c", name="addroot", key="6ldk438jjflh0huxkg4cs8kwu", definition="static void addroot(double root, double *roots, int *rootnp)")
 public static void addroot(double root, double roots[], int rootnp[]) {
 ENTERING("6ldk438jjflh0huxkg4cs8kwu","addroot");
-try {
     if (root >= 0 && root <= 1) {
 	roots[rootnp[0]] = root;
 	rootnp[0]++;
 	}
-} finally {
-LEAVING("6ldk438jjflh0huxkg4cs8kwu","addroot");
-}
 }
 
 
@@ -540,7 +503,6 @@ return normv_w_(v.copy()).copy();
 }
 private static ST_pointf normv_w_(final ST_pointf v) {
 ENTERING("3i8m1m9fg7qmnt8jloorwlu8e","normv");
-try {
     double d;
     d = v.x * v.x + v.y * v.y;
     if (d > 1e-6) {
@@ -549,9 +511,6 @@ try {
 	v.y = v.y / d;
     }
     return v;
-} finally {
-LEAVING("3i8m1m9fg7qmnt8jloorwlu8e","normv");
-}
 }
 
 
@@ -563,7 +522,6 @@ LEAVING("3i8m1m9fg7qmnt8jloorwlu8e","normv");
 @Original(version="2.38.0", path="lib/pathplan/route.c", name="growops", key="d59jcnpi1y0wr8e9uwxny2fvk", definition="static void growops(int newopn)")
 public static void growops(Globals zz, int newopn) {
 ENTERING("d59jcnpi1y0wr8e9uwxny2fvk","growops");
-try {
     if (newopn <= zz.opn_route)
 	return;
     if ((zz.ops_route) == null) {
@@ -578,9 +536,6 @@ UNSUPPORTED("1r6uhbnmxv8c6msnscw07w0qx"); // 	    longjmp(jbuf,1);
 	}
     }
     zz.opn_route = newopn;
-} finally {
-LEAVING("d59jcnpi1y0wr8e9uwxny2fvk","growops");
-}
 }
 
 
@@ -596,13 +551,9 @@ return add_w_(p1.copy(), p2.copy()).copy();
 }
 private static ST_pointf add_w_(final ST_pointf p1, final ST_pointf p2) {
 ENTERING("f4a7nt247bokdwr2owda050of","add");
-try {
     p1.x = p1.x + p2.x;
     p1.y = p1.y + p2.y;
     return p1;
-} finally {
-LEAVING("f4a7nt247bokdwr2owda050of","add");
-}
 }
 
 
@@ -618,13 +569,9 @@ return sub_w_(p1.copy(), p2.copy()).copy();
 }
 private static ST_pointf sub_w_(final ST_pointf p1, final  ST_pointf p2) {
 ENTERING("c4l1gvlkv2s4mi6os7r9dh89f","sub");
-try {
     p1.x = p1.x - p2.x;
     p1.y = p1.y - p2.y;
     return p1;
-} finally {
-LEAVING("c4l1gvlkv2s4mi6os7r9dh89f","sub");
-}
 }
 
 
@@ -640,14 +587,10 @@ return dist_w_(p1.copy(), p2.copy());
 }
 private static double dist_w_(final ST_pointf p1, final ST_pointf p2) {
 ENTERING("dqnlz0tceriykws4ngudl94w9","dist");
-try {
     double dx, dy;
     dx = p2.x - p1.x;
     dy = p2.y - p1.y;
     return Math.sqrt(dx * dx + dy * dy);
-} finally {
-LEAVING("dqnlz0tceriykws4ngudl94w9","dist");
-}
 }
 
 
@@ -663,13 +606,9 @@ return scale_w_(p.copy(), c).copy();
 }
 private static ST_pointf scale_w_(final ST_pointf p, double c) {
 ENTERING("19149pdllzhplvew0bsh5v6hy","scale");
-try {
     p.x = p.x * c;
     p.y = p.y * c;
     return p;
-} finally {
-LEAVING("19149pdllzhplvew0bsh5v6hy","scale");
-}
 }
 
 
@@ -685,11 +624,7 @@ return dot_w_(p1.copy(), p2.copy());
 }
 private static double dot_w_(final ST_pointf p1, final ST_pointf p2) {
 ENTERING("7ebsa2s1eoopqj1pp43bh5fw","dot");
-try {
     return p1.x * p2.x + p1.y * p2.y;
-} finally {
-LEAVING("7ebsa2s1eoopqj1pp43bh5fw","dot");
-}
 }
 
 
@@ -701,12 +636,8 @@ LEAVING("7ebsa2s1eoopqj1pp43bh5fw","dot");
 @Original(version="2.38.0", path="lib/pathplan/route.c", name="B0", key="73nhv3cuxqa9va0puve0ji2d5", definition="static double B0(double t)")
 public static double B0(double t) {
 ENTERING("73nhv3cuxqa9va0puve0ji2d5","B0");
-try {
     double tmp = 1.0 - t;
     return tmp * tmp * tmp;
-} finally {
-LEAVING("73nhv3cuxqa9va0puve0ji2d5","B0");
-}
 }
 
 
@@ -718,12 +649,8 @@ LEAVING("73nhv3cuxqa9va0puve0ji2d5","B0");
 @Original(version="2.38.0", path="lib/pathplan/route.c", name="B1", key="jkfs4ak0xr5pzwye7qnm6irp", definition="static double B1(double t)")
 public static double B1(double t) {
 ENTERING("jkfs4ak0xr5pzwye7qnm6irp","B1");
-try {
     double tmp = 1.0 - t;
     return 3 * t * tmp * tmp;
-} finally {
-LEAVING("jkfs4ak0xr5pzwye7qnm6irp","B1");
-}
 }
 
 
@@ -735,12 +662,8 @@ LEAVING("jkfs4ak0xr5pzwye7qnm6irp","B1");
 @Original(version="2.38.0", path="lib/pathplan/route.c", name="B2", key="9ziajuqys2xceftdw0vac02g9", definition="static double B2(double t)")
 public static double B2(double t) {
 ENTERING("9ziajuqys2xceftdw0vac02g9","B2");
-try {
     double tmp = 1.0 - t;
     return 3 * t * t * tmp;
-} finally {
-LEAVING("9ziajuqys2xceftdw0vac02g9","B2");
-}
 }
 
 
@@ -752,11 +675,7 @@ LEAVING("9ziajuqys2xceftdw0vac02g9","B2");
 @Original(version="2.38.0", path="lib/pathplan/route.c", name="B3", key="5sjstsgkvoou9grsty3y0cnvg", definition="static double B3(double t)")
 public static double B3(double t) {
 ENTERING("5sjstsgkvoou9grsty3y0cnvg","B3");
-try {
     return t * t * t;
-} finally {
-LEAVING("5sjstsgkvoou9grsty3y0cnvg","B3");
-}
 }
 
 
@@ -768,12 +687,8 @@ LEAVING("5sjstsgkvoou9grsty3y0cnvg","B3");
 @Original(version="2.38.0", path="lib/pathplan/route.c", name="B01", key="9hzfapzxcesobeegq4aokksbp", definition="static double B01(double t)")
 public static double B01(double t) {
 ENTERING("9hzfapzxcesobeegq4aokksbp","B01");
-try {
     double tmp = 1.0 - t;
     return tmp * tmp * (tmp + 3 * t);
-} finally {
-LEAVING("9hzfapzxcesobeegq4aokksbp","B01");
-}
 }
 
 
@@ -785,12 +700,8 @@ LEAVING("9hzfapzxcesobeegq4aokksbp","B01");
 @Original(version="2.38.0", path="lib/pathplan/route.c", name="B23", key="571cxp9l20eyvqjwdoy9vnc6t", definition="static double B23(double t)")
 public static double B23(double t) {
 ENTERING("571cxp9l20eyvqjwdoy9vnc6t","B23");
-try {
     double tmp = 1.0 - t;
     return t * t * (3 * tmp + t);
-} finally {
-LEAVING("571cxp9l20eyvqjwdoy9vnc6t","B23");
-}
 }
 
 

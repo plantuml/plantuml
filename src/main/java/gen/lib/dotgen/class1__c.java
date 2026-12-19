@@ -68,7 +68,6 @@ import static smetana.core.Macro.ND_clust;
 import static smetana.core.Macro.ND_node_type;
 import static smetana.core.Macro.ND_rank;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -85,7 +84,6 @@ public class class1__c {
 @Original(version="2.38.0", path="lib/dotgen/class1.c", name="nonconstraint_edge", key="2luyof8ca7ewf9r08z3os3lk7", definition="int nonconstraint_edge(edge_t * e)")
 public static boolean nonconstraint_edge(Globals zz, ST_Agedge_s e) {
 ENTERING("2luyof8ca7ewf9r08z3os3lk7","nonconstraint_edge");
-try {
     CString constr;
     
     if (zz.E_constr!=null && (constr = agxget(e, zz.E_constr))!=null) {
@@ -93,9 +91,6 @@ try {
 	    return true;
     }
     return false;
-} finally {
-LEAVING("2luyof8ca7ewf9r08z3os3lk7","nonconstraint_edge");
-}
 }
 
 
@@ -107,7 +102,6 @@ LEAVING("2luyof8ca7ewf9r08z3os3lk7","nonconstraint_edge");
 @Original(version="2.38.0", path="lib/dotgen/class1.c", name="interclust1", key="dpimuv55sylui7jx8fh3ic1qc", definition="static void  interclust1(graph_t * g, node_t * t, node_t * h, edge_t * e)")
 public static void interclust1(ST_Agraph_s g, ST_Agnode_s t, ST_Agnode_s h, ST_Agedge_s e) {
 ENTERING("dpimuv55sylui7jx8fh3ic1qc","interclust1");
-try {
     ST_Agnode_s v, t0, h0;
     int offset, t_len, h_len, t_rank, h_rank;
     ST_Agedge_s rt, rh;
@@ -135,9 +129,6 @@ try {
     rh = make_aux_edge(v, h0, h_len, ED_weight(e));
     ED_to_orig(rt, e);
     ED_to_orig(rh, e);
-} finally {
-LEAVING("dpimuv55sylui7jx8fh3ic1qc","interclust1");
-}
 }
 
 
@@ -147,7 +138,6 @@ LEAVING("dpimuv55sylui7jx8fh3ic1qc","interclust1");
 @Original(version="2.38.0", path="lib/dotgen/class1.c", name="class1", key="acy5ct6402jgf0ga5oeeskx5m", definition="void class1(graph_t * g)")
 public static void class1_(Globals zz, ST_Agraph_s g) {
 ENTERING("acy5ct6402jgf0ga5oeeskx5m","class1_");
-try {
     ST_Agnode_s n, t, h;
     ST_Agedge_s e, rep;
     
@@ -184,9 +174,6 @@ try {
 		virtual_edge(t, h, e);
 	}
     }
-} finally {
-LEAVING("acy5ct6402jgf0ga5oeeskx5m","class1_");
-}
 }
 
 

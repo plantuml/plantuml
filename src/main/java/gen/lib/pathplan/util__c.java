@@ -45,7 +45,6 @@
  */
 package gen.lib.pathplan;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -69,7 +68,6 @@ public static void make_polyline(Globals zz, ST_Ppoly_t line, ST_Ppoly_t sline) 
 
 private static void make_polyline_(Globals zz, ST_Ppoly_t line, ST_Ppoly_t sline) {
 ENTERING("ct6tszngugakbl42zkaqrt7p1","make_polyline_");
-try {
 
     int i, j;
     int npts = 4 + 3*(line.pn-2);
@@ -95,9 +93,6 @@ try {
     sline.pn = npts;
     sline.ps = zz.ispline;
 
-} finally {
-LEAVING("ct6tszngugakbl42zkaqrt7p1","make_polyline_");
-}
 }
 
 
