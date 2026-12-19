@@ -175,10 +175,15 @@ public class CommandCreateDomain extends SingleLineCommand2<DescriptionDiagram> 
 		} else {
 			entity = diagram.reallyCreateLeaf(location, quark, display, type2, usymbol);
 		}
-		if (stereotype != null)
-			entity.setStereotype(Stereotype.build(stereotype, diagram.getSkinParam().getCircledCharacterRadius(),
+		if (stereotype != null) {
+			final Stereotype newStereotype = Stereotype.build(stereotype,
+					diagram.getSkinParam().getCircledCharacterRadius(),
 					diagram.getSkinParam().getFont(null, false, FontParam.CIRCLED_CHARACTER),
-					diagram.getSkinParam().getIHtmlColorSet()));
+					diagram.getSkinParam().getIHtmlColorSet());
+			if (newStereotype == null)
+				return CommandExecutionResult.badColor();
+			entity.setStereotype(newStereotype);
+		}
 
 		if (urlString != null) {
 			final UrlBuilder urlBuilder = new UrlBuilder(diagram.getSkinParam().getValue("topurl"), UrlMode.STRICT);

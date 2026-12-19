@@ -1,0 +1,8 @@
+---
+output: utxt
+expected-status: 400
+---
+@startuml
+class A << (S,red) >>
+class B << (S,nimportequoi) >>
+@enduml

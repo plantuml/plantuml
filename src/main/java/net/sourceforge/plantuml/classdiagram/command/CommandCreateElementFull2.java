@@ -273,10 +273,15 @@ public class CommandCreateElementFull2 extends SingleLineCommand2<ClassDiagram> 
 
 		entity.setDisplay(display);
 
-		if (stereotype != null)
-			entity.setStereotype(Stereotype.build(stereotype, diagram.getSkinParam().getCircledCharacterRadius(),
+		if (stereotype != null) {
+			final Stereotype newStereotype = Stereotype.build(stereotype,
+					diagram.getSkinParam().getCircledCharacterRadius(),
 					diagram.getSkinParam().getFont(null, false, FontParam.CIRCLED_CHARACTER),
-					diagram.getSkinParam().getIHtmlColorSet()));
+					diagram.getSkinParam().getIHtmlColorSet());
+			if (newStereotype == null)
+				return CommandExecutionResult.badColor();
+			entity.setStereotype(newStereotype);
+		}
 
 		CommandCreateClassMultilines.addTags(entity, arg.getLazzy("TAGS", 0));
 

@@ -170,6 +170,17 @@ public class CommandCreateMap extends CommandMultilines2<AbstractEntityDiagram> 
 		if (entity1 == null)
 			return CommandExecutionResult.error("Map already exists: " + line0.get("NAME", 1));
 
+		final String stereotype = line0.get("STEREO", 0);
+		if (stereotype != null) {
+			final Stereotype newStereotype = Stereotype.build(stereotype,
+					diagram.getSkinParam().getCircledCharacterRadius(),
+					diagram.getSkinParam().getFont(null, false, FontParam.CIRCLED_CHARACTER),
+					diagram.getSkinParam().getIHtmlColorSet());
+			if (newStereotype == null)
+				return CommandExecutionResult.badColor();
+			entity1.setStereotype(newStereotype);
+		}
+
 		Colors colors = color().getColor(line0, diagram.getSkinParam().getIHtmlColorSet());
 		if (colors == null)
 			return CommandExecutionResult.badColor();
@@ -222,7 +233,6 @@ public class CommandCreateMap extends CommandMultilines2<AbstractEntityDiagram> 
 
 		final Quark<Entity> quark = diagram.quarkInContext(true, diagram.cleanId(name));
 		final String displayString = line0.get("NAME", 0);
-		final String stereotype = line0.get("STEREO", 0);
 
 		if (quark.getData() != null)
 			return null;
@@ -232,10 +242,6 @@ public class CommandCreateMap extends CommandMultilines2<AbstractEntityDiagram> 
 			display = Display.getWithNewlines(diagram.getPragma(), name).withCreoleMode(CreoleMode.SIMPLE_LINE);
 
 		final Entity entity = diagram.reallyCreateLeaf(location, quark, display, LeafType.MAP, null);
-		if (stereotype != null)
-			entity.setStereotype(Stereotype.build(stereotype, diagram.getSkinParam().getCircledCharacterRadius(),
-					diagram.getSkinParam().getFont(null, false, FontParam.CIRCLED_CHARACTER),
-					diagram.getSkinParam().getIHtmlColorSet()));
 
 		return entity;
 	}

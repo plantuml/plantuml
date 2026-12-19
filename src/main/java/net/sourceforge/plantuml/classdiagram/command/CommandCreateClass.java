@@ -217,6 +217,8 @@ public class CommandCreateClass extends SingleLineCommand2<ClassDiagram> {
 			final Stereotype stereotype = Stereotype.build(stereo, diagram.getSkinParam().getCircledCharacterRadius(),
 					diagram.getSkinParam().getFont(null, false, FontParam.CIRCLED_CHARACTER),
 					diagram.getSkinParam().getIHtmlColorSet());
+			if (stereotype == null)
+				return CommandExecutionResult.badColor();
 			entity.setStereotype(stereotype);
 			entity.setStereostyle(stereo);
 		}

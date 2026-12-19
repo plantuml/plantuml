@@ -96,9 +96,13 @@ public class CommandStereotype extends SingleLineCommand2<ClassDiagram> {
 		if (entity == null)
 			return CommandExecutionResult.error("No such class " + quark.getName());
 
-		entity.setStereotype(Stereotype.build(stereotype, diagram.getSkinParam().getCircledCharacterRadius(),
+		final Stereotype newStereotype = Stereotype.build(stereotype,
+				diagram.getSkinParam().getCircledCharacterRadius(),
 				diagram.getSkinParam().getFont(null, false, FontParam.CIRCLED_CHARACTER),
-				diagram.getSkinParam().getIHtmlColorSet()));
+				diagram.getSkinParam().getIHtmlColorSet());
+		if (newStereotype == null)
+			return CommandExecutionResult.badColor();
+		entity.setStereotype(newStereotype);
 		return CommandExecutionResult.ok();
 	}
 

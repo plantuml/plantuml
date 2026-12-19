@@ -152,11 +152,15 @@ public class CommandArchimate extends SingleLineCommand2<DescriptionDiagram> {
 
 		entity.setDisplay(Display.getWithNewlines(diagram.getPragma(), display));
 
-		if (icon != null)
-			entity.setStereotype(
-					Stereotype.build("<<$archimate/" + icon + ">>", diagram.getSkinParam().getCircledCharacterRadius(),
-							diagram.getSkinParam().getFont(null, false, FontParam.CIRCLED_CHARACTER),
-							diagram.getSkinParam().getIHtmlColorSet()));
+		if (icon != null) {
+			final Stereotype newStereotype = Stereotype.build("<<$archimate/" + icon + ">>",
+					diagram.getSkinParam().getCircledCharacterRadius(),
+					diagram.getSkinParam().getFont(null, false, FontParam.CIRCLED_CHARACTER),
+					diagram.getSkinParam().getIHtmlColorSet());
+			if (newStereotype == null)
+				return CommandExecutionResult.badColor();
+			entity.setStereotype(newStereotype);
+		}
 
 		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());
 		if (colors == null)

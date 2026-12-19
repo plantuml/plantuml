@@ -1,0 +1,9 @@
+[From string (line 5) ]
+
+@startuml
+object O
+json J << (S,nimportequoi) >> {
+  "a": 1
+}
+^
+ No such color (Assumed diagram type: class)

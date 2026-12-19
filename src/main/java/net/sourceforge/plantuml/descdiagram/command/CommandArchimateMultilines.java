@@ -163,10 +163,13 @@ public class CommandArchimateMultilines extends CommandMultilines2<AbstractEntit
 		entity.setDisplay(display);
 
 		if (icon != null) {
-			entity.setStereotype(
-					Stereotype.build("<<$archimate/" + icon + ">>", diagram.getSkinParam().getCircledCharacterRadius(),
-							diagram.getSkinParam().getFont(null, false, FontParam.CIRCLED_CHARACTER),
-							diagram.getSkinParam().getIHtmlColorSet()));
+			final Stereotype newStereotype = Stereotype.build("<<$archimate/" + icon + ">>",
+					diagram.getSkinParam().getCircledCharacterRadius(),
+					diagram.getSkinParam().getFont(null, false, FontParam.CIRCLED_CHARACTER),
+					diagram.getSkinParam().getIHtmlColorSet());
+			if (newStereotype == null)
+				return CommandExecutionResult.badColor();
+			entity.setStereotype(newStereotype);
 		}
 
 		final Colors colors = color().getColor(line0, diagram.getSkinParam().getIHtmlColorSet());

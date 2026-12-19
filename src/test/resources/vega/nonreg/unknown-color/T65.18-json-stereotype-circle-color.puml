@@ -1,0 +1,10 @@
+---
+output: utxt
+expected-status: 400
+---
+@startuml
+object O
+json J << (S,nimportequoi) >> {
+  "a": 1
+}
+@enduml

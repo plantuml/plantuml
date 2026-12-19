@@ -179,8 +179,11 @@ public abstract class CommandParticipant extends SingleLineCommand2<SequenceDiag
 			final ISkinParam skinParam = diagram.getSkinParam();
 			final boolean stereotypePositionTop = skinParam.stereotypePositionTop();
 			final UFont font = skinParam.getFont(null, false, FontParam.CIRCLED_CHARACTER);
-			participant.setStereotype(Stereotype.build(stereotype, skinParam.getCircledCharacterRadius(), font,
-					diagram.getSkinParam().getIHtmlColorSet()), stereotypePositionTop);
+			final Stereotype newStereotype = Stereotype.build(stereotype, skinParam.getCircledCharacterRadius(),
+					font, diagram.getSkinParam().getIHtmlColorSet());
+			if (newStereotype == null)
+				return CommandExecutionResult.badColor();
+			participant.setStereotype(newStereotype, stereotypePositionTop);
 		}
 		final String s = arg.get("COLOR", 0);
 		participant.setSpecificColorTOBEREMOVED(ColorType.BACK,

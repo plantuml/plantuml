@@ -23,3 +23,6 @@ command. Inside creole text, an unknown color is ignored and the default color i
 | `T65.14-creole-emoji-color.puml` | An emoji with an unknown color keeps its own colors |
 | `T65.15-stereotype-colors.puml` | Unknown colors in a stereotype skinparam and a stereotype circle are ignored |
 | `T65.16-activity-repeat-while-stereogroup.puml` | `No such color` on `repeat while` with an unknown stereogroup color (it used to fail while drawing, with an empty image) |
+| `T65.17-stereotype-circle-color.puml` | `No such color` for an unknown color in a stereotype circle (`<< (S,nimportequoi) >>`) |
+| `T65.18-json-stereotype-circle-color.puml` | The same on a multiline JSON |
+| `T65.19-multiline-object-color.puml` | `No such color` on a multiline object |

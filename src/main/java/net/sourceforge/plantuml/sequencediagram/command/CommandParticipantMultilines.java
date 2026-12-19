@@ -161,8 +161,11 @@ public class CommandParticipantMultilines extends CommandMultilines2<SequenceDia
 			final ISkinParam skinParam = diagram.getSkinParam();
 			final boolean stereotypePositionTop = skinParam.stereotypePositionTop();
 			final UFont font = skinParam.getFont(null, false, FontParam.CIRCLED_CHARACTER);
-			participant.setStereotype(Stereotype.build(stereotype, skinParam.getCircledCharacterRadius(), font,
-					diagram.getSkinParam().getIHtmlColorSet()), stereotypePositionTop);
+			final Stereotype newStereotype = Stereotype.build(stereotype, skinParam.getCircledCharacterRadius(),
+					font, diagram.getSkinParam().getIHtmlColorSet());
+			if (newStereotype == null)
+				return CommandExecutionResult.badColor();
+			participant.setStereotype(newStereotype, stereotypePositionTop);
 		}
 
 		final String urlString = arg.get(UrlBuilder.URL_KEY, 0);

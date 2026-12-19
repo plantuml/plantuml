@@ -264,9 +264,13 @@ public class CommandCreateClassMultilines extends CommandMultilines2<ClassDiagra
 
 		entity.setVisibilityModifier(visibilityModifier);
 		if (stereotype != null) {
-			entity.setStereotype(Stereotype.build(stereotype, diagram.getSkinParam().getCircledCharacterRadius(),
+			final Stereotype newStereotype = Stereotype.build(stereotype,
+					diagram.getSkinParam().getCircledCharacterRadius(),
 					diagram.getSkinParam().getFont(null, false, FontParam.CIRCLED_CHARACTER),
-					diagram.getSkinParam().getIHtmlColorSet()));
+					diagram.getSkinParam().getIHtmlColorSet());
+			if (newStereotype == null)
+				return CommandExecutionResult.badColor();
+			entity.setStereotype(newStereotype);
 			entity.setStereostyle(stereotype);
 		}
 
