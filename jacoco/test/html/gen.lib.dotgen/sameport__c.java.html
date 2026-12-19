@@ -48,7 +48,6 @@ import static gen.lib.cgraph.attr__c.agattr;
 import static smetana.core.Macro.AGEDGE;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -58,7 +57,7 @@ import h.ST_Agraph_s;
 import smetana.core.CString;
 import smetana.core.Globals;
 
-<span class="nc" id="L61">public class sameport__c {</span>
+<span class="nc" id="L60">public class sameport__c {</span>
 
 
 
@@ -68,8 +67,7 @@ import smetana.core.Globals;
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/sameport.c&quot;, name=&quot;dot_sameports&quot;, key=&quot;eu2yvovb9xx4rzic3gllij2bv&quot;, definition=&quot;void dot_sameports(graph_t * g)&quot;)
 public static void dot_sameports(Globals zz, ST_Agraph_s g) {
-<span class="fc" id="L71">ENTERING(&quot;eu2yvovb9xx4rzic3gllij2bv&quot;,&quot;dot_sameports&quot;);</span>
-try {
+<span class="fc" id="L70">ENTERING(&quot;eu2yvovb9xx4rzic3gllij2bv&quot;,&quot;dot_sameports&quot;);</span>
     ST_Agnode_s n;
     ST_Agedge_s e;
     CString id;
@@ -78,40 +76,37 @@ try {
     int n_samehead;		/* number of same_t groups on current node */
     int n_sametail;		/* number of same_t groups on current node */
     int i;
-<span class="fc" id="L81">    zz.E_samehead = agattr(zz, g, AGEDGE, new CString(&quot;samehead&quot;),null);</span>
-<span class="fc" id="L82">    zz.E_sametail = agattr(zz, g, AGEDGE, new CString(&quot;sametail&quot;),null);</span>
-<span class="pc bpc" id="L83" title="2 of 4 branches missed.">    if (!(zz.E_samehead!=null || zz.E_sametail!=null))</span>
-<span class="fc" id="L84">	return;</span>
-<span class="nc" id="L85">UNSUPPORTED(&quot;44thr6ep72jsj3fksjiwdx3yr&quot;); //     for (n = agfstnode(g); n; n = agnxtnode(g, n)) {</span>
-<span class="nc" id="L86">UNSUPPORTED(&quot;4roxmr5lxkjz6gn1j9mndurq2&quot;); // 	n_samehead = n_sametail = 0;</span>
-<span class="nc" id="L87">UNSUPPORTED(&quot;8oxob1qbbkbjh0jjcogk42jfl&quot;); // 	for (e = agfstedge(g, n); e; e = agnxtedge(g, e, n)) {</span>
-<span class="nc" id="L88">UNSUPPORTED(&quot;4gy7rakqurxvound05crezka2&quot;); // 	    if (aghead(e) == agtail(e)) continue;  /* Don't support same* for loops */</span>
-<span class="nc" id="L89">UNSUPPORTED(&quot;2r5fkddp1ey0fvpok2scgkk99&quot;); // 	    if (aghead(e) == n &amp;&amp; E_samehead &amp;&amp;</span>
-<span class="nc" id="L90">UNSUPPORTED(&quot;d38ofiemhq37ykyauh9wync84&quot;); // 	        (id = agxget(e, E_samehead))[0])</span>
-<span class="nc" id="L91">UNSUPPORTED(&quot;18y7dy98psh7ultlx0jugsfu2&quot;); // 		n_samehead = sameedge(samehead, n_samehead, n, e, id);</span>
-<span class="nc" id="L92">UNSUPPORTED(&quot;5snv0fee5roi91irdwv8x51xi&quot;); // 	    else if (agtail(e) == n &amp;&amp; E_sametail &amp;&amp;</span>
-<span class="nc" id="L93">UNSUPPORTED(&quot;8xvjbvzldkn1yksprzfexgsjs&quot;); // 	        (id = agxget(e, E_sametail))[0])</span>
-<span class="nc" id="L94">UNSUPPORTED(&quot;cdn1fgq1pke9ekyar2b4r6e91&quot;); // 		n_sametail = sameedge(sametail, n_sametail, n, e, id);</span>
-<span class="nc" id="L95">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
-<span class="nc" id="L96">UNSUPPORTED(&quot;c96gtgvp5uw8ktp389l2s9l4u&quot;); // 	for (i = 0; i &lt; n_samehead; i++) {</span>
-<span class="nc" id="L97">UNSUPPORTED(&quot;b2s9feywib1q9pxw4h31yz6dk&quot;); // 	    if (samehead[i].l.size &gt; 1)</span>
-<span class="nc" id="L98">UNSUPPORTED(&quot;1xvsmwfz2hihjki8tsqiaa1g8&quot;); // 		sameport(n, &amp;samehead[i].l, samehead[i].arr_len);</span>
-<span class="nc" id="L99">UNSUPPORTED(&quot;cpzvkkchr60qet357b9gg1e5q&quot;); // 	    free_list(samehead[i].l);</span>
-<span class="nc" id="L100">UNSUPPORTED(&quot;6cnsuklvjftdyhzat6za4qggi&quot;); // 	    /* I sure hope I don't need to free the char* id */</span>
-<span class="nc" id="L101">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
-<span class="nc" id="L102">UNSUPPORTED(&quot;9ktz8j6cseb5w7jkfhrj5r19t&quot;); // 	for (i = 0; i &lt; n_sametail; i++) {</span>
-<span class="nc" id="L103">UNSUPPORTED(&quot;5vcqm1irqrqcg4f6ldrqkikq8&quot;); // 	    if (sametail[i].l.size &gt; 1)</span>
-<span class="nc" id="L104">UNSUPPORTED(&quot;dcjzqns8bm1o766uqi8dy72qf&quot;); // 		sameport(n, &amp;sametail[i].l, sametail[i].arr_len);</span>
-<span class="nc" id="L105">UNSUPPORTED(&quot;13a7frulpyheo0h4ajbfja7ph&quot;); // 	    free_list(sametail[i].l);</span>
-<span class="nc" id="L106">UNSUPPORTED(&quot;6cnsuklvjftdyhzat6za4qggi&quot;); // 	    /* I sure hope I don't need to free the char* id */</span>
-<span class="nc" id="L107">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
-<span class="nc" id="L108">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
-<span class="nc" id="L109">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
+<span class="fc" id="L79">    zz.E_samehead = agattr(zz, g, AGEDGE, new CString(&quot;samehead&quot;),null);</span>
+<span class="fc" id="L80">    zz.E_sametail = agattr(zz, g, AGEDGE, new CString(&quot;sametail&quot;),null);</span>
+<span class="pc bpc" id="L81" title="2 of 4 branches missed.">    if (!(zz.E_samehead!=null || zz.E_sametail!=null))</span>
+<span class="fc" id="L82">	return;</span>
+<span class="nc" id="L83">UNSUPPORTED(&quot;44thr6ep72jsj3fksjiwdx3yr&quot;); //     for (n = agfstnode(g); n; n = agnxtnode(g, n)) {</span>
+<span class="nc" id="L84">UNSUPPORTED(&quot;4roxmr5lxkjz6gn1j9mndurq2&quot;); // 	n_samehead = n_sametail = 0;</span>
+<span class="nc" id="L85">UNSUPPORTED(&quot;8oxob1qbbkbjh0jjcogk42jfl&quot;); // 	for (e = agfstedge(g, n); e; e = agnxtedge(g, e, n)) {</span>
+<span class="nc" id="L86">UNSUPPORTED(&quot;4gy7rakqurxvound05crezka2&quot;); // 	    if (aghead(e) == agtail(e)) continue;  /* Don't support same* for loops */</span>
+<span class="nc" id="L87">UNSUPPORTED(&quot;2r5fkddp1ey0fvpok2scgkk99&quot;); // 	    if (aghead(e) == n &amp;&amp; E_samehead &amp;&amp;</span>
+<span class="nc" id="L88">UNSUPPORTED(&quot;d38ofiemhq37ykyauh9wync84&quot;); // 	        (id = agxget(e, E_samehead))[0])</span>
+<span class="nc" id="L89">UNSUPPORTED(&quot;18y7dy98psh7ultlx0jugsfu2&quot;); // 		n_samehead = sameedge(samehead, n_samehead, n, e, id);</span>
+<span class="nc" id="L90">UNSUPPORTED(&quot;5snv0fee5roi91irdwv8x51xi&quot;); // 	    else if (agtail(e) == n &amp;&amp; E_sametail &amp;&amp;</span>
+<span class="nc" id="L91">UNSUPPORTED(&quot;8xvjbvzldkn1yksprzfexgsjs&quot;); // 	        (id = agxget(e, E_sametail))[0])</span>
+<span class="nc" id="L92">UNSUPPORTED(&quot;cdn1fgq1pke9ekyar2b4r6e91&quot;); // 		n_sametail = sameedge(sametail, n_sametail, n, e, id);</span>
+<span class="nc" id="L93">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
+<span class="nc" id="L94">UNSUPPORTED(&quot;c96gtgvp5uw8ktp389l2s9l4u&quot;); // 	for (i = 0; i &lt; n_samehead; i++) {</span>
+<span class="nc" id="L95">UNSUPPORTED(&quot;b2s9feywib1q9pxw4h31yz6dk&quot;); // 	    if (samehead[i].l.size &gt; 1)</span>
+<span class="nc" id="L96">UNSUPPORTED(&quot;1xvsmwfz2hihjki8tsqiaa1g8&quot;); // 		sameport(n, &amp;samehead[i].l, samehead[i].arr_len);</span>
+<span class="nc" id="L97">UNSUPPORTED(&quot;cpzvkkchr60qet357b9gg1e5q&quot;); // 	    free_list(samehead[i].l);</span>
+<span class="nc" id="L98">UNSUPPORTED(&quot;6cnsuklvjftdyhzat6za4qggi&quot;); // 	    /* I sure hope I don't need to free the char* id */</span>
+<span class="nc" id="L99">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
+<span class="nc" id="L100">UNSUPPORTED(&quot;9ktz8j6cseb5w7jkfhrj5r19t&quot;); // 	for (i = 0; i &lt; n_sametail; i++) {</span>
+<span class="nc" id="L101">UNSUPPORTED(&quot;5vcqm1irqrqcg4f6ldrqkikq8&quot;); // 	    if (sametail[i].l.size &gt; 1)</span>
+<span class="nc" id="L102">UNSUPPORTED(&quot;dcjzqns8bm1o766uqi8dy72qf&quot;); // 		sameport(n, &amp;sametail[i].l, sametail[i].arr_len);</span>
+<span class="nc" id="L103">UNSUPPORTED(&quot;13a7frulpyheo0h4ajbfja7ph&quot;); // 	    free_list(sametail[i].l);</span>
+<span class="nc" id="L104">UNSUPPORTED(&quot;6cnsuklvjftdyhzat6za4qggi&quot;); // 	    /* I sure hope I don't need to free the char* id */</span>
+<span class="nc" id="L105">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
+<span class="nc" id="L106">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
+<span class="nc" id="L107">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
 
-<span class="nc" id="L111">throw new UnsupportedOperationException();</span>
-} finally {
-<span class="fc" id="L113">LEAVING(&quot;eu2yvovb9xx4rzic3gllij2bv&quot;,&quot;dot_sameports&quot;);</span>
-}
+<span class="nc" id="L109">throw new UnsupportedOperationException();</span>
 }
 
 

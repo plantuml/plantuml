@@ -51,14 +51,13 @@ import static smetana.core.Macro.DT_OSET;
 import static smetana.core.Macro.DT_SET;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
 import h.ST_dt_s;
 import h.ST_dtlink_s;
 
-<span class="nc" id="L61">public class dtextract__c {</span>
+<span class="nc" id="L60">public class dtextract__c {</span>
 
 
 
@@ -69,29 +68,25 @@ import h.ST_dtlink_s;
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cdt/dtextract.c&quot;, name=&quot;dtextract&quot;, key=&quot;ar89jjwhuitmbhut1o3ft3zpb&quot;, definition=&quot;Dtlink_t* dtextract(register Dt_t* dt)&quot;)
 public static ST_dtlink_s dtextract(ST_dt_s dt) {
-<span class="fc" id="L72">ENTERING(&quot;ar89jjwhuitmbhut1o3ft3zpb&quot;,&quot;dtextract&quot;);</span>
-try {
-<span class="fc" id="L74">	ST_dtlink_s	list = null;</span>
+<span class="fc" id="L71">ENTERING(&quot;ar89jjwhuitmbhut1o3ft3zpb&quot;,&quot;dtextract&quot;);</span>
+<span class="fc" id="L72">	ST_dtlink_s	list = null;</span>
 	ST_dtlink_s	s[], ends[];
-<span class="pc bpc" id="L76" title="1 of 2 branches missed.">	if((dt.data.type&amp;(DT_OSET|DT_OBAG) )!=0)</span>
-<span class="fc" id="L77">		list = dt.data.here;</span>
-<span class="nc bnc" id="L78" title="All 2 branches missed.">	else if((dt.data.type&amp;(DT_SET|DT_BAG))!=0)</span>
-<span class="nc" id="L79">	{	UNSUPPORTED(&quot;list = dtflatten(dt)&quot;);</span>
-<span class="nc" id="L80">UNSUPPORTED(&quot;8i2mufw9f604gvj48u8nbdazp&quot;); // 		for(ends = (s = dt-&gt;data-&gt;hh._htab) + dt-&gt;data-&gt;ntab; s &lt; ends; ++s)</span>
-<span class="nc" id="L81">UNSUPPORTED(&quot;4sml4zdr938yth6x815jt1dlm&quot;); // 			*s = ((Dtlink_t*)0);</span>
+<span class="pc bpc" id="L74" title="1 of 2 branches missed.">	if((dt.data.type&amp;(DT_OSET|DT_OBAG) )!=0)</span>
+<span class="fc" id="L75">		list = dt.data.here;</span>
+<span class="nc bnc" id="L76" title="All 2 branches missed.">	else if((dt.data.type&amp;(DT_SET|DT_BAG))!=0)</span>
+<span class="nc" id="L77">	{	UNSUPPORTED(&quot;list = dtflatten(dt)&quot;);</span>
+<span class="nc" id="L78">UNSUPPORTED(&quot;8i2mufw9f604gvj48u8nbdazp&quot;); // 		for(ends = (s = dt-&gt;data-&gt;hh._htab) + dt-&gt;data-&gt;ntab; s &lt; ends; ++s)</span>
+<span class="nc" id="L79">UNSUPPORTED(&quot;4sml4zdr938yth6x815jt1dlm&quot;); // 			*s = ((Dtlink_t*)0);</span>
 	}
 	else /*if(dt-&gt;data-&gt;type&amp;(DT_LIST|DT_STACK|DT_QUEUE))*/
-<span class="nc" id="L84">	{	list = dt.data._head;</span>
-<span class="nc" id="L85">		dt.data._head = null;</span>
+<span class="nc" id="L82">	{	list = dt.data._head;</span>
+<span class="nc" id="L83">		dt.data._head = null;</span>
 	}
 	
-<span class="fc" id="L88">	dt.data.type &amp;= ~DT_FLATTEN;</span>
-<span class="fc" id="L89">	dt.data.size = 0;</span>
-<span class="fc" id="L90">	dt.data.here = null;</span>
-<span class="fc" id="L91">	return list;</span>
-} finally {
-<span class="fc" id="L93">LEAVING(&quot;ar89jjwhuitmbhut1o3ft3zpb&quot;,&quot;dtextract&quot;);</span>
-}
+<span class="fc" id="L86">	dt.data.type &amp;= ~DT_FLATTEN;</span>
+<span class="fc" id="L87">	dt.data.size = 0;</span>
+<span class="fc" id="L88">	dt.data.here = null;</span>
+<span class="fc" id="L89">	return list;</span>
 }
 
 

@@ -68,7 +68,6 @@ import static smetana.core.Macro.ND_clust;
 import static smetana.core.Macro.ND_node_type;
 import static smetana.core.Macro.ND_rank;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -79,23 +78,19 @@ import h.ST_Agraph_s;
 import smetana.core.CString;
 import smetana.core.Globals;
 
-<span class="nc" id="L82">public class class1__c {</span>
+<span class="nc" id="L81">public class class1__c {</span>
 
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/class1.c&quot;, name=&quot;nonconstraint_edge&quot;, key=&quot;2luyof8ca7ewf9r08z3os3lk7&quot;, definition=&quot;int nonconstraint_edge(edge_t * e)&quot;)
 public static boolean nonconstraint_edge(Globals zz, ST_Agedge_s e) {
-<span class="fc" id="L87">ENTERING(&quot;2luyof8ca7ewf9r08z3os3lk7&quot;,&quot;nonconstraint_edge&quot;);</span>
-try {
+<span class="fc" id="L86">ENTERING(&quot;2luyof8ca7ewf9r08z3os3lk7&quot;,&quot;nonconstraint_edge&quot;);</span>
     CString constr;
     
-<span class="pc bpc" id="L91" title="1 of 4 branches missed.">    if (zz.E_constr!=null &amp;&amp; (constr = agxget(e, zz.E_constr))!=null) {</span>
-<span class="pc bpc" id="L92" title="1 of 4 branches missed.">	if (constr.charAt(0)!='\0' &amp;&amp; mapbool(constr) == false)</span>
-<span class="fc" id="L93">	    return true;</span>
+<span class="pc bpc" id="L89" title="1 of 4 branches missed.">    if (zz.E_constr!=null &amp;&amp; (constr = agxget(e, zz.E_constr))!=null) {</span>
+<span class="pc bpc" id="L90" title="1 of 4 branches missed.">	if (constr.charAt(0)!='\0' &amp;&amp; mapbool(constr) == false)</span>
+<span class="fc" id="L91">	    return true;</span>
     }
-<span class="fc" id="L95">    return false;</span>
-} finally {
-<span class="fc" id="L97">LEAVING(&quot;2luyof8ca7ewf9r08z3os3lk7&quot;,&quot;nonconstraint_edge&quot;);</span>
-}
+<span class="fc" id="L93">    return false;</span>
 }
 
 
@@ -106,39 +101,35 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/class1.c&quot;, name=&quot;interclust1&quot;, key=&quot;dpimuv55sylui7jx8fh3ic1qc&quot;, definition=&quot;static void  interclust1(graph_t * g, node_t * t, node_t * h, edge_t * e)&quot;)
 public static void interclust1(ST_Agraph_s g, ST_Agnode_s t, ST_Agnode_s h, ST_Agedge_s e) {
-<span class="fc" id="L109">ENTERING(&quot;dpimuv55sylui7jx8fh3ic1qc&quot;,&quot;interclust1&quot;);</span>
-try {
+<span class="fc" id="L104">ENTERING(&quot;dpimuv55sylui7jx8fh3ic1qc&quot;,&quot;interclust1&quot;);</span>
     ST_Agnode_s v, t0, h0;
     int offset, t_len, h_len, t_rank, h_rank;
     ST_Agedge_s rt, rh;
-<span class="fc bfc" id="L114" title="All 2 branches covered.">    if (ND_clust(agtail(e))!=null)</span>
-<span class="fc" id="L115">	t_rank = ND_rank(agtail(e)) - ND_rank(GD_leader(ND_clust(agtail(e))));</span>
+<span class="fc bfc" id="L108" title="All 2 branches covered.">    if (ND_clust(agtail(e))!=null)</span>
+<span class="fc" id="L109">	t_rank = ND_rank(agtail(e)) - ND_rank(GD_leader(ND_clust(agtail(e))));</span>
     else
-<span class="fc" id="L117">	t_rank = 0;</span>
-<span class="fc bfc" id="L118" title="All 2 branches covered.">    if (ND_clust(aghead(e))!=null)</span>
-<span class="fc" id="L119">	h_rank = ND_rank(aghead(e)) - ND_rank(GD_leader(ND_clust(aghead(e))));</span>
+<span class="fc" id="L111">	t_rank = 0;</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">    if (ND_clust(aghead(e))!=null)</span>
+<span class="fc" id="L113">	h_rank = ND_rank(aghead(e)) - ND_rank(GD_leader(ND_clust(aghead(e))));</span>
     else
-<span class="fc" id="L121">	h_rank = 0;</span>
-<span class="fc" id="L122">    offset = ED_minlen(e) + t_rank - h_rank;</span>
-<span class="fc bfc" id="L123" title="All 2 branches covered.">    if (offset &gt; 0) {</span>
-<span class="fc" id="L124">	t_len = 0;</span>
-<span class="fc" id="L125">	h_len = offset;</span>
+<span class="fc" id="L115">	h_rank = 0;</span>
+<span class="fc" id="L116">    offset = ED_minlen(e) + t_rank - h_rank;</span>
+<span class="fc bfc" id="L117" title="All 2 branches covered.">    if (offset &gt; 0) {</span>
+<span class="fc" id="L118">	t_len = 0;</span>
+<span class="fc" id="L119">	h_len = offset;</span>
     } else {
-<span class="fc" id="L127">	t_len = -offset;</span>
-<span class="fc" id="L128">	h_len = 0;</span>
+<span class="fc" id="L121">	t_len = -offset;</span>
+<span class="fc" id="L122">	h_len = 0;</span>
     }
-<span class="fc" id="L130">    v = virtual_node(g);</span>
-<span class="fc" id="L131">    ND_node_type(v, 2);</span>
-<span class="fc" id="L132">    t0 = UF_find(t);</span>
-<span class="fc" id="L133">    h0 = UF_find(h);</span>
-<span class="fc" id="L134">    rt = make_aux_edge(v, t0, t_len, 10 * ED_weight(e));</span>
-<span class="fc" id="L135">    rh = make_aux_edge(v, h0, h_len, ED_weight(e));</span>
-<span class="fc" id="L136">    ED_to_orig(rt, e);</span>
-<span class="fc" id="L137">    ED_to_orig(rh, e);</span>
-} finally {
-<span class="fc" id="L139">LEAVING(&quot;dpimuv55sylui7jx8fh3ic1qc&quot;,&quot;interclust1&quot;);</span>
-}
-<span class="fc" id="L141">}</span>
+<span class="fc" id="L124">    v = virtual_node(g);</span>
+<span class="fc" id="L125">    ND_node_type(v, 2);</span>
+<span class="fc" id="L126">    t0 = UF_find(t);</span>
+<span class="fc" id="L127">    h0 = UF_find(h);</span>
+<span class="fc" id="L128">    rt = make_aux_edge(v, t0, t_len, 10 * ED_weight(e));</span>
+<span class="fc" id="L129">    rh = make_aux_edge(v, h0, h_len, ED_weight(e));</span>
+<span class="fc" id="L130">    ED_to_orig(rt, e);</span>
+<span class="fc" id="L131">    ED_to_orig(rh, e);</span>
+<span class="fc" id="L132">}</span>
 
 
 
@@ -146,48 +137,44 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/class1.c&quot;, name=&quot;class1&quot;, key=&quot;acy5ct6402jgf0ga5oeeskx5m&quot;, definition=&quot;void class1(graph_t * g)&quot;)
 public static void class1_(Globals zz, ST_Agraph_s g) {
-<span class="fc" id="L149">ENTERING(&quot;acy5ct6402jgf0ga5oeeskx5m&quot;,&quot;class1_&quot;);</span>
-try {
+<span class="fc" id="L140">ENTERING(&quot;acy5ct6402jgf0ga5oeeskx5m&quot;,&quot;class1_&quot;);</span>
     ST_Agnode_s n, t, h;
     ST_Agedge_s e, rep;
     
-<span class="fc" id="L154">    mark_clusters(zz, g);</span>
-<span class="fc bfc" id="L155" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) {</span>
-<span class="fc bfc" id="L156" title="All 2 branches covered.">	for (e = agfstout(zz, g, n); e!=null; e = agnxtout(zz, g, e)) {</span>
+<span class="fc" id="L144">    mark_clusters(zz, g);</span>
+<span class="fc bfc" id="L145" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) {</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">	for (e = agfstout(zz, g, n); e!=null; e = agnxtout(zz, g, e)) {</span>
 		
 	    /* skip edges already processed */
-<span class="pc bpc" id="L159" title="1 of 2 branches missed.">	    if (ED_to_virt(e)!=null)</span>
-<span class="nc" id="L160">		continue;</span>
+<span class="pc bpc" id="L149" title="1 of 2 branches missed.">	    if (ED_to_virt(e)!=null)</span>
+<span class="nc" id="L150">		continue;</span>
 	    
 	    /* skip edges that we want to ignore in this phase */
-<span class="fc bfc" id="L163" title="All 2 branches covered.">	    if (nonconstraint_edge(zz, e))</span>
-<span class="fc" id="L164">		continue;</span>
+<span class="fc bfc" id="L153" title="All 2 branches covered.">	    if (nonconstraint_edge(zz, e))</span>
+<span class="fc" id="L154">		continue;</span>
 	    
-<span class="fc" id="L166">	    t = UF_find(agtail(e));</span>
+<span class="fc" id="L156">	    t = UF_find(agtail(e));</span>
 	    
-<span class="fc" id="L168">	    h = UF_find(aghead(e));</span>
+<span class="fc" id="L158">	    h = UF_find(aghead(e));</span>
 	    /* skip self, flat, and intra-cluster edges */
-<span class="fc bfc" id="L170" title="All 2 branches covered.">	    if (t == h)</span>
-<span class="fc" id="L171">		continue;</span>
+<span class="fc bfc" id="L160" title="All 2 branches covered.">	    if (t == h)</span>
+<span class="fc" id="L161">		continue;</span>
 	    
 	    
 	    /* inter-cluster edges require special treatment */
-<span class="fc bfc" id="L175" title="All 4 branches covered.">	    if (ND_clust(t)!=null || ND_clust(h)!=null) {</span>
-<span class="fc" id="L176">		interclust1(g, agtail(e), aghead(e), e);</span>
-<span class="fc" id="L177">		continue;</span>
+<span class="fc bfc" id="L165" title="All 4 branches covered.">	    if (ND_clust(t)!=null || ND_clust(h)!=null) {</span>
+<span class="fc" id="L166">		interclust1(g, agtail(e), aghead(e), e);</span>
+<span class="fc" id="L167">		continue;</span>
 	    }
 	    
 	    
-<span class="fc bfc" id="L181" title="All 2 branches covered.">	    if ((rep = find_fast_edge(t, h))!=null)</span>
-<span class="fc" id="L182">		merge_oneway(e, rep);</span>
+<span class="fc bfc" id="L171" title="All 2 branches covered.">	    if ((rep = find_fast_edge(t, h))!=null)</span>
+<span class="fc" id="L172">		merge_oneway(e, rep);</span>
 	    else
-<span class="fc" id="L184">		virtual_edge(t, h, e);</span>
+<span class="fc" id="L174">		virtual_edge(t, h, e);</span>
 	}
     }
-} finally {
-<span class="fc" id="L188">LEAVING(&quot;acy5ct6402jgf0ga5oeeskx5m&quot;,&quot;class1_&quot;);</span>
-}
-<span class="fc" id="L190">}</span>
+<span class="fc" id="L177">}</span>
 
 
 }

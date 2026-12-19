@@ -47,7 +47,6 @@ package gen.lib.gvc;
 import static gen.lib.gvc.gvplugin__c.gvplugin_load;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -57,7 +56,7 @@ import h.ST_gvplugin_available_s;
 import h.ST_gvplugin_installed_t;
 import smetana.core.CString;
 
-<span class="nc" id="L60">public class gvtextlayout__c {</span>
+<span class="nc" id="L59">public class gvtextlayout__c {</span>
 //1 2digov3edok6d5srhgtlmrycs
 // extern lt_symlist_t lt_preloaded_symbols[]
 
@@ -165,20 +164,16 @@ import smetana.core.CString;
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/gvc/gvtextlayout.c&quot;, name=&quot;gvtextlayout_select&quot;, key=&quot;f1oiyeonoigwygyq8c88wl8tz&quot;, definition=&quot;int gvtextlayout_select(GVC_t * gvc)&quot;)
 public static int gvtextlayout_select(ST_GVC_s gvc) {
-<span class="fc" id="L168">ENTERING(&quot;f1oiyeonoigwygyq8c88wl8tz&quot;,&quot;gvtextlayout_select&quot;);</span>
-try {
+<span class="fc" id="L167">ENTERING(&quot;f1oiyeonoigwygyq8c88wl8tz&quot;,&quot;gvtextlayout_select&quot;);</span>
 	ST_gvplugin_available_s plugin;
     ST_gvplugin_installed_t typeptr;
-<span class="fc" id="L172">    plugin = gvplugin_load(gvc, EN_api_t.API_textlayout, new CString(&quot;textlayout&quot;));</span>
-<span class="pc bpc" id="L173" title="1 of 2 branches missed.">    if (plugin!=null) {</span>
-<span class="nc" id="L174">UNSUPPORTED(&quot;8cnmkxanogd09zc24faarugvo&quot;); // 	typeptr = plugin-&gt;typeptr;</span>
-<span class="nc" id="L175">UNSUPPORTED(&quot;cihmstdaldbultct48d4klpzn&quot;); // 	gvc-&gt;textlayout.engine = (gvtextlayout_engine_t *) (typeptr-&gt;engine);</span>
-<span class="nc" id="L176">UNSUPPORTED(&quot;47nsfms3a4gr280vabzgt5x3f&quot;); // 	return 300;  /* FIXME - need more suitable success code */</span>
+<span class="fc" id="L170">    plugin = gvplugin_load(gvc, EN_api_t.API_textlayout, new CString(&quot;textlayout&quot;));</span>
+<span class="pc bpc" id="L171" title="1 of 2 branches missed.">    if (plugin!=null) {</span>
+<span class="nc" id="L172">UNSUPPORTED(&quot;8cnmkxanogd09zc24faarugvo&quot;); // 	typeptr = plugin-&gt;typeptr;</span>
+<span class="nc" id="L173">UNSUPPORTED(&quot;cihmstdaldbultct48d4klpzn&quot;); // 	gvc-&gt;textlayout.engine = (gvtextlayout_engine_t *) (typeptr-&gt;engine);</span>
+<span class="nc" id="L174">UNSUPPORTED(&quot;47nsfms3a4gr280vabzgt5x3f&quot;); // 	return 300;  /* FIXME - need more suitable success code */</span>
     }
-<span class="fc" id="L178">    return 999;</span>
-} finally {
-<span class="fc" id="L180">LEAVING(&quot;f1oiyeonoigwygyq8c88wl8tz&quot;,&quot;gvtextlayout_select&quot;);</span>
-}
+<span class="fc" id="L176">    return 999;</span>
 }
 
 

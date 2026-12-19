@@ -46,7 +46,6 @@
 package gen.lib.common;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -56,30 +55,26 @@ import h.ST_textlabel_t;
 import smetana.core.CString;
 import smetana.core.__ptr__;
 
-<span class="nc" id="L59">public class htmltable__c {</span>
+<span class="nc" id="L58">public class htmltable__c {</span>
 
 
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/htmltable.c&quot;, name=&quot;html_port&quot;, key=&quot;9uxvepjmnfsmf2vy6czz4hgkq&quot;, definition=&quot;boxf *html_port(node_t * n, char *pname, int *sides)&quot;)
 public static ST_boxf html_port(ST_Agnode_s n, CString pname, int sides[]) {
-<span class="nc" id="L65">ENTERING(&quot;9uxvepjmnfsmf2vy6czz4hgkq&quot;,&quot;html_port&quot;);</span>
-try {
-<span class="nc" id="L67">UNSUPPORTED(&quot;7w3zjklk3hfz7iikzn0ljroxx&quot;); //     htmllabel_t *lbl = ND_label(n)-&gt;u.html;</span>
-<span class="nc" id="L68">UNSUPPORTED(&quot;aydqqzhyziv7lgf18ih236m1d&quot;); //     boxf *rv = NULL;</span>
-<span class="nc" id="L69">UNSUPPORTED(&quot;bxxfl0a5dpbgktosi79rwsvee&quot;); //     if (lbl-&gt;kind == 2)</span>
-<span class="nc" id="L70">UNSUPPORTED(&quot;11hwqop4xebvtcskop4uhpp01&quot;); // 	return NULL;</span>
-<span class="nc" id="L71">UNSUPPORTED(&quot;avhthu8guhst319hhy3gzojcv&quot;); //     tp = portToTbl(lbl-&gt;u.tbl, pname);</span>
-<span class="nc" id="L72">UNSUPPORTED(&quot;7hdtys3akqmtbw7kbkm786zc&quot;); //     if (tp) {</span>
-<span class="nc" id="L73">UNSUPPORTED(&quot;bu515ksy06cwdblsq7802i1ex&quot;); // 	rv = &amp;tp-&gt;box;</span>
-<span class="nc" id="L74">UNSUPPORTED(&quot;1ah6txqnf2ldpui2wwgjncilp&quot;); // 	*sides = tp-&gt;sides;</span>
-<span class="nc" id="L75">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
-<span class="nc" id="L76">UNSUPPORTED(&quot;v7vqc9l7ge2bfdwnw11z7rzi&quot;); //     return rv;</span>
-<span class="nc" id="L77">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
+<span class="nc" id="L64">ENTERING(&quot;9uxvepjmnfsmf2vy6czz4hgkq&quot;,&quot;html_port&quot;);</span>
+<span class="nc" id="L65">UNSUPPORTED(&quot;7w3zjklk3hfz7iikzn0ljroxx&quot;); //     htmllabel_t *lbl = ND_label(n)-&gt;u.html;</span>
+<span class="nc" id="L66">UNSUPPORTED(&quot;aydqqzhyziv7lgf18ih236m1d&quot;); //     boxf *rv = NULL;</span>
+<span class="nc" id="L67">UNSUPPORTED(&quot;bxxfl0a5dpbgktosi79rwsvee&quot;); //     if (lbl-&gt;kind == 2)</span>
+<span class="nc" id="L68">UNSUPPORTED(&quot;11hwqop4xebvtcskop4uhpp01&quot;); // 	return NULL;</span>
+<span class="nc" id="L69">UNSUPPORTED(&quot;avhthu8guhst319hhy3gzojcv&quot;); //     tp = portToTbl(lbl-&gt;u.tbl, pname);</span>
+<span class="nc" id="L70">UNSUPPORTED(&quot;7hdtys3akqmtbw7kbkm786zc&quot;); //     if (tp) {</span>
+<span class="nc" id="L71">UNSUPPORTED(&quot;bu515ksy06cwdblsq7802i1ex&quot;); // 	rv = &amp;tp-&gt;box;</span>
+<span class="nc" id="L72">UNSUPPORTED(&quot;1ah6txqnf2ldpui2wwgjncilp&quot;); // 	*sides = tp-&gt;sides;</span>
+<span class="nc" id="L73">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
+<span class="nc" id="L74">UNSUPPORTED(&quot;v7vqc9l7ge2bfdwnw11z7rzi&quot;); //     return rv;</span>
+<span class="nc" id="L75">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
 
-<span class="nc" id="L79">throw new UnsupportedOperationException();</span>
-} finally {
-<span class="nc" id="L81">LEAVING(&quot;9uxvepjmnfsmf2vy6czz4hgkq&quot;,&quot;html_port&quot;);</span>
-}
+<span class="nc" id="L77">throw new UnsupportedOperationException();</span>
 }
 
 //3 39z2hrj2uwkezxobreqxpgb10
@@ -87,14 +82,10 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/htmltable.c&quot;, name=&quot;make_html_label&quot;, key=&quot;39z2hrj2uwkezxobreqxpgb10&quot;, definition=&quot;int make_html_label(void *obj, textlabel_t * lp)&quot;)
 public static int make_html_label(__ptr__ obj, ST_textlabel_t lp) {
-<span class="nc" id="L90">ENTERING(&quot;39z2hrj2uwkezxobreqxpgb10&quot;,&quot;make_html_label&quot;);</span>
-try {
-<span class="nc" id="L92">	UNSUPPORTED(&quot;3s2xr5n4swgcjctfsv6qg00p1&quot;); // int make_html_label(void *obj, textlabel_t * lp)</span>
+<span class="nc" id="L85">ENTERING(&quot;39z2hrj2uwkezxobreqxpgb10&quot;,&quot;make_html_label&quot;);</span>
+<span class="nc" id="L86">	UNSUPPORTED(&quot;3s2xr5n4swgcjctfsv6qg00p1&quot;); // int make_html_label(void *obj, textlabel_t * lp)</span>
 
-<span class="nc" id="L94">throw new UnsupportedOperationException();</span>
-} finally {
-<span class="nc" id="L96">LEAVING(&quot;39z2hrj2uwkezxobreqxpgb10&quot;,&quot;make_html_label&quot;);</span>
-}
+<span class="nc" id="L88">throw new UnsupportedOperationException();</span>
 }
 
 

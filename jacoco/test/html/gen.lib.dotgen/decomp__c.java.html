@@ -63,7 +63,6 @@ import static smetana.core.Macro.ND_out;
 import static smetana.core.Macro.ND_prev;
 import static smetana.core.Macro.ND_rank;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Difficult;
 import gen.annotation.Original;
@@ -76,21 +75,17 @@ import smetana.core.CArrayOfStar;
 import smetana.core.Globals;
 import smetana.core.ZType;
 
-<span class="nc" id="L79">public class decomp__c {</span>
+<span class="nc" id="L78">public class decomp__c {</span>
 
 
 
 @Reviewed(when = &quot;14/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/decomp.c&quot;, name=&quot;begin_component&quot;, key=&quot;7ggrwt0f912kp1marrxdjq155&quot;, definition=&quot;static void  begin_component(void)&quot;)
 public static void begin_component(Globals zz) {
-<span class="fc" id="L86">ENTERING(&quot;7ggrwt0f912kp1marrxdjq155&quot;,&quot;begin_component&quot;);</span>
-try {
-<span class="fc" id="L88">    GD_nlist(zz.G_decomp, null);</span>
-<span class="fc" id="L89">    zz.Last_node_decomp = null;</span>
-} finally {
-<span class="fc" id="L91">LEAVING(&quot;7ggrwt0f912kp1marrxdjq155&quot;,&quot;begin_component&quot;);</span>
-}
-<span class="fc" id="L93">}</span>
+<span class="fc" id="L85">ENTERING(&quot;7ggrwt0f912kp1marrxdjq155&quot;,&quot;begin_component&quot;);</span>
+<span class="fc" id="L86">    GD_nlist(zz.G_decomp, null);</span>
+<span class="fc" id="L87">    zz.Last_node_decomp = null;</span>
+<span class="fc" id="L88">}</span>
 
 
 
@@ -98,23 +93,19 @@ try {
 @Reviewed(when = &quot;14/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/decomp.c&quot;, name=&quot;add_to_component&quot;, key=&quot;7icc6b2pvnj6te1yndbel47gg&quot;, definition=&quot;static void  add_to_component(node_t * n)&quot;)
 public static void add_to_component(Globals zz, ST_Agnode_s n) {
-<span class="fc" id="L101">ENTERING(&quot;7icc6b2pvnj6te1yndbel47gg&quot;,&quot;add_to_component&quot;);</span>
-try {
-<span class="fc" id="L103">    GD_n_nodes(zz.G_decomp, GD_n_nodes(zz.G_decomp)+1);</span>
-<span class="fc" id="L104">    ND_mark(n, zz.Cmark);</span>
-<span class="fc bfc" id="L105" title="All 2 branches covered.">    if (zz.Last_node_decomp!=null) {</span>
-<span class="fc" id="L106">	ND_prev(n, zz.Last_node_decomp);</span>
-<span class="fc" id="L107">	ND_next(zz.Last_node_decomp, n);</span>
+<span class="fc" id="L96">ENTERING(&quot;7icc6b2pvnj6te1yndbel47gg&quot;,&quot;add_to_component&quot;);</span>
+<span class="fc" id="L97">    GD_n_nodes(zz.G_decomp, GD_n_nodes(zz.G_decomp)+1);</span>
+<span class="fc" id="L98">    ND_mark(n, zz.Cmark);</span>
+<span class="fc bfc" id="L99" title="All 2 branches covered.">    if (zz.Last_node_decomp!=null) {</span>
+<span class="fc" id="L100">	ND_prev(n, zz.Last_node_decomp);</span>
+<span class="fc" id="L101">	ND_next(zz.Last_node_decomp, n);</span>
     } else {
-<span class="fc" id="L109">	ND_prev(n, null);</span>
-<span class="fc" id="L110">	GD_nlist(zz.G_decomp, n);</span>
+<span class="fc" id="L103">	ND_prev(n, null);</span>
+<span class="fc" id="L104">	GD_nlist(zz.G_decomp, n);</span>
     }
-<span class="fc" id="L112">    zz.Last_node_decomp = n;</span>
-<span class="fc" id="L113">    ND_next(n, null);</span>
-} finally {
-<span class="fc" id="L115">LEAVING(&quot;7icc6b2pvnj6te1yndbel47gg&quot;,&quot;add_to_component&quot;);</span>
-}
-<span class="fc" id="L117">}</span>
+<span class="fc" id="L106">    zz.Last_node_decomp = n;</span>
+<span class="fc" id="L107">    ND_next(n, null);</span>
+<span class="fc" id="L108">}</span>
 
 
 
@@ -122,17 +113,13 @@ try {
 @Reviewed(when = &quot;14/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/decomp.c&quot;, name=&quot;end_component&quot;, key=&quot;5o8hxpr6ppi15pinuy79m7u04&quot;, definition=&quot;static void  end_component(void)&quot;)
 public static void end_component(Globals zz) {
-<span class="fc" id="L125">ENTERING(&quot;5o8hxpr6ppi15pinuy79m7u04&quot;,&quot;end_component&quot;);</span>
-try {
+<span class="fc" id="L116">ENTERING(&quot;5o8hxpr6ppi15pinuy79m7u04&quot;,&quot;end_component&quot;);</span>
     int i;
     
-<span class="fc" id="L129">    i = GD_comp(zz.G_decomp).size++;    </span>
-<span class="fc" id="L130">    GD_comp(zz.G_decomp).list = CArrayOfStar.&lt;ST_Agnode_s&gt;REALLOC(GD_comp(zz.G_decomp).size, GD_comp(zz.G_decomp).list, ZType.ST_Agnode_s);</span>
-<span class="fc" id="L131">    GD_comp(zz.G_decomp).list.set_(i, GD_nlist(zz.G_decomp));</span>
-} finally {
-<span class="fc" id="L133">LEAVING(&quot;5o8hxpr6ppi15pinuy79m7u04&quot;,&quot;end_component&quot;);</span>
-}
-<span class="fc" id="L135">}</span>
+<span class="fc" id="L119">    i = GD_comp(zz.G_decomp).size++;    </span>
+<span class="fc" id="L120">    GD_comp(zz.G_decomp).list = CArrayOfStar.&lt;ST_Agnode_s&gt;REALLOC(GD_comp(zz.G_decomp).size, GD_comp(zz.G_decomp).list, ZType.ST_Agnode_s);</span>
+<span class="fc" id="L121">    GD_comp(zz.G_decomp).list.set_(i, GD_nlist(zz.G_decomp));</span>
+<span class="fc" id="L122">}</span>
 
 
 
@@ -140,32 +127,28 @@ try {
 @Reviewed(when = &quot;14/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/decomp.c&quot;, name=&quot;search_component&quot;, key=&quot;c5u5lnfbu0pmlk6vsvyrdj8ep&quot;, definition=&quot;static void search_component(graph_t * g, node_t * n)&quot;)
 public static void search_component(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
-<span class="fc" id="L143">ENTERING(&quot;c5u5lnfbu0pmlk6vsvyrdj8ep&quot;,&quot;search_component&quot;);</span>
-try {
+<span class="fc" id="L130">ENTERING(&quot;c5u5lnfbu0pmlk6vsvyrdj8ep&quot;,&quot;search_component&quot;);</span>
     int c, i;
-<span class="fc" id="L146">    final ST_elist vec[] = new ST_elist[] {new ST_elist(),new ST_elist(),new ST_elist(),new ST_elist()};</span>
+<span class="fc" id="L132">    final ST_elist vec[] = new ST_elist[] {new ST_elist(),new ST_elist(),new ST_elist(),new ST_elist()};</span>
     ST_Agnode_s other;
     ST_Agedge_s e;
     
-<span class="fc" id="L150">    add_to_component(zz, n);</span>
-<span class="fc" id="L151">    vec[0].___(ND_out(n));</span>
-<span class="fc" id="L152">    vec[1].___(ND_in(n));</span>
-<span class="fc" id="L153">    vec[2].___(ND_flat_out(n));</span>
-<span class="fc" id="L154">    vec[3].___(ND_flat_in(n));</span>
+<span class="fc" id="L136">    add_to_component(zz, n);</span>
+<span class="fc" id="L137">    vec[0].___(ND_out(n));</span>
+<span class="fc" id="L138">    vec[1].___(ND_in(n));</span>
+<span class="fc" id="L139">    vec[2].___(ND_flat_out(n));</span>
+<span class="fc" id="L140">    vec[3].___(ND_flat_in(n));</span>
     
-<span class="fc bfc" id="L156" title="All 2 branches covered.">    for (c = 0; c &lt;= 3; c++) {</span>
-<span class="fc bfc" id="L157" title="All 2 branches covered.">    	if (vec[c].list != null)</span>
-<span class="fc bfc" id="L158" title="All 2 branches covered.">    	    for (i = 0; (e = (ST_Agedge_s) vec[c].list.get_(i))!=null; i++) {</span>
-<span class="fc bfc" id="L159" title="All 2 branches covered.">		if ((other = aghead(e))== n)</span>
-<span class="fc" id="L160">		    other = agtail(e);</span>
-<span class="pc bpc" id="L161" title="1 of 4 branches missed.">		if ((ND_mark(other) != zz.Cmark) &amp;&amp; (other == UF_find(other)))</span>
-<span class="fc" id="L162">		    search_component(zz, g, other);</span>
+<span class="fc bfc" id="L142" title="All 2 branches covered.">    for (c = 0; c &lt;= 3; c++) {</span>
+<span class="fc bfc" id="L143" title="All 2 branches covered.">    	if (vec[c].list != null)</span>
+<span class="fc bfc" id="L144" title="All 2 branches covered.">    	    for (i = 0; (e = (ST_Agedge_s) vec[c].list.get_(i))!=null; i++) {</span>
+<span class="fc bfc" id="L145" title="All 2 branches covered.">		if ((other = aghead(e))== n)</span>
+<span class="fc" id="L146">		    other = agtail(e);</span>
+<span class="pc bpc" id="L147" title="1 of 4 branches missed.">		if ((ND_mark(other) != zz.Cmark) &amp;&amp; (other == UF_find(other)))</span>
+<span class="fc" id="L148">		    search_component(zz, g, other);</span>
 	    }
     }
-} finally {
-<span class="fc" id="L166">LEAVING(&quot;c5u5lnfbu0pmlk6vsvyrdj8ep&quot;,&quot;search_component&quot;);</span>
-}
-<span class="fc" id="L168">}</span>
+<span class="fc" id="L151">}</span>
 
 
 
@@ -173,33 +156,29 @@ try {
 @Reviewed(when = &quot;14/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/decomp.c&quot;, name=&quot;decompose&quot;, key=&quot;2t7r964kqtl5qrl7i57i22tqy&quot;, definition=&quot;void decompose(graph_t * g, int pass)&quot;)
 public static void decompose(Globals zz, ST_Agraph_s g, int pass) {
-<span class="fc" id="L176">ENTERING(&quot;2t7r964kqtl5qrl7i57i22tqy&quot;,&quot;decompose&quot;);</span>
-try {
+<span class="fc" id="L159">ENTERING(&quot;2t7r964kqtl5qrl7i57i22tqy&quot;,&quot;decompose&quot;);</span>
     ST_Agraph_s subg;
     ST_Agnode_s n, v;
     
     
-<span class="fc" id="L182">    zz.G_decomp = g;</span>
-<span class="pc bpc" id="L183" title="1 of 2 branches missed.">    if (++zz.Cmark == 0)</span>
-<span class="nc" id="L184">	zz.Cmark = 1;</span>
-<span class="fc" id="L185">    GD_comp(g).size = 0;</span>
-<span class="fc" id="L186">    GD_n_nodes(g, 0);</span>
-<span class="fc bfc" id="L187" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) {</span>
-<span class="fc" id="L188">	v = n;</span>
-<span class="fc bfc" id="L189" title="All 4 branches covered.">	if ((pass &gt; 0) &amp;&amp; (subg = ND_clust(v))!=null)</span>
-<span class="fc" id="L190">	    v = GD_rankleader(subg).get_(ND_rank(v));</span>
-<span class="fc bfc" id="L191" title="All 2 branches covered.">	else if (v != UF_find(v))</span>
-<span class="fc" id="L192">	    continue;</span>
-<span class="fc bfc" id="L193" title="All 2 branches covered.">	if (ND_mark(v) != zz.Cmark) {</span>
-<span class="fc" id="L194">	    begin_component(zz);</span>
-<span class="fc" id="L195">	    search_component(zz, g, v);</span>
-<span class="fc" id="L196">	    end_component(zz);</span>
+<span class="fc" id="L164">    zz.G_decomp = g;</span>
+<span class="pc bpc" id="L165" title="1 of 2 branches missed.">    if (++zz.Cmark == 0)</span>
+<span class="nc" id="L166">	zz.Cmark = 1;</span>
+<span class="fc" id="L167">    GD_comp(g).size = 0;</span>
+<span class="fc" id="L168">    GD_n_nodes(g, 0);</span>
+<span class="fc bfc" id="L169" title="All 2 branches covered.">    for (n = agfstnode(zz, g); n!=null; n = agnxtnode(zz, g, n)) {</span>
+<span class="fc" id="L170">	v = n;</span>
+<span class="fc bfc" id="L171" title="All 4 branches covered.">	if ((pass &gt; 0) &amp;&amp; (subg = ND_clust(v))!=null)</span>
+<span class="fc" id="L172">	    v = GD_rankleader(subg).get_(ND_rank(v));</span>
+<span class="fc bfc" id="L173" title="All 2 branches covered.">	else if (v != UF_find(v))</span>
+<span class="fc" id="L174">	    continue;</span>
+<span class="fc bfc" id="L175" title="All 2 branches covered.">	if (ND_mark(v) != zz.Cmark) {</span>
+<span class="fc" id="L176">	    begin_component(zz);</span>
+<span class="fc" id="L177">	    search_component(zz, g, v);</span>
+<span class="fc" id="L178">	    end_component(zz);</span>
 	}
     }
-} finally {
-<span class="fc" id="L200">LEAVING(&quot;2t7r964kqtl5qrl7i57i22tqy&quot;,&quot;decompose&quot;);</span>
-}
-<span class="fc" id="L202">}</span>
+<span class="fc" id="L181">}</span>
 
 
 }

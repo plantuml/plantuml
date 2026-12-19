@@ -53,7 +53,6 @@ import static gen.lib.label.index__c.RTreeOpen;
 import static gen.lib.label.index__c.RTreeSearch;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -78,12 +77,12 @@ import smetana.core.Globals;
 import smetana.core.Memory;
 
 
-<span class="nc" id="L81">public class xlabels__c {</span>
+<span class="nc" id="L80">public class xlabels__c {</span>
 
-<span class="fc" id="L83">public static CFunction icompare = new CFunctionAbstract(&quot;icompare&quot;) {</span>
+<span class="fc" id="L82">public static CFunction icompare = new CFunctionAbstract(&quot;icompare&quot;) {</span>
 	
 	public Object exe(Globals zz, Object... args) {
-<span class="fc" id="L86">		return icompare((ST_dt_s)args[0], (Object)args[1], (Object)args[2], (ST_dtdisc_s)args[3]);</span>
+<span class="fc" id="L85">		return icompare((ST_dt_s)args[0], (Object)args[1], (Object)args[2], (ST_dtdisc_s)args[3]);</span>
 	}};
 	
 //3 5p3ac8qk4gnne5hj1dc21ysi
@@ -91,14 +90,10 @@ import smetana.core.Memory;
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;icompare&quot;, key=&quot;5p3ac8qk4gnne5hj1dc21ysi&quot;, definition=&quot;static int icompare(Dt_t * dt, void * v1, void * v2, Dtdisc_t * disc)&quot;)
 public static int icompare(ST_dt_s dt, Object v1, Object v2, ST_dtdisc_s disc) {
-<span class="fc" id="L94">ENTERING(&quot;5p3ac8qk4gnne5hj1dc21ysi&quot;,&quot;icompare&quot;);</span>
-try {
-<span class="fc" id="L96">	Integer k1 = (Integer) v1;</span>
-<span class="fc" id="L97">	Integer k2 = (Integer) v2;</span>
-<span class="fc" id="L98">    return k1 - k2;</span>
-} finally {
-<span class="fc" id="L100">LEAVING(&quot;5p3ac8qk4gnne5hj1dc21ysi&quot;,&quot;icompare&quot;);</span>
-}
+<span class="fc" id="L93">ENTERING(&quot;5p3ac8qk4gnne5hj1dc21ysi&quot;,&quot;icompare&quot;);</span>
+<span class="fc" id="L94">	Integer k1 = (Integer) v1;</span>
+<span class="fc" id="L95">	Integer k2 = (Integer) v2;</span>
+<span class="fc" id="L96">    return k1 - k2;</span>
 }
 
 
@@ -109,32 +104,28 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;&quot;, key=&quot;88mbfm305igsr7cew5qx6yldp&quot;, definition=&quot;static XLabels_t *xlnew(object_t * objs, int n_objs, 			xlabel_t * lbls, int n_lbls, 			label_params_t * params)&quot;)
 public static ST_XLabels_t xlnew(Globals zz, CArray&lt;ST_object_t&gt; objs, int n_objs, CArray&lt;ST_xlabel_t&gt; lbls, int n_lbls, ST_label_params_t params) {
-<span class="fc" id="L112">ENTERING(&quot;88mbfm305igsr7cew5qx6yldp&quot;,&quot;xlnew&quot;);</span>
-try {
+<span class="fc" id="L107">ENTERING(&quot;88mbfm305igsr7cew5qx6yldp&quot;,&quot;xlnew&quot;);</span>
 ST_XLabels_t xlp;
-<span class="fc" id="L115">xlp = new ST_XLabels_t();</span>
+<span class="fc" id="L109">xlp = new ST_XLabels_t();</span>
 /* used to load the rtree in hilbert space filling curve order */
-<span class="fc" id="L117">xlp.hdx = dtopen(zz, zz.Hdisc, zz.Dtobag);</span>
-<span class="pc bpc" id="L118" title="1 of 2 branches missed.">if ((xlp.hdx) == null) {</span>
-<span class="nc" id="L119">UNSUPPORTED(&quot;4t1y5iinm4310lkpvbal1spve&quot;); // 	fprintf(stderr, &quot;out of memory\n&quot;);</span>
-<span class="nc" id="L120">UNSUPPORTED(&quot;3m406diamp5s5kwcqtwo4pshf&quot;); // 	goto bad;</span>
+<span class="fc" id="L111">xlp.hdx = dtopen(zz, zz.Hdisc, zz.Dtobag);</span>
+<span class="pc bpc" id="L112" title="1 of 2 branches missed.">if ((xlp.hdx) == null) {</span>
+<span class="nc" id="L113">UNSUPPORTED(&quot;4t1y5iinm4310lkpvbal1spve&quot;); // 	fprintf(stderr, &quot;out of memory\n&quot;);</span>
+<span class="nc" id="L114">UNSUPPORTED(&quot;3m406diamp5s5kwcqtwo4pshf&quot;); // 	goto bad;</span>
 }
 /* for querying intersection candidates */
-<span class="fc" id="L123">xlp.spdx = RTreeOpen();</span>
-<span class="pc bpc" id="L124" title="1 of 2 branches missed.">if ((xlp.spdx) == null) {</span>
-<span class="nc" id="L125">UNSUPPORTED(&quot;4t1y5iinm4310lkpvbal1spve&quot;); // 	fprintf(stderr, &quot;out of memory\n&quot;);</span>
-<span class="nc" id="L126">UNSUPPORTED(&quot;3m406diamp5s5kwcqtwo4pshf&quot;); // 	goto bad;</span>
+<span class="fc" id="L117">xlp.spdx = RTreeOpen();</span>
+<span class="pc bpc" id="L118" title="1 of 2 branches missed.">if ((xlp.spdx) == null) {</span>
+<span class="nc" id="L119">UNSUPPORTED(&quot;4t1y5iinm4310lkpvbal1spve&quot;); // 	fprintf(stderr, &quot;out of memory\n&quot;);</span>
+<span class="nc" id="L120">UNSUPPORTED(&quot;3m406diamp5s5kwcqtwo4pshf&quot;); // 	goto bad;</span>
      }
 /* save arg pointers in the handle */
-<span class="fc" id="L129">xlp.objs = objs;</span>
-<span class="fc" id="L130">xlp.n_objs = n_objs;</span>
-<span class="fc" id="L131">xlp.lbls = lbls;</span>
-<span class="fc" id="L132">xlp.n_lbls = n_lbls;</span>
-<span class="fc" id="L133">xlp.params = params;</span>
-<span class="fc" id="L134">return (ST_XLabels_t) xlp;</span>
-} finally {
-<span class="fc" id="L136">LEAVING(&quot;88mbfm305igsr7cew5qx6yldp&quot;,&quot;xlnew&quot;);</span>
-}
+<span class="fc" id="L123">xlp.objs = objs;</span>
+<span class="fc" id="L124">xlp.n_objs = n_objs;</span>
+<span class="fc" id="L125">xlp.lbls = lbls;</span>
+<span class="fc" id="L126">xlp.n_lbls = n_lbls;</span>
+<span class="fc" id="L127">xlp.params = params;</span>
+<span class="fc" id="L128">return (ST_XLabels_t) xlp;</span>
 //UNSUPPORTED(&quot;98zx7s9vt8t1s5x9l35evcxnz&quot;); //   bad:
 //UNSUPPORTED(&quot;66s40csd2ivd8rx4h2ut8oai5&quot;); //     if (xlp-&gt;hdx)
 //UNSUPPORTED(&quot;8mg8tqxa78f1nfk4jh9drw2n0&quot;); // 	dtclose(xlp-&gt;hdx);
@@ -153,14 +144,10 @@ ST_XLabels_t xlp;
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;xlfree&quot;, key=&quot;apvhod2s1yjb8717rb7gie2kb&quot;, definition=&quot;static void xlfree(XLabels_t * xlp)&quot;)
 public static void xlfree(ST_XLabels_t xlp) {
-<span class="fc" id="L156">ENTERING(&quot;apvhod2s1yjb8717rb7gie2kb&quot;,&quot;xlfree&quot;);</span>
-try {
-<span class="fc" id="L158">     RTreeClose((ST_RTree) xlp.spdx);</span>
-<span class="fc" id="L159">     Memory.free(xlp);</span>
-} finally {
-<span class="fc" id="L161">LEAVING(&quot;apvhod2s1yjb8717rb7gie2kb&quot;,&quot;xlfree&quot;);</span>
-}
-<span class="fc" id="L163">}</span>
+<span class="fc" id="L147">ENTERING(&quot;apvhod2s1yjb8717rb7gie2kb&quot;,&quot;xlfree&quot;);</span>
+<span class="fc" id="L148">     RTreeClose((ST_RTree) xlp.spdx);</span>
+<span class="fc" id="L149">     Memory.free(xlp);</span>
+<span class="fc" id="L150">}</span>
 
 
 
@@ -170,34 +157,30 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;floorLog2&quot;, key=&quot;6lz36gkh8fla3z6f0lxniy368&quot;, definition=&quot;static int floorLog2(unsigned int n)&quot;)
 public static int floorLog2(int n) {
-<span class="fc" id="L173">ENTERING(&quot;6lz36gkh8fla3z6f0lxniy368&quot;,&quot;floorLog2&quot;);</span>
-try {
-<span class="fc" id="L175">    int pos = 0;</span>
-<span class="pc bpc" id="L176" title="1 of 2 branches missed.">    if (n == 0)</span>
-<span class="nc" id="L177">	return -1;</span>
-<span class="pc bpc" id="L178" title="1 of 2 branches missed.">    if (n &gt;= 1 &lt;&lt; 16) {</span>
-<span class="nc" id="L179">	n &gt;&gt;= 16;</span>
-<span class="nc" id="L180">	pos += 16;</span>
+<span class="fc" id="L160">ENTERING(&quot;6lz36gkh8fla3z6f0lxniy368&quot;,&quot;floorLog2&quot;);</span>
+<span class="fc" id="L161">    int pos = 0;</span>
+<span class="pc bpc" id="L162" title="1 of 2 branches missed.">    if (n == 0)</span>
+<span class="nc" id="L163">	return -1;</span>
+<span class="pc bpc" id="L164" title="1 of 2 branches missed.">    if (n &gt;= 1 &lt;&lt; 16) {</span>
+<span class="nc" id="L165">	n &gt;&gt;= 16;</span>
+<span class="nc" id="L166">	pos += 16;</span>
     }
-<span class="fc bfc" id="L182" title="All 2 branches covered.">    if (n &gt;= 1 &lt;&lt; 8) {</span>
-<span class="fc" id="L183">	n &gt;&gt;= 8;</span>
-<span class="fc" id="L184">	pos += 8;</span>
+<span class="fc bfc" id="L168" title="All 2 branches covered.">    if (n &gt;= 1 &lt;&lt; 8) {</span>
+<span class="fc" id="L169">	n &gt;&gt;= 8;</span>
+<span class="fc" id="L170">	pos += 8;</span>
     }
-<span class="fc bfc" id="L186" title="All 2 branches covered.">    if (n &gt;= 1 &lt;&lt; 4) {</span>
-<span class="fc" id="L187">	n &gt;&gt;= 4;</span>
-<span class="fc" id="L188">	pos += 4;</span>
+<span class="fc bfc" id="L172" title="All 2 branches covered.">    if (n &gt;= 1 &lt;&lt; 4) {</span>
+<span class="fc" id="L173">	n &gt;&gt;= 4;</span>
+<span class="fc" id="L174">	pos += 4;</span>
     }
-<span class="fc bfc" id="L190" title="All 2 branches covered.">    if (n &gt;= 1 &lt;&lt; 2) {</span>
-<span class="fc" id="L191">	n &gt;&gt;= 2;</span>
-<span class="fc" id="L192">	pos += 2;</span>
+<span class="fc bfc" id="L176" title="All 2 branches covered.">    if (n &gt;= 1 &lt;&lt; 2) {</span>
+<span class="fc" id="L177">	n &gt;&gt;= 2;</span>
+<span class="fc" id="L178">	pos += 2;</span>
     }
-<span class="fc bfc" id="L194" title="All 2 branches covered.">    if (n &gt;= 1 &lt;&lt; 1) {</span>
-<span class="fc" id="L195">	pos += 1;</span>
+<span class="fc bfc" id="L180" title="All 2 branches covered.">    if (n &gt;= 1 &lt;&lt; 1) {</span>
+<span class="fc" id="L181">	pos += 1;</span>
     }
-<span class="fc" id="L197">    return pos;</span>
-} finally {
-<span class="fc" id="L199">LEAVING(&quot;6lz36gkh8fla3z6f0lxniy368&quot;,&quot;floorLog2&quot;);</span>
-}
+<span class="fc" id="L183">    return pos;</span>
 }
 
 
@@ -208,14 +191,10 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;xlhorder&quot;, key=&quot;uvnzthcpf4xiih05gxie2rx1&quot;, definition=&quot;unsigned int xlhorder(XLabels_t * xlp)&quot;)
 public static int xlhorder(ST_XLabels_t xlp) {
-<span class="fc" id="L211">ENTERING(&quot;uvnzthcpf4xiih05gxie2rx1&quot;,&quot;xlhorder&quot;);</span>
-try {
-<span class="fc" id="L213">    double maxx = xlp.params.bb.UR.x;</span>
-<span class="fc" id="L214">    double maxy = xlp.params.bb.UR.y;</span>
-<span class="fc bfc" id="L215" title="All 2 branches covered.">    return floorLog2(maxx &gt; maxy ? (int)maxx : (int)maxy) + 1;</span>
-} finally {
-<span class="fc" id="L217">LEAVING(&quot;uvnzthcpf4xiih05gxie2rx1&quot;,&quot;xlhorder&quot;);</span>
-}
+<span class="fc" id="L194">ENTERING(&quot;uvnzthcpf4xiih05gxie2rx1&quot;,&quot;xlhorder&quot;);</span>
+<span class="fc" id="L195">    double maxx = xlp.params.bb.UR.x;</span>
+<span class="fc" id="L196">    double maxy = xlp.params.bb.UR.y;</span>
+<span class="fc bfc" id="L197" title="All 2 branches covered.">    return floorLog2(maxx &gt; maxy ? (int)maxx : (int)maxy) + 1;</span>
 }
 
 
@@ -226,28 +205,24 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;hd_hil_s_from_xy&quot;, key=&quot;9lkyvq87bawe3yon7bdwvcjzq&quot;, definition=&quot;static unsigned int hd_hil_s_from_xy(point p, int n)&quot;)
 public static int hd_hil_s_from_xy(ST_point p, int n) {
-<span class="fc" id="L229">ENTERING(&quot;9lkyvq87bawe3yon7bdwvcjzq&quot;,&quot;hd_hil_s_from_xy&quot;);</span>
-try {
-<span class="fc" id="L231">	return hd_hil_s_from_xy_((ST_point) p.copy(), n);</span>
-} finally {
-<span class="fc" id="L233">LEAVING(&quot;9lkyvq87bawe3yon7bdwvcjzq&quot;,&quot;hd_hil_s_from_xy&quot;);</span>
-}
+<span class="fc" id="L208">ENTERING(&quot;9lkyvq87bawe3yon7bdwvcjzq&quot;,&quot;hd_hil_s_from_xy&quot;);</span>
+<span class="fc" id="L209">	return hd_hil_s_from_xy_((ST_point) p.copy(), n);</span>
 }
 private static int hd_hil_s_from_xy_(ST_point p, int n) {
-<span class="fc" id="L237">     int i, x = p.x, y = p.y, xi, yi;</span>
+<span class="fc" id="L212">     int i, x = p.x, y = p.y, xi, yi;</span>
      int s;
-<span class="fc" id="L239">     s = 0;			/* Initialize. */</span>
-<span class="fc bfc" id="L240" title="All 2 branches covered.">     for (i = n - 1; i &gt;= 0; i--) {</span>
-<span class="fc" id="L241"> 	xi = (x &gt;&gt; i) &amp; 1;	/* Get bit i of x. */</span>
-<span class="fc" id="L242"> 	yi = (y &gt;&gt; i) &amp; 1;	/* Get bit i of y. */</span>
-<span class="fc" id="L243"> 	s = 4 * s + 2 * xi + (xi ^ yi);	/* Append two bits to s. */</span>
-<span class="fc" id="L244"> 	x = x ^ y;		/* These 3 lines swap */</span>
-<span class="fc" id="L245"> 	y = y ^ (x &amp; (yi - 1));	/* x and y if yi = 0. */</span>
-<span class="fc" id="L246"> 	x = x ^ y;</span>
-<span class="fc" id="L247"> 	x = x ^ (-xi &amp; (yi - 1));	/* Complement x and y if */</span>
-<span class="fc" id="L248"> 	y = y ^ (-xi &amp; (yi - 1));	/* xi = 1 and yi = 0. */</span>
+<span class="fc" id="L214">     s = 0;			/* Initialize. */</span>
+<span class="fc bfc" id="L215" title="All 2 branches covered.">     for (i = n - 1; i &gt;= 0; i--) {</span>
+<span class="fc" id="L216"> 	xi = (x &gt;&gt; i) &amp; 1;	/* Get bit i of x. */</span>
+<span class="fc" id="L217"> 	yi = (y &gt;&gt; i) &amp; 1;	/* Get bit i of y. */</span>
+<span class="fc" id="L218"> 	s = 4 * s + 2 * xi + (xi ^ yi);	/* Append two bits to s. */</span>
+<span class="fc" id="L219"> 	x = x ^ y;		/* These 3 lines swap */</span>
+<span class="fc" id="L220"> 	y = y ^ (x &amp; (yi - 1));	/* x and y if yi = 0. */</span>
+<span class="fc" id="L221"> 	x = x ^ y;</span>
+<span class="fc" id="L222"> 	x = x ^ (-xi &amp; (yi - 1));	/* Complement x and y if */</span>
+<span class="fc" id="L223"> 	y = y ^ (-xi &amp; (yi - 1));	/* xi = 1 and yi = 0. */</span>
      }
-<span class="fc" id="L250">     return s;</span>
+<span class="fc" id="L225">     return s;</span>
  }
 
 
@@ -258,31 +233,27 @@ private static int hd_hil_s_from_xy_(ST_point p, int n) {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;aabbaabb&quot;, key=&quot;bpkzwylrchx5wta1qhytfgbtr&quot;, definition=&quot;static double aabbaabb(Rect_t * r, Rect_t * s)&quot;)
 public static double aabbaabb(ST_Rect_t r, ST_Rect_t s) {
-<span class="fc" id="L261">ENTERING(&quot;bpkzwylrchx5wta1qhytfgbtr&quot;,&quot;aabbaabb&quot;);</span>
-try {
+<span class="fc" id="L236">ENTERING(&quot;bpkzwylrchx5wta1qhytfgbtr&quot;,&quot;aabbaabb&quot;);</span>
      /* per dimension if( max &lt; omin || min &gt; omax) */
      double iminx, iminy, imaxx, imaxy;
-<span class="fc bfc" id="L265" title="All 4 branches covered.">     if (r.boundary[2] &lt; s.boundary[0] || r.boundary[0] &gt; s.boundary[2])</span>
-<span class="fc" id="L266"> 	return 0;</span>
-<span class="fc bfc" id="L267" title="All 4 branches covered.">     if (r.boundary[3] &lt; s.boundary[1] || r.boundary[1] &gt; s.boundary[3])</span>
-<span class="fc" id="L268">  	return 0;</span>
+<span class="fc bfc" id="L239" title="All 4 branches covered.">     if (r.boundary[2] &lt; s.boundary[0] || r.boundary[0] &gt; s.boundary[2])</span>
+<span class="fc" id="L240"> 	return 0;</span>
+<span class="fc bfc" id="L241" title="All 4 branches covered.">     if (r.boundary[3] &lt; s.boundary[1] || r.boundary[1] &gt; s.boundary[3])</span>
+<span class="fc" id="L242">  	return 0;</span>
      /* if we get here we have an intersection */
      /* rightmost left edge of the 2 rectangles */
      iminx =
-<span class="fc bfc" id="L272" title="All 2 branches covered."> 	r.boundary[0] &gt; s.boundary[0] ? r.boundary[0] : s.boundary[0];</span>
+<span class="fc bfc" id="L246" title="All 2 branches covered."> 	r.boundary[0] &gt; s.boundary[0] ? r.boundary[0] : s.boundary[0];</span>
      /* upmost bottom edge */
      iminy =
-<span class="fc bfc" id="L275" title="All 2 branches covered."> 	r.boundary[1] &gt; s.boundary[1] ? r.boundary[1] : s.boundary[1];</span>
+<span class="fc bfc" id="L249" title="All 2 branches covered."> 	r.boundary[1] &gt; s.boundary[1] ? r.boundary[1] : s.boundary[1];</span>
      /* leftmost right edge */
      imaxx =
-<span class="fc bfc" id="L278" title="All 2 branches covered."> 	r.boundary[2] &lt; s.boundary[2] ? r.boundary[2] : s.boundary[2];</span>
+<span class="fc bfc" id="L252" title="All 2 branches covered."> 	r.boundary[2] &lt; s.boundary[2] ? r.boundary[2] : s.boundary[2];</span>
      /* downmost top edge */
      imaxy =
-<span class="fc bfc" id="L281" title="All 2 branches covered."> 	r.boundary[3] &lt; s.boundary[3] ? r.boundary[3] : s.boundary[3];</span>
-<span class="fc" id="L282">     return (imaxx - iminx) * (imaxy - iminy);</span>
-} finally {
-<span class="fc" id="L284">LEAVING(&quot;bpkzwylrchx5wta1qhytfgbtr&quot;,&quot;aabbaabb&quot;);</span>
-}
+<span class="fc bfc" id="L255" title="All 2 branches covered."> 	r.boundary[3] &lt; s.boundary[3] ? r.boundary[3] : s.boundary[3];</span>
+<span class="fc" id="L256">     return (imaxx - iminx) * (imaxy - iminy);</span>
 }
 
 
@@ -293,23 +264,19 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;lblenclosing&quot;, key=&quot;2g71cq6f8w5jbmbnn2x9y5qfq&quot;, definition=&quot;static int lblenclosing(object_t * objp, object_t * objp1)&quot;)
 public static boolean lblenclosing(ST_object_t objp, ST_object_t objp1) {
-<span class="fc" id="L296">ENTERING(&quot;2g71cq6f8w5jbmbnn2x9y5qfq&quot;,&quot;lblenclosing&quot;);</span>
-try {
-<span class="fc" id="L298">	CArray&lt;ST_xlabel_t&gt; xlp = objp.lbl;</span>
+<span class="fc" id="L267">ENTERING(&quot;2g71cq6f8w5jbmbnn2x9y5qfq&quot;,&quot;lblenclosing&quot;);</span>
+<span class="fc" id="L268">	CArray&lt;ST_xlabel_t&gt; xlp = objp.lbl;</span>
 //   assert(objp1-&gt;sz.x == 0 &amp;&amp; objp1-&gt;sz.y == 0);
-<span class="pc bpc" id="L300" title="1 of 2 branches missed.">   if((xlp) == null) return false;</span>
-<span class="fc bfc" id="L301" title="All 2 branches covered.">      return objp1.pos.x &gt; xlp.get__(0).pos.x &amp;&amp;</span>
-<span class="fc bfc" id="L302" title="All 2 branches covered.">    		  objp1.pos.x &lt; (xlp.get__(0).pos.x + xlp.get__(0).sz.y) &amp;&amp;</span>
-<span class="fc bfc" id="L303" title="All 2 branches covered.">    		  objp1.pos.y &gt; xlp.get__(0).pos.y &amp;&amp;</span>
-<span class="fc bfc" id="L304" title="All 2 branches covered.">    		  objp1.pos.y &lt; (xlp.get__(0).pos.y + xlp.get__(0).sz.y);</span>
+<span class="pc bpc" id="L270" title="1 of 2 branches missed.">   if((xlp) == null) return false;</span>
+<span class="fc bfc" id="L271" title="All 2 branches covered.">      return objp1.pos.x &gt; xlp.get__(0).pos.x &amp;&amp;</span>
+<span class="fc bfc" id="L272" title="All 2 branches covered.">    		  objp1.pos.x &lt; (xlp.get__(0).pos.x + xlp.get__(0).sz.y) &amp;&amp;</span>
+<span class="fc bfc" id="L273" title="All 2 branches covered.">    		  objp1.pos.y &gt; xlp.get__(0).pos.y &amp;&amp;</span>
+<span class="fc bfc" id="L274" title="All 2 branches covered.">    		  objp1.pos.y &lt; (xlp.get__(0).pos.y + xlp.get__(0).sz.y);</span>
 //   UNSUPPORTED(&quot;exdts7f2bpam5122kabq2b86c&quot;); //   return objp1-&gt;pos.x &gt; xlp-&gt;pos.x &amp;&amp;
 //   UNSUPPORTED(&quot;99uxf5dqw5nzdymlzfj764uol&quot;); // 	 objp1-&gt;pos.x &lt; (xlp-&gt;pos.x + xlp-&gt;sz.x) &amp;&amp;
 //   UNSUPPORTED(&quot;epx7s3oiw75fuioasz208w1k1&quot;); // 	 objp1-&gt;pos.y &gt; xlp-&gt;pos.y &amp;&amp;
 //   UNSUPPORTED(&quot;29g3tye8vebllnv9b91xyntzi&quot;); // 	 objp1-&gt;pos.y &lt; (xlp-&gt;pos.y + xlp-&gt;sz.y);
 //   UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }
-} finally {
-<span class="fc" id="L311">LEAVING(&quot;2g71cq6f8w5jbmbnn2x9y5qfq&quot;,&quot;lblenclosing&quot;);</span>
-}
 }
 
 
@@ -321,16 +288,12 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;objp2rect&quot;, key=&quot;dq1wkb4oxshdggv6cwtgas6m&quot;, definition=&quot;static void objp2rect(object_t * op, Rect_t * r)&quot;)
 public static void objp2rect(ST_object_t op, ST_Rect_t r) {
-<span class="fc" id="L324">ENTERING(&quot;dq1wkb4oxshdggv6cwtgas6m&quot;,&quot;objp2rect&quot;);</span>
-try {
-<span class="fc" id="L326">	r.boundary[0]=((int)op.pos.x);</span>
-<span class="fc" id="L327">	r.boundary[1]=((int)op.pos.y);</span>
-<span class="fc" id="L328">	r.boundary[2]=((int)(op.pos.x+op.sz.x));</span>
-<span class="fc" id="L329">	r.boundary[3]=((int)(op.pos.y+op.sz.y));</span>
-} finally {
-<span class="fc" id="L331">LEAVING(&quot;dq1wkb4oxshdggv6cwtgas6m&quot;,&quot;objp2rect&quot;);</span>
-}
-<span class="fc" id="L333">}</span>
+<span class="fc" id="L291">ENTERING(&quot;dq1wkb4oxshdggv6cwtgas6m&quot;,&quot;objp2rect&quot;);</span>
+<span class="fc" id="L292">	r.boundary[0]=((int)op.pos.x);</span>
+<span class="fc" id="L293">	r.boundary[1]=((int)op.pos.y);</span>
+<span class="fc" id="L294">	r.boundary[2]=((int)(op.pos.x+op.sz.x));</span>
+<span class="fc" id="L295">	r.boundary[3]=((int)(op.pos.y+op.sz.y));</span>
+<span class="fc" id="L296">}</span>
 
 
 
@@ -340,17 +303,13 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;objplp2rect&quot;, key=&quot;71b5ttp3xs7lo9fqgb7ypyqgx&quot;, definition=&quot;static void objplp2rect(object_t * objp, Rect_t * r)&quot;)
 public static void objplp2rect(ST_object_t objp, ST_Rect_t r) {
-<span class="fc" id="L343">ENTERING(&quot;71b5ttp3xs7lo9fqgb7ypyqgx&quot;,&quot;objplp2rect&quot;);</span>
-try {
-<span class="fc" id="L345">	CArray&lt;ST_xlabel_t&gt; lp = objp.lbl;</span>
-<span class="fc" id="L346">    r.boundary[0]=((int)lp.get__(0).pos.x);</span>
-<span class="fc" id="L347">    r.boundary[1]=((int)lp.get__(0).pos.y);</span>
-<span class="fc" id="L348">    r.boundary[2]=((int)(lp.get__(0).pos.x+lp.get__(0).sz.x));</span>
-<span class="fc" id="L349">    r.boundary[3]=((int)(lp.get__(0).pos.y+lp.get__(0).sz.y));</span>
-} finally {
-<span class="fc" id="L351">LEAVING(&quot;71b5ttp3xs7lo9fqgb7ypyqgx&quot;,&quot;objplp2rect&quot;);</span>
-}
-<span class="fc" id="L353">}</span>
+<span class="fc" id="L306">ENTERING(&quot;71b5ttp3xs7lo9fqgb7ypyqgx&quot;,&quot;objplp2rect&quot;);</span>
+<span class="fc" id="L307">	CArray&lt;ST_xlabel_t&gt; lp = objp.lbl;</span>
+<span class="fc" id="L308">    r.boundary[0]=((int)lp.get__(0).pos.x);</span>
+<span class="fc" id="L309">    r.boundary[1]=((int)lp.get__(0).pos.y);</span>
+<span class="fc" id="L310">    r.boundary[2]=((int)(lp.get__(0).pos.x+lp.get__(0).sz.x));</span>
+<span class="fc" id="L311">    r.boundary[3]=((int)(lp.get__(0).pos.y+lp.get__(0).sz.y));</span>
+<span class="fc" id="L312">}</span>
 
 
 
@@ -360,24 +319,20 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;objplpmks&quot;, key=&quot;ksqjbiie0e6vvaeawdxriie5&quot;, definition=&quot;static Rect_t objplpmks(XLabels_t * xlp, object_t * objp)&quot;)
 public static ST_Rect_t objplpmks(ST_XLabels_t xlp, ST_object_t objp) {
-<span class="fc" id="L363">ENTERING(&quot;ksqjbiie0e6vvaeawdxriie5&quot;,&quot;objplpmks&quot;);</span>
-try {
-<span class="fc" id="L365">     final ST_Rect_t rect = new ST_Rect_t();</span>
-<span class="fc" id="L366">     final ST_pointf p = new ST_pointf();</span>
-<span class="fc" id="L367">     p.x = 0;</span>
-<span class="fc" id="L368">     p.y = 0;</span>
-<span class="fc bfc" id="L369" title="All 2 branches covered.">     if (objp.lbl!=null)</span>
-<span class="fc" id="L370">    	 p.___(objp.lbl.get__(0).sz);</span>
-<span class="fc" id="L371">     rect.boundary[0]=((int) Math.floor(objp.pos.x - p.x));</span>
-<span class="fc" id="L372">     rect.boundary[1]=((int) Math.floor(objp.pos.y - p.y));</span>
-<span class="fc" id="L373">     rect.boundary[2]=((int) Math.ceil(objp.pos.x + objp.sz.x + p.x));</span>
+<span class="fc" id="L322">ENTERING(&quot;ksqjbiie0e6vvaeawdxriie5&quot;,&quot;objplpmks&quot;);</span>
+<span class="fc" id="L323">     final ST_Rect_t rect = new ST_Rect_t();</span>
+<span class="fc" id="L324">     final ST_pointf p = new ST_pointf();</span>
+<span class="fc" id="L325">     p.x = 0;</span>
+<span class="fc" id="L326">     p.y = 0;</span>
+<span class="fc bfc" id="L327" title="All 2 branches covered.">     if (objp.lbl!=null)</span>
+<span class="fc" id="L328">    	 p.___(objp.lbl.get__(0).sz);</span>
+<span class="fc" id="L329">     rect.boundary[0]=((int) Math.floor(objp.pos.x - p.x));</span>
+<span class="fc" id="L330">     rect.boundary[1]=((int) Math.floor(objp.pos.y - p.y));</span>
+<span class="fc" id="L331">     rect.boundary[2]=((int) Math.ceil(objp.pos.x + objp.sz.x + p.x));</span>
      //     assert(rect.boundary[2] &lt; INT_MAX);
-<span class="fc" id="L375">     rect.boundary[3]=((int) Math.ceil(objp.pos.y + objp.sz.y + p.y));</span>
+<span class="fc" id="L333">     rect.boundary[3]=((int) Math.ceil(objp.pos.y + objp.sz.y + p.y));</span>
      //     assert(rect.boundary[3] &lt; INT_MAX);
-<span class="fc" id="L377">     return rect;</span>
-} finally {
-<span class="fc" id="L379">LEAVING(&quot;ksqjbiie0e6vvaeawdxriie5&quot;,&quot;objplpmks&quot;);</span>
-}
+<span class="fc" id="L335">     return rect;</span>
 }
 
 
@@ -388,41 +343,37 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;getintrsxi&quot;, key=&quot;calnhom3s9dqvvi6crrz3h2wp&quot;, definition=&quot;static int getintrsxi(XLabels_t * xlp, object_t * op, object_t * cp)&quot;)
 public static int getintrsxi(ST_XLabels_t xlp, ST_object_t  op, ST_object_t cp) {
-<span class="fc" id="L391">ENTERING(&quot;calnhom3s9dqvvi6crrz3h2wp&quot;,&quot;getintrsxi&quot;);</span>
-try {
-<span class="fc" id="L393">     int i = -1;</span>
-<span class="fc" id="L394">     CArray&lt;ST_xlabel_t&gt; lp = op.lbl, clp = cp.lbl;</span>
-<span class="pc bpc" id="L395" title="1 of 2 branches missed.">     assert(lp != clp);</span>
-<span class="pc bpc" id="L396" title="3 of 4 branches missed.">     if (lp.get__(0).set == 0 || clp.get__(0).set == 0)</span>
-<span class="fc" id="L397"> 	return i;</span>
-<span class="nc" id="L398">UNSUPPORTED(&quot;bofpvwtmumoe1ckgnlgbwg8bt&quot;); //     if ((op-&gt;pos.x == 0.0 &amp;&amp; op-&gt;pos.y == 0.0) ||</span>
-<span class="nc" id="L399">UNSUPPORTED(&quot;f039op8rn0jopi9r8kora4cwz&quot;); // 	(cp-&gt;pos.x == 0.0 &amp;&amp; cp-&gt;pos.y == 0.0))</span>
-<span class="nc" id="L400">UNSUPPORTED(&quot;11drvggon8u61uz4iw75insly&quot;); // 	return i;</span>
-<span class="nc" id="L401">UNSUPPORTED(&quot;5t4dji6xy0hdyx5wguao13hy5&quot;); //     if (cp-&gt;pos.y &lt; op-&gt;pos.y)</span>
-<span class="nc" id="L402">UNSUPPORTED(&quot;kx0a7gocqji2ms0neepjemp0&quot;); // 	if (cp-&gt;pos.x &lt; op-&gt;pos.x)</span>
-<span class="nc" id="L403">UNSUPPORTED(&quot;al11nyatzn20y82ligyxw6doz&quot;); // 	    i = 0;</span>
-<span class="nc" id="L404">UNSUPPORTED(&quot;6u28hrhgdf9tpy6v85nmoma8q&quot;); // 	else if (cp-&gt;pos.x &gt; op-&gt;pos.x)</span>
-<span class="nc" id="L405">UNSUPPORTED(&quot;3nbwdw3wfkpmnrf8loezvflkx&quot;); // 	    i = 2;</span>
-<span class="nc" id="L406">UNSUPPORTED(&quot;9352ql3e58qs4fzapgjfrms2s&quot;); // 	else</span>
-<span class="nc" id="L407">UNSUPPORTED(&quot;akdfo982ws6tlct2c4wlm7hdb&quot;); // 	    i = 1;</span>
-<span class="nc" id="L408">UNSUPPORTED(&quot;6h2iz13c1pog9oqz0a4f1sqth&quot;); //     else if (cp-&gt;pos.y &gt; op-&gt;pos.y)</span>
-<span class="nc" id="L409">UNSUPPORTED(&quot;kx0a7gocqji2ms0neepjemp0&quot;); // 	if (cp-&gt;pos.x &lt; op-&gt;pos.x)</span>
-<span class="nc" id="L410">UNSUPPORTED(&quot;2rdl000508m132a9u1h076lba&quot;); // 	    i = 6;</span>
-<span class="nc" id="L411">UNSUPPORTED(&quot;6u28hrhgdf9tpy6v85nmoma8q&quot;); // 	else if (cp-&gt;pos.x &gt; op-&gt;pos.x)</span>
-<span class="nc" id="L412">UNSUPPORTED(&quot;7p6vu0p80gdkcsj4l5hz59dqb&quot;); // 	    i = 8;</span>
-<span class="nc" id="L413">UNSUPPORTED(&quot;9352ql3e58qs4fzapgjfrms2s&quot;); // 	else</span>
-<span class="nc" id="L414">UNSUPPORTED(&quot;69apu46xpi0gdi4dt1tir6dbh&quot;); // 	    i = 7;</span>
-<span class="nc" id="L415">UNSUPPORTED(&quot;73lwftxejfwwrm0v22inmutya&quot;); //     else if (cp-&gt;pos.x &lt; op-&gt;pos.x)</span>
-<span class="nc" id="L416">UNSUPPORTED(&quot;9t0t38axcdz9uuxxaxd4e5oi2&quot;); // 	i = 3;</span>
-<span class="nc" id="L417">UNSUPPORTED(&quot;an605gtk4m1ql9srrrj5k6dah&quot;); //     else if (cp-&gt;pos.x &gt; op-&gt;pos.x)</span>
-<span class="nc" id="L418">UNSUPPORTED(&quot;cmp9l0lizmu0ars1jf1oxdms&quot;); // 	i = 5;</span>
-<span class="nc" id="L419">UNSUPPORTED(&quot;ahwo5hst5k1gyq20ve63ahe81&quot;); //     return i;</span>
-<span class="nc" id="L420">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
+<span class="fc" id="L346">ENTERING(&quot;calnhom3s9dqvvi6crrz3h2wp&quot;,&quot;getintrsxi&quot;);</span>
+<span class="fc" id="L347">     int i = -1;</span>
+<span class="fc" id="L348">     CArray&lt;ST_xlabel_t&gt; lp = op.lbl, clp = cp.lbl;</span>
+<span class="pc bpc" id="L349" title="1 of 2 branches missed.">     assert(lp != clp);</span>
+<span class="pc bpc" id="L350" title="3 of 4 branches missed.">     if (lp.get__(0).set == 0 || clp.get__(0).set == 0)</span>
+<span class="fc" id="L351"> 	return i;</span>
+<span class="nc" id="L352">UNSUPPORTED(&quot;bofpvwtmumoe1ckgnlgbwg8bt&quot;); //     if ((op-&gt;pos.x == 0.0 &amp;&amp; op-&gt;pos.y == 0.0) ||</span>
+<span class="nc" id="L353">UNSUPPORTED(&quot;f039op8rn0jopi9r8kora4cwz&quot;); // 	(cp-&gt;pos.x == 0.0 &amp;&amp; cp-&gt;pos.y == 0.0))</span>
+<span class="nc" id="L354">UNSUPPORTED(&quot;11drvggon8u61uz4iw75insly&quot;); // 	return i;</span>
+<span class="nc" id="L355">UNSUPPORTED(&quot;5t4dji6xy0hdyx5wguao13hy5&quot;); //     if (cp-&gt;pos.y &lt; op-&gt;pos.y)</span>
+<span class="nc" id="L356">UNSUPPORTED(&quot;kx0a7gocqji2ms0neepjemp0&quot;); // 	if (cp-&gt;pos.x &lt; op-&gt;pos.x)</span>
+<span class="nc" id="L357">UNSUPPORTED(&quot;al11nyatzn20y82ligyxw6doz&quot;); // 	    i = 0;</span>
+<span class="nc" id="L358">UNSUPPORTED(&quot;6u28hrhgdf9tpy6v85nmoma8q&quot;); // 	else if (cp-&gt;pos.x &gt; op-&gt;pos.x)</span>
+<span class="nc" id="L359">UNSUPPORTED(&quot;3nbwdw3wfkpmnrf8loezvflkx&quot;); // 	    i = 2;</span>
+<span class="nc" id="L360">UNSUPPORTED(&quot;9352ql3e58qs4fzapgjfrms2s&quot;); // 	else</span>
+<span class="nc" id="L361">UNSUPPORTED(&quot;akdfo982ws6tlct2c4wlm7hdb&quot;); // 	    i = 1;</span>
+<span class="nc" id="L362">UNSUPPORTED(&quot;6h2iz13c1pog9oqz0a4f1sqth&quot;); //     else if (cp-&gt;pos.y &gt; op-&gt;pos.y)</span>
+<span class="nc" id="L363">UNSUPPORTED(&quot;kx0a7gocqji2ms0neepjemp0&quot;); // 	if (cp-&gt;pos.x &lt; op-&gt;pos.x)</span>
+<span class="nc" id="L364">UNSUPPORTED(&quot;2rdl000508m132a9u1h076lba&quot;); // 	    i = 6;</span>
+<span class="nc" id="L365">UNSUPPORTED(&quot;6u28hrhgdf9tpy6v85nmoma8q&quot;); // 	else if (cp-&gt;pos.x &gt; op-&gt;pos.x)</span>
+<span class="nc" id="L366">UNSUPPORTED(&quot;7p6vu0p80gdkcsj4l5hz59dqb&quot;); // 	    i = 8;</span>
+<span class="nc" id="L367">UNSUPPORTED(&quot;9352ql3e58qs4fzapgjfrms2s&quot;); // 	else</span>
+<span class="nc" id="L368">UNSUPPORTED(&quot;69apu46xpi0gdi4dt1tir6dbh&quot;); // 	    i = 7;</span>
+<span class="nc" id="L369">UNSUPPORTED(&quot;73lwftxejfwwrm0v22inmutya&quot;); //     else if (cp-&gt;pos.x &lt; op-&gt;pos.x)</span>
+<span class="nc" id="L370">UNSUPPORTED(&quot;9t0t38axcdz9uuxxaxd4e5oi2&quot;); // 	i = 3;</span>
+<span class="nc" id="L371">UNSUPPORTED(&quot;an605gtk4m1ql9srrrj5k6dah&quot;); //     else if (cp-&gt;pos.x &gt; op-&gt;pos.x)</span>
+<span class="nc" id="L372">UNSUPPORTED(&quot;cmp9l0lizmu0ars1jf1oxdms&quot;); // 	i = 5;</span>
+<span class="nc" id="L373">UNSUPPORTED(&quot;ahwo5hst5k1gyq20ve63ahe81&quot;); //     return i;</span>
+<span class="nc" id="L374">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
 
-<span class="nc" id="L422">throw new UnsupportedOperationException();</span>
-} finally {
-<span class="fc" id="L424">LEAVING(&quot;calnhom3s9dqvvi6crrz3h2wp&quot;,&quot;getintrsxi&quot;);</span>
-}
+<span class="nc" id="L376">throw new UnsupportedOperationException();</span>
 }
 
 
@@ -433,37 +384,33 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;recordointrsx&quot;, key=&quot;52awwxu810dg9a2pjq45aomam&quot;, definition=&quot;static double recordointrsx(XLabels_t * xlp, object_t * op, object_t * cp, Rect_t * rp, 	      double a, object_t * intrsx[9])&quot;)
 public static double recordointrsx(ST_XLabels_t xlp, ST_object_t op, ST_object_t cp, ST_Rect_t rp, double a, ST_object_t[] intrsx) {
-<span class="fc" id="L436">ENTERING(&quot;52awwxu810dg9a2pjq45aomam&quot;,&quot;recordointrsx&quot;);</span>
-try {
-<span class="fc" id="L438">     int i = getintrsxi(xlp, op, cp);</span>
-<span class="pc bpc" id="L439" title="1 of 2 branches missed.">     if (i &lt; 0)</span>
-<span class="fc" id="L440"> 	i = 5;</span>
-<span class="fc bfc" id="L441" title="All 2 branches covered.">     if (intrsx[i] != null) {</span>
-<span class="fc" id="L442"> 	double sa, maxa = 0.0;</span>
-<span class="fc" id="L443"> 	final ST_Rect_t srect = new ST_Rect_t();</span>
+<span class="fc" id="L387">ENTERING(&quot;52awwxu810dg9a2pjq45aomam&quot;,&quot;recordointrsx&quot;);</span>
+<span class="fc" id="L388">     int i = getintrsxi(xlp, op, cp);</span>
+<span class="pc bpc" id="L389" title="1 of 2 branches missed.">     if (i &lt; 0)</span>
+<span class="fc" id="L390"> 	i = 5;</span>
+<span class="fc bfc" id="L391" title="All 2 branches covered.">     if (intrsx[i] != null) {</span>
+<span class="fc" id="L392"> 	double sa, maxa = 0.0;</span>
+<span class="fc" id="L393"> 	final ST_Rect_t srect = new ST_Rect_t();</span>
  	/* keep maximally overlapping object */
-<span class="fc" id="L445"> 	objp2rect(intrsx[i], srect);</span>
-<span class="fc" id="L446"> 	sa = aabbaabb(rp, srect);</span>
-<span class="fc bfc" id="L447" title="All 2 branches covered."> 	if (sa &gt; a)</span>
-<span class="fc" id="L448"> 	    maxa = sa;</span>
+<span class="fc" id="L395"> 	objp2rect(intrsx[i], srect);</span>
+<span class="fc" id="L396"> 	sa = aabbaabb(rp, srect);</span>
+<span class="fc bfc" id="L397" title="All 2 branches covered."> 	if (sa &gt; a)</span>
+<span class="fc" id="L398"> 	    maxa = sa;</span>
  	/*keep maximally overlapping label */
-<span class="fc bfc" id="L450" title="All 2 branches covered."> 	if (intrsx[i].lbl!=null) {</span>
-<span class="fc" id="L451"> 	    objplp2rect(intrsx[i], srect);</span>
-<span class="fc" id="L452"> 	    sa = aabbaabb(rp, srect);</span>
-<span class="fc bfc" id="L453" title="All 2 branches covered."> 	    if (sa &gt; a)</span>
-<span class="pc bpc" id="L454" title="1 of 2 branches missed."> 		maxa = sa &gt; maxa ? sa : maxa;</span>
+<span class="fc bfc" id="L400" title="All 2 branches covered."> 	if (intrsx[i].lbl!=null) {</span>
+<span class="fc" id="L401"> 	    objplp2rect(intrsx[i], srect);</span>
+<span class="fc" id="L402"> 	    sa = aabbaabb(rp, srect);</span>
+<span class="fc bfc" id="L403" title="All 2 branches covered."> 	    if (sa &gt; a)</span>
+<span class="pc bpc" id="L404" title="1 of 2 branches missed."> 		maxa = sa &gt; maxa ? sa : maxa;</span>
  	}
-<span class="fc bfc" id="L456" title="All 2 branches covered."> 	if (maxa &gt; 0.0)</span>
-<span class="fc" id="L457"> 	    return maxa;</span>
+<span class="fc bfc" id="L406" title="All 2 branches covered."> 	if (maxa &gt; 0.0)</span>
+<span class="fc" id="L407"> 	    return maxa;</span>
  	/*replace overlapping label/object pair */
-<span class="fc" id="L459"> 	intrsx[i] = cp;</span>
-<span class="fc" id="L460"> 	return a;</span>
+<span class="fc" id="L409"> 	intrsx[i] = cp;</span>
+<span class="fc" id="L410"> 	return a;</span>
      }
-<span class="fc" id="L462">     intrsx[i] = cp;</span>
-<span class="fc" id="L463">     return a;</span>
-} finally {
-<span class="fc" id="L465">LEAVING(&quot;52awwxu810dg9a2pjq45aomam&quot;,&quot;recordointrsx&quot;);</span>
-}
+<span class="fc" id="L412">     intrsx[i] = cp;</span>
+<span class="fc" id="L413">     return a;</span>
 }
 
 
@@ -474,37 +421,33 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;recordlintrsx&quot;, key=&quot;2umrncgkunxoyeuc8i9hd5pwa&quot;, definition=&quot;static double recordlintrsx(XLabels_t * xlp, object_t * op, object_t * cp, Rect_t * rp, 	      double a, object_t * intrsx[9])&quot;)
 public static double recordlintrsx(ST_XLabels_t xlp, ST_object_t op, ST_object_t cp, ST_Rect_t rp, double a, ST_object_t intrsx[]) {
-<span class="fc" id="L477">ENTERING(&quot;2umrncgkunxoyeuc8i9hd5pwa&quot;,&quot;recordlintrsx&quot;);</span>
-try {
-<span class="fc" id="L479">     int i = getintrsxi(xlp, op, cp);</span>
-<span class="pc bpc" id="L480" title="1 of 2 branches missed.">     if (i &lt; 0)</span>
-<span class="fc" id="L481"> 	i = 5;</span>
-<span class="fc bfc" id="L482" title="All 2 branches covered.">     if (intrsx[i] != null) {</span>
-<span class="fc" id="L483"> 	double sa, maxa = 0.0;</span>
-<span class="fc" id="L484"> 	final ST_Rect_t srect = new ST_Rect_t();</span>
+<span class="fc" id="L424">ENTERING(&quot;2umrncgkunxoyeuc8i9hd5pwa&quot;,&quot;recordlintrsx&quot;);</span>
+<span class="fc" id="L425">     int i = getintrsxi(xlp, op, cp);</span>
+<span class="pc bpc" id="L426" title="1 of 2 branches missed.">     if (i &lt; 0)</span>
+<span class="fc" id="L427"> 	i = 5;</span>
+<span class="fc bfc" id="L428" title="All 2 branches covered.">     if (intrsx[i] != null) {</span>
+<span class="fc" id="L429"> 	double sa, maxa = 0.0;</span>
+<span class="fc" id="L430"> 	final ST_Rect_t srect = new ST_Rect_t();</span>
  	/* keep maximally overlapping object */
-<span class="fc" id="L486"> 	objp2rect(intrsx[i], srect);</span>
-<span class="fc" id="L487"> 	sa = aabbaabb(rp, srect);</span>
-<span class="fc bfc" id="L488" title="All 2 branches covered."> 	if (sa &gt; a)</span>
-<span class="fc" id="L489"> 	    maxa = sa;</span>
+<span class="fc" id="L432"> 	objp2rect(intrsx[i], srect);</span>
+<span class="fc" id="L433"> 	sa = aabbaabb(rp, srect);</span>
+<span class="fc bfc" id="L434" title="All 2 branches covered."> 	if (sa &gt; a)</span>
+<span class="fc" id="L435"> 	    maxa = sa;</span>
  	/*keep maximally overlapping label */
-<span class="fc bfc" id="L491" title="All 2 branches covered."> 	if (intrsx[i].lbl!=null) {</span>
-<span class="fc" id="L492"> 	    objplp2rect(intrsx[i], srect);</span>
-<span class="fc" id="L493"> 	    sa = aabbaabb(rp, srect);</span>
-<span class="fc bfc" id="L494" title="All 2 branches covered."> 	    if (sa &gt; a)</span>
-<span class="pc bpc" id="L495" title="1 of 2 branches missed."> 		maxa = sa &gt; maxa ? sa : maxa;</span>
+<span class="fc bfc" id="L437" title="All 2 branches covered."> 	if (intrsx[i].lbl!=null) {</span>
+<span class="fc" id="L438"> 	    objplp2rect(intrsx[i], srect);</span>
+<span class="fc" id="L439"> 	    sa = aabbaabb(rp, srect);</span>
+<span class="fc bfc" id="L440" title="All 2 branches covered."> 	    if (sa &gt; a)</span>
+<span class="pc bpc" id="L441" title="1 of 2 branches missed."> 		maxa = sa &gt; maxa ? sa : maxa;</span>
  	}
-<span class="fc bfc" id="L497" title="All 2 branches covered."> 	if (maxa &gt; 0.0)</span>
-<span class="fc" id="L498"> 	    return maxa;</span>
+<span class="fc bfc" id="L443" title="All 2 branches covered."> 	if (maxa &gt; 0.0)</span>
+<span class="fc" id="L444"> 	    return maxa;</span>
  	/*replace overlapping label/object pair */
-<span class="fc" id="L500"> 	intrsx[i] = cp;</span>
-<span class="fc" id="L501"> 	return a;</span>
+<span class="fc" id="L446"> 	intrsx[i] = cp;</span>
+<span class="fc" id="L447"> 	return a;</span>
      }
-<span class="fc" id="L503">  	intrsx[i] = cp;</span>
-<span class="fc" id="L504">  	return a;</span>
-} finally {
-<span class="fc" id="L506">LEAVING(&quot;2umrncgkunxoyeuc8i9hd5pwa&quot;,&quot;recordlintrsx&quot;);</span>
-}
+<span class="fc" id="L449">  	intrsx[i] = cp;</span>
+<span class="fc" id="L450">  	return a;</span>
 }
 
 
@@ -516,71 +459,67 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;xlintersections&quot;, key=&quot;2td62i5hus8obwt8j1lo3ddj9&quot;, definition=&quot;static BestPos_t xlintersections(XLabels_t * xlp, object_t * objp, object_t * intrsx[9])&quot;)
 public static ST_BestPos_t xlintersections(ST_XLabels_t xlp, ST_object_t objp, ST_object_t intrsx[]) {
-<span class="fc" id="L519">ENTERING(&quot;2td62i5hus8obwt8j1lo3ddj9&quot;,&quot;xlintersections&quot;);</span>
-try {
-<span class="fc" id="L521">	return (ST_BestPos_t) xlintersections_(xlp, objp, intrsx).copy();</span>
-} finally {
-<span class="fc" id="L523">LEAVING(&quot;2td62i5hus8obwt8j1lo3ddj9&quot;,&quot;xlintersections&quot;);</span>
-}
+<span class="fc" id="L462">ENTERING(&quot;2td62i5hus8obwt8j1lo3ddj9&quot;,&quot;xlintersections&quot;);</span>
+<span class="fc" id="L463">	return (ST_BestPos_t) xlintersections_(xlp, objp, intrsx).copy();</span>
 }
 
 private static ST_BestPos_t xlintersections_(ST_XLabels_t xlp, ST_object_t objp, ST_object_t intrsx[]) {
 	int i;
 	ST_LeafList_t ilp, llp;
-<span class="fc" id="L530">	final ST_Rect_t rect = new ST_Rect_t(), srect = new ST_Rect_t();</span>
-<span class="fc" id="L531">	final ST_BestPos_t bp = new ST_BestPos_t();</span>
+<span class="fc" id="L469">	final ST_Rect_t rect = new ST_Rect_t(), srect = new ST_Rect_t();</span>
+<span class="fc" id="L470">	final ST_BestPos_t bp = new ST_BestPos_t();</span>
 		
 //     assert(objp-&gt;lbl);
 		
-<span class="fc" id="L535">    bp.n = 0;</span>
-<span class="fc" id="L536">    bp.area = 0.0;</span>
-<span class="fc" id="L537">    bp.pos.___(objp.lbl.get__(0).pos);</span>
+<span class="fc" id="L474">    bp.n = 0;</span>
+<span class="fc" id="L475">    bp.area = 0.0;</span>
+<span class="fc" id="L476">    bp.pos.___(objp.lbl.get__(0).pos);</span>
 
-<span class="fc bfc" id="L539" title="All 2 branches covered.">     for(i=0; i&lt;xlp.n_objs; i++) {</span>
-<span class="fc bfc" id="L540" title="All 2 branches covered.">    	       if (objp == xlp.objs.get__(i)) continue;</span>
-<span class="pc bpc" id="L541" title="1 of 4 branches missed.">       if(xlp.objs.get__(i).sz.x &gt; 0 &amp;&amp; xlp.objs.get__(i).sz.y &gt; 0) continue;</span>
-<span class="fc bfc" id="L542" title="All 2 branches covered.">       if(lblenclosing(objp, xlp.objs.get__(i))) {</span>
-<span class="fc" id="L543">    	 	  bp.n = bp.n+1;</span>
+<span class="fc bfc" id="L478" title="All 2 branches covered.">     for(i=0; i&lt;xlp.n_objs; i++) {</span>
+<span class="fc bfc" id="L479" title="All 2 branches covered.">    	       if (objp == xlp.objs.get__(i)) continue;</span>
+<span class="pc bpc" id="L480" title="1 of 4 branches missed.">       if(xlp.objs.get__(i).sz.x &gt; 0 &amp;&amp; xlp.objs.get__(i).sz.y &gt; 0) continue;</span>
+<span class="fc bfc" id="L481" title="All 2 branches covered.">       if(lblenclosing(objp, xlp.objs.get__(i))) {</span>
+<span class="fc" id="L482">    	 	  bp.n = bp.n+1;</span>
        }
      }
      
-<span class="fc" id="L547">     objplp2rect(objp, rect);</span>
+<span class="fc" id="L486">     objplp2rect(objp, rect);</span>
      
-<span class="fc" id="L549">     llp = RTreeSearch(xlp.spdx, xlp.spdx.root, rect);</span>
-<span class="pc bpc" id="L550" title="1 of 2 branches missed.">     if ((llp) == null)</span>
-<span class="nc" id="L551"> 	return bp;</span>
+<span class="fc" id="L488">     llp = RTreeSearch(xlp.spdx, xlp.spdx.root, rect);</span>
+<span class="pc bpc" id="L489" title="1 of 2 branches missed.">     if ((llp) == null)</span>
+<span class="nc" id="L490"> 	return bp;</span>
      
-<span class="fc bfc" id="L553" title="All 2 branches covered.">     for (ilp = llp; ilp!=null; ilp = ilp.next) {</span>
+<span class="fc bfc" id="L492" title="All 2 branches covered.">     for (ilp = llp; ilp!=null; ilp = ilp.next) {</span>
  	double a, ra;
  	// WARNING FOR TRANSLATION
  	// In the C code, &quot;data&quot; was used. However ST_Branch_t is very close to ST_Leaf_t
  	// So in Java version, ST_Leaf_t has been removed and ST_Branch_t is used instead
-<span class="fc" id="L558"> 	ST_object_t cp = (ST_object_t) ilp.leaf.child;</span>
+<span class="fc" id="L497"> 	ST_object_t cp = (ST_object_t) ilp.leaf.child;</span>
  	
-<span class="fc bfc" id="L560" title="All 2 branches covered."> 	if (cp == objp)</span>
-<span class="fc" id="L561"> 	    continue;</span>
+<span class="fc bfc" id="L499" title="All 2 branches covered."> 	if (cp == objp)</span>
+<span class="fc" id="L500"> 	    continue;</span>
  	
    /*label-object intersect */
-<span class="fc" id="L564"> 	objp2rect(cp, srect);</span>
-<span class="fc" id="L565"> 	a = aabbaabb(rect, srect);</span>
-<span class="fc bfc" id="L566" title="All 2 branches covered."> 	if (a &gt; 0.0) {</span>
-<span class="fc" id="L567"> 	  ra = recordointrsx(xlp, objp, cp, rect, a, intrsx);</span>
-<span class="fc" id="L568">	  bp.n++;</span>
-<span class="fc" id="L569">	  bp.area += ra;</span>
+<span class="fc" id="L503"> 	objp2rect(cp, srect);</span>
+<span class="fc" id="L504"> 	a = aabbaabb(rect, srect);</span>
+<span class="fc bfc" id="L505" title="All 2 branches covered."> 	if (a &gt; 0.0) {</span>
+<span class="fc" id="L506"> 	  ra = recordointrsx(xlp, objp, cp, rect, a, intrsx);</span>
+<span class="fc" id="L507">	  bp.n++;</span>
+<span class="fc" id="L508">	  bp.area += ra;</span>
  	}
  	/*label-label intersect */
-<span class="fc bfc" id="L572" title="All 4 branches covered."> 	if ((cp.lbl) == null || cp.lbl.get__(0).set == 0)</span>
-<span class="fc" id="L573"> 	    continue;</span>
-<span class="fc" id="L574"> 	objplp2rect(cp, srect);</span>
-<span class="fc" id="L575"> 	a = aabbaabb(rect, srect);</span>
-<span class="fc bfc" id="L576" title="All 2 branches covered."> 	if (a &gt; 0.0) {</span>
-<span class="fc" id="L577"> 	  ra = recordlintrsx(xlp, objp, cp, rect, a, intrsx);</span>
-<span class="fc" id="L578">	  bp.n++;</span>
-<span class="fc" id="L579">	  bp.area += ra;</span>
+<span class="fc bfc" id="L511" title="All 4 branches covered."> 	if ((cp.lbl) == null || cp.lbl.get__(0).set == 0)</span>
+<span class="fc" id="L512"> 	    continue;</span>
+<span class="fc" id="L513"> 	objplp2rect(cp, srect);</span>
+<span class="fc" id="L514"> 	a = aabbaabb(rect, srect);</span>
+<span class="fc bfc" id="L515" title="All 2 branches covered."> 	if (a &gt; 0.0) {</span>
+<span class="fc" id="L516"> 	  ra = recordlintrsx(xlp, objp, cp, rect, a, intrsx);</span>
+<span class="fc" id="L517">	  bp.n++;</span>
+<span class="fc" id="L518">	  bp.area += ra;</span>
  	}
      }
-<span class="fc" id="L582">     RTreeLeafListFree(llp);</span>
-<span class="fc" id="L583">     return bp;</span>
+<span class="fc" id="L521">     RTreeLeafListFree(llp);</span>
+<span class="fc" id="L522">     return bp;</span>
 }
 
 
@@ -591,143 +530,139 @@ private static ST_BestPos_t xlintersections_(ST_XLabels_t xlp, ST_object_t objp,
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;xladjust&quot;, key=&quot;8rxvucqsqnqej6h8p1osfnk4b&quot;, definition=&quot;static BestPos_t xladjust(XLabels_t * xlp, object_t * objp)&quot;)
 public static ST_BestPos_t xladjust(ST_XLabels_t xlp, ST_object_t objp) {
-<span class="fc" id="L594">ENTERING(&quot;8rxvucqsqnqej6h8p1osfnk4b&quot;,&quot;xladjust&quot;);</span>
-try {
-<span class="fc" id="L596">	return (ST_BestPos_t) xladjust_(xlp, objp).copy();	</span>
-} finally {
-<span class="fc" id="L598">LEAVING(&quot;8rxvucqsqnqej6h8p1osfnk4b&quot;,&quot;xladjust&quot;);</span>
-}
+<span class="fc" id="L533">ENTERING(&quot;8rxvucqsqnqej6h8p1osfnk4b&quot;,&quot;xladjust&quot;);</span>
+<span class="fc" id="L534">	return (ST_BestPos_t) xladjust_(xlp, objp).copy();	</span>
 }
 private static ST_BestPos_t xladjust_(ST_XLabels_t xlp, ST_object_t objp) {
-<span class="fc" id="L602">	CArray&lt;ST_xlabel_t&gt; lp = objp.lbl; // ST_xlabel_t</span>
-<span class="fc" id="L603">    double xincr = ((2 * lp.get__(0).sz.x + objp.sz.x)) / 8;</span>
-<span class="fc" id="L604">    double yincr = ((2 * lp.get__(0).sz.y + objp.sz.y)) / 2;</span>
-<span class="fc" id="L605">    ST_object_t intrsx[] = new ST_object_t[9];</span>
-<span class="fc" id="L606">    final ST_BestPos_t bp = new ST_BestPos_t();</span>
-<span class="fc" id="L607">    final ST_BestPos_t nbp = new ST_BestPos_t();</span>
+<span class="fc" id="L537">	CArray&lt;ST_xlabel_t&gt; lp = objp.lbl; // ST_xlabel_t</span>
+<span class="fc" id="L538">    double xincr = ((2 * lp.get__(0).sz.x + objp.sz.x)) / 8;</span>
+<span class="fc" id="L539">    double yincr = ((2 * lp.get__(0).sz.y + objp.sz.y)) / 2;</span>
+<span class="fc" id="L540">    ST_object_t intrsx[] = new ST_object_t[9];</span>
+<span class="fc" id="L541">    final ST_BestPos_t bp = new ST_BestPos_t();</span>
+<span class="fc" id="L542">    final ST_BestPos_t nbp = new ST_BestPos_t();</span>
     //     assert(objp-&gt;lbl);
     //     memset(intrsx, 0, sizeof(intrsx));
      /*x left */
-<span class="fc" id="L611">    lp.get__(0).pos.x = objp.pos.x - lp.get__(0).sz.x;</span>
+<span class="fc" id="L546">    lp.get__(0).pos.x = objp.pos.x - lp.get__(0).sz.x;</span>
      /*top */
-<span class="fc" id="L613">    lp.get__(0).pos.y = objp.pos.y + objp.sz.y;</span>
-<span class="fc" id="L614">    bp.___(xlintersections(xlp, objp, intrsx));</span>
-<span class="fc bfc" id="L615" title="All 2 branches covered.">     if (bp.n == 0)</span>
-<span class="fc" id="L616"> 	return bp;</span>
+<span class="fc" id="L548">    lp.get__(0).pos.y = objp.pos.y + objp.sz.y;</span>
+<span class="fc" id="L549">    bp.___(xlintersections(xlp, objp, intrsx));</span>
+<span class="fc bfc" id="L550" title="All 2 branches covered.">     if (bp.n == 0)</span>
+<span class="fc" id="L551"> 	return bp;</span>
      /*mid */
-<span class="fc" id="L618">     lp.get__(0).pos.y = objp.pos.y;</span>
-<span class="fc" id="L619">     nbp.___(xlintersections(xlp, objp, intrsx));</span>
-<span class="pc bpc" id="L620" title="1 of 2 branches missed.">     if (nbp.n == 0)</span>
-<span class="nc" id="L621"> 	return nbp;</span>
-<span class="pc bpc" id="L622" title="1 of 2 branches missed.">     if (nbp.area &lt; bp.area)</span>
-<span class="nc" id="L623"> 	bp.___(nbp);</span>
+<span class="fc" id="L553">     lp.get__(0).pos.y = objp.pos.y;</span>
+<span class="fc" id="L554">     nbp.___(xlintersections(xlp, objp, intrsx));</span>
+<span class="pc bpc" id="L555" title="1 of 2 branches missed.">     if (nbp.n == 0)</span>
+<span class="nc" id="L556"> 	return nbp;</span>
+<span class="pc bpc" id="L557" title="1 of 2 branches missed.">     if (nbp.area &lt; bp.area)</span>
+<span class="nc" id="L558"> 	bp.___(nbp);</span>
      /*bottom */
-<span class="fc" id="L625">     lp.get__(0).pos.y = objp.pos.y - lp.get__(0).sz.y;</span>
-<span class="fc" id="L626">     nbp.___(xlintersections(xlp, objp, intrsx));</span>
-<span class="fc bfc" id="L627" title="All 2 branches covered.">     if (nbp.n == 0)</span>
-<span class="fc" id="L628"> 	return nbp;</span>
-<span class="fc bfc" id="L629" title="All 2 branches covered.">     if (nbp.area &lt; bp.area)</span>
-<span class="fc" id="L630"> 	bp.___(nbp);</span>
+<span class="fc" id="L560">     lp.get__(0).pos.y = objp.pos.y - lp.get__(0).sz.y;</span>
+<span class="fc" id="L561">     nbp.___(xlintersections(xlp, objp, intrsx));</span>
+<span class="fc bfc" id="L562" title="All 2 branches covered.">     if (nbp.n == 0)</span>
+<span class="fc" id="L563"> 	return nbp;</span>
+<span class="fc bfc" id="L564" title="All 2 branches covered.">     if (nbp.area &lt; bp.area)</span>
+<span class="fc" id="L565"> 	bp.___(nbp);</span>
      /*x mid */
-<span class="fc" id="L632">     lp.get__(0).pos.x = objp.pos.x;</span>
+<span class="fc" id="L567">     lp.get__(0).pos.x = objp.pos.x;</span>
      /*top */
-<span class="fc" id="L634">     lp.get__(0).pos.y = objp.pos.y + objp.sz.y;</span>
-<span class="fc" id="L635">     nbp.___(xlintersections(xlp, objp, intrsx));</span>
-<span class="fc bfc" id="L636" title="All 2 branches covered.">     if (nbp.n == 0)</span>
-<span class="fc" id="L637">       return nbp;</span>
-<span class="fc bfc" id="L638" title="All 2 branches covered.">     if (nbp.area &lt; bp.area)</span>
-<span class="fc" id="L639">       bp.___(nbp);</span>
+<span class="fc" id="L569">     lp.get__(0).pos.y = objp.pos.y + objp.sz.y;</span>
+<span class="fc" id="L570">     nbp.___(xlintersections(xlp, objp, intrsx));</span>
+<span class="fc bfc" id="L571" title="All 2 branches covered.">     if (nbp.n == 0)</span>
+<span class="fc" id="L572">       return nbp;</span>
+<span class="fc bfc" id="L573" title="All 2 branches covered.">     if (nbp.area &lt; bp.area)</span>
+<span class="fc" id="L574">       bp.___(nbp);</span>
      /*bottom */
-<span class="fc" id="L641">	lp.get__(0).pos.y = objp.pos.y - lp.get__(0).sz.y;</span>
-<span class="fc" id="L642">     nbp.___(xlintersections(xlp, objp, intrsx));</span>
-<span class="fc bfc" id="L643" title="All 2 branches covered.">     if (nbp.n == 0)</span>
-<span class="fc" id="L644">       return nbp;</span>
-<span class="pc bpc" id="L645" title="1 of 2 branches missed.">     if (nbp.area &lt; bp.area)</span>
-<span class="nc" id="L646">       bp.___(nbp);</span>
+<span class="fc" id="L576">	lp.get__(0).pos.y = objp.pos.y - lp.get__(0).sz.y;</span>
+<span class="fc" id="L577">     nbp.___(xlintersections(xlp, objp, intrsx));</span>
+<span class="fc bfc" id="L578" title="All 2 branches covered.">     if (nbp.n == 0)</span>
+<span class="fc" id="L579">       return nbp;</span>
+<span class="pc bpc" id="L580" title="1 of 2 branches missed.">     if (nbp.area &lt; bp.area)</span>
+<span class="nc" id="L581">       bp.___(nbp);</span>
      /*x right */
-<span class="fc" id="L648"> 	lp.get__(0).pos.x = objp.pos.x + objp.sz.x;</span>
+<span class="fc" id="L583"> 	lp.get__(0).pos.x = objp.pos.x + objp.sz.x;</span>
      /*top */
-<span class="fc" id="L650"> 	lp.get__(0).pos.y = objp.pos.y + objp.sz.y;</span>
-<span class="fc" id="L651">     nbp.___(xlintersections(xlp, objp, intrsx));</span>
-<span class="pc bpc" id="L652" title="1 of 2 branches missed.">if (nbp.n == 0)</span>
-<span class="nc" id="L653">return nbp;</span>
-<span class="pc bpc" id="L654" title="1 of 2 branches missed.">if (nbp.area &lt; bp.area)</span>
-<span class="nc" id="L655">    bp.___(nbp);</span>
+<span class="fc" id="L585"> 	lp.get__(0).pos.y = objp.pos.y + objp.sz.y;</span>
+<span class="fc" id="L586">     nbp.___(xlintersections(xlp, objp, intrsx));</span>
+<span class="pc bpc" id="L587" title="1 of 2 branches missed.">if (nbp.n == 0)</span>
+<span class="nc" id="L588">return nbp;</span>
+<span class="pc bpc" id="L589" title="1 of 2 branches missed.">if (nbp.area &lt; bp.area)</span>
+<span class="nc" id="L590">    bp.___(nbp);</span>
      /*mid */
-<span class="fc" id="L657">	lp.get__(0).pos.y = objp.pos.y;</span>
-<span class="fc" id="L658">     nbp.___(xlintersections(xlp, objp, intrsx));</span>
-<span class="pc bpc" id="L659" title="1 of 2 branches missed.">if (nbp.n == 0)</span>
-<span class="nc" id="L660">return nbp;</span>
-<span class="pc bpc" id="L661" title="1 of 2 branches missed.">if (nbp.area &lt; bp.area)</span>
-<span class="nc" id="L662">    bp.___(nbp);</span>
+<span class="fc" id="L592">	lp.get__(0).pos.y = objp.pos.y;</span>
+<span class="fc" id="L593">     nbp.___(xlintersections(xlp, objp, intrsx));</span>
+<span class="pc bpc" id="L594" title="1 of 2 branches missed.">if (nbp.n == 0)</span>
+<span class="nc" id="L595">return nbp;</span>
+<span class="pc bpc" id="L596" title="1 of 2 branches missed.">if (nbp.area &lt; bp.area)</span>
+<span class="nc" id="L597">    bp.___(nbp);</span>
      /*bottom */
-<span class="fc" id="L664">	lp.get__(0).pos.y = objp.pos.y - lp.get__(0).sz.y;</span>
-<span class="fc" id="L665">     nbp.___(xlintersections(xlp, objp, intrsx));</span>
-<span class="pc bpc" id="L666" title="1 of 2 branches missed.">if (nbp.n == 0)</span>
-<span class="nc" id="L667">return nbp;</span>
-<span class="pc bpc" id="L668" title="1 of 2 branches missed.">if (nbp.area &lt; bp.area)</span>
-<span class="nc" id="L669">    bp.___(nbp);</span>
+<span class="fc" id="L599">	lp.get__(0).pos.y = objp.pos.y - lp.get__(0).sz.y;</span>
+<span class="fc" id="L600">     nbp.___(xlintersections(xlp, objp, intrsx));</span>
+<span class="pc bpc" id="L601" title="1 of 2 branches missed.">if (nbp.n == 0)</span>
+<span class="nc" id="L602">return nbp;</span>
+<span class="pc bpc" id="L603" title="1 of 2 branches missed.">if (nbp.area &lt; bp.area)</span>
+<span class="nc" id="L604">    bp.___(nbp);</span>
      /*sliding from top left */
-<span class="pc bpc" id="L671" title="5 of 10 branches missed.">     if (intrsx[6]!=null || intrsx[7]!=null || intrsx[8]!=null || intrsx[3]!=null || intrsx[0]!=null) {	/* have to move */</span>
-<span class="nc" id="L672">UNSUPPORTED(&quot;c5acs4cl77hgu5j6nmhk090uz&quot;); // 	if (!intrsx[7] &amp;&amp; !intrsx[8]) {	/* some room right? */</span>
-<span class="nc" id="L673">UNSUPPORTED(&quot;ez8sbh237xdqdjeewev2ys74y&quot;); // 	    /* slide along upper edge */</span>
-<span class="nc" id="L674">UNSUPPORTED(&quot;ajgw2jggmwmofm77lgbx5eo2n&quot;); // 	    for (lp-&gt;pos.x = objp-&gt;pos.x - lp-&gt;sz.x,</span>
-<span class="nc" id="L675">UNSUPPORTED(&quot;nwfhss2g67z5exjkorj0brd&quot;); // 		 lp-&gt;pos.y = objp-&gt;pos.y + objp-&gt;sz.y;</span>
-<span class="nc" id="L676">UNSUPPORTED(&quot;eav75dwa3f3ieedr9mnov3a6u&quot;); // 		 lp-&gt;pos.x &lt;= (objp-&gt;pos.x + objp-&gt;sz.x);</span>
-<span class="nc" id="L677">UNSUPPORTED(&quot;38u334kkfej5n3r31uv1afw9q&quot;); // 		 lp-&gt;pos.x += xincr) {</span>
-<span class="nc" id="L678">UNSUPPORTED(&quot;8pbum2o0fs86ceaiuxv4efbb6&quot;); // 		nbp = xlintersections(xlp, objp, intrsx);</span>
-<span class="nc" id="L679">UNSUPPORTED(&quot;5xx7o143ftoj0rhyhg1hqgioa&quot;); // 		if (nbp.n == 0)</span>
-<span class="nc" id="L680">UNSUPPORTED(&quot;eqanxe9w90oki7yqvwyzpfcw1&quot;); // 		    return nbp;</span>
-<span class="nc" id="L681">UNSUPPORTED(&quot;8yd6g3a3f0g09gmu5f67vah0x&quot;); // 		if (nbp.area &lt; bp.area)</span>
-<span class="nc" id="L682">UNSUPPORTED(&quot;d6ac36j6lh6qspxwnn3vi0uc3&quot;); // 		    bp = nbp;</span>
-<span class="nc" id="L683">UNSUPPORTED(&quot;6t98dcecgbvbvtpycwiq2ynnj&quot;); // 	    }</span>
-<span class="nc" id="L684">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
-<span class="nc" id="L685">UNSUPPORTED(&quot;4w0qgfnt6kpuhb381pmra3ln4&quot;); // 	if (!intrsx[3] &amp;&amp; !intrsx[0]) {	/* some room down? */</span>
-<span class="nc" id="L686">UNSUPPORTED(&quot;6st33ex0udr4mk4sa9vd119uz&quot;); // 	    /* slide down left edge */</span>
-<span class="nc" id="L687">UNSUPPORTED(&quot;ajgw2jggmwmofm77lgbx5eo2n&quot;); // 	    for (lp-&gt;pos.x = objp-&gt;pos.x - lp-&gt;sz.x,</span>
-<span class="nc" id="L688">UNSUPPORTED(&quot;nwfhss2g67z5exjkorj0brd&quot;); // 		 lp-&gt;pos.y = objp-&gt;pos.y + objp-&gt;sz.y;</span>
-<span class="nc" id="L689">UNSUPPORTED(&quot;eolwmrajeldp9gf9ug6ue0gx2&quot;); // 		 lp-&gt;pos.y &gt;= (objp-&gt;pos.y - lp-&gt;sz.y);</span>
-<span class="nc" id="L690">UNSUPPORTED(&quot;bz3822dbe0xnwj4nm7pf39kae&quot;); // 		 lp-&gt;pos.y -= yincr) {</span>
-<span class="nc" id="L691">UNSUPPORTED(&quot;8pbum2o0fs86ceaiuxv4efbb6&quot;); // 		nbp = xlintersections(xlp, objp, intrsx);</span>
-<span class="nc" id="L692">UNSUPPORTED(&quot;5xx7o143ftoj0rhyhg1hqgioa&quot;); // 		if (nbp.n == 0)</span>
-<span class="nc" id="L693">UNSUPPORTED(&quot;eqanxe9w90oki7yqvwyzpfcw1&quot;); // 		    return nbp;</span>
-<span class="nc" id="L694">UNSUPPORTED(&quot;8yd6g3a3f0g09gmu5f67vah0x&quot;); // 		if (nbp.area &lt; bp.area)</span>
-<span class="nc" id="L695">UNSUPPORTED(&quot;d6ac36j6lh6qspxwnn3vi0uc3&quot;); // 		    bp = nbp;</span>
-<span class="nc" id="L696">UNSUPPORTED(&quot;6t98dcecgbvbvtpycwiq2ynnj&quot;); // 	    }</span>
-<span class="nc" id="L697">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
+<span class="pc bpc" id="L606" title="5 of 10 branches missed.">     if (intrsx[6]!=null || intrsx[7]!=null || intrsx[8]!=null || intrsx[3]!=null || intrsx[0]!=null) {	/* have to move */</span>
+<span class="nc" id="L607">UNSUPPORTED(&quot;c5acs4cl77hgu5j6nmhk090uz&quot;); // 	if (!intrsx[7] &amp;&amp; !intrsx[8]) {	/* some room right? */</span>
+<span class="nc" id="L608">UNSUPPORTED(&quot;ez8sbh237xdqdjeewev2ys74y&quot;); // 	    /* slide along upper edge */</span>
+<span class="nc" id="L609">UNSUPPORTED(&quot;ajgw2jggmwmofm77lgbx5eo2n&quot;); // 	    for (lp-&gt;pos.x = objp-&gt;pos.x - lp-&gt;sz.x,</span>
+<span class="nc" id="L610">UNSUPPORTED(&quot;nwfhss2g67z5exjkorj0brd&quot;); // 		 lp-&gt;pos.y = objp-&gt;pos.y + objp-&gt;sz.y;</span>
+<span class="nc" id="L611">UNSUPPORTED(&quot;eav75dwa3f3ieedr9mnov3a6u&quot;); // 		 lp-&gt;pos.x &lt;= (objp-&gt;pos.x + objp-&gt;sz.x);</span>
+<span class="nc" id="L612">UNSUPPORTED(&quot;38u334kkfej5n3r31uv1afw9q&quot;); // 		 lp-&gt;pos.x += xincr) {</span>
+<span class="nc" id="L613">UNSUPPORTED(&quot;8pbum2o0fs86ceaiuxv4efbb6&quot;); // 		nbp = xlintersections(xlp, objp, intrsx);</span>
+<span class="nc" id="L614">UNSUPPORTED(&quot;5xx7o143ftoj0rhyhg1hqgioa&quot;); // 		if (nbp.n == 0)</span>
+<span class="nc" id="L615">UNSUPPORTED(&quot;eqanxe9w90oki7yqvwyzpfcw1&quot;); // 		    return nbp;</span>
+<span class="nc" id="L616">UNSUPPORTED(&quot;8yd6g3a3f0g09gmu5f67vah0x&quot;); // 		if (nbp.area &lt; bp.area)</span>
+<span class="nc" id="L617">UNSUPPORTED(&quot;d6ac36j6lh6qspxwnn3vi0uc3&quot;); // 		    bp = nbp;</span>
+<span class="nc" id="L618">UNSUPPORTED(&quot;6t98dcecgbvbvtpycwiq2ynnj&quot;); // 	    }</span>
+<span class="nc" id="L619">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
+<span class="nc" id="L620">UNSUPPORTED(&quot;4w0qgfnt6kpuhb381pmra3ln4&quot;); // 	if (!intrsx[3] &amp;&amp; !intrsx[0]) {	/* some room down? */</span>
+<span class="nc" id="L621">UNSUPPORTED(&quot;6st33ex0udr4mk4sa9vd119uz&quot;); // 	    /* slide down left edge */</span>
+<span class="nc" id="L622">UNSUPPORTED(&quot;ajgw2jggmwmofm77lgbx5eo2n&quot;); // 	    for (lp-&gt;pos.x = objp-&gt;pos.x - lp-&gt;sz.x,</span>
+<span class="nc" id="L623">UNSUPPORTED(&quot;nwfhss2g67z5exjkorj0brd&quot;); // 		 lp-&gt;pos.y = objp-&gt;pos.y + objp-&gt;sz.y;</span>
+<span class="nc" id="L624">UNSUPPORTED(&quot;eolwmrajeldp9gf9ug6ue0gx2&quot;); // 		 lp-&gt;pos.y &gt;= (objp-&gt;pos.y - lp-&gt;sz.y);</span>
+<span class="nc" id="L625">UNSUPPORTED(&quot;bz3822dbe0xnwj4nm7pf39kae&quot;); // 		 lp-&gt;pos.y -= yincr) {</span>
+<span class="nc" id="L626">UNSUPPORTED(&quot;8pbum2o0fs86ceaiuxv4efbb6&quot;); // 		nbp = xlintersections(xlp, objp, intrsx);</span>
+<span class="nc" id="L627">UNSUPPORTED(&quot;5xx7o143ftoj0rhyhg1hqgioa&quot;); // 		if (nbp.n == 0)</span>
+<span class="nc" id="L628">UNSUPPORTED(&quot;eqanxe9w90oki7yqvwyzpfcw1&quot;); // 		    return nbp;</span>
+<span class="nc" id="L629">UNSUPPORTED(&quot;8yd6g3a3f0g09gmu5f67vah0x&quot;); // 		if (nbp.area &lt; bp.area)</span>
+<span class="nc" id="L630">UNSUPPORTED(&quot;d6ac36j6lh6qspxwnn3vi0uc3&quot;); // 		    bp = nbp;</span>
+<span class="nc" id="L631">UNSUPPORTED(&quot;6t98dcecgbvbvtpycwiq2ynnj&quot;); // 	    }</span>
+<span class="nc" id="L632">UNSUPPORTED(&quot;flupwh3kosf3fkhkxllllt1&quot;); // 	}</span>
      }
      /*sliding from bottom right */
-<span class="fc" id="L700"> 	lp.get__(0).pos.x = objp.pos.x + objp.sz.x;</span>
-<span class="fc" id="L701">	lp.get__(0).pos.y = objp.pos.y - lp.get__(0).sz.y;</span>
-<span class="pc bpc" id="L702" title="6 of 10 branches missed.">     if (intrsx[2]!=null || intrsx[1]!=null || intrsx[0]!=null || intrsx[5]!=null || intrsx[8]!=null) {	/* have to move */</span>
-<span class="pc bpc" id="L703" title="2 of 4 branches missed."> 	if ((intrsx[1]) == null &amp;&amp; (intrsx[0]) == null) {	/* some room left? */</span>
+<span class="fc" id="L635"> 	lp.get__(0).pos.x = objp.pos.x + objp.sz.x;</span>
+<span class="fc" id="L636">	lp.get__(0).pos.y = objp.pos.y - lp.get__(0).sz.y;</span>
+<span class="pc bpc" id="L637" title="6 of 10 branches missed.">     if (intrsx[2]!=null || intrsx[1]!=null || intrsx[0]!=null || intrsx[5]!=null || intrsx[8]!=null) {	/* have to move */</span>
+<span class="pc bpc" id="L638" title="2 of 4 branches missed."> 	if ((intrsx[1]) == null &amp;&amp; (intrsx[0]) == null) {	/* some room left? */</span>
  	    /* slide along lower edge */
-<span class="fc" id="L705"> 	    for (lp.get__(0).pos.x = (objp.pos.x + objp.sz.x),</span>
-<span class="fc" id="L706"> 		 lp.get__(0).pos.y = objp.pos.y - lp.get__(0).sz.y;</span>
-<span class="fc bfc" id="L707" title="All 2 branches covered."> 		 lp.get__(0).pos.x &gt;= (objp.pos.x - lp.get__(0).sz.x);</span>
-<span class="fc" id="L708"> 		 lp.get__(0).pos.x = (lp.get__(0).pos.x - xincr)) {</span>
-<span class="fc" id="L709"> 		nbp.___(xlintersections(xlp, objp, intrsx));</span>
-<span class="pc bpc" id="L710" title="1 of 2 branches missed."> 		if (nbp.n == 0)</span>
-<span class="nc" id="L711"> 			return nbp;</span>
-<span class="pc bpc" id="L712" title="1 of 2 branches missed."> 			if (nbp.area &lt; bp.area)</span>
-<span class="nc" id="L713"> 			    bp.___(nbp);</span>
+<span class="fc" id="L640"> 	    for (lp.get__(0).pos.x = (objp.pos.x + objp.sz.x),</span>
+<span class="fc" id="L641"> 		 lp.get__(0).pos.y = objp.pos.y - lp.get__(0).sz.y;</span>
+<span class="fc bfc" id="L642" title="All 2 branches covered."> 		 lp.get__(0).pos.x &gt;= (objp.pos.x - lp.get__(0).sz.x);</span>
+<span class="fc" id="L643"> 		 lp.get__(0).pos.x = (lp.get__(0).pos.x - xincr)) {</span>
+<span class="fc" id="L644"> 		nbp.___(xlintersections(xlp, objp, intrsx));</span>
+<span class="pc bpc" id="L645" title="1 of 2 branches missed."> 		if (nbp.n == 0)</span>
+<span class="nc" id="L646"> 			return nbp;</span>
+<span class="pc bpc" id="L647" title="1 of 2 branches missed."> 			if (nbp.area &lt; bp.area)</span>
+<span class="nc" id="L648"> 			    bp.___(nbp);</span>
  	    }
  	}
-<span class="pc bpc" id="L716" title="3 of 4 branches missed."> 	if ((intrsx[5]) == null &amp;&amp; (intrsx[8]) == null) {	/* some room up? */</span>
-<span class="nc" id="L717">UNSUPPORTED(&quot;4bcpk3ixfwrlr0yzrjv2efigj&quot;); // 	    /* slide up right edge */</span>
-<span class="nc" id="L718">UNSUPPORTED(&quot;7natp0873pfsvymhhhvki1sev&quot;); // 	    for (lp-&gt;pos.x = objp-&gt;pos.x + objp-&gt;sz.x,</span>
-<span class="nc" id="L719">UNSUPPORTED(&quot;56ycmo0ljb7e86mnezdx3regh&quot;); // 		 lp-&gt;pos.y = objp-&gt;pos.y - lp-&gt;sz.y;</span>
-<span class="nc" id="L720">UNSUPPORTED(&quot;9cepfi69gtzy7muk9d27es8oc&quot;); // 		 lp-&gt;pos.y &lt;= (objp-&gt;pos.y + objp-&gt;sz.y);</span>
-<span class="nc" id="L721">UNSUPPORTED(&quot;az41g895dhl39ckrigxl1c5jl&quot;); // 		 lp-&gt;pos.y += yincr) {</span>
-<span class="nc" id="L722">UNSUPPORTED(&quot;8pbum2o0fs86ceaiuxv4efbb6&quot;); // 		nbp = xlintersections(xlp, objp, intrsx);</span>
-<span class="nc" id="L723">UNSUPPORTED(&quot;5xx7o143ftoj0rhyhg1hqgioa&quot;); // 		if (nbp.n == 0)</span>
-<span class="nc" id="L724">UNSUPPORTED(&quot;eqanxe9w90oki7yqvwyzpfcw1&quot;); // 		    return nbp;</span>
-<span class="nc" id="L725">UNSUPPORTED(&quot;8yd6g3a3f0g09gmu5f67vah0x&quot;); // 		if (nbp.area &lt; bp.area)</span>
-<span class="nc" id="L726">UNSUPPORTED(&quot;d6ac36j6lh6qspxwnn3vi0uc3&quot;); // 		    bp = nbp;</span>
-<span class="nc" id="L727">UNSUPPORTED(&quot;6t98dcecgbvbvtpycwiq2ynnj&quot;); // 	    }</span>
+<span class="pc bpc" id="L651" title="3 of 4 branches missed."> 	if ((intrsx[5]) == null &amp;&amp; (intrsx[8]) == null) {	/* some room up? */</span>
+<span class="nc" id="L652">UNSUPPORTED(&quot;4bcpk3ixfwrlr0yzrjv2efigj&quot;); // 	    /* slide up right edge */</span>
+<span class="nc" id="L653">UNSUPPORTED(&quot;7natp0873pfsvymhhhvki1sev&quot;); // 	    for (lp-&gt;pos.x = objp-&gt;pos.x + objp-&gt;sz.x,</span>
+<span class="nc" id="L654">UNSUPPORTED(&quot;56ycmo0ljb7e86mnezdx3regh&quot;); // 		 lp-&gt;pos.y = objp-&gt;pos.y - lp-&gt;sz.y;</span>
+<span class="nc" id="L655">UNSUPPORTED(&quot;9cepfi69gtzy7muk9d27es8oc&quot;); // 		 lp-&gt;pos.y &lt;= (objp-&gt;pos.y + objp-&gt;sz.y);</span>
+<span class="nc" id="L656">UNSUPPORTED(&quot;az41g895dhl39ckrigxl1c5jl&quot;); // 		 lp-&gt;pos.y += yincr) {</span>
+<span class="nc" id="L657">UNSUPPORTED(&quot;8pbum2o0fs86ceaiuxv4efbb6&quot;); // 		nbp = xlintersections(xlp, objp, intrsx);</span>
+<span class="nc" id="L658">UNSUPPORTED(&quot;5xx7o143ftoj0rhyhg1hqgioa&quot;); // 		if (nbp.n == 0)</span>
+<span class="nc" id="L659">UNSUPPORTED(&quot;eqanxe9w90oki7yqvwyzpfcw1&quot;); // 		    return nbp;</span>
+<span class="nc" id="L660">UNSUPPORTED(&quot;8yd6g3a3f0g09gmu5f67vah0x&quot;); // 		if (nbp.area &lt; bp.area)</span>
+<span class="nc" id="L661">UNSUPPORTED(&quot;d6ac36j6lh6qspxwnn3vi0uc3&quot;); // 		    bp = nbp;</span>
+<span class="nc" id="L662">UNSUPPORTED(&quot;6t98dcecgbvbvtpycwiq2ynnj&quot;); // 	    }</span>
  	}
      }
-<span class="fc" id="L730">     return bp;</span>
+<span class="fc" id="L665">     return bp;</span>
 }
 
 
@@ -738,31 +673,27 @@ private static ST_BestPos_t xladjust_(ST_XLabels_t xlp, ST_object_t objp) {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;xlhdxload&quot;, key=&quot;e29g2hwlogx0zchsnvi464c7t&quot;, definition=&quot;static int xlhdxload(XLabels_t * xlp)&quot;)
 public static int xlhdxload(Globals zz, ST_XLabels_t xlp) {
-<span class="fc" id="L741">ENTERING(&quot;e29g2hwlogx0zchsnvi464c7t&quot;,&quot;xlhdxload&quot;);</span>
-try {
+<span class="fc" id="L676">ENTERING(&quot;e29g2hwlogx0zchsnvi464c7t&quot;,&quot;xlhdxload&quot;);</span>
      int i;
-<span class="fc" id="L744">     int order = xlhorder(xlp);</span>
-<span class="fc bfc" id="L745" title="All 2 branches covered.">      for (i = 0; i &lt; xlp.n_objs; i++) {</span>
+<span class="fc" id="L678">     int order = xlhorder(xlp);</span>
+<span class="fc bfc" id="L679" title="All 2 branches covered.">      for (i = 0; i &lt; xlp.n_objs; i++) {</span>
     	  ST_HDict_t hp;
-<span class="fc" id="L747">    	  final ST_point pi = new ST_point();</span>
-<span class="fc" id="L748">    	  hp = new ST_HDict_t();</span>
-<span class="fc" id="L749">    	  hp.d.child = xlp.objs.get__(i);</span>
-<span class="fc" id="L750">    	  hp.d.rect.___(objplpmks(xlp, xlp.objs.get__(i)));</span>
+<span class="fc" id="L681">    	  final ST_point pi = new ST_point();</span>
+<span class="fc" id="L682">    	  hp = new ST_HDict_t();</span>
+<span class="fc" id="L683">    	  hp.d.child = xlp.objs.get__(i);</span>
+<span class="fc" id="L684">    	  hp.d.rect.___(objplpmks(xlp, xlp.objs.get__(i)));</span>
           /* center of the labeling area */
-<span class="fc" id="L752">    	  pi.x = hp.d.rect.boundary[0] +</span>
+<span class="fc" id="L686">    	  pi.x = hp.d.rect.boundary[0] +</span>
     	   (hp.d.rect.boundary[2] - hp.d.rect.boundary[0]) / 2;
-<span class="fc" id="L754">		  pi.y = hp.d.rect.boundary[1] +</span>
+<span class="fc" id="L688">		  pi.y = hp.d.rect.boundary[1] +</span>
 		   (hp.d.rect.boundary[3] - hp.d.rect.boundary[1]) / 2;
 		  
-<span class="fc" id="L757">		  hp.key = hd_hil_s_from_xy(pi, order);</span>
-<span class="pc bpc" id="L758" title="1 of 2 branches missed.">		  if ((xlp.hdx.searchf.exeSearch(zz, xlp.hdx, hp, 0000001)) == null)</span>
+<span class="fc" id="L691">		  hp.key = hd_hil_s_from_xy(pi, order);</span>
+<span class="pc bpc" id="L692" title="1 of 2 branches missed.">		  if ((xlp.hdx.searchf.exeSearch(zz, xlp.hdx, hp, 0000001)) == null)</span>
 			  
-<span class="nc" id="L760"> 	    return -1;</span>
+<span class="nc" id="L694"> 	    return -1;</span>
      }
-<span class="fc" id="L762">     return 0;</span>
-} finally {
-<span class="fc" id="L764">LEAVING(&quot;e29g2hwlogx0zchsnvi464c7t&quot;,&quot;xlhdxload&quot;);</span>
-}
+<span class="fc" id="L696">     return 0;</span>
 }
 
 
@@ -773,8 +704,7 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;xlhdxunload&quot;, key=&quot;26qpvnyd6tmdut8i2wo4itza3&quot;, definition=&quot;static void xlhdxunload(XLabels_t * xlp)&quot;)
 public static void xlhdxunload(ST_XLabels_t xlp) {
-<span class="fc" id="L776">ENTERING(&quot;26qpvnyd6tmdut8i2wo4itza3&quot;,&quot;xlhdxunload&quot;);</span>
-try {
+<span class="fc" id="L707">ENTERING(&quot;26qpvnyd6tmdut8i2wo4itza3&quot;,&quot;xlhdxunload&quot;);</span>
 //UNSUPPORTED(&quot;4bsnj74f63qe288s6be1xmrzw&quot;); // static void xlhdxunload(XLabels_t * xlp)
 //UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {
 //UNSUPPORTED(&quot;9sqtid8yyo2ws8avf33utdebf&quot;); //   int size=dtsize(xlp-&gt;hdx), freed=0;
@@ -789,10 +719,7 @@ try {
 //UNSUPPORTED(&quot;7ijd6pszsxnoopppf6xwo8wdl&quot;); //   }
 //UNSUPPORTED(&quot;bifp41eoqo8l51crrab087z21&quot;); //   assert(size==freed);
 //UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }
-} finally {
-<span class="fc" id="L793">LEAVING(&quot;26qpvnyd6tmdut8i2wo4itza3&quot;,&quot;xlhdxunload&quot;);</span>
-}
-<span class="fc" id="L795">}</span>
+<span class="fc" id="L722">}</span>
 
 
 
@@ -802,24 +729,20 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;xlspdxload&quot;, key=&quot;3wrxwwd3y5ts0ekr32o8vhuvv&quot;, definition=&quot;static int xlspdxload(XLabels_t * xlp)&quot;)
 public static int xlspdxload(Globals zz, ST_XLabels_t xlp) {
-<span class="fc" id="L805">ENTERING(&quot;3wrxwwd3y5ts0ekr32o8vhuvv&quot;,&quot;xlspdxload&quot;);</span>
-try {
-<span class="fc" id="L807">     ST_HDict_t op=null;</span>
-<span class="fc bfc" id="L808" title="All 2 branches covered.">     for (op = (ST_HDict_t) xlp.hdx.searchf.exeSearch(zz, xlp.hdx, null, 0000200); op!=null;</span>
-<span class="fc" id="L809">    		 op = (ST_HDict_t) xlp.hdx.searchf.exeSearch(zz, xlp.hdx, op, 0000010)) {</span>
+<span class="fc" id="L732">ENTERING(&quot;3wrxwwd3y5ts0ekr32o8vhuvv&quot;,&quot;xlspdxload&quot;);</span>
+<span class="fc" id="L733">     ST_HDict_t op=null;</span>
+<span class="fc bfc" id="L734" title="All 2 branches covered.">     for (op = (ST_HDict_t) xlp.hdx.searchf.exeSearch(zz, xlp.hdx, null, 0000200); op!=null;</span>
+<span class="fc" id="L735">    		 op = (ST_HDict_t) xlp.hdx.searchf.exeSearch(zz, xlp.hdx, op, 0000010)) {</span>
    	/*          tree       rectangle    data        node             lvl */
 //    	 	RTreeInsert(xlp-&gt;spdx, &amp;op-&gt;d.rect, op-&gt;d.data, &amp;xlp-&gt;spdx-&gt;root, 0);
     	 // WARNING ARRAY
-<span class="fc" id="L813">     	final ST_Node_t___[] tmp = new ST_Node_t___[] {(ST_Node_t___) xlp.spdx.root};</span>
-<span class="fc" id="L814">		RTreeInsert((ST_RTree) xlp.spdx, (ST_Rect_t)op.d.rect,</span>
+<span class="fc" id="L739">     	final ST_Node_t___[] tmp = new ST_Node_t___[] {(ST_Node_t___) xlp.spdx.root};</span>
+<span class="fc" id="L740">		RTreeInsert((ST_RTree) xlp.spdx, (ST_Rect_t)op.d.rect,</span>
      			op.d.child,
      			tmp, 0);
-<span class="fc" id="L817">		xlp.spdx.root = tmp[0];</span>
+<span class="fc" id="L743">		xlp.spdx.root = tmp[0];</span>
      }
-<span class="fc" id="L819">     return 0;</span>
-} finally {
-<span class="fc" id="L821">LEAVING(&quot;3wrxwwd3y5ts0ekr32o8vhuvv&quot;,&quot;xlspdxload&quot;);</span>
-}
+<span class="fc" id="L745">     return 0;</span>
 }
 
 
@@ -830,18 +753,14 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;xlinitialize&quot;, key=&quot;6d3fqrllm55toeo3wscwvv4ty&quot;, definition=&quot;static int xlinitialize(XLabels_t * xlp)&quot;)
 public static int xlinitialize(Globals zz, ST_XLabels_t xlp) {
-<span class="fc" id="L833">ENTERING(&quot;6d3fqrllm55toeo3wscwvv4ty&quot;,&quot;xlinitialize&quot;);</span>
-try {
-<span class="fc" id="L835">     int r=0;</span>
-<span class="pc bpc" id="L836" title="1 of 2 branches missed.">     if ((r = xlhdxload(zz, xlp)) &lt; 0)</span>
-<span class="nc" id="L837"> 	return r;</span>
-<span class="pc bpc" id="L838" title="1 of 2 branches missed.">     if ((r = xlspdxload(zz, xlp)) &lt; 0)</span>
-<span class="nc" id="L839"> 	return r;</span>
-<span class="fc" id="L840">     xlhdxunload(xlp);</span>
-<span class="fc" id="L841">     return dtclose(zz, (ST_dt_s) xlp.hdx);</span>
-} finally {
-<span class="fc" id="L843">LEAVING(&quot;6d3fqrllm55toeo3wscwvv4ty&quot;,&quot;xlinitialize&quot;);</span>
-}
+<span class="fc" id="L756">ENTERING(&quot;6d3fqrllm55toeo3wscwvv4ty&quot;,&quot;xlinitialize&quot;);</span>
+<span class="fc" id="L757">     int r=0;</span>
+<span class="pc bpc" id="L758" title="1 of 2 branches missed.">     if ((r = xlhdxload(zz, xlp)) &lt; 0)</span>
+<span class="nc" id="L759"> 	return r;</span>
+<span class="pc bpc" id="L760" title="1 of 2 branches missed.">     if ((r = xlspdxload(zz, xlp)) &lt; 0)</span>
+<span class="nc" id="L761"> 	return r;</span>
+<span class="fc" id="L762">     xlhdxunload(xlp);</span>
+<span class="fc" id="L763">     return dtclose(zz, (ST_dt_s) xlp.hdx);</span>
 }
 
 
@@ -852,13 +771,12 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/label/xlabels.c&quot;, name=&quot;placeLabels&quot;, key=&quot;brqgbskh3z4ah8infjompibvu&quot;, definition=&quot;int placeLabels(object_t * objs, int n_objs, 	    xlabel_t * lbls, int n_lbls, label_params_t * params)&quot;)
 public static int placeLabels(Globals zz, CArray&lt;ST_object_t&gt; objs, int n_objs, CArray&lt;ST_xlabel_t&gt; lbls, int n_lbls, ST_label_params_t params) {
-<span class="fc" id="L855">ENTERING(&quot;brqgbskh3z4ah8infjompibvu&quot;,&quot;placeLabels&quot;);</span>
-try {
+<span class="fc" id="L774">ENTERING(&quot;brqgbskh3z4ah8infjompibvu&quot;,&quot;placeLabels&quot;);</span>
 int r, i;
-<span class="fc" id="L858">final ST_BestPos_t bp = new ST_BestPos_t();</span>
-<span class="fc" id="L859">ST_XLabels_t xlp = xlnew(zz, objs, n_objs, lbls, n_lbls, params);</span>
-<span class="pc bpc" id="L860" title="1 of 2 branches missed.">     if ((r = xlinitialize(zz, xlp)) &lt; 0)</span>
-<span class="nc" id="L861"> 	return r;</span>
+<span class="fc" id="L776">final ST_BestPos_t bp = new ST_BestPos_t();</span>
+<span class="fc" id="L777">ST_XLabels_t xlp = xlnew(zz, objs, n_objs, lbls, n_lbls, params);</span>
+<span class="pc bpc" id="L778" title="1 of 2 branches missed.">     if ((r = xlinitialize(zz, xlp)) &lt; 0)</span>
+<span class="nc" id="L779"> 	return r;</span>
      /* Place xlabel_t* lp near lp-&gt;obj so that the rectangle whose lower-left
       * corner is lp-&gt;pos, and size is lp-&gt;sz does not intersect any object
       * in objs (by convention, an object consisting of a single point
@@ -874,30 +792,27 @@ int r, i;
       * Return 0 if all labels could be placed without overlap;
       * non-zero otherwise.
       */
-<span class="fc" id="L877">     r = 0;</span>
-<span class="fc bfc" id="L878" title="All 2 branches covered.">     for (i = 0; i &lt; n_objs; i++) {</span>
-<span class="fc bfc" id="L879" title="All 2 branches covered."> 	if (objs.get__(i).lbl == null)</span>
-<span class="fc" id="L880"> 	    continue;</span>
-<span class="fc" id="L881"> 	bp.___(xladjust(xlp, objs.get__(i)));</span>
-<span class="fc bfc" id="L882" title="All 2 branches covered."> 	if (bp.n == 0) {</span>
-<span class="fc" id="L883"> 	    objs.get__(i).lbl.get__(0).set = 1;</span>
-<span class="pc bpc" id="L884" title="1 of 2 branches missed."> 	} else if(bp.area == 0) {</span>
-<span class="nc" id="L885"> 	    objs.get__(i).lbl.get__(0).pos.x = bp.pos.x;</span>
-<span class="nc" id="L886"> 	    objs.get__(i).lbl.get__(0).pos.y = bp.pos.y;</span>
-<span class="nc" id="L887"> 	    objs.get__(i).lbl.get__(0).set = 1;</span>
-<span class="pc bpc" id="L888" title="1 of 2 branches missed."> 	} else if (params.force) {</span>
-<span class="fc" id="L889"> 	    objs.get__(i).lbl.get__(0).pos.x = bp.pos.x;</span>
-<span class="fc" id="L890"> 	    objs.get__(i).lbl.get__(0).pos.y = bp.pos.y;</span>
-<span class="fc" id="L891"> 	    objs.get__(i).lbl.get__(0).set = 1;</span>
+<span class="fc" id="L795">     r = 0;</span>
+<span class="fc bfc" id="L796" title="All 2 branches covered.">     for (i = 0; i &lt; n_objs; i++) {</span>
+<span class="fc bfc" id="L797" title="All 2 branches covered."> 	if (objs.get__(i).lbl == null)</span>
+<span class="fc" id="L798"> 	    continue;</span>
+<span class="fc" id="L799"> 	bp.___(xladjust(xlp, objs.get__(i)));</span>
+<span class="fc bfc" id="L800" title="All 2 branches covered."> 	if (bp.n == 0) {</span>
+<span class="fc" id="L801"> 	    objs.get__(i).lbl.get__(0).set = 1;</span>
+<span class="pc bpc" id="L802" title="1 of 2 branches missed."> 	} else if(bp.area == 0) {</span>
+<span class="nc" id="L803"> 	    objs.get__(i).lbl.get__(0).pos.x = bp.pos.x;</span>
+<span class="nc" id="L804"> 	    objs.get__(i).lbl.get__(0).pos.y = bp.pos.y;</span>
+<span class="nc" id="L805"> 	    objs.get__(i).lbl.get__(0).set = 1;</span>
+<span class="pc bpc" id="L806" title="1 of 2 branches missed."> 	} else if (params.force) {</span>
+<span class="fc" id="L807"> 	    objs.get__(i).lbl.get__(0).pos.x = bp.pos.x;</span>
+<span class="fc" id="L808"> 	    objs.get__(i).lbl.get__(0).pos.y = bp.pos.y;</span>
+<span class="fc" id="L809"> 	    objs.get__(i).lbl.get__(0).set = 1;</span>
  	} else {
-<span class="nc" id="L893"> 	    r = 1;</span>
+<span class="nc" id="L811"> 	    r = 1;</span>
  	}
      }
-<span class="fc" id="L896">     xlfree(xlp);</span>
-<span class="fc" id="L897">     return r;</span>
-} finally {
-<span class="fc" id="L899">LEAVING(&quot;brqgbskh3z4ah8infjompibvu&quot;,&quot;placeLabels&quot;);</span>
-}
+<span class="fc" id="L814">     xlfree(xlp);</span>
+<span class="fc" id="L815">     return r;</span>
 }
 
 

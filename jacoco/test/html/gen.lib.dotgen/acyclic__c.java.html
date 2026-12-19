@@ -57,7 +57,6 @@ import static smetana.core.Macro.ND_next;
 import static smetana.core.Macro.ND_onstack;
 import static smetana.core.Macro.ND_out;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -66,7 +65,7 @@ import h.ST_Agedge_s;
 import h.ST_Agnode_s;
 import h.ST_Agraph_s;
 
-<span class="nc" id="L69">public class acyclic__c {</span>
+<span class="nc" id="L68">public class acyclic__c {</span>
 
 
 //3 9hm902ya6q6bq246ewuh67h38
@@ -74,18 +73,14 @@ import h.ST_Agraph_s;
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/acyclic.c&quot;, name=&quot;reverse_edge&quot;, key=&quot;9hm902ya6q6bq246ewuh67h38&quot;, definition=&quot;void reverse_edge(edge_t * e)&quot;)
 public static void reverse_edge(ST_Agedge_s e) {
-<span class="fc" id="L77">ENTERING(&quot;9hm902ya6q6bq246ewuh67h38&quot;,&quot;reverse_edge&quot;);</span>
-try {
+<span class="fc" id="L76">ENTERING(&quot;9hm902ya6q6bq246ewuh67h38&quot;,&quot;reverse_edge&quot;);</span>
     ST_Agedge_s f;
-<span class="fc" id="L80">    delete_fast_edge(e);</span>
-<span class="fc bfc" id="L81" title="All 2 branches covered.">    if ((f = find_fast_edge(aghead(e), agtail(e)))!=null)</span>
-<span class="fc" id="L82">	merge_oneway(e, f);</span>
+<span class="fc" id="L78">    delete_fast_edge(e);</span>
+<span class="fc bfc" id="L79" title="All 2 branches covered.">    if ((f = find_fast_edge(aghead(e), agtail(e)))!=null)</span>
+<span class="fc" id="L80">	merge_oneway(e, f);</span>
     else
-<span class="fc" id="L84">	virtual_edge(aghead(e), agtail(e), e);</span>
-} finally {
-<span class="fc" id="L86">LEAVING(&quot;9hm902ya6q6bq246ewuh67h38&quot;,&quot;reverse_edge&quot;);</span>
-}
-<span class="fc" id="L88">}</span>
+<span class="fc" id="L82">	virtual_edge(aghead(e), agtail(e), e);</span>
+<span class="fc" id="L83">}</span>
 
 
 
@@ -93,31 +88,27 @@ try {
 @Reviewed(when = &quot;14/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/acyclic.c&quot;, name=&quot;dfs&quot;, key=&quot;e9h7n52fs8rucrug9tr0zebe2&quot;, definition=&quot;static void  dfs(node_t * n)&quot;)
 public static void dfs(ST_Agnode_s n) {
-<span class="fc" id="L96">ENTERING(&quot;e9h7n52fs8rucrug9tr0zebe2&quot;,&quot;dfs&quot;);</span>
-try {
+<span class="fc" id="L91">ENTERING(&quot;e9h7n52fs8rucrug9tr0zebe2&quot;,&quot;dfs&quot;);</span>
     int i;
     ST_Agedge_s e;
     ST_Agnode_s w;
     
-<span class="fc bfc" id="L102" title="All 2 branches covered.">    if (ND_mark(n)!=0)</span>
-<span class="fc" id="L103">	return;</span>
-<span class="fc" id="L104">    ND_mark(n, 1);</span>
-<span class="fc" id="L105">    ND_onstack(n, 1);</span>
-<span class="fc bfc" id="L106" title="All 2 branches covered.">    for (i = 0; (e = (ST_Agedge_s) ND_out(n).list.get_(i))!=null; i++) {</span>
-<span class="fc" id="L107">	w = aghead(e);</span>
-<span class="fc bfc" id="L108" title="All 2 branches covered.">	if (ND_onstack(w)) {</span>
-<span class="fc" id="L109">	    reverse_edge(e);</span>
-<span class="fc" id="L110">	    i--;</span>
+<span class="fc bfc" id="L96" title="All 2 branches covered.">    if (ND_mark(n)!=0)</span>
+<span class="fc" id="L97">	return;</span>
+<span class="fc" id="L98">    ND_mark(n, 1);</span>
+<span class="fc" id="L99">    ND_onstack(n, 1);</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">    for (i = 0; (e = (ST_Agedge_s) ND_out(n).list.get_(i))!=null; i++) {</span>
+<span class="fc" id="L101">	w = aghead(e);</span>
+<span class="fc bfc" id="L102" title="All 2 branches covered.">	if (ND_onstack(w)) {</span>
+<span class="fc" id="L103">	    reverse_edge(e);</span>
+<span class="fc" id="L104">	    i--;</span>
 	} else {
-<span class="fc bfc" id="L112" title="All 2 branches covered.">	    if (ND_mark(w) == 0)</span>
-<span class="fc" id="L113">		dfs(w);</span>
+<span class="fc bfc" id="L106" title="All 2 branches covered.">	    if (ND_mark(w) == 0)</span>
+<span class="fc" id="L107">		dfs(w);</span>
 	}
     }
-<span class="fc" id="L116">    ND_onstack(n, 0);</span>
-} finally {
-<span class="fc" id="L118">LEAVING(&quot;e9h7n52fs8rucrug9tr0zebe2&quot;,&quot;dfs&quot;);</span>
-}
-<span class="fc" id="L120">}</span>
+<span class="fc" id="L110">    ND_onstack(n, 0);</span>
+<span class="fc" id="L111">}</span>
 
 
 
@@ -125,22 +116,18 @@ try {
 @Reviewed(when = &quot;14/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/dotgen/acyclic.c&quot;, name=&quot;acyclic&quot;, key=&quot;1ejgnwd7ek344caegjwg46n6h&quot;, definition=&quot;void acyclic(graph_t * g)&quot;)
 public static void acyclic_(ST_Agraph_s g) {
-<span class="fc" id="L128">ENTERING(&quot;1ejgnwd7ek344caegjwg46n6h&quot;,&quot;acyclic_&quot;);</span>
-try {
+<span class="fc" id="L119">ENTERING(&quot;1ejgnwd7ek344caegjwg46n6h&quot;,&quot;acyclic_&quot;);</span>
     int c;
     ST_Agnode_s n;
     
-<span class="fc bfc" id="L133" title="All 2 branches covered.">    for (c = 0; c &lt; GD_comp(g).size; c++) {</span>
-<span class="fc" id="L134">    	GD_nlist(g, GD_comp(g).list.get_(c));</span>
-<span class="fc bfc" id="L135" title="All 2 branches covered.">	for (n = GD_nlist(g); n!=null; n = ND_next(n))</span>
-<span class="fc" id="L136">	    ND_mark(n, 0);</span>
-<span class="fc bfc" id="L137" title="All 2 branches covered.">	for (n = GD_nlist(g); n!=null; n = ND_next(n))</span>
-<span class="fc" id="L138">	    dfs(n);</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">    for (c = 0; c &lt; GD_comp(g).size; c++) {</span>
+<span class="fc" id="L124">    	GD_nlist(g, GD_comp(g).list.get_(c));</span>
+<span class="fc bfc" id="L125" title="All 2 branches covered.">	for (n = GD_nlist(g); n!=null; n = ND_next(n))</span>
+<span class="fc" id="L126">	    ND_mark(n, 0);</span>
+<span class="fc bfc" id="L127" title="All 2 branches covered.">	for (n = GD_nlist(g); n!=null; n = ND_next(n))</span>
+<span class="fc" id="L128">	    dfs(n);</span>
     }
-} finally {
-<span class="fc" id="L141">LEAVING(&quot;1ejgnwd7ek344caegjwg46n6h&quot;,&quot;acyclic_&quot;);</span>
-}
-<span class="fc" id="L143">}</span>
+<span class="fc" id="L130">}</span>
 
 
 }

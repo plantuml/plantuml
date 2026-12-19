@@ -45,7 +45,6 @@
  */
 package gen.lib.common;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -54,7 +53,7 @@ import h.ST_dt_s;
 import h.ST_pointf;
 import h.ST_textspan_t;
 
-<span class="nc" id="L57">public class textspan__c {</span>
+<span class="nc" id="L56">public class textspan__c {</span>
 
 //3 n8tcl06mifdn779rzenam44z
 // pointf textspan_size(GVC_t *gvc, textspan_t * span) 
@@ -62,18 +61,14 @@ import h.ST_textspan_t;
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/textspan.c&quot;, name=&quot;textspan_size&quot;, key=&quot;n8tcl06mifdn779rzenam44z&quot;, definition=&quot;pointf textspan_size(GVC_t *gvc, textspan_t * span)&quot;)
 public static ST_pointf textspan_size(ST_GVC_s gvc, ST_textspan_t span) {
 // WARNING!! STRUCT
-<span class="nc" id="L65">return textspan_size_w_(gvc, span).copy();</span>
+<span class="nc" id="L64">return textspan_size_w_(gvc, span).copy();</span>
 }
 private static ST_pointf textspan_size_w_(ST_GVC_s gvc, ST_textspan_t span) {
-<span class="nc" id="L68">ENTERING(&quot;n8tcl06mifdn779rzenam44z&quot;,&quot;textspan_size&quot;);</span>
-try {
-<span class="nc" id="L70">	System.err.println(&quot;Warning:textspan_size &quot;+span);</span>
-<span class="nc" id="L71">	span.size.x = 30;</span>
-<span class="nc" id="L72">	span.size.y = 20;</span>
-<span class="nc" id="L73">    return span.size.copy();</span>
-} finally {
-<span class="nc" id="L75">LEAVING(&quot;n8tcl06mifdn779rzenam44z&quot;,&quot;textspan_size&quot;);</span>
-}
+<span class="nc" id="L67">ENTERING(&quot;n8tcl06mifdn779rzenam44z&quot;,&quot;textspan_size&quot;);</span>
+<span class="nc" id="L68">	System.err.println(&quot;Warning:textspan_size &quot;+span);</span>
+<span class="nc" id="L69">	span.size.x = 30;</span>
+<span class="nc" id="L70">	span.size.y = 20;</span>
+<span class="nc" id="L71">    return span.size.copy();</span>
 }
 
 
@@ -83,18 +78,14 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/textspan.c&quot;, name=&quot;textfont_dict_open&quot;, key=&quot;9mfrgcpzz2d9f7nxfgx4nxj2q&quot;, definition=&quot;Dt_t * textfont_dict_open(GVC_t *gvc)&quot;)
 public static ST_dt_s textfont_dict_open(ST_GVC_s gvc) {
-<span class="fc" id="L86">ENTERING(&quot;9mfrgcpzz2d9f7nxfgx4nxj2q&quot;,&quot;textfont_dict_open&quot;);</span>
-try {
-<span class="fc" id="L88">	return null;</span>
+<span class="fc" id="L81">ENTERING(&quot;9mfrgcpzz2d9f7nxfgx4nxj2q&quot;,&quot;textfont_dict_open&quot;);</span>
+<span class="fc" id="L82">	return null;</span>
 //UNSUPPORTED(&quot;nexd6tbei8przmonjwzag8uf&quot;); // Dt_t * textfont_dict_open(GVC_t *gvc)
 //UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {
 //UNSUPPORTED(&quot;cdeb412fjgrtibum4qt0yxhc7&quot;); //     ( (&amp;(gvc-&gt;textfont_disc))-&gt;key = (0), (&amp;(gvc-&gt;textfont_disc))-&gt;size = (sizeof(textfont_t)), (&amp;(gvc-&gt;textfont_disc))-&gt;link = (-1), (&amp;(gvc-&gt;textfont_disc))-&gt;makef = (textfont_makef), (&amp;(gvc-&gt;textfont_disc))-&gt;freef = (textfont_freef), (&amp;(gvc-&gt;textfont_disc))-&gt;comparf = (textfont_comparf), (&amp;(gvc-&gt;textfont_disc))-&gt;hashf = (NULL), (&amp;(gvc-&gt;textfont_disc))-&gt;memoryf = (NULL), (&amp;(gvc-&gt;textfont_disc))-&gt;eventf = (NULL) );
 //UNSUPPORTED(&quot;d1t3xr23spgfbbggquvg4nodm&quot;); //     gvc-&gt;textfont_dt = dtopen(&amp;(gvc-&gt;textfont_disc), Dtoset);
 //UNSUPPORTED(&quot;6ynzkfpi9sy9wbln45o4jajhp&quot;); //     return gvc-&gt;textfont_dt;
 //UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }
-} finally {
-<span class="fc" id="L96">LEAVING(&quot;9mfrgcpzz2d9f7nxfgx4nxj2q&quot;,&quot;textfont_dict_open&quot;);</span>
-}
 }
 
 

@@ -80,7 +80,6 @@ import static smetana.core.Macro.dtinsert;
 import static smetana.core.Macro.dtnext;
 import static smetana.core.Macro.dtsearch;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -104,26 +103,22 @@ import smetana.core.ZType;
 import smetana.core.__ptr__;
 import smetana.core.size_t;
 
-<span class="nc" id="L107">public class edge__c {</span>
+<span class="nc" id="L106">public class edge__c {</span>
 
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;&quot;, key=&quot;9vamtktowqtk4955i546z9obw&quot;, definition=&quot;Agedge_t *agfstout(Agraph_t * g, Agnode_t * n)&quot;)
 public static ST_Agedge_s agfstout(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
-<span class="fc" id="L112">ENTERING(&quot;9vamtktowqtk4955i546z9obw&quot;,&quot;agfstout&quot;);</span>
-try {
+<span class="fc" id="L111">ENTERING(&quot;9vamtktowqtk4955i546z9obw&quot;,&quot;agfstout&quot;);</span>
 	ST_Agsubnode_s sn;
-<span class="fc" id="L115">	ST_Agedge_s e = null;</span>
+<span class="fc" id="L113">	ST_Agedge_s e = null;</span>
 	
-<span class="fc" id="L117">    sn = agsubrep(zz, g, n);</span>
-<span class="pc bpc" id="L118" title="1 of 2 branches missed.">    if (sn!=null) {</span>
-<span class="fc" id="L119">		dtrestore(g.e_seq, sn.out_seq);</span>
-<span class="fc" id="L120">		e = (ST_Agedge_s) dtfirst(zz, g.e_seq);</span>
-<span class="fc" id="L121">		sn.out_seq = dtextract(g.e_seq);</span>
+<span class="fc" id="L115">    sn = agsubrep(zz, g, n);</span>
+<span class="pc bpc" id="L116" title="1 of 2 branches missed.">    if (sn!=null) {</span>
+<span class="fc" id="L117">		dtrestore(g.e_seq, sn.out_seq);</span>
+<span class="fc" id="L118">		e = (ST_Agedge_s) dtfirst(zz, g.e_seq);</span>
+<span class="fc" id="L119">		sn.out_seq = dtextract(g.e_seq);</span>
 	}
-<span class="fc" id="L123">    return e;</span>
-} finally {
-<span class="fc" id="L125">LEAVING(&quot;9vamtktowqtk4955i546z9obw&quot;,&quot;agfstout&quot;);</span>
-}
+<span class="fc" id="L121">    return e;</span>
 }
 
 
@@ -133,23 +128,19 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;&quot;, key=&quot;1qh7mgqwomkdqvczauv4ex1lu&quot;, definition=&quot;Agedge_t *agnxtout(Agraph_t * g, Agedge_t * e)&quot;)
 public static ST_Agedge_s agnxtout(Globals zz, ST_Agraph_s g, ST_Agedge_s e) {
-<span class="fc" id="L136">ENTERING(&quot;1qh7mgqwomkdqvczauv4ex1lu&quot;,&quot;agnxtout&quot;);</span>
-try {
+<span class="fc" id="L131">ENTERING(&quot;1qh7mgqwomkdqvczauv4ex1lu&quot;,&quot;agnxtout&quot;);</span>
     ST_Agnode_s n;
     ST_Agsubnode_s sn;
-<span class="fc" id="L140">    ST_Agedge_s f = null;</span>
+<span class="fc" id="L134">    ST_Agedge_s f = null;</span>
     
-<span class="fc" id="L142">    n = AGTAIL(e);</span>
-<span class="fc" id="L143">    sn = agsubrep(zz, g, n);</span>
-<span class="pc bpc" id="L144" title="1 of 2 branches missed.">    if (sn!=null) {</span>
-<span class="fc" id="L145">		dtrestore(g.e_seq, sn.out_seq);</span>
-<span class="fc" id="L146">		f = (ST_Agedge_s) dtnext(zz, g.e_seq, e);</span>
-<span class="fc" id="L147">		sn.out_seq = dtextract(g.e_seq);</span>
+<span class="fc" id="L136">    n = AGTAIL(e);</span>
+<span class="fc" id="L137">    sn = agsubrep(zz, g, n);</span>
+<span class="pc bpc" id="L138" title="1 of 2 branches missed.">    if (sn!=null) {</span>
+<span class="fc" id="L139">		dtrestore(g.e_seq, sn.out_seq);</span>
+<span class="fc" id="L140">		f = (ST_Agedge_s) dtnext(zz, g.e_seq, e);</span>
+<span class="fc" id="L141">		sn.out_seq = dtextract(g.e_seq);</span>
 	}
-<span class="fc" id="L149">    return f;</span>
-} finally {
-<span class="fc" id="L151">LEAVING(&quot;1qh7mgqwomkdqvczauv4ex1lu&quot;,&quot;agnxtout&quot;);</span>
-}
+<span class="fc" id="L143">    return f;</span>
 }
 
 
@@ -158,21 +149,17 @@ try {
 @Reviewed(when = &quot;15/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;&quot;, key=&quot;c60qt3ycq0xweabgtqt16xe93&quot;, definition=&quot;Agedge_t *agfstin(Agraph_t * g, Agnode_t * n)&quot;)
 public static ST_Agedge_s agfstin(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
-<span class="fc" id="L161">ENTERING(&quot;c60qt3ycq0xweabgtqt16xe93&quot;,&quot;agfstin&quot;);</span>
-try {
+<span class="fc" id="L152">ENTERING(&quot;c60qt3ycq0xweabgtqt16xe93&quot;,&quot;agfstin&quot;);</span>
 	ST_Agsubnode_s sn;
-<span class="fc" id="L164">	ST_Agedge_s e = null;</span>
+<span class="fc" id="L154">	ST_Agedge_s e = null;</span>
 	
-<span class="fc" id="L166">    sn = agsubrep(zz, g, n);</span>
-<span class="pc bpc" id="L167" title="1 of 2 branches missed.">	if (sn!=null) {</span>
-<span class="fc" id="L168">		dtrestore(g.e_seq, sn.in_seq);</span>
-<span class="fc" id="L169">		e = (ST_Agedge_s) dtfirst(zz, g.e_seq);</span>
-<span class="fc" id="L170">		sn.in_seq = dtextract(g.e_seq);</span>
+<span class="fc" id="L156">    sn = agsubrep(zz, g, n);</span>
+<span class="pc bpc" id="L157" title="1 of 2 branches missed.">	if (sn!=null) {</span>
+<span class="fc" id="L158">		dtrestore(g.e_seq, sn.in_seq);</span>
+<span class="fc" id="L159">		e = (ST_Agedge_s) dtfirst(zz, g.e_seq);</span>
+<span class="fc" id="L160">		sn.in_seq = dtextract(g.e_seq);</span>
 	}
-<span class="fc" id="L172">    return e;</span>
-} finally {
-<span class="fc" id="L174">LEAVING(&quot;c60qt3ycq0xweabgtqt16xe93&quot;,&quot;agfstin&quot;);</span>
-}
+<span class="fc" id="L162">    return e;</span>
 }
 
 
@@ -181,23 +168,19 @@ try {
 @Reviewed(when = &quot;15/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;&quot;, key=&quot;f2af4x97mqn16npd6alsw7avs&quot;, definition=&quot;Agedge_t *agnxtin(Agraph_t * g, Agedge_t * e)&quot;)
 public static ST_Agedge_s agnxtin(Globals zz, ST_Agraph_s g, ST_Agedge_s e) {
-<span class="fc" id="L184">ENTERING(&quot;f2af4x97mqn16npd6alsw7avs&quot;,&quot;agnxtin&quot;);</span>
-try {
+<span class="fc" id="L171">ENTERING(&quot;f2af4x97mqn16npd6alsw7avs&quot;,&quot;agnxtin&quot;);</span>
     ST_Agnode_s n;
     ST_Agsubnode_s sn;
-<span class="fc" id="L188">    ST_Agedge_s f = null;</span>
+<span class="fc" id="L174">    ST_Agedge_s f = null;</span>
     
-<span class="fc" id="L190">    n = AGHEAD(e);</span>
-<span class="fc" id="L191">    sn = agsubrep(zz, g, n);</span>
-<span class="pc bpc" id="L192" title="1 of 2 branches missed.">	if (sn!=null) {</span>
-<span class="fc" id="L193">		dtrestore(g.e_seq, sn.in_seq);</span>
-<span class="fc" id="L194">		f = (ST_Agedge_s) dtnext(zz, g.e_seq, e);</span>
-<span class="fc" id="L195">		sn.in_seq = dtextract(g.e_seq);</span>
+<span class="fc" id="L176">    n = AGHEAD(e);</span>
+<span class="fc" id="L177">    sn = agsubrep(zz, g, n);</span>
+<span class="pc bpc" id="L178" title="1 of 2 branches missed.">	if (sn!=null) {</span>
+<span class="fc" id="L179">		dtrestore(g.e_seq, sn.in_seq);</span>
+<span class="fc" id="L180">		f = (ST_Agedge_s) dtnext(zz, g.e_seq, e);</span>
+<span class="fc" id="L181">		sn.in_seq = dtextract(g.e_seq);</span>
 	}
-<span class="fc" id="L197">	return f;</span>
-} finally {
-<span class="fc" id="L199">LEAVING(&quot;f2af4x97mqn16npd6alsw7avs&quot;,&quot;agnxtin&quot;);</span>
-}
+<span class="fc" id="L183">	return f;</span>
 }
 
 
@@ -206,16 +189,12 @@ try {
 @Reviewed(when = &quot;15/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;&quot;, key=&quot;6nwyo5bklramr0d093aa1h25o&quot;, definition=&quot;Agedge_t *agfstedge(Agraph_t * g, Agnode_t * n)&quot;)
 public static ST_Agedge_s agfstedge(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
-<span class="fc" id="L209">ENTERING(&quot;6nwyo5bklramr0d093aa1h25o&quot;,&quot;agfstedge&quot;);</span>
-try {
+<span class="fc" id="L192">ENTERING(&quot;6nwyo5bklramr0d093aa1h25o&quot;,&quot;agfstedge&quot;);</span>
     ST_Agedge_s rv;
-<span class="fc" id="L212">    rv = agfstout(zz, g, n);</span>
-<span class="fc bfc" id="L213" title="All 2 branches covered.">    if (rv == null)</span>
-<span class="fc" id="L214">	rv = agfstin(zz, g, n);</span>
-<span class="fc" id="L215">    return rv;</span>
-} finally {
-<span class="fc" id="L217">LEAVING(&quot;6nwyo5bklramr0d093aa1h25o&quot;,&quot;agfstedge&quot;);</span>
-}
+<span class="fc" id="L194">    rv = agfstout(zz, g, n);</span>
+<span class="fc bfc" id="L195" title="All 2 branches covered.">    if (rv == null)</span>
+<span class="fc" id="L196">	rv = agfstin(zz, g, n);</span>
+<span class="fc" id="L197">    return rv;</span>
 }
 
 
@@ -224,27 +203,23 @@ try {
 @Reviewed(when = &quot;15/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;&quot;, key=&quot;8zy2u6gsi2xzv2ffv8o4v4uvf&quot;, definition=&quot;Agedge_t *agnxtedge(Agraph_t * g, Agedge_t * e, Agnode_t * n)&quot;)
 public static ST_Agedge_s agnxtedge(Globals zz, ST_Agraph_s g, ST_Agedge_s e, ST_Agnode_s n) {
-<span class="fc" id="L227">ENTERING(&quot;8zy2u6gsi2xzv2ffv8o4v4uvf&quot;,&quot;agnxtedge&quot;);</span>
-try {
+<span class="fc" id="L206">ENTERING(&quot;8zy2u6gsi2xzv2ffv8o4v4uvf&quot;,&quot;agnxtedge&quot;);</span>
     ST_Agedge_s rv;
     
-<span class="fc bfc" id="L231" title="All 2 branches covered.">    if (e.tag.objtype == AGOUTEDGE) {</span>
-<span class="fc" id="L232">	rv = agnxtout(zz, g, e);</span>
-<span class="fc bfc" id="L233" title="All 2 branches covered.">	if (rv == null) {</span>
+<span class="fc bfc" id="L209" title="All 2 branches covered.">    if (e.tag.objtype == AGOUTEDGE) {</span>
+<span class="fc" id="L210">	rv = agnxtout(zz, g, e);</span>
+<span class="fc bfc" id="L211" title="All 2 branches covered.">	if (rv == null) {</span>
 	    do {
-<span class="fc bfc" id="L235" title="All 2 branches covered.">		rv = (rv) == null ? agfstin(zz, g, n) : agnxtin(zz, g,rv);</span>
-<span class="fc bfc" id="L236" title="All 4 branches covered.">	    } while (rv!=null &amp;&amp; rv.node == n);</span>
+<span class="fc bfc" id="L213" title="All 2 branches covered.">		rv = (rv) == null ? agfstin(zz, g, n) : agnxtin(zz, g,rv);</span>
+<span class="fc bfc" id="L214" title="All 4 branches covered.">	    } while (rv!=null &amp;&amp; rv.node == n);</span>
 	}
     } else {
 	do {
-<span class="fc" id="L240">	    rv = agnxtin(zz, g, e);		/* so that we only see each edge once, */</span>
-<span class="fc" id="L241">		e = rv;</span>
-<span class="pc bpc" id="L242" title="1 of 4 branches missed.">	} while (rv!=null &amp;&amp; rv.node == n);	/* ignore loops as in-edges */</span>
+<span class="fc" id="L218">	    rv = agnxtin(zz, g, e);		/* so that we only see each edge once, */</span>
+<span class="fc" id="L219">		e = rv;</span>
+<span class="pc bpc" id="L220" title="1 of 4 branches missed.">	} while (rv!=null &amp;&amp; rv.node == n);	/* ignore loops as in-edges */</span>
     }
-<span class="fc" id="L244">    return rv;</span>
-} finally {
-<span class="fc" id="L246">LEAVING(&quot;8zy2u6gsi2xzv2ffv8o4v4uvf&quot;,&quot;agnxtedge&quot;);</span>
-}
+<span class="fc" id="L222">    return rv;</span>
 }
 
 
@@ -255,30 +230,26 @@ try {
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;&quot;, key=&quot;c175o6j61jqmfnl4o1g1h1mie&quot;, definition=&quot;static Agedge_t *agfindedge_by_key(Agraph_t * g, Agnode_t * t, Agnode_t * h, 			    Agtag_t key)&quot;)
 public static ST_Agedge_s agfindedge_by_key(Globals zz, ST_Agraph_s g, ST_Agnode_s t, ST_Agnode_s h,  final ST_Agtag_s key) {
 // WARNING!! STRUCT
-<span class="fc" id="L258">return agfindedge_by_key_w_(zz, g, t, h, key.copy());</span>
+<span class="fc" id="L233">return agfindedge_by_key_w_(zz, g, t, h, key.copy());</span>
 }
 private static ST_Agedge_s agfindedge_by_key_w_(Globals zz, ST_Agraph_s g, ST_Agnode_s t, ST_Agnode_s h,  final ST_Agtag_s key) {
-<span class="fc" id="L261">ENTERING(&quot;c175o6j61jqmfnl4o1g1h1mie&quot;,&quot;agfindedge_by_key&quot;);</span>
-try {
+<span class="fc" id="L236">ENTERING(&quot;c175o6j61jqmfnl4o1g1h1mie&quot;,&quot;agfindedge_by_key&quot;);</span>
 	ST_Agedge_s e;
-<span class="fc" id="L264">    final ST_Agedge_s template = new ST_Agedge_s();</span>
+<span class="fc" id="L238">    final ST_Agedge_s template = new ST_Agedge_s();</span>
     ST_Agsubnode_s sn;
     
-<span class="pc bpc" id="L267" title="2 of 4 branches missed.">    if ((t == null) || (h == null))</span>
-<span class="nc" id="L268">	return null;</span>
-<span class="fc" id="L269">    template.base.tag.___(key);</span>
-<span class="fc" id="L270">    template.node = t;		/* guess that fan-in &lt; fan-out */</span>
-<span class="fc" id="L271">    sn = agsubrep(zz, g, h);</span>
-<span class="pc bpc" id="L272" title="1 of 2 branches missed.">    if ((sn) == null) e = null;</span>
+<span class="pc bpc" id="L241" title="2 of 4 branches missed.">    if ((t == null) || (h == null))</span>
+<span class="nc" id="L242">	return null;</span>
+<span class="fc" id="L243">    template.base.tag.___(key);</span>
+<span class="fc" id="L244">    template.node = t;		/* guess that fan-in &lt; fan-out */</span>
+<span class="fc" id="L245">    sn = agsubrep(zz, g, h);</span>
+<span class="pc bpc" id="L246" title="1 of 2 branches missed.">    if ((sn) == null) e = null;</span>
     else {
-<span class="fc" id="L274">	    dtrestore(g.e_id, sn.in_id);</span>
-<span class="fc" id="L275">	    e = (ST_Agedge_s) dtsearch(zz, g.e_id, template);</span>
-<span class="fc" id="L276">	    sn.in_id = dtextract(g.e_id);</span>
+<span class="fc" id="L248">	    dtrestore(g.e_id, sn.in_id);</span>
+<span class="fc" id="L249">	    e = (ST_Agedge_s) dtsearch(zz, g.e_id, template);</span>
+<span class="fc" id="L250">	    sn.in_id = dtextract(g.e_id);</span>
     }
-<span class="fc" id="L278">    return e;</span>
-} finally {
-<span class="fc" id="L280">LEAVING(&quot;c175o6j61jqmfnl4o1g1h1mie&quot;,&quot;agfindedge_by_key&quot;);</span>
-}
+<span class="fc" id="L252">    return e;</span>
 }
 
 
@@ -286,22 +257,18 @@ try {
 @Reviewed(when = &quot;12/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;agsubrep&quot;, key=&quot;b32ssm6ex1pdz1b3nt4fwlhul&quot;, definition=&quot;Agsubnode_t *agsubrep(Agraph_t * g, Agnode_t * n)&quot;)
 public static ST_Agsubnode_s agsubrep(Globals zz, ST_Agraph_s g, ST_Agnode_s n) {
-<span class="fc" id="L289">ENTERING(&quot;b32ssm6ex1pdz1b3nt4fwlhul&quot;,&quot;agsubrep&quot;);</span>
-try {
+<span class="fc" id="L260">ENTERING(&quot;b32ssm6ex1pdz1b3nt4fwlhul&quot;,&quot;agsubrep&quot;);</span>
 	ST_Agsubnode_s sn;
-<span class="fc bfc" id="L292" title="All 2 branches covered.">	if (g == n.root) sn = n.mainsub;</span>
+<span class="fc bfc" id="L262" title="All 2 branches covered.">	if (g == n.root) sn = n.mainsub;</span>
 	else {
 			// dtsearch only reads the template as a key; the per-render
 			// scratch on zz avoids one allocation per subgraph lookup.
-<span class="fc" id="L296">			final ST_Agsubnode_s template = zz.agsubrepScratch;</span>
-<span class="fc" id="L297">			template.node = n;</span>
-<span class="fc" id="L298">			sn = (ST_Agsubnode_s) dtsearch(zz, g.n_id, template);</span>
-<span class="fc" id="L299">			template.node = null;</span>
+<span class="fc" id="L266">			final ST_Agsubnode_s template = zz.agsubrepScratch;</span>
+<span class="fc" id="L267">			template.node = n;</span>
+<span class="fc" id="L268">			sn = (ST_Agsubnode_s) dtsearch(zz, g.n_id, template);</span>
+<span class="fc" id="L269">			template.node = null;</span>
 	}
-<span class="fc" id="L301">    return sn;</span>
-} finally {
-<span class="fc" id="L303">LEAVING(&quot;b32ssm6ex1pdz1b3nt4fwlhul&quot;,&quot;agsubrep&quot;);</span>
-}
+<span class="fc" id="L271">    return sn;</span>
 }
 
 
@@ -309,15 +276,11 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;ins&quot;, key=&quot;6u0niow33w9gva780waluva4n&quot;, definition=&quot;static void ins(Dict_t * d, Dtlink_t ** set, Agedge_t * e)&quot;)
 public static void ins(Globals zz, ST_dt_s d, CStarStar&lt;ST_dtlink_s&gt; set, ST_Agedge_s e) {
-<span class="fc" id="L312">ENTERING(&quot;6u0niow33w9gva780waluva4n&quot;,&quot;ins&quot;);</span>
-try {
-<span class="fc" id="L314">    dtrestore(d, set.star());</span>
-<span class="fc" id="L315">    dtinsert(zz, d, e);</span>
-<span class="fc" id="L316">    set.star(dtextract(d));</span>
-} finally {
-<span class="fc" id="L318">LEAVING(&quot;6u0niow33w9gva780waluva4n&quot;,&quot;ins&quot;);</span>
-}
-<span class="fc" id="L320">}</span>
+<span class="fc" id="L279">ENTERING(&quot;6u0niow33w9gva780waluva4n&quot;,&quot;ins&quot;);</span>
+<span class="fc" id="L280">    dtrestore(d, set.star());</span>
+<span class="fc" id="L281">    dtinsert(zz, d, e);</span>
+<span class="fc" id="L282">    set.star(dtextract(d));</span>
+<span class="fc" id="L283">}</span>
 
 
 
@@ -326,31 +289,27 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;installedge&quot;, key=&quot;8kizmg7gziussfgx8zs3qvkfw&quot;, definition=&quot;static void installedge(Agraph_t * g, Agedge_t * e)&quot;)
 public static void installedge(Globals zz, ST_Agraph_s g, ST_Agedge_s e) {
-<span class="fc" id="L329">ENTERING(&quot;8kizmg7gziussfgx8zs3qvkfw&quot;,&quot;installedge&quot;);</span>
-try {
+<span class="fc" id="L292">ENTERING(&quot;8kizmg7gziussfgx8zs3qvkfw&quot;,&quot;installedge&quot;);</span>
     ST_Agnode_s t, h;
     ST_Agedge_s out, in;
     ST_Agsubnode_s sn;
     
     
-<span class="fc" id="L336">    out = AGMKOUT(e);</span>
-<span class="fc" id="L337">    in = AGMKIN(e);</span>
-<span class="fc" id="L338">    t = agtail(e);</span>
-<span class="fc" id="L339">    h = aghead(e);</span>
-<span class="fc bfc" id="L340" title="All 2 branches covered.">    while (g!=null) {</span>
-<span class="fc bfc" id="L341" title="All 2 branches covered.">	if (agfindedge_by_key(zz, g, t, h, e.tag)!=null) break;</span>
-<span class="fc" id="L342">	sn = agsubrep(zz, g, t);</span>
-<span class="fc" id="L343">	ins(zz, g.e_seq, sn.out_seq_AMP(), out);</span>
-<span class="fc" id="L344">	ins(zz, g.e_id, sn.out_id_AMP(), out);</span>
-<span class="fc" id="L345">	sn = agsubrep(zz, g, h); </span>
-<span class="fc" id="L346">	ins(zz, g.e_seq, sn.in_seq_AMP(), in);</span>
-<span class="fc" id="L347">	ins(zz, g.e_id, sn.in_id_AMP(), in);</span>
-<span class="fc" id="L348">	g = agparent(g);</span>
+<span class="fc" id="L298">    out = AGMKOUT(e);</span>
+<span class="fc" id="L299">    in = AGMKIN(e);</span>
+<span class="fc" id="L300">    t = agtail(e);</span>
+<span class="fc" id="L301">    h = aghead(e);</span>
+<span class="fc bfc" id="L302" title="All 2 branches covered.">    while (g!=null) {</span>
+<span class="fc bfc" id="L303" title="All 2 branches covered.">	if (agfindedge_by_key(zz, g, t, h, e.tag)!=null) break;</span>
+<span class="fc" id="L304">	sn = agsubrep(zz, g, t);</span>
+<span class="fc" id="L305">	ins(zz, g.e_seq, sn.out_seq_AMP(), out);</span>
+<span class="fc" id="L306">	ins(zz, g.e_id, sn.out_id_AMP(), out);</span>
+<span class="fc" id="L307">	sn = agsubrep(zz, g, h); </span>
+<span class="fc" id="L308">	ins(zz, g.e_seq, sn.in_seq_AMP(), in);</span>
+<span class="fc" id="L309">	ins(zz, g.e_id, sn.in_id_AMP(), in);</span>
+<span class="fc" id="L310">	g = agparent(g);</span>
     }
-} finally {
-<span class="fc" id="L351">LEAVING(&quot;8kizmg7gziussfgx8zs3qvkfw&quot;,&quot;installedge&quot;);</span>
-}
-<span class="fc" id="L353">}</span>
+<span class="fc" id="L312">}</span>
 
 
 
@@ -360,13 +319,13 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;subedge&quot;, key=&quot;2vtt6zb0n3oru23okvw4pxasg&quot;, definition=&quot;static void subedge(Agraph_t * g, Agedge_t * e)&quot;)
 public static Object subedge(Object... arg_) {
-<span class="nc" id="L363">UNSUPPORTED(&quot;1qslen16fp6w3yse2y311vtsf&quot;); // static void subedge(Agraph_t * g, Agedge_t * e)</span>
-<span class="nc" id="L364">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
-<span class="nc" id="L365">UNSUPPORTED(&quot;3rvuc9rdxdwmvq3dtwv2hqwjo&quot;); //     installedge(g, e);</span>
-<span class="nc" id="L366">UNSUPPORTED(&quot;4d70e4y79ekvafnx88hgwdrna&quot;); //     /* might an init method call be needed here? */</span>
-<span class="nc" id="L367">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
+<span class="nc" id="L322">UNSUPPORTED(&quot;1qslen16fp6w3yse2y311vtsf&quot;); // static void subedge(Agraph_t * g, Agedge_t * e)</span>
+<span class="nc" id="L323">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
+<span class="nc" id="L324">UNSUPPORTED(&quot;3rvuc9rdxdwmvq3dtwv2hqwjo&quot;); //     installedge(g, e);</span>
+<span class="nc" id="L325">UNSUPPORTED(&quot;4d70e4y79ekvafnx88hgwdrna&quot;); //     /* might an init method call be needed here? */</span>
+<span class="nc" id="L326">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
 
-<span class="nc" id="L369">throw new UnsupportedOperationException();</span>
+<span class="nc" id="L328">throw new UnsupportedOperationException();</span>
 }
 
 
@@ -377,35 +336,31 @@ public static Object subedge(Object... arg_) {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;&quot;, key=&quot;4rzjui6oo0k009o64bxwgjmvq&quot;, definition=&quot;static Agedge_t *newedge(Agraph_t * g, Agnode_t * t, Agnode_t * h, 			 unsigned long id)&quot;)
 public static ST_Agedge_s newedge(Globals zz, ST_Agraph_s g, ST_Agnode_s t, ST_Agnode_s h, int id) {
-<span class="fc" id="L380">ENTERING(&quot;4rzjui6oo0k009o64bxwgjmvq&quot;,&quot;newedge&quot;);</span>
-try {
+<span class="fc" id="L339">ENTERING(&quot;4rzjui6oo0k009o64bxwgjmvq&quot;,&quot;newedge&quot;);</span>
 	ST_Agedgepair_s e2;
     ST_Agedge_s in, out;
     int seq;
-<span class="fc" id="L385">    agsubnode(zz, g,t,(true));</span>
-<span class="fc" id="L386">    agsubnode(zz, g,h,(true));</span>
-<span class="fc" id="L387">    e2 = (ST_Agedgepair_s) agalloc(g, new size_t(ZType.ST_Agedgepair_s));</span>
-<span class="fc" id="L388">    in = (ST_Agedge_s) e2.in;</span>
-<span class="fc" id="L389">    out = (ST_Agedge_s) e2.out;</span>
-<span class="fc" id="L390">    seq = agnextseq(g, AGEDGE);</span>
-<span class="fc" id="L391">    AGTYPE(in, AGINEDGE);</span>
-<span class="fc" id="L392">    AGTYPE(out, AGOUTEDGE);</span>
-<span class="fc" id="L393">    AGID(out, id);</span>
-<span class="fc" id="L394">    AGID(in, id);</span>
-<span class="fc" id="L395">    AGSEQ(in, seq);</span>
-<span class="fc" id="L396">    AGSEQ(out, seq);</span>
-<span class="fc" id="L397">    in.node = t;</span>
-<span class="fc" id="L398">    out.node = h;</span>
-<span class="fc" id="L399">    installedge(zz, g, out);</span>
-<span class="pc bpc" id="L400" title="1 of 2 branches missed.">    if (((ST_Agdesc_s)g.desc).has_attrs!=0) {</span>
-<span class="fc" id="L401">	  agbindrec(zz, out, AgDataRecName, new size_t(ZType.ST_Agattr_s), false);</span>
-<span class="fc" id="L402">	  agedgeattr_init(zz, g, out);</span>
+<span class="fc" id="L343">    agsubnode(zz, g,t,(true));</span>
+<span class="fc" id="L344">    agsubnode(zz, g,h,(true));</span>
+<span class="fc" id="L345">    e2 = (ST_Agedgepair_s) agalloc(g, new size_t(ZType.ST_Agedgepair_s));</span>
+<span class="fc" id="L346">    in = (ST_Agedge_s) e2.in;</span>
+<span class="fc" id="L347">    out = (ST_Agedge_s) e2.out;</span>
+<span class="fc" id="L348">    seq = agnextseq(g, AGEDGE);</span>
+<span class="fc" id="L349">    AGTYPE(in, AGINEDGE);</span>
+<span class="fc" id="L350">    AGTYPE(out, AGOUTEDGE);</span>
+<span class="fc" id="L351">    AGID(out, id);</span>
+<span class="fc" id="L352">    AGID(in, id);</span>
+<span class="fc" id="L353">    AGSEQ(in, seq);</span>
+<span class="fc" id="L354">    AGSEQ(out, seq);</span>
+<span class="fc" id="L355">    in.node = t;</span>
+<span class="fc" id="L356">    out.node = h;</span>
+<span class="fc" id="L357">    installedge(zz, g, out);</span>
+<span class="pc bpc" id="L358" title="1 of 2 branches missed.">    if (((ST_Agdesc_s)g.desc).has_attrs!=0) {</span>
+<span class="fc" id="L359">	  agbindrec(zz, out, AgDataRecName, new size_t(ZType.ST_Agattr_s), false);</span>
+<span class="fc" id="L360">	  agedgeattr_init(zz, g, out);</span>
     }
-<span class="fc" id="L404">    agmethod_init(g, out);</span>
-<span class="fc" id="L405">    return out;</span>
-} finally {
-<span class="fc" id="L407">LEAVING(&quot;4rzjui6oo0k009o64bxwgjmvq&quot;,&quot;newedge&quot;);</span>
-}
+<span class="fc" id="L362">    agmethod_init(g, out);</span>
+<span class="fc" id="L363">    return out;</span>
 }
 
 
@@ -416,22 +371,18 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;ok_to_make_edge&quot;, key=&quot;1ufxhg5xnmll1pe5339477823&quot;, definition=&quot;static int ok_to_make_edge(Agraph_t * g, Agnode_t * t, Agnode_t * h)&quot;)
 public static boolean ok_to_make_edge(Globals zz, ST_Agraph_s g, ST_Agnode_s t, ST_Agnode_s h) {
-<span class="fc" id="L419">ENTERING(&quot;1ufxhg5xnmll1pe5339477823&quot;,&quot;ok_to_make_edge&quot;);</span>
-try {
-<span class="fc" id="L421">    final ST_Agtag_s key = new ST_Agtag_s();</span>
+<span class="fc" id="L374">ENTERING(&quot;1ufxhg5xnmll1pe5339477823&quot;,&quot;ok_to_make_edge&quot;);</span>
+<span class="fc" id="L375">    final ST_Agtag_s key = new ST_Agtag_s();</span>
     /* protect against self, multi-edges in strict graphs */
-<span class="fc bfc" id="L423" title="All 2 branches covered.">    if (agisstrict(g)) {</span>
-<span class="pc bpc" id="L424" title="3 of 4 branches missed.">	if (g.desc.no_loop!=0 &amp;&amp; (t == h)) /* simple graphs */</span>
-<span class="nc" id="L425">	    return false;</span>
-<span class="fc" id="L426">	key.___(zz.Tag);</span>
-<span class="fc" id="L427">	key.objtype = 0;	/* wild card */</span>
-<span class="pc bpc" id="L428" title="1 of 2 branches missed.">	if (agfindedge_by_key(zz, g, t, h, key)!=null)</span>
-<span class="nc" id="L429">	    return false;</span>
+<span class="fc bfc" id="L377" title="All 2 branches covered.">    if (agisstrict(g)) {</span>
+<span class="pc bpc" id="L378" title="3 of 4 branches missed.">	if (g.desc.no_loop!=0 &amp;&amp; (t == h)) /* simple graphs */</span>
+<span class="nc" id="L379">	    return false;</span>
+<span class="fc" id="L380">	key.___(zz.Tag);</span>
+<span class="fc" id="L381">	key.objtype = 0;	/* wild card */</span>
+<span class="pc bpc" id="L382" title="1 of 2 branches missed.">	if (agfindedge_by_key(zz, g, t, h, key)!=null)</span>
+<span class="nc" id="L383">	    return false;</span>
     }
-<span class="fc" id="L431">    return (true);</span>
-} finally {
-<span class="fc" id="L433">LEAVING(&quot;1ufxhg5xnmll1pe5339477823&quot;,&quot;ok_to_make_edge&quot;);</span>
-}
+<span class="fc" id="L385">    return (true);</span>
 }
 
 
@@ -443,50 +394,46 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;&quot;, key=&quot;4361pvzr3ozft2ov0fgx6t8bo&quot;, definition=&quot;Agedge_t *agedge(Agraph_t * g, Agnode_t * t, Agnode_t * h, char *name, 		 int cflag)&quot;)
 public static ST_Agedge_s agedge(Globals zz, ST_Agraph_s g, ST_Agnode_s t, ST_Agnode_s h, CString name, boolean cflag) {
-<span class="fc" id="L446">ENTERING(&quot;4361pvzr3ozft2ov0fgx6t8bo&quot;,&quot;agedge&quot;);</span>
-try {
+<span class="fc" id="L397">ENTERING(&quot;4361pvzr3ozft2ov0fgx6t8bo&quot;,&quot;agedge&quot;);</span>
     ST_Agedge_s e;
-<span class="fc" id="L449">    int id[] = new int[1];</span>
+<span class="fc" id="L399">    int id[] = new int[1];</span>
     int have_id;
-<span class="fc" id="L451">    have_id = agmapnametoid(zz, g, AGEDGE, name, id, false);</span>
-<span class="pc bpc" id="L452" title="2 of 8 branches missed.">    if (have_id!=0 || ((name == null) &amp;&amp; ((!cflag) || agisstrict(g)))) {</span>
+<span class="fc" id="L401">    have_id = agmapnametoid(zz, g, AGEDGE, name, id, false);</span>
+<span class="pc bpc" id="L402" title="2 of 8 branches missed.">    if (have_id!=0 || ((name == null) &amp;&amp; ((!cflag) || agisstrict(g)))) {</span>
 	/* probe for pre-existing edge */
-<span class="fc" id="L454">	final ST_Agtag_s key = new ST_Agtag_s();</span>
-<span class="fc" id="L455">	key.___(zz.Tag);</span>
-<span class="pc bpc" id="L456" title="1 of 2 branches missed.">	if (have_id!=0) {</span>
-<span class="nc" id="L457">	    key.id = id[0];</span>
-<span class="nc" id="L458">	    key.objtype = AGEDGE;</span>
+<span class="fc" id="L404">	final ST_Agtag_s key = new ST_Agtag_s();</span>
+<span class="fc" id="L405">	key.___(zz.Tag);</span>
+<span class="pc bpc" id="L406" title="1 of 2 branches missed.">	if (have_id!=0) {</span>
+<span class="nc" id="L407">	    key.id = id[0];</span>
+<span class="nc" id="L408">	    key.objtype = AGEDGE;</span>
 	} else {
-<span class="fc" id="L460">	    key.id = 0;</span>
-<span class="fc" id="L461">	    key.objtype = 0;</span>
+<span class="fc" id="L410">	    key.id = 0;</span>
+<span class="fc" id="L411">	    key.objtype = 0;</span>
 	}
 	/* might already exist locally */
-<span class="fc" id="L464">	e = agfindedge_by_key(zz, g, t, h, key);</span>
-<span class="pc bpc" id="L465" title="1 of 4 branches missed.">	if ((e == null &amp;&amp; agisundirected(g)))</span>
-<span class="nc" id="L466">	    e = agfindedge_by_key(zz, g, h, t, key);</span>
-<span class="fc bfc" id="L467" title="All 2 branches covered.">	if (e!=null)</span>
-<span class="fc" id="L468">	    return e;</span>
-<span class="fc bfc" id="L469" title="All 2 branches covered.">	if (cflag) {</span>
-<span class="fc" id="L470">	    e = agfindedge_by_key(zz, agroot(g), t, h, key);</span>
-<span class="pc bpc" id="L471" title="2 of 4 branches missed.">	    if ((e == null) &amp;&amp; agisundirected(g))</span>
-<span class="nc" id="L472">		e = agfindedge_by_key(zz, agroot(g), h, t, key);</span>
-<span class="pc bpc" id="L473" title="1 of 2 branches missed.">	    if (e!=null) {</span>
-<span class="nc" id="L474">		subedge(g,e);</span>
-<span class="nc" id="L475">		return e;</span>
+<span class="fc" id="L414">	e = agfindedge_by_key(zz, g, t, h, key);</span>
+<span class="pc bpc" id="L415" title="1 of 4 branches missed.">	if ((e == null &amp;&amp; agisundirected(g)))</span>
+<span class="nc" id="L416">	    e = agfindedge_by_key(zz, g, h, t, key);</span>
+<span class="fc bfc" id="L417" title="All 2 branches covered.">	if (e!=null)</span>
+<span class="fc" id="L418">	    return e;</span>
+<span class="fc bfc" id="L419" title="All 2 branches covered.">	if (cflag) {</span>
+<span class="fc" id="L420">	    e = agfindedge_by_key(zz, agroot(g), t, h, key);</span>
+<span class="pc bpc" id="L421" title="2 of 4 branches missed.">	    if ((e == null) &amp;&amp; agisundirected(g))</span>
+<span class="nc" id="L422">		e = agfindedge_by_key(zz, agroot(g), h, t, key);</span>
+<span class="pc bpc" id="L423" title="1 of 2 branches missed.">	    if (e!=null) {</span>
+<span class="nc" id="L424">		subedge(g,e);</span>
+<span class="nc" id="L425">		return e;</span>
 	    }
  	}
     }
-<span class="pc bpc" id="L479" title="1 of 4 branches missed.">    if (cflag &amp;&amp; ok_to_make_edge(zz, g, t, h)</span>
-<span class="pc bpc" id="L480" title="1 of 2 branches missed.">	&amp;&amp; (agmapnametoid(zz, g, AGEDGE, name, id, (true)))!=0) { /* reserve id */</span>
-<span class="fc" id="L481">	e = newedge(zz, g, t, h, id[0]);</span>
-<span class="fc" id="L482">	agregister(zz, g, AGEDGE, e); /* register new object in external namespace */</span>
+<span class="pc bpc" id="L429" title="1 of 4 branches missed.">    if (cflag &amp;&amp; ok_to_make_edge(zz, g, t, h)</span>
+<span class="pc bpc" id="L430" title="1 of 2 branches missed.">	&amp;&amp; (agmapnametoid(zz, g, AGEDGE, name, id, (true)))!=0) { /* reserve id */</span>
+<span class="fc" id="L431">	e = newedge(zz, g, t, h, id[0]);</span>
+<span class="fc" id="L432">	agregister(zz, g, AGEDGE, e); /* register new object in external namespace */</span>
     }
     else
-<span class="fc" id="L485">	e = null;</span>
-<span class="fc" id="L486">    return e;</span>
-} finally {
-<span class="fc" id="L488">LEAVING(&quot;4361pvzr3ozft2ov0fgx6t8bo&quot;,&quot;agedge&quot;);</span>
-}
+<span class="fc" id="L435">	e = null;</span>
+<span class="fc" id="L436">    return e;</span>
 }
 
 
@@ -495,39 +442,35 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;&quot;, key=&quot;30v8z3tlda81fbqbkzx6m9fkn&quot;, definition=&quot;Agedge_t *agsubedge(Agraph_t * g, Agedge_t * e, int cflag)&quot;)
 public static ST_Agedge_s agsubedge(Globals zz, ST_Agraph_s g, ST_Agedge_s e, boolean cflag) {
-<span class="fc" id="L498">ENTERING(&quot;30v8z3tlda81fbqbkzx6m9fkn&quot;,&quot;agsubedge&quot;);</span>
-try {
+<span class="fc" id="L445">ENTERING(&quot;30v8z3tlda81fbqbkzx6m9fkn&quot;,&quot;agsubedge&quot;);</span>
     ST_Agnode_s t, h;
     ST_Agedge_s rv;
     
-<span class="fc" id="L503">    rv = null;</span>
-<span class="fc" id="L504">    t = agsubnode(zz, g, AGTAIL(e), cflag);</span>
-<span class="fc" id="L505">    h = agsubnode(zz, g, AGHEAD(e), cflag);</span>
-<span class="fc bfc" id="L506" title="All 4 branches covered.">    if (t!=null &amp;&amp; h!=null) {</span>
-<span class="fc" id="L507">	rv = agfindedge_by_key(zz, g, t, h, e.tag);</span>
-<span class="pc bpc" id="L508" title="1 of 4 branches missed.">	if (cflag &amp;&amp; (rv == null)) {</span>
-<span class="fc" id="L509">	installedge(zz, g, e);</span>
-<span class="fc" id="L510">	rv = e;</span>
+<span class="fc" id="L449">    rv = null;</span>
+<span class="fc" id="L450">    t = agsubnode(zz, g, AGTAIL(e), cflag);</span>
+<span class="fc" id="L451">    h = agsubnode(zz, g, AGHEAD(e), cflag);</span>
+<span class="fc bfc" id="L452" title="All 4 branches covered.">    if (t!=null &amp;&amp; h!=null) {</span>
+<span class="fc" id="L453">	rv = agfindedge_by_key(zz, g, t, h, e.tag);</span>
+<span class="pc bpc" id="L454" title="1 of 4 branches missed.">	if (cflag &amp;&amp; (rv == null)) {</span>
+<span class="fc" id="L455">	installedge(zz, g, e);</span>
+<span class="fc" id="L456">	rv = e;</span>
 	}
-<span class="pc bpc" id="L512" title="1 of 4 branches missed.">	if (rv!=null &amp;&amp; (rv.tag.objtype != e.tag.objtype))</span>
-<span class="fc" id="L513">	    rv = AGOPP(rv);</span>
+<span class="pc bpc" id="L458" title="1 of 4 branches missed.">	if (rv!=null &amp;&amp; (rv.tag.objtype != e.tag.objtype))</span>
+<span class="fc" id="L459">	    rv = AGOPP(rv);</span>
     }
-<span class="fc" id="L515">    return rv;</span>
-} finally {
-<span class="fc" id="L517">LEAVING(&quot;30v8z3tlda81fbqbkzx6m9fkn&quot;,&quot;agsubedge&quot;);</span>
-}
+<span class="fc" id="L461">    return rv;</span>
 }
 
 
-<span class="fc" id="L522">public static CFunction agedgeidcmpf = new CFunctionAbstract(&quot;agedgeidcmpf&quot;) {</span>
+<span class="fc" id="L465">public static CFunction agedgeidcmpf = new CFunctionAbstract(&quot;agedgeidcmpf&quot;) {</span>
 	
 	public Object exe(Globals zz, Object... args) {
-<span class="nc" id="L525">		return agedgeidcmpf((ST_dt_s)args[0], (ST_Agedge_s)args[1], (ST_Agedge_s)args[2], (ST_dtdisc_s)args[3]);</span>
+<span class="nc" id="L468">		return agedgeidcmpf((ST_dt_s)args[0], (ST_Agedge_s)args[1], (ST_Agedge_s)args[2], (ST_dtdisc_s)args[3]);</span>
 	}
 
 	@Override
 	public int exeCmpInt(Globals zz, Object a0, Object a1, Object a2, Object a3) {
-<span class="fc" id="L530">		return agedgeidcmpf((ST_dt_s)a0, (ST_Agedge_s)a1, (ST_Agedge_s)a2, (ST_dtdisc_s)a3);</span>
+<span class="fc" id="L473">		return agedgeidcmpf((ST_dt_s)a0, (ST_Agedge_s)a1, (ST_Agedge_s)a2, (ST_dtdisc_s)a3);</span>
 	}};
 	
 
@@ -535,35 +478,31 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;agedgeidcmpf&quot;, key=&quot;avk47eh26r45qk2dtoipwiqvz&quot;, definition=&quot;int agedgeidcmpf(Dict_t * d, void *arg_e0, void *arg_e1, Dtdisc_t * disc)&quot;)
 public static int agedgeidcmpf(ST_dt_s d, ST_Agedge_s arg_e0, ST_Agedge_s arg_e1, ST_dtdisc_s disc) {
-<span class="fc" id="L538">ENTERING(&quot;avk47eh26r45qk2dtoipwiqvz&quot;,&quot;agedgeidcmpf&quot;);</span>
-try {
+<span class="fc" id="L481">ENTERING(&quot;avk47eh26r45qk2dtoipwiqvz&quot;,&quot;agedgeidcmpf&quot;);</span>
     int v;
     ST_Agedge_s e0, e1;
-<span class="fc" id="L542">    e0 = (ST_Agedge_s) arg_e0;</span>
-<span class="fc" id="L543">    e1 = (ST_Agedge_s) arg_e1;</span>
-<span class="fc" id="L544">    v = e0.node.tag.id - e1.node.tag.id;</span>
-<span class="fc bfc" id="L545" title="All 2 branches covered.">    if (v == 0) {		/* same node */</span>
-<span class="pc bpc" id="L546" title="1 of 4 branches missed.">	if ((e0.tag.objtype == 0) || (e1.tag.objtype == 0))</span>
-<span class="fc" id="L547">	    v = 0;</span>
+<span class="fc" id="L484">    e0 = (ST_Agedge_s) arg_e0;</span>
+<span class="fc" id="L485">    e1 = (ST_Agedge_s) arg_e1;</span>
+<span class="fc" id="L486">    v = e0.node.tag.id - e1.node.tag.id;</span>
+<span class="fc bfc" id="L487" title="All 2 branches covered.">    if (v == 0) {		/* same node */</span>
+<span class="pc bpc" id="L488" title="1 of 4 branches missed.">	if ((e0.tag.objtype == 0) || (e1.tag.objtype == 0))</span>
+<span class="fc" id="L489">	    v = 0;</span>
 	else
-<span class="fc" id="L549">	    v = e0.tag.id - e1.tag.id;</span>
+<span class="fc" id="L491">	    v = e0.tag.id - e1.tag.id;</span>
     }
-<span class="fc bfc" id="L551" title="All 4 branches covered.">    return ((v==0)?0:(v&lt;0?-1:1));</span>
-} finally {
-<span class="fc" id="L553">LEAVING(&quot;avk47eh26r45qk2dtoipwiqvz&quot;,&quot;agedgeidcmpf&quot;);</span>
-}
+<span class="fc bfc" id="L493" title="All 4 branches covered.">    return ((v==0)?0:(v&lt;0?-1:1));</span>
 }
 
 
-<span class="fc" id="L558">public static CFunction agedgeseqcmpf = new CFunctionAbstract(&quot;agedgeseqcmpf&quot;) {</span>
+<span class="fc" id="L497">public static CFunction agedgeseqcmpf = new CFunctionAbstract(&quot;agedgeseqcmpf&quot;) {</span>
 	
 	public Object exe(Globals zz, Object... args) {
-<span class="nc" id="L561">		return agedgeseqcmpf((ST_dt_s)args[0], (ST_Agedge_s)args[1], (ST_Agedge_s)args[2], (ST_dtdisc_s)args[3]);</span>
+<span class="nc" id="L500">		return agedgeseqcmpf((ST_dt_s)args[0], (ST_Agedge_s)args[1], (ST_Agedge_s)args[2], (ST_dtdisc_s)args[3]);</span>
 	}
 
 	@Override
 	public int exeCmpInt(Globals zz, Object a0, Object a1, Object a2, Object a3) {
-<span class="fc" id="L566">		return agedgeseqcmpf((ST_dt_s)a0, (ST_Agedge_s)a1, (ST_Agedge_s)a2, (ST_dtdisc_s)a3);</span>
+<span class="fc" id="L505">		return agedgeseqcmpf((ST_dt_s)a0, (ST_Agedge_s)a1, (ST_Agedge_s)a2, (ST_dtdisc_s)a3);</span>
 	}};
 	
 
@@ -571,30 +510,22 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;agedgeseqcmpf&quot;, key=&quot;b6jhzc16xvrknu4e7jp6zx0ue&quot;, definition=&quot;int agedgeseqcmpf(Dict_t * d, void *arg_e0, void *arg_e1, Dtdisc_t * disc)&quot;)
 public static int agedgeseqcmpf(ST_dt_s d, ST_Agedge_s arg_e0, ST_Agedge_s arg_e1, ST_dtdisc_s disc) {
-<span class="fc" id="L574">ENTERING(&quot;b6jhzc16xvrknu4e7jp6zx0ue&quot;,&quot;agedgeseqcmpf&quot;);</span>
-try {
+<span class="fc" id="L513">ENTERING(&quot;b6jhzc16xvrknu4e7jp6zx0ue&quot;,&quot;agedgeseqcmpf&quot;);</span>
     int v;
     ST_Agedge_s e0, e1;
-<span class="fc" id="L578">    e0 = (ST_Agedge_s) arg_e0;</span>
-<span class="fc" id="L579">    e1 = (ST_Agedge_s) arg_e1;</span>
-<span class="fc bfc" id="L580" title="All 2 branches covered.">	if (e0.node != e1.node) v = e0.node.tag.seq - e1.node.tag.seq;</span>
-<span class="fc" id="L581">	else v = (e0.tag.seq - e1.tag.seq);</span>
-<span class="fc bfc" id="L582" title="All 4 branches covered.">    return ((v==0)?0:(v&lt;0?-1:1));</span>
-} finally {
-<span class="fc" id="L584">LEAVING(&quot;b6jhzc16xvrknu4e7jp6zx0ue&quot;,&quot;agedgeseqcmpf&quot;);</span>
-}
+<span class="fc" id="L516">    e0 = (ST_Agedge_s) arg_e0;</span>
+<span class="fc" id="L517">    e1 = (ST_Agedge_s) arg_e1;</span>
+<span class="fc bfc" id="L518" title="All 2 branches covered.">	if (e0.node != e1.node) v = e0.node.tag.seq - e1.node.tag.seq;</span>
+<span class="fc" id="L519">	else v = (e0.tag.seq - e1.tag.seq);</span>
+<span class="fc bfc" id="L520" title="All 4 branches covered.">    return ((v==0)?0:(v&lt;0?-1:1));</span>
 }
 
 
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;&quot;, key=&quot;ceexs6t1q4jxwz6h0g8fszxp4&quot;, definition=&quot;Agnode_t *agtail(Agedge_t * e)&quot;)
 public static ST_Agnode_s agtail(ST_Agedge_s e) {
-<span class="fc" id="L592">ENTERING(&quot;ceexs6t1q4jxwz6h0g8fszxp4&quot;,&quot;agtail&quot;);</span>
-try {
-<span class="fc" id="L594">    return AGTAIL(e);</span>
-} finally {
-<span class="fc" id="L596">LEAVING(&quot;ceexs6t1q4jxwz6h0g8fszxp4&quot;,&quot;agtail&quot;);</span>
-}
+<span class="fc" id="L527">ENTERING(&quot;ceexs6t1q4jxwz6h0g8fszxp4&quot;,&quot;agtail&quot;);</span>
+<span class="fc" id="L528">    return AGTAIL(e);</span>
 }
 
 
@@ -603,12 +534,8 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;&quot;, key=&quot;3tj9gj3dvrpox6grrdd3rftd8&quot;, definition=&quot;Agnode_t *aghead(Agedge_t * e)&quot;)
 public static ST_Agnode_s aghead(__ptr__ e) {
-<span class="fc" id="L606">ENTERING(&quot;3tj9gj3dvrpox6grrdd3rftd8&quot;,&quot;aghead&quot;);</span>
-try {
-<span class="fc" id="L608">    return AGHEAD((ST_Agedge_s) e);</span>
-} finally {
-<span class="fc" id="L610">LEAVING(&quot;3tj9gj3dvrpox6grrdd3rftd8&quot;,&quot;aghead&quot;);</span>
-}
+<span class="fc" id="L537">ENTERING(&quot;3tj9gj3dvrpox6grrdd3rftd8&quot;,&quot;aghead&quot;);</span>
+<span class="fc" id="L538">    return AGHEAD((ST_Agedge_s) e);</span>
 }
 
 
@@ -617,12 +544,8 @@ try {
 @Reviewed(when = &quot;13/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;&quot;, key=&quot;15e6s5bh5hey2u79yoebir59w&quot;, definition=&quot;Agedge_t *agopp(Agedge_t * e)&quot;)
 public static ST_Agedge_s agopp(__ptr__ e) {
-<span class="fc" id="L620">ENTERING(&quot;15e6s5bh5hey2u79yoebir59w&quot;,&quot;agopp&quot;);</span>
-try {
-<span class="fc" id="L622">    return AGOPP((ST_Agedge_s) e);</span>
-} finally {
-<span class="fc" id="L624">LEAVING(&quot;15e6s5bh5hey2u79yoebir59w&quot;,&quot;agopp&quot;);</span>
-}
+<span class="fc" id="L547">ENTERING(&quot;15e6s5bh5hey2u79yoebir59w&quot;,&quot;agopp&quot;);</span>
+<span class="fc" id="L548">    return AGOPP((ST_Agedge_s) e);</span>
 }
 
 
@@ -633,18 +556,18 @@ try {
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;del&quot;, key=&quot;&quot;, definition=&quot;static void del(Dict_t * d, Dtlink_t ** set, Agedge_t * e)&quot;)
 public static void del(Globals zz, ST_dt_s d, CStarStar&lt;ST_dtlink_s&gt; set, ST_Agedge_s e) {
     Object x; //     void *x;
-<span class="fc" id="L636">    dtrestore(d, set.star()); //     dtrestore(d, *set);</span>
-<span class="fc" id="L637">    x = dtdelete(zz, d, e); //     x = dtdelete(d, e);</span>
-<span class="pc bpc" id="L638" title="1 of 2 branches missed.">    if (x == null) //     assert(x);</span>
-<span class="nc" id="L639">	throw new IllegalStateException(&quot;del&quot;);</span>
-<span class="fc" id="L640">    set.star(dtextract(d)); //     *set = dtextract(d);</span>
-<span class="fc" id="L641">}</span>
+<span class="fc" id="L559">    dtrestore(d, set.star()); //     dtrestore(d, *set);</span>
+<span class="fc" id="L560">    x = dtdelete(zz, d, e); //     x = dtdelete(d, e);</span>
+<span class="pc bpc" id="L561" title="1 of 2 branches missed.">    if (x == null) //     assert(x);</span>
+<span class="nc" id="L562">	throw new IllegalStateException(&quot;del&quot;);</span>
+<span class="fc" id="L563">    set.star(dtextract(d)); //     *set = dtextract(d);</span>
+<span class="fc" id="L564">}</span>
 
 
-<span class="fc" id="L644">public static CFunction agdeledgeimage = new CFunctionAbstract(&quot;agdeledgeimage&quot;) {</span>
+<span class="fc" id="L567">public static CFunction agdeledgeimage = new CFunctionAbstract(&quot;agdeledgeimage&quot;) {</span>
 	public Object exe(Globals zz, Object... args) {
-<span class="fc" id="L646">		agdeledgeimage(zz, (ST_Agraph_s) args[0], (ST_Agedge_s) args[1], args[2]);</span>
-<span class="fc" id="L647">		return null;</span>
+<span class="fc" id="L569">		agdeledgeimage(zz, (ST_Agraph_s) args[0], (ST_Agedge_s) args[1], args[2]);</span>
+<span class="fc" id="L570">		return null;</span>
 	}};
 
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;agdeledgeimage&quot;, key=&quot;&quot;, definition=&quot;void agdeledgeimage(Agraph_t * g, Agedge_t * e, void *ignored)&quot;)
@@ -652,29 +575,29 @@ public static void agdeledgeimage(Globals zz, ST_Agraph_s g, ST_Agedge_s e, Obje
     ST_Agedge_s in, out; //     Agedge_t *in, *out;
     ST_Agnode_s t, h; //     Agnode_t *t, *h;
     ST_Agsubnode_s sn; //     Agsubnode_t *sn;
-<span class="pc bpc" id="L655" title="1 of 2 branches missed.">    if (e.tag.objtype == AGINEDGE) { //     if (AGTYPE(e) == AGINEDGE) {</span>
-<span class="nc" id="L656">	in = e; // 	in = e;</span>
-<span class="nc" id="L657">	out = AGIN2OUT(e); // 	out = AGIN2OUT(e);</span>
+<span class="pc bpc" id="L578" title="1 of 2 branches missed.">    if (e.tag.objtype == AGINEDGE) { //     if (AGTYPE(e) == AGINEDGE) {</span>
+<span class="nc" id="L579">	in = e; // 	in = e;</span>
+<span class="nc" id="L580">	out = AGIN2OUT(e); // 	out = AGIN2OUT(e);</span>
     } else { //     } else {
-<span class="fc" id="L659">	out = e; // 	out = e;</span>
-<span class="fc" id="L660">	in = AGOUT2IN(e); // 	in = AGOUT2IN(e);</span>
+<span class="fc" id="L582">	out = e; // 	out = e;</span>
+<span class="fc" id="L583">	in = AGOUT2IN(e); // 	in = AGOUT2IN(e);</span>
     } //     }
-<span class="fc" id="L662">    t = in.node; //     t = in-&gt;node;</span>
-<span class="fc" id="L663">    h = out.node; //     h = out-&gt;node;</span>
-<span class="fc" id="L664">    sn = agsubrep(zz, g, t); //     sn = agsubrep(g, t);</span>
-<span class="fc" id="L665">    del(zz, g.e_seq, sn.out_seq_AMP(), out); //     del(g-&gt;e_seq, &amp;sn-&gt;out_seq, out);</span>
-<span class="fc" id="L666">    del(zz, g.e_id, sn.out_id_AMP(), out); //     del(g-&gt;e_id, &amp;sn-&gt;out_id, out);</span>
-<span class="fc" id="L667">    sn = agsubrep(zz, g, h); //     sn = agsubrep(g, h);</span>
-<span class="fc" id="L668">    del(zz, g.e_seq, sn.in_seq_AMP(), in); //     del(g-&gt;e_seq, &amp;sn-&gt;in_seq, in);</span>
-<span class="fc" id="L669">    del(zz, g.e_id, sn.in_id_AMP(), in); //     del(g-&gt;e_id, &amp;sn-&gt;in_id, in);</span>
-<span class="fc" id="L670">}</span>
+<span class="fc" id="L585">    t = in.node; //     t = in-&gt;node;</span>
+<span class="fc" id="L586">    h = out.node; //     h = out-&gt;node;</span>
+<span class="fc" id="L587">    sn = agsubrep(zz, g, t); //     sn = agsubrep(g, t);</span>
+<span class="fc" id="L588">    del(zz, g.e_seq, sn.out_seq_AMP(), out); //     del(g-&gt;e_seq, &amp;sn-&gt;out_seq, out);</span>
+<span class="fc" id="L589">    del(zz, g.e_id, sn.out_id_AMP(), out); //     del(g-&gt;e_id, &amp;sn-&gt;out_id, out);</span>
+<span class="fc" id="L590">    sn = agsubrep(zz, g, h); //     sn = agsubrep(g, h);</span>
+<span class="fc" id="L591">    del(zz, g.e_seq, sn.in_seq_AMP(), in); //     del(g-&gt;e_seq, &amp;sn-&gt;in_seq, in);</span>
+<span class="fc" id="L592">    del(zz, g.e_id, sn.in_id_AMP(), in); //     del(g-&gt;e_id, &amp;sn-&gt;in_id, in);</span>
+<span class="fc" id="L593">}</span>
 
 
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/edge.c&quot;, name=&quot;agdeledge&quot;, key=&quot;&quot;, definition=&quot;int agdeledge(Agraph_t * g, Agedge_t * e)&quot;)
 public static boolean agdeledge(Globals zz, ST_Agraph_s g, ST_Agedge_s e) {
-<span class="fc" id="L675">    e = AGMKOUT(e); //     e = AGMKOUT(e);</span>
-<span class="pc bpc" id="L676" title="1 of 2 branches missed.">    if (agfindedge_by_key(zz, g, agtail(e), aghead(e), e.tag) == null) //     if (agfindedge_by_key(g, agtail(e), aghead(e), AGTAG(e)) == NILedge)</span>
-<span class="nc" id="L677">	return false; // 	return FAILURE;</span>
+<span class="fc" id="L598">    e = AGMKOUT(e); //     e = AGMKOUT(e);</span>
+<span class="pc bpc" id="L599" title="1 of 2 branches missed.">    if (agfindedge_by_key(zz, g, agtail(e), aghead(e), e.tag) == null) //     if (agfindedge_by_key(g, agtail(e), aghead(e), AGTAG(e)) == NILedge)</span>
+<span class="nc" id="L600">	return false; // 	return FAILURE;</span>
     // The rest of the root graph part only releases memory, left to the garbage
     // collector: attributes, callbacks (none here), records and the id.
     //     if (g == agroot(g)) {
@@ -684,12 +607,12 @@ public static boolean agdeledge(Globals zz, ST_Agraph_s g, ST_Agedge_s e) {
     // 	agrecclose((Agobj_t *) e);
     // 	agfreeid(g, AGEDGE, AGID(e));
     //     }
-<span class="pc bpc" id="L687" title="1 of 2 branches missed.">    if (agapply(zz, g, e, agdeledgeimage, null, false) == 0) { //     if (agapply (g, (Agobj_t *) e, (agobjfn_t) agdeledgeimage, NILedge, FALSE) == SUCCESS) {</span>
+<span class="pc bpc" id="L610" title="1 of 2 branches missed.">    if (agapply(zz, g, e, agdeledgeimage, null, false) == 0) { //     if (agapply (g, (Agobj_t *) e, (agobjfn_t) agdeledgeimage, NILedge, FALSE) == SUCCESS) {</span>
 	// 	if (g == agroot(g))
 	// 		agfree(g, e);
-<span class="fc" id="L690">	return true; // 	return SUCCESS;</span>
+<span class="fc" id="L613">	return true; // 	return SUCCESS;</span>
     } else //     } else
-<span class="nc" id="L692">	return false; // 	return FAILURE;</span>
+<span class="nc" id="L615">	return false; // 	return FAILURE;</span>
 }
 
 }

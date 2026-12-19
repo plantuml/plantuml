@@ -49,7 +49,6 @@ import static gen.lib.cdt.dtopen__c.dtopen;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.Macro.dtdelete;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -64,20 +63,19 @@ import smetana.core.Globals;
 import smetana.core.__ptr__;
 import smetana.core.size_t;
 
-<span class="nc" id="L67">public class utils__c {</span>
+<span class="nc" id="L66">public class utils__c {</span>
 	
-<span class="fc" id="L69">public static CFunction agdictobjmem = new CFunctionAbstract(&quot;agdictobjmem&quot;) {</span>
+<span class="fc" id="L68">public static CFunction agdictobjmem = new CFunctionAbstract(&quot;agdictobjmem&quot;) {</span>
 	
 	public Object exe(Globals zz, Object... args) {
-<span class="fc" id="L72">		return agdictobjmem((ST_dt_s)args[0], args[1], (size_t)args[2], (ST_dtdisc_s)args[3]);</span>
+<span class="fc" id="L71">		return agdictobjmem((ST_dt_s)args[0], args[1], (size_t)args[2], (ST_dtdisc_s)args[3]);</span>
 	}};
 		
 @Reviewed(when = &quot;11/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/utils.c&quot;, name=&quot;agdictobjmem&quot;, key=&quot;7dkudp41c9byhicatk2sxtxqk&quot;, definition=&quot;void *agdictobjmem(Dict_t * dict, void * p, size_t size, Dtdisc_t * disc)&quot;)
 public static Object agdictobjmem(ST_dt_s dict, Object p, size_t size, ST_dtdisc_s disc) {
-<span class="fc" id="L78">ENTERING(&quot;7dkudp41c9byhicatk2sxtxqk&quot;,&quot;agdictobjmem&quot;);</span>
-try {
-<span class="fc" id="L80">	return size.malloc();</span>
+<span class="fc" id="L77">ENTERING(&quot;7dkudp41c9byhicatk2sxtxqk&quot;,&quot;agdictobjmem&quot;);</span>
+<span class="fc" id="L78">	return size.malloc();</span>
 //	ST_Agraph_s g;
 //    g = Z.z().Ag_dictop_G;
 //    if (g!=null) {
@@ -92,35 +90,32 @@ try {
 //	    return size.malloc();
 //    }
 //    return null;
-} finally {
-<span class="fc" id="L96">LEAVING(&quot;7dkudp41c9byhicatk2sxtxqk&quot;,&quot;agdictobjmem&quot;);</span>
-}
 }
 
 
 
-<span class="fc" id="L102">public static CFunction agdictobjfree = new CFunctionAbstract(&quot;agdictobjfree&quot;) {</span>
+<span class="fc" id="L97">public static CFunction agdictobjfree = new CFunctionAbstract(&quot;agdictobjfree&quot;) {</span>
 	
 	public Object exe(Globals zz, Object... args) {
-<span class="nc" id="L105">		return agdictobjfree(args);</span>
+<span class="nc" id="L100">		return agdictobjfree(args);</span>
 	}};
 	
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/utils.c&quot;, name=&quot;agdictobjfree&quot;, key=&quot;5xdfwxth4q1dm3180qzuf51sn&quot;, definition=&quot;void agdictobjfree(Dict_t * dict, void * p, Dtdisc_t * disc)&quot;)
 public static Object agdictobjfree(Object... arg_) {
-<span class="nc" id="L111">UNSUPPORTED(&quot;bsemnw6m2qx5a4hk13xep80nh&quot;); // void agdictobjfree(Dict_t * dict, void * p, Dtdisc_t * disc)</span>
-<span class="nc" id="L112">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
-<span class="nc" id="L113">UNSUPPORTED(&quot;1dbyk58q3r4fyfxxo7ovemkpu&quot;); //     Agraph_t *g;</span>
-<span class="nc" id="L114">UNSUPPORTED(&quot;nzl57bfl5onx7q9ge19n2k9i&quot;); //     (void) dict;</span>
-<span class="nc" id="L115">UNSUPPORTED(&quot;8l8wg6vltx6d7vc9dzqb6n3wi&quot;); //     (void) disc;</span>
-<span class="nc" id="L116">UNSUPPORTED(&quot;ah8bddgh4pyntvi4o9xx91fkm&quot;); //     g = Ag_dictop_G;</span>
-<span class="nc" id="L117">UNSUPPORTED(&quot;5skdegxoz3mwfvm59pbtvqtiq&quot;); //     if (g)</span>
-<span class="nc" id="L118">UNSUPPORTED(&quot;akbizhd9c9w4syt1qpirn7xjy&quot;); // 	agfree(g, p);</span>
-<span class="nc" id="L119">UNSUPPORTED(&quot;div10atae09n36x269sl208r1&quot;); //     else</span>
-<span class="nc" id="L120">UNSUPPORTED(&quot;cy5x5dma0v4hiepir7lrfuo17&quot;); // 	free(p);</span>
-<span class="nc" id="L121">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
+<span class="nc" id="L106">UNSUPPORTED(&quot;bsemnw6m2qx5a4hk13xep80nh&quot;); // void agdictobjfree(Dict_t * dict, void * p, Dtdisc_t * disc)</span>
+<span class="nc" id="L107">UNSUPPORTED(&quot;erg9i1970wdri39osu8hx2a6e&quot;); // {</span>
+<span class="nc" id="L108">UNSUPPORTED(&quot;1dbyk58q3r4fyfxxo7ovemkpu&quot;); //     Agraph_t *g;</span>
+<span class="nc" id="L109">UNSUPPORTED(&quot;nzl57bfl5onx7q9ge19n2k9i&quot;); //     (void) dict;</span>
+<span class="nc" id="L110">UNSUPPORTED(&quot;8l8wg6vltx6d7vc9dzqb6n3wi&quot;); //     (void) disc;</span>
+<span class="nc" id="L111">UNSUPPORTED(&quot;ah8bddgh4pyntvi4o9xx91fkm&quot;); //     g = Ag_dictop_G;</span>
+<span class="nc" id="L112">UNSUPPORTED(&quot;5skdegxoz3mwfvm59pbtvqtiq&quot;); //     if (g)</span>
+<span class="nc" id="L113">UNSUPPORTED(&quot;akbizhd9c9w4syt1qpirn7xjy&quot;); // 	agfree(g, p);</span>
+<span class="nc" id="L114">UNSUPPORTED(&quot;div10atae09n36x269sl208r1&quot;); //     else</span>
+<span class="nc" id="L115">UNSUPPORTED(&quot;cy5x5dma0v4hiepir7lrfuo17&quot;); // 	free(p);</span>
+<span class="nc" id="L116">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
 
-<span class="nc" id="L123">throw new UnsupportedOperationException();</span>
+<span class="nc" id="L118">throw new UnsupportedOperationException();</span>
 }
 
 
@@ -128,20 +123,16 @@ public static Object agdictobjfree(Object... arg_) {
 
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/utils.c&quot;, name=&quot;agdtopen&quot;, key=&quot;48ox0bg1qmasrer8np51uwsyk&quot;, definition=&quot;Dict_t *agdtopen(Agraph_t * g, Dtdisc_t * disc, Dtmethod_t * method)&quot;)
 public static ST_dt_s agdtopen(Globals zz, ST_Agraph_s g, ST_dtdisc_s disc, ST_dtmethod_s method) {
-<span class="fc" id="L131">ENTERING(&quot;48ox0bg1qmasrer8np51uwsyk&quot;,&quot;agdtopen&quot;);</span>
-try {
+<span class="fc" id="L126">ENTERING(&quot;48ox0bg1qmasrer8np51uwsyk&quot;,&quot;agdtopen&quot;);</span>
 	CFunction memf;
     ST_dt_s d;
-<span class="fc" id="L135">    memf = disc.memoryf;</span>
-<span class="fc" id="L136">    disc.memoryf = utils__c.agdictobjmem;</span>
-<span class="fc" id="L137">    zz.Ag_dictop_G = g;</span>
-<span class="fc" id="L138">    d = dtopen(zz, disc, method);</span>
-<span class="fc" id="L139">    disc.memoryf = (CFunction) memf;</span>
-<span class="fc" id="L140">    zz.Ag_dictop_G = null;</span>
-<span class="fc" id="L141">    return d;</span>
-} finally {
-<span class="fc" id="L143">LEAVING(&quot;48ox0bg1qmasrer8np51uwsyk&quot;,&quot;agdtopen&quot;);</span>
-}
+<span class="fc" id="L129">    memf = disc.memoryf;</span>
+<span class="fc" id="L130">    disc.memoryf = utils__c.agdictobjmem;</span>
+<span class="fc" id="L131">    zz.Ag_dictop_G = g;</span>
+<span class="fc" id="L132">    d = dtopen(zz, disc, method);</span>
+<span class="fc" id="L133">    disc.memoryf = (CFunction) memf;</span>
+<span class="fc" id="L134">    zz.Ag_dictop_G = null;</span>
+<span class="fc" id="L135">    return d;</span>
 }
 
 
@@ -150,13 +141,9 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/utils.c&quot;, name=&quot;agdtdelete&quot;, key=&quot;6pbz2fsmebq8iy7if4way3ct2&quot;, definition=&quot;long agdtdelete(Agraph_t * g, Dict_t * dict, void *obj)&quot;)
 public static __ptr__ agdtdelete(Globals zz, ST_Agraph_s g, ST_dt_s dict, __ptr__ obj) {
-<span class="fc" id="L153">ENTERING(&quot;6pbz2fsmebq8iy7if4way3ct2&quot;,&quot;agdtdelete&quot;);</span>
-try {
-<span class="fc" id="L155">	zz.Ag_dictop_G = g;</span>
-<span class="fc" id="L156">	return (__ptr__) dtdelete(zz, dict, obj);</span>
-} finally {
-<span class="fc" id="L158">LEAVING(&quot;6pbz2fsmebq8iy7if4way3ct2&quot;,&quot;agdtdelete&quot;);</span>
-}
+<span class="fc" id="L144">ENTERING(&quot;6pbz2fsmebq8iy7if4way3ct2&quot;,&quot;agdtdelete&quot;);</span>
+<span class="fc" id="L145">	zz.Ag_dictop_G = g;</span>
+<span class="fc" id="L146">	return (__ptr__) dtdelete(zz, dict, obj);</span>
 }
 
 
@@ -164,16 +151,12 @@ try {
 
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cgraph/utils.c&quot;, name=&quot;agdtdisc&quot;, key=&quot;cym72wvu6zffc0vzoa93zha8&quot;, definition=&quot;void agdtdisc(Agraph_t * g, Dict_t * dict, Dtdisc_t * disc)&quot;)
 public static void agdtdisc(Globals zz, ST_Agraph_s g, ST_dt_s dict, ST_dtdisc_s disc) {
-<span class="fc" id="L167">ENTERING(&quot;cym72wvu6zffc0vzoa93zha8&quot;,&quot;agdtdisc&quot;);</span>
-try {
-<span class="pc bpc" id="L169" title="2 of 4 branches missed.">    if (disc!=null &amp;&amp; (dtdisc(zz, dict, null, 0) != disc)) {</span>
-<span class="nc" id="L170">	dtdisc(zz, dict, disc, 0);</span>
+<span class="fc" id="L154">ENTERING(&quot;cym72wvu6zffc0vzoa93zha8&quot;,&quot;agdtdisc&quot;);</span>
+<span class="pc bpc" id="L155" title="2 of 4 branches missed.">    if (disc!=null &amp;&amp; (dtdisc(zz, dict, null, 0) != disc)) {</span>
+<span class="nc" id="L156">	dtdisc(zz, dict, disc, 0);</span>
     }
     /* else unchanged, disc is same as old disc */
-} finally {
-<span class="fc" id="L174">LEAVING(&quot;cym72wvu6zffc0vzoa93zha8&quot;,&quot;agdtdisc&quot;);</span>
-}
-<span class="fc" id="L176">}</span>
+<span class="fc" id="L159">}</span>
 
 
 }

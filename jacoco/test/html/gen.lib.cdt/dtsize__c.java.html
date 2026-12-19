@@ -51,14 +51,13 @@ import static smetana.core.Macro.DT_QUEUE;
 import static smetana.core.Macro.DT_STACK;
 import static smetana.core.Macro.UNFLATTEN;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
 import h.ST_dt_s;
 import h.ST_dtlink_s;
 
-<span class="nc" id="L61">public class dtsize__c {</span>
+<span class="nc" id="L60">public class dtsize__c {</span>
 
 /*	Return the # of objects in the dictionary
 **
@@ -67,12 +66,8 @@ import h.ST_dtlink_s;
 @Reviewed(when = &quot;14/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cdt/dtsize.c&quot;, name=&quot;treecount&quot;, key=&quot;6j49zum5hqto1t7fyrz8qjv1u&quot;, definition=&quot;static int treecount(register Dtlink_t* e)&quot;)
 public static int treecount(ST_dtlink_s e) {
-<span class="fc" id="L70">ENTERING(&quot;6j49zum5hqto1t7fyrz8qjv1u&quot;,&quot;treecount&quot;);</span>
-try {
-<span class="fc bfc" id="L72" title="All 2 branches covered.">	return e!=null ? treecount(e._left) + treecount(e.right) + 1 : 0;</span>
-} finally {
-<span class="fc" id="L74">LEAVING(&quot;6j49zum5hqto1t7fyrz8qjv1u&quot;,&quot;treecount&quot;);</span>
-}
+<span class="fc" id="L69">ENTERING(&quot;6j49zum5hqto1t7fyrz8qjv1u&quot;,&quot;treecount&quot;);</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">	return e!=null ? treecount(e._left) + treecount(e.right) + 1 : 0;</span>
 }
 
 
@@ -81,28 +76,24 @@ try {
 @Reviewed(when = &quot;12/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cdt/dtsize.c&quot;, name=&quot;dtsize&quot;, key=&quot;bci0ea1fa7egf4aads6gdgvsq&quot;, definition=&quot;int dtsize(Dt_t* dt)&quot;)
 public static int dtsize_(ST_dt_s dt) {
-<span class="fc" id="L84">ENTERING(&quot;bci0ea1fa7egf4aads6gdgvsq&quot;,&quot;dtsize_&quot;);</span>
-try {
+<span class="fc" id="L79">ENTERING(&quot;bci0ea1fa7egf4aads6gdgvsq&quot;,&quot;dtsize_&quot;);</span>
 	ST_dtlink_s	t;
 	int		size;
 
-<span class="fc" id="L89">	UNFLATTEN(dt);</span>
+<span class="fc" id="L83">	UNFLATTEN(dt);</span>
 
-<span class="fc bfc" id="L91" title="All 2 branches covered.">	if(dt.data.size &lt; 0) /* !(dt-&gt;data-&gt;type&amp;(DT_SET|DT_BAG)) */</span>
-<span class="pc bpc" id="L92" title="1 of 2 branches missed.">	{	if((dt.data.type&amp;(DT_OSET|DT_OBAG))!=0)</span>
-<span class="fc" id="L93">			dt.data.size = treecount(dt.data.here);</span>
-<span class="nc bnc" id="L94" title="All 2 branches missed.">		else if((dt.data.type&amp;(DT_LIST|DT_STACK|DT_QUEUE))!=0)</span>
-<span class="nc" id="L95">		{	size=0;</span>
-<span class="nc bnc" id="L96" title="All 2 branches missed.">		    for(t = dt.data._head; t!=null; t = t.right)</span>
-<span class="nc" id="L97">				size += 1;</span>
-<span class="nc" id="L98">			dt.data.size = size;</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">	if(dt.data.size &lt; 0) /* !(dt-&gt;data-&gt;type&amp;(DT_SET|DT_BAG)) */</span>
+<span class="pc bpc" id="L86" title="1 of 2 branches missed.">	{	if((dt.data.type&amp;(DT_OSET|DT_OBAG))!=0)</span>
+<span class="fc" id="L87">			dt.data.size = treecount(dt.data.here);</span>
+<span class="nc bnc" id="L88" title="All 2 branches missed.">		else if((dt.data.type&amp;(DT_LIST|DT_STACK|DT_QUEUE))!=0)</span>
+<span class="nc" id="L89">		{	size=0;</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">		    for(t = dt.data._head; t!=null; t = t.right)</span>
+<span class="nc" id="L91">				size += 1;</span>
+<span class="nc" id="L92">			dt.data.size = size;</span>
 		}
 	}
-<span class="fc" id="L101">	return dt.data.size;</span>
+<span class="fc" id="L95">	return dt.data.size;</span>
 
-} finally {
-<span class="fc" id="L104">LEAVING(&quot;bci0ea1fa7egf4aads6gdgvsq&quot;,&quot;dtsize_&quot;);</span>
-}
 }
 
 

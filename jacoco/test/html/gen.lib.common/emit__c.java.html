@@ -49,7 +49,6 @@ import static gen.lib.common.geom__c.ptToLine2;
 import static gen.lib.common.utils__c.Bezier;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Reviewed;
@@ -63,7 +62,7 @@ import smetana.core.Globals;
 import smetana.core.ZType;
 import smetana.core.__ptr__;
 
-<span class="nc" id="L66">public class emit__c {</span>
+<span class="nc" id="L65">public class emit__c {</span>
 
 
 
@@ -71,27 +70,23 @@ import smetana.core.__ptr__;
 @Reviewed(when = &quot;12/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/emit.c&quot;, name=&quot;init_xdot&quot;, key=&quot;7udip7yo3ddkp9ocjftokpm9y&quot;, definition=&quot;void* init_xdot (Agraph_t* g)&quot;)
 public static __ptr__ init_xdot(Globals zz, ST_Agraph_s g) {
-<span class="fc" id="L74">ENTERING(&quot;7udip7yo3ddkp9ocjftokpm9y&quot;,&quot;init_xdot&quot;);</span>
-try {
+<span class="fc" id="L73">ENTERING(&quot;7udip7yo3ddkp9ocjftokpm9y&quot;,&quot;init_xdot&quot;);</span>
     CString p;
-<span class="fc" id="L77">    __ptr__ xd = null;</span>
-<span class="pc bpc" id="L78" title="3 of 4 branches missed.">	if (!((p = agget(zz, g, new CString(&quot;_background&quot;)))!=null &amp;&amp; p.charAt(0)!='\0')) {</span>
-<span class="pc bpc" id="L79" title="3 of 4 branches missed.">	if (!((p = agget(zz, g, new CString(&quot;_draw_&quot;)))!=null  &amp;&amp; p.charAt(0)!='\0')) {</span>
-<span class="fc" id="L80">	    return null;</span>
+<span class="fc" id="L75">    __ptr__ xd = null;</span>
+<span class="pc bpc" id="L76" title="3 of 4 branches missed.">	if (!((p = agget(zz, g, new CString(&quot;_background&quot;)))!=null &amp;&amp; p.charAt(0)!='\0')) {</span>
+<span class="pc bpc" id="L77" title="3 of 4 branches missed.">	if (!((p = agget(zz, g, new CString(&quot;_draw_&quot;)))!=null  &amp;&amp; p.charAt(0)!='\0')) {</span>
+<span class="fc" id="L78">	    return null;</span>
 	}
     }
-<span class="nc" id="L83">UNSUPPORTED(&quot;16fu50ud9qppkwxzdy0nde3lm&quot;); //     xd = parseXDotF (p, NULL, sizeof (exdot_op));</span>
-<span class="nc" id="L84">UNSUPPORTED(&quot;1x2xrqe9on9i2dlb07gj02n65&quot;); //     if (!xd) {</span>
-<span class="nc" id="L85">UNSUPPORTED(&quot;b4emzm37tsv7edlai0fhwoul1&quot;); // 	agerr(AGWARN, &quot;Could not parse \&quot;_background\&quot; attribute in graph %s\n&quot;, agnameof(g));</span>
-<span class="nc" id="L86">UNSUPPORTED(&quot;72v3r8ey2hvh1o9qskrji8im4&quot;); // 	agerr(AGPREV, &quot;  \&quot;%s\&quot;\n&quot;, p);</span>
-<span class="nc" id="L87">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
-<span class="nc" id="L88">UNSUPPORTED(&quot;jujeh27uxxeyas8n09tnlnbu&quot;); //     return xd;</span>
-<span class="nc" id="L89">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
+<span class="nc" id="L81">UNSUPPORTED(&quot;16fu50ud9qppkwxzdy0nde3lm&quot;); //     xd = parseXDotF (p, NULL, sizeof (exdot_op));</span>
+<span class="nc" id="L82">UNSUPPORTED(&quot;1x2xrqe9on9i2dlb07gj02n65&quot;); //     if (!xd) {</span>
+<span class="nc" id="L83">UNSUPPORTED(&quot;b4emzm37tsv7edlai0fhwoul1&quot;); // 	agerr(AGWARN, &quot;Could not parse \&quot;_background\&quot; attribute in graph %s\n&quot;, agnameof(g));</span>
+<span class="nc" id="L84">UNSUPPORTED(&quot;72v3r8ey2hvh1o9qskrji8im4&quot;); // 	agerr(AGPREV, &quot;  \&quot;%s\&quot;\n&quot;, p);</span>
+<span class="nc" id="L85">UNSUPPORTED(&quot;dvgyxsnyeqqnyzq696k3vskib&quot;); //     }</span>
+<span class="nc" id="L86">UNSUPPORTED(&quot;jujeh27uxxeyas8n09tnlnbu&quot;); //     return xd;</span>
+<span class="nc" id="L87">UNSUPPORTED(&quot;c24nfmv9i7o5eoqaymbibp7m7&quot;); // }</span>
 
-<span class="nc" id="L91">throw new UnsupportedOperationException();</span>
-} finally {
-<span class="fc" id="L93">LEAVING(&quot;7udip7yo3ddkp9ocjftokpm9y&quot;,&quot;init_xdot&quot;);</span>
-}
+<span class="nc" id="L89">throw new UnsupportedOperationException();</span>
 }
 
 
@@ -107,17 +102,13 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/emit.c&quot;, name=&quot;check_control_points&quot;, key=&quot;7nqmdkcnal35ollpstkk707t8&quot;, definition=&quot;static int check_control_points(pointf *cp)&quot;)
 public static boolean check_control_points(CArray&lt;ST_pointf&gt; cp) {
-<span class="fc" id="L110">ENTERING(&quot;7nqmdkcnal35ollpstkk707t8&quot;,&quot;check_control_points&quot;);</span>
-try {
-<span class="fc" id="L112">    double dis1 = ptToLine2 (cp.get__(0), cp.get__(3), cp.get__(1));</span>
-<span class="fc" id="L113">    double dis2 = ptToLine2 (cp.get__(0), cp.get__(3), cp.get__(2));</span>
-<span class="fc bfc" id="L114" title="All 4 branches covered.">    if (dis1 &lt; 2.0*2.0 &amp;&amp; dis2 &lt; 2.0*2.0)</span>
-<span class="fc" id="L115">        return true;</span>
+<span class="fc" id="L105">ENTERING(&quot;7nqmdkcnal35ollpstkk707t8&quot;,&quot;check_control_points&quot;);</span>
+<span class="fc" id="L106">    double dis1 = ptToLine2 (cp.get__(0), cp.get__(3), cp.get__(1));</span>
+<span class="fc" id="L107">    double dis2 = ptToLine2 (cp.get__(0), cp.get__(3), cp.get__(2));</span>
+<span class="fc bfc" id="L108" title="All 4 branches covered.">    if (dis1 &lt; 2.0*2.0 &amp;&amp; dis2 &lt; 2.0*2.0)</span>
+<span class="fc" id="L109">        return true;</span>
     else
-<span class="fc" id="L117">        return false;</span>
-} finally {
-<span class="fc" id="L119">LEAVING(&quot;7nqmdkcnal35ollpstkk707t8&quot;,&quot;check_control_points&quot;);</span>
-}
+<span class="fc" id="L111">        return false;</span>
 }
 
 
@@ -129,45 +120,41 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/emit.c&quot;, name=&quot;update_bb_bz&quot;, key=&quot;5wldemr88fdxl6101ugewclw9&quot;, definition=&quot;void update_bb_bz(boxf *bb, pointf *cp)&quot;)
 public static void update_bb_bz(ST_boxf bb, CArray&lt;ST_pointf&gt; cp) {
-<span class="fc" id="L132">ENTERING(&quot;5wldemr88fdxl6101ugewclw9&quot;,&quot;update_bb_bz&quot;);</span>
-try {
+<span class="fc" id="L123">ENTERING(&quot;5wldemr88fdxl6101ugewclw9&quot;,&quot;update_bb_bz&quot;);</span>
     /* if any control point of the segment is outside the bounding box */
-<span class="fc bfc" id="L135" title="All 4 branches covered.">    if (cp.get__(0).x &gt; bb.UR.x || cp.get__(0).x &lt; bb.LL.x ||</span>
-<span class="fc bfc" id="L136" title="All 4 branches covered.">        cp.get__(0).y &gt; bb.UR.y || cp.get__(0).y &lt; bb.LL.y ||</span>
-<span class="fc bfc" id="L137" title="All 4 branches covered.">        cp.get__(1).x &gt; bb.UR.x || cp.get__(1).x &lt; bb.LL.x ||</span>
-<span class="fc bfc" id="L138" title="All 4 branches covered.">        cp.get__(1).y &gt; bb.UR.y || cp.get__(1).y &lt; bb.LL.y ||</span>
-<span class="fc bfc" id="L139" title="All 4 branches covered.">        cp.get__(2).x &gt; bb.UR.x || cp.get__(2).x &lt; bb.LL.x ||</span>
-<span class="pc bpc" id="L140" title="1 of 4 branches missed.">        cp.get__(2).y &gt; bb.UR.y || cp.get__(2).y &lt; bb.LL.y ||</span>
-<span class="fc bfc" id="L141" title="All 4 branches covered.">        cp.get__(3).x &gt; bb.UR.x || cp.get__(3).x &lt; bb.LL.x ||</span>
-<span class="pc bpc" id="L142" title="1 of 4 branches missed.">        cp.get__(3).y &gt; bb.UR.y || cp.get__(3).y &lt; bb.LL.y) {</span>
+<span class="fc bfc" id="L125" title="All 4 branches covered.">    if (cp.get__(0).x &gt; bb.UR.x || cp.get__(0).x &lt; bb.LL.x ||</span>
+<span class="fc bfc" id="L126" title="All 4 branches covered.">        cp.get__(0).y &gt; bb.UR.y || cp.get__(0).y &lt; bb.LL.y ||</span>
+<span class="fc bfc" id="L127" title="All 4 branches covered.">        cp.get__(1).x &gt; bb.UR.x || cp.get__(1).x &lt; bb.LL.x ||</span>
+<span class="fc bfc" id="L128" title="All 4 branches covered.">        cp.get__(1).y &gt; bb.UR.y || cp.get__(1).y &lt; bb.LL.y ||</span>
+<span class="fc bfc" id="L129" title="All 4 branches covered.">        cp.get__(2).x &gt; bb.UR.x || cp.get__(2).x &lt; bb.LL.x ||</span>
+<span class="pc bpc" id="L130" title="1 of 4 branches missed.">        cp.get__(2).y &gt; bb.UR.y || cp.get__(2).y &lt; bb.LL.y ||</span>
+<span class="fc bfc" id="L131" title="All 4 branches covered.">        cp.get__(3).x &gt; bb.UR.x || cp.get__(3).x &lt; bb.LL.x ||</span>
+<span class="pc bpc" id="L132" title="1 of 4 branches missed.">        cp.get__(3).y &gt; bb.UR.y || cp.get__(3).y &lt; bb.LL.y) {</span>
     	
         /* if the segment is sufficiently refined */
-<span class="fc bfc" id="L145" title="All 2 branches covered.">        if (check_control_points(cp)) {        </span>
+<span class="fc bfc" id="L135" title="All 2 branches covered.">        if (check_control_points(cp)) {        </span>
             int i;
             /* expand the bounding box */
-<span class="fc bfc" id="L148" title="All 2 branches covered.">            for (i = 0; i &lt; 4; i++) {</span>
-<span class="fc bfc" id="L149" title="All 2 branches covered.">                if (cp.get__(i).x &gt; bb.UR.x)</span>
-<span class="fc" id="L150">                    bb.UR.x = cp.get__(i).x;</span>
-<span class="fc bfc" id="L151" title="All 2 branches covered.">                else if (cp.get__(i).x &lt; bb.LL.x)</span>
-<span class="fc" id="L152">                    bb.LL.x = cp.get__(i).x;</span>
-<span class="fc bfc" id="L153" title="All 2 branches covered.">                if (cp.get__(i).y &gt; bb.UR.y)</span>
-<span class="fc" id="L154">                    bb.UR.y = cp.get__(i).y;</span>
-<span class="fc bfc" id="L155" title="All 2 branches covered.">                else if (cp.get__(i).y &lt; bb.LL.y)</span>
-<span class="fc" id="L156">                    bb.LL.y = cp.get__(i).y;</span>
+<span class="fc bfc" id="L138" title="All 2 branches covered.">            for (i = 0; i &lt; 4; i++) {</span>
+<span class="fc bfc" id="L139" title="All 2 branches covered.">                if (cp.get__(i).x &gt; bb.UR.x)</span>
+<span class="fc" id="L140">                    bb.UR.x = cp.get__(i).x;</span>
+<span class="fc bfc" id="L141" title="All 2 branches covered.">                else if (cp.get__(i).x &lt; bb.LL.x)</span>
+<span class="fc" id="L142">                    bb.LL.x = cp.get__(i).x;</span>
+<span class="fc bfc" id="L143" title="All 2 branches covered.">                if (cp.get__(i).y &gt; bb.UR.y)</span>
+<span class="fc" id="L144">                    bb.UR.y = cp.get__(i).y;</span>
+<span class="fc bfc" id="L145" title="All 2 branches covered.">                else if (cp.get__(i).y &lt; bb.LL.y)</span>
+<span class="fc" id="L146">                    bb.LL.y = cp.get__(i).y;</span>
             }
-<span class="fc" id="L158">        }</span>
+<span class="fc" id="L148">        }</span>
         else { /* else refine the segment */
-<span class="fc" id="L160">		    final CArray&lt;ST_pointf&gt; left = CArray.&lt;ST_pointf&gt;ALLOC__(4, ZType.ST_pointf);</span>
-<span class="fc" id="L161">		    final CArray&lt;ST_pointf&gt; right = CArray.&lt;ST_pointf&gt;ALLOC__(4, ZType.ST_pointf);</span>
-<span class="fc" id="L162">            Bezier (cp, 3, 0.5, left, right);</span>
-<span class="fc" id="L163">            update_bb_bz(bb, left);</span>
-<span class="fc" id="L164">            update_bb_bz(bb, right);</span>
+<span class="fc" id="L150">		    final CArray&lt;ST_pointf&gt; left = CArray.&lt;ST_pointf&gt;ALLOC__(4, ZType.ST_pointf);</span>
+<span class="fc" id="L151">		    final CArray&lt;ST_pointf&gt; right = CArray.&lt;ST_pointf&gt;ALLOC__(4, ZType.ST_pointf);</span>
+<span class="fc" id="L152">            Bezier (cp, 3, 0.5, left, right);</span>
+<span class="fc" id="L153">            update_bb_bz(bb, left);</span>
+<span class="fc" id="L154">            update_bb_bz(bb, right);</span>
         }
     }
-} finally {
-<span class="fc" id="L168">LEAVING(&quot;5wldemr88fdxl6101ugewclw9&quot;,&quot;update_bb_bz&quot;);</span>
-}
-<span class="fc" id="L170">}</span>
+<span class="fc" id="L157">}</span>
 
 
 
@@ -175,13 +162,9 @@ try {
 @Reviewed(when = &quot;11/11/2020&quot;)
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/common/emit.c&quot;, name=&quot;gv_fixLocale&quot;, key=&quot;31vgctm6ydke1b6e0s06x85og&quot;, definition=&quot;void gv_fixLocale (int set)&quot;)
 public static void gv_fixLocale(int set) {
-<span class="fc" id="L178">ENTERING(&quot;31vgctm6ydke1b6e0s06x85og&quot;,&quot;gv_fixLocale&quot;);</span>
-try {
+<span class="fc" id="L165">ENTERING(&quot;31vgctm6ydke1b6e0s06x85og&quot;,&quot;gv_fixLocale&quot;);</span>
 	// System.out.println(&quot;SKIPPING gv_fixLocale&quot;);
-} finally {
-<span class="fc" id="L182">LEAVING(&quot;31vgctm6ydke1b6e0s06x85og&quot;,&quot;gv_fixLocale&quot;);</span>
-}
-<span class="fc" id="L184">}</span>
+<span class="fc" id="L167">}</span>
 
 
 

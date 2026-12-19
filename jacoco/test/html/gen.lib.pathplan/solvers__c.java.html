@@ -45,12 +45,11 @@
  */
 package gen.lib.pathplan;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
 
-<span class="nc" id="L53">public class solvers__c {</span>
+<span class="nc" id="L52">public class solvers__c {</span>
 
 
 //3 2rap7a11ad4ugnphkh9gbn4xl
@@ -58,45 +57,41 @@ import gen.annotation.Unused;
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/pathplan/solvers.c&quot;, name=&quot;solve3&quot;, key=&quot;2rap7a11ad4ugnphkh9gbn4xl&quot;, definition=&quot;int solve3(double *coeff, double *roots)&quot;)
 public static int solve3(double coeff[], double roots[]) {
-<span class="fc" id="L61">ENTERING(&quot;2rap7a11ad4ugnphkh9gbn4xl&quot;,&quot;solve3&quot;);</span>
-try {
+<span class="fc" id="L60">ENTERING(&quot;2rap7a11ad4ugnphkh9gbn4xl&quot;,&quot;solve3&quot;);</span>
     double a, b, c, d;
     int rootn, i;
     double p, q, disc, b_over_3a, c_over_a, d_over_a;
     double r, theta, temp, alpha, beta;
-<span class="fc" id="L67">    a = coeff[3]; b = coeff[2]; c = coeff[1]; d = coeff[0];</span>
-<span class="fc bfc" id="L68" title="All 4 branches covered.">    if ((((a) &lt; 1E-7) &amp;&amp; ((a) &gt; -1E-7)))</span>
-<span class="fc" id="L69">	return solve2(coeff, roots);</span>
-<span class="fc" id="L70">    b_over_3a = b / (3 * a);</span>
-<span class="fc" id="L71">    c_over_a = c / a;</span>
-<span class="fc" id="L72">    d_over_a = d / a;</span>
-<span class="fc" id="L73">    p = b_over_3a * b_over_3a;</span>
-<span class="fc" id="L74">    q = 2 * b_over_3a * p - b_over_3a * c_over_a + d_over_a;</span>
-<span class="fc" id="L75">    p = c_over_a / 3 - p;</span>
-<span class="fc" id="L76">    disc = q * q + 4 * p * p * p;</span>
-<span class="fc bfc" id="L77" title="All 2 branches covered.">    if (disc &lt; 0) {</span>
-<span class="fc" id="L78">	r = .5 * Math.sqrt(-disc + q * q);</span>
-<span class="fc" id="L79">	theta = Math.atan2(Math.sqrt(-disc), -q);</span>
-<span class="pc bpc" id="L80" title="1 of 2 branches missed.">	temp = 2 * ((r &lt; 0) ? (-1*Math.pow(-r, 1.0/3.0)) : Math.pow(r, 1.0/3.0));</span>
-<span class="fc" id="L81">	roots[0] = temp * Math.cos(theta / 3);</span>
-<span class="fc" id="L82">	roots[1] = temp * Math.cos((theta + 3.14159265358979323846 + 3.14159265358979323846) / 3);</span>
-<span class="fc" id="L83">	roots[2] = temp * Math.cos((theta - 3.14159265358979323846 - 3.14159265358979323846) / 3);</span>
-<span class="fc" id="L84">	rootn = 3;</span>
+<span class="fc" id="L65">    a = coeff[3]; b = coeff[2]; c = coeff[1]; d = coeff[0];</span>
+<span class="fc bfc" id="L66" title="All 4 branches covered.">    if ((((a) &lt; 1E-7) &amp;&amp; ((a) &gt; -1E-7)))</span>
+<span class="fc" id="L67">	return solve2(coeff, roots);</span>
+<span class="fc" id="L68">    b_over_3a = b / (3 * a);</span>
+<span class="fc" id="L69">    c_over_a = c / a;</span>
+<span class="fc" id="L70">    d_over_a = d / a;</span>
+<span class="fc" id="L71">    p = b_over_3a * b_over_3a;</span>
+<span class="fc" id="L72">    q = 2 * b_over_3a * p - b_over_3a * c_over_a + d_over_a;</span>
+<span class="fc" id="L73">    p = c_over_a / 3 - p;</span>
+<span class="fc" id="L74">    disc = q * q + 4 * p * p * p;</span>
+<span class="fc bfc" id="L75" title="All 2 branches covered.">    if (disc &lt; 0) {</span>
+<span class="fc" id="L76">	r = .5 * Math.sqrt(-disc + q * q);</span>
+<span class="fc" id="L77">	theta = Math.atan2(Math.sqrt(-disc), -q);</span>
+<span class="pc bpc" id="L78" title="1 of 2 branches missed.">	temp = 2 * ((r &lt; 0) ? (-1*Math.pow(-r, 1.0/3.0)) : Math.pow(r, 1.0/3.0));</span>
+<span class="fc" id="L79">	roots[0] = temp * Math.cos(theta / 3);</span>
+<span class="fc" id="L80">	roots[1] = temp * Math.cos((theta + 3.14159265358979323846 + 3.14159265358979323846) / 3);</span>
+<span class="fc" id="L81">	roots[2] = temp * Math.cos((theta - 3.14159265358979323846 - 3.14159265358979323846) / 3);</span>
+<span class="fc" id="L82">	rootn = 3;</span>
     } else {
-<span class="fc" id="L86">	alpha = .5 * (Math.sqrt(disc) - q);</span>
-<span class="fc" id="L87">	beta = -q - alpha;</span>
-<span class="fc bfc" id="L88" title="All 4 branches covered.">	roots[0] = ((alpha &lt; 0) ? (-1*Math.pow(-alpha, 1.0/3.0)) : Math.pow(alpha, 1.0/3.0)) + ((beta &lt; 0) ? (-1*Math.pow(-beta, 1.0/3.0)) : Math.pow(beta, 1.0/3.0));</span>
-<span class="fc bfc" id="L89" title="All 2 branches covered.">	if (disc &gt; 0)</span>
-<span class="fc" id="L90">	    rootn = 1;</span>
+<span class="fc" id="L84">	alpha = .5 * (Math.sqrt(disc) - q);</span>
+<span class="fc" id="L85">	beta = -q - alpha;</span>
+<span class="fc bfc" id="L86" title="All 4 branches covered.">	roots[0] = ((alpha &lt; 0) ? (-1*Math.pow(-alpha, 1.0/3.0)) : Math.pow(alpha, 1.0/3.0)) + ((beta &lt; 0) ? (-1*Math.pow(-beta, 1.0/3.0)) : Math.pow(beta, 1.0/3.0));</span>
+<span class="fc bfc" id="L87" title="All 2 branches covered.">	if (disc &gt; 0)</span>
+<span class="fc" id="L88">	    rootn = 1;</span>
 	else
-<span class="fc" id="L92">	    {roots[1] = roots[2] = -.5 * roots[0]; rootn = 3;}</span>
+<span class="fc" id="L90">	    {roots[1] = roots[2] = -.5 * roots[0]; rootn = 3;}</span>
     }
-<span class="fc bfc" id="L94" title="All 2 branches covered.">    for (i = 0; i &lt; rootn; i++)</span>
-<span class="fc" id="L95">	roots[i] -= b_over_3a;</span>
-<span class="fc" id="L96">    return rootn;</span>
-} finally {
-<span class="fc" id="L98">LEAVING(&quot;2rap7a11ad4ugnphkh9gbn4xl&quot;,&quot;solve3&quot;);</span>
-}
+<span class="fc bfc" id="L92" title="All 2 branches covered.">    for (i = 0; i &lt; rootn; i++)</span>
+<span class="fc" id="L93">	roots[i] -= b_over_3a;</span>
+<span class="fc" id="L94">    return rootn;</span>
 }
 
 
@@ -107,29 +102,25 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/pathplan/solvers.c&quot;, name=&quot;solve2&quot;, key=&quot;9b5238tdddphds1x726z0osdm&quot;, definition=&quot;int solve2(double *coeff, double *roots)&quot;)
 public static int solve2(double coeff[], double roots[]) {
-<span class="fc" id="L110">ENTERING(&quot;9b5238tdddphds1x726z0osdm&quot;,&quot;solve2&quot;);</span>
-try {
+<span class="fc" id="L105">ENTERING(&quot;9b5238tdddphds1x726z0osdm&quot;,&quot;solve2&quot;);</span>
     double a, b, c;
     double disc, b_over_2a, c_over_a;
-<span class="fc" id="L114">    a = coeff[2]; b = coeff[1]; c = coeff[0];</span>
-<span class="fc bfc" id="L115" title="All 4 branches covered.">    if ((((a) &lt; 1E-7) &amp;&amp; ((a) &gt; -1E-7)))</span>
-<span class="fc" id="L116">	return solve1(coeff, roots);</span>
-<span class="fc" id="L117">    b_over_2a = b / (2 * a);</span>
-<span class="fc" id="L118">    c_over_a = c / a;</span>
-<span class="fc" id="L119">    disc = b_over_2a * b_over_2a - c_over_a;</span>
-<span class="fc bfc" id="L120" title="All 2 branches covered.">    if (disc &lt; 0)</span>
-<span class="fc" id="L121">	return 0;</span>
-<span class="pc bpc" id="L122" title="1 of 2 branches missed.">    else if (disc == 0) {</span>
-<span class="nc" id="L123">	roots[0] = -b_over_2a;</span>
-<span class="nc" id="L124">	return 1;</span>
+<span class="fc" id="L108">    a = coeff[2]; b = coeff[1]; c = coeff[0];</span>
+<span class="fc bfc" id="L109" title="All 4 branches covered.">    if ((((a) &lt; 1E-7) &amp;&amp; ((a) &gt; -1E-7)))</span>
+<span class="fc" id="L110">	return solve1(coeff, roots);</span>
+<span class="fc" id="L111">    b_over_2a = b / (2 * a);</span>
+<span class="fc" id="L112">    c_over_a = c / a;</span>
+<span class="fc" id="L113">    disc = b_over_2a * b_over_2a - c_over_a;</span>
+<span class="fc bfc" id="L114" title="All 2 branches covered.">    if (disc &lt; 0)</span>
+<span class="fc" id="L115">	return 0;</span>
+<span class="pc bpc" id="L116" title="1 of 2 branches missed.">    else if (disc == 0) {</span>
+<span class="nc" id="L117">	roots[0] = -b_over_2a;</span>
+<span class="nc" id="L118">	return 1;</span>
     } else {
-<span class="fc" id="L126">	roots[0] = -b_over_2a + Math.sqrt(disc);</span>
-<span class="fc" id="L127">	roots[1] = -2 * b_over_2a - roots[0];</span>
-<span class="fc" id="L128">	return 2;</span>
+<span class="fc" id="L120">	roots[0] = -b_over_2a + Math.sqrt(disc);</span>
+<span class="fc" id="L121">	roots[1] = -2 * b_over_2a - roots[0];</span>
+<span class="fc" id="L122">	return 2;</span>
     }
-} finally {
-<span class="fc" id="L131">LEAVING(&quot;9b5238tdddphds1x726z0osdm&quot;,&quot;solve2&quot;);</span>
-}
 }
 
 
@@ -140,21 +131,17 @@ try {
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/pathplan/solvers.c&quot;, name=&quot;solve1&quot;, key=&quot;8xtqt7j6wyxc1b6tj0qtcu1rd&quot;, definition=&quot;int solve1(double *coeff, double *roots)&quot;)
 public static int solve1(double coeff[], double roots[]) {
-<span class="fc" id="L143">ENTERING(&quot;8xtqt7j6wyxc1b6tj0qtcu1rd&quot;,&quot;solve1&quot;);</span>
-try {
+<span class="fc" id="L134">ENTERING(&quot;8xtqt7j6wyxc1b6tj0qtcu1rd&quot;,&quot;solve1&quot;);</span>
     double a, b;
-<span class="fc" id="L146">    a = coeff[1]; b = coeff[0];</span>
-<span class="pc bpc" id="L147" title="2 of 4 branches missed.">    if ((((a) &lt; 1E-7) &amp;&amp; ((a) &gt; -1E-7))) {</span>
-<span class="fc bfc" id="L148" title="All 4 branches covered.">	if ((((b) &lt; 1E-7) &amp;&amp; ((b) &gt; -1E-7)))</span>
-<span class="fc" id="L149">	    return 4;</span>
+<span class="fc" id="L136">    a = coeff[1]; b = coeff[0];</span>
+<span class="pc bpc" id="L137" title="2 of 4 branches missed.">    if ((((a) &lt; 1E-7) &amp;&amp; ((a) &gt; -1E-7))) {</span>
+<span class="fc bfc" id="L138" title="All 4 branches covered.">	if ((((b) &lt; 1E-7) &amp;&amp; ((b) &gt; -1E-7)))</span>
+<span class="fc" id="L139">	    return 4;</span>
 	else
-<span class="fc" id="L151">	    return 0;</span>
+<span class="fc" id="L141">	    return 0;</span>
     }
-<span class="nc" id="L153">    roots[0] = -b / a;</span>
-<span class="nc" id="L154">    return 1;</span>
-} finally {
-<span class="fc" id="L156">LEAVING(&quot;8xtqt7j6wyxc1b6tj0qtcu1rd&quot;,&quot;solve1&quot;);</span>
-}
+<span class="nc" id="L143">    roots[0] = -b / a;</span>
+<span class="nc" id="L144">    return 1;</span>
 }
 
 

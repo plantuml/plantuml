@@ -47,7 +47,6 @@ package gen.lib.cdt;
 import static gen.lib.cdt.dtsize__c.dtsize_;
 import static smetana.core.Macro.UNSUPPORTED;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
@@ -56,7 +55,7 @@ import h.ST_dtdisc_s;
 import smetana.core.Globals;
 import smetana.core.Memory;
 
-<span class="nc" id="L59">public class dtclose__c {</span>
+<span class="nc" id="L58">public class dtclose__c {</span>
 //1 9k44uhd5foylaeoekf3llonjq
 // extern Dtmethod_t* 	Dtset
 
@@ -128,37 +127,33 @@ import smetana.core.Memory;
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/cdt/dtclose.c&quot;, name=&quot;dtclose&quot;, key=&quot;7ggbhlblmrfr1wq1k20npwyxb&quot;, definition=&quot;int dtclose(register Dt_t* dt)&quot;)
 public static int dtclose(Globals zz, ST_dt_s dt) {
-<span class="fc" id="L131">ENTERING(&quot;7ggbhlblmrfr1wq1k20npwyxb&quot;,&quot;dtclose&quot;);</span>
-	try {
+<span class="fc" id="L130">ENTERING(&quot;7ggbhlblmrfr1wq1k20npwyxb&quot;,&quot;dtclose&quot;);</span>
  	ST_dtdisc_s	disc;
-<span class="fc" id="L134"> 	int		ev = 0;</span>
-<span class="pc bpc" id="L135" title="2 of 4 branches missed."> 	if((dt) == null || dt.nview &gt; 0 ) /* can't close if being viewed */</span>
-<span class="nc" id="L136"> 		return -1;</span>
+<span class="fc" id="L132"> 	int		ev = 0;</span>
+<span class="pc bpc" id="L133" title="2 of 4 branches missed."> 	if((dt) == null || dt.nview &gt; 0 ) /* can't close if being viewed */</span>
+<span class="nc" id="L134"> 		return -1;</span>
  	/* announce the close event to see if we should continue */
-<span class="fc" id="L138"> 	disc = (ST_dtdisc_s) dt.disc;</span>
-<span class="pc bpc" id="L139" title="1 of 2 branches missed."> 	if(disc.eventf!=null &amp;&amp;</span>
-<span class="nc bnc" id="L140" title="All 2 branches missed."> 	   (ev = (Integer)disc.eventf.exe(zz, dt, 2, null, disc)) &lt; 0)</span>
-<span class="nc" id="L141"> 		return -1;</span>
-<span class="pc bpc" id="L142" title="1 of 2 branches missed."> 	if(dt.view!=null)	/* turn off viewing */</span>
-<span class="nc" id="L143">UNSUPPORTED(&quot;1xbo7gf92fmqmu2tzpfeuc0wk&quot;); // 		dtview(dt,((Dt_t*)0));</span>
-<span class="pc bpc" id="L144" title="1 of 2 branches missed."> 	if(ev == 0) /* release all allocated data */ {</span>
-<span class="fc" id="L145"> 		dt.meth.searchf.exeSearch(zz, dt, null, 0000100);</span>
-<span class="pc bpc" id="L146" title="1 of 2 branches missed."> 		if(dtsize_(dt) &gt; 0)</span>
-<span class="nc" id="L147"> 			return -1;</span>
-<span class="pc bpc" id="L148" title="1 of 2 branches missed.">if(dt.data.ntab &gt; 0)</span>
-<span class="nc" id="L149">UNSUPPORTED(&quot;4ugmcpi8vkb013vuo4wykn0a3&quot;); // 			(*dt-&gt;memoryf)(dt,(void*)dt-&gt;data-&gt;hh._htab,0,disc);</span>
-<span class="fc" id="L150">dt.memoryf.exe(zz, dt, dt.data, null, disc);</span>
+<span class="fc" id="L136"> 	disc = (ST_dtdisc_s) dt.disc;</span>
+<span class="pc bpc" id="L137" title="1 of 2 branches missed."> 	if(disc.eventf!=null &amp;&amp;</span>
+<span class="nc bnc" id="L138" title="All 2 branches missed."> 	   (ev = (Integer)disc.eventf.exe(zz, dt, 2, null, disc)) &lt; 0)</span>
+<span class="nc" id="L139"> 		return -1;</span>
+<span class="pc bpc" id="L140" title="1 of 2 branches missed."> 	if(dt.view!=null)	/* turn off viewing */</span>
+<span class="nc" id="L141">UNSUPPORTED(&quot;1xbo7gf92fmqmu2tzpfeuc0wk&quot;); // 		dtview(dt,((Dt_t*)0));</span>
+<span class="pc bpc" id="L142" title="1 of 2 branches missed."> 	if(ev == 0) /* release all allocated data */ {</span>
+<span class="fc" id="L143"> 		dt.meth.searchf.exeSearch(zz, dt, null, 0000100);</span>
+<span class="pc bpc" id="L144" title="1 of 2 branches missed."> 		if(dtsize_(dt) &gt; 0)</span>
+<span class="nc" id="L145"> 			return -1;</span>
+<span class="pc bpc" id="L146" title="1 of 2 branches missed.">if(dt.data.ntab &gt; 0)</span>
+<span class="nc" id="L147">UNSUPPORTED(&quot;4ugmcpi8vkb013vuo4wykn0a3&quot;); // 			(*dt-&gt;memoryf)(dt,(void*)dt-&gt;data-&gt;hh._htab,0,disc);</span>
+<span class="fc" id="L148">dt.memoryf.exe(zz, dt, dt.data, null, disc);</span>
  	}
-<span class="pc bpc" id="L152" title="1 of 2 branches missed."> 	if(dt.type == 0)</span>
-<span class="fc" id="L153"> 		Memory.free(dt);</span>
-<span class="nc bnc" id="L154" title="All 4 branches missed."> 	else if(ev == 0 &amp;&amp; dt.type == 1)</span>
-<span class="nc" id="L155">UNSUPPORTED(&quot;6wqxv1f7tzvjk0lwmqdrcq8la&quot;); // 		(*dt-&gt;memoryf)(dt, (void*)dt, 0, disc);</span>
-<span class="pc bpc" id="L156" title="1 of 2 branches missed."> 	if(disc.eventf!=null)</span>
-<span class="nc" id="L157">UNSUPPORTED(&quot;8bce06bdd64ypwb17ddloqzu8&quot;); // 		(void)(*disc-&gt;eventf)(dt, 6, ((void*)0), disc);</span>
-<span class="fc" id="L158"> 	return 0;</span>
-} finally {
-<span class="fc" id="L160">LEAVING(&quot;7ggbhlblmrfr1wq1k20npwyxb&quot;,&quot;dtclose&quot;);</span>
-}
+<span class="pc bpc" id="L150" title="1 of 2 branches missed."> 	if(dt.type == 0)</span>
+<span class="fc" id="L151"> 		Memory.free(dt);</span>
+<span class="nc bnc" id="L152" title="All 4 branches missed."> 	else if(ev == 0 &amp;&amp; dt.type == 1)</span>
+<span class="nc" id="L153">UNSUPPORTED(&quot;6wqxv1f7tzvjk0lwmqdrcq8la&quot;); // 		(*dt-&gt;memoryf)(dt, (void*)dt, 0, disc);</span>
+<span class="pc bpc" id="L154" title="1 of 2 branches missed."> 	if(disc.eventf!=null)</span>
+<span class="nc" id="L155">UNSUPPORTED(&quot;8bce06bdd64ypwb17ddloqzu8&quot;); // 		(void)(*disc-&gt;eventf)(dt, 6, ((void*)0), disc);</span>
+<span class="fc" id="L156"> 	return 0;</span>
 }
 
 

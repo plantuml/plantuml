@@ -45,14 +45,13 @@
  */
 package gen.lib.gvc;
 import static smetana.core.debug.SmetanaDebug.ENTERING;
-import static smetana.core.debug.SmetanaDebug.LEAVING;
 
 import gen.annotation.Original;
 import gen.annotation.Unused;
 import h.ST_GVC_s;
 import smetana.core.__ptr__;
 
-<span class="nc" id="L55">public class gvcontext__c {</span>
+<span class="nc" id="L54">public class gvcontext__c {</span>
 
 
 //3 8jwauh4lo3kcvxhomy40s94b
@@ -60,19 +59,15 @@ import smetana.core.__ptr__;
 @Unused
 @Original(version=&quot;2.38.0&quot;, path=&quot;lib/gvc/gvcontext.c&quot;, name=&quot;&quot;, key=&quot;8jwauh4lo3kcvxhomy40s94b&quot;, definition=&quot;GVC_t *gvNEWcontext(const lt_symlist_t *builtins, int demand_loading)&quot;)
 public static ST_GVC_s gvNEWcontext(__ptr__ builtins, boolean demand_loading) {
-<span class="fc" id="L63">ENTERING(&quot;8jwauh4lo3kcvxhomy40s94b&quot;,&quot;gvNEWcontext&quot;);</span>
-try {
-<span class="fc" id="L65">	ST_GVC_s gvc = new ST_GVC_s();</span>
-<span class="pc bpc" id="L66" title="1 of 2 branches missed.">    if (gvc!=null) {</span>
-<span class="fc" id="L67">	gvc.common.info = null;</span>
-<span class="fc" id="L68">	gvc.common.errorfn = gen.lib.cgraph.agerror__c.agerrorf;</span>
-<span class="fc" id="L69">	gvc.common.builtins = builtins;</span>
-<span class="fc" id="L70">	gvc.common.demand_loading = demand_loading;</span>
+<span class="fc" id="L62">ENTERING(&quot;8jwauh4lo3kcvxhomy40s94b&quot;,&quot;gvNEWcontext&quot;);</span>
+<span class="fc" id="L63">	ST_GVC_s gvc = new ST_GVC_s();</span>
+<span class="pc bpc" id="L64" title="1 of 2 branches missed.">    if (gvc!=null) {</span>
+<span class="fc" id="L65">	gvc.common.info = null;</span>
+<span class="fc" id="L66">	gvc.common.errorfn = gen.lib.cgraph.agerror__c.agerrorf;</span>
+<span class="fc" id="L67">	gvc.common.builtins = builtins;</span>
+<span class="fc" id="L68">	gvc.common.demand_loading = demand_loading;</span>
     }
-<span class="fc" id="L72">    return gvc;</span>
-} finally {
-<span class="fc" id="L74">LEAVING(&quot;8jwauh4lo3kcvxhomy40s94b&quot;,&quot;gvNEWcontext&quot;);</span>
-}
+<span class="fc" id="L70">    return gvc;</span>
 }
 
 
