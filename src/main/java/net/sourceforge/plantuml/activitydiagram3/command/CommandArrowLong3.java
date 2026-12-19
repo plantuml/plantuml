@@ -113,6 +113,8 @@ public class CommandArrowLong3 extends CommandMultilines2<ActivityDiagram3> {
 		if (colorString != null) {
 			Rainbow rainbow = Rainbow.build(diagram.getSkinParam(), colorString,
 					diagram.getSkinParam().colorArrowSeparationSpace());
+			if (rainbow == null)
+				return CommandExecutionResult.badColor();
 			diagram.setColorNextArrow(rainbow);
 		}
 		lines = lines.removeStartingAndEnding(line0.get("LABEL", 0), 1);

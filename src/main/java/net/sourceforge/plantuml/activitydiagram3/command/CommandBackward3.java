@@ -147,30 +147,32 @@ public class CommandBackward3 extends SingleLineCommand2<ActivityDiagram3> {
 		final Display label = Display.getWithNewlines(diagram.getPragma(), arg.get("LABEL", 0));
 
 		final LinkRendering in = getBackRendering(diagram, arg, "INCOMING");
+		if (in == null)
+			return CommandExecutionResult.badColor();
 		final LinkRendering out = getBackRendering(diagram, arg, "OUTCOMING");
+		if (out == null)
+			return CommandExecutionResult.badColor();
 
 		return diagram.backward(label, boxStyle, in, out, stereotype);
 	}
 
-	static public LinkRendering getBackRendering(ActivityDiagram3 diagram, RegexResult arg, String name)
-			throws NoSuchColorException {
+	/**
+	 * @return the rendering, or <code>null</code> when its color is unknown
+	 */
+	static public LinkRendering getBackRendering(ActivityDiagram3 diagram, RegexResult arg, String name) {
 		final LinkRendering in;
-		final Rainbow incomingColor = getRainbow(name + "_COLOR", diagram, arg);
-		if (incomingColor == null)
+		final String colorString = arg.get(name + "_COLOR", 0);
+		if (colorString == null) {
 			in = LinkRendering.none();
-		else
+		} else {
+			final Rainbow incomingColor = Rainbow.build(diagram.getSkinParam(), colorString,
+					diagram.getSkinParam().colorArrowSeparationSpace());
+			if (incomingColor == null)
+				return null;
 			in = LinkRendering.create(incomingColor);
+		}
 		final String label = arg.get(name, 0);
 		return in.withDisplay(Display.getWithNewlines(diagram.getPragma(), label));
-	}
-
-	static private Rainbow getRainbow(String key, ActivityDiagram3 diagram, RegexResult arg)
-			throws NoSuchColorException {
-		final String colorString = arg.get(key, 0);
-		if (colorString == null) {
-			return null;
-		}
-		return Rainbow.build(diagram.getSkinParam(), colorString, diagram.getSkinParam().colorArrowSeparationSpace());
 	}
 
 	@Override

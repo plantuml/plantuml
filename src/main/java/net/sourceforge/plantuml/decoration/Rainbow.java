@@ -105,14 +105,20 @@ public class Rainbow {
 		return result;
 	}
 
-	public static Rainbow build(ISkinParam skinParam, String colorString, int colorArrowSeparationSpace)
-			throws NoSuchColorException {
+	/**
+	 * @return the rainbow, or <code>null</code> when one of its colors is unknown
+	 */
+	public static Rainbow build(ISkinParam skinParam, String colorString, int colorArrowSeparationSpace) {
 		if (colorString == null)
 			return Rainbow.none();
 
 		final Rainbow result = new Rainbow(colorArrowSeparationSpace);
-		for (String s : colorString.split(";"))
-			result.colors.add(HtmlColorAndStyle.build(skinParam, s));
+		for (String s : colorString.split(";")) {
+			final HtmlColorAndStyle color = HtmlColorAndStyle.build(skinParam, s);
+			if (color == null)
+				return null;
+			result.colors.add(color);
+		}
 
 		return result;
 	}

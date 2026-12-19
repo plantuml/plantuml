@@ -157,7 +157,11 @@ public class CommandElseIf2 extends SingleLineCommand2<ActivityDiagram3> {
 			test = null;
 
 		final LinkRendering incoming = CommandBackward3.getBackRendering(diagram, arg, "INCOMING");
+		if (incoming == null)
+			return CommandExecutionResult.badColor();
 		final LinkRendering when = CommandBackward3.getBackRendering(diagram, arg, "WHEN");
+		if (when == null)
+			return CommandExecutionResult.badColor();
 
 		final HColor color = colors.getColor(ColorType.BACK);
 		return diagram.elseIf(incoming, Display.getWithNewlines(diagram.getPragma(), test), when, color);

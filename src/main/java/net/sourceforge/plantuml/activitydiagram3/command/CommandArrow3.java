@@ -105,6 +105,8 @@ public class CommandArrow3 extends SingleLineCommand2<ActivityDiagram3> {
 		if (colorString != null) {
 			final Rainbow rainbow = Rainbow.build(diagram.getSkinParam(), colorString,
 					diagram.getSkinParam().colorArrowSeparationSpace());
+			if (rainbow == null)
+				return CommandExecutionResult.badColor();
 			diagram.setColorNextArrow(rainbow);
 		}
 		final String label = arg.get("LABEL", 0);

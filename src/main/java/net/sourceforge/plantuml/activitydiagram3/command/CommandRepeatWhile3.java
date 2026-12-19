@@ -162,6 +162,8 @@ public class CommandRepeatWhile3 extends SingleLineCommand2<ActivityDiagram3> {
 		else
 			rainbow = Rainbow.build(diagram.getSkinParam(), colorString,
 					diagram.getSkinParam().colorArrowSeparationSpace());
+		if (rainbow == null)
+			return CommandExecutionResult.badColor();
 
 		final Stereogroup stereogroup = Stereogroup.build(arg);
 		if (stereogroup.getInnerColors(diagram.getSkinParam().getIHtmlColorSet()) == null)

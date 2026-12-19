@@ -105,6 +105,8 @@ public class CommandElse3 extends SingleLineCommand2<ActivityDiagram3> {
 		// return CommandExecutionResult.error("No if for this endif");
 		// }
 		final LinkRendering when = CommandBackward3.getBackRendering(diagram, arg, "WHEN");
+		if (when == null)
+			return CommandExecutionResult.badColor();
 		return diagram.else2(when);
 	}
 
