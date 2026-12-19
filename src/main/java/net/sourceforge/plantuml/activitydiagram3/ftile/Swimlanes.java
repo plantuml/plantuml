@@ -59,6 +59,7 @@ import net.sourceforge.plantuml.activitydiagram3.ftile.vcompact.UGraphicIntercep
 import net.sourceforge.plantuml.activitydiagram3.ftile.vcompact.VCompactFactory;
 import net.sourceforge.plantuml.activitydiagram3.gtile.GConnection;
 import net.sourceforge.plantuml.activitydiagram3.gtile.Gtile;
+import net.sourceforge.plantuml.decoration.Rainbow;
 import net.sourceforge.plantuml.klimt.LineBreakStrategy;
 import net.sourceforge.plantuml.klimt.UChange;
 import net.sourceforge.plantuml.klimt.UShape;
@@ -79,6 +80,7 @@ import net.sourceforge.plantuml.klimt.geom.MinMax;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
 import net.sourceforge.plantuml.klimt.shape.TextBlockUtils;
+import net.sourceforge.plantuml.klimt.shape.UDrawable;
 import net.sourceforge.plantuml.klimt.shape.URectangle;
 import net.sourceforge.plantuml.preproc.OptionKey;
 import net.sourceforge.plantuml.skin.Pragma;
@@ -116,7 +118,7 @@ public class Swimlanes implements TextBlock, Styleable {
 	private List<Swimlane> swimlanesSpecial() {
 		if (swimlanesSpecial.size() == 0) {
 			swimlanesSpecial.addAll(swimlanesRaw);
-			final Swimlane last = new Swimlane("", Integer.MAX_VALUE, pragma, isHorizontal());
+			final Swimlane last = new Swimlane("", Integer.MAX_VALUE, pragma);
 			last.setMinMax(MinMax.getEmpty(true));
 			swimlanesSpecial.add(last);
 		}
@@ -148,8 +150,6 @@ public class Swimlanes implements TextBlock, Styleable {
 		factory = new FtileFactoryDelegatorWhile(factory);
 		factory = new FtileFactoryDelegatorRepeat(factory);
 		factory = new FtileFactoryDelegatorCreateParallel(factory);
-		// factory = new FtileFactoryDelegatorCreateParallelAddingMargin(new
-		// FtileFactoryDelegatorCreateParallel1(factory));
 		factory = new FtileFactoryDelegatorAddNote(factory);
 		factory = new FtileFactoryDelegatorCreateGroup(factory);
 		return factory;
@@ -189,6 +189,85 @@ public class Swimlanes implements TextBlock, Styleable {
 		return false;
 	}
 
+	private static class HorizontalNode {
+		final Ftile tile;
+		final Swimlane lane;
+		final XDimension2D dim;
+		double x;
+		double y;
+
+		HorizontalNode(Ftile tile, Swimlane lane, XDimension2D dim) {
+			this.tile = tile;
+			this.lane = lane;
+			this.dim = dim;
+		}
+
+		double right() {
+			return x + dim.getWidth();
+		}
+
+		double centerY() {
+			return y + dim.getHeight() / 2.0;
+		}
+	}
+
+	private boolean isLeafFtile(Ftile tile) {
+		final String name = tile.getClass().getSimpleName();
+		return name.startsWith("FtileBox") || name.contains("Circle") || name.contains("Diamond")
+						|| name.contains("Goto") || name.contains("Label");
+	}
+
+	private List<HorizontalNode> collectHorizontalNodes(UGraphic ug, TextBlock full,
+					final StringBounder stringBounder) {
+		final List<HorizontalNode> nodes = new ArrayList<>();
+		final UGraphic collector = new UGraphicDelegator(ug) {
+			@Override
+			public void draw(UShape shape) {
+				if (shape instanceof Ftile) {
+					final Ftile tile = (Ftile) shape;
+					final Swimlane in = tile.getSwimlaneIn();
+					final Swimlane out = tile.getSwimlaneOut();
+					final Swimlane lane = in != null ? in : out;
+					if (lane != null && (in != null && in == out) && isLeafFtile(tile)) {
+						nodes.add(new HorizontalNode(tile, in, tile.calculateDimension(stringBounder)));
+					}
+					else
+						tile.drawU(this);
+				}
+				// else: ignore — Connection and other shapes aren't needed for collection
+			}
+
+			@Override
+			public UGraphic apply(UChange change) {
+				return this;
+			}
+		};
+		full.drawU(collector);
+		return nodes;
+	}
+
+	private static class IgnoreConnections extends UGraphicDelegator {
+		IgnoreConnections(UGraphic ug) {
+			super(ug);
+		}
+
+		@Override
+		public void draw(UShape shape) {
+			if (shape instanceof Connection)
+				return; // internal connections are replaced by our own snakes
+			if (shape instanceof UDrawable) {
+				((UDrawable) shape).drawU(this);
+				return;
+			}
+			getUg().draw(shape);
+		}
+
+		@Override
+		public UGraphic apply(UChange change) {
+			return new IgnoreConnections(getUg().apply(change));
+		}
+	}
+
 	class Cross extends UGraphicDelegator {
 
 		private Cross(UGraphic ug) {
@@ -221,7 +300,6 @@ public class Swimlanes implements TextBlock, Styleable {
 				tile.drawU(this);
 			} else if (shape instanceof GConnection) {
 				final GConnection connection = (GConnection) shape;
-				System.err.println("CROSS IN SWIMLANES");
 				connection.drawTranslatable(getUg());
 			}
 		}
@@ -281,8 +359,8 @@ public class Swimlanes implements TextBlock, Styleable {
 	private void drawGtile(UGraphic ug) {
 		TextBlock full = root.createGtile(skinParam, ug.getStringBounder());
 
-		final Style style = skinParam.getCurrentStyleBuilder()
-						.getMergedStyle(StyleSignatureBasic.of(SName.root, SName.element, SName.activityDiagram, SName.goto_));
+		final Style style = skinParam.getCurrentStyleBuilder().getMergedStyle(
+						StyleSignatureBasic.of(SName.root, SName.element, SName.activityDiagram, SName.goto_));
 		final HColor gotoColor = style.value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());
 		final boolean isDebug = true;
 
@@ -387,9 +465,14 @@ public class Swimlanes implements TextBlock, Styleable {
 
 	private void drawWhenSwimlanesHorizontal(UGraphic ug, TextBlock full) {
 		final StringBounder stringBounder = ug.getStringBounder();
-		final XDimension2D dimensionFull = full.calculateDimension(stringBounder);
+		final List<HorizontalNode> nodes = collectHorizontalNodes(ug, full, stringBounder);
 		final double titleColWidth = getTitlesWidth(stringBounder);
-		final double totalWidth = Math.max(dimensionFull.getWidth() + titleColWidth + 20, titleColWidth + 40);
+		final double hGap = 35.0;
+
+		double totalFlowWidth = 0;
+		for (HorizontalNode n : nodes)
+			totalFlowWidth += n.dim.getWidth() + hGap;
+		final double totalWidth = Math.max(titleColWidth + totalFlowWidth + 20, titleColWidth + 80);
 
 		int i = 0;
 		if (TeaVM.a())
@@ -397,29 +480,57 @@ public class Swimlanes implements TextBlock, Styleable {
 
 		for (Swimlane swimlane : swimlanesSpecial()) {
 			final LaneDivider divider1 = dividers.get(i);
-			final double yTop = swimlane.getTranslate().getDy() + swimlane.getMinMax().getMinY();
-			final double rowHeight = Math.max(20.0, swimlane.getActualWidth());
+			final double yTop = swimlane.getTranslate().getDy();
+			final double rowHeight = swimlane.getActualWidth();
 
 			final HColor back = swimlane.getColors().getColor(ColorType.BACK);
 			if (back != null && back.isTransparent() == false) {
-				final UGraphic background = ug.apply(back.bg()).apply(back)
-								.apply(UTranslate.dy(yTop - divider1.getX2()));
-				final double bgHeight = rowHeight + divider1.getX2();
-				background.draw(URectangle.build(totalWidth, bgHeight).ignoreForCompressionOnX().ignoreForCompressionOnY());
+				final UGraphic background = ug.apply(back.bg()).apply(back).apply(UTranslate.dy(yTop));
+				background.draw(
+								URectangle.build(totalWidth, rowHeight).ignoreForCompressionOnX().ignoreForCompressionOnY());
 			}
 
-			full.drawU(new UGraphicInterceptorOneSwimlane(ug, swimlane, swimlanes()).apply(swimlane.getTranslate()));
-
-			final double dividerHeight = divider1.calculateDimension(stringBounder).getHeight();
-			divider1.drawU(ug.apply(UTranslate.dy(yTop - dividerHeight)));
+			divider1.drawU(ug.apply(UTranslate.dy(yTop - divider1.getHeight())));
 			i++;
 		}
 
-		final Cross cross = new Cross(ug);
-		//full.drawU(cross);
-		cross.flushUg();
+		final UGraphic nodeUg = new IgnoreConnections(ug);
+		double cursorX = titleColWidth + 15.0;
+		for (HorizontalNode n : nodes) {
+			final double rowTop = n.lane.getTranslate().getDy();
+			final double rowHeight = n.lane.getActualWidth();
+			n.x = cursorX;
+			n.y = rowTop + (rowHeight - n.dim.getHeight()) / 2.0;
+			n.tile.drawU(nodeUg.apply(new UTranslate(n.x, n.y)));
+			cursorX += n.dim.getWidth() + hGap;
+		}
+
+		final HColor lineColor = getStyle().value(PName.LineColor).asColor(skinParam.getIHtmlColorSet());
+		final Rainbow rainbow = Rainbow.fromColor(lineColor, null);
+		for (int idx = 0; idx < nodes.size() - 1; idx++) {
+			final HorizontalNode a = nodes.get(idx);
+			final HorizontalNode b = nodes.get(idx + 1);
+			final Snake snake = Snake.create(skinParam, rainbow, skinParam.arrows().asToRight());
+			final double x1 = a.right();
+			final double y1 = a.centerY();
+			final double x2 = b.x;
+			final double y2 = b.centerY();
+
+			if (a.lane == b.lane) {
+				snake.addPoint(x1, y1);
+				snake.addPoint(x2, y2);
+			} else {
+				final double midX = (x1 + x2) / 2.0;
+				snake.addPoint(x1, y1);
+				snake.addPoint(midX, y1);
+				snake.addPoint(midX, y2);
+				snake.addPoint(x2, y2);
+			}
+			ug.draw(snake);
+		}
 
 		drawTitlesHorizontal(ug);
+		ug.flushUg();
 	}
 
 	private void drawTitlesBackground(UGraphic ug) {
@@ -446,7 +557,7 @@ public class Swimlanes implements TextBlock, Styleable {
 	private void drawTitlesHorizontal(UGraphic ug) {
 		for (Swimlane swimlane : swimlanes()) {
 			final TextBlock swTitle = getTitle(swimlane);
-			final double yTop = swimlane.getTranslate().getDy() + swimlane.getMinMax().getMinY();
+			final double yTop = swimlane.getTranslate().getDy();
 			swTitle.drawU(ug.apply(UTranslate.dx(5).compose(UTranslate.dy(yTop))));
 		}
 	}
@@ -514,14 +625,26 @@ public class Swimlanes implements TextBlock, Styleable {
 
 	private void computeSizeInternalHorizontal(UGraphic ug, TextBlock full) {
 		final StringBounder stringBounder = ug.getStringBounder();
-		final XDimension2D dimensionFull = full.calculateDimension(stringBounder);
+		final List<HorizontalNode> nodes = collectHorizontalNodes(ug, full, stringBounder);
 		final double titleColWidth = getTitlesWidth(stringBounder);
-		final double totalWidth = Math.max(dimensionFull.getWidth() + titleColWidth + 20, titleColWidth + 40);
+		final double hGap = 35.0;
+		final double vPad = 20.0;
+
+		final Map<Swimlane, Double> maxHeights = new LinkedHashMap<>();
+		for (Swimlane s : swimlanes())
+			maxHeights.put(s, 30.0);
+
+		double totalFlowWidth = 0;
+		for (HorizontalNode n : nodes) {
+			maxHeights.put(n.lane, Math.max(maxHeights.get(n.lane), n.dim.getHeight()));
+			totalFlowWidth += n.dim.getWidth() + hGap;
+		}
+		final double totalWidth = Math.max(titleColWidth + totalFlowWidth + 20, titleColWidth + 80);
 
 		for (int i = 0; i < swimlanesSpecial().size(); i++) {
 			final Swimlane swimlane = swimlanesSpecial().get(i);
-			final boolean isTrailingSentinel = i == swimlanesSpecial().size() - 1 && swimlane.getName().isEmpty();
-			final double laneHeight = isTrailingSentinel ? 0.0 : Math.max(20.0, swimlane.getMinMax().getHeight());
+			final boolean isTrailingSentinel = i == swimlanesSpecial().size() - 1;
+			final double laneHeight = isTrailingSentinel ? 0.0 : maxHeights.get(swimlane) + 2 * vPad;
 			swimlane.setWidth(laneHeight);
 		}
 
@@ -529,12 +652,10 @@ public class Swimlanes implements TextBlock, Styleable {
 		double ypos = 0;
 		for (int i = 0; i < swimlanesSpecial().size(); i++) {
 			final Swimlane swimlane = swimlanesSpecial().get(i);
-			final double y1 = 5;
-			final double y2 = 5;
-			final LaneDivider laneDivider = new LaneDivider(skinParam, y1, y2, totalWidth, true);
+			final LaneDivider laneDivider = new LaneDivider(skinParam, 5, 5, totalWidth, true);
 			dividers.add(laneDivider);
 
-			final double yy = ypos + laneDivider.getHeight() - swimlane.getMinMax().getMinY();
+			final double yy = ypos + laneDivider.getHeight();
 			swimlane.setTranslate(UTranslate.dx(titleColWidth).compose(UTranslate.dy(yy)));
 
 			ypos += swimlane.getActualWidth() + laneDivider.getHeight();
@@ -600,5 +721,4 @@ public class Swimlanes implements TextBlock, Styleable {
 	public StyleBuilder getCurrentStyleBuilder() {
 		return skinParam.getCurrentStyleBuilder();
 	}
-
 }

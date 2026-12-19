@@ -116,7 +116,7 @@ public class LaneDivider implements TextBlock {
 		return x1 + x2;
 	}
 
-	public double getHeight() { return x1 + x2; }
+	public double getHeight() { return horizontal ? x1 + x2: height; }
 
 	public final double getX1() {
 		return x1;
