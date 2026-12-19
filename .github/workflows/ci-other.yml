@@ -64,6 +64,19 @@ jobs:
       - name: Check that the C sources contain no coroutine
         run: python3 tools/teavm-coroutines/check_no_coroutines.py build/generated/teavm/c
 
+      # Informational: lists every setjmp/longjmp of the C (one per exception handler of
+      # the Java code), back to the Java source line, so that they can be removed.
+      # Summary on the run page, full list in the artifact teavm-setjmp-audit.
+      - name: Audit the setjmp/longjmp of the C sources
+        run: python3 tools/teavm-setjmp/audit_setjmp.py --out build/reports/teavm-setjmp build/generated/teavm/c
+
+      - name: Upload the setjmp/longjmp audit
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: teavm-setjmp-audit
+          path: build/reports/teavm-setjmp
+          retention-days: 30
+
       - name: Install wasi-sdk and Binaryen
         run: |
           mkdir -p "$RUNNER_TEMP/tools"
