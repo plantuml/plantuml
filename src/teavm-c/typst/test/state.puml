@@ -1,0 +1,10 @@
+@startuml
+[*] --> Idle
+Idle --> Rendering : render()
+state Rendering {
+  [*] --> Parsing
+  Parsing --> Layout
+  Layout --> Export
+}
+Rendering --> Idle
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+actor User
+participant Typst
+participant "PlantUML\n(WebAssembly)" as P
+User -> Typst : compile
+activate Typst
+Typst -> P : render(source, "-tsvg")
+activate P
+P --> Typst : SVG
+deactivate P
+Typst --> User : PDF
+deactivate Typst
+@enduml

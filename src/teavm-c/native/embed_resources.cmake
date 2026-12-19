@@ -10,8 +10,17 @@
 # <file> changes.
 # Portable replacement for xxd -i or C23 #embed (MSVC supports neither).
 function(plantuml_embed_resources output)
-	if (NOT TARGET plantuml_embed_tool)
-		add_executable(plantuml_embed_tool ${PROJECT_SOURCE_DIR}/native/embed_tool.c)
+	# When cross-compiling (the Typst plugin), the tool must be built for the
+	# host beforehand and given as PLANTUML_EMBED_TOOL
+	if (DEFINED PLANTUML_EMBED_TOOL)
+		set(embed_tool ${PLANTUML_EMBED_TOOL})
+		set(embed_tool_target "")
+	else()
+		if (NOT TARGET plantuml_embed_tool)
+			add_executable(plantuml_embed_tool ${PROJECT_SOURCE_DIR}/native/embed_tool.c)
+		endif()
+		set(embed_tool plantuml_embed_tool)
+		set(embed_tool_target plantuml_embed_tool)
 	endif()
 	set(list_file ${output}.list)
 	set(content "")
@@ -26,7 +35,7 @@ function(plantuml_embed_resources output)
 	# (A list file, not arguments: a command line has a length limit)
 	file(WRITE ${list_file} "${content}")
 	add_custom_command(OUTPUT ${output}
-		COMMAND plantuml_embed_tool ${output} ${list_file}
-		DEPENDS plantuml_embed_tool ${list_file} ${files}
+		COMMAND ${embed_tool} ${output} ${list_file}
+		DEPENDS ${embed_tool_target} ${list_file} ${files}
 		COMMENT "Embedding resources")
 endfunction()

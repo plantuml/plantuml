@@ -1,0 +1,11 @@
+@startuml
+start
+:read the source;
+if (valid?) then (yes)
+  :layout;
+  :export SVG;
+else (no)
+  :draw the error;
+endif
+stop
+@enduml

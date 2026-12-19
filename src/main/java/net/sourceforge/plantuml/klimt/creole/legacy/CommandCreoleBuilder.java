@@ -62,6 +62,7 @@ import net.sourceforge.plantuml.klimt.creole.command.CommandCreoleUrl;
 import net.sourceforge.plantuml.klimt.font.FontPosition;
 import net.sourceforge.plantuml.klimt.font.FontStyle;
 import net.sourceforge.plantuml.security.SecurityUtils;
+import net.sourceforge.plantuml.teavm.TeaVM;
 
 public class CommandCreoleBuilder {
 
@@ -107,9 +108,12 @@ public class CommandCreoleBuilder {
 		addCommand(CommandCreoleOpenIcon.create());
 		addCommand(CommandCreoleEmoji.create());
 		// Formulas: JLaTeXMath reads its resources through MathResources (class path,
-		// embedded files in C, jlatexmath.js in the browser)
-		addCommand(CommandCreoleMath.create());
-		addCommand(CommandCreoleLatex.create());
+		// embedded files in C, jlatexmath.js in the browser).
+		// The Typst plugin (TeaVM.isTypst()) has no JLaTeXMath: <math> and <latex> stay plain text there
+		if (TeaVM.isTypst() == false) {
+			addCommand(CommandCreoleMath.create());
+			addCommand(CommandCreoleLatex.create());
+		}
 		addCommand(CommandCreoleSprite.create());
 		addCommand(CommandCreoleSpace.create());
 		addCommand(CommandCreoleFontFamilyChange.create());

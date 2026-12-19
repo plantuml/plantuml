@@ -1,11 +1,15 @@
 name: CI (other branch)
 
+# Typst test branch: the only job builds and tests the Typst plugin
+# (PlantUML compiled to WebAssembly through TeaVM C, see src/teavm-c/typst/README.md).
+
 on:
   push:
     branches-ignore: [ master ]
     paths-ignore:
       - '**.md'
       - 'docs/**'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,63 +23,21 @@ defaults:
   run:
     shell: bash
 
+env:
+  WASI_SDK_VERSION: '25'
+  BINARYEN_VERSION: '123'
+  # The Python package typst embeds the compiler of Typst: the plugin is tested
+  # by the real engine of Typst (wasmi), which refuses what Typst refuses
+  TYPST_PY_VERSION: '0.15.2'
+  WASMTIME_PY_VERSION: '51.0.0'
+
 jobs:
 
-  lint:
-    name: Super-Linter
-    permissions:
-      contents: read
-      packages: read
-      statuses: write
-    uses: ./.github/workflows/super-linter.yml
-
-  vega_engines:
-    name: Vega on the TeaVM engines
-    uses: ./.github/workflows/vega-engines.yml
-
-  jdk8:
-    name: Build & Run with Ant (Java 8)
+  typst:
+    name: Typst plugin (wasm32)
     runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
+    timeout-minutes: 60
 
-      - name: Set up JDK 8 (Temurin)
-        uses: actions/setup-java@v6.3.0
-        with:
-          distribution: temurin
-          java-version: '8.0.502+7'
-
-      - name: Ensure Ant present
-        run: |
-          if ! command -v ant >/dev/null 2>&1; then
-            sudo apt-get update
-            sudo apt-get install -y ant
-          fi
-          ant -version
-
-      - name: Build with Ant
-        run: ant -noinput
-
-      - name: Check PlantUML version (expect exit code 16)
-        run: |
-          set +e
-          java -jar plantuml.jar -version
-          CODE=$?
-          echo "Exit code: $CODE"
-          if [ $CODE -ne 16 ]; then
-            echo "::error::Unexpected exit code (expected 16, got $CODE)"
-            exit 1
-          fi
-
-      - name: Run sample diagram test (ASCII)
-        run: |
-          echo "Alice -> Bob : it works!" | java -jar plantuml.jar -pipe -ttxt
-
-  test_linux:
-    runs-on: ubuntu-latest
     steps:
       - name: Checkout the repository
         uses: actions/checkout@v7.0.1
@@ -91,34 +53,74 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6.4.1
 
-      - name: Diagnostic
-        run: .github/scripts/diagnostic.sh
+      # Version, git commit and timestamp reported by the plugin (-version)
+      - name: Patch build metadata (version / git commit / timestamp)
+        run: ./gradlew --no-daemon patchCompilationInfo
 
-      - name: Build (GPL only) & Test
-        run: ./gradlew test -Pfast --no-daemon -i
+      # ":" prefix: only the root project (plantuml-mcp-js also has a TeaVM plugin)
+      - name: Generate C sources (TeaVM)
+        run: ./gradlew --no-daemon :generateC
 
-      - name: Check Javadoc (fails on warnings)
-        run: ./gradlew javadoc --no-daemon
+      - name: Check that the C sources contain no coroutine
+        run: python3 tools/teavm-coroutines/check_no_coroutines.py build/generated/teavm/c
 
-      - name: Test Summary
+      - name: Install wasi-sdk and Binaryen
+        run: |
+          mkdir -p "$RUNNER_TEMP/tools"
+          cd "$RUNNER_TEMP/tools"
+          curl -sSfL -o wasi-sdk.tar.gz \
+            "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-${WASI_SDK_VERSION}/wasi-sdk-${WASI_SDK_VERSION}.0-x86_64-linux.tar.gz"
+          tar xzf wasi-sdk.tar.gz
+          curl -sSfL -o binaryen.tar.gz \
+            "https://github.com/WebAssembly/binaryen/releases/download/version_${BINARYEN_VERSION}/binaryen-version_${BINARYEN_VERSION}-x86_64-linux.tar.gz"
+          tar xzf binaryen.tar.gz
+          echo "WASI_SDK_PATH=$RUNNER_TEMP/tools/wasi-sdk-${WASI_SDK_VERSION}.0-x86_64-linux" >> "$GITHUB_ENV"
+          echo "WASM_OPT=$RUNNER_TEMP/tools/binaryen-version_${BINARYEN_VERSION}/bin/wasm-opt" >> "$GITHUB_ENV"
+
+      - name: Build the plugin
+        run: src/teavm-c/typst/build.sh
+
+      - name: Install Typst and wasmtime (Python)
+        run: python3 -m pip install --user "typst==${TYPST_PY_VERSION}" "wasmtime==${WASMTIME_PY_VERSION}"
+
+      - name: Test the plugin (every diagram of src/teavm-c/typst/test, SVG and PNG)
+        run: python3 src/teavm-c/typst/test_plugin.py build/typst/plantuml.wasm src/teavm-c/typst/test build/typst/test
+
+      - name: Compile the example with Typst
+        run: |
+          cd build/typst
+          python3 - <<'EOF'
+          import typst
+          typst.compile("example.typ", output="example.pdf")
+          typst.compile("example.typ", output="example.png", format="png", ppi=144)
+          EOF
+          ls -l example.pdf example.png
+
+      - name: Summary
         if: always()
-        run: .github/scripts/test-summary.sh
+        run: |
+          {
+            echo "## Typst plugin"
+            echo
+            echo "| File | Size |"
+            echo "|---|---|"
+            for f in build/typst/plantuml.wasm build/typst/example.pdf; do
+              test -f "$f" && echo "| $(basename "$f") | $(stat -c %s "$f") bytes |"
+            done
+            test -f build/typst/test/report.md && cat build/typst/test/report.md
+          } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload test reports
+      - name: Upload the plugin
         uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
-          name: ${{ github.run_number }}-test-reports
-          path: build/reports/tests/
-
-      - name: Upload Vega test results
-        uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: vega-results
-          path: src/test/resources/vega/vega.json
+          name: plantuml-typst
+          path: |
+            build/typst/plantuml.wasm
+            build/typst/plantuml.typ
+            build/typst/example.typ
+            build/typst/example.pdf
+            build/typst/example.png
+            build/typst/test/
           if-no-files-found: warn
-          retention-days: 30
-
-      - name: Add Gradle title to Summary
-        run: echo "## Gradle" >> "$GITHUB_STEP_SUMMARY"
+          retention-days: 14

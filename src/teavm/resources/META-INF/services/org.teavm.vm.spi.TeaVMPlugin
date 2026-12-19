@@ -1,1 +1,2 @@
 net.sourceforge.plantuml.teavm.emf.EmfTeaVMPlugin
+net.sourceforge.plantuml.teavm.typst.TypstTeaVMPlugin

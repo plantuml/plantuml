@@ -183,7 +183,9 @@ public class TextBlockExporter {
 	 * What {@link #exportTo} does in the TeaVM C build. There is no AWT there, and
 	 * TeaVM compiles every method a reachable method calls, whatever the file
 	 * format: {@link #createUGraphic} (all the formats) must not be reachable.
-	 * Only SVG and PNG (drawn by plutovg) are available.
+	 * Only SVG, PNG (drawn by plutovg), the text formats and PDF (OpenPDF) are
+	 * available, and only SVG and the text formats in the Typst plugin
+	 * ({@link TeaVM#isTypst()}), which reaches neither plutovg nor OpenPDF.
 	 */
 	private ImageData exportToC(OutputStream os) throws IOException {
 		final FileFormat format = fileFormatOption.getFileFormat();
@@ -193,14 +195,14 @@ public class TextBlockExporter {
 		if (format == FileFormat.SVG || format == FileFormat.SVG_DETERMINISTIC)
 			return exportSvgTo(os);
 
-		if (format == FileFormat.PNG)
+		if (TeaVM.isTypst() == false && format == FileFormat.PNG)
 			return exportPngTo(os, PngCanvas::new);
 
 		if (format == FileFormat.ATXT || format == FileFormat.UTXT)
 			return exportTxtTo(os);
 
 		// PDF through OpenPDF (the sources in org.openpdf)
-		if (format == FileFormat.PDF || format == FileFormat.PDF_DETERMINISTIC) {
+		if (TeaVM.isTypst() == false && (format == FileFormat.PDF || format == FileFormat.PDF_DETERMINISTIC)) {
 			final XDimension2D dim = calculateFinalDimension();
 			final double scaleFactor = computeScaleFactor(dim);
 			checkScaleFactor(scaleFactor);
