@@ -6,13 +6,23 @@ native executable with no JVM.
 
 Current step: the executable has the entry point of the JVM
 (`net.sourceforge.plantuml.Run`), so it has the same command line and the same
-help (`plantuml --help`). It renders **mindmap diagrams only, in SVG or PNG**
-(PNG is the default format, as on the JVM): `plantuml [options] file.puml`
-writes `file.png` (or `file.svg` with `-tsvg`) next to the source, or in the
-`-o` directory, and `plantuml -tsvg -pipe < file.puml > file.svg` reads the
+help (`plantuml --help`). It renders diagrams in SVG or PNG (PNG is the
+default format, as on the JVM): `plantuml [options] file.puml` writes
+`file.png` (or `file.svg` with `-tsvg`) next to the source, or in the `-o`
+directory, and `plantuml -tsvg -pipe < file.puml > file.svg` reads the
 standard input. Prefer the files on Windows, whose console encodes the standard
-streams. Other diagram types are commented out in `PSystemBuilderC` and will be
-added one by one.
+streams.
+
+The diagram types are the factories registered in `PSystemBuilderC`: sequence,
+class, object, use case, component, deployment and the other description
+diagrams, state, activity (old and new syntax), salt, Gantt, mindmap, WBS,
+nwdiag, timing, chart, packet, JSON, YAML, files, EBNF, regex, Chen EER,
+creole, math and LaTeX, the `ngdot` diagrams, and the utility diagrams (colors,
+license, version, sudoku, the lists of sprites, emojis and OpenIconic). The
+JVM has a few more, not registered in the C build yet: ditaa, BPM, flow, wire,
+git, board, HCL, `@startdot` (Graphviz), `@startdef`, the help, the welcome
+screen, the lists of skin parameters, fonts and ArchiMate sprites, and the
+crash and path diagrams.
 
 What the C build cannot do is guarded by `TeaVM.isC()`, so that TeaVM does not
 compile (and links nothing of) it. The flags exist and are parsed as on the JVM,
