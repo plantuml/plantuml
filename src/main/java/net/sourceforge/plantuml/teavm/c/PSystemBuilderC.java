@@ -85,6 +85,7 @@ import net.sourceforge.plantuml.salt.PSystemSaltFactory;
 import net.sourceforge.plantuml.sequencediagram.SequenceDiagramFactory;
 import net.sourceforge.plantuml.statediagram.StateDiagramFactory;
 import net.sourceforge.plantuml.sudoku.PSystemSudokuFactory;
+import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.teavm.TextareaSource;
 import net.sourceforge.plantuml.text.StringLocated;
 import net.sourceforge.plantuml.tim.TimLoader;
@@ -111,8 +112,12 @@ public class PSystemBuilderC {
 		factories.add(new DescriptionDiagramFactory());
 		factories.add(new StateDiagramFactory());
 		factories.add(new ActivityDiagramFactory3());
-		factories.add(new PSystemLicenseFactory());
-		factories.add(new PSystemVersionFactory());
+		// The Typst plugin (TeaVM.isTypst()) has no license and version diagrams: they reach
+		// the files of the system (WindowsDotArchive, the Graphviz installation...)
+		if (TeaVM.isTypst() == false) {
+			factories.add(new PSystemLicenseFactory());
+			factories.add(new PSystemVersionFactory());
+		}
 		factories.add(new PSystemSaltFactory());
 		factories.add(new GanttDiagramFactory());
 		factories.add(new MindMapDiagramFactory());
@@ -122,8 +127,11 @@ public class PSystemBuilderC {
 		// ::comment when __MIT__ __EPL__ __BSD__ __ASL__ __LGPL__
 		factories.add(new PSystemSudokuFactory());
 		// ::done
-		factories.add(new PSystemMathFactory());
-		factories.add(new PSystemLatexFactory());
+		// The Typst plugin has no JLaTeXMath
+		if (TeaVM.isTypst() == false) {
+			factories.add(new PSystemMathFactory());
+			factories.add(new PSystemLatexFactory());
+		}
 		factories.add(new PSystemCreoleFactory());
 		factories.add(new TimingDiagramFactory());
 		factories.add(new ChartDiagramFactory());

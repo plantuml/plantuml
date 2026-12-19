@@ -12,6 +12,16 @@ endif()
 
 project(plantuml_c C)
 
+# The Typst plugin instead of the executable: wasm32-wasi, cross-compiled with
+# wasi-sdk, then instrumented by Binaryen. Built by typst/build.sh, see typst/README.md.
+option(PLANTUML_TYPST "Build the Typst plugin (WebAssembly) instead of the executable" OFF)
+if (PLANTUML_TYPST)
+	enable_language(ASM)
+	set(TYPST_DIR ${PROJECT_SOURCE_DIR}/typst)
+	# wasi-libc has <threads.h> but no thread: plutovg then needs no mutex
+	set(HAVE_THREADS_H "" CACHE INTERNAL "")
+endif()
+
 # gcc 15 miscompiles the loop that fills the table of the CRC32 (the static initializer of
 # com.jcraft.jzlib.CRC32): its new pass -foptimize-crc replaces the whole function by
 # __builtin_unreachable(), and the executable crashes at the first use of java.util.zip.CRC32
@@ -96,6 +106,10 @@ set(PLUTOVG_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 # Only the embedded fonts: never load system fonts, the output must not depend on the machine
 set(PLUTOVG_DISABLE_FONT_FACE_CACHE_LOAD ON CACHE BOOL "" FORCE)
 add_subdirectory(native/plutovg)
+if (PLANTUML_TYPST)
+	# setjmp/longjmp without the exceptions proposal (plutovg-ft-raster.c uses them)
+	target_include_directories(plutovg BEFORE PRIVATE ${TYPST_DIR}/include)
+endif()
 
 include(native/embed_font.cmake)
 set(FONT_SOURCES)
@@ -152,19 +166,31 @@ foreach(G RANGE 1 ${TEAVM_GEN_GROUPS})
 	add_library(plantuml_gen_${G} OBJECT ${TEAVM_GEN_SOURCES_${G}})
 	# The generated C includes "plantuml_canvas.h" (@Include of NativeCanvas)
 	target_include_directories(plantuml_gen_${G} PRIVATE native)
+	if (PLANTUML_TYPST)
+		# TeaVM throws the Java exceptions with setjmp/longjmp
+		target_include_directories(plantuml_gen_${G} BEFORE PRIVATE ${TYPST_DIR}/include)
+	endif()
 	list(APPEND TEAVM_GEN_OBJECTS $<TARGET_OBJECTS:plantuml_gen_${G}>)
 endforeach()
 message(STATUS "Generated C: ${TEAVM_GEN_GROUPS} groups of files with distinct names")
 
+if (PLANTUML_TYPST)
+	# No network in a plugin; the plugin and setjmp/longjmp on top of Asyncify
+	# typst_plugin.c also implements native/plantuml_stdin.h (memory buffers)
+	set(PLATFORM_SOURCES ${TYPST_DIR}/http_none.c ${TYPST_DIR}/typst_plugin.c
+		${TYPST_DIR}/asyncify_setjmp.c ${TYPST_DIR}/stack_pointer.S)
+else()
+	set(PLATFORM_SOURCES native/plantuml_stdin.c native/plantuml_http.c)
+endif()
 add_executable(plantuml ${TEAVM_GEN_OBJECTS} native/plantuml_canvas.c native/plantuml_fonts.c native/plantuml_png.c native/plantuml_resources.c
-	native/plantuml_stdin.c native/plantuml_http.c
+	${PLATFORM_SOURCES}
 	${RESOURCES_SOURCE} ${FONT_SOURCES})
 target_include_directories(plantuml PRIVATE native)
 
 # HTTP client of !include https://...: WinHTTP on Windows (part of the system), libcurl
 # elsewhere. Without the libcurl development files the executable is still built, but
 # a URL cannot be read (plantuml_http.c then only reports it).
-if (NOT WIN32)
+if (NOT WIN32 AND NOT PLANTUML_TYPST)
 	find_package(CURL QUIET)
 	if (CURL_FOUND)
 		target_compile_definitions(plantuml PRIVATE PLANTUML_HAVE_CURL)
@@ -182,7 +208,14 @@ if (MSVC)
 elseif (WIN32)
 	target_link_options(plantuml PRIVATE -Wl,--stack,67108864)
 endif()
-if (WIN32)
+if (PLANTUML_TYPST)
+	# A library for Typst, not a command: no _start, the plugin exports render().
+	# 64 MB of stack, as on Windows (the regular expressions recurse deeply).
+	target_include_directories(plantuml PRIVATE ${TYPST_DIR}/include ${TYPST_DIR})
+	target_link_options(plantuml PRIVATE -nostartfiles -Wl,--no-entry -Wl,-z,stack-size=67108864)
+	set_target_properties(plantuml PROPERTIES SUFFIX ".wasm")
+	target_link_libraries(plantuml plutovg miniz brotlidec m)
+elseif (WIN32)
 	target_link_libraries(plantuml plutovg miniz brotlidec winhttp ws2_32)
 elseif (APPLE)
 	target_link_libraries(plantuml plutovg miniz brotlidec m)

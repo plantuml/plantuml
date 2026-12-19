@@ -112,6 +112,28 @@ public class TeaVM {
 	}
 
 	/**
+	 * Profile marker of the Typst plugin build (experimental, see
+	 * {@code plantuml-typst/README.md}): {@code true} only when TeaVM compiles with
+	 * the property {@code plantuml.typst=true}, as {@code gradlew
+	 * :plantuml-typst:generateC} does.
+	 * <p>
+	 * It is not a TeaVM platform marker (those only know the target, and the plugin
+	 * is a C build like the CLI): the TeaVM compiler plugin {@code TypstMarkerSupport}
+	 * (in {@code src/teavm/java}) replaces every call with a constant, in every
+	 * TeaVM build, and then prunes the unreachable branch, exactly as TeaVM does for
+	 * its platform markers. The same rule applies: write {@code TeaVM.isTypst()}
+	 * directly in the condition, not behind a helper method, or the classes of the
+	 * cut branch stay in the output.
+	 * <p>
+	 * On the JVM it simply returns {@code false}.
+	 *
+	 * @see #isC()
+	 */
+	public static boolean isTypst() {
+		return false;
+	}
+
+	/**
 	 * Guard method for assertions, ensuring they are removed from the
 	 * generated JavaScript output.
 	 *

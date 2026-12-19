@@ -1,0 +1,9 @@
+@startuml
+package "Typst" {
+  [Compiler] --> [Plugin host]
+}
+node "plantuml.wasm" {
+  [PlantUML] --> [Smetana]
+}
+[Plugin host] --> [PlantUML] : render
+@enduml

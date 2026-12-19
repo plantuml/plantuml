@@ -1,0 +1,9 @@
+@startmindmap
+* PlantUML
+** TeaVM C
+*** WebAssembly
+**** Typst
+** JVM
+left side
+** JavaScript
+@endmindmap

@@ -1,0 +1,4 @@
+@startuml
+Alice -> Bob : ok
+this line is not PlantUML
+@enduml

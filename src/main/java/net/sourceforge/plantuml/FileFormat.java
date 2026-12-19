@@ -193,8 +193,9 @@ public enum FileFormat {
 		if (TeaVM.isTeaVM()) {
 			if (this == SVG_DETERMINISTIC)
 				return new StringBounderFromWidthTable(this);
-			// The PDF is written with the base-14 fonts: it measures with their AFM metrics, as on the JVM
-			if (this == PDF || this == PDF_DETERMINISTIC)
+			// The PDF is written with the base-14 fonts: it measures with their AFM metrics, as on the JVM.
+			// The Typst plugin (TeaVM.isTypst()) has no PDF output: OpenPDF is not reachable there
+			if (TeaVM.isTypst() == false && (this == PDF || this == PDF_DETERMINISTIC))
 				return new StringBounderOpenPdf();
 			// The text formats measure in character cells, not in pixels, in every build
 			if (TeaVM.isC() && (this == ATXT || this == UTXT))
