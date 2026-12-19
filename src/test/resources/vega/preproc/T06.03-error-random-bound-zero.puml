@@ -1,0 +1,10 @@
+---
+output: svg
+expected-description: (Error)
+expected-status: 400
+expected-error-message: '%random: the bound must be greater than 0'
+---
+@startuml
+Alice -> Bob : hello
+Alice -> Bob : %random(0)
+@enduml

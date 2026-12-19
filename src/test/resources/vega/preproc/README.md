@@ -15,6 +15,7 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 | T03 | Unclosed preprocessor blocks |
 | T04 | Upper |
 | T05 | Variable |
+| T06 | Bad arguments to builtin functions and number literals |
 
 ## Test matrix
 
@@ -28,3 +29,10 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 |  | `T03.04` | `T03.04-unclosed-while.puml` | (Error) (expected status 400) | — | — |
 | T04 — Upper | `T04.01` | `T04.01-upper.puml` | Regression case for Upper. | preprocessor output | — |
 | T05 — Variable | `T05.01` | `T05.01-variable-dollar-alias.puml` | Regression case for Variable Dollar Alias. | preprocessor output | — |
+| T06 — Bad arguments to builtin functions and number literals | `T06.01` | `T06.01-error-substr-negative-position.puml` | (Error) (expected status 400) | — | — |
+|  | `T06.02` | `T06.02-error-substr-negative-length.puml` | (Error) (expected status 400) | — | — |
+|  | `T06.03` | `T06.03-error-random-bound-zero.puml` | (Error) (expected status 400) | — | — |
+|  | `T06.04` | `T06.04-error-random-empty-range.puml` | (Error) (expected status 400) | — | — |
+|  | `T06.05` | `T06.05-error-random-range-too-large.puml` | (Error) (expected status 400) | — | — |
+|  | `T06.06` | `T06.06-error-splitstr-regex-bad-regex.puml` | (Error) (expected status 400) | — | — |
+|  | `T06.07` | `T06.07-error-number-too-large.puml` | (Error) (expected status 400) | — | — |
