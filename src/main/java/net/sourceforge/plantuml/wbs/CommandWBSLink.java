@@ -100,6 +100,8 @@ public class CommandWBSLink extends SingleLineCommand2<WBSDiagram> {
 //		final String message = arg.get("LABEL_LINK", 0);
 
 		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 //		link.setColors(color);
 //		link.applyStyle(arg.getLazzy("ARROW_STYLE", 0));
 		Stereotype stereotype = null;

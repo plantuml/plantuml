@@ -278,6 +278,8 @@ public class CommandCreateClassMultilines extends CommandMultilines2<ClassDiagra
 		}
 
 		Colors colors = color().getColor(line0, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 		final String s1 = line0.get("LINECOLOR", 1);
 
 		final HColor lineColor = s1 == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColor(s1);
@@ -371,80 +373,6 @@ public class CommandCreateClassMultilines extends CommandMultilines2<ClassDiagra
 				diagram.addLink(link);
 			}
 		}
-	}
-
-	private Entity executeArg0(LineLocation location, ClassDiagram diagram, RegexResult line0)
-			throws NoSuchColorException {
-
-		final String typeString = StringUtils.goUpperCase(line0.get("TYPE", 0));
-		final LeafType type = LeafType.getLeafType(typeString);
-		final String visibilityString = line0.get("VISIBILITY", 0);
-		VisibilityModifier visibilityModifier = null;
-		if (visibilityString != null)
-			visibilityModifier = VisibilityModifier.getVisibilityModifier(visibilityString + "FOO", false);
-
-		final String idShort = diagram.cleanId(line0.getLazzy("CODE", 0));
-
-		final String displayString = line0.getLazzy("DISPLAY", 0);
-		final String genericOption = line0.getLazzy("DISPLAY", 1);
-		final String generic = genericOption != null ? genericOption : line0.get("GENERIC", 0);
-
-		final String stereotype = line0.get("STEREO", 0);
-
-		final Quark<Entity> quark = diagram.quarkInContext(false, idShort);
-
-		Display display = Display.getWithNewlines(diagram.getPragma(), displayString);
-		if (Display.isNull(display))
-			display = Display.getWithNewlines(diagram.getPragma(), quark.getName())
-					.withCreoleMode(CreoleMode.SIMPLE_LINE);
-
-		Entity entity = quark.getData();
-
-		if (entity == null) {
-			entity = diagram.reallyCreateLeaf(location, quark, display, type, null);
-		} else {
-//			if (entity.muteToType(type, null) == false)
-//				return null;
-			entity.setDisplay(display);
-
-		}
-
-		diagram.setLastEntity(entity);
-
-		entity.setVisibilityModifier(visibilityModifier);
-		if (stereotype != null) {
-			entity.setStereotype(Stereotype.build(stereotype, diagram.getSkinParam().getCircledCharacterRadius(),
-					diagram.getSkinParam().getFont(null, false, FontParam.CIRCLED_CHARACTER),
-					diagram.getSkinParam().getIHtmlColorSet()));
-			entity.setStereostyle(stereotype);
-		}
-
-		final String urlString = line0.get(UrlBuilder.URL_KEY, 0);
-		if (urlString != null) {
-			final UrlBuilder urlBuilder = new UrlBuilder(diagram.getSkinParam().getValue("topurl"), UrlMode.STRICT);
-			final Url url = urlBuilder.getUrl(urlString);
-			entity.addUrl(url);
-		}
-
-		Colors colors = color().getColor(line0, diagram.getSkinParam().getIHtmlColorSet());
-		final String s = line0.get("LINECOLOR", 1);
-
-		final HColor lineColor = s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColor(s);
-		if (lineColor != null)
-			colors = colors.add(ColorType.LINE, lineColor);
-
-		if (line0.get("LINECOLOR", 0) != null)
-			colors = colors.addLegacyStroke(line0.get("LINECOLOR", 0));
-
-		entity.setColors(colors);
-
-		if (generic != null)
-			entity.setGeneric(generic);
-
-		if (typeString.contains("STATIC"))
-			entity.setStatic(true);
-
-		return entity;
 	}
 
 	@Override

@@ -121,6 +121,8 @@ public class CommandHighlight extends SingleLineCommand2<TimingDiagram> {
 
 		final Display display = Display.getWithNewlines(diagram.getPragma(), arg.get("CAPTION", 0));
 		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 		return diagram.highlight(tickFrom, tickTo, display, colors);
 	}
 

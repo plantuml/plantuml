@@ -230,6 +230,8 @@ public final class CommandFactoryNoteOnLink implements SingleMultiFactoryCommand
 			url = urlBuilder.getUrl(arg.get(UrlBuilder.URL_KEY, 0));
 		}
 		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 		link.addNote(CucaNote.build(display, position, colors));
 		return CommandExecutionResult.ok();
 	}

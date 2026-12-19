@@ -122,6 +122,8 @@ public class UBrexCommandPartition extends UBrexSingleLineCommand2<ActivityDiagr
 		final Entity p = diagram.getCurrentGroup();
 
 		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 		if (colors.isEmpty() == false)
 			p.setColors(colors);
 

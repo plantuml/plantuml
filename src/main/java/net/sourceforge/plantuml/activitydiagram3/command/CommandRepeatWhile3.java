@@ -164,6 +164,8 @@ public class CommandRepeatWhile3 extends SingleLineCommand2<ActivityDiagram3> {
 					diagram.getSkinParam().colorArrowSeparationSpace());
 
 		final Stereogroup stereogroup = Stereogroup.build(arg);
+		if (stereogroup.getInnerColors(diagram.getSkinParam().getIHtmlColorSet()) == null)
+			return CommandExecutionResult.badColor();
 
 		final Display linkLabel = Display.getWithNewlines(diagram.getPragma(), arg.get("LABEL", 0));
 		return diagram.repeatWhile(test, yes, out, linkLabel, rainbow, stereogroup);

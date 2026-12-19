@@ -108,6 +108,8 @@ public class CommandSwitch extends SingleLineCommand2<ActivityDiagram3> {
 
 		final Stereogroup stereogroup = Stereogroup.build(arg);
 		final Colors colors = stereogroup.getInnerColors(diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 
 		if (arg.get("COLOR", 0) != null)
 			diagram.addWarning(new Warning("This syntax is deprecated, you must add <<" + arg.get("COLOR", 0)

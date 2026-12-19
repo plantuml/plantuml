@@ -163,6 +163,8 @@ public class CommandArchimatePackage extends SingleLineCommand2<DescriptionDiagr
 							diagram.getSkinParam().getIHtmlColorSet()));
 
 		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 		p.setColors(colors);
 
 		return CommandExecutionResult.ok();

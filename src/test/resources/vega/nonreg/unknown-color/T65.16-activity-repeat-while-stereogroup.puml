@@ -1,0 +1,11 @@
+---
+output: utxt
+expected-status: 400
+---
+@startuml
+start
+repeat
+:a;
+repeat while (x) is (y) <<#nimportequoi>>
+stop
+@enduml

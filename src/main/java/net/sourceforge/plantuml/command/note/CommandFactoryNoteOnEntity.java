@@ -325,6 +325,8 @@ public final class CommandFactoryNoteOnEntity implements SingleMultiFactoryComma
 		final Position position = Position.valueOf(StringUtils.goUpperCase(pos))
 				.withRankdir(diagram.getSkinParam().getRankdir());
 		Colors colors = color().getColor(line0, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 
 		final String stereotypeString = line0.get("STEREO", 0);
 		Stereotype stereotype = null;
@@ -332,6 +334,8 @@ public final class CommandFactoryNoteOnEntity implements SingleMultiFactoryComma
 			stereotype = Stereotype.build(stereotypeString);
 			colors = colors.applyStereotypeForNote(stereotype, diagram.getSkinParam(), ColorParam.noteBackground,
 					ColorParam.noteBorder);
+			if (colors == null)
+				return CommandExecutionResult.badColor();
 		}
 
 		if (diagram.getPragma().isTrue(PragmaKey.KERMOR) && cl1.isGroup()) {

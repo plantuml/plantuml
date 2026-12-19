@@ -249,11 +249,15 @@ public final class FactorySequenceNoteCommand implements SingleMultiFactoryComma
 
 			final Note note = new Note(p, position, display, diagram.getSkinParam().getCurrentStyleBuilder());
 			Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());
+			if (colors == null)
+				return CommandExecutionResult.badColor();
 			final String stereotypeString = arg.getLazzy("STEREO", 0);
 			if (stereotypeString != null) {
 				final Stereotype stereotype = Stereotype.build(stereotypeString);
 				colors = colors.applyStereotypeForNote(stereotype, diagram.getSkinParam(), ColorParam.noteBackground,
 						ColorParam.noteBorder);
+				if (colors == null)
+					return CommandExecutionResult.badColor();
 				note.setStereotype(stereotype);
 			}
 			note.setColors(colors);

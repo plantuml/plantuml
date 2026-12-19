@@ -112,6 +112,8 @@ public class ActivityDiagram3 extends TitledDiagram {
 			throws NoSuchColorException {
 
 		final Colors colors = stereogroup.getInnerColors(getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 
 		manageSwimlaneStrategy();
 		final InstructionSimple ins = new InstructionSimple(activity, nextLinkRenderer(),

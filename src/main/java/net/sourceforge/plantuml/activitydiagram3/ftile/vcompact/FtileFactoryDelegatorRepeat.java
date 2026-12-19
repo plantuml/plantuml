@@ -101,7 +101,8 @@ public class FtileFactoryDelegatorRepeat extends FtileFactoryDelegator {
 		HColor diamondColor2 = stereogroup2.getHColor(getDefaultStyleDefinitionDiamond(), PName.BackGroundColor,
 				currentStyleBuilder, colorSet);
 
-		if (stereogroup2.getInnerColors(colorSet).isEmpty() && stereogroup2.isEmpty())
+		final Colors innerColors2 = stereogroup2.getInnerColors(colorSet);
+		if (innerColors2 != null && innerColors2.isEmpty() && stereogroup2.isEmpty())
 			diamondColor2 = diamondColor1;
 
 		final Colors colorsEntry = currentStyleBuilder.getMergedStyle(getDefaultStyleDefinitionActivity())

@@ -190,6 +190,8 @@ public class CommandCreatePackageState extends SingleLineCommand2<StateDiagram> 
 
 		final HColorSet colorSet = diagram.getSkinParam().getIHtmlColorSet();
 		Colors colors = color().getColor(arg, colorSet);
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 		final String s = arg.get("LINECOLOR", 1);
 
 		final HColor lineColor = s == null ? null : colorSet.getColor(s);
@@ -199,7 +201,10 @@ public class CommandCreatePackageState extends SingleLineCommand2<StateDiagram> 
 		if (arg.get("LINECOLOR", 0) != null)
 			colors = colors.addLegacyStroke(arg.get("LINECOLOR", 0));
 
-		colors = colors.mergeWith(stereogroup.getInnerColors(colorSet));
+		final Colors innerColors = stereogroup.getInnerColors(colorSet);
+		if (innerColors == null)
+			return CommandExecutionResult.badColor();
+		colors = colors.mergeWith(innerColors);
 
 		p.setColors(colors);
 

@@ -170,6 +170,8 @@ public class CommandArchimateMultilines extends CommandMultilines2<AbstractEntit
 		}
 
 		final Colors colors = color().getColor(line0, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 		entity.setColors(colors);
 
 		return CommandExecutionResult.ok();

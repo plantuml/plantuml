@@ -229,6 +229,8 @@ public class CommandCreateElementMultilines extends CommandMultilines2<AbstractE
 		}
 
 		final Colors colors = color().getColor(line0, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 		result.setColors(colors);
 
 		return CommandExecutionResult.ok();

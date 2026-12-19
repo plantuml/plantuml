@@ -241,6 +241,8 @@ public final class CommandFactoryTipOnEntity implements SingleMultiFactoryComman
 		}
 
 		Colors colors = color().getColor(line0, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 
 		final String stereotypeString = line0.get("STEREO", 0);
 		Stereotype stereotype = null;
@@ -248,6 +250,8 @@ public final class CommandFactoryTipOnEntity implements SingleMultiFactoryComman
 			stereotype = Stereotype.build(stereotypeString);
 			colors = colors.applyStereotypeForNote(stereotype, diagram.getSkinParam(), ColorParam.noteBackground,
 					ColorParam.noteBorder);
+			if (colors == null)
+				return CommandExecutionResult.badColor();
 		}
 
 		// Several "note ... of Class::member" on the same side of the same

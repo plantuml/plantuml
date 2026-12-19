@@ -125,6 +125,8 @@ public class CommandIf4 extends SingleLineCommand2<ActivityDiagram3> {
 
 		final Stereogroup stereogroup = Stereogroup.build(arg);
 		final Colors colors = stereogroup.getInnerColors(diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 		final HColor color = colors.getColor(ColorType.BACK);
 
 		String test = arg.get("TEST", 0);

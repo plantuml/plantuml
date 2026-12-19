@@ -49,6 +49,7 @@ import net.sourceforge.plantuml.decoration.LinkDecor;
 import net.sourceforge.plantuml.decoration.LinkType;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
+import net.sourceforge.plantuml.klimt.color.Colors;
 import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.plasma.Quark;
@@ -127,7 +128,10 @@ public class CommandSimpleSubclass extends SingleLineCommand2<ChenEerDiagram> {
 		final Link link = new Link(location, diagram, diagram.getCurrentStyleBuilder(), entity1, entity2,
 				linkType, LinkArg.build(Display.NULL, 3));
 		link.setPortMembers(diagram.getPortId(entity1.getName()), diagram.getPortId(entity2.getName()));
-		link.setColors(color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet()));
+		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
+		link.setColors(colors);
 		diagram.addLink(link);
 
 		return CommandExecutionResult.ok();

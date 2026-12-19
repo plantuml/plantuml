@@ -355,7 +355,10 @@ public class CommandLinkElement extends SingleLineCommand2<DescriptionDiagram> {
 			link = link.getInv();
 
 		link.setLinkArrow(labels.getLinkArrow());
-		link.setColors(color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet()));
+		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
+		link.setColors(colors);
 		link.applyStyle(arg.getLazzy("ARROW_STYLE", 0));
 		if (arg.get("STEREOTYPE", 0) != null) {
 			final Stereotype stereotype = Stereotype.build(arg.get("STEREOTYPE", 0));
@@ -434,6 +437,8 @@ public class CommandLinkElement extends SingleLineCommand2<DescriptionDiagram> {
 		}
 
 		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 		final String arrowStyle = arg.getLazzy("ARROW_STYLE", 0);
 		final Stereotype stereotype = arg.get("STEREOTYPE", 0) == null ? null
 				: Stereotype.build(arg.get("STEREOTYPE", 0));

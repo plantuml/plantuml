@@ -127,6 +127,8 @@ public class CommandNoteLong3 extends CommandMultilines2<ActivityDiagram3> {
 		final NoteType type = NoteType.defaultType(line0.get("TYPE", 0));
 		final Display note = lines.toDisplay();
 		final Colors colors = color().getColor(line0, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 
 		final String stereotypeString = line0.get("STEREO", 0);
 		Stereotype stereotype = null;

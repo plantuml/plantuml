@@ -124,6 +124,8 @@ public class CommandCreateAttribute extends SingleLineCommand2<ChenEerDiagram> {
 		final boolean composite = arg.get("COMPOSITE", 0) != null;
 
 		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 
 		Entity entity = quark.getData();
 		if (entity == null) {

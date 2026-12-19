@@ -151,6 +151,8 @@ public class CommandPartition3 extends SingleLineCommand2<ActivityDiagram3> {
 		final String b1 = arg.get("BACK1", 0);
 		final Colors colors = color(b1 == null ? "BACK2" : "BACK1").getColor(arg,
 				diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 
 		final String type = arg.get("TYPE", 0);
 		final USymbol symbol = getUSymbol(type);

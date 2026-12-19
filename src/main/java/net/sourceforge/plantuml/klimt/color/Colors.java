@@ -92,35 +92,46 @@ public class Colors {
 	private Colors() {
 	}
 
-	public Colors(String data, HColorSet set, ColorType mainType) throws NoSuchColorException {
+	/**
+	 * Parses a color definition such as <code>#pink;line:red;line.dashed</code>.
+	 *
+	 * @return the colors, or <code>null</code> when the main color is unknown
+	 */
+	public static Colors parse(String data, HColorSet set, ColorType mainType) {
+		final Colors result = new Colors();
 		data = StringUtils.goLowerCase(data).replaceAll("#", "");
 
 		for (final StringTokenizer st = new StringTokenizer(data, ";"); st.hasMoreTokens();) {
 			final String s = st.nextToken();
 			final int x = s.indexOf(':');
 			if (x == -1) {
-				if (s.contains(".") == false)
-					map.put(mainType, set.getColor(s));
+				if (s.contains(".") == false) {
+					final HColor color = set.getColorOrNull(s);
+					if (color == null)
+						return null;
+					result.map.put(mainType, color);
+				}
 
 			} else {
 				final String name = s.substring(0, x);
 				final String value = s.substring(x + 1);
 				if (name.equalsIgnoreCase("shadowing")) {
-					this.shadowing = value.equalsIgnoreCase("true");
+					result.shadowing = value.equalsIgnoreCase("true");
 				} else {
 					final ColorType key = ColorType.getType(name);
 					final HColor color = set.getColorOrNull(value);
-					map.put(key, color);
+					result.map.put(key, color);
 				}
 			}
 		}
 		if (data.contains("line.dashed"))
-			lineStyle = LinkStyle.DASHED();
+			result.lineStyle = LinkStyle.DASHED();
 		else if (data.contains("line.dotted"))
-			lineStyle = LinkStyle.DOTTED();
+			result.lineStyle = LinkStyle.DOTTED();
 		else if (data.contains("line.bold"))
-			lineStyle = LinkStyle.BOLD();
+			result.lineStyle = LinkStyle.BOLD();
 
+		return result;
 	}
 
 	public HColor getColor(ColorType key) {
@@ -185,23 +196,34 @@ public class Colors {
 		return ug.apply(colors.lineStyle.getStroke3());
 	}
 
-	public Colors applyStereotype(Stereotype stereotype, ISkinParam skinParam, ColorParam param)
-			throws NoSuchColorException {
+	/**
+	 * @return the colors with those of the stereotype, or <code>null</code> when
+	 *         the skinparam of the stereotype names an unknown color
+	 */
+	public Colors applyStereotype(Stereotype stereotype, ISkinParam skinParam, ColorParam param) {
 		Objects.requireNonNull(stereotype);
 		final ColorType colorType = Objects.requireNonNull(Objects.requireNonNull(param).getColorType());
 		if (getColor(colorType) != null)
 			return this;
 
 		final Colors colors = skinParam.getColors(param, stereotype);
+		if (colors == null)
+			return null;
 		return add(colorType, colors);
 	}
 
-	public Colors applyStereotypeForNote(Stereotype stereotype, ISkinParam skinParam, ColorParam... params)
-			throws NoSuchColorException {
+	/**
+	 * @return the colors with those of the stereotype, or <code>null</code> when
+	 *         the skinparam of the stereotype names an unknown color
+	 */
+	public Colors applyStereotypeForNote(Stereotype stereotype, ISkinParam skinParam, ColorParam... params) {
 		Objects.requireNonNull(stereotype);
 		Colors result = this;
-		for (ColorParam param : Objects.requireNonNull(params))
+		for (ColorParam param : Objects.requireNonNull(params)) {
 			result = result.applyStereotype(stereotype, skinParam, param);
+			if (result == null)
+				return null;
+		}
 
 		result.shadowing = skinParam.shadowingForNote(stereotype);
 		return result;

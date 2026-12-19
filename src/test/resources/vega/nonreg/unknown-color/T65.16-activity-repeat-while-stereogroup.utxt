@@ -1,0 +1,9 @@
+[From string (line 5) ]
+
+@startuml
+start
+repeat
+:a;
+repeat while (x) is (y) <<#nimportequoi>>
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ No such color (Assumed diagram type: activity)

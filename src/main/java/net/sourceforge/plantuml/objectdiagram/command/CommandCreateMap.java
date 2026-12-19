@@ -170,6 +170,22 @@ public class CommandCreateMap extends CommandMultilines2<AbstractEntityDiagram> 
 		if (entity1 == null)
 			return CommandExecutionResult.error("Map already exists: " + line0.get("NAME", 1));
 
+		Colors colors = color().getColor(line0, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
+		final String s = line0.get("LINECOLOR", 1);
+
+		final HColor lineColor = s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s);
+		if (s != null && lineColor == null)
+			return CommandExecutionResult.badColor();
+		if (lineColor != null)
+			colors = colors.add(ColorType.LINE, lineColor);
+
+		if (line0.get("LINECOLOR", 0) != null)
+			colors = colors.addLegacyStroke(line0.get("LINECOLOR", 0));
+
+		entity1.setColors(colors);
+
 		lines = lines.subExtract(1, 1);
 		for (StringLocated sl : lines) {
 			final String line = sl.getString();
@@ -220,18 +236,6 @@ public class CommandCreateMap extends CommandMultilines2<AbstractEntityDiagram> 
 			entity.setStereotype(Stereotype.build(stereotype, diagram.getSkinParam().getCircledCharacterRadius(),
 					diagram.getSkinParam().getFont(null, false, FontParam.CIRCLED_CHARACTER),
 					diagram.getSkinParam().getIHtmlColorSet()));
-
-		Colors colors = color().getColor(line0, diagram.getSkinParam().getIHtmlColorSet());
-		final String s = line0.get("LINECOLOR", 1);
-
-		final HColor lineColor = s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColor(s);
-		if (lineColor != null)
-			colors = colors.add(ColorType.LINE, lineColor);
-
-		if (line0.get("LINECOLOR", 0) != null)
-			colors = colors.addLegacyStroke(line0.get("LINECOLOR", 0));
-
-		entity.setColors(colors);
 
 		return entity;
 	}

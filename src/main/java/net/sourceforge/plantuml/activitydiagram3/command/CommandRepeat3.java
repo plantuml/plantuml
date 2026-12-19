@@ -132,6 +132,8 @@ public class CommandRepeat3 extends SingleLineCommand2<ActivityDiagram3> {
 		}
 
 		final Colors colors = stereogroup.getInnerColors(diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 		diagram.startRepeat(label, boxStyle, colors, stereogroup);
 
 		return CommandExecutionResult.ok();

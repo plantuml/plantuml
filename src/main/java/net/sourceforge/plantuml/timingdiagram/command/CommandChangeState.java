@@ -70,6 +70,8 @@ abstract class CommandChangeState extends SingleLineCommand2<TimingDiagram> {
 
 		final String comment = arg.get("COMMENT", 0);
 		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 		player.setState(now, comment, colors, getStates(arg));
 		return CommandExecutionResult.ok();
 	}

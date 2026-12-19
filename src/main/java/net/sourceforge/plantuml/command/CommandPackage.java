@@ -235,6 +235,8 @@ public class CommandPackage extends SingleLineCommand2<AbstractEntityDiagram> {
 		}
 
 		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 		p.setColors(colors);
 
 		return CommandExecutionResult.ok();

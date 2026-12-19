@@ -78,7 +78,11 @@ public interface ISkinParam extends ISkinSimple {
 
 	public HColor getHtmlColor(ColorParam param, Stereotype stereotype, boolean clickable);
 
-	public Colors getColors(ColorParam param, Stereotype stereotype) throws NoSuchColorException;
+	/**
+	 * @return the colors, or <code>null</code> when the skinparam names an unknown
+	 *         color
+	 */
+	public Colors getColors(ColorParam param, Stereotype stereotype);
 
 	public HColor getFontHtmlColor(Stereotype stereotype, FontParam... param);
 

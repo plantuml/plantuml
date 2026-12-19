@@ -221,6 +221,8 @@ public class CommandPackageWithUSymbol extends SingleLineCommand2<AbstractEntity
 		}
 		CommandCreateClassMultilines.addTags(p, arg.getLazzy("TAGS", 0));
 		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 		p.setColors(colors);
 		return CommandExecutionResult.ok();
 	}

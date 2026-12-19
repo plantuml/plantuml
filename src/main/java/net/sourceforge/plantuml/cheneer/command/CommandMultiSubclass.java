@@ -122,6 +122,8 @@ public class CommandMultiSubclass extends SingleLineCommand2<ChenEerDiagram> {
 		final String symbol = raw.equalsIgnoreCase("U") ? "U" : StringUtils.goLowerCase(raw);
 
 		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 
 		final Quark<Entity> centerQuark = diagram.quarkInContext(false,
 				superclass + "/" + symbol + subclasses + "/center");

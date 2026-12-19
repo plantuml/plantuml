@@ -247,6 +247,8 @@ public final class FactorySequenceNoteOnArrowCommand implements SingleMultiFacto
 			final Stereotype stereotype = Stereotype.build(stereotypeString);
 			colors = colors.applyStereotypeForNote(stereotype, diagram.getSkinParam(), ColorParam.noteBackground,
 					ColorParam.noteBorder);
+			if (colors == null)
+				return CommandExecutionResult.badColor();
 			note.setStereotype(stereotype);
 		}
 		note.setUrl(url);

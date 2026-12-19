@@ -55,7 +55,10 @@ public class ColorParser {
 		this.mainType = mainType;
 	}
 
-	public Colors getColor(RegexResult arg, HColorSet set) throws NoSuchColorException {
+	/**
+	 * @return the colors, or <code>null</code> when the main color is unknown
+	 */
+	public Colors getColor(RegexResult arg, HColorSet set) {
 		if (mainType == null)
 			throw new IllegalStateException();
 
@@ -63,7 +66,7 @@ public class ColorParser {
 		if (data == null)
 			return Colors.empty();
 
-		return new Colors(data, set, mainType);
+		return Colors.parse(data, set, mainType);
 	}
 
 	// New Parsers

@@ -89,6 +89,8 @@ public class CommandStart3 extends SingleLineCommand2<ActivityDiagram3> {
 			ParserPass currentPass) throws NoSuchColorException {
 		final Stereogroup stereogroup = Stereogroup.build(arg);
 		final Colors colors = stereogroup.getInnerColors(diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 
 		diagram.start(colors);
 

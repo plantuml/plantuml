@@ -150,18 +150,20 @@ public class Stereogroup {
 		return MyCollections.unmodifiableList(result);
 	}
 
-	public Style mute(Style style, HColorSet colorSet) throws NoSuchColorException {
-		return style.eventuallyOverride(getInnerColors(colorSet));
-	}
-
-	public HColor getHColor(StyleQuery styleQuery, PName pname, StyleBuilder styleBuilder, HColorSet colorSet)
-			throws NoSuchColorException {
+	public HColor getHColor(StyleQuery styleQuery, PName pname, StyleBuilder styleBuilder, HColorSet colorSet) {
 		final Style style = styleBuilder.getMergedStyle(styleQuery.withStereotype(buildStereotype()));
-		final Colors colors = getInnerColors(colorSet);
+		Colors colors = getInnerColors(colorSet);
+		// Called while drawing: an unknown color has already been reported by the command
+		if (colors == null)
+			colors = Colors.empty();
 		return colors.getColor(style, pname, colorSet);
 	}
 
-	public Colors getInnerColors(HColorSet colorSet) throws NoSuchColorException {
+	/**
+	 * @return the colors of the stereogroup, or <code>null</code> when one of them
+	 *         is unknown
+	 */
+	public Colors getInnerColors(HColorSet colorSet) {
 		Colors colors = Colors.empty();
 		for (String label : getLabels()) {
 			if (label.startsWith("###")) {
@@ -189,7 +191,10 @@ public class Stereogroup {
 				}
 
 			} else if (label.startsWith("#")) {
-				colors = colors.mergeWith(new Colors(label, colorSet, ColorType.BACK));
+				final Colors parsed = Colors.parse(label, colorSet, ColorType.BACK);
+				if (parsed == null)
+					return null;
+				colors = colors.mergeWith(parsed);
 			} else if (label.contains(":") && label.contains(";")) {
 				try {
 					// label is a bare "Prop:value;Prop:value;" list, with no selector of its

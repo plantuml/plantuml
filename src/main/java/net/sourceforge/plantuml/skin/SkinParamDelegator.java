@@ -280,7 +280,7 @@ public class SkinParamDelegator implements ISkinParam {
 	}
 
 	@Override
-	public Colors getColors(ColorParam param, Stereotype stereotype) throws NoSuchColorException {
+	public Colors getColors(ColorParam param, Stereotype stereotype) {
 		return skinParam.getColors(param, stereotype);
 	}
 

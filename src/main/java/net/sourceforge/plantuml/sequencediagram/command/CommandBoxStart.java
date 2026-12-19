@@ -129,6 +129,8 @@ public class CommandBoxStart extends SingleLineCommand2<SequenceDiagram> {
 		}
 
 		Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 		final String title = argTitle == null ? "" : argTitle;
 		diagram.boxStart(Display.getWithNewlines(diagram.getPragma(), title), colors.getColor(ColorType.BACK),
 				stereotype);

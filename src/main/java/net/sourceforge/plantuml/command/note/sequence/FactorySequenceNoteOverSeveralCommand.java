@@ -253,11 +253,15 @@ public final class FactorySequenceNoteOverSeveralCommand implements SingleMultiF
 			final boolean parallel = line0.get("PARALLEL", 0) != null;
 			final Note note = new Note(p1, p2, display, diagram.getSkinParam().getCurrentStyleBuilder());
 			Colors colors = color().getColor(line0, diagram.getSkinParam().getIHtmlColorSet());
+			if (colors == null)
+				return CommandExecutionResult.badColor();
 			final String stereotypeString = line0.getLazzy("STEREO", 0);
 			if (stereotypeString != null) {
 				final Stereotype stereotype = Stereotype.build(stereotypeString);
 				colors = colors.applyStereotypeForNote(stereotype, diagram.getSkinParam(), ColorParam.noteBackground,
 						ColorParam.noteBorder);
+				if (colors == null)
+					return CommandExecutionResult.badColor();
 				note.setStereotype(stereotype);
 			}
 			note.setColors(colors);

@@ -97,6 +97,8 @@ public class CommandEndif3 extends SingleLineCommand2<ActivityDiagram3> {
 
 		final Stereogroup stereogroup = Stereogroup.build(arg);
 		final Colors colors = stereogroup.getInnerColors(diagram.getSkinParam().getIHtmlColorSet());
+		if (colors == null)
+			return CommandExecutionResult.badColor();
 
 		return diagram.endif(colors);
 	}
