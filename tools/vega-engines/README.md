@@ -1,8 +1,14 @@
 # `tools/vega-engines`: the Vega tests on the C, JS and Wasm engines
 
 The Vega tests (`src/test/resources/vega/**`) are the regression harness of the JVM
-(`gradle vegaJvm`, see `CLAUDE.md`). The scripts of this folder run the **same tests,
-against the same reference files**, on the engines that TeaVM builds from the same Java code:
+(`gradle vegaJvm`, see `CLAUDE.md`).
+
+| Engine | What runs | Gradle task |
+|---|---|---|
+| `java` | `plantuml.jar`, the JAVA build | `gradle vegaJvm` |
+
+The scripts of this folder run the **same tests, against the same reference files**,
+on the engines that TeaVM builds from the same Java code:
 
 | Engine | What runs | Gradle task |
 |---|---|---|
@@ -18,6 +24,7 @@ gradle vegaJs                     # builds the engine first (gradle teavm), then
 gradle vegaWasm                   # same, with gradle teavmWasm
 gradle vegaC                      # gradle generateC, then CMake, then the tests
 gradle vegaEngines --continue     # the three, even when one of them fails
+gardle vegaAll --continue         # the three and the JVM also, even when one of them fails
 ```
 
 Options:
