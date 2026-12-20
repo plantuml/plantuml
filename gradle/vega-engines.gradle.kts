@@ -3,7 +3,7 @@
 // ============================================
 //
 // The Vega tests (src/test/resources/vega) are the regression harness of the JVM
-// (gradle runVegaTest). The tasks below run the same tests, with the same reference files,
+// (gradle vegaJvm). The tasks below run the same tests, with the same reference files,
 // on the engines built by TeaVM:
 //
 //   gradle vegaCheckPrerequisites   what is installed, and which tasks can run
