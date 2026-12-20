@@ -48,8 +48,8 @@ import net.sourceforge.plantuml.core.UmlSource;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
-import net.sourceforge.plantuml.log.Logme;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class PSystemMath extends DirectOsDiagram implements FormulaDiagram {
 
@@ -105,32 +105,28 @@ public class PSystemMath extends DirectOsDiagram implements FormulaDiagram {
 			}
 <span class="fc bfc" id="L106" title="All 2 branches covered.">		} else if (lineLower.startsWith(&quot;scale &quot;)) {</span>
 <span class="fc" id="L107">			final String value = trimmed.substring(&quot;scale &quot;.length());</span>
-			try {
-<span class="fc" id="L109">				final float scale1 = Float.parseFloat(value);</span>
-<span class="pc bpc" id="L110" title="1 of 2 branches missed.">				if (scale1 &gt; 0) {</span>
-<span class="fc" id="L111">					scale = scale1;</span>
-				}
-<span class="nc" id="L113">			} catch (Exception e) {</span>
-<span class="nc" id="L114">				Logme.error(e);</span>
-<span class="fc" id="L115">			}</span>
-<span class="fc bfc" id="L116" title="All 2 branches covered.">		} else if (lineLower.startsWith(&quot;dpi &quot;)) {</span>
-<span class="fc" id="L117">			final String value = trimmed.substring(&quot;dpi &quot;.length());</span>
-			try {
-<span class="fc" id="L119">				final float dpi1 = Float.parseFloat(value);</span>
-<span class="pc bpc" id="L120" title="1 of 2 branches missed.">				if (dpi1 &gt; 0) {</span>
-<span class="fc" id="L121">					scale = dpi1 / 96;</span>
-				}
-<span class="nc" id="L123">			} catch (Exception e) {</span>
-<span class="nc" id="L124">				Logme.error(e);</span>
-<span class="fc" id="L125">			}</span>
-<span class="fc" id="L126">		} else {</span>
-<span class="fc" id="L127">			this.math = line;</span>
+			// Not a number: ignored. Float.parseFloat cannot throw once isDouble agreed.
+<span class="fc bfc" id="L109" title="All 2 branches covered.">			if (NumberParser.isDouble(value)) {</span>
+<span class="fc" id="L110">				final float scale1 = Float.parseFloat(value);</span>
+<span class="pc bpc" id="L111" title="1 of 2 branches missed.">				if (scale1 &gt; 0)</span>
+<span class="fc" id="L112">					scale = scale1;</span>
+			}
+<span class="fc bfc" id="L114" title="All 2 branches covered.">		} else if (lineLower.startsWith(&quot;dpi &quot;)) {</span>
+<span class="fc" id="L115">			final String value = trimmed.substring(&quot;dpi &quot;.length());</span>
+			// Not a number: ignored. Float.parseFloat cannot throw once isDouble agreed.
+<span class="pc bpc" id="L117" title="1 of 2 branches missed.">			if (NumberParser.isDouble(value)) {</span>
+<span class="fc" id="L118">				final float dpi1 = Float.parseFloat(value);</span>
+<span class="pc bpc" id="L119" title="1 of 2 branches missed.">				if (dpi1 &gt; 0)</span>
+<span class="fc" id="L120">					scale = dpi1 / 96;</span>
+			}
+<span class="fc" id="L122">		} else {</span>
+<span class="fc" id="L123">			this.math = line;</span>
 
 		}
-<span class="fc" id="L130">	}</span>
+<span class="fc" id="L126">	}</span>
 
 	private HColor getColor(final String col) {
-<span class="pc bpc" id="L133" title="1 of 2 branches missed.">		return col == null ? null : HColorSet.instance().getColorOrWhite(col);</span>
+<span class="pc bpc" id="L129" title="1 of 2 branches missed.">		return col == null ? null : HColorSet.instance().getColorOrWhite(col);</span>
 	}
 
 }

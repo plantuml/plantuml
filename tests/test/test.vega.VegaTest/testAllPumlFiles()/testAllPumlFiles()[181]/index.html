@@ -24,7 +24,7 @@
 </ul>
 <div class="tab">
 <h2>Gradle Test Run :test</h2>
-<h1>wbs</h1>
+<h1>timing</h1>
 <div class="tab-container">
 <ul class="tabLinks">
 <li>
@@ -43,7 +43,7 @@
 <tr>
 <td>
 <div class="infoBox">
-<div class="counter">22</div>
+<div class="counter">25</div>
 <p>tests</p>
 </div>
 </td>
@@ -61,7 +61,7 @@
 </td>
 <td>
 <div class="infoBox duration">
-<div class="counter">0.046s</div>
+<div class="counter">0.048s</div>
 <p>duration</p>
 </div>
 </td>
@@ -91,17 +91,8 @@
 </tr>
 </thead>
 <tr>
-<td class="success">T07.03-boxless-orgmode-several.puml</td>
+<td class="success">T03.06-simple-digital-alias-ticks-every.puml</td>
 <td class="path">testAllPumlFiles()[181][10]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.002s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">T07.04-boxless-orgmode-all.puml</td>
-<td class="path">testAllPumlFiles()[181][11]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -109,7 +100,16 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T09.01-colors-inline-orgmode.puml</td>
+<td class="success">T03.07-simple-digital-alias.puml</td>
+<td class="path">testAllPumlFiles()[181][11]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T03.08-simple-digital.puml</td>
 <td class="path">testAllPumlFiles()[181][12]</td>
 <td>1</td>
 <td>0</td>
@@ -118,34 +118,34 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T09.02-colors-inline-arithmetic.puml</td>
+<td class="success">T04.01-time-axis-unit-break.puml</td>
 <td class="path">testAllPumlFiles()[181][13]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.002s</td>
+<td>0.005s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T09.03-colors-style-orgmode.puml</td>
+<td class="success">T04.02-time-axis-unit-long.puml</td>
 <td class="path">testAllPumlFiles()[181][14]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.001s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">T09.04-colors-style-arithmetic.puml</td>
-<td class="path">testAllPumlFiles()[181][15]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
 <td>0.002s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T10.01-style-depth-arrow-boxless.puml</td>
+<td class="success">T04.03-time-axis-unit-manual.puml</td>
+<td class="path">testAllPumlFiles()[181][15]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T04.04-time-axis-unit-scale.puml</td>
 <td class="path">testAllPumlFiles()[181][16]</td>
 <td>1</td>
 <td>0</td>
@@ -154,17 +154,8 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T11.01-word-wrap.puml</td>
+<td class="success">T04.05-time-axis-unit.puml</td>
 <td class="path">testAllPumlFiles()[181][17]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.003s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">T12.01-arrows-alias-as.puml</td>
-<td class="path">testAllPumlFiles()[181][18]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -172,8 +163,8 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T12.02-arrows-alias-parentheses.puml</td>
-<td class="path">testAllPumlFiles()[181][19]</td>
+<td class="success">T05.01-unknown-time-label-break.puml</td>
+<td class="path">testAllPumlFiles()[181][18]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -181,7 +172,16 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T01.01-autowidth.puml</td>
+<td class="success">T05.02-time-label-offset.puml</td>
+<td class="path">testAllPumlFiles()[181][19]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T01.01-axis-break.puml</td>
 <td class="path">testAllPumlFiles()[181][1]</td>
 <td>1</td>
 <td>0</td>
@@ -190,34 +190,61 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T13.01-creole.puml</td>
+<td class="success">T05.03-unknown-time-label-message.puml</td>
 <td class="path">testAllPumlFiles()[181][20]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.003s</td>
+<td>0.001s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T14.01-text-title-single-child.puml</td>
+<td class="success">T05.04-unknown-time-label-state.puml</td>
 <td class="path">testAllPumlFiles()[181][21]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.002s</td>
+<td>0.001s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T14.02-text-boxless-root-left-children.puml</td>
+<td class="success">T06.01-analog-empty-range.puml</td>
 <td class="path">testAllPumlFiles()[181][22]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.002s</td>
+<td>0.001s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T02.01-pseudo-node-multiple.puml</td>
+<td class="success">T06.02-error-ticks-num-on-multiple-zero.puml</td>
+<td class="path">testAllPumlFiles()[181][23]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T06.03-error-ticks-every-zero.puml</td>
+<td class="path">testAllPumlFiles()[181][24]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">time-axis-unit-tab.puml</td>
+<td class="path">testAllPumlFiles()[181][25]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T02.01-clock-decimal-period-offset.puml</td>
 <td class="path">testAllPumlFiles()[181][2]</td>
 <td>1</td>
 <td>0</td>
@@ -226,8 +253,35 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T02.02-pseudo-node.puml</td>
+<td class="success">T02.02-clock-message-from-binary.puml</td>
 <td class="path">testAllPumlFiles()[181][3]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T02.03-clock-message-to-binary.puml</td>
+<td class="path">testAllPumlFiles()[181][4]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T03.01-simple-analog-alias-at-end.puml</td>
+<td class="path">testAllPumlFiles()[181][5]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T03.02-simple-analog-alias-near-name.puml</td>
+<td class="path">testAllPumlFiles()[181][6]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -235,43 +289,16 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T03.01-orgmode-syntax.puml</td>
-<td class="path">testAllPumlFiles()[181][4]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.003s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">T04.01-direction-left-right.puml</td>
-<td class="path">testAllPumlFiles()[181][5]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.003s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">T05.01-arithmetic-notation.puml</td>
-<td class="path">testAllPumlFiles()[181][6]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.002s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">T06.01-multilines.puml</td>
+<td class="success">T03.03-simple-analog-alias-ticks-every.puml</td>
 <td class="path">testAllPumlFiles()[181][7]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.002s</td>
+<td>0.001s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T07.01-boxless-arithmetic-several.puml</td>
+<td class="success">T03.04-simple-analog-alias.puml</td>
 <td class="path">testAllPumlFiles()[181][8]</td>
 <td>1</td>
 <td>0</td>
@@ -280,7 +307,7 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T07.02-boxless-arithmetic-all.puml</td>
+<td class="success">T03.05-simple-analog.puml</td>
 <td class="path">testAllPumlFiles()[181][9]</td>
 <td>1</td>
 <td>0</td>
@@ -301,7 +328,7 @@
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 9.3.1</a> at Dec 20, 2026, 10:25:57 AM</p>
+<a href="https://www.gradle.org">Gradle 9.3.1</a> at Dec 20, 2026, 11:35:51 AM</p>
 </div>
 </div>
 </body>

@@ -4788,8 +4788,8 @@
 
         <Package name="net.sourceforge.plantuml.chart.command">
             <Stats>
-                <TotalClasses>5</TotalClasses>
-                <ConcreteClasses>5</ConcreteClasses>
+                <TotalClasses>6</TotalClasses>
+                <ConcreteClasses>6</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
                 <Ca>1</Ca>
                 <Ce>8</Ce>
@@ -4803,6 +4803,9 @@
             </AbstractClasses>
 
             <ConcreteClasses>
+                <Class sourceFile="ChartNumber.java">
+                    net.sourceforge.plantuml.chart.command.ChartNumber
+                </Class>
                 <Class sourceFile="CommandChartAAxis.java">
                     net.sourceforge.plantuml.chart.command.CommandChartAAxis
                 </Class>
@@ -5339,14 +5342,14 @@
 
         <Package name="net.sourceforge.plantuml.command">
             <Stats>
-                <TotalClasses>30</TotalClasses>
-                <ConcreteClasses>26</ConcreteClasses>
+                <TotalClasses>29</TotalClasses>
+                <ConcreteClasses>25</ConcreteClasses>
                 <AbstractClasses>4</AbstractClasses>
                 <Ca>57</Ca>
                 <Ce>29</Ce>
-                <A>0.13</A>
+                <A>0.14</A>
                 <I>0.34</I>
-                <D>0.53</D>
+                <D>0.52</D>
                 <V>1</V>
             </Stats>
 
@@ -5413,9 +5416,6 @@
                 </Class>
                 <Class sourceFile="CommandRotate.java">
                     net.sourceforge.plantuml.command.CommandRotate
-                </Class>
-                <Class sourceFile="CommandScale.java">
-                    net.sourceforge.plantuml.command.CommandScale
                 </Class>
                 <Class sourceFile="CommandSkinParamJaws.java">
                     net.sourceforge.plantuml.command.CommandSkinParamJaws
@@ -7862,11 +7862,11 @@
 
         <Package name="net.sourceforge.plantuml.gantt.command">
             <Stats>
-                <TotalClasses>13</TotalClasses>
-                <ConcreteClasses>13</ConcreteClasses>
+                <TotalClasses>12</TotalClasses>
+                <ConcreteClasses>12</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
                 <Ca>1</Ca>
-                <Ce>16</Ce>
+                <Ce>15</Ce>
                 <A>0</A>
                 <I>0.94</I>
                 <D>0.06</D>
@@ -7904,9 +7904,6 @@
                 <Class sourceFile="CommandLanguage.java">
                     net.sourceforge.plantuml.gantt.command.CommandLanguage
                 </Class>
-                <Class sourceFile="CommandPrintScale.java">
-                    net.sourceforge.plantuml.gantt.command.CommandPrintScale
-                </Class>
                 <Class sourceFile="CommandSeparator.java">
                     net.sourceforge.plantuml.gantt.command.CommandSeparator
                 </Class>
@@ -7928,7 +7925,6 @@
                 <Package>net.sourceforge.plantuml.descdiagram.command</Package>
                 <Package>net.sourceforge.plantuml.gantt</Package>
                 <Package>net.sourceforge.plantuml.gantt.core</Package>
-                <Package>net.sourceforge.plantuml.gantt.draw</Package>
                 <Package>net.sourceforge.plantuml.gantt.lang</Package>
                 <Package>net.sourceforge.plantuml.gantt.ulang</Package>
                 <Package>net.sourceforge.plantuml.regex</Package>
@@ -8106,11 +8102,11 @@
                 <TotalClasses>9</TotalClasses>
                 <ConcreteClasses>7</ConcreteClasses>
                 <AbstractClasses>2</AbstractClasses>
-                <Ca>4</Ca>
+                <Ca>3</Ca>
                 <Ce>26</Ce>
                 <A>0.22</A>
-                <I>0.87</I>
-                <D>0.09</D>
+                <I>0.9</I>
+                <D>0.12</D>
                 <V>1</V>
             </Stats>
 
@@ -8178,7 +8174,6 @@
 
             <UsedBy>
                 <Package>net.sourceforge.plantuml.gantt</Package>
-                <Package>net.sourceforge.plantuml.gantt.command</Package>
                 <Package>net.sourceforge.plantuml.gantt.core</Package>
                 <Package>net.sourceforge.plantuml.gantt.data</Package>
             </UsedBy>
@@ -8259,8 +8254,8 @@
 
         <Package name="net.sourceforge.plantuml.gantt.lang">
             <Stats>
-                <TotalClasses>84</TotalClasses>
-                <ConcreteClasses>81</ConcreteClasses>
+                <TotalClasses>80</TotalClasses>
+                <ConcreteClasses>77</ConcreteClasses>
                 <AbstractClasses>3</AbstractClasses>
                 <Ca>4</Ca>
                 <Ce>17</Ce>
@@ -8295,12 +8290,6 @@
                 <Class sourceFile="ComplementClose.java">
                     net.sourceforge.plantuml.gantt.lang.ComplementClose
                 </Class>
-                <Class sourceFile="ComplementCompleted.java">
-                    net.sourceforge.plantuml.gantt.lang.ComplementCompleted
-                </Class>
-                <Class sourceFile="ComplementDate.java">
-                    net.sourceforge.plantuml.gantt.lang.ComplementDate
-                </Class>
                 <Class sourceFile="ComplementDate.java">
                     net.sourceforge.plantuml.gantt.lang.ComplementDate$Type
                 </Class>
@@ -8325,9 +8314,6 @@
                 <Class sourceFile="ComplementInColorsFromTo.java">
                     net.sourceforge.plantuml.gantt.lang.ComplementInColorsFromTo
                 </Class>
-                <Class sourceFile="ComplementIntervals.java">
-                    net.sourceforge.plantuml.gantt.lang.ComplementIntervals
-                </Class>
                 <Class sourceFile="ComplementIntervalsSmart.java">
                     net.sourceforge.plantuml.gantt.lang.ComplementIntervalsSmart
                 </Class>
@@ -8351,9 +8337,6 @@
                 </Class>
                 <Class sourceFile="PairOfSomething.java">
                     net.sourceforge.plantuml.gantt.lang.PairOfSomething
-                </Class>
-                <Class sourceFile="SubjectDayAsDate.java">
-                    net.sourceforge.plantuml.gantt.lang.SubjectDayAsDate
                 </Class>
                 <Class sourceFile="SubjectDayAsDate.java">
                     net.sourceforge.plantuml.gantt.lang.SubjectDayAsDate$1
@@ -10182,9 +10165,9 @@
                 <ConcreteClasses>17</ConcreteClasses>
                 <AbstractClasses>2</AbstractClasses>
                 <Ca>1</Ca>
-                <Ce>14</Ce>
+                <Ce>15</Ce>
                 <A>0.11</A>
-                <I>0.93</I>
+                <I>0.94</I>
                 <D>0.04</D>
                 <V>1</V>
             </Stats>
@@ -10267,6 +10250,7 @@
                 <Package>net.sourceforge.plantuml.teavm</Package>
                 <Package>net.sourceforge.plantuml.text</Package>
                 <Package>net.sourceforge.plantuml.url</Package>
+                <Package>net.sourceforge.plantuml.utils</Package>
             </DependsUpon>
 
             <UsedBy>
@@ -12116,11 +12100,11 @@
                 <TotalClasses>2</TotalClasses>
                 <ConcreteClasses>2</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
-                <Ca>23</Ca>
+                <Ca>21</Ca>
                 <Ce>4</Ce>
                 <A>0</A>
-                <I>0.15</I>
-                <D>0.85</D>
+                <I>0.16</I>
+                <D>0.84</D>
                 <V>1</V>
             </Stats>
 
@@ -12153,14 +12137,12 @@
                 <Package>net.sourceforge.plantuml.klimt.drawing.eps</Package>
                 <Package>net.sourceforge.plantuml.klimt.drawing.g2d</Package>
                 <Package>net.sourceforge.plantuml.klimt.sprite</Package>
-                <Package>net.sourceforge.plantuml.math</Package>
                 <Package>net.sourceforge.plantuml.real</Package>
                 <Package>net.sourceforge.plantuml.security</Package>
                 <Package>net.sourceforge.plantuml.security.authentication.oauth</Package>
                 <Package>net.sourceforge.plantuml.swing</Package>
                 <Package>net.sourceforge.plantuml.tim</Package>
                 <Package>net.sourceforge.plantuml.tim.builtin</Package>
-                <Package>net.sourceforge.plantuml.timingdiagram</Package>
                 <Package>net.sourceforge.plantuml.utils</Package>
                 <Package>net.sourceforge.plantuml.vizjs</Package>
                 <Package>net.sourceforge.plantuml.windowsdot</Package>
@@ -12263,12 +12245,12 @@
                 <Package>net.sourceforge.plantuml.klimt.font</Package>
                 <Package>net.sourceforge.plantuml.klimt.geom</Package>
                 <Package>net.sourceforge.plantuml.klimt.shape</Package>
-                <Package>net.sourceforge.plantuml.log</Package>
                 <Package>net.sourceforge.plantuml.preproc</Package>
                 <Package>net.sourceforge.plantuml.teavm</Package>
                 <Package>net.sourceforge.plantuml.teavm.c</Package>
                 <Package>net.sourceforge.plantuml.teavm.js</Package>
                 <Package>net.sourceforge.plantuml.teavm.js.browser</Package>
+                <Package>net.sourceforge.plantuml.utils</Package>
                 <Package>org.scilab.forge.jlatexmath</Package>
             </DependsUpon>
 
@@ -12541,10 +12523,10 @@
                 <ConcreteClasses>4</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
                 <Ca>3</Ca>
-                <Ce>6</Ce>
+                <Ce>7</Ce>
                 <A>0</A>
-                <I>0.67</I>
-                <D>0.33</D>
+                <I>0.7</I>
+                <D>0.3</D>
                 <V>1</V>
             </Stats>
 
@@ -12573,6 +12555,7 @@
                 <Package>net.sourceforge.plantuml.klimt.awt</Package>
                 <Package>net.sourceforge.plantuml.klimt.color</Package>
                 <Package>net.sourceforge.plantuml.ngdot.model</Package>
+                <Package>net.sourceforge.plantuml.utils</Package>
             </DependsUpon>
 
             <UsedBy>
@@ -13666,7 +13649,7 @@
                 <ConcreteClasses>4</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
                 <Ca>0</Ca>
-                <Ce>4</Ce>
+                <Ce>5</Ce>
                 <A>0</A>
                 <I>1</I>
                 <D>0</D>
@@ -13696,6 +13679,7 @@
                 <Package>java.lang</Package>
                 <Package>java.util</Package>
                 <Package>net.sourceforge.plantuml.json</Package>
+                <Package>net.sourceforge.plantuml.utils</Package>
             </DependsUpon>
 
             <UsedBy>
@@ -15193,8 +15177,8 @@
 
         <Package name="net.sourceforge.plantuml.sequencediagram.command">
             <Stats>
-                <TotalClasses>28</TotalClasses>
-                <ConcreteClasses>27</ConcreteClasses>
+                <TotalClasses>27</TotalClasses>
+                <ConcreteClasses>26</ConcreteClasses>
                 <AbstractClasses>1</AbstractClasses>
                 <Ca>3</Ca>
                 <Ce>18</Ce>
@@ -15255,9 +15239,6 @@
                 </Class>
                 <Class sourceFile="CommandGrouping.java">
                     net.sourceforge.plantuml.sequencediagram.command.CommandGrouping
-                </Class>
-                <Class sourceFile="CommandHSpace.java">
-                    net.sourceforge.plantuml.sequencediagram.command.CommandHSpace
                 </Class>
                 <Class sourceFile="CommandHideUnlinked.java">
                     net.sourceforge.plantuml.sequencediagram.command.CommandHideUnlinked
@@ -16569,10 +16550,10 @@
                 <ConcreteClasses>3</ConcreteClasses>
                 <AbstractClasses>1</AbstractClasses>
                 <Ca>29</Ca>
-                <Ce>6</Ce>
+                <Ce>7</Ce>
                 <A>0.25</A>
-                <I>0.17</I>
-                <D>0.58</D>
+                <I>0.19</I>
+                <D>0.56</D>
                 <V>1</V>
             </Stats>
 
@@ -16601,6 +16582,7 @@
                 <Package>net.sourceforge.plantuml.klimt.font</Package>
                 <Package>net.sourceforge.plantuml.klimt.geom</Package>
                 <Package>net.sourceforge.plantuml.style</Package>
+                <Package>net.sourceforge.plantuml.utils</Package>
             </DependsUpon>
 
             <UsedBy>
@@ -16642,10 +16624,10 @@
                 <ConcreteClasses>3</ConcreteClasses>
                 <AbstractClasses>1</AbstractClasses>
                 <Ca>1</Ca>
-                <Ce>8</Ce>
+                <Ce>9</Ce>
                 <A>0.25</A>
-                <I>0.89</I>
-                <D>0.14</D>
+                <I>0.9</I>
+                <D>0.15</D>
                 <V>1</V>
             </Stats>
 
@@ -16676,6 +16658,7 @@
                 <Package>net.sourceforge.plantuml.klimt.shape</Package>
                 <Package>net.sourceforge.plantuml.preproc</Package>
                 <Package>net.sourceforge.plantuml.regex</Package>
+                <Package>net.sourceforge.plantuml.utils</Package>
             </DependsUpon>
 
             <UsedBy>
@@ -18415,9 +18398,9 @@
                 <ConcreteClasses>67</ConcreteClasses>
                 <AbstractClasses>1</AbstractClasses>
                 <Ca>1</Ca>
-                <Ce>14</Ce>
+                <Ce>15</Ce>
                 <A>0.01</A>
-                <I>0.93</I>
+                <I>0.94</I>
                 <D>0.05</D>
                 <V>1</V>
             </Stats>
@@ -18646,6 +18629,7 @@
                 <Package>net.sourceforge.plantuml.theme</Package>
                 <Package>net.sourceforge.plantuml.tim</Package>
                 <Package>net.sourceforge.plantuml.tim.expression</Package>
+                <Package>net.sourceforge.plantuml.utils</Package>
                 <Package>net.sourceforge.plantuml.version</Package>
             </DependsUpon>
 
@@ -18827,9 +18811,9 @@
                 <ConcreteClasses>24</ConcreteClasses>
                 <AbstractClasses>5</AbstractClasses>
                 <Ca>3</Ca>
-                <Ce>26</Ce>
+                <Ce>25</Ce>
                 <A>0.17</A>
-                <I>0.9</I>
+                <I>0.89</I>
                 <D>0.07</D>
                 <V>1</V>
             </Stats>
@@ -18943,7 +18927,6 @@
                 <Package>net.sourceforge.plantuml.klimt.font</Package>
                 <Package>net.sourceforge.plantuml.klimt.geom</Package>
                 <Package>net.sourceforge.plantuml.klimt.shape</Package>
-                <Package>net.sourceforge.plantuml.log</Package>
                 <Package>net.sourceforge.plantuml.nio</Package>
                 <Package>net.sourceforge.plantuml.preproc</Package>
                 <Package>net.sourceforge.plantuml.skin</Package>
@@ -19216,14 +19199,14 @@
 
         <Package name="net.sourceforge.plantuml.utils">
             <Stats>
-                <TotalClasses>21</TotalClasses>
-                <ConcreteClasses>16</ConcreteClasses>
+                <TotalClasses>22</TotalClasses>
+                <ConcreteClasses>17</ConcreteClasses>
                 <AbstractClasses>5</AbstractClasses>
-                <Ca>92</Ca>
+                <Ca>99</Ca>
                 <Ce>20</Ce>
-                <A>0.24</A>
-                <I>0.18</I>
-                <D>0.58</D>
+                <A>0.23</A>
+                <I>0.17</I>
+                <D>0.6</D>
                 <V>1</V>
             </Stats>
 
@@ -19275,6 +19258,9 @@
                 </Class>
                 <Class sourceFile="MyCollections.java">
                     net.sourceforge.plantuml.utils.MyCollections
+                </Class>
+                <Class sourceFile="NumberParser.java">
+                    net.sourceforge.plantuml.utils.NumberParser
                 </Class>
                 <Class sourceFile="ObjectUtils.java">
                     net.sourceforge.plantuml.utils.ObjectUtils
@@ -19369,18 +19355,22 @@
                 <Package>net.sourceforge.plantuml.klimt.color</Package>
                 <Package>net.sourceforge.plantuml.klimt.compress</Package>
                 <Package>net.sourceforge.plantuml.klimt.creole</Package>
+                <Package>net.sourceforge.plantuml.klimt.creole.command</Package>
                 <Package>net.sourceforge.plantuml.klimt.creole.legacy</Package>
                 <Package>net.sourceforge.plantuml.klimt.drawing</Package>
                 <Package>net.sourceforge.plantuml.klimt.drawing.g2d</Package>
                 <Package>net.sourceforge.plantuml.klimt.drawing.tikz</Package>
                 <Package>net.sourceforge.plantuml.klimt.shape</Package>
                 <Package>net.sourceforge.plantuml.klimt.sprite</Package>
+                <Package>net.sourceforge.plantuml.math</Package>
                 <Package>net.sourceforge.plantuml.mda</Package>
                 <Package>net.sourceforge.plantuml.mindmap</Package>
+                <Package>net.sourceforge.plantuml.ngdot.attr</Package>
                 <Package>net.sourceforge.plantuml.nwdiag</Package>
                 <Package>net.sourceforge.plantuml.nwdiag.next</Package>
                 <Package>net.sourceforge.plantuml.objectdiagram</Package>
                 <Package>net.sourceforge.plantuml.packetdiag.command</Package>
+                <Package>net.sourceforge.plantuml.picoweb</Package>
                 <Package>net.sourceforge.plantuml.plasma</Package>
                 <Package>net.sourceforge.plantuml.posimo</Package>
                 <Package>net.sourceforge.plantuml.preproc</Package>
@@ -19398,11 +19388,14 @@
                 <Package>net.sourceforge.plantuml.stats</Package>
                 <Package>net.sourceforge.plantuml.stereo</Package>
                 <Package>net.sourceforge.plantuml.style</Package>
+                <Package>net.sourceforge.plantuml.style.value</Package>
+                <Package>net.sourceforge.plantuml.sudoku</Package>
                 <Package>net.sourceforge.plantuml.svek</Package>
                 <Package>net.sourceforge.plantuml.svek.image</Package>
                 <Package>net.sourceforge.plantuml.swing</Package>
                 <Package>net.sourceforge.plantuml.syntax</Package>
                 <Package>net.sourceforge.plantuml.tim</Package>
+                <Package>net.sourceforge.plantuml.tim.builtin</Package>
                 <Package>net.sourceforge.plantuml.tim.iterator</Package>
                 <Package>net.sourceforge.plantuml.timingdiagram</Package>
                 <Package>net.sourceforge.plantuml.timingdiagram.command</Package>
@@ -22277,17 +22270,25 @@
     <Cycles>
         <Package Name="com.plantuml.ubrex">
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="com.plantuml.ubrex.builder">
             <Package>com.plantuml.ubrex</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="gen.lib.cdt">
@@ -22344,134 +22345,152 @@
         </Package>
 
         <Package Name="net.atmp">
+            <Package>net.sourceforge.plantuml.klimt</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
             <Package>net.sourceforge.plantuml.abel</Package>
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml">
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.abel">
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.activitydiagram">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.activitydiagram.command">
-            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>com.plantuml.ubrex</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
             <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.activitydiagram3">
+            <Package>net.sourceforge.plantuml.decoration</Package>
+            <Package>net.sourceforge.plantuml.klimt.color</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.activitydiagram3.command">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.activitydiagram3.ftile">
-            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
             <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.activitydiagram3.ftile.vcompact">
-            <Package>net.sourceforge.plantuml.decoration</Package>
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.activitydiagram3.ftile.vcompact.cond">
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.activitydiagram3.ftile.vertical">
+            <Package>net.sourceforge.plantuml.activitydiagram3.ftile</Package>
+            <Package>net.sourceforge.plantuml.klimt</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.activitydiagram3.gtile">
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.style</Package>
+            <Package>net.sourceforge.plantuml.style.parser</Package>
+            <Package>net.sourceforge.plantuml.style</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.ant">
             <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.api">
-            <Package>net.sourceforge.plantuml.url</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.api.mda.option2">
             <Package>net.sourceforge.plantuml.mda</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
             <Package>net.sourceforge.plantuml.abel</Package>
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.api.v2">
             <Package>net.sourceforge.plantuml.preproc</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.argon2">
@@ -22492,247 +22511,236 @@
 
         <Package Name="net.sourceforge.plantuml.asciiart">
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.asciiverse">
-            <Package>net.sourceforge.plantuml.asciiart</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.board">
-            <Package>net.sourceforge.plantuml.style</Package>
-            <Package>net.sourceforge.plantuml.style.parser</Package>
-            <Package>net.sourceforge.plantuml.style</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.bpm">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.braille">
             <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.chart">
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.chart.command">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.chart.txt">
             <Package>net.sourceforge.plantuml.abel</Package>
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.cheneer">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.cheneer.command">
             <Package>net.sourceforge.plantuml.regex</Package>
             <Package>net.sourceforge.plantuml.jaws</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.classdiagram">
-            <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.classdiagram.command">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.cli">
             <Package>net.sourceforge.plantuml.teavm.c</Package>
             <Package>net.sourceforge.plantuml.klimt.drawing.raster</Package>
             <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.code">
             <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.command">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.command.note">
             <Package>net.sourceforge.plantuml.command</Package>
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.command.note.sequence">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.core">
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.crash">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.cruise">
-            <Package>net.sourceforge.plantuml.svek</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.cucadiagram">
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+        </Package>
+
+        <Package Name="net.sourceforge.plantuml.decoration">
+            <Package>net.sourceforge.plantuml.klimt.color</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+        </Package>
+
+        <Package Name="net.sourceforge.plantuml.decoration.symbol">
             <Package>net.sourceforge.plantuml.style</Package>
             <Package>net.sourceforge.plantuml.style.parser</Package>
             <Package>net.sourceforge.plantuml.style</Package>
         </Package>
 
-        <Package Name="net.sourceforge.plantuml.decoration">
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-        </Package>
-
-        <Package Name="net.sourceforge.plantuml.decoration.symbol">
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
-        </Package>
-
         <Package Name="net.sourceforge.plantuml.dedication">
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.definition">
-            <Package>net.sourceforge.plantuml.klimt.sprite</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.descdiagram">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.descdiagram.command">
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.directdot">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.ditaa">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.donors">
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.dot">
@@ -22740,97 +22748,98 @@
             <Package>net.sourceforge.plantuml.teavm.c</Package>
             <Package>net.sourceforge.plantuml.klimt.drawing.raster</Package>
             <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.ebnf">
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.eggs">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.elk">
+            <Package>net.sourceforge.plantuml.klimt</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.emoji">
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.error">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.error.messages">
-            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
             <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.explain">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.filesdiagram">
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.flowdiagram">
-            <Package>net.sourceforge.plantuml.golem</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.font">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.gantt">
-            <Package>net.sourceforge.plantuml.gantt.core</Package>
             <Package>net.sourceforge.plantuml.style</Package>
             <Package>net.sourceforge.plantuml.style.parser</Package>
             <Package>net.sourceforge.plantuml.style</Package>
@@ -22838,456 +22847,515 @@
 
         <Package Name="net.sourceforge.plantuml.gantt.command">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.gantt.core">
-            <Package>net.sourceforge.plantuml.style</Package>
-            <Package>net.sourceforge.plantuml.style.parser</Package>
-            <Package>net.sourceforge.plantuml.style</Package>
+            <Package>net.sourceforge.plantuml.gantt.draw</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.gantt.data">
-            <Package>net.sourceforge.plantuml.gantt.core</Package>
-            <Package>net.sourceforge.plantuml.style</Package>
-            <Package>net.sourceforge.plantuml.style.parser</Package>
-            <Package>net.sourceforge.plantuml.style</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.gantt.draw">
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.gantt.draw.header">
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.gantt.lang">
             <Package>net.sourceforge.plantuml.gantt.core</Package>
-            <Package>net.sourceforge.plantuml.style</Package>
-            <Package>net.sourceforge.plantuml.style.parser</Package>
-            <Package>net.sourceforge.plantuml.style</Package>
+            <Package>net.sourceforge.plantuml.gantt.draw</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.gantt.ngm">
             <Package>net.sourceforge.plantuml.gantt.ngm.math</Package>
-            <Package>net.sourceforge.plantuml.gantt.core</Package>
-            <Package>net.sourceforge.plantuml.style</Package>
-            <Package>net.sourceforge.plantuml.style.parser</Package>
-            <Package>net.sourceforge.plantuml.style</Package>
+            <Package>net.sourceforge.plantuml.gantt.ngm</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.gantt.ngm.math">
-            <Package>net.sourceforge.plantuml.gantt.core</Package>
-            <Package>net.sourceforge.plantuml.style</Package>
-            <Package>net.sourceforge.plantuml.style.parser</Package>
-            <Package>net.sourceforge.plantuml.style</Package>
+            <Package>net.sourceforge.plantuml.gantt.ngm</Package>
+            <Package>net.sourceforge.plantuml.gantt.ngm.math</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.gantt.solver">
             <Package>net.sourceforge.plantuml.gantt.core</Package>
-            <Package>net.sourceforge.plantuml.style</Package>
-            <Package>net.sourceforge.plantuml.style.parser</Package>
-            <Package>net.sourceforge.plantuml.style</Package>
+            <Package>net.sourceforge.plantuml.gantt.draw</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.gantt.timescale">
-            <Package>net.sourceforge.plantuml.gantt</Package>
             <Package>net.sourceforge.plantuml.gantt.core</Package>
-            <Package>net.sourceforge.plantuml.style</Package>
-            <Package>net.sourceforge.plantuml.style.parser</Package>
-            <Package>net.sourceforge.plantuml.style</Package>
+            <Package>net.sourceforge.plantuml.gantt.draw</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.gitlog">
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.golem">
-            <Package>net.sourceforge.plantuml</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.graphml">
-            <Package>net.sourceforge.plantuml.descdiagram</Package>
-            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
             <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.hcl">
-            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
             <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.help">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.jaws">
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.jcckit">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.json">
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.jsondiagram">
-            <Package>net.sourceforge.plantuml.klimt</Package>
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>h</Package>
+            <Package>smetana.core</Package>
+            <Package>h</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt">
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.color">
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.compress">
+            <Package>net.sourceforge.plantuml.klimt</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.creole">
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.creole.atom">
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.creole.command">
             <Package>net.sourceforge.plantuml.klimt.creole.legacy</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.creole.legacy">
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.drawing">
-            <Package>net.sourceforge.plantuml.klimt</Package>
             <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.drawing.debug">
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.drawing.eps">
             <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.drawing.font">
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.drawing.g2d">
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.klimt.color</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.drawing.hand">
             <Package>net.sourceforge.plantuml.klimt</Package>
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.drawing.html5">
+            <Package>net.sourceforge.plantuml.klimt.color</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.drawing.raster">
             <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.drawing.svg">
             <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.drawing.tikz">
-            <Package>net.sourceforge.plantuml.klimt.creole.legacy</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.drawing.txt">
             <Package>net.sourceforge.plantuml.klimt</Package>
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.drawing.visio">
             <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.font">
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.geom">
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.klimt</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.shape">
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.klimt.sprite">
+            <Package>net.sourceforge.plantuml.klimt.color</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.math">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.mcp">
             <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.mda">
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
             <Package>net.sourceforge.plantuml.abel</Package>
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.mindmap">
-            <Package>net.sourceforge.plantuml.preproc</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.mindmap.txt">
             <Package>net.sourceforge.plantuml.asciiverse</Package>
-            <Package>net.sourceforge.plantuml.asciiart</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.ngdot">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.ngdot.attr">
             <Package>net.sourceforge.plantuml.klimt</Package>
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.ngdot.draw">
-            <Package>net.sourceforge.plantuml.ngdot.layout</Package>
             <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.klimt</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.ngdot.html">
-            <Package>net.sourceforge.plantuml.ngdot.attr</Package>
-            <Package>net.sourceforge.plantuml.klimt</Package>
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.ngdot.layout">
             <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.klimt</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.nwdiag">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.nwdiag.core">
             <Package>net.sourceforge.plantuml.jaws</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.nwdiag.geometry">
             <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.klimt</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.nwdiag.next">
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.nwdiag.pixel">
-            <Package>net.sourceforge.plantuml.klimt</Package>
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.nwdiag.txt">
             <Package>net.sourceforge.plantuml.skin</Package>
-            <Package>net.sourceforge.plantuml.klimt</Package>
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.objectdiagram">
@@ -23297,224 +23365,266 @@
         </Package>
 
         <Package Name="net.sourceforge.plantuml.openiconic">
-            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>com.plantuml.ubrex</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
             <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.openpdf">
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.packetdiag">
-            <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.packetdiag.command">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.picoweb">
-            <Package>net.sourceforge.plantuml.json</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.plasma">
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.png">
-            <Package>net.sourceforge.plantuml.klimt</Package>
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.posimo">
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
             <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.klimt</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.preproc">
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.preproc2">
             <Package>net.sourceforge.plantuml.preproc</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.regex">
             <Package>net.sourceforge.plantuml.jaws</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.regexdiagram">
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.salt">
-            <Package>net.sourceforge.plantuml.salt.element</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.salt.element">
+            <Package>net.sourceforge.plantuml.salt</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.salt.factory">
             <Package>net.sourceforge.plantuml.salt</Package>
-            <Package>net.sourceforge.plantuml.salt.element</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.sdot">
-            <Package>h</Package>
-            <Package>smetana.core</Package>
-            <Package>h</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.security">
             <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.security.authentication.oauth">
             <Package>net.sourceforge.plantuml.security</Package>
             <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.sequencediagram">
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.sequencediagram.command">
-            <Package>net.sourceforge.plantuml.sequencediagram</Package>
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
+            <Package>net.sourceforge.plantuml.url</Package>
+            <Package>com.plantuml.ubrex</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.sequencediagram.graphic">
-            <Package>net.sourceforge.plantuml.asciiverse</Package>
-            <Package>net.sourceforge.plantuml.asciiart</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.sequencediagram.teoz">
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.skin">
-            <Package>net.sourceforge.plantuml.klimt</Package>
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.skin.rose">
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.statediagram">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.statediagram.command">
-            <Package>net.sourceforge.plantuml.descdiagram.command</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.stats">
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.stereo">
+            <Package>com.plantuml.ubrex.builder</Package>
+            <Package>com.plantuml.ubrex</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.style">
@@ -23529,47 +23639,52 @@
 
         <Package Name="net.sourceforge.plantuml.style.value">
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.sudoku">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.svek">
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.svek.extremity">
-            <Package>net.sourceforge.plantuml.klimt.color</Package>
+            <Package>net.sourceforge.plantuml.klimt</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.svek.image">
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.svg.parser">
+            <Package>net.sourceforge.plantuml.klimt.color</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.swing">
@@ -23577,75 +23692,103 @@
             <Package>net.sourceforge.plantuml.teavm.c</Package>
             <Package>net.sourceforge.plantuml.klimt.drawing.raster</Package>
             <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.syntax">
             <Package>net.sourceforge.plantuml.core</Package>
-            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.teavm.c">
             <Package>net.sourceforge.plantuml.klimt.drawing.raster</Package>
             <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.teavm.js">
+            <Package>net.sourceforge.plantuml.klimt.color</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.teavm.js.browser">
             <Package>net.sourceforge.plantuml.teavm.js</Package>
+            <Package>net.sourceforge.plantuml.klimt.color</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.teavm.js.headless">
             <Package>net.sourceforge.plantuml.teavm.js.browser</Package>
             <Package>net.sourceforge.plantuml.teavm.js</Package>
+            <Package>net.sourceforge.plantuml.klimt.color</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.text">
             <Package>net.sourceforge.plantuml.regex</Package>
             <Package>net.sourceforge.plantuml.jaws</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.theme">
             <Package>net.sourceforge.plantuml.preproc</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.tim">
+            <Package>net.sourceforge.plantuml.tim.builtin</Package>
             <Package>net.sourceforge.plantuml.text</Package>
             <Package>net.sourceforge.plantuml.regex</Package>
             <Package>net.sourceforge.plantuml.jaws</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.tim.builtin">
@@ -23653,16 +23796,29 @@
             <Package>net.sourceforge.plantuml.regex</Package>
             <Package>net.sourceforge.plantuml.jaws</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.tim.expression">
             <Package>net.sourceforge.plantuml.tim</Package>
+            <Package>net.sourceforge.plantuml.tim.builtin</Package>
             <Package>net.sourceforge.plantuml.text</Package>
             <Package>net.sourceforge.plantuml.regex</Package>
             <Package>net.sourceforge.plantuml.jaws</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.tim.iterator">
@@ -23670,51 +23826,65 @@
             <Package>net.sourceforge.plantuml.regex</Package>
             <Package>net.sourceforge.plantuml.jaws</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.timingdiagram">
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.style</Package>
+            <Package>net.sourceforge.plantuml.style.parser</Package>
+            <Package>net.sourceforge.plantuml.style</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.timingdiagram.command">
-            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.color</Package>
             <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.timingdiagram.graphic">
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.url">
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
+            <Package>com.plantuml.ubrex</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.utils">
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.version">
-            <Package>net.sourceforge.plantuml.text</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.vizjs">
@@ -23723,63 +23893,84 @@
             <Package>net.sourceforge.plantuml.teavm.c</Package>
             <Package>net.sourceforge.plantuml.klimt.drawing.raster</Package>
             <Package>net.sourceforge.plantuml.klimt.color</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.wbs">
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
-        </Package>
-
-        <Package Name="net.sourceforge.plantuml.wbs.txt">
             <Package>net.sourceforge.plantuml.style</Package>
             <Package>net.sourceforge.plantuml.style.parser</Package>
             <Package>net.sourceforge.plantuml.style</Package>
         </Package>
 
+        <Package Name="net.sourceforge.plantuml.wbs.txt">
+            <Package>net.sourceforge.plantuml.asciiverse</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+        </Package>
+
         <Package Name="net.sourceforge.plantuml.wire">
+            <Package>net.sourceforge.plantuml.klimt</Package>
+            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.xmi">
-            <Package>net.sourceforge.plantuml.descdiagram</Package>
-            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.decoration</Package>
+            <Package>net.sourceforge.plantuml.klimt.color</Package>
             <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
             <Package>net.sourceforge.plantuml.klimt.font</Package>
-            <Package>net.sourceforge.plantuml.klimt.geom</Package>
-            <Package>net.sourceforge.plantuml.klimt.shape</Package>
-            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.xmlsc">
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.yaml">
-            <Package>net.sourceforge.plantuml.stereo</Package>
+            <Package>net.sourceforge.plantuml.preproc</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="net.sourceforge.plantuml.yaml.parser">
             <Package>net.sourceforge.plantuml.json</Package>
             <Package>net.sourceforge.plantuml.utils</Package>
-            <Package>net.sourceforge.plantuml.regex</Package>
-            <Package>net.sourceforge.plantuml.jaws</Package>
-            <Package>net.sourceforge.plantuml.utils</Package>
+            <Package>net.sourceforge.plantuml.security</Package>
+            <Package>net.sourceforge.plantuml</Package>
+            <Package>net.sourceforge.plantuml.abel</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
+            <Package>net.sourceforge.plantuml.klimt.creole</Package>
+            <Package>net.sourceforge.plantuml.klimt.font</Package>
+            <Package>net.sourceforge.plantuml.core</Package>
         </Package>
 
         <Package Name="org.openpdf.text">
@@ -23799,25 +23990,25 @@
         </Package>
 
         <Package Name="org.scilab.forge.jlatexmath">
-            <Package>org.scilab.forge.jlatexmath.greek</Package>
+            <Package>org.scilab.forge.jlatexmath.dynamic</Package>
             <Package>org.scilab.forge.jlatexmath</Package>
         </Package>
 
         <Package Name="org.scilab.forge.jlatexmath.cyrillic">
             <Package>org.scilab.forge.jlatexmath</Package>
-            <Package>org.scilab.forge.jlatexmath.greek</Package>
+            <Package>org.scilab.forge.jlatexmath.dynamic</Package>
             <Package>org.scilab.forge.jlatexmath</Package>
         </Package>
 
         <Package Name="org.scilab.forge.jlatexmath.dynamic">
             <Package>org.scilab.forge.jlatexmath</Package>
-            <Package>org.scilab.forge.jlatexmath.greek</Package>
-            <Package>org.scilab.forge.jlatexmath</Package>
+            <Package>org.scilab.forge.jlatexmath.dynamic</Package>
         </Package>
 
         <Package Name="org.scilab.forge.jlatexmath.greek">
             <Package>org.scilab.forge.jlatexmath</Package>
-            <Package>org.scilab.forge.jlatexmath.greek</Package>
+            <Package>org.scilab.forge.jlatexmath.dynamic</Package>
+            <Package>org.scilab.forge.jlatexmath</Package>
         </Package>
 
         <Package Name="org.stathissideris.ascii2image.core">

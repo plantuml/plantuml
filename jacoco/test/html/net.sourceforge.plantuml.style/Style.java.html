@@ -63,6 +63,7 @@ import net.sourceforge.plantuml.style.value.Value;
 import net.sourceforge.plantuml.style.value.ValueColor;
 import net.sourceforge.plantuml.style.value.ValueImpl;
 import net.sourceforge.plantuml.style.value.ValueNull;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class Style {
 
@@ -71,84 +72,84 @@ public class Style {
 	private final Map&lt;PName, Value&gt; map;
 	private final StyleQuery query;
 
-<span class="fc" id="L74">	public Style(StyleQuery query, Map&lt;PName, Value&gt; map) {</span>
-<span class="fc" id="L75">		this.map = map;</span>
-<span class="fc" id="L76">		this.query = query;</span>
-<span class="fc" id="L77">	}</span>
+<span class="fc" id="L75">	public Style(StyleQuery query, Map&lt;PName, Value&gt; map) {</span>
+<span class="fc" id="L76">		this.map = map;</span>
+<span class="fc" id="L77">		this.query = query;</span>
+<span class="fc" id="L78">	}</span>
 
 	public Style withAncestorRank(int rank) {
-<span class="pc bpc" id="L80" title="1 of 2 branches missed.">		if (query.getLevelConstraint().isStar() == false)</span>
-<span class="nc" id="L81">			throw new UnsupportedOperationException();</span>
+<span class="pc bpc" id="L81" title="1 of 2 branches missed.">		if (query.getLevelConstraint().isStar() == false)</span>
+<span class="nc" id="L82">			throw new UnsupportedOperationException();</span>
 
-<span class="fc" id="L83">		final EnumMap&lt;PName, Value&gt; copy = new EnumMap&lt;PName, Value&gt;(PName.class);</span>
-<span class="fc bfc" id="L84" title="All 2 branches covered.">		for (Entry&lt;PName, Value&gt; ent : this.map.entrySet())</span>
-<span class="fc" id="L85">			copy.put(ent.getKey(), ((ValueImpl) ent.getValue()).withAncestorRank(rank));</span>
+<span class="fc" id="L84">		final EnumMap&lt;PName, Value&gt; copy = new EnumMap&lt;PName, Value&gt;(PName.class);</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">		for (Entry&lt;PName, Value&gt; ent : this.map.entrySet())</span>
+<span class="fc" id="L86">			copy.put(ent.getKey(), ((ValueImpl) ent.getValue()).withAncestorRank(rank));</span>
 
-<span class="fc" id="L87">		return new Style(this.query, copy);</span>
+<span class="fc" id="L88">		return new Style(this.query, copy);</span>
 
 	}
 
 	public void printMe() {
-<span class="nc bnc" id="L92" title="All 2 branches missed.">		if (map.size() == 0)</span>
-<span class="nc" id="L93">			return;</span>
+<span class="nc bnc" id="L93" title="All 2 branches missed.">		if (map.size() == 0)</span>
+<span class="nc" id="L94">			return;</span>
 
-<span class="nc" id="L95">		System.err.println(query + &quot; {&quot;);</span>
-<span class="nc bnc" id="L96" title="All 2 branches missed.">		for (Entry&lt;PName, Value&gt; ent : map.entrySet())</span>
-<span class="nc" id="L97">			System.err.println(&quot;  &quot; + ent.getKey() + &quot;: &quot; + ent.getValue().asString());</span>
+<span class="nc" id="L96">		System.err.println(query + &quot; {&quot;);</span>
+<span class="nc bnc" id="L97" title="All 2 branches missed.">		for (Entry&lt;PName, Value&gt; ent : map.entrySet())</span>
+<span class="nc" id="L98">			System.err.println(&quot;  &quot; + ent.getKey() + &quot;: &quot; + ent.getValue().asString());</span>
 
-<span class="nc" id="L99">		System.err.println(&quot;}&quot;);</span>
+<span class="nc" id="L100">		System.err.println(&quot;}&quot;);</span>
 
-<span class="nc" id="L101">	}</span>
+<span class="nc" id="L102">	}</span>
 
 	@Override
 	public String toString() {
-<span class="fc" id="L105">		return query + &quot; &quot; + map;</span>
+<span class="fc" id="L106">		return query + &quot; &quot; + map;</span>
 	}
 
 	public Value value(PName name) {
-<span class="fc" id="L109">		final Value result = map.get(name);</span>
-<span class="fc bfc" id="L110" title="All 2 branches covered.">		if (result == null)</span>
-<span class="fc" id="L111">			return ValueNull.NULL;</span>
+<span class="fc" id="L110">		final Value result = map.get(name);</span>
+<span class="fc bfc" id="L111" title="All 2 branches covered.">		if (result == null)</span>
+<span class="fc" id="L112">			return ValueNull.NULL;</span>
 
-<span class="fc" id="L113">		return result;</span>
+<span class="fc" id="L114">		return result;</span>
 	}
 
 	public double getShadowing() {
-<span class="fc" id="L117">		final Value result = map.get(PName.Shadowing);</span>
-<span class="pc bpc" id="L118" title="1 of 2 branches missed.">		if (result == null)</span>
-<span class="nc" id="L119">			return 0;</span>
+<span class="fc" id="L118">		final Value result = map.get(PName.Shadowing);</span>
+<span class="pc bpc" id="L119" title="1 of 2 branches missed.">		if (result == null)</span>
+<span class="nc" id="L120">			return 0;</span>
 
 		// Same meaning as the legacy &quot;skinparam shadowing true/false&quot;
 		// (see FromSkinparamToStyle.getShadowingValue), so that both syntaxes agree.
-<span class="fc" id="L123">		final String raw = result.asString();</span>
-<span class="pc bpc" id="L124" title="1 of 2 branches missed.">		if (raw != null) {</span>
-<span class="fc" id="L125">			final String s = raw.trim();</span>
-<span class="fc bfc" id="L126" title="All 4 branches covered.">			if (s.equalsIgnoreCase(&quot;true&quot;) || s.equalsIgnoreCase(&quot;yes&quot;))</span>
-<span class="fc" id="L127">				return 3;</span>
-<span class="fc bfc" id="L128" title="All 4 branches covered.">			if (s.equalsIgnoreCase(&quot;false&quot;) || s.equalsIgnoreCase(&quot;no&quot;))</span>
-<span class="fc" id="L129">				return 0;</span>
+<span class="fc" id="L124">		final String raw = result.asString();</span>
+<span class="pc bpc" id="L125" title="1 of 2 branches missed.">		if (raw != null) {</span>
+<span class="fc" id="L126">			final String s = raw.trim();</span>
+<span class="fc bfc" id="L127" title="All 4 branches covered.">			if (s.equalsIgnoreCase(&quot;true&quot;) || s.equalsIgnoreCase(&quot;yes&quot;))</span>
+<span class="fc" id="L128">				return 3;</span>
+<span class="fc bfc" id="L129" title="All 4 branches covered.">			if (s.equalsIgnoreCase(&quot;false&quot;) || s.equalsIgnoreCase(&quot;no&quot;))</span>
+<span class="fc" id="L130">				return 0;</span>
 		}
-<span class="fc" id="L131">		return result.asDoubleDefaultTo(0);</span>
+<span class="fc" id="L132">		return result.asDoubleDefaultTo(0);</span>
 	}
 
 	public boolean hasValue(PName name) {
-<span class="fc" id="L135">		return map.containsKey(name);</span>
+<span class="fc" id="L136">		return map.containsKey(name);</span>
 	}
 
 	public Style mergeWith(Style other, MergeStrategy strategy) {
-<span class="fc bfc" id="L139" title="All 2 branches covered.">		if (other == null)</span>
-<span class="fc" id="L140">			return this;</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">		if (other == null)</span>
+<span class="fc" id="L141">			return this;</span>
 
-<span class="fc" id="L142">		final EnumMap&lt;PName, Value&gt; both = new EnumMap&lt;PName, Value&gt;(this.map);</span>
-<span class="fc bfc" id="L143" title="All 2 branches covered.">		for (Entry&lt;PName, Value&gt; ent : other.map.entrySet()) {</span>
-<span class="fc" id="L144">			final Value previous = this.map.get(ent.getKey());</span>
-<span class="pc bpc" id="L145" title="1 of 6 branches missed.">			if (previous != null &amp;&amp; previous.getSpecificity().hasStereotype()</span>
+<span class="fc" id="L143">		final EnumMap&lt;PName, Value&gt; both = new EnumMap&lt;PName, Value&gt;(this.map);</span>
+<span class="fc bfc" id="L144" title="All 2 branches covered.">		for (Entry&lt;PName, Value&gt; ent : other.map.entrySet()) {</span>
+<span class="fc" id="L145">			final Value previous = this.map.get(ent.getKey());</span>
+<span class="pc bpc" id="L146" title="1 of 6 branches missed.">			if (previous != null &amp;&amp; previous.getSpecificity().hasStereotype()</span>
 					&amp;&amp; strategy == MergeStrategy.KEEP_EXISTING_VALUE_OF_STEREOTYPE)
-<span class="nc" id="L147">				continue;</span>
-<span class="fc" id="L148">			final PName key = ent.getKey();</span>
-<span class="fc" id="L149">			both.put(key, ((ValueImpl) ent.getValue()).mergeWith(previous));</span>
-<span class="fc" id="L150">		}</span>
-<span class="fc" id="L151">		return new Style(this.query.mergeWith(other.getQuery()), both);</span>
+<span class="nc" id="L148">				continue;</span>
+<span class="fc" id="L149">			final PName key = ent.getKey();</span>
+<span class="fc" id="L150">			both.put(key, ((ValueImpl) ent.getValue()).mergeWith(previous));</span>
+<span class="fc" id="L151">		}</span>
+<span class="fc" id="L152">		return new Style(this.query.mergeWith(other.getQuery()), both);</span>
 	}
 
 	/**
@@ -173,74 +174,74 @@ public class Style {
 	 * says otherwise.
 	 */
 	public Style mergeNestedChildOver(Style nested, Style nestedParent, MergeStrategy strategy) {
-<span class="pc bpc" id="L176" title="1 of 2 branches missed.">		if (nested == null)</span>
-<span class="nc" id="L177">			return this;</span>
+<span class="pc bpc" id="L177" title="1 of 2 branches missed.">		if (nested == null)</span>
+<span class="nc" id="L178">			return this;</span>
 
-<span class="fc" id="L179">		final EnumMap&lt;PName, Value&gt; divergentOnly = new EnumMap&lt;PName, Value&gt;(PName.class);</span>
-<span class="fc bfc" id="L180" title="All 2 branches covered.">		for (Entry&lt;PName, Value&gt; ent : nested.map.entrySet()) {</span>
-<span class="pc bpc" id="L181" title="1 of 2 branches missed.">			final Value ancestorValue = nestedParent == null ? null : nestedParent.map.get(ent.getKey());</span>
-<span class="pc bpc" id="L182" title="1 of 4 branches missed.">			if (ancestorValue == null || ancestorValue.asString().equals(ent.getValue().asString()) == false)</span>
-<span class="fc" id="L183">				divergentOnly.put(ent.getKey(), ent.getValue());</span>
-<span class="fc" id="L184">		}</span>
+<span class="fc" id="L180">		final EnumMap&lt;PName, Value&gt; divergentOnly = new EnumMap&lt;PName, Value&gt;(PName.class);</span>
+<span class="fc bfc" id="L181" title="All 2 branches covered.">		for (Entry&lt;PName, Value&gt; ent : nested.map.entrySet()) {</span>
+<span class="pc bpc" id="L182" title="1 of 2 branches missed.">			final Value ancestorValue = nestedParent == null ? null : nestedParent.map.get(ent.getKey());</span>
+<span class="pc bpc" id="L183" title="1 of 4 branches missed.">			if (ancestorValue == null || ancestorValue.asString().equals(ent.getValue().asString()) == false)</span>
+<span class="fc" id="L184">				divergentOnly.put(ent.getKey(), ent.getValue());</span>
+<span class="fc" id="L185">		}</span>
 
-<span class="fc bfc" id="L186" title="All 2 branches covered.">		if (divergentOnly.isEmpty())</span>
-<span class="fc" id="L187">			return this;</span>
+<span class="fc bfc" id="L187" title="All 2 branches covered.">		if (divergentOnly.isEmpty())</span>
+<span class="fc" id="L188">			return this;</span>
 
-<span class="fc" id="L189">		return this.mergeWith(new Style(nested.query, divergentOnly), strategy);</span>
+<span class="fc" id="L190">		return this.mergeWith(new Style(nested.query, divergentOnly), strategy);</span>
 	}
 
 	public Style eventuallyOverride(PName param, HColor color) {
-<span class="fc bfc" id="L193" title="All 2 branches covered.">		if (color == null)</span>
-<span class="fc" id="L194">			return this;</span>
+<span class="fc bfc" id="L194" title="All 2 branches covered.">		if (color == null)</span>
+<span class="fc" id="L195">			return this;</span>
 
-<span class="fc" id="L196">		final EnumMap&lt;PName, Value&gt; result = new EnumMap&lt;PName, Value&gt;(this.map);</span>
-<span class="fc" id="L197">		final Value old = result.get(param);</span>
-<span class="fc" id="L198">		result.put(param, new ValueColor(color, old.getSpecificity()));</span>
-<span class="fc" id="L199">		return new Style(this.query, result);</span>
+<span class="fc" id="L197">		final EnumMap&lt;PName, Value&gt; result = new EnumMap&lt;PName, Value&gt;(this.map);</span>
+<span class="fc" id="L198">		final Value old = result.get(param);</span>
+<span class="fc" id="L199">		result.put(param, new ValueColor(color, old.getSpecificity()));</span>
+<span class="fc" id="L200">		return new Style(this.query, result);</span>
 	}
 
 	public Style eventuallyOverride(PName param, double value) {
-<span class="fc" id="L203">		return eventuallyOverride(param, &quot;&quot; + value);</span>
+<span class="fc" id="L204">		return eventuallyOverride(param, &quot;&quot; + value);</span>
 	}
 
 	public Style eventuallyOverride(PName param, String value) {
-<span class="fc" id="L207">		final EnumMap&lt;PName, Value&gt; result = new EnumMap&lt;PName, Value&gt;(this.map);</span>
-<span class="fc" id="L208">		result.put(param, ValueImpl.regular(value, Specificity.forcedOverride()));</span>
-<span class="fc" id="L209">		return new Style(this.query, result);</span>
+<span class="fc" id="L208">		final EnumMap&lt;PName, Value&gt; result = new EnumMap&lt;PName, Value&gt;(this.map);</span>
+<span class="fc" id="L209">		result.put(param, ValueImpl.regular(value, Specificity.forcedOverride()));</span>
+<span class="fc" id="L210">		return new Style(this.query, result);</span>
 	}
 
 	public Style eventuallyOverride(Colors colors) {
-<span class="fc" id="L213">		Style result = this;</span>
-<span class="fc bfc" id="L214" title="All 2 branches covered.">		if (colors != null) {</span>
-<span class="fc" id="L215">			final HColor back = colors.getColor(ColorType.BACK);</span>
-<span class="fc bfc" id="L216" title="All 2 branches covered.">			if (back != null)</span>
-<span class="fc" id="L217">				result = result.eventuallyOverride(PName.BackGroundColor, back);</span>
+<span class="fc" id="L214">		Style result = this;</span>
+<span class="fc bfc" id="L215" title="All 2 branches covered.">		if (colors != null) {</span>
+<span class="fc" id="L216">			final HColor back = colors.getColor(ColorType.BACK);</span>
+<span class="fc bfc" id="L217" title="All 2 branches covered.">			if (back != null)</span>
+<span class="fc" id="L218">				result = result.eventuallyOverride(PName.BackGroundColor, back);</span>
 
-<span class="fc" id="L219">			final HColor line = colors.getColor(ColorType.LINE);</span>
-<span class="fc bfc" id="L220" title="All 2 branches covered.">			if (line != null)</span>
-<span class="fc" id="L221">				result = result.eventuallyOverride(PName.LineColor, line);</span>
+<span class="fc" id="L220">			final HColor line = colors.getColor(ColorType.LINE);</span>
+<span class="fc bfc" id="L221" title="All 2 branches covered.">			if (line != null)</span>
+<span class="fc" id="L222">				result = result.eventuallyOverride(PName.LineColor, line);</span>
 
-<span class="fc" id="L223">			final HColor text = colors.getColor(ColorType.TEXT);</span>
-<span class="fc bfc" id="L224" title="All 2 branches covered.">			if (text != null)</span>
-<span class="fc" id="L225">				result = result.eventuallyOverride(PName.FontColor, text);</span>
+<span class="fc" id="L224">			final HColor text = colors.getColor(ColorType.TEXT);</span>
+<span class="fc bfc" id="L225" title="All 2 branches covered.">			if (text != null)</span>
+<span class="fc" id="L226">				result = result.eventuallyOverride(PName.FontColor, text);</span>
 
 		}
-<span class="fc" id="L228">		return result;</span>
+<span class="fc" id="L229">		return result;</span>
 	}
 
 	public Style eventuallyOverride(Fashion symbolContext) {
-<span class="fc" id="L232">		Style result = this;</span>
-<span class="pc bpc" id="L233" title="1 of 2 branches missed.">		if (symbolContext != null) {</span>
-<span class="fc" id="L234">			final HColor back = symbolContext.getBackColor();</span>
-<span class="fc bfc" id="L235" title="All 2 branches covered.">			if (back != null)</span>
-<span class="fc" id="L236">				result = result.eventuallyOverride(PName.BackGroundColor, back);</span>
+<span class="fc" id="L233">		Style result = this;</span>
+<span class="pc bpc" id="L234" title="1 of 2 branches missed.">		if (symbolContext != null) {</span>
+<span class="fc" id="L235">			final HColor back = symbolContext.getBackColor();</span>
+<span class="fc bfc" id="L236" title="All 2 branches covered.">			if (back != null)</span>
+<span class="fc" id="L237">				result = result.eventuallyOverride(PName.BackGroundColor, back);</span>
 
 		}
-<span class="fc" id="L239">		return result;</span>
+<span class="fc" id="L240">		return result;</span>
 	}
 
 	public StyleQuery getQuery() {
-<span class="fc" id="L243">		return query;</span>
+<span class="fc" id="L244">		return query;</span>
 	}
 
 	/**
@@ -256,31 +257,31 @@ public class Style {
 	 * @return a {@link UFont} for all style-driven text rendering paths
 	 */
 	public UFont getUFont() {
-<span class="fc" id="L259">		final String fontName = value(PName.FontName).asString();</span>
-<span class="fc" id="L260">		int size = value(PName.FontSize).asIntButMinusOneIfError();</span>
-<span class="pc bpc" id="L261" title="1 of 2 branches missed.">		if (size == -1)</span>
-<span class="nc" id="L262">			size = 14;</span>
+<span class="fc" id="L260">		final String fontName = value(PName.FontName).asString();</span>
+<span class="fc" id="L261">		int size = value(PName.FontSize).asIntButMinusOneIfError();</span>
+<span class="fc bfc" id="L262" title="All 2 branches covered.">		if (size == -1)</span>
+<span class="fc" id="L263">			size = 14;</span>
 
-<span class="fc" id="L264">		UFontFace face = value(PName.FontStyle).asFontFace();</span>
-<span class="fc" id="L265">		final UFontFace weightFace = value(PName.FontWeight).asFontFace();</span>
-<span class="fc bfc" id="L266" title="All 2 branches covered.">		if (weightFace.getCssWeight() != 400)</span>
-<span class="fc" id="L267">			face = face.withWeight(weightFace.getCssWeight());</span>
+<span class="fc" id="L265">		UFontFace face = value(PName.FontStyle).asFontFace();</span>
+<span class="fc" id="L266">		final UFontFace weightFace = value(PName.FontWeight).asFontFace();</span>
+<span class="fc bfc" id="L267" title="All 2 branches covered.">		if (weightFace.getCssWeight() != 400)</span>
+<span class="fc" id="L268">			face = face.withWeight(weightFace.getCssWeight());</span>
 
-<span class="fc" id="L269">		return UFontFactory.build(fontName, face, size);</span>
+<span class="fc" id="L270">		return UFontFactory.build(fontName, face, size);</span>
 	}
 
 	public FontConfiguration getFontConfiguration(HColorSet set) {
-<span class="fc" id="L273">		return getFontConfiguration(set, null);</span>
+<span class="fc" id="L274">		return getFontConfiguration(set, null);</span>
 	}
 
 	public FontConfiguration getFontConfiguration(HColorSet set, Colors colors) {
-<span class="fc" id="L277">		final UFont font = getUFont();</span>
-<span class="fc bfc" id="L278" title="All 2 branches covered.">		HColor color = colors == null ? null : colors.getColor(ColorType.TEXT);</span>
-<span class="fc bfc" id="L279" title="All 2 branches covered.">		if (color == null)</span>
-<span class="fc" id="L280">			color = value(PName.FontColor).asColor(set);</span>
+<span class="fc" id="L278">		final UFont font = getUFont();</span>
+<span class="fc bfc" id="L279" title="All 2 branches covered.">		HColor color = colors == null ? null : colors.getColor(ColorType.TEXT);</span>
+<span class="fc bfc" id="L280" title="All 2 branches covered.">		if (color == null)</span>
+<span class="fc" id="L281">			color = value(PName.FontColor).asColor(set);</span>
 
-<span class="fc" id="L282">		final HColor hyperlinkColor = value(PName.HyperLinkColor).asColor(set);</span>
-<span class="fc" id="L283">		return FontConfiguration.create(font, color, hyperlinkColor, getHyperlinkUnderlineStroke());</span>
+<span class="fc" id="L283">		final HColor hyperlinkColor = value(PName.HyperLinkColor).asColor(set);</span>
+<span class="fc" id="L284">		return FontConfiguration.create(font, color, hyperlinkColor, getHyperlinkUnderlineStroke());</span>
 	}
 
 	/**
@@ -289,77 +290,83 @@ public class Style {
 	 * underline: every text driver skips an underline that thin.
 	 */
 	public UStroke getHyperlinkUnderlineStroke() {
-<span class="fc" id="L292">		return getStroke(PName.HyperlinkUnderlineThickness, PName.HyperlinkUnderlineStyle);</span>
+<span class="fc" id="L293">		return getStroke(PName.HyperlinkUnderlineThickness, PName.HyperlinkUnderlineStyle);</span>
 	}
 
 	public Fashion getSymbolContext(HColorSet set, Colors colors) {
-<span class="fc bfc" id="L296" title="All 2 branches covered.">		HColor backColor = colors == null ? null : colors.getColor(ColorType.BACK);</span>
-<span class="fc bfc" id="L297" title="All 2 branches covered.">		if (backColor == null)</span>
-<span class="fc" id="L298">			backColor = value(PName.BackGroundColor).asColor(set);</span>
-<span class="fc bfc" id="L299" title="All 2 branches covered.">		HColor foreColor = colors == null ? null : colors.getColor(ColorType.LINE);</span>
-<span class="pc bpc" id="L300" title="1 of 2 branches missed.">		if (foreColor == null)</span>
-<span class="fc" id="L301">			foreColor = value(PName.LineColor).asColor(set);</span>
-<span class="fc" id="L302">		final double deltaShadowing = getShadowing();</span>
-<span class="fc" id="L303">		final double roundCorner = value(PName.RoundCorner).asDouble();</span>
-<span class="fc" id="L304">		final double diagonalCorner = value(PName.DiagonalCorner).asDouble();</span>
-<span class="fc" id="L305">		return new Fashion(backColor, foreColor).withStroke(getStroke()).withDeltaShadow(deltaShadowing)</span>
-<span class="fc" id="L306">				.withCorner(roundCorner, diagonalCorner);</span>
+<span class="fc bfc" id="L297" title="All 2 branches covered.">		HColor backColor = colors == null ? null : colors.getColor(ColorType.BACK);</span>
+<span class="fc bfc" id="L298" title="All 2 branches covered.">		if (backColor == null)</span>
+<span class="fc" id="L299">			backColor = value(PName.BackGroundColor).asColor(set);</span>
+<span class="fc bfc" id="L300" title="All 2 branches covered.">		HColor foreColor = colors == null ? null : colors.getColor(ColorType.LINE);</span>
+<span class="pc bpc" id="L301" title="1 of 2 branches missed.">		if (foreColor == null)</span>
+<span class="fc" id="L302">			foreColor = value(PName.LineColor).asColor(set);</span>
+<span class="fc" id="L303">		final double deltaShadowing = getShadowing();</span>
+<span class="fc" id="L304">		final double roundCorner = value(PName.RoundCorner).asDouble();</span>
+<span class="fc" id="L305">		final double diagonalCorner = value(PName.DiagonalCorner).asDouble();</span>
+<span class="fc" id="L306">		return new Fashion(backColor, foreColor).withStroke(getStroke()).withDeltaShadow(deltaShadowing)</span>
+<span class="fc" id="L307">				.withCorner(roundCorner, diagonalCorner);</span>
 	}
 
 	public Fashion getSymbolContext(HColorSet set) {
-<span class="fc" id="L310">		return getSymbolContext(set, null);</span>
+<span class="fc" id="L311">		return getSymbolContext(set, null);</span>
 	}
 
 	public Style eventuallyOverride(UStroke stroke) {
-<span class="pc bpc" id="L314" title="1 of 2 branches missed.">		if (stroke == null)</span>
-<span class="nc" id="L315">			return this;</span>
+<span class="pc bpc" id="L315" title="1 of 2 branches missed.">		if (stroke == null)</span>
+<span class="nc" id="L316">			return this;</span>
 
-<span class="fc" id="L317">		Style result = this.eventuallyOverride(PName.LineThickness, stroke.getThickness());</span>
-<span class="fc" id="L318">		final double space = stroke.getDashSpace();</span>
-<span class="fc" id="L319">		final double visible = stroke.getDashVisible();</span>
-<span class="fc" id="L320">		result = result.eventuallyOverride(PName.LineStyle, &quot;&quot; + visible + &quot;-&quot; + space);</span>
-<span class="fc" id="L321">		return result;</span>
+<span class="fc" id="L318">		Style result = this.eventuallyOverride(PName.LineThickness, stroke.getThickness());</span>
+<span class="fc" id="L319">		final double space = stroke.getDashSpace();</span>
+<span class="fc" id="L320">		final double visible = stroke.getDashVisible();</span>
+<span class="fc" id="L321">		result = result.eventuallyOverride(PName.LineStyle, &quot;&quot; + visible + &quot;-&quot; + space);</span>
+<span class="fc" id="L322">		return result;</span>
 	}
 
 	public UStroke getStroke() {
-<span class="fc" id="L325">		return getStroke(PName.LineThickness, PName.LineStyle);</span>
+<span class="fc" id="L326">		return getStroke(PName.LineThickness, PName.LineStyle);</span>
 	}
 
 	private UStroke getStroke(final PName thicknessParam, final PName styleParam) {
-<span class="fc" id="L329">		final double thickness = value(thicknessParam).asDouble();</span>
-<span class="fc" id="L330">		final String dash = value(styleParam).asString();</span>
-<span class="fc bfc" id="L331" title="All 2 branches covered.">		if (dash.length() == 0)</span>
-<span class="fc" id="L332">			return UStroke.withThickness(thickness);</span>
+<span class="fc" id="L330">		final double thickness = value(thicknessParam).asDouble();</span>
+<span class="fc" id="L331">		final String dash = value(styleParam).asString();</span>
+<span class="fc bfc" id="L332" title="All 2 branches covered.">		if (dash.length() == 0)</span>
+<span class="fc" id="L333">			return UStroke.withThickness(thickness);</span>
 
-		try {
-<span class="fc" id="L335">			final StringTokenizer st = new StringTokenizer(dash, &quot;-;,&quot;);</span>
-<span class="fc" id="L336">			final double dashVisible = Double.parseDouble(st.nextToken().trim());</span>
-<span class="fc" id="L337">			double dashSpace = dashVisible;</span>
-<span class="fc bfc" id="L338" title="All 2 branches covered.">			if (st.hasMoreTokens())</span>
-<span class="fc" id="L339">				dashSpace = Double.parseDouble(st.nextToken().trim());</span>
-
-<span class="fc" id="L341">			return new UStroke(dashVisible, dashSpace, thickness);</span>
-<span class="fc" id="L342">		} catch (Exception e) {</span>
+		// A dash that cannot be read gives a plain line
+<span class="fc" id="L336">		final StringTokenizer st = new StringTokenizer(dash, &quot;-;,&quot;);</span>
+<span class="pc bpc" id="L337" title="1 of 2 branches missed.">		if (st.hasMoreTokens() == false)</span>
+<span class="nc" id="L338">			return UStroke.withThickness(thickness);</span>
+<span class="fc" id="L339">		final String visible = st.nextToken().trim();</span>
+<span class="fc" id="L340">		final double dashVisible = NumberParser.parseDouble(visible, Double.NaN);</span>
+		// NaN is either an invalid number or a &quot;NaN&quot; literal, read as such before
+<span class="pc bpc" id="L342" title="1 of 4 branches missed.">		if (Double.isNaN(dashVisible) &amp;&amp; NumberParser.isDouble(visible) == false)</span>
 <span class="fc" id="L343">			return UStroke.withThickness(thickness);</span>
+<span class="fc" id="L344">		double dashSpace = dashVisible;</span>
+<span class="fc bfc" id="L345" title="All 2 branches covered.">		if (st.hasMoreTokens()) {</span>
+<span class="fc" id="L346">			final String space = st.nextToken().trim();</span>
+<span class="fc" id="L347">			dashSpace = NumberParser.parseDouble(space, Double.NaN);</span>
+<span class="pc bpc" id="L348" title="3 of 4 branches missed.">			if (Double.isNaN(dashSpace) &amp;&amp; NumberParser.isDouble(space) == false)</span>
+<span class="nc" id="L349">				return UStroke.withThickness(thickness);</span>
 		}
+<span class="fc" id="L351">		return new UStroke(dashVisible, dashSpace, thickness);</span>
 	}
 
 	public UStroke getStroke(Colors colors) {
-<span class="fc" id="L348">		final UStroke stroke = colors.getSpecificLineStroke();</span>
-<span class="fc bfc" id="L349" title="All 2 branches covered.">		if (stroke == null)</span>
-<span class="fc" id="L350">			return getStroke();</span>
+<span class="fc" id="L355">		final UStroke stroke = colors.getSpecificLineStroke();</span>
+<span class="fc bfc" id="L356" title="All 2 branches covered.">		if (stroke == null)</span>
+<span class="fc" id="L357">			return getStroke();</span>
 
-<span class="fc" id="L352">		return stroke;</span>
+<span class="fc" id="L359">		return stroke;</span>
 	}
 
 	public LineBreakStrategy wrapWidth() {
-<span class="fc" id="L356">		final String value = value(PName.MaximumWidth).asString();</span>
-<span class="fc" id="L357">		return new LineBreakStrategy(value);</span>
+<span class="fc" id="L363">		final String value = value(PName.MaximumWidth).asString();</span>
+<span class="fc" id="L364">		return new LineBreakStrategy(value);</span>
 	}
 
 	public ClockwiseTopRightBottomLeft getPadding() {
-<span class="fc" id="L361">		final String padding = value(PName.Padding).asString();</span>
-<span class="fc" id="L362">		return ClockwiseTopRightBottomLeft.read(padding);</span>
+<span class="fc" id="L368">		final String padding = value(PName.Padding).asString();</span>
+<span class="fc" id="L369">		return ClockwiseTopRightBottomLeft.read(padding);</span>
 	}
 
 	/**
@@ -371,15 +378,15 @@ public class Style {
 	 * A Padding declared on &quot;element&quot;, &quot;class&quot;, &quot;object&quot;, a stereotype... is used.
 	 */
 	public ClockwiseTopRightBottomLeft getPaddingNotFromRoot(StyleBuilder styleBuilder) {
-<span class="fc bfc" id="L374" title="All 2 branches covered.">		if (isDeclaredNotFromRoot(PName.Padding, styleBuilder) == false)</span>
-<span class="fc" id="L375">			return null;</span>
+<span class="fc bfc" id="L381" title="All 2 branches covered.">		if (isDeclaredNotFromRoot(PName.Padding, styleBuilder) == false)</span>
+<span class="fc" id="L382">			return null;</span>
 
-<span class="fc" id="L377">		return getPadding();</span>
+<span class="fc" id="L384">		return getPadding();</span>
 	}
 
 	public ClockwiseTopRightBottomLeft getMargin() {
-<span class="fc" id="L381">		final String margin = value(PName.Margin).asString();</span>
-<span class="fc" id="L382">		return ClockwiseTopRightBottomLeft.read(margin);</span>
+<span class="fc" id="L388">		final String margin = value(PName.Margin).asString();</span>
+<span class="fc" id="L389">		return ClockwiseTopRightBottomLeft.read(margin);</span>
 	}
 
 	/**
@@ -388,26 +395,26 @@ public class Style {
 	 * wins is the global &quot;root { Margin ... }&quot;.
 	 */
 	public ClockwiseTopRightBottomLeft getMarginNotFromRoot(StyleBuilder styleBuilder) {
-<span class="fc bfc" id="L391" title="All 2 branches covered.">		if (isDeclaredNotFromRoot(PName.Margin, styleBuilder) == false)</span>
-<span class="fc" id="L392">			return null;</span>
+<span class="fc bfc" id="L398" title="All 2 branches covered.">		if (isDeclaredNotFromRoot(PName.Margin, styleBuilder) == false)</span>
+<span class="fc" id="L399">			return null;</span>
 
-<span class="fc" id="L394">		return getMargin();</span>
+<span class="fc" id="L401">		return getMargin();</span>
 	}
 
 	private boolean isDeclaredNotFromRoot(PName name, StyleBuilder styleBuilder) {
-<span class="fc bfc" id="L398" title="All 2 branches covered.">		if (hasValue(name) == false)</span>
-<span class="fc" id="L399">			return false;</span>
+<span class="fc bfc" id="L405" title="All 2 branches covered.">		if (hasValue(name) == false)</span>
+<span class="fc" id="L406">			return false;</span>
 
-<span class="fc" id="L401">		final Style root = styleBuilder.getMergedStyle(StyleQueries.ROOT);</span>
-<span class="pc bpc" id="L402" title="1 of 4 branches missed.">		if (root != null &amp;&amp; root.hasValue(name)</span>
-<span class="pc bpc" id="L403" title="1 of 2 branches missed.">				&amp;&amp; root.value(name).getSpecificity().compareTo(value(name).getSpecificity()) == 0)</span>
-<span class="fc" id="L404">			return false;</span>
+<span class="fc" id="L408">		final Style root = styleBuilder.getMergedStyle(StyleQueries.ROOT);</span>
+<span class="pc bpc" id="L409" title="1 of 4 branches missed.">		if (root != null &amp;&amp; root.hasValue(name)</span>
+<span class="pc bpc" id="L410" title="1 of 2 branches missed.">				&amp;&amp; root.value(name).getSpecificity().compareTo(value(name).getSpecificity()) == 0)</span>
+<span class="fc" id="L411">			return false;</span>
 
-<span class="fc" id="L406">		return true;</span>
+<span class="fc" id="L413">		return true;</span>
 	}
 
 	public HorizontalAlignment getHorizontalAlignment() {
-<span class="fc" id="L410">		return value(PName.HorizontalAlignment).asHorizontalAlignment();</span>
+<span class="fc" id="L417">		return value(PName.HorizontalAlignment).asHorizontalAlignment();</span>
 	}
 
 	public static final String ID_TITLE = &quot;_title&quot;;
@@ -416,36 +423,36 @@ public class Style {
 
 	public TextBlock createTextBlockBordered(Display note, HColorSet set, ISkinSimple spriteContainer, String id,
 			LineBreakStrategy lineBreak) {
-<span class="fc" id="L419">		final HorizontalAlignment alignment = this.getHorizontalAlignment();</span>
-<span class="fc" id="L420">		final FontConfiguration fc = this.getFontConfiguration(set);</span>
+<span class="fc" id="L426">		final HorizontalAlignment alignment = this.getHorizontalAlignment();</span>
+<span class="fc" id="L427">		final FontConfiguration fc = this.getFontConfiguration(set);</span>
 
-<span class="fc" id="L422">		final TextBlock textBlock = note.create0(fc, alignment, spriteContainer, lineBreak, CreoleMode.FULL, null,</span>
+<span class="fc" id="L429">		final TextBlock textBlock = note.create0(fc, alignment, spriteContainer, lineBreak, CreoleMode.FULL, null,</span>
 				null);
 
-<span class="fc" id="L425">		final HColor backgroundColor = this.value(PName.BackGroundColor).asColor(set);</span>
-<span class="fc" id="L426">		final HColor lineColor = this.value(PName.LineColor).asColor(set);</span>
-<span class="fc" id="L427">		final UStroke stroke = this.getStroke();</span>
-<span class="fc" id="L428">		final int cornersize = this.value(PName.RoundCorner).asInt();</span>
-<span class="fc" id="L429">		final ClockwiseTopRightBottomLeft margin = this.getMargin();</span>
-<span class="fc" id="L430">		final ClockwiseTopRightBottomLeft padding = this.getPadding();</span>
-<span class="fc" id="L431">		final TextBlock result = TextBlockUtils.bordered(textBlock, stroke, lineColor, backgroundColor, cornersize,</span>
+<span class="fc" id="L432">		final HColor backgroundColor = this.value(PName.BackGroundColor).asColor(set);</span>
+<span class="fc" id="L433">		final HColor lineColor = this.value(PName.LineColor).asColor(set);</span>
+<span class="fc" id="L434">		final UStroke stroke = this.getStroke();</span>
+<span class="fc" id="L435">		final int cornersize = this.value(PName.RoundCorner).asInt();</span>
+<span class="fc" id="L436">		final ClockwiseTopRightBottomLeft margin = this.getMargin();</span>
+<span class="fc" id="L437">		final ClockwiseTopRightBottomLeft padding = this.getPadding();</span>
+<span class="fc" id="L438">		final TextBlock result = TextBlockUtils.bordered(textBlock, stroke, lineColor, backgroundColor, cornersize,</span>
 				padding, id);
-<span class="fc" id="L433">		return TextBlockUtils.withMargin(result, margin);</span>
+<span class="fc" id="L440">		return TextBlockUtils.withMargin(result, margin);</span>
 	}
 
 	public UGraphic applyStrokeAndLineColor(UGraphic ug, HColorSet colorSet) {
-<span class="fc" id="L437">		final HColor color = value(PName.LineColor).asColor(colorSet);</span>
-<span class="pc bpc" id="L438" title="1 of 2 branches missed.">		if (color == null)</span>
-<span class="nc" id="L439">			ug = ug.apply(HColors.none());</span>
+<span class="fc" id="L444">		final HColor color = value(PName.LineColor).asColor(colorSet);</span>
+<span class="pc bpc" id="L445" title="1 of 2 branches missed.">		if (color == null)</span>
+<span class="nc" id="L446">			ug = ug.apply(HColors.none());</span>
 		else
-<span class="fc" id="L441">			ug = ug.apply(color);</span>
+<span class="fc" id="L448">			ug = ug.apply(color);</span>
 
-<span class="fc" id="L443">		ug = ug.apply(getStroke());</span>
-<span class="fc" id="L444">		return ug;</span>
+<span class="fc" id="L450">		ug = ug.apply(getStroke());</span>
+<span class="fc" id="L451">		return ug;</span>
 	}
 
 	public Colors toColors(HColorSet colorSet) {
-<span class="fc" id="L448">		return Colors.empty().applyStyle(this, colorSet);</span>
+<span class="fc" id="L455">		return Colors.empty().applyStyle(this, colorSet);</span>
 
 	}
 

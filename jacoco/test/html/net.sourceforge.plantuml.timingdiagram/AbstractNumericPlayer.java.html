@@ -39,11 +39,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.sourceforge.plantuml.klimt.color.Colors;
-import net.sourceforge.plantuml.log.Logme;
 import net.sourceforge.plantuml.skin.ArrowConfiguration;
 import net.sourceforge.plantuml.stereo.Stereotype;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.SName;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 /**
  * A player whose states are numbers (a time series), as opposed to
@@ -89,41 +89,37 @@ public abstract class AbstractNumericPlayer extends Player {
 <span class="fc" id="L89">	}</span>
 
 	private static double parseValue(String value) {
-		try {
-<span class="fc" id="L93">			return Double.parseDouble(value);</span>
-<span class="nc" id="L94">		} catch (Exception e) {</span>
-<span class="nc" id="L95">			Logme.error(e);</span>
-<span class="nc" id="L96">			return 0;</span>
-		}
+		// Not a number: 0
+<span class="fc" id="L93">		return NumberParser.parseDouble(value, 0);</span>
 	}
 
 	@Override
 	public final void createConstraint(TimeTick tick1, TimeTick tick2, String message, ArrowConfiguration config) {
-<span class="fc" id="L102">		this.constraints.add(new TimeConstraint(1, tick1, tick2, message, getSkinParam(), config));</span>
-<span class="fc" id="L103">	}</span>
+<span class="fc" id="L98">		this.constraints.add(new TimeConstraint(1, tick1, tick2, message, getSkinParam(), config));</span>
+<span class="fc" id="L99">	}</span>
 
 	public final void setBounds(String min, String max) {
-<span class="fc" id="L106">		timeSeries.setBounds(min, max);</span>
-<span class="fc" id="L107">	}</span>
+<span class="fc" id="L102">		timeSeries.setBounds(min, max);</span>
+<span class="fc" id="L103">	}</span>
 
 	public final void setTicks(int ticksEvery) {
-<span class="fc" id="L110">		this.ticksEvery = ticksEvery;</span>
-<span class="fc" id="L111">	}</span>
+<span class="fc" id="L106">		this.ticksEvery = ticksEvery;</span>
+<span class="fc" id="L107">	}</span>
 
 	protected final TimeSeries getTimeSeries() {
-<span class="fc" id="L114">		return timeSeries;</span>
+<span class="fc" id="L110">		return timeSeries;</span>
 	}
 
 	protected final List&lt;TimeConstraint&gt; getConstraints() {
-<span class="fc" id="L118">		return constraints;</span>
+<span class="fc" id="L114">		return constraints;</span>
 	}
 
 	protected final Double getInitialState() {
-<span class="fc" id="L122">		return initialState;</span>
+<span class="fc" id="L118">		return initialState;</span>
 	}
 
 	protected final Integer getTicksEvery() {
-<span class="fc" id="L126">		return ticksEvery;</span>
+<span class="fc" id="L122">		return ticksEvery;</span>
 	}
 
 }

@@ -39,10 +39,11 @@ import java.util.regex.Pattern;
 
 import net.sourceforge.plantuml.klimt.UTranslate;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class ClockwiseTopRightBottomLeft {
 
-<span class="fc" id="L45">	private static final ClockwiseTopRightBottomLeft NONE = new ClockwiseTopRightBottomLeft(0, 0, 0, 0);</span>
+<span class="fc" id="L46">	private static final ClockwiseTopRightBottomLeft NONE = new ClockwiseTopRightBottomLeft(0, 0, 0, 0);</span>
 
 	private final double top;
 	private final double right;
@@ -50,113 +51,105 @@ public class ClockwiseTopRightBottomLeft {
 	private final double left;
 
 	public static ClockwiseTopRightBottomLeft same(double value) {
-<span class="fc" id="L53">		return new ClockwiseTopRightBottomLeft(value, value, value, value);</span>
+<span class="fc" id="L54">		return new ClockwiseTopRightBottomLeft(value, value, value, value);</span>
 	}
 
 	public static ClockwiseTopRightBottomLeft none() {
-<span class="fc" id="L57">		return NONE;</span>
+<span class="fc" id="L58">		return NONE;</span>
 	}
 
-<span class="fc" id="L60">	private static final Pattern SPACES = Pattern.compile(&quot; +&quot;);</span>
-<span class="fc" id="L61">	private static final Pattern NUMBERS_ONLY = Pattern.compile(&quot;[0-9 ]+&quot;);</span>
+<span class="fc" id="L61">	private static final Pattern SPACES = Pattern.compile(&quot; +&quot;);</span>
+<span class="fc" id="L62">	private static final Pattern NUMBERS_ONLY = Pattern.compile(&quot;[0-9 ]+&quot;);</span>
 
 	private static boolean isOnlyNumbersAndSpaces(String value) {
-<span class="fc" id="L64">		return NUMBERS_ONLY.matcher(value).matches();</span>
+<span class="fc" id="L65">		return NUMBERS_ONLY.matcher(value).matches();</span>
 	}
 
 	public static ClockwiseTopRightBottomLeft read(String value) {
-<span class="fc bfc" id="L68" title="All 2 branches covered.">		if (isOnlyNumbersAndSpaces(value) == false)</span>
-<span class="fc" id="L69">			return none();</span>
+<span class="fc bfc" id="L69" title="All 2 branches covered.">		if (isOnlyNumbersAndSpaces(value) == false)</span>
+<span class="fc" id="L70">			return none();</span>
 
-<span class="fc" id="L71">		final String[] split = SPACES.split(value.trim());</span>
+<span class="fc" id="L72">		final String[] split = SPACES.split(value.trim());</span>
 
-		try {
-<span class="pc bpc" id="L74" title="2 of 5 branches missed.">			switch (split.length) {</span>
-			case 1: {
-<span class="fc" id="L76">				final double v = Integer.parseInt(split[0]);</span>
-<span class="fc" id="L77">				return new ClockwiseTopRightBottomLeft(v, v, v, v);</span>
-			}
-			case 2: {
-<span class="fc" id="L80">				final double a = Integer.parseInt(split[0]);</span>
-<span class="fc" id="L81">				final double b = Integer.parseInt(split[1]);</span>
-<span class="fc" id="L82">				return new ClockwiseTopRightBottomLeft(a, b, a, b);</span>
-			}
-			case 3: {
-<span class="nc" id="L85">				final double a = Integer.parseInt(split[0]);</span>
-<span class="nc" id="L86">				final double b = Integer.parseInt(split[1]);</span>
-<span class="nc" id="L87">				final double c = Integer.parseInt(split[2]);</span>
-<span class="nc" id="L88">				return new ClockwiseTopRightBottomLeft(a, b, c, b);</span>
-			}
-			case 4: {
-<span class="fc" id="L91">				final double a = Integer.parseInt(split[0]);</span>
-<span class="fc" id="L92">				final double b = Integer.parseInt(split[1]);</span>
-<span class="fc" id="L93">				final double c = Integer.parseInt(split[2]);</span>
-<span class="fc" id="L94">				final double d = Integer.parseInt(split[3]);</span>
-<span class="fc" id="L95">				return new ClockwiseTopRightBottomLeft(a, b, c, d);</span>
-			}
-			default:
-<span class="nc" id="L98">				return none();</span>
-			}
-<span class="nc" id="L100">		} catch (NumberFormatException e) {</span>
-<span class="nc" id="L101">			return none();</span>
+<span class="pc bpc" id="L74" title="1 of 2 branches missed.">		if (split.length &gt; 4)</span>
+<span class="nc" id="L75">			return none();</span>
+
+		// An empty or overflowing number makes the whole value invalid
+<span class="fc" id="L78">		final double[] v = new double[split.length];</span>
+<span class="fc bfc" id="L79" title="All 2 branches covered.">		for (int i = 0; i &lt; split.length; i++) {</span>
+<span class="fc" id="L80">			final Integer n = NumberParser.parseIntOrNull(split[i]);</span>
+<span class="pc bpc" id="L81" title="1 of 2 branches missed.">			if (n == null)</span>
+<span class="nc" id="L82">				return none();</span>
+<span class="fc" id="L83">			v[i] = n;</span>
+		}
+
+<span class="pc bpc" id="L86" title="1 of 4 branches missed.">		switch (v.length) {</span>
+		case 1:
+<span class="fc" id="L88">			return new ClockwiseTopRightBottomLeft(v[0], v[0], v[0], v[0]);</span>
+		case 2:
+<span class="fc" id="L90">			return new ClockwiseTopRightBottomLeft(v[0], v[1], v[0], v[1]);</span>
+		case 3:
+<span class="nc" id="L92">			return new ClockwiseTopRightBottomLeft(v[0], v[1], v[2], v[1]);</span>
+		default:
+<span class="fc" id="L94">			return new ClockwiseTopRightBottomLeft(v[0], v[1], v[2], v[3]);</span>
 		}
 	}
 
 	public static ClockwiseTopRightBottomLeft margin1margin2(double margin1, double margin2) {
-<span class="nc" id="L106">		return topRightBottomLeft(margin1, margin2, margin1, margin2);</span>
+<span class="nc" id="L99">		return topRightBottomLeft(margin1, margin2, margin1, margin2);</span>
 	}
 
 	public static ClockwiseTopRightBottomLeft topRightBottomLeft(double top, double right, double bottom, double left) {
-<span class="fc" id="L110">		return new ClockwiseTopRightBottomLeft(top, right, bottom, left);</span>
+<span class="fc" id="L103">		return new ClockwiseTopRightBottomLeft(top, right, bottom, left);</span>
 	}
 
-<span class="fc" id="L113">	private ClockwiseTopRightBottomLeft(double top, double right, double bottom, double left) {</span>
-<span class="fc" id="L114">		this.top = top;</span>
-<span class="fc" id="L115">		this.right = right;</span>
-<span class="fc" id="L116">		this.bottom = bottom;</span>
-<span class="fc" id="L117">		this.left = left;</span>
-<span class="fc" id="L118">	}</span>
+<span class="fc" id="L106">	private ClockwiseTopRightBottomLeft(double top, double right, double bottom, double left) {</span>
+<span class="fc" id="L107">		this.top = top;</span>
+<span class="fc" id="L108">		this.right = right;</span>
+<span class="fc" id="L109">		this.bottom = bottom;</span>
+<span class="fc" id="L110">		this.left = left;</span>
+<span class="fc" id="L111">	}</span>
 
 	public ClockwiseTopRightBottomLeft incTop(double delta) {
-<span class="fc" id="L121">		return new ClockwiseTopRightBottomLeft(top + delta, right, bottom, left);</span>
+<span class="fc" id="L114">		return new ClockwiseTopRightBottomLeft(top + delta, right, bottom, left);</span>
 	}
 
 	@Override
 	public String toString() {
-<span class="nc" id="L126">		return &quot;&quot; + top + &quot;:&quot; + right + &quot;:&quot; + bottom + &quot;:&quot; + left;</span>
+<span class="nc" id="L119">		return &quot;&quot; + top + &quot;:&quot; + right + &quot;:&quot; + bottom + &quot;:&quot; + left;</span>
 	}
 
 	public final double getTop() {
-<span class="fc" id="L130">		return top;</span>
+<span class="fc" id="L123">		return top;</span>
 	}
 
 	public final double getRight() {
-<span class="fc" id="L134">		return right;</span>
+<span class="fc" id="L127">		return right;</span>
 	}
 
 	public final double getBottom() {
-<span class="fc" id="L138">		return bottom;</span>
+<span class="fc" id="L131">		return bottom;</span>
 	}
 
 	public final double getLeft() {
-<span class="fc" id="L142">		return left;</span>
+<span class="fc" id="L135">		return left;</span>
 	}
 
 	public static ClockwiseTopRightBottomLeft marginForDocument(StyleBuilder styleBuilder) {
-<span class="nc" id="L146">		final Style style = styleBuilder.getMergedStyle(StyleQueries.DOCUMENT);</span>
-<span class="nc" id="L147">		return style.getMargin();</span>
+<span class="nc" id="L139">		final Style style = styleBuilder.getMergedStyle(StyleQueries.DOCUMENT);</span>
+<span class="nc" id="L140">		return style.getMargin();</span>
 	}
 
 	public UTranslate getTranslate() {
-<span class="fc" id="L151">		return new UTranslate(left, top);</span>
+<span class="fc" id="L144">		return new UTranslate(left, top);</span>
 	}
 
 	public XDimension2D apply(XDimension2D dim) {
-<span class="fc" id="L155">		return new XDimension2D(left + dim.getWidth() + right, top + dim.getHeight() + bottom);</span>
+<span class="fc" id="L148">		return new XDimension2D(left + dim.getWidth() + right, top + dim.getHeight() + bottom);</span>
 	}
 
 	public boolean isZero() {
-<span class="pc bpc" id="L159" title="4 of 8 branches missed.">		return left == 0 &amp;&amp; right == 0 &amp;&amp; top == 0 &amp;&amp; bottom == 0;</span>
+<span class="pc bpc" id="L152" title="4 of 8 branches missed.">		return left == 0 &amp;&amp; right == 0 &amp;&amp; top == 0 &amp;&amp; bottom == 0;</span>
 	}
 
 }

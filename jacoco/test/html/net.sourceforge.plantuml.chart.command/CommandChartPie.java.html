@@ -130,27 +130,25 @@ public class CommandChartPie extends SingleLineCommand2&lt;ChartDiagram&gt; {
 <span class="fc" id="L130">					double hole = 50;</span>
 <span class="pc bpc" id="L131" title="1 of 4 branches missed.">					if (i + 1 &lt; words.length &amp;&amp; words[i + 1].endsWith(&quot;%&quot;)) {</span>
 <span class="fc" id="L132">						i++;</span>
-						try {
-<span class="fc" id="L134">							hole = ChartNumber.parse(words[i].substring(0, words[i].length() - 1));</span>
-<span class="nc" id="L135">						} catch (NumberFormatException e) {</span>
-<span class="nc" id="L136">							return CommandExecutionResult.error(&quot;Invalid donut size &quot; + words[i]);</span>
-<span class="fc" id="L137">						}</span>
+<span class="fc" id="L133">						hole = ChartNumber.parse(words[i].substring(0, words[i].length() - 1));</span>
+<span class="fc bfc" id="L134" title="All 2 branches covered.">						if (Double.isNaN(hole))</span>
+<span class="fc" id="L135">							return CommandExecutionResult.error(&quot;Invalid donut size &quot; + words[i]);</span>
 					}
-<span class="pc bpc" id="L139" title="2 of 4 branches missed.">					if (hole &lt;= 0 || hole &gt; 90)</span>
-<span class="nc" id="L140">						return CommandExecutionResult.error(&quot;The donut size must be between 1% and 90%&quot;);</span>
-<span class="fc" id="L141">					series.setDonutHole(hole / 100);</span>
+<span class="pc bpc" id="L137" title="2 of 4 branches missed.">					if (hole &lt;= 0 || hole &gt; 90)</span>
+<span class="nc" id="L138">						return CommandExecutionResult.error(&quot;The donut size must be between 1% and 90%&quot;);</span>
+<span class="fc" id="L139">					series.setDonutHole(hole / 100);</span>
 				}
 			}
 		}
 
-<span class="fc bfc" id="L146" title="All 2 branches covered.">		if (rawData == null)</span>
-<span class="fc" id="L147">			return diagram.openSeries(series);</span>
-<span class="fc" id="L148">		return diagram.addSeries(series);</span>
+<span class="fc bfc" id="L144" title="All 2 branches covered.">		if (rawData == null)</span>
+<span class="fc" id="L145">			return diagram.openSeries(series);</span>
+<span class="fc" id="L146">		return diagram.addSeries(series);</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L153">		return FIRST_TOKENS;</span>
+<span class="fc" id="L151">		return FIRST_TOKENS;</span>
 	}
 
 }

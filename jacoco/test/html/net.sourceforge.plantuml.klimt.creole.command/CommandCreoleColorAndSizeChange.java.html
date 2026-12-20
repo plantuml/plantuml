@@ -46,67 +46,69 @@ import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.regex.Matcher2;
 import net.sourceforge.plantuml.regex.Pattern2;
 import net.sourceforge.plantuml.style.ISkinSimple;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandCreoleColorAndSizeChange implements Command {
 
 	@Override
 	public Collection&lt;String&gt; starters() {
-<span class="fc" id="L54">		return Collections.singleton(&quot;&lt;f&quot;);</span>
+<span class="fc" id="L55">		return Collections.singleton(&quot;&lt;f&quot;);</span>
 	}
 
 	private final Pattern2 mypattern;
 
 	public static final String fontPattern = &quot;\\&lt;font(?:[%s]+size[%s]*=[%s]*[%g]?(\\d+)[%g]?|[%s]+color[%s]*=[%s]*[%g]?(#[0-9a-fA-F]{6}|\\w+)[%g]?)+[%s]*\\&gt;&quot;;
 
-<span class="fc" id="L61">	private static final Pattern2 pattern = Pattern2.cmpile(&quot;^(&quot; + fontPattern + &quot;(.*?)\\&lt;/font\\&gt;)&quot;);</span>
+<span class="fc" id="L62">	private static final Pattern2 pattern = Pattern2.cmpile(&quot;^(&quot; + fontPattern + &quot;(.*?)\\&lt;/font\\&gt;)&quot;);</span>
 
-<span class="fc" id="L63">	private static final Pattern2 patternEol = Pattern2.cmpile(&quot;^(&quot; + fontPattern + &quot;(.*))$&quot;);</span>
+<span class="fc" id="L64">	private static final Pattern2 patternEol = Pattern2.cmpile(&quot;^(&quot; + fontPattern + &quot;(.*))$&quot;);</span>
 
 	public static Command create() {
-<span class="fc" id="L66">		return new CommandCreoleColorAndSizeChange(pattern);</span>
+<span class="fc" id="L67">		return new CommandCreoleColorAndSizeChange(pattern);</span>
 	}
 
 	public static Command createEol() {
-<span class="fc" id="L70">		return new CommandCreoleColorAndSizeChange(patternEol);</span>
+<span class="fc" id="L71">		return new CommandCreoleColorAndSizeChange(patternEol);</span>
 	}
 
-<span class="fc" id="L73">	private CommandCreoleColorAndSizeChange(Pattern2 pattern) {</span>
-<span class="fc" id="L74">		this.mypattern = pattern;</span>
-<span class="fc" id="L75">	}</span>
+<span class="fc" id="L74">	private CommandCreoleColorAndSizeChange(Pattern2 pattern) {</span>
+<span class="fc" id="L75">		this.mypattern = pattern;</span>
+<span class="fc" id="L76">	}</span>
 
 	@Override
 	public int matchingSize(String line, int pos) {
-<span class="fc" id="L79">		final Matcher2 m = mypattern.matcher(line, pos);</span>
-<span class="fc bfc" id="L80" title="All 2 branches covered.">		if (m.find() == false)</span>
-<span class="fc" id="L81">			return 0;</span>
+<span class="fc" id="L80">		final Matcher2 m = mypattern.matcher(line, pos);</span>
+<span class="fc bfc" id="L81" title="All 2 branches covered.">		if (m.find() == false)</span>
+<span class="fc" id="L82">			return 0;</span>
 
-<span class="fc" id="L83">		return m.group(1).length();</span>
+<span class="fc" id="L84">		return m.group(1).length();</span>
 	}
 
 	@Override
 	public int executeAndAdvance(ISkinSimple skinSimple, String line, int pos, StripeSimple stripe)
 			throws NoSuchColorRuntimeException {
-<span class="fc" id="L89">		final Matcher2 m = mypattern.matcher(line, pos);</span>
-<span class="pc bpc" id="L90" title="1 of 2 branches missed.">		if (m.find() == false)</span>
-<span class="nc" id="L91">			throw new IllegalStateException();</span>
+<span class="fc" id="L90">		final Matcher2 m = mypattern.matcher(line, pos);</span>
+<span class="pc bpc" id="L91" title="1 of 2 branches missed.">		if (m.find() == false)</span>
+<span class="nc" id="L92">			throw new IllegalStateException();</span>
 
-<span class="fc" id="L93">		final FontConfiguration fc1 = stripe.getActualFontConfiguration();</span>
-<span class="fc" id="L94">		FontConfiguration fc2 = fc1;</span>
-<span class="pc bpc" id="L95" title="1 of 2 branches missed.">		if (m.group(2) != null)</span>
-<span class="nc" id="L96">			fc2 = fc2.changeSize(Integer.parseInt(m.group(2)));</span>
+<span class="fc" id="L94">		final FontConfiguration fc1 = stripe.getActualFontConfiguration();</span>
+<span class="fc" id="L95">		FontConfiguration fc2 = fc1;</span>
+		// A size too large for an int is ignored
+<span class="pc bpc" id="L97" title="3 of 4 branches missed.">		if (m.group(2) != null &amp;&amp; NumberParser.isInt(m.group(2)))</span>
+<span class="nc" id="L98">			fc2 = fc2.changeSize(NumberParser.parseInt(m.group(2), 0));</span>
 
-<span class="pc bpc" id="L98" title="1 of 2 branches missed.">		if (m.group(3) != null) {</span>
-<span class="fc" id="L99">			final String s = m.group(3);</span>
-<span class="fc" id="L100">			final HColor color = HColorSet.instance().getColorOrNull(s);</span>
-<span class="pc bpc" id="L101" title="1 of 2 branches missed.">			if (color == null)</span>
-<span class="nc" id="L102">				throw new NoSuchColorRuntimeException();</span>
-<span class="fc" id="L103">			fc2 = fc2.changeColorIncludingHyperlink(color);</span>
+<span class="pc bpc" id="L100" title="1 of 2 branches missed.">		if (m.group(3) != null) {</span>
+<span class="fc" id="L101">			final String s = m.group(3);</span>
+<span class="fc" id="L102">			final HColor color = HColorSet.instance().getColorOrNull(s);</span>
+<span class="pc bpc" id="L103" title="1 of 2 branches missed.">			if (color == null)</span>
+<span class="nc" id="L104">				throw new NoSuchColorRuntimeException();</span>
+<span class="fc" id="L105">			fc2 = fc2.changeColorIncludingHyperlink(color);</span>
 		}
 
-<span class="fc" id="L106">		stripe.setActualFontConfiguration(fc2);</span>
-<span class="fc" id="L107">		stripe.analyzeAndAdd(m.group(4));</span>
-<span class="fc" id="L108">		stripe.setActualFontConfiguration(fc1);</span>
-<span class="fc" id="L109">		return m.group(1).length();</span>
+<span class="fc" id="L108">		stripe.setActualFontConfiguration(fc2);</span>
+<span class="fc" id="L109">		stripe.analyzeAndAdd(m.group(4));</span>
+<span class="fc" id="L110">		stripe.setActualFontConfiguration(fc1);</span>
+<span class="fc" id="L111">		return m.group(1).length();</span>
 	}
 
 }

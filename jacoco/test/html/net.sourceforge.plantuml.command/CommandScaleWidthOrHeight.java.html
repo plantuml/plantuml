@@ -47,24 +47,25 @@ import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandScaleWidthOrHeight extends SingleLineCommand2&lt;AbstractDiagram&gt; {
 
-<span class="fc" id="L53">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;scale&quot;);</span>
+<span class="fc" id="L54">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;scale&quot;);</span>
 
-<span class="fc" id="L55">	public static final CommandScaleWidthOrHeight ME = new CommandScaleWidthOrHeight();</span>
+<span class="fc" id="L56">	public static final CommandScaleWidthOrHeight ME = new CommandScaleWidthOrHeight();</span>
 
 	private CommandScaleWidthOrHeight() {
-<span class="fc" id="L58">		super(getRegexConcat());</span>
-<span class="fc" id="L59">	}</span>
+<span class="fc" id="L59">		super(getRegexConcat());</span>
+<span class="fc" id="L60">	}</span>
 
 	static IRegex getRegexConcat() {
-<span class="fc" id="L62">		return RegexConcat.build(CommandScaleWidthOrHeight.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L63">		return RegexConcat.build(CommandScaleWidthOrHeight.class.getName(), RegexLeaf.start(), //</span>
 				new RegexLeaf(&quot;scale&quot;), //
-<span class="fc" id="L64">				RegexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L65">				RegexLeaf.spaceOneOrMore(), //</span>
 				new RegexLeaf(1, &quot;VALUE&quot;, &quot;([0-9.]+)&quot;), //
-<span class="fc" id="L66">				RegexLeaf.spaceOneOrMore(), //</span>
-<span class="fc" id="L67">				new RegexLeaf(1, &quot;WIDTH&quot;, &quot;(width|height)&quot;), RegexLeaf.end()); //</span>
+<span class="fc" id="L67">				RegexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L68">				new RegexLeaf(1, &quot;WIDTH&quot;, &quot;(width|height)&quot;), RegexLeaf.end()); //</span>
 	}
 
 	@Override
@@ -73,27 +74,29 @@ public class CommandScaleWidthOrHeight extends SingleLineCommand2&lt;AbstractDia
 		// 'scale N width' (or 'scale N height') resizes the final image so
 		// that the given dimension is exactly N pixels, keeping the aspect
 		// ratio; unlike the 'scale max' forms, it may enlarge a smaller image.
-<span class="nc" id="L76">		final boolean width = &quot;width&quot;.equalsIgnoreCase(arg.get(&quot;WIDTH&quot;, 0));</span>
-<span class="nc bnc" id="L77" title="All 2 branches missed.">		return &quot;Resizing the diagram so that its &quot; + (width ? &quot;width&quot; : &quot;height&quot;) + &quot; is &quot; + arg.get(&quot;VALUE&quot;, 0)</span>
+<span class="nc" id="L77">		final boolean width = &quot;width&quot;.equalsIgnoreCase(arg.get(&quot;WIDTH&quot;, 0));</span>
+<span class="nc bnc" id="L78" title="All 2 branches missed.">		return &quot;Resizing the diagram so that its &quot; + (width ? &quot;width&quot; : &quot;height&quot;) + &quot; is &quot; + arg.get(&quot;VALUE&quot;, 0)</span>
 				+ &quot; pixels&quot;;
 	}
 
 	@Override
 	protected CommandExecutionResult executeArg(AbstractDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
-<span class="nc" id="L84">		final double size = Double.parseDouble(arg.get(&quot;VALUE&quot;, 0));</span>
-<span class="nc" id="L85">		final boolean width = &quot;width&quot;.equalsIgnoreCase(arg.get(&quot;WIDTH&quot;, 0));</span>
-<span class="nc bnc" id="L86" title="All 2 branches missed.">		if (width) {</span>
-<span class="nc" id="L87">			diagram.setScale(new ScaleWidth(size));</span>
+<span class="nc" id="L85">		final double size = NumberParser.parseDouble(arg.get(&quot;VALUE&quot;, 0), Double.NaN);</span>
+<span class="nc bnc" id="L86" title="All 2 branches missed.">		if (Double.isNaN(size))</span>
+<span class="nc" id="L87">			return CommandExecutionResult.error(&quot;Invalid number \&quot;&quot; + arg.get(&quot;VALUE&quot;, 0) + &quot;\&quot;&quot;);</span>
+<span class="nc" id="L88">		final boolean width = &quot;width&quot;.equalsIgnoreCase(arg.get(&quot;WIDTH&quot;, 0));</span>
+<span class="nc bnc" id="L89" title="All 2 branches missed.">		if (width) {</span>
+<span class="nc" id="L90">			diagram.setScale(new ScaleWidth(size));</span>
 		} else {
-<span class="nc" id="L89">			diagram.setScale(new ScaleHeight(size));</span>
+<span class="nc" id="L92">			diagram.setScale(new ScaleHeight(size));</span>
 		}
-<span class="nc" id="L91">		return CommandExecutionResult.ok();</span>
+<span class="nc" id="L94">		return CommandExecutionResult.ok();</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L96">		return FIRST_TOKENS;</span>
+<span class="fc" id="L99">		return FIRST_TOKENS;</span>
 	}
 
 }

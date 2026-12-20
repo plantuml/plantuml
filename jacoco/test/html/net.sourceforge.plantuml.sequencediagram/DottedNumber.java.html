@@ -40,74 +40,82 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import net.sourceforge.plantuml.utils.NumberParser;
+
 public class DottedNumber {
 
 	private final List&lt;Integer&gt; nums;
 	private final List&lt;String&gt; separators;
 
-<span class="fc" id="L48">	private DottedNumber(List&lt;Integer&gt; nums, List&lt;String&gt; separators) {</span>
-<span class="fc" id="L49">		this.nums = nums;</span>
-<span class="fc" id="L50">		this.separators = separators;</span>
-<span class="fc" id="L51">	}</span>
+<span class="fc" id="L50">	private DottedNumber(List&lt;Integer&gt; nums, List&lt;String&gt; separators) {</span>
+<span class="fc" id="L51">		this.nums = nums;</span>
+<span class="fc" id="L52">		this.separators = separators;</span>
+<span class="fc" id="L53">	}</span>
 
-<span class="fc" id="L53">	private static final Pattern p = Pattern.compile(&quot;(\\d+)|(\\D+)&quot;);</span>
+<span class="fc" id="L55">	private static final Pattern p = Pattern.compile(&quot;(\\d+)|(\\D+)&quot;);</span>
 
+	/**
+	 * @return null when a number is too large for an int
+	 */
 	public static DottedNumber create(String value) {
-<span class="fc" id="L56">		final Matcher m = p.matcher(value);</span>
-<span class="fc" id="L57">		final List&lt;Integer&gt; nums = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L58">		final List&lt;String&gt; separators = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L59" title="All 2 branches covered.">		while (m.find()) {</span>
-<span class="fc" id="L60">			final String part = m.group();</span>
-<span class="pc bpc" id="L61" title="1 of 2 branches missed.">			if (isDigit(part.charAt(0))) {</span>
-<span class="fc" id="L62">				nums.add(Integer.parseInt(part));</span>
-			} else {
-<span class="nc" id="L64">				separators.add(part);</span>
+<span class="fc" id="L61">		final Matcher m = p.matcher(value);</span>
+<span class="fc" id="L62">		final List&lt;Integer&gt; nums = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L63">		final List&lt;String&gt; separators = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">		while (m.find()) {</span>
+<span class="fc" id="L65">			final String part = m.group();</span>
+<span class="fc bfc" id="L66" title="All 2 branches covered.">			if (isDigit(part.charAt(0))) {</span>
+<span class="fc" id="L67">				final Integer num = NumberParser.parseIntOrNull(part);</span>
+<span class="fc bfc" id="L68" title="All 2 branches covered.">				if (num == null)</span>
+<span class="fc" id="L69">					return null;</span>
+<span class="fc" id="L70">				nums.add(num);</span>
+<span class="fc" id="L71">			} else {</span>
+<span class="fc" id="L72">				separators.add(part);</span>
 			}
-<span class="fc" id="L66">		}</span>
-<span class="fc" id="L67">		return new DottedNumber(nums, separators);</span>
+<span class="fc" id="L74">		}</span>
+<span class="fc" id="L75">		return new DottedNumber(nums, separators);</span>
 	}
 
 	private static boolean isDigit(final char c) {
-<span class="pc bpc" id="L71" title="2 of 4 branches missed.">		return c &gt;= '0' &amp;&amp; c &lt;= '9';</span>
+<span class="pc bpc" id="L79" title="1 of 4 branches missed.">		return c &gt;= '0' &amp;&amp; c &lt;= '9';</span>
 	}
 
 	@Override
 	public String toString() {
-<span class="nc" id="L76">		final StringBuilder sb = new StringBuilder();</span>
-<span class="nc bnc" id="L77" title="All 2 branches missed.">		for (int i = 0; i &lt; nums.size(); i++) {</span>
-<span class="nc" id="L78">			sb.append(nums.get(i));</span>
-<span class="nc bnc" id="L79" title="All 2 branches missed.">			if (i &lt; separators.size()) {</span>
-<span class="nc" id="L80">				sb.append(separators.get(i));</span>
+<span class="nc" id="L84">		final StringBuilder sb = new StringBuilder();</span>
+<span class="nc bnc" id="L85" title="All 2 branches missed.">		for (int i = 0; i &lt; nums.size(); i++) {</span>
+<span class="nc" id="L86">			sb.append(nums.get(i));</span>
+<span class="nc bnc" id="L87" title="All 2 branches missed.">			if (i &lt; separators.size()) {</span>
+<span class="nc" id="L88">				sb.append(separators.get(i));</span>
 			}
 		}
-<span class="nc" id="L83">		return sb.toString();</span>
+<span class="nc" id="L91">		return sb.toString();</span>
 	}
 
 	public void incrementMinor(int step) {
-<span class="fc" id="L87">		final int last = nums.size() - 1;</span>
-<span class="fc" id="L88">		final int newValue = nums.get(last) + step;</span>
-<span class="fc" id="L89">		nums.set(last, newValue);</span>
-<span class="fc" id="L90">	}</span>
+<span class="fc" id="L95">		final int last = nums.size() - 1;</span>
+<span class="fc" id="L96">		final int newValue = nums.get(last) + step;</span>
+<span class="fc" id="L97">		nums.set(last, newValue);</span>
+<span class="fc" id="L98">	}</span>
 
 	public void incrementIntermediate() {
-<span class="nc bnc" id="L93" title="All 2 branches missed.">		final int intermediate = nums.size() == 1 ? 0 : nums.size() - 2;</span>
-<span class="nc" id="L94">		incrementIntermediate(intermediate);</span>
-<span class="nc" id="L95">	}</span>
+<span class="nc bnc" id="L101" title="All 2 branches missed.">		final int intermediate = nums.size() == 1 ? 0 : nums.size() - 2;</span>
+<span class="nc" id="L102">		incrementIntermediate(intermediate);</span>
+<span class="nc" id="L103">	}</span>
 
 	public void incrementIntermediate(int position) {
-<span class="nc" id="L98">		final int intermediate = position;</span>
-<span class="nc" id="L99">		final int newValue = nums.get(intermediate) + 1;</span>
-<span class="nc bnc" id="L100" title="All 2 branches missed.">		for (int i = intermediate + 1; i &lt; nums.size(); i++) {</span>
-<span class="nc" id="L101">			nums.set(i, 1);</span>
+<span class="nc" id="L106">		final int intermediate = position;</span>
+<span class="nc" id="L107">		final int newValue = nums.get(intermediate) + 1;</span>
+<span class="nc bnc" id="L108" title="All 2 branches missed.">		for (int i = intermediate + 1; i &lt; nums.size(); i++) {</span>
+<span class="nc" id="L109">			nums.set(i, 1);</span>
 		}
-<span class="nc" id="L103">		nums.set(intermediate, newValue);</span>
-<span class="nc" id="L104">	}</span>
+<span class="nc" id="L111">		nums.set(intermediate, newValue);</span>
+<span class="nc" id="L112">	}</span>
 
 	public String format(DecimalFormat format) {
-<span class="pc bpc" id="L107" title="2 of 4 branches missed.">		if (nums.size() == 1 &amp;&amp; separators.size() == 0) {</span>
-<span class="fc" id="L108">			return format.format(nums.get(0));</span>
+<span class="pc bpc" id="L115" title="2 of 4 branches missed.">		if (nums.size() == 1 &amp;&amp; separators.size() == 0) {</span>
+<span class="fc" id="L116">			return format.format(nums.get(0));</span>
 		}
-<span class="nc" id="L110">		return &quot;&lt;b&gt;&quot; + toString() + &quot;&lt;/b&gt;&quot;;</span>
+<span class="nc" id="L118">		return &quot;&lt;b&gt;&quot; + toString() + &quot;&lt;/b&gt;&quot;;</span>
 	}
 
 }

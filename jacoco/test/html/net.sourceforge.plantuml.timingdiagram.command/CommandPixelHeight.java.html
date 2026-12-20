@@ -49,50 +49,54 @@ import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.timingdiagram.Player;
 import net.sourceforge.plantuml.timingdiagram.TimingDiagram;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandPixelHeight extends SingleLineCommand2&lt;TimingDiagram&gt; {
 
 	public CommandPixelHeight() {
-<span class="fc" id="L56">		super(getRegexConcat());</span>
-<span class="fc" id="L57">	}</span>
+<span class="fc" id="L57">		super(getRegexConcat());</span>
+<span class="fc" id="L58">	}</span>
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L61">		return FirstTokens.ANYTHING;</span>
+<span class="fc" id="L62">		return FirstTokens.ANYTHING;</span>
 	}
 
 	private static IRegex getRegexConcat() {
-<span class="fc" id="L65">		return RegexConcat.build(CommandPixelHeight.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L66">		return RegexConcat.build(CommandPixelHeight.class.getName(), RegexLeaf.start(), //</span>
 				new RegexLeaf(1, &quot;PLAYER&quot;, &quot;([%pLN_.@]+)&quot;), //
-<span class="fc" id="L67">				RegexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L68">				RegexLeaf.spaceOneOrMore(), //</span>
 				new RegexLeaf(&quot;is&quot;), //
-<span class="fc" id="L69">				RegexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L70">				RegexLeaf.spaceOneOrMore(), //</span>
 				new RegexLeaf(1, &quot;NUM&quot;, &quot;([0-9]+)&quot;), //
-<span class="fc" id="L71">				RegexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L72">				RegexLeaf.spaceOneOrMore(), //</span>
 				new RegexLeaf(&quot;pixels?&quot;), //
-<span class="fc" id="L73">				RegexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L74">				RegexLeaf.spaceOneOrMore(), //</span>
 				new RegexLeaf(&quot;height&quot;), //
-<span class="fc" id="L75">				RegexLeaf.end());</span>
+<span class="fc" id="L76">				RegexLeaf.end());</span>
 	}
 
 	@Override
 	@Explain
 	protected String explainArg(LineLocation location, RegexResult arg) {
-<span class="nc" id="L81">		final String code = arg.get(&quot;PLAYER&quot;, 0);</span>
-<span class="nc" id="L82">		final String num = arg.get(&quot;NUM&quot;, 0);</span>
+<span class="nc" id="L82">		final String code = arg.get(&quot;PLAYER&quot;, 0);</span>
+<span class="nc" id="L83">		final String num = arg.get(&quot;NUM&quot;, 0);</span>
 		// executeArg fails when no player exists with this code
-<span class="nc" id="L84">		return &quot;Setting the height of player '&quot; + code + &quot;' to &quot; + num + &quot; pixels&quot;;</span>
+<span class="nc" id="L85">		return &quot;Setting the height of player '&quot; + code + &quot;' to &quot; + num + &quot; pixels&quot;;</span>
 	}
 
 	@Override
 	final protected CommandExecutionResult executeArg(TimingDiagram diagram, LineLocation location, RegexResult arg, ParserPass currentPass) {
-<span class="fc" id="L89">		final String code = arg.get(&quot;PLAYER&quot;, 0);</span>
-<span class="fc" id="L90">		final Player player = diagram.getPlayer(code);</span>
-<span class="pc bpc" id="L91" title="1 of 2 branches missed.">		if (player == null) {</span>
-<span class="nc" id="L92">			return CommandExecutionResult.error(&quot;No such participant &quot; + code);</span>
+<span class="fc" id="L90">		final String code = arg.get(&quot;PLAYER&quot;, 0);</span>
+<span class="fc" id="L91">		final Player player = diagram.getPlayer(code);</span>
+<span class="pc bpc" id="L92" title="1 of 2 branches missed.">		if (player == null) {</span>
+<span class="nc" id="L93">			return CommandExecutionResult.error(&quot;No such participant &quot; + code);</span>
 		}
-<span class="fc" id="L94">		player.setHeight(Integer.parseInt(arg.get(&quot;NUM&quot;, 0)));</span>
-<span class="fc" id="L95">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L95">		final Integer height = NumberParser.parseIntOrNull(arg.get(&quot;NUM&quot;, 0));</span>
+<span class="pc bpc" id="L96" title="1 of 2 branches missed.">		if (height == null)</span>
+<span class="nc" id="L97">			return CommandExecutionResult.error(&quot;Invalid number \&quot;&quot; + arg.get(&quot;NUM&quot;, 0) + &quot;\&quot;&quot;);</span>
+<span class="fc" id="L98">		player.setHeight(height);</span>
+<span class="fc" id="L99">		return CommandExecutionResult.ok();</span>
 	}
 
 }

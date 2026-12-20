@@ -51,58 +51,62 @@ import net.sourceforge.plantuml.timingdiagram.AbstractNumericPlayer;
 import net.sourceforge.plantuml.timingdiagram.Player;
 import net.sourceforge.plantuml.timingdiagram.TimingDiagram;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandTicks extends SingleLineCommand2&lt;TimingDiagram&gt; {
 
 	public CommandTicks() {
-<span class="fc" id="L58">		super(getRegexConcat());</span>
-<span class="fc" id="L59">	}</span>
+<span class="fc" id="L59">		super(getRegexConcat());</span>
+<span class="fc" id="L60">	}</span>
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L63">		return FirstTokens.ANYTHING;</span>
+<span class="fc" id="L64">		return FirstTokens.ANYTHING;</span>
 	}
 
 	private static IRegex getRegexConcat() {
-<span class="fc" id="L67">		return RegexConcat.build(CommandTicks.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L68">		return RegexConcat.build(CommandTicks.class.getName(), RegexLeaf.start(), //</span>
 				new RegexLeaf(1, &quot;PLAYER&quot;, &quot;([%pLN_.@]+)&quot;), //
-<span class="fc" id="L69">				RegexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L70">				RegexLeaf.spaceOneOrMore(), //</span>
 				new RegexLeaf(&quot;ticks&quot;), //
-<span class="fc" id="L71">				RegexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L72">				RegexLeaf.spaceOneOrMore(), //</span>
 				new RegexOr(new RegexLeaf(&quot;every&quot;),
-<span class="fc" id="L73">						new RegexConcat(new RegexLeaf(&quot;num&quot;), RegexLeaf.spaceOneOrMore(), new RegexLeaf(&quot;on&quot;),</span>
-<span class="fc" id="L74">								RegexLeaf.spaceOneOrMore(), new RegexLeaf(&quot;multiple&quot;))),</span>
-<span class="fc" id="L75">				RegexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L74">						new RegexConcat(new RegexLeaf(&quot;num&quot;), RegexLeaf.spaceOneOrMore(), new RegexLeaf(&quot;on&quot;),</span>
+<span class="fc" id="L75">								RegexLeaf.spaceOneOrMore(), new RegexLeaf(&quot;multiple&quot;))),</span>
+<span class="fc" id="L76">				RegexLeaf.spaceOneOrMore(), //</span>
 				new RegexLeaf(1, &quot;NUM&quot;, &quot;([0-9]+)&quot;), //
-<span class="fc" id="L77">				RegexLeaf.end());</span>
+<span class="fc" id="L78">				RegexLeaf.end());</span>
 	}
 
 	@Override
 	@Explain
 	protected String explainArg(LineLocation location, RegexResult arg) {
-<span class="nc" id="L83">		final String code = arg.get(&quot;PLAYER&quot;, 0);</span>
-<span class="nc" id="L84">		final String num = arg.get(&quot;NUM&quot;, 0);</span>
+<span class="nc" id="L84">		final String code = arg.get(&quot;PLAYER&quot;, 0);</span>
+<span class="nc" id="L85">		final String num = arg.get(&quot;NUM&quot;, 0);</span>
 		// executeArg fails when no player exists with this code
 		// The tick interval is applied only when the player is analog; it is silently ignored otherwise
-<span class="nc" id="L87">		return &quot;Setting the tick interval of player '&quot; + code + &quot;' to &quot; + num;</span>
+<span class="nc" id="L88">		return &quot;Setting the tick interval of player '&quot; + code + &quot;' to &quot; + num;</span>
 	}
 
 	@Override
 	final protected CommandExecutionResult executeArg(TimingDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
-<span class="fc" id="L93">		final String code = arg.get(&quot;PLAYER&quot;, 0);</span>
-<span class="fc" id="L94">		final Player player = diagram.getPlayer(code);</span>
-<span class="pc bpc" id="L95" title="1 of 2 branches missed.">		if (player == null) {</span>
-<span class="nc" id="L96">			return CommandExecutionResult.error(&quot;No such participant &quot; + code);</span>
+<span class="fc" id="L94">		final String code = arg.get(&quot;PLAYER&quot;, 0);</span>
+<span class="fc" id="L95">		final Player player = diagram.getPlayer(code);</span>
+<span class="pc bpc" id="L96" title="1 of 2 branches missed.">		if (player == null) {</span>
+<span class="nc" id="L97">			return CommandExecutionResult.error(&quot;No such participant &quot; + code);</span>
 		}
-<span class="pc bpc" id="L98" title="1 of 2 branches missed.">		if (player instanceof AbstractNumericPlayer) {</span>
-<span class="fc" id="L99">			final int ticks = Integer.parseInt(arg.get(&quot;NUM&quot;, 0));</span>
+<span class="pc bpc" id="L99" title="1 of 2 branches missed.">		if (player instanceof AbstractNumericPlayer) {</span>
+			// -1 when too large for an int
+<span class="fc" id="L101">			final int ticks = NumberParser.parseInt(arg.get(&quot;NUM&quot;, 0), -1);</span>
+<span class="pc bpc" id="L102" title="1 of 2 branches missed.">			if (ticks == -1)</span>
+<span class="nc" id="L103">				return CommandExecutionResult.error(&quot;Invalid number \&quot;&quot; + arg.get(&quot;NUM&quot;, 0) + &quot;\&quot;&quot;);</span>
 			// The ticks are the multiples of this number, so 0 crashed with a division by zero
-<span class="fc bfc" id="L101" title="All 2 branches covered.">			if (ticks == 0)</span>
-<span class="fc" id="L102">				return CommandExecutionResult.error(&quot;The tick interval must be greater than 0&quot;);</span>
-<span class="fc" id="L103">			((AbstractNumericPlayer) player).setTicks(ticks);</span>
+<span class="fc bfc" id="L105" title="All 2 branches covered.">			if (ticks == 0)</span>
+<span class="fc" id="L106">				return CommandExecutionResult.error(&quot;The tick interval must be greater than 0&quot;);</span>
+<span class="fc" id="L107">			((AbstractNumericPlayer) player).setTicks(ticks);</span>
 		}
-<span class="fc" id="L105">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L109">		return CommandExecutionResult.ok();</span>
 	}
 
 }

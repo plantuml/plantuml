@@ -38,55 +38,56 @@ package net.sourceforge.plantuml.gantt.core;
 import java.time.Duration;
 import java.time.LocalTime;
 
+import net.sourceforge.plantuml.utils.NumberParser;
+
 public class TimeRange {
 
 	private final LocalTime start;
 	private final LocalTime end;
 
 	public TimeRange(String start, String end) {
-<span class="fc" id="L47">		this(parse(start), parse(end));</span>
-<span class="fc" id="L48">	}</span>
+<span class="fc" id="L49">		this(parse(start), parse(end));</span>
+<span class="fc" id="L50">	}</span>
 
-<span class="fc" id="L50">	public TimeRange(LocalTime start, LocalTime end) {</span>
-<span class="fc" id="L51">		this.start = start;</span>
-<span class="fc" id="L52">		this.end = end;</span>
-<span class="fc" id="L53">	}</span>
+<span class="fc" id="L52">	public TimeRange(LocalTime start, LocalTime end) {</span>
+<span class="fc" id="L53">		this.start = start;</span>
+<span class="fc" id="L54">		this.end = end;</span>
+<span class="fc" id="L55">	}</span>
 
 	private static LocalTime parse(String time) {
-<span class="fc" id="L56">		final int index = time.indexOf(':');</span>
-<span class="pc bpc" id="L57" title="1 of 2 branches missed.">		if (index == -1)</span>
-<span class="nc" id="L58">			throw new IllegalArgumentException(&quot;Invalid time: &quot; + time);</span>
+<span class="fc" id="L58">		final int index = time.indexOf(':');</span>
+<span class="pc bpc" id="L59" title="1 of 2 branches missed.">		if (index == -1)</span>
+<span class="nc" id="L60">			throw new IllegalArgumentException(&quot;Invalid time: &quot; + time);</span>
 
-		try {
-<span class="fc" id="L61">			final int hour = Integer.parseInt(time.substring(0, index).trim());</span>
-<span class="fc" id="L62">			final int minute = Integer.parseInt(time.substring(index + 1).trim());</span>
-<span class="fc" id="L63">			return LocalTime.of(hour, minute);</span>
-<span class="nc" id="L64">		} catch (Exception e) {</span>
-<span class="nc" id="L65">			return null;</span>
-		}
+		// null for an invalid number, or for one LocalTime.of refuses
+<span class="fc" id="L63">		final int hour = NumberParser.parseInt(time.substring(0, index).trim(), -1);</span>
+<span class="fc" id="L64">		final int minute = NumberParser.parseInt(time.substring(index + 1).trim(), -1);</span>
+<span class="pc bpc" id="L65" title="4 of 8 branches missed.">		if (hour &lt; 0 || hour &gt; 23 || minute &lt; 0 || minute &gt; 59)</span>
+<span class="nc" id="L66">			return null;</span>
+<span class="fc" id="L67">		return LocalTime.of(hour, minute);</span>
 	}
 
 	public LocalTime getStart() {
-<span class="fc" id="L70">		return start;</span>
+<span class="fc" id="L71">		return start;</span>
 	}
 
 	public LocalTime getEnd() {
-<span class="fc" id="L74">		return end;</span>
+<span class="fc" id="L75">		return end;</span>
 	}
 
 	public boolean contains(LocalTime time) {
-<span class="nc bnc" id="L78" title="All 2 branches missed.">		if (time == null)</span>
-<span class="nc" id="L79">			return false;</span>
-<span class="nc bnc" id="L80" title="All 4 branches missed.">		return time.isBefore(start) == false &amp;&amp; time.isBefore(end);</span>
+<span class="nc bnc" id="L79" title="All 2 branches missed.">		if (time == null)</span>
+<span class="nc" id="L80">			return false;</span>
+<span class="nc bnc" id="L81" title="All 4 branches missed.">		return time.isBefore(start) == false &amp;&amp; time.isBefore(end);</span>
 	}
 
 	@Override
 	public String toString() {
-<span class="nc" id="L85">		return start + &quot;-&quot; + end;</span>
+<span class="nc" id="L86">		return start + &quot;-&quot; + end;</span>
 	}
 
 	public Duration getDuration() {
-<span class="fc" id="L89">		return Duration.between(getStart(), getEnd());</span>
+<span class="fc" id="L90">		return Duration.between(getStart(), getEnd());</span>
 	}
 
 }

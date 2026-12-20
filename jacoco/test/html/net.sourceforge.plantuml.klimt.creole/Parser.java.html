@@ -38,56 +38,59 @@ package net.sourceforge.plantuml.klimt.creole;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-<span class="nc" id="L41">public class Parser {</span>
+import net.sourceforge.plantuml.utils.NumberParser;
+
+<span class="nc" id="L43">public class Parser {</span>
 
 	public static final String MONOSPACED = &quot;monospaced&quot;;
 
 	public static boolean isLatexStart(String line) {
-<span class="fc" id="L46">		return line.equals(&quot;&lt;latex&gt;&quot;);</span>
+<span class="fc" id="L48">		return line.equals(&quot;&lt;latex&gt;&quot;);</span>
 	}
 
 	public static boolean isLatexEnd(String line) {
-<span class="fc" id="L50">		return line.equals(&quot;&lt;/latex&gt;&quot;);</span>
+<span class="fc" id="L52">		return line.equals(&quot;&lt;/latex&gt;&quot;);</span>
 	}
 
 	public static boolean isCodeStart(String line) {
-<span class="fc" id="L54">		return line.equals(&quot;&lt;code&gt;&quot;);</span>
+<span class="fc" id="L56">		return line.equals(&quot;&lt;code&gt;&quot;);</span>
 	}
 
 	public static boolean isCodeEnd(String line) {
-<span class="fc" id="L58">		return line.equals(&quot;&lt;/code&gt;&quot;);</span>
+<span class="fc" id="L60">		return line.equals(&quot;&lt;/code&gt;&quot;);</span>
 	}
 
 	public static boolean isTreeStart(CharSequence line) {
-<span class="fc bfc" id="L62" title="All 2 branches covered.">		if (line.length() &lt; 2)</span>
-<span class="fc" id="L63">			return false;</span>
-<span class="pc bpc" id="L64" title="3 of 4 branches missed.">		return line.charAt(0) == '|' &amp;&amp; line.charAt(1) == '_';</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">		if (line.length() &lt; 2)</span>
+<span class="fc" id="L65">			return false;</span>
+<span class="pc bpc" id="L66" title="3 of 4 branches missed.">		return line.charAt(0) == '|' &amp;&amp; line.charAt(1) == '_';</span>
 	}
 
-<span class="fc" id="L67">	private static final Pattern SCALE = Pattern.compile(&quot;(?:scale=|\\*)([0-9.]+)&quot;);</span>
+<span class="fc" id="L69">	private static final Pattern SCALE = Pattern.compile(&quot;(?:scale=|\\*)([0-9.]+)&quot;);</span>
 
 	public static double getScale(String s, double def) {
-<span class="fc bfc" id="L70" title="All 2 branches covered.">		if (s == null)</span>
-<span class="fc" id="L71">			return def;</span>
+<span class="fc bfc" id="L72" title="All 2 branches covered.">		if (s == null)</span>
+<span class="fc" id="L73">			return def;</span>
 
-<span class="fc" id="L73">		final Matcher m = SCALE.matcher(s);</span>
-<span class="fc bfc" id="L74" title="All 2 branches covered.">		if (m.find())</span>
-<span class="fc" id="L75">			return Double.parseDouble(m.group(1));</span>
+<span class="fc" id="L75">		final Matcher m = SCALE.matcher(s);</span>
+<span class="fc bfc" id="L76" title="All 2 branches covered.">		if (m.find())</span>
+			// &quot;1.2.3&quot; goes through the regex: the default, as without a scale
+<span class="fc" id="L78">			return NumberParser.parseDouble(m.group(1), def);</span>
 
-<span class="fc" id="L77">		return def;</span>
+<span class="fc" id="L80">		return def;</span>
 	}
 
-<span class="fc" id="L80">	private static final Pattern COLOR = Pattern.compile(&quot;color[= :](#[0-9a-fA-F]{1,6}|\\w+)&quot;);</span>
+<span class="fc" id="L83">	private static final Pattern COLOR = Pattern.compile(&quot;color[= :](#[0-9a-fA-F]{1,6}|\\w+)&quot;);</span>
 
 	public static String getColor(String s) {
-<span class="pc bpc" id="L83" title="1 of 2 branches missed.">		if (s == null)</span>
-<span class="nc" id="L84">			return null;</span>
+<span class="pc bpc" id="L86" title="1 of 2 branches missed.">		if (s == null)</span>
+<span class="nc" id="L87">			return null;</span>
 
-<span class="fc" id="L86">		final Matcher m = COLOR.matcher(s);</span>
-<span class="fc bfc" id="L87" title="All 2 branches covered.">		if (m.find())</span>
-<span class="fc" id="L88">			return m.group(1);</span>
+<span class="fc" id="L89">		final Matcher m = COLOR.matcher(s);</span>
+<span class="fc bfc" id="L90" title="All 2 branches covered.">		if (m.find())</span>
+<span class="fc" id="L91">			return m.group(1);</span>
 
-<span class="fc" id="L90">		return null;</span>
+<span class="fc" id="L93">		return null;</span>
 	}
 
 }

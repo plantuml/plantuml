@@ -48,59 +48,66 @@ import net.sourceforge.plantuml.gantt.DaysAsDates;
 import net.sourceforge.plantuml.gantt.Failable;
 import net.sourceforge.plantuml.gantt.GanttDiagram;
 import net.sourceforge.plantuml.gantt.time.TimePoint;
+import net.sourceforge.plantuml.utils.NumberParser;
 
-<span class="fc" id="L52">public class ComplementIntervals implements Something&lt;GanttDiagram&gt; {</span>
+<span class="fc" id="L53">public class ComplementIntervals implements Something&lt;GanttDiagram&gt; {</span>
 
 	@Override
 	public UBrexPart toUnicodeBracketedExpressionComplement() {
-<span class="nc" id="L56">		return new UBrexOr(toRegexB(), toRegexE());</span>
+<span class="nc" id="L57">		return new UBrexOr(toRegexB(), toRegexE());</span>
 	}
 
 	private UBrexPart toRegexB() {
-<span class="nc" id="L60">		final DayPattern dayPattern1 = new DayPattern(&quot;1&quot;);</span>
-<span class="nc" id="L61">		final DayPattern dayPattern2 = new DayPattern(&quot;2&quot;);</span>
-<span class="nc" id="L62">		return UBrexConcat.build( //</span>
-<span class="nc" id="L63">				dayPattern1.toUbrex(), //</span>
-<span class="nc" id="L64">				Words.uexactly(Words.TO), //</span>
-<span class="nc" id="L65">				Words.uzeroOrMore(Words.THE), //</span>
-<span class="nc" id="L66">				UBrexLeaf.spaceOneOrMore(), //</span>
-<span class="nc" id="L67">				dayPattern2.toUbrex() //</span>
+<span class="nc" id="L61">		final DayPattern dayPattern1 = new DayPattern(&quot;1&quot;);</span>
+<span class="nc" id="L62">		final DayPattern dayPattern2 = new DayPattern(&quot;2&quot;);</span>
+<span class="nc" id="L63">		return UBrexConcat.build( //</span>
+<span class="nc" id="L64">				dayPattern1.toUbrex(), //</span>
+<span class="nc" id="L65">				Words.uexactly(Words.TO), //</span>
+<span class="nc" id="L66">				Words.uzeroOrMore(Words.THE), //</span>
+<span class="nc" id="L67">				UBrexLeaf.spaceOneOrMore(), //</span>
+<span class="nc" id="L68">				dayPattern2.toUbrex() //</span>
 		);
 	}
 
 	private UBrexPart toRegexE() {
-<span class="nc" id="L72">		return UBrexConcat.build( //</span>
+<span class="nc" id="L73">		return UBrexConcat.build( //</span>
 				new UBrexLeaf(&quot;「dD」+&quot;), //
 				new UBrexNamed(&quot;ECOUNT1&quot;, new UBrexLeaf(&quot;〇+〴d&quot;)), //
-<span class="nc" id="L75">				Words.uexactly(Words.TO), //</span>
-<span class="nc" id="L76">				Words.uzeroOrMore(Words.THE), //</span>
-<span class="nc" id="L77">				UBrexLeaf.spaceOneOrMore(), //</span>
+<span class="nc" id="L76">				Words.uexactly(Words.TO), //</span>
+<span class="nc" id="L77">				Words.uzeroOrMore(Words.THE), //</span>
+<span class="nc" id="L78">				UBrexLeaf.spaceOneOrMore(), //</span>
 				new UBrexLeaf(&quot;「dD」+&quot;), //
 				new UBrexNamed(&quot;ECOUNT2&quot;, new UBrexLeaf(&quot;〇+〴d&quot;)));
 	}
 
 	@Override
 	public Failable&lt;DaysAsDates&gt; getMe(GanttDiagram gantt, CaptureLookup arg) {
-<span class="nc" id="L84">		final LocalDate d1 = new DayPattern(&quot;1&quot;).getDay(arg);</span>
-<span class="nc bnc" id="L85" title="All 2 branches missed.">		if (d1 != null) {</span>
-<span class="nc" id="L86">			final LocalDate d2 = new DayPattern(&quot;2&quot;).getDay(arg);</span>
-<span class="nc" id="L87">			return Failable.ok(new DaysAsDates(d1, d2));</span>
+<span class="nc" id="L85">		final LocalDate d1 = new DayPattern(&quot;1&quot;).getDay(arg);</span>
+<span class="nc bnc" id="L86" title="All 2 branches missed.">		if (d1 != null) {</span>
+<span class="nc" id="L87">			final LocalDate d2 = new DayPattern(&quot;2&quot;).getDay(arg);</span>
+<span class="nc" id="L88">			return Failable.ok(new DaysAsDates(d1, d2));</span>
 		}
 
-<span class="nc bnc" id="L90" title="All 2 branches missed.">		if (arg.findFirstValueByKey(&quot;ECOUNT1&quot;) != null)</span>
-<span class="nc" id="L91">			return Failable.ok(resultE(gantt, arg));</span>
+<span class="nc bnc" id="L91" title="All 2 branches missed.">		if (arg.findFirstValueByKey(&quot;ECOUNT1&quot;) != null)</span>
+<span class="nc" id="L92">			return resultE(gantt, arg);</span>
 
-<span class="nc" id="L93">		throw new IllegalStateException();</span>
+<span class="nc" id="L94">		throw new IllegalStateException();</span>
 	}
 
-	private DaysAsDates resultE(GanttDiagram gantt, CaptureLookup arg) {
-<span class="nc" id="L97">		final int day1 = Integer.parseInt(arg.findFirstValueByKey(&quot;ECOUNT1&quot;));</span>
-<span class="nc" id="L98">		final TimePoint date1 = gantt.getMinTimePoint().addDays(day1);</span>
+	private Failable&lt;DaysAsDates&gt; resultE(GanttDiagram gantt, CaptureLookup arg) {
+<span class="nc" id="L98">		final String count1 = arg.findFirstValueByKey(&quot;ECOUNT1&quot;);</span>
+<span class="nc" id="L99">		final String count2 = arg.findFirstValueByKey(&quot;ECOUNT2&quot;);</span>
+<span class="nc" id="L100">		final Integer day1 = NumberParser.parseIntOrNull(count1);</span>
+<span class="nc bnc" id="L101" title="All 2 branches missed.">		if (day1 == null)</span>
+<span class="nc" id="L102">			return Failable.error(&quot;Invalid number \&quot;&quot; + count1 + &quot;\&quot;&quot;);</span>
+<span class="nc" id="L103">		final Integer day2 = NumberParser.parseIntOrNull(count2);</span>
+<span class="nc bnc" id="L104" title="All 2 branches missed.">		if (day2 == null)</span>
+<span class="nc" id="L105">			return Failable.error(&quot;Invalid number \&quot;&quot; + count2 + &quot;\&quot;&quot;);</span>
 
-<span class="nc" id="L100">		final int day2 = Integer.parseInt(arg.findFirstValueByKey(&quot;ECOUNT2&quot;));</span>
-<span class="nc" id="L101">		final TimePoint date2 = gantt.getMinTimePoint().addDays(day2);</span>
+<span class="nc" id="L107">		final TimePoint date1 = gantt.getMinTimePoint().addDays(day1);</span>
+<span class="nc" id="L108">		final TimePoint date2 = gantt.getMinTimePoint().addDays(day2);</span>
 
-<span class="nc" id="L103">		return new DaysAsDates(date1.toDay(), date2.toDay());</span>
+<span class="nc" id="L110">		return Failable.ok(new DaysAsDates(date1.toDay(), date2.toDay()));</span>
 	}
 
 }

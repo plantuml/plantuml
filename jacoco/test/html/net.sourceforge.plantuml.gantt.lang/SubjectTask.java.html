@@ -490,8 +490,8 @@ public class SubjectTask implements Subject&lt;GanttDiagram&gt; {
 <span class="fc" id="L490">				final String part = st.nextToken().trim();</span>
 <span class="fc bfc" id="L491" title="All 2 branches covered.">				if (part.length() &gt; 0) {</span>
 <span class="fc" id="L492">					final boolean ok = gantt.affectResource(result, part);</span>
-<span class="pc bpc" id="L493" title="1 of 2 branches missed.">					if (ok == false)</span>
-<span class="nc" id="L494">						return Failable.error(&quot;Bad argument for resource&quot;);</span>
+<span class="fc bfc" id="L493" title="All 2 branches covered.">					if (ok == false)</span>
+<span class="fc" id="L494">						return Failable.error(&quot;Bad argument for resource&quot;);</span>
 
 				}
 <span class="fc" id="L497">			}</span>

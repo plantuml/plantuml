@@ -34,6 +34,8 @@
  */
 package net.sourceforge.plantuml.chart.command;
 
+import net.sourceforge.plantuml.utils.NumberParser;
+
 /**
  * Reads the numbers written in a chart.
  *
@@ -43,6 +45,8 @@ package net.sourceforge.plantuml.chart.command;
  * fitting an automatic range to it never ended (issue #3030), and drawing it crashed
  * or left NaN in the output. They are rejected here, as any other invalid number, so
  * that the caller reports the line with its usual message.
+ *
+ * Nothing is thrown: an invalid number is NaN, which the caller tests.
  */
 final class ChartNumber {
 
@@ -50,15 +54,14 @@ final class ChartNumber {
 	}
 
 	/**
-	 * The finite value of text.
-	 *
-	 * @throws NumberFormatException when text is not a number, or is not a finite one
+	 * The finite value of text, or NaN when text is not a number, or is not a finite
+	 * one: callers test the result with {@link Double#isNaN(double)}.
 	 */
 	static double parse(String text) {
-<span class="fc" id="L58">		final double value = Double.parseDouble(text);</span>
-<span class="fc bfc" id="L59" title="All 4 branches covered.">		if (Double.isNaN(value) || Double.isInfinite(value))</span>
-<span class="fc" id="L60">			throw new NumberFormatException(&quot;Not a finite number: &quot; + text);</span>
-<span class="fc" id="L61">		return value;</span>
+<span class="fc" id="L61">		final double value = NumberParser.parseDouble(text, Double.NaN);</span>
+<span class="fc bfc" id="L62" title="All 2 branches covered.">		if (Double.isInfinite(value))</span>
+<span class="fc" id="L63">			return Double.NaN;</span>
+<span class="fc" id="L64">		return value;</span>
 	}
 
 }

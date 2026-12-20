@@ -149,79 +149,78 @@ final class ChartCartesianData {
 	}
 
 	private static Double parseNumber(String text) {
-		try {
-<span class="fc" id="L153">			return ChartNumber.parse(text);</span>
-<span class="fc" id="L154">		} catch (NumberFormatException e) {</span>
-<span class="fc" id="L155">			return null;</span>
-		}
+<span class="fc" id="L152">		final double value = ChartNumber.parse(text);</span>
+<span class="fc bfc" id="L153" title="All 2 branches covered.">		if (Double.isNaN(value))</span>
+<span class="fc" id="L154">			return null;</span>
+<span class="fc" id="L155">		return value;</span>
 	}
 
 	// Splits on a separator outside quotes and outside nested brackets; null when unbalanced
 	private static List&lt;String&gt; split(String s, char separator) {
-<span class="fc" id="L161">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L162">		final StringBuilder current = new StringBuilder();</span>
-<span class="fc" id="L163">		char quote = 0;</span>
-<span class="fc" id="L164">		int depth = 0;</span>
-<span class="fc bfc" id="L165" title="All 2 branches covered.">		for (int i = 0; i &lt; s.length(); i++) {</span>
-<span class="fc" id="L166">			final char c = s.charAt(i);</span>
-<span class="fc bfc" id="L167" title="All 2 branches covered.">			if (quote != 0) {</span>
-<span class="fc bfc" id="L168" title="All 2 branches covered.">				if (c == quote)</span>
-<span class="fc" id="L169">					quote = 0;</span>
-<span class="fc bfc" id="L170" title="All 6 branches covered.">			} else if (c == '&quot;' || (c == '\'' &amp;&amp; startsText(current))) {</span>
-<span class="fc" id="L171">				quote = c;</span>
-<span class="fc bfc" id="L172" title="All 2 branches covered.">			} else if (ChartDataItems.isOpening(c)) {</span>
-<span class="fc" id="L173">				depth++;</span>
-<span class="fc bfc" id="L174" title="All 6 branches covered.">			} else if (c == ']' || c == '}' || c == ')') {</span>
-<span class="fc" id="L175">				depth--;</span>
-<span class="pc bpc" id="L176" title="1 of 2 branches missed.">				if (depth &lt; 0)</span>
-<span class="nc" id="L177">					return null;</span>
-<span class="fc bfc" id="L178" title="All 4 branches covered.">			} else if (c == separator &amp;&amp; depth == 0) {</span>
-<span class="fc" id="L179">				result.add(current.toString());</span>
-<span class="fc" id="L180">				current.setLength(0);</span>
-<span class="fc" id="L181">				continue;</span>
+<span class="fc" id="L160">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L161">		final StringBuilder current = new StringBuilder();</span>
+<span class="fc" id="L162">		char quote = 0;</span>
+<span class="fc" id="L163">		int depth = 0;</span>
+<span class="fc bfc" id="L164" title="All 2 branches covered.">		for (int i = 0; i &lt; s.length(); i++) {</span>
+<span class="fc" id="L165">			final char c = s.charAt(i);</span>
+<span class="fc bfc" id="L166" title="All 2 branches covered.">			if (quote != 0) {</span>
+<span class="fc bfc" id="L167" title="All 2 branches covered.">				if (c == quote)</span>
+<span class="fc" id="L168">					quote = 0;</span>
+<span class="fc bfc" id="L169" title="All 6 branches covered.">			} else if (c == '&quot;' || (c == '\'' &amp;&amp; startsText(current))) {</span>
+<span class="fc" id="L170">				quote = c;</span>
+<span class="fc bfc" id="L171" title="All 2 branches covered.">			} else if (ChartDataItems.isOpening(c)) {</span>
+<span class="fc" id="L172">				depth++;</span>
+<span class="fc bfc" id="L173" title="All 6 branches covered.">			} else if (c == ']' || c == '}' || c == ')') {</span>
+<span class="fc" id="L174">				depth--;</span>
+<span class="pc bpc" id="L175" title="1 of 2 branches missed.">				if (depth &lt; 0)</span>
+<span class="nc" id="L176">					return null;</span>
+<span class="fc bfc" id="L177" title="All 4 branches covered.">			} else if (c == separator &amp;&amp; depth == 0) {</span>
+<span class="fc" id="L178">				result.add(current.toString());</span>
+<span class="fc" id="L179">				current.setLength(0);</span>
+<span class="fc" id="L180">				continue;</span>
 			}
-<span class="fc" id="L183">			current.append(c);</span>
+<span class="fc" id="L182">			current.append(c);</span>
 		}
-<span class="pc bpc" id="L185" title="1 of 4 branches missed.">		if (quote != 0 || depth != 0)</span>
-<span class="fc" id="L186">			return null;</span>
-<span class="fc" id="L187">		result.add(current.toString());</span>
-<span class="fc" id="L188">		return result;</span>
+<span class="pc bpc" id="L184" title="1 of 4 branches missed.">		if (quote != 0 || depth != 0)</span>
+<span class="fc" id="L185">			return null;</span>
+<span class="fc" id="L186">		result.add(current.toString());</span>
+<span class="fc" id="L187">		return result;</span>
 	}
 
 	// A single quote only opens a quoted text where a text starts, so that an apostrophe, as
 	// in Driver's: 5, needs no quoting
 	private static boolean startsText(StringBuilder current) {
-<span class="fc" id="L194">		final String before = current.toString().trim();</span>
-<span class="fc bfc" id="L195" title="All 2 branches covered.">		if (before.isEmpty())</span>
-<span class="fc" id="L196">			return true;</span>
-<span class="fc" id="L197">		final char last = before.charAt(before.length() - 1);</span>
-<span class="pc bpc" id="L198" title="1 of 6 branches missed.">		return last == ':' || last == ',' || ChartDataItems.isOpening(last);</span>
+<span class="fc" id="L193">		final String before = current.toString().trim();</span>
+<span class="fc bfc" id="L194" title="All 2 branches covered.">		if (before.isEmpty())</span>
+<span class="fc" id="L195">			return true;</span>
+<span class="fc" id="L196">		final char last = before.charAt(before.length() - 1);</span>
+<span class="pc bpc" id="L197" title="1 of 6 branches missed.">		return last == ':' || last == ',' || ChartDataItems.isOpening(last);</span>
 	}
 
 		String getError() {
-<span class="fc" id="L202">		return error;</span>
+<span class="fc" id="L201">		return error;</span>
 	}
 
 	// True when the items are coordinate pairs: the y are then in getValues()
 	boolean isPairs() {
-<span class="fc" id="L207">		return pairs;</span>
+<span class="fc" id="L206">		return pairs;</span>
 	}
 
 	// True when every value has a key: see getKeys()
 	boolean isKeyed() {
-<span class="fc" id="L212">		return keyed;</span>
+<span class="fc" id="L211">		return keyed;</span>
 	}
 
 	List&lt;String&gt; getKeys() {
-<span class="fc" id="L216">		return keys;</span>
+<span class="fc" id="L215">		return keys;</span>
 	}
 
 	List&lt;Double&gt; getValues() {
-<span class="fc" id="L220">		return values;</span>
+<span class="fc" id="L219">		return values;</span>
 	}
 
 	List&lt;Double&gt; getXValues() {
-<span class="fc" id="L224">		return xValues;</span>
+<span class="fc" id="L223">		return xValues;</span>
 	}
 
 }

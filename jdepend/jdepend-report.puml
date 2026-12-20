@@ -842,7 +842,7 @@ Total Classes: 33
 "net.sourceforge.plantuml.chart" --> "net.sourceforge.plantuml.style.value"
 
 class "net.sourceforge.plantuml.chart.command" %lighten("red", 89) {
-Total Classes: 5
+Total Classes: 6
 }
 "net.sourceforge.plantuml.chart.command" --> "java.lang"
 "net.sourceforge.plantuml.chart.command" --> "java.util"
@@ -961,8 +961,8 @@ Total Classes: 5
 "net.sourceforge.plantuml.code.deflate" --> "java.lang"
 "net.sourceforge.plantuml.code.deflate" --> "java.util"
 
-class "net.sourceforge.plantuml.command" %lighten("red", 47) {
-Total Classes: 30
+class "net.sourceforge.plantuml.command" %lighten("red", 48) {
+Total Classes: 29
 }
 "net.sourceforge.plantuml.command" --> "com.plantuml.ubrex"
 "net.sourceforge.plantuml.command" --> "com.plantuml.ubrex.builder"
@@ -1588,7 +1588,7 @@ Total Classes: 25
 "net.sourceforge.plantuml.gantt" --> "net.sourceforge.plantuml.utils"
 
 class "net.sourceforge.plantuml.gantt.command" %lighten("red", 94) {
-Total Classes: 13
+Total Classes: 12
 }
 "net.sourceforge.plantuml.gantt.command" --> "com.plantuml.ubrex"
 "net.sourceforge.plantuml.gantt.command" --> "com.plantuml.ubrex.builder"
@@ -1599,7 +1599,6 @@ Total Classes: 13
 "net.sourceforge.plantuml.gantt.command" --> "net.sourceforge.plantuml.descdiagram.command"
 "net.sourceforge.plantuml.gantt.command" --> "net.sourceforge.plantuml.gantt"
 "net.sourceforge.plantuml.gantt.command" --> "net.sourceforge.plantuml.gantt.core"
-"net.sourceforge.plantuml.gantt.command" --> "net.sourceforge.plantuml.gantt.draw"
 "net.sourceforge.plantuml.gantt.command" --> "net.sourceforge.plantuml.gantt.lang"
 "net.sourceforge.plantuml.gantt.command" --> "net.sourceforge.plantuml.gantt.ulang"
 "net.sourceforge.plantuml.gantt.command" --> "net.sourceforge.plantuml.regex"
@@ -1649,7 +1648,7 @@ Total Classes: 8
 "net.sourceforge.plantuml.gantt.data" --> "net.sourceforge.plantuml.style.value"
 "net.sourceforge.plantuml.gantt.data" --> "net.sourceforge.plantuml.utils"
 
-class "net.sourceforge.plantuml.gantt.draw" %lighten("red", 91) {
+class "net.sourceforge.plantuml.gantt.draw" %lighten("red", 88) {
 Total Classes: 9
 }
 "net.sourceforge.plantuml.gantt.draw" --> "java.lang"
@@ -1699,7 +1698,7 @@ Total Classes: 10
 "net.sourceforge.plantuml.gantt.draw.header" --> "net.sourceforge.plantuml.style"
 
 class "net.sourceforge.plantuml.gantt.lang" %lighten("red", 85) {
-Total Classes: 84
+Total Classes: 80
 }
 "net.sourceforge.plantuml.gantt.lang" --> "com.plantuml.ubrex"
 "net.sourceforge.plantuml.gantt.lang" --> "com.plantuml.ubrex.builder"
@@ -2040,6 +2039,7 @@ Total Classes: 19
 "net.sourceforge.plantuml.klimt.creole.command" --> "net.sourceforge.plantuml.teavm"
 "net.sourceforge.plantuml.klimt.creole.command" --> "net.sourceforge.plantuml.text"
 "net.sourceforge.plantuml.klimt.creole.command" --> "net.sourceforge.plantuml.url"
+"net.sourceforge.plantuml.klimt.creole.command" --> "net.sourceforge.plantuml.utils"
 
 class "net.sourceforge.plantuml.klimt.creole.legacy" %lighten("red", 86) {
 Total Classes: 15
@@ -2342,7 +2342,7 @@ Total Classes: 7
 "net.sourceforge.plantuml.licensing" --> "java.security"
 "net.sourceforge.plantuml.licensing" --> "java.util"
 
-class "net.sourceforge.plantuml.log" %lighten("red", 15) {
+class "net.sourceforge.plantuml.log" %lighten("red", 16) {
 Total Classes: 2
 }
 "net.sourceforge.plantuml.log" --> "java.io"
@@ -2366,12 +2366,12 @@ Total Classes: 20
 "net.sourceforge.plantuml.math" --> "net.sourceforge.plantuml.klimt.font"
 "net.sourceforge.plantuml.math" --> "net.sourceforge.plantuml.klimt.geom"
 "net.sourceforge.plantuml.math" --> "net.sourceforge.plantuml.klimt.shape"
-"net.sourceforge.plantuml.math" --> "net.sourceforge.plantuml.log"
 "net.sourceforge.plantuml.math" --> "net.sourceforge.plantuml.preproc"
 "net.sourceforge.plantuml.math" --> "net.sourceforge.plantuml.teavm"
 "net.sourceforge.plantuml.math" --> "net.sourceforge.plantuml.teavm.c"
 "net.sourceforge.plantuml.math" --> "net.sourceforge.plantuml.teavm.js"
 "net.sourceforge.plantuml.math" --> "net.sourceforge.plantuml.teavm.js.browser"
+"net.sourceforge.plantuml.math" --> "net.sourceforge.plantuml.utils"
 "net.sourceforge.plantuml.math" --> "org.scilab.forge.jlatexmath"
 
 class "net.sourceforge.plantuml.mcp" %lighten("red", 100) {
@@ -2447,7 +2447,7 @@ Total Classes: 1
 "net.sourceforge.plantuml.ngdot" --> "net.sourceforge.plantuml.ngdot.model"
 "net.sourceforge.plantuml.ngdot" --> "net.sourceforge.plantuml.preproc"
 
-class "net.sourceforge.plantuml.ngdot.attr" %lighten("red", 67) {
+class "net.sourceforge.plantuml.ngdot.attr" %lighten("red", 70) {
 Total Classes: 4
 }
 "net.sourceforge.plantuml.ngdot.attr" --> "java.lang"
@@ -2456,6 +2456,7 @@ Total Classes: 4
 "net.sourceforge.plantuml.ngdot.attr" --> "net.sourceforge.plantuml.klimt.awt"
 "net.sourceforge.plantuml.ngdot.attr" --> "net.sourceforge.plantuml.klimt.color"
 "net.sourceforge.plantuml.ngdot.attr" --> "net.sourceforge.plantuml.ngdot.model"
+"net.sourceforge.plantuml.ngdot.attr" --> "net.sourceforge.plantuml.utils"
 
 class "net.sourceforge.plantuml.ngdot.draw" %lighten("red", 92) {
 Total Classes: 10
@@ -2720,6 +2721,7 @@ Total Classes: 4
 "net.sourceforge.plantuml.picoweb" --> "java.lang"
 "net.sourceforge.plantuml.picoweb" --> "java.util"
 "net.sourceforge.plantuml.picoweb" --> "net.sourceforge.plantuml.json"
+"net.sourceforge.plantuml.picoweb" --> "net.sourceforge.plantuml.utils"
 
 class "net.sourceforge.plantuml.plasma" %lighten("red", 33) {
 Total Classes: 2
@@ -3002,7 +3004,7 @@ Total Classes: 26
 "net.sourceforge.plantuml.sequencediagram" --> "net.sourceforge.plantuml.warning"
 
 class "net.sourceforge.plantuml.sequencediagram.command" %lighten("red", 89) {
-Total Classes: 28
+Total Classes: 27
 }
 "net.sourceforge.plantuml.sequencediagram.command" --> "java.lang"
 "net.sourceforge.plantuml.sequencediagram.command" --> "java.util"
@@ -3226,7 +3228,7 @@ Total Classes: 6
 "net.sourceforge.plantuml.style.parser" --> "java.util"
 "net.sourceforge.plantuml.style.parser" --> "net.sourceforge.plantuml.style"
 
-class "net.sourceforge.plantuml.style.value" %lighten("red", 42.00000000000001) {
+class "net.sourceforge.plantuml.style.value" %lighten("red", 43.99999999999999) {
 Total Classes: 4
 }
 "net.sourceforge.plantuml.style.value" --> "java.lang"
@@ -3235,8 +3237,9 @@ Total Classes: 4
 "net.sourceforge.plantuml.style.value" --> "net.sourceforge.plantuml.klimt.font"
 "net.sourceforge.plantuml.style.value" --> "net.sourceforge.plantuml.klimt.geom"
 "net.sourceforge.plantuml.style.value" --> "net.sourceforge.plantuml.style"
+"net.sourceforge.plantuml.style.value" --> "net.sourceforge.plantuml.utils"
 
-class "net.sourceforge.plantuml.sudoku" %lighten("red", 86) {
+class "net.sourceforge.plantuml.sudoku" %lighten("red", 85) {
 Total Classes: 4
 }
 "net.sourceforge.plantuml.sudoku" --> "java.lang"
@@ -3247,6 +3250,7 @@ Total Classes: 4
 "net.sourceforge.plantuml.sudoku" --> "net.sourceforge.plantuml.klimt.shape"
 "net.sourceforge.plantuml.sudoku" --> "net.sourceforge.plantuml.preproc"
 "net.sourceforge.plantuml.sudoku" --> "net.sourceforge.plantuml.regex"
+"net.sourceforge.plantuml.sudoku" --> "net.sourceforge.plantuml.utils"
 
 class "net.sourceforge.plantuml.svek" %lighten("red", 77) {
 Total Classes: 72
@@ -3545,6 +3549,7 @@ Total Classes: 68
 "net.sourceforge.plantuml.tim.builtin" --> "net.sourceforge.plantuml.theme"
 "net.sourceforge.plantuml.tim.builtin" --> "net.sourceforge.plantuml.tim"
 "net.sourceforge.plantuml.tim.builtin" --> "net.sourceforge.plantuml.tim.expression"
+"net.sourceforge.plantuml.tim.builtin" --> "net.sourceforge.plantuml.utils"
 "net.sourceforge.plantuml.tim.builtin" --> "net.sourceforge.plantuml.version"
 
 class "net.sourceforge.plantuml.tim.expression" %lighten("red", 68) {
@@ -3585,7 +3590,6 @@ Total Classes: 29
 "net.sourceforge.plantuml.timingdiagram" --> "net.sourceforge.plantuml.klimt.font"
 "net.sourceforge.plantuml.timingdiagram" --> "net.sourceforge.plantuml.klimt.geom"
 "net.sourceforge.plantuml.timingdiagram" --> "net.sourceforge.plantuml.klimt.shape"
-"net.sourceforge.plantuml.timingdiagram" --> "net.sourceforge.plantuml.log"
 "net.sourceforge.plantuml.timingdiagram" --> "net.sourceforge.plantuml.nio"
 "net.sourceforge.plantuml.timingdiagram" --> "net.sourceforge.plantuml.preproc"
 "net.sourceforge.plantuml.timingdiagram" --> "net.sourceforge.plantuml.skin"
@@ -3641,8 +3645,8 @@ Total Classes: 4
 "net.sourceforge.plantuml.url" --> "java.util"
 "net.sourceforge.plantuml.url" --> "net.sourceforge.plantuml.klimt.geom"
 
-class "net.sourceforge.plantuml.utils" %lighten("red", 42.00000000000001) {
-Total Classes: 21
+class "net.sourceforge.plantuml.utils" %lighten("red", 40) {
+Total Classes: 22
 }
 "net.sourceforge.plantuml.utils" --> "java.io"
 "net.sourceforge.plantuml.utils" --> "java.lang"

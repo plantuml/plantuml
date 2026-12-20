@@ -48,82 +48,93 @@ import com.plantuml.ubrex.builder.UBrexZeroOrMore;
 import net.sourceforge.plantuml.gantt.Failable;
 import net.sourceforge.plantuml.gantt.GanttDiagram;
 import net.sourceforge.plantuml.gantt.ngm.Load;
+import net.sourceforge.plantuml.utils.NumberParser;
 
-<span class="fc" id="L52">public class ComplementDuration implements Something&lt;GanttDiagram&gt; {</span>
+<span class="fc" id="L53">public class ComplementDuration implements Something&lt;GanttDiagram&gt; {</span>
 
 	@Override
 	public UBrexPart toUnicodeBracketedExpressionComplement() {
-<span class="fc" id="L56">		return UBrexConcat.build( //</span>
-<span class="fc" id="L57">				oneElement(&quot;0&quot;), //</span>
-<span class="fc" id="L58">				new UBrexZeroOrMore(UBrexConcat.build( //</span>
-<span class="fc" id="L59">						separator(), //</span>
-<span class="fc" id="L60">						oneElement(&quot;1&quot;))));</span>
+<span class="fc" id="L57">		return UBrexConcat.build( //</span>
+<span class="fc" id="L58">				oneElement(&quot;0&quot;), //</span>
+<span class="fc" id="L59">				new UBrexZeroOrMore(UBrexConcat.build( //</span>
+<span class="fc" id="L60">						separator(), //</span>
+<span class="fc" id="L61">						oneElement(&quot;1&quot;))));</span>
 	}
 
 	// A single &quot;&lt;number&gt; &lt;unit&gt;[s]&quot; element.
 	private static UBrexPart oneElement(String prefix) {
-<span class="fc" id="L65">		return UBrexConcat.build( //</span>
+<span class="fc" id="L66">		return UBrexConcat.build( //</span>
 				new UBrexNamed(&quot;CNUM&quot; + prefix, new UBrexLeaf(&quot;〇+〴d&quot;)), //
-<span class="fc" id="L67">				UBrexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L68">				UBrexLeaf.spaceOneOrMore(), //</span>
 				new UBrexNamed(&quot;CUNIT&quot; + prefix, //
 						new UBrexLeaf(&quot;【hour┇minute┇second┇day┇week┇month】&quot;)), //
 				new UBrexLeaf(&quot;〇?s&quot;));
 	}
 
 	private static UBrexPart separator() {
-<span class="fc" id="L74">		return new UBrexLeaf(&quot;【〇+「∙,」and〇+「∙,」┇〇+「∙,」】&quot;);</span>
+<span class="fc" id="L75">		return new UBrexLeaf(&quot;【〇+「∙,」and〇+「∙,」┇〇+「∙,」】&quot;);</span>
 	}
 
 	@Override
 	public Failable&lt;Load&gt; getMe(GanttDiagram gantt, CaptureLookup arg) {
 
-<span class="fc" id="L80">		final int[] totals = new int[4]; // days, hours, minutes, seconds</span>
+<span class="fc" id="L81">		final int[] totals = new int[4]; // days, hours, minutes, seconds</span>
 
 		// The first element is captured under CNUM0/CUNIT0, the repeated ones
 		// under CNUM1/CUNIT1.
-<span class="fc" id="L84">		accumulate(gantt, totals, arg.findFirstValueByKey(&quot;CNUM0&quot;), arg.findFirstValueByKey(&quot;CUNIT0&quot;));</span>
+<span class="fc" id="L85">		final String num0 = arg.findFirstValueByKey(&quot;CNUM0&quot;);</span>
+<span class="fc bfc" id="L86" title="All 2 branches covered.">		if (accumulate(gantt, totals, num0, arg.findFirstValueByKey(&quot;CUNIT0&quot;)) == false)</span>
+<span class="fc" id="L87">			return Failable.error(&quot;Invalid number \&quot;&quot; + num0 + &quot;\&quot;&quot;);</span>
 
-<span class="fc" id="L86">		final List&lt;String&gt; cnum = arg.findValuesByKey(&quot;CNUM1&quot;);</span>
-<span class="fc" id="L87">		final List&lt;String&gt; cunit = arg.findValuesByKey(&quot;CUNIT1&quot;);</span>
-<span class="pc bpc" id="L88" title="1 of 2 branches missed.">		for (int i = 0; i &lt; cnum.size(); i++)</span>
-<span class="nc" id="L89">			accumulate(gantt, totals, cnum.get(i), cunit.get(i));</span>
+<span class="fc" id="L89">		final List&lt;String&gt; cnum = arg.findValuesByKey(&quot;CNUM1&quot;);</span>
+<span class="fc" id="L90">		final List&lt;String&gt; cunit = arg.findValuesByKey(&quot;CUNIT1&quot;);</span>
+<span class="pc bpc" id="L91" title="1 of 2 branches missed.">		for (int i = 0; i &lt; cnum.size(); i++)</span>
+<span class="nc bnc" id="L92" title="All 2 branches missed.">			if (accumulate(gantt, totals, cnum.get(i), cunit.get(i)) == false)</span>
+<span class="nc" id="L93">				return Failable.error(&quot;Invalid number \&quot;&quot; + cnum.get(i) + &quot;\&quot;&quot;);</span>
 
-<span class="fc" id="L91">		final Duration duration = gantt.durationOfDaysHoursMinutesSeconds(totals[0], totals[1], totals[2], totals[3]);</span>
+<span class="fc" id="L95">		final Duration duration = gantt.durationOfDaysHoursMinutesSeconds(totals[0], totals[1], totals[2], totals[3]);</span>
 
-<span class="fc" id="L93">		return Failable.ok(Load.of(duration));</span>
+<span class="fc" id="L97">		return Failable.ok(Load.of(duration));</span>
 	}
 
-	private static void accumulate(GanttDiagram gantt, int[] totals, String num, String unit) {
-<span class="fc" id="L97">		final int value = Integer.parseInt(num);</span>
-<span class="pc bpc" id="L98" title="4 of 6 branches missed.">		switch (unit.charAt(0)) {</span>
+	/**
+	 * @return false when num is too large for an int
+	 */
+	private static boolean accumulate(GanttDiagram gantt, int[] totals, String num, String unit) {
+<span class="fc" id="L104">		final Integer parsed = NumberParser.parseIntOrNull(num);</span>
+<span class="fc bfc" id="L105" title="All 2 branches covered.">		if (parsed == null)</span>
+<span class="fc" id="L106">			return false;</span>
+<span class="fc" id="L107">		final int value = parsed;</span>
+<span class="pc bpc" id="L108" title="4 of 6 branches missed.">		switch (unit.charAt(0)) {</span>
 		case 'H':
 		case 'h':
-<span class="nc" id="L101">			totals[1] += value;</span>
-<span class="nc" id="L102">			break;</span>
+<span class="nc" id="L111">			totals[1] += value;</span>
+<span class="nc" id="L112">			break;</span>
 		case 'D':
 		case 'd':
-<span class="fc" id="L105">			totals[0] += value;</span>
-<span class="fc" id="L106">			break;</span>
+<span class="fc" id="L115">			totals[0] += value;</span>
+<span class="fc" id="L116">			break;</span>
 		case 'W':
 		case 'w':
-<span class="fc" id="L109">			totals[0] += value * gantt.daysInWeek();</span>
-<span class="fc" id="L110">			break;</span>
+<span class="fc" id="L119">			totals[0] += value * gantt.daysInWeek();</span>
+<span class="fc" id="L120">			break;</span>
 		case 'S':
 		case 's':
-<span class="nc" id="L113">			totals[3] += value;</span>
-<span class="nc" id="L114">			break;</span>
+<span class="nc" id="L123">			totals[3] += value;</span>
+<span class="nc" id="L124">			break;</span>
 		case 'M':
 		case 'm':
 			// 'm' is ambiguous between &quot;minute&quot; and &quot;month&quot;: disambiguate on the
 			// second letter (&quot;mi&quot; -&gt; minute, otherwise month).
-<span class="nc bnc" id="L119" title="All 6 branches missed.">			if (unit.length() &gt;= 2 &amp;&amp; (unit.charAt(1) == 'i' || unit.charAt(1) == 'I'))</span>
-<span class="nc" id="L120">				totals[2] += value;</span>
+<span class="nc bnc" id="L129" title="All 6 branches missed.">			if (unit.length() &gt;= 2 &amp;&amp; (unit.charAt(1) == 'i' || unit.charAt(1) == 'I'))</span>
+<span class="nc" id="L130">				totals[2] += value;</span>
 			else
-<span class="nc" id="L122">				totals[0] += value * gantt.daysInMonth();</span>
-<span class="nc" id="L123">			break;</span>
+<span class="nc" id="L132">				totals[0] += value * gantt.daysInMonth();</span>
+<span class="nc" id="L133">			break;</span>
 		default:
-<span class="nc" id="L125">			throw new IllegalArgumentException(&quot;unknown time unit: &quot; + unit);</span>
+<span class="nc" id="L135">			throw new IllegalArgumentException(&quot;unknown time unit: &quot; + unit);</span>
 		}
-<span class="fc" id="L127">	}</span>
+<span class="fc" id="L137">		return true;</span>
+	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

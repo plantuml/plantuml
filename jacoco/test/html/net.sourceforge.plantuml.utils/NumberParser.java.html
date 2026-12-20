@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NumberParser.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">plantuml</a> &gt; <a href="index.source.html" class="el_package">net.sourceforge.plantuml.utils</a> &gt; <span class="el_source">NumberParser.java</span></div><h1>NumberParser.java</h1><pre class="source lang-java linenums">/* ========================================================================
+ * PlantUML : a free UML diagram generator
+ * ========================================================================
+ *
+ * (C) Copyright 2009-2024, Arnaud Roques
+ *
+ * Project Info:  https://plantuml.com
+ * 
+ * If you like this project or if you find it useful, you can support us at:
+ * 
+ * https://plantuml.com/patreon (only 1$ per month!)
+ * https://plantuml.com/paypal
+ * 
+ * This file is part of PlantUML.
+ *
+ * PlantUML is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PlantUML distributed in the hope that it will be useful, but
+ * WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+ * or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301,
+ * USA.
+ *
+ *
+ * Original Author:  Arnaud Roques
+ *
+ *
+ */
+package net.sourceforge.plantuml.utils;
+
+/**
+ * Reads numbers without throwing: every method returns a value the caller tests
+ * (a default value, &lt;code&gt;null&lt;/code&gt;, or a boolean), so that no caller needs a
+ * &lt;code&gt;try&lt;/code&gt;/&lt;code&gt;catch (NumberFormatException)&lt;/code&gt;.
+ * &lt;p&gt;
+ * Why: TeaVM C turns every &lt;code&gt;try&lt;/code&gt; into &lt;code&gt;setjmp&lt;/code&gt;, which is
+ * expensive on WebAssembly targets without exception handling, even when no
+ * exception is thrown; and on the JVM, building an exception and its stack trace
+ * is expensive when one is. This class has no &lt;code&gt;try&lt;/code&gt; at all, and calls no
+ * method that could throw on the inputs it lets through.
+ * &lt;p&gt;
+ * &lt;b&gt;Integers&lt;/b&gt; (&lt;code&gt;int&lt;/code&gt; and &lt;code&gt;long&lt;/code&gt;, any radix from 2 to 36)
+ * follow exactly the grammar of {@link Integer#parseInt(String, int)} and
+ * {@link Long#parseLong(String, int)}, and give the same value:
+ * &lt;ul&gt;
+ * &lt;li&gt;an optional &lt;code&gt;+&lt;/code&gt; or &lt;code&gt;-&lt;/code&gt;, then at least one digit;&lt;/li&gt;
+ * &lt;li&gt;a digit is anything {@link Character#digit(char, int)} accepts, so non
+ * ASCII digits (&lt;code&gt;&quot;\u0661\u0662&quot;&lt;/code&gt;, Arabic-Indic) are read, as the JDK
+ * does;&lt;/li&gt;
+ * &lt;li&gt;no space anywhere: callers that trimmed before still trim;&lt;/li&gt;
+ * &lt;li&gt;a value out of range is invalid (no wrap-around), and so is
+ * &lt;code&gt;null&lt;/code&gt;, the empty string, a lone sign, or a radix outside 2..36.&lt;/li&gt;
+ * &lt;/ul&gt;
+ * &lt;p&gt;
+ * &lt;b&gt;Doubles&lt;/b&gt; follow the grammar of {@link Double#parseDouble(String)},
+ * with one deliberate exception:
+ * &lt;ul&gt;
+ * &lt;li&gt;leading and trailing characters up to &lt;code&gt;' '&lt;/code&gt; are ignored, as
+ * {@link String#trim()} does;&lt;/li&gt;
+ * &lt;li&gt;an optional sign, then digits with an optional point (&lt;code&gt;&quot;1&quot;&lt;/code&gt;,
+ * &lt;code&gt;&quot;1.&quot;&lt;/code&gt;, &lt;code&gt;&quot;.5&quot;&lt;/code&gt;, but not &lt;code&gt;&quot;.&quot;&lt;/code&gt;), then an
+ * optional exponent (&lt;code&gt;&quot;1e3&quot;&lt;/code&gt;, &lt;code&gt;&quot;1E-3&quot;&lt;/code&gt;, but not
+ * &lt;code&gt;&quot;1e&quot;&lt;/code&gt;), then an optional &lt;code&gt;f&lt;/code&gt;, &lt;code&gt;F&lt;/code&gt;,
+ * &lt;code&gt;d&lt;/code&gt; or &lt;code&gt;D&lt;/code&gt; suffix; only ASCII digits;&lt;/li&gt;
+ * &lt;li&gt;&lt;code&gt;&quot;NaN&quot;&lt;/code&gt; and &lt;code&gt;&quot;Infinity&quot;&lt;/code&gt;, with an optional sign;&lt;/li&gt;
+ * &lt;li&gt;a literal too large is Infinity (&lt;code&gt;&quot;1e309&quot;&lt;/code&gt;), one too small is a
+ * zero, signs kept, as the JDK does;&lt;/li&gt;
+ * &lt;li&gt;&lt;b&gt;hexadecimal floating point literals (&lt;code&gt;&quot;0x1p3&quot;&lt;/code&gt;) are
+ * invalid&lt;/b&gt;, though the JDK reads them: the TeaVM implementation of
+ * &lt;code&gt;Double.parseDouble&lt;/code&gt; throws on them, so letting them through would
+ * bring back an exception there. No PlantUML input relies on them.&lt;/li&gt;
+ * &lt;/ul&gt;
+ * For a valid input, the result is bit for bit the one of
+ * &lt;code&gt;Double.parseDouble&lt;/code&gt;: a short literal is computed here (an exact
+ * integer of at most 53 bits, times or divided by an exact power of ten, which
+ * IEEE 754 rounds correctly), anything else is handed to
+ * &lt;code&gt;Double.parseDouble&lt;/code&gt;, which can no longer throw since the syntax was
+ * checked first. &lt;code&gt;null&lt;/code&gt; is invalid (the JDK throws a
+ * NullPointerException).
+ * &lt;p&gt;
+ * The variants taking &lt;code&gt;start&lt;/code&gt; and &lt;code&gt;end&lt;/code&gt; read
+ * &lt;code&gt;s.subSequence(start, end)&lt;/code&gt; without creating it.
+ */
+public final class NumberParser {
+
+	private NumberParser() {
+	}
+
+	// ------------------------------------------------------------------ int
+
+	/**
+	 * Whether {@link Integer#parseInt(String)} would accept &lt;code&gt;s&lt;/code&gt;.
+	 */
+	public static boolean isInt(CharSequence s) {
+		// A valid input gives the same value whatever the default: an invalid one
+		// is the only way to get each default back.
+<span class="fc bfc" id="L104" title="All 4 branches covered.">		return parseInt(s, 0) != 0 || parseInt(s, 1) != 1;</span>
+	}
+
+	/**
+	 * &lt;code&gt;Integer.parseInt(s)&lt;/code&gt;, or &lt;code&gt;defaultValue&lt;/code&gt; where it would
+	 * throw.
+	 */
+	public static int parseInt(CharSequence s, int defaultValue) {
+<span class="fc bfc" id="L112" title="All 2 branches covered.">		if (s == null)</span>
+<span class="fc" id="L113">			return defaultValue;</span>
+<span class="fc" id="L114">		return parseInt(s, 0, s.length(), 10, defaultValue);</span>
+	}
+
+	/**
+	 * &lt;code&gt;Integer.parseInt(s)&lt;/code&gt;, or &lt;code&gt;null&lt;/code&gt; where it would throw.
+	 */
+	public static Integer parseIntOrNull(CharSequence s) {
+<span class="fc" id="L121">		final int value = parseInt(s, 0);</span>
+<span class="fc bfc" id="L122" title="All 2 branches covered.">		if (value != 0)</span>
+<span class="fc" id="L123">			return Integer.valueOf(value);</span>
+<span class="fc bfc" id="L124" title="All 2 branches covered.">		if (parseInt(s, 1) == 0)</span>
+<span class="fc" id="L125">			return Integer.valueOf(0);</span>
+<span class="fc" id="L126">		return null;</span>
+	}
+
+	/**
+	 * &lt;code&gt;Integer.parseInt(s, 16)&lt;/code&gt;, or &lt;code&gt;defaultValue&lt;/code&gt; where it
+	 * would throw. Upper and lower case digits are both read; there is no
+	 * &lt;code&gt;0x&lt;/code&gt; or &lt;code&gt;#&lt;/code&gt; prefix.
+	 */
+	public static int parseHex(CharSequence s, int defaultValue) {
+<span class="fc bfc" id="L135" title="All 2 branches covered.">		if (s == null)</span>
+<span class="fc" id="L136">			return defaultValue;</span>
+<span class="fc" id="L137">		return parseInt(s, 0, s.length(), 16, defaultValue);</span>
+	}
+
+	/**
+	 * &lt;code&gt;Integer.parseInt(s.subSequence(start, end).toString(), radix)&lt;/code&gt;, or
+	 * &lt;code&gt;defaultValue&lt;/code&gt; where it would throw.
+	 */
+	public static int parseInt(CharSequence s, int start, int end, int radix, int defaultValue) {
+<span class="pc bpc" id="L145" title="1 of 8 branches missed.">		if (s == null || start &gt;= end || radix &lt; Character.MIN_RADIX || radix &gt; Character.MAX_RADIX)</span>
+<span class="fc" id="L146">			return defaultValue;</span>
+
+		// The algorithm of Integer.parseInt: accumulate negatively, so that
+		// Integer.MIN_VALUE needs no special case.
+<span class="fc" id="L150">		int i = start;</span>
+<span class="fc" id="L151">		boolean negative = false;</span>
+<span class="fc" id="L152">		int limit = -Integer.MAX_VALUE;</span>
+<span class="fc" id="L153">		final char first = s.charAt(i);</span>
+<span class="fc bfc" id="L154" title="All 2 branches covered.">		if (first &lt; '0') {</span>
+<span class="fc bfc" id="L155" title="All 2 branches covered.">			if (first == '-') {</span>
+<span class="fc" id="L156">				negative = true;</span>
+<span class="fc" id="L157">				limit = Integer.MIN_VALUE;</span>
+<span class="fc bfc" id="L158" title="All 2 branches covered.">			} else if (first != '+') {</span>
+<span class="fc" id="L159">				return defaultValue;</span>
+			}
+<span class="fc" id="L161">			i++;</span>
+<span class="fc bfc" id="L162" title="All 2 branches covered.">			if (i == end)</span>
+<span class="fc" id="L163">				return defaultValue;</span>
+		}
+<span class="fc" id="L165">		final int multmin = limit / radix;</span>
+<span class="fc" id="L166">		int result = 0;</span>
+<span class="fc bfc" id="L167" title="All 2 branches covered.">		while (i &lt; end) {</span>
+<span class="fc" id="L168">			final int digit = digit(s.charAt(i++), radix);</span>
+<span class="fc bfc" id="L169" title="All 4 branches covered.">			if (digit &lt; 0 || result &lt; multmin)</span>
+<span class="fc" id="L170">				return defaultValue;</span>
+<span class="fc" id="L171">			result *= radix;</span>
+<span class="fc bfc" id="L172" title="All 2 branches covered.">			if (result &lt; limit + digit)</span>
+<span class="fc" id="L173">				return defaultValue;</span>
+<span class="fc" id="L174">			result -= digit;</span>
+<span class="fc" id="L175">		}</span>
+<span class="fc bfc" id="L176" title="All 2 branches covered.">		return negative ? result : -result;</span>
+	}
+
+	// ----------------------------------------------------------------- long
+
+	/**
+	 * Whether {@link Long#parseLong(String)} would accept &lt;code&gt;s&lt;/code&gt;.
+	 */
+	public static boolean isLong(CharSequence s) {
+<span class="fc bfc" id="L185" title="All 4 branches covered.">		return parseLong(s, 0L) != 0L || parseLong(s, 1L) != 1L;</span>
+	}
+
+	/**
+	 * &lt;code&gt;Long.parseLong(s)&lt;/code&gt;, or &lt;code&gt;defaultValue&lt;/code&gt; where it would
+	 * throw.
+	 */
+	public static long parseLong(CharSequence s, long defaultValue) {
+<span class="fc bfc" id="L193" title="All 2 branches covered.">		if (s == null)</span>
+<span class="fc" id="L194">			return defaultValue;</span>
+<span class="fc" id="L195">		return parseLong(s, 0, s.length(), 10, defaultValue);</span>
+	}
+
+	/**
+	 * &lt;code&gt;Long.parseLong(s, radix)&lt;/code&gt;, or &lt;code&gt;null&lt;/code&gt; where it would
+	 * throw.
+	 */
+	public static Long parseLongOrNull(CharSequence s, int radix) {
+<span class="fc bfc" id="L203" title="All 2 branches covered.">		if (s == null)</span>
+<span class="fc" id="L204">			return null;</span>
+<span class="fc" id="L205">		final long value = parseLong(s, 0, s.length(), radix, 0L);</span>
+<span class="fc bfc" id="L206" title="All 2 branches covered.">		if (value != 0L)</span>
+<span class="fc" id="L207">			return Long.valueOf(value);</span>
+<span class="fc bfc" id="L208" title="All 2 branches covered.">		if (parseLong(s, 0, s.length(), radix, 1L) == 0L)</span>
+<span class="fc" id="L209">			return Long.valueOf(0L);</span>
+<span class="fc" id="L210">		return null;</span>
+	}
+
+	/**
+	 * &lt;code&gt;Long.parseLong(s.subSequence(start, end).toString(), radix)&lt;/code&gt;, or
+	 * &lt;code&gt;defaultValue&lt;/code&gt; where it would throw.
+	 */
+	public static long parseLong(CharSequence s, int start, int end, int radix, long defaultValue) {
+<span class="pc bpc" id="L218" title="3 of 8 branches missed.">		if (s == null || start &gt;= end || radix &lt; Character.MIN_RADIX || radix &gt; Character.MAX_RADIX)</span>
+<span class="fc" id="L219">			return defaultValue;</span>
+
+<span class="fc" id="L221">		int i = start;</span>
+<span class="fc" id="L222">		boolean negative = false;</span>
+<span class="fc" id="L223">		long limit = -Long.MAX_VALUE;</span>
+<span class="fc" id="L224">		final char first = s.charAt(i);</span>
+<span class="fc bfc" id="L225" title="All 2 branches covered.">		if (first &lt; '0') {</span>
+<span class="fc bfc" id="L226" title="All 2 branches covered.">			if (first == '-') {</span>
+<span class="fc" id="L227">				negative = true;</span>
+<span class="fc" id="L228">				limit = Long.MIN_VALUE;</span>
+<span class="fc bfc" id="L229" title="All 2 branches covered.">			} else if (first != '+') {</span>
+<span class="fc" id="L230">				return defaultValue;</span>
+			}
+<span class="fc" id="L232">			i++;</span>
+<span class="fc bfc" id="L233" title="All 2 branches covered.">			if (i == end)</span>
+<span class="fc" id="L234">				return defaultValue;</span>
+		}
+<span class="fc" id="L236">		final long multmin = limit / radix;</span>
+<span class="fc" id="L237">		long result = 0;</span>
+<span class="fc bfc" id="L238" title="All 2 branches covered.">		while (i &lt; end) {</span>
+<span class="fc" id="L239">			final int digit = digit(s.charAt(i++), radix);</span>
+<span class="fc bfc" id="L240" title="All 4 branches covered.">			if (digit &lt; 0 || result &lt; multmin)</span>
+<span class="fc" id="L241">				return defaultValue;</span>
+<span class="fc" id="L242">			result *= radix;</span>
+<span class="fc bfc" id="L243" title="All 2 branches covered.">			if (result &lt; limit + digit)</span>
+<span class="fc" id="L244">				return defaultValue;</span>
+<span class="fc" id="L245">			result -= digit;</span>
+<span class="fc" id="L246">		}</span>
+<span class="fc bfc" id="L247" title="All 2 branches covered.">		return negative ? result : -result;</span>
+	}
+
+	/**
+	 * {@link Character#digit(char, int)}, without its lookup for ASCII.
+	 */
+	private static int digit(char c, int radix) {
+		final int value;
+<span class="fc bfc" id="L255" title="All 4 branches covered.">		if (c &gt;= '0' &amp;&amp; c &lt;= '9')</span>
+<span class="fc" id="L256">			value = c - '0';</span>
+<span class="fc bfc" id="L257" title="All 4 branches covered.">		else if (c &gt;= 'a' &amp;&amp; c &lt;= 'z')</span>
+<span class="fc" id="L258">			value = c - 'a' + 10;</span>
+<span class="fc bfc" id="L259" title="All 4 branches covered.">		else if (c &gt;= 'A' &amp;&amp; c &lt;= 'Z')</span>
+<span class="fc" id="L260">			value = c - 'A' + 10;</span>
+<span class="fc bfc" id="L261" title="All 2 branches covered.">		else if (c &lt; 128)</span>
+<span class="fc" id="L262">			return -1;</span>
+		else
+<span class="fc" id="L264">			return Character.digit(c, radix);</span>
+<span class="fc bfc" id="L265" title="All 2 branches covered.">		return value &lt; radix ? value : -1;</span>
+	}
+
+	// --------------------------------------------------------------- double
+
+	/** 2^53: every long up to it is exactly a double. */
+	private static final long EXACT_MANTISSA = 1L &lt;&lt; 53;
+
+	/** The powers of ten that are exact doubles. */
+<span class="fc" id="L274">	private static final double[] SMALL_TEN_POWERS = { 1e0, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10,</span>
+			1e11, 1e12, 1e13, 1e14, 1e15, 1e16, 1e17, 1e18, 1e19, 1e20, 1e21, 1e22 };
+
+	/**
+	 * Whether {@link Double#parseDouble(String)} would accept &lt;code&gt;s&lt;/code&gt;
+	 * (hexadecimal literals excepted, see the class documentation).
+	 */
+	public static boolean isDouble(CharSequence s) {
+<span class="fc bfc" id="L282" title="All 2 branches covered.">		if (s == null)</span>
+<span class="fc" id="L283">			return false;</span>
+<span class="fc bfc" id="L284" title="All 2 branches covered.">		return scanDouble(s, 0, s.length(), 0.0, true) == 1.0;</span>
+	}
+
+	/**
+	 * Whether {@link Double#parseDouble(String)} would accept
+	 * &lt;code&gt;s.subSequence(start, end)&lt;/code&gt; (hexadecimal literals excepted).
+	 */
+	public static boolean isDouble(CharSequence s, int start, int end) {
+<span class="pc bpc" id="L292" title="1 of 2 branches missed.">		if (s == null)</span>
+<span class="nc" id="L293">			return false;</span>
+<span class="fc bfc" id="L294" title="All 2 branches covered.">		return scanDouble(s, start, end, 0.0, true) == 1.0;</span>
+	}
+
+	/**
+	 * &lt;code&gt;Double.parseDouble(s)&lt;/code&gt;, or &lt;code&gt;defaultValue&lt;/code&gt; where it
+	 * would throw (and for hexadecimal literals, see the class documentation).
+	 */
+	public static double parseDouble(CharSequence s, double defaultValue) {
+<span class="fc bfc" id="L302" title="All 2 branches covered.">		if (s == null)</span>
+<span class="fc" id="L303">			return defaultValue;</span>
+<span class="fc" id="L304">		return scanDouble(s, 0, s.length(), defaultValue, false);</span>
+	}
+
+	/**
+	 * &lt;code&gt;Double.parseDouble(s.subSequence(start, end).toString())&lt;/code&gt;, or
+	 * &lt;code&gt;defaultValue&lt;/code&gt; where it would throw.
+	 */
+	public static double parseDouble(CharSequence s, int start, int end, double defaultValue) {
+<span class="pc bpc" id="L312" title="1 of 2 branches missed.">		if (s == null)</span>
+<span class="nc" id="L313">			return defaultValue;</span>
+<span class="fc" id="L314">		return scanDouble(s, start, end, defaultValue, false);</span>
+	}
+
+	/**
+	 * Checks the syntax of a double and, unless &lt;code&gt;checkOnly&lt;/code&gt;, reads it.
+	 *
+	 * @return &lt;code&gt;defaultValue&lt;/code&gt; when the syntax is wrong; otherwise
+	 *         &lt;code&gt;1.0&lt;/code&gt; when &lt;code&gt;checkOnly&lt;/code&gt;, the value if not
+	 */
+	private static double scanDouble(CharSequence s, int start, int end, double defaultValue, boolean checkOnly) {
+<span class="fc bfc" id="L324" title="All 6 branches covered.">		final boolean wholeString = s instanceof String &amp;&amp; start == 0 &amp;&amp; end == s.length();</span>
+		// String.trim()
+<span class="fc bfc" id="L326" title="All 4 branches covered.">		while (start &lt; end &amp;&amp; s.charAt(start) &lt;= ' ')</span>
+<span class="fc" id="L327">			start++;</span>
+<span class="fc bfc" id="L328" title="All 4 branches covered.">		while (end &gt; start &amp;&amp; s.charAt(end - 1) &lt;= ' ')</span>
+<span class="fc" id="L329">			end--;</span>
+<span class="fc bfc" id="L330" title="All 2 branches covered.">		if (start == end)</span>
+<span class="fc" id="L331">			return defaultValue;</span>
+
+<span class="fc" id="L333">		int i = start;</span>
+<span class="fc" id="L334">		boolean negative = false;</span>
+<span class="fc" id="L335">		char c = s.charAt(i);</span>
+<span class="fc bfc" id="L336" title="All 4 branches covered.">		if (c == '-' || c == '+') {</span>
+<span class="fc bfc" id="L337" title="All 2 branches covered.">			negative = c == '-';</span>
+<span class="fc" id="L338">			i++;</span>
+<span class="fc bfc" id="L339" title="All 2 branches covered.">			if (i == end)</span>
+<span class="fc" id="L340">				return defaultValue;</span>
+<span class="fc" id="L341">			c = s.charAt(i);</span>
+		}
+
+<span class="fc bfc" id="L344" title="All 2 branches covered.">		if (c == 'N') {</span>
+<span class="fc bfc" id="L345" title="All 2 branches covered.">			if (matches(s, i, end, &quot;NaN&quot;))</span>
+<span class="fc bfc" id="L346" title="All 2 branches covered.">				return checkOnly ? 1.0 : Double.NaN;</span>
+<span class="fc" id="L347">			return defaultValue;</span>
+		}
+<span class="fc bfc" id="L349" title="All 2 branches covered.">		if (c == 'I') {</span>
+<span class="fc bfc" id="L350" title="All 2 branches covered.">			if (matches(s, i, end, &quot;Infinity&quot;))</span>
+<span class="fc bfc" id="L351" title="All 4 branches covered.">				return checkOnly ? 1.0 : negative ? Double.NEGATIVE_INFINITY : Double.POSITIVE_INFINITY;</span>
+<span class="fc" id="L352">			return defaultValue;</span>
+		}
+<span class="fc bfc" id="L354" title="All 8 branches covered.">		if (c == '0' &amp;&amp; i + 1 &lt; end &amp;&amp; (s.charAt(i + 1) == 'x' || s.charAt(i + 1) == 'X'))</span>
+			// Hexadecimal: refused on purpose, see the class documentation.
+<span class="fc" id="L356">			return defaultValue;</span>
+
+		// The significant digits, from the first non zero one, while they fit.
+<span class="fc" id="L359">		long mantissa = 0;</span>
+<span class="fc" id="L360">		int significantDigits = 0;</span>
+<span class="fc" id="L361">		int fractionDigits = 0;</span>
+<span class="fc" id="L362">		boolean anyDigit = false;</span>
+<span class="fc" id="L363">		boolean pointSeen = false;</span>
+<span class="fc bfc" id="L364" title="All 2 branches covered.">		while (i &lt; end) {</span>
+<span class="fc" id="L365">			c = s.charAt(i);</span>
+<span class="fc bfc" id="L366" title="All 4 branches covered.">			if (c &gt;= '0' &amp;&amp; c &lt;= '9') {</span>
+<span class="fc" id="L367">				anyDigit = true;</span>
+<span class="fc bfc" id="L368" title="All 2 branches covered.">				if (pointSeen)</span>
+<span class="fc" id="L369">					fractionDigits++;</span>
+<span class="fc bfc" id="L370" title="All 4 branches covered.">				if (mantissa != 0 || c != '0') {</span>
+<span class="fc" id="L371">					significantDigits++;</span>
+<span class="fc bfc" id="L372" title="All 2 branches covered.">					if (significantDigits &lt;= 18)</span>
+<span class="fc" id="L373">						mantissa = mantissa * 10 + (c - '0');</span>
+				}
+<span class="fc bfc" id="L375" title="All 4 branches covered.">			} else if (c == '.' &amp;&amp; pointSeen == false) {</span>
+<span class="fc" id="L376">				pointSeen = true;</span>
+			} else {
+				break;
+			}
+<span class="fc" id="L380">			i++;</span>
+		}
+<span class="fc bfc" id="L382" title="All 2 branches covered.">		if (anyDigit == false)</span>
+<span class="fc" id="L383">			return defaultValue;</span>
+
+<span class="fc" id="L385">		int exponent = 0;</span>
+<span class="fc bfc" id="L386" title="All 6 branches covered.">		if (i &lt; end &amp;&amp; (c == 'e' || c == 'E')) {</span>
+<span class="fc" id="L387">			i++;</span>
+<span class="fc" id="L388">			boolean negativeExponent = false;</span>
+<span class="fc bfc" id="L389" title="All 6 branches covered.">			if (i &lt; end &amp;&amp; (s.charAt(i) == '-' || s.charAt(i) == '+')) {</span>
+<span class="fc bfc" id="L390" title="All 2 branches covered.">				negativeExponent = s.charAt(i) == '-';</span>
+<span class="fc" id="L391">				i++;</span>
+			}
+<span class="fc" id="L393">			final int exponentStart = i;</span>
+<span class="fc bfc" id="L394" title="All 2 branches covered.">			while (i &lt; end) {</span>
+<span class="fc" id="L395">				c = s.charAt(i);</span>
+<span class="fc bfc" id="L396" title="All 4 branches covered.">				if (c &lt; '0' || c &gt; '9')</span>
+<span class="fc" id="L397">					break;</span>
+				// Past this, the fast path is out of reach anyway.
+<span class="fc bfc" id="L399" title="All 2 branches covered.">				if (exponent &lt; 100000)</span>
+<span class="fc" id="L400">					exponent = exponent * 10 + (c - '0');</span>
+<span class="fc" id="L401">				i++;</span>
+			}
+<span class="fc bfc" id="L403" title="All 2 branches covered.">			if (i == exponentStart)</span>
+<span class="fc" id="L404">				return defaultValue;</span>
+<span class="fc bfc" id="L405" title="All 2 branches covered.">			if (negativeExponent)</span>
+<span class="fc" id="L406">				exponent = -exponent;</span>
+		}
+
+<span class="fc bfc" id="L409" title="All 2 branches covered.">		if (i &lt; end) {</span>
+			// Only a type suffix may remain, as the very last character.
+<span class="fc bfc" id="L411" title="All 2 branches covered.">			if (i != end - 1)</span>
+<span class="fc" id="L412">				return defaultValue;</span>
+<span class="fc" id="L413">			c = s.charAt(i);</span>
+<span class="fc bfc" id="L414" title="All 8 branches covered.">			if (c != 'f' &amp;&amp; c != 'F' &amp;&amp; c != 'd' &amp;&amp; c != 'D')</span>
+<span class="fc" id="L415">				return defaultValue;</span>
+		}
+
+<span class="fc bfc" id="L418" title="All 2 branches covered.">		if (checkOnly)</span>
+<span class="fc" id="L419">			return 1.0;</span>
+
+<span class="fc bfc" id="L421" title="All 2 branches covered.">		if (mantissa == 0)</span>
+<span class="fc bfc" id="L422" title="All 2 branches covered.">			return negative ? -0.0 : 0.0;</span>
+
+<span class="fc bfc" id="L424" title="All 4 branches covered.">		if (significantDigits &lt;= 18 &amp;&amp; mantissa &lt;= EXACT_MANTISSA) {</span>
+<span class="fc" id="L425">			final int tenPower = exponent - fractionDigits;</span>
+			// Both operands are exact, so the one rounding of the operation is the
+			// correctly rounded result, the one Double.parseDouble gives.
+<span class="fc bfc" id="L428" title="All 4 branches covered.">			if (tenPower &gt;= 0 &amp;&amp; tenPower &lt; SMALL_TEN_POWERS.length) {</span>
+<span class="fc" id="L429">				final double value = mantissa * SMALL_TEN_POWERS[tenPower];</span>
+<span class="fc bfc" id="L430" title="All 2 branches covered.">				return negative ? -value : value;</span>
+			}
+<span class="fc bfc" id="L432" title="All 4 branches covered.">			if (tenPower &lt; 0 &amp;&amp; -tenPower &lt; SMALL_TEN_POWERS.length) {</span>
+<span class="fc" id="L433">				final double value = mantissa / SMALL_TEN_POWERS[-tenPower];</span>
+<span class="fc bfc" id="L434" title="All 2 branches covered.">				return negative ? -value : value;</span>
+			}
+		}
+
+		// The syntax is checked: this cannot throw any more (Double.parseDouble trims
+		// the string as we did).
+<span class="fc bfc" id="L440" title="All 2 branches covered.">		final String text = wholeString ? (String) s : s.subSequence(start, end).toString();</span>
+<span class="fc" id="L441">		return Double.parseDouble(text);</span>
+	}
+
+	private static boolean matches(CharSequence s, int start, int end, String expected) {
+<span class="fc bfc" id="L445" title="All 2 branches covered.">		if (end - start != expected.length())</span>
+<span class="fc" id="L446">			return false;</span>
+<span class="fc bfc" id="L447" title="All 2 branches covered.">		for (int i = 0; i &lt; expected.length(); i++)</span>
+<span class="fc bfc" id="L448" title="All 2 branches covered.">			if (s.charAt(start + i) != expected.charAt(i))</span>
+<span class="fc" id="L449">				return false;</span>
+<span class="fc" id="L450">		return true;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

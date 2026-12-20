@@ -46,26 +46,27 @@ import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandScaleWidthAndHeight extends SingleLineCommand2&lt;AbstractDiagram&gt; {
 
-<span class="fc" id="L52">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;scale&quot;);</span>
+<span class="fc" id="L53">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;scale&quot;);</span>
 
-<span class="fc" id="L54">	public static final CommandScaleWidthAndHeight ME = new CommandScaleWidthAndHeight();</span>
+<span class="fc" id="L55">	public static final CommandScaleWidthAndHeight ME = new CommandScaleWidthAndHeight();</span>
 
 	private CommandScaleWidthAndHeight() {
-<span class="fc" id="L57">		super(getRegexConcat());</span>
-<span class="fc" id="L58">	}</span>
+<span class="fc" id="L58">		super(getRegexConcat());</span>
+<span class="fc" id="L59">	}</span>
 
 	static IRegex getRegexConcat() {
-<span class="fc" id="L61">		return RegexConcat.build(CommandScaleWidthAndHeight.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L62">		return RegexConcat.build(CommandScaleWidthAndHeight.class.getName(), RegexLeaf.start(), //</span>
 				new RegexLeaf(&quot;scale&quot;), //
-<span class="fc" id="L63">				RegexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L64">				RegexLeaf.spaceOneOrMore(), //</span>
 				new RegexLeaf(1, &quot;WIDTH&quot;, &quot;([0-9.]+)&quot;), //
-<span class="fc" id="L65">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L66">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexLeaf(&quot;[*x]&quot;), //
-<span class="fc" id="L67">				RegexLeaf.spaceZeroOrMore(), //</span>
-<span class="fc" id="L68">				new RegexLeaf(1, &quot;HEIGHT&quot;, &quot;([0-9.]+)&quot;), RegexLeaf.end()); //</span>
+<span class="fc" id="L68">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L69">				new RegexLeaf(1, &quot;HEIGHT&quot;, &quot;([0-9.]+)&quot;), RegexLeaf.end()); //</span>
 	}
 
 	@Override
@@ -74,21 +75,25 @@ public class CommandScaleWidthAndHeight extends SingleLineCommand2&lt;AbstractDi
 		// 'scale WxH' resizes the final image to fit within W x H pixels,
 		// keeping its aspect ratio; unlike 'scale max WxH', it may enlarge a
 		// smaller image.
-<span class="nc" id="L77">		return &quot;Resizing the diagram to fit within &quot; + arg.get(&quot;WIDTH&quot;, 0) + &quot; x &quot; + arg.get(&quot;HEIGHT&quot;, 0) + &quot; pixels&quot;;</span>
+<span class="nc" id="L78">		return &quot;Resizing the diagram to fit within &quot; + arg.get(&quot;WIDTH&quot;, 0) + &quot; x &quot; + arg.get(&quot;HEIGHT&quot;, 0) + &quot; pixels&quot;;</span>
 	}
 
 	@Override
 	protected CommandExecutionResult executeArg(AbstractDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
-<span class="nc" id="L83">		final double width = Double.parseDouble(arg.get(&quot;WIDTH&quot;, 0));</span>
-<span class="nc" id="L84">		final double height = Double.parseDouble(arg.get(&quot;HEIGHT&quot;, 0));</span>
-<span class="nc" id="L85">		diagram.setScale(new ScaleWidthAndHeight(width, height));</span>
-<span class="nc" id="L86">		return CommandExecutionResult.ok();</span>
+<span class="nc" id="L84">		final double width = NumberParser.parseDouble(arg.get(&quot;WIDTH&quot;, 0), Double.NaN);</span>
+<span class="nc bnc" id="L85" title="All 2 branches missed.">		if (Double.isNaN(width))</span>
+<span class="nc" id="L86">			return CommandExecutionResult.error(&quot;Invalid number \&quot;&quot; + arg.get(&quot;WIDTH&quot;, 0) + &quot;\&quot;&quot;);</span>
+<span class="nc" id="L87">		final double height = NumberParser.parseDouble(arg.get(&quot;HEIGHT&quot;, 0), Double.NaN);</span>
+<span class="nc bnc" id="L88" title="All 2 branches missed.">		if (Double.isNaN(height))</span>
+<span class="nc" id="L89">			return CommandExecutionResult.error(&quot;Invalid number \&quot;&quot; + arg.get(&quot;HEIGHT&quot;, 0) + &quot;\&quot;&quot;);</span>
+<span class="nc" id="L90">		diagram.setScale(new ScaleWidthAndHeight(width, height));</span>
+<span class="nc" id="L91">		return CommandExecutionResult.ok();</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L91">		return FIRST_TOKENS;</span>
+<span class="fc" id="L96">		return FIRST_TOKENS;</span>
 	}
 
 }

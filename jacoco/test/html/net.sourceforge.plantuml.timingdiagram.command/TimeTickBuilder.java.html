@@ -46,11 +46,12 @@ import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.timingdiagram.Clocks;
 import net.sourceforge.plantuml.timingdiagram.TimeTick;
 import net.sourceforge.plantuml.timingdiagram.TimingFormat;
+import net.sourceforge.plantuml.utils.NumberParser;
 
-<span class="nc" id="L50">public class TimeTickBuilder {</span>
+<span class="nc" id="L51">public class TimeTickBuilder {</span>
 
 	public static IRegex expressionAtWithoutArobase(String name) {
-<span class="fc" id="L53">		return new RegexOr( //</span>
+<span class="fc" id="L54">		return new RegexOr( //</span>
 				new RegexLeaf(2, name + &quot;CODE&quot;, &quot;:([%pLN_.]+)([-+][.\\d]+)?&quot;), //
 				new RegexLeaf(3, name + &quot;DATE&quot;, &quot;(\\d+)/(\\d+)/(\\d+)&quot;), //
 				new RegexLeaf(3, name + &quot;HOUR&quot;, &quot;(\\d+):(\\d+):(\\d+)&quot;), //
@@ -59,103 +60,130 @@ import net.sourceforge.plantuml.timingdiagram.TimingFormat;
 	}
 
 	public static IRegex expressionAtWithArobase(String name) {
-<span class="fc" id="L62">		return new RegexConcat( //</span>
+<span class="fc" id="L63">		return new RegexConcat( //</span>
 				new RegexLeaf(&quot;@&quot;), //
-<span class="fc" id="L64">				expressionAtWithoutArobase(name));</span>
+<span class="fc" id="L65">				expressionAtWithoutArobase(name));</span>
 	}
 
 	public static IRegex optionalExpressionAtWithArobase(String name) {
-<span class="fc" id="L68">		return new RegexOptional(expressionAtWithArobase(name));</span>
+<span class="fc" id="L69">		return new RegexOptional(expressionAtWithArobase(name));</span>
 	}
 
 	// True when the time expression NAME refers to a time label (:code) or a clock (clk*2), the only forms that
 	// parseTimeTick cannot always resolve.
+	// It is also true for a number the regex lets through but that cannot be read (too large for an int, or
+	// &quot;1.2.3&quot;), which parseTimeTick resolves to null too.
 	public static boolean refersToLabelOrClock(String name, RegexResult arg) {
-<span class="fc bfc" id="L74" title="All 4 branches covered.">		return arg.get(name + &quot;CODE&quot;, 0) != null || arg.get(name + &quot;CLOCK&quot;, 0) != null;</span>
+<span class="fc bfc" id="L77" title="All 4 branches covered.">		return arg.get(name + &quot;CODE&quot;, 0) != null || arg.get(name + &quot;CLOCK&quot;, 0) != null</span>
+<span class="pc bpc" id="L78" title="1 of 2 branches missed.">				|| invalidNumber(name, arg) != null;</span>
+	}
+
+	// The first number of the time expression NAME that cannot be read, or null when there is none.
+	private static String invalidNumber(String name, RegexResult arg) {
+<span class="fc" id="L83">		final String delta = arg.get(name + &quot;CODE&quot;, 1);</span>
+		// [-+][.\d]+ : BigDecimal and Double read the same strings of this shape
+<span class="fc bfc" id="L85" title="All 4 branches covered.">		if (delta != null &amp;&amp; NumberParser.isDouble(delta) == false)</span>
+<span class="fc" id="L86">			return delta;</span>
+<span class="pc bpc" id="L87" title="1 of 4 branches missed.">		if (arg.get(name + &quot;CLOCK&quot;, 0) != null &amp;&amp; NumberParser.isInt(arg.get(name + &quot;CLOCK&quot;, 1)) == false)</span>
+<span class="nc" id="L88">			return arg.get(name + &quot;CLOCK&quot;, 1);</span>
+<span class="fc bfc" id="L89" title="All 2 branches covered.">		for (String key : new String[] { &quot;HOUR&quot;, &quot;DATE&quot; })</span>
+<span class="fc bfc" id="L90" title="All 2 branches covered.">			if (arg.get(name + key, 0) != null)</span>
+<span class="pc bpc" id="L91" title="1 of 2 branches missed.">				for (int i = 0; i &lt; 3; i++)</span>
+<span class="pc bpc" id="L92" title="1 of 2 branches missed.">					if (NumberParser.isInt(arg.get(name + key, i)) == false)</span>
+<span class="fc" id="L93">						return arg.get(name + key, i);</span>
+<span class="fc" id="L94">		return null;</span>
 	}
 
 	// The error message for a time expression NAME that parseTimeTick resolved to null.
 	public static String unknownTime(String name, RegexResult arg) {
-<span class="fc" id="L79">		final String code = arg.get(name + &quot;CODE&quot;, 0);</span>
-<span class="fc bfc" id="L80" title="All 2 branches covered.">		if (code != null)</span>
-<span class="fc" id="L81">			return &quot;Unknown time label :&quot; + code;</span>
+<span class="fc" id="L99">		final String invalid = invalidNumber(name, arg);</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">		if (invalid != null)</span>
+<span class="fc" id="L101">			return &quot;Invalid number \&quot;&quot; + invalid + &quot;\&quot;&quot;;</span>
 
-<span class="fc" id="L83">		final String clockName = arg.get(name + &quot;CLOCK&quot;, 0);</span>
-<span class="pc bpc" id="L84" title="1 of 2 branches missed.">		if (clockName != null)</span>
-<span class="fc" id="L85">			return &quot;Unknown clock &quot; + clockName;</span>
+<span class="fc" id="L103">		final String code = arg.get(name + &quot;CODE&quot;, 0);</span>
+<span class="fc bfc" id="L104" title="All 2 branches covered.">		if (code != null)</span>
+<span class="fc" id="L105">			return &quot;Unknown time label :&quot; + code;</span>
 
-<span class="nc" id="L87">		return &quot;Unknown time&quot;;</span>
+<span class="fc" id="L107">		final String clockName = arg.get(name + &quot;CLOCK&quot;, 0);</span>
+<span class="pc bpc" id="L108" title="1 of 2 branches missed.">		if (clockName != null)</span>
+<span class="fc" id="L109">			return &quot;Unknown clock &quot; + clockName;</span>
+
+<span class="nc" id="L111">		return &quot;Unknown time&quot;;</span>
 	}
 
 	public static TimeTick parseTimeTick(String name, RegexResult arg, Clocks clock) {
-<span class="fc" id="L91">		final String code = arg.get(name + &quot;CODE&quot;, 0);</span>
-<span class="fc bfc" id="L92" title="All 2 branches covered.">		if (code != null) {</span>
-<span class="fc" id="L93">			final String delta = arg.get(name + &quot;CODE&quot;, 1);</span>
-<span class="fc" id="L94">			TimeTick result = clock.getCodeValue(code);</span>
-<span class="pc bpc" id="L95" title="1 of 4 branches missed.">			if (result == null || delta == null)</span>
-<span class="fc" id="L96">				return result;</span>
+<span class="fc bfc" id="L115" title="All 2 branches covered.">		if (invalidNumber(name, arg) != null)</span>
+<span class="fc" id="L116">			return null;</span>
 
-<span class="fc" id="L98">			final BigDecimal value = result.getTime().add(new BigDecimal(delta));</span>
-<span class="fc" id="L99">			return new TimeTick(value, TimingFormat.DECIMAL);</span>
-		}
-<span class="fc" id="L101">		final String clockName = arg.get(name + &quot;CLOCK&quot;, 0);</span>
-<span class="fc bfc" id="L102" title="All 2 branches covered.">		if (clockName != null) {</span>
-<span class="fc" id="L103">			final int number = Integer.parseInt(arg.get(name + &quot;CLOCK&quot;, 1));</span>
-<span class="fc" id="L104">			return clock.getClockValue(clockName, number);</span>
-		}
-<span class="fc" id="L106">		final String hour = arg.get(name + &quot;HOUR&quot;, 0);</span>
-<span class="pc bpc" id="L107" title="1 of 2 branches missed.">		if (hour != null) {</span>
-<span class="nc" id="L108">			final int h = Integer.parseInt(arg.get(name + &quot;HOUR&quot;, 0));</span>
-<span class="nc" id="L109">			final int m = Integer.parseInt(arg.get(name + &quot;HOUR&quot;, 1));</span>
-<span class="nc" id="L110">			final int s = Integer.parseInt(arg.get(name + &quot;HOUR&quot;, 2));</span>
-<span class="nc" id="L111">			final BigDecimal value = new BigDecimal(3600 * h + 60 * m + s);</span>
-<span class="nc" id="L112">			return new TimeTick(value, TimingFormat.HOUR);</span>
-		}
-<span class="fc" id="L114">		final String date = arg.get(name + &quot;DATE&quot;, 0);</span>
-<span class="pc bpc" id="L115" title="1 of 2 branches missed.">		if (date != null) {</span>
-<span class="nc" id="L116">			final int yy = Integer.parseInt(arg.get(name + &quot;DATE&quot;, 0));</span>
-<span class="nc" id="L117">			final int mm = Integer.parseInt(arg.get(name + &quot;DATE&quot;, 1));</span>
-<span class="nc" id="L118">			final int dd = Integer.parseInt(arg.get(name + &quot;DATE&quot;, 2));</span>
+<span class="fc" id="L118">		final String code = arg.get(name + &quot;CODE&quot;, 0);</span>
+<span class="fc bfc" id="L119" title="All 2 branches covered.">		if (code != null) {</span>
+<span class="fc" id="L120">			final String delta = arg.get(name + &quot;CODE&quot;, 1);</span>
+<span class="fc" id="L121">			TimeTick result = clock.getCodeValue(code);</span>
+<span class="pc bpc" id="L122" title="1 of 4 branches missed.">			if (result == null || delta == null)</span>
+<span class="fc" id="L123">				return result;</span>
 
-<span class="nc" id="L120">			return TimingFormat.createDate(yy, mm, dd, clock.getTimingFormatDate());</span>
+<span class="fc" id="L125">			final BigDecimal value = result.getTime().add(new BigDecimal(delta));</span>
+<span class="fc" id="L126">			return new TimeTick(value, TimingFormat.DECIMAL);</span>
 		}
-<span class="fc" id="L122">		final String number = arg.get(name + &quot;DIGIT&quot;, 1);</span>
-<span class="fc bfc" id="L123" title="All 2 branches covered.">		if (number == null)</span>
-<span class="fc" id="L124">			return clock.getNow();</span>
+<span class="fc" id="L128">		final String clockName = arg.get(name + &quot;CLOCK&quot;, 0);</span>
+<span class="fc bfc" id="L129" title="All 2 branches covered.">		if (clockName != null) {</span>
+			// Checked by invalidNumber
+<span class="fc" id="L131">			final int number = NumberParser.parseInt(arg.get(name + &quot;CLOCK&quot;, 1), 0);</span>
+<span class="fc" id="L132">			return clock.getClockValue(clockName, number);</span>
+		}
+<span class="fc" id="L134">		final String hour = arg.get(name + &quot;HOUR&quot;, 0);</span>
+<span class="pc bpc" id="L135" title="1 of 2 branches missed.">		if (hour != null) {</span>
+<span class="nc" id="L136">			final int h = NumberParser.parseInt(arg.get(name + &quot;HOUR&quot;, 0), 0);</span>
+<span class="nc" id="L137">			final int m = NumberParser.parseInt(arg.get(name + &quot;HOUR&quot;, 1), 0);</span>
+<span class="nc" id="L138">			final int s = NumberParser.parseInt(arg.get(name + &quot;HOUR&quot;, 2), 0);</span>
+<span class="nc" id="L139">			final BigDecimal value = new BigDecimal(3600 * h + 60 * m + s);</span>
+<span class="nc" id="L140">			return new TimeTick(value, TimingFormat.HOUR);</span>
+		}
+<span class="fc" id="L142">		final String date = arg.get(name + &quot;DATE&quot;, 0);</span>
+<span class="pc bpc" id="L143" title="1 of 2 branches missed.">		if (date != null) {</span>
+<span class="nc" id="L144">			final int yy = NumberParser.parseInt(arg.get(name + &quot;DATE&quot;, 0), 0);</span>
+<span class="nc" id="L145">			final int mm = NumberParser.parseInt(arg.get(name + &quot;DATE&quot;, 1), 0);</span>
+<span class="nc" id="L146">			final int dd = NumberParser.parseInt(arg.get(name + &quot;DATE&quot;, 2), 0);</span>
 
-<span class="fc" id="L126">		final boolean isRelative = &quot;+&quot;.equals(arg.get(name + &quot;DIGIT&quot;, 0));</span>
-<span class="fc" id="L127">		BigDecimal value = new BigDecimal(number);</span>
-<span class="pc bpc" id="L128" title="1 of 4 branches missed.">		if (isRelative &amp;&amp; clock.getNow() != null)</span>
-<span class="fc" id="L129">			value = clock.getNow().getTime().add(value);</span>
+<span class="nc" id="L148">			return TimingFormat.createDate(yy, mm, dd, clock.getTimingFormatDate());</span>
+		}
+<span class="fc" id="L150">		final String number = arg.get(name + &quot;DIGIT&quot;, 1);</span>
+<span class="fc bfc" id="L151" title="All 2 branches covered.">		if (number == null)</span>
+<span class="fc" id="L152">			return clock.getNow();</span>
 
-<span class="fc" id="L131">		return new TimeTick(value, TimingFormat.DECIMAL);</span>
+<span class="fc" id="L154">		final boolean isRelative = &quot;+&quot;.equals(arg.get(name + &quot;DIGIT&quot;, 0));</span>
+<span class="fc" id="L155">		BigDecimal value = new BigDecimal(number);</span>
+<span class="pc bpc" id="L156" title="1 of 4 branches missed.">		if (isRelative &amp;&amp; clock.getNow() != null)</span>
+<span class="fc" id="L157">			value = clock.getNow().getTime().add(value);</span>
+
+<span class="fc" id="L159">		return new TimeTick(value, TimingFormat.DECIMAL);</span>
 	}
 
 	// Pure description of the time expression matched by expressionAtWithoutArobase(name), mirroring the
 	// branch order of parseTimeTick but without resolving against clock/diagram state.
 	@Explain
 	public static String describeTime(String name, RegexResult arg) {
-<span class="nc bnc" id="L138" title="All 2 branches missed.">		if (arg.get(name + &quot;CODE&quot;, 0) != null) {</span>
-<span class="nc" id="L139">			final String delta = arg.get(name + &quot;CODE&quot;, 1);</span>
-<span class="nc bnc" id="L140" title="All 2 branches missed.">			if (delta != null)</span>
-<span class="nc" id="L141">				return &quot;time '&quot; + arg.get(name + &quot;CODE&quot;, 0) + &quot;' shifted by &quot; + delta;</span>
-<span class="nc" id="L142">			return &quot;time '&quot; + arg.get(name + &quot;CODE&quot;, 0) + &quot;'&quot;;</span>
+<span class="nc bnc" id="L166" title="All 2 branches missed.">		if (arg.get(name + &quot;CODE&quot;, 0) != null) {</span>
+<span class="nc" id="L167">			final String delta = arg.get(name + &quot;CODE&quot;, 1);</span>
+<span class="nc bnc" id="L168" title="All 2 branches missed.">			if (delta != null)</span>
+<span class="nc" id="L169">				return &quot;time '&quot; + arg.get(name + &quot;CODE&quot;, 0) + &quot;' shifted by &quot; + delta;</span>
+<span class="nc" id="L170">			return &quot;time '&quot; + arg.get(name + &quot;CODE&quot;, 0) + &quot;'&quot;;</span>
 		}
-<span class="nc bnc" id="L144" title="All 2 branches missed.">		if (arg.get(name + &quot;CLOCK&quot;, 0) != null)</span>
-<span class="nc" id="L145">			return &quot;tick &quot; + arg.get(name + &quot;CLOCK&quot;, 1) + &quot; of clock '&quot; + arg.get(name + &quot;CLOCK&quot;, 0) + &quot;'&quot;;</span>
-<span class="nc bnc" id="L146" title="All 2 branches missed.">		if (arg.get(name + &quot;HOUR&quot;, 0) != null)</span>
-<span class="nc" id="L147">			return &quot;hour &quot; + arg.get(name + &quot;HOUR&quot;, 0) + &quot;:&quot; + arg.get(name + &quot;HOUR&quot;, 1) + &quot;:&quot; + arg.get(name + &quot;HOUR&quot;, 2);</span>
-<span class="nc bnc" id="L148" title="All 2 branches missed.">		if (arg.get(name + &quot;DATE&quot;, 0) != null)</span>
-<span class="nc" id="L149">			return &quot;date &quot; + arg.get(name + &quot;DATE&quot;, 0) + &quot;/&quot; + arg.get(name + &quot;DATE&quot;, 1) + &quot;/&quot; + arg.get(name + &quot;DATE&quot;, 2);</span>
-<span class="nc" id="L150">		final String number = arg.get(name + &quot;DIGIT&quot;, 1);</span>
-<span class="nc bnc" id="L151" title="All 2 branches missed.">		if (number != null) {</span>
-<span class="nc" id="L152">			final boolean isRelative = &quot;+&quot;.equals(arg.get(name + &quot;DIGIT&quot;, 0));</span>
-<span class="nc bnc" id="L153" title="All 2 branches missed.">			if (isRelative)</span>
-<span class="nc" id="L154">				return &quot;a relative offset of &quot; + number;</span>
-<span class="nc" id="L155">			return &quot;time &quot; + number;</span>
+<span class="nc bnc" id="L172" title="All 2 branches missed.">		if (arg.get(name + &quot;CLOCK&quot;, 0) != null)</span>
+<span class="nc" id="L173">			return &quot;tick &quot; + arg.get(name + &quot;CLOCK&quot;, 1) + &quot; of clock '&quot; + arg.get(name + &quot;CLOCK&quot;, 0) + &quot;'&quot;;</span>
+<span class="nc bnc" id="L174" title="All 2 branches missed.">		if (arg.get(name + &quot;HOUR&quot;, 0) != null)</span>
+<span class="nc" id="L175">			return &quot;hour &quot; + arg.get(name + &quot;HOUR&quot;, 0) + &quot;:&quot; + arg.get(name + &quot;HOUR&quot;, 1) + &quot;:&quot; + arg.get(name + &quot;HOUR&quot;, 2);</span>
+<span class="nc bnc" id="L176" title="All 2 branches missed.">		if (arg.get(name + &quot;DATE&quot;, 0) != null)</span>
+<span class="nc" id="L177">			return &quot;date &quot; + arg.get(name + &quot;DATE&quot;, 0) + &quot;/&quot; + arg.get(name + &quot;DATE&quot;, 1) + &quot;/&quot; + arg.get(name + &quot;DATE&quot;, 2);</span>
+<span class="nc" id="L178">		final String number = arg.get(name + &quot;DIGIT&quot;, 1);</span>
+<span class="nc bnc" id="L179" title="All 2 branches missed.">		if (number != null) {</span>
+<span class="nc" id="L180">			final boolean isRelative = &quot;+&quot;.equals(arg.get(name + &quot;DIGIT&quot;, 0));</span>
+<span class="nc bnc" id="L181" title="All 2 branches missed.">			if (isRelative)</span>
+<span class="nc" id="L182">				return &quot;a relative offset of &quot; + number;</span>
+<span class="nc" id="L183">			return &quot;time &quot; + number;</span>
 		}
 		// No numeric value: parseTimeTick falls back to the current time
-<span class="nc" id="L158">		return &quot;the current time&quot;;</span>
+<span class="nc" id="L186">		return &quot;the current time&quot;;</span>
 	}
 
 }

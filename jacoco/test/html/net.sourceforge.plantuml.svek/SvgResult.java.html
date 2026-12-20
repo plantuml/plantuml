@@ -46,6 +46,7 @@ import net.sourceforge.plantuml.klimt.awt.XColor;
 import net.sourceforge.plantuml.klimt.geom.XCubicCurve2D;
 import net.sourceforge.plantuml.klimt.geom.XPoint2D;
 import net.sourceforge.plantuml.klimt.shape.DotPath;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class SvgResult {
 
@@ -55,125 +56,141 @@ public class SvgResult {
 	private final String svg;
 	private final Point2DFunction function;
 
-<span class="nc" id="L58">	public SvgResult(String svg, Point2DFunction function) {</span>
-<span class="nc" id="L59">		this.svg = svg;</span>
-<span class="nc" id="L60">		this.function = function;</span>
-<span class="nc" id="L61">	}</span>
+<span class="nc" id="L59">	public SvgResult(String svg, Point2DFunction function) {</span>
+<span class="nc" id="L60">		this.svg = svg;</span>
+<span class="nc" id="L61">		this.function = function;</span>
+<span class="nc" id="L62">	}</span>
 
 	public PointListIterator getPointsWithThisColor(int lineColor) {
-<span class="nc" id="L64">		return PointListIteratorImpl.create(this, lineColor);</span>
+<span class="nc" id="L65">		return PointListIteratorImpl.create(this, lineColor);</span>
 	}
 
 	public List&lt;XPoint2D&gt; extractList(final String searched) {
-<span class="nc" id="L68">		final int p2 = this.indexOf(searched, 0);</span>
-<span class="nc bnc" id="L69" title="All 2 branches missed.">		if (p2 == -1)</span>
-<span class="nc" id="L70">			return Collections.emptyList();</span>
+<span class="nc" id="L69">		final int p2 = this.indexOf(searched, 0);</span>
+<span class="nc bnc" id="L70" title="All 2 branches missed.">		if (p2 == -1)</span>
+<span class="nc" id="L71">			return Collections.emptyList();</span>
 
-<span class="nc" id="L72">		final int p3 = this.indexOf(&quot;\&quot;&quot;, p2 + searched.length());</span>
-<span class="nc bnc" id="L73" title="All 2 branches missed.">		if (p3 == -1)</span>
-<span class="nc" id="L74">			return Collections.emptyList();</span>
+<span class="nc" id="L73">		final int p3 = this.indexOf(&quot;\&quot;&quot;, p2 + searched.length());</span>
+<span class="nc bnc" id="L74" title="All 2 branches missed.">		if (p3 == -1)</span>
+<span class="nc" id="L75">			return Collections.emptyList();</span>
 
-<span class="nc" id="L76">		return this.substring(p2 + searched.length(), p3).getPoints(&quot; MC&quot;);</span>
+<span class="nc" id="L77">		return this.substring(p2 + searched.length(), p3).getPoints(&quot; MC&quot;);</span>
 	}
 
 	public int getIndexFromColor(int color) {
-<span class="nc" id="L80">		String s = &quot;stroke=\&quot;&quot; + StringUtils.goLowerCase(XColor.toHexRGBColor(color)) + &quot;\&quot;&quot;;</span>
-<span class="nc" id="L81">		int idx = svg.indexOf(s);</span>
-<span class="nc bnc" id="L82" title="All 2 branches missed.">		if (idx != -1)</span>
-<span class="nc" id="L83">			return idx;</span>
+<span class="nc" id="L81">		String s = &quot;stroke=\&quot;&quot; + StringUtils.goLowerCase(XColor.toHexRGBColor(color)) + &quot;\&quot;&quot;;</span>
+<span class="nc" id="L82">		int idx = svg.indexOf(s);</span>
+<span class="nc bnc" id="L83" title="All 2 branches missed.">		if (idx != -1)</span>
+<span class="nc" id="L84">			return idx;</span>
 
-<span class="nc" id="L85">		s = &quot;;stroke:&quot; + StringUtils.goLowerCase(XColor.toHexRGBColor(color)) + &quot;;&quot;;</span>
-<span class="nc" id="L86">		idx = svg.indexOf(s);</span>
-<span class="nc bnc" id="L87" title="All 2 branches missed.">		if (idx != -1)</span>
-<span class="nc" id="L88">			return idx;</span>
+<span class="nc" id="L86">		s = &quot;;stroke:&quot; + StringUtils.goLowerCase(XColor.toHexRGBColor(color)) + &quot;;&quot;;</span>
+<span class="nc" id="L87">		idx = svg.indexOf(s);</span>
+<span class="nc bnc" id="L88" title="All 2 branches missed.">		if (idx != -1)</span>
+<span class="nc" id="L89">			return idx;</span>
 
-<span class="nc" id="L90">		s = &quot;fill=\&quot;&quot; + StringUtils.goLowerCase(XColor.toHexRGBColor(color)) + &quot;\&quot;&quot;;</span>
-<span class="nc" id="L91">		idx = svg.indexOf(s);</span>
-<span class="nc bnc" id="L92" title="All 2 branches missed.">		if (idx != -1)</span>
-<span class="nc" id="L93">			return idx;</span>
+<span class="nc" id="L91">		s = &quot;fill=\&quot;&quot; + StringUtils.goLowerCase(XColor.toHexRGBColor(color)) + &quot;\&quot;&quot;;</span>
+<span class="nc" id="L92">		idx = svg.indexOf(s);</span>
+<span class="nc bnc" id="L93" title="All 2 branches missed.">		if (idx != -1)</span>
+<span class="nc" id="L94">			return idx;</span>
 
 		// Log.info(&quot;Cannot find color=&quot; + color + &quot; &quot; +
 		// StringUtils.goLowerCase(StringUtils.getAsHtml(color)));
-<span class="nc" id="L97">		return -1;</span>
+<span class="nc" id="L98">		return -1;</span>
 
 	}
 
 	public List&lt;XPoint2D&gt; getPoints(String separator) {
-		try {
-<span class="nc" id="L103">			final StringTokenizer st = new StringTokenizer(svg, separator);</span>
-<span class="nc" id="L104">			final List&lt;XPoint2D&gt; result = new ArrayList&lt;XPoint2D&gt;();</span>
-<span class="nc bnc" id="L105" title="All 2 branches missed.">			while (st.hasMoreTokens())</span>
-<span class="nc" id="L106">				result.add(getFirstPoint(st.nextToken()));</span>
+<span class="nc" id="L103">		final StringTokenizer st = new StringTokenizer(svg, separator);</span>
+<span class="nc" id="L104">		final List&lt;XPoint2D&gt; result = new ArrayList&lt;XPoint2D&gt;();</span>
+<span class="nc bnc" id="L105" title="All 2 branches missed.">		while (st.hasMoreTokens()) {</span>
+<span class="nc" id="L106">			final XPoint2D point = getFirstPointOrNull(st.nextToken());</span>
+<span class="nc bnc" id="L107" title="All 2 branches missed.">			if (point == null)</span>
+<span class="nc" id="L108">				return Collections.emptyList();</span>
+<span class="nc" id="L109">			result.add(point);</span>
+<span class="nc" id="L110">		}</span>
+<span class="nc" id="L111">		return result;</span>
+	}
 
-<span class="nc" id="L108">			return result;</span>
-<span class="nc" id="L109">		} catch (NumberFormatException e) {</span>
-<span class="nc" id="L110">			return Collections.emptyList();</span>
-		}
+	/**
+	 * {@link #getFirstPoint(String)}, or null when a coordinate is not a number.
+	 */
+	private XPoint2D getFirstPointOrNull(final String tmp) {
+<span class="nc" id="L118">		final StringTokenizer st = new StringTokenizer(tmp, &quot;,&quot;);</span>
+<span class="nc" id="L119">		final String textX = st.nextToken();</span>
+<span class="nc" id="L120">		final double startX = NumberParser.parseDouble(textX, Double.NaN);</span>
+		// NaN is either an invalid number or a &quot;NaN&quot; literal, read as such before
+<span class="nc bnc" id="L122" title="All 4 branches missed.">		if (Double.isNaN(startX) &amp;&amp; NumberParser.isDouble(textX) == false)</span>
+<span class="nc" id="L123">			return null;</span>
+<span class="nc" id="L124">		final String textY = st.nextToken();</span>
+<span class="nc" id="L125">		final double startY = NumberParser.parseDouble(textY, Double.NaN);</span>
+<span class="nc bnc" id="L126" title="All 4 branches missed.">		if (Double.isNaN(startY) &amp;&amp; NumberParser.isDouble(textY) == false)</span>
+<span class="nc" id="L127">			return null;</span>
+<span class="nc" id="L128">		return function.apply(new XPoint2D(startX, startY));</span>
 	}
 
 	public XPoint2D getNextPoint() {
-<span class="nc" id="L115">		return getFirstPoint(svg);</span>
+<span class="nc" id="L132">		return getFirstPoint(svg);</span>
 	}
 
 	private XPoint2D getFirstPoint(final String tmp) {
-<span class="nc" id="L119">		final StringTokenizer st = new StringTokenizer(tmp, &quot;,&quot;);</span>
-<span class="nc" id="L120">		final double startX = Double.parseDouble(st.nextToken());</span>
-<span class="nc" id="L121">		final double startY = Double.parseDouble(st.nextToken());</span>
-<span class="nc" id="L122">		return function.apply(new XPoint2D(startX, startY));</span>
+<span class="nc" id="L136">		final StringTokenizer st = new StringTokenizer(tmp, &quot;,&quot;);</span>
+<span class="nc" id="L137">		final double startX = Double.parseDouble(st.nextToken());</span>
+<span class="nc" id="L138">		final double startY = Double.parseDouble(st.nextToken());</span>
+<span class="nc" id="L139">		return function.apply(new XPoint2D(startX, startY));</span>
 	}
 
 	public int indexOf(String s, int pos) {
-<span class="nc" id="L126">		return svg.indexOf(s, pos);</span>
+<span class="nc" id="L143">		return svg.indexOf(s, pos);</span>
 	}
 
 	public SvgResult substring(int pos) {
-<span class="nc" id="L130">		return new SvgResult(svg.substring(pos), function);</span>
+<span class="nc" id="L147">		return new SvgResult(svg.substring(pos), function);</span>
 	}
 
 	public SvgResult substring(int start, int end) {
-<span class="nc" id="L134">		return new SvgResult(svg.substring(start, end), function);</span>
+<span class="nc" id="L151">		return new SvgResult(svg.substring(start, end), function);</span>
 	}
 
 	public final String getSvg() {
-<span class="nc" id="L138">		return svg;</span>
+<span class="nc" id="L155">		return svg;</span>
 	}
 
 	public DotPath toDotPath() {
-<span class="nc bnc" id="L142" title="All 2 branches missed.">		if (isPathConsistent() == false)</span>
-<span class="nc" id="L143">			throw new IllegalArgumentException();</span>
+<span class="nc bnc" id="L159" title="All 2 branches missed.">		if (isPathConsistent() == false)</span>
+<span class="nc" id="L160">			throw new IllegalArgumentException();</span>
 
-<span class="nc" id="L145">		final List&lt;XCubicCurve2D&gt; beziers = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L162">		final List&lt;XCubicCurve2D&gt; beziers = new ArrayList&lt;&gt;();</span>
 
-<span class="nc" id="L147">		final int posC = this.indexOf(&quot;C&quot;, 0);</span>
-<span class="nc bnc" id="L148" title="All 2 branches missed.">		if (posC == -1)</span>
-<span class="nc" id="L149">			throw new IllegalArgumentException();</span>
+<span class="nc" id="L164">		final int posC = this.indexOf(&quot;C&quot;, 0);</span>
+<span class="nc bnc" id="L165" title="All 2 branches missed.">		if (posC == -1)</span>
+<span class="nc" id="L166">			throw new IllegalArgumentException();</span>
 
-<span class="nc" id="L151">		final XPoint2D start = this.substring(1, posC).getNextPoint();</span>
+<span class="nc" id="L168">		final XPoint2D start = this.substring(1, posC).getNextPoint();</span>
 
-<span class="nc" id="L153">		final List&lt;DotPath.TriPoints&gt; triPoints = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L154" title="All 2 branches missed.">		for (Iterator&lt;XPoint2D&gt; it = this.substring(posC + 1).getPoints(&quot; &quot;).iterator(); it.hasNext();) {</span>
-<span class="nc" id="L155">			final XPoint2D p1 = it.next();</span>
-<span class="nc" id="L156">			final XPoint2D p2 = it.next();</span>
-<span class="nc" id="L157">			final XPoint2D p = it.next();</span>
-<span class="nc" id="L158">			triPoints.add(new DotPath.TriPoints(p1, p2, p));</span>
-<span class="nc" id="L159">		}</span>
-<span class="nc" id="L160">		double x = start.getX();</span>
-<span class="nc" id="L161">		double y = start.getY();</span>
-<span class="nc bnc" id="L162" title="All 2 branches missed.">		for (DotPath.TriPoints p : triPoints) {</span>
-<span class="nc" id="L163">			final XCubicCurve2D bezier = new XCubicCurve2D(x, y, p.x1, p.y1, p.x2, p.y2, p.x, p.y);</span>
-<span class="nc" id="L164">			beziers.add(bezier);</span>
-<span class="nc" id="L165">			x = p.x;</span>
-<span class="nc" id="L166">			y = p.y;</span>
-<span class="nc" id="L167">		}</span>
+<span class="nc" id="L170">		final List&lt;DotPath.TriPoints&gt; triPoints = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L171" title="All 2 branches missed.">		for (Iterator&lt;XPoint2D&gt; it = this.substring(posC + 1).getPoints(&quot; &quot;).iterator(); it.hasNext();) {</span>
+<span class="nc" id="L172">			final XPoint2D p1 = it.next();</span>
+<span class="nc" id="L173">			final XPoint2D p2 = it.next();</span>
+<span class="nc" id="L174">			final XPoint2D p = it.next();</span>
+<span class="nc" id="L175">			triPoints.add(new DotPath.TriPoints(p1, p2, p));</span>
+<span class="nc" id="L176">		}</span>
+<span class="nc" id="L177">		double x = start.getX();</span>
+<span class="nc" id="L178">		double y = start.getY();</span>
+<span class="nc bnc" id="L179" title="All 2 branches missed.">		for (DotPath.TriPoints p : triPoints) {</span>
+<span class="nc" id="L180">			final XCubicCurve2D bezier = new XCubicCurve2D(x, y, p.x1, p.y1, p.x2, p.y2, p.x, p.y);</span>
+<span class="nc" id="L181">			beziers.add(bezier);</span>
+<span class="nc" id="L182">			x = p.x;</span>
+<span class="nc" id="L183">			y = p.y;</span>
+<span class="nc" id="L184">		}</span>
 
-<span class="nc" id="L169">		return DotPath.fromBeziers(beziers);</span>
+<span class="nc" id="L186">		return DotPath.fromBeziers(beziers);</span>
 	}
 
 	public boolean isPathConsistent() {
-<span class="nc bnc" id="L173" title="All 2 branches missed.">		if (this.getSvg().startsWith(&quot;M&quot;) == false)</span>
-<span class="nc" id="L174">			return false;</span>
+<span class="nc bnc" id="L190" title="All 2 branches missed.">		if (this.getSvg().startsWith(&quot;M&quot;) == false)</span>
+<span class="nc" id="L191">			return false;</span>
 
-<span class="nc" id="L176">		return true;</span>
+<span class="nc" id="L193">		return true;</span>
 	}
 
 }

@@ -48,6 +48,7 @@ import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.StyleScheme;
 import net.sourceforge.plantuml.utils.BlocLines;
 import net.sourceforge.plantuml.utils.CharInspector;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 /**
  * Turns the raw text of a .skin file into a {@link RawStyleSheet}: a literal tree of
@@ -72,57 +73,57 @@ import net.sourceforge.plantuml.utils.CharInspector;
 public final class RawStyleParser {
 
 	// Matches var(--name), var(-name) or var(name), the way CssVariables already tolerated it.
-<span class="fc" id="L75">	private static final Pattern VAR_REF = Pattern.compile(&quot;var\\(\\s*-*([A-Za-z_][-\\w]*)\\s*\\)&quot;);</span>
+<span class="fc" id="L76">	private static final Pattern VAR_REF = Pattern.compile(&quot;var\\(\\s*-*([A-Za-z_][-\\w]*)\\s*\\)&quot;);</span>
 
 	private final CharInspector ins;
-<span class="fc" id="L78">	private final Map&lt;String, String&gt; variables = new LinkedHashMap&lt;String, String&gt;();</span>
-<span class="fc" id="L79">	private final Deque&lt;RawStyleRule&gt; stack = new ArrayDeque&lt;RawStyleRule&gt;();</span>
-<span class="fc" id="L80">	private final List&lt;RawStyleRule&gt; topLevel = new ArrayList&lt;RawStyleRule&gt;();</span>
+<span class="fc" id="L79">	private final Map&lt;String, String&gt; variables = new LinkedHashMap&lt;String, String&gt;();</span>
+<span class="fc" id="L80">	private final Deque&lt;RawStyleRule&gt; stack = new ArrayDeque&lt;RawStyleRule&gt;();</span>
+<span class="fc" id="L81">	private final List&lt;RawStyleRule&gt; topLevel = new ArrayList&lt;RawStyleRule&gt;();</span>
 
 	// 0-based index of the line being read: every line of the inspector ends with exactly one '\n'
-<span class="fc" id="L83">	private int lineIndex = 0;</span>
+<span class="fc" id="L84">	private int lineIndex = 0;</span>
 	// line where the statement being parsed starts, so that an error points at the faulty
 	// statement and not at wherever the parser happens to be when it notices
-<span class="fc" id="L86">	private int statementLine = 0;</span>
+<span class="fc" id="L87">	private int statementLine = 0;</span>
 
-<span class="fc" id="L88">	private RawStyleParser(CharInspector ins) {</span>
-<span class="fc" id="L89">		this.ins = ins;</span>
-<span class="fc" id="L90">	}</span>
+<span class="fc" id="L89">	private RawStyleParser(CharInspector ins) {</span>
+<span class="fc" id="L90">		this.ins = ins;</span>
+<span class="fc" id="L91">	}</span>
 
 	private void jump() {
-<span class="fc bfc" id="L93" title="All 2 branches covered.">		if (ins.peek(0) == '\n')</span>
-<span class="fc" id="L94">			lineIndex++;</span>
-<span class="fc" id="L95">		ins.jump();</span>
-<span class="fc" id="L96">	}</span>
+<span class="fc bfc" id="L94" title="All 2 branches covered.">		if (ins.peek(0) == '\n')</span>
+<span class="fc" id="L95">			lineIndex++;</span>
+<span class="fc" id="L96">		ins.jump();</span>
+<span class="fc" id="L97">	}</span>
 
 	public static RawStyleSheet parse(BlocLines lines) throws StyleParsingException {
-<span class="pc bpc" id="L99" title="1 of 2 branches missed.">		if (lines.size() == 0)</span>
-<span class="nc" id="L100">			return new RawStyleSheet(new LinkedHashMap&lt;String, String&gt;(), new ArrayList&lt;RawStyleRule&gt;());</span>
+<span class="pc bpc" id="L100" title="1 of 2 branches missed.">		if (lines.size() == 0)</span>
+<span class="nc" id="L101">			return new RawStyleSheet(new LinkedHashMap&lt;String, String&gt;(), new ArrayList&lt;RawStyleRule&gt;());</span>
 
-<span class="fc" id="L102">		return new RawStyleParser(lines.inspectorWithNewlines()).run();</span>
+<span class="fc" id="L103">		return new RawStyleParser(lines.inspectorWithNewlines()).run();</span>
 	}
 
 	private RawStyleSheet run() throws StyleParsingException {
 		while (true) {
-<span class="fc" id="L107">			skipWhitespaceAndComments();</span>
-<span class="fc" id="L108">			final char c = ins.peek(0);</span>
-<span class="fc bfc" id="L109" title="All 2 branches covered.">			if (c == '\0')</span>
-<span class="fc" id="L110">				break;</span>
+<span class="fc" id="L108">			skipWhitespaceAndComments();</span>
+<span class="fc" id="L109">			final char c = ins.peek(0);</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">			if (c == '\0')</span>
+<span class="fc" id="L111">				break;</span>
 
-<span class="fc" id="L112">			statementLine = lineIndex;</span>
-<span class="fc bfc" id="L113" title="All 2 branches covered.">			if (c == '}') {</span>
-<span class="fc" id="L114">				jump();</span>
-<span class="fc" id="L115">				closeCurrentRule();</span>
-<span class="fc bfc" id="L116" title="All 2 branches covered.">			} else if (c == '@') {</span>
-<span class="fc" id="L117">				parseAtRule();</span>
-<span class="fc bfc" id="L118" title="All 2 branches covered.">			} else if (c == ':') {</span>
+<span class="fc" id="L113">			statementLine = lineIndex;</span>
+<span class="fc bfc" id="L114" title="All 2 branches covered.">			if (c == '}') {</span>
+<span class="fc" id="L115">				jump();</span>
+<span class="fc" id="L116">				closeCurrentRule();</span>
+<span class="fc bfc" id="L117" title="All 2 branches covered.">			} else if (c == '@') {</span>
+<span class="fc" id="L118">				parseAtRule();</span>
+<span class="fc bfc" id="L119" title="All 2 branches covered.">			} else if (c == ':') {</span>
 				// A selector may be written with a leading colon, e.g. &quot;:foo {&quot;.
-<span class="fc" id="L120">				jump();</span>
-<span class="fc" id="L121">				parseSelectorHead(readIdentifier());</span>
+<span class="fc" id="L121">				jump();</span>
+<span class="fc" id="L122">				parseSelectorHead(readIdentifier());</span>
 			} else {
-<span class="fc" id="L123">				parseStatementStartingWithIdentifier();</span>
+<span class="fc" id="L124">				parseStatementStartingWithIdentifier();</span>
 			}
-<span class="fc" id="L125">		}</span>
+<span class="fc" id="L126">		}</span>
 
 		// The legacy character-level tokenizer never checked for this at all: reaching
 		// end-of-file with a selector block still open was simply the end of parsing, not an
@@ -132,10 +133,10 @@ public final class RawStyleParser {
 		// not raising an error here, only by discarding that parent along with the file's
 		// missing brace. Close every remaining open rule now instead, exactly as if the missing
 		// '}' characters had actually been there.
-<span class="fc bfc" id="L135" title="All 2 branches covered.">		while (stack.isEmpty() == false)</span>
-<span class="fc" id="L136">			closeCurrentRule();</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">		while (stack.isEmpty() == false)</span>
+<span class="fc" id="L137">			closeCurrentRule();</span>
 
-<span class="fc" id="L138">		return new RawStyleSheet(variables, topLevel);</span>
+<span class="fc" id="L139">		return new RawStyleSheet(variables, topLevel);</span>
 	}
 
 	// -----------------------------------------------------------------------
@@ -143,87 +144,87 @@ public final class RawStyleParser {
 	// -----------------------------------------------------------------------
 
 	private void parseStatementStartingWithIdentifier() throws StyleParsingException {
-<span class="fc" id="L146">		final String head = readIdentifier();</span>
-<span class="fc bfc" id="L147" title="All 2 branches covered.">		if (head.length() == 0)</span>
-<span class="fc" id="L148">			throw new StyleParsingException(&quot;Unexpected character '&quot; + ins.peek(0) + &quot;'&quot;, statementLine);</span>
+<span class="fc" id="L147">		final String head = readIdentifier();</span>
+<span class="fc bfc" id="L148" title="All 2 branches covered.">		if (head.length() == 0)</span>
+<span class="fc" id="L149">			throw new StyleParsingException(&quot;Unexpected character '&quot; + ins.peek(0) + &quot;'&quot;, statementLine);</span>
 
-<span class="fc bfc" id="L150" title="All 2 branches covered.">		if (head.startsWith(&quot;--&quot;)) {</span>
-<span class="fc" id="L151">			parseVariableDeclaration(head);</span>
-<span class="fc" id="L152">			return;</span>
+<span class="fc bfc" id="L151" title="All 2 branches covered.">		if (head.startsWith(&quot;--&quot;)) {</span>
+<span class="fc" id="L152">			parseVariableDeclaration(head);</span>
+<span class="fc" id="L153">			return;</span>
 		}
 
-<span class="fc" id="L155">		skipWhitespaceAndComments();</span>
-<span class="fc" id="L156">		final char next = ins.peek(0);</span>
-<span class="fc bfc" id="L157" title="All 6 branches covered.">		if (next == ',' || next == '*' || next == '{')</span>
-<span class="fc" id="L158">			parseSelectorHead(head);</span>
+<span class="fc" id="L156">		skipWhitespaceAndComments();</span>
+<span class="fc" id="L157">		final char next = ins.peek(0);</span>
+<span class="fc bfc" id="L158" title="All 6 branches covered.">		if (next == ',' || next == '*' || next == '{')</span>
+<span class="fc" id="L159">			parseSelectorHead(head);</span>
 		else
-<span class="fc" id="L160">			parsePropertyDeclaration(head);</span>
-<span class="fc" id="L161">	}</span>
+<span class="fc" id="L161">			parsePropertyDeclaration(head);</span>
+<span class="fc" id="L162">	}</span>
 
 	private void parseSelectorHead(String firstName) throws StyleParsingException {
-<span class="fc" id="L164">		final List&lt;String&gt; names = new ArrayList&lt;String&gt;();</span>
-<span class="fc" id="L165">		names.add(firstName);</span>
+<span class="fc" id="L165">		final List&lt;String&gt; names = new ArrayList&lt;String&gt;();</span>
+<span class="fc" id="L166">		names.add(firstName);</span>
 
-<span class="fc" id="L167">		skipWhitespaceAndComments();</span>
-<span class="fc bfc" id="L168" title="All 2 branches covered.">		while (ins.peek(0) == ',') {</span>
-<span class="fc" id="L169">			jump();</span>
-<span class="fc" id="L170">			skipWhitespaceAndComments();</span>
-<span class="fc" id="L171">			names.add(readIdentifier());</span>
-<span class="fc" id="L172">			skipWhitespaceAndComments();</span>
+<span class="fc" id="L168">		skipWhitespaceAndComments();</span>
+<span class="fc bfc" id="L169" title="All 2 branches covered.">		while (ins.peek(0) == ',') {</span>
+<span class="fc" id="L170">			jump();</span>
+<span class="fc" id="L171">			skipWhitespaceAndComments();</span>
+<span class="fc" id="L172">			names.add(readIdentifier());</span>
+<span class="fc" id="L173">			skipWhitespaceAndComments();</span>
 		}
 
-<span class="fc" id="L175">		boolean star = false;</span>
-<span class="fc bfc" id="L176" title="All 2 branches covered.">		if (ins.peek(0) == '*') {</span>
-<span class="fc" id="L177">			star = true;</span>
-<span class="fc" id="L178">			jump();</span>
-<span class="fc" id="L179">			skipWhitespaceAndComments();</span>
+<span class="fc" id="L176">		boolean star = false;</span>
+<span class="fc bfc" id="L177" title="All 2 branches covered.">		if (ins.peek(0) == '*') {</span>
+<span class="fc" id="L178">			star = true;</span>
+<span class="fc" id="L179">			jump();</span>
+<span class="fc" id="L180">			skipWhitespaceAndComments();</span>
 		}
 
-<span class="pc bpc" id="L182" title="1 of 2 branches missed.">		if (ins.peek(0) != '{')</span>
-<span class="nc" id="L183">			throw new StyleParsingException(&quot;Expected '{' after selector &quot; + names, statementLine);</span>
-<span class="fc" id="L184">		jump();</span>
+<span class="pc bpc" id="L183" title="1 of 2 branches missed.">		if (ins.peek(0) != '{')</span>
+<span class="nc" id="L184">			throw new StyleParsingException(&quot;Expected '{' after selector &quot; + names, statementLine);</span>
+<span class="fc" id="L185">		jump();</span>
 
-<span class="fc" id="L186">		final List&lt;RawSelector&gt; selectors = new ArrayList&lt;RawSelector&gt;();</span>
-<span class="fc bfc" id="L187" title="All 2 branches covered.">		for (String name : names)</span>
-<span class="fc" id="L188">			selectors.add(RawSelector.classify(name));</span>
+<span class="fc" id="L187">		final List&lt;RawSelector&gt; selectors = new ArrayList&lt;RawSelector&gt;();</span>
+<span class="fc bfc" id="L188" title="All 2 branches covered.">		for (String name : names)</span>
+<span class="fc" id="L189">			selectors.add(RawSelector.classify(name));</span>
 
-<span class="fc" id="L190">		stack.push(RawStyleRule.forSelectors(selectors, star));</span>
-<span class="fc" id="L191">	}</span>
+<span class="fc" id="L191">		stack.push(RawStyleRule.forSelectors(selectors, star));</span>
+<span class="fc" id="L192">	}</span>
 
 	private void parseAtRule() throws StyleParsingException {
-<span class="fc" id="L194">		jump(); // consume '@'</span>
-<span class="fc" id="L195">		final StringBuilder header = new StringBuilder();</span>
+<span class="fc" id="L195">		jump(); // consume '@'</span>
+<span class="fc" id="L196">		final StringBuilder header = new StringBuilder();</span>
 		while (true) {
-<span class="fc" id="L197">			final char c = ins.peek(0);</span>
-<span class="pc bpc" id="L198" title="3 of 6 branches missed.">			if (c == '\0' || c == '}' || c == ';')</span>
-<span class="nc" id="L199">				throw new StyleParsingException(&quot;Unterminated @ rule: '@&quot; + header + &quot;'&quot;, statementLine);</span>
-<span class="fc bfc" id="L200" title="All 2 branches covered.">			if (c == '{')</span>
-<span class="fc" id="L201">				break;</span>
-<span class="fc" id="L202">			header.append(c);</span>
-<span class="fc" id="L203">			jump();</span>
-<span class="fc" id="L204">		}</span>
-<span class="fc" id="L205">		jump(); // consume '{'</span>
-<span class="fc" id="L206">		stack.push(RawStyleRule.forMedia(header.toString().trim()));</span>
-<span class="fc" id="L207">	}</span>
+<span class="fc" id="L198">			final char c = ins.peek(0);</span>
+<span class="pc bpc" id="L199" title="3 of 6 branches missed.">			if (c == '\0' || c == '}' || c == ';')</span>
+<span class="nc" id="L200">				throw new StyleParsingException(&quot;Unterminated @ rule: '@&quot; + header + &quot;'&quot;, statementLine);</span>
+<span class="fc bfc" id="L201" title="All 2 branches covered.">			if (c == '{')</span>
+<span class="fc" id="L202">				break;</span>
+<span class="fc" id="L203">			header.append(c);</span>
+<span class="fc" id="L204">			jump();</span>
+<span class="fc" id="L205">		}</span>
+<span class="fc" id="L206">		jump(); // consume '{'</span>
+<span class="fc" id="L207">		stack.push(RawStyleRule.forMedia(header.toString().trim()));</span>
+<span class="fc" id="L208">	}</span>
 
 	private void parseVariableDeclaration(String name) {
-<span class="fc" id="L210">		final String value = readValue();</span>
-<span class="fc" id="L211">		variables.put(name.substring(2), resolveVariables(value));</span>
-<span class="fc" id="L212">	}</span>
+<span class="fc" id="L211">		final String value = readValue();</span>
+<span class="fc" id="L212">		variables.put(name.substring(2), resolveVariables(value));</span>
+<span class="fc" id="L213">	}</span>
 
 	private void parsePropertyDeclaration(String name) throws StyleParsingException {
-<span class="fc bfc" id="L215" title="All 2 branches covered.">		if (stack.isEmpty())</span>
-<span class="fc" id="L216">			throw new StyleParsingException(&quot;Property '&quot; + name + &quot;' declared outside of any block&quot;, statementLine);</span>
+<span class="fc bfc" id="L216" title="All 2 branches covered.">		if (stack.isEmpty())</span>
+<span class="fc" id="L217">			throw new StyleParsingException(&quot;Property '&quot; + name + &quot;' declared outside of any block&quot;, statementLine);</span>
 
-<span class="fc" id="L218">		final String rawValue = readValue();</span>
-<span class="fc" id="L219">		final PName pname = PName.getFromName(name, StyleScheme.REGULAR);</span>
-<span class="fc bfc" id="L220" title="All 2 branches covered.">		if (pname == null)</span>
-<span class="fc" id="L221">			return; // Unknown property name: silently ignored, as the legacy parser already did.</span>
+<span class="fc" id="L219">		final String rawValue = readValue();</span>
+<span class="fc" id="L220">		final PName pname = PName.getFromName(name, StyleScheme.REGULAR);</span>
+<span class="fc bfc" id="L221" title="All 2 branches covered.">		if (pname == null)</span>
+<span class="fc" id="L222">			return; // Unknown property name: silently ignored, as the legacy parser already did.</span>
 
-<span class="fc" id="L223">		final String value = resolveVariables(rawValue);</span>
-<span class="fc" id="L224">		checkNumericValue(pname, value);</span>
-<span class="fc" id="L225">		stack.peek().putProperty(pname, value);</span>
-<span class="fc" id="L226">	}</span>
+<span class="fc" id="L224">		final String value = resolveVariables(rawValue);</span>
+<span class="fc" id="L225">		checkNumericValue(pname, value);</span>
+<span class="fc" id="L226">		stack.peek().putProperty(pname, value);</span>
+<span class="fc" id="L227">	}</span>
 
 	/**
 	 * The properties read as a number by the drawing code. A value that is not one used to
@@ -234,7 +235,7 @@ public final class RawStyleParser {
 	 * fallback for a value that is not a number.
 	 */
 	private static boolean isNumeric(PName pname) {
-<span class="fc bfc" id="L237" title="All 2 branches covered.">		switch (pname) {</span>
+<span class="fc bfc" id="L238" title="All 2 branches covered.">		switch (pname) {</span>
 		case Shadowing:
 		case LineThickness:
 		case RoundCorner:
@@ -242,37 +243,34 @@ public final class RawStyleParser {
 		case MinimumWidth:
 		case BarWidth:
 		case MarkerSize:
-<span class="fc" id="L245">			return true;</span>
+<span class="fc" id="L246">			return true;</span>
 		default:
-<span class="fc" id="L247">			return false;</span>
+<span class="fc" id="L248">			return false;</span>
 		}
 	}
 
 	private void checkNumericValue(PName pname, String value) throws StyleParsingException {
-<span class="fc bfc" id="L252" title="All 2 branches covered.">		if (isNumeric(pname) == false)</span>
-<span class="fc" id="L253">			return;</span>
+<span class="fc bfc" id="L253" title="All 2 branches covered.">		if (isNumeric(pname) == false)</span>
+<span class="fc" id="L254">			return;</span>
 
-<span class="fc bfc" id="L255" title="All 2 branches covered.">		if (value.length() == 0)</span>
-<span class="fc" id="L256">			throw new StyleParsingException(&quot;Missing value for &quot; + pname, statementLine);</span>
+<span class="fc bfc" id="L256" title="All 2 branches covered.">		if (value.length() == 0)</span>
+<span class="fc" id="L257">			throw new StyleParsingException(&quot;Missing value for &quot; + pname, statementLine);</span>
 
 		// &quot;Shadowing true&quot; has always been accepted by skinparam, see Style#getShadowing
-<span class="fc bfc" id="L259" title="All 6 branches covered.">		if (pname == PName.Shadowing &amp;&amp; (value.equalsIgnoreCase(&quot;true&quot;) || value.equalsIgnoreCase(&quot;false&quot;)</span>
-<span class="fc bfc" id="L260" title="All 4 branches covered.">				|| value.equalsIgnoreCase(&quot;yes&quot;) || value.equalsIgnoreCase(&quot;no&quot;)))</span>
-<span class="fc" id="L261">			return;</span>
+<span class="fc bfc" id="L260" title="All 6 branches covered.">		if (pname == PName.Shadowing &amp;&amp; (value.equalsIgnoreCase(&quot;true&quot;) || value.equalsIgnoreCase(&quot;false&quot;)</span>
+<span class="fc bfc" id="L261" title="All 4 branches covered.">				|| value.equalsIgnoreCase(&quot;yes&quot;) || value.equalsIgnoreCase(&quot;no&quot;)))</span>
+<span class="fc" id="L262">			return;</span>
 
-<span class="fc" id="L263">		final StringBuilder digits = new StringBuilder(value.length());</span>
-<span class="fc bfc" id="L264" title="All 2 branches covered.">		for (int i = 0; i &lt; value.length(); i++) {</span>
-<span class="fc" id="L265">			final char c = value.charAt(i);</span>
-<span class="fc bfc" id="L266" title="All 6 branches covered.">			if (c &gt;= '0' &amp;&amp; c &lt;= '9' || c == '.')</span>
-<span class="fc" id="L267">				digits.append(c);</span>
+<span class="fc" id="L264">		final StringBuilder digits = new StringBuilder(value.length());</span>
+<span class="fc bfc" id="L265" title="All 2 branches covered.">		for (int i = 0; i &lt; value.length(); i++) {</span>
+<span class="fc" id="L266">			final char c = value.charAt(i);</span>
+<span class="fc bfc" id="L267" title="All 6 branches covered.">			if (c &gt;= '0' &amp;&amp; c &lt;= '9' || c == '.')</span>
+<span class="fc" id="L268">				digits.append(c);</span>
 		}
-		try {
-<span class="fc" id="L270">			Double.parseDouble(digits.toString());</span>
-<span class="fc" id="L271">		} catch (NumberFormatException e) {</span>
-<span class="fc" id="L272">			throw new StyleParsingException(&quot;Invalid value '&quot; + value + &quot;' for &quot; + pname + &quot;: a number is expected&quot;,</span>
+<span class="fc bfc" id="L270" title="All 2 branches covered.">		if (NumberParser.isDouble(digits) == false)</span>
+<span class="fc" id="L271">			throw new StyleParsingException(&quot;Invalid value '&quot; + value + &quot;' for &quot; + pname + &quot;: a number is expected&quot;,</span>
 					statementLine);
-<span class="fc" id="L274">		}</span>
-<span class="fc" id="L275">	}</span>
+<span class="fc" id="L273">	}</span>
 
 	/**
 	 * A stray {@code }} with nothing open to close is silently ignored, rather than raising an
@@ -285,15 +283,15 @@ public final class RawStyleParser {
 	 * {@code &lt;/style&gt;} -- must keep parsing exactly as it did before.
 	 */
 	private void closeCurrentRule() {
-<span class="fc bfc" id="L288" title="All 2 branches covered.">		if (stack.isEmpty())</span>
-<span class="fc" id="L289">			return;</span>
+<span class="fc bfc" id="L286" title="All 2 branches covered.">		if (stack.isEmpty())</span>
+<span class="fc" id="L287">			return;</span>
 
-<span class="fc" id="L291">		final RawStyleRule closed = stack.pop();</span>
-<span class="fc bfc" id="L292" title="All 2 branches covered.">		if (stack.isEmpty())</span>
-<span class="fc" id="L293">			topLevel.add(closed);</span>
+<span class="fc" id="L289">		final RawStyleRule closed = stack.pop();</span>
+<span class="fc bfc" id="L290" title="All 2 branches covered.">		if (stack.isEmpty())</span>
+<span class="fc" id="L291">			topLevel.add(closed);</span>
 		else
-<span class="fc" id="L295">			stack.peek().addChild(closed);</span>
-<span class="fc" id="L296">	}</span>
+<span class="fc" id="L293">			stack.peek().addChild(closed);</span>
+<span class="fc" id="L294">	}</span>
 
 	// -----------------------------------------------------------------------
 	// Lexical helpers
@@ -309,34 +307,34 @@ public final class RawStyleParser {
 	 * indistinguishable from a font name that simply doesn't exist).
 	 */
 	private String readValue() {
-<span class="fc" id="L312">		skipInlineSpaces();</span>
-<span class="fc bfc" id="L313" title="All 2 branches covered.">		while (ins.peek(0) == ':')</span>
-<span class="fc" id="L314">			jump();</span>
-<span class="fc" id="L315">		skipInlineSpaces();</span>
+<span class="fc" id="L310">		skipInlineSpaces();</span>
+<span class="fc bfc" id="L311" title="All 2 branches covered.">		while (ins.peek(0) == ':')</span>
+<span class="fc" id="L312">			jump();</span>
+<span class="fc" id="L313">		skipInlineSpaces();</span>
 
-<span class="fc" id="L317">		final StringBuilder sb = new StringBuilder();</span>
+<span class="fc" id="L315">		final StringBuilder sb = new StringBuilder();</span>
 		while (true) {
-<span class="fc" id="L319">			final char c = ins.peek(0);</span>
-<span class="pc bpc" id="L320" title="2 of 8 branches missed.">			if (c == '\0' || c == '\n' || c == '\r' || c == '}')</span>
-<span class="fc" id="L321">				break;</span>
-<span class="fc bfc" id="L322" title="All 2 branches covered.">			if (c == ';') {</span>
-<span class="fc" id="L323">				jump();</span>
-<span class="fc" id="L324">				break;</span>
+<span class="fc" id="L317">			final char c = ins.peek(0);</span>
+<span class="pc bpc" id="L318" title="2 of 8 branches missed.">			if (c == '\0' || c == '\n' || c == '\r' || c == '}')</span>
+<span class="fc" id="L319">				break;</span>
+<span class="fc bfc" id="L320" title="All 2 branches covered.">			if (c == ';') {</span>
+<span class="fc" id="L321">				jump();</span>
+<span class="fc" id="L322">				break;</span>
 			}
-<span class="fc bfc" id="L326" title="All 2 branches covered.">			if (c == '\&quot;') {</span>
-<span class="fc" id="L327">				jump();</span>
-<span class="pc bpc" id="L328" title="1 of 4 branches missed.">				while (ins.peek(0) != '\0' &amp;&amp; ins.peek(0) != '\&quot;') {</span>
-<span class="fc" id="L329">					sb.append(ins.peek(0));</span>
-<span class="fc" id="L330">					jump();</span>
+<span class="fc bfc" id="L324" title="All 2 branches covered.">			if (c == '\&quot;') {</span>
+<span class="fc" id="L325">				jump();</span>
+<span class="pc bpc" id="L326" title="1 of 4 branches missed.">				while (ins.peek(0) != '\0' &amp;&amp; ins.peek(0) != '\&quot;') {</span>
+<span class="fc" id="L327">					sb.append(ins.peek(0));</span>
+<span class="fc" id="L328">					jump();</span>
 				}
-<span class="pc bpc" id="L332" title="1 of 2 branches missed.">				if (ins.peek(0) == '\&quot;')</span>
-<span class="fc" id="L333">					jump();</span>
+<span class="pc bpc" id="L330" title="1 of 2 branches missed.">				if (ins.peek(0) == '\&quot;')</span>
+<span class="fc" id="L331">					jump();</span>
 				continue;
 			}
-<span class="fc" id="L336">			sb.append(c);</span>
-<span class="fc" id="L337">			jump();</span>
-<span class="fc" id="L338">		}</span>
-<span class="fc" id="L339">		return sb.toString().trim();</span>
+<span class="fc" id="L334">			sb.append(c);</span>
+<span class="fc" id="L335">			jump();</span>
+<span class="fc" id="L336">		}</span>
+<span class="fc" id="L337">		return sb.toString().trim();</span>
 	}
 
 	/**
@@ -353,36 +351,36 @@ public final class RawStyleParser {
 	 * block&quot;, instead of the two-word stereotype name the legacy parser always accepted.
 	 */
 	private String readIdentifier() {
-<span class="pc bpc" id="L356" title="1 of 2 branches missed.">		if (ins.peek(0) == '\&quot;')</span>
-<span class="nc" id="L357">			return readQuoted();</span>
+<span class="pc bpc" id="L354" title="1 of 2 branches missed.">		if (ins.peek(0) == '\&quot;')</span>
+<span class="nc" id="L355">			return readQuoted();</span>
 
-<span class="fc bfc" id="L359" title="All 2 branches covered.">		final boolean stereotypeLed = ins.peek(0) == '.';</span>
-<span class="fc" id="L360">		final StringBuilder sb = new StringBuilder();</span>
+<span class="fc bfc" id="L357" title="All 2 branches covered.">		final boolean stereotypeLed = ins.peek(0) == '.';</span>
+<span class="fc" id="L358">		final StringBuilder sb = new StringBuilder();</span>
 		while (true) {
-<span class="fc" id="L362">			final char c = ins.peek(0);</span>
-<span class="fc bfc" id="L363" title="All 4 branches covered.">			if (c == ' ' &amp;&amp; stereotypeLed) {</span>
-<span class="fc" id="L364">				sb.append(c);</span>
-<span class="fc" id="L365">				jump();</span>
-<span class="fc" id="L366">				continue;</span>
+<span class="fc" id="L360">			final char c = ins.peek(0);</span>
+<span class="fc bfc" id="L361" title="All 4 branches covered.">			if (c == ' ' &amp;&amp; stereotypeLed) {</span>
+<span class="fc" id="L362">				sb.append(c);</span>
+<span class="fc" id="L363">				jump();</span>
+<span class="fc" id="L364">				continue;</span>
 			}
-<span class="fc bfc" id="L368" title="All 2 branches covered.">			if (isDelimiter(c))</span>
-<span class="fc" id="L369">				break;</span>
-<span class="fc" id="L370">			sb.append(c);</span>
-<span class="fc" id="L371">			jump();</span>
-<span class="fc" id="L372">		}</span>
-<span class="fc bfc" id="L373" title="All 2 branches covered.">		return stereotypeLed ? sb.toString().trim() : sb.toString();</span>
+<span class="fc bfc" id="L366" title="All 2 branches covered.">			if (isDelimiter(c))</span>
+<span class="fc" id="L367">				break;</span>
+<span class="fc" id="L368">			sb.append(c);</span>
+<span class="fc" id="L369">			jump();</span>
+<span class="fc" id="L370">		}</span>
+<span class="fc bfc" id="L371" title="All 2 branches covered.">		return stereotypeLed ? sb.toString().trim() : sb.toString();</span>
 	}
 
 	private String readQuoted() {
-<span class="nc" id="L377">		jump(); // opening quote</span>
-<span class="nc" id="L378">		final StringBuilder sb = new StringBuilder();</span>
-<span class="nc bnc" id="L379" title="All 4 branches missed.">		while (ins.peek(0) != '\0' &amp;&amp; ins.peek(0) != '\&quot;') {</span>
-<span class="nc" id="L380">			sb.append(ins.peek(0));</span>
-<span class="nc" id="L381">			jump();</span>
+<span class="nc" id="L375">		jump(); // opening quote</span>
+<span class="nc" id="L376">		final StringBuilder sb = new StringBuilder();</span>
+<span class="nc bnc" id="L377" title="All 4 branches missed.">		while (ins.peek(0) != '\0' &amp;&amp; ins.peek(0) != '\&quot;') {</span>
+<span class="nc" id="L378">			sb.append(ins.peek(0));</span>
+<span class="nc" id="L379">			jump();</span>
 		}
-<span class="nc bnc" id="L383" title="All 2 branches missed.">		if (ins.peek(0) == '\&quot;')</span>
-<span class="nc" id="L384">			jump();</span>
-<span class="nc" id="L385">		return sb.toString();</span>
+<span class="nc bnc" id="L381" title="All 2 branches missed.">		if (ins.peek(0) == '\&quot;')</span>
+<span class="nc" id="L382">			jump();</span>
+<span class="nc" id="L383">		return sb.toString();</span>
 	}
 
 	private static boolean isDelimiter(char c) {
@@ -393,66 +391,66 @@ public final class RawStyleParser {
 		// nor RawSelector#classify's &quot;depth(n)&quot; pattern (which requires the string to end in
 		// ')') would then recognize it. &quot;depth(2)*&quot;, written without a space, is exactly the
 		// real hand-written ancestor-cascade catch-all syntax this must not break.
-<span class="pc bpc" id="L396" title="5 of 22 branches missed.">		return c == '\0' || c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '{' || c == '}' || c == ';'</span>
+<span class="pc bpc" id="L394" title="5 of 22 branches missed.">		return c == '\0' || c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '{' || c == '}' || c == ';'</span>
 				|| c == ',' || c == ':' || c == '*';
 	}
 
 	private void skipInlineSpaces() {
-<span class="pc bpc" id="L401" title="1 of 4 branches missed.">		while (ins.peek(0) == ' ' || ins.peek(0) == '\t')</span>
-<span class="fc" id="L402">			jump();</span>
-<span class="fc" id="L403">	}</span>
+<span class="pc bpc" id="L399" title="1 of 4 branches missed.">		while (ins.peek(0) == ' ' || ins.peek(0) == '\t')</span>
+<span class="fc" id="L400">			jump();</span>
+<span class="fc" id="L401">	}</span>
 
 	private void skipWhitespaceAndComments() {
 		while (true) {
-<span class="fc" id="L407">			final char c = ins.peek(0);</span>
-<span class="pc bpc" id="L408" title="1 of 8 branches missed.">			if (c == ' ' || c == '\t' || c == '\n' || c == '\r') {</span>
-<span class="fc" id="L409">				jump();</span>
-<span class="fc bfc" id="L410" title="All 4 branches covered.">			} else if (c == '/' &amp;&amp; ins.peek(1) == '/') {</span>
-<span class="fc" id="L411">				skipUntil('\n');</span>
-<span class="pc bpc" id="L412" title="1 of 4 branches missed.">			} else if (c == '/' &amp;&amp; ins.peek(1) == '*') {</span>
-<span class="fc" id="L413">				jump();</span>
-<span class="fc" id="L414">				jump();</span>
-<span class="fc" id="L415">				skipUntilSequence('*', '/');</span>
-<span class="pc bpc" id="L416" title="3 of 4 branches missed.">			} else if (c == '/' &amp;&amp; ins.peek(1) == '\'') {</span>
-<span class="nc" id="L417">				jump();</span>
-<span class="nc" id="L418">				jump();</span>
-<span class="nc" id="L419">				skipUntilSequence('\'', '/');</span>
+<span class="fc" id="L405">			final char c = ins.peek(0);</span>
+<span class="pc bpc" id="L406" title="1 of 8 branches missed.">			if (c == ' ' || c == '\t' || c == '\n' || c == '\r') {</span>
+<span class="fc" id="L407">				jump();</span>
+<span class="fc bfc" id="L408" title="All 4 branches covered.">			} else if (c == '/' &amp;&amp; ins.peek(1) == '/') {</span>
+<span class="fc" id="L409">				skipUntil('\n');</span>
+<span class="pc bpc" id="L410" title="1 of 4 branches missed.">			} else if (c == '/' &amp;&amp; ins.peek(1) == '*') {</span>
+<span class="fc" id="L411">				jump();</span>
+<span class="fc" id="L412">				jump();</span>
+<span class="fc" id="L413">				skipUntilSequence('*', '/');</span>
+<span class="pc bpc" id="L414" title="3 of 4 branches missed.">			} else if (c == '/' &amp;&amp; ins.peek(1) == '\'') {</span>
+<span class="nc" id="L415">				jump();</span>
+<span class="nc" id="L416">				jump();</span>
+<span class="nc" id="L417">				skipUntilSequence('\'', '/');</span>
 			} else {
-<span class="fc" id="L421">				return;</span>
+<span class="fc" id="L419">				return;</span>
 			}
-<span class="fc" id="L423">		}</span>
+<span class="fc" id="L421">		}</span>
 	}
 
 	private void skipUntil(char end) {
-<span class="pc bpc" id="L427" title="1 of 4 branches missed.">		while (ins.peek(0) != '\0' &amp;&amp; ins.peek(0) != end)</span>
-<span class="fc" id="L428">			jump();</span>
-<span class="fc" id="L429">	}</span>
+<span class="pc bpc" id="L425" title="1 of 4 branches missed.">		while (ins.peek(0) != '\0' &amp;&amp; ins.peek(0) != end)</span>
+<span class="fc" id="L426">			jump();</span>
+<span class="fc" id="L427">	}</span>
 
 	private void skipUntilSequence(char first, char second) {
-<span class="pc bpc" id="L432" title="1 of 2 branches missed.">		while (ins.peek(0) != '\0') {</span>
-<span class="fc bfc" id="L433" title="All 4 branches covered.">			if (ins.peek(0) == first &amp;&amp; ins.peek(1) == second) {</span>
-<span class="fc" id="L434">				jump();</span>
-<span class="fc" id="L435">				jump();</span>
-<span class="fc" id="L436">				return;</span>
+<span class="pc bpc" id="L430" title="1 of 2 branches missed.">		while (ins.peek(0) != '\0') {</span>
+<span class="fc bfc" id="L431" title="All 4 branches covered.">			if (ins.peek(0) == first &amp;&amp; ins.peek(1) == second) {</span>
+<span class="fc" id="L432">				jump();</span>
+<span class="fc" id="L433">				jump();</span>
+<span class="fc" id="L434">				return;</span>
 			}
-<span class="fc" id="L438">			jump();</span>
+<span class="fc" id="L436">			jump();</span>
 		}
-<span class="nc" id="L440">	}</span>
+<span class="nc" id="L438">	}</span>
 
 	/** Replaces every {@code var(--name)} reference with the value learnt for {@code name}. */
 	private String resolveVariables(String value) {
-<span class="fc bfc" id="L444" title="All 2 branches covered.">		if (value.indexOf(&quot;var(&quot;) == -1)</span>
-<span class="fc" id="L445">			return value;</span>
+<span class="fc bfc" id="L442" title="All 2 branches covered.">		if (value.indexOf(&quot;var(&quot;) == -1)</span>
+<span class="fc" id="L443">			return value;</span>
 
-<span class="fc" id="L447">		final Matcher m = VAR_REF.matcher(value);</span>
-<span class="fc" id="L448">		final StringBuffer sb = new StringBuffer();</span>
-<span class="fc bfc" id="L449" title="All 2 branches covered.">		while (m.find()) {</span>
-<span class="fc" id="L450">			final String varName = m.group(1);</span>
-<span class="pc bpc" id="L451" title="1 of 2 branches missed.">			final String replacement = variables.containsKey(varName) ? variables.get(varName) : m.group();</span>
-<span class="fc" id="L452">			m.appendReplacement(sb, Matcher.quoteReplacement(replacement));</span>
-<span class="fc" id="L453">		}</span>
-<span class="fc" id="L454">		m.appendTail(sb);</span>
-<span class="fc" id="L455">		return sb.toString();</span>
+<span class="fc" id="L445">		final Matcher m = VAR_REF.matcher(value);</span>
+<span class="fc" id="L446">		final StringBuffer sb = new StringBuffer();</span>
+<span class="fc bfc" id="L447" title="All 2 branches covered.">		while (m.find()) {</span>
+<span class="fc" id="L448">			final String varName = m.group(1);</span>
+<span class="pc bpc" id="L449" title="1 of 2 branches missed.">			final String replacement = variables.containsKey(varName) ? variables.get(varName) : m.group();</span>
+<span class="fc" id="L450">			m.appendReplacement(sb, Matcher.quoteReplacement(replacement));</span>
+<span class="fc" id="L451">		}</span>
+<span class="fc" id="L452">		m.appendTail(sb);</span>
+<span class="fc" id="L453">		return sb.toString();</span>
 	}
 
 }

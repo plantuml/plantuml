@@ -48,20 +48,21 @@ import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.sequencediagram.SequenceDiagram;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandAutoNewpage extends SingleLineCommand2&lt;SequenceDiagram&gt; {
 
-<span class="fc" id="L54">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;autonewpage&quot;);</span>
+<span class="fc" id="L55">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;autonewpage&quot;);</span>
 
 	public CommandAutoNewpage() {
-<span class="fc" id="L57">		super(getRegexConcat());</span>
-<span class="fc" id="L58">	}</span>
+<span class="fc" id="L58">		super(getRegexConcat());</span>
+<span class="fc" id="L59">	}</span>
 
 	static IRegex getRegexConcat() {
-<span class="fc" id="L61">		return RegexConcat.build(CommandAutoNewpage.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L62">		return RegexConcat.build(CommandAutoNewpage.class.getName(), RegexLeaf.start(), //</span>
 				new RegexLeaf(&quot;autonewpage&quot;), //
-<span class="fc" id="L63">				RegexLeaf.spaceOneOrMore(), //</span>
-<span class="fc" id="L64">				new RegexLeaf(1, &quot;VALUE&quot;, &quot;(\\d+)&quot;), RegexLeaf.end()); //</span>
+<span class="fc" id="L64">				RegexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L65">				new RegexLeaf(1, &quot;VALUE&quot;, &quot;(\\d+)&quot;), RegexLeaf.end()); //</span>
 	}
 
 	@Override
@@ -70,21 +71,24 @@ public class CommandAutoNewpage extends SingleLineCommand2&lt;SequenceDiagram&gt
 		// Intent: start a new page automatically every VALUE messages. Note
 		// that SequenceDiagram.setAutonewpage() is currently a no-op, so this
 		// command is parsed but has no effect on the rendering.
-<span class="nc" id="L73">		final String value = arg.get(&quot;VALUE&quot;, 0);</span>
-<span class="nc" id="L74">		return &quot;Requesting a new page automatically every &quot; + value</span>
+<span class="nc" id="L74">		final String value = arg.get(&quot;VALUE&quot;, 0);</span>
+<span class="nc" id="L75">		return &quot;Requesting a new page automatically every &quot; + value</span>
 				+ &quot; messages (currently ignored by the rendering engine)&quot;;
 	}
 
 	@Override
 	protected CommandExecutionResult executeArg(SequenceDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
-<span class="nc" id="L81">		diagram.setAutonewpage(Integer.parseInt(arg.get(&quot;VALUE&quot;, 0)));</span>
-<span class="nc" id="L82">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L82">		final Integer value = NumberParser.parseIntOrNull(arg.get(&quot;VALUE&quot;, 0));</span>
+<span class="pc bpc" id="L83" title="1 of 2 branches missed.">		if (value == null)</span>
+<span class="fc" id="L84">			return CommandExecutionResult.error(&quot;Invalid number \&quot;&quot; + arg.get(&quot;VALUE&quot;, 0) + &quot;\&quot;&quot;);</span>
+<span class="nc" id="L85">		diagram.setAutonewpage(value);</span>
+<span class="nc" id="L86">		return CommandExecutionResult.ok();</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L87">		return FIRST_TOKENS;</span>
+<span class="fc" id="L91">		return FIRST_TOKENS;</span>
 	}
 
 }

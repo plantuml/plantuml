@@ -46,7 +46,7 @@ public class Failable&lt;O&gt; {
 	}
 
 	public static &lt;O&gt; Failable&lt;O&gt; error(String error) {
-<span class="nc" id="L49">		return new Failable&lt;&gt;(null, error, 0);</span>
+<span class="fc" id="L49">		return new Failable&lt;&gt;(null, error, 0);</span>
 	}
 
 	public static &lt;O&gt; Failable&lt;O&gt; error(String error, int score) {
@@ -54,10 +54,10 @@ public class Failable&lt;O&gt; {
 	}
 
 <span class="fc" id="L56">	private Failable(O data, String error, int score) {</span>
-<span class="pc bpc" id="L57" title="3 of 4 branches missed.">		if (data == null &amp;&amp; error == null)</span>
+<span class="pc bpc" id="L57" title="1 of 4 branches missed.">		if (data == null &amp;&amp; error == null)</span>
 <span class="nc" id="L58">			throw new IllegalArgumentException();</span>
 
-<span class="pc bpc" id="L60" title="2 of 4 branches missed.">		if (data != null &amp;&amp; error != null)</span>
+<span class="pc bpc" id="L60" title="1 of 4 branches missed.">		if (data != null &amp;&amp; error != null)</span>
 <span class="nc" id="L61">			throw new IllegalArgumentException();</span>
 
 <span class="fc" id="L63">		this.data = data;</span>
@@ -73,14 +73,14 @@ public class Failable&lt;O&gt; {
 	}
 
 	public boolean isFail() {
-<span class="pc bpc" id="L76" title="1 of 2 branches missed.">		return data == null;</span>
+<span class="fc bfc" id="L76" title="All 2 branches covered.">		return data == null;</span>
 	}
 
 	public String getError() {
-<span class="nc bnc" id="L80" title="All 2 branches missed.">		if (error == null)</span>
+<span class="pc bpc" id="L80" title="1 of 2 branches missed.">		if (error == null)</span>
 <span class="nc" id="L81">			throw new IllegalStateException();</span>
 
-<span class="nc" id="L83">		return error;</span>
+<span class="fc" id="L83">		return error;</span>
 	}
 
 	public int getScore() {

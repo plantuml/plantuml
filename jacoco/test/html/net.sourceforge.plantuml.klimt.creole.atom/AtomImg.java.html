@@ -69,6 +69,7 @@ import net.sourceforge.plantuml.style.ISkinSimple;
 import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.url.Url;
 import net.sourceforge.plantuml.utils.Base64Coder;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class AtomImg extends AbstractAtom implements Atom {
 
@@ -80,184 +81,186 @@ public class AtomImg extends AbstractAtom implements Atom {
 	private final Url url;
 	private final String rawFileName;
 
-<span class="fc" id="L83">	private AtomImg(PortableImage image, double scale, Url url, String rawFileName) {</span>
-<span class="fc" id="L84">		this.image = image;</span>
-<span class="fc" id="L85">		this.scale = scale;</span>
-<span class="fc" id="L86">		this.url = url;</span>
-<span class="fc" id="L87">		this.rawFileName = rawFileName;</span>
-<span class="fc" id="L88">	}</span>
+<span class="fc" id="L84">	private AtomImg(PortableImage image, double scale, Url url, String rawFileName) {</span>
+<span class="fc" id="L85">		this.image = image;</span>
+<span class="fc" id="L86">		this.scale = scale;</span>
+<span class="fc" id="L87">		this.url = url;</span>
+<span class="fc" id="L88">		this.rawFileName = rawFileName;</span>
+<span class="fc" id="L89">	}</span>
 
 	public static Atom createQrcode(String flash, double scale) {
-<span class="nc" id="L91">		PortableImage im = null;</span>
-<span class="nc bnc" id="L92" title="All 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
-<span class="nc" id="L93">			im = FlashCodeFactory.getFlashCodeUtils().exportFlashcode(flash, XColor.BLACK, XColor.WHITE);</span>
-<span class="nc bnc" id="L94" title="All 2 branches missed.">			if (im == null)</span>
-<span class="nc" id="L95">				im = PortableImageFactory.build(10, 10, PortableImage.TYPE_INT_RGB);</span>
+<span class="nc" id="L92">		PortableImage im = null;</span>
+<span class="nc bnc" id="L93" title="All 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
+<span class="nc" id="L94">			im = FlashCodeFactory.getFlashCodeUtils().exportFlashcode(flash, XColor.BLACK, XColor.WHITE);</span>
+<span class="nc bnc" id="L95" title="All 2 branches missed.">			if (im == null)</span>
+<span class="nc" id="L96">				im = PortableImageFactory.build(10, 10, PortableImage.TYPE_INT_RGB);</span>
 
-<span class="nc" id="L97">			return new AtomImg(</span>
-<span class="nc" id="L98">					new UImage(new PixelImage(im, AffineTransformType.TYPE_NEAREST_NEIGHBOR)).scale(scale).getImage(1),</span>
+<span class="nc" id="L98">			return new AtomImg(</span>
+<span class="nc" id="L99">					new UImage(new PixelImage(im, AffineTransformType.TYPE_NEAREST_NEIGHBOR)).scale(scale).getImage(1),</span>
 					1, null, null);
 		} else {
-<span class="nc" id="L101">			throw new UnsupportedOperationException(&quot;TEA3423&quot;);</span>
+<span class="nc" id="L102">			throw new UnsupportedOperationException(&quot;TEA3423&quot;);</span>
 		}
 	}
 
 	public static Atom create(ISkinSimple skinParam, String src, ImgValign valign, int vspace, double scale, Url url) {
-<span class="fc" id="L106">		final UFont font = UFontFactory.monospace(14);</span>
-<span class="fc" id="L107">		final FontConfiguration fc = FontConfiguration.blackBlueTrue(font);</span>
+<span class="fc" id="L107">		final UFont font = UFontFactory.monospace(14);</span>
+<span class="fc" id="L108">		final FontConfiguration fc = FontConfiguration.blackBlueTrue(font);</span>
 
-<span class="fc bfc" id="L109" title="All 2 branches covered.">		if (src.startsWith(UmlSource.BASE64_TAG_REPLACEMENT)) {</span>
-<span class="fc" id="L110">			final String md5 = src.substring(UmlSource.BASE64_TAG_REPLACEMENT.length());</span>
-<span class="fc" id="L111">			final String base64 = skinParam.getFromMd5(md5);</span>
-<span class="pc bpc" id="L112" title="1 of 2 branches missed.">			if (base64 == null)</span>
-<span class="nc" id="L113">				return AtomTextUtils.createLegacy(&quot;[md5:&quot; + md5 + &quot;]&quot;, fc);</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">		if (src.startsWith(UmlSource.BASE64_TAG_REPLACEMENT)) {</span>
+<span class="fc" id="L111">			final String md5 = src.substring(UmlSource.BASE64_TAG_REPLACEMENT.length());</span>
+<span class="fc" id="L112">			final String base64 = skinParam.getFromMd5(md5);</span>
+<span class="pc bpc" id="L113" title="1 of 2 branches missed.">			if (base64 == null)</span>
+<span class="nc" id="L114">				return AtomTextUtils.createLegacy(&quot;[md5:&quot; + md5 + &quot;]&quot;, fc);</span>
 
 			try {
-<span class="fc" id="L116">				final byte[] bytes = Base64Coder.decode(base64);</span>
-<span class="fc" id="L117">				return buildRasterFromData(DATA_IMAGE_PNG_BASE64 + base64, fc, bytes, scale, url);</span>
-<span class="nc" id="L118">			} catch (Exception e) {</span>
-<span class="nc" id="L119">				return AtomTextUtils.createLegacy(&quot;ERROR &quot; + e.toString(), fc);</span>
+<span class="fc" id="L117">				final byte[] bytes = Base64Coder.decode(base64);</span>
+<span class="fc" id="L118">				return buildRasterFromData(DATA_IMAGE_PNG_BASE64 + base64, fc, bytes, scale, url);</span>
+<span class="nc" id="L119">			} catch (Exception e) {</span>
+<span class="nc" id="L120">				return AtomTextUtils.createLegacy(&quot;ERROR &quot; + e.toString(), fc);</span>
 			}
 		}
 
-<span class="pc bpc" id="L123" title="1 of 2 branches missed.">		if (src.startsWith(DATA_IMAGE_PNG_BASE64)) {</span>
-<span class="nc" id="L124">			final String data = src.substring(DATA_IMAGE_PNG_BASE64.length(), src.length());</span>
+<span class="pc bpc" id="L124" title="1 of 2 branches missed.">		if (src.startsWith(DATA_IMAGE_PNG_BASE64)) {</span>
+<span class="nc" id="L125">			final String data = src.substring(DATA_IMAGE_PNG_BASE64.length(), src.length());</span>
 			try {
-<span class="nc" id="L126">				final byte bytes[] = Base64Coder.decode(data);</span>
-<span class="nc" id="L127">				return buildRasterFromData(src, fc, bytes, scale, url);</span>
-<span class="nc" id="L128">			} catch (Exception e) {</span>
-<span class="nc" id="L129">				return AtomTextUtils.createLegacy(&quot;ERROR &quot; + e.toString(), fc);</span>
+<span class="nc" id="L127">				final byte bytes[] = Base64Coder.decode(data);</span>
+<span class="nc" id="L128">				return buildRasterFromData(src, fc, bytes, scale, url);</span>
+<span class="nc" id="L129">			} catch (Exception e) {</span>
+<span class="nc" id="L130">				return AtomTextUtils.createLegacy(&quot;ERROR &quot; + e.toString(), fc);</span>
 			}
 		}
 
-<span class="pc bpc" id="L133" title="2 of 6 branches missed.">		if (src.startsWith(DATA_IMAGE_PNG_SPM) &amp;&amp; (TeaVM.isC() || !TeaVM.isTeaVM()))</span>
-<span class="fc" id="L134">			return buildFromStdlib(src, fc, scale, url);</span>
+<span class="pc bpc" id="L134" title="2 of 6 branches missed.">		if (src.startsWith(DATA_IMAGE_PNG_SPM) &amp;&amp; (TeaVM.isC() || !TeaVM.isTeaVM()))</span>
+<span class="fc" id="L135">			return buildFromStdlib(src, fc, scale, url);</span>
 
 		// An SVG image is a UImageSvg, which every build can draw in an SVG
-<span class="pc bpc" id="L137" title="1 of 2 branches missed.">		if (src.startsWith(DATA_IMAGE_SVG_BASE64)) {</span>
-<span class="fc" id="L138">			final String data = src.substring(DATA_IMAGE_SVG_BASE64.length(), src.length());</span>
+<span class="pc bpc" id="L138" title="1 of 2 branches missed.">		if (src.startsWith(DATA_IMAGE_SVG_BASE64)) {</span>
+<span class="fc" id="L139">			final String data = src.substring(DATA_IMAGE_SVG_BASE64.length(), src.length());</span>
 			try {
-<span class="fc" id="L140">				final byte bytes[] = Base64Coder.decode(data);</span>
-<span class="fc" id="L141">				final String tmp = new String(bytes);</span>
-<span class="fc" id="L142">				return new AtomImgSvg(new TileImageSvg(tmp, scale));</span>
-<span class="nc" id="L143">			} catch (Exception e) {</span>
-<span class="nc" id="L144">				return AtomTextUtils.createLegacy(&quot;ERROR &quot; + e.toString(), fc);</span>
+<span class="fc" id="L141">				final byte bytes[] = Base64Coder.decode(data);</span>
+<span class="fc" id="L142">				final String tmp = new String(bytes);</span>
+<span class="fc" id="L143">				return new AtomImgSvg(new TileImageSvg(tmp, scale));</span>
+<span class="nc" id="L144">			} catch (Exception e) {</span>
+<span class="nc" id="L145">				return AtomTextUtils.createLegacy(&quot;ERROR &quot; + e.toString(), fc);</span>
 			}
 		}
 
-<span class="nc bnc" id="L148" title="All 2 branches missed.">		if (TeaVM.isTeaVM())</span>
-<span class="nc" id="L149">			return AtomTextUtils.createLegacy(&quot;[img TBD42102]&quot;, fc);</span>
+<span class="nc bnc" id="L149" title="All 2 branches missed.">		if (TeaVM.isTeaVM())</span>
+<span class="nc" id="L150">			return AtomTextUtils.createLegacy(&quot;[img TBD42102]&quot;, fc);</span>
 
 		try {
-<span class="nc bnc" id="L152" title="All 4 branches missed.">			if (src.startsWith(&quot;http:&quot;) || src.startsWith(&quot;https:&quot;)) {</span>
-<span class="nc bnc" id="L153" title="All 2 branches missed.">				if (src.endsWith(&quot;.svg&quot;))</span>
-<span class="nc" id="L154">					return buildSvgFromUrl(src, fc, SURL.create(src), scale, url);</span>
+<span class="nc bnc" id="L153" title="All 4 branches missed.">			if (src.startsWith(&quot;http:&quot;) || src.startsWith(&quot;https:&quot;)) {</span>
+<span class="nc bnc" id="L154" title="All 2 branches missed.">				if (src.endsWith(&quot;.svg&quot;))</span>
+<span class="nc" id="L155">					return buildSvgFromUrl(src, fc, SURL.create(src), scale, url);</span>
 
-<span class="nc" id="L156">				return buildRasterFromUrl(src, fc, SURL.create(src), scale, url);</span>
+<span class="nc" id="L157">				return buildRasterFromUrl(src, fc, SURL.create(src), scale, url);</span>
 			}
-<span class="nc" id="L158">			final SFile f = FileSystem.getInstance().getFile(src);</span>
-<span class="nc bnc" id="L159" title="All 2 branches missed.">			if (f.exists() == false) {</span>
-<span class="nc bnc" id="L160" title="All 2 branches missed.">				if (SecurityUtils.getSecurityProfile() == SecurityProfile.INSECURE)</span>
-<span class="nc" id="L161">					return AtomTextUtils.createLegacy(&quot;(File not found: &quot; + f.getPrintablePath() + &quot;)&quot;, fc);</span>
+<span class="nc" id="L159">			final SFile f = FileSystem.getInstance().getFile(src);</span>
+<span class="nc bnc" id="L160" title="All 2 branches missed.">			if (f.exists() == false) {</span>
+<span class="nc bnc" id="L161" title="All 2 branches missed.">				if (SecurityUtils.getSecurityProfile() == SecurityProfile.INSECURE)</span>
+<span class="nc" id="L162">					return AtomTextUtils.createLegacy(&quot;(File not found: &quot; + f.getPrintablePath() + &quot;)&quot;, fc);</span>
 
-<span class="nc" id="L163">				return AtomTextUtils.createLegacy(&quot;(Cannot decode)&quot;, fc);</span>
+<span class="nc" id="L164">				return AtomTextUtils.createLegacy(&quot;(Cannot decode)&quot;, fc);</span>
 			}
-<span class="nc bnc" id="L165" title="All 2 branches missed.">			if (f.getName().endsWith(&quot;.svg&quot;)) {</span>
-<span class="nc" id="L166">				final String tmp = FileUtils.readSvg(f);</span>
-<span class="nc bnc" id="L167" title="All 2 branches missed.">				if (tmp == null)</span>
-<span class="nc" id="L168">					return AtomTextUtils.createLegacy(&quot;(Cannot decode)&quot;, fc);</span>
+<span class="nc bnc" id="L166" title="All 2 branches missed.">			if (f.getName().endsWith(&quot;.svg&quot;)) {</span>
+<span class="nc" id="L167">				final String tmp = FileUtils.readSvg(f);</span>
+<span class="nc bnc" id="L168" title="All 2 branches missed.">				if (tmp == null)</span>
+<span class="nc" id="L169">					return AtomTextUtils.createLegacy(&quot;(Cannot decode)&quot;, fc);</span>
 
-<span class="nc" id="L170">				return new AtomImgSvg(new TileImageSvg(tmp, scale));</span>
+<span class="nc" id="L171">				return new AtomImgSvg(new TileImageSvg(tmp, scale));</span>
 			}
-<span class="nc" id="L172">			final PortableImage read = f.readRasterImageFromFile();</span>
-<span class="nc bnc" id="L173" title="All 2 branches missed.">			if (read == null) {</span>
-<span class="nc bnc" id="L174" title="All 2 branches missed.">				if (SecurityUtils.getSecurityProfile() == SecurityProfile.INSECURE)</span>
-<span class="nc" id="L175">					return AtomTextUtils.createLegacy(&quot;(Cannot decode: &quot; + f.getPrintablePath() + &quot;)&quot;, fc);</span>
+<span class="nc" id="L173">			final PortableImage read = f.readRasterImageFromFile();</span>
+<span class="nc bnc" id="L174" title="All 2 branches missed.">			if (read == null) {</span>
+<span class="nc bnc" id="L175" title="All 2 branches missed.">				if (SecurityUtils.getSecurityProfile() == SecurityProfile.INSECURE)</span>
+<span class="nc" id="L176">					return AtomTextUtils.createLegacy(&quot;(Cannot decode: &quot; + f.getPrintablePath() + &quot;)&quot;, fc);</span>
 
-<span class="nc" id="L177">				return AtomTextUtils.createLegacy(&quot;(Cannot decode)&quot;, fc);</span>
+<span class="nc" id="L178">				return AtomTextUtils.createLegacy(&quot;(Cannot decode)&quot;, fc);</span>
 			}
-<span class="nc" id="L179">			return new AtomImg(f.readRasterImageFromFile(), scale, url, src);</span>
-<span class="nc" id="L180">		} catch (IOException e) {</span>
-<span class="nc" id="L181">			Logme.error(e);</span>
-<span class="nc bnc" id="L182" title="All 2 branches missed.">			if (SecurityUtils.getSecurityProfile() == SecurityProfile.INSECURE)</span>
-<span class="nc" id="L183">				return AtomTextUtils.createLegacy(&quot;ERROR &quot; + e.toString(), fc);</span>
+<span class="nc" id="L180">			return new AtomImg(f.readRasterImageFromFile(), scale, url, src);</span>
+<span class="nc" id="L181">		} catch (IOException e) {</span>
+<span class="nc" id="L182">			Logme.error(e);</span>
+<span class="nc bnc" id="L183" title="All 2 branches missed.">			if (SecurityUtils.getSecurityProfile() == SecurityProfile.INSECURE)</span>
+<span class="nc" id="L184">				return AtomTextUtils.createLegacy(&quot;ERROR &quot; + e.toString(), fc);</span>
 
-<span class="nc" id="L185">			return AtomTextUtils.createLegacy(&quot;ERROR&quot;, fc);</span>
+<span class="nc" id="L186">			return AtomTextUtils.createLegacy(&quot;ERROR&quot;, fc);</span>
 		}
 	}
 
 	/** A raster image of the standard library (image.spm). */
 	private static Atom buildFromStdlib(String src, final FontConfiguration fc, double scale, Url url) {
-<span class="fc" id="L191">		final String data = src.substring(DATA_IMAGE_PNG_SPM.length(), src.length());</span>
-<span class="fc" id="L192">		final int x = data.indexOf('/');</span>
-<span class="pc bpc" id="L193" title="1 of 2 branches missed.">		if (x == -1)</span>
-<span class="nc" id="L194">			return AtomTextUtils.createLegacy(&quot;ERROR DATA IMAGE&quot;, fc);</span>
+<span class="fc" id="L192">		final String data = src.substring(DATA_IMAGE_PNG_SPM.length(), src.length());</span>
+<span class="fc" id="L193">		final int x = data.indexOf('/');</span>
+<span class="pc bpc" id="L194" title="1 of 2 branches missed.">		if (x == -1)</span>
+<span class="nc" id="L195">			return AtomTextUtils.createLegacy(&quot;ERROR DATA IMAGE&quot;, fc);</span>
 		try {
-<span class="fc" id="L196">			final Stdlib lib = Stdlib.retrieve(data.substring(0, x));</span>
-<span class="fc" id="L197">			final int num = Integer.parseInt(data.substring(x + 1));</span>
-<span class="fc" id="L198">			final PortableImage image = lib.readDataImagePng(num).getNow();</span>
-<span class="fc" id="L199">			return new AtomImg(image, scale, url, null);</span>
+<span class="fc" id="L197">			final Stdlib lib = Stdlib.retrieve(data.substring(0, x));</span>
+<span class="fc" id="L198">			final int num = NumberParser.parseInt(data, x + 1, data.length(), 10, -1);</span>
+<span class="pc bpc" id="L199" title="1 of 2 branches missed.">			if (num == -1)</span>
+<span class="nc" id="L200">				return AtomTextUtils.createLegacy(&quot;ERROR DATA IMAGE&quot;, fc);</span>
+<span class="fc" id="L201">			final PortableImage image = lib.readDataImagePng(num).getNow();</span>
+<span class="fc" id="L202">			return new AtomImg(image, scale, url, null);</span>
 
-<span class="nc" id="L201">		} catch (Exception e) {</span>
-<span class="nc" id="L202">			return AtomTextUtils.createLegacy(&quot;ERROR &quot; + e.toString(), fc);</span>
+<span class="nc" id="L204">		} catch (Exception e) {</span>
+<span class="nc" id="L205">			return AtomTextUtils.createLegacy(&quot;ERROR &quot; + e.toString(), fc);</span>
 		}
 	}
 
 	private static Atom buildRasterFromData(String source, final FontConfiguration fc, final byte[] data, double scale,
 			Url url) throws IOException {
-<span class="fc" id="L208">		final PortableImage read = SImageIO.read(data);</span>
-<span class="pc bpc" id="L209" title="1 of 2 branches missed.">		if (read == null)</span>
-<span class="nc" id="L210">			return AtomTextUtils.createLegacy(&quot;(Cannot decode: &quot; + source + &quot;)&quot;, fc);</span>
+<span class="fc" id="L211">		final PortableImage read = SImageIO.read(data);</span>
+<span class="pc bpc" id="L212" title="1 of 2 branches missed.">		if (read == null)</span>
+<span class="nc" id="L213">			return AtomTextUtils.createLegacy(&quot;(Cannot decode: &quot; + source + &quot;)&quot;, fc);</span>
 
-<span class="fc" id="L212">		return new AtomImg(read, scale, url, null);</span>
+<span class="fc" id="L215">		return new AtomImg(read, scale, url, null);</span>
 	}
 
 	private static Atom buildRasterFromUrl(String text, final FontConfiguration fc, SURL source, double scale, Url url)
 			throws IOException {
-<span class="nc bnc" id="L217" title="All 2 branches missed.">		if (source == null)</span>
-<span class="nc" id="L218">			return AtomTextUtils.createLegacy(&quot;(Cannot decode: &quot; + text + &quot;)&quot;, fc);</span>
+<span class="nc bnc" id="L220" title="All 2 branches missed.">		if (source == null)</span>
+<span class="nc" id="L221">			return AtomTextUtils.createLegacy(&quot;(Cannot decode: &quot; + text + &quot;)&quot;, fc);</span>
 
-<span class="nc" id="L220">		final PortableImage read = source.readRasterImageFromURL();</span>
-<span class="nc bnc" id="L221" title="All 2 branches missed.">		if (read == null)</span>
-<span class="nc" id="L222">			return AtomTextUtils.createLegacy(&quot;(Cannot decode: &quot; + text + &quot;)&quot;, fc);</span>
+<span class="nc" id="L223">		final PortableImage read = source.readRasterImageFromURL();</span>
+<span class="nc bnc" id="L224" title="All 2 branches missed.">		if (read == null)</span>
+<span class="nc" id="L225">			return AtomTextUtils.createLegacy(&quot;(Cannot decode: &quot; + text + &quot;)&quot;, fc);</span>
 
-<span class="nc" id="L224">		return new AtomImg(read, scale, url, &quot;http&quot;);</span>
+<span class="nc" id="L227">		return new AtomImg(read, scale, url, &quot;http&quot;);</span>
 	}
 
 	private static Atom buildSvgFromUrl(String text, final FontConfiguration fc, SURL source, double scale, Url url)
 			throws IOException {
-<span class="nc bnc" id="L229" title="All 2 branches missed.">		if (source == null)</span>
-<span class="nc" id="L230">			return AtomTextUtils.createLegacy(&quot;(Cannot decode SVG: &quot; + text + &quot;)&quot;, fc);</span>
+<span class="nc bnc" id="L232" title="All 2 branches missed.">		if (source == null)</span>
+<span class="nc" id="L233">			return AtomTextUtils.createLegacy(&quot;(Cannot decode SVG: &quot; + text + &quot;)&quot;, fc);</span>
 
-<span class="nc" id="L232">		final byte[] read = source.getBytes();</span>
-<span class="nc bnc" id="L233" title="All 2 branches missed.">		if (read == null)</span>
-<span class="nc" id="L234">			return AtomTextUtils.createLegacy(&quot;(Cannot decode SVG: &quot; + text + &quot;)&quot;, fc);</span>
+<span class="nc" id="L235">		final byte[] read = source.getBytes();</span>
+<span class="nc bnc" id="L236" title="All 2 branches missed.">		if (read == null)</span>
+<span class="nc" id="L237">			return AtomTextUtils.createLegacy(&quot;(Cannot decode SVG: &quot; + text + &quot;)&quot;, fc);</span>
 
-<span class="nc" id="L236">		return new AtomImgSvg(new TileImageSvg(new String(read, UTF_8), scale));</span>
+<span class="nc" id="L239">		return new AtomImgSvg(new TileImageSvg(new String(read, UTF_8), scale));</span>
 	}
 
 	// End
 
 	@Override
 	public XDimension2D calculateDimensionSlow(StringBounder stringBounder) {
-<span class="fc" id="L243">		return new XDimension2D(image.getWidth() * scale, image.getHeight() * scale);</span>
+<span class="fc" id="L246">		return new XDimension2D(image.getWidth() * scale, image.getHeight() * scale);</span>
 	}
 
 	public double getStartingAltitude(StringBounder stringBounder) {
-<span class="fc" id="L247">		return 0;</span>
+<span class="fc" id="L250">		return 0;</span>
 	}
 
 	public void drawU(UGraphic ug) {
-<span class="pc bpc" id="L251" title="1 of 2 branches missed.">		if (url != null)</span>
-<span class="nc" id="L252">			ug.startUrl(url);</span>
+<span class="pc bpc" id="L254" title="1 of 2 branches missed.">		if (url != null)</span>
+<span class="nc" id="L255">			ug.startUrl(url);</span>
 
-<span class="fc" id="L254">		ug.draw(new UImage(new PixelImage(image, AffineTransformType.TYPE_BILINEAR)).withRawFileName(rawFileName)</span>
-<span class="fc" id="L255">				.scale(scale));</span>
+<span class="fc" id="L257">		ug.draw(new UImage(new PixelImage(image, AffineTransformType.TYPE_BILINEAR)).withRawFileName(rawFileName)</span>
+<span class="fc" id="L258">				.scale(scale));</span>
 
-<span class="pc bpc" id="L257" title="1 of 2 branches missed.">		if (url != null)</span>
-<span class="nc" id="L258">			ug.closeUrl();</span>
+<span class="pc bpc" id="L260" title="1 of 2 branches missed.">		if (url != null)</span>
+<span class="nc" id="L261">			ug.closeUrl();</span>
 
-<span class="fc" id="L260">	}</span>
+<span class="fc" id="L263">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

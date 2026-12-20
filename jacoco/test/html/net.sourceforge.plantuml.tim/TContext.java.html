@@ -1190,7 +1190,7 @@ public class TContext {
 		ReadLine reader;
 		try {
 <span class="fc" id="L1192">			reader = DiagramDetector.extractFromFile(f2, &quot;desc2&quot;, suf);</span>
-<span class="fc" id="L1193">		} catch (NumberFormatException | PatternSyntaxException e) {</span>
+<span class="fc" id="L1193">		} catch (PatternSyntaxException e) {</span>
 <span class="fc" id="L1194">			throw new EaterException(&quot;cannot include &quot; + what + &quot;!&quot; + suf, s);</span>
 <span class="fc" id="L1195">		}</span>
 <span class="fc bfc" id="L1196" title="All 4 branches covered.">		if (reader instanceof DiagramExtractor &amp;&amp; ((DiagramExtractor) reader).isFound() == false) {</span>

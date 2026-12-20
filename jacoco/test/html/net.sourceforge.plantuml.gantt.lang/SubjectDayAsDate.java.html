@@ -53,85 +53,91 @@ import net.sourceforge.plantuml.gantt.Failable;
 import net.sourceforge.plantuml.gantt.GanttDiagram;
 import net.sourceforge.plantuml.gantt.ulang.VerbPhraseAction;
 import net.sourceforge.plantuml.klimt.color.HColor;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class SubjectDayAsDate implements Subject&lt;GanttDiagram&gt; {
 
-<span class="fc" id="L59">	public static final Subject&lt;GanttDiagram&gt; ME = new SubjectDayAsDate();</span>
+<span class="fc" id="L60">	public static final Subject&lt;GanttDiagram&gt; ME = new SubjectDayAsDate();</span>
 
 	private SubjectDayAsDate() {
 	}
 
 	@Override
 	public Collection&lt;VerbPhraseAction&gt; getVerbPhrases() {
-<span class="fc" id="L66">		final List&lt;VerbPhraseAction&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L67">		result.add(new VerbPhraseAction(Verbs.isOrAre, new ComplementOpen()) {</span>
+<span class="fc" id="L67">		final List&lt;VerbPhraseAction&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L68">		result.add(new VerbPhraseAction(Verbs.isOrAre, new ComplementOpen()) {</span>
 			@Override
 			public CommandExecutionResult execute(GanttDiagram gantt, Object subject, Object complement) {
-<span class="fc" id="L70">				gantt.openDayAsDate((LocalDate) subject, (String) complement);</span>
-<span class="fc" id="L71">				return CommandExecutionResult.ok();</span>
+<span class="fc" id="L71">				gantt.openDayAsDate((LocalDate) subject, (String) complement);</span>
+<span class="fc" id="L72">				return CommandExecutionResult.ok();</span>
 			}
 		});
 
-<span class="fc" id="L75">		result.add(new VerbPhraseAction(Verbs.isOrAre, new ComplementClose()) {</span>
+<span class="fc" id="L76">		result.add(new VerbPhraseAction(Verbs.isOrAre, new ComplementClose()) {</span>
 			@Override
 			public CommandExecutionResult execute(GanttDiagram gantt, Object subject, Object complement) {
-<span class="nc" id="L78">				gantt.closeDayAsDate((LocalDate) subject, (String) complement);</span>
-<span class="nc" id="L79">				return CommandExecutionResult.ok();</span>
+<span class="nc" id="L79">				gantt.closeDayAsDate((LocalDate) subject, (String) complement);</span>
+<span class="nc" id="L80">				return CommandExecutionResult.ok();</span>
 			}
 		});
 
-<span class="fc" id="L83">		result.add(new VerbPhraseAction(Verbs.isOrAre, new ComplementInColors2()) {</span>
+<span class="fc" id="L84">		result.add(new VerbPhraseAction(Verbs.isOrAre, new ComplementInColors2()) {</span>
 			@Override
 			public CommandExecutionResult execute(GanttDiagram gantt, Object subject, Object complement) {
-<span class="fc" id="L86">				final HColor color = ((CenterBorderColor) complement).getCenter();</span>
-<span class="fc" id="L87">				gantt.colorDay((LocalDate) subject, color);</span>
-<span class="fc" id="L88">				return CommandExecutionResult.ok();</span>
+<span class="fc" id="L87">				final HColor color = ((CenterBorderColor) complement).getCenter();</span>
+<span class="fc" id="L88">				gantt.colorDay((LocalDate) subject, color);</span>
+<span class="fc" id="L89">				return CommandExecutionResult.ok();</span>
 			}
 		});
 
-<span class="fc" id="L92">		return result;</span>
+<span class="fc" id="L93">		return result;</span>
 
 	}
 
 	@Override
 	public Failable&lt;LocalDate&gt; getMe(GanttDiagram gantt, UMatcher arg) {
-<span class="pc bpc" id="L98" title="1 of 2 branches missed.">		if (arg.findFirstValueByKey(&quot;BDAY&quot;) != null)</span>
-<span class="fc" id="L99">			return Failable.ok(resultB(arg));</span>
+<span class="pc bpc" id="L99" title="1 of 2 branches missed.">		if (arg.findFirstValueByKey(&quot;BDAY&quot;) != null)</span>
+<span class="fc" id="L100">			return Failable.ok(resultB(arg));</span>
 
-<span class="nc bnc" id="L101" title="All 2 branches missed.">		if (arg.findFirstValueByKey(&quot;ECOUNT&quot;) != null)</span>
-<span class="nc" id="L102">			return Failable.ok(resultE(gantt, arg));</span>
+<span class="nc" id="L102">		final String count = arg.findFirstValueByKey(&quot;ECOUNT&quot;);</span>
+<span class="nc bnc" id="L103" title="All 2 branches missed.">		if (count != null) {</span>
+<span class="nc" id="L104">			final Integer day = NumberParser.parseIntOrNull(count);</span>
+<span class="nc bnc" id="L105" title="All 2 branches missed.">			if (day == null)</span>
+<span class="nc" id="L106">				return Failable.error(&quot;Invalid number \&quot;&quot; + count + &quot;\&quot;&quot;);</span>
+<span class="nc" id="L107">			return Failable.ok(resultE(gantt, arg, day));</span>
+		}
 
-<span class="nc" id="L104">		throw new IllegalStateException();</span>
+<span class="nc" id="L110">		throw new IllegalStateException();</span>
 	}
 
 	private LocalDate resultB(UMatcher arg) {
-<span class="fc" id="L108">		final int day = Integer.parseInt(arg.findFirstValueByKey(&quot;BDAY&quot;));</span>
-<span class="fc" id="L109">		final int month = Integer.parseInt(arg.findFirstValueByKey(&quot;BMONTH&quot;));</span>
-<span class="fc" id="L110">		final int year = Integer.parseInt(arg.findFirstValueByKey(&quot;BYEAR&quot;));</span>
-<span class="fc" id="L111">		return LocalDate.of(year, month, day);</span>
+<span class="fc" id="L114">		final int day = Integer.parseInt(arg.findFirstValueByKey(&quot;BDAY&quot;));</span>
+<span class="fc" id="L115">		final int month = Integer.parseInt(arg.findFirstValueByKey(&quot;BMONTH&quot;));</span>
+<span class="fc" id="L116">		final int year = Integer.parseInt(arg.findFirstValueByKey(&quot;BYEAR&quot;));</span>
+<span class="fc" id="L117">		return LocalDate.of(year, month, day);</span>
 	}
 
-	private LocalDate resultE(GanttDiagram gantt, UMatcher arg) {
-<span class="nc" id="L115">		final String type = arg.findFirstValueByKey(&quot;ETYPE&quot;).toUpperCase(Locale.ENGLISH);</span>
-<span class="nc" id="L116">		final String operation = arg.findFirstValueByKey(&quot;EOPERATION&quot;);</span>
-<span class="nc" id="L117">		int day = Integer.parseInt(arg.findFirstValueByKey(&quot;ECOUNT&quot;));</span>
-<span class="nc bnc" id="L118" title="All 2 branches missed.">		if (&quot;-&quot;.equals(operation))</span>
-<span class="nc" id="L119">			day = -day;</span>
-<span class="nc bnc" id="L120" title="All 2 branches missed.">		if (&quot;D&quot;.equals(type))</span>
-<span class="nc" id="L121">			return gantt.getMinDay().plusDays(day);</span>
-<span class="nc bnc" id="L122" title="All 2 branches missed.">		if (&quot;T&quot;.equals(type))</span>
-<span class="nc" id="L123">			return gantt.getToday().plusDays(day);</span>
-<span class="nc bnc" id="L124" title="All 2 branches missed.">		if (&quot;E&quot;.equals(type))</span>
-<span class="nc" id="L125">			return gantt.getMaxDay().plusDays(day);</span>
-<span class="nc" id="L126">		throw new IllegalStateException();</span>
+	private LocalDate resultE(GanttDiagram gantt, UMatcher arg, int count) {
+<span class="nc" id="L121">		final String type = arg.findFirstValueByKey(&quot;ETYPE&quot;).toUpperCase(Locale.ENGLISH);</span>
+<span class="nc" id="L122">		final String operation = arg.findFirstValueByKey(&quot;EOPERATION&quot;);</span>
+<span class="nc" id="L123">		int day = count;</span>
+<span class="nc bnc" id="L124" title="All 2 branches missed.">		if (&quot;-&quot;.equals(operation))</span>
+<span class="nc" id="L125">			day = -day;</span>
+<span class="nc bnc" id="L126" title="All 2 branches missed.">		if (&quot;D&quot;.equals(type))</span>
+<span class="nc" id="L127">			return gantt.getMinDay().plusDays(day);</span>
+<span class="nc bnc" id="L128" title="All 2 branches missed.">		if (&quot;T&quot;.equals(type))</span>
+<span class="nc" id="L129">			return gantt.getToday().plusDays(day);</span>
+<span class="nc bnc" id="L130" title="All 2 branches missed.">		if (&quot;E&quot;.equals(type))</span>
+<span class="nc" id="L131">			return gantt.getMaxDay().plusDays(day);</span>
+<span class="nc" id="L132">		throw new IllegalStateException();</span>
 	}
 
 	private UBrexPart toUbrexB() {
-<span class="fc" id="L130">		return TimeResolution.toUbrexB_YYYY_MM_DD(&quot;BYEAR&quot;, &quot;BMONTH&quot;, &quot;BDAY&quot;);</span>
+<span class="fc" id="L136">		return TimeResolution.toUbrexB_YYYY_MM_DD(&quot;BYEAR&quot;, &quot;BMONTH&quot;, &quot;BDAY&quot;);</span>
 	}
 
 	private UBrexPart toUbrexE() {
-<span class="fc" id="L134">		return UBrexConcat.build( //</span>
+<span class="fc" id="L140">		return UBrexConcat.build( //</span>
 				new UBrexNamed(&quot;ETYPE&quot;, new UBrexLeaf(&quot;「dDtTeE」&quot;)), //
 				new UBrexNamed(&quot;EOPERATION&quot;, new UBrexLeaf(&quot;「-+」&quot;)), //
 				new UBrexNamed(&quot;ECOUNT&quot;, new UBrexLeaf(&quot;〇+〴d&quot;)) //
@@ -140,7 +146,7 @@ public class SubjectDayAsDate implements Subject&lt;GanttDiagram&gt; {
 
 	@Override
 	public UBrexPart toUnicodeBracketedExpressionSubject() {
-<span class="fc" id="L143">		return new UBrexOr(toUbrexB(), toUbrexE());</span>
+<span class="fc" id="L149">		return new UBrexOr(toUbrexB(), toUbrexE());</span>
 	}
 
 }

@@ -107,31 +107,28 @@ public class CommandChartAnnotation extends SingleLineCommand2&lt;ChartDiagram&g
 <span class="fc" id="L107">		final String arrowStr = arg.get(&quot;ARROW&quot;, 0);</span>
 
 		// Parse X position - can be either a string (categorical) or numeric
-		Object xPosition;
-		try {
-<span class="nc" id="L112">			xPosition = ChartNumber.parse(xPosStr);</span>
-<span class="fc" id="L113">		} catch (NumberFormatException e) {</span>
+		final Object xPosition;
+<span class="fc" id="L111">		final double xNumber = ChartNumber.parse(xPosStr);</span>
+<span class="pc bpc" id="L112" title="1 of 2 branches missed.">		if (Double.isNaN(xNumber))</span>
 			// Not a number, treat as categorical label
-<span class="fc" id="L115">			xPosition = xPosStr;</span>
-<span class="nc" id="L116">		}</span>
+<span class="fc" id="L114">			xPosition = xPosStr;</span>
+		else
+<span class="nc" id="L116">			xPosition = xNumber;</span>
 
 		// Parse Y position - must be numeric
-		double yPosition;
-		try {
-<span class="fc" id="L121">			yPosition = ChartNumber.parse(yPosStr);</span>
-<span class="fc" id="L122">		} catch (NumberFormatException e) {</span>
-<span class="fc" id="L123">			return CommandExecutionResult.error(&quot;Y position must be a numeric value: &quot; + yPosStr);</span>
-<span class="fc" id="L124">		}</span>
+<span class="fc" id="L119">		final double yPosition = ChartNumber.parse(yPosStr);</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">		if (Double.isNaN(yPosition))</span>
+<span class="fc" id="L121">			return CommandExecutionResult.error(&quot;Y position must be a numeric value: &quot; + yPosStr);</span>
 
-<span class="fc bfc" id="L126" title="All 2 branches covered.">		final boolean showArrow = arrowStr != null;</span>
-<span class="fc" id="L127">		final ChartAnnotation annotation = new ChartAnnotation(text, xPosition, yPosition, showArrow);</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">		final boolean showArrow = arrowStr != null;</span>
+<span class="fc" id="L124">		final ChartAnnotation annotation = new ChartAnnotation(text, xPosition, yPosition, showArrow);</span>
 
-<span class="fc" id="L129">		return diagram.addAnnotation(annotation);</span>
+<span class="fc" id="L126">		return diagram.addAnnotation(annotation);</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L134">		return FIRST_TOKENS;</span>
+<span class="fc" id="L131">		return FIRST_TOKENS;</span>
 	}
 
 }

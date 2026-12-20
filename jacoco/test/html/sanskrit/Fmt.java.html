@@ -5,6 +5,8 @@ import java.math.MathContext;
 import java.math.RoundingMode;
 import java.util.List;
 
+import net.sourceforge.plantuml.utils.NumberParser;
+
 /** Number and string formatting: repr of floats, format specs, the % operator. */
 final class Fmt {
 	private Fmt() {
@@ -14,236 +16,234 @@ final class Fmt {
 
 	/** repr(float): the shortest digits that read back as the same value. */
 	static String repr(double d) {
-<span class="fc bfc" id="L17" title="All 2 branches covered.">		if (d != d)</span>
-<span class="fc" id="L18">			return &quot;nan&quot;;</span>
-<span class="fc bfc" id="L19" title="All 2 branches covered.">		if (Double.isInfinite(d))</span>
-<span class="fc bfc" id="L20" title="All 2 branches covered.">			return d &gt; 0 ? &quot;inf&quot; : &quot;-inf&quot;;</span>
-<span class="fc bfc" id="L21" title="All 2 branches covered.">		if (d == 0)</span>
-<span class="fc bfc" id="L22" title="All 2 branches covered.">			return 1 / d &lt; 0 ? &quot;-0.0&quot; : &quot;0.0&quot;;</span>
-<span class="fc bfc" id="L23" title="All 2 branches covered.">		boolean neg = d &lt; 0;</span>
-<span class="fc" id="L24">		double a = Math.abs(d);</span>
-<span class="fc" id="L25">		BigDecimal bd = new BigDecimal(a);</span>
-<span class="fc" id="L26">		BigDecimal r = null;</span>
-<span class="pc bpc" id="L27" title="1 of 2 branches missed.">		for (int p = 1; p &lt;= 17; p++) {</span>
+<span class="fc bfc" id="L19" title="All 2 branches covered.">		if (d != d)</span>
+<span class="fc" id="L20">			return &quot;nan&quot;;</span>
+<span class="fc bfc" id="L21" title="All 2 branches covered.">		if (Double.isInfinite(d))</span>
+<span class="fc bfc" id="L22" title="All 2 branches covered.">			return d &gt; 0 ? &quot;inf&quot; : &quot;-inf&quot;;</span>
+<span class="fc bfc" id="L23" title="All 2 branches covered.">		if (d == 0)</span>
+<span class="fc bfc" id="L24" title="All 2 branches covered.">			return 1 / d &lt; 0 ? &quot;-0.0&quot; : &quot;0.0&quot;;</span>
+<span class="fc bfc" id="L25" title="All 2 branches covered.">		boolean neg = d &lt; 0;</span>
+<span class="fc" id="L26">		double a = Math.abs(d);</span>
+<span class="fc" id="L27">		BigDecimal bd = new BigDecimal(a);</span>
+<span class="fc" id="L28">		BigDecimal r = null;</span>
+<span class="pc bpc" id="L29" title="1 of 2 branches missed.">		for (int p = 1; p &lt;= 17; p++) {</span>
 			// the nearest rounding may not read back (the interval of the texts that do is
 			// asymmetric below a power of two), the one on the other side may
-<span class="fc" id="L30">			r = bd.round(new MathContext(p, RoundingMode.HALF_EVEN));</span>
-<span class="fc bfc" id="L31" title="All 2 branches covered.">			if (Double.parseDouble(r.toString()) == a)</span>
-<span class="fc" id="L32">				break;</span>
-<span class="fc bfc" id="L33" title="All 2 branches covered.">			final BigDecimal other = bd.round(new MathContext(p, bd.compareTo(r) &gt; 0 ? RoundingMode.UP : RoundingMode.DOWN));</span>
-<span class="pc bpc" id="L34" title="1 of 4 branches missed.">			if (other.compareTo(r) != 0 &amp;&amp; Double.parseDouble(other.toString()) == a) {</span>
-<span class="fc" id="L35">				r = other;</span>
-<span class="fc" id="L36">				break;</span>
+<span class="fc" id="L32">			r = bd.round(new MathContext(p, RoundingMode.HALF_EVEN));</span>
+<span class="fc bfc" id="L33" title="All 2 branches covered.">			if (Double.parseDouble(r.toString()) == a)</span>
+<span class="fc" id="L34">				break;</span>
+<span class="fc bfc" id="L35" title="All 2 branches covered.">			final BigDecimal other = bd.round(new MathContext(p, bd.compareTo(r) &gt; 0 ? RoundingMode.UP : RoundingMode.DOWN));</span>
+<span class="pc bpc" id="L36" title="1 of 4 branches missed.">			if (other.compareTo(r) != 0 &amp;&amp; Double.parseDouble(other.toString()) == a) {</span>
+<span class="fc" id="L37">				r = other;</span>
+<span class="fc" id="L38">				break;</span>
 			}
 		}
-<span class="fc" id="L39">		String digits = r.unscaledValue().toString();</span>
-<span class="fc" id="L40">		int decpt = digits.length() - r.scale();</span>
-<span class="fc" id="L41">		int end = digits.length();</span>
-<span class="pc bpc" id="L42" title="1 of 4 branches missed.">		while (end &gt; 1 &amp;&amp; digits.charAt(end - 1) == '0')</span>
-<span class="nc" id="L43">			end--;</span>
-<span class="fc" id="L44">		digits = digits.substring(0, end);</span>
-<span class="fc" id="L45">		int exp = decpt - 1;</span>
-<span class="fc" id="L46">		StringBuilder sb = new StringBuilder();</span>
-<span class="fc bfc" id="L47" title="All 2 branches covered.">		if (neg)</span>
-<span class="fc" id="L48">			sb.append('-');</span>
-<span class="fc bfc" id="L49" title="All 4 branches covered.">		if (exp &lt; -4 || exp &gt;= 16) {</span>
-<span class="fc" id="L50">			sb.append(digits.charAt(0));</span>
-<span class="fc bfc" id="L51" title="All 2 branches covered.">			if (digits.length() &gt; 1)</span>
-<span class="fc" id="L52">				sb.append('.').append(digits, 1, digits.length());</span>
-<span class="fc bfc" id="L53" title="All 2 branches covered.">			sb.append('e').append(exp &lt; 0 ? '-' : '+');</span>
-<span class="fc" id="L54">			int ae = Math.abs(exp);</span>
-<span class="fc bfc" id="L55" title="All 2 branches covered.">			if (ae &lt; 10)</span>
-<span class="fc" id="L56">				sb.append('0');</span>
-<span class="fc" id="L57">			sb.append(ae);</span>
-<span class="fc bfc" id="L58" title="All 2 branches covered.">		} else if (decpt &lt;= 0) {</span>
-<span class="fc" id="L59">			sb.append(&quot;0.&quot;);</span>
-<span class="fc bfc" id="L60" title="All 2 branches covered.">			for (int i = 0; i &lt; -decpt; i++)</span>
-<span class="fc" id="L61">				sb.append('0');</span>
-<span class="fc" id="L62">			sb.append(digits);</span>
-<span class="fc bfc" id="L63" title="All 2 branches covered.">		} else if (decpt &gt;= digits.length()) {</span>
+<span class="fc" id="L41">		String digits = r.unscaledValue().toString();</span>
+<span class="fc" id="L42">		int decpt = digits.length() - r.scale();</span>
+<span class="fc" id="L43">		int end = digits.length();</span>
+<span class="pc bpc" id="L44" title="1 of 4 branches missed.">		while (end &gt; 1 &amp;&amp; digits.charAt(end - 1) == '0')</span>
+<span class="nc" id="L45">			end--;</span>
+<span class="fc" id="L46">		digits = digits.substring(0, end);</span>
+<span class="fc" id="L47">		int exp = decpt - 1;</span>
+<span class="fc" id="L48">		StringBuilder sb = new StringBuilder();</span>
+<span class="fc bfc" id="L49" title="All 2 branches covered.">		if (neg)</span>
+<span class="fc" id="L50">			sb.append('-');</span>
+<span class="fc bfc" id="L51" title="All 4 branches covered.">		if (exp &lt; -4 || exp &gt;= 16) {</span>
+<span class="fc" id="L52">			sb.append(digits.charAt(0));</span>
+<span class="fc bfc" id="L53" title="All 2 branches covered.">			if (digits.length() &gt; 1)</span>
+<span class="fc" id="L54">				sb.append('.').append(digits, 1, digits.length());</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">			sb.append('e').append(exp &lt; 0 ? '-' : '+');</span>
+<span class="fc" id="L56">			int ae = Math.abs(exp);</span>
+<span class="fc bfc" id="L57" title="All 2 branches covered.">			if (ae &lt; 10)</span>
+<span class="fc" id="L58">				sb.append('0');</span>
+<span class="fc" id="L59">			sb.append(ae);</span>
+<span class="fc bfc" id="L60" title="All 2 branches covered.">		} else if (decpt &lt;= 0) {</span>
+<span class="fc" id="L61">			sb.append(&quot;0.&quot;);</span>
+<span class="fc bfc" id="L62" title="All 2 branches covered.">			for (int i = 0; i &lt; -decpt; i++)</span>
+<span class="fc" id="L63">				sb.append('0');</span>
 <span class="fc" id="L64">			sb.append(digits);</span>
-<span class="fc bfc" id="L65" title="All 2 branches covered.">			for (int i = digits.length(); i &lt; decpt; i++)</span>
-<span class="fc" id="L66">				sb.append('0');</span>
-<span class="fc" id="L67">			sb.append(&quot;.0&quot;);</span>
+<span class="fc bfc" id="L65" title="All 2 branches covered.">		} else if (decpt &gt;= digits.length()) {</span>
+<span class="fc" id="L66">			sb.append(digits);</span>
+<span class="fc bfc" id="L67" title="All 2 branches covered.">			for (int i = digits.length(); i &lt; decpt; i++)</span>
+<span class="fc" id="L68">				sb.append('0');</span>
+<span class="fc" id="L69">			sb.append(&quot;.0&quot;);</span>
 		} else {
-<span class="fc" id="L69">			sb.append(digits, 0, decpt).append('.').append(digits, decpt, digits.length());</span>
+<span class="fc" id="L71">			sb.append(digits, 0, decpt).append('.').append(digits, decpt, digits.length());</span>
 		}
-<span class="fc" id="L71">		return sb.toString();</span>
+<span class="fc" id="L73">		return sb.toString();</span>
 	}
 
 	/** Digits of a finite non-negative value in the fixed notation. */
 	private static String fixed(double a, int prec) {
-<span class="fc" id="L76">		final BigDecimal exact = new BigDecimal(a);</span>
-<span class="fc bfc" id="L77" title="All 2 branches covered.">		if (prec &lt;= exact.scale())</span>
-<span class="fc" id="L78">			return exact.setScale(prec, RoundingMode.HALF_EVEN).toPlainString();</span>
+<span class="fc" id="L78">		final BigDecimal exact = new BigDecimal(a);</span>
+<span class="fc bfc" id="L79" title="All 2 branches covered.">		if (prec &lt;= exact.scale())</span>
+<span class="fc" id="L80">			return exact.setScale(prec, RoundingMode.HALF_EVEN).toPlainString();</span>
 		// the digits after the exact value are zeros: appended, so that the time is that of the length
-<span class="fc" id="L80">		final StringBuilder sb = new StringBuilder(exact.toPlainString());</span>
-<span class="fc bfc" id="L81" title="All 2 branches covered.">		if (exact.scale() &lt;= 0)</span>
-<span class="fc" id="L82">			sb.append('.');</span>
-<span class="fc bfc" id="L83" title="All 2 branches covered.">		for (int i = Math.max(0, exact.scale()); i &lt; prec; i++)</span>
-<span class="fc" id="L84">			sb.append('0');</span>
-<span class="fc" id="L85">		return sb.toString();</span>
+<span class="fc" id="L82">		final StringBuilder sb = new StringBuilder(exact.toPlainString());</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">		if (exact.scale() &lt;= 0)</span>
+<span class="fc" id="L84">			sb.append('.');</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">		for (int i = Math.max(0, exact.scale()); i &lt; prec; i++)</span>
+<span class="fc" id="L86">			sb.append('0');</span>
+<span class="fc" id="L87">		return sb.toString();</span>
 	}
 
 	private static String sci(double a, int prec, boolean upper, boolean alt) {
 		String digits;
 		int exp;
-<span class="pc bpc" id="L91" title="1 of 2 branches missed.">		if (a == 0) {</span>
-<span class="nc" id="L92">			StringBuilder z = new StringBuilder();</span>
-<span class="nc bnc" id="L93" title="All 2 branches missed.">			for (int i = 0; i &lt;= prec; i++)</span>
-<span class="nc" id="L94">				z.append('0');</span>
-<span class="nc" id="L95">			digits = z.toString();</span>
-<span class="nc" id="L96">			exp = 0;</span>
-<span class="nc" id="L97">		} else {</span>
-<span class="fc" id="L98">			BigDecimal r = new BigDecimal(a).round(new MathContext(prec + 1, RoundingMode.HALF_EVEN));</span>
-<span class="fc" id="L99">			digits = r.unscaledValue().toString();</span>
-<span class="fc" id="L100">			exp = digits.length() - r.scale() - 1;</span>
-<span class="fc" id="L101">			StringBuilder z = new StringBuilder(digits);</span>
-<span class="fc bfc" id="L102" title="All 2 branches covered.">			while (z.length() &lt; prec + 1)</span>
-<span class="fc" id="L103">				z.append('0');</span>
-<span class="fc" id="L104">			digits = z.substring(0, prec + 1);</span>
+<span class="pc bpc" id="L93" title="1 of 2 branches missed.">		if (a == 0) {</span>
+<span class="nc" id="L94">			StringBuilder z = new StringBuilder();</span>
+<span class="nc bnc" id="L95" title="All 2 branches missed.">			for (int i = 0; i &lt;= prec; i++)</span>
+<span class="nc" id="L96">				z.append('0');</span>
+<span class="nc" id="L97">			digits = z.toString();</span>
+<span class="nc" id="L98">			exp = 0;</span>
+<span class="nc" id="L99">		} else {</span>
+<span class="fc" id="L100">			BigDecimal r = new BigDecimal(a).round(new MathContext(prec + 1, RoundingMode.HALF_EVEN));</span>
+<span class="fc" id="L101">			digits = r.unscaledValue().toString();</span>
+<span class="fc" id="L102">			exp = digits.length() - r.scale() - 1;</span>
+<span class="fc" id="L103">			StringBuilder z = new StringBuilder(digits);</span>
+<span class="fc bfc" id="L104" title="All 2 branches covered.">			while (z.length() &lt; prec + 1)</span>
+<span class="fc" id="L105">				z.append('0');</span>
+<span class="fc" id="L106">			digits = z.substring(0, prec + 1);</span>
 		}
-<span class="fc" id="L106">		StringBuilder sb = new StringBuilder();</span>
-<span class="fc" id="L107">		sb.append(digits.charAt(0));</span>
-<span class="fc bfc" id="L108" title="All 4 branches covered.">		if (prec &gt; 0 || alt)</span>
-<span class="fc" id="L109">			sb.append('.');</span>
-<span class="fc" id="L110">		sb.append(digits, 1, digits.length());</span>
-<span class="fc bfc" id="L111" title="All 4 branches covered.">		sb.append(upper ? 'E' : 'e').append(exp &lt; 0 ? '-' : '+');</span>
-<span class="fc" id="L112">		int ae = Math.abs(exp);</span>
-<span class="fc bfc" id="L113" title="All 2 branches covered.">		if (ae &lt; 10)</span>
-<span class="fc" id="L114">			sb.append('0');</span>
-<span class="fc" id="L115">		sb.append(ae);</span>
-<span class="fc" id="L116">		return sb.toString();</span>
+<span class="fc" id="L108">		StringBuilder sb = new StringBuilder();</span>
+<span class="fc" id="L109">		sb.append(digits.charAt(0));</span>
+<span class="fc bfc" id="L110" title="All 4 branches covered.">		if (prec &gt; 0 || alt)</span>
+<span class="fc" id="L111">			sb.append('.');</span>
+<span class="fc" id="L112">		sb.append(digits, 1, digits.length());</span>
+<span class="fc bfc" id="L113" title="All 4 branches covered.">		sb.append(upper ? 'E' : 'e').append(exp &lt; 0 ? '-' : '+');</span>
+<span class="fc" id="L114">		int ae = Math.abs(exp);</span>
+<span class="fc bfc" id="L115" title="All 2 branches covered.">		if (ae &lt; 10)</span>
+<span class="fc" id="L116">			sb.append('0');</span>
+<span class="fc" id="L117">		sb.append(ae);</span>
+<span class="fc" id="L118">		return sb.toString();</span>
 	}
 
 	/** {@code dot0}: the presentation of a float with a precision and no type, which leaves the fixed notation one digit earlier. */
 	private static String general(double a, int prec, boolean upper, boolean alt, boolean dot0) {
-<span class="fc bfc" id="L121" title="All 2 branches covered.">		if (prec == 0)</span>
-<span class="fc" id="L122">			prec = 1;</span>
-<span class="fc" id="L123">		int x = 0;</span>
-<span class="pc bpc" id="L124" title="1 of 2 branches missed.">		if (a != 0) {</span>
-<span class="fc" id="L125">			BigDecimal r = new BigDecimal(a).round(new MathContext(prec, RoundingMode.HALF_EVEN));</span>
-<span class="fc" id="L126">			x = r.unscaledValue().toString().length() - r.scale() - 1;</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">		if (prec == 0)</span>
+<span class="fc" id="L124">			prec = 1;</span>
+<span class="fc" id="L125">		int x = 0;</span>
+<span class="pc bpc" id="L126" title="1 of 2 branches missed.">		if (a != 0) {</span>
+<span class="fc" id="L127">			BigDecimal r = new BigDecimal(a).round(new MathContext(prec, RoundingMode.HALF_EVEN));</span>
+<span class="fc" id="L128">			x = r.unscaledValue().toString().length() - r.scale() - 1;</span>
 		}
 		String s;
-<span class="fc bfc" id="L129" title="All 6 branches covered.">		if (x &gt;= -4 &amp;&amp; x &lt; (dot0 ? prec - 1 : prec)) {</span>
-<span class="fc" id="L130">			s = fixed(a, prec - 1 - x);</span>
-<span class="fc bfc" id="L131" title="All 4 branches covered.">			if (alt &amp;&amp; s.indexOf('.') &lt; 0)</span>
-<span class="fc" id="L132">				s += &quot;.&quot;;</span>
+<span class="fc bfc" id="L131" title="All 6 branches covered.">		if (x &gt;= -4 &amp;&amp; x &lt; (dot0 ? prec - 1 : prec)) {</span>
+<span class="fc" id="L132">			s = fixed(a, prec - 1 - x);</span>
+<span class="fc bfc" id="L133" title="All 4 branches covered.">			if (alt &amp;&amp; s.indexOf('.') &lt; 0)</span>
+<span class="fc" id="L134">				s += &quot;.&quot;;</span>
 		} else
-<span class="fc" id="L134">			s = sci(a, prec - 1, upper, alt);</span>
-<span class="fc bfc" id="L135" title="All 2 branches covered.">		if (!alt) {</span>
-<span class="pc bpc" id="L136" title="1 of 2 branches missed.">			int e = s.indexOf(upper ? 'E' : 'e');</span>
-<span class="fc bfc" id="L137" title="All 2 branches covered.">			String mant = e &lt; 0 ? s : s.substring(0, e);</span>
-<span class="fc bfc" id="L138" title="All 2 branches covered.">			String tail = e &lt; 0 ? &quot;&quot; : s.substring(e);</span>
-<span class="fc bfc" id="L139" title="All 2 branches covered.">			if (mant.indexOf('.') &gt;= 0) {</span>
-<span class="fc" id="L140">				int end = mant.length();</span>
-<span class="fc bfc" id="L141" title="All 2 branches covered.">				while (mant.charAt(end - 1) == '0')</span>
-<span class="fc" id="L142">					end--;</span>
-<span class="fc bfc" id="L143" title="All 2 branches covered.">				if (mant.charAt(end - 1) == '.')</span>
+<span class="fc" id="L136">			s = sci(a, prec - 1, upper, alt);</span>
+<span class="fc bfc" id="L137" title="All 2 branches covered.">		if (!alt) {</span>
+<span class="pc bpc" id="L138" title="1 of 2 branches missed.">			int e = s.indexOf(upper ? 'E' : 'e');</span>
+<span class="fc bfc" id="L139" title="All 2 branches covered.">			String mant = e &lt; 0 ? s : s.substring(0, e);</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">			String tail = e &lt; 0 ? &quot;&quot; : s.substring(e);</span>
+<span class="fc bfc" id="L141" title="All 2 branches covered.">			if (mant.indexOf('.') &gt;= 0) {</span>
+<span class="fc" id="L142">				int end = mant.length();</span>
+<span class="fc bfc" id="L143" title="All 2 branches covered.">				while (mant.charAt(end - 1) == '0')</span>
 <span class="fc" id="L144">					end--;</span>
-<span class="fc" id="L145">				mant = mant.substring(0, end);</span>
+<span class="fc bfc" id="L145" title="All 2 branches covered.">				if (mant.charAt(end - 1) == '.')</span>
+<span class="fc" id="L146">					end--;</span>
+<span class="fc" id="L147">				mant = mant.substring(0, end);</span>
 			}
-<span class="fc" id="L147">			s = mant + tail;</span>
+<span class="fc" id="L149">			s = mant + tail;</span>
 		}
-<span class="fc" id="L149">		return s;</span>
+<span class="fc" id="L151">		return s;</span>
 	}
 
 	/** Unsigned text of a finite or infinite value for a float presentation type. */
 	private static String floatBody(double a, char type, int prec, boolean alt) {
-<span class="pc bpc" id="L154" title="2 of 6 branches missed.">		boolean upper = type == 'E' || type == 'F' || type == 'G';</span>
-<span class="pc bpc" id="L155" title="1 of 2 branches missed.">		if (a != a)</span>
-<span class="nc bnc" id="L156" title="All 2 branches missed.">			return upper ? &quot;NAN&quot; : &quot;nan&quot;;</span>
-<span class="pc bpc" id="L157" title="1 of 2 branches missed.">		if (Double.isInfinite(a))</span>
-<span class="nc bnc" id="L158" title="All 2 branches missed.">			return upper ? &quot;INF&quot; : &quot;inf&quot;;</span>
-<span class="fc bfc" id="L159" title="All 3 branches covered.">		switch (type) {</span>
+<span class="pc bpc" id="L156" title="2 of 6 branches missed.">		boolean upper = type == 'E' || type == 'F' || type == 'G';</span>
+<span class="pc bpc" id="L157" title="1 of 2 branches missed.">		if (a != a)</span>
+<span class="nc bnc" id="L158" title="All 2 branches missed.">			return upper ? &quot;NAN&quot; : &quot;nan&quot;;</span>
+<span class="pc bpc" id="L159" title="1 of 2 branches missed.">		if (Double.isInfinite(a))</span>
+<span class="nc bnc" id="L160" title="All 2 branches missed.">			return upper ? &quot;INF&quot; : &quot;inf&quot;;</span>
+<span class="fc bfc" id="L161" title="All 3 branches covered.">		switch (type) {</span>
 		case 'f':
 		case 'F': {
-<span class="fc" id="L162">			String s = fixed(a, prec);</span>
-<span class="pc bpc" id="L163" title="1 of 4 branches missed.">			return alt &amp;&amp; prec == 0 ? s + &quot;.&quot; : s;</span>
+<span class="fc" id="L164">			String s = fixed(a, prec);</span>
+<span class="pc bpc" id="L165" title="1 of 4 branches missed.">			return alt &amp;&amp; prec == 0 ? s + &quot;.&quot; : s;</span>
 		}
 		case 'e':
 		case 'E':
-<span class="fc" id="L167">			return sci(a, prec, upper, alt);</span>
+<span class="fc" id="L169">			return sci(a, prec, upper, alt);</span>
 		default:
-<span class="fc" id="L169">			return general(a, prec, upper, alt, false);</span>
+<span class="fc" id="L171">			return general(a, prec, upper, alt, false);</span>
 		}
 	}
 
 	private static boolean negative(double d) {
-<span class="pc bpc" id="L174" title="1 of 6 branches missed.">		return d &lt; 0 || (d == 0 &amp;&amp; 1 / d &lt; 0);</span>
+<span class="pc bpc" id="L176" title="1 of 6 branches missed.">		return d &lt; 0 || (d == 0 &amp;&amp; 1 / d &lt; 0);</span>
 	}
 
 	static Double parseFloat(String text) {
-<span class="fc" id="L178">		String s = text.trim();</span>
-<span class="fc bfc" id="L179" title="All 2 branches covered.">		if (s.isEmpty())</span>
-<span class="fc" id="L180">			return null;</span>
-<span class="fc" id="L181">		int i = 0;</span>
-<span class="fc" id="L182">		boolean neg = false;</span>
-<span class="pc bpc" id="L183" title="1 of 4 branches missed.">		if (s.charAt(0) == '+' || s.charAt(0) == '-') {</span>
-<span class="pc bpc" id="L184" title="1 of 2 branches missed.">			neg = s.charAt(0) == '-';</span>
-<span class="fc" id="L185">			i = 1;</span>
+<span class="fc" id="L180">		String s = text.trim();</span>
+<span class="fc bfc" id="L181" title="All 2 branches covered.">		if (s.isEmpty())</span>
+<span class="fc" id="L182">			return null;</span>
+<span class="fc" id="L183">		int i = 0;</span>
+<span class="fc" id="L184">		boolean neg = false;</span>
+<span class="pc bpc" id="L185" title="1 of 4 branches missed.">		if (s.charAt(0) == '+' || s.charAt(0) == '-') {</span>
+<span class="pc bpc" id="L186" title="1 of 2 branches missed.">			neg = s.charAt(0) == '-';</span>
+<span class="fc" id="L187">			i = 1;</span>
 		}
-<span class="fc" id="L187">		String rest = s.substring(i).toLowerCase();</span>
-<span class="fc bfc" id="L188" title="All 4 branches covered.">		if (rest.equals(&quot;inf&quot;) || rest.equals(&quot;infinity&quot;))</span>
-<span class="fc bfc" id="L189" title="All 2 branches covered.">			return Double.valueOf(neg ? Double.NEGATIVE_INFINITY : Double.POSITIVE_INFINITY);</span>
-<span class="fc bfc" id="L190" title="All 2 branches covered.">		if (rest.equals(&quot;nan&quot;))</span>
-<span class="fc" id="L191">			return Double.valueOf(Double.NaN);</span>
-<span class="fc" id="L192">		StringBuilder sb = new StringBuilder();</span>
-<span class="fc bfc" id="L193" title="All 2 branches covered.">		if (neg)</span>
-<span class="fc" id="L194">			sb.append('-');</span>
-<span class="fc" id="L195">		int digits = 0;</span>
-<span class="fc" id="L196">		boolean lastDigit = false;</span>
-<span class="fc" id="L197">		int n = s.length();</span>
-<span class="fc bfc" id="L198" title="All 2 branches covered.">		for (; i &lt; n; i++) {</span>
-<span class="fc" id="L199">			char c = s.charAt(i);</span>
-<span class="fc bfc" id="L200" title="All 4 branches covered.">			if (c &gt;= '0' &amp;&amp; c &lt;= '9') {</span>
-<span class="fc" id="L201">				sb.append(c);</span>
-<span class="fc" id="L202">				digits++;</span>
-<span class="fc" id="L203">				lastDigit = true;</span>
-<span class="pc bpc" id="L204" title="4 of 10 branches missed.">			} else if (c == '_' &amp;&amp; lastDigit &amp;&amp; i + 1 &lt; n &amp;&amp; s.charAt(i + 1) &gt;= '0' &amp;&amp; s.charAt(i + 1) &lt;= '9') {</span>
-<span class="fc" id="L205">				lastDigit = false;</span>
+<span class="fc" id="L189">		String rest = s.substring(i).toLowerCase();</span>
+<span class="fc bfc" id="L190" title="All 4 branches covered.">		if (rest.equals(&quot;inf&quot;) || rest.equals(&quot;infinity&quot;))</span>
+<span class="fc bfc" id="L191" title="All 2 branches covered.">			return Double.valueOf(neg ? Double.NEGATIVE_INFINITY : Double.POSITIVE_INFINITY);</span>
+<span class="fc bfc" id="L192" title="All 2 branches covered.">		if (rest.equals(&quot;nan&quot;))</span>
+<span class="fc" id="L193">			return Double.valueOf(Double.NaN);</span>
+<span class="fc" id="L194">		StringBuilder sb = new StringBuilder();</span>
+<span class="fc bfc" id="L195" title="All 2 branches covered.">		if (neg)</span>
+<span class="fc" id="L196">			sb.append('-');</span>
+<span class="fc" id="L197">		int digits = 0;</span>
+<span class="fc" id="L198">		boolean lastDigit = false;</span>
+<span class="fc" id="L199">		int n = s.length();</span>
+<span class="fc bfc" id="L200" title="All 2 branches covered.">		for (; i &lt; n; i++) {</span>
+<span class="fc" id="L201">			char c = s.charAt(i);</span>
+<span class="fc bfc" id="L202" title="All 4 branches covered.">			if (c &gt;= '0' &amp;&amp; c &lt;= '9') {</span>
+<span class="fc" id="L203">				sb.append(c);</span>
+<span class="fc" id="L204">				digits++;</span>
+<span class="fc" id="L205">				lastDigit = true;</span>
+<span class="pc bpc" id="L206" title="4 of 10 branches missed.">			} else if (c == '_' &amp;&amp; lastDigit &amp;&amp; i + 1 &lt; n &amp;&amp; s.charAt(i + 1) &gt;= '0' &amp;&amp; s.charAt(i + 1) &lt;= '9') {</span>
+<span class="fc" id="L207">				lastDigit = false;</span>
 			} else {
 				break;
 			}
 		}
-<span class="fc bfc" id="L210" title="All 4 branches covered.">		if (i &lt; n &amp;&amp; s.charAt(i) == '.') {</span>
-<span class="fc" id="L211">			sb.append('.');</span>
-<span class="fc" id="L212">			i++;</span>
-<span class="fc" id="L213">			lastDigit = false;</span>
-<span class="fc bfc" id="L214" title="All 2 branches covered.">			for (; i &lt; n; i++) {</span>
-<span class="fc" id="L215">				char c = s.charAt(i);</span>
-<span class="pc bpc" id="L216" title="2 of 4 branches missed.">				if (c &gt;= '0' &amp;&amp; c &lt;= '9') {</span>
-<span class="fc" id="L217">					sb.append(c);</span>
-<span class="fc" id="L218">					digits++;</span>
-<span class="fc" id="L219">					lastDigit = true;</span>
-<span class="nc bnc" id="L220" title="All 10 branches missed.">				} else if (c == '_' &amp;&amp; lastDigit &amp;&amp; i + 1 &lt; n &amp;&amp; s.charAt(i + 1) &gt;= '0' &amp;&amp; s.charAt(i + 1) &lt;= '9') {</span>
-<span class="nc" id="L221">					lastDigit = false;</span>
+<span class="fc bfc" id="L212" title="All 4 branches covered.">		if (i &lt; n &amp;&amp; s.charAt(i) == '.') {</span>
+<span class="fc" id="L213">			sb.append('.');</span>
+<span class="fc" id="L214">			i++;</span>
+<span class="fc" id="L215">			lastDigit = false;</span>
+<span class="fc bfc" id="L216" title="All 2 branches covered.">			for (; i &lt; n; i++) {</span>
+<span class="fc" id="L217">				char c = s.charAt(i);</span>
+<span class="pc bpc" id="L218" title="2 of 4 branches missed.">				if (c &gt;= '0' &amp;&amp; c &lt;= '9') {</span>
+<span class="fc" id="L219">					sb.append(c);</span>
+<span class="fc" id="L220">					digits++;</span>
+<span class="fc" id="L221">					lastDigit = true;</span>
+<span class="nc bnc" id="L222" title="All 10 branches missed.">				} else if (c == '_' &amp;&amp; lastDigit &amp;&amp; i + 1 &lt; n &amp;&amp; s.charAt(i + 1) &gt;= '0' &amp;&amp; s.charAt(i + 1) &lt;= '9') {</span>
+<span class="nc" id="L223">					lastDigit = false;</span>
 				} else {
 					break;
 				}
 			}
 		}
-<span class="fc bfc" id="L227" title="All 2 branches covered.">		if (digits == 0)</span>
-<span class="fc" id="L228">			return null;</span>
-<span class="pc bpc" id="L229" title="3 of 6 branches missed.">		if (i &lt; n &amp;&amp; (s.charAt(i) == 'e' || s.charAt(i) == 'E')) {</span>
-<span class="fc" id="L230">			sb.append('e');</span>
-<span class="fc" id="L231">			i++;</span>
-<span class="pc bpc" id="L232" title="3 of 6 branches missed.">			if (i &lt; n &amp;&amp; (s.charAt(i) == '+' || s.charAt(i) == '-'))</span>
-<span class="nc" id="L233">				sb.append(s.charAt(i++));</span>
-<span class="fc" id="L234">			int ed = 0;</span>
-<span class="pc bpc" id="L235" title="2 of 6 branches missed.">			for (; i &lt; n &amp;&amp; s.charAt(i) &gt;= '0' &amp;&amp; s.charAt(i) &lt;= '9'; i++, ed++)</span>
-<span class="fc" id="L236">				sb.append(s.charAt(i));</span>
-<span class="pc bpc" id="L237" title="1 of 2 branches missed.">			if (ed == 0)</span>
-<span class="nc" id="L238">				return null;</span>
+<span class="fc bfc" id="L229" title="All 2 branches covered.">		if (digits == 0)</span>
+<span class="fc" id="L230">			return null;</span>
+<span class="pc bpc" id="L231" title="3 of 6 branches missed.">		if (i &lt; n &amp;&amp; (s.charAt(i) == 'e' || s.charAt(i) == 'E')) {</span>
+<span class="fc" id="L232">			sb.append('e');</span>
+<span class="fc" id="L233">			i++;</span>
+<span class="pc bpc" id="L234" title="3 of 6 branches missed.">			if (i &lt; n &amp;&amp; (s.charAt(i) == '+' || s.charAt(i) == '-'))</span>
+<span class="nc" id="L235">				sb.append(s.charAt(i++));</span>
+<span class="fc" id="L236">			int ed = 0;</span>
+<span class="pc bpc" id="L237" title="2 of 6 branches missed.">			for (; i &lt; n &amp;&amp; s.charAt(i) &gt;= '0' &amp;&amp; s.charAt(i) &lt;= '9'; i++, ed++)</span>
+<span class="fc" id="L238">				sb.append(s.charAt(i));</span>
+<span class="pc bpc" id="L239" title="1 of 2 branches missed.">			if (ed == 0)</span>
+<span class="nc" id="L240">				return null;</span>
 		}
-<span class="pc bpc" id="L240" title="1 of 2 branches missed.">		if (i != n)</span>
-<span class="nc" id="L241">			return null;</span>
-		try {
-<span class="fc" id="L243">			return Double.valueOf(Double.parseDouble(sb.toString()));</span>
-<span class="nc" id="L244">		} catch (NumberFormatException e) {</span>
-<span class="nc" id="L245">			return null;</span>
-		}
+<span class="pc bpc" id="L242" title="1 of 2 branches missed.">		if (i != n)</span>
+<span class="nc" id="L243">			return null;</span>
+		// sb holds ASCII digits (at least one), an optional point and a complete
+		// exponent: Double.parseDouble cannot throw on it.
+<span class="fc" id="L246">		return Double.valueOf(Double.parseDouble(sb.toString()));</span>
 	}
 
 	// ------------------------------------------------------------ repr of strings
@@ -983,41 +983,48 @@ final class Fmt {
 <span class="fc" id="L983">				throw PyOps.err(Types.INDEX_ERROR, &quot;Replacement index &quot; + auto + &quot; out of range for positional args tuple&quot;);</span>
 <span class="fc" id="L984">			value = args[idx];</span>
 <span class="fc bfc" id="L985" title="All 2 branches covered.">		} else if (isDigits(first)) {</span>
-<span class="fc" id="L986">			int idx = firstArg + Integer.parseInt(first);</span>
-<span class="pc bpc" id="L987" title="1 of 2 branches missed.">			if (idx &gt;= args.length)</span>
-<span class="nc" id="L988">				throw PyOps.err(Types.INDEX_ERROR,</span>
+			// An index too large for an int is out of range, as in CPython
+<span class="fc" id="L987">			final int n = NumberParser.parseInt(first, Integer.MAX_VALUE);</span>
+<span class="fc bfc" id="L988" title="All 2 branches covered.">			if (n &gt;= args.length - firstArg)</span>
+<span class="fc" id="L989">				throw PyOps.err(Types.INDEX_ERROR,</span>
 						&quot;Replacement index &quot; + first + &quot; out of range for positional args tuple&quot;);
-<span class="fc" id="L990">			value = args[idx];</span>
-<span class="fc" id="L991">		} else {</span>
-<span class="pc bpc" id="L992" title="1 of 2 branches missed.">			value = kw == null ? null : kw.get(first);</span>
-<span class="fc bfc" id="L993" title="All 2 branches covered.">			if (value == null)</span>
-<span class="fc" id="L994">				throw PyOps.err(Types.KEY_ERROR, PyOps.repr(first));</span>
+<span class="fc" id="L991">			value = args[firstArg + n];</span>
+<span class="fc" id="L992">		} else {</span>
+<span class="pc bpc" id="L993" title="1 of 2 branches missed.">			value = kw == null ? null : kw.get(first);</span>
+<span class="fc bfc" id="L994" title="All 2 branches covered.">			if (value == null)</span>
+<span class="fc" id="L995">				throw PyOps.err(Types.KEY_ERROR, PyOps.repr(first));</span>
 		}
-<span class="fc" id="L996">		int i = end;</span>
-<span class="fc bfc" id="L997" title="All 2 branches covered.">		while (i &lt; head.length()) {</span>
-<span class="pc bpc" id="L998" title="1 of 2 branches missed.">			if (head.charAt(i) == '[') {</span>
-<span class="fc" id="L999">				int close = head.indexOf(']', i);</span>
-<span class="pc bpc" id="L1000" title="1 of 2 branches missed.">				if (close &lt; 0)</span>
-<span class="nc" id="L1001">					throw PyOps.err(Types.VALUE_ERROR, &quot;Missing ']' in format string&quot;);</span>
-<span class="fc" id="L1002">				String key = head.substring(i + 1, close);</span>
-<span class="fc bfc" id="L1003" title="All 2 branches covered.">				Object k = isDigits(key) ? (Object) Integer.valueOf(Integer.parseInt(key)) : key;</span>
-<span class="fc" id="L1004">				value = PyOps.getitem(value, k);</span>
-<span class="fc" id="L1005">				i = close + 1;</span>
-<span class="pc bnc" id="L1006" title="All 2 branches missed.">			} else if (head.charAt(i) == '.') {</span>
-<span class="nc" id="L1007">				int j = i + 1;</span>
-<span class="nc bnc" id="L1008" title="All 6 branches missed.">				while (j &lt; head.length() &amp;&amp; head.charAt(j) != '.' &amp;&amp; head.charAt(j) != '[')</span>
-<span class="nc" id="L1009">					j++;</span>
-<span class="nc" id="L1010">				throw PyOps.err(Types.ATTRIBUTE_ERROR, &quot;'&quot; + PyOps.typeName(value) + &quot;' object has no attribute '&quot;</span>
-<span class="nc" id="L1011">						+ head.substring(i + 1, j) + &quot;'&quot;);</span>
+<span class="fc" id="L997">		int i = end;</span>
+<span class="fc bfc" id="L998" title="All 2 branches covered.">		while (i &lt; head.length()) {</span>
+<span class="pc bpc" id="L999" title="1 of 2 branches missed.">			if (head.charAt(i) == '[') {</span>
+<span class="fc" id="L1000">				int close = head.indexOf(']', i);</span>
+<span class="pc bpc" id="L1001" title="1 of 2 branches missed.">				if (close &lt; 0)</span>
+<span class="nc" id="L1002">					throw PyOps.err(Types.VALUE_ERROR, &quot;Missing ']' in format string&quot;);</span>
+<span class="fc" id="L1003">				String key = head.substring(i + 1, close);</span>
+<span class="fc" id="L1004">				Object k = key;</span>
+<span class="fc bfc" id="L1005" title="All 2 branches covered.">				if (isDigits(key)) {</span>
+<span class="fc" id="L1006">					final Integer n = NumberParser.parseIntOrNull(key);</span>
+<span class="fc bfc" id="L1007" title="All 2 branches covered.">					if (n == null)</span>
+<span class="fc" id="L1008">						throw PyOps.err(Types.OVERFLOW, &quot;integer overflow (this interpreter has 32-bit integers)&quot;);</span>
+<span class="fc" id="L1009">					k = n;</span>
+				}
+<span class="fc" id="L1011">				value = PyOps.getitem(value, k);</span>
+<span class="fc" id="L1012">				i = close + 1;</span>
+<span class="pc bnc" id="L1013" title="All 2 branches missed.">			} else if (head.charAt(i) == '.') {</span>
+<span class="nc" id="L1014">				int j = i + 1;</span>
+<span class="nc bnc" id="L1015" title="All 6 branches missed.">				while (j &lt; head.length() &amp;&amp; head.charAt(j) != '.' &amp;&amp; head.charAt(j) != '[')</span>
+<span class="nc" id="L1016">					j++;</span>
+<span class="nc" id="L1017">				throw PyOps.err(Types.ATTRIBUTE_ERROR, &quot;'&quot; + PyOps.typeName(value) + &quot;' object has no attribute '&quot;</span>
+<span class="nc" id="L1018">						+ head.substring(i + 1, j) + &quot;'&quot;);</span>
 			} else {
-<span class="nc" id="L1013">				throw PyOps.err(Types.VALUE_ERROR, &quot;Only '.' or '[' may follow ']' in format field specifier&quot;);</span>
+<span class="nc" id="L1020">				throw PyOps.err(Types.VALUE_ERROR, &quot;Only '.' or '[' may follow ']' in format field specifier&quot;);</span>
 			}
 		}
-<span class="fc" id="L1016">		return value;</span>
+<span class="fc" id="L1023">		return value;</span>
 	}
 
 	@SuppressWarnings(&quot;unused&quot;)
 	private static void unused(List&lt;Object&gt; l) {
-<span class="nc" id="L1021">	}</span>
+<span class="nc" id="L1028">	}</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

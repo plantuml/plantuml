@@ -49,53 +49,57 @@ import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.sequencediagram.SequenceDiagram;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandHSpace extends SingleLineCommand2&lt;SequenceDiagram&gt; {
 
-<span class="fc" id="L55">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;|&quot;);</span>
+<span class="fc" id="L56">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;|&quot;);</span>
 
 	public CommandHSpace() {
-<span class="fc" id="L58">		super(getRegexConcat());</span>
-<span class="fc" id="L59">	}</span>
+<span class="fc" id="L59">		super(getRegexConcat());</span>
+<span class="fc" id="L60">	}</span>
 
 	static IRegex getRegexConcat() {
-<span class="fc" id="L62">		return RegexConcat.build(CommandHSpace.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L63">		return RegexConcat.build(CommandHSpace.class.getName(), RegexLeaf.start(), //</span>
 				new RegexLeaf(&quot;\\|\\|&quot;), //
 				new RegexLeaf(1, &quot;VALUE&quot;, &quot;(\\d+)?&quot;), //
-<span class="fc" id="L65">				new RegexLeaf(&quot;\\|+&quot;), RegexLeaf.end()); //</span>
+<span class="fc" id="L66">				new RegexLeaf(&quot;\\|+&quot;), RegexLeaf.end()); //</span>
 	}
 
 	@Override
 	@Explain
 	protected String explainArg(LineLocation location, RegexResult arg) {
-<span class="nc" id="L71">		final StringBuilder sb = new StringBuilder();</span>
+<span class="nc" id="L72">		final StringBuilder sb = new StringBuilder();</span>
 
 		// '|||' inserts extra vertical spacing between events; '||45||' gives
 		// the size in pixels (the default is 25, see SequenceDiagram.hspace).
-<span class="nc" id="L75">		sb.append(&quot;Inserting extra vertical spacing&quot;);</span>
+<span class="nc" id="L76">		sb.append(&quot;Inserting extra vertical spacing&quot;);</span>
 
-<span class="nc" id="L77">		final String value = arg.get(&quot;VALUE&quot;, 0);</span>
-<span class="nc bnc" id="L78" title="All 2 branches missed.">		if (StringUtils.isNotEmpty(value))</span>
-<span class="nc" id="L79">			sb.append(&quot; of &quot;).append(value).append(&quot; pixels&quot;);</span>
+<span class="nc" id="L78">		final String value = arg.get(&quot;VALUE&quot;, 0);</span>
+<span class="nc bnc" id="L79" title="All 2 branches missed.">		if (StringUtils.isNotEmpty(value))</span>
+<span class="nc" id="L80">			sb.append(&quot; of &quot;).append(value).append(&quot; pixels&quot;);</span>
 
-<span class="nc" id="L81">		return sb.toString();</span>
+<span class="nc" id="L82">		return sb.toString();</span>
 	}
 
 	@Override
 	protected CommandExecutionResult executeArg(SequenceDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
-<span class="nc" id="L87">		final String size = arg.get(&quot;VALUE&quot;, 0);</span>
-<span class="nc bnc" id="L88" title="All 2 branches missed.">		if (StringUtils.isNotEmpty(size)) {</span>
-<span class="nc" id="L89">			diagram.hspace(Integer.parseInt(size));</span>
-		} else {
-<span class="nc" id="L91">			diagram.hspace();</span>
+<span class="nc" id="L88">		final String size = arg.get(&quot;VALUE&quot;, 0);</span>
+<span class="nc bnc" id="L89" title="All 2 branches missed.">		if (StringUtils.isNotEmpty(size)) {</span>
+<span class="nc" id="L90">			final Integer value = NumberParser.parseIntOrNull(size);</span>
+<span class="nc bnc" id="L91" title="All 2 branches missed.">			if (value == null)</span>
+<span class="nc" id="L92">				return CommandExecutionResult.error(&quot;Invalid number \&quot;&quot; + size + &quot;\&quot;&quot;);</span>
+<span class="nc" id="L93">			diagram.hspace(value);</span>
+<span class="nc" id="L94">		} else {</span>
+<span class="nc" id="L95">			diagram.hspace();</span>
 		}
-<span class="nc" id="L93">		return CommandExecutionResult.ok();</span>
+<span class="nc" id="L97">		return CommandExecutionResult.ok();</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L98">		return FIRST_TOKENS;</span>
+<span class="fc" id="L102">		return FIRST_TOKENS;</span>
 	}
 
 }

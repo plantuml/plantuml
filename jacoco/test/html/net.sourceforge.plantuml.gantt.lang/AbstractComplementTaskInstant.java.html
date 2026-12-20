@@ -43,44 +43,51 @@ import net.sourceforge.plantuml.gantt.GanttDiagram;
 import net.sourceforge.plantuml.gantt.core.Moment;
 import net.sourceforge.plantuml.gantt.core.TaskAttribute;
 import net.sourceforge.plantuml.gantt.core.TaskInstant;
+import net.sourceforge.plantuml.utils.NumberParser;
 
-<span class="fc" id="L47">abstract class AbstractComplementTaskInstant implements Something&lt;GanttDiagram&gt; {</span>
+<span class="fc" id="L48">abstract class AbstractComplementTaskInstant implements Something&lt;GanttDiagram&gt; {</span>
 
 	final public Failable&lt;TaskInstant&gt; getComplementTaskInstant(GanttDiagram gantt, CaptureLookup arg) {
-<span class="fc" id="L50">		final String code = arg.findFirstValueByKey(&quot;COMPLEMENT_CODE_OTHER&quot;);</span>
-<span class="fc" id="L51">		final String startOrEnd = arg.findFirstValueByKey(&quot;COMPLEMENT_START_OR_END&quot;);</span>
+<span class="fc" id="L51">		final String code = arg.findFirstValueByKey(&quot;COMPLEMENT_CODE_OTHER&quot;);</span>
+<span class="fc" id="L52">		final String startOrEnd = arg.findFirstValueByKey(&quot;COMPLEMENT_START_OR_END&quot;);</span>
 
-<span class="fc" id="L53">		final Moment task = gantt.getExistingMoment(code);</span>
-<span class="pc bpc" id="L54" title="1 of 2 branches missed.">		if (task == null)</span>
-<span class="nc" id="L55">			return Failable.error(&quot;No such task &quot; + code);</span>
+<span class="fc" id="L54">		final Moment task = gantt.getExistingMoment(code);</span>
+<span class="pc bpc" id="L55" title="1 of 2 branches missed.">		if (task == null)</span>
+<span class="nc" id="L56">			return Failable.error(&quot;No such task &quot; + code);</span>
 
-<span class="fc" id="L57">		TaskInstant result = new TaskInstant(task, TaskAttribute.fromString(startOrEnd));</span>
-<span class="fc" id="L58">		final String nb1 = arg.findFirstValueByKey(&quot;COMPLEMENT_NB1&quot;);</span>
-<span class="fc bfc" id="L59" title="All 2 branches covered.">		if (nb1 != null) {</span>
-<span class="pc bpc" id="L60" title="1 of 2 branches missed.">			final int factor1 = arg.findFirstValueByKey(&quot;COMPLEMENT_DAY_OR_WEEK1&quot;).startsWith(&quot;w&quot;) ? gantt.daysInWeek() : 1;</span>
-<span class="fc" id="L61">			final int days1 = Integer.parseInt(nb1) * factor1;</span>
+<span class="fc" id="L58">		TaskInstant result = new TaskInstant(task, TaskAttribute.fromString(startOrEnd));</span>
+<span class="fc" id="L59">		final String nb1 = arg.findFirstValueByKey(&quot;COMPLEMENT_NB1&quot;);</span>
+<span class="fc bfc" id="L60" title="All 2 branches covered.">		if (nb1 != null) {</span>
+<span class="pc bpc" id="L61" title="1 of 2 branches missed.">			final int factor1 = arg.findFirstValueByKey(&quot;COMPLEMENT_DAY_OR_WEEK1&quot;).startsWith(&quot;w&quot;) ? gantt.daysInWeek() : 1;</span>
+<span class="fc" id="L62">			final Integer value1 = NumberParser.parseIntOrNull(nb1);</span>
+<span class="pc bpc" id="L63" title="1 of 2 branches missed.">			if (value1 == null)</span>
+<span class="nc" id="L64">				return Failable.error(&quot;Invalid number \&quot;&quot; + nb1 + &quot;\&quot;&quot;);</span>
+<span class="fc" id="L65">			final int days1 = value1 * factor1;</span>
 
-<span class="fc" id="L63">			final String nb2 = arg.findFirstValueByKey(&quot;COMPLEMENT_NB2&quot;);</span>
-<span class="fc" id="L64">			int days2 = 0;</span>
-<span class="pc bpc" id="L65" title="1 of 2 branches missed.">			if (nb2 != null) {</span>
-<span class="nc bnc" id="L66" title="All 2 branches missed.">				final int factor2 = arg.findFirstValueByKey(&quot;COMPLEMENT_DAY_OR_WEEK2&quot;).startsWith(&quot;w&quot;) ? gantt.daysInWeek()</span>
-<span class="nc" id="L67">						: 1;</span>
-<span class="nc" id="L68">				days2 = Integer.parseInt(nb2) * factor2;</span>
+<span class="fc" id="L67">			final String nb2 = arg.findFirstValueByKey(&quot;COMPLEMENT_NB2&quot;);</span>
+<span class="fc" id="L68">			int days2 = 0;</span>
+<span class="pc bpc" id="L69" title="1 of 2 branches missed.">			if (nb2 != null) {</span>
+<span class="nc bnc" id="L70" title="All 2 branches missed.">				final int factor2 = arg.findFirstValueByKey(&quot;COMPLEMENT_DAY_OR_WEEK2&quot;).startsWith(&quot;w&quot;) ? gantt.daysInWeek()</span>
+<span class="nc" id="L71">						: 1;</span>
+<span class="nc" id="L72">				final Integer value2 = NumberParser.parseIntOrNull(nb2);</span>
+<span class="nc bnc" id="L73" title="All 2 branches missed.">				if (value2 == null)</span>
+<span class="nc" id="L74">					return Failable.error(&quot;Invalid number \&quot;&quot; + nb2 + &quot;\&quot;&quot;);</span>
+<span class="nc" id="L75">				days2 = value2 * factor2;</span>
 			}
 
-<span class="fc" id="L71">			int delta = days1 + days2;</span>
-<span class="fc bfc" id="L72" title="All 2 branches covered.">			if (&quot;before&quot;.equalsIgnoreCase(arg.findFirstValueByKey(&quot;COMPLEMENT_BEFORE_OR_AFTER&quot;)))</span>
-<span class="fc" id="L73">				delta = -delta;</span>
+<span class="fc" id="L78">			int delta = days1 + days2;</span>
+<span class="fc bfc" id="L79" title="All 2 branches covered.">			if (&quot;before&quot;.equalsIgnoreCase(arg.findFirstValueByKey(&quot;COMPLEMENT_BEFORE_OR_AFTER&quot;)))</span>
+<span class="fc" id="L80">				delta = -delta;</span>
 
-<span class="fc bfc" id="L75" title="All 2 branches covered.">			final boolean working = arg.findFirstValueByKey(&quot;COMPLEMENT_WORKING1&quot;) != null</span>
-<span class="pc bpc" id="L76" title="1 of 2 branches missed.">					|| arg.findFirstValueByKey(&quot;COMPLEMENT_WORKING2&quot;) != null;</span>
+<span class="fc bfc" id="L82" title="All 2 branches covered.">			final boolean working = arg.findFirstValueByKey(&quot;COMPLEMENT_WORKING1&quot;) != null</span>
+<span class="pc bpc" id="L83" title="1 of 2 branches missed.">					|| arg.findFirstValueByKey(&quot;COMPLEMENT_WORKING2&quot;) != null;</span>
 
-<span class="fc bfc" id="L78" title="All 2 branches covered.">			final GanttConstraintMode mode = working ? GanttConstraintMode.DO_NOT_COUNT_CLOSE_DAY</span>
-<span class="fc" id="L79">					: GanttConstraintMode.IGNORE_CALENDAR;</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">			final GanttConstraintMode mode = working ? GanttConstraintMode.DO_NOT_COUNT_CLOSE_DAY</span>
+<span class="fc" id="L86">					: GanttConstraintMode.IGNORE_CALENDAR;</span>
 
-<span class="fc" id="L81">			result = result.withDelta(delta, mode, gantt.getDefaultPlan());</span>
+<span class="fc" id="L88">			result = result.withDelta(delta, mode, gantt.getDefaultPlan());</span>
 		}
-<span class="fc" id="L83">		return Failable.ok(result);</span>
+<span class="fc" id="L90">		return Failable.ok(result);</span>
 	}
 
 }

@@ -44,12 +44,13 @@ import com.plantuml.ubrex.builder.UBrexPart;
 import net.sourceforge.plantuml.gantt.Completion;
 import net.sourceforge.plantuml.gantt.Failable;
 import net.sourceforge.plantuml.gantt.GanttDiagram;
+import net.sourceforge.plantuml.utils.NumberParser;
 
-<span class="fc" id="L48">public class ComplementCompleted implements Something&lt;GanttDiagram&gt; {</span>
+<span class="fc" id="L49">public class ComplementCompleted implements Something&lt;GanttDiagram&gt; {</span>
 
 	@Override
 	public UBrexPart toUnicodeBracketedExpressionComplement() {
-<span class="nc" id="L52">		return UBrexConcat.build(//</span>
+<span class="nc" id="L53">		return UBrexConcat.build(//</span>
 				new UBrexNamed(&quot;COMPLEMENT&quot;, new UBrexLeaf(&quot;〇+〴d&quot;)), //
 				new UBrexLeaf(&quot;〇+〴W complete〇?d&quot;)) //
 		;
@@ -57,8 +58,11 @@ import net.sourceforge.plantuml.gantt.GanttDiagram;
 
 	@Override
 	public Failable&lt;Completion&gt; getMe(GanttDiagram diagram, CaptureLookup arg) {
-<span class="nc" id="L60">		final String value = arg.findFirstValueByKey(&quot;COMPLEMENT&quot;);</span>
-<span class="nc" id="L61">		return Failable.ok(new Completion(Integer.parseInt(value)));</span>
+<span class="nc" id="L61">		final String value = arg.findFirstValueByKey(&quot;COMPLEMENT&quot;);</span>
+<span class="nc" id="L62">		final Integer completion = NumberParser.parseIntOrNull(value);</span>
+<span class="nc bnc" id="L63" title="All 2 branches missed.">		if (completion == null)</span>
+<span class="nc" id="L64">			return Failable.error(&quot;Invalid number \&quot;&quot; + value + &quot;\&quot;&quot;);</span>
+<span class="nc" id="L65">		return Failable.ok(new Completion(completion));</span>
 	}
 
 }

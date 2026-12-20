@@ -148,12 +148,12 @@ final class ChartDataItems {
 
 <span class="fc" id="L149">		item = unquote(item).trim();</span>
 <span class="fc" id="L150">		Double value = null;</span>
-<span class="fc bfc" id="L151" title="All 2 branches covered.">		if (item.isEmpty() == false)</span>
-			try {
-<span class="fc" id="L153">				value = ChartNumber.parse(item);</span>
-<span class="fc" id="L154">			} catch (NumberFormatException e) {</span>
-<span class="fc" id="L155">				return &quot;Invalid number \&quot;&quot; + item + &quot;\&quot;&quot;;</span>
-<span class="fc" id="L156">			}</span>
+<span class="fc bfc" id="L151" title="All 2 branches covered.">		if (item.isEmpty() == false) {</span>
+<span class="fc" id="L152">			final double parsed = ChartNumber.parse(item);</span>
+<span class="fc bfc" id="L153" title="All 2 branches covered.">			if (Double.isNaN(parsed))</span>
+<span class="fc" id="L154">				return &quot;Invalid number \&quot;&quot; + item + &quot;\&quot;&quot;;</span>
+<span class="fc" id="L155">			value = parsed;</span>
+		}
 
 <span class="fc" id="L158">		keys.add(key);</span>
 <span class="fc" id="L159">		values.add(value);</span>
