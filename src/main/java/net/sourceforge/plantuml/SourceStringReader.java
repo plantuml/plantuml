@@ -55,6 +55,7 @@ import net.sourceforge.plantuml.error.PSystemError;
 import net.sourceforge.plantuml.error.PSystemUnsupported;
 import net.sourceforge.plantuml.klimt.shape.GraphicStrings;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
+import net.sourceforge.plantuml.nio.FileLoader;
 import net.sourceforge.plantuml.preproc.Defines;
 import net.sourceforge.plantuml.security.SFile;
 import net.sourceforge.plantuml.text.StringLocated;
@@ -101,9 +102,27 @@ public class SourceStringReader {
 
 	public SourceStringReader(Defines defines, String source, Charset charset, List<String> config,
 			SFile newCurrentDir) {
+		this(defines, source, charset, config, newCurrentDir, null);
+	}
+
+	/**
+	 * Reads diagrams whose local text files are delivered by the host instead
+	 * of read from the file system: the files of <code>!include</code>,
+	 * <code>!includesub</code>, <code>!theme</code> and
+	 * <code>&lt;style file=...&gt;</code>, among others (see {@link FileLoader}).
+	 *
+	 * @param newCurrentDir the folder relative names are resolved against when
+	 *                      no loader is given, or where the engine reads the
+	 *                      files that a loader leaves to it (archives given to
+	 *                      <code>!import</code>)
+	 * @param fileLoader    the host's loader, or <code>null</code> to read the
+	 *                      files from the file system
+	 */
+	public SourceStringReader(Defines defines, String source, Charset charset, List<String> config,
+			SFile newCurrentDir, FileLoader fileLoader) {
 		try {
 			final BlockUmlBuilder builder = new BlockUmlBuilder(config, charset, defines, new StringReader(source),
-					newCurrentDir, "string");
+					newCurrentDir, "string", fileLoader);
 			this.blocks = builder.getBlockUmls();
 			this.unclosedDiagramType = builder.getUnclosedDiagramType();
 		} catch (IOException e) {

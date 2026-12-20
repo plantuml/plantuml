@@ -49,6 +49,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import net.sourceforge.plantuml.nio.FileLoader;
 import net.sourceforge.plantuml.nio.PathSystem;
 import net.sourceforge.plantuml.preproc.Defines;
 import net.sourceforge.plantuml.preproc.ReadLineNumbered;
@@ -91,11 +92,21 @@ public final class BlockUmlBuilder implements DefinitionsContainer {
 
 	public BlockUmlBuilder(List<String> config, Charset charset, Defines defines, Reader readerInit,
 			SFile newCurrentDir, String desc) throws IOException {
+		this(config, charset, defines, readerInit, newCurrentDir, desc, null);
+	}
+
+	/**
+	 * @param fileLoader the host's loader for the local files the diagrams name,
+	 *                   or <code>null</code> to read them from the file system
+	 *                   (see {@link FileLoader})
+	 */
+	public BlockUmlBuilder(List<String> config, Charset charset, Defines defines, Reader readerInit,
+			SFile newCurrentDir, String desc, FileLoader fileLoader) throws IOException {
 
 		this.charset = requireNonNull(charset);
 		final UncommentReadLine reader = new UncommentReadLine(ReadLineReader.create(readerInit, desc));
 		// this.importedFiles = ImportedFiles.createImportedFiles(new AParentFolderRegular(newCurrentDir));
-		this.pathSystem = PathSystem.fetch().changeCurrentDirectory(newCurrentDir);
+		this.pathSystem = PathSystem.fetch().changeCurrentDirectory(newCurrentDir).withFileLoader(fileLoader);
 
 		try (ReadLineNumbered includer = new Preprocessor(config, reader)) {
 			StringLocated s = null;

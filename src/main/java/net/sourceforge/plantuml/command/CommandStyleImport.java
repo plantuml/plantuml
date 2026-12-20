@@ -37,6 +37,8 @@ package net.sourceforge.plantuml.command;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.Reader;
+import java.io.StringReader;
 import java.net.MalformedURLException;
 import java.util.Arrays;
 import java.util.Collection;
@@ -44,6 +46,8 @@ import java.util.Collection;
 import net.sourceforge.plantuml.FileSystem;
 import net.sourceforge.plantuml.TitledDiagram;
 import net.sourceforge.plantuml.annotation.Explain;
+import net.sourceforge.plantuml.nio.LoadedFile;
+import net.sourceforge.plantuml.nio.PathSystem;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
@@ -110,8 +114,12 @@ public class CommandStyleImport extends SingleLineCommand2<TitledDiagram> {
 						lines = BlocLines.load(remoteInputStream, location);
 				}
 			} else {
-				final SFile styleFile = FileSystem.getInstance().getFile(path);
-				if (styleFile.exists()) {
+				final PathSystem pathSystem = diagram.getSkinParam().getPathSystem();
+				final Reader hostReader = pathSystem.hasFileLoader() ? openFromHost(pathSystem, path) : null;
+				final SFile styleFile = pathSystem.hasFileLoader() ? null : FileSystem.getInstance().getFile(path);
+				if (hostReader != null) {
+					lines = BlocLines.load(hostReader, location);
+				} else if (styleFile != null && styleFile.exists()) {
 					lines = BlocLines.load(styleFile, location);
 				} else {
 					final InputStream internalIs = StyleLoader.class.getResourceAsStream("/skin/" + path);
@@ -134,6 +142,15 @@ public class CommandStyleImport extends SingleLineCommand2<TitledDiagram> {
 			return CommandExecutionResult.error("Cannot read: " + path);
 		}
 		return CommandExecutionResult.ok();
+	}
+
+	// A host that delivers the local files of the diagram is asked first, as for
+	// an include; the internal '/skin/' resources stay the fallback. The name is
+	// handed over as it is written, against the diagram: a style file has never
+	// been looked up in the standard library or in an archive given to !import.
+	private static Reader openFromHost(PathSystem pathSystem, String path) throws IOException {
+		final LoadedFile file = pathSystem.loadFromFileLoader(path, null, PathSystem.KIND_STYLE);
+		return file == null ? null : new StringReader(file.getText());
 	}
 
 	@Override

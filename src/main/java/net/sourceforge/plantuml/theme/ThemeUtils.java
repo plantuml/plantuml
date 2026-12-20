@@ -42,6 +42,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.io.UnsupportedEncodingException;
+import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -240,12 +241,13 @@ public class ThemeUtils {
 		if (file == null)
 			return null;
 
-		final InputStream is = file.newInputStream();
-		if (is == null)
+		// The default charset, as ever, for a file; a delivered text is not decoded
+		final Reader reader = file.getReader(Charset.defaultCharset());
+		if (reader == null)
 			return null;
 
 		final String description = name + " from " + from;
-		return new Theme(ReadLineReader.create(new InputStreamReader(is), description));
+		return new Theme(ReadLineReader.create(reader, description));
 	}
 
 	public static List<String> getAllThemeNames() throws IOException {

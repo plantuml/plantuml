@@ -48,6 +48,7 @@ public interface InputFile {
 	NFolder getParentFolder() throws IOException;
 
 	public default Reader getReader(Charset charset) throws IOException {
-		return new InputStreamReader(newInputStream(), charset);
+		final InputStream is = newInputStream();
+		return is == null ? null : new InputStreamReader(is, charset);
 	}
 }

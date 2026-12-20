@@ -194,7 +194,8 @@ public class PSystemBuilder {
 	final public List<Explanation> explain(PathSystem pathSystem, List<StringLocated> source,
 			List<StringLocated> rawSource, Previous previous, PreprocessingArtifact preprocessing) {
 		final Collection<DiagramType> types = DiagramType.findStartTypes(source.get(0).getString());
-		final UmlSource umlSource = UmlSource.createWithRaw(source, types.contains(DiagramType.SEQUENCE), rawSource);
+		final UmlSource umlSource = UmlSource.createWithRaw(source, types.contains(DiagramType.SEQUENCE), rawSource,
+				pathSystem.getFileLoader());
 
 		umlSource.patchBase64();
 
@@ -224,7 +225,7 @@ public class PSystemBuilder {
 		try {
 			final Collection<DiagramType> types = DiagramType.findStartTypes(source.get(0).getString());
 			final UmlSource umlSource = UmlSource.createWithRaw(source, types.contains(DiagramType.SEQUENCE),
-					rawSource);
+					rawSource, pathSystem.getFileLoader());
 
 			umlSource.patchBase64();
 
