@@ -249,7 +249,7 @@ public class GroupingTile extends AbstractTile {
 	}
 
 	protected Component getComponent(StringBounder stringBounder) {
-<span class="fc" id="L252">		final Component comp = skin.createComponent(start.getUsedStyles(), ComponentType.GROUPING_HEADER_TEOZ, null,</span>
+<span class="fc" id="L252">		final Component comp = skin.createComponent(start.getUsedStyles(), ComponentType.GROUPING_HEADER, null,</span>
 				skinParam, display);
 <span class="fc" id="L254">		return comp;</span>
 	}
@@ -935,7 +935,7 @@ public class GroupingTile extends AbstractTile {
 	}
 
 	// ASCII counterpart of drawU(): delegate the frame box + title to an
-	// AGroupFrame — the AsciiBlock counterpart of the pixel GROUPING_HEADER_TEOZ
+	// AGroupFrame — the AsciiBlock counterpart of the pixel GROUPING_HEADER
 	// Component that drawU() obtains from the skin and delegates to —
 	// positioned at the frame's absolute left column, then
 	// draw each child inside, stacked, exactly like drawU() translates each

@@ -76,12 +76,10 @@ loadScripts(document, 'script');</script>
  Sequence Diagram</a>.
 
  <p>
- There are <a href="https://plantuml.com/teoz" target="_top">2 architectures</a>:
- <ol>
- <li><a href="puma/package-summary.html"><code>net.sourceforge.plantuml.sequencediagram.puma</code></a> <i>(the current)</i></li>
- <li><a href="teoz/package-summary.html"><code>net.sourceforge.plantuml.sequencediagram.teoz</code></a> <i>(the new)<br/>
- Can be activated using <code>!pragma teoz true</code></i></li>
- </ol>
+ Sequence diagrams are laid out by a single engine,
+ <a href="teoz/package-summary.html"><code>net.sourceforge.plantuml.sequencediagram.teoz</code></a>, which is the default
+ and the only one. <code>!pragma teoz true</code> is still accepted for
+ backward compatibility, but it has no effect.
  </p></div>
 </section>
 <section class="summary">
@@ -100,10 +98,8 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><a href="graphic/package-summary.html">net.sourceforge.plantuml.sequencediagram.graphic</a></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><a href="puma/package-summary.html">net.sourceforge.plantuml.sequencediagram.puma</a></div>
+<div class="col-first odd-row-color"><a href="teoz/package-summary.html">net.sourceforge.plantuml.sequencediagram.teoz</a></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><a href="teoz/package-summary.html">net.sourceforge.plantuml.sequencediagram.teoz</a></div>
-<div class="col-last even-row-color">&nbsp;</div>
 </div>
 </div>
 </li>
@@ -143,10 +139,6 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color class-summary class-summary-tab3"><a href="GroupingType.html" title="enum class in net.sourceforge.plantuml.sequencediagram">GroupingType</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab3">&nbsp;</div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="HSpace.html" title="class in net.sourceforge.plantuml.sequencediagram">HSpace</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">&nbsp;</div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="InGroupable.html" title="interface in net.sourceforge.plantuml.sequencediagram">InGroupable</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">&nbsp;</div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="InGroupableList.html" title="class in net.sourceforge.plantuml.sequencediagram">InGroupableList</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">&nbsp;</div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="LifeEvent.html" title="class in net.sourceforge.plantuml.sequencediagram">LifeEvent</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">&nbsp;</div>

@@ -95,7 +95,7 @@ public class ElseTile extends AbstractTile {
 <span class="fc" id="L95">				anElse.getBackColorGeneral());</span>
 
 <span class="fc" id="L97">		final Display display = Display.create(anElse.getComment());</span>
-<span class="fc" id="L98">		final Component comp = skin.createComponent(anElse.getUsedStyles(), ComponentType.GROUPING_ELSE_TEOZ, null, tmp,</span>
+<span class="fc" id="L98">		final Component comp = skin.createComponent(anElse.getUsedStyles(), ComponentType.GROUPING_ELSE, null, tmp,</span>
 				display);
 <span class="fc" id="L100">		return comp;</span>
 	}
@@ -166,7 +166,7 @@ public class ElseTile extends AbstractTile {
 	// stacked body. Its full-width dashed separator is drawn by the parent
 	// GroupingTile (only the parent knows the frame's column span), via an
 	// AElseSeparator — exactly like the pixel drawAllElses() draws the
-	// GROUPING_ELSE_TEOZ component while ElseTile.drawU() itself is a no-op on
+	// GROUPING_ELSE component while ElseTile.drawU() itself is a no-op on
 	// the live path. This tile owns only its row height (below) and its label.
 
 	@Override

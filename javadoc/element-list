@@ -189,7 +189,6 @@ net.sourceforge.plantuml.security.authentication.token
 net.sourceforge.plantuml.sequencediagram
 net.sourceforge.plantuml.sequencediagram.command
 net.sourceforge.plantuml.sequencediagram.graphic
-net.sourceforge.plantuml.sequencediagram.puma
 net.sourceforge.plantuml.sequencediagram.teoz
 net.sourceforge.plantuml.skin
 net.sourceforge.plantuml.skin.rose

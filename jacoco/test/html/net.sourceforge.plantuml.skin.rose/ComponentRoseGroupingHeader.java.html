@@ -35,14 +35,11 @@
  */
 package net.sourceforge.plantuml.skin.rose;
 
-import java.util.Objects;
-
 import net.sourceforge.plantuml.klimt.Fashion;
 import net.sourceforge.plantuml.klimt.LineBreakStrategy;
 import net.sourceforge.plantuml.klimt.UPath;
 import net.sourceforge.plantuml.klimt.UStroke;
 import net.sourceforge.plantuml.klimt.UTranslate;
-import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColors;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
@@ -61,128 +58,124 @@ import net.sourceforge.plantuml.style.Style;
 
 public class ComponentRoseGroupingHeader extends AbstractTextualComponent {
 
-<span class="fc" id="L64">	private final int cornersize = 10;</span>
-<span class="fc" id="L65">	private final int commentMargin = 0; // 8;</span>
+<span class="fc" id="L61">	private final int cornersize = 10;</span>
+<span class="fc" id="L62">	private final int commentMargin = 0; // 8;</span>
 
 	private final TextBlock commentTextBlock;
 
-	private final HColor background;
 	private final Fashion symbolContext;
 	private final Fashion symbolContextCorner;
 	private final double roundCorner;
 
-	public ComponentRoseGroupingHeader(boolean teoz, Style style, Style styleHeader, Display strings,
-			ISkinParam skinParam) {
-<span class="fc" id="L76">		super(styleHeader, LineBreakStrategy.NONE, ClockwiseTopRightBottomLeft.topRightBottomLeft(1, 30, 1, 15),</span>
-<span class="fc" id="L77">				skinParam, strings.get(0));</span>
+	public ComponentRoseGroupingHeader(Style style, Style styleHeader, Display strings, ISkinParam skinParam) {
+<span class="fc" id="L71">		super(styleHeader, LineBreakStrategy.NONE, ClockwiseTopRightBottomLeft.topRightBottomLeft(1, 30, 1, 15),</span>
+<span class="fc" id="L72">				skinParam, strings.get(0));</span>
 
-<span class="fc" id="L79">		this.roundCorner = style.value(PName.RoundCorner).asInt();</span>
-<span class="pc bpc" id="L80" title="1 of 2 branches missed.">		this.background = teoz ? HColors.transparent() : style.value(PName.BackGroundColor).asColor(getIHtmlColorSet());</span>
-<span class="fc" id="L81">		this.symbolContext = style.getSymbolContext(getIHtmlColorSet());</span>
-<span class="fc" id="L82">		this.symbolContextCorner = styleHeader.getSymbolContext(getIHtmlColorSet());</span>
+<span class="fc" id="L74">		this.roundCorner = style.value(PName.RoundCorner).asInt();</span>
+<span class="fc" id="L75">		this.symbolContext = style.getSymbolContext(getIHtmlColorSet());</span>
+<span class="fc" id="L76">		this.symbolContextCorner = styleHeader.getSymbolContext(getIHtmlColorSet());</span>
 
-<span class="fc" id="L84">		final FontConfiguration smallFont2 = style.getFontConfiguration(getIHtmlColorSet());</span>
+<span class="fc" id="L78">		final FontConfiguration smallFont2 = style.getFontConfiguration(getIHtmlColorSet());</span>
 
-<span class="fc bfc" id="L86" title="All 4 branches covered.">		if (strings.size() == 1 || strings.get(1) == null) {</span>
-<span class="fc" id="L87">			this.commentTextBlock = null;</span>
+<span class="fc bfc" id="L80" title="All 4 branches covered.">		if (strings.size() == 1 || strings.get(1) == null) {</span>
+<span class="fc" id="L81">			this.commentTextBlock = null;</span>
 		} else {
-<span class="fc" id="L89">			final Display display = Display.getWithNewlines(skinParam.getPragma(), &quot;[&quot; + strings.get(1) + &quot;]&quot;);</span>
-<span class="fc" id="L90">			this.commentTextBlock = display.create(smallFont2, HorizontalAlignment.LEFT, skinParam);</span>
+<span class="fc" id="L83">			final Display display = Display.getWithNewlines(skinParam.getPragma(), &quot;[&quot; + strings.get(1) + &quot;]&quot;);</span>
+<span class="fc" id="L84">			this.commentTextBlock = display.create(smallFont2, HorizontalAlignment.LEFT, skinParam);</span>
 		}
-<span class="fc" id="L92">		Objects.requireNonNull(this.background);</span>
-<span class="fc" id="L93">	}</span>
+<span class="fc" id="L86">	}</span>
 
 	private double getSuppHeightForComment(StringBounder stringBounder) {
-<span class="fc bfc" id="L96" title="All 2 branches covered.">		if (commentTextBlock == null)</span>
-<span class="fc" id="L97">			return 0;</span>
+<span class="fc bfc" id="L89" title="All 2 branches covered.">		if (commentTextBlock == null)</span>
+<span class="fc" id="L90">			return 0;</span>
 
-<span class="fc" id="L99">		final double height = commentTextBlock.calculateDimension(stringBounder).getHeight();</span>
-<span class="fc bfc" id="L100" title="All 2 branches covered.">		if (height &gt; 15)</span>
-<span class="fc" id="L101">			return height - 15;</span>
+<span class="fc" id="L92">		final double height = commentTextBlock.calculateDimension(stringBounder).getHeight();</span>
+<span class="fc bfc" id="L93" title="All 2 branches covered.">		if (height &gt; 15)</span>
+<span class="fc" id="L94">			return height - 15;</span>
 
-<span class="fc" id="L103">		return 0;</span>
+<span class="fc" id="L96">		return 0;</span>
 
 	}
 
 	@Override
 	final public double getPreferredWidth(StringBounder stringBounder) {
 		final double sup;
-<span class="fc bfc" id="L110" title="All 2 branches covered.">		if (commentTextBlock == null) {</span>
-<span class="fc" id="L111">			sup = commentMargin * 2;</span>
+<span class="fc bfc" id="L103" title="All 2 branches covered.">		if (commentTextBlock == null) {</span>
+<span class="fc" id="L104">			sup = commentMargin * 2;</span>
 		} else {
-<span class="fc" id="L113">			final XDimension2D size = commentTextBlock.calculateDimension(stringBounder);</span>
-<span class="fc" id="L114">			sup = getOldPaddingX1() + commentMargin + size.getWidth();</span>
+<span class="fc" id="L106">			final XDimension2D size = commentTextBlock.calculateDimension(stringBounder);</span>
+<span class="fc" id="L107">			sup = getOldPaddingX1() + commentMargin + size.getWidth();</span>
 
 		}
-<span class="fc" id="L117">		return getTextWidth(stringBounder) + sup;</span>
+<span class="fc" id="L110">		return getTextWidth(stringBounder) + sup;</span>
 	}
 
 	@Override
 	final public double getPreferredHeight(StringBounder stringBounder) {
-<span class="fc" id="L122">		return getTextHeight(stringBounder) + 2 * getPaddingY() + getSuppHeightForComment(stringBounder);</span>
+<span class="fc" id="L115">		return getTextHeight(stringBounder) + 2 * getPaddingY() + getSuppHeightForComment(stringBounder);</span>
 	}
 
 	@Override
 	protected void drawBackgroundInternalU(UGraphic ug, Area area) {
-<span class="fc" id="L127">		final XDimension2D dimensionToUse = area.getDimensionToUse();</span>
-<span class="fc" id="L128">		ug = symbolContext.applyStroke(ug).apply(symbolContext.getForeColor());</span>
-<span class="fc" id="L129">		final URectangle rect = URectangle.build(dimensionToUse.getWidth(), dimensionToUse.getHeight())</span>
-<span class="fc" id="L130">				.rounded(roundCorner);</span>
-<span class="fc" id="L131">		rect.setDeltaShadow(symbolContext.getDeltaShadow());</span>
-<span class="fc" id="L132">		ug.apply(background.bg()).draw(rect);</span>
-<span class="fc" id="L133">	}</span>
+<span class="fc" id="L120">		final XDimension2D dimensionToUse = area.getDimensionToUse();</span>
+<span class="fc" id="L121">		ug = symbolContext.applyStroke(ug).apply(symbolContext.getForeColor());</span>
+<span class="fc" id="L122">		final URectangle rect = URectangle.build(dimensionToUse.getWidth(), dimensionToUse.getHeight())</span>
+<span class="fc" id="L123">				.rounded(roundCorner);</span>
+<span class="fc" id="L124">		rect.setDeltaShadow(symbolContext.getDeltaShadow());</span>
+<span class="fc" id="L125">		ug.apply(HColors.transparent().bg()).draw(rect);</span>
+<span class="fc" id="L126">	}</span>
 
 	@Override
 	protected void drawInternalU(UGraphic ug, Area area) {
-<span class="fc" id="L137">		final XDimension2D dimensionToUse = area.getDimensionToUse();</span>
-<span class="fc" id="L138">		final StringBounder stringBounder = ug.getStringBounder();</span>
-<span class="fc" id="L139">		final double textWidth = getTextWidth(stringBounder);</span>
-<span class="fc" id="L140">		final double textHeight = getTextHeight(stringBounder);</span>
+<span class="fc" id="L130">		final XDimension2D dimensionToUse = area.getDimensionToUse();</span>
+<span class="fc" id="L131">		final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="fc" id="L132">		final double textWidth = getTextWidth(stringBounder);</span>
+<span class="fc" id="L133">		final double textHeight = getTextHeight(stringBounder);</span>
 
-<span class="fc" id="L142">		symbolContextCorner.apply(ug).draw(getCorner(textWidth, textHeight));</span>
+<span class="fc" id="L135">		symbolContextCorner.apply(ug).draw(getCorner(textWidth, textHeight));</span>
 
-<span class="fc" id="L144">		ug = symbolContext.applyStroke(ug).apply(symbolContext.getForeColor());</span>
-<span class="fc" id="L145">		final URectangle rect = URectangle.build(dimensionToUse.getWidth(), dimensionToUse.getHeight())</span>
-<span class="fc" id="L146">				.rounded(roundCorner);</span>
-<span class="fc" id="L147">		ug.draw(rect);</span>
+<span class="fc" id="L137">		ug = symbolContext.applyStroke(ug).apply(symbolContext.getForeColor());</span>
+<span class="fc" id="L138">		final URectangle rect = URectangle.build(dimensionToUse.getWidth(), dimensionToUse.getHeight())</span>
+<span class="fc" id="L139">				.rounded(roundCorner);</span>
+<span class="fc" id="L140">		ug.draw(rect);</span>
 
-<span class="fc" id="L149">		ug = ug.apply(UStroke.simple());</span>
+<span class="fc" id="L142">		ug = ug.apply(UStroke.simple());</span>
 
-<span class="fc" id="L151">		getTextBlock().drawU(ug.apply(new UTranslate(getOldPaddingX1(), getOldPaddingY())));</span>
+<span class="fc" id="L144">		getTextBlock().drawU(ug.apply(new UTranslate(getOldPaddingX1(), getOldPaddingY())));</span>
 
-<span class="fc bfc" id="L153" title="All 2 branches covered.">		if (commentTextBlock != null) {</span>
-<span class="fc" id="L154">			final double x1 = getOldPaddingX1() + textWidth;</span>
-<span class="fc" id="L155">			final double y2 = getOldPaddingY() + 1;</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">		if (commentTextBlock != null) {</span>
+<span class="fc" id="L147">			final double x1 = getOldPaddingX1() + textWidth;</span>
+<span class="fc" id="L148">			final double y2 = getOldPaddingY() + 1;</span>
 
-<span class="fc" id="L157">			commentTextBlock.drawU(ug.apply(new UTranslate(x1 + commentMargin, y2)));</span>
+<span class="fc" id="L150">			commentTextBlock.drawU(ug.apply(new UTranslate(x1 + commentMargin, y2)));</span>
 		}
-<span class="fc" id="L159">	}</span>
+<span class="fc" id="L152">	}</span>
 
 	private UPath getCorner(final double width, final double height) {
-<span class="fc" id="L162">		final UPath polygon = UPath.none();</span>
-<span class="pc bpc" id="L163" title="1 of 2 branches missed.">		if (roundCorner == 0) {</span>
-<span class="fc" id="L164">			polygon.moveTo(0, 0);</span>
-<span class="fc" id="L165">			polygon.lineTo(width, 0);</span>
+<span class="fc" id="L155">		final UPath polygon = UPath.none();</span>
+<span class="pc bpc" id="L156" title="1 of 2 branches missed.">		if (roundCorner == 0) {</span>
+<span class="fc" id="L157">			polygon.moveTo(0, 0);</span>
+<span class="fc" id="L158">			polygon.lineTo(width, 0);</span>
 
-<span class="fc" id="L167">			polygon.lineTo(width, height - cornersize);</span>
-<span class="fc" id="L168">			polygon.lineTo(width - cornersize, height);</span>
+<span class="fc" id="L160">			polygon.lineTo(width, height - cornersize);</span>
+<span class="fc" id="L161">			polygon.lineTo(width - cornersize, height);</span>
 
-<span class="fc" id="L170">			polygon.lineTo(0, height);</span>
-<span class="fc" id="L171">			polygon.lineTo(0, 0);</span>
+<span class="fc" id="L163">			polygon.lineTo(0, height);</span>
+<span class="fc" id="L164">			polygon.lineTo(0, 0);</span>
 		} else {
-<span class="nc" id="L173">			polygon.moveTo(roundCorner / 2, 0);</span>
-<span class="nc" id="L174">			polygon.lineTo(width, 0);</span>
+<span class="nc" id="L166">			polygon.moveTo(roundCorner / 2, 0);</span>
+<span class="nc" id="L167">			polygon.lineTo(width, 0);</span>
 
-<span class="nc" id="L176">			polygon.lineTo(width, height - cornersize);</span>
-<span class="nc" id="L177">			polygon.lineTo(width - cornersize, height);</span>
+<span class="nc" id="L169">			polygon.lineTo(width, height - cornersize);</span>
+<span class="nc" id="L170">			polygon.lineTo(width - cornersize, height);</span>
 
-<span class="nc" id="L179">			polygon.lineTo(0, height);</span>
-<span class="nc" id="L180">			polygon.lineTo(0, roundCorner / 2);</span>
+<span class="nc" id="L172">			polygon.lineTo(0, height);</span>
+<span class="nc" id="L173">			polygon.lineTo(0, roundCorner / 2);</span>
 
-<span class="nc" id="L182">			polygon.arcTo(roundCorner / 2, roundCorner / 2, 0, 0, 1, roundCorner / 2, 0);</span>
+<span class="nc" id="L175">			polygon.arcTo(roundCorner / 2, roundCorner / 2, 0, 0, 1, roundCorner / 2, 0);</span>
 
 		}
-<span class="fc" id="L185">		return polygon;</span>
+<span class="fc" id="L178">		return polygon;</span>
 	}
 
 }

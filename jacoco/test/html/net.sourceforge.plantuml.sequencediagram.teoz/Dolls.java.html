@@ -67,7 +67,7 @@ public class Dolls {
 	private void addParticipant(Participant p, ParticipantEnglober englober, TileArguments tileArguments) {
 <span class="fc" id="L68">		Doll already = alls.get(englober);</span>
 <span class="fc bfc" id="L69" title="All 2 branches covered.">		if (already == null) {</span>
-<span class="fc" id="L70">			already = Doll.createTeoz(englober, tileArguments, alls);</span>
+<span class="fc" id="L70">			already = Doll.create(englober, tileArguments, alls);</span>
 <span class="fc" id="L71">			alls.put(englober, already);</span>
 		}
 <span class="fc" id="L73">		already.addParticipant(p);</span>

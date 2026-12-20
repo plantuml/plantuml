@@ -714,23 +714,16 @@ Total Classes: 4
 "net.sourceforge.plantuml.argon2.model" --> "java.util"
 "net.sourceforge.plantuml.argon2.model" --> "net.sourceforge.plantuml.argon2"
 
-class "net.sourceforge.plantuml.asciiart" %lighten("red", 96) {
-Total Classes: 23
+class "net.sourceforge.plantuml.asciiart" %lighten("red", 98) {
+Total Classes: 8
 }
 "net.sourceforge.plantuml.asciiart" --> "java.io"
 "net.sourceforge.plantuml.asciiart" --> "java.lang"
 "net.sourceforge.plantuml.asciiart" --> "java.util"
 "net.sourceforge.plantuml.asciiart" --> "net.sourceforge.plantuml"
-"net.sourceforge.plantuml.asciiart" --> "net.sourceforge.plantuml.klimt.color"
-"net.sourceforge.plantuml.asciiart" --> "net.sourceforge.plantuml.klimt.creole"
-"net.sourceforge.plantuml.asciiart" --> "net.sourceforge.plantuml.klimt.drawing"
-"net.sourceforge.plantuml.asciiart" --> "net.sourceforge.plantuml.klimt.drawing.txt"
 "net.sourceforge.plantuml.asciiart" --> "net.sourceforge.plantuml.klimt.font"
 "net.sourceforge.plantuml.asciiart" --> "net.sourceforge.plantuml.klimt.geom"
 "net.sourceforge.plantuml.asciiart" --> "net.sourceforge.plantuml.sequencediagram"
-"net.sourceforge.plantuml.asciiart" --> "net.sourceforge.plantuml.skin"
-"net.sourceforge.plantuml.asciiart" --> "net.sourceforge.plantuml.skin.rose"
-"net.sourceforge.plantuml.asciiart" --> "net.sourceforge.plantuml.style"
 "net.sourceforge.plantuml.asciiart" --> "net.sourceforge.plantuml.utils"
 
 class "net.sourceforge.plantuml.asciiverse" %lighten("red", 69) {
@@ -2230,7 +2223,7 @@ Total Classes: 11
 "net.sourceforge.plantuml.klimt.drawing.tikz" --> "net.sourceforge.plantuml.url"
 "net.sourceforge.plantuml.klimt.drawing.tikz" --> "net.sourceforge.plantuml.utils"
 
-class "net.sourceforge.plantuml.klimt.drawing.txt" %lighten("red", 87) {
+class "net.sourceforge.plantuml.klimt.drawing.txt" %lighten("red", 93) {
 Total Classes: 1
 }
 "net.sourceforge.plantuml.klimt.drawing.txt" --> "java.io"
@@ -2271,7 +2264,7 @@ Total Classes: 11
 "net.sourceforge.plantuml.klimt.font" --> "net.sourceforge.plantuml.klimt.geom"
 "net.sourceforge.plantuml.klimt.font" --> "net.sourceforge.plantuml.style"
 
-class "net.sourceforge.plantuml.klimt.geom" %lighten("red", 25) {
+class "net.sourceforge.plantuml.klimt.geom" %lighten("red", 26) {
 Total Classes: 35
 }
 "net.sourceforge.plantuml.klimt.geom" --> "java.awt.geom"
@@ -2981,8 +2974,8 @@ Total Classes: 2
 "net.sourceforge.plantuml.security.authentication.token" --> "java.util"
 "net.sourceforge.plantuml.security.authentication.token" --> "net.sourceforge.plantuml.security.authentication"
 
-class "net.sourceforge.plantuml.sequencediagram" %lighten("red", 81) {
-Total Classes: 26
+class "net.sourceforge.plantuml.sequencediagram" %lighten("red", 76) {
+Total Classes: 25
 }
 "net.sourceforge.plantuml.sequencediagram" --> "java.lang"
 "net.sourceforge.plantuml.sequencediagram" --> "java.text"
@@ -2993,7 +2986,6 @@ Total Classes: 26
 "net.sourceforge.plantuml.sequencediagram" --> "net.sourceforge.plantuml.core"
 "net.sourceforge.plantuml.sequencediagram" --> "net.sourceforge.plantuml.klimt.color"
 "net.sourceforge.plantuml.sequencediagram" --> "net.sourceforge.plantuml.klimt.creole"
-"net.sourceforge.plantuml.sequencediagram" --> "net.sourceforge.plantuml.klimt.font"
 "net.sourceforge.plantuml.sequencediagram" --> "net.sourceforge.plantuml.nio"
 "net.sourceforge.plantuml.sequencediagram" --> "net.sourceforge.plantuml.preproc"
 "net.sourceforge.plantuml.sequencediagram" --> "net.sourceforge.plantuml.sequencediagram.command"
@@ -3026,39 +3018,17 @@ Total Classes: 27
 "net.sourceforge.plantuml.sequencediagram.command" --> "net.sourceforge.plantuml.url"
 "net.sourceforge.plantuml.sequencediagram.command" --> "net.sourceforge.plantuml.utils"
 
-class "net.sourceforge.plantuml.sequencediagram.graphic" %lighten("red", 93) {
-Total Classes: 39
+class "net.sourceforge.plantuml.sequencediagram.graphic" %lighten("red", 88) {
+Total Classes: 2
 }
 "net.sourceforge.plantuml.sequencediagram.graphic" --> "java.lang"
 "net.sourceforge.plantuml.sequencediagram.graphic" --> "java.util"
-"net.sourceforge.plantuml.sequencediagram.graphic" --> "java.util.concurrent.atomic"
 "net.sourceforge.plantuml.sequencediagram.graphic" --> "net.sourceforge.plantuml"
 "net.sourceforge.plantuml.sequencediagram.graphic" --> "net.sourceforge.plantuml.asciiverse"
-"net.sourceforge.plantuml.sequencediagram.graphic" --> "net.sourceforge.plantuml.klimt"
-"net.sourceforge.plantuml.sequencediagram.graphic" --> "net.sourceforge.plantuml.klimt.color"
-"net.sourceforge.plantuml.sequencediagram.graphic" --> "net.sourceforge.plantuml.klimt.creole"
-"net.sourceforge.plantuml.sequencediagram.graphic" --> "net.sourceforge.plantuml.klimt.drawing"
-"net.sourceforge.plantuml.sequencediagram.graphic" --> "net.sourceforge.plantuml.klimt.font"
-"net.sourceforge.plantuml.sequencediagram.graphic" --> "net.sourceforge.plantuml.klimt.geom"
 "net.sourceforge.plantuml.sequencediagram.graphic" --> "net.sourceforge.plantuml.klimt.shape"
-"net.sourceforge.plantuml.sequencediagram.graphic" --> "net.sourceforge.plantuml.sequencediagram"
-"net.sourceforge.plantuml.sequencediagram.graphic" --> "net.sourceforge.plantuml.skin"
-"net.sourceforge.plantuml.sequencediagram.graphic" --> "net.sourceforge.plantuml.skin.rose"
-"net.sourceforge.plantuml.sequencediagram.graphic" --> "net.sourceforge.plantuml.stereo"
-"net.sourceforge.plantuml.sequencediagram.graphic" --> "net.sourceforge.plantuml.style"
-"net.sourceforge.plantuml.sequencediagram.graphic" --> "net.sourceforge.plantuml.teavm"
-"net.sourceforge.plantuml.sequencediagram.graphic" --> "net.sourceforge.plantuml.url"
-"net.sourceforge.plantuml.sequencediagram.graphic" --> "net.sourceforge.plantuml.utils"
 
-class "net.sourceforge.plantuml.sequencediagram.puma" %lighten("red", 100) {
-Total Classes: 6
-}
-"net.sourceforge.plantuml.sequencediagram.puma" --> "java.lang"
-"net.sourceforge.plantuml.sequencediagram.puma" --> "java.util"
-"net.sourceforge.plantuml.sequencediagram.puma" --> "net.sourceforge.plantuml.teavm"
-
-class "net.sourceforge.plantuml.sequencediagram.teoz" %lighten("red", 86) {
-Total Classes: 42
+class "net.sourceforge.plantuml.sequencediagram.teoz" %lighten("red", 85) {
+Total Classes: 40
 }
 "net.sourceforge.plantuml.sequencediagram.teoz" --> "java.lang"
 "net.sourceforge.plantuml.sequencediagram.teoz" --> "java.util"
@@ -3082,8 +3052,8 @@ Total Classes: 42
 "net.sourceforge.plantuml.sequencediagram.teoz" --> "net.sourceforge.plantuml.teavm"
 "net.sourceforge.plantuml.sequencediagram.teoz" --> "net.sourceforge.plantuml.utils"
 
-class "net.sourceforge.plantuml.skin" %lighten("red", 55) {
-Total Classes: 35
+class "net.sourceforge.plantuml.skin" %lighten("red", 57) {
+Total Classes: 32
 }
 "net.sourceforge.plantuml.skin" --> "java.io"
 "net.sourceforge.plantuml.skin" --> "java.lang"
@@ -3113,7 +3083,7 @@ Total Classes: 35
 "net.sourceforge.plantuml.skin" --> "net.sourceforge.plantuml.tikz"
 "net.sourceforge.plantuml.skin" --> "net.sourceforge.plantuml.warning"
 
-class "net.sourceforge.plantuml.skin.rose" %lighten("red", 59) {
+class "net.sourceforge.plantuml.skin.rose" %lighten("red", 68) {
 Total Classes: 23
 }
 "net.sourceforge.plantuml.skin.rose" --> "java.lang"
@@ -3125,8 +3095,11 @@ Total Classes: 23
 "net.sourceforge.plantuml.skin.rose" --> "net.sourceforge.plantuml.klimt.font"
 "net.sourceforge.plantuml.skin.rose" --> "net.sourceforge.plantuml.klimt.geom"
 "net.sourceforge.plantuml.skin.rose" --> "net.sourceforge.plantuml.klimt.shape"
+"net.sourceforge.plantuml.skin.rose" --> "net.sourceforge.plantuml.sequencediagram"
 "net.sourceforge.plantuml.skin.rose" --> "net.sourceforge.plantuml.skin"
+"net.sourceforge.plantuml.skin.rose" --> "net.sourceforge.plantuml.stereo"
 "net.sourceforge.plantuml.skin.rose" --> "net.sourceforge.plantuml.style"
+"net.sourceforge.plantuml.skin.rose" --> "net.sourceforge.plantuml.style.value"
 "net.sourceforge.plantuml.skin.rose" --> "net.sourceforge.plantuml.svek"
 "net.sourceforge.plantuml.skin.rose" --> "net.sourceforge.plantuml.svek.image"
 
@@ -3197,7 +3170,7 @@ Total Classes: 2
 "net.sourceforge.plantuml.stereo" --> "net.sourceforge.plantuml.regex"
 "net.sourceforge.plantuml.stereo" --> "net.sourceforge.plantuml.utils"
 
-class "net.sourceforge.plantuml.style" %lighten("red", 44.99999999999999) {
+class "net.sourceforge.plantuml.style" %lighten("red", 46) {
 Total Classes: 22
 }
 "net.sourceforge.plantuml.style" --> "java.lang"
@@ -3638,7 +3611,7 @@ Total Classes: 20
 "net.sourceforge.plantuml.timingdiagram.graphic" --> "net.sourceforge.plantuml.timingdiagram"
 "net.sourceforge.plantuml.timingdiagram.graphic" --> "net.sourceforge.plantuml.utils"
 
-class "net.sourceforge.plantuml.url" %lighten("red", 12) {
+class "net.sourceforge.plantuml.url" %lighten("red", 13) {
 Total Classes: 4
 }
 "net.sourceforge.plantuml.url" --> "com.plantuml.ubrex"

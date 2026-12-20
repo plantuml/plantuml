@@ -37,7 +37,7 @@ package net.sourceforge.plantuml.asciiverse;
 
 // The dashed divider drawn across a group frame at each `else`/section
 // boundary (alt/else, ...), as an AsciiBlock: the ASCII counterpart of the
-// pixel GROUPING_ELSE_TEOZ Component that GroupingTile.drawAllElses() draws
+// pixel GROUPING_ELSE Component that GroupingTile.drawAllElses() draws
 // spanning the frame's full width. Like AGroupFrame,
 // its width is imposed from the outside — only the parent GroupingTile knows
 // the frame's column span — so it takes an explicit width rather than
