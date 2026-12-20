@@ -3,7 +3,7 @@
 // ============================================
 //
 // The Vega tests (src/test/resources/vega) are the regression harness of the JVM
-// (gradle runVegaTest). The tasks below run the same tests, with the same reference files,
+// (gradle vegaJvm). The tasks below run the same tests, with the same reference files,
 // on the engines built by TeaVM:
 //
 //   gradle vegaCheckPrerequisites   what is installed, and which tasks can run
@@ -11,6 +11,7 @@
 //   gradle vegaWasm                 builds plantuml-wasm.js, same
 //   gradle vegaC                    generates the C sources, builds the executable with CMake, runs it
 //   gradle vegaEngines              the three (add --continue to run all of them even if one fails)
+//   gradle vegaAll                  the three and the JVM also
 //
 // They need more than a JDK: Python 3.9+ (the runners, tools/vega-engines), Node.js 18+ and
 // Playwright with its Chromium (JS and Wasm), CMake and a C compiler (C). A task whose

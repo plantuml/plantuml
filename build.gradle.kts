@@ -528,9 +528,9 @@ tasks.register<Test>("runIntermediateTest") {
     }
 }
 
-tasks.register<Test>("runVegaTest") {
-    description = "Runs the 'VegaTest'"
-    group = "dev"
+tasks.register<Test>("vegaJvm") {
+    description = "Runs the Vega tests on the JVM"
+    group = "vega"
     useJUnitPlatform()
     jvmArgs("-ea")
     testClassesDirs = sourceSets.test.get().output.classesDirs
@@ -545,6 +545,12 @@ tasks.register<Test>("runVegaTest") {
 			println(vegaSummary.readText().trim())
 		}
 	}
+}
+
+tasks.register("vegaAll") {
+	description = "Runs the Vega tests on the JVM and all TeaVM engines"
+	group = "vega"
+	dependsOn("vegaJvm", "vegaEngines")
 }
 
 tasks.jacocoTestReport {

@@ -23,8 +23,8 @@ file. “Support files” lists companion resources.
 For example, on Linux or macOS:
 
 ```bash
-./gradlew runVegaTest
-VEGA_FORCE_WRITE=true ./gradlew runVegaTest
+./gradlew vegaJvm
+VEGA_FORCE_WRITE=true ./gradlew vegaJvm
 # Review the generated files, then compare against them:
-./gradlew runVegaTest
+./gradlew vegaJvm
 ```
