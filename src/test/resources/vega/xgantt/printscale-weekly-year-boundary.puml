@@ -1,0 +1,8 @@
+---
+output: svg
+---
+@startgantt
+printscale weekly
+Project starts 2024-12-16
+[Task] lasts 30 days
+@endgantt
