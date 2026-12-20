@@ -3,7 +3,6 @@ output: svg, debug, atxt, utxt
 expected-description: (1 participants)
 ---
 @startuml
-!pragma teoz true
 skin rose
 skinparam sequence {
 ArrowColor Green

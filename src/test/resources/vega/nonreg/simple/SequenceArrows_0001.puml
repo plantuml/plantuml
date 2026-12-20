@@ -3,7 +3,6 @@ output: debug
 expected-description: (4 participants)
 ---
 @startuml
-!pragma teoz true
 participant Jim as j
 participant Alice as a
 participant Bob   as b

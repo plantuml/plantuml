@@ -8,7 +8,6 @@ output: svg
 ' the SVG output must stay byte-identical before and after the fix to
 ' RealMax's recursion guard and the real package's constructor stack
 ' captures -- only the cost of producing it should change.
-!pragma teoz true
 participant Alice
 participant Bob
 Alice -> Bob : message 0

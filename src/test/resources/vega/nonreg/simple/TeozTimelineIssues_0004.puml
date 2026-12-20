@@ -3,7 +3,6 @@ output: debug
 expected-description: (2 participants)
 ---
 @startuml
-!pragma teoz true
 Bob -> Alice : message
 & note right of Alice: ok
 Alice -[hidden]> Alice

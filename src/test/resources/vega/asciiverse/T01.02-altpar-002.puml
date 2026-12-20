@@ -3,7 +3,6 @@ output: svg, debug, atxt, utxt
 expected-description: (3 participants)
 ---
 @startuml
-!pragma teoz true
 
 '!theme crt-amber
 'skinparam backgroundColor #000000

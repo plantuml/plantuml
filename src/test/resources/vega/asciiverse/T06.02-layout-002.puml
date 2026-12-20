@@ -3,7 +3,6 @@ output: svg, debug, atxt, utxt
 expected-description: (1 participants)
 ---
 @startuml
-!pragma teoz true
 skinparam {
   Maxmessagesize 200
 }

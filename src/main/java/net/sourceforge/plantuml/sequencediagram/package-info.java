@@ -4,12 +4,10 @@
  * Sequence Diagram</a>.
  *
  * <p>
- * There are <a href="https://plantuml.com/teoz" target="_top">2 architectures</a>:
- * <ol>
- * <li>{@link net.sourceforge.plantuml.sequencediagram.puma} <i>(the current)</i></li>
- * <li>{@link net.sourceforge.plantuml.sequencediagram.teoz} <i>(the new)<br/>
- * Can be activated using <code>!pragma teoz true</code></i></li>
- * </ol>
+ * Sequence diagrams are laid out by a single engine,
+ * {@link net.sourceforge.plantuml.sequencediagram.teoz}, which is the default
+ * and the only one. <code>!pragma teoz true</code> is still accepted for
+ * backward compatibility, but it has no effect.
  * </p>
  */
 package net.sourceforge.plantuml.sequencediagram;

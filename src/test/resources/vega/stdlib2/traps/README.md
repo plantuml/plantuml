@@ -11,7 +11,8 @@ diagram (no Python) with something that the Python layer could misread:
   `${HOME}`, `${{ ... }}`), in notes and in JSON / YAML diagrams;
 - a `!` inside a line, and in Creole;
 - a legacy procedure called as `!name()`, as `adaml` does;
-- `!pragma teoz true`;
+- `!pragma teoz true` (it has no effect any more, Teoz being the only
+  sequence engine, but the line must still reach the diagram untouched);
 - Python keywords used as legacy names (`$def`, `$class`, `$print`) and as
   plain text;
 - legacy directives indented with spaces and with tabs, nested loops,

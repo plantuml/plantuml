@@ -4,7 +4,6 @@ expected-description: (5 participants)
 ---
 @startuml
 ' https://forum.plantuml.net/7710/teoz-and-%26-within-groups-is-not-working (linked from issue 2788)
-!pragma teoz true
 x -> x: start
 group test
 a o-> b: 1

@@ -3,7 +3,6 @@ output: svg, debug, atxt, utxt
 expected-description: (2 participants)
 ---
 @startuml
-!pragma teoz true
 
 group #ffa Group 1
     Participant_A -> Participant_B

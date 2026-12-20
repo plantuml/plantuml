@@ -3,7 +3,6 @@ output: svg, debug, atxt, utxt
 expected-description: (5 participants)
 ---
 @startuml
-!pragma teoz true
 participant A
 participant B
 participant C

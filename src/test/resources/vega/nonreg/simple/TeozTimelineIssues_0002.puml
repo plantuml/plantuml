@@ -3,7 +3,6 @@ output: debug
 expected-description: (6 participants)
 ---
 @startuml
-!pragma teoz true
 autonumber
 AAA -> BBB++: Message 0
 BBB -[#22A722]> DDD: Message 1

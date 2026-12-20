@@ -3,7 +3,6 @@ output: svg, debug, atxt, utxt
 expected-description: (4 participants)
 ---
 @startuml
-!pragma teoz true
     opt
         A->B: message
     end

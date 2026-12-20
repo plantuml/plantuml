@@ -3,7 +3,6 @@ output: debug
 expected-description: (4 participants)
 ---
 @startuml
-!pragma teoz true
 'Issue #656 -- modified
 A -> B++: Get data
 & B -> C++:a\n2

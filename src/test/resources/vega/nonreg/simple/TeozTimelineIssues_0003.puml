@@ -3,7 +3,6 @@ output: debug
 expected-description: (2 participants)
 ---
 @startuml
-!pragma teoz true
 activate b
 b -> a --++ #red : hello
 deactivate a
