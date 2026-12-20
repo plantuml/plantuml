@@ -70,7 +70,7 @@ public class Doll implements WithStyle {
 	final private StyleBuilder styleBuilder;
 	final private TileArguments tileArguments;
 
-	public static Doll createTeoz(ParticipantEnglober englober, TileArguments tileArguments,
+	public static Doll create(ParticipantEnglober englober, TileArguments tileArguments,
 			Map<ParticipantEnglober, Doll> alls) {
 		return new Doll(englober, tileArguments, tileArguments.getSkinParam().getCurrentStyleBuilder(), alls);
 	}

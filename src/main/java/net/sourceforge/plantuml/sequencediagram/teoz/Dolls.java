@@ -67,7 +67,7 @@ public class Dolls {
 	private void addParticipant(Participant p, ParticipantEnglober englober, TileArguments tileArguments) {
 		Doll already = alls.get(englober);
 		if (already == null) {
-			already = Doll.createTeoz(englober, tileArguments, alls);
+			already = Doll.create(englober, tileArguments, alls);
 			alls.put(englober, already);
 		}
 		already.addParticipant(p);
