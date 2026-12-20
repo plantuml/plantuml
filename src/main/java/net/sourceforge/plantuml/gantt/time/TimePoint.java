@@ -109,7 +109,9 @@ public class TimePoint implements Comparable<TimePoint>, PValue {
 
 	public int getWeekOfYear(WeekNumberStrategy strategy) {
 		final WeekFields wf = WeekFields.of(strategy.getFirstDayOfWeek(), strategy.getMinimalDaysInFirstWeek());
-		return utcDateTime.toLocalDate().get(wf.weekOfYear());
+		// weekOfWeekBasedYear, not weekOfYear: a week that starts in late December can be
+		// week 1 of the next year (2024-12-30 is ISO week 1 of 2025, not week 53 of 2024)
+		return utcDateTime.toLocalDate().get(wf.weekOfWeekBasedYear());
 	}
 
 	public TimePoint increment() {
