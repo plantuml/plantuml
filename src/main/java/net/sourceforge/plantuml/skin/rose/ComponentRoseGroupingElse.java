@@ -36,17 +36,13 @@
 package net.sourceforge.plantuml.skin.rose;
 
 import net.sourceforge.plantuml.klimt.LineBreakStrategy;
-import net.sourceforge.plantuml.klimt.UPath;
-import net.sourceforge.plantuml.klimt.UShape;
 import net.sourceforge.plantuml.klimt.UStroke;
 import net.sourceforge.plantuml.klimt.UTranslate;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.HColors;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
 import net.sourceforge.plantuml.klimt.shape.ULine;
-import net.sourceforge.plantuml.klimt.shape.URectangle;
 import net.sourceforge.plantuml.skin.AbstractTextualComponent;
 import net.sourceforge.plantuml.skin.Area;
 import net.sourceforge.plantuml.skin.ArrowConfiguration;
@@ -57,47 +53,12 @@ import net.sourceforge.plantuml.style.Style;
 public class ComponentRoseGroupingElse extends AbstractTextualComponent {
 
 	private final HColor groupBorder;
-	private final HColor backgroundColor;
-	private final double roundCorner;
-	private final boolean teoz;
 
-	public ComponentRoseGroupingElse(boolean teoz, Style style, CharSequence comment, ISkinParam skinParam) {
+	public ComponentRoseGroupingElse(Style style, CharSequence comment, ISkinParam skinParam) {
 		super(style, LineBreakStrategy.NONE, ClockwiseTopRightBottomLeft.topRightBottomLeft(1, 5, 1, 5), skinParam,
 				comment == null ? null : "[" + comment + "]");
 
-		this.teoz = teoz;
-		this.roundCorner = getRoundCorner();
 		this.groupBorder = getColorLine();
-		this.backgroundColor = teoz ? HColors.transparent() : getColorBackGround();
-	}
-
-	@Override
-	protected void drawBackgroundInternalU(UGraphic ug, Area area) {
-		if (backgroundColor.isTransparent())
-			return;
-
-		final XDimension2D dimensionToUse = area.getDimensionToUse();
-		ug = ug.apply(HColors.none()).apply(backgroundColor.bg());
-		final double width = dimensionToUse.getWidth();
-		final double height = dimensionToUse.getHeight();
-		final UShape rect;
-		if (roundCorner == 0) {
-			rect = URectangle.build(width, height);
-		} else {
-			final UPath path = UPath.none();
-			path.moveTo(0, 0);
-			path.lineTo(width, 0);
-
-			path.lineTo(width, height - roundCorner / 2);
-			path.arcTo(roundCorner / 2, roundCorner / 2, 0, 0, 1, width - roundCorner / 2, height);
-
-			path.lineTo(roundCorner / 2, height);
-			path.arcTo(roundCorner / 2, roundCorner / 2, 0, 0, 1, 0, height - roundCorner / 2);
-
-			path.lineTo(0, 0);
-			rect = path;
-		}
-		ug.draw(rect);
 	}
 
 	@Override
@@ -106,18 +67,12 @@ public class ComponentRoseGroupingElse extends AbstractTextualComponent {
 		ug = ArrowConfiguration.stroke(ug, 2, 2, 1).apply(groupBorder);
 		ug.apply(UTranslate.dy(1)).draw(ULine.hline(dimensionToUse.getWidth()));
 		ug = ug.apply(UStroke.simple());
-		if (teoz)
-			getTextBlock().drawU(ug.apply(new UTranslate(getOldPaddingX1(), getOldPaddingY() + 2)));
-		else
-			getTextBlock().drawU(ug.apply(new UTranslate(getOldPaddingX1(), getOldPaddingY())));
+		getTextBlock().drawU(ug.apply(new UTranslate(getOldPaddingX1(), getOldPaddingY() + 2)));
 	}
 
 	@Override
 	public double getPreferredHeight(StringBounder stringBounder) {
-		if (teoz)
-			return getTextHeight(stringBounder) + 4;
-		else
-			return getTextHeight(stringBounder);
+		return getTextHeight(stringBounder) + 4;
 	}
 
 	@Override

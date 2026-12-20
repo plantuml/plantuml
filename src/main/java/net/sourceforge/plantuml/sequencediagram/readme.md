@@ -4,9 +4,9 @@
 This package provides classes used to manage [PlantUML Sequence Diagram](https://plantuml.com/sequence-diagram).
 
 Sequence diagrams are laid out by a single engine, [`teoz`](./teoz/), which is
-the default and the only one. Puma, the former engine, is no longer used to
-draw diagrams. `!pragma teoz true` is still accepted for backward
-compatibility, but it has no effect.
+the default and the only one: Puma, the former engine, has been removed.
+`!pragma teoz true` is still accepted for backward compatibility, but it has
+no effect.
 
 ## Link
 - [PlantUML Sequence Diagram](https://plantuml.com/sequence-diagram)

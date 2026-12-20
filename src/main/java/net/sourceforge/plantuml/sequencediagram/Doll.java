@@ -54,7 +54,6 @@ import net.sourceforge.plantuml.skin.ComponentType;
 import net.sourceforge.plantuml.skin.Context2D;
 import net.sourceforge.plantuml.skin.PaddingParam;
 import net.sourceforge.plantuml.skin.SkinParamBackcolored;
-import net.sourceforge.plantuml.skin.rose.Rose;
 import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.PName;
@@ -66,38 +65,22 @@ import net.sourceforge.plantuml.style.WithStyle;
 public class Doll implements WithStyle {
 
 	final private List<Participant> participants = new ArrayList<>();
-	// alls is only used for Teoz: refactor needed after puma will be removed
 	final private Map<ParticipantEnglober, Doll> alls;
 	final private ParticipantEnglober englober;
 	final private StyleBuilder styleBuilder;
 	final private TileArguments tileArguments;
 
-	public static Doll createPuma(ParticipantEnglober englober, Participant first, ISkinParam skinParam, Rose skin,
-			StringBounder stringBounder, StyleBuilder styleBuilder) {
-		return new Doll(englober, convertFunctionToBeRemoved(skinParam, skin, stringBounder), styleBuilder, first,
-				null);
-	}
-
 	public static Doll createTeoz(ParticipantEnglober englober, TileArguments tileArguments,
 			Map<ParticipantEnglober, Doll> alls) {
-		return new Doll(englober, tileArguments, tileArguments.getSkinParam().getCurrentStyleBuilder(), null, alls);
-	}
-
-	private static TileArguments convertFunctionToBeRemoved(ISkinParam skinParam, Rose skin,
-			StringBounder stringBounder) {
-		return new TileArguments(stringBounder, null, skin, skinParam, null, null);
+		return new Doll(englober, tileArguments, tileArguments.getSkinParam().getCurrentStyleBuilder(), alls);
 	}
 
 	private Doll(ParticipantEnglober englober, TileArguments tileArguments, StyleBuilder styleBuilder,
-			Participant first, Map<ParticipantEnglober, Doll> alls) {
+			Map<ParticipantEnglober, Doll> alls) {
 		this.englober = Objects.requireNonNull(englober);
 		this.styleBuilder = styleBuilder;
 		this.tileArguments = Objects.requireNonNull(tileArguments);
 		this.alls = alls;
-
-		if (first != null)
-			this.participants.add(first);
-
 	}
 
 	@Override

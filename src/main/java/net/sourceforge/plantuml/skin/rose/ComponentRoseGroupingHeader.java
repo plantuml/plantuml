@@ -35,14 +35,11 @@
  */
 package net.sourceforge.plantuml.skin.rose;
 
-import java.util.Objects;
-
 import net.sourceforge.plantuml.klimt.Fashion;
 import net.sourceforge.plantuml.klimt.LineBreakStrategy;
 import net.sourceforge.plantuml.klimt.UPath;
 import net.sourceforge.plantuml.klimt.UStroke;
 import net.sourceforge.plantuml.klimt.UTranslate;
-import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColors;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
@@ -66,18 +63,15 @@ public class ComponentRoseGroupingHeader extends AbstractTextualComponent {
 
 	private final TextBlock commentTextBlock;
 
-	private final HColor background;
 	private final Fashion symbolContext;
 	private final Fashion symbolContextCorner;
 	private final double roundCorner;
 
-	public ComponentRoseGroupingHeader(boolean teoz, Style style, Style styleHeader, Display strings,
-			ISkinParam skinParam) {
+	public ComponentRoseGroupingHeader(Style style, Style styleHeader, Display strings, ISkinParam skinParam) {
 		super(styleHeader, LineBreakStrategy.NONE, ClockwiseTopRightBottomLeft.topRightBottomLeft(1, 30, 1, 15),
 				skinParam, strings.get(0));
 
 		this.roundCorner = style.value(PName.RoundCorner).asInt();
-		this.background = teoz ? HColors.transparent() : style.value(PName.BackGroundColor).asColor(getIHtmlColorSet());
 		this.symbolContext = style.getSymbolContext(getIHtmlColorSet());
 		this.symbolContextCorner = styleHeader.getSymbolContext(getIHtmlColorSet());
 
@@ -89,7 +83,6 @@ public class ComponentRoseGroupingHeader extends AbstractTextualComponent {
 			final Display display = Display.getWithNewlines(skinParam.getPragma(), "[" + strings.get(1) + "]");
 			this.commentTextBlock = display.create(smallFont2, HorizontalAlignment.LEFT, skinParam);
 		}
-		Objects.requireNonNull(this.background);
 	}
 
 	private double getSuppHeightForComment(StringBounder stringBounder) {
@@ -129,7 +122,7 @@ public class ComponentRoseGroupingHeader extends AbstractTextualComponent {
 		final URectangle rect = URectangle.build(dimensionToUse.getWidth(), dimensionToUse.getHeight())
 				.rounded(roundCorner);
 		rect.setDeltaShadow(symbolContext.getDeltaShadow());
-		ug.apply(background.bg()).draw(rect);
+		ug.apply(HColors.transparent().bg()).draw(rect);
 	}
 
 	@Override

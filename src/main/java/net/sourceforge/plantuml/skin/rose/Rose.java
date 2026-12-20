@@ -79,22 +79,13 @@ public class Rose {
 		return colorParams[0].getDefaultValue();
 	}
 
-	private void checkRose() {
-		// Quite ugly, but we want to ensure that TextSkin overrides those methods
-		if (this.getClass() != Rose.class)
-			throw new IllegalStateException("" + this.getClass());
-
-	}
-
 	public Component createComponentNote(Style[] styles, ComponentType type, ISkinParam param, Display stringsToDisplay,
 			Colors colors) {
-		checkRose();
 		return createComponentNote(styles, type, param, stringsToDisplay, colors, null);
 	}
 
 	public Component createComponentNote(Style[] styles, ComponentType type, ISkinParam param, Display stringsToDisplay,
 			Colors colors, NotePosition notePosition) {
-		checkRose();
 		final HorizontalAlignment textAlign;
 		final HorizontalAlignment position;
 		if (notePosition == NotePosition.OVER_SEVERAL) {
@@ -126,7 +117,6 @@ public class Rose {
 
 	public Component createComponentParticipant(Participant p, ComponentType type, ArrowConfiguration config,
 			ISkinParam param, Display stringsToDisplay) {
-		checkRose();
 		final Style[] styles = p.getUsedStyles();
 
 		// final Stereotype stereotype = stringsToDisplay == null ? null : stringsToDisplay.getStereotypeIfAny();
@@ -193,9 +183,8 @@ public class Rose {
 
 	public Component createComponent(Style[] styles, ComponentType type, ArrowConfiguration config, ISkinParam param,
 			Display stringsToDisplay) {
-		checkRose();
 
-		if (type == ComponentType.DELAY_LINE || type == ComponentType.GROUPING_SPACE || type == ComponentType.DESTROY) {
+		if (type == ComponentType.DELAY_LINE || type == ComponentType.DESTROY) {
 
 		} else {
 			if (styles == null)
@@ -222,20 +211,11 @@ public class Rose {
 		if (type == ComponentType.NOTE_BOX)
 			throw new UnsupportedOperationException();
 
-		if (type == ComponentType.GROUPING_HEADER_LEGACY)
-			return new ComponentRoseGroupingHeader(false, styles[0], styles[1], stringsToDisplay, param);
+		if (type == ComponentType.GROUPING_HEADER)
+			return new ComponentRoseGroupingHeader(styles[0], styles[1], stringsToDisplay, param);
 
-		if (type == ComponentType.GROUPING_HEADER_TEOZ)
-			return new ComponentRoseGroupingHeader(true, styles[0], styles[1], stringsToDisplay, param);
-
-		if (type == ComponentType.GROUPING_ELSE_LEGACY)
-			return new ComponentRoseGroupingElse(false, styles[0], stringsToDisplay.get(0), param);
-
-		if (type == ComponentType.GROUPING_ELSE_TEOZ)
-			return new ComponentRoseGroupingElse(true, styles[0], stringsToDisplay.get(0), param);
-
-		if (type == ComponentType.GROUPING_SPACE)
-			return new ComponentRoseGroupingSpace(7);
+		if (type == ComponentType.GROUPING_ELSE)
+			return new ComponentRoseGroupingElse(styles[0], stringsToDisplay.get(0), param);
 
 		if (type == ComponentType.ACTIVATION_BOX_CLOSE_CLOSE)
 			return new ComponentRoseActiveLine(styles[0], true, true, stringsToDisplay, param);
@@ -278,13 +258,11 @@ public class Rose {
 	}
 
 	public Component createComponentNewPage(Style[] styles, ISkinParam param) {
-		checkRose();
 		return new ComponentRoseNewpage(styles[0], param);
 	}
 
 	public ArrowComponent createComponentArrow(Style[] styles, ArrowConfiguration config, ISkinParam param,
 			Display stringsToDisplay) {
-		checkRose();
 
 		final LineBreakStrategy styleWidth = styles[0].wrapWidth();
 		final LineBreakStrategy maxMessageSize = styleWidth.getMaxWidth() > 0

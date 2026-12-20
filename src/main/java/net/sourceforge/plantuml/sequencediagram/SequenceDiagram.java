@@ -57,7 +57,6 @@ import net.sourceforge.plantuml.abel.EntityPortion;
 import net.sourceforge.plantuml.api.ImageDataSimple;
 import net.sourceforge.plantuml.asciiverse.AsciiBlock;
 import net.sourceforge.plantuml.asciiverse.InfinitePlan;
-import net.sourceforge.plantuml.cli.GlobalConfig;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.core.DiagramChromeFactory;
 import net.sourceforge.plantuml.core.DiagramDescription;
@@ -72,7 +71,6 @@ import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 import net.sourceforge.plantuml.sequencediagram.graphic.FileMaker;
 import net.sourceforge.plantuml.sequencediagram.teoz.SequenceDiagramFileMakerTeoz;
 import net.sourceforge.plantuml.skin.ColorParam;
-import net.sourceforge.plantuml.skin.PragmaKey;
 import net.sourceforge.plantuml.skin.rose.Rose;
 import net.sourceforge.plantuml.stereo.Stereotype;
 import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
@@ -304,21 +302,11 @@ public class SequenceDiagram extends TitledDiagram {
 
 		if (!TeaVM.isTeaVM()) {
 			final FileFormat fileFormat = fileFormatOption.getFileFormat();
-//			if (fileFormat == FileFormat.ATXT || fileFormat == FileFormat.UTXT)
-//				return new SequenceDiagramTxtMaker(this, fileFormat);
-
 			if (fileFormat.name().startsWith("XMI"))
 				return new SequenceDiagramXmiMaker(this, fileFormat);
 
 		}
-		// if (modeTeoz())
 		return new SequenceDiagramFileMakerTeoz(this, skin2, fileFormatOption, index);
-
-		// return new SequenceDiagramFileMakerPuma2(this, skin2, fileFormatOption);
-	}
-
-	private boolean modeTeoz() {
-		return GlobalConfig.FORCE_TEOZ || getPragma().isTrue(PragmaKey.TEOZ);
 	}
 
 	@Override
@@ -338,10 +326,6 @@ public class SequenceDiagram extends TitledDiagram {
 		final InfinitePlan plan = new InfinitePlan(fileFormat);
 		block.asciiDraw(plan);
 		plan.exportTxt(os);
-
-//		final SequenceDiagramTxtMaker maker = new SequenceDiagramTxtMaker(this, fileFormat);
-//		return maker.createOne(os, index, false);
-
 		return ImageDataSimple.ok();
 	}
 
@@ -390,7 +374,7 @@ public class SequenceDiagram extends TitledDiagram {
 		}
 		// When the last message does not deal with this participant (for example
 		// "X -> X" followed by "destroy Y"), the life event must not be attached to
-		// that message: it stays a standalone event so that both Puma and Teoz can
+		// that message: it stays a standalone event so that Teoz can
 		// render it as a destroy cross without any associated message.
 		if (lastEventWithDeactivate.dealWith(p) == false)
 			return null;
@@ -635,9 +619,7 @@ public class SequenceDiagram extends TitledDiagram {
 
 	@Override
 	public ClockwiseTopRightBottomLeft getDefaultMargins() {
-		return modeTeoz() // this is for backward compatibility
-				? ClockwiseTopRightBottomLeft.same(5)
-				: ClockwiseTopRightBottomLeft.topRightBottomLeft(5, 5, 5, 0);
+		return ClockwiseTopRightBottomLeft.same(5);
 	}
 
 }

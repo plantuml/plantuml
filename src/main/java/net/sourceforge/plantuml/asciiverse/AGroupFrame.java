@@ -36,7 +36,7 @@
 package net.sourceforge.plantuml.asciiverse;
 
 // The frame box that encloses a group (frame, alt, opt, loop, partition, ...)
-// as an AsciiBlock: the ASCII counterpart of the pixel GROUPING_HEADER_TEOZ
+// as an AsciiBlock: the ASCII counterpart of the pixel GROUPING_HEADER
 // Component that GroupingTile.drawU() obtains from the skin and delegates to
 // (see the design notes below). Third cut of this class: ATXT and UTXT are
 // now genuinely different shapes (not a character-substitution of the same
@@ -190,7 +190,7 @@ public final class AGroupFrame implements AsciiBlock {
 		// inside the frame — one column/row padding from the border, the same
 		// convention ANote's text uses — text row, then a diagonal fold
 		// row (underscores + a trailing '/'). This is the ASCII transposition
-		// of the small cut-corner tab the pixel GROUPING_HEADER_TEOZ component
+		// of the small cut-corner tab the pixel GROUPING_HEADER component
 		// actually draws, rather than the plain "stamp the title on the top
 		// border" treatment the first cut of this class used. Skipped
 		// (falls back to the top border alone, getBodyRowOffset() == 1) when

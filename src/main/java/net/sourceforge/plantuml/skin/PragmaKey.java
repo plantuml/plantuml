@@ -62,7 +62,6 @@ public enum PragmaKey {
 	SVG_INTERACTIVE, //
 	SVG_PARSER, //
 	SVEK_TRACE("true"), //
-	TEOZ("true"), //
 	TEX_SYSTEM, //
 	TEX_PREAMBLE, //
 	USE_INTERMEDIATE_PACKAGES, //
