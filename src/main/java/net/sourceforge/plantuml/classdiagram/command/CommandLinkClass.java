@@ -72,6 +72,7 @@ import net.sourceforge.plantuml.url.UrlBuilder;
 import net.sourceforge.plantuml.url.UrlMode;
 import net.sourceforge.plantuml.utils.Direction;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 final public class CommandLinkClass extends SingleLineCommand2<AbstractClassOrObjectDiagram> {
 
@@ -384,7 +385,11 @@ final public class CommandLinkClass extends SingleLineCommand2<AbstractClassOrOb
 		}
 		link.setCodeLine(location);
 
-		addLink(diagram, link, arg.get("HEADER", 0));
+		// "1.2.3" goes through the regex
+		final String weight = arg.get("HEADER", 0);
+		if (weight != null && NumberParser.isDouble(weight) == false)
+			return CommandExecutionResult.error("Invalid number \"" + weight + "\"");
+		addLink(diagram, link, weight);
 
 		return CommandExecutionResult.ok();
 	}
@@ -392,7 +397,7 @@ final public class CommandLinkClass extends SingleLineCommand2<AbstractClassOrOb
 	private void addLink(AbstractClassOrObjectDiagram diagram, Link link, String weight) {
 		diagram.addLink(link);
 		if (weight != null)
-			link.setWeight(Double.parseDouble(weight));
+			link.setWeight(NumberParser.parseDouble(weight, 0));
 
 	}
 

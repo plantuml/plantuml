@@ -69,6 +69,7 @@ import net.sourceforge.plantuml.style.ISkinSimple;
 import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.url.Url;
 import net.sourceforge.plantuml.utils.Base64Coder;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class AtomImg extends AbstractAtom implements Atom {
 
@@ -194,7 +195,9 @@ public class AtomImg extends AbstractAtom implements Atom {
 			return AtomTextUtils.createLegacy("ERROR DATA IMAGE", fc);
 		try {
 			final Stdlib lib = Stdlib.retrieve(data.substring(0, x));
-			final int num = Integer.parseInt(data.substring(x + 1));
+			final int num = NumberParser.parseInt(data, x + 1, data.length(), 10, -1);
+			if (num == -1)
+				return AtomTextUtils.createLegacy("ERROR DATA IMAGE", fc);
 			final PortableImage image = lib.readDataImagePng(num).getNow();
 			return new AtomImg(image, scale, url, null);
 

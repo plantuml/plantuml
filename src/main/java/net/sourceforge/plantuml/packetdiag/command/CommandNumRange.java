@@ -38,7 +38,6 @@ package net.sourceforge.plantuml.packetdiag.command;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Map;
-import java.util.Optional;
 
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
@@ -51,6 +50,7 @@ import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexOr;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 /**
  * Parses packet field declarations expressed as a bit number, a bit range, or a {@code *} list of bit.
@@ -91,14 +91,9 @@ public class CommandNumRange extends SingleLineCommand2<PacketDiagram> {
 						RegexLeaf.spaceZeroOrMore(), RegexLeaf.end());
 	}
 
-	private static Integer getIntAttribute(String name, Map<String, String> attr, Integer defaultValue) {
-		return Optional.ofNullable(attr.get(name)).map(v -> {
-			try {
-				return Integer.parseInt(v);
-			} catch (NumberFormatException ignore) {
-				return defaultValue;
-			}
-		}).orElse(defaultValue);
+	private static int getIntAttribute(String name, Map<String, String> attr, int defaultValue) {
+		// A missing or invalid attribute is ignored
+		return NumberParser.parseInt(attr.get(name), defaultValue);
 	}
 
 	private static int getLengthAttribute(Map<String, String> attr) {
@@ -123,19 +118,18 @@ public class CommandNumRange extends SingleLineCommand2<PacketDiagram> {
 		Map<String, String> attr = NwDiagram.toSet(arg.get("ATTRIBUTE", 0));
 		int start, end;
 		if (r1 != null) {
-			try {
-				start = Integer.parseInt(r1);
-				end = start + getLengthAttribute(attr) - 1;
-			} catch (NumberFormatException e) {
-				return CommandExecutionResult.error("Invalid bit start " + r1, e);
-			}
+			final Integer value = NumberParser.parseIntOrNull(r1);
+			if (value == null)
+				return CommandExecutionResult.error("Invalid bit start " + r1);
+			start = value;
+			end = start + getLengthAttribute(attr) - 1;
 		} else if (r2 != null && r3 != null) {
-			try {
-				start = Integer.parseInt(r2);
-				end = Integer.parseInt(r3);
-			} catch (NumberFormatException e) {
-				return CommandExecutionResult.error("Invalid bit range " + r2 + " and " + r3, e);
-			}
+			final Integer valueStart = NumberParser.parseIntOrNull(r2);
+			final Integer valueEnd = NumberParser.parseIntOrNull(r3);
+			if (valueStart == null || valueEnd == null)
+				return CommandExecutionResult.error("Invalid bit range " + r2 + " and " + r3);
+			start = valueStart;
+			end = valueEnd;
 		} else {
 			// auto length and start position, requires diagram context
 			start = system.getLastPacketEnd().map(v -> v + 1).orElse(0);

@@ -45,6 +45,7 @@ import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandPage extends SingleLineCommand2<TitledDiagram> {
 
@@ -89,8 +90,11 @@ public class CommandPage extends SingleLineCommand2<TitledDiagram> {
 	protected CommandExecutionResult executeArg(TitledDiagram system, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
 
-		final int horizontal = Integer.parseInt(arg.get("NB1", 0));
-		final int vertical = Integer.parseInt(arg.get("NB2", 0));
+		// -1 when a number is too large for an int
+		final int horizontal = NumberParser.parseInt(arg.get("NB1", 0), -1);
+		final int vertical = NumberParser.parseInt(arg.get("NB2", 0), -1);
+		if (horizontal == -1 || vertical == -1)
+			return CommandExecutionResult.error("Invalid number");
 		if (horizontal <= 0 || vertical <= 0)
 			return CommandExecutionResult.error("Argument must be positive");
 

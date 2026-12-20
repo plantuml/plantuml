@@ -1,0 +1,8 @@
+---
+output: svg
+expected-description: Packet Diagram
+---
+@startpacketdiag
+0: Flag [len=abc]
+1-7: Rest [rotate=x]
+@endpacketdiag

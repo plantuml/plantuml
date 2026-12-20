@@ -70,6 +70,7 @@ import net.sourceforge.plantuml.klimt.shape.UText;
 import net.sourceforge.plantuml.openiconic.SvgPath;
 import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.utils.MyCollections;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 // Emojji from https://twemoji.twitter.com/
 // Shorcut from https://api.github.com/emojis
@@ -120,6 +121,16 @@ public class SvgNanoParser implements ISvgSpriteParser, GrayLevelRange {
 	private int minGray = 999;
 	private int maxGray = -1;
 	private final String svg;
+
+	// A coordinate or a length that is missing or not a number used to crash the
+	// whole diagram. It is now 0, the value SVG uses for a missing x, y, cx, cy, r.
+	private static double number(String value) {
+		return NumberParser.parseDouble(value, 0);
+	}
+
+	private static boolean isNaN(double a, double b, double c) {
+		return Double.isNaN(a) || Double.isNaN(b) || Double.isNaN(c);
+	}
 
 	private String extract(Pattern p, String s) {
 		final Matcher m = p.matcher(s);
@@ -200,9 +211,10 @@ public class SvgNanoParser implements ISvgSpriteParser, GrayLevelRange {
 		final String strokeString = extract(DATA_STROKE, s);
 
 		final String strokeWidth = extract(DATA_STROKE_WIDTH, s);
-		if (strokeWidth != null) {
+		// A stroke-width that is not a number is ignored
+		if (strokeWidth != null && NumberParser.isDouble(strokeWidth)) {
 			final double scale = ugs.getInitialScale();
-			ugs = ugs.apply(UStroke.withThickness(scale * Double.parseDouble(strokeWidth)));
+			ugs = ugs.apply(UStroke.withThickness(scale * NumberParser.parseDouble(strokeWidth, 0)));
 		}
 
 		if (strokeString != null) {
@@ -235,10 +247,10 @@ public class SvgNanoParser implements ISvgSpriteParser, GrayLevelRange {
 		final double deltax = ugs.getAffineTransform().getTranslateX();
 		final double deltay = ugs.getAffineTransform().getTranslateY();
 
-		final double cx = Double.parseDouble(extract(DATA_CX, s)) * scalex;
-		final double cy = Double.parseDouble(extract(DATA_CY, s)) * scaley;
-		final double rx = Double.parseDouble(extract(DATA_R, s)) * scalex;
-		final double ry = Double.parseDouble(extract(DATA_R, s)) * scaley;
+		final double cx = number(extract(DATA_CX, s)) * scalex;
+		final double cy = number(extract(DATA_CY, s)) * scaley;
+		final double rx = number(extract(DATA_R, s)) * scalex;
+		final double ry = number(extract(DATA_R, s)) * scaley;
 
 		final UTranslate translate = new UTranslate(deltax + cx - rx, deltay + cy - ry);
 		ugs.apply(translate).draw(UEllipse.build(rx * 2, ry * 2));
@@ -249,10 +261,10 @@ public class SvgNanoParser implements ISvgSpriteParser, GrayLevelRange {
 		ugs = applyFillAndStroke(ugs, s, stackG);
 		ugs = applyTransform(ugs, s);
 
-		final double cx = Double.parseDouble(extract(DATA_CX, s));
-		final double cy = Double.parseDouble(extract(DATA_CY, s));
-		final double rx = Double.parseDouble(extract(DATA_RX, s));
-		final double ry = Double.parseDouble(extract(DATA_RY, s));
+		final double cx = number(extract(DATA_CX, s));
+		final double cy = number(extract(DATA_CY, s));
+		final double rx = number(extract(DATA_RX, s));
+		final double ry = number(extract(DATA_RY, s));
 
 		UPath path = UPath.none();
 		path.moveTo(0, ry);
@@ -296,8 +308,8 @@ public class SvgNanoParser implements ISvgSpriteParser, GrayLevelRange {
 		final double deltax = ugs.getAffineTransform().getTranslateX();
 		final double deltay = ugs.getAffineTransform().getTranslateY();
 
-		final double x = Double.parseDouble(extract(DATA_X, s)) * scalex + deltax;
-		final double y = Double.parseDouble(extract(DATA_Y, s)) * scaley + deltay;
+		final double x = number(extract(DATA_X, s)) * scalex + deltax;
+		final double y = number(extract(DATA_Y, s)) * scaley + deltay;
 		final String fontColor = getFillString(s, stackG);
 		final int fontSize = (int) (getTextFontSize(s) * ugs.getInitialScale());
 
@@ -369,10 +381,11 @@ public class SvgNanoParser implements ISvgSpriteParser, GrayLevelRange {
 
 		final Matcher matcher = P_FONT_SIZE.matcher(fontSize);
 
+		// Not an int (or too large for one): the same default value
 		if (matcher.matches())
-			return Integer.parseInt(fontSize.replaceAll("[a-z]", ""));
+			return NumberParser.parseInt(fontSize.replaceAll("[a-z]", ""), 14);
 
-		return Integer.parseInt(fontSize);
+		return NumberParser.parseInt(fontSize, 14);
 	}
 
 	private void drawPath(UGraphicWithScale ugs, String s, Deque<String> stackG) {
@@ -410,13 +423,15 @@ public class SvgNanoParser implements ISvgSpriteParser, GrayLevelRange {
 	private UGraphicWithScale applyMatrix(UGraphicWithScale ugs, final String transform) {
 		final Matcher m3 = P_MATRIX.matcher(transform);
 		if (m3.find()) {
-			final double v1 = Double.parseDouble(m3.group(1));
-			final double v2 = Double.parseDouble(m3.group(2));
-			final double v3 = Double.parseDouble(m3.group(3));
-			final double v4 = Double.parseDouble(m3.group(4));
-			final double v5 = Double.parseDouble(m3.group(5));
-			final double v6 = Double.parseDouble(m3.group(6));
-			ugs = ugs.applyMatrix(v1, v2, v3, v4, v5, v6);
+			final double v1 = NumberParser.parseDouble(m3.group(1), Double.NaN);
+			final double v2 = NumberParser.parseDouble(m3.group(2), Double.NaN);
+			final double v3 = NumberParser.parseDouble(m3.group(3), Double.NaN);
+			final double v4 = NumberParser.parseDouble(m3.group(4), Double.NaN);
+			final double v5 = NumberParser.parseDouble(m3.group(5), Double.NaN);
+			final double v6 = NumberParser.parseDouble(m3.group(6), Double.NaN);
+			// A matrix with a value that is not a number is ignored
+			if (isNaN(v1, v2, v3) == false && isNaN(v4, v5, v6) == false)
+				ugs = ugs.applyMatrix(v1, v2, v3, v4, v5, v6);
 		} else
 			System.err.println("WARNING: " + transform);
 		return ugs;
@@ -425,10 +440,12 @@ public class SvgNanoParser implements ISvgSpriteParser, GrayLevelRange {
 	private UGraphicWithScale applyRotate(UGraphicWithScale ugs, String transform) {
 		final Matcher m3 = P_ROTATE.matcher(transform);
 		if (m3.find()) {
-			final double angle = Double.parseDouble(m3.group(1));
-			final double x = Double.parseDouble(m3.group(2));
-			final double y = Double.parseDouble(m3.group(3));
-			ugs = ugs.applyRotate(angle, x, y);
+			final double angle = NumberParser.parseDouble(m3.group(1), Double.NaN);
+			final double x = NumberParser.parseDouble(m3.group(2), Double.NaN);
+			final double y = NumberParser.parseDouble(m3.group(3), Double.NaN);
+			// A rotation with a value that is not a number is ignored
+			if (isNaN(angle, x, y) == false)
+				ugs = ugs.applyRotate(angle, x, y);
 		} else
 			System.err.println("WARNING: " + transform);
 		return ugs;
@@ -440,13 +457,13 @@ public class SvgNanoParser implements ISvgSpriteParser, GrayLevelRange {
 
 		final Matcher m3 = P_TRANSLATE1.matcher(transform);
 		if (m3.find()) {
-			x = Double.parseDouble(m3.group(1));
-			y = Double.parseDouble(m3.group(2));
+			x = NumberParser.parseDouble(m3.group(1), 0);
+			y = NumberParser.parseDouble(m3.group(2), 0);
 		} else {
 			final Matcher m4 = P_TRANSLATE2.matcher(transform);
 			if (m4.find()) {
-				x = Double.parseDouble(m4.group(1));
-				y = Double.parseDouble(m4.group(1));
+				x = NumberParser.parseDouble(m4.group(1), 0);
+				y = NumberParser.parseDouble(m4.group(1), 0);
 			}
 		}
 		return new UTranslate(x, y);
@@ -456,13 +473,13 @@ public class SvgNanoParser implements ISvgSpriteParser, GrayLevelRange {
 		final double scale[] = new double[] { 1, 1 };
 		final Matcher m1 = P_SCALE1.matcher(transform);
 		if (m1.find()) {
-			scale[0] = Double.parseDouble(m1.group(1));
+			scale[0] = NumberParser.parseDouble(m1.group(1), 1);
 			scale[1] = scale[0];
 		} else {
 			final Matcher m2 = P_SCALE2.matcher(transform);
 			if (m2.find()) {
-				scale[0] = Double.parseDouble(m2.group(1));
-				scale[1] = Double.parseDouble(m2.group(2));
+				scale[0] = NumberParser.parseDouble(m2.group(1), 1);
+				scale[1] = NumberParser.parseDouble(m2.group(2), 1);
 			}
 		}
 		return scale;

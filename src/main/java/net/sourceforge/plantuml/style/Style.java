@@ -63,6 +63,7 @@ import net.sourceforge.plantuml.style.value.Value;
 import net.sourceforge.plantuml.style.value.ValueColor;
 import net.sourceforge.plantuml.style.value.ValueImpl;
 import net.sourceforge.plantuml.style.value.ValueNull;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class Style {
 
@@ -331,17 +332,23 @@ public class Style {
 		if (dash.length() == 0)
 			return UStroke.withThickness(thickness);
 
-		try {
-			final StringTokenizer st = new StringTokenizer(dash, "-;,");
-			final double dashVisible = Double.parseDouble(st.nextToken().trim());
-			double dashSpace = dashVisible;
-			if (st.hasMoreTokens())
-				dashSpace = Double.parseDouble(st.nextToken().trim());
-
-			return new UStroke(dashVisible, dashSpace, thickness);
-		} catch (Exception e) {
+		// A dash that cannot be read gives a plain line
+		final StringTokenizer st = new StringTokenizer(dash, "-;,");
+		if (st.hasMoreTokens() == false)
 			return UStroke.withThickness(thickness);
+		final String visible = st.nextToken().trim();
+		final double dashVisible = NumberParser.parseDouble(visible, Double.NaN);
+		// NaN is either an invalid number or a "NaN" literal, read as such before
+		if (Double.isNaN(dashVisible) && NumberParser.isDouble(visible) == false)
+			return UStroke.withThickness(thickness);
+		double dashSpace = dashVisible;
+		if (st.hasMoreTokens()) {
+			final String space = st.nextToken().trim();
+			dashSpace = NumberParser.parseDouble(space, Double.NaN);
+			if (Double.isNaN(dashSpace) && NumberParser.isDouble(space) == false)
+				return UStroke.withThickness(thickness);
 		}
+		return new UStroke(dashVisible, dashSpace, thickness);
 	}
 
 	public UStroke getStroke(Colors colors) {

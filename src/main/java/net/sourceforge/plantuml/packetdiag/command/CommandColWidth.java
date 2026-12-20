@@ -47,6 +47,7 @@ import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 /**
  * Parses and applies the {@code colwidth=<N>} directive for {@code packetdiag} diagrams.
@@ -79,13 +80,12 @@ public class CommandColWidth extends SingleLineCommand2<PacketDiagram> {
 	@Override
 	protected CommandExecutionResult executeArg(PacketDiagram system, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
-		try {
-			String width = arg.get("WIDTH", 0);
-			if (width != null) {
-				system.setColWidth(Integer.parseInt(width));
-			}
-		} catch (NumberFormatException e) {
-			return CommandExecutionResult.error("Width must be an integer", e);
+		final String width = arg.get("WIDTH", 0);
+		if (width != null) {
+			final Integer value = NumberParser.parseIntOrNull(width);
+			if (value == null)
+				return CommandExecutionResult.error("Width must be an integer");
+			system.setColWidth(value);
 		}
 		return CommandExecutionResult.ok();
 	}

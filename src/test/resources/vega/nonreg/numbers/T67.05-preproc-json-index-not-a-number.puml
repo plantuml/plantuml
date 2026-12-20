@@ -1,0 +1,11 @@
+---
+output: svg
+expected-description: (Error)
+expected-status: 400
+expected-error-line: 2
+expected-error-message: Fatal parsing error
+---
+@startuml
+!$j = [1, 2]
+Alice -> Bob : $j[abc]
+@enduml

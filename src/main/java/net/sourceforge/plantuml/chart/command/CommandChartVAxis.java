@@ -131,12 +131,10 @@ public class CommandChartVAxis extends SingleLineCommand2<ChartDiagram> {
 		Double max = null;
 
 		if (minStr != null && maxStr != null) {
-			try {
-				min = ChartNumber.parse(minStr);
-				max = ChartNumber.parse(maxStr);
-			} catch (NumberFormatException e) {
+			min = ChartNumber.parse(minStr);
+			max = ChartNumber.parse(maxStr);
+			if (Double.isNaN(min) || Double.isNaN(max))
 				return CommandExecutionResult.error("Invalid number format in axis range");
-			}
 		}
 
 		// Parse custom ticks if present
@@ -151,14 +149,11 @@ public class CommandChartVAxis extends SingleLineCommand2<ChartDiagram> {
 		// Parse tick spacing if present
 		Double tickSpacing = null;
 		if (spacingStr != null) {
-			try {
-				tickSpacing = ChartNumber.parse(spacingStr);
-				if (tickSpacing <= 0) {
-					return CommandExecutionResult.error("Tick spacing must be greater than 0");
-				}
-			} catch (NumberFormatException e) {
+			tickSpacing = ChartNumber.parse(spacingStr);
+			if (Double.isNaN(tickSpacing))
 				return CommandExecutionResult.error("Invalid number format in spacing value");
-			}
+			if (tickSpacing <= 0)
+				return CommandExecutionResult.error("Tick spacing must be greater than 0");
 		}
 
 		// Set axis properties
@@ -249,12 +244,10 @@ public class CommandChartVAxis extends SingleLineCommand2<ChartDiagram> {
 				return null; // Invalid format
 			}
 
-			try {
-				final double value = ChartNumber.parse(valueStr);
-				ticks.put(value, label);
-			} catch (NumberFormatException e) {
+			final double value = ChartNumber.parse(valueStr);
+			if (Double.isNaN(value))
 				return null;
-			}
+			ticks.put(value, label);
 		}
 
 		return ticks;

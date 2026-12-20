@@ -39,6 +39,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import net.sourceforge.plantuml.StringUtils;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 /**
  * Decides which URL a diagram may read, working on the string of the URL only
@@ -352,11 +353,7 @@ public final class UrlPolicy {
 		if (port.isEmpty())
 			return -1;
 
-		try {
-			return Integer.parseInt(port);
-		} catch (NumberFormatException e) {
-			return -2;
-		}
+		return NumberParser.parseInt(port, -2);
 	}
 
 }

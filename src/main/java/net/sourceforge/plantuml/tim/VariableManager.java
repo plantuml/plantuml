@@ -41,6 +41,7 @@ import net.sourceforge.plantuml.json.JsonValue;
 import net.sourceforge.plantuml.text.StringLocated;
 import net.sourceforge.plantuml.text.TLineType;
 import net.sourceforge.plantuml.tim.expression.TValue;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class VariableManager {
 
@@ -114,7 +115,10 @@ public class VariableManager {
 				final String nbString = context.applyFunctionsAndVariables(memory,
 						new StringLocated(inBracket.toString(), location.getLocation()));
 				if (jsonValue instanceof JsonArray) {
-					final int nb = Integer.parseInt(nbString);
+					final Integer nb = NumberParser.parseIntOrNull(nbString);
+					// The message TContext gives for an unexpected exception, as before
+					if (nb == null)
+						throw new EaterException("Fatal parsing error", location);
 					jsonValue = ((JsonArray) jsonValue).get(nb);
 				} else if (jsonValue instanceof JsonObject) {
 					jsonValue = ((JsonObject) jsonValue).get(nbString);

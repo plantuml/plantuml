@@ -75,6 +75,7 @@ import net.sourceforge.plantuml.url.UrlBuilder;
 import net.sourceforge.plantuml.url.UrlMode;
 import net.sourceforge.plantuml.utils.LineLocation;
 import net.sourceforge.plantuml.utils.MyCollections;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandArrow extends SingleLineCommand2<SequenceDiagram> {
 
@@ -200,6 +201,10 @@ public class CommandArrow extends SingleLineCommand2<SequenceDiagram> {
 		return StringUtils.goLowerCase(value);
 	}
 
+	/**
+	 * The inclination written as "(N)" in a dressing: 0 when there is none, -1 when
+	 * N is too large for an int.
+	 */
 	private int getInclination(String key) {
 		if (key == null)
 			return 0;
@@ -209,7 +214,7 @@ public class CommandArrow extends SingleLineCommand2<SequenceDiagram> {
 		final int x2 = key.indexOf(')');
 		if (x2 == -1)
 			return 0;
-		return Integer.parseInt(key.substring(x1 + 1, x2));
+		return NumberParser.parseInt(key, x1 + 1, x2, 10, -1);
 	}
 
 	@Override
@@ -307,6 +312,8 @@ public class CommandArrow extends SingleLineCommand2<SequenceDiagram> {
 		final String dressing2 = getDressing(arg, "ARROW_DRESSING2");
 		final int inclination1 = getInclination(arg.get("ARROW_DRESSING1", 0));
 		final int inclination2 = getInclination(arg.get("ARROW_DRESSING2", 0));
+		if (inclination1 == -1 || inclination2 == -1)
+			return CommandExecutionResult.error("Invalid number");
 
 		// Sorry, this code is note very clear
 		final boolean hasDressing1butx = contains(dressing1, "<", "\\", "/");

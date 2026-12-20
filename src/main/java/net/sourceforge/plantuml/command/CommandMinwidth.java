@@ -76,8 +76,7 @@ public class CommandMinwidth extends SingleLineCommand2<TitledDiagram> {
 	@Override
 	protected CommandExecutionResult executeArg(TitledDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
-		final int minwidth = Integer.parseInt(arg.get("VALUE", 0));
-		// diagram.setMinwidth(minwidth);
+		// The value is not used: diagram.setMinwidth(minwidth);
 		return CommandExecutionResult.ok();
 	}
 

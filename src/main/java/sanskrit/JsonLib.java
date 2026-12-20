@@ -2,6 +2,8 @@ package sanskrit;
 
 import java.util.ArrayList;
 
+import net.sourceforge.plantuml.utils.NumberParser;
+
 /**
  * The json module: <code>loads(s)</code> and <code>dumps(obj)</code>, written
  * by hand (no regex, no reflection) so that the result is the same on every
@@ -387,11 +389,10 @@ final class JsonLib {
 			final String text = s.substring(start, pos);
 			if (isFloat)
 				return Double.valueOf(Double.parseDouble(text));
-			try {
-				return Integer.valueOf(Integer.parseInt(text));
-			} catch (NumberFormatException e) {
+			final Integer value = NumberParser.parseIntOrNull(text);
+			if (value == null)
 				throw PyOps.err(Types.OVERFLOW, "integer overflow (this interpreter has 32-bit integers)");
-			}
+			return value;
 		}
 
 		private static boolean isDigit(char ch) {

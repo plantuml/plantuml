@@ -1,0 +1,12 @@
+---
+output: svg
+expected-description: (Error)
+expected-status: 400
+expected-error-line: 2
+expected-error-message: 'Invalid tick format. Expected: [value:"label", ...] (Assumed diagram type: chart)'
+---
+@startchart
+h-axis [A, B]
+v-axis 0 --> 10 ticks [1.2.3:"low"]
+bar [1, 2]
+@endchart

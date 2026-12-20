@@ -50,6 +50,7 @@ import net.sourceforge.plantuml.regex.Matcher2;
 import net.sourceforge.plantuml.regex.Pattern2;
 import net.sourceforge.plantuml.security.SFile;
 import net.sourceforge.plantuml.security.SURL;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class Img implements HtmlCommand {
 
@@ -69,7 +70,8 @@ public class Img implements HtmlCommand {
 		if (m.find() == false)
 			return 0;
 
-		return Integer.parseInt(m.group(1));
+		// Too large for an int: as if there were none
+		return NumberParser.parseInt(m.group(1), 0);
 	}
 
 	static ImgValign getValign(String html) {

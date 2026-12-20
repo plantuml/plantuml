@@ -46,6 +46,7 @@ import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.timingdiagram.Clocks;
 import net.sourceforge.plantuml.timingdiagram.TimeTick;
 import net.sourceforge.plantuml.timingdiagram.TimingFormat;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class TimeTickBuilder {
 
@@ -70,12 +71,35 @@ public class TimeTickBuilder {
 
 	// True when the time expression NAME refers to a time label (:code) or a clock (clk*2), the only forms that
 	// parseTimeTick cannot always resolve.
+	// It is also true for a number the regex lets through but that cannot be read (too large for an int, or
+	// "1.2.3"), which parseTimeTick resolves to null too.
 	public static boolean refersToLabelOrClock(String name, RegexResult arg) {
-		return arg.get(name + "CODE", 0) != null || arg.get(name + "CLOCK", 0) != null;
+		return arg.get(name + "CODE", 0) != null || arg.get(name + "CLOCK", 0) != null
+				|| invalidNumber(name, arg) != null;
+	}
+
+	// The first number of the time expression NAME that cannot be read, or null when there is none.
+	private static String invalidNumber(String name, RegexResult arg) {
+		final String delta = arg.get(name + "CODE", 1);
+		// [-+][.\d]+ : BigDecimal and Double read the same strings of this shape
+		if (delta != null && NumberParser.isDouble(delta) == false)
+			return delta;
+		if (arg.get(name + "CLOCK", 0) != null && NumberParser.isInt(arg.get(name + "CLOCK", 1)) == false)
+			return arg.get(name + "CLOCK", 1);
+		for (String key : new String[] { "HOUR", "DATE" })
+			if (arg.get(name + key, 0) != null)
+				for (int i = 0; i < 3; i++)
+					if (NumberParser.isInt(arg.get(name + key, i)) == false)
+						return arg.get(name + key, i);
+		return null;
 	}
 
 	// The error message for a time expression NAME that parseTimeTick resolved to null.
 	public static String unknownTime(String name, RegexResult arg) {
+		final String invalid = invalidNumber(name, arg);
+		if (invalid != null)
+			return "Invalid number \"" + invalid + "\"";
+
 		final String code = arg.get(name + "CODE", 0);
 		if (code != null)
 			return "Unknown time label :" + code;
@@ -88,6 +112,9 @@ public class TimeTickBuilder {
 	}
 
 	public static TimeTick parseTimeTick(String name, RegexResult arg, Clocks clock) {
+		if (invalidNumber(name, arg) != null)
+			return null;
+
 		final String code = arg.get(name + "CODE", 0);
 		if (code != null) {
 			final String delta = arg.get(name + "CODE", 1);
@@ -100,22 +127,23 @@ public class TimeTickBuilder {
 		}
 		final String clockName = arg.get(name + "CLOCK", 0);
 		if (clockName != null) {
-			final int number = Integer.parseInt(arg.get(name + "CLOCK", 1));
+			// Checked by invalidNumber
+			final int number = NumberParser.parseInt(arg.get(name + "CLOCK", 1), 0);
 			return clock.getClockValue(clockName, number);
 		}
 		final String hour = arg.get(name + "HOUR", 0);
 		if (hour != null) {
-			final int h = Integer.parseInt(arg.get(name + "HOUR", 0));
-			final int m = Integer.parseInt(arg.get(name + "HOUR", 1));
-			final int s = Integer.parseInt(arg.get(name + "HOUR", 2));
+			final int h = NumberParser.parseInt(arg.get(name + "HOUR", 0), 0);
+			final int m = NumberParser.parseInt(arg.get(name + "HOUR", 1), 0);
+			final int s = NumberParser.parseInt(arg.get(name + "HOUR", 2), 0);
 			final BigDecimal value = new BigDecimal(3600 * h + 60 * m + s);
 			return new TimeTick(value, TimingFormat.HOUR);
 		}
 		final String date = arg.get(name + "DATE", 0);
 		if (date != null) {
-			final int yy = Integer.parseInt(arg.get(name + "DATE", 0));
-			final int mm = Integer.parseInt(arg.get(name + "DATE", 1));
-			final int dd = Integer.parseInt(arg.get(name + "DATE", 2));
+			final int yy = NumberParser.parseInt(arg.get(name + "DATE", 0), 0);
+			final int mm = NumberParser.parseInt(arg.get(name + "DATE", 1), 0);
+			final int dd = NumberParser.parseInt(arg.get(name + "DATE", 2), 0);
 
 			return TimingFormat.createDate(yy, mm, dd, clock.getTimingFormatDate());
 		}

@@ -1,0 +1,8 @@
+---
+output: svg
+expected-description: (2 participants)
+---
+@startuml
+sprite foo <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><g transform="matrix(1.2.3,0,0,1,0,0)"><circle cx="5" cy="abc" r="3"/></g><text x="1..2" y="5" font-size="big">a</text><rect width="5" height="5" stroke-width="1.2.3" transform="scale(1..2)"/></svg>
+Alice -> Bob : <$foo>
+@enduml

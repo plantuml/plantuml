@@ -49,6 +49,7 @@ import net.sourceforge.plantuml.regex.RegexOptional;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.sequencediagram.SequenceDiagram;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandAutonumberResume extends SingleLineCommand2<SequenceDiagram> {
 
@@ -115,7 +116,10 @@ public class CommandAutonumberResume extends SingleLineCommand2<SequenceDiagram>
 		if (inc == null) {
 			diagram.getAutoNumber().resume(decimalFormat);
 		} else {
-			diagram.getAutoNumber().resume(Integer.parseInt(inc), decimalFormat);
+			final Integer value = NumberParser.parseIntOrNull(inc);
+			if (value == null)
+				return CommandExecutionResult.error("Invalid number \"" + inc + "\"");
+			diagram.getAutoNumber().resume(value, decimalFormat);
 		}
 		return CommandExecutionResult.ok();
 	}

@@ -1,0 +1,8 @@
+---
+output: svg
+expected-description: (2 participants)
+---
+@startuml
+skinparam arrowThickness 1.2.3
+Alice -> Bob
+@enduml

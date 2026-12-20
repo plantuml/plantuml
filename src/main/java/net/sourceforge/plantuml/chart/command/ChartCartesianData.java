@@ -149,11 +149,10 @@ final class ChartCartesianData {
 	}
 
 	private static Double parseNumber(String text) {
-		try {
-			return ChartNumber.parse(text);
-		} catch (NumberFormatException e) {
+		final double value = ChartNumber.parse(text);
+		if (Double.isNaN(value))
 			return null;
-		}
+		return value;
 	}
 
 	// Splits on a separator outside quotes and outside nested brackets; null when unbalanced

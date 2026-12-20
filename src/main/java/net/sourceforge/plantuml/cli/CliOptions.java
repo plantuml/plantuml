@@ -63,6 +63,7 @@ import net.sourceforge.plantuml.security.SFile;
 import net.sourceforge.plantuml.security.SecurityUtils;
 import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.utils.MyCollections;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CliOptions {
 
@@ -309,31 +310,23 @@ public class CliOptions {
 		final String value = flags.getString(CliFlag.DECIMAL);
 		if (value == null)
 			return -1;
-		try {
-			final int result = Integer.parseInt(value.trim());
-			return result >= 0 ? result : -1;
-		} catch (NumberFormatException e) {
-			return -1;
-		}
+		final int result = NumberParser.parseInt(value.trim(), -1);
+		return result >= 0 ? result : -1;
 	}
 
 	public final int getNbThreads() {
 		final String value = flags.getString(CliFlag.NB_THREAD);
-		if (value != null && "auto".equalsIgnoreCase(value) == false)
-			try {
-				return Integer.parseInt(value);
-			} catch (Throwable t) {
-			}
+		if (value != null && "auto".equalsIgnoreCase(value) == false) {
+			final Integer result = NumberParser.parseIntOrNull(value);
+			if (result != null)
+				return result;
+		}
 		return defaultNbThreads();
 	}
 
 	public final int getLoop() {
 		final String value = flags.getString(CliFlag.LOOP);
-		try {
-			return Integer.parseInt(value);
-		} catch (Throwable t) {
-		}
-		return 1;
+		return NumberParser.parseInt(value, 1);
 	}
 
 	public static int defaultNbThreads() {
@@ -345,11 +338,7 @@ public class CliOptions {
 	}
 
 	public final int getImageIndex() {
-		try {
-			return Integer.parseInt(flags.getString(CliFlag.PIPE_IMAGE_INDEX));
-		} catch (Exception e) {
-			return 0;
-		}
+		return NumberParser.parseInt(flags.getString(CliFlag.PIPE_IMAGE_INDEX), 0);
 	}
 
 	public String getFileDir() {

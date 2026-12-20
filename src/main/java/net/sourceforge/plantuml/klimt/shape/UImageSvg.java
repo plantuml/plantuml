@@ -41,6 +41,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import net.sourceforge.plantuml.klimt.UShape;
+import net.sourceforge.plantuml.utils.NumberParser;
 import net.sourceforge.plantuml.utils.SignatureUtils;
 
 public class UImageSvg implements UShape {
@@ -121,24 +122,31 @@ public class UImageSvg implements UShape {
 		if (m2.find()) {
 			if ("width".equals(name)) {
 				final String s = m2.group(3);
+				// "1.2.3" matches [0-9.]+ but is not a number: the viewBox is then
+				// ignored, as if it were missing.
 				// Round up (not down): a floor here understates the declared box, and
 				// that undersized box is later reused as a hard viewport when this
 				// embedded SVG is re-wrapped without its own viewBox, clipping up to
 				// 1 unit of real content (see issue #2735, embedded-diagram overflow).
-				final int width = (int) Math.ceil(Double.parseDouble(s));
-				return width;
+				final double width = NumberParser.parseDouble(s, Double.NaN);
+				if (Double.isNaN(width) == false)
+					return (int) Math.ceil(width);
 			}
 			if ("height".equals(name)) {
 				final String s = m2.group(4);
-				final int result = (int) Math.ceil(Double.parseDouble(s));
-				return result;
+				final double height = NumberParser.parseDouble(s, Double.NaN);
+				if (Double.isNaN(height) == false)
+					return (int) Math.ceil(height);
 			}
 		}
 		final Pattern p = Pattern.compile("(?i)<svg[^>]+" + name + "\\W+(\\d+)");
 		final Matcher m = p.matcher(svg);
 		if (m.find()) {
 			final String s = m.group(1);
-			return Integer.parseInt(s);
+			// Too large for an int: handled like a missing attribute
+			final Integer result = NumberParser.parseIntOrNull(s);
+			if (result != null)
+				return result;
 		}
 
 		throw new IllegalStateException("Cannot find " + name);

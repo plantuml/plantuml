@@ -44,6 +44,7 @@ import net.sourceforge.plantuml.klimt.color.HColors;
 import net.sourceforge.plantuml.klimt.font.UFontFace;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
 import net.sourceforge.plantuml.style.AutomaticCounter;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class ValueImpl implements Value {
 
@@ -139,11 +140,8 @@ public class ValueImpl implements Value {
 	@Override
 	public int asInt() {
 		if (asIntCache == Integer.MIN_VALUE) {
-			final String s = extractDigits();
-			if (s.length() == 0)
-				asIntCache = 0;
-			else
-				asIntCache = Integer.parseInt(s);
+			// No digit at all, or too many for an int: 0
+			asIntCache = NumberParser.parseInt(extractDigits(), 0);
 		}
 		return asIntCache;
 	}
@@ -151,11 +149,8 @@ public class ValueImpl implements Value {
 	@Override
 	public int asIntButMinusOneIfError() {
 		if (asIntButMinusOneIfErrorCache == Integer.MIN_VALUE) {
-			final String s = extractDigits();
-			if (s.length() == 0)
-				asIntButMinusOneIfErrorCache = -1;
-			else
-				asIntButMinusOneIfErrorCache = Integer.parseInt(s);
+			// No digit at all, or too many for an int: -1
+			asIntButMinusOneIfErrorCache = NumberParser.parseInt(extractDigits(), -1);
 		}
 		return asIntButMinusOneIfErrorCache;
 	}
@@ -182,15 +177,8 @@ public class ValueImpl implements Value {
 					sb.append(c);
 
 			}
-			if (sb.length() == 0)
-				asDoubleCache = Double.NaN;
-			else
-				try {
-					asDoubleCache = Double.parseDouble(sb.toString());
-				} catch (NumberFormatException e) {
-					// "1.2.3" and the like: digits and dots, but not a number
-					asDoubleCache = Double.NaN;
-				}
+			// Empty, or "1.2.3" and the like (digits and dots, but not a number): NaN
+			asDoubleCache = NumberParser.parseDouble(sb, Double.NaN);
 		}
 		return asDoubleCache;
 	}

@@ -39,6 +39,7 @@ import java.util.regex.Pattern;
 
 import net.sourceforge.plantuml.klimt.UTranslate;
 import net.sourceforge.plantuml.klimt.geom.XDimension2D;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class ClockwiseTopRightBottomLeft {
 
@@ -70,35 +71,27 @@ public class ClockwiseTopRightBottomLeft {
 
 		final String[] split = SPACES.split(value.trim());
 
-		try {
-			switch (split.length) {
-			case 1: {
-				final double v = Integer.parseInt(split[0]);
-				return new ClockwiseTopRightBottomLeft(v, v, v, v);
-			}
-			case 2: {
-				final double a = Integer.parseInt(split[0]);
-				final double b = Integer.parseInt(split[1]);
-				return new ClockwiseTopRightBottomLeft(a, b, a, b);
-			}
-			case 3: {
-				final double a = Integer.parseInt(split[0]);
-				final double b = Integer.parseInt(split[1]);
-				final double c = Integer.parseInt(split[2]);
-				return new ClockwiseTopRightBottomLeft(a, b, c, b);
-			}
-			case 4: {
-				final double a = Integer.parseInt(split[0]);
-				final double b = Integer.parseInt(split[1]);
-				final double c = Integer.parseInt(split[2]);
-				final double d = Integer.parseInt(split[3]);
-				return new ClockwiseTopRightBottomLeft(a, b, c, d);
-			}
-			default:
-				return none();
-			}
-		} catch (NumberFormatException e) {
+		if (split.length > 4)
 			return none();
+
+		// An empty or overflowing number makes the whole value invalid
+		final double[] v = new double[split.length];
+		for (int i = 0; i < split.length; i++) {
+			final Integer n = NumberParser.parseIntOrNull(split[i]);
+			if (n == null)
+				return none();
+			v[i] = n;
+		}
+
+		switch (v.length) {
+		case 1:
+			return new ClockwiseTopRightBottomLeft(v[0], v[0], v[0], v[0]);
+		case 2:
+			return new ClockwiseTopRightBottomLeft(v[0], v[1], v[0], v[1]);
+		case 3:
+			return new ClockwiseTopRightBottomLeft(v[0], v[1], v[2], v[1]);
+		default:
+			return new ClockwiseTopRightBottomLeft(v[0], v[1], v[2], v[3]);
 		}
 	}
 

@@ -34,6 +34,8 @@
  */
 package net.sourceforge.plantuml.chart.command;
 
+import net.sourceforge.plantuml.utils.NumberParser;
+
 /**
  * Reads the numbers written in a chart.
  *
@@ -43,6 +45,8 @@ package net.sourceforge.plantuml.chart.command;
  * fitting an automatic range to it never ended (issue #3030), and drawing it crashed
  * or left NaN in the output. They are rejected here, as any other invalid number, so
  * that the caller reports the line with its usual message.
+ *
+ * Nothing is thrown: an invalid number is NaN, which the caller tests.
  */
 final class ChartNumber {
 
@@ -50,14 +54,13 @@ final class ChartNumber {
 	}
 
 	/**
-	 * The finite value of text.
-	 *
-	 * @throws NumberFormatException when text is not a number, or is not a finite one
+	 * The finite value of text, or NaN when text is not a number, or is not a finite
+	 * one: callers test the result with {@link Double#isNaN(double)}.
 	 */
 	static double parse(String text) {
-		final double value = Double.parseDouble(text);
-		if (Double.isNaN(value) || Double.isInfinite(value))
-			throw new NumberFormatException("Not a finite number: " + text);
+		final double value = NumberParser.parseDouble(text, Double.NaN);
+		if (Double.isInfinite(value))
+			return Double.NaN;
 		return value;
 	}
 

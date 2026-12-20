@@ -46,6 +46,7 @@ import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandScaleMaxWidth extends SingleLineCommand2<AbstractDiagram> {
 
@@ -79,7 +80,9 @@ public class CommandScaleMaxWidth extends SingleLineCommand2<AbstractDiagram> {
 	@Override
 	protected CommandExecutionResult executeArg(AbstractDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
-		final double width = Double.parseDouble(arg.get("WIDTH", 0));
+		final double width = NumberParser.parseDouble(arg.get("WIDTH", 0), Double.NaN);
+		if (Double.isNaN(width))
+			return CommandExecutionResult.error("Invalid number \"" + arg.get("WIDTH", 0) + "\"");
 		diagram.setScale(new ScaleMaxWidth(width));
 		return CommandExecutionResult.ok();
 	}

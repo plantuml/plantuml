@@ -1,0 +1,13 @@
+---
+output: svg
+expected-description: MindMap
+---
+@startmindmap
+<style>
+root {
+  FontSize 1.2.3
+}
+</style>
+* root
+** child
+@endmindmap

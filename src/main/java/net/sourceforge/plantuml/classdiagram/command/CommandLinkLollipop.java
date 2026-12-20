@@ -61,6 +61,7 @@ import net.sourceforge.plantuml.regex.RegexOptional;
 import net.sourceforge.plantuml.regex.RegexOr;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 final public class CommandLinkLollipop extends SingleLineCommand2<AbstractClassOrObjectDiagram> {
 
@@ -270,7 +271,11 @@ final public class CommandLinkLollipop extends SingleLineCommand2<AbstractClassO
 				linkType, linkArg.withQuantifier(firstLabel, secondLabel).withDistanceAngle(diagram.getLabeldistance(),
 						diagram.getLabelangle()));
 		diagram.resetPragmaLabel();
-		addLink(diagram, link, arg.get("HEADER", 0));
+		// "1.2.3" goes through the regex
+		final String weight = arg.get("HEADER", 0);
+		if (weight != null && NumberParser.isDouble(weight) == false)
+			return CommandExecutionResult.error("Invalid number \"" + weight + "\"");
+		addLink(diagram, link, weight);
 
 		return CommandExecutionResult.ok();
 	}
@@ -293,7 +298,7 @@ final public class CommandLinkLollipop extends SingleLineCommand2<AbstractClassO
 			// }
 			// }
 		} else {
-			link.setWeight(Double.parseDouble(weight));
+			link.setWeight(NumberParser.parseDouble(weight, 0));
 		}
 	}
 

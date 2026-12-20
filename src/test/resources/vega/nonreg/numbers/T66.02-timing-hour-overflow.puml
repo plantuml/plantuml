@@ -1,0 +1,12 @@
+---
+output: svg
+expected-description: (Error)
+expected-status: 400
+expected-error-line: 2
+expected-error-message: 'Invalid number "99999999999" (Assumed diagram type: timing)'
+---
+@startuml
+robust "Web" as W
+@99999999999:1:1
+W is Idle
+@enduml

@@ -1,0 +1,10 @@
+---
+output: svg
+expected-description: (Error)
+expected-status: 400
+expected-error-line: 1
+expected-error-message: 'Invalid donut size 1..2% (Assumed diagram type: chart)'
+---
+@startchart
+pie [A: 1, B: 2] donut 1..2%
+@endchart

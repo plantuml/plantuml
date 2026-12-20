@@ -38,6 +38,7 @@ package net.sourceforge.plantuml.style.parser;
 import java.util.Locale;
 
 import net.sourceforge.plantuml.style.SName;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 /**
  * One alternative name inside a (possibly comma-separated) selector list, exactly as it
@@ -81,11 +82,10 @@ public final class RawSelector {
 
 		if (raw.startsWith("depth(") && raw.endsWith(")")) {
 			final String inside = raw.substring("depth(".length(), raw.length() - 1).trim();
-			try {
-				return new RawSelector(Kind.DEPTH, raw, null, Integer.parseInt(inside));
-			} catch (NumberFormatException e) {
-				// Not really a depth(...) selector after all: fall through and classify as usual.
-			}
+			final Integer depth = NumberParser.parseIntOrNull(inside);
+			if (depth != null)
+				return new RawSelector(Kind.DEPTH, raw, null, depth);
+			// Not really a depth(...) selector after all: fall through and classify as usual.
 		}
 
 		final SName sname = SName.retrieve(raw);

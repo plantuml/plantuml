@@ -148,12 +148,12 @@ final class ChartDataItems {
 
 		item = unquote(item).trim();
 		Double value = null;
-		if (item.isEmpty() == false)
-			try {
-				value = ChartNumber.parse(item);
-			} catch (NumberFormatException e) {
+		if (item.isEmpty() == false) {
+			final double parsed = ChartNumber.parse(item);
+			if (Double.isNaN(parsed))
 				return "Invalid number \"" + item + "\"";
-			}
+			value = parsed;
+		}
 
 		keys.add(key);
 		values.add(value);

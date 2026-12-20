@@ -49,6 +49,7 @@ import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.sequencediagram.SequenceDiagram;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandHSpace extends SingleLineCommand2<SequenceDiagram> {
 
@@ -86,7 +87,10 @@ public class CommandHSpace extends SingleLineCommand2<SequenceDiagram> {
 			ParserPass currentPass) {
 		final String size = arg.get("VALUE", 0);
 		if (StringUtils.isNotEmpty(size)) {
-			diagram.hspace(Integer.parseInt(size));
+			final Integer value = NumberParser.parseIntOrNull(size);
+			if (value == null)
+				return CommandExecutionResult.error("Invalid number \"" + size + "\"");
+			diagram.hspace(value);
 		} else {
 			diagram.hspace();
 		}

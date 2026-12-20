@@ -49,6 +49,7 @@ import net.sourceforge.plantuml.regex.RegexOptional;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.timingdiagram.TimingDiagram;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandScalePixel extends SingleLineCommand2<TimingDiagram> {
 
@@ -116,8 +117,9 @@ public class CommandScalePixel extends SingleLineCommand2<TimingDiagram> {
 
 	@Override
 	final protected CommandExecutionResult executeArg(TimingDiagram diagram, LineLocation location, RegexResult arg, ParserPass currentPass) {
-		final long tick = Long.parseLong(arg.get("TICK", 0)) * getUnitFactor(arg.get("UNIT", 0));
-		final long pixel = Long.parseLong(arg.get("PIXEL", 0));
+		// -1 when too large for a long: a bad value, as 0
+		final long tick = NumberParser.parseLong(arg.get("TICK", 0), -1) * getUnitFactor(arg.get("UNIT", 0));
+		final long pixel = NumberParser.parseLong(arg.get("PIXEL", 0), -1);
 		if (tick <= 0 || pixel <= 0)
 			return CommandExecutionResult.error("Bad value");
 

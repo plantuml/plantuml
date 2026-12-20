@@ -109,13 +109,12 @@ public class CommandChartRAxis extends SingleLineCommand2<ChartDiagram> {
 
 		Double min = null;
 		Double max = null;
-		if (minStr != null && maxStr != null)
-			try {
-				min = ChartNumber.parse(minStr);
-				max = ChartNumber.parse(maxStr);
-			} catch (NumberFormatException e) {
+		if (minStr != null && maxStr != null) {
+			min = ChartNumber.parse(minStr);
+			max = ChartNumber.parse(maxStr);
+			if (Double.isNaN(min) || Double.isNaN(max))
 				return CommandExecutionResult.error("Invalid number format in axis range");
-			}
+		}
 
 		Map<Double, String> customTicks = null;
 		if (ticksStr != null) {
@@ -125,14 +124,13 @@ public class CommandChartRAxis extends SingleLineCommand2<ChartDiagram> {
 		}
 
 		Double tickSpacing = null;
-		if (spacingStr != null)
-			try {
-				tickSpacing = ChartNumber.parse(spacingStr);
-				if (tickSpacing <= 0)
-					return CommandExecutionResult.error("Tick spacing must be greater than 0");
-			} catch (NumberFormatException e) {
+		if (spacingStr != null) {
+			tickSpacing = ChartNumber.parse(spacingStr);
+			if (Double.isNaN(tickSpacing))
 				return CommandExecutionResult.error("Invalid number format in spacing value");
-			}
+			if (tickSpacing <= 0)
+				return CommandExecutionResult.error("Tick spacing must be greater than 0");
+		}
 
 		final Boolean circleGrid = gridStr == null ? null : Boolean.valueOf(gridStr.equals("circle"));
 		return diagram.setRadialAxis(min, max, customTicks, tickSpacing, circleGrid);

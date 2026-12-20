@@ -48,6 +48,7 @@ import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.StyleScheme;
 import net.sourceforge.plantuml.utils.BlocLines;
 import net.sourceforge.plantuml.utils.CharInspector;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 /**
  * Turns the raw text of a .skin file into a {@link RawStyleSheet}: a literal tree of
@@ -266,12 +267,9 @@ public final class RawStyleParser {
 			if (c >= '0' && c <= '9' || c == '.')
 				digits.append(c);
 		}
-		try {
-			Double.parseDouble(digits.toString());
-		} catch (NumberFormatException e) {
+		if (NumberParser.isDouble(digits) == false)
 			throw new StyleParsingException("Invalid value '" + value + "' for " + pname + ": a number is expected",
 					statementLine);
-		}
 	}
 
 	/**

@@ -43,6 +43,7 @@ import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.regex.Matcher2;
 import net.sourceforge.plantuml.regex.Pattern2;
 import net.sourceforge.plantuml.style.ISkinSimple;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandCreoleSizeChange implements Command {
 
@@ -83,9 +84,11 @@ public class CommandCreoleSizeChange implements Command {
 		if (m.find() == false)
 			throw new IllegalStateException();
 
-		final int size = Integer.parseInt(m.group(2));
 		final FontConfiguration fc1 = stripe.getActualFontConfiguration();
-		final FontConfiguration fc2 = fc1.changeSize(size);
+		// A size too large for an int is ignored
+		final FontConfiguration fc2 = NumberParser.isInt(m.group(2))
+				? fc1.changeSize(NumberParser.parseInt(m.group(2), 0))
+				: fc1;
 		// final FontConfiguration fc2 = new AddStyle(style, null).apply(fc1);
 		stripe.setActualFontConfiguration(fc2);
 		stripe.analyzeAndAdd(m.group(3));

@@ -48,6 +48,7 @@ import com.plantuml.ubrex.builder.UBrexZeroOrMore;
 import net.sourceforge.plantuml.gantt.Failable;
 import net.sourceforge.plantuml.gantt.GanttDiagram;
 import net.sourceforge.plantuml.gantt.ngm.Load;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class ComplementDuration implements Something<GanttDiagram> {
 
@@ -81,20 +82,29 @@ public class ComplementDuration implements Something<GanttDiagram> {
 
 		// The first element is captured under CNUM0/CUNIT0, the repeated ones
 		// under CNUM1/CUNIT1.
-		accumulate(gantt, totals, arg.findFirstValueByKey("CNUM0"), arg.findFirstValueByKey("CUNIT0"));
+		final String num0 = arg.findFirstValueByKey("CNUM0");
+		if (accumulate(gantt, totals, num0, arg.findFirstValueByKey("CUNIT0")) == false)
+			return Failable.error("Invalid number \"" + num0 + "\"");
 
 		final List<String> cnum = arg.findValuesByKey("CNUM1");
 		final List<String> cunit = arg.findValuesByKey("CUNIT1");
 		for (int i = 0; i < cnum.size(); i++)
-			accumulate(gantt, totals, cnum.get(i), cunit.get(i));
+			if (accumulate(gantt, totals, cnum.get(i), cunit.get(i)) == false)
+				return Failable.error("Invalid number \"" + cnum.get(i) + "\"");
 
 		final Duration duration = gantt.durationOfDaysHoursMinutesSeconds(totals[0], totals[1], totals[2], totals[3]);
 
 		return Failable.ok(Load.of(duration));
 	}
 
-	private static void accumulate(GanttDiagram gantt, int[] totals, String num, String unit) {
-		final int value = Integer.parseInt(num);
+	/**
+	 * @return false when num is too large for an int
+	 */
+	private static boolean accumulate(GanttDiagram gantt, int[] totals, String num, String unit) {
+		final Integer parsed = NumberParser.parseIntOrNull(num);
+		if (parsed == null)
+			return false;
+		final int value = parsed;
 		switch (unit.charAt(0)) {
 		case 'H':
 		case 'h':
@@ -124,5 +134,6 @@ public class ComplementDuration implements Something<GanttDiagram> {
 		default:
 			throw new IllegalArgumentException("unknown time unit: " + unit);
 		}
+		return true;
 	}
 }

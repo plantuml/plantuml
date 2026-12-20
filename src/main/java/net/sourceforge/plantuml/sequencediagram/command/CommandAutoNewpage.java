@@ -48,6 +48,7 @@ import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.sequencediagram.SequenceDiagram;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandAutoNewpage extends SingleLineCommand2<SequenceDiagram> {
 
@@ -78,7 +79,10 @@ public class CommandAutoNewpage extends SingleLineCommand2<SequenceDiagram> {
 	@Override
 	protected CommandExecutionResult executeArg(SequenceDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
-		diagram.setAutonewpage(Integer.parseInt(arg.get("VALUE", 0)));
+		final Integer value = NumberParser.parseIntOrNull(arg.get("VALUE", 0));
+		if (value == null)
+			return CommandExecutionResult.error("Invalid number \"" + arg.get("VALUE", 0) + "\"");
+		diagram.setAutonewpage(value);
 		return CommandExecutionResult.ok();
 	}
 

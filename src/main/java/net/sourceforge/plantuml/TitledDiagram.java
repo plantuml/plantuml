@@ -78,6 +78,7 @@ import net.sourceforge.plantuml.style.StyleLoader;
 import net.sourceforge.plantuml.style.StyleQueries;
 import net.sourceforge.plantuml.style.parser.StyleParsingException;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 import net.sourceforge.plantuml.warning.Warning;
 
 public abstract class TitledDiagram extends UgDiagram implements Annotated, WithSprite {
@@ -455,7 +456,8 @@ public abstract class TitledDiagram extends UgDiagram implements Annotated, With
 		if (!DIGITS.matcher(value).matches())
 			return null;
 
-		final int widthwarning = Integer.parseInt(value);
+		// A limit too large for an int is never reached
+		final int widthwarning = NumberParser.parseInt(value, Integer.MAX_VALUE);
 		if (actualWidth > widthwarning)
 			return "The image is " + ((int) actualWidth) + " pixel width. (Warning limit is " + widthwarning + ")";
 

@@ -1,0 +1,10 @@
+---
+output: utxt
+expected-description: (Error)
+expected-status: 400
+expected-error-line: 1
+expected-error-message: Syntax Error? (Assumed diagram type: sequence)
+---
+@startuml
+sudoku zzzzzzzzzzzzzzzzzzz
+@enduml

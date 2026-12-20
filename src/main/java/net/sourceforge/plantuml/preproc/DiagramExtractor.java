@@ -42,6 +42,7 @@ import net.sourceforge.plantuml.log.Logme;
 import net.sourceforge.plantuml.text.StringLocated;
 import net.sourceforge.plantuml.utils.Log;
 import net.sourceforge.plantuml.utils.StartUtils;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class DiagramExtractor implements ReadLine {
 
@@ -55,7 +56,9 @@ public class DiagramExtractor implements ReadLine {
 		int block = 0;
 		String uid = null;
 		if (suf != null && DIGITS.matcher(suf).matches())
-			block = Integer.parseInt(suf);
+			// A block number too large for an int cannot be found: the caller then
+			// reports that the diagram cannot be included
+			block = NumberParser.parseInt(suf, Integer.MAX_VALUE);
 		else
 			uid = suf;
 

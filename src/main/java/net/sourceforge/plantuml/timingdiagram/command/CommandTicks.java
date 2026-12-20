@@ -51,6 +51,7 @@ import net.sourceforge.plantuml.timingdiagram.AbstractNumericPlayer;
 import net.sourceforge.plantuml.timingdiagram.Player;
 import net.sourceforge.plantuml.timingdiagram.TimingDiagram;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandTicks extends SingleLineCommand2<TimingDiagram> {
 
@@ -96,7 +97,10 @@ public class CommandTicks extends SingleLineCommand2<TimingDiagram> {
 			return CommandExecutionResult.error("No such participant " + code);
 		}
 		if (player instanceof AbstractNumericPlayer) {
-			final int ticks = Integer.parseInt(arg.get("NUM", 0));
+			// -1 when too large for an int
+			final int ticks = NumberParser.parseInt(arg.get("NUM", 0), -1);
+			if (ticks == -1)
+				return CommandExecutionResult.error("Invalid number \"" + arg.get("NUM", 0) + "\"");
 			// The ticks are the multiples of this number, so 0 crashed with a division by zero
 			if (ticks == 0)
 				return CommandExecutionResult.error("The tick interval must be greater than 0");

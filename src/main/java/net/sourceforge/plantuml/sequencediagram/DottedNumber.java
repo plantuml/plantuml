@@ -40,6 +40,8 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import net.sourceforge.plantuml.utils.NumberParser;
+
 public class DottedNumber {
 
 	private final List<Integer> nums;
@@ -52,6 +54,9 @@ public class DottedNumber {
 
 	private static final Pattern p = Pattern.compile("(\\d+)|(\\D+)");
 
+	/**
+	 * @return null when a number is too large for an int
+	 */
 	public static DottedNumber create(String value) {
 		final Matcher m = p.matcher(value);
 		final List<Integer> nums = new ArrayList<>();
@@ -59,7 +64,10 @@ public class DottedNumber {
 		while (m.find()) {
 			final String part = m.group();
 			if (isDigit(part.charAt(0))) {
-				nums.add(Integer.parseInt(part));
+				final Integer num = NumberParser.parseIntOrNull(part);
+				if (num == null)
+					return null;
+				nums.add(num);
 			} else {
 				separators.add(part);
 			}

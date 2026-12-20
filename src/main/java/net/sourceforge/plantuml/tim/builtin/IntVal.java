@@ -44,6 +44,7 @@ import net.sourceforge.plantuml.tim.TContext;
 import net.sourceforge.plantuml.tim.TFunctionSignature;
 import net.sourceforge.plantuml.tim.TMemory;
 import net.sourceforge.plantuml.tim.expression.TValue;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class IntVal extends SimpleReturnFunction {
 
@@ -62,10 +63,9 @@ public class IntVal extends SimpleReturnFunction {
 	public TValue executeReturnFunction(TContext context, TMemory memory, StringLocated location, List<TValue> values,
 			Map<String, TValue> named) throws EaterException {
 		final String s = values.get(0).toString();
-		try {
-			return TValue.fromInt(Integer.parseInt(s));
-		} catch (NumberFormatException e) {
+		final Integer value = NumberParser.parseIntOrNull(s);
+		if (value == null)
 			throw new EaterException("Cannot convert " + s + " to integer.", location);
-		}
+		return TValue.fromInt(value);
 	}
 }

@@ -43,6 +43,7 @@ import net.sourceforge.plantuml.gantt.GanttDiagram;
 import net.sourceforge.plantuml.gantt.core.Moment;
 import net.sourceforge.plantuml.gantt.core.TaskAttribute;
 import net.sourceforge.plantuml.gantt.core.TaskInstant;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 abstract class AbstractComplementTaskInstant implements Something<GanttDiagram> {
 
@@ -58,14 +59,20 @@ abstract class AbstractComplementTaskInstant implements Something<GanttDiagram> 
 		final String nb1 = arg.findFirstValueByKey("COMPLEMENT_NB1");
 		if (nb1 != null) {
 			final int factor1 = arg.findFirstValueByKey("COMPLEMENT_DAY_OR_WEEK1").startsWith("w") ? gantt.daysInWeek() : 1;
-			final int days1 = Integer.parseInt(nb1) * factor1;
+			final Integer value1 = NumberParser.parseIntOrNull(nb1);
+			if (value1 == null)
+				return Failable.error("Invalid number \"" + nb1 + "\"");
+			final int days1 = value1 * factor1;
 
 			final String nb2 = arg.findFirstValueByKey("COMPLEMENT_NB2");
 			int days2 = 0;
 			if (nb2 != null) {
 				final int factor2 = arg.findFirstValueByKey("COMPLEMENT_DAY_OR_WEEK2").startsWith("w") ? gantt.daysInWeek()
 						: 1;
-				days2 = Integer.parseInt(nb2) * factor2;
+				final Integer value2 = NumberParser.parseIntOrNull(nb2);
+				if (value2 == null)
+					return Failable.error("Invalid number \"" + nb2 + "\"");
+				days2 = value2 * factor2;
 			}
 
 			int delta = days1 + days2;

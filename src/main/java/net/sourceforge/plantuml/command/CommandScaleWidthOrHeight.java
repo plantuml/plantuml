@@ -47,6 +47,7 @@ import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandScaleWidthOrHeight extends SingleLineCommand2<AbstractDiagram> {
 
@@ -81,7 +82,9 @@ public class CommandScaleWidthOrHeight extends SingleLineCommand2<AbstractDiagra
 	@Override
 	protected CommandExecutionResult executeArg(AbstractDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
-		final double size = Double.parseDouble(arg.get("VALUE", 0));
+		final double size = NumberParser.parseDouble(arg.get("VALUE", 0), Double.NaN);
+		if (Double.isNaN(size))
+			return CommandExecutionResult.error("Invalid number \"" + arg.get("VALUE", 0) + "\"");
 		final boolean width = "width".equalsIgnoreCase(arg.get("WIDTH", 0));
 		if (width) {
 			diagram.setScale(new ScaleWidth(size));

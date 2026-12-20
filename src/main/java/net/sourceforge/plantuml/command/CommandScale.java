@@ -47,6 +47,7 @@ import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexOptional;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandScale extends SingleLineCommand2<AbstractDiagram> {
 
@@ -95,12 +96,17 @@ public class CommandScale extends SingleLineCommand2<AbstractDiagram> {
 	@Override
 	protected CommandExecutionResult executeArg(AbstractDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
-		double scale = Double.parseDouble(arg.get("SCALE", 0));
+		// "1.2.3" goes through the regex
+		double scale = NumberParser.parseDouble(arg.get("SCALE", 0), Double.NaN);
+		if (Double.isNaN(scale))
+			return CommandExecutionResult.error("Invalid number \"" + arg.get("SCALE", 0) + "\"");
 		if (scale == 0)
 			return CommandExecutionResult.error("Scale cannot be zero");
 
 		if (arg.get("DIV", 0) != null) {
-			final double div = Double.parseDouble(arg.get("DIV", 0));
+			final double div = NumberParser.parseDouble(arg.get("DIV", 0), Double.NaN);
+			if (Double.isNaN(div))
+				return CommandExecutionResult.error("Invalid number \"" + arg.get("DIV", 0) + "\"");
 			if (div == 0)
 				return CommandExecutionResult.error("Scale cannot be zero");
 

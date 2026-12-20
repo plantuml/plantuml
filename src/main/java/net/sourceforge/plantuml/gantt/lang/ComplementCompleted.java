@@ -44,6 +44,7 @@ import com.plantuml.ubrex.builder.UBrexPart;
 import net.sourceforge.plantuml.gantt.Completion;
 import net.sourceforge.plantuml.gantt.Failable;
 import net.sourceforge.plantuml.gantt.GanttDiagram;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class ComplementCompleted implements Something<GanttDiagram> {
 
@@ -58,7 +59,10 @@ public class ComplementCompleted implements Something<GanttDiagram> {
 	@Override
 	public Failable<Completion> getMe(GanttDiagram diagram, CaptureLookup arg) {
 		final String value = arg.findFirstValueByKey("COMPLEMENT");
-		return Failable.ok(new Completion(Integer.parseInt(value)));
+		final Integer completion = NumberParser.parseIntOrNull(value);
+		if (completion == null)
+			return Failable.error("Invalid number \"" + value + "\"");
+		return Failable.ok(new Completion(completion));
 	}
 
 }

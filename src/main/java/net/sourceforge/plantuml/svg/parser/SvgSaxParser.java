@@ -50,6 +50,7 @@ import net.sourceforge.plantuml.klimt.shape.UText;
 import net.sourceforge.plantuml.openiconic.SvgPath;
 import net.sourceforge.plantuml.security.SImageIO;
 import net.sourceforge.plantuml.utils.Base64Coder;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 /**
  * Zero-dependency SAX-based SVG parser using only Java SDK components.
@@ -565,13 +566,9 @@ public class SvgSaxParser implements ISvgSpriteParser, GrayLevelRange {
 			// Extract all numeric tokens in order and pair them as (x, y).
 			final Matcher numMatcher = P_POINTS_NUMBER.matcher(pointsStr);
 			final List<Double> nums = new ArrayList<Double>();
-			while (numMatcher.find()) {
-				try {
-					nums.add(Double.parseDouble(numMatcher.group()));
-				} catch (NumberFormatException e) {
-					// skip malformed token
-				}
-			}
+			while (numMatcher.find())
+				// Always a valid number: the regex checked it
+				nums.add(NumberParser.parseDouble(pointsStr, numMatcher.start(), numMatcher.end(), 0.0));
 
 			net.sourceforge.plantuml.klimt.UPath path = new net.sourceforge.plantuml.klimt.UPath(
 					closed ? "polygon" : "polyline", null);
@@ -661,8 +658,9 @@ public class SvgSaxParser implements ISvgSpriteParser, GrayLevelRange {
 
 			UText utext = UText.build(textContent, fontConfig);
 
-			double x = xLocation != null && !xLocation.isEmpty() ? Double.parseDouble(xLocation) : 0;
-			double y = yLocation != null && !yLocation.isEmpty() ? Double.parseDouble(yLocation) : 0;
+			// Missing, empty or not a number: 0
+			double x = NumberParser.parseDouble(xLocation, 0);
+			double y = NumberParser.parseDouble(yLocation, 0);
 			double anchorShift = 0;
 			if (textAnchor != null && textAnchor.isEmpty() == false) {
 				double textWidth = utext.calculateDimension(elementUgs.getUg().getStringBounder()).getWidth();
@@ -988,24 +986,18 @@ public class SvgSaxParser implements ISvgSpriteParser, GrayLevelRange {
 			if (value == null || value.isEmpty())
 				return 0.0;
 
-			try {
-				if (value.endsWith("%"))
-					return clamp01(Double.parseDouble(value.substring(0, value.length() - 1)) / 100.0);
-				return clamp01(Double.parseDouble(value));
-			} catch (NumberFormatException e) {
-				return 0.0;
-			}
+			// An invalid value reads as 0, and clamp01(0) is the 0 it always gave
+			if (value.endsWith("%"))
+				return clamp01(NumberParser.parseDouble(value, 0, value.length() - 1, 0.0) / 100.0);
+			return clamp01(NumberParser.parseDouble(value, 0.0));
 		}
 
 		private double parseOpacity(String value) {
 			if (value == null || value.isEmpty())
 				return 1.0;
 
-			try {
-				return clamp01(Double.parseDouble(value));
-			} catch (NumberFormatException e) {
-				return 1.0;
-			}
+			// An invalid value reads as 1, and clamp01(1) is the 1 it always gave
+			return clamp01(NumberParser.parseDouble(value, 1.0));
 		}
 
 		private double clamp01(double value) {
@@ -1080,15 +1072,13 @@ public class SvgSaxParser implements ISvgSpriteParser, GrayLevelRange {
 			if (value == null || value.isEmpty()) {
 				return defaultValue;
 			}
-			try {
-				if (value.endsWith("%")) {
-					return Double.parseDouble(value.substring(0, value.length() - 1)) / 100.0;
-				} else {
-					return Double.parseDouble(value);
-				}
-			} catch (NumberFormatException e) {
+			final boolean percent = value.endsWith("%");
+			final int end = percent ? value.length() - 1 : value.length();
+			final double result = NumberParser.parseDouble(value, 0, end, Double.NaN);
+			// NaN is either an invalid value or a "NaN" literal, read as such before
+			if (Double.isNaN(result) && NumberParser.isDouble(value, 0, end) == false)
 				return defaultValue;
-			}
+			return percent ? result / 100.0 : result;
 		}
 
 		private UGraphicWithScale applyStyleAndTransform(Attributes attrs, UGraphicWithScale ugs) {
@@ -1102,11 +1092,11 @@ public class SvgSaxParser implements ISvgSpriteParser, GrayLevelRange {
 			String strokeWidth = getAttrOrStyle(attrs, "stroke-width", "stroke-width");
 
 			if (strokeWidth != null && !strokeWidth.isEmpty()) {
-				try {
+				final double width = NumberParser.parseDouble(strokeWidth, Double.NaN);
+				// NaN is either an invalid value, ignored, or a "NaN" literal, read as such before
+				if (Double.isNaN(width) == false || NumberParser.isDouble(strokeWidth)) {
 					double scale = ugs.getInitialScale();
-					ugs = ugs.apply(UStroke.withThickness(scale * Double.parseDouble(strokeWidth)));
-				} catch (NumberFormatException ex) {
-					// ignore
+					ugs = ugs.apply(UStroke.withThickness(scale * width));
 				}
 			}
 
@@ -1235,11 +1225,9 @@ public class SvgSaxParser implements ISvgSpriteParser, GrayLevelRange {
 				if (part.isEmpty()) {
 					continue;
 				}
-				try {
-					values[idx++] = Double.parseDouble(part);
-				} catch (NumberFormatException e) {
-					// ignore invalid numbers
-				}
+				// An invalid number reads as 0: the index was incremented before
+				// Double.parseDouble used to throw, so it left a 0 in its place.
+				values[idx++] = NumberParser.parseDouble(part, 0.0);
 			}
 			if (idx == values.length) {
 				return values;
@@ -1256,12 +1244,8 @@ public class SvgSaxParser implements ISvgSpriteParser, GrayLevelRange {
 				return defaultSize;
 			}
 
-			try {
-				String cleaned = fontSizeStr.trim().replaceAll("(?i)(px|pt|em|rem)$", "");
-				return Integer.parseInt(cleaned);
-			} catch (NumberFormatException e) {
-				return defaultSize;
-			}
+			final String cleaned = fontSizeStr.trim().replaceAll("(?i)(px|pt|em|rem)$", "");
+			return NumberParser.parseInt(cleaned, defaultSize);
 		}
 
 		/**
@@ -1323,11 +1307,7 @@ public class SvgSaxParser implements ISvgSpriteParser, GrayLevelRange {
 			if (value == null || value.isEmpty()) {
 				return defaultValue;
 			}
-			try {
-				return Double.parseDouble(value);
-			} catch (NumberFormatException e) {
-				return defaultValue;
-			}
+			return NumberParser.parseDouble(value, defaultValue);
 		}
 	}
 

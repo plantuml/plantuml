@@ -41,6 +41,7 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 /**
  * Immutable value object that combines a font style (normal/italic) and a font
@@ -131,12 +132,10 @@ public class UFontFace {
 		case "bolder":
 			return of(UFontStyle.NORMAL, 800);
 		default:
-			try {
-				final int w = Integer.parseInt(trimmed);
-				return of(UFontStyle.NORMAL, w);
-			} catch (NumberFormatException e) {
+			final Integer w = NumberParser.parseIntOrNull(trimmed);
+			if (w == null)
 				return null;
-			}
+			return of(UFontStyle.NORMAL, w);
 		}
 	}
 

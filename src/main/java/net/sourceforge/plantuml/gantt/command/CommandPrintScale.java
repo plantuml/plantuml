@@ -51,6 +51,7 @@ import net.sourceforge.plantuml.regex.RegexOptional;
 import net.sourceforge.plantuml.regex.RegexOr;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandPrintScale extends SingleLineCommand2<GanttDiagram> {
 
@@ -94,8 +95,13 @@ public class CommandPrintScale extends SingleLineCommand2<GanttDiagram> {
 		diagram.setPrintScale(scale);
 
 		final String zoom = arg.get("ZOOM", 0);
-		if (zoom != null)
-			diagram.setFactorScale(Double.parseDouble(zoom));
+		if (zoom != null) {
+			// "1.2.3" goes through the regex
+			final double factor = NumberParser.parseDouble(zoom, Double.NaN);
+			if (Double.isNaN(factor))
+				return CommandExecutionResult.error("Invalid number \"" + zoom + "\"");
+			diagram.setFactorScale(factor);
+		}
 
 		final String option = arg.get("OPTION", 0);
 		if (option != null)
@@ -103,7 +109,9 @@ public class CommandPrintScale extends SingleLineCommand2<GanttDiagram> {
 				diagram.setWeeklyHeaderStrategy(WeeklyHeaderStrategy.DAY_OF_MONTH, 0);
 			else if (option.contains("numbering")) {
 				final String number = arg.get("NUMBER", 0);
-				final int weekStartingNumber = Integer.parseInt(number);
+				final Integer weekStartingNumber = NumberParser.parseIntOrNull(number);
+				if (weekStartingNumber == null)
+					return CommandExecutionResult.error("Invalid number \"" + number + "\"");
 				diagram.setWeeklyHeaderStrategy(WeeklyHeaderStrategy.FROM_N, weekStartingNumber);
 			}
 		return CommandExecutionResult.ok();

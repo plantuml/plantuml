@@ -41,6 +41,7 @@ import net.sourceforge.plantuml.command.PSystemBasicFactory;
 import net.sourceforge.plantuml.core.DiagramType;
 import net.sourceforge.plantuml.core.UmlSource;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class PSystemDitaaFactory extends PSystemBasicFactory<PSystemDitaa> {
 	// private StringBuilder data;
@@ -129,7 +130,9 @@ public class PSystemDitaaFactory extends PSystemBasicFactory<PSystemDitaa> {
 		final Matcher m = SCALE.matcher(line);
 		if (m.find()) {
 			final String number = m.group(1);
-			return Float.parseFloat(number);
+			// "1.2.3" used to crash: it is now ignored, like a missing scale
+			if (NumberParser.isDouble(number))
+				return Float.parseFloat(number);
 		}
 		return 1;
 	}

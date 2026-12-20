@@ -48,6 +48,7 @@ import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexOr;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandTaskCompleteDefault extends SingleLineCommand2<GanttDiagram> {
 
@@ -76,8 +77,9 @@ public class CommandTaskCompleteDefault extends SingleLineCommand2<GanttDiagram>
 	protected CommandExecutionResult executeArg(GanttDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
 
-		final int value = Integer.parseInt(arg.get("VALUE", 0));
-		if (value > 100)
+		// -1 when too large for an int
+		final int value = NumberParser.parseInt(arg.get("VALUE", 0), -1);
+		if (value > 100 || value == -1)
 			return CommandExecutionResult.error("Completetion must between 0 and 100");
 
 		diagram.setTaskDefaultCompletion(value);

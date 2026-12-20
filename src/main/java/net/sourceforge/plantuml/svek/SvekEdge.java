@@ -115,6 +115,7 @@ import net.sourceforge.plantuml.url.Url;
 import net.sourceforge.plantuml.utils.Direction;
 import net.sourceforge.plantuml.utils.Log;
 import net.sourceforge.plantuml.utils.Position;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 @DuplicateCode(reference = "SvekEdge, CucaDiagramFileMakerElk, CucaDiagramFileMakerSmetana")
 public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
@@ -964,13 +965,10 @@ public class SvekEdge extends XAbstractEdge implements XEdge, UDrawable {
 		// Apply corner rounding if pragma is set
 		final String radiusStr = pragma.getValue(PragmaKey.EDGE_CORNER_RADIUS);
 		if (radiusStr != null) {
-			try {
-				final double radius = Double.parseDouble(radiusStr);
-				if (radius > 0)
-					todraw.muteToRoundOrthogonalPaths(radius);
-			} catch (NumberFormatException e) {
-				// Ignore invalid radius values
-			}
+			// An invalid radius value reads as 0, and is ignored as such
+			final double radius = NumberParser.parseDouble(radiusStr, 0);
+			if (radius > 0)
+				todraw.muteToRoundOrthogonalPaths(radius);
 		}
 
 		UTranslate magneticForce1 = UTranslate.none();

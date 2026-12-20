@@ -46,6 +46,7 @@ import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandScaleMaxHeight extends SingleLineCommand2<AbstractDiagram> {
 
@@ -79,7 +80,9 @@ public class CommandScaleMaxHeight extends SingleLineCommand2<AbstractDiagram> {
 	@Override
 	protected CommandExecutionResult executeArg(AbstractDiagram diagram, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
-		final double height = Double.parseDouble(arg.get("HEIGHT", 0));
+		final double height = NumberParser.parseDouble(arg.get("HEIGHT", 0), Double.NaN);
+		if (Double.isNaN(height))
+			return CommandExecutionResult.error("Invalid number \"" + arg.get("HEIGHT", 0) + "\"");
 		diagram.setScale(new ScaleMaxHeight(height));
 		return CommandExecutionResult.ok();
 	}

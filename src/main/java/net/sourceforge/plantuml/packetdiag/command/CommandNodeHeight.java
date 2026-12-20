@@ -47,6 +47,7 @@ import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 /**
  * Parses and applies the {@code node_height=<N>} directive for {@code packetdiag} diagrams.
@@ -76,12 +77,11 @@ public class CommandNodeHeight extends SingleLineCommand2<PacketDiagram> {
 	@Override
 	protected CommandExecutionResult executeArg(PacketDiagram system, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
-		try {
-			// The original python implementation takes int, but it really should be a float number
-			system.updateNodeHeight(Integer.parseInt(arg.get("HEIGHT", 0)));
-		} catch (NumberFormatException e) {
-			return CommandExecutionResult.error("Height must be an integer", e);
-		}
+		// The original python implementation takes int, but it really should be a float number
+		final Integer height = NumberParser.parseIntOrNull(arg.get("HEIGHT", 0));
+		if (height == null)
+			return CommandExecutionResult.error("Height must be an integer");
+		system.updateNodeHeight(height);
 		return CommandExecutionResult.ok();
 	}
 

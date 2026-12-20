@@ -1,0 +1,13 @@
+---
+output: svg
+expected-description: (Timing Diagram)
+---
+@startuml
+analog "Level" as L
+@0
+L is 3
+@5
+L is abc
+@10
+L is 7
+@enduml

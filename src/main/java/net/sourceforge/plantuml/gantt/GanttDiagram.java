@@ -103,6 +103,7 @@ import net.sourceforge.plantuml.style.SName;
 import net.sourceforge.plantuml.style.Style;
 import net.sourceforge.plantuml.style.StyleQueries;
 import net.sourceforge.plantuml.utils.MyCollections;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class GanttDiagram extends TitledDiagram implements GanttStyle {
 
@@ -385,9 +386,10 @@ public class GanttDiagram extends TitledDiagram implements GanttStyle {
 		final Resource resource = getResource(m.group(1));
 		int percentage = 100;
 		if (m.group(3) != null)
-			percentage = Integer.parseInt(m.group(3));
+			// -1 when too large for an int: a bad argument, as 0
+			percentage = NumberParser.parseInt(m.group(3), -1);
 
-		if (percentage == 0)
+		if (percentage == 0 || percentage == -1)
 			return false;
 
 		result.addResource(resource, percentage);

@@ -46,6 +46,7 @@ import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.regex.Matcher2;
 import net.sourceforge.plantuml.regex.Pattern2;
 import net.sourceforge.plantuml.style.ISkinSimple;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandCreoleColorAndSizeChange implements Command {
 
@@ -92,8 +93,9 @@ public class CommandCreoleColorAndSizeChange implements Command {
 
 		final FontConfiguration fc1 = stripe.getActualFontConfiguration();
 		FontConfiguration fc2 = fc1;
-		if (m.group(2) != null)
-			fc2 = fc2.changeSize(Integer.parseInt(m.group(2)));
+		// A size too large for an int is ignored
+		if (m.group(2) != null && NumberParser.isInt(m.group(2)))
+			fc2 = fc2.changeSize(NumberParser.parseInt(m.group(2), 0));
 
 		if (m.group(3) != null) {
 			final String s = m.group(3);

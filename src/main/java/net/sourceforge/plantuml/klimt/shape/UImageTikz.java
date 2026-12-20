@@ -4,6 +4,7 @@ import net.sourceforge.plantuml.klimt.UShapeKind;
 import java.util.Objects;
 
 import net.sourceforge.plantuml.klimt.UShape;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class UImageTikz implements UShape {
 
@@ -55,13 +56,9 @@ public class UImageTikz implements UShape {
 	private static double parseScaleFactor(String texLine) {
 		final int start = texLine.indexOf('{') + 1;
 		final int end = texLine.indexOf('}', start);
-		if (start > 0 && end > start) {
-			try {
-				return Double.parseDouble(texLine.substring(start, end));
-			} catch (NumberFormatException e) {
-				// ignore
-			}
-		}
+		if (start > 0 && end > start)
+			// An invalid number is ignored: 1, as when there is none
+			return NumberParser.parseDouble(texLine, start, end, 1);
 		return 1;
 	}
 

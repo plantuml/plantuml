@@ -39,11 +39,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.sourceforge.plantuml.klimt.color.Colors;
-import net.sourceforge.plantuml.log.Logme;
 import net.sourceforge.plantuml.skin.ArrowConfiguration;
 import net.sourceforge.plantuml.stereo.Stereotype;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.SName;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 /**
  * A player whose states are numbers (a time series), as opposed to
@@ -89,12 +89,8 @@ public abstract class AbstractNumericPlayer extends Player {
 	}
 
 	private static double parseValue(String value) {
-		try {
-			return Double.parseDouble(value);
-		} catch (Exception e) {
-			Logme.error(e);
-			return 0;
-		}
+		// Not a number: 0
+		return NumberParser.parseDouble(value, 0);
 	}
 
 	@Override

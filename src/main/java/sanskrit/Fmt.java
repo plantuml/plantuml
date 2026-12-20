@@ -5,6 +5,8 @@ import java.math.MathContext;
 import java.math.RoundingMode;
 import java.util.List;
 
+import net.sourceforge.plantuml.utils.NumberParser;
+
 /** Number and string formatting: repr of floats, format specs, the % operator. */
 final class Fmt {
 	private Fmt() {
@@ -239,11 +241,9 @@ final class Fmt {
 		}
 		if (i != n)
 			return null;
-		try {
-			return Double.valueOf(Double.parseDouble(sb.toString()));
-		} catch (NumberFormatException e) {
-			return null;
-		}
+		// sb holds ASCII digits (at least one), an optional point and a complete
+		// exponent: Double.parseDouble cannot throw on it.
+		return Double.valueOf(Double.parseDouble(sb.toString()));
 	}
 
 	// ------------------------------------------------------------ repr of strings
@@ -983,11 +983,12 @@ final class Fmt {
 				throw PyOps.err(Types.INDEX_ERROR, "Replacement index " + auto + " out of range for positional args tuple");
 			value = args[idx];
 		} else if (isDigits(first)) {
-			int idx = firstArg + Integer.parseInt(first);
-			if (idx >= args.length)
+			// An index too large for an int is out of range, as in CPython
+			final int n = NumberParser.parseInt(first, Integer.MAX_VALUE);
+			if (n >= args.length - firstArg)
 				throw PyOps.err(Types.INDEX_ERROR,
 						"Replacement index " + first + " out of range for positional args tuple");
-			value = args[idx];
+			value = args[firstArg + n];
 		} else {
 			value = kw == null ? null : kw.get(first);
 			if (value == null)
@@ -1000,7 +1001,13 @@ final class Fmt {
 				if (close < 0)
 					throw PyOps.err(Types.VALUE_ERROR, "Missing ']' in format string");
 				String key = head.substring(i + 1, close);
-				Object k = isDigits(key) ? (Object) Integer.valueOf(Integer.parseInt(key)) : key;
+				Object k = key;
+				if (isDigits(key)) {
+					final Integer n = NumberParser.parseIntOrNull(key);
+					if (n == null)
+						throw PyOps.err(Types.OVERFLOW, "integer overflow (this interpreter has 32-bit integers)");
+					k = n;
+				}
 				value = PyOps.getitem(value, k);
 				i = close + 1;
 			} else if (head.charAt(i) == '.') {

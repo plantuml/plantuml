@@ -1,0 +1,11 @@
+---
+output: svg
+expected-description: (Error)
+expected-status: 400
+expected-error-line: 1
+expected-error-message: 'Scale interval invalid (Assumed diagram type: packet)'
+---
+@startpacketdiag
+scale_interval=99999999999
+0-15: Source Port
+@endpacketdiag

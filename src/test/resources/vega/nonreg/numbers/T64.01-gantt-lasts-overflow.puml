@@ -1,0 +1,10 @@
+---
+output: svg
+expected-description: (Error)
+expected-status: 400
+expected-error-line: 1
+expected-error-message: 'Invalid number "99999999999" (Assumed diagram type: gantt)'
+---
+@startgantt
+[Task] lasts 99999999999 days
+@endgantt

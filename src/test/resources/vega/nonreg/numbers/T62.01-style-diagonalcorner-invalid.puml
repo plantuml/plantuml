@@ -1,0 +1,16 @@
+---
+output: svg
+expected-status: 400
+expected-description: (Error)
+expected-error-line: 3
+expected-error-message: Error in style definition: Invalid value '1..5' for DiagonalCorner: a number is expected (Assumed diagram type: mindmap)
+---
+@startmindmap
+<style>
+root {
+  DiagonalCorner 1..5
+}
+</style>
+* root
+** child
+@endmindmap

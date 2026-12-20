@@ -86,6 +86,7 @@ import net.sourceforge.plantuml.style.ClockwiseTopRightBottomLeft;
 import net.sourceforge.plantuml.text.StringLocated;
 import net.sourceforge.plantuml.utils.BlocLines;
 import net.sourceforge.plantuml.utils.Log;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class PSystemSalt extends TitledDiagram {
 
@@ -214,8 +215,11 @@ public class PSystemSalt extends TitledDiagram {
 			} else if (s.startsWith("skinparam ")) {
 				// System.err.println("skipping " + s);
 			} else if (s.startsWith("scale ")) {
-				final double scale = Double.parseDouble(s.substring("scale ".length()));
-				this.setScale(new ScaleSimple(scale));
+				final double scale = NumberParser.parseDouble(s, "scale ".length(), s.length(), Double.NaN);
+				// A scale that is not a number is ignored, as the other lines of this loop
+				// (NaN is also a "NaN" literal, read as such before)
+				if (Double.isNaN(scale) == false || NumberParser.isDouble(s, "scale ".length(), s.length()))
+					this.setScale(new ScaleSimple(scale));
 				// System.err.println("skipping " + s);
 			} else if (s.startsWith("sprite $")) {
 				BlocLines block = BlocLines.singleString(s);

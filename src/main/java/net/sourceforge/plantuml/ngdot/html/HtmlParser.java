@@ -40,6 +40,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 /**
  * Reads an HTML-like label with the grammar of Graphviz {@code htmlparse.y}:
@@ -265,14 +266,11 @@ final class HtmlParser {
 	}
 
 	private static int entity(String name) {
-		try {
-			if (name.startsWith("#x") || name.startsWith("#X"))
-				return Integer.parseInt(name.substring(2), 16);
-			if (name.startsWith("#"))
-				return Integer.parseInt(name.substring(1));
-		} catch (NumberFormatException e) {
-			return -1;
-		}
+		// -1 when the number is invalid
+		if (name.startsWith("#x") || name.startsWith("#X"))
+			return NumberParser.parseInt(name, 2, name.length(), 16, -1);
+		if (name.startsWith("#"))
+			return NumberParser.parseInt(name, 1, name.length(), 10, -1);
 		final Integer result = ENTITIES.get(name);
 		return result == null ? -1 : result;
 	}

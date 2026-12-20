@@ -50,6 +50,7 @@ import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexOptional;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandComponent extends SingleLineCommand2<WireDiagram> {
 
@@ -98,8 +99,11 @@ public class CommandComponent extends SingleLineCommand2<WireDiagram> {
 		final String widthString = arg.get("WIDTH", 0);
 		final String heightString = arg.get("HEIGHT", 0);
 		if (widthString != null) {
-			width = Integer.parseInt(widthString);
-			height = Integer.parseInt(heightString);
+			// -1 when too large for an int
+			width = NumberParser.parseInt(widthString, -1);
+			height = NumberParser.parseInt(heightString, -1);
+			if (width == -1 || height == -1)
+				return CommandExecutionResult.error("Invalid number");
 		}
 
 		final String stringColor = arg.get("COLOR", 0);

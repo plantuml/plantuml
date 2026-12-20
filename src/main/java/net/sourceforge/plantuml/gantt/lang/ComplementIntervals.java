@@ -48,6 +48,7 @@ import net.sourceforge.plantuml.gantt.DaysAsDates;
 import net.sourceforge.plantuml.gantt.Failable;
 import net.sourceforge.plantuml.gantt.GanttDiagram;
 import net.sourceforge.plantuml.gantt.time.TimePoint;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class ComplementIntervals implements Something<GanttDiagram> {
 
@@ -88,19 +89,25 @@ public class ComplementIntervals implements Something<GanttDiagram> {
 		}
 
 		if (arg.findFirstValueByKey("ECOUNT1") != null)
-			return Failable.ok(resultE(gantt, arg));
+			return resultE(gantt, arg);
 
 		throw new IllegalStateException();
 	}
 
-	private DaysAsDates resultE(GanttDiagram gantt, CaptureLookup arg) {
-		final int day1 = Integer.parseInt(arg.findFirstValueByKey("ECOUNT1"));
-		final TimePoint date1 = gantt.getMinTimePoint().addDays(day1);
+	private Failable<DaysAsDates> resultE(GanttDiagram gantt, CaptureLookup arg) {
+		final String count1 = arg.findFirstValueByKey("ECOUNT1");
+		final String count2 = arg.findFirstValueByKey("ECOUNT2");
+		final Integer day1 = NumberParser.parseIntOrNull(count1);
+		if (day1 == null)
+			return Failable.error("Invalid number \"" + count1 + "\"");
+		final Integer day2 = NumberParser.parseIntOrNull(count2);
+		if (day2 == null)
+			return Failable.error("Invalid number \"" + count2 + "\"");
 
-		final int day2 = Integer.parseInt(arg.findFirstValueByKey("ECOUNT2"));
+		final TimePoint date1 = gantt.getMinTimePoint().addDays(day1);
 		final TimePoint date2 = gantt.getMinTimePoint().addDays(day2);
 
-		return new DaysAsDates(date1.toDay(), date2.toDay());
+		return Failable.ok(new DaysAsDates(date1.toDay(), date2.toDay()));
 	}
 
 }

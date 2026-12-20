@@ -6,6 +6,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import net.sourceforge.plantuml.utils.NumberParser;
+
 /**
  * Splits Python source into tokens, producing INDENT / DEDENT / NEWLINE the way
  * CPython does: no newline token inside brackets, blank and comment-only lines
@@ -266,14 +268,11 @@ final class PyLexer {
 			String digits = checkUnderscores(src.substring(digitsStart, pos));
 			if (digits.isEmpty())
 				throw error("invalid number literal");
-			long v;
-			try {
-				v = Long.parseLong(digits, radix);
-			} catch (NumberFormatException e) {
+			final Long v = NumberParser.parseLongOrNull(digits, radix);
+			if (v == null)
 				throw error("invalid or too large number literal");
-			}
 			endOfNumber();
-			add(Token.NUMBER, src.substring(start, pos), line, col, Long.valueOf(v));
+			add(Token.NUMBER, src.substring(start, pos), line, col, v);
 			return;
 		}
 		boolean isFloat = false;
@@ -303,13 +302,10 @@ final class PyLexer {
 		} else {
 			if (text.length() > 1 && text.charAt(0) == '0' && !text.matches("0+"))
 				throw error("leading zeros in decimal integer literals are not permitted");
-			long v;
-			try {
-				v = Long.parseLong(text);
-			} catch (NumberFormatException e) {
+			final Long v = NumberParser.parseLongOrNull(text, 10);
+			if (v == null)
 				throw error("integer literal too large");
-			}
-			add(Token.NUMBER, src.substring(start, pos), line, col, Long.valueOf(v));
+			add(Token.NUMBER, src.substring(start, pos), line, col, v);
 		}
 	}
 

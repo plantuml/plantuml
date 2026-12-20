@@ -38,6 +38,8 @@ package net.sourceforge.plantuml.gantt.core;
 import java.time.Duration;
 import java.time.LocalTime;
 
+import net.sourceforge.plantuml.utils.NumberParser;
+
 public class TimeRange {
 
 	private final LocalTime start;
@@ -57,13 +59,12 @@ public class TimeRange {
 		if (index == -1)
 			throw new IllegalArgumentException("Invalid time: " + time);
 
-		try {
-			final int hour = Integer.parseInt(time.substring(0, index).trim());
-			final int minute = Integer.parseInt(time.substring(index + 1).trim());
-			return LocalTime.of(hour, minute);
-		} catch (Exception e) {
+		// null for an invalid number, or for one LocalTime.of refuses
+		final int hour = NumberParser.parseInt(time.substring(0, index).trim(), -1);
+		final int minute = NumberParser.parseInt(time.substring(index + 1).trim(), -1);
+		if (hour < 0 || hour > 23 || minute < 0 || minute > 59)
 			return null;
-		}
+		return LocalTime.of(hour, minute);
 	}
 
 	public LocalTime getStart() {

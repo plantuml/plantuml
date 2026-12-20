@@ -51,6 +51,7 @@ import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexOptional;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandChartHAxis extends SingleLineCommand2<ChartDiagram> {
 
@@ -108,15 +109,12 @@ public class CommandChartHAxis extends SingleLineCommand2<ChartDiagram> {
 
 		// Parse tick spacing if present (do this first, before any returns)
 		if (spacingStr != null) {
-			try {
-				final int spacing = Integer.parseInt(spacingStr);
-				if (spacing <= 0) {
-					return CommandExecutionResult.error("X-axis spacing must be greater than 0");
-				}
-				diagram.setXAxisTickSpacing(spacing);
-			} catch (NumberFormatException e) {
+			final Integer spacing = NumberParser.parseIntOrNull(spacingStr);
+			if (spacing == null)
 				return CommandExecutionResult.error("Invalid number format in spacing value");
-			}
+			if (spacing <= 0)
+				return CommandExecutionResult.error("X-axis spacing must be greater than 0");
+			diagram.setXAxisTickSpacing(spacing);
 		}
 
 		// Set label position if label-right option is present (do this before any returns)
@@ -131,13 +129,11 @@ public class CommandChartHAxis extends SingleLineCommand2<ChartDiagram> {
 
 		// If numeric range is provided, this is for horizontal bar chart mode
 		if (minStr != null && maxStr != null) {
-			try {
-				final double min = ChartNumber.parse(minStr);
-				final double max = ChartNumber.parse(maxStr);
-				return diagram.setXAxis(title, min, max);
-			} catch (NumberFormatException e) {
+			final double min = ChartNumber.parse(minStr);
+			final double max = ChartNumber.parse(maxStr);
+			if (Double.isNaN(min) || Double.isNaN(max))
 				return CommandExecutionResult.error("Invalid number format in axis range");
-			}
+			return diagram.setXAxis(title, min, max);
 		}
 
 		// Otherwise, parse as labels

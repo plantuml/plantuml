@@ -55,6 +55,7 @@ import net.sourceforge.plantuml.klimt.shape.UText;
 import net.sourceforge.plantuml.url.Url;
 import net.sourceforge.plantuml.utils.CharHidder;
 import net.sourceforge.plantuml.utils.Log;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public final class AtomText extends AbstractAtom implements Atom {
 
@@ -109,12 +110,11 @@ public final class AtomText extends AbstractAtom implements Atom {
 						j++;
 					}
 					if (j > start && j < len && s.charAt(j) == ';') {
-						try {
-							final int codePoint = Integer.parseInt(s.substring(start, j));
+						final int codePoint = NumberParser.parseInt(s, start, j, 10, -1);
+						// -1 on overflow: leave as-is
+						if (codePoint != -1) {
 							replacement = new String(Character.toChars(codePoint));
 							consumed = j + 1 - i;
-						} catch (NumberFormatException e) {
-							// overflow: leave as-is
 						}
 					}
 				}

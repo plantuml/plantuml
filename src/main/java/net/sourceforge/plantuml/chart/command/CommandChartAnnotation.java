@@ -107,21 +107,18 @@ public class CommandChartAnnotation extends SingleLineCommand2<ChartDiagram> {
 		final String arrowStr = arg.get("ARROW", 0);
 
 		// Parse X position - can be either a string (categorical) or numeric
-		Object xPosition;
-		try {
-			xPosition = ChartNumber.parse(xPosStr);
-		} catch (NumberFormatException e) {
+		final Object xPosition;
+		final double xNumber = ChartNumber.parse(xPosStr);
+		if (Double.isNaN(xNumber))
 			// Not a number, treat as categorical label
 			xPosition = xPosStr;
-		}
+		else
+			xPosition = xNumber;
 
 		// Parse Y position - must be numeric
-		double yPosition;
-		try {
-			yPosition = ChartNumber.parse(yPosStr);
-		} catch (NumberFormatException e) {
+		final double yPosition = ChartNumber.parse(yPosStr);
+		if (Double.isNaN(yPosition))
 			return CommandExecutionResult.error("Y position must be a numeric value: " + yPosStr);
-		}
 
 		final boolean showArrow = arrowStr != null;
 		final ChartAnnotation annotation = new ChartAnnotation(text, xPosition, yPosition, showArrow);

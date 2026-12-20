@@ -42,6 +42,7 @@ import net.sourceforge.plantuml.klimt.creole.legacy.StripeSimple;
 import net.sourceforge.plantuml.regex.Matcher2;
 import net.sourceforge.plantuml.regex.Pattern2;
 import net.sourceforge.plantuml.style.ISkinSimple;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandCreoleSpace implements Command {
 
@@ -79,8 +80,10 @@ public class CommandCreoleSpace implements Command {
 		// final FontConfiguration fc2 = fc1.changeSize(size);
 		// stripe.setActualFontConfiguration(fc2);
 		// stripe.analyzeAndAdd(m.group(3));
-		final int size = Integer.parseInt(m.group(2));
-		stripe.addSpace(size);
+		// A size too large for an int is ignored
+		final int size = NumberParser.parseInt(m.group(2), -1);
+		if (size != -1)
+			stripe.addSpace(size);
 		// stripe.setActualFontConfiguration(fc1);
 		return m.group(1).length();
 	}

@@ -53,6 +53,7 @@ import net.sourceforge.plantuml.gantt.Failable;
 import net.sourceforge.plantuml.gantt.GanttDiagram;
 import net.sourceforge.plantuml.gantt.ulang.VerbPhraseAction;
 import net.sourceforge.plantuml.klimt.color.HColor;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class SubjectDayAsDate implements Subject<GanttDiagram> {
 
@@ -98,8 +99,13 @@ public class SubjectDayAsDate implements Subject<GanttDiagram> {
 		if (arg.findFirstValueByKey("BDAY") != null)
 			return Failable.ok(resultB(arg));
 
-		if (arg.findFirstValueByKey("ECOUNT") != null)
-			return Failable.ok(resultE(gantt, arg));
+		final String count = arg.findFirstValueByKey("ECOUNT");
+		if (count != null) {
+			final Integer day = NumberParser.parseIntOrNull(count);
+			if (day == null)
+				return Failable.error("Invalid number \"" + count + "\"");
+			return Failable.ok(resultE(gantt, arg, day));
+		}
 
 		throw new IllegalStateException();
 	}
@@ -111,10 +117,10 @@ public class SubjectDayAsDate implements Subject<GanttDiagram> {
 		return LocalDate.of(year, month, day);
 	}
 
-	private LocalDate resultE(GanttDiagram gantt, UMatcher arg) {
+	private LocalDate resultE(GanttDiagram gantt, UMatcher arg, int count) {
 		final String type = arg.findFirstValueByKey("ETYPE").toUpperCase(Locale.ENGLISH);
 		final String operation = arg.findFirstValueByKey("EOPERATION");
-		int day = Integer.parseInt(arg.findFirstValueByKey("ECOUNT"));
+		int day = count;
 		if ("-".equals(operation))
 			day = -day;
 		if ("D".equals(type))

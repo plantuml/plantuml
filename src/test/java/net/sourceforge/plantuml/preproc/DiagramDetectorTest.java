@@ -1,6 +1,7 @@
 package net.sourceforge.plantuml.preproc;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -20,11 +21,23 @@ import net.sourceforge.plantuml.nio.NFolder;
 class DiagramDetectorTest {
 
 	@ParameterizedTest
-	@ValueSource(strings = { "(", "2147483648" })
+	@ValueSource(strings = { "(", "[" })
 	void an_invalid_selector_closes_the_file(String selector) {
 		final TrackedFile file = new TrackedFile("@startuml(id=FIRST)\nAlice -> Bob\n@enduml");
 
 		assertThrows(IllegalArgumentException.class, () -> DiagramDetector.extractFromFile(file, "test", selector));
+
+		assertEquals(file.opened, file.closed);
+	}
+
+	@Test
+	void a_block_number_too_large_is_not_found() throws IOException {
+		final TrackedFile file = new TrackedFile("@startuml\nAlice -> Bob\n@enduml");
+
+		try (ReadLine reader = DiagramDetector.extractFromFile(file, "test", "2147483648")) {
+			assertFalse(((DiagramExtractor) reader).isFound());
+			assertNull(reader.readLine());
+		}
 
 		assertEquals(file.opened, file.closed);
 	}
@@ -56,8 +69,8 @@ class DiagramDetectorTest {
 		final TrackedFile file = new TrackedFile("@startuml\nAlice -> Bob\n@enduml");
 		file.failSecondClose = true;
 
-		final NumberFormatException failure = assertThrows(NumberFormatException.class,
-				() -> DiagramDetector.extractFromFile(file, "test", "2147483648"));
+		final IllegalArgumentException failure = assertThrows(IllegalArgumentException.class,
+				() -> DiagramDetector.extractFromFile(file, "test", "("));
 
 		assertEquals(file.opened, file.closed);
 		assertEquals(1, failure.getSuppressed().length);

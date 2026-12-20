@@ -1,0 +1,12 @@
+---
+output: svg
+expected-description: (Error)
+expected-status: 400
+expected-error-line: 1
+expected-error-message: 'Invalid number format in spacing value (Assumed diagram type: chart)'
+---
+@startchart
+h-axis [A, B] spacing 99999999999
+v-axis 0 --> 10
+bar [1, 2]
+@endchart

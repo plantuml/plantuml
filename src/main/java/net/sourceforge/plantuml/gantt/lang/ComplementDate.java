@@ -46,6 +46,7 @@ import com.plantuml.ubrex.builder.UBrexPart;
 
 import net.sourceforge.plantuml.gantt.Failable;
 import net.sourceforge.plantuml.gantt.GanttDiagram;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class ComplementDate implements Something<GanttDiagram> {
 
@@ -107,23 +108,16 @@ public class ComplementDate implements Something<GanttDiagram> {
 		final LocalDate result = dayPattern.getDay(arg);
 		if (result != null)
 			return Failable.ok(result);
-		if (arg.findFirstValueByKey("DCOUNT") != null)
-			return Failable.ok(resultD(gantt, arg));
+		String count = arg.findFirstValueByKey("DCOUNT");
+		if (count == null)
+			count = arg.findFirstValueByKey("ECOUNT");
+		if (count == null)
+			throw new IllegalStateException();
 
-		if (arg.findFirstValueByKey("ECOUNT") != null)
-			return Failable.ok(resultE(gantt, arg));
-
-		throw new IllegalStateException();
-	}
-
-	private LocalDate resultD(GanttDiagram gantt, CaptureLookup arg) {
-		final int day = Integer.parseInt(arg.findFirstValueByKey("DCOUNT"));
-		return gantt.getMinDay().plusDays(day);
-	}
-
-	private LocalDate resultE(GanttDiagram gantt, CaptureLookup arg) {
-		final int day = Integer.parseInt(arg.findFirstValueByKey("ECOUNT"));
-		return gantt.getMinDay().plusDays(day);
+		final Integer day = NumberParser.parseIntOrNull(count);
+		if (day == null)
+			return Failable.error("Invalid number \"" + count + "\"");
+		return Failable.ok(gantt.getMinDay().plusDays(day));
 	}
 
 }

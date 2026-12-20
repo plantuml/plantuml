@@ -42,6 +42,7 @@ import net.sourceforge.plantuml.core.UmlSource;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 import net.sourceforge.plantuml.regex.Matcher2;
 import net.sourceforge.plantuml.regex.Pattern2;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class PSystemSudokuFactory extends PSystemSingleLineFactory {
 	final private static Pattern2 p = Pattern2.cmpile("^sudoku(?:[%s]+([0-9a-zA-Z]+))?[%s]*$");
@@ -55,7 +56,12 @@ public class PSystemSudokuFactory extends PSystemSingleLineFactory {
 		if (m.group(1) == null) 
 			return new PSystemSudoku(source, null, preprocessing);
 		
-		return new PSystemSudoku(source, Long.parseLong(StringUtils.goLowerCase(m.group(1)), 36), preprocessing);
+		// A seed too large for a long used to crash: the line is now not a sudoku
+		final Long seed = NumberParser.parseLongOrNull(StringUtils.goLowerCase(m.group(1)), 36);
+		if (seed == null)
+			return null;
+
+		return new PSystemSudoku(source, seed, preprocessing);
 	}
 
 }

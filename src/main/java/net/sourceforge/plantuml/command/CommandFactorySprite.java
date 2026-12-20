@@ -55,6 +55,7 @@ import net.sourceforge.plantuml.regex.RegexOptional;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.utils.BlocLines;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public final class CommandFactorySprite implements SingleMultiFactoryCommand<TitledDiagram> {
 
@@ -195,7 +196,8 @@ public final class CommandFactorySprite implements SingleMultiFactoryCommand<Tit
 
 	private CommandExecutionResult executeInternal(WithSprite system, RegexResult line0, final List<String> strings) {
 		if (line0.get("DIM", 0) != null && line0.get("DIM", 4) == null) {
-			final int nbLevel = Integer.parseInt(line0.get("DIM", 2));
+			// -1 when too large for an int: refused below as any other wrong level
+			final int nbLevel = NumberParser.parseInt(line0.get("DIM", 2), -1);
 			if (nbLevel != 4 && nbLevel != 8 && nbLevel != 16)
 				return CommandExecutionResult.error("Only 4, 8 or 16 graylevel are allowed.");
 		}
@@ -224,12 +226,15 @@ public final class CommandFactorySprite implements SingleMultiFactoryCommand<Tit
 		if (width == null)
 			return SpriteGrayLevel.GRAY_16.buildSprite(-1, -1, strings);
 
-		final int w = Integer.parseInt(width);
-		final int h = Integer.parseInt(height);
+		// A size too large for an int cannot be decoded
+		final int w = NumberParser.parseInt(width, -1);
+		final int h = NumberParser.parseInt(height, -1);
+		if (w == -1 || h == -1)
+			return null;
 		if (color)
 			return SpriteColorBuilder4096.buildSprite(strings);
 
-		final int nbLevel = Integer.parseInt(levels);
+		final int nbLevel = NumberParser.parseInt(levels, -1);
 		if (nbLevel != 4 && nbLevel != 8 && nbLevel != 16)
 			return null;
 

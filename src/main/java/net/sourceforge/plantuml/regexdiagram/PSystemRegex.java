@@ -76,6 +76,7 @@ import net.sourceforge.plantuml.style.Style;
 import net.sourceforge.plantuml.style.parser.StyleParsingException;
 import net.sourceforge.plantuml.utils.BlocLines;
 import net.sourceforge.plantuml.utils.CharInspector;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class PSystemRegex extends TitledDiagram {
 
@@ -285,11 +286,7 @@ public class PSystemRegex extends TitledDiagram {
 		final String minStr = (comma == -1 ? inside : inside.substring(0, comma)).trim();
 		if (minStr.length() == 0)
 			return 0;
-		try {
-			return Integer.parseInt(minStr);
-		} catch (NumberFormatException ex) {
-			return -1;
-		}
+		return NumberParser.parseInt(minStr, -1);
 	}
 
 	private static int parseBracedMax(String repetition) {
@@ -302,11 +299,7 @@ public class PSystemRegex extends TitledDiagram {
 		final String maxStr = inside.substring(comma + 1).trim();
 		if (maxStr.length() == 0)
 			return -1;
-		try {
-			return Integer.parseInt(maxStr);
-		} catch (NumberFormatException ex) {
-			return -1;
-		}
+		return NumberParser.parseInt(maxStr, -1);
 	}
 
 	private static boolean isBracedMaxUnbounded(String repetition) {

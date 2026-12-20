@@ -35,6 +35,8 @@
  */
 package net.sourceforge.plantuml.ngdot.attr;
 
+import net.sourceforge.plantuml.utils.NumberParser;
+
 /**
  * Reading numbers and booleans in DOT attribute values, as Graphviz does.
  */
@@ -68,11 +70,12 @@ public final class DotNumbers {
 		}
 		if (digit == false)
 			return null;
-		try {
-			return Double.parseDouble(s.substring(0, end));
-		} catch (NumberFormatException e) {
+		// Character.isDigit lets non ASCII digits through, which are not a number
+		// for Double.parseDouble: null. A NaN literal cannot get here.
+		final double result = NumberParser.parseDouble(s, 0, end, Double.NaN);
+		if (Double.isNaN(result))
 			return null;
-		}
+		return result;
 	}
 
 	public static double parse(String value, double defaultValue) {

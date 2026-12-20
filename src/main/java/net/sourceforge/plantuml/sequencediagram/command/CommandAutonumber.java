@@ -50,6 +50,7 @@ import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.sequencediagram.DottedNumber;
 import net.sourceforge.plantuml.sequencediagram.SequenceDiagram;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandAutonumber extends SingleLineCommand2<SequenceDiagram> {
 
@@ -112,12 +113,17 @@ public class CommandAutonumber extends SingleLineCommand2<SequenceDiagram> {
 		// System.err.println("arg0=" + arg0);
 		if (arg0 != null) {
 			start = DottedNumber.create(arg0);
+			if (start == null)
+				return CommandExecutionResult.error("Invalid number \"" + arg0 + "\"");
 		}
 		// System.err.println("start=" + start);
 		int inc = 1;
 		final String arg1 = arg.get("STEP", 0);
 		if (arg1 != null) {
-			inc = Integer.parseInt(arg1);
+			final Integer value = NumberParser.parseIntOrNull(arg1);
+			if (value == null)
+				return CommandExecutionResult.error("Invalid number \"" + arg1 + "\"");
+			inc = value;
 		}
 
 		final String arg2 = arg.get("FORMAT", 0);

@@ -105,6 +105,7 @@ import net.sourceforge.plantuml.text.Guillemet;
 import net.sourceforge.plantuml.tikz.TikzFontDistortion;
 import net.sourceforge.plantuml.utils.BlocLines;
 import net.sourceforge.plantuml.utils.MyCollections;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class SkinParam implements ISkinParam {
 
@@ -135,6 +136,16 @@ public class SkinParam implements ISkinParam {
 
 	private static boolean isDigitsOrDot(String s) {
 		return s != null && DIGITS_DOT.matcher(s).matches();
+	}
+
+	// Digits that make an int: not too many of them
+	private static boolean isIntDigits(String s) {
+		return isDigits(s) && NumberParser.isInt(s);
+	}
+
+	// Digits and dots that make a number: not "1.2.3"
+	private static boolean isDoubleDigitsOrDot(String s) {
+		return isDigitsOrDot(s) && NumberParser.isDouble(s);
 	}
 
 	private static boolean isIntOrDecimal(String s) {
@@ -462,18 +473,18 @@ public class SkinParam implements ISkinParam {
 			checkStereotype(stereotype);
 			final String value2 = getFirstValueNonNullWithSuffix(
 					"fontsize" + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR), param);
-			if (isDigits(value2))
-				return Integer.parseInt(value2);
+			if (isIntDigits(value2))
+				return NumberParser.parseInt(value2, 0);
 
 		}
 		String value = getFirstValueNonNullWithSuffix("fontsize", param);
-		if (isDigits(value) == false)
+		if (isIntDigits(value) == false)
 			value = getValue("defaultfontsize");
 
-		if (isDigits(value) == false)
+		if (isIntDigits(value) == false)
 			return param[0].getDefaultSize(this);
 
-		return Integer.parseInt(value);
+		return NumberParser.parseInt(value, 0);
 	}
 
 	private String getFontFamily(Stereotype stereotype, FontParam... param) {
@@ -961,19 +972,19 @@ public class SkinParam implements ISkinParam {
 
 			final String value2 = getValue(
 					param.name() + "thickness" + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR));
-			if (isDigitsOrDot(value2)) {
+			if (isDoubleDigitsOrDot(value2)) {
 				if (style == null)
 					style = LinkStyle.NORMAL();
 
-				return style.goThickness(Double.parseDouble(value2)).getStroke3();
+				return style.goThickness(NumberParser.parseDouble(value2, 0)).getStroke3();
 			}
 		}
 		final String value = getValue(param.name() + "thickness");
-		if (isDigitsOrDot(value)) {
+		if (isDoubleDigitsOrDot(value)) {
 			if (style == null)
 				style = LinkStyle.NORMAL();
 
-			return style.goThickness(Double.parseDouble(value)).getStroke3();
+			return style.goThickness(NumberParser.parseDouble(value, 0)).getStroke3();
 		}
 		if (style == null) {
 			final String styleValue = getValue(param.name() + "style");
@@ -1142,8 +1153,8 @@ public class SkinParam implements ISkinParam {
 		if ("same".equalsIgnoreCase(value))
 			return SWIMLANE_WIDTH_SAME;
 
-		if (isDigits(value))
-			return Integer.parseInt(value);
+		if (isIntDigits(value))
+			return NumberParser.parseInt(value, 0);
 
 		return 0;
 	}
@@ -1184,8 +1195,8 @@ public class SkinParam implements ISkinParam {
 
 	private int getAsInt(String key, int defaultValue) {
 		final String value = getValue(key);
-		if (isDigits(value))
-			return Integer.parseInt(value);
+		if (isIntDigits(value))
+			return NumberParser.parseInt(value, 0);
 
 		return defaultValue;
 	}

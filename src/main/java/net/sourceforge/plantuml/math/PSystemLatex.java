@@ -48,8 +48,8 @@ import net.sourceforge.plantuml.core.UmlSource;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
 import net.sourceforge.plantuml.klimt.shape.TextBlock;
-import net.sourceforge.plantuml.log.Logme;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class PSystemLatex extends DirectOsDiagram implements FormulaDiagram {
 
@@ -105,23 +105,19 @@ public class PSystemLatex extends DirectOsDiagram implements FormulaDiagram {
 			}
 		} else if (lineLower.startsWith("scale ")) {
 			final String value = trimmed.substring("scale ".length());
-			try {
+			// Not a number: ignored. Float.parseFloat cannot throw once isDouble agreed.
+			if (NumberParser.isDouble(value)) {
 				final float scale1 = Float.parseFloat(value);
-				if (scale1 > 0) {
+				if (scale1 > 0)
 					scale = scale1;
-				}
-			} catch (Exception e) {
-				Logme.error(e);
 			}
 		} else if (lineLower.startsWith("dpi ")) {
 			final String value = trimmed.substring("dpi ".length());
-			try {
+			// Not a number: ignored. Float.parseFloat cannot throw once isDouble agreed.
+			if (NumberParser.isDouble(value)) {
 				final float dpi1 = Float.parseFloat(value);
-				if (dpi1 > 0) {
+				if (dpi1 > 0)
 					scale = dpi1 / 96;
-				}
-			} catch (Exception e) {
-				Logme.error(e);
 			}
 		} else {
 			this.latex = line;

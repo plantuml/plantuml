@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Locale;
 import java.util.StringTokenizer;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class ReceivedHTTPRequest {
 
@@ -66,13 +67,10 @@ public class ReceivedHTTPRequest {
 	}
 
 	private static int parseContentLengthHeader(String line) throws IOException {
-		int contentLength;
-
-		try {
-			contentLength = Integer.parseInt(line.substring(CONTENT_LENGTH_HEADER.length()).trim());
-		} catch (NumberFormatException e) {
+		final Integer contentLength = NumberParser
+				.parseIntOrNull(line.substring(CONTENT_LENGTH_HEADER.length()).trim());
+		if (contentLength == null)
 			throw new BadRequest400("Invalid content length");
-		}
 
 		if (contentLength < 0) {
 			throw new BadRequest400("Negative content length");

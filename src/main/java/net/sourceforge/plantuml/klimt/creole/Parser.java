@@ -38,6 +38,8 @@ package net.sourceforge.plantuml.klimt.creole;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import net.sourceforge.plantuml.utils.NumberParser;
+
 public class Parser {
 
 	public static final String MONOSPACED = "monospaced";
@@ -72,7 +74,8 @@ public class Parser {
 
 		final Matcher m = SCALE.matcher(s);
 		if (m.find())
-			return Double.parseDouble(m.group(1));
+			// "1.2.3" goes through the regex: the default, as without a scale
+			return NumberParser.parseDouble(m.group(1), def);
 
 		return def;
 	}

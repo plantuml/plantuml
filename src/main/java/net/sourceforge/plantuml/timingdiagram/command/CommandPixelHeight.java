@@ -49,6 +49,7 @@ import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.timingdiagram.Player;
 import net.sourceforge.plantuml.timingdiagram.TimingDiagram;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandPixelHeight extends SingleLineCommand2<TimingDiagram> {
 
@@ -91,7 +92,10 @@ public class CommandPixelHeight extends SingleLineCommand2<TimingDiagram> {
 		if (player == null) {
 			return CommandExecutionResult.error("No such participant " + code);
 		}
-		player.setHeight(Integer.parseInt(arg.get("NUM", 0)));
+		final Integer height = NumberParser.parseIntOrNull(arg.get("NUM", 0));
+		if (height == null)
+			return CommandExecutionResult.error("Invalid number \"" + arg.get("NUM", 0) + "\"");
+		player.setHeight(height);
 		return CommandExecutionResult.ok();
 	}
 

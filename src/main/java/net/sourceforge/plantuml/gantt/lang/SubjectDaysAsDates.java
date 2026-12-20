@@ -54,6 +54,7 @@ import net.sourceforge.plantuml.gantt.GanttDiagram;
 import net.sourceforge.plantuml.gantt.time.TimePoint;
 import net.sourceforge.plantuml.gantt.ulang.VerbPhraseAction;
 import net.sourceforge.plantuml.klimt.color.HColor;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class SubjectDaysAsDates implements Subject<GanttDiagram> {
 
@@ -111,19 +112,42 @@ public class SubjectDaysAsDates implements Subject<GanttDiagram> {
 	public Failable<DaysAsDates> getMe(GanttDiagram gantt, UMatcher arg) {
 		final String countAnd = arg.findFirstValueByKey("COUNT_AND");
 		if (countAnd != null) {
+			final String invalid = invalidCount(arg, countAnd, "3");
+			if (invalid != null)
+				return Failable.error("Invalid number \"" + invalid + "\"");
 			final TimePoint date3 = getDate(gantt, arg, "3");
-			final int nb = Integer.parseInt(countAnd);
+			final int nb = NumberParser.parseInt(countAnd, 0);
 			return Failable.ok(new DaysAsDates(gantt, date3.toDay(), nb));
 		}
 		final String countThen = arg.findFirstValueByKey("COUNT_THEN");
 		if (countThen != null) {
+			if (NumberParser.isInt(countThen) == false)
+				return Failable.error("Invalid number \"" + countThen + "\"");
 			final TimePoint date3 = gantt.getThenDate();
-			final int nb = Integer.parseInt(countThen);
+			final int nb = NumberParser.parseInt(countThen, 0);
 			return Failable.ok(new DaysAsDates(gantt, date3.toDay(), nb));
 		}
+		final String invalid = invalidCount(arg, null, "1", "2");
+		if (invalid != null)
+			return Failable.error("Invalid number \"" + invalid + "\"");
 		final TimePoint date1 = getDate(gantt, arg, "1");
 		final TimePoint date2 = getDate(gantt, arg, "2");
 		return Failable.ok(new DaysAsDates(date1.toDay(), date2.toDay()));
+	}
+
+	/**
+	 * The first of count and of the day counts (ECOUNT) of the given dates that
+	 * is too large for an int, or null when there is none.
+	 */
+	private static String invalidCount(UMatcher arg, String count, String... suffixes) {
+		for (String suffix : suffixes) {
+			final String dayCount = arg.findFirstValueByKey("ECOUNT" + suffix);
+			if (dayCount != null && NumberParser.isInt(dayCount) == false)
+				return dayCount;
+		}
+		if (count != null && NumberParser.isInt(count) == false)
+			return count;
+		return null;
 	}
 
 	private TimePoint getDate(GanttDiagram gantt, UMatcher arg, String suffix) {
@@ -134,7 +158,8 @@ public class SubjectDaysAsDates implements Subject<GanttDiagram> {
 			return TimePoint.ofStartOfDay(year, month, day);
 		}
 		if (arg.findFirstValueByKey("ECOUNT" + suffix) != null) {
-			final int day = Integer.parseInt(arg.findFirstValueByKey("ECOUNT" + suffix));
+			// Checked by invalidCount
+			final int day = NumberParser.parseInt(arg.findFirstValueByKey("ECOUNT" + suffix), 0);
 			return gantt.getMinTimePoint().addDays(day);
 		}
 		throw new IllegalStateException();

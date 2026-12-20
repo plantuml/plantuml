@@ -130,11 +130,9 @@ public class CommandChartPie extends SingleLineCommand2<ChartDiagram> {
 					double hole = 50;
 					if (i + 1 < words.length && words[i + 1].endsWith("%")) {
 						i++;
-						try {
-							hole = ChartNumber.parse(words[i].substring(0, words[i].length() - 1));
-						} catch (NumberFormatException e) {
+						hole = ChartNumber.parse(words[i].substring(0, words[i].length() - 1));
+						if (Double.isNaN(hole))
 							return CommandExecutionResult.error("Invalid donut size " + words[i]);
-						}
 					}
 					if (hole <= 0 || hole > 90)
 						return CommandExecutionResult.error("The donut size must be between 1% and 90%");

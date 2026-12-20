@@ -49,6 +49,7 @@ import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class CommandWeekNumberStrategy extends SingleLineCommand2<GanttDiagram> {
 
@@ -79,7 +80,10 @@ public class CommandWeekNumberStrategy extends SingleLineCommand2<GanttDiagram> 
 
 		final DayOfWeek weekDay = DayOfWeekUtils.fromString(arg.get("WEEKDAY", 0));
 		final String num = arg.get("NUM", 0);
-		diagram.setWeekNumberStrategy(weekDay, Integer.parseInt(num));
+		final Integer value = NumberParser.parseIntOrNull(num);
+		if (value == null)
+			return CommandExecutionResult.error("Invalid number \"" + num + "\"");
+		diagram.setWeekNumberStrategy(weekDay, value);
 		return CommandExecutionResult.ok();
 	}
 

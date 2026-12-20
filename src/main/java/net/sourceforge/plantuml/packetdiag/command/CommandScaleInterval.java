@@ -47,6 +47,7 @@ import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.utils.LineLocation;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 /**
  * Parses and applies the {@code scale_interval=<N>} directive for {@code packetdiag} diagrams.
@@ -76,11 +77,10 @@ public class CommandScaleInterval extends SingleLineCommand2<PacketDiagram> {
 	@Override
 	protected CommandExecutionResult executeArg(PacketDiagram system, LineLocation location, RegexResult arg,
 			ParserPass currentPass) {
-		try {
-			system.updateScaleInterval(Integer.parseInt(arg.get("INTERVAL", 0)));
-		} catch (NumberFormatException e) {
-			return CommandExecutionResult.error("Scale interval invalid", e);
-		}
+		final Integer interval = NumberParser.parseIntOrNull(arg.get("INTERVAL", 0));
+		if (interval == null)
+			return CommandExecutionResult.error("Scale interval invalid");
+		system.updateScaleInterval(interval);
 		return CommandExecutionResult.ok();
 	}
 

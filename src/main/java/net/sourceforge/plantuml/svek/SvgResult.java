@@ -46,6 +46,7 @@ import net.sourceforge.plantuml.klimt.awt.XColor;
 import net.sourceforge.plantuml.klimt.geom.XCubicCurve2D;
 import net.sourceforge.plantuml.klimt.geom.XPoint2D;
 import net.sourceforge.plantuml.klimt.shape.DotPath;
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class SvgResult {
 
@@ -99,16 +100,32 @@ public class SvgResult {
 	}
 
 	public List<XPoint2D> getPoints(String separator) {
-		try {
-			final StringTokenizer st = new StringTokenizer(svg, separator);
-			final List<XPoint2D> result = new ArrayList<XPoint2D>();
-			while (st.hasMoreTokens())
-				result.add(getFirstPoint(st.nextToken()));
-
-			return result;
-		} catch (NumberFormatException e) {
-			return Collections.emptyList();
+		final StringTokenizer st = new StringTokenizer(svg, separator);
+		final List<XPoint2D> result = new ArrayList<XPoint2D>();
+		while (st.hasMoreTokens()) {
+			final XPoint2D point = getFirstPointOrNull(st.nextToken());
+			if (point == null)
+				return Collections.emptyList();
+			result.add(point);
 		}
+		return result;
+	}
+
+	/**
+	 * {@link #getFirstPoint(String)}, or null when a coordinate is not a number.
+	 */
+	private XPoint2D getFirstPointOrNull(final String tmp) {
+		final StringTokenizer st = new StringTokenizer(tmp, ",");
+		final String textX = st.nextToken();
+		final double startX = NumberParser.parseDouble(textX, Double.NaN);
+		// NaN is either an invalid number or a "NaN" literal, read as such before
+		if (Double.isNaN(startX) && NumberParser.isDouble(textX) == false)
+			return null;
+		final String textY = st.nextToken();
+		final double startY = NumberParser.parseDouble(textY, Double.NaN);
+		if (Double.isNaN(startY) && NumberParser.isDouble(textY) == false)
+			return null;
+		return function.apply(new XPoint2D(startX, startY));
 	}
 
 	public XPoint2D getNextPoint() {
