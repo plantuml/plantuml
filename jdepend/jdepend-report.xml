@@ -12852,18 +12852,21 @@
 
         <Package name="net.sourceforge.plantuml.nio">
             <Stats>
-                <TotalClasses>6</TotalClasses>
-                <ConcreteClasses>4</ConcreteClasses>
-                <AbstractClasses>2</AbstractClasses>
+                <TotalClasses>10</TotalClasses>
+                <ConcreteClasses>7</ConcreteClasses>
+                <AbstractClasses>3</AbstractClasses>
                 <Ca>41</Ca>
-                <Ce>5</Ce>
-                <A>0.33</A>
-                <I>0.11</I>
-                <D>0.56</D>
+                <Ce>6</Ce>
+                <A>0.3</A>
+                <I>0.13</I>
+                <D>0.57</D>
                 <V>1</V>
             </Stats>
 
             <AbstractClasses>
+                <Class sourceFile="FileLoader.java">
+                    net.sourceforge.plantuml.nio.FileLoader
+                </Class>
                 <Class sourceFile="InputFile.java">
                     net.sourceforge.plantuml.nio.InputFile
                 </Class>
@@ -12876,11 +12879,20 @@
                 <Class sourceFile="InputFileBytes.java">
                     net.sourceforge.plantuml.nio.InputFileBytes
                 </Class>
+                <Class sourceFile="InputFileFromLoader.java">
+                    net.sourceforge.plantuml.nio.InputFileFromLoader
+                </Class>
+                <Class sourceFile="InputFileFromLoader.java">
+                    net.sourceforge.plantuml.nio.InputFileFromLoader$Folder
+                </Class>
                 <Class sourceFile="InputFileIo.java">
                     net.sourceforge.plantuml.nio.InputFileIo
                 </Class>
                 <Class sourceFile="InputFileZip.java">
                     net.sourceforge.plantuml.nio.InputFileZip$ZipEntryInputStream
+                </Class>
+                <Class sourceFile="LoadedFile.java">
+                    net.sourceforge.plantuml.nio.LoadedFile
                 </Class>
                 <Class sourceFile="ZipReaderIo.java">
                     net.sourceforge.plantuml.nio.ZipReaderIo$Entry
@@ -12892,6 +12904,7 @@
                 <Package>java.lang</Package>
                 <Package>java.nio.charset</Package>
                 <Package>java.nio.file</Package>
+                <Package>java.util</Package>
                 <Package>java.util.zip</Package>
             </DependsUpon>
 

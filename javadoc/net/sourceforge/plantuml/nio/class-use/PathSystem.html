@@ -844,8 +844,14 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color"><span class="type-name-label">PathSystem.</span><code><a href="../PathSystem.html#withCurrentDir(net.sourceforge.plantuml.nio.NFolder)" class="member-name-link">withCurrentDir</a><wbr>(<a href="../NFolder.html" title="interface in net.sourceforge.plantuml.nio">NFolder</a>&nbsp;parentFile)</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code><a href="../PathSystem.html" title="class in net.sourceforge.plantuml.nio">PathSystem</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">PathSystem.</span><code><a href="../PathSystem.html#withoutHostFiles()" class="member-name-link">withoutHostFiles</a>()</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PathSystem.</span><code><a href="../PathSystem.html#withFileLoader(net.sourceforge.plantuml.nio.FileLoader)" class="member-name-link">withFileLoader</a><wbr>(<a href="../FileLoader.html" title="interface in net.sourceforge.plantuml.nio">FileLoader</a>&nbsp;loader)</code></div>
 <div class="col-last even-row-color">
+<div class="block">This path system with the local files read by the given loader instead of
+ the file system; <code>null</code> reads them from the file system again.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../PathSystem.html" title="class in net.sourceforge.plantuml.nio">PathSystem</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">PathSystem.</span><code><a href="../PathSystem.html#withoutHostFiles()" class="member-name-link">withoutHostFiles</a>()</code></div>
+<div class="col-last odd-row-color">
 <div class="block">This path system with the host's file loader out of reach.</div>
 </div>
 </div>

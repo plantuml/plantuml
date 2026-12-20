@@ -135,10 +135,22 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;config,
  <a href="security/SFile.html" title="class in net.sourceforge.plantuml.security">SFile</a>&nbsp;newCurrentDir)</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.sourceforge.plantuml.preproc.Defines,java.lang.String,java.util.List)" class="member-name-link">SourceStringReader</a><wbr>(<a href="preproc/Defines.html" title="class in net.sourceforge.plantuml.preproc">Defines</a>&nbsp;defines,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.sourceforge.plantuml.preproc.Defines,java.lang.String,java.nio.charset.Charset,java.util.List,net.sourceforge.plantuml.security.SFile,net.sourceforge.plantuml.nio.FileLoader)" class="member-name-link">SourceStringReader</a><wbr>(<a href="preproc/Defines.html" title="class in net.sourceforge.plantuml.preproc">Defines</a>&nbsp;defines,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;source,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/Charset.html" title="class or interface in java.nio.charset" class="external-link">Charset</a>&nbsp;charset,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;config,
+ <a href="security/SFile.html" title="class in net.sourceforge.plantuml.security">SFile</a>&nbsp;newCurrentDir,
+ <a href="nio/FileLoader.html" title="interface in net.sourceforge.plantuml.nio">FileLoader</a>&nbsp;fileLoader)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Reads diagrams whose local text files are delivered by the host instead
+ of read from the file system: the files of <code>!include</code>,
+ <code>!includesub</code>, <code>!theme</code> and
+ <code>&lt;style file=...&gt;</code>, among others (see <a href="nio/FileLoader.html" title="interface in net.sourceforge.plantuml.nio"><code>FileLoader</code></a>).</div>
+</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(net.sourceforge.plantuml.preproc.Defines,java.lang.String,java.util.List)" class="member-name-link">SourceStringReader</a><wbr>(<a href="preproc/Defines.html" title="class in net.sourceforge.plantuml.preproc">Defines</a>&nbsp;defines,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;source,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;config)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -331,6 +343,30 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/Charset.html" title="class or interface in java.nio.charset" class="external-link">Charset</a>&nbsp;charset,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;config,
  <a href="security/SFile.html" title="class in net.sourceforge.plantuml.security">SFile</a>&nbsp;newCurrentDir)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(net.sourceforge.plantuml.preproc.Defines,java.lang.String,java.nio.charset.Charset,java.util.List,net.sourceforge.plantuml.security.SFile,net.sourceforge.plantuml.nio.FileLoader)">
+<h3>SourceStringReader</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">SourceStringReader</span><wbr><span class="parameters">(<a href="preproc/Defines.html" title="class in net.sourceforge.plantuml.preproc">Defines</a>&nbsp;defines,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;source,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/Charset.html" title="class or interface in java.nio.charset" class="external-link">Charset</a>&nbsp;charset,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;config,
+ <a href="security/SFile.html" title="class in net.sourceforge.plantuml.security">SFile</a>&nbsp;newCurrentDir,
+ <a href="nio/FileLoader.html" title="interface in net.sourceforge.plantuml.nio">FileLoader</a>&nbsp;fileLoader)</span></div>
+<div class="block">Reads diagrams whose local text files are delivered by the host instead
+ of read from the file system: the files of <code>!include</code>,
+ <code>!includesub</code>, <code>!theme</code> and
+ <code>&lt;style file=...&gt;</code>, among others (see <a href="nio/FileLoader.html" title="interface in net.sourceforge.plantuml.nio"><code>FileLoader</code></a>).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>newCurrentDir</code> - the folder relative names are resolved against when
+                      no loader is given, or where the engine reads the
+                      files that a loader leaves to it (archives given to
+                      <code>!import</code>)</dd>
+<dd><code>fileLoader</code> - the host's loader, or <code>null</code> to read the
+                      files from the file system</dd>
+</dl>
 </section>
 </li>
 </ul>

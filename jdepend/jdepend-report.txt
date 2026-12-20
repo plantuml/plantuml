@@ -8798,25 +8798,29 @@ Used By:
 --------------------------------------------------
 
 Stats:
-    Total Classes: 6
-    Concrete Classes: 4
-    Abstract Classes: 2
+    Total Classes: 10
+    Concrete Classes: 7
+    Abstract Classes: 3
 
     Ca: 41
-    Ce: 5
+    Ce: 6
 
-    A: 0.33
-    I: 0.11
-    D: 0.56
+    A: 0.3
+    I: 0.13
+    D: 0.57
 
 Abstract Classes:
+    net.sourceforge.plantuml.nio.FileLoader
     net.sourceforge.plantuml.nio.InputFile
     net.sourceforge.plantuml.nio.NFolder
 
 Concrete Classes:
     net.sourceforge.plantuml.nio.InputFileBytes
+    net.sourceforge.plantuml.nio.InputFileFromLoader
+    net.sourceforge.plantuml.nio.InputFileFromLoader$Folder
     net.sourceforge.plantuml.nio.InputFileIo
     net.sourceforge.plantuml.nio.InputFileZip$ZipEntryInputStream
+    net.sourceforge.plantuml.nio.LoadedFile
     net.sourceforge.plantuml.nio.ZipReaderIo$Entry
 
 Depends Upon:
@@ -8824,6 +8828,7 @@ Depends Upon:
     java.lang
     java.nio.charset
     java.nio.file
+    java.util
     java.util.zip
 
 Used By:
@@ -16606,7 +16611,7 @@ java.security.spec,0,0,2,0,0,0,1,1
 java.text,0,0,5,0,0,0,1,1
 java.time,0,0,12,0,0,0,1,1
 java.time.temporal,0,0,2,0,0,0,1,1
-java.util,0,0,205,0,0,0,1,1
+java.util,0,0,206,0,0,0,1,1
 java.util.concurrent,0,0,8,0,0,0,1,1
 java.util.concurrent.atomic,0,0,5,0,0,0,1,1
 java.util.function,0,0,3,0,0,0,1,1
@@ -16761,7 +16766,7 @@ net.sourceforge.plantuml.ngdot.html,11,0,0,9,0,1,0,1
 net.sourceforge.plantuml.ngdot.layout,10,1,1,5,0.1,0.83,0.07,1
 net.sourceforge.plantuml.ngdot.model,3,0,5,2,0,0.29,0.71,1
 net.sourceforge.plantuml.ngdot.parser,5,0,0,3,0,1,0,1
-net.sourceforge.plantuml.nio,6,2,41,5,0.33,0.11,0.56,1
+net.sourceforge.plantuml.nio,10,3,41,6,0.3,0.13,0.57,1
 net.sourceforge.plantuml.nwdiag,10,0,2,14,0,0.88,0.12,1
 net.sourceforge.plantuml.nwdiag.core,2,1,1,14,0.5,0.93,0.43,1
 net.sourceforge.plantuml.nwdiag.geometry,2,1,2,5,0.5,0.71,0.21,1

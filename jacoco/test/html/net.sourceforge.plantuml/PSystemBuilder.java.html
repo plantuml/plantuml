@@ -194,23 +194,24 @@ public class PSystemBuilder {
 	final public List&lt;Explanation&gt; explain(PathSystem pathSystem, List&lt;StringLocated&gt; source,
 			List&lt;StringLocated&gt; rawSource, Previous previous, PreprocessingArtifact preprocessing) {
 <span class="fc" id="L196">		final Collection&lt;DiagramType&gt; types = DiagramType.findStartTypes(source.get(0).getString());</span>
-<span class="fc" id="L197">		final UmlSource umlSource = UmlSource.createWithRaw(source, types.contains(DiagramType.SEQUENCE), rawSource);</span>
+<span class="fc" id="L197">		final UmlSource umlSource = UmlSource.createWithRaw(source, types.contains(DiagramType.SEQUENCE), rawSource,</span>
+<span class="fc" id="L198">				pathSystem.getFileLoader());</span>
 
-<span class="fc" id="L199">		umlSource.patchBase64();</span>
+<span class="fc" id="L200">		umlSource.patchBase64();</span>
 
-<span class="fc" id="L201">		final Collection&lt;DiagramType&gt; diagramTypes = umlSource.getDiagramTypes();</span>
+<span class="fc" id="L202">		final Collection&lt;DiagramType&gt; diagramTypes = umlSource.getDiagramTypes();</span>
 
-<span class="fc bfc" id="L203" title="All 2 branches covered.">		for (PSystemFactory systemFactory : factories) {</span>
-<span class="fc bfc" id="L204" title="All 2 branches covered.">			if (!diagramTypes.contains(systemFactory.getDiagramType()))</span>
-<span class="fc" id="L205">				continue;</span>
+<span class="fc bfc" id="L204" title="All 2 branches covered.">		for (PSystemFactory systemFactory : factories) {</span>
+<span class="fc bfc" id="L205" title="All 2 branches covered.">			if (!diagramTypes.contains(systemFactory.getDiagramType()))</span>
+<span class="fc" id="L206">				continue;</span>
 
-<span class="fc" id="L207">			final Diagram sys = systemFactory.createSystem(pathSystem, umlSource, previous, preprocessing);</span>
-<span class="fc bfc" id="L208" title="All 2 branches covered.">			if (isOk(sys)) {</span>
-<span class="fc" id="L209">				return systemFactory.explain(pathSystem, umlSource, previous, preprocessing);</span>
+<span class="fc" id="L208">			final Diagram sys = systemFactory.createSystem(pathSystem, umlSource, previous, preprocessing);</span>
+<span class="fc bfc" id="L209" title="All 2 branches covered.">			if (isOk(sys)) {</span>
+<span class="fc" id="L210">				return systemFactory.explain(pathSystem, umlSource, previous, preprocessing);</span>
 			}
-<span class="fc" id="L211">		}</span>
+<span class="fc" id="L212">		}</span>
 
-<span class="fc" id="L213">		return null;</span>
+<span class="fc" id="L214">		return null;</span>
 
 	}
 
@@ -218,74 +219,74 @@ public class PSystemBuilder {
 	final public Diagram createPSystem(PathSystem pathSystem, List&lt;StringLocated&gt; source, List&lt;StringLocated&gt; rawSource,
 			Previous previous, PreprocessingArtifact preprocessing) {
 
-<span class="fc" id="L221">		final long now = System.currentTimeMillis();</span>
+<span class="fc" id="L222">		final long now = System.currentTimeMillis();</span>
 
-<span class="fc" id="L223">		Diagram result = null;</span>
+<span class="fc" id="L224">		Diagram result = null;</span>
 		try {
-<span class="fc" id="L225">			final Collection&lt;DiagramType&gt; types = DiagramType.findStartTypes(source.get(0).getString());</span>
-<span class="fc" id="L226">			final UmlSource umlSource = UmlSource.createWithRaw(source, types.contains(DiagramType.SEQUENCE),</span>
-					rawSource);
+<span class="fc" id="L226">			final Collection&lt;DiagramType&gt; types = DiagramType.findStartTypes(source.get(0).getString());</span>
+<span class="fc" id="L227">			final UmlSource umlSource = UmlSource.createWithRaw(source, types.contains(DiagramType.SEQUENCE),</span>
+<span class="fc" id="L228">					rawSource, pathSystem.getFileLoader());</span>
 
-<span class="fc" id="L229">			umlSource.patchBase64();</span>
+<span class="fc" id="L230">			umlSource.patchBase64();</span>
 
-<span class="fc" id="L231">			final Collection&lt;DiagramType&gt; explainTypes = umlSource.getExplainTypes();</span>
+<span class="fc" id="L232">			final Collection&lt;DiagramType&gt; explainTypes = umlSource.getExplainTypes();</span>
 			final Collection&lt;DiagramType&gt; diagramTypes;
-<span class="pc bpc" id="L233" title="1 of 2 branches missed.">			if (explainTypes == null)</span>
-<span class="fc" id="L234">				diagramTypes = umlSource.getDiagramTypes();</span>
+<span class="pc bpc" id="L234" title="1 of 2 branches missed.">			if (explainTypes == null)</span>
+<span class="fc" id="L235">				diagramTypes = umlSource.getDiagramTypes();</span>
 			else
-<span class="nc" id="L236">				diagramTypes = explainTypes;</span>
+<span class="nc" id="L237">				diagramTypes = explainTypes;</span>
 
-<span class="fc" id="L238">			final UgDiagram basicCheck = PSystemErrorUtils.checkBasicError(diagramTypes, source, preprocessing,</span>
+<span class="fc" id="L239">			final UgDiagram basicCheck = PSystemErrorUtils.checkBasicError(diagramTypes, source, preprocessing,</span>
 					umlSource);
-<span class="fc bfc" id="L240" title="All 2 branches covered.">			if (basicCheck != null)</span>
-<span class="fc" id="L241">				return basicCheck;</span>
+<span class="fc bfc" id="L241" title="All 2 branches covered.">			if (basicCheck != null)</span>
+<span class="fc" id="L242">				return basicCheck;</span>
 
-<span class="fc" id="L243">			final List&lt;PSystemError&gt; errors = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L244" title="All 2 branches covered.">			for (PSystemFactory f : factories) {</span>
-<span class="fc bfc" id="L245" title="All 2 branches covered.">				if (!diagramTypes.contains(f.getDiagramType()))</span>
-<span class="fc" id="L246">					continue;</span>
+<span class="fc" id="L244">			final List&lt;PSystemError&gt; errors = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L245" title="All 2 branches covered.">			for (PSystemFactory f : factories) {</span>
+<span class="fc bfc" id="L246" title="All 2 branches covered.">				if (!diagramTypes.contains(f.getDiagramType()))</span>
+<span class="fc" id="L247">					continue;</span>
 
 				try {
 					// WasmLog.log(&quot;...trying &quot; + systemFactory.getClass().getName() + &quot; ...&quot;);
-<span class="fc" id="L250">					final Diagram sys = f.createSystem(pathSystem, umlSource, previous, preprocessing);</span>
-<span class="fc bfc" id="L251" title="All 2 branches covered.">					if (isOk(sys)) {</span>
-<span class="fc" id="L252">						result = sys;</span>
-<span class="pc bpc" id="L253" title="1 of 2 branches missed.">						if (explainTypes != null) {</span>
-<span class="nc" id="L254">							final List&lt;Explanation&gt; explanations = f.explain(pathSystem, umlSource, previous,</span>
+<span class="fc" id="L251">					final Diagram sys = f.createSystem(pathSystem, umlSource, previous, preprocessing);</span>
+<span class="fc bfc" id="L252" title="All 2 branches covered.">					if (isOk(sys)) {</span>
+<span class="fc" id="L253">						result = sys;</span>
+<span class="pc bpc" id="L254" title="1 of 2 branches missed.">						if (explainTypes != null) {</span>
+<span class="nc" id="L255">							final List&lt;Explanation&gt; explanations = f.explain(pathSystem, umlSource, previous,</span>
 									preprocessing);
-<span class="nc" id="L256">							return new PSystemExplain(umlSource, preprocessing, explanations);</span>
+<span class="nc" id="L257">							return new PSystemExplain(umlSource, preprocessing, explanations);</span>
 						}
-<span class="fc" id="L258">						return sys;</span>
+<span class="fc" id="L259">						return sys;</span>
 					}
-<span class="fc" id="L260">					errors.add((PSystemError) sys);</span>
-<span class="fc" id="L261">				} catch (Throwable t) {</span>
-<span class="fc" id="L262">					final StringLocated s = source.get(0);</span>
-<span class="fc" id="L263">					final ErrorUml err = new ErrorUml(ErrorUmlType.EXECUTION_ERROR,</span>
+<span class="fc" id="L261">					errors.add((PSystemError) sys);</span>
+<span class="fc" id="L262">				} catch (Throwable t) {</span>
+<span class="fc" id="L263">					final StringLocated s = source.get(0);</span>
+<span class="fc" id="L264">					final ErrorUml err = new ErrorUml(ErrorUmlType.EXECUTION_ERROR,</span>
 							&quot;Fatal crash error, you should send a mail to plantuml@gmail.com with: &quot; + t, 0, s, null);
-<span class="fc" id="L265">					errors.add(PSystemErrorUtils.buildV2(umlSource, err, Collections.&lt;String&gt;emptyList(), source,</span>
+<span class="fc" id="L266">					errors.add(PSystemErrorUtils.buildV2(umlSource, err, Collections.&lt;String&gt;emptyList(), source,</span>
 							preprocessing, t));
-<span class="fc" id="L267">				}</span>
-<span class="fc" id="L268">			}</span>
-<span class="pc bpc" id="L269" title="1 of 2 branches missed.">			if (errors.size() == 0)</span>
-<span class="nc" id="L270">				return new PSystemUnsupported(umlSource, preprocessing);</span>
+<span class="fc" id="L268">				}</span>
+<span class="fc" id="L269">			}</span>
+<span class="pc bpc" id="L270" title="1 of 2 branches missed.">			if (errors.size() == 0)</span>
+<span class="nc" id="L271">				return new PSystemUnsupported(umlSource, preprocessing);</span>
 
-<span class="fc" id="L272">			result = PSystemErrorUtils.merge(errors);</span>
-<span class="fc" id="L273">			return result;</span>
+<span class="fc" id="L273">			result = PSystemErrorUtils.merge(errors);</span>
+<span class="fc" id="L274">			return result;</span>
 		} finally {
 
-<span class="fc bfc" id="L276" title="All 4 branches covered.">			if (result != null &amp;&amp; GlobalConfig.getInstance().boolValue(GlobalConfigKey.ENABLE_STATS))</span>
-<span class="fc" id="L277">				StatsUtilsIncrement.onceMoreParse(System.currentTimeMillis() - now, result.getClass());</span>
+<span class="fc bfc" id="L277" title="All 4 branches covered.">			if (result != null &amp;&amp; GlobalConfig.getInstance().boolValue(GlobalConfigKey.ENABLE_STATS))</span>
+<span class="fc" id="L278">				StatsUtilsIncrement.onceMoreParse(System.currentTimeMillis() - now, result.getClass());</span>
 
-<span class="fc" id="L279">			Log.info(() -&gt; &quot;Compilation duration &quot; + (System.currentTimeMillis() - now));</span>
-<span class="fc" id="L280">			RegexConcat.printCacheInfo();</span>
+<span class="fc" id="L280">			Log.info(() -&gt; &quot;Compilation duration &quot; + (System.currentTimeMillis() - now));</span>
+<span class="fc" id="L281">			RegexConcat.printCacheInfo();</span>
 		}
 	}
 
 	private boolean isOk(Diagram ps) {
-<span class="pc bpc" id="L285" title="1 of 6 branches missed.">		if (ps == null || ps instanceof PSystemError || ps instanceof PSystemUnsupported)</span>
-<span class="fc" id="L286">			return false;</span>
+<span class="pc bpc" id="L286" title="1 of 6 branches missed.">		if (ps == null || ps instanceof PSystemError || ps instanceof PSystemUnsupported)</span>
+<span class="fc" id="L287">			return false;</span>
 
-<span class="fc" id="L288">		return true;</span>
+<span class="fc" id="L289">		return true;</span>
 	}
 
 }

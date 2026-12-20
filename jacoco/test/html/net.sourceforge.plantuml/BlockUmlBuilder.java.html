@@ -49,6 +49,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import net.sourceforge.plantuml.nio.FileLoader;
 import net.sourceforge.plantuml.nio.PathSystem;
 import net.sourceforge.plantuml.preproc.Defines;
 import net.sourceforge.plantuml.preproc.ReadLineNumbered;
@@ -61,12 +62,12 @@ import net.sourceforge.plantuml.utils.MyCollections;
 import net.sourceforge.plantuml.utils.StartUtils;
 
 public final class BlockUmlBuilder implements DefinitionsContainer {
-<span class="fc" id="L64">	private final List&lt;BlockUml&gt; blocks = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L65">	private Set&lt;File&gt; usedFiles = new HashSet&lt;&gt;();</span>
+<span class="fc" id="L65">	private final List&lt;BlockUml&gt; blocks = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L66">	private Set&lt;File&gt; usedFiles = new HashSet&lt;&gt;();</span>
 	private final PathSystem pathSystem;
 	private final Charset charset;
 	// Diagram type of a start line: &quot;uml&quot; for &quot;@startuml&quot;, &quot;chart&quot; for &quot;\startchart foo.png&quot;
-<span class="fc" id="L69">	private static final Pattern START_TYPE = Pattern.compile(&quot;^[@\\\\]start(\\w+)&quot;);</span>
+<span class="fc" id="L70">	private static final Pattern START_TYPE = Pattern.compile(&quot;^[@\\\\]start(\\w+)&quot;);</span>
 	// Type of the last @startXXX block that never met its @endXXX, or null
 	private String unclosedDiagramType;
 
@@ -90,84 +91,94 @@ public final class BlockUmlBuilder implements DefinitionsContainer {
 //	}
 
 	public BlockUmlBuilder(List&lt;String&gt; config, Charset charset, Defines defines, Reader readerInit,
-<span class="fc" id="L93">			SFile newCurrentDir, String desc) throws IOException {</span>
+			SFile newCurrentDir, String desc) throws IOException {
+<span class="fc" id="L95">		this(config, charset, defines, readerInit, newCurrentDir, desc, null);</span>
+<span class="fc" id="L96">	}</span>
 
-<span class="fc" id="L95">		this.charset = requireNonNull(charset);</span>
-<span class="fc" id="L96">		final UncommentReadLine reader = new UncommentReadLine(ReadLineReader.create(readerInit, desc));</span>
+	/**
+	 * @param fileLoader the host's loader for the local files the diagrams name,
+	 *                   or &lt;code&gt;null&lt;/code&gt; to read them from the file system
+	 *                   (see {@link FileLoader})
+	 */
+	public BlockUmlBuilder(List&lt;String&gt; config, Charset charset, Defines defines, Reader readerInit,
+<span class="fc" id="L104">			SFile newCurrentDir, String desc, FileLoader fileLoader) throws IOException {</span>
+
+<span class="fc" id="L106">		this.charset = requireNonNull(charset);</span>
+<span class="fc" id="L107">		final UncommentReadLine reader = new UncommentReadLine(ReadLineReader.create(readerInit, desc));</span>
 		// this.importedFiles = ImportedFiles.createImportedFiles(new AParentFolderRegular(newCurrentDir));
-<span class="fc" id="L98">		this.pathSystem = PathSystem.fetch().changeCurrentDirectory(newCurrentDir);</span>
+<span class="fc" id="L109">		this.pathSystem = PathSystem.fetch().changeCurrentDirectory(newCurrentDir).withFileLoader(fileLoader);</span>
 
-<span class="fc" id="L100">		try (ReadLineNumbered includer = new Preprocessor(config, reader)) {</span>
-<span class="fc" id="L101">			StringLocated s = null;</span>
-<span class="fc" id="L102">			List&lt;StringLocated&gt; current = null;</span>
-<span class="fc" id="L103">			boolean paused = false;</span>
+<span class="fc" id="L111">		try (ReadLineNumbered includer = new Preprocessor(config, reader)) {</span>
+<span class="fc" id="L112">			StringLocated s = null;</span>
+<span class="fc" id="L113">			List&lt;StringLocated&gt; current = null;</span>
+<span class="fc" id="L114">			boolean paused = false;</span>
 
-<span class="fc bfc" id="L105" title="All 2 branches covered.">			while ((s = includer.readLine()) != null) {</span>
-<span class="fc bfc" id="L106" title="All 2 branches covered.">				if (StartUtils.isStartDirective(s.getString())) {</span>
-<span class="fc" id="L107">					current = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L108">					paused = false;</span>
+<span class="fc bfc" id="L116" title="All 2 branches covered.">			while ((s = includer.readLine()) != null) {</span>
+<span class="fc bfc" id="L117" title="All 2 branches covered.">				if (StartUtils.isStartDirective(s.getString())) {</span>
+<span class="fc" id="L118">					current = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L119">					paused = false;</span>
 				}
-<span class="pc bpc" id="L110" title="1 of 2 branches missed.">				if (StartUtils.isPauseDirective(s.getString())) {</span>
-<span class="nc" id="L111">					paused = true;</span>
-<span class="nc" id="L112">					reader.setPaused(true);</span>
+<span class="pc bpc" id="L121" title="1 of 2 branches missed.">				if (StartUtils.isPauseDirective(s.getString())) {</span>
+<span class="nc" id="L122">					paused = true;</span>
+<span class="nc" id="L123">					reader.setPaused(true);</span>
 				}
-<span class="pc bpc" id="L114" title="1 of 2 branches missed.">				if (StartUtils.isExit(s.getString())) {</span>
-<span class="nc" id="L115">					paused = true;</span>
-<span class="nc" id="L116">					reader.setPaused(true);</span>
+<span class="pc bpc" id="L125" title="1 of 2 branches missed.">				if (StartUtils.isExit(s.getString())) {</span>
+<span class="nc" id="L126">					paused = true;</span>
+<span class="nc" id="L127">					reader.setPaused(true);</span>
 				}
-<span class="pc bpc" id="L118" title="1 of 4 branches missed.">				if (current != null &amp;&amp; paused == false) {</span>
-<span class="fc" id="L119">					current.add(s);</span>
-<span class="pc bpc" id="L120" title="1 of 2 branches missed.">				} else if (paused) {</span>
-<span class="nc" id="L121">					final StringLocated append = StartUtils.getPossibleAppend(s);</span>
-<span class="nc bnc" id="L122" title="All 2 branches missed.">					if (append != null)</span>
-<span class="nc" id="L123">						current.add(append);</span>
+<span class="pc bpc" id="L129" title="1 of 4 branches missed.">				if (current != null &amp;&amp; paused == false) {</span>
+<span class="fc" id="L130">					current.add(s);</span>
+<span class="pc bpc" id="L131" title="1 of 2 branches missed.">				} else if (paused) {</span>
+<span class="nc" id="L132">					final StringLocated append = StartUtils.getPossibleAppend(s);</span>
+<span class="nc bnc" id="L133" title="All 2 branches missed.">					if (append != null)</span>
+<span class="nc" id="L134">						current.add(append);</span>
 
 				}
 
-<span class="pc bpc" id="L127" title="1 of 2 branches missed.">				if (StartUtils.isUnpauseDirective(s.getString())) {</span>
-<span class="nc" id="L128">					paused = false;</span>
-<span class="nc" id="L129">					reader.setPaused(false);</span>
+<span class="pc bpc" id="L138" title="1 of 2 branches missed.">				if (StartUtils.isUnpauseDirective(s.getString())) {</span>
+<span class="nc" id="L139">					paused = false;</span>
+<span class="nc" id="L140">					reader.setPaused(false);</span>
 				}
-<span class="fc bfc" id="L131" title="All 4 branches covered.">				if (StartUtils.isEndDirective(s.getString()) &amp;&amp; current != null) {</span>
-<span class="pc bpc" id="L132" title="1 of 2 branches missed.">					if (paused)</span>
-<span class="nc" id="L133">						current.add(s);</span>
+<span class="fc bfc" id="L142" title="All 4 branches covered.">				if (StartUtils.isEndDirective(s.getString()) &amp;&amp; current != null) {</span>
+<span class="pc bpc" id="L143" title="1 of 2 branches missed.">					if (paused)</span>
+<span class="nc" id="L144">						current.add(s);</span>
 
-<span class="fc" id="L135">					final BlockUml uml = new BlockUml(this, pathSystem, current, defines.cloneMe(), null, charset);</span>
-<span class="fc" id="L136">					usedFiles.addAll(uml.getIncluded());</span>
-<span class="fc" id="L137">					blocks.add(uml);</span>
-<span class="fc" id="L138">					current = null;</span>
-<span class="fc" id="L139">					reader.setPaused(false);</span>
-<span class="fc" id="L140">				}</span>
+<span class="fc" id="L146">					final BlockUml uml = new BlockUml(this, pathSystem, current, defines.cloneMe(), null, charset);</span>
+<span class="fc" id="L147">					usedFiles.addAll(uml.getIncluded());</span>
+<span class="fc" id="L148">					blocks.add(uml);</span>
+<span class="fc" id="L149">					current = null;</span>
+<span class="fc" id="L150">					reader.setPaused(false);</span>
+<span class="fc" id="L151">				}</span>
 			}
 			// The input ended inside a block: remember its type to name the missing end line
-<span class="pc bpc" id="L143" title="1 of 4 branches missed.">			if (current != null &amp;&amp; current.isEmpty() == false) {</span>
-<span class="fc" id="L144">				final Matcher start = START_TYPE.matcher(current.get(0).getString().trim());</span>
-<span class="pc bpc" id="L145" title="1 of 2 branches missed.">				if (start.find())</span>
-<span class="fc" id="L146">					unclosedDiagramType = start.group(1);</span>
+<span class="pc bpc" id="L154" title="1 of 4 branches missed.">			if (current != null &amp;&amp; current.isEmpty() == false) {</span>
+<span class="fc" id="L155">				final Matcher start = START_TYPE.matcher(current.get(0).getString().trim());</span>
+<span class="pc bpc" id="L156" title="1 of 2 branches missed.">				if (start.find())</span>
+<span class="fc" id="L157">					unclosedDiagramType = start.group(1);</span>
 			}
 		} finally {
-<span class="fc" id="L149">			readerInit.close();</span>
+<span class="fc" id="L160">			readerInit.close();</span>
 		}
-<span class="fc" id="L151">	}</span>
+<span class="fc" id="L162">	}</span>
 
 	public List&lt;BlockUml&gt; getBlockUmls() {
-<span class="fc" id="L154">		return MyCollections.unmodifiableList(blocks);</span>
+<span class="fc" id="L165">		return MyCollections.unmodifiableList(blocks);</span>
 	}
 
 	String getUnclosedDiagramType() {
-<span class="fc" id="L158">		return unclosedDiagramType;</span>
+<span class="fc" id="L169">		return unclosedDiagramType;</span>
 	}
 
 	public final Set&lt;File&gt; getIncludedFiles() {
-<span class="fc" id="L162">		return usedFiles;</span>
+<span class="fc" id="L173">		return usedFiles;</span>
 	}
 
 	public List&lt;String&gt; getDefinition(String name) {
-<span class="nc bnc" id="L166" title="All 2 branches missed.">		for (BlockUml block : blocks)</span>
-<span class="nc bnc" id="L167" title="All 2 branches missed.">			if (block.isStartDef(name))</span>
-<span class="nc" id="L168">				return block.getDefinition(false);</span>
+<span class="nc bnc" id="L177" title="All 2 branches missed.">		for (BlockUml block : blocks)</span>
+<span class="nc bnc" id="L178" title="All 2 branches missed.">			if (block.isStartDef(name))</span>
+<span class="nc" id="L179">				return block.getDefinition(false);</span>
 
-<span class="nc" id="L170">		return Collections.emptyList();</span>
+<span class="nc" id="L181">		return Collections.emptyList();</span>
 	}
 
 //	public final ImportedFiles getImportedFiles() {
@@ -180,11 +191,11 @@ public final class BlockUmlBuilder implements DefinitionsContainer {
 	 */
 	@Deprecated
 	public final String getCharset() {
-<span class="nc" id="L183">		return charset.name();</span>
+<span class="nc" id="L194">		return charset.name();</span>
 	}
 
 	public PathSystem getPathSystem() {
-<span class="nc" id="L187">		return pathSystem;</span>
+<span class="nc" id="L198">		return pathSystem;</span>
 	}
 
 }

@@ -145,8 +145,15 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color"><span class="type-name-label">PathSystem.</span><code><a href="../PathSystem.html#getInputFile(java.lang.String,java.lang.String)" class="member-name-link">getInputFile</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;kind)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Reads a file, telling the browser host whether it is requested by an
- include, an includesub or a theme.</div>
+<div class="block">Reads a file, telling the host whether it is requested by an include, an
+ includesub or a theme.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="../InputFile.html" title="interface in net.sourceforge.plantuml.nio">InputFile</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">PathSystem.</span><code><a href="../PathSystem.html#getInputFileOfFileSystem(java.lang.String)" class="member-name-link">getInputFileOfFileSystem</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">A file of the file system, looked up as <a href="../PathSystem.html#getInputFile(java.lang.String)"><code>PathSystem.getInputFile(String)</code></a> does
+ without a <a href="../FileLoader.html" title="interface in net.sourceforge.plantuml.nio"><code>FileLoader</code></a>: what <code>!import</code> reads, as an archive
+ is binary and a loader delivers text.</div>
 </div>
 </div>
 <div class="caption"><span>Methods in <a href="../package-summary.html">net.sourceforge.plantuml.nio</a> with parameters of type <a href="../InputFile.html" title="interface in net.sourceforge.plantuml.nio">InputFile</a></span></div>
@@ -155,8 +162,15 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">PathSystem.</span><code><a href="../PathSystem.html#getTeaVMFileId(net.sourceforge.plantuml.nio.InputFile)" class="member-name-link">getTeaVMFileId</a><wbr>(<a href="../InputFile.html" title="interface in net.sourceforge.plantuml.nio">InputFile</a>&nbsp;file)</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">PathSystem.</span><code><a href="../PathSystem.html#getFileId(net.sourceforge.plantuml.nio.InputFile)" class="member-name-link">getFileId</a><wbr>(<a href="../InputFile.html" title="interface in net.sourceforge.plantuml.nio">InputFile</a>&nbsp;file)</code></div>
 <div class="col-last even-row-color">
+<div class="block">The identifier of a file the host delivered, which is what an include
+ strategy compares for such a file: the one a <a href="../FileLoader.html" title="interface in net.sourceforge.plantuml.nio"><code>FileLoader</code></a> gave it, or
+ the one the browser host gave it; <code>null</code> for any other file.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">PathSystem.</span><code><a href="../PathSystem.html#getTeaVMFileId(net.sourceforge.plantuml.nio.InputFile)" class="member-name-link">getTeaVMFileId</a><wbr>(<a href="../InputFile.html" title="interface in net.sourceforge.plantuml.nio">InputFile</a>&nbsp;file)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">The identifier the browser host gave to a file its file loader delivered,
  which is what an include strategy compares for such a file; <code>null</code>
  for any other file, and always on the JVM, which never reaches the browser

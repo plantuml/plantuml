@@ -2509,13 +2509,14 @@ Total Classes: 5
 "net.sourceforge.plantuml.ngdot.parser" --> "java.util"
 "net.sourceforge.plantuml.ngdot.parser" --> "net.sourceforge.plantuml.ngdot.model"
 
-class "net.sourceforge.plantuml.nio" %lighten("red", 43.99999999999999) {
-Total Classes: 6
+class "net.sourceforge.plantuml.nio" %lighten("red", 43.00000000000001) {
+Total Classes: 10
 }
 "net.sourceforge.plantuml.nio" --> "java.io"
 "net.sourceforge.plantuml.nio" --> "java.lang"
 "net.sourceforge.plantuml.nio" --> "java.nio.charset"
 "net.sourceforge.plantuml.nio" --> "java.nio.file"
+"net.sourceforge.plantuml.nio" --> "java.util"
 "net.sourceforge.plantuml.nio" --> "java.util.zip"
 
 class "net.sourceforge.plantuml.nwdiag" %lighten("red", 88) {

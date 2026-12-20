@@ -92,188 +92,190 @@ public class EmbeddedDiagram extends TextBlockMemoized implements Line, Atom {
 		// never seen line by line by the outer preprocessor, so a directive such
 		// as !theme would reach the diagram parser as plain text. Preprocess the
 		// body here, as a top-level diagram is: a non-null DefinitionsContainer
-		// makes BlockUml run TimLoader.
-<span class="fc" id="L96">		final PathSystem pathSystem = PathSystem.fetch();</span>
-<span class="fc" id="L97">		final BlockUml blockUml = new BlockUml(noDefinitions(pathSystem), pathSystem, strings, Defines.createEmpty(),</span>
+		// makes BlockUml run TimLoader. The host's loader, if any, reads its local
+		// files as it reads those of the enclosing diagram.
+<span class="fc" id="L97">		final PathSystem pathSystem = PathSystem.fetch()</span>
+<span class="pc bpc" id="L98" title="1 of 2 branches missed.">				.withFileLoader(skinParam == null ? null : skinParam.getPathSystem().getFileLoader());</span>
+<span class="fc" id="L99">		final BlockUml blockUml = new BlockUml(noDefinitions(pathSystem), pathSystem, strings, Defines.createEmpty(),</span>
 				previous, StandardCharsets.UTF_8);
 
 		// The browser builder first tries the factory of the previous diagram (lastFactory), here
 		// the one of the enclosing diagram: &quot;User-&gt;System: test&quot; would be a class diagram in a
 		// note of a class diagram. As on the JVM, the type of this diagram is found on its own
-<span class="pc bpc" id="L103" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM())</span>
-<span class="nc" id="L104">			resetBuilder();</span>
-<span class="fc" id="L105">		this.diagram = blockUml.getDiagram();</span>
+<span class="pc bpc" id="L105" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM())</span>
+<span class="nc" id="L106">			resetBuilder();</span>
+<span class="fc" id="L107">		this.diagram = blockUml.getDiagram();</span>
 
-<span class="fc" id="L107">	}</span>
+<span class="fc" id="L109">	}</span>
 
 	// An embedded diagram has no @startdef blocks of its own: !includedef finds
 	// nothing, as it does at top level for an unknown name.
 	private static DefinitionsContainer noDefinitions(final PathSystem pathSystem) {
-<span class="fc" id="L112">		return new DefinitionsContainer() {</span>
+<span class="fc" id="L114">		return new DefinitionsContainer() {</span>
 			@Override
 			public PathSystem getPathSystem() {
-<span class="nc" id="L115">				return pathSystem;</span>
+<span class="nc" id="L117">				return pathSystem;</span>
 			}
 
 			@Override
 			public String getCharset() {
-<span class="nc" id="L120">				return StandardCharsets.UTF_8.name();</span>
+<span class="nc" id="L122">				return StandardCharsets.UTF_8.name();</span>
 			}
 
 			@Override
 			public List&lt;String&gt; getDefinition(String name) {
-<span class="nc" id="L125">				return Collections.emptyList();</span>
+<span class="nc" id="L127">				return Collections.emptyList();</span>
 			}
 		};
 	}
 
 	public static EmbeddedDiagram createAndSkip(String type, Iterator&lt;CharSequence&gt; it, ISkinSimple skinParam) {
-<span class="fc" id="L131">		final List&lt;String&gt; result = new ArrayList&lt;String&gt;();</span>
-<span class="fc" id="L132">		result.add(&quot;@start&quot; + type);</span>
-<span class="fc" id="L133">		int nested = 1;</span>
-<span class="pc bpc" id="L134" title="1 of 2 branches missed.">		while (it.hasNext()) {</span>
-<span class="fc" id="L135">			final CharSequence s2 = it.next();</span>
-<span class="fc bfc" id="L136" title="All 2 branches covered.">			if (EmbeddedDiagram.getEmbeddedType(s2) != null)</span>
-<span class="fc" id="L137">				nested++;</span>
-<span class="fc bfc" id="L138" title="All 2 branches covered.">			else if (StringUtils.trim2(s2.toString()).equals(EmbeddedDiagram.EMBEDDED_END)) {</span>
-<span class="fc" id="L139">				nested--;</span>
-<span class="fc bfc" id="L140" title="All 2 branches covered.">				if (nested == 0)</span>
-<span class="fc" id="L141">					break;</span>
+<span class="fc" id="L133">		final List&lt;String&gt; result = new ArrayList&lt;String&gt;();</span>
+<span class="fc" id="L134">		result.add(&quot;@start&quot; + type);</span>
+<span class="fc" id="L135">		int nested = 1;</span>
+<span class="pc bpc" id="L136" title="1 of 2 branches missed.">		while (it.hasNext()) {</span>
+<span class="fc" id="L137">			final CharSequence s2 = it.next();</span>
+<span class="fc bfc" id="L138" title="All 2 branches covered.">			if (EmbeddedDiagram.getEmbeddedType(s2) != null)</span>
+<span class="fc" id="L139">				nested++;</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">			else if (StringUtils.trim2(s2.toString()).equals(EmbeddedDiagram.EMBEDDED_END)) {</span>
+<span class="fc" id="L141">				nested--;</span>
+<span class="fc bfc" id="L142" title="All 2 branches covered.">				if (nested == 0)</span>
+<span class="fc" id="L143">					break;</span>
 			}
-<span class="fc" id="L143">			result.add(s2.toString());</span>
-<span class="fc" id="L144">		}</span>
-<span class="fc" id="L145">		result.add(&quot;@end&quot; + type);</span>
-<span class="fc" id="L146">		return EmbeddedDiagram.from(skinParam, result);</span>
+<span class="fc" id="L145">			result.add(s2.toString());</span>
+<span class="fc" id="L146">		}</span>
+<span class="fc" id="L147">		result.add(&quot;@end&quot; + type);</span>
+<span class="fc" id="L148">		return EmbeddedDiagram.from(skinParam, result);</span>
 
 	}
 
 	public static EmbeddedDiagram from(ISkinSimple skinParam, List&lt;String&gt; strings) {
-<span class="fc" id="L151">		return new EmbeddedDiagram(skinParam, BlockUml.convert(strings));</span>
+<span class="fc" id="L153">		return new EmbeddedDiagram(skinParam, BlockUml.convert(strings));</span>
 	}
 
 	public double getStartingAltitude(StringBounder stringBounder) {
-<span class="fc" id="L155">		return 0;</span>
+<span class="fc" id="L157">		return 0;</span>
 	}
 
 	@Override
 	public XDimension2D calculateDimensionSlow(StringBounder stringBounder) {
 		try {
-<span class="pc bpc" id="L161" title="1 of 2 branches missed.">			if (!TeaVM.isTeaVM()) {</span>
-<span class="fc bfc" id="L162" title="All 2 branches covered.">				if (stringBounder.matchesProperty(&quot;SVG&quot;)) {</span>
-<span class="fc" id="L163">					final String imageSvg = getImageSvg(stringBounder.getFileFormat());</span>
-<span class="fc" id="L164">					final UImageSvg svg = new UImageSvg(imageSvg, 1);</span>
-<span class="fc" id="L165">					return new XDimension2D(svg.getWidth(), svg.getHeight());</span>
+<span class="pc bpc" id="L163" title="1 of 2 branches missed.">			if (!TeaVM.isTeaVM()) {</span>
+<span class="fc bfc" id="L164" title="All 2 branches covered.">				if (stringBounder.matchesProperty(&quot;SVG&quot;)) {</span>
+<span class="fc" id="L165">					final String imageSvg = getImageSvg(stringBounder.getFileFormat());</span>
+<span class="fc" id="L166">					final UImageSvg svg = new UImageSvg(imageSvg, 1);</span>
+<span class="fc" id="L167">					return new XDimension2D(svg.getWidth(), svg.getHeight());</span>
 				}
-<span class="pc bpc" id="L167" title="1 of 2 branches missed.">				if (stringBounder.matchesProperty(&quot;TIKZ&quot;)) {</span>
-<span class="nc" id="L168">					final UImageTikz tikz = getImageTikz(stringBounder.getFileFormat());</span>
-<span class="nc" id="L169">					return new XDimension2D(tikz.getWidth(), tikz.getHeight());</span>
+<span class="pc bpc" id="L169" title="1 of 2 branches missed.">				if (stringBounder.matchesProperty(&quot;TIKZ&quot;)) {</span>
+<span class="nc" id="L170">					final UImageTikz tikz = getImageTikz(stringBounder.getFileFormat());</span>
+<span class="nc" id="L171">					return new XDimension2D(tikz.getWidth(), tikz.getHeight());</span>
 				}
-<span class="fc" id="L171">				final PortableImage im = getImage(stringBounder.getFileFormat());</span>
-<span class="fc" id="L172">				return new XDimension2D(im.getWidth(), im.getHeight());</span>
+<span class="fc" id="L173">				final PortableImage im = getImage(stringBounder.getFileFormat());</span>
+<span class="fc" id="L174">				return new XDimension2D(im.getWidth(), im.getHeight());</span>
 			} else {
 				// ::comment when __MIT__ __EPL__ __BSD__ __ASL__ __LGPL__ __GPLV2__
-<span class="nc bnc" id="L175" title="All 2 branches missed.">				if (stringBounder.matchesProperty(&quot;SVG&quot;)) {</span>
+<span class="nc bnc" id="L177" title="All 2 branches missed.">				if (stringBounder.matchesProperty(&quot;SVG&quot;)) {</span>
 					// As on the JVM: the inner diagram is one SVG image
-<span class="nc" id="L177">					final UImageSvg svg = new UImageSvg(getImageSvg(stringBounder.getFileFormat()), 1);</span>
-<span class="nc" id="L178">					return new XDimension2D(svg.getWidth(), svg.getHeight());</span>
+<span class="nc" id="L179">					final UImageSvg svg = new UImageSvg(getImageSvg(stringBounder.getFileFormat()), 1);</span>
+<span class="nc" id="L180">					return new XDimension2D(svg.getWidth(), svg.getHeight());</span>
 				}
-<span class="nc" id="L180">				final TextBlock tb = getInternalTextBlock(stringBounder.getFileFormat());</span>
-<span class="nc" id="L181">				final XDimension2D result = tb.calculateDimension(stringBounder);</span>
-<span class="nc" id="L182">				resetBuilder();</span>
-<span class="nc" id="L183">				return result;</span>
+<span class="nc" id="L182">				final TextBlock tb = getInternalTextBlock(stringBounder.getFileFormat());</span>
+<span class="nc" id="L183">				final XDimension2D result = tb.calculateDimension(stringBounder);</span>
+<span class="nc" id="L184">				resetBuilder();</span>
+<span class="nc" id="L185">				return result;</span>
 				// ::done
 			}
-<span class="fc" id="L186">		} catch (Exception e) {</span>
-<span class="fc" id="L187">			Logme.error(e);</span>
+<span class="fc" id="L188">		} catch (Exception e) {</span>
+<span class="fc" id="L189">			Logme.error(e);</span>
 		}
-<span class="fc" id="L189">		return new XDimension2D(42, 42);</span>
+<span class="fc" id="L191">		return new XDimension2D(42, 42);</span>
 	}
 
 	public TextBlock getInternalTextBlock(FileFormat fileFormat) throws Exception {
 		// ::comment when __MIT__ __EPL__ __BSD__ __ASL__ __LGPL__ __GPLV2__
-<span class="nc bnc" id="L194" title="All 2 branches missed.">		if (textBlock == null) {</span>
-<span class="nc" id="L195">			resetBuilder();</span>
-<span class="nc" id="L196">			final UgDiagram ugDiagram = (UgDiagram) diagram;</span>
-<span class="nc" id="L197">			textBlock = ugDiagram.getTextBlock(0, new FileFormatOption(fileFormat));</span>
+<span class="nc bnc" id="L196" title="All 2 branches missed.">		if (textBlock == null) {</span>
+<span class="nc" id="L197">			resetBuilder();</span>
+<span class="nc" id="L198">			final UgDiagram ugDiagram = (UgDiagram) diagram;</span>
+<span class="nc" id="L199">			textBlock = ugDiagram.getTextBlock(0, new FileFormatOption(fileFormat));</span>
 		}
 		// ::done
-<span class="nc" id="L200">		return textBlock;</span>
+<span class="nc" id="L202">		return textBlock;</span>
 	}
 
 	private static void resetBuilder() {
 		// Only the browser builder remembers the factory of the previous diagram
-<span class="nc bnc" id="L205" title="All 2 branches missed.">		if (TeaVM.isC() == false)</span>
-<span class="nc" id="L206">			PSystemBuilderJs.getInstance().reset();</span>
-<span class="nc" id="L207">	}</span>
+<span class="nc bnc" id="L207" title="All 2 branches missed.">		if (TeaVM.isC() == false)</span>
+<span class="nc" id="L208">			PSystemBuilderJs.getInstance().reset();</span>
+<span class="nc" id="L209">	}</span>
 
 	public void drawU(UGraphic ug) {
 		try {
-<span class="fc" id="L211">			final StringBounder stringBounder = ug.getStringBounder();</span>
-<span class="pc bpc" id="L212" title="1 of 2 branches missed.">			if (!TeaVM.isTeaVM()) {</span>
-<span class="fc" id="L213">				final boolean isSvg = ug.matchesProperty(&quot;SVG&quot;);</span>
-<span class="fc bfc" id="L214" title="All 2 branches covered.">				if (isSvg) {</span>
-<span class="fc" id="L215">					final String imageSvg = getImageSvg(stringBounder.getFileFormat());</span>
-<span class="fc" id="L216">					final UImageSvg svg = new UImageSvg(imageSvg, 1);</span>
-<span class="fc" id="L217">					ug.draw(svg);</span>
-<span class="fc" id="L218">					return;</span>
+<span class="fc" id="L213">			final StringBounder stringBounder = ug.getStringBounder();</span>
+<span class="pc bpc" id="L214" title="1 of 2 branches missed.">			if (!TeaVM.isTeaVM()) {</span>
+<span class="fc" id="L215">				final boolean isSvg = ug.matchesProperty(&quot;SVG&quot;);</span>
+<span class="fc bfc" id="L216" title="All 2 branches covered.">				if (isSvg) {</span>
+<span class="fc" id="L217">					final String imageSvg = getImageSvg(stringBounder.getFileFormat());</span>
+<span class="fc" id="L218">					final UImageSvg svg = new UImageSvg(imageSvg, 1);</span>
+<span class="fc" id="L219">					ug.draw(svg);</span>
+<span class="fc" id="L220">					return;</span>
 				}
-<span class="fc bfc" id="L220" title="All 2 branches covered.">				if (ug.matchesProperty(&quot;TIKZ&quot;)) {</span>
-<span class="fc" id="L221">					ug.draw(getImageTikz(stringBounder.getFileFormat()));</span>
-<span class="fc" id="L222">					return;</span>
+<span class="fc bfc" id="L222" title="All 2 branches covered.">				if (ug.matchesProperty(&quot;TIKZ&quot;)) {</span>
+<span class="fc" id="L223">					ug.draw(getImageTikz(stringBounder.getFileFormat()));</span>
+<span class="fc" id="L224">					return;</span>
 				}
-<span class="fc" id="L224">				final PortableImage im = getImage(stringBounder.getFileFormat());</span>
-<span class="fc" id="L225">				final UShape image = new UImage(new PixelImage(im, AffineTransformType.TYPE_BILINEAR));</span>
-<span class="fc" id="L226">				ug.draw(image);</span>
-<span class="fc" id="L227">			} else {</span>
+<span class="fc" id="L226">				final PortableImage im = getImage(stringBounder.getFileFormat());</span>
+<span class="fc" id="L227">				final UShape image = new UImage(new PixelImage(im, AffineTransformType.TYPE_BILINEAR));</span>
+<span class="fc" id="L228">				ug.draw(image);</span>
+<span class="fc" id="L229">			} else {</span>
 				// ::comment when __MIT__ __EPL__ __BSD__ __ASL__ __LGPL__ __GPLV2__
-<span class="nc bnc" id="L229" title="All 2 branches missed.">				if (ug.matchesProperty(&quot;SVG&quot;)) {</span>
+<span class="nc bnc" id="L231" title="All 2 branches missed.">				if (ug.matchesProperty(&quot;SVG&quot;)) {</span>
 					// As on the JVM: the inner diagram is one SVG image. The other formats (the
 					// PNG of the C build) draw it as shapes: there is no SVG rasterizer there
-<span class="nc" id="L232">					ug.draw(new UImageSvg(getImageSvg(stringBounder.getFileFormat()), 1));</span>
-<span class="nc" id="L233">					return;</span>
+<span class="nc" id="L234">					ug.draw(new UImageSvg(getImageSvg(stringBounder.getFileFormat()), 1));</span>
+<span class="nc" id="L235">					return;</span>
 				}
-<span class="nc" id="L235">				final TextBlock tb = getInternalTextBlock(stringBounder.getFileFormat());</span>
-<span class="nc" id="L236">				ug = ug.apply(HColors.transparent().bg());</span>
-<span class="nc" id="L237">				tb.drawU(ug);</span>
-<span class="nc" id="L238">				resetBuilder();</span>
+<span class="nc" id="L237">				final TextBlock tb = getInternalTextBlock(stringBounder.getFileFormat());</span>
+<span class="nc" id="L238">				ug = ug.apply(HColors.transparent().bg());</span>
+<span class="nc" id="L239">				tb.drawU(ug);</span>
+<span class="nc" id="L240">				resetBuilder();</span>
 				// ::done
 			}
-<span class="fc" id="L241">		} catch (Exception e) {</span>
-<span class="fc" id="L242">			Logme.error(e);</span>
-<span class="fc" id="L243">		}</span>
+<span class="fc" id="L243">		} catch (Exception e) {</span>
+<span class="fc" id="L244">			Logme.error(e);</span>
+<span class="fc" id="L245">		}</span>
 
-<span class="fc" id="L245">	}</span>
+<span class="fc" id="L247">	}</span>
 
 	private String getImageSvg(FileFormat fileFormat) throws IOException, InterruptedException {
-<span class="fc bfc" id="L248" title="All 2 branches covered.">		if (svg == null)</span>
-<span class="fc" id="L249">			svg = getImageSvgSlow(fileFormat).replaceAll(&quot;&lt;\\?plantuml.+?\\?&gt;&quot;, &quot;&quot;);</span>
+<span class="fc bfc" id="L250" title="All 2 branches covered.">		if (svg == null)</span>
+<span class="fc" id="L251">			svg = getImageSvgSlow(fileFormat).replaceAll(&quot;&lt;\\?plantuml.+?\\?&gt;&quot;, &quot;&quot;);</span>
 
-<span class="fc" id="L251">		return svg;</span>
+<span class="fc" id="L253">		return svg;</span>
 
 	}
 
 	private String getImageSvgSlow(FileFormat fileFormat) throws IOException, InterruptedException {
-<span class="pc bpc" id="L256" title="1 of 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
-<span class="fc" id="L257">			final ByteArrayOutputStream os = new ByteArrayOutputStream();</span>
-<span class="fc" id="L258">			diagram.exportDiagram(os, 0, new FileFormatOption(fileFormat));</span>
-<span class="fc" id="L259">			os.close();</span>
-<span class="fc" id="L260">			return new String(os.toByteArray());</span>
+<span class="pc bpc" id="L258" title="1 of 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
+<span class="fc" id="L259">			final ByteArrayOutputStream os = new ByteArrayOutputStream();</span>
+<span class="fc" id="L260">			diagram.exportDiagram(os, 0, new FileFormatOption(fileFormat));</span>
+<span class="fc" id="L261">			os.close();</span>
+<span class="fc" id="L262">			return new String(os.toByteArray());</span>
 		}
 		// ::comment when __MIT__ __EPL__ __BSD__ __ASL__ __LGPL__ __GPLV2__
 		// TeaVM builds: the SVG exporter they all have (TextBlockExporter.exportSvgTo), the one
 		// exportDiagram uses for SVG on the JVM
 		try {
-<span class="nc" id="L266">			resetBuilder();</span>
-<span class="nc" id="L267">			final ByteArrayOutputStream os = new ByteArrayOutputStream();</span>
-<span class="nc" id="L268">			((UgDiagram) diagram).exportSvg(os, 0, new FileFormatOption(fileFormat));</span>
-<span class="nc" id="L269">			os.close();</span>
-<span class="nc" id="L270">			return new String(os.toByteArray(), StandardCharsets.UTF_8);</span>
-<span class="nc" id="L271">		} catch (IOException e) {</span>
-<span class="nc" id="L272">			throw e;</span>
-<span class="nc" id="L273">		} catch (Exception e) {</span>
-<span class="nc" id="L274">			throw new IOException(e);</span>
+<span class="nc" id="L268">			resetBuilder();</span>
+<span class="nc" id="L269">			final ByteArrayOutputStream os = new ByteArrayOutputStream();</span>
+<span class="nc" id="L270">			((UgDiagram) diagram).exportSvg(os, 0, new FileFormatOption(fileFormat));</span>
+<span class="nc" id="L271">			os.close();</span>
+<span class="nc" id="L272">			return new String(os.toByteArray(), StandardCharsets.UTF_8);</span>
+<span class="nc" id="L273">		} catch (IOException e) {</span>
+<span class="nc" id="L274">			throw e;</span>
+<span class="nc" id="L275">		} catch (Exception e) {</span>
+<span class="nc" id="L276">			throw new IOException(e);</span>
 		} finally {
-<span class="nc" id="L276">			resetBuilder();</span>
+<span class="nc" id="L278">			resetBuilder();</span>
 		}
 		// ::done
 		// ::uncomment when __MIT__ __EPL__ __BSD__ __ASL__ __LGPL__ __GPLV2__
@@ -282,156 +284,156 @@ public class EmbeddedDiagram extends TextBlockMemoized implements Line, Atom {
 	}
 
 	private UImageTikz getImageTikz(FileFormat fileFormat) throws IOException, InterruptedException {
-<span class="fc bfc" id="L285" title="All 2 branches covered.">		if (imageTikz == null)</span>
-<span class="fc" id="L286">			imageTikz = getImageTikzSlow(fileFormat);</span>
+<span class="fc bfc" id="L287" title="All 2 branches covered.">		if (imageTikz == null)</span>
+<span class="fc" id="L288">			imageTikz = getImageTikzSlow(fileFormat);</span>
 
-<span class="fc" id="L288">		return imageTikz;</span>
+<span class="fc" id="L290">		return imageTikz;</span>
 	}
 
 	private UImageTikz getImageTikzSlow(FileFormat fileFormat) throws IOException, InterruptedException {
-<span class="fc" id="L292">		final ByteArrayOutputStream os = new ByteArrayOutputStream();</span>
-<span class="fc" id="L293">		final ImageData imageData = diagram.exportDiagram(os, 0, new FileFormatOption(fileFormat));</span>
-<span class="fc" id="L294">		os.close();</span>
-<span class="fc" id="L295">		return new UImageTikz(new String(os.toByteArray(), StandardCharsets.UTF_8), imageData.getWidth(),</span>
-<span class="fc" id="L296">				imageData.getHeight());</span>
+<span class="fc" id="L294">		final ByteArrayOutputStream os = new ByteArrayOutputStream();</span>
+<span class="fc" id="L295">		final ImageData imageData = diagram.exportDiagram(os, 0, new FileFormatOption(fileFormat));</span>
+<span class="fc" id="L296">		os.close();</span>
+<span class="fc" id="L297">		return new UImageTikz(new String(os.toByteArray(), StandardCharsets.UTF_8), imageData.getWidth(),</span>
+<span class="fc" id="L298">				imageData.getHeight());</span>
 	}
 
 	private PortableImage getImage(FileFormat fileFormat) throws IOException, InterruptedException {
-<span class="fc" id="L300">		BrowserLog.consoleLog(getClass(), &quot;=======getImage&quot;);</span>
-<span class="fc bfc" id="L301" title="All 2 branches covered.">		if (image == null)</span>
-<span class="fc" id="L302">			image = getImageSlow(fileFormat);</span>
-<span class="fc" id="L303">		return image;</span>
+<span class="fc" id="L302">		BrowserLog.consoleLog(getClass(), &quot;=======getImage&quot;);</span>
+<span class="fc bfc" id="L303" title="All 2 branches covered.">		if (image == null)</span>
+<span class="fc" id="L304">			image = getImageSlow(fileFormat);</span>
+<span class="fc" id="L305">		return image;</span>
 	}
 
 	private PortableImage getImageSlow(FileFormat fileFormat) throws IOException, InterruptedException {
-<span class="fc" id="L307">		BrowserLog.consoleLog(getClass(), &quot;=======getImageSlow&quot;);</span>
-<span class="pc bpc" id="L308" title="1 of 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
-<span class="fc" id="L309">			final ByteArrayOutputStream os = new ByteArrayOutputStream();</span>
-<span class="fc" id="L310">			diagram.exportDiagram(os, 0, new FileFormatOption(fileFormat));</span>
-<span class="fc" id="L311">			os.close();</span>
-<span class="fc" id="L312">			return SImageIO.read(os.toByteArray());</span>
+<span class="fc" id="L309">		BrowserLog.consoleLog(getClass(), &quot;=======getImageSlow&quot;);</span>
+<span class="pc bpc" id="L310" title="1 of 2 branches missed.">		if (!TeaVM.isTeaVM()) {</span>
+<span class="fc" id="L311">			final ByteArrayOutputStream os = new ByteArrayOutputStream();</span>
+<span class="fc" id="L312">			diagram.exportDiagram(os, 0, new FileFormatOption(fileFormat));</span>
+<span class="fc" id="L313">			os.close();</span>
+<span class="fc" id="L314">			return SImageIO.read(os.toByteArray());</span>
 		}
-<span class="nc" id="L314">		throw new UnsupportedOperationException(&quot;TEAVM4585&quot;);</span>
+<span class="nc" id="L316">		throw new UnsupportedOperationException(&quot;TEAVM4585&quot;);</span>
 	}
 
 	public HorizontalAlignment getHorizontalAlignment() {
-<span class="nc" id="L318">		return HorizontalAlignment.LEFT;</span>
+<span class="nc" id="L320">		return HorizontalAlignment.LEFT;</span>
 	}
 
 	@Override
 	public List&lt;Neutron&gt; getNeutrons() {
-<span class="nc" id="L323">		return Arrays.asList(Neutron.create(this));</span>
+<span class="nc" id="L325">		return Arrays.asList(Neutron.create(this));</span>
 	}
 
 	public static String getEmbeddedType(CharSequence cs) {
-<span class="pc bpc" id="L327" title="1 of 2 branches missed.">		if (cs == null)</span>
-<span class="nc" id="L328">			return null;</span>
+<span class="pc bpc" id="L329" title="1 of 2 branches missed.">		if (cs == null)</span>
+<span class="nc" id="L330">			return null;</span>
 
-<span class="fc" id="L330">		final int len = cs.length();</span>
+<span class="fc" id="L332">		final int len = cs.length();</span>
 
 		// Skip leading whitespace
-<span class="fc" id="L333">		int p = 0;</span>
-<span class="fc bfc" id="L334" title="All 4 branches covered.">		while (p &lt; len &amp;&amp; Character.isWhitespace(cs.charAt(p)))</span>
-<span class="fc" id="L335">			p++;</span>
+<span class="fc" id="L335">		int p = 0;</span>
+<span class="fc bfc" id="L336" title="All 4 branches covered.">		while (p &lt; len &amp;&amp; Character.isWhitespace(cs.charAt(p)))</span>
+<span class="fc" id="L337">			p++;</span>
 
 		// Must start with &quot;{{&quot;
-<span class="fc bfc" id="L338" title="All 6 branches covered.">		if (p + 2 &gt; len || cs.charAt(p) != '{' || cs.charAt(p + 1) != '{')</span>
-<span class="fc" id="L339">			return null;</span>
-<span class="fc" id="L340">		p += 2;</span>
+<span class="fc bfc" id="L340" title="All 6 branches covered.">		if (p + 2 &gt; len || cs.charAt(p) != '{' || cs.charAt(p + 1) != '{')</span>
+<span class="fc" id="L341">			return null;</span>
+<span class="fc" id="L342">		p += 2;</span>
 
 		// Find end (skip trailing whitespace)
-<span class="fc" id="L343">		int end = len;</span>
-<span class="pc bpc" id="L344" title="3 of 4 branches missed.">		while (end &gt; p &amp;&amp; Character.isWhitespace(cs.charAt(end - 1)))</span>
-<span class="nc" id="L345">			end--;</span>
+<span class="fc" id="L345">		int end = len;</span>
+<span class="pc bpc" id="L346" title="3 of 4 branches missed.">		while (end &gt; p &amp;&amp; Character.isWhitespace(cs.charAt(end - 1)))</span>
+<span class="nc" id="L347">			end--;</span>
 
-<span class="fc" id="L347">		final int suffixLen = end - p;</span>
+<span class="fc" id="L349">		final int suffixLen = end - p;</span>
 
 		// &quot;{{&quot; alone -&gt; uml
-<span class="pc bpc" id="L350" title="1 of 2 branches missed.">		if (suffixLen == 0)</span>
-<span class="fc" id="L351">			return &quot;uml&quot;;</span>
+<span class="pc bpc" id="L352" title="1 of 2 branches missed.">		if (suffixLen == 0)</span>
+<span class="fc" id="L353">			return &quot;uml&quot;;</span>
 
 		// Dispatch on first char to avoid scanning every keyword
-<span class="nc bnc" id="L354" title="All 16 branches missed.">		switch (cs.charAt(p)) {</span>
+<span class="nc bnc" id="L356" title="All 16 branches missed.">		switch (cs.charAt(p)) {</span>
 		case 'b':
-<span class="nc bnc" id="L356" title="All 2 branches missed.">			if (match(cs, p, end, &quot;board&quot;))</span>
-<span class="nc" id="L357">				return &quot;board&quot;;</span>
+<span class="nc bnc" id="L358" title="All 2 branches missed.">			if (match(cs, p, end, &quot;board&quot;))</span>
+<span class="nc" id="L359">				return &quot;board&quot;;</span>
 			break;
 		case 'c':
-<span class="nc bnc" id="L360" title="All 2 branches missed.">			if (match(cs, p, end, &quot;creole&quot;))</span>
-<span class="nc" id="L361">				return &quot;creole&quot;;</span>
-<span class="nc bnc" id="L362" title="All 2 branches missed.">			if (match(cs, p, end, &quot;chronology&quot;))</span>
-<span class="nc" id="L363">				return &quot;chronology&quot;;</span>
-<span class="nc bnc" id="L364" title="All 2 branches missed.">			if (match(cs, p, end, &quot;chen&quot;))</span>
-<span class="nc" id="L365">				return &quot;chen&quot;;</span>
-<span class="nc bnc" id="L366" title="All 2 branches missed.">			if (match(cs, p, end, &quot;chart&quot;))</span>
-<span class="nc" id="L367">				return &quot;chart&quot;;</span>
+<span class="nc bnc" id="L362" title="All 2 branches missed.">			if (match(cs, p, end, &quot;creole&quot;))</span>
+<span class="nc" id="L363">				return &quot;creole&quot;;</span>
+<span class="nc bnc" id="L364" title="All 2 branches missed.">			if (match(cs, p, end, &quot;chronology&quot;))</span>
+<span class="nc" id="L365">				return &quot;chronology&quot;;</span>
+<span class="nc bnc" id="L366" title="All 2 branches missed.">			if (match(cs, p, end, &quot;chen&quot;))</span>
+<span class="nc" id="L367">				return &quot;chen&quot;;</span>
+<span class="nc bnc" id="L368" title="All 2 branches missed.">			if (match(cs, p, end, &quot;chart&quot;))</span>
+<span class="nc" id="L369">				return &quot;chart&quot;;</span>
 			break;
 		case 'd':
-<span class="nc bnc" id="L370" title="All 2 branches missed.">			if (match(cs, p, end, &quot;ditaa&quot;))</span>
-<span class="nc" id="L371">				return &quot;ditaa&quot;;</span>
+<span class="nc bnc" id="L372" title="All 2 branches missed.">			if (match(cs, p, end, &quot;ditaa&quot;))</span>
+<span class="nc" id="L373">				return &quot;ditaa&quot;;</span>
 			break;
 		case 'e':
-<span class="nc bnc" id="L374" title="All 2 branches missed.">			if (match(cs, p, end, &quot;ebnf&quot;))</span>
-<span class="nc" id="L375">				return &quot;ebnf&quot;;</span>
+<span class="nc bnc" id="L376" title="All 2 branches missed.">			if (match(cs, p, end, &quot;ebnf&quot;))</span>
+<span class="nc" id="L377">				return &quot;ebnf&quot;;</span>
 			break;
 		case 'f':
-<span class="nc bnc" id="L378" title="All 2 branches missed.">			if (match(cs, p, end, &quot;files&quot;))</span>
-<span class="nc" id="L379">				return &quot;files&quot;;</span>
+<span class="nc bnc" id="L380" title="All 2 branches missed.">			if (match(cs, p, end, &quot;files&quot;))</span>
+<span class="nc" id="L381">				return &quot;files&quot;;</span>
 			break;
 		case 'g':
-<span class="nc bnc" id="L382" title="All 2 branches missed.">			if (match(cs, p, end, &quot;gantt&quot;))</span>
-<span class="nc" id="L383">				return &quot;gantt&quot;;</span>
+<span class="nc bnc" id="L384" title="All 2 branches missed.">			if (match(cs, p, end, &quot;gantt&quot;))</span>
+<span class="nc" id="L385">				return &quot;gantt&quot;;</span>
 			break;
 		case 'j':
-<span class="nc bnc" id="L386" title="All 2 branches missed.">			if (match(cs, p, end, &quot;json&quot;))</span>
-<span class="nc" id="L387">				return &quot;json&quot;;</span>
+<span class="nc bnc" id="L388" title="All 2 branches missed.">			if (match(cs, p, end, &quot;json&quot;))</span>
+<span class="nc" id="L389">				return &quot;json&quot;;</span>
 			break;
 		case 'm':
-<span class="nc bnc" id="L390" title="All 2 branches missed.">			if (match(cs, p, end, &quot;mindmap&quot;))</span>
-<span class="nc" id="L391">				return &quot;mindmap&quot;;</span>
+<span class="nc bnc" id="L392" title="All 2 branches missed.">			if (match(cs, p, end, &quot;mindmap&quot;))</span>
+<span class="nc" id="L393">				return &quot;mindmap&quot;;</span>
 			break;
 		case 'n':
-<span class="nc bnc" id="L394" title="All 2 branches missed.">			if (match(cs, p, end, &quot;nwdiag&quot;))</span>
-<span class="nc" id="L395">				return &quot;nwdiag&quot;;</span>
+<span class="nc bnc" id="L396" title="All 2 branches missed.">			if (match(cs, p, end, &quot;nwdiag&quot;))</span>
+<span class="nc" id="L397">				return &quot;nwdiag&quot;;</span>
 			break;
 		case 'p':
-<span class="nc bnc" id="L398" title="All 2 branches missed.">			if (match(cs, p, end, &quot;packetdiag&quot;))</span>
-<span class="nc" id="L399">				return &quot;packetdiag&quot;;</span>
+<span class="nc bnc" id="L400" title="All 2 branches missed.">			if (match(cs, p, end, &quot;packetdiag&quot;))</span>
+<span class="nc" id="L401">				return &quot;packetdiag&quot;;</span>
 			break;
 		case 'r':
-<span class="nc bnc" id="L402" title="All 2 branches missed.">			if (match(cs, p, end, &quot;regex&quot;))</span>
-<span class="nc" id="L403">				return &quot;regex&quot;;</span>
+<span class="nc bnc" id="L404" title="All 2 branches missed.">			if (match(cs, p, end, &quot;regex&quot;))</span>
+<span class="nc" id="L405">				return &quot;regex&quot;;</span>
 			break;
 		case 's':
-<span class="nc bnc" id="L406" title="All 2 branches missed.">			if (match(cs, p, end, &quot;salt&quot;))</span>
-<span class="nc" id="L407">				return &quot;salt&quot;;</span>
+<span class="nc bnc" id="L408" title="All 2 branches missed.">			if (match(cs, p, end, &quot;salt&quot;))</span>
+<span class="nc" id="L409">				return &quot;salt&quot;;</span>
 			break;
 		case 'u':
-<span class="nc bnc" id="L410" title="All 2 branches missed.">			if (match(cs, p, end, &quot;uml&quot;))</span>
-<span class="nc" id="L411">				return &quot;uml&quot;;</span>
+<span class="nc bnc" id="L412" title="All 2 branches missed.">			if (match(cs, p, end, &quot;uml&quot;))</span>
+<span class="nc" id="L413">				return &quot;uml&quot;;</span>
 			break;
 		case 'w':
-<span class="nc bnc" id="L414" title="All 2 branches missed.">			if (match(cs, p, end, &quot;wbs&quot;))</span>
-<span class="nc" id="L415">				return &quot;wbs&quot;;</span>
-<span class="nc bnc" id="L416" title="All 2 branches missed.">			if (match(cs, p, end, &quot;wire&quot;))</span>
-<span class="nc" id="L417">				return &quot;wire&quot;;</span>
+<span class="nc bnc" id="L416" title="All 2 branches missed.">			if (match(cs, p, end, &quot;wbs&quot;))</span>
+<span class="nc" id="L417">				return &quot;wbs&quot;;</span>
+<span class="nc bnc" id="L418" title="All 2 branches missed.">			if (match(cs, p, end, &quot;wire&quot;))</span>
+<span class="nc" id="L419">				return &quot;wire&quot;;</span>
 			break;
 		case 'y':
-<span class="nc bnc" id="L420" title="All 2 branches missed.">			if (match(cs, p, end, &quot;yaml&quot;))</span>
-<span class="nc" id="L421">				return &quot;yaml&quot;;</span>
+<span class="nc bnc" id="L422" title="All 2 branches missed.">			if (match(cs, p, end, &quot;yaml&quot;))</span>
+<span class="nc" id="L423">				return &quot;yaml&quot;;</span>
 			break;
 		}
-<span class="nc" id="L424">		return null;</span>
+<span class="nc" id="L426">		return null;</span>
 	}
 
 	private static boolean match(CharSequence cs, int from, int end, String key) {
-<span class="nc" id="L428">		final int klen = key.length();</span>
-<span class="nc bnc" id="L429" title="All 2 branches missed.">		if (end - from != klen)</span>
-<span class="nc" id="L430">			return false;</span>
-<span class="nc bnc" id="L431" title="All 2 branches missed.">		for (int i = 0; i &lt; klen; i++)</span>
-<span class="nc bnc" id="L432" title="All 2 branches missed.">			if (cs.charAt(from + i) != key.charAt(i))</span>
-<span class="nc" id="L433">				return false;</span>
-<span class="nc" id="L434">		return true;</span>
+<span class="nc" id="L430">		final int klen = key.length();</span>
+<span class="nc bnc" id="L431" title="All 2 branches missed.">		if (end - from != klen)</span>
+<span class="nc" id="L432">			return false;</span>
+<span class="nc bnc" id="L433" title="All 2 branches missed.">		for (int i = 0; i &lt; klen; i++)</span>
+<span class="nc bnc" id="L434" title="All 2 branches missed.">			if (cs.charAt(from + i) != key.charAt(i))</span>
+<span class="nc" id="L435">				return false;</span>
+<span class="nc" id="L436">		return true;</span>
 	}
 
 }

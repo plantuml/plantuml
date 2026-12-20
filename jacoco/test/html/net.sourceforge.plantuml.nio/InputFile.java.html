@@ -48,7 +48,8 @@ public interface InputFile {
 	NFolder getParentFolder() throws IOException;
 
 	public default Reader getReader(Charset charset) throws IOException {
-<span class="fc" id="L51">		return new InputStreamReader(newInputStream(), charset);</span>
+<span class="fc" id="L51">		final InputStream is = newInputStream();</span>
+<span class="pc bpc" id="L52" title="1 of 2 branches missed.">		return is == null ? null : new InputStreamReader(is, charset);</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

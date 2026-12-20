@@ -42,6 +42,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.io.UnsupportedEncodingException;
+import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -64,7 +65,7 @@ import net.sourceforge.plantuml.text.StringLocated;
 import net.sourceforge.plantuml.tim.EaterException;
 import net.sourceforge.plantuml.utils.Log;
 
-<span class="nc" id="L67">public class ThemeUtils {</span>
+<span class="nc" id="L68">public class ThemeUtils {</span>
 
 	private static final String THEME_FILE_PREFIX = &quot;puml-theme-&quot;;
 
@@ -79,33 +80,33 @@ import net.sourceforge.plantuml.utils.Log;
 	public static Theme loadTheme(PathSystem pathSystem, String name, String from, StringLocated location)
 			throws IOException, EaterException {
 		// ::comment when JAVA8
-<span class="pc bpc" id="L82" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
+<span class="pc bpc" id="L83" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
 			// The browser build has no classpath, no filesystem and no synchronous URL
 			// fetch: a bundled theme comes from themes.js, and one from a local folder
 			// from the host's file loader, as an included file does (loadFileTheme).
 			// Any other &quot;from&quot; variant returns null, which the caller reports as a
 			// regular &quot;Cannot load theme&quot; error instead of silently ignoring the
 			// directive.
-<span class="nc bnc" id="L89" title="All 2 branches missed.">			if (from == null)</span>
-<span class="nc bnc" id="L90" title="All 2 branches missed.">				return TeaVM.isC() ? loadEmbeddedTheme(name) : loadJsTheme(name);</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">			if (from == null)</span>
+<span class="nc bnc" id="L91" title="All 2 branches missed.">				return TeaVM.isC() ? loadEmbeddedTheme(name) : loadJsTheme(name);</span>
 			// !theme x from &lt;lib&gt;: the C build embeds the libraries, the browser build reads
 			// the theme from the bundle of the library, as an !include &lt;lib/...&gt;
-<span class="nc bnc" id="L93" title="All 4 branches missed.">			final boolean library = from.startsWith(&quot;&lt;&quot;) &amp;&amp; from.endsWith(&quot;&gt;&quot;);</span>
-<span class="nc bnc" id="L94" title="All 4 branches missed.">			if (isLocalFolder(from) == false &amp;&amp; library == false)</span>
-<span class="nc" id="L95">				return null;</span>
+<span class="nc bnc" id="L94" title="All 4 branches missed.">			final boolean library = from.startsWith(&quot;&lt;&quot;) &amp;&amp; from.endsWith(&quot;&gt;&quot;);</span>
+<span class="nc bnc" id="L95" title="All 4 branches missed.">			if (isLocalFolder(from) == false &amp;&amp; library == false)</span>
+<span class="nc" id="L96">				return null;</span>
 		}
 		// ::done
 
-<span class="fc bfc" id="L99" title="All 2 branches covered.">		if (from == null)</span>
-<span class="fc" id="L100">			return loadBundledOrLocalTheme(pathSystem, name);</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">		if (from == null)</span>
+<span class="fc" id="L101">			return loadBundledOrLocalTheme(pathSystem, name);</span>
 
-<span class="pc bpc" id="L102" title="1 of 4 branches missed.">		if (from.startsWith(&quot;&lt;&quot;) &amp;&amp; from.endsWith(&quot;&gt;&quot;))</span>
-<span class="fc" id="L103">			return loadStdlibTheme(pathSystem, name, from);</span>
+<span class="pc bpc" id="L103" title="1 of 4 branches missed.">		if (from.startsWith(&quot;&lt;&quot;) &amp;&amp; from.endsWith(&quot;&gt;&quot;))</span>
+<span class="fc" id="L104">			return loadStdlibTheme(pathSystem, name, from);</span>
 
-<span class="pc bpc" id="L105" title="2 of 4 branches missed.">		if (from.startsWith(&quot;http://&quot;) || from.startsWith(&quot;https://&quot;))</span>
-<span class="nc" id="L106">			return loadHttpTheme(name, from, location);</span>
+<span class="pc bpc" id="L106" title="2 of 4 branches missed.">		if (from.startsWith(&quot;http://&quot;) || from.startsWith(&quot;https://&quot;))</span>
+<span class="nc" id="L107">			return loadHttpTheme(name, from, location);</span>
 
-<span class="fc" id="L108">		return loadFileTheme(pathSystem, name, from);</span>
+<span class="fc" id="L109">		return loadFileTheme(pathSystem, name, from);</span>
 	}
 
 	/**
@@ -113,11 +114,11 @@ import net.sourceforge.plantuml.utils.Log;
 	 * is a folder rather than a library (&lt;code&gt;&amp;lt;...&amp;gt;&lt;/code&gt;) or a URL.
 	 */
 	public static boolean isLocalFolder(String from) {
-<span class="nc bnc" id="L116" title="All 2 branches missed.">		if (from == null)</span>
-<span class="nc" id="L117">			return false;</span>
-<span class="nc bnc" id="L118" title="All 4 branches missed.">		if (from.startsWith(&quot;&lt;&quot;) &amp;&amp; from.endsWith(&quot;&gt;&quot;))</span>
-<span class="nc" id="L119">			return false;</span>
-<span class="nc bnc" id="L120" title="All 4 branches missed.">		return from.startsWith(&quot;http://&quot;) == false &amp;&amp; from.startsWith(&quot;https://&quot;) == false;</span>
+<span class="nc bnc" id="L117" title="All 2 branches missed.">		if (from == null)</span>
+<span class="nc" id="L118">			return false;</span>
+<span class="nc bnc" id="L119" title="All 4 branches missed.">		if (from.startsWith(&quot;&lt;&quot;) &amp;&amp; from.endsWith(&quot;&gt;&quot;))</span>
+<span class="nc" id="L120">			return false;</span>
+<span class="nc bnc" id="L121" title="All 4 branches missed.">		return from.startsWith(&quot;http://&quot;) == false &amp;&amp; from.startsWith(&quot;https://&quot;) == false;</span>
 	}
 
 	// ::comment when JAVA8
@@ -126,12 +127,12 @@ import net.sourceforge.plantuml.utils.Log;
 	 * executable (the same themes/ folder as the JVM classpath).
 	 */
 	private static Theme loadEmbeddedTheme(String name) {
-<span class="nc" id="L129">		final String res = THEME_PATH + &quot;/&quot; + getFilename(name);</span>
-<span class="nc" id="L130">		final byte[] content = EmbeddedFiles.read(res);</span>
-<span class="nc bnc" id="L131" title="All 2 branches missed.">		if (content == null)</span>
-<span class="nc" id="L132">			return null;</span>
+<span class="nc" id="L130">		final String res = THEME_PATH + &quot;/&quot; + getFilename(name);</span>
+<span class="nc" id="L131">		final byte[] content = EmbeddedFiles.read(res);</span>
+<span class="nc bnc" id="L132" title="All 2 branches missed.">		if (content == null)</span>
+<span class="nc" id="L133">			return null;</span>
 
-<span class="nc" id="L134">		return new Theme(ReadLineReader.create(content, &quot;&lt;&quot; + res + &quot;&gt;&quot;));</span>
+<span class="nc" id="L135">		return new Theme(ReadLineReader.create(content, &quot;&lt;&quot; + res + &quot;&gt;&quot;));</span>
 	}
 
 	/**
@@ -144,127 +145,128 @@ import net.sourceforge.plantuml.utils.Log;
 	 * themes.js to be reachable.
 	 */
 	private static Theme loadJsTheme(String name) {
-<span class="nc" id="L147">		Log.info(() -&gt; &quot;Loading theme &quot; + name + &quot; from &quot; + THEMES_JS);</span>
-<span class="nc" id="L148">		String content = ScriptLoaderJs.getTheme(name);</span>
-<span class="nc bnc" id="L149" title="All 2 branches missed.">		if (content == null) {</span>
+<span class="nc" id="L148">		Log.info(() -&gt; &quot;Loading theme &quot; + name + &quot; from &quot; + THEMES_JS);</span>
+<span class="nc" id="L149">		String content = ScriptLoaderJs.getTheme(name);</span>
+<span class="nc bnc" id="L150" title="All 2 branches missed.">		if (content == null) {</span>
 			try {
 				// Never waits: when themes.js is not loaded yet, this rendering attempt
 				// goes on unthemed and is rendered again once it is (PendingResources).
-<span class="nc" id="L153">				ScriptLoaderJs.require(THEMES_JS);</span>
-<span class="nc" id="L154">			} catch (RuntimeException fetchFailed) {</span>
+<span class="nc" id="L154">				ScriptLoaderJs.require(THEMES_JS);</span>
+<span class="nc" id="L155">			} catch (RuntimeException fetchFailed) {</span>
 				// hasThemes() decides below; a failed fetch and a fetch that did not
 				// define the map are the same situation.
-<span class="nc" id="L157">			}</span>
-<span class="nc bnc" id="L158" title="All 2 branches missed.">			if (!ScriptLoaderJs.hasThemes()) {</span>
+<span class="nc" id="L158">			}</span>
+<span class="nc bnc" id="L159" title="All 2 branches missed.">			if (!ScriptLoaderJs.hasThemes()) {</span>
 				// themes.js is not deployed where the page can fetch it. The diagram is
 				// published content viewed by someone who cannot fix that, so it keeps
 				// rendering unthemed, exactly as it did when !theme was ignored; the
 				// missing file is reported on the console, where the page author looks.
 				// An unknown name in a loaded themes.js stays an error (null, below),
 				// like the desktop build.
-<span class="nc" id="L165">				ScriptLoaderJs.consoleWarn(&quot;PlantUML: &quot; + THEMES_JS + &quot; could not be loaded, so '!theme &quot; + name</span>
+<span class="nc" id="L166">				ScriptLoaderJs.consoleWarn(&quot;PlantUML: &quot; + THEMES_JS + &quot; could not be loaded, so '!theme &quot; + name</span>
 						+ &quot;' was ignored. Serve &quot; + THEMES_JS + &quot; next to the page&quot;
 						+ &quot; or register globalThis.PLANTUML_THEMES (importing &quot; + THEMES_JS
 						+ &quot; as a module does this).&quot;);
-<span class="nc" id="L169">				return new Theme(ReadLineReader.create(new byte[0], &quot;&lt;missing &quot; + THEMES_JS + &quot;&gt;&quot;));</span>
+<span class="nc" id="L170">				return new Theme(ReadLineReader.create(new byte[0], &quot;&lt;missing &quot; + THEMES_JS + &quot;&gt;&quot;));</span>
 			}
-<span class="nc" id="L171">			content = ScriptLoaderJs.getTheme(name);</span>
+<span class="nc" id="L172">			content = ScriptLoaderJs.getTheme(name);</span>
 		}
-<span class="nc bnc" id="L173" title="All 2 branches missed.">		if (content == null)</span>
-<span class="nc" id="L174">			return null;</span>
+<span class="nc bnc" id="L174" title="All 2 branches missed.">		if (content == null)</span>
+<span class="nc" id="L175">			return null;</span>
 
-<span class="nc" id="L176">		final String description = &quot;&lt;&quot; + THEMES_JS + &quot;:&quot; + name + &quot;&gt;&quot;;</span>
-<span class="nc" id="L177">		return new Theme(ReadLineReader.create(content.getBytes(UTF_8), description));</span>
+<span class="nc" id="L177">		final String description = &quot;&lt;&quot; + THEMES_JS + &quot;:&quot; + name + &quot;&gt;&quot;;</span>
+<span class="nc" id="L178">		return new Theme(ReadLineReader.create(content.getBytes(UTF_8), description));</span>
 	}
 	// ::done
 
 	private static Theme loadBundledOrLocalTheme(PathSystem pathSystem, String name) throws IOException {
 		// First, try bundled themes
-<span class="pc" id="L183">		Log.info(() -&gt; &quot;Loading theme &quot; + name);</span>
-<span class="fc" id="L184">		final String res = &quot;/&quot; + THEME_PATH + &quot;/&quot; + getFilename(name);</span>
-<span class="fc" id="L185">		final InputStream is = Stdlib.class.getResourceAsStream(res);</span>
-<span class="fc bfc" id="L186" title="All 2 branches covered.">		if (is != null) {</span>
-<span class="fc" id="L187">			final String description = &quot;&lt;&quot; + res + &quot;&gt;&quot;;</span>
-<span class="fc" id="L188">			return new Theme(ReadLineReader.create(new InputStreamReader(is), description));</span>
+<span class="pc" id="L184">		Log.info(() -&gt; &quot;Loading theme &quot; + name);</span>
+<span class="fc" id="L185">		final String res = &quot;/&quot; + THEME_PATH + &quot;/&quot; + getFilename(name);</span>
+<span class="fc" id="L186">		final InputStream is = Stdlib.class.getResourceAsStream(res);</span>
+<span class="fc bfc" id="L187" title="All 2 branches covered.">		if (is != null) {</span>
+<span class="fc" id="L188">			final String description = &quot;&lt;&quot; + res + &quot;&gt;&quot;;</span>
+<span class="fc" id="L189">			return new Theme(ReadLineReader.create(new InputStreamReader(is), description));</span>
 		}
 
 		// Then try local file
-<span class="fc" id="L192">		final InputFile localFile = pathSystem.getInputFile(getFilename(name), PathSystem.KIND_THEME);</span>
-<span class="pc bpc" id="L193" title="1 of 2 branches missed.">		if (localFile != null) {</span>
-<span class="nc" id="L194">			final Reader br = localFile.getReader(UTF_8);</span>
-<span class="nc bnc" id="L195" title="All 2 branches missed.">			if (br != null)</span>
-<span class="nc" id="L196">				return new Theme(ReadLineReader.create(br, &quot;theme &quot; + name));</span>
+<span class="fc" id="L193">		final InputFile localFile = pathSystem.getInputFile(getFilename(name), PathSystem.KIND_THEME);</span>
+<span class="fc bfc" id="L194" title="All 2 branches covered.">		if (localFile != null) {</span>
+<span class="fc" id="L195">			final Reader br = localFile.getReader(UTF_8);</span>
+<span class="pc bpc" id="L196" title="1 of 2 branches missed.">			if (br != null)</span>
+<span class="fc" id="L197">				return new Theme(ReadLineReader.create(br, &quot;theme &quot; + name));</span>
 
 		}
 
-<span class="fc" id="L200">		return null;</span>
+<span class="fc" id="L201">		return null;</span>
 	}
 
 	private static Theme loadStdlibTheme(PathSystem pathSystem, String name, String from) {
-<span class="fc" id="L204">		final String realFrom = from.substring(1, from.length() - 1);</span>
-<span class="fc" id="L205">		final String res = realFrom + &quot;/&quot; + getFilename(name);</span>
-<span class="fc" id="L206">		final String description = name + &quot; from &quot; + from;</span>
-<span class="pc bpc" id="L207" title="3 of 4 branches missed.">		if (TeaVM.isTeaVM() &amp;&amp; TeaVM.isC() == false) {</span>
+<span class="fc" id="L205">		final String realFrom = from.substring(1, from.length() - 1);</span>
+<span class="fc" id="L206">		final String res = realFrom + &quot;/&quot; + getFilename(name);</span>
+<span class="fc" id="L207">		final String description = name + &quot; from &quot; + from;</span>
+<span class="pc bpc" id="L208" title="3 of 4 branches missed.">		if (TeaVM.isTeaVM() &amp;&amp; TeaVM.isC() == false) {</span>
 			// The browser build: the theme is a file of the bundle of the library
-<span class="nc" id="L209">			final InputStream is = pathSystem.getTeaVMStdlibInputStream(&quot;&lt;&quot; + res + &quot;&gt;&quot;);</span>
-<span class="nc bnc" id="L210" title="All 2 branches missed.">			if (is == null)</span>
-<span class="nc" id="L211">				return null;</span>
-<span class="nc" id="L212">			return new Theme(ReadLineReader.create(new InputStreamReader(is, UTF_8), description));</span>
+<span class="nc" id="L210">			final InputStream is = pathSystem.getTeaVMStdlibInputStream(&quot;&lt;&quot; + res + &quot;&gt;&quot;);</span>
+<span class="nc bnc" id="L211" title="All 2 branches missed.">			if (is == null)</span>
+<span class="nc" id="L212">				return null;</span>
+<span class="nc" id="L213">			return new Theme(ReadLineReader.create(new InputStreamReader(is, UTF_8), description));</span>
 		}
-<span class="fc" id="L214">		final byte[] content = Stdlib.getPumlResource(res);</span>
-<span class="pc bpc" id="L215" title="1 of 2 branches missed.">		if (content == null)</span>
-<span class="nc" id="L216">			return null;</span>
+<span class="fc" id="L215">		final byte[] content = Stdlib.getPumlResource(res);</span>
+<span class="pc bpc" id="L216" title="1 of 2 branches missed.">		if (content == null)</span>
+<span class="nc" id="L217">			return null;</span>
 
-<span class="fc" id="L218">		return new Theme(ReadLineReader.create(content, description));</span>
+<span class="fc" id="L219">		return new Theme(ReadLineReader.create(content, description));</span>
 	}
 
 	private static Theme loadHttpTheme(String name, String from, StringLocated location)
 			throws UnsupportedEncodingException, EaterException {
-<span class="nc" id="L223">		final SURL url = SURL.create(getFullPath(from, name));</span>
-<span class="nc bnc" id="L224" title="All 2 branches missed.">		if (url == null)</span>
-<span class="nc" id="L225">			throw new EaterException(&quot;Cannot open URL&quot;, location);</span>
+<span class="nc" id="L224">		final SURL url = SURL.create(getFullPath(from, name));</span>
+<span class="nc bnc" id="L225" title="All 2 branches missed.">		if (url == null)</span>
+<span class="nc" id="L226">			throw new EaterException(&quot;Cannot open URL&quot;, location);</span>
 
-<span class="nc" id="L227">		return new Theme(PreprocessorUtils.getReaderInclude(url, location, UTF_8));</span>
+<span class="nc" id="L228">		return new Theme(PreprocessorUtils.getReaderInclude(url, location, UTF_8));</span>
 	}
 
 	private static String getFullPath(String from, String filename) {
-<span class="fc" id="L231">		final StringBuilder sb = new StringBuilder(from);</span>
-<span class="pc bpc" id="L232" title="1 of 2 branches missed.">		if (from.endsWith(&quot;/&quot;) == false)</span>
-<span class="fc" id="L233">			sb.append(&quot;/&quot;);</span>
+<span class="fc" id="L232">		final StringBuilder sb = new StringBuilder(from);</span>
+<span class="pc bpc" id="L233" title="1 of 2 branches missed.">		if (from.endsWith(&quot;/&quot;) == false)</span>
+<span class="fc" id="L234">			sb.append(&quot;/&quot;);</span>
 
-<span class="fc" id="L235">		return sb + getFilename(filename);</span>
+<span class="fc" id="L236">		return sb + getFilename(filename);</span>
 	}
 
 	private static Theme loadFileTheme(PathSystem pathSystem, String name, String from) throws IOException {
-<span class="fc" id="L239">		final InputFile file = pathSystem.getInputFile(getFullPath(from, name), PathSystem.KIND_THEME);</span>
-<span class="fc bfc" id="L240" title="All 2 branches covered.">		if (file == null)</span>
-<span class="fc" id="L241">			return null;</span>
+<span class="fc" id="L240">		final InputFile file = pathSystem.getInputFile(getFullPath(from, name), PathSystem.KIND_THEME);</span>
+<span class="fc bfc" id="L241" title="All 2 branches covered.">		if (file == null)</span>
+<span class="fc" id="L242">			return null;</span>
 
-<span class="fc" id="L243">		final InputStream is = file.newInputStream();</span>
-<span class="pc bpc" id="L244" title="1 of 2 branches missed.">		if (is == null)</span>
-<span class="nc" id="L245">			return null;</span>
+		// The default charset, as ever, for a file; a delivered text is not decoded
+<span class="fc" id="L245">		final Reader reader = file.getReader(Charset.defaultCharset());</span>
+<span class="pc bpc" id="L246" title="1 of 2 branches missed.">		if (reader == null)</span>
+<span class="nc" id="L247">			return null;</span>
 
-<span class="fc" id="L247">		final String description = name + &quot; from &quot; + from;</span>
-<span class="fc" id="L248">		return new Theme(ReadLineReader.create(new InputStreamReader(is), description));</span>
+<span class="fc" id="L249">		final String description = name + &quot; from &quot; + from;</span>
+<span class="fc" id="L250">		return new Theme(ReadLineReader.create(reader, description));</span>
 	}
 
 	public static List&lt;String&gt; getAllThemeNames() throws IOException {
-<span class="fc" id="L252">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="pc bpc" id="L253" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
-<span class="nc" id="L254">			result.addAll(new ThemeList().getAll());</span>
+<span class="fc" id="L254">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="pc bpc" id="L255" title="1 of 2 branches missed.">		if (TeaVM.isTeaVM()) {</span>
+<span class="nc" id="L256">			result.addAll(new ThemeList().getAll());</span>
 		} else {
-<span class="fc" id="L256">			final Collection&lt;String&gt; filenames = Objects.requireNonNull(ResourcesUtils.getJarFile(THEME_PATH, false));</span>
-<span class="fc bfc" id="L257" title="All 2 branches covered.">			for (String f : filenames)</span>
-<span class="pc bpc" id="L258" title="2 of 4 branches missed.">				if (f.startsWith(THEME_FILE_PREFIX) &amp;&amp; f.endsWith(THEME_FILE_SUFFIX))</span>
-<span class="fc" id="L259">					result.add(f.substring(THEME_FILE_PREFIX.length(), f.length() - THEME_FILE_SUFFIX.length()));</span>
+<span class="fc" id="L258">			final Collection&lt;String&gt; filenames = Objects.requireNonNull(ResourcesUtils.getJarFile(THEME_PATH, false));</span>
+<span class="fc bfc" id="L259" title="All 2 branches covered.">			for (String f : filenames)</span>
+<span class="pc bpc" id="L260" title="2 of 4 branches missed.">				if (f.startsWith(THEME_FILE_PREFIX) &amp;&amp; f.endsWith(THEME_FILE_SUFFIX))</span>
+<span class="fc" id="L261">					result.add(f.substring(THEME_FILE_PREFIX.length(), f.length() - THEME_FILE_SUFFIX.length()));</span>
 		}
 
-<span class="fc" id="L262">		Collections.sort(result);</span>
-<span class="fc" id="L263">		return result;</span>
+<span class="fc" id="L264">		Collections.sort(result);</span>
+<span class="fc" id="L265">		return result;</span>
 	}
 
 	public static String getFilename(String filename) {
-<span class="fc" id="L267">		return THEME_FILE_PREFIX + filename + THEME_FILE_SUFFIX;</span>
+<span class="fc" id="L269">		return THEME_FILE_PREFIX + filename + THEME_FILE_SUFFIX;</span>
 	}
 
 }

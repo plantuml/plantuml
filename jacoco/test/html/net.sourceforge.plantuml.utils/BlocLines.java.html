@@ -39,6 +39,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.Reader;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -57,167 +58,171 @@ public class BlocLines implements Iterable&lt;StringLocated&gt; {
 
 	@Override
 	public String toString() {
-<span class="nc" id="L60">		final StringBuilder sb = new StringBuilder();</span>
-<span class="nc bnc" id="L61" title="All 2 branches missed.">		for (StringLocated line : lines) {</span>
-<span class="nc" id="L62">			sb.append(&quot;[&quot;);</span>
-<span class="nc" id="L63">			sb.append(line);</span>
-<span class="nc" id="L64">			sb.append(&quot;]&quot;);</span>
-<span class="nc" id="L65">		}</span>
-<span class="nc" id="L66">		return sb.toString();</span>
+<span class="nc" id="L61">		final StringBuilder sb = new StringBuilder();</span>
+<span class="nc bnc" id="L62" title="All 2 branches missed.">		for (StringLocated line : lines) {</span>
+<span class="nc" id="L63">			sb.append(&quot;[&quot;);</span>
+<span class="nc" id="L64">			sb.append(line);</span>
+<span class="nc" id="L65">			sb.append(&quot;]&quot;);</span>
+<span class="nc" id="L66">		}</span>
+<span class="nc" id="L67">		return sb.toString();</span>
 	}
 
 	public List&lt;String&gt; asList() {
-<span class="fc" id="L70">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L71" title="All 2 branches covered.">		for (StringLocated line : lines)</span>
-<span class="fc" id="L72">			result.add(line.getString());</span>
+<span class="fc" id="L71">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L72" title="All 2 branches covered.">		for (StringLocated line : lines)</span>
+<span class="fc" id="L73">			result.add(line.getString());</span>
 
-<span class="fc" id="L74">		return MyCollections.unmodifiableList(result);</span>
+<span class="fc" id="L75">		return MyCollections.unmodifiableList(result);</span>
 	}
 
 	@JawsStrange
 	public BlocLines expandsNewline(boolean reallyExpands) {
-<span class="fc bfc" id="L79" title="All 2 branches covered.">		if (reallyExpands == false)</span>
-<span class="fc" id="L80">			return this;</span>
+<span class="fc bfc" id="L80" title="All 2 branches covered.">		if (reallyExpands == false)</span>
+<span class="fc" id="L81">			return this;</span>
 
-<span class="fc" id="L82">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L83" title="All 2 branches covered.">		for (StringLocated sl : lines)</span>
-<span class="fc" id="L84">			copy.addAll(sl.expandsNewline());</span>
+<span class="fc" id="L83">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">		for (StringLocated sl : lines)</span>
+<span class="fc" id="L85">			copy.addAll(sl.expandsNewline());</span>
 
-<span class="fc" id="L86">		return new BlocLines(copy);</span>
+<span class="fc" id="L87">		return new BlocLines(copy);</span>
 	}
 
 	public static BlocLines load(SFile f, LineLocation location) throws IOException {
-<span class="nc" id="L90">		final BufferedReader br = f.openBufferedReader();</span>
-<span class="nc bnc" id="L91" title="All 2 branches missed.">		if (br == null)</span>
-<span class="nc" id="L92">			return null;</span>
+<span class="nc" id="L91">		final BufferedReader br = f.openBufferedReader();</span>
+<span class="nc bnc" id="L92" title="All 2 branches missed.">		if (br == null)</span>
+<span class="nc" id="L93">			return null;</span>
 
-<span class="nc" id="L94">		return loadInternal(br, location);</span>
+<span class="nc" id="L95">		return loadInternal(br, location);</span>
 	}
 
 	public static BlocLines load(InputStream is, LineLocation location) throws IOException {
-<span class="fc" id="L98">		final BufferedReader br = new BufferedReader(new InputStreamReader(is));</span>
-<span class="fc" id="L99">		return loadInternal(br, location);</span>
+<span class="fc" id="L99">		final BufferedReader br = new BufferedReader(new InputStreamReader(is));</span>
+<span class="fc" id="L100">		return loadInternal(br, location);</span>
+	}
+
+	public static BlocLines load(Reader reader, LineLocation location) throws IOException {
+<span class="fc" id="L104">		return loadInternal(new BufferedReader(reader), location);</span>
 	}
 
 	public static BlocLines from(List&lt;StringLocated&gt; lines) {
-<span class="fc" id="L103">		return new BlocLines(lines);</span>
+<span class="fc" id="L108">		return new BlocLines(lines);</span>
 	}
 
 	private static BlocLines loadInternal(final BufferedReader br, LineLocation location) throws IOException {
-<span class="fc" id="L107">		final List&lt;StringLocated&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L112">		final List&lt;StringLocated&gt; result = new ArrayList&lt;&gt;();</span>
 		String s;
 		try {
-<span class="fc bfc" id="L110" title="All 2 branches covered.">			while ((s = br.readLine()) != null)</span>
-<span class="fc" id="L111">				result.add(new StringLocated(s, location));</span>
+<span class="fc bfc" id="L115" title="All 2 branches covered.">			while ((s = br.readLine()) != null)</span>
+<span class="fc" id="L116">				result.add(new StringLocated(s, location));</span>
 		} finally {
-<span class="fc" id="L113">			br.close();</span>
+<span class="fc" id="L118">			br.close();</span>
 		}
-<span class="fc" id="L115">		return new BlocLines(result);</span>
+<span class="fc" id="L120">		return new BlocLines(result);</span>
 	}
 
-<span class="fc" id="L118">	private BlocLines(List&lt;StringLocated&gt; lines) {</span>
-<span class="fc" id="L119">		this.lines = MyCollections.unmodifiableList(lines);</span>
-<span class="fc" id="L120">	}</span>
+<span class="fc" id="L123">	private BlocLines(List&lt;StringLocated&gt; lines) {</span>
+<span class="fc" id="L124">		this.lines = MyCollections.unmodifiableList(lines);</span>
+<span class="fc" id="L125">	}</span>
 
 	public Display toDisplay() {
 		if (Jaws.TRACE)
 			System.err.println(&quot;BlocLines::toDisplay &quot; + lines);
-<span class="fc" id="L125">		return Display.createFoo(lines);</span>
+<span class="fc" id="L130">		return Display.createFoo(lines);</span>
 	}
 
 	public static BlocLines single(StringLocated single) {
-<span class="fc" id="L129">		final List&lt;StringLocated&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L130">		result.add(single);</span>
-<span class="fc" id="L131">		return new BlocLines(result);</span>
+<span class="fc" id="L134">		final List&lt;StringLocated&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L135">		result.add(single);</span>
+<span class="fc" id="L136">		return new BlocLines(result);</span>
 	}
 
 	public static BlocLines singleString(String single) {
-<span class="fc" id="L135">		final List&lt;StringLocated&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L136">		result.add(new StringLocated(single, null));</span>
-<span class="fc" id="L137">		return new BlocLines(result);</span>
+<span class="fc" id="L140">		final List&lt;StringLocated&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L141">		result.add(new StringLocated(single, null));</span>
+<span class="fc" id="L142">		return new BlocLines(result);</span>
 	}
 
 	public static BlocLines fromArray(String[] array) {
-<span class="nc" id="L141">		final List&lt;StringLocated&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L142" title="All 2 branches missed.">		for (String single : array)</span>
-<span class="nc" id="L143">			result.add(new StringLocated(single, null));</span>
+<span class="nc" id="L146">		final List&lt;StringLocated&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L147" title="All 2 branches missed.">		for (String single : array)</span>
+<span class="nc" id="L148">			result.add(new StringLocated(single, null));</span>
 
-<span class="nc" id="L145">		return new BlocLines(result);</span>
+<span class="nc" id="L150">		return new BlocLines(result);</span>
 	}
 
 	public static BlocLines getWithNewlines(String s) {
-<span class="fc" id="L149">		final List&lt;StringLocated&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L150" title="All 2 branches covered.">		for (String cs : Display.getWithNewlines3(s))</span>
-<span class="fc" id="L151">			result.add(new StringLocated(cs, null));</span>
+<span class="fc" id="L154">		final List&lt;StringLocated&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L155" title="All 2 branches covered.">		for (String cs : Display.getWithNewlines3(s))</span>
+<span class="fc" id="L156">			result.add(new StringLocated(cs, null));</span>
 
-<span class="fc" id="L153">		return new BlocLines(result);</span>
+<span class="fc" id="L158">		return new BlocLines(result);</span>
 	}
 
 	public static BlocLines create() {
-<span class="fc" id="L157">		return new BlocLines(new ArrayList&lt;StringLocated&gt;());</span>
+<span class="fc" id="L162">		return new BlocLines(new ArrayList&lt;StringLocated&gt;());</span>
 	}
 
 	public BlocLines add(StringLocated s) {
-<span class="fc" id="L161">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
-<span class="fc" id="L162">		copy.add(s);</span>
-<span class="fc" id="L163">		return new BlocLines(copy);</span>
+<span class="fc" id="L166">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
+<span class="fc" id="L167">		copy.add(s);</span>
+<span class="fc" id="L168">		return new BlocLines(copy);</span>
 	}
 
 	public BlocLines addString(String s) {
-<span class="nc" id="L167">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
-<span class="nc" id="L168">		copy.add(new StringLocated(s, null));</span>
-<span class="nc" id="L169">		return new BlocLines(copy);</span>
+<span class="nc" id="L172">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
+<span class="nc" id="L173">		copy.add(new StringLocated(s, null));</span>
+<span class="nc" id="L174">		return new BlocLines(copy);</span>
 	}
 
 	public List&lt;String&gt; getLinesAsStringForSprite() {
-<span class="fc" id="L173">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L174" title="All 2 branches covered.">		for (StringLocated s : lines)</span>
-<span class="fc" id="L175">			result.add(s.getString());</span>
+<span class="fc" id="L178">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L179" title="All 2 branches covered.">		for (StringLocated s : lines)</span>
+<span class="fc" id="L180">			result.add(s.getString());</span>
 
-<span class="fc" id="L177">		return result;</span>
+<span class="fc" id="L182">		return result;</span>
 	}
 
 	public int size() {
-<span class="fc" id="L181">		return lines.size();</span>
+<span class="fc" id="L186">		return lines.size();</span>
 	}
 
 	public StringLocated getAt(int i) {
-<span class="fc" id="L185">		return lines.get(i);</span>
+<span class="fc" id="L190">		return lines.get(i);</span>
 	}
 
 	public StringLocated getFirst() {
-<span class="fc bfc" id="L189" title="All 2 branches covered.">		if (lines.size() == 0)</span>
-<span class="fc" id="L190">			return null;</span>
+<span class="fc bfc" id="L194" title="All 2 branches covered.">		if (lines.size() == 0)</span>
+<span class="fc" id="L195">			return null;</span>
 
-<span class="fc" id="L192">		return lines.get(0);</span>
+<span class="fc" id="L197">		return lines.get(0);</span>
 	}
 
 	public StringLocated getLast() {
-<span class="fc" id="L196">		return lines.get(lines.size() - 1);</span>
+<span class="fc" id="L201">		return lines.get(lines.size() - 1);</span>
 	}
 
 	public BlocLines cleanList(MultilinesStrategy strategy) {
-<span class="fc" id="L200">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
-<span class="fc" id="L201">		strategy.cleanList(copy);</span>
-<span class="fc" id="L202">		return new BlocLines(copy);</span>
+<span class="fc" id="L205">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
+<span class="fc" id="L206">		strategy.cleanList(copy);</span>
+<span class="fc" id="L207">		return new BlocLines(copy);</span>
 	}
 
 	public BlocLines trim() {
-<span class="fc" id="L206">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
-<span class="fc bfc" id="L207" title="All 2 branches covered.">		for (int i = 0; i &lt; copy.size(); i++) {</span>
-<span class="fc" id="L208">			final StringLocated s = copy.get(i);</span>
-<span class="fc" id="L209">			copy.set(i, s.getTrimmed());</span>
+<span class="fc" id="L211">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
+<span class="fc bfc" id="L212" title="All 2 branches covered.">		for (int i = 0; i &lt; copy.size(); i++) {</span>
+<span class="fc" id="L213">			final StringLocated s = copy.get(i);</span>
+<span class="fc" id="L214">			copy.set(i, s.getTrimmed());</span>
 		}
-<span class="fc" id="L211">		return new BlocLines(copy);</span>
+<span class="fc" id="L216">		return new BlocLines(copy);</span>
 	}
 
 	public BlocLines removeEmptyLines() {
-<span class="fc" id="L215">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
-<span class="fc bfc" id="L216" title="All 2 branches covered.">		for (final Iterator&lt;StringLocated&gt; it = copy.iterator(); it.hasNext();)</span>
-<span class="fc bfc" id="L217" title="All 2 branches covered.">			if (it.next().getString().length() == 0)</span>
-<span class="fc" id="L218">				it.remove();</span>
+<span class="fc" id="L220">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
+<span class="fc bfc" id="L221" title="All 2 branches covered.">		for (final Iterator&lt;StringLocated&gt; it = copy.iterator(); it.hasNext();)</span>
+<span class="fc bfc" id="L222" title="All 2 branches covered.">			if (it.next().getString().length() == 0)</span>
+<span class="fc" id="L223">				it.remove();</span>
 
-<span class="fc" id="L220">		return new BlocLines(copy);</span>
+<span class="fc" id="L225">		return new BlocLines(copy);</span>
 	}
 
 //	public BlocLines trimRight() {
@@ -230,182 +235,182 @@ public class BlocLines implements Iterable&lt;StringLocated&gt; {
 //	}
 
 	public BlocLines removeEmptyColumns() {
-<span class="fc bfc" id="L233" title="All 2 branches covered.">		if (firstColumnRemovable(lines) == false)</span>
-<span class="fc" id="L234">			return this;</span>
+<span class="fc bfc" id="L238" title="All 2 branches covered.">		if (firstColumnRemovable(lines) == false)</span>
+<span class="fc" id="L239">			return this;</span>
 
-<span class="fc" id="L236">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
+<span class="fc" id="L241">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
 		do {
-<span class="fc bfc" id="L238" title="All 2 branches covered.">			for (int i = 0; i &lt; copy.size(); i++) {</span>
-<span class="fc" id="L239">				final StringLocated s = copy.get(i);</span>
-<span class="pc bpc" id="L240" title="1 of 2 branches missed.">				if (s.getString().length() &gt; 0)</span>
-<span class="fc" id="L241">					copy.set(i, s.substring(1, s.getString().length()));</span>
+<span class="fc bfc" id="L243" title="All 2 branches covered.">			for (int i = 0; i &lt; copy.size(); i++) {</span>
+<span class="fc" id="L244">				final StringLocated s = copy.get(i);</span>
+<span class="pc bpc" id="L245" title="1 of 2 branches missed.">				if (s.getString().length() &gt; 0)</span>
+<span class="fc" id="L246">					copy.set(i, s.substring(1, s.getString().length()));</span>
 
 			}
-<span class="fc bfc" id="L244" title="All 2 branches covered.">		} while (firstColumnRemovable(copy));</span>
-<span class="fc" id="L245">		return new BlocLines(copy);</span>
+<span class="fc bfc" id="L249" title="All 2 branches covered.">		} while (firstColumnRemovable(copy));</span>
+<span class="fc" id="L250">		return new BlocLines(copy);</span>
 	}
 
 	@JawsStrange
 	private static boolean firstColumnRemovable(List&lt;StringLocated&gt; data) {
-<span class="fc" id="L250">		boolean allEmpty = true;</span>
-<span class="fc bfc" id="L251" title="All 2 branches covered.">		for (StringLocated s : data) {</span>
-<span class="pc bpc" id="L252" title="1 of 2 branches missed.">			if (s.getString().length() == 0)</span>
-<span class="nc" id="L253">				continue;</span>
+<span class="fc" id="L255">		boolean allEmpty = true;</span>
+<span class="fc bfc" id="L256" title="All 2 branches covered.">		for (StringLocated s : data) {</span>
+<span class="pc bpc" id="L257" title="1 of 2 branches missed.">			if (s.getString().length() == 0)</span>
+<span class="nc" id="L258">				continue;</span>
 
-<span class="fc" id="L255">			allEmpty = false;</span>
-<span class="fc" id="L256">			final char c = s.getString().charAt(0);</span>
-<span class="fc bfc" id="L257" title="All 4 branches covered.">			if (c != ' ' &amp;&amp; c != '\t')</span>
-<span class="fc" id="L258">				return false;</span>
+<span class="fc" id="L260">			allEmpty = false;</span>
+<span class="fc" id="L261">			final char c = s.getString().charAt(0);</span>
+<span class="fc bfc" id="L262" title="All 4 branches covered.">			if (c != ' ' &amp;&amp; c != '\t')</span>
+<span class="fc" id="L263">				return false;</span>
 
-<span class="fc" id="L260">		}</span>
-<span class="pc bpc" id="L261" title="1 of 2 branches missed.">		return allEmpty == false;</span>
+<span class="fc" id="L265">		}</span>
+<span class="pc bpc" id="L266" title="1 of 2 branches missed.">		return allEmpty == false;</span>
 	}
 
 	public char getLastChar() {
-<span class="nc" id="L265">		final StringLocated s = lines.get(lines.size() - 1);</span>
-<span class="nc" id="L266">		return s.getString().charAt(s.getString().length() - 1);</span>
+<span class="nc" id="L270">		final StringLocated s = lines.get(lines.size() - 1);</span>
+<span class="nc" id="L271">		return s.getString().charAt(s.getString().length() - 1);</span>
 	}
 
 	public BlocLines removeStartingAndEnding(String data, int removeAtEnd) {
-<span class="pc bpc" id="L270" title="1 of 2 branches missed.">		if (lines.size() == 0)</span>
-<span class="nc" id="L271">			return this;</span>
+<span class="pc bpc" id="L275" title="1 of 2 branches missed.">		if (lines.size() == 0)</span>
+<span class="nc" id="L276">			return this;</span>
 
-<span class="fc" id="L273">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
-<span class="fc" id="L274">		copy.set(0, new StringLocated(data, null));</span>
-<span class="fc" id="L275">		final int n = copy.size() - 1;</span>
-<span class="fc bfc" id="L276" title="All 2 branches covered.">		if (removeAtEnd &gt; 0) {</span>
-<span class="fc" id="L277">			final StringLocated s = copy.get(n);</span>
-<span class="fc" id="L278">			copy.set(n, s.substring(0, s.getString().length() - removeAtEnd));</span>
+<span class="fc" id="L278">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
+<span class="fc" id="L279">		copy.set(0, new StringLocated(data, null));</span>
+<span class="fc" id="L280">		final int n = copy.size() - 1;</span>
+<span class="fc bfc" id="L281" title="All 2 branches covered.">		if (removeAtEnd &gt; 0) {</span>
+<span class="fc" id="L282">			final StringLocated s = copy.get(n);</span>
+<span class="fc" id="L283">			copy.set(n, s.substring(0, s.getString().length() - removeAtEnd));</span>
 		}
-<span class="fc" id="L280">		return new BlocLines(copy);</span>
+<span class="fc" id="L285">		return new BlocLines(copy);</span>
 	}
 
 	public BlocLines overrideLastLine(String last) {
-<span class="pc bpc" id="L284" title="1 of 2 branches missed.">		if (lines.size() == 0)</span>
-<span class="nc" id="L285">			return this;</span>
+<span class="pc bpc" id="L289" title="1 of 2 branches missed.">		if (lines.size() == 0)</span>
+<span class="nc" id="L290">			return this;</span>
 
-<span class="fc" id="L287">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
-<span class="fc" id="L288">		final int n = copy.size() - 1;</span>
-<span class="fc" id="L289">		final StringLocated currentLast = copy.get(n);</span>
-<span class="fc" id="L290">		copy.set(n, new StringLocated(last, currentLast.getLocation()));</span>
-<span class="fc" id="L291">		return new BlocLines(copy);</span>
+<span class="fc" id="L292">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
+<span class="fc" id="L293">		final int n = copy.size() - 1;</span>
+<span class="fc" id="L294">		final StringLocated currentLast = copy.get(n);</span>
+<span class="fc" id="L295">		copy.set(n, new StringLocated(last, currentLast.getLocation()));</span>
+<span class="fc" id="L296">		return new BlocLines(copy);</span>
 	}
 
 	public BlocLines toSingleLineWithHiddenNewLine() {
-<span class="fc" id="L295">		final StringBuilder sb = new StringBuilder();</span>
-<span class="fc bfc" id="L296" title="All 2 branches covered.">		for (StringLocated line : lines) {</span>
-<span class="fc" id="L297">			sb.append(line.getString());</span>
-<span class="fc" id="L298">			sb.append(BackSlash.hiddenNewLine());</span>
-<span class="fc" id="L299">		}</span>
-<span class="fc" id="L300">		return singleString(sb.substring(0, sb.length() - 1).toString());</span>
+<span class="fc" id="L300">		final StringBuilder sb = new StringBuilder();</span>
+<span class="fc bfc" id="L301" title="All 2 branches covered.">		for (StringLocated line : lines) {</span>
+<span class="fc" id="L302">			sb.append(line.getString());</span>
+<span class="fc" id="L303">			sb.append(BackSlash.hiddenNewLine());</span>
+<span class="fc" id="L304">		}</span>
+<span class="fc" id="L305">		return singleString(sb.substring(0, sb.length() - 1).toString());</span>
 	}
 
 	public BlocLines trimSmart(int referenceLine) {
-<span class="pc bpc" id="L304" title="1 of 2 branches missed.">		if (lines.size() &lt;= referenceLine)</span>
-<span class="nc" id="L305">			return this;</span>
+<span class="pc bpc" id="L309" title="1 of 2 branches missed.">		if (lines.size() &lt;= referenceLine)</span>
+<span class="nc" id="L310">			return this;</span>
 
-<span class="fc" id="L307">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
-<span class="fc" id="L308">		final int nbStartingSpace = nbStartingSpace(copy.get(referenceLine).getString());</span>
-<span class="fc bfc" id="L309" title="All 2 branches covered.">		for (int i = referenceLine; i &lt; copy.size(); i++) {</span>
-<span class="fc" id="L310">			final StringLocated s = copy.get(i);</span>
-<span class="fc" id="L311">			copy.set(i, removeStartingSpaces(s, nbStartingSpace));</span>
+<span class="fc" id="L312">		final List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
+<span class="fc" id="L313">		final int nbStartingSpace = nbStartingSpace(copy.get(referenceLine).getString());</span>
+<span class="fc bfc" id="L314" title="All 2 branches covered.">		for (int i = referenceLine; i &lt; copy.size(); i++) {</span>
+<span class="fc" id="L315">			final StringLocated s = copy.get(i);</span>
+<span class="fc" id="L316">			copy.set(i, removeStartingSpaces(s, nbStartingSpace));</span>
 		}
-<span class="fc" id="L313">		return new BlocLines(copy);</span>
+<span class="fc" id="L318">		return new BlocLines(copy);</span>
 	}
 
 	public static int nbStartingSpace(CharSequence s) {
-<span class="fc" id="L317">		int nb = 0;</span>
-<span class="pc bpc" id="L318" title="1 of 4 branches missed.">		while (nb &lt; s.length() &amp;&amp; isSpaceOrTab(s.charAt(nb)))</span>
-<span class="fc" id="L319">			nb++;</span>
+<span class="fc" id="L322">		int nb = 0;</span>
+<span class="pc bpc" id="L323" title="1 of 4 branches missed.">		while (nb &lt; s.length() &amp;&amp; isSpaceOrTab(s.charAt(nb)))</span>
+<span class="fc" id="L324">			nb++;</span>
 
-<span class="fc" id="L321">		return nb;</span>
+<span class="fc" id="L326">		return nb;</span>
 	}
 
 	public static boolean isSpaceOrTab(char c) {
-<span class="fc bfc" id="L325" title="All 4 branches covered.">		return c == ' ' || c == '\t';</span>
+<span class="fc bfc" id="L330" title="All 4 branches covered.">		return c == ' ' || c == '\t';</span>
 	}
 
 	private static StringLocated removeStartingSpaces(StringLocated arg, int nbStartingSpace) {
-<span class="fc bfc" id="L329" title="All 2 branches covered.">		if (arg.getString().length() == 0)</span>
-<span class="fc" id="L330">			return arg;</span>
+<span class="fc bfc" id="L334" title="All 2 branches covered.">		if (arg.getString().length() == 0)</span>
+<span class="fc" id="L335">			return arg;</span>
 
-<span class="fc" id="L332">		int i = 0;</span>
-<span class="pc bpc" id="L333" title="1 of 6 branches missed.">		while (i &lt; nbStartingSpace &amp;&amp; i &lt; arg.getString().length() &amp;&amp; isSpaceOrTab(arg.getString().charAt(i)))</span>
-<span class="fc" id="L334">			i++;</span>
+<span class="fc" id="L337">		int i = 0;</span>
+<span class="pc bpc" id="L338" title="1 of 6 branches missed.">		while (i &lt; nbStartingSpace &amp;&amp; i &lt; arg.getString().length() &amp;&amp; isSpaceOrTab(arg.getString().charAt(i)))</span>
+<span class="fc" id="L339">			i++;</span>
 
-<span class="fc bfc" id="L336" title="All 2 branches covered.">		if (i == 0)</span>
-<span class="fc" id="L337">			return arg;</span>
+<span class="fc bfc" id="L341" title="All 2 branches covered.">		if (i == 0)</span>
+<span class="fc" id="L342">			return arg;</span>
 
-<span class="fc" id="L339">		return arg.substring(i, arg.getString().length());</span>
+<span class="fc" id="L344">		return arg.substring(i, arg.getString().length());</span>
 	}
 
 	public BlocLines subExtract(int margeStart, int margeEnd) {
-<span class="fc" id="L343">		List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
-<span class="fc" id="L344">		copy = copy.subList(margeStart, copy.size() - margeEnd);</span>
-<span class="fc" id="L345">		return new BlocLines(copy);</span>
+<span class="fc" id="L348">		List&lt;StringLocated&gt; copy = new ArrayList&lt;&gt;(lines);</span>
+<span class="fc" id="L349">		copy = copy.subList(margeStart, copy.size() - margeEnd);</span>
+<span class="fc" id="L350">		return new BlocLines(copy);</span>
 	}
 
 	public BlocLines subList(int start, int end) {
-<span class="nc" id="L349">		return new BlocLines(lines.subList(start, end));</span>
+<span class="nc" id="L354">		return new BlocLines(lines.subList(start, end));</span>
 	}
 
 	public Iterator&lt;StringLocated&gt; iterator() {
-<span class="fc" id="L353">		return lines.iterator();</span>
+<span class="fc" id="L358">		return lines.iterator();</span>
 	}
 
 	public BlocLines eventuallyMoveBracket() {
-<span class="fc bfc" id="L357" title="All 2 branches covered.">		if (size() &lt; 2)</span>
-<span class="fc" id="L358">			return this;</span>
+<span class="fc bfc" id="L362" title="All 2 branches covered.">		if (size() &lt; 2)</span>
+<span class="fc" id="L363">			return this;</span>
 
-<span class="fc" id="L360">		final String first = getFirst().getTrimmed().getString();</span>
-<span class="fc" id="L361">		final String second = getAt(1).getTrimmed().getString();</span>
-<span class="pc bpc" id="L362" title="1 of 4 branches missed.">		if (first.endsWith(&quot;{&quot;) == false &amp;&amp; second.equals(&quot;{&quot;)) {</span>
-<span class="nc" id="L363">			final StringLocated vline = getFirst().append(&quot; {&quot;);</span>
-<span class="nc" id="L364">			final List&lt;StringLocated&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="nc" id="L365">			result.add(vline);</span>
-<span class="nc" id="L366">			result.addAll(this.lines.subList(2, this.lines.size()));</span>
-<span class="nc" id="L367">			return new BlocLines(result);</span>
+<span class="fc" id="L365">		final String first = getFirst().getTrimmed().getString();</span>
+<span class="fc" id="L366">		final String second = getAt(1).getTrimmed().getString();</span>
+<span class="pc bpc" id="L367" title="1 of 4 branches missed.">		if (first.endsWith(&quot;{&quot;) == false &amp;&amp; second.equals(&quot;{&quot;)) {</span>
+<span class="nc" id="L368">			final StringLocated vline = getFirst().append(&quot; {&quot;);</span>
+<span class="nc" id="L369">			final List&lt;StringLocated&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L370">			result.add(vline);</span>
+<span class="nc" id="L371">			result.addAll(this.lines.subList(2, this.lines.size()));</span>
+<span class="nc" id="L372">			return new BlocLines(result);</span>
 		}
-<span class="fc" id="L369">		return this;</span>
+<span class="fc" id="L374">		return this;</span>
 	}
 
 	public BlocLines eventuallyMoveAllEmptyBracket() {
-<span class="nc" id="L373">		final List&lt;StringLocated&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L374" title="All 2 branches missed.">		for (StringLocated line : lines)</span>
-<span class="nc bnc" id="L375" title="All 2 branches missed.">			if (line.getTrimmed().toString().equals(&quot;{&quot;)) {</span>
-<span class="nc bnc" id="L376" title="All 2 branches missed.">				if (result.size() &gt; 0) {</span>
-<span class="nc" id="L377">					final int pos = result.size() - 1;</span>
-<span class="nc" id="L378">					StringLocated last = result.get(pos);</span>
-<span class="nc" id="L379">					result.set(pos, last.append(&quot; {&quot;));</span>
-<span class="nc" id="L380">				}</span>
+<span class="nc" id="L378">		final List&lt;StringLocated&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L379" title="All 2 branches missed.">		for (StringLocated line : lines)</span>
+<span class="nc bnc" id="L380" title="All 2 branches missed.">			if (line.getTrimmed().toString().equals(&quot;{&quot;)) {</span>
+<span class="nc bnc" id="L381" title="All 2 branches missed.">				if (result.size() &gt; 0) {</span>
+<span class="nc" id="L382">					final int pos = result.size() - 1;</span>
+<span class="nc" id="L383">					StringLocated last = result.get(pos);</span>
+<span class="nc" id="L384">					result.set(pos, last.append(&quot; {&quot;));</span>
+<span class="nc" id="L385">				}</span>
 			} else {
-<span class="nc" id="L382">				result.add(line);</span>
+<span class="nc" id="L387">				result.add(line);</span>
 			}
 
-<span class="nc" id="L385">		return new BlocLines(result);</span>
+<span class="nc" id="L390">		return new BlocLines(result);</span>
 	}
 
 	public BlocLines removeFewChars(int nb) {
-<span class="nc" id="L389">		final List&lt;StringLocated&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="nc" id="L390">		result.add(getFirst().substring(nb).getTrimmed());</span>
-<span class="nc" id="L391">		result.addAll(this.lines.subList(1, this.lines.size() - 1));</span>
-<span class="nc" id="L392">		final StringLocated last = getLast();</span>
-<span class="nc" id="L393">		result.add(last.substring(0, last.length() - nb).getTrimmed());</span>
-<span class="nc" id="L394">		return new BlocLines(result);</span>
+<span class="nc" id="L394">		final List&lt;StringLocated&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L395">		result.add(getFirst().substring(nb).getTrimmed());</span>
+<span class="nc" id="L396">		result.addAll(this.lines.subList(1, this.lines.size() - 1));</span>
+<span class="nc" id="L397">		final StringLocated last = getLast();</span>
+<span class="nc" id="L398">		result.add(last.substring(0, last.length() - nb).getTrimmed());</span>
+<span class="nc" id="L399">		return new BlocLines(result);</span>
 	}
 
 	public CharInspector inspector() {
-<span class="fc" id="L398">		return new CharInspectorImpl(this, false);</span>
+<span class="fc" id="L403">		return new CharInspectorImpl(this, false);</span>
 	}
 
 	public CharInspector inspectorWithNewlines() {
-<span class="fc" id="L402">		return new CharInspectorImpl(this, true);</span>
+<span class="fc" id="L407">		return new CharInspectorImpl(this, true);</span>
 	}
 
 	public LineLocation getLocation() {
-<span class="fc bfc" id="L406" title="All 2 branches covered.">		if (lines.size() == 0)</span>
-<span class="fc" id="L407">			return null;</span>
-<span class="fc" id="L408">		return lines.get(0).getLocation();</span>
+<span class="fc bfc" id="L411" title="All 2 branches covered.">		if (lines.size() == 0)</span>
+<span class="fc" id="L412">			return null;</span>
+<span class="fc" id="L413">		return lines.get(0).getLocation();</span>
 	}
 
 }

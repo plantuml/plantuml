@@ -4682,6 +4682,8 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/BlockUmlBuilder.html#%3Cinit%3E(java.util.List,java.nio.charset.Charset,net.sourceforge.plantuml.preproc.Defines,java.io.Reader,net.sourceforge.plantuml.security.SFile,java.lang.String)" class="member-name-link">BlockUmlBuilder(List&lt;String&gt;, Charset, Defines, Reader, SFile, String)</a> - Constructor for class net.sourceforge.plantuml.<a href="net/sourceforge/plantuml/BlockUmlBuilder.html" title="class in net.sourceforge.plantuml">BlockUmlBuilder</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/BlockUmlBuilder.html#%3Cinit%3E(java.util.List,java.nio.charset.Charset,net.sourceforge.plantuml.preproc.Defines,java.io.Reader,net.sourceforge.plantuml.security.SFile,java.lang.String,net.sourceforge.plantuml.nio.FileLoader)" class="member-name-link">BlockUmlBuilder(List&lt;String&gt;, Charset, Defines, Reader, SFile, String, FileLoader)</a> - Constructor for class net.sourceforge.plantuml.<a href="net/sourceforge/plantuml/BlockUmlBuilder.html" title="class in net.sourceforge.plantuml">BlockUmlBuilder</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/utils/BlocLines.html" class="type-name-link" title="class in net.sourceforge.plantuml.utils">BlocLines</a> - Class in <a href="net/sourceforge/plantuml/utils/package-summary.html">net.sourceforge.plantuml.utils</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/sequencediagram/teoz/Blotter.html" class="type-name-link" title="class in net.sourceforge.plantuml.sequencediagram.teoz">Blotter</a> - Class in <a href="net/sourceforge/plantuml/sequencediagram/teoz/package-summary.html">net.sourceforge.plantuml.sequencediagram.teoz</a></dt>
@@ -11979,6 +11981,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="net/sourceforge/plantuml/core/UmlSource.html#createWithRaw(java.util.List,boolean,java.util.List)" class="member-name-link">createWithRaw(List&lt;StringLocated&gt;, boolean, List&lt;StringLocated&gt;)</a> - Static method in class net.sourceforge.plantuml.core.<a href="net/sourceforge/plantuml/core/UmlSource.html" title="class in net.sourceforge.plantuml.core">UmlSource</a></dt>
 <dd>
 <div class="block">Build the source from a text.</div>
+</dd>
+<dt><a href="net/sourceforge/plantuml/core/UmlSource.html#createWithRaw(java.util.List,boolean,java.util.List,net.sourceforge.plantuml.nio.FileLoader)" class="member-name-link">createWithRaw(List&lt;StringLocated&gt;, boolean, List&lt;StringLocated&gt;, FileLoader)</a> - Static method in class net.sourceforge.plantuml.core.<a href="net/sourceforge/plantuml/core/UmlSource.html" title="class in net.sourceforge.plantuml.core">UmlSource</a></dt>
+<dd>
+<div class="block">Build the source from a text, with the local files its styles name read by
+ a loader.</div>
 </dd>
 <dt><a href="net/sourceforge/plantuml/json/PrettyPrint.html#createWriter(java.io.Writer)" class="member-name-link">createWriter(Writer)</a> - Method in class net.sourceforge.plantuml.json.<a href="net/sourceforge/plantuml/json/PrettyPrint.html" title="class in net.sourceforge.plantuml.json">PrettyPrint</a></dt>
 <dd>&nbsp;</dd>
@@ -20392,6 +20399,10 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/FileImageData.html#%3Cinit%3E(net.sourceforge.plantuml.security.SFile,net.sourceforge.plantuml.core.ImageData)" class="member-name-link">FileImageData(SFile, ImageData)</a> - Constructor for class net.sourceforge.plantuml.<a href="net/sourceforge/plantuml/FileImageData.html" title="class in net.sourceforge.plantuml">FileImageData</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/nio/FileLoader.html" class="type-name-link" title="interface in net.sourceforge.plantuml.nio">FileLoader</a> - Interface in <a href="net/sourceforge/plantuml/nio/package-summary.html">net.sourceforge.plantuml.nio</a></dt>
+<dd>
+<div class="block">Delivers the local text files a diagram names, in place of the file system.</div>
+</dd>
 <dt><a href="net/sourceforge/plantuml/teavm/js/browser/FileLoaderJs.html" class="type-name-link" title="class in net.sourceforge.plantuml.teavm.js.browser">FileLoaderJs</a> - Class in <a href="net/sourceforge/plantuml/teavm/js/browser/package-summary.html">net.sourceforge.plantuml.teavm.js.browser</a></dt>
 <dd>
 <div class="block">Reads the file of a local <code>!include</code>, <code>!include_once</code>,
@@ -25857,6 +25868,16 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/SourceFileReaderAbstract.html#getFileFormatOption()" class="member-name-link">getFileFormatOption()</a> - Method in class net.sourceforge.plantuml.<a href="net/sourceforge/plantuml/SourceFileReaderAbstract.html" title="class in net.sourceforge.plantuml">SourceFileReaderAbstract</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/nio/PathSystem.html#getFileId(net.sourceforge.plantuml.nio.InputFile)" class="member-name-link">getFileId(InputFile)</a> - Method in class net.sourceforge.plantuml.nio.<a href="net/sourceforge/plantuml/nio/PathSystem.html" title="class in net.sourceforge.plantuml.nio">PathSystem</a></dt>
+<dd>
+<div class="block">The identifier of a file the host delivered, which is what an include
+ strategy compares for such a file: the one a <a href="net/sourceforge/plantuml/nio/FileLoader.html" title="interface in net.sourceforge.plantuml.nio"><code>FileLoader</code></a> gave it, or
+ the one the browser host gave it; <code>null</code> for any other file.</div>
+</dd>
+<dt><a href="net/sourceforge/plantuml/nio/PathSystem.html#getFileLoader()" class="member-name-link">getFileLoader()</a> - Method in class net.sourceforge.plantuml.nio.<a href="net/sourceforge/plantuml/nio/PathSystem.html" title="class in net.sourceforge.plantuml.nio">PathSystem</a></dt>
+<dd>
+<div class="block">The loader given to <a href="net/sourceforge/plantuml/nio/PathSystem.html#withFileLoader(net.sourceforge.plantuml.nio.FileLoader)"><code>PathSystem.withFileLoader(FileLoader)</code></a>, or <code>null</code>.</div>
+</dd>
 <dt><a href="org/stathissideris/ascii2image/graphics/CustomShapeDefinition.html#getFilename()" class="member-name-link">getFilename()</a> - Method in class org.stathissideris.ascii2image.graphics.<a href="org/stathissideris/ascii2image/graphics/CustomShapeDefinition.html" title="class in org.stathissideris.ascii2image.graphics">CustomShapeDefinition</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/theme/ThemeUtils.html#getFilename(java.lang.String)" class="member-name-link">getFilename(String)</a> - Static method in class net.sourceforge.plantuml.theme.<a href="net/sourceforge/plantuml/theme/ThemeUtils.html" title="class in net.sourceforge.plantuml.theme">ThemeUtils</a></dt>
@@ -27018,6 +27039,8 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">What identifies this file when the same one is included twice.</div>
 </dd>
+<dt><a href="net/sourceforge/plantuml/nio/LoadedFile.html#getId()" class="member-name-link">getId()</a> - Method in class net.sourceforge.plantuml.nio.<a href="net/sourceforge/plantuml/nio/LoadedFile.html" title="class in net.sourceforge.plantuml.nio">LoadedFile</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/stats/ParsedGenerated.html#getId()" class="member-name-link">getId()</a> - Method in class net.sourceforge.plantuml.stats.<a href="net/sourceforge/plantuml/stats/ParsedGenerated.html" title="class in net.sourceforge.plantuml.stats">ParsedGenerated</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/svek/PortGeometry.html#getId()" class="member-name-link">getId()</a> - Method in class net.sourceforge.plantuml.svek.<a href="net/sourceforge/plantuml/svek/PortGeometry.html" title="class in net.sourceforge.plantuml.svek">PortGeometry</a></dt>
@@ -27359,8 +27382,8 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/nio/PathSystem.html#getInputFile(java.lang.String,java.lang.String)" class="member-name-link">getInputFile(String, String)</a> - Method in class net.sourceforge.plantuml.nio.<a href="net/sourceforge/plantuml/nio/PathSystem.html" title="class in net.sourceforge.plantuml.nio">PathSystem</a></dt>
 <dd>
-<div class="block">Reads a file, telling the browser host whether it is requested by an
- include, an includesub or a theme.</div>
+<div class="block">Reads a file, telling the host whether it is requested by an include, an
+ includesub or a theme.</div>
 </dd>
 <dt><a href="net/sourceforge/plantuml/teavm/js/browser/FileLoaderJs.html#getInputFile(java.lang.String,net.sourceforge.plantuml.nio.NFolder,java.lang.String)" class="member-name-link">getInputFile(String, NFolder, String)</a> - Static method in class net.sourceforge.plantuml.teavm.js.browser.<a href="net/sourceforge/plantuml/teavm/js/browser/FileLoaderJs.html" title="class in net.sourceforge.plantuml.teavm.js.browser">FileLoaderJs</a></dt>
 <dd>
@@ -27383,6 +27406,12 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="org/stathissideris/ascii2image/core/ProcessingOptions.html#getInputFilename()" class="member-name-link">getInputFilename()</a> - Method in class org.stathissideris.ascii2image.core.<a href="org/stathissideris/ascii2image/core/ProcessingOptions.html" title="class in org.stathissideris.ascii2image.core">ProcessingOptions</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/nio/PathSystem.html#getInputFileOfFileSystem(java.lang.String)" class="member-name-link">getInputFileOfFileSystem(String)</a> - Method in class net.sourceforge.plantuml.nio.<a href="net/sourceforge/plantuml/nio/PathSystem.html" title="class in net.sourceforge.plantuml.nio">PathSystem</a></dt>
+<dd>
+<div class="block">A file of the file system, looked up as <a href="net/sourceforge/plantuml/nio/PathSystem.html#getInputFile(java.lang.String)"><code>PathSystem.getInputFile(String)</code></a> does
+ without a <a href="net/sourceforge/plantuml/nio/FileLoader.html" title="interface in net.sourceforge.plantuml.nio"><code>FileLoader</code></a>: what <code>!import</code> reads, as an archive
+ is binary and a loader delivers text.</div>
+</dd>
 <dt><a href="net/sourceforge/plantuml/abel/EntityPosition.html#getInputs()" class="member-name-link">getInputs()</a> - Static method in enum class net.sourceforge.plantuml.abel.<a href="net/sourceforge/plantuml/abel/EntityPosition.html" title="enum class in net.sourceforge.plantuml.abel">EntityPosition</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/style/StyleLoader.html#getInputStreamForStyle(java.lang.String)" class="member-name-link">getInputStreamForStyle(String)</a> - Static method in class net.sourceforge.plantuml.style.<a href="net/sourceforge/plantuml/style/StyleLoader.html" title="class in net.sourceforge.plantuml.style">StyleLoader</a></dt>
@@ -33590,6 +33619,8 @@ loadScripts(document, 'script');</script>
 <div class="block">For an ID, its value (quotes and escapes of a quoted string resolved,
  brackets of an HTML string removed).</div>
 </dd>
+<dt><a href="net/sourceforge/plantuml/nio/LoadedFile.html#getText()" class="member-name-link">getText()</a> - Method in class net.sourceforge.plantuml.nio.<a href="net/sourceforge/plantuml/nio/LoadedFile.html" title="class in net.sourceforge.plantuml.nio">LoadedFile</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/salt/element/ElementMenuEntry.html#getText()" class="member-name-link">getText()</a> - Method in class net.sourceforge.plantuml.salt.element.<a href="net/sourceforge/plantuml/salt/element/ElementMenuEntry.html" title="class in net.sourceforge.plantuml.salt.element">ElementMenuEntry</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/salt/element/ElementText.html#getText()" class="member-name-link">getText()</a> - Method in class net.sourceforge.plantuml.salt.element.<a href="net/sourceforge/plantuml/salt/element/ElementText.html" title="class in net.sourceforge.plantuml.salt.element">ElementText</a></dt>
@@ -36268,6 +36299,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="net/sourceforge/plantuml/version/LicenseInfo.html#hasExpired()" class="member-name-link">hasExpired()</a> - Method in class net.sourceforge.plantuml.version.<a href="net/sourceforge/plantuml/version/LicenseInfo.html" title="class in net.sourceforge.plantuml.version">LicenseInfo</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/chart/ChartSeries.html#hasExplicitXValues()" class="member-name-link">hasExplicitXValues()</a> - Method in class net.sourceforge.plantuml.chart.<a href="net/sourceforge/plantuml/chart/ChartSeries.html" title="class in net.sourceforge.plantuml.chart">ChartSeries</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/nio/PathSystem.html#hasFileLoader()" class="member-name-link">hasFileLoader()</a> - Method in class net.sourceforge.plantuml.nio.<a href="net/sourceforge/plantuml/nio/PathSystem.html" title="class in net.sourceforge.plantuml.nio">PathSystem</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/scilab/forge/jlatexmath/GlyphOutlines.GlyphFont.html#hasGlyph(int)" class="member-name-link">hasGlyph(int)</a> - Method in class org.scilab.forge.jlatexmath.<a href="org/scilab/forge/jlatexmath/GlyphOutlines.GlyphFont.html" title="class in org.scilab.forge.jlatexmath">GlyphOutlines.GlyphFont</a></dt>
 <dd>&nbsp;</dd>
@@ -40549,10 +40582,15 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/nio/PathSystem.html#KIND_INCLUDE" class="member-name-link">KIND_INCLUDE</a> - Static variable in class net.sourceforge.plantuml.nio.<a href="net/sourceforge/plantuml/nio/PathSystem.html" title="class in net.sourceforge.plantuml.nio">PathSystem</a></dt>
 <dd>
-<div class="block">Request kinds reported to the browser host's file loader.</div>
+<div class="block">Request kinds reported to the host's file loader.</div>
 </dd>
 <dt><a href="net/sourceforge/plantuml/nio/PathSystem.html#KIND_INCLUDESUB" class="member-name-link">KIND_INCLUDESUB</a> - Static variable in class net.sourceforge.plantuml.nio.<a href="net/sourceforge/plantuml/nio/PathSystem.html" title="class in net.sourceforge.plantuml.nio">PathSystem</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/nio/PathSystem.html#KIND_STYLE" class="member-name-link">KIND_STYLE</a> - Static variable in class net.sourceforge.plantuml.nio.<a href="net/sourceforge/plantuml/nio/PathSystem.html" title="class in net.sourceforge.plantuml.nio">PathSystem</a></dt>
+<dd>
+<div class="block">The request kind of a <code>&lt;style file=...&gt;</code>, reported to a
+ <a href="net/sourceforge/plantuml/nio/FileLoader.html" title="interface in net.sourceforge.plantuml.nio"><code>FileLoader</code></a> on the JVM only: the browser engine reads no style file.</div>
+</dd>
 <dt><a href="net/sourceforge/plantuml/nio/PathSystem.html#KIND_THEME" class="member-name-link">KIND_THEME</a> - Static variable in class net.sourceforge.plantuml.nio.<a href="net/sourceforge/plantuml/nio/PathSystem.html" title="class in net.sourceforge.plantuml.nio">PathSystem</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/tim/expression/Knowledge.html" class="type-name-link" title="interface in net.sourceforge.plantuml.tim.expression">Knowledge</a> - Interface in <a href="net/sourceforge/plantuml/tim/expression/package-summary.html">net.sourceforge.plantuml.tim.expression</a></dt>
@@ -41456,6 +41494,12 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/utils/BlocLines.html#load(java.io.InputStream,net.sourceforge.plantuml.utils.LineLocation)" class="member-name-link">load(InputStream, LineLocation)</a> - Static method in class net.sourceforge.plantuml.utils.<a href="net/sourceforge/plantuml/utils/BlocLines.html" title="class in net.sourceforge.plantuml.utils">BlocLines</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/utils/BlocLines.html#load(java.io.Reader,net.sourceforge.plantuml.utils.LineLocation)" class="member-name-link">load(Reader, LineLocation)</a> - Static method in class net.sourceforge.plantuml.utils.<a href="net/sourceforge/plantuml/utils/BlocLines.html" title="class in net.sourceforge.plantuml.utils">BlocLines</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/nio/FileLoader.html#load(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">load(String, String, String)</a> - Method in interface net.sourceforge.plantuml.nio.<a href="net/sourceforge/plantuml/nio/FileLoader.html" title="interface in net.sourceforge.plantuml.nio">FileLoader</a></dt>
+<dd>
+<div class="block">Delivers a file.</div>
+</dd>
 <dt><a href="net/sourceforge/plantuml/api/NumberAnalyzed.html#load(java.lang.String,java.util.prefs.Preferences)" class="member-name-link">load(String, Preferences)</a> - Static method in class net.sourceforge.plantuml.api.<a href="net/sourceforge/plantuml/api/NumberAnalyzed.html" title="class in net.sourceforge.plantuml.api">NumberAnalyzed</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/api/NumberAnalyzed2.html#load(java.lang.String,java.util.prefs.Preferences)" class="member-name-link">load(String, Preferences)</a> - Static method in class net.sourceforge.plantuml.api.<a href="net/sourceforge/plantuml/api/NumberAnalyzed2.html" title="class in net.sourceforge.plantuml.api">NumberAnalyzed2</a></dt>
@@ -41485,8 +41529,19 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/scilab/forge/jlatexmath/DefaultTeXFont.html#loadedAlphabets" class="member-name-link">loadedAlphabets</a> - Static variable in class org.scilab.forge.jlatexmath.<a href="org/scilab/forge/jlatexmath/DefaultTeXFont.html" title="class in org.scilab.forge.jlatexmath">DefaultTeXFont</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/nio/LoadedFile.html" class="type-name-link" title="class in net.sourceforge.plantuml.nio">LoadedFile</a> - Class in <a href="net/sourceforge/plantuml/nio/package-summary.html">net.sourceforge.plantuml.nio</a></dt>
+<dd>
+<div class="block">A file a <a href="net/sourceforge/plantuml/nio/FileLoader.html" title="interface in net.sourceforge.plantuml.nio"><code>FileLoader</code></a> delivers: its text, and the identifier the host
+ gives it.</div>
+</dd>
+<dt><a href="net/sourceforge/plantuml/nio/LoadedFile.html#%3Cinit%3E(java.lang.String,java.lang.String)" class="member-name-link">LoadedFile(String, String)</a> - Constructor for class net.sourceforge.plantuml.nio.<a href="net/sourceforge/plantuml/nio/LoadedFile.html" title="class in net.sourceforge.plantuml.nio">LoadedFile</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/gantt/core/TaskImpl.html#loadForResource(net.sourceforge.plantuml.gantt.core.Resource,net.sourceforge.plantuml.gantt.time.TimePoint)" class="member-name-link">loadForResource(Resource, TimePoint)</a> - Method in class net.sourceforge.plantuml.gantt.core.<a href="net/sourceforge/plantuml/gantt/core/TaskImpl.html" title="class in net.sourceforge.plantuml.gantt.core">TaskImpl</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/nio/PathSystem.html#loadFromFileLoader(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">loadFromFileLoader(String, String, String)</a> - Method in class net.sourceforge.plantuml.nio.<a href="net/sourceforge/plantuml/nio/PathSystem.html" title="class in net.sourceforge.plantuml.nio">PathSystem</a></dt>
+<dd>
+<div class="block">Asks the <a href="net/sourceforge/plantuml/nio/FileLoader.html" title="interface in net.sourceforge.plantuml.nio"><code>FileLoader</code></a> for a file.</div>
+</dd>
 <dt><a href="org/stathissideris/ascii2image/graphics/ImageHandler.html#loadImage(java.lang.String)" class="member-name-link">loadImage(String)</a> - Method in class org.stathissideris.ascii2image.graphics.<a href="org/stathissideris/ascii2image/graphics/ImageHandler.html" title="class in org.stathissideris.ascii2image.graphics">ImageHandler</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/gantt/ngm/math/LoadIntegrator.html" class="type-name-link" title="class in net.sourceforge.plantuml.gantt.ngm.math">LoadIntegrator</a> - Class in <a href="net/sourceforge/plantuml/gantt/ngm/math/package-summary.html">net.sourceforge.plantuml.gantt.ngm.math</a></dt>
@@ -56186,6 +56241,13 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/SourceStringReader.html#%3Cinit%3E(net.sourceforge.plantuml.preproc.Defines,java.lang.String,java.nio.charset.Charset,java.util.List,net.sourceforge.plantuml.security.SFile)" class="member-name-link">SourceStringReader(Defines, String, Charset, List&lt;String&gt;, SFile)</a> - Constructor for class net.sourceforge.plantuml.<a href="net/sourceforge/plantuml/SourceStringReader.html" title="class in net.sourceforge.plantuml">SourceStringReader</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/SourceStringReader.html#%3Cinit%3E(net.sourceforge.plantuml.preproc.Defines,java.lang.String,java.nio.charset.Charset,java.util.List,net.sourceforge.plantuml.security.SFile,net.sourceforge.plantuml.nio.FileLoader)" class="member-name-link">SourceStringReader(Defines, String, Charset, List&lt;String&gt;, SFile, FileLoader)</a> - Constructor for class net.sourceforge.plantuml.<a href="net/sourceforge/plantuml/SourceStringReader.html" title="class in net.sourceforge.plantuml">SourceStringReader</a></dt>
+<dd>
+<div class="block">Reads diagrams whose local text files are delivered by the host instead
+ of read from the file system: the files of <code>!include</code>,
+ <code>!includesub</code>, <code>!theme</code> and
+ <code>&lt;style file=...&gt;</code>, among others (see <a href="net/sourceforge/plantuml/nio/FileLoader.html" title="interface in net.sourceforge.plantuml.nio"><code>FileLoader</code></a>).</div>
+</dd>
 <dt><a href="net/sourceforge/plantuml/SourceStringReader.html#%3Cinit%3E(net.sourceforge.plantuml.preproc.Defines,java.lang.String,java.util.List)" class="member-name-link">SourceStringReader(Defines, String, List&lt;String&gt;)</a> - Constructor for class net.sourceforge.plantuml.<a href="net/sourceforge/plantuml/SourceStringReader.html" title="class in net.sourceforge.plantuml">SourceStringReader</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/activitydiagram3/ftile/vertical/FtileDiamond.html#south" class="member-name-link">south</a> - Variable in class net.sourceforge.plantuml.activitydiagram3.ftile.vertical.<a href="net/sourceforge/plantuml/activitydiagram3/ftile/vertical/FtileDiamond.html" title="class in net.sourceforge.plantuml.activitydiagram3.ftile.vertical">FtileDiamond</a></dt>
@@ -65092,6 +65154,11 @@ the order they are declared.</div>
 <dd>&nbsp;</dd>
 <dt><a href="net/sourceforge/plantuml/text/StringLocated.html#withErrorPreprocessor(java.lang.String)" class="member-name-link">withErrorPreprocessor(String)</a> - Method in class net.sourceforge.plantuml.text.<a href="net/sourceforge/plantuml/text/StringLocated.html" title="class in net.sourceforge.plantuml.text">StringLocated</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/sourceforge/plantuml/nio/PathSystem.html#withFileLoader(net.sourceforge.plantuml.nio.FileLoader)" class="member-name-link">withFileLoader(FileLoader)</a> - Method in class net.sourceforge.plantuml.nio.<a href="net/sourceforge/plantuml/nio/PathSystem.html" title="class in net.sourceforge.plantuml.nio">PathSystem</a></dt>
+<dd>
+<div class="block">This path system with the local files read by the given loader instead of
+ the file system; <code>null</code> reads them from the file system again.</div>
+</dd>
 <dt><a href="net/sourceforge/plantuml/gantt/ngm/NGMTask.html#withFixedDuration(net.sourceforge.plantuml.gantt.ngm.NGMAllocation,java.time.Duration)" class="member-name-link">withFixedDuration(NGMAllocation, Duration)</a> - Static method in class net.sourceforge.plantuml.gantt.ngm.<a href="net/sourceforge/plantuml/gantt/ngm/NGMTask.html" title="class in net.sourceforge.plantuml.gantt.ngm">NGMTask</a></dt>
 <dd>
 <div class="block">Creates a task whose duration is intrinsic (fixed) and does not depend on the
