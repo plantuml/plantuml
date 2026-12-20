@@ -45,7 +45,6 @@ import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.decoration.Rainbow;
 import net.sourceforge.plantuml.descdiagram.command.CommandLinkElement;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
@@ -56,22 +55,22 @@ import net.sourceforge.plantuml.utils.LineLocation;
 
 public class CommandArrow3 extends SingleLineCommand2&lt;ActivityDiagram3&gt; {
 
-<span class="fc" id="L59">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;-&quot;);</span>
+<span class="fc" id="L58">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;-&quot;);</span>
 
 	public CommandArrow3() {
-<span class="fc" id="L62">		super(getRegexConcat());</span>
-<span class="fc" id="L63">	}</span>
+<span class="fc" id="L61">		super(getRegexConcat());</span>
+<span class="fc" id="L62">	}</span>
 
 	static IRegex getRegexConcat() {
-<span class="fc" id="L66">		return RegexConcat.build(CommandArrow3.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L65">		return RegexConcat.build(CommandArrow3.class.getName(), RegexLeaf.start(), //</span>
 				new RegexOr(//
 						new RegexLeaf(&quot;-&gt;&quot;), //
 						new RegexLeaf(1, &quot;COLOR&quot;, CommandLinkElement.STYLE_COLORS_MULTIPLES)), //
-<span class="fc" id="L70">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L69">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexOr(//
 						new RegexLeaf(1, &quot;LABEL&quot;, &quot;(.*);&quot;), //
 						new RegexLeaf(&quot;&quot;)), //
-<span class="fc" id="L74">				RegexLeaf.end());</span>
+<span class="fc" id="L73">				RegexLeaf.end());</span>
 	}
 
 	@Override
@@ -81,42 +80,44 @@ public class CommandArrow3 extends SingleLineCommand2&lt;ActivityDiagram3&gt; {
 		// and/or the color and style of the next arrow, that is the connection
 		// to the upcoming activity. Several colors separated by ';' make a
 		// rainbow arrow (see Rainbow).
-<span class="nc" id="L84">		final String color = arg.get(&quot;COLOR&quot;, 0);</span>
-<span class="nc" id="L85">		final String label = arg.get(&quot;LABEL&quot;, 0);</span>
-<span class="nc bnc" id="L86" title="All 4 branches missed.">		final boolean hasLabel = label != null &amp;&amp; label.length() &gt; 0;</span>
+<span class="nc" id="L83">		final String color = arg.get(&quot;COLOR&quot;, 0);</span>
+<span class="nc" id="L84">		final String label = arg.get(&quot;LABEL&quot;, 0);</span>
+<span class="nc bnc" id="L85" title="All 4 branches missed.">		final boolean hasLabel = label != null &amp;&amp; label.length() &gt; 0;</span>
 
-<span class="nc bnc" id="L88" title="All 4 branches missed.">		if (hasLabel &amp;&amp; color != null)</span>
-<span class="nc" id="L89">			return &quot;Labelling the next arrow \&quot;&quot; + label + &quot;\&quot;, with color or style '&quot; + color + &quot;'&quot;;</span>
+<span class="nc bnc" id="L87" title="All 4 branches missed.">		if (hasLabel &amp;&amp; color != null)</span>
+<span class="nc" id="L88">			return &quot;Labelling the next arrow \&quot;&quot; + label + &quot;\&quot;, with color or style '&quot; + color + &quot;'&quot;;</span>
 
-<span class="nc bnc" id="L91" title="All 2 branches missed.">		if (hasLabel)</span>
-<span class="nc" id="L92">			return &quot;Labelling the next arrow \&quot;&quot; + label + &quot;\&quot;&quot;;</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">		if (hasLabel)</span>
+<span class="nc" id="L91">			return &quot;Labelling the next arrow \&quot;&quot; + label + &quot;\&quot;&quot;;</span>
 
-<span class="nc bnc" id="L94" title="All 2 branches missed.">		if (color != null)</span>
-<span class="nc" id="L95">			return &quot;Setting the color or style of the next arrow to '&quot; + color + &quot;'&quot;;</span>
+<span class="nc bnc" id="L93" title="All 2 branches missed.">		if (color != null)</span>
+<span class="nc" id="L94">			return &quot;Setting the color or style of the next arrow to '&quot; + color + &quot;'&quot;;</span>
 
-<span class="nc" id="L97">		return &quot;Plain arrow, with no effect&quot;;</span>
+<span class="nc" id="L96">		return &quot;Plain arrow, with no effect&quot;;</span>
 	}
 
 	@Override
-	protected CommandExecutionResult executeArg(ActivityDiagram3 diagram, LineLocation location, RegexResult arg, ParserPass currentPass)
-			throws NoSuchColorException {
+	protected CommandExecutionResult executeArg(ActivityDiagram3 diagram, LineLocation location, RegexResult arg,
+			ParserPass currentPass) {
 
-<span class="fc" id="L104">		final String colorString = arg.get(&quot;COLOR&quot;, 0);</span>
-<span class="fc bfc" id="L105" title="All 2 branches covered.">		if (colorString != null) {</span>
-<span class="fc" id="L106">			final Rainbow rainbow = Rainbow.build(diagram.getSkinParam(), colorString,</span>
-<span class="fc" id="L107">					diagram.getSkinParam().colorArrowSeparationSpace());</span>
-<span class="fc" id="L108">			diagram.setColorNextArrow(rainbow);</span>
+<span class="fc" id="L103">		final String colorString = arg.get(&quot;COLOR&quot;, 0);</span>
+<span class="fc bfc" id="L104" title="All 2 branches covered.">		if (colorString != null) {</span>
+<span class="fc" id="L105">			final Rainbow rainbow = Rainbow.build(diagram.getSkinParam(), colorString,</span>
+<span class="fc" id="L106">					diagram.getSkinParam().colorArrowSeparationSpace());</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">			if (rainbow == null)</span>
+<span class="fc" id="L108">				return CommandExecutionResult.badColor();</span>
+<span class="fc" id="L109">			diagram.setColorNextArrow(rainbow);</span>
 		}
-<span class="fc" id="L110">		final String label = arg.get(&quot;LABEL&quot;, 0);</span>
-<span class="pc bpc" id="L111" title="1 of 4 branches missed.">		if (label != null &amp;&amp; label.length() &gt; 0)</span>
-<span class="fc" id="L112">			diagram.setLabelNextArrow(Display.getWithNewlines(diagram.getPragma(), label));</span>
+<span class="fc" id="L111">		final String label = arg.get(&quot;LABEL&quot;, 0);</span>
+<span class="pc bpc" id="L112" title="1 of 4 branches missed.">		if (label != null &amp;&amp; label.length() &gt; 0)</span>
+<span class="fc" id="L113">			diagram.setLabelNextArrow(Display.getWithNewlines(diagram.getPragma(), label));</span>
 
-<span class="fc" id="L114">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L115">		return CommandExecutionResult.ok();</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L119">		return FIRST_TOKENS;</span>
+<span class="fc" id="L120">		return FIRST_TOKENS;</span>
 	}
 
 }

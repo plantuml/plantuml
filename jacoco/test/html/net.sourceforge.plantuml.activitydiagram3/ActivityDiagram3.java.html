@@ -50,7 +50,6 @@ import net.sourceforge.plantuml.decoration.Rainbow;
 import net.sourceforge.plantuml.decoration.symbol.USymbol;
 import net.sourceforge.plantuml.klimt.color.Colors;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.compress.CompressionMode;
 import net.sourceforge.plantuml.klimt.compress.CompressionXorYBuilder;
 import net.sourceforge.plantuml.klimt.creole.Display;
@@ -67,51 +66,52 @@ public class ActivityDiagram3 extends TitledDiagram {
 
 	private static final String ERROR_CANNOT_FIND_IF = &quot;Cannot find if&quot;;
 
-<span class="fc" id="L70">	enum SwimlaneStrategy {</span>
-<span class="fc" id="L71">		SWIMLANE_FORBIDDEN, SWIMLANE_ALLOWED;</span>
+<span class="fc" id="L69">	enum SwimlaneStrategy {</span>
+<span class="fc" id="L70">		SWIMLANE_FORBIDDEN, SWIMLANE_ALLOWED;</span>
 	}
 
 	private SwimlaneStrategy swimlaneStrategy;
 
-<span class="fc" id="L76">	private final Swimlanes swimlanes = new Swimlanes(getSkinParam(), getPragma());</span>
+<span class="fc" id="L75">	private final Swimlanes swimlanes = new Swimlanes(getSkinParam(), getPragma());</span>
 
 	public ActivityDiagram3(UmlSource source, Previous previous, PreprocessingArtifact preprocessing) {
-<span class="fc" id="L79">		super(source, DiagramType.ACTIVITY, previous, preprocessing);</span>
-<span class="fc" id="L80">	}</span>
+<span class="fc" id="L78">		super(source, DiagramType.ACTIVITY, previous, preprocessing);</span>
+<span class="fc" id="L79">	}</span>
 
 	private void manageSwimlaneStrategy() {
-<span class="fc bfc" id="L83" title="All 2 branches covered.">		if (swimlaneStrategy == null)</span>
-<span class="fc" id="L84">			swimlaneStrategy = SwimlaneStrategy.SWIMLANE_FORBIDDEN;</span>
+<span class="fc bfc" id="L82" title="All 2 branches covered.">		if (swimlaneStrategy == null)</span>
+<span class="fc" id="L83">			swimlaneStrategy = SwimlaneStrategy.SWIMLANE_FORBIDDEN;</span>
 
-<span class="fc" id="L86">	}</span>
+<span class="fc" id="L85">	}</span>
 
 	public CommandExecutionResult swimlane(String name, HColor color, Display label) {
-<span class="fc bfc" id="L89" title="All 2 branches covered.">		if (swimlaneStrategy == null)</span>
-<span class="fc" id="L90">			swimlaneStrategy = SwimlaneStrategy.SWIMLANE_ALLOWED;</span>
+<span class="fc bfc" id="L88" title="All 2 branches covered.">		if (swimlaneStrategy == null)</span>
+<span class="fc" id="L89">			swimlaneStrategy = SwimlaneStrategy.SWIMLANE_ALLOWED;</span>
 
-<span class="pc bpc" id="L92" title="1 of 2 branches missed.">		if (swimlaneStrategy == SwimlaneStrategy.SWIMLANE_FORBIDDEN)</span>
-<span class="nc" id="L93">			return CommandExecutionResult.error(&quot;This swimlane must be defined at the start of the diagram.&quot;);</span>
+<span class="pc bpc" id="L91" title="1 of 2 branches missed.">		if (swimlaneStrategy == SwimlaneStrategy.SWIMLANE_FORBIDDEN)</span>
+<span class="nc" id="L92">			return CommandExecutionResult.error(&quot;This swimlane must be defined at the start of the diagram.&quot;);</span>
 
-<span class="fc" id="L95">		swimlanes.swimlane(name, color, label);</span>
-<span class="fc" id="L96">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L94">		swimlanes.swimlane(name, color, label);</span>
+<span class="fc" id="L95">		return CommandExecutionResult.ok();</span>
 	}
 
 	private void setCurrent(Instruction ins) {
-<span class="fc" id="L100">		swimlanes.setCurrent(ins);</span>
-<span class="fc" id="L101">	}</span>
+<span class="fc" id="L99">		swimlanes.setCurrent(ins);</span>
+<span class="fc" id="L100">	}</span>
 
 	private Instruction current() {
-<span class="fc" id="L104">		return swimlanes.getCurrent();</span>
+<span class="fc" id="L103">		return swimlanes.getCurrent();</span>
 	}
 
 	private LinkRendering nextLinkRenderer() {
-<span class="fc" id="L108">		return swimlanes.nextLinkRenderer();</span>
+<span class="fc" id="L107">		return swimlanes.nextLinkRenderer();</span>
 	}
 
-	public CommandExecutionResult addActivity(Display activity, BoxStyle boxStyle, Url url, Stereogroup stereogroup)
-			throws NoSuchColorException {
+	public CommandExecutionResult addActivity(Display activity, BoxStyle boxStyle, Url url, Stereogroup stereogroup) {
 
-<span class="fc" id="L114">		final Colors colors = stereogroup.getInnerColors(getSkinParam().getIHtmlColorSet());</span>
+<span class="fc" id="L112">		final Colors colors = stereogroup.getInnerColors(getSkinParam().getIHtmlColorSet());</span>
+<span class="fc bfc" id="L113" title="All 2 branches covered.">		if (colors == null)</span>
+<span class="fc" id="L114">			return CommandExecutionResult.badColor();</span>
 
 <span class="fc" id="L116">		manageSwimlaneStrategy();</span>
 <span class="fc" id="L117">		final InstructionSimple ins = new InstructionSimple(activity, nextLinkRenderer(),</span>

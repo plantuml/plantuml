@@ -65,7 +65,6 @@ import net.sourceforge.plantuml.klimt.color.Colors;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
 import net.sourceforge.plantuml.klimt.color.HColors;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.CreoleMode;
 import net.sourceforge.plantuml.klimt.creole.Parser;
 import net.sourceforge.plantuml.klimt.creole.SheetBuilder;
@@ -110,7 +109,7 @@ import net.sourceforge.plantuml.utils.MyCollections;
 public class SkinParam implements ISkinParam {
 
 	public static boolean isDark(ISkinParam skinParam) {
-<span class="fc" id="L113">		return &quot;dark&quot;.equalsIgnoreCase(skinParam.getValue(&quot;mode&quot;));</span>
+<span class="fc" id="L112">		return &quot;dark&quot;.equalsIgnoreCase(skinParam.getValue(&quot;mode&quot;));</span>
 	}
 
 	// TODO not clear whether SkinParam or ImageBuilder is responsible for defaults
@@ -119,60 +118,60 @@ public class SkinParam implements ISkinParam {
 	public static final String DEFAULT_SKIN = &quot;plantuml.skin&quot;;
 
 	// private String skin = &quot;debug.skin&quot;;
-<span class="fc" id="L122">	private String skin = DEFAULT_SKIN;</span>
+<span class="fc" id="L121">	private String skin = DEFAULT_SKIN;</span>
 	private StyleBuilder styleBuilder;
 	private final Pragma pragma;
 	private final PathSystem pathSystem;
 	private final ConfigurationStore&lt;OptionKey&gt; option;
 	final private Map&lt;String, String&gt; md5map;
 
-<span class="fc" id="L129">	private static final Pattern DIGITS = Pattern.compile(&quot;\\d+&quot;);</span>
-<span class="fc" id="L130">	private static final Pattern DIGITS_DOT = Pattern.compile(&quot;[\\d.]+&quot;);</span>
-<span class="fc" id="L131">	private static final Pattern INT_OR_DECIMAL = Pattern.compile(&quot;\\d+(\\.\\d+)?&quot;);</span>
+<span class="fc" id="L128">	private static final Pattern DIGITS = Pattern.compile(&quot;\\d+&quot;);</span>
+<span class="fc" id="L129">	private static final Pattern DIGITS_DOT = Pattern.compile(&quot;[\\d.]+&quot;);</span>
+<span class="fc" id="L130">	private static final Pattern INT_OR_DECIMAL = Pattern.compile(&quot;\\d+(\\.\\d+)?&quot;);</span>
 
 	private static boolean isDigits(String s) {
-<span class="pc bpc" id="L134" title="1 of 4 branches missed.">		return s != null &amp;&amp; DIGITS.matcher(s).matches();</span>
+<span class="pc bpc" id="L133" title="1 of 4 branches missed.">		return s != null &amp;&amp; DIGITS.matcher(s).matches();</span>
 	}
 
 	private static boolean isDigitsOrDot(String s) {
-<span class="pc bpc" id="L138" title="1 of 4 branches missed.">		return s != null &amp;&amp; DIGITS_DOT.matcher(s).matches();</span>
+<span class="pc bpc" id="L137" title="1 of 4 branches missed.">		return s != null &amp;&amp; DIGITS_DOT.matcher(s).matches();</span>
 	}
 
 	private static boolean isIntOrDecimal(String s) {
-<span class="pc bpc" id="L142" title="1 of 4 branches missed.">		return s != null &amp;&amp; INT_OR_DECIMAL.matcher(s).matches();</span>
+<span class="pc bpc" id="L141" title="1 of 4 branches missed.">		return s != null &amp;&amp; INT_OR_DECIMAL.matcher(s).matches();</span>
 	}
 
 	private SkinParam(PathSystem pathSystem, DiagramType type, Pragma pragma, ConfigurationStore&lt;OptionKey&gt; option,
-<span class="fc" id="L146">			Map&lt;String, String&gt; md5map) {</span>
-<span class="fc" id="L147">		this.type = type;</span>
-<span class="fc" id="L148">		this.pragma = pragma;</span>
-<span class="fc" id="L149">		this.option = option;</span>
-<span class="fc" id="L150">		this.pathSystem = pathSystem;</span>
-<span class="fc" id="L151">		this.md5map = md5map;</span>
-<span class="fc" id="L152">	}</span>
+<span class="fc" id="L145">			Map&lt;String, String&gt; md5map) {</span>
+<span class="fc" id="L146">		this.type = type;</span>
+<span class="fc" id="L147">		this.pragma = pragma;</span>
+<span class="fc" id="L148">		this.option = option;</span>
+<span class="fc" id="L149">		this.pathSystem = pathSystem;</span>
+<span class="fc" id="L150">		this.md5map = md5map;</span>
+<span class="fc" id="L151">	}</span>
 
 	@Override
 	public StyleBuilder getCurrentStyleBuilder() {
-<span class="fc bfc" id="L156" title="All 2 branches covered.">		if (styleBuilder == null)</span>
-<span class="fc" id="L157">			this.styleBuilder = getCurrentStyleBuilderInternal();</span>
+<span class="fc bfc" id="L155" title="All 2 branches covered.">		if (styleBuilder == null)</span>
+<span class="fc" id="L156">			this.styleBuilder = getCurrentStyleBuilderInternal();</span>
 
-<span class="fc" id="L159">		return styleBuilder;</span>
+<span class="fc" id="L158">		return styleBuilder;</span>
 	}
 
 	@Override
 	public void muteStyle(Collection&lt;Style&gt; modifiedStyles) {
-<span class="fc" id="L164">		styleBuilder = getCurrentStyleBuilder().muteStyle(modifiedStyles);</span>
-<span class="fc" id="L165">	}</span>
+<span class="fc" id="L163">		styleBuilder = getCurrentStyleBuilder().muteStyle(modifiedStyles);</span>
+<span class="fc" id="L164">	}</span>
 
 	@Override
 	public String getDefaultSkin() {
-<span class="fc" id="L169">		return skin;</span>
+<span class="fc" id="L168">		return skin;</span>
 	}
 
 	@Override
 	public void setDefaultSkin(String newSkin) {
-<span class="fc" id="L174">		this.skin = newSkin;</span>
-<span class="fc" id="L175">	}</span>
+<span class="fc" id="L173">		this.skin = newSkin;</span>
+<span class="fc" id="L174">	}</span>
 
 	// This must never return null: many callers use the result without any check,
 	// so
@@ -180,87 +179,87 @@ public class SkinParam implements ISkinParam {
 	// NullPointerException.
 	private StyleBuilder getCurrentStyleBuilderInternal() {
 		try {
-<span class="fc" id="L183">			return StyleLoader.loadSkin(this.getDefaultSkin());</span>
-<span class="nc" id="L184">		} catch (IOException | StyleParsingException | NoStyleAvailableException e) {</span>
-<span class="nc" id="L185">			Logme.error(e);</span>
+<span class="fc" id="L182">			return StyleLoader.loadSkin(this.getDefaultSkin());</span>
+<span class="nc" id="L183">		} catch (IOException | StyleParsingException | NoStyleAvailableException e) {</span>
+<span class="nc" id="L184">			Logme.error(e);</span>
 		}
 		// The requested skin is unusable: fall back on the default one rather than
 		// rendering with no style at all.
 		try {
-<span class="nc" id="L190">			return StyleLoader.loadSkin(DEFAULT_SKIN);</span>
-<span class="nc" id="L191">		} catch (IOException | StyleParsingException e) {</span>
-<span class="nc" id="L192">			throw new IllegalStateException(&quot;Cannot load &quot; + DEFAULT_SKIN, e);</span>
+<span class="nc" id="L189">			return StyleLoader.loadSkin(DEFAULT_SKIN);</span>
+<span class="nc" id="L190">		} catch (IOException | StyleParsingException e) {</span>
+<span class="nc" id="L191">			throw new IllegalStateException(&quot;Cannot load &quot; + DEFAULT_SKIN, e);</span>
 		}
 	}
 
 	public static int zeroMargin(int defaultValue) {
-<span class="nc" id="L197">		return defaultValue;</span>
+<span class="nc" id="L196">		return defaultValue;</span>
 	}
 
 	private static final String stereoPatternString = &quot;\\&lt;\\&lt;(.*?)\\&gt;\\&gt;&quot;;
-<span class="fc" id="L201">	private static final Pattern2 stereoPattern = Pattern2.cmpile(stereoPatternString);</span>
+<span class="fc" id="L200">	private static final Pattern2 stereoPattern = Pattern2.cmpile(stereoPatternString);</span>
 
-<span class="fc" id="L203">	private final Map&lt;String, String&gt; params = new HashMap&lt;String, String&gt;();</span>
-<span class="fc" id="L204">	private final Map&lt;String, String&gt; paramsPendingForStyleMigration = new LinkedHashMap&lt;String, String&gt;();</span>
-<span class="fc" id="L205">	private final Map&lt;String, String&gt; svgCharSizes = new HashMap&lt;String, String&gt;();</span>
-<span class="fc" id="L206">	private Rankdir rankdir = Rankdir.TOP_TO_BOTTOM;</span>
+<span class="fc" id="L202">	private final Map&lt;String, String&gt; params = new HashMap&lt;String, String&gt;();</span>
+<span class="fc" id="L203">	private final Map&lt;String, String&gt; paramsPendingForStyleMigration = new LinkedHashMap&lt;String, String&gt;();</span>
+<span class="fc" id="L204">	private final Map&lt;String, String&gt; svgCharSizes = new HashMap&lt;String, String&gt;();</span>
+<span class="fc" id="L205">	private Rankdir rankdir = Rankdir.TOP_TO_BOTTOM;</span>
 	private final DiagramType type;
 	private boolean useVizJs;
 
 	@Override
 	public void copyAllFrom(Map&lt;String, String&gt; other) {
-<span class="nc" id="L212">		this.params.putAll(other);</span>
-<span class="nc" id="L213">	}</span>
+<span class="nc" id="L211">		this.params.putAll(other);</span>
+<span class="nc" id="L212">	}</span>
 
 	public void copyAllFrom(Previous previous) {
-<span class="fc" id="L216">		this.params.putAll(previous.values());</span>
+<span class="fc" id="L215">		this.params.putAll(previous.values());</span>
 
-<span class="fc" id="L218">	}</span>
+<span class="fc" id="L217">	}</span>
 
 	@Override
 	public Map&lt;String, String&gt; values() {
-<span class="fc" id="L222">		return MyCollections.unmodifiableMap(params);</span>
+<span class="fc" id="L221">		return MyCollections.unmodifiableMap(params);</span>
 	}
 
 	public void setParam(String key, String value) {
-<span class="fc bfc" id="L226" title="All 2 branches covered.">		for (String key2 : cleanForKey(key)) {</span>
-<span class="fc" id="L227">			params.put(key2, StringUtils.trin(value));</span>
-<span class="fc" id="L228">			applyPendingStyleMigration();</span>
-<span class="fc" id="L229">			final FromSkinparamToStyle converter = new FromSkinparamToStyle(key2);</span>
-<span class="fc" id="L230">			converter.convertNow(value, getCurrentStyleBuilder());</span>
-<span class="fc" id="L231">			muteStyle(converter.getStyles());</span>
-<span class="fc" id="L232">		}</span>
-<span class="fc bfc" id="L233" title="All 4 branches covered.">		if (&quot;style&quot;.equalsIgnoreCase(key) &amp;&amp; &quot;strictuml&quot;.equalsIgnoreCase(value)) {</span>
+<span class="fc bfc" id="L225" title="All 2 branches covered.">		for (String key2 : cleanForKey(key)) {</span>
+<span class="fc" id="L226">			params.put(key2, StringUtils.trin(value));</span>
+<span class="fc" id="L227">			applyPendingStyleMigration();</span>
+<span class="fc" id="L228">			final FromSkinparamToStyle converter = new FromSkinparamToStyle(key2);</span>
+<span class="fc" id="L229">			converter.convertNow(value, getCurrentStyleBuilder());</span>
+<span class="fc" id="L230">			muteStyle(converter.getStyles());</span>
+<span class="fc" id="L231">		}</span>
+<span class="fc bfc" id="L232" title="All 4 branches covered.">		if (&quot;style&quot;.equalsIgnoreCase(key) &amp;&amp; &quot;strictuml&quot;.equalsIgnoreCase(value)) {</span>
 			final InputStream internalIs;
-<span class="pc bpc" id="L235" title="1 of 2 branches missed.">			if (TeaVM.isTeaVM())</span>
-<span class="nc" id="L236">				internalIs = EmbeddedResources.openStrictSkin();</span>
+<span class="pc bpc" id="L234" title="1 of 2 branches missed.">			if (TeaVM.isTeaVM())</span>
+<span class="nc" id="L235">				internalIs = EmbeddedResources.openStrictSkin();</span>
 			else
-<span class="fc" id="L238">				internalIs = StyleLoader.class.getResourceAsStream(&quot;/skin/strictuml.skin&quot;);</span>
-<span class="fc" id="L239">			final StyleBuilder styleBuilder = this.getCurrentStyleBuilder();</span>
+<span class="fc" id="L237">				internalIs = StyleLoader.class.getResourceAsStream(&quot;/skin/strictuml.skin&quot;);</span>
+<span class="fc" id="L238">			final StyleBuilder styleBuilder = this.getCurrentStyleBuilder();</span>
 			try {
-<span class="fc" id="L241">				final BlocLines lines = BlocLines.load(internalIs, null);</span>
-<span class="fc" id="L242">				this.muteStyle(StyleLoader.parseStyleText(lines, styleBuilder));</span>
+<span class="fc" id="L240">				final BlocLines lines = BlocLines.load(internalIs, null);</span>
+<span class="fc" id="L241">				this.muteStyle(StyleLoader.parseStyleText(lines, styleBuilder));</span>
 
-<span class="nc" id="L244">			} catch (StyleParsingException e) {</span>
-<span class="nc" id="L245">				Logme.error(e);</span>
-<span class="nc" id="L246">			} catch (IOException e) {</span>
-<span class="nc" id="L247">				Logme.error(e);</span>
-<span class="pc" id="L248">			}</span>
+<span class="nc" id="L243">			} catch (StyleParsingException e) {</span>
+<span class="nc" id="L244">				Logme.error(e);</span>
+<span class="nc" id="L245">			} catch (IOException e) {</span>
+<span class="nc" id="L246">				Logme.error(e);</span>
+<span class="pc" id="L247">			}</span>
 		}
-<span class="fc" id="L250">	}</span>
+<span class="fc" id="L249">	}</span>
 
 	public void applyPendingStyleMigration() {
-<span class="pc bpc" id="L253" title="1 of 2 branches missed.">		for (Entry&lt;String, String&gt; ent : paramsPendingForStyleMigration.entrySet()) {</span>
-<span class="nc" id="L254">			final FromSkinparamToStyle converter = new FromSkinparamToStyle(ent.getKey());</span>
-<span class="nc" id="L255">			converter.convertNow(ent.getValue(), getCurrentStyleBuilder());</span>
-<span class="nc" id="L256">			muteStyle(converter.getStyles());</span>
-<span class="nc" id="L257">		}</span>
-<span class="fc" id="L258">		paramsPendingForStyleMigration.clear();</span>
-<span class="fc" id="L259">	}</span>
+<span class="pc bpc" id="L252" title="1 of 2 branches missed.">		for (Entry&lt;String, String&gt; ent : paramsPendingForStyleMigration.entrySet()) {</span>
+<span class="nc" id="L253">			final FromSkinparamToStyle converter = new FromSkinparamToStyle(ent.getKey());</span>
+<span class="nc" id="L254">			converter.convertNow(ent.getValue(), getCurrentStyleBuilder());</span>
+<span class="nc" id="L255">			muteStyle(converter.getStyles());</span>
+<span class="nc" id="L256">		}</span>
+<span class="fc" id="L257">		paramsPendingForStyleMigration.clear();</span>
+<span class="fc" id="L258">	}</span>
 
 	public static SkinParam create(Map&lt;String, String&gt; md5map, PathSystem pathSystem, DiagramType type, Pragma pragma,
 			ConfigurationStore&lt;OptionKey&gt; option) {
-<span class="fc" id="L263">		return new SkinParam(pathSystem, type, pragma, option, md5map);</span>
+<span class="fc" id="L262">		return new SkinParam(pathSystem, type, pragma, option, md5map);</span>
 	}
 
 	// cleanForKeySlow() is a pure function of the key, so its results are shared by
@@ -270,185 +269,185 @@ public class SkinParam implements ISkinParam {
 	// entries once full would stay stuck on the first keys it saw, in a long-running
 	// server.
 	private static final int CACHE_CLEAN_FOR_KEY_MAX = 2000;
-<span class="fc" id="L273">	private static final Map&lt;String, List&lt;String&gt;&gt; cacheCleanForKey = new LinkedHashMap&lt;String, List&lt;String&gt;&gt;(</span>
-<span class="fc" id="L274">			CACHE_CLEAN_FOR_KEY_MAX, 0.75f, true) {</span>
+<span class="fc" id="L272">	private static final Map&lt;String, List&lt;String&gt;&gt; cacheCleanForKey = new LinkedHashMap&lt;String, List&lt;String&gt;&gt;(</span>
+<span class="fc" id="L273">			CACHE_CLEAN_FOR_KEY_MAX, 0.75f, true) {</span>
 		@Override
 		protected boolean removeEldestEntry(Map.Entry&lt;String, List&lt;String&gt;&gt; eldest) {
-<span class="fc bfc" id="L277" title="All 2 branches covered.">			return size() &gt; CACHE_CLEAN_FOR_KEY_MAX;</span>
+<span class="fc bfc" id="L276" title="All 2 branches covered.">			return size() &gt; CACHE_CLEAN_FOR_KEY_MAX;</span>
 		}
 	};
 
 	List&lt;String&gt; cleanForKey(String key) {
-<span class="pc bpc" id="L282" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
-<span class="nc" id="L283">			return cleanForKeyUnlocked(key);</span>
+<span class="pc bpc" id="L281" title="1 of 2 branches missed.">		if (TeaVM.isC())</span>
+<span class="nc" id="L282">			return cleanForKeyUnlocked(key);</span>
 
-<span class="fc" id="L285">		synchronized (cacheCleanForKey) {</span>
-<span class="fc" id="L286">			return cleanForKeyUnlocked(key);</span>
+<span class="fc" id="L284">		synchronized (cacheCleanForKey) {</span>
+<span class="fc" id="L285">			return cleanForKeyUnlocked(key);</span>
 		}
 	}
 
 	private List&lt;String&gt; cleanForKeyUnlocked(String key) {
-<span class="fc" id="L291">		List&lt;String&gt; result = cacheCleanForKey.get(key);</span>
-<span class="fc bfc" id="L292" title="All 2 branches covered.">		if (result == null) {</span>
-<span class="fc" id="L293">			result = cleanForKeySlow(key);</span>
-<span class="fc" id="L294">			cacheCleanForKey.put(key, result);</span>
+<span class="fc" id="L290">		List&lt;String&gt; result = cacheCleanForKey.get(key);</span>
+<span class="fc bfc" id="L291" title="All 2 branches covered.">		if (result == null) {</span>
+<span class="fc" id="L292">			result = cleanForKeySlow(key);</span>
+<span class="fc" id="L293">			cacheCleanForKey.put(key, result);</span>
 		}
-<span class="fc" id="L296">		return result;</span>
+<span class="fc" id="L295">		return result;</span>
 	}
 
-<span class="fc" id="L299">	private static final Pattern patternCleanUnderscoreDot = Pattern.compile(&quot;_|\\.&quot;);</span>
-<span class="fc" id="L300">	private static final Pattern patternCleanSequence = Pattern.compile(&quot;sequence(participant|actor)&quot;);</span>
-<span class="fc" id="L301">	private static final Pattern patternCleanArrow = Pattern</span>
-<span class="fc" id="L302">			.compile(&quot;(activity|class|component|object|sequence|state|usecase)arrow&quot;);</span>
-<span class="fc" id="L303">	private static final Pattern patternCleanAlign = Pattern.compile(&quot;align$&quot;);</span>
+<span class="fc" id="L298">	private static final Pattern patternCleanUnderscoreDot = Pattern.compile(&quot;_|\\.&quot;);</span>
+<span class="fc" id="L299">	private static final Pattern patternCleanSequence = Pattern.compile(&quot;sequence(participant|actor)&quot;);</span>
+<span class="fc" id="L300">	private static final Pattern patternCleanArrow = Pattern</span>
+<span class="fc" id="L301">			.compile(&quot;(activity|class|component|object|sequence|state|usecase)arrow&quot;);</span>
+<span class="fc" id="L302">	private static final Pattern patternCleanAlign = Pattern.compile(&quot;align$&quot;);</span>
 
 	List&lt;String&gt; cleanForKeySlow(String key) {
-<span class="fc" id="L306">		key = StringUtils.trin(StringUtils.goLowerCase(key));</span>
-<span class="fc" id="L307">		key = patternCleanUnderscoreDot.matcher(key).replaceAll(&quot;&quot;);</span>
-<span class="fc" id="L308">		key = patternCleanSequence.matcher(key).replaceAll(&quot;$1&quot;);</span>
-<span class="fc" id="L309">		key = patternCleanArrow.matcher(key).replaceAll(&quot;arrow&quot;);</span>
-<span class="fc" id="L310">		key = patternCleanAlign.matcher(key).replaceAll(&quot;alignment&quot;);</span>
+<span class="fc" id="L305">		key = StringUtils.trin(StringUtils.goLowerCase(key));</span>
+<span class="fc" id="L306">		key = patternCleanUnderscoreDot.matcher(key).replaceAll(&quot;&quot;);</span>
+<span class="fc" id="L307">		key = patternCleanSequence.matcher(key).replaceAll(&quot;$1&quot;);</span>
+<span class="fc" id="L308">		key = patternCleanArrow.matcher(key).replaceAll(&quot;arrow&quot;);</span>
+<span class="fc" id="L309">		key = patternCleanAlign.matcher(key).replaceAll(&quot;alignment&quot;);</span>
 
-<span class="fc" id="L312">		final Matcher2 mm = stereoPattern.matcher(key, 0);</span>
-<span class="fc" id="L313">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L314" title="All 2 branches covered.">		while (mm.find()) {</span>
-<span class="fc" id="L315">			final String s = mm.group(1);</span>
-<span class="fc" id="L316">			result.add(key.replaceAll(stereoPatternString, &quot;&quot;) + &quot;&lt;&lt;&quot; + s + &quot;&gt;&gt;&quot;);</span>
-<span class="fc" id="L317">		}</span>
-<span class="fc bfc" id="L318" title="All 2 branches covered.">		if (result.size() == 0)</span>
-<span class="fc" id="L319">			result.add(key);</span>
+<span class="fc" id="L311">		final Matcher2 mm = stereoPattern.matcher(key, 0);</span>
+<span class="fc" id="L312">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L313" title="All 2 branches covered.">		while (mm.find()) {</span>
+<span class="fc" id="L314">			final String s = mm.group(1);</span>
+<span class="fc" id="L315">			result.add(key.replaceAll(stereoPatternString, &quot;&quot;) + &quot;&lt;&lt;&quot; + s + &quot;&gt;&gt;&quot;);</span>
+<span class="fc" id="L316">		}</span>
+<span class="fc bfc" id="L317" title="All 2 branches covered.">		if (result.size() == 0)</span>
+<span class="fc" id="L318">			result.add(key);</span>
 
-<span class="fc" id="L321">		return MyCollections.unmodifiableList(result);</span>
+<span class="fc" id="L320">		return MyCollections.unmodifiableList(result);</span>
 	}
 
 	@Override
 	public HColor getHyperlinkColor() {
-<span class="fc" id="L326">		final HColor result = getHtmlColor(ColorParam.hyperlink, null, false);</span>
-<span class="pc bpc" id="L327" title="1 of 2 branches missed.">		if (result == null)</span>
-<span class="fc" id="L328">			return HColors.BLUE;</span>
+<span class="fc" id="L325">		final HColor result = getHtmlColor(ColorParam.hyperlink, null, false);</span>
+<span class="pc bpc" id="L326" title="1 of 2 branches missed.">		if (result == null)</span>
+<span class="fc" id="L327">			return HColors.BLUE;</span>
 
-<span class="nc" id="L330">		return result;</span>
+<span class="nc" id="L329">		return result;</span>
 	}
 
 	@Override
 	public HColor getBackgroundColor() {
-<span class="fc" id="L335">		final HColor result = getHtmlColor(ColorParam.background, null, false);</span>
-<span class="fc bfc" id="L336" title="All 2 branches covered.">		if (result != null)</span>
-<span class="fc" id="L337">			return result;</span>
+<span class="fc" id="L334">		final HColor result = getHtmlColor(ColorParam.background, null, false);</span>
+<span class="fc bfc" id="L335" title="All 2 branches covered.">		if (result != null)</span>
+<span class="fc" id="L336">			return result;</span>
 
-<span class="fc" id="L339">		final Style style = getCurrentStyleBuilder().getMergedStyle(StyleQueries.DOCUMENT);</span>
-<span class="fc" id="L340">		return style.value(PName.BackGroundColor).asColor(getIHtmlColorSet());</span>
+<span class="fc" id="L338">		final Style style = getCurrentStyleBuilder().getMergedStyle(StyleQueries.DOCUMENT);</span>
+<span class="fc" id="L339">		return style.value(PName.BackGroundColor).asColor(getIHtmlColorSet());</span>
 	}
 
-<span class="fc" id="L343">	private final Map&lt;String, String&gt; cacheKeyValue = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L342">	private final Map&lt;String, String&gt; cacheKeyValue = new HashMap&lt;&gt;();</span>
 
 	@Override
 	public String getValue(String key) {
-<span class="fc bfc" id="L347" title="All 2 branches covered.">		if (cacheKeyValue.containsKey(key))</span>
-<span class="fc" id="L348">			return cacheKeyValue.get(key);</span>
-<span class="fc" id="L349">		applyPendingStyleMigration();</span>
-<span class="fc bfc" id="L350" title="All 2 branches covered.">		for (String key2 : cleanForKey(key)) {</span>
-<span class="fc" id="L351">			final String result = params.get(key2);</span>
-<span class="fc bfc" id="L352" title="All 2 branches covered.">			if (result != null) {</span>
-<span class="fc" id="L353">				cacheKeyValue.put(key, result);</span>
-<span class="fc" id="L354">				return result;</span>
+<span class="fc bfc" id="L346" title="All 2 branches covered.">		if (cacheKeyValue.containsKey(key))</span>
+<span class="fc" id="L347">			return cacheKeyValue.get(key);</span>
+<span class="fc" id="L348">		applyPendingStyleMigration();</span>
+<span class="fc bfc" id="L349" title="All 2 branches covered.">		for (String key2 : cleanForKey(key)) {</span>
+<span class="fc" id="L350">			final String result = params.get(key2);</span>
+<span class="fc bfc" id="L351" title="All 2 branches covered.">			if (result != null) {</span>
+<span class="fc" id="L352">				cacheKeyValue.put(key, result);</span>
+<span class="fc" id="L353">				return result;</span>
 			}
 
-<span class="fc" id="L357">		}</span>
-<span class="fc" id="L358">		cacheKeyValue.put(key, null);</span>
-<span class="fc" id="L359">		return null;</span>
+<span class="fc" id="L356">		}</span>
+<span class="fc" id="L357">		cacheKeyValue.put(key, null);</span>
+<span class="fc" id="L358">		return null;</span>
 	}
 
 	public String getValue(String key, String defaultValue) {
-<span class="fc" id="L363">		final String result = getValue(key);</span>
-<span class="fc bfc" id="L364" title="All 2 branches covered.">		return result == null ? defaultValue : result;</span>
+<span class="fc" id="L362">		final String result = getValue(key);</span>
+<span class="fc bfc" id="L363" title="All 2 branches covered.">		return result == null ? defaultValue : result;</span>
 	}
 
 	private boolean valueIs(String key, String expected) {
-<span class="fc" id="L368">		return expected.equalsIgnoreCase(getValue(key));</span>
+<span class="fc" id="L367">		return expected.equalsIgnoreCase(getValue(key));</span>
 	}
 
 	private boolean isTrue(String key) {
-<span class="fc" id="L372">		return valueIs(key, &quot;true&quot;);</span>
+<span class="fc" id="L371">		return valueIs(key, &quot;true&quot;);</span>
 	}
 
 	static String humanName(String key) {
-<span class="fc" id="L376">		final StringBuilder sb = new StringBuilder();</span>
-<span class="fc" id="L377">		boolean upper = true;</span>
-<span class="fc bfc" id="L378" title="All 2 branches covered.">		for (int i = 0; i &lt; key.length(); i++) {</span>
-<span class="fc" id="L379">			final char c = key.charAt(i);</span>
-<span class="fc bfc" id="L380" title="All 2 branches covered.">			if (c == '_') {</span>
-<span class="fc" id="L381">				upper = true;</span>
+<span class="fc" id="L375">		final StringBuilder sb = new StringBuilder();</span>
+<span class="fc" id="L376">		boolean upper = true;</span>
+<span class="fc bfc" id="L377" title="All 2 branches covered.">		for (int i = 0; i &lt; key.length(); i++) {</span>
+<span class="fc" id="L378">			final char c = key.charAt(i);</span>
+<span class="fc bfc" id="L379" title="All 2 branches covered.">			if (c == '_') {</span>
+<span class="fc" id="L380">				upper = true;</span>
 			} else {
-<span class="fc bfc" id="L383" title="All 2 branches covered.">				sb.append(upper ? StringUtils.goUpperCase(c) : StringUtils.goLowerCase(c));</span>
-<span class="fc" id="L384">				upper = false;</span>
+<span class="fc bfc" id="L382" title="All 2 branches covered.">				sb.append(upper ? StringUtils.goUpperCase(c) : StringUtils.goLowerCase(c));</span>
+<span class="fc" id="L383">				upper = false;</span>
 			}
 		}
-<span class="fc" id="L387">		return sb.toString();</span>
+<span class="fc" id="L386">		return sb.toString();</span>
 	}
 
 	@Override
 	public HColor getHtmlColor(ColorParam param, Stereotype stereotype, boolean clickable) {
-<span class="pc bpc" id="L392" title="1 of 2 branches missed.">		if (stereotype != null) {</span>
-<span class="nc" id="L393">			checkStereotype(stereotype);</span>
-<span class="nc bnc" id="L394" title="All 2 branches missed.">			for (String s : stereotype.getMultipleLabels()) {</span>
-<span class="nc" id="L395">				final String value2 = getValue(param.name() + &quot;color&quot; + &quot;&lt;&lt;&quot; + s + &quot;&gt;&gt;&quot;);</span>
-<span class="nc bnc" id="L396" title="All 4 branches missed.">				if (value2 != null &amp;&amp; getIHtmlColorSet().getColorOrWhite(value2) != null)</span>
-<span class="nc" id="L397">					return getIHtmlColorSet().getColorOrWhite(value2);</span>
+<span class="pc bpc" id="L391" title="1 of 2 branches missed.">		if (stereotype != null) {</span>
+<span class="nc" id="L392">			checkStereotype(stereotype);</span>
+<span class="nc bnc" id="L393" title="All 2 branches missed.">			for (String s : stereotype.getMultipleLabels()) {</span>
+<span class="nc" id="L394">				final String value2 = getValue(param.name() + &quot;color&quot; + &quot;&lt;&lt;&quot; + s + &quot;&gt;&gt;&quot;);</span>
+<span class="nc bnc" id="L395" title="All 4 branches missed.">				if (value2 != null &amp;&amp; getIHtmlColorSet().getColorOrWhite(value2) != null)</span>
+<span class="nc" id="L396">					return getIHtmlColorSet().getColorOrWhite(value2);</span>
 
-<span class="nc" id="L399">			}</span>
+<span class="nc" id="L398">			}</span>
 		}
-<span class="fc" id="L401">		final String value = getValue(getParamName(param, clickable));</span>
-<span class="fc bfc" id="L402" title="All 2 branches covered.">		if (value == null)</span>
-<span class="fc" id="L403">			return null;</span>
+<span class="fc" id="L400">		final String value = getValue(getParamName(param, clickable));</span>
+<span class="fc bfc" id="L401" title="All 2 branches covered.">		if (value == null)</span>
+<span class="fc" id="L402">			return null;</span>
 
-<span class="pc bpc" id="L405" title="3 of 4 branches missed.">		if ((param == ColorParam.background || param == ColorParam.arrowHead)</span>
-<span class="pc bpc" id="L406" title="3 of 4 branches missed.">				&amp;&amp; (value.equalsIgnoreCase(&quot;transparent&quot;) || value.equalsIgnoreCase(&quot;none&quot;)))</span>
-<span class="fc" id="L407">			return HColors.transparent();</span>
+<span class="pc bpc" id="L404" title="3 of 4 branches missed.">		if ((param == ColorParam.background || param == ColorParam.arrowHead)</span>
+<span class="pc bpc" id="L405" title="3 of 4 branches missed.">				&amp;&amp; (value.equalsIgnoreCase(&quot;transparent&quot;) || value.equalsIgnoreCase(&quot;none&quot;)))</span>
+<span class="fc" id="L406">			return HColors.transparent();</span>
 
-<span class="nc bnc" id="L409" title="All 2 branches missed.">		if (param == ColorParam.background)</span>
-<span class="nc" id="L410">			return getIHtmlColorSet().getColorOrWhite(value);</span>
+<span class="nc bnc" id="L408" title="All 2 branches missed.">		if (param == ColorParam.background)</span>
+<span class="nc" id="L409">			return getIHtmlColorSet().getColorOrWhite(value);</span>
 
-<span class="nc bnc" id="L412" title="All 2 branches missed.">		if (TeaVM.a())</span>
-<span class="nc bnc" id="L413" title="All 2 branches missed.">			assert param != ColorParam.background;</span>
+<span class="nc bnc" id="L411" title="All 2 branches missed.">		if (TeaVM.a())</span>
+<span class="nc bnc" id="L412" title="All 2 branches missed.">			assert param != ColorParam.background;</span>
 
-<span class="nc" id="L415">		return getIHtmlColorSet().getColorOrWhite(value);</span>
+<span class="nc" id="L414">		return getIHtmlColorSet().getColorOrWhite(value);</span>
 	}
 
 	@Override
 	public char getCircledCharacter(Stereotype stereotype) {
-<span class="fc" id="L420">		final String value2 = getValue(</span>
-<span class="fc" id="L421">				&quot;spotchar&quot; + Objects.requireNonNull(stereotype).getLabel(Guillemet.DOUBLE_COMPARATOR));</span>
-<span class="pc bpc" id="L422" title="3 of 4 branches missed.">		if (value2 != null &amp;&amp; value2.length() &gt; 0)</span>
-<span class="nc" id="L423">			return value2.charAt(0);</span>
+<span class="fc" id="L419">		final String value2 = getValue(</span>
+<span class="fc" id="L420">				&quot;spotchar&quot; + Objects.requireNonNull(stereotype).getLabel(Guillemet.DOUBLE_COMPARATOR));</span>
+<span class="pc bpc" id="L421" title="3 of 4 branches missed.">		if (value2 != null &amp;&amp; value2.length() &gt; 0)</span>
+<span class="nc" id="L422">			return value2.charAt(0);</span>
 
-<span class="fc" id="L425">		return 0;</span>
+<span class="fc" id="L424">		return 0;</span>
 	}
 
 	@Override
-	public Colors getColors(ColorParam param, Stereotype stereotype) throws NoSuchColorException {
-<span class="pc bpc" id="L430" title="1 of 2 branches missed.">		if (stereotype != null) {</span>
-<span class="fc" id="L431">			checkStereotype(stereotype);</span>
-<span class="fc" id="L432">			final String value2 = getValue(param.name() + &quot;color&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR));</span>
-<span class="fc bfc" id="L433" title="All 2 branches covered.">			if (value2 != null)</span>
-<span class="fc" id="L434">				return new Colors(value2, getIHtmlColorSet(), param.getColorType());</span>
+	public Colors getColors(ColorParam param, Stereotype stereotype) {
+<span class="pc bpc" id="L429" title="1 of 2 branches missed.">		if (stereotype != null) {</span>
+<span class="fc" id="L430">			checkStereotype(stereotype);</span>
+<span class="fc" id="L431">			final String value2 = getValue(param.name() + &quot;color&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR));</span>
+<span class="fc bfc" id="L432" title="All 2 branches covered.">			if (value2 != null)</span>
+<span class="fc" id="L433">				return Colors.parse(value2, getIHtmlColorSet(), param.getColorType());</span>
 
 		}
-<span class="fc" id="L437">		final String value = getValue(getParamName(param, false));</span>
-<span class="pc bpc" id="L438" title="1 of 2 branches missed.">		if (value == null)</span>
-<span class="fc" id="L439">			return Colors.empty();</span>
+<span class="fc" id="L436">		final String value = getValue(getParamName(param, false));</span>
+<span class="pc bpc" id="L437" title="1 of 2 branches missed.">		if (value == null)</span>
+<span class="fc" id="L438">			return Colors.empty();</span>
 
-<span class="nc" id="L441">		return new Colors(value, getIHtmlColorSet(), param.getColorType());</span>
+<span class="nc" id="L440">		return Colors.parse(value, getIHtmlColorSet(), param.getColorType());</span>
 	}
 
 	private String getParamName(ColorParam param, boolean clickable) {
-<span class="fc" id="L445">		String n = param.name();</span>
-<span class="pc bpc" id="L446" title="3 of 4 branches missed.">		if (clickable &amp;&amp; n.endsWith(&quot;Background&quot;))</span>
-<span class="nc" id="L447">			n = n.replaceAll(&quot;Background&quot;, &quot;ClickableBackground&quot;);</span>
-<span class="pc bpc" id="L448" title="3 of 4 branches missed.">		else if (clickable &amp;&amp; n.endsWith(&quot;Border&quot;))</span>
-<span class="nc" id="L449">			n = n.replaceAll(&quot;Border&quot;, &quot;ClickableBorder&quot;);</span>
+<span class="fc" id="L444">		String n = param.name();</span>
+<span class="pc bpc" id="L445" title="3 of 4 branches missed.">		if (clickable &amp;&amp; n.endsWith(&quot;Background&quot;))</span>
+<span class="nc" id="L446">			n = n.replaceAll(&quot;Background&quot;, &quot;ClickableBackground&quot;);</span>
+<span class="pc bpc" id="L447" title="3 of 4 branches missed.">		else if (clickable &amp;&amp; n.endsWith(&quot;Border&quot;))</span>
+<span class="nc" id="L448">			n = n.replaceAll(&quot;Border&quot;, &quot;ClickableBorder&quot;);</span>
 
-<span class="fc" id="L451">		return n + &quot;color&quot;;</span>
+<span class="fc" id="L450">		return n + &quot;color&quot;;</span>
 	}
 
 	private void checkStereotype(Stereotype stereotype) {
@@ -456,897 +455,897 @@ public class SkinParam implements ISkinParam {
 		// false) {
 		// throw new IllegalArgumentException();
 		// }
-<span class="fc" id="L459">	}</span>
+<span class="fc" id="L458">	}</span>
 
 	private int getFontSize(Stereotype stereotype, FontParam... param) {
-<span class="pc bpc" id="L462" title="1 of 2 branches missed.">		if (stereotype != null) {</span>
-<span class="nc" id="L463">			checkStereotype(stereotype);</span>
-<span class="nc" id="L464">			final String value2 = getFirstValueNonNullWithSuffix(</span>
-<span class="nc" id="L465">					&quot;fontsize&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR), param);</span>
-<span class="nc bnc" id="L466" title="All 2 branches missed.">			if (isDigits(value2))</span>
-<span class="nc" id="L467">				return Integer.parseInt(value2);</span>
+<span class="pc bpc" id="L461" title="1 of 2 branches missed.">		if (stereotype != null) {</span>
+<span class="nc" id="L462">			checkStereotype(stereotype);</span>
+<span class="nc" id="L463">			final String value2 = getFirstValueNonNullWithSuffix(</span>
+<span class="nc" id="L464">					&quot;fontsize&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR), param);</span>
+<span class="nc bnc" id="L465" title="All 2 branches missed.">			if (isDigits(value2))</span>
+<span class="nc" id="L466">				return Integer.parseInt(value2);</span>
 
 		}
-<span class="fc" id="L470">		String value = getFirstValueNonNullWithSuffix(&quot;fontsize&quot;, param);</span>
-<span class="fc bfc" id="L471" title="All 2 branches covered.">		if (isDigits(value) == false)</span>
-<span class="fc" id="L472">			value = getValue(&quot;defaultfontsize&quot;);</span>
+<span class="fc" id="L469">		String value = getFirstValueNonNullWithSuffix(&quot;fontsize&quot;, param);</span>
+<span class="fc bfc" id="L470" title="All 2 branches covered.">		if (isDigits(value) == false)</span>
+<span class="fc" id="L471">			value = getValue(&quot;defaultfontsize&quot;);</span>
 
-<span class="fc bfc" id="L474" title="All 2 branches covered.">		if (isDigits(value) == false)</span>
-<span class="fc" id="L475">			return param[0].getDefaultSize(this);</span>
+<span class="fc bfc" id="L473" title="All 2 branches covered.">		if (isDigits(value) == false)</span>
+<span class="fc" id="L474">			return param[0].getDefaultSize(this);</span>
 
-<span class="fc" id="L477">		return Integer.parseInt(value);</span>
+<span class="fc" id="L476">		return Integer.parseInt(value);</span>
 	}
 
 	private String getFontFamily(Stereotype stereotype, FontParam... param) {
-<span class="pc bpc" id="L481" title="1 of 2 branches missed.">		if (stereotype != null) {</span>
-<span class="nc" id="L482">			checkStereotype(stereotype);</span>
-<span class="nc" id="L483">			final String value2 = getFirstValueNonNullWithSuffix(</span>
-<span class="nc" id="L484">					&quot;fontname&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR), param);</span>
-<span class="nc bnc" id="L485" title="All 2 branches missed.">			if (value2 != null)</span>
-<span class="nc" id="L486">				return StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(value2);</span>
+<span class="pc bpc" id="L480" title="1 of 2 branches missed.">		if (stereotype != null) {</span>
+<span class="nc" id="L481">			checkStereotype(stereotype);</span>
+<span class="nc" id="L482">			final String value2 = getFirstValueNonNullWithSuffix(</span>
+<span class="nc" id="L483">					&quot;fontname&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR), param);</span>
+<span class="nc bnc" id="L484" title="All 2 branches missed.">			if (value2 != null)</span>
+<span class="nc" id="L485">				return StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(value2);</span>
 
 		}
 		// Times, Helvetica, Courier or Symbol
-<span class="fc" id="L490">		String value = getFirstValueNonNullWithSuffix(&quot;fontname&quot;, param);</span>
-<span class="fc bfc" id="L491" title="All 2 branches covered.">		if (value != null)</span>
-<span class="fc" id="L492">			return StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(value);</span>
+<span class="fc" id="L489">		String value = getFirstValueNonNullWithSuffix(&quot;fontname&quot;, param);</span>
+<span class="fc bfc" id="L490" title="All 2 branches covered.">		if (value != null)</span>
+<span class="fc" id="L491">			return StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(value);</span>
 
-<span class="fc bfc" id="L494" title="All 2 branches covered.">		if (param[0] != FontParam.CIRCLED_CHARACTER) {</span>
-<span class="fc" id="L495">			value = getValue(&quot;defaultfontname&quot;);</span>
-<span class="fc bfc" id="L496" title="All 2 branches covered.">			if (value != null)</span>
-<span class="fc" id="L497">				return StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(value);</span>
+<span class="fc bfc" id="L493" title="All 2 branches covered.">		if (param[0] != FontParam.CIRCLED_CHARACTER) {</span>
+<span class="fc" id="L494">			value = getValue(&quot;defaultfontname&quot;);</span>
+<span class="fc bfc" id="L495" title="All 2 branches covered.">			if (value != null)</span>
+<span class="fc" id="L496">				return StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(value);</span>
 
 		}
-<span class="fc" id="L500">		return param[0].getDefaultFamily();</span>
+<span class="fc" id="L499">		return param[0].getDefaultFamily();</span>
 	}
 
 	@Override
 	public HColor getFontHtmlColor(Stereotype stereotype, FontParam... param) {
-<span class="fc" id="L505">		String value = null;</span>
-<span class="pc bpc" id="L506" title="1 of 2 branches missed.">		if (stereotype != null) {</span>
-<span class="nc" id="L507">			checkStereotype(stereotype);</span>
-<span class="nc" id="L508">			value = getFirstValueNonNullWithSuffix(&quot;fontcolor&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR),</span>
+<span class="fc" id="L504">		String value = null;</span>
+<span class="pc bpc" id="L505" title="1 of 2 branches missed.">		if (stereotype != null) {</span>
+<span class="nc" id="L506">			checkStereotype(stereotype);</span>
+<span class="nc" id="L507">			value = getFirstValueNonNullWithSuffix(&quot;fontcolor&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR),</span>
 					param);
 		}
 
-<span class="pc bpc" id="L512" title="1 of 2 branches missed.">		if (value == null)</span>
-<span class="fc" id="L513">			value = getFirstValueNonNullWithSuffix(&quot;fontcolor&quot;, param);</span>
+<span class="pc bpc" id="L511" title="1 of 2 branches missed.">		if (value == null)</span>
+<span class="fc" id="L512">			value = getFirstValueNonNullWithSuffix(&quot;fontcolor&quot;, param);</span>
 
-<span class="pc bpc" id="L515" title="1 of 2 branches missed.">		if (value == null)</span>
-<span class="fc" id="L516">			value = getValue(&quot;defaultfontcolor&quot;);</span>
+<span class="pc bpc" id="L514" title="1 of 2 branches missed.">		if (value == null)</span>
+<span class="fc" id="L515">			value = getValue(&quot;defaultfontcolor&quot;);</span>
 
-<span class="pc bpc" id="L518" title="1 of 2 branches missed.">		if (value == null)</span>
-<span class="fc" id="L519">			value = param[0].getDefaultColor();</span>
+<span class="pc bpc" id="L517" title="1 of 2 branches missed.">		if (value == null)</span>
+<span class="fc" id="L518">			value = param[0].getDefaultColor();</span>
 
-<span class="pc bpc" id="L521" title="1 of 2 branches missed.">		if (value == null)</span>
-<span class="nc" id="L522">			return null;</span>
+<span class="pc bpc" id="L520" title="1 of 2 branches missed.">		if (value == null)</span>
+<span class="nc" id="L521">			return null;</span>
 
-<span class="fc" id="L524">		return getIHtmlColorSet().getColorOrWhite(value);</span>
+<span class="fc" id="L523">		return getIHtmlColorSet().getColorOrWhite(value);</span>
 	}
 
 	private String getFirstValueNonNullWithSuffix(String suffix, FontParam... param) {
-<span class="fc bfc" id="L528" title="All 2 branches covered.">		for (FontParam p : param) {</span>
-<span class="fc" id="L529">			final String v = getValue(p.name() + suffix);</span>
-<span class="fc bfc" id="L530" title="All 2 branches covered.">			if (v != null)</span>
-<span class="fc" id="L531">				return v;</span>
+<span class="fc bfc" id="L527" title="All 2 branches covered.">		for (FontParam p : param) {</span>
+<span class="fc" id="L528">			final String v = getValue(p.name() + suffix);</span>
+<span class="fc bfc" id="L529" title="All 2 branches covered.">			if (v != null)</span>
+<span class="fc" id="L530">				return v;</span>
 
 		}
-<span class="fc" id="L534">		return null;</span>
+<span class="fc" id="L533">		return null;</span>
 	}
 
 	private UFontFace getFontFace(Stereotype stereotype, boolean inPackageTitle, FontParam... param) {
-<span class="fc" id="L538">		String value = null;</span>
-<span class="pc bpc" id="L539" title="1 of 2 branches missed.">		if (stereotype != null) {</span>
-<span class="nc" id="L540">			checkStereotype(stereotype);</span>
-<span class="nc" id="L541">			value = getFirstValueNonNullWithSuffix(&quot;fontstyle&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR),</span>
+<span class="fc" id="L537">		String value = null;</span>
+<span class="pc bpc" id="L538" title="1 of 2 branches missed.">		if (stereotype != null) {</span>
+<span class="nc" id="L539">			checkStereotype(stereotype);</span>
+<span class="nc" id="L540">			value = getFirstValueNonNullWithSuffix(&quot;fontstyle&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR),</span>
 					param);
 		}
-<span class="pc bpc" id="L544" title="1 of 2 branches missed.">		if (value == null)</span>
-<span class="fc" id="L545">			value = getFirstValueNonNullWithSuffix(&quot;fontstyle&quot;, param);</span>
+<span class="pc bpc" id="L543" title="1 of 2 branches missed.">		if (value == null)</span>
+<span class="fc" id="L544">			value = getFirstValueNonNullWithSuffix(&quot;fontstyle&quot;, param);</span>
 
-<span class="pc bpc" id="L547" title="1 of 2 branches missed.">		if (value == null)</span>
-<span class="fc" id="L548">			value = getValue(&quot;defaultfontstyle&quot;);</span>
+<span class="pc bpc" id="L546" title="1 of 2 branches missed.">		if (value == null)</span>
+<span class="fc" id="L547">			value = getValue(&quot;defaultfontstyle&quot;);</span>
 
-<span class="pc bpc" id="L550" title="1 of 2 branches missed.">		if (value == null)</span>
-<span class="fc" id="L551">			return param[0].getDefaultFontFace(this, inPackageTitle);</span>
+<span class="pc bpc" id="L549" title="1 of 2 branches missed.">		if (value == null)</span>
+<span class="fc" id="L550">			return param[0].getDefaultFontFace(this, inPackageTitle);</span>
 
-<span class="nc" id="L553">		final String lower = StringUtils.goLowerCase(value);</span>
-<span class="nc" id="L554">		final boolean bold = lower.contains(&quot;bold&quot;);</span>
-<span class="nc" id="L555">		final boolean italic = lower.contains(&quot;italic&quot;);</span>
-<span class="nc bnc" id="L556" title="All 4 branches missed.">		if (bold &amp;&amp; italic)</span>
-<span class="nc" id="L557">			return UFontFace.boldItalic();</span>
-<span class="nc bnc" id="L558" title="All 2 branches missed.">		if (bold)</span>
-<span class="nc" id="L559">			return UFontFace.bold();</span>
-<span class="nc bnc" id="L560" title="All 2 branches missed.">		if (italic)</span>
-<span class="nc" id="L561">			return UFontFace.italic();</span>
-<span class="nc" id="L562">		return UFontFace.normal();</span>
+<span class="nc" id="L552">		final String lower = StringUtils.goLowerCase(value);</span>
+<span class="nc" id="L553">		final boolean bold = lower.contains(&quot;bold&quot;);</span>
+<span class="nc" id="L554">		final boolean italic = lower.contains(&quot;italic&quot;);</span>
+<span class="nc bnc" id="L555" title="All 4 branches missed.">		if (bold &amp;&amp; italic)</span>
+<span class="nc" id="L556">			return UFontFace.boldItalic();</span>
+<span class="nc bnc" id="L557" title="All 2 branches missed.">		if (bold)</span>
+<span class="nc" id="L558">			return UFontFace.bold();</span>
+<span class="nc bnc" id="L559" title="All 2 branches missed.">		if (italic)</span>
+<span class="nc" id="L560">			return UFontFace.italic();</span>
+<span class="nc" id="L561">		return UFontFace.normal();</span>
 	}
 
 	@Override
 	public UFont getFont(Stereotype stereotype, boolean inPackageTitle, FontParam... fontParam) {
-<span class="pc bpc" id="L567" title="1 of 2 branches missed.">		if (stereotype != null)</span>
-<span class="nc" id="L568">			checkStereotype(stereotype);</span>
+<span class="pc bpc" id="L566" title="1 of 2 branches missed.">		if (stereotype != null)</span>
+<span class="nc" id="L567">			checkStereotype(stereotype);</span>
 
-<span class="fc" id="L570">		final String fontFamily = getFontFamily(stereotype, fontParam);</span>
-<span class="fc" id="L571">		final UFontFace face = getFontFace(stereotype, inPackageTitle, fontParam);</span>
-<span class="fc" id="L572">		final int fontSize = getFontSize(stereotype, fontParam);</span>
-<span class="fc" id="L573">		return UFontFactory.build(fontFamily, face, fontSize);</span>
+<span class="fc" id="L569">		final String fontFamily = getFontFamily(stereotype, fontParam);</span>
+<span class="fc" id="L570">		final UFontFace face = getFontFace(stereotype, inPackageTitle, fontParam);</span>
+<span class="fc" id="L571">		final int fontSize = getFontSize(stereotype, fontParam);</span>
+<span class="fc" id="L572">		return UFontFactory.build(fontFamily, face, fontSize);</span>
 	}
 
 	@Override
 	public int getCircledCharacterRadius() {
-<span class="fc" id="L578">		final int value = getAsInt(&quot;circledCharacterRadius&quot;, -1);</span>
-<span class="fc bfc" id="L579" title="All 2 branches covered.">		return value == -1 ? getFontSize(null, FontParam.CIRCLED_CHARACTER) / 3 + 6 : value;</span>
+<span class="fc" id="L577">		final int value = getAsInt(&quot;circledCharacterRadius&quot;, -1);</span>
+<span class="fc bfc" id="L578" title="All 2 branches covered.">		return value == -1 ? getFontSize(null, FontParam.CIRCLED_CHARACTER) / 3 + 6 : value;</span>
 	}
 
 	@Override
 	public int classAttributeIconSize() {
-<span class="fc" id="L584">		return getAsInt(&quot;classAttributeIconSize&quot;, 10);</span>
+<span class="fc" id="L583">		return getAsInt(&quot;classAttributeIconSize&quot;, 10);</span>
 	}
 
 	public static Collection&lt;String&gt; getPossibleValues() {
-<span class="fc" id="L588">		final Set&lt;String&gt; result = new TreeSet&lt;&gt;();</span>
-<span class="fc" id="L589">		result.add(&quot;Monochrome&quot;);</span>
+<span class="fc" id="L587">		final Set&lt;String&gt; result = new TreeSet&lt;&gt;();</span>
+<span class="fc" id="L588">		result.add(&quot;Monochrome&quot;);</span>
 		// result.add(&quot;BackgroundColor&quot;);
-<span class="fc" id="L591">		result.add(&quot;CircledCharacterRadius&quot;);</span>
-<span class="fc" id="L592">		result.add(&quot;ClassAttributeIconSize&quot;);</span>
-<span class="fc" id="L593">		result.add(&quot;DefaultFontName&quot;);</span>
-<span class="fc" id="L594">		result.add(&quot;DefaultFontStyle&quot;);</span>
-<span class="fc" id="L595">		result.add(&quot;DefaultFontSize&quot;);</span>
-<span class="fc" id="L596">		result.add(&quot;DefaultFontColor&quot;);</span>
+<span class="fc" id="L590">		result.add(&quot;CircledCharacterRadius&quot;);</span>
+<span class="fc" id="L591">		result.add(&quot;ClassAttributeIconSize&quot;);</span>
+<span class="fc" id="L592">		result.add(&quot;DefaultFontName&quot;);</span>
+<span class="fc" id="L593">		result.add(&quot;DefaultFontStyle&quot;);</span>
+<span class="fc" id="L594">		result.add(&quot;DefaultFontSize&quot;);</span>
+<span class="fc" id="L595">		result.add(&quot;DefaultFontColor&quot;);</span>
+<span class="fc" id="L596">		result.add(&quot;MinClassWidth&quot;);</span>
 <span class="fc" id="L597">		result.add(&quot;MinClassWidth&quot;);</span>
-<span class="fc" id="L598">		result.add(&quot;MinClassWidth&quot;);</span>
-<span class="fc" id="L599">		result.add(&quot;Dpi&quot;);</span>
-<span class="fc" id="L600">		result.add(&quot;DefaultTextAlignment&quot;);</span>
-<span class="fc" id="L601">		result.add(&quot;Shadowing&quot;);</span>
-<span class="fc" id="L602">		result.add(&quot;NoteShadowing&quot;);</span>
-<span class="fc" id="L603">		result.add(&quot;Handwritten&quot;);</span>
-<span class="fc" id="L604">		result.add(&quot;CircledCharacterRadius&quot;);</span>
-<span class="fc" id="L605">		result.add(&quot;ClassAttributeIconSize&quot;);</span>
-<span class="fc" id="L606">		result.add(&quot;Linetype&quot;);</span>
-<span class="fc" id="L607">		result.add(&quot;PackageStyle&quot;);</span>
-<span class="fc" id="L608">		result.add(&quot;ComponentStyle&quot;);</span>
-<span class="fc" id="L609">		result.add(&quot;StereotypePosition&quot;);</span>
-<span class="fc" id="L610">		result.add(&quot;Nodesep&quot;);</span>
-<span class="fc" id="L611">		result.add(&quot;Ranksep&quot;);</span>
-<span class="fc" id="L612">		result.add(&quot;RoundCorner&quot;);</span>
-<span class="fc" id="L613">		result.add(&quot;TitleBorderRoundCorner&quot;);</span>
-<span class="fc" id="L614">		result.add(&quot;MaxMessageSize&quot;);</span>
-<span class="fc" id="L615">		result.add(&quot;Style&quot;);</span>
-<span class="fc" id="L616">		result.add(&quot;SequenceParticipant&quot;);</span>
-<span class="fc" id="L617">		result.add(&quot;ConditionStyle&quot;);</span>
-<span class="fc" id="L618">		result.add(&quot;ConditionEndStyle&quot;);</span>
-<span class="fc" id="L619">		result.add(&quot;SameClassWidth&quot;);</span>
-<span class="fc" id="L620">		result.add(&quot;HyperlinkUnderline&quot;);</span>
-<span class="fc" id="L621">		result.add(&quot;Padding&quot;);</span>
-<span class="fc" id="L622">		result.add(&quot;BoxPadding&quot;);</span>
-<span class="fc" id="L623">		result.add(&quot;ParticipantPadding&quot;);</span>
-<span class="fc" id="L624">		result.add(&quot;Guillemet&quot;);</span>
-<span class="fc" id="L625">		result.add(&quot;SvglinkTarget&quot;);</span>
-<span class="fc" id="L626">		result.add(&quot;DefaultMonospacedFontName&quot;);</span>
-<span class="fc" id="L627">		result.add(&quot;TabSize&quot;);</span>
-<span class="fc" id="L628">		result.add(&quot;MaxAsciiMessageLength&quot;);</span>
-<span class="fc" id="L629">		result.add(&quot;ColorArrowSeparationSpace&quot;);</span>
-<span class="fc" id="L630">		result.add(&quot;ResponseMessageBelowArrow&quot;);</span>
-<span class="fc" id="L631">		result.add(&quot;GenericDisplay&quot;);</span>
-<span class="fc" id="L632">		result.add(&quot;PathHoverColor&quot;);</span>
-<span class="fc" id="L633">		result.add(&quot;SwimlaneWidth&quot;);</span>
-<span class="fc" id="L634">		result.add(&quot;PageBorderColor&quot;);</span>
-<span class="fc" id="L635">		result.add(&quot;PageExternalColor&quot;);</span>
-<span class="fc" id="L636">		result.add(&quot;PageMargin&quot;);</span>
-<span class="fc" id="L637">		result.add(&quot;WrapWidth&quot;);</span>
-<span class="fc" id="L638">		result.add(&quot;SwimlaneWidth&quot;);</span>
-<span class="fc" id="L639">		result.add(&quot;SwimlaneWrapTitleWidth&quot;);</span>
-<span class="fc" id="L640">		result.add(&quot;FixCircleLabelOverlapping&quot;);</span>
+<span class="fc" id="L598">		result.add(&quot;Dpi&quot;);</span>
+<span class="fc" id="L599">		result.add(&quot;DefaultTextAlignment&quot;);</span>
+<span class="fc" id="L600">		result.add(&quot;Shadowing&quot;);</span>
+<span class="fc" id="L601">		result.add(&quot;NoteShadowing&quot;);</span>
+<span class="fc" id="L602">		result.add(&quot;Handwritten&quot;);</span>
+<span class="fc" id="L603">		result.add(&quot;CircledCharacterRadius&quot;);</span>
+<span class="fc" id="L604">		result.add(&quot;ClassAttributeIconSize&quot;);</span>
+<span class="fc" id="L605">		result.add(&quot;Linetype&quot;);</span>
+<span class="fc" id="L606">		result.add(&quot;PackageStyle&quot;);</span>
+<span class="fc" id="L607">		result.add(&quot;ComponentStyle&quot;);</span>
+<span class="fc" id="L608">		result.add(&quot;StereotypePosition&quot;);</span>
+<span class="fc" id="L609">		result.add(&quot;Nodesep&quot;);</span>
+<span class="fc" id="L610">		result.add(&quot;Ranksep&quot;);</span>
+<span class="fc" id="L611">		result.add(&quot;RoundCorner&quot;);</span>
+<span class="fc" id="L612">		result.add(&quot;TitleBorderRoundCorner&quot;);</span>
+<span class="fc" id="L613">		result.add(&quot;MaxMessageSize&quot;);</span>
+<span class="fc" id="L614">		result.add(&quot;Style&quot;);</span>
+<span class="fc" id="L615">		result.add(&quot;SequenceParticipant&quot;);</span>
+<span class="fc" id="L616">		result.add(&quot;ConditionStyle&quot;);</span>
+<span class="fc" id="L617">		result.add(&quot;ConditionEndStyle&quot;);</span>
+<span class="fc" id="L618">		result.add(&quot;SameClassWidth&quot;);</span>
+<span class="fc" id="L619">		result.add(&quot;HyperlinkUnderline&quot;);</span>
+<span class="fc" id="L620">		result.add(&quot;Padding&quot;);</span>
+<span class="fc" id="L621">		result.add(&quot;BoxPadding&quot;);</span>
+<span class="fc" id="L622">		result.add(&quot;ParticipantPadding&quot;);</span>
+<span class="fc" id="L623">		result.add(&quot;Guillemet&quot;);</span>
+<span class="fc" id="L624">		result.add(&quot;SvglinkTarget&quot;);</span>
+<span class="fc" id="L625">		result.add(&quot;DefaultMonospacedFontName&quot;);</span>
+<span class="fc" id="L626">		result.add(&quot;TabSize&quot;);</span>
+<span class="fc" id="L627">		result.add(&quot;MaxAsciiMessageLength&quot;);</span>
+<span class="fc" id="L628">		result.add(&quot;ColorArrowSeparationSpace&quot;);</span>
+<span class="fc" id="L629">		result.add(&quot;ResponseMessageBelowArrow&quot;);</span>
+<span class="fc" id="L630">		result.add(&quot;GenericDisplay&quot;);</span>
+<span class="fc" id="L631">		result.add(&quot;PathHoverColor&quot;);</span>
+<span class="fc" id="L632">		result.add(&quot;SwimlaneWidth&quot;);</span>
+<span class="fc" id="L633">		result.add(&quot;PageBorderColor&quot;);</span>
+<span class="fc" id="L634">		result.add(&quot;PageExternalColor&quot;);</span>
+<span class="fc" id="L635">		result.add(&quot;PageMargin&quot;);</span>
+<span class="fc" id="L636">		result.add(&quot;WrapWidth&quot;);</span>
+<span class="fc" id="L637">		result.add(&quot;SwimlaneWidth&quot;);</span>
+<span class="fc" id="L638">		result.add(&quot;SwimlaneWrapTitleWidth&quot;);</span>
+<span class="fc" id="L639">		result.add(&quot;FixCircleLabelOverlapping&quot;);</span>
 		// result.add(&quot;LifelineStrategy&quot;);
 
-<span class="fc bfc" id="L643" title="All 2 branches covered.">		for (FontParam p : EnumSet.allOf(FontParam.class)) {</span>
-<span class="fc" id="L644">			final String h = humanName(p.name());</span>
-<span class="fc" id="L645">			result.add(h + &quot;FontStyle&quot;);</span>
-<span class="fc" id="L646">			result.add(h + &quot;FontName&quot;);</span>
-<span class="fc" id="L647">			result.add(h + &quot;FontSize&quot;);</span>
-<span class="fc" id="L648">			result.add(h + &quot;FontColor&quot;);</span>
-<span class="fc" id="L649">		}</span>
-<span class="fc bfc" id="L650" title="All 2 branches covered.">		for (ColorParam p : EnumSet.allOf(ColorParam.class)) {</span>
-<span class="fc" id="L651">			final String h = capitalize(p.name());</span>
-<span class="fc" id="L652">			result.add(h + &quot;Color&quot;);</span>
-<span class="fc" id="L653">		}</span>
-<span class="fc bfc" id="L654" title="All 2 branches covered.">		for (LineParam p : EnumSet.allOf(LineParam.class)) {</span>
-<span class="fc" id="L655">			final String h = capitalize(p.name());</span>
-<span class="fc" id="L656">			result.add(h + &quot;Thickness&quot;);</span>
-<span class="fc" id="L657">		}</span>
-<span class="fc bfc" id="L658" title="All 2 branches covered.">		for (AlignmentParam p : EnumSet.allOf(AlignmentParam.class)) {</span>
-<span class="fc" id="L659">			final String h = capitalize(p.name());</span>
-<span class="fc" id="L660">			result.add(h);</span>
-<span class="fc" id="L661">		}</span>
-<span class="fc" id="L662">		return MyCollections.unmodifiableSet(result);</span>
+<span class="fc bfc" id="L642" title="All 2 branches covered.">		for (FontParam p : EnumSet.allOf(FontParam.class)) {</span>
+<span class="fc" id="L643">			final String h = humanName(p.name());</span>
+<span class="fc" id="L644">			result.add(h + &quot;FontStyle&quot;);</span>
+<span class="fc" id="L645">			result.add(h + &quot;FontName&quot;);</span>
+<span class="fc" id="L646">			result.add(h + &quot;FontSize&quot;);</span>
+<span class="fc" id="L647">			result.add(h + &quot;FontColor&quot;);</span>
+<span class="fc" id="L648">		}</span>
+<span class="fc bfc" id="L649" title="All 2 branches covered.">		for (ColorParam p : EnumSet.allOf(ColorParam.class)) {</span>
+<span class="fc" id="L650">			final String h = capitalize(p.name());</span>
+<span class="fc" id="L651">			result.add(h + &quot;Color&quot;);</span>
+<span class="fc" id="L652">		}</span>
+<span class="fc bfc" id="L653" title="All 2 branches covered.">		for (LineParam p : EnumSet.allOf(LineParam.class)) {</span>
+<span class="fc" id="L654">			final String h = capitalize(p.name());</span>
+<span class="fc" id="L655">			result.add(h + &quot;Thickness&quot;);</span>
+<span class="fc" id="L656">		}</span>
+<span class="fc bfc" id="L657" title="All 2 branches covered.">		for (AlignmentParam p : EnumSet.allOf(AlignmentParam.class)) {</span>
+<span class="fc" id="L658">			final String h = capitalize(p.name());</span>
+<span class="fc" id="L659">			result.add(h);</span>
+<span class="fc" id="L660">		}</span>
+<span class="fc" id="L661">		return MyCollections.unmodifiableSet(result);</span>
 	}
 
 	private static String capitalize(String name) {
-<span class="fc" id="L666">		return StringUtils.goUpperCase(name.substring(0, 1)) + name.substring(1);</span>
+<span class="fc" id="L665">		return StringUtils.goUpperCase(name.substring(0, 1)) + name.substring(1);</span>
 	}
 
 	@Override
 	public int getDpi() {
-<span class="fc" id="L671">		final int defaultValue = 96;</span>
-<span class="fc" id="L672">		final int dpi = getAsInt(&quot;dpi&quot;, defaultValue);</span>
-<span class="pc bpc" id="L673" title="1 of 2 branches missed.">		if (dpi &lt;= 0)</span>
-<span class="nc" id="L674">			return defaultValue;</span>
-<span class="fc" id="L675">		return dpi;</span>
+<span class="fc" id="L670">		final int defaultValue = 96;</span>
+<span class="fc" id="L671">		final int dpi = getAsInt(&quot;dpi&quot;, defaultValue);</span>
+<span class="pc bpc" id="L672" title="1 of 2 branches missed.">		if (dpi &lt;= 0)</span>
+<span class="nc" id="L673">			return defaultValue;</span>
+<span class="fc" id="L674">		return dpi;</span>
 	}
 
 	@Override
 	public DotSplines getDotSplines() {
-<span class="fc" id="L680">		final String value = getValue(&quot;linetype&quot;);</span>
-<span class="fc bfc" id="L681" title="All 2 branches covered.">		if (&quot;polyline&quot;.equalsIgnoreCase(value))</span>
-<span class="fc" id="L682">			return DotSplines.POLYLINE;</span>
+<span class="fc" id="L679">		final String value = getValue(&quot;linetype&quot;);</span>
+<span class="fc bfc" id="L680" title="All 2 branches covered.">		if (&quot;polyline&quot;.equalsIgnoreCase(value))</span>
+<span class="fc" id="L681">			return DotSplines.POLYLINE;</span>
 
-<span class="fc bfc" id="L684" title="All 2 branches covered.">		if (&quot;ortho&quot;.equalsIgnoreCase(value))</span>
-<span class="fc" id="L685">			return DotSplines.ORTHO;</span>
+<span class="fc bfc" id="L683" title="All 2 branches covered.">		if (&quot;ortho&quot;.equalsIgnoreCase(value))</span>
+<span class="fc" id="L684">			return DotSplines.ORTHO;</span>
 
-<span class="fc" id="L687">		return DotSplines.SPLINES;</span>
+<span class="fc" id="L686">		return DotSplines.SPLINES;</span>
 	}
 
 	@Override
 	public HorizontalAlignment getHorizontalAlignment(AlignmentParam param, ArrowDirection arrowDirection,
 			boolean isReverseDefine, HorizontalAlignment overrideDefault) {
 		final String value;
-<span class="pc bpc" id="L694" title="2 of 3 branches missed.">		switch (param) {</span>
+<span class="pc bpc" id="L693" title="2 of 3 branches missed.">		switch (param) {</span>
 		case sequenceMessageAlignment:
-<span class="nc" id="L696">			value = getArg(getValue(AlignmentParam.sequenceMessageAlignment.name()), 0);</span>
-<span class="nc" id="L697">			break;</span>
+<span class="nc" id="L695">			value = getArg(getValue(AlignmentParam.sequenceMessageAlignment.name()), 0);</span>
+<span class="nc" id="L696">			break;</span>
 		case sequenceMessageTextAlignment:
-<span class="nc" id="L699">			value = getArg(getValue(AlignmentParam.sequenceMessageAlignment.name()), 1);</span>
-<span class="nc" id="L700">			break;</span>
+<span class="nc" id="L698">			value = getArg(getValue(AlignmentParam.sequenceMessageAlignment.name()), 1);</span>
+<span class="nc" id="L699">			break;</span>
 		default:
-<span class="fc" id="L702">			value = getValue(param.name());</span>
+<span class="fc" id="L701">			value = getValue(param.name());</span>
 		}
-<span class="pc bpc" id="L704" title="1 of 2 branches missed.">		if (&quot;first&quot;.equalsIgnoreCase(value)) {</span>
-<span class="nc bnc" id="L705" title="All 2 branches missed.">			if (arrowDirection == ArrowDirection.RIGHT_TO_LEFT_REVERSE) {</span>
-<span class="nc bnc" id="L706" title="All 2 branches missed.">				if (isReverseDefine)</span>
-<span class="nc" id="L707">					return HorizontalAlignment.LEFT;</span>
+<span class="pc bpc" id="L703" title="1 of 2 branches missed.">		if (&quot;first&quot;.equalsIgnoreCase(value)) {</span>
+<span class="nc bnc" id="L704" title="All 2 branches missed.">			if (arrowDirection == ArrowDirection.RIGHT_TO_LEFT_REVERSE) {</span>
+<span class="nc bnc" id="L705" title="All 2 branches missed.">				if (isReverseDefine)</span>
+<span class="nc" id="L706">					return HorizontalAlignment.LEFT;</span>
 
-<span class="nc" id="L709">				return HorizontalAlignment.RIGHT;</span>
+<span class="nc" id="L708">				return HorizontalAlignment.RIGHT;</span>
 			} else {
-<span class="nc bnc" id="L711" title="All 2 branches missed.">				if (isReverseDefine)</span>
-<span class="nc" id="L712">					return HorizontalAlignment.RIGHT;</span>
+<span class="nc bnc" id="L710" title="All 2 branches missed.">				if (isReverseDefine)</span>
+<span class="nc" id="L711">					return HorizontalAlignment.RIGHT;</span>
 
-<span class="nc" id="L714">				return HorizontalAlignment.LEFT;</span>
+<span class="nc" id="L713">				return HorizontalAlignment.LEFT;</span>
 			}
 		}
-<span class="pc bpc" id="L717" title="1 of 2 branches missed.">		if (&quot;direction&quot;.equalsIgnoreCase(value)) {</span>
-<span class="nc bnc" id="L718" title="All 2 branches missed.">			if (arrowDirection == ArrowDirection.LEFT_TO_RIGHT_NORMAL)</span>
-<span class="nc" id="L719">				return HorizontalAlignment.LEFT;</span>
+<span class="pc bpc" id="L716" title="1 of 2 branches missed.">		if (&quot;direction&quot;.equalsIgnoreCase(value)) {</span>
+<span class="nc bnc" id="L717" title="All 2 branches missed.">			if (arrowDirection == ArrowDirection.LEFT_TO_RIGHT_NORMAL)</span>
+<span class="nc" id="L718">				return HorizontalAlignment.LEFT;</span>
 
-<span class="nc bnc" id="L721" title="All 2 branches missed.">			if (arrowDirection == ArrowDirection.RIGHT_TO_LEFT_REVERSE)</span>
-<span class="nc" id="L722">				return HorizontalAlignment.RIGHT;</span>
+<span class="nc bnc" id="L720" title="All 2 branches missed.">			if (arrowDirection == ArrowDirection.RIGHT_TO_LEFT_REVERSE)</span>
+<span class="nc" id="L721">				return HorizontalAlignment.RIGHT;</span>
 
-<span class="nc bnc" id="L724" title="All 2 branches missed.">			if (arrowDirection == ArrowDirection.BOTH_DIRECTION)</span>
-<span class="nc" id="L725">				return HorizontalAlignment.CENTER;</span>
-
-		}
-<span class="pc bpc" id="L728" title="1 of 2 branches missed.">		if (&quot;reversedirection&quot;.equalsIgnoreCase(value)) {</span>
-<span class="nc bnc" id="L729" title="All 2 branches missed.">			if (arrowDirection == ArrowDirection.LEFT_TO_RIGHT_NORMAL)</span>
-<span class="nc" id="L730">				return HorizontalAlignment.RIGHT;</span>
-
-<span class="nc bnc" id="L732" title="All 2 branches missed.">			if (arrowDirection == ArrowDirection.RIGHT_TO_LEFT_REVERSE)</span>
-<span class="nc" id="L733">				return HorizontalAlignment.LEFT;</span>
-
-<span class="nc bnc" id="L735" title="All 2 branches missed.">			if (arrowDirection == ArrowDirection.BOTH_DIRECTION)</span>
-<span class="nc" id="L736">				return HorizontalAlignment.CENTER;</span>
+<span class="nc bnc" id="L723" title="All 2 branches missed.">			if (arrowDirection == ArrowDirection.BOTH_DIRECTION)</span>
+<span class="nc" id="L724">				return HorizontalAlignment.CENTER;</span>
 
 		}
-<span class="fc" id="L739">		final HorizontalAlignment result = HorizontalAlignment.fromString(value);</span>
-<span class="pc bpc" id="L740" title="1 of 4 branches missed.">		if (result == null &amp;&amp; param == AlignmentParam.noteTextAlignment)</span>
-<span class="fc bfc" id="L741" title="All 2 branches covered.">			return getDefaultTextAlignment(overrideDefault == null ? HorizontalAlignment.LEFT : overrideDefault);</span>
-<span class="pc bpc" id="L742" title="1 of 4 branches missed.">		else if (result == null &amp;&amp; param == AlignmentParam.stateMessageAlignment)</span>
-<span class="fc" id="L743">			return getDefaultTextAlignment(HorizontalAlignment.CENTER);</span>
-<span class="pc bpc" id="L744" title="1 of 2 branches missed.">		else if (result == null)</span>
-<span class="fc" id="L745">			return param.getDefaultValue();</span>
+<span class="pc bpc" id="L727" title="1 of 2 branches missed.">		if (&quot;reversedirection&quot;.equalsIgnoreCase(value)) {</span>
+<span class="nc bnc" id="L728" title="All 2 branches missed.">			if (arrowDirection == ArrowDirection.LEFT_TO_RIGHT_NORMAL)</span>
+<span class="nc" id="L729">				return HorizontalAlignment.RIGHT;</span>
 
-<span class="nc" id="L747">		return result;</span>
+<span class="nc bnc" id="L731" title="All 2 branches missed.">			if (arrowDirection == ArrowDirection.RIGHT_TO_LEFT_REVERSE)</span>
+<span class="nc" id="L732">				return HorizontalAlignment.LEFT;</span>
+
+<span class="nc bnc" id="L734" title="All 2 branches missed.">			if (arrowDirection == ArrowDirection.BOTH_DIRECTION)</span>
+<span class="nc" id="L735">				return HorizontalAlignment.CENTER;</span>
+
+		}
+<span class="fc" id="L738">		final HorizontalAlignment result = HorizontalAlignment.fromString(value);</span>
+<span class="pc bpc" id="L739" title="1 of 4 branches missed.">		if (result == null &amp;&amp; param == AlignmentParam.noteTextAlignment)</span>
+<span class="fc bfc" id="L740" title="All 2 branches covered.">			return getDefaultTextAlignment(overrideDefault == null ? HorizontalAlignment.LEFT : overrideDefault);</span>
+<span class="pc bpc" id="L741" title="1 of 4 branches missed.">		else if (result == null &amp;&amp; param == AlignmentParam.stateMessageAlignment)</span>
+<span class="fc" id="L742">			return getDefaultTextAlignment(HorizontalAlignment.CENTER);</span>
+<span class="pc bpc" id="L743" title="1 of 2 branches missed.">		else if (result == null)</span>
+<span class="fc" id="L744">			return param.getDefaultValue();</span>
+
+<span class="nc" id="L746">		return result;</span>
 	}
 
 	@Override
 	public HorizontalAlignment getDefaultTextAlignment(HorizontalAlignment defaultValue) {
-<span class="fc" id="L752">		final String value = getValue(&quot;defaulttextalignment&quot;);</span>
-<span class="fc" id="L753">		final HorizontalAlignment result = HorizontalAlignment.fromString(value);</span>
-<span class="fc bfc" id="L754" title="All 2 branches covered.">		if (result == null)</span>
-<span class="fc" id="L755">			return defaultValue;</span>
+<span class="fc" id="L751">		final String value = getValue(&quot;defaulttextalignment&quot;);</span>
+<span class="fc" id="L752">		final HorizontalAlignment result = HorizontalAlignment.fromString(value);</span>
+<span class="fc bfc" id="L753" title="All 2 branches covered.">		if (result == null)</span>
+<span class="fc" id="L754">			return defaultValue;</span>
 
-<span class="fc" id="L757">		return result;</span>
+<span class="fc" id="L756">		return result;</span>
 	}
 
 	@Override
 	public HorizontalAlignment getStereotypeAlignment() {
-<span class="fc" id="L762">		final String value = getValue(&quot;stereotypealignment&quot;);</span>
-<span class="fc" id="L763">		final HorizontalAlignment result = HorizontalAlignment.fromString(value);</span>
-<span class="fc bfc" id="L764" title="All 2 branches covered.">		if (result == null)</span>
-<span class="fc" id="L765">			return HorizontalAlignment.CENTER;</span>
+<span class="fc" id="L761">		final String value = getValue(&quot;stereotypealignment&quot;);</span>
+<span class="fc" id="L762">		final HorizontalAlignment result = HorizontalAlignment.fromString(value);</span>
+<span class="fc bfc" id="L763" title="All 2 branches covered.">		if (result == null)</span>
+<span class="fc" id="L764">			return HorizontalAlignment.CENTER;</span>
 
-<span class="fc" id="L767">		return result;</span>
+<span class="fc" id="L766">		return result;</span>
 	}
 
 	private String getArg(String value, int i) {
-<span class="nc bnc" id="L771" title="All 2 branches missed.">		if (value == null)</span>
-<span class="nc" id="L772">			return null;</span>
+<span class="nc bnc" id="L770" title="All 2 branches missed.">		if (value == null)</span>
+<span class="nc" id="L771">			return null;</span>
 
-<span class="nc" id="L774">		final String[] split = value.split(&quot;:&quot;);</span>
-<span class="nc bnc" id="L775" title="All 2 branches missed.">		if (i &gt;= split.length)</span>
-<span class="nc" id="L776">			return split[0];</span>
+<span class="nc" id="L773">		final String[] split = value.split(&quot;:&quot;);</span>
+<span class="nc bnc" id="L774" title="All 2 branches missed.">		if (i &gt;= split.length)</span>
+<span class="nc" id="L775">			return split[0];</span>
 
-<span class="nc" id="L778">		return split[i];</span>
+<span class="nc" id="L777">		return split[i];</span>
 	}
 
 	@Override
 	public boolean shadowing(Stereotype stereotype) {
-<span class="fc bfc" id="L783" title="All 2 branches covered.">		if (stereotype != null) {</span>
-<span class="fc" id="L784">			checkStereotype(stereotype);</span>
-<span class="fc" id="L785">			final String value2 = getValue(&quot;shadowing&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR));</span>
-<span class="pc bpc" id="L786" title="1 of 2 branches missed.">			if (value2 != null)</span>
-<span class="nc" id="L787">				return value2.equalsIgnoreCase(&quot;true&quot;);</span>
+<span class="fc bfc" id="L782" title="All 2 branches covered.">		if (stereotype != null) {</span>
+<span class="fc" id="L783">			checkStereotype(stereotype);</span>
+<span class="fc" id="L784">			final String value2 = getValue(&quot;shadowing&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR));</span>
+<span class="pc bpc" id="L785" title="1 of 2 branches missed.">			if (value2 != null)</span>
+<span class="nc" id="L786">				return value2.equalsIgnoreCase(&quot;true&quot;);</span>
 
 		}
-<span class="fc" id="L790">		final String value = getValue(&quot;shadowing&quot;);</span>
-<span class="pc bpc" id="L791" title="1 of 2 branches missed.">		if (&quot;false&quot;.equalsIgnoreCase(value))</span>
-<span class="nc" id="L792">			return false;</span>
+<span class="fc" id="L789">		final String value = getValue(&quot;shadowing&quot;);</span>
+<span class="pc bpc" id="L790" title="1 of 2 branches missed.">		if (&quot;false&quot;.equalsIgnoreCase(value))</span>
+<span class="nc" id="L791">			return false;</span>
 
-<span class="pc bpc" id="L794" title="1 of 2 branches missed.">		if (&quot;true&quot;.equalsIgnoreCase(value))</span>
-<span class="nc" id="L795">			return true;</span>
+<span class="pc bpc" id="L793" title="1 of 2 branches missed.">		if (&quot;true&quot;.equalsIgnoreCase(value))</span>
+<span class="nc" id="L794">			return true;</span>
 
-<span class="pc bpc" id="L797" title="1 of 2 branches missed.">		if (strictUmlStyle())</span>
-<span class="nc" id="L798">			return false;</span>
+<span class="pc bpc" id="L796" title="1 of 2 branches missed.">		if (strictUmlStyle())</span>
+<span class="nc" id="L797">			return false;</span>
 
-<span class="fc" id="L800">		return true;</span>
+<span class="fc" id="L799">		return true;</span>
 	}
 
 	@Override
 	public boolean shadowingForNote(Stereotype stereotype) {
-<span class="fc bfc" id="L805" title="All 2 branches covered.">		if (stereotype != null) {</span>
-<span class="fc" id="L806">			checkStereotype(stereotype);</span>
-<span class="fc" id="L807">			final String value2 = getValue(&quot;note&quot; + &quot;shadowing&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR));</span>
-<span class="pc bpc" id="L808" title="1 of 2 branches missed.">			if (value2 != null)</span>
-<span class="nc" id="L809">				return value2.equalsIgnoreCase(&quot;true&quot;);</span>
+<span class="fc bfc" id="L804" title="All 2 branches covered.">		if (stereotype != null) {</span>
+<span class="fc" id="L805">			checkStereotype(stereotype);</span>
+<span class="fc" id="L806">			final String value2 = getValue(&quot;note&quot; + &quot;shadowing&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR));</span>
+<span class="pc bpc" id="L807" title="1 of 2 branches missed.">			if (value2 != null)</span>
+<span class="nc" id="L808">				return value2.equalsIgnoreCase(&quot;true&quot;);</span>
 
 		}
-<span class="fc" id="L812">		final String value2 = getValue(&quot;note&quot; + &quot;shadowing&quot;);</span>
-<span class="pc bpc" id="L813" title="1 of 2 branches missed.">		if (value2 != null)</span>
-<span class="nc" id="L814">			return value2.equalsIgnoreCase(&quot;true&quot;);</span>
+<span class="fc" id="L811">		final String value2 = getValue(&quot;note&quot; + &quot;shadowing&quot;);</span>
+<span class="pc bpc" id="L812" title="1 of 2 branches missed.">		if (value2 != null)</span>
+<span class="nc" id="L813">			return value2.equalsIgnoreCase(&quot;true&quot;);</span>
 
-<span class="fc" id="L816">		return shadowing(stereotype);</span>
+<span class="fc" id="L815">		return shadowing(stereotype);</span>
 	}
 
-<span class="fc" id="L819">	private final Map&lt;String, Sprite&gt; sprites = new HashMap&lt;String, Sprite&gt;();</span>
+<span class="fc" id="L818">	private final Map&lt;String, Sprite&gt; sprites = new HashMap&lt;String, Sprite&gt;();</span>
 
 	@Override
 	public Collection&lt;String&gt; getAllSpriteNames() {
-<span class="fc" id="L823">		return MyCollections.unmodifiableCollection(new TreeSet&lt;&gt;(sprites.keySet()));</span>
+<span class="fc" id="L822">		return MyCollections.unmodifiableCollection(new TreeSet&lt;&gt;(sprites.keySet()));</span>
 	}
 
 	public void addSprite(String name, Sprite sprite) {
-<span class="fc" id="L827">		sprites.put(name, sprite);</span>
-<span class="fc" id="L828">	}</span>
+<span class="fc" id="L826">		sprites.put(name, sprite);</span>
+<span class="fc" id="L827">	}</span>
 
 	@Override
 	public Sprite getSprite(String name) {
-<span class="fc" id="L832">		Sprite result = sprites.get(name);</span>
-<span class="fc bfc" id="L833" title="All 2 branches covered.">		if (result == null)</span>
-<span class="fc" id="L834">			result = SpriteImage.fromInternal(name);</span>
+<span class="fc" id="L831">		Sprite result = sprites.get(name);</span>
+<span class="fc bfc" id="L832" title="All 2 branches covered.">		if (result == null)</span>
+<span class="fc" id="L833">			result = SpriteImage.fromInternal(name);</span>
 
-<span class="fc" id="L836">		return result;</span>
+<span class="fc" id="L835">		return result;</span>
 	}
 
 	@Override
 	public PackageStyle packageStyle() {
-<span class="fc" id="L841">		final String value = getValue(&quot;packageStyle&quot;);</span>
-<span class="fc" id="L842">		final PackageStyle p = PackageStyle.fromString(value);</span>
-<span class="fc bfc" id="L843" title="All 2 branches covered.">		if (p == null)</span>
-<span class="fc" id="L844">			return PackageStyle.FOLDER;</span>
+<span class="fc" id="L840">		final String value = getValue(&quot;packageStyle&quot;);</span>
+<span class="fc" id="L841">		final PackageStyle p = PackageStyle.fromString(value);</span>
+<span class="fc bfc" id="L842" title="All 2 branches covered.">		if (p == null)</span>
+<span class="fc" id="L843">			return PackageStyle.FOLDER;</span>
 
-<span class="fc" id="L846">		return p;</span>
+<span class="fc" id="L845">		return p;</span>
 	}
 
 	@Override
 	public ComponentStyle componentStyle() {
-<span class="pc bpc" id="L851" title="1 of 2 branches missed.">		if (strictUmlStyle())</span>
-<span class="nc" id="L852">			return ComponentStyle.UML2;</span>
+<span class="pc bpc" id="L850" title="1 of 2 branches missed.">		if (strictUmlStyle())</span>
+<span class="nc" id="L851">			return ComponentStyle.UML2;</span>
 
-<span class="fc" id="L854">		final String value = getValue(&quot;componentstyle&quot;);</span>
-<span class="fc bfc" id="L855" title="All 2 branches covered.">		if (&quot;uml1&quot;.equalsIgnoreCase(value))</span>
-<span class="fc" id="L856">			return ComponentStyle.UML1;</span>
-<span class="fc bfc" id="L857" title="All 2 branches covered.">		if (&quot;uml2&quot;.equalsIgnoreCase(value))</span>
-<span class="fc" id="L858">			return ComponentStyle.UML2;</span>
-<span class="pc bpc" id="L859" title="1 of 2 branches missed.">		if (&quot;rectangle&quot;.equalsIgnoreCase(value))</span>
-<span class="nc" id="L860">			return ComponentStyle.RECTANGLE;</span>
-<span class="fc" id="L861">		return ComponentStyle.UML2;</span>
+<span class="fc" id="L853">		final String value = getValue(&quot;componentstyle&quot;);</span>
+<span class="fc bfc" id="L854" title="All 2 branches covered.">		if (&quot;uml1&quot;.equalsIgnoreCase(value))</span>
+<span class="fc" id="L855">			return ComponentStyle.UML1;</span>
+<span class="fc bfc" id="L856" title="All 2 branches covered.">		if (&quot;uml2&quot;.equalsIgnoreCase(value))</span>
+<span class="fc" id="L857">			return ComponentStyle.UML2;</span>
+<span class="pc bpc" id="L858" title="1 of 2 branches missed.">		if (&quot;rectangle&quot;.equalsIgnoreCase(value))</span>
+<span class="nc" id="L859">			return ComponentStyle.RECTANGLE;</span>
+<span class="fc" id="L860">		return ComponentStyle.UML2;</span>
 	}
 
 	@Override
 	public boolean stereotypePositionTop() {
-<span class="fc bfc" id="L866" title="All 2 branches covered.">		return !valueIs(&quot;stereotypePosition&quot;, &quot;bottom&quot;);</span>
+<span class="fc bfc" id="L865" title="All 2 branches covered.">		return !valueIs(&quot;stereotypePosition&quot;, &quot;bottom&quot;);</span>
 	}
 
 	@Override
 	public boolean useSwimlanes(DiagramType type) {
-<span class="fc bfc" id="L871" title="All 2 branches covered.">		if (type != DiagramType.ACTIVITY)</span>
-<span class="fc" id="L872">			return false;</span>
+<span class="fc bfc" id="L870" title="All 2 branches covered.">		if (type != DiagramType.ACTIVITY)</span>
+<span class="fc" id="L871">			return false;</span>
 
-<span class="fc" id="L874">		return swimlanes();</span>
+<span class="fc" id="L873">		return swimlanes();</span>
 	}
 
 	public boolean swimlanes() {
-<span class="fc bfc" id="L878" title="All 4 branches covered.">		return isTrue(&quot;swimlane&quot;) || isTrue(&quot;swimlanes&quot;);</span>
+<span class="fc bfc" id="L877" title="All 4 branches covered.">		return isTrue(&quot;swimlane&quot;) || isTrue(&quot;swimlanes&quot;);</span>
 	}
 
 	@Override
 	public double getNodesep() {
 		// TODO strange, this returns a double but only accepts integer values
-<span class="fc" id="L884">		return getAsInt(&quot;nodesep&quot;, 0);</span>
+<span class="fc" id="L883">		return getAsInt(&quot;nodesep&quot;, 0);</span>
 	}
 
 	@Override
 	public double getRanksep() {
 		// TODO strange, this returns a double but only accepts integer values
-<span class="fc" id="L890">		return getAsInt(&quot;ranksep&quot;, 0);</span>
+<span class="fc" id="L889">		return getAsInt(&quot;ranksep&quot;, 0);</span>
 	}
 
 	@Override
 	public double getDiagonalCorner(CornerParam param, Stereotype stereotype) {
-<span class="fc" id="L895">		final String key = param.getDiagonalKey();</span>
-<span class="fc" id="L896">		Double result = getCornerInternal(key, param, stereotype);</span>
-<span class="pc bpc" id="L897" title="1 of 2 branches missed.">		if (result != null)</span>
-<span class="nc" id="L898">			return result;</span>
+<span class="fc" id="L894">		final String key = param.getDiagonalKey();</span>
+<span class="fc" id="L895">		Double result = getCornerInternal(key, param, stereotype);</span>
+<span class="pc bpc" id="L896" title="1 of 2 branches missed.">		if (result != null)</span>
+<span class="nc" id="L897">			return result;</span>
 
-<span class="fc" id="L900">		result = getCornerInternal(key, param, null);</span>
-<span class="pc bpc" id="L901" title="1 of 2 branches missed.">		if (result != null)</span>
-<span class="nc" id="L902">			return result;</span>
+<span class="fc" id="L899">		result = getCornerInternal(key, param, null);</span>
+<span class="pc bpc" id="L900" title="1 of 2 branches missed.">		if (result != null)</span>
+<span class="nc" id="L901">			return result;</span>
 
-<span class="fc bfc" id="L904" title="All 2 branches covered.">		if (param == CornerParam.DEFAULT)</span>
-<span class="fc" id="L905">			return 0;</span>
+<span class="fc bfc" id="L903" title="All 2 branches covered.">		if (param == CornerParam.DEFAULT)</span>
+<span class="fc" id="L904">			return 0;</span>
 
-<span class="fc" id="L907">		return getDiagonalCorner(CornerParam.DEFAULT, stereotype);</span>
+<span class="fc" id="L906">		return getDiagonalCorner(CornerParam.DEFAULT, stereotype);</span>
 	}
 
 	@Override
 	public double getRoundCorner(CornerParam param, Stereotype stereotype) {
-<span class="fc" id="L912">		final String key = param.getRoundKey();</span>
-<span class="fc" id="L913">		Double result = getCornerInternal(key, param, stereotype);</span>
-<span class="pc bpc" id="L914" title="1 of 2 branches missed.">		if (result != null)</span>
-<span class="nc" id="L915">			return result;</span>
+<span class="fc" id="L911">		final String key = param.getRoundKey();</span>
+<span class="fc" id="L912">		Double result = getCornerInternal(key, param, stereotype);</span>
+<span class="pc bpc" id="L913" title="1 of 2 branches missed.">		if (result != null)</span>
+<span class="nc" id="L914">			return result;</span>
 
-<span class="fc" id="L917">		result = getCornerInternal(key, param, null);</span>
-<span class="pc bpc" id="L918" title="1 of 2 branches missed.">		if (result != null)</span>
-<span class="nc" id="L919">			return result;</span>
+<span class="fc" id="L916">		result = getCornerInternal(key, param, null);</span>
+<span class="pc bpc" id="L917" title="1 of 2 branches missed.">		if (result != null)</span>
+<span class="nc" id="L918">			return result;</span>
 
-<span class="fc bfc" id="L921" title="All 2 branches covered.">		if (param == CornerParam.DEFAULT)</span>
-<span class="fc" id="L922">			return 0;</span>
+<span class="fc bfc" id="L920" title="All 2 branches covered.">		if (param == CornerParam.DEFAULT)</span>
+<span class="fc" id="L921">			return 0;</span>
 
-<span class="fc" id="L924">		return getRoundCorner(CornerParam.DEFAULT, stereotype);</span>
+<span class="fc" id="L923">		return getRoundCorner(CornerParam.DEFAULT, stereotype);</span>
 	}
 
 	private Double getCornerInternal(String key, CornerParam param, Stereotype stereotype) {
-<span class="fc bfc" id="L928" title="All 2 branches covered.">		if (stereotype != null)</span>
-<span class="fc" id="L929">			key += stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR);</span>
+<span class="fc bfc" id="L927" title="All 2 branches covered.">		if (stereotype != null)</span>
+<span class="fc" id="L928">			key += stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR);</span>
 
-<span class="fc" id="L931">		final String value = getValue(key);</span>
-<span class="pc bpc" id="L932" title="1 of 2 branches missed.">		if (isDigits(value))</span>
-<span class="nc" id="L933">			return Double.parseDouble(value);</span>
+<span class="fc" id="L930">		final String value = getValue(key);</span>
+<span class="pc bpc" id="L931" title="1 of 2 branches missed.">		if (isDigits(value))</span>
+<span class="nc" id="L932">			return Double.parseDouble(value);</span>
 
-<span class="fc" id="L935">		return null;</span>
+<span class="fc" id="L934">		return null;</span>
 	}
 
-<span class="fc" id="L938">	private final Map&lt;String, UStroke&gt; cacheThickness = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L937">	private final Map&lt;String, UStroke&gt; cacheThickness = new HashMap&lt;&gt;();</span>
 
 	@Override
 	public UStroke getThickness(LineParam param, Stereotype stereotype) {
 		// Called for every drawn element; the key building, parsing and
 		// LinkStyle churn below showed up in profiles, same idea as cacheKeyValue
-<span class="fc bfc" id="L944" title="All 2 branches covered.">		final String key = stereotype == null ? param.name()</span>
-<span class="fc" id="L945">				: param.name() + '\0' + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR);</span>
-<span class="fc bfc" id="L946" title="All 2 branches covered.">		if (cacheThickness.containsKey(key))</span>
-<span class="fc" id="L947">			return cacheThickness.get(key);</span>
-<span class="fc" id="L948">		final UStroke result = getThicknessSlow(param, stereotype);</span>
-<span class="fc" id="L949">		cacheThickness.put(key, result);</span>
-<span class="fc" id="L950">		return result;</span>
+<span class="fc bfc" id="L943" title="All 2 branches covered.">		final String key = stereotype == null ? param.name()</span>
+<span class="fc" id="L944">				: param.name() + '\0' + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR);</span>
+<span class="fc bfc" id="L945" title="All 2 branches covered.">		if (cacheThickness.containsKey(key))</span>
+<span class="fc" id="L946">			return cacheThickness.get(key);</span>
+<span class="fc" id="L947">		final UStroke result = getThicknessSlow(param, stereotype);</span>
+<span class="fc" id="L948">		cacheThickness.put(key, result);</span>
+<span class="fc" id="L949">		return result;</span>
 	}
 
 	private UStroke getThicknessSlow(LineParam param, Stereotype stereotype) {
-<span class="fc" id="L954">		LinkStyle style = null;</span>
-<span class="fc bfc" id="L955" title="All 2 branches covered.">		if (stereotype != null) {</span>
-<span class="fc" id="L956">			checkStereotype(stereotype);</span>
+<span class="fc" id="L953">		LinkStyle style = null;</span>
+<span class="fc bfc" id="L954" title="All 2 branches covered.">		if (stereotype != null) {</span>
+<span class="fc" id="L955">			checkStereotype(stereotype);</span>
 
-<span class="fc" id="L958">			final String styleValue = getValue(</span>
-<span class="fc" id="L959">					param.name() + &quot;style&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR));</span>
-<span class="pc bpc" id="L960" title="1 of 2 branches missed.">			if (styleValue != null)</span>
-<span class="nc" id="L961">				style = LinkStyle.fromString2(styleValue);</span>
+<span class="fc" id="L957">			final String styleValue = getValue(</span>
+<span class="fc" id="L958">					param.name() + &quot;style&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR));</span>
+<span class="pc bpc" id="L959" title="1 of 2 branches missed.">			if (styleValue != null)</span>
+<span class="nc" id="L960">				style = LinkStyle.fromString2(styleValue);</span>
 
-<span class="fc" id="L963">			final String value2 = getValue(</span>
-<span class="fc" id="L964">					param.name() + &quot;thickness&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR));</span>
-<span class="pc bpc" id="L965" title="1 of 2 branches missed.">			if (isDigitsOrDot(value2)) {</span>
-<span class="nc bnc" id="L966" title="All 2 branches missed.">				if (style == null)</span>
-<span class="nc" id="L967">					style = LinkStyle.NORMAL();</span>
+<span class="fc" id="L962">			final String value2 = getValue(</span>
+<span class="fc" id="L963">					param.name() + &quot;thickness&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR));</span>
+<span class="pc bpc" id="L964" title="1 of 2 branches missed.">			if (isDigitsOrDot(value2)) {</span>
+<span class="nc bnc" id="L965" title="All 2 branches missed.">				if (style == null)</span>
+<span class="nc" id="L966">					style = LinkStyle.NORMAL();</span>
 
-<span class="nc" id="L969">				return style.goThickness(Double.parseDouble(value2)).getStroke3();</span>
+<span class="nc" id="L968">				return style.goThickness(Double.parseDouble(value2)).getStroke3();</span>
 			}
 		}
-<span class="fc" id="L972">		final String value = getValue(param.name() + &quot;thickness&quot;);</span>
-<span class="fc bfc" id="L973" title="All 2 branches covered.">		if (isDigitsOrDot(value)) {</span>
-<span class="pc bpc" id="L974" title="1 of 2 branches missed.">			if (style == null)</span>
-<span class="fc" id="L975">				style = LinkStyle.NORMAL();</span>
+<span class="fc" id="L971">		final String value = getValue(param.name() + &quot;thickness&quot;);</span>
+<span class="fc bfc" id="L972" title="All 2 branches covered.">		if (isDigitsOrDot(value)) {</span>
+<span class="pc bpc" id="L973" title="1 of 2 branches missed.">			if (style == null)</span>
+<span class="fc" id="L974">				style = LinkStyle.NORMAL();</span>
 
-<span class="fc" id="L977">			return style.goThickness(Double.parseDouble(value)).getStroke3();</span>
+<span class="fc" id="L976">			return style.goThickness(Double.parseDouble(value)).getStroke3();</span>
 		}
-<span class="pc bpc" id="L979" title="1 of 2 branches missed.">		if (style == null) {</span>
-<span class="fc" id="L980">			final String styleValue = getValue(param.name() + &quot;style&quot;);</span>
-<span class="pc bpc" id="L981" title="1 of 2 branches missed.">			if (styleValue != null)</span>
-<span class="nc" id="L982">				style = LinkStyle.fromString2(styleValue);</span>
+<span class="pc bpc" id="L978" title="1 of 2 branches missed.">		if (style == null) {</span>
+<span class="fc" id="L979">			final String styleValue = getValue(param.name() + &quot;style&quot;);</span>
+<span class="pc bpc" id="L980" title="1 of 2 branches missed.">			if (styleValue != null)</span>
+<span class="nc" id="L981">				style = LinkStyle.fromString2(styleValue);</span>
 
 		}
-<span class="pc bpc" id="L985" title="3 of 4 branches missed.">		if (style != null &amp;&amp; style.isNormal() == false)</span>
-<span class="nc" id="L986">			return style.getStroke3();</span>
+<span class="pc bpc" id="L984" title="3 of 4 branches missed.">		if (style != null &amp;&amp; style.isNormal() == false)</span>
+<span class="nc" id="L985">			return style.getStroke3();</span>
 
-<span class="fc" id="L988">		return null;</span>
+<span class="fc" id="L987">		return null;</span>
 	}
 
 	@Override
 	public LineBreakStrategy maxMessageSize() {
-<span class="fc" id="L993">		String value = getValue(&quot;wrapmessagewidth&quot;);</span>
-<span class="pc bpc" id="L994" title="1 of 2 branches missed.">		if (value == null)</span>
-<span class="fc" id="L995">			value = getValue(&quot;maxmessagesize&quot;);</span>
+<span class="fc" id="L992">		String value = getValue(&quot;wrapmessagewidth&quot;);</span>
+<span class="pc bpc" id="L993" title="1 of 2 branches missed.">		if (value == null)</span>
+<span class="fc" id="L994">			value = getValue(&quot;maxmessagesize&quot;);</span>
 
-<span class="fc" id="L997">		return new LineBreakStrategy(value);</span>
+<span class="fc" id="L996">		return new LineBreakStrategy(value);</span>
 	}
 
 	@Override
 	public LineBreakStrategy swimlaneWrapTitleWidth() {
-<span class="fc" id="L1002">		final String value = getValue(&quot;swimlanewraptitlewidth&quot;);</span>
-<span class="fc" id="L1003">		return new LineBreakStrategy(value);</span>
+<span class="fc" id="L1001">		final String value = getValue(&quot;swimlanewraptitlewidth&quot;);</span>
+<span class="fc" id="L1002">		return new LineBreakStrategy(value);</span>
 	}
 
 	@Override
 	public boolean strictUmlStyle() {
-<span class="fc" id="L1008">		return valueIs(&quot;style&quot;, &quot;strictuml&quot;);</span>
+<span class="fc" id="L1007">		return valueIs(&quot;style&quot;, &quot;strictuml&quot;);</span>
 	}
 
 	@Override
 	public boolean forceSequenceParticipantUnderlined() {
-<span class="fc" id="L1013">		return valueIs(&quot;sequenceParticipant&quot;, &quot;underline&quot;);</span>
+<span class="fc" id="L1012">		return valueIs(&quot;sequenceParticipant&quot;, &quot;underline&quot;);</span>
 	}
 
 	@Override
 	public ConditionStyle getConditionStyle() {
-<span class="fc" id="L1018">		final String value = getValue(&quot;conditionStyle&quot;);</span>
-<span class="fc" id="L1019">		final ConditionStyle p = ConditionStyle.fromString(value);</span>
-<span class="pc bpc" id="L1020" title="1 of 2 branches missed.">		if (p == null)</span>
-<span class="fc" id="L1021">			return ConditionStyle.INSIDE_HEXAGON;</span>
+<span class="fc" id="L1017">		final String value = getValue(&quot;conditionStyle&quot;);</span>
+<span class="fc" id="L1018">		final ConditionStyle p = ConditionStyle.fromString(value);</span>
+<span class="pc bpc" id="L1019" title="1 of 2 branches missed.">		if (p == null)</span>
+<span class="fc" id="L1020">			return ConditionStyle.INSIDE_HEXAGON;</span>
 
-<span class="nc" id="L1023">		return p;</span>
+<span class="nc" id="L1022">		return p;</span>
 	}
 
 	@Override
 	public ConditionEndStyle getConditionEndStyle() {
-<span class="fc" id="L1028">		final String value = getValue(&quot;conditionEndStyle&quot;);</span>
-<span class="fc" id="L1029">		final ConditionEndStyle p = ConditionEndStyle.fromString(value);</span>
-<span class="pc bpc" id="L1030" title="1 of 2 branches missed.">		if (p == null)</span>
-<span class="fc" id="L1031">			return ConditionEndStyle.DIAMOND;</span>
+<span class="fc" id="L1027">		final String value = getValue(&quot;conditionEndStyle&quot;);</span>
+<span class="fc" id="L1028">		final ConditionEndStyle p = ConditionEndStyle.fromString(value);</span>
+<span class="pc bpc" id="L1029" title="1 of 2 branches missed.">		if (p == null)</span>
+<span class="fc" id="L1030">			return ConditionEndStyle.DIAMOND;</span>
 
-<span class="nc" id="L1033">		return p;</span>
+<span class="nc" id="L1032">		return p;</span>
 	}
 
 	@Override
 	public boolean sameClassWidth() {
-<span class="fc" id="L1038">		return isTrue(&quot;sameclasswidth&quot;);</span>
+<span class="fc" id="L1037">		return isTrue(&quot;sameclasswidth&quot;);</span>
 	}
 
 	@Override
 	public final Rankdir getRankdir() {
-<span class="fc" id="L1043">		return rankdir;</span>
+<span class="fc" id="L1042">		return rankdir;</span>
 	}
 
 	public final void setRankdir(Rankdir rankdir) {
-<span class="fc" id="L1047">		this.rankdir = rankdir;</span>
-<span class="fc" id="L1048">	}</span>
+<span class="fc" id="L1046">		this.rankdir = rankdir;</span>
+<span class="fc" id="L1047">	}</span>
 
 	@Override
 	public boolean useOctagonForActivity(Stereotype stereotype) {
-<span class="fc" id="L1052">		String value = getValue(&quot;activityshape&quot;);</span>
-<span class="fc bfc" id="L1053" title="All 2 branches covered.">		if (stereotype != null) {</span>
-<span class="fc" id="L1054">			checkStereotype(stereotype);</span>
-<span class="fc" id="L1055">			final String value2 = getValue(&quot;activityshape&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR));</span>
-<span class="pc bpc" id="L1056" title="1 of 2 branches missed.">			if (value2 != null)</span>
-<span class="nc" id="L1057">				value = value2;</span>
+<span class="fc" id="L1051">		String value = getValue(&quot;activityshape&quot;);</span>
+<span class="fc bfc" id="L1052" title="All 2 branches covered.">		if (stereotype != null) {</span>
+<span class="fc" id="L1053">			checkStereotype(stereotype);</span>
+<span class="fc" id="L1054">			final String value2 = getValue(&quot;activityshape&quot; + stereotype.getLabel(Guillemet.DOUBLE_COMPARATOR));</span>
+<span class="pc bpc" id="L1055" title="1 of 2 branches missed.">			if (value2 != null)</span>
+<span class="nc" id="L1056">				value = value2;</span>
 
 		}
-<span class="pc bpc" id="L1060" title="1 of 2 branches missed.">		if (&quot;roundedbox&quot;.equalsIgnoreCase(value))</span>
-<span class="nc" id="L1061">			return false;</span>
+<span class="pc bpc" id="L1059" title="1 of 2 branches missed.">		if (&quot;roundedbox&quot;.equalsIgnoreCase(value))</span>
+<span class="nc" id="L1060">			return false;</span>
 
-<span class="pc bpc" id="L1063" title="1 of 2 branches missed.">		if (&quot;octagon&quot;.equalsIgnoreCase(value))</span>
-<span class="nc" id="L1064">			return true;</span>
+<span class="pc bpc" id="L1062" title="1 of 2 branches missed.">		if (&quot;octagon&quot;.equalsIgnoreCase(value))</span>
+<span class="nc" id="L1063">			return true;</span>
 
-<span class="fc" id="L1066">		return false;</span>
+<span class="fc" id="L1065">		return false;</span>
 	}
 
-<span class="fc" id="L1069">	private final HColorSet htmlColorSet = HColorSet.instance();</span>
+<span class="fc" id="L1068">	private final HColorSet htmlColorSet = HColorSet.instance();</span>
 
 	@Override
 	public HColorSet getIHtmlColorSet() {
-<span class="fc" id="L1073">		return htmlColorSet;</span>
+<span class="fc" id="L1072">		return htmlColorSet;</span>
 	}
 
 	@Override
 	public UStroke useUnderlineForHyperlink() {
-<span class="fc bfc" id="L1078" title="All 2 branches covered.">		if (valueIs(&quot;hyperlinkunderline&quot;, &quot;false&quot;) == false)</span>
-<span class="fc" id="L1079">			return UStroke.simple();</span>
-<span class="fc" id="L1080">		return null;</span>
+<span class="fc bfc" id="L1077" title="All 2 branches covered.">		if (valueIs(&quot;hyperlinkunderline&quot;, &quot;false&quot;) == false)</span>
+<span class="fc" id="L1078">			return UStroke.simple();</span>
+<span class="fc" id="L1079">		return null;</span>
 	}
 
 	@Override
 	public int groupInheritance() {
-<span class="fc" id="L1085">		final int value = getAsInt(&quot;groupinheritance&quot;, Integer.MAX_VALUE);</span>
-<span class="fc bfc" id="L1086" title="All 2 branches covered.">		return value &lt;= 1 ? Integer.MAX_VALUE : value;</span>
+<span class="fc" id="L1084">		final int value = getAsInt(&quot;groupinheritance&quot;, Integer.MAX_VALUE);</span>
+<span class="fc bfc" id="L1085" title="All 2 branches covered.">		return value &lt;= 1 ? Integer.MAX_VALUE : value;</span>
 	}
 
 	@Override
 	public Guillemet guillemet() {
-<span class="fc" id="L1091">		final String value = getValue(&quot;guillemet&quot;);</span>
-<span class="fc" id="L1092">		return Guillemet.GUILLEMET.fromDescription(value);</span>
+<span class="fc" id="L1090">		final String value = getValue(&quot;guillemet&quot;);</span>
+<span class="fc" id="L1091">		return Guillemet.GUILLEMET.fromDescription(value);</span>
 	}
 
 	@Override
 	public boolean handwritten() {
-<span class="fc" id="L1097">		return isTrue(&quot;handwritten&quot;);</span>
+<span class="fc" id="L1096">		return isTrue(&quot;handwritten&quot;);</span>
 	}
 
 	@Override
 	public String getSvgLinkTarget() {
-<span class="fc" id="L1102">		return getValue(&quot;svglinktarget&quot;, &quot;_top&quot;);</span>
+<span class="fc" id="L1101">		return getValue(&quot;svglinktarget&quot;, &quot;_top&quot;);</span>
 	}
 
 	@Override
 	public String getPreserveAspectRatio() {
-<span class="fc" id="L1107">		return getValue(&quot;preserveaspectratio&quot;, DEFAULT_PRESERVE_ASPECT_RATIO);</span>
+<span class="fc" id="L1106">		return getValue(&quot;preserveaspectratio&quot;, DEFAULT_PRESERVE_ASPECT_RATIO);</span>
 	}
 
 	@Override
 	public String getMonospacedFamily() {
-<span class="fc" id="L1112">		return getValue(&quot;defaultMonospacedFontName&quot;, Parser.MONOSPACED);</span>
+<span class="fc" id="L1111">		return getValue(&quot;defaultMonospacedFontName&quot;, Parser.MONOSPACED);</span>
 	}
 
 	@Override
 	public int getTabSize() {
-<span class="fc" id="L1117">		return getAsInt(&quot;tabsize&quot;, 8);</span>
+<span class="fc" id="L1116">		return getAsInt(&quot;tabsize&quot;, 8);</span>
 	}
 
 	@Override
 	public int maxAsciiMessageLength() {
-<span class="fc" id="L1122">		return getAsInt(&quot;maxasciimessagelength&quot;, -1);</span>
+<span class="fc" id="L1121">		return getAsInt(&quot;maxasciimessagelength&quot;, -1);</span>
 	}
 
 	@Override
 	public int colorArrowSeparationSpace() {
-<span class="fc" id="L1127">		return getAsInt(&quot;colorarrowseparationspace&quot;, 0);</span>
+<span class="fc" id="L1126">		return getAsInt(&quot;colorarrowseparationspace&quot;, 0);</span>
 	}
 
 	@Override
 	public SplitParam getSplitParam() {
-<span class="fc" id="L1132">		final String border = getValue(&quot;pageBorderColor&quot;);</span>
-<span class="fc" id="L1133">		final String external = getValue(&quot;pageExternalColor&quot;);</span>
-<span class="fc bfc" id="L1134" title="All 2 branches covered.">		final HColor borderColor = border == null ? null : getIHtmlColorSet().getColorOrWhite(border);</span>
-<span class="fc bfc" id="L1135" title="All 2 branches covered.">		final HColor externalColor = external == null ? null : getIHtmlColorSet().getColorOrWhite(external);</span>
-<span class="fc" id="L1136">		int margin = getAsInt(&quot;pageMargin&quot;, 0);</span>
-<span class="fc" id="L1137">		return new SplitParam(borderColor, externalColor, margin);</span>
+<span class="fc" id="L1131">		final String border = getValue(&quot;pageBorderColor&quot;);</span>
+<span class="fc" id="L1132">		final String external = getValue(&quot;pageExternalColor&quot;);</span>
+<span class="fc bfc" id="L1133" title="All 2 branches covered.">		final HColor borderColor = border == null ? null : getIHtmlColorSet().getColorOrWhite(border);</span>
+<span class="fc bfc" id="L1134" title="All 2 branches covered.">		final HColor externalColor = external == null ? null : getIHtmlColorSet().getColorOrWhite(external);</span>
+<span class="fc" id="L1135">		int margin = getAsInt(&quot;pageMargin&quot;, 0);</span>
+<span class="fc" id="L1136">		return new SplitParam(borderColor, externalColor, margin);</span>
 	}
 
 	@Override
 	public int swimlaneWidth() {
-<span class="fc" id="L1142">		final String value = getValue(&quot;swimlanewidth&quot;);</span>
-<span class="pc bpc" id="L1143" title="1 of 2 branches missed.">		if (&quot;same&quot;.equalsIgnoreCase(value))</span>
-<span class="nc" id="L1144">			return SWIMLANE_WIDTH_SAME;</span>
+<span class="fc" id="L1141">		final String value = getValue(&quot;swimlanewidth&quot;);</span>
+<span class="pc bpc" id="L1142" title="1 of 2 branches missed.">		if (&quot;same&quot;.equalsIgnoreCase(value))</span>
+<span class="nc" id="L1143">			return SWIMLANE_WIDTH_SAME;</span>
 
-<span class="pc bpc" id="L1146" title="1 of 2 branches missed.">		if (isDigits(value))</span>
-<span class="nc" id="L1147">			return Integer.parseInt(value);</span>
+<span class="pc bpc" id="L1145" title="1 of 2 branches missed.">		if (isDigits(value))</span>
+<span class="nc" id="L1146">			return Integer.parseInt(value);</span>
 
-<span class="fc" id="L1149">		return 0;</span>
+<span class="fc" id="L1148">		return 0;</span>
 	}
 
 	@Override
 	public DiagramType getDiagramType() {
-<span class="fc" id="L1154">		return type;</span>
+<span class="fc" id="L1153">		return type;</span>
 	}
 
 	@Override
 	public HColor hoverPathColor() {
-<span class="fc" id="L1159">		final String value = getValue(&quot;pathhovercolor&quot;);</span>
-<span class="pc bpc" id="L1160" title="1 of 2 branches missed.">		if (value == null)</span>
-<span class="fc" id="L1161">			return null;</span>
+<span class="fc" id="L1158">		final String value = getValue(&quot;pathhovercolor&quot;);</span>
+<span class="pc bpc" id="L1159" title="1 of 2 branches missed.">		if (value == null)</span>
+<span class="fc" id="L1160">			return null;</span>
 
-<span class="nc" id="L1163">		return getIHtmlColorSet().getColorOrWhite(value);</span>
+<span class="nc" id="L1162">		return getIHtmlColorSet().getColorOrWhite(value);</span>
 	}
 
 	@Override
 	public ClockwiseTopRightBottomLeft getPadding() {
-<span class="fc" id="L1168">		final String name = &quot;padding&quot;;</span>
-<span class="fc" id="L1169">		return getAsDouble(name);</span>
+<span class="fc" id="L1167">		final String name = &quot;padding&quot;;</span>
+<span class="fc" id="L1168">		return getAsDouble(name);</span>
 	}
 
 	@Override
 	public ClockwiseTopRightBottomLeft getPaddingTOBEREMOVED(PaddingParam param) {
-<span class="fc" id="L1174">		final String name = param.getSkinName();</span>
-<span class="fc" id="L1175">		return getAsDouble(name);</span>
+<span class="fc" id="L1173">		final String name = param.getSkinName();</span>
+<span class="fc" id="L1174">		return getAsDouble(name);</span>
 	}
 
 	private ClockwiseTopRightBottomLeft getAsDouble(final String name) {
-<span class="fc" id="L1179">		final String value = getValue(name);</span>
-<span class="fc bfc" id="L1180" title="All 2 branches covered.">		if (isIntOrDecimal(value))</span>
-<span class="fc" id="L1181">			return ClockwiseTopRightBottomLeft.same(Double.parseDouble(value));</span>
+<span class="fc" id="L1178">		final String value = getValue(name);</span>
+<span class="fc bfc" id="L1179" title="All 2 branches covered.">		if (isIntOrDecimal(value))</span>
+<span class="fc" id="L1180">			return ClockwiseTopRightBottomLeft.same(Double.parseDouble(value));</span>
 
-<span class="fc" id="L1183">		return ClockwiseTopRightBottomLeft.same(0);</span>
+<span class="fc" id="L1182">		return ClockwiseTopRightBottomLeft.same(0);</span>
 	}
 
 	private int getAsInt(String key, int defaultValue) {
-<span class="fc" id="L1187">		final String value = getValue(key);</span>
-<span class="fc bfc" id="L1188" title="All 2 branches covered.">		if (isDigits(value))</span>
-<span class="fc" id="L1189">			return Integer.parseInt(value);</span>
+<span class="fc" id="L1186">		final String value = getValue(key);</span>
+<span class="fc bfc" id="L1187" title="All 2 branches covered.">		if (isDigits(value))</span>
+<span class="fc" id="L1188">			return Integer.parseInt(value);</span>
 
-<span class="fc" id="L1191">		return defaultValue;</span>
+<span class="fc" id="L1190">		return defaultValue;</span>
 	}
 
 	@Override
 	public boolean useRankSame() {
-<span class="fc" id="L1196">		return false;</span>
+<span class="fc" id="L1195">		return false;</span>
 	}
 
 	@Override
 	public boolean displayGenericWithOldFashion() {
-<span class="fc" id="L1201">		return valueIs(&quot;genericDisplay&quot;, &quot;old&quot;);</span>
+<span class="fc" id="L1200">		return valueIs(&quot;genericDisplay&quot;, &quot;old&quot;);</span>
 	}
 
 	@Override
 	public boolean responseMessageBelowArrow() {
-<span class="fc" id="L1206">		return isTrue(&quot;responsemessagebelowarrow&quot;);</span>
+<span class="fc" id="L1205">		return isTrue(&quot;responsemessagebelowarrow&quot;);</span>
 	}
 
 	@Override
 	public TikzFontDistortion getTikzFontDistortion() {
-<span class="fc" id="L1211">		final String value = getValue(&quot;tikzFont&quot;);</span>
-<span class="fc" id="L1212">		return TikzFontDistortion.fromValue(value);</span>
+<span class="fc" id="L1210">		final String value = getValue(&quot;tikzFont&quot;);</span>
+<span class="fc" id="L1211">		return TikzFontDistortion.fromValue(value);</span>
 	}
 
 	@Override
 	public boolean svgDimensionStyle() {
-<span class="fc bfc" id="L1217" title="All 2 branches covered.">		return !valueIs(&quot;svgdimensionstyle&quot;, &quot;false&quot;);</span>
+<span class="fc bfc" id="L1216" title="All 2 branches covered.">		return !valueIs(&quot;svgdimensionstyle&quot;, &quot;false&quot;);</span>
 	}
 
 	@Override
 	public boolean fixCircleLabelOverlapping() {
-<span class="fc" id="L1222">		return isTrue(&quot;fixcirclelabeloverlapping&quot;);</span>
+<span class="fc" id="L1221">		return isTrue(&quot;fixcirclelabeloverlapping&quot;);</span>
 	}
 
 	@Override
 	public void setUseVizJs(boolean useVizJs) {
-<span class="nc" id="L1227">		this.useVizJs = useVizJs;</span>
-<span class="nc" id="L1228">	}</span>
+<span class="nc" id="L1226">		this.useVizJs = useVizJs;</span>
+<span class="nc" id="L1227">	}</span>
 
 	@Override
 	public boolean isUseVizJs() {
-<span class="fc" id="L1232">		return useVizJs;</span>
+<span class="fc" id="L1231">		return useVizJs;</span>
 	}
 
 	@Override
 	public Padder sequenceDiagramPadder() {
-<span class="fc" id="L1237">		final ClockwiseTopRightBottomLeft padding = getAsDouble(&quot;SequenceMessagePadding&quot;);</span>
-<span class="fc" id="L1238">		final ClockwiseTopRightBottomLeft margin = getAsDouble(&quot;SequenceMessageMargin&quot;);</span>
-<span class="fc" id="L1239">		final String borderColor = getValue(&quot;SequenceMessageBorderColor&quot;);</span>
-<span class="fc" id="L1240">		final String backgroundColor = getValue(&quot;SequenceMessageBackGroundColor&quot;);</span>
-<span class="pc bpc" id="L1241" title="4 of 8 branches missed.">		if (padding.isZero() &amp;&amp; margin.isZero() &amp;&amp; borderColor == null &amp;&amp; backgroundColor == null)</span>
-<span class="fc" id="L1242">			return Padder.NONE;</span>
+<span class="fc" id="L1236">		final ClockwiseTopRightBottomLeft padding = getAsDouble(&quot;SequenceMessagePadding&quot;);</span>
+<span class="fc" id="L1237">		final ClockwiseTopRightBottomLeft margin = getAsDouble(&quot;SequenceMessageMargin&quot;);</span>
+<span class="fc" id="L1238">		final String borderColor = getValue(&quot;SequenceMessageBorderColor&quot;);</span>
+<span class="fc" id="L1239">		final String backgroundColor = getValue(&quot;SequenceMessageBackGroundColor&quot;);</span>
+<span class="pc bpc" id="L1240" title="4 of 8 branches missed.">		if (padding.isZero() &amp;&amp; margin.isZero() &amp;&amp; borderColor == null &amp;&amp; backgroundColor == null)</span>
+<span class="fc" id="L1241">			return Padder.NONE;</span>
 
-<span class="nc bnc" id="L1244" title="All 2 branches missed.">		final HColor border = borderColor == null ? null : getIHtmlColorSet().getColorOrWhite(borderColor);</span>
-<span class="nc bnc" id="L1245" title="All 2 branches missed.">		final HColor background = backgroundColor == null ? null : getIHtmlColorSet().getColorOrWhite(backgroundColor);</span>
-<span class="nc" id="L1246">		final double roundCorner = getRoundCorner(CornerParam.DEFAULT, null);</span>
-<span class="nc" id="L1247">		return Padder.NONE.withMargin(margin).withPadding(padding).withBackgroundColor(background)</span>
-<span class="nc" id="L1248">				.withBorderColor(border).withRoundCorner(roundCorner);</span>
+<span class="nc bnc" id="L1243" title="All 2 branches missed.">		final HColor border = borderColor == null ? null : getIHtmlColorSet().getColorOrWhite(borderColor);</span>
+<span class="nc bnc" id="L1244" title="All 2 branches missed.">		final HColor background = backgroundColor == null ? null : getIHtmlColorSet().getColorOrWhite(backgroundColor);</span>
+<span class="nc" id="L1245">		final double roundCorner = getRoundCorner(CornerParam.DEFAULT, null);</span>
+<span class="nc" id="L1246">		return Padder.NONE.withMargin(margin).withPadding(padding).withBackgroundColor(background)</span>
+<span class="nc" id="L1247">				.withBorderColor(border).withRoundCorner(roundCorner);</span>
 	}
 
 	@Override
 	public ActorStyle actorStyle() {
-<span class="fc" id="L1253">		final String value = getValue(&quot;actorstyle&quot;);</span>
-<span class="fc bfc" id="L1254" title="All 2 branches covered.">		if (&quot;awesome&quot;.equalsIgnoreCase(value))</span>
-<span class="fc" id="L1255">			return ActorStyle.AWESOME;</span>
+<span class="fc" id="L1252">		final String value = getValue(&quot;actorstyle&quot;);</span>
+<span class="fc bfc" id="L1253" title="All 2 branches covered.">		if (&quot;awesome&quot;.equalsIgnoreCase(value))</span>
+<span class="fc" id="L1254">			return ActorStyle.AWESOME;</span>
 
-<span class="pc bpc" id="L1257" title="1 of 2 branches missed.">		if (&quot;hollow&quot;.equalsIgnoreCase(value))</span>
-<span class="nc" id="L1258">			return ActorStyle.HOLLOW;</span>
+<span class="pc bpc" id="L1256" title="1 of 2 branches missed.">		if (&quot;hollow&quot;.equalsIgnoreCase(value))</span>
+<span class="nc" id="L1257">			return ActorStyle.HOLLOW;</span>
 
-<span class="fc" id="L1260">		return ActorStyle.STICKMAN;</span>
+<span class="fc" id="L1259">		return ActorStyle.STICKMAN;</span>
 	}
 
 	@Override
 	public void setSvgSize(String origin, String sizeToUse) {
-<span class="fc" id="L1265">		svgCharSizes.put(StringUtils.manageUnicodeNotationUplus(origin),</span>
-<span class="fc" id="L1266">				StringUtils.manageUnicodeNotationUplus(sizeToUse));</span>
-<span class="fc" id="L1267">	}</span>
+<span class="fc" id="L1264">		svgCharSizes.put(StringUtils.manageUnicodeNotationUplus(origin),</span>
+<span class="fc" id="L1265">				StringUtils.manageUnicodeNotationUplus(sizeToUse));</span>
+<span class="fc" id="L1266">	}</span>
 
 	@Override
 	public String transformStringForSizeHack(String s) {
-<span class="fc bfc" id="L1271" title="All 2 branches covered.">		for (Entry&lt;String, String&gt; ent : svgCharSizes.entrySet())</span>
-<span class="fc" id="L1272">			s = s.replace(ent.getKey(), ent.getValue());</span>
+<span class="fc bfc" id="L1270" title="All 2 branches covered.">		for (Entry&lt;String, String&gt; ent : svgCharSizes.entrySet())</span>
+<span class="fc" id="L1271">			s = s.replace(ent.getKey(), ent.getValue());</span>
 
-<span class="fc" id="L1274">		return s;</span>
+<span class="fc" id="L1273">		return s;</span>
 	}
 
 	@Override
 	public LengthAdjust getlengthAdjust() {
-<span class="fc" id="L1279">		final String value = getValue(&quot;lengthAdjust&quot;);</span>
-<span class="pc bpc" id="L1280" title="1 of 2 branches missed.">		if (&quot;spacingAndGlyphs&quot;.equalsIgnoreCase(value))</span>
-<span class="nc" id="L1281">			return LengthAdjust.SPACING_AND_GLYPHS;</span>
+<span class="fc" id="L1278">		final String value = getValue(&quot;lengthAdjust&quot;);</span>
+<span class="pc bpc" id="L1279" title="1 of 2 branches missed.">		if (&quot;spacingAndGlyphs&quot;.equalsIgnoreCase(value))</span>
+<span class="nc" id="L1280">			return LengthAdjust.SPACING_AND_GLYPHS;</span>
 
-<span class="pc bpc" id="L1283" title="1 of 2 branches missed.">		if (&quot;spacing&quot;.equalsIgnoreCase(value))</span>
-<span class="nc" id="L1284">			return LengthAdjust.SPACING;</span>
+<span class="pc bpc" id="L1282" title="1 of 2 branches missed.">		if (&quot;spacing&quot;.equalsIgnoreCase(value))</span>
+<span class="nc" id="L1283">			return LengthAdjust.SPACING;</span>
 
-<span class="pc bpc" id="L1286" title="1 of 2 branches missed.">		if (&quot;none&quot;.equalsIgnoreCase(value))</span>
-<span class="nc" id="L1287">			return LengthAdjust.NONE;</span>
+<span class="pc bpc" id="L1285" title="1 of 2 branches missed.">		if (&quot;none&quot;.equalsIgnoreCase(value))</span>
+<span class="nc" id="L1286">			return LengthAdjust.NONE;</span>
 
-<span class="fc" id="L1289">		return LengthAdjust.defaultValue();</span>
+<span class="fc" id="L1288">		return LengthAdjust.defaultValue();</span>
 	}
 
 	private double paramSameClassWidth;
 
 	public void setParamSameClassWidth(double width) {
-<span class="nc" id="L1295">		this.paramSameClassWidth = width;</span>
+<span class="nc" id="L1294">		this.paramSameClassWidth = width;</span>
 
-<span class="nc" id="L1297">	}</span>
+<span class="nc" id="L1296">	}</span>
 
 	@Override
 	public final double getParamSameClassWidth() {
-<span class="fc" id="L1301">		return paramSameClassWidth;</span>
+<span class="fc" id="L1300">		return paramSameClassWidth;</span>
 	}
 
 	@Override
 	public SheetBuilder sheet(FontConfiguration fontConfiguration, HorizontalAlignment horizontalAlignment,
 			CreoleMode creoleMode) {
-<span class="fc" id="L1307">		final FontConfiguration stereotype = fontConfiguration.forceFont(null, null);</span>
-<span class="fc" id="L1308">		return sheet(fontConfiguration, horizontalAlignment, creoleMode, stereotype);</span>
+<span class="fc" id="L1306">		final FontConfiguration stereotype = fontConfiguration.forceFont(null, null);</span>
+<span class="fc" id="L1307">		return sheet(fontConfiguration, horizontalAlignment, creoleMode, stereotype);</span>
 	}
 
-<span class="fc" id="L1311">	private final Map&lt;Object, CreoleParser&gt; cache = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L1310">	private final Map&lt;Object, CreoleParser&gt; cache = new HashMap&lt;&gt;();</span>
 
 	@Override
 	public SheetBuilder sheet(FontConfiguration fontConfiguration, HorizontalAlignment horizontalAlignment,
 			CreoleMode creoleMode, FontConfiguration stereo) {
-<span class="fc" id="L1316">		final Object key = Arrays.asList(horizontalAlignment, creoleMode, fontConfiguration, stereo);</span>
-<span class="fc" id="L1317">		CreoleParser result = cache.get(key);</span>
-<span class="fc bfc" id="L1318" title="All 2 branches covered.">		if (result == null) {</span>
-<span class="fc" id="L1319">			result = new CreoleParser(fontConfiguration, horizontalAlignment, this, creoleMode, stereo);</span>
-<span class="fc" id="L1320">			cache.put(key, result);</span>
+<span class="fc" id="L1315">		final Object key = Arrays.asList(horizontalAlignment, creoleMode, fontConfiguration, stereo);</span>
+<span class="fc" id="L1316">		CreoleParser result = cache.get(key);</span>
+<span class="fc bfc" id="L1317" title="All 2 branches covered.">		if (result == null) {</span>
+<span class="fc" id="L1318">			result = new CreoleParser(fontConfiguration, horizontalAlignment, this, creoleMode, stereo);</span>
+<span class="fc" id="L1319">			cache.put(key, result);</span>
 		}
-<span class="fc" id="L1322">		return result;</span>
+<span class="fc" id="L1321">		return result;</span>
 	}
 
 	@Override
 	public Arrows arrows() {
-<span class="pc bpc" id="L1327" title="1 of 2 branches missed.">		if (strictUmlStyle())</span>
-<span class="nc" id="L1328">			return new ArrowsTriangle();</span>
-<span class="fc" id="L1329">		return new ArrowsRegular();</span>
+<span class="pc bpc" id="L1326" title="1 of 2 branches missed.">		if (strictUmlStyle())</span>
+<span class="nc" id="L1327">			return new ArrowsTriangle();</span>
+<span class="fc" id="L1328">		return new ArrowsRegular();</span>
 	}
 
 	@Override
 	public final Pragma getPragma() {
-<span class="fc" id="L1334">		return pragma;</span>
+<span class="fc" id="L1333">		return pragma;</span>
 	}
 
 	@Override
 	public ConfigurationStore&lt;OptionKey&gt; options() {
-<span class="fc" id="L1339">		return option;</span>
+<span class="fc" id="L1338">		return option;</span>
 	}
 
 	@Override
 	public PathSystem getPathSystem() {
-<span class="nc" id="L1344">		return pathSystem;</span>
+<span class="nc" id="L1343">		return pathSystem;</span>
 	}
 
 	@Override
 	public String getFromMd5(String md5) {
-<span class="fc" id="L1349">		return md5map.get(md5);</span>
+<span class="fc" id="L1348">		return md5map.get(md5);</span>
 	}
 
 }

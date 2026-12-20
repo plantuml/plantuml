@@ -52,7 +52,6 @@ import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.ProtectedCommand;
 import net.sourceforge.plantuml.klimt.color.ColorMapper;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
 import net.sourceforge.plantuml.klimt.geom.VerticalAlignment;
@@ -68,140 +67,136 @@ public abstract class AbstractDiagram implements Diagram {
 
 	private final UmlSource source;
 	private Scale scale;
-<span class="fc" id="L71">	private int splitPagesHorizontal = 1;</span>
-<span class="fc" id="L72">	private int splitPagesVertical = 1;</span>
+<span class="fc" id="L70">	private int splitPagesHorizontal = 1;</span>
+<span class="fc" id="L71">	private int splitPagesVertical = 1;</span>
 	private final Map&lt;String, String&gt; md5map;
 
 	private final PreprocessingArtifact preprocessing;
 
-<span class="fc" id="L77">	public AbstractDiagram(UmlSource source, PreprocessingArtifact preprocessing) {</span>
-<span class="fc" id="L78">		this.source = Objects.requireNonNull(source);</span>
-<span class="fc" id="L79">		this.preprocessing = preprocessing;</span>
-<span class="fc" id="L80">		this.md5map = source.getMd5map();</span>
-<span class="fc" id="L81">	}</span>
+<span class="fc" id="L76">	public AbstractDiagram(UmlSource source, PreprocessingArtifact preprocessing) {</span>
+<span class="fc" id="L77">		this.source = Objects.requireNonNull(source);</span>
+<span class="fc" id="L78">		this.preprocessing = preprocessing;</span>
+<span class="fc" id="L79">		this.md5map = source.getMd5map();</span>
+<span class="fc" id="L80">	}</span>
 
 	public Map&lt;String, String&gt; getMd5map() {
-<span class="fc" id="L84">		return md5map;</span>
+<span class="fc" id="L83">		return md5map;</span>
 	}
 
 	public PathSystem getPathSystem() {
-<span class="fc" id="L88">		return PathSystem.fetch();</span>
+<span class="fc" id="L87">		return PathSystem.fetch();</span>
 	}
 
 	private String getVersion() {
-<span class="fc" id="L92">		return Version.versionString();</span>
+<span class="fc" id="L91">		return Version.versionString();</span>
 	}
 
 	@Override
 	final public String getMetadata() {
-<span class="pc bpc" id="L97" title="1 of 2 branches missed.">		if (source == null)</span>
-<span class="nc" id="L98">			return getVersion();</span>
+<span class="pc bpc" id="L96" title="1 of 2 branches missed.">		if (source == null)</span>
+<span class="nc" id="L97">			return getVersion();</span>
 
-<span class="fc" id="L100">		final String rawString = source.getRawString(&quot;\n&quot;);</span>
-<span class="fc" id="L101">		final String plainString = source.getPlainString(&quot;\n&quot;);</span>
-<span class="pc bpc" id="L102" title="1 of 4 branches missed.">		if (rawString != null &amp;&amp; rawString.equals(plainString))</span>
-<span class="fc" id="L103">			return rawString + BackSlash.NEWLINE + getVersion();</span>
+<span class="fc" id="L99">		final String rawString = source.getRawString(&quot;\n&quot;);</span>
+<span class="fc" id="L100">		final String plainString = source.getPlainString(&quot;\n&quot;);</span>
+<span class="pc bpc" id="L101" title="1 of 4 branches missed.">		if (rawString != null &amp;&amp; rawString.equals(plainString))</span>
+<span class="fc" id="L102">			return rawString + BackSlash.NEWLINE + getVersion();</span>
 
-<span class="fc" id="L105">		return rawString + BackSlash.NEWLINE + plainString + BackSlash.NEWLINE + getVersion();</span>
+<span class="fc" id="L104">		return rawString + BackSlash.NEWLINE + plainString + BackSlash.NEWLINE + getVersion();</span>
 	}
 
 	@Override
 	final public UmlSource getSource() {
-<span class="fc" id="L110">		return source;</span>
+<span class="fc" id="L109">		return source;</span>
 	}
 
 	public final String getFlashData() {
-<span class="fc" id="L114">		final UmlSource source = getSource();</span>
-<span class="pc bpc" id="L115" title="1 of 2 branches missed.">		if (source == null)</span>
-<span class="nc" id="L116">			return &quot;&quot;;</span>
+<span class="fc" id="L113">		final UmlSource source = getSource();</span>
+<span class="pc bpc" id="L114" title="1 of 2 branches missed.">		if (source == null)</span>
+<span class="nc" id="L115">			return &quot;&quot;;</span>
 
-<span class="fc" id="L118">		return source.getPlainString(&quot;\n&quot;);</span>
+<span class="fc" id="L117">		return source.getPlainString(&quot;\n&quot;);</span>
 	}
 
 	final public long seed() {
-<span class="pc bpc" id="L122" title="1 of 2 branches missed.">		if (source == null)</span>
-<span class="nc" id="L123">			return 42;</span>
+<span class="pc bpc" id="L121" title="1 of 2 branches missed.">		if (source == null)</span>
+<span class="nc" id="L122">			return 42;</span>
 
-<span class="fc" id="L125">		return getSource().seed();</span>
+<span class="fc" id="L124">		return getSource().seed();</span>
 	}
 
 	@Override
 	public int getNbImages() {
-<span class="fc" id="L130">		return 1;</span>
+<span class="fc" id="L129">		return 1;</span>
 	}
 
 	public int getSplitPagesHorizontal() {
-<span class="fc" id="L134">		return splitPagesHorizontal;</span>
+<span class="fc" id="L133">		return splitPagesHorizontal;</span>
 	}
 
 	public void setSplitPagesHorizontal(int splitPagesHorizontal) {
-<span class="fc" id="L138">		this.splitPagesHorizontal = splitPagesHorizontal;</span>
-<span class="fc" id="L139">	}</span>
+<span class="fc" id="L137">		this.splitPagesHorizontal = splitPagesHorizontal;</span>
+<span class="fc" id="L138">	}</span>
 
 	public int getSplitPagesVertical() {
-<span class="fc" id="L142">		return splitPagesVertical;</span>
+<span class="fc" id="L141">		return splitPagesVertical;</span>
 	}
 
 	public void setSplitPagesVertical(int splitPagesVertical) {
-<span class="fc" id="L146">		this.splitPagesVertical = splitPagesVertical;</span>
-<span class="fc" id="L147">	}</span>
+<span class="fc" id="L145">		this.splitPagesVertical = splitPagesVertical;</span>
+<span class="fc" id="L146">	}</span>
 
 	public DisplayPositioned getTitle() {
-<span class="pc bpc" id="L150" title="1 of 2 branches missed.">		if (source == null)</span>
-<span class="nc" id="L151">			return DisplayPositioned.single(Display.empty(), HorizontalAlignment.CENTER, VerticalAlignment.TOP);</span>
+<span class="pc bpc" id="L149" title="1 of 2 branches missed.">		if (source == null)</span>
+<span class="nc" id="L150">			return DisplayPositioned.single(Display.empty(), HorizontalAlignment.CENTER, VerticalAlignment.TOP);</span>
 
-<span class="fc" id="L153">		return DisplayPositioned.single(source.getTitle(), HorizontalAlignment.CENTER, VerticalAlignment.TOP);</span>
+<span class="fc" id="L152">		return DisplayPositioned.single(source.getTitle(), HorizontalAlignment.CENTER, VerticalAlignment.TOP);</span>
 	}
 
 	@Override
 	public String getWarningOrError() {
-<span class="fc" id="L158">		return null;</span>
+<span class="fc" id="L157">		return null;</span>
 	}
 
 	@Override
 	public String checkFinalError() {
-<span class="fc" id="L163">		return null;</span>
+<span class="fc" id="L162">		return null;</span>
 	}
 
 	public void makeDiagramReady() {
-<span class="fc" id="L167">	}</span>
+<span class="fc" id="L166">	}</span>
 
 	public boolean isIncomplete() {
-<span class="fc" id="L170">		return false;</span>
+<span class="fc" id="L169">		return false;</span>
 	}
 
 	public CommandExecutionResult executeCommand(Command cmd, BlocLines lines, ParserPass currentPass) {
-<span class="fc" id="L174">		cmd = new ProtectedCommand(cmd);</span>
-		try {
-<span class="fc" id="L176">			return cmd.execute(this, lines, currentPass);</span>
-<span class="nc" id="L177">		} catch (NoSuchColorException e) {</span>
-<span class="nc" id="L178">			return CommandExecutionResult.badColor();</span>
-		}
+<span class="fc" id="L173">		cmd = new ProtectedCommand(cmd);</span>
+<span class="fc" id="L174">		return cmd.execute(this, lines, currentPass);</span>
 	}
 
 	public String explain(Command cmd, BlocLines lines) {
-<span class="fc" id="L183">		return cmd.explain(lines);</span>
+<span class="fc" id="L178">		return cmd.explain(lines);</span>
 	}
 
 	@Override
 	public boolean hasUrl() {
-<span class="nc" id="L188">		return false;</span>
+<span class="nc" id="L183">		return false;</span>
 	}
 
 	public HColor calculateBackColor() {
-<span class="fc" id="L192">		return null;</span>
+<span class="fc" id="L187">		return null;</span>
 	}
 
 	final public void setScale(Scale scale) {
-<span class="fc" id="L196">		this.scale = scale;</span>
-<span class="fc" id="L197">	}</span>
+<span class="fc" id="L191">		this.scale = scale;</span>
+<span class="fc" id="L192">	}</span>
 
 	final public Scale getScale() {
-<span class="fc" id="L200">		return scale;</span>
+<span class="fc" id="L195">		return scale;</span>
 	}
 
 	protected ColorMapper muteColorMapper(ColorMapper init) {
-<span class="fc" id="L204">		return init;</span>
+<span class="fc" id="L199">		return init;</span>
 	}
 
 	/**
@@ -210,64 +205,64 @@ public abstract class AbstractDiagram implements Diagram {
 	 * TextBlock export path.
 	 */
 	protected ImageData exportXmi(OutputStream os, FileFormat fileFormat) throws IOException {
-<span class="nc" id="L213">		return null;</span>
+<span class="nc" id="L208">		return null;</span>
 	}
 
 	/** @see #exportXmi */
 	protected ImageData exportScxml(OutputStream os) throws IOException {
-<span class="nc" id="L218">		return null;</span>
+<span class="nc" id="L213">		return null;</span>
 	}
 
 	/** @see #exportXmi */
 	protected ImageData exportGraphml(OutputStream os) throws IOException {
-<span class="nc" id="L223">		return null;</span>
+<span class="nc" id="L218">		return null;</span>
 	}
 
 	/** @see #exportXmi */
 	protected ImageData exportTxt(OutputStream os, int index, FileFormat fileFormat) throws IOException {
-<span class="fc" id="L228">		return null;</span>
+<span class="fc" id="L223">		return null;</span>
 	}
 
 	public ClockwiseTopRightBottomLeft getDefaultMargins() {
-<span class="fc" id="L232">		return ClockwiseTopRightBottomLeft.same(0);</span>
+<span class="fc" id="L227">		return ClockwiseTopRightBottomLeft.same(0);</span>
 	}
 
 	@Override
 	public Display getTitleDisplay() {
-<span class="fc" id="L237">		return Display.NULL;</span>
+<span class="fc" id="L232">		return Display.NULL;</span>
 	}
 
 	@Override
 	public Set&lt;ParserPass&gt; getRequiredPass() {
-<span class="fc" id="L242">		return EnumSet.of(ParserPass.ONE);</span>
+<span class="fc" id="L237">		return EnumSet.of(ParserPass.ONE);</span>
 	}
 
 	public void startingPass(ParserPass pass) {
-<span class="fc" id="L246">	}</span>
+<span class="fc" id="L241">	}</span>
 
 	final public PreprocessingArtifact getPreprocessingArtifact() {
-<span class="fc" id="L249">		return preprocessing;</span>
+<span class="fc" id="L244">		return preprocessing;</span>
 	}
 
 	@Override
 	public void addWarning(Warning warning) {
-<span class="nc" id="L254">		throw new UnsupportedOperationException();</span>
+<span class="nc" id="L249">		throw new UnsupportedOperationException();</span>
 
 	}
 
 	@Override
 	public Collection&lt;Warning&gt; getWarnings() {
-<span class="nc" id="L260">		return preprocessing.getWarnings();</span>
+<span class="nc" id="L255">		return preprocessing.getWarnings();</span>
 	}
 
 	@Override
 	public InstallationRequirement getInstallationRequirement() {
-<span class="nc" id="L265">		return InstallationRequirement.NONE;</span>
+<span class="nc" id="L260">		return InstallationRequirement.NONE;</span>
 	}
 
 	@Override
 	public Throwable getRootCause() {
-<span class="fc" id="L270">		return null;</span>
+<span class="fc" id="L265">		return null;</span>
 	}
 
 }

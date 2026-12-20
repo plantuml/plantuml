@@ -51,7 +51,6 @@ import net.sourceforge.plantuml.activitydiagram3.gtile.GtileAssembly;
 import net.sourceforge.plantuml.activitydiagram3.gtile.GtileEmpty;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.klimt.color.Colors;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.VerticalAlignment;
@@ -63,173 +62,173 @@ import net.sourceforge.plantuml.utils.MyCollections;
 
 public class InstructionList extends WithNote implements Instruction, InstructionCollection {
 
-<span class="fc" id="L66">	private final List&lt;Instruction&gt; all = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L65">	private final List&lt;Instruction&gt; all = new ArrayList&lt;&gt;();</span>
 	private final Swimlane defaultSwimlane;
 
 	@Override
 	public boolean containsBreak() {
-<span class="nc bnc" id="L71" title="All 2 branches missed.">		for (Instruction ins : all)</span>
-<span class="nc bnc" id="L72" title="All 2 branches missed.">			if (ins.containsBreak())</span>
-<span class="nc" id="L73">				return true;</span>
+<span class="nc bnc" id="L70" title="All 2 branches missed.">		for (Instruction ins : all)</span>
+<span class="nc bnc" id="L71" title="All 2 branches missed.">			if (ins.containsBreak())</span>
+<span class="nc" id="L72">				return true;</span>
 
-<span class="nc" id="L75">		return false;</span>
+<span class="nc" id="L74">		return false;</span>
 	}
 
 	public static InstructionList empty() {
-<span class="fc" id="L79">		return new InstructionList(null);</span>
+<span class="fc" id="L78">		return new InstructionList(null);</span>
 	}
 
-<span class="fc" id="L82">	public InstructionList(Swimlane defaultSwimlane) {</span>
-<span class="fc" id="L83">		this.defaultSwimlane = defaultSwimlane;</span>
-<span class="fc" id="L84">	}</span>
+<span class="fc" id="L81">	public InstructionList(Swimlane defaultSwimlane) {</span>
+<span class="fc" id="L82">		this.defaultSwimlane = defaultSwimlane;</span>
+<span class="fc" id="L83">	}</span>
 
 	public boolean isEmpty() {
-<span class="fc" id="L87">		return all.isEmpty();</span>
+<span class="fc" id="L86">		return all.isEmpty();</span>
 	}
 
 	public boolean isOnlySingleStopOrSpot() {
-<span class="fc bfc" id="L91" title="All 2 branches covered.">		if (all.size() != 1)</span>
-<span class="fc" id="L92">			return false;</span>
+<span class="fc bfc" id="L90" title="All 2 branches covered.">		if (all.size() != 1)</span>
+<span class="fc" id="L91">			return false;</span>
 
-<span class="fc" id="L94">		final Instruction last = getLast();</span>
+<span class="fc" id="L93">		final Instruction last = getLast();</span>
 
-<span class="pc bpc" id="L96" title="1 of 2 branches missed.">		if (last instanceof InstructionSimple)</span>
-<span class="fc" id="L97">			return ((InstructionSimple) last).isKilled();</span>
+<span class="pc bpc" id="L95" title="1 of 2 branches missed.">		if (last instanceof InstructionSimple)</span>
+<span class="fc" id="L96">			return ((InstructionSimple) last).isKilled();</span>
 
-<span class="nc bnc" id="L99" title="All 2 branches missed.">		if (last instanceof InstructionSpot)</span>
-<span class="nc" id="L100">			return true;</span>
+<span class="nc bnc" id="L98" title="All 2 branches missed.">		if (last instanceof InstructionSpot)</span>
+<span class="nc" id="L99">			return true;</span>
 
-<span class="nc bnc" id="L102" title="All 2 branches missed.">		if (last instanceof InstructionStop)</span>
-<span class="nc bnc" id="L103" title="All 2 branches missed.">			return ((InstructionStop) last).hasNotes() == false;</span>
+<span class="nc bnc" id="L101" title="All 2 branches missed.">		if (last instanceof InstructionStop)</span>
+<span class="nc bnc" id="L102" title="All 2 branches missed.">			return ((InstructionStop) last).hasNotes() == false;</span>
 
-<span class="nc bnc" id="L105" title="All 2 branches missed.">		if (last instanceof InstructionEnd)</span>
-<span class="nc bnc" id="L106" title="All 2 branches missed.">			return ((InstructionEnd) last).hasNotes() == false;</span>
+<span class="nc bnc" id="L104" title="All 2 branches missed.">		if (last instanceof InstructionEnd)</span>
+<span class="nc bnc" id="L105" title="All 2 branches missed.">			return ((InstructionEnd) last).hasNotes() == false;</span>
 
-<span class="nc" id="L108">		return false;</span>
+<span class="nc" id="L107">		return false;</span>
 	}
 
 	@Override
 	public CommandExecutionResult add(Instruction ins) {
-<span class="fc" id="L113">		all.add(ins);</span>
-<span class="fc" id="L114">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L112">		all.add(ins);</span>
+<span class="fc" id="L113">		return CommandExecutionResult.ok();</span>
 	}
 
 	@Override
 	public Gtile createGtile(ISkinParam skinParam, StringBounder stringBounder) {
-<span class="nc bnc" id="L119" title="All 2 branches missed.">		if (all.size() == 0)</span>
-<span class="nc" id="L120">			return new GtileEmpty(stringBounder, skinParam, defaultSwimlane);</span>
+<span class="nc bnc" id="L118" title="All 2 branches missed.">		if (all.size() == 0)</span>
+<span class="nc" id="L119">			return new GtileEmpty(stringBounder, skinParam, defaultSwimlane);</span>
 
-<span class="nc" id="L122">		Gtile result = null;</span>
-<span class="nc bnc" id="L123" title="All 2 branches missed.">		for (Instruction ins : all) {</span>
-<span class="nc" id="L124">			final Gtile cur = ins.createGtile(skinParam, stringBounder);</span>
+<span class="nc" id="L121">		Gtile result = null;</span>
+<span class="nc bnc" id="L122" title="All 2 branches missed.">		for (Instruction ins : all) {</span>
+<span class="nc" id="L123">			final Gtile cur = ins.createGtile(skinParam, stringBounder);</span>
 
-<span class="nc bnc" id="L126" title="All 2 branches missed.">			if (result == null)</span>
-<span class="nc" id="L127">				result = cur;</span>
+<span class="nc bnc" id="L125" title="All 2 branches missed.">			if (result == null)</span>
+<span class="nc" id="L126">				result = cur;</span>
 			else
-<span class="nc" id="L129">				result = new GtileAssembly(result, cur, ins.getInLinkRendering());</span>
+<span class="nc" id="L128">				result = new GtileAssembly(result, cur, ins.getInLinkRendering());</span>
 
-<span class="nc" id="L131">		}</span>
-<span class="nc" id="L132">		return result;</span>
+<span class="nc" id="L130">		}</span>
+<span class="nc" id="L131">		return result;</span>
 	}
 
 	@Override
-	public Ftile createFtile(FtileFactory factory) throws NoSuchColorException {
-<span class="fc bfc" id="L137" title="All 2 branches covered.">		if (all.size() == 0) {</span>
-<span class="fc" id="L138">			Ftile result = new FtileEmpty(factory.skinParam(), defaultSwimlane);</span>
+	public Ftile createFtile(FtileFactory factory) {
+<span class="fc bfc" id="L136" title="All 2 branches covered.">		if (all.size() == 0) {</span>
+<span class="fc" id="L137">			Ftile result = new FtileEmpty(factory.skinParam(), defaultSwimlane);</span>
 			// Not a typo, in that case, we decide to decorate the entry link.
-<span class="fc bfc" id="L140" title="All 2 branches covered.">			if (outlinkRendering != null)</span>
-<span class="fc" id="L141">				result = factory.decorateIn(result, outlinkRendering);</span>
-<span class="fc" id="L142">			return result;</span>
+<span class="fc bfc" id="L139" title="All 2 branches covered.">			if (outlinkRendering != null)</span>
+<span class="fc" id="L140">				result = factory.decorateIn(result, outlinkRendering);</span>
+<span class="fc" id="L141">			return result;</span>
 		}
 
-<span class="fc" id="L145">		final List&lt;WeldingPoint&gt; breaks = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L146">		Ftile result = eventuallyAddNote(factory, null, getSwimlaneIn(), VerticalAlignment.CENTER);</span>
-<span class="fc bfc" id="L147" title="All 2 branches covered.">		for (Instruction ins : all) {</span>
-<span class="fc" id="L148">			Ftile cur = ins.createFtile(factory);</span>
-<span class="fc" id="L149">			breaks.addAll(cur.getWeldingPoints());</span>
-<span class="fc bfc" id="L150" title="All 2 branches covered.">			if (ins.getInLinkRendering().isNone() == false)</span>
-<span class="fc" id="L151">				cur = factory.decorateIn(cur, ins.getInLinkRendering());</span>
+<span class="fc" id="L144">		final List&lt;WeldingPoint&gt; breaks = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L145">		Ftile result = eventuallyAddNote(factory, null, getSwimlaneIn(), VerticalAlignment.CENTER);</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">		for (Instruction ins : all) {</span>
+<span class="fc" id="L147">			Ftile cur = ins.createFtile(factory);</span>
+<span class="fc" id="L148">			breaks.addAll(cur.getWeldingPoints());</span>
+<span class="fc bfc" id="L149" title="All 2 branches covered.">			if (ins.getInLinkRendering().isNone() == false)</span>
+<span class="fc" id="L150">				cur = factory.decorateIn(cur, ins.getInLinkRendering());</span>
 
-<span class="fc bfc" id="L153" title="All 2 branches covered.">			if (result == null)</span>
-<span class="fc" id="L154">				result = cur;</span>
+<span class="fc bfc" id="L152" title="All 2 branches covered.">			if (result == null)</span>
+<span class="fc" id="L153">				result = cur;</span>
 			else
-<span class="fc" id="L156">				result = factory.assembly(result, cur);</span>
-<span class="fc" id="L157">		}</span>
+<span class="fc" id="L155">				result = factory.assembly(result, cur);</span>
+<span class="fc" id="L156">		}</span>
 
-<span class="fc bfc" id="L159" title="All 2 branches covered.">		if (outlinkRendering != null)</span>
-<span class="fc" id="L160">			result = factory.decorateOut(result, outlinkRendering);</span>
+<span class="fc bfc" id="L158" title="All 2 branches covered.">		if (outlinkRendering != null)</span>
+<span class="fc" id="L159">			result = factory.decorateOut(result, outlinkRendering);</span>
 
-<span class="pc bpc" id="L162" title="1 of 2 branches missed.">		if (breaks.size() &gt; 0)</span>
-<span class="nc" id="L163">			result = new FtileDecorateWelding(result, breaks);</span>
+<span class="pc bpc" id="L161" title="1 of 2 branches missed.">		if (breaks.size() &gt; 0)</span>
+<span class="nc" id="L162">			result = new FtileDecorateWelding(result, breaks);</span>
 
-<span class="fc" id="L165">		return result;</span>
+<span class="fc" id="L164">		return result;</span>
 	}
 
 	@Override
 	final public boolean kill() {
-<span class="nc bnc" id="L170" title="All 2 branches missed.">		if (all.size() == 0)</span>
-<span class="nc" id="L171">			return false;</span>
+<span class="nc bnc" id="L169" title="All 2 branches missed.">		if (all.size() == 0)</span>
+<span class="nc" id="L170">			return false;</span>
 
-<span class="nc" id="L173">		return getLast().kill();</span>
+<span class="nc" id="L172">		return getLast().kill();</span>
 	}
 
 	@Override
 	public LinkRendering getInLinkRendering() {
-<span class="nc" id="L178">		return all.iterator().next().getInLinkRendering();</span>
+<span class="nc" id="L177">		return all.iterator().next().getInLinkRendering();</span>
 	}
 
 	@Override
 	public Instruction getLast() {
-<span class="pc bpc" id="L183" title="1 of 2 branches missed.">		if (all.size() == 0)</span>
-<span class="nc" id="L184">			return null;</span>
+<span class="pc bpc" id="L182" title="1 of 2 branches missed.">		if (all.size() == 0)</span>
+<span class="nc" id="L183">			return null;</span>
 
-<span class="fc" id="L186">		return all.get(all.size() - 1);</span>
+<span class="fc" id="L185">		return all.get(all.size() - 1);</span>
 	}
 
 	@Override
 	public boolean addNote(Display note, NotePosition position, NoteType type, Colors colors, Swimlane swimlaneNote,
 			Stereotype stereotype) {
-<span class="pc bpc" id="L192" title="1 of 2 branches missed.">		if (getLast() == null)</span>
-<span class="nc" id="L193">			return super.addNote(note, position, type, colors, swimlaneNote, stereotype);</span>
+<span class="pc bpc" id="L191" title="1 of 2 branches missed.">		if (getLast() == null)</span>
+<span class="nc" id="L192">			return super.addNote(note, position, type, colors, swimlaneNote, stereotype);</span>
 
-<span class="fc" id="L195">		return getLast().addNote(note, position, type, colors, swimlaneNote, stereotype);</span>
+<span class="fc" id="L194">		return getLast().addNote(note, position, type, colors, swimlaneNote, stereotype);</span>
 	}
 
 	@Override
 	public Set&lt;Swimlane&gt; getSwimlanes() {
-<span class="nc" id="L200">		return getSwimlanes2(all);</span>
+<span class="nc" id="L199">		return getSwimlanes2(all);</span>
 	}
 
 	@Override
 	public Swimlane getSwimlaneIn() {
-<span class="fc" id="L205">		return defaultSwimlane;</span>
+<span class="fc" id="L204">		return defaultSwimlane;</span>
 	}
 
 	@Override
 	public Swimlane getSwimlaneOut() {
-<span class="nc" id="L210">		final Set&lt;Swimlane&gt; swimlanes = getSwimlanes();</span>
-<span class="nc bnc" id="L211" title="All 2 branches missed.">		if (swimlanes.size() == 0)</span>
-<span class="nc" id="L212">			return null;</span>
+<span class="nc" id="L209">		final Set&lt;Swimlane&gt; swimlanes = getSwimlanes();</span>
+<span class="nc bnc" id="L210" title="All 2 branches missed.">		if (swimlanes.size() == 0)</span>
+<span class="nc" id="L211">			return null;</span>
 
-<span class="nc bnc" id="L214" title="All 2 branches missed.">		if (swimlanes.size() == 1)</span>
-<span class="nc" id="L215">			return swimlanes.iterator().next();</span>
+<span class="nc bnc" id="L213" title="All 2 branches missed.">		if (swimlanes.size() == 1)</span>
+<span class="nc" id="L214">			return swimlanes.iterator().next();</span>
 
-<span class="nc" id="L217">		return getLast().getSwimlaneOut();</span>
+<span class="nc" id="L216">		return getLast().getSwimlaneOut();</span>
 	}
 
 	public static Set&lt;Swimlane&gt; getSwimlanes2(List&lt;? extends Instruction&gt; list) {
-<span class="nc" id="L221">		final Set&lt;Swimlane&gt; result = new HashSet&lt;&gt;();</span>
-<span class="nc bnc" id="L222" title="All 2 branches missed.">		for (Instruction ins : list)</span>
-<span class="nc" id="L223">			result.addAll(ins.getSwimlanes());</span>
+<span class="nc" id="L220">		final Set&lt;Swimlane&gt; result = new HashSet&lt;&gt;();</span>
+<span class="nc bnc" id="L221" title="All 2 branches missed.">		for (Instruction ins : list)</span>
+<span class="nc" id="L222">			result.addAll(ins.getSwimlanes());</span>
 
-<span class="nc" id="L225">		return MyCollections.unmodifiableSet(result);</span>
+<span class="nc" id="L224">		return MyCollections.unmodifiableSet(result);</span>
 	}
 
 	private LinkRendering outlinkRendering;
 
 	public void setOutRendering(LinkRendering outlinkRendering) {
-<span class="fc" id="L231">		this.outlinkRendering = outlinkRendering;</span>
-<span class="fc" id="L232">	}</span>
+<span class="fc" id="L230">		this.outlinkRendering = outlinkRendering;</span>
+<span class="fc" id="L231">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

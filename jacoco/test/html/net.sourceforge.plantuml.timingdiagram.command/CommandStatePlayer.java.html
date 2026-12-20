@@ -43,8 +43,8 @@ import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
+import net.sourceforge.plantuml.klimt.color.Colors;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
@@ -127,20 +127,22 @@ public abstract class CommandStatePlayer extends SingleLineCommand2&lt;TimingDia
 
 	@Override
 	final protected CommandExecutionResult executeArg(TimingDiagram diagram, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
+			ParserPass currentPass) {
 <span class="fc" id="L131">		final String full = arg.get(&quot;FULL&quot;, 0);</span>
 <span class="fc" id="L132">		final String stereotype = arg.getLazzy(&quot;STEREOTYPE&quot;, 0);</span>
-<span class="fc" id="L133">		final HColor backColor = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet())</span>
-<span class="fc" id="L134">				.getColor(ColorType.BACK);</span>
+<span class="fc" id="L133">		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());</span>
+<span class="pc bpc" id="L134" title="1 of 2 branches missed.">		if (colors == null)</span>
+<span class="nc" id="L135">			return CommandExecutionResult.badColor();</span>
+<span class="fc" id="L136">		final HColor backColor = colors.getColor(ColorType.BACK);</span>
 
-<span class="pc bpc" id="L136" title="1 of 4 branches missed.">		createPlayer(diagram, arg.get(&quot;CODE&quot;, 0), full == null ? &quot;&quot; : full, arg.get(&quot;COMPACT&quot;, 0) != null,</span>
-<span class="pc bpc" id="L137" title="1 of 2 branches missed.">				stereotype == null ? null : Stereotype.build(stereotype), backColor);</span>
-<span class="fc" id="L138">		return CommandExecutionResult.ok();</span>
+<span class="pc bpc" id="L138" title="1 of 4 branches missed.">		createPlayer(diagram, arg.get(&quot;CODE&quot;, 0), full == null ? &quot;&quot; : full, arg.get(&quot;COMPACT&quot;, 0) != null,</span>
+<span class="pc bpc" id="L139" title="1 of 2 branches missed.">				stereotype == null ? null : Stereotype.build(stereotype), backColor);</span>
+<span class="fc" id="L140">		return CommandExecutionResult.ok();</span>
 	}
 
 	@Override
 	public final Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L143">		return firstTokens;</span>
+<span class="fc" id="L145">		return firstTokens;</span>
 	}
 
 }

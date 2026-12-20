@@ -42,8 +42,8 @@ import net.sourceforge.plantuml.annotation.Explain;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
+import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
@@ -109,7 +109,7 @@ public class CommandReturn extends SingleLineCommand2&lt;SequenceDiagram&gt; {
 
 	@Override
 	protected CommandExecutionResult executeArg(SequenceDiagram diagram, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
+			ParserPass currentPass) {
 
 <span class="fc" id="L114">		AbstractMessage message1 = diagram.getActivatingMessage();</span>
 <span class="fc" id="L115">		boolean doDeactivation = true;</span>
@@ -124,34 +124,38 @@ public class CommandReturn extends SingleLineCommand2&lt;SequenceDiagram&gt; {
 
 <span class="fc" id="L125">		ArrowConfiguration arrow = message1.getArrowConfiguration().withBody(ArrowBody.DOTTED);</span>
 <span class="fc" id="L126">		final String color = arg.get(&quot;COLOR&quot;, 0);</span>
-<span class="pc bpc" id="L127" title="1 of 2 branches missed.">		if (color != null)</span>
-<span class="nc" id="L128">			arrow = arrow.withColor(HColorSet.instance().getColor(color));</span>
+<span class="pc bpc" id="L127" title="1 of 2 branches missed.">		if (color != null) {</span>
+<span class="nc" id="L128">			final HColor arrowColor = HColorSet.instance().getColorOrNull(color);</span>
+<span class="nc bnc" id="L129" title="All 2 branches missed.">			if (arrowColor == null)</span>
+<span class="nc" id="L130">				return CommandExecutionResult.badColor();</span>
+<span class="nc" id="L131">			arrow = arrow.withColor(arrowColor);</span>
+		}
 
-<span class="fc" id="L130">		final Display display = Display.getWithNewlines(diagram.getPragma(), arg.get(&quot;MESSAGE&quot;, 0));</span>
+<span class="fc" id="L134">		final Display display = Display.getWithNewlines(diagram.getPragma(), arg.get(&quot;MESSAGE&quot;, 0));</span>
 		final AbstractMessage message2;
-<span class="pc bpc" id="L132" title="1 of 2 branches missed.">		if (message1 instanceof MessageExo) {</span>
-<span class="nc" id="L133">			final MessageExo exo1 = (MessageExo) message1;</span>
-<span class="nc" id="L134">			message2 = new MessageExo(diagram.getSkinParam().getCurrentStyleBuilder(), exo1.getParticipant(),</span>
-<span class="nc" id="L135">					exo1.getType().reverse(), display, arrow, diagram.getNextMessageNumber(), false, location);</span>
-<span class="nc" id="L136">		} else {</span>
-<span class="fc" id="L137">			message2 = new Message(diagram.getSkinParam().getCurrentStyleBuilder(), message1.getParticipant2(),</span>
-<span class="fc" id="L138">					message1.getParticipant1(), display, arrow, diagram.getNextMessageNumber(), location);</span>
-<span class="pc bpc" id="L139" title="1 of 2 branches missed.">			final boolean parallel = arg.get(&quot;PARALLEL&quot;, 0) != null;</span>
-<span class="pc bpc" id="L140" title="1 of 2 branches missed.">			if (parallel)</span>
-<span class="nc" id="L141">				message2.goParallel();</span>
+<span class="pc bpc" id="L136" title="1 of 2 branches missed.">		if (message1 instanceof MessageExo) {</span>
+<span class="nc" id="L137">			final MessageExo exo1 = (MessageExo) message1;</span>
+<span class="nc" id="L138">			message2 = new MessageExo(diagram.getSkinParam().getCurrentStyleBuilder(), exo1.getParticipant(),</span>
+<span class="nc" id="L139">					exo1.getType().reverse(), display, arrow, diagram.getNextMessageNumber(), false, location);</span>
+<span class="nc" id="L140">		} else {</span>
+<span class="fc" id="L141">			message2 = new Message(diagram.getSkinParam().getCurrentStyleBuilder(), message1.getParticipant2(),</span>
+<span class="fc" id="L142">					message1.getParticipant1(), display, arrow, diagram.getNextMessageNumber(), location);</span>
+<span class="pc bpc" id="L143" title="1 of 2 branches missed.">			final boolean parallel = arg.get(&quot;PARALLEL&quot;, 0) != null;</span>
+<span class="pc bpc" id="L144" title="1 of 2 branches missed.">			if (parallel)</span>
+<span class="nc" id="L145">				message2.goParallel();</span>
 
 		}
-<span class="fc" id="L144">		final CommandExecutionResult status = diagram.addMessage(message2);</span>
-<span class="pc bpc" id="L145" title="1 of 2 branches missed.">		if (status.isOk() == false)</span>
-<span class="nc" id="L146">			return status;</span>
+<span class="fc" id="L148">		final CommandExecutionResult status = diagram.addMessage(message2);</span>
+<span class="pc bpc" id="L149" title="1 of 2 branches missed.">		if (status.isOk() == false)</span>
+<span class="nc" id="L150">			return status;</span>
 
-<span class="pc bpc" id="L148" title="1 of 2 branches missed.">		if (doDeactivation) {</span>
-<span class="nc" id="L149">			final String error = diagram.activate(message1.getParticipant2(), LifeEventType.DEACTIVATE, null);</span>
-<span class="nc bnc" id="L150" title="All 2 branches missed.">			if (error != null)</span>
-<span class="nc" id="L151">				return CommandExecutionResult.error(error);</span>
+<span class="pc bpc" id="L152" title="1 of 2 branches missed.">		if (doDeactivation) {</span>
+<span class="nc" id="L153">			final String error = diagram.activate(message1.getParticipant2(), LifeEventType.DEACTIVATE, null);</span>
+<span class="nc bnc" id="L154" title="All 2 branches missed.">			if (error != null)</span>
+<span class="nc" id="L155">				return CommandExecutionResult.error(error);</span>
 
 		}
-<span class="fc" id="L154">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L158">		return CommandExecutionResult.ok();</span>
 
 	}
 
@@ -160,12 +164,12 @@ public class CommandReturn extends SingleLineCommand2&lt;SequenceDiagram&gt; {
 	// out: it no longer reaches this command.
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensSlow() {
-<span class="fc" id="L163">		return FIRST_TOKENS;</span>
+<span class="fc" id="L167">		return FIRST_TOKENS;</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L168">		return FIRST_TOKENS;</span>
+<span class="fc" id="L172">		return FIRST_TOKENS;</span>
 	}
 
 }

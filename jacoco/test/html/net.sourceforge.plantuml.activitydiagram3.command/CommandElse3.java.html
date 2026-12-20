@@ -45,7 +45,6 @@ import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.descdiagram.command.CommandLinkElement;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
@@ -56,16 +55,16 @@ import net.sourceforge.plantuml.utils.LineLocation;
 
 public class CommandElse3 extends SingleLineCommand2&lt;ActivityDiagram3&gt; {
 
-<span class="fc" id="L59">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;else&quot;);</span>
+<span class="fc" id="L58">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;else&quot;);</span>
 
 	public CommandElse3() {
-<span class="fc" id="L62">		super(getRegexConcat());</span>
-<span class="fc" id="L63">	}</span>
+<span class="fc" id="L61">		super(getRegexConcat());</span>
+<span class="fc" id="L62">	}</span>
 
 	static IRegex getRegexConcat() {
-<span class="fc" id="L66">		return RegexConcat.build(CommandElse3.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L65">		return RegexConcat.build(CommandElse3.class.getName(), RegexLeaf.start(), //</span>
 				new RegexLeaf(&quot;else&quot;), //
-<span class="fc" id="L68">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L67">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexOptional(new RegexConcat( //
 						new RegexLeaf(&quot;\\(&quot;), //
 						new RegexOptional(new RegexOr(//
@@ -73,44 +72,46 @@ public class CommandElse3 extends SingleLineCommand2&lt;ActivityDiagram3&gt; {
 								new RegexLeaf(1, &quot;WHEN_COLOR&quot;, CommandLinkElement.STYLE_COLORS_MULTIPLES))), //
 						new RegexLeaf(1, &quot;WHEN&quot;, &quot;(.*?)&quot;), //
 						new RegexLeaf(&quot;\\)&quot;))), //
-<span class="fc" id="L76">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L75">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexLeaf(&quot;;?&quot;), //
-<span class="fc" id="L78">				RegexLeaf.end());</span>
+<span class="fc" id="L77">				RegexLeaf.end());</span>
 	}
 
 	@Override
 	@Explain
 	protected String explainArg(LineLocation location, RegexResult arg) {
-<span class="nc" id="L84">		final StringBuilder sb = new StringBuilder();</span>
+<span class="nc" id="L83">		final StringBuilder sb = new StringBuilder();</span>
 
 		// 'else (label)' starts the alternative branch of the enclosing 'if';
 		// the optional '(...)' group labels and colors the branch arrow.
-<span class="nc" id="L88">		sb.append(&quot;Starting the 'else' branch of the enclosing if&quot;);</span>
+<span class="nc" id="L87">		sb.append(&quot;Starting the 'else' branch of the enclosing if&quot;);</span>
 
-<span class="nc" id="L90">		final String when = arg.get(&quot;WHEN&quot;, 0);</span>
-<span class="nc bnc" id="L91" title="All 4 branches missed.">		if (when != null &amp;&amp; when.isEmpty() == false)</span>
-<span class="nc" id="L92">			sb.append(&quot;, labelled \&quot;&quot;).append(when).append(&quot;\&quot;&quot;);</span>
+<span class="nc" id="L89">		final String when = arg.get(&quot;WHEN&quot;, 0);</span>
+<span class="nc bnc" id="L90" title="All 4 branches missed.">		if (when != null &amp;&amp; when.isEmpty() == false)</span>
+<span class="nc" id="L91">			sb.append(&quot;, labelled \&quot;&quot;).append(when).append(&quot;\&quot;&quot;);</span>
 
-<span class="nc" id="L94">		final String color = arg.get(&quot;WHEN_COLOR&quot;, 0);</span>
-<span class="nc bnc" id="L95" title="All 2 branches missed.">		if (color != null)</span>
-<span class="nc" id="L96">			sb.append(&quot;, branch arrow color or style '&quot;).append(color).append(&quot;'&quot;);</span>
+<span class="nc" id="L93">		final String color = arg.get(&quot;WHEN_COLOR&quot;, 0);</span>
+<span class="nc bnc" id="L94" title="All 2 branches missed.">		if (color != null)</span>
+<span class="nc" id="L95">			sb.append(&quot;, branch arrow color or style '&quot;).append(color).append(&quot;'&quot;);</span>
 
-<span class="nc" id="L98">		return sb.toString();</span>
+<span class="nc" id="L97">		return sb.toString();</span>
 	}
 
 	@Override
-	protected CommandExecutionResult executeArg(ActivityDiagram3 diagram, LineLocation location, RegexResult arg, ParserPass currentPass)
-			throws NoSuchColorException {
+	protected CommandExecutionResult executeArg(ActivityDiagram3 diagram, LineLocation location, RegexResult arg,
+			ParserPass currentPass) {
 		// if (getSystem().getLastEntityConsulted() == null) {
 		// return CommandExecutionResult.error(&quot;No if for this endif&quot;);
 		// }
-<span class="fc" id="L107">		final LinkRendering when = CommandBackward3.getBackRendering(diagram, arg, &quot;WHEN&quot;);</span>
-<span class="fc" id="L108">		return diagram.else2(when);</span>
+<span class="fc" id="L106">		final LinkRendering when = CommandBackward3.getBackRendering(diagram, arg, &quot;WHEN&quot;);</span>
+<span class="pc bpc" id="L107" title="1 of 2 branches missed.">		if (when == null)</span>
+<span class="nc" id="L108">			return CommandExecutionResult.badColor();</span>
+<span class="fc" id="L109">		return diagram.else2(when);</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L113">		return FIRST_TOKENS;</span>
+<span class="fc" id="L114">		return FIRST_TOKENS;</span>
 	}
 
 }

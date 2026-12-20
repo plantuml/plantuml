@@ -48,7 +48,7 @@ import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
+import net.sourceforge.plantuml.klimt.color.Colors;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.plasma.Quark;
 import net.sourceforge.plantuml.regex.IRegex;
@@ -101,7 +101,7 @@ public class CommandCreateEntity extends SingleLineCommand2&lt;ChenEerDiagram&gt
 
 	@Override
 	protected CommandExecutionResult executeArg(ChenEerDiagram diagram, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
+			ParserPass currentPass) {
 		LeafType type;
 <span class="pc bpc" id="L106" title="1 of 3 branches missed.">		switch (StringUtils.goLowerCase(arg.get(&quot;TYPE&quot;, 0))) {</span>
 		case &quot;entity&quot;:
@@ -137,16 +137,19 @@ public class CommandCreateEntity extends SingleLineCommand2&lt;ChenEerDiagram&gt
 <span class="fc" id="L137">			entity.setStereostyle(stereo);</span>
 		}
 
-<span class="fc" id="L140">		entity.setColors(color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet()));</span>
+<span class="fc" id="L140">		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());</span>
+<span class="pc bpc" id="L141" title="1 of 2 branches missed.">		if (colors == null)</span>
+<span class="nc" id="L142">			return CommandExecutionResult.badColor();</span>
+<span class="fc" id="L143">		entity.setColors(colors);</span>
 
-<span class="fc" id="L142">		diagram.pushOwner(entity);</span>
+<span class="fc" id="L145">		diagram.pushOwner(entity);</span>
 
-<span class="fc" id="L144">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L147">		return CommandExecutionResult.ok();</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L149">		return FIRST_TOKENS;</span>
+<span class="fc" id="L152">		return FIRST_TOKENS;</span>
 	}
 
 }

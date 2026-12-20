@@ -45,7 +45,6 @@ import net.sourceforge.plantuml.command.CommandMultilines2;
 import net.sourceforge.plantuml.command.MultilinesStrategy;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.Trim;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.Pattern2;
@@ -55,21 +54,21 @@ import net.sourceforge.plantuml.utils.BlocLines;
 
 public class CommandCommentMultilines extends CommandMultilines2&lt;PSystemEbnf&gt; {
 
-<span class="fc" id="L58">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;(&quot;);</span>
+<span class="fc" id="L57">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;(&quot;);</span>
 
-<span class="fc" id="L60">	private final static Lazy&lt;Pattern2&gt; END = new Lazy&lt;&gt;(</span>
-<span class="nc" id="L61">			() -&gt; Pattern2.cmpile(&quot;^.*\\*\\)[%s]*$&quot;));</span>
+<span class="fc" id="L59">	private final static Lazy&lt;Pattern2&gt; END = new Lazy&lt;&gt;(</span>
+<span class="nc" id="L60">			() -&gt; Pattern2.cmpile(&quot;^.*\\*\\)[%s]*$&quot;));</span>
 
 	public CommandCommentMultilines() {
-<span class="fc" id="L64">		super(getRegexConcat(), MultilinesStrategy.KEEP_STARTING_QUOTE, Trim.BOTH, END);</span>
-<span class="fc" id="L65">	}</span>
+<span class="fc" id="L63">		super(getRegexConcat(), MultilinesStrategy.KEEP_STARTING_QUOTE, Trim.BOTH, END);</span>
+<span class="fc" id="L64">	}</span>
 
 	static IRegex getRegexConcat() {
-<span class="fc" id="L68">		return RegexConcat.build(CommandCommentMultilines.class.getName(), RegexLeaf.start(), //</span>
-<span class="fc" id="L69">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L67">		return RegexConcat.build(CommandCommentMultilines.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L68">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexLeaf(&quot;\\(\\*&quot;), //
 				new RegexLeaf(&quot;.*&quot;), //
-<span class="fc" id="L72">				RegexLeaf.end());</span>
+<span class="fc" id="L71">				RegexLeaf.end());</span>
 	}
 
 	@Override
@@ -77,19 +76,18 @@ public class CommandCommentMultilines extends CommandMultilines2&lt;PSystemEbnf&
 	protected String explainNow(BlocLines lines) {
 		// The starting pattern has no named groups; the (* ... *) delimiters share the first and last
 		// content lines, so every line carries text
-<span class="nc" id="L80">		return &quot;Adding an EBNF comment with &quot; + lines.size() + &quot; lines of text&quot;;</span>
+<span class="nc" id="L79">		return &quot;Adding an EBNF comment with &quot; + lines.size() + &quot; lines of text&quot;;</span>
 	}
 
 	@Override
-	protected CommandExecutionResult executeNow(PSystemEbnf diagram, BlocLines lines, ParserPass currentPass)
-			throws NoSuchColorException {
-<span class="nc" id="L86">		final Display note = lines.removeFewChars(2).toDisplay();</span>
-<span class="nc" id="L87">		return diagram.addNote(note, null);</span>
+	protected CommandExecutionResult executeNow(PSystemEbnf diagram, BlocLines lines, ParserPass currentPass) {
+<span class="nc" id="L84">		final Display note = lines.removeFewChars(2).toDisplay();</span>
+<span class="nc" id="L85">		return diagram.addNote(note, null);</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L92">		return FIRST_TOKENS;</span>
+<span class="fc" id="L90">		return FIRST_TOKENS;</span>
 	}
 
 }

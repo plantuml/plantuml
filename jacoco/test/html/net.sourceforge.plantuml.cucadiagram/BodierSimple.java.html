@@ -35,7 +35,6 @@
  */
 package net.sourceforge.plantuml.cucadiagram;
 
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
@@ -50,40 +49,40 @@ public class BodierSimple extends BodierAbstract {
 
 	@Override
 	public void muteClassToObject() {
-<span class="nc" id="L53">		throw new UnsupportedOperationException();</span>
+<span class="nc" id="L52">		throw new UnsupportedOperationException();</span>
 	}
 
-<span class="fc" id="L56">	BodierSimple(ISkinParam skinParam) {</span>
-<span class="fc" id="L57">		this.skinParam = skinParam;</span>
-<span class="fc" id="L58">	}</span>
+<span class="fc" id="L55">	BodierSimple(ISkinParam skinParam) {</span>
+<span class="fc" id="L56">		this.skinParam = skinParam;</span>
+<span class="fc" id="L57">	}</span>
 
 	@Override
-	public boolean addFieldOrMethod(String s) throws NoSuchColorException {
-<span class="fc" id="L62">		final Display display = Display</span>
-<span class="fc" id="L63">				.getWithNewlines2(skinParam.getPragma(), s);</span>
-<span class="fc" id="L64">		rawBody.addAll(display.asList());</span>
-<span class="fc" id="L65">		return true;</span>
+	public boolean addFieldOrMethod(String s) {
+<span class="fc" id="L61">		final Display display = Display</span>
+<span class="fc" id="L62">				.getWithNewlines2(skinParam.getPragma(), s);</span>
+<span class="fc" id="L63">		rawBody.addAll(display.asList());</span>
+<span class="fc" id="L64">		return true;</span>
 	}
 
 	@Override
 	public Display getMethodsToDisplay() {
-<span class="nc" id="L70">		throw new UnsupportedOperationException();</span>
+<span class="nc" id="L69">		throw new UnsupportedOperationException();</span>
 	}
 
 	@Override
 	public Display getFieldsToDisplay() {
-<span class="nc" id="L75">		throw new UnsupportedOperationException();</span>
+<span class="nc" id="L74">		throw new UnsupportedOperationException();</span>
 	}
 
 	@Override
 	public boolean hasUrl() {
-<span class="nc" id="L80">		return false;</span>
+<span class="nc" id="L79">		return false;</span>
 	}
 
 	@Override
 	public TextBlock getBody(ISkinParam skinParam, boolean showMethods, boolean showFields, Stereotype stereotype,
 			Style style, FontConfiguration fontConfiguration) {
-<span class="nc" id="L86">		return BodyFactory.create1(skinParam.getDefaultTextAlignment(HorizontalAlignment.LEFT), rawBody, skinParam,</span>
+<span class="nc" id="L85">		return BodyFactory.create1(skinParam.getDefaultTextAlignment(HorizontalAlignment.LEFT), rawBody, skinParam,</span>
 				stereotype, leaf, style);
 	}
 

@@ -51,7 +51,7 @@ import net.sourceforge.plantuml.json.JsonParser;
 import net.sourceforge.plantuml.json.JsonValue;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
+import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.creole.CreoleMode;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.FontParam;
@@ -134,61 +134,69 @@ public class CommandCreateJsonSingleLine extends SingleLineCommand2&lt;AbstractE
 
 	@Override
 	protected CommandExecutionResult executeArg(AbstractEntityDiagram diagram, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
+			ParserPass currentPass) {
 <span class="fc" id="L138">		final Entity entity1 = executeArg0(location, diagram, arg);</span>
 <span class="pc bpc" id="L139" title="1 of 2 branches missed.">		if (entity1 == null)</span>
 <span class="nc" id="L140">			return CommandExecutionResult.error(&quot;JSON already exists: &quot; + arg.get(&quot;NAME&quot;, 1));</span>
 
-<span class="fc" id="L142">		final JsonValue json = getJsonValue(arg);</span>
+<span class="fc" id="L142">		final String stereotype = arg.get(&quot;STEREO&quot;, 0);</span>
+<span class="pc bpc" id="L143" title="1 of 2 branches missed.">		if (stereotype != null) {</span>
+<span class="nc" id="L144">			final Stereotype newStereotype = Stereotype.build(stereotype,</span>
+<span class="nc" id="L145">					diagram.getSkinParam().getCircledCharacterRadius(),</span>
+<span class="nc" id="L146">					diagram.getSkinParam().getFont(null, false, FontParam.CIRCLED_CHARACTER),</span>
+<span class="nc" id="L147">					diagram.getSkinParam().getIHtmlColorSet());</span>
+<span class="nc bnc" id="L148" title="All 2 branches missed.">			if (newStereotype == null)</span>
+<span class="nc" id="L149">				return CommandExecutionResult.badColor();</span>
+<span class="nc" id="L150">			entity1.setStereotype(newStereotype);</span>
+		}
 
-<span class="pc bpc" id="L144" title="1 of 2 branches missed.">		if (json == null)</span>
-<span class="nc" id="L145">			return CommandExecutionResult.error(&quot;Bad data&quot;);</span>
-<span class="fc" id="L146">		((BodierJSon) entity1.getBodier()).setJson(json);</span>
+<span class="fc" id="L153">		final String s = arg.get(&quot;COLOR&quot;, 0);</span>
+<span class="pc bpc" id="L154" title="1 of 2 branches missed.">		final HColor backColor = s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s);</span>
+<span class="pc bpc" id="L155" title="3 of 4 branches missed.">		if (s != null &amp;&amp; backColor == null)</span>
+<span class="nc" id="L156">			return CommandExecutionResult.badColor();</span>
+<span class="fc" id="L157">		entity1.setSpecificColorTOBEREMOVED(ColorType.BACK, backColor);</span>
 
-<span class="fc" id="L148">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L159">		final JsonValue json = getJsonValue(arg);</span>
+
+<span class="pc bpc" id="L161" title="1 of 2 branches missed.">		if (json == null)</span>
+<span class="nc" id="L162">			return CommandExecutionResult.error(&quot;Bad data&quot;);</span>
+<span class="fc" id="L163">		((BodierJSon) entity1.getBodier()).setJson(json);</span>
+
+<span class="fc" id="L165">		return CommandExecutionResult.ok();</span>
 	}
 
 	private JsonValue getJsonValue(RegexResult arg) {
 		try {
-<span class="fc" id="L153">			final String data = arg.getLazzy(&quot;DATA_&quot;, 0);</span>
-<span class="fc" id="L154">			final DefaultHandler handler = new DefaultHandler();</span>
-<span class="fc" id="L155">			new JsonParser(handler).parse(data);</span>
-<span class="fc" id="L156">			final JsonValue json = handler.getValue();</span>
-<span class="fc" id="L157">			return json;</span>
-<span class="nc" id="L158">		} catch (Exception e) {</span>
-<span class="nc" id="L159">			return null;</span>
+<span class="fc" id="L170">			final String data = arg.getLazzy(&quot;DATA_&quot;, 0);</span>
+<span class="fc" id="L171">			final DefaultHandler handler = new DefaultHandler();</span>
+<span class="fc" id="L172">			new JsonParser(handler).parse(data);</span>
+<span class="fc" id="L173">			final JsonValue json = handler.getValue();</span>
+<span class="fc" id="L174">			return json;</span>
+<span class="nc" id="L175">		} catch (Exception e) {</span>
+<span class="nc" id="L176">			return null;</span>
 		}
 	}
 
-	private Entity executeArg0(LineLocation location, AbstractEntityDiagram diagram, RegexResult line0) throws NoSuchColorException {
-<span class="fc" id="L164">		final String name = line0.get(&quot;NAME&quot;, 1);</span>
+	private Entity executeArg0(LineLocation location, AbstractEntityDiagram diagram, RegexResult line0) {
+<span class="fc" id="L181">		final String name = line0.get(&quot;NAME&quot;, 1);</span>
 
-<span class="fc" id="L166">		final Quark&lt;Entity&gt; quark = diagram.quarkInContext(false, diagram.cleanId(name));</span>
-<span class="pc bpc" id="L167" title="1 of 2 branches missed.">		if (quark.getData() != null)</span>
-<span class="nc" id="L168">			return null;</span>
+<span class="fc" id="L183">		final Quark&lt;Entity&gt; quark = diagram.quarkInContext(false, diagram.cleanId(name));</span>
+<span class="pc bpc" id="L184" title="1 of 2 branches missed.">		if (quark.getData() != null)</span>
+<span class="nc" id="L185">			return null;</span>
 
-<span class="fc" id="L170">		final String displayString = line0.get(&quot;NAME&quot;, 0);</span>
-<span class="fc" id="L171">		final String stereotype = line0.get(&quot;STEREO&quot;, 0);</span>
+<span class="fc" id="L187">		final String displayString = line0.get(&quot;NAME&quot;, 0);</span>
 
-<span class="fc" id="L173">		Display display = Display.getWithNewlines(diagram.getPragma(), displayString);</span>
-<span class="pc bpc" id="L174" title="1 of 2 branches missed.">		if (Display.isNull(display))</span>
-<span class="fc" id="L175">			display = Display.getWithNewlines(diagram.getPragma(), name).withCreoleMode(CreoleMode.SIMPLE_LINE);</span>
+<span class="fc" id="L189">		Display display = Display.getWithNewlines(diagram.getPragma(), displayString);</span>
+<span class="pc bpc" id="L190" title="1 of 2 branches missed.">		if (Display.isNull(display))</span>
+<span class="fc" id="L191">			display = Display.getWithNewlines(diagram.getPragma(), name).withCreoleMode(CreoleMode.SIMPLE_LINE);</span>
 
-<span class="fc" id="L177">		final Entity entity = diagram.reallyCreateLeaf(location, quark, display, LeafType.JSON, null);</span>
-<span class="pc bpc" id="L178" title="1 of 2 branches missed.">		if (stereotype != null)</span>
-<span class="nc" id="L179">			entity.setStereotype(Stereotype.build(stereotype, diagram.getSkinParam().getCircledCharacterRadius(),</span>
-<span class="nc" id="L180">					diagram.getSkinParam().getFont(null, false, FontParam.CIRCLED_CHARACTER),</span>
-<span class="nc" id="L181">					diagram.getSkinParam().getIHtmlColorSet()));</span>
-
-<span class="fc" id="L183">		final String s = line0.get(&quot;COLOR&quot;, 0);</span>
-<span class="fc" id="L184">		entity.setSpecificColorTOBEREMOVED(ColorType.BACK,</span>
-<span class="pc bpc" id="L185" title="1 of 2 branches missed.">				s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColor(s));</span>
-<span class="fc" id="L186">		return entity;</span>
+<span class="fc" id="L193">		final Entity entity = diagram.reallyCreateLeaf(location, quark, display, LeafType.JSON, null);</span>
+<span class="fc" id="L194">		return entity;</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L191">		return FIRST_TOKENS;</span>
+<span class="fc" id="L199">		return FIRST_TOKENS;</span>
 	}
 
 }

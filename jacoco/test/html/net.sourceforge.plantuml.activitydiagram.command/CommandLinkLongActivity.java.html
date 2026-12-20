@@ -58,7 +58,7 @@ import net.sourceforge.plantuml.decoration.LinkType;
 import net.sourceforge.plantuml.descdiagram.command.CommandLinkElement;
 import net.sourceforge.plantuml.jaws.Jaws;
 import net.sourceforge.plantuml.klimt.color.ColorType;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
+import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.plasma.Quark;
 import net.sourceforge.plantuml.regex.FirstTokens;
@@ -183,8 +183,8 @@ public class CommandLinkLongActivity extends CommandMultilines2&lt;ActivityDiagr
 	}
 
 	@Override
-	protected CommandExecutionResult executeNow(final ActivityDiagram diagram, BlocLines lines, ParserPass currentPass)
-			throws NoSuchColorException {
+	protected CommandExecutionResult executeNow(final ActivityDiagram diagram, BlocLines lines,
+			ParserPass currentPass) {
 <span class="nc" id="L188">		lines = lines.trim();</span>
 <span class="nc" id="L189">		final RegexResult line0 = getStartingPattern().matcher(lines.getFirst().getTrimmed().getString());</span>
 
@@ -197,119 +197,124 @@ public class CommandLinkLongActivity extends CommandMultilines2&lt;ActivityDiagr
 
 <span class="nc" id="L198">		final String stringColor = line0.get(&quot;BACKCOLOR&quot;, 0);</span>
 <span class="nc bnc" id="L199" title="All 2 branches missed.">		if (stringColor != null) {</span>
-<span class="nc" id="L200">			entity1.setSpecificColorTOBEREMOVED(ColorType.BACK,</span>
-<span class="nc" id="L201">					diagram.getSkinParam().getIHtmlColorSet().getColor(stringColor));</span>
+<span class="nc" id="L200">			final HColor backColor = diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(stringColor);</span>
+<span class="nc bnc" id="L201" title="All 2 branches missed.">			if (backColor == null)</span>
+<span class="nc" id="L202">				return CommandExecutionResult.badColor();</span>
+<span class="nc" id="L203">			entity1.setSpecificColorTOBEREMOVED(ColorType.BACK, backColor);</span>
 		}
-<span class="nc" id="L203">		final StringBuilder sb = new StringBuilder();</span>
+<span class="nc" id="L205">		final StringBuilder sb = new StringBuilder();</span>
 
-<span class="nc" id="L205">		final String desc0 = line0.get(&quot;DESC&quot;, 0);</span>
-<span class="nc" id="L206">		Url urlActivity = null;</span>
-<span class="nc bnc" id="L207" title="All 2 branches missed.">		if (StringUtils.isNotEmpty(desc0)) {</span>
-<span class="nc" id="L208">			urlActivity = extractUrlString(diagram, desc0);</span>
-<span class="nc bnc" id="L209" title="All 2 branches missed.">			if (urlActivity == null) {</span>
-<span class="nc" id="L210">				sb.append(desc0);</span>
-<span class="nc" id="L211">				sb.append(Jaws.BLOCK_E1_NEWLINE);</span>
+<span class="nc" id="L207">		final String desc0 = line0.get(&quot;DESC&quot;, 0);</span>
+<span class="nc" id="L208">		Url urlActivity = null;</span>
+<span class="nc bnc" id="L209" title="All 2 branches missed.">		if (StringUtils.isNotEmpty(desc0)) {</span>
+<span class="nc" id="L210">			urlActivity = extractUrlString(diagram, desc0);</span>
+<span class="nc bnc" id="L211" title="All 2 branches missed.">			if (urlActivity == null) {</span>
+<span class="nc" id="L212">				sb.append(desc0);</span>
+<span class="nc" id="L213">				sb.append(Jaws.BLOCK_E1_NEWLINE);</span>
 			}
 		}
-<span class="nc" id="L214">		int i = 0;</span>
-<span class="nc bnc" id="L215" title="All 2 branches missed.">		for (StringLocated cs : lines.subExtract(1, 1)) {</span>
-<span class="nc" id="L216">			i++;</span>
-<span class="nc bnc" id="L217" title="All 4 branches missed.">			if (i == 1 &amp;&amp; urlActivity == null) {</span>
-<span class="nc" id="L218">				urlActivity = extractUrl(diagram, cs);</span>
-<span class="nc bnc" id="L219" title="All 2 branches missed.">				if (urlActivity != null)</span>
-<span class="nc" id="L220">					continue;</span>
+<span class="nc" id="L216">		int i = 0;</span>
+<span class="nc bnc" id="L217" title="All 2 branches missed.">		for (StringLocated cs : lines.subExtract(1, 1)) {</span>
+<span class="nc" id="L218">			i++;</span>
+<span class="nc bnc" id="L219" title="All 4 branches missed.">			if (i == 1 &amp;&amp; urlActivity == null) {</span>
+<span class="nc" id="L220">				urlActivity = extractUrl(diagram, cs);</span>
+<span class="nc bnc" id="L221" title="All 2 branches missed.">				if (urlActivity != null)</span>
+<span class="nc" id="L222">					continue;</span>
 
 			}
-<span class="nc" id="L223">			sb.append(cs.getString());</span>
-<span class="nc bnc" id="L224" title="All 2 branches missed.">			if (i &lt; lines.size() - 2)</span>
-<span class="nc" id="L225">				sb.append(Jaws.BLOCK_E1_NEWLINE);</span>
+<span class="nc" id="L225">			sb.append(cs.getString());</span>
+<span class="nc bnc" id="L226" title="All 2 branches missed.">			if (i &lt; lines.size() - 2)</span>
+<span class="nc" id="L227">				sb.append(Jaws.BLOCK_E1_NEWLINE);</span>
 
-<span class="nc" id="L227">		}</span>
+<span class="nc" id="L229">		}</span>
 
-<span class="nc" id="L229">		final List&lt;String&gt; lineLast = StringUtils.getSplit(getEndPattern(), lines.getLast().getString());</span>
-<span class="nc bnc" id="L230" title="All 2 branches missed.">		if (StringUtils.isNotEmpty(lineLast.get(0))) {</span>
-<span class="nc bnc" id="L231" title="All 4 branches missed.">			if (sb.length() &gt; 0 &amp;&amp; sb.toString().endsWith(&quot;&quot; + Jaws.BLOCK_E1_NEWLINE) == false)</span>
-<span class="nc" id="L232">				sb.append(Jaws.BLOCK_E1_NEWLINE);</span>
+<span class="nc" id="L231">		final List&lt;String&gt; lineLast = StringUtils.getSplit(getEndPattern(), lines.getLast().getString());</span>
+<span class="nc bnc" id="L232" title="All 2 branches missed.">		if (StringUtils.isNotEmpty(lineLast.get(0))) {</span>
+<span class="nc bnc" id="L233" title="All 4 branches missed.">			if (sb.length() &gt; 0 &amp;&amp; sb.toString().endsWith(&quot;&quot; + Jaws.BLOCK_E1_NEWLINE) == false)</span>
+<span class="nc" id="L234">				sb.append(Jaws.BLOCK_E1_NEWLINE);</span>
 
-<span class="nc" id="L234">			sb.append(lineLast.get(0));</span>
+<span class="nc" id="L236">			sb.append(lineLast.get(0));</span>
 		}
 
-<span class="nc" id="L237">		final String displayString = sb.toString();</span>
-<span class="nc bnc" id="L238" title="All 2 branches missed.">		final String idShort = lineLast.get(1) == null ? displayString : lineLast.get(1);</span>
+<span class="nc" id="L239">		final String displayString = sb.toString();</span>
+<span class="nc bnc" id="L240" title="All 2 branches missed.">		final String idShort = lineLast.get(1) == null ? displayString : lineLast.get(1);</span>
 
-<span class="nc" id="L240">		String partition = null;</span>
-<span class="nc bnc" id="L241" title="All 2 branches missed.">		if (lineLast.get(3) != null) {</span>
-<span class="nc" id="L242">			partition = lineLast.get(3);</span>
-<span class="nc" id="L243">			partition = StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(partition);</span>
+<span class="nc" id="L242">		String partition = null;</span>
+<span class="nc bnc" id="L243" title="All 2 branches missed.">		if (lineLast.get(3) != null) {</span>
+<span class="nc" id="L244">			partition = lineLast.get(3);</span>
+<span class="nc" id="L245">			partition = StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(partition);</span>
 		}
-<span class="nc bnc" id="L245" title="All 2 branches missed.">		if (partition != null) {</span>
-<span class="nc" id="L246">			final Quark&lt;Entity&gt; idNewLong = diagram.quarkInContext(true, diagram.cleanId(partition));</span>
-<span class="nc" id="L247">			diagram.gotoGroup(lines.getLocation(), idNewLong, Display.getWithNewlines(diagram.getPragma(), partition),</span>
+<span class="nc bnc" id="L247" title="All 2 branches missed.">		if (partition != null) {</span>
+<span class="nc" id="L248">			final Quark&lt;Entity&gt; idNewLong = diagram.quarkInContext(true, diagram.cleanId(partition));</span>
+<span class="nc" id="L249">			diagram.gotoGroup(lines.getLocation(), idNewLong, Display.getWithNewlines(diagram.getPragma(), partition),</span>
 					GroupType.PACKAGE);
 		}
-<span class="nc" id="L250">		final Quark&lt;Entity&gt; ident = diagram.quarkInContext(true, diagram.cleanId(idShort));</span>
+<span class="nc" id="L252">		final Quark&lt;Entity&gt; ident = diagram.quarkInContext(true, diagram.cleanId(idShort));</span>
 
-<span class="nc" id="L252">		Entity entity2 = ident.getData();</span>
-<span class="nc bnc" id="L253" title="All 2 branches missed.">		if (entity2 == null)</span>
-<span class="nc" id="L254">			entity2 = diagram.reallyCreateLeaf(lines.getLocation(), ident,</span>
-<span class="nc" id="L255">					Display.getWithNewlines(diagram.getPragma(), displayString), LeafType.ACTIVITY, null);</span>
+<span class="nc" id="L254">		Entity entity2 = ident.getData();</span>
+<span class="nc bnc" id="L255" title="All 2 branches missed.">		if (entity2 == null)</span>
+<span class="nc" id="L256">			entity2 = diagram.reallyCreateLeaf(lines.getLocation(), ident,</span>
+<span class="nc" id="L257">					Display.getWithNewlines(diagram.getPragma(), displayString), LeafType.ACTIVITY, null);</span>
 
-<span class="nc" id="L257">		diagram.setLastEntityConsulted(entity2);</span>
+<span class="nc" id="L259">		diagram.setLastEntityConsulted(entity2);</span>
 
-<span class="nc bnc" id="L259" title="All 2 branches missed.">		if (partition != null)</span>
-<span class="nc" id="L260">			diagram.endGroup();</span>
+<span class="nc bnc" id="L261" title="All 2 branches missed.">		if (partition != null)</span>
+<span class="nc" id="L262">			diagram.endGroup();</span>
 
-<span class="nc bnc" id="L262" title="All 2 branches missed.">		if (urlActivity != null)</span>
-<span class="nc" id="L263">			entity2.addUrl(urlActivity);</span>
+<span class="nc bnc" id="L264" title="All 2 branches missed.">		if (urlActivity != null)</span>
+<span class="nc" id="L265">			entity2.addUrl(urlActivity);</span>
 
-<span class="nc bnc" id="L265" title="All 2 branches missed.">		if (lineLast.get(2) != null)</span>
-<span class="nc" id="L266">			entity2.setStereotype(Stereotype.build(lineLast.get(2)));</span>
+<span class="nc bnc" id="L267" title="All 2 branches missed.">		if (lineLast.get(2) != null)</span>
+<span class="nc" id="L268">			entity2.setStereotype(Stereotype.build(lineLast.get(2)));</span>
 
-<span class="nc bnc" id="L268" title="All 2 branches missed.">		if (lineLast.get(4) != null) {</span>
-<span class="nc" id="L269">			String s = lineLast.get(4);</span>
-<span class="nc" id="L270">			entity2.setSpecificColorTOBEREMOVED(ColorType.BACK, diagram.getSkinParam().getIHtmlColorSet().getColor(s));</span>
+<span class="nc bnc" id="L270" title="All 2 branches missed.">		if (lineLast.get(4) != null) {</span>
+<span class="nc" id="L271">			String s = lineLast.get(4);</span>
+<span class="nc" id="L272">			final HColor backColor = diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s);</span>
+<span class="nc bnc" id="L273" title="All 2 branches missed.">			if (backColor == null)</span>
+<span class="nc" id="L274">				return CommandExecutionResult.badColor();</span>
+<span class="nc" id="L275">			entity2.setSpecificColorTOBEREMOVED(ColorType.BACK, backColor);</span>
 		}
 
-<span class="nc" id="L273">		final String arrowBody1 = CommandLinkClass.notNull(line0.get(&quot;ARROW_BODY1&quot;, 0));</span>
-<span class="nc" id="L274">		final String arrowBody2 = CommandLinkClass.notNull(line0.get(&quot;ARROW_BODY2&quot;, 0));</span>
-<span class="nc" id="L275">		final String arrowDirection = CommandLinkClass.notNull(line0.get(&quot;ARROW_DIRECTION&quot;, 0));</span>
+<span class="nc" id="L278">		final String arrowBody1 = CommandLinkClass.notNull(line0.get(&quot;ARROW_BODY1&quot;, 0));</span>
+<span class="nc" id="L279">		final String arrowBody2 = CommandLinkClass.notNull(line0.get(&quot;ARROW_BODY2&quot;, 0));</span>
+<span class="nc" id="L280">		final String arrowDirection = CommandLinkClass.notNull(line0.get(&quot;ARROW_DIRECTION&quot;, 0));</span>
 
-<span class="nc" id="L277">		final String arrow = StringUtils.manageArrowForCuca(arrowBody1 + arrowDirection + arrowBody2 + &quot;&gt;&quot;);</span>
+<span class="nc" id="L282">		final String arrow = StringUtils.manageArrowForCuca(arrowBody1 + arrowDirection + arrowBody2 + &quot;&gt;&quot;);</span>
 
-<span class="nc" id="L279">		final int length = arrow.length() - 1;</span>
+<span class="nc" id="L284">		final int length = arrow.length() - 1;</span>
 
-<span class="nc" id="L281">		final Display linkLabel = Display.getWithNewlines(diagram.getPragma(), line0.get(&quot;BRACKET&quot;, 0));</span>
+<span class="nc" id="L286">		final Display linkLabel = Display.getWithNewlines(diagram.getPragma(), line0.get(&quot;BRACKET&quot;, 0));</span>
 
-<span class="nc" id="L283">		LinkType type = new LinkType(LinkDecor.ARROW, LinkDecor.NONE);</span>
-<span class="nc bnc" id="L284" title="All 2 branches missed.">		if (arrow.contains(&quot;.&quot;))</span>
-<span class="nc" id="L285">			type = type.goDotted();</span>
+<span class="nc" id="L288">		LinkType type = new LinkType(LinkDecor.ARROW, LinkDecor.NONE);</span>
+<span class="nc bnc" id="L289" title="All 2 branches missed.">		if (arrow.contains(&quot;.&quot;))</span>
+<span class="nc" id="L290">			type = type.goDotted();</span>
 
-<span class="nc bnc" id="L287" title="All 2 branches missed.">		final LinkArg linkArg = LinkArg.build(linkLabel, length, diagram.getSkinParam().classAttributeIconSize() &gt; 0);</span>
-<span class="nc" id="L288">		Link link = new Link(lines.getLocation(), diagram, diagram.getSkinParam().getCurrentStyleBuilder(), entity1,</span>
+<span class="nc bnc" id="L292" title="All 2 branches missed.">		final LinkArg linkArg = LinkArg.build(linkLabel, length, diagram.getSkinParam().classAttributeIconSize() &gt; 0);</span>
+<span class="nc" id="L293">		Link link = new Link(lines.getLocation(), diagram, diagram.getSkinParam().getCurrentStyleBuilder(), entity1,</span>
 				entity2, type, linkArg);
-<span class="nc" id="L290">		final Direction direction = StringUtils.getArrowDirection(arrowBody1 + arrowDirection + arrowBody2 + &quot;&gt;&quot;);</span>
-<span class="nc bnc" id="L291" title="All 4 branches missed.">		if (direction == Direction.LEFT || direction == Direction.UP)</span>
-<span class="nc" id="L292">			link = link.getInv();</span>
+<span class="nc" id="L295">		final Direction direction = StringUtils.getArrowDirection(arrowBody1 + arrowDirection + arrowBody2 + &quot;&gt;&quot;);</span>
+<span class="nc bnc" id="L296" title="All 4 branches missed.">		if (direction == Direction.LEFT || direction == Direction.UP)</span>
+<span class="nc" id="L297">			link = link.getInv();</span>
 
-<span class="nc bnc" id="L294" title="All 2 branches missed.">		if (line0.get(UrlBuilder.URL_KEY, 0) != null) {</span>
-<span class="nc" id="L295">			final UrlBuilder urlBuilder = new UrlBuilder(diagram.getSkinParam().getValue(&quot;topurl&quot;), UrlMode.STRICT);</span>
-<span class="nc" id="L296">			final Url urlLink = urlBuilder.getUrl(line0.get(UrlBuilder.URL_KEY, 0));</span>
-<span class="nc" id="L297">			link.setUrl(urlLink);</span>
+<span class="nc bnc" id="L299" title="All 2 branches missed.">		if (line0.get(UrlBuilder.URL_KEY, 0) != null) {</span>
+<span class="nc" id="L300">			final UrlBuilder urlBuilder = new UrlBuilder(diagram.getSkinParam().getValue(&quot;topurl&quot;), UrlMode.STRICT);</span>
+<span class="nc" id="L301">			final Url urlLink = urlBuilder.getUrl(line0.get(UrlBuilder.URL_KEY, 0));</span>
+<span class="nc" id="L302">			link.setUrl(urlLink);</span>
 		}
 
-<span class="nc" id="L300">		link.applyStyle(line0.getLazzy(&quot;ARROW_STYLE&quot;, 0));</span>
-<span class="nc" id="L301">		diagram.addLink(link);</span>
+<span class="nc" id="L305">		link.applyStyle(line0.getLazzy(&quot;ARROW_STYLE&quot;, 0));</span>
+<span class="nc" id="L306">		diagram.addLink(link);</span>
 
-<span class="nc" id="L303">		return CommandExecutionResult.ok();</span>
+<span class="nc" id="L308">		return CommandExecutionResult.ok();</span>
 	}
 
 	public Url extractUrl(final ActivityDiagram diagram, StringLocated string) {
-<span class="nc" id="L307">		return extractUrlString(diagram, string.getString());</span>
+<span class="nc" id="L312">		return extractUrlString(diagram, string.getString());</span>
 	}
 
 	public Url extractUrlString(final ActivityDiagram diagram, String string) {
-<span class="nc" id="L311">		final UrlBuilder urlBuilder = new UrlBuilder(diagram.getSkinParam().getValue(&quot;topurl&quot;), UrlMode.STRICT);</span>
-<span class="nc" id="L312">		return urlBuilder.getUrl(string);</span>
+<span class="nc" id="L316">		final UrlBuilder urlBuilder = new UrlBuilder(diagram.getSkinParam().getValue(&quot;topurl&quot;), UrlMode.STRICT);</span>
+<span class="nc" id="L317">		return urlBuilder.getUrl(string);</span>
 	}
 
 }

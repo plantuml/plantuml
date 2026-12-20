@@ -45,7 +45,6 @@ import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
 import net.sourceforge.plantuml.klimt.color.Colors;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
@@ -58,75 +57,77 @@ import net.sourceforge.plantuml.utils.LineLocation;
 
 public class CommandHighlight extends SingleLineCommand2&lt;TimingDiagram&gt; {
 
-<span class="fc" id="L61">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;highlight&quot;);</span>
+<span class="fc" id="L60">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;highlight&quot;);</span>
 
 	public CommandHighlight() {
-<span class="fc" id="L64">		super(getRegexConcat());</span>
-<span class="fc" id="L65">	}</span>
+<span class="fc" id="L63">		super(getRegexConcat());</span>
+<span class="fc" id="L64">	}</span>
 
 	private static ColorParser color() {
-<span class="fc" id="L68">		return ColorParser.simpleColor(ColorType.BACK);</span>
+<span class="fc" id="L67">		return ColorParser.simpleColor(ColorType.BACK);</span>
 	}
 
 	private static IRegex getRegexConcat() {
-<span class="fc" id="L72">		return RegexConcat.build(CommandHighlight.class.getName(), RegexLeaf.start(), //</span>
-<span class="fc" id="L73">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L71">		return RegexConcat.build(CommandHighlight.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L72">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexLeaf(&quot;highlight&quot;), //
-<span class="fc" id="L75">				RegexLeaf.spaceOneOrMore(), //</span>
-<span class="fc" id="L76">				TimeTickBuilder.expressionAtWithoutArobase(&quot;FROM&quot;), //</span>
-<span class="fc" id="L77">				RegexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L74">				RegexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L75">				TimeTickBuilder.expressionAtWithoutArobase(&quot;FROM&quot;), //</span>
+<span class="fc" id="L76">				RegexLeaf.spaceOneOrMore(), //</span>
 				new RegexLeaf(&quot;to&quot;), //
-<span class="fc" id="L79">				RegexLeaf.spaceOneOrMore(), //</span>
-<span class="fc" id="L80">				TimeTickBuilder.expressionAtWithoutArobase(&quot;TO&quot;), //</span>
-<span class="fc" id="L81">				RegexLeaf.spaceZeroOrMore(), //</span>
-<span class="fc" id="L82">				color().getRegex(), //</span>
-<span class="fc" id="L83">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L78">				RegexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L79">				TimeTickBuilder.expressionAtWithoutArobase(&quot;TO&quot;), //</span>
+<span class="fc" id="L80">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L81">				color().getRegex(), //</span>
+<span class="fc" id="L82">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexOptional( //
 						new RegexConcat( //
 								new RegexLeaf(&quot;:&quot;), //
-<span class="fc" id="L87">								RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L86">								RegexLeaf.spaceZeroOrMore(), //</span>
 								new RegexLeaf(1, &quot;CAPTION&quot;, &quot;(.*)&quot;) //
 						)), //
-<span class="fc" id="L90">				RegexLeaf.end());</span>
+<span class="fc" id="L89">				RegexLeaf.end());</span>
 	}
 
 	@Override
 	@Explain
 	protected String explainArg(LineLocation location, RegexResult arg) {
 		// FROM/TO are resolved by parseTimeTick against clock/diagram state; describe them lexically only
-<span class="nc" id="L97">		final String from = TimeTickBuilder.describeTime(&quot;FROM&quot;, arg);</span>
-<span class="nc" id="L98">		final String to = TimeTickBuilder.describeTime(&quot;TO&quot;, arg);</span>
-<span class="nc" id="L99">		final String color = arg.getLazzy(&quot;COLOR&quot;, 0);</span>
-<span class="nc" id="L100">		final String caption = arg.get(&quot;CAPTION&quot;, 0);</span>
+<span class="nc" id="L96">		final String from = TimeTickBuilder.describeTime(&quot;FROM&quot;, arg);</span>
+<span class="nc" id="L97">		final String to = TimeTickBuilder.describeTime(&quot;TO&quot;, arg);</span>
+<span class="nc" id="L98">		final String color = arg.getLazzy(&quot;COLOR&quot;, 0);</span>
+<span class="nc" id="L99">		final String caption = arg.get(&quot;CAPTION&quot;, 0);</span>
 
-<span class="nc" id="L102">		final StringBuilder sb = new StringBuilder();</span>
-<span class="nc" id="L103">		sb.append(&quot;Highlighting the time range from &quot;).append(from).append(&quot; to &quot;).append(to);</span>
-<span class="nc bnc" id="L104" title="All 2 branches missed.">		if (color != null)</span>
-<span class="nc" id="L105">			sb.append(&quot; with background color &quot;).append(color);</span>
-<span class="nc bnc" id="L106" title="All 4 branches missed.">		if (caption != null &amp;&amp; caption.isEmpty() == false)</span>
-<span class="nc" id="L107">			sb.append(&quot; labelled \&quot;&quot;).append(caption).append(&quot;\&quot;&quot;);</span>
-<span class="nc" id="L108">		return sb.toString();</span>
+<span class="nc" id="L101">		final StringBuilder sb = new StringBuilder();</span>
+<span class="nc" id="L102">		sb.append(&quot;Highlighting the time range from &quot;).append(from).append(&quot; to &quot;).append(to);</span>
+<span class="nc bnc" id="L103" title="All 2 branches missed.">		if (color != null)</span>
+<span class="nc" id="L104">			sb.append(&quot; with background color &quot;).append(color);</span>
+<span class="nc bnc" id="L105" title="All 4 branches missed.">		if (caption != null &amp;&amp; caption.isEmpty() == false)</span>
+<span class="nc" id="L106">			sb.append(&quot; labelled \&quot;&quot;).append(caption).append(&quot;\&quot;&quot;);</span>
+<span class="nc" id="L107">		return sb.toString();</span>
 	}
 
 	@Override
 	final protected CommandExecutionResult executeArg(TimingDiagram diagram, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
-<span class="fc" id="L114">		final TimeTick tickFrom = TimeTickBuilder.parseTimeTick(&quot;FROM&quot;, arg, diagram);</span>
-<span class="fc bfc" id="L115" title="All 2 branches covered.">		if (tickFrom == null)</span>
-<span class="fc" id="L116">			return CommandExecutionResult.error(TimeTickBuilder.unknownTime(&quot;FROM&quot;, arg));</span>
+			ParserPass currentPass) {
+<span class="fc" id="L113">		final TimeTick tickFrom = TimeTickBuilder.parseTimeTick(&quot;FROM&quot;, arg, diagram);</span>
+<span class="fc bfc" id="L114" title="All 2 branches covered.">		if (tickFrom == null)</span>
+<span class="fc" id="L115">			return CommandExecutionResult.error(TimeTickBuilder.unknownTime(&quot;FROM&quot;, arg));</span>
 
-<span class="fc" id="L118">		final TimeTick tickTo = TimeTickBuilder.parseTimeTick(&quot;TO&quot;, arg, diagram);</span>
-<span class="fc bfc" id="L119" title="All 2 branches covered.">		if (tickTo == null)</span>
-<span class="fc" id="L120">			return CommandExecutionResult.error(TimeTickBuilder.unknownTime(&quot;TO&quot;, arg));</span>
+<span class="fc" id="L117">		final TimeTick tickTo = TimeTickBuilder.parseTimeTick(&quot;TO&quot;, arg, diagram);</span>
+<span class="fc bfc" id="L118" title="All 2 branches covered.">		if (tickTo == null)</span>
+<span class="fc" id="L119">			return CommandExecutionResult.error(TimeTickBuilder.unknownTime(&quot;TO&quot;, arg));</span>
 
-<span class="fc" id="L122">		final Display display = Display.getWithNewlines(diagram.getPragma(), arg.get(&quot;CAPTION&quot;, 0));</span>
-<span class="fc" id="L123">		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());</span>
-<span class="fc" id="L124">		return diagram.highlight(tickFrom, tickTo, display, colors);</span>
+<span class="fc" id="L121">		final Display display = Display.getWithNewlines(diagram.getPragma(), arg.get(&quot;CAPTION&quot;, 0));</span>
+<span class="fc" id="L122">		final Colors colors = color().getColor(arg, diagram.getSkinParam().getIHtmlColorSet());</span>
+<span class="pc bpc" id="L123" title="1 of 2 branches missed.">		if (colors == null)</span>
+<span class="nc" id="L124">			return CommandExecutionResult.badColor();</span>
+<span class="fc" id="L125">		return diagram.highlight(tickFrom, tickTo, display, colors);</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L129">		return FIRST_TOKENS;</span>
+<span class="fc" id="L130">		return FIRST_TOKENS;</span>
 	}
 
 }

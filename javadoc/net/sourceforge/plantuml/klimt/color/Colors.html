@@ -41,7 +41,7 @@ loadScripts(document, 'script');</script>
 <ul>
 <li>Nested</li>
 <li>Field</li>
-<li><a href="#constructor-summary">Constr</a></li>
+<li>Constr</li>
 <li><a href="#method-summary">Method</a></li>
 </ul>
 </li>
@@ -49,7 +49,7 @@ loadScripts(document, 'script');</script>
 <p>Detail:</p>
 <ul>
 <li>Field</li>
-<li><a href="#constructor-detail">Constr</a></li>
+<li>Constr</li>
 <li><a href="#method-detail">Method</a></li>
 </ul>
 </li>
@@ -61,13 +61,13 @@ loadScripts(document, 'script');</script>
 <li>Summary:&nbsp;</li>
 <li>Nested&nbsp;|&nbsp;</li>
 <li>Field&nbsp;|&nbsp;</li>
-<li><a href="#constructor-summary">Constr</a>&nbsp;|&nbsp;</li>
+<li>Constr&nbsp;|&nbsp;</li>
 <li><a href="#method-summary">Method</a></li>
 </ul>
 <ul class="sub-nav-list">
 <li>Detail:&nbsp;</li>
 <li>Field&nbsp;|&nbsp;</li>
-<li><a href="#constructor-detail">Constr</a>&nbsp;|&nbsp;</li>
+<li>Constr&nbsp;|&nbsp;</li>
 <li><a href="#method-detail">Method</a></li>
 </ul>
 </div>
@@ -96,21 +96,6 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="summary">
 <ul class="summary-list">
-<!-- ======== CONSTRUCTOR SUMMARY ======== -->
-<li>
-<section class="constructor-summary" id="constructor-summary">
-<h2>Constructor Summary</h2>
-<div class="caption"><span>Constructors</span></div>
-<div class="summary-table two-column-summary">
-<div class="table-header col-first">Constructor</div>
-<div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,net.sourceforge.plantuml.klimt.color.HColorSet,net.sourceforge.plantuml.klimt.color.ColorType)" class="member-name-link">Colors</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;data,
- <a href="HColorSet.html" title="class in net.sourceforge.plantuml.klimt.color">HColorSet</a>&nbsp;set,
- <a href="ColorType.html" title="enum class in net.sourceforge.plantuml.klimt.color">ColorType</a>&nbsp;mainType)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-</div>
-</section>
-</li>
 <!-- ========== METHOD SUMMARY =========== -->
 <li>
 <section class="method-summary" id="method-summary">
@@ -183,9 +168,16 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../UStroke.html" title="class in net.sourceforge.plantuml.klimt">UStroke</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#muteStroke(net.sourceforge.plantuml.klimt.UStroke)" class="member-name-link">muteStroke</a><wbr>(<a href="../UStroke.html" title="class in net.sourceforge.plantuml.klimt">UStroke</a>&nbsp;stroke)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Colors.html" title="class in net.sourceforge.plantuml.klimt.color">Colors</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#parse(java.lang.String,net.sourceforge.plantuml.klimt.color.HColorSet,net.sourceforge.plantuml.klimt.color.ColorType)" class="member-name-link">parse</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;data,
+ <a href="HColorSet.html" title="class in net.sourceforge.plantuml.klimt.color">HColorSet</a>&nbsp;set,
+ <a href="ColorType.html" title="enum class in net.sourceforge.plantuml.klimt.color">ColorType</a>&nbsp;mainType)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Parses a color definition such as <code>#pink;line:red;line.dashed</code>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -198,27 +190,6 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="details">
 <ul class="details-list">
-<!-- ========= CONSTRUCTOR DETAIL ======== -->
-<li>
-<section class="constructor-details" id="constructor-detail">
-<h2>Constructor Details</h2>
-<ul class="member-list">
-<li>
-<section class="detail" id="&lt;init&gt;(java.lang.String,net.sourceforge.plantuml.klimt.color.HColorSet,net.sourceforge.plantuml.klimt.color.ColorType)">
-<h3>Colors</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Colors</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;data,
- <a href="HColorSet.html" title="class in net.sourceforge.plantuml.klimt.color">HColorSet</a>&nbsp;set,
- <a href="ColorType.html" title="enum class in net.sourceforge.plantuml.klimt.color">ColorType</a>&nbsp;mainType)</span>
-       throws <span class="exceptions"><a href="NoSuchColorException.html" title="class in net.sourceforge.plantuml.klimt.color">NoSuchColorException</a></span></div>
-<dl class="notes">
-<dt>Throws:</dt>
-<dd><code><a href="NoSuchColorException.html" title="class in net.sourceforge.plantuml.klimt.color">NoSuchColorException</a></code></dd>
-</dl>
-</section>
-</li>
-</ul>
-</section>
-</li>
 <!-- ============ METHOD DETAIL ========== -->
 <li>
 <section class="method-details" id="method-detail">
@@ -250,6 +221,19 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="mergeWith(net.sourceforge.plantuml.klimt.color.Colors)">
 <h3>mergeWith</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Colors.html" title="class in net.sourceforge.plantuml.klimt.color">Colors</a></span>&nbsp;<span class="element-name">mergeWith</span><wbr><span class="parameters">(<a href="Colors.html" title="class in net.sourceforge.plantuml.klimt.color">Colors</a>&nbsp;other)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="parse(java.lang.String,net.sourceforge.plantuml.klimt.color.HColorSet,net.sourceforge.plantuml.klimt.color.ColorType)">
+<h3>parse</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Colors.html" title="class in net.sourceforge.plantuml.klimt.color">Colors</a></span>&nbsp;<span class="element-name">parse</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;data,
+ <a href="HColorSet.html" title="class in net.sourceforge.plantuml.klimt.color">HColorSet</a>&nbsp;set,
+ <a href="ColorType.html" title="enum class in net.sourceforge.plantuml.klimt.color">ColorType</a>&nbsp;mainType)</span></div>
+<div class="block">Parses a color definition such as <code>#pink;line:red;line.dashed</code>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the colors, or <code>null</code> when the main color is unknown</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -308,11 +292,11 @@ loadScripts(document, 'script');</script>
 <h3>applyStereotype</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Colors.html" title="class in net.sourceforge.plantuml.klimt.color">Colors</a></span>&nbsp;<span class="element-name">applyStereotype</span><wbr><span class="parameters">(<a href="../../stereo/Stereotype.html" title="class in net.sourceforge.plantuml.stereo">Stereotype</a>&nbsp;stereotype,
  <a href="../../style/ISkinParam.html" title="interface in net.sourceforge.plantuml.style">ISkinParam</a>&nbsp;skinParam,
- <a href="../../skin/ColorParam.html" title="enum class in net.sourceforge.plantuml.skin">ColorParam</a>&nbsp;param)</span>
-                       throws <span class="exceptions"><a href="NoSuchColorException.html" title="class in net.sourceforge.plantuml.klimt.color">NoSuchColorException</a></span></div>
+ <a href="../../skin/ColorParam.html" title="enum class in net.sourceforge.plantuml.skin">ColorParam</a>&nbsp;param)</span></div>
 <dl class="notes">
-<dt>Throws:</dt>
-<dd><code><a href="NoSuchColorException.html" title="class in net.sourceforge.plantuml.klimt.color">NoSuchColorException</a></code></dd>
+<dt>Returns:</dt>
+<dd>the colors with those of the stereotype, or <code>null</code> when
+         the skinparam of the stereotype names an unknown color</dd>
 </dl>
 </section>
 </li>
@@ -321,11 +305,11 @@ loadScripts(document, 'script');</script>
 <h3>applyStereotypeForNote</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Colors.html" title="class in net.sourceforge.plantuml.klimt.color">Colors</a></span>&nbsp;<span class="element-name">applyStereotypeForNote</span><wbr><span class="parameters">(<a href="../../stereo/Stereotype.html" title="class in net.sourceforge.plantuml.stereo">Stereotype</a>&nbsp;stereotype,
  <a href="../../style/ISkinParam.html" title="interface in net.sourceforge.plantuml.style">ISkinParam</a>&nbsp;skinParam,
- <a href="../../skin/ColorParam.html" title="enum class in net.sourceforge.plantuml.skin">ColorParam</a>...&nbsp;params)</span>
-                              throws <span class="exceptions"><a href="NoSuchColorException.html" title="class in net.sourceforge.plantuml.klimt.color">NoSuchColorException</a></span></div>
+ <a href="../../skin/ColorParam.html" title="enum class in net.sourceforge.plantuml.skin">ColorParam</a>...&nbsp;params)</span></div>
 <dl class="notes">
-<dt>Throws:</dt>
-<dd><code><a href="NoSuchColorException.html" title="class in net.sourceforge.plantuml.klimt.color">NoSuchColorException</a></code></dd>
+<dt>Returns:</dt>
+<dd>the colors with those of the stereotype, or <code>null</code> when
+         the skinparam of the stereotype names an unknown color</dd>
 </dl>
 </section>
 </li>

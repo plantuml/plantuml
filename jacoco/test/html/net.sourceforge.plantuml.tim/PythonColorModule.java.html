@@ -39,7 +39,6 @@ import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
 import net.sourceforge.plantuml.klimt.color.HColors;
 import net.sourceforge.plantuml.klimt.color.HSLColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import sanskrit.Builtin;
 import sanskrit.PyModule;
 
@@ -59,65 +58,64 @@ final class PythonColorModule {
 	}
 
 	static PyModule create() {
-<span class="fc" id="L62">		final PyModule m = new PyModule(&quot;color&quot;);</span>
-<span class="fc" id="L63">		m.put(&quot;darken&quot;, (in, a) -&gt; {</span>
-<span class="fc" id="L64">			check(&quot;darken&quot;, a, 2);</span>
-<span class="fc" id="L65">			return color(&quot;darken&quot;, a[0]).darken(integer(&quot;darken&quot;, a[1])).asString();</span>
+<span class="fc" id="L61">		final PyModule m = new PyModule(&quot;color&quot;);</span>
+<span class="fc" id="L62">		m.put(&quot;darken&quot;, (in, a) -&gt; {</span>
+<span class="fc" id="L63">			check(&quot;darken&quot;, a, 2);</span>
+<span class="fc" id="L64">			return color(&quot;darken&quot;, a[0]).darken(integer(&quot;darken&quot;, a[1])).asString();</span>
 		});
-<span class="fc" id="L67">		m.put(&quot;lighten&quot;, (in, a) -&gt; {</span>
-<span class="fc" id="L68">			check(&quot;lighten&quot;, a, 2);</span>
-<span class="fc" id="L69">			return color(&quot;lighten&quot;, a[0]).lighten(integer(&quot;lighten&quot;, a[1])).asString();</span>
+<span class="fc" id="L66">		m.put(&quot;lighten&quot;, (in, a) -&gt; {</span>
+<span class="fc" id="L67">			check(&quot;lighten&quot;, a, 2);</span>
+<span class="fc" id="L68">			return color(&quot;lighten&quot;, a[0]).lighten(integer(&quot;lighten&quot;, a[1])).asString();</span>
 		});
-<span class="fc" id="L71">		m.put(&quot;reverse_color&quot;, (in, a) -&gt; {</span>
-<span class="fc" id="L72">			check(&quot;reverse_color&quot;, a, 1);</span>
-<span class="fc" id="L73">			return color(&quot;reverse_color&quot;, a[0]).reverse().asString();</span>
+<span class="fc" id="L70">		m.put(&quot;reverse_color&quot;, (in, a) -&gt; {</span>
+<span class="fc" id="L71">			check(&quot;reverse_color&quot;, a, 1);</span>
+<span class="fc" id="L72">			return color(&quot;reverse_color&quot;, a[0]).reverse().asString();</span>
 		});
-<span class="fc" id="L75">		m.put(&quot;reverse_hsluv_color&quot;, (in, a) -&gt; {</span>
-<span class="fc" id="L76">			check(&quot;reverse_hsluv_color&quot;, a, 1);</span>
-<span class="fc" id="L77">			return color(&quot;reverse_hsluv_color&quot;, a[0]).reverseHsluv().asString();</span>
+<span class="fc" id="L74">		m.put(&quot;reverse_hsluv_color&quot;, (in, a) -&gt; {</span>
+<span class="fc" id="L75">			check(&quot;reverse_hsluv_color&quot;, a, 1);</span>
+<span class="fc" id="L76">			return color(&quot;reverse_hsluv_color&quot;, a[0]).reverseHsluv().asString();</span>
 		});
-<span class="fc" id="L79">		m.put(&quot;is_dark&quot;, (in, a) -&gt; {</span>
-<span class="fc" id="L80">			check(&quot;is_dark&quot;, a, 1);</span>
-<span class="fc" id="L81">			return Boolean.valueOf(color(&quot;is_dark&quot;, a[0]).isDark());</span>
+<span class="fc" id="L78">		m.put(&quot;is_dark&quot;, (in, a) -&gt; {</span>
+<span class="fc" id="L79">			check(&quot;is_dark&quot;, a, 1);</span>
+<span class="fc" id="L80">			return Boolean.valueOf(color(&quot;is_dark&quot;, a[0]).isDark());</span>
 		});
-<span class="fc" id="L83">		m.put(&quot;is_light&quot;, (in, a) -&gt; {</span>
-<span class="fc" id="L84">			check(&quot;is_light&quot;, a, 1);</span>
-<span class="fc bfc" id="L85" title="All 2 branches covered.">			return Boolean.valueOf(color(&quot;is_light&quot;, a[0]).isDark() == false);</span>
+<span class="fc" id="L82">		m.put(&quot;is_light&quot;, (in, a) -&gt; {</span>
+<span class="fc" id="L83">			check(&quot;is_light&quot;, a, 1);</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">			return Boolean.valueOf(color(&quot;is_light&quot;, a[0]).isDark() == false);</span>
 		});
-<span class="fc" id="L87">		m.put(&quot;hsl_color&quot;, (in, a) -&gt; {</span>
-<span class="pc bpc" id="L88" title="1 of 4 branches missed.">			if (a.length != 3 &amp;&amp; a.length != 4)</span>
-<span class="nc" id="L89">				throw Builtin.typeError(&quot;hsl_color() takes 3 or 4 arguments (&quot; + a.length + &quot; given)&quot;);</span>
-<span class="fc" id="L90">			final int h = integer(&quot;hsl_color&quot;, a[0]);</span>
-<span class="fc" id="L91">			final int s = integer(&quot;hsl_color&quot;, a[1]);</span>
-<span class="fc" id="L92">			final int l = integer(&quot;hsl_color&quot;, a[2]);</span>
-<span class="fc bfc" id="L93" title="All 2 branches covered.">			final HSLColor hsl = a.length == 3 ? new HSLColor(h, s, l)</span>
-<span class="fc" id="L94">					: new HSLColor(h, s, l, (float) (integer(&quot;hsl_color&quot;, a[3]) / 100.0));</span>
-<span class="fc" id="L95">			final XColor rgb = hsl.getRGB();</span>
-<span class="fc" id="L96">			return HColors.simple(rgb).asString();</span>
+<span class="fc" id="L86">		m.put(&quot;hsl_color&quot;, (in, a) -&gt; {</span>
+<span class="pc bpc" id="L87" title="1 of 4 branches missed.">			if (a.length != 3 &amp;&amp; a.length != 4)</span>
+<span class="nc" id="L88">				throw Builtin.typeError(&quot;hsl_color() takes 3 or 4 arguments (&quot; + a.length + &quot; given)&quot;);</span>
+<span class="fc" id="L89">			final int h = integer(&quot;hsl_color&quot;, a[0]);</span>
+<span class="fc" id="L90">			final int s = integer(&quot;hsl_color&quot;, a[1]);</span>
+<span class="fc" id="L91">			final int l = integer(&quot;hsl_color&quot;, a[2]);</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">			final HSLColor hsl = a.length == 3 ? new HSLColor(h, s, l)</span>
+<span class="fc" id="L93">					: new HSLColor(h, s, l, (float) (integer(&quot;hsl_color&quot;, a[3]) / 100.0));</span>
+<span class="fc" id="L94">			final XColor rgb = hsl.getRGB();</span>
+<span class="fc" id="L95">			return HColors.simple(rgb).asString();</span>
 		});
-<span class="fc" id="L98">		return m;</span>
+<span class="fc" id="L97">		return m;</span>
 	}
 
 	private static void check(String function, Object[] a, int count) {
-<span class="pc bpc" id="L102" title="1 of 2 branches missed.">		if (a.length != count)</span>
-<span class="nc bnc" id="L103" title="All 2 branches missed.">			throw Builtin.typeError(function + &quot;() takes exactly &quot; + count + &quot; argument&quot; + (count &gt; 1 ? &quot;s&quot; : &quot;&quot;)</span>
+<span class="pc bpc" id="L101" title="1 of 2 branches missed.">		if (a.length != count)</span>
+<span class="nc bnc" id="L102" title="All 2 branches missed.">			throw Builtin.typeError(function + &quot;() takes exactly &quot; + count + &quot; argument&quot; + (count &gt; 1 ? &quot;s&quot; : &quot;&quot;)</span>
 					+ &quot; (&quot; + a.length + &quot; given)&quot;);
-<span class="fc" id="L105">	}</span>
+<span class="fc" id="L104">	}</span>
 
 	private static HColor color(String function, Object value) {
-<span class="pc bpc" id="L108" title="1 of 2 branches missed.">		if (value instanceof String == false)</span>
-<span class="nc" id="L109">			throw Builtin.typeError(function + &quot;() colour must be str&quot;);</span>
-		try {
-<span class="fc" id="L111">			return HColorSet.instance().getColor((String) value);</span>
-<span class="fc" id="L112">		} catch (NoSuchColorException e) {</span>
-<span class="fc" id="L113">			throw Builtin.valueError(&quot;No such color&quot;);</span>
-		}
+<span class="pc bpc" id="L107" title="1 of 2 branches missed.">		if (value instanceof String == false)</span>
+<span class="nc" id="L108">			throw Builtin.typeError(function + &quot;() colour must be str&quot;);</span>
+<span class="fc" id="L109">		final HColor result = HColorSet.instance().getColorOrNull((String) value);</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">		if (result == null)</span>
+<span class="fc" id="L111">			throw Builtin.valueError(&quot;No such color&quot;);</span>
+<span class="fc" id="L112">		return result;</span>
 	}
 
 	private static int integer(String function, Object value) {
-<span class="pc bpc" id="L118" title="1 of 2 branches missed.">		if (value instanceof Integer == false)</span>
-<span class="nc" id="L119">			throw Builtin.typeError(function + &quot;() argument must be int&quot;);</span>
-<span class="fc" id="L120">		return ((Integer) value).intValue();</span>
+<span class="pc bpc" id="L116" title="1 of 2 branches missed.">		if (value instanceof Integer == false)</span>
+<span class="nc" id="L117">			throw Builtin.typeError(function + &quot;() argument must be int&quot;);</span>
+<span class="fc" id="L118">		return ((Integer) value).intValue();</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

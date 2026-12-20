@@ -60,27 +60,30 @@ public class UBrexColorParser {
 <span class="fc" id="L60">		this.mainType = mainType;</span>
 <span class="fc" id="L61">	}</span>
 
-	public Colors getColor(RegexResult arg, HColorSet set) throws NoSuchColorException {
-<span class="pc bpc" id="L64" title="1 of 2 branches missed.">		if (mainType == null)</span>
-<span class="nc" id="L65">			throw new IllegalStateException();</span>
+	/**
+	 * @return the colors, or &lt;code&gt;null&lt;/code&gt; when the main color is unknown
+	 */
+	public Colors getColor(RegexResult arg, HColorSet set) {
+<span class="pc bpc" id="L67" title="1 of 2 branches missed.">		if (mainType == null)</span>
+<span class="nc" id="L68">			throw new IllegalStateException();</span>
 
-<span class="fc" id="L67">		final String data = arg.getLazzy(name, 0);</span>
-<span class="pc bpc" id="L68" title="1 of 2 branches missed.">		if (data == null)</span>
-<span class="fc" id="L69">			return Colors.empty();</span>
+<span class="fc" id="L70">		final String data = arg.getLazzy(name, 0);</span>
+<span class="pc bpc" id="L71" title="1 of 2 branches missed.">		if (data == null)</span>
+<span class="fc" id="L72">			return Colors.empty();</span>
 
-<span class="nc" id="L71">		return new Colors(data, set, mainType);</span>
+<span class="nc" id="L74">		return Colors.parse(data, set, mainType);</span>
 	}
 
 	// New Parsers
 	public static UBrexColorParser simpleColor(ColorType mainType) {
-<span class="fc" id="L76">		return simpleColor(mainType, &quot;COLOR&quot;);</span>
+<span class="fc" id="L79">		return simpleColor(mainType, &quot;COLOR&quot;);</span>
 	}
 
 	public static UBrexColorParser simpleColor(ColorType mainType, String id) {
 		// return new BrackexColorParser(id, new RegexLeaf(id, &quot;(&quot; + COLORS_REGEXP +
 		// &quot;)?&quot;), mainType);
 		// WARNING, this now NOT optional
-<span class="fc" id="L83">		return new UBrexColorParser(id, new UBrexNamed(id, new UBrexLeaf(COLOR_REGEXP)), mainType);</span>
+<span class="fc" id="L86">		return new UBrexColorParser(id, new UBrexNamed(id, new UBrexLeaf(COLOR_REGEXP)), mainType);</span>
 	}
 
 //	public static BrackexColorParser mandatoryColor(ColorType mainType) {
@@ -119,7 +122,7 @@ public class UBrexColorParser {
 //	}
 
 	public UBrexPart getRegex() {
-<span class="fc" id="L122">		return regex;</span>
+<span class="fc" id="L125">		return regex;</span>
 	}
 
 }

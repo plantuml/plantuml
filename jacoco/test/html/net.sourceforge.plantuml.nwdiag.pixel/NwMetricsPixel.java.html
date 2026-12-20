@@ -44,7 +44,6 @@ import net.sourceforge.plantuml.decoration.symbol.USymbols;
 import net.sourceforge.plantuml.klimt.Fashion;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
@@ -80,24 +79,24 @@ public final class NwMetricsPixel implements NwMetrics {
 
 	private final StringBounder stringBounder;
 	private final ISkinParam skinParam;
-<span class="fc" id="L83">	private final Map&lt;NwNode, TextBlock&gt; boxes = new HashMap&lt;&gt;();</span>
-<span class="fc" id="L84">	private final Map&lt;String, TextBlock&gt; addresses = new HashMap&lt;&gt;();</span>
-<span class="fc" id="L85">	private final Map&lt;NwNetwork, TextBlock&gt; networkLabels = new HashMap&lt;&gt;();</span>
-<span class="fc" id="L86">	private final Map&lt;NwGroup, TextBlock&gt; groupLabels = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L82">	private final Map&lt;NwNode, TextBlock&gt; boxes = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L83">	private final Map&lt;String, TextBlock&gt; addresses = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L84">	private final Map&lt;NwNetwork, TextBlock&gt; networkLabels = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L85">	private final Map&lt;NwGroup, TextBlock&gt; groupLabels = new HashMap&lt;&gt;();</span>
 
-<span class="fc" id="L88">	public NwMetricsPixel(StringBounder stringBounder, ISkinParam skinParam) {</span>
-<span class="fc" id="L89">		this.stringBounder = stringBounder;</span>
-<span class="fc" id="L90">		this.skinParam = skinParam;</span>
-<span class="fc" id="L91">	}</span>
+<span class="fc" id="L87">	public NwMetricsPixel(StringBounder stringBounder, ISkinParam skinParam) {</span>
+<span class="fc" id="L88">		this.stringBounder = stringBounder;</span>
+<span class="fc" id="L89">		this.skinParam = skinParam;</span>
+<span class="fc" id="L90">	}</span>
 
 	Style getStyle(SName name) {
-<span class="fc bfc" id="L94" title="All 2 branches covered.">		if (name == SName.group)</span>
-<span class="fc" id="L95">			return skinParam.getCurrentStyleBuilder().getMergedStyle(StyleQueries.NWDIAG_GROUP);</span>
-<span class="fc" id="L96">		return skinParam.getCurrentStyleBuilder().getMergedStyle(StyleQueries.NWDIAG.add(name));</span>
+<span class="fc bfc" id="L93" title="All 2 branches covered.">		if (name == SName.group)</span>
+<span class="fc" id="L94">			return skinParam.getCurrentStyleBuilder().getMergedStyle(StyleQueries.NWDIAG_GROUP);</span>
+<span class="fc" id="L95">		return skinParam.getCurrentStyleBuilder().getMergedStyle(StyleQueries.NWDIAG.add(name));</span>
 	}
 
 	HColorSet getColorSet() {
-<span class="fc" id="L100">		return skinParam.getIHtmlColorSet();</span>
+<span class="fc" id="L99">		return skinParam.getIHtmlColorSet();</span>
 	}
 
 	/**
@@ -105,260 +104,256 @@ public final class NwMetricsPixel implements NwMetrics {
 	 * color.
 	 */
 	HColor getColor(String color) {
-<span class="fc bfc" id="L108" title="All 2 branches covered.">		if (color == null)</span>
-<span class="fc" id="L109">			return null;</span>
-		try {
-<span class="fc" id="L111">			return getColorSet().getColor(color);</span>
-<span class="nc" id="L112">		} catch (NoSuchColorException e) {</span>
-<span class="nc" id="L113">			return null;</span>
-		}
+<span class="fc bfc" id="L107" title="All 2 branches covered.">		if (color == null)</span>
+<span class="fc" id="L108">			return null;</span>
+<span class="fc" id="L109">		return getColorSet().getColorOrNull(color);</span>
 	}
 
 	private TextBlock text(Display display, SName name, HorizontalAlignment alignment) {
-<span class="fc" id="L118">		final Style style = getStyle(name);</span>
-<span class="fc" id="L119">		return display.create(style.getFontConfiguration(getColorSet()), alignment, skinParam);</span>
+<span class="fc" id="L113">		final Style style = getStyle(name);</span>
+<span class="fc" id="L114">		return display.create(style.getFontConfiguration(getColorSet()), alignment, skinParam);</span>
 	}
 
 	private TextBlock text(Display display, SName name) {
-<span class="fc" id="L123">		return text(display, name, getStyle(name).getHorizontalAlignment());</span>
+<span class="fc" id="L118">		return text(display, name, getStyle(name).getHorizontalAlignment());</span>
 	}
 
 	private static List&lt;String&gt; addressLines(String address) {
-<span class="fc" id="L127">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L128" title="All 2 branches covered.">		if (address == null)</span>
-<span class="fc" id="L129">			return result;</span>
-<span class="fc bfc" id="L130" title="All 2 branches covered.">		for (String part : address.split(&quot;,&quot;))</span>
-<span class="pc bpc" id="L131" title="1 of 2 branches missed.">			if (part.trim().length() &gt; 0)</span>
-<span class="fc" id="L132">				result.add(part.trim());</span>
-<span class="fc" id="L133">		return result;</span>
+<span class="fc" id="L122">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">		if (address == null)</span>
+<span class="fc" id="L124">			return result;</span>
+<span class="fc bfc" id="L125" title="All 2 branches covered.">		for (String part : address.split(&quot;,&quot;))</span>
+<span class="pc bpc" id="L126" title="1 of 2 branches missed.">			if (part.trim().length() &gt; 0)</span>
+<span class="fc" id="L127">				result.add(part.trim());</span>
+<span class="fc" id="L128">		return result;</span>
 	}
 
 	/**
 	 * The box of the node: its shape, its label inside, its color.
 	 */
 	TextBlock getBox(NwNode node) {
-<span class="fc" id="L140">		TextBlock result = boxes.get(node);</span>
-<span class="fc bfc" id="L141" title="All 2 branches covered.">		if (result == null) {</span>
-<span class="fc" id="L142">			result = createBox(node);</span>
-<span class="fc" id="L143">			boxes.put(node, result);</span>
+<span class="fc" id="L135">		TextBlock result = boxes.get(node);</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">		if (result == null) {</span>
+<span class="fc" id="L137">			result = createBox(node);</span>
+<span class="fc" id="L138">			boxes.put(node, result);</span>
 		}
-<span class="fc" id="L145">		return result;</span>
+<span class="fc" id="L140">		return result;</span>
 	}
 
 	private TextBlock createBox(NwNode node) {
-<span class="fc" id="L149">		Fashion fashion = getStyle(SName.server).getSymbolContext(getColorSet());</span>
-<span class="fc" id="L150">		final HColor color = getColor(node.getColor());</span>
-<span class="fc bfc" id="L151" title="All 2 branches covered.">		if (color != null)</span>
-<span class="fc" id="L152">			fashion = fashion.withBackColor(color);</span>
-<span class="fc" id="L153">		final TextBlock label = text(Display.getWithNewlines(skinParam.getPragma(), node.getLabel()), SName.server);</span>
-<span class="fc" id="L154">		final USymbol shape = getShape(node);</span>
-<span class="fc" id="L155">		final TextBlock empty = TextBlockUtils.empty(0, 0);</span>
-<span class="fc" id="L156">		final TextBlock box = shape.asSmall(empty, label, empty, fashion, HorizontalAlignment.CENTER);</span>
-<span class="fc bfc" id="L157" title="All 2 branches covered.">		if (shape == USymbols.HEXAGON)</span>
-<span class="fc" id="L158">			return new NwHexagon(box, fashion);</span>
-<span class="fc" id="L159">		return box;</span>
+<span class="fc" id="L144">		Fashion fashion = getStyle(SName.server).getSymbolContext(getColorSet());</span>
+<span class="fc" id="L145">		final HColor color = getColor(node.getColor());</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">		if (color != null)</span>
+<span class="fc" id="L147">			fashion = fashion.withBackColor(color);</span>
+<span class="fc" id="L148">		final TextBlock label = text(Display.getWithNewlines(skinParam.getPragma(), node.getLabel()), SName.server);</span>
+<span class="fc" id="L149">		final USymbol shape = getShape(node);</span>
+<span class="fc" id="L150">		final TextBlock empty = TextBlockUtils.empty(0, 0);</span>
+<span class="fc" id="L151">		final TextBlock box = shape.asSmall(empty, label, empty, fashion, HorizontalAlignment.CENTER);</span>
+<span class="fc bfc" id="L152" title="All 2 branches covered.">		if (shape == USymbols.HEXAGON)</span>
+<span class="fc" id="L153">			return new NwHexagon(box, fashion);</span>
+<span class="fc" id="L154">		return box;</span>
 	}
 
 	private static USymbol getShape(NwNode node) {
-<span class="fc bfc" id="L163" title="All 2 branches covered.">		if (node.getShape() == null)</span>
-<span class="fc" id="L164">			return USymbols.RECTANGLE;</span>
-<span class="fc" id="L165">		final USymbol result = USymbols.fromString(node.getShape(), ActorStyle.STICKMAN, ComponentStyle.RECTANGLE,</span>
+<span class="fc bfc" id="L158" title="All 2 branches covered.">		if (node.getShape() == null)</span>
+<span class="fc" id="L159">			return USymbols.RECTANGLE;</span>
+<span class="fc" id="L160">		final USymbol result = USymbols.fromString(node.getShape(), ActorStyle.STICKMAN, ComponentStyle.RECTANGLE,</span>
 				PackageStyle.RECTANGLE);
-<span class="pc bpc" id="L167" title="1 of 2 branches missed.">		return result == null ? USymbols.RECTANGLE : result;</span>
+<span class="pc bpc" id="L162" title="1 of 2 branches missed.">		return result == null ? USymbols.RECTANGLE : result;</span>
 	}
 
 	/**
 	 * The addresses, one per line: a comma separates them. Null when there is none.
 	 */
 	TextBlock getAddress(String address) {
-<span class="fc" id="L174">		final List&lt;String&gt; lines = addressLines(address);</span>
-<span class="fc bfc" id="L175" title="All 2 branches covered.">		if (lines.isEmpty())</span>
-<span class="fc" id="L176">			return null;</span>
-<span class="fc" id="L177">		final String key = String.join(&quot;,&quot;, lines);</span>
-<span class="fc" id="L178">		TextBlock result = addresses.get(key);</span>
-<span class="fc bfc" id="L179" title="All 2 branches covered.">		if (result == null) {</span>
-<span class="fc" id="L180">			result = text(Display.create(lines), SName.arrow);</span>
-<span class="fc" id="L181">			addresses.put(key, result);</span>
+<span class="fc" id="L169">		final List&lt;String&gt; lines = addressLines(address);</span>
+<span class="fc bfc" id="L170" title="All 2 branches covered.">		if (lines.isEmpty())</span>
+<span class="fc" id="L171">			return null;</span>
+<span class="fc" id="L172">		final String key = String.join(&quot;,&quot;, lines);</span>
+<span class="fc" id="L173">		TextBlock result = addresses.get(key);</span>
+<span class="fc bfc" id="L174" title="All 2 branches covered.">		if (result == null) {</span>
+<span class="fc" id="L175">			result = text(Display.create(lines), SName.arrow);</span>
+<span class="fc" id="L176">			addresses.put(key, result);</span>
 		}
-<span class="fc" id="L183">		return result;</span>
+<span class="fc" id="L178">		return result;</span>
 	}
 
 	/**
 	 * The label of the network, then its own address. Null when it has neither.
 	 */
 	TextBlock getNetworkLabel(NwNetwork network) {
-<span class="fc bfc" id="L190" title="All 2 branches covered.">		if (networkLabels.containsKey(network) == false)</span>
-<span class="fc" id="L191">			networkLabels.put(network, createNetworkLabel(network));</span>
-<span class="fc" id="L192">		return networkLabels.get(network);</span>
+<span class="fc bfc" id="L185" title="All 2 branches covered.">		if (networkLabels.containsKey(network) == false)</span>
+<span class="fc" id="L186">			networkLabels.put(network, createNetworkLabel(network));</span>
+<span class="fc" id="L187">		return networkLabels.get(network);</span>
 	}
 
 	private Display networkLines(NwNetwork network) {
-<span class="fc" id="L196">		Display result = Display.empty();</span>
-<span class="pc bpc" id="L197" title="1 of 4 branches missed.">		if (network.getLabel() != null &amp;&amp; network.getLabel().length() &gt; 0)</span>
-<span class="fc" id="L198">			result = Display.getWithNewlines(skinParam.getPragma(), network.getLabel());</span>
-<span class="fc" id="L199">		return result.addAll(Display.create(addressLines(network.getAddress())));</span>
+<span class="fc" id="L191">		Display result = Display.empty();</span>
+<span class="pc bpc" id="L192" title="1 of 4 branches missed.">		if (network.getLabel() != null &amp;&amp; network.getLabel().length() &gt; 0)</span>
+<span class="fc" id="L193">			result = Display.getWithNewlines(skinParam.getPragma(), network.getLabel());</span>
+<span class="fc" id="L194">		return result.addAll(Display.create(addressLines(network.getAddress())));</span>
 	}
 
 	private TextBlock createNetworkLabel(NwNetwork network) {
-<span class="fc" id="L203">		final Display lines = networkLines(network);</span>
-<span class="fc bfc" id="L204" title="All 2 branches covered.">		if (lines.size() == 0)</span>
-<span class="fc" id="L205">			return null;</span>
-<span class="fc" id="L206">		return text(lines, SName.network);</span>
+<span class="fc" id="L198">		final Display lines = networkLines(network);</span>
+<span class="fc bfc" id="L199" title="All 2 branches covered.">		if (lines.size() == 0)</span>
+<span class="fc" id="L200">			return null;</span>
+<span class="fc" id="L201">		return text(lines, SName.network);</span>
 	}
 
 	/**
 	 * The label of the group, or null.
 	 */
 	TextBlock getGroupLabel(NwGroup group) {
-<span class="fc bfc" id="L213" title="All 2 branches covered.">		if (groupLabels.containsKey(group) == false) {</span>
-<span class="fc" id="L214">			final String description = group.getDescription();</span>
-<span class="fc bfc" id="L215" title="All 2 branches covered.">			groupLabels.put(group, description == null ? null</span>
-<span class="fc" id="L216">					: text(Display.getWithNewlines(skinParam.getPragma(), description), SName.group));</span>
+<span class="fc bfc" id="L208" title="All 2 branches covered.">		if (groupLabels.containsKey(group) == false) {</span>
+<span class="fc" id="L209">			final String description = group.getDescription();</span>
+<span class="fc bfc" id="L210" title="All 2 branches covered.">			groupLabels.put(group, description == null ? null</span>
+<span class="fc" id="L211">					: text(Display.getWithNewlines(skinParam.getPragma(), description), SName.group));</span>
 		}
-<span class="fc" id="L218">		return groupLabels.get(group);</span>
+<span class="fc" id="L213">		return groupLabels.get(group);</span>
 	}
 
 	private XDimension2D size(TextBlock block) {
-<span class="fc bfc" id="L222" title="All 2 branches covered.">		if (block == null)</span>
-<span class="fc" id="L223">			return new XDimension2D(0, 0);</span>
-<span class="fc" id="L224">		return block.calculateDimension(stringBounder);</span>
+<span class="fc bfc" id="L217" title="All 2 branches covered.">		if (block == null)</span>
+<span class="fc" id="L218">			return new XDimension2D(0, 0);</span>
+<span class="fc" id="L219">		return block.calculateDimension(stringBounder);</span>
 	}
 
 	@Override
 	public XDimension2D getNodeSize(NwNode node) {
-<span class="fc" id="L229">		return size(getBox(node));</span>
+<span class="fc" id="L224">		return size(getBox(node));</span>
 	}
 
 	@Override
 	public double getLineOffset(NwNode node) {
-<span class="fc" id="L234">		return getNodeSize(node).getWidth() / 2;</span>
+<span class="fc" id="L229">		return getNodeSize(node).getWidth() / 2;</span>
 	}
 
 	@Override
 	public XDimension2D getAddressSize(String address) {
-<span class="fc" id="L239">		final TextBlock block = getAddress(address);</span>
-<span class="fc bfc" id="L240" title="All 2 branches covered.">		if (block == null)</span>
-<span class="fc" id="L241">			return new XDimension2D(0, 0);</span>
-<span class="fc" id="L242">		return size(block).delta(0, 2 * ADDRESS_PADDING);</span>
+<span class="fc" id="L234">		final TextBlock block = getAddress(address);</span>
+<span class="fc bfc" id="L235" title="All 2 branches covered.">		if (block == null)</span>
+<span class="fc" id="L236">			return new XDimension2D(0, 0);</span>
+<span class="fc" id="L237">		return size(block).delta(0, 2 * ADDRESS_PADDING);</span>
 	}
 
 	@Override
 	public XDimension2D getNetworkLabelSize(NwNetwork network) {
-<span class="fc" id="L247">		return size(getNetworkLabel(network));</span>
+<span class="fc" id="L242">		return size(getNetworkLabel(network));</span>
 	}
 
 	// The first line of the label is centered on the bus
 	@Override
 	public double getNetworkLabelTop(NwNetwork network) {
-<span class="fc" id="L253">		final Display lines = networkLines(network);</span>
-<span class="fc bfc" id="L254" title="All 2 branches covered.">		if (lines.size() == 0)</span>
-<span class="fc" id="L255">			return 0;</span>
-<span class="fc" id="L256">		final double first = size(text(Display.create(lines.get(0)), SName.network)).getHeight();</span>
-<span class="fc" id="L257">		return (getBusHeight() - first) / 2;</span>
+<span class="fc" id="L248">		final Display lines = networkLines(network);</span>
+<span class="fc bfc" id="L249" title="All 2 branches covered.">		if (lines.size() == 0)</span>
+<span class="fc" id="L250">			return 0;</span>
+<span class="fc" id="L251">		final double first = size(text(Display.create(lines.get(0)), SName.network)).getHeight();</span>
+<span class="fc" id="L252">		return (getBusHeight() - first) / 2;</span>
 	}
 
 	@Override
 	public double getNetworkLabelSpacing() {
-<span class="fc" id="L262">		return 4;</span>
+<span class="fc" id="L257">		return 4;</span>
 	}
 
 	@Override
 	public double getGroupLabelWidth(NwGroup group) {
-<span class="fc" id="L267">		return size(getGroupLabel(group)).getWidth();</span>
+<span class="fc" id="L262">		return size(getGroupLabel(group)).getWidth();</span>
 	}
 
 	@Override
 	public double getMinimalHalfColumn() {
-<span class="fc" id="L272">		return 20;</span>
+<span class="fc" id="L267">		return 20;</span>
 	}
 
 	@Override
 	public double getAddressMargin() {
-<span class="fc" id="L277">		return getAddressGap() + 8;</span>
+<span class="fc" id="L272">		return getAddressGap() + 8;</span>
 	}
 
 	@Override
 	public double getAddressGap() {
-<span class="fc" id="L282">		return 4;</span>
+<span class="fc" id="L277">		return 4;</span>
 	}
 
 	@Override
 	public double getLabelGap() {
-<span class="fc" id="L287">		return 8;</span>
+<span class="fc" id="L282">		return 8;</span>
 	}
 
 	@Override
 	public double getColumnGap() {
-<span class="fc" id="L292">		return 20;</span>
+<span class="fc" id="L287">		return 20;</span>
 	}
 
 	@Override
 	public double getGroupGap() {
-<span class="fc" id="L297">		return 30;</span>
+<span class="fc" id="L292">		return 30;</span>
 	}
 
 	@Override
 	public double getGroupPadding() {
-<span class="fc" id="L302">		return 10;</span>
+<span class="fc" id="L297">		return 10;</span>
 	}
 
 	@Override
 	public double getGroupLabelMargin() {
-<span class="fc" id="L307">		return 2 * (getGroupLabelInset() + getGroupLabelPadding());</span>
+<span class="fc" id="L302">		return 2 * (getGroupLabelInset() + getGroupLabelPadding());</span>
 	}
 
 	@Override
 	public double getGroupLabelInset() {
-<span class="fc" id="L312">		return 4;</span>
+<span class="fc" id="L307">		return 4;</span>
 	}
 
 	@Override
 	public double getGroupLabelPadding() {
-<span class="fc" id="L317">		return 4;</span>
+<span class="fc" id="L312">		return 4;</span>
 	}
 
 	// The label is written inside the group, above the boxes
 	@Override
 	public double getGroupHeader(NwGroup group) {
-<span class="fc" id="L323">		final double label = size(getGroupLabel(group)).getHeight();</span>
-<span class="fc bfc" id="L324" title="All 2 branches covered.">		if (label == 0)</span>
-<span class="fc" id="L325">			return getGroupFooter();</span>
-<span class="fc" id="L326">		return getGroupLabelTop() + label + getGroupLabelTop();</span>
+<span class="fc" id="L318">		final double label = size(getGroupLabel(group)).getHeight();</span>
+<span class="fc bfc" id="L319" title="All 2 branches covered.">		if (label == 0)</span>
+<span class="fc" id="L320">			return getGroupFooter();</span>
+<span class="fc" id="L321">		return getGroupLabelTop() + label + getGroupLabelTop();</span>
 	}
 
 	@Override
 	public double getGroupFooter() {
-<span class="fc" id="L331">		return getGroupPadding();</span>
+<span class="fc" id="L326">		return getGroupPadding();</span>
 	}
 
 	@Override
 	public double getGroupLabelTop() {
-<span class="fc" id="L336">		return 4;</span>
+<span class="fc" id="L331">		return 4;</span>
 	}
 
 	@Override
 	public double getMinimalRoom() {
-<span class="fc" id="L341">		return 24;</span>
+<span class="fc" id="L336">		return 24;</span>
 	}
 
 	@Override
 	public double getBusHeight() {
-<span class="fc" id="L346">		return 5;</span>
+<span class="fc" id="L341">		return 5;</span>
 	}
 
 	@Override
 	public double getBusOverhang() {
-<span class="fc" id="L351">		return 10;</span>
+<span class="fc" id="L346">		return 10;</span>
 	}
 
 	@Override
 	public double getEmptyBusWidth() {
-<span class="fc" id="L356">		return 70;</span>
+<span class="fc" id="L351">		return 70;</span>
 	}
 
 	@Override
 	public double getLineWidth() {
-<span class="fc" id="L361">		return 0;</span>
+<span class="fc" id="L356">		return 0;</span>
 	}
 
 }

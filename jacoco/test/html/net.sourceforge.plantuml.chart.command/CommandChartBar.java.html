@@ -45,7 +45,6 @@ import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
@@ -56,82 +55,84 @@ import net.sourceforge.plantuml.utils.LineLocation;
 
 public class CommandChartBar extends SingleLineCommand2&lt;ChartDiagram&gt; {
 
-<span class="fc" id="L59">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;bar&quot;);</span>
+<span class="fc" id="L58">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;bar&quot;);</span>
 
 	public CommandChartBar() {
-<span class="fc" id="L62">		super(false, getRegexConcat());</span>
-<span class="fc" id="L63">	}</span>
+<span class="fc" id="L61">		super(false, getRegexConcat());</span>
+<span class="fc" id="L62">	}</span>
 
 	static IRegex getRegexConcat() {
-<span class="fc" id="L66">		return RegexConcat.build(CommandChartBar.class.getName(), RegexLeaf.start(), //</span>
-<span class="fc" id="L67">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L65">		return RegexConcat.build(CommandChartBar.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L66">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexLeaf(&quot;bar&quot;), //
-<span class="fc" id="L69">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L68">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexOptional(new RegexLeaf(1, &quot;STEREO&quot;, &quot;(\\&lt;\\&lt;.+?\\&gt;\\&gt;)&quot;)), //
-<span class="fc" id="L71">				RegexLeaf.spaceZeroOrMore(), //</span>
-<span class="fc" id="L72">				new RegexOptional(ChartSeriesName.regex(&quot;labels&quot;)), //</span>
-<span class="fc" id="L73">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L70">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L71">				new RegexOptional(ChartSeriesName.regex(&quot;labels&quot;)), //</span>
+<span class="fc" id="L72">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexOptional(new RegexLeaf(1, &quot;DATA&quot;, ChartDataItems.BRACKETED)), //
-<span class="fc" id="L75">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L74">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexOptional(new RegexLeaf(1, &quot;COLOR&quot;, &quot;#([0-9a-fA-F]{6}|[0-9a-fA-F]{3}|\\w+)&quot;)), //
 				new RegexOptional( //
 						new RegexConcat( //
-<span class="fc" id="L79">								RegexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L78">								RegexLeaf.spaceOneOrMore(), //</span>
 								new RegexLeaf(1, &quot;LABELS&quot;, &quot;(labels)&quot;))), //
-<span class="fc" id="L81">				RegexLeaf.spaceZeroOrMore(), //</span>
-<span class="fc" id="L82">				RegexLeaf.end());</span>
+<span class="fc" id="L80">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L81">				RegexLeaf.end());</span>
 	}
 	
 	@Override
 	@Explain
 	protected String explainArg(LineLocation location, RegexResult arg) {
-<span class="nc" id="L88">		return null;</span>
+<span class="nc" id="L87">		return null;</span>
 	}
 
 
 
 	@Override
 	protected CommandExecutionResult executeArg(ChartDiagram diagram, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
-<span class="fc" id="L96">		final String stereo = arg.get(&quot;STEREO&quot;, 0);</span>
-<span class="fc" id="L97">		final String name = ChartSeriesName.get(arg);</span>
-<span class="fc" id="L98">		final String data = arg.get(&quot;DATA&quot;, 0);</span>
-<span class="fc" id="L99">		final String colorStr = arg.get(&quot;COLOR&quot;, 0);</span>
+			ParserPass currentPass) {
+<span class="fc" id="L95">		final String stereo = arg.get(&quot;STEREO&quot;, 0);</span>
+<span class="fc" id="L96">		final String name = ChartSeriesName.get(arg);</span>
+<span class="fc" id="L97">		final String data = arg.get(&quot;DATA&quot;, 0);</span>
+<span class="fc" id="L98">		final String colorStr = arg.get(&quot;COLOR&quot;, 0);</span>
 
-<span class="fc" id="L101">		final ChartCartesianData parsed = ChartCartesianData.parse(data, false);</span>
-<span class="fc bfc" id="L102" title="All 2 branches covered.">		if (parsed.getError() != null)</span>
-<span class="fc" id="L103">			return CommandExecutionResult.error(parsed.getError());</span>
-<span class="fc" id="L104">		final List&lt;Double&gt; values = parsed.getValues();</span>
+<span class="fc" id="L100">		final ChartCartesianData parsed = ChartCartesianData.parse(data, false);</span>
+<span class="fc bfc" id="L101" title="All 2 branches covered.">		if (parsed.getError() != null)</span>
+<span class="fc" id="L102">			return CommandExecutionResult.error(parsed.getError());</span>
+<span class="fc" id="L103">		final List&lt;Double&gt; values = parsed.getValues();</span>
 
-<span class="fc bfc" id="L106" title="All 2 branches covered.">		final String seriesName = name != null ? name : &quot;bar&quot; + diagram.getSeries().size();</span>
-<span class="fc" id="L107">		final ChartSeries series = new ChartSeries(seriesName, ChartSeries.SeriesType.BAR, values);</span>
-<span class="fc bfc" id="L108" title="All 2 branches covered.">		if (parsed.isKeyed())</span>
-<span class="fc" id="L109">			series.setKeys(parsed.getKeys());</span>
+<span class="fc bfc" id="L105" title="All 2 branches covered.">		final String seriesName = name != null ? name : &quot;bar&quot; + diagram.getSeries().size();</span>
+<span class="fc" id="L106">		final ChartSeries series = new ChartSeries(seriesName, ChartSeries.SeriesType.BAR, values);</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">		if (parsed.isKeyed())</span>
+<span class="fc" id="L108">			series.setKeys(parsed.getKeys());</span>
 
-<span class="fc bfc" id="L111" title="All 2 branches covered.">		if (stereo != null) {</span>
-<span class="fc" id="L112">			series.setStereotype(Stereotype.build(stereo));</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">		if (stereo != null) {</span>
+<span class="fc" id="L111">			series.setStereotype(Stereotype.build(stereo));</span>
 		}
 
-<span class="fc bfc" id="L115" title="All 2 branches covered.">		if (colorStr != null) {</span>
-<span class="fc" id="L116">			final HColor color = diagram.getSkinParam().getIHtmlColorSet().getColor(&quot;#&quot; + colorStr);</span>
-<span class="fc" id="L117">			series.setColor(color);</span>
+<span class="fc bfc" id="L114" title="All 2 branches covered.">		if (colorStr != null) {</span>
+<span class="fc" id="L115">			final HColor color = diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(&quot;#&quot; + colorStr);</span>
+<span class="pc bpc" id="L116" title="1 of 2 branches missed.">			if (color == null)</span>
+<span class="nc" id="L117">				return CommandExecutionResult.badColor();</span>
+<span class="fc" id="L118">			series.setColor(color);</span>
 		}
 
 		// Check if LABELS keyword was present
-<span class="fc" id="L121">		final String labelsStr = arg.get(&quot;LABELS&quot;, 0);</span>
-<span class="fc bfc" id="L122" title="All 2 branches covered.">		if (labelsStr != null) {</span>
-<span class="fc" id="L123">			series.setShowLabels(true);</span>
+<span class="fc" id="L122">		final String labelsStr = arg.get(&quot;LABELS&quot;, 0);</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">		if (labelsStr != null) {</span>
+<span class="fc" id="L124">			series.setShowLabels(true);</span>
 		}
 
 		// Written without data, the series takes its values from the list items that follow it
-<span class="fc bfc" id="L127" title="All 2 branches covered.">		if (data == null)</span>
-<span class="fc" id="L128">			return diagram.openSeries(series);</span>
-<span class="fc" id="L129">		return diagram.addSeries(series);</span>
+<span class="fc bfc" id="L128" title="All 2 branches covered.">		if (data == null)</span>
+<span class="fc" id="L129">			return diagram.openSeries(series);</span>
+<span class="fc" id="L130">		return diagram.addSeries(series);</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L134">		return FIRST_TOKENS;</span>
+<span class="fc" id="L135">		return FIRST_TOKENS;</span>
 	}
 
 }

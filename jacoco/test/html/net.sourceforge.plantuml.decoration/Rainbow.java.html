@@ -42,7 +42,6 @@ import java.util.Objects;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
 import net.sourceforge.plantuml.klimt.color.HColors;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.style.ISkinParam;
 import net.sourceforge.plantuml.style.PName;
 import net.sourceforge.plantuml.style.Style;
@@ -51,98 +50,104 @@ import net.sourceforge.plantuml.style.value.ValueNull;
 import net.sourceforge.plantuml.utils.MyCollections;
 
 public class Rainbow {
-<span class="fc" id="L54">	private final List&lt;HtmlColorAndStyle&gt; colors = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L53">	private final List&lt;HtmlColorAndStyle&gt; colors = new ArrayList&lt;&gt;();</span>
 	private final int colorArrowSeparationSpace;
 
-<span class="fc" id="L57">	private Rainbow(int colorArrowSeparationSpace) {</span>
-<span class="fc" id="L58">		this.colorArrowSeparationSpace = colorArrowSeparationSpace;</span>
-<span class="fc" id="L59">	}</span>
+<span class="fc" id="L56">	private Rainbow(int colorArrowSeparationSpace) {</span>
+<span class="fc" id="L57">		this.colorArrowSeparationSpace = colorArrowSeparationSpace;</span>
+<span class="fc" id="L58">	}</span>
 
 	@Override
 	public String toString() {
-<span class="nc" id="L63">		return colors.toString();</span>
+<span class="nc" id="L62">		return colors.toString();</span>
 	}
 
 	public static Rainbow none() {
-<span class="fc" id="L67">		return new Rainbow(0);</span>
+<span class="fc" id="L66">		return new Rainbow(0);</span>
 	}
 
 	public static Rainbow fromColor(HColor arrowColor, HColor arrowHeadColor) {
-<span class="pc bpc" id="L71" title="1 of 2 branches missed.">		if (arrowColor == null)</span>
-<span class="nc" id="L72">			return Rainbow.none();</span>
+<span class="pc bpc" id="L70" title="1 of 2 branches missed.">		if (arrowColor == null)</span>
+<span class="nc" id="L71">			return Rainbow.none();</span>
 
-<span class="fc" id="L74">		return Rainbow.build(new HtmlColorAndStyle(arrowColor, arrowHeadColor));</span>
+<span class="fc" id="L73">		return Rainbow.build(new HtmlColorAndStyle(arrowColor, arrowHeadColor));</span>
 	}
 
 	@Deprecated
 	public static Rainbow build(ISkinParam skinParam) {
-<span class="nc" id="L79">		throw new IllegalStateException();</span>
+<span class="nc" id="L78">		throw new IllegalStateException();</span>
 	}
 
 	public static Rainbow build(Style style, HColorSet set) {
-<span class="fc" id="L83">		final HColor color = style.value(PName.LineColor).asColor(set);</span>
-<span class="fc" id="L84">		final Value head = style.value(PName.HeadColor);</span>
+<span class="fc" id="L82">		final HColor color = style.value(PName.LineColor).asColor(set);</span>
+<span class="fc" id="L83">		final Value head = style.value(PName.HeadColor);</span>
 		HColor colorHead;
-<span class="fc bfc" id="L86" title="All 2 branches covered.">		if (head instanceof ValueNull)</span>
-<span class="fc" id="L87">			colorHead = color;</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">		if (head instanceof ValueNull)</span>
+<span class="fc" id="L86">			colorHead = color;</span>
 		else
-<span class="fc" id="L89">			colorHead = head.asColor(set);</span>
-<span class="pc bpc" id="L90" title="1 of 2 branches missed.">		if (colorHead == null)</span>
-<span class="nc" id="L91">			colorHead = HColors.transparent();</span>
-<span class="fc" id="L92">		return fromColor(color, colorHead);</span>
+<span class="fc" id="L88">			colorHead = head.asColor(set);</span>
+<span class="pc bpc" id="L89" title="1 of 2 branches missed.">		if (colorHead == null)</span>
+<span class="nc" id="L90">			colorHead = HColors.transparent();</span>
+<span class="fc" id="L91">		return fromColor(color, colorHead);</span>
 	}
 
 	public Rainbow withDefault(Rainbow defaultColor) {
-<span class="pc bpc" id="L96" title="1 of 2 branches missed.">		if (this.size() == 0)</span>
-<span class="fc" id="L97">			return defaultColor;</span>
+<span class="pc bpc" id="L95" title="1 of 2 branches missed.">		if (this.size() == 0)</span>
+<span class="fc" id="L96">			return defaultColor;</span>
 
-<span class="nc" id="L99">		return this;</span>
+<span class="nc" id="L98">		return this;</span>
 	}
 
 	public static Rainbow build(HtmlColorAndStyle color) {
-<span class="fc" id="L103">		final Rainbow result = new Rainbow(0);</span>
-<span class="fc" id="L104">		result.colors.add(Objects.requireNonNull(color));</span>
-<span class="fc" id="L105">		return result;</span>
+<span class="fc" id="L102">		final Rainbow result = new Rainbow(0);</span>
+<span class="fc" id="L103">		result.colors.add(Objects.requireNonNull(color));</span>
+<span class="fc" id="L104">		return result;</span>
 	}
 
-	public static Rainbow build(ISkinParam skinParam, String colorString, int colorArrowSeparationSpace)
-			throws NoSuchColorException {
-<span class="pc bpc" id="L110" title="1 of 2 branches missed.">		if (colorString == null)</span>
-<span class="nc" id="L111">			return Rainbow.none();</span>
+	/**
+	 * @return the rainbow, or &lt;code&gt;null&lt;/code&gt; when one of its colors is unknown
+	 */
+	public static Rainbow build(ISkinParam skinParam, String colorString, int colorArrowSeparationSpace) {
+<span class="pc bpc" id="L111" title="1 of 2 branches missed.">		if (colorString == null)</span>
+<span class="nc" id="L112">			return Rainbow.none();</span>
 
-<span class="fc" id="L113">		final Rainbow result = new Rainbow(colorArrowSeparationSpace);</span>
-<span class="fc bfc" id="L114" title="All 2 branches covered.">		for (String s : colorString.split(&quot;;&quot;))</span>
-<span class="fc" id="L115">			result.colors.add(HtmlColorAndStyle.build(skinParam, s));</span>
+<span class="fc" id="L114">		final Rainbow result = new Rainbow(colorArrowSeparationSpace);</span>
+<span class="fc bfc" id="L115" title="All 2 branches covered.">		for (String s : colorString.split(&quot;;&quot;)) {</span>
+<span class="fc" id="L116">			final HtmlColorAndStyle color = HtmlColorAndStyle.build(skinParam, s);</span>
+<span class="fc bfc" id="L117" title="All 2 branches covered.">			if (color == null)</span>
+<span class="fc" id="L118">				return null;</span>
+<span class="fc" id="L119">			result.colors.add(color);</span>
+		}
 
-<span class="fc" id="L117">		return result;</span>
+<span class="fc" id="L122">		return result;</span>
 	}
 
 	public boolean isInvisible() {
-<span class="pc bpc" id="L121" title="1 of 2 branches missed.">		for (HtmlColorAndStyle style : colors)</span>
-<span class="pc bpc" id="L122" title="1 of 2 branches missed.">			if (style.getStyle().isInvisible())</span>
-<span class="fc" id="L123">				return true;</span>
+<span class="pc bpc" id="L126" title="1 of 2 branches missed.">		for (HtmlColorAndStyle style : colors)</span>
+<span class="pc bpc" id="L127" title="1 of 2 branches missed.">			if (style.getStyle().isInvisible())</span>
+<span class="fc" id="L128">				return true;</span>
 
-<span class="nc" id="L125">		return false;</span>
+<span class="nc" id="L130">		return false;</span>
 	}
 
 	public List&lt;HtmlColorAndStyle&gt; getColors() {
-<span class="fc" id="L129">		return MyCollections.unmodifiableList(colors);</span>
+<span class="fc" id="L134">		return MyCollections.unmodifiableList(colors);</span>
 	}
 
 	public HColor getColor() {
-<span class="fc" id="L133">		return colors.get(0).getArrowColor();</span>
+<span class="fc" id="L138">		return colors.get(0).getArrowColor();</span>
 	}
 
 	public HColor getArrowHeadColor() {
-<span class="fc" id="L137">		return colors.get(0).getArrowHeadColor();</span>
+<span class="fc" id="L142">		return colors.get(0).getArrowHeadColor();</span>
 	}
 
 	public int getColorArrowSeparationSpace() {
-<span class="nc" id="L141">		return colorArrowSeparationSpace;</span>
+<span class="nc" id="L146">		return colorArrowSeparationSpace;</span>
 	}
 
 	public int size() {
-<span class="fc" id="L145">		return colors.size();</span>
+<span class="fc" id="L150">		return colors.size();</span>
 	}
 
 }

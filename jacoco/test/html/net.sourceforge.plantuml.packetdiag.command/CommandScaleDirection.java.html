@@ -42,7 +42,6 @@ import java.util.Optional;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.packetdiag.PacketDiagram;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
@@ -59,24 +58,25 @@ import net.sourceforge.plantuml.utils.LineLocation;
  */
 public class CommandScaleDirection extends SingleLineCommand2&lt;PacketDiagram&gt; {
 
-<span class="fc" id="L62">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;scale&quot;);</span>
+<span class="fc" id="L61">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;scale&quot;);</span>
 
 	public CommandScaleDirection() {
-<span class="fc" id="L65">		super(getRegexConcat());</span>
-<span class="fc" id="L66">	}</span>
+<span class="fc" id="L64">		super(getRegexConcat());</span>
+<span class="fc" id="L65">	}</span>
 
 	static IRegex getRegexConcat() {
-<span class="fc" id="L69">		return RegexConcat.build(CommandScaleDirection.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L68">		return RegexConcat.build(CommandScaleDirection.class.getName(), RegexLeaf.start(), //</span>
 						new RegexLeaf(&quot;scale_direction&quot;), //
-<span class="fc" id="L71">						RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L70">						RegexLeaf.spaceZeroOrMore(), //</span>
 						new RegexLeaf(&quot;=&quot;), //
-<span class="fc" id="L73">						RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L72">						RegexLeaf.spaceZeroOrMore(), //</span>
 						new RegexLeaf(1, &quot;DIR&quot;, &quot;(ltr|rtl);?&quot;), //
-<span class="fc" id="L75">						RegexLeaf.spaceZeroOrMore(), RegexLeaf.end());</span>
+<span class="fc" id="L74">						RegexLeaf.spaceZeroOrMore(), RegexLeaf.end());</span>
 	}
 
 	@Override
-	protected CommandExecutionResult executeArg(PacketDiagram system, LineLocation location, RegexResult arg, ParserPass currentPass) throws NoSuchColorException {
+	protected CommandExecutionResult executeArg(PacketDiagram system, LineLocation location, RegexResult arg,
+			ParserPass currentPass) {
 <span class="fc" id="L80">		final String dir = Optional.ofNullable(arg.get(&quot;DIR&quot;, 0))</span>
 <span class="fc" id="L81">				.map(String::toUpperCase)</span>
 <span class="fc" id="L82">				.orElse(&quot;LTR&quot;);</span>

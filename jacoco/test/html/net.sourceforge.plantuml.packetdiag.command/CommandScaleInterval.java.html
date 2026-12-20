@@ -41,7 +41,6 @@ import java.util.Collection;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.packetdiag.PacketDiagram;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
@@ -58,24 +57,25 @@ import net.sourceforge.plantuml.utils.LineLocation;
  */
 public class CommandScaleInterval extends SingleLineCommand2&lt;PacketDiagram&gt; {
 
-<span class="fc" id="L61">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;scale&quot;);</span>
+<span class="fc" id="L60">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;scale&quot;);</span>
 
 	public CommandScaleInterval() {
-<span class="fc" id="L64">		super(getRegexConcat());</span>
-<span class="fc" id="L65">	}</span>
+<span class="fc" id="L63">		super(getRegexConcat());</span>
+<span class="fc" id="L64">	}</span>
 
 	static IRegex getRegexConcat() {
-<span class="fc" id="L68">		return RegexConcat.build(CommandScaleInterval.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L67">		return RegexConcat.build(CommandScaleInterval.class.getName(), RegexLeaf.start(), //</span>
 						new RegexLeaf(&quot;scale_interval&quot;), //
-<span class="fc" id="L70">						RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L69">						RegexLeaf.spaceZeroOrMore(), //</span>
 						new RegexLeaf(&quot;=&quot;), //
-<span class="fc" id="L72">						RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L71">						RegexLeaf.spaceZeroOrMore(), //</span>
 						new RegexLeaf(1, &quot;INTERVAL&quot;, &quot;(\\d+);?&quot;), //
-<span class="fc" id="L74">						RegexLeaf.spaceZeroOrMore(), RegexLeaf.end());</span>
+<span class="fc" id="L73">						RegexLeaf.spaceZeroOrMore(), RegexLeaf.end());</span>
 	}
 
 	@Override
-	protected CommandExecutionResult executeArg(PacketDiagram system, LineLocation location, RegexResult arg, ParserPass currentPass) throws NoSuchColorException {
+	protected CommandExecutionResult executeArg(PacketDiagram system, LineLocation location, RegexResult arg,
+			ParserPass currentPass) {
 		try {
 <span class="fc" id="L80">			system.updateScaleInterval(Integer.parseInt(arg.get(&quot;INTERVAL&quot;, 0)));</span>
 <span class="nc" id="L81">		} catch (NumberFormatException e) {</span>

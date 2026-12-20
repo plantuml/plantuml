@@ -43,7 +43,6 @@ import java.util.Optional;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.nwdiag.NwDiagram;
 import net.sourceforge.plantuml.packetdiag.PacketDiagram;
 import net.sourceforge.plantuml.regex.IRegex;
@@ -71,17 +70,17 @@ import net.sourceforge.plantuml.utils.LineLocation;
  */
 public class CommandNumRange extends SingleLineCommand2&lt;PacketDiagram&gt; {
 
-<span class="fc" id="L74">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList( //</span>
+<span class="fc" id="L73">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList( //</span>
 			&quot;*&quot;, &quot;0&quot;, &quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6&quot;, &quot;7&quot;, &quot;8&quot;, &quot;9&quot;);
 
 	public CommandNumRange() {
-<span class="fc" id="L78">		super(getRegexConcat());</span>
-<span class="fc" id="L79">	}</span>
+<span class="fc" id="L77">		super(getRegexConcat());</span>
+<span class="fc" id="L78">	}</span>
 
 	//	^(\*|\d{1,7}(?:-\d{1,7})?)(?::)?\s+(.*?)(?:\s+\[(.*?)\])?$
 	static IRegex getRegexConcat() {
-<span class="fc" id="L83">		return RegexConcat.build(CommandNumRange.class.getName(), RegexLeaf.start(), //</span>
-<span class="fc" id="L84">						RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L82">		return RegexConcat.build(CommandNumRange.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L83">						RegexLeaf.spaceZeroOrMore(), //</span>
 						new RegexOr( //
 										new RegexLeaf(1, &quot;RANGE_UNIT&quot;, &quot;(\\d{1,7})(?::)?&quot;),
 										new RegexLeaf(2, &quot;RANGE&quot;, &quot;(\\d{1,7})(?:-(\\d{1,7}))(?::)?&quot;), //
@@ -89,33 +88,34 @@ public class CommandNumRange extends SingleLineCommand2&lt;PacketDiagram&gt; {
 						), //
 						new RegexLeaf(1, &quot;DESC&quot;, &quot;[%s]+(.*?)&quot;), //
 						new RegexLeaf(1, &quot;ATTRIBUTE&quot;, &quot;(?:[%s]*\\[(.*?)\\])?&quot;), //
-<span class="fc" id="L92">						RegexLeaf.spaceZeroOrMore(), RegexLeaf.end());</span>
+<span class="fc" id="L91">						RegexLeaf.spaceZeroOrMore(), RegexLeaf.end());</span>
 	}
 
 	private static Integer getIntAttribute(String name, Map&lt;String, String&gt; attr, Integer defaultValue) {
-<span class="fc" id="L96">		return Optional.ofNullable(attr.get(name)).map(v -&gt; {</span>
+<span class="fc" id="L95">		return Optional.ofNullable(attr.get(name)).map(v -&gt; {</span>
 			try {
-<span class="fc" id="L98">				return Integer.parseInt(v);</span>
-<span class="nc" id="L99">			} catch (NumberFormatException ignore) {</span>
-<span class="nc" id="L100">				return defaultValue;</span>
+<span class="fc" id="L97">				return Integer.parseInt(v);</span>
+<span class="nc" id="L98">			} catch (NumberFormatException ignore) {</span>
+<span class="nc" id="L99">				return defaultValue;</span>
 			}
-<span class="fc" id="L102">		}).orElse(defaultValue);</span>
+<span class="fc" id="L101">		}).orElse(defaultValue);</span>
 	}
 
 	private static int getLengthAttribute(Map&lt;String, String&gt; attr) {
-<span class="fc" id="L106">		return getIntAttribute(&quot;len&quot;, attr, 1);</span>
+<span class="fc" id="L105">		return getIntAttribute(&quot;len&quot;, attr, 1);</span>
 	}
 
 	private static int getRotationAttribute(Map&lt;String, String&gt; attr) {
-<span class="fc" id="L110">		return getIntAttribute(&quot;rotate&quot;, attr, 0);</span>
+<span class="fc" id="L109">		return getIntAttribute(&quot;rotate&quot;, attr, 0);</span>
 	}
 
 	private static int getHeightAttribute(Map&lt;String, String&gt; attr) {
-<span class="fc" id="L114">		return getIntAttribute(&quot;height&quot;, attr, 1);</span>
+<span class="fc" id="L113">		return getIntAttribute(&quot;height&quot;, attr, 1);</span>
 	}
 
 	@Override
-	protected CommandExecutionResult executeArg(PacketDiagram system, LineLocation location, RegexResult arg, ParserPass currentPass) throws NoSuchColorException {
+	protected CommandExecutionResult executeArg(PacketDiagram system, LineLocation location, RegexResult arg,
+			ParserPass currentPass) {
 <span class="fc" id="L119">		String r1 = arg.get(&quot;RANGE_UNIT&quot;, 0);</span>
 <span class="fc" id="L120">		String r2 = arg.get(&quot;RANGE&quot;, 0);</span>
 <span class="fc" id="L121">		String r3 = arg.get(&quot;RANGE&quot;, 1);</span>

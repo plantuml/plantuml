@@ -124,8 +124,8 @@ public class LinkStyle {
 
 	public static LinkStyle fromString1(String s) {
 <span class="fc" id="L126">		final LinkStyle result = fromString2(s);</span>
-<span class="pc bpc" id="L127" title="1 of 2 branches missed.">		if (result == null) {</span>
-<span class="nc" id="L128">			return LinkStyle.NORMAL();</span>
+<span class="fc bfc" id="L127" title="All 2 branches covered.">		if (result == null) {</span>
+<span class="fc" id="L128">			return LinkStyle.NORMAL();</span>
 		}
 <span class="fc" id="L130">		return result;</span>
 	}
@@ -140,10 +140,10 @@ public class LinkStyle {
 <span class="fc bfc" id="L140" title="All 2 branches covered.">		if (&quot;bold&quot;.equalsIgnoreCase(s)) {</span>
 <span class="fc" id="L141">			return BOLD();</span>
 		}
-<span class="pc bpc" id="L143" title="1 of 2 branches missed.">		if (&quot;hidden&quot;.equalsIgnoreCase(s)) {</span>
+<span class="fc bfc" id="L143" title="All 2 branches covered.">		if (&quot;hidden&quot;.equalsIgnoreCase(s)) {</span>
 <span class="fc" id="L144">			return INVISIBLE();</span>
 		}
-<span class="nc" id="L146">		return null;</span>
+<span class="fc" id="L146">		return null;</span>
 	}
 
 	public boolean isThicknessOverrided() {

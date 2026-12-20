@@ -39,7 +39,6 @@ import java.util.Collection;
 
 import net.sourceforge.plantuml.Lazy;
 import net.sourceforge.plantuml.core.Diagram;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.regex.FirstTokens;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.Matcher2;
@@ -48,7 +47,7 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.text.StringLocated;
 import net.sourceforge.plantuml.utils.BlocLines;
 
-<span class="fc" id="L51">public abstract class CommandMultilines2&lt;S extends Diagram&gt; implements Command&lt;S&gt; {</span>
+<span class="fc" id="L50">public abstract class CommandMultilines2&lt;S extends Diagram&gt; implements Command&lt;S&gt; {</span>
 
 	private final IRegex starting;
 
@@ -58,107 +57,102 @@ import net.sourceforge.plantuml.utils.BlocLines;
 
 	private final Lazy&lt;Pattern2&gt; end;
 
-<span class="fc" id="L61">	public CommandMultilines2(IRegex patternStart, MultilinesStrategy strategy, Trim trimEnd, Lazy&lt;Pattern2&gt; end) {</span>
-<span class="pc bpc" id="L62" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
-<span class="pc bpc" id="L63" title="2 of 4 branches missed.">			assert patternStart.getPatternAsString().startsWith(&quot;^&quot;) &amp;&amp; patternStart.getPatternAsString().endsWith(&quot;$&quot;);</span>
-<span class="pc bpc" id="L64" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
-<span class="pc bpc" id="L65" title="1 of 2 branches missed.">			assert end != null;</span>
+<span class="fc" id="L60">	public CommandMultilines2(IRegex patternStart, MultilinesStrategy strategy, Trim trimEnd, Lazy&lt;Pattern2&gt; end) {</span>
+<span class="pc bpc" id="L61" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
+<span class="pc bpc" id="L62" title="2 of 4 branches missed.">			assert patternStart.getPatternAsString().startsWith(&quot;^&quot;) &amp;&amp; patternStart.getPatternAsString().endsWith(&quot;$&quot;);</span>
+<span class="pc bpc" id="L63" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
+<span class="pc bpc" id="L64" title="1 of 2 branches missed.">			assert end != null;</span>
 
-<span class="fc" id="L67">		this.strategy = strategy;</span>
-<span class="fc" id="L68">		this.starting = patternStart;</span>
-<span class="fc" id="L69">		this.trimEnd = trimEnd;</span>
-<span class="fc" id="L70">		this.end = end;</span>
-<span class="fc" id="L71">	}</span>
+<span class="fc" id="L66">		this.strategy = strategy;</span>
+<span class="fc" id="L67">		this.starting = patternStart;</span>
+<span class="fc" id="L68">		this.trimEnd = trimEnd;</span>
+<span class="fc" id="L69">		this.end = end;</span>
+<span class="fc" id="L70">	}</span>
 
 	public boolean syntaxWithFinalBracket() {
-<span class="fc" id="L74">		return false;</span>
+<span class="fc" id="L73">		return false;</span>
 	}
 
 	public final void getPatternEndToto() {
 
-<span class="nc" id="L79">	}</span>
+<span class="nc" id="L78">	}</span>
 
 	final public CommandControl isValid(BlocLines lines) {
-<span class="fc" id="L82">		lines = lines.cleanList(strategy);</span>
-<span class="pc bpc" id="L83" title="1 of 2 branches missed.">		if (isCommandForbidden(lines))</span>
-<span class="nc" id="L84">			return CommandControl.NOT_OK;</span>
+<span class="fc" id="L81">		lines = lines.cleanList(strategy);</span>
+<span class="pc bpc" id="L82" title="1 of 2 branches missed.">		if (isCommandForbidden(lines))</span>
+<span class="nc" id="L83">			return CommandControl.NOT_OK;</span>
 
-<span class="fc bfc" id="L86" title="All 2 branches covered.">		if (syntaxWithFinalBracket()) {</span>
-<span class="fc bfc" id="L87" title="All 4 branches covered.">			if (lines.size() == 1 &amp;&amp; lines.getFirst().getTrimmed().getString().endsWith(&quot;{&quot;) == false) {</span>
-<span class="fc" id="L88">				final String vline = ((StringLocated) lines.getAt(0)).getString() + &quot; {&quot;;</span>
-<span class="fc bfc" id="L89" title="All 2 branches covered.">				if (isValid(BlocLines.singleString(vline)) == CommandControl.OK_PARTIAL)</span>
-<span class="fc" id="L90">					return CommandControl.OK_PARTIAL;</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">		if (syntaxWithFinalBracket()) {</span>
+<span class="fc bfc" id="L86" title="All 4 branches covered.">			if (lines.size() == 1 &amp;&amp; lines.getFirst().getTrimmed().getString().endsWith(&quot;{&quot;) == false) {</span>
+<span class="fc" id="L87">				final String vline = ((StringLocated) lines.getAt(0)).getString() + &quot; {&quot;;</span>
+<span class="fc bfc" id="L88" title="All 2 branches covered.">				if (isValid(BlocLines.singleString(vline)) == CommandControl.OK_PARTIAL)</span>
+<span class="fc" id="L89">					return CommandControl.OK_PARTIAL;</span>
 
-<span class="fc" id="L92">				return CommandControl.NOT_OK;</span>
+<span class="fc" id="L91">				return CommandControl.NOT_OK;</span>
 			}
-<span class="fc" id="L94">			lines = lines.eventuallyMoveBracket();</span>
+<span class="fc" id="L93">			lines = lines.eventuallyMoveBracket();</span>
 		}
-<span class="fc" id="L96">		final StringLocated first = lines.getFirst();</span>
-<span class="fc bfc" id="L97" title="All 2 branches covered.">		if (first == null)</span>
-<span class="fc" id="L98">			return CommandControl.NOT_OK;</span>
+<span class="fc" id="L95">		final StringLocated first = lines.getFirst();</span>
+<span class="fc bfc" id="L96" title="All 2 branches covered.">		if (first == null)</span>
+<span class="fc" id="L97">			return CommandControl.NOT_OK;</span>
 
-<span class="fc" id="L100">		final boolean result1 = starting.match(first.getTrimmed());</span>
-<span class="fc bfc" id="L101" title="All 2 branches covered.">		if (result1 == false)</span>
-<span class="fc" id="L102">			return CommandControl.NOT_OK;</span>
+<span class="fc" id="L99">		final boolean result1 = starting.match(first.getTrimmed());</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">		if (result1 == false)</span>
+<span class="fc" id="L101">			return CommandControl.NOT_OK;</span>
 
-<span class="fc bfc" id="L104" title="All 2 branches covered.">		if (lines.size() == 1)</span>
-<span class="fc" id="L105">			return CommandControl.OK_PARTIAL;</span>
+<span class="fc bfc" id="L103" title="All 2 branches covered.">		if (lines.size() == 1)</span>
+<span class="fc" id="L104">			return CommandControl.OK_PARTIAL;</span>
 
-<span class="fc" id="L107">		final Matcher2 m1 = end.get().matcher(trimEnd.trim(lines.getLast()), 0);</span>
-<span class="fc bfc" id="L108" title="All 2 branches covered.">		if (m1.matches() == false)</span>
-<span class="fc" id="L109">			return CommandControl.OK_PARTIAL;</span>
+<span class="fc" id="L106">		final Matcher2 m1 = end.get().matcher(trimEnd.trim(lines.getLast()), 0);</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">		if (m1.matches() == false)</span>
+<span class="fc" id="L108">			return CommandControl.OK_PARTIAL;</span>
 
-<span class="fc" id="L111">		return finalVerification(lines);</span>
+<span class="fc" id="L110">		return finalVerification(lines);</span>
 	}
 
 	public final CommandExecutionResult execute(S system, BlocLines lines, ParserPass currentPass) {
-<span class="fc" id="L115">		lines = lines.cleanList(strategy);</span>
-<span class="fc bfc" id="L116" title="All 2 branches covered.">		if (syntaxWithFinalBracket())</span>
-<span class="fc" id="L117">			lines = lines.eventuallyMoveBracket();</span>
+<span class="fc" id="L114">		lines = lines.cleanList(strategy);</span>
+<span class="fc bfc" id="L115" title="All 2 branches covered.">		if (syntaxWithFinalBracket())</span>
+<span class="fc" id="L116">			lines = lines.eventuallyMoveBracket();</span>
 
-		try {
-<span class="fc" id="L120">			return executeNow(system, lines, currentPass);</span>
-<span class="nc" id="L121">		} catch (NoSuchColorException e) {</span>
-<span class="nc" id="L122">			return CommandExecutionResult.badColor();</span>
-		}
+<span class="fc" id="L118">		return executeNow(system, lines, currentPass);</span>
 	}
 
 	@Override
 	final public String explain(BlocLines lines) {
-<span class="fc" id="L128">		lines = lines.cleanList(strategy);</span>
-<span class="pc bpc" id="L129" title="1 of 2 branches missed.">		if (syntaxWithFinalBracket())</span>
-<span class="fc" id="L130">			lines = lines.eventuallyMoveBracket();</span>
+<span class="fc" id="L123">		lines = lines.cleanList(strategy);</span>
+<span class="pc bpc" id="L124" title="1 of 2 branches missed.">		if (syntaxWithFinalBracket())</span>
+<span class="fc" id="L125">			lines = lines.eventuallyMoveBracket();</span>
 
-<span class="fc" id="L132">		return explainNow(lines);</span>
+<span class="fc" id="L127">		return explainNow(lines);</span>
 	}
 
 	abstract protected String explainNow(BlocLines lines);
 
-	protected abstract CommandExecutionResult executeNow(S system, BlocLines lines, ParserPass currentPass)
-			throws NoSuchColorException;
+	protected abstract CommandExecutionResult executeNow(S system, BlocLines lines, ParserPass currentPass);
 
 	protected CommandControl finalVerification(BlocLines lines) {
-<span class="fc" id="L141">		return CommandControl.OK;</span>
+<span class="fc" id="L135">		return CommandControl.OK;</span>
 	}
 
 	protected final IRegex getStartingPattern() {
-<span class="fc" id="L145">		return starting;</span>
+<span class="fc" id="L139">		return starting;</span>
 	}
 
 	@Override
 	public boolean isEligibleFor(ParserPass pass) {
-<span class="fc bfc" id="L150" title="All 2 branches covered.">		return pass == ParserPass.ONE;</span>
+<span class="fc bfc" id="L144" title="All 2 branches covered.">		return pass == ParserPass.ONE;</span>
 	}
 
 	public Pattern2 getEndPattern() {
-<span class="fc" id="L154">		return end.get();</span>
+<span class="fc" id="L148">		return end.get();</span>
 	}
 
 	// Read from the pattern rather than declared beside it, so that the regex stays the only
 	// place this command says what it accepts.
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensSlow() {
-<span class="fc" id="L161">		return FirstTokens.from(starting);</span>
+<span class="fc" id="L155">		return FirstTokens.from(starting);</span>
 	}
 
 }

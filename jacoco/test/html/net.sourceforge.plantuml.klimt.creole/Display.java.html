@@ -56,7 +56,6 @@ import net.sourceforge.plantuml.jaws.JawsStrange;
 import net.sourceforge.plantuml.klimt.LineBreakStrategy;
 import net.sourceforge.plantuml.klimt.UStroke;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.klimt.font.UFont;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
@@ -101,101 +100,100 @@ public class Display implements Iterable&lt;CharSequence&gt;, AsciiBlock {
 	// but it was not incorporated. We are now gradually removing occurrences of
 	// &lt;code&gt;null&lt;/code&gt; in the &lt;code&gt;Display&lt;/code&gt; logic throughout our codebase.
 	// Reference: https://en.wikipedia.org/wiki/Null_object_pattern
-<span class="fc" id="L104">	public final static Display NULL = new Display(true, null, null, true, CreoleMode.FULL);</span>
+<span class="fc" id="L103">	public final static Display NULL = new Display(true, null, null, true, CreoleMode.FULL);</span>
 
 	@Override
 	public int hashCode() {
-<span class="fc bfc" id="L108" title="All 2 branches covered.">		if (isNull)</span>
-<span class="fc" id="L109">			return 42;</span>
-<span class="fc" id="L110">		return displayData.hashCode();</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">		if (isNull)</span>
+<span class="fc" id="L108">			return 42;</span>
+<span class="fc" id="L109">		return displayData.hashCode();</span>
 	}
 
 	@Override
 	public boolean equals(Object other) {
-<span class="fc" id="L115">		return this.displayData.equals(((Display) other).displayData);</span>
+<span class="fc" id="L114">		return this.displayData.equals(((Display) other).displayData);</span>
 	}
 
 	public boolean equalsLike(Display other) {
-<span class="pc bpc" id="L119" title="1 of 2 branches missed.">		if (isNull(this))</span>
-<span class="nc" id="L120">			return isNull(other);</span>
-<span class="fc" id="L121">		return this.displayData.equals(other.displayData);</span>
+<span class="pc bpc" id="L118" title="1 of 2 branches missed.">		if (isNull(this))</span>
+<span class="nc" id="L119">			return isNull(other);</span>
+<span class="fc" id="L120">		return this.displayData.equals(other.displayData);</span>
 	}
 
 	public boolean showStereotype() {
-<span class="fc" id="L125">		return showStereotype;</span>
+<span class="fc" id="L124">		return showStereotype;</span>
 	}
 
 	public Display withoutStereotypeIfNeeded(Style usedStyle) {
-<span class="pc bpc" id="L129" title="1 of 2 branches missed.">		if (this == NULL)</span>
-<span class="nc" id="L130">			return NULL;</span>
+<span class="pc bpc" id="L128" title="1 of 2 branches missed.">		if (this == NULL)</span>
+<span class="nc" id="L129">			return NULL;</span>
 
-<span class="fc" id="L132">		final Value showStereotype = usedStyle.value(PName.ShowStereotype);</span>
-<span class="pc bpc" id="L133" title="3 of 4 branches missed.">		if (showStereotype instanceof ValueNull || showStereotype.asBoolean())</span>
-<span class="fc" id="L134">			return this;</span>
+<span class="fc" id="L131">		final Value showStereotype = usedStyle.value(PName.ShowStereotype);</span>
+<span class="pc bpc" id="L132" title="3 of 4 branches missed.">		if (showStereotype instanceof ValueNull || showStereotype.asBoolean())</span>
+<span class="fc" id="L133">			return this;</span>
 
-<span class="nc" id="L136">		return new Display(false, this, this.defaultCreoleMode);</span>
+<span class="nc" id="L135">		return new Display(false, this, this.defaultCreoleMode);</span>
 
 	}
 
 	public Stereotype getStereotypeIfAny() {
-<span class="nc bnc" id="L141" title="All 2 branches missed.">		for (CharSequence cs : displayData)</span>
-<span class="nc bnc" id="L142" title="All 2 branches missed.">			if (cs instanceof Stereotype)</span>
-<span class="nc" id="L143">				return (Stereotype) cs;</span>
+<span class="nc bnc" id="L140" title="All 2 branches missed.">		for (CharSequence cs : displayData)</span>
+<span class="nc bnc" id="L141" title="All 2 branches missed.">			if (cs instanceof Stereotype)</span>
+<span class="nc" id="L142">				return (Stereotype) cs;</span>
 
-<span class="nc" id="L145">		return null;</span>
+<span class="nc" id="L144">		return null;</span>
 
 	}
 
 	@JawsStrange
 	public Display replaceBackslashT() {
-<span class="fc" id="L151">		final Display result = new Display(this.showStereotype, this, defaultCreoleMode);</span>
-<span class="fc bfc" id="L152" title="All 2 branches covered.">		for (int i = 0; i &lt; result.displayData.size(); i++) {</span>
-<span class="fc" id="L153">			final CharSequence s = displayData.get(i);</span>
-<span class="pc bpc" id="L154" title="1 of 2 branches missed.">			if (s.toString().contains(&quot;\\t&quot;))</span>
-<span class="nc" id="L155">				result.displayData.set(i, s.toString().replace(&quot;\\t&quot;, &quot;\t&quot;));</span>
+<span class="fc" id="L150">		final Display result = new Display(this.showStereotype, this, defaultCreoleMode);</span>
+<span class="fc bfc" id="L151" title="All 2 branches covered.">		for (int i = 0; i &lt; result.displayData.size(); i++) {</span>
+<span class="fc" id="L152">			final CharSequence s = displayData.get(i);</span>
+<span class="pc bpc" id="L153" title="1 of 2 branches missed.">			if (s.toString().contains(&quot;\\t&quot;))</span>
+<span class="nc" id="L154">				result.displayData.set(i, s.toString().replace(&quot;\\t&quot;, &quot;\t&quot;));</span>
 		}
-<span class="fc" id="L157">		return result;</span>
+<span class="fc" id="L156">		return result;</span>
 	}
 
 	public Display replace(String src, String dest) {
-<span class="fc" id="L161">		final List&lt;CharSequence&gt; newDisplay = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L162" title="All 2 branches covered.">		for (CharSequence cs : displayData) {</span>
-<span class="pc bpc" id="L163" title="1 of 2 branches missed.">			if (cs.toString().contains(src))</span>
-<span class="nc" id="L164">				cs = cs.toString().replace(src, dest);</span>
+<span class="fc" id="L160">		final List&lt;CharSequence&gt; newDisplay = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L161" title="All 2 branches covered.">		for (CharSequence cs : displayData) {</span>
+<span class="pc bpc" id="L162" title="1 of 2 branches missed.">			if (cs.toString().contains(src))</span>
+<span class="nc" id="L163">				cs = cs.toString().replace(src, dest);</span>
 
-<span class="fc" id="L166">			newDisplay.add(cs);</span>
-<span class="fc" id="L167">		}</span>
-<span class="fc" id="L168">		return new Display(showStereotype, newDisplay, naturalHorizontalAlignment, isNull, defaultCreoleMode);</span>
+<span class="fc" id="L165">			newDisplay.add(cs);</span>
+<span class="fc" id="L166">		}</span>
+<span class="fc" id="L167">		return new Display(showStereotype, newDisplay, naturalHorizontalAlignment, isNull, defaultCreoleMode);</span>
 	}
 
-<span class="fc" id="L171">	private static final Pattern ONLY_WHITESPACE = Pattern.compile(&quot;\\s*&quot;);</span>
+<span class="fc" id="L170">	private static final Pattern ONLY_WHITESPACE = Pattern.compile(&quot;\\s*&quot;);</span>
 
 	public boolean isWhite() {
-<span class="pc bpc" id="L174" title="2 of 4 branches missed.">		return displayData == null || displayData.isEmpty()</span>
-<span class="fc bfc" id="L175" title="All 4 branches covered.">				|| (displayData.size() == 1 &amp;&amp; ONLY_WHITESPACE.matcher(displayData.get(0)).matches());</span>
+<span class="pc bpc" id="L173" title="2 of 4 branches missed.">		return displayData == null || displayData.isEmpty()</span>
+<span class="fc bfc" id="L174" title="All 4 branches covered.">				|| (displayData.size() == 1 &amp;&amp; ONLY_WHITESPACE.matcher(displayData.get(0)).matches());</span>
 	}
 
 	public static Display empty() {
-<span class="fc" id="L179">		return new Display(true, (HorizontalAlignment) null, false, CreoleMode.FULL);</span>
+<span class="fc" id="L178">		return new Display(true, (HorizontalAlignment) null, false, CreoleMode.FULL);</span>
 	}
 
 	public static Display create(CharSequence... s) {
-<span class="fc" id="L183">		return create(Arrays.asList(s));</span>
+<span class="fc" id="L182">		return create(Arrays.asList(s));</span>
 	}
 
-	public static Display createFoo(List&lt;StringLocated&gt; data) throws NoSuchColorException {
-<span class="fc" id="L187">		final List&lt;CharSequence&gt; tmp = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L188" title="All 2 branches covered.">		for (StringLocated s : data)</span>
-<span class="fc" id="L189">			tmp.add(s.getString());</span>
+	public static Display createFoo(List&lt;StringLocated&gt; data) {
+<span class="fc" id="L186">		final List&lt;CharSequence&gt; tmp = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L187" title="All 2 branches covered.">		for (StringLocated s : data)</span>
+<span class="fc" id="L188">			tmp.add(s.getString());</span>
 
-<span class="fc bfc" id="L191" title="All 2 branches covered.">		if (tmp.size() &gt; 2)</span>
-<span class="fc bfc" id="L192" title="All 2 branches covered.">			if (tmp.get(tmp.size() - 1).toString().isEmpty()</span>
-<span class="fc bfc" id="L193" title="All 2 branches covered.">					&amp;&amp; tmp.get(tmp.size() - 2).toString().equals(EmbeddedDiagram.EMBEDDED_END))</span>
-<span class="fc" id="L194">				tmp.remove(tmp.size() - 1);</span>
+<span class="fc bfc" id="L190" title="All 2 branches covered.">		if (tmp.size() &gt; 2)</span>
+<span class="fc bfc" id="L191" title="All 2 branches covered.">			if (tmp.get(tmp.size() - 1).toString().isEmpty()</span>
+<span class="fc bfc" id="L192" title="All 2 branches covered.">					&amp;&amp; tmp.get(tmp.size() - 2).toString().equals(EmbeddedDiagram.EMBEDDED_END))</span>
+<span class="fc" id="L193">				tmp.remove(tmp.size() - 1);</span>
 
-<span class="fc" id="L196">		final Display result = create(tmp);</span>
-		// CreoleParser.checkColor(result);
-<span class="fc" id="L198">		return result;</span>
+<span class="fc" id="L195">		final Display result = create(tmp);</span>
+<span class="fc" id="L196">		return result;</span>
 	}
 
 //	private static List&lt;String&gt; skip(String type, Iterator&lt;StringLocated&gt; it) {
@@ -218,63 +216,62 @@ public class Display implements Iterable&lt;CharSequence&gt;, AsciiBlock {
 //	}
 
 	public static Display create(Collection&lt;? extends CharSequence&gt; other) {
-<span class="fc" id="L221">		return new Display(true, other, null, false, CreoleMode.FULL);</span>
+<span class="fc" id="L219">		return new Display(true, other, null, false, CreoleMode.FULL);</span>
 	}
 
 	public static Display getWithNewlines(Quark&lt;Entity&gt; s) {
-<span class="fc" id="L225">		return getWithNewlines(Pragma.createEmpty(), s.getName());</span>
+<span class="fc" id="L223">		return getWithNewlines(Pragma.createEmpty(), s.getName());</span>
 	}
 
-	public static Display getWithNewlines2(Pragma pragma, String s) throws NoSuchColorException {
-<span class="fc" id="L229">		final Display result = getWithNewlines(pragma, s);</span>
-		// CreoleParser.checkColor(result);
-<span class="fc" id="L231">		return result;</span>
+	public static Display getWithNewlines2(Pragma pragma, String s) {
+<span class="fc" id="L227">		final Display result = getWithNewlines(pragma, s);</span>
+<span class="fc" id="L228">		return result;</span>
 	}
 
 	public static List&lt;String&gt; getWithNewlines3(CharSequence s) {
-<span class="pc bpc" id="L235" title="1 of 2 branches missed.">		if (s == null)</span>
-<span class="nc" id="L236">			return null;</span>
+<span class="pc bpc" id="L232" title="1 of 2 branches missed.">		if (s == null)</span>
+<span class="nc" id="L233">			return null;</span>
 
-<span class="fc" id="L238">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L239">		final StringBuilder current = new StringBuilder();</span>
-<span class="fc bfc" id="L240" title="All 2 branches covered.">		for (int i = 0; i &lt; s.length(); i++) {</span>
-<span class="fc" id="L241">			final char c = s.charAt(i);</span>
-<span class="pc bpc" id="L242" title="3 of 4 branches missed.">			if (c == '\\' &amp;&amp; i &lt; s.length() - 1) {</span>
-<span class="nc" id="L243">				final char c2 = s.charAt(i + 1);</span>
-<span class="nc" id="L244">				i++;</span>
-<span class="nc bnc" id="L245" title="All 2 branches missed.">				if (c2 == 'n') {</span>
-<span class="nc" id="L246">					result.add(current.toString());</span>
-<span class="nc" id="L247">					current.setLength(0);</span>
-<span class="nc bnc" id="L248" title="All 2 branches missed.">				} else if (c2 == 't') {</span>
-<span class="nc" id="L249">					current.append('\t');</span>
-<span class="nc bnc" id="L250" title="All 2 branches missed.">				} else if (c2 == '\\') {</span>
-<span class="nc" id="L251">					current.append(c2);</span>
+<span class="fc" id="L235">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L236">		final StringBuilder current = new StringBuilder();</span>
+<span class="fc bfc" id="L237" title="All 2 branches covered.">		for (int i = 0; i &lt; s.length(); i++) {</span>
+<span class="fc" id="L238">			final char c = s.charAt(i);</span>
+<span class="pc bpc" id="L239" title="3 of 4 branches missed.">			if (c == '\\' &amp;&amp; i &lt; s.length() - 1) {</span>
+<span class="nc" id="L240">				final char c2 = s.charAt(i + 1);</span>
+<span class="nc" id="L241">				i++;</span>
+<span class="nc bnc" id="L242" title="All 2 branches missed.">				if (c2 == 'n') {</span>
+<span class="nc" id="L243">					result.add(current.toString());</span>
+<span class="nc" id="L244">					current.setLength(0);</span>
+<span class="nc bnc" id="L245" title="All 2 branches missed.">				} else if (c2 == 't') {</span>
+<span class="nc" id="L246">					current.append('\t');</span>
+<span class="nc bnc" id="L247" title="All 2 branches missed.">				} else if (c2 == '\\') {</span>
+<span class="nc" id="L248">					current.append(c2);</span>
 				}
-<span class="nc" id="L253">			} else {</span>
-<span class="fc" id="L254">				current.append(c);</span>
+<span class="nc" id="L250">			} else {</span>
+<span class="fc" id="L251">				current.append(c);</span>
 			}
 		}
-<span class="fc" id="L257">		result.add(current.toString());</span>
-<span class="fc" id="L258">		return MyCollections.unmodifiableList(result);</span>
+<span class="fc" id="L254">		result.add(current.toString());</span>
+<span class="fc" id="L255">		return MyCollections.unmodifiableList(result);</span>
 	}
 
-<span class="fc" id="L261">	private final static Warning MORE_INFO = new Warning(&quot;More info on https://plantuml.com/newline&quot;);</span>
+<span class="fc" id="L258">	private final static Warning MORE_INFO = new Warning(&quot;More info on https://plantuml.com/newline&quot;);</span>
 
 	public static Display getWithNewlines(Pragma pragma, String s) {
-<span class="fc bfc" id="L264" title="All 2 branches covered.">		if (s == null)</span>
-<span class="fc" id="L265">			return NULL;</span>
+<span class="fc bfc" id="L261" title="All 2 branches covered.">		if (s == null)</span>
+<span class="fc" id="L262">			return NULL;</span>
 
-<span class="fc" id="L267">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L268">		final StringBuilder current = new StringBuilder();</span>
-<span class="fc" id="L269">		HorizontalAlignment naturalHorizontalAlignment = null;</span>
-<span class="fc" id="L270">		boolean rawMode = false;</span>
-<span class="fc bfc" id="L271" title="All 2 branches covered.">		for (int i = 0; i &lt; s.length(); i++) {</span>
-<span class="fc" id="L272">			final char c = s.charAt(i);</span>
-<span class="fc" id="L273">			final String sub = s.substring(i);</span>
-<span class="fc bfc" id="L274" title="All 6 branches covered.">			if (sub.startsWith(&quot;&lt;math&gt;&quot;) || sub.startsWith(&quot;&lt;latex&gt;&quot;) || sub.startsWith(&quot;[[&quot;))</span>
-<span class="fc" id="L275">				rawMode = true;</span>
-<span class="fc bfc" id="L276" title="All 6 branches covered.">			else if (sub.startsWith(&quot;&lt;/math&gt;&quot;) || sub.startsWith(&quot;&lt;/latex&gt;&quot;) || sub.startsWith(&quot;]]&quot;))</span>
-<span class="fc" id="L277">				rawMode = false;</span>
+<span class="fc" id="L264">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L265">		final StringBuilder current = new StringBuilder();</span>
+<span class="fc" id="L266">		HorizontalAlignment naturalHorizontalAlignment = null;</span>
+<span class="fc" id="L267">		boolean rawMode = false;</span>
+<span class="fc bfc" id="L268" title="All 2 branches covered.">		for (int i = 0; i &lt; s.length(); i++) {</span>
+<span class="fc" id="L269">			final char c = s.charAt(i);</span>
+<span class="fc" id="L270">			final String sub = s.substring(i);</span>
+<span class="fc bfc" id="L271" title="All 6 branches covered.">			if (sub.startsWith(&quot;&lt;math&gt;&quot;) || sub.startsWith(&quot;&lt;latex&gt;&quot;) || sub.startsWith(&quot;[[&quot;))</span>
+<span class="fc" id="L272">				rawMode = true;</span>
+<span class="fc bfc" id="L273" title="All 6 branches covered.">			else if (sub.startsWith(&quot;&lt;/math&gt;&quot;) || sub.startsWith(&quot;&lt;/latex&gt;&quot;) || sub.startsWith(&quot;]]&quot;))</span>
+<span class="fc" id="L274">				rawMode = false;</span>
 
 			if (JawsFlags.SPECIAL_NEWLINE_IN_DISPLAY_CLASS &amp;&amp; sub.startsWith(&quot;%newline()&quot;)) {
 				result.add(current.toString());
@@ -286,95 +283,95 @@ public class Display implements Iterable&lt;CharSequence&gt;, AsciiBlock {
 				current.setLength(0);
 				i += 3;
 				// throw new IllegalStateException();
-<span class="pc bpc" id="L289" title="1 of 6 branches missed.">			} else if (Pragma.legacyReplaceBackslashNByNewline() &amp;&amp; rawMode == false &amp;&amp; c == '\\'</span>
-<span class="pc bpc" id="L290" title="1 of 2 branches missed.">					&amp;&amp; i &lt; s.length() - 1) {</span>
-<span class="fc" id="L291">				final char c2 = s.charAt(i + 1);</span>
-<span class="fc" id="L292">				i++;</span>
-<span class="fc bfc" id="L293" title="All 6 branches covered.">				if (c2 == 'n' || c2 == 'r' || c2 == 'l') {</span>
-<span class="fc bfc" id="L294" title="All 2 branches covered.">					if (c2 == 'r') {</span>
-<span class="fc" id="L295">						naturalHorizontalAlignment = HorizontalAlignment.RIGHT;</span>
-<span class="fc" id="L296">						addWarning(pragma, JawsWarning.BACKSLASH_RIGHT);</span>
-<span class="fc bfc" id="L297" title="All 2 branches covered.">					} else if (c2 == 'l') {</span>
-<span class="fc" id="L298">						naturalHorizontalAlignment = HorizontalAlignment.LEFT;</span>
-<span class="fc" id="L299">						addWarning(pragma, JawsWarning.BACKSLASH_LEFT);</span>
+<span class="pc bpc" id="L286" title="1 of 6 branches missed.">			} else if (Pragma.legacyReplaceBackslashNByNewline() &amp;&amp; rawMode == false &amp;&amp; c == '\\'</span>
+<span class="pc bpc" id="L287" title="1 of 2 branches missed.">					&amp;&amp; i &lt; s.length() - 1) {</span>
+<span class="fc" id="L288">				final char c2 = s.charAt(i + 1);</span>
+<span class="fc" id="L289">				i++;</span>
+<span class="fc bfc" id="L290" title="All 6 branches covered.">				if (c2 == 'n' || c2 == 'r' || c2 == 'l') {</span>
+<span class="fc bfc" id="L291" title="All 2 branches covered.">					if (c2 == 'r') {</span>
+<span class="fc" id="L292">						naturalHorizontalAlignment = HorizontalAlignment.RIGHT;</span>
+<span class="fc" id="L293">						addWarning(pragma, JawsWarning.BACKSLASH_RIGHT);</span>
+<span class="fc bfc" id="L294" title="All 2 branches covered.">					} else if (c2 == 'l') {</span>
+<span class="fc" id="L295">						naturalHorizontalAlignment = HorizontalAlignment.LEFT;</span>
+<span class="fc" id="L296">						addWarning(pragma, JawsWarning.BACKSLASH_LEFT);</span>
 					} else {
-<span class="fc" id="L301">						addWarning(pragma, JawsWarning.BACKSLASH_NEWLINE);</span>
+<span class="fc" id="L298">						addWarning(pragma, JawsWarning.BACKSLASH_NEWLINE);</span>
 					}
 
-<span class="fc" id="L304">					result.add(current.toString());</span>
-<span class="fc" id="L305">					current.setLength(0);</span>
-<span class="fc bfc" id="L306" title="All 2 branches covered.">				} else if (c2 == 't') {</span>
-<span class="fc" id="L307">					current.append('\t');</span>
-<span class="fc" id="L308">					addWarning(pragma, JawsWarning.BACKSLASH_TABULATION);</span>
-<span class="fc bfc" id="L309" title="All 2 branches covered.">				} else if (c2 == '\\') {</span>
-<span class="fc" id="L310">					current.append(c2);</span>
-<span class="fc" id="L311">					addWarning(pragma, JawsWarning.BACKSLASH_BACKSLASH);</span>
+<span class="fc" id="L301">					result.add(current.toString());</span>
+<span class="fc" id="L302">					current.setLength(0);</span>
+<span class="fc bfc" id="L303" title="All 2 branches covered.">				} else if (c2 == 't') {</span>
+<span class="fc" id="L304">					current.append('\t');</span>
+<span class="fc" id="L305">					addWarning(pragma, JawsWarning.BACKSLASH_TABULATION);</span>
+<span class="fc bfc" id="L306" title="All 2 branches covered.">				} else if (c2 == '\\') {</span>
+<span class="fc" id="L307">					current.append(c2);</span>
+<span class="fc" id="L308">					addWarning(pragma, JawsWarning.BACKSLASH_BACKSLASH);</span>
 				} else {
-<span class="fc" id="L313">					current.append(c);</span>
-<span class="fc" id="L314">					current.append(c2);</span>
+<span class="fc" id="L310">					current.append(c);</span>
+<span class="fc" id="L311">					current.append(c2);</span>
 				}
-<span class="pc bpc" id="L316" title="1 of 2 branches missed.">			} else if (c == Jaws.BLOCK_E1_REAL_TABULATION) {</span>
+<span class="pc bpc" id="L313" title="1 of 2 branches missed.">			} else if (c == Jaws.BLOCK_E1_REAL_TABULATION) {</span>
 				// current.append('\t');
-<span class="nc" id="L318">				current.append(c);</span>
-<span class="pc bpc" id="L319" title="1 of 2 branches missed.">			} else if (c == Jaws.BLOCK_E1_REAL_BACKSLASH) {</span>
-<span class="nc" id="L320">				current.append('\\');</span>
-<span class="pc bpc" id="L321" title="1 of 2 branches missed.">			} else if (c == Jaws.BLOCK_E1_NEWLINE_LEFT_ALIGN) {</span>
-<span class="nc" id="L322">				naturalHorizontalAlignment = HorizontalAlignment.LEFT;</span>
-<span class="nc" id="L323">				result.add(current.toString());</span>
-<span class="nc" id="L324">				current.setLength(0);</span>
-<span class="pc bpc" id="L325" title="1 of 2 branches missed.">			} else if (c == Jaws.BLOCK_E1_INVISIBLE_QUOTE) {</span>
+<span class="nc" id="L315">				current.append(c);</span>
+<span class="pc bpc" id="L316" title="1 of 2 branches missed.">			} else if (c == Jaws.BLOCK_E1_REAL_BACKSLASH) {</span>
+<span class="nc" id="L317">				current.append('\\');</span>
+<span class="pc bpc" id="L318" title="1 of 2 branches missed.">			} else if (c == Jaws.BLOCK_E1_NEWLINE_LEFT_ALIGN) {</span>
+<span class="nc" id="L319">				naturalHorizontalAlignment = HorizontalAlignment.LEFT;</span>
+<span class="nc" id="L320">				result.add(current.toString());</span>
+<span class="nc" id="L321">				current.setLength(0);</span>
+<span class="pc bpc" id="L322" title="1 of 2 branches missed.">			} else if (c == Jaws.BLOCK_E1_INVISIBLE_QUOTE) {</span>
 				// No thing to do, just ignore this character
-<span class="pc bpc" id="L327" title="1 of 2 branches missed.">			} else if (c == Jaws.BLOCK_E1_NEWLINE_RIGHT_ALIGN) {</span>
-<span class="nc" id="L328">				naturalHorizontalAlignment = HorizontalAlignment.RIGHT;</span>
-<span class="nc" id="L329">				result.add(current.toString());</span>
-<span class="nc" id="L330">				current.setLength(0);</span>
-<span class="fc bfc" id="L331" title="All 4 branches covered.">			} else if (rawMode == false &amp;&amp; c == Jaws.BLOCK_E1_NEWLINE) {</span>
-<span class="fc" id="L332">				result.add(current.toString());</span>
-<span class="fc" id="L333">				current.setLength(0);</span>
-<span class="pc bpc" id="L334" title="1 of 2 branches missed.">			} else if (c == Jaws.BLOCK_E1_BREAKLINE) {</span>
+<span class="pc bpc" id="L324" title="1 of 2 branches missed.">			} else if (c == Jaws.BLOCK_E1_NEWLINE_RIGHT_ALIGN) {</span>
+<span class="nc" id="L325">				naturalHorizontalAlignment = HorizontalAlignment.RIGHT;</span>
+<span class="nc" id="L326">				result.add(current.toString());</span>
+<span class="nc" id="L327">				current.setLength(0);</span>
+<span class="fc bfc" id="L328" title="All 4 branches covered.">			} else if (rawMode == false &amp;&amp; c == Jaws.BLOCK_E1_NEWLINE) {</span>
+<span class="fc" id="L329">				result.add(current.toString());</span>
+<span class="fc" id="L330">				current.setLength(0);</span>
+<span class="pc bpc" id="L331" title="1 of 2 branches missed.">			} else if (c == Jaws.BLOCK_E1_BREAKLINE) {</span>
 				// Because of embedded diagrams
+<span class="nc" id="L333">				result.add(current.toString());</span>
+<span class="nc" id="L334">				current.setLength(0);</span>
+<span class="pc bpc" id="L335" title="1 of 4 branches missed.">			} else if (rawMode == false &amp;&amp; c == BackSlash.hiddenNewLine()) {</span>
 <span class="nc" id="L336">				result.add(current.toString());</span>
 <span class="nc" id="L337">				current.setLength(0);</span>
-<span class="pc bpc" id="L338" title="1 of 4 branches missed.">			} else if (rawMode == false &amp;&amp; c == BackSlash.hiddenNewLine()) {</span>
-<span class="nc" id="L339">				result.add(current.toString());</span>
-<span class="nc" id="L340">				current.setLength(0);</span>
 			} else {
-<span class="fc" id="L342">				current.append(c);</span>
+<span class="fc" id="L339">				current.append(c);</span>
 			}
 		}
-<span class="fc" id="L345">		result.add(current.toString());</span>
-<span class="fc" id="L346">		return new Display(true, result, naturalHorizontalAlignment, false, CreoleMode.FULL);</span>
+<span class="fc" id="L342">		result.add(current.toString());</span>
+<span class="fc" id="L343">		return new Display(true, result, naturalHorizontalAlignment, false, CreoleMode.FULL);</span>
 	}
 
 	private static void addWarning(Pragma pragma, JawsWarning warning) {
-<span class="pc bpc" id="L350" title="1 of 2 branches missed.">		if (pragma.isTrue(PragmaKey.SHOW_DEPRECATION)) {</span>
-<span class="nc" id="L351">			pragma.addWarning(MORE_INFO);</span>
-<span class="nc" id="L352">			pragma.addWarning(warning.toWarning());</span>
+<span class="pc bpc" id="L347" title="1 of 2 branches missed.">		if (pragma.isTrue(PragmaKey.SHOW_DEPRECATION)) {</span>
+<span class="nc" id="L348">			pragma.addWarning(MORE_INFO);</span>
+<span class="nc" id="L349">			pragma.addWarning(warning.toWarning());</span>
 		}
-<span class="fc" id="L354">	}</span>
+<span class="fc" id="L351">	}</span>
 
 	private Display(boolean showStereotype, Display other, CreoleMode mode) {
-<span class="fc" id="L357">		this(showStereotype, other.naturalHorizontalAlignment, other.isNull, mode);</span>
-<span class="fc" id="L358">		this.displayData.addAll(other.displayData);</span>
-<span class="fc" id="L359">	}</span>
+<span class="fc" id="L354">		this(showStereotype, other.naturalHorizontalAlignment, other.isNull, mode);</span>
+<span class="fc" id="L355">		this.displayData.addAll(other.displayData);</span>
+<span class="fc" id="L356">	}</span>
 
 	private Display(boolean showStereotype, HorizontalAlignment naturalHorizontalAlignment, boolean isNull,
-<span class="fc" id="L362">			CreoleMode defaultCreoleMode) {</span>
-<span class="fc" id="L363">		this.showStereotype = showStereotype;</span>
-<span class="fc" id="L364">		this.defaultCreoleMode = defaultCreoleMode;</span>
-<span class="fc" id="L365">		this.isNull = isNull;</span>
-<span class="fc bfc" id="L366" title="All 2 branches covered.">		this.displayData = isNull ? null : new ArrayList&lt;CharSequence&gt;();</span>
-<span class="fc bfc" id="L367" title="All 2 branches covered.">		this.naturalHorizontalAlignment = isNull ? null : naturalHorizontalAlignment;</span>
-<span class="fc" id="L368">	}</span>
+<span class="fc" id="L359">			CreoleMode defaultCreoleMode) {</span>
+<span class="fc" id="L360">		this.showStereotype = showStereotype;</span>
+<span class="fc" id="L361">		this.defaultCreoleMode = defaultCreoleMode;</span>
+<span class="fc" id="L362">		this.isNull = isNull;</span>
+<span class="fc bfc" id="L363" title="All 2 branches covered.">		this.displayData = isNull ? null : new ArrayList&lt;CharSequence&gt;();</span>
+<span class="fc bfc" id="L364" title="All 2 branches covered.">		this.naturalHorizontalAlignment = isNull ? null : naturalHorizontalAlignment;</span>
+<span class="fc" id="L365">	}</span>
 
 	private Display(boolean showStereotype, Collection&lt;? extends CharSequence&gt; other,
 			HorizontalAlignment naturalHorizontalAlignment, boolean isNull, CreoleMode defaultCreoleMode) {
-<span class="fc" id="L372">		this(showStereotype, naturalHorizontalAlignment, isNull, defaultCreoleMode);</span>
-<span class="fc bfc" id="L373" title="All 2 branches covered.">		if (isNull == false)</span>
+<span class="fc" id="L369">		this(showStereotype, naturalHorizontalAlignment, isNull, defaultCreoleMode);</span>
+<span class="fc bfc" id="L370" title="All 2 branches covered.">		if (isNull == false)</span>
 			// this.displayData.addAll(manageEmbeddedDiagrams(other));
-<span class="fc" id="L375">			this.displayData.addAll(other);</span>
+<span class="fc" id="L372">			this.displayData.addAll(other);</span>
 
-<span class="fc" id="L377">	}</span>
+<span class="fc" id="L374">	}</span>
 
 //	private static List&lt;CharSequence&gt; manageEmbeddedDiagrams(final Collection&lt;? extends CharSequence&gt; strings) {
 //		final List&lt;CharSequence&gt; result = new ArrayList&lt;&gt;();
@@ -409,343 +406,343 @@ public class Display implements Iterable&lt;CharSequence&gt;, AsciiBlock {
 //	}
 
 	public Display manageGuillemet(boolean manageVisibilityModifier) {
-<span class="fc" id="L412">		final List&lt;CharSequence&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L413">		boolean first = true;</span>
-<span class="fc bfc" id="L414" title="All 2 branches covered.">		for (CharSequence line : displayData) {</span>
-<span class="fc" id="L415">			String lineString = line.toString();</span>
-<span class="pc bpc" id="L416" title="1 of 6 branches missed.">			if (manageVisibilityModifier &amp;&amp; first &amp;&amp; VisibilityModifier.isVisibilityCharacter(line))</span>
-<span class="fc" id="L417">				lineString = lineString.substring(1).trim();</span>
+<span class="fc" id="L409">		final List&lt;CharSequence&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L410">		boolean first = true;</span>
+<span class="fc bfc" id="L411" title="All 2 branches covered.">		for (CharSequence line : displayData) {</span>
+<span class="fc" id="L412">			String lineString = line.toString();</span>
+<span class="pc bpc" id="L413" title="1 of 6 branches missed.">			if (manageVisibilityModifier &amp;&amp; first &amp;&amp; VisibilityModifier.isVisibilityCharacter(line))</span>
+<span class="fc" id="L414">				lineString = lineString.substring(1).trim();</span>
 
-<span class="fc" id="L419">			final String withGuillement = Guillemet.GUILLEMET.manageGuillemet(lineString);</span>
-<span class="fc" id="L420">			result.add(withGuillement);</span>
+<span class="fc" id="L416">			final String withGuillement = Guillemet.GUILLEMET.manageGuillemet(lineString);</span>
+<span class="fc" id="L417">			result.add(withGuillement);</span>
 
-<span class="fc" id="L422">			first = false;</span>
-<span class="fc" id="L423">		}</span>
-<span class="fc" id="L424">		return new Display(showStereotype, result, this.naturalHorizontalAlignment, this.isNull,</span>
+<span class="fc" id="L419">			first = false;</span>
+<span class="fc" id="L420">		}</span>
+<span class="fc" id="L421">		return new Display(showStereotype, result, this.naturalHorizontalAlignment, this.isNull,</span>
 				this.defaultCreoleMode);
 	}
 
 	public Display withPage(int page, int lastpage) {
-<span class="nc bnc" id="L429" title="All 2 branches missed.">		if (displayData == null)</span>
-<span class="nc" id="L430">			return this;</span>
+<span class="nc bnc" id="L426" title="All 2 branches missed.">		if (displayData == null)</span>
+<span class="nc" id="L427">			return this;</span>
 
-<span class="nc" id="L432">		final List&lt;CharSequence&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L433" title="All 2 branches missed.">		for (CharSequence line : displayData) {</span>
-<span class="nc" id="L434">			line = line.toString().replace(&quot;%page%&quot;, &quot;&quot; + page);</span>
-<span class="nc" id="L435">			line = line.toString().replace(&quot;%lastpage%&quot;, &quot;&quot; + lastpage);</span>
-<span class="nc" id="L436">			result.add(line);</span>
-<span class="nc" id="L437">		}</span>
-<span class="nc" id="L438">		return new Display(showStereotype, result, this.naturalHorizontalAlignment, this.isNull,</span>
+<span class="nc" id="L429">		final List&lt;CharSequence&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L430" title="All 2 branches missed.">		for (CharSequence line : displayData) {</span>
+<span class="nc" id="L431">			line = line.toString().replace(&quot;%page%&quot;, &quot;&quot; + page);</span>
+<span class="nc" id="L432">			line = line.toString().replace(&quot;%lastpage%&quot;, &quot;&quot; + lastpage);</span>
+<span class="nc" id="L433">			result.add(line);</span>
+<span class="nc" id="L434">		}</span>
+<span class="nc" id="L435">		return new Display(showStereotype, result, this.naturalHorizontalAlignment, this.isNull,</span>
 				this.defaultCreoleMode);
 	}
 
 	public Display removeEndingStereotype() {
-<span class="fc" id="L443">		final Matcher2 m = patternStereotype.matcher(displayData.get(displayData.size() - 1), 0);</span>
-<span class="pc bpc" id="L444" title="1 of 2 branches missed.">		if (m.matches()) {</span>
-<span class="fc" id="L445">			final List&lt;CharSequence&gt; result = new ArrayList&lt;&gt;(this.displayData);</span>
-<span class="fc" id="L446">			result.set(result.size() - 1, m.group(1));</span>
-<span class="fc" id="L447">			return new Display(showStereotype, result, this.naturalHorizontalAlignment, this.isNull,</span>
+<span class="fc" id="L440">		final Matcher2 m = patternStereotype.matcher(displayData.get(displayData.size() - 1), 0);</span>
+<span class="pc bpc" id="L441" title="1 of 2 branches missed.">		if (m.matches()) {</span>
+<span class="fc" id="L442">			final List&lt;CharSequence&gt; result = new ArrayList&lt;&gt;(this.displayData);</span>
+<span class="fc" id="L443">			result.set(result.size() - 1, m.group(1));</span>
+<span class="fc" id="L444">			return new Display(showStereotype, result, this.naturalHorizontalAlignment, this.isNull,</span>
 					this.defaultCreoleMode);
 		}
-<span class="nc" id="L450">		return this;</span>
+<span class="nc" id="L447">		return this;</span>
 	}
 
-<span class="fc" id="L453">	public final static Pattern2 patternStereotype = Pattern2.cmpile(&quot;^(.*?)(\\&lt;\\&lt;[%s]*(.*)[%s]*\\&gt;\\&gt;)[%s]*$&quot;);</span>
+<span class="fc" id="L450">	public final static Pattern2 patternStereotype = Pattern2.cmpile(&quot;^(.*?)(\\&lt;\\&lt;[%s]*(.*)[%s]*\\&gt;\\&gt;)[%s]*$&quot;);</span>
 
 	public Stereotype getEndingStereotype() {
-<span class="fc" id="L456">		final Matcher2 m = patternStereotype.matcher(displayData.get(displayData.size() - 1), 0);</span>
-<span class="fc bfc" id="L457" title="All 2 branches covered.">		if (m.matches())</span>
-<span class="fc" id="L458">			return Stereotype.build(m.group(2));</span>
+<span class="fc" id="L453">		final Matcher2 m = patternStereotype.matcher(displayData.get(displayData.size() - 1), 0);</span>
+<span class="fc bfc" id="L454" title="All 2 branches covered.">		if (m.matches())</span>
+<span class="fc" id="L455">			return Stereotype.build(m.group(2));</span>
 
-<span class="fc" id="L460">		return null;</span>
+<span class="fc" id="L457">		return null;</span>
 	}
 
 	public Display underlined() {
-<span class="nc" id="L464">		final List&lt;CharSequence&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L465" title="All 2 branches missed.">		for (CharSequence line : displayData)</span>
-<span class="nc" id="L466">			result.add(&quot;&lt;u&gt;&quot; + line);</span>
+<span class="nc" id="L461">		final List&lt;CharSequence&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L462" title="All 2 branches missed.">		for (CharSequence line : displayData)</span>
+<span class="nc" id="L463">			result.add(&quot;&lt;u&gt;&quot; + line);</span>
 
-<span class="nc" id="L468">		return new Display(showStereotype, result, this.naturalHorizontalAlignment, this.isNull,</span>
+<span class="nc" id="L465">		return new Display(showStereotype, result, this.naturalHorizontalAlignment, this.isNull,</span>
 				this.defaultCreoleMode);
 	}
 
-<span class="fc" id="L472">	private static final Pattern p = Pattern.compile(&quot;^([^:]+?)(\\s*:.+)$&quot;);</span>
+<span class="fc" id="L469">	private static final Pattern p = Pattern.compile(&quot;^([^:]+?)(\\s*:.+)$&quot;);</span>
 
 	public Display underlinedName() {
-<span class="nc" id="L475">		final List&lt;CharSequence&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L476" title="All 2 branches missed.">		for (CharSequence line : displayData) {</span>
-<span class="nc bnc" id="L477" title="All 2 branches missed.">			if (result.size() == 0) {</span>
-<span class="nc" id="L478">				final Matcher m = p.matcher(line);</span>
-<span class="nc bnc" id="L479" title="All 2 branches missed.">				if (m.matches())</span>
-<span class="nc" id="L480">					result.add(&quot;&lt;u&gt;&quot; + m.group(1) + &quot;&lt;/u&gt;&quot; + m.group(2));</span>
+<span class="nc" id="L472">		final List&lt;CharSequence&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L473" title="All 2 branches missed.">		for (CharSequence line : displayData) {</span>
+<span class="nc bnc" id="L474" title="All 2 branches missed.">			if (result.size() == 0) {</span>
+<span class="nc" id="L475">				final Matcher m = p.matcher(line);</span>
+<span class="nc bnc" id="L476" title="All 2 branches missed.">				if (m.matches())</span>
+<span class="nc" id="L477">					result.add(&quot;&lt;u&gt;&quot; + m.group(1) + &quot;&lt;/u&gt;&quot; + m.group(2));</span>
 				else
-<span class="nc" id="L482">					result.add(&quot;&lt;u&gt;&quot; + line);</span>
-<span class="nc" id="L483">			} else {</span>
-<span class="nc" id="L484">				result.add(&quot;&lt;u&gt;&quot; + line);</span>
+<span class="nc" id="L479">					result.add(&quot;&lt;u&gt;&quot; + line);</span>
+<span class="nc" id="L480">			} else {</span>
+<span class="nc" id="L481">				result.add(&quot;&lt;u&gt;&quot; + line);</span>
 			}
-<span class="nc" id="L486">		}</span>
-<span class="nc" id="L487">		return new Display(showStereotype, result, this.naturalHorizontalAlignment, this.isNull,</span>
+<span class="nc" id="L483">		}</span>
+<span class="nc" id="L484">		return new Display(showStereotype, result, this.naturalHorizontalAlignment, this.isNull,</span>
 				this.defaultCreoleMode);
 	}
 
 	public Display withCreoleMode(CreoleMode mode) {
-<span class="pc bpc" id="L492" title="1 of 2 branches missed.">		if (isNull)</span>
-<span class="nc" id="L493">			throw new IllegalArgumentException();</span>
+<span class="pc bpc" id="L489" title="1 of 2 branches missed.">		if (isNull)</span>
+<span class="nc" id="L490">			throw new IllegalArgumentException();</span>
 
-<span class="fc" id="L495">		return new Display(this.showStereotype, this, mode);</span>
+<span class="fc" id="L492">		return new Display(this.showStereotype, this, mode);</span>
 	}
 
 	@Override
 	public String toString() {
-<span class="fc bfc" id="L500" title="All 2 branches covered.">		if (isNull)</span>
-<span class="fc" id="L501">			return &quot;NULL&quot;;</span>
+<span class="fc bfc" id="L497" title="All 2 branches covered.">		if (isNull)</span>
+<span class="fc" id="L498">			return &quot;NULL&quot;;</span>
 
-<span class="fc" id="L503">		return displayData.toString();</span>
+<span class="fc" id="L500">		return displayData.toString();</span>
 	}
 
 	public Display addAll(Display other) {
-<span class="fc" id="L507">		final Display result = new Display(this.showStereotype, this, this.defaultCreoleMode);</span>
-<span class="fc" id="L508">		result.displayData.addAll(other.displayData);</span>
-<span class="fc" id="L509">		return result;</span>
+<span class="fc" id="L504">		final Display result = new Display(this.showStereotype, this, this.defaultCreoleMode);</span>
+<span class="fc" id="L505">		result.displayData.addAll(other.displayData);</span>
+<span class="fc" id="L506">		return result;</span>
 	}
 
 	public Display addFirst(CharSequence s) {
-<span class="fc" id="L513">		final Display result = new Display(this.showStereotype, this, this.defaultCreoleMode);</span>
-<span class="fc" id="L514">		result.displayData.add(0, s);</span>
-<span class="fc" id="L515">		return result;</span>
+<span class="fc" id="L510">		final Display result = new Display(this.showStereotype, this, this.defaultCreoleMode);</span>
+<span class="fc" id="L511">		result.displayData.add(0, s);</span>
+<span class="fc" id="L512">		return result;</span>
 	}
 
 	public Display appendFirstLine(String appended) {
-<span class="fc" id="L519">		final Display result = new Display(this.showStereotype, this, this.defaultCreoleMode);</span>
-<span class="fc" id="L520">		result.displayData.set(0, appended + result.displayData.get(0));</span>
-<span class="fc" id="L521">		return result;</span>
+<span class="fc" id="L516">		final Display result = new Display(this.showStereotype, this, this.defaultCreoleMode);</span>
+<span class="fc" id="L517">		result.displayData.set(0, appended + result.displayData.get(0));</span>
+<span class="fc" id="L518">		return result;</span>
 	}
 
 	public Display add(CharSequence s) {
-<span class="fc" id="L525">		final Display result = new Display(this.showStereotype, this, this.defaultCreoleMode);</span>
-<span class="fc" id="L526">		result.displayData.add(s);</span>
-<span class="fc" id="L527">		return result;</span>
+<span class="fc" id="L522">		final Display result = new Display(this.showStereotype, this, this.defaultCreoleMode);</span>
+<span class="fc" id="L523">		result.displayData.add(s);</span>
+<span class="fc" id="L524">		return result;</span>
 	}
 
 	public Display addGeneric(CharSequence s) {
-<span class="nc" id="L531">		final Display result = new Display(this.showStereotype, this, this.defaultCreoleMode);</span>
-<span class="nc" id="L532">		final int size = displayData.size();</span>
-<span class="nc bnc" id="L533" title="All 2 branches missed.">		if (size == 0)</span>
-<span class="nc" id="L534">			result.displayData.add(&quot;&lt;&quot; + s + &quot;&gt;&quot;);</span>
+<span class="nc" id="L528">		final Display result = new Display(this.showStereotype, this, this.defaultCreoleMode);</span>
+<span class="nc" id="L529">		final int size = displayData.size();</span>
+<span class="nc bnc" id="L530" title="All 2 branches missed.">		if (size == 0)</span>
+<span class="nc" id="L531">			result.displayData.add(&quot;&lt;&quot; + s + &quot;&gt;&quot;);</span>
 		else
-<span class="nc" id="L536">			result.displayData.set(size - 1, displayData.get(size - 1) + &quot;&lt;&quot; + s + &quot;&gt;&quot;);</span>
+<span class="nc" id="L533">			result.displayData.set(size - 1, displayData.get(size - 1) + &quot;&lt;&quot; + s + &quot;&gt;&quot;);</span>
 
-<span class="nc" id="L538">		return result;</span>
+<span class="nc" id="L535">		return result;</span>
 	}
 
 	public int size() {
-<span class="fc bfc" id="L542" title="All 2 branches covered.">		if (isNull)</span>
-<span class="fc" id="L543">			return 0;</span>
+<span class="fc bfc" id="L539" title="All 2 branches covered.">		if (isNull)</span>
+<span class="fc" id="L540">			return 0;</span>
 
-<span class="fc" id="L545">		return displayData.size();</span>
+<span class="fc" id="L542">		return displayData.size();</span>
 	}
 
 	public CharSequence get(int i) {
-<span class="fc" id="L549">		return displayData.get(i);</span>
+<span class="fc" id="L546">		return displayData.get(i);</span>
 	}
 
 	public ListIterator&lt;CharSequence&gt; iterator() {
-<span class="fc" id="L553">		return MyCollections.unmodifiableList(displayData).listIterator();</span>
+<span class="fc" id="L550">		return MyCollections.unmodifiableList(displayData).listIterator();</span>
 	}
 
 	public Display subList(int i, int size) {
-<span class="fc" id="L557">		return new Display(showStereotype, displayData.subList(i, size), this.naturalHorizontalAlignment, this.isNull,</span>
+<span class="fc" id="L554">		return new Display(showStereotype, displayData.subList(i, size), this.naturalHorizontalAlignment, this.isNull,</span>
 				this.defaultCreoleMode);
 	}
 
 	public List&lt;? extends CharSequence&gt; asList() {
-<span class="fc bfc" id="L562" title="All 2 branches covered.">		if (displayData == null)</span>
-<span class="fc" id="L563">			return Collections.emptyList();</span>
-<span class="fc" id="L564">		return MyCollections.unmodifiableList(displayData);</span>
+<span class="fc bfc" id="L559" title="All 2 branches covered.">		if (displayData == null)</span>
+<span class="fc" id="L560">			return Collections.emptyList();</span>
+<span class="fc" id="L561">		return MyCollections.unmodifiableList(displayData);</span>
 	}
 
 	public boolean hasUrl() {
-<span class="fc" id="L568">		final UrlBuilder urlBuilder = new UrlBuilder(null, UrlMode.ANYWHERE);</span>
-<span class="fc bfc" id="L569" title="All 2 branches covered.">		for (CharSequence s : this)</span>
-<span class="pc bpc" id="L570" title="1 of 2 branches missed.">			if (urlBuilder.getUrl(s.toString()) != null)</span>
-<span class="nc" id="L571">				return true;</span>
+<span class="fc" id="L565">		final UrlBuilder urlBuilder = new UrlBuilder(null, UrlMode.ANYWHERE);</span>
+<span class="fc bfc" id="L566" title="All 2 branches covered.">		for (CharSequence s : this)</span>
+<span class="pc bpc" id="L567" title="1 of 2 branches missed.">			if (urlBuilder.getUrl(s.toString()) != null)</span>
+<span class="nc" id="L568">				return true;</span>
 
-<span class="fc" id="L573">		return false;</span>
+<span class="fc" id="L570">		return false;</span>
 	}
 
 	public HorizontalAlignment getNaturalHorizontalAlignment() {
-<span class="fc" id="L577">		return naturalHorizontalAlignment;</span>
+<span class="fc" id="L574">		return naturalHorizontalAlignment;</span>
 	}
 
 	public List&lt;Display&gt; splitMultiline(Pattern2 separator) {
-<span class="nc" id="L581">		final List&lt;Display&gt; result = new ArrayList&lt;&gt;();</span>
-<span class="nc" id="L582">		Display pending = new Display(showStereotype, this.naturalHorizontalAlignment, this.isNull,</span>
+<span class="nc" id="L578">		final List&lt;Display&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L579">		Display pending = new Display(showStereotype, this.naturalHorizontalAlignment, this.isNull,</span>
 				this.defaultCreoleMode);
-<span class="nc" id="L584">		result.add(pending);</span>
-<span class="nc bnc" id="L585" title="All 2 branches missed.">		for (CharSequence line : displayData) {</span>
-<span class="nc" id="L586">			final Matcher2 m = separator.matcher(line, 0);</span>
-<span class="nc bnc" id="L587" title="All 2 branches missed.">			if (m.find()) {</span>
-<span class="nc" id="L588">				final CharSequence s1 = line.subSequence(0, m.start());</span>
-<span class="nc" id="L589">				pending.displayData.add(s1);</span>
-<span class="nc" id="L590">				final CharSequence s2 = line.subSequence(m.end(), line.length());</span>
-<span class="nc" id="L591">				pending = new Display(showStereotype, this.naturalHorizontalAlignment, this.isNull,</span>
+<span class="nc" id="L581">		result.add(pending);</span>
+<span class="nc bnc" id="L582" title="All 2 branches missed.">		for (CharSequence line : displayData) {</span>
+<span class="nc" id="L583">			final Matcher2 m = separator.matcher(line, 0);</span>
+<span class="nc bnc" id="L584" title="All 2 branches missed.">			if (m.find()) {</span>
+<span class="nc" id="L585">				final CharSequence s1 = line.subSequence(0, m.start());</span>
+<span class="nc" id="L586">				pending.displayData.add(s1);</span>
+<span class="nc" id="L587">				final CharSequence s2 = line.subSequence(m.end(), line.length());</span>
+<span class="nc" id="L588">				pending = new Display(showStereotype, this.naturalHorizontalAlignment, this.isNull,</span>
 						this.defaultCreoleMode);
-<span class="nc" id="L593">				result.add(pending);</span>
-<span class="nc" id="L594">				pending.displayData.add(s2);</span>
-<span class="nc" id="L595">			} else {</span>
-<span class="nc" id="L596">				pending.displayData.add(line);</span>
+<span class="nc" id="L590">				result.add(pending);</span>
+<span class="nc" id="L591">				pending.displayData.add(s2);</span>
+<span class="nc" id="L592">			} else {</span>
+<span class="nc" id="L593">				pending.displayData.add(line);</span>
 			}
-<span class="nc" id="L598">		}</span>
-<span class="nc" id="L599">		return MyCollections.unmodifiableList(result);</span>
+<span class="nc" id="L595">		}</span>
+<span class="nc" id="L596">		return MyCollections.unmodifiableList(result);</span>
 	}
 
 	public String toTooltipText() {
-<span class="fc bfc" id="L603" title="All 2 branches covered.">		if (size() == 0)</span>
-<span class="fc" id="L604">			return &quot;&quot;;</span>
-<span class="fc" id="L605">		return get(0).toString();</span>
+<span class="fc bfc" id="L600" title="All 2 branches covered.">		if (size() == 0)</span>
+<span class="fc" id="L601">			return &quot;&quot;;</span>
+<span class="fc" id="L602">		return get(0).toString();</span>
 	}
 
 	// ------
 
 	public static boolean isNull(Display display) {
 		// Objects.requireNonNull(display);
-<span class="pc bpc" id="L612" title="1 of 4 branches missed.">		return display == null || display.isNull;</span>
+<span class="pc bpc" id="L609" title="1 of 4 branches missed.">		return display == null || display.isNull;</span>
 	}
 
 	public TextBlock create(FontConfiguration fontConfiguration, HorizontalAlignment horizontalAlignment,
 			ISkinSimple spriteContainer) {
-<span class="fc" id="L617">		return create7(fontConfiguration, horizontalAlignment, spriteContainer, CreoleMode.FULL);</span>
+<span class="fc" id="L614">		return create7(fontConfiguration, horizontalAlignment, spriteContainer, CreoleMode.FULL);</span>
 	}
 
 	public TextBlock create7(FontConfiguration fontConfiguration, HorizontalAlignment horizontalAlignment,
 			ISkinSimple spriteContainer, CreoleMode creoleMode) {
-<span class="fc" id="L622">		return create0(fontConfiguration, horizontalAlignment, spriteContainer, LineBreakStrategy.NONE, creoleMode,</span>
+<span class="fc" id="L619">		return create0(fontConfiguration, horizontalAlignment, spriteContainer, LineBreakStrategy.NONE, creoleMode,</span>
 				null, null);
 	}
 
 	public TextBlock create8(FontConfiguration fontConfiguration, HorizontalAlignment horizontalAlignment,
 			ISkinSimple spriteContainer, CreoleMode modeSimpleLine, LineBreakStrategy maxMessageSize) {
-<span class="fc" id="L628">		return create0(fontConfiguration, horizontalAlignment, spriteContainer, maxMessageSize, modeSimpleLine, null,</span>
+<span class="fc" id="L625">		return create0(fontConfiguration, horizontalAlignment, spriteContainer, maxMessageSize, modeSimpleLine, null,</span>
 				null);
 	}
 
 	public TextBlock create9(FontConfiguration fontConfiguration, HorizontalAlignment horizontalAlignment,
 			ISkinSimple spriteContainer, LineBreakStrategy maxMessageSize) {
-<span class="fc" id="L634">		return create0(fontConfiguration, horizontalAlignment, spriteContainer, maxMessageSize, defaultCreoleMode, null,</span>
+<span class="fc" id="L631">		return create0(fontConfiguration, horizontalAlignment, spriteContainer, maxMessageSize, defaultCreoleMode, null,</span>
 				null);
 	}
 
 	public TextBlock create0(FontConfiguration fontConfiguration, HorizontalAlignment horizontalAlignment,
 			ISkinSimple spriteContainer, LineBreakStrategy maxMessageSize, CreoleMode creoleMode,
 			UFont fontForStereotype, HColor htmlColorForStereotype) {
-<span class="fc" id="L641">		return create0(fontConfiguration, horizontalAlignment, spriteContainer, maxMessageSize, creoleMode,</span>
+<span class="fc" id="L638">		return create0(fontConfiguration, horizontalAlignment, spriteContainer, maxMessageSize, creoleMode,</span>
 				fontForStereotype, htmlColorForStereotype, 0, 0);
 	}
 
 	public TextBlock create0(FontConfiguration fontConfiguration, HorizontalAlignment horizontalAlignment,
 			ISkinSimple spriteContainer, LineBreakStrategy maxMessageSize, CreoleMode creoleMode,
 			UFont fontForStereotype, HColor htmlColorForStereotype, double marginX1, double marginX2) {
-<span class="fc" id="L648">		Objects.requireNonNull(maxMessageSize);</span>
-<span class="fc bfc" id="L649" title="All 2 branches covered.">		if (getNaturalHorizontalAlignment() != null)</span>
-<span class="fc" id="L650">			horizontalAlignment = getNaturalHorizontalAlignment();</span>
+<span class="fc" id="L645">		Objects.requireNonNull(maxMessageSize);</span>
+<span class="fc bfc" id="L646" title="All 2 branches covered.">		if (getNaturalHorizontalAlignment() != null)</span>
+<span class="fc" id="L647">			horizontalAlignment = getNaturalHorizontalAlignment();</span>
 
-<span class="fc" id="L652">		final FontConfiguration stereotypeConfiguration = fontConfiguration.forceFont(fontForStereotype,</span>
+<span class="fc" id="L649">		final FontConfiguration stereotypeConfiguration = fontConfiguration.forceFont(fontForStereotype,</span>
 				htmlColorForStereotype);
-<span class="fc bfc" id="L654" title="All 2 branches covered.">		if (size() &gt; 0) {</span>
-<span class="fc bfc" id="L655" title="All 2 branches covered.">			if (get(0) instanceof Stereotype)</span>
-<span class="fc" id="L656">				return createStereotype(fontConfiguration, horizontalAlignment, spriteContainer, 0, fontForStereotype,</span>
+<span class="fc bfc" id="L651" title="All 2 branches covered.">		if (size() &gt; 0) {</span>
+<span class="fc bfc" id="L652" title="All 2 branches covered.">			if (get(0) instanceof Stereotype)</span>
+<span class="fc" id="L653">				return createStereotype(fontConfiguration, horizontalAlignment, spriteContainer, 0, fontForStereotype,</span>
 						htmlColorForStereotype, maxMessageSize, creoleMode, marginX1, marginX2);
 
-<span class="pc bpc" id="L659" title="1 of 2 branches missed.">			if (get(size() - 1) instanceof Stereotype)</span>
-<span class="nc" id="L660">				return createStereotype(fontConfiguration, horizontalAlignment, spriteContainer, size() - 1,</span>
+<span class="pc bpc" id="L656" title="1 of 2 branches missed.">			if (get(size() - 1) instanceof Stereotype)</span>
+<span class="nc" id="L657">				return createStereotype(fontConfiguration, horizontalAlignment, spriteContainer, size() - 1,</span>
 						fontForStereotype, htmlColorForStereotype, maxMessageSize, creoleMode, marginX1, marginX2);
 
-<span class="fc bfc" id="L663" title="All 2 branches covered.">			if (get(0) instanceof MessageNumber)</span>
-<span class="fc" id="L664">				return createMessageNumber(fontConfiguration, horizontalAlignment, spriteContainer, maxMessageSize,</span>
+<span class="fc bfc" id="L660" title="All 2 branches covered.">			if (get(0) instanceof MessageNumber)</span>
+<span class="fc" id="L661">				return createMessageNumber(fontConfiguration, horizontalAlignment, spriteContainer, maxMessageSize,</span>
 						stereotypeConfiguration, marginX1, marginX2);
 		}
 
-<span class="fc" id="L668">		return getCreole(fontConfiguration, horizontalAlignment, spriteContainer, maxMessageSize, creoleMode,</span>
+<span class="fc" id="L665">		return getCreole(fontConfiguration, horizontalAlignment, spriteContainer, maxMessageSize, creoleMode,</span>
 				stereotypeConfiguration, marginX1, marginX2);
 	}
 
 	private TextBlock createStereotype(FontConfiguration fontConfiguration, HorizontalAlignment horizontalAlignment,
 			SpriteContainer spriteContainer, int position, UFont fontForStereotype, HColor htmlColorForStereotype,
 			LineBreakStrategy maxMessageSize, CreoleMode creoleMode, double marginX1, double marginX2) {
-<span class="fc" id="L675">		final Stereotype stereotype = (Stereotype) get(position);</span>
-<span class="fc" id="L676">		TextBlock circledCharacter = null;</span>
-<span class="pc bpc" id="L677" title="1 of 2 branches missed.">		if (stereotype.isSpotted())</span>
-<span class="nc" id="L678">			circledCharacter = new CircledCharacter(stereotype.getCharacter(), stereotype.getRadius(),</span>
-<span class="nc" id="L679">					stereotype.getCircledFont(), stereotype.getHtmlColor(), null, fontConfiguration.getColor());</span>
+<span class="fc" id="L672">		final Stereotype stereotype = (Stereotype) get(position);</span>
+<span class="fc" id="L673">		TextBlock circledCharacter = null;</span>
+<span class="pc bpc" id="L674" title="1 of 2 branches missed.">		if (stereotype.isSpotted())</span>
+<span class="nc" id="L675">			circledCharacter = new CircledCharacter(stereotype.getCharacter(), stereotype.getRadius(),</span>
+<span class="nc" id="L676">					stereotype.getCircledFont(), stereotype.getHtmlColor(), null, fontConfiguration.getColor());</span>
 		else
-<span class="fc" id="L681">			circledCharacter = stereotype.getSprite(spriteContainer);</span>
+<span class="fc" id="L678">			circledCharacter = stereotype.getSprite(spriteContainer);</span>
 
-<span class="fc" id="L683">		final FontConfiguration stereotypeConfiguration = fontConfiguration.forceFont(fontForStereotype,</span>
+<span class="fc" id="L680">		final FontConfiguration stereotypeConfiguration = fontConfiguration.forceFont(fontForStereotype,</span>
 				htmlColorForStereotype);
-<span class="fc" id="L685">		final TextBlock result = getCreole(fontConfiguration, horizontalAlignment, (ISkinSimple) spriteContainer,</span>
+<span class="fc" id="L682">		final TextBlock result = getCreole(fontConfiguration, horizontalAlignment, (ISkinSimple) spriteContainer,</span>
 				maxMessageSize, creoleMode, stereotypeConfiguration, marginX1, marginX2);
-<span class="pc bpc" id="L687" title="1 of 2 branches missed.">		if (circledCharacter != null)</span>
-<span class="nc" id="L688">			return new TextBlockSprited(circledCharacter, result);</span>
+<span class="pc bpc" id="L684" title="1 of 2 branches missed.">		if (circledCharacter != null)</span>
+<span class="nc" id="L685">			return new TextBlockSprited(circledCharacter, result);</span>
 
-<span class="fc" id="L690">		return result;</span>
+<span class="fc" id="L687">		return result;</span>
 	}
 
 	private TextBlock getCreole(FontConfiguration fontConfiguration, HorizontalAlignment horizontalAlignment,
 			ISkinSimple spriteContainer, LineBreakStrategy maxMessageSize, CreoleMode creoleMode,
 			FontConfiguration stereotypeConfiguration, double marginX1, double marginX2) {
-<span class="fc" id="L696">		final Sheet sheet = spriteContainer</span>
-<span class="fc" id="L697">				.sheet(fontConfiguration, horizontalAlignment, creoleMode, stereotypeConfiguration).createSheet(this);</span>
-<span class="pc bpc" id="L698" title="1 of 2 branches missed.">		final ClockwiseTopRightBottomLeft padding = spriteContainer == null ? ClockwiseTopRightBottomLeft.none()</span>
-<span class="fc" id="L699">				: spriteContainer.getPadding();</span>
-<span class="fc" id="L700">		final SheetBlock1 sheetBlock1 = new SheetBlock1(sheet, maxMessageSize, padding, marginX1, marginX2);</span>
-<span class="fc" id="L701">		return new SheetBlock2(sheetBlock1, sheetBlock1, UStroke.withThickness(1.5));</span>
+<span class="fc" id="L693">		final Sheet sheet = spriteContainer</span>
+<span class="fc" id="L694">				.sheet(fontConfiguration, horizontalAlignment, creoleMode, stereotypeConfiguration).createSheet(this);</span>
+<span class="pc bpc" id="L695" title="1 of 2 branches missed.">		final ClockwiseTopRightBottomLeft padding = spriteContainer == null ? ClockwiseTopRightBottomLeft.none()</span>
+<span class="fc" id="L696">				: spriteContainer.getPadding();</span>
+<span class="fc" id="L697">		final SheetBlock1 sheetBlock1 = new SheetBlock1(sheet, maxMessageSize, padding, marginX1, marginX2);</span>
+<span class="fc" id="L698">		return new SheetBlock2(sheetBlock1, sheetBlock1, UStroke.withThickness(1.5));</span>
 	}
 
 	private TextBlock createMessageNumber(FontConfiguration fontConfiguration, HorizontalAlignment horizontalAlignment,
 			ISkinSimple spriteContainer, LineBreakStrategy maxMessageSize, FontConfiguration stereotypeConfiguration,
 			double marginX1, double marginX2) {
-<span class="fc" id="L707">		TextBlock tb1 = subList(0, 1).getCreole(fontConfiguration, horizontalAlignment, spriteContainer, maxMessageSize,</span>
+<span class="fc" id="L704">		TextBlock tb1 = subList(0, 1).getCreole(fontConfiguration, horizontalAlignment, spriteContainer, maxMessageSize,</span>
 				CreoleMode.FULL, stereotypeConfiguration, marginX1, marginX2);
-<span class="fc" id="L709">		tb1 = TextBlockUtils.withMargin(tb1, 0, 4, 0, 0);</span>
-<span class="fc" id="L710">		final TextBlock tb2 = subList(1, size()).getCreole(fontConfiguration, horizontalAlignment, spriteContainer,</span>
+<span class="fc" id="L706">		tb1 = TextBlockUtils.withMargin(tb1, 0, 4, 0, 0);</span>
+<span class="fc" id="L707">		final TextBlock tb2 = subList(1, size()).getCreole(fontConfiguration, horizontalAlignment, spriteContainer,</span>
 				maxMessageSize, CreoleMode.FULL, stereotypeConfiguration, marginX1, marginX2);
-<span class="fc" id="L712">		return TextBlockUtils.mergeLR(tb1, tb2, VerticalAlignment.CENTER);</span>
+<span class="fc" id="L709">		return TextBlockUtils.mergeLR(tb1, tb2, VerticalAlignment.CENTER);</span>
 
 	}
 
 	public boolean hasSeveralGuideLines() {
-<span class="fc" id="L717">		return hasSeveralGuideLines(displayData);</span>
+<span class="fc" id="L714">		return hasSeveralGuideLines(displayData);</span>
 	}
 
 	@JawsStrange
 	public static boolean hasSeveralGuideLines(String s) {
 		final List&lt;String&gt; split;
-<span class="pc bpc" id="L723" title="1 of 2 branches missed.">		if (Pragma.legacyReplaceBackslashNByNewline())</span>
-<span class="fc" id="L724">			split = Arrays.asList(s.split(&quot;\\\\n&quot;));</span>
+<span class="pc bpc" id="L720" title="1 of 2 branches missed.">		if (Pragma.legacyReplaceBackslashNByNewline())</span>
+<span class="fc" id="L721">			split = Arrays.asList(s.split(&quot;\\\\n&quot;));</span>
 		else
-<span class="nc" id="L726">			split = Arrays.asList(s.split(&quot;&quot; + Jaws.BLOCK_E1_NEWLINE));</span>
-<span class="fc" id="L727">		return hasSeveralGuideLines(split);</span>
+<span class="nc" id="L723">			split = Arrays.asList(s.split(&quot;&quot; + Jaws.BLOCK_E1_NEWLINE));</span>
+<span class="fc" id="L724">		return hasSeveralGuideLines(split);</span>
 	}
 
 	private static boolean hasSeveralGuideLines(Collection&lt;? extends CharSequence&gt; all) {
-<span class="fc bfc" id="L731" title="All 2 branches covered.">		if (all.size() &lt;= 1)</span>
-<span class="fc" id="L732">			return false;</span>
+<span class="fc bfc" id="L728" title="All 2 branches covered.">		if (all.size() &lt;= 1)</span>
+<span class="fc" id="L729">			return false;</span>
 
-<span class="fc bfc" id="L734" title="All 2 branches covered.">		for (CharSequence cs : all) {</span>
-<span class="fc" id="L735">			final String s = cs.toString();</span>
-<span class="pc bpc" id="L736" title="1 of 2 branches missed.">			if (s.startsWith(&quot;&lt; &quot;))</span>
+<span class="fc bfc" id="L731" title="All 2 branches covered.">		for (CharSequence cs : all) {</span>
+<span class="fc" id="L732">			final String s = cs.toString();</span>
+<span class="pc bpc" id="L733" title="1 of 2 branches missed.">			if (s.startsWith(&quot;&lt; &quot;))</span>
+<span class="nc" id="L734">				return true;</span>
+
+<span class="pc bpc" id="L736" title="1 of 2 branches missed.">			if (s.startsWith(&quot;&gt; &quot;))</span>
 <span class="nc" id="L737">				return true;</span>
 
-<span class="pc bpc" id="L739" title="1 of 2 branches missed.">			if (s.startsWith(&quot;&gt; &quot;))</span>
+<span class="pc bpc" id="L739" title="1 of 2 branches missed.">			if (s.endsWith(&quot; &lt;&quot;))</span>
 <span class="nc" id="L740">				return true;</span>
 
-<span class="pc bpc" id="L742" title="1 of 2 branches missed.">			if (s.endsWith(&quot; &lt;&quot;))</span>
-<span class="nc" id="L743">				return true;</span>
-
-<span class="fc bfc" id="L745" title="All 2 branches covered.">			if (s.endsWith(&quot; &gt;&quot;))</span>
-<span class="fc" id="L746">				return true;</span>
-<span class="fc" id="L747">		}</span>
-<span class="fc" id="L748">		return false;</span>
+<span class="fc bfc" id="L742" title="All 2 branches covered.">			if (s.endsWith(&quot; &gt;&quot;))</span>
+<span class="fc" id="L743">				return true;</span>
+<span class="fc" id="L744">		}</span>
+<span class="fc" id="L745">		return false;</span>
 	}
 
 //	private Object data;
@@ -768,13 +765,13 @@ public class Display implements Iterable&lt;CharSequence&gt;, AsciiBlock {
 //	}
 
 	public int contentWidth() {
-<span class="fc" id="L771">		int width = 0;</span>
-<span class="fc bfc" id="L772" title="All 2 branches covered.">		for (int i = 0; i &lt; this.size(); i++) {</span>
-<span class="fc" id="L773">			final int len = this.get(i).length();</span>
-<span class="fc bfc" id="L774" title="All 2 branches covered.">			if (len &gt; width)</span>
-<span class="fc" id="L775">				width = len;</span>
+<span class="fc" id="L768">		int width = 0;</span>
+<span class="fc bfc" id="L769" title="All 2 branches covered.">		for (int i = 0; i &lt; this.size(); i++) {</span>
+<span class="fc" id="L770">			final int len = this.get(i).length();</span>
+<span class="fc bfc" id="L771" title="All 2 branches covered.">			if (len &gt; width)</span>
+<span class="fc" id="L772">				width = len;</span>
 		}
-<span class="fc" id="L777">		return width;</span>
+<span class="fc" id="L774">		return width;</span>
 	}
 
 	// AsciiBlock: a Display prints as its own lines, one CharSequence per row,
@@ -785,14 +782,14 @@ public class Display implements Iterable&lt;CharSequence&gt;, AsciiBlock {
 	// multi-line notes/messages instead of every line concatenated together.
 	@Override
 	public ADimension2D asciiDimension() {
-<span class="fc" id="L788">		return new ADimension2D(contentWidth(), size());</span>
+<span class="fc" id="L785">		return new ADimension2D(contentWidth(), size());</span>
 	}
 
 	@Override
 	public void asciiDraw(InfinitePlan plan) {
-<span class="fc bfc" id="L793" title="All 2 branches covered.">		for (int i = 0; i &lt; size(); i++)</span>
-<span class="fc" id="L794">			plan.move(0, i).drawString(get(i).toString());</span>
-<span class="fc" id="L795">	}</span>
+<span class="fc bfc" id="L790" title="All 2 branches covered.">		for (int i = 0; i &lt; size(); i++)</span>
+<span class="fc" id="L791">			plan.move(0, i).drawString(get(i).toString());</span>
+<span class="fc" id="L792">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

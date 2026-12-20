@@ -44,7 +44,7 @@ import net.sourceforge.plantuml.annotation.Explain;
 import net.sourceforge.plantuml.classdiagram.ClassDiagram;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
+import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.plasma.Quark;
 import net.sourceforge.plantuml.regex.IRegex;
@@ -107,8 +107,8 @@ public class CommandNamespaceEmpty extends SingleLineCommand2&lt;ClassDiagram&gt
 	}
 
 	@Override
-	protected CommandExecutionResult executeArg(ClassDiagram diagram, LineLocation location, RegexResult arg, ParserPass currentPass)
-			throws NoSuchColorException {
+	protected CommandExecutionResult executeArg(ClassDiagram diagram, LineLocation location, RegexResult arg,
+			ParserPass currentPass) {
 <span class="nc" id="L112">		final String idShort = arg.get(&quot;NAME&quot;, 0);</span>
 
 <span class="nc" id="L114">		final Quark&lt;Entity&gt; quark = diagram.quarkInContext(false, diagram.cleanId(idShort));</span>
@@ -132,16 +132,20 @@ public class CommandNamespaceEmpty extends SingleLineCommand2&lt;ClassDiagram&gt
 		}
 
 <span class="nc" id="L134">		final String color = arg.get(&quot;COLOR&quot;, 0);</span>
-<span class="nc bnc" id="L135" title="All 2 branches missed.">		if (color != null)</span>
-<span class="nc" id="L136">			p.setSpecificColorTOBEREMOVED(ColorType.BACK, diagram.getSkinParam().getIHtmlColorSet().getColor(color));</span>
+<span class="nc bnc" id="L135" title="All 2 branches missed.">		if (color != null) {</span>
+<span class="nc" id="L136">			final HColor backColor = diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(color);</span>
+<span class="nc bnc" id="L137" title="All 2 branches missed.">			if (backColor == null)</span>
+<span class="nc" id="L138">				return CommandExecutionResult.badColor();</span>
+<span class="nc" id="L139">			p.setSpecificColorTOBEREMOVED(ColorType.BACK, backColor);</span>
+		}
 
-<span class="nc" id="L138">		diagram.endGroup();</span>
-<span class="nc" id="L139">		return CommandExecutionResult.ok();</span>
+<span class="nc" id="L142">		diagram.endGroup();</span>
+<span class="nc" id="L143">		return CommandExecutionResult.ok();</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L144">		return FIRST_TOKENS;</span>
+<span class="fc" id="L148">		return FIRST_TOKENS;</span>
 	}
 
 }

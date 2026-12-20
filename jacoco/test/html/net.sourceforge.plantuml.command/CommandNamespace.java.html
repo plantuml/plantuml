@@ -46,7 +46,7 @@ import net.sourceforge.plantuml.decoration.symbol.USymbol;
 import net.sourceforge.plantuml.decoration.symbol.USymbols;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
+import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.plasma.Quark;
 import net.sourceforge.plantuml.regex.IRegex;
@@ -110,8 +110,8 @@ public class CommandNamespace extends SingleLineCommand2&lt;ClassDiagram&gt; {
 	}
 
 	@Override
-	protected CommandExecutionResult executeArg(ClassDiagram diagram, LineLocation location, RegexResult arg, ParserPass currentPass)
-			throws NoSuchColorException {
+	protected CommandExecutionResult executeArg(ClassDiagram diagram, LineLocation location, RegexResult arg,
+			ParserPass currentPass) {
 <span class="fc" id="L115">		final String idShort = arg.get(&quot;NAME&quot;, 0);</span>
 <span class="fc" id="L116">		final Quark&lt;Entity&gt; quark = diagram.quarkInContext(false, diagram.cleanId(idShort));</span>
 		
@@ -136,15 +136,19 @@ public class CommandNamespace extends SingleLineCommand2&lt;ClassDiagram&gt; {
 		}
 
 <span class="fc" id="L138">		final String color = arg.get(&quot;COLOR&quot;, 0);</span>
-<span class="pc bpc" id="L139" title="1 of 2 branches missed.">		if (color != null)</span>
-<span class="nc" id="L140">			p.setSpecificColorTOBEREMOVED(ColorType.BACK, diagram.getSkinParam().getIHtmlColorSet().getColor(color));</span>
+<span class="pc bpc" id="L139" title="1 of 2 branches missed.">		if (color != null) {</span>
+<span class="nc" id="L140">			final HColor backColor = diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(color);</span>
+<span class="nc bnc" id="L141" title="All 2 branches missed.">			if (backColor == null)</span>
+<span class="nc" id="L142">				return CommandExecutionResult.badColor();</span>
+<span class="nc" id="L143">			p.setSpecificColorTOBEREMOVED(ColorType.BACK, backColor);</span>
+		}
 
-<span class="fc" id="L142">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L146">		return CommandExecutionResult.ok();</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L147">		return FIRST_TOKENS;</span>
+<span class="fc" id="L151">		return FIRST_TOKENS;</span>
 	}
 
 }

@@ -44,7 +44,6 @@ import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
@@ -54,20 +53,20 @@ import net.sourceforge.plantuml.utils.LineLocation;
 
 public class CommandComponent extends SingleLineCommand2&lt;WireDiagram&gt; {
 
-<span class="fc" id="L57">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;*&quot;);</span>
+<span class="fc" id="L56">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;*&quot;);</span>
 
 	public CommandComponent() {
-<span class="fc" id="L60">		super(false, getRegexConcat());</span>
-<span class="fc" id="L61">	}</span>
+<span class="fc" id="L59">		super(false, getRegexConcat());</span>
+<span class="fc" id="L60">	}</span>
 
 	static IRegex getRegexConcat() {
-<span class="fc" id="L64">		return RegexConcat.build(CommandComponent.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L63">		return RegexConcat.build(CommandComponent.class.getName(), RegexLeaf.start(), //</span>
 				new RegexLeaf(1, &quot;INDENT&quot;, &quot;([%s]*)&quot;), //
 				new RegexLeaf(&quot;\\*&quot;), //
-<span class="fc" id="L67">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L66">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexLeaf(1, &quot;NAME&quot;, &quot;([\\w]+)&quot;), //
 				new RegexOptional(new RegexConcat( //
-<span class="fc" id="L70">						RegexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L69">						RegexLeaf.spaceOneOrMore(), //</span>
 						new RegexLeaf(&quot;\\[&quot;), //
 						new RegexLeaf(1, &quot;WIDTH&quot;, &quot;([\\d]+)&quot;), //
 						new RegexLeaf(&quot;[x*]&quot;), //
@@ -75,45 +74,48 @@ public class CommandComponent extends SingleLineCommand2&lt;WireDiagram&gt; {
 						new RegexLeaf(&quot;\\]&quot;)) //
 				), //
 				new RegexOptional(new RegexConcat( //
-<span class="fc" id="L78">						RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L77">						RegexLeaf.spaceZeroOrMore(), //</span>
 						new RegexLeaf(1, &quot;COLOR&quot;, &quot;(#\\w+)?&quot;))), //
-<span class="fc" id="L80">				RegexLeaf.spaceZeroOrMore(), //</span>
-<span class="fc" id="L81">				RegexLeaf.end());</span>
+<span class="fc" id="L79">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L80">				RegexLeaf.end());</span>
 	}
 
 	@Override
 	@Explain
 	protected String explainArg(LineLocation location, RegexResult arg) {
-<span class="nc" id="L87">		return null;</span>
+<span class="nc" id="L86">		return null;</span>
 	}
 
 
 	@Override
-	protected CommandExecutionResult executeArg(WireDiagram diagram, LineLocation location, RegexResult arg, ParserPass currentPass)
-			throws NoSuchColorException {
-<span class="fc" id="L94">		final String indent = arg.get(&quot;INDENT&quot;, 0);</span>
-<span class="fc" id="L95">		final String name = arg.get(&quot;NAME&quot;, 0);</span>
+	protected CommandExecutionResult executeArg(WireDiagram diagram, LineLocation location, RegexResult arg,
+			ParserPass currentPass) {
+<span class="fc" id="L93">		final String indent = arg.get(&quot;INDENT&quot;, 0);</span>
+<span class="fc" id="L94">		final String name = arg.get(&quot;NAME&quot;, 0);</span>
 
-<span class="fc" id="L97">		int width = 0;</span>
-<span class="fc" id="L98">		int height = 0;</span>
-<span class="fc" id="L99">		final String widthString = arg.get(&quot;WIDTH&quot;, 0);</span>
-<span class="fc" id="L100">		final String heightString = arg.get(&quot;HEIGHT&quot;, 0);</span>
-<span class="pc bpc" id="L101" title="1 of 2 branches missed.">		if (widthString != null) {</span>
-<span class="fc" id="L102">			width = Integer.parseInt(widthString);</span>
-<span class="fc" id="L103">			height = Integer.parseInt(heightString);</span>
+<span class="fc" id="L96">		int width = 0;</span>
+<span class="fc" id="L97">		int height = 0;</span>
+<span class="fc" id="L98">		final String widthString = arg.get(&quot;WIDTH&quot;, 0);</span>
+<span class="fc" id="L99">		final String heightString = arg.get(&quot;HEIGHT&quot;, 0);</span>
+<span class="pc bpc" id="L100" title="1 of 2 branches missed.">		if (widthString != null) {</span>
+<span class="fc" id="L101">			width = Integer.parseInt(widthString);</span>
+<span class="fc" id="L102">			height = Integer.parseInt(heightString);</span>
 		}
 
-<span class="fc" id="L106">		final String stringColor = arg.get(&quot;COLOR&quot;, 0);</span>
-<span class="fc" id="L107">		HColor color = null;</span>
-<span class="pc bpc" id="L108" title="1 of 2 branches missed.">		if (stringColor != null)</span>
-<span class="nc" id="L109">			color = HColorSet.instance().getColor(stringColor);</span>
+<span class="fc" id="L105">		final String stringColor = arg.get(&quot;COLOR&quot;, 0);</span>
+<span class="fc" id="L106">		HColor color = null;</span>
+<span class="pc bpc" id="L107" title="1 of 2 branches missed.">		if (stringColor != null) {</span>
+<span class="nc" id="L108">			color = HColorSet.instance().getColorOrNull(stringColor);</span>
+<span class="nc bnc" id="L109" title="All 2 branches missed.">			if (color == null)</span>
+<span class="nc" id="L110">				return CommandExecutionResult.badColor();</span>
+		}
 
-<span class="fc" id="L111">		return diagram.addComponent(indent, name, width, height, color);</span>
+<span class="fc" id="L113">		return diagram.addComponent(indent, name, width, height, color);</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L116">		return FIRST_TOKENS;</span>
+<span class="fc" id="L118">		return FIRST_TOKENS;</span>
 	}
 
 }

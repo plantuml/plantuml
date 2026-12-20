@@ -43,7 +43,6 @@ import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.regex.FirstTokens;
 import net.sourceforge.plantuml.regex.IRegex;
@@ -56,79 +55,82 @@ import net.sourceforge.plantuml.utils.LineLocation;
 public class CommandWLink extends SingleLineCommand2&lt;WireDiagram&gt; {
 
 	public CommandWLink() {
-<span class="fc" id="L59">		super(false, getRegexConcat());</span>
-<span class="fc" id="L60">	}</span>
+<span class="fc" id="L58">		super(false, getRegexConcat());</span>
+<span class="fc" id="L59">	}</span>
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L64">		return FirstTokens.ANYTHING;</span>
+<span class="fc" id="L63">		return FirstTokens.ANYTHING;</span>
 	}
 
 	static IRegex getRegexConcat() {
-<span class="fc" id="L68">		return RegexConcat.build(CommandWLink.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L67">		return RegexConcat.build(CommandWLink.class.getName(), RegexLeaf.start(), //</span>
 				new RegexLeaf(1, &quot;NAME1&quot;, &quot;([\\w][.\\w]*)&quot;), //
 				new RegexOptional(new RegexConcat(//
 						new RegexLeaf(&quot;\\(&quot;), //
-<span class="fc" id="L72">						RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L71">						RegexLeaf.spaceZeroOrMore(), //</span>
 						new RegexLeaf(2, &quot;X1&quot;, &quot;(-?\\d+(%|%[-+]\\d+)?)&quot;), //
-<span class="fc" id="L74">						RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L73">						RegexLeaf.spaceZeroOrMore(), //</span>
 						new RegexLeaf(&quot;,&quot;), //
-<span class="fc" id="L76">						RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L75">						RegexLeaf.spaceZeroOrMore(), //</span>
 						new RegexLeaf(2, &quot;Y1&quot;, &quot;(-?\\d+(%|%[-+]\\d+)?)&quot;), //
-<span class="fc" id="L78">						RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L77">						RegexLeaf.spaceZeroOrMore(), //</span>
 						new RegexLeaf(&quot;\\)&quot;) //
 				)), //
-<span class="fc" id="L81">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L80">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexLeaf(1, &quot;STYLE&quot;, &quot;(\\&lt;?[-=]{1,2}\\&gt;|\\&lt;?[-=]{1,2})&quot;), //
-<span class="fc" id="L83">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L82">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexLeaf(1, &quot;NAME2&quot;, &quot;([\\w][.\\w]*)&quot;), //
 				new RegexOptional(new RegexConcat( //
-<span class="fc" id="L86">						RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L85">						RegexLeaf.spaceZeroOrMore(), //</span>
 						new RegexLeaf(1, &quot;COLOR&quot;, &quot;(#\\w+)?&quot;))), //
-<span class="fc" id="L88">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L87">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexLeaf(1, &quot;MESSAGE&quot;, &quot;(?::[%s]*(.*))?&quot;), //
-<span class="fc" id="L90">				RegexLeaf.spaceZeroOrMore(), //</span>
-<span class="fc" id="L91">				RegexLeaf.end());</span>
+<span class="fc" id="L89">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L90">				RegexLeaf.end());</span>
 	}
 
 	@Override
 	@Explain
 	protected String explainArg(LineLocation location, RegexResult arg) {
-<span class="nc" id="L97">		return null;</span>
+<span class="nc" id="L96">		return null;</span>
 	}
 
 
 	@Override
 	protected CommandExecutionResult executeArg(WireDiagram diagram, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
+			ParserPass currentPass) {
 
-<span class="nc" id="L105">		final String name1 = arg.get(&quot;NAME1&quot;, 0);</span>
-<span class="nc" id="L106">		final String x1 = arg.get(&quot;X1&quot;, 0);</span>
-<span class="nc" id="L107">		final String y1 = arg.get(&quot;Y1&quot;, 0);</span>
+<span class="nc" id="L104">		final String name1 = arg.get(&quot;NAME1&quot;, 0);</span>
+<span class="nc" id="L105">		final String x1 = arg.get(&quot;X1&quot;, 0);</span>
+<span class="nc" id="L106">		final String y1 = arg.get(&quot;Y1&quot;, 0);</span>
 
-<span class="nc" id="L109">		final String name2 = arg.get(&quot;NAME2&quot;, 0);</span>
-<span class="nc" id="L110">		final String style = arg.get(&quot;STYLE&quot;, 0);</span>
-<span class="nc" id="L111">		final WLinkType type = WLinkType.from(style);</span>
-<span class="nc" id="L112">		final WArrowDirection direction = WArrowDirection.from(style);</span>
-<span class="nc" id="L113">		final WOrientation orientation = WOrientation.from(style);</span>
+<span class="nc" id="L108">		final String name2 = arg.get(&quot;NAME2&quot;, 0);</span>
+<span class="nc" id="L109">		final String style = arg.get(&quot;STYLE&quot;, 0);</span>
+<span class="nc" id="L110">		final WLinkType type = WLinkType.from(style);</span>
+<span class="nc" id="L111">		final WArrowDirection direction = WArrowDirection.from(style);</span>
+<span class="nc" id="L112">		final WOrientation orientation = WOrientation.from(style);</span>
 
-<span class="nc" id="L115">		final String stringColor = arg.get(&quot;COLOR&quot;, 0);</span>
-<span class="nc" id="L116">		HColor color = null;</span>
-<span class="nc bnc" id="L117" title="All 2 branches missed.">		if (stringColor != null)</span>
-<span class="nc" id="L118">			color = HColorSet.instance().getColor(stringColor);</span>
-
-		final Display label;
-<span class="nc bnc" id="L121" title="All 2 branches missed.">		if (arg.get(&quot;MESSAGE&quot;, 0) == null) {</span>
-<span class="nc" id="L122">			label = Display.NULL;</span>
-		} else {
-<span class="nc" id="L124">			final String message = arg.get(&quot;MESSAGE&quot;, 0);</span>
-<span class="nc" id="L125">			label = Display.getWithNewlines(diagram.getPragma(), message);</span>
+<span class="nc" id="L114">		final String stringColor = arg.get(&quot;COLOR&quot;, 0);</span>
+<span class="nc" id="L115">		HColor color = null;</span>
+<span class="nc bnc" id="L116" title="All 2 branches missed.">		if (stringColor != null) {</span>
+<span class="nc" id="L117">			color = HColorSet.instance().getColorOrNull(stringColor);</span>
+<span class="nc bnc" id="L118" title="All 2 branches missed.">			if (color == null)</span>
+<span class="nc" id="L119">				return CommandExecutionResult.badColor();</span>
 		}
 
-<span class="nc bnc" id="L128" title="All 2 branches missed.">		if (orientation == WOrientation.VERTICAL)</span>
-<span class="nc" id="L129">			return diagram.vlink(name1, x1, y1, name2, type, direction, color, label);</span>
+		final Display label;
+<span class="nc bnc" id="L123" title="All 2 branches missed.">		if (arg.get(&quot;MESSAGE&quot;, 0) == null) {</span>
+<span class="nc" id="L124">			label = Display.NULL;</span>
+		} else {
+<span class="nc" id="L126">			final String message = arg.get(&quot;MESSAGE&quot;, 0);</span>
+<span class="nc" id="L127">			label = Display.getWithNewlines(diagram.getPragma(), message);</span>
+		}
 
-<span class="nc" id="L131">		return diagram.hlink(name1, x1, y1, name2, type, direction, color, label);</span>
+<span class="nc bnc" id="L130" title="All 2 branches missed.">		if (orientation == WOrientation.VERTICAL)</span>
+<span class="nc" id="L131">			return diagram.vlink(name1, x1, y1, name2, type, direction, color, label);</span>
+
+<span class="nc" id="L133">		return diagram.hlink(name1, x1, y1, name2, type, direction, color, label);</span>
 	}
 
 }

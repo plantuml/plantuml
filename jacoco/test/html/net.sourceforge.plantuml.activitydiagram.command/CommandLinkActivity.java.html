@@ -54,7 +54,7 @@ import net.sourceforge.plantuml.decoration.LinkType;
 import net.sourceforge.plantuml.descdiagram.command.CommandLinkElement;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
+import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.plasma.Quark;
 import net.sourceforge.plantuml.regex.FirstTokens;
@@ -252,7 +252,7 @@ public class CommandLinkActivity extends SingleLineCommand2&lt;ActivityDiagram&g
 
 	@Override
 	protected CommandExecutionResult executeArg(ActivityDiagram diagram, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
+			ParserPass currentPass) {
 <span class="fc" id="L256">		final Entity entity1 = getEntity(location, diagram, arg, true);</span>
 
 <span class="pc bpc" id="L258" title="1 of 2 branches missed.">		if (entity1 == null)</span>
@@ -263,196 +263,202 @@ public class CommandLinkActivity extends SingleLineCommand2&lt;ActivityDiagram&g
 
 <span class="pc bpc" id="L264" title="1 of 2 branches missed.">		if (arg.get(&quot;BACKCOLOR&quot;, 0) != null) {</span>
 <span class="nc" id="L265">			String s = arg.get(&quot;BACKCOLOR&quot;, 0);</span>
-<span class="nc" id="L266">			entity1.setSpecificColorTOBEREMOVED(ColorType.BACK, diagram.getSkinParam().getIHtmlColorSet().getColor(s));</span>
+<span class="nc" id="L266">			final HColor backColor = diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s);</span>
+<span class="nc bnc" id="L267" title="All 2 branches missed.">			if (backColor == null)</span>
+<span class="nc" id="L268">				return CommandExecutionResult.badColor();</span>
+<span class="nc" id="L269">			entity1.setSpecificColorTOBEREMOVED(ColorType.BACK, backColor);</span>
 		}
 
-<span class="fc" id="L269">		final Entity entity2 = getEntity(location, diagram, arg, false);</span>
-<span class="pc bpc" id="L270" title="1 of 2 branches missed.">		if (entity2 == null)</span>
-<span class="nc" id="L271">			return CommandExecutionResult.error(&quot;No such activity&quot;);</span>
+<span class="fc" id="L272">		final Entity entity2 = getEntity(location, diagram, arg, false);</span>
+<span class="pc bpc" id="L273" title="1 of 2 branches missed.">		if (entity2 == null)</span>
+<span class="nc" id="L274">			return CommandExecutionResult.error(&quot;No such activity&quot;);</span>
 
-<span class="fc" id="L273">		diagram.setLastEntityConsulted(entity2);</span>
+<span class="fc" id="L276">		diagram.setLastEntityConsulted(entity2);</span>
 
-<span class="pc bpc" id="L275" title="1 of 2 branches missed.">		if (arg.get(&quot;BACKCOLOR2&quot;, 0) != null) {</span>
-<span class="nc" id="L276">			String s = arg.get(&quot;BACKCOLOR2&quot;, 0);</span>
-<span class="nc" id="L277">			entity2.setSpecificColorTOBEREMOVED(ColorType.BACK, diagram.getSkinParam().getIHtmlColorSet().getColor(s));</span>
+<span class="pc bpc" id="L278" title="1 of 2 branches missed.">		if (arg.get(&quot;BACKCOLOR2&quot;, 0) != null) {</span>
+<span class="nc" id="L279">			String s = arg.get(&quot;BACKCOLOR2&quot;, 0);</span>
+<span class="nc" id="L280">			final HColor backColor = diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s);</span>
+<span class="nc bnc" id="L281" title="All 2 branches missed.">			if (backColor == null)</span>
+<span class="nc" id="L282">				return CommandExecutionResult.badColor();</span>
+<span class="nc" id="L283">			entity2.setSpecificColorTOBEREMOVED(ColorType.BACK, backColor);</span>
 		}
-<span class="pc bpc" id="L279" title="1 of 2 branches missed.">		if (arg.get(&quot;STEREOTYPE2&quot;, 0) != null)</span>
-<span class="nc" id="L280">			entity2.setStereotype(Stereotype.build(arg.get(&quot;STEREOTYPE2&quot;, 0)));</span>
+<span class="pc bpc" id="L285" title="1 of 2 branches missed.">		if (arg.get(&quot;STEREOTYPE2&quot;, 0) != null)</span>
+<span class="nc" id="L286">			entity2.setStereotype(Stereotype.build(arg.get(&quot;STEREOTYPE2&quot;, 0)));</span>
 
-<span class="fc" id="L282">		final Display linkLabel = Display.getWithNewlines(diagram.getPragma(), arg.get(&quot;BRACKET&quot;, 0));</span>
+<span class="fc" id="L288">		final Display linkLabel = Display.getWithNewlines(diagram.getPragma(), arg.get(&quot;BRACKET&quot;, 0));</span>
 
-<span class="fc" id="L284">		final String arrowBody1 = CommandLinkClass.notNull(arg.get(&quot;ARROW_BODY1&quot;, 0));</span>
-<span class="fc" id="L285">		final String arrowBody2 = CommandLinkClass.notNull(arg.get(&quot;ARROW_BODY2&quot;, 0));</span>
-<span class="fc" id="L286">		final String arrowDirection = CommandLinkClass.notNull(arg.get(&quot;ARROW_DIRECTION&quot;, 0));</span>
+<span class="fc" id="L290">		final String arrowBody1 = CommandLinkClass.notNull(arg.get(&quot;ARROW_BODY1&quot;, 0));</span>
+<span class="fc" id="L291">		final String arrowBody2 = CommandLinkClass.notNull(arg.get(&quot;ARROW_BODY2&quot;, 0));</span>
+<span class="fc" id="L292">		final String arrowDirection = CommandLinkClass.notNull(arg.get(&quot;ARROW_DIRECTION&quot;, 0));</span>
 
-<span class="fc" id="L288">		final String arrow = StringUtils.manageArrowForCuca(arrowBody1 + arrowDirection + arrowBody2 + &quot;&gt;&quot;);</span>
-<span class="fc" id="L289">		int length = arrow.length() - 1;</span>
-<span class="pc bpc" id="L290" title="1 of 2 branches missed.">		if (arrowDirection.contains(&quot;*&quot;))</span>
-<span class="nc" id="L291">			length = 2;</span>
+<span class="fc" id="L294">		final String arrow = StringUtils.manageArrowForCuca(arrowBody1 + arrowDirection + arrowBody2 + &quot;&gt;&quot;);</span>
+<span class="fc" id="L295">		int length = arrow.length() - 1;</span>
+<span class="pc bpc" id="L296" title="1 of 2 branches missed.">		if (arrowDirection.contains(&quot;*&quot;))</span>
+<span class="nc" id="L297">			length = 2;</span>
 
-<span class="fc" id="L293">		LinkType type = new LinkType(LinkDecor.ARROW, LinkDecor.NONE);</span>
-<span class="pc bpc" id="L294" title="1 of 2 branches missed.">		if ((arrowBody1 + arrowBody2).contains(&quot;.&quot;))</span>
-<span class="nc" id="L295">			type = type.goDotted();</span>
+<span class="fc" id="L299">		LinkType type = new LinkType(LinkDecor.ARROW, LinkDecor.NONE);</span>
+<span class="pc bpc" id="L300" title="1 of 2 branches missed.">		if ((arrowBody1 + arrowBody2).contains(&quot;.&quot;))</span>
+<span class="nc" id="L301">			type = type.goDotted();</span>
 
-<span class="pc bpc" id="L297" title="1 of 2 branches missed.">		final LinkArg linkArg = LinkArg.build(linkLabel, length, diagram.getSkinParam().classAttributeIconSize() &gt; 0);</span>
-<span class="fc" id="L298">		Link link = new Link(location, diagram, diagram.getSkinParam().getCurrentStyleBuilder(), entity1, entity2, type,</span>
+<span class="pc bpc" id="L303" title="1 of 2 branches missed.">		final LinkArg linkArg = LinkArg.build(linkLabel, length, diagram.getSkinParam().classAttributeIconSize() &gt; 0);</span>
+<span class="fc" id="L304">		Link link = new Link(location, diagram, diagram.getSkinParam().getCurrentStyleBuilder(), entity1, entity2, type,</span>
 				linkArg);
-<span class="pc bpc" id="L300" title="1 of 2 branches missed.">		if (arrowDirection.contains(&quot;*&quot;))</span>
-<span class="nc" id="L301">			link.setConstraint(false);</span>
+<span class="pc bpc" id="L306" title="1 of 2 branches missed.">		if (arrowDirection.contains(&quot;*&quot;))</span>
+<span class="nc" id="L307">			link.setConstraint(false);</span>
 
-<span class="fc" id="L303">		final Direction direction = StringUtils.getArrowDirection(arrowBody1 + arrowDirection + arrowBody2 + &quot;&gt;&quot;);</span>
-<span class="pc bpc" id="L304" title="2 of 4 branches missed.">		if (direction == Direction.LEFT || direction == Direction.UP)</span>
-<span class="nc" id="L305">			link = link.getInv();</span>
+<span class="fc" id="L309">		final Direction direction = StringUtils.getArrowDirection(arrowBody1 + arrowDirection + arrowBody2 + &quot;&gt;&quot;);</span>
+<span class="pc bpc" id="L310" title="2 of 4 branches missed.">		if (direction == Direction.LEFT || direction == Direction.UP)</span>
+<span class="nc" id="L311">			link = link.getInv();</span>
 
-<span class="pc bpc" id="L307" title="1 of 2 branches missed.">		if (arg.get(UrlBuilder.URL_KEY, 0) != null) {</span>
-<span class="nc" id="L308">			final UrlBuilder urlBuilder = new UrlBuilder(diagram.getSkinParam().getValue(&quot;topurl&quot;), UrlMode.STRICT);</span>
-<span class="nc" id="L309">			final Url urlLink = urlBuilder.getUrl(arg.get(UrlBuilder.URL_KEY, 0));</span>
-<span class="nc" id="L310">			link.setUrl(urlLink);</span>
+<span class="pc bpc" id="L313" title="1 of 2 branches missed.">		if (arg.get(UrlBuilder.URL_KEY, 0) != null) {</span>
+<span class="nc" id="L314">			final UrlBuilder urlBuilder = new UrlBuilder(diagram.getSkinParam().getValue(&quot;topurl&quot;), UrlMode.STRICT);</span>
+<span class="nc" id="L315">			final Url urlLink = urlBuilder.getUrl(arg.get(UrlBuilder.URL_KEY, 0));</span>
+<span class="nc" id="L316">			link.setUrl(urlLink);</span>
 		}
 
-<span class="fc" id="L313">		link.applyStyle(arg.getLazzy(&quot;ARROW_STYLE&quot;, 0));</span>
-<span class="fc" id="L314">		diagram.addLink(link);</span>
+<span class="fc" id="L319">		link.applyStyle(arg.getLazzy(&quot;ARROW_STYLE&quot;, 0));</span>
+<span class="fc" id="L320">		diagram.addLink(link);</span>
 
-<span class="fc" id="L316">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L322">		return CommandExecutionResult.ok();</span>
 
 	}
 
 	static Entity getEntity(LineLocation location, ActivityDiagram diagram, RegexResult arg, final boolean start) {
-<span class="fc bfc" id="L321" title="All 2 branches covered.">		final String suf = start ? &quot;&quot; : &quot;2&quot;;</span>
+<span class="fc bfc" id="L327" title="All 2 branches covered.">		final String suf = start ? &quot;&quot; : &quot;2&quot;;</span>
 
-<span class="fc" id="L323">		final String openBracket2 = arg.get(&quot;OPENBRACKET&quot; + suf, 0);</span>
-<span class="pc bpc" id="L324" title="1 of 2 branches missed.">		if (openBracket2 != null)</span>
-<span class="nc" id="L325">			return diagram.createInnerActivity(location);</span>
+<span class="fc" id="L329">		final String openBracket2 = arg.get(&quot;OPENBRACKET&quot; + suf, 0);</span>
+<span class="pc bpc" id="L330" title="1 of 2 branches missed.">		if (openBracket2 != null)</span>
+<span class="nc" id="L331">			return diagram.createInnerActivity(location);</span>
 
-<span class="fc bfc" id="L327" title="All 2 branches covered.">		if (arg.get(&quot;STAR&quot; + suf, 0) != null) {</span>
-<span class="fc" id="L328">			final String suppId = arg.get(&quot;STAR&quot; + suf, 1);</span>
-<span class="fc bfc" id="L329" title="All 2 branches covered.">			if (start) {</span>
+<span class="fc bfc" id="L333" title="All 2 branches covered.">		if (arg.get(&quot;STAR&quot; + suf, 0) != null) {</span>
+<span class="fc" id="L334">			final String suppId = arg.get(&quot;STAR&quot; + suf, 1);</span>
+<span class="fc bfc" id="L335" title="All 2 branches covered.">			if (start) {</span>
 //				if (suppId != null)
 //					diagram.getStart().setTop(true);
-<span class="fc" id="L332">				return diagram.getStart(location);</span>
+<span class="fc" id="L338">				return diagram.getStart(location);</span>
 			}
-<span class="fc" id="L334">			return diagram.getEnd(location, suppId);</span>
+<span class="fc" id="L340">			return diagram.getEnd(location, suppId);</span>
 		}
-<span class="fc" id="L336">		String partition = arg.get(&quot;PARTITION&quot; + suf, 0);</span>
-<span class="pc bpc" id="L337" title="1 of 2 branches missed.">		if (partition != null)</span>
-<span class="nc" id="L338">			partition = StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(partition);</span>
+<span class="fc" id="L342">		String partition = arg.get(&quot;PARTITION&quot; + suf, 0);</span>
+<span class="pc bpc" id="L343" title="1 of 2 branches missed.">		if (partition != null)</span>
+<span class="nc" id="L344">			partition = StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(partition);</span>
 
-<span class="fc" id="L340">		final String idShort = arg.get(&quot;CODE&quot; + suf, 0);</span>
-<span class="fc bfc" id="L341" title="All 2 branches covered.">		if (idShort != null) {</span>
-<span class="pc bpc" id="L342" title="1 of 2 branches missed.">			if (partition != null) {</span>
-<span class="nc" id="L343">				final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, diagram.cleanId(partition));</span>
-<span class="nc" id="L344">				diagram.gotoGroup(location, quark, Display.getWithNewlines(quark), GroupType.PACKAGE);</span>
+<span class="fc" id="L346">		final String idShort = arg.get(&quot;CODE&quot; + suf, 0);</span>
+<span class="fc bfc" id="L347" title="All 2 branches covered.">		if (idShort != null) {</span>
+<span class="pc bpc" id="L348" title="1 of 2 branches missed.">			if (partition != null) {</span>
+<span class="nc" id="L349">				final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, diagram.cleanId(partition));</span>
+<span class="nc" id="L350">				diagram.gotoGroup(location, quark, Display.getWithNewlines(quark), GroupType.PACKAGE);</span>
 			}
-<span class="fc" id="L346">			final Quark&lt;Entity&gt; ident = diagram.quarkInContext(true, diagram.cleanId(idShort));</span>
+<span class="fc" id="L352">			final Quark&lt;Entity&gt; ident = diagram.quarkInContext(true, diagram.cleanId(idShort));</span>
 
-<span class="fc" id="L348">			final LeafType type = getTypeIfExisting(diagram, ident);</span>
-<span class="fc" id="L349">			Entity result = ident.getData();</span>
-<span class="fc bfc" id="L350" title="All 2 branches covered.">			if (result == null)</span>
-<span class="fc" id="L351">				result = diagram.reallyCreateLeaf(location, ident,</span>
-<span class="fc" id="L352">						Display.getWithNewlines(diagram.getPragma(), idShort), type, null);</span>
+<span class="fc" id="L354">			final LeafType type = getTypeIfExisting(diagram, ident);</span>
+<span class="fc" id="L355">			Entity result = ident.getData();</span>
+<span class="fc bfc" id="L356" title="All 2 branches covered.">			if (result == null)</span>
+<span class="fc" id="L357">				result = diagram.reallyCreateLeaf(location, ident,</span>
+<span class="fc" id="L358">						Display.getWithNewlines(diagram.getPragma(), idShort), type, null);</span>
 
-<span class="pc bpc" id="L354" title="1 of 2 branches missed.">			if (partition != null)</span>
-<span class="nc" id="L355">				diagram.endGroup();</span>
+<span class="pc bpc" id="L360" title="1 of 2 branches missed.">			if (partition != null)</span>
+<span class="nc" id="L361">				diagram.endGroup();</span>
 
-<span class="fc" id="L357">			return result;</span>
+<span class="fc" id="L363">			return result;</span>
 		}
-<span class="fc" id="L359">		final String bar = arg.get(&quot;BAR&quot; + suf, 0);</span>
-<span class="fc bfc" id="L360" title="All 2 branches covered.">		if (bar != null) {</span>
-<span class="fc" id="L361">			final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, diagram.cleanId(bar));</span>
-<span class="fc" id="L362">			Entity result = quark.getData();</span>
-<span class="fc bfc" id="L363" title="All 2 branches covered.">			if (result == null)</span>
-<span class="fc" id="L364">				result = diagram.reallyCreateLeaf(location, quark, Display.getWithNewlines(diagram.getPragma(), bar),</span>
+<span class="fc" id="L365">		final String bar = arg.get(&quot;BAR&quot; + suf, 0);</span>
+<span class="fc bfc" id="L366" title="All 2 branches covered.">		if (bar != null) {</span>
+<span class="fc" id="L367">			final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, diagram.cleanId(bar));</span>
+<span class="fc" id="L368">			Entity result = quark.getData();</span>
+<span class="fc bfc" id="L369" title="All 2 branches covered.">			if (result == null)</span>
+<span class="fc" id="L370">				result = diagram.reallyCreateLeaf(location, quark, Display.getWithNewlines(diagram.getPragma(), bar),</span>
 						LeafType.SYNCHRO_BAR, null);
-<span class="fc" id="L366">			return result;</span>
+<span class="fc" id="L372">			return result;</span>
 		}
-<span class="fc" id="L368">		final RegexPartialMatch quoted = arg.get(&quot;QUOTED&quot; + suf);</span>
-<span class="fc bfc" id="L369" title="All 2 branches covered.">		if (quoted.get(0) != null) {</span>
-<span class="fc bfc" id="L370" title="All 2 branches covered.">			final String quotedString = quoted.get(1) == null ? quoted.get(0) : quoted.get(1);</span>
-<span class="pc bpc" id="L371" title="1 of 2 branches missed.">			if (partition != null) {</span>
-<span class="nc" id="L372">				final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, diagram.cleanId(partition));</span>
-<span class="nc" id="L373">				diagram.gotoGroup(location, quark, Display.getWithNewlines(diagram.getPragma(), partition),</span>
+<span class="fc" id="L374">		final RegexPartialMatch quoted = arg.get(&quot;QUOTED&quot; + suf);</span>
+<span class="fc bfc" id="L375" title="All 2 branches covered.">		if (quoted.get(0) != null) {</span>
+<span class="fc bfc" id="L376" title="All 2 branches covered.">			final String quotedString = quoted.get(1) == null ? quoted.get(0) : quoted.get(1);</span>
+<span class="pc bpc" id="L377" title="1 of 2 branches missed.">			if (partition != null) {</span>
+<span class="nc" id="L378">				final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, diagram.cleanId(partition));</span>
+<span class="nc" id="L379">				diagram.gotoGroup(location, quark, Display.getWithNewlines(diagram.getPragma(), partition),</span>
 						GroupType.PACKAGE);
 			}
 
-<span class="fc" id="L377">			final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, diagram.cleanId(quotedString));</span>
+<span class="fc" id="L383">			final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, diagram.cleanId(quotedString));</span>
 
-<span class="fc" id="L379">			final LeafType type = getTypeIfExisting(diagram, quark);</span>
-<span class="fc" id="L380">			Entity result = quark.getData();</span>
-<span class="pc bpc" id="L381" title="1 of 2 branches missed.">			if (result == null)</span>
-<span class="fc" id="L382">				result = diagram.reallyCreateLeaf(location, quark,</span>
-<span class="fc" id="L383">						Display.getWithNewlines(diagram.getPragma(), quoted.get(0)), type, null);</span>
-<span class="pc bpc" id="L384" title="1 of 2 branches missed.">			if (partition != null)</span>
-<span class="nc" id="L385">				diagram.endGroup();</span>
+<span class="fc" id="L385">			final LeafType type = getTypeIfExisting(diagram, quark);</span>
+<span class="fc" id="L386">			Entity result = quark.getData();</span>
+<span class="pc bpc" id="L387" title="1 of 2 branches missed.">			if (result == null)</span>
+<span class="fc" id="L388">				result = diagram.reallyCreateLeaf(location, quark,</span>
+<span class="fc" id="L389">						Display.getWithNewlines(diagram.getPragma(), quoted.get(0)), type, null);</span>
+<span class="pc bpc" id="L390" title="1 of 2 branches missed.">			if (partition != null)</span>
+<span class="nc" id="L391">				diagram.endGroup();</span>
 
-<span class="fc" id="L387">			return result;</span>
+<span class="fc" id="L393">			return result;</span>
 		}
-<span class="fc" id="L389">		final String quoteInvisibleString = arg.get(&quot;QUOTED_INVISIBLE&quot; + suf, 0);</span>
-<span class="fc bfc" id="L390" title="All 2 branches covered.">		if (quoteInvisibleString != null) {</span>
-<span class="pc bpc" id="L391" title="1 of 2 branches missed.">			if (partition != null) {</span>
-<span class="nc" id="L392">				final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, diagram.cleanId(partition));</span>
-<span class="nc" id="L393">				diagram.gotoGroup(location, quark, Display.getWithNewlines(quark), GroupType.PACKAGE);</span>
+<span class="fc" id="L395">		final String quoteInvisibleString = arg.get(&quot;QUOTED_INVISIBLE&quot; + suf, 0);</span>
+<span class="fc bfc" id="L396" title="All 2 branches covered.">		if (quoteInvisibleString != null) {</span>
+<span class="pc bpc" id="L397" title="1 of 2 branches missed.">			if (partition != null) {</span>
+<span class="nc" id="L398">				final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, diagram.cleanId(partition));</span>
+<span class="nc" id="L399">				diagram.gotoGroup(location, quark, Display.getWithNewlines(quark), GroupType.PACKAGE);</span>
 			}
-<span class="fc" id="L395">			final Quark&lt;Entity&gt; identInvisible = diagram.quarkInContext(true, diagram.cleanId(quoteInvisibleString));</span>
-<span class="fc" id="L396">			Entity result = identInvisible.getData();</span>
-<span class="pc bpc" id="L397" title="1 of 2 branches missed.">			if (result == null)</span>
-<span class="fc" id="L398">				result = diagram.reallyCreateLeaf(location, identInvisible,</span>
-<span class="fc" id="L399">						Display.getWithNewlines(diagram.getPragma(), identInvisible.getName()), LeafType.ACTIVITY,</span>
+<span class="fc" id="L401">			final Quark&lt;Entity&gt; identInvisible = diagram.quarkInContext(true, diagram.cleanId(quoteInvisibleString));</span>
+<span class="fc" id="L402">			Entity result = identInvisible.getData();</span>
+<span class="pc bpc" id="L403" title="1 of 2 branches missed.">			if (result == null)</span>
+<span class="fc" id="L404">				result = diagram.reallyCreateLeaf(location, identInvisible,</span>
+<span class="fc" id="L405">						Display.getWithNewlines(diagram.getPragma(), identInvisible.getName()), LeafType.ACTIVITY,</span>
 						null);
-<span class="pc bpc" id="L401" title="1 of 2 branches missed.">			if (partition != null)</span>
-<span class="nc" id="L402">				diagram.endGroup();</span>
+<span class="pc bpc" id="L407" title="1 of 2 branches missed.">			if (partition != null)</span>
+<span class="nc" id="L408">				diagram.endGroup();</span>
 
-<span class="fc" id="L404">			return result;</span>
+<span class="fc" id="L410">			return result;</span>
 		}
-<span class="fc" id="L406">		final String first = arg.get(&quot;FIRST&quot; + suf, 0);</span>
-<span class="pc bpc" id="L407" title="1 of 2 branches missed.">		if (first == null)</span>
-<span class="fc" id="L408">			return diagram.getLastEntityConsulted();</span>
+<span class="fc" id="L412">		final String first = arg.get(&quot;FIRST&quot; + suf, 0);</span>
+<span class="pc bpc" id="L413" title="1 of 2 branches missed.">		if (first == null)</span>
+<span class="fc" id="L414">			return diagram.getLastEntityConsulted();</span>
 
-<span class="nc" id="L410">		return null;</span>
+<span class="nc" id="L416">		return null;</span>
 	}
 
 	static Entity ubrexGetEntityForIfOnly(LineLocation location, ActivityDiagram diagram, RegexResult arg) {
 
-<span class="pc bpc" id="L415" title="1 of 2 branches missed.">		if (arg.get(&quot;STAR&quot;, 0) != null)</span>
-<span class="nc" id="L416">			return diagram.getStart(location);</span>
+<span class="pc bpc" id="L421" title="1 of 2 branches missed.">		if (arg.get(&quot;STAR&quot;, 0) != null)</span>
+<span class="nc" id="L422">			return diagram.getStart(location);</span>
 
-<span class="fc" id="L418">		final String idShort = arg.get(&quot;CODE&quot;, 0);</span>
-<span class="pc bpc" id="L419" title="1 of 2 branches missed.">		if (idShort != null) {</span>
-<span class="nc" id="L420">			final Quark&lt;Entity&gt; ident = diagram.quarkInContext(true, diagram.cleanId(idShort));</span>
+<span class="fc" id="L424">		final String idShort = arg.get(&quot;CODE&quot;, 0);</span>
+<span class="pc bpc" id="L425" title="1 of 2 branches missed.">		if (idShort != null) {</span>
+<span class="nc" id="L426">			final Quark&lt;Entity&gt; ident = diagram.quarkInContext(true, diagram.cleanId(idShort));</span>
 
-<span class="nc" id="L422">			final LeafType type = getTypeIfExisting(diagram, ident);</span>
-<span class="nc" id="L423">			Entity result = ident.getData();</span>
-<span class="nc bnc" id="L424" title="All 2 branches missed.">			if (result == null)</span>
-<span class="nc" id="L425">				result = diagram.reallyCreateLeaf(location, ident,</span>
-<span class="nc" id="L426">						Display.getWithNewlines(diagram.getPragma(), idShort), type, null);</span>
+<span class="nc" id="L428">			final LeafType type = getTypeIfExisting(diagram, ident);</span>
+<span class="nc" id="L429">			Entity result = ident.getData();</span>
+<span class="nc bnc" id="L430" title="All 2 branches missed.">			if (result == null)</span>
+<span class="nc" id="L431">				result = diagram.reallyCreateLeaf(location, ident,</span>
+<span class="nc" id="L432">						Display.getWithNewlines(diagram.getPragma(), idShort), type, null);</span>
 
-<span class="nc" id="L428">			return result;</span>
+<span class="nc" id="L434">			return result;</span>
 		}
-<span class="fc" id="L430">		final String bar = arg.get(&quot;BAR&quot;, 0);</span>
-<span class="pc bpc" id="L431" title="1 of 2 branches missed.">		if (bar != null) {</span>
-<span class="nc" id="L432">			final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, diagram.cleanId(bar));</span>
-<span class="nc" id="L433">			Entity result = quark.getData();</span>
-<span class="nc bnc" id="L434" title="All 2 branches missed.">			if (result == null)</span>
-<span class="nc" id="L435">				result = diagram.reallyCreateLeaf(location, quark, Display.getWithNewlines(diagram.getPragma(), bar),</span>
+<span class="fc" id="L436">		final String bar = arg.get(&quot;BAR&quot;, 0);</span>
+<span class="pc bpc" id="L437" title="1 of 2 branches missed.">		if (bar != null) {</span>
+<span class="nc" id="L438">			final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, diagram.cleanId(bar));</span>
+<span class="nc" id="L439">			Entity result = quark.getData();</span>
+<span class="nc bnc" id="L440" title="All 2 branches missed.">			if (result == null)</span>
+<span class="nc" id="L441">				result = diagram.reallyCreateLeaf(location, quark, Display.getWithNewlines(diagram.getPragma(), bar),</span>
 						LeafType.SYNCHRO_BAR, null);
-<span class="nc" id="L437">			return result;</span>
+<span class="nc" id="L443">			return result;</span>
 		}
-<span class="fc" id="L439">		final String quoted1 = arg.get(&quot;QUOTED1&quot;, 0);</span>
-<span class="pc bpc" id="L440" title="1 of 2 branches missed.">		if (quoted1 != null) {</span>
-<span class="nc" id="L441">			final String quoted2 = arg.get(&quot;QUOTED2&quot;, 0);</span>
-<span class="nc bnc" id="L442" title="All 2 branches missed.">			final String quotedString = quoted2 == null ? quoted1 : quoted2;</span>
+<span class="fc" id="L445">		final String quoted1 = arg.get(&quot;QUOTED1&quot;, 0);</span>
+<span class="pc bpc" id="L446" title="1 of 2 branches missed.">		if (quoted1 != null) {</span>
+<span class="nc" id="L447">			final String quoted2 = arg.get(&quot;QUOTED2&quot;, 0);</span>
+<span class="nc bnc" id="L448" title="All 2 branches missed.">			final String quotedString = quoted2 == null ? quoted1 : quoted2;</span>
 
-<span class="nc" id="L444">			final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, diagram.cleanId(quotedString));</span>
+<span class="nc" id="L450">			final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, diagram.cleanId(quotedString));</span>
 
-<span class="nc" id="L446">			final LeafType type = getTypeIfExisting(diagram, quark);</span>
-<span class="nc" id="L447">			Entity result = quark.getData();</span>
-<span class="nc bnc" id="L448" title="All 2 branches missed.">			if (result == null)</span>
-<span class="nc" id="L449">				result = diagram.reallyCreateLeaf(location, quark,</span>
-<span class="nc" id="L450">						Display.getWithNewlines(diagram.getPragma(), quoted1), type, null);</span>
+<span class="nc" id="L452">			final LeafType type = getTypeIfExisting(diagram, quark);</span>
+<span class="nc" id="L453">			Entity result = quark.getData();</span>
+<span class="nc bnc" id="L454" title="All 2 branches missed.">			if (result == null)</span>
+<span class="nc" id="L455">				result = diagram.reallyCreateLeaf(location, quark,</span>
+<span class="nc" id="L456">						Display.getWithNewlines(diagram.getPragma(), quoted1), type, null);</span>
 
-<span class="nc" id="L452">			return result;</span>
+<span class="nc" id="L458">			return result;</span>
 		}
 
-<span class="fc" id="L455">		return diagram.getLastEntityConsulted();</span>
+<span class="fc" id="L461">		return diagram.getLastEntityConsulted();</span>
 	}
 
 	private static LeafType getTypeIfExisting(ActivityDiagram system, Quark&lt;Entity&gt; code) {
@@ -462,7 +468,7 @@ public class CommandLinkActivity extends SingleLineCommand2&lt;ActivityDiagram&g
 //			if (ent.getLeafType() == LeafType.BRANCH)
 //				return LeafType.BRANCH;
 //		}
-<span class="fc" id="L465">		return LeafType.ACTIVITY;</span>
+<span class="fc" id="L471">		return LeafType.ACTIVITY;</span>
 	}
 
 }

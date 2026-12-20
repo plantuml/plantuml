@@ -160,7 +160,7 @@ public class AreaRenderer {
 		try {
 <span class="fc" id="L161">			final String label = formatValue(value);</span>
 <span class="fc" id="L162">			final UFont font = UFontFactory.sansSerif(10).withFontFace(UFontFace.bold());</span>
-<span class="fc" id="L163">			final HColor labelColor = skinParam.getIHtmlColorSet().getColor(&quot;#000000&quot;);</span>
+<span class="fc" id="L163">			final HColor labelColor = skinParam.getIHtmlColorSet().getColorOrNull(&quot;#000000&quot;);</span>
 <span class="fc" id="L164">			final FontConfiguration fontConfig = FontConfiguration.create(font, labelColor, labelColor, null);</span>
 <span class="fc" id="L165">			final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), label)</span>
 <span class="fc" id="L166">					.create(fontConfig, HorizontalAlignment.CENTER, skinParam);</span>

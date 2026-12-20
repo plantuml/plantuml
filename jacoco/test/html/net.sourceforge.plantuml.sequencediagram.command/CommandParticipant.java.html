@@ -43,7 +43,7 @@ import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.klimt.color.ColorType;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
+import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.FontParam;
 import net.sourceforge.plantuml.klimt.font.UFont;
@@ -143,7 +143,7 @@ public abstract class CommandParticipant extends SingleLineCommand2&lt;SequenceD
 
 	@Override
 	final protected CommandExecutionResult executeArg(SequenceDiagram diagram, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
+			ParserPass currentPass) {
 <span class="fc" id="L147">		final String code = arg.get(&quot;CODE&quot;, 0);</span>
 <span class="fc bfc" id="L148" title="All 2 branches covered.">		if (diagram.participantsContainsKey(code)) {</span>
 <span class="fc" id="L149">			diagram.putParticipantInLast(code);</span>
@@ -179,28 +179,33 @@ public abstract class CommandParticipant extends SingleLineCommand2&lt;SequenceD
 <span class="fc" id="L179">			final ISkinParam skinParam = diagram.getSkinParam();</span>
 <span class="fc" id="L180">			final boolean stereotypePositionTop = skinParam.stereotypePositionTop();</span>
 <span class="fc" id="L181">			final UFont font = skinParam.getFont(null, false, FontParam.CIRCLED_CHARACTER);</span>
-<span class="fc" id="L182">			participant.setStereotype(Stereotype.build(stereotype, skinParam.getCircledCharacterRadius(), font,</span>
-<span class="fc" id="L183">					diagram.getSkinParam().getIHtmlColorSet()), stereotypePositionTop);</span>
+<span class="fc" id="L182">			final Stereotype newStereotype = Stereotype.build(stereotype, skinParam.getCircledCharacterRadius(),</span>
+<span class="fc" id="L183">					font, diagram.getSkinParam().getIHtmlColorSet());</span>
+<span class="pc bpc" id="L184" title="1 of 2 branches missed.">			if (newStereotype == null)</span>
+<span class="nc" id="L185">				return CommandExecutionResult.badColor();</span>
+<span class="fc" id="L186">			participant.setStereotype(newStereotype, stereotypePositionTop);</span>
 		}
-<span class="fc" id="L185">		final String s = arg.get(&quot;COLOR&quot;, 0);</span>
-<span class="fc" id="L186">		participant.setSpecificColorTOBEREMOVED(ColorType.BACK,</span>
-<span class="fc bfc" id="L187" title="All 2 branches covered.">				s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColor(s));</span>
+<span class="fc" id="L188">		final String s = arg.get(&quot;COLOR&quot;, 0);</span>
+<span class="fc bfc" id="L189" title="All 2 branches covered.">		final HColor backColor = s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s);</span>
+<span class="fc bfc" id="L190" title="All 4 branches covered.">		if (s != null &amp;&amp; backColor == null)</span>
+<span class="fc" id="L191">			return CommandExecutionResult.badColor();</span>
+<span class="fc" id="L192">		participant.setSpecificColorTOBEREMOVED(ColorType.BACK, backColor);</span>
 
-<span class="fc" id="L189">		final String urlString = arg.get(UrlBuilder.URL_KEY, 0);</span>
-<span class="fc bfc" id="L190" title="All 2 branches covered.">		if (urlString != null) {</span>
-<span class="fc" id="L191">			final UrlBuilder urlBuilder = new UrlBuilder(diagram.getSkinParam().getValue(&quot;topurl&quot;), UrlMode.STRICT);</span>
-<span class="fc" id="L192">			final Url url = urlBuilder.getUrl(urlString);</span>
-<span class="fc" id="L193">			participant.setUrl(url);</span>
-		}
-
-<span class="pc bpc" id="L196" title="1 of 2 branches missed.">		if (create) {</span>
-<span class="nc" id="L197">			final String error = diagram.activate(participant, LifeEventType.CREATE, null);</span>
-<span class="nc bnc" id="L198" title="All 2 branches missed.">			if (error != null)</span>
-<span class="nc" id="L199">				return CommandExecutionResult.error(error);</span>
-
+<span class="fc" id="L194">		final String urlString = arg.get(UrlBuilder.URL_KEY, 0);</span>
+<span class="fc bfc" id="L195" title="All 2 branches covered.">		if (urlString != null) {</span>
+<span class="fc" id="L196">			final UrlBuilder urlBuilder = new UrlBuilder(diagram.getSkinParam().getValue(&quot;topurl&quot;), UrlMode.STRICT);</span>
+<span class="fc" id="L197">			final Url url = urlBuilder.getUrl(urlString);</span>
+<span class="fc" id="L198">			participant.setUrl(url);</span>
 		}
 
-<span class="fc" id="L203">		return CommandExecutionResult.ok();</span>
+<span class="pc bpc" id="L201" title="1 of 2 branches missed.">		if (create) {</span>
+<span class="nc" id="L202">			final String error = diagram.activate(participant, LifeEventType.CREATE, null);</span>
+<span class="nc bnc" id="L203" title="All 2 branches missed.">			if (error != null)</span>
+<span class="nc" id="L204">				return CommandExecutionResult.error(error);</span>
+
+		}
+
+<span class="fc" id="L208">		return CommandExecutionResult.ok();</span>
 	}
 
 }

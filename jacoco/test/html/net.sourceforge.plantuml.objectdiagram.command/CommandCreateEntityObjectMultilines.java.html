@@ -51,7 +51,7 @@ import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.Trim;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
+import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.creole.CreoleMode;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.FontParam;
@@ -136,54 +136,61 @@ public class CommandCreateEntityObjectMultilines extends CommandMultilines2&lt;A
 
 	@Override
 	protected CommandExecutionResult executeNow(AbstractClassOrObjectDiagram diagram, BlocLines lines,
-			ParserPass currentPass) throws NoSuchColorException {
+			ParserPass currentPass) {
 <span class="fc" id="L140">		lines = lines.trim().removeEmptyLines();</span>
 <span class="fc" id="L141">		final RegexResult line0 = getStartingPattern().matcher(lines.getFirst().getTrimmed().getString());</span>
 <span class="fc" id="L142">		final Entity entity = executeArg0(lines.getLocation(), diagram, line0);</span>
 <span class="pc bpc" id="L143" title="1 of 2 branches missed.">		if (entity == null)</span>
 <span class="nc" id="L144">			return CommandExecutionResult.error(&quot;No such entity&quot;);</span>
 
-<span class="fc" id="L146">		lines = lines.subExtract(1, 1);</span>
-<span class="fc bfc" id="L147" title="All 2 branches covered.">		for (StringLocated s : lines) {</span>
-<span class="pc bpc" id="L148" title="2 of 4 branches missed.">			if (TeaVM.a()) assert s.getString().length() &gt; 0;</span>
-<span class="pc bpc" id="L149" title="1 of 2 branches missed.">			if (VisibilityModifier.isVisibilityCharacter(s.getString()))</span>
-<span class="nc" id="L150">				diagram.setVisibilityModifierPresent(true);</span>
+<span class="fc" id="L146">		final String stereotype = line0.get(&quot;STEREO&quot;, 0);</span>
+<span class="pc bpc" id="L147" title="1 of 2 branches missed.">		if (stereotype != null) {</span>
+<span class="nc" id="L148">			final Stereotype newStereotype = Stereotype.build(stereotype,</span>
+<span class="nc" id="L149">					diagram.getSkinParam().getCircledCharacterRadius(),</span>
+<span class="nc" id="L150">					diagram.getSkinParam().getFont(null, false, FontParam.CIRCLED_CHARACTER),</span>
+<span class="nc" id="L151">					diagram.getSkinParam().getIHtmlColorSet());</span>
+<span class="nc bnc" id="L152" title="All 2 branches missed.">			if (newStereotype == null)</span>
+<span class="nc" id="L153">				return CommandExecutionResult.badColor();</span>
+<span class="nc" id="L154">			entity.setStereotype(newStereotype);</span>
+		}
 
-<span class="fc" id="L152">			entity.getBodier().addFieldOrMethod(s.getString());</span>
-<span class="fc" id="L153">		}</span>
-<span class="fc" id="L154">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L157">		final String color = line0.get(&quot;COLOR&quot;, 0);</span>
+<span class="fc bfc" id="L158" title="All 2 branches covered.">		final HColor backColor = color == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(color);</span>
+<span class="pc bpc" id="L159" title="1 of 4 branches missed.">		if (color != null &amp;&amp; backColor == null)</span>
+<span class="fc" id="L160">			return CommandExecutionResult.badColor();</span>
+<span class="fc" id="L161">		entity.setSpecificColorTOBEREMOVED(ColorType.BACK, backColor);</span>
+
+<span class="fc" id="L163">		lines = lines.subExtract(1, 1);</span>
+<span class="fc bfc" id="L164" title="All 2 branches covered.">		for (StringLocated s : lines) {</span>
+<span class="pc bpc" id="L165" title="2 of 4 branches missed.">			if (TeaVM.a()) assert s.getString().length() &gt; 0;</span>
+<span class="pc bpc" id="L166" title="1 of 2 branches missed.">			if (VisibilityModifier.isVisibilityCharacter(s.getString()))</span>
+<span class="nc" id="L167">				diagram.setVisibilityModifierPresent(true);</span>
+
+<span class="fc" id="L169">			entity.getBodier().addFieldOrMethod(s.getString());</span>
+<span class="fc" id="L170">		}</span>
+<span class="fc" id="L171">		return CommandExecutionResult.ok();</span>
 	}
 
-	private Entity executeArg0(LineLocation location, AbstractClassOrObjectDiagram diagram, RegexResult line0)
-			throws NoSuchColorException {
-<span class="fc" id="L159">		final String idShort = diagram.cleanId(line0.getLazzy(&quot;CODE&quot;, 0));</span>
-<span class="fc" id="L160">		final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, idShort);</span>
+	private Entity executeArg0(LineLocation location, AbstractClassOrObjectDiagram diagram, RegexResult line0) {
+<span class="fc" id="L175">		final String idShort = diagram.cleanId(line0.getLazzy(&quot;CODE&quot;, 0));</span>
+<span class="fc" id="L176">		final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, idShort);</span>
 
-<span class="fc" id="L162">		final String displayString = line0.getLazzy(&quot;DISPLAY&quot;, 0);</span>
-<span class="fc" id="L163">		final String stereotype = line0.get(&quot;STEREO&quot;, 0);</span>
+<span class="fc" id="L178">		final String displayString = line0.getLazzy(&quot;DISPLAY&quot;, 0);</span>
 
-<span class="fc" id="L165">		Display display = Display.getWithNewlines(diagram.getPragma(), displayString);</span>
-<span class="pc bpc" id="L166" title="1 of 2 branches missed.">		if (Display.isNull(display))</span>
-<span class="fc" id="L167">			display = Display.getWithNewlines(diagram.getPragma(), quark.getName())</span>
-<span class="fc" id="L168">					.withCreoleMode(CreoleMode.SIMPLE_LINE);</span>
-<span class="fc" id="L169">		Entity entity = quark.getData();</span>
-<span class="pc bpc" id="L170" title="1 of 2 branches missed.">		if (entity == null)</span>
-<span class="fc" id="L171">			entity = diagram.reallyCreateLeaf(location, quark, display, LeafType.OBJECT, null);</span>
+<span class="fc" id="L180">		Display display = Display.getWithNewlines(diagram.getPragma(), displayString);</span>
+<span class="pc bpc" id="L181" title="1 of 2 branches missed.">		if (Display.isNull(display))</span>
+<span class="fc" id="L182">			display = Display.getWithNewlines(diagram.getPragma(), quark.getName())</span>
+<span class="fc" id="L183">					.withCreoleMode(CreoleMode.SIMPLE_LINE);</span>
+<span class="fc" id="L184">		Entity entity = quark.getData();</span>
+<span class="pc bpc" id="L185" title="1 of 2 branches missed.">		if (entity == null)</span>
+<span class="fc" id="L186">			entity = diagram.reallyCreateLeaf(location, quark, display, LeafType.OBJECT, null);</span>
 
-<span class="pc bpc" id="L173" title="1 of 2 branches missed.">		if (stereotype != null)</span>
-<span class="nc" id="L174">			entity.setStereotype(Stereotype.build(stereotype, diagram.getSkinParam().getCircledCharacterRadius(),</span>
-<span class="nc" id="L175">					diagram.getSkinParam().getFont(null, false, FontParam.CIRCLED_CHARACTER),</span>
-<span class="nc" id="L176">					diagram.getSkinParam().getIHtmlColorSet()));</span>
-
-<span class="fc" id="L178">		final String s = line0.get(&quot;COLOR&quot;, 0);</span>
-<span class="fc" id="L179">		entity.setSpecificColorTOBEREMOVED(ColorType.BACK,</span>
-<span class="pc bpc" id="L180" title="1 of 2 branches missed.">				s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColor(s));</span>
-<span class="fc" id="L181">		return entity;</span>
+<span class="fc" id="L188">		return entity;</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L186">		return FIRST_TOKENS;</span>
+<span class="fc" id="L193">		return FIRST_TOKENS;</span>
 	}
 
 }

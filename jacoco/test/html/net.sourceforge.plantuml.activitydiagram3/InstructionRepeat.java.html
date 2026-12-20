@@ -52,7 +52,6 @@ import net.sourceforge.plantuml.activitydiagram3.gtile.GtileBox;
 import net.sourceforge.plantuml.activitydiagram3.gtile.GtileRepeat;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.klimt.color.Colors;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.StringBounder;
 import net.sourceforge.plantuml.klimt.geom.VerticalAlignment;
@@ -73,173 +72,173 @@ public class InstructionRepeat extends AbstractInstruction implements Instructio
 	private Swimlane swimlaneOut;
 	private Swimlane swimlaneBackward;
 	private BoxStyle boxStyle;
-<span class="fc" id="L76">	private boolean killed = false;</span>
+<span class="fc" id="L75">	private boolean killed = false;</span>
 	private final BoxStyle boxStyleIn;
 
-<span class="fc" id="L79">	private Display backward = Display.NULL;</span>
+<span class="fc" id="L78">	private Display backward = Display.NULL;</span>
 
 	private Stereogroup stereogroupLoop;
 	private Stereotype stereotypeBack;
-<span class="fc" id="L83">	private LinkRendering incoming1 = LinkRendering.none();</span>
-<span class="fc" id="L84">	private LinkRendering incoming2 = LinkRendering.none();</span>
-<span class="fc" id="L85">	private List&lt;PositionedNote&gt; backwardNotes = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L86">	private Display test = Display.NULL;</span>
-<span class="fc" id="L87">	private Display yes = Display.NULL;</span>
-<span class="fc" id="L88">	private Display out = Display.NULL;</span>
+<span class="fc" id="L82">	private LinkRendering incoming1 = LinkRendering.none();</span>
+<span class="fc" id="L83">	private LinkRendering incoming2 = LinkRendering.none();</span>
+<span class="fc" id="L84">	private List&lt;PositionedNote&gt; backwardNotes = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L85">	private Display test = Display.NULL;</span>
+<span class="fc" id="L86">	private Display yes = Display.NULL;</span>
+<span class="fc" id="L87">	private Display out = Display.NULL;</span>
 	private final Display startLabel;
-<span class="fc" id="L90">	private boolean testCalled = false;</span>
-<span class="fc" id="L91">	private LinkRendering endRepeatLinkRendering = LinkRendering.none();</span>
+<span class="fc" id="L89">	private boolean testCalled = false;</span>
+<span class="fc" id="L90">	private LinkRendering endRepeatLinkRendering = LinkRendering.none();</span>
 
 	// private final Colors colors;
 	private final StyleBuilder currentStyleBuilder;
 
 	// private Colors colors2;
-<span class="fc" id="L97">	private Stereogroup stereotype2 = Stereogroup.NONE;</span>
+<span class="fc" id="L96">	private Stereogroup stereotype2 = Stereogroup.NONE;</span>
 
 	public boolean containsBreak() {
-<span class="nc" id="L100">		return repeatList.containsBreak();</span>
+<span class="nc" id="L99">		return repeatList.containsBreak();</span>
 	}
 
 	public InstructionRepeat(Swimlanes swimlanes, Instruction parent, LinkRendering nextLinkRenderer,
-<span class="fc" id="L104">			Display startLabel, BoxStyle boxStyleIn, Colors colors, Stereogroup stereogroup) {</span>
-<span class="fc" id="L105">		this.currentStyleBuilder = swimlanes.getCurrentStyleBuilder();</span>
-<span class="fc" id="L106">		this.swimlanes = swimlanes;</span>
-<span class="fc" id="L107">		this.swimlane = swimlanes.getCurrentSwimlane();</span>
-<span class="fc" id="L108">		this.repeatList = new InstructionList(this.swimlane);</span>
-<span class="fc" id="L109">		this.boxStyleIn = boxStyleIn;</span>
-<span class="fc" id="L110">		this.startLabel = startLabel;</span>
-<span class="fc" id="L111">		this.parent = parent;</span>
-<span class="fc" id="L112">		this.nextLinkRenderer = Objects.requireNonNull(nextLinkRenderer);</span>
+<span class="fc" id="L103">			Display startLabel, BoxStyle boxStyleIn, Colors colors, Stereogroup stereogroup) {</span>
+<span class="fc" id="L104">		this.currentStyleBuilder = swimlanes.getCurrentStyleBuilder();</span>
+<span class="fc" id="L105">		this.swimlanes = swimlanes;</span>
+<span class="fc" id="L106">		this.swimlane = swimlanes.getCurrentSwimlane();</span>
+<span class="fc" id="L107">		this.repeatList = new InstructionList(this.swimlane);</span>
+<span class="fc" id="L108">		this.boxStyleIn = boxStyleIn;</span>
+<span class="fc" id="L109">		this.startLabel = startLabel;</span>
+<span class="fc" id="L110">		this.parent = parent;</span>
+<span class="fc" id="L111">		this.nextLinkRenderer = Objects.requireNonNull(nextLinkRenderer);</span>
 		// this.colors = colors;
-<span class="fc" id="L114">		this.stereogroupLoop = stereogroup;</span>
-<span class="fc" id="L115">	}</span>
+<span class="fc" id="L113">		this.stereogroupLoop = stereogroup;</span>
+<span class="fc" id="L114">	}</span>
 
 	private boolean isLastOfTheParent() {
-<span class="pc bpc" id="L118" title="1 of 2 branches missed.">		if (parent instanceof InstructionList)</span>
-<span class="fc bfc" id="L119" title="All 2 branches covered.">			return ((InstructionList) parent).getLast() == this;</span>
+<span class="pc bpc" id="L117" title="1 of 2 branches missed.">		if (parent instanceof InstructionList)</span>
+<span class="fc bfc" id="L118" title="All 2 branches covered.">			return ((InstructionList) parent).getLast() == this;</span>
 
-<span class="nc" id="L121">		return false;</span>
+<span class="nc" id="L120">		return false;</span>
 	}
 
 	public void setBackward(Display label, Swimlane swimlaneBackward, BoxStyle boxStyle, LinkRendering incoming1,
 			LinkRendering incoming2, Stereotype stereotype) {
-<span class="nc" id="L126">		this.backward = label;</span>
-<span class="nc" id="L127">		this.swimlaneBackward = swimlaneBackward;</span>
-<span class="nc" id="L128">		this.boxStyle = boxStyle;</span>
-<span class="nc" id="L129">		this.incoming1 = incoming1;</span>
-<span class="nc" id="L130">		this.incoming2 = incoming2;</span>
-<span class="nc" id="L131">		this.stereotypeBack = stereotype;</span>
-<span class="nc" id="L132">	}</span>
+<span class="nc" id="L125">		this.backward = label;</span>
+<span class="nc" id="L126">		this.swimlaneBackward = swimlaneBackward;</span>
+<span class="nc" id="L127">		this.boxStyle = boxStyle;</span>
+<span class="nc" id="L128">		this.incoming1 = incoming1;</span>
+<span class="nc" id="L129">		this.incoming2 = incoming2;</span>
+<span class="nc" id="L130">		this.stereotypeBack = stereotype;</span>
+<span class="nc" id="L131">	}</span>
 
 	public boolean hasBackward() {
-<span class="nc bnc" id="L135" title="All 2 branches missed.">		return this.backward != Display.NULL;</span>
+<span class="nc bnc" id="L134" title="All 2 branches missed.">		return this.backward != Display.NULL;</span>
 	}
 
 	@Override
 	public CommandExecutionResult add(Instruction ins) {
-<span class="fc" id="L140">		return repeatList.add(ins);</span>
+<span class="fc" id="L139">		return repeatList.add(ins);</span>
 	}
 
 	@Override
 	public Gtile createGtile(ISkinParam skinParam, StringBounder stringBounder) {
 
-<span class="nc" id="L146">		final Gtile tile = repeatList.createGtile(skinParam, stringBounder);</span>
-<span class="nc" id="L147">		final Gtile backward = getGtileBackward(skinParam, stringBounder);</span>
+<span class="nc" id="L145">		final Gtile tile = repeatList.createGtile(skinParam, stringBounder);</span>
+<span class="nc" id="L146">		final Gtile backward = getGtileBackward(skinParam, stringBounder);</span>
 
-<span class="nc" id="L149">		return new GtileRepeat(swimlane, tile, null, test, backward);</span>
+<span class="nc" id="L148">		return new GtileRepeat(swimlane, tile, null, test, backward);</span>
 	}
 
 	private Gtile getGtileBackward(ISkinParam skinParam, StringBounder stringBounder) {
-<span class="nc bnc" id="L153" title="All 2 branches missed.">		if (Display.isNull(backward))</span>
-<span class="nc" id="L154">			return null;</span>
+<span class="nc bnc" id="L152" title="All 2 branches missed.">		if (Display.isNull(backward))</span>
+<span class="nc" id="L153">			return null;</span>
 
-<span class="nc" id="L156">		GtileBox result = GtileBox.create(stringBounder, skinParam, backward, getSwimlaneIn(), boxStyle, null);</span>
+<span class="nc" id="L155">		GtileBox result = GtileBox.create(stringBounder, skinParam, backward, getSwimlaneIn(), boxStyle, null);</span>
 //		if (backwardNotes.size() &gt; 0) {
 //			result = factory.addNote(result, swimlaneOut, backwardNotes);
 //		}
-<span class="nc" id="L160">		return result;</span>
+<span class="nc" id="L159">		return result;</span>
 	}
 
-	public Ftile createFtile(FtileFactory factory) throws NoSuchColorException {
-<span class="fc" id="L164">		final Ftile back = getFtileBackward(factory);</span>
-<span class="fc" id="L165">		Ftile tmp = repeatList.createFtile(factory);</span>
-<span class="fc" id="L166">		tmp = factory.decorateOut(tmp, endRepeatLinkRendering);</span>
-<span class="pc bpc" id="L167" title="3 of 4 branches missed.">		if (this.testCalled == false &amp;&amp; incoming1.isNone())</span>
-<span class="nc" id="L168">			incoming1 = swimlanes.nextLinkRenderer();</span>
-<span class="fc" id="L169">		tmp = factory.repeat(stereogroupLoop, stereotype2, boxStyleIn, swimlane, swimlaneOut, startLabel, tmp, test, yes,</span>
-<span class="fc" id="L170">				out, back, isLastOfTheParent(), incoming1, incoming2, currentStyleBuilder);</span>
-<span class="fc" id="L171">		tmp = FtileUtils.withSwimlaneIn(tmp, swimlane);</span>
-<span class="pc bpc" id="L172" title="1 of 2 branches missed.">		if (killed)</span>
-<span class="nc" id="L173">			return new FtileKilled(tmp);</span>
+	public Ftile createFtile(FtileFactory factory) {
+<span class="fc" id="L163">		final Ftile back = getFtileBackward(factory);</span>
+<span class="fc" id="L164">		Ftile tmp = repeatList.createFtile(factory);</span>
+<span class="fc" id="L165">		tmp = factory.decorateOut(tmp, endRepeatLinkRendering);</span>
+<span class="pc bpc" id="L166" title="3 of 4 branches missed.">		if (this.testCalled == false &amp;&amp; incoming1.isNone())</span>
+<span class="nc" id="L167">			incoming1 = swimlanes.nextLinkRenderer();</span>
+<span class="fc" id="L168">		tmp = factory.repeat(stereogroupLoop, stereotype2, boxStyleIn, swimlane, swimlaneOut, startLabel, tmp, test, yes,</span>
+<span class="fc" id="L169">				out, back, isLastOfTheParent(), incoming1, incoming2, currentStyleBuilder);</span>
+<span class="fc" id="L170">		tmp = FtileUtils.withSwimlaneIn(tmp, swimlane);</span>
+<span class="pc bpc" id="L171" title="1 of 2 branches missed.">		if (killed)</span>
+<span class="nc" id="L172">			return new FtileKilled(tmp);</span>
 
-<span class="fc" id="L175">		return tmp;</span>
+<span class="fc" id="L174">		return tmp;</span>
 	}
 
 	private Ftile getFtileBackward(FtileFactory factory) {
-<span class="pc bpc" id="L179" title="1 of 2 branches missed.">		if (Display.isNull(backward))</span>
-<span class="fc" id="L180">			return null;</span>
+<span class="pc bpc" id="L178" title="1 of 2 branches missed.">		if (Display.isNull(backward))</span>
+<span class="fc" id="L179">			return null;</span>
 
-<span class="nc" id="L182">		Ftile result = factory.activity(backward, swimlaneBackward, boxStyle, Colors.empty(), stereotypeBack, null);</span>
-<span class="nc bnc" id="L183" title="All 2 branches missed.">		if (backwardNotes.size() &gt; 0)</span>
-<span class="nc" id="L184">			result = factory.addNote(result, swimlaneBackward, backwardNotes, VerticalAlignment.CENTER);</span>
+<span class="nc" id="L181">		Ftile result = factory.activity(backward, swimlaneBackward, boxStyle, Colors.empty(), stereotypeBack, null);</span>
+<span class="nc bnc" id="L182" title="All 2 branches missed.">		if (backwardNotes.size() &gt; 0)</span>
+<span class="nc" id="L183">			result = factory.addNote(result, swimlaneBackward, backwardNotes, VerticalAlignment.CENTER);</span>
 
-<span class="nc" id="L186">		return result;</span>
+<span class="nc" id="L185">		return result;</span>
 	}
 
 	public Instruction getParent() {
-<span class="fc" id="L190">		return parent;</span>
+<span class="fc" id="L189">		return parent;</span>
 	}
 
 	public void setTest(Display test, Display yes, Display out, LinkRendering endRepeatLinkRendering,
 			LinkRendering back, Swimlane swimlaneOut, Stereogroup stereotype2) {
-<span class="fc" id="L195">		this.stereotype2 = stereotype2;</span>
-<span class="fc" id="L196">		this.swimlaneOut = swimlaneOut;</span>
-<span class="fc" id="L197">		this.test = Objects.requireNonNull(test);</span>
-<span class="fc" id="L198">		this.yes = Objects.requireNonNull(yes);</span>
-<span class="fc" id="L199">		this.out = Objects.requireNonNull(out);</span>
-<span class="fc" id="L200">		this.endRepeatLinkRendering = endRepeatLinkRendering;</span>
-<span class="pc bpc" id="L201" title="1 of 2 branches missed.">		if (back.isNone() == false)</span>
-<span class="nc" id="L202">			this.incoming1 = back;</span>
-<span class="fc" id="L203">		this.testCalled = true;</span>
-<span class="fc" id="L204">	}</span>
+<span class="fc" id="L194">		this.stereotype2 = stereotype2;</span>
+<span class="fc" id="L195">		this.swimlaneOut = swimlaneOut;</span>
+<span class="fc" id="L196">		this.test = Objects.requireNonNull(test);</span>
+<span class="fc" id="L197">		this.yes = Objects.requireNonNull(yes);</span>
+<span class="fc" id="L198">		this.out = Objects.requireNonNull(out);</span>
+<span class="fc" id="L199">		this.endRepeatLinkRendering = endRepeatLinkRendering;</span>
+<span class="pc bpc" id="L200" title="1 of 2 branches missed.">		if (back.isNone() == false)</span>
+<span class="nc" id="L201">			this.incoming1 = back;</span>
+<span class="fc" id="L202">		this.testCalled = true;</span>
+<span class="fc" id="L203">	}</span>
 
 	final public boolean kill() {
-<span class="nc bnc" id="L207" title="All 2 branches missed.">		if (testCalled) {</span>
-<span class="nc" id="L208">			this.killed = true;</span>
-<span class="nc" id="L209">			return true;</span>
+<span class="nc bnc" id="L206" title="All 2 branches missed.">		if (testCalled) {</span>
+<span class="nc" id="L207">			this.killed = true;</span>
+<span class="nc" id="L208">			return true;</span>
 		}
-<span class="nc" id="L211">		return repeatList.kill();</span>
+<span class="nc" id="L210">		return repeatList.kill();</span>
 	}
 
 	@Override
 	public LinkRendering getInLinkRendering() {
-<span class="fc" id="L216">		return nextLinkRenderer;</span>
+<span class="fc" id="L215">		return nextLinkRenderer;</span>
 	}
 
 	@Override
 	public boolean addNote(Display note, NotePosition position, NoteType type, Colors colors, Swimlane swimlaneNote,
 			Stereotype stereotype) {
-<span class="nc bnc" id="L222" title="All 2 branches missed.">		if (Display.isNull(backward))</span>
-<span class="nc" id="L223">			return repeatList.addNote(note, position, type, colors, swimlaneNote, stereotype);</span>
+<span class="nc bnc" id="L221" title="All 2 branches missed.">		if (Display.isNull(backward))</span>
+<span class="nc" id="L222">			return repeatList.addNote(note, position, type, colors, swimlaneNote, stereotype);</span>
 
-<span class="nc" id="L225">		this.backwardNotes.add(new PositionedNote(note, position, type, swimlaneNote, colors, stereotype));</span>
-<span class="nc" id="L226">		return true;</span>
+<span class="nc" id="L224">		this.backwardNotes.add(new PositionedNote(note, position, type, swimlaneNote, colors, stereotype));</span>
+<span class="nc" id="L225">		return true;</span>
 
 	}
 
 	@Override
 	public Set&lt;Swimlane&gt; getSwimlanes() {
-<span class="nc" id="L232">		return repeatList.getSwimlanes();</span>
+<span class="nc" id="L231">		return repeatList.getSwimlanes();</span>
 	}
 
 	@Override
 	public Swimlane getSwimlaneIn() {
-<span class="nc" id="L237">		return parent.getSwimlaneOut();</span>
+<span class="nc" id="L236">		return parent.getSwimlaneOut();</span>
 	}
 
 	@Override
 	public Swimlane getSwimlaneOut() {
-<span class="nc" id="L242">		return parent.getSwimlaneOut();</span>
+<span class="nc" id="L241">		return parent.getSwimlaneOut();</span>
 	}
 
 }

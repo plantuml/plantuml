@@ -494,43 +494,43 @@ public class SvgNanoParser implements ISvgSpriteParser, GrayLevelRange {
 	}
 
 	private void computeMinMaxGray() {
-<span class="nc bnc" id="L497" title="All 2 branches missed.">		for (String s : getData()) {</span>
-<span class="nc bnc" id="L498" title="All 8 branches missed.">			if (s.contains(&quot;&lt;path &quot;) || s.contains(&quot;&lt;g &quot;) || s.contains(&quot;&lt;circle &quot;) || s.contains(&quot;&lt;ellipse &quot;)) {</span>
-<span class="nc" id="L499">				final String fillString = getFillString(s, null);</span>
-<span class="nc" id="L500">				final String strokeString = extract(DATA_STROKE, s);</span>
+<span class="fc bfc" id="L497" title="All 2 branches covered.">		for (String s : getData()) {</span>
+<span class="pc bpc" id="L498" title="2 of 8 branches missed.">			if (s.contains(&quot;&lt;path &quot;) || s.contains(&quot;&lt;g &quot;) || s.contains(&quot;&lt;circle &quot;) || s.contains(&quot;&lt;ellipse &quot;)) {</span>
+<span class="fc" id="L499">				final String fillString = getFillString(s, null);</span>
+<span class="fc" id="L500">				final String strokeString = extract(DATA_STROKE, s);</span>
 
-<span class="nc" id="L502">				updateMinMax(strokeString);</span>
-<span class="nc" id="L503">				updateMinMax(fillString);</span>
+<span class="fc" id="L502">				updateMinMax(strokeString);</span>
+<span class="fc" id="L503">				updateMinMax(fillString);</span>
 
 			} else {
 				// Nothing
 			}
-<span class="nc" id="L508">		}</span>
-<span class="nc" id="L509">	}</span>
+<span class="fc" id="L508">		}</span>
+<span class="fc" id="L509">	}</span>
 
 	private void updateMinMax(String colorString) {
-<span class="nc bnc" id="L512" title="All 2 branches missed.">		if (colorString != null) {</span>
-<span class="nc" id="L513">			final HColor color = HColorSet.instance().getColorOrWhite(colorString);</span>
-<span class="nc" id="L514">			final int gray = ColorUtils.getGrayScaleColor(color.toColor(ColorMapper.MONOCHROME)).getGreen();</span>
-<span class="nc" id="L515">			minGray = Math.min(minGray, gray);</span>
-<span class="nc" id="L516">			maxGray = Math.max(maxGray, gray);</span>
+<span class="fc bfc" id="L512" title="All 2 branches covered.">		if (colorString != null) {</span>
+<span class="fc" id="L513">			final HColor color = HColorSet.instance().getColorOrWhite(colorString);</span>
+<span class="fc" id="L514">			final int gray = ColorUtils.getGrayScaleColor(color.toColor(ColorMapper.MONOCHROME)).getGreen();</span>
+<span class="fc" id="L515">			minGray = Math.min(minGray, gray);</span>
+<span class="fc" id="L516">			maxGray = Math.max(maxGray, gray);</span>
 		}
-<span class="nc" id="L518">	}</span>
+<span class="fc" id="L518">	}</span>
 
 	@Override
 	public int getMinGrayLevel() {
-<span class="nc bnc" id="L522" title="All 2 branches missed.">		if (maxGray == -1)</span>
-<span class="nc" id="L523">			computeMinMaxGray();</span>
+<span class="fc bfc" id="L522" title="All 2 branches covered.">		if (maxGray == -1)</span>
+<span class="fc" id="L523">			computeMinMaxGray();</span>
 
-<span class="nc" id="L525">		return minGray;</span>
+<span class="fc" id="L525">		return minGray;</span>
 	}
 
 	@Override
 	public int getMaxGrayLevel() {
-<span class="nc bnc" id="L530" title="All 2 branches missed.">		if (maxGray == -1)</span>
+<span class="pc bpc" id="L530" title="1 of 2 branches missed.">		if (maxGray == -1)</span>
 <span class="nc" id="L531">			computeMinMaxGray();</span>
 
-<span class="nc" id="L533">		return maxGray;</span>
+<span class="fc" id="L533">		return maxGray;</span>
 	}
 
 }

@@ -495,7 +495,7 @@ public class BarRenderer {
 		try {
 <span class="fc" id="L496">			final String label = formatValue(value);</span>
 <span class="fc" id="L497">			final UFont font = UFontFactory.sansSerif(10).withFontFace(UFontFace.bold());</span>
-<span class="fc" id="L498">			final HColor labelColor = skinParam.getIHtmlColorSet().getColor(&quot;#000000&quot;);</span>
+<span class="fc" id="L498">			final HColor labelColor = skinParam.getIHtmlColorSet().getColorOrNull(&quot;#000000&quot;);</span>
 <span class="fc" id="L499">			final FontConfiguration fontConfig = FontConfiguration.create(font, labelColor, labelColor, null);</span>
 <span class="fc" id="L500">			final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), label)</span>
 <span class="fc" id="L501">					.create(fontConfig, HorizontalAlignment.CENTER, skinParam);</span>
@@ -517,7 +517,7 @@ public class BarRenderer {
 		try {
 <span class="fc" id="L518">			final String label = formatValue(value);</span>
 <span class="fc" id="L519">			final UFont font = UFontFactory.sansSerif(10).withFontFace(UFontFace.bold());</span>
-<span class="fc" id="L520">			final HColor labelColor = skinParam.getIHtmlColorSet().getColor(&quot;#000000&quot;);</span>
+<span class="fc" id="L520">			final HColor labelColor = skinParam.getIHtmlColorSet().getColorOrNull(&quot;#000000&quot;);</span>
 <span class="fc" id="L521">			final FontConfiguration fontConfig = FontConfiguration.create(font, labelColor, labelColor, null);</span>
 <span class="fc" id="L522">			final TextBlock textBlock = Display.getWithNewlines(skinParam.getPragma(), label)</span>
 <span class="fc" id="L523">					.create(fontConfig, HorizontalAlignment.LEFT, skinParam);</span>

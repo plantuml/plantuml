@@ -43,7 +43,6 @@ import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
@@ -54,63 +53,65 @@ import net.sourceforge.plantuml.utils.LineLocation;
 
 public class CommandMindMapPlus extends SingleLineCommand2&lt;MindMapDiagram&gt; {
 
-<span class="fc" id="L57">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;+&quot;, &quot;-&quot;);</span>
+<span class="fc" id="L56">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;+&quot;, &quot;-&quot;);</span>
 
 	public CommandMindMapPlus() {
-<span class="fc" id="L60">		super(false, getRegexConcat());</span>
-<span class="fc" id="L61">	}</span>
+<span class="fc" id="L59">		super(false, getRegexConcat());</span>
+<span class="fc" id="L60">	}</span>
 
 	static IRegex getRegexConcat() {
-<span class="fc" id="L64">		return RegexConcat.build(CommandMindMapPlus.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L63">		return RegexConcat.build(CommandMindMapPlus.class.getName(), RegexLeaf.start(), //</span>
 				new RegexLeaf(1, &quot;TYPE&quot;, &quot;([+-]+)&quot;), //
 				new RegexOptional(new RegexLeaf(1, &quot;BACKCOLOR&quot;, &quot;\\[(#\\w+)\\]&quot;)), //
 				new RegexLeaf(1, &quot;SHAPE&quot;, &quot;(_)?&quot;), //
-<span class="fc" id="L68">				RegexLeaf.spaceZeroOrMore(), //</span>
-<span class="fc" id="L69">				new RegexLeaf(1, &quot;LABEL&quot;, &quot;(.*)&quot;), RegexLeaf.end());</span>
+<span class="fc" id="L67">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L68">				new RegexLeaf(1, &quot;LABEL&quot;, &quot;(.*)&quot;), RegexLeaf.end());</span>
 	}
 
 	@Override
 	@Explain
 	protected String explainArg(LineLocation location, RegexResult arg) {
-<span class="nc" id="L75">		final String type = arg.get(&quot;TYPE&quot;, 0);</span>
-<span class="nc" id="L76">		final String label = arg.get(&quot;LABEL&quot;, 0);</span>
-<span class="nc" id="L77">		final String stringColor = arg.get(&quot;BACKCOLOR&quot;, 0);</span>
-<span class="nc" id="L78">		final String shape = arg.get(&quot;SHAPE&quot;, 0);</span>
+<span class="nc" id="L74">		final String type = arg.get(&quot;TYPE&quot;, 0);</span>
+<span class="nc" id="L75">		final String label = arg.get(&quot;LABEL&quot;, 0);</span>
+<span class="nc" id="L76">		final String stringColor = arg.get(&quot;BACKCOLOR&quot;, 0);</span>
+<span class="nc" id="L77">		final String shape = arg.get(&quot;SHAPE&quot;, 0);</span>
 		// Depth is the marker count minus one; a '-' anywhere places the node on the left side, otherwise the right
-<span class="nc" id="L80">		final int level = type.length() - 1;</span>
-<span class="nc bnc" id="L81" title="All 2 branches missed.">		final boolean right = type.contains(&quot;-&quot;) == false;</span>
+<span class="nc" id="L79">		final int level = type.length() - 1;</span>
+<span class="nc bnc" id="L80" title="All 2 branches missed.">		final boolean right = type.contains(&quot;-&quot;) == false;</span>
 
-<span class="nc" id="L83">		final StringBuilder sb = new StringBuilder();</span>
-<span class="nc" id="L84">		sb.append(&quot;Adding a mindmap node at depth &quot;).append(level);</span>
-<span class="nc bnc" id="L85" title="All 2 branches missed.">		sb.append(right ? &quot; on the right side&quot; : &quot; on the left side&quot;);</span>
-<span class="nc bnc" id="L86" title="All 4 branches missed.">		if (label != null &amp;&amp; label.isEmpty() == false)</span>
-<span class="nc" id="L87">			sb.append(&quot; labelled \&quot;&quot;).append(label).append(&quot;\&quot;&quot;);</span>
+<span class="nc" id="L82">		final StringBuilder sb = new StringBuilder();</span>
+<span class="nc" id="L83">		sb.append(&quot;Adding a mindmap node at depth &quot;).append(level);</span>
+<span class="nc bnc" id="L84" title="All 2 branches missed.">		sb.append(right ? &quot; on the right side&quot; : &quot; on the left side&quot;);</span>
+<span class="nc bnc" id="L85" title="All 4 branches missed.">		if (label != null &amp;&amp; label.isEmpty() == false)</span>
+<span class="nc" id="L86">			sb.append(&quot; labelled \&quot;&quot;).append(label).append(&quot;\&quot;&quot;);</span>
 		// fromDesc maps '_' to NONE (no box); the default (absent) is a box
-<span class="nc bnc" id="L89" title="All 2 branches missed.">		if (&quot;_&quot;.equals(shape))</span>
-<span class="nc" id="L90">			sb.append(&quot; without a box outline&quot;);</span>
-<span class="nc bnc" id="L91" title="All 2 branches missed.">		if (stringColor != null)</span>
-<span class="nc" id="L92">			sb.append(&quot; with background color &quot;).append(stringColor);</span>
-<span class="nc" id="L93">		return sb.toString();</span>
+<span class="nc bnc" id="L88" title="All 2 branches missed.">		if (&quot;_&quot;.equals(shape))</span>
+<span class="nc" id="L89">			sb.append(&quot; without a box outline&quot;);</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">		if (stringColor != null)</span>
+<span class="nc" id="L91">			sb.append(&quot; with background color &quot;).append(stringColor);</span>
+<span class="nc" id="L92">		return sb.toString();</span>
 	}
 
 	@Override
-	protected CommandExecutionResult executeArg(MindMapDiagram diagram, LineLocation location, RegexResult arg, ParserPass currentPass)
-			throws NoSuchColorException {
-<span class="fc" id="L99">		final String type = arg.get(&quot;TYPE&quot;, 0);</span>
-<span class="fc" id="L100">		final String label = arg.get(&quot;LABEL&quot;, 0);</span>
-<span class="fc" id="L101">		final String stringColor = arg.get(&quot;BACKCOLOR&quot;, 0);</span>
-<span class="fc" id="L102">		HColor backColor = null;</span>
-<span class="fc bfc" id="L103" title="All 2 branches covered.">		if (stringColor != null) {</span>
-<span class="fc" id="L104">			backColor = diagram.getSkinParam().getIHtmlColorSet().getColor(stringColor);</span>
+	protected CommandExecutionResult executeArg(MindMapDiagram diagram, LineLocation location, RegexResult arg,
+			ParserPass currentPass) {
+<span class="fc" id="L98">		final String type = arg.get(&quot;TYPE&quot;, 0);</span>
+<span class="fc" id="L99">		final String label = arg.get(&quot;LABEL&quot;, 0);</span>
+<span class="fc" id="L100">		final String stringColor = arg.get(&quot;BACKCOLOR&quot;, 0);</span>
+<span class="fc" id="L101">		HColor backColor = null;</span>
+<span class="fc bfc" id="L102" title="All 2 branches covered.">		if (stringColor != null) {</span>
+<span class="fc" id="L103">			backColor = diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(stringColor);</span>
+<span class="pc bpc" id="L104" title="1 of 2 branches missed.">			if (backColor == null)</span>
+<span class="nc" id="L105">				return CommandExecutionResult.badColor();</span>
 		}
-<span class="fc bfc" id="L106" title="All 2 branches covered.">		final boolean direction = type.contains(&quot;-&quot;) ? false : true;</span>
-<span class="fc" id="L107">		return diagram.addIdea(backColor, type.length() - 1, Display.getWithNewlines(diagram.getPragma(), label),</span>
-<span class="fc" id="L108">				IdeaShape.fromDesc(arg.get(&quot;SHAPE&quot;, 0)), direction);</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">		final boolean direction = type.contains(&quot;-&quot;) ? false : true;</span>
+<span class="fc" id="L108">		return diagram.addIdea(backColor, type.length() - 1, Display.getWithNewlines(diagram.getPragma(), label),</span>
+<span class="fc" id="L109">				IdeaShape.fromDesc(arg.get(&quot;SHAPE&quot;, 0)), direction);</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L113">		return FIRST_TOKENS;</span>
+<span class="fc" id="L114">		return FIRST_TOKENS;</span>
 	}
 
 }

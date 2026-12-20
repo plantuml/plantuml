@@ -45,7 +45,6 @@ import net.sourceforge.plantuml.annotation.Explain;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.UBrexSingleLineCommand2;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.regex.FirstTokens;
 import net.sourceforge.plantuml.regex.RegexResult;
 import net.sourceforge.plantuml.utils.LineLocation;
@@ -53,34 +52,34 @@ import net.sourceforge.plantuml.utils.LineLocation;
 public class CommandCrashAny extends UBrexSingleLineCommand2&lt;CrashDiagram&gt; {
 
 	public CommandCrashAny() {
-<span class="fc" id="L56">		super(getRegexConcat());</span>
-<span class="fc" id="L57">	}</span>
+<span class="fc" id="L55">		super(getRegexConcat());</span>
+<span class="fc" id="L56">	}</span>
 
 	static UnicodeBracketedExpression getRegexConcat() {
-<span class="fc" id="L60">		return new UBrexZeroOrMore(new UBrexLeaf(&quot;〴.&quot;));</span>
+<span class="fc" id="L59">		return new UBrexZeroOrMore(new UBrexLeaf(&quot;〴.&quot;));</span>
 	}
 	
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L65">		return FirstTokens.ANYTHING;</span>
+<span class="fc" id="L64">		return FirstTokens.ANYTHING;</span>
 	}
 
 	@Override
 	@Explain
 	protected String explainArg(LineLocation location, RegexResult arg) {
-<span class="nc" id="L71">		return null;</span>
+<span class="nc" id="L70">		return null;</span>
 	}
 
 	@Override
 	protected CommandExecutionResult executeArg(CrashDiagram diagram, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
+			ParserPass currentPass) {
 
-<span class="fc" id="L78">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L77">		return CommandExecutionResult.ok();</span>
 	}
 	
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensSlow() {
-<span class="fc" id="L83">		return FirstTokens.ANYTHING;</span>
+<span class="fc" id="L82">		return FirstTokens.ANYTHING;</span>
 	}
 
 

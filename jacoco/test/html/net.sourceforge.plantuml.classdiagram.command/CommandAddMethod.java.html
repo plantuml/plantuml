@@ -45,7 +45,6 @@ import net.sourceforge.plantuml.classdiagram.ClassDiagram;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.plasma.Quark;
 import net.sourceforge.plantuml.regex.FirstTokens;
@@ -59,22 +58,22 @@ import net.sourceforge.plantuml.utils.LineLocation;
 public class CommandAddMethod extends SingleLineCommand2&lt;ClassDiagram&gt; {
 
 	public CommandAddMethod() {
-<span class="fc" id="L62">		super(getRegexConcat());</span>
-<span class="fc" id="L63">	}</span>
+<span class="fc" id="L61">		super(getRegexConcat());</span>
+<span class="fc" id="L62">	}</span>
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L67">		return FirstTokens.ANYTHING;</span>
+<span class="fc" id="L66">		return FirstTokens.ANYTHING;</span>
 	}
 
 	static IRegex getRegexConcat() {
-<span class="fc" id="L71">		return RegexConcat.build(CommandAddMethod.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L70">		return RegexConcat.build(CommandAddMethod.class.getName(), RegexLeaf.start(), //</span>
 				new RegexLeaf(1, &quot;NAME&quot;, &quot;([%pLN_.]+|[%g][^%g]+[%g])&quot;), //
-<span class="fc" id="L73">				RegexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L72">				RegexLeaf.spaceOneOrMore(), //</span>
 				new RegexLeaf(&quot;:&quot;), //
-<span class="fc" id="L75">				RegexLeaf.spaceOneOrMore(), //</span>
+<span class="fc" id="L74">				RegexLeaf.spaceOneOrMore(), //</span>
 				new RegexLeaf(1, &quot;DATA&quot;, &quot;(.*)&quot;), //
-<span class="fc" id="L77">				RegexLeaf.end()); //</span>
+<span class="fc" id="L76">				RegexLeaf.end()); //</span>
 	}
 
 	@Override
@@ -84,26 +83,26 @@ public class CommandAddMethod extends SingleLineCommand2&lt;ClassDiagram&gt; {
 		// it as a class if it does not exist yet. Whether it is a field or a
 		// method is deduced later by the bodier, mostly from the presence of
 		// parentheses.
-<span class="nc" id="L87">		final String name = StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(arg.get(&quot;NAME&quot;, 0));</span>
-<span class="nc" id="L88">		return &quot;Adding the field or method \&quot;&quot; + arg.get(&quot;DATA&quot;, 0) + &quot;\&quot; to '&quot; + name</span>
+<span class="nc" id="L86">		final String name = StringUtils.eventuallyRemoveStartingAndEndingDoubleQuote(arg.get(&quot;NAME&quot;, 0));</span>
+<span class="nc" id="L87">		return &quot;Adding the field or method \&quot;&quot; + arg.get(&quot;DATA&quot;, 0) + &quot;\&quot; to '&quot; + name</span>
 				+ &quot;' (created as a class if it does not exist yet)&quot;;
 	}
 
 	@Override
 	protected CommandExecutionResult executeArg(ClassDiagram diagram, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
-<span class="nc" id="L95">		final String idShort = arg.get(&quot;NAME&quot;, 0);</span>
-<span class="nc" id="L96">		final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, diagram.cleanId(idShort));</span>
-<span class="nc" id="L97">		Entity entity = quark.getData();</span>
-<span class="nc bnc" id="L98" title="All 2 branches missed.">		if (entity == null)</span>
-<span class="nc" id="L99">			entity = diagram.reallyCreateLeaf(location, quark, Display.getWithNewlines(quark), LeafType.CLASS, null);</span>
+			ParserPass currentPass) {
+<span class="nc" id="L94">		final String idShort = arg.get(&quot;NAME&quot;, 0);</span>
+<span class="nc" id="L95">		final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, diagram.cleanId(idShort));</span>
+<span class="nc" id="L96">		Entity entity = quark.getData();</span>
+<span class="nc bnc" id="L97" title="All 2 branches missed.">		if (entity == null)</span>
+<span class="nc" id="L98">			entity = diagram.reallyCreateLeaf(location, quark, Display.getWithNewlines(quark), LeafType.CLASS, null);</span>
 
-<span class="nc" id="L101">		final String field = arg.get(&quot;DATA&quot;, 0);</span>
-<span class="nc bnc" id="L102" title="All 4 branches missed.">		if (field.length() &gt; 0 &amp;&amp; VisibilityModifier.isVisibilityCharacter(field))</span>
-<span class="nc" id="L103">			diagram.setVisibilityModifierPresent(true);</span>
+<span class="nc" id="L100">		final String field = arg.get(&quot;DATA&quot;, 0);</span>
+<span class="nc bnc" id="L101" title="All 4 branches missed.">		if (field.length() &gt; 0 &amp;&amp; VisibilityModifier.isVisibilityCharacter(field))</span>
+<span class="nc" id="L102">			diagram.setVisibilityModifierPresent(true);</span>
 
-<span class="nc" id="L105">		entity.getBodier().addFieldOrMethod(field);</span>
-<span class="nc" id="L106">		return CommandExecutionResult.ok();</span>
+<span class="nc" id="L104">		entity.getBodier().addFieldOrMethod(field);</span>
+<span class="nc" id="L105">		return CommandExecutionResult.ok();</span>
 	}
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

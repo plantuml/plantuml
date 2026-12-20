@@ -41,7 +41,6 @@ import net.sourceforge.plantuml.annotation.Explain;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.regex.FirstTokens;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
@@ -58,96 +57,96 @@ import net.sourceforge.plantuml.utils.LineLocation;
 public class CommandConstraint extends SingleLineCommand2&lt;TimingDiagram&gt; {
 
 	public CommandConstraint() {
-<span class="fc" id="L61">		super(getRegexConcat());</span>
-<span class="fc" id="L62">	}</span>
+<span class="fc" id="L60">		super(getRegexConcat());</span>
+<span class="fc" id="L61">	}</span>
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L66">		return FirstTokens.ANYTHING;</span>
+<span class="fc" id="L65">		return FirstTokens.ANYTHING;</span>
 	}
 
 	private static IRegex getRegexConcat() {
-<span class="fc" id="L70">		return RegexConcat.build(CommandConstraint.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L69">		return RegexConcat.build(CommandConstraint.class.getName(), RegexLeaf.start(), //</span>
 				new RegexLeaf(2, &quot;PART1&quot;, &quot;(&quot; + CommandTimeMessage.PLAYER_CODE + &quot;)?&quot;), //
-<span class="fc" id="L72">				TimeTickBuilder.expressionAtWithArobase(&quot;TIME1&quot;), //</span>
-<span class="fc" id="L73">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L71">				TimeTickBuilder.expressionAtWithArobase(&quot;TIME1&quot;), //</span>
+<span class="fc" id="L72">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexLeaf(&quot;\\&lt;&quot;), //
 				new RegexLeaf(1, &quot;(-+)&quot;), //
-<span class="fc" id="L76">				new RegexLeaf(1, &quot;ARROW_STYLE1&quot;, CommandArrow.getColorOrStylePattern()), //</span>
+<span class="fc" id="L75">				new RegexLeaf(1, &quot;ARROW_STYLE1&quot;, CommandArrow.getColorOrStylePattern()), //</span>
 				new RegexLeaf(1, &quot;(-*)&quot;), //
 				new RegexLeaf(&quot;\\&gt;&quot;), //
-<span class="fc" id="L79">				RegexLeaf.spaceZeroOrMore(), //</span>
-<span class="fc" id="L80">				TimeTickBuilder.expressionAtWithArobase(&quot;TIME2&quot;), //</span>
-<span class="fc" id="L81">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L78">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L79">				TimeTickBuilder.expressionAtWithArobase(&quot;TIME2&quot;), //</span>
+<span class="fc" id="L80">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexOptional( //
 						new RegexConcat( //
 								new RegexLeaf(&quot;:&quot;), //
-<span class="fc" id="L85">								RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L84">								RegexLeaf.spaceZeroOrMore(), //</span>
 								new RegexLeaf(1, &quot;MESSAGE&quot;, &quot;(.*)&quot;) //
 						)), //
-<span class="fc" id="L88">				RegexLeaf.spaceZeroOrMore(), RegexLeaf.end());</span>
+<span class="fc" id="L87">				RegexLeaf.spaceZeroOrMore(), RegexLeaf.end());</span>
 	}
 
 	@Override
 	@Explain
 	protected String explainArg(LineLocation location, RegexResult arg) {
-<span class="nc" id="L94">		final String part1 = arg.get(&quot;PART1&quot;, 0);</span>
+<span class="nc" id="L93">		final String part1 = arg.get(&quot;PART1&quot;, 0);</span>
 		// TIME1/TIME2 are resolved by parseTimeTick against clock/diagram state; describe them lexically only
-<span class="nc" id="L96">		final String time1 = TimeTickBuilder.describeTime(&quot;TIME1&quot;, arg);</span>
-<span class="nc" id="L97">		final String time2 = TimeTickBuilder.describeTime(&quot;TIME2&quot;, arg);</span>
+<span class="nc" id="L95">		final String time1 = TimeTickBuilder.describeTime(&quot;TIME1&quot;, arg);</span>
+<span class="nc" id="L96">		final String time2 = TimeTickBuilder.describeTime(&quot;TIME2&quot;, arg);</span>
 		// executeArg reads the style with the ARROW_STYLE prefix (matching the ARROW_STYLE1 group)
-<span class="nc" id="L99">		final String style = arg.getLazzy(&quot;ARROW_STYLE&quot;, 0);</span>
-<span class="nc" id="L100">		final String message = arg.get(&quot;MESSAGE&quot;, 0);</span>
+<span class="nc" id="L98">		final String style = arg.getLazzy(&quot;ARROW_STYLE&quot;, 0);</span>
+<span class="nc" id="L99">		final String message = arg.get(&quot;MESSAGE&quot;, 0);</span>
 
-<span class="nc" id="L102">		final StringBuilder sb = new StringBuilder();</span>
-<span class="nc" id="L103">		sb.append(&quot;Drawing a timing constraint from &quot;).append(time1).append(&quot; to &quot;).append(time2);</span>
-<span class="nc bnc" id="L104" title="All 2 branches missed.">		if (part1 != null)</span>
-<span class="nc" id="L105">			sb.append(&quot; on player '&quot;).append(part1).append(&quot;'&quot;);</span>
+<span class="nc" id="L101">		final StringBuilder sb = new StringBuilder();</span>
+<span class="nc" id="L102">		sb.append(&quot;Drawing a timing constraint from &quot;).append(time1).append(&quot; to &quot;).append(time2);</span>
+<span class="nc bnc" id="L103" title="All 2 branches missed.">		if (part1 != null)</span>
+<span class="nc" id="L104">			sb.append(&quot; on player '&quot;).append(part1).append(&quot;'&quot;);</span>
 		// When no participant is given, executeArg uses the current player
-<span class="nc bnc" id="L107" title="All 2 branches missed.">		if (style != null)</span>
-<span class="nc" id="L108">			sb.append(&quot; with arrow style &quot;).append(style);</span>
-<span class="nc bnc" id="L109" title="All 4 branches missed.">		if (message != null &amp;&amp; message.isEmpty() == false)</span>
-<span class="nc" id="L110">			sb.append(&quot; labelled \&quot;&quot;).append(message).append(&quot;\&quot;&quot;);</span>
+<span class="nc bnc" id="L106" title="All 2 branches missed.">		if (style != null)</span>
+<span class="nc" id="L107">			sb.append(&quot; with arrow style &quot;).append(style);</span>
+<span class="nc bnc" id="L108" title="All 4 branches missed.">		if (message != null &amp;&amp; message.isEmpty() == false)</span>
+<span class="nc" id="L109">			sb.append(&quot; labelled \&quot;&quot;).append(message).append(&quot;\&quot;&quot;);</span>
 		// executeArg fails when the player or either time label cannot be resolved
-<span class="nc" id="L112">		return sb.toString();</span>
+<span class="nc" id="L111">		return sb.toString();</span>
 	}
 
 	@Override
 	final protected CommandExecutionResult executeArg(TimingDiagram diagram, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
-<span class="fc" id="L118">		final String part1 = arg.get(&quot;PART1&quot;, 0);</span>
+			ParserPass currentPass) {
+<span class="fc" id="L117">		final String part1 = arg.get(&quot;PART1&quot;, 0);</span>
 		final Player player1;
-<span class="fc bfc" id="L120" title="All 2 branches covered.">		if (part1 == null) {</span>
-<span class="fc" id="L121">			player1 = diagram.getLastPlayer();</span>
-<span class="pc bpc" id="L122" title="1 of 2 branches missed.">			if (player1 == null)</span>
-<span class="nc" id="L123">				return CommandExecutionResult.error(&quot;You have to provide a participant&quot;);</span>
+<span class="fc bfc" id="L119" title="All 2 branches covered.">		if (part1 == null) {</span>
+<span class="fc" id="L120">			player1 = diagram.getLastPlayer();</span>
+<span class="pc bpc" id="L121" title="1 of 2 branches missed.">			if (player1 == null)</span>
+<span class="nc" id="L122">				return CommandExecutionResult.error(&quot;You have to provide a participant&quot;);</span>
 
 		} else {
-<span class="fc" id="L126">			player1 = diagram.getPlayer(part1);</span>
-<span class="pc bpc" id="L127" title="1 of 2 branches missed.">			if (player1 == null)</span>
-<span class="nc" id="L128">				return CommandExecutionResult.error(&quot;No such participant &quot; + part1);</span>
+<span class="fc" id="L125">			player1 = diagram.getPlayer(part1);</span>
+<span class="pc bpc" id="L126" title="1 of 2 branches missed.">			if (player1 == null)</span>
+<span class="nc" id="L127">				return CommandExecutionResult.error(&quot;No such participant &quot; + part1);</span>
 
 		}
-<span class="fc" id="L131">		final String constraintError = player1.cannotCreateConstraint();</span>
-<span class="fc bfc" id="L132" title="All 2 branches covered.">		if (constraintError != null)</span>
-<span class="fc" id="L133">			return CommandExecutionResult.error(constraintError);</span>
+<span class="fc" id="L130">		final String constraintError = player1.cannotCreateConstraint();</span>
+<span class="fc bfc" id="L131" title="All 2 branches covered.">		if (constraintError != null)</span>
+<span class="fc" id="L132">			return CommandExecutionResult.error(constraintError);</span>
 
-<span class="fc" id="L135">		final TimeTick tick1 = TimeTickBuilder.parseTimeTick(&quot;TIME1&quot;, arg, diagram);</span>
-<span class="fc bfc" id="L136" title="All 2 branches covered.">		if (tick1 == null)</span>
-<span class="fc" id="L137">			return CommandExecutionResult.error(TimeTickBuilder.unknownTime(&quot;TIME1&quot;, arg));</span>
+<span class="fc" id="L134">		final TimeTick tick1 = TimeTickBuilder.parseTimeTick(&quot;TIME1&quot;, arg, diagram);</span>
+<span class="fc bfc" id="L135" title="All 2 branches covered.">		if (tick1 == null)</span>
+<span class="fc" id="L136">			return CommandExecutionResult.error(TimeTickBuilder.unknownTime(&quot;TIME1&quot;, arg));</span>
 
-<span class="fc" id="L139">		final TimeTick restore = diagram.getNow();</span>
-<span class="fc" id="L140">		diagram.updateNow(tick1);</span>
-<span class="fc" id="L141">		final TimeTick tick2 = TimeTickBuilder.parseTimeTick(&quot;TIME2&quot;, arg, diagram);</span>
-<span class="fc" id="L142">		diagram.updateNow(restore);</span>
-<span class="fc bfc" id="L143" title="All 2 branches covered.">		if (tick2 == null)</span>
-<span class="fc" id="L144">			return CommandExecutionResult.error(TimeTickBuilder.unknownTime(&quot;TIME2&quot;, arg));</span>
+<span class="fc" id="L138">		final TimeTick restore = diagram.getNow();</span>
+<span class="fc" id="L139">		diagram.updateNow(tick1);</span>
+<span class="fc" id="L140">		final TimeTick tick2 = TimeTickBuilder.parseTimeTick(&quot;TIME2&quot;, arg, diagram);</span>
+<span class="fc" id="L141">		diagram.updateNow(restore);</span>
+<span class="fc bfc" id="L142" title="All 2 branches covered.">		if (tick2 == null)</span>
+<span class="fc" id="L143">			return CommandExecutionResult.error(TimeTickBuilder.unknownTime(&quot;TIME2&quot;, arg));</span>
 
-<span class="fc" id="L146">		ArrowConfiguration config = ArrowConfiguration.withDirectionBoth();</span>
-<span class="fc" id="L147">		config = CommandArrow.applyStyle(arg.getLazzy(&quot;ARROW_STYLE&quot;, 0), config);</span>
+<span class="fc" id="L145">		ArrowConfiguration config = ArrowConfiguration.withDirectionBoth();</span>
+<span class="fc" id="L146">		config = CommandArrow.applyStyle(arg.getLazzy(&quot;ARROW_STYLE&quot;, 0), config);</span>
 
-<span class="fc" id="L149">		player1.createConstraint(tick1, tick2, arg.get(&quot;MESSAGE&quot;, 0), config);</span>
-<span class="fc" id="L150">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L148">		player1.createConstraint(tick1, tick2, arg.get(&quot;MESSAGE&quot;, 0), config);</span>
+<span class="fc" id="L149">		return CommandExecutionResult.ok();</span>
 	}
 
 }

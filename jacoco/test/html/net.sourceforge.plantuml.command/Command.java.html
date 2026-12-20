@@ -38,17 +38,16 @@ package net.sourceforge.plantuml.command;
 import java.util.Collection;
 
 import net.sourceforge.plantuml.core.Diagram;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.regex.FirstTokens;
 import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.utils.BlocLines;
 
-<span class="pc bpc" id="L46" title="1 of 2 branches missed.">public interface Command&lt;D extends Diagram&gt; {</span>
+<span class="pc bpc" id="L45" title="1 of 2 branches missed.">public interface Command&lt;D extends Diagram&gt; {</span>
 
-	CommandExecutionResult execute(D diagram, BlocLines lines, ParserPass currentPass) throws NoSuchColorException;
+	CommandExecutionResult execute(D diagram, BlocLines lines, ParserPass currentPass);
 
 	default String explain(BlocLines lines) {
-<span class="nc" id="L51">		return null;</span>
+<span class="nc" id="L50">		return null;</span>
 	}
 
 	CommandControl isValid(BlocLines lines);
@@ -56,7 +55,7 @@ import net.sourceforge.plantuml.utils.BlocLines;
 	boolean isEligibleFor(ParserPass pass);
 
 	default boolean isCommandForbidden(BlocLines lines) {
-<span class="fc" id="L59">		return false;</span>
+<span class="fc" id="L58">		return false;</span>
 	}
 
 	/**
@@ -93,9 +92,9 @@ import net.sourceforge.plantuml.utils.BlocLines;
 	 * TeaVM).
 	 */
 	default Collection&lt;String&gt; mandatoryFirstTokens() {
-<span class="pc bpc" id="L96" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
-<span class="pc bpc" id="L97" title="2 of 4 branches missed.">			assert FirstTokens.same(mandatoryFirstTokensFast(), mandatoryFirstTokensSlow());</span>
-<span class="fc" id="L98">		return mandatoryFirstTokensFast();</span>
+<span class="pc bpc" id="L95" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
+<span class="pc bpc" id="L96" title="2 of 4 branches missed.">			assert FirstTokens.same(mandatoryFirstTokensFast(), mandatoryFirstTokensSlow());</span>
+<span class="fc" id="L97">		return mandatoryFirstTokensFast();</span>
 	}
 
 }

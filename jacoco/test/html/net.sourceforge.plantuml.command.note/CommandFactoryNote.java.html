@@ -53,7 +53,7 @@ import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.command.Trim;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
+import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.plasma.Quark;
 import net.sourceforge.plantuml.regex.IRegex;
@@ -129,7 +129,7 @@ public final class CommandFactoryNote implements SingleMultiFactoryCommand&lt;Ab
 
 			@Override
 			protected CommandExecutionResult executeArg(final AbstractEntityDiagram diagram, LineLocation location,
-					RegexResult arg, ParserPass currentPass) throws NoSuchColorException {
+					RegexResult arg, ParserPass currentPass) {
 <span class="fc" id="L133">				final Display display = Display.getWithNewlines(diagram.getPragma(), arg.get(&quot;DISPLAY&quot;, 0));</span>
 <span class="fc" id="L134">				return executeInternal(location, diagram, arg, display);</span>
 			}
@@ -166,7 +166,7 @@ public final class CommandFactoryNote implements SingleMultiFactoryCommand&lt;Ab
 
 			@Override
 			protected CommandExecutionResult executeNow(final AbstractEntityDiagram diagram, BlocLines lines,
-					ParserPass currentPass) throws NoSuchColorException {
+					ParserPass currentPass) {
 				// StringUtils.trim(lines, false);
 <span class="fc" id="L171">				final RegexResult line0 = getStartingPattern().matcher(lines.getFirst().getTrimmed().getString());</span>
 <span class="fc" id="L172">				lines = lines.subExtract(1, 1).expandsNewline(false);</span>
@@ -202,7 +202,7 @@ public final class CommandFactoryNote implements SingleMultiFactoryCommand&lt;Ab
 	}
 
 	private CommandExecutionResult executeInternal(LineLocation location, AbstractEntityDiagram diagram,
-			RegexResult arg, Display display) throws NoSuchColorException {
+			RegexResult arg, Display display) {
 <span class="fc" id="L206">		final String idShort = arg.get(&quot;CODE&quot;, 0);</span>
 <span class="fc" id="L207">		final Quark&lt;Entity&gt; quark = diagram.quarkInContext(false, diagram.cleanId(idShort));</span>
 
@@ -213,17 +213,19 @@ public final class CommandFactoryNote implements SingleMultiFactoryCommand&lt;Ab
 
 <span class="pc bpc" id="L214" title="2 of 4 branches missed.">		if (TeaVM.a()) assert entity != null;</span>
 <span class="fc" id="L215">		final String s = arg.get(&quot;COLOR&quot;, 0);</span>
-<span class="fc" id="L216">		entity.setSpecificColorTOBEREMOVED(ColorType.BACK,</span>
-<span class="pc bpc" id="L217" title="1 of 2 branches missed.">				s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColor(s));</span>
-<span class="fc" id="L218">		final String stereotypeString = arg.get(&quot;STEREO&quot;, 0);</span>
-<span class="fc" id="L219">		Stereotype stereotype = null;</span>
-<span class="pc bpc" id="L220" title="1 of 2 branches missed.">		if (stereotypeString != null) {</span>
-<span class="nc" id="L221">			stereotype = Stereotype.build(stereotypeString);</span>
-<span class="nc" id="L222">			entity.setStereotype(stereotype);</span>
+<span class="pc bpc" id="L216" title="1 of 2 branches missed.">		final HColor backColor = s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s);</span>
+<span class="pc bpc" id="L217" title="3 of 4 branches missed.">		if (s != null &amp;&amp; backColor == null)</span>
+<span class="nc" id="L218">			return CommandExecutionResult.badColor();</span>
+<span class="fc" id="L219">		entity.setSpecificColorTOBEREMOVED(ColorType.BACK, backColor);</span>
+<span class="fc" id="L220">		final String stereotypeString = arg.get(&quot;STEREO&quot;, 0);</span>
+<span class="fc" id="L221">		Stereotype stereotype = null;</span>
+<span class="pc bpc" id="L222" title="1 of 2 branches missed.">		if (stereotypeString != null) {</span>
+<span class="nc" id="L223">			stereotype = Stereotype.build(stereotypeString);</span>
+<span class="nc" id="L224">			entity.setStereotype(stereotype);</span>
 		}
 
-<span class="fc" id="L225">		CommandCreateClassMultilines.addTags(entity, arg.get(&quot;TAGS&quot;, 0));</span>
-<span class="fc" id="L226">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L227">		CommandCreateClassMultilines.addTags(entity, arg.get(&quot;TAGS&quot;, 0));</span>
+<span class="fc" id="L228">		return CommandExecutionResult.ok();</span>
 	}
 
 }

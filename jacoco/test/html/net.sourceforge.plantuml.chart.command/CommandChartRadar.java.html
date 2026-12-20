@@ -43,7 +43,7 @@ import net.sourceforge.plantuml.chart.ChartSeries;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
+import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
 import net.sourceforge.plantuml.regex.RegexLeaf;
@@ -95,7 +95,7 @@ public class CommandChartRadar extends SingleLineCommand2&lt;ChartDiagram&gt; {
 
 	@Override
 	protected CommandExecutionResult executeArg(ChartDiagram diagram, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
+			ParserPass currentPass) {
 <span class="fc" id="L99">		final String stereo = arg.get(&quot;STEREO&quot;, 0);</span>
 <span class="fc" id="L100">		final String name = ChartSeriesName.get(arg);</span>
 <span class="fc" id="L101">		final String colorStr = arg.get(&quot;COLOR&quot;, 0);</span>
@@ -110,20 +110,24 @@ public class CommandChartRadar extends SingleLineCommand2&lt;ChartDiagram&gt; {
 <span class="fc" id="L110">		data.applyTo(series);</span>
 <span class="pc bpc" id="L111" title="1 of 2 branches missed.">		if (stereo != null)</span>
 <span class="nc" id="L112">			series.setStereotype(Stereotype.build(stereo));</span>
-<span class="fc bfc" id="L113" title="All 2 branches covered.">		if (colorStr != null)</span>
-<span class="fc" id="L114">			series.setColor(diagram.getSkinParam().getIHtmlColorSet().getColor(&quot;#&quot; + colorStr));</span>
-<span class="fc bfc" id="L115" title="All 2 branches covered.">		if (arg.get(&quot;LABELS&quot;, 0) != null)</span>
-<span class="fc" id="L116">			series.setShowLabels(true);</span>
+<span class="fc bfc" id="L113" title="All 2 branches covered.">		if (colorStr != null) {</span>
+<span class="fc" id="L114">			final HColor color = diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(&quot;#&quot; + colorStr);</span>
+<span class="pc bpc" id="L115" title="1 of 2 branches missed.">			if (color == null)</span>
+<span class="nc" id="L116">				return CommandExecutionResult.badColor();</span>
+<span class="fc" id="L117">			series.setColor(color);</span>
+		}
+<span class="fc bfc" id="L119" title="All 2 branches covered.">		if (arg.get(&quot;LABELS&quot;, 0) != null)</span>
+<span class="fc" id="L120">			series.setShowLabels(true);</span>
 
 		// Written without data, the radar takes its values from the list items that follow it
-<span class="fc bfc" id="L119" title="All 2 branches covered.">		if (rawData == null)</span>
-<span class="fc" id="L120">			return diagram.openSeries(series);</span>
-<span class="fc" id="L121">		return diagram.addSeries(series);</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">		if (rawData == null)</span>
+<span class="fc" id="L124">			return diagram.openSeries(series);</span>
+<span class="fc" id="L125">		return diagram.addSeries(series);</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L126">		return FIRST_TOKENS;</span>
+<span class="fc" id="L130">		return FIRST_TOKENS;</span>
 	}
 
 }

@@ -57,7 +57,7 @@ import net.sourceforge.plantuml.decoration.LinkDecor;
 import net.sourceforge.plantuml.decoration.LinkType;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
+import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.plasma.Quark;
 import net.sourceforge.plantuml.regex.IRegex;
@@ -126,7 +126,7 @@ import net.sourceforge.plantuml.utils.Position;
 
 			@Override
 			public final CommandExecutionResult executeNow(final ActivityDiagram diagram, BlocLines lines,
-					ParserPass currentPass) throws NoSuchColorException {
+					ParserPass currentPass) {
 				// StringUtils.trim(lines, true);
 <span class="nc" id="L131">				final RegexResult arg = getStartingPattern().matcher(lines.getFirst().getTrimmed().getString());</span>
 <span class="nc" id="L132">				lines = lines.subExtract(1, 1).expandsNewline(false);</span>
@@ -172,7 +172,7 @@ import net.sourceforge.plantuml.utils.Position;
 
 			@Override
 			protected CommandExecutionResult executeArg(final ActivityDiagram diagram, LineLocation location,
-					RegexResult arg, ParserPass currentPass) throws NoSuchColorException {
+					RegexResult arg, ParserPass currentPass) {
 <span class="nc" id="L176">				final String tmp = diagram.getUniqueSequence(&quot;GN&quot;);</span>
 <span class="nc" id="L177">				final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, diagram.cleanId(tmp));</span>
 
@@ -202,40 +202,42 @@ import net.sourceforge.plantuml.utils.Position;
 	}
 
 	private CommandExecutionResult executeInternal(LineLocation location, ActivityDiagram diagram, RegexResult arg,
-			Entity note) throws NoSuchColorException {
+			Entity note) {
 
 <span class="nc" id="L207">		final String s = arg.get(&quot;COLOR&quot;, 0);</span>
-<span class="nc" id="L208">		note.setSpecificColorTOBEREMOVED(ColorType.BACK,</span>
-<span class="nc bnc" id="L209" title="All 2 branches missed.">				s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColor(s));</span>
+<span class="nc bnc" id="L208" title="All 2 branches missed.">		final HColor backColor = s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s);</span>
+<span class="nc bnc" id="L209" title="All 4 branches missed.">		if (s != null &amp;&amp; backColor == null)</span>
+<span class="nc" id="L210">			return CommandExecutionResult.badColor();</span>
+<span class="nc" id="L211">		note.setSpecificColorTOBEREMOVED(ColorType.BACK, backColor);</span>
 
-<span class="nc" id="L211">		Entity activity = diagram.getLastEntityConsulted();</span>
-<span class="nc bnc" id="L212" title="All 2 branches missed.">		if (activity == null)</span>
-<span class="nc" id="L213">			activity = diagram.getStart(location);</span>
+<span class="nc" id="L213">		Entity activity = diagram.getLastEntityConsulted();</span>
+<span class="nc bnc" id="L214" title="All 2 branches missed.">		if (activity == null)</span>
+<span class="nc" id="L215">			activity = diagram.getStart(location);</span>
 
 		final Link link;
 
-<span class="nc" id="L217">		final Position position = Position.valueOf(StringUtils.goUpperCase(arg.get(&quot;POSITION&quot;, 0)))</span>
-<span class="nc" id="L218">				.withRankdir(diagram.getSkinParam().getRankdir());</span>
+<span class="nc" id="L219">		final Position position = Position.valueOf(StringUtils.goUpperCase(arg.get(&quot;POSITION&quot;, 0)))</span>
+<span class="nc" id="L220">				.withRankdir(diagram.getSkinParam().getRankdir());</span>
 
-<span class="nc" id="L220">		final LinkType type = new LinkType(LinkDecor.NONE, LinkDecor.NONE).goDashed();</span>
+<span class="nc" id="L222">		final LinkType type = new LinkType(LinkDecor.NONE, LinkDecor.NONE).goDashed();</span>
 
-<span class="nc bnc" id="L222" title="All 2 branches missed.">		if (position == Position.RIGHT)</span>
-<span class="nc" id="L223">			link = new Link(location, diagram, diagram.getSkinParam().getCurrentStyleBuilder(), activity, note, type,</span>
-<span class="nc" id="L224">					LinkArg.noDisplay(1));</span>
-<span class="nc bnc" id="L225" title="All 2 branches missed.">		else if (position == Position.LEFT)</span>
-<span class="nc" id="L226">			link = new Link(location, diagram, diagram.getSkinParam().getCurrentStyleBuilder(), note, activity, type,</span>
-<span class="nc" id="L227">					LinkArg.noDisplay(1));</span>
-<span class="nc bnc" id="L228" title="All 2 branches missed.">		else if (position == Position.BOTTOM)</span>
-<span class="nc" id="L229">			link = new Link(location, diagram, diagram.getSkinParam().getCurrentStyleBuilder(), activity, note, type,</span>
-<span class="nc" id="L230">					LinkArg.noDisplay(2));</span>
-<span class="nc bnc" id="L231" title="All 2 branches missed.">		else if (position == Position.TOP)</span>
-<span class="nc" id="L232">			link = new Link(location, diagram, diagram.getSkinParam().getCurrentStyleBuilder(), note, activity, type,</span>
-<span class="nc" id="L233">					LinkArg.noDisplay(2));</span>
+<span class="nc bnc" id="L224" title="All 2 branches missed.">		if (position == Position.RIGHT)</span>
+<span class="nc" id="L225">			link = new Link(location, diagram, diagram.getSkinParam().getCurrentStyleBuilder(), activity, note, type,</span>
+<span class="nc" id="L226">					LinkArg.noDisplay(1));</span>
+<span class="nc bnc" id="L227" title="All 2 branches missed.">		else if (position == Position.LEFT)</span>
+<span class="nc" id="L228">			link = new Link(location, diagram, diagram.getSkinParam().getCurrentStyleBuilder(), note, activity, type,</span>
+<span class="nc" id="L229">					LinkArg.noDisplay(1));</span>
+<span class="nc bnc" id="L230" title="All 2 branches missed.">		else if (position == Position.BOTTOM)</span>
+<span class="nc" id="L231">			link = new Link(location, diagram, diagram.getSkinParam().getCurrentStyleBuilder(), activity, note, type,</span>
+<span class="nc" id="L232">					LinkArg.noDisplay(2));</span>
+<span class="nc bnc" id="L233" title="All 2 branches missed.">		else if (position == Position.TOP)</span>
+<span class="nc" id="L234">			link = new Link(location, diagram, diagram.getSkinParam().getCurrentStyleBuilder(), note, activity, type,</span>
+<span class="nc" id="L235">					LinkArg.noDisplay(2));</span>
 		else
-<span class="nc" id="L235">			throw new IllegalArgumentException();</span>
+<span class="nc" id="L237">			throw new IllegalArgumentException();</span>
 
-<span class="nc" id="L237">		diagram.addLink(link);</span>
-<span class="nc" id="L238">		return CommandExecutionResult.ok();</span>
+<span class="nc" id="L239">		diagram.addLink(link);</span>
+<span class="nc" id="L240">		return CommandExecutionResult.ok();</span>
 	}
 
 }

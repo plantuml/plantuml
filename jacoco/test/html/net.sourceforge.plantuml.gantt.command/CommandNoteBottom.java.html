@@ -46,7 +46,6 @@ import net.sourceforge.plantuml.command.MultilinesStrategy;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.Trim;
 import net.sourceforge.plantuml.gantt.GanttDiagram;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.Pattern2;
@@ -60,69 +59,68 @@ import net.sourceforge.plantuml.utils.BlocLines;
 
 public class CommandNoteBottom extends CommandMultilines2&lt;GanttDiagram&gt; {
 
-<span class="fc" id="L63">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;note&quot;, &quot;notebottom&quot;);</span>
+<span class="fc" id="L62">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;note&quot;, &quot;notebottom&quot;);</span>
 
-<span class="fc" id="L65">	private final static Lazy&lt;Pattern2&gt; END = new Lazy&lt;&gt;(() -&gt; Pattern2.cmpile(&quot;^end[%s]*note$&quot;));</span>
+<span class="fc" id="L64">	private final static Lazy&lt;Pattern2&gt; END = new Lazy&lt;&gt;(() -&gt; Pattern2.cmpile(&quot;^end[%s]*note$&quot;));</span>
 
 	public CommandNoteBottom() {
-<span class="fc" id="L68">		super(getRegexConcat(), MultilinesStrategy.REMOVE_STARTING_QUOTE, Trim.BOTH, END);</span>
-<span class="fc" id="L69">	}</span>
+<span class="fc" id="L67">		super(getRegexConcat(), MultilinesStrategy.REMOVE_STARTING_QUOTE, Trim.BOTH, END);</span>
+<span class="fc" id="L68">	}</span>
 
 	static IRegex getRegexConcat() {
-<span class="fc" id="L72">		return RegexConcat.build(CommandNoteBottom.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L71">		return RegexConcat.build(CommandNoteBottom.class.getName(), RegexLeaf.start(), //</span>
 				new RegexLeaf(1, &quot;TYPE&quot;, &quot;(note)&quot;), //
-<span class="fc" id="L74">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L73">				RegexLeaf.spaceZeroOrMore(), //</span>
 				new RegexLeaf(1, &quot;POSITION&quot;, &quot;(bottom)&quot;), //
-<span class="fc" id="L76">				RegexLeaf.spaceZeroOrMore(), //</span>
-<span class="fc" id="L77">				new RegexLeaf(4, &quot;TAGS&quot;, Stereotag.pattern() + &quot;?&quot;), //</span>
-<span class="fc" id="L78">				StereotypePattern.optional(&quot;STEREO&quot;), //</span>
-<span class="fc" id="L79">				RegexLeaf.end());</span>
+<span class="fc" id="L75">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L76">				new RegexLeaf(4, &quot;TAGS&quot;, Stereotag.pattern() + &quot;?&quot;), //</span>
+<span class="fc" id="L77">				StereotypePattern.optional(&quot;STEREO&quot;), //</span>
+<span class="fc" id="L78">				RegexLeaf.end());</span>
 	}
 
 	@Override
 	@Explain
 	protected String explainNow(BlocLines lines) {
-<span class="nc" id="L85">		final RegexResult line0 = getStartingPattern().matcher(lines.getFirst().getTrimmed().getString());</span>
-<span class="nc bnc" id="L86" title="All 2 branches missed.">		if (line0 == null)</span>
-<span class="nc" id="L87">			return &quot;Adding a note&quot;;</span>
+<span class="nc" id="L84">		final RegexResult line0 = getStartingPattern().matcher(lines.getFirst().getTrimmed().getString());</span>
+<span class="nc bnc" id="L85" title="All 2 branches missed.">		if (line0 == null)</span>
+<span class="nc" id="L86">			return &quot;Adding a note&quot;;</span>
 
-<span class="nc" id="L89">		final String stereotype = line0.get(&quot;STEREO&quot;, 0);</span>
+<span class="nc" id="L88">		final String stereotype = line0.get(&quot;STEREO&quot;, 0);</span>
 		// The TAGS group is parsed but never read by executeNow
-<span class="nc" id="L91">		final String tags = line0.get(&quot;TAGS&quot;, 0);</span>
-<span class="nc bnc" id="L92" title="All 2 branches missed.">		final int bodyLines = lines.size() &gt; 2 ? lines.size() - 2 : 0;</span>
+<span class="nc" id="L90">		final String tags = line0.get(&quot;TAGS&quot;, 0);</span>
+<span class="nc bnc" id="L91" title="All 2 branches missed.">		final int bodyLines = lines.size() &gt; 2 ? lines.size() - 2 : 0;</span>
 
-<span class="nc" id="L94">		final StringBuilder sb = new StringBuilder();</span>
-<span class="nc" id="L95">		sb.append(&quot;Adding a note at the bottom of the gantt with &quot;).append(bodyLines).append(&quot; lines of text&quot;);</span>
-<span class="nc bnc" id="L96" title="All 2 branches missed.">		if (stereotype != null)</span>
-<span class="nc" id="L97">			sb.append(&quot; stereotyped &quot;).append(stereotype);</span>
-<span class="nc bnc" id="L98" title="All 4 branches missed.">		if (tags != null &amp;&amp; tags.isEmpty() == false)</span>
-<span class="nc" id="L99">			sb.append(&quot; tagged &quot;).append(tags).append(&quot; (currently ignored)&quot;);</span>
+<span class="nc" id="L93">		final StringBuilder sb = new StringBuilder();</span>
+<span class="nc" id="L94">		sb.append(&quot;Adding a note at the bottom of the gantt with &quot;).append(bodyLines).append(&quot; lines of text&quot;);</span>
+<span class="nc bnc" id="L95" title="All 2 branches missed.">		if (stereotype != null)</span>
+<span class="nc" id="L96">			sb.append(&quot; stereotyped &quot;).append(stereotype);</span>
+<span class="nc bnc" id="L97" title="All 4 branches missed.">		if (tags != null &amp;&amp; tags.isEmpty() == false)</span>
+<span class="nc" id="L98">			sb.append(&quot; tagged &quot;).append(tags).append(&quot; (currently ignored)&quot;);</span>
 		// executeNow fails (&quot;No note defined&quot;) when the body is empty
-<span class="nc" id="L101">		return sb.toString();</span>
+<span class="nc" id="L100">		return sb.toString();</span>
 	}
 
 	@Override
-	protected CommandExecutionResult executeNow(GanttDiagram diagram, BlocLines lines, ParserPass currentPass)
-			throws NoSuchColorException {
-<span class="fc" id="L107">		final RegexResult line0 = getStartingPattern().matcher(lines.getFirst().getTrimmed().getString());</span>
-<span class="fc" id="L108">		lines = lines.subExtract(1, 1);</span>
-<span class="fc" id="L109">		lines = lines.removeEmptyColumns();</span>
-<span class="fc" id="L110">		final Display strings = lines.toDisplay();</span>
-<span class="pc bpc" id="L111" title="1 of 2 branches missed.">		if (strings.size() == 0)</span>
-<span class="nc" id="L112">			return CommandExecutionResult.error(&quot;No note defined&quot;);</span>
+	protected CommandExecutionResult executeNow(GanttDiagram diagram, BlocLines lines, ParserPass currentPass) {
+<span class="fc" id="L105">		final RegexResult line0 = getStartingPattern().matcher(lines.getFirst().getTrimmed().getString());</span>
+<span class="fc" id="L106">		lines = lines.subExtract(1, 1);</span>
+<span class="fc" id="L107">		lines = lines.removeEmptyColumns();</span>
+<span class="fc" id="L108">		final Display strings = lines.toDisplay();</span>
+<span class="pc bpc" id="L109" title="1 of 2 branches missed.">		if (strings.size() == 0)</span>
+<span class="nc" id="L110">			return CommandExecutionResult.error(&quot;No note defined&quot;);</span>
 
-<span class="fc" id="L114">		final String stereotypeString = line0.get(&quot;STEREO&quot;, 0);</span>
-<span class="fc" id="L115">		Stereotype stereotype = null;</span>
-<span class="pc bpc" id="L116" title="1 of 2 branches missed.">		if (stereotypeString != null)</span>
-<span class="nc" id="L117">			stereotype = Stereotype.build(stereotypeString);</span>
+<span class="fc" id="L112">		final String stereotypeString = line0.get(&quot;STEREO&quot;, 0);</span>
+<span class="fc" id="L113">		Stereotype stereotype = null;</span>
+<span class="pc bpc" id="L114" title="1 of 2 branches missed.">		if (stereotypeString != null)</span>
+<span class="nc" id="L115">			stereotype = Stereotype.build(stereotypeString);</span>
 
-<span class="fc" id="L119">		return diagram.addNote(strings, stereotype);</span>
+<span class="fc" id="L117">		return diagram.addNote(strings, stereotype);</span>
 
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L125">		return FIRST_TOKENS;</span>
+<span class="fc" id="L123">		return FIRST_TOKENS;</span>
 	}
 
 }

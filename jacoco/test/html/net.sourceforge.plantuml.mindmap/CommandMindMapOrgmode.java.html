@@ -43,7 +43,6 @@ import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
@@ -54,70 +53,73 @@ import net.sourceforge.plantuml.utils.LineLocation;
 
 public class CommandMindMapOrgmode extends SingleLineCommand2&lt;MindMapDiagram&gt; {
 
-<span class="fc" id="L57">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;#&quot;, &quot;*&quot;);</span>
+<span class="fc" id="L56">	private static final Collection&lt;String&gt; FIRST_TOKENS = Arrays.asList(&quot;#&quot;, &quot;*&quot;);</span>
 
 	public CommandMindMapOrgmode() {
-<span class="fc" id="L60">		super(false, getRegexConcat());</span>
-<span class="fc" id="L61">	}</span>
+<span class="fc" id="L59">		super(false, getRegexConcat());</span>
+<span class="fc" id="L60">	}</span>
 
 	static IRegex getRegexConcat() {
-<span class="fc" id="L64">		return RegexConcat.build(CommandMindMapOrgmode.class.getName(), RegexLeaf.start(), //</span>
+<span class="fc" id="L63">		return RegexConcat.build(CommandMindMapOrgmode.class.getName(), RegexLeaf.start(), //</span>
 				new RegexLeaf(1, &quot;TYPE&quot;, &quot;([%s]*[*#]+)&quot;), //
 				new RegexOptional(new RegexLeaf(1, &quot;BACKCOLOR&quot;, &quot;\\[(#\\w+)\\]&quot;)), //
 				new RegexLeaf(1, &quot;SHAPE&quot;, &quot;(_)?&quot;), //
-<span class="fc" id="L68">				RegexLeaf.spaceZeroOrMore(), //</span>
-<span class="fc" id="L69">				new RegexLeaf(1, &quot;LABEL&quot;, &quot;(.*)&quot;), RegexLeaf.end());</span>
+<span class="fc" id="L67">				RegexLeaf.spaceZeroOrMore(), //</span>
+<span class="fc" id="L68">				new RegexLeaf(1, &quot;LABEL&quot;, &quot;(.*)&quot;), RegexLeaf.end());</span>
 	}
 
 	@Override
 	@Explain
 	protected String explainArg(LineLocation location, RegexResult arg) {
-<span class="nc" id="L75">		final String type = arg.get(&quot;TYPE&quot;, 0);</span>
-<span class="nc" id="L76">		final String label = arg.get(&quot;LABEL&quot;, 0);</span>
-<span class="nc" id="L77">		final String stringColor = arg.get(&quot;BACKCOLOR&quot;, 0);</span>
-<span class="nc" id="L78">		final String shape = arg.get(&quot;SHAPE&quot;, 0);</span>
+<span class="nc" id="L74">		final String type = arg.get(&quot;TYPE&quot;, 0);</span>
+<span class="nc" id="L75">		final String label = arg.get(&quot;LABEL&quot;, 0);</span>
+<span class="nc" id="L76">		final String stringColor = arg.get(&quot;BACKCOLOR&quot;, 0);</span>
+<span class="nc" id="L77">		final String shape = arg.get(&quot;SHAPE&quot;, 0);</span>
 		// The actual depth is computed by getSmartLevel against org-mode state; report the raw marker count instead
-<span class="nc" id="L80">		final int markers = countMarkers(type);</span>
+<span class="nc" id="L79">		final int markers = countMarkers(type);</span>
 
-<span class="nc" id="L82">		final StringBuilder sb = new StringBuilder();</span>
-<span class="nc" id="L83">		sb.append(&quot;Adding a mindmap node at depth &quot;).append(markers);</span>
-<span class="nc bnc" id="L84" title="All 4 branches missed.">		if (label != null &amp;&amp; label.isEmpty() == false)</span>
-<span class="nc" id="L85">			sb.append(&quot; labelled \&quot;&quot;).append(label).append(&quot;\&quot;&quot;);</span>
+<span class="nc" id="L81">		final StringBuilder sb = new StringBuilder();</span>
+<span class="nc" id="L82">		sb.append(&quot;Adding a mindmap node at depth &quot;).append(markers);</span>
+<span class="nc bnc" id="L83" title="All 4 branches missed.">		if (label != null &amp;&amp; label.isEmpty() == false)</span>
+<span class="nc" id="L84">			sb.append(&quot; labelled \&quot;&quot;).append(label).append(&quot;\&quot;&quot;);</span>
 		// fromDesc maps '_' to NONE (no box); the default (absent) is a box
-<span class="nc bnc" id="L87" title="All 2 branches missed.">		if (&quot;_&quot;.equals(shape))</span>
-<span class="nc" id="L88">			sb.append(&quot; without a box outline&quot;);</span>
-<span class="nc bnc" id="L89" title="All 2 branches missed.">		if (stringColor != null)</span>
-<span class="nc" id="L90">			sb.append(&quot; with background color &quot;).append(stringColor);</span>
-<span class="nc" id="L91">		return sb.toString();</span>
+<span class="nc bnc" id="L86" title="All 2 branches missed.">		if (&quot;_&quot;.equals(shape))</span>
+<span class="nc" id="L87">			sb.append(&quot; without a box outline&quot;);</span>
+<span class="nc bnc" id="L88" title="All 2 branches missed.">		if (stringColor != null)</span>
+<span class="nc" id="L89">			sb.append(&quot; with background color &quot;).append(stringColor);</span>
+<span class="nc" id="L90">		return sb.toString();</span>
 	}
 
 	private static int countMarkers(String type) {
-<span class="nc" id="L95">		int count = 0;</span>
-<span class="nc bnc" id="L96" title="All 2 branches missed.">		for (int i = 0; i &lt; type.length(); i++) {</span>
-<span class="nc" id="L97">			final char c = type.charAt(i);</span>
-<span class="nc bnc" id="L98" title="All 4 branches missed.">			if (c == '*' || c == '#')</span>
-<span class="nc" id="L99">				count++;</span>
+<span class="nc" id="L94">		int count = 0;</span>
+<span class="nc bnc" id="L95" title="All 2 branches missed.">		for (int i = 0; i &lt; type.length(); i++) {</span>
+<span class="nc" id="L96">			final char c = type.charAt(i);</span>
+<span class="nc bnc" id="L97" title="All 4 branches missed.">			if (c == '*' || c == '#')</span>
+<span class="nc" id="L98">				count++;</span>
 		}
-<span class="nc" id="L101">		return count;</span>
+<span class="nc" id="L100">		return count;</span>
 	}
 
 	@Override
-	protected CommandExecutionResult executeArg(MindMapDiagram diagram, LineLocation location, RegexResult arg, ParserPass currentPass)
-			throws NoSuchColorException {
-<span class="fc" id="L107">		final String type = arg.get(&quot;TYPE&quot;, 0);</span>
-<span class="fc" id="L108">		final String label = arg.get(&quot;LABEL&quot;, 0);</span>
-<span class="fc" id="L109">		final String stringColor = arg.get(&quot;BACKCOLOR&quot;, 0);</span>
-<span class="fc" id="L110">		HColor backColor = null;</span>
-<span class="fc bfc" id="L111" title="All 2 branches covered.">		if (stringColor != null)</span>
-<span class="fc" id="L112">			backColor = diagram.getSkinParam().getIHtmlColorSet().getColor(stringColor);</span>
+	protected CommandExecutionResult executeArg(MindMapDiagram diagram, LineLocation location, RegexResult arg,
+			ParserPass currentPass) {
+<span class="fc" id="L106">		final String type = arg.get(&quot;TYPE&quot;, 0);</span>
+<span class="fc" id="L107">		final String label = arg.get(&quot;LABEL&quot;, 0);</span>
+<span class="fc" id="L108">		final String stringColor = arg.get(&quot;BACKCOLOR&quot;, 0);</span>
+<span class="fc" id="L109">		HColor backColor = null;</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">		if (stringColor != null) {</span>
+<span class="fc" id="L111">			backColor = diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(stringColor);</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">			if (backColor == null)</span>
+<span class="fc" id="L113">				return CommandExecutionResult.badColor();</span>
+		}
 
-<span class="fc" id="L114">		return diagram.addIdea(backColor, diagram.getSmartLevel(type), Display.getWithNewlines(diagram.getPragma(), label),</span>
-<span class="fc" id="L115">				IdeaShape.fromDesc(arg.get(&quot;SHAPE&quot;, 0)));</span>
+<span class="fc" id="L116">		return diagram.addIdea(backColor, diagram.getSmartLevel(type), Display.getWithNewlines(diagram.getPragma(), label),</span>
+<span class="fc" id="L117">				IdeaShape.fromDesc(arg.get(&quot;SHAPE&quot;, 0)));</span>
 	}
 
 	@Override
 	public Collection&lt;String&gt; mandatoryFirstTokensFast() {
-<span class="fc" id="L120">		return FIRST_TOKENS;</span>
+<span class="fc" id="L122">		return FIRST_TOKENS;</span>
 	}
 
 }

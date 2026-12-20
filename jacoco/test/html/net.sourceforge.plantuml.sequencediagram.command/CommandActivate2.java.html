@@ -41,7 +41,7 @@ import net.sourceforge.plantuml.annotation.Explain;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
+import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.regex.FirstTokens;
 import net.sourceforge.plantuml.regex.IRegex;
 import net.sourceforge.plantuml.regex.RegexConcat;
@@ -97,16 +97,18 @@ public class CommandActivate2 extends SingleLineCommand2&lt;SequenceDiagram&gt; 
 
 	@Override
 	protected CommandExecutionResult executeArg(SequenceDiagram diagram, LineLocation location, RegexResult arg,
-			ParserPass currentPass) throws NoSuchColorException {
+			ParserPass currentPass) {
 <span class="nc bnc" id="L101" title="All 2 branches missed.">		final LifeEventType type = arg.get(&quot;TYPE&quot;, 0).equals(&quot;++&quot;) ? LifeEventType.ACTIVATE : LifeEventType.DEACTIVATE;</span>
 <span class="nc" id="L102">		final Participant p = diagram.getOrCreateParticipant(location, arg.get(&quot;NAME&quot;, 0));</span>
 <span class="nc" id="L103">		final String s = arg.get(&quot;COLOR&quot;, 0);</span>
-<span class="nc" id="L104">		final String error = diagram.activate(p, type,</span>
-<span class="nc bnc" id="L105" title="All 2 branches missed.">				s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColor(s));</span>
-<span class="nc bnc" id="L106" title="All 2 branches missed.">		if (error == null) {</span>
-<span class="nc" id="L107">			return CommandExecutionResult.ok();</span>
+<span class="nc bnc" id="L104" title="All 2 branches missed.">		final HColor color = s == null ? null : diagram.getSkinParam().getIHtmlColorSet().getColorOrNull(s);</span>
+<span class="nc bnc" id="L105" title="All 4 branches missed.">		if (s != null &amp;&amp; color == null)</span>
+<span class="nc" id="L106">			return CommandExecutionResult.badColor();</span>
+<span class="nc" id="L107">		final String error = diagram.activate(p, type, color);</span>
+<span class="nc bnc" id="L108" title="All 2 branches missed.">		if (error == null) {</span>
+<span class="nc" id="L109">			return CommandExecutionResult.ok();</span>
 		}
-<span class="nc" id="L109">		return CommandExecutionResult.error(error);</span>
+<span class="nc" id="L111">		return CommandExecutionResult.error(error);</span>
 	}
 
 }

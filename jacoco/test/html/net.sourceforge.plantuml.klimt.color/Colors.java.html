@@ -92,162 +92,184 @@ public class Colors {
 <span class="fc" id="L92">	private Colors() {</span>
 <span class="fc" id="L93">	}</span>
 
-<span class="fc" id="L95">	public Colors(String data, HColorSet set, ColorType mainType) throws NoSuchColorException {</span>
-<span class="fc" id="L96">		data = StringUtils.goLowerCase(data).replaceAll(&quot;#&quot;, &quot;&quot;);</span>
+	/**
+	 * Parses a color definition such as &lt;code&gt;#pink;line:red;line.dashed&lt;/code&gt;.
+	 *
+	 * @return the colors, or &lt;code&gt;null&lt;/code&gt; when the main color is unknown
+	 */
+	public static Colors parse(String data, HColorSet set, ColorType mainType) {
+<span class="fc" id="L101">		final Colors result = new Colors();</span>
+<span class="fc" id="L102">		data = StringUtils.goLowerCase(data).replaceAll(&quot;#&quot;, &quot;&quot;);</span>
 
-<span class="fc bfc" id="L98" title="All 2 branches covered.">		for (final StringTokenizer st = new StringTokenizer(data, &quot;;&quot;); st.hasMoreTokens();) {</span>
-<span class="fc" id="L99">			final String s = st.nextToken();</span>
-<span class="fc" id="L100">			final int x = s.indexOf(':');</span>
-<span class="fc bfc" id="L101" title="All 2 branches covered.">			if (x == -1) {</span>
-<span class="fc bfc" id="L102" title="All 2 branches covered.">				if (s.contains(&quot;.&quot;) == false)</span>
-<span class="fc" id="L103">					map.put(mainType, set.getColor(s));</span>
+<span class="fc bfc" id="L104" title="All 2 branches covered.">		for (final StringTokenizer st = new StringTokenizer(data, &quot;;&quot;); st.hasMoreTokens();) {</span>
+<span class="fc" id="L105">			final String s = st.nextToken();</span>
+<span class="fc" id="L106">			final int x = s.indexOf(':');</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">			if (x == -1) {</span>
+<span class="fc bfc" id="L108" title="All 2 branches covered.">				if (s.contains(&quot;.&quot;) == false) {</span>
+<span class="fc" id="L109">					final HColor color = set.getColorOrNull(s);</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">					if (color == null)</span>
+<span class="fc" id="L111">						return null;</span>
+<span class="fc" id="L112">					result.map.put(mainType, color);</span>
+<span class="fc" id="L113">				}</span>
 
 			} else {
-<span class="fc" id="L106">				final String name = s.substring(0, x);</span>
-<span class="fc" id="L107">				final String value = s.substring(x + 1);</span>
-<span class="pc bpc" id="L108" title="1 of 2 branches missed.">				if (name.equalsIgnoreCase(&quot;shadowing&quot;)) {</span>
-<span class="nc" id="L109">					this.shadowing = value.equalsIgnoreCase(&quot;true&quot;);</span>
+<span class="fc" id="L116">				final String name = s.substring(0, x);</span>
+<span class="fc" id="L117">				final String value = s.substring(x + 1);</span>
+<span class="pc bpc" id="L118" title="1 of 2 branches missed.">				if (name.equalsIgnoreCase(&quot;shadowing&quot;)) {</span>
+<span class="nc" id="L119">					result.shadowing = value.equalsIgnoreCase(&quot;true&quot;);</span>
 				} else {
-<span class="fc" id="L111">					final ColorType key = ColorType.getType(name);</span>
-<span class="fc" id="L112">					final HColor color = set.getColorOrNull(value);</span>
-<span class="fc" id="L113">					map.put(key, color);</span>
+<span class="fc" id="L121">					final ColorType key = ColorType.getType(name);</span>
+<span class="fc" id="L122">					final HColor color = set.getColorOrNull(value);</span>
+<span class="fc" id="L123">					result.map.put(key, color);</span>
 				}
 			}
-<span class="fc" id="L116">		}</span>
-<span class="fc bfc" id="L117" title="All 2 branches covered.">		if (data.contains(&quot;line.dashed&quot;))</span>
-<span class="fc" id="L118">			lineStyle = LinkStyle.DASHED();</span>
-<span class="fc bfc" id="L119" title="All 2 branches covered.">		else if (data.contains(&quot;line.dotted&quot;))</span>
-<span class="fc" id="L120">			lineStyle = LinkStyle.DOTTED();</span>
-<span class="pc bpc" id="L121" title="1 of 2 branches missed.">		else if (data.contains(&quot;line.bold&quot;))</span>
-<span class="nc" id="L122">			lineStyle = LinkStyle.BOLD();</span>
+<span class="fc" id="L126">		}</span>
+<span class="fc bfc" id="L127" title="All 2 branches covered.">		if (data.contains(&quot;line.dashed&quot;))</span>
+<span class="fc" id="L128">			result.lineStyle = LinkStyle.DASHED();</span>
+<span class="fc bfc" id="L129" title="All 2 branches covered.">		else if (data.contains(&quot;line.dotted&quot;))</span>
+<span class="fc" id="L130">			result.lineStyle = LinkStyle.DOTTED();</span>
+<span class="pc bpc" id="L131" title="1 of 2 branches missed.">		else if (data.contains(&quot;line.bold&quot;))</span>
+<span class="nc" id="L132">			result.lineStyle = LinkStyle.BOLD();</span>
 
-<span class="fc" id="L124">	}</span>
+<span class="fc" id="L134">		return result;</span>
+	}
 
 	public HColor getColor(ColorType key) {
-<span class="fc" id="L127">		return map.get(Objects.requireNonNull(key));</span>
+<span class="fc" id="L138">		return map.get(Objects.requireNonNull(key));</span>
 	}
 
 	public HColor getColor(ColorType key1, ColorType key2) {
-<span class="fc" id="L131">		final HColor result = getColor(key1);</span>
-<span class="pc bpc" id="L132" title="1 of 2 branches missed.">		if (result != null)</span>
-<span class="nc" id="L133">			return result;</span>
+<span class="fc" id="L142">		final HColor result = getColor(key1);</span>
+<span class="pc bpc" id="L143" title="1 of 2 branches missed.">		if (result != null)</span>
+<span class="nc" id="L144">			return result;</span>
 
-<span class="fc" id="L135">		return getColor(key2);</span>
+<span class="fc" id="L146">		return getColor(key2);</span>
 	}
 
 	public UStroke getSpecificLineStroke() {
-<span class="fc bfc" id="L139" title="All 2 branches covered.">		if (lineStyle == null)</span>
-<span class="fc" id="L140">			return null;</span>
+<span class="fc bfc" id="L150" title="All 2 branches covered.">		if (lineStyle == null)</span>
+<span class="fc" id="L151">			return null;</span>
 
-<span class="fc" id="L142">		return lineStyle.getStroke3();</span>
+<span class="fc" id="L153">		return lineStyle.getStroke3();</span>
 	}
 
 	public Colors add(ColorType type, HColor color) {
-<span class="fc bfc" id="L146" title="All 2 branches covered.">		if (color == null)</span>
-<span class="fc" id="L147">			return this;</span>
+<span class="fc bfc" id="L157" title="All 2 branches covered.">		if (color == null)</span>
+<span class="fc" id="L158">			return this;</span>
 
-<span class="fc" id="L149">		final Colors result = copy();</span>
-<span class="fc" id="L150">		result.map.put(type, color);</span>
-<span class="fc" id="L151">		return result;</span>
+<span class="fc" id="L160">		final Colors result = copy();</span>
+<span class="fc" id="L161">		result.map.put(type, color);</span>
+<span class="fc" id="L162">		return result;</span>
 	}
 
 	private Colors add(ColorType colorType, Colors other) {
-<span class="fc" id="L155">		final Colors result = copy();</span>
-<span class="fc" id="L156">		result.map.putAll(other.map);</span>
-<span class="pc bpc" id="L157" title="1 of 2 branches missed.">		if (other.lineStyle != null)</span>
-<span class="nc" id="L158">			result.lineStyle = other.lineStyle;</span>
+<span class="fc" id="L166">		final Colors result = copy();</span>
+<span class="fc" id="L167">		result.map.putAll(other.map);</span>
+<span class="pc bpc" id="L168" title="1 of 2 branches missed.">		if (other.lineStyle != null)</span>
+<span class="nc" id="L169">			result.lineStyle = other.lineStyle;</span>
 
-<span class="fc" id="L160">		return result;</span>
+<span class="fc" id="L171">		return result;</span>
 	}
 
 	public final LinkStyle getLineStyle() {
-<span class="nc" id="L164">		return lineStyle;</span>
+<span class="nc" id="L175">		return lineStyle;</span>
 	}
 
 	public ISkinParam mute(ISkinParam skinParam) {
-<span class="fc" id="L168">		return new SkinParamColors(skinParam, this);</span>
+<span class="fc" id="L179">		return new SkinParamColors(skinParam, this);</span>
 	}
 
 	public Colors addLegacyStroke(String s) {
-<span class="fc" id="L172">		final Colors result = copy();</span>
-<span class="fc" id="L173">		result.lineStyle = LinkStyle.fromString1(StringUtils.goUpperCase(Objects.requireNonNull(s)));</span>
-<span class="fc" id="L174">		return result;</span>
+<span class="fc" id="L183">		final Colors result = copy();</span>
+<span class="fc" id="L184">		result.lineStyle = LinkStyle.fromString1(StringUtils.goUpperCase(Objects.requireNonNull(s)));</span>
+<span class="fc" id="L185">		return result;</span>
 
 	}
 
 	public static UGraphic applyStroke(UGraphic ug, Colors colors) {
-<span class="pc bpc" id="L179" title="1 of 2 branches missed.">		if (colors == null)</span>
-<span class="nc" id="L180">			return ug;</span>
+<span class="pc bpc" id="L190" title="1 of 2 branches missed.">		if (colors == null)</span>
+<span class="nc" id="L191">			return ug;</span>
 
-<span class="pc bpc" id="L182" title="1 of 2 branches missed.">		if (colors.lineStyle == null)</span>
-<span class="fc" id="L183">			return ug;</span>
+<span class="pc bpc" id="L193" title="1 of 2 branches missed.">		if (colors.lineStyle == null)</span>
+<span class="fc" id="L194">			return ug;</span>
 
-<span class="nc" id="L185">		return ug.apply(colors.lineStyle.getStroke3());</span>
+<span class="nc" id="L196">		return ug.apply(colors.lineStyle.getStroke3());</span>
 	}
 
-	public Colors applyStereotype(Stereotype stereotype, ISkinParam skinParam, ColorParam param)
-			throws NoSuchColorException {
-<span class="fc" id="L190">		Objects.requireNonNull(stereotype);</span>
-<span class="fc" id="L191">		final ColorType colorType = Objects.requireNonNull(Objects.requireNonNull(param).getColorType());</span>
-<span class="pc bpc" id="L192" title="1 of 2 branches missed.">		if (getColor(colorType) != null)</span>
-<span class="nc" id="L193">			return this;</span>
+	/**
+	 * @return the colors with those of the stereotype, or &lt;code&gt;null&lt;/code&gt; when
+	 *         the skinparam of the stereotype names an unknown color
+	 */
+	public Colors applyStereotype(Stereotype stereotype, ISkinParam skinParam, ColorParam param) {
+<span class="fc" id="L204">		Objects.requireNonNull(stereotype);</span>
+<span class="fc" id="L205">		final ColorType colorType = Objects.requireNonNull(Objects.requireNonNull(param).getColorType());</span>
+<span class="pc bpc" id="L206" title="1 of 2 branches missed.">		if (getColor(colorType) != null)</span>
+<span class="nc" id="L207">			return this;</span>
 
-<span class="fc" id="L195">		final Colors colors = skinParam.getColors(param, stereotype);</span>
-<span class="fc" id="L196">		return add(colorType, colors);</span>
+<span class="fc" id="L209">		final Colors colors = skinParam.getColors(param, stereotype);</span>
+<span class="pc bpc" id="L210" title="1 of 2 branches missed.">		if (colors == null)</span>
+<span class="nc" id="L211">			return null;</span>
+<span class="fc" id="L212">		return add(colorType, colors);</span>
 	}
 
-	public Colors applyStereotypeForNote(Stereotype stereotype, ISkinParam skinParam, ColorParam... params)
-			throws NoSuchColorException {
-<span class="fc" id="L201">		Objects.requireNonNull(stereotype);</span>
-<span class="fc" id="L202">		Colors result = this;</span>
-<span class="fc bfc" id="L203" title="All 2 branches covered.">		for (ColorParam param : Objects.requireNonNull(params))</span>
-<span class="fc" id="L204">			result = result.applyStereotype(stereotype, skinParam, param);</span>
+	/**
+	 * @return the colors with those of the stereotype, or &lt;code&gt;null&lt;/code&gt; when
+	 *         the skinparam of the stereotype names an unknown color
+	 */
+	public Colors applyStereotypeForNote(Stereotype stereotype, ISkinParam skinParam, ColorParam... params) {
+<span class="fc" id="L220">		Objects.requireNonNull(stereotype);</span>
+<span class="fc" id="L221">		Colors result = this;</span>
+<span class="fc bfc" id="L222" title="All 2 branches covered.">		for (ColorParam param : Objects.requireNonNull(params)) {</span>
+<span class="fc" id="L223">			result = result.applyStereotype(stereotype, skinParam, param);</span>
+<span class="pc bpc" id="L224" title="1 of 2 branches missed.">			if (result == null)</span>
+<span class="nc" id="L225">				return null;</span>
+		}
 
-<span class="fc" id="L206">		result.shadowing = skinParam.shadowingForNote(stereotype);</span>
-<span class="fc" id="L207">		return result;</span>
+<span class="fc" id="L228">		result.shadowing = skinParam.shadowingForNote(stereotype);</span>
+<span class="fc" id="L229">		return result;</span>
 	}
 
 	public Boolean getShadowing() {
-<span class="nc" id="L211">		return shadowing;</span>
+<span class="nc" id="L233">		return shadowing;</span>
 	}
 
 	public UStroke muteStroke(UStroke stroke) {
-<span class="nc bnc" id="L215" title="All 2 branches missed.">		if (lineStyle == null)</span>
-<span class="nc" id="L216">			return stroke;</span>
+<span class="nc bnc" id="L237" title="All 2 branches missed.">		if (lineStyle == null)</span>
+<span class="nc" id="L238">			return stroke;</span>
 
-<span class="nc" id="L218">		return lineStyle.muteStroke(stroke);</span>
+<span class="nc" id="L240">		return lineStyle.muteStroke(stroke);</span>
 	}
 
 	public Colors applyStyle(Style style, HColorSet colorSet) {
-<span class="fc" id="L222">		Colors result = this;</span>
-<span class="fc" id="L223">		Value tmp = style.value(PName.BackGroundColor);</span>
-<span class="pc bpc" id="L224" title="1 of 2 branches missed.">		if (tmp != null)</span>
-<span class="fc" id="L225">			result = result.add(ColorType.BACK, tmp.asColor(colorSet));</span>
-<span class="fc" id="L226">		tmp = style.value(PName.LineColor);</span>
-<span class="pc bpc" id="L227" title="1 of 2 branches missed.">		if (tmp != null) {</span>
-<span class="fc" id="L228">			result = result.add(ColorType.LINE, tmp.asColor(colorSet));</span>
-<span class="fc" id="L229">			result = result.add(ColorType.ARROW, tmp.asColor(colorSet));</span>
+<span class="fc" id="L244">		Colors result = this;</span>
+<span class="fc" id="L245">		Value tmp = style.value(PName.BackGroundColor);</span>
+<span class="pc bpc" id="L246" title="1 of 2 branches missed.">		if (tmp != null)</span>
+<span class="fc" id="L247">			result = result.add(ColorType.BACK, tmp.asColor(colorSet));</span>
+<span class="fc" id="L248">		tmp = style.value(PName.LineColor);</span>
+<span class="pc bpc" id="L249" title="1 of 2 branches missed.">		if (tmp != null) {</span>
+<span class="fc" id="L250">			result = result.add(ColorType.LINE, tmp.asColor(colorSet));</span>
+<span class="fc" id="L251">			result = result.add(ColorType.ARROW, tmp.asColor(colorSet));</span>
 		}
-<span class="fc" id="L231">		tmp = style.value(PName.FontColor);</span>
-<span class="pc bpc" id="L232" title="1 of 2 branches missed.">		if (tmp != null)</span>
-<span class="fc" id="L233">			result = result.add(ColorType.TEXT, tmp.asColor(colorSet));</span>
+<span class="fc" id="L253">		tmp = style.value(PName.FontColor);</span>
+<span class="pc bpc" id="L254" title="1 of 2 branches missed.">		if (tmp != null)</span>
+<span class="fc" id="L255">			result = result.add(ColorType.TEXT, tmp.asColor(colorSet));</span>
 
-<span class="fc" id="L235">		return result;</span>
+<span class="fc" id="L257">		return result;</span>
 
 	}
 
 	public HColor getColor(Style style, PName name, HColorSet colorSet) {
-<span class="fc bfc" id="L240" title="All 2 branches covered.">		if (name == PName.BackGroundColor) {</span>
-<span class="fc" id="L241">			final HColor color = map.get(ColorType.BACK);</span>
-<span class="fc bfc" id="L242" title="All 2 branches covered.">			if (color != null)</span>
-<span class="fc" id="L243">				return color;</span>
+<span class="fc bfc" id="L262" title="All 2 branches covered.">		if (name == PName.BackGroundColor) {</span>
+<span class="fc" id="L263">			final HColor color = map.get(ColorType.BACK);</span>
+<span class="fc bfc" id="L264" title="All 2 branches covered.">			if (color != null)</span>
+<span class="fc" id="L265">				return color;</span>
 		}
-<span class="fc bfc" id="L245" title="All 2 branches covered.">		if (name == PName.LineColor) {</span>
-<span class="fc" id="L246">			final HColor color = map.get(ColorType.LINE);</span>
-<span class="fc bfc" id="L247" title="All 2 branches covered.">			if (color != null)</span>
-<span class="fc" id="L248">				return color;</span>
+<span class="fc bfc" id="L267" title="All 2 branches covered.">		if (name == PName.LineColor) {</span>
+<span class="fc" id="L268">			final HColor color = map.get(ColorType.LINE);</span>
+<span class="fc bfc" id="L269" title="All 2 branches covered.">			if (color != null)</span>
+<span class="fc" id="L270">				return color;</span>
 		}
-<span class="fc" id="L250">		return style.value(name).asColor(colorSet);</span>
+<span class="fc" id="L272">		return style.value(name).asColor(colorSet);</span>
 
 	}
 

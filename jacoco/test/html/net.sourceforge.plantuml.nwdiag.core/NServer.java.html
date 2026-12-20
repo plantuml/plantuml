@@ -45,7 +45,6 @@ import net.sourceforge.plantuml.jaws.Jaws;
 import net.sourceforge.plantuml.jaws.JawsStrange;
 import net.sourceforge.plantuml.klimt.Fashion;
 import net.sourceforge.plantuml.klimt.color.HColor;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
 import net.sourceforge.plantuml.klimt.geom.HorizontalAlignment;
@@ -65,9 +64,9 @@ import net.sourceforge.plantuml.svek.PackageStyle;
 
 public class NServer {
 
-<span class="fc" id="L68">	private final Map&lt;Network, String&gt; connections = new LinkedHashMap&lt;Network, String&gt;();</span>
+<span class="fc" id="L67">	private final Map&lt;Network, String&gt; connections = new LinkedHashMap&lt;Network, String&gt;();</span>
 
-<span class="fc" id="L70">	private USymbol shape = USymbols.RECTANGLE;</span>
+<span class="fc" id="L69">	private USymbol shape = USymbols.RECTANGLE;</span>
 	private final String name;
 	private String description;
 	private String backcolor;
@@ -75,179 +74,178 @@ public class NServer {
 	private final ISkinParam skinParam;
 	private String declaredAddress;
 
-<span class="fc" id="L78">	private boolean printFirstLink = true;</span>
+<span class="fc" id="L77">	private boolean printFirstLink = true;</span>
 
 	public void doNotPrintFirstLink() {
-<span class="fc" id="L81">		this.printFirstLink = false;</span>
-<span class="fc" id="L82">	}</span>
+<span class="fc" id="L80">		this.printFirstLink = false;</span>
+<span class="fc" id="L81">	}</span>
 
 	public void connectMeIfAlone(Network network) {
-<span class="fc bfc" id="L85" title="All 2 branches covered.">		if (isAlone()) {</span>
-<span class="fc" id="L86">			connectTo(network, &quot;&quot;);</span>
-<span class="pc bpc" id="L87" title="1 of 2 branches missed.">			if (network.isVisible() == false)</span>
-<span class="fc" id="L88">				this.doNotPrintFirstLink();</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">		if (isAlone()) {</span>
+<span class="fc" id="L85">			connectTo(network, &quot;&quot;);</span>
+<span class="pc bpc" id="L86" title="1 of 2 branches missed.">			if (network.isVisible() == false)</span>
+<span class="fc" id="L87">				this.doNotPrintFirstLink();</span>
 		}
-<span class="fc" id="L90">	}</span>
+<span class="fc" id="L89">	}</span>
 
 	public boolean isAlone() {
-<span class="fc bfc" id="L93" title="All 2 branches covered.">		return connections.size() == 0;</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">		return connections.size() == 0;</span>
 	}
 
 	public String someAddress() {
-<span class="pc bpc" id="L97" title="1 of 4 branches missed.">		if (connections.size() &gt; 0 &amp;&amp; connections.values().iterator().next().length() &gt; 0)</span>
-<span class="nc" id="L98">			return connections.values().iterator().next();</span>
-<span class="pc bpc" id="L99" title="1 of 2 branches missed.">		if (declaredAddress != null)</span>
-<span class="nc" id="L100">			return declaredAddress;</span>
-<span class="fc" id="L101">		return &quot;&quot;;</span>
+<span class="pc bpc" id="L96" title="1 of 4 branches missed.">		if (connections.size() &gt; 0 &amp;&amp; connections.values().iterator().next().length() &gt; 0)</span>
+<span class="nc" id="L97">			return connections.values().iterator().next();</span>
+<span class="pc bpc" id="L98" title="1 of 2 branches missed.">		if (declaredAddress != null)</span>
+<span class="nc" id="L99">			return declaredAddress;</span>
+<span class="fc" id="L100">		return &quot;&quot;;</span>
 	}
 
 	public Network someNetwork() {
-<span class="nc bnc" id="L105" title="All 2 branches missed.">		if (connections.size() &gt; 0)</span>
-<span class="nc" id="L106">			return connections.keySet().iterator().next();</span>
-<span class="nc" id="L107">		return null;</span>
+<span class="nc bnc" id="L104" title="All 2 branches missed.">		if (connections.size() &gt; 0)</span>
+<span class="nc" id="L105">			return connections.keySet().iterator().next();</span>
+<span class="nc" id="L106">		return null;</span>
 	}
 
 	public void blankSomeAddress() {
-<span class="pc bpc" id="L111" title="1 of 2 branches missed.">		if (connections.size() &gt; 0) {</span>
-<span class="fc" id="L112">			final Network it = connections.keySet().iterator().next();</span>
-<span class="fc" id="L113">			connections.put(it, &quot;&quot;);</span>
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">		if (connections.size() &gt; 0) {</span>
+<span class="fc" id="L111">			final Network it = connections.keySet().iterator().next();</span>
+<span class="fc" id="L112">			connections.put(it, &quot;&quot;);</span>
 		}
-<span class="fc" id="L115">	}</span>
+<span class="fc" id="L114">	}</span>
 
 	public void learnThisAddress(String address) {
-<span class="fc bfc" id="L118" title="All 2 branches covered.">		if (address == null)</span>
-<span class="fc" id="L119">			address = &quot;&quot;;</span>
-<span class="fc bfc" id="L120" title="All 2 branches covered.">		for (Entry&lt;Network, String&gt; ent : connections.entrySet()) {</span>
-<span class="pc bpc" id="L121" title="1 of 2 branches missed.">			if (ent.getValue().length() == 0) {</span>
-<span class="fc" id="L122">				connections.put(ent.getKey(), address);</span>
-<span class="fc" id="L123">				return;</span>
+<span class="fc bfc" id="L117" title="All 2 branches covered.">		if (address == null)</span>
+<span class="fc" id="L118">			address = &quot;&quot;;</span>
+<span class="fc bfc" id="L119" title="All 2 branches covered.">		for (Entry&lt;Network, String&gt; ent : connections.entrySet()) {</span>
+<span class="pc bpc" id="L120" title="1 of 2 branches missed.">			if (ent.getValue().length() == 0) {</span>
+<span class="fc" id="L121">				connections.put(ent.getKey(), address);</span>
+<span class="fc" id="L122">				return;</span>
 			}
-<span class="nc" id="L125">		}</span>
+<span class="nc" id="L124">		}</span>
 
-<span class="fc" id="L127">	}</span>
+<span class="fc" id="L126">	}</span>
 
 	public final boolean printFirstLink() {
-<span class="nc" id="L130">		return printFirstLink;</span>
+<span class="nc" id="L129">		return printFirstLink;</span>
 	}
 
 	public Network getMainNetworkNext() {
-<span class="fc" id="L134">		return connections.keySet().iterator().next();</span>
+<span class="fc" id="L133">		return connections.keySet().iterator().next();</span>
 	}
 
 	public String getAdress(Network network) {
-<span class="nc" id="L138">		return connections.get(network);</span>
+<span class="nc" id="L137">		return connections.get(network);</span>
 	}
 
 	@JawsStrange
 	public TextBlock toTextBlock(SName sname, String s) {
-<span class="nc bnc" id="L143" title="All 2 branches missed.">		if (s == null)</span>
-<span class="nc" id="L144">			return null;</span>
+<span class="nc bnc" id="L142" title="All 2 branches missed.">		if (s == null)</span>
+<span class="nc" id="L143">			return null;</span>
 
-<span class="nc bnc" id="L146" title="All 2 branches missed.">		if (s.length() == 0)</span>
-<span class="nc" id="L147">			return TextBlockUtils.empty(0, 0);</span>
+<span class="nc bnc" id="L145" title="All 2 branches missed.">		if (s.length() == 0)</span>
+<span class="nc" id="L146">			return TextBlockUtils.empty(0, 0);</span>
 
-<span class="nc" id="L149">		s = s.replace(&quot;, &quot;, &quot;&quot; + Jaws.BLOCK_E1_NEWLINE);</span>
-<span class="nc" id="L150">		return Display.getWithNewlines(skinParam.getPragma(), s).create(getFontConfiguration(sname),</span>
+<span class="nc" id="L148">		s = s.replace(&quot;, &quot;, &quot;&quot; + Jaws.BLOCK_E1_NEWLINE);</span>
+<span class="nc" id="L149">		return Display.getWithNewlines(skinParam.getPragma(), s).create(getFontConfiguration(sname),</span>
 				HorizontalAlignment.LEFT, skinParam);
 	}
 
 	private StyleQuery getStyleDefinition(SName sname) {
-<span class="nc" id="L155">		return StyleQueries.NWDIAG.add(sname);</span>
+<span class="nc" id="L154">		return StyleQueries.NWDIAG.add(sname);</span>
 	}
 
 	private FontConfiguration getFontConfiguration(SName sname) {
-<span class="nc" id="L159">		final StyleBuilder styleBuilder = skinParam.getCurrentStyleBuilder();</span>
-<span class="nc" id="L160">		final Style style = styleBuilder.getMergedStyle(getStyleDefinition(sname));</span>
-<span class="nc" id="L161">		return style.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
+<span class="nc" id="L158">		final StyleBuilder styleBuilder = skinParam.getCurrentStyleBuilder();</span>
+<span class="nc" id="L159">		final Style style = styleBuilder.getMergedStyle(getStyleDefinition(sname));</span>
+<span class="nc" id="L160">		return style.getFontConfiguration(skinParam.getIHtmlColorSet());</span>
 	}
 
 	public NServerDraw getDraw(double topMargin, Map&lt;Network, String&gt; conns, List&lt;Network&gt; networks,
 			ISkinParam skinParam) {
-<span class="nc" id="L166">		final StyleBuilder styleBuilder = skinParam.getCurrentStyleBuilder();</span>
-<span class="nc" id="L167">		Fashion symbolContext = styleBuilder.getMergedStyle(getStyleDefinition(SName.server))</span>
-<span class="nc" id="L168">				.getSymbolContext(skinParam.getIHtmlColorSet());</span>
-<span class="nc bnc" id="L169" title="All 2 branches missed.">		if (backcolor != null)</span>
-			try {
-<span class="nc" id="L171">				final HColor back = skinParam.getIHtmlColorSet().getColor(backcolor);</span>
-<span class="nc" id="L172">				symbolContext = symbolContext.withBackColor(back);</span>
-<span class="nc" id="L173">			} catch (NoSuchColorException e) {</span>
-<span class="nc" id="L174">			}</span>
+<span class="nc" id="L165">		final StyleBuilder styleBuilder = skinParam.getCurrentStyleBuilder();</span>
+<span class="nc" id="L166">		Fashion symbolContext = styleBuilder.getMergedStyle(getStyleDefinition(SName.server))</span>
+<span class="nc" id="L167">				.getSymbolContext(skinParam.getIHtmlColorSet());</span>
+<span class="nc bnc" id="L168" title="All 2 branches missed.">		if (backcolor != null) {</span>
+<span class="nc" id="L169">			final HColor back = skinParam.getIHtmlColorSet().getColorOrNull(backcolor);</span>
+<span class="nc bnc" id="L170" title="All 2 branches missed.">			if (back != null)</span>
+<span class="nc" id="L171">				symbolContext = symbolContext.withBackColor(back);</span>
+		}
 
-<span class="nc" id="L176">		final TextBlock desc = toTextBlock(SName.server, getDescription());</span>
-<span class="nc" id="L177">		final TextBlock box = getShape().asSmall(TextBlockUtils.empty(0, 0), desc, TextBlockUtils.empty(0, 0),</span>
+<span class="nc" id="L174">		final TextBlock desc = toTextBlock(SName.server, getDescription());</span>
+<span class="nc" id="L175">		final TextBlock box = getShape().asSmall(TextBlockUtils.empty(0, 0), desc, TextBlockUtils.empty(0, 0),</span>
 				symbolContext, HorizontalAlignment.CENTER);
-<span class="nc" id="L179">		return new NServerDraw(this, box, conns, networks, topMargin);</span>
+<span class="nc" id="L177">		return new NServerDraw(this, box, conns, networks, topMargin);</span>
 	}
 
 	public void connectTo(Network network, String address) {
-<span class="pc bpc" id="L183" title="1 of 2 branches missed.">		if (network == null)</span>
-<span class="nc" id="L184">			throw new IllegalArgumentException();</span>
-<span class="fc bfc" id="L185" title="All 2 branches covered.">		if (address == null)</span>
-<span class="fc" id="L186">			address = &quot;&quot;;</span>
-<span class="fc bfc" id="L187" title="All 4 branches covered.">		if (address.length() == 0 &amp;&amp; connections.containsKey(network))</span>
-<span class="fc" id="L188">			return;</span>
+<span class="pc bpc" id="L181" title="1 of 2 branches missed.">		if (network == null)</span>
+<span class="nc" id="L182">			throw new IllegalArgumentException();</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">		if (address == null)</span>
+<span class="fc" id="L184">			address = &quot;&quot;;</span>
+<span class="fc bfc" id="L185" title="All 4 branches covered.">		if (address.length() == 0 &amp;&amp; connections.containsKey(network))</span>
+<span class="fc" id="L186">			return;</span>
 
-<span class="fc" id="L190">		connections.put(network, address);</span>
-<span class="fc bfc" id="L191" title="All 2 branches covered.">		if (bar.getStart() == null)</span>
-<span class="fc" id="L192">			bar.addStage(network.getNstage());</span>
-<span class="fc bfc" id="L193" title="All 2 branches covered.">		else if (this.getMainNetworkNext() != network)</span>
-<span class="fc" id="L194">			bar.addStage(network.getUp());</span>
-<span class="fc" id="L195">	}</span>
+<span class="fc" id="L188">		connections.put(network, address);</span>
+<span class="fc bfc" id="L189" title="All 2 branches covered.">		if (bar.getStart() == null)</span>
+<span class="fc" id="L190">			bar.addStage(network.getNstage());</span>
+<span class="fc bfc" id="L191" title="All 2 branches covered.">		else if (this.getMainNetworkNext() != network)</span>
+<span class="fc" id="L192">			bar.addStage(network.getUp());</span>
+<span class="fc" id="L193">	}</span>
 
 	public void updateProperties(Map&lt;String, String&gt; props) {
-<span class="fc bfc" id="L198" title="All 2 branches covered.">		if (props.get(&quot;description&quot;) != null)</span>
-<span class="fc" id="L199">			this.description = props.get(&quot;description&quot;);</span>
+<span class="fc bfc" id="L196" title="All 2 branches covered.">		if (props.get(&quot;description&quot;) != null)</span>
+<span class="fc" id="L197">			this.description = props.get(&quot;description&quot;);</span>
 
-<span class="fc bfc" id="L201" title="All 2 branches covered.">		if (props.get(&quot;color&quot;) != null)</span>
-<span class="fc" id="L202">			this.backcolor = props.get(&quot;color&quot;);</span>
+<span class="fc bfc" id="L199" title="All 2 branches covered.">		if (props.get(&quot;color&quot;) != null)</span>
+<span class="fc" id="L200">			this.backcolor = props.get(&quot;color&quot;);</span>
 
-<span class="fc bfc" id="L204" title="All 2 branches covered.">		if (props.get(&quot;address&quot;) != null)</span>
-<span class="fc" id="L205">			this.declaredAddress = props.get(&quot;address&quot;);</span>
+<span class="fc bfc" id="L202" title="All 2 branches covered.">		if (props.get(&quot;address&quot;) != null)</span>
+<span class="fc" id="L203">			this.declaredAddress = props.get(&quot;address&quot;);</span>
 
-<span class="fc" id="L207">		final String shape = props.get(&quot;shape&quot;);</span>
-<span class="fc bfc" id="L208" title="All 2 branches covered.">		if (shape != null) {</span>
-<span class="fc" id="L209">			final USymbol shapeFromString = USymbols.fromString(shape, ActorStyle.STICKMAN, ComponentStyle.RECTANGLE,</span>
+<span class="fc" id="L205">		final String shape = props.get(&quot;shape&quot;);</span>
+<span class="fc bfc" id="L206" title="All 2 branches covered.">		if (shape != null) {</span>
+<span class="fc" id="L207">			final USymbol shapeFromString = USymbols.fromString(shape, ActorStyle.STICKMAN, ComponentStyle.RECTANGLE,</span>
 					PackageStyle.RECTANGLE);
-<span class="pc bpc" id="L211" title="1 of 2 branches missed.">			if (shapeFromString != null)</span>
-<span class="fc" id="L212">				this.shape = shapeFromString;</span>
+<span class="pc bpc" id="L209" title="1 of 2 branches missed.">			if (shapeFromString != null)</span>
+<span class="fc" id="L210">				this.shape = shapeFromString;</span>
 		}
 
-<span class="fc" id="L215">	}</span>
+<span class="fc" id="L213">	}</span>
 
 	@Override
 	public final String toString() {
-<span class="nc" id="L219">		return name;</span>
+<span class="nc" id="L217">		return name;</span>
 	}
 
 	public static NServer create(String name, ISkinParam skinParam) {
-<span class="fc" id="L223">		return new NServer(name, new NBar(), skinParam);</span>
+<span class="fc" id="L221">		return new NServer(name, new NBar(), skinParam);</span>
 	}
 
-<span class="fc" id="L226">	public NServer(String name, NBar bar, ISkinParam skinParam) {</span>
-<span class="fc" id="L227">		this.description = name;</span>
-<span class="fc" id="L228">		this.name = name;</span>
-<span class="fc" id="L229">		this.bar = bar;</span>
-<span class="fc" id="L230">		this.skinParam = skinParam;</span>
-<span class="fc" id="L231">	}</span>
+<span class="fc" id="L224">	public NServer(String name, NBar bar, ISkinParam skinParam) {</span>
+<span class="fc" id="L225">		this.description = name;</span>
+<span class="fc" id="L226">		this.name = name;</span>
+<span class="fc" id="L227">		this.bar = bar;</span>
+<span class="fc" id="L228">		this.skinParam = skinParam;</span>
+<span class="fc" id="L229">	}</span>
 
 	public final String getDescription() {
-<span class="nc" id="L234">		return description;</span>
+<span class="nc" id="L232">		return description;</span>
 	}
 
 	public final String getName() {
-<span class="nc" id="L238">		return name;</span>
+<span class="nc" id="L236">		return name;</span>
 	}
 
 	public final USymbol getShape() {
-<span class="nc" id="L242">		return shape;</span>
+<span class="nc" id="L240">		return shape;</span>
 	}
 
 	public final NBar getBar() {
-<span class="fc" id="L246">		return bar;</span>
+<span class="fc" id="L244">		return bar;</span>
 	}
 
 	public final ISkinParam getSkinParam() {
-<span class="nc" id="L250">		return skinParam;</span>
+<span class="nc" id="L248">		return skinParam;</span>
 	}
 
 }

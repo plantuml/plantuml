@@ -58,7 +58,6 @@ import net.sourceforge.plantuml.klimt.color.ColorType;
 import net.sourceforge.plantuml.klimt.color.Colors;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
-import net.sourceforge.plantuml.klimt.color.NoSuchColorException;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
 import net.sourceforge.plantuml.klimt.font.FontConfiguration;
@@ -73,35 +72,36 @@ import net.sourceforge.plantuml.svek.ConditionStyle;
 public class FtileFactoryDelegatorRepeat extends FtileFactoryDelegator {
 
 	public FtileFactoryDelegatorRepeat(FtileFactory factory) {
-<span class="fc" id="L76">		super(factory);</span>
-<span class="fc" id="L77">	}</span>
+<span class="fc" id="L75">		super(factory);</span>
+<span class="fc" id="L76">	}</span>
 
 	@Override
 	public Ftile repeat(Stereogroup stereogroup1, Stereogroup stereogroup2, BoxStyle boxStyleIn, Swimlane swimlane,
 			Swimlane swimlaneOut, Display startLabel, final Ftile repeat, Display test, Display yes, Display out,
 			Ftile backward, boolean noOut, LinkRendering incoming1, LinkRendering incoming2,
-			StyleBuilder currentStyleBuilder) throws NoSuchColorException {
+			StyleBuilder currentStyleBuilder) {
 
-<span class="pc bpc" id="L85" title="1 of 2 branches missed.">		if (stereogroup1 == null)</span>
-<span class="nc" id="L86">			throw new IllegalStateException();</span>
+<span class="pc bpc" id="L84" title="1 of 2 branches missed.">		if (stereogroup1 == null)</span>
+<span class="nc" id="L85">			throw new IllegalStateException();</span>
 
-<span class="pc bpc" id="L88" title="1 of 2 branches missed.">		if (stereogroup2 == null)</span>
-<span class="nc" id="L89">			throw new IllegalStateException();</span>
+<span class="pc bpc" id="L87" title="1 of 2 branches missed.">		if (stereogroup2 == null)</span>
+<span class="nc" id="L88">			throw new IllegalStateException();</span>
 
-<span class="fc" id="L91">		final ConditionStyle conditionStyle = skinParam().getConditionStyle();</span>
-<span class="fc" id="L92">		final HColorSet colorSet = skinParam().getIHtmlColorSet();</span>
+<span class="fc" id="L90">		final ConditionStyle conditionStyle = skinParam().getConditionStyle();</span>
+<span class="fc" id="L91">		final HColorSet colorSet = skinParam().getIHtmlColorSet();</span>
 
-<span class="fc" id="L94">		final Style styleArrow = currentStyleBuilder.getMergedStyle(getDefaultStyleDefinitionArrow());</span>
-<span class="fc" id="L95">		final Style styleDiamond = currentStyleBuilder.getMergedStyle(getDefaultStyleDefinitionDiamond());</span>
+<span class="fc" id="L93">		final Style styleArrow = currentStyleBuilder.getMergedStyle(getDefaultStyleDefinitionArrow());</span>
+<span class="fc" id="L94">		final Style styleDiamond = currentStyleBuilder.getMergedStyle(getDefaultStyleDefinitionDiamond());</span>
 
-<span class="fc" id="L97">		final HColor borderColor = styleDiamond.value(PName.LineColor).asColor(colorSet);</span>
+<span class="fc" id="L96">		final HColor borderColor = styleDiamond.value(PName.LineColor).asColor(colorSet);</span>
 
-<span class="fc" id="L99">		final HColor diamondColor1 = stereogroup1.getHColor(getDefaultStyleDefinitionDiamond(), PName.BackGroundColor,</span>
+<span class="fc" id="L98">		final HColor diamondColor1 = stereogroup1.getHColor(getDefaultStyleDefinitionDiamond(), PName.BackGroundColor,</span>
 				currentStyleBuilder, colorSet);
-<span class="fc" id="L101">		HColor diamondColor2 = stereogroup2.getHColor(getDefaultStyleDefinitionDiamond(), PName.BackGroundColor,</span>
+<span class="fc" id="L100">		HColor diamondColor2 = stereogroup2.getHColor(getDefaultStyleDefinitionDiamond(), PName.BackGroundColor,</span>
 				currentStyleBuilder, colorSet);
 
-<span class="pc bpc" id="L104" title="2 of 4 branches missed.">		if (stereogroup2.getInnerColors(colorSet).isEmpty() &amp;&amp; stereogroup2.isEmpty())</span>
+<span class="fc" id="L103">		final Colors innerColors2 = stereogroup2.getInnerColors(colorSet);</span>
+<span class="pc bpc" id="L104" title="3 of 6 branches missed.">		if (innerColors2 != null &amp;&amp; innerColors2.isEmpty() &amp;&amp; stereogroup2.isEmpty())</span>
 <span class="fc" id="L105">			diamondColor2 = diamondColor1;</span>
 
 <span class="fc" id="L107">		final Colors colorsEntry = currentStyleBuilder.getMergedStyle(getDefaultStyleDefinitionActivity())</span>
