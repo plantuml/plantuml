@@ -1,0 +1,30 @@
+---
+output: svg
+issue: 1300
+---
+@startuml
+' #1300: a slanted arrow combined with an arrow type. The whole list is the issue's —
+' before the fix 13 of these 18 were a syntax error, so this fixture cannot even render.
+participant Alice as a
+participant Bob as b
+
+a ->(50)     b : arrow
+a ->>(50)    b : async
+a o->(50)    b : circle start
+a x->(50)    b : cross start
+a <->(50)    b : both
+
+a -\(50)     b : bottom slash
+a -\\(50)    b : bottom double slash
+a -/(50)     b : top slash
+a -//(50)    b : top double slash
+a ->x(50)    b : cross end
+a ->o(50)    b : circle end
+a o->o(50)   b : circle both
+a o<->o(50)  b : circle both way
+a x<->x(50)  b : cross both way
+a ->>o(50)    b : async circle
+a -\o(50)    b : bottom slash circle
+a -/o(50)    b : top slash circle
+a x->o(50)   b : cross circle
+@enduml
