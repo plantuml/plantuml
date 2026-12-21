@@ -45,7 +45,7 @@ import net.sourceforge.plantuml.utils.SignatureUtils;
  * Checks the signature of messages.yaml: its last line is
  * {@code # signature: <base64>}, an RSA signature (PKCS#1 v1.5, SHA-512, the
  * {@code SHA512withRSA} of Java) of everything before that line, with every line
- * break written {@code \n}. tools/messages-signature/SignMessages.java writes it.
+ * break written {@code \n}. tools/generators/messages-signature/SignMessages.java writes it.
  *
  * Only {@link BigInteger#modPow} and SHA-512 are needed here, not
  * {@code java.security.Signature}, to stay easy to run under TeaVM.

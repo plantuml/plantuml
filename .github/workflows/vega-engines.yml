@@ -75,11 +75,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: tools/browser-test/package-lock.json
+          cache-dependency-path: tools/browser/checks/package-lock.json
 
       - name: Install Playwright and its Chromium
         if: matrix.browser
-        working-directory: tools/browser-test
+        working-directory: tools/browser/checks
         run: |
           npm ci
           npx playwright install --with-deps --only-shell chromium

@@ -27,7 +27,7 @@ const args = Object.fromEntries(process.argv.slice(2).map(a => {
   const i = a.indexOf('=');
   return i < 0 ? [a, 'true'] : [a.slice(0, i), a.slice(i + 1)];
 }));
-const dir = path.resolve(args.dir || path.join(__dirname, '..', '..', 'build', 'generated', 'teavm', 'js'));
+const dir = path.resolve(args.dir || path.join(__dirname, '..', '..', 'targets', 'plantuml-js', 'build', 'generated', 'teavm', 'js'));
 const engine = args.engine || 'js';
 const timeoutMs = parseInt(args.timeout || '60000', 10);
 const moduleFile = engine === 'wasm' ? 'plantuml-wasm.js' : 'plantuml.js';

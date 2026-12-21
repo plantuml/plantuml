@@ -90,7 +90,7 @@ import net.sourceforge.plantuml.text.StringLocated;
  * <h2>No thread, no coroutine</h2>
  *
  * There is no worker thread, and nothing in the engine suspends (no TeaVM
- * coroutine: see tools/teavm-coroutines). What the rendering needs from JavaScript and
+ * coroutine: see tools/teavm-checks). What the rendering needs from JavaScript and
  * can only get asynchronously (the Viz.js instance, support scripts such as
  * {@code emoji.js} or {@code <lib>.min.js}, files of
  * {@code PLANTUML_FILE_LOADER}) is handled by rendering again: an

@@ -61,9 +61,9 @@ jobs:
 
       # TeaVM turns into coroutines (fibers) every method that can reach a suspension
       # (Thread.sleep, Object.wait, @Async, java.net.URL...), and its transformation
-      # fails on some of them: see tools/teavm-coroutines/README.md.
+      # fails on some of them: see tools/teavm-checks/README.md.
       - name: Check that the C sources contain no coroutine
-        run: python3 tools/teavm-coroutines/check_no_coroutines.py targets/plantuml-c/build/generated/teavm/c
+        run: python3 tools/teavm-checks/check_no_coroutines.py targets/plantuml-c/build/generated/teavm/c
 
       - name: Upload C sources
         uses: actions/upload-artifact@v7.0.2

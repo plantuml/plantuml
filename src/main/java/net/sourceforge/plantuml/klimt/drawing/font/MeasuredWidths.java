@@ -37,7 +37,7 @@ package net.sourceforge.plantuml.klimt.drawing.font;
 /**
  * Widths of characters measured with Java on Windows, for the cases where the
  * embedded font alone cannot tell them (see
- * tools/font-metrics/MeasureLogicalFonts.java), decoded from the compact tables
+ * tools/generators/font-metrics/MeasureLogicalFonts.java), decoded from the compact tables
  * generated in {@link LiberationSansMetrics}.
  *
  * <p>

@@ -267,7 +267,7 @@ tasks.register("npmPackage") {
 //   - the very same plantuml.js (MIT, built by this subproject), same version;
 //   - viz-global-nowasm.js instead of viz-global.js: the same Viz.js, with its
 //     Graphviz module translated from WebAssembly to JavaScript by
-//     tools/viz-nowasm (committed in targets/plantuml-js/nowasm/, which no other
+//     tools/generators/viz-nowasm (committed in targets/plantuml-js/nowasm/, which no other
 //     package copies);
 //   - no Wasm GC engine (plantuml-wasm.js, plantuml.wasm...);
 //   - the demo pages and GITHUB_INTEGRATION.md load viz-global-nowasm.js.

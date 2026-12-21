@@ -46,7 +46,7 @@ Java code needs nothing more than a JDK.
 |---|---|---|
 | Python 3.9+ | all (the runners) | <https://www.python.org/downloads/> |
 | Node.js 18+ | `vegaJs`, `vegaWasm` | <https://nodejs.org/> |
-| Playwright and its Chromium | `vegaJs`, `vegaWasm` | `cd tools/browser-test && npm ci && npx playwright install chromium` |
+| Playwright and its Chromium | `vegaJs`, `vegaWasm` | `cd tools/browser/checks && npm ci && npx playwright install chromium` |
 | CMake | `vegaC` | <https://cmake.org/download/>; on Windows, also the Visual Studio component "C++ CMake tools for Windows" (or set `CMAKE_EXE`) |
 | C compiler | `vegaC` | Windows: Visual Studio or its Build Tools, workload "Desktop development with C++" (TeaVM's runtime needs MSVC); Linux: `gcc` or `clang` (`sudo apt install build-essential`); macOS: `xcode-select --install` |
 
@@ -127,7 +127,7 @@ python3 tools/vega-engines/run_vega_c.py  [--exe path/to/plantuml] [filters...] 
   `targets/plantuml-c/build/generated/teavm/c/bin` (`plantuml`, or `Release/plantuml.exe`), then at the root of
   the repository (`plantuml.exe`, where `compilec.bat` copies it).
 - `run_vega_js.py` and `engine-host.js`: the browser engine. `engine-host.js` starts headless
-  Chromium (the Playwright of `tools/browser-test`) on a page that imports the engine, served
+  Chromium (the Playwright of `tools/browser/checks`) on a page that imports the engine, served
   over http from `targets/plantuml-js/build/generated/teavm/js`, exactly as a real page: the stdlib bundles,
   `themes.js`, `sprites.js`... are fetched from there on demand. The files a test includes with
   a relative path are given by `PLANTUML_FILE_LOADER` from the folder of the test.

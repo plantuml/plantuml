@@ -283,7 +283,7 @@ Hosts that cannot load scripts at all set a loader callback instead:
 This is the path for a browser extension (store rules allow fetching remote
 data but not executing remote code) and for a Web Worker (no document to
 append a script tag to). With neither global set, behaviour is unchanged.
-`tools/browser-test/check-stdlib-loader.js` pins the whole contract.
+`tools/browser/checks/check-stdlib-loader.js` pins the whole contract.
 
 ## Graphviz When Bundled
 
@@ -428,7 +428,7 @@ The engine never reads anything itself: the loader decides which files may be
 read, so reject what should stay out of reach (above, anything outside
 `/docs/`). Without the global, a local `!include` fails as it always did, and
 so does an `!includesub` of a file, which used to be dropped silently.
-`tools/browser-test/check-file-loader.js` pins the contract.
+`tools/browser/checks/check-file-loader.js` pins the contract.
 
 ## Multiple Diagrams per Page
 

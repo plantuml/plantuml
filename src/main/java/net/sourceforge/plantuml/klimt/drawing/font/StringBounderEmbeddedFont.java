@@ -61,7 +61,7 @@ import net.sourceforge.plantuml.text.StyledString;
  * characters it does not take from Arial (those Arial lacks, and those of
  * Arial's exclusion ranges in Java's fontconfig.properties, such as dashes and
  * typographic quotes) have the widths Java gives them on Windows, measured once
- * by tools/font-metrics/MeasureLogicalFonts.java;</li>
+ * by tools/generators/font-metrics/MeasureLogicalFonts.java;</li>
  * <li>a font named Arial (or Liberation Sans) is a physical font: its own line
  * height, and its missing glyph for the characters it lacks.</li>
  * </ul>
@@ -99,7 +99,7 @@ public class StringBounderEmbeddedFont implements StringBounder {
 
 	/**
 	 * A bounder without the widths measured with Java on Windows, for
-	 * tools/font-metrics/MeasureLogicalFonts.java only: for the characters that
+	 * tools/generators/font-metrics/MeasureLogicalFonts.java only: for the characters that
 	 * do not come from Arial, logical fonts use PlantUML's width table.
 	 */
 	public static StringBounderEmbeddedFont withoutWindowsWidths(FileFormat fileFormat) {

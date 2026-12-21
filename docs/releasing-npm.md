@@ -182,7 +182,7 @@ independent of `@plantuml/core`: its own name, its own `package.json` and
 README (templates in `license-variants/plantuml-mit/npm-nowasm/`), and it is
 MIT as well. Compared with `@plantuml/core` it has the very same `plantuml.js`,
 `viz-global-nowasm.js` instead of `viz-global.js` (Graphviz translated to
-JavaScript by `tools/viz-nowasm`, committed in `targets/plantuml-js/nowasm/`), no
+JavaScript by `tools/generators/viz-nowasm`, committed in `targets/plantuml-js/nowasm/`), no
 Wasm GC engine, and demo pages that load `viz-global-nowasm.js`. The task stops
 if the package would contain a `.wasm` file or a WebAssembly call.
 
@@ -196,8 +196,8 @@ npm publish --access public          # or: --tag beta --access public
 ```
 
 Before that, if `targets/plantuml-js/vendor/viz-global.js` was updated since the
-last release, regenerate `viz-global-nowasm.js` (`tools/viz-nowasm`, see its
-README): `tools/browser-test/check-viz-nowasm.js` fails while it is stale.
+last release, regenerate `viz-global-nowasm.js` (`tools/generators/viz-nowasm`, see its
+README): `tools/browser/checks/check-viz-nowasm.js` fails while it is stale.
 `-PnpmNowasmName=...` changes the package name.
 
 ## Notes
