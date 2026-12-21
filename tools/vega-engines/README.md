@@ -24,7 +24,7 @@ gradle vegaJs                     # builds the engine first (gradle teavm), then
 gradle vegaWasm                   # same, with gradle teavmWasm
 gradle vegaC                      # gradle generateC, then CMake, then the tests
 gradle vegaEngines --continue     # the three, even when one of them fails
-gardle vegaAll --continue         # the three and the JVM also, even when one of them fails
+gradle vegaAll --continue         # the three and the JVM also, even when one of them fails
 ```
 
 Options:
