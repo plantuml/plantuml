@@ -3,9 +3,9 @@ output: svg
 expected-description: (Error)
 expected-status: 400
 expected-error-line: 1
-expected-error-message: 'Invalid number "1.99999999999.3" (Assumed diagram type: sequence)'
+expected-error-message: 'Invalid number "1.99999999999999999999.3" (Assumed diagram type: sequence)'
 ---
 @startuml
-autonumber 1.99999999999.3
+autonumber 1.99999999999999999999.3
 Alice -> Bob
 @enduml

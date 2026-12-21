@@ -40,6 +40,8 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import net.sourceforge.plantuml.utils.NumberParser;
+
 public class DottedNumber {
 
 	private final List<Long> nums;
@@ -63,11 +65,10 @@ public class DottedNumber {
 			final String part = m.group();
 			if (isDigit(part.charAt(0))) {
 				// use long so that a date-like start such as 20240101001 fits
-				try {
-					nums.add(Long.parseLong(part));
-				} catch (NumberFormatException e) {
+				final Long num = NumberParser.parseLongOrNull(part, 10);
+				if (num == null)
 					return null;
-				}
+				nums.add(num);
 			} else {
 				separators.add(part);
 			}

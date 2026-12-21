@@ -2,7 +2,7 @@
 output: svg
 expected-description: (Error)
 expected-status: 400
-expected-error-message: 'Number too large: 99999999999999999999 (Assumed diagram type: sequence)'
+expected-error-message: 'Invalid number "99999999999999999999" (Assumed diagram type: sequence)'
 ---
 @startuml
 Alice -> Bob : hello
