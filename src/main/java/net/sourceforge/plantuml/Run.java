@@ -308,7 +308,7 @@ public class Run {
 	}
 
 	/**
-	 * The C build is a subset of the Java one (see {@code src/teavm-c/README.md}):
+	 * The C build is a subset of the Java one (see {@code targets/plantuml-c/README.md}):
 	 * the options that need a GUI, a server, AWT or a process are accepted by the
 	 * command line, but they only print this message. The calls are guarded by
 	 * {@link TeaVM#isC()}, so that TeaVM does not compile what they would call.

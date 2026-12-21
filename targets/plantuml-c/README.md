@@ -73,23 +73,49 @@ writes on Windows, and the same metadata (source of the diagram); only the
 antialiasing differs (see "PNG output" below).
 
 `HelloWorldC` (no PlantUML code involved) is kept to validate the tool chain
-alone: set it as `mainClass` of the `c` block in `build.gradle.kts`.
+alone: `gradlew :plantuml-c:cGenerate -PteavmCMainClass=HelloWorldC`.
+
+## The folder and its Gradle tasks
+
+This folder is the Gradle subproject `:plantuml-c`. The Java code is the one of the
+root project (`src/main/java`); only what is specific to the C target lives here:
+
+| Path | What |
+|---|---|
+| `CMakeLists.txt`, `native/` | the native build, and the hand-written C the generated code links with |
+| `src/teavm/` | the source set of the TeaVM plugin, read by the TeaVM compiler only: the compiler plugin `EmfTeaVMPlugin` (ELK and EMF) and replacements for the class library (`TLock`, `TReentrantReadWriteLock`) |
+| `expected-hello.txt` | the output of `HelloWorldC` |
+
+| Task (group `c`) | What |
+|---|---|
+| `gradlew :plantuml-c:cGenerate` | Java to C, with `CMakeLists.txt` and `native/` next to the generated sources |
+| `gradlew :plantuml-c:cConfigure` | configures CMake in `targets/plantuml-c/build/c-build` |
+| `gradlew :plantuml-c:cBuild` | builds the executable: `targets/plantuml-c/build/generated/teavm/c/bin/` |
+| `gradlew vegaC` | builds it, then runs the Vega tests on it (see `tools/vega-engines/README.md`) |
+
+`cConfigure` and `cBuild` find `cmake` on the PATH, else in `CMAKE_EXE`, else (Windows) in
+the standard folders and in Visual Studio. On Windows, `-PcPlatform=ARM64` (or `x64`)
+chooses the platform; `compilec.bat` calls `cBuild` and copies `plantuml.exe` to the root
+of the repository.
 
 ## 1. Generate the C sources
 
 Requires Gradle running on JDK 17+ (like `generateJavaScript`):
 
 ```
-gradlew :generateC
+gradlew :plantuml-c:cGenerate
 ```
 
-The `:` prefix matters: the `plantuml-mcp-js` subproject also applies the TeaVM
-plugin, so a plain `generateC` would also run there and fail (no main class).
+Output: `targets/plantuml-c/build/generated/teavm/c/` (`all.txt` lists the `.c` files; Gradle
+also copies `CMakeLists.txt` and `native/` from this folder there).
 
-Output: `build/generated/teavm/c/` (`all.txt` lists the `.c` files; Gradle
-also copies `CMakeLists.txt` from this folder there).
+For a release build, run `gradlew patchCompilationInfo` first, in its own invocation, so
+that the executable reports a real version (as `.github/workflows/teavm-c.yml` does).
 
 ## 2. Build the native executable
+
+`gradlew :plantuml-c:cBuild` does both steps below (`cmake -S ... -B ...`, then
+`cmake --build`). By hand:
 
 TeaVM's C runtime detects Windows through `_MSC_VER`, so on Windows the
 compiler must be **MSVC** (or **clang-cl**). A GNU-style clang or gcc
@@ -117,9 +143,9 @@ cl    # the banner must end with "for ARM64"
 This has to be done again in every new PowerShell window. Then:
 
 ```
-cmake -S build\generated\teavm\c -B build\c-native -G Ninja
-cmake --build build\c-native
-build\generated\teavm\c\bin\plantuml.exe -tsvg mindmap.puml
+cmake -S targets\plantuml-c\build\generated\teavm\c -B targets\plantuml-c\build\c-build -G Ninja
+cmake --build targets\plantuml-c\build\c-build
+targets\plantuml-c\build\generated\teavm\c\bin\plantuml.exe -tsvg mindmap.puml
 ```
 
 If `Launch-VsDevShell.ps1` or `vcvarsall.bat` is missing, the Build Tools
@@ -129,9 +155,9 @@ installation is incomplete (for instance after an interrupted download): use
 ### Linux / macOS
 
 ```
-cmake -S build/generated/teavm/c -B build/c-native
-cmake --build build/c-native
-build/generated/teavm/c/bin/plantuml -tsvg mindmap.puml
+cmake -S targets/plantuml-c/build/generated/teavm/c -B targets/plantuml-c/build/c-build
+cmake --build targets/plantuml-c/build/c-build
+targets/plantuml-c/build/generated/teavm/c/bin/plantuml -tsvg mindmap.puml
 ```
 
 **gcc 15 needs `-fno-optimize-crc`.** gcc 15 has a new pass, `-foptimize-crc`, that recognizes the loops computing
@@ -204,10 +230,8 @@ size of the image is limited to 4096 pixels.
 native side alone, without PlantUML:
 
 ```
-gradlew :generateC -PteavmCMainClass=PngDemoC
-cmake -S build/generated/teavm/c -B build/c-native
-cmake --build build/c-native
-build/generated/teavm/c/bin/plantuml demo.png
+gradlew :plantuml-c:cBuild -PteavmCMainClass=PngDemoC
+targets/plantuml-c/build/generated/teavm/c/bin/plantuml demo.png
 ```
 
 It draws a small mind map whose boxes are sized from the measured text, and a
@@ -351,7 +375,7 @@ glyph, only for the code points Liberation Sans has no outline for:
 Files that Java reads at run time (the bundled `!theme` files and the standard
 library) are embedded in the executable, since the C build has no classpath:
 
-- Gradle (`copyNativeSources`) copies them from `src/main/resources` into
+- Gradle (`cGenerate`) copies them from `src/main/resources` into
   `native/resources`, next to the generated C: `themes/*.puml`, and in
   `stdlib/` the list (`home.spm`) and, for each library, `info.spm`, `puml.spm`,
   `json.spm`, `sprite.spm`, `svg.spm` and `image.spm` (about 7 MB,
@@ -385,7 +409,7 @@ drawn as a `UText`.
 
 It reads 71 files (68 XML files and 3 `glyphs.bin`), through `TeXResources`: there is no
 class loader in the C build, and TeaVM's resource support crashes its coroutine
-transformation. `copyNativeSources` copies them from
+transformation. `cGenerate` copies them from
 `src/main/resources/org/scilab/forge/jlatexmath` into `native/resources/jlatexmath`,
 CMake embeds them, and `MathResources` gives the library a `JlatexmathResources`,
 which reads the embedded files (`jlatexmath/...`); on the JVM, the class loaders are
@@ -407,11 +431,11 @@ PDF output goes through the OpenPDF sources, pruned and kept in
 `src/main/java/org/openpdf` (no AWT, no `Font`, `TextLayout`, `Bidi`, image
 decoders, ICC profiles, ...): there are no stand-in classes to maintain. Keep it
 that way when touching OpenPDF: a new JDK dependency in `org/openpdf` shows up as
-a `generateC` error.
+a `cGenerate` error.
 
 OpenPDF has no class loader to read its resources (AFM font metrics, glyph list,
 messages) in the C build, and TeaVM's resource support crashes its coroutine
 transformation. `BaseFont.setResourceProvider` is given `OpenPdfResources`, which
 reads the embedded files (`openpdf/...`, copied from `src/main/resources/org/openpdf`
-by `copyNativeSources`); on the JVM, `ClassLoaderResources` is used. `OpenPdfSetup`
+by `cGenerate`); on the JVM, `ClassLoaderResources` is used. `OpenPdfSetup`
 chooses one, once, before the first use of a font.

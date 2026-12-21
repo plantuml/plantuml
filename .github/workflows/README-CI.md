@@ -636,7 +636,7 @@ so that the name of the check (`test_linux (21, ubuntu-latest)`) does not change
 attached to the snapshot. Calls `teavm-c.yml`. Runs on `master` only, without waiting
 for `workflow_config`.
 
-- `generate_c`: `patchCompilationInfo`, `:generateC`, a check that the C sources contain
+- `generate_c`: `patchCompilationInfo`, `:plantuml-c:cGenerate`, a check that the C sources contain
   no coroutine (`tools/teavm-coroutines/check_no_coroutines.py`), then the upload of
   the sources (`teavm-c-sources`). Kept short: the five builds wait for it.
 - `build_windows` (x64, arm64, MSVC) and `build_unix` (Linux x64 and arm64 on Ubuntu
@@ -750,7 +750,7 @@ not wait for it. Artifacts: `vega-engines-{js,wasm,c}`.
 │ Related tasks:                                                                  │
 │   • teavmWasm ..... Experimental Wasm GC engine (buildWasmGC), copied next to   │
 │                     plantuml.js: plantuml.wasm and its runtime                  │
-│   • generateC ..... Experimental C backend (see src/teavm-c/README.md)          │
+│   • :plantuml-c:cGenerate  C backend (see targets/plantuml-c/README.md)         │
 │   • npmPackage .... npm package of the JS engine                                │
 │                                                                                 │
 │ EmbeddedResources.java (plantuml/strictuml skins as Base64) is committed in     │

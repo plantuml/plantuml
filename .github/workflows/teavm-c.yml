@@ -1,7 +1,7 @@
 name: TeaVM C (experimental)
 
 # Java -> C with TeaVM, then a native executable: MSVC on Windows, the C compiler
-# of the runner on Linux and macOS. See src/teavm-c/README.md.
+# of the runner on Linux and macOS. See targets/plantuml-c/README.md.
 #
 # The generated C is platform independent: it is produced once on Linux, then
 # compiled and smoke-tested on one runner per system and architecture
@@ -47,30 +47,29 @@ jobs:
       - name: Patch build metadata (version / git commit / timestamp)
         run: ./gradlew --no-daemon patchCompilationInfo
 
-      # ":" prefix: only the root project (plantuml-mcp-js also has a TeaVM
-      # plugin, and therefore a generateC task, without any C configuration)
+      # The C sources, with CMakeLists.txt and native/ next to them
       - name: Generate C sources
-        run: ./gradlew --no-daemon :generateC
+        run: ./gradlew --no-daemon :plantuml-c:cGenerate
 
       - name: List generated files
         run: |
-          echo "::group::[build/generated/teavm/c]"
-          ls -la build/generated/teavm/c
+          echo "::group::[targets/plantuml-c/build/generated/teavm/c]"
+          ls -la targets/plantuml-c/build/generated/teavm/c
           echo "::endgroup::"
-          echo "$(wc -l < build/generated/teavm/c/all.txt) C files"
-          test -f build/generated/teavm/c/CMakeLists.txt
+          echo "$(wc -l < targets/plantuml-c/build/generated/teavm/c/all.txt) C files"
+          test -f targets/plantuml-c/build/generated/teavm/c/CMakeLists.txt
 
       # TeaVM turns into coroutines (fibers) every method that can reach a suspension
       # (Thread.sleep, Object.wait, @Async, java.net.URL...), and its transformation
       # fails on some of them: see tools/teavm-coroutines/README.md.
       - name: Check that the C sources contain no coroutine
-        run: python3 tools/teavm-coroutines/check_no_coroutines.py build/generated/teavm/c
+        run: python3 tools/teavm-coroutines/check_no_coroutines.py targets/plantuml-c/build/generated/teavm/c
 
       - name: Upload C sources
         uses: actions/upload-artifact@v7.0.2
         with:
           name: teavm-c-sources
-          path: build/generated/teavm/c
+          path: targets/plantuml-c/build/generated/teavm/c
           retention-days: 7
 
   build_windows:

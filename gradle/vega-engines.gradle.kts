@@ -9,7 +9,7 @@
 //   gradle vegaCheckPrerequisites   what is installed, and which tasks can run
 //   gradle vegaJs                   builds plantuml.js, runs the tests in headless Chromium
 //   gradle vegaWasm                 builds plantuml-wasm.js, same
-//   gradle vegaC                    generates the C sources, builds the executable with CMake, runs it
+//   gradle vegaC                    builds the executable of the C engine (:plantuml-c:cBuild), runs it
 //   gradle vegaEngines              the three (add --continue to run all of them even if one fails)
 //   gradle vegaAll                  the three and the JVM also
 //
@@ -32,9 +32,8 @@ import java.util.concurrent.TimeUnit
 
 val vegaToolsDir = rootDir.resolve("tools/vega-engines")
 val vegaIsWindows = System.getProperty("os.name").lowercase().contains("windows")
-val vegaCSourcesDir = layout.buildDirectory.dir("generated/teavm/c").get().asFile
-// The same build folder as compilec.bat: a build made by one is reused by the other
-val vegaCBuildDir = layout.buildDirectory.dir("c-build").get().asFile
+// The C engine is built by the subproject :plantuml-c (targets/plantuml-c), absent with GPL_ONLY
+val vegaCProject = findProject(":plantuml-c")
 
 /** One prerequisite: what was found (null when missing), and how to get it. */
 class VegaProbe(val label: String, val command: List<String>?, val found: String?, val hint: String) {
@@ -105,7 +104,7 @@ fun vegaProbePlaywright(node: VegaProbe): VegaProbe {
 	}
 }
 
-/** cmake: on the PATH, else (Windows) where compilec.bat looks for it. */
+/** cmake: on the PATH, else (Windows) where :plantuml-c:cBuild looks for it (targets/plantuml-c/build.gradle.kts). */
 fun vegaProbeCMake(): VegaProbe {
 	val hint = "install CMake (https://cmake.org/download/)" +
 		(if (vegaIsWindows) " or the Visual Studio component \"C++ CMake tools for Windows\"" else "") +
@@ -271,43 +270,17 @@ fun registerVegaBrowser(taskName: String, engine: String, buildTask: String) = t
 registerVegaBrowser("vegaJs", "js", "teavm")
 registerVegaBrowser("vegaWasm", "wasm", "teavmWasm")
 
-val vegaConfigureC = tasks.register<Exec>("vegaConfigureC") {
-	description = "Configures the CMake build of the C engine (build/c-build)"
-	group = "vega"
-	dependsOn(provider { if (vegaCanRun("c")) listOf("generateC", "copyNativeSources") else emptyList() })
-	onlyIf("the prerequisites of the C engine are installed") { vegaCanRun("c") }
-	workingDir = rootDir
-	doFirst {
-		val cmake = vegaProbes.getValue("cmake").command!!
-		val options = if (vegaIsWindows) emptyList() else listOf("-DCMAKE_BUILD_TYPE=Release")
-		commandLine(cmake + listOf("-S", vegaCSourcesDir.path, "-B", vegaCBuildDir.path) + options)
-	}
-}
-
-val vegaBuildC = tasks.register<Exec>("vegaBuildC") {
-	description = "Builds the executable of the C engine with CMake (build/generated/teavm/c/bin)"
-	group = "vega"
-	dependsOn(vegaConfigureC)
-	onlyIf("the prerequisites of the C engine are installed") { vegaCanRun("c") }
-	workingDir = rootDir
-	doFirst {
-		val cmake = vegaProbes.getValue("cmake").command!!
-		// An explicit number of jobs: a bare --parallel gives make an unlimited -j
-		val jobs = Runtime.getRuntime().availableProcessors().toString()
-		commandLine(cmake + listOf("--build", vegaCBuildDir.path, "--config", "Release", "--parallel", jobs))
-	}
-}
-
 tasks.register<Exec>("vegaC") {
 	description = "Runs the Vega tests on the executable of the C engine"
 	group = "vega"
-	dependsOn(vegaBuildC)
+	dependsOn(provider { if (vegaCProject != null && vegaCanRun("c")) listOf(":plantuml-c:cBuild") else emptyList() })
 	onlyIf("the prerequisites of the C engine are installed") { vegaCanRun("c") }
+	onlyIf("the subproject :plantuml-c is part of the build") { vegaCProject != null }
 	workingDir = rootDir
 	isIgnoreExitValue = true
 	doFirst {
 		// bin/plantuml with make or Ninja, bin/Release/plantuml.exe with Visual Studio
-		val bin = File(vegaCSourcesDir, "bin")
+		val bin = vegaCProject!!.layout.buildDirectory.dir("generated/teavm/c/bin").get().asFile
 		val exe = listOf(File(bin, "plantuml"), File(bin, "plantuml.exe"), File(bin, "Release/plantuml.exe"))
 			.firstOrNull { it.isFile }
 			?: throw GradleException("The C build wrote no executable in $bin")

@@ -45,7 +45,7 @@ import net.sourceforge.plantuml.utils.Log;
  * (see {@link QuantUtils#compressPackedARGB}), for a smaller PNG.
  *
  * <p>
- * Ported to C for the TeaVM C build (src/teavm-c/native/plantuml_png.c): keep
+ * Ported to C for the TeaVM C build (targets/plantuml-c/native/plantuml_png.c): keep
  * both in step.
  * </p>
  */

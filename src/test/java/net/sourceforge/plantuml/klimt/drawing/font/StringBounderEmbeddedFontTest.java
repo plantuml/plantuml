@@ -65,7 +65,7 @@ class StringBounderEmbeddedFontTest {
 
 	private static final StringBounder SB = new StringBounderEmbeddedFont(FileFormat.PNG);
 
-	private static final File FONTS = new File("src/teavm-c/native/fonts");
+	private static final File FONTS = new File("targets/plantuml-c/native/fonts");
 
 	private static UFont sans(UFontFace face, int size) {
 		return UFontFactory.build("SansSerif", face, size);

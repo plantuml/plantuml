@@ -65,6 +65,22 @@ if (javaVersion.isCompatibleWith(JavaVersion.VERSION_11) && !isGPLOnly) {
     println("Skipping plantuml-natif (as it requires Java 11 or higher)")
 }
 
+// The targets compiled by TeaVM from the same Java code live under targets/.
+// Like the license variants, only the physical directory moves: the Gradle
+// project path stays ":plantuml-xxx".
+fun includeTarget(name: String) {
+	include(name)
+	project(":$name").projectDir = file("targets/$name")
+}
+
+// TeaVM C build: the native executable (targets/plantuml-c). Requires Java 11+ to
+// configure, like the other TeaVM-related tooling (Java 17+ to run TeaVM).
+if (javaVersion.isCompatibleWith(JavaVersion.VERSION_11) && !isGPLOnly) {
+    includeTarget("plantuml-c")
+} else {
+    println("Skipping plantuml-c (as it requires Java 11 or higher)")
+}
+
 // TeaVM headless JS build powering the Node-based PlantUML MCP server
 // (plantuml-mcp-js). Like the other TeaVM-related tooling, it requires Java 11+.
 if (javaVersion.isCompatibleWith(JavaVersion.VERSION_11) && !isGPLOnly) {

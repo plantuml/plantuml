@@ -39,7 +39,7 @@ import org.teavm.interop.Unmanaged;
 import org.teavm.interop.c.Include;
 
 /**
- * Raw binding to the standard input and output (src/teavm-c/native/plantuml_stdin.h).
+ * Raw binding to the standard input and output (targets/plantuml-c/native/plantuml_stdin.h).
  * Use {@link StdinStream} and {@link StdoutStream}, not this class.
  *
  * Same rules as {@link NativeCanvas}: only native methods, primitive arrays are

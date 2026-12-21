@@ -39,7 +39,7 @@ import org.teavm.interop.Unmanaged;
 import org.teavm.interop.c.Include;
 
 /**
- * Raw bindings to the C facade over plutovg (src/teavm-c/native/plantuml_canvas.h).
+ * Raw bindings to the C facade over plutovg (targets/plantuml-c/native/plantuml_canvas.h).
  *
  * TeaVM's C backend turns each call to these native methods into a direct call
  * to the C function named by {@link Import}, and {@link Include} adds

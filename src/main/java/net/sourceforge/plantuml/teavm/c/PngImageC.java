@@ -37,7 +37,7 @@ package net.sourceforge.plantuml.teavm.c;
 /**
  * Encodes a raster image (ARGB pixels) as a PNG in C, losslessly (no palette,
  * no packing of the channels), as javax.imageio does for an image embedded in an
- * SVG (src/teavm-c/native/plantuml_png.h), and decodes an image file into
+ * SVG (targets/plantuml-c/native/plantuml_png.h), and decodes an image file into
  * pixels. Only call it when {@code TeaVM.isC()}.
  */
 public final class PngImageC {
