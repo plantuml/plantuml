@@ -55,7 +55,7 @@ class GlyphOutlinesTest {
 		out.writeByte(v);
 	}
 
-	/** The file of the format of tools/jlatexmath-glyphs/GenerateGlyphOutlines. */
+	/** The file of the format of tools/generators/jlatexmath-glyphs/GenerateGlyphOutlines. */
 	private static byte[] sample() throws IOException {
 		final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
 		final DataOutputStream out = new DataOutputStream(bytes);

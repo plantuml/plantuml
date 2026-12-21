@@ -7,7 +7,7 @@ The `.clide` directory contains the resources for the [Command Line IDE (`CLIDE`
 ## 📦️ Sources of those stubs
 
 See sources of those stubs, here:
-- [`tools/clide_stubs`](/tools/clide_stubs)
+- [`tools/clide/stubs`](/tools/clide/stubs)
 
 ## 🔖 Reference
 

@@ -637,7 +637,7 @@ attached to the snapshot. Calls `teavm-c.yml`. Runs on `master` only, without wa
 for `workflow_config`.
 
 - `generate_c`: `patchCompilationInfo`, `:plantuml-c:cGenerate`, a check that the C sources contain
-  no coroutine (`tools/teavm-coroutines/check_no_coroutines.py`), then the upload of
+  no coroutine (`tools/teavm-checks/check_no_coroutines.py`), then the upload of
   the sources (`teavm-c-sources`). Kept short: the five builds wait for it.
 - `build_windows` (x64, arm64, MSVC) and `build_unix` (Linux x64 and arm64 on Ubuntu
   22.04 for an old glibc, macOS arm64): build, smoke tests, upload of
@@ -645,7 +645,7 @@ for `workflow_config`.
 
 There is no coroutine check of the JavaScript engines here: TeaVM 0.17 disables async
 support by default (`asyncEnabled`, never set by PlantUML), so the compiler itself fails
-on any reachable `@Async` method (see `tools/teavm-coroutines/README.md`).
+on any reachable `@Async` method (see `tools/teavm-checks/README.md`).
 
 ### 10. `vega_engines` - Vega on the TeaVM Engines
 

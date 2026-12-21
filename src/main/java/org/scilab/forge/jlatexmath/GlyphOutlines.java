@@ -25,7 +25,7 @@ import java.util.Set;
 
 /**
  * The outlines of the glyphs of the TeX fonts, read from a {@code glyphs.bin}
- * file made by {@code tools/jlatexmath-glyphs/GenerateGlyphOutlines.java} (the
+ * file made by {@code tools/generators/jlatexmath-glyphs/GenerateGlyphOutlines.java} (the
  * format is described there).
  * <p>
  * No dependency on {@code java.awt}, {@code javax.*} or reflection: the same

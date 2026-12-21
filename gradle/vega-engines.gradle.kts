@@ -93,7 +93,7 @@ fun vegaProbeNode(): VegaProbe {
 }
 
 fun vegaProbePlaywright(node: VegaProbe): VegaProbe {
-	val install = "cd tools/browser-test && npm ci && npx playwright install chromium"
+	val install = "cd tools/browser/checks && npm ci && npx playwright install chromium"
 	if (node.ok == false)
 		return VegaProbe("Playwright + Chromium", null, null, "needs Node.js first, then: $install")
 	val result = vegaRun(listOf("node", vegaToolsDir.resolve("check-playwright.js").path), 120)
@@ -101,7 +101,7 @@ fun vegaProbePlaywright(node: VegaProbe): VegaProbe {
 	return when (result.first) {
 		0 -> VegaProbe("Playwright + Chromium", null, vegaFirstLine(result.second), install)
 		4 -> VegaProbe("Playwright + Chromium", null, null,
-			"${vegaFirstLine(result.second)}\n      -> cd tools/browser-test && npx playwright install --with-deps chromium")
+			"${vegaFirstLine(result.second)}\n      -> cd tools/browser/checks && npx playwright install --with-deps chromium")
 		else -> VegaProbe("Playwright + Chromium", null, null, install)
 	}
 }

@@ -48,11 +48,11 @@ Step 2a, drawing through a canvas instead of `java.awt.Graphics2D`:
 Step 2b-2, the glyphs as paths (no AWT font any more for the new canvas):
 
 - added: `GlyphOutlines`, the reader of the `glyphs.bin` files made by
-  `tools/jlatexmath-glyphs/GenerateGlyphOutlines.java` (no AWT, no `javax.*`,
+  `tools/generators/jlatexmath-glyphs/GenerateGlyphOutlines.java` (no AWT, no `javax.*`,
   no reflection: it gives the outline of a glyph to a `Sink`, in font units);
 - modified: `FontInfo` has `getGlyphs()` (the outlines of its font, read on the
   first use) and `getFontInfo(int)`. `getFont()` stays for the AWT canvas.
-- checked by `tools/jlatexmath-glyphs/CheckGlyphOutlines.java`: the 51 fonts
+- checked by `tools/generators/jlatexmath-glyphs/CheckGlyphOutlines.java`: the 51 fonts
   (base, Cyrillic, Greek) and 5229 glyphs read through `GlyphOutlines` differ
   from the AWT outlines by 0.84% of the area at most.
 
@@ -108,7 +108,7 @@ Phase 3, step 3a, no more AWT canvas, AWT fonts or Swing:
   `DefaultTeXFontParser.createFont` and every `java.awt.Font`
   (`Char.getFont`, `FontInfo.getFont`);
 - the 46 TTF files are not in the jar any more: they moved to
-  `tools/jlatexmath-glyphs/ttf`, with the generator and the checker of
+  `tools/generators/jlatexmath-glyphs/ttf`, with the generator and the checker of
   `glyphs.bin` (the generator makes the same three files again).
 
 Phase 3, step 3e, one place for the resources:

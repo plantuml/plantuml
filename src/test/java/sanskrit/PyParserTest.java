@@ -26,7 +26,7 @@ import org.junit.jupiter.api.TestFactory;
  * The tree built by {@link PyParser} must be the one CPython builds. Two
  * checks: the small syntax files of {@code python-ast} against the reference
  * dumps stored next to them, and every test script of {@code python} against
- * a dump made on the fly by {@code tools/dump_ast.py} (skipped when python3 is
+ * a dump made on the fly by {@code tools/dump-ast.py} (skipped when python3 is
  * not available).
  */
 class PyParserTest {
@@ -61,13 +61,13 @@ class PyParserTest {
 
 	private static Path findProjectRoot(Path from) {
 		for (Path dir = from; dir != null; dir = dir.getParent())
-			if (Files.exists(dir.resolve("tools").resolve("dump_ast.py")))
+			if (Files.exists(dir.resolve("tools").resolve("dump-ast.py")))
 				return dir;
 		return null;
 	}
 
 	private static String cpythonDump(Path root, Path script) throws Exception {
-		ProcessBuilder pb = new ProcessBuilder("python3", "-I", root.resolve("tools").resolve("dump_ast.py").toString(),
+		ProcessBuilder pb = new ProcessBuilder("python3", "-I", root.resolve("tools").resolve("dump-ast.py").toString(),
 				script.toString());
 		pb.directory(root.toFile());
 		pb.redirectError(ProcessBuilder.Redirect.DISCARD);
@@ -82,7 +82,7 @@ class PyParserTest {
 	List<DynamicTest> testScriptsMatchCPython() throws Exception {
 		Path dir = resource("python");
 		Path root = findProjectRoot(dir);
-		assumeTrue(root != null, "tools/dump_ast.py not found");
+		assumeTrue(root != null, "tools/dump-ast.py not found");
 		try {
 			Process p = new ProcessBuilder("python3", "--version").start();
 			p.getInputStream().readAllBytes();

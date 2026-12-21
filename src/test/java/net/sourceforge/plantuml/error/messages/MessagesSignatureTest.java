@@ -72,7 +72,7 @@ class MessagesSignatureTest {
 		n = ((RSAPublicKey) key.getPublic()).getModulus();
 	}
 
-	// What tools/messages-signature/SignMessages.java does: the standard SHA512withRSA of Java
+	// What tools/generators/messages-signature/SignMessages.java does: the standard SHA512withRSA of Java
 	private static String signatureOf(String content, KeyPair keyPair) throws Exception {
 		final Signature signer = Signature.getInstance("SHA512withRSA");
 		signer.initSign(keyPair.getPrivate());
@@ -166,7 +166,7 @@ class MessagesSignatureTest {
 
 	@Test
 	void realFileIsSignedWithTheDedicationKey() {
-		// Fails as long as messages.yaml is not signed with tools/messages-signature/SignMessages.java
+		// Fails as long as messages.yaml is not signed with tools/generators/messages-signature/SignMessages.java
 		assertEquals(new ArrayList<String>(), MessagesLoader.loadDefault().getProblems());
 	}
 

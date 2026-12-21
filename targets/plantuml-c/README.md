@@ -282,7 +282,7 @@ of Java's composite font. "SansSerif" does not take every character from Arial:
 those Arial lacks (CJK...) and those of its exclusion ranges in Java's
 `fontconfig.properties` (dashes, typographic quotes, ellipsis...) come from
 fallback fonts. Their widths are measured once with Java on Windows and kept in
-`tools/font-metrics/sansserif-windows.txt`.
+`tools/generators/font-metrics/sansserif-windows.txt`.
 Text with characters of complex scripts (combining marks, Hebrew...) may differ
 slightly: Java2D shapes it with HarfBuzz.
 
@@ -290,15 +290,15 @@ The metrics come from `LiberationSansMetrics`, generated from the TTF files and
 the measured widths:
 
 ```
-java tools/font-metrics/GenerateFontMetrics.java
+java tools/generators/font-metrics/GenerateFontMetrics.java
 ```
 
 To measure the widths again (on Windows only, with a Western locale):
 
 ```
 gradlew compileJava
-java -cp build/classes/java/main tools/font-metrics/MeasureLogicalFonts.java
-java tools/font-metrics/GenerateFontMetrics.java
+java -cp build/classes/java/main tools/generators/font-metrics/MeasureLogicalFonts.java
+java tools/generators/font-metrics/GenerateFontMetrics.java
 ```
 
 `StringBounderEmbeddedFontTest` checks the tables against Java2D on the same
@@ -367,7 +367,7 @@ glyph, only for the code points Liberation Sans has no outline for:
   returns `null` in C. Any new use of `java.net.URL`, `Thread.sleep`,
   `Object.wait`... on the path from `Run` will bring the problem back.
   The JavaScript build uses no coroutine either (no worker thread, no `@Async`:
-  see `PendingResources`), and `tools/teavm-coroutines/check_no_coroutines.py`
+  see `PendingResources`), and `tools/teavm-checks/check_no_coroutines.py`
   fails the CI when either output contains one again.
 
 ## Embedded files (themes, standard library)

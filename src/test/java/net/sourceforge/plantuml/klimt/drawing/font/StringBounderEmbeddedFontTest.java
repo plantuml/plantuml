@@ -127,14 +127,14 @@ class StringBounderEmbeddedFontTest {
 		assertEquals("sans-serif", StringBounderEmbeddedFont.firstFamily("sans-serif"));
 	}
 
-	// The widths measured with Java on Windows (tools/font-metrics), any OS
+	// The widths measured with Java on Windows (tools/generators/font-metrics), any OS
 	@Test
 	void testMeasuredWindowsWidths() throws IOException {
 		final UFontFace[] faces = { UFontFace.normal(), UFontFace.bold(), UFontFace.italic(),
 				UFontFace.boldItalic() };
 		final StringBounder without = StringBounderEmbeddedFont.withoutWindowsWidths(FileFormat.PNG);
 		int count = 0;
-		for (String line : Files.readAllLines(Paths.get("tools/font-metrics/sansserif-windows.txt"),
+		for (String line : Files.readAllLines(Paths.get("tools/generators/font-metrics/sansserif-windows.txt"),
 				StandardCharsets.UTF_8)) {
 			if (line.startsWith("#"))
 				continue;

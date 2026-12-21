@@ -113,6 +113,8 @@ The same Java code is also built for the browser (JavaScript and WebAssembly), a
 native executable through C, as an MCP server for Node.js and as a GraalVM native image.
 Each target is a subproject of [`targets/`](../targets/README.md), whose README gives
 the tasks, outputs, workflows and Vega tests of each one.
+The scripts that check, benchmark and maintain these targets are in
+[`tools/`](../tools/README.md).
 
 ### Building a native image
 
