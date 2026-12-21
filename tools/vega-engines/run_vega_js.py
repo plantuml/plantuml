@@ -26,7 +26,7 @@ checked. Unlike the JVM tests, the engine is not given the file name of the test
 (%filename() and friends differ).
 
 Usually started by Gradle (gradle vegaJs, gradle vegaWasm build the engine first). By hand,
-after `gradle teavm` (or `gradle teavmWasm` for --engine wasm):
+after `gradle :plantuml-js:jsBuild` (or `gradle :plantuml-js:wasmBuild` for --engine wasm):
     python3 tools/vega-engines/run_vega_js.py
     python3 tools/vega-engines/run_vega_js.py --engine wasm
     python3 tools/vega-engines/run_vega_js.py archimate -v --diff   # paths containing "archimate"
@@ -51,7 +51,7 @@ import vega_common as vc  # noqa: E402  (shared parsing and normalisation)
 REPO_ROOT = vc.REPO_ROOT
 VEGA_DIR = vc.VEGA_DIR
 HOST_JS = Path(__file__).resolve().parent / "engine-host.js"
-DEFAULT_ENGINE_DIR = REPO_ROOT / "build" / "generated" / "teavm" / "js"
+DEFAULT_ENGINE_DIR = REPO_ROOT / "targets" / "plantuml-js" / "build" / "generated" / "teavm" / "js"
 
 # output format of the YAML header -> (renderToString format, extension of the reference file)
 SUPPORTED_FORMATS = {

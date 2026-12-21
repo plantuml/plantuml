@@ -430,7 +430,7 @@ so that the name of the check (`test_linux (21, ubuntu-latest)`) does not change
 │                                                                                 │
 │  ┌──────────────┐     ┌──────────────┐    ┌─────────────────────────────────┐   │
 │  │   Checkout   │───▶│ Setup JDK 21 │───▶│         gradle clean build      │   │
-│  └──────────────┘     │  + cache     │    │               teavmZip          │   │
+│  └──────────────┘     │  + cache     │    │       :plantuml-js:jsZip        │   │
 │                       └──────────────┘    │  generateMetadataFileFor...     │   │
 │                                           │  generatePomFileFor...          │   │
 │                                           │              -x test            │   │
@@ -675,7 +675,7 @@ not wait for it. Artifacts: `vega-engines-{js,wasm,c}`.
 │                                                                                │
 │  build_artifacts job:                                                          │
 │  ┌─────────────────────────────────────────────────────────────────────────┐   │
-│  │  gradle clean build teavmZip generate*Publication -x test               │   │
+│  │  gradle clean build :plantuml-js:jsZip generate*Publication -x test     │   │
 │  └─────────────────────────────────────────────────────────────────────────┘   │
 │                                                                                │
 │  Task                              │  Output                                   │
@@ -684,7 +684,8 @@ not wait for it. Artifacts: `vega-engines-{js,wasm,c}`.
 │  build (includes jar) ............ │  build/libs/plantuml-{ver}.jar            │
 │                                    │  build/libs/plantuml-{ver}-sources.jar    │
 │                                    │  build/libs/plantuml-{ver}-javadoc.jar    │
-│  teavmZip ........................ │  build/libs/js-plantuml-{ver}.zip         │
+│  :plantuml-js:jsZip .............. │  targets/plantuml-js/build/libs/          │
+│                                    │    js-plantuml-{ver}.zip                  │
 │  generateMetadataFileFor......... │  build/publications/maven/                 │
 │  generatePomFileFor.............. │                                            │
 │  signMavenPublication ........... │  *.asc signature files                     │
@@ -706,19 +707,19 @@ not wait for it. Artifacts: `vega-engines-{js,wasm,c}`.
 │    └── test ...................... │    ├── tests/                             │
 │    └── jacocoTestReport .......... │    ├── jacoco/                            │
 │    └── jdepend ................... │    ├── jdepend/                           │
-│    └── teavm ..................... │    └── js-plantuml/                       │
+│    └── :plantuml-js:jsBuild ...... │    └── js-plantuml/                       │
 │                                                                                │
 └────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### TeaVM Build Pipeline (build.gradle.kts)
+### TeaVM Build Pipeline (targets/plantuml-js/build.gradle.kts)
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────┐
 │                           TeaVM JavaScript Generation                           │
 ├─────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                 │
-│ Source: src/main/java/ is compiled as is by the TeaVM Gradle plugin.            │
+│ Source: src/main/java/ is compiled as is by :plantuml-js (TeaVM plugin).        │
 │ No preprocessing step: SJPP is not run for TeaVM.                               │
 │                                                                                 │
 │ ┌──────────────────────┐                                                        │
@@ -729,18 +730,18 @@ not wait for it. Artifacts: `vega-engines-{js,wasm,c}`.
 │            │                                                                    │
 │            ▼                                                                    │
 │ ┌──────────────────────┐                                                        │
-│ │        teavm         │  Copy the companion files from src/main/teavm          │
+│ │       jsBuild        │  Copy the companion files from targets/plantuml-js     │
 │ │                      │  (web/, generated/, stdlib/, vendor/), flat,           │
 │ │                      │  next to plantuml.js                                   │
 │ └──────────┬───────────┘                                                        │
 │            │                                                                    │
 │            ▼                                                                    │
 │ ┌──────────────────────┐                                                        │
-│ │       teavmZip       │  Create distributable ZIP                              │
+│ │        jsZip         │  Create distributable ZIP                              │
 │ │                      │  Output: build/libs/js-plantuml-{ver}.zip              │
 │ └──────────────────────┘                                                        │
 │                                                                                 │
-│ Contents of js-plantuml-{ver}.zip (see src/main/teavm/README.md):               │
+│ Contents of js-plantuml-{ver}.zip (see targets/plantuml-js/README.md):          │
 │   • plantuml.js ............ Compiled JavaScript (the engine)                   │
 │   • *.html, main.js ........ Demo pages and scripts, preview/, vendor/          │
 │   • themes.js, emoji.js .... Generated by PlantUML itself                       │
@@ -748,10 +749,10 @@ not wait for it. Artifacts: `vega-engines-{js,wasm,c}`.
 │   • viz-global.js .......... GraphViz library for DOT diagrams                  │
 │                                                                                 │
 │ Related tasks:                                                                  │
-│   • teavmWasm ..... Experimental Wasm GC engine (buildWasmGC), copied next to   │
+│   • wasmBuild ..... Experimental Wasm GC engine (buildWasmGC), copied next to   │
 │                     plantuml.js: plantuml.wasm and its runtime                  │
 │   • :plantuml-c:cGenerate  C backend (see targets/plantuml-c/README.md)         │
-│   • npmPackage .... npm package of the JS engine                                │
+│   • :plantuml-mit:npmPackage  npm package of the JS engine (MIT flavor)         │
 │                                                                                 │
 │ EmbeddedResources.java (plantuml/strictuml skins as Base64) is committed in     │
 │ src/main/java/net/sourceforge/plantuml/teavm/; it is not rebuilt by Gradle.     │
@@ -898,7 +899,7 @@ git push origin v1.2024.8
 gradle clean build -x test
 
 # Build JavaScript version
-gradle teavmZip
+gradle :plantuml-js:jsZip
 
 # Run tests
 gradle test

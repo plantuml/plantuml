@@ -198,7 +198,7 @@ jobs:
           .github/scripts/print-gradle-properties-and-release-version.sh
           ./gradlew patchCompilationInfo
           ./gradlew clean build \
-            teavmZip \
+            :plantuml-js:jsZip \
             generateMetadataFileForMavenPublication generatePomFileForMavenPublication \
             -x test
           echo "::group::[List JAR]"
@@ -231,6 +231,7 @@ jobs:
           path: |
             build/libs
             build/publications
+            targets/plantuml-js/build/libs
             license-variants/plantuml-asl/build/libs
             license-variants/plantuml-bsd/build/libs
             license-variants/plantuml-epl/build/libs
@@ -256,7 +257,7 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: js-plantuml-zip
-          path: build/libs/js-plantuml-*.zip
+          path: targets/plantuml-js/build/libs/js-plantuml-*.zip
           if-no-files-found: error
           retention-days: 30
 
@@ -288,12 +289,12 @@ jobs:
           name: js-plantuml-zip
           path: build/libs
 
-      - name: Extract JS files into build/generated/teavm/js
+      - name: Extract JS files into targets/plantuml-js/build/generated/teavm/js
         run: |
-          mkdir -p build/generated/teavm/js
-          unzip -o build/libs/js-plantuml-*.zip -d build/generated/teavm/js
-          echo "::group::[List build/generated/teavm/js]"
-          ls -la build/generated/teavm/js/
+          mkdir -p targets/plantuml-js/build/generated/teavm/js
+          unzip -o build/libs/js-plantuml-*.zip -d targets/plantuml-js/build/generated/teavm/js
+          echo "::group::[List targets/plantuml-js/build/generated/teavm/js]"
+          ls -la targets/plantuml-js/build/generated/teavm/js/
           echo "::endgroup::"
 
       - name: Build Site for GH Page (without TeaVM rebuild)
@@ -396,6 +397,7 @@ jobs:
           path: |
             build/libs
             build/publications
+            targets/plantuml-js/build/libs
             license-variants/plantuml-asl/build/libs
             license-variants/plantuml-bsd/build/libs
             license-variants/plantuml-epl/build/libs
@@ -415,6 +417,7 @@ jobs:
           path: |
             build/libs/*
             build/publications/maven/*
+            targets/plantuml-js/build/libs/*
             license-variants/plantuml-asl/build/libs
             license-variants/plantuml-bsd/build/libs
             license-variants/plantuml-epl/build/libs

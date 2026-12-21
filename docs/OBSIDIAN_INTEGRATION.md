@@ -199,7 +199,7 @@ engine uses the registered data.
 This document lives in `docs/`, alongside `GITHUB_INTEGRATION.md`,
 `NOTION_INTEGRATION.md`, and `OUTLINE_INTEGRATION.md`. The engine files it
 describes live in
-[`src/main/teavm/`](../src/main/teavm/) (sources split by origin, see its README; `gradlew teavm` assembles them flat next to `plantuml.js`):
+[`targets/plantuml-js/`](../targets/plantuml-js/) (sources split by origin, see its README; `gradlew :plantuml-js:jsBuild` assembles them flat next to `plantuml.js`):
 
 | File | Description |
 |------|-------------|

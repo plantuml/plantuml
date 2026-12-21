@@ -21,7 +21,7 @@ import org.junit.jupiter.api.IndicativeSentencesGeneration;
 import org.junit.jupiter.api.Test;
 
 /**
- * Guards src/main/teavm/generated/sprites.js against drift.
+ * Guards targets/plantuml-js/generated/sprites.js against drift.
  * <p>
  * The browser build has no classpath: it reads the internal SVG sprites (the
  * ArchiMate icons) from sprites.js, written by {@link SpritesJsGenerator}. A
@@ -32,11 +32,11 @@ import org.junit.jupiter.api.Test;
 class SpritesJsTest {
 
 	/**
-	 * sprites.js is not on the classpath (src/main/teavm is outside
+	 * sprites.js is not on the classpath (targets/plantuml-js is outside
 	 * src/main/resources), so it is read from the working tree. Gradle runs the
 	 * tests from the project directory.
 	 */
-	private static final Path SPRITES_JS = Paths.get("src/main/teavm/generated/sprites.js");
+	private static final Path SPRITES_JS = Paths.get("targets/plantuml-js/generated/sprites.js");
 
 	private static final Pattern ENTRY = Pattern.compile("^g\\.PLANTUML_SPRITES\\[\"(.*?)\"\\]=\"(.*)\";$",
 			Pattern.MULTILINE);

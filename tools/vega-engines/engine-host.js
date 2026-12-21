@@ -10,7 +10,7 @@
 //   {"id": 1, "ok": true, "result": "..."}      the string given by renderToString
 //   {"id": 1, "ok": false, "error": "..."}      the error message
 //
-// usage: node engine-host.js dir=<build/generated/teavm/js> [engine=js|wasm] [timeout=<ms>]
+// usage: node engine-host.js dir=<targets/plantuml-js/build/generated/teavm/js> [engine=js|wasm] [timeout=<ms>]
 //
 // The engine is the one users get: plantuml.js (or plantuml-wasm.js), with the stdlib bundles,
 // themes.js, sprites.js... fetched over http from the same folder as on a real page. The files a
@@ -34,7 +34,7 @@ const moduleFile = engine === 'wasm' ? 'plantuml-wasm.js' : 'plantuml.js';
 
 if (!fs.existsSync(path.join(dir, moduleFile))) {
   process.stderr.write(`${moduleFile} not found in ${dir}` + (engine === 'wasm'
-    ? ' (build it with: gradle teavmWasm)\n' : ' (build it with: gradle teavm)\n'));
+    ? ' (build it with: gradle :plantuml-js:wasmBuild)\n' : ' (build it with: gradle :plantuml-js:jsBuild)\n'));
   process.exit(2);
 }
 

@@ -6,8 +6,8 @@
 //
 // usage: node build.js [in=<viz-global.js>] [out=<viz-global-nowasm.js>] [minify=false]
 //
-//   in      default: ../../src/main/teavm/vendor/viz-global.js
-//   out     default: ../../src/main/teavm/nowasm/viz-global-nowasm.js
+//   in      default: ../../targets/plantuml-js/vendor/viz-global.js
+//   out     default: ../../targets/plantuml-js/nowasm/viz-global-nowasm.js
 //   minify  default: true (terser, compress off, mangle on: see below)
 //
 // The tools come from this folder's package.json, at pinned versions
@@ -41,8 +41,8 @@ for (const a of process.argv.slice(2)) {
 	args[m[1]] = m[2];
 }
 const repo = path.resolve(__dirname, '..', '..');
-const input = path.resolve(args.in || path.join(repo, 'src/main/teavm/vendor/viz-global.js'));
-const output = path.resolve(args.out || path.join(repo, 'src/main/teavm/nowasm/viz-global-nowasm.js'));
+const input = path.resolve(args.in || path.join(repo, 'targets/plantuml-js/vendor/viz-global.js'));
+const output = path.resolve(args.out || path.join(repo, 'targets/plantuml-js/nowasm/viz-global-nowasm.js'));
 const minify = args.minify !== 'false';
 
 function fail(msg) {

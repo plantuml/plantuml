@@ -13,7 +13,7 @@ cp "build/libs/plantuml-${RELEASE_VERSION}.jar" "github_release/plantuml-${RELEA
 cp "build/java8/plantuml.jar" "github_release/plantuml-java8-${RELEASE_VERSION}.jar"
 cp "build/libs/plantuml-${RELEASE_VERSION}-javadoc.jar" "github_release/plantuml-${RELEASE_VERSION}-javadoc.jar"
 cp "build/libs/plantuml-${RELEASE_VERSION}-sources.jar" "github_release/plantuml-${RELEASE_VERSION}-sources.jar"
-cp "build/libs/js-plantuml-${RELEASE_VERSION}.zip" "github_release/js-plantuml-${RELEASE_VERSION}.zip"
+cp "targets/plantuml-js/build/libs/js-plantuml-${RELEASE_VERSION}.zip" "github_release/js-plantuml-${RELEASE_VERSION}.zip"
 cp "build/native-image/native-plantuml-windows-amd64-${RELEASE_VERSION}.zip" "github_release/native-plantuml-windows-amd64-${RELEASE_VERSION}.zip"
 cp "build/native-image/native-plantuml-linux-amd64-${RELEASE_VERSION}.zip" "github_release/native-plantuml-linux-amd64-${RELEASE_VERSION}.zip"
 cp "build/native-image/native-plantuml-linux-arm64-${RELEASE_VERSION}.zip" "github_release/native-plantuml-linux-arm64-${RELEASE_VERSION}.zip"

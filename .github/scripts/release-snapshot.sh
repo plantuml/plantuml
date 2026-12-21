@@ -23,7 +23,7 @@ cp "build/libs/plantuml-${RELEASE_VERSION}.jar" "github_release/plantuml-SNAPSHO
 cp "build/java8/plantuml.jar" "github_release/plantuml-java8-SNAPSHOT.jar"
 cp "build/libs/plantuml-${RELEASE_VERSION}-javadoc.jar" "github_release/plantuml-SNAPSHOT-javadoc.jar"
 cp "build/libs/plantuml-${RELEASE_VERSION}-sources.jar" "github_release/plantuml-SNAPSHOT-sources.jar"
-cp "build/libs/js-plantuml-${RELEASE_VERSION}.zip" "github_release/js-plantuml-SNAPSHOT.zip"
+cp "targets/plantuml-js/build/libs/js-plantuml-${RELEASE_VERSION}.zip" "github_release/js-plantuml-SNAPSHOT.zip"
 # Experimental C executables (Java -> C with TeaVM): optional, their build must not block the snapshot.
 # Each entry is <artifact suffix>:<name in the release>:<executable>; every artifact is downloaded
 # in its own folder (build/executable/plantuml-<artifact suffix>).

@@ -122,14 +122,14 @@ PlantUML can be compiled to JavaScript with [TeaVM](https://teavm.org/) to run e
 git clone https://github.com/plantuml/plantuml.git
 cd plantuml
 chmod +x ./gradlew
-./gradlew clean teavm -Pfast
-cp ./build/generated/teavm/js/plantuml.js $YOUR_PROJECT/plantuml.js
-cp ./build/generated/teavm/js/viz-global.js $YOUR_PROJECT/viz-global.js
+./gradlew clean :plantuml-js:jsBuild -Pfast
+cp ./targets/plantuml-js/build/generated/teavm/js/plantuml.js $YOUR_PROJECT/plantuml.js
+cp ./targets/plantuml-js/build/generated/teavm/js/viz-global.js $YOUR_PROJECT/viz-global.js
 ```
 
 The `-Pfast` flag skips the slow parts of a regular build (tests, Javadoc, JaCoCo) so you only get the TeaVM output. The `viz-global.js` file provides [Viz.js](https://github.com/mdaines/viz-js) (Graphviz) support for diagrams that rely on Dot layout.
 
-The `teavm` task also copies the PlantUML stdlib bundles and a ready-to-use `index.html` demo into `./build/generated/teavm/js/`.
+The `jsBuild` task also copies the PlantUML stdlib bundles and a ready-to-use `index.html` demo into `./targets/plantuml-js/build/generated/teavm/js/`.
 
 For a live example of client-side rendering, see the [JavaScript PlantUML Demo](https://plantuml.github.io/plantuml/js-plantuml).
 

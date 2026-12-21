@@ -27,7 +27,7 @@ const pw = loadPlaywright();
 
 if (!fs.existsSync(path.join(dir, 'sprites.js'))) {
   console.error('sprites.js not found next to the engine in ' + dir);
-  console.error('It is produced by SpritesJsGenerator and copied by the teavm and npmPackage tasks.');
+  console.error('It is produced by SpritesJsGenerator and copied by the :plantuml-js:jsBuild and npmPackage tasks.');
   process.exit(2);
 }
 
