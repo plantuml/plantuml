@@ -129,7 +129,7 @@ public final class JlatexmathJsGenerator {
 			final String name = prefix + file.getName();
 			if (file.isDirectory())
 				collect(file, name + "/", names);
-			// Same files as the C build embeds (copyNativeSources)
+			// Same files as the C build embeds (:plantuml-c:cGenerate)
 			else if (name.endsWith(".xml") || name.endsWith("/glyphs.bin"))
 				names.add(name);
 		}

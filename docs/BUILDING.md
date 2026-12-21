@@ -107,6 +107,13 @@ To skip tests and javadoc, use :
 gradlew build -x test -x javadoc
 ```
 
+### Other targets
+
+The same Java code is also built for the browser (JavaScript and WebAssembly), as a
+native executable through C, as an MCP server for Node.js and as a GraalVM native image.
+Each target is a subproject of [`targets/`](../targets/README.md), whose README gives
+the tasks, outputs, workflows and Vega tests of each one.
+
 ### Building a native image
 
 The `plantuml-native` subproject (`targets/plantuml-native`) builds a GraalVM native binary of the same code as `plantuml.jar` (headless CLI). CI builds it for official releases only (`native-image-release.yml`); the snapshot ships the experimental TeaVM C executables instead (see [`targets/plantuml-c/README.md`](../targets/plantuml-c/README.md)).

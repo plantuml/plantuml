@@ -9,7 +9,7 @@ of this folder:
 | `plantuml-asl`     | `:plantuml-asl`       | `asl-license.txt`     | JAR content check               |
 | `plantuml-bsd`     | `:plantuml-bsd`       | `bsd-license.txt`     |                                 |
 | `plantuml-epl`     | `:plantuml-epl`       | `epl-license.txt`     | fat JAR (embeds dependencies)   |
-| `plantuml-gplv2`   | `:plantuml-gplv2`     | `gplv2-license.txt`   | GraalVM native image            |
+| `plantuml-gplv2`   | `:plantuml-gplv2`     | `gplv2-license.txt`   | GraalVM native image (not the released one: that is `:plantuml-native`, see `targets/`) |
 | `plantuml-lgpl`    | `:plantuml-lgpl`      | `lgpl-license.txt`    |                                 |
 | `plantuml-mit`     | `:plantuml-mit`       | `mit-license.txt`     | TeaVM JS engine + npm package   |
 | `plantuml-mit-light` | `:plantuml-mit-light` | (reuses `plantuml-mit`) | MIT JAR without heavy resources |

@@ -51,7 +51,7 @@ import net.sourceforge.plantuml.teavm.c.PngCanvas;
  * PNG back as a byte[].
  *
  * Build it with
- * {@code gradlew :generateC -PteavmCMainClass=PngDemoC},
+ * {@code gradlew :plantuml-c:cBuild -PteavmCMainClass=PngDemoC},
  * then run {@code plantuml [output.png]} (default: demo.png).
  *
  * The picture is a small mind map whose boxes are sized from the measured

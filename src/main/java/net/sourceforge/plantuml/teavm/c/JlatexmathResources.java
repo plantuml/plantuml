@@ -48,7 +48,7 @@ import org.scilab.forge.jlatexmath.TeXResourceProvider;
  * symbols and the macros, and the glyph outlines of {@code glyphs.bin}) in the C
  * build, which has no class loader: in the files embedded in the executable, under
  * "jlatexmath/" (copied by Gradle from src/main/resources/org/scilab/forge/jlatexmath,
- * see copyNativeSources). On the JVM, the class loaders are used.
+ * see :plantuml-c:cGenerate). On the JVM, the class loaders are used.
  */
 public final class JlatexmathResources implements TeXResourceProvider {
 

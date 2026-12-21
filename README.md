@@ -133,6 +133,8 @@ The `jsBuild` task also copies the PlantUML stdlib bundles and a ready-to-use `i
 
 For a live example of client-side rendering, see the [JavaScript PlantUML Demo](https://plantuml.github.io/plantuml/js-plantuml).
 
+The browser engine is one of several targets built from the same Java code (also a native executable through C, an MCP server for Node.js and a GraalVM native image): see [`targets/README.md`](targets/README.md).
+
 ## 🧱 Contributing
 
 PlantUML is an open-source project, and we welcome contributions of all kinds. Whether you're helping us fix bugs, improve the docs, or spread the word, we appreciate your support. See our [contributing guide](CONTRIBUTING.md) for more information on how to get started.

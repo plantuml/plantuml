@@ -101,7 +101,7 @@ explicit initialization step.
 element **asynchronously**, and rendering multiple diagrams in the same JS
 context must be **serialized** — wait for one SVG to land before starting
 the next. A single Logseq page with many PlantUML blocks is the case that
-matters here; [`GITHUB_INTEGRATION.md`](./GITHUB_INTEGRATION.md#sequential-vs-worker-rendering)
+matters here; [`GITHUB_INTEGRATION.md`](../targets/plantuml-js/web/GITHUB_INTEGRATION.md#sequential-vs-worker-rendering)
 describes the hidden-iframe-per-diagram pattern that parallelizes this
 without blocking the editor.
 

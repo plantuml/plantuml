@@ -1,7 +1,7 @@
 # Obsidian Integration — Proof of Concept
 
 Obsidian's own app core is closed-source, so there's no repository to send
-a proposal like [`GITHUB_INTEGRATION.md`](./GITHUB_INTEGRATION.md) or
+a proposal like [`GITHUB_INTEGRATION.md`](../targets/plantuml-js/web/GITHUB_INTEGRATION.md) or
 [`OUTLINE_INTEGRATION.md`](./OUTLINE_INTEGRATION.md) to. But Obsidian has a
 mature, open plugin ecosystem, and PlantUML already has an established
 community plugin there. This document describes how that plugin — not
@@ -115,7 +115,7 @@ context must be **serialized** — wait for one SVG to land before starting
 the next. This matters less inside a single note (Obsidian's markdown
 processor rarely renders dozens of PlantUML blocks in one note the way a
 public README might), but for notes with several diagrams,
-[`GITHUB_INTEGRATION.md`](./GITHUB_INTEGRATION.md#sequential-vs-worker-rendering)
+[`GITHUB_INTEGRATION.md`](../targets/plantuml-js/web/GITHUB_INTEGRATION.md#sequential-vs-worker-rendering)
 describes the hidden-iframe-per-diagram pattern that parallelizes this
 without blocking.
 
@@ -131,7 +131,7 @@ exports instead of `globalThis`, so the plugin hands it to the engine with
 before the first render; and the package's `sideEffects` field lists the
 companion files (`emoji.js`, `openiconic.js`, `themes.js`, `viz-global.js`)
 so a bundler does not drop them. See
-[`GITHUB_INTEGRATION.md`](./GITHUB_INTEGRATION.md#graphviz-when-bundled).
+[`GITHUB_INTEGRATION.md`](../targets/plantuml-js/web/GITHUB_INTEGRATION.md#graphviz-when-bundled).
 
 The plugin registers a markdown post-processor that hands PlantUML code
 blocks a target DOM element to render into. `renderToString()` fits that

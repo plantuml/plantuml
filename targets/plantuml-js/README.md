@@ -12,7 +12,7 @@ from the Java code of the root project (`src/main/java`, entry point
 | `gradlew vegaJs`, `gradlew vegaWasm` | build the engine, then run the Vega tests on it (see `tools/vega-engines/README.md`) |
 
 The published npm package is built by `:plantuml-mit:npmPackage`, from the MIT sources
-and the files of this folder (see `PUBLISHING_NPM.md`).
+and the files of this folder (see [`docs/releasing-npm.md`](../../docs/releasing-npm.md)).
 
 The build produces a single engine file, `plantuml.js`. This
 folder holds everything that is deployed **next to it**: demo pages, companion

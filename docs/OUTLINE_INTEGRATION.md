@@ -81,7 +81,7 @@ context must be **serialized** — wait for one SVG to land before starting
 the next, or use `renderToString(lines, onSuccess, onError)` if a string
 result (rather than a live DOM write) fits Outline's editor node-view
 model better. For a document with several PlantUML blocks rendering at
-once, see [`GITHUB_INTEGRATION.md`](./GITHUB_INTEGRATION.md#sequential-vs-worker-rendering)
+once, see [`GITHUB_INTEGRATION.md`](../targets/plantuml-js/web/GITHUB_INTEGRATION.md#sequential-vs-worker-rendering)
 in this directory for the hidden-iframe-per-diagram pattern that
 parallelizes this without blocking the editor.
 
@@ -115,7 +115,7 @@ is the same "diagram source in, SVG out" as Mermaid's.
 
 **Sandboxed (if a stricter isolation boundary is wanted for user-authored
 diagram source).** Exactly the iframe + `postMessage` pattern in
-[`GITHUB_INTEGRATION.md`](./GITHUB_INTEGRATION.md#proposed-github-architecture)
+[`GITHUB_INTEGRATION.md`](../targets/plantuml-js/web/GITHUB_INTEGRATION.md#proposed-github-architecture)
 and [`NOTION_INTEGRATION.md`](./NOTION_INTEGRATION.md#proposed-notion-architecture) —
 one hidden, sandboxed iframe per diagram, `PLANTUML_RENDER` /
 `PLANTUML_RESULT` / `PLANTUML_ERROR` messages. Worth it only if Outline
