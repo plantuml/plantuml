@@ -109,14 +109,14 @@ gradlew build -x test -x javadoc
 
 ### Building a native image
 
-The `plantuml-natif` subproject builds a GraalVM native binary of the same code as `plantuml.jar` (headless CLI). CI builds it for official releases only (`native-image-release.yml`); the snapshot ships the experimental TeaVM C executables instead (see [`targets/plantuml-c/README.md`](../targets/plantuml-c/README.md)).
+The `plantuml-native` subproject (`targets/plantuml-native`) builds a GraalVM native binary of the same code as `plantuml.jar` (headless CLI). CI builds it for official releases only (`native-image-release.yml`); the snapshot ships the experimental TeaVM C executables instead (see [`targets/plantuml-c/README.md`](../targets/plantuml-c/README.md)).
 
-Do not use `:plantuml-gplv2:nativeFullCompile`: the native image comes from `:plantuml-natif:nativeCompile`.
+Do not use `:plantuml-gplv2:nativeFullCompile`: the native image comes from `:plantuml-native:nativeCompile`.
 
 #### Prerequisites
 
-- JDK 11 or newer so Gradle includes `plantuml-natif`. It was last built with GraalVM / Liberica Native Image Kit **21**.
-- `JAVA_HOME` must point at a JDK that ships `native-image` (GraalVM or Liberica NIK). `plantuml-natif` turns toolchain detection off, so a plain JDK leaves `javaLauncher` empty and the compile fails with `Cannot query the value of property 'javaLauncher'`. Setting `GRAALVM_HOME` is optional if `JAVA_HOME` already points at that JDK.
+- JDK 11 or newer so Gradle includes `plantuml-native`. It was last built with GraalVM / Liberica Native Image Kit **21**.
+- `JAVA_HOME` must point at a JDK that ships `native-image` (GraalVM or Liberica NIK). `plantuml-native` turns toolchain detection off, so a plain JDK leaves `javaLauncher` empty and the compile fails with `Cannot query the value of property 'javaLauncher'`. Setting `GRAALVM_HOME` is optional if `JAVA_HOME` already points at that JDK.
 - On Windows, install Visual Studio (2022 Community is enough) with the **Desktop development with C++** workload. Run Gradle from an x64 Native Tools / MSVC developer prompt so `cl.exe` is on `PATH`. GraalVM `native-image` needs that toolchain.
 
 #### Build
@@ -126,32 +126,32 @@ From the repository root.
 Linux / macOS:
 
 ```
-./gradlew --no-daemon :plantuml-natif:nativeCompile -x test
+./gradlew --no-daemon :plantuml-native:nativeCompile -x test
 ```
 
 Windows (cmd):
 
 ```
-.\gradlew --no-daemon :plantuml-natif:nativeCompile -x test
+.\gradlew --no-daemon :plantuml-native:nativeCompile -x test
 ```
 
 The binary lands in:
 
-- Linux / macOS: `plantuml-natif/build/native/nativeCompile/plantuml`
-- Windows: `plantuml-natif/build/native/nativeCompile/plantuml.exe`
+- Linux / macOS: `targets/plantuml-native/build/native/nativeCompile/plantuml`
+- Windows: `targets/plantuml-native/build/native/nativeCompile/plantuml.exe`
 
 #### Smoke test (ASCII)
 
 Linux / macOS:
 
 ```
-echo "Alice -> Bob : it works!" | ./plantuml-natif/build/native/nativeCompile/plantuml -pipe -ttxt
+echo "Alice -> Bob : it works!" | ./targets/plantuml-native/build/native/nativeCompile/plantuml -pipe -ttxt
 ```
 
 Windows (PowerShell):
 
 ```
-"Alice -> Bob : it works!" | .\plantuml-natif\build\native\nativeCompile\plantuml.exe -pipe -ttxt
+"Alice -> Bob : it works!" | .\targets\plantuml-native\build\native\nativeCompile\plantuml.exe -pipe -ttxt
 ```
 
 ### Contributing

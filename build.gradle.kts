@@ -20,7 +20,7 @@ val javacRelease = (project.findProperty("javacRelease") ?: "11") as String
 val fastBuild = project.hasProperty("fast")
 
 // One TeaVM compilation at a time. The targets are subprojects (targets/plantuml-js,
-// targets/plantuml-c, plantuml-mcp-js) and org.gradle.parallel runs the tasks of different
+// targets/plantuml-c, targets/plantuml-mcp-js) and org.gradle.parallel runs the tasks of different
 // projects at the same time: two TeaVM compilations side by side do not fit in the heap of
 // the daemon (org.gradle.jvmargs), for instance in `gradle vegaEngines`. Each TeaVM task of
 // the targets declares that it uses this service (see their build.gradle.kts).

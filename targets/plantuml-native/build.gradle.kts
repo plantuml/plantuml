@@ -1,18 +1,20 @@
-// plantuml-natif
+// plantuml-native
 //
 // Dedicated subproject for building PlantUML as a GraalVM native image.
 //
 // Unlike the licence subprojects (asl, bsd, epl, gplv2, lgpl, mit, ...), this
 // project does NOT run the SJPP licence preprocessing. It builds the native
 // image directly from the root project artifact, so the binary contains exactly
-// the same code as the main plantuml.jar (version/commit injected by the root
-// 'filterSourcesWithBuildInfo' task).
+// the same code as the main plantuml.jar (for a release, run the root
+// 'patchCompilationInfo' task first, in its own invocation, to inject the
+// version and the commit: see .github/workflows/native-image-release.yml).
 //
 // Produces one native binary via the GraalVM buildtools plugin:
-//   - plantuml (built with -Djava.awt.headless=true, for server / CLI use)
+//   - plantuml (built with -Djava.awt.headless=true, for server / CLI use),
+//     in targets/plantuml-native/build/native/nativeCompile
 //
 // Build with:
-//   gradle :plantuml-natif:nativeCompile -x test
+//   gradle :plantuml-native:nativeCompile -x test
 //
 // Requires Java 11+ (enforced in settings.gradle.kts).
 

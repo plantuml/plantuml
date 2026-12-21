@@ -56,18 +56,9 @@ if (fastBuild) {
     println("Not a CI [without DevTest] build: only GPL will be generated")
 }
 
-// Native image subproject (GraalVM). Independent of the CI/licence logic above:
-// the native binary is a deliverable that we also want to build locally.
-// Requires Java 11 or higher (GraalVM native-image / buildtools plugin).
-if (javaVersion.isCompatibleWith(JavaVersion.VERSION_11) && !isGPLOnly) {
-    include("plantuml-natif")
-} else {
-    println("Skipping plantuml-natif (as it requires Java 11 or higher)")
-}
-
-// The targets compiled by TeaVM from the same Java code live under targets/.
-// Like the license variants, only the physical directory moves: the Gradle
-// project path stays ":plantuml-xxx".
+// The targets built from the same Java code (by TeaVM, or by GraalVM native-image)
+// live under targets/. Like the license variants, only the physical directory moves:
+// the Gradle project path stays ":plantuml-xxx".
 fun includeTarget(name: String) {
 	include(name)
 	project(":$name").projectDir = file("targets/$name")
@@ -90,9 +81,18 @@ if (javaVersion.isCompatibleWith(JavaVersion.VERSION_11) && !isGPLOnly) {
 }
 
 // TeaVM headless JS build powering the Node-based PlantUML MCP server
-// (plantuml-mcp-js). Like the other TeaVM-related tooling, it requires Java 11+.
+// (targets/plantuml-mcp-js). Like the other TeaVM-related tooling, it requires Java 11+.
 if (javaVersion.isCompatibleWith(JavaVersion.VERSION_11) && !isGPLOnly) {
-    include("plantuml-mcp-js")
+    includeTarget("plantuml-mcp-js")
 } else {
     println("Skipping plantuml-mcp-js (as it requires Java 11 or higher)")
+}
+
+// Native image (GraalVM, targets/plantuml-native). Independent of the CI/licence logic
+// above: the native binary is a deliverable that we also want to build locally.
+// Requires Java 11 or higher (GraalVM native-image / buildtools plugin).
+if (javaVersion.isCompatibleWith(JavaVersion.VERSION_11) && !isGPLOnly) {
+    includeTarget("plantuml-native")
+} else {
+    println("Skipping plantuml-native (as it requires Java 11 or higher)")
 }
