@@ -54,6 +54,12 @@ configurations.compileClasspath {
 }
 
 teavm {
+	// Compile in a JVM of its own, not in the Gradle daemon: see teavmProcessMemory in the
+	// root build.gradle.kts.
+	all {
+		outOfProcess.set(true)
+		processMemory.set(rootProject.extra["teavmProcessMemory"] as Int)
+	}
 	js {
 		mainClass.set("net.sourceforge.plantuml.teavm.js.browser.PlantUMLBrowser")
 		moduleType.set(org.teavm.gradle.api.JSModuleType.ES2015)
