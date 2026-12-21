@@ -1,30 +1,31 @@
-# `tools/vega-engines`: the Vega tests on the C, JS and Wasm engines
+# `tools/vega-engines`: the Vega tests on every engine
 
 The Vega tests (`src/test/resources/vega/**`) are the regression harness of the JVM
-(`gradle vegaJvm`, see `CLAUDE.md`).
-
-| Engine | What runs | Gradle task |
-|---|---|---|
-| `java` | `plantuml.jar`, the JAVA build | `gradle vegaJvm` |
+(`gradle vegaJvm`, _see [`CLAUDE.md`](../../CLAUDE.md)_).
 
 The scripts of this folder run the **same tests, against the same reference files**,
 on the engines that TeaVM builds from the same Java code:
 
 | Engine | What runs | Gradle task |
 |---|---|---|
+| `jvm` | `plantuml.jar`, on the JVM | `gradle vegaJvm` |
 | `c` | the native executable of the C build (TeaVM Java -> C, then CMake) | `gradle vegaC` |
 | `js` | `plantuml.js`, the browser engine, in headless Chromium | `gradle vegaJs` |
 | `wasm` | `plantuml-wasm.js`, the Wasm GC build of the browser engine, in headless Chromium | `gradle vegaWasm` |
 
+> [!NOTE]
+> This folder holds the runners for the three (c, js, wasm) engines only.
+
 ## With Gradle
 
 ```bash
+gradle vegaJvm                    # runs the tests on the JVM
 gradle vegaCheckPrerequisites     # what is installed, and which tasks can run
 gradle vegaJs                     # builds the engine first (gradle teavm), then runs the tests
 gradle vegaWasm                   # same, with gradle teavmWasm
 gradle vegaC                      # gradle generateC, then CMake, then the tests
 gradle vegaEngines --continue     # the three, even when one of them fails
-gardle vegaAll --continue         # the three and the JVM also, even when one of them fails
+gradle vegaAll --continue         # the three and the JVM also, even when one of them fails
 ```
 
 Options:
