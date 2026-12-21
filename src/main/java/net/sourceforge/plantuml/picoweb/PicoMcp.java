@@ -53,7 +53,7 @@ import net.sourceforge.plantuml.utils.LineLocation;
 import net.sourceforge.plantuml.version.Version;
 
 /**
- * The tools of plantuml-mcp-js/server.js as plain HTTP endpoints of the
+ * The tools of targets/plantuml-mcp-js/server.js as plain HTTP endpoints of the
  * PicoWebServer, with the same JSON answers:
  * <ul>
  * <li>GET /plantuml_version (text)</li>

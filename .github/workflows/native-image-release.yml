@@ -52,19 +52,19 @@ jobs:
         shell: pwsh
         run: ./gradlew --no-daemon patchCompilationInfo
 
-      - name: Build native image (plantuml-natif)
+      - name: Build native image (plantuml-native)
         shell: pwsh
-        run: ./gradlew --no-daemon :plantuml-natif:nativeCompile -x test
+        run: ./gradlew --no-daemon :plantuml-native:nativeCompile -x test
 
       - name: Run sample diagram test (ASCII)
         shell: pwsh
         run: |
-          "Alice -> Bob : it works!" | ./plantuml-natif/build/native/nativeCompile/plantuml.exe -pipe -ttxt
+          "Alice -> Bob : it works!" | ./targets/plantuml-native/build/native/nativeCompile/plantuml.exe -pipe -ttxt
 
       - name: Archive Windows build
         shell: pwsh
         run: |
-          Compress-Archive -Path "plantuml-natif/build/native/nativeCompile/*" -DestinationPath "native-plantuml-windows-amd64-${env:RELEASE_VERSION}.zip"
+          Compress-Archive -Path "targets/plantuml-native/build/native/nativeCompile/*" -DestinationPath "native-plantuml-windows-amd64-${env:RELEASE_VERSION}.zip"
 
       - name: Upload build artifact (Windows)
         uses: actions/upload-artifact@v7.0.2
@@ -102,16 +102,16 @@ jobs:
       - name: Patch build metadata (version / git commit / timestamp)
         run: ./gradlew --no-daemon patchCompilationInfo
 
-      - name: Build native image (plantuml-natif)
-        run: ./gradlew --no-daemon :plantuml-natif:nativeCompile -x test
+      - name: Build native image (plantuml-native)
+        run: ./gradlew --no-daemon :plantuml-native:nativeCompile -x test
 
       - name: Run sample diagram test (ASCII)
         run: |
-          echo "Alice -> Bob : it works!" | ./plantuml-natif/build/native/nativeCompile/plantuml -pipe -ttxt
+          echo "Alice -> Bob : it works!" | ./targets/plantuml-native/build/native/nativeCompile/plantuml -pipe -ttxt
 
       - name: Archive Linux build
         run: |
-          zip -j "native-plantuml-linux-amd64-${RELEASE_VERSION}.zip" plantuml-natif/build/native/nativeCompile/*
+          zip -j "native-plantuml-linux-amd64-${RELEASE_VERSION}.zip" targets/plantuml-native/build/native/nativeCompile/*
 
       - name: Upload build artifact (Linux)
         uses: actions/upload-artifact@v7.0.2
@@ -146,16 +146,16 @@ jobs:
       - name: Patch build metadata (version / git commit / timestamp)
         run: ./gradlew --no-daemon patchCompilationInfo
 
-      - name: Build native image (plantuml-natif)
-        run: ./gradlew --no-daemon :plantuml-natif:nativeCompile -x test
+      - name: Build native image (plantuml-native)
+        run: ./gradlew --no-daemon :plantuml-native:nativeCompile -x test
 
       - name: Run sample diagram test (ASCII)
         run: |
-          echo "Alice -> Bob : it works!" | ./plantuml-natif/build/native/nativeCompile/plantuml -pipe -ttxt
+          echo "Alice -> Bob : it works!" | ./targets/plantuml-native/build/native/nativeCompile/plantuml -pipe -ttxt
 
       - name: Archive Linux build
         run: |
-          zip -j "native-plantuml-linux-arm64-${RELEASE_VERSION}.zip" plantuml-natif/build/native/nativeCompile/*
+          zip -j "native-plantuml-linux-arm64-${RELEASE_VERSION}.zip" targets/plantuml-native/build/native/nativeCompile/*
 
       - name: Upload build artifact (Linux)
         uses: actions/upload-artifact@v7.0.2
@@ -190,16 +190,16 @@ jobs:
       - name: Patch build metadata (version / git commit / timestamp)
         run: ./gradlew --no-daemon patchCompilationInfo
 
-      - name: Build native image (plantuml-natif)
-        run: ./gradlew --no-daemon :plantuml-natif:nativeCompile -x test
+      - name: Build native image (plantuml-native)
+        run: ./gradlew --no-daemon :plantuml-native:nativeCompile -x test
 
       - name: Run sample diagram test (ASCII)
         run: |
-          echo "Alice -> Bob : it works!" | ./plantuml-natif/build/native/nativeCompile/plantuml -pipe -ttxt
+          echo "Alice -> Bob : it works!" | ./targets/plantuml-native/build/native/nativeCompile/plantuml -pipe -ttxt
 
       - name: Archive macOS build
         run: |
-          zip -j "native-plantuml-macos-arm64-${RELEASE_VERSION}.zip" plantuml-natif/build/native/nativeCompile/*
+          zip -j "native-plantuml-macos-arm64-${RELEASE_VERSION}.zip" targets/plantuml-native/build/native/nativeCompile/*
 
       - name: Upload build artifact (macOS)
         uses: actions/upload-artifact@v7.0.2

@@ -88,13 +88,13 @@ From the repository root:
 This produces the compiled engine at:
 
 ```
-plantuml-mcp-js/build/generated/teavm/js/plantuml-mcp-js.js
+targets/plantuml-mcp-js/build/generated/teavm/js/plantuml-mcp-js.js
 ```
 
 Then install the Node dependencies:
 
 ```sh
-cd plantuml-mcp-js
+cd targets/plantuml-mcp-js
 npm install
 ```
 
@@ -210,7 +210,7 @@ Once configured, restart LM Studio (or reload the MCP servers). The
 ## Using it in other MCP clients
 
 Any MCP client that supports the `stdio` transport works the same way: configure
-it to launch `node /path/to/plantuml-mcp-js/server.js`. The configuration
+it to launch `node /path/to/targets/plantuml-mcp-js/server.js`. The configuration
 format varies by client, but the command and arguments are identical to the
 LM Studio example above.
 
@@ -233,7 +233,7 @@ Running the task:
 ./gradlew :plantuml-mcp-js:npmPackage
 ```
 
-produces `plantuml-mcp-js/build/npm-mcp-js/` containing exactly five files:
+produces `targets/plantuml-mcp-js/build/npm-mcp-js/` containing exactly five files:
 
 ```
 build/npm-mcp-js/
@@ -294,7 +294,7 @@ repository.
 3. **Move into the assembled directory and install the runtime dependency**
    (`@modelcontextprotocol/sdk`), so it is recorded for the published package:
    ```sh
-   cd plantuml-mcp-js/build/npm-mcp-js
+   cd targets/plantuml-mcp-js/build/npm-mcp-js
    npm install
    ```
 

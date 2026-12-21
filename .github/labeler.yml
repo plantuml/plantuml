@@ -56,4 +56,4 @@
     - .github/workflows/teavm-c.yml
     - .github/workflows/native-image-release.yml
     - targets/plantuml-c/**
-    - plantuml-natif/**
+    - targets/plantuml-native/**
