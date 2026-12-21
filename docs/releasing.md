@@ -10,6 +10,8 @@ Tags [cannot][3] be part of a pull request, so you need to push directly to the 
 
 The release will only happen if the username making the push is matched in the CI `Configure job` step.
 
+The npm packages are published by hand, apart from this workflow: see [releasing-npm.md](releasing-npm.md).
+
 # Docker Images
 
 Docker images are released as [Github Packages][7] and to [Docker hub][8].

@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import org.junit.jupiter.api.Test;
 
 /**
- * The names of the files of JLaTeXMath that the C build embeds: copyNativeSources
+ * The names of the files of JLaTeXMath that the C build embeds: cGenerate
  * (build.gradle.kts) puts them under native/resources/jlatexmath, and the embedded
  * name is the path under that folder.
  */

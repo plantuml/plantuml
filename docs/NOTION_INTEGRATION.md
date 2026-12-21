@@ -5,7 +5,7 @@ engine to render `plantuml` code blocks directly inside pages — in the web
 app, the desktop app, and the mobile apps — with **zero server-side
 dependencies**.
 
-It follows the same recipe as [`GITHUB_INTEGRATION.md`](./GITHUB_INTEGRATION.md)
+It follows the same recipe as [`GITHUB_INTEGRATION.md`](../targets/plantuml-js/web/GITHUB_INTEGRATION.md)
 in this directory. The two documents share the engine, the API, and most of
 the sandboxing pattern; only the host integration point changes.
 
