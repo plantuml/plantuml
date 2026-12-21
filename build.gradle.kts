@@ -19,11 +19,17 @@ val javacRelease = (project.findProperty("javacRelease") ?: "11") as String
 // When -Pfast is set, skip expensive steps (tests, javadoc, etc.)
 val fastBuild = project.hasProperty("fast")
 
+// TeaVM compiles in a JVM of its own (outOfProcess in the teavm block of each target), with
+// this heap in MB, not in the Gradle daemon. In the daemon (org.gradle.jvmargs, 1 GB), a
+// compilation of the C target ran out of memory once the daemon had done other builds,
+// and only `gradle --stop` fixed it.
+extra["teavmProcessMemory"] = 2048
+
 // One TeaVM compilation at a time. The targets are subprojects (targets/plantuml-js,
 // targets/plantuml-c, targets/plantuml-mcp-js) and org.gradle.parallel runs the tasks of different
-// projects at the same time: two TeaVM compilations side by side do not fit in the heap of
-// the daemon (org.gradle.jvmargs), for instance in `gradle vegaEngines`. Each TeaVM task of
-// the targets declares that it uses this service (see their build.gradle.kts).
+// projects at the same time: two TeaVM compilations side by side would need twice the memory,
+// for instance in `gradle vegaEngines`. Each TeaVM task of the targets declares that it uses
+// this service (see their build.gradle.kts).
 abstract class TeaVMCompilerSlot : BuildService<BuildServiceParameters.None>
 gradle.sharedServices.registerIfAbsent("teavmCompiler", TeaVMCompilerSlot::class) {
 	maxParallelUsages.set(1)

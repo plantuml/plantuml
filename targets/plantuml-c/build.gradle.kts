@@ -60,6 +60,12 @@ configurations.compileClasspath {
 val rootSources = rootProject.layout.projectDirectory
 
 teavm {
+	// Compile in a JVM of its own, not in the Gradle daemon: see teavmProcessMemory in the
+	// root build.gradle.kts.
+	all {
+		outOfProcess.set(true)
+		processMemory.set(rootProject.extra["teavmProcessMemory"] as Int)
+	}
 	c {
 		// The entry point is the one of the JVM (net.sourceforge.plantuml.Run), so that the
 		// C executable has the same help and the same flags (what the C build cannot do is

@@ -99,10 +99,13 @@ and `diff/` with `--diff`. More in [`tools/vega-engines/README.md`](../tools/veg
 - **Platform differences** are guarded in Java by `TeaVM.isTeaVM()`, `TeaVM.isC()`... (see
   `src/main/java/net/sourceforge/plantuml/teavm`): TeaVM resolves them at compile time
   and leaves the unused code out of the output.
+- **TeaVM runs in a JVM of its own**, not in the Gradle daemon (`outOfProcess` in the `teavm`
+  block of each target, with the heap `teavmProcessMemory` of the root `build.gradle.kts`).
+  In the daemon, the C target ran out of memory once the daemon had done other builds.
 - **One TeaVM compilation at a time.** `org.gradle.parallel` runs the tasks of different
-  subprojects at the same time, and two TeaVM compilations do not fit in the heap of the
-  daemon: every TeaVM task uses the shared build service `teavmCompiler` (root
-  `build.gradle.kts`), which lets one run at a time.
+  subprojects at the same time: every TeaVM task uses the shared build service
+  `teavmCompiler` (root `build.gradle.kts`), which lets one run at a time, so that two
+  compilations never need twice the memory.
 - **Build metadata.** `gradle patchCompilationInfo` writes the version and the commit
   into `CompilationInfo.java`. It is not wired to any task: a release build runs it
   first, in its own invocation (see `teavm-c.yml` and `native-image-release.yml`), and
