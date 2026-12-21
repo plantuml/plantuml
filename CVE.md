@@ -94,7 +94,7 @@ corrupted.
 PlantUML ships two Brotli decoders. Neither is vulnerable, and neither ever
 decodes data that comes from a user.
 
-**1. The vendored C decoder (`src/teavm-c/native/brotli/`)**
+**1. The vendored C decoder (`targets/plantuml-c/native/brotli/`)**
 
 - It was copied from upstream commit `7b93874f` (see its `README.md`), which
   **already contains the fix**:

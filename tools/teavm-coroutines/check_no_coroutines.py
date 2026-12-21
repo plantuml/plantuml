@@ -10,7 +10,7 @@ usage:
   check_no_coroutines.py <plantuml.js | C output directory> [...]
 
 Works on the obfuscated and on the readable JavaScript output, and on the
-directory TeaVM writes the C sources to (build/generated/teavm/c).
+directory TeaVM writes the C sources to (targets/plantuml-c/build/generated/teavm/c).
 Exit status: 0 when every target is clean, 1 otherwise, 2 on bad usage.
 """
 

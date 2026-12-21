@@ -40,7 +40,7 @@ import org.teavm.interop.c.Include;
 
 /**
  * Raw bindings to the files embedded in the executable
- * (src/teavm-c/native/plantuml_resources.h). Use {@link EmbeddedFiles}, not this
+ * (targets/plantuml-c/native/plantuml_resources.h). Use {@link EmbeddedFiles}, not this
  * class.
  *
  * Same rules as {@link NativeCanvas}: only native methods, primitive arrays are

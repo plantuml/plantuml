@@ -88,38 +88,6 @@ teavm {
 		// optimization.set(org.teavm.gradle.api.OptimizationLevel.NONE)
 		// outputDir defaults to build/generated/teavm/js
 	}
-	// Experimental: Java to C (gradlew generateC), see src/teavm-c/README.md
-	c {
-		// The entry point is the one of the JVM (net.sourceforge.plantuml.Run), so that the
-		// C executable has the same help and the same flags (what the C build cannot do is
-		// guarded by TeaVM.isC(), see src/teavm-c/README.md).
-		// -PteavmCMainClass=PngDemoC generates another entry point (see src/teavm-c/README.md).
-		// A simple name is looked up in the teavm.c packages: PowerShell splits an
-		// unquoted argument at its first dot, so a full name needs quotes there.
-		mainClass.set(providers.gradleProperty("teavmCMainClass").map { name ->
-			if (name.contains('.'))
-				name
-			else
-				listOf("net.sourceforge.plantuml.teavm.c.", "net.sourceforge.plantuml.teavm.c.demo.")
-					.map { it + name }
-					.firstOrNull { project.file("src/main/java/" + it.replace('.', '/') + ".java").exists() }
-					?: throw GradleException("teavmCMainClass: no class $name in the teavm.c packages")
-		}.orElse("net.sourceforge.plantuml.Run"))
-		// Easier to read while experimenting
-		obfuscated.set(false)
-		shortFileNames.set(false)
-		// TeaVM C defaults to AGGRESSIVE (heavy inlining), which makes the coroutine
-		// transformation of async methods fail with an ArrayIndexOutOfBoundsException
-
-		optimization.set(org.teavm.gradle.api.OptimizationLevel.BALANCED)
-		// Heap size in MB (TeaVM default: 1 to 16). The heap starts at its maximum size, so that
-		// it is never resized: with a smaller start (1 MB), plantuml.exe crashed with an access
-		// violation (0xC0000005) on Windows ARM64, for instance on a diagram made of a single class.
-		minHeapSize.set(64)
-		maxHeapSize.set(64)
-		// outputDir defaults to build/generated/teavm/c
-	}
-
 	// Experimental WebAssembly (Wasm GC) build of the very same browser entry
 	// point, shipped NEXT TO the JS build, never instead of it: Wasm GC needs a
 	// recent runtime (Chrome 119+, Firefox 120+, Safari 18.2+, Node 22+) and is
@@ -154,79 +122,11 @@ teavm {
 	}
 }
 
-// TeaVM only writes the C sources: add a CMakeLists.txt next to them so the
-// native build is just "cmake + build" (Windows: MSVC or clang-cl, see README),
-// and the hand-written C they link with (plutovg, PNG facade, fonts) in native/
-val copyNativeSources = tasks.register<Copy>("copyNativeSources") {
-	from("src/teavm-c/CMakeLists.txt")
-	from("src/teavm-c/native") {
-		into("native")
-	}
-	// Files that Java reads at run time (EmbeddedFiles), embedded by CMake
-	from("src/main/resources/themes") {
-		include("*.puml")
-		into("native/resources/themes")
-	}
-	// The CSS and JavaScript of the interactive SVG (!pragma svginteractive)
-	from("src/main/resources/svg") {
-		include("*.min.css", "*.min.js")
-		into("native/resources/svg")
-	}
-	// The SVG sprites of the stereotypes (archimate)
-	from("src/main/resources/sprites") {
-		include("**/*.svg")
-		into("native/resources/sprites")
-	}
-	// The OpenIconic icons (<&name>), and their list (listopeniconic)
-	from("src/main/resources/openiconic") {
-		include("*.svg", "all.txt")
-		into("native/resources/openiconic")
-	}
-	// The emoji (<:name:>): the list and one SVG file per emoji
-	from("src/main/resources/net/sourceforge/plantuml/emoji/data") {
-		include("emoji.txt", "*.svg")
-		into("native/resources/emoji")
-	}
-	// The standard library: its list, and for each library its description, its
-	// puml, json, sprite and svg files; image.spm (raster images)
-	from("src/main/resources/stdlib") {
-		include("home.spm", "*/info.spm", "*/puml.spm", "*/json.spm", "*/sprite.spm", "*/svg.spm",
-				"*/image.spm")
-		into("native/resources/stdlib")
-	}
-	// The resources JLaTeXMath reads (the XML files of the font metrics, the symbols and the
-	// macros, and the glyph outlines): there is no class loader in the C build, see JlatexmathResources
-	from("src/main/resources/org/scilab/forge/jlatexmath") {
-		include("**/*.xml", "**/glyphs.bin")
-		into("native/resources/jlatexmath")
-	}
-	// The resources OpenPDF reads (AFM font metrics, glyph list, messages): there is no
-	// class loader in the C build, see OpenPdfResources
-	from("src/main/resources") {
-		include("org/openpdf/text/pdf/fonts/*.afm", "org/openpdf/text/pdf/fonts/glyphlist.txt",
-				"org/openpdf/text/error_messages/en.lng")
-		includeEmptyDirs = false
-		into("native/resources/openpdf")
-	}
-	into(layout.buildDirectory.dir("generated/teavm/c"))
-}
-tasks.matching { it.name == "generateC" }.configureEach {
-	finalizedBy(copyNativeSources)
-}
-copyNativeSources.configure {
-	mustRunAfter("generateC")
-	// TeaVM 0.17.1 C bug: core.h defines teavm_initNewInstance without "static inline"
-	// once Class.newInstance() is reachable (it is with ELK), so every .c file that
-	// includes core.h defines it again and the link fails ("multiple definition").
-	doLast {
-		val coreH = layout.buildDirectory.file("generated/teavm/c/core.h").get().asFile
-		if (coreH.isFile) {
-			val text = coreH.readText()
-			val fixed = text.replace("    int32_t teavm_initNewInstance(", "    static inline int32_t teavm_initNewInstance(")
-			if (fixed != text)
-				coreH.writeText(fixed)
-		}
-	}
+// The C target is the subproject :plantuml-c (targets/plantuml-c): the plugin's
+// generateC has no entry point here.
+tasks.named("generateC") {
+	enabled = false
+	group = null
 }
 
 tasks.compileJava {
@@ -257,9 +157,9 @@ configurations.compileClasspath {
 // javacRelease above), Gradle resolves it on the compile classpath without trouble.
 // The Java sources only need the JSO/interop APIs, never the classlib.
 
-// TeaVM 0.15+ must RUN on Java 17+: the JavaScript / WebAssembly / C generation
+// TeaVM 0.15+ must RUN on Java 17+: the JavaScript / WebAssembly generation
 // needs a JDK 17+ running Gradle.
-tasks.matching { it.name == "generateJavaScript" || it.name == "generateWasmGC" || it.name == "generateC" }.configureEach {
+tasks.matching { it.name == "generateJavaScript" || it.name == "generateWasmGC" }.configureEach {
 	doFirst {
 		check(JavaVersion.current() >= JavaVersion.VERSION_17) {
 			"TeaVM requires running Gradle on JDK 17+ (current: ${JavaVersion.current()}). " +
@@ -1488,8 +1388,3 @@ tasks.sonar {
 // vegaC, vegaEngines): see the comment at the top of the file
 apply(from = "gradle/vega-engines.gradle.kts")
 
-// The TeaVM compiler plugin of src/teavm/java (net.sourceforge.plantuml.teavm.emf)
-// is written against the TeaVM compiler API.
-dependencies {
-	"teavmCompileOnly"("org.teavm:teavm-core:${libs.versions.teavm.get()}")
-}

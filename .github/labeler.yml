@@ -54,5 +54,5 @@
   - any-glob-to-any-file:
     - .github/workflows/teavm-c.yml
     - .github/workflows/native-image-release.yml
-    - src/teavm-c/**
+    - targets/plantuml-c/**
     - plantuml-natif/**

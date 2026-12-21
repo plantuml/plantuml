@@ -23,7 +23,7 @@ gradle vegaJvm                    # runs the tests on the JVM
 gradle vegaCheckPrerequisites     # what is installed, and which tasks can run
 gradle vegaJs                     # builds the engine first (gradle teavm), then runs the tests
 gradle vegaWasm                   # same, with gradle teavmWasm
-gradle vegaC                      # gradle generateC, then CMake, then the tests
+gradle vegaC                      # gradle :plantuml-c:cBuild (TeaVM, then CMake), then the tests
 gradle vegaEngines --continue     # the three, even when one of them fails
 gradle vegaAll --continue         # the three and the JVM also, even when one of them fails
 ```
@@ -68,7 +68,7 @@ Prerequisites of the Vega tests on the other engines:
   vegaC     will be SKIPPED (missing: C compiler)
 ```
 
-The C build uses the folder `build/c-build`, as `compilec.bat` does.
+The C build is the one of `gradle :plantuml-c:cBuild` (CMake folder `targets/plantuml-c/build/c-build`), which `compilec.bat` also calls.
 
 ## Which tests run: the `skip-engines:` key
 
@@ -124,7 +124,7 @@ python3 tools/vega-engines/run_vega_c.py  [--exe path/to/plantuml] [filters...] 
 - `vega_common.py`: what they share (YAML header, `skip-engines:`, normalisation of the
   outputs, reference file names, statuses).
 - `run_vega_c.py`: the C build. Without `--exe`, the executable is looked for in
-  `build/generated/teavm/c/bin` (`plantuml`, or `Release/plantuml.exe`), then at the root of
+  `targets/plantuml-c/build/generated/teavm/c/bin` (`plantuml`, or `Release/plantuml.exe`), then at the root of
   the repository (`plantuml.exe`, where `compilec.bat` copies it).
 - `run_vega_js.py` and `engine-host.js`: the browser engine. `engine-host.js` starts headless
   Chromium (the Playwright of `tools/browser-test`) on a page that imports the engine, served

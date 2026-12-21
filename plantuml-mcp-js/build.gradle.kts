@@ -66,6 +66,18 @@ teavm {
 	}
 }
 
+// The tasks the TeaVM plugin creates for the other backends: this project only
+// has a JavaScript entry point.
+val otherBackendTasks = setOf(
+	"generateC",
+	"generateWasmGC", "buildWasmGC", "copyWasmGCRuntime", "disasmWasmGC",
+	"emscriptenStubWasmGC", "emscriptenWasmGC", "wasmGCDevServer"
+)
+tasks.matching { it.name in otherBackendTasks }.configureEach {
+	enabled = false
+	group = null
+}
+
 // ============================================
 // npm package - assemble a publishable npm package for the MCP server
 // ============================================

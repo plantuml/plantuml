@@ -39,7 +39,7 @@ import org.teavm.interop.Unmanaged;
 import org.teavm.interop.c.Include;
 
 /**
- * Raw binding to the HTTP client (src/teavm-c/native/plantuml_http.h). Use
+ * Raw binding to the HTTP client (targets/plantuml-c/native/plantuml_http.h). Use
  * {@link HttpC}, not this class.
  *
  * Same rules as {@link NativeStdin}: only native methods, primitive arrays are

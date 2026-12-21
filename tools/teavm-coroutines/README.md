@@ -7,7 +7,7 @@ second check only, the compiler being the first one (see below).
 
 ```
 python3 tools/teavm-coroutines/check_no_coroutines.py build/generated/teavm/js/plantuml.js
-python3 tools/teavm-coroutines/check_no_coroutines.py build/generated/teavm/c
+python3 tools/teavm-coroutines/check_no_coroutines.py targets/plantuml-c/build/generated/teavm/c
 ```
 
 A file argument is a JavaScript output (obfuscated or not), a directory is a C

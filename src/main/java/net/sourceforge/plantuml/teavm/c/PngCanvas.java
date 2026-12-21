@@ -45,7 +45,7 @@ import net.sourceforge.plantuml.klimt.font.UFontFace;
  * {@link NativeCanvas}), text with the fonts embedded in the executable
  * (Liberation Sans, whatever the family: the other families are not embedded
  * yet), never the fonts of the machine. The PNG is encoded in C, as PngIO does
- * on the JVM (src/teavm-c/native/plantuml_png.h).
+ * on the JVM (targets/plantuml-c/native/plantuml_png.h).
  *
  * A canvas holds native memory: {@link #dispose} releases it.
  */

@@ -293,13 +293,13 @@ def write_pdf_zip(results, exe, target):
 # ---------------------------------------------------------------------------
 
 def find_exe(requested):
-    """The executable: --exe, else the one CMake wrote in build/generated/teavm/c/bin
+    """The executable: --exe, else the one CMake wrote in targets/plantuml-c/build/generated/teavm/c/bin
     (bin/plantuml with make or Ninja, bin/Release/plantuml.exe with Visual Studio), else
     the one compilec.bat copies to the root of the repository."""
     if requested:
         exe = Path(requested)
         return exe if exe.is_file() else None
-    bin_dir = REPO_ROOT / "build" / "generated" / "teavm" / "c" / "bin"
+    bin_dir = REPO_ROOT / "targets" / "plantuml-c" / "build" / "generated" / "teavm" / "c" / "bin"
     candidates = [bin_dir / "plantuml", bin_dir / "plantuml.exe", bin_dir / "Release" / "plantuml.exe"]
     candidates += [REPO_ROOT / "plantuml.exe"]
     for candidate in candidates:
@@ -313,7 +313,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Runs the executable of the C build on the Vega tests.")
     parser.add_argument("filters", nargs="*",
                         help="only the tests whose path (relative to the vega folder) contains one of these strings")
-    parser.add_argument("--exe", help="path of the executable (default: build/generated/teavm/c/bin, "
+    parser.add_argument("--exe", help="path of the executable (default: targets/plantuml-c/build/generated/teavm/c/bin, "
                         "then plantuml.exe at the root of the repository, as compilec.bat puts it)")
     parser.add_argument("--vega-dir", default=str(VEGA_DIR), help="folder of the tests (default: %(default)s)")
     parser.add_argument("-j", "--jobs", type=int, default=os.cpu_count() or 1, help="parallel runs (default: %(default)s)")
