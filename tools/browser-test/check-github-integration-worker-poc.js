@@ -1,6 +1,6 @@
 'use strict';
 // Functional check for the message handling of the web-worker GitHub integration
-// demo, src/main/teavm/web/github-integration-web-worker-poc.html.
+// demo, targets/plantuml-js/web/github-integration-web-worker-poc.html.
 //
 // usage: node check-github-integration-worker-poc.js target=<dir-or-js>
 //   target   a directory containing plantuml.js and viz-global.js, or a path to

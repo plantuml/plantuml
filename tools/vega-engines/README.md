@@ -21,8 +21,8 @@ on the engines that TeaVM builds from the same Java code:
 ```bash
 gradle vegaJvm                    # runs the tests on the JVM
 gradle vegaCheckPrerequisites     # what is installed, and which tasks can run
-gradle vegaJs                     # builds the engine first (gradle teavm), then runs the tests
-gradle vegaWasm                   # same, with gradle teavmWasm
+gradle vegaJs                     # builds the engine first (gradle :plantuml-js:jsBuild), then runs the tests
+gradle vegaWasm                   # same, with gradle :plantuml-js:wasmBuild
 gradle vegaC                      # gradle :plantuml-c:cBuild (TeaVM, then CMake), then the tests
 gradle vegaEngines --continue     # the three, even when one of them fails
 gradle vegaAll --continue         # the three and the JVM also, even when one of them fails
@@ -128,7 +128,7 @@ python3 tools/vega-engines/run_vega_c.py  [--exe path/to/plantuml] [filters...] 
   the repository (`plantuml.exe`, where `compilec.bat` copies it).
 - `run_vega_js.py` and `engine-host.js`: the browser engine. `engine-host.js` starts headless
   Chromium (the Playwright of `tools/browser-test`) on a page that imports the engine, served
-  over http from `build/generated/teavm/js`, exactly as a real page: the stdlib bundles,
+  over http from `targets/plantuml-js/build/generated/teavm/js`, exactly as a real page: the stdlib bundles,
   `themes.js`, `sprites.js`... are fetched from there on demand. The files a test includes with
   a relative path are given by `PLANTUML_FILE_LOADER` from the folder of the test.
 - `check-playwright.js`: the check of Playwright and Chromium made by `vegaCheckPrerequisites`.

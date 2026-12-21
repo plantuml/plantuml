@@ -6,7 +6,7 @@ and on the C sources (`teavm-c.yml`), where the output is built anyway: a
 second check only, the compiler being the first one (see below).
 
 ```
-python3 tools/teavm-coroutines/check_no_coroutines.py build/generated/teavm/js/plantuml.js
+python3 tools/teavm-coroutines/check_no_coroutines.py targets/plantuml-js/build/generated/teavm/js/plantuml.js
 python3 tools/teavm-coroutines/check_no_coroutines.py targets/plantuml-c/build/generated/teavm/c
 ```
 

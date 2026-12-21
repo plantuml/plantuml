@@ -1,7 +1,7 @@
 # viz-nowasm
 
-Builds `src/main/teavm/nowasm/viz-global-nowasm.js`: the same Viz.js as
-`src/main/teavm/vendor/viz-global.js`, with its embedded WebAssembly module
+Builds `targets/plantuml-js/nowasm/viz-global-nowasm.js`: the same Viz.js as
+`targets/plantuml-js/vendor/viz-global.js`, with its embedded WebAssembly module
 translated to plain JavaScript by
 [Binaryen](https://github.com/WebAssembly/binaryen)'s `wasm2js`.
 
@@ -11,7 +11,7 @@ without any WebAssembly, for hosts where WebAssembly cannot run: a Content
 Security Policy without `'wasm-unsafe-eval'` (or `'unsafe-eval'`), WebAssembly
 disabled by policy, or a JavaScript engine in jitless mode. It defines the same
 global `Viz` with the same API, and `globalThis.PLANTUML_VIZ` works the same
-way. Nothing else copies `src/main/teavm/nowasm/`: `@plantuml/core` and the
+way. Nothing else copies `targets/plantuml-js/nowasm/`: `@plantuml/core` and the
 site build are unchanged.
 
 The engine itself (`plantuml.js`) uses neither WebAssembly, nor `eval`, nor
@@ -20,7 +20,7 @@ The engine itself (`plantuml.js`) uses neither WebAssembly, nor `eval`, nor
 
 ## Regenerating
 
-Run it again whenever `src/main/teavm/vendor/viz-global.js` is replaced (the
+Run it again whenever `targets/plantuml-js/vendor/viz-global.js` is replaced (the
 browser check fails until then):
 
 ```bash

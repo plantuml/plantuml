@@ -13,7 +13,7 @@ import java.nio.file.Paths;
 import org.junit.jupiter.api.Test;
 
 /**
- * Guards src/main/teavm/generated/jlatexmath.js and jlatexmath-greek.js
+ * Guards targets/plantuml-js/generated/jlatexmath.js and jlatexmath-greek.js
  * (committed, like themes.js) against drift: they must be what
  * {@link JlatexmathJsGenerator} makes from the resources of the library. Gradle
  * runs the tests from the project directory.

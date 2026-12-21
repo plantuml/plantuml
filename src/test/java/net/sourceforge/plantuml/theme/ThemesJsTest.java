@@ -26,7 +26,7 @@ import org.junit.jupiter.api.Test;
  * <p>
  * The bundled theme files in <code>/themes</code> are mirrored twice for the
  * browser build: {@link ThemesJsGenerator} writes their content into
- * src/main/teavm/generated/themes.js (committed, like emoji.js), and {@link ThemeListGenerator}
+ * targets/plantuml-js/generated/themes.js (committed, like emoji.js), and {@link ThemeListGenerator}
  * writes their names into {@link ThemeList}. A theme added or edited without
  * re-running the generators would silently stop being available, or stop being
  * listed, in the browser. These tests fail in that case.
@@ -35,11 +35,11 @@ import org.junit.jupiter.api.Test;
 class ThemesJsTest {
 
 	/**
-	 * themes.js is not on the classpath (src/main/teavm is outside
+	 * themes.js is not on the classpath (targets/plantuml-js is outside
 	 * src/main/resources, see issue #2870), so it is read from the working
 	 * tree. Gradle runs the tests from the project directory.
 	 */
-	private static final Path THEMES_JS = Paths.get("src/main/teavm/generated/themes.js");
+	private static final Path THEMES_JS = Paths.get("targets/plantuml-js/generated/themes.js");
 
 	private static final Pattern ENTRY = Pattern
 			.compile("^g\\.PLANTUML_THEMES\\[\"(.*?)\"\\]=\"(.*)\";$", Pattern.MULTILINE);

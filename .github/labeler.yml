@@ -29,6 +29,7 @@
   - any-glob-to-any-file:
     - 'skin/**/*'
     - 'src/**/*'
+    - 'targets/**/*'
     - 'stdlib/**/*'
     - 'svg/**/*'
     - 'themes/**/*'

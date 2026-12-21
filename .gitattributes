@@ -9,9 +9,9 @@ src/test/resources/vega/python/puml/read_crlf.txt -text
 
 # Files shipped next to plantuml.js that are not hand-written (issue #2870):
 # collapsed in GitHub diffs and left out of the language statistics.
-src/main/teavm/generated/** linguist-generated=true
-src/main/teavm/stdlib/** linguist-generated=true
-src/main/teavm/vendor/** linguist-vendored=true
+targets/plantuml-js/generated/** linguist-generated=true
+targets/plantuml-js/stdlib/** linguist-generated=true
+targets/plantuml-js/vendor/** linguist-vendored=true
 
 # Native sources of the TeaVM C build: third-party code and binary fonts
 targets/plantuml-c/native/plutovg/** linguist-vendored=true

@@ -7,7 +7,7 @@
 // on the engines built by TeaVM:
 //
 //   gradle vegaCheckPrerequisites   what is installed, and which tasks can run
-//   gradle vegaJs                   builds plantuml.js, runs the tests in headless Chromium
+//   gradle vegaJs                   builds plantuml.js (:plantuml-js:jsBuild), runs the tests in headless Chromium
 //   gradle vegaWasm                 builds plantuml-wasm.js, same
 //   gradle vegaC                    builds the executable of the C engine (:plantuml-c:cBuild), runs it
 //   gradle vegaEngines              the three (add --continue to run all of them even if one fails)
@@ -34,6 +34,8 @@ val vegaToolsDir = rootDir.resolve("tools/vega-engines")
 val vegaIsWindows = System.getProperty("os.name").lowercase().contains("windows")
 // The C engine is built by the subproject :plantuml-c (targets/plantuml-c), absent with GPL_ONLY
 val vegaCProject = findProject(":plantuml-c")
+// The browser engine is built by the subproject :plantuml-js (targets/plantuml-js), absent with GPL_ONLY
+val vegaJsProject = findProject(":plantuml-js")
 
 /** One prerequisite: what was found (null when missing), and how to get it. */
 class VegaProbe(val label: String, val command: List<String>?, val found: String?, val hint: String) {
@@ -254,8 +256,9 @@ tasks.register("vegaCheckPrerequisites") {
 fun registerVegaBrowser(taskName: String, engine: String, buildTask: String) = tasks.register<Exec>(taskName) {
 	description = "Runs the Vega tests on the browser engine ($engine), in headless Chromium"
 	group = "vega"
-	dependsOn(provider { if (vegaCanRun(engine)) listOf(buildTask) else emptyList() })
+	dependsOn(provider { if (vegaJsProject != null && vegaCanRun(engine)) listOf(buildTask) else emptyList() })
 	onlyIf("the prerequisites of the $engine engine are installed") { vegaCanRun(engine) }
+	onlyIf("the subproject :plantuml-js is part of the build") { vegaJsProject != null }
 	workingDir = rootDir
 	isIgnoreExitValue = true
 	doFirst {
@@ -267,8 +270,8 @@ fun registerVegaBrowser(taskName: String, engine: String, buildTask: String) = t
 	}
 }
 
-registerVegaBrowser("vegaJs", "js", "teavm")
-registerVegaBrowser("vegaWasm", "wasm", "teavmWasm")
+registerVegaBrowser("vegaJs", "js", ":plantuml-js:jsBuild")
+registerVegaBrowser("vegaWasm", "wasm", ":plantuml-js:wasmBuild")
 
 tasks.register<Exec>("vegaC") {
 	description = "Runs the Vega tests on the executable of the C engine"

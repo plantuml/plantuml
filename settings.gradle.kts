@@ -73,6 +73,14 @@ fun includeTarget(name: String) {
 	project(":$name").projectDir = file("targets/$name")
 }
 
+// TeaVM JavaScript and Wasm GC build: the browser engine (targets/plantuml-js).
+// Included even with -Pfast (./gradlew :plantuml-js:jsBuild -Pfast is the quick way to try it).
+if (javaVersion.isCompatibleWith(JavaVersion.VERSION_11) && !isGPLOnly) {
+    includeTarget("plantuml-js")
+} else {
+    println("Skipping plantuml-js (as it requires Java 11 or higher)")
+}
+
 // TeaVM C build: the native executable (targets/plantuml-c). Requires Java 11+ to
 // configure, like the other TeaVM-related tooling (Java 17+ to run TeaVM).
 if (javaVersion.isCompatibleWith(JavaVersion.VERSION_11) && !isGPLOnly) {

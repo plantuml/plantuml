@@ -7,6 +7,6 @@
 #   ./teavm-wasm.sh -PwasmStrict=false
 #   ./teavm-wasm.sh -PwasmDebug=true     (then open bench.html?wasmdebug)
 set -e
-./gradlew clean teavmWasm -Pfast "$@"
-cd build/generated/teavm/js
+./gradlew clean :plantuml-js:wasmBuild -Pfast "$@"
+cd targets/plantuml-js/build/generated/teavm/js
 python3 -m http.server 8080

@@ -43,7 +43,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Generates <code>src/main/teavm/generated/sprites.js</code>, the companion
+ * Generates <code>targets/plantuml-js/generated/sprites.js</code>, the companion
  * script that makes the internal SVG sprites (src/main/resources/sprites, for
  * instance the ArchiMate icons) available to the TeaVM (browser) build.
  * <p>
@@ -64,7 +64,7 @@ public final class SpritesJsGenerator {
 
 	static final String SPRITES_DIR = "src/main/resources/sprites";
 
-	private static final String OUTPUT = "src/main/teavm/generated/sprites.js";
+	private static final String OUTPUT = "targets/plantuml-js/generated/sprites.js";
 
 	public static void main(String[] args) throws IOException {
 		final File spritesDir = new File(SPRITES_DIR);

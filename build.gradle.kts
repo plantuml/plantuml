@@ -19,6 +19,16 @@ val javacRelease = (project.findProperty("javacRelease") ?: "11") as String
 // When -Pfast is set, skip expensive steps (tests, javadoc, etc.)
 val fastBuild = project.hasProperty("fast")
 
+// One TeaVM compilation at a time. The targets are subprojects (targets/plantuml-js,
+// targets/plantuml-c, plantuml-mcp-js) and org.gradle.parallel runs the tasks of different
+// projects at the same time: two TeaVM compilations side by side do not fit in the heap of
+// the daemon (org.gradle.jvmargs), for instance in `gradle vegaEngines`. Each TeaVM task of
+// the targets declares that it uses this service (see their build.gradle.kts).
+abstract class TeaVMCompilerSlot : BuildService<BuildServiceParameters.None>
+gradle.sharedServices.registerIfAbsent("teavmCompiler", TeaVMCompilerSlot::class) {
+	maxParallelUsages.set(1)
+}
+
 plugins {
 	java
 	`maven-publish`
@@ -27,7 +37,6 @@ plugins {
 	jacoco
 	alias(libs.plugins.gorylenko.gradle.git.properties)
 //	alias(libs.plugins.adarshr.test.logger)
-	alias(libs.plugins.teavm)
 	alias(libs.plugins.sonarqube)
 }
 
@@ -59,8 +68,9 @@ dependencies {
 	// JDepend for package metrics
 	jdependConfig(libs.jdepend)
 
-	// TeaVM JSO APIs for browser interop (provided to the teavm source set by the plugin)
-	teavm(teavm.libs.jsoApis)
+	// TeaVM JSO and interop APIs: the browser and C entry points (net.sourceforge.plantuml.teavm)
+	// are compiled with the rest of the code, and by TeaVM in targets/plantuml-js and targets/plantuml-c
+	compileOnly(libs.teavm.jso.apis)
 
 }
 
@@ -69,104 +79,12 @@ repositories {
 	mavenCentral()
 }
 
-// ============================================
-// TeaVM Configuration - Java to JavaScript
-// ============================================
-
-teavm {
-	js {
-		mainClass.set("net.sourceforge.plantuml.teavm.js.browser.PlantUMLBrowser")
-		moduleType.set(org.teavm.gradle.api.JSModuleType.ES2015)
-		// Diagnostic switch: -PjsStrict=true makes the JS build check nulls, array
-		// bounds and casts like the JVM (and like the Wasm GC build, which is strict
-		// by default), with readable names. Default: false, unchanged behavior.
-		val jsStrict = providers.gradleProperty("jsStrict").map { it.toBoolean() }.getOrElse(false)
-		strict.set(jsStrict)
-		obfuscated.set(!jsStrict)
-		optimization.set(org.teavm.gradle.api.OptimizationLevel.BALANCED)
-		// obfuscated.set(false)
-		// optimization.set(org.teavm.gradle.api.OptimizationLevel.NONE)
-		// outputDir defaults to build/generated/teavm/js
-	}
-	// Experimental WebAssembly (Wasm GC) build of the very same browser entry
-	// point, shipped NEXT TO the JS build, never instead of it: Wasm GC needs a
-	// recent runtime (Chrome 119+, Firefox 120+, Safari 18.2+, Node 22+) and is
-	// not available in every sandbox (e.g. GitHub's rendering pipeline).
-	// Build with: gradlew teavmWasm   (see the 'teavmWasm' task below)
-	wasmGC {
-		mainClass.set("net.sourceforge.plantuml.teavm.js.browser.PlantUMLBrowser")
-		targetFileName.set("plantuml.wasm")
-		// Diagnostic switch: -PwasmDebug=true keeps class names (obfuscated=false)
-		// and emits plantuml.wasm.teadbg + plantuml.wasm-deobfuscator.wasm, so that
-		// Java stack traces can be mapped back to classes/methods/lines when the
-		// page opts in ('?wasmdebug' in the page URL, see plantuml-wasm.js).
-		// Default: production build (obfuscated, no debug files).
-		val wasmDebug = providers.gradleProperty("wasmDebug").map { it.toBoolean() }.getOrElse(false)
-		obfuscated.set(!wasmDebug)
-		debugInformation.set(wasmDebug)
-		// BALANCED, like the JS build. AGGRESSIVE (the Wasm GC default) crashes
-		// TeaVM 0.16.0 while inlining UBrexNamed.<init> (super(create(...)), i.e. a
-		// static call with two branches as argument of the super constructor) into
-		// UBrexCommandPartition.executeArg:
-		//   AssertionError: Variable used before definition: @149 at $26
-		optimization.set(org.teavm.gradle.api.OptimizationLevel.BALANCED)
-		// Keep Java semantics (bounds checks, NPE, ClassCastException). Setting
-		// this to false is faster, but must be validated before being used.
-		// -PwasmStrict=false to compare with the JS build, which is not strict.
-		strict.set(providers.gradleProperty("wasmStrict").map { it.toBoolean() }.getOrElse(true))
-		// Emit plantuml.wasm-runtime.js as an ES module exporting load(), so
-		// that plantuml-wasm.js can import it like plantuml.js is imported.
-		copyRuntime.set(true)
-		modularRuntime.set(true)
-		// outputDir defaults to build/generated/teavm/wasm-gc
-	}
-}
-
-// The C target is the subproject :plantuml-c (targets/plantuml-c): the plugin's
-// generateC has no entry point here.
-tasks.named("generateC") {
-	enabled = false
-	group = null
-}
-
 tasks.compileJava {
 	options.release.set(Integer.parseInt(javacRelease))
 }
 
-// Buildship/Eclipse imports the TeaVM output directories as required libraries,
-// even before anything has generated them. Keep them present after `gradlew eclipse`
-// so Eclipse does not report build path errors on a fresh checkout or after clean.
-tasks.named("eclipse") {
-	doLast {
-		layout.buildDirectory.dir("classes/java/teavm").get().asFile.mkdirs()
-		layout.buildDirectory.dir("resources/teavm").get().asFile.mkdirs()
-	}
-}
-
 // Local Super-Linter (same as the CI workflow): gradlew superLinter
 apply(from = "tools/linters/superlinter.gradle.kts")
-
-// teavm-classlib 0.15+ is published for JVM 17+ only, and the TeaVM plugin adds it
-// to compileClasspath: with -PjavacRelease=11 Gradle refuses to resolve it. The Java
-// sources never need the classlib (only the TeaVM compiler does, on its own classpath).
-configurations.compileClasspath {
-	exclude(group = "org.teavm", module = "teavm-classlib")
-}
-
-// teavm-classlib 0.15+ is published for JVM 17+ only: with --release 21 (see
-// javacRelease above), Gradle resolves it on the compile classpath without trouble.
-// The Java sources only need the JSO/interop APIs, never the classlib.
-
-// TeaVM 0.15+ must RUN on Java 17+: the JavaScript / WebAssembly generation
-// needs a JDK 17+ running Gradle.
-tasks.matching { it.name == "generateJavaScript" || it.name == "generateWasmGC" }.configureEach {
-	doFirst {
-		check(JavaVersion.current() >= JavaVersion.VERSION_17) {
-			"TeaVM requires running Gradle on JDK 17+ (current: ${JavaVersion.current()}). " +
-				"The Java bytecode itself is --release $javacRelease."
-		}
-	}
-}
 
 tasks.withType<Jar>().configureEach {
     manifest {
@@ -645,8 +563,8 @@ signing {
 	}
 }
 
-// TeaVM output directory (set by the official plugin, defaults to build/generated/teavm)
-val teavmJsOutputDir = layout.buildDirectory.dir("generated/teavm/js")
+// The browser engine, built by the subproject :plantuml-js (targets/plantuml-js)
+val teavmJsOutputDir = layout.projectDirectory.dir("targets/plantuml-js/build/generated/teavm/js")
 
 // Site assembly task - creates the site from pre-existing build outputs
 // Use 'site' for a full build (including TeaVM), or 'siteAssemble' if
@@ -674,7 +592,7 @@ tasks.register("siteAssemble") {
 		siteDir.mkdirs()
 
 		// Check TeaVM output
-		val teavmDir = teavmJsOutputDir.get().asFile
+		val teavmDir = teavmJsOutputDir.asFile
 		println("[SITE] teavmDir = ${teavmDir.absolutePath}")
 		println("[SITE] teavmDir.exists() = ${teavmDir.exists()}")
 		if (teavmDir.exists()) {
@@ -778,12 +696,12 @@ tasks.register("site") {
 	description = "Generates complete project site including TeaVM JS build."
 	group = "documentation"
 	
-	dependsOn("teavm", "siteAssemble")
+	dependsOn(":plantuml-js:jsBuild", "siteAssemble")
 }
 
-// Ensure siteAssemble runs AFTER teavm so JS files are available for copying
+// Ensure siteAssemble runs AFTER jsBuild so JS files are available for copying
 tasks.named("siteAssemble") {
-	mustRunAfter("teavm")
+	mustRunAfter(":plantuml-js:jsBuild")
 }
 
 // ============================================
@@ -841,7 +759,7 @@ tasks.named("generateGitProperties") {
 //
 // IMPORTANT: this task is intentionally NOT wired as a dependency of `compileJava`,
 // `jar` or any other build task. It must be invoked EXPLICITLY (typically from CI,
-// before `gradle build` / `gradle teavm`).
+// before `gradle build` / `gradle :plantuml-js:jsBuild`).
 //
 // Rationale: keeping the main source set pointing to plain `src/main/java` (no
 // generated/filtered copy) avoids a lot of IDE-side problems for contributors.
@@ -906,430 +824,6 @@ val patchCompilationInfo = tasks.register("patchCompilationInfo") {
 		println("Patched version into ${targetFile.name}: $projectVersion")
 		println("Patched git.commit.id into ${targetFile.name}: $commitId")
 		println("Patched compile timestamp into ${targetFile.name}: $compileTs")
-	}
-}
-
-// ============================================
-// TeaVM tasks - build JS version with HTML file
-// ============================================
-
-// Sources of the files shipped next to plantuml.js (issue #2870):
-//   web/        hand-written (HTML pages, main.js, CSS, preview/...)
-//   generated/  generated by PlantUML itself (ThemesJsGenerator, Emoji, OpenIconic)
-//   stdlib/     <lib>.min.js generated by plantuml-stdlib
-//   vendor/     third-party code (Viz.js, fflate)
-// Kept outside src/main/resources so that none of it lands on the Java
-// classpath or is copied by processResources.
-val teavmSrcDir = layout.projectDirectory.dir("src/main/teavm")
-
-// Custom task to prepare TeaVM JS version with HTML file
-tasks.register("teavm") {
-	description = "Prepares TeaVM JS version with HTML file"
-	group = "teavm"
-	
-	// The official plugin provides the 'generateJavaScript' task
-	dependsOn("generateJavaScript")
-	
-	val outputDir = teavmJsOutputDir.get().asFile
-	
-	doLast {
-		// Assemble the companion files next to plantuml.js (without erasing
-		// existing files). The sources are split by origin under src/main/teavm
-		// (see its README.md and issue #2870), but the deployed layout stays
-		// FLAT: <lib>.min.js, themes.js, viz-global.js... sit next to
-		// plantuml.js, which is what ScriptLoaderJs, PLANTUML_STDLIB_BASE,
-		// PLANTUML_STDLIB_LOADER hooks and the integration docs rely on.
-		copy {
-			from(teavmSrcDir.dir("web"))        // hand-written pages/scripts (keeps preview/)
-			from(teavmSrcDir.dir("generated"))  // themes.js, emoji.js, openiconic.js, sprites.js, jlatexmath.js, jlatexmath-greek.js (the Greek alphabet, GPL only: not in the other license variants)
-			from(teavmSrcDir.dir("stdlib"))     // <lib>.min.js from plantuml-stdlib
-			from(teavmSrcDir.dir("vendor")) {   // third-party code
-				// viz-global.js is historically loaded from the root
-				// (<script src="viz-global.js">); the rest stays under vendor/.
-				include("viz-global.js")
-			}
-			from(teavmSrcDir.dir("vendor")) {
-				exclude("viz-global.js")
-				into("vendor")
-			}
-			into(outputDir)
-		}
-
-		// List all produced .js files with human-readable sizes
-		fun sizeInMB(bytes: Long): String {
-			return "%.2f MB".format(bytes.toDouble() / (1024.0 * 1024.0))
-		}
-
-		val jsFiles = outputDir.listFiles { f -> f.isFile && f.name.endsWith(".js") }
-			?.sortedBy { it.name.lowercase() }
-		if (jsFiles != null && jsFiles.isNotEmpty()) {
-			val nameWidth = maxOf(jsFiles.maxOf { it.name.length }, "TOTAL".length)
-			val totalSize = jsFiles.sumOf { it.length() }
-			val sizeWidth = sizeInMB(totalSize).length
-
-			println("")
-			println("TeaVM JS files:")
-			for (f in jsFiles) {
-				println("  %-${nameWidth}s  %${sizeWidth}s".format(f.name, sizeInMB(f.length())))
-			}
-			println("  %-${nameWidth}s  %${sizeWidth}s".format("TOTAL", sizeInMB(totalSize)))
-		}
-
-		println("")
-		println("======================")
-		println("TeaVM Ready!  --> ${outputDir.absolutePath}/index.html")
-		println("======================")
-		println("")
-	}
-}
-
-// ============================================
-// TeaVM Wasm GC (experimental) - same engine, compiled to WebAssembly
-// ============================================
-//
-// Assembles the Wasm GC build INTO the JS output directory, so that a single
-// deployment folder offers both engines side by side, sharing the same
-// companion files (viz-global.js, themes.js, <lib>.min.js...):
-//
-//   build/generated/teavm/js/
-//     plantuml.js                 <- JS engine (unchanged)
-//     plantuml.wasm               <- Wasm GC engine
-//     plantuml.wasm-runtime.js    <- TeaVM Wasm GC runtime (ES module)
-//     plantuml-wasm.js            <- same API as plantuml.js (render, renderToString)
-//     index-wasm.html, bench.html <- demo page and JS-vs-Wasm benchmark
-//
-// Usage:
-//   gradlew teavmWasm
-//   cd build/generated/teavm/js && python3 -m http.server 8080
-//   open http://localhost:8080/bench.html
-val teavmWasmGcOutputDir = layout.buildDirectory.dir("generated/teavm/wasm-gc")
-
-tasks.register("teavmWasm") {
-	description = "Builds the experimental Wasm GC engine next to the TeaVM JS version"
-	group = "teavm"
-
-	dependsOn("teavm", "buildWasmGC")
-
-	val outputDir = teavmJsOutputDir.get().asFile
-	val wasmDir = teavmWasmGcOutputDir.get().asFile
-
-	doLast {
-		copy {
-			from(wasmDir) {
-				include("plantuml.wasm", "plantuml.wasm-runtime.js", "plantuml.wasm-deobfuscator.wasm",
-					"plantuml.wasm.teadbg")
-			}
-			from(teavmSrcDir.dir("web-wasm"))
-			into(outputDir)
-		}
-
-		fun sizeInMB(bytes: Long): String = "%.2f MB".format(bytes.toDouble() / (1024.0 * 1024.0))
-		val js = File(outputDir, "plantuml.js")
-		val wasm = File(outputDir, "plantuml.wasm")
-		println("")
-		println("======================")
-		if (js.exists())
-			println("plantuml.js   : ${sizeInMB(js.length())}")
-		if (wasm.exists())
-			println("plantuml.wasm : ${sizeInMB(wasm.length())}")
-		else
-			println("WARNING: plantuml.wasm not found in ${wasmDir.absolutePath}")
-		println("TeaVM Wasm Ready!  --> ${outputDir.absolutePath}/bench.html")
-		println("======================")
-		println("")
-	}
-}
-
-// Task to create a ZIP archive of the TeaVM JS version
-tasks.register<Zip>("teavmZip") {
-	description = "Creates a ZIP archive of the TeaVM JS version"
-	group = "teavm"
-	
-	dependsOn("teavm")
-	
-	// Use lazy evaluation to ensure files are read after teavm task completes
-	from(teavmJsOutputDir) {
-		include("*.js", "*.html", "*.css", "*.svg", "*.ico", "*.wasm", "preview/**", "vendor/**")
-	}
-	
-	destinationDirectory.set(layout.buildDirectory.dir("libs"))
-	archiveBaseName.set("js-plantuml")
-	archiveVersion.set(project.version.toString())
-	
-	doLast {
-		println("")
-		println("======================")
-		println("TeaVM ZIP created: ${archiveFile.get().asFile.absolutePath}")
-		println("======================")
-		println("")
-	}
-}
-
-// ============================================
-// npm package - assemble a publishable npm package for the JS engine
-// ============================================
-//
-// Produces build/npm-plantuml/, a self-contained npm package exposing the
-// TeaVM-compiled PlantUML engine (issue #2715: publish js-plantuml on npm so
-// it can be imported from a CDN such as unpkg / jsdelivr).
-//
-// The package ships the engine (plantuml.js), the Graphviz layout engine
-// (viz-global.js) and the demo/playground pages, but NOT the heavy optional
-// stdlib sprite bundles (ibm/tupadr3/material*/awslib*...), which would push
-// the tarball above 100 MB. Those remain available from the project site.
-//
-// Usage:
-//   gradlew npmPackage           # assemble build/npm-plantuml
-//   cd build/npm-plantuml
-//   npm publish --access public  # done manually by the maintainer
-//
-tasks.register("npmPackage") {
-	description = "Assembles a publishable npm package for the TeaVM JS engine (issue #2715)."
-	group = "teavm"
-
-	dependsOn("teavm")
-
-	val outputDir = layout.buildDirectory.dir("npm-plantuml")
-
-	doLast {
-		val pkgDir = outputDir.get().asFile
-		pkgDir.deleteRecursively()
-		pkgDir.mkdirs()
-
-		// Determine the npm version (must be valid semver).
-		//
-		// By default it is derived from the Gradle project version
-		// (e.g. "1.2026.5beta1" -> "1.2026.5-beta.1"). This can be overridden
-		// with -PnpmVersion=... so the npm package can be released as stable
-		// (e.g. "1.2026.5") even while the project itself is still a beta:
-		//
-		//   gradlew npmPackage -PnpmVersion=1.2026.5
-		//
-		val gradleVersion = project.version.toString()
-		val npmVersion = (project.findProperty("npmVersion") as String?)?.trim()?.takeIf { it.isNotEmpty() }
-			?: Regex("^(\\d+\\.\\d+\\.\\d+)([A-Za-z]+)(\\d+)$")
-				.matchEntire(gradleVersion)
-				?.let { m -> "${m.groupValues[1]}-${m.groupValues[2].lowercase()}.${m.groupValues[3]}" }
-			?: gradleVersion
-		val isPrerelease = npmVersion.contains("-")
-
-		// npm package name. Defaults to the scoped name on the 'plantuml' org
-		// (the unscoped "plantuml" name is owned by a third party). Override with
-		// -PnpmName=... if needed.
-		val npmName = (project.findProperty("npmName") as String?)?.trim()?.takeIf { it.isNotEmpty() }
-			?: "@plantuml/core"
-
-		// Files that make up the package. Everything the demo pages reference,
-		// minus the heavy stdlib bundles. main.js imports plantuml-codec.js and
-		// zoom.js, and index.html loads vendor/fflate-*.min.js: without them the
-		// playground cannot start when opened from the package (e.g. via unpkg).
-		val include = listOf(
-			"plantuml.js",
-			"viz-global.js",
-			"emoji.js",
-			"jlatexmath.js",
-			"jlatexmath-greek.js",
-			"openiconic.js",
-			"sprites.js",
-			"themes.js",
-			"main.js",
-			"plantuml-codec.js",
-			"zoom.js",
-			"vendor/**",
-			"main.css",
-			"favicon.svg",
-			"favicon.ico",
-			"index.html",
-			"index-basic.html",
-			"index-basic-dark.html",
-			"index-collection.html",
-			"github-integration-poc.html",
-			"github-integration-web-worker-poc.html",
-			"GITHUB_INTEGRATION.md"
-		)
-
-		copy {
-			from(teavmJsOutputDir) {
-				include(*include.toTypedArray())
-			}
-			into(pkgDir)
-		}
-
-		// package.json
-		val packageJson = """
-			{
-			  "name": "$npmName",
-			  "version": "$npmVersion",
-			  "description": "PlantUML diagram rendering engine compiled to JavaScript with TeaVM. Renders UML and many other diagrams entirely in the browser, with no server and no Java.",
-			  "type": "module",
-			  "main": "plantuml.js",
-			  "module": "plantuml.js",
-			  "exports": {
-			    ".": "./plantuml.js",
-			    "./plantuml.js": "./plantuml.js",
-			    "./viz-global.js": "./viz-global.js",
-			    "./emoji.js": "./emoji.js",
-			    "./jlatexmath.js": "./jlatexmath.js",
-			    "./jlatexmath-greek.js": "./jlatexmath-greek.js",
-			    "./openiconic.js": "./openiconic.js",
-			    "./sprites.js": "./sprites.js",
-			    "./themes.js": "./themes.js",
-			    "./package.json": "./package.json"
-			  },
-			  "files": [
-			    "plantuml.js",
-			    "viz-global.js",
-			    "emoji.js",
-			    "jlatexmath.js",
-			    "jlatexmath-greek.js",
-			    "openiconic.js",
-			    "sprites.js",
-			    "themes.js",
-			    "main.js",
-			    "plantuml-codec.js",
-			    "zoom.js",
-			    "vendor/",
-			    "main.css",
-			    "favicon.svg",
-			    "favicon.ico",
-			    "index.html",
-			    "index-basic.html",
-			    "index-basic-dark.html",
-			    "index-collection.html",
-			    "github-integration-poc.html",
-			    "github-integration-web-worker-poc.html",
-			    "GITHUB_INTEGRATION.md",
-			    "README.md"
-			  ],
-			  "keywords": [
-			    "plantuml",
-			    "uml",
-			    "diagram",
-			    "teavm",
-			    "svg",
-			    "graphviz",
-			    "sequence-diagram",
-			    "browser"
-			  ],
-			  "homepage": "https://plantuml.com/",
-			  "repository": {
-			    "type": "git",
-			    "url": "git+https://github.com/plantuml/plantuml.git"
-			  },
-			  "bugs": {
-			    "url": "https://github.com/plantuml/plantuml/issues"
-			  },
-			  "author": "Arnaud Roques",
-			  "license": "GPL-3.0-or-later",
-			  "sideEffects": ["./viz-global.js", "./emoji.js", "./jlatexmath.js", "./jlatexmath-greek.js", "./openiconic.js", "./sprites.js", "./themes.js"]
-			}
-		""".trimIndent()
-		file("$pkgDir/package.json").writeText(packageJson + "\n")
-
-		// README.md (shown on npmjs.com)
-		val cdnInstall = if (isPrerelease) "npm install $npmName@beta" else "npm install $npmName"
-		val readme = """
-			# $npmName
-
-			The [PlantUML](https://plantuml.com/) diagram engine, compiled to JavaScript
-			with [TeaVM](https://github.com/konsoletyper/teavm). It renders UML and many
-			other diagrams **entirely in the browser** -- no server, no Java, no Graphviz
-			binary required.
-
-			This package is generated from the official PlantUML build (issue
-			[#2715](https://github.com/plantuml/plantuml/issues/2715)).
-
-			## Install
-
-			```sh
-			$cdnInstall
-			```
-
-			Or import straight from a CDN:
-
-			```html
-			<script src="https://unpkg.com/$npmName@$npmVersion/viz-global.js"></script>
-			<script type="module">
-			  import { render } from "https://unpkg.com/$npmName@$npmVersion/plantuml.js";
-			  render("@startuml\nAlice -> Bob : Hello\n@enduml".split("\n"), "out");
-			</script>
-			<div id="out"></div>
-			```
-
-			## API
-
-			The public surface is two functions exported from the `plantuml.js`
-			ES2015 module. `viz-global.js` (the Graphviz layout engine) must be loaded
-			as a classic script beforehand.
-
-			- `render(lines, targetId)` -- render into the DOM element with that `id`.
-			  `lines` is an `Array<string>`.
-			- `render(lines, targetId, { dark: true })` -- same, in dark mode.
-			- `renderToString(lines, onSuccess, onError)` -- deliver the SVG as a string
-			  to `onSuccess(svg)`; errors go to `onError(message)`.
-
-			Rendering is asynchronous: `render()` returns immediately and writes the SVG
-			into the target element later. See
-			[GITHUB_INTEGRATION.md](./GITHUB_INTEGRATION.md) for details and a full
-			GitHub-style integration example.
-
-			## What's included
-
-			- `plantuml.js` -- the engine
-			- `viz-global.js` -- Graphviz / Viz.js layout engine (required)
-			- `themes.js` -- the bundled `!theme` definitions, fetched on demand from the
-			  same directory as the page; serve it next to the engine, or register
-			  `globalThis.PLANTUML_THEMES` yourself, e.g. inside a Web Worker. Without it,
-			  `!theme` renders the diagram unthemed and warns on the console; an unknown
-			  theme name in a loaded themes.js still reports "Cannot load theme"
-			- `sprites.js` -- the built-in SVG sprites, such as the ArchiMate icons of
-			  `!include <archimate/Archimate>`, fetched on demand like `themes.js` (or
-			  register `globalThis.PLANTUML_SPRITES`). Without it, ArchiMate elements
-			  show their stereotype text instead of their icon
-			- demo pages: `index.html` (playground, with its `main.js`,
-			  `plantuml-codec.js`, `zoom.js` and `vendor/fflate`), `index-basic.html`,
-			  `index-basic-dark.html`, `index-collection.html`, and two GitHub
-			  integration proofs of concept
-
-			Heavy optional sprite libraries (IBM, tupadr3, material, AWS...) are **not**
-			bundled here to keep the package small. To use them (and the rest of the
-			standard library: `!include <C4/C4_Context>`, azure, kubernetes, ...), point
-			the engine at wherever the bundles are hosted before rendering; they are
-			fetched lazily, one bundle per library, only when a diagram includes it:
-
-			```html
-			<script>
-			  window.PLANTUML_STDLIB_BASE = "https://plantuml.github.io/plantuml/js-plantuml/";
-			</script>
-			```
-
-			(Note the trailing slash: the value is a plain URL prefix.) For production,
-			self-host the bundles your diagrams use and point the base at your own
-			assets. Hosts that cannot load scripts at all (Web Workers, browser
-			extensions) set a `PLANTUML_STDLIB_LOADER` callback instead -- see
-			[GITHUB_INTEGRATION.md](./GITHUB_INTEGRATION.md).
-
-			## License
-
-			[GPL-3.0-or-later](https://www.gnu.org/licenses/gpl-3.0.txt). Images you
-			generate with PlantUML are **not** covered by the GPL -- see the project
-			[license](https://github.com/plantuml/plantuml/blob/master/license.txt).
-		""".trimIndent()
-		file("$pkgDir/README.md").writeText(readme + "\n")
-
-		println("")
-		println("======================")
-		println("npm package assembled:")
-		println("  dir     : ${pkgDir.absolutePath}")
-		println("  name    : $npmName")
-		println("  version : $npmVersion  (from gradle '$gradleVersion')")
-		if (isPrerelease) {
-			println("  NOTE    : prerelease -> publish with:  npm publish --tag beta --access public")
-		} else {
-			println("  publish : npm publish --access public")
-		}
-		println("======================")
-		println("")
 	}
 }
 

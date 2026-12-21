@@ -35,7 +35,7 @@ Checks that `!theme <name>` works in the browser.
 
 Themes live in `src/main/resources/themes` as `.puml` files, which the browser build cannot read
 because it has no classpath. They are shipped to it instead through
-`src/main/teavm/generated/themes.js` (written by `ThemesJsGenerator`, deployed next to
+`targets/plantuml-js/generated/themes.js` (written by `ThemesJsGenerator`, deployed next to
 `plantuml.js`), loaded on demand the same way `emoji.js` is. This check covers that path end
 to end:
 
@@ -61,7 +61,7 @@ update.
 
 Checks that the built-in sprites (the ArchiMate icons of `!include <archimate/Archimate>`) work in
 the browser engine. The browser build has no classpath, so it reads the SVG sprites from
-`src/main/teavm/generated/sprites.js` (written by `SpritesJsGenerator`, deployed next to the
+`targets/plantuml-js/generated/sprites.js` (written by `SpritesJsGenerator`, deployed next to the
 engine and fetched on demand). The script checks that:
 
 - the ArchiMate elements show their icon and hide their stereotype text, as the Java build does,
@@ -250,7 +250,7 @@ diagrams are used, so the page does not load `viz-global.js`.
 ## check-github-integration-worker-poc.js
 
 Checks the message handling of the web-worker GitHub integration demo
-(`src/main/teavm/web/github-integration-web-worker-poc.html`), which renders each diagram in a
+(`targets/plantuml-js/web/github-integration-web-worker-poc.html`), which renders each diagram in a
 hidden srcdoc iframe and receives the SVG back through `postMessage`. The page is always the one
 in the source tree; only the engine comes from `target`, which must also hold `viz-global.js`.
 Requests to other origins (the page links web fonts) are aborted, so no network is needed.

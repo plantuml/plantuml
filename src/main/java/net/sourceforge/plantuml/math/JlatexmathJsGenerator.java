@@ -12,7 +12,7 @@ import java.util.List;
 // ::remove file when JAVA8
 
 /**
- * Generates <code>src/main/teavm/generated/jlatexmath.js</code> and
+ * Generates <code>targets/plantuml-js/generated/jlatexmath.js</code> and
  * <code>jlatexmath-greek.js</code>, the companion scripts that give the
  * resources of JLaTeXMath (the XML files and the glyph outlines, the same files
  * as the C build embeds) to the browser build, which has no class loader. They
@@ -36,9 +36,9 @@ public final class JlatexmathJsGenerator {
 
 	static final String RESOURCES_DIR = "src/main/resources/org/scilab/forge/jlatexmath";
 
-	static final String OUTPUT = "src/main/teavm/generated/jlatexmath.js";
+	static final String OUTPUT = "targets/plantuml-js/generated/jlatexmath.js";
 
-	static final String OUTPUT_GREEK = "src/main/teavm/generated/jlatexmath-greek.js";
+	static final String OUTPUT_GREEK = "targets/plantuml-js/generated/jlatexmath-greek.js";
 
 	/** The resources of the Greek alphabet (GPL v2 only), in a script of their own. */
 	static final String GREEK = "greek/";

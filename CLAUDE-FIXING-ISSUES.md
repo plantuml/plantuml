@@ -443,7 +443,7 @@ In your reply, be equally concrete:
 
 Two limits come up often enough to name here:
 
-- **Browser (TeaVM/JS) changes** (`src/main/teavm/web/**`, the JS engine): the
+- **Browser (TeaVM/JS) changes** (`targets/plantuml-js/web/**`, the JS engine): the
   build goes through Gradle, which cannot download its distribution here, so
   these changes cannot be exercised in a browser. Reason from the code and the
   URLs, say that it is unverified, and ask the user to test after their build.

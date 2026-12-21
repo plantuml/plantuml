@@ -31,7 +31,7 @@ teavm {
 
 	// Experimental WebAssembly (Wasm GC) build of the very same entry point,
 	// published next to plantuml.js (never instead of it): same API, see
-	// src/main/teavm/web-wasm/plantuml-wasm.js. Same settings as the root project.
+	// targets/plantuml-js/web-wasm/plantuml-wasm.js. Same settings as :plantuml-js.
 	wasmGC {
 		mainClass.set("net.sourceforge.plantuml.teavm.js.browser.PlantUMLBrowser")
 		targetFileName.set("plantuml.wasm")
@@ -47,6 +47,13 @@ teavm {
 	}
 }
 
+// One TeaVM compilation at a time (org.gradle.parallel would run the ones of the other
+// targets at the same time): see TeaVMCompilerSlot in the root build.gradle.kts
+val teavmCompiler = gradle.sharedServices.registrations.getByName("teavmCompiler").service
+tasks.matching { it.name in setOf("generateJavaScript", "generateWasmGC", "generateC") }.configureEach {
+	usesService(teavmCompiler)
+}
+
 // ============================================
 // npm package - assemble a publishable npm package for the MIT JS engine
 // ============================================
@@ -54,15 +61,14 @@ teavm {
 // Produces license-variants/plantuml-mit/build/npm-plantuml/, a self-contained npm package
 // exposing the MIT-licensed TeaVM-compiled PlantUML engine (issue #2715).
 //
-// This mirrors the root project's `npmPackage` task (which produces the GPL
-// flavor for the project site/demo) but builds from the MIT flavor instead.
-// The two tasks are independent: the root task is left untouched.
+// The engine is the MIT flavor of the one :plantuml-js builds (same entry point,
+// same companion files); this is the package published as @plantuml/core.
 //
 // The TeaVM plugin names its output after the subproject artifact, so the
 // engine file produced here is `plantuml-mit.js`. It is copied into the
 // package renamed to `plantuml.js` so that:
 //   - the demo pages and main.js (which `import` "./plantuml.js") keep working
-//     unchanged -- they are copied verbatim from src/main/teavm;
+//     unchanged -- they are copied verbatim from targets/plantuml-js;
 //   - existing CDN URLs (unpkg/jsdelivr .../plantuml.js) keep resolving.
 // All references to the engine in the bundle are relative imports from the
 // HTML/JS files, never a self-reference baked into the .js, so renaming at
@@ -94,7 +100,7 @@ tasks.register("npmPackage") {
 
 	// generateJavaScript produces plantuml-mit.js in build/generated/teavm/js.
 	// processResources is not needed: the bundle's companion files are copied
-	// directly from the root src/main/teavm tree below.
+	// directly from the targets/plantuml-js tree below.
 	dependsOn("generateJavaScript")
 	// buildWasmGC produces plantuml.wasm and plantuml.wasm-runtime.js in
 	// build/generated/teavm/wasm-gc.
@@ -170,15 +176,15 @@ tasks.register("npmPackage") {
 		)
 
 		// The companion files are split by origin under the root
-		// src/main/teavm tree (issue #2870); the package itself stays flat.
-		val teavmSrcDir = rootProject.layout.projectDirectory.dir("src/main/teavm")
+		// targets/plantuml-js tree (issue #2870); the package itself stays flat.
+		val teavmSrcDir = rootProject.layout.projectDirectory.dir("targets/plantuml-js")
 		copy {
 			for (sub in listOf("web", "generated", "vendor")) {
 				from(teavmSrcDir.dir(sub)) {
 					include(*include.toTypedArray())
 				}
 			}
-			// Same rule as the root `teavm` task: apart from viz-global.js
+			// Same rule as :plantuml-js:jsBuild: apart from viz-global.js
 			// (loaded from the root), third-party code keeps its vendor/ folder,
 			// license included.
 			from(teavmSrcDir.dir("vendor")) {
@@ -261,7 +267,7 @@ tasks.register("npmPackage") {
 //   - the very same plantuml.js (MIT, built by this subproject), same version;
 //   - viz-global-nowasm.js instead of viz-global.js: the same Viz.js, with its
 //     Graphviz module translated from WebAssembly to JavaScript by
-//     tools/viz-nowasm (committed in src/main/teavm/nowasm/, which no other
+//     tools/viz-nowasm (committed in targets/plantuml-js/nowasm/, which no other
 //     package copies);
 //   - no Wasm GC engine (plantuml-wasm.js, plantuml.wasm...);
 //   - the demo pages and GITHUB_INTEGRATION.md load viz-global-nowasm.js.
@@ -328,7 +334,7 @@ tasks.register("npmPackageNowasm") {
 			"github-integration-web-worker-poc.html",
 			"GITHUB_INTEGRATION.md"
 		)
-		val teavmSrcDir = rootProject.layout.projectDirectory.dir("src/main/teavm")
+		val teavmSrcDir = rootProject.layout.projectDirectory.dir("targets/plantuml-js")
 		copy {
 			for (sub in listOf("web", "generated")) {
 				from(teavmSrcDir.dir(sub)) {

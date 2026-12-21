@@ -91,6 +91,13 @@ teavm {
 	}
 }
 
+// One TeaVM compilation at a time (org.gradle.parallel would run the ones of the other
+// targets at the same time): see TeaVMCompilerSlot in the root build.gradle.kts
+val teavmCompiler = gradle.sharedServices.registrations.getByName("teavmCompiler").service
+tasks.matching { it.name in setOf("generateJavaScript", "generateWasmGC", "generateC") }.configureEach {
+	usesService(teavmCompiler)
+}
+
 // The tasks the TeaVM plugin creates for the other backends: this project has no
 // JavaScript or WebAssembly entry point.
 val otherBackendTasks = setOf(
