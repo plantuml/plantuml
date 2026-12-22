@@ -52,6 +52,28 @@ or the dot in its name is misread.
 | the GraalVM native image | `./gradlew :plantuml-native:nativeCompile` (Gradle must run on a GraalVM JDK) | `targets/plantuml-native/build/native/nativeCompile/` |
 | the published npm packages (MIT) | `./gradlew :plantuml-mit:npmPackage` and `npmPackageNowasm` (not with `-Pfast`) | `license-variants/plantuml-mit/build/npm-plantuml/` and `npm-plantuml-nowasm/` |
 
+## Running every test
+
+```
+python3 tools/run-all-tests.py            # on Windows: python tools\run-all-tests.py
+```
+
+It runs, one after the other, and sums up at the end:
+
+| Step | What |
+|---|---|
+| `java` | `./gradlew check`: every JUnit test, Vega on the JVM included, and Checkstyle |
+| `vega-engines` | `./gradlew vegaEngines --continue`: Vega on the JS, Wasm and C engines (below) |
+| `browser` | the checks of `tools/browser/checks` in headless Chromium, on the MIT npm package |
+| `teavm-checks` | no coroutines in the TeaVM output, JS and C (`tools/teavm-checks`) |
+
+A step whose prerequisites are missing is skipped and says what to install (`--install` installs
+the npm packages and the Chromium of Playwright); every step runs even if one failed. Options:
+`--quick` (Vega on the engines: the mindmap tests only), `--filter`, `--only`, `--skip`, `--list`.
+The logs are in `build/run-all-tests/`, and the Vega files the tests rewrite (`vega.json`,
+`vega-summary.*`) are restored when they had no local change. The GraalVM native image and
+`perf-bench` are not part of it.
+
 ## Running the Vega tests on every engine
 
 The Vega tests (`src/test/resources/vega`) run on the JVM and, with the same reference
