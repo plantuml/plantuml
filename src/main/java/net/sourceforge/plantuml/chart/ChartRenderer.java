@@ -107,8 +107,10 @@ public class ChartRenderer {
 
 	public XDimension2D calculateDimension(StringBounder stringBounder) {
 		final XDimension2D legendDim = calculateLegendDimension(stringBounder);
-		double width = MARGIN + getYAxisSpace(stringBounder, yAxis) + getPlotWidth()
-				+ (y2Axis != null ? getYAxisSpace(stringBounder, y2Axis) : 0) + MARGIN;
+		final double dateLabelWidth = getDateLabelWidth(stringBounder);
+		double width = MARGIN + Math.max(getYAxisSpace(stringBounder, yAxis), dateLabelWidth / 2)
+				+ getPlotWidth(dateLabelWidth) + (y2Axis != null ? getYAxisSpace(stringBounder, y2Axis) : 0)
+				+ MARGIN + dateLabelWidth / 2;
 		double height = MARGIN + TITLE_SPACE + getPlotHeight() + AXIS_LABEL_SPACE + MARGIN;
 
 		// Add space for X-axis title if present
@@ -140,9 +142,10 @@ public class ChartRenderer {
 		// Calculate legend dimensions and adjust layout
 		final XDimension2D legendDim = calculateLegendDimension(stringBounder);
 		final double leftSpace = getYAxisSpace(stringBounder, yAxis);
-		double leftMargin = MARGIN + leftSpace;
+		final double dateLabelWidth = getDateLabelWidth(stringBounder);
+		double leftMargin = MARGIN + Math.max(leftSpace, dateLabelWidth / 2);
 		double topMargin = MARGIN + TITLE_SPACE;
-		final double plotWidth = getPlotWidth();
+		final double plotWidth = getPlotWidth(dateLabelWidth);
 		final double plotHeight = getPlotHeight();
 
 		// Adjust margins for legend position
@@ -165,7 +168,7 @@ public class ChartRenderer {
 
 		// Calculate Y-axis position (align with zero if x-axis includes zero)
 		double yAxisX = leftMargin;
-		if (orientation != ChartDiagram.Orientation.HORIZONTAL && xAxis != null) {
+		if (orientation != ChartDiagram.Orientation.HORIZONTAL && xAxis != null && xAxis.isDateAxis() == false) {
 			// Check if X-axis range includes zero
 			if (xAxis.getMin() <= 0 && xAxis.getMax() >= 0) {
 				// Calculate X position of zero
@@ -731,8 +734,22 @@ public class ChartRenderer {
 		}
 	}
 
-	private double getPlotWidth() {
-		return Math.max(400, xAxisLabels.size() * 60);
+	private double getDateLabelWidth(StringBounder stringBounder) {
+		if (xAxis == null || xAxis.isDateAxis() == false)
+			return 0;
+		final FontConfiguration fontConfig = skinParam.getCurrentStyleBuilder()
+				.getMergedStyle(getAxisStyleSignature(true)).getFontConfiguration(skinParam.getIHtmlColorSet());
+		double width = 0;
+		for (ChartTicks.Tick tick : ChartTicks.numericTicks(xAxis, xAxisTickSpacing)) {
+			final TextBlock label = Display.getWithNewlines(skinParam.getPragma(), tick.getLabel())
+					.create(fontConfig, HorizontalAlignment.CENTER, skinParam);
+			width = Math.max(width, label.calculateDimension(stringBounder).getWidth());
+		}
+		return width;
+	}
+
+	private double getPlotWidth(double dateLabelWidth) {
+		return Math.max(Math.max(400, xAxisLabels.size() * 60), 5 * dateLabelWidth);
 	}
 
 	private double getPlotHeight() {
@@ -1102,7 +1119,12 @@ public class ChartRenderer {
 			double y = 0;
 
 			// Handle X position (categorical or numeric)
-			if (annotation.getXPosition() instanceof Double) {
+			if (xAxis.isDateAxis() && annotation.getXPosition() instanceof String) {
+				final Double date = ChartAxis.parseDate((String) annotation.getXPosition());
+				if (date == null || date < xAxis.getMin() || date > xAxis.getMax())
+					continue;
+				x = xAxis.valueToPixel(date, 0, plotWidth);
+			} else if (annotation.getXPosition() instanceof Double) {
 				// Numeric X position - convert to pixel coordinate
 				double xValue = (Double) annotation.getXPosition();
 				if (orientation == ChartDiagram.Orientation.HORIZONTAL) {

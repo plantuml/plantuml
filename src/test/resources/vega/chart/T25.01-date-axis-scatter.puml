@@ -1,0 +1,13 @@
+---
+output: svg, utxt, atxt
+---
+@startchart
+title Women's high jump world record progression
+v-axis 2.06 --> 2.1
+scatter
+  * 1984-07-20 : 2.07
+  * 1986-05-25 : 2.07
+  * 1986-05-31 : 2.08
+  * 1987-08-30 : 2.09
+  * 2024-07-07 : 2.10
+@endchart

@@ -104,7 +104,8 @@ final class ValueTableTxt {
 					continue;
 				final String name;
 				if (s.hasExplicitXValues())
-					name = ChartTicks.formatValue(s.getXValues().get(i));
+					name = chart.getNumericAxis().isDateAxis() ? ChartTicks.formatDate(s.getXValues().get(i))
+							: ChartTicks.formatValue(s.getXValues().get(i));
 				else if (i < categories.size())
 					name = categories.get(i);
 				else
