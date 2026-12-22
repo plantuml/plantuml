@@ -1,0 +1,9 @@
+---
+output: utxt
+---
+@startgantt
+Project starts 2023-08-01
+[Phase] starts 2023-08-01
+[Phase] ends 2023-08-10
+[Phase] ends 2023-08-05
+@endgantt

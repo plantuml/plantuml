@@ -1,0 +1,11 @@
+---
+output: utxt
+---
+@startgantt
+Project starts 2023-08-01
+[Task1] lasts 4 days
+[Task2] starts at [Task1]'s end and lasts 7 days
+[Report] lasts 2 days
+[Report] ends at [Task2]'s end
+[Report] ends at [Task1]'s end
+@endgantt
