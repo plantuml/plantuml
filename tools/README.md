@@ -24,4 +24,5 @@ Folder and file names are in kebab-case.
 | [`clide/stubs/`](clide/stubs/) | sources of the compile-only stubs committed in [`.clide/`](../.clide/README.md) | by hand (`ant`) |
 | [`linters/`](linters/README.md) | Super-Linter and Checkstyle configuration | `super-linter.yml`, Gradle |
 | [`jdepend/`](jdepend/) | XSL files that turn the JDepend report into HTML and PlantUML | Gradle |
+| [`run-all-tests.py`](run-all-tests.py) | runs every test on this machine: JUnit and Checkstyle, Vega on every engine, the browser checks, the TeaVM checks; see [`targets/README.md`](../targets/README.md) | by hand (`python3 tools/run-all-tests.py`) |
 | [`dump-ast.py`](dump-ast.py) | dumps CPython's syntax tree, compared with `PyParser`'s | `PyParserTest` |
