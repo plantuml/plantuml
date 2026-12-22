@@ -898,6 +898,17 @@ val gitPropertiesFile = tasks.named<com.gorylenko.GenerateGitPropertiesTask>("ge
 
 gitProperties {
 	dateFormat = "yyyy-MM-dd'T'HH:mm:ssX"
+	// The keys of the plugin, except the two email addresses (git.build.user.email, the git
+	// address of whoever builds, and git.commit.user.email): git.properties goes into the jar
+	// and next to what the TeaVM targets build, so a build made on someone's machine would
+	// carry their address. Only git.commit.id.abbrev is read (patchCompilationInfo).
+	keys = listOf(
+		"git.branch", "git.build.host", "git.build.user.name", "git.build.version",
+		"git.closest.tag.commit.count", "git.closest.tag.name", "git.commit.id",
+		"git.commit.id.abbrev", "git.commit.id.describe", "git.commit.message.full",
+		"git.commit.message.short", "git.commit.time", "git.commit.user.name", "git.dirty",
+		"git.remote.origin.url", "git.tags", "git.total.commit.count"
+	)
 }
 
 // gradle-git-properties adds its output dir to the main resources, so every Jar
