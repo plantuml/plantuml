@@ -76,11 +76,18 @@ public class RandomFunction extends SimpleReturnFunction {
 
 		case 1:
 			final Integer mx = values.get(0).toInt();
+			if (mx <= 0)
+				throw new EaterException("%random: the bound must be greater than 0", location);
 			return TValue.fromInt(nextInt(mx));
 
 		case 2:
 			final Integer min = values.get(0).toInt();
 			final Integer max = values.get(1).toInt();
+			// max - min as a long: it can overflow an int, like %random(-2000000000, 2000000000)
+			if ((long) max - min <= 0)
+				throw new EaterException("%random: the maximum must be greater than the minimum", location);
+			if ((long) max - min > Integer.MAX_VALUE)
+				throw new EaterException("%random: the range is too large", location);
 			return TValue.fromInt(nextInt(max - min) + min);
 
 		default:
