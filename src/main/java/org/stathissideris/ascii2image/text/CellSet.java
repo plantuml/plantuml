@@ -483,6 +483,10 @@ public class CellSet implements Iterable<TextGrid.Cell> {
 		return internalSet.equals(otherSet.internalSet);
 	}
 
+	public int hashCode(){
+		return internalSet.hashCode();
+	}
+
 	
 	public static ArrayList<CellSet> removeDuplicateSets(ArrayList<CellSet> list) {
 		ArrayList<CellSet> uniqueSets = new ArrayList<CellSet>();

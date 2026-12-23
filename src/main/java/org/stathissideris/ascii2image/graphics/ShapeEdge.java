@@ -167,6 +167,11 @@ public class ShapeEdge {
 		return false;
 	}
 
+	public int hashCode(){
+		// symmetric with equals (edge start-end equals end-start): use a commutative combination
+		return startPoint.hashCode() + endPoint.hashCode();
+	}
+
 	public boolean touchesWith(ShapeEdge other){
 		if(this.equals(other)) return true;
 		
