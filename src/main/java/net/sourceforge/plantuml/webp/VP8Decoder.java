@@ -15,13 +15,9 @@
  */
 package net.sourceforge.plantuml.webp;
 
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
 import java.io.IOException;
 
 import javax.imageio.stream.ImageInputStream;
-
-import net.sourceforge.plantuml.log.Logme;
 
 public class VP8Decoder {
 	private int[][][][] coefProbs;
@@ -52,89 +48,5 @@ public class VP8Decoder {
 
 	public int getWidth() {
 		return f.getWidth();
-	}
-
-	public void writePGMFile(String fileName, VP8Frame frame) {
-
-		FileOutputStream out;
-		try {
-			int[][] yData = frame.getYBuffer();
-			int[][] uData = frame.getUBuffer();
-			int[][] vData = frame.getVBuffer();
-			int outStride = (f.getWidth() + 1) & ~1;
-			int uvHeight = (f.getHeight() + 1) / 2;
-			out = new FileOutputStream(fileName);
-			out.write((byte) 'P');
-			out.write((byte) '5');
-			out.write((byte) 0x0a);
-			out.write(("" + outStride).getBytes());
-			out.write((byte) ' ');
-
-			out.write(("" + (f.getHeight() + uvHeight)).getBytes());
-
-			out.write((byte) 0x0a);
-			out.write(("255").getBytes());
-			out.write((byte) 0xa);
-			for (int y = 0; y < f.getHeight(); y++) {
-				for (int x = 0; x < f.getWidth(); x++) {
-					out.write(yData[x][y]);
-				}
-				if ((f.getWidth() & 1) == 1)
-					out.write(0x0);
-			}
-			for (int y = 0; y < (f.getHeight() + 1) / 2; y++) {
-				for (int x = 0; x < (f.getWidth() + 1) / 2; x++) {
-					out.write(uData[x][y]);
-				}
-				for (int x = 0; x < (f.getWidth() + 1) / 2; x++) {
-					out.write(vData[x][y]);
-				}
-
-			}
-
-		} catch (FileNotFoundException e) {
-			Logme.error(e);
-		} catch (IOException e) {
-			Logme.error(e);
-		}
-	}
-
-	public void writeYV12File(String fileName, VP8Frame frame) {
-
-		FileOutputStream out;
-		try {
-			int[][] yData = frame.getYBuffer();
-			int[][] uData = frame.getUBuffer();
-			int[][] vData = frame.getVBuffer();
-			out = new FileOutputStream(fileName);
-			out.write((byte) 'P');
-			out.write((byte) '5');
-			out.write((byte) 0x0a);
-			out.write(("" + f.getWidth()).getBytes());
-			out.write((byte) ' ');
-
-			out.write(("" + (f.getHeight() * 3 / 2)).getBytes());
-			out.write((byte) 0x0a);
-			out.write(("255").getBytes());
-			out.write((byte) 0xa);
-			for (int y = 0; y < f.getHeight(); y++) {
-				for (int x = 0; x < f.getWidth(); x++) {
-					out.write(yData[x][y]);
-				}
-
-			}
-			for (int y = 0; y < (f.getHeight() + 1) / 2; y++)
-				for (int x = 0; x < (f.getWidth() + 1) / 2; x++) {
-					out.write(uData[x][y]);
-				}
-			for (int y = 0; y < (f.getHeight() + 1) / 2; y++)
-				for (int x = 0; x < (f.getWidth() + 1) / 2; x++) {
-					out.write(vData[x][y]);
-				}
-		} catch (FileNotFoundException e) {
-			Logme.error(e);
-		} catch (IOException e) {
-			Logme.error(e);
-		}
 	}
 }
