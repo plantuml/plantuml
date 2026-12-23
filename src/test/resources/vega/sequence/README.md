@@ -11,9 +11,13 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 | Group | Topic |
 |-------|-------|
 | T01 | Newpage |
+| T02 | Autonumber values beyond an int |
 
 ## Test matrix
 
 | Requirement | Test ID | File | Coverage | Expected outputs | Support files |
 |-------------|---------|------|----------|------------------|---------------|
 | T01 — Newpage | `T01.01` | `T01.01-newpage.puml` | (2 participants) | — | — |
+| T02 — Autonumber values beyond an int | `T02.01` | `T02.01-autonumber-long-start.puml` | renders | — | — |
+| T02 — Autonumber values beyond an int | `T02.02` | `T02.02-autonumber-past-int-max.puml` | renders | — | — |
+| T02 — Autonumber values beyond an int | `T02.03` | `T02.03-error-autonumber-start-too-large.puml` | (Error) | — | — |
