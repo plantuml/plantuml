@@ -88,7 +88,12 @@ public class LinkAnchor {
 		// contactPointRelative is roughly half the tile's height by coincidence); a
 		// note wrapper grows max without moving the arrow, which exposes the
 		// difference.
-		final double y1 = tile1.getYGauge().getMin().getCurrentValue() + tile1.getContactPointRelative();
+		// The start anchor takes the message's LOWEST drawn point: with a slanted
+		// arrow the contact line alone sits above the receiving end, so the
+		// duration would cross the first arrow; the end anchor takes the plain
+		// contact line so it still reaches the second arrow's departure
+		// https://github.com/plantuml/plantuml/issues/2361
+		final double y1 = tile1.getYGauge().getMin().getCurrentValue() + tile1.getContactPointLowestRelative();
 		final double y2 = tile2.getYGauge().getMin().getCurrentValue() + tile2.getContactPointRelative();
 		final double xx1 = tile1.getMiddleX();
 		final double xx2 = tile2.getMiddleX();
