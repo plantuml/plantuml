@@ -47,6 +47,7 @@ import net.sourceforge.plantuml.klimt.shape.URectangle;
 import net.sourceforge.plantuml.ngdot.attr.DotNumbers;
 import net.sourceforge.plantuml.ngdot.layout.LayoutInput.Outline;
 import net.sourceforge.plantuml.ngdot.model.DotAttributes;
+import java.util.Locale;
 
 /**
  * The {@code shape} of a node: how it is sized around its label and how it
@@ -93,7 +94,7 @@ public enum NodeShape {
 	public static NodeShape fromName(String name) {
 		if (name == null)
 			return ELLIPSE;
-		final String s = name.trim().toLowerCase();
+		final String s = name.trim().toLowerCase(Locale.ROOT);
 		if (s.equals("box") || s.equals("rect") || s.equals("rectangle") || s.equals("square"))
 			return BOX;
 		if (s.equals("ellipse") || s.equals("oval"))

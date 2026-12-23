@@ -41,6 +41,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.sourceforge.plantuml.utils.NumberParser;
+import java.util.Locale;
 
 /**
  * Reads an HTML-like label with the grammar of Graphviz {@code htmlparse.y}:
@@ -181,7 +182,7 @@ final class HtmlParser {
 		final List<Token> result = new ArrayList<Token>();
 		String s = inside.trim();
 		if (s.startsWith("/")) {
-			final String name = s.substring(1).trim().toUpperCase();
+			final String name = s.substring(1).trim().toUpperCase(Locale.ROOT);
 			if (name.length() == 0)
 				throw new HtmlSyntaxException("Empty end tag");
 			result.add(new Token(Kind.END, name, null, null));
@@ -195,7 +196,7 @@ final class HtmlParser {
 		int i = 0;
 		while (i < s.length() && isNameChar(s.charAt(i)))
 			i++;
-		final String name = s.substring(0, i).toUpperCase();
+		final String name = s.substring(0, i).toUpperCase(Locale.ROOT);
 		if (name.length() == 0)
 			throw new HtmlSyntaxException("Bad tag <" + inside + ">");
 		final HtmlAttributes attributes = new HtmlAttributes();

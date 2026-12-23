@@ -47,6 +47,7 @@ import net.sourceforge.plantuml.klimt.geom.XPoint2D;
 import net.sourceforge.plantuml.klimt.shape.UEllipse;
 import net.sourceforge.plantuml.klimt.shape.ULine;
 import net.sourceforge.plantuml.klimt.shape.UPolygon;
+import java.util.Locale;
 
 /**
  * A DOT arrow ({@code arrowhead}, {@code arrowtail}), following
@@ -133,7 +134,7 @@ public final class ArrowShape {
 	public static ArrowShape parse(String name) {
 		if (name == null)
 			return NORMAL;
-		String s = name.trim().toLowerCase();
+		String s = name.trim().toLowerCase(Locale.ROOT);
 		if (s.length() == 0)
 			return NORMAL;
 
