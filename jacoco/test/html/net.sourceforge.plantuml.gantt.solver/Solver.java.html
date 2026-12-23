@@ -63,64 +63,65 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 //				throw new IllegalArgumentException(value.toString());
 //		}
 <span class="fc" id="L65">		final PValue previous = values.remove(attribute);</span>
-<span class="fc bfc" id="L66" title="All 4 branches covered.">		if (previous != null &amp;&amp; attribute == TaskAttribute.START) {</span>
-<span class="fc" id="L67">			final TimePoint previousInstant = (TimePoint) previous;</span>
-<span class="pc bpc" id="L68" title="1 of 2 branches missed.">			if (previousInstant.compareTo((TimePoint) value) &gt; 0)</span>
-<span class="nc" id="L69">				value = previous;</span>
+		// Several constraints on the same start (or on the same end): keep the latest date.
+<span class="fc bfc" id="L67" title="All 6 branches covered.">		if (previous != null &amp;&amp; (attribute == TaskAttribute.START || attribute == TaskAttribute.END)) {</span>
+<span class="fc" id="L68">			final TimePoint previousInstant = (TimePoint) previous;</span>
+<span class="fc bfc" id="L69" title="All 2 branches covered.">			if (previousInstant.compareTo((TimePoint) value) &gt; 0)</span>
+<span class="fc" id="L70">				value = previous;</span>
 
 		}
-<span class="fc" id="L72">		values.put(attribute, value);</span>
-<span class="fc bfc" id="L73" title="All 2 branches covered.">		if (values.size() &gt; 2)</span>
-<span class="fc" id="L74">			removeFirstElement();</span>
+<span class="fc" id="L73">		values.put(attribute, value);</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">		if (values.size() &gt; 2)</span>
+<span class="fc" id="L75">			removeFirstElement();</span>
 
-<span class="pc bpc" id="L76" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
-<span class="pc bpc" id="L77" title="1 of 2 branches missed.">			assert values.size() &lt;= 2;</span>
+<span class="pc bpc" id="L77" title="1 of 2 branches missed.">		if (TeaVM.a())</span>
+<span class="pc bpc" id="L78" title="1 of 2 branches missed.">			assert values.size() &lt;= 2;</span>
 
-<span class="fc" id="L79">	}</span>
+<span class="fc" id="L80">	}</span>
 
 	public final void forceStart(TimePoint start) {
-<span class="fc" id="L82">		values.remove(TaskAttribute.START);</span>
-<span class="fc" id="L83">		values.put(TaskAttribute.START, start);</span>
-<span class="pc bpc" id="L84" title="1 of 2 branches missed.">		if (values.size() &gt; 2)</span>
-<span class="nc" id="L85">			removeFirstElement();</span>
-<span class="fc" id="L86">	}</span>
+<span class="fc" id="L83">		values.remove(TaskAttribute.START);</span>
+<span class="fc" id="L84">		values.put(TaskAttribute.START, start);</span>
+<span class="pc bpc" id="L85" title="1 of 2 branches missed.">		if (values.size() &gt; 2)</span>
+<span class="nc" id="L86">			removeFirstElement();</span>
+<span class="fc" id="L87">	}</span>
 
 	private void removeFirstElement() {
-<span class="fc" id="L89">		final Iterator&lt;Entry&lt;TaskAttribute, PValue&gt;&gt; it = values.entrySet().iterator();</span>
-<span class="fc" id="L90">		it.next();</span>
-<span class="fc" id="L91">		it.remove();</span>
-<span class="fc" id="L92">	}</span>
+<span class="fc" id="L90">		final Iterator&lt;Entry&lt;TaskAttribute, PValue&gt;&gt; it = values.entrySet().iterator();</span>
+<span class="fc" id="L91">		it.next();</span>
+<span class="fc" id="L92">		it.remove();</span>
+<span class="fc" id="L93">	}</span>
 
 	public final PValue getData(NGMAllocation allocation, TaskAttribute attribute) {
-<span class="fc" id="L95">		PValue result = values.get(attribute);</span>
-<span class="fc bfc" id="L96" title="All 2 branches covered.">		if (result == null) {</span>
-<span class="fc bfc" id="L97" title="All 2 branches covered.">			if (attribute == TaskAttribute.END)</span>
-<span class="fc" id="L98">				return computeEnd(allocation);</span>
+<span class="fc" id="L96">		PValue result = values.get(attribute);</span>
+<span class="fc bfc" id="L97" title="All 2 branches covered.">		if (result == null) {</span>
+<span class="fc bfc" id="L98" title="All 2 branches covered.">			if (attribute == TaskAttribute.END)</span>
+<span class="fc" id="L99">				return computeEnd(allocation);</span>
 
-<span class="pc bpc" id="L100" title="1 of 2 branches missed.">			if (attribute == TaskAttribute.START)</span>
-<span class="fc" id="L101">				return computeStart(allocation);</span>
+<span class="pc bpc" id="L101" title="1 of 2 branches missed.">			if (attribute == TaskAttribute.START)</span>
+<span class="fc" id="L102">				return computeStart(allocation);</span>
 
-<span class="nc" id="L103">			return Load.of(Duration.ofDays(1));</span>
+<span class="nc" id="L104">			return Load.of(Duration.ofDays(1));</span>
 			// throw new UnsupportedOperationException(attribute.toString());
 		}
-<span class="fc" id="L106">		return result;</span>
+<span class="fc" id="L107">		return result;</span>
 	}
 
 	private TimePoint computeEnd(NGMAllocation allocation) {
-<span class="fc" id="L110">		final TimePoint start = (TimePoint) values.get(TaskAttribute.START);</span>
-<span class="fc" id="L111">		final Load fullLoad = (Load) values.get(TaskAttribute.LOAD);</span>
-<span class="fc" id="L112">		final NGMTask task = NGMTask.withFixedTotalEffort(allocation, start.toLocalDateTime(), fullLoad);</span>
-<span class="fc" id="L113">		final LocalDateTime result = task.getEnd();</span>
-<span class="fc" id="L114">		return TimePoint.of(result);</span>
+<span class="fc" id="L111">		final TimePoint start = (TimePoint) values.get(TaskAttribute.START);</span>
+<span class="fc" id="L112">		final Load fullLoad = (Load) values.get(TaskAttribute.LOAD);</span>
+<span class="fc" id="L113">		final NGMTask task = NGMTask.withFixedTotalEffort(allocation, start.toLocalDateTime(), fullLoad);</span>
+<span class="fc" id="L114">		final LocalDateTime result = task.getEnd();</span>
+<span class="fc" id="L115">		return TimePoint.of(result);</span>
 	}
 
 	private TimePoint computeStart(NGMAllocation allocation) {
-<span class="fc" id="L118">		final TimePoint end = (TimePoint) values.get(TaskAttribute.END);</span>
-<span class="fc" id="L119">		final Load fullLoad = (Load) values.get(TaskAttribute.LOAD);</span>
-<span class="fc" id="L120">		final NGMTask task = NGMTask.withFixedTotalEffort(allocation, end.toLocalDateTime(), fullLoad);</span>
-<span class="fc" id="L121">		task.setEnd(end.toLocalDateTime());</span>
-<span class="fc" id="L122">		final LocalDateTime result = task.getStart();</span>
-<span class="fc" id="L123">		return TimePoint.of(result);</span>
+<span class="fc" id="L119">		final TimePoint end = (TimePoint) values.get(TaskAttribute.END);</span>
+<span class="fc" id="L120">		final Load fullLoad = (Load) values.get(TaskAttribute.LOAD);</span>
+<span class="fc" id="L121">		final NGMTask task = NGMTask.withFixedTotalEffort(allocation, end.toLocalDateTime(), fullLoad);</span>
+<span class="fc" id="L122">		task.setEnd(end.toLocalDateTime());</span>
+<span class="fc" id="L123">		final LocalDateTime result = task.getStart();</span>
+<span class="fc" id="L124">		return TimePoint.of(result);</span>
 	}
 
 }

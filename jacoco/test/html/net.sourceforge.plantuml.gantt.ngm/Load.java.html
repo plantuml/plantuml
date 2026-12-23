@@ -113,8 +113,13 @@ public final class Load implements PValue {
 	}
 
 	@Override
+	public int hashCode() {
+<span class="nc" id="L117">		return duration.hashCode();</span>
+	}
+
+	@Override
 	public String toString() {
-<span class="nc" id="L117">		return duration.toString();</span>
+<span class="nc" id="L122">		return duration.toString();</span>
 	}
 
 }
