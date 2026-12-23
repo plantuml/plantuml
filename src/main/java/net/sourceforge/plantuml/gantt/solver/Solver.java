@@ -63,7 +63,8 @@ public class Solver {
 //				throw new IllegalArgumentException(value.toString());
 //		}
 		final PValue previous = values.remove(attribute);
-		if (previous != null && attribute == TaskAttribute.START) {
+		// Several constraints on the same start (or on the same end): keep the latest date.
+		if (previous != null && (attribute == TaskAttribute.START || attribute == TaskAttribute.END)) {
 			final TimePoint previousInstant = (TimePoint) previous;
 			if (previousInstant.compareTo((TimePoint) value) > 0)
 				value = previous;

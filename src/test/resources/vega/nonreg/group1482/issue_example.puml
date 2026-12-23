@@ -1,0 +1,28 @@
+---
+output: utxt
+---
+@startgantt
+Project starts 2023-08-01
+saturday are closed
+sunday are closed
+
+[Phase 1] starts the 2023-08-01
+[Task1] starts at [Phase 1]'s start
+[Task1] lasts 4 days
+
+[Task1.1] starts at [Task1]'s start
+[Task1.1] lasts 4 days
+[Task1.2] starts at [Task1]'s end and lasts 7 days
+
+[Task2] starts at [Task1]'s end
+[Task2] lasts 5 days
+then [Task2.1] lasts 4 days
+
+[MaxTaskEnd] happens at [Task1.1]'s end
+[MaxTaskEnd] happens at [Task1.2]'s end
+[MaxTaskEnd] happens at [Task2.1]'s end
+
+[Phase 1] ends at [Task1]'s end
+[Phase 1] ends at [Task1.2]'s end
+[Phase 1] ends at [Task1.1]'s end
+@endgantt
