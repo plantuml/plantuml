@@ -3721,10 +3721,11 @@ Total Classes: 2
 "net.sourceforge.plantuml.wbs.txt" --> "net.sourceforge.plantuml.wbs"
 
 class "net.sourceforge.plantuml.webp" %lighten("red", 100) {
-Total Classes: 8
+Total Classes: 9
 }
 "net.sourceforge.plantuml.webp" --> "java.io"
 "net.sourceforge.plantuml.webp" --> "java.lang"
+"net.sourceforge.plantuml.webp" --> "javax.imageio.stream"
 
 class "net.sourceforge.plantuml.windowsdot" %lighten("red", 80) {
 Total Classes: 1
