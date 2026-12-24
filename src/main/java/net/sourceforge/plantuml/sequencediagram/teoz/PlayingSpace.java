@@ -272,10 +272,10 @@ public class PlayingSpace implements Bordered {
 		final Tile right = aIsLeft ? b : a;
 
 		// A message is anchored on its sender, so `B -> A` counts as the
-		// right-hand tile even though it starts at A. If the left tile is a
-		// note on one participant and the right tile starts at that
-		// participant or left of it, pushing the right tile also moves the
-		// note right, and RealLine.compile() gives up with "Infinite Loop?".
+		// right-hand tile even though it starts at A. If the right edge of the
+		// left tile follows a participant and the right tile starts at that
+		// participant or left of it, pushing the right tile also moves that
+		// edge, and RealLine.compile() gives up with "Infinite Loop?".
 		// Skip the pair, as for two tiles on the same anchor above.
 		if (cannotPushApart(left, right))
 			return;
@@ -286,28 +286,51 @@ public class PlayingSpace implements Bordered {
 			aMin.ensureBiggerThan(bMax);
 	}
 
-	// True when `left` is a note and pushing `right` would move the note's
-	// participant, or one left of it. For a note over several participants
-	// that is its rightmost one: the note spans every column up to it, so
-	// e.g. `C -> A` beside `& note over B, C` can never clear the note, and
-	// pushing it only shifts every participant right.
-	private boolean cannotPushApart(Tile left, Tile right) {
-		final Event event = left.getEvent();
-		if (event instanceof Note == false)
-			return false;
-
-		final Note note = (Note) event;
-		Double noteEnd = posB(note.getParticipant());
-		if (noteEnd != null && note.getPosition() == NotePosition.OVER_SEVERAL) {
-			final Double other = posB(note.getParticipant2());
-			if (other != null && other > noteEnd)
-				noteEnd = other;
-		}
+	// True when the right edge of `left` follows a participant, and pushing
+	// `right` would move that participant, or one left of it.
+	boolean cannotPushApart(Tile left, Tile right) {
+		final Double leftEnd = followedPosB(left.getEvent());
 		final Double rightStart = leftmostPosB(right);
-		if (noteEnd == null || rightStart == null)
+		if (leftEnd == null || rightStart == null)
 			return false;
 
-		return rightStart <= noteEnd;
+		return rightStart <= leftEnd;
+	}
+
+	// The posB of the participant that the right edge of this event follows,
+	// or null if there is none: a plain message, a message with a note on top
+	// or bottom and a group end on a RealMax, which keeps the first value read.
+	private Double followedPosB(Event event) {
+		if (event instanceof Note) {
+			// A note over several participants spans every column up to the
+			// rightmost one, so e.g. `C -> A` beside `& note over B, C` can
+			// never clear the note, and pushing it only shifts every
+			// participant right.
+			final Note note = (Note) event;
+			final Double noteEnd = posB(note.getParticipant());
+			if (noteEnd != null && note.getPosition() == NotePosition.OVER_SEVERAL)
+				return rightmost(noteEnd, posB(note.getParticipant2()));
+
+			return noteEnd;
+		}
+
+		if (event instanceof AbstractMessage) {
+			final AbstractMessage message = (AbstractMessage) event;
+			boolean follows = message.isSelfMessage() || message instanceof MessageExo;
+			// Each note wraps the tile built so far, see TileBuilder. Beside
+			// a self message, a right note starts at the edge of that tile.
+			// Beside any other message, it starts at the participant.
+			for (Note note : message.getNoteOnMessages())
+				if (note.getPosition() == NotePosition.TOP || note.getPosition() == NotePosition.BOTTOM)
+					follows = false;
+				else if (note.getPosition() == NotePosition.RIGHT && message.isSelfMessage() == false)
+					follows = true;
+
+			if (follows)
+				return rightmost(posB(message.getParticipant1()), posB(message.getParticipant2()));
+		}
+
+		return null;
 	}
 
 	// The posB of the leftmost participant that pushing this tile moves, or
@@ -357,6 +380,16 @@ public class PlayingSpace implements Bordered {
 			return current;
 
 		if (current == null || candidate < current)
+			return candidate;
+
+		return current;
+	}
+
+	private static Double rightmost(Double current, Double candidate) {
+		if (candidate == null)
+			return current;
+
+		if (current == null || candidate > current)
 			return candidate;
 
 		return current;
