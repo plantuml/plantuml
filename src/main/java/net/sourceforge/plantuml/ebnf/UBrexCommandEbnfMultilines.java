@@ -44,17 +44,22 @@ import com.plantuml.ubrex.builder.UBrexNamed;
 
 import net.sourceforge.plantuml.Lazy;
 import net.sourceforge.plantuml.annotation.Explain;
+import net.sourceforge.plantuml.command.CommandControl;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.MultilinesStrategy;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.Trim;
 import net.sourceforge.plantuml.command.UBrexCommandMultilines2;
 import net.sourceforge.plantuml.regex.FirstTokens;
+import net.sourceforge.plantuml.regex.Pattern2;
+import net.sourceforge.plantuml.text.StringLocated;
 import net.sourceforge.plantuml.utils.BlocLines;
 
 public class UBrexCommandEbnfMultilines extends UBrexCommandMultilines2<PSystemEbnf> {
 
 	private final static Lazy<UnicodeBracketedExpression> END = new Lazy<>(() -> new UBrexLeaf("〇+〘 〄>; 〙"));
+
+	private final static Lazy<Pattern2> DEFINITION = new Lazy<>(() -> Pattern2.cmpile("^[-%pLN_]+[%s]*="));
 
 	public UBrexCommandEbnfMultilines() {
 		super(getRegexConcat(), MultilinesStrategy.KEEP_STARTING_QUOTE, Trim.BOTH, END);
@@ -71,10 +76,18 @@ public class UBrexCommandEbnfMultilines extends UBrexCommandMultilines2<PSystemE
 						new UBrexLeaf("「〴an_」"), //
 						new UBrexLeaf("〇*「〴an_-」"), //
 						UBrexLeaf.spaceZeroOrMore(), //
-						new UBrexLeaf("="), //
-						new UBrexLeaf("〇*〴.") //
+						new UBrexLeaf("〇?〘= 〇*〴.〙") // The "=" can also start the next line
 				));
 
+	}
+
+	@Override
+	protected CommandControl finalVerification(BlocLines lines) {
+		final StringBuilder sb = new StringBuilder();
+		for (StringLocated line : lines)
+			sb.append(line.getTrimmed().getString()).append(' ');
+
+		return DEFINITION.get().matcher(sb, 0).find() ? CommandControl.OK : CommandControl.NOT_OK;
 	}
 
 	@Override

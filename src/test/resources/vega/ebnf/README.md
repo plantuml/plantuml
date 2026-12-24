@@ -22,6 +22,7 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 | T10 | Unicode identifiers |
 | T11 | Except/restriction operator |
 | T12 | Empty rules and empty special sequences |
+| T13 | Rules spread over several lines |
 
 File names follow `Rnn.xx-<slug>.puml`; all files and their SVG references are flat in this directory.
 
@@ -44,3 +45,5 @@ File names follow `Rnn.xx-<slug>.puml`; all files and their SVG references are f
 | T11 — Except/restriction | T11.01 | `T11.01-except-symbol.puml` | A character range and a rule exclusion render correctly | [QA-16735](https://forum.plantuml.net/16735/ebnf-allow-full-restriction-management-with-except-symbol) |
 | T12 — Empty rules | T12.01 | `T12.01-empty-rule.puml` | An empty rule as in §8.2 of ISO-EBNF | [QA-16779](https://forum.plantuml.net/16779/ebnf-allow-empty-definition) |
 |  | T12.02 | `T12.02-empty-special-sequence.puml` | Empty special sequence `??` | — |
+| T13 — Rules over several lines | T13.01 | `T13.01-terminal-at-line-start.puml` | A single-quoted terminal can start a line; a line comment stays a comment | [GH-2296](https://github.com/plantuml/plantuml/issues/2296) |
+|  | T13.02 | `T13.02-definition-on-next-line.puml` | The `=` can start the line after the rule name | [GH-2296](https://github.com/plantuml/plantuml/issues/2296) |

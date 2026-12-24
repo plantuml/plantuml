@@ -36,6 +36,7 @@ package net.sourceforge.plantuml.tim.iterator;
 
 import java.util.List;
 
+import net.sourceforge.plantuml.regex.Pattern2;
 import net.sourceforge.plantuml.teavm.TeaVM;
 import net.sourceforge.plantuml.text.StringLocated;
 import net.sourceforge.plantuml.text.TLineType;
@@ -43,11 +44,25 @@ import net.sourceforge.plantuml.tim.EaterException;
 
 public class CodeIteratorShortComment extends AbstractCodeIterator {
 
-	private final List<StringLocated> logs;
+	/**
+	 * An EBNF terminal at the start of a line: a closed quote followed by a blank, a comment, an
+	 * EBNF symbol or the end of the line. A comment such as {@code ' it's here} does not match.
+	 */
+	private static final Pattern2 EBNF_TERMINAL = Pattern2
+			.cmpile("^[%s]*'([^%s'][^']*|[%s])'[%s]*([-,|;=*(){}\\[\\]].*)?$");
 
-	public CodeIteratorShortComment(CodeIterator source, List<StringLocated> logs) {
+	private final List<StringLocated> logs;
+	private final boolean ebnf;
+
+	public CodeIteratorShortComment(CodeIterator source, List<StringLocated> logs, boolean ebnf) {
 		super(source);
 		this.logs = logs;
+		this.ebnf = ebnf;
+	}
+
+	private boolean isComment(StringLocated line) {
+		return line.getType() == TLineType.COMMENT_SIMPLE
+				&& (ebnf == false || EBNF_TERMINAL.matcher(line.getString(), 0).find() == false);
 	}
 
 	public StringLocated peek() throws EaterException {
@@ -56,12 +71,12 @@ public class CodeIteratorShortComment extends AbstractCodeIterator {
 			if (result == null) {
 				return null;
 			}
-			if (result.getType() == TLineType.COMMENT_SIMPLE) {
+			if (isComment(result)) {
 				logs.add(result);
 				next();
 				continue;
 			}
-			if (TeaVM.a()) assert result != null && result.getType() != TLineType.COMMENT_SIMPLE;
+			if (TeaVM.a()) assert result != null && isComment(result) == false;
 			return result;
 		}
 	}

@@ -42,6 +42,7 @@ import java.util.Set;
 import net.sourceforge.plantuml.DefinitionsContainer;
 import net.sourceforge.plantuml.log.Logme;
 import net.sourceforge.plantuml.nio.PathSystem;
+import net.sourceforge.plantuml.core.DiagramType;
 import net.sourceforge.plantuml.preproc.Defines;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
 import net.sourceforge.plantuml.teavm.js.browser.BrowserLog;
@@ -75,6 +76,8 @@ public class TimLoader {
 //		CodeIteratorImpl.indentNow(list);
 		try {
 			BrowserLog.consoleLog(TimLoader.class, "load wip20");
+			context.setEbnf(list.isEmpty() == false
+					&& DiagramType.findStartTypes(list.get(0).getString()).contains(DiagramType.EBNF));
 			context.executeLines(global, list, null, false);
 			BrowserLog.consoleLog(TimLoader.class, "load wip30");
 		} catch (EaterException e) {

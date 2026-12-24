@@ -1,0 +1,15 @@
+---
+output: svg
+expected-description: (EBNF)
+tag: ebnf
+---
+@startebnf
+' use 'x' as a comment: not a terminal
+a =
+    'b';
+b =
+    'c' |
+    'd'
+    , ' '
+;
+@endebnf
