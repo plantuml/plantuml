@@ -91,7 +91,7 @@
       <line style="stroke:#181818;stroke-width:1;" x1="29" x2="99.731" y1="165" y2="165"/>
       <text fill="#000" font-size="13" textLength="52.731" x="36" y="160.111">message</text>
     </g>
-    <path d="M175.731,121 L234.463,121 L234.463,126 L224.463,136 L175.731,136 L175.731,121" fill="#EEE" style="stroke:#000;stroke-width:1.5;"/>
+    <path d="M175.731,121 L234.462,121 L234.462,126 L224.462,136 L175.731,136 L175.731,121" fill="#EEE" style="stroke:#000;stroke-width:1.5;"/>
     <rect fill="none" height="52" style="stroke:#000;stroke-width:1.5;" width="108.731" x="175.731" y="121"/>
     <text fill="#000" font-size="13" font-weight="700" textLength="13.731" x="190.731" y="132.111">alt</text>
     <g class="message" data-entity-1="part3" data-entity-2="part4" data-source-line="12" id="msg4">
@@ -116,7 +116,7 @@
       <polygon fill="#181818" points="116.731,288,106.731,292,116.731,296,112.731,292" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
       <text fill="#000" font-size="13" textLength="29.575" x="112.731" y="274.111">other</text>
     </g>
-    <path d="M175.731,191 L234.463,191 L234.463,196 L224.463,206 L175.731,206 L175.731,191" fill="#EEE" style="stroke:#000;stroke-width:1.5;"/>
+    <path d="M175.731,191 L234.462,191 L234.462,196 L224.462,206 L175.731,206 L175.731,191" fill="#EEE" style="stroke:#000;stroke-width:1.5;"/>
     <rect fill="none" height="109" style="stroke:#000;stroke-width:1.5;" width="150.731" x="175.731" y="191"/>
     <text fill="#000" font-size="13" font-weight="700" textLength="13.731" x="190.731" y="202.111">alt</text>
     <g class="message" data-entity-1="part3" data-entity-2="part4" data-source-line="21" id="msg7">
