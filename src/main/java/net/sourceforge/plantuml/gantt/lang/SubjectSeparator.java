@@ -72,6 +72,17 @@ public class SubjectSeparator implements Subject<GanttDiagram> {
 	public Collection<VerbPhraseAction> getVerbPhrases() {
 		final List<VerbPhraseAction> result = new ArrayList<>();
 
+		result.add(new VerbPhraseAction(Verbs.just, Words.usingle(Words.AT), ComplementDate.any()) {
+			@Override
+			public CommandExecutionResult execute(GanttDiagram gantt, Object subject, Object complement) {
+				final LocalDate day = (LocalDate) complement;
+				if (TeaVM.a())
+					assert gantt == subject;
+				gantt.addVerticalSeparatorBefore(day);
+				return CommandExecutionResult.ok();
+			}
+		});
+
 		result.add(new VerbPhraseAction(Verbs.just, Words.usingle(Words.BEFORE), ComplementDate.any()) {
 			@Override
 			public CommandExecutionResult execute(GanttDiagram gantt, Object subject, Object complement) {
