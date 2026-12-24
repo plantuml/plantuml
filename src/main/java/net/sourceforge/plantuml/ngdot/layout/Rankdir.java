@@ -35,6 +35,8 @@
  */
 package net.sourceforge.plantuml.ngdot.layout;
 
+import java.util.Locale;
+
 /**
  * The {@code rankdir} graph attribute.
  * <p>
@@ -50,7 +52,7 @@ public enum Rankdir {
 	public static Rankdir fromString(String value) {
 		if (value == null)
 			return TB;
-		final String s = value.trim().toUpperCase();
+		final String s = value.trim().toUpperCase(Locale.ROOT);
 		if (s.equals("LR"))
 			return LR;
 		if (s.equals("BT"))
