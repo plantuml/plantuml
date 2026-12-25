@@ -63,7 +63,7 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 |  | T06.02 | `T06.02-Range_8.puml` | Range of 8 |
 |  | T06.03 | `T06.03-Range_16.puml` | Range of 16 |
 | T07 — Range errors | T07.01 | `T07.01-Range_Error1.puml` | Invalid range (`4-2`) raises `IllegalArgumentException` |
-|  | T07.02 | `T07.02-Range_Error2.puml` | Invalid range (`4-3`) raises `ArithmeticException` |
+|  | T07.02 | `T07.02-Range_Error2.puml` | Zero-width range (`4-3`) draws an empty field, like `len = 0` |
 | T08 — Automatic wrapping | T08.01 | `T08.01-Automatic_wrapping_0.puml` | Automatic wrapping with `colwidth = 0` |
 |  | T08.02 | `T08.02-Automatic_wrapping_1.puml` | Automatic wrapping with `colwidth = 1` |
 |  | T08.03 | `T08.03-Automatic_wrapping_2.puml` | Automatic wrapping with `colwidth = 2` |
