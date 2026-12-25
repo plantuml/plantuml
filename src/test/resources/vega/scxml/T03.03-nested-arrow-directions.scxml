@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?><scxml xmlns="http://www.w3.org/2005/07/scxml" initial="startOuter" version="1.0">
+    <state id="Error"/>
+    <state id="Outer">
+        <transition event="fail" target="Error"/>
+        <state id="Idle">
+            <transition event="start" target="Busy"/>
+        </state>
+        <state id="startOuter">
+            <transition target="Idle"/>
+        </state>
+        <state id="Busy">
+            <transition event="done" target="Idle"/>
+        </state>
+    </state>
+</scxml>
