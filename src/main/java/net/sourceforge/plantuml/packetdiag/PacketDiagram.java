@@ -387,7 +387,10 @@ public class PacketDiagram extends TitledDiagram {
 	void adjustColWidth() {
 		if (!this.packetGrid.isEmpty()) {
 			int maxWidth = this.packetGrid.get(0).stream().mapToInt(PacketBlock::getWidth).sum();
-			this.colWidth = Math.min(maxWidth, this.colWidth);
+			// A first row of zero-width fields only (`len = 0`) keeps the frame of an
+			// empty diagram, instead of a zero column width that divides by zero
+			if (maxWidth > 0)
+				this.colWidth = Math.min(maxWidth, this.colWidth);
 		}
 	}
 
