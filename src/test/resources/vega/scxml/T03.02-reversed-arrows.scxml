@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?><scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0">
+    <state id="A"/>
+    <state id="B">
+        <transition event="default" target="A"/>
+        <transition event="up" target="A"/>
+    </state>
+    <state id="C">
+        <transition event="down" target="A"/>
+    </state>
+    <state id="D">
+        <transition event="right" target="A"/>
+    </state>
+    <state id="E">
+        <transition event="left" target="A"/>
+    </state>
+</scxml>

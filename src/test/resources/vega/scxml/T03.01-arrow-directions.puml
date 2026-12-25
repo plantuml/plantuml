@@ -1,0 +1,12 @@
+---
+output: scxml
+expected-description: (6 entities)
+---
+@startuml
+state A
+[*] -up-> A
+A -down-> B : down
+A -right-> C : right
+A -left-> D : left
+A -up-> E : up
+@enduml

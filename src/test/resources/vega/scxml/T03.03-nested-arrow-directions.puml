@@ -1,0 +1,13 @@
+---
+output: scxml
+expected-description: (4 entities)
+---
+@startuml
+state Outer {
+  state Idle
+  [*] -left-> Idle
+  Idle -up-> Busy : start
+  Idle <-- Busy : done
+}
+Outer -up-> Error : fail
+@enduml
