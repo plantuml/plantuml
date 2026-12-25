@@ -34,7 +34,11 @@
  */
 package net.sourceforge.plantuml.chart;
 
+import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.Map;
+
+import net.sourceforge.plantuml.utils.NumberParser;
 
 public class ChartAxis {
 
@@ -48,6 +52,7 @@ public class ChartAxis {
 	private double min;
 	private double max;
 	private boolean autoScale;
+	private boolean dateAxis;
 	private Map<Double, String> customTicks;
 	private Double tickSpacing;
 	private LabelPosition labelPosition;
@@ -102,6 +107,26 @@ public class ChartAxis {
 		return autoScale;
 	}
 
+	public boolean isDateAxis() {
+		return dateAxis;
+	}
+
+	void setDateAxis(boolean dateAxis) {
+		this.dateAxis = dateAxis;
+	}
+
+	// ISO dates are represented by whole days, independent of locale and time zone.
+	static Double parseDate(String text) {
+		if (text.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}") == false)
+			return null;
+		final int year = NumberParser.parseInt(text, 0, 4, 10, -1);
+		final int month = NumberParser.parseInt(text, 5, 7, 10, -1);
+		final int day = NumberParser.parseInt(text, 8, 10, 10, -1);
+		if (month < 1 || month > 12 || day < 1 || day > YearMonth.of(year, month).lengthOfMonth())
+			return null;
+		return (double) LocalDate.of(year, month, day).toEpochDay();
+	}
+
 	public void setAutoScale(boolean autoScale) {
 		this.autoScale = autoScale;
 	}
@@ -120,6 +145,7 @@ public class ChartAxis {
 	 */
 	public ChartAxis withRange(double newMin, double newMax) {
 		final ChartAxis result = new ChartAxis(title, newMin, newMax);
+		result.dateAxis = dateAxis;
 		result.customTicks = customTicks;
 		result.tickSpacing = tickSpacing;
 		result.labelPosition = labelPosition;

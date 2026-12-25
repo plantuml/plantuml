@@ -7,7 +7,7 @@ Provide requirement-based non-regression tests for the [chart diagram](../../../
 See the [Vega README](../README.md) for the test harness and execution notes.
 
 The T18 tests are rendered as text and compared with the committed `.utxt` and
-`.atxt` files. The T19 to T23 tests are rendered as SVG, `.utxt` and `.atxt`
+`.atxt` files. The T19 to T25 tests are rendered as SVG, `.utxt` and `.atxt`
 (the error tests as SVG only).
 
 ## Test requirement groups
@@ -36,6 +36,7 @@ The T18 tests are rendered as text and compared with the committed `.utxt` and
 | T21 | Keyed values for bar, line, area and scatter (`{Jan: 10, Feb: 20}`), matched with the h-axis categories |
 | T22 | Pie and radar data written as a list, one value per line (`* key : value`, `- key : value`, `"key": value`) |
 | T23 | Bar, line, area and scatter data written as a list (`bar "Sales"` then `* Jan : 10`) |
+| T25 | Date h-axis for line and scatter series with ISO date keys |
 
 File names follow `Rnn.xx-<group>-<slug>.puml`; all files are flat in this directory.
 
@@ -265,6 +266,8 @@ File names follow `Rnn.xx-<group>-<slug>.puml`; all files are flat in this direc
 |  | T23.21 | `T23.21-xy-list-error-list-after-pairs.puml` | Status 400: a list cannot follow coordinate pairs |
 |  | T23.22 | `T23.22-xy-list-error-mixed-keyed-items.puml` | Status 400: keyed and positional items mixed |
 |  | T23.23 | `T23.23-xy-list-error-key-not-in-v-axis.puml` | Status 400: `"C" is not in v-axis` (horizontal chart) |
+| T25 — Date h-axis | T25.01 | `T25.01-date-axis-scatter.puml` | Scatter points placed by elapsed days, ISO dates as tick labels |
+|  | T25.02 | `T25.02-date-axis-line-grid.puml` | Line and scatter on one date axis, `spacing` in days, grid, annotation at a date |
 
 > [!NOTE]
 > - T07.01 to T07.04 declare `expected-status: 400`: the parser rejects the chart or the renderer reports an error, and the error image is the reference.
@@ -282,6 +285,9 @@ File names follow `Rnn.xx-<group>-<slug>.puml`; all files are flat in this direc
 >  as one group, at the place of the first series of the group: in T10.04 the area `A2`, written after the bar, is still under it.
 > - T03: a grid line is drawn at each tick of the axis it belongs to, and only there:
 >  `h-axis ... grid` gives lines across the h-axis ticks, `v-axis ... grid` across the v-axis ticks, in both orientations.
+> - T25: without h-axis labels, when every series is a line or a scatter and all keys are ISO dates (`2024-03-01`), the keys
+>  are not categories: the points are placed by elapsed days, as coordinate pairs. An invalid date (`2024-02-30`), another
+>  key or a bar or area keeps the categories of T21.
 > - T23: a bar, a line, an area or a scatter written without data takes its items in the same way. Their keys are
 >  categories of the h-axis, as in T21; their values take no color, and coordinate pairs cannot be written as items.
 > - T22: a pie or a radar written without data takes its values from the lines that follow it, one per line, as a

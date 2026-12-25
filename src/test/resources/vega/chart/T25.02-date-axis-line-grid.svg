@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CHART" height="451px" preserveAspectRatio="none" style="width:536px;height:451px;background:#FFFFFF;" version="1.1" viewBox="0 0 536 451" width="536px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <line style="stroke:#181818;stroke-width:0.5;" x1="70" x2="70" y1="60" y2="360"/>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="70" x2="65" y1="360" y2="360"/>
+    <text fill="#000" font-size="14" x="52.213" y="363.889">0</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="70" x2="65" y1="300" y2="300"/>
+    <text fill="#000" font-size="14" x="52.213" y="303.889">1</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="70" x2="65" y1="240" y2="240"/>
+    <text fill="#000" font-size="14" x="52.213" y="243.889">2</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="70" x2="65" y1="180" y2="180"/>
+    <text fill="#000" font-size="14" x="52.213" y="183.889">3</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="70" x2="65" y1="120" y2="120"/>
+    <text fill="#000" font-size="14" x="52.213" y="123.889">4</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="70" x2="65" y1="60" y2="60"/>
+    <text fill="#000" font-size="14" x="52.213" y="63.889">5</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="70" x2="470" y1="360" y2="360"/>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="70" x2="70" y1="360" y2="365"/>
+    <text fill="#000" font-size="14" textLength="71.575" x="34.213" y="380.889">1969-12-30</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="230" x2="230" y1="360" y2="365"/>
+    <text fill="#000" font-size="14" textLength="71.575" x="194.213" y="380.889">1970-01-01</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="390" x2="390" y1="360" y2="365"/>
+    <text fill="#000" font-size="14" textLength="71.575" x="354.213" y="380.889">1970-01-03</text>
+    <text fill="#000" font-size="14" textLength="29.575" x="255.213" y="400.889">Date</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="70" x2="70" y1="60" y2="360"/>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="230" x2="230" y1="60" y2="360"/>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="390" x2="390" y1="60" y2="360"/>
+    <line style="stroke:#181818;stroke-width:2;" x1="70" x2="230" y1="240" y2="120"/>
+    <line style="stroke:#181818;stroke-width:2;" x1="230" x2="470" y1="120" y2="180"/>
+    <ellipse cx="150" cy="180" fill="#181818" rx="4" ry="4" style="stroke:#181818;stroke-width:1;"/>
+    <ellipse cx="390" cy="60" fill="#181818" rx="4" ry="4" style="stroke:#181818;stroke-width:1;"/>
+    <text fill="#000" font-size="14" textLength="55.3" x="202.35" y="76.889">New year</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="230" x2="230" y1="85" y2="115"/>
+    <polygon fill="#181818" points="230,115,225,107,235,107" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+  </g>
+</svg>

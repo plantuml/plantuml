@@ -34,6 +34,7 @@
  */
 package net.sourceforge.plantuml.chart;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -49,6 +50,7 @@ public final class ChartTicks {
 
 	// Number of intervals drawn by the automatic ticks of a value axis
 	private static final int TICK_INTERVALS = 5;
+	private static final int DATE_TICK_INTERVALS = 4;
 
 	private ChartTicks() {
 	}
@@ -148,6 +150,8 @@ public final class ChartTicks {
 	public static List<Tick> numericTicks(ChartAxis axis, Integer spacing) {
 		if (axis == null)
 			return Collections.emptyList();
+		if (axis.isDateAxis())
+			return dateTicks(axis, spacing);
 		final List<Tick> result = new ArrayList<>();
 		final double range = axis.getMax() - axis.getMin();
 		final double tickInterval = spacing != null && spacing > 0 ? spacing : range / 10.0;
@@ -161,6 +165,33 @@ public final class ChartTicks {
 			result.add(new Tick(value, (value - axis.getMin()) / range, formatNumericValue(value)));
 		}
 		return result;
+	}
+
+	private static List<Tick> dateTicks(ChartAxis axis, Integer spacing) {
+		final long min = (long) axis.getMin();
+		final long range = (long) axis.getMax() - min;
+		final List<Tick> result = new ArrayList<>();
+		if (spacing != null && spacing > 0) {
+			// Keep the requested day interval (or a multiple of it for a long date range).
+			final long step = spacing * Math.max(1L, (long) Math.ceil((double) range / spacing / DATE_TICK_INTERVALS));
+			for (long day = 0; day <= range; day += step)
+				result.add(new Tick(min + day, (double) day / range, formatDate(min + day)));
+		} else {
+			// Five labels fit the usual plot width, and short ranges need at most one per day.
+			long intervals = Math.min(DATE_TICK_INTERVALS, range);
+			// Rounding to whole days must not put two labels closer than a fifth of the axis.
+			while (range / intervals * 5 < range)
+				intervals--;
+			for (int i = 0; i <= intervals; i++) {
+				final long day = Math.round((double) range * i / intervals);
+				result.add(new Tick(min + day, (double) day / range, formatDate(min + day)));
+			}
+		}
+		return result;
+	}
+
+	public static String formatDate(double value) {
+		return LocalDate.ofEpochDay((long) value).toString();
 	}
 
 	/**
