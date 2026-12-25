@@ -12,6 +12,7 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 |-------|-------|
 | T01 | Junction |
 | T02 | State diagram SCXML export |
+| T03 | Direction of the transitions |
 
 ## Test matrix
 
@@ -23,3 +24,6 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 |  | `T02.03` | `T02.03-state3.puml` | (18 entities) | SCXML | — |
 |  | `T02.04` | `T02.04-state4.puml` | (5 entities) | SCXML | — |
 |  | `T02.05` | `T02.05-state5.puml` | (1 entities) | SCXML | — |
+| T03 — Direction of the transitions | `T03.01` | `T03.01-arrow-directions.puml` | (6 entities) | SCXML | — |
+|  | `T03.02` | `T03.02-reversed-arrows.puml` | (5 entities) | SCXML | — |
+|  | `T03.03` | `T03.03-nested-arrow-directions.puml` | (4 entities) | SCXML | — |

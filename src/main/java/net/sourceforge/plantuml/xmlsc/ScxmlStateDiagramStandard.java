@@ -141,7 +141,7 @@ public class ScxmlStateDiagramStandard {
 				state.setAttribute("stereotype", stereotype.getLabels(Guillemet.NONE).get(0));
 
 			for (final Link link : diagram.getLinks())
-				if (link.getEntity1() == entity)
+				if (getSource(link) == entity)
 					addLink(state, link);
 		}
 
@@ -155,9 +155,19 @@ public class ScxmlStateDiagramStandard {
 			final String event = label.get(0).toString();
 			transition.setAttribute("event", event);
 		}
-		transition.setAttribute("target", getId(link.getEntity2()));
+		transition.setAttribute("target", getId(getTarget(link)));
 		state.appendChild(transition);
 
+	}
+
+	// A link drawn to the left or upwards is stored inverted (see Link::getInv), for
+	// the layout only: the transition still goes the way it was written.
+	private Entity getSource(Link link) {
+		return link.isInverted() ? link.getEntity2() : link.getEntity1();
+	}
+
+	private Entity getTarget(Link link) {
+		return link.isInverted() ? link.getEntity1() : link.getEntity2();
 	}
 
 	private String getId(Entity entity) {
