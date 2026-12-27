@@ -21,6 +21,16 @@ You can run a specific test _(e.g. the `aTestClass` Class)_:
 gradle test --tests aTestClass
 ```
 
+### Run the Vega regression tests
+
+Vega is the regression test suite of PlantUML. Each test is a `.puml` file in [test/resources/vega/](../src/test/resources/vega), and its output is usually compared with a reference file next to it. `gradle test` already includes these tests. To run only them, use:
+
+```sh
+gradle vegaJvm
+```
+
+See the [Vega README](../src/test/resources/vega/README.md) for how to generate the reference files of a new test.
+
 ## Contributing
 
 After successfully building and testing the project, you are ready to start [contributing](../CONTRIBUTING.md) to PlantUML!
@@ -30,17 +40,21 @@ If you have any changes to contribute, please submit a pull request through the 
 ## Test Directory Architecture
 
 - [test/java/](../src/test/java)
-  - [com/plantuml/wasm](../src/test/java/com/plantuml/wasm)
+  - [com/plantuml/ubrex](../src/test/java/com/plantuml/ubrex)
   - [net/sourceforge/plantuml](../src/test/java/net/sourceforge/plantuml)
   - [nonreg](../src/test/java/nonreg)
+  - [test/vega](../src/test/java/test/vega)
+- [test/resources/vega/](../src/test/resources/vega)
 
 ```mermaid
 %%{ init : { "flowchart" : { "curve" : "stepBefore" }}}%%
 graph LR
 T["test/"]
-T -->|"Unit Test\n(of main/java/com/plantuml/api/cheerpj)"| W["com/plantuml/wasm"]
+T -->|"Unit Test\n(of main/java/com/plantuml/ubrex)"| W["com/plantuml/ubrex"]
 T -->|"Unit Test\n(of main/java/net/sourceforge/plantuml)"| U["net/sourceforge/plantuml"]
 T -->|"Non-regression Test"| N[nonreg]
+T -->|"Vega test runner"| V["test/vega"]
+T -->|"Vega test files"| R["resources/vega"]
 ```
 
 ## Additional Resources
