@@ -55,6 +55,8 @@ public final class TimingFormat {
 	}
 
 	public static TimingFormat create(SimpleDateFormat sdf) {
+		// createDate() counts from midnight GMT, so the date must be written in GMT too
+		sdf.setTimeZone(GMT);
 		return new TimingFormat(sdf);
 	}
 
