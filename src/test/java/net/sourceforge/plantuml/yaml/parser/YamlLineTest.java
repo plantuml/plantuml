@@ -182,6 +182,32 @@ class YamlLineTest {
 	}
 
 	@Test
+	void testListItemWithColonInText() {
+		for (String text : new String[] { "http://plantuml.com", "8080:80", "nginx:1.27", "12:30" }) {
+			YamlLine yamlLine = YamlLine.build("  - " + text);
+			assertEquals(YamlLineType.PLAIN_ELEMENT_LIST, yamlLine.getType());
+			assertEquals(text, yamlLine.getValue());
+			assertTrue(yamlLine.isListItem());
+		}
+	}
+
+	@Test
+	void testListItemWithColonInKey() {
+		YamlLine yamlLine = YamlLine.build("  - nginx:1.27: web");
+		assertEquals(YamlLineType.KEY_AND_VALUE, yamlLine.getType());
+		assertEquals("nginx:1.27", yamlLine.getKey());
+		assertEquals("web", yamlLine.getValue());
+	}
+
+	@Test
+	void testListItemWithQuotedKeyAndNoSpace() {
+		YamlLine yamlLine = YamlLine.build("  - \"name\":vibrant");
+		assertEquals(YamlLineType.KEY_AND_VALUE, yamlLine.getType());
+		assertEquals("name", yamlLine.getKey());
+		assertEquals("vibrant", yamlLine.getValue());
+	}
+
+	@Test
 	void testList04() {
 		YamlLine yamlLine = YamlLine.build("colors: ['red', 'blue', 'green']");
 		assertEquals(0, yamlLine.getIndent());
