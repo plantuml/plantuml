@@ -117,7 +117,8 @@ public class YamlLine {
 			} else if (c == '"' || c == '\'') {
 				inQuote = c;
 			} else if (c == ':') {
-				if (listItem == false || i + 1 == line.length() || line.charAt(i + 1) == ' ' || isQuoted(line.substring(0, i)))
+				if (listItem == false || i + 1 == line.length() || line.charAt(i + 1) == ' '
+						|| isQuoted(line.substring(0, i)))
 					return i;
 			}
 		}

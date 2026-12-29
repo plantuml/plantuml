@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="YAML" height="157px" preserveAspectRatio="none" style="width:542px;height:157px;background:#FFFFFF;" version="1.1" viewBox="0 0 542 157" width="542px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <rect fill="#F1F1F1" height="18" rx="5" ry="5" style="stroke:#F1F1F1;stroke-width:1.5;" width="45.725" x="10" y="55"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="25.725" x="15" y="67.889">web</text>
+    <text fill="#000" font-size="14" textLength="11.55" x="50.725" y="67.889">   </text>
+    <line style="stroke:#000;stroke-width:1;" x1="45.725" x2="45.725" y1="55" y2="73"/>
+    <rect fill="none" height="18" rx="5" ry="5" style="stroke:#000;stroke-width:1.5;" width="45.725" x="10" y="55"/>
+    <rect fill="#F1F1F1" height="72" rx="5" ry="5" style="stroke:#F1F1F1;stroke-width:1.5;" width="122.725" x="93" y="28"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="38.15" x="98" y="40.889">image</text>
+    <text fill="#000" font-size="14" textLength="64.575" x="146.15" y="40.889">nginx:1.27</text>
+    <line style="stroke:#000;stroke-width:1;" x1="141.15" x2="141.15" y1="28" y2="46"/>
+    <line style="stroke:#000;stroke-width:1;" x1="93" x2="215.725" y1="46" y2="46"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="31.063" x="98" y="58.889">ports</text>
+    <text fill="#000" font-size="14" textLength="11.55" x="146.15" y="58.889">   </text>
+    <line style="stroke:#000;stroke-width:1;" x1="141.15" x2="141.15" y1="46" y2="64"/>
+    <line style="stroke:#000;stroke-width:1;" x1="93" x2="215.725" y1="64" y2="64"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="28.088" x="98" y="76.889">links</text>
+    <text fill="#000" font-size="14" textLength="11.55" x="146.15" y="76.889">   </text>
+    <line style="stroke:#000;stroke-width:1;" x1="141.15" x2="141.15" y1="64" y2="82"/>
+    <line style="stroke:#000;stroke-width:1;" x1="93" x2="215.725" y1="82" y2="82"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="30.363" x="98" y="94.889">roles</text>
+    <text fill="#000" font-size="14" textLength="11.55" x="146.15" y="94.889">   </text>
+    <line style="stroke:#000;stroke-width:1;" x1="141.15" x2="141.15" y1="82" y2="100"/>
+    <rect fill="none" height="72" rx="5" ry="5" style="stroke:#000;stroke-width:1.5;" width="122.725" x="93" y="28"/>
+    <rect fill="#F1F1F1" height="36" rx="5" ry="5" style="stroke:#F1F1F1;stroke-width:1.5;" width="130.488" x="253" y="10"/>
+    <text fill="#000" font-size="14" textLength="50.575" x="258" y="22.889">8080:80</text>
+    <line style="stroke:#000;stroke-width:1;" x1="253" x2="383.488" y1="28" y2="28"/>
+    <text fill="#000" font-size="14" textLength="120.488" x="258" y="40.889">127.0.0.1:8443:443</text>
+    <rect fill="none" height="36" rx="5" ry="5" style="stroke:#000;stroke-width:1.5;" width="130.488" x="253" y="10"/>
+    <rect fill="#F1F1F1" height="18" rx="5" ry="5" style="stroke:#F1F1F1;stroke-width:1.5;" width="128.038" x="254" y="64"/>
+    <text fill="#000" font-size="14" textLength="118.038" x="259" y="76.889">http://plantuml.com</text>
+    <rect fill="none" height="18" rx="5" ry="5" style="stroke:#000;stroke-width:1.5;" width="128.038" x="254" y="64"/>
+    <rect fill="#F1F1F1" height="36" rx="5" ry="5" style="stroke:#F1F1F1;stroke-width:1.5;" width="10" x="313" y="100"/>
+    <text fill="#000" font-size="14" textLength="11.55" x="318" y="112.889">   </text>
+    <line style="stroke:#000;stroke-width:1;" x1="313" x2="323" y1="118" y2="118"/>
+    <text fill="#000" font-size="14" textLength="11.55" x="318" y="130.889">   </text>
+    <rect fill="none" height="36" rx="5" ry="5" style="stroke:#000;stroke-width:1.5;" width="10" x="313" y="100"/>
+    <rect fill="#F1F1F1" height="18" rx="5" ry="5" style="stroke:#F1F1F1;stroke-width:1.5;" width="110.3" x="420" y="91"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="64.575" x="425" y="103.889">nginx:1.27</text>
+    <text fill="#000" font-size="14" textLength="25.725" x="499.575" y="103.889">web</text>
+    <line style="stroke:#000;stroke-width:1;" x1="494.575" x2="494.575" y1="91" y2="109"/>
+    <rect fill="none" height="18" rx="5" ry="5" style="stroke:#000;stroke-width:1.5;" width="110.3" x="420" y="91"/>
+    <rect fill="#F1F1F1" height="18" rx="5" ry="5" style="stroke:#F1F1F1;stroke-width:1.5;" width="97" x="426.5" y="127"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="35" x="431.5" y="139.889">name</text>
+    <text fill="#000" font-size="14" textLength="42" x="476.5" y="139.889">vibrant</text>
+    <line style="stroke:#000;stroke-width:1;" x1="471.5" x2="471.5" y1="127" y2="145"/>
+    <rect fill="none" height="18" rx="5" ry="5" style="stroke:#000;stroke-width:1.5;" width="97" x="426.5" y="127"/>
+    <path d="M204,55 L217,55 C232.231,55 248.329,52.072 263.072,48.144" fill="none" style="stroke:#000;stroke-width:1;stroke-dasharray:3,3;"/>
+    <path d="M263.926,51.174 L265.345,47.504 L262.218,45.115 L270.647,46.009 L263.926,51.174" fill="#000"/>
+    <ellipse cx="204" cy="55" fill="#000" rx="3" ry="3" style="stroke:#000;stroke-width:1;"/>
+    <path d="M204,73 L217,73 C226.594,73 236.702,73 246.662,73" fill="none" style="stroke:#000;stroke-width:1;stroke-dasharray:3,3;"/>
+    <path d="M246.662,76.031 L248.935,73 L246.662,69.969 L254.239,73 L246.662,76.031" fill="#000"/>
+    <ellipse cx="204" cy="73" fill="#000" rx="3" ry="3" style="stroke:#000;stroke-width:1;"/>
+    <path d="M311.5,109 L324.5,109 C353.593,109 385.803,107.292 412.893,105.364" fill="none" style="stroke:#000;stroke-width:1;stroke-dasharray:3,3;"/>
+    <path d="M413.113,108.364 L415.143,105.2 L412.674,102.365 L420.392,104.816 L413.113,108.364" fill="#000"/>
+    <ellipse cx="311.5" cy="109" fill="#000" rx="3" ry="3" style="stroke:#000;stroke-width:1;"/>
+    <path d="M311.5,127 L324.5,127 C355.858,127 390.838,128.984 419.125,131.089" fill="none" style="stroke:#000;stroke-width:1;stroke-dasharray:3,3;"/>
+    <path d="M418.887,134.206 L421.463,131.268 L419.363,127.972 L426.917,131.685 L418.887,134.206" fill="#000"/>
+    <ellipse cx="311.5" cy="127" fill="#000" rx="3" ry="3" style="stroke:#000;stroke-width:1;"/>
+    <path d="M204,91 L217,91 C250.528,91 288.259,105.189 306.48,112.995" fill="none" style="stroke:#000;stroke-width:1;stroke-dasharray:3,3;"/>
+    <path d="M305.255,115.76 L308.554,113.914 L307.706,110.229 L313.394,116.058 L305.255,115.76" fill="#000"/>
+    <ellipse cx="204" cy="91" fill="#000" rx="3" ry="3" style="stroke:#000;stroke-width:1;"/>
+    <path d="M44,64 L57,64 C66.302,64 76.105,64 85.761,64" fill="none" style="stroke:#000;stroke-width:1;stroke-dasharray:3,3;"/>
+    <path d="M85.761,67.08 L88.07,64 L85.761,60.92 L93.46,64 L85.761,67.08" fill="#000"/>
+    <ellipse cx="44" cy="64" fill="#000" rx="3" ry="3" style="stroke:#000;stroke-width:1;"/>
+  </g>
+</svg>
