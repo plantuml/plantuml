@@ -206,15 +206,16 @@ public class SvgGraphicsJs {
 			if (title == null)
 				return url;
 
-			final Matcher m = UNICODE_ESCAPE.matcher(title);
+			// Line breaks first: a decoded backslash followed by "n" is not a line break
+			final Matcher m = UNICODE_ESCAPE.matcher(title.replaceAll("\\\\n", "\n"));
 			final StringBuffer sb = new StringBuffer(); // StringBuilder is not accepted by Matcher in Java 8
 			while (m.find()) {
 				final char c = (char) Integer.parseInt(m.group(1), 16);
-				m.appendReplacement(sb, "" + c);
+				m.appendReplacement(sb, Matcher.quoteReplacement("" + c));
 			}
 			m.appendTail(sb);
 
-			return sb.toString().replaceAll("\\\\n", "\n");
+			return sb.toString();
 		}
 
 		void updateAttributesOf(Element element) {

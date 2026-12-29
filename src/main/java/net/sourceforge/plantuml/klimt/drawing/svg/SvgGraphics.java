@@ -1214,16 +1214,17 @@ public class SvgGraphics {
 			if (title == null)
 				return url;
 
-			final Matcher m = p.matcher(title);
+			// Line breaks first: a decoded backslash followed by "n" is not a line break
+			final Matcher m = p.matcher(title.replaceAll("\\\\n", "\n"));
 			final StringBuffer sb = new StringBuffer(); // Can't be switched to StringBuilder in order to support Java 8
 			while (m.find()) {
 				final String num = m.group(1);
 				final char c = (char) Integer.parseInt(num, 16);
-				m.appendReplacement(sb, "" + c);
+				m.appendReplacement(sb, Matcher.quoteReplacement("" + c));
 			}
 			m.appendTail(sb);
 
-			return sb.toString().replaceAll("\\\\n", "\n");
+			return sb.toString();
 		}
 
 		public void updateAttributesOf(XmlNode element) {
