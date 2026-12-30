@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="STATE" height="166px" preserveAspectRatio="none" style="width:180px;height:166px;background:#FFFFFF;" version="1.1" viewBox="0 0 180 166" width="180px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <!--cluster A-->
+    <g class="cluster" data-qualified-name="A" data-source-line="4" id="ent0001">
+      <path d="M33.5,4 L154.5,4 A12.5,12.5 0 0 1 167,16.5 L167,23 L21,23 L21,16.5 A12.5,12.5 0 0 1 33.5,4" fill="#F1F1F1"/>
+      <rect fill="none" height="138" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="146" x="21" y="4"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="21" x2="167" y1="23" y2="23"/>
+      <text fill="#000" font-size="14" x="89.319" y="19.889">A</text>
+    </g>
+    <!--cluster X-->
+    <g class="cluster" data-qualified-name="A.X" data-source-line="7" id="ent0004">
+      <path d="M119.5,45 L138.5,45 A12.5,12.5 0 0 1 151,57.5 L151,64 L107,64 L107,57.5 A12.5,12.5 0 0 1 119.5,45" fill="#F1F1F1"/>
+      <rect fill="none" height="47" rx="12.5" ry="12.5" style="stroke:#181818;stroke-width:0.5;" width="44" x="107" y="45"/>
+      <line style="stroke:#181818;stroke-width:0.5;" x1="107" x2="151" y1="64" y2="64"/>
+      <text fill="#000" font-size="14" x="124.319" y="60.889">X</text>
+    </g>
+    <text fill="#000" font-size="14" textLength="15.575" x="69.213" y="158.889">o1</text>
+    <rect fill="#F00" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="71" y="136"/>
+    <text fill="#000" font-size="14" textLength="15.575" x="35.213" y="158.889">o2</text>
+    <rect fill="#F00" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="37" y="136"/>
+    <text fill="#000" font-size="14" textLength="10.938" x="119.531" y="108.889">i1</text>
+    <rect fill="#F1F1F1" height="12" style="stroke:#181818;stroke-width:1.5;" width="12" x="119" y="86"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+---
+output: svg
+---
+@startuml
+!pragma layout smetana
+' QA-18662: both output pins must sit on the bottom edge of the state
+' that holds them, even when it holds a nested state too
+state A {
+  state o1 <<outputPin>> #red
+  state o2 <<outputPin>> #red
+  state X {
+       state i1 <<inputPin>>
+  }
+}
+@enduml
