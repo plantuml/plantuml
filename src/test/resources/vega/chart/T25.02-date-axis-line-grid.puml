@@ -1,0 +1,9 @@
+---
+output: svg, utxt, atxt
+---
+@startchart
+h-axis "Date" spacing 2 grid
+line "Temperatures" [1969-12-30: 2, 1970-01-01: 4, 1970-01-04: 3]
+scatter "Readings" [1969-12-31: 3, 1970-01-03: 5]
+annotation "New year" at (1970-01-01, 4) <<arrow>>
+@endchart

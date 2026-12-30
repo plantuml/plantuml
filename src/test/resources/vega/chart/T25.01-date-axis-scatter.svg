@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CHART" height="466px" preserveAspectRatio="none" style="width:540px;height:466px;background:#FFFFFF;" version="1.1" viewBox="0 0 540 466" width="540px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="title" data-source-line="1">
+      <text fill="#000" font-size="14" font-weight="700" textLength="261.1" x="138.45" y="30.889">Women's high jump world record progression</text>
+    </g>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="73.213" x2="73.213" y1="95" y2="395"/>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="73.213" x2="68.213" y1="395" y2="395"/>
+    <text fill="#000" font-size="14" textLength="27.213" x="36" y="398.889">2.06</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="73.213" x2="68.213" y1="335" y2="335"/>
+    <text fill="#000" font-size="14" textLength="27.213" x="36" y="338.889">2.07</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="73.213" x2="68.213" y1="275" y2="275"/>
+    <text fill="#000" font-size="14" textLength="27.213" x="36" y="278.889">2.08</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="73.213" x2="68.213" y1="215" y2="215"/>
+    <text fill="#000" font-size="14" textLength="27.213" x="36" y="218.889">2.08</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="73.213" x2="68.213" y1="155" y2="155"/>
+    <text fill="#000" font-size="14" textLength="27.213" x="36" y="158.889">2.09</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="73.213" x2="68.213" y1="95" y2="95"/>
+    <text fill="#000" font-size="14" textLength="19.425" x="43.788" y="98.889">2.1</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="73.213" x2="473.213" y1="395" y2="395"/>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="73.213" x2="73.213" y1="395" y2="400"/>
+    <text fill="#000" font-size="14" textLength="71.575" x="37.425" y="415.889">1984-07-20</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="173.206" x2="173.206" y1="395" y2="400"/>
+    <text fill="#000" font-size="14" textLength="71.575" x="137.418" y="415.889">1994-07-17</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="273.226" x2="273.226" y1="395" y2="400"/>
+    <text fill="#000" font-size="14" textLength="71.575" x="237.439" y="415.889">2004-07-14</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="373.219" x2="373.219" y1="395" y2="400"/>
+    <text fill="#000" font-size="14" textLength="71.575" x="337.432" y="415.889">2014-07-11</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="473.213" x2="473.213" y1="395" y2="400"/>
+    <text fill="#000" font-size="14" textLength="71.575" x="437.425" y="415.889">2024-07-07</text>
+    <ellipse cx="73.213" cy="320" fill="#181818" rx="4" ry="4" style="stroke:#181818;stroke-width:1;"/>
+    <ellipse cx="91.682" cy="320" fill="#181818" rx="4" ry="4" style="stroke:#181818;stroke-width:1;"/>
+    <ellipse cx="91.846" cy="245" fill="#181818" rx="4" ry="4" style="stroke:#181818;stroke-width:1;"/>
+    <ellipse cx="104.342" cy="170" fill="#181818" rx="4" ry="4" style="stroke:#181818;stroke-width:1;"/>
+    <ellipse cx="473.213" cy="95" fill="#181818" rx="4" ry="4" style="stroke:#181818;stroke-width:1;"/>
+  </g>
+</svg>

@@ -39,6 +39,7 @@ import java.io.OutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -236,7 +237,8 @@ public class ChartDiagram extends TitledDiagram {
 	 * {@link CartesianChart}.
 	 */
 	public CartesianChart resolveCartesian() {
-		final ChartAxis hAxis = getHAxis();
+		final List<ChartSeries> dateSeries = getDateSeries();
+		final ChartAxis hAxis = getHAxis(dateSeries == null ? series : dateSeries);
 		if (orientation == Orientation.HORIZONTAL) {
 			// The categories are given by the v-axis and go down the left side, the
 			// values go along the bottom, against the h-axis range. The grid modes are
@@ -254,8 +256,11 @@ public class ChartDiagram extends TitledDiagram {
 				? xAxis.getTitle()
 				: xAxisTitle;
 		// A numeric h-axis range (h-axis 0 --> 10) is kept as it is
-		final List<String> categories = xAxis.isAutoScale() ? getCategories(xAxisLabels) : xAxisLabels;
-		final List<ChartSeries> resolved = alignKeys(categories);
+		final List<String> categories = dateSeries != null ? Collections.emptyList()
+				: xAxis.isAutoScale() ? getCategories(xAxisLabels) : xAxisLabels;
+		final List<ChartSeries> resolved = dateSeries != null ? dateSeries : alignKeys(categories);
+		if (dateSeries != null)
+			hAxis.setDateAxis(true);
 		return new CartesianChart(orientation, categories, hAxisTitle, xAxisTickSpacing, xAxisLabelPosition, hAxis,
 				getPlottedSeries(resolved), getValueAxis(yAxis, false, resolved),
 				y2Axis == null ? null : getValueAxis(y2Axis, true, resolved), legendPosition, xGridMode, yGridMode,
@@ -441,13 +446,13 @@ public class ChartDiagram extends TitledDiagram {
 	// When no h-axis range is given, coordinate-pair data is drawn against a numeric h-axis
 	// from the smallest to the largest x value, as if "h-axis min -> max" had been written.
 	// If all x values are equal, the h-axis goes from x - 1 to x + 1
-	private ChartAxis getHAxis() {
-		if (xAxis.isAutoScale() == false || hasCoordinatePairs() == false)
+	private ChartAxis getHAxis(List<ChartSeries> plotted) {
+		if (xAxis.isAutoScale() == false || plotted.isEmpty() || plotted.get(0).hasExplicitXValues() == false)
 			return xAxis;
 
 		double min = Double.POSITIVE_INFINITY;
 		double max = Double.NEGATIVE_INFINITY;
-		for (ChartSeries s : series)
+		for (ChartSeries s : plotted)
 			for (double x : s.getXValues()) {
 				min = Math.min(min, x);
 				max = Math.max(max, x);
@@ -458,6 +463,30 @@ public class ChartDiagram extends TitledDiagram {
 			max = max + 1;
 		}
 		return new ChartAxis(xAxis.getTitle(), min, max);
+	}
+
+	// When the h-axis is implicit and all line/scatter keys are ISO dates, use the
+	// coordinate-pair layout so distances on the axis represent elapsed days.
+	private List<ChartSeries> getDateSeries() {
+		if (orientation != Orientation.VERTICAL || xAxis.isAutoScale() == false || xAxisLabels.isEmpty() == false
+				|| series.isEmpty())
+			return null;
+
+		final List<ChartSeries> result = new ArrayList<>();
+		for (ChartSeries s : series) {
+			if ((s.getType() != ChartSeries.SeriesType.LINE && s.getType() != ChartSeries.SeriesType.SCATTER)
+					|| s.hasKeys() == false || s.getKeys().isEmpty())
+				return null;
+			final List<Double> xValues = new ArrayList<>();
+			for (String key : s.getKeys()) {
+				final Double date = ChartAxis.parseDate(key);
+				if (date == null)
+					return null;
+				xValues.add(date);
+			}
+			result.add(s.withXValues(xValues));
+		}
+		return result;
 	}
 
 	// When an h-axis range is given without h-axis labels, index-based values are spread evenly
