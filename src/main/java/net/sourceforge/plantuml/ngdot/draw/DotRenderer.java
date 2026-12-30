@@ -85,6 +85,7 @@ import net.sourceforge.plantuml.style.SName;
 import net.sourceforge.plantuml.style.Style;
 import net.sourceforge.plantuml.style.StyleQueries;
 import net.sourceforge.plantuml.style.StyleQuery;
+import java.util.Locale;
 
 /**
  * Draws a {@link DotGraph}: the size of every node and label is measured with
@@ -444,7 +445,7 @@ public final class DotRenderer implements TextBlock {
 		final String result = edge.getAttributes().getString("dir");
 		if (result == null)
 			return graph.isDirected() ? "forward" : "none";
-		return result.trim().toLowerCase();
+		return result.trim().toLowerCase(Locale.ROOT);
 	}
 
 	// ------------------------------------------------------------------

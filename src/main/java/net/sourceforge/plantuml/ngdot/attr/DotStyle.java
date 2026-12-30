@@ -40,6 +40,7 @@ import java.util.Set;
 
 import net.sourceforge.plantuml.klimt.UStroke;
 import net.sourceforge.plantuml.ngdot.model.DotAttributes;
+import java.util.Locale;
 
 /**
  * The {@code style} attribute ({@code "filled,dashed"}) together with
@@ -61,7 +62,7 @@ public final class DotStyle {
 		Double width = DotNumbers.parseFirst(penwidth);
 		if (style != null) {
 			for (String part : style.split(",")) {
-				final String s = part.trim().toLowerCase();
+				final String s = part.trim().toLowerCase(Locale.ROOT);
 				if (s.startsWith("setlinewidth(") && s.endsWith(")")) {
 					final Double w = DotNumbers.parseFirst(s.substring("setlinewidth(".length(), s.length() - 1));
 					if (w != null && width == null)

@@ -83,6 +83,7 @@ import net.sourceforge.plantuml.teavm.TeaVM;
 import smetana.core.CString;
 import smetana.core.Globals;
 import smetana.core.Macro;
+import java.util.Locale;
 
 /**
  * Lays out a {@link DotGraph} with Smetana.
@@ -200,7 +201,7 @@ public final class SmetanaLayout {
 					// Smetana reserves the space of the label at the top or at the bottom;
 					// labeljust is not ported and is handled by the drawing
 					final String labelloc = child.getAttributes().getString("labelloc");
-					if (labelloc != null && labelloc.trim().toLowerCase().startsWith("b"))
+					if (labelloc != null && labelloc.trim().toLowerCase(Locale.ROOT).startsWith("b"))
 						set(cluster, "labelloc", "b");
 				}
 				createClusters(child, cluster);
@@ -225,7 +226,7 @@ public final class SmetanaLayout {
 		final String rank = subgraph.getAttributes().getString("rank");
 		if (rank == null)
 			return null;
-		final String s = rank.trim().toLowerCase();
+		final String s = rank.trim().toLowerCase(Locale.ROOT);
 		if (s.equals("same") || s.equals("min") || s.equals("max") || s.equals("source") || s.equals("sink"))
 			return s;
 		return null;
@@ -438,7 +439,7 @@ public final class SmetanaLayout {
 	private String compass(String port) {
 		if (port == null)
 			return null;
-		String s = port.trim().toLowerCase();
+		String s = port.trim().toLowerCase(Locale.ROOT);
 		final int colon = s.lastIndexOf(':');
 		if (colon != -1)
 			s = s.substring(colon + 1);

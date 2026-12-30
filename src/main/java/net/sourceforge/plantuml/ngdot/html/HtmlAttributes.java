@@ -39,6 +39,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 import net.sourceforge.plantuml.ngdot.attr.DotNumbers;
+import java.util.Locale;
 
 /**
  * The attributes of an element, by upper-case name.
@@ -48,7 +49,7 @@ public final class HtmlAttributes {
 	private final Map<String, String> map = new LinkedHashMap<String, String>();
 
 	void put(String name, String value) {
-		map.put(name.toUpperCase(), value);
+		map.put(name.toUpperCase(Locale.ROOT), value);
 	}
 
 	public String get(String name) {
@@ -67,7 +68,7 @@ public final class HtmlAttributes {
 	/** An upper-case keyword, or {@code null}. */
 	public String getKeyword(String name) {
 		final String value = map.get(name);
-		return value == null ? null : value.trim().toUpperCase();
+		return value == null ? null : value.trim().toUpperCase(Locale.ROOT);
 	}
 
 	public boolean isTrue(String name) {

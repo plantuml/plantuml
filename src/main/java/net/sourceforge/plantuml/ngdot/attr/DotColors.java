@@ -43,6 +43,7 @@ import net.sourceforge.plantuml.klimt.color.ColorMapper;
 import net.sourceforge.plantuml.klimt.color.HColor;
 import net.sourceforge.plantuml.klimt.color.HColorSet;
 import net.sourceforge.plantuml.klimt.color.HColors;
+import java.util.Locale;
 
 /**
  * Reading DOT colors.
@@ -118,7 +119,7 @@ public final class DotColors {
 			s = s.substring(slash + 1);
 		}
 
-		final String name = s.toLowerCase();
+		final String name = s.toLowerCase(Locale.ROOT);
 		if (isName(name) == false)
 			return null;
 

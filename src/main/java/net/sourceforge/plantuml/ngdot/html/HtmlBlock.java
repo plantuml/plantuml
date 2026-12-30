@@ -54,6 +54,7 @@ import net.sourceforge.plantuml.klimt.shape.ULine;
 import net.sourceforge.plantuml.klimt.shape.URectangle;
 import net.sourceforge.plantuml.klimt.shape.UText;
 import net.sourceforge.plantuml.ngdot.attr.DotColors;
+import java.util.Locale;
 
 /**
  * Sizes and draws an HTML-like label, as {@code htmltable.c} of Graphviz 2.38:
@@ -439,7 +440,7 @@ public final class HtmlBlock implements TextBlock {
 		if (style != null)
 			for (String s : style.split("[ ,]+"))
 				if (s.length() > 0)
-					result.add(s.toLowerCase());
+					result.add(s.toLowerCase(Locale.ROOT));
 		return result;
 	}
 
