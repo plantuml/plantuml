@@ -50,8 +50,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import net.atmp.SvgOption;
 import net.sourceforge.plantuml.FileUtils;
@@ -1208,23 +1206,12 @@ public class SvgGraphics {
 			this.target = target;
 		}
 
-		private static final Pattern p = Pattern.compile("\\<U\\+([0-9A-Fa-f]+)\\>");
-
 		String getXlinkTitle() {
 			if (title == null)
 				return url;
 
 			// Line breaks first: a decoded backslash followed by "n" is not a line break
-			final Matcher m = p.matcher(title.replaceAll("\\\\n", "\n"));
-			final StringBuffer sb = new StringBuffer(); // Can't be switched to StringBuilder in order to support Java 8
-			while (m.find()) {
-				final String num = m.group(1);
-				final char c = (char) Integer.parseInt(num, 16);
-				m.appendReplacement(sb, Matcher.quoteReplacement("" + c));
-			}
-			m.appendTail(sb);
-
-			return sb.toString();
+			return StringUtils.manageUnicodeNotationUplus(title.replaceAll("\\\\n", "\n"));
 		}
 
 		public void updateAttributesOf(XmlNode element) {
