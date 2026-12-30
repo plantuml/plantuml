@@ -403,8 +403,8 @@ public final class MessagesLoader {
 <span class="fc bfc" id="L403" title="All 2 branches covered.">			if (node.getType() == MonomorphType.SCALAR) {</span>
 <span class="fc" id="L404">				result.add(parseCron(node.getValue()));</span>
 <span class="fc bfc" id="L405" title="All 2 branches covered.">			} else if (node.getType() == MonomorphType.LIST) {</span>
-<span class="pc bpc" id="L406" title="1 of 2 branches missed.">				if (node.size() == 0)</span>
-<span class="nc" id="L407">					throw new InvalidEntryException(&quot;empty cron&quot;);</span>
+<span class="fc bfc" id="L406" title="All 2 branches covered.">				if (node.size() == 0)</span>
+<span class="fc" id="L407">					throw new InvalidEntryException(&quot;empty cron&quot;);</span>
 <span class="fc bfc" id="L408" title="All 2 branches covered.">				for (int i = 0; i &lt; node.size(); i++) {</span>
 <span class="fc" id="L409">					final Monomorph element = node.getElementAt(i);</span>
 <span class="pc bpc" id="L410" title="1 of 2 branches missed.">					if (element.getType() != MonomorphType.SCALAR)</span>
@@ -420,7 +420,7 @@ public final class MessagesLoader {
 <span class="fc" id="L420">		return result;</span>
 	}
 
-	// &quot;cron:&quot; alone is an empty value, and &quot;cron: []&quot; a list holding one empty value
+	// &quot;cron:&quot; alone is an empty value, and so is each empty element of a list: &quot;cron: ['']&quot;
 	private static CronExpression parseCron(String value) throws InvalidEntryException, CronSyntaxException {
 <span class="fc bfc" id="L425" title="All 2 branches covered.">		if (value.trim().length() == 0)</span>
 <span class="fc" id="L426">			throw new InvalidEntryException(&quot;empty cron&quot;);</span>

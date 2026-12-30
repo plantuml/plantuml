@@ -445,19 +445,19 @@ public class TimingDiagram extends TitledDiagram implements Clocks {
 
 	public CommandExecutionResult useDateFormat(String dateFormat) {
 		try {
-<span class="nc" id="L448">			this.sdf = new SimpleDateFormat(dateFormat, Locale.US);</span>
+<span class="fc" id="L448">			this.sdf = new SimpleDateFormat(dateFormat, Locale.US);</span>
 <span class="nc" id="L449">		} catch (Exception e) {</span>
 <span class="nc" id="L450">			return CommandExecutionResult.error(&quot;Bad date format&quot;);</span>
-<span class="nc" id="L451">		}</span>
+<span class="fc" id="L451">		}</span>
 
-<span class="nc" id="L453">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L453">		return CommandExecutionResult.ok();</span>
 	}
 
 	@Override
 	public TimingFormat getTimingFormatDate() {
-<span class="nc bnc" id="L458" title="All 2 branches missed.">		if (sdf == null)</span>
+<span class="pc bpc" id="L458" title="1 of 2 branches missed.">		if (sdf == null)</span>
 <span class="nc" id="L459">			return TimingFormat.DATE;</span>
-<span class="nc" id="L460">		return TimingFormat.create(sdf);</span>
+<span class="fc" id="L460">		return TimingFormat.create(sdf);</span>
 	}
 
 	public void setStopAt(TimeTick timeTick) {

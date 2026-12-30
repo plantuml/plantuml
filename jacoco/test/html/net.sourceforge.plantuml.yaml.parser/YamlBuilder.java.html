@@ -176,14 +176,14 @@ public class YamlBuilder {
 <span class="fc" id="L176">	}</span>
 
 	public void onListItemKeyAndFlowSequence(String key, List&lt;String&gt; values) {
-<span class="nc bnc" id="L179" title="All 2 branches missed.">		if (isArrayAlreadyThere())</span>
+<span class="pc bpc" id="L179" title="1 of 2 branches missed.">		if (isArrayAlreadyThere())</span>
 <span class="nc" id="L180">			nodes.remove(nodes.size() - 1);</span>
-<span class="nc" id="L181">		final Monomorph newElement = new Monomorph();</span>
-<span class="nc" id="L182">		getLast().addInList(newElement);</span>
-<span class="nc" id="L183">		nodes.add(newElement);</span>
-<span class="nc" id="L184">		getLast().putInMap(key, Monomorph.list(values));</span>
+<span class="fc" id="L181">		final Monomorph newElement = new Monomorph();</span>
+<span class="fc" id="L182">		getLast().addInList(newElement);</span>
+<span class="fc" id="L183">		nodes.add(newElement);</span>
+<span class="fc" id="L184">		getLast().putInMap(key, Monomorph.list(values));</span>
 
-<span class="nc" id="L186">	}</span>
+<span class="fc" id="L186">	}</span>
 
 
 }

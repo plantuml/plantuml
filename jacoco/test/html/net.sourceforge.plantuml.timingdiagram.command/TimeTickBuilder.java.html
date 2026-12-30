@@ -88,8 +88,8 @@ import net.sourceforge.plantuml.utils.NumberParser;
 <span class="nc" id="L88">			return arg.get(name + &quot;CLOCK&quot;, 1);</span>
 <span class="fc bfc" id="L89" title="All 2 branches covered.">		for (String key : new String[] { &quot;HOUR&quot;, &quot;DATE&quot; })</span>
 <span class="fc bfc" id="L90" title="All 2 branches covered.">			if (arg.get(name + key, 0) != null)</span>
-<span class="pc bpc" id="L91" title="1 of 2 branches missed.">				for (int i = 0; i &lt; 3; i++)</span>
-<span class="pc bpc" id="L92" title="1 of 2 branches missed.">					if (NumberParser.isInt(arg.get(name + key, i)) == false)</span>
+<span class="fc bfc" id="L91" title="All 2 branches covered.">				for (int i = 0; i &lt; 3; i++)</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">					if (NumberParser.isInt(arg.get(name + key, i)) == false)</span>
 <span class="fc" id="L93">						return arg.get(name + key, i);</span>
 <span class="fc" id="L94">		return null;</span>
 	}
@@ -140,12 +140,12 @@ import net.sourceforge.plantuml.utils.NumberParser;
 <span class="nc" id="L140">			return new TimeTick(value, TimingFormat.HOUR);</span>
 		}
 <span class="fc" id="L142">		final String date = arg.get(name + &quot;DATE&quot;, 0);</span>
-<span class="pc bpc" id="L143" title="1 of 2 branches missed.">		if (date != null) {</span>
-<span class="nc" id="L144">			final int yy = NumberParser.parseInt(arg.get(name + &quot;DATE&quot;, 0), 0);</span>
-<span class="nc" id="L145">			final int mm = NumberParser.parseInt(arg.get(name + &quot;DATE&quot;, 1), 0);</span>
-<span class="nc" id="L146">			final int dd = NumberParser.parseInt(arg.get(name + &quot;DATE&quot;, 2), 0);</span>
+<span class="fc bfc" id="L143" title="All 2 branches covered.">		if (date != null) {</span>
+<span class="fc" id="L144">			final int yy = NumberParser.parseInt(arg.get(name + &quot;DATE&quot;, 0), 0);</span>
+<span class="fc" id="L145">			final int mm = NumberParser.parseInt(arg.get(name + &quot;DATE&quot;, 1), 0);</span>
+<span class="fc" id="L146">			final int dd = NumberParser.parseInt(arg.get(name + &quot;DATE&quot;, 2), 0);</span>
 
-<span class="nc" id="L148">			return TimingFormat.createDate(yy, mm, dd, clock.getTimingFormatDate());</span>
+<span class="fc" id="L148">			return TimingFormat.createDate(yy, mm, dd, clock.getTimingFormatDate());</span>
 		}
 <span class="fc" id="L150">		final String number = arg.get(name + &quot;DIGIT&quot;, 1);</span>
 <span class="fc bfc" id="L151" title="All 2 branches covered.">		if (number == null)</span>

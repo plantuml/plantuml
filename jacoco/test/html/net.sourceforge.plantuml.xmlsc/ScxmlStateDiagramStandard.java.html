@@ -141,7 +141,7 @@ public class ScxmlStateDiagramStandard {
 <span class="fc" id="L141">				state.setAttribute(&quot;stereotype&quot;, stereotype.getLabels(Guillemet.NONE).get(0));</span>
 
 <span class="fc bfc" id="L143" title="All 2 branches covered.">			for (final Link link : diagram.getLinks())</span>
-<span class="fc bfc" id="L144" title="All 2 branches covered.">				if (link.getEntity1() == entity)</span>
+<span class="fc bfc" id="L144" title="All 2 branches covered.">				if (getSource(link) == entity)</span>
 <span class="fc" id="L145">					addLink(state, link);</span>
 		}
 
@@ -155,25 +155,35 @@ public class ScxmlStateDiagramStandard {
 <span class="fc" id="L155">			final String event = label.get(0).toString();</span>
 <span class="fc" id="L156">			transition.setAttribute(&quot;event&quot;, event);</span>
 		}
-<span class="fc" id="L158">		transition.setAttribute(&quot;target&quot;, getId(link.getEntity2()));</span>
+<span class="fc" id="L158">		transition.setAttribute(&quot;target&quot;, getId(getTarget(link)));</span>
 <span class="fc" id="L159">		state.appendChild(transition);</span>
 
 <span class="fc" id="L161">	}</span>
 
+	// A link drawn to the left or upwards is stored inverted (see Link::getInv), for
+	// the layout only: the transition still goes the way it was written.
+	private Entity getSource(Link link) {
+<span class="fc bfc" id="L166" title="All 2 branches covered.">		return link.isInverted() ? link.getEntity2() : link.getEntity1();</span>
+	}
+
+	private Entity getTarget(Link link) {
+<span class="fc bfc" id="L170" title="All 2 branches covered.">		return link.isInverted() ? link.getEntity1() : link.getEntity2();</span>
+	}
+
 	private String getId(Entity entity) {
-<span class="fc" id="L164">		return entity.getName().replaceAll(&quot;\\*&quot;, &quot;&quot;);</span>
+<span class="fc" id="L174">		return entity.getName().replaceAll(&quot;\\*&quot;, &quot;&quot;);</span>
 	}
 
 	public void transformerXml(OutputStream os) throws TransformerException, ParserConfigurationException {
-<span class="fc" id="L168">		final Source source = new DOMSource(document);</span>
+<span class="fc" id="L178">		final Source source = new DOMSource(document);</span>
 
-<span class="fc" id="L170">		final Result resultat = new StreamResult(os);</span>
+<span class="fc" id="L180">		final Result resultat = new StreamResult(os);</span>
 
-<span class="fc" id="L172">		final Transformer transformer = XmlFactories.newTransformer();</span>
-<span class="fc" id="L173">		transformer.setOutputProperty(OutputKeys.INDENT, &quot;yes&quot;);</span>
-<span class="fc" id="L174">		transformer.setOutputProperty(OutputKeys.ENCODING, UTF_8.name());</span>
-<span class="fc" id="L175">		transformer.transform(source, resultat);</span>
-<span class="fc" id="L176">	}</span>
+<span class="fc" id="L182">		final Transformer transformer = XmlFactories.newTransformer();</span>
+<span class="fc" id="L183">		transformer.setOutputProperty(OutputKeys.INDENT, &quot;yes&quot;);</span>
+<span class="fc" id="L184">		transformer.setOutputProperty(OutputKeys.ENCODING, UTF_8.name());</span>
+<span class="fc" id="L185">		transformer.transform(source, resultat);</span>
+<span class="fc" id="L186">	}</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

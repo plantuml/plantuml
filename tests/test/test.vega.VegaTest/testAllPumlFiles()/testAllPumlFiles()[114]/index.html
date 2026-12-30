@@ -24,7 +24,7 @@
 </ul>
 <div class="tab">
 <h2>Gradle Test Run :test</h2>
-<h1>python/classify</h1>
+<h1>python/blocks</h1>
 <div class="tab-container">
 <ul class="tabLinks">
 <li>
@@ -43,7 +43,7 @@
 <tr>
 <td>
 <div class="infoBox">
-<div class="counter">14</div>
+<div class="counter">21</div>
 <p>tests</p>
 </div>
 </td>
@@ -61,7 +61,7 @@
 </td>
 <td>
 <div class="infoBox duration">
-<div class="counter">0.030s</div>
+<div class="counter">0.058s</div>
 <p>duration</p>
 </div>
 </td>
@@ -91,7 +91,7 @@
 </tr>
 </thead>
 <tr>
-<td class="success">T04.10-directive-typo-is-python.puml</td>
+<td class="success">T02.10-hash-comment2.puml</td>
 <td class="path">testAllPumlFiles()[114][10]</td>
 <td>1</td>
 <td>0</td>
@@ -100,7 +100,7 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T04.11-double-equal-is-not-assignment.puml</td>
+<td class="success">T02.11-indented-directives.puml</td>
 <td class="path">testAllPumlFiles()[114][11]</td>
 <td>1</td>
 <td>0</td>
@@ -109,8 +109,44 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T04.12-space-after-bang.puml</td>
+<td class="success">T02.12-indented-directives2.puml</td>
 <td class="path">testAllPumlFiles()[114][12]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.018s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T02.13-legacy-not-applied-inside.puml</td>
+<td class="path">testAllPumlFiles()[114][13]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.004s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T02.14-legacy-not-applied-inside2.puml</td>
+<td class="path">testAllPumlFiles()[114][14]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T02.15-quote-is-python-string.puml</td>
+<td class="path">testAllPumlFiles()[114][15]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T02.16-quote-is-python-string2.puml</td>
+<td class="path">testAllPumlFiles()[114][16]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -118,8 +154,8 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T04.13-subscript-assignment.puml</td>
-<td class="path">testAllPumlFiles()[114][13]</td>
+<td class="success">T02.17-state-shared-between-chunks.puml</td>
+<td class="path">testAllPumlFiles()[114][17]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -127,8 +163,8 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T04.14-subscript-assignment2.puml</td>
-<td class="path">testAllPumlFiles()[114][14]</td>
+<td class="success">T02.18-state-shared-between-chunks2.puml</td>
+<td class="path">testAllPumlFiles()[114][18]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -136,7 +172,16 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T04.01-attribute-call.puml</td>
+<td class="success">T02.19-two-blocks.puml</td>
+<td class="path">testAllPumlFiles()[114][19]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T02.01-bang-inside-string.puml</td>
 <td class="path">testAllPumlFiles()[114][1]</td>
 <td>1</td>
 <td>0</td>
@@ -145,7 +190,25 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T04.02-attribute-call2.puml</td>
+<td class="success">T02.20-two-blocks2.puml</td>
+<td class="path">testAllPumlFiles()[114][20]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T02.21-unterminated.puml</td>
+<td class="path">testAllPumlFiles()[114][21]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T02.02-bang-inside-string2.puml</td>
 <td class="path">testAllPumlFiles()[114][2]</td>
 <td>1</td>
 <td>0</td>
@@ -154,17 +217,8 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T04.03-augmented-assignments.puml</td>
+<td class="success">T02.03-basic.puml</td>
 <td class="path">testAllPumlFiles()[114][3]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.003s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">T04.04-augmented-assignments2.puml</td>
-<td class="path">testAllPumlFiles()[114][4]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -172,7 +226,16 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T04.05-bang-digit-parenthesis-bracket.puml</td>
+<td class="success">T02.04-basic2.puml</td>
+<td class="path">testAllPumlFiles()[114][4]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T02.05-decorator.puml</td>
 <td class="path">testAllPumlFiles()[114][5]</td>
 <td>1</td>
 <td>0</td>
@@ -181,25 +244,25 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T04.06-bang-escape-in-block.puml</td>
+<td class="success">T02.06-def-then-used-by-gutter-line.puml</td>
 <td class="path">testAllPumlFiles()[114][6]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.003s</td>
+<td>0.002s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T04.07-bang-escape-in-note.puml</td>
+<td class="success">T02.07-def-then-used-by-gutter-line2.puml</td>
 <td class="path">testAllPumlFiles()[114][7]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.003s</td>
+<td>0.002s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T04.08-bang-escape-in-procedure.puml</td>
+<td class="success">T02.08-endpy-without-python.puml</td>
 <td class="path">testAllPumlFiles()[114][8]</td>
 <td>1</td>
 <td>0</td>
@@ -208,7 +271,7 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T04.09-bang-word-in-note-is-python.puml</td>
+<td class="success">T02.09-hash-comment.puml</td>
 <td class="path">testAllPumlFiles()[114][9]</td>
 <td>1</td>
 <td>0</td>
@@ -229,7 +292,7 @@
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 9.3.1</a> at Dec 30, 2026, 5:44:07 PM</p>
+<a href="https://www.gradle.org">Gradle 9.3.1</a> at Dec 30, 2026, 6:05:57 PM</p>
 </div>
 </div>
 </body>

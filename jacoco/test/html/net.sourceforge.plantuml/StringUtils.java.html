@@ -472,35 +472,40 @@ import net.sourceforge.plantuml.utils.MyCollections;
 <span class="fc" id="L472">		return sb.toString();</span>
 	}
 
-<span class="fc" id="L475">	private static final Pattern UNICODE = Pattern.compile(&quot;\\&lt;U\\+([0-9a-fA-F]{4,5})\\&gt;&quot;);</span>
+<span class="fc" id="L475">	private static final Pattern UNICODE = Pattern.compile(&quot;\\&lt;U\\+0*([0-9a-fA-F]{1,6})\\&gt;&quot;);</span>
 
+	/**
+	 * Decodes every &lt;code&gt;&amp;lt;U+XXXX&amp;gt;&lt;/code&gt;. A value that is not a Unicode code
+	 * point is left as it is written.
+	 */
 	public static String manageUnicodeNotationUplus(String s) {
-<span class="pc bpc" id="L478" title="1 of 2 branches missed.">		if (s.indexOf(&quot;&lt;U+&quot;) &lt; 0)</span>
-<span class="fc" id="L479">			return s;</span>
+<span class="fc bfc" id="L482" title="All 2 branches covered.">		if (s.indexOf(&quot;&lt;U+&quot;) &lt; 0)</span>
+<span class="fc" id="L483">			return s;</span>
 
-<span class="nc" id="L481">		final Matcher matcher = UNICODE.matcher(s);</span>
-<span class="nc" id="L482">		final StringBuffer result = new StringBuffer(); // Can't be switched to StringBuilder in order to support Java 8</span>
-<span class="nc bnc" id="L483" title="All 2 branches missed.">		while (matcher.find()) {</span>
-<span class="nc" id="L484">			final String num = matcher.group(1);</span>
-<span class="nc" id="L485">			final int value = Integer.parseInt(num, 16);</span>
-<span class="nc" id="L486">			final String replace = new String(Character.toChars(value));</span>
-<span class="nc" id="L487">			matcher.appendReplacement(result, Matcher.quoteReplacement(replace));</span>
-<span class="nc" id="L488">		}</span>
-<span class="nc" id="L489">		matcher.appendTail(result);</span>
-<span class="nc" id="L490">		return result.toString();</span>
+<span class="fc" id="L485">		final Matcher matcher = UNICODE.matcher(s);</span>
+<span class="fc" id="L486">		final StringBuffer result = new StringBuffer(); // Can't be switched to StringBuilder in order to support Java 8</span>
+<span class="fc bfc" id="L487" title="All 2 branches covered.">		while (matcher.find()) {</span>
+<span class="fc" id="L488">			final String num = matcher.group(1);</span>
+<span class="fc" id="L489">			final int value = Integer.parseInt(num, 16);</span>
+<span class="fc bfc" id="L490" title="All 2 branches covered.">			final String replace = Character.isValidCodePoint(value) ? new String(Character.toChars(value))</span>
+<span class="fc" id="L491">					: matcher.group();</span>
+<span class="fc" id="L492">			matcher.appendReplacement(result, Matcher.quoteReplacement(replace));</span>
+<span class="fc" id="L493">		}</span>
+<span class="fc" id="L494">		matcher.appendTail(result);</span>
+<span class="fc" id="L495">		return result.toString();</span>
 	}
 
 	public static long seed(String string) {
-<span class="fc" id="L494">		long h = 1125899906842597L; // prime</span>
-<span class="fc" id="L495">		final int len = string.length();</span>
+<span class="fc" id="L499">		long h = 1125899906842597L; // prime</span>
+<span class="fc" id="L500">		final int len = string.length();</span>
 
-<span class="fc bfc" id="L497" title="All 2 branches covered.">		for (int i = 0; i &lt; len; i++)</span>
-<span class="fc" id="L498">			h = 31 * h + string.charAt(i);</span>
+<span class="fc bfc" id="L502" title="All 2 branches covered.">		for (int i = 0; i &lt; len; i++)</span>
+<span class="fc" id="L503">			h = 31 * h + string.charAt(i);</span>
 
-<span class="fc" id="L500">		return h;</span>
+<span class="fc" id="L505">		return h;</span>
 	}
 
-<span class="fc" id="L503">	private static final double[] POW10 = { 1e0, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10, 1e11, 1e12, 1e13, 1e14,</span>
+<span class="fc" id="L508">	private static final double[] POW10 = { 1e0, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10, 1e11, 1e12, 1e13, 1e14,</span>
 			1e15 };
 
 	// Formats x with at most `decimal` digits after the decimal point, trimming useless
@@ -515,72 +520,72 @@ import net.sourceforge.plantuml.utils.MyCollections;
 	// near-ties -- and magnitudes too large to scale safely as an int -- fall back to
 	// the slower but always-exact String.format-based path below.
 	public static String formatDecimal(final double x, final int decimal) {
-<span class="fc bfc" id="L518" title="All 2 branches covered.">		if (x == 0.0)</span>
-<span class="fc" id="L519">			return &quot;0&quot;;</span>
+<span class="fc bfc" id="L523" title="All 2 branches covered.">		if (x == 0.0)</span>
+<span class="fc" id="L524">			return &quot;0&quot;;</span>
 
-<span class="pc bpc" id="L521" title="1 of 8 branches missed.">		if (decimal &gt;= 0 &amp;&amp; decimal &lt; POW10.length &amp;&amp; Double.isNaN(x) == false &amp;&amp; Double.isInfinite(x) == false) {</span>
-<span class="fc bfc" id="L522" title="All 2 branches covered.">			final boolean negative = x &lt; 0;</span>
-<span class="fc bfc" id="L523" title="All 2 branches covered.">			final double abs = negative ? -x : x;</span>
-<span class="fc" id="L524">			final double scaled = abs * POW10[decimal];</span>
+<span class="pc bpc" id="L526" title="1 of 8 branches missed.">		if (decimal &gt;= 0 &amp;&amp; decimal &lt; POW10.length &amp;&amp; Double.isNaN(x) == false &amp;&amp; Double.isInfinite(x) == false) {</span>
+<span class="fc bfc" id="L527" title="All 2 branches covered.">			final boolean negative = x &lt; 0;</span>
+<span class="fc bfc" id="L528" title="All 2 branches covered.">			final double abs = negative ? -x : x;</span>
+<span class="fc" id="L529">			final double scaled = abs * POW10[decimal];</span>
 
-<span class="fc bfc" id="L526" title="All 2 branches covered.">			if (scaled &lt; 2_000_000_000.0) {</span>
-<span class="fc" id="L527">				final double floor = Math.floor(scaled);</span>
-<span class="fc" id="L528">				final double frac = scaled - floor;</span>
+<span class="fc bfc" id="L531" title="All 2 branches covered.">			if (scaled &lt; 2_000_000_000.0) {</span>
+<span class="fc" id="L532">				final double floor = Math.floor(scaled);</span>
+<span class="fc" id="L533">				final double frac = scaled - floor;</span>
 				// how far scaled can plausibly be from its true value, given the two
 				// multiplications (abs, POW10) that produced it
-<span class="fc" id="L531">				final double margin = Math.max(scaled, 1.0) * 4e-15;</span>
-<span class="fc bfc" id="L532" title="All 2 branches covered.">				if (Math.abs(frac - 0.5) &gt;= margin) {</span>
-<span class="fc bfc" id="L533" title="All 2 branches covered.">					final int rounded = (int) floor + (frac &lt; 0.5 ? 0 : 1);</span>
-<span class="fc" id="L534">					return buildFixedDecimal(rounded, decimal, negative);</span>
+<span class="fc" id="L536">				final double margin = Math.max(scaled, 1.0) * 4e-15;</span>
+<span class="fc bfc" id="L537" title="All 2 branches covered.">				if (Math.abs(frac - 0.5) &gt;= margin) {</span>
+<span class="fc bfc" id="L538" title="All 2 branches covered.">					final int rounded = (int) floor + (frac &lt; 0.5 ? 0 : 1);</span>
+<span class="fc" id="L539">					return buildFixedDecimal(rounded, decimal, negative);</span>
 				}
 				// A true tie: abs is an exact multiple of 2^-(decimal+1) (the scaling by a
 				// power of two is exact), so abs is exactly the decimal number
 				// (2k+1)/(2*10^decimal), scaled is exact, and String.format rounds it half up.
 				// Common with coordinates like 30.5625. Unlike a near-tie (1.005, 0.145...),
 				// there is nothing to decide, so the slow path is not needed.
-<span class="fc" id="L541">				final double dyadic = abs * (double) (1L &lt;&lt; (decimal + 1));</span>
-<span class="pc bpc" id="L542" title="1 of 4 branches missed.">				if (dyadic == Math.floor(dyadic) &amp;&amp; frac == 0.5) {</span>
-<span class="fc" id="L543">					final int rounded = (int) floor + 1;</span>
-<span class="fc" id="L544">					return buildFixedDecimal(rounded, decimal, negative);</span>
+<span class="fc" id="L546">				final double dyadic = abs * (double) (1L &lt;&lt; (decimal + 1));</span>
+<span class="pc bpc" id="L547" title="1 of 4 branches missed.">				if (dyadic == Math.floor(dyadic) &amp;&amp; frac == 0.5) {</span>
+<span class="fc" id="L548">					final int rounded = (int) floor + 1;</span>
+<span class="fc" id="L549">					return buildFixedDecimal(rounded, decimal, negative);</span>
 				}
 				// Near-tie. The String.format of the TeaVM builds (C and browser) does not round
 				// like the JVM one (46.9625 gives 46.962 instead of 46.963), so the JVM rule is
 				// applied by hand.
-<span class="pc bpc" id="L549" title="1 of 2 branches missed.">				if (TeaVM.isTeaVM()) {</span>
-<span class="nc" id="L550">					final String viaDigits = roundHalfUpOnShortestDigits(abs, decimal, negative);</span>
-<span class="nc bnc" id="L551" title="All 2 branches missed.">					if (viaDigits != null)</span>
-<span class="nc" id="L552">						return viaDigits;</span>
+<span class="pc bpc" id="L554" title="1 of 2 branches missed.">				if (TeaVM.isTeaVM()) {</span>
+<span class="nc" id="L555">					final String viaDigits = roundHalfUpOnShortestDigits(abs, decimal, negative);</span>
+<span class="nc bnc" id="L556" title="All 2 branches missed.">					if (viaDigits != null)</span>
+<span class="nc" id="L557">						return viaDigits;</span>
 				}
 			}
 		}
 
-<span class="fc" id="L557">		final String s = String.format(Locale.ROOT, &quot;%.&quot; + decimal + &quot;f&quot;, x);</span>
-<span class="fc" id="L558">		return trimZeros(s);</span>
+<span class="fc" id="L562">		final String s = String.format(Locale.ROOT, &quot;%.&quot; + decimal + &quot;f&quot;, x);</span>
+<span class="fc" id="L563">		return trimZeros(s);</span>
 	}
 
 	// What String.format(&quot;%.nf&quot;) does on the JVM: the shortest decimal representation of
 	// the double is rounded half up. Returns null when this representation cannot be used
 	// (exponent notation), so that the caller falls back on String.format.
 	private static String roundHalfUpOnShortestDigits(double abs, int decimal, boolean negative) {
-<span class="nc" id="L565">		final String repr = Double.toString(abs);</span>
-<span class="nc" id="L566">		final int dot = repr.indexOf('.');</span>
-<span class="nc bnc" id="L567" title="All 6 branches missed.">		if (dot &lt; 0 || repr.indexOf('E') &gt;= 0 || repr.indexOf('e') &gt;= 0)</span>
-<span class="nc" id="L568">			return null;</span>
+<span class="nc" id="L570">		final String repr = Double.toString(abs);</span>
+<span class="nc" id="L571">		final int dot = repr.indexOf('.');</span>
+<span class="nc bnc" id="L572" title="All 6 branches missed.">		if (dot &lt; 0 || repr.indexOf('E') &gt;= 0 || repr.indexOf('e') &gt;= 0)</span>
+<span class="nc" id="L573">			return null;</span>
 
-<span class="nc" id="L570">		final String intPart = repr.substring(0, dot);</span>
-<span class="nc" id="L571">		final String fracPart = repr.substring(dot + 1);</span>
-<span class="nc" id="L572">		final StringBuilder digits = new StringBuilder(intPart);</span>
-<span class="nc bnc" id="L573" title="All 2 branches missed.">		for (int i = 0; i &lt; decimal; i++)</span>
-<span class="nc bnc" id="L574" title="All 2 branches missed.">			digits.append(i &lt; fracPart.length() ? fracPart.charAt(i) : '0');</span>
+<span class="nc" id="L575">		final String intPart = repr.substring(0, dot);</span>
+<span class="nc" id="L576">		final String fracPart = repr.substring(dot + 1);</span>
+<span class="nc" id="L577">		final StringBuilder digits = new StringBuilder(intPart);</span>
+<span class="nc bnc" id="L578" title="All 2 branches missed.">		for (int i = 0; i &lt; decimal; i++)</span>
+<span class="nc bnc" id="L579" title="All 2 branches missed.">			digits.append(i &lt; fracPart.length() ? fracPart.charAt(i) : '0');</span>
 
-<span class="nc" id="L576">		long rounded = Long.parseLong(digits.toString());</span>
-<span class="nc bnc" id="L577" title="All 4 branches missed.">		if (fracPart.length() &gt; decimal &amp;&amp; fracPart.charAt(decimal) &gt;= '5')</span>
-<span class="nc" id="L578">			rounded++;</span>
+<span class="nc" id="L581">		long rounded = Long.parseLong(digits.toString());</span>
+<span class="nc bnc" id="L582" title="All 4 branches missed.">		if (fracPart.length() &gt; decimal &amp;&amp; fracPart.charAt(decimal) &gt;= '5')</span>
+<span class="nc" id="L583">			rounded++;</span>
 
-<span class="nc bnc" id="L580" title="All 2 branches missed.">		if (rounded &gt; Integer.MAX_VALUE)</span>
-<span class="nc" id="L581">			return null;</span>
+<span class="nc bnc" id="L585" title="All 2 branches missed.">		if (rounded &gt; Integer.MAX_VALUE)</span>
+<span class="nc" id="L586">			return null;</span>
 
-<span class="nc" id="L583">		return buildFixedDecimal((int) rounded, decimal, negative);</span>
+<span class="nc" id="L588">		return buildFixedDecimal((int) rounded, decimal, negative);</span>
 	}
 
 	// Builds &quot;[-]intPart[.fracPart]&quot; from an already-rounded, non-negative int
@@ -591,58 +596,58 @@ import net.sourceforge.plantuml.utils.MyCollections;
 	// would copy the characters twice, which is costly under TeaVM). Trailing zeros are
 	// dropped arithmetically, before writing anything.
 	private static String buildFixedDecimal(int rounded, int decimal, boolean negative) {
-<span class="fc bfc" id="L594" title="All 2 branches covered.">		if (rounded == 0)</span>
-<span class="fc" id="L595">			return &quot;0&quot;;</span>
+<span class="fc bfc" id="L599" title="All 2 branches covered.">		if (rounded == 0)</span>
+<span class="fc" id="L600">			return &quot;0&quot;;</span>
 
-<span class="fc bfc" id="L597" title="All 4 branches covered.">		while (decimal &gt; 0 &amp;&amp; rounded % 10 == 0) {</span>
-<span class="fc" id="L598">			rounded /= 10;</span>
-<span class="fc" id="L599">			decimal--;</span>
+<span class="fc bfc" id="L602" title="All 4 branches covered.">		while (decimal &gt; 0 &amp;&amp; rounded % 10 == 0) {</span>
+<span class="fc" id="L603">			rounded /= 10;</span>
+<span class="fc" id="L604">			decimal--;</span>
 		}
 
 		// Worst case: '-' + &quot;0.&quot; + 15 fractional digits = 18 chars
-<span class="fc" id="L603">		final char[] buf = new char[20];</span>
-<span class="fc" id="L604">		int pos = buf.length;</span>
+<span class="fc" id="L608">		final char[] buf = new char[20];</span>
+<span class="fc" id="L609">		int pos = buf.length;</span>
 
-<span class="fc bfc" id="L606" title="All 2 branches covered.">		for (int i = 0; i &lt; decimal; i++) {</span>
-<span class="fc" id="L607">			buf[--pos] = (char) ('0' + rounded % 10);</span>
-<span class="fc" id="L608">			rounded /= 10;</span>
+<span class="fc bfc" id="L611" title="All 2 branches covered.">		for (int i = 0; i &lt; decimal; i++) {</span>
+<span class="fc" id="L612">			buf[--pos] = (char) ('0' + rounded % 10);</span>
+<span class="fc" id="L613">			rounded /= 10;</span>
 		}
-<span class="fc bfc" id="L610" title="All 2 branches covered.">		if (decimal &gt; 0)</span>
-<span class="fc" id="L611">			buf[--pos] = '.';</span>
+<span class="fc bfc" id="L615" title="All 2 branches covered.">		if (decimal &gt; 0)</span>
+<span class="fc" id="L616">			buf[--pos] = '.';</span>
 
-<span class="fc bfc" id="L613" title="All 2 branches covered.">		if (rounded == 0)</span>
-<span class="fc" id="L614">			buf[--pos] = '0';</span>
+<span class="fc bfc" id="L618" title="All 2 branches covered.">		if (rounded == 0)</span>
+<span class="fc" id="L619">			buf[--pos] = '0';</span>
 		else
-<span class="fc bfc" id="L616" title="All 2 branches covered.">			while (rounded &gt; 0) {</span>
-<span class="fc" id="L617">				buf[--pos] = (char) ('0' + rounded % 10);</span>
-<span class="fc" id="L618">				rounded /= 10;</span>
+<span class="fc bfc" id="L621" title="All 2 branches covered.">			while (rounded &gt; 0) {</span>
+<span class="fc" id="L622">				buf[--pos] = (char) ('0' + rounded % 10);</span>
+<span class="fc" id="L623">				rounded /= 10;</span>
 			}
 
-<span class="fc bfc" id="L621" title="All 2 branches covered.">		if (negative)</span>
-<span class="fc" id="L622">			buf[--pos] = '-';</span>
+<span class="fc bfc" id="L626" title="All 2 branches covered.">		if (negative)</span>
+<span class="fc" id="L627">			buf[--pos] = '-';</span>
 
-<span class="fc" id="L624">		return new String(buf, pos, buf.length - pos);</span>
+<span class="fc" id="L629">		return new String(buf, pos, buf.length - pos);</span>
 	}
 
 	// Removes useless trailing zeros (and the dot if it becomes orphan)
 	public static String trimZeros(String s) {
-<span class="fc" id="L629">		final int dot = s.indexOf('.');</span>
-<span class="fc bfc" id="L630" title="All 2 branches covered.">		if (dot &gt;= 0) {</span>
-<span class="fc" id="L631">			int end = s.length() - 1;</span>
-<span class="fc bfc" id="L632" title="All 4 branches covered.">			while (end &gt; dot &amp;&amp; s.charAt(end) == '0')</span>
-<span class="fc" id="L633">				end--;</span>
+<span class="fc" id="L634">		final int dot = s.indexOf('.');</span>
+<span class="fc bfc" id="L635" title="All 2 branches covered.">		if (dot &gt;= 0) {</span>
+<span class="fc" id="L636">			int end = s.length() - 1;</span>
+<span class="fc bfc" id="L637" title="All 4 branches covered.">			while (end &gt; dot &amp;&amp; s.charAt(end) == '0')</span>
+<span class="fc" id="L638">				end--;</span>
 
-<span class="fc bfc" id="L635" title="All 2 branches covered.">			if (end == dot)</span>
-<span class="fc" id="L636">				end--;</span>
+<span class="fc bfc" id="L640" title="All 2 branches covered.">			if (end == dot)</span>
+<span class="fc" id="L641">				end--;</span>
 
-<span class="fc" id="L638">			s = s.substring(0, end + 1);</span>
+<span class="fc" id="L643">			s = s.substring(0, end + 1);</span>
 		}
 		// A negative value that rounds down to zero (e.g. &quot;-0.001&quot; formatted with
 		// 2 decimals) must not surface as the confusing &quot;-0&quot;.
-<span class="fc bfc" id="L642" title="All 2 branches covered.">		if (s.equals(&quot;-0&quot;))</span>
-<span class="fc" id="L643">			return &quot;0&quot;;</span>
+<span class="fc bfc" id="L647" title="All 2 branches covered.">		if (s.equals(&quot;-0&quot;))</span>
+<span class="fc" id="L648">			return &quot;0&quot;;</span>
 
-<span class="fc" id="L645">		return s;</span>
+<span class="fc" id="L650">		return s;</span>
 	}
 
 	/**
@@ -653,7 +658,7 @@ import net.sourceforge.plantuml.utils.MyCollections;
 	 * other.
 	 */
 	public static boolean isTrimmable(char c) {
-<span class="fc bfc" id="L656" title="All 4 branches covered.">		return c &lt;= ' ' || c == '\u00A0';</span>
+<span class="fc bfc" id="L661" title="All 4 branches covered.">		return c &lt;= ' ' || c == '\u00A0';</span>
 	}
 
 	/**
@@ -667,99 +672,99 @@ import net.sourceforge.plantuml.utils.MyCollections;
 	 *         not start with the keyword followed by a blank, or has nothing after it
 	 */
 	public static String getKeywordArgument(String line, String keyword) {
-<span class="fc" id="L670">		final String trimmed = trin(line);</span>
-<span class="fc" id="L671">		final int len = keyword.length();</span>
-<span class="fc bfc" id="L672" title="All 4 branches covered.">		if (trimmed.length() &lt;= len || trimmed.regionMatches(true, 0, keyword, 0, len) == false)</span>
-<span class="fc" id="L673">			return null;</span>
+<span class="fc" id="L675">		final String trimmed = trin(line);</span>
+<span class="fc" id="L676">		final int len = keyword.length();</span>
+<span class="fc bfc" id="L677" title="All 4 branches covered.">		if (trimmed.length() &lt;= len || trimmed.regionMatches(true, 0, keyword, 0, len) == false)</span>
+<span class="fc" id="L678">			return null;</span>
 
-<span class="fc bfc" id="L675" title="All 2 branches covered.">		if (isTrimmable(trimmed.charAt(len)) == false)</span>
-<span class="fc" id="L676">			return null;</span>
+<span class="fc bfc" id="L680" title="All 2 branches covered.">		if (isTrimmable(trimmed.charAt(len)) == false)</span>
+<span class="fc" id="L681">			return null;</span>
 
 		// trimmed has no trailing blank: something non blank follows the keyword
-<span class="fc" id="L679">		return trin(trimmed.substring(len));</span>
+<span class="fc" id="L684">		return trin(trimmed.substring(len));</span>
 	}
 
 	public static String trin(String arg) {
-<span class="fc" id="L683">		final int len = arg.length();</span>
-<span class="fc bfc" id="L684" title="All 2 branches covered.">		if (len == 0)</span>
-<span class="fc" id="L685">			return &quot;&quot;;</span>
+<span class="fc" id="L688">		final int len = arg.length();</span>
+<span class="fc bfc" id="L689" title="All 2 branches covered.">		if (len == 0)</span>
+<span class="fc" id="L690">			return &quot;&quot;;</span>
 
-<span class="fc" id="L687">		int start = 0;</span>
-<span class="fc" id="L688">		int end = len - 1;</span>
+<span class="fc" id="L692">		int start = 0;</span>
+<span class="fc" id="L693">		int end = len - 1;</span>
 
-<span class="fc bfc" id="L690" title="All 2 branches covered.">		while (start &lt;= end) {</span>
-<span class="fc" id="L691">			final char cStart = arg.charAt(start);</span>
-<span class="fc bfc" id="L692" title="All 2 branches covered.">			if (isTrimmable(cStart)) {</span>
-<span class="fc" id="L693">				start++;</span>
-<span class="fc" id="L694">				continue;</span>
+<span class="fc bfc" id="L695" title="All 2 branches covered.">		while (start &lt;= end) {</span>
+<span class="fc" id="L696">			final char cStart = arg.charAt(start);</span>
+<span class="fc bfc" id="L697" title="All 2 branches covered.">			if (isTrimmable(cStart)) {</span>
+<span class="fc" id="L698">				start++;</span>
+<span class="fc" id="L699">				continue;</span>
 			}
 
-<span class="fc" id="L697">			final char cEnd = arg.charAt(end);</span>
-<span class="fc bfc" id="L698" title="All 2 branches covered.">			if (isTrimmable(cEnd)) {</span>
-<span class="fc" id="L699">				end--;</span>
-<span class="fc" id="L700">				continue;</span>
+<span class="fc" id="L702">			final char cEnd = arg.charAt(end);</span>
+<span class="fc bfc" id="L703" title="All 2 branches covered.">			if (isTrimmable(cEnd)) {</span>
+<span class="fc" id="L704">				end--;</span>
+<span class="fc" id="L705">				continue;</span>
 			}
 			break;
 		}
 
-<span class="fc bfc" id="L705" title="All 4 branches covered.">		if (start == 0 &amp;&amp; end == len - 1)</span>
-<span class="fc" id="L706">			return arg;</span>
+<span class="fc bfc" id="L710" title="All 4 branches covered.">		if (start == 0 &amp;&amp; end == len - 1)</span>
+<span class="fc" id="L711">			return arg;</span>
 
-<span class="fc bfc" id="L708" title="All 2 branches covered.">		if (start &gt; end)</span>
-<span class="fc" id="L709">			return &quot;&quot;;</span>
+<span class="fc bfc" id="L713" title="All 2 branches covered.">		if (start &gt; end)</span>
+<span class="fc" id="L714">			return &quot;&quot;;</span>
 
-<span class="fc" id="L711">		return arg.substring(start, end + 1);</span>
+<span class="fc" id="L716">		return arg.substring(start, end + 1);</span>
 	}
 
 	public static CharSequence trim2(CharSequence s) {
-<span class="fc" id="L715">	    final int len = s.length();</span>
-<span class="fc bfc" id="L716" title="All 2 branches covered.">	    if (len == 0)</span>
-<span class="fc" id="L717">	        return &quot;&quot;;</span>
+<span class="fc" id="L720">	    final int len = s.length();</span>
+<span class="fc bfc" id="L721" title="All 2 branches covered.">	    if (len == 0)</span>
+<span class="fc" id="L722">	        return &quot;&quot;;</span>
 
-<span class="fc" id="L719">	    int start = 0;</span>
-<span class="fc" id="L720">	    int end = len - 1;</span>
+<span class="fc" id="L724">	    int start = 0;</span>
+<span class="fc" id="L725">	    int end = len - 1;</span>
 
-<span class="pc bpc" id="L722" title="1 of 2 branches missed.">	    while (start &lt;= end) {</span>
-<span class="fc" id="L723">	        final char cStart = s.charAt(start);</span>
-<span class="fc bfc" id="L724" title="All 2 branches covered.">	        if (isTrimmable(cStart)) {</span>
-<span class="fc" id="L725">	            start++;</span>
-<span class="fc" id="L726">	            continue;</span>
+<span class="pc bpc" id="L727" title="1 of 2 branches missed.">	    while (start &lt;= end) {</span>
+<span class="fc" id="L728">	        final char cStart = s.charAt(start);</span>
+<span class="fc bfc" id="L729" title="All 2 branches covered.">	        if (isTrimmable(cStart)) {</span>
+<span class="fc" id="L730">	            start++;</span>
+<span class="fc" id="L731">	            continue;</span>
 	        }
 
-<span class="fc" id="L729">	        final char cEnd = s.charAt(end);</span>
-<span class="fc bfc" id="L730" title="All 2 branches covered.">	        if (isTrimmable(cEnd)) {</span>
-<span class="fc" id="L731">	            end--;</span>
-<span class="fc" id="L732">	            continue;</span>
+<span class="fc" id="L734">	        final char cEnd = s.charAt(end);</span>
+<span class="fc bfc" id="L735" title="All 2 branches covered.">	        if (isTrimmable(cEnd)) {</span>
+<span class="fc" id="L736">	            end--;</span>
+<span class="fc" id="L737">	            continue;</span>
 	        }
 	        break;
 	    }
 
-<span class="pc bpc" id="L737" title="1 of 2 branches missed.">	    if (start &gt; end)</span>
-<span class="nc" id="L738">	        return &quot;&quot;;</span>
+<span class="pc bpc" id="L742" title="1 of 2 branches missed.">	    if (start &gt; end)</span>
+<span class="nc" id="L743">	        return &quot;&quot;;</span>
 
-<span class="fc bfc" id="L740" title="All 4 branches covered.">	    if (start == 0 &amp;&amp; end == len - 1)</span>
-<span class="fc" id="L741">	        return s;</span>
+<span class="fc bfc" id="L745" title="All 4 branches covered.">	    if (start == 0 &amp;&amp; end == len - 1)</span>
+<span class="fc" id="L746">	        return s;</span>
 	    
 
-<span class="fc" id="L744">	    return s.subSequence(start, end + 1);</span>
+<span class="fc" id="L749">	    return s.subSequence(start, end + 1);</span>
 	}
 
 	private static boolean isSpaceOrTabOrNull(char c) {
-<span class="fc bfc" id="L748" title="All 10 branches covered.">		return c == ' ' || c == '\t' || c == '\r' || c == '\n' || c == '\0';</span>
+<span class="fc bfc" id="L753" title="All 10 branches covered.">		return c == ' ' || c == '\t' || c == '\r' || c == '\n' || c == '\0';</span>
 	}
 
 	public static int getWcWidth(Display stringsToDisplay) {
-<span class="fc" id="L752">		int result = 1;</span>
-<span class="fc bfc" id="L753" title="All 2 branches covered.">		for (CharSequence s : stringsToDisplay) {</span>
-<span class="pc bpc" id="L754" title="1 of 2 branches missed.">			if (s == null)</span>
-<span class="nc" id="L755">				continue;</span>
+<span class="fc" id="L757">		int result = 1;</span>
+<span class="fc bfc" id="L758" title="All 2 branches covered.">		for (CharSequence s : stringsToDisplay) {</span>
+<span class="pc bpc" id="L759" title="1 of 2 branches missed.">			if (s == null)</span>
+<span class="nc" id="L760">				continue;</span>
 
-<span class="fc" id="L757">			final int length = Wcwidth.length(s);</span>
-<span class="fc bfc" id="L758" title="All 2 branches covered.">			if (result &lt; length)</span>
-<span class="fc" id="L759">				result = length;</span>
+<span class="fc" id="L762">			final int length = Wcwidth.length(s);</span>
+<span class="fc bfc" id="L763" title="All 2 branches covered.">			if (result &lt; length)</span>
+<span class="fc" id="L764">				result = length;</span>
 
-<span class="fc" id="L761">		}</span>
-<span class="fc" id="L762">		return result;</span>
+<span class="fc" id="L766">		}</span>
+<span class="fc" id="L767">		return result;</span>
 	}
 
 	// http://docs.oracle.com/javase/tutorial/i18n/format/dateFormat.html

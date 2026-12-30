@@ -2317,7 +2317,7 @@ public static CString closestSide(ST_Agnode_s n, ST_Agnode_s other, ST_port oldp
 <span class="fc" id="L2317">    int sides = oldport.side;</span>
 <span class="fc" id="L2318">    CString rv = null;</span>
 <span class="fc" id="L2319">    int i, d, mind = 0;</span>
-<span class="pc bpc" id="L2320" title="1 of 4 branches missed.">    if ((sides == 0) || (sides == (TOP | BOTTOM | LEFT | RIGHT)))</span>
+<span class="fc bfc" id="L2320" title="All 4 branches covered.">    if ((sides == 0) || (sides == (TOP | BOTTOM | LEFT | RIGHT)))</span>
 <span class="fc" id="L2321">	return rv;		/* use center */</span>
 <span class="pc bpc" id="L2322" title="1 of 2 branches missed.">    if (oldport.bp != null) {</span>
 <span class="fc" id="L2323">	b.___(oldport.bp);</span>

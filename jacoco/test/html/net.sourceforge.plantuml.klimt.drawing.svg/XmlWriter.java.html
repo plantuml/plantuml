@@ -284,29 +284,29 @@ public class XmlWriter {
 <span class="fc" id="L284">		int i = 0;</span>
 <span class="fc bfc" id="L285" title="All 2 branches covered.">		for (; i &lt; len; i++) {</span>
 <span class="fc" id="L286">			final char c = input.charAt(i);</span>
-<span class="pc bpc" id="L287" title="3 of 6 branches missed.">			if (c == '&amp;' || c == '&lt;' || c == '&quot;')</span>
-<span class="nc" id="L288">				break;</span>
+<span class="pc bpc" id="L287" title="1 of 6 branches missed.">			if (c == '&amp;' || c == '&lt;' || c == '&quot;')</span>
+<span class="fc" id="L288">				break;</span>
 		}
-<span class="pc bpc" id="L290" title="1 of 2 branches missed.">		if (i == len) {</span>
+<span class="fc bfc" id="L290" title="All 2 branches covered.">		if (i == len) {</span>
 <span class="fc" id="L291">			out.append(input);</span>
 <span class="fc" id="L292">			return;</span>
 		}
-<span class="nc bnc" id="L294" title="All 2 branches missed.">		for (i = 0; i &lt; input.length(); i++) {</span>
-<span class="nc" id="L295">			final char c = input.charAt(i);</span>
-<span class="nc bnc" id="L296" title="All 4 branches missed.">			switch (c) {</span>
+<span class="fc bfc" id="L294" title="All 2 branches covered.">		for (i = 0; i &lt; input.length(); i++) {</span>
+<span class="fc" id="L295">			final char c = input.charAt(i);</span>
+<span class="pc bpc" id="L296" title="1 of 4 branches missed.">			switch (c) {</span>
 			case '&amp;':
 <span class="nc" id="L298">				out.append(&quot;&amp;amp;&quot;);</span>
 <span class="nc" id="L299">				break;</span>
 			case '&lt;':
-<span class="nc" id="L301">				out.append(&quot;&amp;lt;&quot;);</span>
-<span class="nc" id="L302">				break;</span>
+<span class="fc" id="L301">				out.append(&quot;&amp;lt;&quot;);</span>
+<span class="fc" id="L302">				break;</span>
 			case '&quot;':
-<span class="nc" id="L304">				out.append(&quot;&amp;quot;&quot;);</span>
-<span class="nc" id="L305">				break;</span>
+<span class="fc" id="L304">				out.append(&quot;&amp;quot;&quot;);</span>
+<span class="fc" id="L305">				break;</span>
 			default:
-<span class="nc" id="L307">				out.append(c);</span>
+<span class="fc" id="L307">				out.append(c);</span>
 			}
 		}
-<span class="nc" id="L310">	}</span>
+<span class="fc" id="L310">	}</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

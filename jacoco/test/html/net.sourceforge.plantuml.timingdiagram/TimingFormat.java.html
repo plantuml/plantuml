@@ -55,50 +55,52 @@ public final class TimingFormat {
 <span class="fc" id="L55">	}</span>
 
 	public static TimingFormat create(SimpleDateFormat sdf) {
-<span class="nc" id="L58">		return new TimingFormat(sdf);</span>
+		// createDate() counts from midnight GMT, so the date must be written in GMT too
+<span class="fc" id="L59">		sdf.setTimeZone(GMT);</span>
+<span class="fc" id="L60">		return new TimingFormat(sdf);</span>
 	}
 
 	public String formatTime(BigDecimal time) {
-<span class="pc bpc" id="L62" title="3 of 6 branches missed.">		if (this == HOUR || this == DATE || sdf != null)</span>
-<span class="nc" id="L63">			return formatTime(time.longValueExact());</span>
+<span class="pc bpc" id="L64" title="3 of 6 branches missed.">		if (this == HOUR || this == DATE || sdf != null)</span>
+<span class="nc" id="L65">			return formatTime(time.longValueExact());</span>
 
-<span class="fc" id="L65">		return time.toPlainString();</span>
+<span class="fc" id="L67">		return time.toPlainString();</span>
 	}
 
 	public String formatTime(long time) {
-<span class="pc bpc" id="L69" title="1 of 2 branches missed.">		if (sdf != null)</span>
-<span class="nc" id="L70">			return sdf.format(time * 1000L);</span>
+<span class="fc bfc" id="L71" title="All 2 branches covered.">		if (sdf != null)</span>
+<span class="fc" id="L72">			return sdf.format(time * 1000L);</span>
 
-<span class="pc bpc" id="L72" title="1 of 2 branches missed.">		if (this == HOUR) {</span>
-<span class="nc" id="L73">			final int s = (int) time % 60;</span>
-<span class="nc" id="L74">			final int m = (int) (time / 60) % 60;</span>
-<span class="nc" id="L75">			final int h = (int) (time / 3600);</span>
-<span class="nc" id="L76">			return String.format(&quot;%d:%02d:%02d&quot;, h, m, s);</span>
+<span class="pc bpc" id="L74" title="1 of 2 branches missed.">		if (this == HOUR) {</span>
+<span class="nc" id="L75">			final int s = (int) time % 60;</span>
+<span class="nc" id="L76">			final int m = (int) (time / 60) % 60;</span>
+<span class="nc" id="L77">			final int h = (int) (time / 3600);</span>
+<span class="nc" id="L78">			return String.format(&quot;%d:%02d:%02d&quot;, h, m, s);</span>
 		}
-<span class="pc bpc" id="L78" title="1 of 2 branches missed.">		if (this == DATE) {</span>
+<span class="pc bpc" id="L80" title="1 of 2 branches missed.">		if (this == DATE) {</span>
 			final int yyyy;
 			final int mm;
 			final int dd;
-<span class="nc" id="L82">			synchronized (gc) {</span>
-<span class="nc" id="L83">				gc.setTimeInMillis(time * 1000L);</span>
-<span class="nc" id="L84">				yyyy = gc.get(Calendar.YEAR);</span>
-<span class="nc" id="L85">				mm = gc.get(Calendar.MONTH) + 1;</span>
-<span class="nc" id="L86">				dd = gc.get(Calendar.DAY_OF_MONTH);</span>
-<span class="nc" id="L87">			}</span>
+<span class="nc" id="L84">			synchronized (gc) {</span>
+<span class="nc" id="L85">				gc.setTimeInMillis(time * 1000L);</span>
+<span class="nc" id="L86">				yyyy = gc.get(Calendar.YEAR);</span>
+<span class="nc" id="L87">				mm = gc.get(Calendar.MONTH) + 1;</span>
+<span class="nc" id="L88">				dd = gc.get(Calendar.DAY_OF_MONTH);</span>
+<span class="nc" id="L89">			}</span>
 			// return String.format(&quot;%04d/%02d/%02d&quot;, yyyy, mm, dd);
-<span class="nc" id="L89">			return String.format(&quot;%02d/%02d&quot;, mm, dd);</span>
+<span class="nc" id="L91">			return String.format(&quot;%02d/%02d&quot;, mm, dd);</span>
 		}
-<span class="fc" id="L91">		return &quot;&quot; + time;</span>
+<span class="fc" id="L93">		return &quot;&quot; + time;</span>
 	}
 
 	public static TimeTick createDate(int yyyy, int mm, int dd, TimingFormat format) {
 		final long timeInMillis;
-<span class="nc" id="L96">		synchronized (gc) {</span>
-<span class="nc" id="L97">			gc.setTimeInMillis(0);</span>
-<span class="nc" id="L98">			gc.set(yyyy, mm - 1, dd);</span>
-<span class="nc" id="L99">			timeInMillis = gc.getTimeInMillis() / 1000L;</span>
-<span class="nc" id="L100">		}</span>
-<span class="nc" id="L101">		return new TimeTick(new BigDecimal(timeInMillis), format);</span>
+<span class="fc" id="L98">		synchronized (gc) {</span>
+<span class="fc" id="L99">			gc.setTimeInMillis(0);</span>
+<span class="fc" id="L100">			gc.set(yyyy, mm - 1, dd);</span>
+<span class="fc" id="L101">			timeInMillis = gc.getTimeInMillis() / 1000L;</span>
+<span class="fc" id="L102">		}</span>
+<span class="fc" id="L103">		return new TimeTick(new BigDecimal(timeInMillis), format);</span>
 	}
 
 }

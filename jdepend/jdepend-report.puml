@@ -2187,7 +2187,7 @@ Total Classes: 18
 "net.sourceforge.plantuml.klimt.drawing.raster" --> "net.sourceforge.plantuml.text"
 
 class "net.sourceforge.plantuml.klimt.drawing.svg" %lighten("red", 99) {
-Total Classes: 20
+Total Classes: 21
 }
 "net.sourceforge.plantuml.klimt.drawing.svg" --> "java.awt"
 "net.sourceforge.plantuml.klimt.drawing.svg" --> "java.awt.font"
@@ -2203,6 +2203,7 @@ Total Classes: 20
 "net.sourceforge.plantuml.klimt.drawing.svg" --> "net.sourceforge.plantuml.klimt.font"
 "net.sourceforge.plantuml.klimt.drawing.svg" --> "net.sourceforge.plantuml.klimt.geom"
 "net.sourceforge.plantuml.klimt.drawing.svg" --> "net.sourceforge.plantuml.klimt.shape"
+"net.sourceforge.plantuml.klimt.drawing.svg" --> "net.sourceforge.plantuml.security"
 "net.sourceforge.plantuml.klimt.drawing.svg" --> "net.sourceforge.plantuml.teavm"
 "net.sourceforge.plantuml.klimt.drawing.svg" --> "net.sourceforge.plantuml.url"
 
@@ -2914,7 +2915,7 @@ Total Classes: 21
 "net.sourceforge.plantuml.sdot" --> "net.sourceforge.plantuml.svek"
 "net.sourceforge.plantuml.sdot" --> "net.sourceforge.plantuml.svek.image"
 
-class "net.sourceforge.plantuml.security" %lighten("red", 53) {
+class "net.sourceforge.plantuml.security" %lighten("red", 50) {
 Total Classes: 7
 }
 "net.sourceforge.plantuml.security" --> "java.awt.image"
@@ -3415,8 +3416,8 @@ Total Classes: 13
 "net.sourceforge.plantuml.teavm.c" --> "net.sourceforge.plantuml.wbs"
 "net.sourceforge.plantuml.teavm.c" --> "net.sourceforge.plantuml.yaml"
 
-class "net.sourceforge.plantuml.teavm.js" %lighten("red", 85) {
-Total Classes: 19
+class "net.sourceforge.plantuml.teavm.js" %lighten("red", 86) {
+Total Classes: 20
 }
 "net.sourceforge.plantuml.teavm.js" --> "java.io"
 "net.sourceforge.plantuml.teavm.js" --> "java.lang"
@@ -3430,6 +3431,7 @@ Total Classes: 19
 "net.sourceforge.plantuml.teavm.js" --> "net.sourceforge.plantuml.klimt.font"
 "net.sourceforge.plantuml.teavm.js" --> "net.sourceforge.plantuml.klimt.geom"
 "net.sourceforge.plantuml.teavm.js" --> "net.sourceforge.plantuml.klimt.shape"
+"net.sourceforge.plantuml.teavm.js" --> "net.sourceforge.plantuml.security"
 "net.sourceforge.plantuml.teavm.js" --> "net.sourceforge.plantuml.teavm.js.browser"
 "net.sourceforge.plantuml.teavm.js" --> "net.sourceforge.plantuml.url"
 "net.sourceforge.plantuml.teavm.js" --> "org.scilab.forge.jlatexmath"

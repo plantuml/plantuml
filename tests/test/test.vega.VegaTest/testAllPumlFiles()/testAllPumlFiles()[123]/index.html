@@ -24,7 +24,7 @@
 </ul>
 <div class="tab">
 <h2>Gradle Test Run :test</h2>
-<h1>python/metadata</h1>
+<h1>python/legacy</h1>
 <div class="tab-container">
 <ul class="tabLinks">
 <li>
@@ -43,7 +43,7 @@
 <tr>
 <td>
 <div class="infoBox">
-<div class="counter">11</div>
+<div class="counter">30</div>
 <p>tests</p>
 </div>
 </td>
@@ -61,7 +61,7 @@
 </td>
 <td>
 <div class="infoBox duration">
-<div class="counter">0.027s</div>
+<div class="counter">0.194s</div>
 <p>duration</p>
 </div>
 </td>
@@ -91,26 +91,44 @@
 </tr>
 </thead>
 <tr>
-<td class="success">T13.10-no-header-is-empty-dict.puml</td>
+<td class="success">T11.10-include-defines-python.puml</td>
 <td class="path">testAllPumlFiles()[123][10]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.002s</td>
+<td>0.006s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T13.11-values-are-str.puml</td>
+<td class="success">T11.11-include-defines-python2.puml</td>
 <td class="path">testAllPumlFiles()[123][11]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.003s</td>
+<td>0.002s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T13.01-basic.puml</td>
-<td class="path">testAllPumlFiles()[123][1]</td>
+<td class="success">T11.12-include-then-python.puml</td>
+<td class="path">testAllPumlFiles()[123][12]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.055s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.13-include-then-python2.puml</td>
+<td class="path">testAllPumlFiles()[123][13]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.054s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.14-legacy-if-beside-python.puml</td>
+<td class="path">testAllPumlFiles()[123][14]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -118,17 +136,89 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T13.02-block-text-keeps-indentation.puml</td>
-<td class="path">testAllPumlFiles()[123][2]</td>
+<td class="success">T11.15-legacy-while-without-colon.puml</td>
+<td class="path">testAllPumlFiles()[123][15]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.003s</td>
+<td>0.001s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T13.03-chart-pie-from-header.puml</td>
-<td class="path">testAllPumlFiles()[123][3]</td>
+<td class="success">T11.16-pragma-untouched.puml</td>
+<td class="path">testAllPumlFiles()[123][16]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.002s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.17-pragma-untouched2.puml</td>
+<td class="path">testAllPumlFiles()[123][17]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.18-preprocessor-output-not-reprocessed.puml</td>
+<td class="path">testAllPumlFiles()[123][18]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.19-procedure-called-with-bang.puml</td>
+<td class="path">testAllPumlFiles()[123][19]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.01-adaml-constant.puml</td>
+<td class="path">testAllPumlFiles()[123][1]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.021s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.20-python-and-legacy-variables-are-separate.puml</td>
+<td class="path">testAllPumlFiles()[123][20]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.21-question-equal-stays-legacy.puml</td>
+<td class="path">testAllPumlFiles()[123][21]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.22-return-inside-python-def.puml</td>
+<td class="path">testAllPumlFiles()[123][22]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.23-theme-untouched.puml</td>
+<td class="path">testAllPumlFiles()[123][23]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -136,8 +226,44 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T13.04-duplicate-key-is-an-error.puml</td>
-<td class="path">testAllPumlFiles()[123][4]</td>
+<td class="success">T11.24-theme-untouched2.puml</td>
+<td class="path">testAllPumlFiles()[123][24]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.004s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.25-let-without-python.puml</td>
+<td class="path">testAllPumlFiles()[123][25]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.26-let-question-equal.puml</td>
+<td class="path">testAllPumlFiles()[123][26]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.27-let-and-dollar-are-one-variable.puml</td>
+<td class="path">testAllPumlFiles()[123][27]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.28-let-beside-python.puml</td>
+<td class="path">testAllPumlFiles()[123][28]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -145,7 +271,52 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T13.05-get-with-default.puml</td>
+<td class="success">T11.29-let-alone-is-a-python-name.puml</td>
+<td class="path">testAllPumlFiles()[123][29]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.02-assignment-without-dollar-and-legacy-call.puml</td>
+<td class="path">testAllPumlFiles()[123][2]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.30-let-in-procedure.puml</td>
+<td class="path">testAllPumlFiles()[123][30]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.03-assignment-without-dollar-beside-python.puml</td>
+<td class="path">testAllPumlFiles()[123][3]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.003s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.04-assignment-without-dollar-stays-legacy.puml</td>
+<td class="path">testAllPumlFiles()[123][4]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.001s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.05-assignment-without-dollar-warning.puml</td>
 <td class="path">testAllPumlFiles()[123][5]</td>
 <td>1</td>
 <td>0</td>
@@ -154,17 +325,26 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T13.06-header-must-be-a-map.puml</td>
+<td class="success">T11.06-define-untouched.puml</td>
 <td class="path">testAllPumlFiles()[123][6]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.001s</td>
+<td>0.003s</td>
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T13.07-header-without-python-is-ignored.puml</td>
+<td class="success">T11.07-dollar-variable-stays-legacy.puml</td>
 <td class="path">testAllPumlFiles()[123][7]</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0.013s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">T11.08-emit-does-not-include.puml</td>
+<td class="path">testAllPumlFiles()[123][8]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
@@ -172,21 +352,12 @@
 <td class="success">100%</td>
 </tr>
 <tr>
-<td class="success">T13.08-keys-in-document-order.puml</td>
-<td class="path">testAllPumlFiles()[123][8]</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.003s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">T13.09-nested-map-and-list.puml</td>
+<td class="success">T11.09-function-beside-python-def.puml</td>
 <td class="path">testAllPumlFiles()[123][9]</td>
 <td>1</td>
 <td>0</td>
 <td>0</td>
-<td>0.003s</td>
+<td>0.002s</td>
 <td class="success">100%</td>
 </tr>
 </table>
@@ -202,7 +373,7 @@
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="https://www.gradle.org">Gradle 9.3.1</a> at Dec 30, 2026, 5:44:07 PM</p>
+<a href="https://www.gradle.org">Gradle 9.3.1</a> at Dec 30, 2026, 6:05:57 PM</p>
 </div>
 </div>
 </body>

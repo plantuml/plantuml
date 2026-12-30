@@ -154,14 +154,14 @@ import java.util.List;
 			}
 <span class="fc bfc" id="L155" title="All 2 branches covered.">			if (yamlLine.getType() == YamlLineType.PLAIN_ELEMENT_LIST)</span>
 <span class="fc" id="L156">				yamlBuilder.onListItemOnlyValue(yamlLine.getValue());</span>
-<span class="pc bpc" id="L157" title="1 of 2 branches missed.">			else if (yamlLine.getType() == YamlLineType.KEY_AND_VALUE)</span>
+<span class="fc bfc" id="L157" title="All 2 branches covered.">			else if (yamlLine.getType() == YamlLineType.KEY_AND_VALUE)</span>
 <span class="fc" id="L158">				yamlBuilder.onListItemKeyAndValue(yamlLine.getKey(), plainScalar(yamlLine, lines));</span>
-<span class="nc bnc" id="L159" title="All 2 branches missed.">			else if (yamlLine.getType() == YamlLineType.KEY_AND_BLOCK_STYLE)</span>
+<span class="pc bpc" id="L159" title="1 of 2 branches missed.">			else if (yamlLine.getType() == YamlLineType.KEY_AND_BLOCK_STYLE)</span>
 <span class="nc" id="L160">				yamlBuilder.onListItemKeyAndValue(yamlLine.getKey(), getBlockStyleString(yamlLine.getIndent(), lines));</span>
-<span class="nc bnc" id="L161" title="All 2 branches missed.">			else if (yamlLine.getType() == YamlLineType.KEY_AND_FOLDED_STYLE)</span>
+<span class="pc bpc" id="L161" title="1 of 2 branches missed.">			else if (yamlLine.getType() == YamlLineType.KEY_AND_FOLDED_STYLE)</span>
 <span class="nc" id="L162">				yamlBuilder.onListItemKeyAndValue(yamlLine.getKey(), fold(getBlockStyleString(yamlLine.getIndent(), lines)));</span>
-<span class="nc bnc" id="L163" title="All 2 branches missed.">			else if (yamlLine.getType() == YamlLineType.KEY_AND_FLOW_SEQUENCE)</span>
-<span class="nc" id="L164">				yamlBuilder.onListItemKeyAndFlowSequence(yamlLine.getKey(), yamlLine.getValues());</span>
+<span class="pc bpc" id="L163" title="1 of 2 branches missed.">			else if (yamlLine.getType() == YamlLineType.KEY_AND_FLOW_SEQUENCE)</span>
+<span class="fc" id="L164">				yamlBuilder.onListItemKeyAndFlowSequence(yamlLine.getKey(), yamlLine.getValues());</span>
 			else
 <span class="nc" id="L166">				throw new YamlSyntaxException(&quot;unsupported list item&quot;);</span>
 <span class="fc" id="L167">			return false;</span>

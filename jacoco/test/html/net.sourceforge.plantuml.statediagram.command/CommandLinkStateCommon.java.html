@@ -173,7 +173,7 @@ abstract class CommandLinkStateCommon extends SingleLineCommand2&lt;StateDiagram
 <span class="fc" id="L173">		String queue = arg.get(&quot;ARROW_BODY1&quot;, 0) + arg.get(&quot;ARROW_BODY2&quot;, 0);</span>
 <span class="fc" id="L174">		final Direction dir = getDirection(arg);</span>
 
-<span class="pc bpc" id="L176" title="1 of 4 branches missed.">		if (dir == Direction.LEFT || dir == Direction.RIGHT)</span>
+<span class="fc bfc" id="L176" title="All 4 branches covered.">		if (dir == Direction.LEFT || dir == Direction.RIGHT)</span>
 <span class="fc" id="L177">			queue = &quot;-&quot;;</span>
 
 <span class="fc" id="L179">		final int length = queue.length();</span>
@@ -199,7 +199,7 @@ abstract class CommandLinkStateCommon extends SingleLineCommand2&lt;StateDiagram
 <span class="pc bpc" id="L199" title="1 of 2 branches missed.">			final LinkArg linkArg = LinkArg.build(label, length, diagram.getSkinParam().classAttributeIconSize() &gt; 0);</span>
 <span class="fc" id="L200">			Link link = new Link(location, diagram, diagram.getSkinParam().getCurrentStyleBuilder(), cl1, cl2, linkType,</span>
 					linkArg);
-<span class="pc bpc" id="L202" title="1 of 4 branches missed.">			if (dir == Direction.LEFT || dir == Direction.UP)</span>
+<span class="fc bfc" id="L202" title="All 4 branches covered.">			if (dir == Direction.LEFT || dir == Direction.UP)</span>
 <span class="fc" id="L203">				link = link.getInv();</span>
 
 <span class="fc" id="L205">			link.applyStyle(arg.getLazzy(&quot;ARROW_STYLE&quot;, 0));</span>
@@ -271,21 +271,27 @@ abstract class CommandLinkStateCommon extends SingleLineCommand2&lt;StateDiagram
 <span class="fc bfc" id="L271" title="All 2 branches covered.">		if (quark.getData() != null)</span>
 <span class="fc" id="L272">			return quark.getData();</span>
 
-<span class="pc bpc" id="L274" title="1 of 2 branches missed.">		if (quark.getParent().getData() == null)</span>
-<span class="nc" id="L275">			return null;</span>
+<span class="fc bfc" id="L274" title="All 2 branches covered.">		if (quark.getParent().getData() == null) {</span>
+			// A top-level transition can declare A.x implicitly, just like &quot;state A.x&quot;.
+			// Inside a composite, keep rejecting unresolved relative references (#2455).
+<span class="fc bfc" id="L277" title="All 2 branches covered.">			if (diagram.getCurrentGroup().isRoot() == false)</span>
+<span class="fc" id="L278">				return null;</span>
 
-<span class="fc" id="L277">		return diagram.reallyCreateLeaf(location, quark, Display.getWithNewlines(diagram.getPragma(), quark.getName()),</span>
+<span class="fc" id="L280">			diagram.ensureParentState(location, quark);</span>
+		}
+
+<span class="fc" id="L283">		return diagram.reallyCreateLeaf(location, quark, Display.getWithNewlines(diagram.getPragma(), quark.getName()),</span>
 				LeafType.STATE, null);
 	}
 
 	private String removeEquals(String code) {
-<span class="nc bnc" id="L282" title="All 2 branches missed.">		while (code.startsWith(&quot;=&quot;))</span>
-<span class="nc" id="L283">			code = code.substring(1);</span>
+<span class="nc bnc" id="L288" title="All 2 branches missed.">		while (code.startsWith(&quot;=&quot;))</span>
+<span class="nc" id="L289">			code = code.substring(1);</span>
 
-<span class="nc bnc" id="L285" title="All 2 branches missed.">		while (code.endsWith(&quot;=&quot;))</span>
-<span class="nc" id="L286">			code = code.substring(0, code.length() - 1);</span>
+<span class="nc bnc" id="L291" title="All 2 branches missed.">		while (code.endsWith(&quot;=&quot;))</span>
+<span class="nc" id="L292">			code = code.substring(0, code.length() - 1);</span>
 
-<span class="nc" id="L288">		return code;</span>
+<span class="nc" id="L294">		return code;</span>
 	}
 
 	private boolean shouldUseNodeStyle(StateDiagram diagram, RegexResult arg) {
@@ -294,103 +300,104 @@ abstract class CommandLinkStateCommon extends SingleLineCommand2&lt;StateDiagram
 		// This must be checked with an exact token match: a naive
 		// arrowStyle.contains(&quot;node&quot;) would (wrongly) also match inside
 		// &quot;nonode&quot; itself and turn node style back on.
-<span class="fc" id="L297">		final String arrowStyle = arg.getLazzy(&quot;ARROW_STYLE&quot;, 0);</span>
-<span class="fc bfc" id="L298" title="All 2 branches covered.">		if (containsStyleKeyword(arrowStyle, &quot;nonode&quot;))</span>
-<span class="fc" id="L299">			return false;</span>
+<span class="fc" id="L303">		final String arrowStyle = arg.getLazzy(&quot;ARROW_STYLE&quot;, 0);</span>
+<span class="fc bfc" id="L304" title="All 2 branches covered.">		if (containsStyleKeyword(arrowStyle, &quot;nonode&quot;))</span>
+<span class="fc" id="L305">			return false;</span>
 
 		// The &quot;node&quot; keyword in the arrow style is a per-transition override
-<span class="pc bpc" id="L302" title="1 of 2 branches missed.">		if (containsStyleKeyword(arrowStyle, &quot;node&quot;))</span>
-<span class="nc" id="L303">			return true;</span>
+<span class="fc bfc" id="L308" title="All 2 branches covered.">		if (containsStyleKeyword(arrowStyle, &quot;node&quot;))</span>
+<span class="fc" id="L309">			return true;</span>
 
 		// Fall back to global skinparam setting
-<span class="fc" id="L306">		final String globalSetting = diagram.getSkinParam().getValue(&quot;statediagramedgelabelstyle&quot;);</span>
-<span class="pc bpc" id="L307" title="1 of 4 branches missed.">		if (globalSetting != null &amp;&amp; globalSetting.equalsIgnoreCase(&quot;node&quot;))</span>
-<span class="fc" id="L308">			return true;</span>
+<span class="fc" id="L312">		final String globalSetting = diagram.getSkinParam().getValue(&quot;statediagramedgelabelstyle&quot;);</span>
+<span class="pc bpc" id="L313" title="1 of 4 branches missed.">		if (globalSetting != null &amp;&amp; globalSetting.equalsIgnoreCase(&quot;node&quot;))</span>
+<span class="fc" id="L314">			return true;</span>
 
 		// Default to normal (original behavior)
-<span class="fc" id="L311">		return false;</span>
+<span class="fc" id="L317">		return false;</span>
 	}
 
 	private static boolean containsStyleKeyword(String arrowStyle, String keyword) {
-<span class="fc bfc" id="L315" title="All 2 branches covered.">		if (arrowStyle == null)</span>
-<span class="fc" id="L316">			return false;</span>
+<span class="fc bfc" id="L321" title="All 2 branches covered.">		if (arrowStyle == null)</span>
+<span class="fc" id="L322">			return false;</span>
 
-<span class="pc bpc" id="L318" title="1 of 2 branches missed.">		for (String part : arrowStyle.split(&quot;[,;]&quot;))</span>
-<span class="pc bpc" id="L319" title="1 of 2 branches missed.">			if (part.trim().equalsIgnoreCase(keyword))</span>
-<span class="fc" id="L320">				return true;</span>
+<span class="fc bfc" id="L324" title="All 2 branches covered.">		for (String part : arrowStyle.split(&quot;[,;]&quot;))</span>
+<span class="fc bfc" id="L325" title="All 2 branches covered.">			if (part.trim().equalsIgnoreCase(keyword))</span>
+<span class="fc" id="L326">				return true;</span>
 
-<span class="nc" id="L322">		return false;</span>
+<span class="fc" id="L328">		return false;</span>
 	}
 
 	private CommandExecutionResult createTransitionWithIntermediateNode(StateDiagram diagram, LineLocation location,
 			Entity source, Entity target, Display label, LinkType linkType, int length, Direction dir,
 					RegexResult arg) {
 
-		// Generate unique ID for the transition node
-<span class="fc" id="L330">		final String transitionNodeId = generateTransitionNodeId(source, target, label);</span>
-
 		// Create the intermediate transition node
-<span class="fc" id="L333">		final Quark&lt;Entity&gt; transitionQuark = diagram.quarkInContext(true, diagram.cleanId(transitionNodeId));</span>
-<span class="fc" id="L334">		final Entity transitionNode = diagram.reallyCreateLeaf(location, transitionQuark, label,</span>
+<span class="fc" id="L336">		final Quark&lt;Entity&gt; transitionQuark = getFreeTransitionQuark(diagram, source, target, label);</span>
+<span class="fc" id="L337">		final Entity transitionNode = diagram.reallyCreateLeaf(location, transitionQuark, label,</span>
 				LeafType.STATE_TRANSITION_LABEL, null);
 
 		// Set transition node stereotype to make it visually distinct
-<span class="fc" id="L338">		transitionNode.setStereotype(Stereotype.build(&quot;&lt;&lt;transition&gt;&gt;&quot;));</span>
+<span class="fc" id="L341">		transitionNode.setStereotype(Stereotype.build(&quot;&lt;&lt;transition&gt;&gt;&quot;));</span>
 
 		// STEP 1: Create first link: source -&gt; transition node (no arrow decoration on
 		// intermediate link)
 		// Use length=2 to get minlen=1, which places transition node at rank(source)+1
-<span class="fc" id="L343">		final LinkType firstLinkType = new LinkType(LinkDecor.NONE, LinkDecor.NONE);</span>
-<span class="fc" id="L344">		final LinkArg firstLinkArg = LinkArg.build(Display.NULL, 2,</span>
-<span class="pc bpc" id="L345" title="1 of 2 branches missed.">				diagram.getSkinParam().classAttributeIconSize() &gt; 0);</span>
-<span class="fc" id="L346">		Link firstLink = new Link(location, diagram, diagram.getSkinParam().getCurrentStyleBuilder(), source,</span>
+<span class="fc" id="L346">		final LinkType firstLinkType = new LinkType(LinkDecor.NONE, LinkDecor.NONE);</span>
+<span class="fc" id="L347">		final LinkArg firstLinkArg = LinkArg.build(Display.NULL, 2,</span>
+<span class="pc bpc" id="L348" title="1 of 2 branches missed.">				diagram.getSkinParam().classAttributeIconSize() &gt; 0);</span>
+<span class="fc" id="L349">		Link firstLink = new Link(location, diagram, diagram.getSkinParam().getCurrentStyleBuilder(), source,</span>
 				transitionNode, firstLinkType, firstLinkArg);
 		// High weight to control horizontal positioning - keeps this edge straight
-<span class="fc" id="L349">		firstLink.setWeight(10.0);</span>
+<span class="fc" id="L352">		firstLink.setWeight(10.0);</span>
 
 		// STEP 2: Create second link: transition node -&gt; target (with original arrow
 		// decoration)
 		// Use length=2 to get minlen=1, placing target at rank(transition)+1 =
 		// rank(source)+2
-<span class="fc" id="L355">		final LinkArg secondLinkArg = LinkArg.build(Display.NULL, 2,</span>
-<span class="pc bpc" id="L356" title="1 of 2 branches missed.">				diagram.getSkinParam().classAttributeIconSize() &gt; 0);</span>
-<span class="fc" id="L357">		Link secondLink = new Link(location, diagram, diagram.getSkinParam().getCurrentStyleBuilder(), transitionNode,</span>
+<span class="fc" id="L358">		final LinkArg secondLinkArg = LinkArg.build(Display.NULL, 2,</span>
+<span class="pc bpc" id="L359" title="1 of 2 branches missed.">				diagram.getSkinParam().classAttributeIconSize() &gt; 0);</span>
+<span class="fc" id="L360">		Link secondLink = new Link(location, diagram, diagram.getSkinParam().getCurrentStyleBuilder(), transitionNode,</span>
 				target, linkType, secondLinkArg);
 		// High weight to control horizontal positioning - keeps this edge straight
-<span class="fc" id="L360">		secondLink.setWeight(10.0);</span>
+<span class="fc" id="L363">		secondLink.setWeight(10.0);</span>
 
 		// Handle direction for visible links
-<span class="pc bpc" id="L363" title="2 of 4 branches missed.">		if (dir == Direction.LEFT || dir == Direction.UP) {</span>
-<span class="nc" id="L364">			firstLink = firstLink.getInv();</span>
-<span class="nc" id="L365">			secondLink = secondLink.getInv();</span>
+<span class="pc bpc" id="L366" title="2 of 4 branches missed.">		if (dir == Direction.LEFT || dir == Direction.UP) {</span>
+<span class="nc" id="L367">			firstLink = firstLink.getInv();</span>
+<span class="nc" id="L368">			secondLink = secondLink.getInv();</span>
 		}
 
 		// Apply styles (but filter out &quot;node&quot; keyword to avoid issues)
-<span class="fc" id="L369">		final String arrowStyle = arg.getLazzy(&quot;ARROW_STYLE&quot;, 0);</span>
-<span class="pc bpc" id="L370" title="1 of 2 branches missed.">		if (arrowStyle != null) {</span>
+<span class="fc" id="L372">		final String arrowStyle = arg.getLazzy(&quot;ARROW_STYLE&quot;, 0);</span>
+<span class="fc bfc" id="L373" title="All 2 branches covered.">		if (arrowStyle != null) {</span>
 			// Remove &quot;node&quot; from the style string since it's not a visual style
-<span class="nc" id="L372">			final String filteredStyle = arrowStyle.replaceAll(&quot;(?i),?node,?&quot;, &quot;&quot;).replaceAll(&quot;,,&quot;, &quot;,&quot;)</span>
-<span class="nc" id="L373">					.replaceAll(&quot;^,|,$&quot;, &quot;&quot;);</span>
-<span class="nc bnc" id="L374" title="All 2 branches missed.">			if (!filteredStyle.isEmpty()) {</span>
-<span class="nc" id="L375">				firstLink.applyStyle(filteredStyle);</span>
-<span class="nc" id="L376">				secondLink.applyStyle(filteredStyle);</span>
+<span class="fc" id="L375">			final String filteredStyle = arrowStyle.replaceAll(&quot;(?i),?node,?&quot;, &quot;&quot;).replaceAll(&quot;,,&quot;, &quot;,&quot;)</span>
+<span class="fc" id="L376">					.replaceAll(&quot;^,|,$&quot;, &quot;&quot;);</span>
+<span class="pc bpc" id="L377" title="1 of 2 branches missed.">			if (!filteredStyle.isEmpty()) {</span>
+<span class="nc" id="L378">				firstLink.applyStyle(filteredStyle);</span>
+<span class="nc" id="L379">				secondLink.applyStyle(filteredStyle);</span>
 			}
 		}
 
 		// Add visible links to the diagram - high weight keeps them straight/aligned
-<span class="fc" id="L381">		diagram.addLink(firstLink);</span>
-<span class="fc" id="L382">		diagram.addLink(secondLink);</span>
+<span class="fc" id="L384">		diagram.addLink(firstLink);</span>
+<span class="fc" id="L385">		diagram.addLink(secondLink);</span>
 
-<span class="fc" id="L384">		return CommandExecutionResult.ok();</span>
+<span class="fc" id="L387">		return CommandExecutionResult.ok();</span>
 	}
 
-	private String generateTransitionNodeId(Entity source, Entity target, Display label) {
-		// Generate a unique ID for the transition node based on source, target, and
-		// label
-<span class="fc" id="L390">		final String sourceId = source.getName();</span>
-<span class="fc" id="L391">		final String targetId = target.getName();</span>
-<span class="fc" id="L392">		final String labelText = label.toString().replaceAll(&quot;[^a-zA-Z0-9_]&quot;, &quot;_&quot;);</span>
-<span class="fc" id="L393">		return &quot;transition_&quot; + sourceId + &quot;_&quot; + targetId + &quot;_&quot; + labelText + &quot;_&quot; + System.currentTimeMillis();</span>
+	// The name is based on source, target and label, followed by the first number
+	// that is still free: several transitions may share the same three. It ends up
+	// in some outputs (SCXML ids), so it must be the same from one run to another.
+	private Quark&lt;Entity&gt; getFreeTransitionQuark(StateDiagram diagram, Entity source, Entity target, Display label) {
+<span class="fc" id="L394">		final String labelText = label.toString().replaceAll(&quot;[^a-zA-Z0-9_]&quot;, &quot;_&quot;);</span>
+<span class="fc" id="L395">		final String prefix = &quot;transition_&quot; + source.getName() + &quot;_&quot; + target.getName() + &quot;_&quot; + labelText + &quot;_&quot;;</span>
+<span class="fc" id="L396">		for (int i = 1;; i++) {</span>
+<span class="fc" id="L397">			final Quark&lt;Entity&gt; quark = diagram.quarkInContext(true, diagram.cleanId(prefix + i));</span>
+<span class="fc bfc" id="L398" title="All 2 branches covered.">			if (quark.getData() == null)</span>
+<span class="fc" id="L399">				return quark;</span>
+		}
 	}
 
 }

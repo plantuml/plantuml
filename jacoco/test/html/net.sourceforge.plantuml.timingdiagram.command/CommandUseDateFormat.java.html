@@ -79,8 +79,8 @@ public class CommandUseDateFormat extends SingleLineCommand2&lt;TimingDiagram&gt
 
 	@Override
 	final protected CommandExecutionResult executeArg(TimingDiagram diagram, LineLocation location, RegexResult arg, ParserPass currentPass) {
-<span class="nc" id="L82">		final String format = arg.get(&quot;FORMAT&quot;, 0);</span>
-<span class="nc" id="L83">		return diagram.useDateFormat(format);</span>
+<span class="fc" id="L82">		final String format = arg.get(&quot;FORMAT&quot;, 0);</span>
+<span class="fc" id="L83">		return diagram.useDateFormat(format);</span>
 	}
 
 	@Override

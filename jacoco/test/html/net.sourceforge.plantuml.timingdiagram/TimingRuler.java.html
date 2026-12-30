@@ -293,8 +293,8 @@ public class TimingRuler {
 	public void addTime(TimeTick time) {
 <span class="fc" id="L294">		this.highestCommonFactorInternal = -1;</span>
 <span class="fc" id="L295">		times.add(time);</span>
-<span class="pc bpc" id="L296" title="1 of 2 branches missed.">		if (time.getFormat() != TimingFormat.DECIMAL)</span>
-<span class="nc" id="L297">			this.format = time.getFormat();</span>
+<span class="fc bfc" id="L296" title="All 2 branches covered.">		if (time.getFormat() != TimingFormat.DECIMAL)</span>
+<span class="fc" id="L297">			this.format = time.getFormat();</span>
 
 <span class="fc" id="L299">	}</span>
 

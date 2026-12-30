@@ -63,11 +63,11 @@ public class Plasma&lt;DATA&gt; {
 	protected void register(Quark&lt;DATA&gt; quark) {
 <span class="fc" id="L64">		quarks.add(quark);</span>
 <span class="fc" id="L65">		PEntry&lt;DATA&gt; ent = stats.get(quark.getName());</span>
-<span class="pc bpc" id="L66" title="1 of 2 branches missed.">		if (ent == null) {</span>
+<span class="fc bfc" id="L66" title="All 2 branches covered.">		if (ent == null) {</span>
 <span class="fc" id="L67">			ent = new PEntry&lt;DATA&gt;(quark);</span>
 <span class="fc" id="L68">			stats.put(quark.getName(), ent);</span>
 		} else {
-<span class="nc" id="L70">			ent.counter++;</span>
+<span class="fc" id="L70">			ent.counter++;</span>
 		}
 <span class="fc" id="L72">	}</span>
 
