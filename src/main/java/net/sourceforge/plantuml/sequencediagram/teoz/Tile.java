@@ -96,6 +96,14 @@ public interface Tile extends AsciiBlock {
 
 	public double getContactPointRelative();
 
+	// The lowest drawn Y of the contact line: for a slanted message the
+	// receiving end sits below the base contact point, so anything that has to
+	// clear the whole arrow (a duration between two messages) must anchor there
+	// https://github.com/plantuml/plantuml/issues/2361
+	public default double getContactPointLowestRelative() {
+		return getContactPointRelative();
+	}
+
 	public double getZZZ();
 
 	public boolean matchAnchor(String anchor);
