@@ -49,4 +49,5 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 |  | `T04.06` | `T04.06-node-style-transition-label-orphaned-by-remove.puml` | Regression case for Node Style Transition Label Orphaned By Remove. | SVG | — |
 |  | `T04.07` | `T04.07-node-style-transition-label-remove-then-restore.puml` | Regression case for Node Style Transition Label Remove Then Restore. | SVG | — |
 |  | `T04.08` | `T04.08-node-style-transition-label.puml` | Regression case for Node Style Transition Label. | SVG | — |
+|  | `T04.09` | `T04.09-node-style-transition-label-stable-ids.puml` | The transition nodes keep the same ids from one run to another, and identical transitions get distinct ones. | SCXML | — |
 | T05 — Simple | `T05.01` | `T05.01-simple-states.puml` | Regression case for Simple States. | SVG | — |

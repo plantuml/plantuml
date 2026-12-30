@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0">
+    <state id="A">
+        <transition target="transition_A_B__go__1"/>
+        <transition target="transition_A_B__go__2"/>
+    </state>
+    <state id="B"/>
+    <state id="transition_A_B__go__1" stereotype="transition">
+        <transition target="B"/>
+    </state>
+    <state id="transition_A_B__go__2" stereotype="transition">
+        <transition target="B"/>
+    </state>
+    <state id="P">
+        <state id="X">
+            <transition target="transition_X_Y__run__1"/>
+        </state>
+        <state id="Y"/>
+        <state id="transition_X_Y__run__1" stereotype="transition">
+            <transition target="Y"/>
+        </state>
+    </state>
+</scxml>
