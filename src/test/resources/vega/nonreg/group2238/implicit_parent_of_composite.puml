@@ -1,0 +1,10 @@
+---
+output: scxml
+expected-description: (2 entities)
+---
+@startuml
+[*] --> z
+state A.x {
+  state z
+}
+@enduml

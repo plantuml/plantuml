@@ -43,6 +43,7 @@ import net.sourceforge.plantuml.annotation.Explain;
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
+import net.sourceforge.plantuml.gantt.Failable;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.plasma.Quark;
 import net.sourceforge.plantuml.regex.FirstTokens;
@@ -98,14 +99,22 @@ public class CommandAddField extends SingleLineCommand2<StateDiagram> {
 		final String codeString = arg.getLazzy("CODE", 0);
 
 		final Quark<Entity> quark;
-		if (diagram.getCurrentGroup().getName().equals(codeString))
+		if (diagram.getCurrentGroup().getName().equals(codeString)) {
 			quark = diagram.getCurrentGroup().getQuark();
-		else
-			quark = diagram.quarkInContext(true, diagram.cleanId(codeString));
+		} else {
+			final Failable<Quark<Entity>> safe = diagram.quarkInContextSafe(true, diagram.cleanId(codeString));
+			if (safe.isFail())
+				return CommandExecutionResult.error("The state " + codeString + " cannot be used here.");
+
+			quark = safe.get();
+		}
 
 		Entity entity = quark.getData();
 		if (entity == null)
 			entity = diagram.reallyCreateLeaf(location, quark, Display.getWithNewlines(quark), LeafType.STATE, null);
+
+		if (diagram.ensureParentState(location, quark) == false)
+			return CommandExecutionResult.error("The state " + codeString + " cannot be used here.");
 
 		final String field = arg.get("FIELD", 0);
 

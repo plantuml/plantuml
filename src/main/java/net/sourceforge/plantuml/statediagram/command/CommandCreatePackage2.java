@@ -45,6 +45,7 @@ import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.decoration.symbol.USymbols;
+import net.sourceforge.plantuml.gantt.Failable;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
 import net.sourceforge.plantuml.klimt.color.Colors;
@@ -157,7 +158,11 @@ public class CommandCreatePackage2 extends SingleLineCommand2<StateDiagram> {
 			ParserPass currentPass) {
 
 		final String idShort = getNotNull(arg, "CODE1", "CODE2");
-		final Quark<Entity> quark = diagram.quarkInContext(true, diagram.cleanId(idShort));
+		final Failable<Quark<Entity>> safe = diagram.quarkInContextSafe(true, diagram.cleanId(idShort));
+		if (safe.isFail() || diagram.ensureParentState(location, safe.get()) == false)
+			return CommandExecutionResult.error("The state " + idShort + " cannot be used here.");
+
+		final Quark<Entity> quark = safe.get();
 		String display = getNotNull(arg, "DISPLAY1", "DISPLAY2");
 		if (display == null)
 			display = quark.getName();

@@ -1,0 +1,10 @@
+---
+output: svg
+expected-description: (3 entities)
+---
+@startuml
+state A
+[*] --> A
+A --> B
+A.x --> B
+@enduml

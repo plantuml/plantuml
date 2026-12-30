@@ -47,6 +47,7 @@ import net.sourceforge.plantuml.classdiagram.AbstractEntityDiagram;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.core.DiagramType;
 import net.sourceforge.plantuml.core.UmlSource;
+import net.sourceforge.plantuml.gantt.Failable;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.plasma.Quark;
 import net.sourceforge.plantuml.preproc.PreprocessingArtifact;
@@ -143,7 +144,11 @@ public class StateDiagram extends AbstractEntityDiagram {
 	}
 
 	public Entity getHistorical(LineLocation location, String idShort) {
-		final Quark<Entity> quark = quarkInContext(true, cleanId(idShort));
+		final Failable<Quark<Entity>> safe = quarkInContextSafe(true, cleanId(idShort));
+		if (safe.isFail() || ensureParentState(location, safe.get()) == false)
+			return null;
+
+		final Quark<Entity> quark = safe.get();
 		gotoGroup(location, quark, Display.getWithNewlines(quark), GroupType.STATE);
 		final Entity g = getCurrentGroup();
 		final String tmp = "*historical*" + g.getName();
@@ -178,7 +183,11 @@ public class StateDiagram extends AbstractEntityDiagram {
 	}
 
 	public Entity getDeepHistory(LineLocation location, String idShort) {
-		final Quark<Entity> quark = quarkInContext(true, cleanId(idShort));
+		final Failable<Quark<Entity>> safe = quarkInContextSafe(true, cleanId(idShort));
+		if (safe.isFail() || ensureParentState(location, safe.get()) == false)
+			return null;
+
+		final Quark<Entity> quark = safe.get();
 
 		gotoGroup(location, quark, Display.getWithNewlines(quark), GroupType.STATE);
 		final Entity g = getCurrentGroup();
@@ -268,18 +277,47 @@ public class StateDiagram extends AbstractEntityDiagram {
 
 	}
 
-	public void ensureParentState(LineLocation location, Quark<Entity> current) {
-		while (current != null) {
-			final Quark<Entity> parent = current.getParent();
+	@Override
+	protected boolean canBecomeGroup(Entity leaf) {
+		return leaf.getLeafType() == LeafType.STATE;
+	}
 
-			if (parent == null || parent.getData() != null)
-				return;
-
+	/**
+	 * Creates the missing parents of a state, and turns a simple parent state into a
+	 * composite one.
+	 *
+	 * @return {@code false} if the closest existing parent cannot hold a state (a
+	 *         choice or a fork, for instance)
+	 */
+	public boolean ensureParentState(LineLocation location, Quark<Entity> current) {
+		Quark<Entity> parent = current.getParent();
+		while (parent != null && parent.getData() == null) {
 			final Entity parentGroup = this.createGroup(location, parent, GroupType.STATE);
 			parentGroup.setDisplay(Display.getWithNewlines(parent));
 
-			current = parent;
+			parent = parent.getParent();
 		}
+
+		if (parent == null || parent.getData().isGroup())
+			return true;
+
+		if (canBecomeGroup(parent.getData()) == false)
+			return false;
+
+		parent.getData().muteToGroupType(GroupType.STATE);
+		return true;
+	}
+
+	/**
+	 * Tells whether the current group is the diagram itself, or one of its concurrent
+	 * regions.
+	 */
+	public boolean isTopLevel() {
+		final Entity current = getCurrentGroup();
+		if (current.isRoot())
+			return true;
+
+		return current.getGroupType() == GroupType.CONCURRENT_STATE && current.getParentContainer().isRoot();
 	}
 
 }

@@ -280,13 +280,20 @@ public abstract class CucaDiagram extends TitledDiagram implements GroupHierarch
 
 		final boolean firstPackageDoesExist = first != null;
 
-		if (firstPackageDoesExist && first.getData() != null && first.getData().isGroup() == false)
+		if (firstPackageDoesExist && first.getData() != null && first.getData().isGroup() == false
+				&& canBecomeGroup(first.getData()) == false)
 			return Failable.error("Not a package: " + full.substring(0, x));
 
 		if (firstPackageDoesExist)
 			return Failable.ok(this.root.child(full));
 		return Failable.ok(currentQuark.child(full));
 
+	}
+
+	// Tells whether a leaf may still be turned into a group when one of its children
+	// is referenced.
+	protected boolean canBecomeGroup(Entity leaf) {
+		return false;
 	}
 
 	private boolean badName(String separator, String full) {

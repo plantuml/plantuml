@@ -47,6 +47,7 @@ import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
 import net.sourceforge.plantuml.decoration.LinkDecor;
 import net.sourceforge.plantuml.decoration.LinkType;
+import net.sourceforge.plantuml.gantt.Failable;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.plasma.Quark;
 import net.sourceforge.plantuml.regex.IRegex;
@@ -264,21 +265,24 @@ abstract class CommandLinkStateCommon extends SingleLineCommand2<StateDiagram> {
 		if (diagram.getCurrentGroup().getName().equals(code))
 			return diagram.getCurrentGroup();
 
-		final Quark<Entity> quark = diagram.quarkInContext(true, diagram.cleanId(code));
+		final Failable<Quark<Entity>> safe = diagram.quarkInContextSafe(true, diagram.cleanId(code));
+		if (safe.isFail())
+			return null;
+
+		final Quark<Entity> quark = safe.get();
 		if (diagram.checkConcurrentStateOk(quark) == false)
 			return null;
 
 		if (quark.getData() != null)
 			return quark.getData();
 
-		if (quark.getParent().getData() == null) {
-			// A top-level transition can declare A.x implicitly, just like "state A.x".
-			// Inside a composite, keep rejecting unresolved relative references (#2455).
-			if (diagram.getCurrentGroup().isRoot() == false)
-				return null;
+		// A top-level transition can declare A.x implicitly, just like "state A.x".
+		// Inside a composite, keep rejecting unresolved relative references (#2455).
+		if (quark.getParent().getData() == null && diagram.isTopLevel() == false)
+			return null;
 
-			diagram.ensureParentState(location, quark);
-		}
+		if (diagram.ensureParentState(location, quark) == false)
+			return null;
 
 		return diagram.reallyCreateLeaf(location, quark, Display.getWithNewlines(diagram.getPragma(), quark.getName()),
 				LeafType.STATE, null);

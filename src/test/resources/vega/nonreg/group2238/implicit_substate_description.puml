@@ -1,0 +1,9 @@
+---
+output: scxml
+expected-description: (3 entities)
+---
+@startuml
+[*] --> A.x
+A.x : hello
+A.x --> B
+@enduml

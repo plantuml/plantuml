@@ -46,6 +46,7 @@ import net.sourceforge.plantuml.classdiagram.command.CommandCreateClassMultiline
 import net.sourceforge.plantuml.command.CommandExecutionResult;
 import net.sourceforge.plantuml.command.ParserPass;
 import net.sourceforge.plantuml.command.SingleLineCommand2;
+import net.sourceforge.plantuml.gantt.Failable;
 import net.sourceforge.plantuml.klimt.color.ColorParser;
 import net.sourceforge.plantuml.klimt.color.ColorType;
 import net.sourceforge.plantuml.klimt.color.Colors;
@@ -179,7 +180,11 @@ public class CommandCreateState extends SingleLineCommand2<StateDiagram> {
 			ParserPass currentPass) {
 		final String idShort = arg.getLazzy("CODE", 0);
 
-		final Quark<Entity> quark = diagram.quarkInContext(true, diagram.cleanId(idShort));
+		final Failable<Quark<Entity>> safe = diagram.quarkInContextSafe(true, diagram.cleanId(idShort));
+		if (safe.isFail())
+			return CommandExecutionResult.error("The state " + idShort + " cannot be used here.");
+
+		final Quark<Entity> quark = safe.get();
 
 		String display = arg.getLazzy("DISPLAY", 0);
 		if (display == null)
@@ -200,7 +205,8 @@ public class CommandCreateState extends SingleLineCommand2<StateDiagram> {
 		else
 			diagram.setLastEntity(ent);
 
-		diagram.ensureParentState(location, quark);
+		if (diagram.ensureParentState(location, quark) == false)
+			return CommandExecutionResult.error("The state " + idShort + " cannot be used here.");
 
 		if (currentPass == ParserPass.ONE) {
 
