@@ -70,7 +70,7 @@ workflows:
         - 'actions/setup-java@v6.3.0'
         - 'actions/upload-artifact@v7.0.2'
     '.github/workflows/trigger-plantuml-eclipse-release.yml':
-        - 'peter-evans/repository-dispatch@v4.0.1'
+        - 'peter-evans/repository-dispatch@v4.0.2'
     '.github/workflows/vega-engines.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-java@v6.3.0'
@@ -186,8 +186,8 @@ dependencies:
         commit: 'sha1-05dff7ca07116e5707cfb3a3cd4af7bb5e43524c'
         owner_id: 18365890
         repo_id: 261068159
-    'peter-evans/repository-dispatch@v4.0.1':
-        ref: 'v4.0.1'
-        commit: 'sha1-28959ce8df70de7be546dd1250a005dd32156697'
+    'peter-evans/repository-dispatch@v4.0.2':
+        ref: 'v4.0.2'
+        commit: 'sha1-3f40440ec41d4ddbb8d5547227de8c83cd0ca85d'
         owner_id: 18365890
         repo_id: 220359305
