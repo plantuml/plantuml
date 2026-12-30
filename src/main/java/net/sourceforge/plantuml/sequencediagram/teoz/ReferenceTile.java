@@ -35,6 +35,11 @@
  */
 package net.sourceforge.plantuml.sequencediagram.teoz;
 
+import net.sourceforge.plantuml.asciiverse.ADimension2D;
+import net.sourceforge.plantuml.asciiverse.AGroupFrame;
+import net.sourceforge.plantuml.asciiverse.ANote;
+import net.sourceforge.plantuml.asciiverse.AsciiBlock;
+import net.sourceforge.plantuml.asciiverse.InfinitePlan;
 import net.sourceforge.plantuml.klimt.UTranslate;
 import net.sourceforge.plantuml.klimt.creole.Display;
 import net.sourceforge.plantuml.klimt.drawing.UGraphic;
@@ -62,6 +67,8 @@ public class ReferenceTile extends AbstractTile implements Tile {
 
 	private Component noteLeft;
 	private Component noteRight;
+	private AsciiBlock asciiNoteLeft;
+	private AsciiBlock asciiNoteRight;
 
 	public Event getEvent() {
 		return reference;
@@ -78,11 +85,14 @@ public class ReferenceTile extends AbstractTile implements Tile {
 			final Component note = tileArguments.getSkin().createComponentNote(noteOnMessage.getUsedStyles(),
 					noteOnMessage.getNoteStyle().getNoteComponentType(), skinParam2, noteOnMessage.getDisplay(),
 					noteOnMessage.getColors());
-			if (noteOnMessage.getPosition() == NotePosition.RIGHT)
+			final AsciiBlock asciiNote = noteOnMessage.getDisplay().marginLR(1, 3);
+			if (noteOnMessage.getPosition() == NotePosition.RIGHT) {
 				noteRight = note;
-			else
+				asciiNoteRight = asciiNote;
+			} else {
 				noteLeft = note;
-
+				asciiNoteLeft = asciiNote;
+			}
 		}
 	}
 
@@ -177,6 +187,110 @@ public class ReferenceTile extends AbstractTile implements Tile {
 			return this.last.addFixed(wn);
 		}
 		return this.last;
+	}
+
+	// ===================== ASCII =====================
+	//
+	// ASCII counterpart of init()/drawU(): a frame with a "ref" tab, from the
+	// leftmost to the rightmost participant, hiding the lifelines behind it.
+
+	private static final String ASCII_TITLE = "ref";
+
+	// By position: "ref over B, A" names its participants in reverse order
+	private LivingSpace asciiSpace(boolean rightmost) {
+		LivingSpace result = null;
+		double resultPos = 0;
+		for (Participant p : reference.getParticipant()) {
+			final LivingSpace ls = tileArguments.getLivingSpace(p);
+			final double pos = ls.getAsciiPosB().getCurrentValue();
+			if (result == null || (rightmost ? pos > resultPos : pos < resultPos)) {
+				result = ls;
+				resultPos = pos;
+			}
+		}
+		return result;
+	}
+
+	// Room for the text (a border and a space on each side) and for the tab
+	private int asciiMinWidth() {
+		return Math.max(reference.getStrings().asciiDimension().getWidth() + 4, ASCII_TITLE.length() + 6);
+	}
+
+	// How far the frame reaches past the box of a single participant, whose
+	// width is fixed: the next participant has to move away instead
+	private int asciiOverflow() {
+		final LivingSpace right = asciiSpace(true);
+		if (right != asciiSpace(false))
+			return 0;
+
+		return Math.max(0, asciiMinWidth() - right.getParticipant().asciiDimension().getWidth());
+	}
+
+	@Override
+	public void asciiAddConstraints() {
+		final LivingSpace left = asciiSpace(false);
+		final LivingSpace right = asciiSpace(true);
+		if (left == right)
+			right.ensureAsciiMarginAfter(asciiOverflow());
+		else
+			right.getAsciiPosD().ensureBiggerThan(left.getAsciiPosB().addFixed(asciiMinWidth()));
+	}
+
+	// Exclusive, like LivingSpace.getAsciiPosD()
+	private Real asciiFrameRight() {
+		return asciiSpace(true).getAsciiPosD().addFixed(asciiOverflow());
+	}
+
+	private static ADimension2D asciiNoteDimension(AsciiBlock note) {
+		return note == null ? new ADimension2D(0, 0) : new ANote(note).asciiDimension();
+	}
+
+	@Override
+	public Real getAsciiMinX() {
+		return asciiSpace(false).getAsciiPosB().addFixed(-asciiNoteDimension(asciiNoteLeft).getWidth());
+	}
+
+	@Override
+	public Real getAsciiMaxX() {
+		return asciiFrameRight().addFixed(asciiNoteDimension(asciiNoteRight).getWidth() - 1);
+	}
+
+	// The three rows of the tab, the text and the bottom border
+	private int asciiFrameHeight() {
+		return reference.getStrings().size() + 4;
+	}
+
+	// One blank row below, like the other tiles
+	@Override
+	public ADimension2D asciiDimension() {
+		final int width = (int) (getAsciiMaxX().getCurrentValue() - getAsciiMinX().getCurrentValue()) + 1;
+		final int notesHeight = Math.max(asciiNoteDimension(asciiNoteLeft).getHeight(),
+				asciiNoteDimension(asciiNoteRight).getHeight());
+		return new ADimension2D(width, Math.max(asciiFrameHeight(), notesHeight) + 1);
+	}
+
+	@Override
+	public void asciiDraw(InfinitePlan plan) {
+		final int left = (int) asciiSpace(false).getAsciiPosB().getCurrentValue();
+		final int right = (int) asciiFrameRight().getCurrentValue();
+		final int height = asciiFrameHeight();
+		final InfinitePlan framePlan = plan.move(left, 0);
+		framePlan.opacify(right - left, height);
+		final AGroupFrame frame = new AGroupFrame(new ADimension2D(right - left, height), ASCII_TITLE);
+		frame.asciiDraw(framePlan);
+
+		// In Unicode, the tab of a group continues down to the bottom border:
+		// here, the text takes that place
+		final int bodyRow = frame.getBodyRowOffset();
+		final InfinitePlan divider = framePlan.move(ASCII_TITLE.length() + 3, 0);
+		divider.move(0, bodyRow).opacify(1, height - bodyRow - 1);
+		divider.move(0, height - 1).muteChar('\u2567', '\u2550');
+		reference.getStrings().asciiDraw(framePlan.move(2, bodyRow));
+
+		if (asciiNoteLeft != null)
+			plan.createNoteBox(asciiNoteLeft).asciiDraw(plan.move((int) getAsciiMinX().getCurrentValue(), 0));
+		if (asciiNoteRight != null)
+			plan.createNoteBox(asciiNoteRight).asciiDraw(plan.move(right, 0));
 	}
 
 }
