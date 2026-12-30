@@ -283,7 +283,11 @@ public class ArrowConfiguration {
 	}
 
 	public final int getInclination1() {
-		if (dressing2.getHead() == ArrowHead.NONE || dressing2.getHead() == ArrowHead.CROSSX)
+		// A crossed head on the far end does not make the message reversed: with the
+		// slanted value the line used to be drawn right to left (issue #1300, "->x(50)").
+		// This only ever mattered for a slanted arrow, which the grammar did not accept
+		// together with a crossed head before, so nothing else moves.
+		if (dressing2.getHead() == ArrowHead.NONE)
 			return inclination;
 		return 0;
 	}
