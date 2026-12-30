@@ -83,6 +83,16 @@ public class CommandArrow extends SingleLineCommand2<SequenceDiagram> {
 
 	static final String ANCHOR = "(\\{([%pLN_]+)\\}[%s]+)?";
 
+	/**
+	 * After the head of the arrow: an optional o/x decoration and/or the slanted arrow
+	 * value, in either order. Issue #1300 accepted only one of the two, so "->o(50)" and
+	 * a backslash arrow with "(50)" were a syntax error while "->(50)" worked. The space
+	 * after a bare o/x stays mandatory, so that "x->ob" still reads "ob" as the target.
+	 */
+	static final String DRESSING2_TAIL = "(?:[ox][%s]|[ox]\\(\\d+\\)|\\(\\d+\\))?";
+
+	static final String LONE_DRESSING2 = "(?:[ox][%s]|[ox]\\(\\d+\\))";
+
 	public CommandArrow() {
 		super(getRegexConcat());
 	}
@@ -121,10 +131,10 @@ public class CommandArrow extends SingleLineCommand2<SequenceDiagram> {
 								new RegexLeaf(1, "ARROW_STYLE2", getColorOrStylePattern()), //
 								new RegexLeaf(1, "ARROW_BODYB2", "(-+)"))), //
 				new RegexOptional(new RegexOr("ARROW_DRESSING2", //
-						new RegexLeaf("_?>>?(?:[ox][%s]|\\(\\d+\\))?"), //
-						new RegexLeaf("//?(?:[ox][%s])?"), //
-						new RegexLeaf("\\\\\\\\?(?:[ox][%s])?"), //
-						new RegexLeaf("[ox][%s]"))), //
+						new RegexLeaf("_?>>?" + DRESSING2_TAIL), //
+						new RegexLeaf("//?" + DRESSING2_TAIL), //
+						new RegexLeaf("\\\\\\\\?" + DRESSING2_TAIL), //
+						new RegexLeaf(LONE_DRESSING2))), //
 				RegexLeaf.spaceZeroOrMore(), //
 				new RegexOr("PART2", //
 						new RegexLeaf(1, "PART2CODE", "([%pLN_.@]+)"), //
