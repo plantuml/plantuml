@@ -38,6 +38,13 @@ class YamlParserSubsetTest {
 	}
 
 	@Test
+	void apostropheInPlainScalars() {
+		final Monomorph result = parse("don't: panic", "name: don't panic # comment");
+		assertEquals("panic", result.getMapValue("don't").getValue());
+		assertEquals("don't panic", result.getMapValue("name").getValue());
+	}
+
+	@Test
 	void blockKeepsTheInnerIndentationAndTheComments() {
 		final Monomorph result = parse("text: |", "  def f(x):", "    # a comment", "    return x", "# after", "z: 1");
 		assertEquals("def f(x):\n  # a comment\n  return x\n", result.getMapValue("text").getValue());

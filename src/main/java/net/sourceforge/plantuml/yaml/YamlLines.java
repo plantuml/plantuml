@@ -86,11 +86,14 @@ public class YamlLines implements Iterable<String> {
 		for (int i = 0; i < s.length(); i++) {
 			final char c = s.charAt(i);
 
-			if (c == '\'' || c == '"')
-				if (inQuoteChar == '\0')
-					inQuoteChar = c;
-				else if (c == inQuoteChar)
-					inQuoteChar = '\0';
+			if (inQuoteChar == '"' && c == '\\')
+				i++; // an escaped character cannot close the scalar
+			else if (inQuoteChar == '\'' && c == '\'' && i + 1 < s.length() && s.charAt(i + 1) == '\'')
+				i++; // '' is an escaped quote in a single-quoted scalar
+			else if ((c == '\'' || c == '"') && inQuoteChar == '\0' && isQuoteStart(s, i))
+				inQuoteChar = c;
+			else if (c == inQuoteChar)
+				inQuoteChar = '\0';
 
 			if (inQuoteChar == '\0' && i < s.length() - 1 && c == ' ' && s.charAt(i + 1) == '#')
 				return s.substring(0, i);
@@ -98,6 +101,20 @@ public class YamlLines implements Iterable<String> {
 		}
 
 		return s;
+	}
+
+	/**
+	 * A quote only opens a quoted scalar at the start of a scalar: at the
+	 * beginning of the line or after a separator. An apostrophe inside a
+	 * plain scalar, as in {@code don't}, is a literal character.
+	 * Keep in sync with YamlLine.isQuoteStart.
+	 */
+	private static boolean isQuoteStart(String line, int i) {
+		if (i == 0)
+			return true;
+		final char previous = line.charAt(i - 1);
+		return previous == ' ' || previous == '\t' || previous == ':' || previous == ',' || previous == '['
+				|| previous == '{';
 	}
 
 	private static final Pattern DASH_PREFIXED_LINE = Pattern.compile("^(\\s*[-])(\\s*\\S.*)$");

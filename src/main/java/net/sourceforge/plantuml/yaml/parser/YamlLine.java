@@ -110,15 +110,30 @@ public class YamlLine {
 			if (inQuote != '\0') {
 				if (c == '\\' && inQuote == '"')
 					i++;
+				else if (c == '\'' && inQuote == '\'' && i + 1 < line.length() && line.charAt(i + 1) == '\'')
+					i++; // '' is an escaped quote in a single-quoted scalar
 				else if (c == inQuote)
 					inQuote = '\0';
-			} else if (c == '"' || c == '\'') {
+			} else if ((c == '"' || c == '\'') && isQuoteStart(line, i)) {
 				inQuote = c;
 			} else if (c == ':') {
 				return i;
 			}
 		}
 		return -1;
+	}
+
+	/**
+	 * A quote only opens a quoted scalar at the start of a scalar: at the
+	 * beginning of the line or after a separator. An apostrophe inside a
+	 * plain scalar, as in {@code don't}, is a literal character.
+	 */
+	private static boolean isQuoteStart(String line, int i) {
+		if (i == 0)
+			return true;
+		final char previous = line.charAt(i - 1);
+		return previous == ' ' || previous == '\t' || previous == ':' || previous == ',' || previous == '['
+				|| previous == '{';
 	}
 
 	private static List<String> toList(String rawValue) {
@@ -138,12 +153,18 @@ public class YamlLine {
 
 			if (inQuotedString != '\0') {
 				// Processing a quoted string
-				if (c == '\\') {
-					// Handle escaping: append the next character as is if it exists
+				if (c == '\\' && inQuotedString == '"') {
+					// Handle escaping: append the next character as is if it exists.
+					// A backslash is literal in a single-quoted scalar.
 					if (i + 1 < rawValue.length()) {
 						current.append(rawValue.charAt(i + 1));
 						i++; // Skip the escaped character
 					}
+				} else if (c == '\'' && inQuotedString == '\'' && i + 1 < rawValue.length()
+						&& rawValue.charAt(i + 1) == '\'') {
+					// '' is an escaped quote in a single-quoted scalar
+					current.append('\'');
+					i++;
 				} else if (c == inQuotedString) {
 					// End of the quoted string
 					inQuotedString = '\0';
@@ -252,11 +273,14 @@ public class YamlLine {
 		for (int i = 0; i < s.length(); i++) {
 			final char c = s.charAt(i);
 
-			if (c == '\'' || c == '"')
-				if (inQuoteChar == '\0')
-					inQuoteChar = c;
-				else if (c == inQuoteChar)
-					inQuoteChar = '\0';
+			if (inQuoteChar == '"' && c == '\\')
+				i++; // an escaped character cannot close the scalar
+			else if (inQuoteChar == '\'' && c == '\'' && i + 1 < s.length() && s.charAt(i + 1) == '\'')
+				i++; // '' is an escaped quote in a single-quoted scalar
+			else if ((c == '\'' || c == '"') && inQuoteChar == '\0' && isQuoteStart(s, i))
+				inQuoteChar = c;
+			else if (c == inQuoteChar)
+				inQuoteChar = '\0';
 
 			if (inQuoteChar == '\0' && i < s.length() - 1 && c == ' ' && s.charAt(i + 1) == '#')
 				return s.substring(0, i);
