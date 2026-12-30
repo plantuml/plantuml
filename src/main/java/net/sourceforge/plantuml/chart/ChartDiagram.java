@@ -245,7 +245,7 @@ public class ChartDiagram extends TitledDiagram {
 			final List<ChartSeries> resolved = alignKeys(categories);
 			final ChartAxis valueAxis = hasCoordinatePairs() ? hAxis : getValueAxis(xAxis, false, resolved);
 			return new CartesianChart(orientation, categories, yAxis.getTitle(), null, xAxisLabelPosition, hAxis,
-					resolved, valueAxis, null, legendPosition, yGridMode, xGridMode, stackMode, annotations);
+					resolved, valueAxis, null, legendPosition, yGridMode, xGridMode, stackMode, annotations, false);
 		}
 
 		// Vertical: the categories (h-axis) along the bottom, the values (v-axis) on the
@@ -253,13 +253,80 @@ public class ChartDiagram extends TitledDiagram {
 		final String hAxisTitle = (xAxis != null && xAxis.getTitle() != null && !xAxis.getTitle().isEmpty())
 				? xAxis.getTitle()
 				: xAxisTitle;
+		// The keys of every series are ISO date-times: they are placed by elapsed time on
+		// a numeric h-axis spanning them, as coordinate pairs would be, and the ticks are
+		// labeled as date-times
+		final ChartAxis dateTimeHAxis = getDateTimeHAxis(hAxisTitle);
+		if (dateTimeHAxis != null) {
+			final List<ChartSeries> plotted = getDateTimePlottedSeries();
+			return new CartesianChart(orientation, new ArrayList<>(), hAxisTitle, xAxisTickSpacing,
+					xAxisLabelPosition, dateTimeHAxis, plotted, getValueAxis(yAxis, false, plotted),
+					y2Axis == null ? null : getValueAxis(y2Axis, true, plotted), legendPosition, xGridMode, yGridMode,
+					stackMode, annotations, true);
+		}
 		// A numeric h-axis range (h-axis 0 --> 10) is kept as it is
 		final List<String> categories = xAxis.isAutoScale() ? getCategories(xAxisLabels) : xAxisLabels;
 		final List<ChartSeries> resolved = alignKeys(categories);
 		return new CartesianChart(orientation, categories, hAxisTitle, xAxisTickSpacing, xAxisLabelPosition, hAxis,
 				getPlottedSeries(resolved), getValueAxis(yAxis, false, resolved),
 				y2Axis == null ? null : getValueAxis(y2Axis, true, resolved), legendPosition, xGridMode, yGridMode,
-				stackMode, annotations);
+				stackMode, annotations, false);
+	}
+
+	// Whether the keys of the cartesian series are date-times placed on a numeric h-axis:
+	// every series is a line or a scatter with keys, each key being a date-time, and no
+	// h-axis labels or range are given. The other charts keep their category axis
+	private boolean hasDateTimeKeys() {
+		if (xAxis.isAutoScale() == false || xAxisLabels.isEmpty() == false || series.isEmpty())
+			return false;
+		boolean any = false;
+		for (ChartSeries s : series) {
+			if (s.getType() == ChartSeries.SeriesType.PIE || s.getType() == ChartSeries.SeriesType.RADAR)
+				continue;
+			if (s.hasKeys() == false || s.getType() == ChartSeries.SeriesType.BAR
+					|| s.getType() == ChartSeries.SeriesType.AREA)
+				return false;
+			for (String key : s.getKeys())
+				if (ChartDateTime.isIsoDateTime(key) == false)
+					return false;
+			any = true;
+		}
+		return any;
+	}
+
+	// The numeric h-axis of date-time keys, spanning them from the earliest to the latest
+	// (as getHAxis does for coordinate pairs): null when the keys are not date-times
+	private ChartAxis getDateTimeHAxis(String title) {
+		if (hasDateTimeKeys() == false)
+			return null;
+
+		double min = Double.POSITIVE_INFINITY;
+		double max = Double.NEGATIVE_INFINITY;
+		for (ChartSeries s : series)
+			for (String key : s.getKeys()) {
+				final double time = ChartDateTime.parseSeconds(key);
+				min = Math.min(min, time);
+				max = Math.max(max, time);
+			}
+
+		if (min == max) {
+			min = min - 1;
+			max = max + 1;
+		}
+		return new ChartAxis(title, min, max);
+	}
+
+	// The keyed series with their keys as x values (the seconds of their instant), so that
+	// every renderer places them by elapsed time
+	private List<ChartSeries> getDateTimePlottedSeries() {
+		final List<ChartSeries> result = new ArrayList<>();
+		for (ChartSeries s : series) {
+			final List<Double> xValues = new ArrayList<>();
+			for (String key : s.getKeys())
+				xValues.add(ChartDateTime.parseSeconds(key));
+			result.add(s.withXValues(xValues));
+		}
+		return result;
 	}
 
 	// When no range is given for a value axis, it is fitted to the values drawn against it

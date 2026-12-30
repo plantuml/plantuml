@@ -36,6 +36,8 @@ package net.sourceforge.plantuml.chart.command;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import net.sourceforge.plantuml.chart.ChartSeries;
 import net.sourceforge.plantuml.klimt.color.HColor;
@@ -73,6 +75,9 @@ final class ChartDataItems {
 	 * (checked by {@link #parse}).
 	 */
 	static final String BRACKETED = "([\\[\\{\\(].*[\\]\\}\\)])";
+
+	private static final Pattern DATE_TIME_KEY = Pattern.compile(
+			"(\\d{4}-\\d{2}-\\d{2}[T ]\\d{2}:\\d{2}(?::\\d{2})?(?:\\.\\d{1,9})?(?:Z|[+-]\\d{2}:?\\d{2})?)\\s*:(.*)$");
 
 	private ChartDataItems() {
 	}
@@ -126,8 +131,15 @@ final class ChartDataItems {
 	private String add(String item, HColorSet colorSet) {
 		String key = null;
 		final List<String> parts = split(item, ':');
-		if (parts.size() > 2)
-			return "Too many ':' in \"" + item + "\": quote the key";
+		if (parts.size() > 2) {
+			// The colons of a date-time written as a key, as in "2026-12-28T07:20:47 : 12",
+			// are not separators: the key is the date-time at the start of the item
+			final List<String> dateTime = splitDateTimeKey(item);
+			if (dateTime == null)
+				return "Too many ':' in \"" + item + "\": quote the key";
+			key = dateTime.get(0);
+			item = dateTime.get(1);
+		}
 		if (parts.size() == 2) {
 			key = unquote(parts.get(0).trim());
 			if (key.isEmpty())
@@ -159,6 +171,20 @@ final class ChartDataItems {
 		values.add(value);
 		colors.add(color);
 		return null;
+	}
+
+	// A key holding an [ISO] date-time does not need quotes, although it holds colons: the
+	// item "2026-12-28T07:20:47 : 12" is the key "2026-12-28T07:20:47" and the value 12.
+	// Returns the key and the rest of the item, or null when the item does not start with
+	// a date-time followed by a colon
+	static List<String> splitDateTimeKey(String item) {
+		final Matcher matcher = DATE_TIME_KEY.matcher(item);
+		if (matcher.matches() == false)
+			return null;
+		final List<String> result = new ArrayList<>();
+		result.add(unquote(matcher.group(1).trim()));
+		result.add(matcher.group(2).trim());
+		return result;
 	}
 
 	// An error message when the brackets, braces or parentheses around data do not match

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CHART" height="466px" preserveAspectRatio="none" style="width:501px;height:466px;background:#FFFFFF;" version="1.1" viewBox="0 0 501 466" width="501px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="title" data-source-line="1">
+      <text fill="#000" font-size="14" font-weight="700" textLength="161" x="169" y="30.889">Temperature during the day</text>
+    </g>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="70" x2="70" y1="95" y2="395"/>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="70" x2="65" y1="395" y2="395"/>
+    <text fill="#000" font-size="14" textLength="15.575" x="44.425" y="398.889">10</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="70" x2="65" y1="335" y2="335"/>
+    <text fill="#000" font-size="14" textLength="15.575" x="44.425" y="338.889">12</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="70" x2="65" y1="275" y2="275"/>
+    <text fill="#000" font-size="14" textLength="15.575" x="44.425" y="278.889">14</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="70" x2="65" y1="215" y2="215"/>
+    <text fill="#000" font-size="14" textLength="15.575" x="44.425" y="218.889">16</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="70" x2="65" y1="155" y2="155"/>
+    <text fill="#000" font-size="14" textLength="15.575" x="44.425" y="158.889">18</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="70" x2="65" y1="95" y2="95"/>
+    <text fill="#000" font-size="14" textLength="15.575" x="44.425" y="98.889">20</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="70" x2="470" y1="395" y2="395"/>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="82.53" x2="82.53" y1="395" y2="400"/>
+    <text fill="#000" font-size="14" textLength="35" x="65.03" y="415.889">07:30</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="123.317" x2="123.317" y1="395" y2="400"/>
+    <text fill="#000" font-size="14" textLength="35" x="105.817" y="415.889">08:00</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="164.103" x2="164.103" y1="395" y2="400"/>
+    <text fill="#000" font-size="14" textLength="35" x="146.603" y="415.889">08:30</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="204.889" x2="204.889" y1="395" y2="400"/>
+    <text fill="#000" font-size="14" textLength="35" x="187.389" y="415.889">09:00</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="245.676" x2="245.676" y1="395" y2="400"/>
+    <text fill="#000" font-size="14" textLength="35" x="228.176" y="415.889">09:30</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="286.462" x2="286.462" y1="395" y2="400"/>
+    <text fill="#000" font-size="14" textLength="35" x="268.962" y="415.889">10:00</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="327.248" x2="327.248" y1="395" y2="400"/>
+    <text fill="#000" font-size="14" textLength="35" x="309.748" y="415.889">10:30</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="368.034" x2="368.034" y1="395" y2="400"/>
+    <text fill="#000" font-size="14" textLength="35" x="350.534" y="415.889">11:00</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="408.821" x2="408.821" y1="395" y2="400"/>
+    <text fill="#000" font-size="14" textLength="35" x="391.321" y="415.889">11:30</text>
+    <line style="stroke:#181818;stroke-width:0.5;" x1="449.607" x2="449.607" y1="395" y2="400"/>
+    <text fill="#000" font-size="14" textLength="35" x="432.107" y="415.889">12:00</text>
+    <ellipse cx="70" cy="332.9" fill="#181818" rx="4" ry="4" style="stroke:#181818;stroke-width:1;"/>
+    <ellipse cx="151.573" cy="302.9" fill="#181818" rx="4" ry="4" style="stroke:#181818;stroke-width:1;"/>
+    <ellipse cx="470" cy="122.6" fill="#181818" rx="4" ry="4" style="stroke:#181818;stroke-width:1;"/>
+  </g>
+</svg>

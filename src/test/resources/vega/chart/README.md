@@ -7,7 +7,7 @@ Provide requirement-based non-regression tests for the [chart diagram](../../../
 See the [Vega README](../README.md) for the test harness and execution notes.
 
 The T18 tests are rendered as text and compared with the committed `.utxt` and
-`.atxt` files. The T19 to T23 tests are rendered as SVG, `.utxt` and `.atxt`
+`.atxt` files. The T19 to T23 and T26 tests are rendered as SVG, `.utxt` and `.atxt`
 (the error tests as SVG only).
 
 ## Test requirement groups
@@ -36,6 +36,7 @@ The T18 tests are rendered as text and compared with the committed `.utxt` and
 | T21 | Keyed values for bar, line, area and scatter (`{Jan: 10, Feb: 20}`), matched with the h-axis categories |
 | T22 | Pie and radar data written as a list, one value per line (`* key : value`, `- key : value`, `"key": value`) |
 | T23 | Bar, line, area and scatter data written as a list (`bar "Sales"` then `* Jan : 10`) |
+| T26 | ISO date-time ([ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)) as input: date-time keys of a line or a scatter placed by elapsed time |
 
 File names follow `Rnn.xx-<group>-<slug>.puml`; all files are flat in this directory.
 
@@ -265,6 +266,11 @@ File names follow `Rnn.xx-<group>-<slug>.puml`; all files are flat in this direc
 |  | T23.21 | `T23.21-xy-list-error-list-after-pairs.puml` | Status 400: a list cannot follow coordinate pairs |
 |  | T23.22 | `T23.22-xy-list-error-mixed-keyed-items.puml` | Status 400: keyed and positional items mixed |
 |  | T23.23 | `T23.23-xy-list-error-key-not-in-v-axis.puml` | Status 400: `"C" is not in v-axis` (horizontal chart) |
+| T26 — ISO date-time as input | T26.01 | `T26.01-datetime-axis-scatter.puml` | The date-times of a scatter are placed by elapsed time, the ticks labeled as times |
+|  | T26.02 | `T26.02-datetime-axis-line.puml` | A line whose keys are date-times, written without the seconds |
+|  | T26.03 | `T26.03-datetime-axis-two-series.puml` | Two series on the same date-time axis, the keys of the second one quoted |
+|  | T26.04 | `T26.04-datetime-keys-keep-category-axis.puml` | A key that is not a date-time keeps the category axis, as in T21 |
+|  | T26.05 | `T26.05-datetime-axis-offsets.puml` | Date-times with a `Z` or `±HH:mm` offset, placed by their instant |
 
 > [!NOTE]
 > - T07.01 to T07.04 declare `expected-status: 400`: the parser rejects the chart or the renderer reports an error, and the error image is the reference.
@@ -293,6 +299,11 @@ File names follow `Rnn.xx-<group>-<slug>.puml`; all files are flat in this direc
 >  h-axis (the v-axis of a horizontal chart), whatever their order. Without axis labels, the categories are the keys of the
 >  first series, then the new keys of the next ones. A category without value in a series is a missing value, which also
 >  breaks an area. Keys need categories: they cannot be used with an h-axis range.
+> - T26: the keys of a line or a scatter may be [ISO] date-times, quoted or not (a date-time holds colons, so an unquoted
+>  one is read as the key at the start of the item). When every series is a line or a scatter whose keys are all
+>  date-times, and no h-axis labels or range are given, they are placed by elapsed time on a numeric h-axis spanning
+>  them, and its ticks are labeled as date-times. A date-time without an offset counts as UTC, and so are the ticks.
+>  Any other chart keeps its category axis: a key that is not a date-time, a bar or an area, h-axis labels or a range.
 > - T20: the data of a bar, a line, an area or a scatter may be JSON-like in the same way, and a coordinate pair may be
 >  written `(x, y)`, `[x, y]` or `{x, y}`, so that a JSON array of arrays can be used directly (`line $points`).
 >  Every item is a pair, or none is; a bar and an area take no pairs.

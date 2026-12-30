@@ -1,0 +1,10 @@
+---
+output: svg, utxt, atxt
+---
+@startchart
+v-axis 0 --> 20
+scatter
+  * 2026-12-28T07:20:47 : 12.07
+  * Jan : 13.07
+  * 2026-12-28T12:15:00 : 19.08
+@endchart

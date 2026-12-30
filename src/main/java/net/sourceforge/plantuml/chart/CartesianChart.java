@@ -64,12 +64,16 @@ public final class CartesianChart {
 	private final ChartDiagram.GridMode valueGridMode;
 	private final ChartDiagram.StackMode stackMode;
 	private final List<ChartAnnotation> annotations;
+	// Whether the numeric h-axis is a date-time axis: the series are placed by elapsed
+	// time and its ticks are labeled as date-times
+	private final boolean dateTimeAxis;
 
 	CartesianChart(ChartDiagram.Orientation orientation, List<String> categories, String categoryTitle,
 			Integer categoryTickSpacing, ChartAxis.LabelPosition categoryLabelPosition, ChartAxis numericAxis,
 			List<ChartSeries> series, ChartAxis valueAxis, ChartAxis valueAxis2,
 			ChartDiagram.LegendPosition legendPosition, ChartDiagram.GridMode categoryGridMode,
-			ChartDiagram.GridMode valueGridMode, ChartDiagram.StackMode stackMode, List<ChartAnnotation> annotations) {
+			ChartDiagram.GridMode valueGridMode, ChartDiagram.StackMode stackMode, List<ChartAnnotation> annotations,
+			boolean dateTimeAxis) {
 		this.orientation = orientation;
 		this.categories = Collections.unmodifiableList(categories);
 		this.categoryTitle = categoryTitle;
@@ -84,6 +88,7 @@ public final class CartesianChart {
 		this.valueGridMode = valueGridMode;
 		this.stackMode = stackMode;
 		this.annotations = Collections.unmodifiableList(annotations);
+		this.dateTimeAxis = dateTimeAxis;
 	}
 
 	public ChartDiagram.Orientation getOrientation() {
@@ -127,6 +132,15 @@ public final class CartesianChart {
 
 	public boolean hasCoordinatePairs() {
 		return series.isEmpty() == false && series.get(0).hasExplicitXValues();
+	}
+
+	/**
+	 * Whether the numeric h-axis is a date-time axis: its values are the seconds of
+	 * an instant (see {@link ChartDateTime}), its ticks are labeled as date-times,
+	 * and the series are placed by elapsed time.
+	 */
+	public boolean isDateTimeAxis() {
+		return dateTimeAxis;
 	}
 
 	public ChartAxis getValueAxis() {
