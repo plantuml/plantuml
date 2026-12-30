@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="YAML" height="187px" preserveAspectRatio="none" style="width:351px;height:187px;background:#FFFFFF;" version="1.1" viewBox="0 0 351 187" width="351px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <rect fill="#F1F1F1" height="108" rx="5" ry="5" style="stroke:#F1F1F1;stroke-width:1.5;" width="83.088" x="10" y="22.5"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="44.363" x="15" y="35.389">service</text>
+    <text fill="#000" font-size="14" textLength="18.725" x="69.363" y="35.389">api</text>
+    <line style="stroke:#000;stroke-width:1;" x1="64.363" x2="64.363" y1="22.5" y2="40.5"/>
+    <line style="stroke:#000;stroke-width:1;" x1="10" x2="93.088" y1="40.5" y2="40.5"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="38.063" x="15" y="53.389">empty</text>
+    <text fill="#000" font-size="14" textLength="11.55" x="69.363" y="53.389">   </text>
+    <line style="stroke:#000;stroke-width:1;" x1="64.363" x2="64.363" y1="40.5" y2="58.5"/>
+    <line style="stroke:#000;stroke-width:1;" x1="10" x2="93.088" y1="58.5" y2="58.5"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="33.512" x="15" y="71.389">blank</text>
+    <text fill="#000" font-size="14" textLength="11.55" x="69.363" y="71.389">   </text>
+    <line style="stroke:#000;stroke-width:1;" x1="64.363" x2="64.363" y1="58.5" y2="76.5"/>
+    <line style="stroke:#000;stroke-width:1;" x1="10" x2="93.088" y1="76.5" y2="76.5"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="41.3" x="15" y="89.389">trailing</text>
+    <text fill="#000" font-size="14" textLength="11.55" x="69.363" y="89.389">   </text>
+    <line style="stroke:#000;stroke-width:1;" x1="64.363" x2="64.363" y1="76.5" y2="94.5"/>
+    <line style="stroke:#000;stroke-width:1;" x1="10" x2="93.088" y1="94.5" y2="94.5"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="42.788" x="15" y="107.389">quoted</text>
+    <text fill="#000" font-size="14" textLength="11.55" x="69.363" y="107.389">   </text>
+    <line style="stroke:#000;stroke-width:1;" x1="64.363" x2="64.363" y1="94.5" y2="112.5"/>
+    <line style="stroke:#000;stroke-width:1;" x1="10" x2="93.088" y1="112.5" y2="112.5"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="33.425" x="15" y="125.389">items</text>
+    <text fill="#000" font-size="14" textLength="11.55" x="69.363" y="125.389">   </text>
+    <line style="stroke:#000;stroke-width:1;" x1="64.363" x2="64.363" y1="112.5" y2="130.5"/>
+    <rect fill="none" height="108" rx="5" ry="5" style="stroke:#000;stroke-width:1.5;" width="83.088" x="10" y="22.5"/>
+    <rect fill="#F1F1F1" height="15" rx="5" ry="5" style="stroke:#F1F1F1;stroke-width:1.5;" width="30" x="136.5" y="10"/>
+    <rect fill="none" height="15" rx="5" ry="5" style="stroke:#000;stroke-width:1.5;" width="30" x="136.5" y="10"/>
+    <rect fill="#F1F1F1" height="15" rx="5" ry="5" style="stroke:#F1F1F1;stroke-width:1.5;" width="30" x="136.5" y="43"/>
+    <rect fill="none" height="15" rx="5" ry="5" style="stroke:#000;stroke-width:1.5;" width="30" x="136.5" y="43"/>
+    <rect fill="#F1F1F1" height="18" rx="5" ry="5" style="stroke:#F1F1F1;stroke-width:1.5;" width="28.725" x="130" y="76.5"/>
+    <text fill="#000" font-size="14" textLength="18.725" x="135" y="89.389">api</text>
+    <rect fill="none" height="18" rx="5" ry="5" style="stroke:#000;stroke-width:1.5;" width="28.725" x="130" y="76.5"/>
+    <rect fill="#F1F1F1" height="18" rx="5" ry="5" style="stroke:#F1F1F1;stroke-width:1.5;" width="10" x="139.5" y="112.5"/>
+    <text fill="#000" font-size="14" x="144.5" y="125.389"> </text>
+    <rect fill="none" height="18" rx="5" ry="5" style="stroke:#000;stroke-width:1.5;" width="10" x="139.5" y="112.5"/>
+    <rect fill="#F1F1F1" height="18" rx="5" ry="5" style="stroke:#F1F1F1;stroke-width:1.5;" width="10" x="139.5" y="148.5"/>
+    <text fill="#000" font-size="14" textLength="11.55" x="144.5" y="161.389">   </text>
+    <rect fill="none" height="18" rx="5" ry="5" style="stroke:#000;stroke-width:1.5;" width="10" x="139.5" y="148.5"/>
+    <rect fill="#F1F1F1" height="36" rx="5" ry="5" style="stroke:#F1F1F1;stroke-width:1.5;" width="77.488" x="196" y="139.5"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="26.425" x="201" y="152.389">tags</text>
+    <text fill="#000" font-size="14" textLength="11.55" x="246" y="152.389">   </text>
+    <line style="stroke:#000;stroke-width:1;" x1="241" x2="241" y1="139.5" y2="157.5"/>
+    <line style="stroke:#000;stroke-width:1;" x1="196" x2="273.488" y1="157.5" y2="157.5"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="35" x="201" y="170.389">name</text>
+    <text fill="#000" font-size="14" textLength="22.488" x="246" y="170.389">first</text>
+    <line style="stroke:#000;stroke-width:1;" x1="241" x2="241" y1="157.5" y2="175.5"/>
+    <rect fill="none" height="36" rx="5" ry="5" style="stroke:#000;stroke-width:1.5;" width="77.488" x="196" y="139.5"/>
+    <rect fill="#F1F1F1" height="15" rx="5" ry="5" style="stroke:#F1F1F1;stroke-width:1.5;" width="30" x="310" y="141"/>
+    <rect fill="none" height="15" rx="5" ry="5" style="stroke:#000;stroke-width:1.5;" width="30" x="310" y="141"/>
+    <path d="M81,49.5 L94,49.5 C108.71,49.5 122.56,39.552 131.937,30.75" fill="none" style="stroke:#000;stroke-width:1;stroke-dasharray:3,3;"/>
+    <path d="M134.138,32.941 L133.58,29.099 L129.735,28.558 L137.416,25.246 L134.138,32.941" fill="#000"/>
+    <ellipse cx="81" cy="49.5" fill="#000" rx="3" ry="3" style="stroke:#000;stroke-width:1;"/>
+    <path d="M81,67.5 L94,67.5 C106.588,67.5 120.056,62.61 129.838,58.076" fill="none" style="stroke:#000;stroke-width:1;stroke-dasharray:3,3;"/>
+    <path d="M131.223,60.863 L131.929,57.037 L128.454,55.288 L136.807,54.615 L131.223,60.863" fill="#000"/>
+    <ellipse cx="81" cy="67.5" fill="#000" rx="3" ry="3" style="stroke:#000;stroke-width:1;"/>
+    <path d="M81,85.5 L94,85.5 C103.437,85.5 113.877,85.5 122.765,85.5" fill="none" style="stroke:#000;stroke-width:1;stroke-dasharray:3,3;"/>
+    <path d="M122.765,88.561 L125.061,85.5 L122.765,82.439 L130.418,85.5 L122.765,88.561" fill="#000"/>
+    <ellipse cx="81" cy="85.5" fill="#000" rx="3" ry="3" style="stroke:#000;stroke-width:1;"/>
+    <path d="M81,103.5 L94,103.5 C107.977,103.5 122.922,109.804 132.795,114.951" fill="none" style="stroke:#000;stroke-width:1;stroke-dasharray:3,3;"/>
+    <path d="M131.3,117.636 L134.809,116.072 L134.289,112.265 L139.509,118.688 L131.3,117.636" fill="#000"/>
+    <ellipse cx="81" cy="103.5" fill="#000" rx="3" ry="3" style="stroke:#000;stroke-width:1;"/>
+    <path d="M261,148.5 L274,148.5 C283.629,148.5 294.457,148.5 302.901,148.5" fill="none" style="stroke:#000;stroke-width:1;stroke-dasharray:3,3;"/>
+    <path d="M302.901,151.507 L305.156,148.5 L302.901,145.493 L310.418,148.5 L302.901,151.507" fill="#000"/>
+    <ellipse cx="261" cy="148.5" fill="#000" rx="3" ry="3" style="stroke:#000;stroke-width:1;"/>
+    <path d="M137.04,157.5 L150.04,157.5 C157.751,157.5 173.228,157.5 188.817,157.5" fill="none" style="stroke:#000;stroke-width:1;stroke-dasharray:3,3;"/>
+    <path d="M188.817,160.551 L191.106,157.5 L188.817,154.449 L196.445,157.5 L188.817,160.551" fill="#000"/>
+    <ellipse cx="137.04" cy="157.5" fill="#000" rx="3" ry="3" style="stroke:#000;stroke-width:1;"/>
+    <path d="M81,121.5 L94,121.5 C110.83,121.5 125.86,135.099 134.945,145.581" fill="none" style="stroke:#000;stroke-width:1;stroke-dasharray:3,3;"/>
+    <path d="M132.555,147.522 L136.4,147.373 L137.334,143.641 L139.796,151.555 L132.555,147.522" fill="#000"/>
+    <ellipse cx="81" cy="121.5" fill="#000" rx="3" ry="3" style="stroke:#000;stroke-width:1;"/>
+  </g>
+</svg>

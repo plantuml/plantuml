@@ -186,8 +186,10 @@ public class YamlLine {
 				}
 			}
 		}
-		// Add the last field (even if it's empty)
-		result.add(fieldStartWithQuote ? current.toString() : current.toString().trim());
+		// Keep quoted empty strings, but skip an absent field in [] or after a trailing comma.
+		final String lastField = fieldStartWithQuote ? current.toString() : current.toString().trim();
+		if (fieldStartWithQuote || lastField.isEmpty() == false)
+			result.add(lastField);
 
 		return result;
 	}

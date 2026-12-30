@@ -472,8 +472,12 @@ public class StringUtils {
 		return sb.toString();
 	}
 
-	private static final Pattern UNICODE = Pattern.compile("\\<U\\+([0-9a-fA-F]{4,5})\\>");
+	private static final Pattern UNICODE = Pattern.compile("\\<U\\+0*([0-9a-fA-F]{1,6})\\>");
 
+	/**
+	 * Decodes every <code>&lt;U+XXXX&gt;</code>. A value that is not a Unicode code
+	 * point is left as it is written.
+	 */
 	public static String manageUnicodeNotationUplus(String s) {
 		if (s.indexOf("<U+") < 0)
 			return s;
@@ -483,7 +487,8 @@ public class StringUtils {
 		while (matcher.find()) {
 			final String num = matcher.group(1);
 			final int value = Integer.parseInt(num, 16);
-			final String replace = new String(Character.toChars(value));
+			final String replace = Character.isValidCodePoint(value) ? new String(Character.toChars(value))
+					: matcher.group();
 			matcher.appendReplacement(result, Matcher.quoteReplacement(replace));
 		}
 		matcher.appendTail(result);

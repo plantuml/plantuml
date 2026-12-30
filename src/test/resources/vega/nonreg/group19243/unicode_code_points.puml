@@ -1,0 +1,11 @@
+---
+output: svg
+---
+@startuml
+hide footbox
+participant Emoji [[https://example.com{Hello <U+1F600> world}]]
+participant Highest [[https://example.com{a <U+10FFFF> b}]]
+participant Short [[https://example.com{<U+41> and <U+00000041>}]]
+participant TooHigh [[https://example.com{a <U+110000> b}]]
+participant TooLong [[https://example.com{a <U+FFFFFFFFF> b}]]
+@enduml

@@ -248,6 +248,35 @@ class YamlLineTest {
 	}
 
 	@Test
+	void testEmptyFlowSequence() {
+		final YamlLine line = YamlLine.build("colors: []");
+		assertEquals(YamlLineType.KEY_AND_FLOW_SEQUENCE, line.getType());
+		assertEquals(0, line.getValues().size());
+		assertEquals(0, YamlLine.build("colors: [ ]").getValues().size());
+	}
+
+	@Test
+	void testTrailingCommaInFlowSequence() {
+		final YamlLine line = YamlLine.build("colors: [red,]");
+		assertEquals(1, line.getValues().size());
+		assertEquals("red", line.getValues().get(0));
+		assertEquals(line.getValues(), YamlLine.build("colors: [red, ]").getValues());
+	}
+
+	@Test
+	void testQuotedEmptyStringInFlowSequence() {
+		final YamlLine line = YamlLine.build("colors: ['']");
+		assertEquals(1, line.getValues().size());
+		assertEquals("", line.getValues().get(0));
+		assertEquals(line.getValues(), YamlLine.build("colors: [\"\"]").getValues());
+
+		final YamlLine mixed = YamlLine.build("colors: [red, '']");
+		assertEquals(2, mixed.getValues().size());
+		assertEquals("red", mixed.getValues().get(0));
+		assertEquals("", mixed.getValues().get(1));
+	}
+
+	@Test
 	void testListDash() {
 		YamlLine yamlLine = YamlLine.build("  -");
 		assertEquals(3, yamlLine.getIndent());

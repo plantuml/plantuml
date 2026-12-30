@@ -1,0 +1,18 @@
+---
+output: svg
+expected-description: (Error)
+expected-status: 400
+expected-error-line: 6
+expected-error-message: 'The state Left.x cannot be used here. (Assumed diagram type: state)'
+---
+@startuml
+state Parent {
+  state Left {
+    state x
+  }
+  state Right {
+    C --> Left.x
+    D --> Left
+  }
+}
+@enduml

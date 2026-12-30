@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="WBS" height="113px" preserveAspectRatio="none" style="width:159px;height:113px;background:#FFFFFF;" version="1.1" viewBox="0 0 159 113" width="159px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <rect fill="#F1F1F1" height="32" style="stroke:#181818;stroke-width:1.5;" width="118.775" x="20" y="20"/>
+    <text fill="#000" font-size="12" textLength="83.4" x="30" y="39.333">raw string literals</text>
+    <a href="Example:\n\nconst char* msg1 = &lt;U+0022&gt;&lt;U+005C&gt;nHello,world!&lt;U+0022&gt;;" target="_top" title="Example:  const char* msg1 = &quot;\nHello,world!&quot;;" xlink:actuate="onRequest" xlink:href="Example:\n\nconst char* msg1 = &lt;U+0022&gt;&lt;U+005C&gt;nHello,world!&lt;U+0022&gt;;" xlink:show="new" xlink:title="Example:  const char* msg1 = &quot;\nHello,world!&quot;;" xlink:type="simple">
+      <text fill="#00F" font-size="12" text-decoration="underline" textLength="15.375" x="113.4" y="39.333">TP</text>
+    </a>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="79.387" x2="79.387" y1="52" y2="72"/>
+  </g>
+</svg>

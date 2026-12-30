@@ -20,6 +20,24 @@ class YamlParserSubsetTest {
 	}
 
 	@Test
+	void emptyFlowSequence() {
+		final Monomorph result = parse("tags: []", "name: api");
+		final Monomorph tags = result.getMapValue("tags");
+		assertEquals(MonomorphType.LIST, tags.getType());
+		assertEquals(0, tags.size());
+		assertEquals("api", result.getMapValue("name").getValue());
+	}
+
+	@Test
+	void emptyFlowSequenceInAListItem() {
+		final Monomorph item = parse("- tags: []", "  name: api").getElementAt(0);
+		final Monomorph tags = item.getMapValue("tags");
+		assertEquals(MonomorphType.LIST, tags.getType());
+		assertEquals(0, tags.size());
+		assertEquals("api", item.getMapValue("name").getValue());
+	}
+
+	@Test
 	void blockKeepsTheInnerIndentationAndTheComments() {
 		final Monomorph result = parse("text: |", "  def f(x):", "    # a comment", "    return x", "# after", "z: 1");
 		assertEquals("def f(x):\n  # a comment\n  return x\n", result.getMapValue("text").getValue());

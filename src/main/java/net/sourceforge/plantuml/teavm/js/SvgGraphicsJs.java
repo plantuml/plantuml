@@ -37,8 +37,6 @@ package net.sourceforge.plantuml.teavm.js;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import org.teavm.jso.JSBody;
 import org.teavm.jso.dom.html.HTMLDocument;
@@ -200,21 +198,12 @@ public class SvgGraphicsJs {
 			this.target = target;
 		}
 
-		private static final Pattern UNICODE_ESCAPE = Pattern.compile("\\<U\\+([0-9A-Fa-f]+)\\>");
-
 		private String getXlinkTitle() {
 			if (title == null)
 				return url;
 
-			final Matcher m = UNICODE_ESCAPE.matcher(title);
-			final StringBuffer sb = new StringBuffer(); // StringBuilder is not accepted by Matcher in Java 8
-			while (m.find()) {
-				final char c = (char) Integer.parseInt(m.group(1), 16);
-				m.appendReplacement(sb, "" + c);
-			}
-			m.appendTail(sb);
-
-			return sb.toString().replaceAll("\\\\n", "\n");
+			// Line breaks first: a decoded backslash followed by "n" is not a line break
+			return StringUtils.manageUnicodeNotationUplus(title.replaceAll("\\\\n", "\n"));
 		}
 
 		void updateAttributesOf(Element element) {

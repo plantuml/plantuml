@@ -1,0 +1,13 @@
+---
+output: scxml
+expected-description: (7 entities)
+---
+@startuml
+state A
+A -[node]-> B : go
+A -[node]-> B : go
+state P {
+  state X
+  X -[node]-> Y : run
+}
+@enduml

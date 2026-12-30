@@ -1,0 +1,13 @@
+---
+output: svg
+---
+@startyaml
+service: api
+empty: []
+blank: [ ]
+trailing: [api,]
+quoted: ['']
+items:
+  - tags: []
+    name: first
+@endyaml

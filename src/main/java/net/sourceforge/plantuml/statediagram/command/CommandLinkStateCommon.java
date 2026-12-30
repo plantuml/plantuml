@@ -271,8 +271,14 @@ abstract class CommandLinkStateCommon extends SingleLineCommand2<StateDiagram> {
 		if (quark.getData() != null)
 			return quark.getData();
 
-		if (quark.getParent().getData() == null)
-			return null;
+		if (quark.getParent().getData() == null) {
+			// A top-level transition can declare A.x implicitly, just like "state A.x".
+			// Inside a composite, keep rejecting unresolved relative references (#2455).
+			if (diagram.getCurrentGroup().isRoot() == false)
+				return null;
+
+			diagram.ensureParentState(location, quark);
+		}
 
 		return diagram.reallyCreateLeaf(location, quark, Display.getWithNewlines(diagram.getPragma(), quark.getName()),
 				LeafType.STATE, null);
@@ -326,11 +332,8 @@ abstract class CommandLinkStateCommon extends SingleLineCommand2<StateDiagram> {
 			Entity source, Entity target, Display label, LinkType linkType, int length, Direction dir,
 					RegexResult arg) {
 
-		// Generate unique ID for the transition node
-		final String transitionNodeId = generateTransitionNodeId(source, target, label);
-
 		// Create the intermediate transition node
-		final Quark<Entity> transitionQuark = diagram.quarkInContext(true, diagram.cleanId(transitionNodeId));
+		final Quark<Entity> transitionQuark = getFreeTransitionQuark(diagram, source, target, label);
 		final Entity transitionNode = diagram.reallyCreateLeaf(location, transitionQuark, label,
 				LeafType.STATE_TRANSITION_LABEL, null);
 
@@ -384,13 +387,17 @@ abstract class CommandLinkStateCommon extends SingleLineCommand2<StateDiagram> {
 		return CommandExecutionResult.ok();
 	}
 
-	private String generateTransitionNodeId(Entity source, Entity target, Display label) {
-		// Generate a unique ID for the transition node based on source, target, and
-		// label
-		final String sourceId = source.getName();
-		final String targetId = target.getName();
+	// The name is based on source, target and label, followed by the first number
+	// that is still free: several transitions may share the same three. It ends up
+	// in some outputs (SCXML ids), so it must be the same from one run to another.
+	private Quark<Entity> getFreeTransitionQuark(StateDiagram diagram, Entity source, Entity target, Display label) {
 		final String labelText = label.toString().replaceAll("[^a-zA-Z0-9_]", "_");
-		return "transition_" + sourceId + "_" + targetId + "_" + labelText + "_" + System.currentTimeMillis();
+		final String prefix = "transition_" + source.getName() + "_" + target.getName() + "_" + labelText + "_";
+		for (int i = 1;; i++) {
+			final Quark<Entity> quark = diagram.quarkInContext(true, diagram.cleanId(prefix + i));
+			if (quark.getData() == null)
+				return quark;
+		}
 	}
 
 }

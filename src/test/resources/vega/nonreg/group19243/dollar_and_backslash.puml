@@ -1,0 +1,10 @@
+---
+output: svg
+---
+@startuml
+hide footbox
+participant Dollar [[https://example.com{Costs <U+0024>5 a month}]]
+participant Backslash [[https://example.com{C:<U+005C>temp}]]
+participant LineBreak [[https://example.com{first\nsecond}]]
+participant NoLineBreak [[https://example.com{first<U+005C>nsecond}]]
+@enduml
