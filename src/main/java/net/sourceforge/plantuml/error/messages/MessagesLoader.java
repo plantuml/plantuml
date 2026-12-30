@@ -420,7 +420,7 @@ public final class MessagesLoader {
 		return result;
 	}
 
-	// "cron:" alone is an empty value, and "cron: []" a list holding one empty value
+	// "cron:" alone is an empty value, and so is each empty element of a list: "cron: ['']"
 	private static CronExpression parseCron(String value) throws InvalidEntryException, CronSyntaxException {
 		if (value.trim().length() == 0)
 			throw new InvalidEntryException("empty cron");
