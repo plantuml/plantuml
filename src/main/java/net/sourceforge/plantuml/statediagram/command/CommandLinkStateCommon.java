@@ -271,8 +271,14 @@ abstract class CommandLinkStateCommon extends SingleLineCommand2<StateDiagram> {
 		if (quark.getData() != null)
 			return quark.getData();
 
-		if (quark.getParent().getData() == null)
-			return null;
+		if (quark.getParent().getData() == null) {
+			// A top-level transition can declare A.x implicitly, just like "state A.x".
+			// Inside a composite, keep rejecting unresolved relative references (#2455).
+			if (diagram.getCurrentGroup().isRoot() == false)
+				return null;
+
+			diagram.ensureParentState(location, quark);
+		}
 
 		return diagram.reallyCreateLeaf(location, quark, Display.getWithNewlines(diagram.getPragma(), quark.getName()),
 				LeafType.STATE, null);
