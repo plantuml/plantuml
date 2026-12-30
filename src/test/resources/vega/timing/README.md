@@ -41,3 +41,4 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 |  | `T05.02` | `T05.02-time-label-offset.puml` | (Timing Diagram) | SVG, text | — |
 |  | `T05.03` | `T05.03-unknown-time-label-message.puml` | (Error) | Error status 400 on line 8 | — |
 |  | `T05.04` | `T05.04-unknown-time-label-state.puml` | (Error) | Error status 400 on line 7 | — |
+|  | `T05.05` | `T05.05-use-date-format.puml` | (Timing Diagram) | SVG, text | — |
