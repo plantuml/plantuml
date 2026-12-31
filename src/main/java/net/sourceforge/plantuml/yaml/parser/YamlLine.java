@@ -73,7 +73,7 @@ public class YamlLine {
 		if (trimmedLine.startsWith("{"))
 			throw new YamlSyntaxException("flow mappings {...} are not supported");
 
-		final int colonIndex = findColonSeparator(trimmedLine);
+		final int colonIndex = findColonSeparator(trimmedLine, listItem);
 		if (colonIndex == -1)
 			if (listItem)
 				return new YamlLine(YamlLineType.PLAIN_ELEMENT_LIST, count, null, unquote(trimmedLine), null, listItem);
@@ -103,7 +103,9 @@ public class YamlLine {
 
 	// Find the colon that separates key from value,
 	// skipping colons inside quoted strings.
-	private static int findColonSeparator(String line) {
+	// In a list item, a plain key needs a space after its colon: "- 8080:80" and
+	// "- http://plantuml.com" are texts.
+	private static int findColonSeparator(String line, boolean listItem) {
 		char inQuote = '\0';
 		for (int i = 0; i < line.length(); i++) {
 			final char c = line.charAt(i);
@@ -115,10 +117,17 @@ public class YamlLine {
 			} else if (c == '"' || c == '\'') {
 				inQuote = c;
 			} else if (c == ':') {
-				return i;
+				if (listItem == false || i + 1 == line.length() || line.charAt(i + 1) == ' '
+						|| isQuoted(line.substring(0, i)))
+					return i;
 			}
 		}
 		return -1;
+	}
+
+	private static boolean isQuoted(String str) {
+		return str.length() > 1 && (str.charAt(0) == '"' || str.charAt(0) == '\'')
+				&& str.charAt(str.length() - 1) == str.charAt(0);
 	}
 
 	private static List<String> toList(String rawValue) {

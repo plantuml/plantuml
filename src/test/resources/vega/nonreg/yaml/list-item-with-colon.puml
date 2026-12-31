@@ -1,0 +1,15 @@
+---
+output: svg
+---
+@startyaml
+web:
+  image: nginx:1.27
+  ports:
+    - 8080:80
+    - "127.0.0.1:8443:443"
+  links:
+    - http://plantuml.com
+  roles:
+    - nginx:1.27: web
+    - "name":vibrant
+@endyaml
