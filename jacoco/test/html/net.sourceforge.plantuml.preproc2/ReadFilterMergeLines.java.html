@@ -57,8 +57,8 @@ import net.sourceforge.plantuml.utils.StartUtils;
 			public StringLocated readLine() throws IOException {
 <span class="fc" id="L58">				StringLocated result = source.readLine();</span>
 <span class="fc bfc" id="L59" title="All 4 branches covered.">				if (result != null &amp;&amp; StartUtils.isStartDirective(result.getString())</span>
-<span class="pc bpc" id="L60" title="1 of 2 branches missed.">						&amp;&amp; isDitaa(result.getString())) {</span>
-<span class="nc" id="L61">					this.manageEndingBackslash = false;</span>
+<span class="fc bfc" id="L60" title="All 2 branches covered.">						&amp;&amp; isDitaa(result.getString())) {</span>
+<span class="fc" id="L61">					this.manageEndingBackslash = false;</span>
 				}
 <span class="fc bfc" id="L63" title="All 4 branches covered.">				if (result != null &amp;&amp; StartUtils.isEndDirective(result.getString())) {</span>
 <span class="fc" id="L64">					this.manageEndingBackslash = true;</span>
@@ -66,13 +66,13 @@ import net.sourceforge.plantuml.utils.StartUtils;
 
 <span class="fc" id="L67">				ReadLine sourceWithoutComment = null;</span>
 
-<span class="pc bpc" id="L69" title="1 of 6 branches missed.">				while (result != null &amp;&amp; manageEndingBackslash &amp;&amp; StringUtils.endsWithBackslash(result.getString())) {</span>
+<span class="fc bfc" id="L69" title="All 6 branches covered.">				while (result != null &amp;&amp; manageEndingBackslash &amp;&amp; StringUtils.endsWithBackslash(result.getString())) {</span>
 <span class="fc bfc" id="L70" title="All 2 branches covered.">					if (sourceWithoutComment == null) {</span>
 <span class="fc" id="L71">						sourceWithoutComment = new ReadFilterQuoteComment().applyFilter(source);</span>
 					}
 <span class="fc" id="L73">					final StringLocated next = sourceWithoutComment.readLine();</span>
-<span class="pc bpc" id="L74" title="1 of 2 branches missed.">					if (next == null) {</span>
-<span class="nc" id="L75">						break;</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">					if (next == null) {</span>
+<span class="fc" id="L75">						break;</span>
 					} else {
 <span class="fc" id="L77">						result = result.mergeEndBackslash(next);</span>
 					}

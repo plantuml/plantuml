@@ -105,6 +105,8 @@ loadScripts(document, 'script');</script>
  <li>If there is no <code>@startxxx</code> line at all, leading blank lines are
  removed and the text is wrapped in <code>@startuml</code> / <code>@enduml</code>
  (the <code>@enduml</code> is not added if the text already has one).</li>
+ <li>A line that ends with a backslash is merged with the next one, as when
+ reading a file.</li>
  </ul>
 
  Each kept line keeps its position in the editor, so that error messages
