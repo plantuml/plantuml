@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.Locale;
 
 import net.sourceforge.plantuml.chart.CartesianChart;
+import net.sourceforge.plantuml.chart.ChartDateTime;
 import net.sourceforge.plantuml.chart.ChartSeries;
 import net.sourceforge.plantuml.chart.ChartTicks;
 import net.sourceforge.plantuml.chart.PieChart;
@@ -103,7 +104,9 @@ final class ValueTableTxt {
 				if (value == null)
 					continue;
 				final String name;
-				if (s.hasExplicitXValues())
+				if (s.hasExplicitXValues() && chart.isDateTimeAxis())
+					name = ChartDateTime.formatFull(s.getXValues().get(i));
+				else if (s.hasExplicitXValues())
 					name = ChartTicks.formatValue(s.getXValues().get(i));
 				else if (i < categories.size())
 					name = categories.get(i);

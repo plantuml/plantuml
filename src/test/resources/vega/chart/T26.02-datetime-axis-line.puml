@@ -1,0 +1,11 @@
+---
+output: svg, utxt, atxt
+---
+@startchart
+title Temperature during the day
+v-axis 10 --> 20
+line "Temp"
+  * 2026-12-28T07:20 : 12.07
+  * 2026-12-28T08:20 : 13.07
+  * 2026-12-28T12:15 : 19.08
+@endchart

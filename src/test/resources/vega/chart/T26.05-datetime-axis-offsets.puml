@@ -1,0 +1,11 @@
+---
+output: svg, utxt, atxt
+---
+@startchart
+title Temperature during the day
+scatter
+  * 2026-12-28T10:15:00+03:00 : 12.07
+  * 2026-12-28T07:20:47Z : 12.57
+  * 2026-12-28T08:20:47Z : 13.07
+  * 2026-12-28T12:15:00Z : 19.08
+@endchart

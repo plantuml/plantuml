@@ -85,10 +85,17 @@ final class ChartCartesianData {
 		for (int i = 0; i < items.size(); i++) {
 			String item = items.get(i).trim();
 			final List<String> parts = split(item, ':');
-			if (parts.size() > 2)
-				return result.fail("Too many ':' in \"" + item + "\": quote the key");
-			final String key = parts.size() == 2 ? ChartDataItems.unquote(parts.get(0).trim()) : null;
-			if (key != null) {
+			String key = null;
+			if (parts.size() > 2) {
+				// The colons of a date-time written as a key, as in "2026-12-28T07:20:47 : 12",
+				// are not separators: the key is the date-time at the start of the item
+				final List<String> dateTime = ChartDataItems.splitDateTimeKey(item);
+				if (dateTime == null)
+					return result.fail("Too many ':' in \"" + item + "\": quote the key");
+				key = dateTime.get(0);
+				item = dateTime.get(1);
+			} else if (parts.size() == 2) {
+				key = ChartDataItems.unquote(parts.get(0).trim());
 				item = parts.get(1).trim();
 				if (key.isEmpty())
 					return result.fail("Empty key before the value " + item);

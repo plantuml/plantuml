@@ -76,6 +76,7 @@ public class ChartRenderer {
 	private final ChartDiagram.StackMode stackMode;
 	private final ChartDiagram.Orientation orientation;
 	private final List<ChartAnnotation> annotations;
+	private final boolean dateTimeAxis;
 
 	// Layout constants
 	private static final double MARGIN = 20;
@@ -103,6 +104,7 @@ public class ChartRenderer {
 		this.legendPosition = chart.getLegendPosition();
 		this.stackMode = chart.getStackMode();
 		this.annotations = chart.getAnnotations();
+		this.dateTimeAxis = chart.isDateTimeAxis();
 	}
 
 	public XDimension2D calculateDimension(StringBounder stringBounder) {
@@ -405,8 +407,10 @@ public class ChartRenderer {
 			}
 		}
 		} else if (xAxis != null) {
-			// Draw numeric x-axis ticks for coordinate-pair mode
-			for (ChartTicks.Tick tick : ChartTicks.numericTicks(xAxis, xAxisTickSpacing)) {
+			// Draw numeric x-axis ticks for coordinate-pair mode (labeled as date-times on
+			// a date-time axis)
+			for (ChartTicks.Tick tick : dateTimeAxis ? ChartTicks.dateTimeTicks(xAxis, xAxisTickSpacing)
+					: ChartTicks.numericTicks(xAxis, xAxisTickSpacing)) {
 				final double x = xAxis.valueToPixel(tick.getValue(), 0, width);
 
 				// Draw tick mark
@@ -542,7 +546,8 @@ public class ChartRenderer {
 						ugGrid.apply(UTranslate.dx((i + 0.5) * plotWidth / count)).draw(ULine.vline(plotHeight));
 			} else if (xAxis != null && horizontal == false) {
 				// Same ticks as drawXAxis
-				for (ChartTicks.Tick tick : ChartTicks.numericTicks(xAxis, xAxisTickSpacing)) {
+				for (ChartTicks.Tick tick : dateTimeAxis ? ChartTicks.dateTimeTicks(xAxis, xAxisTickSpacing)
+						: ChartTicks.numericTicks(xAxis, xAxisTickSpacing)) {
 					final double x = xAxis.valueToPixel(tick.getValue(), 0, plotWidth);
 					ugGrid.apply(UTranslate.dx(x)).draw(ULine.vline(plotHeight));
 				}

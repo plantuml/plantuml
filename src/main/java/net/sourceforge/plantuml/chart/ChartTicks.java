@@ -164,6 +164,54 @@ public final class ChartTicks {
 	}
 
 	/**
+	 * The ticks of a date-time h-axis (ISO date-time keys placed by elapsed time,
+	 * see {@link ChartDateTime}): one every "spacing" seconds when given, else
+	 * about ten, at round intervals of a second, a minute, an hour or a day. They
+	 * are placed by their value, as the points of the series, and labeled as
+	 * date-times.
+	 */
+	public static List<Tick> dateTimeTicks(ChartAxis axis, Integer spacing) {
+		if (axis == null)
+			return Collections.emptyList();
+		final List<Tick> result = new ArrayList<>();
+		final double range = axis.getMax() - axis.getMin();
+		final double tickInterval = spacing != null && spacing > 0 ? spacing : dateTimeInterval(range);
+
+		final double startValue = Math.floor(axis.getMin() / tickInterval) * tickInterval;
+		for (double value = startValue; value <= axis.getMax() + tickInterval * 0.01; value += tickInterval) {
+			// Skip if outside axis range
+			if (value < axis.getMin() - tickInterval * 0.01 || value > axis.getMax() + tickInterval * 0.01)
+				continue;
+			result.add(new Tick(value, (value - axis.getMin()) / range,
+					ChartDateTime.formatTick(value, tickInterval, range)));
+		}
+		return result;
+	}
+
+	// The round interval of a date-time axis giving about ten ticks: a multiple of a
+	// second, a minute or an hour, then one or more days (a week, a month of 30 days,
+	// a year of 365 days)
+	private static double dateTimeInterval(double range) {
+		for (double step : new double[] { 1, 2, 5, 10, 15, 30 })
+			if (fits(range, step))
+				return step;
+		for (double step : new double[] { 60, 120, 300, 600, 900, 1800 })
+			if (fits(range, step))
+				return step;
+		for (double step : new double[] { 3600, 7200, 10800, 14400, 21600, 43200 })
+			if (fits(range, step))
+				return step;
+		for (double step : new double[] { 86400, 172800, 604800, 1209600, 2592000, 5184000, 7776000, 31536000 })
+			if (fits(range, step))
+				return step;
+		return Math.ceil(range / 10.0);
+	}
+
+	private static boolean fits(double range, double interval) {
+		return range / interval <= 10;
+	}
+
+	/**
 	 * A value on a value axis, or on a point label: 0.80 is written 0.8, as the
 	 * automatic range gives ticks like 0, 0.8, 1.6 ...
 	 */
