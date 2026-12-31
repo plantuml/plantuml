@@ -45,5 +45,11 @@ tmp
 node_modules/
 other
 
+# Jars downloaded by tools/clide_elk/fetch_elk_jars.py; the stubs are committed
+/.clide/*.jar
+/.clide/*.jar.part
+!/.clide/*-stub.jar
+!/.clide/opentest4j-*.jar
+
 # Executable copied by compilec.bat
 /plantuml.exe

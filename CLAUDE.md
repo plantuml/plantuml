@@ -25,6 +25,8 @@ ant dist          # compiles src/main/java and produces ./plantuml.jar
 ```
 
 `.clide/` holds the committed compile-only stubs (TeaVM, Ant, opentest4j; OpenPDF is part of the sources, in `src/main/java/org/openpdf`).
+The ELK jars also go there, but they are ignored by git: `tools/clide_elk/fetch_elk_jars.py`
+gets them.
 The test jars themselves (JUnit 5, JUnit Pioneer, XMLUnit) are **not** committed:
 clide unpacks them into the gitignored `.clide/tmp/jar-junit/` the first time it
 opens this project, and they can also be copied from a clide checkout (`lib/`).
@@ -42,6 +44,29 @@ java -jar .clide/tmp/jar-junit/junit-platform-console-standalone-*.jar execute \
 
 `src/test/resources` must be on the runtime classpath, and the working directory
 must be the repository root (Vega resolves `src/test/resources/vega` relatively).
+
+### With ELK, without Gradle
+
+The Ant build leaves the ELK code out: with its `plantuml.jar`, `!pragma layout elk`
+is ignored. To run the ELK code, put the ELK jars into `.clide/`
+(`python3 tools/clide_elk/fetch_elk_jars.py`, see the clide section) and compile the
+sources directly, with a JDK 21:
+
+```bash
+mkdir -p /tmp/classes /tmp/testclasses
+CP=".clide/*:.clide/tmp/jar-junit/*"
+javac -nowarn -encoding UTF-8 -d /tmp/classes -cp "$CP" $(find src/main/java -name "*.java")
+javac -nowarn -encoding UTF-8 -d /tmp/testclasses -cp "/tmp/classes:$CP" $(find src/test/java -name "*.java")
+
+# the console runner does not expand "*" in its own -cp: list the jars
+JARS=$(ls .clide/*.jar .clide/tmp/jar-junit/junit-pioneer-*.jar .clide/tmp/jar-junit/xmlunit-*.jar | tr '\n' ':')
+java -jar .clide/tmp/jar-junit/junit-platform-console-standalone-*.jar execute \
+     -cp "/tmp/classes:/tmp/testclasses:src/main/resources:src/test/resources:$JARS" \
+     --select-class net.sourceforge.plantuml.elk.ElkPortTest --details=summary
+
+# a diagram with "!pragma layout elk"
+java -cp "/tmp/classes:src/main/resources:.clide/*" net.sourceforge.plantuml.Run -tsvg -pipe < test.puml
+```
 
 ## Reproducing a diagram from the command line
 
@@ -173,12 +198,18 @@ git clone --depth 1 https://github.com/plantuml/clide ../clide
 **Step 1 - start the daemon, once.** From the repository root:
 
 ```bash
+python3 tools/clide_elk/fetch_elk_jars.py   # ELK jars into .clide/ (gitignored)
 python3 ../clide/start_clide.py .
 # prints the boot trace, then a line ending "... is ready to use." - proceed once you see it
 ls .clide/tmp/jar-junit/   # the JUnit jars should now be there
 ```
 
-It launches the daemon detached, prints its boot trace live and waits for it to
+The first command takes the jars from the Gradle cache or from Maven Central.
+Without them clide still works, but it reports false errors in the `elk` package
+and `ElkPortTest` checks nothing. The daemon reads `.clide/` only when it starts:
+fetch the jars before.
+
+`start_clide.py` launches the daemon detached, prints its boot trace live and waits for it to
 be ready. One daemon per project, reused for the whole session. Running the same
 command again is safe: it recognizes the running daemon and starts nothing
 further. A client that finds no daemon fails with a message naming this exact
