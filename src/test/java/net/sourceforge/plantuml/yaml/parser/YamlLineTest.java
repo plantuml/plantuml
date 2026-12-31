@@ -251,6 +251,23 @@ class YamlLineTest {
 	}
 
 	@Test
+	void testApostropheInPlainScalar() {
+		final YamlLine line = YamlLine.build("don't: panic");
+		assertEquals("don't", line.getKey());
+		assertEquals("panic", line.getValue());
+		assertEquals("don't panic", YamlLine.build("name: don't panic # comment").getValue());
+	}
+
+	@Test
+	void testDoubledQuoteInFlowSequence() {
+		final YamlLine line = YamlLine.build("colors: ['don''t', 'x\\ny']");
+		assertEquals(2, line.getValues().size());
+		assertEquals("don't", line.getValues().get(0));
+		// A backslash is literal in a single-quoted scalar
+		assertEquals("x\\ny", line.getValues().get(1));
+	}
+
+	@Test
 	void testListDash() {
 		YamlLine yamlLine = YamlLine.build("  -");
 		assertEquals(3, yamlLine.getIndent());
