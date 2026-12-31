@@ -44,10 +44,10 @@ import net.sourceforge.plantuml.utils.NumberParser;
 
 public class DottedNumber {
 
-	private final List<Integer> nums;
+	private final List<Long> nums;
 	private final List<String> separators;
 
-	private DottedNumber(List<Integer> nums, List<String> separators) {
+	private DottedNumber(List<Long> nums, List<String> separators) {
 		this.nums = nums;
 		this.separators = separators;
 	}
@@ -55,16 +55,17 @@ public class DottedNumber {
 	private static final Pattern p = Pattern.compile("(\\d+)|(\\D+)");
 
 	/**
-	 * @return null when a number is too large for an int
+	 * @return null when a number is too large for a long
 	 */
 	public static DottedNumber create(String value) {
 		final Matcher m = p.matcher(value);
-		final List<Integer> nums = new ArrayList<>();
+		final List<Long> nums = new ArrayList<>();
 		final List<String> separators = new ArrayList<>();
 		while (m.find()) {
 			final String part = m.group();
 			if (isDigit(part.charAt(0))) {
-				final Integer num = NumberParser.parseIntOrNull(part);
+				// use long so that a date-like start such as 20240101001 fits
+				final Long num = NumberParser.parseLongOrNull(part, 10);
 				if (num == null)
 					return null;
 				nums.add(num);
@@ -93,7 +94,7 @@ public class DottedNumber {
 
 	public void incrementMinor(int step) {
 		final int last = nums.size() - 1;
-		final int newValue = nums.get(last) + step;
+		final long newValue = nums.get(last) + step;
 		nums.set(last, newValue);
 	}
 
@@ -104,9 +105,9 @@ public class DottedNumber {
 
 	public void incrementIntermediate(int position) {
 		final int intermediate = position;
-		final int newValue = nums.get(intermediate) + 1;
+		final long newValue = nums.get(intermediate) + 1;
 		for (int i = intermediate + 1; i < nums.size(); i++) {
-			nums.set(i, 1);
+			nums.set(i, 1L);
 		}
 		nums.set(intermediate, newValue);
 	}

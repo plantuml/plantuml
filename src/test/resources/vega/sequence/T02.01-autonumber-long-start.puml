@@ -1,0 +1,10 @@
+---
+output: debug
+expected-debug:
+  contains: 20240101002
+---
+@startuml
+autonumber 20240101001
+Alice -> Bob : first
+Bob -> Alice : second
+@enduml
