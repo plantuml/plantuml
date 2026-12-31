@@ -37,6 +37,7 @@ package net.sourceforge.plantuml.tim.builtin;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.PatternSyntaxException;
 
 import net.sourceforge.plantuml.json.JsonArray;
 import net.sourceforge.plantuml.text.StringLocated;
@@ -67,7 +68,12 @@ public class SplitStrRegex extends SimpleReturnFunction {
 		final String str = values.get(0).toString();
 		final String separator = values.get(1).toString();
 
-		final String[] parts = str.split(separator);
+		final String[] parts;
+		try {
+			parts = str.split(separator);
+		} catch (PatternSyntaxException e) {
+			throw new EaterException("%splitstr_regex: bad regex " + separator, location);
+		}
 		for(String part : parts)
 			result.add(part);
 

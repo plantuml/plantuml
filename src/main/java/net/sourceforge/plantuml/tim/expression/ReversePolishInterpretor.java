@@ -66,7 +66,11 @@ public class ReversePolishInterpretor {
 			if (trace)
 				System.err.println("rpn " + token);
 			if (token.getTokenType() == TokenType.NUMBER) {
-				stack.addFirst(TValue.fromNumber(token));
+				try {
+					stack.addFirst(TValue.fromNumber(token));
+				} catch (NumberFormatException e) {
+					throw new EaterException("Number too large: " + token.getSurface(), location);
+				}
 			} else if (token.getTokenType() == TokenType.QUOTED_STRING) {
 				stack.addFirst(TValue.fromString(token));
 			} else if (token.getTokenType() == TokenType.JSON_DATA) {
