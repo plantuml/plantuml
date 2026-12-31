@@ -73,7 +73,7 @@ public class YamlLine {
 <span class="pc bpc" id="L73" title="1 of 2 branches missed.">		if (trimmedLine.startsWith(&quot;{&quot;))</span>
 <span class="nc" id="L74">			throw new YamlSyntaxException(&quot;flow mappings {...} are not supported&quot;);</span>
 
-<span class="fc" id="L76">		final int colonIndex = findColonSeparator(trimmedLine);</span>
+<span class="fc" id="L76">		final int colonIndex = findColonSeparator(trimmedLine, listItem);</span>
 <span class="fc bfc" id="L77" title="All 2 branches covered.">		if (colonIndex == -1)</span>
 <span class="fc bfc" id="L78" title="All 2 branches covered.">			if (listItem)</span>
 <span class="fc" id="L79">				return new YamlLine(YamlLineType.PLAIN_ELEMENT_LIST, count, null, unquote(trimmedLine), null, listItem);</span>
@@ -103,197 +103,206 @@ public class YamlLine {
 
 	// Find the colon that separates key from value,
 	// skipping colons inside quoted strings.
-	private static int findColonSeparator(String line) {
-<span class="fc" id="L107">		char inQuote = '\0';</span>
-<span class="fc bfc" id="L108" title="All 2 branches covered.">		for (int i = 0; i &lt; line.length(); i++) {</span>
-<span class="fc" id="L109">			final char c = line.charAt(i);</span>
-<span class="fc bfc" id="L110" title="All 2 branches covered.">			if (inQuote != '\0') {</span>
-<span class="pc bpc" id="L111" title="3 of 4 branches missed.">				if (c == '\\' &amp;&amp; inQuote == '&quot;')</span>
-<span class="nc" id="L112">					i++;</span>
-<span class="fc bfc" id="L113" title="All 2 branches covered.">				else if (c == inQuote)</span>
-<span class="fc" id="L114">					inQuote = '\0';</span>
-<span class="pc bpc" id="L115" title="1 of 4 branches missed.">			} else if (c == '&quot;' || c == '\'') {</span>
-<span class="fc" id="L116">				inQuote = c;</span>
-<span class="fc bfc" id="L117" title="All 2 branches covered.">			} else if (c == ':') {</span>
-<span class="fc" id="L118">				return i;</span>
+	// In a list item, a plain key needs a space after its colon: &quot;- 8080:80&quot; and
+	// &quot;- http://plantuml.com&quot; are texts.
+	private static int findColonSeparator(String line, boolean listItem) {
+<span class="fc" id="L109">		char inQuote = '\0';</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">		for (int i = 0; i &lt; line.length(); i++) {</span>
+<span class="fc" id="L111">			final char c = line.charAt(i);</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">			if (inQuote != '\0') {</span>
+<span class="pc bpc" id="L113" title="3 of 4 branches missed.">				if (c == '\\' &amp;&amp; inQuote == '&quot;')</span>
+<span class="nc" id="L114">					i++;</span>
+<span class="fc bfc" id="L115" title="All 2 branches covered.">				else if (c == inQuote)</span>
+<span class="fc" id="L116">					inQuote = '\0';</span>
+<span class="pc bpc" id="L117" title="1 of 4 branches missed.">			} else if (c == '&quot;' || c == '\'') {</span>
+<span class="fc" id="L118">				inQuote = c;</span>
+<span class="fc bfc" id="L119" title="All 2 branches covered.">			} else if (c == ':') {</span>
+<span class="fc bfc" id="L120" title="All 6 branches covered.">				if (listItem == false || i + 1 == line.length() || line.charAt(i + 1) == ' '</span>
+<span class="fc bfc" id="L121" title="All 2 branches covered.">						|| isQuoted(line.substring(0, i)))</span>
+<span class="fc" id="L122">					return i;</span>
 			}
 		}
-<span class="fc" id="L121">		return -1;</span>
+<span class="fc" id="L125">		return -1;</span>
+	}
+
+	private static boolean isQuoted(String str) {
+<span class="pc bpc" id="L129" title="2 of 6 branches missed.">		return str.length() &gt; 1 &amp;&amp; (str.charAt(0) == '&quot;' || str.charAt(0) == '\'')</span>
+<span class="pc bpc" id="L130" title="1 of 2 branches missed.">				&amp;&amp; str.charAt(str.length() - 1) == str.charAt(0);</span>
 	}
 
 	private static List&lt;String&gt; toList(String rawValue) {
-<span class="fc" id="L125">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L134">		final List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
 
-<span class="fc" id="L127">		final StringBuilder current = new StringBuilder();</span>
+<span class="fc" id="L136">		final StringBuilder current = new StringBuilder();</span>
 
 		// Zero if we are not in a quoted state or
 		// represents the quote character if we are in a quoted string
-<span class="fc" id="L131">		char inQuotedString = '\0';</span>
+<span class="fc" id="L140">		char inQuotedString = '\0';</span>
 
 		// Indicates that the current field started with a quote
-<span class="fc" id="L134">		boolean fieldStartWithQuote = false;</span>
+<span class="fc" id="L143">		boolean fieldStartWithQuote = false;</span>
 
-<span class="fc bfc" id="L136" title="All 2 branches covered.">		for (int i = 0; i &lt; rawValue.length(); i++) {</span>
-<span class="fc" id="L137">			final char c = rawValue.charAt(i);</span>
+<span class="fc bfc" id="L145" title="All 2 branches covered.">		for (int i = 0; i &lt; rawValue.length(); i++) {</span>
+<span class="fc" id="L146">			final char c = rawValue.charAt(i);</span>
 
-<span class="fc bfc" id="L139" title="All 2 branches covered.">			if (inQuotedString != '\0') {</span>
+<span class="fc bfc" id="L148" title="All 2 branches covered.">			if (inQuotedString != '\0') {</span>
 				// Processing a quoted string
-<span class="fc bfc" id="L141" title="All 2 branches covered.">				if (c == '\\') {</span>
+<span class="fc bfc" id="L150" title="All 2 branches covered.">				if (c == '\\') {</span>
 					// Handle escaping: append the next character as is if it exists
-<span class="pc bpc" id="L143" title="1 of 2 branches missed.">					if (i + 1 &lt; rawValue.length()) {</span>
-<span class="fc" id="L144">						current.append(rawValue.charAt(i + 1));</span>
-<span class="fc" id="L145">						i++; // Skip the escaped character</span>
+<span class="pc bpc" id="L152" title="1 of 2 branches missed.">					if (i + 1 &lt; rawValue.length()) {</span>
+<span class="fc" id="L153">						current.append(rawValue.charAt(i + 1));</span>
+<span class="fc" id="L154">						i++; // Skip the escaped character</span>
 					}
-<span class="fc bfc" id="L147" title="All 2 branches covered.">				} else if (c == inQuotedString) {</span>
+<span class="fc bfc" id="L156" title="All 2 branches covered.">				} else if (c == inQuotedString) {</span>
 					// End of the quoted string
-<span class="fc" id="L149">					inQuotedString = '\0';</span>
+<span class="fc" id="L158">					inQuotedString = '\0';</span>
 				} else {
-<span class="fc" id="L151">					current.append(c);</span>
+<span class="fc" id="L160">					current.append(c);</span>
 				}
 			} else {
 				// We are not in a quoted string.
 				// If the field contains only spaces and we encounter a quote,
 				// we consider that the field actually starts with a quote.
-<span class="fc bfc" id="L157" title="All 8 branches covered.">				if (fieldStartWithQuote == false &amp;&amp; current.toString().trim().isEmpty() &amp;&amp; (c == '\'' || c == '&quot;')) {</span>
-<span class="fc" id="L158">					inQuotedString = c;</span>
-<span class="fc" id="L159">					fieldStartWithQuote = true;</span>
-<span class="fc" id="L160">					current.setLength(0); // Clear any preliminary spaces</span>
-<span class="fc bfc" id="L161" title="All 2 branches covered.">				} else if (c == ',') {</span>
+<span class="fc bfc" id="L166" title="All 8 branches covered.">				if (fieldStartWithQuote == false &amp;&amp; current.toString().trim().isEmpty() &amp;&amp; (c == '\'' || c == '&quot;')) {</span>
+<span class="fc" id="L167">					inQuotedString = c;</span>
+<span class="fc" id="L168">					fieldStartWithQuote = true;</span>
+<span class="fc" id="L169">					current.setLength(0); // Clear any preliminary spaces</span>
+<span class="fc bfc" id="L170" title="All 2 branches covered.">				} else if (c == ',') {</span>
 					// The field separator is encountered.
 					// For a quoted field, keep the content as is,
 					// otherwise apply trim.
-<span class="fc bfc" id="L165" title="All 2 branches covered.">					result.add(fieldStartWithQuote ? current.toString() : current.toString().trim());</span>
+<span class="fc bfc" id="L174" title="All 2 branches covered.">					result.add(fieldStartWithQuote ? current.toString() : current.toString().trim());</span>
 					// Reset for the next field
-<span class="fc" id="L167">					current.setLength(0);</span>
-<span class="fc" id="L168">					fieldStartWithQuote = false;</span>
-<span class="pc bpc" id="L169" title="1 of 2 branches missed.">				} else if (c == '\\') {</span>
+<span class="fc" id="L176">					current.setLength(0);</span>
+<span class="fc" id="L177">					fieldStartWithQuote = false;</span>
+<span class="pc bpc" id="L178" title="1 of 2 branches missed.">				} else if (c == '\\') {</span>
 					// Handle escaping outside of quotes
-<span class="nc bnc" id="L171" title="All 2 branches missed.">					if (i + 1 &lt; rawValue.length()) {</span>
-<span class="nc" id="L172">						current.append(rawValue.charAt(i + 1));</span>
-<span class="nc" id="L173">						i++; // Skip the escaped character</span>
+<span class="nc bnc" id="L180" title="All 2 branches missed.">					if (i + 1 &lt; rawValue.length()) {</span>
+<span class="nc" id="L181">						current.append(rawValue.charAt(i + 1));</span>
+<span class="nc" id="L182">						i++; // Skip the escaped character</span>
 					}
 				} else {
-<span class="fc" id="L176">					current.append(c);</span>
+<span class="fc" id="L185">					current.append(c);</span>
 				}
 			}
 		}
 		// Keep quoted empty strings, but skip an absent field in [] or after a trailing comma.
-<span class="fc bfc" id="L181" title="All 2 branches covered.">		final String lastField = fieldStartWithQuote ? current.toString() : current.toString().trim();</span>
-<span class="fc bfc" id="L182" title="All 4 branches covered.">		if (fieldStartWithQuote || lastField.isEmpty() == false)</span>
-<span class="fc" id="L183">			result.add(lastField);</span>
+<span class="fc bfc" id="L190" title="All 2 branches covered.">		final String lastField = fieldStartWithQuote ? current.toString() : current.toString().trim();</span>
+<span class="fc bfc" id="L191" title="All 4 branches covered.">		if (fieldStartWithQuote || lastField.isEmpty() == false)</span>
+<span class="fc" id="L192">			result.add(lastField);</span>
 
-<span class="fc" id="L185">		return result;</span>
+<span class="fc" id="L194">		return result;</span>
 	}
 
-<span class="fc" id="L188">	private YamlLine(YamlLineType type, int indent, String key, String value, List&lt;String&gt; values, boolean listItem) {</span>
-<span class="fc" id="L189">		this.type = type;</span>
-<span class="fc" id="L190">		this.indent = indent;</span>
-<span class="fc" id="L191">		this.key = key;</span>
-<span class="fc" id="L192">		this.value = value;</span>
-<span class="fc" id="L193">		this.values = values;</span>
-<span class="fc" id="L194">		this.listItem = listItem;</span>
-<span class="fc" id="L195">	}</span>
+<span class="fc" id="L197">	private YamlLine(YamlLineType type, int indent, String key, String value, List&lt;String&gt; values, boolean listItem) {</span>
+<span class="fc" id="L198">		this.type = type;</span>
+<span class="fc" id="L199">		this.indent = indent;</span>
+<span class="fc" id="L200">		this.key = key;</span>
+<span class="fc" id="L201">		this.value = value;</span>
+<span class="fc" id="L202">		this.values = values;</span>
+<span class="fc" id="L203">		this.listItem = listItem;</span>
+<span class="fc" id="L204">	}</span>
 
 	/**
 	 * Removes the quotes of a quoted scalar. In a single-quoted scalar, '' is a
 	 * quote; in a double-quoted one, a backslash escapes (\&quot; \\ \n \t \/).
 	 */
 	private static String unquote(String str) {
-<span class="pc bpc" id="L202" title="1 of 4 branches missed.">		if (str == null || str.length() &lt; 2)</span>
-<span class="fc" id="L203">			return str;</span>
+<span class="pc bpc" id="L211" title="1 of 4 branches missed.">		if (str == null || str.length() &lt; 2)</span>
+<span class="fc" id="L212">			return str;</span>
 
-<span class="fc" id="L205">		final char first = str.charAt(0);</span>
-<span class="fc" id="L206">		final char last = str.charAt(str.length() - 1);</span>
-<span class="pc bpc" id="L207" title="1 of 4 branches missed.">		if (first == '\'' &amp;&amp; last == '\'')</span>
-<span class="fc" id="L208">			return str.substring(1, str.length() - 1).replace(&quot;''&quot;, &quot;'&quot;);</span>
-<span class="pc bpc" id="L209" title="1 of 4 branches missed.">		if (first == '&quot;' &amp;&amp; last == '&quot;')</span>
-<span class="fc" id="L210">			return unescapeDoubleQuoted(str.substring(1, str.length() - 1));</span>
+<span class="fc" id="L214">		final char first = str.charAt(0);</span>
+<span class="fc" id="L215">		final char last = str.charAt(str.length() - 1);</span>
+<span class="pc bpc" id="L216" title="1 of 4 branches missed.">		if (first == '\'' &amp;&amp; last == '\'')</span>
+<span class="fc" id="L217">			return str.substring(1, str.length() - 1).replace(&quot;''&quot;, &quot;'&quot;);</span>
+<span class="pc bpc" id="L218" title="1 of 4 branches missed.">		if (first == '&quot;' &amp;&amp; last == '&quot;')</span>
+<span class="fc" id="L219">			return unescapeDoubleQuoted(str.substring(1, str.length() - 1));</span>
 
-<span class="fc" id="L212">		return str;</span>
+<span class="fc" id="L221">		return str;</span>
 	}
 
 	private static String unescapeDoubleQuoted(String s) {
-<span class="fc bfc" id="L216" title="All 2 branches covered.">		if (s.indexOf('\\') == -1)</span>
-<span class="fc" id="L217">			return s;</span>
-<span class="fc" id="L218">		final StringBuilder result = new StringBuilder();</span>
-<span class="fc bfc" id="L219" title="All 2 branches covered.">		for (int i = 0; i &lt; s.length(); i++) {</span>
-<span class="fc" id="L220">			final char c = s.charAt(i);</span>
-<span class="pc bpc" id="L221" title="1 of 4 branches missed.">			if (c != '\\' || i + 1 == s.length()) {</span>
-<span class="fc" id="L222">				result.append(c);</span>
-<span class="fc" id="L223">				continue;</span>
+<span class="fc bfc" id="L225" title="All 2 branches covered.">		if (s.indexOf('\\') == -1)</span>
+<span class="fc" id="L226">			return s;</span>
+<span class="fc" id="L227">		final StringBuilder result = new StringBuilder();</span>
+<span class="fc bfc" id="L228" title="All 2 branches covered.">		for (int i = 0; i &lt; s.length(); i++) {</span>
+<span class="fc" id="L229">			final char c = s.charAt(i);</span>
+<span class="pc bpc" id="L230" title="1 of 4 branches missed.">			if (c != '\\' || i + 1 == s.length()) {</span>
+<span class="fc" id="L231">				result.append(c);</span>
+<span class="fc" id="L232">				continue;</span>
 			}
-<span class="fc" id="L225">			final char next = s.charAt(++i);</span>
-<span class="fc bfc" id="L226" title="All 2 branches covered.">			if (next == 'n')</span>
-<span class="fc" id="L227">				result.append('\n');</span>
-<span class="pc bpc" id="L228" title="1 of 2 branches missed.">			else if (next == 't')</span>
-<span class="nc" id="L229">				result.append('\t');</span>
-<span class="pc bpc" id="L230" title="5 of 6 branches missed.">			else if (next == '&quot;' || next == '\\' || next == '/')</span>
-<span class="fc" id="L231">				result.append(next);</span>
+<span class="fc" id="L234">			final char next = s.charAt(++i);</span>
+<span class="fc bfc" id="L235" title="All 2 branches covered.">			if (next == 'n')</span>
+<span class="fc" id="L236">				result.append('\n');</span>
+<span class="pc bpc" id="L237" title="1 of 2 branches missed.">			else if (next == 't')</span>
+<span class="nc" id="L238">				result.append('\t');</span>
+<span class="pc bpc" id="L239" title="5 of 6 branches missed.">			else if (next == '&quot;' || next == '\\' || next == '/')</span>
+<span class="fc" id="L240">				result.append(next);</span>
 			else
-<span class="nc" id="L233">				result.append(c).append(next);</span>
+<span class="nc" id="L242">				result.append(c).append(next);</span>
 		}
-<span class="fc" id="L235">		return result.toString();</span>
+<span class="fc" id="L244">		return result.toString();</span>
 	}
 
 	public int getIndent() {
-<span class="fc" id="L239">		return indent;</span>
+<span class="fc" id="L248">		return indent;</span>
 	}
 
 	@DuplicateCode(reference = &quot;YamlLines&quot;)
 	private static String removeYamlComment(String s) {
-<span class="pc bpc" id="L244" title="1 of 4 branches missed.">		if (s == null || s.isEmpty())</span>
-<span class="fc" id="L245">			return s;</span>
+<span class="pc bpc" id="L253" title="1 of 4 branches missed.">		if (s == null || s.isEmpty())</span>
+<span class="fc" id="L254">			return s;</span>
 
-<span class="fc" id="L247">		char inQuoteChar = '\0';</span>
+<span class="fc" id="L256">		char inQuoteChar = '\0';</span>
 
-<span class="fc bfc" id="L249" title="All 2 branches covered.">		if (s.charAt(0) == '#')</span>
-<span class="fc" id="L250">			return &quot;&quot;;</span>
+<span class="fc bfc" id="L258" title="All 2 branches covered.">		if (s.charAt(0) == '#')</span>
+<span class="fc" id="L259">			return &quot;&quot;;</span>
 
-<span class="fc bfc" id="L252" title="All 2 branches covered.">		for (int i = 0; i &lt; s.length(); i++) {</span>
-<span class="fc" id="L253">			final char c = s.charAt(i);</span>
+<span class="fc bfc" id="L261" title="All 2 branches covered.">		for (int i = 0; i &lt; s.length(); i++) {</span>
+<span class="fc" id="L262">			final char c = s.charAt(i);</span>
 
-<span class="fc bfc" id="L255" title="All 4 branches covered.">			if (c == '\'' || c == '&quot;')</span>
-<span class="fc bfc" id="L256" title="All 2 branches covered.">				if (inQuoteChar == '\0')</span>
-<span class="fc" id="L257">					inQuoteChar = c;</span>
-<span class="fc bfc" id="L258" title="All 2 branches covered.">				else if (c == inQuoteChar)</span>
-<span class="fc" id="L259">					inQuoteChar = '\0';</span>
+<span class="fc bfc" id="L264" title="All 4 branches covered.">			if (c == '\'' || c == '&quot;')</span>
+<span class="fc bfc" id="L265" title="All 2 branches covered.">				if (inQuoteChar == '\0')</span>
+<span class="fc" id="L266">					inQuoteChar = c;</span>
+<span class="fc bfc" id="L267" title="All 2 branches covered.">				else if (c == inQuoteChar)</span>
+<span class="fc" id="L268">					inQuoteChar = '\0';</span>
 
-<span class="fc bfc" id="L261" title="All 8 branches covered.">			if (inQuoteChar == '\0' &amp;&amp; i &lt; s.length() - 1 &amp;&amp; c == ' ' &amp;&amp; s.charAt(i + 1) == '#')</span>
-<span class="fc" id="L262">				return s.substring(0, i);</span>
+<span class="fc bfc" id="L270" title="All 8 branches covered.">			if (inQuoteChar == '\0' &amp;&amp; i &lt; s.length() - 1 &amp;&amp; c == ' ' &amp;&amp; s.charAt(i + 1) == '#')</span>
+<span class="fc" id="L271">				return s.substring(0, i);</span>
 
 		}
 
-<span class="fc" id="L266">		return s;</span>
+<span class="fc" id="L275">		return s;</span>
 	}
 
 	public String getKey() {
-<span class="fc" id="L270">		return key;</span>
+<span class="fc" id="L279">		return key;</span>
 	}
 
 	public String getValue() {
-<span class="pc bpc" id="L274" title="2 of 8 branches missed.">		if (type == YamlLineType.KEY_AND_VALUE || type == YamlLineType.KEY_AND_FLOW_SEQUENCE</span>
+<span class="pc bpc" id="L283" title="2 of 8 branches missed.">		if (type == YamlLineType.KEY_AND_VALUE || type == YamlLineType.KEY_AND_FLOW_SEQUENCE</span>
 				|| type == YamlLineType.PLAIN_ELEMENT_LIST || type == YamlLineType.NO_KEY_ONLY_TEXT)
-<span class="fc" id="L276">			return value;</span>
-<span class="nc" id="L277">		throw new IllegalStateException(type.name());</span>
+<span class="fc" id="L285">			return value;</span>
+<span class="nc" id="L286">		throw new IllegalStateException(type.name());</span>
 	}
 
 	public boolean isListItem() {
-<span class="fc" id="L281">		return listItem;</span>
+<span class="fc" id="L290">		return listItem;</span>
 	}
 
 	public YamlLineType getType() {
-<span class="fc" id="L285">		return type;</span>
+<span class="fc" id="L294">		return type;</span>
 	}
 
 	public List&lt;String&gt; getValues() {
-<span class="pc bpc" id="L289" title="1 of 2 branches missed.">		if (type == YamlLineType.KEY_AND_FLOW_SEQUENCE)</span>
-<span class="fc" id="L290">			return MyCollections.unmodifiableList(values);</span>
-<span class="nc" id="L291">		throw new IllegalStateException(type.name());</span>
+<span class="pc bpc" id="L298" title="1 of 2 branches missed.">		if (type == YamlLineType.KEY_AND_FLOW_SEQUENCE)</span>
+<span class="fc" id="L299">			return MyCollections.unmodifiableList(values);</span>
+<span class="nc" id="L300">		throw new IllegalStateException(type.name());</span>
 	}
 
 	@Override
 	public String toString() {
-<span class="nc" id="L296">		return &quot;YamlLine(&quot; + type + &quot; indent=&quot; + indent + &quot;, key=&quot; + key + &quot;, value=&quot; + value + &quot;)&quot;;</span>
+<span class="nc" id="L305">		return &quot;YamlLine(&quot; + type + &quot; indent=&quot; + indent + &quot;, key=&quot; + key + &quot;, value=&quot; + value + &quot;)&quot;;</span>
 	}
 
 }
