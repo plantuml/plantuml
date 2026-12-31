@@ -1,0 +1,14 @@
+---
+output: svg
+expected-description: (EBNF)
+tag: ebnf
+---
+@startebnf
+integer
+= digit, {digit};
+
+digit
+=
+  '0' | '1'
+;
+@endebnf

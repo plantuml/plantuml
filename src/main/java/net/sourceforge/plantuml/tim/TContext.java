@@ -221,10 +221,12 @@ public class TContext {
 		return result;
 	}
 
+	private boolean ebnf;
+
 	private CodeIterator buildCodeIterator(TMemory memory, List<StringLocated> body, TFunctionType ftype) {
 		final CodeIterator it10 = new CodeIteratorImpl(collapsePython(body, ftype));
 		final CodeIterator it20 = new CodeIteratorLongComment(it10, debug);
-		final CodeIterator it30 = new CodeIteratorShortComment(it20, debug);
+		final CodeIterator it30 = new CodeIteratorShortComment(it20, debug, ebnf);
 		final CodeIterator it40 = new CodeIteratorInnerComment(it30);
 		final CodeIterator it50 = new CodeIteratorSub(it40, subs, this, memory);
 		final CodeIterator it60 = new CodeIteratorReturnFunction(it50, this, memory, functionsSet, debug);
@@ -237,6 +239,11 @@ public class TContext {
 
 		final CodeIterator it = it110;
 		return it;
+	}
+
+	/** In EBNF, a line starting with a quote can be a terminal and not a comment. */
+	public void setEbnf(boolean ebnf) {
+		this.ebnf = ebnf;
 	}
 
 	public TValue executeLines(TMemory memory, List<StringLocated> body, TFunctionType ftype, boolean modeSpecial)
@@ -302,7 +309,8 @@ public class TContext {
 
 	private TValue executeOneLineNotSafe(TMemory memory, StringLocated s, TFunctionType ftype, boolean modeSpecial)
 			throws EaterException {
-		final TLineType type = s.getType();
+		// CodeIteratorShortComment has removed the comments: what is left are EBNF terminals
+		final TLineType type = s.getType() == TLineType.COMMENT_SIMPLE ? TLineType.PLAIN : s.getType();
 
 		if (type == TLineType.INCLUDESUB) {
 			this.executeIncludesub(memory, s);

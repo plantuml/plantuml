@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="EBNF" height="215px" preserveAspectRatio="none" style="width:250px;height:215px;background:#FFFFFF;" version="1.1" viewBox="0 0 250 215" width="250px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <text fill="#000" font-size="14" font-weight="700" textLength="42.787" x="10" y="20.889">integer</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="40" x2="40" y1="46" y2="46"/>
+    <rect fill="#F1F1F1" height="24" rx="5" ry="5" style="stroke:#181818;stroke-width:1.5;" width="35.725" x="40" y="34"/>
+    <text fill="#000" font-size="14" textLength="25.725" x="45" y="49.889">digit</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="75.725" x2="95.725" y1="46" y2="46"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="95.725" x2="209.45" y1="46" y2="46"/>
+    <path d="M139.215,46 L139.215,43 L145.215,46 L139.215,49 L139.215,46" fill="#181818"/>
+    <path d="M95.725,46 C104.725,46 107.725,54 107.725,63 C107.725,72 110.725,80 119.725,80" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <path d="M185.45,80 C194.45,80 197.45,72 197.45,63 C197.45,54 200.45,46 209.45,46" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <path d="M127.725,72 C127.725,78 129.725,80 135.725,80" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="127.725" x2="127.725" y1="69" y2="72"/>
+    <path d="M127.725,69 C127.725,63 129.725,61 135.725,61" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="134.725" x2="170.45" y1="61" y2="61"/>
+    <path d="M154.16,61 L154.16,58 L148.16,61 L154.16,64 L154.16,61" fill="#181818"/>
+    <path d="M177.45,72 C177.45,78 175.45,80 169.45,80" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="177.45" x2="177.45" y1="69" y2="72"/>
+    <path d="M169.45,61 C175.45,61 177.45,63 177.45,69" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="119.725" x2="134.725" y1="80" y2="80"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="170.45" x2="185.45" y1="80" y2="80"/>
+    <rect fill="#F1F1F1" height="24" rx="5" ry="5" style="stroke:#181818;stroke-width:1.5;" width="35.725" x="134.725" y="68"/>
+    <text fill="#000" font-size="14" textLength="25.725" x="139.725" y="83.889">digit</text>
+    <ellipse cx="14" cy="46" fill="none" rx="4" ry="4" style="stroke:#181818;stroke-width:2;"/>
+    <ellipse cx="239.45" cy="46" fill="#181818" rx="4" ry="4" style="stroke:#181818;stroke-width:1;"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="18" x2="40" y1="46" y2="46"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="209.45" x2="235.45" y1="46" y2="46"/>
+    <path d="M220.45,46 L220.45,43 L226.45,46 L220.45,49 L220.45,46" fill="#181818"/>
+    <text fill="#000" font-size="14" font-weight="700" textLength="25.725" x="10" y="117.889">digit</text>
+    <rect fill="none" height="24" style="stroke:#181818;stroke-width:0.5;" width="17.788" x="64" y="131"/>
+    <text fill="#000" font-size="14" x="69" y="146.889">0</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="40" x2="64" y1="143" y2="143"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="81.788" x2="105.788" y1="143" y2="143"/>
+    <rect fill="none" height="24" style="stroke:#181818;stroke-width:0.5;" width="17.788" x="64" y="165"/>
+    <text fill="#000" font-size="14" x="69" y="180.889">1</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="81.788" x2="81.788" y1="177" y2="177"/>
+    <path d="M52,165 C52,174 55,177 64,177" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="52" x2="52" y1="155" y2="165"/>
+    <path d="M40,143 C49,143 52,146 52,155" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <path d="M93.788,165 C93.788,174 90.788,177 81.788,177" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="93.788" x2="93.788" y1="155" y2="165"/>
+    <path d="M93.788,155 C93.788,146 96.788,143 105.788,143" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <ellipse cx="14" cy="143" fill="none" rx="4" ry="4" style="stroke:#181818;stroke-width:2;"/>
+    <ellipse cx="135.788" cy="143" fill="#181818" rx="4" ry="4" style="stroke:#181818;stroke-width:1;"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="18" x2="40" y1="143" y2="143"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="105.788" x2="131.788" y1="143" y2="143"/>
+    <path d="M116.788,143 L116.788,140 L122.788,143 L116.788,146 L116.788,143" fill="#181818"/>
+  </g>
+</svg>

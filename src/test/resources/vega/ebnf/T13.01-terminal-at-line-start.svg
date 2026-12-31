@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="EBNF" height="181px" preserveAspectRatio="none" style="width:176px;height:181px;background:#FFFFFF;" version="1.1" viewBox="0 0 176 181" width="176px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <text fill="#000" font-size="14" font-weight="700" x="10" y="20.889">a</text>
+    <rect fill="none" height="24" style="stroke:#181818;stroke-width:0.5;" width="17.788" x="40" y="34"/>
+    <text fill="#000" font-size="14" x="45" y="49.889">b</text>
+    <ellipse cx="14" cy="46" fill="none" rx="4" ry="4" style="stroke:#181818;stroke-width:2;"/>
+    <ellipse cx="87.788" cy="46" fill="#181818" rx="4" ry="4" style="stroke:#181818;stroke-width:1;"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="18" x2="40" y1="46" y2="46"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="57.787" x2="83.788" y1="46" y2="46"/>
+    <path d="M68.788,46 L68.788,43 L74.788,46 L68.788,49 L68.788,46" fill="#181818"/>
+    <text fill="#000" font-size="14" font-weight="700" x="10" y="83.889">b</text>
+    <rect fill="none" height="24" style="stroke:#181818;stroke-width:0.5;" width="17" x="64" y="97"/>
+    <text fill="#000" font-size="14" x="69" y="112.889">c</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="40" x2="64" y1="109" y2="109"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="81" x2="135.788" y1="109" y2="109"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="64" x2="64" y1="143" y2="143"/>
+    <rect fill="none" height="24" style="stroke:#181818;stroke-width:0.5;" width="17.788" x="64" y="131"/>
+    <text fill="#000" font-size="14" x="69" y="146.889">d</text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="81.788" x2="101.788" y1="143" y2="143"/>
+    <rect fill="none" height="24" style="stroke:#181818;stroke-width:0.5;" width="10" x="101.788" y="131"/>
+    <text fill="#000" font-size="14" x="106.788" y="146.889"> </text>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="111.788" x2="111.788" y1="143" y2="143"/>
+    <path d="M52,131 C52,140 55,143 64,143" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="52" x2="52" y1="121" y2="131"/>
+    <path d="M40,109 C49,109 52,112 52,121" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <path d="M123.788,131 C123.788,140 120.788,143 111.788,143" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="123.788" x2="123.788" y1="121" y2="131"/>
+    <path d="M123.788,121 C123.788,112 126.788,109 135.788,109" fill="none" style="stroke:#181818;stroke-width:1.5;"/>
+    <ellipse cx="14" cy="109" fill="none" rx="4" ry="4" style="stroke:#181818;stroke-width:2;"/>
+    <ellipse cx="165.788" cy="109" fill="#181818" rx="4" ry="4" style="stroke:#181818;stroke-width:1;"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="18" x2="40" y1="109" y2="109"/>
+    <line style="stroke:#181818;stroke-width:1.5;" x1="135.788" x2="161.788" y1="109" y2="109"/>
+    <path d="M146.788,109 L146.788,106 L152.788,109 L146.788,112 L146.788,109" fill="#181818"/>
+  </g>
+</svg>
