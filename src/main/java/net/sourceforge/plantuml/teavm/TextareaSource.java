@@ -35,11 +35,15 @@
  */
 package net.sourceforge.plantuml.teavm;
 
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import net.sourceforge.plantuml.preproc.ReadLine;
+import net.sourceforge.plantuml.preproc2.ReadFilterMergeLines;
 import net.sourceforge.plantuml.text.StringLocated;
 import net.sourceforge.plantuml.utils.LineLocationImpl;
 
@@ -56,6 +60,8 @@ import net.sourceforge.plantuml.utils.LineLocationImpl;
  * <li>If there is no {@code @startxxx} line at all, leading blank lines are
  * removed and the text is wrapped in {@code @startuml} / {@code @enduml}
  * (the {@code @enduml} is not added if the text already has one).</li>
+ * <li>A line that ends with a backslash is merged with the next one, as when
+ * reading a file.</li>
  * </ul>
  *
  * Each kept line keeps its position in the editor, so that error messages
@@ -87,7 +93,7 @@ public class TextareaSource {
 
 		final int start = indexOfStart(all);
 		final String type;
-		final List<StringLocated> result = new ArrayList<>();
+		List<StringLocated> result = new ArrayList<>();
 		if (start == -1) {
 			type = "uml";
 			int first = 0;
@@ -106,11 +112,36 @@ public class TextareaSource {
 			result.addAll(all.subList(start + 1, all.size()));
 		}
 
+		// Before the missing @end line is added: a backslash on the last line must not swallow it
+		result = mergeLines(result);
+
 		if (hasEnd(result) == false) {
 			final LineLocationImpl last = locations.isEmpty() ? beforeFirst : locations.get(locations.size() - 1);
 			result.add(new StringLocated("@end" + type, last.oneLineRead()));
 		}
 
+		return result;
+	}
+
+	private static List<StringLocated> mergeLines(List<StringLocated> lines) {
+		final Iterator<StringLocated> iterator = lines.iterator();
+		final ReadLine source = new ReadLine() {
+			public void close() {
+			}
+
+			public StringLocated readLine() {
+				return iterator.hasNext() ? iterator.next() : null;
+			}
+		};
+		final List<StringLocated> result = new ArrayList<>();
+		try (ReadLine reader = new ReadFilterMergeLines().applyFilter(source)) {
+			StringLocated s;
+			while ((s = reader.readLine()) != null)
+				result.add(s);
+		} catch (IOException e) {
+			// Cannot happen: the lines are in memory
+			throw new IllegalStateException(e);
+		}
 		return result;
 	}
 

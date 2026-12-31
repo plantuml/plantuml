@@ -119,4 +119,30 @@ class TextareaSourceTest {
 		assertEquals(list("@startuml", "@enduml"), strings(create("\n  \n")));
 	}
 
+	@Test
+	void endingBackslashMergesLines() {
+		final List<StringLocated> r = create("@startuml\na->b : one \\\n two \\\n three\nb->c\n@enduml");
+		assertEquals(list("@startuml", "a->b : one  two  three", "b->c", "@enduml"), strings(r));
+		assertEquals(list(0, 1, 4, 5), positions(r));
+	}
+
+	@Test
+	void doubleEndingBackslashIsKept() {
+		assertEquals(list("@startuml", "a->b : one\\\\", "b->c", "@enduml"),
+				strings(create("@startuml\na->b : one\\\\\nb->c\n@enduml")));
+	}
+
+	@Test
+	void endingBackslashDoesNotSwallowAddedTrailer() {
+		final List<StringLocated> r = create("a->b : one \\\n two\\");
+		assertEquals(list("@startuml", "a->b : one  two\\", "@enduml"), strings(r));
+		assertEquals(list(-1, 0, 2), positions(r));
+	}
+
+	@Test
+	void endingBackslashIsKeptInDitaa() {
+		assertEquals(list("@startditaa", "/--\\", "\\--/", "@endditaa"),
+				strings(create("@startditaa\n/--\\\n\\--/\n@endditaa")));
+	}
+
 }
