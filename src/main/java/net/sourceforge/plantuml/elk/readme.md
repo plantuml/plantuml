@@ -3,6 +3,10 @@
 ## Description
 This package provides classes used to export diagram with the [Eclipse Layout Kernel (ELK)](https://plantuml.com/elk) layout engine.
 
+## Working on this package without Gradle
+ELK is a Gradle dependency. For [clide](https://github.com/plantuml/clide), or to compile with `javac`,
+get the jars with [`tools/clide_elk`](/tools/clide_elk). The Ant build leaves this package out.
+
 ## Link
 - [PlantUML 'Eclipse Layout Kernel (ELK)' Engine](https://plantuml.com/elk)
 

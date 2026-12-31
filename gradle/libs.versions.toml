@@ -3,6 +3,8 @@
 #
 # https://docs.gradle.org/current/userguide/platforms.html#sub::toml-dependencies-format
 
+# When elk or xtext-xbase changes, update tools/clide_elk/fetch_elk_jars.py too
+
 [versions]
 ant                 = "1.10.18"
 elk                 = "0.12.2"
