@@ -1,0 +1,13 @@
+---
+output: svg
+---
+@startgantt
+hide footbox
+skinparam roundcorner 8
+Project starts 2021-08-04
+saturday are closed
+[Early] lasts 10 days
+[Early] is 20% complete
+[Half] lasts 10 days
+[Half] is 50% complete
+@endgantt
