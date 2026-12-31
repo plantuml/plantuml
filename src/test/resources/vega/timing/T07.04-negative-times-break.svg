@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="TIMING" height="141px" preserveAspectRatio="none" style="width:626px;height:141px;background:#FFFFFF;" version="1.1" viewBox="0 0 626 141" width="626px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="title" data-source-line="1">
+      <text fill="#000" font-size="14" font-weight="700" textLength="213.238" x="205.381" y="30.889">All the times are negative, with a break</text>
+    </g>
+    <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="20" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;" x1="605" x2="605" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="25" x2="25" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="75" x2="75" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="125" x2="125" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="175" x2="175" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="225" x2="225" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="275" x2="275" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="325" x2="325" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="375" x2="375" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="425" x2="425" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="450" x2="450" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="500" x2="500" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="550" x2="550" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="600" x2="600" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="605" y1="55" y2="55"/>
+    <text fill="#333" font-size="14" font-weight="700" textLength="43.575" x="25" y="65.889">Rocket</text>
+    <line style="stroke:#333;stroke-width:0.5;" x1="20" x2="69.575" y1="70" y2="70"/>
+    <line style="stroke:#333;stroke-width:0.5;" x1="69.575" x2="79.575" y1="70" y2="55"/>
+    <polygon fill="#E2E2F0" points="37,75,263,75,275,87,263,99,37,99,25,87" style="stroke:#006400;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <polygon fill="#E2E2F0" points="287,75,538,75,550,87,538,99,287,99,275,87" style="stroke:#006400;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <polygon fill="#E2E2F0" points="562,75,600,75,600,99,562,99,550,87" style="stroke:#E2E2F0;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M600,75 L562,75 L550,87 L562,99 L600,99" fill="#E2E2F0" style="stroke:#006400;stroke-width:1.5;"/>
+    <text fill="#333" font-size="12" font-weight="700" textLength="23.4" x="138.3" y="90.333">Fuel</text>
+    <text fill="#333" font-size="12" font-weight="700" textLength="34.05" x="395.475" y="90.333">Check</text>
+    <text fill="#333" font-size="12" font-weight="700" textLength="34.725" x="562" y="90.333">Ready</text>
+    <path d="M425,70 L426.5,75.571 L423.5,81.143 L426.5,86.714 L423.5,92.286 L426.5,97.857 L423.5,103.429 L425,109 L450,109 L448.5,103.429 L451.5,97.857 L448.5,92.286 L451.5,86.714 L448.5,81.143 L451.5,75.571 L450,70" fill="#FFF"/>
+    <path d="M425,70 L426.5,75.571 L423.5,81.143 L426.5,86.714 L423.5,92.286 L426.5,97.857 L423.5,103.429 L425,109" fill="none" style="stroke:#333;stroke-width:2;"/>
+    <path d="M450,70 L451.5,75.571 L448.5,81.143 L451.5,86.714 L448.5,92.286 L451.5,97.857 L448.5,103.429 L450,109" fill="none" style="stroke:#333;stroke-width:2;"/>
+    <line style="stroke:#333;stroke-width:2;" x1="25" x2="25" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="75" x2="75" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="125" x2="125" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="175" x2="175" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="225" x2="225" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="275" x2="275" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="325" x2="325" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="375" x2="375" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="425" x2="425" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="450" x2="450" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="500" x2="500" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="550" x2="550" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="600" x2="600" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="425" x2="425" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="450" x2="450" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="25" x2="425" y1="109" y2="109"/>
+    <line style="stroke:#333;stroke-width:2;" x1="450" x2="600" y1="109" y2="109"/>
+    <text fill="#333" font-size="11" textLength="22" x="14" y="123.556">-500</text>
+    <text fill="#333" font-size="11" textLength="22" x="264" y="123.556">-450</text>
+    <text fill="#333" font-size="11" textLength="22" x="403" y="123.556">-420</text>
+    <text fill="#333" font-size="11" textLength="15.881" x="450" y="123.556">-70</text>
+    <text fill="#333" font-size="11" textLength="15.881" x="542.059" y="123.556">-50</text>
+  </g>
+</svg>

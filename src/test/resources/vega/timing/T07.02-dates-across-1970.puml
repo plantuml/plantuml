@@ -1,0 +1,17 @@
+---
+output: svg, debug
+expected-description: (Timing Diagram)
+---
+@startuml
+title The axis starts at the first date, not on 1 January 1970
+
+scale 172800 as 50 pixels
+concise "Party" as P
+
+@1969/12/27
+P is Shopping
+@1969/12/31
+P is Dancing
+@1970/01/04
+P is Sleeping
+@enduml

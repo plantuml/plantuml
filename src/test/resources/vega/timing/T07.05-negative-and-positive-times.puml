@@ -1,0 +1,16 @@
+---
+output: svg, debug
+expected-description: (Timing Diagram)
+---
+@startuml
+title Numbers on both sides of zero: the axis starts at zero
+
+concise "Rocket" as R
+
+@-20
+R is Check
+@-10
+R is Ready
+@10
+R is Up
+@enduml

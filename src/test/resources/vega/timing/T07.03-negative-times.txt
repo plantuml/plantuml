@@ -1,0 +1,216 @@
+DPI: 96
+dimension: [ 597.8704 ; 140.0000 ]
+scaleFactor: 1.0000
+seed: 8669146115588365376
+svgLinkTarget: _top
+hoverPathColorRGB: null
+preserveAspectRatio: none
+
+EMPTY:
+  pt1: [ 10.0000 ; 10.0000 ]
+  pt2: [ 587.8704 ; 45.0000 ]
+
+TEXT:
+  text: All the times are negative: this was a crash
+  position: [ 20.0000 ; 30.8889 ]
+  orientation: 0
+  font: SansSerif.bold/14 [BOLD]
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+EMPTY:
+  pt1: [ 208.9352 ; 45.0000 ]
+  pt2: [ 388.9352 ; 130.0000 ]
+
+LINE:
+  pt1: [ 218.9352 ; 55.0000 ]
+  pt2: [ 218.9352 ; 109.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 378.9352 ; 55.0000 ]
+  pt2: [ 378.9352 ; 109.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 223.9352 ; 55.0000 ]
+  pt2: [ 223.9352 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 273.9352 ; 55.0000 ]
+  pt2: [ 273.9352 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 323.9352 ; 55.0000 ]
+  pt2: [ 323.9352 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 373.9352 ; 55.0000 ]
+  pt2: [ 373.9352 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 218.9352 ; 55.0000 ]
+  pt2: [ 378.9352 ; 55.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff333333
+
+TEXT:
+  text: Rocket
+  position: [ 223.9352 ; 65.8889 ]
+  orientation: 0
+  font: SansSerif.bold/14 [BOLD]
+  color: ff333333
+  extendedColor: NULL_COLOR
+
+LINE:
+  pt1: [ 218.9352 ; 70.0000 ]
+  pt2: [ 317.0401 ; 70.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 317.0401 ; 70.0000 ]
+  pt2: [ 327.0401 ; 55.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff333333
+
+POLYGON:
+  points:
+   - [ 235.9352 ; 75.0000 ]
+   - [ 261.9352 ; 75.0000 ]
+   - [ 273.9352 ; 87.0000 ]
+   - [ 261.9352 ; 99.0000 ]
+   - [ 235.9352 ; 99.0000 ]
+   - [ 223.9352 ; 87.0000 ]
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ff006400
+  backcolor: ffe2e2f0
+
+POLYGON:
+  points:
+   - [ 285.9352 ; 75.0000 ]
+   - [ 311.9352 ; 75.0000 ]
+   - [ 323.9352 ; 87.0000 ]
+   - [ 311.9352 ; 99.0000 ]
+   - [ 285.9352 ; 99.0000 ]
+   - [ 273.9352 ; 87.0000 ]
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ff006400
+  backcolor: ffe2e2f0
+
+POLYGON:
+  points:
+   - [ 335.9352 ; 75.0000 ]
+   - [ 373.9352 ; 75.0000 ]
+   - [ 373.9352 ; 99.0000 ]
+   - [ 335.9352 ; 99.0000 ]
+   - [ 323.9352 ; 87.0000 ]
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ffe2e2f0
+  backcolor: ffe2e2f0
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 50.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 12.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 12.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 12.0000 ; 24.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 50.0000 ; 24.0000 ]
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ff006400
+  backcolor: ffe2e2f0
+
+TEXT:
+  text: Ready
+  position: [ 335.9352 ; 90.3333 ]
+  orientation: 0
+  font: SansSerif.bold/12 [BOLD]
+  color: ff333333
+  extendedColor: NULL_COLOR
+
+LINE:
+  pt1: [ 223.9352 ; 109.0000 ]
+  pt2: [ 223.9352 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 273.9352 ; 109.0000 ]
+  pt2: [ 273.9352 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 323.9352 ; 109.0000 ]
+  pt2: [ 323.9352 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 373.9352 ; 109.0000 ]
+  pt2: [ 373.9352 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 223.9352 ; 109.0000 ]
+  pt2: [ 373.9352 ; 109.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+TEXT:
+  text: -30
+  position: [ 208.0991 ; 123.5556 ]
+  orientation: 0
+  font: SansSerif.plain/11 []
+  color: ff333333
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: -20
+  position: [ 258.0732 ; 123.5556 ]
+  orientation: 0
+  font: SansSerif.plain/11 []
+  color: ff333333
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: -10
+  position: [ 308.0503 ; 123.5556 ]
+  orientation: 0
+  font: SansSerif.plain/11 []
+  color: ff333333
+  extendedColor: NULL_COLOR
+

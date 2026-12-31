@@ -1,0 +1,16 @@
+---
+output: svg, debug
+expected-description: (Timing Diagram)
+---
+@startuml
+title All the dates are before 1970: this was a crash
+
+concise "Apollo 11" as A
+
+@1969/07/16
+A is Launch
+@1969/07/20
+A is Moon
+@1969/07/24
+A is Home
+@enduml

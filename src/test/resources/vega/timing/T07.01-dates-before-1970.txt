@@ -1,0 +1,316 @@
+DPI: 96
+dimension: [ 762.2165 ; 140.0000 ]
+scaleFactor: 1.0000
+seed: -4884294552943501207
+svgLinkTarget: _top
+hoverPathColorRGB: null
+preserveAspectRatio: none
+
+EMPTY:
+  pt1: [ 10.0000 ; 10.0000 ]
+  pt2: [ 752.2165 ; 45.0000 ]
+
+TEXT:
+  text: All the dates are before 1970: this was a crash
+  position: [ 20.0000 ; 30.8889 ]
+  orientation: 0
+  font: SansSerif.bold/14 [BOLD]
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+EMPTY:
+  pt1: [ 141.1082 ; 45.0000 ]
+  pt2: [ 621.1082 ; 130.0000 ]
+
+LINE:
+  pt1: [ 151.1082 ; 55.0000 ]
+  pt2: [ 151.1082 ; 109.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 611.1082 ; 55.0000 ]
+  pt2: [ 611.1082 ; 109.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 156.1082 ; 55.0000 ]
+  pt2: [ 156.1082 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 206.1082 ; 55.0000 ]
+  pt2: [ 206.1082 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 256.1082 ; 55.0000 ]
+  pt2: [ 256.1082 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 306.1082 ; 55.0000 ]
+  pt2: [ 306.1082 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 356.1082 ; 55.0000 ]
+  pt2: [ 356.1082 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 406.1082 ; 55.0000 ]
+  pt2: [ 406.1082 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 456.1082 ; 55.0000 ]
+  pt2: [ 456.1082 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 506.1082 ; 55.0000 ]
+  pt2: [ 506.1082 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 556.1082 ; 55.0000 ]
+  pt2: [ 556.1082 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 606.1082 ; 55.0000 ]
+  pt2: [ 606.1082 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 151.1082 ; 55.0000 ]
+  pt2: [ 611.1082 ; 55.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff333333
+
+TEXT:
+  text: Apollo 11
+  position: [ 156.1082 ; 65.8889 ]
+  orientation: 0
+  font: SansSerif.bold/14 [BOLD]
+  color: ff333333
+  extendedColor: NULL_COLOR
+
+LINE:
+  pt1: [ 151.1082 ; 70.0000 ]
+  pt2: [ 310.2828 ; 70.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 310.2828 ; 70.0000 ]
+  pt2: [ 320.2828 ; 55.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff333333
+
+POLYGON:
+  points:
+   - [ 168.1082 ; 75.0000 ]
+   - [ 344.1082 ; 75.0000 ]
+   - [ 356.1082 ; 87.0000 ]
+   - [ 344.1082 ; 99.0000 ]
+   - [ 168.1082 ; 99.0000 ]
+   - [ 156.1082 ; 87.0000 ]
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ff006400
+  backcolor: ffe2e2f0
+
+POLYGON:
+  points:
+   - [ 368.1082 ; 75.0000 ]
+   - [ 544.1082 ; 75.0000 ]
+   - [ 556.1082 ; 87.0000 ]
+   - [ 544.1082 ; 99.0000 ]
+   - [ 368.1082 ; 99.0000 ]
+   - [ 356.1082 ; 87.0000 ]
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ff006400
+  backcolor: ffe2e2f0
+
+POLYGON:
+  points:
+   - [ 568.1082 ; 75.0000 ]
+   - [ 606.1082 ; 75.0000 ]
+   - [ 606.1082 ; 99.0000 ]
+   - [ 568.1082 ; 99.0000 ]
+   - [ 556.1082 ; 87.0000 ]
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ffe2e2f0
+  backcolor: ffe2e2f0
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 50.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 12.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 12.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 12.0000 ; 24.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 50.0000 ; 24.0000 ]
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ff006400
+  backcolor: ffe2e2f0
+
+TEXT:
+  text: Launch
+  position: [ 217.5746 ; 90.3333 ]
+  orientation: 0
+  font: SansSerif.bold/12 [BOLD]
+  color: ff333333
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: Moon
+  position: [ 433.7473 ; 90.3333 ]
+  orientation: 0
+  font: SansSerif.bold/12 [BOLD]
+  color: ff333333
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: Home
+  position: [ 568.1082 ; 90.3333 ]
+  orientation: 0
+  font: SansSerif.bold/12 [BOLD]
+  color: ff333333
+  extendedColor: NULL_COLOR
+
+LINE:
+  pt1: [ 156.1082 ; 109.0000 ]
+  pt2: [ 156.1082 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 206.1082 ; 109.0000 ]
+  pt2: [ 206.1082 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 256.1082 ; 109.0000 ]
+  pt2: [ 256.1082 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 306.1082 ; 109.0000 ]
+  pt2: [ 306.1082 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 356.1082 ; 109.0000 ]
+  pt2: [ 356.1082 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 406.1082 ; 109.0000 ]
+  pt2: [ 406.1082 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 456.1082 ; 109.0000 ]
+  pt2: [ 456.1082 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 506.1082 ; 109.0000 ]
+  pt2: [ 506.1082 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 556.1082 ; 109.0000 ]
+  pt2: [ 556.1082 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 606.1082 ; 109.0000 ]
+  pt2: [ 606.1082 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 156.1082 ; 109.0000 ]
+  pt2: [ 606.1082 ; 109.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+TEXT:
+  text: 07/16
+  position: [ 129.2962 ; 123.5556 ]
+  orientation: 0
+  font: SansSerif.plain/11 []
+  color: ff333333
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: 07/20
+  position: [ 329.0116 ; 123.5556 ]
+  orientation: 0
+  font: SansSerif.plain/11 []
+  color: ff333333
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: 07/24
+  position: [ 529.0165 ; 123.5556 ]
+  orientation: 0
+  font: SansSerif.plain/11 []
+  color: ff333333
+  extendedColor: NULL_COLOR
+

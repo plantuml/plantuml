@@ -1,0 +1,17 @@
+---
+output: svg, debug
+expected-description: (Timing Diagram)
+---
+@startuml
+title All the times are negative, with a break
+
+concise "Rocket" as R
+
+@-500
+R is Fuel
+@-450
+R is Check
+@-50
+R is Ready
+break -420 to -70
+@enduml

@@ -121,7 +121,7 @@ public class TimingRuler {
 		if (times.size() == 0)
 			this.times.add(new TimeTick(BigDecimal.ZERO, TimingFormat.DECIMAL));
 
-		if (getMax().getTime().signum() > 0 && getMin().getTime().signum() < 0)
+		if (format.isDate() == false && getMax().getTime().signum() > 0 && getMin().getTime().signum() < 0)
 			this.times.add(new TimeTick(BigDecimal.ZERO, TimingFormat.DECIMAL));
 
 	}
@@ -359,7 +359,7 @@ public class TimingRuler {
 				ug.apply(UTranslate.dx(firstTickPosition + i * tickIntervalInPixels)).draw(line);
 			ug.apply(UTranslate.dx(firstTickPosition)).draw(ULine.hline(axisEnd - firstTickPosition));
 		} else {
-			final List<Double> ticks = getRegularTimes(getFirstPositiveOrZeroValue().doubleValue());
+			final List<Double> ticks = getRegularTimes(getAxisStart().doubleValue());
 			for (double time : ticks)
 				ug.apply(UTranslate.dx(getPosInPixelInternal(time))).draw(line);
 			for (Break b : breaks) {
@@ -372,12 +372,12 @@ public class TimingRuler {
 	}
 
 	private double getFirstTickPosition() {
-		return getPosInPixelInternal(getFirstPositiveOrZeroValue().doubleValue());
+		return getPosInPixelInternal(getAxisStart().doubleValue());
 	}
 
 	private double getAxisEnd(TimeAxisStategy timeAxisStategy) {
 		if (timeAxisStategy == TimeAxisStategy.AUTOMATIC && breaks.isEmpty() == false) {
-			final List<Double> ticks = getRegularTimes(getFirstPositiveOrZeroValue().doubleValue());
+			final List<Double> ticks = getRegularTimes(getAxisStart().doubleValue());
 			return getPosInPixelInternal(ticks.get(ticks.size() - 1));
 		}
 		final double firstTickPosition = getFirstTickPosition();
@@ -491,12 +491,17 @@ public class TimingRuler {
 		return format.formatTime(tick.getTime());
 	}
 
-	private BigDecimal getFirstPositiveOrZeroValue() {
-		for (TimeTick time : times)
-			if (time.getTime().signum() >= 0)
-				return time.getTime();
+	/**
+	 * The axis leaves out the negative times, unless there is nothing else. The zero
+	 * of a date is only 1 January 1970: the axis starts at the first date.
+	 */
+	private BigDecimal getAxisStart() {
+		if (format.isDate() == false)
+			for (TimeTick time : times)
+				if (time.getTime().signum() >= 0)
+					return time.getTime();
 
-		throw new IllegalStateException();
+		return getMin().getTime();
 	}
 
 	private Collection<Long> roundValues() {
@@ -517,7 +522,7 @@ public class TimingRuler {
 				if (isTooCloseToBreak(time) == false)
 					result.add((long) time);
 		}
-		if (result.first() < 0 && result.last() > 0)
+		if (format.isDate() == false && result.first() < 0 && result.last() > 0)
 			result.add(0L);
 
 		for (Break b : breaks) {

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="TIMING" height="141px" preserveAspectRatio="none" style="width:334px;height:141px;background:#FFFFFF;" version="1.1" viewBox="0 0 334 141" width="334px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="title" data-source-line="1">
+      <text fill="#000" font-size="14" font-weight="700" textLength="292.337" x="20" y="30.889">Numbers on both sides of zero: the axis starts at zero</text>
+    </g>
+    <line style="stroke:#333;stroke-width:0.5;" x1="61.669" x2="61.669" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;" x1="271.669" x2="271.669" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="66.669" x2="66.669" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="116.669" x2="116.669" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="166.669" x2="166.669" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="216.669" x2="216.669" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="266.669" x2="266.669" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;" x1="61.669" x2="271.669" y1="55" y2="55"/>
+    <text fill="#333" font-size="14" font-weight="700" textLength="43.575" x="66.669" y="65.889">Rocket</text>
+    <line style="stroke:#333;stroke-width:0.5;" x1="61.669" x2="111.244" y1="70" y2="70"/>
+    <line style="stroke:#333;stroke-width:0.5;" x1="111.244" x2="121.244" y1="70" y2="55"/>
+    <polygon fill="#E2E2F0" points="78.669,75,104.669,75,116.669,87,104.669,99,78.669,99,66.669,87" style="stroke:#006400;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <polygon fill="#E2E2F0" points="128.669,75,204.669,75,216.669,87,204.669,99,128.669,99,116.669,87" style="stroke:#006400;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <polygon fill="#E2E2F0" points="228.669,75,266.669,75,266.669,99,228.669,99,216.669,87" style="stroke:#E2E2F0;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M266.669,75 L228.669,75 L216.669,87 L228.669,99 L266.669,99" fill="#E2E2F0" style="stroke:#006400;stroke-width:1.5;"/>
+    <text fill="#333" font-size="12" font-weight="700" textLength="34.05" x="74.644" y="90.333">Check</text>
+    <text fill="#333" font-size="12" font-weight="700" textLength="34.725" x="149.306" y="90.333">Ready</text>
+    <text fill="#333" font-size="12" font-weight="700" textLength="15.375" x="228.669" y="90.333">Up</text>
+    <line style="stroke:#333;stroke-width:2;" x1="166.669" x2="166.669" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="216.669" x2="216.669" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="266.669" x2="266.669" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="166.669" x2="266.669" y1="109" y2="109"/>
+    <text fill="#333" font-size="11" textLength="15.881" x="58.728" y="123.556">-20</text>
+    <text fill="#333" font-size="11" textLength="15.881" x="108.728" y="123.556">-10</text>
+    <text fill="#333" font-size="11" x="163.609" y="123.556">0</text>
+    <text fill="#333" font-size="11" textLength="12.238" x="210.55" y="123.556">10</text>
+  </g>
+</svg>
