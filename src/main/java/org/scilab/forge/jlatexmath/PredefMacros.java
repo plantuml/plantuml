@@ -101,6 +101,9 @@ public class PredefMacros {
         try {
             long dividend = Long.valueOf(args[1]);
             long divisor = Long.valueOf(args[2]);
+            if (dividend < 0 || divisor <= 0) {
+                throw new ParseException("Dividend must be non-negative and divisor positive");
+            }
             return new LongdivAtom(divisor, dividend);
         } catch (NumberFormatException e) {
             throw new ParseException("Divisor and dividend must be integer numbers");
