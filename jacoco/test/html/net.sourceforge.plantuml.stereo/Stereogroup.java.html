@@ -116,9 +116,9 @@ public class Stereogroup {
 <span class="fc bfc" id="L116" title="All 2 branches covered.">		if (labels.size() == 0)</span>
 <span class="fc" id="L117">			return null;</span>
 
-<span class="pc bpc" id="L119" title="3 of 8 branches missed.">		switch (labels.get(0).toLowerCase(Locale.ENGLISH)) {</span>
+<span class="pc bpc" id="L119" title="2 of 8 branches missed.">		switch (labels.get(0).toLowerCase(Locale.ENGLISH)) {</span>
 		case &quot;choice&quot;:
-<span class="nc" id="L121">			return LeafType.STATE_CHOICE;</span>
+<span class="fc" id="L121">			return LeafType.STATE_CHOICE;</span>
 		case &quot;fork&quot;:
 		case &quot;join&quot;:
 <span class="nc" id="L124">			return LeafType.STATE_FORK_JOIN;</span>

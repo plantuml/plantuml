@@ -6077,11 +6077,11 @@
                 <TotalClasses>77</TotalClasses>
                 <ConcreteClasses>74</ConcreteClasses>
                 <AbstractClasses>3</AbstractClasses>
-                <Ca>14</Ca>
+                <Ca>13</Ca>
                 <Ce>15</Ce>
                 <A>0.04</A>
-                <I>0.52</I>
-                <D>0.44</D>
+                <I>0.54</I>
+                <D>0.43</D>
                 <V>1</V>
             </Stats>
 
@@ -6352,7 +6352,6 @@
                 <Package>net.sourceforge.plantuml.nwdiag.pixel</Package>
                 <Package>net.sourceforge.plantuml.skin</Package>
                 <Package>net.sourceforge.plantuml.skin.rose</Package>
-                <Package>net.sourceforge.plantuml.statediagram.command</Package>
                 <Package>net.sourceforge.plantuml.svek</Package>
                 <Package>net.sourceforge.plantuml.svek.image</Package>
             </UsedBy>
@@ -9568,11 +9567,11 @@
                 <TotalClasses>30</TotalClasses>
                 <ConcreteClasses>29</ConcreteClasses>
                 <AbstractClasses>1</AbstractClasses>
-                <Ca>88</Ca>
+                <Ca>87</Ca>
                 <Ce>11</Ce>
                 <A>0.03</A>
                 <I>0.11</I>
-                <D>0.86</D>
+                <D>0.85</D>
                 <V>1</V>
             </Stats>
 
@@ -9761,7 +9760,6 @@
                 <Package>net.sourceforge.plantuml.sequencediagram.teoz</Package>
                 <Package>net.sourceforge.plantuml.skin</Package>
                 <Package>net.sourceforge.plantuml.skin.rose</Package>
-                <Package>net.sourceforge.plantuml.statediagram.command</Package>
                 <Package>net.sourceforge.plantuml.style</Package>
                 <Package>net.sourceforge.plantuml.style.value</Package>
                 <Package>net.sourceforge.plantuml.svek</Package>
@@ -9854,7 +9852,7 @@
                 <TotalClasses>19</TotalClasses>
                 <ConcreteClasses>15</ConcreteClasses>
                 <AbstractClasses>4</AbstractClasses>
-                <Ca>69</Ca>
+                <Ca>68</Ca>
                 <Ce>14</Ce>
                 <A>0.21</A>
                 <I>0.17</I>
@@ -9998,7 +9996,6 @@
                 <Package>net.sourceforge.plantuml.sequencediagram.teoz</Package>
                 <Package>net.sourceforge.plantuml.skin</Package>
                 <Package>net.sourceforge.plantuml.skin.rose</Package>
-                <Package>net.sourceforge.plantuml.statediagram.command</Package>
                 <Package>net.sourceforge.plantuml.style</Package>
                 <Package>net.sourceforge.plantuml.svek</Package>
                 <Package>net.sourceforge.plantuml.svek.image</Package>
@@ -13645,11 +13642,11 @@
                 <TotalClasses>2</TotalClasses>
                 <ConcreteClasses>2</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
-                <Ca>6</Ca>
+                <Ca>5</Ca>
                 <Ce>3</Ce>
                 <A>0</A>
-                <I>0.33</I>
-                <D>0.67</D>
+                <I>0.38</I>
+                <D>0.62</D>
                 <V>1</V>
             </Stats>
 
@@ -13676,7 +13673,6 @@
                 <Package>net.sourceforge.plantuml.cheneer.command</Package>
                 <Package>net.sourceforge.plantuml.command</Package>
                 <Package>net.sourceforge.plantuml.objectdiagram</Package>
-                <Package>net.sourceforge.plantuml.statediagram.command</Package>
                 <Package>net.sourceforge.plantuml.svek.image</Package>
             </UsedBy>
         </Package>
@@ -15815,14 +15811,14 @@
 
         <Package name="net.sourceforge.plantuml.statediagram.command">
             <Stats>
-                <TotalClasses>6</TotalClasses>
-                <ConcreteClasses>6</ConcreteClasses>
+                <TotalClasses>5</TotalClasses>
+                <ConcreteClasses>5</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
                 <Ca>2</Ca>
-                <Ce>17</Ce>
+                <Ce>10</Ce>
                 <A>0</A>
-                <I>0.89</I>
-                <D>0.11</D>
+                <I>0.83</I>
+                <D>0.17</D>
                 <V>1</V>
             </Stats>
 
@@ -15832,9 +15828,6 @@
             <ConcreteClasses>
                 <Class sourceFile="CommandConcurrentState.java">
                     net.sourceforge.plantuml.statediagram.command.CommandConcurrentState
-                </Class>
-                <Class sourceFile="CommandCreatePackage2.java">
-                    net.sourceforge.plantuml.statediagram.command.CommandCreatePackage2
                 </Class>
                 <Class sourceFile="CommandEndState.java">
                     net.sourceforge.plantuml.statediagram.command.CommandEndState
@@ -15857,16 +15850,9 @@
                 <Package>net.sourceforge.plantuml.abel</Package>
                 <Package>net.sourceforge.plantuml.command</Package>
                 <Package>net.sourceforge.plantuml.core</Package>
-                <Package>net.sourceforge.plantuml.decoration.symbol</Package>
                 <Package>net.sourceforge.plantuml.descdiagram.command</Package>
-                <Package>net.sourceforge.plantuml.klimt.color</Package>
-                <Package>net.sourceforge.plantuml.klimt.creole</Package>
-                <Package>net.sourceforge.plantuml.plasma</Package>
                 <Package>net.sourceforge.plantuml.regex</Package>
                 <Package>net.sourceforge.plantuml.statediagram</Package>
-                <Package>net.sourceforge.plantuml.stereo</Package>
-                <Package>net.sourceforge.plantuml.style</Package>
-                <Package>net.sourceforge.plantuml.url</Package>
                 <Package>net.sourceforge.plantuml.utils</Package>
             </DependsUpon>
 
@@ -16003,11 +15989,11 @@
                 <TotalClasses>2</TotalClasses>
                 <ConcreteClasses>2</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
-                <Ca>35</Ca>
+                <Ca>34</Ca>
                 <Ce>5</Ce>
                 <A>0</A>
-                <I>0.12</I>
-                <D>0.88</D>
+                <I>0.13</I>
+                <D>0.87</D>
                 <V>1</V>
             </Stats>
 
@@ -16057,7 +16043,6 @@
                 <Package>net.sourceforge.plantuml.sequencediagram.teoz</Package>
                 <Package>net.sourceforge.plantuml.skin</Package>
                 <Package>net.sourceforge.plantuml.skin.rose</Package>
-                <Package>net.sourceforge.plantuml.statediagram.command</Package>
                 <Package>net.sourceforge.plantuml.style</Package>
                 <Package>net.sourceforge.plantuml.svek</Package>
                 <Package>net.sourceforge.plantuml.svek.image</Package>
@@ -16075,7 +16060,7 @@
                 <TotalClasses>22</TotalClasses>
                 <ConcreteClasses>17</ConcreteClasses>
                 <AbstractClasses>5</AbstractClasses>
-                <Ca>71</Ca>
+                <Ca>70</Ca>
                 <Ce>21</Ce>
                 <A>0.23</A>
                 <I>0.23</I>
@@ -16240,7 +16225,6 @@
                 <Package>net.sourceforge.plantuml.sequencediagram.teoz</Package>
                 <Package>net.sourceforge.plantuml.skin</Package>
                 <Package>net.sourceforge.plantuml.skin.rose</Package>
-                <Package>net.sourceforge.plantuml.statediagram.command</Package>
                 <Package>net.sourceforge.plantuml.style.parser</Package>
                 <Package>net.sourceforge.plantuml.style.value</Package>
                 <Package>net.sourceforge.plantuml.svek</Package>
@@ -18896,7 +18880,7 @@
                 <TotalClasses>4</TotalClasses>
                 <ConcreteClasses>4</ConcreteClasses>
                 <AbstractClasses>0</AbstractClasses>
-                <Ca>27</Ca>
+                <Ca>26</Ca>
                 <Ce>4</Ce>
                 <A>0</A>
                 <I>0.13</I>
@@ -18954,7 +18938,6 @@
                 <Package>net.sourceforge.plantuml.openpdf</Package>
                 <Package>net.sourceforge.plantuml.sequencediagram</Package>
                 <Package>net.sourceforge.plantuml.sequencediagram.command</Package>
-                <Package>net.sourceforge.plantuml.statediagram.command</Package>
                 <Package>net.sourceforge.plantuml.svek.image</Package>
                 <Package>net.sourceforge.plantuml.teavm.js</Package>
             </UsedBy>

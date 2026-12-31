@@ -3002,10 +3002,13 @@ loadScripts(document, 'script');</script>
  char&nbsp;direction,
  <a href="../../command/ParserPass.html" title="enum class in net.sourceforge.plantuml.command">ParserPass</a>&nbsp;currentPass)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>void</code></div>
+<div class="col-first odd-row-color"><code>boolean</code></div>
 <div class="col-second odd-row-color"><span class="type-name-label">StateDiagram.</span><code><a href="../../statediagram/StateDiagram.html#ensureParentState(net.sourceforge.plantuml.utils.LineLocation,net.sourceforge.plantuml.plasma.Quark)" class="member-name-link">ensureParentState</a><wbr>(<a href="../LineLocation.html" title="interface in net.sourceforge.plantuml.utils">LineLocation</a>&nbsp;location,
  <a href="../../plasma/Quark.html" title="class in net.sourceforge.plantuml.plasma">Quark</a>&lt;<a href="../../abel/Entity.html" title="class in net.sourceforge.plantuml.abel">Entity</a>&gt;&nbsp;current)</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Creates the missing parents of a state, and turns a simple parent state into a
+ composite one.</div>
+</div>
 <div class="col-first even-row-color"><code><a href="../../abel/Entity.html" title="class in net.sourceforge.plantuml.abel">Entity</a></code></div>
 <div class="col-second even-row-color"><span class="type-name-label">StateDiagram.</span><code><a href="../../statediagram/StateDiagram.html#getDeepHistory(net.sourceforge.plantuml.utils.LineLocation)" class="member-name-link">getDeepHistory</a><wbr>(<a href="../LineLocation.html" title="interface in net.sourceforge.plantuml.utils">LineLocation</a>&nbsp;location)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>

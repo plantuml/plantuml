@@ -3986,12 +3986,12 @@ Stats:
     Concrete Classes: 74
     Abstract Classes: 3
 
-    Ca: 14
+    Ca: 13
     Ce: 15
 
     A: 0.04
-    I: 0.52
-    D: 0.44
+    I: 0.54
+    D: 0.43
 
 Abstract Classes:
     net.sourceforge.plantuml.decoration.symbol.USymbol
@@ -4103,7 +4103,6 @@ Used By:
     net.sourceforge.plantuml.nwdiag.pixel
     net.sourceforge.plantuml.skin
     net.sourceforge.plantuml.skin.rose
-    net.sourceforge.plantuml.statediagram.command
     net.sourceforge.plantuml.svek
     net.sourceforge.plantuml.svek.image
 
@@ -6462,12 +6461,12 @@ Stats:
     Concrete Classes: 29
     Abstract Classes: 1
 
-    Ca: 88
+    Ca: 87
     Ce: 11
 
     A: 0.03
     I: 0.11
-    D: 0.86
+    D: 0.85
 
 Abstract Classes:
     net.sourceforge.plantuml.klimt.color.ColorMapper
@@ -6591,7 +6590,6 @@ Used By:
     net.sourceforge.plantuml.sequencediagram.teoz
     net.sourceforge.plantuml.skin
     net.sourceforge.plantuml.skin.rose
-    net.sourceforge.plantuml.statediagram.command
     net.sourceforge.plantuml.style
     net.sourceforge.plantuml.style.value
     net.sourceforge.plantuml.svek
@@ -6662,7 +6660,7 @@ Stats:
     Concrete Classes: 15
     Abstract Classes: 4
 
-    Ca: 69
+    Ca: 68
     Ce: 14
 
     A: 0.21
@@ -6764,7 +6762,6 @@ Used By:
     net.sourceforge.plantuml.sequencediagram.teoz
     net.sourceforge.plantuml.skin
     net.sourceforge.plantuml.skin.rose
-    net.sourceforge.plantuml.statediagram.command
     net.sourceforge.plantuml.style
     net.sourceforge.plantuml.svek
     net.sourceforge.plantuml.svek.image
@@ -9432,12 +9429,12 @@ Stats:
     Concrete Classes: 2
     Abstract Classes: 0
 
-    Ca: 6
+    Ca: 5
     Ce: 3
 
     A: 0
-    I: 0.33
-    D: 0.67
+    I: 0.38
+    D: 0.62
 
 Abstract Classes:
 
@@ -9455,7 +9452,6 @@ Used By:
     net.sourceforge.plantuml.cheneer.command
     net.sourceforge.plantuml.command
     net.sourceforge.plantuml.objectdiagram
-    net.sourceforge.plantuml.statediagram.command
     net.sourceforge.plantuml.svek.image
 
 --------------------------------------------------
@@ -10898,22 +10894,21 @@ Used By:
 --------------------------------------------------
 
 Stats:
-    Total Classes: 6
-    Concrete Classes: 6
+    Total Classes: 5
+    Concrete Classes: 5
     Abstract Classes: 0
 
     Ca: 2
-    Ce: 17
+    Ce: 10
 
     A: 0
-    I: 0.89
-    D: 0.11
+    I: 0.83
+    D: 0.17
 
 Abstract Classes:
 
 Concrete Classes:
     net.sourceforge.plantuml.statediagram.command.CommandConcurrentState
-    net.sourceforge.plantuml.statediagram.command.CommandCreatePackage2
     net.sourceforge.plantuml.statediagram.command.CommandEndState
     net.sourceforge.plantuml.statediagram.command.CommandHideEmptyDescription
     net.sourceforge.plantuml.statediagram.command.CommandLinkState
@@ -10926,16 +10921,9 @@ Depends Upon:
     net.sourceforge.plantuml.abel
     net.sourceforge.plantuml.command
     net.sourceforge.plantuml.core
-    net.sourceforge.plantuml.decoration.symbol
     net.sourceforge.plantuml.descdiagram.command
-    net.sourceforge.plantuml.klimt.color
-    net.sourceforge.plantuml.klimt.creole
-    net.sourceforge.plantuml.plasma
     net.sourceforge.plantuml.regex
     net.sourceforge.plantuml.statediagram
-    net.sourceforge.plantuml.stereo
-    net.sourceforge.plantuml.style
-    net.sourceforge.plantuml.url
     net.sourceforge.plantuml.utils
 
 Used By:
@@ -11033,12 +11021,12 @@ Stats:
     Concrete Classes: 2
     Abstract Classes: 0
 
-    Ca: 35
+    Ca: 34
     Ce: 5
 
     A: 0
-    I: 0.12
-    D: 0.88
+    I: 0.13
+    D: 0.87
 
 Abstract Classes:
 
@@ -11079,7 +11067,6 @@ Used By:
     net.sourceforge.plantuml.sequencediagram.teoz
     net.sourceforge.plantuml.skin
     net.sourceforge.plantuml.skin.rose
-    net.sourceforge.plantuml.statediagram.command
     net.sourceforge.plantuml.style
     net.sourceforge.plantuml.svek
     net.sourceforge.plantuml.svek.image
@@ -11099,7 +11086,7 @@ Stats:
     Concrete Classes: 17
     Abstract Classes: 5
 
-    Ca: 71
+    Ca: 70
     Ce: 21
 
     A: 0.23
@@ -11216,7 +11203,6 @@ Used By:
     net.sourceforge.plantuml.sequencediagram.teoz
     net.sourceforge.plantuml.skin
     net.sourceforge.plantuml.skin.rose
-    net.sourceforge.plantuml.statediagram.command
     net.sourceforge.plantuml.style.parser
     net.sourceforge.plantuml.style.value
     net.sourceforge.plantuml.svek
@@ -12840,7 +12826,7 @@ Stats:
     Concrete Classes: 4
     Abstract Classes: 0
 
-    Ca: 27
+    Ca: 26
     Ce: 4
 
     A: 0
@@ -12886,7 +12872,6 @@ Used By:
     net.sourceforge.plantuml.openpdf
     net.sourceforge.plantuml.sequencediagram
     net.sourceforge.plantuml.sequencediagram.command
-    net.sourceforge.plantuml.statediagram.command
     net.sourceforge.plantuml.svek.image
     net.sourceforge.plantuml.teavm.js
 
@@ -16567,7 +16552,7 @@ net.sourceforge.plantuml.crash,5,0,3,18,0,0.86,0.14,1
 net.sourceforge.plantuml.cruise,3,3,0,7,1,1,1,1
 net.sourceforge.plantuml.cucadiagram,30,6,7,23,0.2,0.77,0.03,1
 net.sourceforge.plantuml.decoration,4,1,12,8,0.25,0.4,0.35,1
-net.sourceforge.plantuml.decoration.symbol,77,3,14,15,0.04,0.52,0.44,1
+net.sourceforge.plantuml.decoration.symbol,77,3,13,15,0.04,0.54,0.43,1
 net.sourceforge.plantuml.dedication,7,1,0,9,0.14,1,0.14,1
 net.sourceforge.plantuml.definition,2,0,0,14,0,1,0,1
 net.sourceforge.plantuml.descdiagram,8,0,4,29,0,0.88,0.12,1
@@ -16614,9 +16599,9 @@ net.sourceforge.plantuml.json,18,2,11,4,0.11,0.27,0.62,1
 net.sourceforge.plantuml.jsondiagram,6,0,5,23,0,0.82,0.18,1
 net.sourceforge.plantuml.klimt,21,10,86,19,0.48,0.18,0.34,1
 net.sourceforge.plantuml.klimt.awt,5,1,29,7,0.2,0.19,0.61,1
-net.sourceforge.plantuml.klimt.color,30,1,88,11,0.03,0.11,0.86,1
+net.sourceforge.plantuml.klimt.color,30,1,87,11,0.03,0.11,0.85,1
 net.sourceforge.plantuml.klimt.compress,11,2,3,9,0.18,0.75,0.07,1
-net.sourceforge.plantuml.klimt.creole,19,4,69,14,0.21,0.17,0.62,1
+net.sourceforge.plantuml.klimt.creole,19,4,68,14,0.21,0.17,0.62,1
 net.sourceforge.plantuml.klimt.creole.atom,14,2,3,16,0.14,0.84,0.02,1
 net.sourceforge.plantuml.klimt.creole.command,19,2,1,15,0.11,0.94,0.04,1
 net.sourceforge.plantuml.klimt.creole.legacy,15,2,9,24,0.13,0.73,0.14,1
@@ -16666,7 +16651,7 @@ net.sourceforge.plantuml.openpdf,11,0,0,14,0,1,0,1
 net.sourceforge.plantuml.packetdiag,6,0,2,16,0,0.89,0.11,1
 net.sourceforge.plantuml.packetdiag.command,6,0,1,7,0,0.88,0.12,1
 net.sourceforge.plantuml.picoweb,4,0,0,5,0,1,0,1
-net.sourceforge.plantuml.plasma,2,0,6,3,0,0.33,0.67,1
+net.sourceforge.plantuml.plasma,2,0,5,3,0,0.38,0.62,1
 net.sourceforge.plantuml.png,3,0,2,12,0,0.86,0.14,1
 net.sourceforge.plantuml.png.quant,1,0,1,1,0,0.5,0.5,1
 net.sourceforge.plantuml.png.quantx,7,0,0,4,0,1,0,1
@@ -16692,11 +16677,11 @@ net.sourceforge.plantuml.sequencediagram.teoz,40,6,0,21,0.15,1,0.15,1
 net.sourceforge.plantuml.skin,32,5,38,27,0.16,0.42,0.43,1
 net.sourceforge.plantuml.skin.rose,23,1,9,16,0.04,0.64,0.32,1
 net.sourceforge.plantuml.statediagram,1,0,4,11,0,0.73,0.27,1
-net.sourceforge.plantuml.statediagram.command,6,0,2,17,0,0.89,0.11,1
+net.sourceforge.plantuml.statediagram.command,5,0,2,10,0,0.83,0.17,1
 net.sourceforge.plantuml.stats,14,1,1,12,0.07,0.92,0.01,1
 net.sourceforge.plantuml.stats.api,4,3,1,2,0.75,0.67,0.42,1
-net.sourceforge.plantuml.stereo,2,0,35,5,0,0.12,0.88,1
-net.sourceforge.plantuml.style,22,5,71,21,0.23,0.23,0.54,1
+net.sourceforge.plantuml.stereo,2,0,34,5,0,0.13,0.87,1
+net.sourceforge.plantuml.style,22,5,70,21,0.23,0.23,0.54,1
 net.sourceforge.plantuml.style.parser,6,0,4,3,0,0.43,0.57,1
 net.sourceforge.plantuml.style.value,4,1,30,7,0.25,0.19,0.56,1
 net.sourceforge.plantuml.sudoku,4,1,1,9,0.25,0.9,0.15,1
@@ -16722,7 +16707,7 @@ net.sourceforge.plantuml.tim.iterator,16,3,1,9,0.19,0.9,0.09,1
 net.sourceforge.plantuml.timingdiagram,29,5,3,25,0.17,0.89,0.07,1
 net.sourceforge.plantuml.timingdiagram.command,13,0,1,12,0,0.92,0.08,1
 net.sourceforge.plantuml.timingdiagram.graphic,20,4,1,16,0.2,0.94,0.14,1
-net.sourceforge.plantuml.url,4,0,27,4,0,0.13,0.87,1
+net.sourceforge.plantuml.url,4,0,26,4,0,0.13,0.87,1
 net.sourceforge.plantuml.utils,22,5,98,20,0.23,0.17,0.6,1
 net.sourceforge.plantuml.version,7,1,5,16,0.14,0.76,0.1,1
 net.sourceforge.plantuml.vizjs,7,0,0,6,0,1,0,1
