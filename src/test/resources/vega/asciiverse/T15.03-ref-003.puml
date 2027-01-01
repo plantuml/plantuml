@@ -1,0 +1,18 @@
+---
+output: utxt, atxt
+expected-description: (2 participants)
+---
+@startuml
+A -> B : hi
+ref over A, B : body
+note left
+taller
+than
+the
+reference
+itself
+end note
+note right : not drawn, like in pixels
+note right : the last one wins
+B -> A : ok
+@enduml

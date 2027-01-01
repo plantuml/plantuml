@@ -1,0 +1,16 @@
+---
+output: utxt, atxt
+expected-description: (2 participants)
+---
+@startuml
+A -> B : hi
+activate B
+alt yes
+ref over A, B : nested
+else no
+ref over A
+end ref
+end
+B --> A : ok
+deactivate B
+@enduml

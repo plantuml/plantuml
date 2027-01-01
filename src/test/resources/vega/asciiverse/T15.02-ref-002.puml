@@ -1,0 +1,19 @@
+---
+output: utxt, atxt
+expected-description: (4 participants)
+---
+@startuml
+participant A
+participant B
+participant C
+participant D
+ref over B : wider than its participant
+A -> D : hi
+ref over D, B
+reversed, C is not named
+
+several lines
+end ref
+D -> A : ok
+ref over A, B : last
+@enduml

@@ -24,6 +24,7 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 | T12 | Self |
 | T13 | Selfnote |
 | T14 | Timeline |
+| T15 | Ref |
 
 ## Test matrix
 
@@ -69,3 +70,7 @@ See the [Vega README](../README.md) for the test harness and execution notes.
 |  | `T13.05` | `T13.05-selfnote-003.puml` | (1 participants) | SVG, Unicode text, ASCII text, text | — |
 | T14 — Timeline | `T14.01` | `T14.01-timeline-001.puml` | (3 participants) | SVG, Unicode text, ASCII text, text | — |
 |  | `T14.02` | `T14.02-timeline-002.puml` | (2 participants) | SVG, Unicode text, ASCII text, text | — |
+| T15 — Ref | `T15.01` | `T15.01-ref-001.puml` | (2 participants) | Unicode text, ASCII text | — |
+|  | `T15.02` | `T15.02-ref-002.puml` | (4 participants) | Unicode text, ASCII text | — |
+|  | `T15.03` | `T15.03-ref-003.puml` | (2 participants) | Unicode text, ASCII text | — |
+|  | `T15.04` | `T15.04-ref-004.puml` | (2 participants) | Unicode text, ASCII text | — |
