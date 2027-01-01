@@ -15,7 +15,9 @@
 //
 // Keep SUPER_LINTER_IMAGE and the env below in sync with .github/workflows/super-linter.yml.
 
-val superLinterImage = "ghcr.io/super-linter/super-linter:slim-v8.7.0"
+val superLinterImage =
+	"ghcr.io/super-linter/super-linter:slim-v9.0.0@" +
+		"sha256:7d0b4d3387deaac975e86e0787c7a05a25d530469b27d74c2b4599ab5800d9e4"
 
 // ---------------------------------------------------------------------------------------
 // Lightweight alternative, NO Docker: only Checkstyle (unused imports, star imports...),
@@ -52,10 +54,17 @@ tasks.register("superLinter") {
 		val lintAll = project.hasProperty("lintAll")
 		val lintBase = (project.findProperty("lintBase") as String?) ?: "origin/master"
 		val srcDir = projectDir
-		val workDir = layout.buildDirectory.dir("superlinter").get().asFile
+		val workDir =
+			layout.buildDirectory
+				.dir("superlinter")
+				.get()
+				.asFile
 		val repoDir = File(workDir, "repo")
 
-		fun run(dir: File, vararg cmd: String) {
+		fun run(
+			dir: File,
+			vararg cmd: String,
+		) {
 			println("> " + cmd.joinToString(" "))
 			val p = ProcessBuilder(*cmd).directory(dir).inheritIO().start()
 			val code = p.waitFor()
@@ -65,29 +74,70 @@ tasks.register("superLinter") {
 		// 1) Fresh clone of the committed state (LF, full history)
 		workDir.deleteRecursively()
 		workDir.mkdirs()
-		run(workDir, "git", "-c", "core.autocrlf=false", "-c", "core.eol=lf",
-			"clone", "--no-hardlinks", srcDir.absolutePath, repoDir.absolutePath)
+		run(
+			workDir,
+			"git",
+			"-c",
+			"core.autocrlf=false",
+			"-c",
+			"core.eol=lf",
+			"clone",
+			"--no-hardlinks",
+			srcDir.absolutePath,
+			repoDir.absolutePath,
+		)
 
 		// 2) `base` = the ref to compare with (taken from the ORIGINAL repo, not from the clone)
 		run(repoDir, "git", "fetch", srcDir.absolutePath, "+refs/remotes/$lintBase:refs/heads/base")
 
 		// 3) Super-Linter, same configuration as the workflow
-		val cmd = mutableListOf(
-			"docker", "run", "--rm",
-			"-e", "RUN_LOCAL=true",
-			"-e", "DEFAULT_BRANCH=base",
-			"-e", "VALIDATE_ALL_CODEBASE=$lintAll",
-			"-e", "LINTER_RULES_PATH=tools/linters",
-			"-e", "ENABLE_GITHUB_PULL_REQUEST_SUMMARY_COMMENT=false",
-			"-e", "VALIDATE_EDITORCONFIG=true",
-			"-e", "VALIDATE_GITHUB_ACTIONS=true",
-			"-e", "VALIDATE_GITLEAKS=true",
-			"-e", "VALIDATE_JAVA=true",
-			"-e", "JAVA_FILE_NAME=checkstyle.xml",
-			"-e", "VALIDATE_YAML=true",
-			"-v", repoDir.absolutePath + ":/tmp/lint",
-			superLinterImage
-		)
+		val cmd =
+			mutableListOf(
+				"docker",
+				"run",
+				"--rm",
+				"-e",
+				"RUN_LOCAL=true",
+				"-e",
+				"DEFAULT_BRANCH=base",
+				"-e",
+				"VALIDATE_ALL_CODEBASE=$lintAll",
+				"-e",
+				"LINTER_RULES_PATH=tools/linters",
+				"-e",
+				"ENABLE_GITHUB_PULL_REQUEST_SUMMARY_COMMENT=false",
+				"-e",
+				"VALIDATE_BASH=true",
+				"-e",
+				"VALIDATE_EDITORCONFIG=true",
+				"-e",
+				"VALIDATE_GITHUB_ACTIONS=true",
+				"-e",
+				"VALIDATE_GITLEAKS=true",
+				"-e",
+				"VALIDATE_JAVA=true",
+				"-e",
+				"JAVA_FILE_NAME=checkstyle.xml",
+				"-e",
+				"VALIDATE_JAVASCRIPT_ES=true",
+				"-e",
+				"VALIDATE_KOTLIN=true",
+				"-e",
+				"VALIDATE_LUA=true",
+				"-e",
+				"VALIDATE_PYTHON_RUFF=true",
+				"-e",
+				"VALIDATE_SPELL_CODESPELL=true",
+				"-e",
+				"VALIDATE_TRIVY=true",
+				"-e",
+				"VALIDATE_YAML=true",
+				"-v",
+				repoDir.absolutePath + ":/tmp/lint",
+				"-w",
+				"/tmp/lint",
+				superLinterImage,
+			)
 		run(workDir, *cmd.toTypedArray())
 		println("Super-Linter: OK")
 	}

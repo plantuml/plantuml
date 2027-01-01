@@ -1,4 +1,5 @@
-# Runs Super-Linter on the files changed by each push / pull request.
+# Runs Super-Linter on files changed by each push / pull request.
+# Trivy scans the entire workspace.
 #
 # Only the linters listed below (VALIDATE_xxx: true) are run.
 # Their configuration files live in tools/linters/ (see tools/linters/README.md).
@@ -70,10 +71,17 @@ jobs:
             -e VALIDATE_ALL_CODEBASE=false \
             -e LINTER_RULES_PATH=tools/linters \
             -e ENABLE_GITHUB_PULL_REQUEST_SUMMARY_COMMENT=false \
+            -e VALIDATE_BASH=true \
             -e VALIDATE_EDITORCONFIG=true \
             -e VALIDATE_GITHUB_ACTIONS=true \
             -e VALIDATE_GITLEAKS=true \
             -e VALIDATE_JAVA=true \
             -e JAVA_FILE_NAME=checkstyle.xml \
+            -e VALIDATE_JAVASCRIPT_ES=true \
+            -e VALIDATE_KOTLIN=true \
+            -e VALIDATE_LUA=true \
+            -e VALIDATE_PYTHON_RUFF=true \
+            -e VALIDATE_SPELL_CODESPELL=true \
+            -e VALIDATE_TRIVY=true \
             -e VALIDATE_YAML=true \
             "$IMAGE"
