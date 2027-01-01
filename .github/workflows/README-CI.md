@@ -638,7 +638,7 @@ for `workflow_config`.
 
 - `generate_c`: `patchCompilationInfo`, `:generateC`, a check that the C sources contain
   no coroutine (`tools/teavm-coroutines/check_no_coroutines.py`), then the upload of
-  the sources (`teavm-c-sources`). Kept short: the five builds wait for it.
+  the sources (`teavm-c-sources`, one `.tar.gz`). Kept short: the five builds wait for it.
 - `build_windows` (x64, arm64, MSVC) and `build_unix` (Linux x64 and arm64 on Ubuntu
   22.04 for an old glibc, macOS arm64): build, smoke tests, upload of
   `plantuml-{os}-{arch}`.
