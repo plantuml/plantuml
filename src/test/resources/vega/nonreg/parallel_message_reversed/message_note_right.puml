@@ -1,0 +1,12 @@
+---
+output: svg, utxt
+expected-description: (3 participants)
+---
+@startuml
+participant A
+participant B
+participant C
+A -> B : x
+note right : y
+& C -> A : z
+@enduml

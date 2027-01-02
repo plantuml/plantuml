@@ -293,7 +293,11 @@ public class PlayingSpaceWithParticipants extends TextBlockMemoized implements A
 		if (aAnchor == null || bAnchor == null || aAnchor == bAnchor)
 			return;
 
-		if (aAnchor.getAsciiPosB().getCurrentValue() <= bAnchor.getAsciiPosB().getCurrentValue())
+		final boolean aIsLeft = aAnchor.getAsciiPosB().getCurrentValue() <= bAnchor.getAsciiPosB().getCurrentValue();
+		if (playingSpace.cannotPushApart(aIsLeft ? a : b, aIsLeft ? b : a))
+			return;
+
+		if (aIsLeft)
 			bMin.ensureBiggerThan(aMax);
 		else
 			aMin.ensureBiggerThan(bMax);
