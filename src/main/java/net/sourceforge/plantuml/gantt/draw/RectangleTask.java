@@ -40,6 +40,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
+import net.sourceforge.plantuml.klimt.UPath;
 import net.sourceforge.plantuml.klimt.UStroke;
 import net.sourceforge.plantuml.klimt.UTranslate;
 import net.sourceforge.plantuml.klimt.color.HColor;
@@ -73,13 +74,8 @@ public class RectangleTask {
 
 	public void draw(UGraphic ug, double height, HColor documentBackground, boolean oddStart, boolean oddEnd) {
 
-		if (round == 0) {
-			drawWithoutRound(ug, height, documentBackground, oddStart, oddEnd);
-			return;
-		}
-
-		if (segments.size() != 1) {
-			drawWithRound(ug, height, documentBackground);
+		if (round == 0 || segments.size() != 1) {
+			drawSegments(ug, height, documentBackground, oddStart, oddEnd);
 			return;
 		}
 
@@ -110,24 +106,7 @@ public class RectangleTask {
 
 	}
 
-	private void drawWithRound(UGraphic ug, double height, HColor documentBackground) {
-
-		final Segment first = segments.get(0);
-		ug.apply(UTranslate.dx(first.getPos1())).draw(PathUtils.UtoLeft(first.getLength(), height, round));
-
-		for (int i = 1; i < segments.size() - 1; i++) {
-			final Segment segment = segments.get(i);
-			drawPartly(segment.getLength() * completion / 100, ug, segment, height, documentBackground, i, false,
-					false);
-		}
-
-		final Segment last = segments.get(segments.size() - 1);
-		ug.apply(UTranslate.dx(last.getPos1())).draw(PathUtils.UtoRight(last.getLength(), height, round));
-
-		drawIntermediateDotted(ug, height);
-	}
-
-	private void drawWithoutRound(UGraphic ug, double height, HColor documentBackground, boolean oddStart,
+	private void drawSegments(UGraphic ug, double height, HColor documentBackground, boolean oddStart,
 			boolean oddEnd) {
 
 		final double sumWidth = getFullSegmentsLength();
@@ -193,11 +172,15 @@ public class RectangleTask {
 		if (withStartVline && withEndVline)
 			throw new IllegalArgumentException();
 
+		ug = ug.apply(UTranslate.dx(segment.getPos1()));
+		if (round > 0 && (withStartVline || withEndVline)) {
+			drawRoundedEnd(ug, segment.getLength(), height, widthCompletion, documentBackground, withStartVline);
+			return;
+		}
+
 		double widthBack = segment.getLength();
 		if (i != segments.size() - 1)
 			widthBack++;
-
-		ug = ug.apply(UTranslate.dx(segment.getPos1()));
 
 		if (widthBack > 0)
 			drawBackgroundRect(widthCompletion, ug.apply(HColors.none()), documentBackground, widthBack, height);
@@ -212,6 +195,25 @@ public class RectangleTask {
 		else
 			draw2hlines(ug, height, ULine.hline(segment.getLength()));
 
+	}
+
+	private void drawRoundedEnd(UGraphic ug, double width, double height, double widthCompletion,
+			HColor documentBackground, boolean left) {
+		final UPath outline = left ? PathUtils.UtoLeft(width, height, round) : PathUtils.UtoRight(width, height, round);
+		if (widthCompletion == -1 || widthCompletion == 0) {
+			if (widthCompletion == 0)
+				ug = ug.apply(documentBackground.bg());
+			ug.draw(outline);
+			return;
+		}
+
+		// Only the outer edge is rounded. The boundary between the two fills stays straight.
+		final double remaining = width - widthCompletion;
+		final UGraphic fill = ug.apply(HColors.none());
+		fill.draw(PathUtils.UtoLeft(widthCompletion, height, left ? Math.min(round, 2 * widthCompletion) : 0));
+		fill.apply(documentBackground.bg()).apply(UTranslate.dx(widthCompletion))
+				.draw(PathUtils.UtoRight(remaining, height, left ? 0 : Math.min(round, 2 * remaining)));
+		ug.apply(HColors.none().bg()).draw(outline);
 	}
 
 	private void drawBackgroundRect(double widthCompletion, UGraphic ug, HColor documentBackground, double width,

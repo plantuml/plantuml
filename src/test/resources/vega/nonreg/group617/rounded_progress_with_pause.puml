@@ -1,0 +1,11 @@
+---
+output: svg
+---
+@startgantt
+hide footbox
+skinparam roundcorner 8
+Project starts 2021-08-02
+[Build] lasts 6 days
+[Build] pauses on 2021-08-04
+[Build] is 50% complete
+@endgantt
