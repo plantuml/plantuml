@@ -5,12 +5,12 @@
  * (C) Copyright 2009-2024, Arnaud Roques
  *
  * Project Info:  https://plantuml.com
- * 
+ *
  * If you like this project or if you find it useful, you can support us at:
- * 
+ *
  * https://plantuml.com/patreon (only 1$ per month!)
  * https://plantuml.com/paypal
- * 
+ *
  * This file is part of PlantUML.
  *
  * PlantUML is free software; you can redistribute it and/or modify it
@@ -158,6 +158,12 @@ public class ConditionalBuilder {
 		if (branch2.isEmpty() && branch1.isOnlySingleStopOrSpot())
 			return builder.createDown(builder.branch2, builder.branch1);
 
+		if (branch2.isOnlyKill() && branch1.isOnlyKill() == false)
+			return builder.createStraight(builder.branch1, builder.branch2);
+
+		if (branch1.isOnlyKill() && branch2.isOnlyKill() == false)
+			return builder.createStraight(builder.branch2, builder.branch1);
+
 		return builder.createWithLinks();
 		// return builder.createWithDiamonds();
 		// return builder.createNude();
@@ -165,6 +171,14 @@ public class ConditionalBuilder {
 
 	private static boolean isEmptyOrOnlySingleStopOrSpot(Branch branch) {
 		return branch.isEmpty() || branch.isOnlySingleStopOrSpot();
+	}
+
+	// The other branch is only a kill: draw the main branch straight below the diamond
+	private Ftile createStraight(Branch main, Branch killed) {
+		final Ftile tile = new FtileMinWidthCentered(main.getFtile(), 30);
+		final Ftile diamond1 = getShape1(false, getLabelPositive(main), getLabelPositive(killed));
+		return FtileIfDown.createWithoutElse(diamond1, swimlane, FtileUtils.addHorizontalMargin(tile, 10), arrowColor,
+						ftileFactory, notes);
 	}
 
 	private Ftile createDown(Branch branch1, Branch branch2) {
