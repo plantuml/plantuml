@@ -1,0 +1,11 @@
+---
+output: svg
+---
+@startgantt
+[Review] lasts 1 day
+[Review] starts D+3
+note bottom
+  Check the build
+end note
+[Build the package] lasts 1 day
+@endgantt

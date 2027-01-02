@@ -126,14 +126,18 @@ public class TaskDrawRegular extends AbstractTaskDraw {
 			return;
 		}
 
+		title.drawU(ug.apply(UTranslate.dx(getTitlePosition(dim.getWidth()))));
+	}
+
+	private double getTitlePosition(double titleWidth) {
 		final double pos1 = timeScale.getPosition(start) + 6;
 		final double pos2 = timeScale.getPosition(end) - 6;
-		final double pos;
-		if (pos2 - pos1 > dim.getWidth())
-			pos = pos1;
-		else
-			pos = getOutPosition(pos2);
-		title.drawU(ug.apply(UTranslate.dx(pos)));
+		return pos2 - pos1 > titleWidth ? pos1 : getOutPosition(pos2);
+	}
+
+	private double getTitleEnd(StringBounder stringBounder) {
+		final double width = getTitle().calculateDimension(stringBounder).getWidth();
+		return getTitlePosition(width) + width;
 	}
 
 	@Override
@@ -159,18 +163,7 @@ public class TaskDrawRegular extends AbstractTaskDraw {
 
 	@Override
 	public double getLabelOverflow(StringBounder stringBounder, double barsWidth) {
-		double overflow = 0;
-
-		final TextBlock title = getTitle();
-		final XDimension2D dim = title.calculateDimension(stringBounder);
-
-		final double pos1 = timeScale.getPosition(start) + 6;
-		final double pos2 = timeScale.getPosition(end) - 6;
-		if (pos2 - pos1 <= dim.getWidth()) {
-			final double labelEnd = getOutPosition(pos2) + dim.getWidth();
-			if (labelEnd > barsWidth)
-				overflow = labelEnd - barsWidth;
-		}
+		double overflow = Math.max(0, getTitleEnd(stringBounder) - barsWidth);
 
 		if (note != null) {
 			final double noteEnd = timeScale.getPosition(start)
@@ -208,10 +201,12 @@ public class TaskDrawRegular extends AbstractTaskDraw {
 		return getYNotePosition(stringBounder) + getOpaleNote().calculateDimension(stringBounder).getHeight();
 	}
 
+	@Override
 	public FingerPrint getFingerPrint(StringBounder stringBounder) {
 		final double h = getFullHeightTask(stringBounder);
 		final double startPos = timeScale.getPosition(start);
-		final double endPos = timeScale.getPosition(end);
+		// A short bar draws its title to the right, where it can overlap an earlier note.
+		final double endPos = Math.max(timeScale.getPosition(end), getTitleEnd(stringBounder));
 		return new FingerPrint(startPos, getY(stringBounder).getCurrentValue(), endPos - startPos, h);
 	}
 

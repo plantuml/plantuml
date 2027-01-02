@@ -102,10 +102,10 @@ public class TaskDrawRegistryData {
 	private void resolveNoteOverlaps(StringBounder stringBounder) {
 		final List<TaskDraw> notes = new ArrayList<>();
 		for (TaskDraw td : draws.values()) {
-			final FingerPrint taskPrint = td.getFingerPrint(stringBounder);
 			final FingerPrint fingerPrintNote = td.getFingerPrintNote(stringBounder);
 
-			if (td.getTrueRow() == null)
+			if (td.getTrueRow() == null && !notes.isEmpty()) {
+				final FingerPrint taskPrint = td.getFingerPrint(stringBounder);
 				for (TaskDraw note : notes) {
 					final FingerPrint otherNote = note.getFingerPrintNote(stringBounder);
 					final double deltaY = otherNote.overlap(taskPrint);
@@ -114,8 +114,8 @@ public class TaskDrawRegistryData {
 						td.getY(stringBounder).ensureBiggerThan(bottom);
 						getOrigin().compileNow();
 					}
-
 				}
+			}
 
 			if (fingerPrintNote != null)
 				notes.add(td);
