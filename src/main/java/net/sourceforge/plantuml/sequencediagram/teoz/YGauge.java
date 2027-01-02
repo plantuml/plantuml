@@ -105,19 +105,12 @@ public final class YGauge {
 	// CHAIN ANCHORING (performance-critical, do not "simplify" back to
 	// addFixed):
 	//
-	// RealDelta.addAtLeast() delegates DOWNWARD --
-	// `new RealDelta(delegated.addAtLeast(delta), diff)` -- so calling
-	// addAtLeast on a RealDelta recurses through every layer below it and
-	// rebuilds one RealDelta per layer. RealImpl.addAtLeast(), in contrast,
-	// creates a single new RealImpl in O(1).
-	//
 	// The Y gauge chain links each tile to the previous one, so the link
 	// carried from gauge to gauge (the `max`, which becomes the next tile's
-	// `origin`) must ALWAYS be an anchored moveable (RealImpl), never a
-	// RealDelta. Otherwise every tile stacks one more RealDelta layer and
-	// tile n pays O(n) to chain: O(n^2) objects, O(n) recursion depth, and
-	// the OutOfMemoryError / deep `RealDelta.addAtLeast` stack seen on large
-	// diagrams.
+	// `origin`) must ALWAYS be an anchored moveable (RealImpl, as addAtLeast
+	// returns), never a RealDelta (as addFixed returns). Otherwise every tile
+	// stacks one more RealDelta layer, and reading or constraining tile n walks
+	// all of them.
 	//
 	// addFixed remains fine for LEAF values that nothing chains onto (e.g.
 	// the `min` below, read only for drawing).

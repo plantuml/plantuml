@@ -51,8 +51,20 @@ class RealDelta extends RealMoveable {
 		return delegated.getCurrentValue() + diff;
 	}
 
+	// The result starts a chain of its own. Rebuilding this one on top of
+	// delegated.addAtLeast() would make chains grow with the diagram.
 	public Real addAtLeast(double delta) {
-		return new RealDelta(delegated.addAtLeast(delta), diff);
+		if (isFixedFromImpl() == false)
+			return new RealDelta(delegated.addAtLeast(delta), diff);
+
+		final RealImpl result = new RealImpl(getLine(), getCurrentValue() + delta);
+		getLine().addForce(new PositiveForce(this, result, delta));
+		return result;
+	}
+
+	@Override
+	boolean isFixedFromImpl() {
+		return delegated instanceof RealMoveable && ((RealMoveable) delegated).isFixedFromImpl();
 	}
 
 	public void ensureBiggerThan(Real other) {

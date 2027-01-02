@@ -49,6 +49,11 @@ class RealImpl extends RealMoveable implements RealOrigin {
 	}
 
 	@Override
+	boolean isFixedFromImpl() {
+		return true;
+	}
+
+	@Override
 	double getCurrentValueInternal() {
 		return currentValue;
 	}

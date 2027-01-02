@@ -50,6 +50,13 @@ abstract class RealMoveable extends AbstractReal implements Real {
 
 	abstract void move(double delta);
 
+	// True for a RealImpl and for a fixed offset from one. Reading any other Real
+	// before RealLine.compile() can give a value that is not final (RealDeltaLive)
+	// or freeze it (RealMax, RealMin)
+	boolean isFixedFromImpl() {
+		return false;
+	}
+
 	final public Real addFixed(double delta) {
 		return new RealDelta(this, delta);
 	}
