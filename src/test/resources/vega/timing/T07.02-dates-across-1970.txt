@@ -1,0 +1,260 @@
+DPI: 96
+dimension: [ 672.9136 ; 140.0000 ]
+scaleFactor: 1.0000
+seed: -646789457425867847
+svgLinkTarget: _top
+hoverPathColorRGB: null
+preserveAspectRatio: none
+
+EMPTY:
+  pt1: [ 10.0000 ; 10.0000 ]
+  pt2: [ 662.9136 ; 45.0000 ]
+
+TEXT:
+  text: The axis starts at the first date, not on 1 January 1970
+  position: [ 20.0000 ; 30.8889 ]
+  orientation: 0
+  font: SansSerif.bold/14 [BOLD]
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+EMPTY:
+  pt1: [ 196.4568 ; 45.0000 ]
+  pt2: [ 476.4568 ; 130.0000 ]
+
+LINE:
+  pt1: [ 206.4568 ; 55.0000 ]
+  pt2: [ 206.4568 ; 109.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 466.4568 ; 55.0000 ]
+  pt2: [ 466.4568 ; 109.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 211.4568 ; 55.0000 ]
+  pt2: [ 211.4568 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 261.4568 ; 55.0000 ]
+  pt2: [ 261.4568 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 311.4568 ; 55.0000 ]
+  pt2: [ 311.4568 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 361.4568 ; 55.0000 ]
+  pt2: [ 361.4568 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 411.4568 ; 55.0000 ]
+  pt2: [ 411.4568 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 461.4568 ; 55.0000 ]
+  pt2: [ 461.4568 ; 109.0000 ]
+  stroke: 3.0-5.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 206.4568 ; 55.0000 ]
+  pt2: [ 466.4568 ; 55.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff333333
+
+TEXT:
+  text: Party
+  position: [ 211.4568 ; 65.8889 ]
+  orientation: 0
+  font: SansSerif.bold/14 [BOLD]
+  color: ff333333
+  extendedColor: NULL_COLOR
+
+LINE:
+  pt1: [ 206.4568 ; 70.0000 ]
+  pt2: [ 300.9494 ; 70.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 300.9494 ; 70.0000 ]
+  pt2: [ 310.9494 ; 55.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff333333
+
+POLYGON:
+  points:
+   - [ 223.4568 ; 75.0000 ]
+   - [ 299.4568 ; 75.0000 ]
+   - [ 311.4568 ; 87.0000 ]
+   - [ 299.4568 ; 99.0000 ]
+   - [ 223.4568 ; 99.0000 ]
+   - [ 211.4568 ; 87.0000 ]
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ff006400
+  backcolor: ffe2e2f0
+
+POLYGON:
+  points:
+   - [ 323.4568 ; 75.0000 ]
+   - [ 399.4568 ; 75.0000 ]
+   - [ 411.4568 ; 87.0000 ]
+   - [ 399.4568 ; 99.0000 ]
+   - [ 323.4568 ; 99.0000 ]
+   - [ 311.4568 ; 87.0000 ]
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ff006400
+  backcolor: ffe2e2f0
+
+POLYGON:
+  points:
+   - [ 423.4568 ; 75.0000 ]
+   - [ 461.4568 ; 75.0000 ]
+   - [ 461.4568 ; 99.0000 ]
+   - [ 423.4568 ; 99.0000 ]
+   - [ 411.4568 ; 87.0000 ]
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ffe2e2f0
+  backcolor: ffe2e2f0
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 50.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 12.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 12.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 12.0000 ; 24.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 50.0000 ; 24.0000 ]
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ff006400
+  backcolor: ffe2e2f0
+
+TEXT:
+  text: Shopping
+  position: [ 205.1515 ; 90.3333 ]
+  orientation: 0
+  font: SansSerif.bold/12 [BOLD]
+  color: ff333333
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: Dancing
+  position: [ 325.1822 ; 90.3333 ]
+  orientation: 0
+  font: SansSerif.bold/12 [BOLD]
+  color: ff333333
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: Sleeping
+  position: [ 423.4568 ; 90.3333 ]
+  orientation: 0
+  font: SansSerif.bold/12 [BOLD]
+  color: ff333333
+  extendedColor: NULL_COLOR
+
+LINE:
+  pt1: [ 211.4568 ; 109.0000 ]
+  pt2: [ 211.4568 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 261.4568 ; 109.0000 ]
+  pt2: [ 261.4568 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 311.4568 ; 109.0000 ]
+  pt2: [ 311.4568 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 361.4568 ; 109.0000 ]
+  pt2: [ 361.4568 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 411.4568 ; 109.0000 ]
+  pt2: [ 411.4568 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 461.4568 ; 109.0000 ]
+  pt2: [ 461.4568 ; 114.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+LINE:
+  pt1: [ 211.4568 ; 109.0000 ]
+  pt2: [ 461.4568 ; 109.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff333333
+
+TEXT:
+  text: 12/27
+  position: [ 176.7071 ; 123.5556 ]
+  orientation: 0
+  font: SansSerif.plain/11 []
+  color: ff333333
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: 12/31
+  position: [ 276.7379 ; 123.5556 ]
+  orientation: 0
+  font: SansSerif.plain/11 []
+  color: ff333333
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: 01/04
+  position: [ 382.4809 ; 123.5556 ]
+  orientation: 0
+  font: SansSerif.plain/11 []
+  color: ff333333
+  extendedColor: NULL_COLOR
+

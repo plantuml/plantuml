@@ -60,8 +60,12 @@ public final class TimingFormat {
 		return new TimingFormat(sdf);
 	}
 
+	public boolean isDate() {
+		return this == DATE || sdf != null;
+	}
+
 	public String formatTime(BigDecimal time) {
-		if (this == HOUR || this == DATE || sdf != null)
+		if (this == HOUR || isDate())
 			return formatTime(time.longValueExact());
 
 		return time.toPlainString();

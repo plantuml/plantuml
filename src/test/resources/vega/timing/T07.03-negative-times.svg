@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="TIMING" height="141px" preserveAspectRatio="none" style="width:276px;height:141px;background:#FFFFFF;" version="1.1" viewBox="0 0 276 141" width="276px" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="title" data-source-line="1">
+      <text fill="#000" font-size="14" font-weight="700" textLength="234.238" x="20" y="30.889">All the times are negative: this was a crash</text>
+    </g>
+    <line style="stroke:#333;stroke-width:0.5;" x1="57.619" x2="57.619" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;" x1="217.619" x2="217.619" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="62.619" x2="62.619" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="112.619" x2="112.619" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="162.619" x2="162.619" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;stroke-dasharray:3,5;" x1="212.619" x2="212.619" y1="55" y2="109"/>
+    <line style="stroke:#333;stroke-width:0.5;" x1="57.619" x2="217.619" y1="55" y2="55"/>
+    <text fill="#333" font-size="14" font-weight="700" textLength="43.575" x="62.619" y="65.889">Rocket</text>
+    <line style="stroke:#333;stroke-width:0.5;" x1="57.619" x2="107.194" y1="70" y2="70"/>
+    <line style="stroke:#333;stroke-width:0.5;" x1="107.194" x2="117.194" y1="70" y2="55"/>
+    <polygon fill="#E2E2F0" points="74.619,75,100.619,75,112.619,87,100.619,99,74.619,99,62.619,87" style="stroke:#006400;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <polygon fill="#E2E2F0" points="124.619,75,150.619,75,162.619,87,150.619,99,124.619,99,112.619,87" style="stroke:#006400;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <polygon fill="#E2E2F0" points="174.619,75,212.619,75,212.619,99,174.619,99,162.619,87" style="stroke:#E2E2F0;stroke-width:1.5;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+    <path d="M212.619,75 L174.619,75 L162.619,87 L174.619,99 L212.619,99" fill="#E2E2F0" style="stroke:#006400;stroke-width:1.5;"/>
+    <text fill="#333" font-size="12" font-weight="700" textLength="23.4" x="75.919" y="90.333">Fuel</text>
+    <text fill="#333" font-size="12" font-weight="700" textLength="34.05" x="120.594" y="90.333">Check</text>
+    <text fill="#333" font-size="12" font-weight="700" textLength="34.725" x="174.619" y="90.333">Ready</text>
+    <line style="stroke:#333;stroke-width:2;" x1="62.619" x2="62.619" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="112.619" x2="112.619" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="162.619" x2="162.619" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="212.619" x2="212.619" y1="109" y2="114"/>
+    <line style="stroke:#333;stroke-width:2;" x1="62.619" x2="212.619" y1="109" y2="109"/>
+    <text fill="#333" font-size="11" textLength="15.881" x="54.678" y="123.556">-30</text>
+    <text fill="#333" font-size="11" textLength="15.881" x="104.678" y="123.556">-20</text>
+    <text fill="#333" font-size="11" textLength="15.881" x="154.678" y="123.556">-10</text>
+  </g>
+</svg>
