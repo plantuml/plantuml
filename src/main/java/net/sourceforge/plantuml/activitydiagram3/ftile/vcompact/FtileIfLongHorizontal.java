@@ -5,12 +5,12 @@
  * (C) Copyright 2009-2024, Arnaud Roques
  *
  * Project Info:  https://plantuml.com
- * 
+ *
  * If you like this project or if you find it useful, you can support us at:
- * 
+ *
  * https://plantuml.com/patreon (only 1$ per month!)
  * https://plantuml.com/paypal
- * 
+ *
  * This file is part of PlantUML.
  *
  * PlantUML is free software; you can redistribute it and/or modify it
@@ -37,11 +37,11 @@ package net.sourceforge.plantuml.activitydiagram3.ftile.vcompact;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import java.util.Collections;
 
 import net.sourceforge.plantuml.activitydiagram3.Branch;
 import net.sourceforge.plantuml.activitydiagram3.LinkRendering;
@@ -89,7 +89,7 @@ class FtileIfLongHorizontal extends AbstractFtile {
 	private final Rainbow arrowColor;
 
 	private FtileIfLongHorizontal(List<Ftile> diamonds, List<Double> inlabelSizes, List<Ftile> tiles, Ftile tile2,
-			Rainbow arrowColor) {
+					Rainbow arrowColor) {
 		super(tiles.get(0).skinParam());
 		if (diamonds.size() != tiles.size())
 			throw new IllegalArgumentException();
@@ -149,12 +149,12 @@ class FtileIfLongHorizontal extends AbstractFtile {
 	}
 
 	static Ftile create(Swimlane swimlane, HColor backColor, FtileFactory ftileFactory, ConditionStyle conditionStyle,
-			List<Branch> thens, Branch branch2, LinkRendering topInlinkRendering, LinkRendering afterEndwhile,
-			Style styleArrow, Style styleDiamond) {
+					List<Branch> thens, Branch branch2, LinkRendering topInlinkRendering, LinkRendering afterEndwhile,
+					Style styleArrow, Style styleDiamond) {
 		Objects.requireNonNull(afterEndwhile);
 
 		final HColor borderColor = styleDiamond.value(PName.LineColor)
-				.asColor(ftileFactory.skinParam().getIHtmlColorSet());
+						.asColor(ftileFactory.skinParam().getIHtmlColorSet());
 		final Rainbow arrowColor = Rainbow.build(styleArrow, ftileFactory.skinParam().getIHtmlColorSet());
 		final FontConfiguration fcTest = styleDiamond.getFontConfiguration(ftileFactory.skinParam().getIHtmlColorSet());
 		final FontConfiguration fcArrow = styleArrow.getFontConfiguration(ftileFactory.skinParam().getIHtmlColorSet());
@@ -170,15 +170,15 @@ class FtileIfLongHorizontal extends AbstractFtile {
 		List<Double> inlabelSizes = new ArrayList<>();
 		for (Branch branch : thens) {
 			final TextBlock tb1 = branch.getDisplayPositive().create(fcArrow, HorizontalAlignment.LEFT,
-					ftileFactory.skinParam());
+							ftileFactory.skinParam());
 			final LineBreakStrategy lineBreak = styleDiamond.wrapWidth();
 			final TextBlock tbTest = branch.getLabelTest().create0(fcTest,
-					ftileFactory.skinParam().getDefaultTextAlignment(HorizontalAlignment.LEFT),
-					ftileFactory.skinParam(), lineBreak, CreoleMode.FULL, null, null);
+							ftileFactory.skinParam().getDefaultTextAlignment(HorizontalAlignment.LEFT),
+							ftileFactory.skinParam(), lineBreak, CreoleMode.FULL, null, null);
 			final HColor diamondColor = branch.getColor() == null ? backColor : branch.getColor();
 
 			FtileDiamondInside2 diamond = new FtileDiamondInside2(tbTest, branch.skinParam(), diamondColor, borderColor,
-					swimlane);
+							swimlane);
 			TextBlock tbInlabel = null;
 			if (Display.isNull(branch.getInlabel())) {
 				inlabelSizes.add(0.0);
@@ -192,14 +192,14 @@ class FtileIfLongHorizontal extends AbstractFtile {
 		}
 
 		final TextBlock tb2 = branch2.getDisplayPositive().create(fcArrow, HorizontalAlignment.LEFT,
-				ftileFactory.skinParam());
+						ftileFactory.skinParam());
 		final int last = diamonds.size() - 1;
 		diamonds.set(last, ((FtileDiamondInside2) diamonds.get(last)).withEast(tb2));
 
 		diamonds = alignDiamonds(diamonds, ftileFactory.getStringBounder());
 
 		final FtileIfLongHorizontal result = new FtileIfLongHorizontal(diamonds, inlabelSizes, tiles, tile2,
-				arrowColor);
+						arrowColor);
 		final List<Connection> conns = new ArrayList<>();
 
 		int nbOut = 0;
@@ -218,12 +218,13 @@ class FtileIfLongHorizontal extends AbstractFtile {
 			TextBlock out2 = null;
 			if (branch.getSpecial() != null)
 				out2 = branch.getSpecial().getDisplay().create(fcTest, HorizontalAlignment.LEFT,
-						ftileFactory.skinParam());
+								ftileFactory.skinParam());
 
 			final Rainbow rainbow1 = rainbowIn.size() == 0 ? arrowColor : rainbowIn;
 			final Rainbow rainbow2 = rainbowOut.size() == 0 ? arrowColor : rainbowOut;
 
-			conns.add(result.new ConnectionVerticalIn(diam, ftile, rainbow1));
+			if (branch.isOnlyKill() == false)
+				conns.add(result.new ConnectionVerticalIn(diam, ftile, rainbow1));
 			conns.add(result.new ConnectionVerticalOut(ftile, rainbow2, out2));
 		}
 
@@ -246,7 +247,8 @@ class FtileIfLongHorizontal extends AbstractFtile {
 		final Rainbow rainbow1 = rainbowIn.size() == 0 ? arrowColor : rainbowIn;
 		final Rainbow rainbow2 = rainbowOut.size() == 0 ? arrowColor : rainbowOut;
 
-		conns.add(result.new ConnectionLastElseIn(rainbow1));
+		if (branch2.isOnlyKill() == false)
+			conns.add(result.new ConnectionLastElseIn(rainbow1));
 		conns.add(result.new ConnectionLastElseOut(rainbow2, out2, nbOut));
 		final boolean horizontalOut = nbOut > 0;
 		if (horizontalOut) {
@@ -280,7 +282,7 @@ class FtileIfLongHorizontal extends AbstractFtile {
 		private XPoint2D getP1(StringBounder stringBounder) {
 			final FtileGeometry dimDiamond1 = getFtile1().calculateDimension(stringBounder);
 			final XPoint2D p = new XPoint2D(dimDiamond1.getLeft() * 2,
-					getYdiamontOutToLeft(dimDiamond1, stringBounder));
+							getYdiamontOutToLeft(dimDiamond1, stringBounder));
 
 			return getTranslateDiamond1(getFtile1(), stringBounder).getTranslated(p);
 		}
@@ -343,7 +345,7 @@ class FtileIfLongHorizontal extends AbstractFtile {
 		private XPoint2D getP1(StringBounder stringBounder) {
 			final FtileGeometry dimDiamond1 = getFtile1().calculateDimension(stringBounder);
 			final XPoint2D p = new XPoint2D(dimDiamond1.getLeft() * 2,
-					getYdiamontOutToLeft(dimDiamond1, stringBounder));
+							getYdiamontOutToLeft(dimDiamond1, stringBounder));
 			return getTranslateDiamond1(getFtile1(), stringBounder).getTranslated(p);
 		}
 
@@ -375,7 +377,7 @@ class FtileIfLongHorizontal extends AbstractFtile {
 			final XPoint2D p2 = new XPoint2D(p1.getX(), totalHeight);
 
 			final Snake snake = Snake.create(skinParam(), arrowColor, skinParam().arrows().asToDown()).withLabel(out2,
-					arrowHorizontalAlignment());
+							arrowHorizontalAlignment());
 			snake.addPoint(p1);
 			snake.addPoint(p2);
 			if (nbOut == 0)
@@ -456,7 +458,7 @@ class FtileIfLongHorizontal extends AbstractFtile {
 			final XPoint2D p2 = new XPoint2D(p1.getX(), totalHeight);
 
 			final Snake snake = Snake.create(skinParam(), color, skinParam().arrows().asToDown()).withLabel(out2,
-					arrowHorizontalAlignment());
+							arrowHorizontalAlignment());
 			snake.addPoint(p1);
 			snake.addPoint(p2);
 			ug.draw(snake);
@@ -494,7 +496,7 @@ class FtileIfLongHorizontal extends AbstractFtile {
 				final UGraphicInterceptorOneSwimlane interceptor = (UGraphicInterceptorOneSwimlane) ug;
 				final List<Swimlane> allSwimlanes = interceptor.getOrderedListOfAllSwimlanes();
 				minmax = getMinmax(stringBounder, totalDim.getWidth(), allTiles, interceptor.getSwimlane(),
-						allSwimlanes);
+								allSwimlanes);
 			} else {
 				minmax = getMinmaxSimple(stringBounder, totalDim.getWidth(), allTiles);
 			}
@@ -519,7 +521,7 @@ class FtileIfLongHorizontal extends AbstractFtile {
 		}
 
 		private double[] getMinmax(StringBounder stringBounder, double width, List<Ftile> allTiles, Swimlane intoSw,
-				List<Swimlane> allSwimlanes) {
+						List<Swimlane> allSwimlanes) {
 			final int current = allSwimlanes.indexOf(intoSw);
 			final Double leftOut = getLeftOut(stringBounder);
 			if (leftOut == null)

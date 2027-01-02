@@ -5,12 +5,12 @@
  * (C) Copyright 2009-2024, Arnaud Roques
  *
  * Project Info:  https://plantuml.com
- * 
+ *
  * If you like this project or if you find it useful, you can support us at:
- * 
+ *
  * https://plantuml.com/patreon (only 1$ per month!)
  * https://plantuml.com/paypal
- * 
+ *
  * This file is part of PlantUML.
  *
  * PlantUML is free software; you can redistribute it and/or modify it
@@ -78,6 +78,7 @@ public class FtileIfDown extends AbstractFtile {
 	private final Ftile diamond2;
 	private final Ftile optionalStop;
 	private final ConditionEndStyle conditionEndStyle;
+	private boolean withoutElse = false;
 	final private TextBlock opale;
 
 	@Override
@@ -119,6 +120,19 @@ public class FtileIfDown extends AbstractFtile {
 		} else {
 			this.opale = TextBlockUtils.EMPTY_TEXT_BLOCK;
 		}
+	}
+
+	// For an if whose other branch is only a kill: there is no else path at all
+	public static Ftile createWithoutElse(Ftile diamond1, Swimlane swimlane, Ftile thenBlock, Rainbow arrowColor,
+					FtileFactory ftileFactory, Collection<PositionedNote> notes) {
+		final FtileIfDown result = new FtileIfDown(thenBlock, diamond1, new FtileEmpty(ftileFactory.skinParam()), null,
+						ConditionEndStyle.DIAMOND, notes);
+		result.withoutElse = true;
+
+		final List<Connection> conns = new ArrayList<>();
+		conns.add(result.new ConnectionIn(thenBlock.getInLinkRendering().getRainbow(arrowColor)));
+		conns.add(result.new ConnectionOut(thenBlock.getOutLinkRendering().getRainbow(arrowColor)));
+		return FtileUtils.addConnection(result, conns);
 	}
 
 	public static Ftile create(Ftile diamond1, Ftile diamond2, Swimlane swimlane, Ftile thenBlock, Rainbow arrowColor,
@@ -570,7 +584,7 @@ public class FtileIfDown extends AbstractFtile {
 		else
 			result = new FtileGeometry(width, height, geo.getLeft(), geoDiamond1.getInY() + opaleHeight, height);
 
-		if (geoThen.hasPointOut() == false && optionalStop != null)
+		if (geoThen.hasPointOut() == false && (optionalStop != null || withoutElse))
 			return result.withoutPointOut();
 
 		return result;

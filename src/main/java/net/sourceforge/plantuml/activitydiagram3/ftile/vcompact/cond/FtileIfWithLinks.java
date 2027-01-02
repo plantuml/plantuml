@@ -5,12 +5,12 @@
  * (C) Copyright 2009-2024, Arnaud Roques
  *
  * Project Info:  https://plantuml.com
- * 
+ *
  * If you like this project or if you find it useful, you can support us at:
- * 
+ *
  * https://plantuml.com/patreon (only 1$ per month!)
  * https://plantuml.com/paypal
- * 
+ *
  * This file is part of PlantUML.
  *
  * PlantUML is free software; you can redistribute it and/or modify it
@@ -410,7 +410,7 @@ public class FtileIfWithLinks extends FtileIfWithDiamonds {
 		}
 		/*
 		 * private XPoint2D getP1(StringBounder stringBounder) {
-		 * 
+		 *
 		 * final FtileGeometry geo = getFtile1().calculateDimension(stringBounder); if
 		 * (geo.hasPointOut() == false) { return null; } final XPoint2D p =
 		 * geo.getPointOut(); return getTranslate1(stringBounder).getTranslated(p); }
@@ -530,8 +530,12 @@ public class FtileIfWithLinks extends FtileIfWithDiamonds {
 
 	public Ftile addLinks(Branch branch1, Branch branch2, StringBounder stringBounder) {
 		final List<Connection> conns = new ArrayList<>();
-		conns.add(new ConnectionHorizontalThenVertical(tile1, branch1));
-		conns.add(new ConnectionHorizontalThenVertical(tile2, branch2));
+
+		if (branch1.isOnlyKill() == false)
+			conns.add(new ConnectionHorizontalThenVertical(tile1, branch1));
+		if (branch2.isOnlyKill() == false)
+			conns.add(new ConnectionHorizontalThenVertical(tile2, branch2));
+
 		final boolean hasPointOut1 = tile1.calculateDimension(stringBounder).hasPointOut();
 		final boolean hasPointOut2 = tile2.calculateDimension(stringBounder).hasPointOut();
 		if (conditionEndStyle == ConditionEndStyle.DIAMOND) {

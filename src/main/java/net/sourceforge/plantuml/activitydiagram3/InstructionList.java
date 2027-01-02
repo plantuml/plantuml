@@ -5,12 +5,12 @@
  * (C) Copyright 2009-2024, Arnaud Roques
  *
  * Project Info:  https://plantuml.com
- * 
+ *
  * If you like this project or if you find it useful, you can support us at:
- * 
+ *
  * https://plantuml.com/patreon (only 1$ per month!)
  * https://plantuml.com/paypal
- * 
+ *
  * This file is part of PlantUML.
  *
  * PlantUML is free software; you can redistribute it and/or modify it
@@ -87,6 +87,10 @@ public class InstructionList extends WithNote implements Instruction, Instructio
 		return all.isEmpty();
 	}
 
+	public boolean isOnlyKill() {
+		return all.size() == 1 && getLast() instanceof InstructionKill;
+	}
+
 	public boolean isOnlySingleStopOrSpot() {
 		if (all.size() != 1)
 			return false;
@@ -95,6 +99,9 @@ public class InstructionList extends WithNote implements Instruction, Instructio
 
 		if (last instanceof InstructionSimple)
 			return ((InstructionSimple) last).isKilled();
+
+		if (last instanceof InstructionKill)
+			return true;
 
 		if (last instanceof InstructionSpot)
 			return true;
